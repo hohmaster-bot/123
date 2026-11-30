@@ -14,6 +14,7 @@ from _runner import Suite  # noqa: E402
 
 from wp.app import session as sm  # noqa: E402
 from wp.app import views as vw  # noqa: E402
+from wp.catalog import race_catalog as rcat  # noqa: E402
 from wp.catalog import store as cs  # noqa: E402
 from wp.catalog.convert import item_from_entry, status_from_entry  # noqa: E402
 from wp.commands import CommandError, dispatch  # noqa: E402
@@ -24,7 +25,7 @@ from wp.storage import character_io as cio  # noqa: E402
 
 S = Suite("test_pkg38b")
 TMP = tempfile.mkdtemp(prefix="wp38b_")
-RACES = {e["id"]: json.loads(json.dumps(e)) for e in cs.load_shipped("races").entries}
+RACES = rcat.shipped()    # package 39: abilities resolved from race_abilities
 REF = "feat:goddess_of_humanity:ally_reroll"
 
 

@@ -1792,6 +1792,18 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
   from the files, never a hand-kept list) and TYPE ("All" + every catalog kind). Example: "Ранниаг" + races = the 9
   races of the file ranniag.json; "All" + "All" = every entry (154 shipped in package 39 P2).
 
+#### Buy and Add [OWNER, package 39, decision 5; D38]
+- Every catalog entry a character can hold has two buttons. "Купить" (Buy) pays its price and checks its conditions
+  (needs, limits, unlock); "Добавить" (Add) is free with no conditions, the journal says "added free". Both are
+  commands (journal, undo). Buy is greyed with the reason on hover when the entry has no price or a condition fails.
+- Prices are training points: race abilities (price), feats (cost), trainings (price per unit; one unit per Buy). Any
+  other currency only if the entry data names it (none does yet: items, statuses, skills, races are Add only).
+- The source of what was taken is recorded as usual: a race ability race:<its race>, anything else catalog:<id>.
+- Kinds a character takes: feats, race abilities, trainings, items, statuses, skills, races (Add a race = take it;
+  a character with a race changes it in the Race tab). Tests: Add Mordon type 5 alone -> that ability only, training
+  unchanged; Add type 5 then Buy its buy-out (500): training 2000 -> 1500; 400 training -> refused; Add Toughness ->
+  HP + max(3, level).
+
 ## File: spells.md
 
 ### Spell record [OWNER]
@@ -2226,6 +2238,15 @@ weapon group or module is written in code: a race is catalog data (kind races), 
 - Mordon type 3 Banner of Blood: comfort per fight 1 less and at most 3, exactly like Wall of Bones (the same two
   const effects); its buy-out (400 training) gives the normal comfort per fight back. Tests: |morale| 2 -> 0, 5 -> 3;
   bought out 2 -> 1, 5 -> 4.
+
+#### Package 39 [OWNER, decision 4]
+- Every race ability is its own catalog entry (type "race abilities", file race_abilities/<module>.json of the same
+  source as its race; field race = the race id, shown in the catalog list). The race entry lists its abilities by
+  reference. No number or text of an ability changed in the move (77 abilities: Ranniag 65, Godbound 12).
+- The player takes all abilities of a race (taking the race, as before) or only the ones he wants from the catalog
+  (e.g. only Mordon type 5); abilities of another race may be taken too (Copying / Universality). A taken ability has
+  the source race:<its race>; changing the own race removes only what has the old race source.
+- Old saved characters load unchanged: a taken race keeps its snapshot with the abilities as they were.
 
 ## Appendix: ac_zones.md (DRAFT, not built; review optional)
 

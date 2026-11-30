@@ -15,6 +15,7 @@ from _runner import Suite  # noqa: E402
 
 from wp.app import session as sm  # noqa: E402
 from wp.app import views as vw  # noqa: E402
+from wp.catalog import race_catalog as rcat  # noqa: E402
 from wp.catalog import store as cs  # noqa: E402
 from wp.commands import CommandError, dispatch  # noqa: E402
 from wp.core.effects import Effect  # noqa: E402
@@ -94,7 +95,7 @@ S.case("k-targets", "decision 1: the effect targets list is generated from the r
                                          len(rd.numeric_ids())))(vw.VIEWS["effect_targets"](hero())))
 
 # ---------------------------------------------------------------- 1.2 catalog trainings (decision 2)
-RACES = {e["id"]: json.loads(json.dumps(e)) for e in cs.load_shipped("races").entries}
+RACES = rcat.shipped()    # package 39: abilities resolved from race_abilities
 TRAIN = {e["id"]: json.loads(json.dumps(e)) for e in cs.load_shipped("trainings").entries}
 LIMITED = dict(TRAIN["ragmal_mana"], id="limited", limit=2, unlock="")
 

@@ -2,20 +2,21 @@
 M1 = ("model/test_pkg39a.py",)
 UI1 = ("ui/test_p39a.py",)
 RAN = "wp/catalog/data/races/ranniag.json"
+RAN_AB = "wp/catalog/data/race_abilities/ranniag.json"   # package 39 P3: the abilities moved here
 
 ENTRIES = [
     # ------------------------------------------------------------ P1 Banner of Blood (decision 7), notes menu (6)
-    dict(id="p39-banner-minus", file=RAN,
-         old='"note": "-"\n      },\n      {\n       "target": "const:comfort.fight_minus",\n       "value": 1',
-         new='"note": "-"\n      },\n      {\n       "target": "const:comfort.fight_minus",\n       "value": 0',
+    dict(id="p39-banner-minus", file=RAN_AB,
+         old='"note": "-"\n    },\n    {\n     "target": "const:comfort.fight_minus",\n     "value": 1',
+         new='"note": "-"\n    },\n    {\n     "target": "const:comfort.fight_minus",\n     "value": 0',
          suites=M1, rule="decision 7: Banner of Blood comfort per fight 1 less"),
-    dict(id="p39-banner-max", file=RAN,
-         old='"value": -1\n      }\n     ],\n     "auto": false\n    },\n    {\n     "id": "banner_of_blood_buyout"',
-         new='"value": 0\n      }\n     ],\n     "auto": false\n    },\n    {\n     "id": "banner_of_blood_buyout"',
+    dict(id="p39-banner-max", file=RAN_AB,
+         old='"value": -1\n    }\n   ],\n   "auto": false\n  },\n  {\n   "id": "banner_of_blood_buyout"',
+         new='"value": 0\n    }\n   ],\n   "auto": false\n  },\n  {\n   "id": "banner_of_blood_buyout"',
          suites=M1, rule="decision 7: Banner of Blood comfort per fight at most 3"),
-    dict(id="p39-banner-buyout", file=RAN,
-         old='"Buy-out: Banner of Blood",\n     "text": "The drawback is bought out.",\n     "effects": [',
-         new='"Buy-out: Banner of Blood",\n     "text": "The drawback is bought out.",\n     "effects_x": [',
+    dict(id="p39-banner-buyout", file=RAN_AB,
+         old='"Buy-out: Banner of Blood",\n   "text": "The drawback is bought out.",\n   "effects": [',
+         new='"Buy-out: Banner of Blood",\n   "text": "The drawback is bought out.",\n   "effects_x": [',
          suites=M1, rule="decision 7: the Banner buy-out gives the normal comfort per fight"),
     dict(id="p39-notes-menu", file="wp/ui/menus.py",
          old='    _act(win, v, "notes", lambda: __import__("wp.ui.notes_dialog", fromlist=["x"]).open_notes(win))',
@@ -61,4 +62,56 @@ ENTRIES += [
          old='ix = ui_data.catalog_index(s, self.source.currentData() or ui_data.ALL,',
          new='ix = ui_data.catalog_index(s, ui_data.ALL,', suites=UI2,
          rule="decision 3: the window passes the chosen source"),
+]
+M3 = ("model/test_pkg39c.py",)
+TK = "wp/commands/catalog_take_cmds.py"
+RC = "wp/catalog/race_catalog.py"
+ENTRIES += [
+    # ------------------------------------------------------------ P3 race abilities as entries, Buy / Add (4, 5)
+    dict(id="p39-resolve-ref", file=RC, old="            if a in abilities:", new="            if False:",
+         suites=M3, rule="decision 4: a race lists its abilities by reference"),
+    dict(id="p39-resolve-id", file=RC, old='    aid = d.pop("ability_id", None) or d["id"]',
+         new='    aid = d["id"]', suites=M3, rule="decision 4: a shared ability keeps the id the character gets"),
+    dict(id="p39-take-source", file=TK, old="    feat = replace(races.ability_feat(rid, a), cost=cost)",
+         new='    feat = replace(races.ability_feat("x", a), cost=cost)', suites=M3,
+         rule="decision 5: a taken race ability has the source race:<its race>"),
+    dict(id="p39-take-grants", file=TK,
+         old="    return replace(ch, feats=ch.feats + (feat,) + _granted(ch, a, grants, rid))",
+         new="    return replace(ch, feats=ch.feats + (feat,))", suites=M3,
+         rule="decision 5: a race ability brings the feats it grants"),
+    dict(id="p39-buy-pay", file=TK, old="    return commit(replace(new, training=left), \"catalog_buy\",",
+         new="    return commit(replace(new, training=ch.training), \"catalog_buy\",", suites=M3 + UI2,
+         rule="decision 5: Buy pays the price in training"),
+    dict(id="p39-buy-price", file=TK, old="    if cost is None:\n        raise CommandError(",
+         new="    if False:\n        raise CommandError(", suites=M3 + UI2,
+         rule="decision 5: Buy is refused without a price"),
+    dict(id="p39-buy-needs", file=TK, old="    if check and need and not any(f.fid == need for f in ch.feats):",
+         new="    if False:", suites=M3, rule="decision 5: Buy checks the conditions (needs)"),
+    dict(id="p39-add-free", file=TK,
+         old="    new = taken(ch, kind, e, grants, sub)\n    return commit(new, \"catalog_add\"",
+         new="    new = taken(ch, kind, e, grants, sub, check=True)\n    new = replace(new, training=new.training - 1)\n"
+             "    return commit(new, \"catalog_add\"", suites=M3, rule="decision 5: Add is free, no conditions"),
+    dict(id="p39-add-journal", file=TK, old='{"kind": kind, "id": e["id"], "added": FREE})',
+         new='{"kind": kind, "id": e["id"]})', suites=M3, rule="decision 5: the journal says added free"),
+    dict(id="p39-train-lock", file=TK, old="        if not ok:\n            raise CommandError(\"the training",
+         new="        if False:\n            raise CommandError(\"the training", suites=M3,
+         rule="decision 5: Buy of a training checks its unlock"),
+    dict(id="p39-feat-source", file=TK, old="source=CATALOG + t.fid, cost=cost,", new='source="x", cost=cost,',
+         suites=M3, rule="decision 5: the source of a taken feat is catalog:<id>"),
+    dict(id="p39-item-add", file=TK, old="    return replace(ch, items=ch.items + (item,))",
+         new="    return ch", suites=M3, rule="decision 5: Add an item puts it in the inventory"),
+    dict(id="p39-take-kinds", file="wp/catalog/data/catalog_schemas.json",
+         old='  "items": {}, "statuses": {}, "skills": {}, "races": {}',
+         new='  "statuses": {}, "skills": {}, "races": {}', suites=M3, rule="decision 5: items can be taken"),
+    dict(id="p39-ui-race-resolve", file="wp/app/ui_data.py",
+         old="                return rcat.resolve(e, rcat.by_id(session.catalog(rcat.KIND)))",
+         new="                return json.loads(json.dumps(e))", suites=("ui/test_race36.py", "model/test_pkg39c.py"),
+         rule="decision 4: the Race tab gives take_race the race with its abilities resolved"),
+    dict(id="p39-ui-offer", file="wp/app/ui_data.py", old="            out[key] = None\n",
+         new="            out[key] = CommandError(\"x\", \"no_price\")\n", suites=M3 + UI2,
+         rule="decision 5: Buy / Add are greyed only when refused"),
+    dict(id="p39-ui-take", file="wp/ui/tab_pages2.py",
+         old='            return None if p is None else self.run("catalog_" + key, **p)',
+         new='            return None if p is None else self.run("catalog_add", **p)', suites=UI2,
+         rule="decision 5: the Buy button runs catalog_buy"),
 ]

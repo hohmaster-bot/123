@@ -146,10 +146,21 @@
    {"name": "pools", "type": "list"}, {"name": "quirks", "type": "list"}, {"name": "languages", "type": "list"},
    {"name": "text", "type": "str"}
   ],
+  "race_abilities": [
+   {"name": "race", "type": "str", "required": true}, {"name": "ability_id", "type": "str"}, {"name": "name_en", "type": "str"},
+   {"name": "text", "type": "str"}, {"name": "price", "type": "int"}, {"name": "needs", "type": "str"}, {"name": "auto", "type": "bool"},
+   {"name": "effects", "type": "list"}, {"name": "triggers", "type": "list"}, {"name": "usage", "type": "dict"},
+   {"name": "rerolls", "type": "list"}, {"name": "grants_feats", "type": "list"}, {"name": "held_by", "type": "str"}
+  ],
   "trainings": [
    {"name": "module", "type": "str", "required": true}, {"name": "price", "type": "any", "required": true},
    {"name": "repeatable", "type": "bool"}, {"name": "limit", "type": "any"}, {"name": "effects", "type": "list"},
    {"name": "unlock", "type": "str"}, {"name": "text", "type": "str"}
   ]
+ },
+ "take_note": "Package 39 (owner decision 5, D38): the kinds a character can take from the catalog (Buy / Add); price = the entry field of the price in training points (no field = no price: Buy is greyed, Add only).",
+ "take": {
+  "feats": {"price": "cost"}, "race_abilities": {"price": "price"}, "trainings": {"price": "price"},
+  "items": {}, "statuses": {}, "skills": {}, "races": {}
  }
 }

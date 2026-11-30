@@ -3,7 +3,9 @@ M = ("model/test_pkg37a.py",)
 UI = ("ui/test_p37a.py",)
 R = ("model/test_races37.py",)
 RAN = "wp/catalog/data/races/ranniag.json"
+RAN_AB = "wp/catalog/data/race_abilities/ranniag.json"   # package 39 P3: the abilities moved here
 GOD = "wp/catalog/data/races/godbound.json"
+GOD_AB = "wp/catalog/data/race_abilities/godbound.json"
 
 ENTRIES = [
     dict(id="p37-const-apply", file="wp/rules_data/rules.py",
@@ -71,18 +73,18 @@ ENTRIES = [
          new="    return c is not None", suites=R, rule="P2.2: the Mordon -4 counts while a charge is left"),
     dict(id="p37-data-dance", file=RAN, old='"source_ref": "feat:dance_with_blades_moon"', new='"source_ref": ""',
          suites=R, rule="P2.1: Dance with blades comes back at the combat start"),
-    dict(id="p37-data-counter", file=RAN, old='"charges": 5,', new='"charges": 0,', suites=R,
+    dict(id="p37-data-counter", file=RAN_AB, old='"charges": 5,', new='"charges": 0,', suites=R,
          rule="P2.2: Mordon type 5: 5 charges = the first five attacks"),
     dict(id="p37-data-swing", file=RAN, old='"amount": 2', new='"amount": 0', suites=R,
          rule="P2.2: Heavy swing = 2 temporary HP"),
     dict(id="p37-data-hunt", file=RAN, old='"value": "stacks",', new='"value": 1,', suites=R,
          rule="P2.2: Hunt +1 damage per stack"),
-    dict(id="p37-data-tail", file=RAN, old='"target": "dragon_tail"', new='"target": "nothing"', suites=R,
+    dict(id="p37-data-tail", file=RAN_AB, old='"target": "dragon_tail"', new='"target": "nothing"', suites=R,
          rule="P2.2: the Rahim tail button turns the -2 AC on"),
-    dict(id="p37-data-adrenaline", file=GOD, old='"restore_only": "long_rest"', new='"restore_only": ""', suites=R,
+    dict(id="p37-data-adrenaline", file=GOD_AB, old='"restore_only": "long_rest"', new='"restore_only": ""', suites=R,
          rule="P2: Adrenaline BP come back only by the long rest"),
-    dict(id="p37-data-rage", file=GOD, old='"scope": "melee"', new='"scope": "ranged"', suites=R,
+    dict(id="p37-data-rage", file=GOD_AB, old='"scope": "melee"', new='"scope": "ranged"', suites=R,
          rule="P2: Ulstanger Rage on melee attacks"),
-    dict(id="p37-data-lomit", file=GOD, old='"const:attention.level_offset"', new='"const:attention.level_offse"',
+    dict(id="p37-data-lomit", file=GOD_AB, old='"const:attention.level_offset"', new='"const:attention.level_offse"',
          suites=R, rule="P2: Lomit Adaptation: Attention one level higher"),
 ]

@@ -1,6 +1,8 @@
-"""Package 39 P2 in the window (offscreen; without PySide6 the suite is SKIPPED, exit 0): owner decisions 2, 3. The
+"""Package 39 P2 / P3 in the window (offscreen; without PySide6 the suite is SKIPPED, exit 0): owner decisions 2-5. The
 catalog window has two filters that work together: source (All + every label of the loaded files) and type (All +
 every catalog kind); Ranniag + races lists the 9 races of the file ranniag.json; the rows show type and source.
+P3: Ranniag + race abilities lists 65 entries, each with its race; Buy / Add on the selected entry (greyed with the
+reason on hover); Add Mordon type 5, then Buy its buy-out (500). Shot catalog_dark.png (dark only, owner decision 1).
 Run: python Wp_claude/tests/ui/test_p39b.py"""
 import os
 import sys
@@ -11,6 +13,9 @@ sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import Suite  # noqa: E402
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+FONTS = os.path.join(os.environ.get("WINDIR", "C:\\Windows"), "Fonts")
+if os.path.isdir(FONTS):
+    os.environ.setdefault("QT_QPA_FONTDIR", FONTS)
 try:
     from PySide6.QtWidgets import QApplication
 except ImportError:
@@ -25,16 +30,25 @@ from wp.ui.window import MainWindow  # noqa: E402
 S = Suite("test_p39b")
 QAPP = QApplication.instance() or QApplication([])
 TMP = tempfile.mkdtemp(prefix="wp_p39b_")
+SHOTS = os.path.join(HERE, "..", "ui_shots")
 
 
-def page(tag):
+def page(tag, lang="en"):
     s = Session(os.path.join(TMP, tag, "characters"), os.path.join(TMP, tag, "settings"))
     w = MainWindow(s, quiet=True, system_dark=True)
-    w.set_setting("language", "en")
-    s.new("Hero", Character())
+    w.set_setting("language", lang)
+    s.new("Hero", Character(training=2000))
     w.character_changed()
     QAPP.processEvents()
     return open_page(w, "catalogs").page
+
+
+NAME5 = next(e["name"] for e in __import__("wp.catalog.store", fromlist=["x"]).load_shipped("race_abilities").entries
+             if e["id"] == "goddess_of_humanity")
+
+
+MORDON = next(e["name"] for e in __import__("wp.catalog.store", fromlist=["x"]).load_shipped("races").entries
+              if e["id"] == "mordon")
 
 
 def combo(c):
@@ -54,9 +68,53 @@ def _filters():
     return sources, combo(p.kind)[0], all_rows, n, cells, p.table.rowCount()
 
 
-S.case("filters", "decisions 2, 3: All + 3 labels; All types first; 154 rows; Ranniag + races 9 (type Races, source "
+S.case("filters", "decisions 2, 3: All + 3 labels; All types first; 231 rows; Ranniag + races 9 (type Races, source "
        "Ranniag); Ranniag + trainings 1",
-       (["All sources", "Core", "Godbound", "Ranniag"], "All types", 154, 9, ["Races", "Ranniag"], 1))(_filters)
+       (["All sources", "Core", "Godbound", "Ranniag"], "All types", 231, 9, ["Races", "Ranniag"], 1))(_filters)
+
+def pick(p, eid):
+    p.select([r.id for r in p.rows].index(eid))
+    QAPP.processEvents()
+
+
+def _take():
+    p = page("take")
+    p.source.setCurrentIndex(p.source.findData("ranniag"))
+    p.kind.setCurrentIndex(p.kind.findData("race_abilities"))
+    QAPP.processEvents()
+    n = p.table.rowCount()
+    pick(p, "goddess_of_humanity")
+    name = p.table.item(p.table.currentRow(), 1).text()
+    greyed = (p.buttons["buy"].isEnabled(), p.buttons["buy"].toolTip(), p.buttons["add"].isEnabled())
+    r1 = p.act("add")
+    pick(p, "goddess_of_humanity_buyout")
+    r2 = p.act("buy")
+    ch = p.session.character
+    return n, name, greyed, r1.ok, r2.ok, [f.fid for f in ch.feats], ch.training
+
+
+S.case("take", "decision 5: 65 race abilities with their race; type 5 has no price (Buy greyed with the reason, Add "
+       "on); Add it, then Buy the buy-out: training 2000 -> 1500",
+       (65, "TYPE5 (race: MORDON)", (False, "goddess_of_humanity has no price in training: Add only", True), True,
+        True, ["goddess_of_humanity", "goddess_of_humanity_buyout"], 1500))(
+    lambda: (lambda r: (r[0], r[1].replace(NAME5, "TYPE5").replace(MORDON, "MORDON")) + r[2:])(_take()))
+
+
+def _shot():
+    p = page("shot", "ru")
+    p.block.win.set_setting("theme", "dark")
+    p.source.setCurrentIndex(p.source.findData("ranniag"))
+    p.kind.setCurrentIndex(p.kind.findData("race_abilities"))
+    pick(p, "goddess_of_humanity")
+    p.block.resize(900, 600)
+    p.table.scrollTo(p.table.currentIndex())
+    QAPP.processEvents()
+    path = os.path.join(SHOTS, "catalog_dark.png")
+    p.block.grab().save(path)
+    return os.path.getsize(path) > 0
+
+
+S.case("shot", "the catalog window with the two filters and Buy / Add (dark; the owner looks at it)", True)(_shot)
 
 if __name__ == "__main__":
     sys.exit(S.run())

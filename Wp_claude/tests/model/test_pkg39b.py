@@ -1,7 +1,8 @@
 """Package 39 P2 (owner decisions 2, 3; D38): the source label of every catalog file and the two filters (source and
 type) of the catalog index. Counts by hand from the shipped files (wp/catalog/data):
 armor_shields 23, classes 3, damage_types 12, doll_slots 22, drive_types 10, feats 5, items 3, races 12 (ranniag 9,
-godbound 3), skills 45, spells 2, statuses 4, trainings 1 (ranniag), weapon_groups 2, weapons 10 = 154.
+godbound 3), skills 45, spells 2, statuses 4, trainings 1 (ranniag), weapon_groups 2, weapons 10 = 154; package 39 P3
+adds race_abilities 77 (ranniag 6 + 5 + 6 + 18 + 5 + 7 + 6 + 6 + 6 = 65, godbound 4 + 4 + 4 = 12): 231.
 Run: python Wp_claude/tests/model/test_pkg39b.py"""
 import io
 import json
@@ -51,10 +52,10 @@ S.case("labels-names", "decision 2: the shipped labels carry their names (ru) an
        [("core", "\u0411\u0430\u0437\u043e\u0432\u044b\u0435", "Core"), ("godbound", "Godbound", "Godbound"),
         ("ranniag", "\u0420\u0430\u043d\u043d\u0438\u0430\u0433", "Ranniag")])(
     lambda: [(lb.id, lb.name, lb.name_i18n["en"]) for lb in cix.index(layers(EMPTY))["sources"]])
-S.case("all", "decision 3: All + All = every entry (154 by hand); All + races = 12", (154, 154, 12))(
+S.case("all", "decision 3: All + All = every entry (231 by hand); All + races = 12", (231, 231, 12))(
     lambda: (count(EMPTY), cix.index(layers(EMPTY))["total"], count(EMPTY, kind="races")))
 S.case("ranniag-races", "decision 3: Ranniag + races = 9, Godbound + races = 3, Ranniag + trainings = 1, Ranniag + All "
-       "= 10, core + feats = 5, core + races = 0", (9, 3, 1, 10, 5, 0))(
+       "= 9 + 1 + 65 = 75, core + feats = 5, core + races = 0", (9, 3, 1, 75, 5, 0))(
     lambda: (count(EMPTY, "ranniag", "races"), count(EMPTY, "godbound", "races"), count(EMPTY, "ranniag", "trainings"),
              count(EMPTY, "ranniag"), count(EMPTY, "core", "feats"), count(EMPTY, "core", "races")))
 S.case("inherit", "decision 2: entries inherit the label of their file (Mordon -> ranniag, Toughness -> core)",
@@ -71,9 +72,11 @@ def _new_label():
     return [lb.id for lb in ix["sources"]], count(f, "homebrew", "items"), count(f, "", "items"), count(f)
 
 
-# a temp user file with a new label: the label appears last; homebrew + items = 1; All + items = 3 + 1 = 4; 155
-S.case("user-label", "decision 2: a user file with a new label -> it appears; its entry has it (1); All + items 4; 155",
-       (["core", "godbound", "ranniag", "homebrew"], 1, 4, 155))(_new_label)
+# a temp user file with a new label: the label appears last; homebrew + items = 1; All + items = 3 + 1 = 4; 232
+S.case("user-label", "decision 2: a user file with a new label -> it appears; its entry has it (1); All + items 4; 232",
+       (["core", "godbound", "ranniag", "homebrew"], 1, 4, 232))(_new_label)
+S.case("race-abilities", "decisions 3, 4: Ranniag + race abilities = 65, Godbound + race abilities = 12 (by hand)",
+       (65, 12))(lambda: (count(EMPTY, "ranniag", "race_abilities"), count(EMPTY, "godbound", "race_abilities")))
 
 
 def _conflict():
@@ -126,7 +129,7 @@ def _view():
     return len(v["rows"]), len(s.view("catalogs")["rows"]), v["kinds"] == schema.KINDS
 
 
-S.case("view", "the view catalogs takes the two filters (Ranniag + races 9; All 154)", (9, 154, True))(_view)
+S.case("view", "the view catalogs takes the two filters (Ranniag + races 9; All 231)", (9, 231, True))(_view)
 S.case("save-label", "a user file keeps its label on save (to_data writes the source field)", "homebrew")(
     lambda: cs.loads(cs.dumps(cs.load(os.path.join(user_file("keep", "items", {"id": "homebrew"}, []),
                                                    "items.json")))).source["id"])

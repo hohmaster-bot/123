@@ -8,6 +8,7 @@ of every catalog kind (shipped, override and own entries; game-module data, noth
 from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout
 
 from wp.app import ui_data
+from wp.i18n import i18n
 from wp.ui import params_logic as pl
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import Page, yes
@@ -131,7 +132,7 @@ class CatalogsPage(Page):
     module tag that disagrees with its file label is shown as a warning under the summary."""
     TAB = "catalogs"
     COLS = ("id", "name", "type", "source", "layer")
-    ACTIONS = ("effects",)
+    ACTIONS = ("buy", "add", "effects")             # package 39 P3 (decision 5): Buy / Add on every entry
 
     def __init__(self, block):
         super().__init__(block)
@@ -147,6 +148,7 @@ class CatalogsPage(Page):
         self.extra.addWidget(self.kind)
         self.extra.addStretch(1)
         self.labels = {}
+        self.table.itemSelectionChanged.connect(self.update_take)
 
     def label_text(self, tr, lb):
         key = "catalog_source." + lb.id
@@ -180,11 +182,33 @@ class CatalogsPage(Page):
             text += NEWLINE + tr("tabs_page.catalogs.warnings", n=len(ix["warnings"]),
                                list=", ".join("%s (%s / %s)" % (eid, mod, lab) for _k, eid, mod, lab in ix["warnings"]))
         self.summary.setText(text)
-        self.fill(rows, [(r.id, r.name, tr("tabs_page.catalog_kind." + r.kind), self.labels.get(r.source, r.source),
-                          tr("tabs_page.layer." + r.layer)) for r in rows])
+        races = {rid: name for rid, name, _layer in ui_data.catalog_rows(s, "races")}
+        self.fill(rows, [(r.id, self.row_name(tr, r, races), tr("tabs_page.catalog_kind." + r.kind),
+                          self.labels.get(r.source, r.source), tr("tabs_page.layer." + r.layer)) for r in rows])
+        self.update_take()
+
+    def row_name(self, tr, r, races):
+        """A race ability shows its race (decision 4: the field race names it)."""
+        race = r.entry.get("race") if r.kind == "race_abilities" else None
+        return tr("tabs_page.catalogs.of_race", name=r.name, race=races.get(race, race)) if race else r.name
+
+    def update_take(self):
+        """Buy / Add are greyed with the reason on hover when the selected entry cannot be taken (a dry run)."""
+        row = self.selected()
+        offer = ui_data.catalog_offer(self.session, row.kind, row.id) if row is not None and self.session else {}
+        lang = self.block.win.lang() if self.block.win is not None else "ru"
+        for key in ("buy", "add"):
+            refusal = offer.get(key, True) if row is not None else True
+            self.buttons[key].setEnabled(refusal is None)
+            self.buttons[key].setToolTip(i18n.text_for(refusal, lang) if refusal not in (None, True) else "")
 
     def act(self, key):
         row = self.selected()
-        if row is None or row.kind not in ui_data.effect_catalog_kinds():
+        if row is None:
+            return None
+        if key in ("buy", "add"):
+            p = ui_data.take_params(self.session, row.kind, row.id)
+            return None if p is None else self.run("catalog_" + key, **p)
+        if row.kind not in ui_data.effect_catalog_kinds():
             return None
         return self.open_effects(catalog=(row.kind, row.id))

@@ -79,3 +79,15 @@
 - The catalog window has two filters that work together: SOURCE ("All" + every label found in the loaded files, built
   from the files, never a hand-kept list) and TYPE ("All" + every catalog kind). Example: "Ранниаг" + races = the 9
   races of the file ranniag.json; "All" + "All" = every entry (154 shipped in package 39 P2).
+
+## Buy and Add [OWNER, package 39, decision 5; D38]
+- Every catalog entry a character can hold has two buttons. "Купить" (Buy) pays its price and checks its conditions
+  (needs, limits, unlock); "Добавить" (Add) is free with no conditions, the journal says "added free". Both are
+  commands (journal, undo). Buy is greyed with the reason on hover when the entry has no price or a condition fails.
+- Prices are training points: race abilities (price), feats (cost), trainings (price per unit; one unit per Buy). Any
+  other currency only if the entry data names it (none does yet: items, statuses, skills, races are Add only).
+- The source of what was taken is recorded as usual: a race ability race:<its race>, anything else catalog:<id>.
+- Kinds a character takes: feats, race abilities, trainings, items, statuses, skills, races (Add a race = take it;
+  a character with a race changes it in the Race tab). Tests: Add Mordon type 5 alone -> that ability only, training
+  unchanged; Add type 5 then Buy its buy-out (500): training 2000 -> 1500; 400 training -> refused; Add Toughness ->
+  HP + max(3, level).

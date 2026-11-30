@@ -2,14 +2,16 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (879)
+## Нет в ru.json (888)
 
-### catalog (108)
+### catalog (117)
+- `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
 - `catalog.field.activation_day`
 - `catalog.field.activation_decade`
 - `catalog.field.attack_kind`
+- `catalog.field.auto`
 - `catalog.field.bab_growth`
 - `catalog.field.base_slot_cost`
 - `catalog.field.basic`
@@ -45,9 +47,11 @@
 - `catalog.field.flags`
 - `catalog.field.full_ticks`
 - `catalog.field.granted_maneuvers`
+- `catalog.field.grants_feats`
 - `catalog.field.groups`
 - `catalog.field.hands`
 - `catalog.field.hardness`
+- `catalog.field.held_by`
 - `catalog.field.hit_die`
 - `catalog.field.hp`
 - `catalog.field.id`
@@ -61,6 +65,7 @@
 - `catalog.field.name`
 - `catalog.field.name_en`
 - `catalog.field.name_i18n`
+- `catalog.field.needs`
 - `catalog.field.needs_flight`
 - `catalog.field.no_parry`
 - `catalog.field.node`
@@ -75,6 +80,7 @@
 - `catalog.field.qualification`
 - `catalog.field.qualification_n`
 - `catalog.field.quantity`
+- `catalog.field.race`
 - `catalog.field.range_ft`
 - `catalog.field.rerolls`
 - `catalog.field.sample`
@@ -97,6 +103,8 @@
 - `catalog.field.tags`
 - `catalog.field.temp_hp_stacks`
 - `catalog.field.touch_bonus`
+- `catalog.field.triggers`
+- `catalog.field.usage`
 - `catalog.field.variable`
 - `catalog.field.weight`
 - `catalog.field.weight_l`
@@ -107,6 +115,7 @@
 - `catalog.kind.drive_types`
 - `catalog.kind.feats`
 - `catalog.kind.items`
+- `catalog.kind.race_abilities`
 - `catalog.kind.races`
 - `catalog.kind.skills`
 - `catalog.kind.spells`
@@ -907,14 +916,16 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (678)
+## Нет в en.json (687)
 
-### catalog (108)
+### catalog (117)
+- `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
 - `catalog.field.activation_day`
 - `catalog.field.activation_decade`
 - `catalog.field.attack_kind`
+- `catalog.field.auto`
 - `catalog.field.bab_growth`
 - `catalog.field.base_slot_cost`
 - `catalog.field.basic`
@@ -950,9 +961,11 @@
 - `catalog.field.flags`
 - `catalog.field.full_ticks`
 - `catalog.field.granted_maneuvers`
+- `catalog.field.grants_feats`
 - `catalog.field.groups`
 - `catalog.field.hands`
 - `catalog.field.hardness`
+- `catalog.field.held_by`
 - `catalog.field.hit_die`
 - `catalog.field.hp`
 - `catalog.field.id`
@@ -966,6 +979,7 @@
 - `catalog.field.name`
 - `catalog.field.name_en`
 - `catalog.field.name_i18n`
+- `catalog.field.needs`
 - `catalog.field.needs_flight`
 - `catalog.field.no_parry`
 - `catalog.field.node`
@@ -980,6 +994,7 @@
 - `catalog.field.qualification`
 - `catalog.field.qualification_n`
 - `catalog.field.quantity`
+- `catalog.field.race`
 - `catalog.field.range_ft`
 - `catalog.field.rerolls`
 - `catalog.field.sample`
@@ -1002,6 +1017,8 @@
 - `catalog.field.tags`
 - `catalog.field.temp_hp_stacks`
 - `catalog.field.touch_bonus`
+- `catalog.field.triggers`
+- `catalog.field.usage`
 - `catalog.field.variable`
 - `catalog.field.weight`
 - `catalog.field.weight_l`
@@ -1012,6 +1029,7 @@
 - `catalog.kind.drive_types`
 - `catalog.kind.feats`
 - `catalog.kind.items`
+- `catalog.kind.race_abilities`
 - `catalog.kind.races`
 - `catalog.kind.skills`
 - `catalog.kind.spells`
@@ -1607,7 +1625,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (595)
+## Лишние ключи (нигде не нужны) (599)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -2043,6 +2061,7 @@
 - `tabs_page.catalog_kind.drive_types`
 - `tabs_page.catalog_kind.feats`
 - `tabs_page.catalog_kind.items`
+- `tabs_page.catalog_kind.race_abilities`
 - `tabs_page.catalog_kind.races`
 - `tabs_page.catalog_kind.skills`
 - `tabs_page.catalog_kind.spells`
@@ -2050,10 +2069,13 @@
 - `tabs_page.catalog_kind.trainings`
 - `tabs_page.catalog_kind.weapon_groups`
 - `tabs_page.catalog_kind.weapons`
+- `tabs_page.catalogs.add`
 - `tabs_page.catalogs.all_sources`
 - `tabs_page.catalogs.all_types`
+- `tabs_page.catalogs.buy`
 - `tabs_page.catalogs.effects`
 - `tabs_page.catalogs.empty`
+- `tabs_page.catalogs.of_race`
 - `tabs_page.catalogs.summary`
 - `tabs_page.catalogs.warnings`
 - `tabs_page.col.bonus`

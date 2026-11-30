@@ -10,6 +10,8 @@
   "effect_change": {"form": "map?", "index": "int"},
   "effect_remove": {"index": "int"},
   "buy_training": {"training": "map?", "units": "int"},
+  "catalog_buy": {"kind": "str", "entry": "map?", "grants": "list", "sub": "str"},
+  "catalog_add": {"kind": "str", "entry": "map?", "grants": "list", "sub": "str"},
   "change_race": {"race": "map?", "confirm": "bool"},
   "set_attack_source": {"kind": "str", "source": "str"},
   "source_edit": {"name": "str?", "value": "int?"},

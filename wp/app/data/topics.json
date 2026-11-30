@@ -548,6 +548,7 @@
    "maneuvers",
    "statuses",
    "sheet",
+   "rest",
    "log"
   ],
   "set_class": [
@@ -819,6 +820,12 @@
    "all"
   ],
   "effect_remove": [
+   "all"
+  ],
+  "catalog_buy": [
+   "all"
+  ],
+  "catalog_add": [
    "all"
   ]
  }

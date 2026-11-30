@@ -43,11 +43,46 @@ def catalog_index(session, source="", kind="", text=""):
 
 
 def catalog_entry(session, kind, eid):
-    """One catalog entry as a plain dict (the race tab gives it to take_race / change_race), or None."""
+    """One catalog entry as a plain dict (the race tab gives it to take_race / change_race), or None. Package 39: a
+    race comes with its abilities resolved from the race_abilities catalog (wp/catalog/race_catalog.py)."""
     for e, _layer in cs.merged(session.catalog(kind)):
         if e["id"] == eid:
+            if kind == "races":
+                from wp.catalog import race_catalog as rcat
+                return rcat.resolve(e, rcat.by_id(session.catalog(rcat.KIND)))
             return json.loads(json.dumps(e))
     return None
+
+
+def take_params(session, kind, eid):
+    """The parameters of catalog_buy / catalog_add for one entry (package 39): {"kind", "entry", "grants"} (grants =
+    the catalog feats a race ability grants for free), or None when the entry is gone."""
+    entry = catalog_entry(session, kind, eid)
+    if entry is None:
+        return None
+    wanted = entry.get("grants_feats", ()) if kind == "race_abilities" else ()
+    grants = [catalog_entry(session, "feats", f) for f in wanted]
+    return {"kind": kind, "entry": entry, "grants": [g for g in grants if g]}
+
+
+def catalog_offer(session, kind, eid):
+    """Can the open character Buy / Add the entry? {"buy": None or the refusal, "add": ...} by a dry run of the two
+    commands (pure functions: nothing is stored). A refusal has .reason and .params (i18n.text_for gives its text)."""
+    from wp.catalog import schema
+    from wp.commands import CommandError, dispatch
+    ch = session.character
+    out = {}
+    for key in ("buy", "add"):
+        p = take_params(session, kind, eid) if ch is not None and kind in schema.TAKE else None
+        if p is None:
+            out[key] = CommandError("not taken", "kind_not_taken", values=(kind,))
+            continue
+        try:
+            dispatch(ch, "catalog_" + key, **p)
+            out[key] = None
+        except CommandError as e:
+            out[key] = e
+    return out
 
 
 def race_grants(session, aid):

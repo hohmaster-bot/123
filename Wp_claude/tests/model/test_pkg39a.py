@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import Suite  # noqa: E402
 
+from wp.catalog import race_catalog as rcat  # noqa: E402
 from wp.catalog import store as cs  # noqa: E402
 from wp.commands import dispatch  # noqa: E402
 from wp.model import fight_comfort as fc  # noqa: E402
@@ -18,7 +19,7 @@ from wp.model.character import Character  # noqa: E402
 from wp.rules_data import rules as rd  # noqa: E402
 
 S = Suite("test_pkg39a")
-RACES = {e["id"]: json.loads(json.dumps(e)) for e in cs.load_shipped("races").entries}
+RACES = rcat.shipped()    # package 39: abilities resolved from race_abilities
 
 
 def run(ch, *steps):

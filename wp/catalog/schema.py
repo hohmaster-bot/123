@@ -21,6 +21,14 @@ SCHEMAS = _load()
 KINDS = tuple(SCHEMAS)
 
 
+def _take(path=PATH):
+    with io.open(path, encoding="utf-8") as f:
+        return dict(json.load(f).get("take", {}))
+
+
+TAKE = _take()                         # package 39: kind -> {"price": field in training points} (Buy / Add)
+
+
 def _is(value, t):
     if t == "any":
         return True

@@ -31,8 +31,8 @@ QAPP = QApplication.instance() or QApplication([])
 TMP = tempfile.mkdtemp(prefix="wp_p38a_")
 SHOTS = os.path.join(HERE, "..", "ui_shots")
 REF = "feat:goddess_of_humanity:ally_reroll"
-_A = next(a for e in cs.load_shipped("races").entries if e["id"] == "mordon" for a in e["abilities"]
-          if a["id"] == "goddess_of_humanity")
+_A = next(e for e in cs.load_shipped("race_abilities").entries   # package 39: race abilities are entries
+          if e["id"] == "goddess_of_humanity")
 SOURCE, RNAME = _A["name"], _A["rerolls"][0]["name"]
 
 

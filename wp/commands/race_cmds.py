@@ -51,8 +51,9 @@ def change_race(ch, race=None, confirm=False):
                   {"race": entry["id"], "removed": tuple(oid for _c, oid, _n in gone)})
 
 
-def _granted(ch, a, entries):
-    """The free feats an ability grants (package 38): catalog copies, cost 0, held by the ability."""
+def _granted(ch, a, entries, rid=None):
+    """The free feats an ability grants (package 38): catalog copies, cost 0, held by the ability. Package 39: rid =
+    the race of the ability when it is taken from the catalog (else the character's race)."""
     from wp.catalog import feats_catalog as fcat
     have, out = {f.fid for f in ch.feats}, []
     for fid in a.get("grants_feats", ()):
@@ -63,7 +64,7 @@ def _granted(ch, a, entries):
             raise CommandError("the feat %s of %s is not given" % (fid, a["id"]), "grant_entry_needed",
                                values=(fid, a["id"]))
         t = fcat.from_entries([e]).templates[0]
-        out.append(Feat(fid=fid, title=t.name, flags=t.flags, source=races.source_of(ch.race_id), cost=0,
+        out.append(Feat(fid=fid, title=t.name, flags=t.flags, source=races.source_of(rid or ch.race_id), cost=0,
                         effects=t.effects, granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance,
                         rerolls=t.rerolls,
                         held_by="feat:" + a["id"]))

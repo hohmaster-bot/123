@@ -17,7 +17,7 @@ CHARACTER = (("feats", "fid", ("effects",)), ("items", "iid", ("effects_off", "e
              ("statuses", "sid", ("effects",)), ("quirks", "kid", ("effects",)), ("trainings", "tid", ("effects",)),
              ("injuries", "jid", ("effects",)))
 CATALOG_KINDS = {"feats": ("effects",), "items": ("effects_off", "effects_on"), "statuses": ("effects",),
-                 "trainings": ("effects",)}           # race abilities keep their effects inside the race entry
+                 "trainings": ("effects",), "race_abilities": ("effects",)}   # package 39: race abilities are entries
 BTYPES = (bo.FLAT,) + tuple(sorted(t for t in bo.TYPES if t != bo.FLAT))
 COMMAND = {"add": "effect_add", "change": "effect_change", "remove": "effect_remove"}
 

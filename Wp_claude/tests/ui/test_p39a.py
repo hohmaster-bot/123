@@ -11,6 +11,9 @@ sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import Suite  # noqa: E402
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+FONTS = os.path.join(os.environ.get("WINDIR", "C:\\Windows"), "Fonts")
+if os.path.isdir(FONTS):
+    os.environ.setdefault("QT_QPA_FONTDIR", FONTS)
 try:
     from PySide6.QtWidgets import QApplication
 except ImportError:

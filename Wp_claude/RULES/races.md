@@ -73,3 +73,12 @@ weapon group or module is written in code: a race is catalog data (kind races), 
 - Mordon type 3 Banner of Blood: comfort per fight 1 less and at most 3, exactly like Wall of Bones (the same two
   const effects); its buy-out (400 training) gives the normal comfort per fight back. Tests: |morale| 2 -> 0, 5 -> 3;
   bought out 2 -> 1, 5 -> 4.
+
+## Package 39 [OWNER, decision 4]
+- Every race ability is its own catalog entry (type "race abilities", file race_abilities/<module>.json of the same
+  source as its race; field race = the race id, shown in the catalog list). The race entry lists its abilities by
+  reference. No number or text of an ability changed in the move (77 abilities: Ranniag 65, Godbound 12).
+- The player takes all abilities of a race (taking the race, as before) or only the ones he wants from the catalog
+  (e.g. only Mordon type 5); abilities of another race may be taken too (Copying / Universality). A taken ability has
+  the source race:<its race>; changing the own race removes only what has the old race source.
+- Old saved characters load unchanged: a taken race keeps its snapshot with the abilities as they were.

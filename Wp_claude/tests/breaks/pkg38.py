@@ -9,6 +9,7 @@ UI5 = ("ui/test_p38c.py",)
 R = ("model/test_races37.py",)
 FEATS = "wp/catalog/data/feats.json"
 RAN = "wp/catalog/data/races/ranniag.json"
+RAN_AB = "wp/catalog/data/race_abilities/ranniag.json"   # package 39 P3: the abilities moved here
 CONST = "wp/rules_data/constants.json"
 
 ENTRIES = [
@@ -57,11 +58,11 @@ ENTRIES = [
          rule="decision 2: Toughness = max(3, Hit Dice)"),
     dict(id="p38-data-endurance", file=FEATS, old='"situational": "vs suffocation damage"', new='"note": "x"',
          suites=M, rule="decision 3: Endurance is situational on Fort (never in the total)"),
-    dict(id="p38-data-wall-grant", file=RAN, old='"grants_feats": [\n      "toughness"\n     ]', new='"grants_feats": []', suites=M,
+    dict(id="p38-data-wall-grant", file=RAN_AB, old='"grants_feats": [\n    "toughness"\n   ]', new='"grants_feats": []', suites=M,
          rule="decision 1: Wall of Bones grants Toughness"),
-    dict(id="p38-data-wall-minus", file=RAN,          # package 39 P1: unique again (Banner of Blood has it too)
-         old='"status_tag:bleeding"\n      },\n      {\n       "target": "const:comfort.fight_minus",\n       "value": 1',
-         new='"status_tag:bleeding"\n      },\n      {\n       "target": "const:comfort.fight_minus",\n       "value": 0', suites=M,
+    dict(id="p38-data-wall-minus", file=RAN_AB,          # package 39 P1: unique again (Banner of Blood has it too)
+         old='"status_tag:bleeding"\n    },\n    {\n     "target": "const:comfort.fight_minus",\n     "value": 1',
+         new='"status_tag:bleeding"\n    },\n    {\n     "target": "const:comfort.fight_minus",\n     "value": 0', suites=M,
          rule="decision 5: Mordon comfort per fight 1 less"),
     dict(id="p38-data-cap", file=CONST, old='{"id": "comfort.fight_cap", "value": 5,',
          new='{"id": "comfort.fight_cap", "value": 4,', suites=M, rule="decision 5: the cap 5 is rule data"),
@@ -96,8 +97,8 @@ ENTRIES = [
     dict(id="p38-ui-command-label", file="wp/ui/status_blocks.py", old="        if own != key:\n            return own",
          new="        if False:\n            return own", suites=UI3,
          rule="decision 5: the comfort button names the comfort it gives"),
-    dict(id="p38-data-m5-reroll", file=RAN, old='"recharge": "long_rest"\n      }\n     ]',
-         new='"recharge": "combat_start"\n      }\n     ]', suites=M3,
+    dict(id="p38-data-m5-reroll", file=RAN_AB, old='"recharge": "long_rest"\n    }\n   ]',
+         new='"recharge": "combat_start"\n    }\n   ]', suites=M3,
          rule="decision 6: the Mordon reroll comes back with the long rest"),
     # ------------------------------------------------------------ P4 "!" notes
     dict(id="p38-note-target", file="wp/settings/notes.py",

@@ -1,0 +1,1088 @@
+{
+ "format": "wipefinder.character",
+ "version": 1,
+ "character": {
+  "_t": "Character",
+  "level": 1,
+  "bab": 0,
+  "abilities": {
+   "_dict": [
+    [
+     "str",
+     {
+      "_t": "Ability",
+      "base": 10,
+      "race": 0,
+      "bonuses": [],
+      "damage": 0,
+      "permanent": 0
+     }
+    ],
+    [
+     "dex",
+     {
+      "_t": "Ability",
+      "base": 10,
+      "race": 0,
+      "bonuses": [],
+      "damage": 0,
+      "permanent": 0
+     }
+    ],
+    [
+     "con",
+     {
+      "_t": "Ability",
+      "base": 10,
+      "race": 0,
+      "bonuses": [],
+      "damage": 0,
+      "permanent": 0
+     }
+    ],
+    [
+     "int",
+     {
+      "_t": "Ability",
+      "base": 10,
+      "race": 0,
+      "bonuses": [],
+      "damage": 0,
+      "permanent": 0
+     }
+    ],
+    [
+     "wis",
+     {
+      "_t": "Ability",
+      "base": 10,
+      "race": 0,
+      "bonuses": [],
+      "damage": 0,
+      "permanent": 0
+     }
+    ],
+    [
+     "cha",
+     {
+      "_t": "Ability",
+      "base": 10,
+      "race": 0,
+      "bonuses": [],
+      "damage": 0,
+      "permanent": 0
+     }
+    ]
+   ]
+  },
+  "hp_rolls": [
+   8
+  ],
+  "hit_die": 8,
+  "hp_race": 0,
+  "hp_bonus": 0,
+  "hp_current": 8,
+  "temp_hp": 0,
+  "temp_hp_spent": 0,
+  "journal_notes": 0,
+  "balance_current": 0,
+  "balance_bonus": 0,
+  "balance_regen_bonus": 0,
+  "bp_current": 0,
+  "bp_bonus": 0,
+  "spirit_current": 0,
+  "spirit_bonuses": [],
+  "mana": {
+   "_t": "Pool",
+   "current": 0,
+   "max": 0
+  },
+  "mana_enabled": false,
+  "caster": null,
+  "divine_slots": false,
+  "spell_failure_mode": "",
+  "slots": {
+   "_dict": []
+  },
+  "resources": {
+   "_dict": []
+  },
+  "charges": [],
+  "comfort_current": 0,
+  "comfort_bonus": 0,
+  "attention": 0,
+  "attention_course": 0,
+  "drives": [],
+  "quests": [],
+  "stories": [],
+  "courts": [],
+  "quirks": [],
+  "lenses": [],
+  "templates": [],
+  "base_points_tenths": 0,
+  "pain": [],
+  "pain_profile": {
+   "_t": "PainProfile",
+   "cap": 8,
+   "ignores_pain": false,
+   "no_penalty": false,
+   "damage_per_pain": 0,
+   "penalty_per_pain": 1
+  },
+  "trauma": 0,
+  "overload": 0,
+  "absorbers": [],
+  "statuses": [],
+  "injuries": [],
+  "injury_counter": 0,
+  "negative_state": null,
+  "traits": {
+   "_t": "NegativeTraits",
+   "diehard": false,
+   "diehard_hp_loss": 0,
+   "auto_stabilize": false
+  },
+  "in_combat": false,
+  "morale_scale": 0,
+  "combat_morale_peak": 0,
+  "items": [],
+  "weapons": [],
+  "skills": [],
+  "feats": [
+   {
+    "_t": "Feat",
+    "fid": "race_mordon",
+    "title": "\u041c\u043e\u0440\u0434\u043e\u043d",
+    "flags": [],
+    "source": "race:mordon",
+    "cost": 0,
+    "condition_tag": "none",
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "stat:int",
+      "value": -2,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "hp_max",
+      "value": 8,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "stat:str",
+      "value": 2,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "manual:Mordon +2 Str",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "stat:dex",
+      "value": 2,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "manual:Mordon +2 Dex",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "stat:con",
+      "value": 2,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "manual:Mordon +2 Con",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "stat:int",
+      "value": 2,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "manual:Mordon +2 Int",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "stat:wis",
+      "value": 2,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "manual:Mordon +2 Wis",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "stat:cha",
+      "value": 2,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "manual:Mordon +2 Cha",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "triggers": [],
+    "rerolls": [],
+    "held_by": "",
+    "held_kept": true,
+    "text": "Languages: choose two languages of the region (add them by hand).",
+    "needs": "",
+    "usage": null,
+    "granted_maneuvers": [],
+    "is_stance": false,
+    "cost_reactions": 0
+   },
+   {
+    "_t": "Feat",
+    "fid": "any_stat",
+    "title": "+2 \u043a \u043b\u044e\u0431\u043e\u0439",
+    "flags": [],
+    "source": "race:mordon",
+    "cost": 0,
+    "condition_tag": "none",
+    "effects": [],
+    "triggers": [],
+    "rerolls": [],
+    "held_by": "",
+    "held_kept": true,
+    "text": "+2 to any characteristic: tick ONE box 'Mordon +2 ...'.",
+    "needs": "",
+    "usage": null,
+    "granted_maneuvers": [],
+    "is_stance": false,
+    "cost_reactions": 0
+   },
+   {
+    "_t": "Feat",
+    "fid": "blood_cleansing",
+    "title": "\u041e\u0447\u0438\u0449\u0435\u043d\u0438\u0435 \u043a\u0440\u043e\u0432\u0438",
+    "flags": [],
+    "source": "race:mordon",
+    "cost": 0,
+    "condition_tag": "none",
+    "effects": [],
+    "triggers": [],
+    "rerolls": [],
+    "held_by": "",
+    "held_kept": true,
+    "text": "If a negative status affects them they may lose 4 HP to shorten it by 1 round (by hand).",
+    "needs": "",
+    "usage": null,
+    "granted_maneuvers": [],
+    "is_stance": false,
+    "cost_reactions": 0
+   },
+   {
+    "_t": "Feat",
+    "fid": "midnight_instinct",
+    "title": "\u041f\u043e\u043b\u0443\u043d\u043e\u0447\u043d\u044b\u0439 \u0438\u043d\u0441\u0442\u0438\u043d\u043a\u0442",
+    "flags": [],
+    "source": "race:mordon",
+    "cost": 0,
+    "condition_tag": "none",
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "dex_loss_cells",
+      "value": -1,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [
+       "7",
+       "8",
+       "9"
+      ],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "triggers": [],
+    "rerolls": [],
+    "held_by": "",
+    "held_kept": true,
+    "text": "Keep the dodge bonus against melee attacks from behind (the back cells do not lose Dex); sense an aggressive creature within 120 ft.",
+    "needs": "",
+    "usage": null,
+    "granted_maneuvers": [],
+    "is_stance": false,
+    "cost_reactions": 0
+   },
+   {
+    "_t": "Feat",
+    "fid": "red_sun_sight_mordon",
+    "title": "\u0417\u0440\u0435\u043d\u0438\u0435 \u043a\u0440\u0430\u0441\u043d\u043e\u0433\u043e \u0441\u043e\u043b\u043d\u0446\u0430",
+    "flags": [],
+    "source": "race:mordon",
+    "cost": 0,
+    "condition_tag": "none",
+    "effects": [],
+    "triggers": [],
+    "rerolls": [],
+    "held_by": "",
+    "held_kept": true,
+    "text": "Darkvision 60 ft, colours at half that distance. Cannot be blinded or dazzled.",
+    "needs": "",
+    "usage": null,
+    "granted_maneuvers": [],
+    "is_stance": false,
+    "cost_reactions": 0
+   },
+   {
+    "_t": "Feat",
+    "fid": "survival_history",
+    "title": "\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0432\u044b\u0436\u0438\u0432\u0430\u043d\u0438\u044f",
+    "flags": [],
+    "source": "race:mordon",
+    "cost": 0,
+    "condition_tag": "none",
+    "effects": [],
+    "triggers": [],
+    "rerolls": [],
+    "held_by": "",
+    "held_kept": true,
+    "text": "Roll 1d20 when taking the race (outside the program): 1-5 type 1, 6-10 type 2, 11-14 type 3, 15-16 type 4, 17-18 type 5, 19-20 type 6; then take that history.",
+    "needs": "",
+    "usage": null,
+    "granted_maneuvers": [],
+    "is_stance": false,
+    "cost_reactions": 0
+   },
+   {
+    "_t": "Feat",
+    "fid": "golden_grandeur",
+    "title": "\u0417\u043e\u043b\u043e\u0442\u043e\u0435 \u0432\u0435\u043b\u0438\u0447\u0438\u0435",
+    "flags": [],
+    "source": "race:mordon",
+    "cost": 0,
+    "condition_tag": "none",
+    "effects": [],
+    "triggers": [],
+    "rerolls": [],
+    "held_by": "",
+    "held_kept": true,
+    "text": "Up to 5000 MZ on jewellery worn constantly: per 1000 MZ an extra history roll (duplicates ignored). Take the extra history and set its 'held by' to the jewellery item: if the jewellery is lost the history is 'not backed'; paid-off drawbacks are remembered.",
+    "needs": "",
+    "usage": null,
+    "granted_maneuvers": [],
+    "is_stance": false,
+    "cost_reactions": 0
+   },
+   {
+    "_t": "Feat",
+    "fid": "wall_of_bones",
+    "title": "\u0421\u0442\u0435\u043d\u0430 \u043a\u043e\u0441\u0442\u0435\u0439",
+    "flags": [],
+    "source": "race:mordon",
+    "cost": 0,
+    "condition_tag": "none",
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "stat:con",
+      "value": 2,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "cmd",
+      "value": -4,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "pain_penalty_per_pain",
+      "value": -1,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "reminder:bleeding_x2",
+      "value": 1,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "status_tag:bleeding",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "const:comfort.fight_minus",
+      "value": 1,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "const:comfort.fight_max",
+      "value": -1,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "triggers": [],
+    "rerolls": [],
+    "held_by": "",
+    "held_kept": true,
+    "text": "+2 Con, the feat Toughness for free (added and linked here), no wound penalty (no pain penalty; pain and OT still accrue); drawbacks: -4 CMD, bleeding hits x2 (a reminder while a bleeding status is on: the player sets the bleeding himself), comfort per fight 1 less and at most 3.",
+    "needs": "",
+    "usage": null,
+    "granted_maneuvers": [],
+    "is_stance": false,
+    "cost_reactions": 0
+   },
+   {
+    "_t": "Feat",
+    "fid": "toughness",
+    "title": "\u0416\u0438\u0432\u0443\u0447\u0435\u0441\u0442\u044c",
+    "flags": [],
+    "source": "race:mordon",
+    "cost": 0,
+    "condition_tag": "none",
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "hp_max",
+      "value": "max(3, level)",
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "triggers": [],
+    "rerolls": [],
+    "held_by": "feat:wall_of_bones",
+    "held_kept": true,
+    "text": "",
+    "needs": "",
+    "usage": null,
+    "granted_maneuvers": [],
+    "is_stance": false,
+    "cost_reactions": 0
+   },
+   {
+    "_t": "Feat",
+    "fid": "goddess_of_humanity",
+    "title": "\u0411\u043e\u0433\u0438\u043d\u044f \u0447\u0435\u043b\u043e\u0432\u0435\u0447\u043d\u043e\u0441\u0442\u0438",
+    "flags": [],
+    "source": "race:mordon",
+    "cost": 0,
+    "condition_tag": "none",
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "stat:wis",
+      "value": 2,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     },
+     {
+      "_t": "Effect",
+      "target": "attack",
+      "value": -4,
+      "btype": "flat",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "in_combat&charges_left:feat:goddess_of_humanity",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "triggers": [],
+    "rerolls": [
+     {
+      "_t": "Reroll",
+      "rrid": "ally_reroll",
+      "name": "\u041f\u0435\u0440\u0435\u0431\u0440\u043e\u0441 d20 \u0441\u043e\u044e\u0437\u043d\u0438\u043a\u0443",
+      "charges_max": 1,
+      "charges_current": 1,
+      "recharge": "long_rest"
+     }
+    ],
+    "held_by": "",
+    "held_kept": true,
+    "text": "+2 Wis; allies may reroll one d20 once (its own charge: 1, back after the long rest; the Rerolls block); out of combat once per short rest 10 HP to each ally; +2 caster level for divine magic; drawback: -4 on the first five attacks of each combat: 5 charges, spend one per attack; the -4 counts in combat while a charge is left; the charges come back at the start of every combat.",
+    "needs": "",
+    "usage": {
+     "_t": "Usage",
+     "charges_max": 5,
+     "charges_current": 5,
+     "recharge": "combat_start",
+     "cooldown_rounds": 0,
+     "cooldown_current": 0
+    },
+    "granted_maneuvers": [],
+    "is_stance": false,
+    "cost_reactions": 0
+   }
+  ],
+  "attacks": [],
+  "maneuvers": [],
+  "pools": [],
+  "rules_settings": {
+   "_t": "RulesSettings",
+   "ignore_pain": false,
+   "ignore_negative_morale": false,
+   "speed_multiplier": 1,
+   "rest_regen_multiplier": 1,
+   "rest_regen_bonus": 0,
+   "hp_regen_per_tick": 0,
+   "overload_enabled": true,
+   "log_limit": 0,
+   "iterative_step": -5,
+   "ranged_attack_stat": "dex",
+   "ranged_damage_stat": "none",
+   "ranged_damage_mult": 1,
+   "thrown_attack_stat": "dex",
+   "thrown_damage_stat": "str",
+   "thrown_damage_mult": 1,
+   "damage_order": [
+    "percent",
+    "flat",
+    "modifier"
+   ],
+   "constants": {
+    "_dict": []
+   }
+  },
+  "char_settings": {
+   "_dict": []
+  },
+  "balance_cap_hits": 0,
+  "balance_cap_start": null,
+  "ov": 0,
+  "languages": [],
+  "reactions": 1,
+  "reactions_current": null,
+  "actions_current": null,
+  "seeds": [],
+  "spells": [],
+  "professionalism_bought": false,
+  "shield_grade": "none",
+  "armor_grade": "none",
+  "training": 2000,
+  "base_slots": 5,
+  "size": "medium",
+  "base_speed": 25,
+  "save_base": {
+   "_dict": [
+    [
+     "fort",
+     0
+    ],
+    [
+     "ref",
+     0
+    ],
+    [
+     "will",
+     0
+    ]
+   ]
+  },
+  "save_stats": {
+   "_dict": [
+    [
+     "fort",
+     "con"
+    ],
+    [
+     "ref",
+     "dex"
+    ],
+    [
+     "will",
+     "wis"
+    ]
+   ]
+  },
+  "active_stance": null,
+  "ignore_bag_weight": false,
+  "log": [
+   {
+    "_t": "LogEntry",
+    "seq": 1,
+    "command": "take_race",
+    "kind": "other",
+    "params": {
+     "_dict": [
+      [
+       "race",
+       {
+        "_dict": [
+         [
+          "id",
+          "mordon"
+         ],
+         [
+          "name",
+          "\u041c\u043e\u0440\u0434\u043e\u043d"
+         ],
+         [
+          "name_en",
+          "Mordon"
+         ],
+         [
+          "module",
+          "ranniag"
+         ],
+         [
+          "type_tags",
+          [
+           "humanoid",
+           "human"
+          ]
+         ],
+         [
+          "speed",
+          25
+         ],
+         [
+          "effects",
+          [
+           2,
+           2,
+           3,
+           3,
+           3,
+           3,
+           3,
+           3
+          ]
+         ],
+         [
+          "abilities",
+          [
+           4,
+           4,
+           5,
+           4,
+           4,
+           7,
+           6,
+           7,
+           7,
+           6,
+           7,
+           6,
+           7,
+           8,
+           7,
+           7,
+           7,
+           4
+          ]
+         ],
+         [
+          "languages",
+          []
+         ],
+         [
+          "text",
+          "Languages: choose two languages of the region (add them by hand)."
+         ]
+        ]
+       }
+      ]
+     ]
+    },
+    "result": {
+     "_dict": [
+      [
+       "race",
+       "mordon"
+      ]
+     ]
+    },
+    "round": 0,
+    "at": ""
+   },
+   {
+    "_t": "LogEntry",
+    "seq": 2,
+    "command": "buy_race_ability",
+    "kind": "other",
+    "params": {
+     "_dict": [
+      [
+       "aid",
+       "wall_of_bones"
+      ],
+      [
+       "feats",
+       [
+        {
+         "_dict": [
+          [
+           "id",
+           "toughness"
+          ],
+          [
+           "name",
+           "\u0416\u0438\u0432\u0443\u0447\u0435\u0441\u0442\u044c"
+          ],
+          [
+           "sample",
+           false
+          ],
+          [
+           "name_en",
+           "Toughness"
+          ],
+          [
+           "cost",
+           200
+          ],
+          [
+           "module",
+           "core"
+          ],
+          [
+           "desc",
+           "+3 HP; for every Hit Die beyond 3, +1 HP: HP bonus = max(3, Hit Dice); Hit Dice = the character level."
+          ],
+          [
+           "effects",
+           1
+          ]
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "result": {
+     "_dict": [
+      [
+       "cost",
+       0
+      ]
+     ]
+    },
+    "round": 0,
+    "at": ""
+   },
+   {
+    "_t": "LogEntry",
+    "seq": 3,
+    "command": "buy_race_ability",
+    "kind": "other",
+    "params": {
+     "_dict": [
+      [
+       "aid",
+       "goddess_of_humanity"
+      ]
+     ]
+    },
+    "result": {
+     "_dict": [
+      [
+       "cost",
+       0
+      ]
+     ]
+    },
+    "round": 0,
+    "at": ""
+   }
+  ],
+  "log_seq": 3,
+  "combat_round": 0,
+  "iterative_count": 0,
+  "class_id": "",
+  "class_info": null,
+  "bab_override": null,
+  "save_override": {
+   "_dict": []
+  },
+  "attack_sources": {
+   "_dict": []
+  },
+  "favorites": [],
+  "xp_log": [],
+  "xp_counter": 0,
+  "level_history": [],
+  "source_rows": [],
+  "manual_conditions": [],
+  "trigger_notes": [],
+  "trigger_counter": 0,
+  "race_id": "mordon",
+  "race_info": "{\"_languages_given\": [], \"abilities\": [{\"id\": \"any_stat\", \"name\": \"+2 \u043a \u043b\u044e\u0431\u043e\u0439\", \"name_en\": \"Any +2\", \"text\": \"+2 to any characteristic: tick ONE box 'Mordon +2 ...'.\"}, {\"id\": \"blood_cleansing\", \"name\": \"\u041e\u0447\u0438\u0449\u0435\u043d\u0438\u0435 \u043a\u0440\u043e\u0432\u0438\", \"name_en\": \"Blood cleansing\", \"text\": \"If a negative status affects them they may lose 4 HP to shorten it by 1 round (by hand).\"}, {\"effects\": [{\"cells\": [\"7\", \"8\", \"9\"], \"target\": \"dex_loss_cells\", \"value\": -1}], \"id\": \"midnight_instinct\", \"name\": \"\u041f\u043e\u043b\u0443\u043d\u043e\u0447\u043d\u044b\u0439 \u0438\u043d\u0441\u0442\u0438\u043d\u043a\u0442\", \"name_en\": \"Midnight instinct\", \"text\": \"Keep the dodge bonus against melee attacks from behind (the back cells do not lose Dex); sense an aggressive creature within 120 ft.\"}, {\"id\": \"red_sun_sight_mordon\", \"name\": \"\u0417\u0440\u0435\u043d\u0438\u0435 \u043a\u0440\u0430\u0441\u043d\u043e\u0433\u043e \u0441\u043e\u043b\u043d\u0446\u0430\", \"name_en\": \"Red sun sight\", \"text\": \"Darkvision 60 ft, colours at half that distance. Cannot be blinded or dazzled.\"}, {\"id\": \"survival_history\", \"name\": \"\u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0432\u044b\u0436\u0438\u0432\u0430\u043d\u0438\u044f\", \"name_en\": \"Survival history\", \"text\": \"Roll 1d20 when taking the race (outside the program): 1-5 type 1, 6-10 type 2, 11-14 type 3, 15-16 type 4, 17-18 type 5, 19-20 type 6; then take that history.\"}, {\"auto\": false, \"effects\": [{\"target\": \"stat:dex\", \"value\": 2}, {\"target\": \"speed\", \"value\": 5}], \"id\": \"feast_of_ravens\", \"name\": \"\u041f\u0438\u0440 \u0432\u043e\u0440\u043e\u043d\u043e\u0432\", \"name_en\": \"Type 1 Feast of Ravens\", \"text\": \"+2 Dex, speed 30 ft, immune to fear; drawback: must leave combat without rolls at pressure -5.\", \"triggers\": [{\"event\": \"manual\", \"text\": \"Feast of Ravens: pressure -5 -> leave the combat\", \"tid\": \"flee\"}]}, {\"id\": \"feast_of_ravens_buyout\", \"name\": \"\u0412\u044b\u043a\u0443\u043f: \u041f\u0438\u0440 \u0432\u043e\u0440\u043e\u043d\u043e\u0432\", \"name_en\": \"Buy-out: Feast of Ravens\", \"needs\": \"feast_of_ravens\", \"price\": 300, \"text\": \"The drawback is bought out.\"}, {\"auto\": false, \"effects\": [{\"target\": \"stat:con\", \"value\": 2}, {\"target\": \"cmd\", \"value\": -4}, {\"target\": \"pain_penalty_per_pain\", \"value\": -1}, {\"condition\": \"status_tag:bleeding\", \"target\": \"reminder:bleeding_x2\", \"value\": 1}, {\"target\": \"const:comfort.fight_minus\", \"value\": 1}, {\"target\": \"const:comfort.fight_max\", \"value\": -1}], \"grants_feats\": [\"toughness\"], \"id\": \"wall_of_bones\", \"name\": \"\u0421\u0442\u0435\u043d\u0430 \u043a\u043e\u0441\u0442\u0435\u0439\", \"name_en\": \"Type 2 Wall of Bones\", \"text\": \"+2 Con, the feat Toughness for free (added and linked here), no wound penalty (no pain penalty; pain and OT still accrue); drawbacks: -4 CMD, bleeding hits x2 (a reminder while a bleeding status is on: the player sets the bleeding himself), comfort per fight 1 less and at most 3.\"}, {\"effects\": [{\"target\": \"cmd\", \"value\": 4}, {\"target\": \"reminder:bleeding_x2\", \"value\": -1}, {\"target\": \"const:comfort.fight_minus\", \"value\": -1}, {\"target\": \"const:comfort.fight_max\", \"value\": 1}], \"id\": \"wall_of_bones_buyout\", \"name\": \"\u0412\u044b\u043a\u0443\u043f: \u0421\u0442\u0435\u043d\u0430 \u043a\u043e\u0441\u0442\u0435\u0439\", \"name_en\": \"Buy-out: Wall of Bones\", \"needs\": \"wall_of_bones\", \"price\": 300, \"text\": \"The drawbacks are bought out: CMD back, no bleeding x2 reminder, the normal comfort per fight.\"}, {\"auto\": false, \"effects\": [{\"target\": \"stat:str\", \"value\": 2}, {\"condition\": \"manual:mounted\", \"note\": \"-\", \"target\": \"dr\", \"value\": 2}, {\"target\": \"const:comfort.fight_minus\", \"value\": 1}, {\"target\": \"const:comfort.fight_max\", \"value\": -1}], \"id\": \"banner_of_blood\", \"name\": \"\u0417\u043d\u0430\u043c\u044f \u043a\u0440\u043e\u0432\u0438\", \"name_en\": \"Type 3 Banner of Blood\", \"text\": \"+2 Str; animal handling specialised and a free mount up to CR3; mounted DR 2/-; drawback: 1 comfort less for fights.\"}, {\"effects\": [{\"target\": \"const:comfort.fight_minus\", \"value\": -1}, {\"target\": \"const:comfort.fight_max\", \"value\": 1}], \"id\": \"banner_of_blood_buyout\", \"name\": \"\u0412\u044b\u043a\u0443\u043f: \u0417\u043d\u0430\u043c\u044f \u043a\u0440\u043e\u0432\u0438\", \"name_en\": \"Buy-out: Banner of Blood\", \"needs\": \"banner_of_blood\", \"price\": 400, \"text\": \"The drawback is bought out.\"}, {\"auto\": false, \"effects\": [{\"target\": \"stat:int\", \"value\": 2}, {\"target\": \"mana_max\", \"value\": 3}, {\"target\": \"exp_percent\", \"value\": -25}], \"id\": \"fallen_of_dantalian\", \"name\": \"\u041f\u0430\u0434\u0448\u0438\u0439 \u0414\u0430\u043d\u0442\u0430\u043b\u0438\u0430\u043d\u0430\", \"name_en\": \"Type 4 Fallen of Dantalian\", \"text\": \"+2 Int; extra weapon group and focus (Flails and Chains), +1 divine slot of the 1st circle, mana +3; Cause Fear, Protection from Good, Ray of Enfeeblement (caster level at least 1, Charisma); counts as evil; drawback: 25 % less experience.\"}, {\"effects\": [{\"target\": \"exp_percent\", \"value\": 25}], \"id\": \"fallen_of_dantalian_buyout\", \"name\": \"\u0412\u044b\u043a\u0443\u043f: \u041f\u0430\u0434\u0448\u0438\u0439 \u0414\u0430\u043d\u0442\u0430\u043b\u0438\u0430\u043d\u0430\", \"name_en\": \"Buy-out: Fallen of Dantalian\", \"needs\": \"fallen_of_dantalian\", \"price\": 500, \"text\": \"The drawback is bought out (full experience again).\"}, {\"auto\": false, \"effects\": [{\"target\": \"stat:wis\", \"value\": 2}, {\"condition\": \"in_combat&charges_left:feat:goddess_of_humanity\", \"target\": \"attack\", \"value\": -4}], \"id\": \"goddess_of_humanity\", \"name\": \"\u0411\u043e\u0433\u0438\u043d\u044f \u0447\u0435\u043b\u043e\u0432\u0435\u0447\u043d\u043e\u0441\u0442\u0438\", \"name_en\": \"Type 5 Goddess of Humanity\", \"rerolls\": [{\"charges\": 1, \"id\": \"ally_reroll\", \"name\": \"\u041f\u0435\u0440\u0435\u0431\u0440\u043e\u0441 d20 \u0441\u043e\u044e\u0437\u043d\u0438\u043a\u0443\", \"recharge\": \"long_rest\"}], \"text\": \"+2 Wis; allies may reroll one d20 once (its own charge: 1, back after the long rest; the Rerolls block); out of combat once per short rest 10 HP to each ally; +2 caster level for divine magic; drawback: -4 on the first five attacks of each combat: 5 charges, spend one per attack; the -4 counts in combat while a charge is left; the charges come back at the start of every combat.\", \"usage\": {\"charges\": 5, \"recharge\": \"combat_start\"}}, {\"effects\": [{\"condition\": \"in_combat&charges_left:feat:goddess_of_humanity\", \"target\": \"attack\", \"value\": 4}], \"id\": \"goddess_of_humanity_buyout\", \"name\": \"\u0412\u044b\u043a\u0443\u043f: \u0411\u043e\u0433\u0438\u043d\u044f \u0447\u0435\u043b\u043e\u0432\u0435\u0447\u043d\u043e\u0441\u0442\u0438\", \"name_en\": \"Buy-out: Goddess of Humanity\", \"needs\": \"goddess_of_humanity\", \"price\": 500, \"text\": \"The drawback is bought out.\"}, {\"auto\": false, \"effects\": [{\"target\": \"stat:cha\", \"value\": 2}, {\"target\": \"base_slots\", \"value\": -5}], \"id\": \"return_to_zero\", \"name\": \"\u0412\u043e\u0437\u0432\u0440\u0430\u0442 \u043a \u043d\u0443\u043b\u044e\", \"name_en\": \"Type 6 Return to zero\", \"text\": \"+2 Cha; once per adventure restore all spirit; once per six sessions at the first death 6d6 HP and half spirit; no effects of the evil gods' pressure in Santerra; drawback: -5 base points. The charge (once per adventure) is restored by hand.\", \"usage\": {\"charges\": 1, \"recharge\": \"manual\"}}, {\"effects\": [{\"target\": \"base_slots\", \"value\": 5}], \"id\": \"return_to_zero_buyout\", \"name\": \"\u0412\u044b\u043a\u0443\u043f: \u0412\u043e\u0437\u0432\u0440\u0430\u0442 \u043a \u043d\u0443\u043b\u044e\", \"name_en\": \"Buy-out: Return to zero\", \"needs\": \"return_to_zero\", \"price\": 500, \"text\": \"The drawback is bought out.\"}, {\"id\": \"golden_grandeur\", \"name\": \"\u0417\u043e\u043b\u043e\u0442\u043e\u0435 \u0432\u0435\u043b\u0438\u0447\u0438\u0435\", \"name_en\": \"Golden grandeur\", \"text\": \"Up to 5000 MZ on jewellery worn constantly: per 1000 MZ an extra history roll (duplicates ignored). Take the extra history and set its 'held by' to the jewellery item: if the jewellery is lost the history is 'not backed'; paid-off drawbacks are remembered.\"}], \"effects\": [{\"target\": \"stat:int\", \"value\": -2}, {\"target\": \"hp_max\", \"value\": 8}, {\"condition\": \"manual:Mordon +2 Str\", \"target\": \"stat:str\", \"value\": 2}, {\"condition\": \"manual:Mordon +2 Dex\", \"target\": \"stat:dex\", \"value\": 2}, {\"condition\": \"manual:Mordon +2 Con\", \"target\": \"stat:con\", \"value\": 2}, {\"condition\": \"manual:Mordon +2 Int\", \"target\": \"stat:int\", \"value\": 2}, {\"condition\": \"manual:Mordon +2 Wis\", \"target\": \"stat:wis\", \"value\": 2}, {\"condition\": \"manual:Mordon +2 Cha\", \"target\": \"stat:cha\", \"value\": 2}], \"id\": \"mordon\", \"languages\": [], \"module\": \"ranniag\", \"name\": \"\u041c\u043e\u0440\u0434\u043e\u043d\", \"name_en\": \"Mordon\", \"speed\": 25, \"text\": \"Languages: choose two languages of the region (add them by hand).\", \"type_tags\": [\"humanoid\", \"human\"]}",
+  "bp_long_rest_only": 0,
+  "trainings": []
+ }
+}
