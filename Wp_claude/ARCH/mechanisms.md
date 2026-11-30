@@ -1,0 +1,399 @@
+# Engine mechanisms reference (D43, package 43)
+
+ONE place per engine mechanism. Each section has the same template: What | Data | Commands | Views | Numbers | Rules |
+Tests | Limits. RULES / ARCH files keep the game-specific numbers and the owner's words and link here for the
+mechanism (`mechanisms.md#<section>`; the link check is `tests/storage/test_doc_links.py`). Built from the code and
+RULES / ARCH as they are after package 42; nothing here is a new rule. Retired text: `ARCH/rules_archive.md`.
+
+Common to every mechanism (not repeated below): the UI changes the character only by `Session.dispatch` commands
+(D5, D25: journal, undo, topics); base values are stored, derived values are computed on read (D6); every rule
+number is in `wp/rules_data/constants.json` read by `rd.ref / rd.const` (D23) and is also an effect target
+`const:<id>` (see [Rule constants as targets](#rule-constants-as-targets)); every refusal is a `CommandError` with a
+reason id (text in `wp/i18n/*.json`); a view never raises on a broken formula (it counts 0).
+
+Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-variants) |
+[Effects and targets](#effects-and-targets) | [Rule constants as targets](#rule-constants-as-targets) |
+[Conditions](#conditions) | [Situational bonuses](#situational-bonuses) | [Rule switches](#rule-switches) |
+[Sources of a number](#sources-of-a-number) | [Item activation tabs](#item-activation-tabs) |
+[Qualification abilities](#qualification-abilities) | [Charges usage and recharge](#charges-usage-and-recharge) |
+[Statuses and ticks](#statuses-and-ticks) | [Triggers and reminders](#triggers-and-reminders) | [Held by](#held-by) |
+[Catalog kinds sources Buy Add packs](#catalog-kinds-sources-buy-add-packs) |
+[Training purchases](#training-purchases) | [Pools](#pools) | [Rerolls](#rerolls) |
+[Comfort per fight](#comfort-per-fight) | [Generic form engine](#generic-form-engine) | [Rest](#rest) |
+[Injuries and pain](#injuries-and-pain) | [Notes](#notes) | [Layout and themes data](#layout-and-themes-data)
+
+## AC ladder
+- What: which AC layer an attack roll landed in. base = 10 + every negative part; then the layers in a fixed order
+  (size, dodge, insight, morale, competence, luck, circumstance, deflection, shield, armor incl. parry, flat, natural);
+  a layer covers the rolls from base + earlier layers to base + itself - 1; a zero layer is skipped; roll < base =
+  "position", roll == AC = "exact", roll > AC = "hit". The layer TYPE carries the owner text.
+- Data: `wp/catalog/data/defense_layers.json` (owner texts per layer type); layer parts from the typed bonuses.
+- Commands: none (read only).
+- Views: `defense` (layers per mode / cell), `sources` number `ac:<cell>`.
+- Numbers: constants group `ac`; layer order in `wp/core/ac_layers.py`.
+- Code: `wp/core/ac_layers.py`, `wp/core/ac.py` (`layer_parts`), `wp/model/defense_view.py`.
+- Rules: RULES/defense_layers.md (texts, examples), RULES/defense.md "Typed bonus pools".
+- Tests: core/test_ac_layers, core/test_ac, model/test_pkg4, test_pkg5, test_pkg24.
+- Limits: nothing is rolled (the player types the roll); "exact" is a hint, never a maneuver by itself.
+
+## AC cells and variants
+- What: AC per 3x3 cell around the character; each cell gives a list of variants (melee, melee_parry, ranged, and
+  "<id>_dex" with a cancel chance in Dex-loss cells). Shields cover the cells of their type (left hand; the right hand
+  mirrors 1<->3, 4<->6, 7<->9); two shields: the larger value per cell. The old modes (front, flank, flat-footed,
+  touch, parry) are preset cells.
+- Data: `wp/rules_data/ac_zones.json` (cells, presets, mirror, variants); constants group `ac_zones` and
+  `hands.default_shield_side`; `Effect.cells` scopes any AC bonus or the parry layer to cells.
+- Commands: `set_rule_setting` / `reset_rule_setting` (per character); effects via the effect editor.
+- Views: `defense` (cells, variants, settings), display hints from app settings `ac_cell_primary / secondary / slash`.
+- Numbers: constants group `ac_zones` (parry_cells, dex_loss_cells, shield_cells by type, ranged_ignores_parry,
+  ranged_keeps_shield, dex_loss_chance_pct); effect targets parry_cells / shield_cells / dex_loss_cells (value sign =
+  add / remove; removals win), dex_loss_chance_pct.
+- Code: `wp/core/ac_zones.py`, `wp/model/ac_zones_view.py`, `wp/model/hands.py`.
+- Rules: RULES/ac_zones.md (cells, owner values), ARCH/ac_variants.md, ARCH/doll_hands.md.
+- Tests: model/test_ac_zones, test_pkg24, test_pkg35a.
+- Limits: the cancel chance is shown, never rolled (D41). Q163 (removals win).
+
+## Effects and targets
+- What: ONE effect system for every carrier (D14): race / class ability (feat), feat, item (acting tab), status,
+  injury, quirk (not burned), template, training taken, manual source row. An Effect = target, value (number or
+  formula), bonus type, optional condition, optional situational text, optional cells / scope, note. Stacking: same
+  bonus type -> the larger wins, untyped / dodge / flat add (`bonuses.stack`); block_bonus effects remove a type.
+- Data: `wp/core/effects.py` (Effect, Status), `wp/catalog/data/sheet_targets.json` (every sheet number has a target;
+  ids ending in ":" take an id: stat:, skill:, pool:, move:, resist:, reminder:, switch:, const:);
+  roll targets in `wp/core/bonuses.py`.
+- Commands: `effect_add`, `effect_change`, `effect_remove` (character carriers, D37); `catalog_edit_entry` (catalog
+  entries); carriers themselves by their own commands (add_feat, equip_item, add_status ...).
+- Views: `effect_targets` (the searchable target list), `sources`, `sheet`, every number view.
+- Numbers: the values live in the carriers' data (catalog JSON / the character file); formulas over the real sheet
+  numbers (`wp/model/formula_vars.py`: one pass, a cycle reads 0 and is warned, decision 12).
+- Code: `wp/core/effects.py`, `wp/core/bonuses.py`, `wp/core/formula.py`, `wp/model/sheet_targets.py`,
+  `wp/model/derived_view.py` (`item_effects`, `feat_bonuses`, `effect_bonuses`), `wp/model/blocks.py`,
+  `wp/model/effect_form.py` (the editor form), `wp/ui/effect_dialog.py`.
+- Rules: RULES/buffs.md (what an effect can change, durations, formulas, stacking flags, block effects, effect targets
+  of every sheet number), RULES/defense.md "Typed bonus pools", RULES/index.md "Cross-cutting".
+- Tests: core/test_effects, core/test_bonuses, model/test_pkg14, test_pkg16a, test_pkg36b, test_pkg38a.
+- Limits: morale and pain are roll bonuses, never sheet-target values; a stat:<id> effect reads the STORED scores
+  (no loops, Q118).
+
+## Rule constants as targets
+- What: every numeric constant of constants.json is the effect target `const:<id>`: an effect adds its value
+  (several add up) or, with the note "replace", replaces it (the last replacing source wins; the adds come on top).
+  A per-character override (`rules_settings.constants`) is the base; effects come on top.
+- Data: `wp/rules_data/constants.json` (id, value, limits, group), `Character.rules_settings.constants`.
+- Commands: `set_rule_setting`, `reset_rule_setting`, `reset_settings_group`; effects via `effect_add`.
+- Views: `settings` (rule constants), `effect_targets`, `sources` (const rows and warnings for unknown ids).
+- Numbers: constants.json only (a test forbids rule literals in code: tests/test_rule_literals.py).
+- Code: `wp/rules_data/rules.py` (ref / const / default / using), `wp/model/const_effects.py` (installed as
+  rules.EFFECTS), `wp/app/rule_constants.py`.
+- Rules: RULES/buffs.md "Rule constants as targets", ARCH/constants.md (D23, D36).
+- Tests: model/test_pkg37a, test_pkg38c, ui/test_p38c, test_rule_literals.
+- Limits: values are numbers or formulas over the level only; a conditioned or situational effect does not count on a
+  constant (a constant has no context). The UI must read inside `with rd.using(ch):`.
+
+## Conditions
+- What: an effect counts only while its condition holds: automatic `cond:<id>` (hp_full, bp_full, in_combat,
+  pressure_eq / ge / le:N, pain_ge:N, charges_left:<kind>:<id>, status_tag:<tag>) or `manual:<text>` (a checkbox).
+- Data: `Effect.condition`; `Character.manual_conditions` (the ticked manual texts).
+- Commands: `set_manual_condition`.
+- Views: `situational` (conditions per number), `sources` (condition and "holds now").
+- Numbers: the N inside the condition id (data of the carrier).
+- Code: `wp/model/formula_vars.py` (Context, conditions), `wp/model/situational.py` (`conditions`).
+- Rules: RULES/buffs.md "Formulas over sheet numbers, conditions, situational" and "Condition".
+- Tests: model/test_pkg36b, test_races36.
+- Limits: a condition is checked on read; no event is raised when it changes.
+
+## Situational bonuses
+- What: an effect with a situational text ("+2 vs magic") is NEVER in a total: hovering the number lists it, a star
+  marks the cell, the Sources dialog shows a "situational" row.
+- Data: `Effect.situational` (text) on any carrier.
+- Commands: as effects (`effect_add` / `effect_change`).
+- Views: `situational` (by number), `sources`.
+- Numbers: the value of the effect (shown, never added).
+- Code: `wp/model/situational.py` (`targets_of`, `by_number`).
+- Rules: RULES/buffs.md "Formulas over sheet numbers, conditions, situational".
+- Tests: model/test_pkg36b, test_pkg38a, test_pkg38c, ui/test_p36b, ui/test_p38c.
+- Limits: none known.
+
+## Rule switches
+- What: declared switches read through ONE function `switches.value(ch, sid)`: a choice switch is set by an effect
+  `switch:<id>` whose note is the value (the last active one wins, else the default); a target switch is the stacked
+  number of its sheet target (heal_percent, exp_percent, pain_reduction, natural_regen_percent, pain_cap); an action
+  switch is a trigger action.
+- Data: `wp/rules_data/switches.json` (id, kind, allowed, default).
+- Commands: none of its own (effects).
+- Views: `sheet` (switches), `sources`.
+- Numbers: switches.json defaults; `percent(n, pct) = floor(n * (100 + pct) / 100)`, never below 0.
+- Code: `wp/model/switches.py`.
+- Rules: RULES/resources.md "Rule switches", "Rule switches of races and abilities".
+- Tests: model/test_pkg36b.
+- Limits: none known.
+
+## Sources of a number
+- What: every derived sheet number lists its rows (rule / stored / effect / manual; on; counted; the RULES file of a
+  derived row) and the REAL total (never stored; the counted rows add up to it). Manual rows are flat effects on the
+  number's target; a derived row is corrected by a manual row, never written.
+- Data: `Character.source_rows` (SourceRow), `wp/model/source_row.py` (TARGETS).
+- Commands: `source_add`, `source_edit`, `source_toggle`, `source_remove` (editor mode only, refusal
+  editor_mode_needed).
+- Views: `sources` (param number: NUMBERS, pool:<id>, ac:<cell>).
+- Numbers: none of its own (reads the same functions as every view).
+- Code: `wp/model/sources.py`, `wp/ui/sources_dialog.py`.
+- Rules: D34; ARCH/surfaces.md "Classic window shell".
+- Tests: model/test_pkg34, test_pkg35a, test_pkg35b, test_pkg37a, ui/test_screen34.
+- Limits: mana max is never a typed number (Q224 closed).
+
+## Item activation tabs
+- What: an item has two effect tabs, "not activated" (`effects_off`) and "activated" (`effects_on`); exactly ONE acts
+  (D17), nothing at HP 0. Item effects count while the item is worn (`equipped`), held (`in_hands`) or lies at the
+  base (base contents). A weapon's attack / damage effects go to its attack records, not to every roll.
+- Data: `Item.effects_off`, `Item.effects_on`, `Item.activated`, `Item.active_until`.
+- Commands: `activate_item`, `deactivate_item`, `equip_item`, `unequip_item`, `equip_to_slot`, `equip_hands` ...
+- Views: `items`, `attacks`, `sources`.
+- Numbers: constants group `items` (enchant hardness, masterwork).
+- Code: `wp/model/items.py` (`tab`, `works`), `wp/model/derived_view.py` (`item_effects`), `wp/model/attack_view.py`.
+- Rules: RULES/gear.md "Enabled / disabled (activation)", "Item HP".
+- Tests: model/test_pkg6, test_pkg8, test_pkg9, test_pkg14, test_attack.
+- Limits: an additive item repeats its base effects in the activated tab (no mode flag).
+
+## Qualification abilities
+- What: (state after package 42; package 43 P4 renames it) an item may hold "hidden properties", each with a minimum
+  qualification level; below it the item shows "???", at or above it the text and its effects act in the tab it
+  belongs to (base = not activated, or activated). The item qualification "Qualification N" is bought at once.
+- Data: `Item.hidden_properties` (HiddenProperty: hid, text, effects, min_qualification, tab), `Item.qualification_n`,
+  `Item.qualified`.
+- Commands: `buy_item_qualification` (50 * N), `add_hidden_property`, `remove_hidden_property`, the item form table.
+- Views: `items` (hidden: id, text or "???", locked, tab, min level; qualification_level).
+- Numbers: constant `training.qualification_step` (50).
+- Code: `wp/model/items.py` (`qualification_level`, `unlocked`, `hidden_view`, `tab`), `wp/commands/item_cmds.py`,
+  `wp/commands/training_cmds.py`.
+- Rules: RULES/gear.md "Qualification", RULES/training.md "Qualification".
+- Tests: model/test_pkg25, test_pkg15, test_pkg42a.
+- Limits: package 43 P4 (owner decision 3).
+
+## Charges usage and recharge
+- What: anything usable (item, feat, attack record, maneuver, status) may have charges and a cooldown; spending is
+  refused at 0 or while the cooldown runs; the tick lowers every cooldown by 1; rests and the combat events restore
+  charges by their recharge rule (short_rest, long_rest, combat_start, combat_end, manual; a long rest also restores
+  "short_rest" ones).
+- Data: `Usage` (charges_max, charges_current, recharge, cooldown_rounds, cooldown_current) on items / feats / attack
+  records / maneuvers; a status uses its `charges` Pool + cooldown fields; catalog entries `usage` (one record).
+- Commands: `spend_charge`, `set_charges`, `restore_charges`, `use_consumable`.
+- Views: `items`, `combat`, `statuses`, `attacks`, `maneuvers` (charges left).
+- Numbers: in the carrier data.
+- Code: `wp/model/usage.py`, `wp/commands/usage_cmds.py`, `wp/core/rest.py` (status charges).
+- Rules: RULES/gear.md "Charges and cooldown", "Consumables"; RULES/buffs.md "Charges and activation".
+- Tests: model/test_pkg14, test_pkg17, test_pkg25, test_pkg38b, test_pkg41b, test_races37.
+- Limits: Q96 (a long rest also restores short_rest charges).
+
+## Statuses and ticks
+- What: status = buff = debuff; ACTIVE or not (no pause); duration N ticks / until end of combat / infinite /
+  instant; per-tick HP change (DoT < 0, heal > 0); one-shot part on activation; charges; flags. The tick
+  (zero-initiative phase): active statuses lose 1 duration (expired -> inactive, the entry stays), balance regen and
+  the damage items in the order most favourable for the player, then the per-tick heals; overload -1; cooldowns -1;
+  per-round costs; triggers of zero_initiative. Negative HP states (dying / resting / stabilized) are statuses set by
+  hand.
+- Data: `Status` (wp/core/effects.py), `Character.statuses`; catalog kind `statuses`.
+- Commands: `add_status`, `activate_status`, `set_status_duration`, `remove_status`, `delete_status`,
+  `set_status_hidden`, `set_status_favorite`, `tick`, `start_combat`, `end_combat`, `end_cycle`.
+- Views: `statuses`, `combat`, `resources`.
+- Numbers: constants groups `tick`, `dying`; `per_tick_hp` in the status data.
+- Code: `wp/core/effects.py`, `wp/core/tick.py`, `wp/core/statuses.py`, `wp/commands/combat_cmds.py`,
+  `wp/model/container_view.py`, `wp/model/restores.py` (restore by effect).
+- Rules: RULES/buffs.md "Duration kinds", "Status container", "Per-round cost", "Action and restore blocks";
+  RULES/resources.md "Zero initiative phase", "Pain" (negative HP states); RULES/combat.md "Dice: who rolls".
+- Tests: core/test_effects, core/test_tick, core/test_statuses, model/test_pkg11, test_pkg13, test_pkg14,
+  test_pkg22, test_cap_cycle.
+- Limits: status damage is a fixed per_tick_hp (no dice roll yet, D41; ROADMAP "Future items"). Q150 (the order).
+
+## Triggers and reminders
+- What: a carrier (feat / race ability, item, active status, quirk not burned, injury) may hold triggers on an event
+  (cycle_end, combat_start, combat_end, zero_initiative, level_up, short_rest, long_rest, hp_below_one) or manual (a
+  button). A fired trigger never acts by itself: it becomes a TriggerNote (text + optional action button + handled
+  mark). Standing reminders: an effect `reminder:<key>` makes the text `reminder.<key>` stand while the sum of the
+  active ones is above 0 (a buy-out adds -1).
+- Data: `Trigger`, `TriggerNote` (wp/core/triggers.py), `Character.trigger_notes`; the event / action vocabulary and
+  the run_command allowlist: `wp/rules_data/triggers.json`; the event of a command: `trigger_view.EVENT_OF`.
+- Commands: `fire_trigger`, `run_trigger_action`, `set_trigger_handled`; trigger rows via `edit_entry` (checked
+  against the vocabulary: unknown_event / unknown_action / command_not_allowed).
+- Views: `statuses` ("reminders", "triggers", "manual_conditions", "not_backed"), `effect_targets` (reminder:<key>).
+- Numbers: the amounts inside the trigger data.
+- Code: `wp/core/triggers.py`, `wp/model/trigger_view.py`, `wp/commands/trigger_cmds.py`,
+  `wp/model/effect_reminders.py`.
+- Rules: RULES/buffs.md "Triggers", "Reminders from effects".
+- Tests: model/test_pkg36b, test_pkg38a, test_races36, test_races37, test_pkg42a.
+- Limits: no "end of session" event (Q122, narrative).
+
+## Held by
+- What: an ability (feat), a status, a quirk or a training may be held by another ability, an item, a quirk, a
+  status or a text holder (a manual kept / lost checkbox). When the holder is gone, the dependent gets a "not backed"
+  mark and a reminder; nothing is removed or switched off. Shown both ways (holder lists what it holds).
+- Data: `held_by` (ref "<kind>:<id>" or a text), `held_kept` on the dependent records.
+- Commands: `set_held_by`, `set_held_kept`.
+- Views: `links`, `statuses` (not_backed), the Feats tab nesting, hover.
+- Numbers: none.
+- Code: `wp/model/links.py`, `wp/commands/trigger_cmds.py`.
+- Rules: RULES/buffs.md "Held by", "Rule constants as targets, links shown both ways".
+- Tests: model/test_pkg36b, test_pkg37a, test_pkg38a, test_pkg39c, ui/test_p37a.
+- Limits: none known.
+
+## Catalog kinds sources Buy Add packs
+- What: one JSON file per kind (or one file per module for packs / race_abilities / trainings) with two layers
+  (shipped read-only, user overrides and tombstones); the SOURCE label of an entry is its file; two filters (source,
+  type) plus field filters; Buy pays the price and checks the conditions, Add is free (only impossible records are
+  refused); a pack (kind packs) lists "<kind>:<id>" entries and is taken whole (Buy = sum of priced entries); what is
+  taken is a snapshot with source `catalog:<id>` or `race:<id>`.
+- Data: `wp/catalog/data/<kind>.json`, `packs/`, `race_abilities/`, `trainings/`; `catalog_schemas.json` (fields,
+  "take" kinds and price fields, "filters"); user files in the data folder `catalogs/`.
+- Commands: `catalog_buy`, `catalog_add`, `pack_buy`, `pack_add`, `set_race_name`, `remove_taken`; catalog edits
+  `catalog_add_entry`, `catalog_edit_entry`, `catalog_rename_entry`, `catalog_remove_entry`,
+  `catalog_duplicate_entry`, `catalog_reset_entry`, `catalog_import_entry`, `catalog_create` (Session.catalog_command).
+- Views: `catalogs` (params source, kind, text), `race`, ui_data.catalog_index / catalog_offer / catalog_entry.
+- Numbers: prices in the entries (formulas allowed); the price rules of a kind in catalog_schemas.json "take".
+- Code: `wp/catalog/store.py`, `catalog_index.py`, `catalog_cmds.py`, `packs.py`, `race_catalog.py`, `convert.py`,
+  `wp/commands/catalog_take_cmds.py`, `wp/commands/pack_cmds.py`, `wp/app/catalog_files.py`, `wp/ui/tab_catalogs.py`.
+- Rules: RULES/catalog.md (files, sources, Buy and Add, single entries, packs, remove, player files, editing, taking
+  weapons / armor / spells), RULES/races.md.
+- Tests: storage/test_catalogs, model/test_pkg39b, test_pkg39c, test_pkg40b .. test_pkg40e, test_pkg42d, test_pkg42e,
+  ui/test_p40c.
+- Limits: classes and weapon groups are not taken yet; a skill family needs a sub-skill name (Q304).
+
+## Training purchases
+- What: every purchase that spends training points (source training; race / class / loot / quirk / template never
+  pay) is a command; the UI buttons are data and greyed by a dry run (price or refusal on hover); structured
+  purchases (professionalism, spells, upgrades, maneuver, comfort exchange, OT by comfort, attention conversions) go
+  through the generic form engine; catalog trainings (kind trainings) are bought by units with a snapshot.
+- Data: `wp/app/data/purchases.json` (buttons, "structured", "deltas"); catalog kind trainings; `TrainingTaken`.
+- Commands: `buy_ability`, `buy_skill_rank`, `buy_hp`, `buy_weapon_grade`, `buy_base_slot`, `buy_shield_grade`,
+  `buy_armor_grade`, `buy_language`, `buy_combat_basics`, `buy_maneuver`, `buy_item_qualification`, `buy_training`,
+  `buy_professionalism`, `learn_spell`, `buy_spell_upgrade`, `exchange_comfort`, `remove_ot_comfort`,
+  `attention_to_training`, `attention_to_base_points`, `convert_attention` ...
+- Views: `training`, `trainings`.
+- Numbers: constants group `training` (37), `proficiency`, `weapons`, `attention`.
+- Code: `wp/core/training.py`, `wp/commands/training_cmds.py`, `progression_cmds.py`, `catalog_training_cmds.py`,
+  `spell_cmds.py`, `wp/model/trainings.py`, `wp/app/purchases.py`, `wp/app/purchase_forms.py`,
+  `wp/ui/tab_training.py`, `wp/ui/purchase_dialog.py`.
+- Rules: RULES/training.md, RULES/weapons.md "Cost of +1 grade", RULES/skills.md "Training cost",
+  RULES/progression.md.
+- Tests: core/test_training, model/test_pkg15, test_pkg37a, test_pkg41e, test_pkg42c.
+- Limits: no refund of a training; Q320 closed, Q323.
+
+## Pools
+- What: class / race resource pools: max is a number or a formula over the current sheet; current is stored, never
+  below 0, above max shown as "over max" (no clamp); restored by rests / ticks by their rule.
+- Data: `ResourcePool` (Character.pools).
+- Commands: `add_pool`, `edit_pool`, `remove_pool`, `spend_pool`, `restore_pool`.
+- Views: `resources` (pools), `sources` number `pool:<id>`.
+- Numbers: in the pool record (max formula).
+- Code: `wp/model/pool_view.py`, `wp/commands/pool_cmds.py`.
+- Rules: RULES/resources.md "Resource pools", "Over max", "Class resources".
+- Tests: model/test_pkg13, test_pkg14, test_pkg16a, test_pkg33, test_pkg41b, ui/test_resources.
+- Limits: none known.
+
+## Rerolls
+- What: any carrier (feat / race ability, item, status, quirk, injury, training) may grant reroll charges with a
+  recharge rule (the usage rules); the program never rolls, it counts what is left.
+- Data: `Reroll` (rrid, name, charges_max, charges_current, recharge) on the carriers; catalog data {"id", "name",
+  "charges", "recharge"}.
+- Commands: `spend_reroll`, `restore_reroll`; rows via `edit_entry` (form table).
+- Views: `rerolls` (ref "<kind>:<carrier id>:<reroll id>").
+- Numbers: in the carrier data.
+- Code: `wp/core/rerolls.py`, `wp/model/reroll_view.py`, `wp/commands/reroll_cmds.py`, `wp/ui/reroll_block.py`.
+- Rules: RULES/buffs.md "Rerolls".
+- Tests: model/test_pkg38b, test_pkg42a, ui/test_p38a.
+- Limits: none known.
+
+## Comfort per fight
+- What: during a combat the largest absolute morale reached is kept (`combat_morale_peak`); at the combat end the gain
+  is offered as a reminder with a button, never added silently: gain = min(fight_max, max(0, min(|peak|, fight_cap) -
+  fight_minus)).
+- Data: `Character.combat_morale_peak` (combat state).
+- Commands: `gain_fight_comfort` (tracking runs in `commands/base.py dispatch`).
+- Views: `statuses` reminders, `resources`.
+- Numbers: constants group `comfort` (fight_max, fight_cap, fight_minus; const:<id> targets).
+- Code: `wp/model/fight_comfort.py`, `wp/commands/comfort_cmds.py`.
+- Rules: RULES/resources.md "Comfort per fight".
+- Tests: model/test_pkg38a, test_pkg39a, test_pkg40d, test_pkg41d.
+- Limits: none known.
+
+## Generic form engine
+- What: ONE data-driven form model and ONE dialog for every editor: fields from data (forms.json for the sheet and the
+  taken records, catalog_schemas.json for catalog entries), the kind from the stored dataclass type or the schema
+  (int, number, text, long text, formula, bool, list, enum, reference, table); every field is checked before anything
+  runs; only the CHANGED fields become commands. Tables: rows of records, a list of values, one optional record.
+  Purchase forms: `purchase:<command>` with a dry run.
+- Data: `wp/app/data/forms.json` (forms, enums, limits, "tables"), `wp/catalog/data/catalog_schemas.json`,
+  `wp/app/data/purchases.json` "structured".
+- Commands: `edit_sheet`, `edit_ability`, `set_size`, `set_base_speed`, `add_experience`, `add_entry`, `edit_entry`,
+  `remove_entry`, `set_character_name`, `catalog_add_entry`, `catalog_edit_entry`.
+- Views: none of its own (forms.fields reads the session).
+- Numbers: field limits in forms.json / limits.json (input limits, not rules).
+- Code: `wp/app/forms.py`, `wp/app/form_tables.py`, `wp/app/purchase_forms.py`, `wp/ui/form_dialog.py`,
+  `wp/ui/form_table.py`, `wp/ui/purchase_dialog.py`.
+- Rules: D40, D42; RULES/catalog.md "Editing the catalog".
+- Tests: model/test_pkg41a .. test_pkg41e, test_pkg42a .. test_pkg42c, test_pkg42e, ui/test_p41a .., ui/test_p42a ..
+- Limits: editors open only in the editor mode (Q315); effects of a record are edited in the effect editor.
+
+## Rest
+- What: short rest = a small session (free gains: +1 BP and the free heal, then BP spends on options, BP above max
+  lost at the end unless kept); long rest = everything back except OT, comfort, injury charges, permanent pain; BP
+  exactly to max; overload 0; balance to max; items off; refused in combat (long_rest_end_combat ends it first).
+  Rests restore charges, rerolls and pools by their recharge rule and fire the short_rest / long_rest triggers.
+- Data: the character resources; `bridge.to_rest` / `from_rest`.
+- Commands: `short_rest`, `long_rest`, `long_rest_end_combat`, `spend_bp`.
+- Views: `rest` (options).
+- Numbers: constants groups `rest`, `bp`; effect targets short_rest_bp, short_rest_heal.
+- Code: `wp/core/rest.py`, `wp/commands/resource_cmds.py`, `wp/model/bridge.py`.
+- Rules: RULES/rest.md (owner text and "What is restored when"), RULES/classes_magic.md "Restore".
+- Tests: core/test_rest, model/test_pkg11, test_pkg13, test_pkg14, test_pkg16a, test_pkg17, test_commands2.
+- Limits: rest never touches OT (GOTCHAS).
+
+## Injuries and pain
+- What: OT (trauma points) change only by player actions; an injury (light / medium / heavy) removes OT and carries
+  effects while it exists; the healing rating (RL). Pain = list of entries (permanent / temporary) + pain from HP
+  below 0 (derived); -1 per pain to all rolls except the lucky attack; death at the cap; +1 pain per hit with balance
+  overflow.
+- Data: `Injury`, `Character.injuries` (ids by the program), `Character.trauma`; `PainEntry`, `PainProfile`.
+- Commands: `add_injury`, `remove_injury`, `remove_ot_comfort`, `remove_ot_attention`, `raise_heal_rating`,
+  `take_damage`, `edit_entry`.
+- Views: `injuries`, `resources` (pain, ot), `combat`.
+- Numbers: constants groups `injuries`, `pain`, `dying`.
+- Code: `wp/core/injuries.py`, `wp/core/pain.py`, `wp/core/damage.py`.
+- Rules: RULES/injuries.md, RULES/resources.md "Pain", "Damage pipeline", RULES/defense.md "Damage pipeline".
+- Tests: core/test_injuries, core/test_pain, core/test_damage, model/test_balance_damage, test_pkg12, test_pkg25.
+- Limits: none known.
+
+## Notes
+- What: two kinds. (1) The "!" notes of the Classic layout: a text placed on a block or a tab page, shown on hover /
+  click; UI settings, never in the character. (2) The narrative notebook of the character (quests, stories, courts,
+  quirks, lenses, drives): notes with no mechanics unless stated (a quirk's effects act while not burned; drives give
+  attention at the cycle end).
+- Data: (1) the classic profile field "notes" = [{"id", "target", "text"}] in app_settings.json; (2) `Quest`, `Story`,
+  `Court`, `Quirk`, `Lens`, `Drive` (wp/model/notebook.py).
+- Commands: (1) `note_add`, `note_edit`, `note_move`, `note_remove` (settings commands); (2) `add_note`,
+  `change_lens`, `add_drive`, `edit_drive`, `remove_drive`, `set_drive_level`, `burn_quirk`, `drive_buy_up` ...
+- Views: (1) settings / profile; (2) `notebook`.
+- Numbers: constants groups `drives`, `narrative`.
+- Code: `wp/settings/notes.py`, `wp/settings/note_cmds.py`, `wp/ui/note_marks.py`; `wp/model/notebook.py`,
+  `wp/commands/notebook_cmds.py`, `wp/commands/drive_cmds.py`.
+- Rules: RULES/narrative.md; UI_WISHES.md "Notes"; ARCH/settings.md.
+- Tests: app/test_notes38, ui/test_p38b; model/test_pkg16b, test_pkg25, test_pkg28.
+- Limits: notes on single elements: future wish (UI_WISHES 13a).
+
+## Layout and themes data
+- What: the layout is data: profiles per mode (Classic, Lite; many each, one active) place panels / blocks (dock =
+  region) checked against the panel registry; cell sources are references resolved by the model; colour rules; quick
+  buttons are macros of existing commands. Themes are token data in two layers (like catalogs); the QSS is built by a
+  pure function; fonts from app settings.
+- Data: `wp/panels/data/panels.json` (panels, blocks), `wp/settings/data/default_profiles.json`,
+  `settings_schema.json`, `wp/ui/data/screen_blocks.json` (tabs), `wp/theme/data/themes.json`, `theme_schema.json`,
+  `qss_template.json`; user app_settings.json / themes.json.
+- Commands: settings commands `profile_*`, `layout_add / edit / remove`, `quick_add / edit / remove`,
+  `settings_set / reset`; themes `theme_copy`, `theme_edit`, `theme_reset`, `theme_remove`.
+- Views: `settings`, Session.settings, theme tokens.
+- Numbers: none of the rules (sizes, scale: app settings).
+- Code: `wp/panels/registry.py`, `wp/settings/*.py`, `wp/theme/themes.py`, `wp/theme/qss.py`, `wp/ui/layout_editor.py`,
+  `wp/ui/theme_editor.py`.
+- Rules: D20, D22, D24, D31, D32; ARCH/settings.md, panels.md, themes.md, surfaces.md; UI_WISHES.md.
+- Tests: storage/test_settings, test_themes_panels, test_themes35, test_qss_shell, test_pkg31, ui/test_layout35,
+  ui/test_themes35_ui.
+- Limits: a layout warning never forbids (block under min size, HP controls hidden).

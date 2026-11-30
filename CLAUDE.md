@@ -32,6 +32,7 @@ Plan: `Wp_claude/ROADMAP.md`. Legacy tkinter code at repo root is reference only
 | Task | Read |
 |---|---|
 | any | this file + `Wp_claude/STATUS.md` + `Wp_claude/GOTCHAS.md` |
+| any engine mechanism (effects, AC ladder, charges, triggers, catalog, forms, rest ...) | `Wp_claude/ARCH/mechanisms.md` FIRST (one section per mechanism, e.g. `mechanisms.md#effects-and-targets`), then the RULES file it links |
 | game mechanics | `Wp_claude/RULES/index.md` (Sections block) + one domain file |
 | effects, buffs, durations, charges | `RULES/buffs.md` |
 | AC, typed bonuses, morale / attacks, crit, maneuvers | `RULES/defense.md` / `RULES/combat.md` |
