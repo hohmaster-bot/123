@@ -1,6 +1,6 @@
 """Package 39 P2 / P3 in the window (offscreen; without PySide6 the suite is SKIPPED, exit 0): owner decisions 2-5. The
 catalog window has two filters that work together: source (All + every label of the loaded files) and type (All +
-every catalog kind); Ranniag + races lists the 9 races of the file ranniag.json; the rows show type and source.
+every catalog kind); Ranniag + races lists the 9 races of the file ranniag.json (package 40: the race packs); the rows show type and source.
 P3: Ranniag + race abilities lists 65 entries, each with its race; Buy / Add on the selected entry (greyed with the
 reason on hover); Add Mordon type 5, then Buy its buy-out (500). Shot catalog_dark.png (dark only, owner decision 1).
 Run: python Wp_claude/tests/ui/test_p39b.py"""
@@ -47,7 +47,7 @@ NAME5 = next(e["name"] for e in __import__("wp.catalog.store", fromlist=["x"]).l
              if e["id"] == "goddess_of_humanity")
 
 
-MORDON = next(e["name"] for e in __import__("wp.catalog.store", fromlist=["x"]).load_shipped("races").entries
+MORDON = next(e["name"] for e in __import__("wp.catalog.store", fromlist=["x"]).load_shipped("packs").entries
               if e["id"] == "mordon")
 
 
@@ -60,7 +60,7 @@ def _filters():
     sources = combo(p.source)
     all_rows = p.table.rowCount()
     p.source.setCurrentIndex(p.source.findData("ranniag"))
-    p.kind.setCurrentIndex(p.kind.findData("races"))
+    p.kind.setCurrentIndex(p.kind.findData("packs"))
     QAPP.processEvents()
     n = p.table.rowCount()
     cells = [p.table.item(0, c).text() for c in (2, 3)]
@@ -68,9 +68,10 @@ def _filters():
     return sources, combo(p.kind)[0], all_rows, n, cells, p.table.rowCount()
 
 
-S.case("filters", "decisions 2, 3: All + 3 labels; All types first; 231 rows; Ranniag + races 9 (type Races, source "
-       "Ranniag); Ranniag + trainings 1",
-       (["All sources", "Core", "Godbound", "Ranniag"], "All types", 231, 9, ["Races", "Ranniag"], 1))(_filters)
+S.case("filters", "decisions 2, 3: All + 3 labels; All types first; 290 rows (package 40); Ranniag + packs 9 "
+       "(package 40 P3: "
+       "the race packs; type Ready packs, source Ranniag); Ranniag + trainings 1",
+       (["All sources", "Core", "Godbound", "Ranniag"], "All types", 290, 9, ["Ready packs", "Ranniag"], 1))(_filters)
 
 def pick(p, eid):
     p.select([r.id for r in p.rows].index(eid))
@@ -93,9 +94,9 @@ def _take():
     return n, name, greyed, r1.ok, r2.ok, [f.fid for f in ch.feats], ch.training
 
 
-S.case("take", "decision 5: 65 race abilities with their race; type 5 has no price (Buy greyed with the reason, Add "
-       "on); Add it, then Buy the buy-out: training 2000 -> 1500",
-       (65, "TYPE5 (race: MORDON)", (False, "goddess_of_humanity has no price in training: Add only", True), True,
+S.case("take", "decision 5: 109 race abilities (package 40: with the base parts) with their race; type 5 has no "
+       "price (Buy greyed with the reason, Add on); Add it, then Buy the buy-out: training 2000 -> 1500",
+       (109, "TYPE5 (race: MORDON)", (False, "goddess_of_humanity has no price in training: Add only", True), True,
         True, ["goddess_of_humanity", "goddess_of_humanity_buyout"], 1500))(
     lambda: (lambda r: (r[0], r[1].replace(NAME5, "TYPE5").replace(MORDON, "MORDON")) + r[2:])(_take()))
 

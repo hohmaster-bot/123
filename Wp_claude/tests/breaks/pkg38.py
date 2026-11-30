@@ -14,10 +14,6 @@ CONST = "wp/rules_data/constants.json"
 
 ENTRIES = [
     # ------------------------------------------------------------ P2 code
-    dict(id="p38-grant", file="wp/commands/race_cmds.py",
-         old="    return commit(replace(ch, feats=ch.feats + (feat,) + granted, training=left), \"buy_race_ability\",",
-         new="    return commit(replace(ch, feats=ch.feats + (feat,), training=left), \"buy_race_ability\",", suites=M + R,
-         rule="decision 1: Wall of Bones adds Toughness for free"),
     dict(id="p38-grant-link", file="wp/commands/race_cmds.py", old='                        held_by="feat:" + a["id"]))',
          new='                        held_by=""))', suites=M, rule="decision 1: the free Toughness is held by the ability"),
     dict(id="p38-status-tag", file="wp/model/formula_vars.py",
@@ -85,7 +81,7 @@ ENTRIES = [
          new='            out.append(("%s:%s:%s" % (kind, oid, r.rrid), "%s:%s" % (kind, oid), "", r.name or _name(x),',
          suites=M3 + UI3, rule="decision 7: the player sees the source of a reroll"),
     dict(id="p38-reroll-race", file="wp/model/races.py",
-         old="usage=_usage(a), rerolls=rr.from_data(a.get(\"rerolls\")))", new="usage=_usage(a))",
+         old="usage=_usage(a), rerolls=rr.from_data(a.get(\"rerolls\")),", new="usage=_usage(a),",
          suites=M3 + UI3, rule="decision 6: the Mordon type 5 ability grants its reroll"),
     dict(id="p38-reroll-item", file="wp/catalog/convert.py",
          old='                rerolls=rr.from_data(entry.get("rerolls")), **fields)', new="                **fields)",
@@ -158,8 +154,9 @@ ENTRIES = [
     dict(id="p38-eff-catalog-check", file="wp/app/effect_editor.py",
          old="            have.append(ef.build(form))", new="            have.append(ef.Effect(str(dict(form)[\"target\"]), dict(form)[\"value\"]))",
          suites=M5, rule="decision 9: an invalid catalog effect is never saved"),
-    dict(id="p38-eff-catalog-save", file="wp/app/session.py", old="            cs.save(result.state.user)",
-         new="            pass", suites=M5 + UI5, rule="decision 9: a catalog entry is saved to its data file"),
+    dict(id="p38-eff-catalog-save", file="wp/app/session.py",
+         old="            result = catalog_dispatch(self.catalog(kind), command, **params)\n            cs.save(result.state.user)",
+         new="            result = catalog_dispatch(self.catalog(kind), command, **params)\n            pass", suites=M5 + UI5, rule="decision 9: a catalog entry is saved to its data file"),
     dict(id="p38-eff-dialog-keep", file="wp/ui/effect_dialog.py",
          old="            self.list.setCurrentRow(keep)          # the edited row stays selected (its form stays as typed)",
          new="            pass", suites=UI5, rule="decision 9: the edited effect stays selected"),

@@ -11,6 +11,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import Suite  # noqa: E402
+import race_packs as rp  # noqa: E402
 
 from wp.app import session as sm  # noqa: E402
 from wp.catalog import feats_catalog as fcat  # noqa: E402
@@ -93,16 +94,16 @@ S.case("endurance-seven", "decision 3: Endurance carries seven situational +4 ef
 
 # ---------------------------------------------------------------- 2.1 Wall of Bones: Toughness free, linked
 def mordon_wall(**kw):
-    c = run(hero(**kw), ("take_race", {"race": RACES["mordon"]}))
-    return run(c, ("buy_race_ability", {"aid": "wall_of_bones", "feats": [FEATS["toughness"]]}))
+    c = run(hero(**kw), rp.pack("mordon"))
+    return run(c, rp.buy("wall_of_bones"))
 
 
 def _wall_free():
-    c = run(hero(), ("take_race", {"race": RACES["mordon"]}))
+    c = run(hero(), rp.pack("mordon"))
     w = mordon_wall()
     t = next(f for f in w.feats if f.fid == "toughness")
     return (c.training - w.training, t.cost, t.held_by, hp_max(w) - hp_max(c),
-            ref(lambda: dispatch(c, "buy_race_ability", aid="wall_of_bones")))
+            ref(lambda: dispatch(c, rp.cmd("wall_of_bones"), **dict(rp.ability("wall_of_bones"), grants=[]))))
 
 
 # Wall of Bones costs 0; Toughness cost 0, held by the ability; HP: Toughness +3 at level 1 (+2 Con = +1 mod: +1 HP)
@@ -129,8 +130,8 @@ def _bleed():
     w = mordon_wall()
     b = bleeding(w)
     off = run(b, ("remove_status", {"sid": "bleeding"}))
-    bought = run(b, ("buy_race_ability", {"aid": "wall_of_bones_buyout"}))
-    bought_dry = run(w, ("buy_race_ability", {"aid": "wall_of_bones_buyout"}))
+    bought = run(b, rp.buy("wall_of_bones_buyout"))
+    bought_dry = run(w, rp.buy("wall_of_bones_buyout"))
     other = bleeding(hero())
     return _reminded(w), _reminded(b), _reminded(off), _reminded(bought), _reminded(bought_dry), _reminded(other)
 
@@ -154,7 +155,7 @@ S.case("comfort-rule", "decision 5: |morale| 1 -> 0, 2 -> 1, 5 -> 4, 8 -> 4 (cap
 # Mordon: minus 2, at most 3: 1 -> 0, 2 -> 0, 5 -> 3, 8 -> 3; bought out: back to 0, 1, 4, 4
 S.case("comfort-mordon", "decision 5: Wall of Bones 1 more and at most 3: 2 -> 0, 5 -> 3; bought out: the normal rule",
        ((0, 0, 3, 3), (0, 1, 4, 4)))(
-    lambda: (_gains(mordon_wall()), _gains(run(mordon_wall(), ("buy_race_ability", {"aid": "wall_of_bones_buyout"})))))
+    lambda: (_gains(mordon_wall()), _gains(run(mordon_wall(), rp.buy("wall_of_bones_buyout")))))
 S.case("comfort-const", "decision 5: the numbers are rule data: a character override of the cap to 3 -> |morale| 5 "
        "gives 3 - 1 = 2", 2)(lambda: fc.gain(run(hero(), ("edit_rules", {"constants": {"comfort.fight_cap": 3}})), 5))
 # cap raised to 10: |morale| 8 -> 8 - 1 = 7, at most 4 -> 4

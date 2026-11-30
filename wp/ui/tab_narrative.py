@@ -18,6 +18,12 @@ class NarrativePage(Page):
     COLS = ("name", "state", "text")
     ACTIONS = ("add", "edit", "close", "remove")
     NEEDS_ROW = False
+    REMOVABLE = True
+
+    def removable(self):
+        """Package 40 P4: a quirk is removed with remove_taken (editor mode); notes, quests ... keep Remove."""
+        row = self.selected()
+        return ("quirks", row[0]) if row is not None and self.current_kind() == "quirk" else None
 
     def __init__(self, block):
         super().__init__(block)
@@ -54,6 +60,7 @@ class NarrativePage(Page):
         self.buttons["close"].setEnabled(bool(rows) and kind in ("quest", "quirk"))
         for key in ("edit", "remove"):
             self.buttons[key].setEnabled(bool(rows))
+        self.buttons["remove"].setVisible(kind != "quirk")   # package 40 P4: a quirk only in the editor mode
 
     def act(self, key):
         kind = self.current_kind()

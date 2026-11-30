@@ -151,9 +151,6 @@
    "training",
    "log"
   ],
-  "buy_race_ability": [
-   "all"
-  ],
   "buy_reaction": [
    "combat",
    "resources",
@@ -200,9 +197,6 @@
   "change_lens": [
    "notebook",
    "log"
-  ],
-  "change_race": [
-   "all"
   ],
   "convert_attention": [
    "notebook",
@@ -536,6 +530,7 @@
   ],
   "set_base_speed": [
    "sheet",
+   "race",
    "log"
   ],
   "set_char_setting": [
@@ -771,9 +766,6 @@
    "training",
    "log"
   ],
-  "take_race": [
-   "all"
-  ],
   "tick": [
    "all"
   ],
@@ -826,6 +818,18 @@
    "all"
   ],
   "catalog_add": [
+   "all"
+  ],
+  "pack_add": [
+   "all"
+  ],
+  "pack_buy": [
+   "all"
+  ],
+  "set_race_name": [
+   "all"
+  ],
+  "remove_taken": [
    "all"
   ]
  }

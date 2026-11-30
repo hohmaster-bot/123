@@ -19,6 +19,15 @@ class TrainingPage(Page):
     TAB = "training"
     COLS = ("name", "qualification", "bought")
     ACTIONS = ("qualify",)
+    REMOVABLE = True
+
+    def removable(self):
+        """Package 40 P4: the selected catalog training the character has (units > 0)."""
+        r = self.catalog.currentRow()
+        if not 0 <= r < len(self.cat_rows):
+            return None
+        tid = self.cat_rows[r][0]
+        return ("trainings", tid) if any(t.tid == tid for t in self.session.character.trainings) else None
 
     def __init__(self, block):
         super().__init__(block)

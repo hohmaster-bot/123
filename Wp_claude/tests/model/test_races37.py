@@ -11,6 +11,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import Suite  # noqa: E402
+import race_packs as rp  # noqa: E402
 
 from wp.catalog import race_catalog as rcat  # noqa: E402
 from wp.catalog import store as cs  # noqa: E402
@@ -31,7 +32,7 @@ FEATS = {e["id"]: e for e in cs.load_shipped("feats").entries}
 def took(rid, **kw):
     base = dict(training=2000)
     base.update(kw)
-    return dispatch(Character(**base), "take_race", race=RACES[rid]).state
+    return dispatch(Character(**base), "pack_add", **rp.params(rid)).state
 
 
 def run(ch, *steps):
@@ -154,13 +155,13 @@ S.case("plain-again", "P2.2: only a status whose effects read 'stacks' stacks; H
 
 
 def _counter():
-    c = run(took("mordon"), ("buy_race_ability", {"aid": "goddess_of_humanity"}))
+    c = run(took("mordon"), rp.buy("goddess_of_humanity"))
     fight = run(c, ("start_combat", {}))
     spend = ("spend_charge", {"owner_kind": "feat", "owner_id": "goddess_of_humanity"})
     four = run(fight, *[spend] * 4)
     five = run(four, spend)
     again = run(run(five, ("end_combat", {})), ("start_combat", {}))
-    bought = run(again, ("buy_race_ability", {"aid": "goddess_of_humanity_buyout"}))
+    bought = run(again, rp.buy("goddess_of_humanity_buyout"))
     return total(c, bo.ATTACK), total(fight, bo.ATTACK), total(four, bo.ATTACK), total(five, bo.ATTACK), \
         total(again, bo.ATTACK), total(bought, bo.ATTACK)
 
@@ -194,7 +195,8 @@ S.case("northerner", "P2 / package 38: Endurance and Toughness are real feats (n
 
 
 S.case("languages", "P2: races with 'two city languages' say 'choose two languages of the region' (9 of 12)",
-       9)(lambda: sum(1 for r in RACES.values() if "choose two languages of the region" in r.get("text", "")))
+       9)(lambda: sum(1 for r in RACES.values()
+                      if any("choose two languages of the region" in a.get("text", "") for a in r["abilities"])))
 
 
 # ---------------------------------------------------------------- P3 acceptance rows
@@ -248,7 +250,7 @@ S.case("adrenaline", "P3: Ankalian Adrenaline: its button spends 2 BP (5 -> 3); 
 
 def _wall():
     c = run(took("mordon", pain=(PainEntry(2, "wound"),)),
-            ("buy_race_ability", {"aid": "wall_of_bones", "feats": [json.loads(json.dumps(FEATS["toughness"]))]}))
+            rp.buy("wall_of_bones"))
     return dv.pain_profile(took("mordon")).penalty_per_pain, dv.pain_profile(c).penalty_per_pain
 
 

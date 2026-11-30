@@ -165,6 +165,12 @@ class StatusesBlock(_Scroll):
                 row.addWidget(on)
                 row.addWidget(star)
                 widgets.update(on=on, star=star)
+                if getattr(self.session, "editor_mode", False):   # package 40 P4 (decision 5): editor mode only
+                    rm = QPushButton(tr("tabs_page.remove_taken"))
+                    rm.setObjectName("small")
+                    rm.clicked.connect(lambda _=False, sid=e.eid: self.remove(sid))
+                    row.addWidget(rm)
+                    widgets["remove"] = rm
                 for text in manual_conditions(self.session, e.eid):      # package 36: the manual condition box
                     box = QCheckBox(text)
                     box.setChecked(text in self.session.character.manual_conditions)
@@ -182,6 +188,10 @@ class StatusesBlock(_Scroll):
 
     def toggle(self, sid, active):
         return self.run("remove_status" if active else "activate_status", sid=sid)
+
+    def remove(self, sid):
+        """Package 40 P4: remove the status with everything it brought (editor mode only, remove_taken)."""
+        return self.run("remove_taken", collection="statuses", oid=sid)
 
     def favorite(self, sid, value):
         return self.run("set_status_favorite", sid=sid, value=bool(value))

@@ -1,6 +1,6 @@
 """Own windows of the top menus "Settings" and "Catalog" (package 36 P1.3; owner: these are top menus next to View and
 Help, not tabs of the right column). A PageWindow hosts one tab page (tab_settings.SettingsPage,
-tab_pages2.CatalogsPage) and gives it the host API the pages use (win, item, run, step); it is a non-blocking dialog
+tab_catalogs.CatalogsPage) and gives it the host API the pages use (win, item, run, step); it is a non-blocking dialog
 that takes the size of its content or the size the owner dragged it to (SizedDialog). The main window refreshes the
 open page windows on every Session topic and after a settings change.
 """
@@ -11,7 +11,7 @@ from PySide6.QtWidgets import QDialog, QLabel, QVBoxLayout
 from wp.i18n import i18n
 from wp.ui.dialog_size import SizedDialog
 
-PAGES = {"settings": ("wp.ui.tab_settings", "SettingsPage"), "catalogs": ("wp.ui.tab_pages2", "CatalogsPage")}
+PAGES = {"settings": ("wp.ui.tab_settings", "SettingsPage"), "catalogs": ("wp.ui.tab_catalogs", "CatalogsPage")}
 
 
 class PageWindow(SizedDialog, QDialog):

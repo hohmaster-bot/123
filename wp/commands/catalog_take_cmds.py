@@ -5,12 +5,12 @@ catalog_buy(kind, entry, grants, sub, units): pays the price of the entry in tra
     conditions (needs, limits, unlock); refused with the reason when the entry has no price (the kind has no price
     field in catalog_schemas.json "take", or the entry has none) or a condition fails.
 catalog_add(kind, entry, grants, sub): free, no conditions (the journal result says added=free); only what makes the
-    record impossible is refused (the same id already taken, a skill family without a sub-skill name, a race when the
-    character has one: change it in the Race tab).
-The entry comes from the catalog (the Session / UI gives it, like take_race); grants = the catalog entries of the feats
+    record impossible is refused (the same id already taken, a skill family without a sub-skill name). Package 40:
+    the kind races is retired (packs are taken by pack_buy / pack_add).
+The entry comes from the catalog (the Session / UI gives it); grants = the catalog entries of the feats
 a race ability grants for free (Wall of Bones -> Toughness). The source of what was taken is recorded as usual: a race
 ability race:<its race>, everything else catalog:<entry id>. Both are commands: validation, journal, undo.
-Kinds: catalog_schemas.json "take" (feats, race_abilities, trainings, items, statuses, skills, races).
+Kinds: catalog_schemas.json "take" (feats, race_abilities, trainings, items, statuses, skills; packs: pack_cmds).
 """
 from dataclasses import replace
 
@@ -27,14 +27,14 @@ from wp.model import races
 from wp.model import trainings as trn
 from wp.model.character import Feat
 from wp.model.training_taken import TrainingTaken
-from wp.rules_data import rules as rd
 
 CATALOG = "catalog:"
+PACKS = "packs"                        # package 40: taken by pack_buy / pack_add (wp/commands/pack_cmds.py)
 FREE = "free"
 
 
 def _entry(kind, entry):
-    if kind not in schema.TAKE:
+    if kind not in schema.TAKE or kind == PACKS:
         raise CommandError("a character does not take %s entries" % (kind,), "kind_not_taken", values=(kind,))
     if not entry or not isinstance(entry, dict) or not entry.get("id"):
         raise CommandError("no catalog entry given", "no_entry_given")
@@ -68,8 +68,11 @@ def _race_ability(ch, entry, grants, cost, check):
     need = a.get("needs", "")
     if check and need and not any(f.fid == need for f in ch.feats):
         raise CommandError("%s needs %s first" % (a["id"], need), "needs_ability", values=(a["id"], need))
-    feat = replace(races.ability_feat(rid, a), cost=cost)
-    return replace(ch, feats=ch.feats + (feat,) + _granted(ch, a, grants, rid))
+    granted = _granted(ch, a, grants, rid)
+    new = races.take_ability(ch, rid, a, cost)     # package 40: with its statuses, pools, quirks, languages, speed
+    feat = new.feats[-1]
+    feat = replace(feat, brought=feat.brought + tuple("feats:" + g.fid for g in granted))
+    return replace(new, feats=new.feats[:-1] + (feat,) + granted)
 
 
 def _training(ch, entry, check):
@@ -112,13 +115,6 @@ def _skill(ch, entry, sub):
     return replace(ch, skills=ch.skills + (skill,))
 
 
-def _race(ch, entry):
-    if ch.race_id:
-        raise CommandError("the character already has the race %s: change it" % ch.race_id, "race_taken",
-                           values=(ch.race_id,))
-    return races.with_race(ch, entry, rd.const("speed.base_ft", ch))
-
-
 def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False):
     """The character with the entry added (no payment)."""
     if kind == "feats":
@@ -133,7 +129,7 @@ def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False):
         return _status(ch, entry)
     if kind == "skills":
         return _skill(ch, entry, sub)
-    return _race(ch, entry)
+    raise CommandError("a character does not take %s entries one by one" % (kind,), "kind_not_taken", values=(kind,))
 
 
 @command

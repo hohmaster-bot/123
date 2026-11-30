@@ -14,7 +14,7 @@ ENTRIES = [
     dict(id="p34-stacking", file="wp/model/sources.py", old="    flags = [b.btype in bo.ADDING_TYPES for b in bonuses]",
          new="    return [True] * len(bonuses)", suites=M, rule="buffs.md: bonuses of one type do not stack"),
     dict(id="p34-editor-gate", file="wp/app/session.py",
-         old="        if command in source_cmds.EDITOR_ONLY and not self.editor_mode:",
+         old="        if command in source_cmds.EDITOR_ONLY + remove_cmds.EDITOR_ONLY and not self.editor_mode:",
          new="        if False:", suites=M + UI, rule="owner 1A: outside the editor mode the sources are read-only"),
     dict(id="p34-view-editable", file="wp/app/views.py",
          old='    out["editable"] = bool(getattr(session, "editor_mode", False)) and out["editable_target"]',

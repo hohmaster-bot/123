@@ -5,7 +5,7 @@
  "counter": 0,
  "retired": [],
  "meta": {
-  "note": "Package 39 P3 (owner decision 4): the race abilities of the game module godbound as their own entries, moved from races/godbound.json unchanged; race = the race of the ability."
+  "note": "Package 39 P3 (owner decision 4): the race abilities of the game module godbound as their own entries, moved from races/godbound.json unchanged; race = the race of the ability. Package 40 P2 (owner decisions 1, 2): the base of every race split into the abilities '<race>: <part>'; the race statuses, pools and quirks moved onto the abilities that own them (tools/split_race_bases.py)."
  },
  "source": {
   "id": "godbound",
@@ -15,6 +15,74 @@
   }
  },
  "entries": [
+  {
+   "id": "ankalian_survivor_stats",
+   "race": "ankalian_survivor",
+   "name": "Выживший анкалиец: характеристики",
+   "name_en": "Ankalian survivor: stats",
+   "module": "godbound",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2
+    },
+    {
+     "target": "stat:dex",
+     "value": 2
+    },
+    {
+     "target": "stat:con",
+     "value": 2
+    },
+    {
+     "target": "stat:cha",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "ankalian_survivor_hp",
+   "race": "ankalian_survivor",
+   "name": "Выживший анкалиец: хиты",
+   "name_en": "Ankalian survivor: HP",
+   "module": "godbound",
+   "effects": [
+    {
+     "target": "hp_max",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "id": "ankalian_survivor_speed",
+   "race": "ankalian_survivor",
+   "name": "Выживший анкалиец: скорость",
+   "name_en": "Ankalian survivor: speed",
+   "module": "godbound",
+   "speed": 20
+  },
+  {
+   "id": "ankalian_survivor_languages",
+   "race": "ankalian_survivor",
+   "name": "Выживший анкалиец: языки",
+   "name_en": "Ankalian survivor: languages",
+   "module": "godbound",
+   "languages": [
+    "Kerez"
+   ],
+   "text": "Extra languages: Ancient Akeh, Stagnir."
+  },
+  {
+   "id": "ankalian_survivor_type",
+   "race": "ankalian_survivor",
+   "name": "Выживший анкалиец: тип",
+   "name_en": "Ankalian survivor: type",
+   "module": "godbound",
+   "type_tags": [
+    "humanoid",
+    "human"
+   ]
+  },
   {
    "id": "universality",
    "race": "ankalian_survivor",
@@ -68,6 +136,19 @@
       "restore_only": "long_rest"
      }
     }
+   ],
+   "statuses": [
+    {
+     "id": "adrenaline",
+     "name": "Адреналин",
+     "effects": [
+      {
+       "target": "rolls",
+       "value": 2
+      }
+     ],
+     "text": "+2 to all rolls for an hour; then fatigue until rested."
+    }
    ]
   },
   {
@@ -76,6 +157,66 @@
    "name": "Жизнь среди ужасов",
    "name_en": "Life among horrors",
    "text": "Does not lower combat morale from critical hits and pain; once per combat may spend 2 actions not to flee because of low morale."
+  },
+  {
+   "id": "lomit_renegade_stats",
+   "race": "lomit_renegade",
+   "name": "Ломит-ренегат: характеристики",
+   "name_en": "Lomit renegade: stats",
+   "module": "godbound",
+   "effects": [
+    {
+     "target": "stat:con",
+     "value": 2
+    },
+    {
+     "target": "stat:int",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "lomit_renegade_hp",
+   "race": "lomit_renegade",
+   "name": "Ломит-ренегат: хиты",
+   "name_en": "Lomit renegade: HP",
+   "module": "godbound",
+   "effects": [
+    {
+     "target": "hp_max",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "lomit_renegade_speed",
+   "race": "lomit_renegade",
+   "name": "Ломит-ренегат: скорость",
+   "name_en": "Lomit renegade: speed",
+   "module": "godbound",
+   "speed": 20
+  },
+  {
+   "id": "lomit_renegade_languages",
+   "race": "lomit_renegade",
+   "name": "Ломит-ренегат: языки",
+   "name_en": "Lomit renegade: languages",
+   "module": "godbound",
+   "languages": [
+    "Stagnir"
+   ],
+   "text": "Extra languages: Kerez."
+  },
+  {
+   "id": "lomit_renegade_type",
+   "race": "lomit_renegade",
+   "name": "Ломит-ренегат: тип",
+   "name_en": "Lomit renegade: type",
+   "module": "godbound",
+   "type_tags": [
+    "humanoid",
+    "human"
+   ]
   },
   {
    "id": "universality_lomit_renegade",
@@ -128,6 +269,66 @@
      "value": 2,
      "situational": "vs magical effects"
     }
+   ]
+  },
+  {
+   "id": "ulstanger_fugitive_stats",
+   "race": "ulstanger_fugitive",
+   "name": "Ульстангер-беглец: характеристики",
+   "name_en": "Ulstanger fugitive: stats",
+   "module": "godbound",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2
+    },
+    {
+     "target": "stat:con",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "ulstanger_fugitive_hp",
+   "race": "ulstanger_fugitive",
+   "name": "Ульстангер-беглец: хиты",
+   "name_en": "Ulstanger fugitive: HP",
+   "module": "godbound",
+   "effects": [
+    {
+     "target": "hp_max",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "id": "ulstanger_fugitive_speed",
+   "race": "ulstanger_fugitive",
+   "name": "Ульстангер-беглец: скорость",
+   "name_en": "Ulstanger fugitive: speed",
+   "module": "godbound",
+   "speed": 20
+  },
+  {
+   "id": "ulstanger_fugitive_languages",
+   "race": "ulstanger_fugitive",
+   "name": "Ульстангер-беглец: языки",
+   "name_en": "Ulstanger fugitive: languages",
+   "module": "godbound",
+   "languages": [
+    "Stagnir"
+   ],
+   "text": "Extra languages: none."
+  },
+  {
+   "id": "ulstanger_fugitive_type",
+   "race": "ulstanger_fugitive",
+   "name": "Ульстангер-беглец: тип",
+   "name_en": "Ulstanger fugitive: type",
+   "module": "godbound",
+   "type_tags": [
+    "humanoid",
+    "human"
    ]
   },
   {

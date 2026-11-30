@@ -5,7 +5,7 @@
  "counter": 0,
  "retired": [],
  "meta": {
-  "note": "Package 39 P3 (owner decision 4): the race abilities of the game module ranniag as their own entries, moved from races/ranniag.json unchanged; race = the race of the ability."
+  "note": "Package 39 P3 (owner decision 4): the race abilities of the game module ranniag as their own entries, moved from races/ranniag.json unchanged; race = the race of the ability. Package 40 P2 (owner decisions 1, 2): the base of every race split into the abilities '<race>: <part>'; the race statuses, pools and quirks moved onto the abilities that own them (tools/split_race_bases.py)."
  },
  "source": {
   "id": "ranniag",
@@ -15,6 +15,65 @@
   }
  },
  "entries": [
+  {
+   "id": "azana_stats",
+   "race": "azana",
+   "name": "Азана: характеристики",
+   "name_en": "Azana: stats",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "stat:con",
+     "value": 2
+    },
+    {
+     "target": "stat:int",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "azana_hp",
+   "race": "azana",
+   "name": "Азана: хиты",
+   "name_en": "Azana: HP",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "hp_max",
+     "value": 12
+    }
+   ]
+  },
+  {
+   "id": "azana_speed",
+   "race": "azana",
+   "name": "Азана: скорость",
+   "name_en": "Azana: speed",
+   "module": "ranniag",
+   "speed": 20
+  },
+  {
+   "id": "azana_languages",
+   "race": "azana",
+   "name": "Азана: языки",
+   "name_en": "Azana: languages",
+   "module": "ranniag",
+   "languages": [],
+   "text": "Languages: choose two languages of the region (add them by hand)."
+  },
+  {
+   "id": "azana_type",
+   "race": "azana",
+   "name": "Азана: тип",
+   "name_en": "Azana: type",
+   "module": "ranniag",
+   "type_tags": [
+    "humanoid",
+    "human",
+    "mutant"
+   ]
+  },
   {
    "id": "four_legged_run",
    "race": "azana",
@@ -48,6 +107,13 @@
      "value": 0,
      "note": "lightning"
     }
+   ],
+   "pools": [
+    {
+     "id": "static",
+     "name": "Статика",
+     "max": "10 * level"
+    }
    ]
   },
   {
@@ -71,6 +137,21 @@
      "action": "add_status",
      "target": "static_regeneration",
      "amount": 0
+    }
+   ],
+   "statuses": [
+    {
+     "id": "confused",
+     "name": "Растерянность",
+     "text": "Confused: roll twice and choose."
+    },
+    {
+     "id": "static_regeneration",
+     "name": "Статическая регенерация",
+     "per_tick_hp": 5,
+     "charge_source": "static",
+     "charge_per_round": 2,
+     "text": "Regeneration 5 (acid, fire) while static > 0 and HP < 1; -2 static each turn."
     }
    ]
   },
@@ -97,6 +178,55 @@
    "name": "Голодный монстр",
    "name_en": "Hungry monster",
    "text": "Cannot get sick or poisoned from food / water; eats half as much. Any unusual potion except holy water gives 1 extra comfort (add it by hand)."
+  },
+  {
+   "id": "white_maiden_stats",
+   "race": "white_maiden",
+   "name": "Белая дева: характеристики",
+   "name_en": "White maiden: stats",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "stat:int",
+     "value": 2
+    },
+    {
+     "target": "stat:wis",
+     "value": 2
+    },
+    {
+     "target": "stat:con",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "white_maiden_speed",
+   "race": "white_maiden",
+   "name": "Белая дева: скорость",
+   "name_en": "White maiden: speed",
+   "module": "ranniag",
+   "speed": 20
+  },
+  {
+   "id": "white_maiden_languages",
+   "race": "white_maiden",
+   "name": "Белая дева: языки",
+   "name_en": "White maiden: languages",
+   "module": "ranniag",
+   "languages": [],
+   "text": "Languages: choose two languages of the region (add them by hand)."
+  },
+  {
+   "id": "white_maiden_type",
+   "race": "white_maiden",
+   "name": "Белая дева: тип",
+   "name_en": "White maiden: type",
+   "module": "ranniag",
+   "type_tags": [
+    "undead",
+    "incorporeal"
+   ]
   },
   {
    "id": "sight_of_the_dead",
@@ -151,7 +281,76 @@
    "race": "white_maiden",
    "name": "Принципиальность",
    "name_en": "Principledness",
-   "text": "Every white maiden has a principle (a character trait) because of which she has not killed people; a quirk that helps to keep it at the GM's discretion."
+   "text": "Every white maiden has a principle (a character trait) because of which she has not killed people; a quirk that helps to keep it at the GM's discretion.",
+   "quirks": [
+    {
+     "id": "maiden_principle",
+     "name": "Принцип девы",
+     "text": "The principle of the maiden (the GM names the quirk)."
+    }
+   ]
+  },
+  {
+   "id": "moon_elf_stats",
+   "race": "moon_elf",
+   "name": "Лунный эльф: характеристики",
+   "name_en": "Moon elf: stats",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "stat:wis",
+     "value": 2
+    },
+    {
+     "target": "stat:dex",
+     "value": 2
+    },
+    {
+     "target": "stat:con",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "moon_elf_hp",
+   "race": "moon_elf",
+   "name": "Лунный эльф: хиты",
+   "name_en": "Moon elf: HP",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "hp_max",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "moon_elf_speed",
+   "race": "moon_elf",
+   "name": "Лунный эльф: скорость",
+   "name_en": "Moon elf: speed",
+   "module": "ranniag",
+   "speed": 25
+  },
+  {
+   "id": "moon_elf_languages",
+   "race": "moon_elf",
+   "name": "Лунный эльф: языки",
+   "name_en": "Moon elf: languages",
+   "module": "ranniag",
+   "languages": [],
+   "text": "Languages: choose two languages of the region (add them by hand)."
+  },
+  {
+   "id": "moon_elf_type",
+   "race": "moon_elf",
+   "name": "Лунный эльф: тип",
+   "name_en": "Moon elf: type",
+   "module": "ranniag",
+   "type_tags": [
+    "humanoid",
+    "elf"
+   ]
   },
   {
    "id": "vanguard",
@@ -196,7 +395,17 @@
    "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat.",
    "usage": {
     "recharge": "combat_start"
-   }
+   },
+   "statuses": [
+    {
+     "id": "dance_with_blades",
+     "name": "Танец с клинками",
+     "duration": "end_of_combat",
+     "charges": 1,
+     "source_ref": "feat:dance_with_blades_moon",
+     "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat."
+    }
+   ]
   },
   {
    "id": "shadow_of_santerra",
@@ -206,7 +415,101 @@
    "text": "Twice per full rest, 3 actions: walk up to four times the speed, invisible d4 rounds; notices incorporeal enemies within 60 ft and may hit them for double damage without breaking invisibility.",
    "usage": {
     "recharge": "long_rest"
-   }
+   },
+   "statuses": [
+    {
+     "id": "shadow_of_santerra",
+     "name": "Тень Сантерры",
+     "charges": 2,
+     "duration": "ticks",
+     "source_ref": "feat:shadow_of_santerra",
+     "text": "Invisible d4 rounds (type the rounds)."
+    }
+   ]
+  },
+  {
+   "id": "mordon_stats",
+   "race": "mordon",
+   "name": "Мордон: характеристики",
+   "name_en": "Mordon: stats",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "stat:int",
+     "value": -2
+    },
+    {
+     "target": "stat:str",
+     "value": 2,
+     "condition": "manual:Mordon +2 Str"
+    },
+    {
+     "target": "stat:dex",
+     "value": 2,
+     "condition": "manual:Mordon +2 Dex"
+    },
+    {
+     "target": "stat:con",
+     "value": 2,
+     "condition": "manual:Mordon +2 Con"
+    },
+    {
+     "target": "stat:int",
+     "value": 2,
+     "condition": "manual:Mordon +2 Int"
+    },
+    {
+     "target": "stat:wis",
+     "value": 2,
+     "condition": "manual:Mordon +2 Wis"
+    },
+    {
+     "target": "stat:cha",
+     "value": 2,
+     "condition": "manual:Mordon +2 Cha"
+    }
+   ]
+  },
+  {
+   "id": "mordon_hp",
+   "race": "mordon",
+   "name": "Мордон: хиты",
+   "name_en": "Mordon: HP",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "hp_max",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "id": "mordon_speed",
+   "race": "mordon",
+   "name": "Мордон: скорость",
+   "name_en": "Mordon: speed",
+   "module": "ranniag",
+   "speed": 25
+  },
+  {
+   "id": "mordon_languages",
+   "race": "mordon",
+   "name": "Мордон: языки",
+   "name_en": "Mordon: languages",
+   "module": "ranniag",
+   "languages": [],
+   "text": "Languages: choose two languages of the region (add them by hand)."
+  },
+  {
+   "id": "mordon_type",
+   "race": "mordon",
+   "name": "Мордон: тип",
+   "name_en": "Mordon: type",
+   "module": "ranniag",
+   "type_tags": [
+    "humanoid",
+    "human"
+   ]
   },
   {
    "id": "any_stat",
@@ -529,6 +832,65 @@
    "text": "Up to 5000 MZ on jewellery worn constantly: per 1000 MZ an extra history roll (duplicates ignored). Take the extra history and set its 'held by' to the jewellery item: if the jewellery is lost the history is 'not backed'; paid-off drawbacks are remembered."
   },
   {
+   "id": "reflected_stats",
+   "race": "reflected",
+   "name": "Отражённый: характеристики",
+   "name_en": "Reflected: stats",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "stat:cha",
+     "value": 4
+    },
+    {
+     "target": "stat:int",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "reflected_hp",
+   "race": "reflected",
+   "name": "Отражённый: хиты",
+   "name_en": "Reflected: HP",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "hp_max",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "reflected_speed",
+   "race": "reflected",
+   "name": "Отражённый: скорость",
+   "name_en": "Reflected: speed",
+   "module": "ranniag",
+   "speed": 20
+  },
+  {
+   "id": "reflected_languages",
+   "race": "reflected",
+   "name": "Отражённый: языки",
+   "name_en": "Reflected: languages",
+   "module": "ranniag",
+   "languages": [],
+   "text": "Languages: choose two languages of the region (add them by hand)."
+  },
+  {
+   "id": "reflected_type",
+   "race": "reflected",
+   "name": "Отражённый: тип",
+   "name_en": "Reflected: type",
+   "module": "ranniag",
+   "type_tags": [
+    "humanoid",
+    "human",
+    "fey"
+   ]
+  },
+  {
    "id": "rebirth",
    "race": "reflected",
    "name": "Перерождение",
@@ -605,6 +967,71 @@
    ]
   },
   {
+   "id": "rahim_stats",
+   "race": "rahim",
+   "name": "Рахим: характеристики",
+   "name_en": "Rahim: stats",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2
+    },
+    {
+     "target": "stat:con",
+     "value": 2
+    },
+    {
+     "target": "stat:int",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "rahim_hp",
+   "race": "rahim",
+   "name": "Рахим: хиты",
+   "name_en": "Rahim: HP",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "hp_max",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "id": "rahim_speed",
+   "race": "rahim",
+   "name": "Рахим: скорость",
+   "name_en": "Rahim: speed",
+   "module": "ranniag",
+   "speed": 20
+  },
+  {
+   "id": "rahim_languages",
+   "race": "rahim",
+   "name": "Рахим: языки",
+   "name_en": "Rahim: languages",
+   "module": "ranniag",
+   "languages": [
+    "Draconic"
+   ],
+   "text": "Languages: choose two languages of the region (add them by hand)."
+  },
+  {
+   "id": "rahim_type",
+   "race": "rahim",
+   "name": "Рахим: тип",
+   "name_en": "Rahim: type",
+   "module": "ranniag",
+   "type_tags": [
+    "humanoid",
+    "human",
+    "dragon"
+   ]
+  },
+  {
    "id": "dragon_wings",
    "race": "rahim",
    "name": "Драконьи крылья",
@@ -674,6 +1101,21 @@
      "target": "dragon_tail",
      "amount": 0
     }
+   ],
+   "statuses": [
+    {
+     "id": "dragon_tail",
+     "name": "Драконий хвост",
+     "duration": "ticks",
+     "full_ticks": 1,
+     "effects": [
+      {
+       "target": "ac",
+       "value": -2
+      }
+     ],
+     "text": "-2 AC until the next zero-initiative tick."
+    }
    ]
   },
   {
@@ -726,6 +1168,68 @@
      "value": -6,
      "btype": "racial"
     }
+   ]
+  },
+  {
+   "id": "silver_elf_stats",
+   "race": "silver_elf",
+   "name": "Серебряный эльф: характеристики",
+   "name_en": "Silver elf: stats",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2
+    },
+    {
+     "target": "stat:dex",
+     "value": 2
+    },
+    {
+     "target": "stat:wis",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "silver_elf_hp",
+   "race": "silver_elf",
+   "name": "Серебряный эльф: хиты",
+   "name_en": "Silver elf: HP",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "hp_max",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "silver_elf_speed",
+   "race": "silver_elf",
+   "name": "Серебряный эльф: скорость",
+   "name_en": "Silver elf: speed",
+   "module": "ranniag",
+   "speed": 25
+  },
+  {
+   "id": "silver_elf_languages",
+   "race": "silver_elf",
+   "name": "Серебряный эльф: языки",
+   "name_en": "Silver elf: languages",
+   "module": "ranniag",
+   "languages": [],
+   "text": "Languages: choose two languages of the region (add them by hand)."
+  },
+  {
+   "id": "silver_elf_type",
+   "race": "silver_elf",
+   "name": "Серебряный эльф: тип",
+   "name_en": "Silver elf: type",
+   "module": "ranniag",
+   "type_tags": [
+    "humanoid",
+    "elf"
    ]
   },
   {
@@ -800,7 +1304,17 @@
    "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat.",
    "usage": {
     "recharge": "combat_start"
-   }
+   },
+   "statuses": [
+    {
+     "id": "dance_with_blades",
+     "name": "Танец с клинками",
+     "duration": "end_of_combat",
+     "charges": 1,
+     "source_ref": "feat:dance_with_blades_silver",
+     "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat."
+    }
+   ]
   },
   {
    "id": "eradication_of_filth",
@@ -810,7 +1324,74 @@
    "text": "Twice per full rest, 1 action: a humanoid within 30 ft is a heretic: Will DC 14 + level / 2 or for three minutes his characteristics cannot exceed 10 and racial features do not work (a magical effect).",
    "usage": {
     "recharge": "long_rest"
-   }
+   },
+   "statuses": [
+    {
+     "id": "eradication",
+     "name": "Искоренение скверны",
+     "charges": 2,
+     "source_ref": "feat:eradication_of_filth",
+     "text": "Heretic: Will DC 14 + level / 2 (the GM rolls)."
+    }
+   ]
+  },
+  {
+   "id": "skerde_stats",
+   "race": "skerde",
+   "name": "Скерде: характеристики",
+   "name_en": "Skerde: stats",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "stat:int",
+     "value": 2
+    },
+    {
+     "target": "stat:str",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "skerde_hp",
+   "race": "skerde",
+   "name": "Скерде: хиты",
+   "name_en": "Skerde: HP",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "hp_max",
+     "value": "min(base_slots, 4 * level)"
+    }
+   ]
+  },
+  {
+   "id": "skerde_speed",
+   "race": "skerde",
+   "name": "Скерде: скорость",
+   "name_en": "Skerde: speed",
+   "module": "ranniag",
+   "speed": 20
+  },
+  {
+   "id": "skerde_languages",
+   "race": "skerde",
+   "name": "Скерде: языки",
+   "name_en": "Skerde: languages",
+   "module": "ranniag",
+   "languages": [],
+   "text": "Languages: choose two languages of the region (add them by hand)."
+  },
+  {
+   "id": "skerde_type",
+   "race": "skerde",
+   "name": "Скерде: тип",
+   "name_en": "Skerde: type",
+   "module": "ranniag",
+   "type_tags": [
+    "humanoid",
+    "human"
+   ]
   },
   {
    "id": "sea_dweller",
@@ -889,6 +1470,64 @@
    "text": "Maximum damage in a grapple; breaking free restores the actions spent on it (by hand)."
   },
   {
+   "id": "ragmal_stats",
+   "race": "ragmal",
+   "name": "Рагмал: характеристики",
+   "name_en": "Ragmal: stats",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "stat:con",
+     "value": 2
+    },
+    {
+     "target": "stat:cha",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "ragmal_mana",
+   "race": "ragmal",
+   "name": "Рагмал: мана",
+   "name_en": "Ragmal: mana",
+   "module": "ranniag",
+   "effects": [
+    {
+     "target": "mana_max",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "ragmal_speed",
+   "race": "ragmal",
+   "name": "Рагмал: скорость",
+   "name_en": "Ragmal: speed",
+   "module": "ranniag",
+   "speed": 20
+  },
+  {
+   "id": "ragmal_languages",
+   "race": "ragmal",
+   "name": "Рагмал: языки",
+   "name_en": "Ragmal: languages",
+   "module": "ranniag",
+   "languages": [],
+   "text": "Languages: choose two languages of the region (add them by hand)."
+  },
+  {
+   "id": "ragmal_type",
+   "race": "ragmal",
+   "name": "Рагмал: тип",
+   "name_en": "Ragmal: type",
+   "module": "ranniag",
+   "type_tags": [
+    "humanoid",
+    "human"
+   ]
+  },
+  {
    "id": "burning_gaze",
    "race": "ragmal",
    "name": "Пылающий взгляд",
@@ -960,6 +1599,21 @@
      "target": "heavy_swing",
      "amount": 0
     }
+   ],
+   "statuses": [
+    {
+     "id": "heavy_swing",
+     "name": "Тяжёлый замах",
+     "duration": "ticks",
+     "full_ticks": 1,
+     "one_shot": [
+      {
+       "resource": "temp_hp",
+       "amount": 2
+      }
+     ],
+     "text": "2 temporary HP until the next zero-initiative tick."
+    }
    ]
   },
   {
@@ -984,6 +1638,21 @@
      "action": "add_status",
      "target": "hunt_for_incarnations",
      "amount": 0
+    }
+   ],
+   "statuses": [
+    {
+     "id": "hunt_for_incarnations",
+     "name": "Охота на воплощения",
+     "duration": "end_of_combat",
+     "effects": [
+      {
+       "target": "damage",
+       "value": "stacks",
+       "note": "fire or acid"
+      }
+     ],
+     "text": "+1 fire or acid damage per stack on all attacks and spells until the end of combat."
     }
    ]
   }

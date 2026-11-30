@@ -58,6 +58,8 @@ class Catalog:
     source: Any = FrozenDict()         # the source label of the file (package 39): {"id", "name", "name_i18n"}
     entry_sources: Any = FrozenDict()  # a folder kind: entry id -> label id of its file
     labels: Tuple[Any, ...] = ()       # a folder kind: the labels of all its files (file name order)
+    entry_files: Any = FrozenDict()    # package 40 P5: a user entry id -> the path of its own user file
+    parts: Tuple[Any, ...] = ()        # package 40 P5: the other user files of the kind (Catalog heads, no entries)
 
     def label_id(self, eid=None):
         """The label id of an entry (its file's), or of the file."""
@@ -175,11 +177,44 @@ def user_path(folder, kind):
     return os.path.join(folder, kind + ".json")
 
 
-def load_user(folder, kind):
-    """The user catalog of a kind (an empty one when the file does not exist yet)."""
-    p = user_path(folder, kind)
-    cat = load(p) if os.path.exists(p) else Catalog(kind=kind, path=p)
+EXTRA = "__"                           # catalogs/<kind>__<name>.json: one more user file of the kind (package 22 B9)
+
+
+def extra_paths(folder, kind):
+    """The other user files of a kind, in file name order (package 40 P5, owner decision 6)."""
+    if not os.path.isdir(folder):
+        return ()
+    pre = kind + EXTRA
+    return tuple(os.path.join(folder, n) for n in sorted(os.listdir(folder))
+                 if n.startswith(pre) and n.endswith(".json"))
+
+
+def _labelled(cat):
     return cat if cat.source else replace(cat, source=FrozenDict(id=USER_LABEL))
+
+
+def load_user(folder, kind):
+    """The user catalog of a kind (an empty one when the file does not exist yet). Package 40 P5 (owner decision 6):
+    every user file of the kind is loaded (<kind>.json and <kind>__<name>.json), each with its own source label (a
+    file without one: "user"); the entries are merged into one user layer (an id already loaded from an earlier file
+    is left out), Catalog.entry_sources keeps the label of each entry, entry_files the file of each entry of the
+    other files (save() writes every entry back into its own file), labels every label (file order)."""
+    p = user_path(folder, kind)
+    main = _labelled(load(p) if os.path.exists(p) else Catalog(kind=kind, path=p))
+    extras = tuple(_labelled(load(x)) for x in extra_paths(folder, kind))
+    if not extras:
+        return main
+    entries, sources, files = list(main.entries), {e["id"]: main.label_id() for e in main.entries}, {}
+    for part in extras:
+        for e in part.entries:
+            if e["id"] in sources:
+                continue
+            entries.append(e)
+            sources[e["id"]] = part.label_id()
+            files[e["id"]] = part.path
+    labels = ((main.source,) if (main.entries or os.path.exists(p)) else ()) + tuple(x.source for x in extras)
+    return replace(main, entries=tuple(entries), entry_sources=FrozenDict(sources), labels=labels,
+                   entry_files=FrozenDict(files), parts=tuple(replace(x, entries=()) for x in extras))
 
 
 def load_layers(kind, user_folder):
@@ -192,14 +227,33 @@ def in_shipped_folder(path):
     return a == b or a.startswith(b + os.sep)
 
 
+def _single(cat, entries):
+    return replace(cat, entries=tuple(entries), entry_sources=FrozenDict(), labels=(), entry_files=FrozenDict(),
+                   parts=())
+
+
 def save(cat, path=None):
-    """Atomic save of a USER catalog. Never into the shipped folder."""
+    """Atomic save of a USER catalog. Never into the shipped folder. Package 40 P5: a user layer of several files
+    writes every entry back into its own file (an edited entry keeps its file; a new one goes to <kind>.json)."""
     path = path or cat.path
     if not path:
         raise CatalogError("no path to save the catalog to")
     if in_shipped_folder(path):
         raise CatalogError("shipped catalogs are read-only: %s" % path)
-    atomic_write(path, dumps(cat))        # the text is built before anything is written
+    if not cat.parts:
+        atomic_write(path, dumps(cat))        # the text is built before anything is written
+        return replace(cat, path=path)
+    texts = []
+    for part in cat.parts:
+        if in_shipped_folder(part.path):
+            raise CatalogError("shipped catalogs are read-only: %s" % part.path)
+        texts.append((part.path, dumps(_single(part, [e for e in cat.entries
+                                                      if cat.entry_files.get(e["id"]) == part.path]))))
+    main = [e for e in cat.entries if e["id"] not in cat.entry_files]
+    if main or os.path.exists(path):
+        texts.append((path, dumps(_single(cat, main))))
+    for p, text in texts:
+        atomic_write(p, text)
     return replace(cat, path=path)
 
 

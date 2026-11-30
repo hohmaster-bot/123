@@ -162,6 +162,27 @@ class Session(object):
             fn(self.CATALOG_TOPICS)
         return DispatchResult(True, topics=self.CATALOG_TOPICS, info=dict(result.info))
 
+    def new_catalog_file(self, kind, label):
+        """Package 40 P5 (owner decision 6): a new user catalog file of a kind with its own source label
+        (catalogs/<kind>__<label slug>.json; catalog_create refuses an existing file)."""
+        from wp.catalog import store as cstore
+        from wp.model import ids
+        folder = os.path.join(self.user_dir, "catalogs")
+        name = ids.slug(label or "") or cstore.USER_LABEL
+        path = os.path.join(folder, kind + cstore.EXTRA + name + ".json")
+        from wp.catalog.catalog_cmds import catalog_dispatch
+        try:
+            result = catalog_dispatch(None, "catalog_create", kind=kind, path=path, title=label or "",
+                                      source=label or "")
+            cs.save(result.state.user)
+        except (CommandError, cs.CatalogError) as e:
+            return DispatchResult(False, reason=getattr(e, "reason", "catalog_error"),
+                                  params=dict(getattr(e, "params", {})), info={"text": str(e)})
+        self._catalogs.pop(kind, None)            # reload every user file of the kind
+        for fn in self._subscribers:
+            fn(self.CATALOG_TOPICS)
+        return DispatchResult(True, topics=self.CATALOG_TOPICS, info=dict(result.info))
+
     def theme(self, system_dark=None):
         return themes.active(self.app, self.themes, system_dark)
 
@@ -286,8 +307,8 @@ class Session(object):
     def dispatch(self, command, **params):
         if self.character is None:
             return DispatchResult(False, reason="no_character", params={})
-        from wp.commands import source_cmds
-        if command in source_cmds.EDITOR_ONLY and not self.editor_mode:
+        from wp.commands import remove_cmds, source_cmds
+        if command in source_cmds.EDITOR_ONLY + remove_cmds.EDITOR_ONLY and not self.editor_mode:
             return DispatchResult(False, reason=EDITOR_NEEDED, params={"values": (command,)})
         at = files.stamp(self.clock())
         if command in STAMPED and "at" not in params:

@@ -1,0 +1,193 @@
+{
+ "kind": "packs",
+ "format": 1,
+ "title": "ranniag",
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "note": "Package 40 P3 (owner decision 3): the ready packs of the game module ranniag: one race pack per race (the abilities the race gave when taken; tools/make_race_packs.py)."
+ },
+ "source": {
+  "id": "ranniag",
+  "name": "Ранниаг",
+  "name_i18n": {
+   "en": "Ranniag"
+  }
+ },
+ "entries": [
+  {
+   "id": "azana",
+   "name": "Азана",
+   "name_en": "Azana",
+   "module": "ranniag",
+   "pack_kind": "race",
+   "entries": [
+    "race_abilities:azana_stats",
+    "race_abilities:azana_hp",
+    "race_abilities:azana_speed",
+    "race_abilities:azana_languages",
+    "race_abilities:azana_type",
+    "race_abilities:four_legged_run",
+    "race_abilities:red_sun_sight_azana",
+    "race_abilities:dynamo",
+    "race_abilities:unkillable_monster",
+    "race_abilities:end_of_session",
+    "race_abilities:hungry_monster"
+   ]
+  },
+  {
+   "id": "white_maiden",
+   "name": "Белая дева",
+   "name_en": "White maiden",
+   "module": "ranniag",
+   "pack_kind": "race",
+   "entries": [
+    "race_abilities:white_maiden_stats",
+    "race_abilities:white_maiden_speed",
+    "race_abilities:white_maiden_languages",
+    "race_abilities:white_maiden_type",
+    "race_abilities:sight_of_the_dead",
+    "race_abilities:copying",
+    "race_abilities:puppet",
+    "race_abilities:possession",
+    "race_abilities:principledness"
+   ]
+  },
+  {
+   "id": "moon_elf",
+   "name": "Лунный эльф",
+   "name_en": "Moon elf",
+   "module": "ranniag",
+   "pack_kind": "race",
+   "entries": [
+    "race_abilities:moon_elf_stats",
+    "race_abilities:moon_elf_hp",
+    "race_abilities:moon_elf_speed",
+    "race_abilities:moon_elf_languages",
+    "race_abilities:moon_elf_type",
+    "race_abilities:vanguard",
+    "race_abilities:primal_sight",
+    "race_abilities:state_keeping",
+    "race_abilities:meditation",
+    "race_abilities:dance_with_blades_moon",
+    "race_abilities:shadow_of_santerra"
+   ]
+  },
+  {
+   "id": "mordon",
+   "name": "Мордон",
+   "name_en": "Mordon",
+   "module": "ranniag",
+   "pack_kind": "race",
+   "entries": [
+    "race_abilities:mordon_stats",
+    "race_abilities:mordon_hp",
+    "race_abilities:mordon_speed",
+    "race_abilities:mordon_languages",
+    "race_abilities:mordon_type",
+    "race_abilities:any_stat",
+    "race_abilities:blood_cleansing",
+    "race_abilities:midnight_instinct",
+    "race_abilities:red_sun_sight_mordon",
+    "race_abilities:survival_history",
+    "race_abilities:golden_grandeur"
+   ]
+  },
+  {
+   "id": "reflected",
+   "name": "Отражённый",
+   "name_en": "Reflected",
+   "module": "ranniag",
+   "pack_kind": "race",
+   "entries": [
+    "race_abilities:reflected_stats",
+    "race_abilities:reflected_hp",
+    "race_abilities:reflected_speed",
+    "race_abilities:reflected_languages",
+    "race_abilities:reflected_type",
+    "race_abilities:rebirth",
+    "race_abilities:red_sun_sight_reflected",
+    "race_abilities:prophecy",
+    "race_abilities:chameleon",
+    "race_abilities:blessing_of_zero"
+   ]
+  },
+  {
+   "id": "rahim",
+   "name": "Рахим",
+   "name_en": "Rahim",
+   "module": "ranniag",
+   "pack_kind": "race",
+   "entries": [
+    "race_abilities:rahim_stats",
+    "race_abilities:rahim_hp",
+    "race_abilities:rahim_speed",
+    "race_abilities:rahim_languages",
+    "race_abilities:rahim_type",
+    "race_abilities:dragon_wings",
+    "race_abilities:dragon_tail",
+    "race_abilities:dragon_sight",
+    "race_abilities:dragon_scales",
+    "race_abilities:intent_in_word"
+   ]
+  },
+  {
+   "id": "silver_elf",
+   "name": "Серебряный эльф",
+   "name_en": "Silver elf",
+   "module": "ranniag",
+   "pack_kind": "race",
+   "entries": [
+    "race_abilities:silver_elf_stats",
+    "race_abilities:silver_elf_hp",
+    "race_abilities:silver_elf_speed",
+    "race_abilities:silver_elf_languages",
+    "race_abilities:silver_elf_type",
+    "race_abilities:vanguard_silver_elf",
+    "race_abilities:primal_sight_silver",
+    "race_abilities:integrity",
+    "race_abilities:pure_mind",
+    "race_abilities:dance_with_blades_silver",
+    "race_abilities:eradication_of_filth"
+   ]
+  },
+  {
+   "id": "skerde",
+   "name": "Скерде",
+   "name_en": "Skerde",
+   "module": "ranniag",
+   "pack_kind": "race",
+   "entries": [
+    "race_abilities:skerde_stats",
+    "race_abilities:skerde_hp",
+    "race_abilities:skerde_speed",
+    "race_abilities:skerde_languages",
+    "race_abilities:skerde_type",
+    "race_abilities:trophy_collection",
+    "race_abilities:thorough_expedition",
+    "race_abilities:sense_of_the_swell",
+    "race_abilities:sea_predator"
+   ]
+  },
+  {
+   "id": "ragmal",
+   "name": "Рагмал",
+   "name_en": "Ragmal",
+   "module": "ranniag",
+   "pack_kind": "race",
+   "entries": [
+    "race_abilities:ragmal_stats",
+    "race_abilities:ragmal_mana",
+    "race_abilities:ragmal_speed",
+    "race_abilities:ragmal_languages",
+    "race_abilities:ragmal_type",
+    "race_abilities:burning_gaze",
+    "race_abilities:magic_body",
+    "race_abilities:bottomless_belly",
+    "race_abilities:blessing_of_people",
+    "race_abilities:heavy_swing",
+    "race_abilities:hunt_for_incarnations"
+   ]
+  }
+ ]
+}

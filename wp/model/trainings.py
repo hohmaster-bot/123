@@ -39,7 +39,8 @@ def unlocked(ch, entry):
     if kind == "feat":
         ok = any(f.fid == oid for f in ch.feats)
     elif kind == "race":
-        ok = ch.race_id == oid
+        # package 40: the race is a free name; a race unlock is met by any ability of that race (source race:<id>)
+        ok = ch.race_id == oid or any(f.source == "race:" + oid for f in ch.feats)
     elif kind == "quirk":
         ok = any(q.kid == oid and not q.burned for q in ch.quirks)
     elif kind == "tag":

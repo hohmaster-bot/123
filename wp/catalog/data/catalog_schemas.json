@@ -140,17 +140,18 @@
    {"name": "divine", "type": "bool"}, {"name": "spell_failure_mode", "type": "str", "allowed": ["", "cancel", "zero_balance"]},
    {"name": "own_professionalism", "type": "bool"}, {"name": "notes", "type": "str"}
   ],
-  "races": [
-   {"name": "module", "type": "str", "required": true}, {"name": "type_tags", "type": "list"}, {"name": "speed", "type": "int"},
-   {"name": "effects", "type": "list"}, {"name": "abilities", "type": "list"}, {"name": "statuses", "type": "list"},
-   {"name": "pools", "type": "list"}, {"name": "quirks", "type": "list"}, {"name": "languages", "type": "list"},
-   {"name": "text", "type": "str"}
+  "packs": [
+   {"name": "pack_kind", "type": "str", "required": true}, {"name": "entries", "type": "list", "required": true},
+   {"name": "module", "type": "str"}, {"name": "name_en", "type": "str"}
   ],
   "race_abilities": [
    {"name": "race", "type": "str", "required": true}, {"name": "ability_id", "type": "str"}, {"name": "name_en", "type": "str"},
    {"name": "text", "type": "str"}, {"name": "price", "type": "int"}, {"name": "needs", "type": "str"}, {"name": "auto", "type": "bool"},
    {"name": "effects", "type": "list"}, {"name": "triggers", "type": "list"}, {"name": "usage", "type": "dict"},
-   {"name": "rerolls", "type": "list"}, {"name": "grants_feats", "type": "list"}, {"name": "held_by", "type": "str"}
+   {"name": "rerolls", "type": "list"}, {"name": "grants_feats", "type": "list"}, {"name": "held_by", "type": "str"},
+   {"name": "module", "type": "str"}, {"name": "statuses", "type": "list"}, {"name": "pools", "type": "list"},
+   {"name": "quirks", "type": "list"}, {"name": "languages", "type": "list"}, {"name": "speed", "type": "int"},
+   {"name": "type_tags", "type": "list"}
   ],
   "trainings": [
    {"name": "module", "type": "str", "required": true}, {"name": "price", "type": "any", "required": true},
@@ -158,9 +159,9 @@
    {"name": "unlock", "type": "str"}, {"name": "text", "type": "str"}
   ]
  },
- "take_note": "Package 39 (owner decision 5, D38): the kinds a character can take from the catalog (Buy / Add); price = the entry field of the price in training points (no field = no price: Buy is greyed, Add only).",
+ "take_note": "Package 39 (owner decision 5, D38): the kinds a character can take from the catalog (Buy / Add); price = the entry field of the price in training points (no field = no price: Buy is greyed, Add only). Package 40 (decision 3): packs are taken by pack_buy / pack_add (the sum of the prices of their entries); the kind races is retired (a race is a free name, a race pack sets it).",
  "take": {
   "feats": {"price": "cost"}, "race_abilities": {"price": "price"}, "trainings": {"price": "price"},
-  "items": {}, "statuses": {}, "skills": {}, "races": {}
+  "items": {}, "statuses": {}, "skills": {}, "packs": {}
  }
 }

@@ -33,6 +33,7 @@ def catalog_rows(session, kind):
 
 
 ALL = ""                               # the "All" choice of the catalog filters (package 39)
+PACKS = "packs"                        # package 40: the ready packs (their own tab of the catalog window)
 
 
 def catalog_index(session, source="", kind="", text=""):
@@ -43,26 +44,31 @@ def catalog_index(session, source="", kind="", text=""):
 
 
 def catalog_entry(session, kind, eid):
-    """One catalog entry as a plain dict (the race tab gives it to take_race / change_race), or None. Package 39: a
-    race comes with its abilities resolved from the race_abilities catalog (wp/catalog/race_catalog.py)."""
+    """One catalog entry as a plain dict, or None."""
     for e, _layer in cs.merged(session.catalog(kind)):
         if e["id"] == eid:
-            if kind == "races":
-                from wp.catalog import race_catalog as rcat
-                return rcat.resolve(e, rcat.by_id(session.catalog(rcat.KIND)))
             return json.loads(json.dumps(e))
     return None
 
 
 def take_params(session, kind, eid):
     """The parameters of catalog_buy / catalog_add for one entry (package 39): {"kind", "entry", "grants"} (grants =
-    the catalog feats a race ability grants for free), or None when the entry is gone."""
+    the catalog feats a race ability grants for free), or None when the entry is gone. Package 40: a pack gives the
+    parameters of pack_buy / pack_add ({"pack", "entries", "grants"}, wp/catalog/packs.py)."""
     entry = catalog_entry(session, kind, eid)
     if entry is None:
         return None
+    if kind == PACKS:
+        from wp.catalog import packs
+        return packs.params(entry, lambda k, i: catalog_entry(session, k, i))
     wanted = entry.get("grants_feats", ()) if kind == "race_abilities" else ()
     grants = [catalog_entry(session, "feats", f) for f in wanted]
     return {"kind": kind, "entry": entry, "grants": [g for g in grants if g]}
+
+
+def take_command(kind, key):
+    """The command of Buy / Add (key buy / add) for an entry of a kind (package 40: packs have their own)."""
+    return ("pack_" if kind == PACKS else "catalog_") + key
 
 
 def catalog_offer(session, kind, eid):
@@ -78,20 +84,17 @@ def catalog_offer(session, kind, eid):
             out[key] = CommandError("not taken", "kind_not_taken", values=(kind,))
             continue
         try:
-            dispatch(ch, "catalog_" + key, **p)
+            dispatch(ch, take_command(kind, key), **p)
             out[key] = None
         except CommandError as e:
             out[key] = e
     return out
 
 
-def race_grants(session, aid):
-    """The catalog entries of the feats a race ability grants for free (package 38: Wall of Bones -> Toughness)."""
-    from wp.model import races
-    ch = session.character
-    a = races.ability(ch, aid) if ch is not None else None
-    found = [catalog_entry(session, "feats", fid) for fid in (a.get("grants_feats", ()) if a else ())]
-    return [e for e in found if e]
+def race_labels(session):
+    """{race id: name} of the race groups (package 40): the race packs of the catalog."""
+    return {e["id"]: str(e.get("name") or e["id"]) for e, _layer in cs.merged(session.catalog(PACKS))
+            if e.get("pack_kind") == "race"}
 
 
 def notes(session):
@@ -136,3 +139,17 @@ def background_path(session):
         return ""
     path, warn = images.resolve(session.app, image, session.user_dir)
     return path if warn is None else ""
+
+
+def pack_info(session, pid):
+    """(entries found, the sum of the prices of the entries that have one) of a pack (package 40; the price of a
+    training is its catalog price: the Buy dry run shows the real one)."""
+    p = take_params(session, PACKS, pid)
+    if p is None:
+        return 0, 0
+    from wp.commands import catalog_take_cmds as tk
+    total = 0
+    for x in p["entries"]:
+        v = tk.price(x["kind"], x["entry"])
+        total += v if isinstance(v, int) else 0
+    return len(p["entries"]), total

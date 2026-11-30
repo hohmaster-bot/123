@@ -51,16 +51,16 @@ ENTRIES += [
     dict(id="p39-filter-kind", file=IX,
          old='(kind == ALL or r.kind == kind)', new='(True or r.kind == kind)', suites=M2 + UI2,
          rule="decision 3: the type filter works together with the source filter"),
-    dict(id="p39-data-label", file="wp/catalog/data/races/ranniag.json",
+    dict(id="p39-data-label", file="wp/catalog/data/packs/ranniag.json",   # package 40: races -> packs
          old='"source": {\n  "id": "ranniag"', new='"source": {\n  "id": "core"', suites=M2,
          rule="decision 2: the shipped file ranniag carries the label ranniag"),
     dict(id="p39-create-label", file="wp/catalog/catalog_cmds.py", old="    name = source or title",
          new='    name = ""', suites=M2, rule="decision 2: a user-made file gets its label when it is created"),
     dict(id="p39-save-label", file=ST, old='        out["source"] = _plain(cat.source)', new="        pass",
          suites=M2, rule="decision 2: a user file keeps its label on save"),
-    dict(id="p39-ui-filter", file="wp/ui/tab_pages2.py",
-         old='ix = ui_data.catalog_index(s, self.source.currentData() or ui_data.ALL,',
-         new='ix = ui_data.catalog_index(s, ui_data.ALL,', suites=UI2,
+    dict(id="p39-ui-filter", file="wp/ui/tab_catalogs.py",   # package 40: the page moved
+         old='ix = ui_data.catalog_index(s, self.source.currentData() or ui_data.ALL, self.kind.currentData()',
+         new='ix = ui_data.catalog_index(s, ui_data.ALL, self.kind.currentData()', suites=UI2,
          rule="decision 3: the window passes the chosen source"),
 ]
 M3 = ("model/test_pkg39c.py",)
@@ -68,16 +68,14 @@ TK = "wp/commands/catalog_take_cmds.py"
 RC = "wp/catalog/race_catalog.py"
 ENTRIES += [
     # ------------------------------------------------------------ P3 race abilities as entries, Buy / Add (4, 5)
-    dict(id="p39-resolve-ref", file=RC, old="            if a in abilities:", new="            if False:",
-         suites=M3, rule="decision 4: a race lists its abilities by reference"),
     dict(id="p39-resolve-id", file=RC, old='    aid = d.pop("ability_id", None) or d["id"]',
          new='    aid = d["id"]', suites=M3, rule="decision 4: a shared ability keeps the id the character gets"),
-    dict(id="p39-take-source", file=TK, old="    feat = replace(races.ability_feat(rid, a), cost=cost)",
-         new='    feat = replace(races.ability_feat("x", a), cost=cost)', suites=M3,
+    dict(id="p39-take-source", file=TK, old="    new = races.take_ability(ch, rid, a, cost)     # package 40: with its statuses, pools, quirks, languages, speed",
+         new='    new = races.take_ability(ch, "x", a, cost)', suites=M3,
          rule="decision 5: a taken race ability has the source race:<its race>"),
     dict(id="p39-take-grants", file=TK,
-         old="    return replace(ch, feats=ch.feats + (feat,) + _granted(ch, a, grants, rid))",
-         new="    return replace(ch, feats=ch.feats + (feat,))", suites=M3,
+         old="    return replace(new, feats=new.feats[:-1] + (feat,) + granted)",
+         new="    return replace(new, feats=new.feats[:-1] + (feat,))", suites=M3,
          rule="decision 5: a race ability brings the feats it grants"),
     dict(id="p39-buy-pay", file=TK, old="    return commit(replace(new, training=left), \"catalog_buy\",",
          new="    return commit(replace(new, training=ch.training), \"catalog_buy\",", suites=M3 + UI2,
@@ -101,17 +99,13 @@ ENTRIES += [
     dict(id="p39-item-add", file=TK, old="    return replace(ch, items=ch.items + (item,))",
          new="    return ch", suites=M3, rule="decision 5: Add an item puts it in the inventory"),
     dict(id="p39-take-kinds", file="wp/catalog/data/catalog_schemas.json",
-         old='  "items": {}, "statuses": {}, "skills": {}, "races": {}',
-         new='  "statuses": {}, "skills": {}, "races": {}', suites=M3, rule="decision 5: items can be taken"),
-    dict(id="p39-ui-race-resolve", file="wp/app/ui_data.py",
-         old="                return rcat.resolve(e, rcat.by_id(session.catalog(rcat.KIND)))",
-         new="                return json.loads(json.dumps(e))", suites=("ui/test_race36.py", "model/test_pkg39c.py"),
-         rule="decision 4: the Race tab gives take_race the race with its abilities resolved"),
+         old='  "items": {}, "statuses": {}, "skills": {}, "packs": {}',
+         new='  "statuses": {}, "skills": {}, "packs": {}', suites=M3, rule="decision 5: items can be taken"),
     dict(id="p39-ui-offer", file="wp/app/ui_data.py", old="            out[key] = None\n",
          new="            out[key] = CommandError(\"x\", \"no_price\")\n", suites=M3 + UI2,
          rule="decision 5: Buy / Add are greyed only when refused"),
-    dict(id="p39-ui-take", file="wp/ui/tab_pages2.py",
-         old='            return None if p is None else self.run("catalog_" + key, **p)',
+    dict(id="p39-ui-take", file="wp/ui/tab_catalogs.py",   # package 40: the page moved
+         old='            return None if p is None else self.run(ui_data.take_command(row.kind, key), **p)',
          new='            return None if p is None else self.run("catalog_add", **p)', suites=UI2,
          rule="decision 5: the Buy button runs catalog_buy"),
 ]

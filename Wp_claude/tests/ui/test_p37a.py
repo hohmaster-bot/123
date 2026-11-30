@@ -39,7 +39,7 @@ def started(tag, race=None, ch=None):
     w.set_setting("language", "en")
     s.new("Hero", ch or Character(training=2000))
     if race:
-        s.dispatch("take_race", race=ui_data.catalog_entry(s, "races", race))
+        s.dispatch("pack_add", **ui_data.take_params(s, "packs", race))   # package 40 P3: the race pack
     w.character_changed()
     QAPP.processEvents()
     return s, w

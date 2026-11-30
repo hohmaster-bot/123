@@ -11,6 +11,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import Suite  # noqa: E402
+import race_packs as rp  # noqa: E402
 
 from wp.app import session as sm  # noqa: E402
 from wp.app import views as vw  # noqa: E402
@@ -44,8 +45,8 @@ def ref(fn):
 
 
 def mordon5():
-    c = run(Character(training=2000), ("take_race", {"race": RACES["mordon"]}))
-    return run(c, ("buy_race_ability", {"aid": "goddess_of_humanity"}))
+    c = run(Character(training=2000), rp.pack("mordon"))
+    return run(c, rp.buy("goddess_of_humanity"))
 
 
 def left(ch, r=REF):

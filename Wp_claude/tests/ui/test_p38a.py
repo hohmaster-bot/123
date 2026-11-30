@@ -48,8 +48,8 @@ def started(tag, ch=None):
 
 def mordon5(tag):
     s, w = started(tag)
-    s.dispatch("take_race", race=ui_data.catalog_entry(s, "races", "mordon"))
-    s.dispatch("buy_race_ability", aid="goddess_of_humanity")
+    s.dispatch("pack_add", **ui_data.take_params(s, "packs", "mordon"))      # package 40 P3: the race pack
+    s.dispatch("catalog_add", **ui_data.take_params(s, "race_abilities", "goddess_of_humanity"))
     w.character_changed()
     QAPP.processEvents()
     return s, w

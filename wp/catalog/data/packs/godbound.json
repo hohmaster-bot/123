@@ -1,0 +1,73 @@
+{
+ "kind": "packs",
+ "format": 1,
+ "title": "godbound",
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "note": "Package 40 P3 (owner decision 3): the ready packs of the game module godbound: one race pack per race (the abilities the race gave when taken; tools/make_race_packs.py)."
+ },
+ "source": {
+  "id": "godbound",
+  "name": "Godbound",
+  "name_i18n": {
+   "en": "Godbound"
+  }
+ },
+ "entries": [
+  {
+   "id": "ankalian_survivor",
+   "name": "Выживший анкалиец",
+   "name_en": "Ankalian survivor",
+   "module": "godbound",
+   "pack_kind": "race",
+   "entries": [
+    "race_abilities:ankalian_survivor_stats",
+    "race_abilities:ankalian_survivor_hp",
+    "race_abilities:ankalian_survivor_speed",
+    "race_abilities:ankalian_survivor_languages",
+    "race_abilities:ankalian_survivor_type",
+    "race_abilities:universality",
+    "race_abilities:shadow_of_the_crown",
+    "race_abilities:adrenaline",
+    "race_abilities:life_among_horrors"
+   ]
+  },
+  {
+   "id": "lomit_renegade",
+   "name": "Ломит-ренегат",
+   "name_en": "Lomit renegade",
+   "module": "godbound",
+   "pack_kind": "race",
+   "entries": [
+    "race_abilities:lomit_renegade_stats",
+    "race_abilities:lomit_renegade_hp",
+    "race_abilities:lomit_renegade_speed",
+    "race_abilities:lomit_renegade_languages",
+    "race_abilities:lomit_renegade_type",
+    "race_abilities:universality_lomit_renegade",
+    "race_abilities:adaptation",
+    "race_abilities:flexible_mind",
+    "race_abilities:power_of_rationality"
+   ]
+  },
+  {
+   "id": "ulstanger_fugitive",
+   "name": "Ульстангер-беглец",
+   "name_en": "Ulstanger fugitive",
+   "module": "godbound",
+   "pack_kind": "race",
+   "entries": [
+    "race_abilities:ulstanger_fugitive_stats",
+    "race_abilities:ulstanger_fugitive_hp",
+    "race_abilities:ulstanger_fugitive_speed",
+    "race_abilities:ulstanger_fugitive_languages",
+    "race_abilities:ulstanger_fugitive_type",
+    "race_abilities:universality_ulstanger_fugitive",
+    "race_abilities:northerner",
+    "race_abilities:rage",
+    "race_abilities:necromancy_poisoning"
+   ]
+  }
+ ]
+}

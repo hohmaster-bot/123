@@ -12,6 +12,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import Suite  # noqa: E402
+import race_packs as rp  # noqa: E402
 
 from wp.app import session as sm  # noqa: E402
 from wp.app import views as vw  # noqa: E402
@@ -101,7 +102,7 @@ LIMITED = dict(TRAIN["ragmal_mana"], id="limited", limit=2, unlock="")
 
 
 def _ragmal():
-    r = run(hero(), ("take_race", {"race": RACES["ragmal"]}))
+    r = run(hero(), rp.pack("ragmal"))
     a = run(r, ("buy_training", {"training": TRAIN["ragmal_mana"], "units": 3}))
     v = src.view(a, "mana_max")
     row = [(x["id"], x["value"]) for x in v["rows"] if x["id"].startswith("training")]
@@ -122,7 +123,7 @@ def _undo():
     d = tempfile.mkdtemp(dir=TMP)
     s = sm.Session(os.path.join(d, "ch"), os.path.join(d, "user"))
     s.new("Hero", hero())
-    s.dispatch("take_race", race=RACES["ragmal"])
+    s.dispatch("pack_add", **rp.params("ragmal"))
     s.dispatch("buy_training", training=TRAIN["ragmal_mana"], units=3)
     after = s.character.training, dv.mana_pool(s.character).max
     s.undo()

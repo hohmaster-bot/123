@@ -10,6 +10,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import Suite  # noqa: E402
+import race_packs as rp  # noqa: E402
 
 from wp.app import views as vw  # noqa: E402
 from wp.catalog import race_catalog as rcat  # noqa: E402
@@ -30,7 +31,7 @@ STATS = ("str", "dex", "con", "int", "wis", "cha")
 def took(rid, **kw):
     base = dict(training=2000)
     base.update(kw)
-    return dispatch(Character(**base), "take_race", race=CATALOG[rid]).state
+    return dispatch(Character(**base), "pack_add", **rp.params(rid)).state
 
 
 def run(ch, *steps):
@@ -56,9 +57,10 @@ def full_hp(ch):
     return run(ch, ("set_value", {"resource": "hp", "value": dv.hp_pool(ch).max}))
 
 
-S.case("catalog", "P4: 12 races, 3 of the module godbound and 9 of ranniag, one data file per module",
-       (12, 3, 9))(lambda: (len(CATALOG), sum(1 for e in CATALOG.values() if e["module"] == "godbound"),
-                            sum(1 for e in CATALOG.values() if e["module"] == "ranniag")))
+PACKS = cs.load_shipped("packs").entries
+S.case("catalog", "P4: 12 races, 3 of the module godbound and 9 of ranniag, one data file per module (package 40: "
+       "the race packs)", (12, 3, 9))(lambda: (len(PACKS), sum(1 for e in PACKS if e["module"] == "godbound"),
+                                          sum(1 for e in PACKS if e["module"] == "ranniag")))
 
 
 # ---------------------------------------------------------------- module godbound
@@ -155,10 +157,10 @@ S.case("moon_elf", "Moon elf: Dex 12, Wis 12, Con 8, HP 8 - 1 + 6 = 13, speed 25
 def _mordon():
     c = took("mordon", items=(Item("ring", "golden ring", tags=("jewellery",)),))
     plus = run(c, ("set_manual_condition", {"text": "Mordon +2 Str", "on": True}))
-    t1 = run(c, ("buy_race_ability", {"aid": "feast_of_ravens"}))
-    t4 = run(c, ("buy_race_ability", {"aid": "fallen_of_dantalian"}))
+    t1 = run(c, rp.buy("feast_of_ravens"))
+    t4 = run(c, rp.buy("fallen_of_dantalian"))
     xp = run(t4, ("add_experience", {"amount": 100})).xp_log[-1].amount
-    bought = run(t4, ("buy_race_ability", {"aid": "fallen_of_dantalian_buyout"}))
+    bought = run(t4, rp.buy("fallen_of_dantalian_buyout"))
     xp2 = run(bought, ("add_experience", {"amount": 100})).xp_log[-1].amount
     held = run(t1, ("edit_entry", {"collection": "feats", "oid": "feast_of_ravens", "held_by": "item:ring"}))
     lost = run(held, ("remove_entry", {"collection": "items", "oid": "ring"}))
@@ -202,8 +204,8 @@ S.case("reflected", "Reflected: Cha 14, Int 8, HP 8 + 4 = 12; +4 on rolls only i
 
 def _rahim():
     c = took("rahim")
-    fly = run(c, ("buy_race_ability", {"aid": "dragon_flight"}))
-    good = run(fly, ("buy_race_ability", {"aid": "dragon_good_flight"}))
+    fly = run(c, rp.buy("dragon_flight"))
+    good = run(fly, rp.buy("dragon_good_flight"))
     return basics(c), (stg.value(c, "spell_resistance"), stg.value(c, "resist:fire"), stg.value(c, "resist:lightning")), \
         [m[:3] for m in sheet(fly)["moves"]], [m[:3] for m in sheet(good)["moves"]], good.training
 
@@ -242,7 +244,7 @@ def _skerde():
                 Item("t3", "eye", carried=False, base_slot_cost=2, tags=("trophy",)))
     c = took("skerde")
     t = took("skerde", items=trophies, base_slots=10)
-    swim = run(c, ("buy_race_ability", {"aid": "sea_dweller"}))
+    swim = run(c, rp.buy("sea_dweller"))
     return basics(c), (dv.ability_current(t, "cha"), sheet(t)["stats"]["fort"].total, dv.hp_pool(t).max), \
         [m[:2] for m in sheet(swim)["moves"]], swim.training
 

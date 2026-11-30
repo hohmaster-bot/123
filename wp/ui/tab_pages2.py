@@ -2,13 +2,12 @@
 common Page and the module rules). Inventory: items, weight, worn / in hands, the load; Equip / Take off
 (equip_item / unequip_item). Training: training points, level, base slots, reactions, comfort, attention and the item
 qualifications (buy_item_qualification). Skills: name, tier, ranks, bonus; +1 rank (buy_skill_rank). Feats: the
-character's feats with charges and cooldown; a star makes one a favourite (set_favorite). Catalogs: a read-only browser
-of every catalog kind (shipped, override and own entries; game-module data, nothing hard-coded).
+character's feats with charges and cooldown; a star makes one a favourite (set_favorite). Catalogs: wp/ui/tab_catalogs.py
+(package 40).
 """
 from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout
 
 from wp.app import ui_data
-from wp.i18n import i18n
 from wp.ui import params_logic as pl
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import Page, yes
@@ -20,6 +19,11 @@ class InventoryPage(Page):
     TAB = "inventory"
     COLS = ("name", "weight", "quantity", "worn", "in_hands", "state")
     ACTIONS = ("equip", "unequip", "effects")
+    REMOVABLE = True
+
+    def removable(self):
+        row = self.selected()
+        return None if row is None else ("items", row[0])
 
     def show_data(self, tr, s):
         v = s.view("items")
@@ -64,6 +68,11 @@ class FeatsPage(Page):
     TAB = "feats"
     COLS = ("name", "charges", "cooldown")
     ACTIONS = ("favorite", "fire", "link", "effects")
+    REMOVABLE = True
+
+    def removable(self):
+        row = self.selected()
+        return None if row is None else ("feats", row[0])
     INDENT = "    "                    # a dependent ability under its holder (package 37)
 
     def __init__(self, block):
@@ -124,91 +133,3 @@ class FeatsPage(Page):
                 r = self.run("fire_trigger", source="feat:" + row[0], tid=tid)
             return r
         return self.run("set_favorite", kind="feat", oid=row[0], on=True)
-
-
-class CatalogsPage(Page):
-    """Package 39 (owner decisions 2, 3; D38): two filters that work together, SOURCE ("All" + every label found in
-    the loaded files) and TYPE ("All" + every catalog kind); the rows show the type and the source of each entry; a
-    module tag that disagrees with its file label is shown as a warning under the summary."""
-    TAB = "catalogs"
-    COLS = ("id", "name", "type", "source", "layer")
-    ACTIONS = ("buy", "add", "effects")             # package 39 P3 (decision 5): Buy / Add on every entry
-
-    def __init__(self, block):
-        super().__init__(block)
-        self.source = QComboBox()
-        self.source.addItem("", ui_data.ALL)
-        self.source.currentIndexChanged.connect(lambda _=0: self._show())
-        self.kind = QComboBox()
-        self.kind.addItem("", ui_data.ALL)
-        for k in ui_data.catalog_kinds():
-            self.kind.addItem(k, k)
-        self.kind.currentIndexChanged.connect(lambda _=0: self._show())
-        self.extra.addWidget(self.source)
-        self.extra.addWidget(self.kind)
-        self.extra.addStretch(1)
-        self.labels = {}
-        self.table.itemSelectionChanged.connect(self.update_take)
-
-    def label_text(self, tr, lb):
-        key = "catalog_source." + lb.id
-        if tr(key) != key:
-            return tr(key)
-        lang = self.block.win.lang() if self.block.win is not None else "ru"
-        return lb.name_i18n.get(lang) or lb.name or lb.id
-
-    def _sources(self, tr, labels):
-        keep = self.source.currentData()
-        self.source.blockSignals(True)
-        self.source.clear()
-        self.source.addItem(tr("tabs_page.catalogs.all_sources"), ui_data.ALL)
-        for lb in labels:
-            self.source.addItem(self.label_text(tr, lb), lb.id)
-        i = self.source.findData(keep)
-        self.source.setCurrentIndex(i if i >= 0 else 0)
-        self.source.blockSignals(False)
-
-    def show_data(self, tr, s):
-        self.kind.setItemText(0, tr("tabs_page.catalogs.all_types"))
-        for i, k in enumerate(ui_data.catalog_kinds()):
-            self.kind.setItemText(i + 1, tr("tabs_page.catalog_kind." + k))
-        labels = ui_data.catalog_index(s)["sources"]
-        self.labels = {lb.id: self.label_text(tr, lb) for lb in labels}
-        self._sources(tr, labels)
-        ix = ui_data.catalog_index(s, self.source.currentData() or ui_data.ALL, self.kind.currentData() or ui_data.ALL)
-        rows = sorted(ix["rows"], key=lambda r: (r.kind, r.id))
-        text = tr("tabs_page.catalogs.summary", n=len(rows))
-        if ix["warnings"]:
-            text += NEWLINE + tr("tabs_page.catalogs.warnings", n=len(ix["warnings"]),
-                               list=", ".join("%s (%s / %s)" % (eid, mod, lab) for _k, eid, mod, lab in ix["warnings"]))
-        self.summary.setText(text)
-        races = {rid: name for rid, name, _layer in ui_data.catalog_rows(s, "races")}
-        self.fill(rows, [(r.id, self.row_name(tr, r, races), tr("tabs_page.catalog_kind." + r.kind),
-                          self.labels.get(r.source, r.source), tr("tabs_page.layer." + r.layer)) for r in rows])
-        self.update_take()
-
-    def row_name(self, tr, r, races):
-        """A race ability shows its race (decision 4: the field race names it)."""
-        race = r.entry.get("race") if r.kind == "race_abilities" else None
-        return tr("tabs_page.catalogs.of_race", name=r.name, race=races.get(race, race)) if race else r.name
-
-    def update_take(self):
-        """Buy / Add are greyed with the reason on hover when the selected entry cannot be taken (a dry run)."""
-        row = self.selected()
-        offer = ui_data.catalog_offer(self.session, row.kind, row.id) if row is not None and self.session else {}
-        lang = self.block.win.lang() if self.block.win is not None else "ru"
-        for key in ("buy", "add"):
-            refusal = offer.get(key, True) if row is not None else True
-            self.buttons[key].setEnabled(refusal is None)
-            self.buttons[key].setToolTip(i18n.text_for(refusal, lang) if refusal not in (None, True) else "")
-
-    def act(self, key):
-        row = self.selected()
-        if row is None:
-            return None
-        if key in ("buy", "add"):
-            p = ui_data.take_params(self.session, row.kind, row.id)
-            return None if p is None else self.run("catalog_" + key, **p)
-        if row.kind not in ui_data.effect_catalog_kinds():
-            return None
-        return self.open_effects(catalog=(row.kind, row.id))

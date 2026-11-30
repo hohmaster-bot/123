@@ -1,4 +1,8 @@
-"""A race in the character (package 36 P3; owner decisions 1, 9, 15, 16; RULES/races.md).
+"""A race in the character (package 36 P3; owner decisions 1, 9, 15, 16; package 40; RULES/races.md).
+
+Package 40 (decisions 1-4): the race is a free name (Character.race_name); every race ability is taken on its own
+(take_ability: the feat and everything the ability carries) from the catalog or a ready pack. The text below is the
+package 36 history; the race snapshot (race_id, race_info) is only read for characters saved before package 40.
 
 A race entry of the catalog (kind races) holds only what affects the character: effects (stats, HP, ...), speed,
 abilities (id, name, text, price in training, needs, effects, triggers, charges, tags, held_by), statuses, pools,
@@ -6,7 +10,6 @@ quirks, languages, type tags. copies(entry, ch) builds the records the character
 "race:<id>": the race's own effects are one feat "race_<id>" (stat changes and HP are EFFECTS, never edits of base
 values); every ability WITHOUT a price is a feat at once; a priced ability is bought later (buy_race_ability). The
 entry is kept as a snapshot (Character.race_info, JSON text): a catalog change never changes the taken copy.
-of_race(ch, rid) lists everything with the source race:<rid> (the change-race confirmation list).
 """
 import json
 from dataclasses import replace
@@ -21,7 +24,6 @@ from wp.model.character import Feat, ResourcePool, Usage
 from wp.model.notebook import Quirk
 
 SOURCE = "race:"
-COLLECTIONS = (("feats", "fid"), ("statuses", "sid"), ("pools", "pid"), ("quirks", "kid"), ("languages", "lid"))
 
 
 def source_of(rid):
@@ -42,11 +44,6 @@ def _effects(d):
     return tuple(convert.effect(e) for e in d.get("effects", ()))
 
 
-def auto(a):
-    """An ability taken with the race: no price and not marked "auto": false (a Mordon history is taken by choice)."""
-    return bool(a.get("auto", not int(a.get("price", 0))))
-
-
 STATUS_FIELDS = ("per_tick_hp", "charge_source", "charge_per_round", "full_ticks", "source_ref", "temp_hp_stacks")
 
 
@@ -62,7 +59,8 @@ def _usage(a):
 def ability_feat(rid, a):
     return Feat(fid=a["id"], title=a.get("name", a["id"]), source=source_of(rid), cost=int(a.get("price", 0)),
                 effects=_effects(a), triggers=_triggers(a), text=a.get("text", ""), needs=a.get("needs", ""),
-                held_by=a.get("held_by", ""), usage=_usage(a), rerolls=rr.from_data(a.get("rerolls")))
+                held_by=a.get("held_by", ""), usage=_usage(a), rerolls=rr.from_data(a.get("rerolls")),
+                type_tags=tuple(a.get("type_tags", ())))
 
 
 def _status(rid, d):
@@ -76,74 +74,63 @@ def _status(rid, d):
                   rerolls=rr.from_data(d.get("rerolls")), **extra)
 
 
-def copies(entry, ch):
-    """{collection: records to add, "base_speed": feet, "languages": records} for the race entry."""
-    rid = entry["id"]
-    base = Feat(fid="race_" + rid, title=entry.get("name", rid), source=source_of(rid), cost=0,
-                effects=_effects(entry), text=entry.get("text", ""))
-    feats = (base,) + tuple(ability_feat(rid, a) for a in entry.get("abilities", ()) if auto(a))
-    statuses = tuple(_status(rid, d) for d in entry.get("statuses", ()))
-    pools = tuple(ResourcePool(p["id"], p.get("name", p["id"]), p.get("max", 0), int(p.get("current", 0)),
-                               p.get("restore", "manual"), source_of(rid)) for p in entry.get("pools", ()))
-    quirks = tuple(Quirk(q["id"], q.get("name", q["id"]), text=q.get("text", ""), effects=_effects(q),
-                         source=source_of(rid), rerolls=rr.from_data(q.get("rerolls")))
-                   for q in entry.get("quirks", ()))
-    langs = rl.languages(entry.get("languages", ()), ch.languages)
-    return {"feats": feats, "statuses": statuses, "pools": pools, "quirks": quirks, "languages": langs,
-            "base_speed": entry.get("speed")}
+def _pool(rid, p):
+    return ResourcePool(p["id"], p.get("name", p["id"]), p.get("max", 0), int(p.get("current", 0)),
+                        p.get("restore", "manual"), source_of(rid))
 
 
-def of_race(ch, rid):
-    """((collection, id, name), ...) of everything with the source race:<rid> (+ the languages the race gave)."""
-    src, out = source_of(rid), []
-    for coll, key in COLLECTIONS[:-1]:
-        for r in getattr(ch, coll):
-            if getattr(r, "source", "") == src:
-                out.append((coll, getattr(r, key), getattr(r, "title", "") or getattr(r, "name", "")))
-    given = snapshot(ch).get("_languages_given", ())
-    out += [("languages", lg.lid, lg.name) for lg in ch.languages if lg.lid in given]
-    return tuple(out)
+def _quirk(rid, q):
+    return Quirk(q["id"], q.get("name", q["id"]), text=q.get("text", ""), effects=_effects(q), source=source_of(rid),
+                 rerolls=rr.from_data(q.get("rerolls")))
 
 
-def without(ch, rid):
-    """The character without the race's entries."""
-    gone = {(c, i) for c, i, _ in of_race(ch, rid)}
-    fields = {}
-    for coll, key in COLLECTIONS:
-        fields[coll] = tuple(r for r in getattr(ch, coll) if (coll, getattr(r, key)) not in gone)
-    return replace(ch, **fields)
+def take_ability(ch, rid, a, cost=None):
+    """The character with one race ability taken (package 40, owner decision 2): the ability feat (source race:<rid>)
+    and everything the ability carries: its statuses, pools, quirks (source race:<rid>), languages, the speed (a base
+    ability "<race>: speed") and its type tags. A record whose id the character already has is not added twice.
+    The feat lists what it added (Feat.brought) so removing it (package 40 P4) takes exactly that away."""
+    feat = ability_feat(rid, a)
+    if cost is not None:
+        feat = replace(feat, cost=cost)
+    brought, fields = [], {}
+    for coll, key, make in (("statuses", "sid", _status), ("pools", "pid", _pool), ("quirks", "kid", _quirk)):
+        have = {getattr(r, key) for r in getattr(ch, coll)}
+        new = tuple(r for r in (make(rid, d) for d in a.get(coll, ())) if getattr(r, key) not in have)
+        brought += ["%s:%s" % (coll, getattr(r, key)) for r in new]
+        fields[coll] = getattr(ch, coll) + new
+    langs = rl.languages(a.get("languages", ()), ch.languages)
+    brought += ["languages:" + lg.lid for lg in langs]
+    fields["languages"] = ch.languages + langs
+    if a.get("speed") is not None:
+        brought.append("base_speed:%d" % int(ch.base_speed))
+        fields["base_speed"] = int(a["speed"])
+    feat = replace(feat, brought=tuple(brought))
+    return replace(ch, feats=ch.feats + (feat,), **fields)
 
 
-def with_race(ch, entry, default_speed):
-    c = copies(entry, ch)
-    snap = dict(entry)
-    snap["_languages_given"] = [lg.lid for lg in c["languages"]]
-    taken = {f.fid for f in ch.feats}
-    return replace(ch, feats=ch.feats + tuple(f for f in c["feats"] if f.fid not in taken),
-                   statuses=ch.statuses + c["statuses"], pools=ch.pools + c["pools"], quirks=ch.quirks + c["quirks"],
-                   languages=ch.languages + c["languages"], race_id=entry["id"],
-                   race_info=json.dumps(snap, ensure_ascii=False, sort_keys=True),
-                   base_speed=int(c["base_speed"]) if c["base_speed"] is not None else int(default_speed))
+def race_name(ch):
+    """The race name (package 40, decision 4): the name the player wrote; a character saved before package 40 shows
+    the name of its taken race entry (its snapshot), else its race id."""
+    return ch.race_name or snapshot(ch).get("name") or ch.race_id
 
 
-def ability(ch, aid):
-    return next((a for a in snapshot(ch).get("abilities", ()) if a["id"] == aid), None)
+def groups(ch):
+    """((race id, ((feat id, name, text), ...)), ...): the taken race abilities grouped by their source race:<id>,
+    in the order they were taken."""
+    out = {}
+    for f in ch.feats:
+        if f.source.startswith(SOURCE):
+            out.setdefault(f.source[len(SOURCE):], []).append((f.fid, f.title or f.fid, f.text))
+    return tuple((rid, tuple(rows)) for rid, rows in out.items())
 
 
 def view(ch):
-    """The race view: id, name, module, type tags, speed, the race effects, the abilities (id, name, text, price,
-    needs, taken) and the languages."""
+    """The race view: the free race name, the taken race abilities grouped by race, the speed (the base speed), the
+    type tags and the languages the race abilities gave."""
     snap = snapshot(ch)
-    if not snap:
-        return {"race_id": "", "name": "", "module": "", "abilities": (), "effects": (), "languages": (),
-                "type_tags": (), "speed": None}
-    taken = {f.fid for f in ch.feats}
-    base = next((f for f in ch.feats if f.fid == "race_" + snap["id"]), None)
-    return {"race_id": snap["id"], "name": snap.get("name", snap["id"]), "module": snap.get("module", ""),
-            "type_tags": tuple(snap.get("type_tags", ())), "speed": snap.get("speed"),
-            "effects": tuple((e.target, e.value, e.note) for e in (base.effects if base else ())),
-            "abilities": tuple((a["id"], a.get("name", a["id"]), a.get("text", ""), int(a.get("price", 0)),
-                                a.get("needs", ""), a["id"] in taken) for a in snap.get("abilities", ())),
-            "module_name": snap.get("name_en", ""),
-            "languages": tuple((lg.name, lg.native) for lg in ch.languages
-                               if lg.lid in snap.get("_languages_given", ()))}
+    race = tuple(f for f in ch.feats if f.source.startswith(SOURCE))
+    tags = tuple(snap.get("type_tags", ())) + tuple(t for f in race for t in f.type_tags)
+    given = set(snap.get("_languages_given", ())) | {b.split(":", 1)[1] for f in race for b in f.brought
+                                                     if b.startswith("languages:")}
+    return {"name": race_name(ch), "groups": groups(ch), "speed": ch.base_speed, "type_tags": tuple(dict.fromkeys(tags)),
+            "languages": tuple((lg.name, lg.native) for lg in ch.languages if lg.lid in given)}

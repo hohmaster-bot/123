@@ -26,7 +26,7 @@ def entry_source(layers, eid, layer):
     """The label id of a merged entry: its shipped file's for shipped / override, the user file's for user-only."""
     if layer in (cs.SHIPPED, cs.OVERRIDE) and layers.shipped is not None:
         return layers.shipped.label_id(eid)
-    return layers.user.label_id()
+    return layers.user.label_id(eid)       # package 40 P5: the label of the user file the entry is in
 
 
 def rows(layers):
@@ -44,7 +44,7 @@ def labels(all_layers):
     files."""
     seen, out = set(), []
     shipped = [lb for ly in all_layers.values() if ly.shipped is not None for lb in ly.shipped.all_labels()]
-    user = [lb for ly in all_layers.values() if _user_file(ly.user) for lb in ly.user.all_labels()]
+    user = [lb for ly in all_layers.values() if ly.user.labels or _user_file(ly.user) for lb in ly.user.all_labels()]
     for lb in shipped + user:
         lid = str(lb.get("id", ""))
         if lid and lid not in seen:

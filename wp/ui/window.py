@@ -370,6 +370,15 @@ class MainWindow(QMainWindow):
             return self.answer
         return QMessageBox.question(self, self.tr("shell.error"), text) == QMessageBox.Yes
 
+    def ask_text(self, title, label):
+        """A one-line text prompt (package 40 P5: the label of a new catalog file); tests set answer_text."""
+        self.messages.append(label)
+        if self.quiet:
+            return getattr(self, "answer_text", "")
+        from PySide6.QtWidgets import QInputDialog
+        text, ok = QInputDialog.getText(self, title, label)
+        return text if ok else ""
+
     def info(self, title, text):
         """A message box (level-up reminders); tests record the text."""
         self.messages.append(text)

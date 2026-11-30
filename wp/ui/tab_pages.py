@@ -16,10 +16,14 @@ from wp.ui import tab_logic as tl
 SEVERITIES = ("light", "medium", "heavy")
 
 
+REMOVE = "remove_taken"                # package 40 P4 (decision 5): the editor-mode Remove button
+
+
 class Page(QWidget):
     TAB = ""
     COLS = ()
     ACTIONS = ()
+    REMOVABLE = False                  # package 40 P4: the page has the editor-mode Remove (removable() says what)
 
     def __init__(self, block):
         super().__init__()
@@ -50,10 +54,10 @@ class Page(QWidget):
         lay.addWidget(self.empty)
         bar = QHBoxLayout()
         self.buttons = {}
-        for key in self.ACTIONS:
+        for key in self.ACTIONS + ((REMOVE,) if self.REMOVABLE else ()):
             b = QPushButton()
             b.setObjectName("small")
-            b.clicked.connect(lambda _=False, k=key: self.act(k))
+            b.clicked.connect(lambda _=False, k=key: self.press(k))
             self.buttons[key] = b
             bar.addWidget(b)
         bar.addStretch(1)
@@ -64,7 +68,7 @@ class Page(QWidget):
         self._tr = tr
         self.table.setHorizontalHeaderLabels([tr("tabs_page.col." + c) for c in self.COLS])
         for k, b in self.buttons.items():
-            b.setText(tr("tabs_page.%s.%s" % (self.TAB, k)))
+            b.setText(tr("tabs_page.remove_taken") if k == REMOVE else tr("tabs_page.%s.%s" % (self.TAB, k)))
         if self.expand_button is not None:
             self.expand_button.setText(tr("tabs_page.collapse") if self.expanded() else tr("tabs_page.expand"))
         self._show()
@@ -123,6 +127,19 @@ class Page(QWidget):
         if self._tr is None or self.session is None or self.session.character is None:
             return
         self.show_data(self._tr, self.session)
+        if REMOVE in self.buttons:
+            self.buttons[REMOVE].setVisible(bool(getattr(self.session, "editor_mode", False)))
+
+    def press(self, key):
+        """A button: Remove (package 40 P4) runs remove_taken on what removable() names, the others act(key)."""
+        if key != REMOVE:
+            return self.act(key)
+        target = self.removable()
+        return None if target is None else self.run(REMOVE, collection=target[0], oid=target[1])
+
+    def removable(self):
+        """(collection, id) of the selected taken record, or None."""
+        return None
 
     def show_data(self, tr, s):
         raise NotImplementedError

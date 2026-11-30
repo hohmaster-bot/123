@@ -12,6 +12,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import Suite  # noqa: E402
+import race_packs as rp  # noqa: E402
 
 from wp.app import session as sm  # noqa: E402
 from wp.app import ui_data  # noqa: E402
@@ -70,13 +71,15 @@ def buy(ch, kind, eid, **kw):
 
 
 # ---------------------------------------------------------------- decision 4: the data move
-S.case("refs", "decision 4: the Mordon entry lists its 18 abilities by reference; resolved they are the old dicts",
-       (18, True, 18, "goddess_of_humanity"))(
-    lambda: (lambda raw: (len(raw["abilities"]), all(isinstance(a, str) for a in raw["abilities"]),
-                          len(RACES["mordon"]["abilities"]), RACES["mordon"]["abilities"][13]["id"]))(
-        next(e for e in cs.load_shipped("races").entries if e["id"] == "mordon")))
-S.case("race-field", "decision 4: every race ability names its race; 65 Ranniag + 12 Godbound = 77",
-       (77, True, "mordon"))(lambda: (len(AB), all(e.get("race") for e in AB.values()), AB[M5]["race"]))
+PACK = rp.params("mordon")["pack"]
+# package 40 P3: the races kind is retired; the Mordon pack lists the 5 base parts and the 6 free abilities = 11
+# (the histories and the buy-outs stay single entries)
+S.case("refs", "decision 4 / package 40: the Mordon pack lists 11 abilities by reference (5 base parts first, no "
+       "history)", (11, "race_abilities:mordon_stats", False, True))(
+    lambda: (len(PACK["entries"]), PACK["entries"][0], "race_abilities:" + M5 in PACK["entries"],
+             all(AB[r.split(":")[1]]["race"] == "mordon" for r in PACK["entries"])))
+S.case("race-field", "decision 4: every race ability names its race; 65 Ranniag + 12 Godbound = 77; package 40: + 44 + 15 base "
+       "parts = 136", (136, True, "mordon"))(lambda: (len(AB), all(e.get("race") for e in AB.values()), AB[M5]["race"]))
 S.case("shared-id", "an ability id of two races keeps the id the character gets (silver elf vanguard -> vanguard)",
        ("silver_elf", "vanguard"))(
     lambda: (AB["vanguard_silver_elf"]["race"], rcat.ability(AB["vanguard_silver_elf"])["id"]))
@@ -107,14 +110,15 @@ S.case("buy-needs", "decision 5: Buy checks the conditions (the buy-out needs ty
 
 
 def _other_race():
-    c = run(hero(), "take_race", race=RACES["azana"])
+    c = run(hero(), "pack_add", **rp.params("azana"))
     a = add(c, "race_abilities", M5)
-    changed = run(a, "change_race", race=RACES["moon_elf"], confirm=True)
+    named = dispatch(a, "set_race_name", name="Moon").state
+    changed = run(named, "pack_add", **rp.params("moon_elf"))
     return any(f.fid == M5 for f in changed.feats), next(f.source for f in changed.feats if f.fid == M5)
 
 
-S.case("other-race", "decision 4: an ability of another race may be taken (Copying / Universality); changing the own "
-       "race keeps it", (True, "race:mordon"))(_other_race)
+S.case("other-race", "decision 4: an ability of another race may be taken (Copying / Universality); package 40: "
+       "renaming the race and adding another race pack keep it", (True, "race:mordon"))(_other_race)
 
 
 def _wall():
@@ -150,13 +154,11 @@ S.case("training", "trainings: Buy checks the unlock (Ragmal mana needs magic_bo
     lambda: (ref(lambda: buy(hero(), "trainings", "ragmal_mana")),
              add(hero(), "trainings", "ragmal_mana").trainings[0].units, add(hero(), "trainings", "ragmal_mana")
              .training))
-S.case("race-add", "a race: Add = take the race (the same feats as take_race); Buy refused (no price); a second race "
-       "refused (race_taken)", (True, "no_price", "race_taken"))(
-    lambda: (run(hero(), "catalog_add", kind="races", entry=RACES["mordon"]).feats
-             == run(hero(), "take_race", race=RACES["mordon"]).feats,
-             ref(lambda: run(hero(), "catalog_buy", kind="races", entry=RACES["mordon"])),
-             ref(lambda: run(run(hero(), "take_race", race=RACES["azana"]), "catalog_add", kind="races",
-                             entry=RACES["mordon"]))))
+S.case("race-add", "package 40: the kind races is retired and a pack is not taken by catalog_add / catalog_buy "
+       "(pack_add / pack_buy)", ("kind_not_taken", "kind_not_taken", "kind_not_taken"))(
+    lambda: (ref(lambda: run(hero(), "catalog_add", kind="races", entry={"id": "mordon", "name": "M"})),
+             ref(lambda: run(hero(), "catalog_add", kind="packs", entry=PACK)),
+             ref(lambda: run(hero(), "catalog_buy", kind="packs", entry=PACK))))
 S.case("not-taken", "a kind a character does not hold (weapon groups) is refused", "kind_not_taken")(
     lambda: ref(lambda: run(hero(), "catalog_add", kind="weapon_groups", entry={"id": "x", "name": "x"})))
 
@@ -199,13 +201,14 @@ S.case("offer", "decision 5: the dry run gives the reasons for the greyed button
 def _race_tab():
     s = sm.Session(os.path.join(TMP, "r", "characters"), os.path.join(TMP, "r", "settings"))
     s.new("Hero", hero())
-    e = ui_data.catalog_entry(s, "races", "mordon")
-    r = s.dispatch("take_race", race=e)
-    return e == RACES["mordon"], r.ok, len(s.view("race")["abilities"])
+    p = ui_data.take_params(s, "packs", "mordon")
+    r = s.dispatch(ui_data.take_command("packs", "add"), **p)
+    v = s.view("race")
+    return p["pack"]["id"], r.ok, [(rid, len(rows)) for rid, rows in v["groups"]], v["name"] == PACK["name"]
 
 
-S.case("race-tab", "decision 4: the Race tab still works: the race entry it gives take_race has the 18 abilities",
-       (True, True, 18))(_race_tab)
+S.case("race-tab", "package 40: the Session resolves the Mordon pack (11 abilities) and the race view groups them "
+       "under mordon; the race name = the pack name", ("mordon", True, [("mordon", 11)], True))(_race_tab)
 
 
 # ---------------------------------------------------------------- old characters
@@ -213,21 +216,23 @@ def _old():
     with io.open(DATA, encoding="utf-8") as f:
         ch = cio.loads(f.read())
     v = races.view(ch)
-    b = run(ch, "buy_race_ability", aid="wall_of_bones_buyout")
-    return ([f.fid for f in ch.feats][-3:], ch.training, len(v["abilities"]), hp_max(ch), b.training)
+    b = run(ch, rp.cmd("wall_of_bones_buyout"), **rp.ability("wall_of_bones_buyout"))
+    return ([f.fid for f in ch.feats][-3:], ch.training, [(rid, len(rows)) for rid, rows in v["groups"]],
+            hp_max(ch), b.training)
 
 
 # saved in P3 before the move: Mordon (Con +2 -> 12, mod 1), Wall of Bones + Toughness + type 5; HP 8 + ... as the
-# sheet computes it; the snapshot keeps 18 abilities; the buy-out (300) still works from the snapshot: 2000 -> 1700
+# sheet computes it. Package 40: the race view groups the 10 race records of the old take (the race feat race_mordon,
+# the 6 free abilities, Wall of Bones, Toughness, type 5); the buy-out (300) is bought from the catalog: 2000 -> 1700
 S.case("old-save", "decision 4: a character saved before the move loads and keeps its abilities (no migration)",
-       (["wall_of_bones", "toughness", "goddess_of_humanity"], 2000, 18, True, 1700))(
+       (["wall_of_bones", "toughness", "goddess_of_humanity"], 2000, [("mordon", 10)], True, 1700))(
     lambda: (lambda r: r[:3] + (r[3] == hp_max(_fresh_wall()),) + r[4:])(_old()))
 
 
 def _fresh_wall():
-    c = run(hero(), "take_race", race=RACES["mordon"])
-    c = run(c, "buy_race_ability", aid="wall_of_bones", feats=[FEATS["toughness"]])
-    return run(c, "buy_race_ability", aid=M5)
+    c = run(hero(), "pack_add", **rp.params("mordon"))
+    c = run(c, rp.cmd("wall_of_bones"), **rp.ability("wall_of_bones"))
+    return run(c, rp.cmd(M5), **rp.ability(M5))
 
 
 if __name__ == "__main__":

@@ -291,6 +291,9 @@ class Feat:
     granted_maneuvers: Tuple[str, ...] = ()   # maneuver ids (used from package 12)
     is_stance: bool = False            # a stance: its effects apply only while it is the active stance (Q74)
     cost_reactions: int = 0            # reactions the feat's use costs: a record (package 22 A2)
+    brought: Tuple[str, ...] = ()      # package 40 (decision 2): what taking this ability added: "<collection>:<id>"
+                                       # (statuses, pools, quirks, languages, feats) and "base_speed:<old feet>"
+    type_tags: Tuple[str, ...] = ()    # package 40 (decision 1): the type tags a race base ability gives
 
 
 @dataclass(frozen=True)
@@ -416,6 +419,7 @@ class Character:
     trigger_counter: int = 0           # last trigger note number (never reused)
     race_id: str = ""                  # package 36: the race taken (its entries carry source "race:<id>")
     race_info: str = ""                # package 36: the snapshot of the taken race entry (JSON text, model/races.py)
+    race_name: str = ""                # package 40 (decision 4): the race is a free name the player writes
     bp_long_rest_only: int = 0         # package 37: BP spent with restore_only long_rest: the short rest leaves them
     trainings: Tuple[TrainingTaken, ...] = ()   # package 37: catalog trainings bought (units, model/trainings.py)
 
