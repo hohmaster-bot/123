@@ -19,6 +19,16 @@ def _pay(ch, cost, source):
         raise CommandError(str(e), "rule_refused")
 
 
+def new_spell_price(ch, circle, discount=None):
+    """The training price of a new spell (training.md): 20 + 10 * circle^2, half with a book / teacher / scroll
+    (default: the class spellbook flag, package 25 B), minus the effects spell_price_discount; also the catalog Buy of
+    a spell (package 42 P4)."""
+    if discount is None:
+        from wp.model import classes as klass
+        discount = klass.spellbook(ch)
+    return tr.spell_cost(circle, bool(discount), stg.value(ch, "spell_price_discount"))
+
+
 @command
 def learn_spell(ch, name="", circle=1, discount=None, source=tr.TRAINING):
     """New spell = 20 + 10 * circle^2; discount=True for classes with a book or learning from a teacher or a scroll:
@@ -27,10 +37,7 @@ def learn_spell(ch, name="", circle=1, discount=None, source=tr.TRAINING):
         raise CommandError("a spell needs a name", "spell_needs_name")
     if int(circle) not in CIRCLES:
         raise CommandError("circle must be 0..9", "circle_must_0_9")
-    if discount is None:               # package 25 B: the class spellbook flag is the default
-        from wp.model import classes as klass
-        discount = klass.spellbook(ch)
-    cost = tr.spell_cost(circle, bool(discount), stg.value(ch, "spell_price_discount"))
+    cost = new_spell_price(ch, circle, discount)
     sp = Spell(ids.make_id(name, (s.spid for s in ch.spells)), name, int(circle), source, cost)
     new = replace(ch, spells=ch.spells + (sp,), training=_pay(ch, cost, source))
     return commit(new, "learn_spell", "spell %s (circle %d) for %d" % (sp.spid, sp.circle, cost),

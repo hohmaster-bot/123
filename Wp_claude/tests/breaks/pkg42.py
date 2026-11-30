@@ -1,5 +1,5 @@
 """Break registry: package 42 (P1 list / table fields of the form engine; P2 the skill form and the character name;
-P3 the structured training purchases; later parts add their entries)."""
+P3 the structured training purchases; P4 taking weapons / armor / spells; later parts add their entries)."""
 M1 = ("model/test_pkg42a.py",)
 UI1 = ("ui/test_p42a.py",)
 M2 = ("model/test_pkg42b.py",)
@@ -7,6 +7,9 @@ UI2 = ("ui/test_p42b.py",)
 M3 = ("model/test_pkg42c.py",)
 UI3 = ("ui/test_p42c.py",)
 PF = "wp/app/purchase_forms.py"
+M4 = ("model/test_pkg42d.py",)
+UI4 = ("ui/test_p42d.py",)
+CT = "wp/commands/catalog_take_cmds.py"
 FT = "wp/app/form_tables.py"
 FM = "wp/app/forms.py"
 
@@ -81,4 +84,18 @@ ENTRIES = [
     dict(id="p42-ui-buy-dialog", file="wp/ui/purchase_dialog.py", old="        self.save_button.setEnabled(refusal is None)\n",
          new="        self.save_button.setEnabled(True)\n", suites=UI3,
          rule="P3: the dialog greys Buy with the refusal of the current inputs"),
+    # ------------------------------------------------------------ P4 weapons / armor / shields / spells (Q304)
+    dict(id="p42-take-weapon", file=CT, old='    if kind == "weapons":\n        return _weapon(ch, entry, levels)\n', new="",
+         suites=M4 + UI4, rule="P4: a weapon is taken as an inventory item"),
+    dict(id="p42-take-armor", file=CT, old='    if kind == "armor_shields":\n        return _armor(ch, entry)\n', new="",
+         suites=M4 + UI4, rule="P4: armor / a shield is taken as an inventory item"),
+    dict(id="p42-take-spell", file=CT, old='    if kind == "spells":\n        return _spell(ch, entry, cost)\n', new="",
+         suites=M4 + UI4, rule="P4: a spell is taken into the spell list"),
+    dict(id="p42-take-spell-twice", file=CT, old="    if any(s.source == CATALOG + entry[\"id\"] for s in ch.spells):",
+         new="    if False:", suites=M4, rule="P4: a spell taken from the same entry twice is refused"),
+    dict(id="p42-take-spell-price", file=CT, old="        return new_spell_price(ch, _circle(entry))",
+         new="        return 1", suites=M4 + UI4, rule="P4: Buy of a spell pays the new spell price"),
+    dict(id="p42-take-source", file=CT, old="                                                  source=CATALOG + entry[\"id\"]),))",
+         new="                                                  source=\"\"),))", suites=M4 + UI4,
+         rule="P4: a taken weapon records its source catalog:<id>"),
 ]

@@ -11,6 +11,9 @@ The entry comes from the catalog (the Session / UI gives it); grants = the catal
 a race ability grants for free (Wall of Bones -> Toughness). The source of what was taken is recorded as usual: a race
 ability race:<its race>, everything else catalog:<entry id>. Both are commands: validation, journal, undo.
 Kinds: catalog_schemas.json "take" (feats, race_abilities, trainings, items, statuses, skills; packs: pack_cmds).
+Package 42 P4 (Q304): weapons, armor_shields -> an inventory item with the stored fields of the card (levels = the
+qualification levels of the weapons catalog meta; no weapon group mechanics); spells -> the spell list (Spell: id,
+name, circle, classes, text, source; Buy pays the new spell price of learn_spell).
 """
 from dataclasses import replace
 
@@ -41,8 +44,11 @@ def _entry(kind, entry):
     return entry
 
 
-def price(kind, entry):
+def price(kind, entry, ch=None):
     """The price in training points, or None (no price: Buy is impossible)."""
+    if schema.TAKE.get(kind, {}).get("price_rule") == "learn_spell" and ch is not None:
+        from wp.commands.spell_cmds import new_spell_price
+        return new_spell_price(ch, _circle(entry))
     field = schema.TAKE.get(kind, {}).get("price")
     if not field:
         return None
@@ -100,6 +106,52 @@ def _item(ch, entry):
     return replace(ch, items=ch.items + (item,))
 
 
+def _new_iid(ch, entry):
+    return ids.make_id(entry["name"], (i.iid for i in ch.items))
+
+
+def _weapon(ch, entry, levels):
+    from wp.catalog import weapons_catalog as wcat
+    try:
+        cat = wcat.from_entries((), [entry], dict(levels) if levels else _levels())
+    except (KeyError, ValueError) as e:
+        raise CommandError("bad weapon entry %s: %s" % (entry["id"], e), "bad_entry", values=(entry["id"],))
+    return replace(ch, items=ch.items + (replace(wcat.make_item(cat, entry["id"], _new_iid(ch, entry)),
+                                                  source=CATALOG + entry["id"]),))
+
+
+def _levels():
+    from wp.catalog import store as cs
+    shipped = cs.load_shipped("weapons")
+    return dict((shipped.meta if shipped else {}).get("qualification_levels", {}))
+
+
+def _armor(ch, entry):
+    from wp.catalog import armor_catalog as acat
+    try:
+        row = acat._row(entry)
+    except (KeyError, ValueError) as e:
+        raise CommandError("bad armor entry %s: %s" % (entry["id"], e), "bad_entry", values=(entry["id"],))
+    return replace(ch, items=ch.items + (replace(acat.make_item(row, _new_iid(ch, entry)), source=CATALOG + entry["id"]),))
+
+
+def _circle(entry):
+    try:
+        return int(entry.get("circle", 0))
+    except (TypeError, ValueError):
+        raise CommandError("bad circle of %s" % entry["id"], "bad_entry", values=(entry["id"],))
+
+
+def _spell(ch, entry, cost):
+    from wp.model.character import Spell
+    if any(s.source == CATALOG + entry["id"] for s in ch.spells):
+        raise CommandError("spell already in the list: %s" % entry["id"], "spell_already_taken", values=(entry["id"],))
+    sp = Spell(ids.make_id(entry["name"], (s.spid for s in ch.spells)), entry["name"], _circle(entry),
+               CATALOG + entry["id"], int(cost), classes=tuple(str(c) for c in entry.get("classes", ())),
+               text=str(entry.get("description", "")))
+    return replace(ch, spells=ch.spells + (sp,))
+
+
 def _status(ch, entry):
     st = convert.status_from_entry(entry, ids.make_id(entry["name"], (s.sid for s in ch.statuses)))
     return replace(ch, statuses=ch.statuses + (st,))
@@ -115,8 +167,14 @@ def _skill(ch, entry, sub):
     return replace(ch, skills=ch.skills + (skill,))
 
 
-def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False):
+def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None):
     """The character with the entry added (no payment)."""
+    if kind == "weapons":
+        return _weapon(ch, entry, levels)
+    if kind == "armor_shields":
+        return _armor(ch, entry)
+    if kind == "spells":
+        return _spell(ch, entry, cost)
     if kind == "feats":
         return _feat(ch, entry, cost)
     if kind == "race_abilities":
@@ -133,14 +191,14 @@ def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False):
 
 
 @command
-def catalog_buy(ch, kind="", entry=None, grants=(), sub=""):
+def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None):
     e = _entry(kind, entry)
-    cost = price(kind, e)
+    cost = price(kind, e, ch)
     if cost is None:
         raise CommandError("%s has no price in training" % e["id"], "no_price", values=(e["id"],))
     if kind == "trainings":
         cost = trn.price(ch, e)
-    new = taken(ch, kind, e, grants, sub, int(cost), check=True)
+    new = taken(ch, kind, e, grants, sub, int(cost), check=True, levels=levels)
     try:
         left = tr.pay(ch.training, int(cost), tr.TRAINING)
     except ValueError as err:
@@ -150,8 +208,8 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub=""):
 
 
 @command
-def catalog_add(ch, kind="", entry=None, grants=(), sub=""):
+def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None):
     e = _entry(kind, entry)
-    new = taken(ch, kind, e, grants, sub)
+    new = taken(ch, kind, e, grants, sub, levels=levels)
     return commit(new, "catalog_add", "%s %s added free" % (kind, e["id"]),
                   {"kind": kind, "id": e["id"], "added": FREE})

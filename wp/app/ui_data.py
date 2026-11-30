@@ -63,7 +63,13 @@ def take_params(session, kind, eid):
         return packs.params(entry, lambda k, i: catalog_entry(session, k, i))
     wanted = entry.get("grants_feats", ()) if kind == "race_abilities" else ()
     grants = [catalog_entry(session, "feats", f) for f in wanted]
-    return {"kind": kind, "entry": entry, "grants": [g for g in grants if g]}
+    out = {"kind": kind, "entry": entry, "grants": [g for g in grants if g]}
+    if kind == "weapons":                  # package 42 P4: the qualification levels of the weapons catalog (meta)
+        layers = session.catalog("weapons")
+        levels = dict((layers.shipped.meta if layers.shipped else {}).get("qualification_levels", {}))
+        levels.update(dict(layers.user.meta).get("qualification_levels", {}))
+        out["levels"] = levels
+    return out
 
 
 def take_command(kind, key):

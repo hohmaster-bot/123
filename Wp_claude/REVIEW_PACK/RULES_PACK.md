@@ -1842,6 +1842,17 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
   override of a shipped entry), Export / Import of a whole user file. An import never asks: an id already present is
   renamed (<id>_2 ...) and listed in the result. Every change goes to the user files; the shipped files never change.
 
+#### Taking weapons, armor, shields and spells [OWNER, package 42 P4; Q304]
+- Weapons, armor and shields are taken from the catalog into the inventory as items with the stored fields of their
+  card (weight, damage dice as TEXT, crit, hands, weapon groups as a stored field, armor / shield bonus, max Dex,
+  penalties, hardness, HP). No weapon group mechanics; no training price (money is narrative): Add only, Buy is greyed.
+- Spells are taken into the spell list of the character (name, circle, classes, text, source catalog:<id>). Buy pays
+  the new spell price of the training rules (20 + 10 * circle^2, half with a book); Add is free. A spell already
+  taken from the same entry is refused.
+- Classes and weapon groups are not taken (greyed).
+- Tests: Add a longsword -> an item with its weight and damage text; wear leather armor -> AC 10 -> 12; Add a spell
+  -> the spell list; Buy a circle 0 spell -> 20 training; undo.
+
 ## File: spells.md
 
 ### Spell record [OWNER]

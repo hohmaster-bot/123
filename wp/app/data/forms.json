@@ -15,7 +15,7 @@
   "shield_type": ["", "light", "heavy", "tower"],
   "attack_kind": ["melee", "ranged", "thrown"],
   "attacks.kind": ["", "melee", "ranged", "thrown"],
-  "items.kind": ["", "WEAPON", "SHIELD", "MISC", "AMMO"],
+  "items.kind": ["", "weapon", "shield", "misc", "ammo"],
   "grip": ["one", "off", "two"],
   "slot": "catalog:doll_slots",
   "group": "catalog:weapon_groups",

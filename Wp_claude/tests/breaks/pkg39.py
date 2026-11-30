@@ -86,8 +86,9 @@ ENTRIES += [
     dict(id="p39-buy-needs", file=TK, old="    if check and need and not any(f.fid == need for f in ch.feats):",
          new="    if False:", suites=M3, rule="decision 5: Buy checks the conditions (needs)"),
     dict(id="p39-add-free", file=TK,
-         old="    new = taken(ch, kind, e, grants, sub)\n    return commit(new, \"catalog_add\"",
-         new="    new = taken(ch, kind, e, grants, sub, check=True)\n    new = replace(new, training=new.training - 1)\n"
+         old="    new = taken(ch, kind, e, grants, sub, levels=levels)\n    return commit(new, \"catalog_add\"",
+         new="    new = taken(ch, kind, e, grants, sub, check=True, levels=levels)\n"
+             "    new = replace(new, training=new.training - 1)\n"
              "    return commit(new, \"catalog_add\"", suites=M3, rule="decision 5: Add is free, no conditions"),
     dict(id="p39-add-journal", file=TK, old='{"kind": kind, "id": e["id"], "added": FREE})',
          new='{"kind": kind, "id": e["id"]})', suites=M3, rule="decision 5: the journal says added free"),

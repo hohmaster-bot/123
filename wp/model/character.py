@@ -269,6 +269,8 @@ class Spell:
     upgrades: Tuple[SpellUpgrade, ...] = ()
     damage: Tuple[SpellDamage, ...] = ()   # damage components (package 25 F)
     cost_actions: int = 0              # shown only (package 26 A)
+    classes: Tuple[str, ...] = ()      # package 42 P4: the classes of the catalog entry (text labels, no mechanics)
+    text: str = ""                     # package 42 P4: the spell text (the catalog description)
 
 
 @dataclass(frozen=True)

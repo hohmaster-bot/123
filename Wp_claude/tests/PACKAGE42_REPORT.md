@@ -43,6 +43,18 @@ text are written as open questions (Q321 and later).
     the default inputs is greyed with the reason on hover; the dialog (the generic form dialog) re-runs the dry run on
     every change, shows the price / gain and greys Buy with the refusal. The table widget emits "changed"; the form
     dialog shows the names of chosen records (skills, spells, injuries).
+- P4 (take weapons / armor / shields / spells from the catalog, Q304):
+  - catalog_schemas.json "take" gains weapons, armor_shields, spells (price_rule learn_spell); catalog_add /
+    catalog_buy (wp/commands/catalog_take_cmds.py) make an inventory item from a weapon card (weapons_catalog
+    make_item: weight, damage dice as text, crit, hands, groups as a stored field; the qualification level from the
+    catalog meta, given by ui_data.take_params) or an armor / shield row (armor_catalog make_item), source
+    catalog:<id>; a spell becomes a Spell (name, circle, classes, text, source; Buy pays new_spell_price, the price
+    of learn_spell, now one function). Weapons / armor have no training price: Buy greyed "no price", Add on.
+    Classes and weapon groups stay greyed. The catalog window needed no change (generic Buy / Add).
+  - The Spell record gains classes and text; the spells schema gains classes. RULES/catalog.md "Taking weapons,
+    armor, shields and spells"; RULES/index.md sections rebuilt; the review pack rebuilt.
+  - Fixed in passing: the item form enum of the kind listed WEAPON / SHIELD ... (upper case); the code uses weapon /
+    shield / misc / ammo.
 
 ## Tests and breaks
 - P1: run_all: suites 133, passed 131, failed 2 (TRANSLATION_TODO.md not regenerated; the index 2 of the row error
@@ -66,6 +78,12 @@ text are written as open questions (Q321 and later).
   refused with 100 training, without attention, 0 comfort; every purchase is an existing command; the default dry
   runs), ui/test_p42c.py (2: greyed with the refusal on hover / open for a typed input; the spell dialog: Buy greyed
   without a name, "training -60", bought -> 1940); 7 breaks.
+- P4: run_all: suites 139, passed 138, failed 1 (the review pack not rebuilt after the RULES section) -> run again:
+  suites 139, passed 139, failed 0. break_check p42-take p39 p40-take: entries 37, caught 36, missed 1 (p39-add-free: the line changed by
+  the new levels parameter, pattern retargeted) -> p39-add-free: entries 1, caught 1. New suites model/test_pkg42d.py
+  (5 cases: a test Longsword 1d6 / 1d8, crit 19, 40 L -> the inventory, load +40, Buy no_price, undo; leather armor
+  AC 10 -> 12, a light shield -> 13; Fire dart Add (circle 2, its text), twice refused, Light Buy 20, undo; Fire dart
+  Buy 60; classes / weapon groups not taken), ui/test_p42d.py (1); 6 breaks.
 
 ## Changes to old rules
 - P1: none in RULES. forms.json: "tables", "table_lines", the trigger / reroll enums and limits; edit_entry checks the
@@ -75,6 +93,9 @@ text are written as open questions (Q321 and later).
   replaced by name (owner decision 3).
 - P3: none in RULES. purchases.json "structured", "deltas", "structured_columns"; purchases.source_choices (spells,
   injuries added).
+- P4 (owner consent: the package text): RULES/catalog.md new section "Taking weapons, armor, shields and spells".
+  Spell gains classes / text; the catalog take kinds gain weapons, armor_shields, spells; catalog_buy / catalog_add
+  take levels; learn_spell's price is the function new_spell_price (same numbers).
 
 ## Assumptions
 - P1: Q321 (which list fields are tables and their columns; trigger params kept, not shown; a catalog row gets no
@@ -82,8 +103,11 @@ text are written as open questions (Q321 and later).
 - P2: Q322 (the skill form fields and no rule limits in it; the name refused empty; the title "name (file)").
 - P3: Q323 (which purchases, their inputs and defaults; the OT removal by comfort included; professionalism skill
   points typed by hand; a button with a needed input stays open).
+- P4: Q324 (weapons / armor Add only; qualification levels from the catalog meta; no attack record; the spell Buy
+  price; a spell entry taken once; the item kind enum fixed).
 
 ## Open questions (ids)
 - P1: new Q321.
 - P2: new Q322; Q316 narrowed (the name part closed by owner decision 3).
 - P3: new Q323; Q320 narrowed (the purchases it listed now have buttons).
+- P4: new Q324; Q304 narrowed (weapons, armor / shields, spells are taken now).
