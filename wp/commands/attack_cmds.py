@@ -193,8 +193,9 @@ def set_primary_attack(ch, rid="", on=True):
 @command
 def use_attack(ch, rid=""):
     """The "attack" button (package 16 C): one use of an attack record. The iterative counter +1; the view shows the
-    penalty of the NEXT attack. Refused for an unknown or unavailable record."""
-    record = next((r for r in ch.attacks if r.rid == rid), None)
+    penalty of the NEXT attack. Refused for an unknown or unavailable record. Package 39 P4 (audit): the default
+    unarmed record (always shown, not stored) counts too."""
+    record = next((r for r in ch.attacks + rec.visible(ch) if r.rid == rid), None)
     if record is None:
         raise CommandError("no attack record %r" % (rid,), "no_attack_record", values=(rid,))
     ok, why = rec.attack_available(ch, record)

@@ -2,7 +2,7 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (888)
+## Нет в ru.json (887)
 
 ### catalog (117)
 - `catalog.field.ability_id`
@@ -172,7 +172,7 @@
 - `panel.training`
 - `panel.training.desc`
 
-### reason (226)
+### reason (225)
 - `reason.action_needed`
 - `reason.activates_status_which_not`
 - `reason.already_activated`
@@ -305,7 +305,6 @@
 - `reason.not_enough_bp`
 - `reason.not_enough_charges_have`
 - `reason.not_enough_charges_need`
-- `reason.not_enough_comfort`
 - `reason.not_enough_comfort_have`
 - `reason.not_enough_free_hands`
 - `reason.not_enough_have_use`
@@ -916,7 +915,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (687)
+## Нет в en.json (686)
 
 ### catalog (117)
 - `catalog.field.ability_id`
@@ -1071,9 +1070,6 @@
 - `panel.statuses.desc`
 - `panel.training`
 - `panel.training.desc`
-
-### reason (1)
-- `reason.not_enough_comfort`
 
 ### rules (323)
 - `rules.ability.mod_base`

@@ -97,6 +97,8 @@ Package 36: owner fixes, the engine D35 (RULES/races.md), races in the character
 Package 37: universal mechanisms (D36: const:<id> targets, catalog trainings, links both ways) and the 12 races done properly.
 Package 38: token rules, Toughness / Endurance, Wall of Bones, comfort per fight, rerolls (the Rerolls block), the "!"
 notes of the layout, the effect editor (D37).
+Package 39: catalog sources and the two filters, race abilities as catalog entries, Buy / Add of any entry (D38), the
+notes menu item, Banner of Blood, the UI audit (tests/PACKAGE39_REPORT.md: what works, what cannot be edited yet).
 Steps in order (each a package); next = Lite (Phase 5, after the owner's look at Classic):
   1. [DONE, package 32] Window shell + the three shipped themes (dark default, light, grey-blue), the Session wiring, one-time hints
      storage (hints_seen, hints_off).

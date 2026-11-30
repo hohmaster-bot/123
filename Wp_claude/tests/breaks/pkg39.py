@@ -115,3 +115,15 @@ ENTRIES += [
          new='            return None if p is None else self.run("catalog_add", **p)', suites=UI2,
          rule="decision 5: the Buy button runs catalog_buy"),
 ]
+ENTRIES += [
+    # ------------------------------------------------------------ P4 the audit fix
+    dict(id="p39-audit-comfort-text", file="wp/i18n/en.json", old='"reason.not_enough_comfort": ',
+         new='"reason.not_enough_comfort_x": ', suites=("app/test_audit39.py",),
+         rule="audit: a drive level refusal has its text"),
+]
+ENTRIES += [
+    dict(id="p39-audit-unarmed", file="wp/commands/attack_cmds.py",
+         old="    record = next((r for r in ch.attacks + rec.visible(ch) if r.rid == rid), None)",
+         new="    record = next((r for r in ch.attacks if r.rid == rid), None)", suites=("app/test_audit39.py",),
+         rule="audit: the default unarmed attack can be used"),
+]

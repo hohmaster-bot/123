@@ -1,22 +1,21 @@
 # Status (update at the end of every package; at most 40 lines)
 
 Branch: `Rework`. Phase: 5 (UI) Classic steps 1-8 DONE; races DONE (packages 36, 37); Lite not started.
-Last finished package: 38 (token rules; Toughness / Endurance, Wall of Bones, comfort per fight; rerolls;
-"!" notes; the effect editor D37). Last report: `Wp_claude/tests/PACKAGE38_REPORT.md`.
+Last finished package: 39 (catalog sources / filters, race abilities as entries, Buy / Add D38, notes menu, Banner
+of Blood, the UI audit). Last report: `Wp_claude/tests/PACKAGE39_REPORT.md`.
 
-## Tests (last run in package 38)
-- `python Wp_claude/tests/run_all.py`: suites 107, passed 107, failed 0.
-- `python Wp_claude/tests/break_check.py`: entries 578, caught 578, missed 0.
+## Tests (last run in package 39)
+- `python Wp_claude/tests/run_all.py`: suites 113, passed 113, failed 0.
+- `python Wp_claude/tests/break_check.py`: BREAK_P4.
 - UI suites tests/ui/*.py run headless inside run_all (skipped without PySide6); screenshots tests/ui_shots/.
 - Legacy baseline (separate): 105 examples, 69 pass, 17 fail, 19 not built (BASELINE_REPORT.md).
 
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Waiting for the owner: the overlay spike test; nothing blocking. Russian texts to fill: Wp_claude/TRANSLATION_TODO.md.
-- Assumptions to confirm: every "assumption" entry (Q23 ... Q300); proposal for the owner: Q294 (Banner of Blood
-  "1 comfort less for fights").
+- Assumptions to confirm: every "assumption" entry (Q23 ... Q306); new in package 39: Q301-Q306.
 
 ## Next (ROADMAP.md)
-1. The owner: look at the shots rerolls_*, notes_*, effect_editor_*; Q289-Q300.
+1. The owner: the shot catalog_dark.png; Q301-Q306; the two audit tables of PACKAGE39_REPORT.md (what to build next).
 2. Then Lite (Phase 5) or the classes / weapon groups data of the two game modules (owner).
 
 ## Known gaps (rule exists, no code)
@@ -33,5 +32,6 @@ Last finished package: 38 (token rules; Toughness / Endurance, Wall of Bones, co
 - Session layer for the UI: ARCH/app_layer.md (D25, D29: input checks, undo, journal archive), ARCH/view_contract.md
   (tools/make_view_contract.py); wp/app. Parameter kinds: wp/commands/data/params.json; app limits: wp/app/data/limits.json.
 - Hands, doll layout, AC cell variants: ARCH/doll_hands.md, ARCH/ac_variants.md (D26). Classes, undo: ARCH/classes.md (D27).
-- Catalogs: wp/catalog/data/<kind>.json, races / trainings one file per module (D21, D36); rule data: sheet_targets.json,
+- Catalogs: wp/catalog/data/<kind>.json, races / race_abilities / trainings one file per module (D21, D36, D38: source
+  label per file, catalog_index filters, catalog_buy / catalog_add); rule data: sheet_targets.json,
   defense_layers.json, catalog_schemas.json.

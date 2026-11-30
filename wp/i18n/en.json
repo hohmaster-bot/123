@@ -454,6 +454,7 @@
  "reason.not_enough_bp": "not enough BP",
  "reason.not_enough_charges_have": "not enough charges: have {values[0]}, spend {values[1]}",
  "reason.not_enough_charges_need": "not enough charges for {values[0]}: need {values[1]} per round, have {values[2]}",
+ "reason.not_enough_comfort": "not enough comfort: need {values[0]}, have {values[1]}",
  "reason.not_enough_comfort_have": "not enough comfort: have {values[0]}, exchange {values[1]}",
  "reason.not_enough_experience": "not enough experience: have {values[0]}, a level-up needs {values[1]}",
  "reason.not_enough_free_hands": "not enough free hands for {values[0]} ({values[1]} of {values[2]} used)",

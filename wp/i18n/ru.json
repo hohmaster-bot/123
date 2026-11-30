@@ -309,6 +309,7 @@
  "reason.no_price": "у {values[0]} нет цены в тренировке: только «Добавить»",
  "reason.no_race_given": "выберите расу",
  "reason.no_training_given": "выберите тренировку",
+ "reason.not_enough_comfort": "мало комфорта: нужно {values[0]}, есть {values[1]}",
  "reason.not_enough_experience": "мало опыта: есть {values[0]}, для повышения нужно {values[1]}",
  "reason.not_shipped": "{values[0]} — ваша собственная тема: сбрасывать не к чему",
  "reason.note_needs_text": "у заметки нет текста",
