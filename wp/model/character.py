@@ -18,7 +18,7 @@ from wp.core.rest import Charge
 from wp.core.skills import Skill
 from wp.core.statuses import NegativeTraits
 from wp.core.weapons import Pick, Weapon
-from wp.model.class_types import ClassInfo, HiddenProperty, SpellDamage
+from wp.model.class_types import ClassInfo, QualificationAbility, SpellDamage
 from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
 from wp.model.training_taken import TrainingTaken
@@ -106,8 +106,9 @@ class Item:
     required_level: int = 0            # qualification level (weapons.md), from the card's qualification
     qualification: str = ""            # qualification as written in the owner's table
     qualification_n: int = 0           # item qualification "Qualification N" (gear.md); 0 = none needed
-    qualified: bool = False            # bought for 50 * N (package 15); level = qualification_n when bought
-    hidden_properties: Tuple[HiddenProperty, ...] = ()   # unlocked by the qualification (package 25 D, Q109)
+    qualified: bool = False            # bought up to N at once (package 15); level = qualification_n when set
+    qualification_bought: int = 0      # package 43 P4: the qualification level bought for THIS item (one level a step)
+    qualification_abilities: Tuple[QualificationAbility, ...] = ()   # by level (package 43 P4, owner decision 3)
     finesse: bool = False              # column "F." of the table: finesse AND light (one flag, owner)
     price_sp: int = 0                  # price in silver (1 gp = 10 sp)
     damage_small: str = ""             # dice, small size

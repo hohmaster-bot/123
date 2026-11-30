@@ -41,6 +41,30 @@ text are written as open questions (Q326 and later).
   the weapons catalog meta are read by ONE function weapons_catalog.qualification_levels(layers) (before: three
   readers in ui_data, weapons_catalog.load_default, catalog_take_cmds._levels). Everything else stays listed with a
   suggestion.
+- P4 (the weapon qualification fix, owner decision 3):
+  - "Hidden properties" are now QUALIFICATION ABILITIES (ru "Способности квалификации", en "Qualification
+    abilities") in data, code, i18n, RULES and the item form: record QualificationAbility (aid, text, effects, level),
+    Item.qualification_abilities, Item.qualification_bought (the level bought); commands add_qualification_ability /
+    remove_qualification_ability (were add_hidden_property / remove_hidden_property); the item form table
+    qualification_abilities (text, level 1..100; the tab column is gone).
+  - A level acts once the qualification of that level is bought for THIS item: buy_item_qualification(iid, to_level)
+    pays 50 a level (to_level 0 = up to the top at once, 50 x N as before); refused above the top
+    (qualification_above_top) and at or below the level bought. The Training tab rows show "level of top" and buy the
+    NEXT level.
+  - The text is ALWAYS shown (no "???"): the items view gives (id, text, active, level) and the Inventory tab hover
+    lists every ability, an inactive one in the muted colour with "нужна квалификация N" (or "не в слоте" when the
+    level is bought but the item is not worn / held).
+  - An ability acts ONLY while the item is in a slot (worn or held; not at the base) and independently of the item's
+    activation tabs (on top of the acting tab; a magic item's own effects and its abilities act independently).
+  - Old files load: a stored HiddenProperty / hidden_properties is READ as a qualification ability of its level
+    (character_io READ_AS / READ_FIELDS: hid -> aid, min_qualification -> level, the tab dropped); nothing is
+    converted or written back.
+  - RULES/gear.md "Qualification" (owner decision 3 text + tests), RULES/training.md (Qualification,
+    buy_item_qualification); the package 25 texts moved word for word to ARCH/rules_archive.md ("Moved in package 43
+    P4", 4 passages); ARCH/mechanisms.md "Qualification abilities" rewritten (the P1 text archived); ARCH/classes.md
+    pointer; view contract, RULES index, review pack, TRANSLATION_TODO.md regenerated.
+  - Shot: tests/ui_shots/tab_training_dark.png (the Training tab qualification column now "level of top"); the
+    Inventory change is a hover only (no shot).
 
 ## Tests and breaks
 - P1: run_all: suites 142, passed 142, failed 0 (new suite storage/test_doc_links.py, 6 cases). break_check: no
@@ -53,6 +77,21 @@ text are written as open questions (Q326 and later).
   the user file on top: Master 13 + one word; catalog_add without levels reads the same function). break_check p43:
   entries 4, caught 4, missed 0 (new p43-levels-user, p43-levels-take). No existing break targeted the changed lines
   (checked by text); the entries of the changed modules: break_check p42-take p39-add p42-ui-take p24 p22-dmg: entries 27, caught 27, missed 0.
+- P4: run_all: suites 145, passed 143, failed 2 (ui/test_shell: tab_logic imported wp.model -> the rows now come from
+  the items view; test_rule_literals: the row index 3 -> unpacked) -> run again: suites 145, passed 145, failed 0.
+  New suites model/test_pkg43d.py (12 cases: qualification 0 -> nothing, texts shown, both inactive, top 2;
+  1 -> +1 attack only, 950; 2 -> both, 900; put away -> nothing; the UI lines "not in a slot" / "needs
+  qualification 2"; the magic ring: (AC 10, attack 0), (10, 1), (11, 1), (11, 0); undo 950 / 1 -> 1000 / 0; refusals
+  above the top / twice / no qualification; the rest at once 900; an old file with hidden properties -> abilities of
+  levels 1, 2, AC 11 without activation; save / load; the form table level 2, level 0 refused), ui/test_p43d.py (1:
+  the Training tab buys level 1, the hover shows both texts, level 2 muted). Updated to decision 3:
+  model/test_pkg25 D (q-locked: texts shown, inactive; q-unlocked: to_level 2 = 100 as before; q-tab: acts off and
+  on, 12 / 12), test_pkg42a "hidden" (the form row), storage/test_ui_logic35c r-qualification (top 3, level 0),
+  ui/test_tabs35 t-training (two clicks: 300 -> 250 -> 200, "0 of 2" -> "2 of 2"), tests/review5/common.py (the new
+  field). break_check p43-qual + every entry of the changed modules: entries 52, caught 52, missed 0; 7 new
+  entries (p43-qual-worn, -text, -step, -top, -read, -hover, -next); retargeted because the code they break changed:
+  p25-hidden-lock, p25-hidden-tab (now: the abilities act whether activated or not), p25-qual-level,
+  p35-tab-qualify, p35-qualification-rows.
 
 ## Changes to old rules
 - P1: none (a new ARCH file; CLAUDE.md one row).
@@ -60,6 +99,13 @@ text are written as open questions (Q326 and later).
   ARCH/rules_archive.md with pointers (races.md, training.md), mechanism bullets moved to the reference (catalog.md,
   buffs.md), link lines added; D3 marked X (superseded by D20, as decisions.md line 8 said).
 - P3: none (code only; the numbers are unchanged).
+- P4 (owner decision 3, consent: the package text): RULES/gear.md "Qualification": hidden properties -> qualification
+  abilities with levels, text always shown, inactive levels marked, only in a slot, independent of the magic tabs;
+  RULES/training.md: 50 per level step, the to_level parameter (the package 25 D "???" and "tab" rule and the package
+  15 line archived). Q109 / Q169 (package 25) superseded by decision 3. Model: Item.hidden_properties ->
+  qualification_abilities, new Item.qualification_bought, record HiddenProperty -> QualificationAbility (old files
+  read as the new record); commands renamed; reasons bad_tab, qualification_negative -> qualification_level_low,
+  new qualification_above_top.
 
 ## Assumptions
 - P1: Q326 (which mechanisms are sections, the template order, the anchors = GitHub-style heading slugs; "notes" =
@@ -68,11 +114,16 @@ text are written as open questions (Q326 and later).
   GOTCHAS.md, RULES/index.md, ARCH/decisions.md; the "as is" groups and their topics).
 - P3: Q328 (what is "small and safe"; dead = no caller in wp/, the tests and the tools; the legacy reads stay (D1:
   old files load)).
+- P4: Q329 (50 per level step; the default still buys the top at once; the Training tab buys the next level;
+  "in a slot" = worn or held; the top = max(N, ability levels); level >= 1; the inactive texts; hover only; the old
+  tab dropped).
 
 ## Open questions (ids)
 - P1: new Q326.
 - P2: new Q327; the 175 "as is" assumptions stay open (listed by topic below).
 - P3: new Q328.
+- P4: new Q329; Q169 (a hidden property's tab) is superseded by owner decision 3 (the tab is gone; it stays in
+  OPEN_QUESTIONS.md until the owner confirms the bulk list).
 
 ### Sizes before / after (P2; final numbers in P5)
 

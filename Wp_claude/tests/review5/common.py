@@ -97,7 +97,7 @@ def rand_value(r, pname, default, ch, hostile=0.15):
     if pname == "owner_id":
         return r.choice(sum(ids.values(), []) + ["nope"])
     if pname == "hid":
-        hs = [h.hid for it in ch.items for h in getattr(it, "hidden_properties", ())]
+        hs = [h.aid for it in ch.items for h in getattr(it, "qualification_abilities", ())]
         return r.choice(hs + ["nope"])
     if pname in ("slot", "a", "b"):
         return r.choice(SLOT_IDS + ("left_hand", "right_hand", "nope"))

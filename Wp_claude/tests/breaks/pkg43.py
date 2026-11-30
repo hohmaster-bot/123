@@ -4,6 +4,9 @@ DL = ("storage/test_doc_links.py",)
 REF = "Wp_claude/ARCH/mechanisms.md"
 M3 = ("model/test_pkg43c.py",)
 WC = "wp/catalog/weapons_catalog.py"
+M4 = ("model/test_pkg43d.py",)
+UI4 = ("ui/test_p43d.py",)
+IT = "wp/model/items.py"
 
 ENTRIES = [
     # ------------------------------------------------------------ P2 the reference: links resolve, one template
@@ -18,4 +21,25 @@ ENTRIES = [
     dict(id="p43-levels-take", file="wp/commands/catalog_take_cmds.py",
          old='    return wcat.qualification_levels(cs.Layers(cs.load_shipped("weapons"), None))\n',
          new="    return {}\n", suites=M3, rule="catalog_add reads the same qualification table"),
+    # ------------------------------------------------------------ P4 qualification abilities (owner decision 3)
+    dict(id="p43-qual-worn", file=IT, old="    return worn(it) and qualification_level(it) >= a.level\n",
+         new="    return qualification_level(it) >= a.level\n", suites=M4,
+         rule="decision 3: an ability acts only while the item is in a slot"),
+    dict(id="p43-qual-text", file=IT,
+         old="    return tuple((a.aid, a.text, ability_active(it, a), a.level) for a in it.qualification_abilities)\n",
+         new="    return tuple((a.aid, a.text, True, a.level) for a in it.qualification_abilities if ability_active(it, a))\n",
+         suites=M4, rule="decision 3: the text is ALWAYS shown, an ability not reached is marked inactive"),
+    dict(id="p43-qual-step", file="wp/commands/training_cmds.py", old="    cost = tr.qualification_cost(goal - now)\n",
+         new="    cost = tr.qualification_cost(goal)\n", suites=M4, rule="gear.md: 50 training per level (1 -> 2 costs 50)"),
+    dict(id="p43-qual-top", file="wp/commands/training_cmds.py", old="    if goal > top:\n", new="    if False:\n",
+         suites=M4, rule="no qualification above the item's top level"),
+    dict(id="p43-qual-read", file="wp/storage/character_io.py",
+         old='               "Item": {"hidden_properties": "qualification_abilities"}}\n', new="               }\n",
+         suites=M4, rule="decision 3: an old file's hidden properties load as qualification abilities"),
+    dict(id="p43-qual-hover", file="wp/ui/tab_pages2.py",
+         old='            self.table.item(r, 0).setToolTip(tl.link_tooltip(links, "item:" + row[0], tr, danger, base))\n',
+         new='            self.table.item(r, 0).setToolTip(tl.link_tooltip(links, "item:" + row[0], tr, danger))\n',
+         suites=UI4, rule="decision 3: the qualification abilities are shown on the item"),
+    dict(id="p43-qual-next", file="wp/ui/tab_training.py", old="iid=iid, to_level=level + 1)",
+         new="iid=iid, to_level=0)", suites=UI4, rule="decision 3: the Training tab buys the next level (50)"),
 ]

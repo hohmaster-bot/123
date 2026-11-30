@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (QCheckBox, QHBoxLayout, QLabel, QPushButton, QSpi
 
 from wp.app import ui_data
 from wp.ui import tab_logic as tl
-from wp.ui.tab_pages import Page, yes
+from wp.ui.tab_pages import Page
 
 CAT_COLS = ("name", "module", "price", "units", "limit", "state")
 UNITS_MAX = 1000                       # the units spin box range (the limit is checked by the command)
@@ -66,8 +66,8 @@ class TrainingPage(Page):
         tp, level, slots, reactions, comfort, attention = tl.training_summary(v)
         self.summary.setText(tr("tabs_page.training.summary", tp=tp, level=level, slots=slots, reactions=reactions,
                                 comfort=comfort, attention=attention))
-        rows = tl.qualification_rows(s.character.items)
-        self.fill(rows, [(name, n, yes(tr, bought)) for _iid, name, n, bought in rows])
+        rows = tl.qualification_rows(s.character.items, s.view("items")["items"])
+        self.fill(rows, [(name, top, tr("qualification.level", level=level, top=top)) for _iid, name, top, level in rows])
         self.purchases.show_data(tr)
         self.structured.show_data(tr)
         self.cat_title.setText(tr("tabs_page.training.catalog"))
@@ -105,4 +105,7 @@ class TrainingPage(Page):
 
     def act(self, key):
         row = self.selected()
-        return None if row is None else self.run("buy_item_qualification", iid=row[0])
+        if row is None:
+            return None
+        iid, _name, _top, level = row
+        return self.run("buy_item_qualification", iid=iid, to_level=level + 1)

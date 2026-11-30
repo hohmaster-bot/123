@@ -247,35 +247,36 @@ S.case("n-attention", "narrative.md: attention income unchanged: level 7, drives
     lambda: run(Character(level=7), ("add_drive", {"name": "a", "level": 4}), ("add_drive", {"name": "b", "level": 5}),
                 ("add_drive", {"name": "c", "level": 3}), ("end_cycle", {})).attention)
 
-# ---------------------------------------------------------------- D. hidden properties
+# ---------------------------------------------------------------- D. hidden properties -> qualification abilities
+# (package 43 P4, owner decision 3: the text is always shown, the tab is gone; the expectations below follow it)
 RING = Item("rg", "ring", equipped=True, qualification_n=2)
 
 
 def _hidden(qualified):
     c = run(Character(training=1000, items=(RING,)),
-            ("add_hidden_property", {"iid": "rg", "text": "glow", "min_qualification": 1}),
-            ("add_hidden_property", {"iid": "rg", "text": "ward", "min_qualification": 2,
-                                     "effects": (Effect("ac", 1, "deflection"),)}),
-            ("add_hidden_property", {"iid": "rg", "text": "aegis", "min_qualification": 3,
-                                     "effects": (Effect("ac", 5, "insight"),)}))
+            ("add_qualification_ability", {"iid": "rg", "text": "glow", "ability_level": 1}),
+            ("add_qualification_ability", {"iid": "rg", "text": "ward", "ability_level": 2,
+                                           "effects": (Effect("ac", 1, "deflection"),)}),
+            ("add_qualification_ability", {"iid": "rg", "text": "aegis", "ability_level": 3,
+                                           "effects": (Effect("ac", 5, "insight"),)}))
     if qualified:
-        c = run(c, ("buy_item_qualification", {"iid": "rg"}))     # 50 * 2 = 100
+        c = run(c, ("buy_item_qualification", {"iid": "rg", "to_level": 2}))     # 50 * 2 = 100
     with rd.using(c):
         v = dv.item_view(c, "rg")
         front = acm.ac(dv.ac_input(c))
-    return tuple((h[1], h[2]) for h in v.hidden), front, c.training
+    return tuple((h[1], h[2]) for h in v.qualification), front, c.training
 
 
-S.case("q-locked", "Q109: before the qualification every property is ??? and gives nothing (AC 10)",
-       ((("???", True), ("???", True), ("???", True)), 10, 1000))(lambda: _hidden(False))
-S.case("q-unlocked", "Q109: qualification 2 bought (100): levels 1 and 2 open (ward: deflection +1 -> AC 11), level 3 "
-       "stays ???", ((("glow", False), ("ward", False), ("???", True)), 11, 900))(lambda: _hidden(True))
+S.case("q-locked", "Q109 / package 43 P4: before the qualification every ability is shown and inactive (AC 10)",
+       ((("glow", False), ("ward", False), ("aegis", False)), 10, 1000))(lambda: _hidden(False))
+S.case("q-unlocked", "Q109: qualification 2 bought (100): levels 1 and 2 act (ward: deflection +1 -> AC 11), level 3 "
+       "stays inactive", ((("glow", True), ("ward", True), ("aegis", False)), 11, 900))(lambda: _hidden(True))
 
 
 def _activated_tab():
     it = Item("st", "staff", equipped=True, qualification_n=1, qualified=True, activation_day=1)
-    c = run(Character(items=(it,), spirit_current=1), ("add_hidden_property", {"iid": "st", "text": "x", "tab": "activated",
-                                                              "effects": (Effect("ac", 2, "luck"),)}))
+    c = run(Character(items=(it,), spirit_current=1), ("add_qualification_ability", {
+        "iid": "st", "text": "x", "effects": (Effect("ac", 2, "luck"),)}))
     with rd.using(c):
         off = acm.ac(dv.ac_input(c))
     c = run(c, ("activate_item", {"iid": "st"}))
@@ -284,8 +285,8 @@ def _activated_tab():
     return off, on
 
 
-S.case("q-tab", "pkg 25 D: a property of the activated tab acts only while the item is activated (10 -> 12)", (10, 12))(
-    _activated_tab)
+S.case("q-tab", "package 43 P4 (decision 3; was pkg 25 D tabs): an ability acts whether the item is activated or not "
+       "(12, 12)", (12, 12))(_activated_tab)
 
 # ---------------------------------------------------------------- E. picks as flags
 def node(*bonuses):
@@ -357,11 +358,11 @@ def _roundtrip():
     c = spell(5, {"dice_count": "level", "damage_type": "fire"})
     c = run(c, ("set_class", {"class_id": "sample_mage"}), ("add_drive", {"name": "d", "level": 3,
                                                                           "level_notes": {"3": "x"}}))
-    c = run(Character(**dict(c.__dict__, items=(RING,))), ("add_hidden_property", {"iid": "rg", "text": "t"}))
+    c = run(Character(**dict(c.__dict__, items=(RING,))), ("add_qualification_ability", {"iid": "rg", "text": "t"}))
     return cio.loads(cio.dumps(c)) == c
 
 
-S.case("s-roundtrip", "pkg 25: class snapshot, drive notes, hidden properties and spell damage survive save / load",
+S.case("s-roundtrip", "pkg 25: class snapshot, drive notes, qualification abilities and spell damage survive save / load",
        True)(_roundtrip)
 
 if __name__ == "__main__":

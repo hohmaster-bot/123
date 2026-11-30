@@ -28,7 +28,7 @@ from wp.core.skills import Skill
 from wp.core.statuses import NegativeTraits
 from wp.core.weapons import Pick, Weapon
 from wp.model import ids
-from wp.model.class_types import ClassInfo, HiddenProperty, SpellDamage
+from wp.model.class_types import ClassInfo, QualificationAbility, SpellDamage
 from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
 from wp.model.notebook import Court, Drive, Lens, Quest, Quirk, Story
@@ -49,6 +49,12 @@ DROPPED = {"Character": ("mana_level", "size_mod", "size_cmb"),
            "Item": ("count",),
            "LogEntry": ("summary",)}   # old text journal entries keep only their command id
 _SKIP = object()               # a record not read at all (see _skipped)
+# Read compatibility of renamed records and fields (package 43 P4, owner decision 3: "the old files load, a stored
+# hidden property becomes a qualification ability of its level, no migration step"): the old name is READ as the new
+# one; nothing is converted or written back; the old field "tab" is dropped (the abilities do not depend on the tab).
+READ_AS = {"HiddenProperty": "QualificationAbility"}
+READ_FIELDS = {"QualificationAbility": {"hid": "aid", "min_qualification": "level"},
+               "Item": {"hidden_properties": "qualification_abilities"}}
 
 
 def _skipped(name, v):
@@ -62,7 +68,7 @@ _TYPES = {cls.__name__: cls for cls in (
     Pool, Effect, OneShot, Status, Injury, PainEntry, PainProfile, Charge, Skill,
     NegativeTraits, Pick, Weapon, Ability, AttackRecord, Character, Feat, Item, Language, LogEntry, Maneuver,
     ResourcePool, RulesSettings, Seed, Spell, SpellUpgrade, Usage, WeaponEntry,
-    Court, Drive, Lens, Quest, Quirk, Story, Template, ClassInfo, HiddenProperty, SpellDamage, XpEntry, LevelRecord, SourceRow,
+    Court, Drive, Lens, Quest, Quirk, Story, Template, ClassInfo, QualificationAbility, SpellDamage, XpEntry, LevelRecord, SourceRow,
     Trigger, TriggerNote, TrainingTaken, Reroll)}
 
 
@@ -100,7 +106,7 @@ def _decode(v):
     if isinstance(v, dict):
         if "_dict" in v:
             return {_decode(k): _decode(x) for k, x in v["_dict"]}
-        name = v.get("_t")
+        name = READ_AS.get(v.get("_t"), v.get("_t"))
         if name not in _TYPES:
             raise StorageError("unknown record type in file: %r" % (name,))
         cls = _TYPES[name]
@@ -110,7 +116,9 @@ def _decode(v):
         # unknown fields are dropped on load (no migrations; CLAUDE.md, package 16 A8); a field whose stored kind
         # no longer fits (a dict where the model now keeps a list of records) is dropped the same way
         out = {}
+        renamed = READ_FIELDS.get(name, {})
         for k, x in v.items():
+            k = renamed.get(k, k)
             if k == "_t" or k not in fields or k in DROPPED.get(name, ()):
                 continue
             val = _decode(x)

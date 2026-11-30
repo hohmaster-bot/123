@@ -201,7 +201,6 @@
 - `reason.bad_pool_max_formula`
 - `reason.bad_profile`
 - `reason.bad_settings_file`
-- `reason.bad_tab`
 - `reason.cannot_put_item_hp`
 - `reason.cannot_spend_negative_amount`
 - `reason.casting_blocked`
@@ -330,7 +329,8 @@
 - `reason.professionalism_already_bought`
 - `reason.professionalism_needs_class_least`
 - `reason.profile_active`
-- `reason.qualification_negative`
+- `reason.qualification_above_top`
+- `reason.qualification_level_low`
 - `reason.restore_must_one`
 - `reason.restoring_blocked`
 - `reason.rule_refused`
@@ -1617,7 +1617,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (817)
+## Лишние ключи (нигде не нужны) (820)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1781,7 +1781,6 @@
 - `form.field.groups`
 - `form.field.hands`
 - `form.field.heal_rating`
-- `form.field.hidden_properties`
 - `form.field.hit_die`
 - `form.field.hp`
 - `form.field.hp_bonus`
@@ -1796,7 +1795,6 @@
 - `form.field.max`
 - `form.field.max_dex`
 - `form.field.metamagic`
-- `form.field.min_qualification`
 - `form.field.n`
 - `form.field.name`
 - `form.field.needs`
@@ -1808,6 +1806,7 @@
 - `form.field.permanent`
 - `form.field.primary`
 - `form.field.principle`
+- `form.field.qualification_abilities`
 - `form.field.quantity`
 - `form.field.ranks`
 - `form.field.reactions`
@@ -2045,6 +2044,10 @@
 - `purchase.remove_ot_attention`
 - `purchase.remove_ot_comfort`
 - `purchase.sprout_seed`
+- `qualification.ability`
+- `qualification.level`
+- `qualification.need`
+- `qualification.not_worn`
 - `reason.editor_mode_needed`
 - `reason.effect_value_needed`
 - `reason.note_text_needed`

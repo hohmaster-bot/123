@@ -14,7 +14,20 @@
 
 ## Qualification
 Mechanism: ARCH/mechanisms.md#qualification-abilities.
-- Tied to a specific item; does not work for other items (training.md). In levels, each level costs 50 training. Unlocks hidden properties of unusual items.
+- Tied to a specific item; does not work for other items (training.md). In levels, each level costs 50 training.
+- [OWNER, package 43, decision 3] The levels unlock the item's QUALIFICATION ABILITIES ("способность квалификации" /
+  "квалификация оружия X"; en "qualification ability"; NOT "hidden properties", NOT "specialization"). Most weapons
+  have none. An item that has them may give them LEVELS with different bonuses (e.g. qualification 1 = the bonuses of
+  feats with this weapon, qualification 2 = a damage bonus). A level acts when the qualification of that level is
+  bought for THIS item (training, 50 per level, training.md). The text is ALWAYS visible (no "???"); a level not
+  reached yet is shown inactive with "нужна квалификация N". It works ONLY while the item is in a slot (worn or held).
+  It is like an activated magic item property, and a magic item may ALSO have qualification abilities: the two are
+  independent (the activation tabs never switch them). Old files: a stored hidden property loads as a qualification
+  ability of its level. (The package 25 text: ARCH/rules_archive.md.)
+- Tests (tests/model/test_pkg43d.py): a sword held, level 1 = +1 attack, level 2 = +2 damage, training 1000:
+  qualification 0 -> nothing, both texts shown, both inactive; 1 (50 -> 950) -> only +1 attack; 2 (50 more -> 900)
+  -> both; put away -> nothing; a magic ring (activated deflection +1: AC 10 -> 11) with a level 1 ability (+1
+  attack) -> both act independently; undo of the purchase -> 1000, nothing acts.
 
 ## Belt (unload) [OWNER]
 - Consumables slots (potions, scrolls). Base 10 L. Activation usually 1 spirit, can differ.

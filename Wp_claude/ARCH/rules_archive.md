@@ -101,3 +101,39 @@ a race is catalog data (kind races), every entry names its module.
   source label per file, catalog_index filters, catalog_buy / catalog_add, pack_buy / pack_add, several user files
   per kind); rule data: sheet_targets.json,
   defense_layers.json, catalog_schemas.json.
+
+## Moved in package 43 P4
+
+### RULES/gear.md "Qualification", the last sentence ("hidden properties": renamed by package 43, decision 3)
+
+ Unlocks hidden properties of unusual items.
+
+### RULES/training.md "Purchase and progression commands", buy_item_qualification and the package 25 D note (hidden properties, "???", the tab: replaced by package 43, decision 3)
+
+- buy_item_qualification(iid): 50 * N (N = Item.qualification_n); refused without N or twice. What the qualification
+  unlocks: the hidden properties (package 25 D note below; Q109 closed).
+- Tests: package 15 (test_pkg15.py), every price with the numbers above.
+- [package 25 D, closes Q109] Qualification unlocks the hidden properties of the item: each property has a
+  minimum qualification level; below it the item shows "???", at or above it the text and its effects act (in the
+  tab it belongs to: base = not activated, or activated). The purchase stays 50 * N for qualification N at once.
+
+### ARCH/classes.md, the hidden item properties line (renamed by package 43, decision 3)
+
+- Hidden item properties: `Item.hidden_properties` (HiddenProperty), unlocked by `items.qualification_level`.
+
+### ARCH/mechanisms.md "Qualification abilities" as written in package 43 P1 (the state before P4)
+
+## Qualification abilities
+- What: (state after package 42; package 43 P4 renames it) an item may hold "hidden properties", each with a minimum
+  qualification level; below it the item shows "???", at or above it the text and its effects act in the tab it
+  belongs to (base = not activated, or activated). The item qualification "Qualification N" is bought at once.
+- Data: `Item.hidden_properties` (HiddenProperty: hid, text, effects, min_qualification, tab), `Item.qualification_n`,
+  `Item.qualified`.
+- Commands: `buy_item_qualification` (50 * N), `add_hidden_property`, `remove_hidden_property`, the item form table.
+- Views: `items` (hidden: id, text or "???", locked, tab, min level; qualification_level).
+- Numbers: constant `training.qualification_step` (50).
+- Code: `wp/model/items.py` (`qualification_level`, `unlocked`, `hidden_view`, `tab`), `wp/commands/item_cmds.py`,
+  `wp/commands/training_cmds.py`.
+- Rules: RULES/gear.md "Qualification", RULES/training.md "Qualification".
+- Tests: model/test_pkg25, test_pkg15, test_pkg42a.
+- Limits: package 43 P4 (owner decision 3).

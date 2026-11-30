@@ -2,7 +2,9 @@
 
 ClassInfo: the snapshot of a class catalog entry (kind "classes") taken by set_class (like add_feat copies a feat):
 the character file keeps working without the catalog; set_class again picks up catalog edits (assumption Q168).
-HiddenProperty: an item property shown as "???" until the item's qualification reaches min_qualification (Q109).
+QualificationAbility: a "qualification ability" of an item (package 43 P4, owner decision 3; earlier "hidden property",
+package 25 D): its text is always shown; it acts at its LEVEL once the item's qualification of that level is bought, only
+while the item is worn or held, independently of the item's activation tabs (wp/model/items.py).
 SpellDamage: one damage component of a spell (no dice rolled by the app).
 """
 from dataclasses import dataclass, field
@@ -36,12 +38,11 @@ class ClassInfo:
 
 
 @dataclass(frozen=True)
-class HiddenProperty:
-    hid: str
+class QualificationAbility:
+    aid: str
     text: str = ""
     effects: Tuple[Effect, ...] = ()
-    min_qualification: int = 1
-    tab: str = "base"                  # base = the "not activated" tab, activated = the "activated" tab (Q169)
+    level: int = 1                     # acts once the item's qualification of this level is bought (decision 3)
 
 
 @dataclass(frozen=True)

@@ -37,7 +37,7 @@
   "add_feat": [
    "all"
   ],
-  "add_hidden_property": [
+  "add_qualification_ability": [
    "all"
   ],
   "add_injury": [
@@ -396,7 +396,7 @@
   "remove_feat": [
    "all"
   ],
-  "remove_hidden_property": [
+  "remove_qualification_ability": [
    "all"
   ],
   "remove_injury": [

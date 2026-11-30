@@ -160,19 +160,29 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Limits: an additive item repeats its base effects in the activated tab (no mode flag).
 
 ## Qualification abilities
-- What: (state after package 42; package 43 P4 renames it) an item may hold "hidden properties", each with a minimum
-  qualification level; below it the item shows "???", at or above it the text and its effects act in the tab it
-  belongs to (base = not activated, or activated). The item qualification "Qualification N" is bought at once.
-- Data: `Item.hidden_properties` (HiddenProperty: hid, text, effects, min_qualification, tab), `Item.qualification_n`,
-  `Item.qualified`.
-- Commands: `buy_item_qualification` (50 * N), `add_hidden_property`, `remove_hidden_property`, the item form table.
-- Views: `items` (hidden: id, text or "???", locked, tab, min level; qualification_level).
-- Numbers: constant `training.qualification_step` (50).
-- Code: `wp/model/items.py` (`qualification_level`, `unlocked`, `hidden_view`, `tab`), `wp/commands/item_cmds.py`,
-  `wp/commands/training_cmds.py`.
-- Rules: RULES/gear.md "Qualification", RULES/training.md "Qualification".
-- Tests: model/test_pkg25, test_pkg15, test_pkg42a.
-- Limits: package 43 P4 (owner decision 3).
+- What: (package 43 P4, owner decision 3) "способность квалификации" / "qualification ability": an item may hold
+  abilities with a LEVEL; a level acts when the item's qualification of that level is bought for THIS item (50
+  training per level). The text is always shown; an ability that does not act is marked inactive (the UI says
+  "нужна квалификация N", or "не в слоте" when the level is bought but the item is not worn or held). It acts only
+  while the item is in a slot (worn or held; not at the base, not in the bag), on top of the acting tab and
+  independently of the activation (D17 tabs never switch it); nothing at item HP 0 (like every item effect).
+- Data: `Item.qualification_abilities` (QualificationAbility: aid, text, effects, level), `Item.qualification_n` (the
+  "Qualification N" of the card), `Item.qualification_bought` (the level bought step by step), `Item.qualified`
+  (package 15: bought at once = level N). Level = max(bought, N if qualified); top = max(N, the highest ability
+  level). Old files: `HiddenProperty` records and the field `hidden_properties` are READ as qualification abilities
+  (hid -> aid, min_qualification -> level, tab dropped): `character_io.READ_AS / READ_FIELDS`, nothing written back.
+- Commands: `buy_item_qualification(iid, to_level)` (0 = the top at once), `add_qualification_ability(iid, text,
+  effects, ability_level)`, `remove_qualification_ability(iid, aid)`, the item form table `qualification_abilities`
+  (text, level).
+- Views: `items` (ItemView.qualification = (id, text, active, level), qualification_level, qualification_top); the
+  Inventory tab hover (tab_logic.qualification_lines), the Training tab rows (id, name, top, level; buys the next level).
+- Numbers: constant `training.qualification_step` (50 per level).
+- Code: `wp/model/items.py` (`worn`, `qualification_level`, `top_level`, `ability_active`, `qualification_effects`,
+  `qualification_view`, `tab`), `wp/model/class_types.py`, `wp/commands/item_cmds.py`, `wp/commands/training_cmds.py`,
+  `wp/storage/character_io.py`, `wp/ui/tab_logic.py`, `wp/ui/tab_pages2.py`, `wp/ui/tab_training.py`.
+- Rules: RULES/gear.md "Qualification", RULES/training.md "Qualification", "Purchase and progression commands".
+- Tests: model/test_pkg43d, ui/test_p43d, model/test_pkg25 (D), test_pkg15, test_pkg33, test_pkg42a.
+- Limits: Q329 (50 per level step, "in a slot" = worn or held, the top level, the UI lines).
 
 ## Charges usage and recharge
 - What: anything usable (item, feat, attack record, maneuver, status) may have charges and a cooldown; spending is

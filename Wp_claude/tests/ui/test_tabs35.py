@@ -126,12 +126,15 @@ def _training():
     s.set_editor_mode(False)
     rows, before = cells(p), p.summary.text().split(";")[0]
     p.select(0)
-    r = p.act("qualify")                            # gear.md: qualification 50 x 2 = 100 training
+    r = p.act("qualify")                            # package 43 P4: the next level, 50 training per level
+    p.select(0)
+    p.act("qualify")
     return before, rows, r.ok, s.character.training, cells(p), shot(w, "training")
 
 
-S.case("t-training", "gear.md: training 300; the ring needs qualification 2; buy -> 300 - 50 x 2 = 200, bought",
-       ("Training 300", [["ring", "2", ""]], True, 200, [["ring", "2", "yes"]], True))(_training)
+S.case("t-training", "gear.md: training 300; the ring has qualification 2; buy level 1 -> 250, level 2 -> 200 "
+       "(50 x 2 = 100 in all, package 43 P4: one level a step)",
+       ("Training 300", [["ring", "2", "0 of 2"]], True, 200, [["ring", "2", "2 of 2"]], True))(_training)
 
 
 def _rest():

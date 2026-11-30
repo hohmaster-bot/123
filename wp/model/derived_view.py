@@ -146,8 +146,9 @@ class ItemView:
     condition_tag: str = "none"        # display only (package 9 E)
     quantity: int = 1
     spent: bool = False                # consumable at quantity 0: grey, weight 0 (package 13 D)
-    hidden: tuple = ()                 # hidden properties: (id, text or "???", locked, tab, min level) (package 25 D)
+    qualification: tuple = ()          # qualification abilities: (id, text, active, level) (package 43 P4)
     qualification_level: int = 0
+    qualification_top: int = 0         # the highest qualification of the item (N or the highest ability level)
     equipped: bool = False             # worn (review 5 F16: equip_item must be visible in a view)
     in_hands: bool = False
 
@@ -165,7 +166,8 @@ def item_view(ch, iid):
                     masterwork_active=mw[0], masterwork_reason=mw[1], touch_bonus=touch_value(it, p),
                     durable=itm.is_durable(it), spell_penalty_mana=it.spell_penalty_mana,
                     spell_failure_pct=it.spell_failure_pct, condition_tag=it.condition_tag, quantity=it.quantity, spent=itm.spent(it),
-                    hidden=itm.hidden_view(it), qualification_level=itm.qualification_level(it),
+                    qualification=itm.qualification_view(it), qualification_level=itm.qualification_level(it),
+                    qualification_top=itm.top_level(it),
                     equipped=it.equipped, in_hands=it.in_hands)
 
 

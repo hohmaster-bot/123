@@ -2,7 +2,7 @@
 
 The UI talks only to `wp.app.session.Session` (D25): `session.view(panel id, **params)` gives the data of a panel, `session.dispatch(command, **params)` changes the character and returns the topics (panel ids) to refresh. Fields below are read from a sample character (tests/perf/heavy.py).
 
-Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `add_hidden_property`, `add_injury`, `add_template`, `burn_quirk`, `buy_ability`, `buy_training`, `catalog_add`, `catalog_buy`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `move_hand_item`, `pack_add`, `pack_buy`, `remove_entry`, `remove_feat`, `remove_hidden_property`, `remove_injury`, `remove_item`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_held_by`, `set_manual_condition`, `set_race_name`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `start_combat`, `swap_slots`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`
+Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `add_injury`, `add_qualification_ability`, `add_template`, `burn_quirk`, `buy_ability`, `buy_training`, `catalog_add`, `catalog_buy`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `move_hand_item`, `pack_add`, `pack_buy`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_held_by`, `set_manual_condition`, `set_race_name`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `start_combat`, `swap_slots`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`
 
 ## attacks
 
@@ -311,7 +311,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - commands:
   - `attention_to_base_points(n=1)`
   - `buy_base_slot(source='training')` reasons: base_at_max
-  - `buy_item_qualification(iid='', source='training')` reasons: already_qualified, needs_no_qualification
+  - `buy_item_qualification(iid='', to_level=0, source='training')` reasons: already_qualified, needs_no_qualification, qualification_above_top
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `remove_attack(rid='')` reasons: no_attack_record
@@ -357,7 +357,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `buy_base_slot(source='training')` reasons: base_at_max
   - `buy_combat_basics(wid='', source='training')` reasons: already_has_combat_basics, group_basic_simple_cannot, no_weapon
   - `buy_hp(source='training')` reasons: hit_die_hp_already
-  - `buy_item_qualification(iid='', source='training')` reasons: already_qualified, needs_no_qualification
+  - `buy_item_qualification(iid='', to_level=0, source='training')` reasons: already_qualified, needs_no_qualification, qualification_above_top
   - `buy_language(lid='', title='', native=False, projects=1, source='training')` reasons: language_already_known, language_needs_name, rule_refused
   - `buy_maneuver(name='', source='training', **fields)`
   - `buy_professionalism(skills=(), class_skill_points=0, source='training')` reasons: already_specialized, choose_exactly_different_skills, class_own_professionalism, no_skill, not_class_skill, professionalism_already_bought, professionalism_needs_class_least
@@ -896,7 +896,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `buy_base_slot(source='training')` reasons: base_at_max
   - `buy_combat_basics(wid='', source='training')` reasons: already_has_combat_basics, group_basic_simple_cannot, no_weapon
   - `buy_hp(source='training')` reasons: hit_die_hp_already
-  - `buy_item_qualification(iid='', source='training')` reasons: already_qualified, needs_no_qualification
+  - `buy_item_qualification(iid='', to_level=0, source='training')` reasons: already_qualified, needs_no_qualification, qualification_above_top
   - `buy_language(lid='', title='', native=False, projects=1, source='training')` reasons: language_already_known, language_needs_name, rule_refused
   - `buy_maneuver(name='', source='training', **fields)`
   - `buy_professionalism(skills=(), class_skill_points=0, source='training')` reasons: already_specialized, choose_exactly_different_skills, class_own_professionalism, no_skill, not_class_skill, professionalism_already_bought, professionalism_needs_class_least

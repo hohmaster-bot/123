@@ -138,31 +138,28 @@ def _effects(effects):
     return out
 
 
-HIDDEN_TABS = ("base", "activated")
-
-
 @command
-def add_hidden_property(ch, iid="", text="", effects=(), min_qualification=1, tab="base"):
-    """A hidden property of an item (package 25 D, Q109): "???" below min_qualification, then its text and effects
-    (in the tab it belongs to: base = not activated, activated)."""
+def add_qualification_ability(ch, iid="", text="", effects=(), ability_level=1):
+    """A qualification ability of an item (package 43 P4, owner decision 3): its text always shown, its effects act at
+    ability_level once that qualification is bought for this item and only while the item is worn or held."""
     from wp.model import ids
-    from wp.model.class_types import HiddenProperty
+    from wp.model.class_types import QualificationAbility
     it = ch.item(iid)
-    if tab not in HIDDEN_TABS:
-        raise CommandError("tab must be base or activated", "bad_tab", values=(tab,))
-    if int(min_qualification) < 0:
-        raise CommandError("a qualification level cannot be negative", "qualification_negative",
-                           values=(min_qualification,))
-    hid = ids.make_id(text or "property", (h.hid for h in it.hidden_properties))
-    h = HiddenProperty(hid, text, _effects(effects), int(min_qualification), tab)
-    return commit(_put(ch, replace(it, hidden_properties=it.hidden_properties + (h,))), "add_hidden_property",
-                  "%s hidden %s" % (iid, hid), {"id": hid})
+    if int(ability_level) < 1:
+        raise CommandError("a qualification level starts at 1", "qualification_level_low", values=(ability_level,))
+    aid = ids.make_id(text or "ability", (a.aid for a in it.qualification_abilities))
+    a = QualificationAbility(aid, text, _effects(effects), int(ability_level))
+    return commit(_put(ch, replace(it, qualification_abilities=it.qualification_abilities + (a,))),
+                  "add_qualification_ability", "%s qualification ability %s (level %d)" % (iid, aid, a.level),
+                  {"id": aid})
 
 
 @command
-def remove_hidden_property(ch, iid="", hid=""):
+def remove_qualification_ability(ch, iid="", aid=""):
     it = ch.item(iid)
-    if not any(h.hid == hid for h in it.hidden_properties):
-        raise CommandError("no hidden property %r" % (hid,), "not_found", values=("hidden_properties", hid))
-    return commit(_put(ch, replace(it, hidden_properties=tuple(h for h in it.hidden_properties if h.hid != hid))),
-                  "remove_hidden_property", "%s hidden %s removed" % (iid, hid))
+    if not any(a.aid == aid for a in it.qualification_abilities):
+        raise CommandError("no qualification ability %r" % (aid,), "not_found",
+                           values=("qualification_abilities", aid))
+    left = tuple(a for a in it.qualification_abilities if a.aid != aid)
+    return commit(_put(ch, replace(it, qualification_abilities=left)), "remove_qualification_ability",
+                  "%s qualification ability %s removed" % (iid, aid))

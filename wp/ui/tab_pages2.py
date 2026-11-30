@@ -38,8 +38,12 @@ class InventoryPage(Page):
                          for _iid, name, weight, qty, worn, hands, state in rows])
         links = s.view("links")                  # package 37: what the item holds (hover)
         danger = s.theme(self.block.win.system_dark() if self.block.win is not None else None)["colors"]["danger"]
-        for r, row in enumerate(rows):
-            self.table.item(r, 0).setToolTip(tl.link_tooltip(links, "item:" + row[0], tr, danger))
+        theme = s.theme(self.block.win.system_dark() if self.block.win is not None else None)["colors"]
+        views = {x.iid: x for x in v["items"]}
+        for r, row in enumerate(rows):            # package 43 P4: the qualification abilities, always shown
+            q = tl.qualification_lines(views[row[0]].qualification, views[row[0]].qualification_level, tr)
+            base = "<br>".join(t if on else '<span style="color:%s">%s</span>' % (theme["muted"], t) for t, on in q)
+            self.table.item(r, 0).setToolTip(tl.link_tooltip(links, "item:" + row[0], tr, danger, base))
 
     def act(self, key):
         row = self.selected()

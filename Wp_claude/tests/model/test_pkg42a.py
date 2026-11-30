@@ -125,14 +125,13 @@ S.case("groups", "item weapon groups contact + basic_simple and damage 1d8 (text
 
 def _hidden():
     s = session("hidden", **SWORD)
-    forms.apply(s, "items", {"hidden_properties": [{"_id": "", "text": "Sings at night", "min_qualification": "2",
-                                                    "tab": "activated"}]}, "sword")
-    h = s.character.items[0].hidden_properties
-    return [(x.hid, x.text, x.min_qualification, x.tab) for x in h]
+    forms.apply(s, "items", {"qualification_abilities": [{"_id": "", "text": "Sings at night", "level": "2"}]}, "sword")
+    h = s.character.items[0].qualification_abilities
+    return [(x.aid, x.text, x.level) for x in h]
 
 
-S.case("hidden", "a hidden property row: text, qualification 2, tab activated (id from the text)",
-       [("sings_at_night", "Sings at night", 2, "activated")])(_hidden)
+S.case("hidden", "a qualification ability row (package 43 P4; was a hidden property): text, level 2 (id from the text)",
+       [("sings_at_night", "Sings at night", 2)])(_hidden)
 
 
 def _catalog():

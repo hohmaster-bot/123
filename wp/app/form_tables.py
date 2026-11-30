@@ -2,7 +2,7 @@
 
 A table is declared in data (wp/app/data/forms.json "tables", by '<form>.<field>', 'catalog.<field>' or the field
 name): its columns, the id field of a row, an optional row check and the enum source prefix of its columns. Shapes:
-- rows of records: the stored type is a tuple of a frozen record (Trigger, Reroll, HiddenProperty) on a character,
+- rows of records: the stored type is a tuple of a frozen record (Trigger, Reroll, QualificationAbility) on a character,
   or a list of dicts in a catalog entry; every column is a field of the row with its own kind (int, text, enum ...);
 - a list of values (item weapon groups, pack entries): one column and no id, one value per row;
 - "one": true: a single optional record kept as a dict (the usage of a catalog entry): zero or one row.
@@ -40,8 +40,8 @@ def row_class(tdef):
         return None
     from wp.core.rerolls import Reroll
     from wp.core.triggers import Trigger
-    from wp.model.class_types import HiddenProperty
-    return {"trigger": Trigger, "reroll": Reroll, "hidden_property": HiddenProperty}[name]
+    from wp.model.class_types import QualificationAbility
+    return {"trigger": Trigger, "reroll": Reroll, "qualification_ability": QualificationAbility}[name]
 
 
 def _scalar(tdef):

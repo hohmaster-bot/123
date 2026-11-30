@@ -1206,7 +1206,20 @@ Mechanism: ARCH/mechanisms.md#rule-switches.
 
 #### Qualification
 Mechanism: ARCH/mechanisms.md#qualification-abilities.
-- Tied to a specific item; does not work for other items (training.md). In levels, each level costs 50 training. Unlocks hidden properties of unusual items.
+- Tied to a specific item; does not work for other items (training.md). In levels, each level costs 50 training.
+- [OWNER, package 43, decision 3] The levels unlock the item's QUALIFICATION ABILITIES ("способность квалификации" /
+  "квалификация оружия X"; en "qualification ability"; NOT "hidden properties", NOT "specialization"). Most weapons
+  have none. An item that has them may give them LEVELS with different bonuses (e.g. qualification 1 = the bonuses of
+  feats with this weapon, qualification 2 = a damage bonus). A level acts when the qualification of that level is
+  bought for THIS item (training, 50 per level, training.md). The text is ALWAYS visible (no "???"); a level not
+  reached yet is shown inactive with "нужна квалификация N". It works ONLY while the item is in a slot (worn or held).
+  It is like an activated magic item property, and a magic item may ALSO have qualification abilities: the two are
+  independent (the activation tabs never switch them). Old files: a stored hidden property loads as a qualification
+  ability of its level. (The package 25 text: ARCH/rules_archive.md.)
+- Tests (tests/model/test_pkg43d.py): a sword held, level 1 = +1 attack, level 2 = +2 damage, training 1000:
+  qualification 0 -> nothing, both texts shown, both inactive; 1 (50 -> 950) -> only +1 attack; 2 (50 more -> 900)
+  -> both; put away -> nothing; a magic ring (activated deflection +1: AC 10 -> 11) with a level 1 ability (+1
+  attack) -> both act independently; undo of the purchase -> 1000, nothing acts.
 
 #### Belt (unload) [OWNER]
 - Consumables slots (potions, scrolls). Base 10 L. Activation usually 1 spirit, can differ.
@@ -2078,7 +2091,8 @@ Old beta had no real edit or training mode: just an "add X" button. The new app 
 - A quest, if any, is entered by hand.
 
 #### Qualification
-- Always tied to a specific item; does not work for other items. 50 training per level.
+- Always tied to a specific item; does not work for other items. 50 training per level. The levels unlock the item's
+  qualification abilities (gear.md "Qualification", package 43 decision 3).
 
 #### Professionalism [OWNER confirmed]
 - A separate number (professionalism level), bought with training (old code: 300 for the feature).
@@ -2150,12 +2164,11 @@ and never refunds. Prices are the constants of wp/core/training.py (data, not sc
 - buy_combat_basics(wid): 50 / 100 / 150 for scale 1 / 2 / 3, once per node, refused for Basic/simple (weapons.md).
 - buy_maneuver(name, ...): 250, an entry in the maneuver list (edit its tags and numbers with edit_maneuver). Its
   `source` parameter is the purchase source, so the maneuver's own source label is set with edit_maneuver (Q112).
-- buy_item_qualification(iid): 50 * N (N = Item.qualification_n); refused without N or twice. What the qualification
-  unlocks: the hidden properties (package 25 D note below; Q109 closed).
-- Tests: package 15 (test_pkg15.py), every price with the numbers above.
-- [package 25 D, closes Q109] Qualification unlocks the hidden properties of the item: each property has a
-  minimum qualification level; below it the item shows "???", at or above it the text and its effects act (in the
-  tab it belongs to: base = not activated, or activated). The purchase stays 50 * N for qualification N at once.
+- buy_item_qualification(iid, to_level): 50 per level, tied to the item, up to its top level (N = Item.qualification_n or
+  the highest qualification ability level); to_level 0 = the top at once (50 * N from 0, as in package 15); refused
+  without a qualification, above the top and at or below the level bought (package 43 P4; what the levels unlock:
+  gear.md "Qualification"). The package 15 / 25 text: ARCH/rules_archive.md.
+- Tests: package 15 (test_pkg15.py), every price with the numbers above; package 43 (test_pkg43d.py) per level.
 
 #### Catalog trainings [OWNER, package 37, decision 2]
 Mechanism: ARCH/mechanisms.md#training-purchases.

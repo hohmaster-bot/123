@@ -174,15 +174,24 @@ def buy_maneuver(ch, name="", source=tr.TRAINING, **fields):
 
 
 @command
-def buy_item_qualification(ch, iid="", source=tr.TRAINING):
-    """Item qualification = 50 * N (N = the number on the item, gear.md "Qualification N"); tied to that item.
-    What it unlocks (hidden properties) is not modelled."""
+def buy_item_qualification(ch, iid="", to_level=0, source=tr.TRAINING):
+    """Item qualification, tied to that item (gear.md "Qualification N"): 50 training per level (package 43 P4, owner
+    decision 3: the levels unlock its qualification abilities). to_level 0 = up to the item's top level at once
+    (50 * N from 0, as before); else up to that level (one level = 50). Refused without a qualification, above the
+    top and at or below the level already bought."""
+    from wp.model import items as itm
     it = ch.item(iid)
-    if it.qualification_n <= 0:
+    top, now = itm.top_level(it), itm.qualification_level(it)
+    if top <= 0:
         raise CommandError("%s needs no qualification" % it.name, "needs_no_qualification", values=(it.name,))
-    if it.qualified:
+    goal = top if int(to_level) <= 0 else int(to_level)
+    if goal > top:
+        raise CommandError("%s has no qualification %d" % (it.name, goal), "qualification_above_top",
+                           values=(it.name, goal, top))
+    if goal <= now:
         raise CommandError("already qualified with %s" % it.name, "already_qualified", values=(it.name,))
-    cost = tr.qualification_cost(it.qualification_n)
-    items = tuple(replace(x, qualified=True) if x.iid == iid else x for x in ch.items)
-    new = replace(ch, items=items, training=_pay(ch, cost, source))
-    return commit(new, "buy_item_qualification", "%s qualification for %d" % (iid, cost), {"cost": cost})
+    cost = tr.qualification_cost(goal - now)
+    bought = replace(it, qualification_bought=goal, qualified=it.qualified or 0 < it.qualification_n <= goal)
+    new = replace(ch, items=tuple(bought if x.iid == iid else x for x in ch.items), training=_pay(ch, cost, source))
+    return commit(new, "buy_item_qualification", "%s qualification %d for %d" % (iid, goal, cost),
+                  {"cost": cost, "level": goal})

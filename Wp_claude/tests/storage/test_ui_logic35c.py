@@ -29,8 +29,8 @@ S.case("r-injuries", "injuries.md: one row per injury (id, name, severity, heal 
 S.case("r-items", "gear.md: the items with weight, quantity, worn, in hands, state (from the items view)",
        [("ring", "ring", 1, 1, False, False, "ok"), ("rope", "rope", 10, 1, False, False, "ok")])(
     lambda: tl.item_rows(HERO.items, vw.VIEWS["items"](HERO)["items"]))
-S.case("r-qualification", "gear.md: only the items that need a qualification: the ring, N 3, not bought",
-       [("ring", "ring", 3, False)])(lambda: tl.qualification_rows(HERO.items))
+S.case("r-qualification", "gear.md: only the items that need a qualification: the ring, top 3, level 0 bought",
+       [("ring", "ring", 3, 0)])(lambda: tl.qualification_rows(HERO.items, vw.VIEWS["items"](HERO)["items"]))
 S.case("r-training", "training view: training 150, level 1, comfort 3 of its max (the numbers come from the view)",
        (150, 1, True))(lambda: (lambda t: (t[0], t[1], t[4].startswith("3/")))(
            tl.training_summary(vw.VIEWS["training"](HERO))))

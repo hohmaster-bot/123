@@ -39,9 +39,23 @@ def training_summary(view):
             "%d/%d" % (c["current"], c["max"]), view["attention"])
 
 
-def qualification_rows(ch_items):
-    """(id, name, N, bought) of the items that need a qualification (gear.md "Qualification N": 50 x N training)."""
-    return [(it.iid, it.name, it.qualification_n, it.qualified) for it in ch_items if it.qualification_n]
+def qualification_rows(ch_items, views):
+    """(id, name, top level, level bought) of the items with a qualification (gear.md "Qualification N", 50 training
+    per level; package 43 P4: the top is N or the highest qualification ability level), from the items view."""
+    by_id = {v.iid: v for v in views}
+    return [(it.iid, it.name, by_id[it.iid].qualification_top, by_id[it.iid].qualification_level) for it in ch_items
+            if by_id[it.iid].qualification_top]
+
+
+def qualification_lines(abilities, have, tr):
+    """((text, active), ...) of the qualification abilities of an item view (package 43 P4, owner decision 3): the text
+    is always shown; an inactive one says why: "needs qualification N" (level not bought) or "not in a slot"."""
+    out = []
+    for _aid, text, active, level in abilities:
+        line = tr("qualification.ability", level=level, text=text)
+        why = "" if active else tr("qualification.need", level=level) if have < level else tr("qualification.not_worn")
+        out.append(("%s (%s)" % (line, why) if why else line, bool(active)))
+    return tuple(out)
 
 
 def rest_rows(view):

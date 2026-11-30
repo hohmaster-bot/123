@@ -12,5 +12,5 @@
   their unchanged parts (no copies; `tools/bench.py` prints dispatch + undo + redo).
 - Drives: `Drive.level_notes` ({"0".."5": text}) and `Drive.principle`; `notebook_cmds.drive_view` adds `note`
   (of the current level) and `principle_missing` (level >= `narrative.principle_min_level`, empty principle).
-- Hidden item properties: `Item.hidden_properties` (HiddenProperty), unlocked by `items.qualification_level`.
+- Qualification abilities of items (package 43, was hidden properties): ARCH/mechanisms.md#qualification-abilities.
 - Pick flags: `wp/model/pick_flags.py`; spell damage: `Spell.damage` (SpellDamage), `wp/model/spell_damage.py`.

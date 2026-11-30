@@ -137,32 +137,43 @@ def skill_penalty(it, picks=()):
 
 
 def tab(it, picks=()):
-    """The one acting tab (D17): "activated" while active, else "not activated"; nothing at HP 0. Unlocked hidden
-    properties (package 25 D) add their effects to the tab they belong to (base = not activated)."""
+    """The one acting tab (D17): "activated" while active, else "not activated"; nothing at HP 0. The qualification
+    abilities that act (package 43 P4) come on top, whatever the tab: they are independent of the activation."""
     if not works(it, picks):
         return ()
-    on = item_active(it)
-    hidden = tuple(e for h in it.hidden_properties if unlocked(it, h) and (h.tab == ACTIVATED) == on for e in h.effects)
-    return (it.effects_on if on else it.effects_off) + hidden
+    return (it.effects_on if item_active(it) else it.effects_off) + qualification_effects(it)
 
 
-ACTIVATED = "activated"
-LOCKED_TEXT = "???"
+def worn(it):
+    """In a slot: worn on the doll or held in the hands (an item at the base or in the bag is not)."""
+    return bool(it.equipped or it.in_hands)
 
 
 def qualification_level(it):
-    """The item's qualification level: its N once bought (buy_item_qualification, 50 * N), else 0 (Q109)."""
-    return it.qualification_n if it.qualified else 0
+    """The qualification level bought for this item (package 43 P4): the level bought step by step, or N when it was
+    bought at once (package 15: qualified = level N); 0 = none."""
+    return max(int(it.qualification_bought), it.qualification_n if it.qualified else 0)
 
 
-def unlocked(it, h):
-    return qualification_level(it) >= h.min_qualification
+def top_level(it):
+    """The highest qualification the item has: its N ("Qualification N", gear.md) or the highest ability level."""
+    return max([int(it.qualification_n)] + [int(a.level) for a in it.qualification_abilities])
 
 
-def hidden_view(it):
-    """((id, text or "???", locked, tab, min_qualification), ...) for the item view."""
-    return tuple((h.hid, h.text if unlocked(it, h) else LOCKED_TEXT, not unlocked(it, h), h.tab, h.min_qualification)
-                 for h in it.hidden_properties)
+def ability_active(it, a):
+    """Owner decision 3 (package 43): a qualification ability acts once its level is bought for THIS item and only
+    while the item is in a slot (worn or held)."""
+    return worn(it) and qualification_level(it) >= a.level
+
+
+def qualification_effects(it):
+    return tuple(e for a in it.qualification_abilities if ability_active(it, a) for e in a.effects)
+
+
+def qualification_view(it):
+    """((id, text, active, level), ...) for the item view: the text is ALWAYS shown (decision 3); an ability that does
+    not act is marked inactive (the UI adds "needs qualification N" when the level is not reached)."""
+    return tuple((a.aid, a.text, ability_active(it, a), a.level) for a in it.qualification_abilities)
 
 
 def durability(it, picks=()):
