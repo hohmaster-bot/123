@@ -6,7 +6,7 @@ of Blood, the UI audit). Last report: `Wp_claude/tests/PACKAGE39_REPORT.md`.
 
 ## Tests (last run in package 39)
 - `python Wp_claude/tests/run_all.py`: suites 113, passed 113, failed 0.
-- `python Wp_claude/tests/break_check.py`: BREAK_P4.
+- `python Wp_claude/tests/break_check.py`: entries 611, caught 611, missed 0.
 - UI suites tests/ui/*.py run headless inside run_all (skipped without PySide6); screenshots tests/ui_shots/.
 - Legacy baseline (separate): 105 examples, 69 pass, 17 fail, 19 not built (BASELINE_REPORT.md).
 
