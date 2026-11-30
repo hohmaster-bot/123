@@ -1619,7 +1619,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (734)
+## Лишние ключи (нигде не нужны) (752)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1974,6 +1974,24 @@
 - `param.initiative`
 - `param.ref`
 - `param.will`
+- `purchase.buy`
+- `purchase.buy_ability`
+- `purchase.buy_armor_grade`
+- `purchase.buy_attention_course`
+- `purchase.buy_base_slot`
+- `purchase.buy_combat_basics`
+- `purchase.buy_hp`
+- `purchase.buy_language`
+- `purchase.buy_reaction`
+- `purchase.buy_seed`
+- `purchase.buy_shield_grade`
+- `purchase.buy_skill_rank`
+- `purchase.buy_weapon_grade`
+- `purchase.make_language_native`
+- `purchase.name`
+- `purchase.price`
+- `purchase.promote_skill`
+- `purchase.sprout_seed`
 - `reason.editor_mode_needed`
 - `reason.effect_value_needed`
 - `reason.note_text_needed`

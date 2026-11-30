@@ -1,5 +1,5 @@
 """The Training tab (package 35 P4; package 37 P1.2, owner decision 2): the summary (training points, level, base
-slots, reactions, comfort, attention), the item qualifications (buy_item_qualification) and the CATALOG TRAININGS
+slots, reactions, comfort, attention), package 41 P5: the purchases row (wp/ui/purchase_bar.py), the item qualifications (buy_item_qualification) and the CATALOG TRAININGS
 (kind trainings: name, module, price per unit, units bought, limit; Buy N units = buy_training). Locked trainings are
 hidden until "show locked" is ticked; then they show the reason ("needs the ability Magic body"). A training's hover
 shows its links (held by / holds). Every change is a Session command (D25).
@@ -32,6 +32,9 @@ class TrainingPage(Page):
     def __init__(self, block):
         super().__init__(block)
         lay = self.layout()
+        from wp.ui.purchase_bar import PurchaseBar
+        self.purchases = PurchaseBar(self)                # package 41 P5: every training purchase with a command
+        lay.addWidget(self.purchases)
         self.cat_title = QLabel()
         self.cat_title.setObjectName("block_title")
         lay.addWidget(self.cat_title)
@@ -62,6 +65,7 @@ class TrainingPage(Page):
                                 comfort=comfort, attention=attention))
         rows = tl.qualification_rows(s.character.items)
         self.fill(rows, [(name, n, yes(tr, bought)) for _iid, name, n, bought in rows])
+        self.purchases.show_data(tr)
         self.cat_title.setText(tr("tabs_page.training.catalog"))
         self.show_locked.setText(tr("tabs_page.training.show_locked"))
         self.buy_button.setText(tr("tabs_page.training.buy"))

@@ -36,6 +36,12 @@ text are written as open questions (Q315 and later).
   атаки, приёмы..." (editor mode): wp/ui/records_dialog.py: a list per kind with Add (add_pool / add_attack unarmed /
   add_maneuver, then the generic form), Edit (the form; pool max is a formula checked by the formula checker) and
   Remove (remove_pool / remove_attack / remove_maneuver). Stances are feats: the Feats form has "stance".
+- P5 (the training purchase buttons; decision 1; normal play): the Training tab has a purchases row
+  (wp/ui/purchase_bar.py over the Qt-free wp/app/purchases.py and the data list wp/app/data/purchases.json): every
+  training purchase that has a command (stat +1, skill rank +1, promote a skill, HP +1, base slot, reaction,
+  attention course, weapon grade, combat basics, shield / armor grade, learn a language, make a language native, a
+  new seed, sprout a seed) with its choice (a stat, a skill, a weapon, a language, a seed or a typed name), the price
+  (a dry run of the command: the rule stays only in the command) and Buy, greyed with the refusal on hover.
 
 ## Tests and breaks
 - P1: run_all: suites 123, passed 121, failed 2 (TRANSLATION_TODO.md not regenerated; a
@@ -53,6 +59,9 @@ text are written as open questions (Q315 and later).
 - P4: run_all: suites 129, passed 129, failed 0. break_check p41-rules p41-ui-records: entries 6, caught 6, missed 0. New suites
   model/test_pkg41d.py (4 cases: comfort per fight 4 -> 3 -> 4 by the constant, a bad value, the pool Ki 3 -> 0 ->
   3 by the short rest and a bad formula, an attack record and a maneuver), ui/test_p41d.py (3); 6 breaks.
+- P5: run_all: suites 131, passed 131, failed 0. break_check p41-buy p41-ui-buy: entries 4, caught 4, missed 0. New suites
+  model/test_pkg41e.py (5 cases: the hand prices 150 / 400 / 100 / 30 / 200, buy and undo, not enough points, a
+  choice needed, every purchase is an existing command), ui/test_p41e.py (2); 4 breaks.
 
 ## Changes to old rules
 - P1: none in RULES. New data file wp/app/data/forms.json; new decision D40.
@@ -60,6 +69,7 @@ text are written as open questions (Q315 and later).
 - P3 (owner consent): RULES/catalog.md "Editing the catalog". catalog_add_entry takes path, catalog_remove_entry
   user_only; catalog_duplicate_entry keeps the file of its source.
 - P4: none in RULES.
+- P5: none in RULES.
 
 ## Assumptions
 - P1: Q315 (the new editors only in the editor mode; the gate is in the UI), Q316 (the name = the file name, no undo;
@@ -73,9 +83,13 @@ text are written as open questions (Q315 and later).
 - P4: Q319 (the constants list shows every rules-domain setting, switches included; lists / tables are typed as data
   text; a new attack record starts unarmed with Unarmed combat and is then edited in its form; the pool form edits
   through edit_entry, its restore rule from the list of the core).
+- P5: Q320 (the purchases with a structured input are not in the row: professionalism, spell learning and upgrades,
+  a maneuver purchase, the comfort exchange and the attention conversions; the language purchase is one project and
+  not native; the price is what the dry run spends).
 
 ## Open questions (ids)
 - P1: new Q315, Q316; closed Q307.
 - P2: new Q317.
 - P3: new Q318.
 - P4: new Q319.
+- P5: new Q320.

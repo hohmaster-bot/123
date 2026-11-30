@@ -1,0 +1,21 @@
+{
+ "format": 1,
+ "note": "The training purchases of the Training tab (package 41 P5, owner decision 1; wp/app/purchases.py): every purchase command that already exists, in this order; param = the command parameter the player chooses, choices = where its values come from (stats: the six stats; skills / weapons / languages / seeds: the character's records; text: a typed name). The price shown is the training a dry run of the command spends (never a second copy of the rule); a refusal is shown on hover.",
+ "purchases": [
+  {"id": "buy_ability", "param": "name", "choices": "stats"},
+  {"id": "buy_skill_rank", "param": "name", "choices": "skills"},
+  {"id": "promote_skill", "param": "name", "choices": "skills"},
+  {"id": "buy_hp"},
+  {"id": "buy_base_slot"},
+  {"id": "buy_reaction"},
+  {"id": "buy_attention_course"},
+  {"id": "buy_weapon_grade", "param": "wid", "choices": "weapons"},
+  {"id": "buy_combat_basics", "param": "wid", "choices": "weapons"},
+  {"id": "buy_shield_grade"},
+  {"id": "buy_armor_grade"},
+  {"id": "buy_language", "param": "title", "choices": "text"},
+  {"id": "make_language_native", "param": "lid", "choices": "languages"},
+  {"id": "buy_seed", "param": "name", "choices": "text"},
+  {"id": "sprout_seed", "param": "seed_id", "choices": "seeds"}
+ ]
+}

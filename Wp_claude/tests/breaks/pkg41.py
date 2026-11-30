@@ -94,3 +94,18 @@ ENTRIES += [
          old='    if not getattr(win.session, "editor_mode", False) or win.session.character is None:',
          new="    if win.session.character is None:", suites=UI4, rule="decision 2: editor mode only"),
 ]
+M5 = ("model/test_pkg41e.py",)
+UI5 = ("ui/test_p41e.py",)
+PU = "wp/app/purchases.py"
+ENTRIES += [
+    # ------------------------------------------------------------ P5 the training purchase buttons (decision 1)
+    dict(id="p41-buy-price", file=PU, old="    return ch.training - r.state.training, None", new="    return 0, None",
+         suites=M5 + UI5, rule="decision 1: the price shown = what the purchase spends"),
+    dict(id="p41-buy-refusal", file=PU, old="    except CommandError as e:\n        return None, e",
+         new="    except CommandError as e:\n        return None, None", suites=M5 + UI5,
+         rule="decision 1: a refused purchase is greyed with its reason"),
+    dict(id="p41-buy-param", file=PU, old="    return {p: value} if p else {}", new="    return {}", suites=M5 + UI5,
+         rule="decision 1: the chosen stat / skill / name goes to the purchase"),
+    dict(id="p41-ui-buy-grey", file="wp/ui/purchase_bar.py", old="        self.button.setEnabled(refusal is None)",
+         new="        self.button.setEnabled(True)", suites=UI5, rule="decision 1: Buy greyed when refused"),
+]
