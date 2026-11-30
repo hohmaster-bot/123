@@ -68,3 +68,8 @@ weapon group or module is written in code: a race is catalog data (kind races), 
 - Ulstanger Northerner: takes the real feats Endurance and Toughness (catalog.md "Feats") and links them (held by).
 - Mordon type 5: the reroll once per long rest is its own charge (1, refilled by the long rest), separate from the
   -4 counter of 5 charges (buffs.md "Rerolls").
+
+## Package 39 [OWNER, decision 7]
+- Mordon type 3 Banner of Blood: comfort per fight 1 less and at most 3, exactly like Wall of Bones (the same two
+  const effects); its buy-out (400 training) gives the normal comfort per fight back. Tests: |morale| 2 -> 0, 5 -> 3;
+  bought out 2 -> 1, 5 -> 4.

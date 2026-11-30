@@ -59,8 +59,9 @@ ENTRIES = [
          suites=M, rule="decision 3: Endurance is situational on Fort (never in the total)"),
     dict(id="p38-data-wall-grant", file=RAN, old='"grants_feats": [\n      "toughness"\n     ]', new='"grants_feats": []', suites=M,
          rule="decision 1: Wall of Bones grants Toughness"),
-    dict(id="p38-data-wall-minus", file=RAN, old='"target": "const:comfort.fight_minus",\n       "value": 1',
-         new='"target": "const:comfort.fight_minus",\n       "value": 0', suites=M,
+    dict(id="p38-data-wall-minus", file=RAN,          # package 39 P1: unique again (Banner of Blood has it too)
+         old='"status_tag:bleeding"\n      },\n      {\n       "target": "const:comfort.fight_minus",\n       "value": 1',
+         new='"status_tag:bleeding"\n      },\n      {\n       "target": "const:comfort.fight_minus",\n       "value": 0', suites=M,
          rule="decision 5: Mordon comfort per fight 1 less"),
     dict(id="p38-data-cap", file=CONST, old='{"id": "comfort.fight_cap", "value": 5,',
          new='{"id": "comfort.fight_cap", "value": 4,', suites=M, rule="decision 5: the cap 5 is rule data"),

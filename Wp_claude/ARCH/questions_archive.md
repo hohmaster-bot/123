@@ -9,3 +9,9 @@ Where the answer lives: ARCH/decision_log.md. Add new moved entries at the END; 
 
 ## Moved in package 38 P5
 - Q276 | There is no effect editor in the UI yet: the target list is the view effect_targets (for the editor when it comes); a constant gets manual rows in the Sources dialog (editor mode). | as is | assumption (package 37)
+
+## Moved in package 39 P1
+- Q289 | Toughness: Hit Dice = the character level (decision 2 assumption); a class or race with extra or fewer hit dice would need its own rule. | as is until classes come | assumption (package 38)
+- Q290 | Endurance: Swim = the skill Athletics (skill:athletics); the four Con checks have the new target check:con (the sheet has no Con check number, so they show only on the feat and in the effect list); the two Fort rows show in the Sources of Fort. | as is | assumption (package 38)
+- Q294 | Mordon type 3 Banner of Blood says "1 comfort less for fights" too; the owner named only Wall of Bones, so Banner keeps its text (the same two const effects would do it). | add the effects if Banner should count | proposal (package 38)
+- Q299 | Effect editor: it is open to the player in play (not only in the editor mode, "everything editable for free"); the race abilities of a race catalog entry keep their effects inside the race and are edited on the character (the taken ability), not in the race catalog; a shipped catalog entry edited gets an override copy in the user file (catalog.md, D21). | as is | assumption (package 38)

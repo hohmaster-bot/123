@@ -1607,7 +1607,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (589)
+## Лишние ключи (нигде не нужны) (590)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1815,6 +1815,7 @@
 - `menu.language`
 - `menu.layout_editor`
 - `menu.new_demo`
+- `menu.notes`
 - `menu.open`
 - `menu.save`
 - `menu.save_as`

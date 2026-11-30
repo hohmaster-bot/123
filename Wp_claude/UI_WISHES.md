@@ -168,6 +168,15 @@ still lacks for each block: ARCH/ui_gaps.md.
   Add / edit the text / move / delete in the editor's notes part. Stored with the layout profile (UI settings, not in
   the character); a layout reset keeps them. Colours: theme tokens (warning, accent_text). A tab note shows while
   its tab is open.
+- [owner, package 39, decision 6] The notes are reachable without the editor mode: View > "Заметки «!»..." opens the
+  notes part directly; the layout editor keeps it too.
+- [owner, package 39, decision 6] FUTURE wish (not built): a note on ANY element of the screen (an ability, an item, a
+  cell, a button), never on empty space.
+
+### 13b. Edit anything (owner, package 39, decision 8)
+- FUTURE wish (not built): the owner wants to edit EVERYTHING in the UI, not only effects (names, texts, prices,
+  charges, resource values, race / item / feat fields, rule constants, layout ...). The effect editor (D37) is open in
+  play (Q299 confirmed); what cannot be edited yet is listed in tests/PACKAGE39_REPORT.md (the P4 audit tables).
 
 ### 14. One-time hints
 - Every explanatory hint ("how to use this", first-run tips, a how-to picture) is shown once and stays until the

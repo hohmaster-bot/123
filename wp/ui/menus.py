@@ -1,5 +1,6 @@
 """The menu bar of the Classic window shell (package 32): Character (New demo character, Open, Save, Save as, Exit),
-View (Theme: the theme list + follow the system; Language RU / EN; Scale; Editor mode, package 34), Help (show hints
+View (Theme: the theme list + follow the system; Language RU / EN; Scale; Editor mode, package 34; "!" notes...
+without the editor mode, package 39), Help (show hints
 again).
 Every choice goes through the Session: character files through wp/app/files.py rules (window.files), app settings
 through session.settings(...). build(win) makes the actions once; retranslate(win, tr) renames them and rebuilds the
@@ -48,6 +49,7 @@ def build(win):
     _act(win, v, "theme_editor", lambda: __import__("wp.ui.theme_editor", fromlist=["open_editor"]).open_editor(win))
     _act(win, v, "editor", lambda on: win.session.set_editor_mode(bool(on)), True)   # package 34
     _act(win, v, "layout_editor", lambda: __import__("wp.ui.layout_editor", fromlist=["x"]).open_layout_editor(win))
+    _act(win, v, "notes", lambda: __import__("wp.ui.notes_dialog", fromlist=["x"]).open_notes(win))   # package 39
     for key, page in (("settings", "settings"), ("catalog", "catalogs")):     # package 36 P1.3: top menus
         a = QAction(win)
         a.triggered.connect(lambda _=False, pg=page: __import__("wp.ui.page_window", fromlist=["x"]).open_page(win, pg))
@@ -90,7 +92,7 @@ def retranslate(win, tr):
     win.actions["top.settings"].setText(tr("menu.settings"))
     win.actions["top.catalog"].setText(tr("menu.catalog"))
     for key in ("new_demo", "open", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
-                "layout_editor"):
+                "layout_editor", "notes"):
         win.actions[key].setText(tr("menu." + key))
     lang = win.session.setting("language")
     for lg in LANGS:

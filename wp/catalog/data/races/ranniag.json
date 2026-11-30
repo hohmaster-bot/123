@@ -525,6 +525,14 @@
        "value": 2,
        "condition": "manual:mounted",
        "note": "-"
+      },
+      {
+       "target": "const:comfort.fight_minus",
+       "value": 1
+      },
+      {
+       "target": "const:comfort.fight_max",
+       "value": -1
       }
      ],
      "auto": false
@@ -534,6 +542,16 @@
      "name": "Выкуп: Знамя крови",
      "name_en": "Buy-out: Banner of Blood",
      "text": "The drawback is bought out.",
+     "effects": [
+      {
+       "target": "const:comfort.fight_minus",
+       "value": -1
+      },
+      {
+       "target": "const:comfort.fight_max",
+       "value": 1
+      }
+     ],
      "price": 400,
      "needs": "banner_of_blood"
     },

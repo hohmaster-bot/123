@@ -64,3 +64,7 @@ Q280 closed (owner, package 38, decisions 4, 5): bleeding x2 is a reminder only 
 Q287 closed (owner, package 38, decisions 2, 3): Toughness (HP + max(3, Hit Dice)) and Endurance (seven situational +4) are real catalog feats; Wall of Bones gets Toughness for free (held by).
 Q283 closed (owner, package 38, decisions 6, 7): the Mordon type 5 reroll is its own charge (1, long rest), separate from the -4 counter; rerolls are a generic list on any carrier (wp/core/rerolls.py, view rerolls, spend_reroll / restore_reroll, the Rerolls block).
 Q276 closed (owner, package 38, decision 9; D37): the effect editor exists: a dialog from the entry editors and the catalog window, the Qt-free form wp/model/effect_form.py, commands effect_add / effect_change / effect_remove, catalog edits into the user layer.
+Q289 closed (owner, package 39, decision 9): Toughness Hit Dice = the character level stays as it is (until classes come).
+Q290 closed (owner, package 39, decision 9): Endurance Swim = Athletics and the target check:con stay as they are.
+Q294 closed (owner, package 39, decision 7): Mordon type 3 Banner of Blood has comfort per fight -1 and at most 3, exactly like Wall of Bones (the same const effects; the buy-out gives the normal rule back).
+Q299 closed (owner, package 39, decision 8): the effect editor stays open in play; the owner wants "edit anything", not only effects (UI_WISHES 13b, a future wish; the P4 audit of package 39 lists what cannot be edited yet).
