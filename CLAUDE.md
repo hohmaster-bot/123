@@ -3,7 +3,8 @@
 Goal: a correct, fully tested rules core for the WipeFinder character sheet, then a Qt (PySide6) UI with two modes, Classic and
 Lite (the overlay lives in Lite, D20).
 Character sheet + desktop overlay for a homebrew PF1-based TTRPG. Python 3, Windows.
-Owner is not a programmer: reply in Russian, plain words, one question at a time with a recommendation.
+Owner is not a programmer: plain Russian words. Never ask the owner questions in the chat (owner, package 40):
+open questions go only to `Wp_claude/OPEN_QUESTIONS.md` and the package report.
 
 ## Status
 Branch `Rework`: architecture rework before the Qt UI. Where we are now: `Wp_claude/STATUS.md` (read it first).
@@ -82,5 +83,5 @@ Visual and UX checks are done by the owner by hand.
 5. Commits: logical commits on Rework (code, tests, docs, report), then `git push origin Rework`.
 6. Report `Wp_claude/tests/PACKAGE<N>_REPORT.md`, fixed sections:
    Done / Tests and breaks (run_all and break_check lines) / Changes to old rules / Assumptions / Open questions (ids).
-7. Final chat message: Russian, at most 15 lines: what is done, test lines, what changed for the player,
-   then ONE question with a recommendation.
+7. Final chat message of a package: exactly ONE line, "Готово: <report file name>" (or "Остановлено: <report file
+   name>" if a part failed); nothing else (owner, package 40).

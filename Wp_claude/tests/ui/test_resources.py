@@ -61,8 +61,8 @@ def _tubes():
             b.rows["spirit"].value.text(), b.rows["mana"].chip.text(), b.rows["pool:ki"].value.text())
 
 
-S.case("r-tubes", "UI_WISHES 3: HP, balance, spirit, mana, the pool Ki; HP 11 / 16 with temp 4; spirit 7 / 10; "
-       "the overload chip 1; Ki 3 / 3", (["balance", "hp", "mana", "pool:ki", "spirit"], (11, 16, 4), "11 / 16",
+S.case("r-tubes", "UI_WISHES 3: HP, balance, spirit, mana, comfort (package 40), the pool Ki; HP 11 / 16 with temp 4; spirit 7 / 10; "
+       "the overload chip 1; Ki 3 / 3", (["balance", "comfort", "hp", "mana", "pool:ki", "spirit"], (11, 16, 4), "11 / 16",
                                          "7 / 10", "overload 1", "3 / 3"))(_tubes)
 
 
@@ -183,8 +183,9 @@ def _style():
     return before, (t.height(), t.maximumWidth(), t.current, t.style_name)
 
 
-S.case("r-style", "UI_WISHES 3: glass -> flat keeps the size and the value (HP tube 21 px high: the block fits "
-       "(380 - 52) / 5 - 44 = 21.6 < 26; width 240)", ((21, 240, 11, "glass"), (21, 240, 11, "flat")))(_style)
+S.case("r-style", "UI_WISHES 3: glass -> flat keeps the size and the value (HP tube 10 px high: the block fits "
+       "(380 - 52) / 6 - 44 = 10.7 < 26 (package 40: 6 rows with comfort); width 240)",
+       ((10, 240, 11, "glass"), (10, 240, 11, "flat")))(_style)
 
 
 def _autoswitch():

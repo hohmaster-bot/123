@@ -26,4 +26,5 @@ PACKAGE <N> - <short name>
 
 ## Output format
 - Report: Done / Tests and breaks / Changes to old rules / Assumptions / Open questions (ids).
-- Chat: Russian, at most 15 lines, ONE question with a recommendation.
+- Never ask the owner questions in the chat: open questions go only to OPEN_QUESTIONS.md and the report.
+- Chat: exactly ONE line, "Готово: Wp_claude/tests/PACKAGE<N>_REPORT.md" ("Остановлено: ..." if a part failed).
