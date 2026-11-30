@@ -25,3 +25,6 @@ Where the answer lives: ARCH/decision_log.md. Add new moved entries at the END; 
 
 ## Moved in package 42 (closed by the package 42 text)
 - Q320 | Training purchase buttons (package 41 P5): the row has every purchase with a simple choice (stat, skill rank, promote a skill to advanced, HP, base slot, reaction, attention course, weapon grade, combat basics, shield / armor grade, learn a language (1 project, not native), make a language native, new seed, sprout a seed); the purchases with a structured input (professionalism with its skill list, learn a spell with its circle, spell upgrades, buy a maneuver, the comfort exchange, the attention conversions) are not in the row yet. The price shown is the training a dry run of the command spends. | say which of the others are needed | assumption (package 41)
+
+## Moved in package 43 (closed by the owner decisions of package 43)
+- Q169 | A hidden item property with tab "base" joins the "not activated" tab; "activated" joins the activated tab (one tab acts, D17). | as is | assumption (package 25)

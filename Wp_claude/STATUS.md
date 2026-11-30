@@ -1,24 +1,24 @@
 # Status (update at the end of every package; at most 40 lines)
 
 Branch: `Rework`. Phase: 5 (UI) Classic steps 1-8 DONE; races DONE (packages 36, 37); Lite not started.
-Last finished package: 42 ("edit anything" finished, D42: list / table fields in forms, the skill form, the character
-name, structured training purchases, weapons / armor / spells from the catalog, the Spells tab and field filters; the
-dice rule D41). Last report: `Wp_claude/tests/PACKAGE42_REPORT.md`.
+Last finished package: 43 (cleanup, D43: the mechanisms reference ARCH/mechanisms.md, the rules archive
+ARCH/rules_archive.md, the "as is" list grouped, the code cleanup table; weapon qualification abilities by level,
+owner decision 3). Last report: `Wp_claude/tests/PACKAGE43_REPORT.md`.
 
-## Tests (last run in package 42)
-- `python Wp_claude/tests/run_all.py`: suites 141, passed 141, failed 0.
-- `python Wp_claude/tests/break_check.py`: entries 701, caught 701, missed 0.
+## Tests (last run in package 43)
+- `python Wp_claude/tests/run_all.py`: suites 145, passed 145, failed 0.
+- `python Wp_claude/tests/break_check.py`: entries 712, caught 712, missed 0.
 - UI suites tests/ui/*.py run headless inside run_all (skipped without PySide6); screenshots tests/ui_shots/.
 - Legacy baseline (separate): 105 examples, 69 pass, 17 fail, 19 not built (BASELINE_REPORT.md).
 
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Waiting for the owner: the overlay spike test; nothing blocking. Russian texts to fill: Wp_claude/TRANSLATION_TODO.md.
-- Assumptions to confirm: every "assumption" entry (Q23 ... Q325); new in package 42: Q321-Q325 (Q320 closed; Q304,
-  Q316 narrowed).
+- Assumptions to confirm: every "assumption" entry (Q23 ... Q329); the "as is" ones grouped by topic in
+  PACKAGE43_REPORT.md for a bulk confirmation; new in package 43: Q326-Q329 (Q169 closed by decision 3).
 
 ## Next (ROADMAP.md)
-1. The owner: shot tab_spells_dark.png; Q321-Q325; the table "cannot be edited in the UI yet" of PACKAGE42_REPORT.md.
-2. Then Lite, classes / class level packs, weapon groups (owner); future: status dice (D41), the spell database.
+1. The owner: the grouped "as is" list (PACKAGE43_REPORT.md); Q326-Q329; shot tab_training_dark.png.
+2. Then classes / class level packs, Lite, weapon groups (owner); future: status dice (D41), the spell database.
 
 ## Known gaps (rule exists, no code)
 - Stored-only weapon picks are flags without mechanics (package 25 E). Multiclass, reverting an arbitrary journal

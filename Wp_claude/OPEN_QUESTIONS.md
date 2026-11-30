@@ -55,7 +55,6 @@ Closed / answered / superseded entries word for word: ARCH/questions_archive.md 
 - Q166 | AC cell display hints (primary, secondary, slash list) are APP settings (UI), not character rules. | as is | assumption (package 24)
 - Q167 | Class BAB growth factors good 1, medium 0.75, poor 0.5 (PF-like; rounded down) and the save formulas good 2 + level / 2, poor level / 3 are ASSUMPTION constants (class.*). | as is | assumption (package 25)
 - Q168 | set_class copies the class entry into the character (a snapshot, like add_feat); a later catalog edit reaches the character when set_class is run again. | as is | assumption (package 25)
-- Q169 | A hidden item property with tab "base" joins the "not activated" tab; "activated" joins the activated tab (one tab acts, D17). | as is | assumption (package 25)
 - Q170 | Spell damage formulas use the character level as the caster level (no separate caster level yet). | as is | assumption (package 25)
 - Q171 | Undo: character-bound UI settings (set_char_setting / reset_char_setting) are not on the undo stack (wp/app/data/undo.json); every game command is. Undo depth default 50 (app setting undo_depth). | as is | assumption (package 25)
 - Q172 | The class hit die also caps the training HP purchase and the hit-die HP cap (die * level); level 1 HP stays the stored roll. | as is | assumption (package 25)

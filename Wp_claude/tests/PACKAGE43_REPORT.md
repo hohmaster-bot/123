@@ -65,6 +65,11 @@ text are written as open questions (Q326 and later).
     pointer; view contract, RULES index, review pack, TRANSLATION_TODO.md regenerated.
   - Shot: tests/ui_shots/tab_training_dark.png (the Training tab qualification column now "level of top"); the
     Inventory change is a hover only (no shot).
+- P5 (docs and report): decision D43 (the mechanisms reference and the rules archive; decision 3 linked);
+  ARCH/decision_log.md (Q169 closed by decision 3, Q109 superseded); Q169 moved word for word to
+  ARCH/questions_archive.md "Moved in package 43"; OPEN_QUESTIONS Q326-Q329; ARCH/history.md; ROADMAP.md (package 43
+  line, the cleanup suggestions not done); STATUS.md; TRANSLATION_TODO.md and the view contract regenerated (no change
+  after P4); this report: the size table (final), the grouped "as is" list (174 open), the code cleanup table.
 
 ## Tests and breaks
 - P1: run_all: suites 142, passed 142, failed 0 (new suite storage/test_doc_links.py, 6 cases). break_check: no
@@ -92,6 +97,9 @@ text are written as open questions (Q326 and later).
   entries (p43-qual-worn, -text, -step, -top, -read, -hover, -next); retargeted because the code they break changed:
   p25-hidden-lock, p25-hidden-tab (now: the abilities act whether activated or not), p25-qual-level,
   p35-tab-qualify, p35-qualification-rows.
+- P5: docs only; see "Final".
+- Final (the whole package): run_all: suites 145, passed 145, failed 0. break_check (full run, once at the end,
+  Q314): entries 712, caught 712, missed 0.
 
 ## Changes to old rules
 - P1: none (a new ARCH file; CLAUDE.md one row).
@@ -106,6 +114,7 @@ text are written as open questions (Q326 and later).
   qualification_abilities, new Item.qualification_bought, record HiddenProperty -> QualificationAbility (old files
   read as the new record); commands renamed; reasons bad_tab, qualification_negative -> qualification_level_low,
   new qualification_above_top.
+- P5: none (D43 is a docs decision; Q169 closed by owner decision 3 of P4).
 
 ## Assumptions
 - P1: Q326 (which mechanisms are sections, the template order, the anchors = GitHub-style heading slugs; "notes" =
@@ -117,20 +126,22 @@ text are written as open questions (Q326 and later).
 - P4: Q329 (50 per level step; the default still buys the top at once; the Training tab buys the next level;
   "in a slot" = worn or held; the top = max(N, ability levels); level >= 1; the inactive texts; hover only; the old
   tab dropped).
+- P5: none new.
 
 ## Open questions (ids)
 - P1: new Q326.
 - P2: new Q327; the 175 "as is" assumptions stay open (listed by topic below).
 - P3: new Q328.
-- P4: new Q329; Q169 (a hidden property's tab) is superseded by owner decision 3 (the tab is gone; it stays in
-  OPEN_QUESTIONS.md until the owner confirms the bulk list).
+- P4: new Q329; Q169 (a hidden property's tab) is superseded by owner decision 3 (the tab is gone; closed in P5,
+  moved to ARCH/questions_archive.md).
+- P5: closed Q169 (owner decision 3; moved to ARCH/questions_archive.md); new in the package: Q326, Q327, Q328, Q329.
 
-### Sizes before / after (P2; final numbers in P5)
+### Sizes before / after (measured at the START of package 43 and after P5)
 
 | file | bytes before | bytes after | lines before | lines after |
 |---|---|---|---|---|
 | CLAUDE.md | 6758 | 7138 | 87 | 89 |
-| STATUS.md | 2967 | 2233 | 40 | 32 |
+| STATUS.md | 2967 | 2294 | 40 | 32 |
 | GOTCHAS.md | 2554 | 2554 | 27 | 27 |
 | RULES/ac_zones.md | 4966 | 5019 | 74 | 75 |
 | RULES/buffs.md | 21348 | 21423 | 251 | 254 |
@@ -141,7 +152,7 @@ text are written as open questions (Q326 and later).
 | RULES/defense.md | 6269 | 6269 | 82 | 82 |
 | RULES/defense_layers.md | 4397 | 4438 | 53 | 54 |
 | RULES/doll.md | 2686 | 2686 | 32 | 32 |
-| RULES/gear.md | 19195 | 19360 | 223 | 226 |
+| RULES/gear.md | 19195 | 20788 | 223 | 239 |
 | RULES/index.md | 12068 | 12070 | 83 | 83 |
 | RULES/injuries.md | 3648 | 3697 | 43 | 44 |
 | RULES/narrative.md | 7320 | 7320 | 91 | 91 |
@@ -153,33 +164,33 @@ text are written as open questions (Q326 and later).
 | RULES/skills_list.md | 16710 | 16710 | 71 | 71 |
 | RULES/spells.md | 1293 | 1293 | 16 | 16 |
 | RULES/stats.md | 783 | 783 | 10 | 10 |
-| RULES/training.md | 17933 | 18024 | 193 | 195 |
+| RULES/training.md | 17933 | 18073 | 193 | 195 |
 | RULES/weapons.md | 9006 | 9006 | 105 | 105 |
 | ARCH/ac_variants.md | 1362 | 187 | 14 | 3 |
 | ARCH/app_layer.md | 5328 | 5328 | 55 | 55 |
-| ARCH/classes.md | 1509 | 1509 | 16 | 16 |
+| ARCH/classes.md | 1509 | 1515 | 16 | 16 |
 | ARCH/constants.md | 2158 | 2215 | 29 | 30 |
-| ARCH/decision_log.md | 16220 | 16220 | 76 | 76 |
-| ARCH/decisions.md | 18013 | 17798 | 47 | 47 |
+| ARCH/decision_log.md | 16220 | 16642 | 76 | 77 |
+| ARCH/decisions.md | 18013 | 18591 | 47 | 48 |
 | ARCH/doll_hands.md | 1301 | 1380 | 14 | 15 |
-| ARCH/history.md | 14227 | 14227 | 118 | 118 |
+| ARCH/history.md | 14227 | 14948 | 118 | 119 |
 | ARCH/i18n.md | 1612 | 1612 | 18 | 18 |
-| ARCH/mechanisms.md | 0 | 31519 | 0 | 409 |
+| ARCH/mechanisms.md | 0 | 32937 | 0 | 419 |
 | ARCH/panels.md | 2736 | 2736 | 32 | 32 |
-| ARCH/questions_archive.md | 5310 | 5310 | 27 | 27 |
+| ARCH/questions_archive.md | 5310 | 5553 | 27 | 30 |
 | ARCH/rule_audit.md | 3400 | 3400 | 37 | 37 |
-| ARCH/rules_archive.md | 0 | 7144 | 0 | 103 |
+| ARCH/rules_archive.md | 0 | 9499 | 0 | 139 |
 | ARCH/settings.md | 4858 | 4858 | 63 | 63 |
 | ARCH/surfaces.md | 12085 | 12085 | 130 | 130 |
 | ARCH/themes.md | 2991 | 2991 | 29 | 29 |
 | ARCH/ui_gaps.md | 13948 | 13948 | 77 | 77 |
-| ARCH/view_contract.md | 42913 | 42913 | 930 | 930 |
-| OPEN_QUESTIONS.md | 54923 | 55394 | 192 | 193 |
+| ARCH/view_contract.md | 42913 | 43036 | 930 | 930 |
+| OPEN_QUESTIONS.md | 54923 | 57308 | 192 | 195 |
 | UI_WISHES.md | 16626 | 16626 | 219 | 219 |
-| ROADMAP.md | 11726 | 11726 | 138 | 138 |
-| total | 453722 | 490977 | | |
+| ROADMAP.md | 11726 | 12334 | 138 | 144 |
+| total | 453722 | 501118 | | |
 
-Start-reading set (CLAUDE.md + STATUS.md + GOTCHAS.md + RULES/index.md + ARCH/decisions.md): 42360 bytes before, 41793 bytes after; the old per-topic search through RULES / ARCH for a mechanism is now ONE section of ARCH/mechanisms.md (about 1.3 KB).
+Start-reading set (CLAUDE.md + STATUS.md + GOTCHAS.md + RULES/index.md + ARCH/decisions.md): 42360 bytes before, 42647 bytes after (STATUS.md "Where things are" -> two lines; CLAUDE.md +2 rows; decisions.md + D43). The search for a mechanism through several RULES / ARCH files is now ONE section of ARCH/mechanisms.md (about 1.3 KB of 33 KB; read by heading, never whole). The total grows by the two new files (mechanisms.md, rules_archive.md): the archive is read only by origin, the reference only by section.
 
 ### As is assumptions by topic (not closed; for a bulk confirmation by the owner)
 
@@ -189,7 +200,7 @@ Start-reading set (CLAUDE.md + STATUS.md + GOTCHAS.md + RULES/index.md + ARCH/de
 | Effects, formulas, conditions, situational, held by, triggers | 14 | Q100, Q117, Q118, Q230, Q259, Q260, Q261, Q263, Q264, Q265, Q275, Q278, Q292, Q300 |
 | Charges, usage, rerolls | 5 | Q96, Q282, Q284, Q285, Q296 |
 | Training, progression, experience, class v0 | 13 | Q106, Q112, Q114, Q167, Q168, Q172, Q173, Q175, Q187, Q225, Q226, Q277, Q288 |
-| Items, hands, doll, AC cells | 10 | Q123, Q135, Q160, Q162, Q163, Q164, Q165, Q169, Q233, Q243 |
+| Items, hands, doll, AC cells | 9 | Q123, Q135, Q160, Q162, Q163, Q164, Q165, Q233, Q243 (Q169 closed in P5 by decision 3) |
 | Narrative, drives, notebook, comfort | 7 | Q124, Q191, Q192, Q193, Q194, Q195, Q293 |
 | Races and race abilities | 8 | Q206, Q268, Q269, Q270, Q273, Q291, Q295, Q308 |
 | Catalogs, packs, Buy / Add | 13 | Q131, Q132, Q134, Q136, Q152, Q302, Q304, Q306, Q310, Q311, Q312, Q318, Q324 |
@@ -197,7 +208,7 @@ Start-reading set (CLAUDE.md + STATUS.md + GOTCHAS.md + RULES/index.md + ARCH/de
 | Journal, undo, files, sources, editor mode, forms | 16 | Q101, Q171, Q181, Q182, Q183, Q184, Q190, Q218, Q228, Q231, Q241, Q247, Q248, Q316, Q319, Q322 |
 | Settings, layout, themes, the Classic UI (display only, no game number) | 64 | Q137, Q138, Q139, Q140, Q141, Q142, Q143, Q144, Q146, Q148, Q149, Q166, Q174, Q176, Q177, Q179, Q180, Q189, Q196, Q199, Q200, Q201, Q202, Q203, Q204, Q205, Q207, Q208, Q209, Q210, Q211, Q212, Q213, Q214, Q215, Q217, Q219, Q220, Q221, Q222, Q223, Q227, Q232, Q234, Q235, Q236, Q237, Q238, Q240, Q242, Q244, Q246, Q249, Q250, Q251, Q252, Q253, Q254, Q255, Q256, Q257, Q258, Q297, Q298 |
 
-Total: 175 entries with the recommendation "as is" (counted in package 43 by that column).
+Total: 174 open entries with the recommendation "as is" (175 counted in P2 by that column; Q169 closed in P5 by owner decision 3). New in package 43, also "as is": Q326-Q329.
 
 ### Code cleanup table (P3)
 | # | kind | where | what | done / suggestion |

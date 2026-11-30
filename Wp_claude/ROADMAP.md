@@ -108,6 +108,12 @@ training purchase row. Next: Lite, classes / class level packs, weapon groups (o
 Package 42: "edit anything" finished (D42): list / table fields in the forms, the skill form, the character name apart
 from the file name, the structured training purchases, weapons / armor / spells taken from the catalog, the Spells tab
 and the catalog field filters; the dice rule (D41). Next: Lite, classes / class level packs, weapon groups (owner).
+Package 43: cleanup (D43): the mechanisms reference ARCH/mechanisms.md (read it first), the rules archive
+ARCH/rules_archive.md, the "as is" assumptions grouped for a bulk confirmation, a code cleanup table, the weapon
+qualification abilities by level (decision 3). Next: classes / class level packs, Lite, weapon groups (owner).
+Cleanup suggestions not done (PACKAGE43_REPORT.md "Code cleanup table"): one items.worn() for every "worn or held"
+check; one recharge table for usage / rerolls / pools / status charges; split model/derived_view.py (476 lines) and
+app/session.py (462) before their next change.
 Future items (owner, package 42; NOT built):
   - Status dice (D41): a status may carry a damage die (bleeding d4) that the program rolls each tick; today a status
     deals the fixed per_tick_hp. Needs: the die field in the status data, the roll in the tick, the journal line, a
