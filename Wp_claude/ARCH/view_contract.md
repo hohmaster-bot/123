@@ -70,7 +70,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 
 ## catalogs
 
-- view: `session.view('catalogs')`
+- view: `session.view('catalogs', source=..., kind=..., text=...)`
 - modes: classic; described in the docs: yes
 - refreshes on its topic `catalogs` and on the commands that refresh every panel
 - returns: map

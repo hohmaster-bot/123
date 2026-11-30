@@ -7,6 +7,13 @@
  "meta": {
   "note": "Owner list (package 28): 10 drive types; description = the Russian text shown on hover (the owner may edit it)."
  },
+ "source": {
+  "id": "core",
+  "name": "Базовые",
+  "name_i18n": {
+   "en": "Core"
+  }
+ },
  "entries": [
   {
    "id": "idealism",

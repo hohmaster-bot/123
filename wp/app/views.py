@@ -177,8 +177,14 @@ def settings(ch, session=None):
     return settings_view.list_settings(session.app if session is not None else st.AppSettings(), ch)
 
 
-def catalogs(ch, session=None):
-    return {"kinds": cat.KINDS}
+def catalogs(ch, session=None, source="", kind="", text=""):
+    """Package 39 (D38): the kinds, and with a Session the catalog index: the sources found in the files, the types,
+    the rows of the two filters (source, kind; "" = All) and the module / label warnings."""
+    out = {"kinds": cat.KINDS}
+    if session is not None:
+        from wp.catalog import catalog_index as cix
+        out.update(cix.index({k: session.catalog(k) for k in cat.KINDS}, source, kind, text))
+    return out
 
 
 def sheet(ch, session=None):
@@ -273,4 +279,4 @@ VIEWS = {"resources": resources, "combat": combat, "defense": defense, "attacks"
          "injuries": injuries, "editor": editor, "sources": sources_view,
          "situational": situational, "race": race, "effect_targets": effect_targets,
          "trainings": trainings, "links": links, "rerolls": rerolls}
-PARAMS = {"log": ("tail",), "items": ("doll_view",), "sources": ("number",)}
+PARAMS = {"log": ("tail",), "items": ("doll_view",), "sources": ("number",), "catalogs": ("source", "kind", "text")}

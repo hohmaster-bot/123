@@ -1780,6 +1780,18 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
 - The rows shipped in package 18 for weapons, armor / shields, items, spells and statuses are TEST SAMPLES
   (sample = true) [OWNER]: the owner replaces them through the future UI.
 
+#### Sources and filters [OWNER, package 39, decisions 2, 3; D38]
+- The source of a catalog entry is its catalog FILE: every file carries a source label (top field "source": id, name,
+  name_i18n). Shipped: "Базовые" (core: the single-file kinds), "Ранниаг" (ranniag), "Godbound" (godbound) for the
+  module files of a folder kind (races, trainings, race abilities). A user-made file gets its own label when it is
+  created (catalog_create source = the label name); a user file without one has the label "user" ("Свои").
+- Entries inherit the label of their file; an edited shipped entry (override in the user file) keeps the label of its
+  shipped file. An entry's own module tag must agree with its file label: a conflict is a load warning (listed in the
+  catalog window), never a refusal.
+- The catalog window has two filters that work together: SOURCE ("All" + every label found in the loaded files, built
+  from the files, never a hand-kept list) and TYPE ("All" + every catalog kind). Example: "Ранниаг" + races = the 9
+  races of the file ranniag.json; "All" + "All" = every entry (154 shipped in package 39 P2).
+
 ## File: spells.md
 
 ### Spell record [OWNER]

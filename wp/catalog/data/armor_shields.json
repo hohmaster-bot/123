@@ -7,6 +7,13 @@
  "meta": {
   "note": "Example table from a game; rules may differ per game: a plain selectable data set. Weight in L: source 'L' -> 1 L, a number N -> N * 10 L. skill_penalty is positive = penalty. Price in 'pr.'. spell_penalty_mana = column 'magic', spell_failure_pct = column 'divine'."
  },
+ "source": {
+  "id": "core",
+  "name": "Базовые",
+  "name_i18n": {
+   "en": "Core"
+  }
+ },
  "entries": [
   {
    "id": "moss_garment",

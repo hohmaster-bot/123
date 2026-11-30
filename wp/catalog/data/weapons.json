@@ -21,6 +21,13 @@
   },
   "note": "Rows from the owner's table (Contact, Basic/simple). The full table comes later. Price in silver (1 gp = 10 sp). Weight in L: table 'L' -> 1 L, a plain number N -> N * 10 L (1 = 10 L = 1 B) [OWNER]. 'variable' lists fields the table gives as 'Vary.' (left empty). Column 'F.' = finesse = light."
  },
+ "source": {
+  "id": "core",
+  "name": "Базовые",
+  "name_i18n": {
+   "en": "Core"
+  }
+ },
  "entries": [
   {
    "id": "unarmed_combat",

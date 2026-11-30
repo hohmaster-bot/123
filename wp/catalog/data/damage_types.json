@@ -10,6 +10,13 @@
   ],
   "note": "Owner list (packages 16, 17); 'also_physical' = the old code default type."
  },
+ "source": {
+  "id": "core",
+  "name": "Базовые",
+  "name_i18n": {
+   "en": "Core"
+  }
+ },
  "entries": [
   {
    "id": "piercing",

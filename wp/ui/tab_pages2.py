@@ -12,6 +12,8 @@ from wp.ui import params_logic as pl
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import Page, yes
 
+NEWLINE = "\n"
+
 
 class InventoryPage(Page):
     TAB = "inventory"
@@ -124,30 +126,65 @@ class FeatsPage(Page):
 
 
 class CatalogsPage(Page):
+    """Package 39 (owner decisions 2, 3; D38): two filters that work together, SOURCE ("All" + every label found in
+    the loaded files) and TYPE ("All" + every catalog kind); the rows show the type and the source of each entry; a
+    module tag that disagrees with its file label is shown as a warning under the summary."""
     TAB = "catalogs"
-    COLS = ("id", "name", "layer")
+    COLS = ("id", "name", "type", "source", "layer")
     ACTIONS = ("effects",)
 
     def __init__(self, block):
         super().__init__(block)
+        self.source = QComboBox()
+        self.source.addItem("", ui_data.ALL)
+        self.source.currentIndexChanged.connect(lambda _=0: self._show())
         self.kind = QComboBox()
+        self.kind.addItem("", ui_data.ALL)
         for k in ui_data.catalog_kinds():
             self.kind.addItem(k, k)
         self.kind.currentIndexChanged.connect(lambda _=0: self._show())
+        self.extra.addWidget(self.source)
         self.extra.addWidget(self.kind)
         self.extra.addStretch(1)
+        self.labels = {}
+
+    def label_text(self, tr, lb):
+        key = "catalog_source." + lb.id
+        if tr(key) != key:
+            return tr(key)
+        lang = self.block.win.lang() if self.block.win is not None else "ru"
+        return lb.name_i18n.get(lang) or lb.name or lb.id
+
+    def _sources(self, tr, labels):
+        keep = self.source.currentData()
+        self.source.blockSignals(True)
+        self.source.clear()
+        self.source.addItem(tr("tabs_page.catalogs.all_sources"), ui_data.ALL)
+        for lb in labels:
+            self.source.addItem(self.label_text(tr, lb), lb.id)
+        i = self.source.findData(keep)
+        self.source.setCurrentIndex(i if i >= 0 else 0)
+        self.source.blockSignals(False)
 
     def show_data(self, tr, s):
-        kinds = ui_data.catalog_kinds()
-        for i, k in enumerate(kinds):
-            self.kind.setItemText(i, tr("tabs_page.catalog_kind." + k))
-        rows = ui_data.catalog_rows(s, self.kind.currentData() or kinds[0])
-        self.summary.setText(tr("tabs_page.catalogs.summary", n=len(rows)))
-        self.fill(rows, [(eid, name, tr("tabs_page.layer." + layer)) for eid, name, layer in rows])
+        self.kind.setItemText(0, tr("tabs_page.catalogs.all_types"))
+        for i, k in enumerate(ui_data.catalog_kinds()):
+            self.kind.setItemText(i + 1, tr("tabs_page.catalog_kind." + k))
+        labels = ui_data.catalog_index(s)["sources"]
+        self.labels = {lb.id: self.label_text(tr, lb) for lb in labels}
+        self._sources(tr, labels)
+        ix = ui_data.catalog_index(s, self.source.currentData() or ui_data.ALL, self.kind.currentData() or ui_data.ALL)
+        rows = sorted(ix["rows"], key=lambda r: (r.kind, r.id))
+        text = tr("tabs_page.catalogs.summary", n=len(rows))
+        if ix["warnings"]:
+            text += NEWLINE + tr("tabs_page.catalogs.warnings", n=len(ix["warnings"]),
+                               list=", ".join("%s (%s / %s)" % (eid, mod, lab) for _k, eid, mod, lab in ix["warnings"]))
+        self.summary.setText(text)
+        self.fill(rows, [(r.id, r.name, tr("tabs_page.catalog_kind." + r.kind), self.labels.get(r.source, r.source),
+                          tr("tabs_page.layer." + r.layer)) for r in rows])
 
     def act(self, key):
         row = self.selected()
-        kind = self.kind.currentData()
-        if row is None or kind not in ui_data.effect_catalog_kinds():
+        if row is None or row.kind not in ui_data.effect_catalog_kinds():
             return None
-        return self.open_effects(catalog=(kind, row[0]))
+        return self.open_effects(catalog=(row.kind, row.id))

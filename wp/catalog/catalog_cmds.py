@@ -17,6 +17,7 @@ from wp.catalog import schema
 from wp.catalog import store as cs
 from wp.commands.base import CommandError
 from wp.core.frozen import FrozenDict
+from wp.model import ids
 
 REGISTRY = {}
 
@@ -159,8 +160,10 @@ def catalog_import_entry(layers, code=""):
 
 
 @catalog_command
-def catalog_create(layers=None, kind="", path="", title=""):
-    """A new EMPTY user catalog file of a kind (not written yet: store.save writes it)."""
+def catalog_create(layers=None, kind="", path="", title="", source=""):
+    """A new EMPTY user catalog file of a kind (not written yet: store.save writes it). Package 39 (decision 2): the
+    file gets its source label from `source` (the label name; its id is made from it), else from the title, else the
+    label "user"."""
     if kind not in schema.KINDS:
         raise CommandError("unknown catalog kind %r" % (kind,), "unknown_kind", values=(kind,))
     if not path:
@@ -169,4 +172,7 @@ def catalog_create(layers=None, kind="", path="", title=""):
         raise CommandError("the file already exists: %s" % path, "catalog_exists", values=(path,))
     if cs.in_shipped_folder(path):
         raise CommandError("shipped catalogs are read-only", "shipped_read_only", values=(path,))
-    return CatalogResult(cs.Layers(None, cs.Catalog(kind=kind, title=title, path=path)), {"kind": kind})
+    name = source or title
+    label = FrozenDict(id=ids.slug(name), name=name) if name else FrozenDict(id=cs.USER_LABEL)
+    return CatalogResult(cs.Layers(None, cs.Catalog(kind=kind, title=title, path=path, source=label)),
+                         {"kind": kind, "source": label["id"]})

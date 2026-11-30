@@ -14,6 +14,10 @@ Ids: made by the program from the name (transliteration); on a collision with AN
 (live, tombstoned or retired) a number from the user file's counter is added. A deleted user id is kept in "retired"
 and never given again.
 Saving is atomic: the text is built first, written to <path>.tmp, then os.replace; a failed save leaves the old file.
+Package 39 (owner decision 2, D38): every file carries a SOURCE label {"id", "name", "name_i18n"} (top field
+"source"; shipped: core / ranniag / godbound; a user file its own one, given by catalog_create; a user file without
+one has the label "user"). Entries inherit the label of their file; a folder kind (data/<kind>/ one file per module)
+keeps the label of every file (Catalog.entry_sources) and every label (Catalog.labels).
 """
 import base64
 import io
@@ -28,7 +32,8 @@ from wp.model import ids
 
 FORMAT = 1
 SHIPPED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
-TOP = ("kind", "format", "title", "counter", "retired", "meta", "entries")
+TOP = ("kind", "format", "title", "counter", "retired", "meta", "source", "entries")
+USER_LABEL = "user"                    # the label of a user file that has none (package 39)
 DELETED = "deleted"
 SHIPPED = "shipped"
 USER = "user"
@@ -50,6 +55,18 @@ class Catalog:
     retired: Tuple[str, ...] = ()
     meta: Any = FrozenDict()
     path: str = ""                     # where it was loaded from / is saved to ("" = not on disk yet)
+    source: Any = FrozenDict()         # the source label of the file (package 39): {"id", "name", "name_i18n"}
+    entry_sources: Any = FrozenDict()  # a folder kind: entry id -> label id of its file
+    labels: Tuple[Any, ...] = ()       # a folder kind: the labels of all its files (file name order)
+
+    def label_id(self, eid=None):
+        """The label id of an entry (its file's), or of the file."""
+        if eid is not None and eid in self.entry_sources:
+            return self.entry_sources[eid]
+        return str(self.source.get("id", "")) if self.source else ""
+
+    def all_labels(self):
+        return self.labels or ((self.source,) if self.source else ())
 
     def ids(self):
         return tuple(e["id"] for e in self.entries)
@@ -91,9 +108,11 @@ def from_data(data, path=""):
     seen = [e["id"] for e in entries]
     if len(seen) != len(set(seen)):
         raise CatalogError("duplicate entry ids in %s" % (path or data["kind"]))
+    source = data.get("source")
     return Catalog(kind=str(data["kind"]), entries=tuple(entries), title=str(data.get("title", "")),
                    counter=int(data.get("counter", 0)), retired=tuple(data.get("retired", ())),
-                   meta=freeze(data.get("meta", {})), path=path)
+                   meta=freeze(data.get("meta", {})), path=path,
+                   source=freeze(source) if isinstance(source, dict) and source.get("id") else FrozenDict())
 
 
 def _plain(v):
@@ -105,8 +124,12 @@ def _plain(v):
 
 
 def to_data(cat):
-    return {"kind": cat.kind, "format": FORMAT, "title": cat.title, "counter": cat.counter,
-            "retired": list(cat.retired), "meta": _plain(cat.meta), "entries": [_plain(e) for e in cat.entries]}
+    out = {"kind": cat.kind, "format": FORMAT, "title": cat.title, "counter": cat.counter,
+           "retired": list(cat.retired), "meta": _plain(cat.meta)}
+    if cat.source:
+        out["source"] = _plain(cat.source)
+    out["entries"] = [_plain(e) for e in cat.entries]
+    return out
 
 
 def dumps(cat):
@@ -136,11 +159,14 @@ def load_shipped(kind):
     folder = os.path.join(SHIPPED_DIR, kind)
     if os.path.isdir(folder):
         data = {"kind": kind, "format": FORMAT, "title": kind, "counter": 0, "retired": [], "meta": {}, "entries": []}
+        sources, labels = {}, []
         for name in sorted(os.listdir(folder)):
             if name.endswith(".json"):
-                with io.open(os.path.join(folder, name), encoding="utf-8") as f:
-                    data["entries"] += json.load(f)["entries"]
-        return from_data(data, folder)
+                part = load(os.path.join(folder, name))
+                data["entries"] += [_plain(e) for e in part.entries]
+                labels.append(part.source)
+                sources.update((e["id"], part.label_id()) for e in part.entries)
+        return replace(from_data(data, folder), entry_sources=FrozenDict(sources), labels=tuple(labels))
     p = shipped_path(kind)
     return load(p) if os.path.exists(p) else None
 
@@ -152,7 +178,8 @@ def user_path(folder, kind):
 def load_user(folder, kind):
     """The user catalog of a kind (an empty one when the file does not exist yet)."""
     p = user_path(folder, kind)
-    return load(p) if os.path.exists(p) else Catalog(kind=kind, path=p)
+    cat = load(p) if os.path.exists(p) else Catalog(kind=kind, path=p)
+    return cat if cat.source else replace(cat, source=FrozenDict(id=USER_LABEL))
 
 
 def load_layers(kind, user_folder):

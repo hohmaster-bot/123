@@ -5,6 +5,13 @@
  "counter": 0,
  "retired": [],
  "meta": {},
+ "source": {
+  "id": "core",
+  "name": "Базовые",
+  "name_i18n": {
+   "en": "Core"
+  }
+ },
  "entries": [
   {
    "id": "rope",

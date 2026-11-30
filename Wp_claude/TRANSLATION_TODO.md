@@ -1607,7 +1607,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (590)
+## Лишние ключи (нигде не нужны) (595)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1626,6 +1626,7 @@
 - `ac_variant.melee_parry`
 - `ac_variant.ranged`
 - `ac_variant.with_dex`
+- `catalog_source.user`
 - `combat.actions`
 - `combat.attacks`
 - `combat.cycle`
@@ -2049,9 +2050,12 @@
 - `tabs_page.catalog_kind.trainings`
 - `tabs_page.catalog_kind.weapon_groups`
 - `tabs_page.catalog_kind.weapons`
+- `tabs_page.catalogs.all_sources`
+- `tabs_page.catalogs.all_types`
 - `tabs_page.catalogs.effects`
 - `tabs_page.catalogs.empty`
 - `tabs_page.catalogs.summary`
+- `tabs_page.catalogs.warnings`
 - `tabs_page.col.bonus`
 - `tabs_page.col.bought`
 - `tabs_page.col.bp_cost`
@@ -2076,6 +2080,7 @@
 - `tabs_page.col.quest`
 - `tabs_page.col.ranks`
 - `tabs_page.col.severity`
+- `tabs_page.col.source`
 - `tabs_page.col.state`
 - `tabs_page.col.taken`
 - `tabs_page.col.text`

@@ -1,0 +1,135 @@
+"""Package 39 P2 (owner decisions 2, 3; D38): the source label of every catalog file and the two filters (source and
+type) of the catalog index. Counts by hand from the shipped files (wp/catalog/data):
+armor_shields 23, classes 3, damage_types 12, doll_slots 22, drive_types 10, feats 5, items 3, races 12 (ranniag 9,
+godbound 3), skills 45, spells 2, statuses 4, trainings 1 (ranniag), weapon_groups 2, weapons 10 = 154.
+Run: python Wp_claude/tests/model/test_pkg39b.py"""
+import io
+import json
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "core"))
+from _runner import Suite  # noqa: E402
+
+from wp.app import session as sm  # noqa: E402
+from wp.catalog import catalog_index as cix  # noqa: E402
+from wp.catalog import schema  # noqa: E402
+from wp.catalog import store as cs  # noqa: E402
+from wp.catalog.catalog_cmds import catalog_dispatch  # noqa: E402
+from wp.model.character import Character  # noqa: E402
+
+S = Suite("test_pkg39b")
+TMP = tempfile.mkdtemp(prefix="wp39b_")
+HOME = "\u0414\u043e\u043c\u0430\u0448\u043d\u0438\u0435"            # a label name typed by a user
+
+
+def layers(folder):
+    return {k: cs.load_layers(k, folder) for k in schema.KINDS}
+
+
+def count(folder, source="", kind=""):
+    return len(cix.index(layers(folder), source, kind)["rows"])
+
+
+def user_file(tag, kind, label, entries):
+    folder = os.path.join(TMP, tag)
+    os.makedirs(folder, exist_ok=True)
+    data = {"kind": kind, "format": 1, "title": "mine", "counter": 0, "retired": [], "meta": {}, "source": label,
+            "entries": entries}
+    with io.open(os.path.join(folder, kind + ".json"), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)
+    return folder
+
+
+EMPTY = os.path.join(TMP, "empty")
+
+S.case("sources", "decision 3: the source list is built from the files: core, godbound, ranniag (no user file yet)",
+       ["core", "godbound", "ranniag"])(lambda: [lb.id for lb in cix.index(layers(EMPTY))["sources"]])
+S.case("labels-names", "decision 2: the shipped labels carry their names (ru) and the English name",
+       [("core", "\u0411\u0430\u0437\u043e\u0432\u044b\u0435", "Core"), ("godbound", "Godbound", "Godbound"),
+        ("ranniag", "\u0420\u0430\u043d\u043d\u0438\u0430\u0433", "Ranniag")])(
+    lambda: [(lb.id, lb.name, lb.name_i18n["en"]) for lb in cix.index(layers(EMPTY))["sources"]])
+S.case("all", "decision 3: All + All = every entry (154 by hand); All + races = 12", (154, 154, 12))(
+    lambda: (count(EMPTY), cix.index(layers(EMPTY))["total"], count(EMPTY, kind="races")))
+S.case("ranniag-races", "decision 3: Ranniag + races = 9, Godbound + races = 3, Ranniag + trainings = 1, Ranniag + All "
+       "= 10, core + feats = 5, core + races = 0", (9, 3, 1, 10, 5, 0))(
+    lambda: (count(EMPTY, "ranniag", "races"), count(EMPTY, "godbound", "races"), count(EMPTY, "ranniag", "trainings"),
+             count(EMPTY, "ranniag"), count(EMPTY, "core", "feats"), count(EMPTY, "core", "races")))
+S.case("inherit", "decision 2: entries inherit the label of their file (Mordon -> ranniag, Toughness -> core)",
+       ("ranniag", "core"))(
+    lambda: (lambda ix: (next(r.source for r in ix["rows"] if r.id == "mordon"),
+                         next(r.source for r in ix["rows"] if r.id == "toughness")))(cix.index(layers(EMPTY))))
+S.case("no-warning", "the shipped files agree with their module tags: no warning", ())(
+    lambda: cix.index(layers(EMPTY))["warnings"])
+
+
+def _new_label():
+    f = user_file("home", "items", {"id": "homebrew", "name": HOME}, [{"id": "climbing_kit", "name": "Climbing kit"}])
+    ix = cix.index(layers(f))
+    return [lb.id for lb in ix["sources"]], count(f, "homebrew", "items"), count(f, "", "items"), count(f)
+
+
+# a temp user file with a new label: the label appears last; homebrew + items = 1; All + items = 3 + 1 = 4; 155
+S.case("user-label", "decision 2: a user file with a new label -> it appears; its entry has it (1); All + items 4; 155",
+       (["core", "godbound", "ranniag", "homebrew"], 1, 4, 155))(_new_label)
+
+
+def _conflict():
+    f = user_file("conflict", "items", {"id": "homebrew", "name": HOME},
+                  [{"id": "staff", "name": "Staff", "module": "ranniag"}, {"id": "cup", "name": "Cup"}])
+    ix = cix.index(layers(f))
+    return ix["warnings"], count(f, "homebrew", "items")
+
+
+S.case("conflict", "decision 2: an entry module tag that disagrees with its file label is a warning, the file loads",
+       ((("items", "staff", "ranniag", "homebrew"),), 2))(_conflict)
+
+
+def _override():
+    folder = os.path.join(TMP, "over")
+    r = catalog_dispatch(cs.load_layers("feats", folder), "catalog_edit_entry", eid="toughness", desc="x")
+    cs.save(r.state.user)
+    ix = cix.index(layers(folder), kind="feats")
+    row = next(x for x in ix["rows"] if x.id == "toughness")
+    return row.source, row.layer, [lb.id for lb in ix["sources"]]
+
+
+# the override lives in the user file (label "user") but keeps the label of its shipped file
+S.case("override", "an edited shipped entry (override in the user file) keeps the label of its shipped file; the "
+       "user file adds its label user", ("core", "override", ["core", "godbound", "ranniag", "user"]))(_override)
+
+
+def _create():
+    folder = os.path.join(TMP, "created")
+    path = os.path.join(folder, "items.json")
+    r = catalog_dispatch(None, "catalog_create", kind="items", path=path, title="t",
+                         source="\u041c\u043e\u0439 \u043c\u0438\u0440")
+    r = catalog_dispatch(r.state, "catalog_add_entry", fields={"name": "Lamp"})
+    cs.save(r.state.user)
+    again = cs.load(path)
+    return r.info.get("id"), again.source["id"], [lb.id for lb in cix.index(layers(folder))["sources"]][-1]
+
+
+S.case("create", "decision 2: a user-made file gets its label when it is created (the id made from the name)",
+       ("lamp", "moy_mir", "moy_mir"))(_create)
+S.case("create-default", "a file created without a label name nor a title has the label user", "user")(
+    lambda: catalog_dispatch(None, "catalog_create", kind="items", path=os.path.join(TMP, "d", "items.json"))
+    .state.user.source["id"])
+
+
+def _view():
+    s = sm.Session(os.path.join(TMP, "v", "characters"), os.path.join(TMP, "v", "settings"))
+    s.new("Hero", Character())
+    v = s.view("catalogs", source="ranniag", kind="races")
+    return len(v["rows"]), len(s.view("catalogs")["rows"]), v["kinds"] == schema.KINDS
+
+
+S.case("view", "the view catalogs takes the two filters (Ranniag + races 9; All 154)", (9, 154, True))(_view)
+S.case("save-label", "a user file keeps its label on save (to_data writes the source field)", "homebrew")(
+    lambda: cs.loads(cs.dumps(cs.load(os.path.join(user_file("keep", "items", {"id": "homebrew"}, []),
+                                                   "items.json")))).source["id"])
+
+if __name__ == "__main__":
+    sys.exit(S.run())

@@ -4,6 +4,7 @@ wp.app, wp.i18n, wp.theme, wp.panels). Thin read-only helpers over a Session; no
 journal_kinds() -> the journal kinds (the filter of the Journal tab) + "other".
 catalog_kinds() -> every catalog kind (game-module data: nothing is hard-coded in the UI).
 catalog_rows(session, kind) -> ((id, name, layer), ...) sorted by id (shipped / override / user entries).
+catalog_index(session, source, kind) -> the catalog index of package 39 (sources, types, filtered rows, warnings).
 setting_range(key) / profile_field_range(mode, field) -> (min, max) of an app setting / a profile field.
 layout_warnings(session, mode) -> the layout warnings of the active profile (never refusals).
 background_path(session) -> the file of the own background picture, or "" (none, unknown or missing).
@@ -29,6 +30,16 @@ def catalog_kinds():
 def catalog_rows(session, kind):
     return tuple(sorted((e["id"], str(e.get("name") or e.get("title") or ""), layer)
                         for e, layer in cs.merged(session.catalog(kind))))
+
+
+ALL = ""                               # the "All" choice of the catalog filters (package 39)
+
+
+def catalog_index(session, source="", kind="", text=""):
+    """Package 39 (D38): the two filters of the catalog window (wp/catalog/catalog_index.py); works without a
+    character."""
+    from wp.catalog import catalog_index as cix
+    return cix.index({k: session.catalog(k) for k in csch.KINDS}, source, kind, text)
 
 
 def catalog_entry(session, kind, eid):

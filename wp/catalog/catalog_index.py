@@ -1,0 +1,72 @@
+"""The catalog index over every kind (package 39, owner decisions 2, 3; D38; RULES/catalog.md "Sources and filters").
+
+Read only. rows(layers) lists the merged entries of one kind with their SOURCE label: a shipped entry (and its user
+override) keeps the label of its shipped file, a user-only entry has the label of the user file. index(all_layers,
+source, kind) gives the two filters of the catalog window, which work together:
+- sources: every label found in the loaded files (built from the files, never a hand-kept list), "" = All;
+- types: every catalog kind, "" = All;
+plus the rows that pass both filters (and an optional text search on the name / id) and the load warnings: an entry
+whose own module tag disagrees with the label of its file (a warning, never a refusal).
+"""
+import os
+from collections import namedtuple
+
+from wp.catalog import store as cs
+
+ALL = ""
+Row = namedtuple("Row", "id name kind source layer entry")
+Label = namedtuple("Label", "id name name_i18n")
+
+
+def _name(e):
+    return str(e.get("name") or e.get("title") or "")
+
+
+def entry_source(layers, eid, layer):
+    """The label id of a merged entry: its shipped file's for shipped / override, the user file's for user-only."""
+    if layer in (cs.SHIPPED, cs.OVERRIDE) and layers.shipped is not None:
+        return layers.shipped.label_id(eid)
+    return layers.user.label_id()
+
+
+def rows(layers):
+    return tuple(Row(e["id"], _name(e), layers.kind, entry_source(layers, e["id"], layer), layer, e)
+                 for e, layer in cs.merged(layers))
+
+
+def _user_file(cat):
+    """A user file counts once it exists on disk or holds entries (the implicit empty one adds no label)."""
+    return bool(cat.entries) or bool(cat.path and os.path.exists(cat.path))
+
+
+def labels(all_layers):
+    """Every label of the loaded files, each id once: the shipped files (kind order, file order), then the user
+    files."""
+    seen, out = set(), []
+    shipped = [lb for ly in all_layers.values() if ly.shipped is not None for lb in ly.shipped.all_labels()]
+    user = [lb for ly in all_layers.values() if _user_file(ly.user) for lb in ly.user.all_labels()]
+    for lb in shipped + user:
+        lid = str(lb.get("id", ""))
+        if lid and lid not in seen:
+            seen.add(lid)
+            out.append(Label(lid, str(lb.get("name", "")), dict(lb.get("name_i18n") or {})))
+    return tuple(out)
+
+
+def warnings(all_rows):
+    """(kind, id, module tag, file label) of every entry whose module tag is not its file label."""
+    return tuple((r.kind, r.id, str(r.entry["module"]), r.source) for r in all_rows
+                 if r.entry.get("module") and str(r.entry["module"]) != r.source)
+
+
+def filtered(all_rows, source=ALL, kind=ALL, text=""):
+    t = (text or "").casefold()
+    return tuple(r for r in all_rows if (source == ALL or r.source == source) and (kind == ALL or r.kind == kind)
+                 and (not t or t in r.name.casefold() or t in r.id.casefold()))
+
+
+def index(all_layers, source=ALL, kind=ALL, text=""):
+    """{"sources": labels, "types": kinds, "rows": the rows of both filters, "total": every row, "warnings"}."""
+    every = tuple(r for layers in all_layers.values() for r in rows(layers))
+    return {"sources": labels(all_layers), "types": tuple(all_layers), "rows": filtered(every, source, kind, text),
+            "total": len(every), "warnings": warnings(every)}

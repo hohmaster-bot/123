@@ -7,5 +7,12 @@
  "meta": {
   "note": "Package 37: the catalog trainings of the game module godbound (owner decision 2)."
  },
+ "source": {
+  "id": "godbound",
+  "name": "Godbound",
+  "name_i18n": {
+   "en": "Godbound"
+  }
+ },
  "entries": []
 }
