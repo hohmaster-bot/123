@@ -341,7 +341,7 @@ def _sheet_plan(session, fs, values):
     return out
 
 
-def plan(session, form, raws, oid=""):
+def plan(session, form, raws, oid="", path=""):
     fs = fields(session, form, oid)
     values = parse_all(fs, raws)
     if form == SHEET:
@@ -352,7 +352,7 @@ def plan(session, form, raws, oid=""):
         kind = form[len(CATALOG):]
         if not oid:
             return [("catalog:" + kind, ("catalog_add_entry", {"fields": {k: v for k, v in values.items()
-                                                                           if v is not None}}))]
+                                                                           if v is not None}, "path": path}))]
         return [("catalog:" + kind, ("catalog_edit_entry", dict(changed, eid=oid)))] if changed else []
     if not changed:
         return []
@@ -380,10 +380,11 @@ def _rename(session, new_name):
     return Done(True, "", {})
 
 
-def apply(session, form, raws, oid=""):
-    """Run the commands of the changed fields; [] when nothing changed; raises FormError before running anything."""
+def apply(session, form, raws, oid="", path=""):
+    """Run the commands of the changed fields; [] when nothing changed; raises FormError before running anything.
+    path: the user file a NEW catalog entry goes into (package 41 P3)."""
     out = []
-    for cmd, params in plan(session, form, raws, oid):
+    for cmd, params in plan(session, form, raws, oid, path):
         if cmd == "rename_file":
             out.append(_rename(session, params["new_name"]))
         elif cmd.startswith(CATALOG):

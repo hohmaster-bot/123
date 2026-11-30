@@ -370,6 +370,14 @@ class MainWindow(QMainWindow):
             return self.answer
         return QMessageBox.question(self, self.tr("shell.error"), text) == QMessageBox.Yes
 
+    def ask_path(self, title, save=False):
+        """A file chooser (package 41 P3: catalog files); tests set answer_path."""
+        if self.quiet:
+            return getattr(self, "answer_path", "")
+        from PySide6.QtWidgets import QFileDialog
+        pick = QFileDialog.getSaveFileName if save else QFileDialog.getOpenFileName
+        return pick(self, title, "", "JSON (*.json)")[0]
+
     def ask_text(self, title, label):
         """A one-line text prompt (package 40 P5: the label of a new catalog file); tests set answer_text."""
         self.messages.append(label)

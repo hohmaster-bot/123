@@ -25,9 +25,9 @@ def label_of(tr, key):
 
 
 class FormDialog(SizedDialog, QDialog):
-    def __init__(self, win, form, oid="", title=""):
+    def __init__(self, win, form, oid="", title="", path=""):
         super().__init__(win)
-        self.win, self.session, self.form, self.oid = win, win.session, form, oid
+        self.win, self.session, self.form, self.oid, self.path = win, win.session, form, oid, path
         tr = win.tr
         self.fields = forms.fields(self.session, form, oid)
         self.widgets = {}
@@ -108,7 +108,7 @@ class FormDialog(SizedDialog, QDialog):
     def save(self):
         tr, lang = self.win.tr, self.win.lang()
         try:
-            self.results = forms.apply(self.session, self.form, self.raws(), self.oid)
+            self.results = forms.apply(self.session, self.form, self.raws(), self.oid, self.path)
         except forms.FormError as e:
             vals = list(e.values)
             if vals:
@@ -124,12 +124,12 @@ class FormDialog(SizedDialog, QDialog):
         return True
 
 
-def open_form(win, form, oid="", title=""):
+def open_form(win, form, oid="", title="", path=""):
     """Open the form of the sheet / a record / a catalog entry (only in the editor mode, owner decision 2)."""
     if not getattr(win.session, "editor_mode", False) or win.session.character is None and not form.startswith(
             forms.CATALOG):
         return None
-    dlg = FormDialog(win, form, oid, title)
+    dlg = FormDialog(win, form, oid, title, path)
     win.form_dialog = dlg
     if not win.quiet:
         dlg.open()

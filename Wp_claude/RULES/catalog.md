@@ -122,3 +122,10 @@
 - Creating a new file asks its label (catalog window "Новый файл..." for the chosen type; the file
   <kind>__<label>.json). An entry edited keeps its file; a new entry and an edited shipped entry go to <kind>.json.
 - A file without a label has the label "user" ("Свои").
+
+## Editing the catalog [OWNER, package 41, decision 1; D40]
+- In the Editor mode the catalog window has Edit (the generic form: every field but effects; effects keep their own
+  editor), New entry (for the chosen type, into the user file of the chosen source), Duplicate (the copy stays in the
+  file of its source), Delete (user entries only; a shipped entry can only be overridden), Reset (drops the user
+  override of a shipped entry), Export / Import of a whole user file. An import never asks: an id already present is
+  renamed (<id>_2 ...) and listed in the result. Every change goes to the user files; the shipped files never change.

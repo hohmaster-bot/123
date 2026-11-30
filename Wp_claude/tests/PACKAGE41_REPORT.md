@@ -23,6 +23,12 @@ text are written as open questions (Q315 and later).
   the Feats, Inventory, Race, Narrative, Injuries and Drives tabs and per status in the statuses block (editor mode
   only); the Drives tab has "Новый драйв" (add_drive, then its form) and Remove (remove_drive). A skill is added by
   the catalog Add (package 39, catalog_add kind skills): no new button.
+- P3 (catalog entries; decision 1): the catalog window (editor mode only) has Edit (the generic form of the
+  entry: the fields of catalog_schemas.json, effects excluded), New entry (the type of the filter, into the user file
+  of the chosen source: catalog_add_entry path), Duplicate (the copy stays in the file of its source), Delete (user
+  entries only: catalog_remove_entry user_only; a shipped entry: refusal shipped_entry), Reset, Export file / Import
+  file (wp/app/catalog_files.py: the user file of the chosen source copied out; a file read in becomes a new user
+  file <kind>__<label>.json, ids already present renamed and listed). RULES/catalog.md "Editing the catalog".
 
 ## Tests and breaks
 - P1: run_all: suites 123, passed 121, failed 2 (TRANSLATION_TODO.md not regenerated; a
@@ -33,10 +39,16 @@ text are written as open questions (Q315 and later).
   suites model/test_pkg41b.py (8 cases: rename -> sheet and Sources rows, charges 3 -> 5 and the long rest refill,
   load 10 -> 60 L, drive add / edit / limits, status / quirk, an optional yes / no, every form saved unchanged runs
   nothing), ui/test_p41b.py (2); 5 breaks.
+- P3: run_all: suites 127, passed 127, failed 0. break_check p41-cat p41-ui-cat: entries 7, caught 7, missed 0; two older entries whose
+  lines changed in P2 were found by the pattern check and retargeted (p40-ui-remove-visible: the Remove / Edit
+  visibility loop; p41-form-enum: the enum check keeps the current value): entries 2, caught 2. New suites
+  model/test_pkg41c.py (6 cases), ui/test_p41c.py (2); 7 breaks.
 
 ## Changes to old rules
 - P1: none in RULES. New data file wp/app/data/forms.json; new decision D40.
 - P2: none in RULES.
+- P3 (owner consent): RULES/catalog.md "Editing the catalog". catalog_add_entry takes path, catalog_remove_entry
+  user_only; catalog_duplicate_entry keeps the file of its source.
 
 ## Assumptions
 - P1: Q315 (the new editors only in the editor mode; the gate is in the UI), Q316 (the name = the file name, no undo;
@@ -44,7 +56,11 @@ text are written as open questions (Q315 and later).
 - P2: Q317 (which fields of each record are in its form; a renamed record keeps its id; the Sources rows of an
   effect use the record name; drive Remove = remove_drive; injuries have Edit only: their removal stays the healing
   flow).
+- P3: Q318 (New entry goes to the user file of the chosen source, else <kind>.json; an imported file keeps its own
+  label, two files may share a label; the renamed ids follow the program id rule <id>_2; Export needs a user source
+  chosen; the effects of a new entry are added afterwards with the effect editor).
 
 ## Open questions (ids)
 - P1: new Q315, Q316; closed Q307.
 - P2: new Q317.
+- P3: new Q318.

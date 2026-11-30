@@ -13,7 +13,8 @@ ENTRIES = [
          rule="decision 3: whole numbers keep their data limits"),
     dict(id="p41-form-formula", file=FM, old="            cf.validate(raw)\n", new="            pass\n", suites=M1,
          rule="decision 3: a formula goes through the formula checker"),
-    dict(id="p41-form-enum", file=FM, old="        if raw not in (field.choices or ()):", new="        if False:",
+    dict(id="p41-form-enum", file=FM,
+         old="        if raw not in (field.choices or ()) and raw != text(field):", new="        if False:",
          suites=M1, rule="decision 3: an enum value must be in its list"),
     dict(id="p41-form-types", file=FM, old="    elif t is int:\n        k = INT", new="    elif t is int:\n        k = TEXT",
          suites=M1, rule="decision 3: the kind of a field comes from the stored type"),
@@ -45,4 +46,28 @@ ENTRIES += [
     dict(id="p41-ui-drive-form", file="wp/ui/tab_pages.py",
          old='                return open_form(self.block.win, "drives", did, title=self._tr("tabs_page.edit_record"))',
          new="                return None", suites=UI2, rule="decision 1: a new drive opens its form"),
+]
+M3 = ("model/test_pkg41c.py",)
+UI3 = ("ui/test_p41c.py",)
+CC = "wp/catalog/catalog_cmds.py"
+CF = "wp/app/catalog_files.py"
+ENTRIES += [
+    # ------------------------------------------------------------ P3 catalog entries (decision 1)
+    dict(id="p41-cat-into-file", file=CC, old="    new = _into(_with_user(new, replace(new.user, counter=counter)), eid, path)",
+         new="    new = _with_user(new, replace(new.user, counter=counter))", suites=M3,
+         rule="decision 1: a new entry goes into the chosen user file"),
+    dict(id="p41-cat-label", file=CC, old="    sources[eid] = next(p.label_id() for p in layers.user.parts if p.path == path)",
+         new="    pass", suites=M3, rule="decision 1: a new entry of file A is listed under the source A"),
+    dict(id="p41-cat-user-only", file=CC, old="    if user_only and layer != cs.USER:", new="    if False:",
+         suites=M3 + UI3, rule="decision 1: Delete only user entries; a shipped entry is overridden / reset"),
+    dict(id="p41-cat-dup-file", file=CC, old='    path = layers.user.entry_files.get(eid, "")', new='    path = ""',
+         suites=M3, rule="a copy stays in the file of its source"),
+    dict(id="p41-cat-rename", file=CF, old="        if eid in taken:", new="        if False:", suites=M3,
+         rule="decision 1: an imported id already present is renamed (nothing asked)"),
+    dict(id="p41-cat-export", file=CF, old="        cs.atomic_write(dest, cs.dumps(replace(cat, path=dest)))",
+         new="        cs.atomic_write(dest, cs.dumps(replace(cat, path=dest, entries=())))", suites=M3,
+         rule="decision 1: export / import of a whole user file round trip"),
+    dict(id="p41-ui-cat-edit", file="wp/ui/tab_catalogs.py",
+         old='            return open_form(win, "catalog:" + row.kind, row.id, title=self._tr("tabs_page.catalogs.edit_entry"))',
+         new="            return None", suites=UI3, rule="decision 1: Edit opens the form of a catalog entry"),
 ]

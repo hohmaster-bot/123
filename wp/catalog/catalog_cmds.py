@@ -82,7 +82,19 @@ def _current(layers, eid):
     raise CommandError("no entry %r in the %s catalog" % (eid, layers.kind), "not_found", values=(layers.kind, eid))
 
 
-def _add(layers, fields, info=None):
+def _into(layers, eid, path):
+    """Package 41 P3: a new entry goes into the chosen user file (one of the other user files), else <kind>.json."""
+    if not path or path == layers.user.path:
+        return layers
+    if not any(p.path == path for p in layers.user.parts):
+        raise CommandError("no user file %s of %s" % (path, layers.kind), "not_found", values=(layers.kind, path))
+    files, sources = dict(layers.user.entry_files), dict(layers.user.entry_sources)
+    files[eid] = path
+    sources[eid] = next(p.label_id() for p in layers.user.parts if p.path == path)
+    return _with_user(layers, replace(layers.user, entry_files=FrozenDict(files), entry_sources=FrozenDict(sources)))
+
+
+def _add(layers, fields, info=None, path=""):
     fields = dict(fields)
     if not fields.get("name"):
         raise CommandError("an entry needs a name", "entry_needs_name")
@@ -91,13 +103,14 @@ def _add(layers, fields, info=None):
     fields.setdefault("sample", False)
     entry = cs.freeze(_valid(layers.kind, fields))
     new = _put_user(layers, entry)
-    new = _with_user(new, replace(new.user, counter=counter))
+    new = _into(_with_user(new, replace(new.user, counter=counter)), eid, path)
     return CatalogResult(new, dict(info or {}, id=eid))
 
 
 @catalog_command
-def catalog_add_entry(layers, fields=None):
-    return _add(layers, fields or {})
+def catalog_add_entry(layers, fields=None, path=""):
+    """path (package 41 P3): the user file the entry goes into ("" = <kind>.json)."""
+    return _add(layers, fields or {}, path=path)
 
 
 @catalog_command
@@ -120,8 +133,13 @@ def catalog_rename_entry(layers, eid="", name=""):
 
 
 @catalog_command
-def catalog_remove_entry(layers, eid=""):
+def catalog_remove_entry(layers, eid="", user_only=False):
+    """user_only (package 41 P3, the catalog window Delete): a shipped entry is never deleted there (Reset drops an
+    override, Edit overrides it)."""
     _, layer = _current(layers, eid)
+    if user_only and layer != cs.USER:
+        raise CommandError("%s is a shipped entry: edit it (an override) or reset it" % eid, "shipped_entry",
+                           values=(eid,))
     if layer in (cs.SHIPPED, cs.OVERRIDE):     # tombstone: the shipped entry is hidden, the id stays taken
         return CatalogResult(_put_user(layers, FrozenDict(id=eid, deleted=True)), {"id": eid, "tombstone": True})
     user = layers.user
@@ -132,11 +150,12 @@ def catalog_remove_entry(layers, eid=""):
 @catalog_command
 def catalog_duplicate_entry(layers, eid="", name=""):
     entry, _ = _current(layers, eid)
+    path = layers.user.entry_files.get(eid, "")
     fields = {k: v for k, v in entry.items() if k != "id"}
     if name:
         fields["name"] = name
     fields["sample"] = False           # a copy made by the user is not a shipped sample (assumption Q132)
-    return _add(layers, fields, {"from": eid})
+    return _add(layers, fields, {"from": eid}, path=path)   # package 41: a copy stays in the file of its source
 
 
 @catalog_command

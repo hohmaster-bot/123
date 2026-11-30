@@ -1619,7 +1619,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (705)
+## Лишние ключи (нигде не нужны) (713)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -2163,14 +2163,22 @@
 - `tabs_page.catalogs.all_sources`
 - `tabs_page.catalogs.all_types`
 - `tabs_page.catalogs.buy`
+- `tabs_page.catalogs.delete`
+- `tabs_page.catalogs.duplicate`
+- `tabs_page.catalogs.edit_entry`
 - `tabs_page.catalogs.effects`
 - `tabs_page.catalogs.empty`
+- `tabs_page.catalogs.export_file`
+- `tabs_page.catalogs.import_file`
+- `tabs_page.catalogs.imported`
+- `tabs_page.catalogs.new_entry`
 - `tabs_page.catalogs.new_file`
 - `tabs_page.catalogs.new_file_label`
 - `tabs_page.catalogs.of_race`
 - `tabs_page.catalogs.pack_entries`
 - `tabs_page.catalogs.pack_kind.race`
 - `tabs_page.catalogs.pack_summary`
+- `tabs_page.catalogs.reset`
 - `tabs_page.catalogs.summary`
 - `tabs_page.catalogs.tab_entries`
 - `tabs_page.catalogs.tab_packs`

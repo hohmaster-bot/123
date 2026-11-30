@@ -88,8 +88,8 @@ ENTRIES += [
          new="        if command in source_cmds.EDITOR_ONLY and not self.editor_mode:", suites=M4,
          rule="decision 5: Remove only in the editor mode"),
     dict(id="p40-ui-remove-visible", file="wp/ui/tab_pages.py",
-         old='            self.buttons[REMOVE].setVisible(bool(getattr(self.session, "editor_mode", False)))',
-         new="            self.buttons[REMOVE].setVisible(True)", suites=UI4,
+         old='                self.buttons[k].setVisible(bool(getattr(self.session, "editor_mode", False)))',
+         new="                self.buttons[k].setVisible(True)", suites=UI4,   # package 41: the loop of P2
          rule="decision 5: the Remove button is not visible outside the editor mode"),
     dict(id="p40-ui-remove-status", file="wp/ui/status_blocks.py",
          old='                if getattr(self.session, "editor_mode", False):   # package 40 P4',

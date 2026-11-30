@@ -15,12 +15,14 @@ from wp.ui.tab_pages import Page
 
 NEWLINE = "\n"
 ENTRIES, PACKS = 0, 1                  # the two tabs
+EDITING = ("edit_entry", "new_entry", "duplicate", "delete", "reset", "export_file", "import_file")
 
 
 class CatalogsPage(Page):
     TAB = "catalogs"
     COLS = ("id", "name", "type", "source", "layer")
-    ACTIONS = ("buy", "add", "effects", "new_file")  # package 39 P3: Buy / Add; package 40 P5: a new user file
+    ACTIONS = ("buy", "add", "effects", "new_file") + EDITING   # Buy / Add (39), a new user file (40), editing (41)
+    EDITOR_ACTIONS = EDITING            # package 41 P3: only in the editor mode (owner decision 2)
     NEEDS_ROW = False
 
     def __init__(self, block):
@@ -146,7 +148,59 @@ class CatalogsPage(Page):
         self._show()
         return r
 
+    def kind_of_view(self):
+        return ui_data.PACKS if self.packs_tab() else self.kind.currentData()
+
+    def _done(self, r, ok_key=None, **params):
+        win = self.block.win
+        if r is None:
+            return None
+        if not r.ok:
+            if win is not None:
+                win.refusal(r)
+        elif ok_key and win is not None:
+            win.info(self._tr("menu.catalog"), self._tr(ok_key, **params))
+        self._show()
+        return r
+
+    def edit(self, key):
+        """Package 41 P3 (decision 1): the catalog entry editing of the editor mode; every change goes to the user
+        files (D21), the shipped files never change."""
+        from wp.app import catalog_files as cf
+        from wp.ui.form_dialog import open_form
+        win, s, row = self.block.win, self.session, self.selected()
+        if win is None:
+            return None
+        if key == "new_entry":
+            kind = self.kind_of_view()
+            if not kind:
+                return None
+            path = cf.file_of(s, kind, self.source.currentData() or "")
+            return open_form(win, "catalog:" + kind, "", title=self._tr("tabs_page.catalogs.new_entry"), path=path)
+        if key == "import_file":
+            src = win.ask_path(self._tr("tabs_page.catalogs.import_file"))
+            if not src:
+                return None
+            r = cf.import_file(s, src)
+            return self._done(r, "tabs_page.catalogs.imported", n=r.info.get("entries", 0),
+                              renamed=", ".join("%s -> %s" % x for x in r.info.get("renamed", ())) or "-")
+        if key == "export_file":
+            kind, label = self.kind_of_view(), self.source.currentData() or ""
+            if not kind or not label:
+                return None
+            dest = win.ask_path(self._tr("tabs_page.catalogs.export_file"), save=True)
+            return self._done(cf.export_file(s, kind, label, dest) if dest else None)
+        if row is None:
+            return None
+        if key == "edit_entry":
+            return open_form(win, "catalog:" + row.kind, row.id, title=self._tr("tabs_page.catalogs.edit_entry"))
+        cmd = {"duplicate": ("catalog_duplicate_entry", {}), "delete": ("catalog_remove_entry", {"user_only": True}),
+               "reset": ("catalog_reset_entry", {})}[key]
+        return self._done(s.catalog_command(row.kind, cmd[0], eid=row.id, **cmd[1]))
+
     def act(self, key):
+        if key in EDITING:
+            return self.edit(key)
         if key == "new_file":
             return self.new_file()
         row = self.selected()

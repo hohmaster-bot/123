@@ -162,6 +162,12 @@ class Session(object):
             fn(self.CATALOG_TOPICS)
         return DispatchResult(True, topics=self.CATALOG_TOPICS, info=dict(result.info))
 
+    def reload_catalog(self, kind):
+        """Package 41 P3: read every user file of a kind again (after an import); subscribers get "catalogs"."""
+        self._catalogs.pop(kind, None)
+        for fn in self._subscribers:
+            fn(self.CATALOG_TOPICS)
+
     def new_catalog_file(self, kind, label):
         """Package 40 P5 (owner decision 6): a new user catalog file of a kind with its own source label
         (catalogs/<kind>__<label slug>.json; catalog_create refuses an existing file)."""
