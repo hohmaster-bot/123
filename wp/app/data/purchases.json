@@ -17,5 +17,24 @@
   {"id": "make_language_native", "param": "lid", "choices": "languages"},
   {"id": "buy_seed", "param": "name", "choices": "text"},
   {"id": "sprout_seed", "param": "seed_id", "choices": "seeds"}
+ ],
+ "structured_note": "Package 42 P3 (Q320; wp/app/purchase_forms.py): the purchases whose command needs several inputs; one button each opens the generic form (D40) of its fields: kind int / text / bool3 (yes / no / not set = the default of the command) / enum (choices: a record source as above, or code:<list of the core>) / table (a list of choices: column, choices). default: the text the field starts with; low / high: input limits (not game rules: the command keeps every rule and refuses). deltas: the character fields whose change the dry run shows (the price and what is gained).",
+ "structured_columns": 4,
+ "deltas": ["training", "attention", "comfort_current", "ov", "trauma", "base_points_tenths"],
+ "structured": [
+  {"id": "buy_professionalism", "fields": [{"key": "class_skill_points", "kind": "int", "default": "2", "low": 0, "high": 100},
+                                           {"key": "skills", "kind": "table", "column": "skill", "choices": "skills"}]},
+  {"id": "learn_spell", "fields": [{"key": "name", "kind": "text"}, {"key": "circle", "kind": "int", "default": "1", "low": 0, "high": 100},
+                                   {"key": "discount", "kind": "bool3"}]},
+  {"id": "buy_spell_upgrade", "fields": [{"key": "spid", "kind": "enum", "choices": "spells"}, {"key": "name", "kind": "text"},
+                                         {"key": "metamagic", "kind": "int", "default": "0", "low": 0, "high": 100}]},
+  {"id": "buy_maneuver", "fields": [{"key": "name", "kind": "text"}]},
+  {"id": "exchange_comfort", "fields": [{"key": "n", "kind": "int", "default": "1", "low": 1, "high": 1000}]},
+  {"id": "remove_ot_comfort", "fields": [{"key": "n", "kind": "int", "default": "1", "low": 1, "high": 1000}]},
+  {"id": "attention_to_training", "fields": [{"key": "n", "kind": "int", "default": "1", "low": 1, "high": 1000}]},
+  {"id": "attention_to_base_points", "fields": [{"key": "n", "kind": "int", "default": "1", "low": 1, "high": 1000}]},
+  {"id": "convert_attention", "fields": []},
+  {"id": "remove_ot_attention", "fields": [{"key": "n", "kind": "int", "default": "1", "low": 1, "high": 1000}]},
+  {"id": "raise_heal_rating", "fields": [{"key": "injury_id", "kind": "enum", "choices": "injuries"}]}
  ]
 }

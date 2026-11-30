@@ -27,9 +27,10 @@ def label_of(tr, key):
 
 
 class FormDialog(SizedDialog, QDialog):
-    def __init__(self, win, form, oid="", title="", path=""):
+    def __init__(self, win, form, oid="", title="", path="", texts=None):
         super().__init__(win)
         self.win, self.session, self.form, self.oid, self.path = win, win.session, form, oid, path
+        self.texts = texts or {}           # {field: {value: shown text}} of the choices (package 42 P3)
         tr = win.tr
         self.fields = forms.fields(self.session, form, oid)
         self.widgets = {}
@@ -62,7 +63,7 @@ class FormDialog(SizedDialog, QDialog):
 
     def _widget(self, f):
         if f.kind == forms.TABLE:
-            return TableField(f, label_of, self.win.tr)
+            return TableField(f, label_of, self.win.tr, self.texts)
         text = forms.text(f)
         if f.kind == forms.BOOL:
             w = QCheckBox()
@@ -70,7 +71,7 @@ class FormDialog(SizedDialog, QDialog):
         elif f.kind in (forms.ENUM, forms.REF, forms.BOOL3):
             w = QComboBox()
             for c in f.choices or ():
-                w.addItem(c or "-", c)
+                w.addItem(self.texts.get(f.key, {}).get(c, c) or "-", c)
             i = w.findData(text)
             if i < 0 and text:
                 w.addItem(text, text)
@@ -111,18 +112,23 @@ class FormDialog(SizedDialog, QDialog):
         else:
             w.setText(value)
 
+    def error_text(self, e):
+        """The message of a FormError (the field and column labels)."""
+        tr = self.win.tr
+        vals = list(e.values)
+        if vals:
+            vals[0] = label_of(tr, str(vals[0]))
+        if e.key == "form.bad_row":                      # (field, row, column, value): the column label
+            field_, row, column, value = vals
+            vals = [field_, row, label_of(tr, str(column)) if column else "", value]
+        return tr(e.key, values=tuple(vals))
+
     def save(self):
-        tr, lang = self.win.tr, self.win.lang()
+        lang = self.win.lang()
         try:
             self.results = forms.apply(self.session, self.form, self.raws(), self.oid, self.path)
         except forms.FormError as e:
-            vals = list(e.values)
-            if vals:
-                vals[0] = label_of(tr, str(vals[0]))
-            if e.key == "form.bad_row":                      # (field, row, column, value): the column label
-                field_, row, column, value = vals
-                vals = [field_, row, label_of(tr, str(column)) if column else "", value]
-            self.message.setText(tr(e.key, values=tuple(vals)))
+            self.message.setText(self.error_text(e))
             return False
         bad = next((r for r in self.results if not r.ok), None)
         if bad is not None:

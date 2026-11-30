@@ -1,9 +1,12 @@
 """Break registry: package 42 (P1 list / table fields of the form engine; P2 the skill form and the character name;
-later parts add their entries)."""
+P3 the structured training purchases; later parts add their entries)."""
 M1 = ("model/test_pkg42a.py",)
 UI1 = ("ui/test_p42a.py",)
 M2 = ("model/test_pkg42b.py",)
 UI2 = ("ui/test_p42b.py",)
+M3 = ("model/test_pkg42c.py",)
+UI3 = ("ui/test_p42c.py",)
+PF = "wp/app/purchase_forms.py"
 FT = "wp/app/form_tables.py"
 FM = "wp/app/forms.py"
 
@@ -58,4 +61,24 @@ ENTRIES = [
          rule="decision 3: the sheet view gives the character name"),
     dict(id="p42-ui-title", file="wp/ui/window.py", old="        if ALL in topics:\n            self.update_title()\n", new="",
          suites=UI2, rule="decision 3: the window title follows the character name"),
+    # ------------------------------------------------------------ P3 structured training purchases (Q320)
+    dict(id="p42-buy-parse", file=PF, old="    values = forms.parse_all(fields(session, pid), raws)\n",
+         new="    values = dict(raws)\n", suites=M3,
+         rule="P3: the inputs of a purchase are checked like form fields (a whole number, its limits)"),
+    dict(id="p42-buy-dryrun", file=PF, old="        r = dispatch(ch, cmd, **params)\n    except CommandError as e:\n        return None, e\n",
+         new="        r = dispatch(ch, cmd, **params)\n    except CommandError as e:\n        return (), None\n",
+         suites=M3 + UI3, rule="P3: the dry run of the command refuses (no points, no attention)"),
+    dict(id="p42-buy-deltas", file=PF, old="    return tuple((f, getattr(r.state, f) - getattr(ch, f)) for f in DELTA_FIELDS",
+         new="    return tuple((f, 0) for f in DELTA_FIELDS", suites=M3 + UI3,
+         rule="P3: the dry run shows what is paid and gained"),
+    dict(id="p42-buy-first", file=PF, old="            default = ch[0]                      # a choice starts",
+         new="            default = \"\"                      # a choice starts", suites=M3,
+         rule="P3: a choice field starts at its first value"),
+    dict(id="p42-buy-form", file=FM, old="        return purchase_forms.plan(session, form[len(PURCHASE):], raws)\n",
+         new="        return []\n", suites=M3 + UI3, rule="P3: Buy runs the purchase command (journal, undo)"),
+    dict(id="p42-ui-buy-grey", file="wp/ui/purchase_dialog.py", old="            b.setEnabled(refusal is None or needs_input)",
+         new="            b.setEnabled(True)", suites=UI3, rule="P3: a button refused by its dry run is greyed"),
+    dict(id="p42-ui-buy-dialog", file="wp/ui/purchase_dialog.py", old="        self.save_button.setEnabled(refusal is None)\n",
+         new="        self.save_button.setEnabled(True)\n", suites=UI3,
+         rule="P3: the dialog greys Buy with the refusal of the current inputs"),
 ]

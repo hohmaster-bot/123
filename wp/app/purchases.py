@@ -17,10 +17,11 @@ TEXT = "text"
 
 def _load():
     with io.open(DATA, encoding="utf-8") as f:
-        return tuple(json.load(f)["purchases"])
+        return json.load(f)
 
 
-ITEMS = _load()
+DEF = _load()
+ITEMS = tuple(DEF["purchases"])
 
 
 def items():
@@ -32,7 +33,11 @@ def item(pid):
 
 
 def choices(session, pid):
-    src = item(pid).get("choices")
+    return source_choices(session, item(pid).get("choices"))
+
+
+def source_choices(session, src):
+    """((value, text), ...) of a choice source (stats, skills, weapons, languages, seeds, spells, injuries)."""
     ch = session.character
     if src is None:
         return ()
@@ -49,6 +54,10 @@ def choices(session, pid):
         return tuple((lg.lid, lg.name) for lg in ch.languages)
     if src == "seeds":
         return tuple((x.sid, x.name) for x in ch.seeds if not x.sprouted)
+    if src == "spells":                           # package 42 P3
+        return tuple((x.spid, x.name) for x in ch.spells)
+    if src == "injuries":
+        return tuple((x.jid, x.name) for x in ch.injuries)
     return ()
 
 

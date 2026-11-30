@@ -35,6 +35,9 @@ class TrainingPage(Page):
         from wp.ui.purchase_bar import PurchaseBar
         self.purchases = PurchaseBar(self)                # package 41 P5: every training purchase with a command
         lay.addWidget(self.purchases)
+        from wp.ui.purchase_dialog import StructuredBar
+        self.structured = StructuredBar(self)             # package 42 P3: the purchases with a structured input
+        lay.addWidget(self.structured)
         self.cat_title = QLabel()
         self.cat_title.setObjectName("block_title")
         lay.addWidget(self.cat_title)
@@ -66,6 +69,7 @@ class TrainingPage(Page):
         rows = tl.qualification_rows(s.character.items)
         self.fill(rows, [(name, n, yes(tr, bought)) for _iid, name, n, bought in rows])
         self.purchases.show_data(tr)
+        self.structured.show_data(tr)
         self.cat_title.setText(tr("tabs_page.training.catalog"))
         self.show_locked.setText(tr("tabs_page.training.show_locked"))
         self.buy_button.setText(tr("tabs_page.training.buy"))

@@ -31,6 +31,18 @@ text are written as open questions (Q321 and later).
     renames it). An old file without a name loads with name "" and shows its file name (forms.character_name, the
     sheet view "name", the window title "name (file)" when they differ). Package 41's file rename from the form is
     gone (Q316 narrowed).
+- P3 (structured training purchases, Q320):
+  - wp/app/purchase_forms.py (Qt-free): the purchases with a structured input are data (purchases.json
+    "structured": the fields, their kinds, defaults and input limits) and go through the generic form engine (form
+    purchase:<command>, D40): professionalism (class skill points, a list of skills), learn a spell (name, circle,
+    discount yes / no / not set), a spell upgrade (spell, name, metamagic), a new maneuver (name), the comfort exchange,
+    the OT removal by comfort, the attention conversions (training, base points, OV, OT, healing rating). Only
+    existing commands (a test checks it); every rule stays in its command. offer() = a dry run: what is paid and
+    gained (training, attention, comfort, OV, OT, base point tenths) or the refusal.
+  - wp/ui/purchase_dialog.py: the Training tab has a button grid (normal play); a button refused by its dry run with
+    the default inputs is greyed with the reason on hover; the dialog (the generic form dialog) re-runs the dry run on
+    every change, shows the price / gain and greys Buy with the refusal. The table widget emits "changed"; the form
+    dialog shows the names of chosen records (skills, spells, injuries).
 
 ## Tests and breaks
 - P1: run_all: suites 133, passed 131, failed 2 (TRANSLATION_TODO.md not regenerated; the index 2 of the row error
@@ -47,6 +59,13 @@ text are written as open questions (Q321 and later).
   the armor flag 7, a bad tier refused; rename Hilda with the file Hero, undo, an empty name refused; the name saved
   and loaded; an old file without a name shows the file name), ui/test_p42b.py (2); 8 breaks. The package 41 case
   test_pkg41a "name" follows decision 3 now (the form sets the name, the file keeps its name).
+- P3: run_all: suites 137, passed 137, failed 0. break_check p42-buy p42-ui-buy p42-ui-table p41-buy p41-ui-buy:
+  entries 12, caught 12, missed 0. New suites model/test_pkg42c.py (8 cases: professionalism 300 (2000 -> 1700,
+  specialized, undo); spells 60 / a book 30 / an upgrade 125 (1 slot), undo; a maneuver 250; 2 comfort -> +20
+  training, 1 comfort -> OT -3, undo; attention -> training +10 / base points +4 tenths / OV +2 / OT -2 / RL +2;
+  refused with 100 training, without attention, 0 comfort; every purchase is an existing command; the default dry
+  runs), ui/test_p42c.py (2: greyed with the refusal on hover / open for a typed input; the spell dialog: Buy greyed
+  without a name, "training -60", bought -> 1940); 7 breaks.
 
 ## Changes to old rules
 - P1: none in RULES. forms.json: "tables", "table_lines", the trigger / reroll enums and limits; edit_entry checks the
@@ -54,12 +73,17 @@ text are written as open questions (Q321 and later).
 - P2: none in RULES. New field Character.name (an old file loads without it: the file name is shown; no migration);
   new command set_character_name; the sheet form field file_name (package 41: the file renamed from the form) is
   replaced by name (owner decision 3).
+- P3: none in RULES. purchases.json "structured", "deltas", "structured_columns"; purchases.source_choices (spells,
+  injuries added).
 
 ## Assumptions
 - P1: Q321 (which list fields are tables and their columns; trigger params kept, not shown; a catalog row gets no
   default key it did not have; spell damage and hidden property effects are not tables).
 - P2: Q322 (the skill form fields and no rule limits in it; the name refused empty; the title "name (file)").
+- P3: Q323 (which purchases, their inputs and defaults; the OT removal by comfort included; professionalism skill
+  points typed by hand; a button with a needed input stays open).
 
 ## Open questions (ids)
 - P1: new Q321.
 - P2: new Q322; Q316 narrowed (the name part closed by owner decision 3).
+- P3: new Q323; Q320 narrowed (the purchases it listed now have buttons).

@@ -34,6 +34,7 @@ ABILITY = "ability:"
 CATALOG = "catalog:"
 CODE = "code:"
 SHEET = "sheet"
+PURCHASE = "purchase:"                 # package 42 P3: the form of a structured training purchase (purchase_forms.py)
 NAME_FIELDS = ("name", "title")
 CHAR_NAME = "name"                     # package 42 (decision 3): the character name (set_character_name; the file keeps
                                        # its name, Save as renames it); an old file shows its file name
@@ -233,6 +234,9 @@ def _catalog_fields(session, kind, eid):
 
 
 def fields(session, form, oid=""):
+    if form.startswith(PURCHASE):                  # package 42 P3: a structured training purchase
+        from wp.app import purchase_forms
+        return purchase_forms.fields(session, form[len(PURCHASE):])
     if form == SHEET:
         return _sheet_fields(session)
     if form.startswith(CATALOG):
@@ -398,6 +402,9 @@ def _sheet_plan(session, fs, values):
 
 
 def plan(session, form, raws, oid="", path=""):
+    if form.startswith(PURCHASE):
+        from wp.app import purchase_forms
+        return purchase_forms.plan(session, form[len(PURCHASE):], raws)
     fs = fields(session, form, oid)
     values = parse_all(fs, raws)
     if form == SHEET:

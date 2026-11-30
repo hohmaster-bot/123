@@ -3,6 +3,7 @@ form model (wp/app/form_tables.py). One column per row field: a list to choose f
 a text cell for the others; "+" adds a row with the defaults of the row record, "-" removes the selected row. The
 typed texts go back to the form model, which checks every cell (a bad cell: nothing is saved).
 """
+from PySide6.QtCore import Signal
 from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout,
                                QWidget)
 
@@ -10,8 +11,11 @@ from wp.app import form_tables, forms
 
 
 class TableField(QWidget):
-    def __init__(self, field, label, tr):
+    changed = Signal()                 # a row added / removed or a cell changed (the purchase dialog re-runs its offer)
+
+    def __init__(self, field, label, tr, texts=None):
         super().__init__()
+        self.texts = texts or {}           # {column: {value: shown text}} (package 42 P3: skill / spell names)
         self.field = field
         self.ids = []
         lay = QVBoxLayout(self)
@@ -19,6 +23,7 @@ class TableField(QWidget):
         self.table = QTableWidget(0, len(field.columns))
         self.table.setHorizontalHeaderLabels([label(tr, c.key) for c in field.columns])
         self.table.setMinimumHeight(int(self.fontMetrics().height() * forms.DEF["table_lines"]))
+        self.table.cellChanged.connect(lambda _r, _c: self.changed.emit())
         lay.addWidget(self.table)
         bar = QHBoxLayout()
         self.add_button, self.remove_button = QPushButton(tr("form.row_add")), QPushButton(tr("form.row_remove"))
@@ -43,17 +48,19 @@ class TableField(QWidget):
             if col.choices is not None:
                 w = QComboBox()
                 for ch in col.choices:
-                    w.addItem(ch or "-", ch)
+                    w.addItem(self.texts.get(col.key, {}).get(ch, ch) or "-", ch)
                 i = w.findData(value)
                 if i < 0 and value:
                     w.addItem(value, value)
                     i = w.count() - 1
                 w.setCurrentIndex(max(i, 0))
+                w.currentIndexChanged.connect(lambda _i: self.changed.emit())
                 self.table.setCellWidget(r, c, w)
             else:
                 self.table.setItem(r, c, QTableWidgetItem(value))
         if self.field.table.get("one"):
             self.add_button.setEnabled(False)
+        self.changed.emit()
         return r
 
     def remove_row(self, r=None):
@@ -64,6 +71,7 @@ class TableField(QWidget):
         del self.ids[r]
         if self.field.table.get("one"):
             self.add_button.setEnabled(True)
+        self.changed.emit()
         return True
 
     def set_cell(self, r, key, value):

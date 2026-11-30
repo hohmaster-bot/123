@@ -1619,7 +1619,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (782)
+## Лишние ключи (нигде не нужны) (809)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1748,6 +1748,8 @@
 - `form.field.charges`
 - `form.field.charges_current`
 - `form.field.charges_max`
+- `form.field.circle`
+- `form.field.class_skill_points`
 - `form.field.comfort_bonus`
 - `form.field.condition_tag`
 - `form.field.consumable`
@@ -1765,6 +1767,7 @@
 - `form.field.damage_small2`
 - `form.field.damage_text`
 - `form.field.description`
+- `form.field.discount`
 - `form.field.dtype`
 - `form.field.durability`
 - `form.field.durable`
@@ -1784,6 +1787,7 @@
 - `form.field.hp`
 - `form.field.hp_bonus`
 - `form.field.ilvl`
+- `form.field.injury_id`
 - `form.field.is_stance`
 - `form.field.item`
 - `form.field.iterative_step`
@@ -1792,7 +1796,9 @@
 - `form.field.level`
 - `form.field.max`
 - `form.field.max_dex`
+- `form.field.metamagic`
 - `form.field.min_qualification`
+- `form.field.n`
 - `form.field.name`
 - `form.field.needs`
 - `form.field.note`
@@ -1816,8 +1822,11 @@
 - `form.field.shield`
 - `form.field.shield_type`
 - `form.field.size`
+- `form.field.skill`
 - `form.field.skill_penalty`
+- `form.field.skills`
 - `form.field.slot`
+- `form.field.spid`
 - `form.field.stat`
 - `form.field.story`
 - `form.field.tab`
@@ -2001,6 +2010,8 @@
 - `param.initiative`
 - `param.ref`
 - `param.will`
+- `purchase.attention_to_base_points`
+- `purchase.attention_to_training`
 - `purchase.buy`
 - `purchase.buy_ability`
 - `purchase.buy_armor_grade`
@@ -2009,15 +2020,31 @@
 - `purchase.buy_combat_basics`
 - `purchase.buy_hp`
 - `purchase.buy_language`
+- `purchase.buy_maneuver`
+- `purchase.buy_professionalism`
 - `purchase.buy_reaction`
 - `purchase.buy_seed`
 - `purchase.buy_shield_grade`
 - `purchase.buy_skill_rank`
+- `purchase.buy_spell_upgrade`
 - `purchase.buy_weapon_grade`
+- `purchase.choose_in_dialog`
+- `purchase.convert_attention`
+- `purchase.delta.attention`
+- `purchase.delta.base_points_tenths`
+- `purchase.delta.comfort_current`
+- `purchase.delta.ov`
+- `purchase.delta.training`
+- `purchase.delta.trauma`
+- `purchase.exchange_comfort`
+- `purchase.learn_spell`
 - `purchase.make_language_native`
 - `purchase.name`
 - `purchase.price`
 - `purchase.promote_skill`
+- `purchase.raise_heal_rating`
+- `purchase.remove_ot_attention`
+- `purchase.remove_ot_comfort`
 - `purchase.sprout_seed`
 - `reason.editor_mode_needed`
 - `reason.effect_value_needed`
