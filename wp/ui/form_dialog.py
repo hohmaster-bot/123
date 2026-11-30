@@ -1,0 +1,136 @@
+"""The ONE generic form dialog (package 41, owner decision 3, D40): it shows the fields of any form of the Qt-free
+form model (wp/app/forms.py: the sheet, a taken record, a catalog entry) and gives back the typed texts. A field
+kind picks its widget: text -> a line, long text -> a text box, bool -> a check box, enum / reference -> a list to
+choose from, every other kind -> a line checked by the form model (int with limits, formula, list of texts, data).
+Save runs the commands of the changed fields (forms.apply: journal, undo); an invalid field is never saved: its
+message is shown under the form and the dialog stays open. Opened only in the editor mode (owner decision 2).
+"""
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
+                               QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
+
+from wp.app import forms
+from wp.i18n import i18n
+from wp.ui.dialog_size import SizedDialog
+
+
+def label_of(tr, key):
+    """form.field.<key> (a stat field: the stat name), else catalog.field.<key>, else the key."""
+    if key.startswith(forms.ABILITY):
+        _, a, f = key.split(":")
+        return "%s (%s)" % (tr("stat." + a), tr("form.field." + f))
+    for k in ("form.field." + key, "catalog.field." + key):
+        if tr(k) != k:
+            return tr(k)
+    return key
+
+
+class FormDialog(SizedDialog, QDialog):
+    def __init__(self, win, form, oid="", title=""):
+        super().__init__(win)
+        self.win, self.session, self.form, self.oid = win, win.session, form, oid
+        tr = win.tr
+        self.fields = forms.fields(self.session, form, oid)
+        self.widgets = {}
+        lay = QVBoxLayout(self)
+        box = QWidget()
+        grid = QFormLayout(box)
+        for f in self.fields:
+            w = self._widget(f)
+            self.widgets[f.key] = w
+            grid.addRow(label_of(tr, f.key), w)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setWidget(box)
+        lay.addWidget(scroll, 1)
+        self.message = QLabel()
+        self.message.setObjectName("message")
+        self.message.setWordWrap(True)
+        lay.addWidget(self.message)
+        bar = QHBoxLayout()
+        bar.addStretch(1)
+        self.save_button, self.cancel_button = QPushButton(tr("form.save")), QPushButton(tr("form.cancel"))
+        self.save_button.clicked.connect(self.save)
+        self.cancel_button.clicked.connect(self.reject)
+        bar.addWidget(self.save_button)
+        bar.addWidget(self.cancel_button)
+        lay.addLayout(bar)
+        self.results = []
+        self.setWindowTitle(title or tr("form.title"))
+        self.setup_size(win, "form:" + form.split(":")[0])
+
+    def _widget(self, f):
+        text = forms.text(f)
+        if f.kind == forms.BOOL:
+            w = QCheckBox()
+            w.setChecked(bool(f.value))
+        elif f.kind in (forms.ENUM, forms.REF):
+            w = QComboBox()
+            for c in f.choices or ():
+                w.addItem(c or "-", c)
+            i = w.findData(text)
+            if i < 0 and text:
+                w.addItem(text, text)
+                i = w.count() - 1
+            w.setCurrentIndex(max(i, 0))
+        elif f.kind == forms.LONG:
+            w = QPlainTextEdit(text)
+            w.setFixedHeight(int(w.fontMetrics().height() * forms.DEF["long_text_lines"]))
+        else:
+            w = QLineEdit(text)
+        return w
+
+    def raws(self):
+        """{key: the typed text (a bool for a check box)} of every field."""
+        out = {}
+        for key, w in self.widgets.items():
+            if isinstance(w, QCheckBox):
+                out[key] = w.isChecked()
+            elif isinstance(w, QComboBox):
+                out[key] = w.currentData() if w.currentData() is not None else ""
+            elif isinstance(w, QPlainTextEdit):
+                out[key] = w.toPlainText()
+            else:
+                out[key] = w.text()
+        return out
+
+    def set_text(self, key, value):
+        """Tests: type a value into a field."""
+        w = self.widgets[key]
+        if isinstance(w, QCheckBox):
+            w.setChecked(bool(value))
+        elif isinstance(w, QComboBox):
+            w.setCurrentIndex(w.findData(value))
+        elif isinstance(w, QPlainTextEdit):
+            w.setPlainText(value)
+        else:
+            w.setText(value)
+
+    def save(self):
+        tr, lang = self.win.tr, self.win.lang()
+        try:
+            self.results = forms.apply(self.session, self.form, self.raws(), self.oid)
+        except forms.FormError as e:
+            vals = list(e.values)
+            if vals:
+                vals[0] = label_of(tr, str(vals[0]))
+            self.message.setText(tr(e.key, values=tuple(vals)))
+            return False
+        bad = next((r for r in self.results if not r.ok), None)
+        if bad is not None:
+            self.message.setText(i18n.text_for(bad, lang))
+            return False
+        self.message.setText("")
+        self.accept()
+        return True
+
+
+def open_form(win, form, oid="", title=""):
+    """Open the form of the sheet / a record / a catalog entry (only in the editor mode, owner decision 2)."""
+    if not getattr(win.session, "editor_mode", False) or win.session.character is None and not form.startswith(
+            forms.CATALOG):
+        return None
+    dlg = FormDialog(win, form, oid, title)
+    win.form_dialog = dlg
+    if not win.quiet:
+        dlg.open()
+    return dlg
