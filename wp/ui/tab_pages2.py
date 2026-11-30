@@ -20,6 +20,7 @@ class InventoryPage(Page):
     COLS = ("name", "weight", "quantity", "worn", "in_hands", "state")
     ACTIONS = ("equip", "unequip", "effects")
     REMOVABLE = True
+    EDITABLE = True
 
     def removable(self):
         row = self.selected()
@@ -69,6 +70,7 @@ class FeatsPage(Page):
     COLS = ("name", "charges", "cooldown")
     ACTIONS = ("favorite", "fire", "link", "effects")
     REMOVABLE = True
+    EDITABLE = True
 
     def removable(self):
         row = self.selected()

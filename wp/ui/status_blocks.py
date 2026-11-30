@@ -166,6 +166,11 @@ class StatusesBlock(_Scroll):
                 row.addWidget(star)
                 widgets.update(on=on, star=star)
                 if getattr(self.session, "editor_mode", False):   # package 40 P4 (decision 5): editor mode only
+                    ed = QPushButton(tr("tabs_page.edit_record"))      # package 41 P2: the generic form
+                    ed.setObjectName("small")
+                    ed.clicked.connect(lambda _=False, sid=e.eid: self.edit(sid))
+                    row.addWidget(ed)
+                    widgets["edit"] = ed
                     rm = QPushButton(tr("tabs_page.remove_taken"))
                     rm.setObjectName("small")
                     rm.clicked.connect(lambda _=False, sid=e.eid: self.remove(sid))
@@ -188,6 +193,13 @@ class StatusesBlock(_Scroll):
 
     def toggle(self, sid, active):
         return self.run("remove_status" if active else "activate_status", sid=sid)
+
+    def edit(self, sid):
+        """Package 41 P2: the generic form of the status (editor mode only, D40)."""
+        if self.win is None:
+            return None
+        from wp.ui.form_dialog import open_form
+        return open_form(self.win, "statuses", sid, title=self._tr("tabs_page.edit_record"))
 
     def remove(self, sid):
         """Package 40 P4: remove the status with everything it brought (editor mode only, remove_taken)."""

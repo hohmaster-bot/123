@@ -63,7 +63,7 @@ class FormDialog(SizedDialog, QDialog):
         if f.kind == forms.BOOL:
             w = QCheckBox()
             w.setChecked(bool(f.value))
-        elif f.kind in (forms.ENUM, forms.REF):
+        elif f.kind in (forms.ENUM, forms.REF, forms.BOOL3):
             w = QComboBox()
             for c in f.choices or ():
                 w.addItem(c or "-", c)

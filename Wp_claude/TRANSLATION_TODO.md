@@ -1619,7 +1619,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (702)
+## Лишние ключи (нигде не нужны) (705)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -2211,12 +2211,15 @@
 - `tabs_page.col.worn`
 - `tabs_page.collapse`
 - `tabs_page.condition`
+- `tabs_page.drives.add_drive`
 - `tabs_page.drives.down`
 - `tabs_page.drives.empty`
+- `tabs_page.drives.new_name`
 - `tabs_page.drives.no_quest`
 - `tabs_page.drives.quest_title`
 - `tabs_page.drives.summary`
 - `tabs_page.drives.up`
+- `tabs_page.edit_record`
 - `tabs_page.expand`
 - `tabs_page.feats.effects`
 - `tabs_page.feats.empty`

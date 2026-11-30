@@ -17,6 +17,7 @@ SEVERITIES = ("light", "medium", "heavy")
 
 
 REMOVE = "remove_taken"                # package 40 P4 (decision 5): the editor-mode Remove button
+EDIT = "edit_record"                   # package 41 P2: the editor-mode Edit button (the generic form, D40)
 
 
 class Page(QWidget):
@@ -24,6 +25,8 @@ class Page(QWidget):
     COLS = ()
     ACTIONS = ()
     REMOVABLE = False                  # package 40 P4: the page has the editor-mode Remove (removable() says what)
+    EDITABLE = False                   # package 41 P2: the page has the editor-mode Edit (target() says what)
+    EDITOR_ACTIONS = ()                # package 41 P2: action buttons shown only in the editor mode
 
     def __init__(self, block):
         super().__init__()
@@ -54,7 +57,7 @@ class Page(QWidget):
         lay.addWidget(self.empty)
         bar = QHBoxLayout()
         self.buttons = {}
-        for key in self.ACTIONS + ((REMOVE,) if self.REMOVABLE else ()):
+        for key in self.ACTIONS + ((EDIT,) if self.EDITABLE else ()) + ((REMOVE,) if self.REMOVABLE else ()):
             b = QPushButton()
             b.setObjectName("small")
             b.clicked.connect(lambda _=False, k=key: self.press(k))
@@ -68,7 +71,7 @@ class Page(QWidget):
         self._tr = tr
         self.table.setHorizontalHeaderLabels([tr("tabs_page.col." + c) for c in self.COLS])
         for k, b in self.buttons.items():
-            b.setText(tr("tabs_page.remove_taken") if k == REMOVE else tr("tabs_page.%s.%s" % (self.TAB, k)))
+            b.setText(tr("tabs_page." + k) if k in (REMOVE, EDIT) else tr("tabs_page.%s.%s" % (self.TAB, k)))
         if self.expand_button is not None:
             self.expand_button.setText(tr("tabs_page.collapse") if self.expanded() else tr("tabs_page.expand"))
         self._show()
@@ -127,11 +130,14 @@ class Page(QWidget):
         if self._tr is None or self.session is None or self.session.character is None:
             return
         self.show_data(self._tr, self.session)
-        if REMOVE in self.buttons:
-            self.buttons[REMOVE].setVisible(bool(getattr(self.session, "editor_mode", False)))
+        for k in (REMOVE, EDIT) + self.EDITOR_ACTIONS:
+            if k in self.buttons:
+                self.buttons[k].setVisible(bool(getattr(self.session, "editor_mode", False)))
 
     def press(self, key):
         """A button: Remove (package 40 P4) runs remove_taken on what removable() names, the others act(key)."""
+        if key == EDIT:
+            return self.edit_selected()
         if key != REMOVE:
             return self.act(key)
         target = self.removable()
@@ -140,6 +146,19 @@ class Page(QWidget):
     def removable(self):
         """(collection, id) of the selected taken record, or None."""
         return None
+
+    def target(self):
+        """(collection, id) of the selected record the Edit form opens (default: what Remove removes)."""
+        return self.removable()
+
+    def edit_selected(self):
+        """Package 41 P2: the generic form of the selected record (editor mode only, D40)."""
+        t = self.target()
+        win = self.block.win
+        if t is None or win is None:
+            return None
+        from wp.ui.form_dialog import open_form
+        return open_form(win, t[0], t[1], title=self._tr("tabs_page.edit_record"))
 
     def show_data(self, tr, s):
         raise NotImplementedError
@@ -154,6 +173,12 @@ def yes(tr, v):
 
 class InjuriesPage(Page):
     TAB = "injuries"
+    EDITABLE = True
+
+    def target(self):
+        row = self.selected()
+        return None if row is None else ("injuries", row[0])
+
     COLS = ("name", "severity", "heal_rating", "permanent", "charges")
     ACTIONS = ("take", "effects")
     NEEDS_ROW = False
@@ -184,8 +209,30 @@ class InjuriesPage(Page):
 
 class DrivesPage(Page):
     TAB = "drives"
+    EDITABLE = True
+    REMOVABLE = True
+
+    def target(self):
+        row = self.selected()
+        return None if row is None else ("drives", row[0])
+
+    def press(self, key):
+        """Package 41 P2: in the editor mode a drive is added (then its form opens), edited and removed."""
+        if key == "remove_taken":
+            t = self.target()
+            return None if t is None else self.run("remove_drive", did=t[1])
+        if key == "add_drive":
+            r = self.run("add_drive", name=self._tr("tabs_page.drives.new_name"))
+            if r is not None and r.ok and self.block.win is not None:
+                from wp.ui.form_dialog import open_form
+                did = self.session.character.drives[-1].did
+                return open_form(self.block.win, "drives", did, title=self._tr("tabs_page.edit_record"))
+            return r
+        return super().press(key)
+
     COLS = ("name", "type", "level", "principle", "quest", "comfort_received")
-    ACTIONS = ("up", "down")
+    ACTIONS = ("up", "down", "add_drive")
+    EDITOR_ACTIONS = ("add_drive",)
 
     def __init__(self, block):
         super().__init__(block)

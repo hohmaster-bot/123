@@ -27,3 +27,22 @@ ENTRIES = [
          old='    if not getattr(win.session, "editor_mode", False) or', new="    if False or", suites=UI1,
          rule="decision 2: the new editors open only in the editor mode"),
 ]
+M2 = ("model/test_pkg41b.py",)
+UI2 = ("ui/test_p41b.py",)
+ENTRIES += [
+    # ------------------------------------------------------------ P2 taken records (decision 1)
+    dict(id="p41-record-nested", file=FM, old="        top[head] = _nested(base, key, v)", new="        top[head] = v",
+         suites=M2, rule="decision 1: charges max / recharge of a taken record (a nested field) are edited"),
+    dict(id="p41-record-empty", file=FM, old="        opt = opt or inner is not t", new="        opt = opt",
+         suites=M2 + UI2, rule="the empty charge fields of a record without charges stay empty"),
+    dict(id="p41-record-one-step", file=FM,
+         old='    return [("edit_entry", dict(top, collection=form, oid=oid))]',
+         new='    return [("edit_entry", {k: v, "collection": form, "oid": oid}) for k, v in top.items()]', suites=M2,
+         rule="decision 2: one edit of a record = one command (one undo step)"),
+    dict(id="p41-ui-edit-visible", file="wp/ui/tab_pages.py",
+         old="        for k in (REMOVE, EDIT) + self.EDITOR_ACTIONS:", new="        for k in (REMOVE,):", suites=UI2,
+         rule="decision 2: Edit and New drive only in the editor mode"),
+    dict(id="p41-ui-drive-form", file="wp/ui/tab_pages.py",
+         old='                return open_form(self.block.win, "drives", did, title=self._tr("tabs_page.edit_record"))',
+         new="                return None", suites=UI2, rule="decision 1: a new drive opens its form"),
+]

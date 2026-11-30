@@ -19,6 +19,7 @@ class NarrativePage(Page):
     ACTIONS = ("add", "edit", "close", "remove")
     NEEDS_ROW = False
     REMOVABLE = True
+    EDITABLE = True
 
     def removable(self):
         """Package 40 P4: a quirk is removed with remove_taken (editor mode); notes, quests ... keep Remove."""

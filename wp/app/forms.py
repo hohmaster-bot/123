@@ -28,6 +28,8 @@ from wp.storage import typecheck
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "forms.json")
 INT, NUMBER, TEXT, LONG, FORMULA, BOOL, LIST, ENUM, REF, ANY = (
     "int", "number", "text", "long_text", "formula", "bool", "list", "enum", "ref", "any")
+BOOL3 = "bool3"                         # yes / no / not set (an optional true / false: the default applies)
+BOOL3_CHOICES = ("", "true", "false")
 ABILITY = "ability:"
 CATALOG = "catalog:"
 CODE = "code:"
@@ -66,7 +68,7 @@ def _code_enum(name):
 
 def choices(session, key, form=""):
     """The allowed values of an enum / reference field, or None."""
-    src = DEF["enums"].get(key)
+    src = DEF["enums"].get("%s.%s" % (form, key), DEF["enums"].get(key))
     if src is None:
         return None
     if isinstance(src, list):
@@ -87,7 +89,7 @@ def _kind_of_type(t, key):
     if opt:
         t = next(a for a in typing.get_args(t) if a is not type(None))
     if t is bool:
-        k = BOOL
+        k = BOOL3 if opt else BOOL
     elif t is int:
         k = INT
     elif t is float:
@@ -105,26 +107,32 @@ def _kind_of_type(t, key):
 
 def _resolve(rec, path):
     """(the leaf value, its type) of a dotted path of a record; a missing nested record reads as its default."""
-    obj, cls = rec, type(rec)
+    obj, cls, opt = rec, type(rec), False
     parts = path.split(".")
     for i, p in enumerate(parts):
         t = typecheck.hints(cls)[p]
         if i == len(parts) - 1:
-            return (getattr(obj, p) if obj is not None else None), t
+            return (getattr(obj, p) if obj is not None else None), t, opt
         inner = next((a for a in typing.get_args(t) if dataclasses.is_dataclass(a)), t)
+        opt = opt or inner is not t                     # an Optional nested record: its fields may stay empty
         obj, cls = (getattr(obj, p) if obj is not None else None), inner
-    return None, None
+    return None, None, opt
 
 
-def _field(session, form, key, value, t, special=None):
+def _field(session, form, key, value, t, special=None, nested_opt=False):
     kind, opt = _kind_of_type(t, key)
+    opt = opt or nested_opt
     if special and special.get("kind"):
         kind = special["kind"]
-    ch = choices(session, key, form)
-    if ch is not None:
-        kind = REF if str(DEF["enums"][key]).startswith(CATALOG) else ENUM
+    ch = BOOL3_CHOICES if kind == BOOL3 else choices(session, key, form)
+    if ch is not None and kind != BOOL3:
+        src = DEF["enums"].get("%s.%s" % (form, key), DEF["enums"].get(key))
+        kind = REF if str(src).startswith(CATALOG) else ENUM
     low, high = _limits(form, key)
-    return Field(key, kind, value, ch, low, high, bool(opt or (special or {}).get("empty")))
+    empty = bool(opt or (special or {}).get("empty"))
+    if ch is not None and empty and "" not in ch:
+        ch = ("",) + ch                                  # an empty choice for a field that may stay empty
+    return Field(key, kind, value, ch, low, high, empty)
 
 
 # ------------------------------------------------------------------ the forms
@@ -162,8 +170,8 @@ def _entry_fields(session, collection, oid):
     rec = record(session, collection, oid)
     out = []
     for key in DEF["forms"][collection]["fields"]:
-        value, t = _resolve(rec, key)
-        out.append(_field(session, collection, key, value, t))
+        value, t, nested_opt = _resolve(rec, key)
+        out.append(_field(session, collection, key, value, t, nested_opt=nested_opt))
     return out
 
 
@@ -214,6 +222,8 @@ def text(field):
         return ", ".join(str(x) for x in v)
     if field.kind == BOOL:
         return v
+    if field.kind == BOOL3:
+        return "true" if v else "false"
     if field.kind == ANY:
         return json.dumps(v, ensure_ascii=False)
     return str(v)
@@ -252,8 +262,12 @@ def parse(field, raw):
         except cf.FormulaError as e:
             raise FormError("form.bad_formula", (name, str(e)))
         return raw.strip()
+    if k == BOOL3:
+        if raw not in BOOL3_CHOICES:
+            raise FormError("form.not_allowed", (name, raw))
+        return raw == "true"
     if k in (ENUM, REF):
-        if raw not in (field.choices or ()):
+        if raw not in (field.choices or ()) and raw != text(field):     # the current value is always kept
             raise FormError("form.not_allowed", (name, raw))
         return raw
     if k == LIST:

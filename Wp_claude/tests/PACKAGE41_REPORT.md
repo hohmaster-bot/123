@@ -16,19 +16,35 @@ text are written as open questions (Q315 and later).
     six stat bases, level, size, base speed, training points, OT, attention, comfort max bonus, base slots, hit die,
     HP / balance / BP bonuses, reactions, OV, add experience, languages. Shot tests/ui_shots/sheet_editor_dark.png.
   - Q307 closed (decision 4; the data has Azana HP +12).
+- P2 (taken records; decision 1): forms.json lists the editable fields of feats / abilities, items, statuses, quirks,
+  injuries, drives (and pools, attacks, maneuvers for P4); nested fields of an optional record (usage.charges_max,
+  usage.recharge) build the record when set; an optional yes / no (item durable) has the choice "not set"; the
+  current value of an enum is always kept; one edit of a record = one edit_entry (one undo step). UI: "Изменить" in
+  the Feats, Inventory, Race, Narrative, Injuries and Drives tabs and per status in the statuses block (editor mode
+  only); the Drives tab has "Новый драйв" (add_drive, then its form) and Remove (remove_drive). A skill is added by
+  the catalog Add (package 39, catalog_add kind skills): no new button.
 
 ## Tests and breaks
 - P1: run_all: suites 123, passed 121, failed 2 (TRANSLATION_TODO.md not regenerated; a
   number 4 (text box lines) in form_dialog.py -> moved to forms.json long_text_lines) -> run again: suites 123,
   passed 123, failed 0. break_check p41: entries 8, caught 8, missed 0. New suites model/test_pkg41a.py (12 cases),
   ui/test_p41a.py (3); 8 breaks.
+- P2: run_all: suites 125, passed 125, failed 0. break_check p41-record p41-ui-edit p41-ui-drive: entries 5, caught 5, missed 0. New
+  suites model/test_pkg41b.py (8 cases: rename -> sheet and Sources rows, charges 3 -> 5 and the long rest refill,
+  load 10 -> 60 L, drive add / edit / limits, status / quirk, an optional yes / no, every form saved unchanged runs
+  nothing), ui/test_p41b.py (2); 5 breaks.
 
 ## Changes to old rules
 - P1: none in RULES. New data file wp/app/data/forms.json; new decision D40.
+- P2: none in RULES.
 
 ## Assumptions
 - P1: Q315 (the new editors only in the editor mode; the gate is in the UI), Q316 (the name = the file name, no undo;
   "add experience"; languages as a list; one undo step per changed command; enum values show their ids).
+- P2: Q317 (which fields of each record are in its form; a renamed record keeps its id; the Sources rows of an
+  effect use the record name; drive Remove = remove_drive; injuries have Edit only: their removal stays the healing
+  flow).
 
 ## Open questions (ids)
 - P1: new Q315, Q316; closed Q307.
+- P2: new Q317.

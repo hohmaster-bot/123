@@ -1,6 +1,6 @@
 {
  "format": 1,
- "note": "The generic form editor (package 41, owner decision 3, D40; wp/app/forms.py). A form lists the fields it edits; the field TYPE comes from the stored dataclass (wp/storage/typecheck hints: int, str, bool, a list of texts, Any = a formula) or from the catalog schema (catalog_schemas.json); this file only names the fields, their enum / reference sources, the long texts and the limits. A new field or kind gets a form by a line here, with no new UI code. Field keys: a field of the record, 'a.b' a field of a nested record (usage.charges_max), 'ability:<field>' a field of every stat (edit_ability). enums: field -> list of values, or 'code:<name>' (a list the core defines: sizes, recharges, restores, durations), or 'catalog:<kind>' (a reference to a catalog id, with a chooser). limits: [min, max] of whole numbers by '<form>.<field>' or '<field>' (UI input limits, not game rules).",
+ "note": "The generic form editor (package 41, owner decision 3, D40; wp/app/forms.py). A form lists the fields it edits; the field TYPE comes from the stored dataclass (wp/storage/typecheck hints: int, str, bool, a list of texts, Any = a formula) or from the catalog schema (catalog_schemas.json); this file only names the fields, their enum / reference sources, the long texts and the limits. A new field or kind gets a form by a line here, with no new UI code. Field keys: a field of the record, 'a.b' a field of a nested record (usage.charges_max), 'ability:<field>' a field of every stat (edit_ability). enums: '<form>.<field>' or field -> list of values (the current value of a record is always kept), or 'code:<name>' (a list the core defines: sizes, recharges, restores, durations), or 'catalog:<kind>' (a reference to a catalog id, with a chooser). limits: [min, max] of whole numbers by '<form>.<field>' or '<field>' (UI input limits, not game rules).",
  "long_text_lines": 4,
  "long_text": ["text", "note", "notes", "description", "principle", "story", "level_notes"],
  "enums": {
@@ -13,7 +13,8 @@
   "armor_type": ["", "light", "medium", "heavy"],
   "shield_type": ["", "light", "heavy", "tower"],
   "attack_kind": ["melee", "ranged", "thrown"],
-  "kind": ["melee", "ranged", "thrown"],
+  "attacks.kind": ["", "melee", "ranged", "thrown"],
+  "items.kind": ["", "WEAPON", "SHIELD", "MISC", "AMMO"],
   "grip": ["one", "off", "two"],
   "slot": "catalog:doll_slots",
   "group": "catalog:weapon_groups",

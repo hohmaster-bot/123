@@ -20,6 +20,7 @@ class RacePage(Page):
     ACTIONS = ("set_name",)
     NEEDS_ROW = False
     REMOVABLE = True
+    EDITABLE = True
 
     def removable(self):
         return self.selected()             # ("feats", id); a title row is None
