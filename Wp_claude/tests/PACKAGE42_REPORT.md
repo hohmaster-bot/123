@@ -1,0 +1,46 @@
+# Package 42 report - finish "edit anything": list fields in forms, skills, structured training purchases, taking weapons / armor / spells, the Spells tab, the character name
+
+Parts P1-P6; one section per part under each fixed heading. Owner away: choices not in RULES / UI_WISHES / the package
+text are written as open questions (Q321 and later).
+
+## Done
+- P1 (list / table fields in the form engine, D40):
+  - wp/app/form_tables.py (Qt-free): a field declared in wp/app/data/forms.json "tables" is a table: rows of a frozen
+    record on a character (Trigger, Reroll, HiddenProperty: the column kinds come from the record type), rows of dicts
+    in a catalog entry (declared column types), a list of values (one column: weapon groups, pack entries) or one
+    optional record (the usage of a catalog entry). Every cell is checked like a form field (enum / reference choices,
+    whole numbers with limits); the trigger rows also go through the trigger vocabulary check of the core (event,
+    action, the run_command allowlist). A row keeps its id and its other fields (trigger params); a new row gets an id
+    made by the program from its text / name. A bad cell: FormError form.bad_row (field, row, column, value), nothing
+    saved.
+  - wp/ui/form_table.py: the table widget of the form dialog (a chooser per enum / reference cell, "+ row" with the
+    defaults of the row record, "- row"); wp/ui/form_dialog.py uses it for every table field.
+  - The forms of feats, items, statuses, quirks and injuries have the tables Triggers and Rerolls; the item form also
+    the damage texts (small / medium / second row / as text: text only), Weapon groups and Hidden properties. Catalog
+    entries: triggers, rerolls, usage, pack entries, weapon groups, group parents are tables (before: data text).
+  - Fixed in passing (found by the new "unchanged" test): a catalog form saved untouched used to write values (a
+    whole number from a list of allowed values was stored as a text "1"; an absent field became false / empty; a
+    stored tuple differed from the list of the form). Now an untouched form runs nothing for every shipped entry.
+  - The core edit_entry refuses a trigger outside the vocabulary (reason unknown_event / unknown_action /
+    command_not_allowed).
+
+## Tests and breaks
+- P1: run_all: suites 133, passed 131, failed 2 (TRANSLATION_TODO.md not regenerated; the index 2 of the row error
+  in form_dialog.py counted as a rule number -> unpacked) -> run again: suites 133, passed 133, failed 0.
+  break_check p42 p41-form p41-sheet p41-ui-gate p41-cat p41-record: entries 26, caught 26, missed 0. New suites model/test_pkg42a.py
+  (7 cases: trigger rows add / edit / remove and undo, bad event / action / command / amount refused, a reroll 2 / 2
+  in the Rerolls view and spent to 1, weapon groups and damage text saved, a hidden property, a catalog race ability
+  trigger -4 -> -5 + a new row + usage 3 long_rest, every shipped catalog entry saved untouched runs nothing),
+  ui/test_p42a.py (3: the reroll row shows in the Rerolls block; the bad event message; a group row saved and
+  removed); 9 breaks.
+
+## Changes to old rules
+- P1: none in RULES. forms.json: "tables", "table_lines", the trigger / reroll enums and limits; edit_entry checks the
+  triggers of a record.
+
+## Assumptions
+- P1: Q321 (which list fields are tables and their columns; trigger params kept, not shown; a catalog row gets no
+  default key it did not have; spell damage and hidden property effects are not tables).
+
+## Open questions (ids)
+- P1: new Q321.

@@ -39,7 +39,8 @@ FILE_NAME = "file_name"                # the character name = its file name (Ses
 _INT = re.compile(r"^\s*[-+]?\d+\s*$")
 _NUM = re.compile(r"^\s*[-+]?\d+(\.\d+)?\s*$")
 
-Field = namedtuple("Field", "key kind value choices low high empty")
+Field = namedtuple("Field", "key kind value choices low high empty columns table", defaults=((), None))
+TABLE = "table"                         # a list / table of rows (package 42 P1: wp/app/form_tables.py)
 
 
 class FormError(ValueError):
@@ -61,9 +62,12 @@ DEF = load()
 def _code_enum(name):
     from wp.commands import pool_cmds
     from wp.core import derived, effects
+    from wp.core import rerolls, triggers
     from wp.model import usage
     return {"sizes": derived.SIZES, "recharges": usage.RECHARGES, "restores": pool_cmds.RESTORES,
-            "durations": (effects.INFINITE, effects.TICKS, effects.END_OF_COMBAT)}[name]
+            "durations": (effects.INFINITE, effects.TICKS, effects.END_OF_COMBAT),
+            "trigger_events": triggers.EVENTS + (triggers.MANUAL,), "trigger_actions": ("",) + triggers.ACTIONS,
+            "reroll_recharges": rerolls.RECHARGES}[name]
 
 
 def choices(session, key, form=""):
@@ -119,7 +123,20 @@ def _resolve(rec, path):
     return None, None, opt
 
 
+def _table(session, form, key, value):
+    """The Field of a list / table field declared in forms.json "tables", or None."""
+    from wp.app import form_tables
+    tdef = form_tables.table_def(form, key)
+    if tdef is None:
+        return None
+    tdef = dict(tdef, store="list" if form.startswith(CATALOG) else "tuple")
+    return Field(key, TABLE, value, None, None, None, True, form_tables.columns(session, tdef, key), tdef)
+
+
 def _field(session, form, key, value, t, special=None, nested_opt=False):
+    tab = _table(session, form, key, value)
+    if tab is not None:
+        return tab
     kind, opt = _kind_of_type(t, key)
     opt = opt or nested_opt
     if special and special.get("kind"):
@@ -190,12 +207,16 @@ def _catalog_fields(session, kind, eid):
         name = f["name"]
         if name in ("id", "effects", "sample"):
             continue
+        tab = _table(session, "catalog:" + kind, name, entry.get(name))
+        if tab is not None:
+            out.append(tab._replace(empty=not f.get("required")))
+            continue
         kind_ = SCHEMA_KIND.get(f.get("type", "any"), ANY)
         if kind_ == TEXT and name in DEF["long_text"]:
             kind_ = LONG
         if f.get("type") == "list" and all(isinstance(x, str) for x in entry.get(name, ())):
             kind_ = LIST
-        ch = tuple(f["allowed"]) if f.get("allowed") else choices(session, name, "catalog")
+        ch = tuple(str(x) for x in f["allowed"]) if f.get("allowed") else choices(session, name, "catalog")
         if ch is not None:
             kind_ = REF if str(DEF["enums"].get(name, "")).startswith(CATALOG) else ENUM
         low, high = _limits("catalog", name)
@@ -216,6 +237,9 @@ def fields(session, form, oid=""):
 def text(field):
     """The value as the text the dialog shows."""
     v = field.value
+    if field.kind == TABLE:
+        from wp.app import form_tables
+        return form_tables.rows_text(field)
     if v is None:
         return ""
     if field.kind == LIST:
@@ -239,6 +263,9 @@ def parse(field, raw):
         if str(raw).strip().lower() in ("false", "0", "no", ""):
             return False
         raise FormError("form.bad_bool", (name, raw))
+    if k == TABLE:
+        from wp.app import form_tables
+        return form_tables.parse_table(field, raw)
     raw = "" if raw is None else str(raw)
     if raw.strip() == "" and field.empty:
         return None
@@ -309,6 +336,27 @@ def _nested(rec, path, value):
     return dataclasses.replace(cur, **{rest: _nested(cur, rest, value)})
 
 
+def _plain(v):
+    """A value compared as data (a stored tuple equals the list the form gives back)."""
+    if isinstance(v, (list, tuple)):
+        return [_plain(x) for x in v]
+    if isinstance(v, typing.Mapping):
+        return {k: _plain(x) for k, x in v.items()}
+    return v
+
+
+def _blank(v):
+    """An empty catalog value: an absent key, an empty text or list, no (an untouched field is not a change)."""
+    return v is None or v is False or (isinstance(v, (str, list, tuple)) and not v)
+
+
+def _schema_types(kind, values):
+    """A whole number chosen from a list of allowed values is stored as a number (catalog_schemas.json type)."""
+    from wp.catalog import schema
+    ints = {f["name"] for f in schema.SCHEMAS[kind] if f.get("type") in ("int", "int_or_null")}
+    return {k: int(v) if k in ints and isinstance(v, str) and _INT.match(v) else v for k, v in values.items()}
+
+
 def _sheet_plan(session, fs, values):
     from wp.model import ids
     from wp.model.character import Language
@@ -347,7 +395,10 @@ def plan(session, form, raws, oid="", path=""):
     if form == SHEET:
         return _sheet_plan(session, fs, values)
     before = {f.key: f.value for f in fs}
-    changed = {k: v for k, v in values.items() if v != before.get(k)}
+    if form.startswith(CATALOG):
+        values = _schema_types(form[len(CATALOG):], values)
+    changed = {k: v for k, v in values.items() if _plain(v) != _plain(before.get(k))
+               and not (form.startswith(CATALOG) and _blank(v) and _blank(before.get(k)))}
     if form.startswith(CATALOG):
         kind = form[len(CATALOG):]
         if not oid:

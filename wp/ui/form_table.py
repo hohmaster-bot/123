@@ -1,0 +1,94 @@
+"""The list / table widget of the generic form dialog (package 42 P1, D40): the rows of a table field of the Qt-free
+form model (wp/app/form_tables.py). One column per row field: a list to choose from for an enum / reference column,
+a text cell for the others; "+" adds a row with the defaults of the row record, "-" removes the selected row. The
+typed texts go back to the form model, which checks every cell (a bad cell: nothing is saved).
+"""
+from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout,
+                               QWidget)
+
+from wp.app import form_tables, forms
+
+
+class TableField(QWidget):
+    def __init__(self, field, label, tr):
+        super().__init__()
+        self.field = field
+        self.ids = []
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        self.table = QTableWidget(0, len(field.columns))
+        self.table.setHorizontalHeaderLabels([label(tr, c.key) for c in field.columns])
+        self.table.setMinimumHeight(int(self.fontMetrics().height() * forms.DEF["table_lines"]))
+        lay.addWidget(self.table)
+        bar = QHBoxLayout()
+        self.add_button, self.remove_button = QPushButton(tr("form.row_add")), QPushButton(tr("form.row_remove"))
+        self.add_button.clicked.connect(lambda: self.add_row())
+        self.remove_button.clicked.connect(lambda: self.remove_row())
+        bar.addWidget(self.add_button)
+        bar.addWidget(self.remove_button)
+        bar.addStretch(1)
+        lay.addLayout(bar)
+        if field.table.get("one"):
+            self.add_button.setEnabled(not field.value)
+        for row in forms.text(field):
+            self.add_row(row)
+
+    def add_row(self, row=None):
+        row = row or form_tables.default_row(self.field)
+        r = self.table.rowCount()
+        self.table.insertRow(r)
+        self.ids.append(row.get(form_tables.ID, ""))
+        for c, col in enumerate(self.field.columns):
+            value = row.get(col.key, "")
+            if col.choices is not None:
+                w = QComboBox()
+                for ch in col.choices:
+                    w.addItem(ch or "-", ch)
+                i = w.findData(value)
+                if i < 0 and value:
+                    w.addItem(value, value)
+                    i = w.count() - 1
+                w.setCurrentIndex(max(i, 0))
+                self.table.setCellWidget(r, c, w)
+            else:
+                self.table.setItem(r, c, QTableWidgetItem(value))
+        if self.field.table.get("one"):
+            self.add_button.setEnabled(False)
+        return r
+
+    def remove_row(self, r=None):
+        r = self.table.currentRow() if r is None else r
+        if r < 0 or r >= self.table.rowCount():
+            return False
+        self.table.removeRow(r)
+        del self.ids[r]
+        if self.field.table.get("one"):
+            self.add_button.setEnabled(True)
+        return True
+
+    def set_cell(self, r, key, value):
+        """Tests: type a value into a cell."""
+        c = [col.key for col in self.field.columns].index(key)
+        w = self.table.cellWidget(r, c)
+        if isinstance(w, QComboBox):
+            i = w.findData(value)
+            if i < 0:
+                w.addItem(value, value)
+                i = w.count() - 1
+            w.setCurrentIndex(i)
+        else:
+            self.table.setItem(r, c, QTableWidgetItem(value))
+
+    def rows(self):
+        out = []
+        for r in range(self.table.rowCount()):
+            d = {form_tables.ID: self.ids[r]}
+            for c, col in enumerate(self.field.columns):
+                w = self.table.cellWidget(r, c)
+                if isinstance(w, QComboBox):
+                    d[col.key] = w.currentData() if w.currentData() is not None else ""
+                else:
+                    item = self.table.item(r, c)
+                    d[col.key] = item.text() if item is not None else ""
+            out.append(d)
+        return out

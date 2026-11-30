@@ -2,6 +2,7 @@
  "format": 1,
  "note": "The generic form editor (package 41, owner decision 3, D40; wp/app/forms.py). A form lists the fields it edits; the field TYPE comes from the stored dataclass (wp/storage/typecheck hints: int, str, bool, a list of texts, Any = a formula) or from the catalog schema (catalog_schemas.json); this file only names the fields, their enum / reference sources, the long texts and the limits. A new field or kind gets a form by a line here, with no new UI code. Field keys: a field of the record, 'a.b' a field of a nested record (usage.charges_max), 'ability:<field>' a field of every stat (edit_ability). enums: '<form>.<field>' or field -> list of values (the current value of a record is always kept), or 'code:<name>' (a list the core defines: sizes, recharges, restores, durations), or 'catalog:<kind>' (a reference to a catalog id, with a chooser). limits: [min, max] of whole numbers by '<form>.<field>' or '<field>' (UI input limits, not game rules).",
  "long_text_lines": 4,
+ "table_lines": 6,
  "long_text": ["text", "note", "notes", "description", "principle", "story", "level_notes"],
  "enums": {
   "size": "code:sizes",
@@ -19,7 +20,11 @@
   "slot": "catalog:doll_slots",
   "group": "catalog:weapon_groups",
   "severity": ["light", "medium", "heavy"],
-  "dtype": "catalog:drive_types"
+  "dtype": "catalog:drive_types",
+  "triggers.event": "code:trigger_events",
+  "triggers.action": "code:trigger_actions",
+  "rerolls.recharge": "code:reroll_recharges",
+  "hidden_properties.tab": ["base", "activated"]
  },
  "limits": {
   "level": [1, 100],
@@ -30,7 +35,26 @@
   "drives.level": [0, 5],
   "usage.charges_max": [0, 1000],
   "usage.charges_current": [0, 1000],
-  "usage.cooldown_rounds": [0, 1000]
+  "usage.cooldown_rounds": [0, 1000],
+  "usage.charges": [0, 1000],
+  "rerolls.charges_max": [0, 1000],
+  "rerolls.charges_current": [0, 1000],
+  "rerolls.charges": [0, 1000],
+  "hidden_properties.min_qualification": [0, 100]
+ },
+ "tables_note": "Package 42 P1 (wp/app/form_tables.py): list / table fields by '<form>.<field>', 'catalog.<field>' (a catalog entry) or the field name. row: the record of a row on a character (trigger, reroll, hidden_property; column kinds from its type); columns: the row fields shown ([name, type] in a catalog table: str, int, bool); id: the id field of a row (made by the program for a new row); enums: the prefix of the column enums and limits ('<enums>.<column>'); check: trigger = the trigger vocabulary check of the core; one: a single optional record (a dict); no id and no row = a list of values (one column).",
+ "tables": {
+  "triggers": {"row": "trigger", "id": "tid", "columns": ["event", "text", "action", "target", "amount"], "check": "trigger"},
+  "rerolls": {"row": "reroll", "id": "rrid", "columns": ["name", "charges_max", "charges_current", "recharge"]},
+  "hidden_properties": {"row": "hidden_property", "id": "hid", "columns": ["text", "min_qualification", "tab"]},
+  "groups": {"columns": ["group"]},
+  "catalog.triggers": {"id": "tid", "enums": "triggers", "check": "trigger",
+                       "columns": [["event", "str"], ["text", "str"], ["action", "str"], ["target", "str"], ["amount", "int"]]},
+  "catalog.rerolls": {"id": "id", "enums": "rerolls", "columns": [["name", "str"], ["charges", "int"], ["recharge", "str"]]},
+  "catalog.usage": {"one": true, "enums": "usage", "columns": [["charges", "int"], ["recharge", "str"]]},
+  "catalog.entries": {"columns": [["entry", "str"]]},
+  "catalog.groups": {"columns": [["group", "str"]]},
+  "catalog.parents": {"enums": "groups", "columns": [["group", "str"]]}
  },
  "forms": {
   "sheet": {
@@ -47,15 +71,17 @@
   },
   "feats": {"target": "entry", "fields": ["title", "text", "cost", "flags", "condition_tag", "needs", "is_stance",
                                            "cost_reactions", "usage.charges_max", "usage.recharge",
-                                           "usage.cooldown_rounds"]},
+                                           "usage.cooldown_rounds", "triggers", "rerolls"]},
   "items": {"target": "entry", "fields": ["name", "kind", "weight_l", "quantity", "slot", "hands", "hp", "durability",
                                            "durable", "armor", "shield", "shield_type", "max_dex", "skill_penalty",
                                            "armor_type", "consumable", "ilvl", "base_slot_cost", "tags",
-                                           "usage.charges_max", "usage.recharge"]},
+                                           "usage.charges_max", "usage.recharge", "damage_small", "damage_medium",
+                                           "damage_small2", "damage_medium2", "damage_text", "groups",
+                                           "hidden_properties", "triggers", "rerolls"]},
   "statuses": {"target": "entry", "fields": ["name", "note", "duration", "full_ticks", "per_tick_hp",
-                                              "charge_per_round", "condition_tag", "tags"]},
-  "quirks": {"target": "entry", "fields": ["name", "text", "seedling", "court", "focus", "story"]},
-  "injuries": {"target": "entry", "fields": ["name", "severity", "heal_rating", "permanent"]},
+                                              "charge_per_round", "condition_tag", "tags", "triggers", "rerolls"]},
+  "quirks": {"target": "entry", "fields": ["name", "text", "seedling", "court", "focus", "story", "triggers", "rerolls"]},
+  "injuries": {"target": "entry", "fields": ["name", "severity", "heal_rating", "permanent", "triggers", "rerolls"]},
   "drives": {"target": "entry", "fields": ["name", "dtype", "level", "principle", "text"]},
   "pools": {"target": "entry", "fields": ["name", "max", "current", "restore"]},
   "attacks": {"target": "entry", "fields": ["item", "group", "grip", "stat", "primary", "kind", "cost_reactions",

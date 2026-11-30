@@ -49,6 +49,11 @@ def _check_effects(rec):
                 fx.validate_effects(getattr(rec, f))
             except fm.FormulaError as e:
                 raise CommandError("bad effect formula: %s" % e, "bad_effect_formula", values=(str(e),))
+    from wp.core import triggers as tg
+    for t in getattr(rec, "triggers", ()) or ():       # package 42 P1: a trigger must fit the vocabulary
+        why = tg.check(t)
+        if why:
+            raise CommandError("bad trigger %s: %s" % (t.tid, why[0]), why[0], values=why[1])
 
 
 def _fields(rec, fields, protect=()):

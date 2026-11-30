@@ -1,7 +1,8 @@
 """The ONE generic form dialog (package 41, owner decision 3, D40): it shows the fields of any form of the Qt-free
 form model (wp/app/forms.py: the sheet, a taken record, a catalog entry) and gives back the typed texts. A field
 kind picks its widget: text -> a line, long text -> a text box, bool -> a check box, enum / reference -> a list to
-choose from, every other kind -> a line checked by the form model (int with limits, formula, list of texts, data).
+choose from, a list / table field -> a table of rows (wp/ui/form_table.py, package 42 P1), every other kind -> a
+line checked by the form model (int with limits, formula, list of texts, data).
 Save runs the commands of the changed fields (forms.apply: journal, undo); an invalid field is never saved: its
 message is shown under the form and the dialog stays open. Opened only in the editor mode (owner decision 2).
 """
@@ -11,6 +12,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBox
 from wp.app import forms
 from wp.i18n import i18n
 from wp.ui.dialog_size import SizedDialog
+from wp.ui.form_table import TableField
 
 
 def label_of(tr, key):
@@ -59,6 +61,8 @@ class FormDialog(SizedDialog, QDialog):
         self.setup_size(win, "form:" + form.split(":")[0])
 
     def _widget(self, f):
+        if f.kind == forms.TABLE:
+            return TableField(f, label_of, self.win.tr)
         text = forms.text(f)
         if f.kind == forms.BOOL:
             w = QCheckBox()
@@ -83,7 +87,9 @@ class FormDialog(SizedDialog, QDialog):
         """{key: the typed text (a bool for a check box)} of every field."""
         out = {}
         for key, w in self.widgets.items():
-            if isinstance(w, QCheckBox):
+            if isinstance(w, TableField):
+                out[key] = w.rows()
+            elif isinstance(w, QCheckBox):
                 out[key] = w.isChecked()
             elif isinstance(w, QComboBox):
                 out[key] = w.currentData() if w.currentData() is not None else ""
@@ -113,6 +119,9 @@ class FormDialog(SizedDialog, QDialog):
             vals = list(e.values)
             if vals:
                 vals[0] = label_of(tr, str(vals[0]))
+            if e.key == "form.bad_row":                      # (field, row, column, value): the column label
+                field_, row, column, value = vals
+                vals = [field_, row, label_of(tr, str(column)) if column else "", value]
             self.message.setText(tr(e.key, values=tuple(vals)))
             return False
         bad = next((r for r in self.results if not r.ok), None)
