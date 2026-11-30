@@ -41,10 +41,6 @@ def ability_current(ch, name):
     return ch.ability(name).current + stg.stat_bonus(ch, name)
 
 
-def ability_max(ch, name):
-    return ch.ability(name).score_max + stg.stat_bonus(ch, name)
-
-
 @cached
 def ability_mod(ch, name):
     """Modifier from the CURRENT score (stats.md); a positive one counts as 0 while a block_stat_bonus

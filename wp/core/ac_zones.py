@@ -124,11 +124,5 @@ def cell_variants(inp, cell, shields=(), rules=None, parry=None):
             "parry": by_id.get("melee_parry"), "shield": on and cinp.shield > 0, "dex_loss": lose}
 
 
-def cell_ac(inp, cell, shield_type="", shield_hand=LEFT):
-    """{"full", "parry"} of one cell for one shield of the input (package 23 API)."""
-    c = cell_variants(inp, cell, ((shield_type, shield_hand, inp.shield),))
-    return {"full": c["full"], "parry": c["parry"]}
-
-
 def all_cells(inp, shields=(), rules=None, parry=None):
     return {c: cell_variants(inp, c, shields, rules, parry) for c in CELLS}

@@ -100,9 +100,15 @@ def load_default(user_folder=None):
         return [e for e, _ in cs.merged(layers)], layers
     groups, _ = entries(GROUPS)
     weapons, wl = entries(WEAPONS)
-    levels = dict((wl.shipped.meta if wl.shipped else {}).get("qualification_levels", {}))
-    levels.update(dict(wl.user.meta).get("qualification_levels", {}))
-    return from_entries(groups, weapons, levels)
+    return from_entries(groups, weapons, qualification_levels(wl))
+
+
+def qualification_levels(layers):
+    """{owner word: level} of the weapons catalog meta (Q135): the shipped table, the user file's entries on top
+    (package 43 P3: the one reader; ui_data and catalog_add read it here)."""
+    levels = dict((layers.shipped.meta if layers.shipped else {}).get("qualification_levels", {}))
+    levels.update(dict(layers.user.meta if layers.user is not None else {}).get("qualification_levels", {}))
+    return levels
 
 
 def _node_template(catalog, gid):

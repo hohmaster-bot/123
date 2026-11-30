@@ -65,10 +65,8 @@ def take_params(session, kind, eid):
     grants = [catalog_entry(session, "feats", f) for f in wanted]
     out = {"kind": kind, "entry": entry, "grants": [g for g in grants if g]}
     if kind == "weapons":                  # package 42 P4: the qualification levels of the weapons catalog (meta)
-        layers = session.catalog("weapons")
-        levels = dict((layers.shipped.meta if layers.shipped else {}).get("qualification_levels", {}))
-        levels.update(dict(layers.user.meta).get("qualification_levels", {}))
-        out["levels"] = levels
+        from wp.catalog import weapons_catalog as wcat
+        out["levels"] = wcat.qualification_levels(session.catalog("weapons"))
     return out
 
 

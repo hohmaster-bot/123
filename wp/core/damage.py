@@ -146,12 +146,6 @@ def reduce_part(part, reductions):
     return max(0, amount)
 
 
-def reduce_hit(parts, reductions=None):
-    """Steps 1-2 for a whole hit: each part by its own type, then summed."""
-    reductions = reductions or Reductions()
-    return sum(reduce_part(p, reductions) for p in parts)
-
-
 def _absorb(vitals, amount, typed=None):
     """Steps 3-4: temp HP, then absorbers in order. Returns (vitals, left, temp_loss, absorbed).
     typed = [[dtype, amount], ...] of the reduced parts (package 36): a typed absorber takes only its types."""

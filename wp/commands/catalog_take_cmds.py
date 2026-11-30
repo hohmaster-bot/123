@@ -122,8 +122,8 @@ def _weapon(ch, entry, levels):
 
 def _levels():
     from wp.catalog import store as cs
-    shipped = cs.load_shipped("weapons")
-    return dict((shipped.meta if shipped else {}).get("qualification_levels", {}))
+    from wp.catalog import weapons_catalog as wcat
+    return wcat.qualification_levels(cs.Layers(cs.load_shipped("weapons"), None))
 
 
 def _armor(ch, entry):

@@ -35,6 +35,12 @@ text are written as open questions (Q326 and later).
     topic"): 175 entries whose recommendation column says "as is" (the package text said 173; the count here is by
     that column after Q325, + Q326 of P1 not counted).
   - Sizes before / after: the table "Sizes before / after" below (final numbers after P5).
+- P3 (code: list first, fix only small): the table "Code cleanup table" below (15 rows). Fixed (small, one module or
+  one function, covered by tests, every hand number kept): three dead functions removed (ac_zones.cell_ac,
+  damage.reduce_hit, derived_view.ability_max: no caller in wp/, tests or tools); the weapon qualification levels of
+  the weapons catalog meta are read by ONE function weapons_catalog.qualification_levels(layers) (before: three
+  readers in ui_data, weapons_catalog.load_default, catalog_take_cmds._levels). Everything else stays listed with a
+  suggestion.
 
 ## Tests and breaks
 - P1: run_all: suites 142, passed 142, failed 0 (new suite storage/test_doc_links.py, 6 cases). break_check: no
@@ -43,22 +49,30 @@ text are written as open questions (Q326 and later).
   earlier packages).
 - P2: run_all: suites 142, passed 142, failed 0 (run twice: the link lines were shortened after the first run). break_check p43-doc: entries 2, caught 2, missed 0 (new: a heading
   renamed -> the RULES link breaks; a template line removed -> caught).
+- P3: run_all: suites 143, passed 143, failed 0. New suite model/test_pkg43c.py (3 cases: the shipped table 12 words, Master = 12;
+  the user file on top: Master 13 + one word; catalog_add without levels reads the same function). break_check p43:
+  entries 4, caught 4, missed 0 (new p43-levels-user, p43-levels-take). No existing break targeted the changed lines
+  (checked by text); the entries of the changed modules: break_check p42-take p39-add p42-ui-take p24 p22-dmg: entries 27, caught 27, missed 0.
 
 ## Changes to old rules
 - P1: none (a new ARCH file; CLAUDE.md one row).
 - P2: no rule changed (owner consent: same meaning). RULES text reorganised: superseded sentences moved to
   ARCH/rules_archive.md with pointers (races.md, training.md), mechanism bullets moved to the reference (catalog.md,
   buffs.md), link lines added; D3 marked X (superseded by D20, as decisions.md line 8 said).
+- P3: none (code only; the numbers are unchanged).
 
 ## Assumptions
 - P1: Q326 (which mechanisms are sections, the template order, the anchors = GitHub-style heading slugs; "notes" =
   the "!" layout notes and the narrative notebook).
 - P2: Q327 (what counts as retired / superseded / duplicated; the start-reading set measured = CLAUDE.md, STATUS.md,
   GOTCHAS.md, RULES/index.md, ARCH/decisions.md; the "as is" groups and their topics).
+- P3: Q328 (what is "small and safe"; dead = no caller in wp/, the tests and the tools; the legacy reads stay (D1:
+  old files load)).
 
 ## Open questions (ids)
 - P1: new Q326.
 - P2: new Q327; the 175 "as is" assumptions stay open (listed by topic below).
+- P3: new Q328.
 
 ### Sizes before / after (P2; final numbers in P5)
 
@@ -133,3 +147,22 @@ Start-reading set (CLAUDE.md + STATUS.md + GOTCHAS.md + RULES/index.md + ARCH/de
 | Settings, layout, themes, the Classic UI (display only, no game number) | 64 | Q137, Q138, Q139, Q140, Q141, Q142, Q143, Q144, Q146, Q148, Q149, Q166, Q174, Q176, Q177, Q179, Q180, Q189, Q196, Q199, Q200, Q201, Q202, Q203, Q204, Q205, Q207, Q208, Q209, Q210, Q211, Q212, Q213, Q214, Q215, Q217, Q219, Q220, Q221, Q222, Q223, Q227, Q232, Q234, Q235, Q236, Q237, Q238, Q240, Q242, Q244, Q246, Q249, Q250, Q251, Q252, Q253, Q254, Q255, Q256, Q257, Q258, Q297, Q298 |
 
 Total: 175 entries with the recommendation "as is" (counted in package 43 by that column).
+
+### Code cleanup table (P3)
+| # | kind | where | what | done / suggestion |
+|---|---|---|---|---|
+| 1 | dead code | wp/core/ac_zones.py `cell_ac` | the package 23 one-shield API; no caller since package 24 (cell_variants) | removed |
+| 2 | dead code | wp/core/damage.py `reduce_hit` | whole-hit sum of steps 1-2; take_damage reduces per part | removed |
+| 3 | dead code | wp/model/derived_view.py `ability_max` | no caller (stats_view computes the max) | removed |
+| 4 | data read in two ways | weapon qualification levels (weapons catalog meta): ui_data.take_params, weapons_catalog.load_default, catalog_take_cmds._levels (shipped only) | fixed: one reader weapons_catalog.qualification_levels (P3) |
+| 5 | duplicated logic | "worn or held": `it.equipped or it.in_hands` in model/blocks.py, container_view.py, attack_view.py; derived_view `_equipped` + `_in_hands` | one items.worn(it) for all (P4 adds it in items.py for the qualification abilities); 4 modules: not done here |
+| 6 | duplicated logic | refill by a recharge rule: usage.recharge, rerolls.refill / reroll_view.refill, pool_cmds.restore_by, the status charges in core/rest | one table rule -> refill used by the rests and the combat events; several modules, rests heavily tested: not small |
+| 7 | duplicated logic | refill of actions / reactions: action_cmds.refill, reaction_cmds.refill (one line each, same shape) | leave: a shared helper would not be shorter |
+| 8 | legacy read | storage/character_io.py DROPPED fields (mana_level, size_mod, size_cmb, cost_resource, ...) | keep (D1: old files load, unknown fields dropped); remove when the owner says the old files are gone |
+| 9 | legacy read | character_io `_skipped`: item-bound maneuver records (packages 9-11), by-name item charges (package 14) | keep, as 8 |
+| 10 | legacy read | character_io.loads: injuries saved before package 12 get ids (Q70) | keep, as 8 |
+| 11 | legacy read | model/races.py, commands/race_cmds.py: the race snapshot race_id / race_info of characters saved before package 40 | keep, as 8 |
+| 12 | legacy read | Item.hidden_properties / HiddenProperty (package 25) | P4: read as qualification abilities (read compatibility in character_io) |
+| 13 | module > 450 lines | wp/model/derived_view.py 476 (480 before P3) | move the item part (item_effects, ItemView, the items view) to model/item_view.py before the next change there |
+| 14 | module > 450 lines | wp/app/session.py 462 | move the catalog / theme command routing to app/session_catalog.py |
+| 15 | module > 450 lines (test) | Wp_claude/tests/test_rules_baseline.py 929 | the legacy baseline, run apart: leave |
