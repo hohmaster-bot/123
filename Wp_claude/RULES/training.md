@@ -146,14 +146,15 @@ Narrative options (entered by hand when relevant):
   the minimum -> 2.0 -> base slots 5 -> 7. (Closes Q110.)
 
 ## Purchase and progression commands [package 15]
+Mechanism: ARCH/mechanisms.md#training-purchases.
 Every command validates, spends training (a non-training source spends nothing), refuses with a reason, is journaled,
 and never refunds. Prices are the constants of wp/core/training.py (data, not scattered literals).
 - level_up(hp_roll): needs and spends 1000 experience (progression.md "Level up", package 33), level +1, training
   +100 * the NEW level, the hit-die roll of the new level (at most the die, a roll below 1 counts 1; set_hp_roll edits
   it later). Refused above the die and below 1000 experience. RULES give no level cap (Q103). The
   current HP are not raised (Q111).
-- exchange_comfort(n): n comfort -> n * (level + 1) * 5 training. Refused above the comfort the character has. An
-  item / class bonus to the rate has no field yet (Q107).
+- exchange_comfort(n): n comfort -> n * (level + 1) * 5 training. Refused above the comfort the character has. The rate
+  bonus: "Package 16 additions" (comfort_rate_bonus; the package 15 note is archived).
 - buy_attention_course: +1 for 200; it adds to the stat bonus of EVERY attention conversion (OV, OT removal, RL raise:
   assumption Q102).
 - buy_reaction: 200 * the new number of reactions (1 -> 2 costs 400, 2 -> 3 costs 600). Character.reactions starts at 1.
@@ -164,8 +165,8 @@ and never refunds. Prices are the constants of wp/core/training.py (data, not sc
   200 + 50 * other specialized; normal -> specialized pays both; refused for the same or a lower tier (skills.md).
 - buy_professionalism(skills, class_skill_points): 300; class skill points 2+ / 4+ / 6+ / 8+ -> exactly 1 / 2 / 3 / 4
   chosen skills become specialized; refused below 2 points, for a wrong number of skills, for an already specialized
-  skill, and a second time (assumption Q105). "Only classes without their own professionalism" and "skills from the
-  class list" cannot be checked yet: there is no class data (Q104).
+  skill, and a second time (assumption Q105). With a class both are checked
+  (package 25 B, Q104 closed; the package 15 note is archived).
 - learn_spell(name, circle, discount): 20 + 10 * circle^2, half with discount (a class with a book, or learning from a
   teacher or a scroll); circle 0..9. A minimal spell record (id, name, circle, source, cost, upgrades).
 - buy_spell_upgrade(spid, name, metamagic): 25 * (1 + circle^2) per upgrade; three slots per spell; an upgrade takes 1
@@ -182,6 +183,7 @@ and never refunds. Prices are the constants of wp/core/training.py (data, not sc
   tab it belongs to: base = not activated, or activated). The purchase stays 50 * N for qualification N at once.
 
 ## Catalog trainings [OWNER, package 37, decision 2]
+Mechanism: ARCH/mechanisms.md#training-purchases.
 - New kinds of training are catalog entries (kind trainings): name, module, price per unit in training points (a
   number or a formula), repeatable, limit (optional), the effect of one unit (N units = N times, one source row), and
   what unlocks it (an ability, a race, a quirk, an item tag, or nothing = everyone).

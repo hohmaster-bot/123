@@ -1,4 +1,5 @@
 # Injuries and trauma points (OT)
+Mechanism: ARCH/mechanisms.md#injuries-and-pain.
 
 ## Trauma points (OT) [OWNER]
 - Counter. Source: balance overflow (resources.md). GM turns them into penalties unless the player removes them first.

@@ -1,4 +1,5 @@
 # Rule constants (D23, package 20)
+Mechanism: ARCH/mechanisms.md#rule-constants-as-targets.
 
 Every game-rule number is DATA: `wp/rules_data/constants.json` (id, value, type, group, unit, description, label).
 Defaults are the values the code had before package 20. A character overrides any constant in

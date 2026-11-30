@@ -48,6 +48,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   the same numbers in and out of combat as untagged ones.
 
 ## Status container [OWNER, package 11 A; closes Q63]
+Mechanism: ARCH/mechanisms.md#statuses-and-ticks.
 - A status is either ACTIVE or not. There is NO on/off toggle and NO pause.
 - A status with a duration runs its full duration (ticks by the rules above) unless the player removes it earlier by
   hand (narrative reasons). A status with no duration (e.g. a situational bonus) stays active until the player removes it.
@@ -76,6 +77,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   bonus and ticks; favorite flag; charges: see "Charges and activation" (Q108).
 
 ## Charges and activation
+Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
 - A buff source (ability/item) may have charges (e.g. rage 2/3). If placed on screen/slot, tapping activates it;
   shows remaining rounds and remaining charges.
 - ONE rule for status charges [OWNER, Q108, package 16 G3; the package 8 line "every status is restored by the long
@@ -84,6 +86,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   player (Q121). Item usage charges follow the item's recharge rule (gear.md "Charges and cooldown").
 
 ## Rerolls [OWNER, package 38, decisions 6, 7]
+Mechanism: ARCH/mechanisms.md#rerolls.
 - Rerolls are a resource-like list: any source (race ability, feat, item, status, quirk, injury, training; classes
   later) may grant reroll charges with a recharge rule of the existing list (short_rest, long_rest, combat_start,
   combat_end, manual). The player sees each reroll (name, source, left / max) and spends one by a button (command,
@@ -191,13 +194,9 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   spell_resistance, spell_price_discount. Older ones: ac, attack, damage, save, save:<id>, skill, skill:<id>,
   initiative, cmb, cmd, speed, crit_range, lucky, touch_armor, armor_slowdown_reduction, spell_penalty_mana,
   spell_failure_pct, twf_reduction, block_*.
-- Sources: active statuses, owned feats (stance feats while active), injuries, quirks not burned, templates, the
-  acting tab of worn / held items and of items at the base. Typed bonuses stack by the normal rules (same type ->
-  larger wins; flat and dodge add); block_bonus applies.
+- Sources and stacking: ARCH/mechanisms.md#effects-and-targets (the package 16 text: ARCH/rules_archive.md).
 - Ability scores: score = stored score + stat:<id> effects; the modifier and everything built on it follow. A stat
   effect whose value comes from a stat modifier or a formula reads the STORED scores (no loops, assumption Q118).
-- Stored maxima stay base values (mana Pool, slots): the effect is added on read; rests and casts write back the
-  current only.
 - Tests (test_pkg16a.py): +4 Str -> 14 / +2 / CMB 2; enhancement +4 and +2 -> +4; Con +4 -> HP 10; hp_max +5 -> 13,
   BP 4; mana 0/4 + 2 -> long rest 6; slots 2 + 1 -> 3; Ki 3 + 2 -> 5; armor penalty -3 + 2 -> -1 (never above 0).
 - [OWNER, package 17, closes Q125] Also targets: pain_cap, pain_penalty_per_pain, damage_per_pain, item_hp and
@@ -208,6 +207,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   13, axe stays 10; hardness 5 + 2 -> 7; scale 4 + 2 -> morale +3; free heal 3 + 2; circle 2 mana 3 + 1; overload 2 + 1.
 
 ## Formulas over sheet numbers, conditions, situational [OWNER, package 36, decisions 7, 8, 12, 13, 17]
+Mechanism: ARCH/mechanisms.md#conditions, ARCH/mechanisms.md#situational-bonuses.
 - An effect value may be a formula over other sheet numbers: level (lvl), the stat modifiers, bab, hp_max, mana_max,
   base_slots, pain, morale, balance_max, spirit_max, bp_max, comfort_max and tagged_base_slots:<tag> (the BASE slots
   taken by the items with that tag lying at the base: trophies of 2 + 3 + 2 slots = 7, not the number of items).
@@ -222,6 +222,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
 - An unknown bonus type is untyped (stacks with everything); a view never raises (decision 17, closes Q245).
 
 ## Triggers [OWNER, package 36, decision 6]
+Mechanism: ARCH/mechanisms.md#triggers-and-reminders.
 - Any carrier (item, race, class, feat, spell, status, injury, quirk) may have triggers: a reminder text, an OPTIONAL
   action button (always pressed by the player) and a handled mark; unhandled reminders stay visible.
 - Events: cycle_end, combat_start, combat_end, zero_initiative, level_up, short_rest, long_rest, hp_below_one, plus a
@@ -238,11 +239,13 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   the buy-out -> no reminder.
 
 ## Held by [OWNER, package 36, decision 14]
+Mechanism: ARCH/mechanisms.md#held-by.
 - Any ability / bonus may be held by another ability, an item or a quirk (or a text holder with a manual kept / lost
   checkbox). If the holder disappears the dependent gets a "not backed" mark and a reminder; nothing is removed
   automatically.
 
 ## Rule constants as targets, links shown both ways [OWNER, package 37, decisions 1, 5]
+Mechanism: ARCH/mechanisms.md#rule-constants-as-targets.
 - Every rule number that lives in data (wp/rules_data/constants.json) is also an effect target const:<id>: a source adds
   to it, or replaces it (the note "replace"). The Sources dialog lists such sources like any other. Test: the comfort
   rate base 5 + 50 -> a level-1 exchange gives 60 training instead of 10.

@@ -41,27 +41,19 @@
 - Plan (not rule): button label may be replaced by an image.
 
 ## Catalog files [OWNER, package 18, D21]
+Mechanism: ARCH/mechanisms.md#catalog-kinds-sources-buy-add-packs.
 - Every catalog is ONE self-contained JSON file that the program (and later the UI) loads, lists, edits, adds to,
   deletes from and creates from scratch with no code change. One shipped file per kind in wp/catalog/data/:
   weapons, armor_shields, items, spells, statuses, skills, weapon_groups, feats, damage_types, doll_slots. A user can
   create more catalog files of a kind.
-- Format: {"kind", "format": 1, "title", "counter", "retired", "meta", "entries": [...]}. Every entry: a stable id (made
-  by the program from the name: transliteration, a number from the file's counter on a collision; a deleted id goes
-  to "retired" and is never given again), name (free text), sample (bool), the fields of its kind. Unknown entry
-  fields are KEPT on edit and save and never interpreted; unknown top-level fields are dropped on load (no
-  migrations). The fields of each kind (name, type, required, allowed values) are DATA: catalog_schemas.json.
+- Format, ids, layers and commands of a catalog file: ARCH/mechanisms.md#catalog-kinds-sources-buy-add-packs (the package 18
+  text: ARCH/rules_archive.md).
 - Two layers: shipped catalogs (read-only, the install folder) and user catalogs (a folder next to the characters,
   catalogs/<kind>.json; more user files of the same kind are named <kind>__<name>.json, package 22 B9, Q152).
   A user entry with the same id wins ("override"); removing a shipped entry writes a
   tombstone into the user file; reset drops the override or the tombstone. The program never writes into the
   shipped folder. The program's own loaders (weapons, groups, armor, feats, skills, damage types, doll slots) read
   through this layer.
-- Catalog commands are the ONLY way to change a catalog (like character commands, D5): catalog_add_entry,
-  catalog_edit_entry, catalog_rename_entry (id stays), catalog_remove_entry, catalog_duplicate_entry,
-  catalog_reset_entry, catalog_import_entry, catalog_create. Refusals carry a reason id + params. Saving is atomic
-  (temp file + replace; a failed save keeps the old file). The UI later reads catalogs through the catalog view (list
-  with a filter text and a sort; get, with the layer shipped / user / override) and writes them only through these
-  commands.
 - [package 26 C] Experience is not a catalog: it is a log on the character (narrative.md "Experience").
 - Sharing: one entry -> a text code (export) and back (import as a new entry, gear.md "Item codes"); a whole
   catalog file can be exported / imported as it is.
@@ -124,6 +116,7 @@
 - A file without a label has the label "user" ("Свои").
 
 ## Editing the catalog [OWNER, package 41, decision 1; D40]
+Mechanism: ARCH/mechanisms.md#generic-form-engine.
 - In the Editor mode the catalog window has Edit (the generic form: every field but effects; effects keep their own
   editor), New entry (for the chosen type, into the user file of the chosen source), Duplicate (the copy stays in the
   file of its source), Delete (user entries only; a shipped entry can only be overridden), Reset (drops the user

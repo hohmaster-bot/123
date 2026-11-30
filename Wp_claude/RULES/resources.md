@@ -161,6 +161,7 @@ After everyone acted, in this order [OWNER]:
 - Chip goes red when current > max; player spends it down by the next session (see Over max).
 
 ## Comfort per fight [OWNER, package 38, decision 5; closes Q280]
+Mechanism: ARCH/mechanisms.md#comfort-per-fight.
 - A general rule for every character: during a combat the program keeps the largest absolute morale (combat
   pressure) reached; above 5 counts as 5. At the combat end: comfort = max(0, that value - 1), at most 4
   (|morale| 1 -> 0, 2 -> 1, 5 -> 4, 8 -> 4). The numbers (cap 5, minus 1, at most 4) are rule data
@@ -181,6 +182,7 @@ After everyone acted, in this order [OWNER]:
 ## Base, attention, money -> gear.md / narrative.md
 
 ## Resource pools [OWNER, package 13 C]
+Mechanism: ARCH/mechanisms.md#pools.
 - A pool is a character-level counter (Ki-like): id (made by the program), name, max (a number or a formula, buffs.md
   "Formulas"), current (shown as is, also above the max, package 16 A6), restore: "short_rest" | "long_rest" | "combat_start" | "manual";
   restoring sets it to max (an over-max value is not lowered).
@@ -191,6 +193,7 @@ After everyone acted, in this order [OWNER]:
 - Statuses may pay their per-round cost from a pool (buffs.md "Per-round cost").
 
 ## Rule switches [OWNER, package 14 G]
+Mechanism: ARCH/mechanisms.md#rule-switches.
 - Character.rules_settings holds rule switches as DATA (easy to extend; every NEW rule constant or switch goes there):
   - ignore_pain: pain gives no penalties; the pain count itself stays (REUSES PainProfile.no_penalty: death by pain
     still counts);

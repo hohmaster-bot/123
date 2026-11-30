@@ -1,7 +1,7 @@
 # Races [OWNER, package 36]
 
 Source texts of the owner: Wp_claude/RACES_SOURCE.md (12 races of two game modules). Nothing about a race, class,
-weapon group or module is written in code: a race is catalog data (kind races), every entry names its module.
+weapon group or module is written in code: a race is catalog data (since package 40 a ready pack of race abilities; the kind races is retired: ARCH/rules_archive.md), every entry names its module.
 
 ## What a race stores [OWNER, decision 1]
 - Only what affects the character: name, stat changes, HP, speed, abilities (name, text, effects, price, charges,
@@ -12,8 +12,7 @@ weapon group or module is written in code: a race is catalog data (kind races), 
 ## Taking and changing a race [OWNER, decision 15]
 - Taking a race copies its entries into the character, each with the source "race:<id>". Stat changes and HP are
   EFFECTS of the race, never edits of base values.
-- [RETIRED in package 40, decision 4] Changing a race (the list of everything with the old race source, confirmed,
-  removed, the new race added): replaced by the free race name and the ready packs ("Package 40" below).
+- Changing a race: retired in package 40 (decision 4; the old text in ARCH/rules_archive.md); see "Package 40".
 - A catalog change never changes the copies already taken.
 
 ## Paid traits and chains [OWNER, decision 9]
@@ -55,8 +54,8 @@ weapon group or module is written in code: a race is catalog data (kind races), 
   - Mordon type 5: -4 on the first five attacks of each combat = 5 charges of the history, one spent per attack,
     refilled at the combat start; the buy-out removes the -4. Type 2: no wound penalty = no pain penalty.
   - Lomit Adaptation: one level higher for the comfort exchange and Attention (level 2: 20 instead of 15, Attention 2).
-  - Ulstanger Rage: +1 damage per pain on melee attacks only. Northerner: Endurance and Toughness are placeholder
-    feats (the owner's text is needed) - replaced by "Package 38": real feats.
+  - Ulstanger Rage: +1 damage per pain on melee attacks only. Northerner: see "Package 38" (the package 37
+    placeholder note is in ARCH/rules_archive.md).
   - Races with "two city languages": the text "choose two languages of the region" (added by hand).
 
 ## Package 38 [OWNER, decisions 1-6]
@@ -77,9 +76,9 @@ weapon group or module is written in code: a race is catalog data (kind races), 
 - Every race ability is its own catalog entry (type "race abilities", file race_abilities/<module>.json of the same
   source as its race; field race = the race id, shown in the catalog list). The race entry lists its abilities by
   reference. No number or text of an ability changed in the move (77 abilities: Ranniag 65, Godbound 12).
-- The player takes all abilities of a race (taking the race, as before) or only the ones he wants from the catalog
-  (e.g. only Mordon type 5); abilities of another race may be taken too (Copying / Universality). A taken ability has
-  the source race:<its race>; changing the own race removes only what has the old race source.
+- The player takes only the abilities he wants from the catalog (e.g. only Mordon type 5) or a whole race pack
+  ("Package 40"); abilities of another race may be taken too (Copying / Universality). A taken ability has the
+  source race:<its race>. (The package 39 text on taking / changing the whole race: ARCH/rules_archive.md.)
 - Old saved characters load unchanged: a taken race keeps its snapshot with the abilities as they were.
 
 ## Package 40 [OWNER, decisions 1, 2]

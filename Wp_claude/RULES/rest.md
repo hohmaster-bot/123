@@ -1,4 +1,5 @@
 # Rest
+Mechanism: ARCH/mechanisms.md#rest.
 
 Terms: BP (БП) = pain threshold, a resource shown "cur of max" (e.g. 4/4). Balance is a separate bar (resources.md).
 

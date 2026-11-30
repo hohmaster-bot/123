@@ -46,6 +46,7 @@ This is a DRAFT of the owner's future AC-by-direction scheme. Nothing here is bu
 - The cell logic is NOT implemented yet (a later, data-driven package).
 
 ## Variants and settings (package 24) [OWNER, package 24 B; built]
+Mechanism: ARCH/mechanisms.md#ac-cells-and-variants.
 - Built as data: cells and variants in wp/rules_data/ac_zones.json; the cell rules are rule constants of group
   ac_zones (constants.json), changeable per character (set_rule_setting) and by effects. The draft above stays as written.
 - Every cell returns a LIST of variants {id, label, ac, applies_when (melee | ranged), chance}:

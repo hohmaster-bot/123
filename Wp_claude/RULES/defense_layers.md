@@ -1,4 +1,5 @@
 # Defense layers (AC ladder) [OWNER]
+Mechanism: ARCH/mechanisms.md#ac-ladder.
 
 Base [OWNER, package 5] = 10 + the sum of ALL PENALTIES (low Dex, a negative dodge sum, any other negative value).
 AC = base + size + dodge + insight + morale + competence + luck + circumstance + deflection + shield + armor + flat

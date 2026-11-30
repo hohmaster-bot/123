@@ -13,6 +13,7 @@
 - Requirements: "Qualification N" or Court level X.
 
 ## Qualification
+Mechanism: ARCH/mechanisms.md#qualification-abilities.
 - Tied to a specific item; does not work for other items (training.md). In levels, each level costs 50 training. Unlocks hidden properties of unusual items.
 
 ## Belt (unload) [OWNER]
@@ -171,6 +172,7 @@
 - Whole character copy, PDF export. UI must not block copy.
 
 ## Enabled / disabled (activation) [OWNER]
+Mechanism: ARCH/mechanisms.md#item-activation-tabs.
 - "Enabled/disabled" mainly means activation of enchanted/special items.
 - Passive requirements: Qualification, skill X with Y ranks, Court X level Y.
 - Activation has two kinds [OWNER]: "day" (active until the end of the SHORT rest) and "decade" (until the end of the LONG rest).
@@ -198,6 +200,7 @@
   starts; remove_item deletes a spent item.
 
 ## Charges and cooldown [OWNER, package 14 B; closes Q94]
+Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
 - Anything usable may have charges and a cooldown: an item (and its abilities), a status entry, a feat, an attack
   record, a maneuver. Optional fields (Usage): charges_max, charges_current, recharge ("short_rest" | "long_rest" |
   "combat_start" | "combat_end" (package 17) | "manual"), cooldown_rounds, cooldown_current. A status keeps its existing charges (rest rules as

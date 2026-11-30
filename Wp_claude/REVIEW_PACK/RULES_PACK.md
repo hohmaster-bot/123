@@ -137,6 +137,7 @@ Cross-cutting: ANY part of the sheet (item, feat, race, class, injury, quirk, bu
 ## File: defense_layers.md
 
 ### Defense layers (AC ladder) [OWNER]
+Mechanism: ARCH/mechanisms.md#ac-ladder.
 
 Base [OWNER, package 5] = 10 + the sum of ALL PENALTIES (low Dex, a negative dodge sum, any other negative value).
 AC = base + size + dodge + insight + morale + competence + luck + circumstance + deflection + shield + armor + flat
@@ -558,6 +559,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   the same numbers in and out of combat as untagged ones.
 
 #### Status container [OWNER, package 11 A; closes Q63]
+Mechanism: ARCH/mechanisms.md#statuses-and-ticks.
 - A status is either ACTIVE or not. There is NO on/off toggle and NO pause.
 - A status with a duration runs its full duration (ticks by the rules above) unless the player removes it earlier by
   hand (narrative reasons). A status with no duration (e.g. a situational bonus) stays active until the player removes it.
@@ -586,6 +588,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   bonus and ticks; favorite flag; charges: see "Charges and activation" (Q108).
 
 #### Charges and activation
+Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
 - A buff source (ability/item) may have charges (e.g. rage 2/3). If placed on screen/slot, tapping activates it;
   shows remaining rounds and remaining charges.
 - ONE rule for status charges [OWNER, Q108, package 16 G3; the package 8 line "every status is restored by the long
@@ -594,6 +597,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   player (Q121). Item usage charges follow the item's recharge rule (gear.md "Charges and cooldown").
 
 #### Rerolls [OWNER, package 38, decisions 6, 7]
+Mechanism: ARCH/mechanisms.md#rerolls.
 - Rerolls are a resource-like list: any source (race ability, feat, item, status, quirk, injury, training; classes
   later) may grant reroll charges with a recharge rule of the existing list (short_rest, long_rest, combat_start,
   combat_end, manual). The player sees each reroll (name, source, left / max) and spends one by a button (command,
@@ -701,13 +705,9 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   spell_resistance, spell_price_discount. Older ones: ac, attack, damage, save, save:<id>, skill, skill:<id>,
   initiative, cmb, cmd, speed, crit_range, lucky, touch_armor, armor_slowdown_reduction, spell_penalty_mana,
   spell_failure_pct, twf_reduction, block_*.
-- Sources: active statuses, owned feats (stance feats while active), injuries, quirks not burned, templates, the
-  acting tab of worn / held items and of items at the base. Typed bonuses stack by the normal rules (same type ->
-  larger wins; flat and dodge add); block_bonus applies.
+- Sources and stacking: ARCH/mechanisms.md#effects-and-targets (the package 16 text: ARCH/rules_archive.md).
 - Ability scores: score = stored score + stat:<id> effects; the modifier and everything built on it follow. A stat
   effect whose value comes from a stat modifier or a formula reads the STORED scores (no loops, assumption Q118).
-- Stored maxima stay base values (mana Pool, slots): the effect is added on read; rests and casts write back the
-  current only.
 - Tests (test_pkg16a.py): +4 Str -> 14 / +2 / CMB 2; enhancement +4 and +2 -> +4; Con +4 -> HP 10; hp_max +5 -> 13,
   BP 4; mana 0/4 + 2 -> long rest 6; slots 2 + 1 -> 3; Ki 3 + 2 -> 5; armor penalty -3 + 2 -> -1 (never above 0).
 - [OWNER, package 17, closes Q125] Also targets: pain_cap, pain_penalty_per_pain, damage_per_pain, item_hp and
@@ -718,6 +718,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   13, axe stays 10; hardness 5 + 2 -> 7; scale 4 + 2 -> morale +3; free heal 3 + 2; circle 2 mana 3 + 1; overload 2 + 1.
 
 #### Formulas over sheet numbers, conditions, situational [OWNER, package 36, decisions 7, 8, 12, 13, 17]
+Mechanism: ARCH/mechanisms.md#conditions, ARCH/mechanisms.md#situational-bonuses.
 - An effect value may be a formula over other sheet numbers: level (lvl), the stat modifiers, bab, hp_max, mana_max,
   base_slots, pain, morale, balance_max, spirit_max, bp_max, comfort_max and tagged_base_slots:<tag> (the BASE slots
   taken by the items with that tag lying at the base: trophies of 2 + 3 + 2 slots = 7, not the number of items).
@@ -732,6 +733,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
 - An unknown bonus type is untyped (stacks with everything); a view never raises (decision 17, closes Q245).
 
 #### Triggers [OWNER, package 36, decision 6]
+Mechanism: ARCH/mechanisms.md#triggers-and-reminders.
 - Any carrier (item, race, class, feat, spell, status, injury, quirk) may have triggers: a reminder text, an OPTIONAL
   action button (always pressed by the player) and a handled mark; unhandled reminders stay visible.
 - Events: cycle_end, combat_start, combat_end, zero_initiative, level_up, short_rest, long_rest, hp_below_one, plus a
@@ -748,11 +750,13 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   the buy-out -> no reminder.
 
 #### Held by [OWNER, package 36, decision 14]
+Mechanism: ARCH/mechanisms.md#held-by.
 - Any ability / bonus may be held by another ability, an item or a quirk (or a text holder with a manual kept / lost
   checkbox). If the holder disappears the dependent gets a "not backed" mark and a reminder; nothing is removed
   automatically.
 
 #### Rule constants as targets, links shown both ways [OWNER, package 37, decisions 1, 5]
+Mechanism: ARCH/mechanisms.md#rule-constants-as-targets.
 - Every rule number that lives in data (wp/rules_data/constants.json) is also an effect target const:<id>: a source adds
   to it, or replaces it (the note "replace"). The Sources dialog lists such sources like any other. Test: the comfort
   rate base 5 + 50 -> a level-1 exchange gives 60 training instead of 10.
@@ -763,6 +767,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
 ## File: rest.md
 
 ### Rest
+Mechanism: ARCH/mechanisms.md#rest.
 
 Terms: BP (БП) = pain threshold, a resource shown "cur of max" (e.g. 4/4). Balance is a separate bar (resources.md).
 
@@ -846,6 +851,7 @@ Terms: BP (БП) = pain threshold, a resource shown "cur of max" (e.g. 4/4). Bal
 ## File: injuries.md
 
 ### Injuries and trauma points (OT)
+Mechanism: ARCH/mechanisms.md#injuries-and-pain.
 
 #### Trauma points (OT) [OWNER]
 - Counter. Source: balance overflow (resources.md). GM turns them into penalties unless the player removes them first.
@@ -1117,6 +1123,7 @@ After everyone acted, in this order [OWNER]:
 - Chip goes red when current > max; player spends it down by the next session (see Over max).
 
 #### Comfort per fight [OWNER, package 38, decision 5; closes Q280]
+Mechanism: ARCH/mechanisms.md#comfort-per-fight.
 - A general rule for every character: during a combat the program keeps the largest absolute morale (combat
   pressure) reached; above 5 counts as 5. At the combat end: comfort = max(0, that value - 1), at most 4
   (|morale| 1 -> 0, 2 -> 1, 5 -> 4, 8 -> 4). The numbers (cap 5, minus 1, at most 4) are rule data
@@ -1137,6 +1144,7 @@ After everyone acted, in this order [OWNER]:
 #### Base, attention, money -> gear.md / narrative.md
 
 #### Resource pools [OWNER, package 13 C]
+Mechanism: ARCH/mechanisms.md#pools.
 - A pool is a character-level counter (Ki-like): id (made by the program), name, max (a number or a formula, buffs.md
   "Formulas"), current (shown as is, also above the max, package 16 A6), restore: "short_rest" | "long_rest" | "combat_start" | "manual";
   restoring sets it to max (an over-max value is not lowered).
@@ -1147,6 +1155,7 @@ After everyone acted, in this order [OWNER]:
 - Statuses may pay their per-round cost from a pool (buffs.md "Per-round cost").
 
 #### Rule switches [OWNER, package 14 G]
+Mechanism: ARCH/mechanisms.md#rule-switches.
 - Character.rules_settings holds rule switches as DATA (easy to extend; every NEW rule constant or switch goes there):
   - ignore_pain: pain gives no penalties; the pain count itself stays (REUSES PainProfile.no_penalty: death by pain
     still counts);
@@ -1196,6 +1205,7 @@ After everyone acted, in this order [OWNER]:
 - Requirements: "Qualification N" or Court level X.
 
 #### Qualification
+Mechanism: ARCH/mechanisms.md#qualification-abilities.
 - Tied to a specific item; does not work for other items (training.md). In levels, each level costs 50 training. Unlocks hidden properties of unusual items.
 
 #### Belt (unload) [OWNER]
@@ -1354,6 +1364,7 @@ After everyone acted, in this order [OWNER]:
 - Whole character copy, PDF export. UI must not block copy.
 
 #### Enabled / disabled (activation) [OWNER]
+Mechanism: ARCH/mechanisms.md#item-activation-tabs.
 - "Enabled/disabled" mainly means activation of enchanted/special items.
 - Passive requirements: Qualification, skill X with Y ranks, Court X level Y.
 - Activation has two kinds [OWNER]: "day" (active until the end of the SHORT rest) and "decade" (until the end of the LONG rest).
@@ -1381,6 +1392,7 @@ After everyone acted, in this order [OWNER]:
   starts; remove_item deletes a spent item.
 
 #### Charges and cooldown [OWNER, package 14 B; closes Q94]
+Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
 - Anything usable may have charges and a cooldown: an item (and its abilities), a status entry, a feat, an attack
   record, a maneuver. Optional fields (Usage): charges_max, charges_current, recharge ("short_rest" | "long_rest" |
   "combat_start" | "combat_end" (package 17) | "manual"), cooldown_rounds, cooldown_current. A status keeps its existing charges (rest rules as
@@ -1760,27 +1772,19 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
 - Plan (not rule): button label may be replaced by an image.
 
 #### Catalog files [OWNER, package 18, D21]
+Mechanism: ARCH/mechanisms.md#catalog-kinds-sources-buy-add-packs.
 - Every catalog is ONE self-contained JSON file that the program (and later the UI) loads, lists, edits, adds to,
   deletes from and creates from scratch with no code change. One shipped file per kind in wp/catalog/data/:
   weapons, armor_shields, items, spells, statuses, skills, weapon_groups, feats, damage_types, doll_slots. A user can
   create more catalog files of a kind.
-- Format: {"kind", "format": 1, "title", "counter", "retired", "meta", "entries": [...]}. Every entry: a stable id (made
-  by the program from the name: transliteration, a number from the file's counter on a collision; a deleted id goes
-  to "retired" and is never given again), name (free text), sample (bool), the fields of its kind. Unknown entry
-  fields are KEPT on edit and save and never interpreted; unknown top-level fields are dropped on load (no
-  migrations). The fields of each kind (name, type, required, allowed values) are DATA: catalog_schemas.json.
+- Format, ids, layers and commands of a catalog file: ARCH/mechanisms.md#catalog-kinds-sources-buy-add-packs (the package 18
+  text: ARCH/rules_archive.md).
 - Two layers: shipped catalogs (read-only, the install folder) and user catalogs (a folder next to the characters,
   catalogs/<kind>.json; more user files of the same kind are named <kind>__<name>.json, package 22 B9, Q152).
   A user entry with the same id wins ("override"); removing a shipped entry writes a
   tombstone into the user file; reset drops the override or the tombstone. The program never writes into the
   shipped folder. The program's own loaders (weapons, groups, armor, feats, skills, damage types, doll slots) read
   through this layer.
-- Catalog commands are the ONLY way to change a catalog (like character commands, D5): catalog_add_entry,
-  catalog_edit_entry, catalog_rename_entry (id stays), catalog_remove_entry, catalog_duplicate_entry,
-  catalog_reset_entry, catalog_import_entry, catalog_create. Refusals carry a reason id + params. Saving is atomic
-  (temp file + replace; a failed save keeps the old file). The UI later reads catalogs through the catalog view (list
-  with a filter text and a sort; get, with the layer shipped / user / override) and writes them only through these
-  commands.
 - [package 26 C] Experience is not a catalog: it is a log on the character (narrative.md "Experience").
 - Sharing: one entry -> a text code (export) and back (import as a new entry, gear.md "Item codes"); a whole
   catalog file can be exported / imported as it is.
@@ -1843,6 +1847,7 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
 - A file without a label has the label "user" ("Свои").
 
 #### Editing the catalog [OWNER, package 41, decision 1; D40]
+Mechanism: ARCH/mechanisms.md#generic-form-engine.
 - In the Editor mode the catalog window has Edit (the generic form: every field but effects; effects keep their own
   editor), New entry (for the chosen type, into the user file of the chosen source), Duplicate (the copy stays in the
   file of its source), Delete (user entries only; a shipped entry can only be overridden), Reset (drops the user
@@ -2116,14 +2121,15 @@ Narrative options (entered by hand when relevant):
   the minimum -> 2.0 -> base slots 5 -> 7. (Closes Q110.)
 
 #### Purchase and progression commands [package 15]
+Mechanism: ARCH/mechanisms.md#training-purchases.
 Every command validates, spends training (a non-training source spends nothing), refuses with a reason, is journaled,
 and never refunds. Prices are the constants of wp/core/training.py (data, not scattered literals).
 - level_up(hp_roll): needs and spends 1000 experience (progression.md "Level up", package 33), level +1, training
   +100 * the NEW level, the hit-die roll of the new level (at most the die, a roll below 1 counts 1; set_hp_roll edits
   it later). Refused above the die and below 1000 experience. RULES give no level cap (Q103). The
   current HP are not raised (Q111).
-- exchange_comfort(n): n comfort -> n * (level + 1) * 5 training. Refused above the comfort the character has. An
-  item / class bonus to the rate has no field yet (Q107).
+- exchange_comfort(n): n comfort -> n * (level + 1) * 5 training. Refused above the comfort the character has. The rate
+  bonus: "Package 16 additions" (comfort_rate_bonus; the package 15 note is archived).
 - buy_attention_course: +1 for 200; it adds to the stat bonus of EVERY attention conversion (OV, OT removal, RL raise:
   assumption Q102).
 - buy_reaction: 200 * the new number of reactions (1 -> 2 costs 400, 2 -> 3 costs 600). Character.reactions starts at 1.
@@ -2134,8 +2140,8 @@ and never refunds. Prices are the constants of wp/core/training.py (data, not sc
   200 + 50 * other specialized; normal -> specialized pays both; refused for the same or a lower tier (skills.md).
 - buy_professionalism(skills, class_skill_points): 300; class skill points 2+ / 4+ / 6+ / 8+ -> exactly 1 / 2 / 3 / 4
   chosen skills become specialized; refused below 2 points, for a wrong number of skills, for an already specialized
-  skill, and a second time (assumption Q105). "Only classes without their own professionalism" and "skills from the
-  class list" cannot be checked yet: there is no class data (Q104).
+  skill, and a second time (assumption Q105). With a class both are checked
+  (package 25 B, Q104 closed; the package 15 note is archived).
 - learn_spell(name, circle, discount): 20 + 10 * circle^2, half with discount (a class with a book, or learning from a
   teacher or a scroll); circle 0..9. A minimal spell record (id, name, circle, source, cost, upgrades).
 - buy_spell_upgrade(spid, name, metamagic): 25 * (1 + circle^2) per upgrade; three slots per spell; an upgrade takes 1
@@ -2152,6 +2158,7 @@ and never refunds. Prices are the constants of wp/core/training.py (data, not sc
   tab it belongs to: base = not activated, or activated). The purchase stays 50 * N for qualification N at once.
 
 #### Catalog trainings [OWNER, package 37, decision 2]
+Mechanism: ARCH/mechanisms.md#training-purchases.
 - New kinds of training are catalog entries (kind trainings): name, module, price per unit in training points (a
   number or a formula), repeatable, limit (optional), the effect of one unit (N units = N times, one source row), and
   what unlocks it (an ability, a race, a quirk, an item tag, or nothing = everyone).
@@ -2222,7 +2229,7 @@ Each slot holds ONE item that gives a bonus; items can be swapped for the situat
 ### Races [OWNER, package 36]
 
 Source texts of the owner: Wp_claude/RACES_SOURCE.md (12 races of two game modules). Nothing about a race, class,
-weapon group or module is written in code: a race is catalog data (kind races), every entry names its module.
+weapon group or module is written in code: a race is catalog data (since package 40 a ready pack of race abilities; the kind races is retired: ARCH/rules_archive.md), every entry names its module.
 
 #### What a race stores [OWNER, decision 1]
 - Only what affects the character: name, stat changes, HP, speed, abilities (name, text, effects, price, charges,
@@ -2233,8 +2240,7 @@ weapon group or module is written in code: a race is catalog data (kind races), 
 #### Taking and changing a race [OWNER, decision 15]
 - Taking a race copies its entries into the character, each with the source "race:<id>". Stat changes and HP are
   EFFECTS of the race, never edits of base values.
-- [RETIRED in package 40, decision 4] Changing a race (the list of everything with the old race source, confirmed,
-  removed, the new race added): replaced by the free race name and the ready packs ("Package 40" below).
+- Changing a race: retired in package 40 (decision 4; the old text in ARCH/rules_archive.md); see "Package 40".
 - A catalog change never changes the copies already taken.
 
 #### Paid traits and chains [OWNER, decision 9]
@@ -2276,8 +2282,8 @@ weapon group or module is written in code: a race is catalog data (kind races), 
   - Mordon type 5: -4 on the first five attacks of each combat = 5 charges of the history, one spent per attack,
     refilled at the combat start; the buy-out removes the -4. Type 2: no wound penalty = no pain penalty.
   - Lomit Adaptation: one level higher for the comfort exchange and Attention (level 2: 20 instead of 15, Attention 2).
-  - Ulstanger Rage: +1 damage per pain on melee attacks only. Northerner: Endurance and Toughness are placeholder
-    feats (the owner's text is needed) - replaced by "Package 38": real feats.
+  - Ulstanger Rage: +1 damage per pain on melee attacks only. Northerner: see "Package 38" (the package 37
+    placeholder note is in ARCH/rules_archive.md).
   - Races with "two city languages": the text "choose two languages of the region" (added by hand).
 
 #### Package 38 [OWNER, decisions 1-6]
@@ -2298,9 +2304,9 @@ weapon group or module is written in code: a race is catalog data (kind races), 
 - Every race ability is its own catalog entry (type "race abilities", file race_abilities/<module>.json of the same
   source as its race; field race = the race id, shown in the catalog list). The race entry lists its abilities by
   reference. No number or text of an ability changed in the move (77 abilities: Ranniag 65, Godbound 12).
-- The player takes all abilities of a race (taking the race, as before) or only the ones he wants from the catalog
-  (e.g. only Mordon type 5); abilities of another race may be taken too (Copying / Universality). A taken ability has
-  the source race:<its race>; changing the own race removes only what has the old race source.
+- The player takes only the abilities he wants from the catalog (e.g. only Mordon type 5) or a whole race pack
+  ("Package 40"); abilities of another race may be taken too (Copying / Universality). A taken ability has the
+  source race:<its race>. (The package 39 text on taking / changing the whole race: ARCH/rules_archive.md.)
 - Old saved characters load unchanged: a taken race keeps its snapshot with the abilities as they were.
 
 #### Package 40 [OWNER, decisions 1, 2]
@@ -2369,6 +2375,7 @@ This is a DRAFT of the owner's future AC-by-direction scheme. Nothing here is bu
 - The cell logic is NOT implemented yet (a later, data-driven package).
 
 #### Variants and settings (package 24) [OWNER, package 24 B; built]
+Mechanism: ARCH/mechanisms.md#ac-cells-and-variants.
 - Built as data: cells and variants in wp/rules_data/ac_zones.json; the cell rules are rule constants of group
   ac_zones (constants.json), changeable per character (set_rule_setting) and by effects. The draft above stays as written.
 - Every cell returns a LIST of variants {id, label, ac, applies_when (melee | ranged), chance}:

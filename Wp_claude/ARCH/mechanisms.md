@@ -48,7 +48,11 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Numbers: constants group `ac_zones` (parry_cells, dex_loss_cells, shield_cells by type, ranged_ignores_parry,
   ranged_keeps_shield, dex_loss_chance_pct); effect targets parry_cells / shield_cells / dex_loss_cells (value sign =
   add / remove; removals win), dex_loss_chance_pct.
-- Code: `wp/core/ac_zones.py`, `wp/model/ac_zones_view.py`, `wp/model/hands.py`.
+- Code: `wp/core/ac_zones.py` (ZoneRules, cell_variants), `wp/model/ac_zones_view.py` (rules from the character,
+  held shields with sides, parry per cell, display hints), `wp/model/hands.py`; `core/ac.layer_parts(..., cell)`:
+  cell-scoped bonuses count only in their cell; the old modes use their preset cell (front / parry / touch 2, flank 6,
+  flat-footed 8). The defense view takes the modes FROM the cells (`ac_zones_view.modes`, package 27): flank = the
+  cell of the side without a shield (6, or 4 when every held shield is in the right hand).
 - Rules: RULES/ac_zones.md (cells, owner values), ARCH/ac_variants.md, ARCH/doll_hands.md.
 - Tests: model/test_ac_zones, test_pkg24, test_pkg35a.
 - Limits: the cancel chance is shown, never rolled (D41). Q163 (removals win).
@@ -242,8 +246,14 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   type) plus field filters; Buy pays the price and checks the conditions, Add is free (only impossible records are
   refused); a pack (kind packs) lists "<kind>:<id>" entries and is taken whole (Buy = sum of priced entries); what is
   taken is a snapshot with source `catalog:<id>` or `race:<id>`.
-- Data: `wp/catalog/data/<kind>.json`, `packs/`, `race_abilities/`, `trainings/`; `catalog_schemas.json` (fields,
-  "take" kinds and price fields, "filters"); user files in the data folder `catalogs/`.
+- Data: `wp/catalog/data/<kind>.json`, `packs/`, `race_abilities/`, `trainings/`; `catalog_schemas.json` (fields of
+  each kind: name, type, required, allowed values; "take" kinds and price fields; "filters"); user files in the
+  data folder `catalogs/<kind>.json` and `catalogs/<kind>__<name>.json`. File format {"kind", "format": 1, "title",
+  "counter", "retired", "meta", "source", "entries"}; an entry: a stable id made by the program from the name (a
+  number from the counter on a collision; a deleted id goes to "retired", never given again), name, sample, the
+  fields of its kind; unknown entry fields are kept and never interpreted, unknown top-level fields dropped on load;
+  a user entry with the same id overrides, a tombstone hides a shipped entry, reset drops either; the shipped folder
+  is never written; saving is atomic (temp file + replace).
 - Commands: `catalog_buy`, `catalog_add`, `pack_buy`, `pack_add`, `set_race_name`, `remove_taken`; catalog edits
   `catalog_add_entry`, `catalog_edit_entry`, `catalog_rename_entry`, `catalog_remove_entry`,
   `catalog_duplicate_entry`, `catalog_reset_entry`, `catalog_import_entry`, `catalog_create` (Session.catalog_command).

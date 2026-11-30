@@ -16,19 +16,120 @@ text are written as open questions (Q326 and later).
   - New check Wp_claude/tests/storage/test_doc_links.py: every link "mechanisms.md#<section>" in CLAUDE.md and the
     Wp_claude docs resolves to a heading of the reference; every section has the eight template lines; at least 20
     sections; a made-up broken link is caught.
+- P2 (docs merged, archived, linked; owner decisions 1, 2):
+  - New Wp_claude/ARCH/rules_archive.md: 13 passages MOVED word for word with their origin, a one-line pointer left in
+    place: decision D3 (superseded by D20); RULES/races.md: the intro "kind races", the RETIRED race change rule
+    (package 40), the package 37 Northerner placeholder note, the package 39 text on taking / changing a whole race;
+    RULES/training.md: the package 15 notes on the comfort rate bonus (Q107, superseded by package 16) and on
+    professionalism without class data (Q104, superseded by package 25); merged into the reference: ARCH/ac_variants.md
+    (the whole file; its details are now in mechanisms.md "AC cells and variants"), RULES/catalog.md "Catalog files"
+    (the format and the commands bullets), RULES/buffs.md "Effect targets of every sheet number" (sources / stacking,
+    stored maxima); STATUS.md "Where things are" (now two lines pointing to the reference).
+  - 23 "Mechanism: ARCH/mechanisms.md#<section>." lines under the RULES / ARCH sections that use a mechanism (buffs,
+    defense_layers, ac_zones, catalog, gear, resources, rest, injuries, training, constants, doll_hands); every game
+    number and owner word stays where it was.
+  - CLAUDE.md "what to read": mechanisms.md first (P1 row + the ARCH topic row); ac_variants.md dropped (merged); a
+    row for the archive (search by origin, never whole).
+  - RULES/index.md sections and the review pack rebuilt.
+  - The "as is" assumptions of OPEN_QUESTIONS.md are NOT closed; they are listed by topic below ("As is assumptions by
+    topic"): 175 entries whose recommendation column says "as is" (the package text said 173; the count here is by
+    that column after Q325, + Q326 of P1 not counted).
+  - Sizes before / after: the table "Sizes before / after" below (final numbers after P5).
 
 ## Tests and breaks
 - P1: run_all: suites 142, passed 142, failed 0 (new suite storage/test_doc_links.py, 6 cases). break_check: no
   entry (docs only; the doc link check gets its break in P2, when RULES link to the reference). The UI suites
   regenerate the shots tests/ui_shots/journal_* and settings_* on every run (no visible change; committed as in
   earlier packages).
+- P2: run_all: suites 142, passed 142, failed 0 (run twice: the link lines were shortened after the first run). break_check p43-doc: entries 2, caught 2, missed 0 (new: a heading
+  renamed -> the RULES link breaks; a template line removed -> caught).
 
 ## Changes to old rules
 - P1: none (a new ARCH file; CLAUDE.md one row).
+- P2: no rule changed (owner consent: same meaning). RULES text reorganised: superseded sentences moved to
+  ARCH/rules_archive.md with pointers (races.md, training.md), mechanism bullets moved to the reference (catalog.md,
+  buffs.md), link lines added; D3 marked X (superseded by D20, as decisions.md line 8 said).
 
 ## Assumptions
 - P1: Q326 (which mechanisms are sections, the template order, the anchors = GitHub-style heading slugs; "notes" =
   the "!" layout notes and the narrative notebook).
+- P2: Q327 (what counts as retired / superseded / duplicated; the start-reading set measured = CLAUDE.md, STATUS.md,
+  GOTCHAS.md, RULES/index.md, ARCH/decisions.md; the "as is" groups and their topics).
 
 ## Open questions (ids)
 - P1: new Q326.
+- P2: new Q327; the 175 "as is" assumptions stay open (listed by topic below).
+
+### Sizes before / after (P2; final numbers in P5)
+
+| file | bytes before | bytes after | lines before | lines after |
+|---|---|---|---|---|
+| CLAUDE.md | 6758 | 7138 | 87 | 89 |
+| STATUS.md | 2967 | 2233 | 40 | 32 |
+| GOTCHAS.md | 2554 | 2554 | 27 | 27 |
+| RULES/ac_zones.md | 4966 | 5019 | 74 | 75 |
+| RULES/buffs.md | 21348 | 21423 | 251 | 254 |
+| RULES/catalog.md | 12498 | 11638 | 142 | 135 |
+| RULES/classes_magic.md | 4516 | 4516 | 59 | 59 |
+| RULES/combat.md | 20043 | 20043 | 228 | 228 |
+| RULES/crafting.md | 1125 | 1125 | 17 | 17 |
+| RULES/defense.md | 6269 | 6269 | 82 | 82 |
+| RULES/defense_layers.md | 4397 | 4438 | 53 | 54 |
+| RULES/doll.md | 2686 | 2686 | 32 | 32 |
+| RULES/gear.md | 19195 | 19360 | 223 | 226 |
+| RULES/index.md | 12068 | 12070 | 83 | 83 |
+| RULES/injuries.md | 3648 | 3697 | 43 | 44 |
+| RULES/narrative.md | 7320 | 7320 | 91 | 91 |
+| RULES/progression.md | 5324 | 5324 | 59 | 59 |
+| RULES/races.md | 7776 | 7722 | 99 | 98 |
+| RULES/resources.md | 19220 | 19351 | 224 | 227 |
+| RULES/rest.md | 6490 | 6526 | 80 | 81 |
+| RULES/skills.md | 3583 | 3583 | 43 | 43 |
+| RULES/skills_list.md | 16710 | 16710 | 71 | 71 |
+| RULES/spells.md | 1293 | 1293 | 16 | 16 |
+| RULES/stats.md | 783 | 783 | 10 | 10 |
+| RULES/training.md | 17933 | 18024 | 193 | 195 |
+| RULES/weapons.md | 9006 | 9006 | 105 | 105 |
+| ARCH/ac_variants.md | 1362 | 187 | 14 | 3 |
+| ARCH/app_layer.md | 5328 | 5328 | 55 | 55 |
+| ARCH/classes.md | 1509 | 1509 | 16 | 16 |
+| ARCH/constants.md | 2158 | 2215 | 29 | 30 |
+| ARCH/decision_log.md | 16220 | 16220 | 76 | 76 |
+| ARCH/decisions.md | 18013 | 17798 | 47 | 47 |
+| ARCH/doll_hands.md | 1301 | 1380 | 14 | 15 |
+| ARCH/history.md | 14227 | 14227 | 118 | 118 |
+| ARCH/i18n.md | 1612 | 1612 | 18 | 18 |
+| ARCH/mechanisms.md | 0 | 31519 | 0 | 409 |
+| ARCH/panels.md | 2736 | 2736 | 32 | 32 |
+| ARCH/questions_archive.md | 5310 | 5310 | 27 | 27 |
+| ARCH/rule_audit.md | 3400 | 3400 | 37 | 37 |
+| ARCH/rules_archive.md | 0 | 7144 | 0 | 103 |
+| ARCH/settings.md | 4858 | 4858 | 63 | 63 |
+| ARCH/surfaces.md | 12085 | 12085 | 130 | 130 |
+| ARCH/themes.md | 2991 | 2991 | 29 | 29 |
+| ARCH/ui_gaps.md | 13948 | 13948 | 77 | 77 |
+| ARCH/view_contract.md | 42913 | 42913 | 930 | 930 |
+| OPEN_QUESTIONS.md | 54923 | 55394 | 192 | 193 |
+| UI_WISHES.md | 16626 | 16626 | 219 | 219 |
+| ROADMAP.md | 11726 | 11726 | 138 | 138 |
+| total | 453722 | 490977 | | |
+
+Start-reading set (CLAUDE.md + STATUS.md + GOTCHAS.md + RULES/index.md + ARCH/decisions.md): 42360 bytes before, 41793 bytes after; the old per-topic search through RULES / ARCH for a mechanism is now ONE section of ARCH/mechanisms.md (about 1.3 KB).
+
+### As is assumptions by topic (not closed; for a bulk confirmation by the owner)
+
+| topic | count | ids |
+|---|---|---|
+| Combat, damage, pain, resources, tick (the numbers of a hit and of a round) | 22 | Q23, Q98, Q99, Q116, Q119, Q120, Q121, Q126, Q127, Q128, Q129, Q153, Q161, Q185, Q186, Q239, Q262, Q266, Q267, Q279, Q281, Q286 |
+| Effects, formulas, conditions, situational, held by, triggers | 14 | Q100, Q117, Q118, Q230, Q259, Q260, Q261, Q263, Q264, Q265, Q275, Q278, Q292, Q300 |
+| Charges, usage, rerolls | 5 | Q96, Q282, Q284, Q285, Q296 |
+| Training, progression, experience, class v0 | 13 | Q106, Q112, Q114, Q167, Q168, Q172, Q173, Q175, Q187, Q225, Q226, Q277, Q288 |
+| Items, hands, doll, AC cells | 10 | Q123, Q135, Q160, Q162, Q163, Q164, Q165, Q169, Q233, Q243 |
+| Narrative, drives, notebook, comfort | 7 | Q124, Q191, Q192, Q193, Q194, Q195, Q293 |
+| Races and race abilities | 8 | Q206, Q268, Q269, Q270, Q273, Q291, Q295, Q308 |
+| Catalogs, packs, Buy / Add | 13 | Q131, Q132, Q134, Q136, Q152, Q302, Q304, Q306, Q310, Q311, Q312, Q318, Q324 |
+| Spells | 3 | Q170, Q178, Q325 |
+| Journal, undo, files, sources, editor mode, forms | 16 | Q101, Q171, Q181, Q182, Q183, Q184, Q190, Q218, Q228, Q231, Q241, Q247, Q248, Q316, Q319, Q322 |
+| Settings, layout, themes, the Classic UI (display only, no game number) | 64 | Q137, Q138, Q139, Q140, Q141, Q142, Q143, Q144, Q146, Q148, Q149, Q166, Q174, Q176, Q177, Q179, Q180, Q189, Q196, Q199, Q200, Q201, Q202, Q203, Q204, Q205, Q207, Q208, Q209, Q210, Q211, Q212, Q213, Q214, Q215, Q217, Q219, Q220, Q221, Q222, Q223, Q227, Q232, Q234, Q235, Q236, Q237, Q238, Q240, Q242, Q244, Q246, Q249, Q250, Q251, Q252, Q253, Q254, Q255, Q256, Q257, Q258, Q297, Q298 |
+
+Total: 175 entries with the recommendation "as is" (counted in package 43 by that column).
