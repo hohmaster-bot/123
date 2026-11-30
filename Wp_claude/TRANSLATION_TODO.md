@@ -1619,7 +1619,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (713)
+## Лишние ключи (нигде не нужны) (734)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1925,6 +1925,7 @@
 - `menu.new_demo`
 - `menu.notes`
 - `menu.open`
+- `menu.records_editor`
 - `menu.save`
 - `menu.save_as`
 - `menu.scale`
@@ -1983,6 +1984,15 @@
 - `reason.unknown_effect_mode`
 - `reason.unknown_effect_target`
 - `reason.unknown_note_target`
+- `records_dialog.add`
+- `records_dialog.edit`
+- `records_dialog.kind.attacks`
+- `records_dialog.kind.maneuvers`
+- `records_dialog.kind.pools`
+- `records_dialog.new_maneuver`
+- `records_dialog.new_pool`
+- `records_dialog.remove`
+- `records_dialog.title`
 - `reminder.bleeding_x2`
 - `reminder.not_backed`
 - `reminders.dismiss`
@@ -2010,6 +2020,15 @@
 - `resources.edit_temp`
 - `resources.edit_value`
 - `resources.overload`
+- `rules_dialog.col.changed`
+- `rules_dialog.col.default`
+- `rules_dialog.col.id`
+- `rules_dialog.col.name`
+- `rules_dialog.col.value`
+- `rules_dialog.reset`
+- `rules_dialog.search`
+- `rules_dialog.set`
+- `rules_dialog.title`
 - `settings_tab.editor_mode`
 - `settings_tab.font_family`
 - `settings_tab.font_family_numbers`
@@ -2026,6 +2045,8 @@
 - `settings_tab.quick_cells`
 - `settings_tab.quick_columns`
 - `settings_tab.resource_style`
+- `settings_tab.rule_constants`
+- `settings_tab.rule_constants_button`
 - `settings_tab.style.flat`
 - `settings_tab.style.glass`
 - `settings_tab.theme`

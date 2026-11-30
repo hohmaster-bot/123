@@ -71,3 +71,26 @@ ENTRIES += [
          old='            return open_form(win, "catalog:" + row.kind, row.id, title=self._tr("tabs_page.catalogs.edit_entry"))',
          new="            return None", suites=UI3, rule="decision 1: Edit opens the form of a catalog entry"),
 ]
+M4 = ("model/test_pkg41d.py",)
+UI4 = ("ui/test_p41d.py",)
+RC = "wp/app/rule_constants.py"
+ENTRIES += [
+    # ------------------------------------------------------------ P4 rule constants, pools, attacks (decision 1)
+    dict(id="p41-rules-set", file=RC, old='    return session.dispatch("set_rule_setting", key=key, value=value)',
+         new='    return session.dispatch("journal_note", text=str(value))', suites=M4 + UI4,
+         rule="decision 1: a rule constant is set by set_rule_setting"),
+    dict(id="p41-rules-reset", file=RC, old='    return session.dispatch("reset_rule_setting", key=key)',
+         new='    return session.dispatch("journal_note", text=key)', suites=M4 + UI4,
+         rule="decision 1: Reset gives the default back"),
+    dict(id="p41-rules-search", file=RC, old="        if t and t not in v.key.casefold() and t not in str(label).casefold():",
+         new="        if False:", suites=M4 + UI4, rule="decision 1: the constants list has a search"),
+    dict(id="p41-rules-check", file=RC, old="    value = forms.parse(field(session, key), raw)",
+         new="    value = raw", suites=M4 + UI4, rule="decision 2: a bad constant value is never saved"),
+    dict(id="p41-ui-records-add", file="wp/ui/records_dialog.py",
+         old='            return open_form(self.win, kind, oid, title=tr("tabs_page.edit_record"))\n        oid = self.selected()',
+         new='            return None\n        oid = self.selected()', suites=UI4,
+         rule="decision 1: a new pool / attack / maneuver opens its form"),
+    dict(id="p41-ui-records-gate", file="wp/ui/records_dialog.py",
+         old='    if not getattr(win.session, "editor_mode", False) or win.session.character is None:',
+         new="    if win.session.character is None:", suites=UI4, rule="decision 2: editor mode only"),
+]

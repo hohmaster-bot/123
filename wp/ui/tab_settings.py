@@ -62,6 +62,7 @@ class SettingsPage(QWidget):
         self.w["resource_style"] = self._combo(STYLES, lambda v: self.set("resource_style", v))
         self.w["editor_mode"] = self._check(self.editor)
         self.w["layout_editor"] = self._button(self.open_layout_editor)        # package 35 P5
+        self.w["rule_constants"] = self._button(self.open_rules)               # package 41 P4 (editor mode)
         self.w["profile_reset"] = self._button(lambda: self.run("profile_reset", mode=CLASSIC,
                                                                 pid=self.session.profile(CLASSIC).get("id")))
         self.labels = {}
@@ -117,6 +118,10 @@ class SettingsPage(QWidget):
         from wp.ui.layout_editor import open_layout_editor
         return open_layout_editor(self.block.win)
 
+    def open_rules(self):
+        from wp.ui.rules_dialog import open_rules
+        return open_rules(self.block.win)
+
     def editor(self, on):
         self.session.set_editor_mode(bool(on))
 
@@ -129,6 +134,7 @@ class SettingsPage(QWidget):
         self.w["hints_reset"].setText(tr("settings_tab.hints_reset_button"))
         self.w["theme_editor"].setText(tr("settings_tab.theme_editor_button"))
         self.w["layout_editor"].setText(tr("settings_tab.layout_editor_button"))
+        self.w["rule_constants"].setText(tr("settings_tab.rule_constants_button"))
         for combo, prefix in ((self.w["language"], "lang."), (self.w["journal_mode"], "journal.mode."),
                               (self.w["resource_style"], "settings_tab.style.")):
             for i in range(combo.count()):
@@ -165,5 +171,9 @@ class SettingsPage(QWidget):
             w["quick_cells"].setValue(int(prof.get("quick_cells") or 0))
             w["quick_columns"].setValue(int(prof.get("quick_columns") or 0))
             w["editor_mode"].setChecked(bool(s.editor_mode))
+            editing = bool(s.editor_mode) and s.character is not None       # package 41 (owner decision 2)
+            w["rule_constants"].setVisible(editing)
+            if self.labels.get("rule_constants") is not None:
+                self.labels["rule_constants"].setVisible(editing)
         finally:
             self._busy = False

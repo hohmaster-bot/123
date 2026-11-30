@@ -30,6 +30,7 @@ def build(win):
     _act(win, m, "save_as", lambda: win.files.save_as_dialog())
     _act(win, m, "sheet_editor", lambda: __import__("wp.ui.form_dialog", fromlist=["x"]).open_form(
         win, "sheet", title=win.tr("menu.sheet_editor")))                     # package 41 P1: editor mode only
+    _act(win, m, "records_editor", lambda: __import__("wp.ui.records_dialog", fromlist=["x"]).open_records(win))
     m.addSeparator()
     _act(win, m, "exit", win.close)
     v = win.menus["view"] = bar.addMenu("")
@@ -94,7 +95,7 @@ def retranslate(win, tr):
     win.actions["top.settings"].setText(tr("menu.settings"))
     win.actions["top.catalog"].setText(tr("menu.catalog"))
     for key in ("new_demo", "open", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
-                "layout_editor", "notes", "sheet_editor"):
+                "layout_editor", "notes", "sheet_editor", "records_editor"):
         win.actions[key].setText(tr("menu." + key))
     lang = win.session.setting("language")
     for lg in LANGS:
@@ -104,8 +105,9 @@ def retranslate(win, tr):
     for s in win.shell["scales"]:
         win.actions["scale.%s" % s].setChecked(float(s) == scale)   # the setting holds one of these values
     win.actions["layout_editor"].setEnabled(bool(getattr(win.session, "editor_mode", False)))   # package 35 P5
-    win.actions["sheet_editor"].setEnabled(bool(getattr(win.session, "editor_mode", False))
-                                           and win.session.character is not None)   # package 41 (decision 2)
+    for key in ("sheet_editor", "records_editor"):                # package 41 (owner decision 2): editor mode only
+        win.actions[key].setEnabled(bool(getattr(win.session, "editor_mode", False))
+                                    and win.session.character is not None)
     win.actions["save"].setEnabled(win.session.character is not None)
     win.actions["save_as"].setEnabled(win.session.character is not None)
     _theme_menu(win, tr)

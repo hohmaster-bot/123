@@ -29,6 +29,13 @@ text are written as open questions (Q315 and later).
   entries only: catalog_remove_entry user_only; a shipped entry: refusal shipped_entry), Reset, Export file / Import
   file (wp/app/catalog_files.py: the user file of the chosen source copied out; a file read in becomes a new user
   file <kind>__<label>.json, ids already present renamed and listed). RULES/catalog.md "Editing the catalog".
+- P4 (rule constants, pools, attacks; decision 1): Settings window > "Константы правил..." (editor mode, with a
+  character): wp/ui/rules_dialog.py over the Qt-free wp/app/rule_constants.py: every rule setting of the character
+  (181: rule switches and the numeric constants) with its default, value and "changed", a search by name or id, Set
+  (the value checked like a form field, then set_rule_setting) and Default (reset_rule_setting). Character > "Пулы,
+  атаки, приёмы..." (editor mode): wp/ui/records_dialog.py: a list per kind with Add (add_pool / add_attack unarmed /
+  add_maneuver, then the generic form), Edit (the form; pool max is a formula checked by the formula checker) and
+  Remove (remove_pool / remove_attack / remove_maneuver). Stances are feats: the Feats form has "stance".
 
 ## Tests and breaks
 - P1: run_all: suites 123, passed 121, failed 2 (TRANSLATION_TODO.md not regenerated; a
@@ -43,12 +50,16 @@ text are written as open questions (Q315 and later).
   lines changed in P2 were found by the pattern check and retargeted (p40-ui-remove-visible: the Remove / Edit
   visibility loop; p41-form-enum: the enum check keeps the current value): entries 2, caught 2. New suites
   model/test_pkg41c.py (6 cases), ui/test_p41c.py (2); 7 breaks.
+- P4: run_all: suites 129, passed 129, failed 0. break_check p41-rules p41-ui-records: entries 6, caught 6, missed 0. New suites
+  model/test_pkg41d.py (4 cases: comfort per fight 4 -> 3 -> 4 by the constant, a bad value, the pool Ki 3 -> 0 ->
+  3 by the short rest and a bad formula, an attack record and a maneuver), ui/test_p41d.py (3); 6 breaks.
 
 ## Changes to old rules
 - P1: none in RULES. New data file wp/app/data/forms.json; new decision D40.
 - P2: none in RULES.
 - P3 (owner consent): RULES/catalog.md "Editing the catalog". catalog_add_entry takes path, catalog_remove_entry
   user_only; catalog_duplicate_entry keeps the file of its source.
+- P4: none in RULES.
 
 ## Assumptions
 - P1: Q315 (the new editors only in the editor mode; the gate is in the UI), Q316 (the name = the file name, no undo;
@@ -59,8 +70,12 @@ text are written as open questions (Q315 and later).
 - P3: Q318 (New entry goes to the user file of the chosen source, else <kind>.json; an imported file keeps its own
   label, two files may share a label; the renamed ids follow the program id rule <id>_2; Export needs a user source
   chosen; the effects of a new entry are added afterwards with the effect editor).
+- P4: Q319 (the constants list shows every rules-domain setting, switches included; lists / tables are typed as data
+  text; a new attack record starts unarmed with Unarmed combat and is then edited in its form; the pool form edits
+  through edit_entry, its restore rule from the list of the core).
 
 ## Open questions (ids)
 - P1: new Q315, Q316; closed Q307.
 - P2: new Q317.
 - P3: new Q318.
+- P4: new Q319.
