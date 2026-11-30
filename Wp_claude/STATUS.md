@@ -1,22 +1,22 @@
 # Status (update at the end of every package; at most 40 lines)
 
 Branch: `Rework`. Phase: 5 (UI) Classic steps 1-8 DONE; races DONE (packages 36, 37); Lite not started.
-Last finished package: 40 (comfort row, single-entry catalog, ready packs and the free race name D39, Remove in the
-editor mode, several player catalog files). Last report: `Wp_claude/tests/PACKAGE40_REPORT.md`.
+Last finished package: 41 ("edit anything": the generic form editor D40, the sheet editor, taken records, catalog
+entries, rule constants, pools / attacks, the training purchase row). Last report: `Wp_claude/tests/PACKAGE41_REPORT.md`.
 
-## Tests (last run in package 40)
-- `python Wp_claude/tests/run_all.py`: suites 121, passed 121, failed 0.
-- `python Wp_claude/tests/break_check.py`: entries 635 (full run 633 + the 2 retargeted entries rerun: all caught).
+## Tests (last run in package 41)
+- `python Wp_claude/tests/run_all.py`: suites 131, passed 131, failed 0.
+- `python Wp_claude/tests/break_check.py`: entries 665, caught 665, missed 0.
 - UI suites tests/ui/*.py run headless inside run_all (skipped without PySide6); screenshots tests/ui_shots/.
 - Legacy baseline (separate): 105 examples, 69 pass, 17 fail, 19 not built (BASELINE_REPORT.md).
 
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Waiting for the owner: the overlay spike test; nothing blocking. Russian texts to fill: Wp_claude/TRANSLATION_TODO.md.
-- Assumptions to confirm: every "assumption" entry (Q23 ... Q314); new in package 40: Q307-Q314 (Q301, Q305 closed).
+- Assumptions to confirm: every "assumption" entry (Q23 ... Q320); new in package 41: Q315-Q320 (Q307 closed).
 
 ## Next (ROADMAP.md)
-1. The owner: shots catalog_packs_dark.png, resources_dark.png; Q307-Q314.
-2. Package 41 (owner): the sheet editor and "edit anything"; then Lite, classes / class level packs, weapon groups.
+1. The owner: shot sheet_editor_dark.png; Q308-Q320; the table "cannot be edited in the UI yet" of PACKAGE41_REPORT.md.
+2. Then Lite, classes / class level packs, weapon groups (owner).
 
 ## Known gaps (rule exists, no code)
 - Stored-only weapon picks are flags without mechanics (package 25 E). Multiclass, reverting an arbitrary journal

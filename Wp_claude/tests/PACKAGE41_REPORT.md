@@ -62,9 +62,14 @@ text are written as open questions (Q315 and later).
 - P5: run_all: suites 131, passed 131, failed 0. break_check p41-buy p41-ui-buy: entries 4, caught 4, missed 0. New suites
   model/test_pkg41e.py (5 cases: the hand prices 150 / 400 / 100 / 30 / 200, buy and undo, not enough points, a
   choice needed, every purchase is an existing command), ui/test_p41e.py (2); 4 breaks.
+- Final (the whole package): run_all: suites 131, passed 131, failed 0. break_check (full run, once at the end,
+  Q314): entries 665, caught 665, missed 0.
 
 ## Changes to old rules
 - P1: none in RULES. New data file wp/app/data/forms.json; new decision D40.
+- Docs: STATUS, ROADMAP, ARCH/history.md, D40, decision_log (Q307 closed; moved word for word to
+  ARCH/questions_archive.md "Moved in package 41"), OPEN_QUESTIONS Q315-Q320, TRANSLATION_TODO.md, view contract,
+  REVIEW_PACK. Commits: one per part (P1-P5) plus this docs / report commit.
 - P2: none in RULES.
 - P3 (owner consent): RULES/catalog.md "Editing the catalog". catalog_add_entry takes path, catalog_remove_entry
   user_only; catalog_duplicate_entry keeps the file of its source.
@@ -93,3 +98,22 @@ text are written as open questions (Q315 and later).
 - P3: new Q318.
 - P4: new Q319.
 - P5: new Q320.
+
+### Cannot be edited in the UI yet (after package 41; the audit table 2 of package 39 updated)
+| value | where it would be edited | what is still missing |
+|---|---|---|
+| comfort (current), HP, balance, spirit, mana, pools (current) | resources block | done (value editor; comfort since package 40) |
+| comfort max, attention, OT, training points, XP, name, level, stats, size, speed, languages | sheet editor | done (P1; XP as "add experience", the name = the file name) |
+| names, texts, prices, charges, flags of taken feats / items / statuses / quirks / injuries / drives | the tabs, Edit | done (P2); the triggers and rerolls of a record are not in the form (data lists) |
+| catalog entries: every field but effects; new / duplicate / delete / reset / import / export | catalog window | done (P3); list and table fields (abilities of a pack, triggers, usage) are typed as data text, no dedicated widget |
+| race entry fields | catalog window | done through the race abilities / packs entries (P3) |
+| rule constants (const:<id>) | Settings > Rule constants | done (P4) |
+| pools, attack records, maneuvers, stances | Character > Pools, attacks, maneuvers / Feats form | done (P4) |
+| the training purchases with a command | Training tab | done for the simple ones (P5); professionalism, spells, spell upgrades, maneuver purchase, comfort exchange, attention conversions still have no button (Q320) |
+| triggers, rerolls, held-by links of a record | a record form | rerolls / triggers have no form (only data); held by is set in the Feats tab (Link) |
+| items: hidden properties, damage dice, weapon groups of an item | Inventory Edit | not in the form (the item form has no list widgets for them) |
+| skills: tier, ranks by hand | Skills tab | ranks only by purchase; the record has no form (skills are keyed by name) |
+| spells | Spells | no spell tab / form yet |
+| class, BAB / save overrides | Class tab | the Class tab is a placeholder (classes are out of this package) |
+| skill catalog templates, weapons, weapon groups, armor / shields, spells, classes | catalog window | editable as entries (P3); taking them onto a character is still not possible for most (Q304) |
+| layout, themes, fonts, scale, language, notes | layout / theme editors, settings | done (earlier packages); notes on single elements: future wish (UI_WISHES 13a) |

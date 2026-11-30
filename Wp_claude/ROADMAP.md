@@ -102,6 +102,9 @@ notes menu item, Banner of Blood, the UI audit (tests/PACKAGE39_REPORT.md: what 
 Package 40: comfort in the resources block, the catalog of single entries, ready packs and the free race name (D39),
 Remove in the editor mode, several player catalog files. Next (package 41, owner): the sheet editor and "edit
 anything", then Lite, classes / class level packs, weapon groups.
+Package 41: "edit anything": the generic data-driven form editor (D40), the sheet editor, taken records, catalog
+entries (edit / new / duplicate / delete / reset / import / export), rule constants, pools / attacks / maneuvers, the
+training purchase row. Next: Lite, classes / class level packs, weapon groups (owner).
 Steps in order (each a package); next = Lite (Phase 5, after the owner's look at Classic):
   1. [DONE, package 32] Window shell + the three shipped themes (dark default, light, grey-blue), the Session wiring, one-time hints
      storage (hints_seen, hints_off).
