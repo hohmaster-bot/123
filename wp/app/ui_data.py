@@ -36,11 +36,11 @@ ALL = ""                               # the "All" choice of the catalog filters
 PACKS = "packs"                        # package 40: the ready packs (their own tab of the catalog window)
 
 
-def catalog_index(session, source="", kind="", text=""):
+def catalog_index(session, source="", kind="", text="", fields=None):
     """Package 39 (D38): the two filters of the catalog window (wp/catalog/catalog_index.py); works without a
-    character."""
+    character. Package 42 P5: fields = the field filters of the kind ({field: value})."""
     from wp.catalog import catalog_index as cix
-    return cix.index({k: session.catalog(k) for k in csch.KINDS}, source, kind, text)
+    return cix.index({k: session.catalog(k) for k in csch.KINDS}, source, kind, text, fields)
 
 
 def catalog_entry(session, kind, eid):

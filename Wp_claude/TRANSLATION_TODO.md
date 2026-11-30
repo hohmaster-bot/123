@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (886)
+## Нет в ru.json (885)
 
-### catalog (116)
+### catalog (115)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -19,7 +19,6 @@
 - `catalog.field.charge_per_round`
 - `catalog.field.charge_source`
 - `catalog.field.charges_max`
-- `catalog.field.circle`
 - `catalog.field.class_skills`
 - `catalog.field.consumable`
 - `catalog.field.cooldown_rounds`
@@ -914,9 +913,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (685)
+## Нет в en.json (684)
 
-### catalog (116)
+### catalog (115)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -931,7 +930,6 @@
 - `catalog.field.charge_per_round`
 - `catalog.field.charge_source`
 - `catalog.field.charges_max`
-- `catalog.field.circle`
 - `catalog.field.class_skills`
 - `catalog.field.consumable`
 - `catalog.field.cooldown_rounds`
@@ -1619,7 +1617,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (809)
+## Лишние ключи (нигде не нужны) (817)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1750,6 +1748,7 @@
 - `form.field.charges_max`
 - `form.field.circle`
 - `form.field.class_skill_points`
+- `form.field.classes`
 - `form.field.comfort_bonus`
 - `form.field.condition_tag`
 - `form.field.consumable`
@@ -2235,6 +2234,7 @@
 - `tab.rest`
 - `tab.settings`
 - `tab.skills`
+- `tab.spells`
 - `tab.training`
 - `tabs.auto`
 - `tabs.fewer`
@@ -2258,6 +2258,7 @@
 - `tabs_page.catalogs.add`
 - `tabs_page.catalogs.all_sources`
 - `tabs_page.catalogs.all_types`
+- `tabs_page.catalogs.all_values`
 - `tabs_page.catalogs.buy`
 - `tabs_page.catalogs.delete`
 - `tabs_page.catalogs.duplicate`
@@ -2283,6 +2284,7 @@
 - `tabs_page.col.bought`
 - `tabs_page.col.bp_cost`
 - `tabs_page.col.charges`
+- `tabs_page.col.classes`
 - `tabs_page.col.comfort_received`
 - `tabs_page.col.cooldown`
 - `tabs_page.col.heal_rating`
@@ -2311,6 +2313,7 @@
 - `tabs_page.col.tier`
 - `tabs_page.col.type`
 - `tabs_page.col.units`
+- `tabs_page.col.upgrades`
 - `tabs_page.col.weight`
 - `tabs_page.col.worn`
 - `tabs_page.collapse`
@@ -2385,6 +2388,9 @@
 - `tabs_page.skills.empty`
 - `tabs_page.skills.rank_up`
 - `tabs_page.skills.summary`
+- `tabs_page.spells.circle`
+- `tabs_page.spells.empty`
+- `tabs_page.spells.summary`
 - `tabs_page.training.buy`
 - `tabs_page.training.catalog`
 - `tabs_page.training.empty`

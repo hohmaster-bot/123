@@ -29,6 +29,14 @@ def _take(path=PATH):
 TAKE = _take()                         # package 39: kind -> {"price": field in training points} (Buy / Add)
 
 
+def _filters(path=PATH):
+    with io.open(path, encoding="utf-8") as f:
+        return {k: tuple(v) for k, v in dict(json.load(f).get("filters", {})).items()}
+
+
+FILTERS = _filters()                   # package 42 P5: kind -> the entry fields the catalog window filters by
+
+
 def _is(value, t):
     if t == "any":
         return True

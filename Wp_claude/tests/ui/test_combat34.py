@@ -156,8 +156,8 @@ def _tabs():
     return len(names), names[0], other, c.stack.currentWidget() is c.page
 
 
-S.case("c-tabs", "UI_WISHES 9: 12 tabs (pkg 36: Settings / Catalog are menus, Narrative added); Class shows only its placeholder (no fake content); back to Combat",
-       (12, "Combat", (True, "Class: this tab comes in a later step"), True))(_tabs)   # pkg 36: 12 tabs
+S.case("c-tabs", "UI_WISHES 9: 13 tabs (pkg 36: Settings / Catalog are menus, Narrative added; pkg 42 P5: Spells); Class shows only its placeholder (no fake content); back to Combat",
+       (13, "Combat", (True, "Class: this tab comes in a later step"), True))(_tabs)   # pkg 42: 13 tabs
 
 
 def _shots():

@@ -59,8 +59,8 @@ ENTRIES += [
     dict(id="p39-save-label", file=ST, old='        out["source"] = _plain(cat.source)', new="        pass",
          suites=M2, rule="decision 2: a user file keeps its label on save"),
     dict(id="p39-ui-filter", file="wp/ui/tab_catalogs.py",   # package 40: the page moved
-         old='ix = ui_data.catalog_index(s, self.source.currentData() or ui_data.ALL, self.kind.currentData()',
-         new='ix = ui_data.catalog_index(s, ui_data.ALL, self.kind.currentData()', suites=UI2,
+         old='source, kind = self.source.currentData() or ui_data.ALL, self.kind.currentData()',   # package 42 P5
+         new='source, kind = ui_data.ALL, self.kind.currentData()', suites=UI2,
          rule="decision 3: the window passes the chosen source"),
 ]
 M3 = ("model/test_pkg39c.py",)

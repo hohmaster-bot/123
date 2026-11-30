@@ -10,7 +10,8 @@ from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
 
-TAKEN = {"feats": "fid", "items": "iid", "statuses": "sid", "quirks": "kid", "trainings": "tid"}
+TAKEN = {"feats": "fid", "items": "iid", "statuses": "sid", "quirks": "kid", "trainings": "tid",
+         "spells": "spid"}             # package 42 P5: a taken spell (the Spells tab Remove)
 BROUGHT = {"feats": "fid", "statuses": "sid", "pools": "pid", "quirks": "kid", "languages": "lid"}
 BASE_SPEED = "base_speed"
 EDITOR_ONLY = ("remove_taken",)

@@ -42,6 +42,8 @@ class CatalogsPage(Page):
         self.extra.addWidget(self.tabs)
         self.extra.addWidget(self.source)
         self.extra.addWidget(self.kind)
+        self.field_boxes = {}               # package 42 P5: the field filters of the chosen type (circle, class ...)
+        self.field_kind = None
         self.extra.addStretch(1)
         self.labels = {}
         self.table.itemSelectionChanged.connect(self.update_take)
@@ -80,6 +82,8 @@ class CatalogsPage(Page):
         self.labels = {lb.id: self.label_text(tr, lb) for lb in labels}
         self._sources(tr, labels)
         self.kind.setVisible(not self.packs_tab())
+        for box in self.field_boxes.values():
+            box.setVisible(not self.packs_tab())
         self.buttons["effects"].setVisible(not self.packs_tab())
         if self.packs_tab():
             self._packs(tr, s)
@@ -88,8 +92,39 @@ class CatalogsPage(Page):
         self.update_take()
         self.buttons["new_file"].setEnabled(bool(self.kind.currentData()) and not self.packs_tab())
 
+    def _field_filters(self, tr, values):
+        """Package 42 P5: one chooser per filter field of the chosen type (All + the values found), kept while the
+        type stays; built again for another type."""
+        kind = self.kind.currentData() or ui_data.ALL
+        if kind != self.field_kind:
+            for box in self.field_boxes.values():
+                self.extra.removeWidget(box)
+                box.deleteLater()
+            self.field_boxes, self.field_kind = {}, kind
+            for f in values:
+                box = QComboBox()
+                box.currentIndexChanged.connect(lambda _=0: self._show())
+                self.extra.insertWidget(self.extra.indexOf(self.kind) + 1 + len(self.field_boxes), box)
+                self.field_boxes[f] = box
+        for f, box in self.field_boxes.items():
+            keep = box.currentData()
+            box.blockSignals(True)
+            box.clear()
+            box.addItem(tr("tabs_page.catalogs.all_values", field=tr("catalog.field." + f)), ui_data.ALL)
+            for v in values.get(f, ()):
+                box.addItem(v, v)
+            i = box.findData(keep)
+            box.setCurrentIndex(i if i >= 0 else 0)
+            box.blockSignals(False)
+            box.setVisible(not self.packs_tab())
+
+    def field_choice(self):
+        return {f: b.currentData() for f, b in self.field_boxes.items() if b.currentData()}
+
     def _entries(self, tr, s):
-        ix = ui_data.catalog_index(s, self.source.currentData() or ui_data.ALL, self.kind.currentData() or ui_data.ALL)
+        source, kind = self.source.currentData() or ui_data.ALL, self.kind.currentData() or ui_data.ALL
+        self._field_filters(tr, ui_data.catalog_index(s, source, kind)["field_values"])
+        ix = ui_data.catalog_index(s, source, kind, fields=self.field_choice())
         rows = sorted(ix["rows"], key=lambda r: (r.kind, r.id))
         text = tr("tabs_page.catalogs.summary", n=len(rows))
         if ix["warnings"]:

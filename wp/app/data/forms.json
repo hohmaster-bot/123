@@ -85,6 +85,7 @@
                                               "charge_per_round", "condition_tag", "tags", "triggers", "rerolls"]},
   "quirks": {"target": "entry", "fields": ["name", "text", "seedling", "court", "focus", "story", "triggers", "rerolls"]},
   "injuries": {"target": "entry", "fields": ["name", "severity", "heal_rating", "permanent", "triggers", "rerolls"]},
+  "spells": {"target": "entry", "fields": ["name", "circle", "cost", "cost_actions", "classes", "text"]},
   "skills": {"target": "entry", "fields": ["tier", "ranks", "stat", "armor_penalty_applies"]},
   "drives": {"target": "entry", "fields": ["name", "dtype", "level", "principle", "text"]},
   "pools": {"target": "entry", "fields": ["name", "max", "current", "restore"]},

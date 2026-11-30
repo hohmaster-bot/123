@@ -161,6 +161,8 @@
   ]
  },
  "take_note": "Package 39 (owner decision 5, D38): the kinds a character can take from the catalog (Buy / Add); price = the entry field of the price in training points (no field = no price: Buy is greyed, Add only). Package 40 (decision 3): packs are taken by pack_buy / pack_add (the sum of the prices of their entries); the kind races is retired (a race is a free name, a race pack sets it). Package 42 P4 (Q304): weapons, armor and shields are taken as inventory items with their stored fields (no weapon group mechanics; no training price: money is narrative, Add only), spells into the spell list (price_rule learn_spell: Buy pays the new spell price of the training rules, 20 + 10 * circle^2 with the book discount).",
+ "filters_note": "Package 42 P5: extra filters of the catalog window per kind: entry fields whose values (a list field: each item) become a chooser (All + the values found in the entries). Generic: another kind only adds a line (the future spell database: circle and class).",
+ "filters": {"spells": ["circle", "classes"]},
  "take": {
   "feats": {"price": "cost"}, "race_abilities": {"price": "price"}, "trainings": {"price": "price"},
   "items": {}, "statuses": {}, "skills": {}, "packs": {},

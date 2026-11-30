@@ -55,6 +55,15 @@ text are written as open questions (Q321 and later).
     armor, shields and spells"; RULES/index.md sections rebuilt; the review pack rebuilt.
   - Fixed in passing: the item form enum of the kind listed WEAPON / SHIELD ... (upper case); the code uses weapon /
     shield / misc / ammo.
+- P5 (the Spells tab):
+  - wp/ui/tab_spells.py: the tab "Заклинания" (tab id spells in screen_blocks.json tabs / implemented_tabs, so the
+    layout keeps it like any tab): the taken spells grouped by circle (tab_logic.spell_rows: a title row per circle,
+    then name, classes, upgrades with their slots), the text on hover and under the table; Edit (forms.json
+    "spells": name, circle, price, actions, classes, text) and Remove (remove_taken now takes spells) only in the
+    editor mode; journal, undo. No new spell rule.
+  - Catalog window: field filters by data (catalog_schemas.json "filters": spells circle and classes; generic, any
+    kind adds a line): catalog_index.field_values / filtered(fields), ui_data.catalog_index(fields); the window builds
+    one chooser per filter field of the chosen type (All + the values found). Shot tests/ui_shots/tab_spells_dark.png.
 
 ## Tests and breaks
 - P1: run_all: suites 133, passed 131, failed 2 (TRANSLATION_TODO.md not regenerated; the index 2 of the row error
@@ -84,6 +93,15 @@ text are written as open questions (Q321 and later).
   (5 cases: a test Longsword 1d6 / 1d8, crit 19, 40 L -> the inventory, load +40, Buy no_price, undo; leather armor
   AC 10 -> 12, a light shield -> 13; Fire dart Add (circle 2, its text), twice refused, Light Buy 20, undo; Fire dart
   Buy 60; classes / weapon groups not taken), ui/test_p42d.py (1); 6 breaks.
+- P5: run_all: suites 141, passed 139, failed 2 (the index 5 of a row counted as a rule number -> unpacked; the
+  package 36 count of 12 tabs -> 13 with Spells, test_combat34 c-tabs updated) -> run again: suites 141, passed
+  141, failed 0; break_check p39-ui-filter p34 p35-tab p42-ui: entries 36, caught 36, missed 0.
+  break_check p42-filter p42-spell p42-ui-spells p39-ui p40-ui-remove p41-ui-cat: entries 13, caught 12, missed 1
+  (p39-ui-filter: the line of the source filter changed, retargeted). New suites model/test_pkg42e.py (5 cases: the
+  test file circle 1 + wizard -> 2, circle 1 -> 4, wizard -> 3, all 7, the values found; a kind without filters;
+  the tab rows by circle with an upgrade; Remove refused outside the editor mode, removed, undo; the spell form),
+  ui/test_p42e.py (3: the tab rows, hover text, Edit / Remove gate, Remove + undo; the catalog filters circle 2 ->
+  fire_dart; the shot); 6 breaks.
 
 ## Changes to old rules
 - P1: none in RULES. forms.json: "tables", "table_lines", the trigger / reroll enums and limits; edit_entry checks the
@@ -96,6 +114,8 @@ text are written as open questions (Q321 and later).
 - P4 (owner consent: the package text): RULES/catalog.md new section "Taking weapons, armor, shields and spells".
   Spell gains classes / text; the catalog take kinds gain weapons, armor_shields, spells; catalog_buy / catalog_add
   take levels; learn_spell's price is the function new_spell_price (same numbers).
+- P5: none in RULES. New tab spells (13 tabs: test_combat34 c-tabs updated); catalog_schemas.json "filters";
+  remove_taken takes spells.
 
 ## Assumptions
 - P1: Q321 (which list fields are tables and their columns; trigger params kept, not shown; a catalog row gets no
@@ -105,9 +125,11 @@ text are written as open questions (Q321 and later).
   points typed by hand; a button with a needed input stays open).
 - P4: Q324 (weapons / armor Add only; qualification levels from the catalog meta; no attack record; the spell Buy
   price; a spell entry taken once; the item kind enum fixed).
+- P5: Q325 (the tab place and rows; the spell form fields; the filter values and list matching).
 
 ## Open questions (ids)
 - P1: new Q321.
 - P2: new Q322; Q316 narrowed (the name part closed by owner decision 3).
 - P3: new Q323; Q320 narrowed (the purchases it listed now have buttons).
 - P4: new Q324; Q304 narrowed (weapons, armor / shields, spells are taken now).
+- P5: new Q325.

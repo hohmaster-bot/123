@@ -7,6 +7,9 @@ source, kind) gives the two filters of the catalog window, which work together:
 - types: every catalog kind, "" = All;
 plus the rows that pass both filters (and an optional text search on the name / id) and the load warnings: an entry
 whose own module tag disagrees with the label of its file (a warning, never a refusal).
+Package 42 P5: field filters of a kind (catalog_schemas.json "filters", e.g. spells: circle, classes): fields =
+{field: value} keeps the rows whose field equals the value (a list field: holds it); "field_values" gives the
+values found for each filter field of the chosen kind (in the rows of the source and type filters).
 """
 import os
 from collections import namedtuple
@@ -59,14 +62,37 @@ def warnings(all_rows):
                  if r.entry.get("module") and str(r.entry["module"]) != r.source)
 
 
-def filtered(all_rows, source=ALL, kind=ALL, text=""):
+def _values(entry, field):
+    v = entry.get(field)
+    if v is None:
+        return ()
+    return tuple(str(x) for x in v) if isinstance(v, (list, tuple)) else (str(v),)
+
+
+def _sort_key(v):
+    return (0, int(v), "") if v.lstrip("-").isdigit() else (1, 0, v.casefold())
+
+
+def field_values(all_rows, field):
+    """The values of a filter field found in the rows (numbers in number order)."""
+    return tuple(sorted({v for r in all_rows for v in _values(r.entry, field)}, key=_sort_key))
+
+
+def filtered(all_rows, source=ALL, kind=ALL, text="", fields=None):
     t = (text or "").casefold()
+    want = {f: str(v) for f, v in dict(fields or {}).items() if v not in (None, ALL)}
     return tuple(r for r in all_rows if (source == ALL or r.source == source) and (kind == ALL or r.kind == kind)
-                 and (not t or t in r.name.casefold() or t in r.id.casefold()))
+                 and (not t or t in r.name.casefold() or t in r.id.casefold())
+                 and all(v in _values(r.entry, f) for f, v in want.items()))
 
 
-def index(all_layers, source=ALL, kind=ALL, text=""):
-    """{"sources": labels, "types": kinds, "rows": the rows of both filters, "total": every row, "warnings"}."""
+def index(all_layers, source=ALL, kind=ALL, text="", fields=None):
+    """{"sources": labels, "types": kinds, "rows": the rows of every filter, "total": every row, "warnings",
+    "field_values": {field: values} of the filter fields of the kind}."""
+    from wp.catalog import schema
     every = tuple(r for layers in all_layers.values() for r in rows(layers))
-    return {"sources": labels(all_layers), "types": tuple(all_layers), "rows": filtered(every, source, kind, text),
-            "total": len(every), "warnings": warnings(every)}
+    base = filtered(every, source, kind, text)
+    return {"sources": labels(all_layers), "types": tuple(all_layers),
+            "rows": filtered(base, fields=fields) if fields else base, "total": len(every),
+            "warnings": warnings(every),
+            "field_values": {f: field_values(base, f) for f in schema.FILTERS.get(kind, ())}}

@@ -1,5 +1,5 @@
 """Break registry: package 42 (P1 list / table fields of the form engine; P2 the skill form and the character name;
-P3 the structured training purchases; P4 taking weapons / armor / spells; later parts add their entries)."""
+P3 the structured training purchases; P4 taking weapons / armor / spells; P5 the Spells tab and the field filters; later parts add their entries)."""
 M1 = ("model/test_pkg42a.py",)
 UI1 = ("ui/test_p42a.py",)
 M2 = ("model/test_pkg42b.py",)
@@ -10,6 +10,9 @@ PF = "wp/app/purchase_forms.py"
 M4 = ("model/test_pkg42d.py",)
 UI4 = ("ui/test_p42d.py",)
 CT = "wp/commands/catalog_take_cmds.py"
+M5 = ("model/test_pkg42e.py",)
+UI5 = ("ui/test_p42e.py",)
+CX = "wp/catalog/catalog_index.py"
 FT = "wp/app/form_tables.py"
 FM = "wp/app/forms.py"
 
@@ -98,4 +101,20 @@ ENTRIES = [
     dict(id="p42-take-source", file=CT, old="                                                  source=CATALOG + entry[\"id\"]),))",
          new="                                                  source=\"\"),))", suites=M4 + UI4,
          rule="P4: a taken weapon records its source catalog:<id>"),
+    # ------------------------------------------------------------ P5 the Spells tab, the catalog field filters
+    dict(id="p42-filter-match", file=CX, old="                 and all(v in _values(r.entry, f) for f, v in want.items()))",
+         new="                 and True)", suites=M5 + UI5, rule="P5: a field filter keeps the rows with the value"),
+    dict(id="p42-filter-list", file=CX,
+         old="    return tuple(str(x) for x in v) if isinstance(v, (list, tuple)) else (str(v),)",
+         new="    return (str(v),)", suites=M5, rule="P5: a list field (classes) matches each of its values"),
+    dict(id="p42-filter-data", file="wp/catalog/data/catalog_schemas.json",
+         old=' "filters": {"spells": ["circle", "classes"]},', new=' "filters": {"spells": ["circle"]},',
+         suites=M5 + UI5, rule="P5: the filter fields are data (spells: circle and class)"),
+    dict(id="p42-spell-rows", file="wp/ui/tab_logic.py", old='        out.append(("", c, "", (), (), ""))\n', new="",
+         suites=M5 + UI5, rule="P5: the spells are grouped by circle (a title row per circle)"),
+    dict(id="p42-spell-remove", file="wp/commands/remove_cmds.py",
+         old='         "spells": "spid"}             # package 42 P5', new='         }             # package 42 P5',
+         suites=M5 + UI5, rule="P5: a taken spell is removed in the editor mode"),
+    dict(id="p42-ui-spells-tab", file="wp/ui/data/screen_blocks.json", old='  "race",\n  "spells"\n ],',
+         new='  "race"\n ],', suites=UI5, rule="P5: the Spells tab has content"),
 ]

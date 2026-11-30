@@ -54,6 +54,17 @@ def skill_rows(view):
     return [(n, t, r, b) for n, t, r, b in view]
 
 
+def spell_rows(spells):
+    """Package 42 P5: the spells grouped by circle: a title row ("", circle, "", (), (), "") before the spells of each
+    circle (circle order, then the order taken), then (spid, circle, name, classes, ((upgrade, slots), ...), text)."""
+    out = []
+    for c in sorted({int(s.circle) for s in spells}):
+        out.append(("", c, "", (), (), ""))
+        out += [(s.spid, c, s.name, tuple(s.classes), tuple((u.name, int(u.slots)) for u in s.upgrades), s.text)
+                for s in spells if int(s.circle) == c]
+    return out
+
+
 def feat_rows(sheet):
     """(id, title, charges, cooldown) of the character's feats."""
     return [(fid, title, ch, cd) for fid, title, ch, cd in sheet["feats"]]
