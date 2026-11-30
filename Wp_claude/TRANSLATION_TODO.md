@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (887)
+## Нет в ru.json (886)
 
-### catalog (117)
+### catalog (116)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -116,7 +116,6 @@
 - `catalog.kind.feats`
 - `catalog.kind.items`
 - `catalog.kind.race_abilities`
-- `catalog.kind.races`
 - `catalog.kind.skills`
 - `catalog.kind.spells`
 - `catalog.kind.statuses`
@@ -915,9 +914,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (686)
+## Нет в en.json (685)
 
-### catalog (117)
+### catalog (116)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -1029,7 +1028,6 @@
 - `catalog.kind.feats`
 - `catalog.kind.items`
 - `catalog.kind.race_abilities`
-- `catalog.kind.races`
 - `catalog.kind.skills`
 - `catalog.kind.spells`
 - `catalog.kind.statuses`
@@ -1621,7 +1619,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (599)
+## Лишние ключи (нигде не нужны) (607)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1640,6 +1638,7 @@
 - `ac_variant.melee_parry`
 - `ac_variant.ranged`
 - `ac_variant.with_dex`
+- `catalog.field.abilities`
 - `catalog_source.user`
 - `combat.actions`
 - `combat.attacks`
@@ -2057,8 +2056,8 @@
 - `tabs_page.catalog_kind.drive_types`
 - `tabs_page.catalog_kind.feats`
 - `tabs_page.catalog_kind.items`
+- `tabs_page.catalog_kind.packs`
 - `tabs_page.catalog_kind.race_abilities`
-- `tabs_page.catalog_kind.races`
 - `tabs_page.catalog_kind.skills`
 - `tabs_page.catalog_kind.spells`
 - `tabs_page.catalog_kind.statuses`
@@ -2071,8 +2070,15 @@
 - `tabs_page.catalogs.buy`
 - `tabs_page.catalogs.effects`
 - `tabs_page.catalogs.empty`
+- `tabs_page.catalogs.new_file`
+- `tabs_page.catalogs.new_file_label`
 - `tabs_page.catalogs.of_race`
+- `tabs_page.catalogs.pack_entries`
+- `tabs_page.catalogs.pack_kind.race`
+- `tabs_page.catalogs.pack_summary`
 - `tabs_page.catalogs.summary`
+- `tabs_page.catalogs.tab_entries`
+- `tabs_page.catalogs.tab_packs`
 - `tabs_page.catalogs.warnings`
 - `tabs_page.col.bonus`
 - `tabs_page.col.bought`
@@ -2096,6 +2102,7 @@
 - `tabs_page.col.qualification`
 - `tabs_page.col.quantity`
 - `tabs_page.col.quest`
+- `tabs_page.col.race`
 - `tabs_page.col.ranks`
 - `tabs_page.col.severity`
 - `tabs_page.col.source`
@@ -2153,13 +2160,12 @@
 - `tabs_page.narrative.state.open`
 - `tabs_page.narrative.summary`
 - `tabs_page.narrative.text`
-- `tabs_page.race.buy`
-- `tabs_page.race.change`
-- `tabs_page.race.confirm`
 - `tabs_page.race.empty`
-- `tabs_page.race.none`
+- `tabs_page.race.name_hint`
+- `tabs_page.race.no_name`
+- `tabs_page.race.set_name`
 - `tabs_page.race.summary`
-- `tabs_page.race.take`
+- `tabs_page.remove_taken`
 - `tabs_page.rest.empty`
 - `tabs_page.rest.long`
 - `tabs_page.rest.option.charges`

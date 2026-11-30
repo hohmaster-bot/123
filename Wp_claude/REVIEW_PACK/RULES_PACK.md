@@ -1799,10 +1799,41 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
 - Prices are training points: race abilities (price), feats (cost), trainings (price per unit; one unit per Buy). Any
   other currency only if the entry data names it (none does yet: items, statuses, skills, races are Add only).
 - The source of what was taken is recorded as usual: a race ability race:<its race>, anything else catalog:<id>.
-- Kinds a character takes: feats, race abilities, trainings, items, statuses, skills, races (Add a race = take it;
-  a character with a race changes it in the Race tab). Tests: Add Mordon type 5 alone -> that ability only, training
+- Kinds a character takes: feats, race abilities, trainings, items, statuses, skills (package 40: races are ready
+  packs, below). Tests: Add Mordon type 5 alone -> that ability only, training
   unchanged; Add type 5 then Buy its buy-out (500): training 2000 -> 1500; 400 training -> refused; Add Toughness ->
   HP + max(3, level).
+
+#### Single entries [OWNER, package 40, decisions 1, 2]
+- The catalog is a catalog of SINGLE abilities, feats, items, statuses, trainings ...: no sets inside an entry; every
+  entry is added on its own and carries everything it needs (races.md "Package 40").
+
+#### Ready packs [OWNER, package 40, decision 3; D39]
+- A ready pack is a catalog entry of the kind packs: a list of catalog entry refs and a pack kind (race now;
+  class_level later, e.g. "Mage, level 3" = only the level 3 abilities; levels 1 and 2 have their own packs).
+- The catalog window has a separate tab "Готовые наборы" (sections by pack kind). A pack has Add (all its entries
+  free) and Buy (pays the sum of the prices of its entries that have a price; the others come free; the conditions of
+  every entry are checked in the pack order; refused with nothing added when one fails or the training is short).
+  An entry the character already holds is skipped (not paid). One command, one journal line, one undo step.
+- Taking a race pack sets the race name of the character to the pack name. Tests: Add pack Mordon -> its 11
+  abilities, race name Mordon, training unchanged; a pack Flight 600 + Good flight 300: Buy 2000 -> 1100, with 800
+  refused.
+
+#### Remove in the editor mode [OWNER, package 40, decision 5]
+- In the Editor mode only ("Режим редактора") every taken ability, feat, item, status, quirk and training has a
+  "Удалить" button (a command: journal, undo). Removing it removes all its bonuses and changes: its effects, and what
+  taking it added (granted feats, statuses, charges, pools, quirks, languages, rerolls; the base speed it replaced
+  comes back). No refund of training points (undo is the way to fix a mistake). Not visible outside the Editor mode.
+- Tests: remove Wall of Bones -> Toughness gone, CMD back, comfort per fight back to the general rule; remove an item
+  -> its effects gone; training points unchanged; undo restores all.
+
+#### Player catalog files [OWNER, package 40, decision 6; closes Q301]
+- The user layer loads SEVERAL files per kind (catalogs/<kind>.json and every catalogs/<kind>__<name>.json), each with
+  its own source label; every label appears in the source filter (entries counted per label). An id already loaded
+  from an earlier file is not loaded twice.
+- Creating a new file asks its label (catalog window "Новый файл..." for the chosen type; the file
+  <kind>__<label>.json). An entry edited keeps its file; a new entry and an edited shipped entry go to <kind>.json.
+- A file without a label has the label "user" ("Свои").
 
 ## File: spells.md
 
@@ -2177,9 +2208,8 @@ weapon group or module is written in code: a race is catalog data (kind races), 
 #### Taking and changing a race [OWNER, decision 15]
 - Taking a race copies its entries into the character, each with the source "race:<id>". Stat changes and HP are
   EFFECTS of the race, never edits of base values.
-- Changing a race: the list of everything with the old race source (quirks the race gave and paid race traits
-  included) is shown and must be confirmed; it is removed and the new race entries are added. One command, one
-  journal line, one undo step. No training refund.
+- [RETIRED in package 40, decision 4] Changing a race (the list of everything with the old race source, confirmed,
+  removed, the new race added): replaced by the free race name and the ready packs ("Package 40" below).
 - A catalog change never changes the copies already taken.
 
 #### Paid traits and chains [OWNER, decision 9]
@@ -2247,6 +2277,22 @@ weapon group or module is written in code: a race is catalog data (kind races), 
   (e.g. only Mordon type 5); abilities of another race may be taken too (Copying / Universality). A taken ability has
   the source race:<its race>; changing the own race removes only what has the old race source.
 - Old saved characters load unchanged: a taken race keeps its snapshot with the abilities as they were.
+
+#### Package 40 [OWNER, decisions 1, 2]
+- The catalog holds SINGLE abilities only. The base of a race is split into ability entries, one per base part the
+  race data holds, named "<race>: <part>" (stats, HP, other race effects such as Ragmal mana, speed, languages with
+  the race text, type tags), field race = the race id, in the race abilities file of the same source. A race entry is
+  only its name and the list of its abilities (moved once by Wp_claude/tools/split_race_bases.py; no number changed).
+- Every ability carries everything it needs: taken alone it brings its own statuses, charges / usage, pools,
+  rerolls, quirks, languages, speed and granted feats (Dance with blades: its status, refilled at every combat start;
+  Dynamo: the static pool; Principledness: the maiden principle quirk). A record whose id the character already has
+  is not added twice. Taking every ability a race gave before gives exactly the old totals.
+- [decisions 3, 4] The race is a free NAME the player writes (the Race tab: the name field, journal, undo); there is
+  no race list to choose from and no take / change race. The Race tab lists the race abilities the character has,
+  grouped by their source race:<id>. Every shipped race is a READY PACK (catalog.md "Ready packs") of the abilities
+  the race gave when taken (the base parts and the free abilities); taking a race pack sets the race name to the
+  pack name. Priced traits, buy-outs and the Mordon histories stay single entries. Renaming the race keeps every
+  ability. A character saved before loads with its race as its race name and its abilities and numbers unchanged.
 
 ## Appendix: ac_zones.md (DRAFT, not built; review optional)
 

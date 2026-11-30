@@ -99,6 +99,9 @@ Package 38: token rules, Toughness / Endurance, Wall of Bones, comfort per fight
 notes of the layout, the effect editor (D37).
 Package 39: catalog sources and the two filters, race abilities as catalog entries, Buy / Add of any entry (D38), the
 notes menu item, Banner of Blood, the UI audit (tests/PACKAGE39_REPORT.md: what works, what cannot be edited yet).
+Package 40: comfort in the resources block, the catalog of single entries, ready packs and the free race name (D39),
+Remove in the editor mode, several player catalog files. Next (package 41, owner): the sheet editor and "edit
+anything", then Lite, classes / class level packs, weapon groups.
 Steps in order (each a package); next = Lite (Phase 5, after the owner's look at Classic):
   1. [DONE, package 32] Window shell + the three shipped themes (dark default, light, grey-blue), the Session wiring, one-time hints
      storage (hints_seen, hints_off).

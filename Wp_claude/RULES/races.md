@@ -12,9 +12,8 @@ weapon group or module is written in code: a race is catalog data (kind races), 
 ## Taking and changing a race [OWNER, decision 15]
 - Taking a race copies its entries into the character, each with the source "race:<id>". Stat changes and HP are
   EFFECTS of the race, never edits of base values.
-- Changing a race: the list of everything with the old race source (quirks the race gave and paid race traits
-  included) is shown and must be confirmed; it is removed and the new race entries are added. One command, one
-  journal line, one undo step. No training refund.
+- [RETIRED in package 40, decision 4] Changing a race (the list of everything with the old race source, confirmed,
+  removed, the new race added): replaced by the free race name and the ready packs ("Package 40" below).
 - A catalog change never changes the copies already taken.
 
 ## Paid traits and chains [OWNER, decision 9]
@@ -82,3 +81,19 @@ weapon group or module is written in code: a race is catalog data (kind races), 
   (e.g. only Mordon type 5); abilities of another race may be taken too (Copying / Universality). A taken ability has
   the source race:<its race>; changing the own race removes only what has the old race source.
 - Old saved characters load unchanged: a taken race keeps its snapshot with the abilities as they were.
+
+## Package 40 [OWNER, decisions 1, 2]
+- The catalog holds SINGLE abilities only. The base of a race is split into ability entries, one per base part the
+  race data holds, named "<race>: <part>" (stats, HP, other race effects such as Ragmal mana, speed, languages with
+  the race text, type tags), field race = the race id, in the race abilities file of the same source. A race entry is
+  only its name and the list of its abilities (moved once by Wp_claude/tools/split_race_bases.py; no number changed).
+- Every ability carries everything it needs: taken alone it brings its own statuses, charges / usage, pools,
+  rerolls, quirks, languages, speed and granted feats (Dance with blades: its status, refilled at every combat start;
+  Dynamo: the static pool; Principledness: the maiden principle quirk). A record whose id the character already has
+  is not added twice. Taking every ability a race gave before gives exactly the old totals.
+- [decisions 3, 4] The race is a free NAME the player writes (the Race tab: the name field, journal, undo); there is
+  no race list to choose from and no take / change race. The Race tab lists the race abilities the character has,
+  grouped by their source race:<id>. Every shipped race is a READY PACK (catalog.md "Ready packs") of the abilities
+  the race gave when taken (the base parts and the free abilities); taking a race pack sets the race name to the
+  pack name. Priced traits, buy-outs and the Mordon histories stay single entries. Renaming the race keeps every
+  ability. A character saved before loads with its race as its race name and its abilities and numbers unchanged.
