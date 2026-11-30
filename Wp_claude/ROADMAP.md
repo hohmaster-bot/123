@@ -105,6 +105,18 @@ anything", then Lite, classes / class level packs, weapon groups.
 Package 41: "edit anything": the generic data-driven form editor (D40), the sheet editor, taken records, catalog
 entries (edit / new / duplicate / delete / reset / import / export), rule constants, pools / attacks / maneuvers, the
 training purchase row. Next: Lite, classes / class level packs, weapon groups (owner).
+Package 42: "edit anything" finished (D42): list / table fields in the forms, the skill form, the character name apart
+from the file name, the structured training purchases, weapons / armor / spells taken from the catalog, the Spells tab
+and the catalog field filters; the dice rule (D41). Next: Lite, classes / class level packs, weapon groups (owner).
+Future items (owner, package 42; NOT built):
+  - Status dice (D41): a status may carry a damage die (bleeding d4) that the program rolls each tick; today a status
+    deals the fixed per_tick_hp. Needs: the die field in the status data, the roll in the tick, the journal line, a
+    test with a fixed seed.
+  - Spell database (owner decision 2; UI_WISHES 13c): a spell base for all classes adapted to the system (catalog
+    kind spells, filters by circle and by class: "all base spells of circle 1"), reworked for our actions; English
+    texts for now (a Russian open base may be found later); source: an open OGL dataset (Pathfinder 1e Core Rulebook,
+    d20pfsrd / Archives of Nethys data, GitHub JSON / CSV) converted and filtered by a script, not page by page. The
+    spells kind, the Spells tab and the field filters of package 42 are generic: the base only adds data.
 Steps in order (each a package); next = Lite (Phase 5, after the owner's look at Classic):
   1. [DONE, package 32] Window shell + the three shipped themes (dark default, light, grey-blue), the Session wiring, one-time hints
      storage (hints_seen, hints_off).

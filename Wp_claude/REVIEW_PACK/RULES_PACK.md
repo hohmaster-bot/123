@@ -490,6 +490,13 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
   The spell view gives them for the caster level with the pain penalty and morale of the damage roll; the app
   never rolls dice.
 
+#### Dice: who rolls [OWNER, package 42, decision 1]
+- The program never rolls dice, with ONE exception: damage from statuses (e.g. bleeding d4) may be rolled by the
+  program. Damage dice of items and attacks are TEXT only, never rolled.
+- Today (checked in package 42): a status deals a fixed number per tick (the status field per_tick_hp: below 0 = HP
+  lost every tick, paid in the tick order of buffs.md / resources.md); nothing is rolled; the shipped Bleeding has 0
+  (the player sets the number). Rolling status dice is not built yet (ROADMAP).
+
 #### General attack numbers (package 30) [OWNER; closes Q198]
 - MELEE = Str modifier + BAB by default; RANGED = Dex modifier + BAB. Each is editable per character: the source may
   be another stat + BAB (e.g. Dex + BAB for melee) or a SPECIFIC WEAPON (an attack record: its to-hit, and the view

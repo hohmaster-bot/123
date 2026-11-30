@@ -64,6 +64,19 @@ text are written as open questions (Q321 and later).
   - Catalog window: field filters by data (catalog_schemas.json "filters": spells circle and classes; generic, any
     kind adds a line): catalog_index.field_values / filtered(fields), ui_data.catalog_index(fields); the window builds
     one chooser per filter field of the chosen type (All + the values found). Shot tests/ui_shots/tab_spells_dark.png.
+- P6 (docs, the dice check, the future):
+  - Decision 1 (dice): RULES/combat.md "Dice: who rolls" and D41: the program never rolls dice, except the damage of
+    statuses (bleeding d4 ...), which it may roll; item / attack damage dice are text only.
+  - What status damage does TODAY (checked in wp/core/tick.py and the status data): a status deals a FIXED number
+    per tick (Status.per_tick_hp: below 0 = HP lost each tick, paid in the tick order of the balance items, above 0
+    = heal); nothing is rolled anywhere in wp/ (no random module is used); the shipped Bleeding has per_tick_hp 0 and
+    its text says the player sets the number. The status dice roll is NOT built: a ROADMAP item ("Future items":
+    a die field in the status data, the roll in the tick, a journal line, a test with a fixed seed).
+  - Decision 2 (the spell database): ROADMAP "Future items" and UI_WISHES 13c (a future wish, not built); the spells
+    kind, the Spells tab and the field filters of P4 / P5 are generic: such a base only adds data.
+  - D42 (edit anything finished), STATUS, ROADMAP, ARCH/history.md, decision_log (Q320 closed and moved word for word
+    to ARCH/questions_archive.md "Moved in package 42"; Q304 and Q316 narrowed), OPEN_QUESTIONS Q321-Q325,
+    TRANSLATION_TODO.md, the view contract (regenerated in P2 and P5).
 
 ## Tests and breaks
 - P1: run_all: suites 133, passed 131, failed 2 (TRANSLATION_TODO.md not regenerated; the index 2 of the row error
@@ -103,6 +116,10 @@ text are written as open questions (Q321 and later).
   ui/test_p42e.py (3: the tab rows, hover text, Edit / Remove gate, Remove + undo; the catalog filters circle 2 ->
   fire_dart; the shot); 6 breaks.
 
+- P6: see "Final".
+- Final (the whole package): run_all: suites 141, passed 141, failed 0. break_check (full run, once at the end,
+  Q314): entries 701, caught 701, missed 0.
+
 ## Changes to old rules
 - P1: none in RULES. forms.json: "tables", "table_lines", the trigger / reroll enums and limits; edit_entry checks the
   triggers of a record.
@@ -116,6 +133,8 @@ text are written as open questions (Q321 and later).
   take levels; learn_spell's price is the function new_spell_price (same numbers).
 - P5: none in RULES. New tab spells (13 tabs: test_combat34 c-tabs updated); catalog_schemas.json "filters";
   remove_taken takes spells.
+- P6 (owner consent: decision 1): RULES/combat.md new section "Dice: who rolls" (the exception for status damage);
+  RULES/index.md sections rebuilt; new decisions D41, D42.
 
 ## Assumptions
 - P1: Q321 (which list fields are tables and their columns; trigger params kept, not shown; a catalog row gets no
@@ -126,6 +145,7 @@ text are written as open questions (Q321 and later).
 - P4: Q324 (weapons / armor Add only; qualification levels from the catalog meta; no attack record; the spell Buy
   price; a spell entry taken once; the item kind enum fixed).
 - P5: Q325 (the tab place and rows; the spell form fields; the filter values and list matching).
+- P6: none (the dice rule and the future items are the owner's words).
 
 ## Open questions (ids)
 - P1: new Q321.
@@ -133,3 +153,22 @@ text are written as open questions (Q321 and later).
 - P3: new Q323; Q320 narrowed (the purchases it listed now have buttons).
 - P4: new Q324; Q304 narrowed (weapons, armor / shields, spells are taken now).
 - P5: new Q325.
+- P6: closed Q320 (moved to ARCH/questions_archive.md); narrowed Q304, Q316; no new question.
+
+### Cannot be edited in the UI yet (after package 42; the table of package 41 updated)
+| value | where it would be edited | what is still missing |
+|---|---|---|
+| comfort (current), HP, balance, spirit, mana, pools (current) | resources block | done (value editor) |
+| name, comfort max, attention, OT, training points, XP, level, stats, size, speed, languages | sheet editor | done; the name is a journaled field apart from the file name (P2, decision 3) |
+| names, texts, prices, charges, flags of taken feats / items / statuses / quirks / injuries / drives | the tabs, Edit | done (package 41) |
+| triggers, rerolls of a record | the record form | done (P1: tables; the run_command params of a trigger row are kept, not shown) |
+| items: hidden properties, damage dice (text), weapon groups | Inventory Edit | done (P1); the effects of a hidden property: not in the form (effect editor per carrier only) |
+| catalog entries: list / table fields (triggers, rerolls, usage, pack entries, groups, parents) | catalog window Edit | done (P1); other dict fields (a weapon node, class saves, effects) stay data text / the effect editor |
+| skills: tier, ranks by hand, stat, armor flag | Skills tab Edit (editor mode) | done (P2) |
+| professionalism, spells, spell upgrades, maneuver purchase, comfort exchange, attention conversions | Training tab | done (P3) |
+| weapons, armor / shields, spells from the catalog | catalog window Add / Buy | done (P4: weapons / armor Add only, money is narrative) |
+| spells of the character | Spells tab (Edit / Remove in the editor mode) | done (P5); spell damage components have no form (set_spell_damage exists, no dialog) |
+| class, BAB / save overrides, classes / weapon groups from the catalog | Class tab / catalog | not built (classes, weapon group mechanics: out of this package) |
+| rule constants, pools, attack records, maneuvers, stances | Settings / Character menu | done (package 41) |
+| layout, themes, fonts, scale, language | editors, settings | done; notes on single elements: future wish (UI_WISHES 13a) |
+| a skill family sub-skill name in the catalog Add | catalog window | still no field (Add refused without one, Q304) |

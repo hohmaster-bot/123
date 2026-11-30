@@ -178,6 +178,13 @@ still lacks for each block: ARCH/ui_gaps.md.
   charges, resource values, race / item / feat fields, rule constants, layout ...). The effect editor (D37) is open in
   play (Q299 confirmed); what cannot be edited yet is listed in tests/PACKAGE39_REPORT.md (the P4 audit tables).
 
+### 13c. Spell database (owner, package 42, decision 2)
+- FUTURE wish (not built; ROADMAP "Future items"): a spell database adapted to our system for all classes: the
+  catalog kind spells with the filters circle (spell level) and class, e.g. "all base spells of circle 1"; spells
+  reworked for our actions; texts in English for now (a Russian open base may be found later); taken from an open OGL
+  dataset (Pathfinder 1e Core Rulebook, d20pfsrd / Archives of Nethys data, GitHub JSON / CSV) by a script, not page
+  by page. The Spells tab and the catalog filters of package 42 already work for it (data only).
+
 ### 14. One-time hints
 - Every explanatory hint ("how to use this", first-run tips, a how-to picture) is shown once and stays until the
   player ticks "Understood!" ("Понятно!"). The per-hint state is stored in the app settings (a list of hint ids);
