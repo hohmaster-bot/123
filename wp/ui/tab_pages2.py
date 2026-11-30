@@ -54,6 +54,11 @@ class SkillsPage(Page):
     TAB = "skills"
     COLS = ("name", "tier", "ranks", "bonus")
     ACTIONS = ("rank_up",)
+    EDITABLE = True                    # package 42 P2: the skill form (tier, ranks by hand, flags; editor mode)
+
+    def target(self):
+        row = self.selected()
+        return None if row is None else ("skills", row[0])
 
     def show_data(self, tr, s):
         rows = tl.skill_rows(s.view("skills"))

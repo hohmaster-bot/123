@@ -297,7 +297,7 @@ class MainWindow(QMainWindow):
 
     def retranslate(self):
         tr = self.tr
-        self.setWindowTitle(tr("shell.title", name=self.session.name or "-"))
+        self.update_title()
         menus.retranslate(self, tr)
         self.hint.retranslate(tr)
         self.hint.setVisible(self.session.hint_visible(self.hint.hint_id))
@@ -322,6 +322,15 @@ class MainWindow(QMainWindow):
         return self.set_setting("theme", tid)
 
     # ------------------------------------------------------------ the Session subscription (D25)
+    def update_title(self):
+        """The character name (package 42, decision 3) and, when it differs, the file name."""
+        from wp.app.forms import character_name
+        name, file_ = character_name(self.session), self.session.name
+        if name and file_ and name != file_:
+            self.setWindowTitle(self.tr("shell.title_file", name=name, file=file_))
+        else:
+            self.setWindowTitle(self.tr("shell.title", name=name or "-"))
+
     def on_topics(self, topics):
         if tuple(topics) == SETTINGS_TOPICS:
             if self.panels_signature() != self.built:     # the layout editor / a profile reset (package 35 P5)
@@ -337,6 +346,8 @@ class MainWindow(QMainWindow):
         for b in self.blocks.values():
             if ALL in topics or set(b.reads) & set(topics):
                 b.refresh(self.session)
+        if ALL in topics:
+            self.update_title()
         if topics and getattr(self, "sources", None) is not None:     # ANY_TOPIC_VIEWS (package 34)
             self.sources.reload()
         for pw in self.page_windows.values():

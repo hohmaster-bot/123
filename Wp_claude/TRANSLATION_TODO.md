@@ -1619,7 +1619,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (779)
+## Лишние ключи (нигде не нужны) (782)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1735,6 +1735,7 @@
 - `form.field.action`
 - `form.field.amount`
 - `form.field.armor`
+- `form.field.armor_penalty_applies`
 - `form.field.armor_type`
 - `form.field.attention`
 - `form.field.balance_bonus`
@@ -1770,7 +1771,6 @@
 - `form.field.duration`
 - `form.field.entry`
 - `form.field.event`
-- `form.field.file_name`
 - `form.field.flags`
 - `form.field.focus`
 - `form.field.full_ticks`
@@ -1804,6 +1804,7 @@
 - `form.field.primary`
 - `form.field.principle`
 - `form.field.quantity`
+- `form.field.ranks`
 - `form.field.reactions`
 - `form.field.recharge`
 - `form.field.required_feat`
@@ -1824,6 +1825,7 @@
 - `form.field.tags`
 - `form.field.target`
 - `form.field.text`
+- `form.field.tier`
 - `form.field.title`
 - `form.field.to_hit`
 - `form.field.training`
@@ -2107,6 +2109,7 @@
 - `shell.restore_backup`
 - `shell.saved`
 - `shell.title`
+- `shell.title_file`
 - `shell.unexpected`
 - `situational.line`
 - `source.ac_base`

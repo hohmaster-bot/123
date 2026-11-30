@@ -23,6 +23,14 @@ text are written as open questions (Q321 and later).
     stored tuple differed from the list of the form). Now an untouched form runs nothing for every shipped entry.
   - The core edit_entry refuses a trigger outside the vocabulary (reason unknown_event / unknown_action /
     command_not_allowed).
+- P2 (skills and the character name; decision 3):
+  - The skill record form (forms.json "skills": tier, ranks by hand, key stat, the armor penalty flag) opens from the
+    Skills tab Edit (editor mode only); one edit = one edit_entry (journal, undo).
+  - The character name is a stored field Character.name, set by the new command set_character_name (journal, undo;
+    refused empty / too long); the sheet form has "name" instead of the file name (the file keeps its name; Save as
+    renames it). An old file without a name loads with name "" and shows its file name (forms.character_name, the
+    sheet view "name", the window title "name (file)" when they differ). Package 41's file rename from the form is
+    gone (Q316 narrowed).
 
 ## Tests and breaks
 - P1: run_all: suites 133, passed 131, failed 2 (TRANSLATION_TODO.md not regenerated; the index 2 of the row error
@@ -33,14 +41,25 @@ text are written as open questions (Q321 and later).
   trigger -4 -> -5 + a new row + usage 3 long_rest, every shipped catalog entry saved untouched runs nothing),
   ui/test_p42a.py (3: the reroll row shows in the Rerolls block; the bad event message; a group row saved and
   removed); 9 breaks.
+- P2: run_all: suites 135, passed 134, failed 1 (the view contract not regenerated: the sheet view name) -> run
+  again: see the next line. break_check p42-skill p42-name p42-ui-skill p42-ui-title p41-sheet p41-form: entries 15,
+  caught 15, missed 0. New suites model/test_pkg42b.py (5 cases: ranks 2 -> 4 -> bonus 4 -> 6 and undo; advanced 9,
+  the armor flag 7, a bad tier refused; rename Hilda with the file Hero, undo, an empty name refused; the name saved
+  and loaded; an old file without a name shows the file name), ui/test_p42b.py (2); 8 breaks. The package 41 case
+  test_pkg41a "name" follows decision 3 now (the form sets the name, the file keeps its name).
 
 ## Changes to old rules
 - P1: none in RULES. forms.json: "tables", "table_lines", the trigger / reroll enums and limits; edit_entry checks the
   triggers of a record.
+- P2: none in RULES. New field Character.name (an old file loads without it: the file name is shown; no migration);
+  new command set_character_name; the sheet form field file_name (package 41: the file renamed from the form) is
+  replaced by name (owner decision 3).
 
 ## Assumptions
 - P1: Q321 (which list fields are tables and their columns; trigger params kept, not shown; a catalog row gets no
   default key it did not have; spell damage and hidden property effects are not tables).
+- P2: Q322 (the skill form fields and no rule limits in it; the name refused empty; the title "name (file)").
 
 ## Open questions (ids)
 - P1: new Q321.
+- P2: new Q322; Q316 narrowed (the name part closed by owner decision 3).

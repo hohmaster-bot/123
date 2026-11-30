@@ -24,7 +24,9 @@
   "triggers.event": "code:trigger_events",
   "triggers.action": "code:trigger_actions",
   "rerolls.recharge": "code:reroll_recharges",
-  "hidden_properties.tab": ["base", "activated"]
+  "hidden_properties.tab": ["base", "activated"],
+  "skills.tier": "code:skill_tiers",
+  "skills.stat": "code:abilities"
  },
  "limits": {
   "level": [1, 100],
@@ -40,7 +42,8 @@
   "rerolls.charges_max": [0, 1000],
   "rerolls.charges_current": [0, 1000],
   "rerolls.charges": [0, 1000],
-  "hidden_properties.min_qualification": [0, 100]
+  "hidden_properties.min_qualification": [0, 100],
+  "skills.ranks": [0, 100]
  },
  "tables_note": "Package 42 P1 (wp/app/form_tables.py): list / table fields by '<form>.<field>', 'catalog.<field>' (a catalog entry) or the field name. row: the record of a row on a character (trigger, reroll, hidden_property; column kinds from its type); columns: the row fields shown ([name, type] in a catalog table: str, int, bool); id: the id field of a row (made by the program for a new row); enums: the prefix of the column enums and limits ('<enums>.<column>'); check: trigger = the trigger vocabulary check of the core; one: a single optional record (a dict); no id and no row = a list of values (one column).",
  "tables": {
@@ -59,10 +62,10 @@
  "forms": {
   "sheet": {
    "target": "sheet",
-   "fields": ["file_name", "ability:base", "level", "size", "base_speed", "training", "trauma", "attention", "comfort_bonus",
+   "fields": ["name", "ability:base", "level", "size", "base_speed", "training", "trauma", "attention", "comfort_bonus",
               "base_slots", "hit_die", "hp_bonus", "balance_bonus", "bp_bonus", "reactions", "ov", "xp_add", "languages"],
    "special": {
-    "file_name": {"command": "rename_file", "param": "new_name", "kind": "text"},
+    "name": {"command": "set_character_name", "param": "name", "kind": "text"},
     "size": {"command": "set_size", "param": "size"},
     "base_speed": {"command": "set_base_speed", "param": "feet"},
     "xp_add": {"command": "add_experience", "param": "amount", "kind": "int", "empty": true},
@@ -82,6 +85,7 @@
                                               "charge_per_round", "condition_tag", "tags", "triggers", "rerolls"]},
   "quirks": {"target": "entry", "fields": ["name", "text", "seedling", "court", "focus", "story", "triggers", "rerolls"]},
   "injuries": {"target": "entry", "fields": ["name", "severity", "heal_rating", "permanent", "triggers", "rerolls"]},
+  "skills": {"target": "entry", "fields": ["tier", "ranks", "stat", "armor_penalty_applies"]},
   "drives": {"target": "entry", "fields": ["name", "dtype", "level", "principle", "text"]},
   "pools": {"target": "entry", "fields": ["name", "max", "current", "restore"]},
   "attacks": {"target": "entry", "fields": ["item", "group", "grip", "stat", "primary", "kind", "cost_reactions",

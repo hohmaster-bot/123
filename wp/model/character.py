@@ -420,6 +420,8 @@ class Character:
     race_id: str = ""                  # package 36: the race taken (its entries carry source "race:<id>")
     race_info: str = ""                # package 36: the snapshot of the taken race entry (JSON text, model/races.py)
     race_name: str = ""                # package 40 (decision 4): the race is a free name the player writes
+    name: str = ""                     # package 42 (decision 3): the character name, apart from the file name;
+                                       # "" = not stored (an old file): the file name is shown
     bp_long_rest_only: int = 0         # package 37: BP spent with restore_only long_rest: the short rest leaves them
     trainings: Tuple[TrainingTaken, ...] = ()   # package 37: catalog trainings bought (units, model/trainings.py)
 

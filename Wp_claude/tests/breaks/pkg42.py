@@ -1,6 +1,9 @@
-"""Break registry: package 42 (P1 list / table fields of the form engine; later parts add their entries)."""
+"""Break registry: package 42 (P1 list / table fields of the form engine; P2 the skill form and the character name;
+later parts add their entries)."""
 M1 = ("model/test_pkg42a.py",)
 UI1 = ("ui/test_p42a.py",)
+M2 = ("model/test_pkg42b.py",)
+UI2 = ("ui/test_p42b.py",)
 FT = "wp/app/form_tables.py"
 FM = "wp/app/forms.py"
 
@@ -30,4 +33,29 @@ ENTRIES = [
          old="            if isinstance(w, TableField):\n                out[key] = w.rows()\n",
          new="            if isinstance(w, TableField):\n                out[key] = []\n", suites=UI1,
          rule="P1: the table widget gives its rows back to the form"),
+    # ------------------------------------------------------------ P2 the skill form, the character name
+    dict(id="p42-skill-form", file="wp/app/data/forms.json",
+         old='  "skills": {"target": "entry", "fields": ["tier", "ranks", "stat", "armor_penalty_applies"]},',
+         new='  "skills": {"target": "entry", "fields": ["tier", "stat", "armor_penalty_applies"]},', suites=M2 + UI2,
+         rule="P2: the skill form edits the ranks by hand"),
+    dict(id="p42-skill-tier", file=FM, old='"skill_tiers": skills.TIERS,', new='"skill_tiers": skills.TIERS + ("legendary",),',
+         suites=M2, rule="P2: the tier of a skill is one of the core tiers"),
+    dict(id="p42-ui-skill-edit", file="wp/ui/tab_pages2.py",
+         old="    EDITABLE = True                    # package 42 P2", new="    EDITABLE = False                   # package 42 P2",
+         suites=UI2, rule="P2: the Skills tab has Edit in the editor mode"),
+    dict(id="p42-name-cmd", file="wp/commands/sheet_cmds.py", old="    return commit(replace(ch, name=name), \"set_character_name\"",
+         new="    return commit(ch, \"set_character_name\"", suites=M2 + UI2,
+         rule="decision 3: set_character_name stores the name (journal, undo)"),
+    dict(id="p42-name-empty", file="wp/commands/sheet_cmds.py", old="    if not name:\n        raise CommandError(\"a character needs a name\"",
+         new="    if False:\n        raise CommandError(\"a character needs a name\"", suites=M2,
+         rule="decision 3: an empty character name is refused"),
+    dict(id="p42-name-fallback", file=FM, old="    return (ch.name if ch is not None else \"\") or session.name",
+         new="    return ch.name if ch is not None else \"\"", suites=M2,
+         rule="decision 3: an old file without a name shows its file name"),
+    dict(id="p42-name-view", file="wp/app/views.py",
+         old='"name": (ch.name or (session.name if session is not None else "")),',
+         new='"name": session.name if session is not None else "",', suites=M2,
+         rule="decision 3: the sheet view gives the character name"),
+    dict(id="p42-ui-title", file="wp/ui/window.py", old="        if ALL in topics:\n            self.update_title()\n", new="",
+         suites=UI2, rule="decision 3: the window title follows the character name"),
 ]

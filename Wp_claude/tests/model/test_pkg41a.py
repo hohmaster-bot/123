@@ -105,11 +105,12 @@ S.case("invalid-nothing", "decision 2: one invalid field -> a message, nothing s
 
 def _rename():
     s = session("rename")
-    r = forms.apply(s, "sheet", {"file_name": "Hilda"})
-    return r[0].ok, s.name, "Hilda" in s.list_characters()
+    r = forms.apply(s, "sheet", {"name": "Hilda"})
+    return r[0].ok, s.character.name, s.name, "Hilda" in s.list_characters()
 
 
-S.case("name", "the character name = its file name (renamed, Q315)", (True, "Hilda", True))(_rename)
+S.case("name", "package 42 decision 3 (was Q316: the name = the file name): the sheet form sets the character name; "
+       "the file keeps its name", (True, "Hilda", "Hero", False))(_rename)
 
 
 def _unchanged():

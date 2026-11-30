@@ -34,8 +34,9 @@ ABILITY = "ability:"
 CATALOG = "catalog:"
 CODE = "code:"
 SHEET = "sheet"
-NAME_FIELDS = ("name", "title", "file_name")
-FILE_NAME = "file_name"                # the character name = its file name (Session.rename; not a journal command)
+NAME_FIELDS = ("name", "title")
+CHAR_NAME = "name"                     # package 42 (decision 3): the character name (set_character_name; the file keeps
+                                       # its name, Save as renames it); an old file shows its file name
 _INT = re.compile(r"^\s*[-+]?\d+\s*$")
 _NUM = re.compile(r"^\s*[-+]?\d+(\.\d+)?\s*$")
 
@@ -62,12 +63,13 @@ DEF = load()
 def _code_enum(name):
     from wp.commands import pool_cmds
     from wp.core import derived, effects
-    from wp.core import rerolls, triggers
+    from wp.core import rerolls, skills, triggers
+    from wp.model.character import ABILITIES
     from wp.model import usage
     return {"sizes": derived.SIZES, "recharges": usage.RECHARGES, "restores": pool_cmds.RESTORES,
             "durations": (effects.INFINITE, effects.TICKS, effects.END_OF_COMBAT),
             "trigger_events": triggers.EVENTS + (triggers.MANUAL,), "trigger_actions": ("",) + triggers.ACTIONS,
-            "reroll_recharges": rerolls.RECHARGES}[name]
+            "reroll_recharges": rerolls.RECHARGES, "skill_tiers": skills.TIERS, "abilities": ABILITIES}[name]
 
 
 def choices(session, key, form=""):
@@ -168,13 +170,19 @@ def _sheet_fields(session):
                                                                          high=_limits(SHEET, key)[1]))
         elif key == "languages":
             out.append(_field(session, SHEET, key, tuple(lg.name for lg in ch.languages), None, sp))
-        elif key == FILE_NAME:
-            out.append(_field(session, SHEET, key, session.name, None, sp))
+        elif key == CHAR_NAME:
+            out.append(_field(session, SHEET, key, character_name(session), None, sp))
         elif sp and sp.get("kind") and key not in typecheck.hints(Character):
             out.append(_field(session, SHEET, key, None, None, sp))
         else:
             out.append(_field(session, SHEET, key, getattr(ch, key), typecheck.hints(Character)[key], sp))
     return out
+
+
+def character_name(session):
+    """The character name: the stored name, else (an old file) the file name (package 42, decision 3)."""
+    ch = session.character
+    return (ch.name if ch is not None else "") or session.name
 
 
 def record(session, collection, oid):
@@ -416,29 +424,12 @@ def plan(session, form, raws, oid="", path=""):
     return [("edit_entry", dict(top, collection=form, oid=oid))]
 
 
-Done = namedtuple("Done", "ok reason params")
-
-
-def _rename(session, new_name):
-    """The character name is the file name: saved first, then renamed (no journal line, no undo: a file action)."""
-    from wp.commands import CommandError
-    try:
-        if session.dirty_since is not None:
-            session.save()
-        session.rename(session.name, new_name)
-    except (CommandError, ValueError, OSError) as e:
-        return Done(False, getattr(e, "reason", "bad_name"), dict(getattr(e, "params", {}) or {"values": (new_name,)}))
-    return Done(True, "", {})
-
-
 def apply(session, form, raws, oid="", path=""):
     """Run the commands of the changed fields; [] when nothing changed; raises FormError before running anything.
     path: the user file a NEW catalog entry goes into (package 41 P3)."""
     out = []
     for cmd, params in plan(session, form, raws, oid, path):
-        if cmd == "rename_file":
-            out.append(_rename(session, params["new_name"]))
-        elif cmd.startswith(CATALOG):
+        if cmd.startswith(CATALOG):
             out.append(session.catalog_command(cmd[len(CATALOG):], params[0], **params[1]))
         else:
             out.append(session.dispatch(cmd, **params))

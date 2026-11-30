@@ -1,4 +1,4 @@
-"""Sheet editing commands: add a skill (skills_list.md) or a feat (feats catalog)."""
+"""Sheet editing commands: add a skill (skills_list.md) or a feat (feats catalog); the character name (package 42)."""
 from dataclasses import replace
 
 from wp.catalog import skills_catalog as sc
@@ -40,6 +40,22 @@ def add_feat(ch, catalog=None, fid="", source="training"):
                 granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls)
     new = replace(ch, feats=ch.feats + (feat,), training=left)
     return commit(new, "add_feat", "feat %s (%s, %d)" % (fid, source, price), {"cost": price})
+
+
+@command
+def set_character_name(ch, name=""):
+    """Package 42 (owner decision 3): the character name, apart from the file name (journal, undo; Save as renames
+    the file). Refused empty or longer than the name limit."""
+    from wp.app import limits
+    if not isinstance(name, str):
+        raise CommandError("a name is a text", "wrong_type", values=("name",), field="name", expected="string")
+    name = name.strip()
+    if not name:
+        raise CommandError("a character needs a name", "character_name_needed")
+    if len(name) > limits.get("name_max"):
+        raise CommandError("the name is longer than %d" % limits.get("name_max"), "name_too_long",
+                           values=(limits.get("name_max"),))
+    return commit(replace(ch, name=name), "set_character_name", "name %r -> %r" % (ch.name, name), {"name": name})
 
 
 @command

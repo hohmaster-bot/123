@@ -829,6 +829,9 @@
   "set_race_name": [
    "all"
   ],
+  "set_character_name": [
+   "all"
+  ],
   "remove_taken": [
    "all"
   ]
