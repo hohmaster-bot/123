@@ -42,7 +42,7 @@ text are written as open questions (Q321 and later).
   ui/test_p42a.py (3: the reroll row shows in the Rerolls block; the bad event message; a group row saved and
   removed); 9 breaks.
 - P2: run_all: suites 135, passed 134, failed 1 (the view contract not regenerated: the sheet view name) -> run
-  again: see the next line. break_check p42-skill p42-name p42-ui-skill p42-ui-title p41-sheet p41-form: entries 15,
+  again (view contract regenerated): suites 135, passed 135, failed 0. break_check p42-skill p42-name p42-ui-skill p42-ui-title p41-sheet p41-form: entries 15,
   caught 15, missed 0. New suites model/test_pkg42b.py (5 cases: ranks 2 -> 4 -> bonus 4 -> 6 and undo; advanced 9,
   the armor flag 7, a bad tier refused; rename Hilda with the file Hero, undo, an empty name refused; the name saved
   and loaded; an old file without a name shows the file name), ui/test_p42b.py (2); 8 breaks. The package 41 case
