@@ -1,0 +1,66 @@
+{
+ "kind": "packs",
+ "format": 1,
+ "title": "core",
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "note": "Package 45: the class level packs (<Class> level 1 (base), level N with fixed abilities)."
+ },
+ "source": {
+  "id": "core",
+  "name": "Базовые",
+  "name_i18n": {
+   "en": "Core"
+  }
+ },
+ "entries": [
+  {
+   "id": "koldun_1",
+   "name": "Колдун, уровень 1 (база)",
+   "name_en": "Koldun level 1 (base)",
+   "module": "core",
+   "pack_kind": "class_level",
+   "entries": [
+    "classes:koldun",
+    "class_abilities:koldun_spellcasting",
+    "class_abilities:koldun_discard_materials",
+    "class_abilities:koldun_mana_regen"
+   ]
+  },
+  {
+   "id": "koldun_2",
+   "name": "Колдун, уровень 2",
+   "name_en": "Koldun level 2",
+   "module": "core",
+   "pack_kind": "class_level",
+   "entries": [
+    "class_abilities:koldun_direct_contact"
+   ]
+  },
+  {
+   "id": "volshebnik_1",
+   "name": "Волшебник, уровень 1 (база)",
+   "name_en": "Volshebnik level 1 (base)",
+   "module": "core",
+   "pack_kind": "class_level",
+   "entries": [
+    "classes:volshebnik",
+    "class_abilities:volsh_language",
+    "class_abilities:volsh_spellcasting"
+   ]
+  },
+  {
+   "id": "otstupnik_1",
+   "name": "Отступник, уровень 1 (база)",
+   "name_en": "Otstupnik level 1 (base)",
+   "module": "core",
+   "pack_kind": "class_level",
+   "entries": [
+    "classes:otstupnik",
+    "class_abilities:otst_spellcasting",
+    "class_abilities:otst_unstable"
+   ]
+  }
+ ]
+}
