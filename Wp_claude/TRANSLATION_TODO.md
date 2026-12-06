@@ -2,7 +2,7 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (888)
+## Нет в ru.json (887)
 
 ### catalog (118)
 - `catalog.field.ability_id`
@@ -173,7 +173,7 @@
 - `panel.training`
 - `panel.training.desc`
 
-### reason (225)
+### reason (224)
 - `reason.action_needed`
 - `reason.activates_status_which_not`
 - `reason.already_activated`
@@ -329,7 +329,6 @@
 - `reason.penalty_paid_balance_must`
 - `reason.pool_needs_name`
 - `reason.pool_values_cannot_negative`
-- `reason.professionalism_already_bought`
 - `reason.professionalism_needs_class_least`
 - `reason.profile_active`
 - `reason.qualification_above_top`

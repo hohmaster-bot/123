@@ -17,8 +17,10 @@ ENTRIES = [
          rule="decision 3: a base buff at the base gives its acting tab (Strong +2 Str)"),
     dict(id="p44-base-convert", file="wp/catalog/convert.py", old=', "ilvl", "base_buff")', new=', "ilvl")', suites=M2,
          rule="decision 3: the catalog flag base_buff reaches the item"),
-    dict(id="p44-base-sample", file="wp/catalog/data/items.json", old='"base_buff": true', new='"base_buff": false',
-         suites=M2, rule="decision 3: the shipped sample Strong is a base buff"),
+    dict(id="p44-base-sample", file="wp/catalog/convert.py", old='        fields["carried"] = False\n',
+         new='        fields["carried"] = True\n', suites=M2,
+         rule="decision 3 / package 45 Q330: the example Strong is a base buff lying at the base (retargeted in package "
+              "45: Strong left the items catalog)"),
     # ------------------------------------------------------------ P2 decision 2: refresh on reuse (Q286)
     dict(id="p44-refresh-off", file=CC, old="    if st.active and st.refresh_on_reuse:\n",
          new="    if False:\n", suites=M2, rule="decision 2: used again while active refreshes (not refused)"),

@@ -99,17 +99,24 @@ S.case("empty", "a pack without entries is refused", "pack_empty")(
 
 def _no_priced():
     from wp.catalog import store as cs
-    bad = []
+    bad, priced = [], []
     for pk in cs.load_shipped("packs").entries:
+        if pk.get("pack_kind") != "race":
+            continue
         for ref_ in pk["entries"]:
             e = next(x for x in cs.load_shipped("race_abilities").entries if x["id"] == ref_.split(":")[1])
-            if int(e.get("price", 0) or 0) or e.get("auto") is False or e["race"] != pk["id"]:
+            if e.get("auto") is False or e["race"] != pk["id"] or e["id"].endswith("_buyout"):
                 bad.append(e["id"])
-    return bad
+            elif int(e.get("price", 0) or 0):
+                priced.append(e["id"])
+    return bad, priced
 
 
-S.case("no-priced", "decision 9 / Q309: a race pack lists only the abilities the race gave (no priced trait, no "
-       "buy-out, no Mordon history), all of its own race", [])(_no_priced)
+# package 45 (owner, closes Q309): the race packs ALSO hold the priced traits of their race (Rahim Flight 600, Good
+# flight 300; Skerde Sea dweller 100, Hold breath 100); still no buy-out and no Mordon history
+S.case("no-priced", "decision 9 / Q309 (package 45): a race pack holds its race abilities and its priced traits (4), "
+       "no buy-out, no Mordon history, all of its own race",
+       ([], ["dragon_flight", "dragon_good_flight", "sea_dweller", "hold_breath"]))(_no_priced)
 
 
 # ---------------------------------------------------------------- the race name (decision 4)

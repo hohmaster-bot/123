@@ -114,7 +114,8 @@ Old beta had no real edit or training mode: just an "add X" button. The new app 
   [OWNER, Q29] This 300-point option applies only IF THE CLASS HAS NO PROFESSIONALISM OF ITS OWN.
   The "professionalism level" number above is a placeholder for classes without their own professionalism:
   do NOT develop it further (no new code for it).
-- Cannot exceed character level.
+- Cannot exceed character level. [OWNER package 45, closes Q105] Professionalism can be bought at most <character
+  level> times (Character.professionalism counts the purchases). Tests: level 3 -> 3 purchases, the 4th refused.
 - Class abilities (ONLY class abilities) may reference professionalism level instead of character level.
 - Professionalism may also be a REQUIREMENT for activating items.
 - Example: a wizard gets Mage Tower: gives professionalism x2 slots, spendable on narrative bonuses; effectively base bonuses.
@@ -166,7 +167,7 @@ and never refunds. Prices are the constants of wp/core/training.py (data, not sc
   200 + 50 * other specialized; normal -> specialized pays both; refused for the same or a lower tier (skills.md).
 - buy_professionalism(skills, class_skill_points): 300; class skill points 2+ / 4+ / 6+ / 8+ -> exactly 1 / 2 / 3 / 4
   chosen skills become specialized; refused below 2 points, for a wrong number of skills, for an already specialized
-  skill, and a second time (assumption Q105). With a class both are checked
+  skill, and above <character level> purchases (owner package 45, Q105). With a class both are checked
   (package 25 B, Q104 closed; the package 15 note is archived).
 - learn_spell(name, circle, discount): 20 + 10 * circle^2, half with discount (a class with a book, or learning from a
   teacher or a scroll); circle 0..9. A minimal spell record (id, name, circle, source, cost, upgrades).

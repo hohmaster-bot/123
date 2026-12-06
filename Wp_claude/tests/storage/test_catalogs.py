@@ -228,8 +228,8 @@ def _file_export():
 S.case("c-file-export", "catalog.md sharing: a whole catalog file exported and imported back is the same", True)(_file_export)
 
 # ---------------------------------------------------------------- views, kinds, samples
-S.case("w-list", "pkg 18: list filtered by text 'ring' -> ring_of_guard; sorted by name (package 44: + the sample Strong)",
-       (("ring_of_guard",), ("healing_potion", "ring_of_guard", "rope", "strong")))(
+S.case("w-list", "pkg 18: list filtered by text 'ring' -> ring_of_guard; sorted by name (package 45, Q330: the sample Strong is not a catalog item)",
+       (("ring_of_guard",), ("healing_potion", "ring_of_guard", "rope")))(
     lambda: (tuple(v.id for v in cvw.list_entries(items(), "ring")), tuple(v.id for v in cvw.list_entries(items()))))
 S.case("w-kinds", "pkg 18: one shipped file per kind (package 25 B: + classes; 28 B: + drive_types)", ("armor_shields", "classes", "damage_types", "doll_slots", "drive_types", "feats", "items", "skills",
                                                         "spells", "statuses", "weapon_groups", "weapons"))(

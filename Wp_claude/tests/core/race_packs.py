@@ -15,6 +15,14 @@ def params(rid):
     return packs.shipped_params(rid)
 
 
+def base_params(rid):
+    """The shipped race pack without its priced traits (package 45, Q309: the packs hold them now): the race as the
+    older race tests took it before buying a trait."""
+    p = params(rid)
+    p["entries"] = [x for x in p["entries"] if not int(x["entry"].get("price", 0) or 0)]
+    return p
+
+
 def pack(rid):
     return "pack_add", params(rid)
 

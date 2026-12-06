@@ -49,14 +49,16 @@ def attack(ch):
 
 # ---------------------------------------------------------------- decision 3: base buffs (Q117)
 def _strong():
-    it = convert.item_from_entry(ITEMS["strong"], "strong")
-    at_base = hero(Item(**dict(vars(it), carried=False)))
-    return it.base_buff, strength(at_base), dv.base_view(at_base)
+    it = convert.item_from_entry({"id": "strong", "name": "Strong", "base_slot_cost": 10, "base_buff": True,
+                                  "effects_off": [{"target": "stat:str", "value": 2}]}, "strong")
+    at_base = hero(it)
+    return it.base_buff, it.carried, strength(at_base), dv.base_view(at_base), "strong" in ITEMS
 
 
-# the shipped sample Strong: a base buff, +2 Str at the base: 10 + 2 = 12; 10 base slots of 5 -> red
-S.case("strong-base", "gear.md / decision 3: the shipped sample Strong is a base buff: at the base Str 10 -> 12, "
-       "10 of 5 slots (red)", (True, 12, (10, 5, True)))(_strong)
+# the owner example Strong (package 45, Q330: not a catalog item, built here): a base buff taken straight to the base,
+# +2 Str at the base: 10 + 2 = 12; 10 base slots of 5 -> red
+S.case("strong-base", "gear.md / decision 3: the example Strong is a base buff: at the base Str 10 -> 12, "
+       "10 of 5 slots (red); not in the shipped items (Q330)", (True, False, 12, (10, 5, True), False))(_strong)
 
 SWORD = dict(iid="ls", name="Longsword", kind="weapon", hands=1, effects_off=(Effect("attack", 1),))
 

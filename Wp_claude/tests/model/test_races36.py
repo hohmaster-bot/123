@@ -31,7 +31,7 @@ STATS = ("str", "dex", "con", "int", "wis", "cha")
 def took(rid, **kw):
     base = dict(training=2000)
     base.update(kw)
-    return dispatch(Character(**base), "pack_add", **rp.params(rid)).state
+    return dispatch(Character(**base), "pack_add", **rp.base_params(rid)).state     # package 45: no priced trait
 
 
 def run(ch, *steps):

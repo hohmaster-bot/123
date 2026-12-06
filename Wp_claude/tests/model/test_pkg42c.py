@@ -45,13 +45,13 @@ def _professionalism():
     deltas, _ = pf.offer(s, "buy_professionalism", {"class_skill_points": "2",
                                                     "skills": [{"_id": "", "skill": "acrobatics"}]})
     r = buy(s, "buy_professionalism", class_skill_points=2, skills=[{"_id": "", "skill": "acrobatics"}])
-    after = s.character.training, [x.tier for x in s.character.skills], s.character.professionalism_bought
+    after = s.character.training, [x.tier for x in s.character.skills], s.character.professionalism
     s.undo()
     return deltas, r.ok, after, s.character.training, s.character.skills[0].tier
 
 
 S.case("professionalism", "300: 2000 -> 1700, acrobatics specialized; undo -> 2000, normal",
-       ((("training", -300),), True, (1700, ["specialized", "normal"], True), 2000, "normal"))(_professionalism)
+       ((("training", -300),), True, (1700, ["specialized", "normal"], 1), 2000, "normal"))(_professionalism)
 
 
 def _spell():

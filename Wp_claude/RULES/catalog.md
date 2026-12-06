@@ -98,6 +98,10 @@ Mechanism: ARCH/mechanisms.md#catalog-kinds-sources-buy-add-packs.
 - Taking a race pack sets the race name of the character to the pack name. Tests: Add pack Mordon -> its 11
   abilities, race name Mordon, training unchanged; a pack Flight 600 + Good flight 300: Buy 2000 -> 1100, with 800
   refused.
+- [OWNER package 45, closes Q309] A shipped race pack ALSO holds the priced traits of its race (Rahim Flight 600 and
+  Good flight 300, Skerde Sea dweller 100 and Hold breath 100); Buy of such a pack pays their prices, Add takes them
+  free. The Mordon histories and their buy-outs stay single entries (Wp_claude/tools/make_race_packs.py --priced).
+  Tests: Buy Rahim 2000 -> 1100 (800 refused); Buy Skerde 2000 -> 1800.
 
 ## Remove in the editor mode [OWNER, package 40, decision 5]
 - In the Editor mode only ("Режим редактора") every taken ability, feat, item, status, quirk and training has a

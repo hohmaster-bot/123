@@ -59,6 +59,10 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
 - Blessings, immaterial and material things at player's home. Start 5 slots, max 10*level.
 - Item = 1 slot normally, some items/buffs more. "Grey" items take 0 slots.
 - Example: item "Strong" gives +2 Str and takes 10 slots.
+- [OWNER package 45, Q330] "Strong works like this: it occupies X base slots, e.g. 10. It gives the character a bonus,
+  e.g. +2 Str, until this buff is removed. It is just an example and is not needed in the catalog." A base buff is not
+  an equipment item and needs no equipment slot: it takes base slots only (taken from a catalog it lies at the base;
+  wearing it or taking it in the hands is refused). The shipped items catalog has no Strong.
 - Base can temporarily exceed limit: player must carry something away or drop; show red indicator (like encumbrance).
 - [package 22 B7] 1 base point = 1 base slot; attention base points are kept in tenths, every whole point is +1 slot.
 - Buffs from base give abilities, permanent parameters, or improve modifiers.
@@ -233,7 +237,7 @@ Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
   never refused. Tests: Strong at the base -> Str 12, 10 of 5 red; two items + a spent potion -> 2 of 5.
 - [OWNER package 44, decision 3, closes Q117] At the base only "base buff" items give bonuses: items that take base
   slots and give permanent bonuses while they lie at the base (flag Item.base_buff, editable in the item form; the
-  shipped sample "Strong" is one). Ordinary weapons, armor, activated items and slot items give NOTHING at the base;
+  owner example "Strong" is one; package 45: not a shipped catalog item). Ordinary weapons, armor, activated items and slot items give NOTHING at the base;
   their bonuses act only while worn / held. An item gives either its normal bonuses or, when activated, its activated
   bonuses. An item without the flag (old files) is not a base buff. Tests: Strong at the base -> Str 12; a longsword
   with +1 attack at the base -> attack unchanged, held -> +1.

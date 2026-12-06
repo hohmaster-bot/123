@@ -157,12 +157,15 @@ S.case("b5-prof", "training.md: professionalism 300, class with 4 skill points -
         run(skilled(), ("buy_professionalism", {"skills": ("athletics", "stealth"), "class_skill_points": 4}))))
 S.case("b5-counts", "training.md: 2+ / 4+ / 6+ / 8+ skill points -> 1 / 2 / 3 / 4 skills; 1 -> 0", (0, 1, 2, 3, 4))(
     lambda: tuple(__import__("wp.core.training", fromlist=["x"]).professionalism_skills(p) for p in (1, 2, 5, 6, 9)))
-S.case("b5-refusals", "training.md: wrong count, too few skill points, bought twice -> refused",
+S.case("b5-refusals", "training.md: wrong count, too few skill points, a second purchase at level 1 -> refused (package 45, "
+       "owner Q105: at most <level> times)",
        ("refused: choose exactly 2 different skills (class skill points 4)",
-        "refused: professionalism needs a class with at least 2 skill points", "refused: professionalism is already bought"))(
+        "refused: professionalism needs a class with at least 2 skill points",
+        "refused: professionalism 1 of 1 (the character level)"))(
     lambda: (refused(skilled(), "buy_professionalism", skills=("athletics",), class_skill_points=4),
              refused(skilled(), "buy_professionalism", skills=("athletics",), class_skill_points=1),
-             refused(run(skilled(), ("buy_professionalism", {"skills": ("athletics",), "class_skill_points": 2})),
+             refused(run(__import__("dataclasses").replace(skilled(), level=1),
+                         ("buy_professionalism", {"skills": ("athletics",), "class_skill_points": 2})),
                      "buy_professionalism", skills=("stealth",), class_skill_points=2)))
 
 # ================================================================ B6 spells
