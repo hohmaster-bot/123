@@ -6,6 +6,7 @@ CC = "wp/commands/combat_cmds.py"
 M3 = ("model/test_pkg44b.py",)
 TK = "wp/core/tick.py"
 DC = "wp/core/dice.py"
+UI4 = ("ui/test_p44d.py",)
 
 ENTRIES = [
     # ------------------------------------------------------------ P2 decision 3: base buffs (Q117)
@@ -55,4 +56,12 @@ ENTRIES = [
     dict(id="p44-dice-hover", file="wp/ui/status_blocks.py",
          old='base = tr("statuses.dice", values=(e.per_tick_dice,)) if e.per_tick_dice else ""', new='base = ""',
          suites=("ui/test_p44c.py",), rule="decision 4: the status hover shows the dice text"),
+    # ------------------------------------------------------------ P4 decision 5: the skill family sub-skill
+    dict(id="p44-sub-ask", file="wp/ui/tab_catalogs.py",
+         old="            if ui_data.needs_sub(self.session, row.kind, row.id):", new="            if False:",
+         suites=UI4, rule="decision 5: Add / Buy of a skill family asks the sub-skill name"),
+    dict(id="p44-sub-probe", file="wp/app/ui_data.py", old="            p = dict(p, sub=SUB_PROBE)\n",
+         new="            pass\n", suites=UI4, rule="decision 5: a family is not greyed (the name is asked on the click)"),
+    dict(id="p44-sub-family-only", file="wp/app/ui_data.py", old='    return bool(e and e.get("param"))\n',
+         new="    return bool(e)\n", suites=UI4, rule="decision 5: only a skill family asks the name"),
 ]

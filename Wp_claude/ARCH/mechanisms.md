@@ -260,7 +260,9 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   (shipped read-only, user overrides and tombstones); the SOURCE label of an entry is its file; two filters (source,
   type) plus field filters; Buy pays the price and checks the conditions, Add is free (only impossible records are
   refused); a pack (kind packs) lists "<kind>:<id>" entries and is taken whole (Buy = sum of priced entries); what is
-  taken is a snapshot with source `catalog:<id>` or `race:<id>`.
+  taken is a snapshot with source `catalog:<id>` or `race:<id>`. A skill family entry (`param`) asks the sub-skill
+  name on Add and Buy (package 44 P4: ui_data.needs_sub; the parameter `sub` of catalog_add / catalog_buy; refused
+  without a name; several sub-skills of one family allowed).
 - Data: `wp/catalog/data/<kind>.json`, `packs/`, `race_abilities/`, `trainings/`; `catalog_schemas.json` (fields of
   each kind: name, type, required, allowed values; "take" kinds and price fields; "filters"); user files in the
   data folder `catalogs/<kind>.json` and `catalogs/<kind>__<name>.json`. File format {"kind", "format": 1, "title",

@@ -814,6 +814,8 @@
  "tabs_page.catalogs.new_entry": "Новая запись",
  "tabs_page.catalogs.new_file": "Новый файл...",
  "tabs_page.catalogs.new_file_label": "Метка нового файла каталога (источник, например имя игрока):",
+ "tabs_page.catalogs.sub_title": "Поднавык",
+ "tabs_page.catalogs.sub_label": "Это семейство навыков: имя поднавыка (например, кузнец):",
  "tabs_page.catalogs.of_race": "{name} (раса: {race})",
  "tabs_page.catalogs.pack_entries": "{n} записей; цена {price}",
  "tabs_page.catalogs.pack_kind.race": "Расы",

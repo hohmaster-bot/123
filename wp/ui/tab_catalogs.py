@@ -243,7 +243,14 @@ class CatalogsPage(Page):
             return None
         if key in ("buy", "add"):
             p = ui_data.take_params(self.session, row.kind, row.id)
-            return None if p is None else self.run(ui_data.take_command(row.kind, key), **p)
+            if p is None:
+                return None
+            if ui_data.needs_sub(self.session, row.kind, row.id):   # package 44 P4: a family asks the sub-skill name
+                win = self.block.win
+                sub = win.ask_text(self._tr("tabs_page.catalogs.sub_title"),
+                                   self._tr("tabs_page.catalogs.sub_label")) if win is not None else ""
+                p = dict(p, sub=sub.strip())       # no name -> the command refuses (skill_needs_sub)
+            return self.run(ui_data.take_command(row.kind, key), **p)
         if row.kind not in ui_data.effect_catalog_kinds():
             return None
         return self.open_effects(catalog=(row.kind, row.id))

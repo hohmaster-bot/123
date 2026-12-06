@@ -1022,6 +1022,8 @@
  "tabs_page.catalogs.new_entry": "New entry",
  "tabs_page.catalogs.new_file": "New file...",
  "tabs_page.catalogs.new_file_label": "Label of the new catalog file (the source, e.g. a player name):",
+ "tabs_page.catalogs.sub_title": "Sub-skill",
+ "tabs_page.catalogs.sub_label": "This is a skill family: the sub-skill name (e.g. smith):",
  "tabs_page.catalogs.of_race": "{name} (race: {race})",
  "tabs_page.catalogs.pack_entries": "{n} entries; price {price}",
  "tabs_page.catalogs.pack_kind.race": "Races",

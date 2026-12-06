@@ -1623,7 +1623,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (824)
+## Лишние ключи (нигде не нужны) (826)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -2289,6 +2289,8 @@
 - `tabs_page.catalogs.pack_kind.race`
 - `tabs_page.catalogs.pack_summary`
 - `tabs_page.catalogs.reset`
+- `tabs_page.catalogs.sub_label`
+- `tabs_page.catalogs.sub_title`
 - `tabs_page.catalogs.summary`
 - `tabs_page.catalogs.tab_entries`
 - `tabs_page.catalogs.tab_packs`

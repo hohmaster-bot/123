@@ -39,6 +39,13 @@ text are written as open questions (Q330 and later).
   - The statuses view (container entry) gives per_tick_dice; the status hover shows "Урон за тик: 1d4".
   - Tests: new model/test_pkg44b (16 cases, a fake roller) and ui/test_p44c (hover, form field, refusal). Breaks: 9
     new (p44-dice-*); p30-status-note and p44-refresh-field retargeted.
+- P4 (the skill family sub-skill, owner decision 5):
+  - wp/app/ui_data.needs_sub (a skills catalog entry with param); the catalog window Add / Buy of such an entry asks
+    the sub-skill name (window.ask_text, Russian / English texts) and passes it as `sub` to catalog_add /
+    catalog_buy (the core already refused a family without a name); catalog_offer dry-runs a family with a probe name,
+    so its buttons are not greyed.
+  - Tests: new ui/test_p44d (Add asks; refused without a name; air + water = two sub-skills; the same name twice
+    refused; Buy asks too; only a family asks). Breaks: 3 new (p44-sub-*); p39-ui-take retargeted.
 
 ## Tests and breaks
 - P1: run_all: suites 145, passed 145, failed 0. break_check: no entry changed (docs only; none run).
@@ -47,6 +54,7 @@ text are written as open questions (Q330 and later).
   entries 62, caught 62, missed 0 (plus p21-ilvl / p37-race-source alone: 2 caught).
 - P3: run_all: suites 148, passed 148, failed 0. break_check p44-dice + p30-status-note + p44-refresh-field: entries
   11, caught 11, missed 0.
+- P4: run_all: suites 149, passed 149, failed 0. break_check p44-sub + p39-ui-take: entries 4, caught 4, missed 0.
 
 ## Changes to old rules
 - P1: none (docs only).
@@ -56,6 +64,8 @@ text are written as open questions (Q330 and later).
   on reuse flag. ARCH/mechanisms.md "Item activation tabs", "Statuses and ticks".
 - P3 (consent: the package text): RULES/combat.md "Dice: who rolls": the status damage dice are built (was: "not
   built yet"); ARCH/mechanisms.md "Statuses and ticks".
+- P4: none (RULES/skills.md already says a family asks the sub-skill name on adding); ARCH/mechanisms.md "Catalog
+  kinds sources Buy Add packs".
 
 ## Assumptions
 - P1: none new. The set moved = the ids of the package 43 grouped table (its 174) - Q117 - Q286 + Q326-Q329 = 176.
@@ -64,9 +74,12 @@ text are written as open questions (Q330 and later).
   the On / Off button is the remove button).
 - P3: Q331 (the dice text forms; total >= 0; dice + fixed = one damage; only acting statuses roll; the roll lives in
   the journal only; the hover shows the text, the Sources dialog nothing new; unseeded random unless a test sets one).
+- P4: Q332 (the dialog on the click, the probe dry run, the name trimmed, empty -> refused, Buy still refused for a
+  skill: no catalog price).
 
 ## Open questions (ids)
 - P1: none new. OPEN_QUESTIONS.md size: before 57308 bytes, 189 entries; after P1 7159 bytes, 13 entries.
   ARCH/questions_archive.md: 5553 -> 61220 bytes.
 - P2: new Q330; Q117 and Q286 decided by the owner (closed in P5).
 - P3: new Q331.
+- P4: new Q332.

@@ -70,6 +70,17 @@ def take_params(session, kind, eid):
     return out
 
 
+SUB_PROBE = "?"                        # the sub-skill name of the dry run of a family (catalog_offer only)
+
+
+def needs_sub(session, kind, eid):
+    """Package 44 P4 (owner decision 5): Add / Buy of a skill family entry (param) asks the sub-skill name."""
+    if kind != "skills":
+        return False
+    e = catalog_entry(session, kind, eid)
+    return bool(e and e.get("param"))
+
+
 def take_command(kind, key):
     """The command of Buy / Add (key buy / add) for an entry of a kind (package 40: packs have their own)."""
     return ("pack_" if kind == PACKS else "catalog_") + key
@@ -87,6 +98,8 @@ def catalog_offer(session, kind, eid):
         if p is None:
             out[key] = CommandError("not taken", "kind_not_taken", values=(kind,))
             continue
+        if needs_sub(session, kind, eid):  # package 44 P4: the name is asked on the click; the dry run uses a probe
+            p = dict(p, sub=SUB_PROBE)
         try:
             dispatch(ch, take_command(kind, key), **p)
             out[key] = None
