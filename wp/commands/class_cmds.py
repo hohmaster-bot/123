@@ -35,7 +35,13 @@ def class_info(entry):
                      class_skills=tuple(entry.get("class_skills", ())), spellbook=bool(entry.get("spellbook", False)),
                      divine=bool(entry.get("divine", False)),
                      spell_failure_mode=entry.get("spell_failure_mode", ""),
-                     own_professionalism=bool(entry.get("own_professionalism", False)), notes=entry.get("notes", ""))
+                     own_professionalism=bool(entry.get("own_professionalism", False)), notes=entry.get("notes", ""),
+                     typed_numbers=bool(entry.get("typed_numbers", False)),
+                     skill_points=str(entry.get("skill_points", "")), proficiency=str(entry.get("proficiency", "")),
+                     professionalism_text=str(entry.get("professionalism_text", "")),
+                     module=str(entry.get("module", "")),
+                     spells_known={str(k): tuple(int(x) for x in v)
+                                   for k, v in dict(entry.get("spells_known", {})).items()})
 
 
 @command

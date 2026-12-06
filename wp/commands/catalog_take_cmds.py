@@ -14,9 +14,15 @@ Kinds: catalog_schemas.json "take" (feats, race_abilities, trainings, items, sta
 Package 42 P4 (Q304): weapons, armor_shields -> an inventory item with the stored fields of the card (levels = the
 qualification levels of the weapons catalog meta; no weapon group mechanics); spells -> the spell list (Spell: id,
 name, circle, classes, text, source; Buy pays the new spell price of learn_spell).
+Package 45 (RULES/classes.md): classes -> the class of the character (set like set_class: the snapshot ClassInfo;
+the same class again is skipped, another class is refused: no multiclass); class_abilities -> a feat with source
+class:<class id> and everything it carries (as a race ability). The app WARNS and never blocks a class ability:
+its "needs", choice group count and minimum level are never checked here (wp/model/class_view.warnings; the result
+of catalog_add / catalog_buy lists them).
 """
 from dataclasses import replace
 
+from wp.catalog import class_catalog as ccat
 from wp.catalog import convert
 from wp.catalog import feats_catalog as fcat
 from wp.catalog import race_catalog as rcat
@@ -79,6 +85,29 @@ def _race_ability(ch, entry, grants, cost, check):
     feat = new.feats[-1]
     feat = replace(feat, brought=feat.brought + tuple("feats:" + g.fid for g in granted))
     return replace(new, feats=new.feats[:-1] + (feat,) + granted)
+
+
+def _class_ability(ch, entry, cost):
+    a, cid = ccat.ability(entry), entry.get("class", "")
+    have = {f.fid for f in ch.feats}
+    if a["id"] in have and a.get("repeatable"):     # package 45: Izuchenie magii, Zona pomeh may be taken again
+        n = 1                                        # the copies: <id>_2, <id>_3 ...
+        while n == 1 or "%s_%d" % (a["id"], n) in have:
+            n += 1
+        a["id"] = "%s_%d" % (a["id"], n)
+    if a["id"] in have:
+        raise CommandError("already taken: %s" % a["id"], "feat_already_sheet", values=(a["id"],))
+    return races.take_ability(ch, cid, a, cost, source=ccat.source_of(cid))
+
+
+def _class(ch, entry):
+    from wp.commands.class_cmds import class_info
+    if ch.class_id == entry["id"]:
+        raise CommandError("the class %s is already taken" % entry["id"], "class_already_taken", values=(entry["id"],))
+    if ch.class_id:
+        raise CommandError("the character already has the class %s (no multiclass)" % ch.class_id, "class_other",
+                           values=(ch.class_id, entry["id"]))
+    return replace(ch, class_id=entry["id"], class_info=class_info(entry))
 
 
 def _training(ch, entry, check):
@@ -179,6 +208,10 @@ def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None):
         return _feat(ch, entry, cost)
     if kind == "race_abilities":
         return _race_ability(ch, entry, grants, cost, check)
+    if kind == "class_abilities":
+        return _class_ability(ch, entry, cost)
+    if kind == "classes":
+        return _class(ch, entry)
     if kind == "trainings":
         return _training(ch, entry, check)
     if kind == "items":
@@ -204,7 +237,7 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None):
     except ValueError as err:
         raise CommandError(str(err), "rule_refused")
     return commit(replace(new, training=left), "catalog_buy", "%s %s for %d" % (kind, e["id"], int(cost)),
-                  {"kind": kind, "id": e["id"], "cost": int(cost)})
+                  dict({"kind": kind, "id": e["id"], "cost": int(cost)}, **_warned(new, kind)))
 
 
 @command
@@ -212,4 +245,13 @@ def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None):
     e = _entry(kind, entry)
     new = taken(ch, kind, e, grants, sub, levels=levels)
     return commit(new, "catalog_add", "%s %s added free" % (kind, e["id"]),
-                  {"kind": kind, "id": e["id"], "added": FREE})
+                  dict({"kind": kind, "id": e["id"], "added": FREE}, **_warned(new, kind)))
+
+
+def _warned(ch, kind):
+    """{"warnings": ...} after a class ability is taken (package 45: warn, never block), else {}."""
+    if kind not in ("class_abilities", "classes"):
+        return {}
+    from wp.model import class_view
+    w = class_view.warnings(ch)
+    return {"warnings": w} if w else {}

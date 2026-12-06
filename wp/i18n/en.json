@@ -1208,5 +1208,12 @@
  "xp.no_goal": "no goal set",
  "xp.total": "{total} xp",
  "reason.base_buff_not_equipment": "{values[0]} is a base buff: it lies at the base, never worn or held",
- "reason.professionalism_limit": "professionalism bought {values[0]} times of {values[1]} (the character level)"
+ "reason.professionalism_limit": "professionalism bought {values[0]} times of {values[1]} (the character level)",
+ "reason.transfer_over_max": "above the max: {values[0]} + {values[1]} > {values[2]}",
+ "reason.class_already_taken": "the class {values[0]} is already taken",
+ "reason.class_other": "the character already has the class {values[0]} (no multiclass)",
+ "rules.class.over_limit_spell_factor": "Spell price over the known limit (times)",
+ "reason.abilities_incomplete": "The sheet must keep all six abilities: missing {values[0]}",
+ "rules.class.over_limit_spell_factor.desc": "Koldun: a spell of a circle whose known spells reach the table number costs this many times more",
+ "tabs_page.catalogs.pack_kind.class_level": "Class levels"
 }

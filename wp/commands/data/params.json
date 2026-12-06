@@ -3,7 +3,7 @@
  "note": "Declared parameter kinds of the character commands (package 27 B, D29; wp/commands/params.py). A parameter not listed here takes its kind from its default in the signature (\"\" str, 0 int, False bool, () list). Kinds: str int number bool list map any intstr (a number or a formula text), record:<Class>, record (any record class), id:<set> (abilities abilities_opt damage_types sides sides_opt hand_sides slots saves), list:<kind>; ? at the end allows None. nonneg: count parameters that must be >= 0; signed: the commands where such a name may be negative. max_depth: nesting of a list / table parameter.",
  "max_depth": 50,
  "nonneg": ["n", "amount", "extra_bp", "other_heal", "damage", "projects", "class_skill_points", "metamagic", "cast_actions", "mana_cost", "penalty_balance", "remaining", "ticks", "ability_level", "to_level", "hp_roll", "feet", "target"],
- "signed": {"add_experience": ["amount"], "edit_experience_entry": ["amount"], "set_iterative_count": ["n"]},
+ "signed": {"add_experience": ["amount"], "edit_experience_entry": ["amount"], "set_iterative_count": ["n"], "transfer_pool_mana": ["amount"]},
  "commands": {
   "effect_add": {"form": "map?"},
   "effect_change": {"form": "map?", "index": "int"},
@@ -23,6 +23,7 @@
   "add_drive": {"level_notes": "map?"},
   "add_entry": {"record": "record?"},
   "add_pool": {"max": "intstr", "current": "int?"},
+  "gain_pool": {"amount": "intstr"},
   "add_status": {"status": "record:Status?", "ticks": "int?"},
   "add_template": {"template": "record:Template?"},
   "add_qualification_ability": {"effects": "list"},

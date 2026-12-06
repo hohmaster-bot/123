@@ -1,0 +1,89 @@
+"""The class of the character (package 45, RULES/classes.md; owner D-C1, D-C2). Computed on read (D6).
+
+view(ch): the class entry the character took (name, hit die, skill points text, proficiency, professionalism text and
+count), its abilities (the feats with the source class:<id>, in the order taken, with their class level and choice
+group), the formula numbers of those abilities (computed on the current sheet: level, stat modifiers, overload,
+professionalism, pool:<id> ...; a broken formula reads 0) and the warnings.
+warnings(ch): the app WARNS and never blocks (the GM polices it). Tuples of ids and numbers (journal safe):
+- ("group_over", group, taken, allowed): more options of a choice group than its pick hint allows at this level;
+- ("group_left", group, taken, allowed): fewer taken than allowed (a hint: N more may be picked);
+- ("below_level", ability id, min level, level): an option whose minimum level is above the character level;
+- ("needs", ability id, needed ability id): a prerequisite ability is not taken;
+- ("excludes", ability id, other ability id): an ability that takes the other away is held with it.
+A repeatable option (Izuchenie magii, Zona pomeh) taken again gets the id <id>_2, <id>_3 ...: every copy counts in its
+group; its needs / excludes compare the catalog ids (the copy suffix dropped).
+The class level is the character level (one class, no multiclass).
+"""
+from wp.catalog import class_catalog as ccat
+from wp.core import formula as fm
+from wp.model import classes as klass
+
+
+def class_feats(ch):
+    return tuple(f for f in ch.feats if f.source.startswith(ccat.SOURCE))
+
+
+def _value(ch, formula):
+    from wp.model import derived_view as dv
+    try:
+        return fm.evaluate(str(formula), dv.context(ch))
+    except (fm.FormulaError, TypeError, ValueError):
+        return 0
+
+
+def allowed(ch, pick):
+    """The pick hint of a group at the character level ("" = no limit: None)."""
+    return _value(ch, pick) if str(pick).strip() else None
+
+
+def groups(ch):
+    """{group: (taken, allowed)} of the class choice groups the character has options of."""
+    out = {}
+    for f in class_feats(ch):
+        if f.group:
+            taken, pick = out.get(f.group, (0, f.pick))
+            out[f.group] = (taken + 1, pick or f.pick)
+    return {g: (n, allowed(ch, p)) for g, (n, p) in out.items()}
+
+
+def warnings(ch):
+    out = []
+    for g, (taken, cap) in sorted(groups(ch).items()):
+        if cap is None:
+            continue
+        if taken > cap:
+            out.append(("group_over", g, taken, cap))
+        elif taken < cap:
+            out.append(("group_left", g, taken, cap))
+    have = {f.fid for f in ch.feats} | {base_id(f) for f in ch.feats}
+    for f in class_feats(ch):
+        if f.min_level and f.min_level > ch.level:
+            out.append(("below_level", f.fid, f.min_level, ch.level))
+        if f.needs and f.needs not in have:
+            out.append(("needs", f.fid, f.needs))
+        for x in f.excludes:
+            if x in have:
+                out.append(("excludes", f.fid, x))
+    return tuple(out)
+
+
+def base_id(f):
+    """The catalog id of a class ability (a repeated copy <id>_<n> -> <id>)."""
+    head, _, tail = f.fid.rpartition("_")
+    return head if f.source.startswith(ccat.SOURCE) and tail.isdigit() and head else f.fid
+
+
+def numbers(ch):
+    """((ability id, number id, name, value, formula, note), ...) of the class abilities, in the order taken."""
+    return tuple((f.fid, n.nid, n.name, _value(ch, n.formula), n.formula, n.note)
+                 for f in class_feats(ch) for n in f.numbers)
+
+
+def view(ch):
+    ci = klass.info(ch)
+    head = {} if ci is None else {"id": ci.cid, "name": ci.name, "hit_die": ci.hit_die, "skill_points": ci.skill_points,
+                                  "proficiency": ci.proficiency, "professionalism_text": ci.professionalism_text,
+                                  "typed_numbers": ci.typed_numbers, "spellbook": ci.spellbook}
+    return {"class": head, "professionalism": int(ch.professionalism),
+            "abilities": tuple((f.fid, f.title, f.class_level, f.group, f.text) for f in class_feats(ch)),
+            "groups": groups(ch), "numbers": numbers(ch), "warnings": warnings(ch)}

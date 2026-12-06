@@ -4,7 +4,8 @@ They stay the only mutation path (D5) and are journaled (kind "edit"). Ids never
 name field; a new record without an id gets one made by the program.
 
 - edit_sheet(**fields): any Character field except the journal and the collections below (numbers, flags, Pools,
-  PainProfile, RulesSettings, the slots / resources / save dicts...).
+  PainProfile, RulesSettings, the slots / resources / save dicts...). The abilities dict must keep the six
+  abilities (package 45: refused abilities_incomplete).
 - edit_ability(name, **fields): base / race / bonuses / damage / permanent of one ability.
 - edit_rules(**fields): fields of rules_settings.
 - add_entry(collection, record) / edit_entry(collection, oid, **fields) / remove_entry(collection, oid): one record of
@@ -89,6 +90,11 @@ def edit_sheet(ch, **fields):
         raise CommandError("use the collection / journal commands for: %s" % ", ".join(blocked), "not_a_sheet_value",
                            values=(", ".join(blocked),))
     new = _fields(ch, fields)
+    from wp.model.character import ABILITIES
+    gone = [a for a in ABILITIES if a not in new.abilities]   # package 45 (fuzz): the six abilities always stay
+    if gone:
+        raise CommandError("the sheet must keep every ability: %s" % ", ".join(gone), "abilities_incomplete",
+                           values=(", ".join(gone),))
     return commit(new, "edit_sheet", "edit: %s" % ", ".join(sorted(fields)))
 
 

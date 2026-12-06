@@ -999,5 +999,12 @@
  "xp.no_goal": "цель не задана",
  "xp.total": "{total} опыта",
  "reason.base_buff_not_equipment": "{values[0]} - базовый бафф: он лежит на базе, его нельзя надеть или взять в руки",
- "reason.professionalism_limit": "профессионализм куплен {values[0]} раз из {values[1]} (уровень персонажа)"
+ "reason.professionalism_limit": "профессионализм куплен {values[0]} раз из {values[1]} (уровень персонажа)",
+ "reason.transfer_over_max": "выше максимума: {values[0]} + {values[1]} > {values[2]}",
+ "reason.class_already_taken": "класс {values[0]} уже взят",
+ "reason.class_other": "у персонажа уже есть класс {values[0]} (мультикласса нет)",
+ "rules.class.over_limit_spell_factor": "Цена заклинания сверх лимита известных (раз)",
+ "reason.abilities_incomplete": "У листа должны остаться все шесть характеристик: нет {values[0]}",
+ "rules.class.over_limit_spell_factor.desc": "Колдун: заклинание круга, где известных уже столько, сколько в таблице, стоит дороже во столько раз",
+ "tabs_page.catalogs.pack_kind.class_level": "Уровни классов"
 }

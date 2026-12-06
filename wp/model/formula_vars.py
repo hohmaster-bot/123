@@ -19,6 +19,8 @@ COND = "cond:"
 MANUAL = "manual:"
 AND = "&"
 TAGGED = fm.TAGGED + ":"
+POOL = fm.POOL + ":"
+PROFESSIONALISM = "professionalism"
 _BUSY = []                             # (id(ch), key) being computed: a second read inside is a cycle -> 0
 
 
@@ -38,6 +40,11 @@ def tagged_base_slots(ch, tag):
     """Base slots taken by the items with the tag lying at the base (Item.base_slot_cost; decision 13)."""
     from wp.model import sheet_numbers as sn
     return sum(int(it.base_slot_cost) for it in sn.at_base(ch) if tag in tuple(getattr(it, "tags", ())))
+
+
+def pool_current(ch, pid):
+    """The current of a character pool (package 45: Otstupnik SR = 10 + pool:unstable); 0 when there is none."""
+    return next((max(0, int(p.current)) for p in ch.pools if p.pid == pid), 0)
 
 
 def _sheet(key):
@@ -128,6 +135,10 @@ class Context(dict):
             return bool(guarded(ch, key, lambda c: condition(c, cid)))
         if key.startswith(TAGGED):
             return tagged_base_slots(ch, key[len(TAGGED):])
+        if key.startswith(POOL):               # package 45: pool:<id> = the current of the pool (0 if none)
+            return pool_current(ch, key[len(POOL):])
+        if key == PROFESSIONALISM:
+            return int(getattr(ch, "professionalism", 0))
         fn = _sheet(key)
         if fn is not None:
             return guarded(ch, key, fn)

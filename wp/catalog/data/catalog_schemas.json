@@ -142,10 +142,13 @@
    {"name": "hit_die", "type": "int"}, {"name": "bab_growth", "type": "str", "allowed": ["good", "medium", "poor"]},
    {"name": "saves", "type": "dict"}, {"name": "class_skills", "type": "list"}, {"name": "spellbook", "type": "bool"},
    {"name": "divine", "type": "bool"}, {"name": "spell_failure_mode", "type": "str", "allowed": ["", "cancel", "zero_balance"]},
-   {"name": "own_professionalism", "type": "bool"}, {"name": "notes", "type": "str"}
+   {"name": "own_professionalism", "type": "bool"}, {"name": "notes", "type": "str"},
+   {"name": "typed_numbers", "type": "bool"}, {"name": "skill_points", "type": "str"}, {"name": "proficiency", "type": "str"},
+   {"name": "professionalism_text", "type": "str"}, {"name": "module", "type": "str"}, {"name": "name_en", "type": "str"},
+   {"name": "text", "type": "str"}, {"name": "spells_known", "type": "dict"}
   ],
   "packs": [
-   {"name": "pack_kind", "type": "str", "required": true}, {"name": "entries", "type": "list", "required": true},
+   {"name": "pack_kind", "type": "str", "required": true, "allowed": ["race", "class_level"]}, {"name": "entries", "type": "list", "required": true},
    {"name": "module", "type": "str"}, {"name": "name_en", "type": "str"}
   ],
   "race_abilities": [
@@ -157,18 +160,29 @@
    {"name": "quirks", "type": "list"}, {"name": "languages", "type": "list"}, {"name": "speed", "type": "int"},
    {"name": "type_tags", "type": "list"}
   ],
+  "class_abilities": [
+   {"name": "class", "type": "str", "required": true}, {"name": "name_en", "type": "str"}, {"name": "text", "type": "str"},
+   {"name": "price", "type": "int"}, {"name": "needs", "type": "str"}, {"name": "effects", "type": "list"},
+   {"name": "triggers", "type": "list"}, {"name": "usage", "type": "dict"}, {"name": "rerolls", "type": "list"},
+   {"name": "grants_feats", "type": "list"}, {"name": "held_by", "type": "str"}, {"name": "module", "type": "str"},
+   {"name": "statuses", "type": "list"}, {"name": "pools", "type": "list"}, {"name": "quirks", "type": "list"},
+   {"name": "level", "type": "int"}, {"name": "group", "type": "str"}, {"name": "pick", "type": "str"},
+   {"name": "min_level", "type": "int"}, {"name": "numbers", "type": "list"},
+   {"name": "excludes", "type": "list"}, {"name": "repeatable", "type": "bool"}
+  ],
   "trainings": [
    {"name": "module", "type": "str", "required": true}, {"name": "price", "type": "any", "required": true},
    {"name": "repeatable", "type": "bool"}, {"name": "limit", "type": "any"}, {"name": "effects", "type": "list"},
    {"name": "unlock", "type": "str"}, {"name": "text", "type": "str"}
   ]
  },
- "take_note": "Package 39 (owner decision 5, D38): the kinds a character can take from the catalog (Buy / Add); price = the entry field of the price in training points (no field = no price: Buy is greyed, Add only). Package 40 (decision 3): packs are taken by pack_buy / pack_add (the sum of the prices of their entries); the kind races is retired (a race is a free name, a race pack sets it). Package 42 P4 (Q304): weapons, armor and shields are taken as inventory items with their stored fields (no weapon group mechanics; no training price: money is narrative, Add only), spells into the spell list (price_rule learn_spell: Buy pays the new spell price of the training rules, 20 + 10 * circle^2 with the book discount).",
+ "take_note": "Package 39 (owner decision 5, D38): the kinds a character can take from the catalog (Buy / Add); price = the entry field of the price in training points (no field = no price: Buy is greyed, Add only). Package 40 (decision 3): packs are taken by pack_buy / pack_add (the sum of the prices of their entries); the kind races is retired (a race is a free name, a race pack sets it). Package 42 P4 (Q304): weapons, armor and shields are taken as inventory items with their stored fields (no weapon group mechanics; no training price: money is narrative, Add only), spells into the spell list (price_rule learn_spell: Buy pays the new spell price of the training rules, 20 + 10 * circle^2 with the book discount). Package 45 (RULES/classes.md): classes (the class of the character, no price: Add or a class level pack) and class_abilities (the shipped class abilities have no price: Add only; the app warns about choice groups, minimum levels and needs, never blocks).",
  "filters_note": "Package 42 P5: extra filters of the catalog window per kind: entry fields whose values (a list field: each item) become a chooser (All + the values found in the entries). Generic: another kind only adds a line (the future spell database: circle and class).",
- "filters": {"spells": ["circle", "classes"]},
+ "filters": {"spells": ["circle", "classes"], "class_abilities": ["class", "group", "level"]},
  "take": {
   "feats": {"price": "cost"}, "race_abilities": {"price": "price"}, "trainings": {"price": "price"},
   "items": {}, "statuses": {}, "skills": {}, "packs": {},
-  "weapons": {}, "armor_shields": {}, "spells": {"price_rule": "learn_spell"}
+  "weapons": {}, "armor_shields": {}, "spells": {"price_rule": "learn_spell"},
+  "classes": {}, "class_abilities": {"price": "price"}
  }
 }

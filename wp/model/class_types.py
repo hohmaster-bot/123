@@ -6,6 +6,8 @@ QualificationAbility: a "qualification ability" of an item (package 43 P4, owner
 package 25 D): its text is always shown; it acts at its LEVEL once the item's qualification of that level is bought, only
 while the item is worn or held, independently of the item's activation tabs (wp/model/items.py).
 SpellDamage: one damage component of a spell (no dice rolled by the app).
+ClassNumber: a named number a class ability shows (package 45, RULES/classes.md D-C1 "formula numbers"): a formula over
+the sheet (level, stat modifiers, overload, professionalism, pool:<id> ...), computed on read, never stored.
 """
 from dataclasses import dataclass, field
 from typing import Dict, Tuple
@@ -32,9 +34,24 @@ class ClassInfo:
     spell_failure_mode: str = ""       # "" = by the divine flag
     own_professionalism: bool = False  # the class has its own professionalism: the 300 option is refused
     notes: str = ""
+    # package 45 (RULES/classes.md, owner D-C1): the class catalog of the owner texts
+    typed_numbers: bool = False        # BAB / saves / mana are typed by the player (no level tables, D-C1)
+    skill_points: str = ""             # text formula, e.g. "2 + Int"
+    proficiency: str = ""              # weapon / armor proficiency text
+    professionalism_text: str = ""     # the class professionalism text (its numbers are class numbers)
+    module: str = ""
+    spells_known: Dict[str, Tuple[int, ...]] = field(default_factory=dict)   # level -> known spells per circle 0..9
 
     def __post_init__(self):
-        freeze_fields(self, ("saves",))
+        freeze_fields(self, ("saves", "spells_known"))
+
+
+@dataclass(frozen=True)
+class ClassNumber:
+    nid: str
+    name: str = ""
+    formula: str = "0"                 # wp/core/formula.py; a broken formula reads 0 (views never raise)
+    note: str = ""
 
 
 @dataclass(frozen=True)

@@ -231,6 +231,13 @@ def race(ch, session=None):
     return races.view(ch)
 
 
+def class_(ch, session=None):
+    """The class of the character (package 45, model/class_view.py): the class entry, its abilities, the formula
+    numbers and the warnings (choice groups, minimum levels, needs: warn, never block)."""
+    from wp.model import class_view
+    return class_view.view(ch)
+
+
 def situational(ch, session=None):
     """{sheet number: ((value, text, source), ...)} of the situational bonuses (package 36, decision 8)."""
     from wp.model import situational as sit
@@ -277,6 +284,6 @@ VIEWS = {"resources": resources, "combat": combat, "defense": defense, "attacks"
          "items": items, "statuses": statuses, "skills": skills, "rest": rest, "log": log, "notebook": notebook,
          "training": training, "settings": settings, "catalogs": catalogs, "sheet": sheet, "spells": spells,
          "injuries": injuries, "editor": editor, "sources": sources_view,
-         "situational": situational, "race": race, "effect_targets": effect_targets,
+         "situational": situational, "race": race, "class": class_, "effect_targets": effect_targets,
          "trainings": trainings, "links": links, "rerolls": rerolls}
 PARAMS = {"log": ("tail",), "items": ("doll_view",), "sources": ("number",), "catalogs": ("source", "kind", "text")}

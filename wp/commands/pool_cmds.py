@@ -27,7 +27,8 @@ def _check(p):
     if p.restore not in RESTORES:
         raise CommandError("restore must be one of %s" % ", ".join(RESTORES), "restore_must_one", values=", ".join(RESTORES))
     try:
-        fx.validate(p.max)             # a number or a formula (package 14 C)
+        if not pv.counter(p):          # package 45: "" = a counter without a max
+            fx.validate(p.max)         # a number or a formula (package 14 C)
     except fm.FormulaError as e:
         raise CommandError("bad pool max formula %r: %s" % (p.max, e), "bad_pool_max_formula", values=(p.max, e))
     if (not isinstance(p.max, str) and p.max < 0) or p.current < 0:
@@ -98,3 +99,45 @@ def restore_pool(ch, pid=""):
         raise CommandError("restoring %s is blocked by %s" % (p.name, ", ".join(blk.restore_block_reasons(ch, "pool:" + pid))), "restoring_blocked", values=(p.name, ", ".join(blk.restore_block_reasons(ch, "pool:" + pid))))
     m = max(p.current, pv.max_of(ch, p))   # an over-max value is not lowered
     return commit(_put(ch, replace(p, current=m)), "restore_pool", "%s restored to %d" % (p.name, m))
+
+
+@command
+def gain_pool(ch, pid="", amount="1"):
+    """Package 45 (Otstupnik "once a day restore Int mod"): add an amount (a number or a formula over the sheet, e.g.
+    "int_mod"; read now) to the current of a pool, up to its max (an over-max value is not lowered); refused while a
+    block_restore covers the pool; a negative amount counts 0; a counter (max "") just grows."""
+    p = _find(ch, pid)
+    if blk.restore_blocked(ch, "pool:" + pid):
+        raise CommandError("restoring %s is blocked by %s" % (p.name, ", ".join(blk.restore_block_reasons(ch, "pool:" + pid))), "restoring_blocked", values=(p.name, ", ".join(blk.restore_block_reasons(ch, "pool:" + pid))))
+    try:
+        fx.validate(amount)
+    except fm.FormulaError as e:
+        raise CommandError("bad amount %r: %s" % (amount, e), "bad_pool_max_formula", values=(amount, e))
+    n = max(0, fx.safe_value(amount, ch))
+    have, top = pv.current(ch, p), pv.max_of(ch, p)
+    new = have + n if pv.counter(p) else max(have, min(top, have + n))      # a counter has no max
+    return commit(_put(ch, replace(p, current=new)), "gain_pool", "%s +%d -> %d" % (p.name, new - have, new),
+                  {"gained": new - have})
+
+
+@command
+def transfer_pool_mana(ch, pid="", amount=0):
+    """Package 45 (Otstupnik, owner text: an action moves any amount of free mana into the unstable energy and back):
+    amount > 0 moves mana into the pool, amount < 0 moves the pool back into mana. Refused when the source has less,
+    or the target would go above its max (assumption Q335)."""
+    from wp.model import derived_view as dv
+    p = _find(ch, pid)
+    n = int(amount)
+    mana = dv.mana_pool(ch)
+    have, top = pv.current(ch, p), pv.max_of(ch, p)
+    if n == 0:
+        raise CommandError("nothing to move", "out_of_range", values=(n, None, None))
+    src_have, dst_have, dst_max = (mana.current, have, top) if n > 0 else (have, mana.current, mana.max)
+    if src_have < abs(n):
+        raise CommandError("not enough: need %d, have %d" % (abs(n), src_have), "not_enough_need_have",
+                           values=("mana" if n > 0 else p.name, abs(n), src_have))
+    if dst_have + abs(n) > dst_max:
+        raise CommandError("above the max: %d + %d > %d" % (dst_have, abs(n), dst_max), "transfer_over_max",
+                           values=(dst_have, abs(n), dst_max))
+    new = replace(_put(ch, replace(p, current=have + n)), mana=replace(ch.mana, current=ch.mana.current - n))
+    return commit(new, "transfer_pool_mana", "mana %+d, %s %+d" % (-n, p.name, n), {"moved": n})

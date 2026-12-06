@@ -19,7 +19,8 @@ from wp.core import training as tr
 from wp.model import trainings as trn
 
 RACE = "race"
-SKIPPED = ("feat_already_sheet", "skill_already_sheet")
+CLASS_LEVEL = "class_level"            # package 45: "<Class> level N" packs (RULES/classes.md)
+SKIPPED = ("feat_already_sheet", "skill_already_sheet", "class_already_taken")
 
 
 def _parts(pack, entries):
@@ -67,7 +68,7 @@ def _take(ch, pack, entries, grants, check):
 def pack_add(ch, pack=None, entries=(), grants=()):
     new, added, skipped, _ = _take(ch, pack, entries, grants, False)
     return commit(new, "pack_add", "pack %s: %d added free" % (pack["id"], len(added)),
-                  {"id": pack["id"], "added": added, "skipped": skipped, "price": tk.FREE})
+                  dict({"id": pack["id"], "added": added, "skipped": skipped, "price": tk.FREE}, **_warned(new, pack)))
 
 
 @command
@@ -78,4 +79,9 @@ def pack_buy(ch, pack=None, entries=(), grants=()):
     except ValueError as err:
         raise CommandError(str(err), "rule_refused")
     return commit(replace(new, training=left), "pack_buy", "pack %s: %d for %d" % (pack["id"], len(added), cost),
-                  {"id": pack["id"], "added": added, "skipped": skipped, "cost": cost})
+                  dict({"id": pack["id"], "added": added, "skipped": skipped, "cost": cost}, **_warned(new, pack)))
+
+
+def _warned(ch, pack):
+    """Package 45: a class level pack lists the class warnings (never blocks)."""
+    return tk._warned(ch, "class_abilities") if pack.get("pack_kind") == CLASS_LEVEL else {}

@@ -21,6 +21,7 @@ from wp.core.effects import OneShot, Status
 from wp.core.triggers import Trigger
 from wp.model import race_languages as rl
 from wp.model.character import Feat, ResourcePool, Usage
+from wp.model.class_types import ClassNumber
 from wp.model.notebook import Quirk
 
 SOURCE = "race:"
@@ -57,46 +58,58 @@ def _usage(a):
     return Usage(charges_max=n, charges_current=n, recharge=u.get("recharge", "manual"))
 
 
-def ability_feat(rid, a):
-    return Feat(fid=a["id"], title=a.get("name", a["id"]), source=source_of(rid), cost=int(a.get("price", 0)),
-                effects=_effects(a), triggers=_triggers(a), text=a.get("text", ""), needs=a.get("needs", ""),
-                held_by=a.get("held_by", ""), usage=_usage(a), rerolls=rr.from_data(a.get("rerolls")),
-                type_tags=tuple(a.get("type_tags", ())))
+def _numbers(a):
+    """The formula numbers of a class ability (package 45): ClassNumber records."""
+    return tuple(ClassNumber(n["id"], n.get("name", n["id"]), str(n.get("formula", "0")), n.get("note", ""))
+                 for n in a.get("numbers", ()))
 
 
-def _status(rid, d):
+def ability_feat(rid, a, source=None):
+    """The feat of a race ability; package 45: a class ability too (source class:<id>, with its choice group, pick
+    hint, minimum level, class level and formula numbers)."""
+    return Feat(fid=a["id"], title=a.get("name", a["id"]), source=source or source_of(rid),
+                cost=int(a.get("price", 0)), effects=_effects(a), triggers=_triggers(a), text=a.get("text", ""),
+                needs=a.get("needs", ""), held_by=a.get("held_by", ""), usage=_usage(a),
+                rerolls=rr.from_data(a.get("rerolls")), type_tags=tuple(a.get("type_tags", ())),
+                group=str(a.get("group", "")), pick=str(a.get("pick", "")), min_level=int(a.get("min_level", 0)),
+                class_level=int(a.get("level", 0)), numbers=_numbers(a), excludes=tuple(a.get("excludes", ())))
+
+
+def _status(rid, d, source=None):
     charges = d.get("charges")
     extra = {k: d[k] for k in STATUS_FIELDS if k in d}
     if "one_shot" in d:                # e.g. 2 temp HP for one tick (Heavy swing, package 37)
         extra["one_shot"] = tuple(OneShot(o["resource"], int(o["amount"])) for o in d["one_shot"])
-    return Status(name=d.get("name", d["id"]), sid=d["id"], effects=_effects(d), active=False, source=source_of(rid),
+    return Status(name=d.get("name", d["id"]), sid=d["id"], effects=_effects(d), active=False,
+                  source=source or source_of(rid),
                   duration=d.get("duration", "infinite"), note=d.get("text", ""), triggers=_triggers(d),
                   charges=Pool(int(charges), int(charges)) if charges else None,
                   rerolls=rr.from_data(d.get("rerolls")), **extra)
 
 
-def _pool(rid, p):
+def _pool(rid, p, source=None):
     return ResourcePool(p["id"], p.get("name", p["id"]), p.get("max", 0), int(p.get("current", 0)),
-                        p.get("restore", "manual"), source_of(rid))
+                        p.get("restore", "manual"), source or source_of(rid))
 
 
-def _quirk(rid, q):
-    return Quirk(q["id"], q.get("name", q["id"]), text=q.get("text", ""), effects=_effects(q), source=source_of(rid),
-                 rerolls=rr.from_data(q.get("rerolls")))
+def _quirk(rid, q, source=None):
+    return Quirk(q["id"], q.get("name", q["id"]), text=q.get("text", ""), effects=_effects(q),
+                 source=source or source_of(rid), rerolls=rr.from_data(q.get("rerolls")))
 
 
-def take_ability(ch, rid, a, cost=None):
+def take_ability(ch, rid, a, cost=None, source=None):
     """The character with one race ability taken (package 40, owner decision 2): the ability feat (source race:<rid>)
     and everything the ability carries: its statuses, pools, quirks (source race:<rid>), languages, the speed (a base
     ability "<race>: speed") and its type tags. A record whose id the character already has is not added twice.
-    The feat lists what it added (Feat.brought) so removing it (package 40 P4) takes exactly that away."""
-    feat = ability_feat(rid, a)
+    The feat lists what it added (Feat.brought) so removing it (package 40 P4) takes exactly that away.
+    Package 45: a class ability is taken the same way with source = "class:<class id>"."""
+    feat = ability_feat(rid, a, source)
     if cost is not None:
         feat = replace(feat, cost=cost)
     brought, fields = [], {}
     for coll, key, make in (("statuses", "sid", _status), ("pools", "pid", _pool), ("quirks", "kid", _quirk)):
         have = {getattr(r, key) for r in getattr(ch, coll)}
-        new = tuple(r for r in (make(rid, d) for d in a.get(coll, ())) if getattr(r, key) not in have)
+        new = tuple(r for r in (make(rid, d, source) for d in a.get(coll, ())) if getattr(r, key) not in have)
         brought += ["%s:%s" % (coll, getattr(r, key)) for r in new]
         fields[coll] = getattr(ch, coll) + new
     langs = rl.languages(a.get("languages", ()), ch.languages)

@@ -28,7 +28,7 @@ from wp.core.skills import Skill
 from wp.core.statuses import NegativeTraits
 from wp.core.weapons import Pick, Weapon
 from wp.model import ids
-from wp.model.class_types import ClassInfo, QualificationAbility, SpellDamage
+from wp.model.class_types import ClassInfo, ClassNumber, QualificationAbility, SpellDamage
 from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
 from wp.model.notebook import Court, Drive, Lens, Quest, Quirk, Story
@@ -69,7 +69,7 @@ _TYPES = {cls.__name__: cls for cls in (
     NegativeTraits, Pick, Weapon, Ability, AttackRecord, Character, Feat, Item, Language, LogEntry, Maneuver,
     ResourcePool, RulesSettings, Seed, Spell, SpellUpgrade, Usage, WeaponEntry,
     Court, Drive, Lens, Quest, Quirk, Story, Template, ClassInfo, QualificationAbility, SpellDamage, XpEntry, LevelRecord, SourceRow,
-    Trigger, TriggerNote, TrainingTaken, Reroll)}
+    Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber)}
 
 
 class StorageError(Exception):

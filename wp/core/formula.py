@@ -8,7 +8,9 @@ parentheses, functions min(a, b, ...), max(a, b, ...), floor(x).
 Variables (VARIABLES): level (also lvl), str_mod, dex_mod, con_mod, int_mod, wis_mod, cha_mod, bab; package 36
 (owner decision 12): the sheet numbers SHEET_VARIABLES (hp_max, mana_max, base_slots, pain, morale, balance_max,
 spirit_max, bp_max, comfort_max) and tagged_base_slots:<tag> (the base slots taken by the items with that tag lying at
-the base). The values come from the caller (wp/model/formula_vars.py reads them from the real derived numbers).
+the base). Package 45 (class abilities): overload (the current overload), professionalism (the purchases count) and
+pool:<id> (the CURRENT value of a character pool, e.g. pool:unstable). The values come from the caller
+(wp/model/formula_vars.py reads them from the real derived numbers).
 validate(expr) raises FormulaError with a clear reason; evaluate(expr, values) returns an int.
 """
 import math
@@ -16,9 +18,11 @@ from fractions import Fraction
 
 SHEET_VARIABLES = ("hp_max", "mana_max", "base_slots", "pain", "morale", "balance_max", "spirit_max", "bp_max",
                    "comfort_max")
-VARIABLES = ("level", "lvl", "str_mod", "dex_mod", "con_mod", "int_mod", "wis_mod", "cha_mod", "bab", "stacks") + \
-    SHEET_VARIABLES
+VARIABLES = ("level", "lvl", "str_mod", "dex_mod", "con_mod", "int_mod", "wis_mod", "cha_mod", "bab", "stacks",
+             "overload", "professionalism") + SHEET_VARIABLES
 TAGGED = "tagged_base_slots"           # "tagged_base_slots:trophy" (package 36, decision 13)
+POOL = "pool"                          # "pool:unstable": the current of a character pool (package 45)
+PREFIXED = (TAGGED, POOL)
 FUNCTIONS = ("min", "max", "floor")
 MAX_LENGTH = 200
 
@@ -51,12 +55,12 @@ def _tokens(text):
             while j < len(text) and ((text[j].isascii() and text[j].isalnum()) or text[j] == "_"):
                 j += 1
             name = text[i:j]
-            if name == TAGGED and j < len(text) and text[j] == ":":     # the tag after the colon
+            if name in PREFIXED and j < len(text) and text[j] == ":":     # the tag / pool id after the colon
                 k = j + 1
                 while k < len(text) and ((text[k].isascii() and text[k].isalnum()) or text[k] in "_-"):
                     k += 1
                 if k == j + 1:
-                    raise FormulaError("tagged_base_slots needs a tag: tagged_base_slots:<tag>")
+                    raise FormulaError("%s needs an id: %s:<id>" % (name, name))
                 name, j = text[i:k], k
             out.append(("name", name))
             i = j
@@ -140,8 +144,9 @@ class _Parser:
                         raise FormulaError("floor takes one value")
                     return Fraction(math.floor(args[0]))
                 return min(args) if val == "min" else max(args)
-            if val not in VARIABLES and not val.startswith(TAGGED + ":"):
-                raise FormulaError("unknown variable %r (allowed: %s)" % (val, ", ".join(VARIABLES + (TAGGED + ":<tag>",))))
+            if val not in VARIABLES and not any(val.startswith(p + ":") for p in PREFIXED):
+                raise FormulaError("unknown variable %r (allowed: %s)" % (val, ", ".join(
+                    VARIABLES + (TAGGED + ":<tag>", POOL + ":<id>"))))
             return Fraction(int(self.values.get("level" if val == "lvl" else val, 0) or 0))
         raise FormulaError("unexpected end" if kind is None else "unexpected %r" % (val,))
 

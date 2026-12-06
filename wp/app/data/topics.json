@@ -53,6 +53,9 @@
   ],
   "add_pool": [
    "resources",
+   "class",
+   "sheet",
+   "defense",
    "log"
   ],
   "add_skill": [
@@ -83,6 +86,7 @@
    "spells",
    "statuses",
    "training",
+   "class",
    "log"
   ],
   "attention_to_base_points": [
@@ -149,6 +153,7 @@
   "buy_professionalism": [
    "skills",
    "training",
+   "class",
    "log"
   ],
   "buy_reaction": [
@@ -282,6 +287,9 @@
   ],
   "edit_pool": [
    "resources",
+   "class",
+   "sheet",
+   "defense",
    "log"
   ],
   "edit_rules": [
@@ -429,6 +437,9 @@
   "remove_pool": [
    "resources",
    "statuses",
+   "class",
+   "sheet",
+   "defense",
    "log"
   ],
   "remove_status": [
@@ -498,6 +509,9 @@
   ],
   "restore_pool": [
    "resources",
+   "class",
+   "sheet",
+   "defense",
    "log"
   ],
   "restore_reactions": [
@@ -733,6 +747,9 @@
   ],
   "spend_pool": [
    "resources",
+   "class",
+   "sheet",
+   "defense",
    "log"
   ],
   "spend_reaction": [
@@ -834,6 +851,21 @@
   ],
   "remove_taken": [
    "all"
+  ],
+  "gain_pool": [
+   "resources",
+   "class",
+   "sheet",
+   "defense",
+   "log"
+  ],
+  "transfer_pool_mana": [
+   "resources",
+   "class",
+   "sheet",
+   "defense",
+   "spells",
+   "log"
   ]
  }
 }

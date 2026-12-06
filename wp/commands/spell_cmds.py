@@ -8,6 +8,7 @@ from wp.core import training as tr
 from wp.model import ids
 from wp.model import sheet_targets as stg
 from wp.model.character import Spell, SpellUpgrade
+from wp.rules_data import rules as rd
 
 CIRCLES = mg.CIRCLES               # circles 0-9 (classes_magic.md, package 16 B)
 
@@ -22,11 +23,16 @@ def _pay(ch, cost, source):
 def new_spell_price(ch, circle, discount=None):
     """The training price of a new spell (training.md): 20 + 10 * circle^2, half with a book / teacher / scroll
     (default: the class spellbook flag, package 25 B), minus the effects spell_price_discount; also the catalog Buy of
-    a spell (package 42 P4)."""
+    a spell (package 42 P4). Package 45 (Koldun): with a class table of known spells, a spell of a circle whose known
+    spells already reach the table number at the character level costs double (assumption Q336: the final price x2)."""
+    from wp.model import classes as klass
     if discount is None:
-        from wp.model import classes as klass
         discount = klass.spellbook(ch)
-    return tr.spell_cost(circle, bool(discount), stg.value(ch, "spell_price_discount"))
+    cost = tr.spell_cost(circle, bool(discount), stg.value(ch, "spell_price_discount"))
+    limit = klass.spells_known_limit(ch, circle)
+    if limit is not None and sum(1 for s in ch.spells if s.circle == int(circle)) >= limit:
+        cost *= int(rd.const("class.over_limit_spell_factor", ch))
+    return cost
 
 
 @command
