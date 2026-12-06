@@ -6,8 +6,8 @@ Q117 base buffs; Q286 Heavy swing / Dragon tail until the next turn with refresh
 D44; the skill family sub-skill on Add / Buy). Last report: `Wp_claude/tests/PACKAGE44_REPORT.md`.
 
 ## Tests (last run in package 44)
-- `python Wp_claude/tests/run_all.py`: see the "Final" line of PACKAGE44_REPORT.md.
-- `python Wp_claude/tests/break_check.py`: see the "Final" line of PACKAGE44_REPORT.md.
+- `python Wp_claude/tests/run_all.py`: suites 149, passed 149, failed 0.
+- `python Wp_claude/tests/break_check.py`: entries 734, caught 734, missed 0.
 - UI suites tests/ui/*.py run headless inside run_all (skipped without PySide6); screenshots tests/ui_shots/.
 - Legacy baseline (separate): 105 examples, 69 pass, 17 fail, 19 not built (BASELINE_REPORT.md).
 

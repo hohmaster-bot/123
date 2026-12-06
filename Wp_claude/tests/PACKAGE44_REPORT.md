@@ -14,8 +14,8 @@ text are written as open questions (Q330 and later).
   - CLAUDE.md: the archive is not read in normal work; an entry is found by id only when the owner asks.
 - P2 (the derived_view split; owner decisions 3 and 2):
   - wp/model/derived_view.py (478 lines) -> the item part (picks, works, worn / held lists, ItemView, item_view,
-    armor / shield / touch values, proficiency, item_effects) moved to the new wp/model/item_view.py (204 lines);
-    derived_view (now 199 lines) re-exports every name; no behaviour change, all hand numbers unchanged (own commit).
+    armor / shield / touch values, proficiency, item_effects) moved to the new wp/model/item_view.py (204 lines;
+    206 after P2); derived_view (now 293 lines) re-exports every name; no behaviour change, all hand numbers unchanged (own commit).
   - Decision 3 (Q117): new Item.base_buff (catalog field, schema, item form field "Бафф базы"); only a base buff at
     the base gives its acting tab (sheet_numbers.base_buffs, used by the item effects and the blocks); weapons, armor,
     activated and slot items at the base give nothing. The shipped sample item "Strong" (10 base slots, +2 Str,
@@ -46,6 +46,13 @@ text are written as open questions (Q330 and later).
     so its buttons are not greyed.
   - Tests: new ui/test_p44d (Add asks; refused without a name; air + water = two sub-skills; the same name twice
     refused; Buy asks too; only a family asks). Breaks: 3 new (p44-sub-*); p39-ui-take retargeted.
+- P5 (docs): Q117 and Q286 moved word for word to ARCH/questions_archive.md "Moved in package 44"; decision_log: the
+  bulk confirmation, Q117 and Q286 closed; D44 (the status damage dice, Item.base_buff, Status.refresh_on_reuse);
+  ARCH/history.md, ROADMAP.md (the status dice no longer a future item; the derived_view split done), STATUS.md;
+  TRANSLATION_TODO.md regenerated (tools/i18n_report.py: the new catalog field labels catalog.field.base_buff /
+  refresh_on_reuse / per_tick_dice wait for a Russian text), the view contract regenerated (unchanged: the new
+  fields are inside nested records), the review pack rebuilt. No screenshots: the UI changes are a form field, a
+  hover line and a standard text dialog (checked by ui/test_p44c, test_p44d).
 
 ## Tests and breaks
 - P1: run_all: suites 145, passed 145, failed 0. break_check: no entry changed (docs only; none run).
@@ -55,6 +62,9 @@ text are written as open questions (Q330 and later).
 - P3: run_all: suites 148, passed 148, failed 0. break_check p44-dice + p30-status-note + p44-refresh-field: entries
   11, caught 11, missed 0.
 - P4: run_all: suites 149, passed 149, failed 0. break_check p44-sub + p39-ui-take: entries 4, caught 4, missed 0.
+- P5: run_all: suites 149, passed 149, failed 0 (docs only).
+- Final (the whole package): run_all: suites 149, passed 149, failed 0. break_check (full run, once at the end,
+  Q314): entries 734, caught 734, missed 0.
 
 ## Changes to old rules
 - P1: none (docs only).
@@ -66,6 +76,7 @@ text are written as open questions (Q330 and later).
   built yet"); ARCH/mechanisms.md "Statuses and ticks".
 - P4: none (RULES/skills.md already says a family asks the sub-skill name on adding); ARCH/mechanisms.md "Catalog
   kinds sources Buy Add packs".
+- P5: none (docs: decision_log, D44, archive).
 
 ## Assumptions
 - P1: none new. The set moved = the ids of the package 43 grouped table (its 174) - Q117 - Q286 + Q326-Q329 = 176.
@@ -76,6 +87,7 @@ text are written as open questions (Q330 and later).
   the journal only; the hover shows the text, the Sources dialog nothing new; unseeded random unless a test sets one).
 - P4: Q332 (the dialog on the click, the probe dry run, the name trimmed, empty -> refused, Buy still refused for a
   skill: no catalog price).
+- P5: none new.
 
 ## Open questions (ids)
 - P1: none new. OPEN_QUESTIONS.md size: before 57308 bytes, 189 entries; after P1 7159 bytes, 13 entries.
@@ -83,3 +95,13 @@ text are written as open questions (Q330 and later).
 - P2: new Q330; Q117 and Q286 decided by the owner (closed in P5).
 - P3: new Q331.
 - P4: new Q332.
+- P5: closed Q117 (owner decision 3) and Q286 (owner decision 2), moved to ARCH/questions_archive.md; new in the
+  package: Q330, Q331, Q332.
+
+### OPEN_QUESTIONS.md size before / after
+| file | bytes before | bytes after | entries before | entries after |
+|---|---|---|---|---|
+| OPEN_QUESTIONS.md | 57308 | 8866 | 189 | 14 |
+| ARCH/questions_archive.md | 5553 | 61732 | 9 sections | + 2 sections (bulk 176, package 44 2) |
+
+Open now (14): Q102, Q105, Q150, Q303, Q309, Q313, Q314, Q315, Q317, Q321, Q323, Q330, Q331, Q332.
