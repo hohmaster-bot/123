@@ -393,7 +393,7 @@ class Character:
     actions_current: Optional[int] = None     # actions left this turn; None = all (package 26 A)
     seeds: Tuple[Seed, ...] = ()
     spells: Tuple[Spell, ...] = ()
-    professionalism_bought: bool = False   # the 300-point professionalism option (package 15, Q29)
+    professionalism: int = 0           # professionalism purchases (package 45, owner Q105: at most <level> times)
     shield_grade: str = "none"
     armor_grade: str = "none"
     training: int = rd.default("training.start")

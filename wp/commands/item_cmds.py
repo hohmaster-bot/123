@@ -20,7 +20,11 @@ def _put(ch, item):
 
 
 def check_wearable(ch, it):
-    """Armor or a shield at item HP 0 / destroyed cannot be put on (gear.md [OWNER pkg 7])."""
+    """Armor or a shield at item HP 0 / destroyed cannot be put on (gear.md [OWNER pkg 7]). A base buff is not an
+    equipment item (package 45, owner Q330): it is never worn or held, it takes base slots only."""
+    if it.base_buff:
+        raise CommandError("%s is a base buff: it lies at the base, never worn or held" % it.name,
+                           "base_buff_not_equipment", values=(it.name,))
     if itm.defensive(it) and not dv.works(ch, it):
         raise CommandError("%s cannot be put on: item HP %d (%s)" % (
             it.name, itm.hp_current(it), "destroyed" if it.destroyed else "repair it first"), "cannot_put_item_hp", values=(

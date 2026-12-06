@@ -667,7 +667,6 @@
  "reason.penalty_paid_balance_must": "penalty paid with balance must be 0..{values[0]}",
  "reason.pool_needs_name": "a pool needs a name",
  "reason.pool_values_cannot_negative": "pool values cannot be negative",
- "reason.professionalism_already_bought": "professionalism is already bought",
  "reason.professionalism_needs_class_least": "professionalism needs a class with at least 2 skill points",
  "reason.profile_active": "the active {values[0]} profile cannot be deleted: switch first",
  "reason.qualification_above_top": "{values[0]} has no qualification {values[1]} (the highest is {values[2]})",
@@ -1207,5 +1206,7 @@
  "xp.goal": "to next level: {goal}",
  "xp.log": "Experience log",
  "xp.no_goal": "no goal set",
- "xp.total": "{total} xp"
+ "xp.total": "{total} xp",
+ "reason.base_buff_not_equipment": "{values[0]} is a base buff: it lies at the base, never worn or held",
+ "reason.professionalism_limit": "professionalism bought {values[0]} times of {values[1]} (the character level)"
 }

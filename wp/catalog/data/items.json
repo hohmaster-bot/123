@@ -50,21 +50,6 @@
     }
    ],
    "ilvl": 1
-  },
-  {
-   "id": "strong",
-   "name": "Strong",
-   "sample": true,
-   "kind": "misc",
-   "base_slot_cost": 10,
-   "base_buff": true,
-   "effects_off": [
-    {
-     "target": "stat:str",
-     "value": 2
-    }
-   ],
-   "effects_on": []
   }
  ]
 }

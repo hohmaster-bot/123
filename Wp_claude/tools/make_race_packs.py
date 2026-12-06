@@ -9,6 +9,11 @@ histories stay single catalog entries (bought or added on their own). The kind r
 removed (a race is a free name now, decision 4).
 The script checks that the pack of every race lists exactly the abilities the old take_race gave (in the same order)
 before it writes anything. Run once: python Wp_claude/tools/make_race_packs.py
+
+Package 45 (owner, closes Q309): a shipped race pack ALSO holds the priced traits of its race (Flight 600, Good flight
+300, ...): every race ability of the same race with a price, not marked "auto": false and not the buy-out of such an
+ability (a buy-out needs a Mordon history, which stays a single entry), appended after the pack's entries in file
+order. Buy of such a pack pays their prices (pack_buy). Run once: python Wp_claude/tools/make_race_packs.py --priced
 """
 import io
 import json
@@ -35,7 +40,32 @@ def auto(a):
     return bool(a.get("auto", not int(a.get("price", 0))))
 
 
+def priced(abilities):
+    """The priced traits a race pack gets (package 45, Q309): priced, not "auto": false, not a buy-out."""
+    histories = {a["id"] for a in abilities if a.get("auto") is False}
+    return [a for a in abilities if int(a.get("price", 0) or 0) and a.get("auto") is not False
+            and a.get("needs", "") not in histories]
+
+
+def add_priced():
+    for name in sorted(os.listdir(os.path.join(DATA, "packs"))):
+        path = os.path.join(DATA, "packs", name)
+        packs = load(path)
+        ab = load(os.path.join(DATA, "race_abilities", name))["entries"]
+        for p in packs["entries"]:
+            if p.get("pack_kind") != "race":
+                continue
+            refs = [REF + a["id"] for a in priced([a for a in ab if a.get("race") == p["id"]])]
+            new = [r for r in refs if r not in p["entries"]]
+            p["entries"] = list(p["entries"]) + new
+            if new:
+                print("%s %s: + %s" % (name, p["id"], ", ".join(new)))
+        dump(path, packs)
+
+
 def main():
+    if "--priced" in sys.argv[1:]:
+        return add_priced()
     plans = []
     races_dir = os.path.join(DATA, "races")
     for name in sorted(os.listdir(races_dir)):

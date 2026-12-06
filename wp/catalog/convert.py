@@ -15,6 +15,8 @@ def effect(d):
 
 def item_from_entry(entry, iid):
     fields = {k: entry[k] for k in ITEM_FIELDS if k in entry}
+    if fields.get("base_buff"):        # package 45 (owner Q330): a base buff is taken straight to the base
+        fields["carried"] = False
     return Item(iid=iid, name=entry["name"], effects_off=tuple(effect(e) for e in entry.get("effects_off", ())),
                 effects_on=tuple(effect(e) for e in entry.get("effects_on", ())), source="catalog:" + entry["id"],
                 rerolls=rr.from_data(entry.get("rerolls")), **fields)

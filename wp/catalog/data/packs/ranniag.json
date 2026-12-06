@@ -128,7 +128,9 @@
     "race_abilities:dragon_tail",
     "race_abilities:dragon_sight",
     "race_abilities:dragon_scales",
-    "race_abilities:intent_in_word"
+    "race_abilities:intent_in_word",
+    "race_abilities:dragon_flight",
+    "race_abilities:dragon_good_flight"
    ]
   },
   {
@@ -166,7 +168,9 @@
     "race_abilities:trophy_collection",
     "race_abilities:thorough_expedition",
     "race_abilities:sense_of_the_swell",
-    "race_abilities:sea_predator"
+    "race_abilities:sea_predator",
+    "race_abilities:sea_dweller",
+    "race_abilities:hold_breath"
    ]
   },
   {

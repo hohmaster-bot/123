@@ -206,13 +206,20 @@ def promote_skill(ch, name="", to_tier=sk.ADVANCED, source=tr.TRAINING):
 def buy_professionalism(ch, skills=(), class_skill_points=0, source=tr.TRAINING):
     """Professionalism 300 (training.md, Q29): 1 / 2 / 3 / 4 class skills become specialized for classes with 2+ / 4+ /
     6+ / 8+ skill points; only for classes WITHOUT their own professionalism (not checkable yet: no class data,
-    Q104). Bought once (assumption Q105). With a class (package 25 B, closes Q104): refused when the class has its own
-    professionalism, and every chosen skill must be in the class skill list."""
-    if ch.professionalism_bought:
-        raise CommandError("professionalism is already bought", "professionalism_already_bought")
+    Q104). Package 45 (owner Q105): bought at most <character level> times (Character.professionalism counts them).
+    With a class (package 25 B, closes Q104): every chosen skill must be in the class skill list. A class with its own
+    professionalism (package 45, assumption Q333): the purchase takes no skills (the class text says what it gives;
+    its numbers read the count `professionalism`) and costs the same constant."""
+    if ch.professionalism + 1 > ch.level:
+        raise CommandError("professionalism %d of %d (the character level)" % (ch.professionalism, ch.level),
+                           "professionalism_limit", values=(ch.professionalism, ch.level))
     if klass.own_professionalism(ch):
-        raise CommandError("the class has its own professionalism", "class_own_professionalism",
-                           values=(ch.class_id,))
+        if tuple(skills):
+            raise CommandError("the class has its own professionalism", "class_own_professionalism",
+                               values=(ch.class_id,))
+        new = replace(ch, professionalism=ch.professionalism + 1, training=_pay(ch, tr.PROFESSIONALISM_COST, source))
+        return commit(new, "buy_professionalism", "professionalism %d (class %s)" % (new.professionalism, ch.class_id),
+                      {"cost": tr.PROFESSIONALISM_COST, "count": new.professionalism})
     allowed = klass.class_skills(ch)
     if allowed is not None:
         wrong = [s for s in skills if s not in allowed]
@@ -231,9 +238,10 @@ def buy_professionalism(ch, skills=(), class_skill_points=0, source=tr.TRAINING)
         if have[name].tier == sk.SPECIALIZED:
             raise CommandError("%s is already specialized" % name, "already_specialized", values=(name,))
     new_skills = tuple(replace(x, tier=sk.SPECIALIZED) if x.name in skills else x for x in ch.skills)
-    new = replace(ch, skills=new_skills, professionalism_bought=True,
+    new = replace(ch, skills=new_skills, professionalism=ch.professionalism + 1,
                   training=_pay(ch, tr.PROFESSIONALISM_COST, source))
-    return commit(new, "buy_professionalism", "professionalism: %s" % ", ".join(skills), {"cost": tr.PROFESSIONALISM_COST})
+    return commit(new, "buy_professionalism", "professionalism: %s" % ", ".join(skills),
+                  {"cost": tr.PROFESSIONALISM_COST, "count": new.professionalism})
 
 
 def _spend_attention(ch, n):

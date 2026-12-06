@@ -997,5 +997,7 @@
  "xp.goal": "до следующего уровня: {goal}",
  "xp.log": "Журнал опыта",
  "xp.no_goal": "цель не задана",
- "xp.total": "{total} опыта"
+ "xp.total": "{total} опыта",
+ "reason.base_buff_not_equipment": "{values[0]} - базовый бафф: он лежит на базе, его нельзя надеть или взять в руки",
+ "reason.professionalism_limit": "профессионализм куплен {values[0]} раз из {values[1]} (уровень персонажа)"
 }
