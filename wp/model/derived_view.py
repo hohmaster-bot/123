@@ -27,10 +27,15 @@ from wp.model.body_view import (armor_slowdown, is_dead, morale_bonus, pain_pena
                                 pain_profile, pain_total, size_cmb, size_mod, speed)
 from wp.model.load_view import (WeightView, bag_weight_l, carried_weight_l, condition_tags,  # noqa: F401
                                 in_bag, load_status, overloaded, weight_view)
+from wp.model.item_view import (  # noqa: F401  the item part (package 44 P2), re-exported
+    picks, works, _equipped, _in_hands, hands_used, item_active, enchant,
+    item_tab, item_durability, item_hp_max, item_hp_current, item_state, ItemView, item_view,
+    armor_value, touch_value, touch_armor, shield_value, armor_bonus, shield_bonus, SHIELD_RANK,
+    SHIELD_NEED, BALANCE_SHIELDS, shield_rank, shield_proficient, ARMOR_RANK, ARMOR_NEED, is_armor,
+    armor_proficient, proficient, non_proficient_penalties, shield_balance_bonus, item_effects, BROKEN_DIVISOR)
 from wp.rules_data import rules as rd
 
 # rule numbers that were inline literals (package 20: data, wp/rules_data/constants.json)
-BROKEN_DIVISOR = rd.ref("items.broken_defense_divisor")   # a broken armor / shield bonus is divided by this
 ATTENTION_LEVEL_STEP = rd.ref("attention.level_step")   # attention per cycle +1 per this many levels
 
 
@@ -87,182 +92,6 @@ def bp_max(ch):
 
 def bp_pool(ch):
     return Pool(ch.bp_current, bp_max(ch))
-
-
-@cached
-def picks(ch, it):
-    """Mastery picks reaching this item (records.item_picks, package 8 R3) + effect bonuses "item_hp" /
-    "item_hardness" (package 17: Effect.weapon = this item's id, or none = every item)."""
-    return rec.item_picks(ch, it) + stg.item_bonuses(ch, it.iid)
-
-
-def works(ch, it):
-    return itm.works(it, picks(ch, it))
-
-
-def _equipped(ch):
-    """Worn on the doll (armor, rings...). An item at HP 0 or destroyed counts as taken off:
-    no AC bonus, no armor skill penalty, no Dex cap, no tab (gear.md [OWNER pkg 7])."""
-    return [it for it in ch.items if it.equipped and works(ch, it)]
-
-
-def _in_hands(ch):
-    """Held in the hands slot (weapon, shield, special item)."""
-    return [it for it in ch.items if it.in_hands]
-
-
-def hands_used(ch):
-    return sum(it.hands for it in _in_hands(ch))
-
-
-item_active = itm.item_active
-enchant = itm.enchant
-item_tab = itm.tab
-item_durability = itm.durability
-item_hp_max = itm.hp_max
-item_hp_current = itm.hp_current
-item_state = itm.state
-
-
-@dataclass(frozen=True)
-class ItemView:
-    """Derived numbers of one item with the mastery picks that reach it (package 8, R3)."""
-    iid: str
-    state: str
-    hp_current: int
-    hp_max: int
-    durability: int
-    enchant: int
-    masterwork: bool
-    skill_penalty: int
-    group: str                         # group whose picks count ("" = none)
-    shield_proficient: bool = True     # kept name: True when the wearer is proficient (armor or shield)
-    masterwork_active: bool = False
-    masterwork_reason: str = ""        # items.MW_* id when masterwork is off ("" = active)
-    touch_bonus: int = 0               # bonus to touch AC (worn armor)
-    durable: bool = False              # at most 1 notch per attack
-    spell_penalty_mana: int = 0
-    spell_failure_pct: int = 0
-    condition_tag: str = "none"        # display only (package 9 E)
-    quantity: int = 1
-    spent: bool = False                # consumable at quantity 0: grey, weight 0 (package 13 D)
-    qualification: tuple = ()          # qualification abilities: (id, text, active, level) (package 43 P4)
-    qualification_level: int = 0
-    qualification_top: int = 0         # the highest qualification of the item (N or the highest ability level)
-    equipped: bool = False             # worn (review 5 F16: equip_item must be visible in a view)
-    in_hands: bool = False
-
-
-def item_view(ch, iid):
-    it = ch.item(iid)
-    p = picks(ch, it)
-    r = rec.item_record(ch, iid)
-    mw = itm.masterwork_state(it, p)
-    return ItemView(iid=iid, state=itm.state(it, p), hp_current=itm.hp_current(it, p),
-                    hp_max=itm.hp_max(it, p), durability=itm.durability(it, p),
-                    enchant=itm.enchant(it, p), masterwork=it.masterwork,
-                    skill_penalty=itm.skill_penalty(it, p), group=r.group if r is not None else "",
-                    shield_proficient=proficient(ch, it),
-                    masterwork_active=mw[0], masterwork_reason=mw[1], touch_bonus=touch_value(it, p),
-                    durable=itm.is_durable(it), spell_penalty_mana=it.spell_penalty_mana,
-                    spell_failure_pct=it.spell_failure_pct, condition_tag=it.condition_tag, quantity=it.quantity, spent=itm.spent(it),
-                    qualification=itm.qualification_view(it), qualification_level=itm.qualification_level(it),
-                    qualification_top=itm.top_level(it),
-                    equipped=it.equipped, in_hands=it.in_hands)
-
-
-def _defense_value(it, base, p=()):
-    """Armor / shield bonus of one item: base + enchantment while activated; broken -> half (down);
-    HP 0 or destroyed -> 0 (gear.md)."""
-    if base <= 0 or not itm.works(it, p):
-        return 0
-    v = base + enchant(it, p)
-    return v // BROKEN_DIVISOR if itm.broken(it, p) else v
-
-
-def armor_value(it, p=()):
-    return _defense_value(it, it.armor, p)
-
-
-def touch_value(it, p=()):
-    """Touch AC bonus of worn armor (package 9 H): like the armor bonus (0 at HP 0, broken halved
-    down) but no enchantment (see OPEN_QUESTIONS)."""
-    if it.touch_bonus <= 0 or not itm.works(it, p):
-        return 0
-    return it.touch_bonus // BROKEN_DIVISOR if itm.broken(it, p) else it.touch_bonus
-
-
-def touch_armor(ch):
-    """Armor layer of the touch AC: worn armor's touch bonus (as type armor) + effects with target
-    "touch_armor" (statuses, spells, items; package 10, Q46), stacked by the normal rules, >= 0."""
-    item = max([touch_value(it, picks(ch, it)) for it in _equipped(ch)] or [0])
-    effects = [b for b in all_bonuses(ch) if b.target == bo.TOUCH_ARMOR]
-    return max(0, bo.stack([bo.Bonus(item, bo.ARMOR, bo.TOUCH_ARMOR, source="armor touch")] + effects))
-
-
-def shield_value(it, p=()):
-    return _defense_value(it, it.shield, p)
-
-
-def armor_bonus(ch):
-    return max([armor_value(it, picks(ch, it)) for it in _equipped(ch)] or [0])
-
-
-def shield_bonus(ch):
-    """Shield bonus counts only while the shield is held in a hand (gear.md)."""
-    return max([shield_value(it, picks(ch, it)) for it in _in_hands(ch)] or [0])
-
-
-# Shield proficiency (training.md, package 8 D1): grade rank 0 none, 1 light, 2 heavy, 3 tower.
-SHIELD_RANK = rd.ref("proficiency.shield_rank")
-SHIELD_NEED = rd.ref("proficiency.shield_need")
-BALANCE_SHIELDS = ("heavy", "tower")
-
-
-def shield_rank(ch):
-    return SHIELD_RANK[ch.shield_grade]
-
-
-def shield_proficient(ch, it):
-    """True for a non-shield; a shield needs the grade of its type (light 1, heavy 2, tower 3)."""
-    if not rec.is_shield(it):
-        return True
-    return shield_rank(ch) >= SHIELD_NEED.get(it.shield_type, 1)
-
-
-# Armor proficiency (training.md): grade rank 0 none, 1 light, 2 medium, 3 heavy (package 9 B).
-ARMOR_RANK = rd.ref("proficiency.armor_rank")
-ARMOR_NEED = rd.ref("proficiency.armor_need")
-
-
-def is_armor(it):
-    return it.armor > 0 and not rec.is_shield(it)
-
-
-def armor_proficient(ch, it):
-    if not is_armor(it):
-        return True
-    return ARMOR_RANK[ch.armor_grade] >= ARMOR_NEED.get(it.armor_type, 1)
-
-
-def proficient(ch, it):
-    return shield_proficient(ch, it) and armor_proficient(ch, it)
-
-
-def non_proficient_penalties(ch):
-    """((iid, penalty), ...) of worn armor and held shields the character is not proficient in:
-    their skill penalty goes ALSO to every attack roll (package 9 B)."""
-    worn = [it for it in _equipped(ch) if is_armor(it) or rec.is_shield(it)]
-    held = [it for it in _in_hands(ch) if not it.equipped and rec.is_shield(it) and works(ch, it)]
-    return tuple((it.iid, itm.skill_penalty(it, picks(ch, it))) for it in worn + held if not proficient(ch, it))
-
-
-def shield_balance_bonus(ch):
-    """Heavy and tower shields add their shield bonus to the balance max while held in a hand,
-    only with the proficiency grade of that type (heavy: rank 2, tower: rank 3); light never
-    (training.md [OWNER, Q28, package 8 D1])."""
-    return max([shield_value(it, picks(ch, it)) for it in _in_hands(ch)
-                if it.shield_type in BALANCE_SHIELDS and shield_proficient(ch, it)] or [0])
 
 
 def balance_max_base(ch):
@@ -367,20 +196,6 @@ def context(ch):
     modifiers, the sheet numbers of formulas and the conditions are computed on first use (wp/model/formula_vars)."""
     from wp.model import formula_vars as fv
     return fv.Context(ch, {ef.OVERLOAD: ch.overload, "level": ch.level, "bab": klass.bab(ch)}, lazy_mods=True)
-
-
-def item_effects(ch, ctx=None):
-    """Exactly one tab acts per worn or held item (D17). A weapon's own attack/damage
-    effects belong to its attack records (attack_view), not to every roll."""
-    out = []
-    ctx = context(ch) if ctx is None else ctx
-    for it in _equipped(ch) + [i for i in _in_hands(ch) if not i.equipped] + at_base(ch):
-        for e in item_tab(it, picks(ch, it)):
-            b = e.as_bonus(it.name, ctx)
-            if rec.attack_groups(it) and b.target in (bo.ATTACK, bo.DAMAGE):
-                continue
-            out.append(b)
-    return out
 
 
 def feat_bonuses(ch, ctx=None):
