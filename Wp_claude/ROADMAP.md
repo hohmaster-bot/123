@@ -35,7 +35,8 @@ cache and perf budgets, AC zones as data. What is left (owner, package 23):
   description (UI_WISHES.md; the owner's sketches go to UI/sketches/).
 - What is left: independent review 5; overlay prototype (needs the owner's drawings); the UI; PDF export with Qt in
   the UI phase (QPdfWriter). Not built: multiclass, reverting an arbitrary journal line (undo / redo is the session
-  stack), mechanics of the stored-only picks (they are flags), dice rolling (never, by design).
+  stack), mechanics of the stored-only picks (they are flags), dice rolling (never, by design; the one exception,
+  the status damage dice, is built in package 44, D44).
 Commands (D5), stable ids (D7), persistence (D11), settings split (D13), effects (D14-D17), catalogs contract, i18n (D4: RU / EN switch, wp/i18n/ru.json and en.json, refusal reason ids as keys; Russian only
 until then), theme, panel registry.
 - Before Phase 4: the owner sends screen drawings with labels (A1, A2...), Claude turns them into screen descriptions.
@@ -112,12 +113,12 @@ Package 43: cleanup (D43): the mechanisms reference ARCH/mechanisms.md (read it 
 ARCH/rules_archive.md, the "as is" assumptions grouped for a bulk confirmation, a code cleanup table, the weapon
 qualification abilities by level (decision 3). Next: classes / class level packs, Lite, weapon groups (owner).
 Cleanup suggestions not done (PACKAGE43_REPORT.md "Code cleanup table"): one items.worn() for every "worn or held"
-check; one recharge table for usage / rerolls / pools / status charges; split model/derived_view.py (476 lines) and
-app/session.py (462) before their next change.
+check; one recharge table for usage / rerolls / pools / status charges; split app/session.py (462) before its next
+change (model/derived_view.py was split in package 44: model/item_view.py).
+Package 44: the bulk confirmation of the "as is" assumptions (archived), the derived_view split, base buffs (Q117),
+Heavy swing / Dragon tail until the next turn (Q286, refresh on reuse), the status damage dice (D44), the skill family
+sub-skill on Add / Buy. Next: classes / class level packs, Lite, weapon groups (owner).
 Future items (owner, package 42; NOT built):
-  - Status dice (D41): a status may carry a damage die (bleeding d4) that the program rolls each tick; today a status
-    deals the fixed per_tick_hp. Needs: the die field in the status data, the roll in the tick, the journal line, a
-    test with a fixed seed.
   - Spell database (owner decision 2; UI_WISHES 13c): a spell base for all classes adapted to the system (catalog
     kind spells, filters by circle and by class: "all base spells of circle 1"), reworked for our actions; English
     texts for now (a Russian open base may be found later); source: an open OGL dataset (Pathfinder 1e Core Rulebook,

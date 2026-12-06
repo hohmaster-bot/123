@@ -382,3 +382,7 @@ Where the answer lives: ARCH/decision_log.md. Add new moved entries at the END; 
   status: confirmed in bulk
 - Q329 | Qualification abilities (package 43 P4, owner decision 3): the price is 50 training per level STEP (level 1 = 50, then level 2 = 50 more; reaching N costs 50 * N in all, as gear.md "each level costs 50" and package 15); buy_item_qualification without to_level still buys up to the top at once (the package 15 / 33 numbers stay); the Training tab buys the NEXT level; "in a slot" = worn on the doll or held in the hands (not at the base, not in the bag; nothing at item HP 0 like every item effect); the top level = max(the item N, the highest ability level); an ability level starts at 1; an inactive ability says "нужна квалификация N" when the level is not bought and "не в слоте" when it is bought but the item is not worn / held; the abilities are shown on the Inventory hover (no new column); an old hidden property tab is dropped (the ability acts in both tabs). | as is | assumption (package 43)
   status: confirmed in bulk
+
+## Moved in package 44 (closed by the owner decisions of package 44)
+- Q117 | Base: an item at the base gives its acting tab's effects (gear.md "Strong" +2 Str); grey = spent or destroyed (0 slots). Should a not-activated item at the base give its "not activated" tab (as coded) or nothing? | as is | assumption (package 16)
+- Q286 | Heavy swing and the Rahim tail last one zero-initiative tick (the package wording; the source says until the start of the next turn). | as is | assumption (package 37)
