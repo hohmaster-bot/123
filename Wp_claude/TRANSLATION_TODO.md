@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (887)
+## Нет в ru.json (888)
 
-### catalog (117)
+### catalog (118)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -74,6 +74,7 @@
 - `catalog.field.own_professionalism`
 - `catalog.field.param`
 - `catalog.field.parents`
+- `catalog.field.per_tick_dice`
 - `catalog.field.per_tick_hp`
 - `catalog.field.physical`
 - `catalog.field.price_sp`
@@ -915,9 +916,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (686)
+## Нет в en.json (687)
 
-### catalog (117)
+### catalog (118)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -987,6 +988,7 @@
 - `catalog.field.own_professionalism`
 - `catalog.field.param`
 - `catalog.field.parents`
+- `catalog.field.per_tick_dice`
 - `catalog.field.per_tick_hp`
 - `catalog.field.physical`
 - `catalog.field.price_sp`
@@ -1621,7 +1623,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (822)
+## Лишние ключи (нигде не нужны) (824)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1807,6 +1809,7 @@
 - `form.field.notes`
 - `form.field.ov`
 - `form.field.parents`
+- `form.field.per_tick_dice`
 - `form.field.per_tick_hp`
 - `form.field.permanent`
 - `form.field.primary`
@@ -2215,6 +2218,7 @@
 - `sources.title`
 - `sources.total`
 - `sources.unknown_constant`
+- `statuses.dice`
 - `statuses.end`
 - `statuses.end_of_combat`
 - `statuses.filter.active`

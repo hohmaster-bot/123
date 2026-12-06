@@ -3,6 +3,9 @@ P4 the skill family sub-skill)."""
 M2 = ("model/test_pkg44a.py",)
 RAN_AB = "wp/catalog/data/race_abilities/ranniag.json"
 CC = "wp/commands/combat_cmds.py"
+M3 = ("model/test_pkg44b.py",)
+TK = "wp/core/tick.py"
+DC = "wp/core/dice.py"
 
 ENTRIES = [
     # ------------------------------------------------------------ P2 decision 3: base buffs (Q117)
@@ -24,12 +27,32 @@ ENTRIES = [
          old="        again = replace(again, temp_hp_left=again.temp_hp_left + max(0, gained))\n",
          new="        again = replace(again, temp_hp_left=again.temp_hp_left + 2)\n", suites=M2,
          rule="decision 2: a second use while active does not stack the temp HP (up to 2, not 4)"),
-    dict(id="p44-refresh-field", file="wp/model/races.py", old='"temp_hp_stacks",\n                 "refresh_on_reuse")',
-         new='"temp_hp_stacks")', suites=M2, rule="decision 2: the race data flag refresh_on_reuse reaches the status"),
+    dict(id="p44-refresh-field", file="wp/model/races.py", old='"temp_hp_stacks",\n                 "refresh_on_reuse", "per_tick_dice")',
+         new='"temp_hp_stacks", "per_tick_dice")', suites=M2, rule="decision 2: the race data flag refresh_on_reuse reaches the status"),
     dict(id="p44-swing-ticks", file=RAN_AB, old='"full_ticks": 2,\n     "refresh_on_reuse": true,\n     "one_shot"',
          new='"full_ticks": 1,\n     "refresh_on_reuse": true,\n     "one_shot"', suites=M2,
          rule="decision 2: Heavy swing lasts 2 zero-initiative ticks"),
     dict(id="p44-tail-ticks", file=RAN_AB, old='"full_ticks": 2,\n     "refresh_on_reuse": true,\n     "effects"',
          new='"full_ticks": 1,\n     "refresh_on_reuse": true,\n     "effects"', suites=M2,
          rule="decision 2: Dragon tail lasts 2 zero-initiative ticks"),
+    # ------------------------------------------------------------ P3 decision 4: status damage dice
+    dict(id="p44-dice-ignored", file=TK, old="        amount = max(0, -s.per_tick_hp) + (rolled[i].total if i in rolled else 0)\n",
+         new="        amount = max(0, -s.per_tick_hp)\n", suites=M3, rule="decision 4: the rolled dice damage is applied at the tick"),
+    dict(id="p44-dice-bonus", file=DC, old="max(0, sum(dice) + d.bonus)", new="max(0, sum(dice))", suites=M3,
+         rule="decision 4: 2d6+1 rolling 2 and 5 -> 8 (the +1 counts)"),
+    dict(id="p44-dice-sign", file=DC, old='* (-1 if m.group("sign") == "-" else 1)', new="", suites=M3,
+         rule="decision 4: 3d8-2 has the bonus -2"),
+    dict(id="p44-dice-source", file=DC, old="int(_SOURCE[0].randint(1, d.size))", new="int(random.randint(1, d.size))",
+         suites=M3, rule="decision 4: every roll goes through the ONE injectable random source"),
+    dict(id="p44-dice-validate", file="wp/commands/edit_cmds.py", old="    if str(text or \"\").strip() and not dice.valid(text):\n",
+         new="    if False:\n", suites=M3, rule="decision 4: a bad dice text is refused with a message"),
+    dict(id="p44-dice-journal", file="wp/commands/combat_cmds.py", old='{"report": rep, "dice": rep.rolls}',
+         new='{"report": rep}', suites=M3, rule="decision 4: the roll and the result go to the journal"),
+    dict(id="p44-dice-schema", file="wp/catalog/data/catalog_schemas.json", old='{"name": "per_tick_dice", "type": "dice"}',
+         new='{"name": "per_tick_dice", "type": "str"}', suites=M3, rule="decision 4: the statuses catalog checks the dice text"),
+    dict(id="p44-dice-view", file="wp/model/container_view.py", old="note=s.note, per_tick_dice=s.per_tick_dice)",
+         new="note=s.note)", suites=M3, rule="decision 4: the status view gives the dice text (hover)"),
+    dict(id="p44-dice-hover", file="wp/ui/status_blocks.py",
+         old='base = tr("statuses.dice", values=(e.per_tick_dice,)) if e.per_tick_dice else ""', new='base = ""',
+         suites=("ui/test_p44c.py",), rule="decision 4: the status hover shows the dice text"),
 ]

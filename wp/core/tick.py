@@ -6,7 +6,8 @@ After everyone acted:
      negative-HP state loss dying / resting) are applied in the order MOST FAVOURABLE for the player (package 22 A4):
      the order with the smallest overflow (OT, then pain) and then the highest final balance (assumption Q150: the
      owner's second example needs the overflow first). All orders are tried up to MAX_ORDER_ITEMS items, beyond that a
-     greedy order (damages ascending, the regen tried at every place);
+     greedy order (damages ascending, the regen tried at every place); a status with damage dice (per_tick_dice,
+     package 44 P3) rolls them ONCE here (wp/core/dice.py) and the roll joins its fixed per_tick_hp as one damage item;
   3. heals per tick and the rule switch hp_regen_per_tick, after the damage (no heal wasted at full HP).
 Overload counts down by 1 per tick after the regen check.
 """
@@ -14,6 +15,7 @@ import itertools
 from dataclasses import dataclass, field, replace
 from typing import Dict, Tuple
 
+from wp.core import dice as dc
 from wp.core import effects as ef
 from wp.core.damage import DamagePart, Vitals, restore, take_hit
 from wp.core.magic import balance_regen_blocked
@@ -48,6 +50,7 @@ class TickReport:
     healed: int
     cap_hits: int = 0                  # flagged DoT hits that reached HP (balance cap homerule)
     acted: Tuple[int, ...] = ()        # indexes of the statuses that acted in this tick (package 14 F)
+    rolls: Tuple[str, ...] = ()        # the damage dice rolled in this tick, one line each (package 44 P3)
 
 
 def zero_initiative(state, reductions=None):
@@ -67,7 +70,11 @@ def zero_initiative(state, reductions=None):
     blocked = (state.overload_enabled and balance_regen_blocked(state.overload)) or state.regen_blocked
     overload = max(0, state.overload - 1)
     items = [("regen", state.balance_regen, None)] if not blocked else []
-    items += [("dot", -s.per_tick_hp, s) for s in acting if s.per_tick_hp < 0]
+    rolled = {i: dc.roll(s.per_tick_dice) for i, s in enumerate(acting) if s.per_tick_dice}
+    for i, s in enumerate(acting):
+        amount = max(0, -s.per_tick_hp) + (rolled[i].total if i in rolled else 0)
+        if amount > 0:
+            items.append(("dot", amount, s))
     loss = hp_loss_per_tick(state.negative_state, state.traits)
     if loss > 0 and _hp_after(v0, items, acting, state, reductions) < 0:
         items.append(("loss", loss, None))
@@ -87,7 +94,8 @@ def zero_initiative(state, reductions=None):
 
     new = replace(state, vitals=v, statuses=new_statuses, overload=overload, pools=pools)
     return new, TickReport(steps=tuple(steps), expired=expired, balance_gained=gained,
-                           regen_blocked=blocked, dot_damage=dot, healed=healed, cap_hits=cap_hits, acted=acted)
+                           regen_blocked=blocked, dot_damage=dot, healed=healed, cap_hits=cap_hits, acted=acted,
+                           rolls=tuple(dc.line(acting[i].sid or acting[i].name, r) for i, r in sorted(rolled.items())))
 
 
 def _apply(v, order, reductions):

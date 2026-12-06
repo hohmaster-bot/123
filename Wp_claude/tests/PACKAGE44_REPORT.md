@@ -28,12 +28,25 @@ text are written as open questions (Q330 and later).
     to decision 2; test_pkg16b Strong gets the flag; catalog counts 290 -> 291 (test_pkg39b, ui/test_p39b,
     test_catalogs). Breaks: 10 new (p44-base-*, p44-refresh-*, p44-swing-ticks, p44-tail-ticks); p21-ilvl-dropped and
     p37-race-source-ref retargeted to the new line.
+- P3 (status damage dice, owner decision 4):
+  - New wp/core/dice.py: parse / validate the dice text, roll through ONE injectable random source (dice.using(source)
+    takes any object with randint: a fake roller or random.Random(seed)), the journal line.
+  - New Status.per_tick_dice (statuses catalog field of the new schema type "dice", race data, the status form field
+    "Кости урона за тик"); add_status and edit_entry refuse a bad text (reason bad_dice, Russian and English text).
+  - The tick (wp/core/tick.py) rolls the dice of every ACTING status once and adds the roll to its fixed per_tick_hp
+    as one damage item: the same favourable order, the same reductions (Reductions) and temp HP first;
+    TickReport.rolls -> the journal result "dice" ("bleeding 1d4 = 3 (3)"); undo restores (Session undo).
+  - The statuses view (container entry) gives per_tick_dice; the status hover shows "Урон за тик: 1d4".
+  - Tests: new model/test_pkg44b (16 cases, a fake roller) and ui/test_p44c (hover, form field, refusal). Breaks: 9
+    new (p44-dice-*); p30-status-note and p44-refresh-field retargeted.
 
 ## Tests and breaks
 - P1: run_all: suites 145, passed 145, failed 0. break_check: no entry changed (docs only; none run).
 - P2: run_all: suites 146, passed 146, failed 0. break_check p44 + p37-data-tail: entries 11, caught 11, missed 0;
   the entries of every changed suite (races37, pkg39b, p39b, catalogs, pkg16b, i18n) and the two retargeted:
   entries 62, caught 62, missed 0 (plus p21-ilvl / p37-race-source alone: 2 caught).
+- P3: run_all: suites 148, passed 148, failed 0. break_check p44-dice + p30-status-note + p44-refresh-field: entries
+  11, caught 11, missed 0.
 
 ## Changes to old rules
 - P1: none (docs only).
@@ -41,14 +54,19 @@ text are written as open questions (Q330 and later).
   every item at the base gave its acting tab, Q117); RULES/races.md: Heavy swing / Dragon tail last 2 ticks, removed
   by hand, refresh on reuse (was: one tick, a second use refused, Q286); RULES/buffs.md "Duration kinds": the refresh
   on reuse flag. ARCH/mechanisms.md "Item activation tabs", "Statuses and ticks".
+- P3 (consent: the package text): RULES/combat.md "Dice: who rolls": the status damage dice are built (was: "not
+  built yet"); ARCH/mechanisms.md "Statuses and ticks".
 
 ## Assumptions
 - P1: none new. The set moved = the ids of the package 43 grouped table (its 174) - Q117 - Q286 + Q326-Q329 = 176.
 - P2: Q330 (the sample Strong was added: no such shipped item existed; a base buff gives its acting tab and its
   block effects; the reuse pays a charge if any and applies the one-shot again, temp HP by the Q23 non-stacking rule;
   the On / Off button is the remove button).
+- P3: Q331 (the dice text forms; total >= 0; dice + fixed = one damage; only acting statuses roll; the roll lives in
+  the journal only; the hover shows the text, the Sources dialog nothing new; unseeded random unless a test sets one).
 
 ## Open questions (ids)
 - P1: none new. OPEN_QUESTIONS.md size: before 57308 bytes, 189 entries; after P1 7159 bytes, 13 entries.
   ARCH/questions_archive.md: 5553 -> 61220 bytes.
 - P2: new Q330; Q117 and Q286 decided by the owner (closed in P5).
+- P3: new Q331.

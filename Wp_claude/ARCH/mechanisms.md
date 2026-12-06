@@ -213,14 +213,16 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Commands: `add_status`, `activate_status`, `set_status_duration`, `remove_status`, `delete_status`,
   `set_status_hidden`, `set_status_favorite`, `tick`, `start_combat`, `end_combat`, `end_cycle`.
 - Views: `statuses`, `combat`, `resources`.
-- Numbers: constants groups `tick`, `dying`; `per_tick_hp` in the status data.
-- Code: `wp/core/effects.py`, `wp/core/tick.py`, `wp/core/statuses.py`, `wp/commands/combat_cmds.py`,
+- Numbers: constants groups `tick`, `dying`; `per_tick_hp` and `per_tick_dice` (package 44) in the status data.
+- Code: `wp/core/effects.py`, `wp/core/tick.py`, `wp/core/dice.py` (the one random source), `wp/core/statuses.py`,
+  `wp/commands/combat_cmds.py`,
   `wp/model/container_view.py`, `wp/model/restores.py` (restore by effect).
 - Rules: RULES/buffs.md "Duration kinds", "Status container", "Per-round cost", "Action and restore blocks";
   RULES/resources.md "Zero initiative phase", "Pain" (negative HP states); RULES/combat.md "Dice: who rolls".
 - Tests: core/test_effects, core/test_tick, core/test_statuses, model/test_pkg11, test_pkg13, test_pkg14,
   test_pkg22, test_cap_cycle.
-- Limits: status damage is a fixed per_tick_hp (no dice roll yet, D41; ROADMAP "Future items"). Q150 (the order).
+- Limits: only the status damage dice are rolled (D41, package 44 decision 4; tests through dice.using with a fake
+  roller: model/test_pkg44b); item / attack dice stay text. Q150 (the order).
 
 ## Triggers and reminders
 - What: a carrier (feat / race ability, item, active status, quirk not burned, injury) may hold triggers on an event

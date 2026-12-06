@@ -1,0 +1,76 @@
+"""Status damage dice (RULES/combat.md "Dice: who rolls", D41; package 44 P3, owner decision 4).
+
+The program never rolls dice except the per-tick damage of a status (Status.per_tick_dice, e.g. "1d4", "2d6+1").
+Every roll goes through ONE injectable random source (`using`), so tests are exact (a fake roller or a fixed seed).
+Text forms: "NdM", "dM" (= 1dM), "NdM+K", "NdM-K"; spaces allowed; N >= 1, M >= 1. A total below 0 counts as 0.
+"""
+import contextlib
+import random
+import re
+from dataclasses import dataclass
+from typing import Tuple
+
+_TEXT = re.compile(r"^\s*(?P<n>\d*)\s*[dD]\s*(?P<m>\d+)\s*(?:(?P<sign>[+-])\s*(?P<k>\d+))?\s*$")
+_SOURCE = [random.Random()]
+
+
+class DiceError(ValueError):
+    """Bad dice text."""
+
+
+@dataclass(frozen=True)
+class Dice:
+    count: int
+    size: int
+    bonus: int = 0
+
+
+@dataclass(frozen=True)
+class Roll:
+    text: str
+    dice: Tuple[int, ...]
+    total: int
+
+
+def parse(text):
+    """Dice of a text; DiceError on a bad text."""
+    m = _TEXT.match(str(text or ""))
+    if not m:
+        raise DiceError("bad dice text %r (use NdM, NdM+K or NdM-K)" % (text,))
+    count = int(m.group("n")) if m.group("n") else 1
+    size = int(m.group("m"))
+    if count < 1 or size < 1:
+        raise DiceError("bad dice text %r (N and M must be 1 or more)" % (text,))
+    bonus = int(m.group("k") or 0) * (-1 if m.group("sign") == "-" else 1)
+    return Dice(count, size, bonus)
+
+
+def valid(text):
+    try:
+        parse(text)
+        return True
+    except DiceError:
+        return False
+
+
+def roll(text):
+    """Roll the dice of a text through the one random source; the total never goes below 0."""
+    d = parse(text)
+    dice = tuple(int(_SOURCE[0].randint(1, d.size)) for _ in range(d.count))
+    return Roll(str(text).strip(), dice, max(0, sum(dice) + d.bonus))
+
+
+@contextlib.contextmanager
+def using(source):
+    """Roll with `source` (any object with randint(a, b), e.g. random.Random(seed) or a fake) inside the block."""
+    old = _SOURCE[0]
+    _SOURCE[0] = source
+    try:
+        yield source
+    finally:
+        _SOURCE[0] = old
+
+
+def line(sid, r):
+    """The journal text of one roll: "<status id> 2d6+1 = 8 (2, 5)"."""
+    return "%s %s = %d (%s)" % (sid, r.text, r.total, ", ".join(str(x) for x in r.dice))

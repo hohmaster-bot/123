@@ -45,7 +45,7 @@ def _effects(d):
 
 
 STATUS_FIELDS = ("per_tick_hp", "charge_source", "charge_per_round", "full_ticks", "source_ref", "temp_hp_stacks",
-                 "refresh_on_reuse")
+                 "refresh_on_reuse", "per_tick_dice")
 
 
 def _usage(a):

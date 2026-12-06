@@ -81,7 +81,7 @@
                                            "damage_small2", "damage_medium2", "damage_text", "groups",
                                            "qualification_abilities", "triggers", "rerolls"]},
   "statuses": {"target": "entry", "fields": ["name", "note", "duration", "full_ticks", "refresh_on_reuse",
-                                              "per_tick_hp", "charge_per_round", "condition_tag", "tags", "triggers", "rerolls"]},
+                                              "per_tick_hp", "per_tick_dice", "charge_per_round", "condition_tag", "tags", "triggers", "rerolls"]},
   "quirks": {"target": "entry", "fields": ["name", "text", "seedling", "court", "focus", "story", "triggers", "rerolls"]},
   "injuries": {"target": "entry", "fields": ["name", "severity", "heal_rating", "permanent", "triggers", "rerolls"]},
   "spells": {"target": "entry", "fields": ["name", "circle", "cost", "cost_actions", "classes", "text"]},

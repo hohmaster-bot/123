@@ -186,7 +186,8 @@ class StatusesBlock(_Scroll):
                 from wp.ui import tab_logic as tlg            # package 37: the status links on hover
                 win = self.win
                 danger = self.session.theme(win.system_dark() if win is not None else None)["colors"]["danger"]
-                name.setToolTip(tlg.link_tooltip(self.session.view("links"), "status:" + e.eid, tr, danger))
+                base = tr("statuses.dice", values=(e.per_tick_dice,)) if e.per_tick_dice else ""   # package 44 P3
+                name.setToolTip(tlg.link_tooltip(self.session.view("links"), "status:" + e.eid, tr, danger, base))
             self.rows[e.eid] = widgets
             self.list.addLayout(row)
         self.list.addStretch(1)

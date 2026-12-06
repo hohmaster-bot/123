@@ -124,6 +124,7 @@ class Status:
     effects: Tuple[Effect, ...] = ()
     one_shot: Tuple[OneShot, ...] = ()
     per_tick_hp: int = 0               # DoT < 0, heal per tick > 0
+    per_tick_dice: str = ""            # package 44 P3: damage dice rolled at every tick ("1d4", "2d6+1"), wp/core/dice.py
     dot_type: str = "untyped"          # damage type of the DoT part
     duration: str = INFINITE
     remaining: int = 0                 # ticks left (duration == TICKS)

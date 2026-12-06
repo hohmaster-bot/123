@@ -202,7 +202,7 @@ def _entry_fields(session, collection, oid):
 
 
 SCHEMA_KIND = {"str": TEXT, "int": INT, "number": NUMBER, "bool": BOOL, "list": ANY, "dict": ANY, "any": ANY,
-               "int_or_null": INT, "str_or_null": TEXT}
+               "int_or_null": INT, "str_or_null": TEXT, "dice": TEXT}
 
 
 def _catalog_fields(session, kind, eid):

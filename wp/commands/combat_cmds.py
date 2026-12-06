@@ -232,6 +232,8 @@ def add_status(ch, status=None, ticks=None, active=False):
         fx.validate_effects(status.effects)     # formula values are checked when added (package 14 C)
     except fm.FormulaError as e:
         raise CommandError("bad effect formula in %s: %s" % (status.name, e), "bad_effect_formula", values=(status.name, e))
+    from wp.commands.edit_cmds import check_dice
+    check_dice(status.per_tick_dice)              # package 44 P3: a bad dice text is refused with a message
     bad = [r for r in status.per_tick_restore if not rst.valid(r)]
     if bad:
         raise CommandError("unknown per-tick restore resources: %s (use mana, spirit, balance, pool:<id>)" % ", ".join(bad), "unknown_per_tick_restore", values=", ".join(bad))
@@ -318,4 +320,4 @@ def tick(ch, reductions=None):
         new = replace(new, balance_cap_hits=new.balance_cap_hits + rep.cap_hits)
     return commit(new, "tick", "balance +%d, dot %d, heal %d, expired %s" % (
         rep.balance_gained, rep.dot_damage, rep.healed, ",".join(rep.expired) or "-"),
-        {"report": rep})
+        {"report": rep, "dice": rep.rolls})

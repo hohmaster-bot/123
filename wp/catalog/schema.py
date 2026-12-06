@@ -49,6 +49,9 @@ def _is(value, t):
         return isinstance(value, (int, float)) and not isinstance(value, bool)
     if t == "str":
         return isinstance(value, str)
+    if t == "dice":                    # package 44 P3: status damage dice text ("" = none)
+        from wp.core import dice
+        return isinstance(value, str) and (not value.strip() or dice.valid(value))
     if t == "bool":
         return isinstance(value, bool)
     if t == "list":

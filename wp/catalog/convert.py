@@ -27,6 +27,7 @@ def status_from_entry(entry, sid=""):
                   charges=Pool(n, n) if n else None, charge_source=entry.get("charge_source", "own"),
                   charge_per_round=int(entry.get("charge_per_round", 0)),
                   cooldown_rounds=int(entry.get("cooldown_rounds", 0)), per_tick_hp=int(entry.get("per_tick_hp", 0)),
+                  per_tick_dice=str(entry.get("per_tick_dice", "")),
                   temp_hp_stacks=bool(entry.get("temp_hp_stacks", False)),
                   ignores_iterative=bool(entry.get("ignores_iterative", False)), active=False,
                   refresh_on_reuse=bool(entry.get("refresh_on_reuse", False)),

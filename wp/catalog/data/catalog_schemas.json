@@ -91,6 +91,7 @@
    {"name": "full_ticks", "type": "int"},
    {"name": "effects", "type": "list"},
    {"name": "per_tick_hp", "type": "int"},
+   {"name": "per_tick_dice", "type": "dice"},
    {"name": "charges_max", "type": "int"},
    {"name": "charge_source", "type": "str"},
    {"name": "charge_per_round", "type": "int"},

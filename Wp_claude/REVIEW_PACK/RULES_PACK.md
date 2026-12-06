@@ -496,7 +496,13 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
   program. Damage dice of items and attacks are TEXT only, never rolled.
 - Today (checked in package 42): a status deals a fixed number per tick (the status field per_tick_hp: below 0 = HP
   lost every tick, paid in the tick order of buffs.md / resources.md); nothing is rolled; the shipped Bleeding has 0
-  (the player sets the number). Rolling status dice is not built yet (ROADMAP).
+  (the player sets the number).
+- [OWNER package 44, decision 4] Status damage dice: a status may carry per-tick damage as dice text ("1d4",
+  "2d6+1"; field per_tick_dice). The program rolls it at each zero-initiative tick, applies it like the fixed
+  per_tick_hp (same order, same reductions and blocks; with both on one status they make one damage of their sum),
+  and writes the roll and the result to the journal; undo restores. A bad dice text is refused with a message. The
+  fixed per_tick_hp keeps working. Item / attack dice stay text. Tests: bleeding 1d4 rolling 3 -> HP -3, the journal
+  names "1d4 = 3"; 2d6+1 rolling 2 and 5 -> 8; the fixed per_tick_hp -2 -> HP -2.
 
 #### General attack numbers (package 30) [OWNER; closes Q198]
 - MELEE = Str modifier + BAB by default; RANGED = Dex modifier + BAB. Each is editable per character: the source may

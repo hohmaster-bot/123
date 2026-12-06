@@ -49,11 +49,19 @@ def _check_effects(rec):
                 fx.validate_effects(getattr(rec, f))
             except fm.FormulaError as e:
                 raise CommandError("bad effect formula: %s" % e, "bad_effect_formula", values=(str(e),))
+    check_dice(getattr(rec, "per_tick_dice", ""))
     from wp.core import triggers as tg
     for t in getattr(rec, "triggers", ()) or ():       # package 42 P1: a trigger must fit the vocabulary
         why = tg.check(t)
         if why:
             raise CommandError("bad trigger %s: %s" % (t.tid, why[0]), why[0], values=why[1])
+
+
+def check_dice(text):
+    """Package 44 P3: status damage dice text ("1d4", "2d6+1"); "" = none."""
+    from wp.core import dice
+    if str(text or "").strip() and not dice.valid(text):
+        raise CommandError("bad dice text %r (use NdM, NdM+K or NdM-K)" % (text,), "bad_dice", values=(text,))
 
 
 def _fields(rec, fields, protect=()):
