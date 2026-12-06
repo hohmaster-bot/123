@@ -61,7 +61,8 @@ Reading rules:
   THAT part, dark theme only, only the ones needed; in a part without UI changes open none.
 - During a part run break_check only by id prefix; the full run once at the end of the part.
 - Never paste long logs into messages or reports, only the summary lines.
-- Closed questions: `Wp_claude/ARCH/questions_archive.md` (word for word); search it by id, never load it whole.
+- Closed and bulk-confirmed questions: `Wp_claude/ARCH/questions_archive.md` (word for word). It is NOT read in
+  normal work; find an entry by id only when the owner asks about it (never load it whole).
 
 ## Testing
 Anything with numbers or state (formulas, effects, ticks, rest, purchases, save/load) gets a test.
