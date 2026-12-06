@@ -4,6 +4,7 @@ armor_shields 23, classes 3, damage_types 12, doll_slots 22, drive_types 10, fea
 godbound 3), skills 45, spells 2, statuses 4, trainings 1 (ranniag), weapon_groups 2, weapons 10 = 154; package 39 P3
 adds race_abilities 77 (ranniag 6 + 5 + 6 + 18 + 5 + 7 + 6 + 6 + 6 = 65, godbound 4 + 4 + 4 = 12): 231. Package 40 P2 adds the race base parts: Ranniag 5 + 4 + 5 + 5 + 5 + 5 + 5
 + 5 + 5 = 44 (White maiden has no HP part), Godbound 5 + 5 + 5 = 15: race abilities 109 + 27 = 136; all 290.
+Package 44 P2 adds the sample item Strong (a base buff, owner decision 3): items 4, all 291.
 Run: python Wp_claude/tests/model/test_pkg39b.py"""
 import io
 import json
@@ -53,7 +54,7 @@ S.case("labels-names", "decision 2: the shipped labels carry their names (ru) an
        [("core", "\u0411\u0430\u0437\u043e\u0432\u044b\u0435", "Core"), ("godbound", "Godbound", "Godbound"),
         ("ranniag", "\u0420\u0430\u043d\u043d\u0438\u0430\u0433", "Ranniag")])(
     lambda: [(lb.id, lb.name, lb.name_i18n["en"]) for lb in cix.index(layers(EMPTY))["sources"]])
-S.case("all", "decision 3: All + All = every entry (290 by hand, package 40); All + packs (the races, package 40 P3) = 12", (290, 290, 12))(
+S.case("all", "decision 3: All + All = every entry (291 by hand, package 44); All + packs (the races, package 40 P3) = 12", (291, 291, 12))(
     lambda: (count(EMPTY), cix.index(layers(EMPTY))["total"], count(EMPTY, kind="packs")))
 S.case("ranniag-races", "decision 3: Ranniag + packs (races) = 9, Godbound + packs = 3, Ranniag + trainings = 1, Ranniag + All "
        "= 9 + 1 + 109 = 119, core + feats = 5, core + packs = 0", (9, 3, 1, 119, 5, 0))(
@@ -73,9 +74,9 @@ def _new_label():
     return [lb.id for lb in ix["sources"]], count(f, "homebrew", "items"), count(f, "", "items"), count(f)
 
 
-# a temp user file with a new label: the label appears last; homebrew + items = 1; All + items = 3 + 1 = 4; 291
-S.case("user-label", "decision 2: a user file with a new label -> it appears; its entry has it (1); All + items 4; 291",
-       (["core", "godbound", "ranniag", "homebrew"], 1, 4, 291))(_new_label)
+# a temp user file with a new label: the label appears last; homebrew + items = 1; All + items = 4 + 1 = 5; 292
+S.case("user-label", "decision 2: a user file with a new label -> it appears; its entry has it (1); All + items 5; 292",
+       (["core", "godbound", "ranniag", "homebrew"], 1, 5, 292))(_new_label)
 S.case("race-abilities", "decisions 3, 4: Ranniag + race abilities = 65 + 44 = 109, Godbound + race abilities = 12 + 15 = 27 "
        "(by hand, package 40)", (109, 27))(lambda: (count(EMPTY, "ranniag", "race_abilities"), count(EMPTY, "godbound", "race_abilities")))
 
@@ -130,7 +131,7 @@ def _view():
     return len(v["rows"]), len(s.view("catalogs")["rows"]), v["kinds"] == schema.KINDS
 
 
-S.case("view", "the view catalogs takes the two filters (Ranniag + packs 9; All 290)", (9, 290, True))(_view)
+S.case("view", "the view catalogs takes the two filters (Ranniag + packs 9; All 291)", (9, 291, True))(_view)
 S.case("save-label", "a user file keeps its label on save (to_data writes the source field)", "homebrew")(
     lambda: cs.loads(cs.dumps(cs.load(os.path.join(user_file("keep", "items", {"id": "homebrew"}, []),
                                                    "items.json")))).source["id"])

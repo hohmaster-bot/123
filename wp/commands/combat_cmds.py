@@ -157,7 +157,11 @@ def pay_hp_cost(ch, amount=0):
 def _start(ch, st, ticks=None):
     """Activate a status entry: refusals, charge, full duration, one-shot part. A status has NO cost of its
     own (buffs.md, Q69): the ability or spell that creates it pays.
-    Returns (new character, the started status). The status is NOT yet placed in ch.statuses."""
+    Returns (new character, the started status). The status is NOT yet placed in ch.statuses.
+    Package 44 (Q286): an ACTIVE status with refresh_on_reuse is started again: the full duration, a charge if it has
+    charges, its one-shot part again (temp HP never stack with its own: they go up to the amount, not over it)."""
+    if st.active and st.refresh_on_reuse:
+        return _refresh(ch, st, ticks)
     if st.active:
         raise CommandError("status %s is already active" % st.name, "status_already_active", values=(st.name,))
     if not ef.can_activate(st):
@@ -193,6 +197,18 @@ def _start(ch, st, ticks=None):
     if started.duration == ef.INSTANT:
         started = ef.deactivate(started)   # applied once; the entry stays in the container
     return ch, started
+
+
+def _refresh(ch, st, ticks=None):
+    if not ef.can_activate(st):
+        raise CommandError("no charges left: %s" % st.name, "no_charges_left", values=(st.name,))
+    again = ef.activate(replace(st, active=False), ticks)
+    ch = rst.one_shot(ch, again)
+    if ef.holds_temp_hp(again):
+        before = dv.temp_hp_total(ch)
+        gained = ef.apply_one_shot(replace(again, temp_hp_stacks=False), before) - before
+        again = replace(again, temp_hp_left=again.temp_hp_left + max(0, gained))
+    return ch, again
 
 
 def _put_status(ch, st):

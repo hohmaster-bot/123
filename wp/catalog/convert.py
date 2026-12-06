@@ -6,7 +6,7 @@ from wp.core.effects import Effect, Status
 from wp.model.character import Item
 
 ITEM_FIELDS = ("kind", "hands", "slot", "weight_l", "quantity", "consumable", "activation_day", "activation_decade",
-               "on_use_status", "qualification_n", "base_slot_cost", "hp", "durability", "ilvl")
+               "on_use_status", "qualification_n", "base_slot_cost", "hp", "durability", "ilvl", "base_buff")
 
 
 def effect(d):
@@ -29,5 +29,6 @@ def status_from_entry(entry, sid=""):
                   cooldown_rounds=int(entry.get("cooldown_rounds", 0)), per_tick_hp=int(entry.get("per_tick_hp", 0)),
                   temp_hp_stacks=bool(entry.get("temp_hp_stacks", False)),
                   ignores_iterative=bool(entry.get("ignores_iterative", False)), active=False,
+                  refresh_on_reuse=bool(entry.get("refresh_on_reuse", False)),
                   tags=tuple(str(t) for t in entry.get("tags", ())), rerolls=rr.from_data(entry.get("rerolls")),
                   source="catalog:" + entry["id"])

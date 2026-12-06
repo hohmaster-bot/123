@@ -50,6 +50,12 @@ def at_base(ch):
             and not itm.spent(it)]
 
 
+def base_buffs(ch):
+    """Items at the base that give their bonuses there (package 44, Q117, owner decision 3): only a "base buff" item
+    (Item.base_buff); weapons, armor, activated and slot items give nothing at the base."""
+    return [it for it in at_base(ch) if it.base_buff]
+
+
 def base_used(ch):
     """Base slots taken: Item.base_slot_cost of every item at the base; grey items (spent, destroyed) take 0."""
     return sum(max(0, it.base_slot_cost) for it in ch.items

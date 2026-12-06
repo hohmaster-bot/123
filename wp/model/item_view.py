@@ -192,12 +192,12 @@ def shield_balance_bonus(ch):
 
 
 def item_effects(ch, ctx=None):
-    """Exactly one tab acts per worn or held item (D17). A weapon's own attack/damage
+    """Exactly one tab acts per worn or held item and per base buff at the base (D17; package 44 Q117). A weapon's own attack/damage
     effects belong to its attack records (attack_view), not to every roll."""
     out = []
     from wp.model import derived_view as dv     # lazy: derived_view imports this module
     ctx = dv.context(ch) if ctx is None else ctx
-    for it in _equipped(ch) + [i for i in _in_hands(ch) if not i.equipped] + dv.at_base(ch):
+    for it in _equipped(ch) + [i for i in _in_hands(ch) if not i.equipped] + dv.base_buffs(ch):
         for e in item_tab(it, picks(ch, it)):
             b = e.as_bonus(it.name, ctx)
             if rec.attack_groups(it) and b.target in (bo.ATTACK, bo.DAMAGE):

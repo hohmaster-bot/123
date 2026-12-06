@@ -152,6 +152,7 @@ class Status:
     held_by: str = ""                  # package 36 (decision 14)
     held_kept: bool = True
     tags: Tuple[str, ...] = ()         # package 38: free tags ("bleeding"): the condition status_tag:<tag>
+    refresh_on_reuse: bool = False     # package 44 (Q286): used again while active -> the full duration again, no stack
 
     def __post_init__(self):
         freeze_fields(self, ("per_tick_restore",))     # read-only (package 16 A7)

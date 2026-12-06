@@ -58,8 +58,8 @@ ENTRIES = [
     # ---------------------------------------------------------------- P2: the 12 races done properly
     dict(id="p37-race-usage", file="wp/model/races.py", old='held_by=a.get("held_by", ""), usage=_usage(a), rerolls',
          new='held_by=a.get("held_by", ""), usage=None, rerolls', suites=R, rule="P2.1: a race ability carries its recharge rule"),
-    dict(id="p37-race-source-ref", file="wp/model/races.py", old='"full_ticks", "source_ref", "temp_hp_stacks")',
-         new='"full_ticks", "temp_hp_stacks")', suites=R, rule="P2.1: a racial status follows its race ability"),
+    dict(id="p37-race-source-ref", file="wp/model/races.py", old='"full_ticks", "source_ref", "temp_hp_stacks",\n',
+         new='"full_ticks", "temp_hp_stacks",\n', suites=R, rule="P2.1: a racial status follows its race ability"),
     dict(id="p37-race-one-shot", file="wp/model/races.py",
          old='        extra["one_shot"] = tuple(OneShot(o["resource"], int(o["amount"])) for o in d["one_shot"])',
          new='        extra["one_shot"] = ()', suites=R, rule="P2.2: Heavy swing gives 2 temporary HP"),

@@ -12,16 +12,43 @@ text are written as open questions (Q330 and later).
   - OPEN_QUESTIONS.md keeps the 13 still open entries (Q102, Q105, Q117, Q150, Q286, Q303, Q309, Q313, Q314, Q315,
     Q317, Q321, Q323) and a one-line pointer to the archive heading.
   - CLAUDE.md: the archive is not read in normal work; an entry is found by id only when the owner asks.
+- P2 (the derived_view split; owner decisions 3 and 2):
+  - wp/model/derived_view.py (478 lines) -> the item part (picks, works, worn / held lists, ItemView, item_view,
+    armor / shield / touch values, proficiency, item_effects) moved to the new wp/model/item_view.py (204 lines);
+    derived_view (now 199 lines) re-exports every name; no behaviour change, all hand numbers unchanged (own commit).
+  - Decision 3 (Q117): new Item.base_buff (catalog field, schema, item form field "Бафф базы"); only a base buff at
+    the base gives its acting tab (sheet_numbers.base_buffs, used by the item effects and the blocks); weapons, armor,
+    activated and slot items at the base give nothing. The shipped sample item "Strong" (10 base slots, +2 Str,
+    base_buff) added to the items catalog. Old files: an item without the flag is not a base buff.
+  - Decision 2 (Q286): new Status.refresh_on_reuse (race data, statuses catalog schema, status form field);
+    activate_status / the trigger action on an ACTIVE status with the flag starts it again (full duration, no stack,
+    temp HP up to the amount); Heavy swing and Dragon tail: full_ticks 2 + the flag, texts updated; the existing
+    On / Off button of the status (remove_status) is the remove button.
+  - Tests: new model/test_pkg44a (12 cases, hand numbers); test_races37 heavy-swing / rahim-tail / plain-again moved
+    to decision 2; test_pkg16b Strong gets the flag; catalog counts 290 -> 291 (test_pkg39b, ui/test_p39b,
+    test_catalogs). Breaks: 10 new (p44-base-*, p44-refresh-*, p44-swing-ticks, p44-tail-ticks); p21-ilvl-dropped and
+    p37-race-source-ref retargeted to the new line.
 
 ## Tests and breaks
 - P1: run_all: suites 145, passed 145, failed 0. break_check: no entry changed (docs only; none run).
+- P2: run_all: suites 146, passed 146, failed 0. break_check p44 + p37-data-tail: entries 11, caught 11, missed 0;
+  the entries of every changed suite (races37, pkg39b, p39b, catalogs, pkg16b, i18n) and the two retargeted:
+  entries 62, caught 62, missed 0 (plus p21-ilvl / p37-race-source alone: 2 caught).
 
 ## Changes to old rules
 - P1: none (docs only).
+- P2 (consent: the package text): RULES/gear.md "Base contents": only base buffs give bonuses at the base (was:
+  every item at the base gave its acting tab, Q117); RULES/races.md: Heavy swing / Dragon tail last 2 ticks, removed
+  by hand, refresh on reuse (was: one tick, a second use refused, Q286); RULES/buffs.md "Duration kinds": the refresh
+  on reuse flag. ARCH/mechanisms.md "Item activation tabs", "Statuses and ticks".
 
 ## Assumptions
 - P1: none new. The set moved = the ids of the package 43 grouped table (its 174) - Q117 - Q286 + Q326-Q329 = 176.
+- P2: Q330 (the sample Strong was added: no such shipped item existed; a base buff gives its acting tab and its
+  block effects; the reuse pays a charge if any and applies the one-shot again, temp HP by the Q23 non-stacking rule;
+  the On / Off button is the remove button).
 
 ## Open questions (ids)
 - P1: none new. OPEN_QUESTIONS.md size: before 57308 bytes, 189 entries; after P1 7159 bytes, 13 entries.
   ARCH/questions_archive.md: 5553 -> 61220 bytes.
+- P2: new Q330; Q117 and Q286 decided by the owner (closed in P5).

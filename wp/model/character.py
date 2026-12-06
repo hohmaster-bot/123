@@ -136,6 +136,7 @@ class Item:
     slot: str = ""                     # doll slot id (wp/catalog/data/doll_slots.json); "" = no slot (package 16 E)
     ilvl: Optional[int] = None         # item level ILVL (doll.md); None = not given (package 21, Q133)
     base_slot_cost: int = 1            # base slots taken while left at the base (gear.md "Base"; grey items 0)
+    base_buff: bool = False            # package 44 (Q117, owner decision 3): gives its bonuses while it lies at the base
     source: str = ""                   # where it came from (loot, shop, template:<id>...), a label
     tags: Tuple[str, ...] = ()         # free tags ("trophy"; package 36, decision 13): tagged_base_slots:<tag>
     triggers: Tuple[Trigger, ...] = ()   # reminders on events or by hand (package 36, decision 6)

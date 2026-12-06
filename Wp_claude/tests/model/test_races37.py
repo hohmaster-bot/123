@@ -96,24 +96,26 @@ S.case("silver-charges", "P2.1: Eradication of filth 2 -> 1; the long rest -> 2;
 def _swing():
     c = took("ragmal")
     on = pressed(c, "heavy_swing", "swing")
-    after = run(on, ("tick", {}))
+    after = run(on, ("tick", {}), ("tick", {}))
     return dv.temp_hp_total(c), (status(on, "heavy_swing").active, dv.temp_hp_total(on)), \
         (status(after, "heavy_swing").active, dv.temp_hp_total(after))
 
 
-# 2 temporary HP for one tick: 0 -> 2 -> 0 after the zero-initiative tick
-S.case("heavy-swing", "P2.2: Heavy swing: its button turns the status on: temp HP 0 -> 2; the next tick ends it (0)",
-       (0, (True, 2), (False, 0)))(_swing)
+# 2 temporary HP: 0 -> 2 -> 0 after the SECOND zero-initiative tick (package 44, owner decision 2: duration 2)
+S.case("heavy-swing", "P2.2 / package 44: Heavy swing: its button turns the status on: temp HP 0 -> 2; the second "
+       "tick ends it (0)", (0, (True, 2), (False, 0)))(_swing)
 
 
 def _tail():
     c = run(took("rahim"), ("start_combat", {}))
     on = pressed(c, "dragon_tail", "tail")
-    return total(c, bo.AC), total(on, bo.AC), total(run(on, ("tick", {})), bo.AC)
+    one = run(on, ("tick", {}))
+    return total(c, bo.AC), total(on, bo.AC), total(one, bo.AC), total(run(one, ("tick", {})), bo.AC)
 
 
-# the AC bonuses: 0 -> -2 until the next zero-initiative tick -> 0
-S.case("rahim-tail", "P2.2: Rahim tail: AC bonuses 0 -> -2 until the next zero-initiative tick -> 0", (0, -2, 0))(_tail)
+# the AC bonuses: 0 -> -2, still -2 after one tick, 0 after the second (package 44, owner decision 2)
+S.case("rahim-tail", "P2.2 / package 44: Rahim tail: AC bonuses 0 -> -2; one tick -> -2; the second tick -> 0",
+       (0, -2, -2, 0))(_tail)
 
 
 def _hunt():
@@ -141,17 +143,14 @@ S.case("hunt", "P2.2: Hunt for incarnations: 4 mana per use (9 -> 5 -> 1, then r
 def _plain_again():
     c = run(took("ragmal"), ("start_combat", {}))
     on = pressed(c, "heavy_swing", "swing")
-    try:
-        pressed(on, "heavy_swing", "swing")
-        again = "stacked"
-    except Exception as e:                 # noqa: BLE001 - the refusal is the expected result
-        again = getattr(e, "reason", type(e).__name__)
-    return status(on, "heavy_swing").stacks, again
+    again = pressed(on, "heavy_swing", "swing")
+    return status(again, "heavy_swing").stacks, status(again, "heavy_swing").remaining, dv.temp_hp_total(again)
 
 
-# Heavy swing reads no "stacks": turning it on again is refused as before package 37 (already active), no stack
-S.case("plain-again", "P2.2: only a status whose effects read 'stacks' stacks; Heavy swing pressed twice: stacks 0, "
-       "the second press refused (already active)", (0, "status_already_active"))(_plain_again)
+# Heavy swing reads no "stacks": pressed again while active it refreshes (package 44, owner decision 2): no stack,
+# ticks back to 2, temp HP still 2 (not 4)
+S.case("plain-again", "P2.2 / package 44: only a status whose effects read 'stacks' stacks; Heavy swing pressed "
+       "twice: stacks 0, the duration back to 2, temp HP 2", (0, 2, 2))(_plain_again)
 
 
 def _counter():

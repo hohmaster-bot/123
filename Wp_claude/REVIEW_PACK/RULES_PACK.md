@@ -532,6 +532,8 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
 - Narrative infinite: until the GM cancels.
 - Instant/one-shot (applied once, e.g. temp HP).
 - Duration drops by 1 each zero-initiative phase automatically (resources.md).
+- [OWNER package 44, decision 2] Refresh on reuse (a status flag, data): a status with the flag used again while it
+  is active does not stack and is not refused: its duration starts again (Heavy swing, Dragon tail: back to 2 ticks).
 
 #### Value from the current overload [OWNER]
 - A status/ability may read the CURRENT overload as its number. Example: bonus to attack and damage with natural weapons
@@ -1423,6 +1425,12 @@ Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
   items: spent or destroyed, 0) and gives the effects of its acting tab ("Strong": +2 Str, 10 slots). base_view =
   (used, max, over); max = base slots (+ whole attention base points + effects "base_slots"); over the max is shown red,
   never refused. Tests: Strong at the base -> Str 12, 10 of 5 red; two items + a spent potion -> 2 of 5.
+- [OWNER package 44, decision 3, closes Q117] At the base only "base buff" items give bonuses: items that take base
+  slots and give permanent bonuses while they lie at the base (flag Item.base_buff, editable in the item form; the
+  shipped sample "Strong" is one). Ordinary weapons, armor, activated items and slot items give NOTHING at the base;
+  their bonuses act only while worn / held. An item gives either its normal bonuses or, when activated, its activated
+  bonuses. An item without the flag (old files) is not a base buff. Tests: Strong at the base -> Str 12; a longsword
+  with +1 attack at the base -> attack unchanged, held -> +1.
 
 #### Load display (package 30) [OWNER; closes Q197; the numbers do not change]
 - From 0 to the light limit: "light". Above light up to the maximum (the heavy limit): "load" (the old "heavy" state,
@@ -2288,8 +2296,12 @@ weapon group or module is written in code: a race is catalog data (since package
   - A charged racial status (Dance with blades, Shadow of Santerra, Eradication of filth) follows its race ability:
     Dance comes back at every combat start, Shadow and Eradication after the long rest. Test: Dance 1 -> 0 -> 1 at
     the next combat; Shadow 2 -> 1, the short rest keeps 1, the long rest -> 2.
-  - Heavy swing (Ragmal): 2 temporary HP until the next zero-initiative tick. Dragon tail (Rahim): -2 AC until the
-    next zero-initiative tick (the natural tail attack is parked).
+  - Heavy swing (Ragmal): 2 temporary HP; Dragon tail (Rahim): -2 AC (the natural tail attack is parked). [OWNER
+    package 44, decision 2, closes Q286] Both last "until the start of his next turn": the player removes the status
+    by hand (its Off button) at the start of his next turn; if he forgets, it ends by itself after the SECOND zero
+    initiative (duration 2 ticks); it does not stack with itself; used again while active, the duration is 2 again
+    (data: full_ticks 2 + the status flag refresh_on_reuse). Tests: on -> 2 temp HP; one tick -> still on; two -> gone;
+    a second use while active -> still 2 temp HP (not 4).
   - Hunt for incarnations (Ragmal): every use costs 4 mana and adds +1 fire or acid damage (cumulative) until the end
     of combat. Test: mana 9 -> 5 -> 1, damage +1 then +2, 0 after the combat.
   - Mordon type 5: -4 on the first five attacks of each combat = 5 charges of the history, one spent per attack,

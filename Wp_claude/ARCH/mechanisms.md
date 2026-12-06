@@ -148,15 +148,17 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 
 ## Item activation tabs
 - What: an item has two effect tabs, "not activated" (`effects_off`) and "activated" (`effects_on`); exactly ONE acts
-  (D17), nothing at HP 0. Item effects count while the item is worn (`equipped`), held (`in_hands`) or lies at the
-  base (base contents). A weapon's attack / damage effects go to its attack records, not to every roll.
-- Data: `Item.effects_off`, `Item.effects_on`, `Item.activated`, `Item.active_until`.
+  (D17), nothing at HP 0. Item effects count while the item is worn (`equipped`) or held (`in_hands`); at the base
+  only a base buff (`Item.base_buff`, package 44 Q117) gives its acting tab. A weapon's attack / damage effects go to
+  its attack records, not to every roll.
+- Data: `Item.effects_off`, `Item.effects_on`, `Item.activated`, `Item.active_until`, `Item.base_buff`.
 - Commands: `activate_item`, `deactivate_item`, `equip_item`, `unequip_item`, `equip_to_slot`, `equip_hands` ...
 - Views: `items`, `attacks`, `sources`.
 - Numbers: constants group `items` (enchant hardness, masterwork).
-- Code: `wp/model/items.py` (`tab`, `works`), `wp/model/derived_view.py` (`item_effects`), `wp/model/attack_view.py`.
+- Code: `wp/model/items.py` (`tab`, `works`), `wp/model/item_view.py` (`item_effects`; split from derived_view in
+  package 44), `wp/model/sheet_numbers.py` (`at_base`, `base_buffs`), `wp/model/attack_view.py`.
 - Rules: RULES/gear.md "Enabled / disabled (activation)", "Item HP".
-- Tests: model/test_pkg6, test_pkg8, test_pkg9, test_pkg14, test_attack.
+- Tests: model/test_pkg6, test_pkg8, test_pkg9, test_pkg14, test_attack, test_pkg44a.
 - Limits: an additive item repeats its base effects in the activated tab (no mode flag).
 
 ## Qualification abilities
@@ -201,7 +203,8 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 
 ## Statuses and ticks
 - What: status = buff = debuff; ACTIVE or not (no pause); duration N ticks / until end of combat / infinite /
-  instant; per-tick HP change (DoT < 0, heal > 0); one-shot part on activation; charges; flags. The tick
+  instant; per-tick HP change (DoT < 0, heal > 0); one-shot part on activation; charges; flags (refresh_on_reuse,
+  package 44: used again while active -> the full duration again, no stack). The tick
   (zero-initiative phase): active statuses lose 1 duration (expired -> inactive, the entry stays), balance regen and
   the damage items in the order most favourable for the player, then the per-tick heals; overload -1; cooldowns -1;
   per-round costs; triggers of zero_initiative. Negative HP states (dying / resting / stabilized) are statuses set by

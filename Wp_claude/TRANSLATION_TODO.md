@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (885)
+## Нет в ru.json (887)
 
-### catalog (115)
+### catalog (117)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -13,6 +13,7 @@
 - `catalog.field.attack_kind`
 - `catalog.field.auto`
 - `catalog.field.bab_growth`
+- `catalog.field.base_buff`
 - `catalog.field.base_slot_cost`
 - `catalog.field.basic`
 - `catalog.field.category`
@@ -81,6 +82,7 @@
 - `catalog.field.quantity`
 - `catalog.field.race`
 - `catalog.field.range_ft`
+- `catalog.field.refresh_on_reuse`
 - `catalog.field.rerolls`
 - `catalog.field.sample`
 - `catalog.field.saves`
@@ -913,9 +915,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (684)
+## Нет в en.json (686)
 
-### catalog (115)
+### catalog (117)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -924,6 +926,7 @@
 - `catalog.field.attack_kind`
 - `catalog.field.auto`
 - `catalog.field.bab_growth`
+- `catalog.field.base_buff`
 - `catalog.field.base_slot_cost`
 - `catalog.field.basic`
 - `catalog.field.category`
@@ -992,6 +995,7 @@
 - `catalog.field.quantity`
 - `catalog.field.race`
 - `catalog.field.range_ft`
+- `catalog.field.refresh_on_reuse`
 - `catalog.field.rerolls`
 - `catalog.field.sample`
 - `catalog.field.saves`
@@ -1617,7 +1621,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (820)
+## Лишние ключи (нигде не нужны) (822)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1738,6 +1742,7 @@
 - `form.field.attention`
 - `form.field.balance_bonus`
 - `form.field.base`
+- `form.field.base_buff`
 - `form.field.base_slot_cost`
 - `form.field.base_slots`
 - `form.field.base_speed`
@@ -1811,6 +1816,7 @@
 - `form.field.ranks`
 - `form.field.reactions`
 - `form.field.recharge`
+- `form.field.refresh_on_reuse`
 - `form.field.required_feat`
 - `form.field.required_tags`
 - `form.field.rerolls`

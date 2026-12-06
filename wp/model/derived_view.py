@@ -289,5 +289,5 @@ def weapon_level(ch, wid):
     return wpn.level(ch.weapon_catalog(), wid)
 
 
-from wp.model.sheet_numbers import (at_base, base_slots, base_used, base_view, comfort_rate_bonus,  # noqa: E402,F401
+from wp.model.sheet_numbers import (at_base, base_buffs, base_slots, base_used, base_view, comfort_rate_bonus,  # noqa: E402,F401
                                     mana_max, mana_pool, reactions, slot_pool, slot_pools)

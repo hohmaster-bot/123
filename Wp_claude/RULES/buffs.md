@@ -21,6 +21,8 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
 - Narrative infinite: until the GM cancels.
 - Instant/one-shot (applied once, e.g. temp HP).
 - Duration drops by 1 each zero-initiative phase automatically (resources.md).
+- [OWNER package 44, decision 2] Refresh on reuse (a status flag, data): a status with the flag used again while it
+  is active does not stack and is not refused: its duration starts again (Heavy swing, Dragon tail: back to 2 ticks).
 
 ## Value from the current overload [OWNER]
 - A status/ability may read the CURRENT overload as its number. Example: bonus to attack and damage with natural weapons

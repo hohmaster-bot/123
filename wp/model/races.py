@@ -44,7 +44,8 @@ def _effects(d):
     return tuple(convert.effect(e) for e in d.get("effects", ()))
 
 
-STATUS_FIELDS = ("per_tick_hp", "charge_source", "charge_per_round", "full_ticks", "source_ref", "temp_hp_stacks")
+STATUS_FIELDS = ("per_tick_hp", "charge_source", "charge_per_round", "full_ticks", "source_ref", "temp_hp_stacks",
+                 "refresh_on_reuse")
 
 
 def _usage(a):

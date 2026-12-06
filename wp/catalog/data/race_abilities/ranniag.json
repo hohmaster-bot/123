@@ -1091,12 +1091,12 @@
    "race": "rahim",
    "name": "Драконий хвост",
    "name_en": "Dragon tail",
-   "text": "With a melee attack: -2 AC until the next zero-initiative tick (the button turns the status on) and a tail hit: a natural attack 1d8, no extra attack penalty, the iterative penalty applies, no multi-attack penalty (the natural attack itself is parked).",
+   "text": "With a melee attack: -2 AC until the start of the next turn (the button turns the status on; remove it by hand at the start of the next turn, else it ends after the second zero-initiative tick; used again while active: the duration starts again) and a tail hit: a natural attack 1d8, no extra attack penalty, the iterative penalty applies, no multi-attack penalty (the natural attack itself is parked).",
    "triggers": [
     {
      "tid": "tail",
      "event": "manual",
-     "text": "Dragon tail: -2 AC until the next tick; tail 1d8",
+     "text": "Dragon tail: -2 AC until the start of the next turn; tail 1d8",
      "action": "add_status",
      "target": "dragon_tail",
      "amount": 0
@@ -1107,14 +1107,15 @@
      "id": "dragon_tail",
      "name": "Драконий хвост",
      "duration": "ticks",
-     "full_ticks": 1,
+     "full_ticks": 2,
+     "refresh_on_reuse": true,
      "effects": [
       {
        "target": "ac",
        "value": -2
       }
      ],
-     "text": "-2 AC until the next zero-initiative tick."
+     "text": "-2 AC until the start of the next turn (remove by hand; else ends after the second zero-initiative tick)."
     }
    ]
   },
@@ -1589,12 +1590,12 @@
    "race": "ragmal",
    "name": "Тяжёлый замах",
    "name_en": "Heavy swing",
-   "text": "Hitting with a two-handed weapon or a natural attack: 2 temporary HP until the next zero-initiative tick (the button turns the status on).",
+   "text": "Hitting with a two-handed weapon or a natural attack: 2 temporary HP until the start of the next turn (the button turns the status on; remove it by hand at the start of the next turn, else it ends after the second zero-initiative tick; used again while active: the duration starts again, no stack).",
    "triggers": [
     {
      "tid": "swing",
      "event": "manual",
-     "text": "Heavy swing: 2 temporary HP until the next tick",
+     "text": "Heavy swing: 2 temporary HP until the start of the next turn",
      "action": "add_status",
      "target": "heavy_swing",
      "amount": 0
@@ -1605,14 +1606,15 @@
      "id": "heavy_swing",
      "name": "Тяжёлый замах",
      "duration": "ticks",
-     "full_ticks": 1,
+     "full_ticks": 2,
+     "refresh_on_reuse": true,
      "one_shot": [
       {
        "resource": "temp_hp",
        "amount": 2
       }
      ],
-     "text": "2 temporary HP until the next zero-initiative tick."
+     "text": "2 temporary HP until the start of the next turn (remove by hand; else ends after the second zero-initiative tick)."
     }
    ]
   },

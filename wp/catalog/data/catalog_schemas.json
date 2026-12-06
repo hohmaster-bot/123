@@ -73,6 +73,7 @@
    {"name": "ilvl", "type": "int"},
    {"name": "qualification_n", "type": "int"},
    {"name": "base_slot_cost", "type": "int"},
+   {"name": "base_buff", "type": "bool"},
    {"name": "hp", "type": "int"},
    {"name": "durability", "type": "int"},
    {"name": "rerolls", "type": "list"}
@@ -96,6 +97,7 @@
    {"name": "cooldown_rounds", "type": "int"},
    {"name": "temp_hp_stacks", "type": "bool"},
    {"name": "ignores_iterative", "type": "bool"},
+   {"name": "refresh_on_reuse", "type": "bool"},
    {"name": "tags", "type": "list"},
    {"name": "module", "type": "str"},
    {"name": "rerolls", "type": "list"},

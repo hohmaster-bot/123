@@ -231,6 +231,12 @@ Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
   items: spent or destroyed, 0) and gives the effects of its acting tab ("Strong": +2 Str, 10 slots). base_view =
   (used, max, over); max = base slots (+ whole attention base points + effects "base_slots"); over the max is shown red,
   never refused. Tests: Strong at the base -> Str 12, 10 of 5 red; two items + a spent potion -> 2 of 5.
+- [OWNER package 44, decision 3, closes Q117] At the base only "base buff" items give bonuses: items that take base
+  slots and give permanent bonuses while they lie at the base (flag Item.base_buff, editable in the item form; the
+  shipped sample "Strong" is one). Ordinary weapons, armor, activated items and slot items give NOTHING at the base;
+  their bonuses act only while worn / held. An item gives either its normal bonuses or, when activated, its activated
+  bonuses. An item without the flag (old files) is not a base buff. Tests: Strong at the base -> Str 12; a longsword
+  with +1 attack at the base -> attack unchanged, held -> +1.
 
 ## Load display (package 30) [OWNER; closes Q197; the numbers do not change]
 - From 0 to the light limit: "light". Above light up to the maximum (the heavy limit): "load" (the old "heavy" state,

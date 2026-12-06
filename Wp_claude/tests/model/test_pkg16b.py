@@ -157,7 +157,8 @@ def base(*items, **kw):
 S.case("g7-base-strong", "gear.md Base example: item 'Strong' at the base gives +2 Str and takes 10 slots; 10 of 5 -> red",
        (12, (10, 5, True)))(
     lambda: (lambda c: (dv.ability_current(c, "str"), dv.base_view(c)))(
-        base(Item("strong", "Strong", carried=False, base_slot_cost=10, effects_off=(Effect("stat:str", 2),)))))
+        base(Item("strong", "Strong", carried=False, base_slot_cost=10, base_buff=True,
+                  effects_off=(Effect("stat:str", 2),)))))
 S.case("g7-base-grey", "gear.md: a grey (spent) item takes 0 slots; normal items 1 each -> 2 of 5", (2, 5, False))(
     lambda: dv.base_view(base(Item("a", "a", carried=False), Item("b", "b", carried=False),
                               Item("p", "potion", carried=False, consumable=True, quantity=0))))
