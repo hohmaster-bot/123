@@ -188,6 +188,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - `shield_side`: str
 - commands:
   - `activate_status(sid='', ticks=None)`
+  - `add_pool(name='', max=0, current=None, restore='manual')`
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
   - `buy_armor_grade(source='training')`
@@ -197,16 +198,22 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
+  - `edit_pool(pid='', **fields)` reasons: unknown_pool_fields
+  - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `pay_hp_cost(amount=0)`
+  - `remove_pool(pid='')`
   - `remove_status(sid='')` reasons: status_not_active
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
+  - `restore_pool(pid='')` reasons: restoring_blocked
   - `set_ignore_bag_weight(value=True)`
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `spend_pool(pid='', n=1)` reasons: cannot_spend_negative_amount, not_enough_need_have
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
+  - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
 
 ## editor
 
@@ -384,6 +391,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `exchange_comfort(n=1)` reasons: exchange_least_1_comfort, not_enough_comfort_have
   - `fire_trigger(source='', tid='')` reasons: not_found
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
+  - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `journal_note(text='')` reasons: note_needs_text
   - `learn_spell(name='', circle=1, discount=None, source='training')` reasons: circle_must_0_9, spell_needs_name
@@ -448,6 +456,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `spend_reroll(ref='')` reasons: no_reroll_left
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
+  - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
   - `use_consumable(iid='', n=1)` reasons: activates_status_which_not, not_consumable, not_enough_have_use, use_least_1
 
@@ -595,6 +604,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `end_cycle()`
   - `exchange_comfort(n=1)` reasons: exchange_least_1_comfort, not_enough_comfort_have
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
+  - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `pay_hp_cost(amount=0)`
   - `remove_ot_attention(n=1)` reasons: no_ot_remove, not_enough_attention_have, spend_least_1_attention
   - `remove_ot_comfort(n=1)` reasons: no_ot_remove, not_enough_comfort_have, spend_least_1_comfort
@@ -620,6 +630,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `spend_pool(pid='', n=1)` reasons: cannot_spend_negative_amount, not_enough_need_have
   - `spend_reaction(n=1)`
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
+  - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
   - `use_consumable(iid='', n=1)` reasons: activates_status_which_not, not_consumable, not_enough_have_use, use_least_1
 
@@ -714,18 +725,23 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - commands:
   - `activate_status(sid='', ticks=None)`
   - `add_experience(amount=0, note='', at='')`
+  - `add_pool(name='', max=0, current=None, restore='manual')`
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
   - `edit_experience_entry(xid='', amount=None, note=None)`
   - `edit_level_history(lid='', **fields)` reasons: unknown_field
+  - `edit_pool(pid='', **fields)` reasons: unknown_pool_fields
+  - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `pay_hp_cost(amount=0)`
   - `remove_experience_entry(xid='')`
   - `remove_level_history(lid='')`
+  - `remove_pool(pid='')`
   - `remove_status(sid='')` reasons: status_not_active
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `restore_charges(owner_kind='item', owner_id='')`
+  - `restore_pool(pid='')` reasons: restoring_blocked
   - `set_attack_source(kind='', source='')` reasons: no_attack_record, not_allowed
   - `set_base_speed(feet=None)` reasons: speed_cannot_negative
   - `set_charges(owner_kind='item', owner_id='', value=0)` reasons: charges_must_0
@@ -733,7 +749,9 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_ignore_bag_weight(value=True)`
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
+  - `spend_pool(pid='', n=1)` reasons: cannot_spend_negative_amount, not_enough_need_have
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
+  - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
 
 ## skills
 
@@ -796,6 +814,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_spell_damage(spid='', damage=())` reasons: not_found
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
+  - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
 
 ## statuses
 

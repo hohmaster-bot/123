@@ -48,6 +48,7 @@ then the domain ratings and the top-10 list.
 - rest.md
 - injuries.md
 - classes_magic.md
+- classes.md
 - resources.md
 - gear.md
 - progression.md
@@ -116,6 +117,7 @@ Each file: rules, then numeric examples (use them as tests).
 | rest.md | short rest, long rest, BP |
 | injuries.md | trauma points, injuries |
 | classes_magic.md | class editor tabs, mana/slots restore |
+| classes.md | the classes catalog: class entries, class abilities, level packs, choice groups (package 45; sources classes_src/) |
 | resources.md | HP, temp HP, balance, pain, trauma points, spirit, mana, overload, comfort, class resources, zero initiative, buffs |
 | gear.md | doll, hands, belt, bag, weight/load, base, armor, qualification, item codes |
 | progression.md | level up, training, weapon mastery, spell mastery |
@@ -966,6 +968,107 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
 - [OWNER, package 16 B] Circles 0-9 ONLY: no circle 10 or above anywhere (rules, data, code). cast_spell and
   learn_spell refuse any other circle with a reason.
 
+## File: classes.md
+
+### Classes catalog [OWNER 2026-12-07, package 45]
+
+Source texts of the owner (word for word, UTF-8): `Wp_claude/RULES/classes_src/` (koldun.txt, volshebnik.txt,
+otstupnik.txt; reindzher, skaut, mekhanik: next packages). They are the source of the class rules: quoted, never
+invented. Отступник is the class the owner calls "воин-маг". Mechanism: ARCH/mechanisms.md#class-catalog.
+
+#### Owner decisions [OWNER 2026-12-07]
+- D-C1: digitize class abilities of levels 1-6 as a catalog, like races. Digitize: resources, buffs, counters, class
+  abilities, professionalism, hit die. NOT needed: BAB / saves / mana / other-energy tables per level. The player
+  types those himself; they are already editable, so do not build level tables. Abilities of level 7+ and options
+  with a minimum level above 6 are out for now.
+- D-C2: Колдун "Сила наследия" in the level table IS "Подход" (one ability, named twice). The player picks ONE of the
+  9 approaches at level 1.
+- Choice groups (approach, school, bond item, bond creature, secrets): each option is a single entry with a group tag
+  and a "pick N" hint. The app WARNS and never blocks (the GM polices it).
+- Digitizing rule (all classes): mechanical = anything that changes a number on the sheet or needs a counter (a pool
+  with a max formula and +/- buttons, charges with max and recharge, a status / buff with effects, counters, formula
+  numbers); text with a reminder (a trigger where an event exists) for battlefield effects (other creatures,
+  positions, terrain, summons). The app never rolls dice and never automates outcomes.
+
+#### Structure
+- Class entry (catalog kind classes, classes.json): name, hit die, class skills (skill ids), skill points per level
+  (text "2 + Инт"), weapon / armor proficiency text, own professionalism (its text; its numbers are class numbers),
+  typed_numbers (BAB / saves stay the typed values, D-C1), spellbook, and for Колдун the known spells table
+  (spells_known). Taking it sets the class of the character (one class: another class is refused, the same skipped).
+- Abilities: single catalog entries (kind class_abilities, class_abilities/core.json), each carrying its pools /
+  charges / statuses / effects / triggers / rerolls / numbers, taken like a race ability with the source
+  class:<class id>; field level = the class level that gives it, group / pick / min_level / needs / excludes for the
+  warnings; repeatable options (Изучение магии, Зона помех) may be taken again (<id>_2 ...).
+- Packs (packs/core.json, pack kind class_level): "<Класс>, уровень 1 (база)" = the class entry + the fixed level 1
+  abilities; "<Класс>, уровень N" only where the level gives a fixed ability (Колдун, уровень 2 = Прямой контакт).
+  A level that gives only a pick (Отступник 2, 4, 6: a secret) has no pack (assumption Q338).
+- Warnings (view class, and the result of catalog_add / catalog_buy / pack_add / pack_buy): more options of a group
+  than its pick allows; fewer (N more may be picked); an option above the character level; a missing "needs"; an
+  ability held with one it takes away. Never a refusal.
+- Formula numbers: named numbers an ability shows (approach DC ...), computed on read over level, stat modifiers,
+  overload, professionalism (the purchases count) and pool:<id> (the current of a pool). Never stored.
+
+#### Колдун (koldun.txt)
+- d4; class skills (Профессия is not a catalog skill: Q337); "2 + Инт"; proficiency text; own professionalism: the
+  same buy_professionalism (300, Q333) at most <level> times; "Каждый нечетный раз ... повысьте КС Ваших заклинаний
+  на 1; каждый четный - выучите заклинание на круг выше": numbers (professionalism + 1) / 2 and professionalism / 2,
+  the spell DC number 10 + Хар + the odd bonus (+ circle).
+- Level 1 (base): Заклинания и магическая энергия (text + numbers), Отбросить материалы (text: the bonus feat is not a
+  catalog feat), Регенерация маны (alternative loot: text). Level 2: Прямой контакт (status, number level / 2).
+- Подход (group koldun_approach, pick 1): 9 entries, each with both of its abilities; "КС спасброска составляет 10 +
+  ХАР + половина уровня колдуна" = number 10 + cha_mod + level / 2 on the approaches whose text has a save
+  (Тауматургия, Цераномансия, Гидромансия, Танатропия, Элдримансия). Тауматургия: pool barrier charges max "уровню
+  колдуна/3 (округлить вверх)" = (level + 2) / 3. Экзомансия: pool temporary mana 2 x level refilled at the combat
+  start, counter echo points, number echo / 5 (DC). Пиромансия: counter passion (number). Гидромансия: counter wave
+  charges, zero-initiative reminder with a -1 button. Танатропия: counter harvest charges, zero-initiative reminder.
+  Элдримансия: pool hate tokens with max = level (over the max = the beast condition), +1 / -1 buttons, the beast
+  status (10 ticks, +5 ft speed). Геомансия, Сакромансия, Цераномансия: numbers and text.
+- Known spells: the table is data; learning a spell of a circle whose known spells reach the table number costs
+  double ("Превысив этот лимит, колдун тратит в два раза больше очков тренировок"; Q336).
+- Восточный колдун: one optional entry (text); it warns when held with Прямой контакт ("Вы теряете способность
+  «прямой контакт»").
+
+#### Волшебник (volshebnik.txt)
+- d4; the text gives no class skills, skill points or proficiency (Q337); spellbook (50%: the class spellbook flag);
+  5 cantrips a day = 5 charges, refilled by the long rest; bonus language (text).
+- Связь с предметом (group volshebnik_bond_item, pick 1): 5 categories x 3 abilities. Overload-scaled bonuses read the
+  CURRENT overload (buffs.md "Value from the current overload"): Бижутерия "Магическое сдерживание" luck bonus to AC
+  and CMD = min(overload, level); Посох "Поле искажений" saves + overload, Резервуар магии pool max level; Доспех
+  "Бронированный маг" armor skill penalty smaller by level / 2; Оружие numbers (overload, overload / 2, level / 2);
+  Книга "Стабильная магия" one charge per combat.
+- Связь с существом (group volshebnik_bond_creature, pick 1): Фамильяр (spell price discount 2 x level, pool Захват
+  маны max level by the long rest, number 3 + level / 3), Муза (numbers), Аватар (max HP + level).
+- Магическая школа (group volshebnik_school, pick 1): 8 schools; the mark "магического поля" is a status (an On
+  button); "КС как 10 + интеллект + перегрузка" = number; Превращение: the mark gives attack + overload and a
+  situational damage + overload (natural attacks; "заряд поля" read as the overload, Q340).
+- Professionalism (one entry, not tied to a level): Научное колдовство, Контроль поля (text); Магическая башня "+2
+  слота базы за каждый вложенный профессионализм" from the second purchase = base slots 2 x professionalism once
+  professionalism >= 2 (Q339), shown also as the separately marked number; the tower bonuses are statuses (On while
+  in the tower; Лаборатория +1 to linguistics / magic devices / magic art, Серебряная магия +1 saves).
+
+#### Отступник (otstupnik.txt)
+- d6; class skills (Профессия: Q337); "2 + Инт"; no armor; spellbook; 5 cantrips a day (charges); no own
+  professionalism (the 300 option).
+- Нестабильная энергия: pool max level + Int mod (manual: "не восстанавливается самостоятельно"); "раз в день ...
+  восстановить ... модификатору интеллекта" = one charge by the long rest and a button gain_pool int_mod;
+  "сопротивление магии 10 + его количество нестабильной энергии" = effect spell_resistance 10 + pool:unstable;
+  "перенести любое количество своей свободной маны в нестабильную энергию и наоборот" = command transfer_pool_mana
+  (above the max refused, Q335).
+- Магический секрет (group otstupnik_secret, pick 3 + level / 2: three at level 1, then one at each even level):
+  every secret with a minimum level <= 6 (41: the main list + Импровизация, Изучение магии продвинутое, Опутывающая
+  атака, Упрощение заклинаний продвинутое); a secret that spends unstable energy has a -N button; statuses for
+  Магическая точность (insight + Int mod to attacks), Магический щит (shield + Int mod to AC), Теневая вуаль (+5
+  stealth); numbers for the damage dice and the scaling.
+
+#### Assumptions of package 45
+Q335 transfer above the max, Q336 the double price, Q337 class skills, Q338 packs, Q339 the tower slots, Q340
+Превращение, Q341 "в день" = the long rest, Q342 one entry per option, Q343 durations, Q344 implicit needs
+(OPEN_QUESTIONS.md).
+
+#### Tests
+- tests/model/test_pkg45b.py (structure, warnings, packs), test_pkg45c.py (Колдун), test_pkg45d.py (Волшебник),
+  test_pkg45e.py (Отступник): numbers by hand from the quoted owner lines.
+
 ## File: resources.md
 
 ### Resources
@@ -1259,6 +1362,10 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
 - Blessings, immaterial and material things at player's home. Start 5 slots, max 10*level.
 - Item = 1 slot normally, some items/buffs more. "Grey" items take 0 slots.
 - Example: item "Strong" gives +2 Str and takes 10 slots.
+- [OWNER package 45, Q330] "Strong works like this: it occupies X base slots, e.g. 10. It gives the character a bonus,
+  e.g. +2 Str, until this buff is removed. It is just an example and is not needed in the catalog." A base buff is not
+  an equipment item and needs no equipment slot: it takes base slots only (taken from a catalog it lies at the base;
+  wearing it or taking it in the hands is refused). The shipped items catalog has no Strong.
 - Base can temporarily exceed limit: player must carry something away or drop; show red indicator (like encumbrance).
 - [package 22 B7] 1 base point = 1 base slot; attention base points are kept in tenths, every whole point is +1 slot.
 - Buffs from base give abilities, permanent parameters, or improve modifiers.
@@ -1433,7 +1540,7 @@ Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
   never refused. Tests: Strong at the base -> Str 12, 10 of 5 red; two items + a spent potion -> 2 of 5.
 - [OWNER package 44, decision 3, closes Q117] At the base only "base buff" items give bonuses: items that take base
   slots and give permanent bonuses while they lie at the base (flag Item.base_buff, editable in the item form; the
-  shipped sample "Strong" is one). Ordinary weapons, armor, activated items and slot items give NOTHING at the base;
+  owner example "Strong" is one; package 45: not a shipped catalog item). Ordinary weapons, armor, activated items and slot items give NOTHING at the base;
   their bonuses act only while worn / held. An item gives either its normal bonuses or, when activated, its activated
   bonuses. An item without the flag (old files) is not a base buff. Tests: Strong at the base -> Str 12; a longsword
   with +1 attack at the base -> attack unchanged, held -> +1.
@@ -1856,6 +1963,10 @@ Mechanism: ARCH/mechanisms.md#catalog-kinds-sources-buy-add-packs.
 - Taking a race pack sets the race name of the character to the pack name. Tests: Add pack Mordon -> its 11
   abilities, race name Mordon, training unchanged; a pack Flight 600 + Good flight 300: Buy 2000 -> 1100, with 800
   refused.
+- [OWNER package 45, closes Q309] A shipped race pack ALSO holds the priced traits of its race (Rahim Flight 600 and
+  Good flight 300, Skerde Sea dweller 100 and Hold breath 100); Buy of such a pack pays their prices, Add takes them
+  free. The Mordon histories and their buy-outs stay single entries (Wp_claude/tools/make_race_packs.py --priced).
+  Tests: Buy Rahim 2000 -> 1100 (800 refused); Buy Skerde 2000 -> 1800.
 
 #### Remove in the editor mode [OWNER, package 40, decision 5]
 - In the Editor mode only ("Режим редактора") every taken ability, feat, item, status, quirk and training has a
@@ -2116,7 +2227,8 @@ Old beta had no real edit or training mode: just an "add X" button. The new app 
   [OWNER, Q29] This 300-point option applies only IF THE CLASS HAS NO PROFESSIONALISM OF ITS OWN.
   The "professionalism level" number above is a placeholder for classes without their own professionalism:
   do NOT develop it further (no new code for it).
-- Cannot exceed character level.
+- Cannot exceed character level. [OWNER package 45, closes Q105] Professionalism can be bought at most <character
+  level> times (Character.professionalism counts the purchases). Tests: level 3 -> 3 purchases, the 4th refused.
 - Class abilities (ONLY class abilities) may reference professionalism level instead of character level.
 - Professionalism may also be a REQUIREMENT for activating items.
 - Example: a wizard gets Mage Tower: gives professionalism x2 slots, spendable on narrative bonuses; effectively base bonuses.
@@ -2168,7 +2280,7 @@ and never refunds. Prices are the constants of wp/core/training.py (data, not sc
   200 + 50 * other specialized; normal -> specialized pays both; refused for the same or a lower tier (skills.md).
 - buy_professionalism(skills, class_skill_points): 300; class skill points 2+ / 4+ / 6+ / 8+ -> exactly 1 / 2 / 3 / 4
   chosen skills become specialized; refused below 2 points, for a wrong number of skills, for an already specialized
-  skill, and a second time (assumption Q105). With a class both are checked
+  skill, and above <character level> purchases (owner package 45, Q105). With a class both are checked
   (package 25 B, Q104 closed; the package 15 note is archived).
 - learn_spell(name, circle, discount): 20 + 10 * circle^2, half with discount (a class with a book, or learning from a
   teacher or a scroll); circle 0..9. A minimal spell record (id, name, circle, source, cost, upgrades).
@@ -2596,6 +2708,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | class.save_good_base | 2 | points | ASSUMPTION (ROADMAP): good save = base + level / divisor, rounded down |
 | class.save_good_divisor | 2 | levels | ASSUMPTION (ROADMAP): good save divisor |
 | class.save_poor_divisor | 3 | levels | ASSUMPTION (ROADMAP): poor save = level / divisor, rounded down |
+| class.over_limit_spell_factor | 2 | factor | OWNER (package 45, Koldun): over the limit of known spells a new spell costs this many times the training |
 | narrative.principle_min_level | 2 | level | a drive at this level or higher expects a principle (reminder only) |
 | spells.areas | ["single", "cone", "line", "burst", "other"] | ids | area ids of spell damage components (package 25 F) |
 | actions.base | 3 | actions | actions per turn before effects actions_max (owner, package 26 A) |

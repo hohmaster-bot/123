@@ -14,3 +14,12 @@
   (of the current level) and `principle_missing` (level >= `narrative.principle_min_level`, empty principle).
 - Qualification abilities of items (package 43, was hidden properties): ARCH/mechanisms.md#qualification-abilities.
 - Pick flags: `wp/model/pick_flags.py`; spell damage: `Spell.damage` (SpellDamage), `wp/model/spell_damage.py`.
+
+## Class catalog (package 45, D-C1 / D-C2)
+- The shipped classes Колдун, Волшебник, Отступник (classes.json; the 3 SAMPLE entries stay: older tests use them) are
+  taken from the catalog (catalog_add kind classes, or the pack "<Класс>, уровень 1 (база)"): the same set_class
+  snapshot; another class is refused (class_other), the same skipped. `ClassInfo.typed_numbers` = BAB and saves are the
+  typed values (D-C1). New ClassInfo fields: skill_points, proficiency, professionalism_text, module, spells_known.
+- Class abilities: kind class_abilities (`wp/catalog/class_catalog.py`), feats with the source class:<id> and the
+  fields group / pick / min_level / class_level / numbers (ClassNumber) / excludes; `wp/model/class_view.py` (view
+  `class`: head, abilities, groups, numbers, warnings). Full description: ARCH/mechanisms.md#class-catalog.

@@ -65,9 +65,9 @@ def _take():
 
 
 S.case("take", "Q304: a weapon Add on / Buy greyed (no price); leather armor Add; Light Buy 20 -> 1980; the items "
-       "and the spell on the sheet; weapon groups and classes greyed",
+       "and the spell on the sheet; weapon groups greyed; package 45: a class Add on / Buy greyed (no price)",
        ((False, True), True, True, (False, True), True, (True, True), True,
-        ["catalog:club", "catalog:leather_armor"], ["Light"], 1980, (False, False), (False, False)))(_take)
+        ["catalog:club", "catalog:leather_armor"], ["Light"], 1980, (False, False), (False, True)))(_take)
 
 if __name__ == "__main__":
     sys.exit(S.run())

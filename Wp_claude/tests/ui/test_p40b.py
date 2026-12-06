@@ -67,11 +67,12 @@ def _packs():
             race.table.item(0, 0).text() == MORDON, race.table.rowCount())
 
 
-# 12 race packs under one section title "Races"; Mordon 11 entries, price 0; Add -> 11 abilities, training 2000;
+# 12 race packs under one section title "Races"; package 45: the 4 class level packs come first under "Class levels"
+# (the sections sort by the pack kind: class_level < race), 12 + 4 = 16 packs; Mordon 11 entries, price 0; Add -> 11 abilities, training 2000;
 # the Race tab: the title row Mordon + 11 abilities = 12 rows
-S.case("packs-tab", "decision 3: the tab Ready packs: section Races, 12 packs; Mordon '11 entries; price 0'; Add and "
+S.case("packs-tab", "decision 3: the tab Ready packs: sections Class levels (first) and Races, 16 packs; Mordon '11 entries; price 0'; Add and "
        "Buy on, no Effects; Add -> race name Mordon, 11 abilities, training 2000; the Race tab groups them",
-       (["", "Races"], 12, "11 entries; price 0", (True, True, False), True, True, 11, 2000, True, 12))(_packs)
+       (["", "Class levels"], 16, "11 entries; price 0", (True, True, False), True, True, 11, 2000, True, 12))(_packs)
 
 
 def _new_file():

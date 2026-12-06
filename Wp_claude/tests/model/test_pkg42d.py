@@ -1,7 +1,7 @@
 """Package 42 P4 (Q304): weapons, armor, shields and spells are taken from the catalog (catalog_add / catalog_buy):
 weapons / armor / shields into the inventory as items with their stored fields (no weapon group mechanics; no
 training price: Buy refused no_price, Add only), spells into the spell list (Spell: name, circle, classes, text,
-source; Buy pays the new spell price). Classes and weapon groups stay not taken.
+source; Buy pays the new spell price). Weapon groups stay not taken (classes: package 45).
 Hand numbers: a test Longsword (a user entry: 1d6 / 1d8, crit 19, 40 L); AC 10 + leather armor 2 = 12 (defense.md;
 Dex 10 -> 0), max Dex 6, penalty -1; a light wooden shield +1 in the hands -> 13; training.md: a new spell
 20 + 10 * circle^2: Light (circle 0) 20, Fire dart (circle 2) 60.
@@ -104,11 +104,12 @@ S.case("spell-price", "Buy Fire dart (circle 2): 20 + 10 * 4 = 60: 2000 -> 1940,
 
 def _greyed():
     s = session("grey")
-    return [ui_data.catalog_offer(s, k, e)["add"].reason for k, e in (("classes", "sample_fighter"),
-                                                                      ("weapon_groups", "contact"))]
+    offer = ui_data.catalog_offer(s, "classes", "sample_fighter")
+    return [offer["add"], offer["buy"].reason, ui_data.catalog_offer(s, "weapon_groups", "contact")["add"].reason]
 
 
-S.case("greyed", "classes and weapon groups stay not taken", ["kind_not_taken", "kind_not_taken"])(_greyed)
+S.case("greyed", "weapon groups stay not taken; package 45: a class is taken by Add (free), Buy has no price",
+       [None, "no_price", "kind_not_taken"])(_greyed)
 
 if __name__ == "__main__":
     sys.exit(S.run())

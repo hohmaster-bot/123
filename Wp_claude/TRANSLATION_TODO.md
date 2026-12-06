@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (887)
+## Нет в ru.json (900)
 
-### catalog (118)
+### catalog (131)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -20,6 +20,7 @@
 - `catalog.field.charge_per_round`
 - `catalog.field.charge_source`
 - `catalog.field.charges_max`
+- `catalog.field.class`
 - `catalog.field.class_skills`
 - `catalog.field.consumable`
 - `catalog.field.cooldown_rounds`
@@ -43,11 +44,13 @@
 - `catalog.field.duration`
 - `catalog.field.effects_off`
 - `catalog.field.effects_on`
+- `catalog.field.excludes`
 - `catalog.field.finesse`
 - `catalog.field.flags`
 - `catalog.field.full_ticks`
 - `catalog.field.granted_maneuvers`
 - `catalog.field.grants_feats`
+- `catalog.field.group`
 - `catalog.field.groups`
 - `catalog.field.hands`
 - `catalog.field.hardness`
@@ -60,8 +63,10 @@
 - `catalog.field.ilvl`
 - `catalog.field.is_stance`
 - `catalog.field.kind`
+- `catalog.field.level`
 - `catalog.field.mana_cost`
 - `catalog.field.max_dex`
+- `catalog.field.min_level`
 - `catalog.field.name`
 - `catalog.field.name_en`
 - `catalog.field.name_i18n`
@@ -70,6 +75,7 @@
 - `catalog.field.no_parry`
 - `catalog.field.node`
 - `catalog.field.notes`
+- `catalog.field.numbers`
 - `catalog.field.on_use_status`
 - `catalog.field.own_professionalism`
 - `catalog.field.param`
@@ -77,7 +83,10 @@
 - `catalog.field.per_tick_dice`
 - `catalog.field.per_tick_hp`
 - `catalog.field.physical`
+- `catalog.field.pick`
 - `catalog.field.price_sp`
+- `catalog.field.professionalism_text`
+- `catalog.field.proficiency`
 - `catalog.field.qualification`
 - `catalog.field.qualification_n`
 - `catalog.field.quantity`
@@ -93,6 +102,7 @@
 - `catalog.field.set_title`
 - `catalog.field.short_name`
 - `catalog.field.skill_penalty`
+- `catalog.field.skill_points`
 - `catalog.field.slot`
 - `catalog.field.source`
 - `catalog.field.special`
@@ -101,16 +111,19 @@
 - `catalog.field.spell_failure_pct`
 - `catalog.field.spell_penalty_mana`
 - `catalog.field.spellbook`
+- `catalog.field.spells_known`
 - `catalog.field.stat`
 - `catalog.field.tags`
 - `catalog.field.temp_hp_stacks`
 - `catalog.field.touch_bonus`
 - `catalog.field.triggers`
+- `catalog.field.typed_numbers`
 - `catalog.field.usage`
 - `catalog.field.variable`
 - `catalog.field.weight`
 - `catalog.field.weight_l`
 - `catalog.kind.armor_shields`
+- `catalog.kind.class_abilities`
 - `catalog.kind.classes`
 - `catalog.kind.damage_types`
 - `catalog.kind.doll_slots`
@@ -915,9 +928,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (687)
+## Нет в en.json (700)
 
-### catalog (118)
+### catalog (131)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -933,6 +946,7 @@
 - `catalog.field.charge_per_round`
 - `catalog.field.charge_source`
 - `catalog.field.charges_max`
+- `catalog.field.class`
 - `catalog.field.class_skills`
 - `catalog.field.consumable`
 - `catalog.field.cooldown_rounds`
@@ -956,11 +970,13 @@
 - `catalog.field.duration`
 - `catalog.field.effects_off`
 - `catalog.field.effects_on`
+- `catalog.field.excludes`
 - `catalog.field.finesse`
 - `catalog.field.flags`
 - `catalog.field.full_ticks`
 - `catalog.field.granted_maneuvers`
 - `catalog.field.grants_feats`
+- `catalog.field.group`
 - `catalog.field.groups`
 - `catalog.field.hands`
 - `catalog.field.hardness`
@@ -973,8 +989,10 @@
 - `catalog.field.ilvl`
 - `catalog.field.is_stance`
 - `catalog.field.kind`
+- `catalog.field.level`
 - `catalog.field.mana_cost`
 - `catalog.field.max_dex`
+- `catalog.field.min_level`
 - `catalog.field.name`
 - `catalog.field.name_en`
 - `catalog.field.name_i18n`
@@ -983,6 +1001,7 @@
 - `catalog.field.no_parry`
 - `catalog.field.node`
 - `catalog.field.notes`
+- `catalog.field.numbers`
 - `catalog.field.on_use_status`
 - `catalog.field.own_professionalism`
 - `catalog.field.param`
@@ -990,7 +1009,10 @@
 - `catalog.field.per_tick_dice`
 - `catalog.field.per_tick_hp`
 - `catalog.field.physical`
+- `catalog.field.pick`
 - `catalog.field.price_sp`
+- `catalog.field.professionalism_text`
+- `catalog.field.proficiency`
 - `catalog.field.qualification`
 - `catalog.field.qualification_n`
 - `catalog.field.quantity`
@@ -1006,6 +1028,7 @@
 - `catalog.field.set_title`
 - `catalog.field.short_name`
 - `catalog.field.skill_penalty`
+- `catalog.field.skill_points`
 - `catalog.field.slot`
 - `catalog.field.source`
 - `catalog.field.special`
@@ -1014,16 +1037,19 @@
 - `catalog.field.spell_failure_pct`
 - `catalog.field.spell_penalty_mana`
 - `catalog.field.spellbook`
+- `catalog.field.spells_known`
 - `catalog.field.stat`
 - `catalog.field.tags`
 - `catalog.field.temp_hp_stacks`
 - `catalog.field.touch_bonus`
 - `catalog.field.triggers`
+- `catalog.field.typed_numbers`
 - `catalog.field.usage`
 - `catalog.field.variable`
 - `catalog.field.weight`
 - `catalog.field.weight_l`
 - `catalog.kind.armor_shields`
+- `catalog.kind.class_abilities`
 - `catalog.kind.classes`
 - `catalog.kind.damage_types`
 - `catalog.kind.doll_slots`
@@ -1622,7 +1648,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (826)
+## Лишние ключи (нигде не нужны) (827)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -2285,6 +2311,7 @@
 - `tabs_page.catalogs.new_file_label`
 - `tabs_page.catalogs.of_race`
 - `tabs_page.catalogs.pack_entries`
+- `tabs_page.catalogs.pack_kind.class_level`
 - `tabs_page.catalogs.pack_kind.race`
 - `tabs_page.catalogs.pack_summary`
 - `tabs_page.catalogs.reset`

@@ -20,7 +20,8 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 [Catalog kinds sources Buy Add packs](#catalog-kinds-sources-buy-add-packs) |
 [Training purchases](#training-purchases) | [Pools](#pools) | [Rerolls](#rerolls) |
 [Comfort per fight](#comfort-per-fight) | [Generic form engine](#generic-form-engine) | [Rest](#rest) |
-[Injuries and pain](#injuries-and-pain) | [Notes](#notes) | [Layout and themes data](#layout-and-themes-data)
+[Injuries and pain](#injuries-and-pain) | [Notes](#notes) | [Layout and themes data](#layout-and-themes-data) |
+[Class catalog](#class-catalog)
 
 ## AC ladder
 - What: which AC layer an attack roll landed in. base = 10 + every negative part; then the layers in a fixed order
@@ -77,7 +78,8 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   of every sheet number), RULES/defense.md "Typed bonus pools", RULES/index.md "Cross-cutting".
 - Tests: core/test_effects, core/test_bonuses, model/test_pkg14, test_pkg16a, test_pkg36b, test_pkg38a.
 - Limits: morale and pain are roll bonuses, never sheet-target values; a stat:<id> effect reads the STORED scores
-  (no loops, Q118).
+  (no loops, Q118). Package 45: formulas also read overload, professionalism (the purchases count) and pool:<id>
+  (the current of a pool), e.g. Otstupnik SR 10 + pool:unstable, Volshebnik luck AC min(overload, level).
 
 ## Rule constants as targets
 - What: every numeric constant of constants.json is the effect target `const:<id>`: an effect adds its value
@@ -282,7 +284,8 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   weapons / armor / spells), RULES/races.md.
 - Tests: storage/test_catalogs, model/test_pkg39b, test_pkg39c, test_pkg40b .. test_pkg40e, test_pkg42d, test_pkg42e,
   ui/test_p40c.
-- Limits: classes and weapon groups are not taken yet; a skill family needs a sub-skill name (Q304).
+- Limits: weapon groups are not taken yet (classes: package 45, see [Class catalog](#class-catalog)); a skill family
+  needs a sub-skill name (Q304).
 
 ## Training purchases
 - What: every purchase that spends training points (source training; race / class / loot / quirk / template never
@@ -306,15 +309,19 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 
 ## Pools
 - What: class / race resource pools: max is a number or a formula over the current sheet; current is stored, never
-  below 0, above max shown as "over max" (no clamp); restored by rests / ticks by their rule.
+  below 0, above max shown as "over max" (no clamp); restored by rests / ticks by their rule. Package 45: a COUNTER
+  is a pool with max "" (no max: its max reads as its current, never over max; echo points, wave / harvest charges);
+  gain_pool adds an amount (a number or a formula, e.g. int_mod) up to the max; transfer_pool_mana moves mana into a
+  pool and back (refused above the target max, Q335); the current of a pool is the formula variable pool:<id>.
 - Data: `ResourcePool` (Character.pools).
-- Commands: `add_pool`, `edit_pool`, `remove_pool`, `spend_pool`, `restore_pool`.
+- Commands: `add_pool`, `edit_pool`, `remove_pool`, `spend_pool`, `restore_pool`, `gain_pool`, `transfer_pool_mana`
+  (package 45; gain_pool is in the run_command allowlist of triggers).
 - Views: `resources` (pools), `sources` number `pool:<id>`.
 - Numbers: in the pool record (max formula).
 - Code: `wp/model/pool_view.py`, `wp/commands/pool_cmds.py`.
 - Rules: RULES/resources.md "Resource pools", "Over max", "Class resources".
-- Tests: model/test_pkg13, test_pkg14, test_pkg16a, test_pkg33, test_pkg41b, ui/test_resources.
-- Limits: none known.
+- Tests: model/test_pkg13, test_pkg14, test_pkg16a, test_pkg33, test_pkg41b, ui/test_resources, test_pkg45b, test_pkg45e.
+- Limits: transfer_pool_mana has no UI button yet (the command and its reminder exist).
 
 ## Rerolls
 - What: any carrier (feat / race ability, item, status, quirk, injury, training) may grant reroll charges with a
@@ -424,3 +431,32 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Tests: storage/test_settings, test_themes_panels, test_themes35, test_qss_shell, test_pkg31, ui/test_layout35,
   ui/test_themes35_ui.
 - Limits: a layout warning never forbids (block under min size, HP controls hidden).
+
+## Class catalog
+- What: the classes of the owner texts (package 45, D-C1 / D-C2) as catalog entries like races: a class entry (kind
+  classes: hit die, class skills, skill points text, proficiency text, own professionalism text, typed_numbers = BAB
+  and saves typed by the player, spellbook, the Koldun known spells table) and its abilities of levels 1-6 (kind
+  class_abilities: the race ability fields + class, level, group, pick, min_level, needs, excludes, repeatable,
+  numbers), taken like a race ability with the source class:<class id>; level packs (pack kind class_level:
+  "<Class>, level 1 (base)" = the class entry + the fixed level 1 abilities, "<Class>, level N" where the level has a
+  fixed ability). Choice groups WARN and never block: view class and the result of catalog_add / catalog_buy /
+  pack_add / pack_buy list the warnings (group over / left, below level, needs, excludes). Formula numbers (ClassNumber)
+  are named numbers of an ability computed on read. Taking a class sets Character.class_id / class_info (another
+  class is refused: no multiclass; the same is skipped). Professionalism: bought at most <level> times
+  (Character.professionalism; own class professionalism without skills, Q333); the formula variable professionalism.
+  Learning a spell over the class table of known spells costs double (constant class.over_limit_spell_factor).
+- Data: `wp/catalog/data/classes.json`, `class_abilities/core.json`, `packs/core.json` (texts word for word from
+  Wp_claude/RULES/classes_src/); `ClassInfo` (+ typed_numbers, skill_points, proficiency, professionalism_text,
+  module, spells_known), `ClassNumber`, Feat (+ group, pick, min_level, class_level, numbers, excludes).
+- Commands: `catalog_add` / `catalog_buy` (kinds classes, class_abilities), `pack_add` / `pack_buy`, `set_class`,
+  `buy_professionalism`, `learn_spell`, `gain_pool`, `transfer_pool_mana`.
+- Views: `class` (class entry, abilities, groups, numbers, warnings), `catalogs`, `resources` (the pools), `sheet`.
+- Numbers: in the catalog data (pool max formulas, effect formulas, numbers); constants class.*.
+- Code: `wp/catalog/class_catalog.py`, `wp/model/class_view.py`, `wp/model/classes.py`, `wp/commands/class_cmds.py`,
+  `wp/commands/catalog_take_cmds.py`, `wp/commands/pack_cmds.py`, `wp/model/races.py` (take_ability with a source).
+- Rules: RULES/classes.md, RULES/training.md "Professionalism".
+- Tests: model/test_pkg45b (structure, warnings, packs), test_pkg45c (Koldun), test_pkg45d (Volshebnik), test_pkg45e
+  (Otstupnik).
+- Limits: no UI tab for the class view yet (the catalog, packs, pools, statuses and effects show as before); no
+  multiclass, no level tables, no levels 7+; class abilities grant no catalog feats yet; the sample classes stay
+  (tests use them).

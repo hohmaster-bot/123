@@ -57,7 +57,7 @@ def full_hp(ch):
     return run(ch, ("set_value", {"resource": "hp", "value": dv.hp_pool(ch).max}))
 
 
-PACKS = cs.load_shipped("packs").entries
+PACKS = [e for e in cs.load_shipped("packs").entries if e.get("pack_kind", "race") == "race"]  # package 45: + class packs
 S.case("catalog", "P4: 12 races, 3 of the module godbound and 9 of ranniag, one data file per module (package 40: "
        "the race packs)", (12, 3, 9))(lambda: (len(PACKS), sum(1 for e in PACKS if e["module"] == "godbound"),
                                           sum(1 for e in PACKS if e["module"] == "ranniag")))
