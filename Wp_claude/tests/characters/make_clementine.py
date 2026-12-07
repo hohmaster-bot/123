@@ -6,12 +6,14 @@ tests (model/test_pkg47b.py) compare them with the owner's prices. Readings (OPE
   the race); the level 1 hit die roll 4 (d4 max); the class table numbers typed by hand from the sheet: BAB 0, base
   saves Fort 0 / Ref 0 / Will 2, class mana 2 (sheet mana 8 - Ragmal mana 6), a mana caster;
 - the advanced skills bought in the owner's order (40, 60, 80, 100: no other advanced skill yet), THEN the familiar
-  makes Kulinarija specialized for free (source class); ranks I of the three advanced skills the sheet shows at +6;
+  skill Kulinarija (package 49, owner Q365: the familiar skill counts as specialized and advanced on read; the stored
+  tier stays normal; the owner's row "Spec Kulinarija 0"); ranks I of the three advanced skills the sheet shows at +6;
 - package 48 (Q354 was a bug): the familiar skill is chosen (set_ability_choice: Kompetenciya famil'yara -> Kulinarija),
   so its +3 circumstance counts in the skill (+6 -> +9, the owner's sheet);
 - Gramotnost' is not in the catalog: bought as a catalog training made of the owner's line (name, price 100);
-- the Volshebnik professionalism pack (its 4 abilities) is added with the professionalism purchase; its spell
-  Expeditious Retreat is learned free (source class);
+- package 49 (owner: professionalism BY NUMBER): the professionalism purchase takes the pack "Professionalizm
+  Volshebnik 1" (Nauchnoe koldovstvo, Kontrol' polya, the spell of the max circle; no tower before the 2nd); its
+  spell Expeditious Retreat is learned free (source class);
 - the stick, the mage's book and the magic components are items with the owner's names only.
 Run: python Wp_claude/tests/characters/make_clementine.py  (writes clementine.json next to this file)"""
 import os
@@ -94,8 +96,7 @@ def build():
     b.run("edit_sheet", bab=0, save_base={"fort": 0, "ref": 0, "will": 2}, caster="mage", mana_enabled=True,
           mana=Pool(0, 2))
     b.paid("\u041e\u0441\u043e\u0431\u043e\u0435", "\u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c", "catalog_buy", kind="trainings", entry=LITERACY)
-    b.paid("\u041a\u043b\u0430\u0441\u0441", "\u041f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c 1", "buy_professionalism")
-    b.pack("volsh_professionalism")
+    b.paid("\u041a\u043b\u0430\u0441\u0441", "\u041f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c 1", "buy_professionalism")   # pack 1 (pkg 49)
     b.run("learn_spell", name=PROF_SPELL, circle=1, source=CLASS)
     wood = b.skill("craft_3", WOOD)
     conc = b.skill("concentration")
@@ -105,8 +106,8 @@ def build():
                        (art, "\u0418\u0441\u043a\u0443\u0441\u0441\u0442\u0432\u043e \u043c\u0430\u0433\u0438\u0438")):
         b.paid("\u041f\u0440\u043e\u0434", what, "promote_skill", name=name, to_tier="advanced")
     cook = b.skill("craft_3", COOK)
-    b.paid("\u0421\u043f\u0435\u0446", "\u041a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f", "promote_skill", name=cook, to_tier="specialized", source=CLASS)
     b.run("set_ability_choice", fid="volsh_familiar_2", value=cook)   # the familiar competence skill (package 48)
+    b.steps.append(("\u0421\u043f\u0435\u0446", "\u041a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f", 0))   # Q365: counts as specialized
     before = b.ch.training
     for s in CIRCLE0:
         b.run("learn_spell", name=s, circle=0)

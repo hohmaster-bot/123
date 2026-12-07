@@ -54,10 +54,11 @@ def _competence():
     return tuple(out)
 
 
-# owner: +3 circumstance, +1 at every 3rd level: level 1 -> 3, level 3 -> 4, level 6 -> 5; the class view warns
-# until the skill is chosen, then not
-S.case("familiar-skill", "the chosen skill gets 3 / 4 / 5 at levels 1 / 3 / 6; warned before the choice",
-       ((3, True, False), (4, True, False), (5, True, False)))(_competence)
+# owner: +3 circumstance, +1 at every 3rd level: level 1 -> 3, level 3 -> 4, level 6 -> 5; package 49 (owner Q365):
+# the skill also counts as specialized and advanced: + 3 (advanced) + ranks = level: 1 + 3 + 3 = 7, 3 + 3 + 4 = 10,
+# 6 + 3 + 5 = 14; the class view warns until the skill is chosen, then not
+S.case("familiar-skill", "the chosen skill gets 7 / 10 / 14 at levels 1 / 3 / 6 (Q365 spec + adv); warned before",
+       ((7, True, False), (10, True, False), (14, True, False)))(_competence)
 
 
 def _choice_rules():
@@ -95,15 +96,16 @@ S.case("long-rest-energy", "Ranniag long rest: lost 0, energy 4/4; Classic keeps
 
 def _tower_gold():
     ch = ck.pack(ck.hero(stats={"int": 16}), "volshebnik_1").state
-    ch = ck.at(ck.packed(ch, "volsh_professionalism"), level=3)
-    on = dispatch(ch, "activate_status", sid="volsh_tower_gold").state
+    ch = ck.at(ch, level=3)
+    gold = next(e for e in cs.load_shipped("items").entries if e["id"] == "volsh_tower_gold")
+    on = dispatch(ch, "catalog_add", kind="items", entry=gold).state     # package 49: a base buff (3 slots)
     rows = [r for r in rv.rows(on) if r[0].endswith(":volsh_tower_gold")]
     return len([r for r in rv.rows(ch) if r[0].endswith(":volsh_tower_gold")]), [(r[4], r[5], r[6]) for r in rows]
 
 
 # owner: "Zolotaya magiya (3): Vy mozhete perebrosit' odin brosok v sessiyu ... perezaryazhaetsya avtomaticheski":
-# 1 reroll, refilled by hand (a session is narrative); shown while the tower bonus is active
-S.case("tower-gold", "Zolotaya magiya: no reroll while off; active -> 1/1, recharge manual", (0, [(1, 1, "manual")]))(
+# 1 reroll, refilled by hand (a session is narrative); package 49: shown while the base buff lies at the base
+S.case("tower-gold", "Zolotaya magiya: no reroll without the base buff; at the base -> 1/1, recharge manual", (0, [(1, 1, "manual")]))(
     _tower_gold)
 
 

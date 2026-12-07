@@ -42,7 +42,7 @@ def status(ch, sid):
 
 # ---------------------------------------------------------------- the data shape (decision 1)
 def _race_fields():
-    return sorted({k for r in RACES.values() for k in r})
+    return sorted({k for r in RACES.values() if r.get("pack_kind") == "race" for k in r})
 
 
 S.case("race-only-list", "decision 1: a race (package 40 P3: its race pack) is only its id, names, module and the "

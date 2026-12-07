@@ -71,9 +71,9 @@ def _search():
     return entries, kept, packs, every
 
 
-# owner P2: the search in the Entries tab (2 abilities) and, kept, in the Ready packs tab (the pack); cleared: 43 packs
+# owner P2: the search in the Entries tab (2 abilities) and, kept, in the Ready packs tab (the pack); cleared: 54 packs (package 49)
 S.case("search", "Entries + 'taumaturg' -> shield and barrier; Ready packs keep the text -> the pack; cleared -> 43",
-       (["koldun_tauma_barrier", "koldun_tauma_shield"], True, ["koldun_tauma"], 43))(_search)
+       (["koldun_tauma_barrier", "koldun_tauma_shield"], True, ["koldun_tauma"], 54))(_search)
 
 
 def _tabs():

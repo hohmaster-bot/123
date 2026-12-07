@@ -119,12 +119,17 @@ S.case("transmutation", "the transmutation mark: attack 0 -> 3 (overload 3); dam
        (0, 3, 0))(_transmutation)
 
 
+def _tower_number(ch):
+    from wp.model import class_view as cvw
+    return next((n[3] for n in cvw.numbers(ch) if n[1] == "tower_slots"), 0)
+
+
 def _tower():
-    ch = vpack(4, "volsh_professionalism")
+    ch = vpack(4)
     out = []
-    for _ in range(3):
+    for _ in range(3):         # package 49: the purchases take the packs of numbers 1, 2 (the tower), 3
         ch = dispatch(ch, "buy_professionalism").state
-        out.append((sn.base_slots(ch), ck.number(ch, "tower_slots")))
+        out.append((sn.base_slots(ch), _tower_number(ch)))
     return sn.base_slots(volsh(4)), out, ch.training
 
 
@@ -136,15 +141,16 @@ S.case("tower", "base slots 5; professionalism 1 -> 5 (+0), 2 -> 9 (+4), 3 -> 11
 
 def _tower_status():
     sk = {e["id"]: e for e in cs.load_shipped("skills").entries}
-    ch = dispatch(vpack(1, "volsh_professionalism"), "catalog_add", kind="skills", entry=sk["linguistics"]).state
-    lab = dispatch(ch, "activate_status", sid="volsh_tower_lab").state
-    silver = dispatch(ch, "activate_status", sid="volsh_tower_silver").state
+    items = {e["id"]: e for e in cs.load_shipped("items").entries}
+    ch = dispatch(vpack(2), "catalog_add", kind="skills", entry=sk["linguistics"]).state
+    lab = dispatch(ch, "catalog_add", kind="items", entry=items["volsh_tower_lab"]).state       # package 49: base buffs
+    silver = dispatch(ch, "catalog_add", kind="items", entry=items["volsh_tower_silver"]).state
     return (dv.skill_bonus(ch, "linguistics"), dv.skill_bonus(lab, "linguistics"), sv.save(ch, "will").total,
             sv.save(silver, "will").total)
 
 
 # owner: Laboratorija "+1 to linguistics, magic devices and the art of magic"; Serebrjanaja magija "+1 to saves":
-# statuses on while in the tower; Linguistics (Int, no ranks) = Int mod 3 -> 4
+# package 49 (owner "bashnya daet dop. sloty bazy"): base buffs lying at the base; Linguistics (Int, no ranks) = Int mod 3 -> 4
 S.case("tower-status", "tower statuses: Laboratory linguistics 3 -> 4; Silver magic Will 0 -> 1", (3, 4, 0, 1))(
     _tower_status)
 

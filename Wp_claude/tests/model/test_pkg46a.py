@@ -83,11 +83,13 @@ S.case("bond-options", "book bond + an armor ability -> over (2, 1); staff pack 
 
 
 def _tower():
-    ch = ck.at(ck.packed(ck.pack(ck.hero(stats={"int": 16}), "volshebnik_1").state, "volsh_professionalism"), level=4)
+    ch = ck.at(ck.pack(ck.hero(stats={"int": 16}), "volshebnik_1").state, level=4)
     out = []
-    for _ in range(3):
+    for _ in range(3):         # package 49: by number (the tower comes with the 2nd)
         ch = dispatch(ch, "buy_professionalism").state
-        out.append((ch.professionalism, ck.number(ch, "tower_slots"), sn.base_slots(ch)))
+        from wp.model import class_view as cvw
+        out.append((ch.professionalism, next((n[3] for n in cvw.numbers(ch) if n[1] == "tower_slots"), 0),
+                    sn.base_slots(ch)))
     return out
 
 
@@ -120,9 +122,10 @@ def _options():
     return len(opts), len(packs), all(packs.get(o) == ids for o, ids in opts.items()), len(set(opts) - set(packs))
 
 
-# 9 approaches + 5 bond items + 3 bond creatures + 8 schools + the professionalism + Vostochnyj koldun = 27 options;
+# 9 approaches + 5 bond items + 3 bond creatures + 8 schools + Vostochnyj koldun = 26 options (package 49: the
+# professionalism is bought BY NUMBER, packs "Professionalizm Volshebnik N", no longer an option);
 # every option has one pack that holds exactly its abilities
-S.case("option-packs", "27 options, 27 class option packs, each pack = the abilities of its option", (27, 27, True, 0))(
+S.case("option-packs", "26 options, 26 class option packs, each pack = the abilities of its option", (26, 26, True, 0))(
     _options)
 
 

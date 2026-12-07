@@ -81,8 +81,8 @@ S.case("transfer", "mana -> unstable 3: pool 3, mana 2, SR 13; +1 refused (over 
 def _spend():
     ch = dispatch(otst(1, "otst_destab", "otst_shield", "otst_precision"), "gain_pool", pid="unstable",
                   amount="3").state
-    d = ck.press(ch, "otst_destab", "pay")
-    s = ck.press(ck.press(d, "otst_shield", "pay"), "otst_shield", "on")
+    d = dispatch(ch, "use_active", fid="otst_destab", aid="pay").state     # package 49 (D-C3): an active button
+    s = ck.press(dispatch(d, "use_active", fid="otst_shield", aid="pay").state, "otst_shield", "on")
     return ck.pool(d, "unstable")[0], ck.pool(s, "unstable")[0], dv.ac(ch), dv.ac(s), ck.refused(
         s, "spend_pool", pid="unstable", n=1)
 

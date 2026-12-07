@@ -277,7 +277,9 @@
     "rerolls": [],
     "held_by": "",
     "held_kept": true,
-    "tags": [],
+    "tags": [
+     "field_mark"
+    ],
     "refresh_on_reuse": false
    },
    {
@@ -363,206 +365,21 @@
     "rerolls": [],
     "held_by": "",
     "held_kept": true,
-    "tags": [],
-    "refresh_on_reuse": false
-   },
-   {
-    "_t": "Status",
-    "name": "\u0411\u0430\u0448\u043d\u044f: \u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a",
-    "sid": "volsh_tower_source",
-    "effects": [],
-    "one_shot": [],
-    "per_tick_hp": 0,
-    "per_tick_dice": "",
-    "dot_type": "untyped",
-    "duration": "infinite",
-    "remaining": 0,
-    "charges": null,
-    "temp_hp_stacks": false,
-    "ignores_iterative": false,
-    "lowers_balance_cap": false,
-    "temp_hp_left": 0,
-    "active": false,
-    "source": "class:volshebnik",
-    "condition_tag": "none",
-    "source_ref": "",
-    "full_ticks": 0,
-    "charge_source": "own",
-    "charge_per_round": 0,
-    "per_tick_restore": {
-     "_dict": []
-    },
-    "cooldown_rounds": 0,
-    "cooldown_current": 0,
-    "hidden": false,
-    "favorite": false,
-    "note": "\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a (1): \u0412\u044b \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442\u0435 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u043c\u0430\u043d\u044b \u0432 \u0431\u0430\u0448\u043d\u0435 \u043d\u0430 2 \u0432 \u0441\u0443\u0442\u043a\u0438.",
-    "stacks": 0,
-    "triggers": [],
-    "rerolls": [],
-    "held_by": "",
-    "held_kept": true,
-    "tags": [],
-    "refresh_on_reuse": false
-   },
-   {
-    "_t": "Status",
-    "name": "\u0411\u0430\u0448\u043d\u044f: \u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u043f\u043e\u043b\u0435",
-    "sid": "volsh_tower_field",
-    "effects": [],
-    "one_shot": [],
-    "per_tick_hp": 0,
-    "per_tick_dice": "",
-    "dot_type": "untyped",
-    "duration": "infinite",
-    "remaining": 0,
-    "charges": null,
-    "temp_hp_stacks": false,
-    "ignores_iterative": false,
-    "lowers_balance_cap": false,
-    "temp_hp_left": 0,
-    "active": false,
-    "source": "class:volshebnik",
-    "condition_tag": "none",
-    "source_ref": "",
-    "full_ticks": 0,
-    "charge_source": "own",
-    "charge_per_round": 0,
-    "per_tick_restore": {
-     "_dict": []
-    },
-    "cooldown_rounds": 0,
-    "cooldown_current": 0,
-    "hidden": false,
-    "favorite": false,
-    "note": "\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u043f\u043e\u043b\u0435 (1): \u0412\u044b \u0441\u0447\u0438\u0442\u0430\u0435\u0442\u0435 \u0412\u0430\u0448\u0443 \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0443 \u043d\u0430 1 \u0432\u044b\u0448\u0435 \u0442\u043e\u043b\u044c\u043a\u043e \u0432 \u0446\u0435\u043b\u044f\u0445 \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u0438\u044f \u0431\u043e\u043d\u0443\u0441\u0430, \u043f\u043e\u043a\u0430 \u0412\u044b \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0440\u0430\u0434\u0438\u0443\u0441\u0435 1 \u043a\u043c \u0440\u044f\u0434\u043e\u043c \u0441 \u0432\u0430\u0448\u0435\u0439 \u0431\u0430\u0448\u043d\u0435\u0439.",
-    "stacks": 0,
-    "triggers": [],
-    "rerolls": [],
-    "held_by": "",
-    "held_kept": true,
-    "tags": [],
-    "refresh_on_reuse": false
-   },
-   {
-    "_t": "Status",
-    "name": "\u0411\u0430\u0448\u043d\u044f: \u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u044f",
-    "sid": "volsh_tower_lab",
-    "effects": [
-     {
-      "_t": "Effect",
-      "target": "skill:linguistics",
-      "value": 1,
-      "btype": "flat",
-      "weapon": null,
-      "value_source": null,
-      "dice": "",
-      "note": "",
-      "stat_mod": null,
-      "multiplier": 1,
-      "block_type": "",
-      "block_scope": [],
-      "block_stats": [],
-      "block_actions": [],
-      "block_resources": [],
-      "when_iterative": "",
-      "stacks": false,
-      "cells": [],
-      "condition": "",
-      "situational": "",
-      "scope": ""
-     },
-     {
-      "_t": "Effect",
-      "target": "skill:magic_devices",
-      "value": 1,
-      "btype": "flat",
-      "weapon": null,
-      "value_source": null,
-      "dice": "",
-      "note": "",
-      "stat_mod": null,
-      "multiplier": 1,
-      "block_type": "",
-      "block_scope": [],
-      "block_stats": [],
-      "block_actions": [],
-      "block_resources": [],
-      "when_iterative": "",
-      "stacks": false,
-      "cells": [],
-      "condition": "",
-      "situational": "",
-      "scope": ""
-     },
-     {
-      "_t": "Effect",
-      "target": "skill:magic_art",
-      "value": 1,
-      "btype": "flat",
-      "weapon": null,
-      "value_source": null,
-      "dice": "",
-      "note": "",
-      "stat_mod": null,
-      "multiplier": 1,
-      "block_type": "",
-      "block_scope": [],
-      "block_stats": [],
-      "block_actions": [],
-      "block_resources": [],
-      "when_iterative": "",
-      "stacks": false,
-      "cells": [],
-      "condition": "",
-      "situational": "",
-      "scope": ""
-     }
+    "tags": [
+     "field_mark"
     ],
-    "one_shot": [],
-    "per_tick_hp": 0,
-    "per_tick_dice": "",
-    "dot_type": "untyped",
-    "duration": "infinite",
-    "remaining": 0,
-    "charges": null,
-    "temp_hp_stacks": false,
-    "ignores_iterative": false,
-    "lowers_balance_cap": false,
-    "temp_hp_left": 0,
-    "active": false,
-    "source": "class:volshebnik",
-    "condition_tag": "none",
-    "source_ref": "",
-    "full_ticks": 0,
-    "charge_source": "own",
-    "charge_per_round": 0,
-    "per_tick_restore": {
-     "_dict": []
-    },
-    "cooldown_rounds": 0,
-    "cooldown_current": 0,
-    "hidden": false,
-    "favorite": false,
-    "note": "\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u044f (1): \u0412\u044b \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u0442\u0435 +1 \u043a \u043b\u0438\u043d\u0433\u0432\u0438\u0441\u0442\u0438\u043a\u0435, \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u044e \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432 \u0438 \u0438\u0441\u043a\u0443\u0441\u0441\u0442\u0432\u0443 \u043c\u0430\u0433\u0438\u0438, \u043f\u043e\u043a\u0430 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0431\u0430\u0448\u043d\u0435.",
-    "stacks": 0,
-    "triggers": [],
-    "rerolls": [],
-    "held_by": "",
-    "held_kept": true,
-    "tags": [],
     "refresh_on_reuse": false
    },
    {
     "_t": "Status",
-    "name": "\u0411\u0430\u0448\u043d\u044f: \u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0431\u0438\u0431\u043b\u0438\u043e\u0442\u0435\u043a\u0430",
-    "sid": "volsh_tower_library",
+    "name": "\u041d\u0435\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u043c\u043e\u0435 \u0447\u0443\u0434\u043e\u0432\u0438\u0449\u0435",
+    "sid": "volsh_unstoppable",
     "effects": [],
     "one_shot": [],
     "per_tick_hp": 0,
     "per_tick_dice": "",
     "dot_type": "untyped",
-    "duration": "infinite",
+    "duration": "ticks",
     "remaining": 0,
     "charges": null,
     "temp_hp_stacks": false,
@@ -573,7 +390,7 @@
     "source": "class:volshebnik",
     "condition_tag": "none",
     "source_ref": "",
-    "full_ticks": 0,
+    "full_ticks": 5,
     "charge_source": "own",
     "charge_per_round": 0,
     "per_tick_restore": {
@@ -583,274 +400,7 @@
     "cooldown_current": 0,
     "hidden": false,
     "favorite": false,
-    "note": "\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0431\u0438\u0431\u043b\u0438\u043e\u0442\u0435\u043a\u0430 (1): \u0412\u044b \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u0442\u0435 +1 \u043a \u0447\u0435\u0442\u044b\u0440\u0435\u043c \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u043c \u0412\u0430\u043c\u0438 \u0437\u043d\u0430\u043d\u0438\u044f\u043c, \u043f\u043e\u043a\u0430 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0431\u0430\u0448\u043d\u0435.",
-    "stacks": 0,
-    "triggers": [],
-    "rerolls": [],
-    "held_by": "",
-    "held_kept": true,
-    "tags": [],
-    "refresh_on_reuse": false
-   },
-   {
-    "_t": "Status",
-    "name": "\u0411\u0430\u0448\u043d\u044f: \u0411\u043e\u0435\u0432\u0430\u044f \u043c\u0430\u0433\u0438\u044f",
-    "sid": "volsh_tower_battle",
-    "effects": [],
-    "one_shot": [],
-    "per_tick_hp": 0,
-    "per_tick_dice": "",
-    "dot_type": "untyped",
-    "duration": "infinite",
-    "remaining": 0,
-    "charges": null,
-    "temp_hp_stacks": false,
-    "ignores_iterative": false,
-    "lowers_balance_cap": false,
-    "temp_hp_left": 0,
-    "active": false,
-    "source": "class:volshebnik",
-    "condition_tag": "none",
-    "source_ref": "",
-    "full_ticks": 0,
-    "charge_source": "own",
-    "charge_per_round": 0,
-    "per_tick_restore": {
-     "_dict": []
-    },
-    "cooldown_rounds": 0,
-    "cooldown_current": 0,
-    "hidden": false,
-    "favorite": false,
-    "note": "\u0411\u043e\u0435\u0432\u0430\u044f \u043c\u0430\u0433\u0438\u044f (1): \u0412\u044b \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u0442\u0435 +1 \u043a \u0430\u0442\u0430\u043a\u0430\u043c \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u044f\u043c\u0438, +1 \u043a \u0438\u0445 \u041a\u0421 \u0438 +1 \u043a \u0443\u0440\u043e\u0432\u043d\u044e \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u0442\u0435\u043b\u044f \u0432 \u0446\u0435\u043b\u044f\u0445 \u043f\u0440\u043e\u0431\u0438\u0442\u0438\u044f \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0437\u0430\u0449\u0438\u0442\u044b, \u043f\u043e\u043a\u0430 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0440\u0430\u0434\u0438\u0443\u0441\u0435 200 \u043c\u0435\u0442\u0440\u043e\u0432 \u043e\u0442 \u0412\u0430\u0448\u0435\u0439 \u0431\u0430\u0448\u043d\u0438.",
-    "stacks": 0,
-    "triggers": [],
-    "rerolls": [],
-    "held_by": "",
-    "held_kept": true,
-    "tags": [],
-    "refresh_on_reuse": false
-   },
-   {
-    "_t": "Status",
-    "name": "\u0411\u0430\u0448\u043d\u044f: \u0417\u043e\u043b\u043e\u0442\u0430\u044f \u043c\u0430\u0433\u0438\u044f",
-    "sid": "volsh_tower_gold",
-    "effects": [],
-    "one_shot": [],
-    "per_tick_hp": 0,
-    "per_tick_dice": "",
-    "dot_type": "untyped",
-    "duration": "infinite",
-    "remaining": 0,
-    "charges": null,
-    "temp_hp_stacks": false,
-    "ignores_iterative": false,
-    "lowers_balance_cap": false,
-    "temp_hp_left": 0,
-    "active": false,
-    "source": "class:volshebnik",
-    "condition_tag": "none",
-    "source_ref": "",
-    "full_ticks": 0,
-    "charge_source": "own",
-    "charge_per_round": 0,
-    "per_tick_restore": {
-     "_dict": []
-    },
-    "cooldown_rounds": 0,
-    "cooldown_current": 0,
-    "hidden": false,
-    "favorite": false,
-    "note": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u043c\u0430\u0433\u0438\u044f (3): \u0412\u044b \u043c\u043e\u0436\u0435\u0442\u0435 \u043f\u0435\u0440\u0435\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u043e\u0434\u0438\u043d \u0431\u0440\u043e\u0441\u043e\u043a \u0432 \u0441\u0435\u0441\u0441\u0438\u044e, \u043f\u043e\u043a\u0430 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0440\u0430\u0434\u0438\u0443\u0441\u0435 200  \u043c\u0435\u0442\u0440\u043e\u0432 \u043e\u0442 \u0412\u0430\u0448\u0435\u0439 \u0431\u0430\u0448\u043d\u0438. \u0421\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u044c \u043f\u0435\u0440\u0435\u0437\u0430\u0440\u044f\u0436\u0430\u0435\u0442\u0441\u044f \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438.",
-    "stacks": 0,
-    "triggers": [],
-    "rerolls": [
-     {
-      "_t": "Reroll",
-      "rrid": "volsh_tower_gold",
-      "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u043c\u0430\u0433\u0438\u044f: \u043f\u0435\u0440\u0435\u0431\u0440\u043e\u0441 (\u0440\u0430\u0437 \u0432 \u0441\u0435\u0441\u0441\u0438\u044e)",
-      "charges_max": 1,
-      "charges_current": 1,
-      "recharge": "manual"
-     }
-    ],
-    "held_by": "",
-    "held_kept": true,
-    "tags": [],
-    "refresh_on_reuse": false
-   },
-   {
-    "_t": "Status",
-    "name": "\u0411\u0430\u0448\u043d\u044f: \u0421\u0435\u0440\u0435\u0431\u0440\u044f\u043d\u0430\u044f \u043c\u0430\u0433\u0438\u044f",
-    "sid": "volsh_tower_silver",
-    "effects": [
-     {
-      "_t": "Effect",
-      "target": "save",
-      "value": 1,
-      "btype": "flat",
-      "weapon": null,
-      "value_source": null,
-      "dice": "",
-      "note": "",
-      "stat_mod": null,
-      "multiplier": 1,
-      "block_type": "",
-      "block_scope": [],
-      "block_stats": [],
-      "block_actions": [],
-      "block_resources": [],
-      "when_iterative": "",
-      "stacks": false,
-      "cells": [],
-      "condition": "",
-      "situational": "",
-      "scope": ""
-     }
-    ],
-    "one_shot": [],
-    "per_tick_hp": 0,
-    "per_tick_dice": "",
-    "dot_type": "untyped",
-    "duration": "infinite",
-    "remaining": 0,
-    "charges": null,
-    "temp_hp_stacks": false,
-    "ignores_iterative": false,
-    "lowers_balance_cap": false,
-    "temp_hp_left": 0,
-    "active": false,
-    "source": "class:volshebnik",
-    "condition_tag": "none",
-    "source_ref": "",
-    "full_ticks": 0,
-    "charge_source": "own",
-    "charge_per_round": 0,
-    "per_tick_restore": {
-     "_dict": []
-    },
-    "cooldown_rounds": 0,
-    "cooldown_current": 0,
-    "hidden": false,
-    "favorite": false,
-    "note": "\u0421\u0435\u0440\u0435\u0431\u0440\u044f\u043d\u0430\u044f \u043c\u0430\u0433\u0438\u044f (2): \u0412\u044b \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u0442\u0435 \u0431\u043e\u043d\u0443\u0441 +1 \u043a\u043e \u0432\u0441\u0435\u043c \u0441\u043f\u0430\u0441\u0431\u0440\u043e\u0441\u043a\u0430\u043c, \u043f\u043e\u043a\u0430 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0440\u0430\u0434\u0438\u0443\u0441\u0435 200 \u043c\u0435\u0442\u0440\u043e\u0432 \u043e\u0442 \u0412\u0430\u0448\u0435\u0439 \u0431\u0430\u0448\u043d\u0438.",
-    "stacks": 0,
-    "triggers": [],
-    "rerolls": [],
-    "held_by": "",
-    "held_kept": true,
-    "tags": [],
-    "refresh_on_reuse": false
-   },
-   {
-    "_t": "Status",
-    "name": "\u0411\u0430\u0448\u043d\u044f: \u0411\u0440\u043e\u043d\u0437\u043e\u0432\u0430\u044f \u043c\u0430\u0433\u0438\u044f",
-    "sid": "volsh_tower_bronze",
-    "effects": [],
-    "one_shot": [],
-    "per_tick_hp": 0,
-    "per_tick_dice": "",
-    "dot_type": "untyped",
-    "duration": "infinite",
-    "remaining": 0,
-    "charges": null,
-    "temp_hp_stacks": false,
-    "ignores_iterative": false,
-    "lowers_balance_cap": false,
-    "temp_hp_left": 0,
-    "active": false,
-    "source": "class:volshebnik",
-    "condition_tag": "none",
-    "source_ref": "",
-    "full_ticks": 0,
-    "charge_source": "own",
-    "charge_per_round": 0,
-    "per_tick_restore": {
-     "_dict": []
-    },
-    "cooldown_rounds": 0,
-    "cooldown_current": 0,
-    "hidden": false,
-    "favorite": false,
-    "note": "\u0411\u0440\u043e\u043d\u0437\u043e\u0432\u0430\u044f \u043c\u0430\u0433\u0438\u044f (1): \u041e\u0442\u0434\u044b\u0445 \u0432 \u0411\u0430\u0448\u043d\u0435 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0435\u0442 \u0434\u043b\u044f \u0412\u0430\u0441 \u0434\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 5 \u0445\u0438\u0442\u043e\u0432, 1\u0411\u041f \u0438 1 \u0432\u0441\u0435\u0445 \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a. \u0412\u044b \u043c\u043e\u0436\u0435\u0442\u0435 \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u044f\u0442\u044c \u044d\u0442\u043e\u0442 \u0431\u043e\u043d\u0443\u0441 \u043d\u0430 \u0436\u0435\u043b\u0430\u044e\u0449\u0435\u0433\u043e \u0441\u043e\u044e\u0437\u043d\u0438\u043a\u0430 \u0432\u043c\u0435\u0441\u0442\u043e \u0412\u0430\u0441.",
-    "stacks": 0,
-    "triggers": [],
-    "rerolls": [],
-    "held_by": "",
-    "held_kept": true,
-    "tags": [],
-    "refresh_on_reuse": false
-   },
-   {
-    "_t": "Status",
-    "name": "\u0411\u0430\u0448\u043d\u044f: \u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0441\u0435\u043a\u0440\u0435\u0442",
-    "sid": "volsh_tower_secret",
-    "effects": [],
-    "one_shot": [],
-    "per_tick_hp": 0,
-    "per_tick_dice": "",
-    "dot_type": "untyped",
-    "duration": "infinite",
-    "remaining": 0,
-    "charges": null,
-    "temp_hp_stacks": false,
-    "ignores_iterative": false,
-    "lowers_balance_cap": false,
-    "temp_hp_left": 0,
-    "active": false,
-    "source": "class:volshebnik",
-    "condition_tag": "none",
-    "source_ref": "",
-    "full_ticks": 0,
-    "charge_source": "own",
-    "charge_per_round": 0,
-    "per_tick_restore": {
-     "_dict": []
-    },
-    "cooldown_rounds": 0,
-    "cooldown_current": 0,
-    "hidden": false,
-    "favorite": false,
-    "note": "\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0441\u0435\u043a\u0440\u0435\u0442 (4): \u0412\u044b \u0432\u043a\u043b\u0430\u0434\u044b\u0432\u0430\u0435\u0442\u0435 \u0432 \u0412\u0430\u0448\u0443 \u0431\u0430\u0448\u043d\u044e \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u044d\u0444\u0444\u0435\u043a\u0442, \u0440\u0430\u0441\u043f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u044f\u044e\u0449\u0438\u0439\u0441\u044f \u043d\u0430 \u0435\u0435 \u0442\u0435\u0440\u0440\u0438\u0442\u043e\u0440\u0438\u044e \u0438 1\u043a\u043c \u043e\u0442 \u043d\u0435\u0435. \u042d\u0444\u0444\u0435\u043a\u0442 \u0432\u044b\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044f \u043f\u043e \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u0441 \u041c\u0430\u0441\u0442\u0435\u0440\u043e\u043c \u0438 \u0434\u043e\u043b\u0436\u0435\u043d \u0431\u044b\u0442\u044c \u0441\u0432\u044f\u0437\u0430\u043d \u0441 \u0412\u0430\u0448\u0435\u0439 \u0448\u043a\u043e\u043b\u043e\u0439 \u043c\u0430\u0433\u0438\u0438. \u041c\u043e\u0449\u044c \u044d\u0444\u0444\u0435\u043a\u0442\u0430 \u0432 \u0443\u0440\u043e\u0432\u043d\u044f\u0445 \u043f\u0440\u0438\u043c\u0435\u0440\u043d\u043e \u0440\u0430\u0432\u043d\u0430 \u0441\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u0441\u0435\u043a\u0440\u0435\u0442\u043e\u0432 \u0425 2 +2, \u0442.\u0435. \u0434\u043b\u044f \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e \u0441\u0435\u043a\u0440\u0435\u0442\u0430 \u043e\u043d \u0431\u0443\u0434\u0435\u0442 \u0441\u0445\u043e\u0436 \u0441\u043e \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u044c\u044e \u0447\u0435\u0442\u0432\u0435\u0440\u0442\u043e\u0433\u043e \u0443\u0440\u043e\u0432\u043d\u044f.",
-    "stacks": 0,
-    "triggers": [],
-    "rerolls": [],
-    "held_by": "",
-    "held_kept": true,
-    "tags": [],
-    "refresh_on_reuse": false
-   },
-   {
-    "_t": "Status",
-    "name": "\u0411\u0430\u0448\u043d\u044f: \u041b\u0430\u0431\u0438\u0440\u0438\u043d\u0442",
-    "sid": "volsh_tower_maze",
-    "effects": [],
-    "one_shot": [],
-    "per_tick_hp": 0,
-    "per_tick_dice": "",
-    "dot_type": "untyped",
-    "duration": "infinite",
-    "remaining": 0,
-    "charges": null,
-    "temp_hp_stacks": false,
-    "ignores_iterative": false,
-    "lowers_balance_cap": false,
-    "temp_hp_left": 0,
-    "active": false,
-    "source": "class:volshebnik",
-    "condition_tag": "none",
-    "source_ref": "",
-    "full_ticks": 0,
-    "charge_source": "own",
-    "charge_per_round": 0,
-    "per_tick_restore": {
-     "_dict": []
-    },
-    "cooldown_rounds": 0,
-    "cooldown_current": 0,
-    "hidden": false,
-    "favorite": false,
-    "note": "\u041b\u0430\u0431\u0438\u0440\u0438\u043d\u0442 (2): \u0412\u044b \u0437\u0430\u0449\u0438\u0449\u0430\u0435\u0442\u0435 \u0412\u0430\u0448\u0443 \u0431\u0430\u0448\u043d\u044e, \u043d\u0430\u0434\u0435\u043b\u044f\u044f \u0435\u0435 \u043d\u0430\u0431\u043e\u0440\u043e\u043c \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u043b\u043e\u0432\u0443\u0448\u0435\u043a \u043d\u0430 \u0441\u0443\u043c\u043c\u0430\u0440\u043d\u044b\u0439 CR 4*\u0447\u0438\u0441\u043b\u043e \u043b\u0430\u0431\u0438\u0440\u0438\u043d\u0442\u043e\u0432, \u0430 \u0442\u0430\u043a\u0436\u0435 \u043e\u0445\u0440\u0430\u043d\u043d\u0438\u043a\u0430\u043c\u0438 \u0432 \u0434\u0432\u0435 \u0432\u043e\u043b\u043d\u044b \u0441 CR \u0443\u0440\u043e\u0432\u043d\u044e \u043b\u0430\u0431\u0438\u0440\u0438\u043d\u0442\u0430 + 2.",
+    "note": "\u00ab\u042d\u0444\u0444\u0435\u043a\u0442 \u0434\u043b\u0438\u0442\u0441\u044f \u0447\u0438\u0441\u043b\u043e 5 \u0440\u0430\u0443\u043d\u0434\u043e\u0432, \u043d\u043e \u043f\u0440\u043e\u0434\u043b\u0435\u0432\u0430\u0435\u0442\u0441\u044f \u043d\u0430 1 \u0440\u0430\u0443\u043d\u0434 \u043a\u0430\u0436\u0434\u044b\u0439 \u0440\u0430\u0437, \u043a\u043e\u0433\u0434\u0430 \u0432\u0440\u0430\u0436\u0435\u0441\u043a\u0430\u044f \u0430\u0442\u0430\u043a\u0430 \u043f\u043e \u0412\u0430\u043c \u043e\u043a\u0430\u0437\u0430\u043b\u0430\u0441\u044c \u043d\u0435\u0443\u0441\u043f\u0435\u0448\u043d\u043e\u0439, \u0438 \u0441\u043e\u043a\u0440\u0430\u0449\u0430\u0435\u0442\u0441\u044f \u043d\u0430 1 \u0440\u0430\u0443\u043d\u0434, \u0435\u0441\u043b\u0438 \u0412\u044b \u043d\u0435 \u0430\u0442\u0430\u043a\u043e\u0432\u0430\u043b\u0438 \u043f\u0440\u043e\u0442\u0438\u0432\u043d\u0438\u043a\u0430 \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0430\u0442\u0430\u043a\u043e\u0439 \u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 \u0441\u0432\u043e\u0435\u0433\u043e \u0440\u0430\u0443\u043d\u0434\u0430\u00bb. \u0411\u043e\u043d\u0443\u0441 = \u0443\u0434\u0432\u043e\u0435\u043d\u043d\u044b\u0439 \u043a\u0440\u0443\u0433 (\u043a\u0440\u0443\u0433\u0430 \u043d\u0435\u0442 \u043d\u0430 \u043b\u0438\u0441\u0442\u0435, \u0432\u043e\u043f\u0440\u043e\u0441 Q366).",
     "stacks": 0,
     "triggers": [],
     "rerolls": [],
@@ -1273,7 +823,7 @@
     "_t": "Skill",
     "name": "craft_3:\u043a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f",
     "stat": "int",
-    "tier": "specialized",
+    "tier": "normal",
     "ranks": 0,
     "armor_penalty_applies": false,
     "template": "craft_3",
@@ -1357,7 +907,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -1412,7 +964,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -1445,7 +999,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -1476,7 +1032,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -1510,7 +1068,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -1541,7 +1101,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -1619,7 +1181,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -1650,7 +1214,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -1774,7 +1340,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -1820,7 +1388,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -1878,7 +1448,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -1909,7 +1481,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -1955,7 +1529,9 @@
     "excludes": [],
     "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -2009,7 +1585,9 @@
     "excludes": [],
     "option": "volsh_school_transmutation",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -2055,7 +1633,9 @@
     "excludes": [],
     "option": "volsh_school_transmutation",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -2076,7 +1656,9 @@
     "granted_maneuvers": [],
     "is_stance": false,
     "cost_reactions": 0,
-    "brought": [],
+    "brought": [
+     "statuses:volsh_unstoppable"
+    ],
     "type_tags": [],
     "group": "volshebnik_school",
     "pick": "1",
@@ -2086,7 +1668,23 @@
     "excludes": [],
     "option": "volsh_school_transmutation",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": [
+     {
+      "_t": "ClassActive",
+      "aid": "drop_mark",
+      "name": "\u041d\u0435\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u043c\u043e\u0435 \u0447\u0443\u0434\u043e\u0432\u0438\u0449\u0435: \u0441\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u043c\u0435\u0442\u043a\u0443",
+      "text": "\u0422\u0435\u043a\u0441\u0442 \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u0438: \u043c\u0435\u0442\u043a\u0430 \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e \u043f\u043e\u043b\u044f \u0441\u0431\u0440\u0430\u0441\u044b\u0432\u0430\u0435\u0442\u0441\u044f. \u0423\u0441\u043b\u043e\u0432\u0438\u0435 \u00ab\u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0430 \u0440\u0430\u0432\u043d\u0430 \u0438\u043b\u0438 \u043f\u0440\u0435\u0432\u044b\u0448\u0430\u0435\u0442 \u0443\u0434\u0432\u043e\u0435\u043d\u043d\u044b\u0439 \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u044b\u0439 \u043a\u0440\u0443\u0433\u00bb \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u0442 \u0438\u0433\u0440\u043e\u043a.",
+      "spend": "",
+      "drop_status": "tag:field_mark",
+      "set_overload": -1,
+      "add_status": "volsh_unstoppable",
+      "hover": [
+       "school_dc"
+      ]
+     }
+    ]
    },
    {
     "_t": "Feat",
@@ -2117,7 +1715,9 @@
     "excludes": [],
     "option": "volsh_familiar",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -2172,7 +1772,9 @@
     "excludes": [],
     "option": "volsh_familiar",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -2235,7 +1837,9 @@
     "excludes": [],
     "option": "volsh_familiar",
     "choice_kind": "skill",
-    "choice": "craft_3:\u043a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f"
+    "choice": "craft_3:\u043a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f",
+    "choice_tier": "specialized",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -2268,7 +1872,9 @@
     "excludes": [],
     "option": "volsh_familiar",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -2307,7 +1913,9 @@
     "excludes": [],
     "option": "volsh_bond_book",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -2328,7 +1936,10 @@
     "granted_maneuvers": [],
     "is_stance": false,
     "cost_reactions": 0,
-    "brought": [],
+    "brought": [
+     "pools:volsh_research_spell",
+     "pools:volsh_research_upgrade"
+    ],
     "type_tags": [],
     "group": "volshebnik_bond_item",
     "pick": "1",
@@ -2338,7 +1949,9 @@
     "excludes": [],
     "option": "volsh_bond_book",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -2384,7 +1997,23 @@
     "excludes": [],
     "option": "volsh_bond_book",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": [
+     {
+      "_t": "ClassActive",
+      "aid": "stable",
+      "name": "\u0421\u0442\u0430\u0431\u0438\u043b\u044c\u043d\u0430\u044f \u043c\u0430\u0433\u0438\u044f: \u0441\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0443",
+      "text": "\u00ab\u041e\u0434\u0438\u043d \u0440\u0430\u0437 \u0437\u0430 \u0431\u043e\u0439 \u0432\u043e\u043b\u0448\u0435\u0431\u043d\u0438\u043a \u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0441\u043d\u044b\u043c \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043c \u043c\u043e\u0436\u0435\u0442 \u0441\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u0441 \u0441\u0435\u0431\u044f \u0432\u0441\u0435 \u0440\u0430\u0443\u043d\u0434\u044b \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0438\u00bb: \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0430 0, \u0437\u0430\u0440\u044f\u0434 -1.",
+      "spend": "feat:volsh_bond_book_2",
+      "drop_status": "",
+      "set_overload": 0,
+      "add_status": "",
+      "hover": [
+       "stable_magic"
+      ]
+     }
+    ]
    },
    {
     "_t": "Feat",
@@ -2415,7 +2044,9 @@
     "excludes": [],
     "option": "volsh_bond_book",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -2452,9 +2083,11 @@
      }
     ],
     "excludes": [],
-    "option": "volsh_professionalism",
+    "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -2483,9 +2116,11 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": "volsh_professionalism",
+    "option": "",
     "choice_kind": "",
-    "choice": ""
+    "choice": "",
+    "choice_tier": "",
+    "actives": []
    },
    {
     "_t": "Feat",
@@ -2514,83 +2149,23 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": "volsh_professionalism",
+    "option": "",
     "choice_kind": "",
-    "choice": ""
-   },
-   {
-    "_t": "Feat",
-    "fid": "volsh_tower",
-    "title": "\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0431\u0430\u0448\u043d\u044f",
-    "flags": [],
-    "source": "class:volshebnik",
-    "cost": 0,
-    "condition_tag": "none",
-    "effects": [
+    "choice": "",
+    "choice_tier": "",
+    "actives": [
      {
-      "_t": "Effect",
-      "target": "base_slots",
-      "value": "2 * professionalism * min(1, max(0, professionalism - 1))",
-      "btype": "flat",
-      "weapon": null,
-      "value_source": null,
-      "dice": "",
-      "note": "\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0431\u0430\u0448\u043d\u044f: +2 \u0441\u043b\u043e\u0442\u0430 \u0431\u0430\u0437\u044b \u0437\u0430 \u043f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c (\u0441\u043e \u0432\u0442\u043e\u0440\u043e\u0433\u043e: 1 -> 0, 2 -> 2, 3 -> 4)",
-      "stat_mod": null,
-      "multiplier": 1,
-      "block_type": "",
-      "block_scope": [],
-      "block_stats": [],
-      "block_actions": [],
-      "block_resources": [],
-      "when_iterative": "",
-      "stacks": false,
-      "cells": [],
-      "condition": "",
-      "situational": "",
-      "scope": ""
+      "_t": "ClassActive",
+      "aid": "field_control",
+      "name": "\u041a\u043e\u043d\u0442\u0440\u043e\u043b\u044c \u043f\u043e\u043b\u044f: \u043d\u0430\u0447\u0430\u0442\u044c \u0440\u0430\u0443\u043d\u0434 \u0441 4 \u0440\u0430\u0443\u043d\u0434\u0430\u043c\u0438 \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0438",
+      "text": "\u00ab\u043c\u0433\u043d\u043e\u0432\u0435\u043d\u043d\u044b\u043c \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043c \u043d\u0430\u0447\u0430\u0442\u044c \u0441\u0432\u043e\u0439 \u043f\u0435\u0440\u0432\u044b\u0439 \u0440\u0430\u0443\u043d\u0434 \u0441 \u0447\u0435\u0442\u044b\u0440\u044c\u043c\u044f \u0440\u0430\u0443\u043d\u0434\u0430\u043c\u0438 \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0438, \u043a\u0430\u043a \u0435\u0441\u043b\u0438 \u0431\u044b \u043f\u0440\u043e\u0438\u0437\u043d\u0435\u0441 \u043a\u0430\u043d\u0442\u0440\u0438\u043f 0 \u043a\u0440\u0443\u0433\u0430. \u042d\u0442\u043e \u0442\u0440\u0430\u0442\u0438\u0442 \u0447\u0438\u0441\u043b\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0445 \u0435\u043c\u0443 \u043a\u0430\u043d\u0442\u0440\u0438\u043f\u043e\u0432 \u0432 \u0434\u0435\u043d\u044c\u00bb: \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0430 4, \u043a\u0430\u043d\u0442\u0440\u0438\u043f -1 (\u043f\u0440\u0438 0 \u043a\u0430\u043d\u0442\u0440\u0438\u043f\u043e\u0432 \u043e\u0442\u043a\u0430\u0437). \u041f\u0435\u0440\u0432\u044b\u0439 \u0440\u0430\u0443\u043d\u0434 \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u0442 \u041c\u0430\u0441\u0442\u0435\u0440.",
+      "spend": "feat:volsh_spellcasting",
+      "drop_status": "",
+      "set_overload": 4,
+      "add_status": "",
+      "hover": []
      }
-    ],
-    "triggers": [],
-    "rerolls": [],
-    "held_by": "",
-    "held_kept": true,
-    "text": "\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0411\u0430\u0448\u043d\u044f:\n\u041d\u0430\u0447\u0438\u043d\u0430\u044f \u0441\u043e \u0432\u0442\u043e\u0440\u043e\u0433\u043e \u043f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c\u0430 \u0412\u044b \u043c\u043e\u0436\u0435\u0442\u0435 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0443\u044e \u0431\u0430\u0448\u043d\u044e. \u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0431\u0430\u0448\u043d\u044f \u0434\u043e\u043b\u0436\u043d\u0430 \u0438\u043c\u0435\u0442\u044c \u043b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u043e\u0431\u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u0435; \u0435\u0435 \u043c\u043e\u0436\u043d\u043e \u043f\u0435\u0440\u0435\u043c\u0435\u0449\u0430\u0442\u044c, \u043d\u043e \u044d\u0442\u043e \u0431\u0443\u0434\u0435\u0442 \u0441\u0442\u043e\u0438\u0442\u044c \u0437\u043e\u043b\u043e\u0442\u0430, \u0432\u043d\u0438\u043c\u0430\u043d\u0438\u044f \u0438, \u0432\u043e\u0437\u043c\u043e\u0436\u043d\u043e, \u0434\u0440\u0443\u0433\u0438\u0445 \u0440\u0435\u0441\u0443\u0440\u0441\u043e\u0432.\n\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0431\u0430\u0448\u043d\u044f \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442 \u0412\u0430\u0448\u0438 \u0441\u043b\u043e\u0442\u044b \u0431\u0430\u0437\u044b \u043d\u0430 2 \u0437\u0430 \u043a\u0430\u0436\u0434\u044b\u0439 \u0432\u043b\u043e\u0436\u0435\u043d\u043d\u044b\u0439 \u043f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c, \u0438 \u044d\u0442\u0438 \u0434\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u0441\u043b\u043e\u0442\u044b \u043d\u0443\u0436\u043d\u043e \u043e\u0442\u043c\u0435\u0447\u0430\u0442\u044c \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e. \u0412\u044b \u0432\u0441\u0435 \u0435\u0449\u0435 \u043c\u043e\u0436\u0435\u0442\u0435 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c \u044d\u0442\u0438 \u0441\u043b\u043e\u0442\u044b \u0431\u0430\u0437\u044b \u043a\u0430\u043a \u043e\u0431\u044b\u0447\u043d\u044b\u0435.\n\u0412\u044b \u043c\u043e\u0436\u0435\u0442\u0435 \u0432\u043a\u043b\u0430\u0434\u044b\u0432\u0430\u0442\u044c \u0432 \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0443\u044e \u0431\u0430\u0448\u043d\u044e \u0431\u043e\u043d\u0443\u0441\u044b, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0412\u044b \u0431\u0443\u0434\u0435\u0442\u0435 \u043f\u043e\u043b\u0443\u0447\u0430\u0442\u044c, \u043f\u043e\u043a\u0430 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u043d\u0430 \u0435\u0435 \u0442\u0435\u0440\u0440\u0438\u0442\u043e\u0440\u0438\u0438. \u0411\u043e\u043d\u0443\u0441\u044b \u043a\u0443\u043c\u0443\u043b\u044f\u0442\u0438\u0432\u043d\u044b \u0438 \u0441\u0442\u043e\u044f\u0442 \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u043d\u043e\u0435 \u0447\u0438\u0441\u043b\u043e \u044d\u0442\u0438\u0445 \u043e\u0442\u043c\u0435\u0447\u0435\u043d\u043d\u044b\u0445 \u0441\u043b\u043e\u0442\u043e\u0432 \u0431\u0430\u0437\u044b.\n\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u0438\u043b\u0438 \u0437\u0430\u043c\u0435\u043d\u0430 \u0431\u043e\u043d\u0443\u0441\u0430 \u0441\u0442\u043e\u0438\u0442 25 \u043c\u0430\u043d\u044b, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u043c\u043e\u0436\u043d\u043e \u0432\u043a\u043b\u0430\u0434\u044b\u0432\u0430\u0442\u044c \u043f\u043e\u0440\u0446\u0438\u043e\u043d\u043d\u043e. \u041e\u0442\u043c\u0435\u043d\u0438\u0442\u044c \u0431\u043e\u043d\u0443\u0441 \u0438 \u043e\u0441\u0432\u043e\u0431\u043e\u0434\u0438\u0442\u044c \u0441\u043b\u043e\u0442 \u0431\u0430\u0448\u043d\u0438 \u043c\u043e\u0436\u043d\u043e \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u043e.\n\u0412\u043e\u0437\u043c\u043e\u0436\u043d\u044b\u0435 \u0431\u043e\u043d\u0443\u0441\u044b \u0431\u0430\u0448\u043d\u0438:\n\t\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a (1): \u0412\u044b \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442\u0435 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u043c\u0430\u043d\u044b \u0432 \u0431\u0430\u0448\u043d\u0435 \u043d\u0430 2 \u0432 \u0441\u0443\u0442\u043a\u0438.\n\t\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u043f\u043e\u043b\u0435 (1): \u0412\u044b \u0441\u0447\u0438\u0442\u0430\u0435\u0442\u0435 \u0412\u0430\u0448\u0443 \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0443 \u043d\u0430 1 \u0432\u044b\u0448\u0435 \u0442\u043e\u043b\u044c\u043a\u043e \u0432 \u0446\u0435\u043b\u044f\u0445 \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u0438\u044f \u0431\u043e\u043d\u0443\u0441\u0430, \u043f\u043e\u043a\u0430 \u0412\u044b \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0440\u0430\u0434\u0438\u0443\u0441\u0435 1 \u043a\u043c \u0440\u044f\u0434\u043e\u043c \u0441 \u0432\u0430\u0448\u0435\u0439 \u0431\u0430\u0448\u043d\u0435\u0439.\n\t\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u044f (1): \u0412\u044b \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u0442\u0435 +1 \u043a \u043b\u0438\u043d\u0433\u0432\u0438\u0441\u0442\u0438\u043a\u0435, \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u044e \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432 \u0438 \u0438\u0441\u043a\u0443\u0441\u0441\u0442\u0432\u0443 \u043c\u0430\u0433\u0438\u0438, \u043f\u043e\u043a\u0430 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0431\u0430\u0448\u043d\u0435.\n\t\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0431\u0438\u0431\u043b\u0438\u043e\u0442\u0435\u043a\u0430 (1): \u0412\u044b \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u0442\u0435 +1 \u043a \u0447\u0435\u0442\u044b\u0440\u0435\u043c \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u043c \u0412\u0430\u043c\u0438 \u0437\u043d\u0430\u043d\u0438\u044f\u043c, \u043f\u043e\u043a\u0430 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0431\u0430\u0448\u043d\u0435.\n\t\u0411\u043e\u0435\u0432\u0430\u044f \u043c\u0430\u0433\u0438\u044f (1): \u0412\u044b \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u0442\u0435 +1 \u043a \u0430\u0442\u0430\u043a\u0430\u043c \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u044f\u043c\u0438, +1 \u043a \u0438\u0445 \u041a\u0421 \u0438 +1 \u043a \u0443\u0440\u043e\u0432\u043d\u044e \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u0442\u0435\u043b\u044f \u0432 \u0446\u0435\u043b\u044f\u0445 \u043f\u0440\u043e\u0431\u0438\u0442\u0438\u044f \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0437\u0430\u0449\u0438\u0442\u044b, \u043f\u043e\u043a\u0430 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0440\u0430\u0434\u0438\u0443\u0441\u0435 200 \u043c\u0435\u0442\u0440\u043e\u0432 \u043e\u0442 \u0412\u0430\u0448\u0435\u0439 \u0431\u0430\u0448\u043d\u0438.\n\t\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u043c\u0430\u0433\u0438\u044f (3): \u0412\u044b \u043c\u043e\u0436\u0435\u0442\u0435 \u043f\u0435\u0440\u0435\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u043e\u0434\u0438\u043d \u0431\u0440\u043e\u0441\u043e\u043a \u0432 \u0441\u0435\u0441\u0441\u0438\u044e, \u043f\u043e\u043a\u0430 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0440\u0430\u0434\u0438\u0443\u0441\u0435 200  \u043c\u0435\u0442\u0440\u043e\u0432 \u043e\u0442 \u0412\u0430\u0448\u0435\u0439 \u0431\u0430\u0448\u043d\u0438. \u0421\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u044c \u043f\u0435\u0440\u0435\u0437\u0430\u0440\u044f\u0436\u0430\u0435\u0442\u0441\u044f \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438.\n\t\u0421\u0435\u0440\u0435\u0431\u0440\u044f\u043d\u0430\u044f \u043c\u0430\u0433\u0438\u044f (2): \u0412\u044b \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u0442\u0435 \u0431\u043e\u043d\u0443\u0441 +1 \u043a\u043e \u0432\u0441\u0435\u043c \u0441\u043f\u0430\u0441\u0431\u0440\u043e\u0441\u043a\u0430\u043c, \u043f\u043e\u043a\u0430 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0440\u0430\u0434\u0438\u0443\u0441\u0435 200 \u043c\u0435\u0442\u0440\u043e\u0432 \u043e\u0442 \u0412\u0430\u0448\u0435\u0439 \u0431\u0430\u0448\u043d\u0438.\n\t\u0411\u0440\u043e\u043d\u0437\u043e\u0432\u0430\u044f \u043c\u0430\u0433\u0438\u044f (1): \u041e\u0442\u0434\u044b\u0445 \u0432 \u0411\u0430\u0448\u043d\u0435 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0435\u0442 \u0434\u043b\u044f \u0412\u0430\u0441 \u0434\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 5 \u0445\u0438\u0442\u043e\u0432, 1\u0411\u041f \u0438 1 \u0432\u0441\u0435\u0445 \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a. \u0412\u044b \u043c\u043e\u0436\u0435\u0442\u0435 \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u044f\u0442\u044c \u044d\u0442\u043e\u0442 \u0431\u043e\u043d\u0443\u0441 \u043d\u0430 \u0436\u0435\u043b\u0430\u044e\u0449\u0435\u0433\u043e \u0441\u043e\u044e\u0437\u043d\u0438\u043a\u0430 \u0432\u043c\u0435\u0441\u0442\u043e \u0412\u0430\u0441.\n\t\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0441\u0435\u043a\u0440\u0435\u0442 (4): \u0412\u044b \u0432\u043a\u043b\u0430\u0434\u044b\u0432\u0430\u0435\u0442\u0435 \u0432 \u0412\u0430\u0448\u0443 \u0431\u0430\u0448\u043d\u044e \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u044d\u0444\u0444\u0435\u043a\u0442, \u0440\u0430\u0441\u043f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u044f\u044e\u0449\u0438\u0439\u0441\u044f \u043d\u0430 \u0435\u0435 \u0442\u0435\u0440\u0440\u0438\u0442\u043e\u0440\u0438\u044e \u0438 1\u043a\u043c \u043e\u0442 \u043d\u0435\u0435. \u042d\u0444\u0444\u0435\u043a\u0442 \u0432\u044b\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044f \u043f\u043e \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0435\u043d\u043d\u043e\u0441\u0442\u0438 \u0441 \u041c\u0430\u0441\u0442\u0435\u0440\u043e\u043c \u0438 \u0434\u043e\u043b\u0436\u0435\u043d \u0431\u044b\u0442\u044c \u0441\u0432\u044f\u0437\u0430\u043d \u0441 \u0412\u0430\u0448\u0435\u0439 \u0448\u043a\u043e\u043b\u043e\u0439 \u043c\u0430\u0433\u0438\u0438. \u041c\u043e\u0449\u044c \u044d\u0444\u0444\u0435\u043a\u0442\u0430 \u0432 \u0443\u0440\u043e\u0432\u043d\u044f\u0445 \u043f\u0440\u0438\u043c\u0435\u0440\u043d\u043e \u0440\u0430\u0432\u043d\u0430 \u0441\u043e\u043e\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u0441\u0435\u043a\u0440\u0435\u0442\u043e\u0432 \u0425 2 +2, \u0442.\u0435. \u0434\u043b\u044f \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e \u0441\u0435\u043a\u0440\u0435\u0442\u0430 \u043e\u043d \u0431\u0443\u0434\u0435\u0442 \u0441\u0445\u043e\u0436 \u0441\u043e \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u044c\u044e \u0447\u0435\u0442\u0432\u0435\u0440\u0442\u043e\u0433\u043e \u0443\u0440\u043e\u0432\u043d\u044f.\n\u041b\u0430\u0431\u0438\u0440\u0438\u043d\u0442 (2): \u0412\u044b \u0437\u0430\u0449\u0438\u0449\u0430\u0435\u0442\u0435 \u0412\u0430\u0448\u0443 \u0431\u0430\u0448\u043d\u044e, \u043d\u0430\u0434\u0435\u043b\u044f\u044f \u0435\u0435 \u043d\u0430\u0431\u043e\u0440\u043e\u043c \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u043b\u043e\u0432\u0443\u0448\u0435\u043a \u043d\u0430 \u0441\u0443\u043c\u043c\u0430\u0440\u043d\u044b\u0439 CR 4*\u0447\u0438\u0441\u043b\u043e \u043b\u0430\u0431\u0438\u0440\u0438\u043d\u0442\u043e\u0432, \u0430 \u0442\u0430\u043a\u0436\u0435 \u043e\u0445\u0440\u0430\u043d\u043d\u0438\u043a\u0430\u043c\u0438 \u0432 \u0434\u0432\u0435 \u0432\u043e\u043b\u043d\u044b \u0441 CR \u0443\u0440\u043e\u0432\u043d\u044e \u043b\u0430\u0431\u0438\u0440\u0438\u043d\u0442\u0430 + 2.",
-    "needs": "",
-    "usage": null,
-    "granted_maneuvers": [],
-    "is_stance": false,
-    "cost_reactions": 0,
-    "brought": [
-     "statuses:volsh_tower_source",
-     "statuses:volsh_tower_field",
-     "statuses:volsh_tower_lab",
-     "statuses:volsh_tower_library",
-     "statuses:volsh_tower_battle",
-     "statuses:volsh_tower_gold",
-     "statuses:volsh_tower_silver",
-     "statuses:volsh_tower_bronze",
-     "statuses:volsh_tower_secret",
-     "statuses:volsh_tower_maze"
-    ],
-    "type_tags": [],
-    "group": "",
-    "pick": "",
-    "min_level": 0,
-    "class_level": 0,
-    "numbers": [
-     {
-      "_t": "ClassNumber",
-      "nid": "tower_slots",
-      "name": "\u0421\u043b\u043e\u0442\u044b \u0431\u0430\u0437\u044b \u0431\u0430\u0448\u043d\u0438 (\u043e\u0442\u043c\u0435\u0447\u0435\u043d\u044b \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e)",
-      "formula": "2 * professionalism * min(1, max(0, professionalism - 1))",
-      "note": ""
-     }
-    ],
-    "excludes": [],
-    "option": "volsh_professionalism",
-    "choice_kind": "",
-    "choice": ""
+    ]
    }
   ],
   "attacks": [],
@@ -2603,6 +2178,24 @@
     "max": "level",
     "current": 1,
     "restore": "long_rest",
+    "source": "class:volshebnik"
+   },
+   {
+    "_t": "ResourcePool",
+    "pid": "volsh_research_spell",
+    "name": "\u0418\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u0435 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0439: \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u043e\u0435 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 (\u0432 \u043c\u0435\u0441\u044f\u0446)",
+    "max": "1",
+    "current": 0,
+    "restore": "manual",
+    "source": "class:volshebnik"
+   },
+   {
+    "_t": "ResourcePool",
+    "pid": "volsh_research_upgrade",
+    "name": "\u0418\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u0435 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0439: \u0443\u043b\u0443\u0447\u0448\u0435\u043d\u0438\u0435 \u0434\u043e \u0442\u0440\u0435\u0445 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0439 (\u0440\u0430\u0437 \u0432 \u043c\u0435\u0441\u044f\u0446)",
+    "max": "1",
+    "current": 0,
+    "restore": "manual",
     "source": "class:volshebnik"
    }
   ],
@@ -3653,7 +3246,7 @@
           ],
           [
            "entry",
-           8
+           10
           ]
          ]
         }
@@ -3766,7 +3359,7 @@
           ],
           [
            "entry",
-           11
+           12
           ]
          ]
         },
@@ -3886,7 +3479,7 @@
           ],
           [
            "entry",
-           8
+           9
           ]
          ]
         },
@@ -3898,7 +3491,7 @@
           ],
           [
            "entry",
-           10
+           11
           ]
          ]
         },
@@ -4087,129 +3680,15 @@
     "result": {
      "_dict": [
       [
-       "cost",
-       "Ref"
-      ],
-      [
-       "count",
-       1
-      ]
-     ]
-    },
-    "round": 0,
-    "at": ""
-   },
-   {
-    "_t": "LogEntry",
-    "seq": 18,
-    "command": "pack_add",
-    "kind": "edit",
-    "params": {
-     "_dict": [
-      [
-       "pack",
-       {
-        "_dict": [
-         [
-          "id",
-          "volsh_professionalism"
-         ],
-         [
-          "name",
-          "\u0412\u043e\u043b\u0448\u0435\u0431\u043d\u0438\u043a: \u043f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c"
-         ],
-         [
-          "name_en",
-          "Volshebnik: professionalism"
-         ],
-         [
-          "pack_kind",
-          "class_option"
-         ],
-         [
-          "entries",
-          [
-           "class_abilities:volsh_prof_spells",
-           "class_abilities:volsh_prof_science",
-           "class_abilities:volsh_prof_field_control",
-           "class_abilities:volsh_tower"
-          ]
-         ]
-        ]
-       }
-      ],
-      [
-       "entries",
-       [
-        {
-         "_dict": [
-          [
-           "kind",
-           "class_abilities"
-          ],
-          [
-           "entry",
-           7
-          ]
-         ]
-        },
-        {
-         "_dict": [
-          [
-           "kind",
-           "class_abilities"
-          ],
-          [
-           "entry",
-           6
-          ]
-         ]
-        },
-        {
-         "_dict": [
-          [
-           "kind",
-           "class_abilities"
-          ],
-          [
-           "entry",
-           6
-          ]
-         ]
-        },
-        {
-         "_dict": [
-          [
-           "kind",
-           "class_abilities"
-          ],
-          [
-           "entry",
-           9
-          ]
-         ]
-        }
-       ]
-      ],
-      [
-       "grants",
-       []
-      ]
-     ]
-    },
-    "result": {
-     "_dict": [
-      [
        "id",
-       "volsh_professionalism"
+       "volsh_prof_1"
       ],
       [
        "added",
        [
         "volsh_prof_spells",
         "volsh_prof_science",
-        "volsh_prof_field_control",
-        "volsh_tower"
+        "volsh_prof_field_control"
        ]
       ],
       [
@@ -4217,8 +3696,16 @@
        []
       ],
       [
-       "price",
-       "free"
+       "cost",
+       "Ref"
+      ],
+      [
+       "count",
+       1
+      ],
+      [
+       "number",
+       1
       ],
       [
        "warnings",
@@ -4233,7 +3720,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 19,
+    "seq": 18,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4269,7 +3756,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 20,
+    "seq": 19,
     "command": "catalog_add",
     "kind": "edit",
     "params": {
@@ -4344,7 +3831,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 21,
+    "seq": 20,
     "command": "catalog_add",
     "kind": "edit",
     "params": {
@@ -4419,7 +3906,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 22,
+    "seq": 21,
     "command": "catalog_add",
     "kind": "edit",
     "params": {
@@ -4494,7 +3981,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 23,
+    "seq": 22,
     "command": "catalog_add",
     "kind": "edit",
     "params": {
@@ -4569,7 +4056,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 24,
+    "seq": 23,
     "command": "promote_skill",
     "kind": "purchase",
     "params": {
@@ -4597,7 +4084,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 25,
+    "seq": 24,
     "command": "promote_skill",
     "kind": "purchase",
     "params": {
@@ -4625,7 +4112,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 26,
+    "seq": 25,
     "command": "promote_skill",
     "kind": "purchase",
     "params": {
@@ -4653,7 +4140,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 27,
+    "seq": 26,
     "command": "promote_skill",
     "kind": "purchase",
     "params": {
@@ -4681,7 +4168,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 28,
+    "seq": 27,
     "command": "catalog_add",
     "kind": "edit",
     "params": {
@@ -4756,39 +4243,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 29,
-    "command": "promote_skill",
-    "kind": "purchase",
-    "params": {
-     "_dict": [
-      [
-       "name",
-       "craft_3:\u043a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f"
-      ],
-      [
-       "to_tier",
-       "specialized"
-      ],
-      [
-       "source",
-       "class"
-      ]
-     ]
-    },
-    "result": {
-     "_dict": [
-      [
-       "cost",
-       320
-      ]
-     ]
-    },
-    "round": 0,
-    "at": ""
-   },
-   {
-    "_t": "LogEntry",
-    "seq": 30,
+    "seq": 28,
     "command": "set_ability_choice",
     "kind": "other",
     "params": {
@@ -4811,7 +4266,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 31,
+    "seq": 29,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4843,7 +4298,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 32,
+    "seq": 30,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4875,7 +4330,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 33,
+    "seq": 31,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4907,7 +4362,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 34,
+    "seq": 32,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4939,7 +4394,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 35,
+    "seq": 33,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4971,7 +4426,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 36,
+    "seq": 34,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5003,7 +4458,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 37,
+    "seq": 35,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5035,7 +4490,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 38,
+    "seq": 36,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5067,7 +4522,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 39,
+    "seq": 37,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5099,7 +4554,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 40,
+    "seq": 38,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5131,7 +4586,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 41,
+    "seq": 39,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5163,7 +4618,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 42,
+    "seq": 40,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5195,7 +4650,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 43,
+    "seq": 41,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5227,7 +4682,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 44,
+    "seq": 42,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5259,7 +4714,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 45,
+    "seq": 43,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5291,7 +4746,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 46,
+    "seq": 44,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5323,7 +4778,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 47,
+    "seq": 45,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5355,7 +4810,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 48,
+    "seq": 46,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5387,7 +4842,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 49,
+    "seq": 47,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5419,7 +4874,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 50,
+    "seq": 48,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5451,7 +4906,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 51,
+    "seq": 49,
     "command": "buy_combat_basics",
     "kind": "purchase",
     "params": {
@@ -5475,7 +4930,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 52,
+    "seq": 50,
     "command": "buy_skill_rank",
     "kind": "purchase",
     "params": {
@@ -5499,7 +4954,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 53,
+    "seq": 51,
     "command": "buy_skill_rank",
     "kind": "purchase",
     "params": {
@@ -5523,7 +4978,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 54,
+    "seq": 52,
     "command": "buy_skill_rank",
     "kind": "purchase",
     "params": {
@@ -5547,7 +5002,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 55,
+    "seq": 53,
     "command": "add_entry",
     "kind": "edit",
     "params": {
@@ -5575,7 +5030,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 56,
+    "seq": 54,
     "command": "add_entry",
     "kind": "edit",
     "params": {
@@ -5603,7 +5058,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 57,
+    "seq": 55,
     "command": "add_entry",
     "kind": "edit",
     "params": {
@@ -5631,7 +5086,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 58,
+    "seq": 56,
     "command": "edit_sheet",
     "kind": "edit",
     "params": {
@@ -5650,7 +5105,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 59,
+    "seq": 57,
     "command": "long_rest",
     "kind": "rest",
     "params": {
@@ -5663,7 +5118,7 @@
     "at": ""
    }
   ],
-  "log_seq": 59,
+  "log_seq": 57,
   "combat_round": 0,
   "iterative_count": 0,
   "class_id": "volshebnik",
@@ -5714,8 +5169,24 @@
   "level_history": [],
   "source_rows": [],
   "manual_conditions": [],
-  "trigger_notes": [],
-  "trigger_counter": 0,
+  "trigger_notes": [
+   {
+    "_t": "TriggerNote",
+    "nid": "tn1",
+    "source": "pack:volsh_prof_1",
+    "tid": "prof_1",
+    "event": "manual",
+    "text": "\u041f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c 1: \u0432\u044b\u0443\u0447\u0438\u0442\u0435 \u043e\u0434\u043d\u043e \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0412\u0430\u0448\u0435\u0433\u043e \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043a\u0440\u0443\u0433\u0430 (\u00ab\u041a\u0430\u0436\u0434\u044b\u0439 \u0440\u0430\u0437, \u043a\u043e\u0433\u0434\u0430 \u0412\u044b \u0431\u0435\u0440\u0435\u0442\u0435 \u043f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c, \u0412\u044b \u0438\u0437\u0443\u0447\u0430\u0435\u0442\u0435 \u043e\u0434\u043d\u043e \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0412\u0430\u0448\u0435\u0433\u043e \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043a\u0440\u0443\u0433\u0430\u00bb).",
+    "action": "",
+    "target": "",
+    "amount": 0,
+    "params": {
+     "_dict": []
+    },
+    "handled": false
+   }
+  ],
+  "trigger_counter": 1,
   "race_id": "",
   "race_info": "",
   "race_name": "\u0420\u0430\u0433\u043c\u0430\u043b",
@@ -5834,6 +5305,8 @@
    ],
    "chosen": true
   },
-  "energy_lost": 0
+  "energy_lost": 0,
+  "creatures": [],
+  "creature_counter": 0
  }
 }

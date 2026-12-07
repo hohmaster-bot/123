@@ -110,10 +110,10 @@ def _packs():
     return vals, n("packs"), n("packs", module="ranniag"), n("packs", module="godbound"), n("packs", module="classic")
 
 
-# owner P4: packs have the module field: the 12 race packs carry theirs (9 Ranniag, 3 Godbound); the 31 class packs
-# have none (hidden by a module choice); all 43
-S.case("packs-module", "the Ready packs tab: module filter; 43 packs; Ranniag 9, Godbound 3, Classic 0",
-       ({"module": ("classic", "godbound", "ranniag")}, 43, 9, 3, 0))(_packs)
+# owner P4: packs have the module field: the 12 race packs carry theirs (9 Ranniag, 3 Godbound); the 42 class packs
+# have none (hidden by a module choice); all 54 (package 49: 12 professionalism packs, the old option pack gone)
+S.case("packs-module", "the Ready packs tab: module filter; 54 packs; Ranniag 9, Godbound 3, Classic 0",
+       ({"module": ("classic", "godbound", "ranniag")}, 54, 9, 3, 0))(_packs)
 
 
 def _user():

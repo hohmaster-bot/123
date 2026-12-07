@@ -44,7 +44,7 @@ def _strong_catalog():
 
 
 # owner: "It is just an example and is not needed in the catalog": the shipped items 4 -> 3
-S.case("q330-not-catalog", "Q330: the sample Strong is not in the shipped items (4 -> 3 entries)", (False, 3))(
+S.case("q330-not-catalog", "Q330: the sample Strong is not in the shipped items (4 -> 3 entries; package 49: + the 10 Volshebnik tower base buffs = 13)", (False, 13))(
     _strong_catalog)
 
 
@@ -117,9 +117,10 @@ def _prof_own():
 
 
 # a class with its own professionalism (assumption Q333: the same 300, no skills): level 2 -> 2 purchases,
-# 2000 - 600 = 1400; the 3rd refused; skills given -> refused as before (class_own_professionalism)
-S.case("q105-own", "Q105 / Q333: own class professionalism: 1, 2 purchases (1400 left), the 3rd refused; skills refused",
-       (1, 2, 1400, "professionalism_limit", "class_own_professionalism"))(_prof_own)
+# 2000 - 600 = 1400; package 49 (owner: professionalism by number, "Warnings, never blocks ... the count would exceed
+# the level"): the 3rd is allowed with a warning; skills given -> refused as before (class_own_professionalism)
+S.case("q105-own", "Q105 / Q333: own class professionalism: 1, 2 purchases (1400 left), the 3rd warns (pkg 49); skills refused",
+       (1, 2, 1400, "allowed", "class_own_professionalism"))(_prof_own)
 
 
 # ---------------------------------------------------------------- Q309: race packs hold the priced traits

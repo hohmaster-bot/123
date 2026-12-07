@@ -108,8 +108,8 @@ S.case("stats", "owner: Str 11, Dex 10, Con 11, Int 14, Wis 10, Cha 11 after the
 
 def _skills():
     out = {}
-    for s in CH.skills:
-        out[s.name] = (s.tier, dv.skill_bonus(CH, s.name))
+    for s in CH.skills:            # package 49 (Q365): the tier the skill counts as (the familiar skill: specialized)
+        out[s.name] = (dv.skill(CH, s.name).tier, dv.skill_bonus(CH, s.name))
     return (out["craft_3:" + mk.WOOD], out["concentration"], out["magic_art"], out["know_magic"],
             out["craft_3:" + mk.COOK])
 
@@ -138,7 +138,7 @@ def _build():
     fids = {f.fid for f in CH.feats}
     race = [f.fid for f in CH.feats if f.source == "race:ragmal"]
     return (CH.mechanics.mid, CH.class_id, CH.race_name, len(race),
-            all(x in fids for x in ("volsh_familiar", "volsh_school_transmutation", "volsh_bond_book", "volsh_tower")),
+            all(x in fids for x in ("volsh_familiar", "volsh_school_transmutation", "volsh_bond_book")),
             CH.professionalism, sn.base_slots(CH))
 
 

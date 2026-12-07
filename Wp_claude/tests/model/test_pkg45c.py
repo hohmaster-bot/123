@@ -47,9 +47,10 @@ def _prof():
 
 # owner: "Each odd time you take professionalism, raise the DC of your spells by 1; each even one - learn a spell one
 # circle above your possible". DC without the circle 10 + Cha 2 = 12; 1st (odd) 13; 2nd (even) 13, one spell up;
-# 3rd (odd) 14; 300 each: 2000 - 900 = 1100; level 3: a 4th refused (Q105)
+# 3rd (odd) 14; 300 each: 2000 - 900 = 1100; level 3: a 4th is allowed with a warning (package 49 owner: by number,
+# "Warnings, never blocks"; it was refused by Q105 before)
 S.case("professionalism", "odd purchase DC +1, even a spell a circle up: 12 -> (13, 0), (13, 1), (14, 1); 1100 left; "
-       "the 4th at level 3 refused", (12, [(13, 0), (13, 1), (14, 1)], 1100, "professionalism_limit"))(_prof)
+       "the 4th at level 3 warns", (12, [(13, 0), (13, 1), (14, 1)], 1100, "allowed"))(_prof)
 
 
 def _approach():
@@ -97,10 +98,11 @@ def _eldri():
 
 
 # owner Eldrimansija: hate tokens: +1 at the start of the turn, -1 for an attack against the koldun; "if the number of
-# hate tokens exceeds his level" -> the beast; the beast status +5 ft speed; level 2: max 2, a third token
-# shows 3 of 2 (over the max, never clamped); default speed 20 ft (constant speed.base_ft) + 5 = 25
-S.case("eldri", "hate tokens: 2 of 2, 3 of 2 (over max), -1 -> 2; the beast status speed 20 -> 25",
-       ((2, 2), (3, 2), 2, 20, 25))(_eldri)
+# hate tokens exceeds his level" -> the beast; the beast status +5 ft speed; package 49 (owner Q358, a bug): the
+# tokens have NO max (a counter: its max reads its current): 2 -> (2, 2), a third -> (3, 3); default speed 20 ft
+# (constant speed.base_ft) + 5 = 25
+S.case("eldri", "hate tokens: 2, 3 (a counter, no max), -1 -> 2; the beast status speed 20 -> 25",
+       ((2, 2), (3, 3), 2, 20, 25))(_eldri)
 
 
 def _contact():

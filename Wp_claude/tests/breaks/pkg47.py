@@ -87,7 +87,7 @@ ENTRIES += [
          old='"target": "natural_regen_percent",\n     "value": 100', new='"target": "natural_regen_percent",\n     "value": 0',
          suites=M3, rule="Clementine sheet: HP per 1 BP +6 (2 + level, doubled by Ragmal)"),
     dict(id="p47-cl-familiar", file="wp/catalog/data/class_abilities/core.json",
-         old='"target": "spell_price_discount",\n     "value": "2 * level",',
-         new='"target": "spell_price_discount",\n     "value": "level",', suites=M3,
+         old='"option": "volsh_familiar",\n   "effects": [\n    {\n     "target": "spell_price_discount",\n     "value": "2 * level",',
+         new='"option": "volsh_familiar",\n   "effects": [\n    {\n     "target": "spell_price_discount",\n     "value": "level",', suites=M3,
          rule="Clementine table: circle 0 x7 = 56, circle 1 x13 = 169 (the familiar discount 2 x level)"),
 ]
