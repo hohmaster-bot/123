@@ -367,7 +367,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `buy_item_qualification(iid='', to_level=0, source='training')` reasons: already_qualified, needs_no_qualification, qualification_above_top
   - `buy_language(lid='', title='', native=False, projects=1, source='training')` reasons: language_already_known, language_needs_name, rule_refused
   - `buy_maneuver(name='', source='training', **fields)`
-  - `buy_professionalism(skills=(), class_skill_points=0, source='training')` reasons: already_specialized, choose_exactly_different_skills, class_own_professionalism, no_skill, not_class_skill, professionalism_limit, professionalism_needs_class_least
+  - `buy_professionalism(skills=(), class_skill_points=0, source='training')` reasons: already_specialized, choose_exactly_different_skills, class_own_professionalism, no_skill, professionalism_limit, professionalism_needs_class_least
   - `buy_reaction(source='training')`
   - `buy_seed(name='', source='training')` reasons: seed_needs_name
   - `buy_shield_grade(source='training')`
@@ -764,7 +764,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `activate_status(sid='', ticks=None)`
   - `add_skill(catalog=None, tid='', sub='')` reasons: no_skill_catalog_given, skill_already_sheet
   - `adjust_value(resource='', delta=0)`
-  - `buy_professionalism(skills=(), class_skill_points=0, source='training')` reasons: already_specialized, choose_exactly_different_skills, class_own_professionalism, no_skill, not_class_skill, professionalism_limit, professionalism_needs_class_least
+  - `buy_professionalism(skills=(), class_skill_points=0, source='training')` reasons: already_specialized, choose_exactly_different_skills, class_own_professionalism, no_skill, professionalism_limit, professionalism_needs_class_least
   - `buy_skill_rank(name='', target=None, source='training')` reasons: already_has_rank, no_skill
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
@@ -918,7 +918,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `buy_item_qualification(iid='', to_level=0, source='training')` reasons: already_qualified, needs_no_qualification, qualification_above_top
   - `buy_language(lid='', title='', native=False, projects=1, source='training')` reasons: language_already_known, language_needs_name, rule_refused
   - `buy_maneuver(name='', source='training', **fields)`
-  - `buy_professionalism(skills=(), class_skill_points=0, source='training')` reasons: already_specialized, choose_exactly_different_skills, class_own_professionalism, no_skill, not_class_skill, professionalism_limit, professionalism_needs_class_least
+  - `buy_professionalism(skills=(), class_skill_points=0, source='training')` reasons: already_specialized, choose_exactly_different_skills, class_own_professionalism, no_skill, professionalism_limit, professionalism_needs_class_least
   - `buy_reaction(source='training')`
   - `buy_seed(name='', source='training')` reasons: seed_needs_name
   - `buy_shield_grade(source='training')`

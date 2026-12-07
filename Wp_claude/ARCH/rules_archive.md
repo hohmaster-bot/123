@@ -137,3 +137,17 @@ a race is catalog data (kind races), every entry names its module.
 - Rules: RULES/gear.md "Qualification", RULES/training.md "Qualification".
 - Tests: model/test_pkg25, test_pkg15, test_pkg42a.
 - Limits: package 43 P4 (owner decision 3).
+
+## Retired in package 46 (owner answers Q337, Q339, Q342)
+
+### RULES/progression.md "Class system v0", professionalism (package 25 B)
+- Professionalism (training.md, closes Q104): a class with its own professionalism refuses the 300 option; the
+  chosen skills must be in the class skill list.
+
+### RULES/classes.md (package 45) as written before package 46
+- Class entry (catalog kind classes, classes.json): name, hit die, class skills (skill ids), skill points per level
+  (text "2 + Инт"), weapon / armor proficiency text, own professionalism (its text; its numbers are class numbers), ...
+- Подход (group koldun_approach, pick 1): 9 entries, each with both of its abilities.
+- Восточный колдун: one optional entry (text).
+- Professionalism (one entry, not tied to a level): ... Магическая башня "+2 слота базы за каждый вложенный
+  профессионализм" from the second purchase = base slots 2 x professionalism once professionalism >= 2 (Q339).

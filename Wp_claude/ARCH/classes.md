@@ -19,7 +19,9 @@
 - The shipped classes Колдун, Волшебник, Отступник (classes.json; the 3 SAMPLE entries stay: older tests use them) are
   taken from the catalog (catalog_add kind classes, or the pack "<Класс>, уровень 1 (база)"): the same set_class
   snapshot; another class is refused (class_other), the same skipped. `ClassInfo.typed_numbers` = BAB and saves are the
-  typed values (D-C1). New ClassInfo fields: skill_points, proficiency, professionalism_text, module, spells_known.
+  typed values (D-C1). New ClassInfo fields: professionalism_text, module, spells_known (package 46, owner Q337:
+  class_skills, skill_points, proficiency removed).
 - Class abilities: kind class_abilities (`wp/catalog/class_catalog.py`), feats with the source class:<id> and the
-  fields group / pick / min_level / class_level / numbers (ClassNumber) / excludes; `wp/model/class_view.py` (view
+  fields group / pick / min_level / class_level / numbers (ClassNumber) / excludes / option (package 46: the choice
+  option an ability is cut from; one pack of kind class_option per option); `wp/model/class_view.py` (view
   `class`: head, abilities, groups, numbers, warnings). Full description: ARCH/mechanisms.md#class-catalog.

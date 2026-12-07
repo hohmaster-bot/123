@@ -434,10 +434,13 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 
 ## Class catalog
 - What: the classes of the owner texts (package 45, D-C1 / D-C2) as catalog entries like races: a class entry (kind
-  classes: hit die, class skills, skill points text, proficiency text, own professionalism text, typed_numbers = BAB
+  classes: hit die (package 46, owner Q337: no class skills, skill points, proficiency), own professionalism text, typed_numbers = BAB
   and saves typed by the player, spellbook, the Koldun known spells table) and its abilities of levels 1-6 (kind
   class_abilities: the race ability fields + class, level, group, pick, min_level, needs, excludes, repeatable,
-  numbers), taken like a race ability with the source class:<class id>; level packs (pack kind class_level:
+  numbers, option), taken like a race ability with the source class:<class id>; package 46 (owner Q342 "rezh'"): every
+  ability of a choice option is its own entry (field option = the option id) and every option has one ready pack
+  (pack kind class_option: an approach, a bond, a school, the Volshebnik professionalism, Vostochnyj koldun); a group
+  counts OPTIONS (an option counts once when any of its abilities is taken); level packs (pack kind class_level:
   "<Class>, level 1 (base)" = the class entry + the fixed level 1 abilities, "<Class>, level N" where the level has a
   fixed ability). Choice groups WARN and never block: view class and the result of catalog_add / catalog_buy /
   pack_add / pack_buy list the warnings (group over / left, below level, needs, excludes). Formula numbers (ClassNumber)
@@ -446,8 +449,8 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   (Character.professionalism; own class professionalism without skills, Q333); the formula variable professionalism.
   Learning a spell over the class table of known spells costs double (constant class.over_limit_spell_factor).
 - Data: `wp/catalog/data/classes.json`, `class_abilities/core.json`, `packs/core.json` (texts word for word from
-  Wp_claude/RULES/classes_src/); `ClassInfo` (+ typed_numbers, skill_points, proficiency, professionalism_text,
-  module, spells_known), `ClassNumber`, Feat (+ group, pick, min_level, class_level, numbers, excludes).
+  Wp_claude/RULES/classes_src/); `ClassInfo` (+ typed_numbers, professionalism_text, module, spells_known),
+  `ClassNumber`, Feat (+ group, pick, min_level, class_level, numbers, excludes, option).
 - Commands: `catalog_add` / `catalog_buy` (kinds classes, class_abilities), `pack_add` / `pack_buy`, `set_class`,
   `buy_professionalism`, `learn_spell`, `gain_pool`, `transfer_pool_mana`.
 - Views: `class` (class entry, abilities, groups, numbers, warnings), `catalogs`, `resources` (the pools), `sheet`.
@@ -456,7 +459,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   `wp/commands/catalog_take_cmds.py`, `wp/commands/pack_cmds.py`, `wp/model/races.py` (take_ability with a source).
 - Rules: RULES/classes.md, RULES/training.md "Professionalism".
 - Tests: model/test_pkg45b (structure, warnings, packs), test_pkg45c (Koldun), test_pkg45d (Volshebnik), test_pkg45e
-  (Otstupnik).
+  (Otstupnik), test_pkg46a (the cut options, option packs, Q337 / Q339).
 - Limits: no UI tab for the class view yet (the catalog, packs, pools, statuses and effects show as before); no
   multiclass, no level tables, no levels 7+; class abilities grant no catalog feats yet; the sample classes stay
   (tests use them).

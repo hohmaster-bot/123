@@ -984,21 +984,38 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
 - D-C2: Колдун "Сила наследия" in the level table IS "Подход" (one ability, named twice). The player picks ONE of the
   9 approaches at level 1.
 - Choice groups (approach, school, bond item, bond creature, secrets): each option is a single entry with a group tag
-  and a "pick N" hint. The app WARNS and never blocks (the GM polices it).
+  and a "pick N" hint. The app WARNS and never blocks (the GM polices it). Package 46 (owner Q342 "режь"): every
+  ability of an option is its own catalog entry (field option), plus one ready pack per option; the group / pick
+  warnings count OPTIONS: an option counts as taken when any of its abilities is taken.
 - Digitizing rule (all classes): mechanical = anything that changes a number on the sheet or needs a counter (a pool
   with a max formula and +/- buttons, charges with max and recharge, a status / buff with effects, counters, formula
   numbers); text with a reminder (a trigger where an event exists) for battlefield effects (other creatures,
   positions, terrain, summons). The app never rolls dice and never automates outcomes.
 
+#### Owner answers [OWNER 2026-12-07, package 46]
+- Q342 superseded, owner: "режь". Every ability of a choice option becomes ITS OWN catalog entry: approach, bond item,
+  bond creature, school, Волшебник professionalism, Восточный колдун ("Щит тауматургии", "Барьер тауматургии"). Plus
+  ONE READY PACK per option ("Тауматургия" = Щит + Барьер), as race packs do. The group / pick warnings keep working:
+  an option counts as taken when any of its abilities is taken. Never block.
+- Q333: own class professionalism costs 300 (confirmed, as built).
+- Q337, owner: "СПИСОК КЛАССОВЫХ НАВЫКОВ, ОРУЖИЯ, БРОНИ, СКП НЕ НУЖНЫ В КЛАССАХ". The classes have no class skills,
+  weapon / armor proficiency or skill points per level (entries, the class record, the class view). The source texts
+  in classes_src/ stay unchanged. Consequence: the professionalism skills are not checked against a class list (Q346).
+- Q339: Магическая башня base slots counted from the tower, which the 2nd professionalism builds: professionalism
+  1 -> +0, 2 -> +2, 3 -> +4 (2 x (professionalism - 1) once professionalism >= 2).
+- Q334, Q335, Q336, Q338, Q340, Q341, Q343, Q344: as is.
+
 #### Structure
-- Class entry (catalog kind classes, classes.json): name, hit die, class skills (skill ids), skill points per level
-  (text "2 + Инт"), weapon / armor proficiency text, own professionalism (its text; its numbers are class numbers),
+- Class entry (catalog kind classes, classes.json): name, hit die, own professionalism (its text; its numbers are class numbers),
   typed_numbers (BAB / saves stay the typed values, D-C1), spellbook, and for Колдун the known spells table
   (spells_known). Taking it sets the class of the character (one class: another class is refused, the same skipped).
 - Abilities: single catalog entries (kind class_abilities, class_abilities/core.json), each carrying its pools /
   charges / statuses / effects / triggers / rerolls / numbers, taken like a race ability with the source
   class:<class id>; field level = the class level that gives it, group / pick / min_level / needs / excludes for the
   warnings; repeatable options (Изучение магии, Зона помех) may be taken again (<id>_2 ...).
+- Option packs (packs/core.json, pack kind class_option, package 46): one per option, named as the option
+  ("Тауматургия", "Связь с предметом: бижутерия", "Магическая школа: Отказ", "Волшебник: профессионализм", "Восточный
+  колдун"); Add / Buy takes every ability of the option (how the options were cut: Q345).
 - Packs (packs/core.json, pack kind class_level): "<Класс>, уровень 1 (база)" = the class entry + the fixed level 1
   abilities; "<Класс>, уровень N" only where the level gives a fixed ability (Колдун, уровень 2 = Прямой контакт).
   A level that gives only a pick (Отступник 2, 4, 6: a secret) has no pack (assumption Q338).
@@ -1009,15 +1026,16 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   overload, professionalism (the purchases count) and pool:<id> (the current of a pool). Never stored.
 
 #### Колдун (koldun.txt)
-- d4; class skills (Профессия is not a catalog skill: Q337); "2 + Инт"; proficiency text; own professionalism: the
+- d4; own professionalism: the
   same buy_professionalism (300, Q333) at most <level> times; "Каждый нечетный раз ... повысьте КС Ваших заклинаний
   на 1; каждый четный - выучите заклинание на круг выше": numbers (professionalism + 1) / 2 and professionalism / 2,
   the spell DC number 10 + Хар + the odd bonus (+ circle).
 - Level 1 (base): Заклинания и магическая энергия (text + numbers), Отбросить материалы (text: the bonus feat is not a
   catalog feat), Регенерация маны (alternative loot: text). Level 2: Прямой контакт (status, number level / 2).
-- Подход (group koldun_approach, pick 1): 9 entries, each with both of its abilities; "КС спасброска составляет 10 +
-  ХАР + половина уровня колдуна" = number 10 + cha_mod + level / 2 on the approaches whose text has a save
-  (Тауматургия, Цераномансия, Гидромансия, Танатропия, Элдримансия). Тауматургия: pool barrier charges max "уровню
+- Подход (group koldun_approach, pick 1): 9 options x 2 named abilities (package 46: 18 entries, 9 packs); "КС
+  спасброска составляет 10 + ХАР + половина уровня колдуна" = number 10 + cha_mod + level / 2 on the abilities whose
+  own text has a save (Щит тауматургии, Облако цераномансии, Волны и Фонтан гидромансии, Идол танатропии, Ненависть
+  элдримансии). Тауматургия: pool barrier charges max "уровню
   колдуна/3 (округлить вверх)" = (level + 2) / 3. Экзомансия: pool temporary mana 2 x level refilled at the combat
   start, counter echo points, number echo / 5 (DC). Пиромансия: counter passion (number). Гидромансия: counter wave
   charges, zero-initiative reminder with a -1 button. Танатропия: counter harvest charges, zero-initiative reminder.
@@ -1025,29 +1043,32 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   status (10 ticks, +5 ft speed). Геомансия, Сакромансия, Цераномансия: numbers and text.
 - Known spells: the table is data; learning a spell of a circle whose known spells reach the table number costs
   double ("Превысив этот лимит, колдун тратит в два раза больше очков тренировок"; Q336).
-- Восточный колдун: one optional entry (text); it warns when held with Прямой контакт ("Вы теряете способность
-  «прямой контакт»").
+- Восточный колдун: 5 entries, one per line (package 46, Q345) and one pack; the line "Вы теряете способность «прямой
+  контакт»" warns when held with Прямой контакт.
 
 #### Волшебник (volshebnik.txt)
-- d4; the text gives no class skills, skill points or proficiency (Q337); spellbook (50%: the class spellbook flag);
+- d4; spellbook (50%: the class spellbook flag);
   5 cantrips a day = 5 charges, refilled by the long rest; bonus language (text).
-- Связь с предметом (group volshebnik_bond_item, pick 1): 5 categories x 3 abilities. Overload-scaled bonuses read the
+- Связь с предметом (group volshebnik_bond_item, pick 1): 5 categories x (the bond itself + 3 abilities; package 46:
+  4 entries and a pack each). Overload-scaled bonuses read the
   CURRENT overload (buffs.md "Value from the current overload"): Бижутерия "Магическое сдерживание" luck bonus to AC
   and CMD = min(overload, level); Посох "Поле искажений" saves + overload, Резервуар магии pool max level; Доспех
   "Бронированный маг" armor skill penalty smaller by level / 2; Оружие numbers (overload, overload / 2, level / 2);
   Книга "Стабильная магия" one charge per combat.
-- Связь с существом (group volshebnik_bond_creature, pick 1): Фамильяр (spell price discount 2 x level, pool Захват
+- Связь с существом (group volshebnik_bond_creature, pick 1; package 46: the bond + 3 abilities, a pack each): Фамильяр (spell price discount 2 x level, pool Захват
   маны max level by the long rest, number 3 + level / 3), Муза (numbers), Аватар (max HP + level).
-- Магическая школа (group volshebnik_school, pick 1): 8 schools; the mark "магического поля" is a status (an On
-  button); "КС как 10 + интеллект + перегрузка" = number; Превращение: the mark gives attack + overload and a
+- Магическая школа (group volshebnik_school, pick 1): 8 schools (package 46: the school entry + its quoted abilities,
+  a pack each); the mark "магического поля" is a status (an On button) of the school entry; "КС как 10 + интеллект +
+  перегрузка" = number; Превращение «Нечеловеческая мощь»: its own mark button, the mark gives attack + overload and a
   situational damage + overload (natural attacks; "заряд поля" read as the overload, Q340).
-- Professionalism (one entry, not tied to a level): Научное колдовство, Контроль поля (text); Магическая башня "+2
-  слота базы за каждый вложенный профессионализм" from the second purchase = base slots 2 x professionalism once
-  professionalism >= 2 (Q339), shown also as the separately marked number; the tower bonuses are statuses (On while
+- Professionalism (package 46: 4 entries not tied to a level and one pack): a spell of the max circle per purchase,
+  Научное колдовство, Контроль поля (text); Магическая башня "+2 слота базы за каждый вложенный профессионализм"
+  counted from the tower (the 2nd professionalism, owner Q339): base slots 2 x (professionalism - 1) once
+  professionalism >= 2 (1 -> +0, 2 -> +2, 3 -> +4), shown also as the separately marked number; the tower bonuses are statuses (On while
   in the tower; Лаборатория +1 to linguistics / magic devices / magic art, Серебряная магия +1 saves).
 
 #### Отступник (otstupnik.txt)
-- d6; class skills (Профессия: Q337); "2 + Инт"; no armor; spellbook; 5 cantrips a day (charges); no own
+- d6; spellbook; 5 cantrips a day (charges); no own
   professionalism (the 300 option).
 - Нестабильная энергия: pool max level + Int mod (manual: "не восстанавливается самостоятельно"); "раз в день ...
   восстановить ... модификатору интеллекта" = one charge by the long rest and a button gain_pool int_mod;
@@ -1060,14 +1081,15 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   Магическая точность (insight + Int mod to attacks), Магический щит (shield + Int mod to AC), Теневая вуаль (+5
   stealth); numbers for the damage dice and the scaling.
 
-#### Assumptions of package 45
-Q335 transfer above the max, Q336 the double price, Q337 class skills, Q338 packs, Q339 the tower slots, Q340
-Превращение, Q341 "в день" = the long rest, Q342 one entry per option, Q343 durations, Q344 implicit needs
-(OPEN_QUESTIONS.md).
+#### Assumptions
+Package 45: Q335 transfer above the max, Q336 the double price, Q338 packs, Q340 Превращение, Q341 "в день" = the long
+rest, Q343 durations, Q344 implicit needs: confirmed as is by the owner (package 46; ARCH/questions_archive.md).
+Package 46: Q345 how the options were cut, Q346 professionalism skills without class lists (OPEN_QUESTIONS.md).
 
 #### Tests
 - tests/model/test_pkg45b.py (structure, warnings, packs), test_pkg45c.py (Колдун), test_pkg45d.py (Волшебник),
-  test_pkg45e.py (Отступник): numbers by hand from the quoted owner lines.
+  test_pkg45e.py (Отступник): numbers by hand from the quoted owner lines; test_pkg46a.py (the cut options, the option
+  packs, the owner answers Q337 / Q339).
 
 ## File: resources.md
 
@@ -1601,7 +1623,7 @@ See weapons.md (full rules). Training cost = (30+5X)*difficulty*scale per grade.
 
 #### Class system v0 (package 25) [OWNER consent, package 25 B; ASSUMPTION values marked]
 - One class per character (no multiclass); a class is a catalog entry (kind "classes"): hit die, BAB growth
-  (good / medium / poor), a progression per save (good / poor), class skill list, spellbook flag, divine flag, spell
+  (good / medium / poor), a progression per save (good / poor), spellbook flag, divine flag, spell
   failure mode default, own professionalism flag, notes. Shipped entries are SAMPLES (fighter-like, mage-like with a
   spellbook, cleric-like divine).
 - No class: BAB and base saves are typed by hand, as before. With a class they are derived from class + level; a
@@ -1610,8 +1632,9 @@ See weapons.md (full rules). Training cost = (30+5X)*difficulty*scale per grade.
   good save = 2 + level / 2, poor save = level / 3, rounded down. Tests: good level 5 = 4, poor level 5 = 1.
 - The class hit die caps level_up. The spellbook flag makes learn_spell half price by default; the divine flag
   makes the spell failure mode default "balance to 0".
-- Professionalism (training.md, closes Q104): a class with its own professionalism refuses the 300 option; the
-  chosen skills must be in the class skill list.
+- Professionalism (training.md, closes Q104): a class with its own professionalism buys its own professionalism
+  (300, RULES/classes.md). Package 46 (owner Q337): the classes have no class skill list, so the chosen skills of the
+  300 option are not checked against one (Q346).
 
 ## File: skills.md
 

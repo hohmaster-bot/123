@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (900)
+## Нет в ru.json (896)
 
-### catalog (131)
+### catalog (128)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -21,7 +21,6 @@
 - `catalog.field.charge_source`
 - `catalog.field.charges_max`
 - `catalog.field.class`
-- `catalog.field.class_skills`
 - `catalog.field.consumable`
 - `catalog.field.cooldown_rounds`
 - `catalog.field.cost`
@@ -86,7 +85,6 @@
 - `catalog.field.pick`
 - `catalog.field.price_sp`
 - `catalog.field.professionalism_text`
-- `catalog.field.proficiency`
 - `catalog.field.qualification`
 - `catalog.field.qualification_n`
 - `catalog.field.quantity`
@@ -102,7 +100,6 @@
 - `catalog.field.set_title`
 - `catalog.field.short_name`
 - `catalog.field.skill_penalty`
-- `catalog.field.skill_points`
 - `catalog.field.slot`
 - `catalog.field.source`
 - `catalog.field.special`
@@ -186,7 +183,7 @@
 - `panel.training`
 - `panel.training.desc`
 
-### reason (224)
+### reason (223)
 - `reason.action_needed`
 - `reason.activates_status_which_not`
 - `reason.already_activated`
@@ -310,7 +307,6 @@
 - `reason.not_activated`
 - `reason.not_allowed`
 - `reason.not_app_setting`
-- `reason.not_class_skill`
 - `reason.not_consumable`
 - `reason.not_enough_actions`
 - `reason.not_enough_attention_have`
@@ -928,9 +924,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (700)
+## Нет в en.json (697)
 
-### catalog (131)
+### catalog (128)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -947,7 +943,6 @@
 - `catalog.field.charge_source`
 - `catalog.field.charges_max`
 - `catalog.field.class`
-- `catalog.field.class_skills`
 - `catalog.field.consumable`
 - `catalog.field.cooldown_rounds`
 - `catalog.field.cost`
@@ -1012,7 +1007,6 @@
 - `catalog.field.pick`
 - `catalog.field.price_sp`
 - `catalog.field.professionalism_text`
-- `catalog.field.proficiency`
 - `catalog.field.qualification`
 - `catalog.field.qualification_n`
 - `catalog.field.quantity`
@@ -1028,7 +1022,6 @@
 - `catalog.field.set_title`
 - `catalog.field.short_name`
 - `catalog.field.skill_penalty`
-- `catalog.field.skill_points`
 - `catalog.field.slot`
 - `catalog.field.source`
 - `catalog.field.special`
@@ -1648,7 +1641,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (827)
+## Лишние ключи (нигде не нужны) (828)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -2312,6 +2305,7 @@
 - `tabs_page.catalogs.of_race`
 - `tabs_page.catalogs.pack_entries`
 - `tabs_page.catalogs.pack_kind.class_level`
+- `tabs_page.catalogs.pack_kind.class_option`
 - `tabs_page.catalogs.pack_kind.race`
 - `tabs_page.catalogs.pack_summary`
 - `tabs_page.catalogs.reset`
