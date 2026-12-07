@@ -150,6 +150,8 @@ def end_combat_state(ch):
     new = replace(ch, in_combat=False, combat_round=0, overload=0, morale_scale=0, balance_cap_hits=0, balance_cap_start=None,
                   statuses=ef.end_combat(ch.statuses), iterative_count=0, reactions_current=None,
                   actions_current=None)
+    from wp.commands import mechanics_cmds
+    new = mechanics_cmds.after_combat(ch, new)      # Ranniag exhaustion: the lost max stays lost (package 47)
     return us.status_recharge(new, us.recharge(new, us.COMBAT_END), (us.COMBAT_END,))   # "combat_end" (package 17)
 
 

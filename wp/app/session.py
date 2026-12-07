@@ -314,7 +314,9 @@ class Session(object):
         if self.character is None:
             return DispatchResult(False, reason="no_character", params={})
         from wp.commands import remove_cmds, source_cmds
-        if command in source_cmds.EDITOR_ONLY + remove_cmds.EDITOR_ONLY and not self.editor_mode:
+        from wp.commands import mechanics_cmds    # package 47: switching a chosen rule set is editor-only
+        if not self.editor_mode and (command in source_cmds.EDITOR_ONLY + remove_cmds.EDITOR_ONLY
+                                     or mechanics_cmds.needs_editor(self.character, command, params)):
             return DispatchResult(False, reason=EDITOR_NEEDED, params={"values": (command,)})
         at = files.stamp(self.clock())
         if command in STAMPED and "at" not in params:

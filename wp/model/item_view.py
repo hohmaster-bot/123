@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from wp.core import bonuses as bo
 from wp.model import items as itm
 from wp.model import records as rec
+from wp.model import rule_set as rs
 from wp.model import sheet_targets as stg
 from wp.model.cache import cached
 from wp.rules_data import rules as rd
@@ -76,6 +77,8 @@ class ItemView:
     qualification_top: int = 0         # the highest qualification of the item (N or the highest ability level)
     equipped: bool = False             # worn (review 5 F16: equip_item must be visible in a view)
     in_hands: bool = False
+    title: str = ""                    # package 47: the name as shown ("<name> [<brand>]" outside Ranniag)
+    brand: str = ""                    # package 47: the brand line (Ranniag only; "" elsewhere)
 
 
 def item_view(ch, iid):
@@ -93,7 +96,8 @@ def item_view(ch, iid):
                     spell_failure_pct=it.spell_failure_pct, condition_tag=it.condition_tag, quantity=it.quantity, spent=itm.spent(it),
                     qualification=itm.qualification_view(it), qualification_level=itm.qualification_level(it),
                     qualification_top=itm.top_level(it),
-                    equipped=it.equipped, in_hands=it.in_hands)
+                    equipped=it.equipped, in_hands=it.in_hands, title=rs.item_name(ch, it),
+                    brand=it.brand if rs.brand_line(ch) else "")
 
 
 def _defense_value(it, base, p=()):

@@ -171,14 +171,18 @@
    {"name": "module", "type": "str", "required": true}, {"name": "price", "type": "any", "required": true},
    {"name": "repeatable", "type": "bool"}, {"name": "limit", "type": "any"}, {"name": "effects", "type": "list"},
    {"name": "unlock", "type": "str"}, {"name": "text", "type": "str"}
+  ],
+  "mechanics": [
+   {"name": "name_en", "type": "str"}, {"name": "text", "type": "str"}, {"name": "effects", "type": "list"},
+   {"name": "default", "type": "bool"}
   ]
  },
- "take_note": "Package 39 (owner decision 5, D38): the kinds a character can take from the catalog (Buy / Add); price = the entry field of the price in training points (no field = no price: Buy is greyed, Add only). Package 40 (decision 3): packs are taken by pack_buy / pack_add (the sum of the prices of their entries); the kind races is retired (a race is a free name, a race pack sets it). Package 42 P4 (Q304): weapons, armor and shields are taken as inventory items with their stored fields (no weapon group mechanics; no training price: money is narrative, Add only), spells into the spell list (price_rule learn_spell: Buy pays the new spell price of the training rules, 20 + 10 * circle^2 with the book discount). Package 45 (RULES/classes.md): classes (the class of the character, no price: Add or a class level pack) and class_abilities (the shipped class abilities have no price: Add only; the app warns about choice groups, minimum levels and needs, never blocks).",
+ "take_note": "Package 39 (owner decision 5, D38): the kinds a character can take from the catalog (Buy / Add); price = the entry field of the price in training points (no field = no price: Buy is greyed, Add only). Package 40 (decision 3): packs are taken by pack_buy / pack_add (the sum of the prices of their entries); the kind races is retired (a race is a free name, a race pack sets it). Package 42 P4 (Q304): weapons, armor and shields are taken as inventory items with their stored fields (no weapon group mechanics; no training price: money is narrative, Add only), spells into the spell list (price_rule learn_spell: Buy pays the new spell price of the training rules, 20 + 10 * circle^2 with the book discount). Package 45 (RULES/classes.md): classes (the class of the character, no price: Add or a class level pack) and class_abilities (the shipped class abilities have no price: Add only; the app warns about choice groups, minimum levels and needs, never blocks). Package 47 P2 (RULES/modules.md): mechanics (the rule set of the character: exactly one; Add switches it, no price).",
  "filters_note": "Package 46 P3: the filters of the catalog tabs moved to wp/catalog/data/catalog_filters.json (per tab, choice or range; the module list wp/catalog/data/modules.json).",
  "take": {
   "feats": {"price": "cost"}, "race_abilities": {"price": "price"}, "trainings": {"price": "price"},
   "items": {}, "statuses": {}, "skills": {}, "packs": {},
   "weapons": {}, "armor_shields": {}, "spells": {"price_rule": "learn_spell"},
-  "classes": {}, "class_abilities": {"price": "price"}
+  "classes": {}, "class_abilities": {"price": "price"}, "mechanics": {}
  }
 }

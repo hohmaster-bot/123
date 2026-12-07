@@ -121,7 +121,10 @@ def _cur(stored, pool):
 
 
 def _slots_back(ch, slots):
-    return {c: _cur(ch.slots[c], p) if c in ch.slots else p for c, p in slots.items()}
+    """Package 47: a stored circle the state does not hold (slots hidden by the rule set, Godbound) is kept as it is."""
+    out = dict(ch.slots)
+    out.update({c: _cur(ch.slots[c], p) if c in ch.slots else p for c, p in slots.items()})
+    return out
 
 
 def to_caster(ch):

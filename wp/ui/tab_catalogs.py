@@ -340,7 +340,13 @@ class CatalogsPage(Page):
                 sub = win.ask_text(self._tr("tabs_page.catalogs.sub_title"),
                                    self._tr("tabs_page.catalogs.sub_label")) if win is not None else ""
                 p = dict(p, sub=sub.strip())       # no name -> the command refuses (skill_needs_sub)
-            return self.run(ui_data.take_command(row.kind, key), **p)
+            cmd = ui_data.take_command(row.kind, key)
+            if ui_data.rules_change(self.session, cmd, p):     # package 47: switching the rule set warns first
+                win = self.block.win
+                if win is None or not win.ask(self._tr("tabs_page.catalogs.mechanics_ask",
+                                                       name=p["entry"].get("name", row.id))):
+                    return None
+            return self.run(cmd, **p)
         if row.kind not in ui_data.effect_catalog_kinds():
             return None
         return self.open_effects(catalog=(row.kind, row.id))

@@ -8,6 +8,12 @@
   {"id": "exp_percent", "kind": "target", "target": "exp_percent", "default": 0, "description": "experience received changed by this percent: -25 = a quarter less"},
   {"id": "pain_reduction", "kind": "target", "target": "pain_reduction", "default": 0, "description": "the effective pain lowered by N (never below 0)"},
   {"id": "natural_regen_percent", "kind": "target", "target": "natural_regen_percent", "default": 0, "description": "the HP a rest gives changed by this percent: 100 = double"},
-  {"id": "injury_points_reduction", "kind": "action", "action": "reduce_injury_points", "default": 0, "description": "a trigger action: lowers OT (injury points) by N, by a button"}
+  {"id": "injury_points_reduction", "kind": "action", "action": "reduce_injury_points", "default": 0, "description": "a trigger action: lowers OT (injury points) by N, by a button"},
+  {"id": "spell_classes", "kind": "choice", "default": "labels", "allowed": ["labels", "any"], "description": "package 47 (RULES/modules.md): the class list of a spell: labels = a label only (as before, nothing is checked), any = every class learns every spell (Godbound)"},
+  {"id": "slots", "kind": "choice", "default": "allowed", "allowed": ["allowed", "forbidden"], "description": "package 47: spell slots of the class: allowed, or forbidden = cannot be taken and are not shown (Godbound; the stored slots are kept)"},
+  {"id": "slot_casting", "kind": "choice", "default": "slots", "allowed": ["slots", "mana"], "description": "package 47: a slot caster casts with slots, or with mana by the mage rules (Godbound)"},
+  {"id": "item_brand", "kind": "choice", "default": "in_name", "allowed": ["in_name", "line"], "description": "package 47: the item brand shown after the name <name> [<brand>], or as its own editable line (Ranniag)"},
+  {"id": "gear_wear", "kind": "choice", "default": "off", "allowed": ["off", "on"], "description": "package 47: the end of mission action (gear wear: worn / held / carried items -1 HP, charges -1; Ranniag)"},
+  {"id": "balance_energy", "kind": "choice", "default": "off", "allowed": ["off", "on"], "description": "package 47: exhaustion: the balance max is the energy, combat hits lower it for good, a short rest +1, 1 BP to max (Ranniag)"}
  ]
 }

@@ -239,6 +239,9 @@ def _catalog_fields(session, kind, eid):
     return out
 
 
+ITEMS, BRAND = "items", "brand"
+
+
 def fields(session, form, oid=""):
     if form.startswith(PURCHASE):                  # package 42 P3: a structured training purchase
         from wp.app import purchase_forms
@@ -247,7 +250,12 @@ def fields(session, form, oid=""):
         return _sheet_fields(session)
     if form.startswith(CATALOG):
         return _catalog_fields(session, form[len(CATALOG):], oid)
-    return _entry_fields(session, form, oid)
+    out = _entry_fields(session, form, oid)
+    if form == ITEMS and session.character is not None:   # package 47: the brand line only where the rule set has it
+        from wp.model import rule_set
+        if not rule_set.brand_line(session.character):
+            out = [f for f in out if f.key != BRAND]
+    return out
 
 
 # ------------------------------------------------------------------ parsing (one field)

@@ -97,8 +97,10 @@ def bp_pool(ch):
 def balance_max_base(ch):
     """Worn armor bonus + CURRENT BP (BP above max included: overcap, package 8 C)
     + heavy/tower shield in hand + bonuses (rest.md, training.md); parry gives none."""
-    return dv.balance_max(armor_bonus(ch), ch.bp_current,
-                          ch.balance_bonus + shield_balance_bonus(ch) + stg.value(ch, "balance_max"))
+    from wp.model import rule_set            # Ranniag exhaustion: the energy lost to combat hits (package 47)
+    return max(0, dv.balance_max(armor_bonus(ch), ch.bp_current,
+                                 ch.balance_bonus + shield_balance_bonus(ch) + stg.value(ch, "balance_max"))
+               - rule_set.energy_lost(ch))
 
 
 def balance_max(ch):
@@ -217,9 +219,10 @@ def other_sources(ch):
     """(source id, effects) of quirks that are not burned and of templates (package 16 F, G6)."""
     from wp.model import source_row          # manual source rows of sheet numbers (package 34)
     from wp.model import training_taken      # catalog trainings, N units = N times (package 37)
+    from wp.model import rule_set            # the effects of the rule set (package 47)
     return ([(q.kid, q.effects) for q in ch.quirks if not q.burned]
             + [(t.tid, t.effects) for t in ch.templates] + source_row.effects(ch.source_rows)
-            + training_taken.effects(ch.trainings))
+            + training_taken.effects(ch.trainings) + rule_set.sources(ch))
 
 
 @cached

@@ -18,14 +18,16 @@ def mana_pool(ch):
 
 
 def slot_pool(ch, circle):
-    p = ch.slots.get(circle)
+    from wp.model import rule_set              # Godbound: no slots shown or paid (stored ones kept, pkg 47)
+    p = None if rule_set.slots_forbidden(ch) else ch.slots.get(circle)
     if p is None:
         return None
     return Pool(p.current, max(0, p.max + stg.value(ch, stg.SLOTS + str(circle))))
 
 
 def slot_pools(ch):
-    return {c: slot_pool(ch, c) for c in ch.slots}
+    from wp.model import rule_set
+    return {} if rule_set.slots_forbidden(ch) else {c: slot_pool(ch, c) for c in ch.slots}
 
 
 def reactions(ch):

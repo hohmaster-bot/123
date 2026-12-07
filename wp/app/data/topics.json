@@ -866,6 +866,18 @@
    "defense",
    "spells",
    "log"
+  ],
+  "end_mission": [
+   "all"
+  ],
+  "restore_energy": [
+   "resources",
+   "log"
+  ],
+  "set_slots": [
+   "resources",
+   "spells",
+   "log"
   ]
  }
 }

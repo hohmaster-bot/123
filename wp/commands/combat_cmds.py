@@ -18,6 +18,7 @@ from wp.model import pool_view as pv
 from wp.model import restores as rst
 from wp.model import usage as us
 from wp.model import spell_view as sv
+from wp.model import rule_set
 
 
 def _negative_hp(before, after):
@@ -88,13 +89,14 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     why = blk.action_block_reasons(ch, "spell_cast")
     if why:
         raise CommandError("casting is blocked by %s" % ", ".join(why), "casting_blocked", values=", ".join(why))
-    if ch.caster is None and not from_item:
+    caster = rule_set.caster(ch)              # Godbound: a slot caster casts with mana (package 47)
+    if caster is None and not from_item:
         raise CommandError("character is not a caster", "character_not_caster")
     mana_cost = mg.circle_mana(circle) if mana_cost is None else int(mana_cost)
     if int(circle) > 0:
         mana_cost = max(0, mana_cost + stg.value(ch, "spell_cost"))   # effect target spell_cost (package 17)
     extra = 0
-    if ch.caster == mg.MAGE and not from_item:
+    if caster == mg.MAGE and not from_item:
         if int(circle) > 0:
             extra = sv.mana_penalty(ch)
         why = sv.over_limit(ch, mana_cost, extra)
@@ -103,8 +105,8 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     pb = int(penalty_balance)
     if pb < 0 or pb > extra:
         raise CommandError("penalty paid with balance must be 0..%d" % extra, "penalty_paid_balance_must", values=(extra,))
-    c0 = ch.slots.get(0)
-    cost = mg.cast_cost(ch.caster or mg.MAGE, circle, cast_actions, mana_cost,
+    c0 = None if rule_set.slots_forbidden(ch) else ch.slots.get(0)
+    cost = mg.cast_cost(caster or mg.MAGE, circle, cast_actions, mana_cost,
                         circle0_slots=c0.max if c0 else 0, from_item=from_item, overload=overload,
                         extra_mana=extra - pb, extra_balance=pb)
     cost = replace(cost, overload=max(0, cost.overload + stg.value(ch, "spell_overload")))   # package 17

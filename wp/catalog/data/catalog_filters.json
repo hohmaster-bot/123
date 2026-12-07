@@ -7,6 +7,7 @@
  "kinds": {
   "race_abilities": [{"field": "race", "type": "choice"}, {"field": "module", "type": "choice", "values": "modules"}],
   "class_abilities": [{"field": "class", "type": "choice"}, {"field": "level", "type": "range", "fields": ["level", "min_level"]}],
-  "spells": [{"field": "circle", "type": "choice"}, {"field": "classes", "type": "choice"}]
+  "spells": [{"field": "circle", "type": "choice"}, {"field": "classes", "type": "choice"}],
+  "mechanics": []
  }
 }

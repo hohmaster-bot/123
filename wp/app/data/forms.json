@@ -75,7 +75,7 @@
   "feats": {"target": "entry", "fields": ["title", "text", "cost", "flags", "condition_tag", "needs", "is_stance",
                                            "cost_reactions", "usage.charges_max", "usage.recharge",
                                            "usage.cooldown_rounds", "triggers", "rerolls"]},
-  "items": {"target": "entry", "fields": ["name", "kind", "weight_l", "quantity", "slot", "hands", "hp", "durability",
+  "items": {"target": "entry", "fields": ["name", "brand", "kind", "weight_l", "quantity", "slot", "hands", "hp", "durability",
                                            "durable", "armor", "shield", "shield_type", "max_dex", "skill_penalty",
                                            "armor_type", "consumable", "ilvl", "base_slot_cost", "base_buff", "tags",
                                            "usage.charges_max", "usage.recharge", "damage_small", "damage_medium",

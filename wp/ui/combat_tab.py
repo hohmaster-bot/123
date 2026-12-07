@@ -37,7 +37,8 @@ PAGES = {"journal": ("wp.ui.tab_journal", "JournalPage"), "settings": ("wp.ui.ta
          "narrative": ("wp.ui.tab_narrative", "NarrativePage"), "race": ("wp.ui.tab_race", "RacePage"),
          "spells": ("wp.ui.tab_spells", "SpellsPage")}
 STEP = 1                               # a square click spends / returns one action / reaction
-BUTTONS = ("combat", "zero", "cycle")  # package 35: "zero" = Zero initiative (the tick), no "end of turn"
+BUTTONS = ("combat", "zero", "cycle", "mission")  # package 35: "zero" = Zero initiative (the tick); package 47: the
+                                                 # end of mission (gear wear; shown only where the rule set has it)
 
 
 class TabFlow(QWidget):
@@ -347,6 +348,9 @@ class CombatBlock(Block):
         self.buttons["zero"].setText(tr("combat.zero"))
         self.buttons["zero"].setToolTip(tr("combat.zero_hint"))
         self.buttons["cycle"].setText(tr("combat.cycle"))
+        self.buttons["mission"].setText(tr("combat.mission"))
+        self.buttons["mission"].setToolTip(tr("combat.mission_hint"))
+        self.buttons["mission"].setVisible(bool(c.get("mechanics", {}).get("wear")))
         self.round.setText(tr("combat.round", n=c["round"]) if c["in_combat"] else tr("combat.out"))
         self.actions_label.setText(tr("combat.actions"))
         self.reactions_label.setText(tr("combat.reactions"))
@@ -426,4 +430,6 @@ class CombatBlock(Block):
     def press(self, key):
         if key == "combat":
             return self.run("end_combat" if self.combat["in_combat"] else "start_combat")
+        if key == "mission":
+            return self.run("end_mission")
         return self.run("tick" if key == "zero" else "end_cycle")

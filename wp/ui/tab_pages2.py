@@ -43,6 +43,8 @@ class InventoryPage(Page):
         for r, row in enumerate(rows):            # package 43 P4: the qualification abilities, always shown
             q = tl.qualification_lines(views[row[0]].qualification, views[row[0]].qualification_level, tr)
             base = "<br>".join(t if on else '<span style="color:%s">%s</span>' % (theme["muted"], t) for t, on in q)
+            if views[row[0]].brand:              # package 47 (Ranniag): the brand is its own line
+                base = "<br>".join(x for x in (tr("tabs_page.inventory.brand", brand=views[row[0]].brand), base) if x)
             self.table.item(r, 0).setToolTip(tl.link_tooltip(links, "item:" + row[0], tr, danger, base))
 
     def act(self, key):

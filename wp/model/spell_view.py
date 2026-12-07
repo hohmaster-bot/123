@@ -56,9 +56,11 @@ def failure_pct_raw(ch):
 
 
 def failure_applies(ch):
-    if ch.caster == mg.SLOTS:
+    from wp.model import rule_set              # Godbound: a slot caster casts as a mage (package 47)
+    caster = rule_set.caster(ch)
+    if caster == mg.SLOTS:
         return True
-    return ch.caster == mg.MAGE and failure_pct_raw(ch) > 0
+    return caster == mg.MAGE and failure_pct_raw(ch) > 0
 
 
 def failure_mode(ch):

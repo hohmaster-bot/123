@@ -23,6 +23,7 @@ from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
 from wp.model.training_taken import TrainingTaken
 from wp.model.notebook import Court, Drive, Lens, Quest, Quirk, Story
+from wp.model.rule_set import Mechanics
 from wp.model.template import Template
 from wp.rules_data import rules as rd
 
@@ -141,6 +142,7 @@ class Item:
     tags: Tuple[str, ...] = ()         # free tags ("trophy"; package 36, decision 13): tagged_base_slots:<tag>
     triggers: Tuple[Trigger, ...] = ()   # reminders on events or by hand (package 36, decision 6)
     rerolls: Tuple[Reroll, ...] = ()   # package 38 (decision 7): reroll charges this carrier grants
+    brand: str = ""                    # package 47 (Ranniag): the item brand; elsewhere shown "<name> [<brand>]"
 
 
 @dataclass(frozen=True)
@@ -437,6 +439,8 @@ class Character:
                                        # "" = not stored (an old file): the file name is shown
     bp_long_rest_only: int = 0         # package 37: BP spent with restore_only long_rest: the short rest leaves them
     trainings: Tuple[TrainingTaken, ...] = ()   # package 37: catalog trainings bought (units, model/trainings.py)
+    mechanics: Mechanics = Mechanics()   # package 47: the rule set (default Classic; model/rule_set.py)
+    energy_lost: int = 0               # package 47 (Ranniag exhaustion): balance max lost to combat hits, kept
 
     def __post_init__(self):
         # dict fields are read-only mappings (package 16 A7): no in-place change without a command

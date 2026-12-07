@@ -212,6 +212,9 @@ def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None):
         return _class_ability(ch, entry, cost)
     if kind == "classes":
         return _class(ch, entry)
+    if kind == "mechanics":                  # package 47: the rule set (mechanics_cmds)
+        from wp.commands import mechanics_cmds
+        return mechanics_cmds.taken(ch, entry)
     if kind == "trainings":
         return _training(ch, entry, check)
     if kind == "items":
@@ -237,7 +240,7 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None):
     except ValueError as err:
         raise CommandError(str(err), "rule_refused")
     return commit(replace(new, training=left), "catalog_buy", "%s %s for %d" % (kind, e["id"], int(cost)),
-                  dict({"kind": kind, "id": e["id"], "cost": int(cost)}, **_warned(new, kind)))
+                  dict({"kind": kind, "id": e["id"], "cost": int(cost)}, **_warned(new, kind, ch)))
 
 
 @command
@@ -245,11 +248,15 @@ def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None):
     e = _entry(kind, entry)
     new = taken(ch, kind, e, grants, sub, levels=levels)
     return commit(new, "catalog_add", "%s %s added free" % (kind, e["id"]),
-                  dict({"kind": kind, "id": e["id"], "added": FREE}, **_warned(new, kind)))
+                  dict({"kind": kind, "id": e["id"], "added": FREE}, **_warned(new, kind, ch)))
 
 
-def _warned(ch, kind):
-    """{"warnings": ...} after a class ability is taken (package 45: warn, never block), else {}."""
+def _warned(ch, kind, before=None):
+    """{"warnings": ...} after a class ability is taken (package 45: warn, never block), else {}. Package 47: a rule
+    set switched after one was chosen warns rules_change."""
+    if kind == "mechanics":
+        from wp.commands import mechanics_cmds
+        return mechanics_cmds.warned(before, ch)
     if kind not in ("class_abilities", "classes"):
         return {}
     from wp.model import class_view

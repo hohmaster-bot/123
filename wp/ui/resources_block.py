@@ -29,6 +29,8 @@ POOL = "pool"
 HP = "hp"
 MANA = "mana"
 OVERLOAD = "overload"
+BALANCE = "balance"
+ENERGY_BUTTON = "restore_energy"          # package 47: shown only where the rule set has the energy
 STEP = 1                               # the -1 / +1 buttons
 MAX_OF = {"hp": "hp_max", "balance": "balance_max", "spirit": "spirit_max", "mana": "mana_max"}   # sources (pkg 34)
 NO_SOURCES = "no_sources"              # the one-time hint of a maximum 0 without sources (package 35 P1)
@@ -263,6 +265,11 @@ class ResourcesBlock(Block):
                           seg.get("temp_hp", RES["temp_step"]))
             row.value.setVisible(mode != "thin" and not row.compact)
             row.set_custom(buttons.get(rid, ()), s)
+            energy = bool(v.get("mechanics", {}).get("energy"))   # package 47: Ranniag shows the balance as energy
+            if rid == BALANCE and energy:
+                row.label.setText(tr("resource.energy"))
+            if ENERGY_BUTTON in row.button_widgets:
+                row.button_widgets[ENERGY_BUTTON].setVisible(energy)
             self._empty_hint(row, data)
 
     def no_sources(self, rid, data):
@@ -313,6 +320,8 @@ class ResourcesBlock(Block):
     def press(self, rid, button):
         if button in ("minus", "plus"):
             return self.run("adjust_value", resource=rid, delta=STEP if button == "plus" else -STEP)
+        if button == "restore_energy":                 # package 47 (Ranniag exhaustion): 1 BP -> the energy to max
+            return self.run("restore_energy")
         if button in ("overload_minus", "overload_plus"):
             return self.run("adjust_value", resource=OVERLOAD, delta=STEP if button == "overload_plus" else -STEP)
         types = tuple(self.view.get("damage_types", ())) if button == "take_damage" else ()

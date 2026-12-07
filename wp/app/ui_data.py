@@ -87,6 +87,13 @@ def needs_sub(session, kind, eid):
     return bool(e and e.get("param"))
 
 
+def rules_change(session, command, params):
+    """Package 47: True when the command switches an already chosen rule set in the editor mode (the window asks
+    first: "the rules will change"); outside the editor mode the Session refuses it (editor_mode_needed)."""
+    from wp.commands import mechanics_cmds
+    return bool(session.editor_mode and mechanics_cmds.needs_editor(session.character, command, params or {}))
+
+
 def take_command(kind, key):
     """The command of Buy / Add (key buy / add) for an entry of a kind (package 40: packs have their own)."""
     return ("pack_" if kind == PACKS else "catalog_") + key

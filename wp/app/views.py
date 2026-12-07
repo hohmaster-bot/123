@@ -24,6 +24,7 @@ from wp.model import load_view as lv
 from wp.model import maneuver_view as mv
 from wp.model import pick_flags
 from wp.model import pool_view as pv
+from wp.model import rule_set
 from wp.model import spell_view as sv
 from wp.model import stance_view as stv
 from wp.model import stats_view as stats
@@ -53,7 +54,7 @@ def resources(ch, session=None):
             "pools": tuple((p.pid, p.name, _pool_row(ch, p)) for p in ch.pools),
             "actions": action_cmds.actions_view(ch),
             "flasks": flask.view(ch, session.app if session is not None else None),
-            "damage_types": tuple(dfv.TYPES), "buttons": _resource_buttons(session)}
+            "damage_types": tuple(dfv.TYPES), "buttons": _resource_buttons(session), "mechanics": rule_set.view(ch)}
 
 
 def sources_view(ch, session=None, number="hp_max"):
@@ -85,7 +86,7 @@ def combat(ch, session=None):
             "negative_state": ch.negative_state, "dead": dv.is_dead(ch), "reactions": _pool(reaction_cmds.reactions_pool(ch)),
             "stance": stv.stance_view(ch), "defense": dfv.defense_view(ch), "actions": action_cmds.actions_view(ch),
             "morale_active": ch.in_combat, "action_squares": _squares(action_cmds.actions_pool(ch)),
-            "reaction_squares": _squares(reaction_cmds.reactions_pool(ch))}
+            "reaction_squares": _squares(reaction_cmds.reactions_pool(ch)), "mechanics": rule_set.view(ch)}
 
 
 def _squares(pool):

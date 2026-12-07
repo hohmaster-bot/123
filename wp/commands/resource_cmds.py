@@ -122,6 +122,8 @@ def short_rest(ch, spends=(), other_heal=0, extra_bp=0, keep_overcap=False):
     new = rst.guard(ch, rst.rest_hp(ch, new))           # rest HP switch, then restore blocks (package 14 F, G)
     new = us.recharge(new, us.SHORT_REST)               # usage charges (package 14 B)
     new = us.status_recharge(ch, new, (us.SHORT_REST,))  # statuses follow their source (Q108)
+    from wp.commands import mechanics_cmds
+    new = mechanics_cmds.after_short_rest(new)         # Ranniag exhaustion: energy +1 (package 47)
     return commit(new, "short_rest", "short rest: %s" % (
         ", ".join(o for o, _ in spends) or "free gains only"))
 

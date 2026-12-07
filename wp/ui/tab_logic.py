@@ -28,7 +28,7 @@ def item_rows(ch_items, views):
     """(id, name, weight L, quantity, worn, in hands, state) of every item: the record from the character, the
     state from the items view (dv.item_view)."""
     by_id = {v.iid: v for v in views}
-    return [(it.iid, it.name, it.weight_l, by_id[it.iid].quantity, it.equipped, it.in_hands, by_id[it.iid].state)
+    return [(it.iid, by_id[it.iid].title or it.name, it.weight_l, by_id[it.iid].quantity, it.equipped, it.in_hands, by_id[it.iid].state)
             for it in ch_items]
 
 
