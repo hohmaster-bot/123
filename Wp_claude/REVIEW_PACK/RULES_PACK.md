@@ -1960,6 +1960,22 @@ Mechanism: ARCH/mechanisms.md#catalog-kinds-sources-buy-add-packs.
   from the files, never a hand-kept list) and TYPE ("All" + every catalog kind). Example: "Ранниаг" + races = the 9
   races of the file ranniag.json; "All" + "All" = every entry (154 shipped in package 39 P2).
 
+#### Search, type tabs, module [OWNER, package 46 P2-P4, 2026-12-07]
+- Search: a box in the catalog, in both the Entries and the Ready packs tabs; it filters by name: case-insensitive
+  substring, Russian and English names (name, name_en, name_i18n; the id too), live as you type, TOGETHER with every
+  other filter.
+- Types as TABS (owner wish): "All" first, then one tab per catalog type; each tab shows only ITS filters (data:
+  wp/catalog/data/catalog_filters.json, not hard-coded per kind): race abilities: race, module; class abilities: class
+  and a level range from - to (the level of an ability = the larger of its class level and its minimum level);
+  spells: circle and class; classes, feats, weapons, weapon groups, styles and any other kind: module; the All tab and
+  the Ready packs tab: module (assumption Q347).
+- Module: an optional field "module" of every catalog entry and pack; the values are the module list (data:
+  wp/catalog/data/modules.json: Classic, Godbound, Ranniag; a new module = one more line). Owner: "an entry WITHOUT a
+  module is NOT found by the module filter" ("All modules" still shows it). The shipped race abilities and race packs
+  carry the module of their file; owner: "Классы вне модуля работают": the classes, class abilities and class packs
+  have no module. The entry forms have the module field (a chooser: none + the list). Switching module MECHANICS is
+  package 47. The module tag / file label load warning stays as above (Q348).
+
 #### Buy and Add [OWNER, package 39, decision 5; D38]
 - Every catalog entry a character can hold has two buttons. "Купить" (Buy) pays its price and checks its conditions
   (needs, limits, unlock); "Добавить" (Add) is free with no conditions, the journal says "added free". Both are

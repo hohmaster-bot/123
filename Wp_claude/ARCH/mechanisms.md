@@ -260,13 +260,17 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 ## Catalog kinds sources Buy Add packs
 - What: one JSON file per kind (or one file per module for packs / race_abilities / trainings) with two layers
   (shipped read-only, user overrides and tombstones); the SOURCE label of an entry is its file; two filters (source,
-  type) plus field filters; Buy pays the price and checks the conditions, Add is free (only impossible records are
+  type) plus field filters; package 46: a search by the Russian / English name (case-insensitive part, both tabs, with
+  every filter), the types as tabs (All first) each with its own filters from data (choice or a from - to range), the
+  optional common field module (the module list; an entry without one is not found by a module choice); Buy pays the price and checks the conditions, Add is free (only impossible records are
   refused); a pack (kind packs) lists "<kind>:<id>" entries and is taken whole (Buy = sum of priced entries); what is
   taken is a snapshot with source `catalog:<id>` or `race:<id>`. A skill family entry (`param`) asks the sub-skill
   name on Add and Buy (package 44 P4: ui_data.needs_sub; the parameter `sub` of catalog_add / catalog_buy; refused
   without a name; several sub-skills of one family allowed).
 - Data: `wp/catalog/data/<kind>.json`, `packs/`, `race_abilities/`, `trainings/`; `catalog_schemas.json` (fields of
-  each kind: name, type, required, allowed values; "take" kinds and price fields; "filters"); user files in the
+  each kind: name, type, required, allowed values; module is a common field (package 46); "take" kinds and price
+  fields); `catalog_filters.json` (the filters of each tab, package 46 P3), `modules.json` (the module list, P4); user
+  files in the
   data folder `catalogs/<kind>.json` and `catalogs/<kind>__<name>.json`. File format {"kind", "format": 1, "title",
   "counter", "retired", "meta", "source", "entries"}; an entry: a stable id made by the program from the name (a
   number from the counter on a collision; a deleted id goes to "retired", never given again), name, sample, the
@@ -278,12 +282,12 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   `catalog_duplicate_entry`, `catalog_reset_entry`, `catalog_import_entry`, `catalog_create` (Session.catalog_command).
 - Views: `catalogs` (params source, kind, text), `race`, ui_data.catalog_index / catalog_offer / catalog_entry.
 - Numbers: prices in the entries (formulas allowed); the price rules of a kind in catalog_schemas.json "take".
-- Code: `wp/catalog/store.py`, `catalog_index.py`, `catalog_cmds.py`, `packs.py`, `race_catalog.py`, `convert.py`,
+- Code: `wp/catalog/store.py`, `catalog_index.py`, `catalog_filters.py`, `catalog_cmds.py`, `packs.py`, `race_catalog.py`, `convert.py`,
   `wp/commands/catalog_take_cmds.py`, `wp/commands/pack_cmds.py`, `wp/app/catalog_files.py`, `wp/ui/tab_catalogs.py`.
 - Rules: RULES/catalog.md (files, sources, Buy and Add, single entries, packs, remove, player files, editing, taking
   weapons / armor / spells), RULES/races.md.
 - Tests: storage/test_catalogs, model/test_pkg39b, test_pkg39c, test_pkg40b .. test_pkg40e, test_pkg42d, test_pkg42e,
-  ui/test_p40c.
+  test_pkg46b, ui/test_p40c, ui/test_p46.
 - Limits: weapon groups are not taken yet (classes: package 45, see [Class catalog](#class-catalog)); a skill family
   needs a sub-skill name (Q304).
 

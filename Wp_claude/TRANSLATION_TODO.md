@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (896)
+## Нет в ru.json (893)
 
-### catalog (128)
+### catalog (125)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -20,7 +20,6 @@
 - `catalog.field.charge_per_round`
 - `catalog.field.charge_source`
 - `catalog.field.charges_max`
-- `catalog.field.class`
 - `catalog.field.consumable`
 - `catalog.field.cooldown_rounds`
 - `catalog.field.cost`
@@ -62,7 +61,6 @@
 - `catalog.field.ilvl`
 - `catalog.field.is_stance`
 - `catalog.field.kind`
-- `catalog.field.level`
 - `catalog.field.mana_cost`
 - `catalog.field.max_dex`
 - `catalog.field.min_level`
@@ -88,7 +86,6 @@
 - `catalog.field.qualification`
 - `catalog.field.qualification_n`
 - `catalog.field.quantity`
-- `catalog.field.race`
 - `catalog.field.range_ft`
 - `catalog.field.refresh_on_reuse`
 - `catalog.field.rerolls`
@@ -924,9 +921,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (697)
+## Нет в en.json (694)
 
-### catalog (128)
+### catalog (125)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -942,7 +939,6 @@
 - `catalog.field.charge_per_round`
 - `catalog.field.charge_source`
 - `catalog.field.charges_max`
-- `catalog.field.class`
 - `catalog.field.consumable`
 - `catalog.field.cooldown_rounds`
 - `catalog.field.cost`
@@ -984,7 +980,6 @@
 - `catalog.field.ilvl`
 - `catalog.field.is_stance`
 - `catalog.field.kind`
-- `catalog.field.level`
 - `catalog.field.mana_cost`
 - `catalog.field.max_dex`
 - `catalog.field.min_level`
@@ -1010,7 +1005,6 @@
 - `catalog.field.qualification`
 - `catalog.field.qualification_n`
 - `catalog.field.quantity`
-- `catalog.field.race`
 - `catalog.field.range_ft`
 - `catalog.field.refresh_on_reuse`
 - `catalog.field.rerolls`
@@ -1641,7 +1635,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (828)
+## Лишние ключи (нигде не нужны) (837)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1661,6 +1655,9 @@
 - `ac_variant.ranged`
 - `ac_variant.with_dex`
 - `catalog.field.abilities`
+- `catalog_module.classic`
+- `catalog_module.godbound`
+- `catalog_module.ranniag`
 - `catalog_source.user`
 - `combat.actions`
 - `combat.attacks`
@@ -2272,6 +2269,7 @@
 - `tabs.more`
 - `tabs.pin`
 - `tabs_page.catalog_kind.armor_shields`
+- `tabs_page.catalog_kind.class_abilities`
 - `tabs_page.catalog_kind.classes`
 - `tabs_page.catalog_kind.damage_types`
 - `tabs_page.catalog_kind.doll_slots`
@@ -2308,7 +2306,12 @@
 - `tabs_page.catalogs.pack_kind.class_option`
 - `tabs_page.catalogs.pack_kind.race`
 - `tabs_page.catalogs.pack_summary`
+- `tabs_page.catalogs.range_from`
+- `tabs_page.catalogs.range_from_value`
+- `tabs_page.catalogs.range_to`
+- `tabs_page.catalogs.range_to_value`
 - `tabs_page.catalogs.reset`
+- `tabs_page.catalogs.search`
 - `tabs_page.catalogs.sub_label`
 - `tabs_page.catalogs.sub_title`
 - `tabs_page.catalogs.summary`
