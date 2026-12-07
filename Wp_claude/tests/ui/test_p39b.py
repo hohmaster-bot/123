@@ -96,7 +96,7 @@ def _take():
 
 S.case("take", "decision 5: 109 race abilities (package 40: with the base parts) with their race; type 5 has no "
        "price (Buy greyed with the reason, Add on); Add it, then Buy the buy-out: training 2000 -> 1500",
-       (109, "TYPE5 (race: MORDON)", (False, "goddess_of_humanity has no price in training: Add only", True), True,
+       (109, "TYPE5 (race: MORDON)", (False, u"\u0411\u043e\u0433\u0438\u043d\u044f \u0447\u0435\u043b\u043e\u0432\u0435\u0447\u043d\u043e\u0441\u0442\u0438 has no price in training: Add only", True), True,
         True, ["goddess_of_humanity", "goddess_of_humanity_buyout"], 1500))(
     lambda: (lambda r: (r[0], r[1].replace(NAME5, "TYPE5").replace(MORDON, "MORDON")) + r[2:])(_take()))
 

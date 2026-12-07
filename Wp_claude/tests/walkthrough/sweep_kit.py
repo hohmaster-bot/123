@@ -147,9 +147,10 @@ def shown_in(kit, coll, rid):
         for i, r in enumerate(page.rows):
             if r and (r[0] == rid or rid in [str(x) for x in r]):
                 return (tid, _row_texts(page, i))
-        for r in getattr(page, "cat_rows", ()) or ():
+        for i, r in enumerate(getattr(page, "cat_rows", ()) or ()):
             if r and r[0] == rid:
-                return (tid, [str(x) for x in r])
+                t = page.catalog
+                return (tid, [t.item(i, c).text() for c in range(t.columnCount()) if t.item(i, c)])
     for tid in ("race", "narrative", "feats"):        # fallback: the record's text anywhere on a likely tab
         page = kit.tab(tid)
         texts = k.widget_texts(page) if page is not None else []

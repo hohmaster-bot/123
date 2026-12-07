@@ -87,7 +87,7 @@ def compare(kit):
     sk = kit.tab("skills")
     shown = {}
     for r in range(sk.table.rowCount()):
-        shown[sk.table.item(r, 0).text()] = sk.table.item(r, 3).text()
+        shown[sk.rows[r][0]] = sk.table.item(r, 3).text()     # by the skill id (the tab shows the locale name)
     for name, bonus in OWNER_SKILLS:
         key = next((n for n in shown if n.endswith(name) or n == name), None)
         val = shown.get(key, "") if key else ""
