@@ -68,10 +68,10 @@ def _filters():
     return sources, combo(p.kind)[0], all_rows, n, cells, p.table.rowCount()
 
 
-S.case("filters", "decisions 2, 3: All + 3 labels; All types first; 458 rows (290 + 3 classes + 134 class abilities + 31 class packs, packages 45, 46); Ranniag + packs 9 "
+S.case("filters", "decisions 2, 3: All + 3 labels; All types first; 461 rows (290 + 3 classes + 134 class abilities + 31 class packs + 3 mechanics, packages 45-47); Ranniag + packs 9 "
        "(package 40 P3: "
        "the race packs; type Ready packs, source Ranniag); Ranniag + trainings 1",
-       (["All sources", "Core", "Godbound", "Ranniag"], "All types", 458, 9, ["Ready packs", "Ranniag"], 1))(_filters)
+       (["All sources", "Core", "Godbound", "Ranniag"], "All types", 461, 9, ["Ready packs", "Ranniag"], 1))(_filters)
 
 def pick(p, eid):
     p.select([r.id for r in p.rows].index(eid))

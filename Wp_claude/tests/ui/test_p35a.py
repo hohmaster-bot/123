@@ -62,7 +62,7 @@ def editor(s, rec=None, status=None):
 def _zero():
     s, w = started("zero")
     c = w.blocks["combat"]
-    texts = [b.text() for b in c.buttons.values()]
+    texts = [b.text() for b in c.buttons.values() if not b.isHidden()]   # pkg 47: End of mission only in Ranniag
     c.buttons["combat"].click()
     s.dispatch("spend_actions", n=2)
     c.buttons["zero"].click()

@@ -106,8 +106,8 @@ ENTRIES += [
          new="            out[key] = CommandError(\"x\", \"no_price\")\n", suites=M3 + UI2,
          rule="decision 5: Buy / Add are greyed only when refused"),
     dict(id="p39-ui-take", file="wp/ui/tab_catalogs.py",   # package 40: the page moved
-         old='            return self.run(ui_data.take_command(row.kind, key), **p)',
-         new='            return self.run("catalog_add", **p)', suites=UI2,
+         old='            cmd = ui_data.take_command(row.kind, key)\n',   # package 47: the command named first
+         new='            cmd = "catalog_add"\n', suites=UI2,
          rule="decision 5: the Buy button runs catalog_buy"),
 ]
 ENTRIES += [
