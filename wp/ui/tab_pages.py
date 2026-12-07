@@ -121,8 +121,8 @@ class Page(QWidget):
         self.table.resizeColumnsToContents()
         self.empty.setText(self._tr("tabs_page.%s.empty" % self.TAB) if not rows else "")
         self.empty.setVisible(not rows)
-        for b in self.buttons.values():
-            b.setEnabled(bool(rows) or not self.NEEDS_ROW)
+        for key, b in self.buttons.items():    # an editor Add works on an empty table too (package 50, GP11)
+            b.setEnabled(bool(rows) or not self.NEEDS_ROW or key in self.EDITOR_ACTIONS)
 
     NEEDS_ROW = True
 

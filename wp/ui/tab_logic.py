@@ -63,6 +63,20 @@ def rest_rows(view):
     return [(o, int(c)) for o, c in view["options"]]
 
 
+def label(tr, key, fallback):
+    """tr(key), or the fallback when the locale has no such key (tr gives the key back)."""
+    text = tr(key)
+    return fallback if text == key else text
+
+
+def skill_name(tr, name):
+    """Package 50 (GP63): a catalog skill by its locale name ("skill.<id>"); a family skill "<id>:<sub>" as
+    "<family name>: <sub>"; an own skill (a typed name) as it is."""
+    family, _, sub = name.partition(":")
+    base = label(tr, "skill." + family, family)
+    return base + ": " + sub if sub else label(tr, "skill." + name, name)
+
+
 def skill_rows(view):
     """(name, tier, ranks, bonus)."""
     return [(n, t, r, b) for n, t, r, b in view]

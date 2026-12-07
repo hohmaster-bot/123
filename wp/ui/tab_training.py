@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (QCheckBox, QHBoxLayout, QLabel, QPushButton, QSpi
 
 from wp.app import ui_data
 from wp.ui import tab_logic as tl
-from wp.ui.tab_pages import Page
+from wp.ui.tab_pages import REMOVE, Page
 
 CAT_COLS = ("name", "module", "price", "units", "limit", "state")
 UNITS_MAX = 1000                       # the units spin box range (the limit is checked by the command)
@@ -78,7 +78,8 @@ class TrainingPage(Page):
         danger = s.theme(self.block.win.system_dark() if self.block.win is not None else None)["colors"]["danger"]
         show = self.show_locked.isChecked()
         cat = [(tid, name, module, price, units, limit, ok, why)
-               for tid, name, module, price, units, limit, ok, why in s.view("trainings") if ok or show]
+               for tid, name, module, price, units, limit, ok, why in s.view("trainings")
+               if ok or show or units]           # a taken one is always listed (package 50, GP12)
         self.cat_rows = cat
         self.catalog.setRowCount(len(cat))
         for i, (tid, name, module, price, units, limit, ok, why) in enumerate(cat):
@@ -91,6 +92,8 @@ class TrainingPage(Page):
                 self.catalog.setItem(i, c, it)
         self.catalog.resizeColumnsToContents()
         self.buy_button.setEnabled(bool(cat))
+        if REMOVE in self.buttons:      # package 50: Remove acts on the catalog list, not on the qualification rows
+            self.buttons[REMOVE].setEnabled(bool(cat))
 
     def select_training(self, tid):
         ids = [r[0] for r in self.cat_rows]

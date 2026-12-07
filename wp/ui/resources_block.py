@@ -340,7 +340,14 @@ class ResourcesBlock(Block):
     def open_sources(self, rid):
         """The sources of the resource's maximum (package 34)."""
         from wp.ui.sources_dialog import open_sources
-        return open_sources(self.win, MAX_OF.get(rid, rid)) if self.win is not None else None
+        number = MAX_OF.get(rid, rid)
+        if self.win is None or self.session is None or self.session.character is None:
+            return None
+        try:                            # package 50 (GP10): comfort has no Sources number: the click does nothing
+            self.session.view("sources", number=number)
+        except Exception:               # noqa: BLE001 - a number without a sources view opens nothing
+            return None
+        return open_sources(self.win, number)
 
     def open_editor(self, rid):
         row = self.rows[rid]

@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (QCheckBox, QDialog, QHBoxLayout, QLabel, QLineEdi
 
 from wp.i18n import i18n
 from wp.ui import dialog_logic as dl
+from wp.ui import tab_logic as tl
 from wp.ui.dialog_size import SizedDialog
 
 COLS = 5                               # name, kind, value, on, remove
@@ -65,6 +66,18 @@ class SourcesDialog(SizedDialog, QDialog):
         self.reload()
         self.setup_size(win, "sources")
 
+    def row_name(self, tr, raw):
+        """A row name: its locale text; an effect label without a key shows the label itself (package 50, GP64:
+        never the raw "source." prefix); "training:<id>" shows the catalog training's name."""
+        if not raw.startswith(("source.", "layer.")):
+            return raw
+        rest = raw.split(".", 1)[1]
+        if rest.startswith("training:"):
+            from wp.app import ui_data
+            e = ui_data.catalog_entry(self.session, "trainings", rest[len("training:"):]) or {}
+            rest = e.get("name") or rest
+        return tl.label(tr, raw, rest)
+
     def tr(self, key, **params):
         return self.win.tr(key, **params)
 
@@ -102,7 +115,7 @@ class SourcesDialog(SizedDialog, QDialog):
         self.extra.setVisible(bool(extra))
         self.table.setRowCount(len(rows))
         for i, r in enumerate(rows):
-            name = tr(r["name"]) if r["name"].startswith(("source.", "layer.")) else r["name"]
+            name = self.row_name(tr, r["name"])
             self._cell(i, C_NAME, name)
             kind = tr("sources.kind." + r["kind"]) + (" (%s)" % r["rule"] if r["rule"] else "")
             self._cell(i, C_KIND, kind)

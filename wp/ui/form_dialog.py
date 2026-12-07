@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBox
 
 from wp.app import forms
 from wp.i18n import i18n
+from wp.ui import tab_logic as tl
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.form_table import TableField
 
@@ -71,7 +72,8 @@ class FormDialog(SizedDialog, QDialog):
         elif f.kind in (forms.ENUM, forms.REF, forms.BOOL3):
             w = QComboBox()
             for c in f.choices or ():
-                w.addItem(self.texts.get(f.key, {}).get(c, c) or "-", c)
+                shown = self.texts.get(f.key, {}).get(c) or tl.label(self.win.tr, "choice.%s.%s" % (f.key, c), c)
+                w.addItem(shown or "-", c)       # package 50 (GP61): a choice by its locale text when it has one
             i = w.findData(text)
             if i < 0 and text:
                 w.addItem(text, text)

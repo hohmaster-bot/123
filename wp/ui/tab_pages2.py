@@ -69,7 +69,8 @@ class SkillsPage(Page):
     def show_data(self, tr, s):
         rows = tl.skill_rows(s.view("skills"))
         self.summary.setText(tr("tabs_page.skills.summary", tp=s.view("training")["training"], n=len(rows)))
-        self.fill(rows, [(name, tier, ranks, pl.signed(bonus)) for name, tier, ranks, bonus in rows])
+        self.fill(rows, [(tl.skill_name(tr, name), tl.label(tr, "tier." + tier, tier), ranks, pl.signed(bonus))
+                         for name, tier, ranks, bonus in rows])
 
     def act(self, key):
         row = self.selected()

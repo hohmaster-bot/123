@@ -234,7 +234,8 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None):
     e = _entry(kind, entry)
     cost = price(kind, e, ch)
     if cost is None:
-        raise CommandError("%s has no price in training" % e["id"], "no_price", values=(e["id"],))
+        raise CommandError("%s has no price in training" % e["id"], "no_price",
+                           values=(e.get("name") or e["id"],))      # package 50 (GP67): the name the player reads
     if kind == "trainings":
         cost = trn.price(ch, e)
     new = taken(ch, kind, e, grants, sub, int(cost), check=True, levels=levels)

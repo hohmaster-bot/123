@@ -167,6 +167,9 @@ def _long_rest(ch, name="long_rest"):
 @command
 def add_injury(ch, severity=inj.LIGHT, name=""):
     """Take an injury to remove OT (2 / 5 / 12)."""
+    need = inj.SEVERITY.get(severity, (0, None))[0]
+    if severity in inj.SEVERITY and ch.trauma < need:    # package 50 (GP68): the reason, not "invalid value"
+        raise CommandError("not enough OT", "not_enough_ot", values=(need, ch.trauma))
     trauma, injury = inj.take_injury(ch.trauma, severity, name)
     injuries, counter = ids.with_injury_ids(ch.injuries + (injury,), ch.injury_counter)
     new = replace(ch, trauma=trauma, injuries=injuries, injury_counter=counter)
