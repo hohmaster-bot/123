@@ -90,8 +90,8 @@ ENTRIES += [
          new="    new = taken(ch, kind, e, grants, sub, check=True, levels=levels)\n"
              "    new = replace(new, training=new.training - 1)\n"
              "    return commit(new, \"catalog_add\"", suites=M3, rule="decision 5: Add is free, no conditions"),
-    dict(id="p39-add-journal", file=TK, old='{"kind": kind, "id": e["id"], "added": FREE})',
-         new='{"kind": kind, "id": e["id"]})', suites=M3, rule="decision 5: the journal says added free"),
+    dict(id="p39-add-journal", file=TK, old='{"kind": kind, "id": e["id"], "added": FREE}, **_warned',
+         new='{"kind": kind, "id": e["id"]}, **_warned', suites=M3, rule="decision 5: the journal says added free"),
     dict(id="p39-train-lock", file=TK, old="        if not ok:\n            raise CommandError(\"the training",
          new="        if False:\n            raise CommandError(\"the training", suites=M3,
          rule="decision 5: Buy of a training checks its unlock"),

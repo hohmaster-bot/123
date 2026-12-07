@@ -101,7 +101,7 @@ M3 = ("model/test_pkg36c.py",)
 UI3 = ("ui/test_race36.py",)
 ENTRIES += [
     dict(id="p36-race-effects", file="wp/model/races.py",   # package 40: the effects of each race ability
-         old="                effects=_effects(a), triggers=_triggers(a),", new="                effects=(), triggers=_triggers(a),",
+         old="cost=int(a.get(\"price\", 0)), effects=_effects(a), triggers", new="cost=int(a.get(\"price\", 0)), effects=(), triggers",
          suites=M3 + UI3, rule="decision 15: stat changes and HP are effects of the race"),
     dict(id="p36-race-auto", file="wp/catalog/data/packs/ranniag.json",   # package 40: the race packs decide it
          old='"race_abilities:rahim_speed",', new='"race_abilities:rahim_speed", "race_abilities:dragon_flight",',

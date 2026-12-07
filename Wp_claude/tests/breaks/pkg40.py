@@ -18,7 +18,7 @@ RACES_PY = "wp/model/races.py"
 ENTRIES += [
     # ------------------------------------------------------------ P2 abilities-only data (decisions 1, 2)
     dict(id="p40-ability-statuses", file=RACES_PY,
-         old="        new = tuple(r for r in (make(rid, d) for d in a.get(coll, ())) if getattr(r, key) not in have)",
+         old="        new = tuple(r for r in (make(rid, d, source) for d in a.get(coll, ())) if getattr(r, key) not in have)",
          new="        new = ()", suites=M2, rule="decision 2: an ability taken alone brings its statuses / pools / quirks"),
     dict(id="p40-ability-speed", file=RACES_PY,
          old='        fields["base_speed"] = int(a["speed"])', new="        pass", suites=M2,
@@ -50,7 +50,7 @@ ENTRIES += [
          new="        c = _cost(ch, kind, e) if check else 0\n        try:\n"
              "            ch = tk.taken(ch, kind, e, grants, cost=c, check=False)", suites=M3,
          rule="decision 3: Buy checks the conditions of each entry"),
-    dict(id="p40-pack-skip", file=PK, old='SKIPPED = ("feat_already_sheet", "skill_already_sheet")',
+    dict(id="p40-pack-skip", file=PK, old='SKIPPED = ("feat_already_sheet", "skill_already_sheet", "class_already_taken")',
          new="SKIPPED = ()", suites=M3, rule="an entry already held is skipped"),
     dict(id="p40-race-name", file="wp/commands/race_cmds.py",
          old="    return commit(replace(ch, race_name=name), \"set_race_name\",",

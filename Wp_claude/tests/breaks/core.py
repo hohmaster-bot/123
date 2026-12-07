@@ -59,7 +59,7 @@ ENTRIES = [
          old="    return int(math.floor(v))", new="    return int(v)",
          suites=("model/test_pkg14.py",), rule="buffs.md Formulas: the result rounds down (-level*0.5 -> -2)"),
     dict(id="formula-unknown-names", file="wp/core/formula.py",
-         old="            if val not in VARIABLES and not val.startswith(TAGGED + \":\"):\n                raise",
+         old="            if val not in VARIABLES and not any(val.startswith(p + \":\") for p in PREFIXED):\n                raise",
          new="            if False:\n                raise",
          suites=("model/test_pkg14.py",), rule="buffs.md Formulas: only the listed variables (no eval)"),
     dict(id="pay-last-round", file="wp/core/effects.py",

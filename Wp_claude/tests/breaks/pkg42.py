@@ -108,7 +108,7 @@ ENTRIES = [
          old="    return tuple(str(x) for x in v) if isinstance(v, (list, tuple)) else (str(v),)",
          new="    return (str(v),)", suites=M5, rule="P5: a list field (classes) matches each of its values"),
     dict(id="p42-filter-data", file="wp/catalog/data/catalog_schemas.json",
-         old=' "filters": {"spells": ["circle", "classes"]},', new=' "filters": {"spells": ["circle"]},',
+         old=' "filters": {"spells": ["circle", "classes"],', new=' "filters": {"spells": ["circle"],',
          suites=M5 + UI5, rule="P5: the filter fields are data (spells: circle and class)"),
     dict(id="p42-spell-rows", file="wp/ui/tab_logic.py", old='        out.append(("", c, "", (), (), ""))\n', new="",
          suites=M5 + UI5, rule="P5: the spells are grouped by circle (a title row per circle)"),

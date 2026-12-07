@@ -12,7 +12,7 @@ ENTRIES = [
     # ------------------------------------------------------------ P2 the reference: links resolve, one template
     dict(id="p43-doc-anchor", file=REF, old="## Rerolls\n", new="## Reroll charges\n", suites=DL,
          rule="D43: a link to mechanisms.md#rerolls (RULES/buffs.md) must resolve"),
-    dict(id="p43-doc-template", file=REF, old="- Limits: none known.\n\n## Rerolls", new="\n## Rerolls", suites=DL,
+    dict(id="p43-doc-template", file=REF, old="- Limits: transfer_pool_mana has no UI button yet (the command and its reminder exist).\n\n## Rerolls", new="\n## Rerolls", suites=DL,
          rule="owner decision 1: every mechanism in the same template"),
     # ------------------------------------------------------------ P3 one reader of the qualification levels
     dict(id="p43-levels-user", file=WC,
