@@ -539,6 +539,9 @@
    "sheet",
    "log"
   ],
+  "set_ability_choice": [
+   "all"
+  ],
   "set_bab_override": [
    "all"
   ],
@@ -877,6 +880,39 @@
   "set_slots": [
    "resources",
    "spells",
+   "log"
+  ]
+,
+  "summon_from_template": [
+   "statuses",
+   "log"
+  ],
+  "create_creature": [
+   "statuses",
+   "log"
+  ],
+  "edit_creature": [
+   "statuses",
+   "log"
+  ],
+  "remove_creature": [
+   "statuses",
+   "log"
+  ],
+  "creature_damage": [
+   "statuses",
+   "log"
+  ],
+  "creature_heal": [
+   "statuses",
+   "log"
+  ],
+  "set_creature_hp": [
+   "statuses",
+   "log"
+  ],
+  "creature_toggle_active": [
+   "statuses",
    "log"
   ]
  }

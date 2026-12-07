@@ -64,6 +64,7 @@ then the domain ratings and the top-10 list.
 - doll.md
 - races.md
 - modules.md
+- summons.md
 - Appendix (drafts, not built): ac_zones.md
 - Data tables
 
@@ -134,6 +135,7 @@ Each file: rules, then numeric examples (use them as tests).
 | doll.md | 22 doll slots |
 | races.md | races: what a race stores, taking / changing a race, paid traits, languages, movement (package 36) |
 | modules.md | the rule sets Классик / Годбаунд / Ранниаг (catalog tab "Механики", package 47) |
+| summons.md | summons: creature cards, templates, lifetime, companions (owner decisions, package 48) |
 
 Cross-cutting: ANY part of the sheet (item, feat, race, class, injury, quirk, buff) can change ANY base parameter
 (stats, resources, regen, caps, forbid recovery, add resources). Model this as one generic effect system.
@@ -1060,6 +1062,9 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   Книга "Стабильная магия" one charge per combat.
 - Связь с существом (group volshebnik_bond_creature, pick 1; package 46: the bond + 3 abilities, a pack each): Фамильяр (spell price discount 2 x level, pool Захват
   маны max level by the long rest, number 3 + level / 3), Муза (numbers), Аватар (max HP + level).
+  Package 48 (owner: Q354 is a bug): "Компетенция фамильяра" (+3 circumstance, +1 at every 3rd level) is an EFFECT
+  on the skill the player chose for the familiar: 3 + level / 3 circumstance on that skill (the ability asks a skill
+  choice; the class view warns until it is set; ARCH/mechanisms.md#effects-and-targets "chosen target").
 - Магическая школа (group volshebnik_school, pick 1): 8 schools (package 46: the school entry + its quoted abilities,
   a pack each); the mark "магического поля" is a status (an On button) of the school entry; "КС как 10 + интеллект +
   перегрузка" = number; Превращение «Нечеловеческая мощь»: its own mark button, the mark gives attack + overload and a
@@ -1068,7 +1073,8 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   Научное колдовство, Контроль поля (text); Магическая башня "+2 слота базы за каждый вложенный профессионализм"
   counted from the tower (the 2nd professionalism, owner Q339): base slots 2 x professionalism once
   professionalism >= 2 (1 -> +0, 2 -> +4, 3 -> +6; package 47 owner), shown also as the separately marked number; the tower bonuses are statuses (On while
-  in the tower; Лаборатория +1 to linguistics / magic devices / magic art, Серебряная магия +1 saves).
+  in the tower; Лаборатория +1 to linguistics / magic devices / magic art, Серебряная магия +1 saves; package 48
+  self-review: Золотая магия "перебросить один бросок в сессию" = a reroll (1 charge, refilled by hand)).
 
 #### Отступник (otstupnik.txt)
 - d6; spellbook; 5 cantrips a day (charges); no own
@@ -1082,7 +1088,9 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   every secret with a minimum level <= 6 (41: the main list + Импровизация, Изучение магии продвинутое, Опутывающая
   атака, Упрощение заклинаний продвинутое); a secret that spends unstable energy has a -N button; statuses for
   Магическая точность (insight + Int mod to attacks), Магический щит (shield + Int mod to AC), Теневая вуаль (+5
-  stealth); numbers for the damage dice and the scaling.
+  stealth); numbers for the damage dice and the scaling. Package 48 self-review: Защита от школы "+1 к спасброскам
+  против заклинаний этой школы ... на каждом кратном пятому уровне" = a situational save effect 1 + level / 5;
+  Изучение магии, продвинутое "штраф к Искусству Магии -5 для этой проверки" = a situational -5 on Искусство магии.
 
 #### Assumptions
 Package 45: Q335 transfer above the max, Q336 the double price, Q338 packs, Q340 Превращение, Q341 "в день" = the long
@@ -2557,9 +2565,69 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
 - Exhaustion: the balance max is shown as "энергия". It does NOT regenerate after combat; a short rest gives +1 (not
   above the natural max); 1 BP restores it to max (constants mechanics.energy_short_rest, mechanics.energy_bp_cost).
   Built reading (Q351): the combat hits that lower the balance max (the homerule cap) stay lost after the combat.
+  Owner (package 48, Q351): "Длинный полностью регенит все": the long rest restores the energy fully (lost 0).
   Example: max 4 (BP 1 + bonus 3), two hits -> 2 after combat (Классик: 4 again); short rest -> 3; 1 BP -> lost 0,
   max 0 + 0 + 3 = 3 (the spent BP is part of the max, rest.md).
 - Not built: the pursuit counter. Narrative only: level-up ritual, loot identification, merchants, clan help.
+
+## File: summons.md
+
+### Summons [OWNER 2026-11-26, 2026-12-07; package 48]
+
+The owner decisions word for word as recorded by the chat assistant (package 48 text). Mechanism:
+ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are not built yet).
+
+#### Owner decisions 2026-11-26 [OWNER]
+- A separate tab "Призывы" with a list of creatures. A creature is made from a source (spell / item / race ability /
+  class ability, stored as a LINK LABEL) or as an own one.
+- Light card: name, picture, HP, AC, saves, speed, attacks, special abilities, lifetime, origin label. No training,
+  XP or levels. Edited by hand; defences other than AC / saves are set by hand.
+- Abilities with numbers use the existing buffs and charges; no new mechanism.
+- A saved card is a TEMPLATE, called with a "Призвать" button. Templates are data and may carry a module.
+- No automation: spending charges or mana stays manual.
+- In the statuses block:
+  - a creature with rounds shows "Призыв X (N раундов)" and ticks at zero initiative;
+  - a creature without rounds shows as active while it is active;
+  - when its term ends, the creature becomes INACTIVE, a reminder appears, nothing is deleted;
+  - at HP 0 it is only highlighted red, never removed automatically.
+- Two tiers:
+  - simple creature: text attack lines, no inventory;
+  - companion (class / race / item): the same card plus optional add-ons (inventory, weapon / armor use,
+    proficiency, attack numbers from BAB).
+- Animal companions may wear armor (barding gives AC through sources). Bonuses from the owner's class level are
+  computed on read and never stored.
+- Template numbers may be a plain number or a formula with the owner's level / lvl.
+
+#### Owner decisions 2026-12-07 (UI, for the memo only) [OWNER]
+- Classic: the "Призывы" tab with the list; a card opens in a SEPARATE WINDOW.
+- Lite: a small window per creature.
+  - Left: the picture, under it the name and the HP with an editable HP bar.
+  - Right: three tabs:
+    - Защита: AC by side (AC zones), saves, CMD and the other defences;
+    - Атака: CMB, melee / ranged attacks, the other offensive abilities;
+    - Навыки.
+
+#### How it is built (package 48; readings marked with their question id)
+- A card number is a text: a plain number or a formula of the OWNER's level (variables level and lvl); computed on
+  read, never stored. The current HP is the one stored number.
+- AC by side: the base AC of every cell, or a cell's own value (the AC cells 1-4, 6-9 of RULES/ac_zones.md), plus the
+  AC bonuses of the card's sources; touch and flat-footed as typed.
+- Sources of a card: its special abilities (Feat records: text, charges, effects), its ACTIVE statuses (Status
+  records), and for a companion its equipped inventory items (armor bonus + item effects). Stacking as on the sheet.
+- HP: damage / heal / set by hand; 0 or below = red, never removed; a heal stops at the HP max.
+- Lifetime: rounds (0 = none). The zero-initiative tick lowers the rounds left of every ACTIVE creature with a
+  lifetime; at 0 the card becomes inactive and a reminder note is added (Q361: the reminder is a trigger note
+  "summon_ended" with the creature name). Switched on again with no rounds left, it gets its full lifetime (Q362).
+- Templates: the catalog kind summon_templates ("Шаблоны призывов"); the catalog Add of a template = "Призвать" (a
+  new active card at its HP max). Saving a card as a template writes a user catalog entry of the card fields (not its
+  current HP / rounds; Q363). The shipped templates are SAMPLE entries (shapes, not game data).
+- Remove: editor mode only, like the other removals.
+
+#### Examples (tests: Wp_claude/tests/model/test_pkg48b.py)
+- A card with HP 13: damage 20 -> -7 (red, kept); heal 5 -> -2; heal 100 -> 13.
+- Lifetime 3: tick -> 2, tick -> 1, tick -> inactive + reminder; the card stays.
+- Companion: HP "6 + 2 * level": owner level 1 -> 8, level 4 -> 14; AC 13 + barding armor 2 = 15; bite 1 + BAB
+  (= level) -> 2 / 5.
 
 ## Appendix: ac_zones.md (DRAFT, not built; review optional)
 

@@ -215,6 +215,9 @@ def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None):
     if kind == "mechanics":                  # package 47: the rule set (mechanics_cmds)
         from wp.commands import mechanics_cmds
         return mechanics_cmds.taken(ch, entry)
+    if kind == "summon_templates":           # package 48: Add of a template = summon it (summon_cmds)
+        from wp.commands import summon_cmds
+        return summon_cmds.taken(ch, entry)
     if kind == "trainings":
         return _training(ch, entry, check)
     if kind == "items":

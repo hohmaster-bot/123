@@ -1,0 +1,178 @@
+{
+ "kind": "summon_templates",
+ "format": 1,
+ "title": "Summon templates (package 48 P3, RULES/summons.md; SAMPLE entries: shapes of a card, not game data)",
+ "counter": 0,
+ "retired": [],
+ "meta": {},
+ "source": {
+  "id": "core",
+  "name": "Базовые",
+  "name_i18n": {
+   "en": "Core"
+  }
+ },
+ "entries": [
+  {
+   "id": "sample_wolf",
+   "name": "Образец: волк (призыв)",
+   "name_en": "Sample: wolf (summon)",
+   "sample": true,
+   "tier": "simple",
+   "origin_kind": "spell",
+   "origin": "Призыв монстра I",
+   "hp_max": "13",
+   "ac": "14",
+   "touch": "12",
+   "flat_footed": "12",
+   "saves": {
+    "fort": "5",
+    "ref": "5",
+    "will": "1"
+   },
+   "cmd": "14",
+   "cmb": "2",
+   "speeds": {
+    "land": "50"
+   },
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус +2, 1d6+1 и подсечка",
+     "kind": "melee",
+     "bonus": "2",
+     "damage": "1d6+1"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Восприятие",
+     "bonus": "8"
+    },
+    {
+     "name": "Скрытность",
+     "bonus": "6"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Нюх",
+     "value": "чует на 30 футов"
+    }
+   ],
+   "rounds": 5,
+   "text": "Образец простого существа: текстовые атаки, без инвентаря; живет 5 раундов."
+  },
+  {
+   "id": "sample_elemental",
+   "name": "Образец: малый элементаль огня",
+   "name_en": "Sample: small fire elemental",
+   "sample": true,
+   "tier": "simple",
+   "origin_kind": "item",
+   "origin": "Свиток элементаля",
+   "hp_max": "11",
+   "ac": "16",
+   "touch": "13",
+   "flat_footed": "14",
+   "saves": {
+    "fort": "3",
+    "ref": "5",
+    "will": "0"
+   },
+   "cmd": "14",
+   "cmb": "0",
+   "speeds": {
+    "land": "50"
+   },
+   "attacks": [
+    {
+     "name": "Удар",
+     "text": "Удар +4, 1d4 и 1d4 огнем (горение)",
+     "kind": "melee",
+     "bonus": "4",
+     "damage": "1d4+1d4"
+    }
+   ],
+   "defences": [
+    {
+     "name": "Иммунитет",
+     "value": "огонь"
+    },
+    {
+     "name": "Уязвимость",
+     "value": "холод"
+    }
+   ],
+   "offences": [
+    {
+     "name": "Горение",
+     "value": "КС 11, 1d4 огнем"
+    }
+   ],
+   "rounds": 0,
+   "text": "Образец простого существа без срока: активен, пока активен."
+  },
+  {
+   "id": "sample_companion",
+   "name": "Образец: боевой пес (спутник)",
+   "name_en": "Sample: war dog (companion)",
+   "sample": true,
+   "tier": "companion",
+   "origin_kind": "class",
+   "origin": "Спутник класса",
+   "hp_max": "6 + 2 * level",
+   "ac": "13",
+   "touch": "12",
+   "flat_footed": "11",
+   "saves": {
+    "fort": "3 + level / 2",
+    "ref": "3 + level / 2",
+    "will": "level / 3"
+   },
+   "cmd": "12 + level",
+   "cmb": "1 + level",
+   "speeds": {
+    "land": "40"
+   },
+   "bab": "level",
+   "attacks": [
+    {
+     "name": "Укус",
+     "text": "Укус, 1d6+1",
+     "kind": "melee",
+     "bonus": "1",
+     "damage": "1d6+1",
+     "from_bab": true
+    }
+   ],
+   "skills": [
+    {
+     "name": "Восприятие",
+     "bonus": "4 + level"
+    }
+   ],
+   "abilities": [
+    {
+     "name": "Сторожевой нюх",
+     "text": "Раз в день: +4 к Восприятию на минуту.",
+     "usage": {
+      "charges": 1,
+      "recharge": "long_rest"
+     }
+    }
+   ],
+   "inventory": [
+    {
+     "id": "barding",
+     "name": "Кожаная попона",
+     "armor": 2,
+     "equipped": true
+    }
+   ],
+   "gear": true,
+   "proficiency": "легкая попона",
+   "text": "Образец спутника: числа от уровня владельца, атака от ББА, попона дает КД через источники."
+  }
+ ]
+}

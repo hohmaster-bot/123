@@ -2,7 +2,7 @@
 
 The UI talks only to `wp.app.session.Session` (D25): `session.view(panel id, **params)` gives the data of a panel, `session.dispatch(command, **params)` changes the character and returns the topics (panel ids) to refresh. Fields below are read from a sample character (tests/perf/heavy.py).
 
-Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `add_injury`, `add_qualification_ability`, `add_template`, `burn_quirk`, `buy_ability`, `buy_training`, `catalog_add`, `catalog_buy`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `move_hand_item`, `pack_add`, `pack_buy`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_held_by`, `set_manual_condition`, `set_race_name`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `start_combat`, `swap_slots`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`
+Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `add_injury`, `add_qualification_ability`, `add_template`, `burn_quirk`, `buy_ability`, `buy_training`, `catalog_add`, `catalog_buy`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `move_hand_item`, `pack_add`, `pack_buy`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_held_by`, `set_manual_condition`, `set_race_name`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `start_combat`, `swap_slots`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`
 
 ## attacks
 
@@ -388,11 +388,16 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `cast_spell(circle=1, cast_actions=Ref('actions.standard'=2), mana_cost=None, from_item=False, overload=None, penalty_balance=0)` reasons: casting_blocked, character_not_caster, circle_out_of_range, not_enough_mana_slots, over_mana_level, penalty_paid_balance_must
   - `change_lens(lid='', delta=0)`
   - `convert_attention()` reasons: no_attention
+  - `create_creature(fields=None)`
+  - `creature_damage(cid='', amount=0)`
+  - `creature_heal(cid='', amount=0)`
+  - `creature_toggle_active(cid='', active=None)`
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
+  - `edit_creature(cid='', fields=None)` reasons: creature_needs_name
   - `edit_drive(did='', **fields)` reasons: unknown_field
   - `edit_experience_entry(xid='', amount=None, note=None)`
   - `edit_level_history(lid='', **fields)` reasons: unknown_field
@@ -411,6 +416,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
   - `raise_heal_rating(injury_id='')` reasons: no_attention, no_injury_id
   - `remove_attack(rid='')` reasons: no_attack_record
+  - `remove_creature(cid='')`
   - `remove_drive(did='')`
   - `remove_experience_entry(xid='')`
   - `remove_level_history(lid='')`
@@ -437,6 +443,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_char_setting(key='', value=None)`
   - `set_charges(owner_kind='item', owner_id='', value=0)` reasons: charges_must_0
   - `set_condition_tag(target='item', oid='', tag='none')` reasons: not_found, tag_must_one, target_must_item_status
+  - `set_creature_hp(cid='', value=0)` reasons: bad_amount
   - `set_drive_level(did='', level=0)`
   - `set_drive_level_note(did='', level=0, text='')`
   - `set_drive_principle(did='', text='')`
@@ -468,6 +475,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `spend_reaction(n=1)`
   - `spend_reroll(ref='')` reasons: no_reroll_left
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
+  - `summon_from_template(entry=None)` reasons: no_entry_given
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
@@ -870,23 +878,30 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - `manual_conditions`: tuple[]
 - `not_backed`: tuple[]
 - `reminders`: tuple[]
+- `summons`: tuple[]
 - `triggers`: tuple[]
 - commands:
   - `activate_status(sid='', ticks=None)`
   - `add_drive(name='', level=0, principle='', level_notes=None, text='', dtype='')` reasons: note_needs_name
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
+  - `create_creature(fields=None)`
+  - `creature_damage(cid='', amount=0)`
+  - `creature_heal(cid='', amount=0)`
+  - `creature_toggle_active(cid='', active=None)`
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
+  - `edit_creature(cid='', fields=None)` reasons: creature_needs_name
   - `edit_drive(did='', **fields)` reasons: unknown_field
   - `end_cycle()`
   - `fire_trigger(source='', tid='')` reasons: not_found
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
   - `pay_hp_cost(amount=0)`
   - `remove_attack(rid='')` reasons: no_attack_record
+  - `remove_creature(cid='')`
   - `remove_drive(did='')`
   - `remove_pool(pid='')`
   - `remove_status(sid='')` reasons: status_not_active
@@ -894,6 +909,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `restore_charges(owner_kind='item', owner_id='')`
   - `set_charges(owner_kind='item', owner_id='', value=0)` reasons: charges_must_0
   - `set_condition_tag(target='item', oid='', tag='none')` reasons: not_found, tag_must_one, target_must_item_status
+  - `set_creature_hp(cid='', value=0)` reasons: bad_amount
   - `set_drive_level(did='', level=0)`
   - `set_drive_level_note(did='', level=0, text='')`
   - `set_drive_principle(did='', text='')`
@@ -909,6 +925,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_trigger_handled(nid='', handled=True)`
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
+  - `summon_from_template(entry=None)` reasons: no_entry_given
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
   - `use_consumable(iid='', n=1)` reasons: activates_status_which_not, not_consumable, not_enough_have_use, use_least_1

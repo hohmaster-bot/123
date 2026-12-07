@@ -140,7 +140,20 @@ def statuses(ch, session=None):
     from wp.model import trigger_view as tv
     return {"container": cv.container_view(ch), "active": al.active_list(ch), "favorites": scr.favorites(ch),
             "reminders": scr.reminders(ch), "triggers": tv.notes_view(ch), "manual_conditions": ch.manual_conditions,
-            "not_backed": links.not_backed(ch)}
+            "not_backed": links.not_backed(ch), "summons": summons_rows(ch)}
+
+
+def summons_rows(ch):
+    """Package 48 (RULES/summons.md): the summons in the statuses block: (id, name, rounds left or None, active,
+    down)."""
+    from wp.model import summons as sm
+    return sm.status_rows(ch)
+
+
+def summons(ch, session=None):
+    """Package 48 P3: one block per creature (head + defence / attack / skills), the statuses rows, the reminders."""
+    from wp.model import summons as sm
+    return sm.view(ch)
 
 
 def skills(ch, session=None):
@@ -286,5 +299,5 @@ VIEWS = {"resources": resources, "combat": combat, "defense": defense, "attacks"
          "training": training, "settings": settings, "catalogs": catalogs, "sheet": sheet, "spells": spells,
          "injuries": injuries, "editor": editor, "sources": sources_view,
          "situational": situational, "race": race, "class": class_, "effect_targets": effect_targets,
-         "trainings": trainings, "links": links, "rerolls": rerolls}
+         "trainings": trainings, "links": links, "rerolls": rerolls, "summons": summons}
 PARAMS = {"log": ("tail",), "items": ("doll_view",), "sources": ("number",), "catalogs": ("source", "kind", "text")}

@@ -1,0 +1,156 @@
+"""Summons commands (package 48 P3, RULES/summons.md [OWNER]; read side: wp/model/summons.py).
+
+Every command is journaled and undoable (Session); the cards are saved with the character. No automation: spending
+charges or mana for a summon stays manual (owner).
+- summon_from_template(entry): a new ACTIVE creature from a template entry (catalog kind summon_templates; the catalog
+  Add of that kind does the same): its id is made by the program, its HP = its HP max now, its rounds left = its
+  lifetime, the template id and module are kept.
+- create_creature(fields): an own creature from the card fields (the same field names as a template).
+- edit_creature(cid, fields): the given card fields replaced (the id never changes; the current HP and the active
+  flag only through their own commands).
+- remove_creature(cid): removes the card; the Session runs it only in the editor mode (EDITOR_ONLY), like the other
+  removals.
+- creature_damage(cid, amount) / creature_heal(cid, amount) / set_creature_hp(cid, value): HP may go to 0 or below
+  (the card is flagged red, never removed); a heal stops at the HP max.
+- creature_toggle_active(cid, active=None): switch the card on / off; switched on again with no rounds left, a
+  creature with a lifetime gets its full lifetime again (Q362).
+The zero-initiative tick lowers the lifetime of the active creatures (combat_cmds.tick -> summons.tick).
+"""
+from dataclasses import replace
+
+from wp.commands.base import CommandError, command, commit
+from wp.model import summon_types as stt
+from wp.model import summons as sm
+
+EDITOR_ONLY = ("remove_creature",)
+NUMBER_FIELDS = ("hp_max", "ac", "touch", "flat_footed", "cmd", "cmb", "bab")
+STATE_FIELDS = ("cid", "id", "hp_current", "active", "rounds_left", "template")
+
+
+def _formulas(fields):
+    """Every card number must be a number or a formula of level / lvl (refused: bad_formula)."""
+    texts = [fields.get(k, "") for k in NUMBER_FIELDS]
+    texts += list(dict(fields.get("ac_cells", {})).values()) + list(dict(fields.get("saves", {})).values())
+    texts += list(dict(fields.get("speeds", {})).values())
+    texts += [a.get("bonus", "") for a in fields.get("attacks", ())] + [s.get("bonus", "") for s in fields.get("skills", ())]
+    for t in texts:
+        if not sm.valid(t):
+            raise CommandError("not a number or a formula of the level: %r" % (t,), "bad_formula", values=(t,))
+    if str(fields.get("tier", stt.SIMPLE)) not in stt.TIERS:
+        raise CommandError("tier is simple or companion", "bad_tier", values=(fields.get("tier"),))
+    if str(fields.get("origin_kind", "own")) not in stt.ORIGINS:
+        raise CommandError("origin is spell / item / race / class / own", "bad_origin",
+                           values=(fields.get("origin_kind"),))
+    if any(str(k) not in sm.CELLS for k in dict(fields.get("ac_cells", {}))):
+        raise CommandError("an AC cell is 1-4 or 6-9", "bad_cell", values=(tuple(fields.get("ac_cells", {})),))
+
+
+def _new(ch, fields, template=""):
+    _formulas(fields)
+    if not str(fields.get("name", "")).strip():
+        raise CommandError("a creature needs a name", "creature_needs_name")
+    n = ch.creature_counter + 1
+    data = {k: v for k, v in dict(fields).items() if k not in STATE_FIELDS}
+    cr = sm.from_entry(dict(data, template=template), "cr%d" % n)
+    cr = replace(cr, hp_current=sm.hp_max(ch, cr), rounds_left=cr.rounds, active=True)
+    return replace(ch, creatures=ch.creatures + (cr,), creature_counter=n), cr
+
+
+def _find(ch, cid):
+    cr = sm.find(ch, cid)
+    if cr is None:
+        raise CommandError("no creature %r" % (cid,), "not_found", values=("creatures", cid))
+    return cr
+
+
+def _put(ch, cr):
+    return replace(ch, creatures=tuple(cr if c.cid == cr.cid else c for c in ch.creatures))
+
+
+def taken(ch, entry):
+    """The catalog Add of a template (catalog_take_cmds): the same as summon_from_template."""
+    return _new(ch, entry, str(entry.get("id", "")))[0]
+
+
+@command
+def summon_from_template(ch, entry=None):
+    if not entry:
+        raise CommandError("no template given", "no_entry_given")
+    new, cr = _new(ch, entry, str(entry.get("id", "")))
+    return commit(new, "summon_from_template", "%s from %s" % (cr.cid, entry.get("id", "")), {"id": cr.cid})
+
+
+@command
+def create_creature(ch, fields=None):
+    new, cr = _new(ch, dict(fields or {}))
+    return commit(new, "create_creature", cr.cid, {"id": cr.cid})
+
+
+@command
+def edit_creature(ch, cid="", fields=None):
+    cr = _find(ch, cid)
+    fields = {k: v for k, v in dict(fields or {}).items() if k not in STATE_FIELDS}
+    if "name" in fields and not str(fields["name"]).strip():
+        raise CommandError("a creature needs a name", "creature_needs_name")
+    old = sm.entry_of(cr)
+    merged = dict(old, **fields)
+    _formulas(merged)
+    new = sm.from_entry(merged, cid)
+    new = replace(new, hp_current=cr.hp_current, active=cr.active, template=cr.template,
+                  rounds_left=cr.rounds_left if new.rounds == cr.rounds else new.rounds)
+    return commit(_put(ch, new), "edit_creature", "%s %s" % (cid, ",".join(sorted(fields)) or "-"))
+
+
+@command
+def remove_creature(ch, cid=""):
+    _find(ch, cid)
+    return commit(replace(ch, creatures=tuple(c for c in ch.creatures if c.cid != cid)), "remove_creature", cid)
+
+
+def _amount(amount):
+    try:
+        n = int(amount)
+    except (TypeError, ValueError):
+        raise CommandError("an amount is a whole number", "bad_amount", values=(amount,))
+    if n < 0:
+        raise CommandError("an amount is not negative", "bad_amount", values=(amount,))
+    return n
+
+
+@command
+def creature_damage(ch, cid="", amount=0):
+    cr = _find(ch, cid)
+    n = _amount(amount)
+    new = replace(cr, hp_current=cr.hp_current - n)
+    return commit(_put(ch, new), "creature_damage", "%s -%d -> %d" % (cid, n, new.hp_current),
+                  {"hp": new.hp_current, "down": new.hp_current <= 0})
+
+
+@command
+def creature_heal(ch, cid="", amount=0):
+    cr = _find(ch, cid)
+    n = _amount(amount)
+    top = sm.hp_max(ch, cr)
+    new = replace(cr, hp_current=max(cr.hp_current, min(top, cr.hp_current + n)))
+    return commit(_put(ch, new), "creature_heal", "%s +%d -> %d" % (cid, new.hp_current - cr.hp_current,
+                                                                     new.hp_current), {"hp": new.hp_current})
+
+
+@command
+def set_creature_hp(ch, cid="", value=0):
+    cr = _find(ch, cid)
+    try:
+        v = int(value)
+    except (TypeError, ValueError):
+        raise CommandError("HP is a whole number", "bad_amount", values=(value,))
+    return commit(_put(ch, replace(cr, hp_current=v)), "set_creature_hp", "%s = %d" % (cid, v),
+                  {"hp": v, "down": v <= 0})
+
+
+@command
+def creature_toggle_active(ch, cid="", active=None):
+    cr = _find(ch, cid)
+    on = (not cr.active) if active is None else bool(active)
+    left = cr.rounds if on and cr.rounds and cr.rounds_left <= 0 else cr.rounds_left
+    return commit(_put(ch, replace(cr, active=on, rounds_left=left)), "creature_toggle_active",
+                  "%s %s" % (cid, "on" if on else "off"))

@@ -30,6 +30,7 @@ Each file: rules, then numeric examples (use them as tests).
 | doll.md | 22 doll slots |
 | races.md | races: what a race stores, taking / changing a race, paid traits, languages, movement (package 36) |
 | modules.md | the rule sets Классик / Годбаунд / Ранниаг (catalog tab "Механики", package 47) |
+| summons.md | summons: creature cards, templates, lifetime, companions (owner decisions, package 48) |
 
 Cross-cutting: ANY part of the sheet (item, feat, race, class, injury, quirk, buff) can change ANY base parameter
 (stats, resources, regen, caps, forbid recovery, add resources). Model this as one generic effect system.
@@ -44,8 +45,8 @@ Search a file by its heading (`grep -n "^## "`), then read only that section.
   sections: What an effect can change (4) | Duration kinds (9) | Value from the current overload [OWNER] (27) | Value from a stat modifier [OWNER, package 11 B; closes Q65] (31) | Skills target [OWNER] (41) | Condition [OWNER, package 8] (44) | Status container [OWNER, package 11 A; closes Q63] (52) | Charges and activation (81) | Rerolls [OWNER, package 38, decisions 6, 7] (90) | Stacking (see defense.md) (100) | Ready-made buffs (104) | Stacking flags [OWNER] (107) | Block effects [OWNER, package 13 B; closes Q82] (114) | Per-round cost [OWNER, package 13 C] (133) | Formulas [OWNER, package 14 C] (163) | Action and restore blocks, restore by effect [OWNER, package 14 F] (177) | Effect targets of every sheet number [OWNER, package 16 A2] (191) | Formulas over sheet numbers, conditions, situational [OWNER, package 36, decisions 7, 8, 12, 13, 17] (211) | Triggers [OWNER, package 36, decision 6] (226) | Reminders from effects [OWNER, package 38, decision 4] (236) | Held by [OWNER, package 36, decision 14] (243) | Rule constants as targets, links shown both ways [OWNER, package 37, decisions 1, 5] (249)
 - `catalog.md` (157 lines): catalogs, sharing, sorting
   sections: Feats [OWNER, package 38, decisions 2, 3] (31) | Two names [OWNER] (39) | Catalog files [OWNER, package 18, D21] (43) | Sources and filters [OWNER, package 39, decisions 2, 3; D38] (63) | Search, type tabs, module [OWNER, package 46 P2-P4, 2026-12-07] (75) | Buy and Add [OWNER, package 39, decision 5; D38] (93) | Single entries [OWNER, package 40, decisions 1, 2] (105) | Ready packs [OWNER, package 40, decision 3; D39] (109) | Remove in the editor mode [OWNER, package 40, decision 5] (124) | Player catalog files [OWNER, package 40, decision 6; closes Q301] (132) | Editing the catalog [OWNER, package 41, decision 1; D40] (140) | Taking weapons, armor, shields and spells [OWNER, package 42 P4; Q304] (148)
-- `classes.md` (121 lines): the classes catalog: class entries, class abilities, level packs, choice groups (package 45; sources classes_src/)
-  sections: Owner decisions [OWNER 2026-12-07] (7) | Owner answers [OWNER 2026-12-07, package 46] (23) | Structure (37) | Колдун (koldun.txt) (57) | Волшебник (volshebnik.txt) (78) | Отступник (otstupnik.txt) (99) | Assumptions (113) | Tests (118)
+- `classes.md` (127 lines): the classes catalog: class entries, class abilities, level packs, choice groups (package 45; sources classes_src/)
+  sections: Owner decisions [OWNER 2026-12-07] (7) | Owner answers [OWNER 2026-12-07, package 46] (23) | Structure (37) | Колдун (koldun.txt) (57) | Волшебник (volshebnik.txt) (78) | Отступник (otstupnik.txt) (103) | Assumptions (119) | Tests (124)
 - `classes_magic.md` (59 lines): class editor tabs, mana/slots restore
   sections: Class editor, 3 tabs [OWNER] (3) | Restore [OWNER] (10) | Where abilities live [OWNER] (21) | Mana source [OWNER] (26) | Spell cost [OWNER, confirmed] (30) | Racial damage absorbers [OWNER] (53)
 - `combat.md` (234 lines): actions, iterative attacks, crit, lucky attack, maneuvers, size, spells dmg
@@ -62,7 +63,7 @@ Search a file by its heading (`grep -n "^## "`), then read only that section.
   sections: Doll [OWNER] (3) | Qualification (15) | Belt (unload) [OWNER] (32) | Bag (36) | Weight [OWNER] (42) | Base (resource for strengthening) [OWNER] (58) | Armor [OWNER] (70) | Masterwork [OWNER, package 8; package 9 closes Q39, Q40] (102) | Enchantment [OWNER, package 5] (117) | Item HP [OWNER, package 6, closes Q31] (141) | Item codes / sharing [OWNER] (186) | Enabled / disabled (activation) [OWNER] (191) | Consumables [OWNER, package 13 D] (207) | Charges and cooldown [OWNER, package 14 B; closes Q94] (219) | Base contents [OWNER text above; built in package 16 G7] (233) | Load display (package 30) [OWNER; closes Q197; the numbers do not change] (245)
 - `injuries.md` (45 lines): trauma points, injuries
   sections: Trauma points (OT) [OWNER] (4) | Injury [OWNER] (18) | Healing rating (RL) [OWNER] (36)
-- `modules.md` (46 lines): the rule sets Классик / Годбаунд / Ранниаг (catalog tab "Механики", package 47)
+- `modules.md` (47 lines): the rule sets Классик / Годбаунд / Ранниаг (catalog tab "Механики", package 47)
   sections: The tab and the choice [OWNER] (4) | Классик [OWNER] (17) | Годбаунд [OWNER] (21) | Ранниаг [OWNER] (32)
 - `narrative.md` (91 lines): quirks, stories, courts, quests, drives, attention
   sections: Courts (Dvory) [OWNER] (9) | Cycle end button (idea) [OWNER] (15) | Lens [OWNER] (25) | Notebook commands [OWNER, package 16 F] (33) | Not built on purpose [OWNER, package 17, closes Q122] (41) | Drives: level notes and principles (package 25) [OWNER] (50) | Drives (package 28) [OWNER] (56) | Race narrative and end of session [OWNER, package 36] (88)
@@ -82,6 +83,8 @@ Search a file by its heading (`grep -n "^## "`), then read only that section.
   sections: Metamagic [OWNER, package 10, docs only; not built] (11)
 - `stats.md` (10 lines): stat damage, current/max, permanent stat damage
   sections: (no ## headings)
+- `summons.md` (56 lines): summons: creature cards, templates, lifetime, companions (owner decisions, package 48)
+  sections: Owner decisions 2026-11-26 [OWNER] (6) | Owner decisions 2026-12-07 (UI, for the memo only) [OWNER] (27) | How it is built (package 48; readings marked with their question id) (36) | Examples (tests: Wp_claude/tests/model/test_pkg48b.py) (52)
 - `training.md` (196 lines): modes (play/training/edit), sources and cost, ability/armor/shield/language prices, seeds, qualification, professionalism, attention course
   sections: Modes (5) | Ability score cost (24) | Comfort for training [OWNER] (30) | Armor / shield grades [OWNER confirmed, package 4] (33) | Languages [OWNER confirmed] (63) | Other purchases [OWNER, package 4, verbatim; commands since package 15, see below] (75) | Base points [OWNER, Q22] (96) | Seeds, quirks, stories (99) | Qualification (105) | Professionalism [OWNER confirmed] (109) | Attention course (spend 1 attention; Str/Dex/Con/Int/Wis/Cha = modifiers, never below 2 when converted into something useful) (123) | Package 16 additions [OWNER, package 16 G2, G4, G5, A10] (136) | Purchase and progression commands [package 15] (150) | Catalog trainings [OWNER, package 37, decision 2] (186)
 - `weapons.md` (105 lines): weapon proficiency levels, costs, bonuses

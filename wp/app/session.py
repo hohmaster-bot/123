@@ -162,6 +162,16 @@ class Session(object):
             fn(self.CATALOG_TOPICS)
         return DispatchResult(True, topics=self.CATALOG_TOPICS, info=dict(result.info))
 
+    def save_as_template(self, cid, name="", path=""):
+        """Package 48 P3 (RULES/summons.md): a creature card saved as a TEMPLATE (catalog kind summon_templates,
+        the user layer; the card fields, not its current HP / rounds); a catalog command like the other catalog
+        edits (no character journal line)."""
+        from wp.model import summons as sm
+        cr = None if self.character is None else sm.find(self.character, cid)
+        if cr is None:
+            return DispatchResult(False, reason="not_found", params={"values": ("creatures", cid)})
+        return self.catalog_command(sm.KIND, "catalog_add_entry", fields=sm.entry_of(cr, name), path=path)
+
     def reload_catalog(self, kind):
         """Package 41 P3: read every user file of a kind again (after an import); subscribers get "catalogs"."""
         self._catalogs.pop(kind, None)
@@ -313,9 +323,10 @@ class Session(object):
     def dispatch(self, command, **params):
         if self.character is None:
             return DispatchResult(False, reason="no_character", params={})
-        from wp.commands import remove_cmds, source_cmds
+        from wp.commands import remove_cmds, source_cmds, summon_cmds
         from wp.commands import mechanics_cmds    # package 47: switching a chosen rule set is editor-only
         if not self.editor_mode and (command in source_cmds.EDITOR_ONLY + remove_cmds.EDITOR_ONLY
+                                     + summon_cmds.EDITOR_ONLY
                                      or mechanics_cmds.needs_editor(self.character, command, params)):
             return DispatchResult(False, reason=EDITOR_NEEDED, params={"values": (command,)})
         at = files.stamp(self.clock())

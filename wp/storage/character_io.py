@@ -33,6 +33,7 @@ from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
 from wp.model.notebook import Court, Drive, Lens, Quest, Quirk, Story
 from wp.model.rule_set import Mechanics
+from wp.model.summon_types import Creature, CreatureAttack, CreatureLine, CreatureSkill
 from wp.model.template import Template
 from wp.model.character import (Ability, AttackRecord, Character, Feat, Item, Language, LogEntry, Maneuver,
                                 ResourcePool, RulesSettings, Seed, Spell, SpellUpgrade, Usage, WeaponEntry)
@@ -70,7 +71,8 @@ _TYPES = {cls.__name__: cls for cls in (
     NegativeTraits, Pick, Weapon, Ability, AttackRecord, Character, Feat, Item, Language, LogEntry, Maneuver,
     ResourcePool, RulesSettings, Seed, Spell, SpellUpgrade, Usage, WeaponEntry,
     Court, Drive, Lens, Quest, Quirk, Story, Template, ClassInfo, QualificationAbility, SpellDamage, XpEntry, LevelRecord, SourceRow,
-    Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber, Mechanics)}
+    Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber, Mechanics,
+    Creature, CreatureAttack, CreatureLine, CreatureSkill)}
 
 
 class StorageError(Exception):

@@ -309,6 +309,8 @@ class Feat:
     excludes: Tuple[str, ...] = ()     # abilities this one takes away (Vostochny koldun -> Pryamoy kontakt): warned
     option: str = ""                   # package 46 (owner Q342 "rezh'"): the choice option the ability is cut from
                                        # (an approach, a school ...): every ability of one option counts once in its group
+    choice_kind: str = ""              # package 48: what the player chooses for the ability ("skill"; "" = nothing)
+    choice: str = ""                   # package 48: the pick (a skill name): effects "skill:@choice" aim at it
 
 
 @dataclass(frozen=True)
@@ -441,6 +443,8 @@ class Character:
     trainings: Tuple[TrainingTaken, ...] = ()   # package 37: catalog trainings bought (units, model/trainings.py)
     mechanics: Mechanics = Mechanics()   # package 47: the rule set (default Classic; model/rule_set.py)
     energy_lost: int = 0               # package 47 (Ranniag exhaustion): balance max lost to combat hits, kept
+    creatures: Tuple[Any, ...] = ()    # package 48: the summons (model/summon_types.Creature; RULES/summons.md)
+    creature_counter: int = 0          # last creature id number (never reused)
 
     def __post_init__(self):
         # dict fields are read-only mappings (package 16 A7): no in-place change without a command

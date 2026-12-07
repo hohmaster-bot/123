@@ -1,0 +1,89 @@
+"""The summons records (package 48 P3, RULES/summons.md [OWNER]): base values only (D6).
+
+A creature is a LIGHT card: no training, XP or levels. Every number of the card is a text: a plain number ("12") or a
+formula of the owner's level ("2 * level", "lvl + 3"; wp/core/formula.py); it is computed on read by
+wp/model/summons.py and never written back. The current HP is the one stored number (it may go to 0 or below: the
+card is flagged, never removed).
+- Creature: the card on the character (Character.creatures), id made by the program ("cr<N>").
+- CreatureAttack: an attack line (text) with optional numbers (bonus, damage dice, the BAB of a companion).
+- CreatureSkill: a skill name and its bonus. CreatureLine: another defence (DR, SR, resistance ...) or offensive
+  ability set by hand (a name and a value text).
+- Special abilities reuse the existing records: Feat (text, usage charges, effects) and Status (buffs with their
+  duration); the companion inventory reuses Item (barding = an equipped item with an armor bonus).
+A template is a catalog entry of the kind summon_templates (plain JSON, the same field names; wp/model/summons.py
+converts both ways).
+"""
+from dataclasses import dataclass, field
+from typing import Dict, Tuple
+
+from wp.core.effects import Status
+from wp.core.frozen import freeze_fields
+from wp.model.character import Feat, Item
+
+SIMPLE, COMPANION = "simple", "companion"
+TIERS = (SIMPLE, COMPANION)
+ORIGINS = ("spell", "item", "race", "class", "own")
+MELEE, RANGED = "melee", "ranged"
+SAVES = ("fort", "ref", "will")
+
+
+@dataclass(frozen=True)
+class CreatureAttack:
+    name: str = ""
+    text: str = ""                     # the attack line as the player writes it ("Bite, 1d6+2")
+    kind: str = MELEE                  # melee / ranged
+    bonus: str = ""                    # optional attack number: a number or a formula ("" = text only)
+    damage: str = ""                   # damage dice text (never rolled, D41)
+    from_bab: bool = False             # companion add-on: the attack number = the creature BAB + bonus
+
+
+@dataclass(frozen=True)
+class CreatureSkill:
+    name: str = ""
+    bonus: str = "0"                   # a number or a formula
+
+
+@dataclass(frozen=True)
+class CreatureLine:
+    name: str = ""                     # "DR", "SR", "fire resistance", "poison" ...
+    value: str = ""                    # text or a number, shown as written
+
+
+@dataclass(frozen=True)
+class Creature:
+    cid: str = ""                      # made by the program
+    name: str = ""
+    picture: str = ""                  # an image path (the UI shows it)
+    tier: str = SIMPLE                 # simple: text attacks, no inventory; companion: + the add-ons below
+    origin_kind: str = "own"           # spell / item / race / class / own
+    origin: str = ""                   # the LINK LABEL of the source (a spell / item / ability name), text
+    template: str = ""                 # the template id it was summoned from ("" = an own creature)
+    module: str = ""                   # the module of its template ("" = none)
+    hp_max: str = "0"
+    hp_current: int = 0                # may be 0 or below: flagged red, never removed
+    ac: str = "10"                     # AC of every cell without its own value
+    ac_cells: Dict[str, str] = field(default_factory=dict)   # AC cell id ("1".."9", not "5") -> its own value
+    touch: str = ""
+    flat_footed: str = ""
+    saves: Dict[str, str] = field(default_factory=dict)      # fort / ref / will -> value
+    cmd: str = ""
+    cmb: str = ""
+    speeds: Dict[str, str] = field(default_factory=dict)     # "land" / "fly" / "swim" ... -> feet
+    attacks: Tuple[CreatureAttack, ...] = ()
+    skills: Tuple[CreatureSkill, ...] = ()
+    defences: Tuple[CreatureLine, ...] = ()   # other defences set by hand
+    offences: Tuple[CreatureLine, ...] = ()   # other offensive abilities set by hand
+    feats: Tuple[Feat, ...] = ()       # special abilities (text, charges, effects)
+    statuses: Tuple[Status, ...] = ()  # buffs on the creature
+    rounds: int = 0                    # lifetime in rounds (0 = none: active while it is active)
+    rounds_left: int = 0
+    active: bool = True                # the term ended -> inactive (kept, a reminder)
+    # companion add-ons (tier companion; ignored for a simple creature)
+    bab: str = ""                      # "" = none; a number or a formula of the owner's level
+    inventory: Tuple[Item, ...] = ()   # equipped items give their armor / effects (barding)
+    gear: bool = False                 # uses weapons / armor
+    proficiency: str = ""              # text
+    notes: str = ""
+
+    def __post_init__(self):
+        freeze_fields(self, ("ac_cells", "saves", "speeds"))

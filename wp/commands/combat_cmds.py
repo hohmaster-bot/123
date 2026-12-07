@@ -320,6 +320,8 @@ def tick(ch, reductions=None):
         new = replace(new, combat_round=ch.combat_round + 1)   # the next round starts (journal, package 14 H)
     if ch.in_combat and rep.cap_hits:
         new = replace(new, balance_cap_hits=new.balance_cap_hits + rep.cap_hits)
+    from wp.model import summons
+    new, ended = summons.tick(new)                             # summons lifetime (package 48, RULES/summons.md)
     return commit(new, "tick", "balance +%d, dot %d, heal %d, expired %s" % (
-        rep.balance_gained, rep.dot_damage, rep.healed, ",".join(rep.expired) or "-"),
-        {"report": rep, "dice": rep.rolls})
+        rep.balance_gained, rep.dot_damage, rep.healed, ",".join(rep.expired + ended) or "-"),
+        {"report": rep, "dice": rep.rolls, "summons_ended": ended})

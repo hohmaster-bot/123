@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (893)
+## Нет в ru.json (892)
 
-### catalog (125)
+### catalog (124)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -71,7 +71,6 @@
 - `catalog.field.needs_flight`
 - `catalog.field.no_parry`
 - `catalog.field.node`
-- `catalog.field.notes`
 - `catalog.field.numbers`
 - `catalog.field.on_use_status`
 - `catalog.field.own_professionalism`
@@ -90,7 +89,6 @@
 - `catalog.field.refresh_on_reuse`
 - `catalog.field.rerolls`
 - `catalog.field.sample`
-- `catalog.field.saves`
 - `catalog.field.scale`
 - `catalog.field.school`
 - `catalog.field.set`
@@ -128,6 +126,7 @@
 - `catalog.kind.skills`
 - `catalog.kind.spells`
 - `catalog.kind.statuses`
+- `catalog.kind.summon_templates`
 - `catalog.kind.weapon_groups`
 - `catalog.kind.weapons`
 
@@ -921,9 +920,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (694)
+## Нет в en.json (693)
 
-### catalog (125)
+### catalog (124)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -990,7 +989,6 @@
 - `catalog.field.needs_flight`
 - `catalog.field.no_parry`
 - `catalog.field.node`
-- `catalog.field.notes`
 - `catalog.field.numbers`
 - `catalog.field.on_use_status`
 - `catalog.field.own_professionalism`
@@ -1009,7 +1007,6 @@
 - `catalog.field.refresh_on_reuse`
 - `catalog.field.rerolls`
 - `catalog.field.sample`
-- `catalog.field.saves`
 - `catalog.field.scale`
 - `catalog.field.school`
 - `catalog.field.set`
@@ -1047,6 +1044,7 @@
 - `catalog.kind.skills`
 - `catalog.kind.spells`
 - `catalog.kind.statuses`
+- `catalog.kind.summon_templates`
 - `catalog.kind.weapon_groups`
 - `catalog.kind.weapons`
 
@@ -1654,7 +1652,6 @@
 - `ac_variant.melee_parry`
 - `ac_variant.ranged`
 - `ac_variant.with_dex`
-- `catalog.field.abilities`
 - `catalog_module.classic`
 - `catalog_module.godbound`
 - `catalog_module.ranniag`
@@ -2287,6 +2284,7 @@
 - `tabs_page.catalog_kind.skills`
 - `tabs_page.catalog_kind.spells`
 - `tabs_page.catalog_kind.statuses`
+- `tabs_page.catalog_kind.summon_templates`
 - `tabs_page.catalog_kind.trainings`
 - `tabs_page.catalog_kind.weapon_groups`
 - `tabs_page.catalog_kind.weapons`

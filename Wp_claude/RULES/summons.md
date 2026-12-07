@@ -1,0 +1,56 @@
+# Summons [OWNER 2026-11-26, 2026-12-07; package 48]
+
+The owner decisions word for word as recorded by the chat assistant (package 48 text). Mechanism:
+ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are not built yet).
+
+## Owner decisions 2026-11-26 [OWNER]
+- A separate tab "Призывы" with a list of creatures. A creature is made from a source (spell / item / race ability /
+  class ability, stored as a LINK LABEL) or as an own one.
+- Light card: name, picture, HP, AC, saves, speed, attacks, special abilities, lifetime, origin label. No training,
+  XP or levels. Edited by hand; defences other than AC / saves are set by hand.
+- Abilities with numbers use the existing buffs and charges; no new mechanism.
+- A saved card is a TEMPLATE, called with a "Призвать" button. Templates are data and may carry a module.
+- No automation: spending charges or mana stays manual.
+- In the statuses block:
+  - a creature with rounds shows "Призыв X (N раундов)" and ticks at zero initiative;
+  - a creature without rounds shows as active while it is active;
+  - when its term ends, the creature becomes INACTIVE, a reminder appears, nothing is deleted;
+  - at HP 0 it is only highlighted red, never removed automatically.
+- Two tiers:
+  - simple creature: text attack lines, no inventory;
+  - companion (class / race / item): the same card plus optional add-ons (inventory, weapon / armor use,
+    proficiency, attack numbers from BAB).
+- Animal companions may wear armor (barding gives AC through sources). Bonuses from the owner's class level are
+  computed on read and never stored.
+- Template numbers may be a plain number or a formula with the owner's level / lvl.
+
+## Owner decisions 2026-12-07 (UI, for the memo only) [OWNER]
+- Classic: the "Призывы" tab with the list; a card opens in a SEPARATE WINDOW.
+- Lite: a small window per creature.
+  - Left: the picture, under it the name and the HP with an editable HP bar.
+  - Right: three tabs:
+    - Защита: AC by side (AC zones), saves, CMD and the other defences;
+    - Атака: CMB, melee / ranged attacks, the other offensive abilities;
+    - Навыки.
+
+## How it is built (package 48; readings marked with their question id)
+- A card number is a text: a plain number or a formula of the OWNER's level (variables level and lvl); computed on
+  read, never stored. The current HP is the one stored number.
+- AC by side: the base AC of every cell, or a cell's own value (the AC cells 1-4, 6-9 of RULES/ac_zones.md), plus the
+  AC bonuses of the card's sources; touch and flat-footed as typed.
+- Sources of a card: its special abilities (Feat records: text, charges, effects), its ACTIVE statuses (Status
+  records), and for a companion its equipped inventory items (armor bonus + item effects). Stacking as on the sheet.
+- HP: damage / heal / set by hand; 0 or below = red, never removed; a heal stops at the HP max.
+- Lifetime: rounds (0 = none). The zero-initiative tick lowers the rounds left of every ACTIVE creature with a
+  lifetime; at 0 the card becomes inactive and a reminder note is added (Q361: the reminder is a trigger note
+  "summon_ended" with the creature name). Switched on again with no rounds left, it gets its full lifetime (Q362).
+- Templates: the catalog kind summon_templates ("Шаблоны призывов"); the catalog Add of a template = "Призвать" (a
+  new active card at its HP max). Saving a card as a template writes a user catalog entry of the card fields (not its
+  current HP / rounds; Q363). The shipped templates are SAMPLE entries (shapes, not game data).
+- Remove: editor mode only, like the other removals.
+
+## Examples (tests: Wp_claude/tests/model/test_pkg48b.py)
+- A card with HP 13: damage 20 -> -7 (red, kept); heal 5 -> -2; heal 100 -> 13.
+- Lifetime 3: tick -> 2, tick -> 1, tick -> inactive + reminder; the card stays.
+- Companion: HP "6 + 2 * level": owner level 1 -> 8, level 4 -> 14; AC 13 + barding armor 2 = 15; bite 1 + BAB
+  (= level) -> 2 / 5.

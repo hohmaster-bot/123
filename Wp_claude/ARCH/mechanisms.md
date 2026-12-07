@@ -21,7 +21,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 [Training purchases](#training-purchases) | [Pools](#pools) | [Rerolls](#rerolls) |
 [Comfort per fight](#comfort-per-fight) | [Generic form engine](#generic-form-engine) | [Rest](#rest) |
 [Injuries and pain](#injuries-and-pain) | [Notes](#notes) | [Layout and themes data](#layout-and-themes-data) |
-[Class catalog](#class-catalog) | [Rule sets](#rule-sets)
+[Class catalog](#class-catalog) | [Rule sets](#rule-sets) | [Summons](#summons)
 
 ## AC ladder
 - What: which AC layer an attack roll landed in. base = 10 + every negative part; then the layers in a fixed order
@@ -80,6 +80,11 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Limits: morale and pain are roll bonuses, never sheet-target values; a stat:<id> effect reads the STORED scores
   (no loops, Q118). Package 45: formulas also read overload, professionalism (the purchases count) and pool:<id>
   (the current of a pool), e.g. Otstupnik SR 10 + pool:unstable, Volshebnik luck AC min(overload, level).
+  Package 48 (chosen target, Q354 was a bug): a catalog ability with `choice: "skill"` asks the player a target
+  (Feat.choice_kind; the pick Feat.choice, command `set_ability_choice`); its effects name it with the placeholder
+  `skill:@choice`, put together on read (`wp/model/ability_choice.py`: derived_view.feat_bonuses, blocks,
+  sheet_targets); nothing chosen = the placeholder effects count for nothing and the class view warns
+  choice_needed. Example: Kompetenciya famil'yara 3 + level / 3 circumstance on the chosen skill.
 
 ## Rule constants as targets
 - What: every numeric constant of constants.json is the effect target `const:<id>`: an effect adds its value
@@ -496,3 +501,29 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Tests: model/test_pkg47a, ui/test_p47, model/test_pkg47b (Clementine).
 - Limits: not built: the pursuit counter; narrative only: level-up ritual, loot identification, merchants, clan help;
   open readings Q349-Q353.
+
+## Summons
+- What: creature cards on the character (package 48, RULES/summons.md [OWNER]): a light card (name, picture, HP, AC
+  by cell, touch, flat-footed, saves, CMD, CMB, speeds, attacks, skills, other defences / offences, special
+  abilities, statuses, lifetime, origin LINK LABEL, tier simple / companion, module); a companion adds inventory
+  (barding), gear use, proficiency, BAB. Every card number is a text: a number or a formula of the OWNER's level
+  (level, lvl), computed on read, never stored; the current HP is stored and may go to 0 or below (red, never
+  removed). Templates are catalog data (kind summon_templates; the catalog Add = "Prizvat'").
+- Data: `wp/model/summon_types.py` (Creature, CreatureAttack, CreatureSkill, CreatureLine; abilities reuse Feat,
+  buffs reuse Status, the inventory reuses Item), `Character.creatures`, `Character.creature_counter`;
+  `wp/catalog/data/summon_templates.json` (3 SAMPLE entries).
+- Commands: `summon_from_template`, `create_creature`, `edit_creature`, `remove_creature` (editor mode only:
+  summon_cmds.EDITOR_ONLY), `creature_damage`, `creature_heal` (stops at the max), `set_creature_hp`,
+  `creature_toggle_active` (on again with no rounds left: the full lifetime, Q362); `catalog_add` kind
+  summon_templates; `Session.save_as_template(cid, name)` (a catalog command into the user layer, Q363); the
+  `tick` lowers the lifetime of the active cards (at 0: inactive + a trigger note summon_ended, Q361).
+- Views: `summons` (creatures: head + defence / attack / skills + abilities, statuses, companion, notes;
+  status_rows; reminders), `statuses` ("summons": the rows of the statuses block).
+- Numbers: the card data only (no rule constant).
+- Code: `wp/model/summons.py` (value, bonuses, numbers, view, from_entry / entry_of, tick),
+  `wp/commands/summon_cmds.py`, `wp/commands/combat_cmds.py` (tick), `wp/commands/catalog_take_cmds.py`,
+  `wp/app/views.py`, `wp/app/session.py`.
+- Rules: RULES/summons.md; UI sketch ARCH/summons_ui_memo.md.
+- Tests: model/test_pkg48b.
+- Limits: no windows yet (Classic tab, Lite window: the memo); no automation (charges / mana spent by hand); the
+  card effects count only on the card (never on the owner's sheet); touch / flat-footed are as typed (no sources).
