@@ -1978,6 +1978,11 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
   only copies an item from the catalog.
   Old characters are not migrated (D1).
 
+#### Sources by design [OWNER, package 50, D-SRC / D-SRC2]
+- D-SRC (owner, package 50): "Поскольку все изменения чарника у нас имеют конкретный источник, крайне важно, чтобы они (источники) располагались в расе, классе, предметах, квирках и так далее (по списку). И чтобы изменения были именно там. ПО ДИЗАЙНУ."
+- D-SRC2 (owner, package 50): "В крайнем случае статусы. Если способности дают временные изменения, то они создают статус (баф) при применении. Если постоянный бонус, то он просто учитывается. Если включить / выключить, то это по сути баф, который при условиях работает."
+- Reading: every change of the sheet is a record of its own list (race ability, class ability, item, quirk, feat, status, injury, drive, training, rule set, or a typed sheet value) and shows under that record in Sources; temporary = a status put on use; permanent = an effect counted always; on / off = a conditional buff (a status or an effect with a condition).
+
 #### Feats [OWNER, package 38, decisions 2, 3]
 - Toughness: +3 HP; for every Hit Die beyond 3, +1 HP: HP bonus = max(3, Hit Dice); Hit Dice = the character level.
   Tests: level 1 -> +3, level 3 -> +3, level 7 -> +7.

@@ -26,6 +26,9 @@ Plan: `Wp_claude/ROADMAP.md`. Legacy tkinter code at repo root is reference only
 - Branch Rework only. Never run commands that could discard uncommitted work.
 - Anything not stated by the owner and not in RULES: do NOT choose silently and do not invent formulas;
   put it in OPEN_QUESTIONS.md (new id) and in the report.
+- D-SRC (owner, package 50): "Поскольку все изменения чарника у нас имеют конкретный источник, крайне важно, чтобы они (источники) располагались в расе, классе, предметах, квирках и так далее (по списку). И чтобы изменения были именно там. ПО ДИЗАЙНУ."
+- D-SRC2 (owner, package 50): "В крайнем случае статусы. Если способности дают временные изменения, то они создают статус (баф) при применении. Если постоянный бонус, то он просто учитывается. Если включить / выключить, то это по сути баф, который при условиях работает."
+  (RULES/catalog.md "Sources by design".)
 - Every rule number goes into data: wp/rules_data/constants.json, read via rd.ref / rd.const (ARCH/constants.md, D23).
 
 ## Read only what the task needs

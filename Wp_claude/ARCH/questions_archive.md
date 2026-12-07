@@ -488,3 +488,7 @@ Where the answer lives: ARCH/decision_log.md. Add new moved entries at the END; 
   status: closed: as is (owner, package 49)
 - Q365 | Ability choice (package 48 P1): an ability that asks a target (choice skill: Компетенция фамильяра) gets it by the command set_ability_choice (a skill of the character; "" clears it); until then the class view warns choice_needed and the bonus counts nowhere; making the chosen skill specialized / advanced stays the player's purchase with the source class (package 47 reading); the class number "competence" is still shown. | as is | assumption (package 48)
   status: closed (owner, package 49, a bug): "позволяет считать его специализированным и продвинутым": the chosen skill counts as specialized and advanced; the rest as is
+
+## Moved in package 50 (closed by the owner: the scenario was pasted with the package restart)
+- Q375 | Package 50 Part 0: "The owner pastes the scenario text («Полная проверка глазами игрока»). Save it word for word as Wp_claude/tests/PLAYER_WALKTHROUGH.md. It is the checklist for Parts 1-2." The package message did not contain the scenario text, and no file in the repository holds it. Parts 1-4 depend on it (sections 0-10, 8а, the expected numbers of 1.14 from the owner's sheet), so the package was stopped after Part 0. Needed: the scenario text, pasted together with the package.
+  Closed (owner, package 50 restart): "Q375 is closed: the scenario is right here." Saved word for word as Wp_claude/tests/PLAYER_WALKTHROUGH.md.
