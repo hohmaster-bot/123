@@ -121,6 +121,10 @@ sub-skill on Add / Buy. Next: classes / class level packs, Lite, weapon groups (
 Package 45: the owner answers (Q330, Q105, Q309 ...), the class catalog (D-C1 / D-C2, RULES/classes.md): Koldun,
 Volshebnik, Otstupnik abilities of levels 1-6, class level packs, choice group warnings. Next: the other class texts
 (Reindzher, Skaut, Mekhanik: not pasted yet), a class tab in the UI for the view class, Lite, weapon groups (owner).
+Package 46: the class options cut into single abilities + one pack per option (owner Q342), no class skills /
+proficiency / skill points (Q337), the tower +0 / +2 / +4 (Q339); the catalog search by name, the types as tabs with
+their own filters (data), the module field (Classic / Godbound / Ranniag). Next: package 47 the module MECHANICS
+(Godbound mana casting, Ranniag wear / exhaustion), the other class texts, a class tab, Lite.
 Future items (owner, package 42; NOT built):
   - Spell database (owner decision 2; UI_WISHES 13c): a spell base for all classes adapted to the system (catalog
     kind spells, filters by circle and by class: "all base spells of circle 1"), reworked for our actions; English
