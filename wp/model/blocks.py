@@ -15,6 +15,7 @@ Injuries carry effects while they exist (package 14 D), so an injury can be a bl
 """
 from wp.core import bonuses as bo
 from wp.core import effects as ef
+from wp.model import ability_choice as ach
 from wp.model import derived_view as dv
 from wp.model import stance_view as stv
 from wp.model.cache import cached
@@ -33,7 +34,7 @@ def active_effects(ch):
             out += [(s.sid, e) for e in s.effects]
     for f in ch.feats:
         if stv.feat_applies(ch, f):
-            out += [(f.fid, e) for e in f.effects]
+            out += [(f.fid, e) for e in ach.effects(f)]
     for it in ch.items:
         if it.equipped or it.in_hands:
             out += [(it.iid, e) for e in dv.item_tab(it, dv.picks(ch, it))]

@@ -86,6 +86,9 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   Книга "Стабильная магия" one charge per combat.
 - Связь с существом (group volshebnik_bond_creature, pick 1; package 46: the bond + 3 abilities, a pack each): Фамильяр (spell price discount 2 x level, pool Захват
   маны max level by the long rest, number 3 + level / 3), Муза (numbers), Аватар (max HP + level).
+  Package 48 (owner: Q354 is a bug): "Компетенция фамильяра" (+3 circumstance, +1 at every 3rd level) is an EFFECT
+  on the skill the player chose for the familiar: 3 + level / 3 circumstance on that skill (the ability asks a skill
+  choice; the class view warns until it is set; ARCH/mechanisms.md#effects-and-targets "chosen target").
 - Магическая школа (group volshebnik_school, pick 1): 8 schools (package 46: the school entry + its quoted abilities,
   a pack each); the mark "магического поля" is a status (an On button) of the school entry; "КС как 10 + интеллект +
   перегрузка" = number; Превращение «Нечеловеческая мощь»: its own mark button, the mark gives attack + overload and a
@@ -94,7 +97,8 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   Научное колдовство, Контроль поля (text); Магическая башня "+2 слота базы за каждый вложенный профессионализм"
   counted from the tower (the 2nd professionalism, owner Q339): base slots 2 x professionalism once
   professionalism >= 2 (1 -> +0, 2 -> +4, 3 -> +6; package 47 owner), shown also as the separately marked number; the tower bonuses are statuses (On while
-  in the tower; Лаборатория +1 to linguistics / magic devices / magic art, Серебряная магия +1 saves).
+  in the tower; Лаборатория +1 to linguistics / magic devices / magic art, Серебряная магия +1 saves; package 48
+  self-review: Золотая магия "перебросить один бросок в сессию" = a reroll (1 charge, refilled by hand)).
 
 ## Отступник (otstupnik.txt)
 - d6; spellbook; 5 cantrips a day (charges); no own
@@ -108,7 +112,9 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   every secret with a minimum level <= 6 (41: the main list + Импровизация, Изучение магии продвинутое, Опутывающая
   атака, Упрощение заклинаний продвинутое); a secret that spends unstable energy has a -N button; statuses for
   Магическая точность (insight + Int mod to attacks), Магический щит (shield + Int mod to AC), Теневая вуаль (+5
-  stealth); numbers for the damage dice and the scaling.
+  stealth); numbers for the damage dice and the scaling. Package 48 self-review: Защита от школы "+1 к спасброскам
+  против заклинаний этой школы ... на каждом кратном пятому уровне" = a situational save effect 1 + level / 5;
+  Изучение магии, продвинутое "штраф к Искусству Магии -5 для этой проверки" = a situational -5 on Искусство магии.
 
 ## Assumptions
 Package 45: Q335 transfer above the max, Q336 the double price, Q338 packs, Q340 Превращение, Q341 "в день" = the long

@@ -108,6 +108,14 @@ def after_short_rest(ch):
     return replace(ch, energy_lost=max(0, ch.energy_lost - int(rd.const("mechanics.energy_short_rest", ch))))
 
 
+def after_long_rest(ch):
+    """Ranniag exhaustion (package 48, owner Q351: "Dlinnyj polnost'yu regenit vse"): a long rest restores the
+    energy fully (nothing stays lost)."""
+    if not rs.energy(ch):
+        return ch
+    return replace(ch, energy_lost=0)
+
+
 def after_combat(before, ch):
     """Ranniag exhaustion: the hits of this combat that lowered the balance max stay lost after the combat."""
     if not rs.energy(before):

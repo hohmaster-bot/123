@@ -10,8 +10,8 @@ EXPECTED numbers = the owner's table and the owner's Google sheet (read by the c
   (ceil(4 / 4)), Balance 4/4 (armor 0 + BP 1 + Ragmal 3), regen +1 (level 1 + Con mod 0), HP per 1 BP +6 ((2 + level)
   doubled by Ragmal); Fort +2 (0 + Con 0 + racial 2), Ref 0, Will +2 (2 + Wis 0); BAB 0, CMB 0, CMD 10; AC / touch /
   flat-footed 10; Speed 20 (Ragmal); Initiative 0; skills: Carpentry III +6 (rank 1 + Int 2 + advanced 3),
-  Concentration +3 (0 + Con 0 + 3), Spellcraft +6, Arcana +6; Cooking III: sheet +9, app +6 (specialized rank 1 +
-  Int 2 + 3; the familiar competence +3 is a class number, not added to the chosen skill: Q354).
+  Concentration +3 (0 + Con 0 + 3), Spellcraft +6, Arcana +6; Cooking III +9 (specialized rank 1 + Int 2 + 3 + the
+  familiar competence +3 circumstance on the chosen skill: package 48, Q354 was a bug).
 Run: python Wp_claude/tests/model/test_pkg47b.py"""
 import os
 import shutil
@@ -114,9 +114,11 @@ def _skills():
             out["craft_3:" + mk.COOK])
 
 
-# sheet: Carpentry III +6, Concentration +3, Spellcraft +6, Arcana +6; Cooking III sheet +9 / app +6 (Q354)
-S.case("skills", "Carpentry +6, Concentration +3, Spellcraft +6, Arcana +6 (advanced); Cooking specialized app +6 "
-       "(sheet +9, Q354)", (("advanced", 6), ("advanced", 3), ("advanced", 6), ("advanced", 6), ("specialized", 6)))(
+# sheet: Carpentry III +6, Concentration +3, Spellcraft +6, Arcana +6; Cooking III +9 (owner: the familiar +3 is
+# an effect on the chosen skill, package 48)
+S.case("skills", "Carpentry +6, Concentration +3, Spellcraft +6, Arcana +6 (advanced); Cooking specialized +9 "
+       "(1 + Int 2 + 3 + familiar 3)", (("advanced", 6), ("advanced", 3), ("advanced", 6), ("advanced", 6),
+                                        ("specialized", 9)))(
     _skills)
 
 

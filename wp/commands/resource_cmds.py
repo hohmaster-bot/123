@@ -152,6 +152,8 @@ def _long_rest(ch, name="long_rest"):
     # charges of statuses (rage 2/3) come back through the bridge as ability charges (buffs.md)
     new = switch_off_items(bridge.from_rest(ch, rs.long_rest(bridge.to_rest(ch))), LONG)
     new = replace(new, overload=0, bp_long_rest_only=0)        # package 37: the long rest brings every BP back
+    from wp.commands import mechanics_cmds
+    new = mechanics_cmds.after_long_rest(new)           # Ranniag: the energy back to full (package 48, Q351)
     new = replace(new, balance_current=max(new.balance_current, dv.balance_max(new)))
     # a long rest includes a short one: "long_rest" and "short_rest" pools (package 14, Q88)
     new = pools.restore_by(pools.restore_by(new, pools.LONG_REST), pools.SHORT_REST)

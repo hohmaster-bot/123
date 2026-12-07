@@ -73,7 +73,7 @@ def ability_feat(rid, a, source=None):
                 rerolls=rr.from_data(a.get("rerolls")), type_tags=tuple(a.get("type_tags", ())),
                 group=str(a.get("group", "")), pick=str(a.get("pick", "")), min_level=int(a.get("min_level", 0)),
                 class_level=int(a.get("level", 0)), numbers=_numbers(a), excludes=tuple(a.get("excludes", ())),
-                option=str(a.get("option", "")))
+                option=str(a.get("option", "")), choice_kind=str(a.get("choice", "")))
 
 
 def _status(rid, d, source=None):

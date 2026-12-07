@@ -7,6 +7,8 @@ tests (model/test_pkg47b.py) compare them with the owner's prices. Readings (OPE
   saves Fort 0 / Ref 0 / Will 2, class mana 2 (sheet mana 8 - Ragmal mana 6), a mana caster;
 - the advanced skills bought in the owner's order (40, 60, 80, 100: no other advanced skill yet), THEN the familiar
   makes Kulinarija specialized for free (source class); ranks I of the three advanced skills the sheet shows at +6;
+- package 48 (Q354 was a bug): the familiar skill is chosen (set_ability_choice: Kompetenciya famil'yara -> Kulinarija),
+  so its +3 circumstance counts in the skill (+6 -> +9, the owner's sheet);
 - Gramotnost' is not in the catalog: bought as a catalog training made of the owner's line (name, price 100);
 - the Volshebnik professionalism pack (its 4 abilities) is added with the professionalism purchase; its spell
   Expeditious Retreat is learned free (source class);
@@ -104,6 +106,7 @@ def build():
         b.paid("\u041f\u0440\u043e\u0434", what, "promote_skill", name=name, to_tier="advanced")
     cook = b.skill("craft_3", COOK)
     b.paid("\u0421\u043f\u0435\u0446", "\u041a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f", "promote_skill", name=cook, to_tier="specialized", source=CLASS)
+    b.run("set_ability_choice", fid="volsh_familiar_2", value=cook)   # the familiar competence skill (package 48)
     before = b.ch.training
     for s in CIRCLE0:
         b.run("learn_spell", name=s, circle=0)

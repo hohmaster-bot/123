@@ -11,7 +11,9 @@ counts as taken when any of its abilities is taken.
 - ("group_left", group, taken, allowed): fewer taken than allowed (a hint: N more may be picked);
 - ("below_level", ability id, min level, level): an option whose minimum level is above the character level;
 - ("needs", ability id, needed ability id): a prerequisite ability is not taken;
-- ("excludes", ability id, other ability id): an ability that takes the other away is held with it.
+- ("excludes", ability id, other ability id): an ability that takes the other away is held with it;
+- ("choice_needed", ability id, kind): package 48: an ability whose target the player has not chosen yet (the
+  familiar skill); its "@choice" effects count for nothing until set_ability_choice.
 A repeatable option (Izuchenie magii, Zona pomeh) taken again gets the id <id>_2, <id>_3 ...: every copy counts in its
 group; its needs / excludes compare the catalog ids (the copy suffix dropped).
 The class level is the character level (one class, no multiclass).
@@ -68,6 +70,8 @@ def warnings(ch):
         for x in f.excludes:
             if x in have:
                 out.append(("excludes", f.fid, x))
+    from wp.model import ability_choice as ach
+    out += [("choice_needed", fid, kind) for fid, kind in ach.missing(ch)]
     return tuple(out)
 
 
@@ -90,4 +94,5 @@ def view(ch):
                                   "typed_numbers": ci.typed_numbers, "spellbook": ci.spellbook}
     return {"class": head, "professionalism": int(ch.professionalism),
             "abilities": tuple((f.fid, f.title, f.class_level, f.group, f.text, f.option) for f in class_feats(ch)),
+            "choices": tuple((f.fid, f.choice_kind, f.choice) for f in class_feats(ch) if f.choice_kind),
             "groups": groups(ch), "numbers": numbers(ch), "warnings": warnings(ch)}

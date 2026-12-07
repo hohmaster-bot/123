@@ -2,6 +2,8 @@
 (catalog kind "classes"; catalog = a loaded catalog or its merged layers, None = the shipped file); "" removes the
 class (everything typed by hand as before). set_bab_override / set_save_override: hand values that win over the class
 (value None clears it).
+set_ability_choice(fid, value): package 48 (Q354 was a bug): the pick of an ability that asks a choice (Feat.choice_kind,
+e.g. the skill of Kompetenciya famil'yara); a skill must be one of the character's skills; "" clears the pick.
 """
 from dataclasses import replace
 
@@ -68,3 +70,17 @@ def set_save_override(ch, save="", value=None):
     if value is not None:
         over[save] = int(value)
     return commit(replace(ch, save_override=FrozenDict(over)), "set_save_override", "save %s override %s" % (save, value))
+
+
+@command
+def set_ability_choice(ch, fid="", value=""):
+    feat = next((f for f in ch.feats if f.fid == fid), None)
+    if feat is None:
+        raise CommandError("no feat %r" % (fid,), "not_found", values=("feats", fid))
+    if not feat.choice_kind:
+        raise CommandError("the ability %r asks no choice" % (fid,), "no_choice", values=(fid,))
+    value = str(value or "")
+    if value and feat.choice_kind == "skill" and not any(s.name == value for s in ch.skills):
+        raise CommandError("no skill %r" % (value,), "not_found", values=("skills", value))
+    feats = tuple(replace(f, choice=value) if f.fid == fid else f for f in ch.feats)
+    return commit(replace(ch, feats=feats), "set_ability_choice", "%s -> %s" % (fid, value or "-"))

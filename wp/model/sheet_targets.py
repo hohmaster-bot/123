@@ -101,7 +101,8 @@ def item_bonuses(ch, iid):
     from wp.core import weapons as wpn
     from wp.model import stance_view as stv
     effects = [e for s in ch.statuses if ef.is_effective(s) for e in s.effects]
-    effects += [e for f in ch.feats if stv.feat_applies(ch, f) for e in f.effects]
+    from wp.model import ability_choice as ach
+    effects += [e for f in ch.feats if stv.feat_applies(ch, f) for e in ach.effects(f)]
     effects += [e for j in ch.injuries for e in j.effects]
     effects += [e for _, es in dv.other_sources(ch) for e in es]
     ctx = {ef.OVERLOAD: ch.overload, "level": ch.level, "bab": klass.bab(ch)}

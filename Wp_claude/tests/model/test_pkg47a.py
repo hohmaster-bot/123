@@ -235,7 +235,8 @@ def _rn_energy():
     rested = (dv.balance_pool(rest).max, rest.energy_lost, rest.bp_current)
     bp = dispatch(rest, "restore_energy").state
     full = (dv.balance_pool(bp).max, bp.energy_lost, bp.bp_current)
-    long_rest = dispatch(r, "long_rest").state.energy_lost
+    lr = dispatch(r, "long_rest").state
+    long_rest = (lr.energy_lost, dv.balance_pool(lr).max, lr.balance_current)
     return (classic, after, ticked, rested, full, refused(bp, "restore_energy"), refused(tired(), "restore_energy"),
             long_rest)
 
@@ -244,9 +245,10 @@ def _rn_energy():
 # computed again after combat (4). Owner Ranniag: "does NOT regenerate after combat" -> 2 (2 lost); a tick out of
 # combat keeps 2; "a short rest gives +1" -> 3 (lost 1; BP 1 + 1 above max is lost at Apply -> 1); "1 BP restores it
 # to max" -> lost 0, BP 0, max = 0 + 0 + 3 = 3 (the spent BP is part of the max, rest.md); full -> energy_full;
-# Classic -> no_energy; the long rest keeps the lost energy (only the owner's two ways restore it, Q351)
-S.case("rn-energy", "Classic (4, 0); Ranniag (2, 2), tick 2, short rest (3, 1, 1), 1 BP (3, 0, 0); refusals; long 2",
-       ((4, 0), (2, 2), 2, (3, 1, 1), (3, 0, 0), "energy_full", "no_energy", 2))(_rn_energy)
+# Classic -> no_energy; package 48 (owner Q351 "Dlinnyj polnost'yu regenit vse"): the long rest restores the energy
+# fully: lost 0, max 0 + BP 1 + 3 = 4, current balance 4
+S.case("rn-energy", "Classic (4, 0); Ranniag (2, 2), tick 2, short rest (3, 1, 1), 1 BP (3, 0, 0); refusals; long "
+       "(0, 4, 4)", ((4, 0), (2, 2), 2, (3, 1, 1), (3, 0, 0), "energy_full", "no_energy", (0, 4, 4)))(_rn_energy)
 
 
 # ------------------------------------------------------------------ switching

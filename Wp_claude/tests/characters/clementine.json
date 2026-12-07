@@ -664,7 +664,16 @@
     "note": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u043c\u0430\u0433\u0438\u044f (3): \u0412\u044b \u043c\u043e\u0436\u0435\u0442\u0435 \u043f\u0435\u0440\u0435\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u043e\u0434\u0438\u043d \u0431\u0440\u043e\u0441\u043e\u043a \u0432 \u0441\u0435\u0441\u0441\u0438\u044e, \u043f\u043e\u043a\u0430 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0435\u0441\u044c \u0432 \u0440\u0430\u0434\u0438\u0443\u0441\u0435 200  \u043c\u0435\u0442\u0440\u043e\u0432 \u043e\u0442 \u0412\u0430\u0448\u0435\u0439 \u0431\u0430\u0448\u043d\u0438. \u0421\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u044c \u043f\u0435\u0440\u0435\u0437\u0430\u0440\u044f\u0436\u0430\u0435\u0442\u0441\u044f \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438.",
     "stacks": 0,
     "triggers": [],
-    "rerolls": [],
+    "rerolls": [
+     {
+      "_t": "Reroll",
+      "rrid": "volsh_tower_gold",
+      "name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u043c\u0430\u0433\u0438\u044f: \u043f\u0435\u0440\u0435\u0431\u0440\u043e\u0441 (\u0440\u0430\u0437 \u0432 \u0441\u0435\u0441\u0441\u0438\u044e)",
+      "charges_max": 1,
+      "charges_current": 1,
+      "recharge": "manual"
+     }
+    ],
     "held_by": "",
     "held_kept": true,
     "tags": [],
@@ -1346,7 +1355,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1399,7 +1410,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1430,7 +1443,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1459,7 +1474,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1491,7 +1508,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1520,7 +1539,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1596,7 +1617,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1625,7 +1648,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1747,7 +1772,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1791,7 +1818,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1847,7 +1876,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1876,7 +1907,9 @@
     "class_level": 1,
     "numbers": [],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1920,7 +1953,9 @@
      }
     ],
     "excludes": [],
-    "option": ""
+    "option": "",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -1972,7 +2007,9 @@
      }
     ],
     "excludes": [],
-    "option": "volsh_school_transmutation"
+    "option": "volsh_school_transmutation",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2016,7 +2053,9 @@
     "class_level": 1,
     "numbers": [],
     "excludes": [],
-    "option": "volsh_school_transmutation"
+    "option": "volsh_school_transmutation",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2045,7 +2084,9 @@
     "class_level": 1,
     "numbers": [],
     "excludes": [],
-    "option": "volsh_school_transmutation"
+    "option": "volsh_school_transmutation",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2074,7 +2115,9 @@
     "class_level": 1,
     "numbers": [],
     "excludes": [],
-    "option": "volsh_familiar"
+    "option": "volsh_familiar",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2127,7 +2170,9 @@
     "class_level": 1,
     "numbers": [],
     "excludes": [],
-    "option": "volsh_familiar"
+    "option": "volsh_familiar",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2137,7 +2182,31 @@
     "source": "class:volshebnik",
     "cost": 0,
     "condition_tag": "none",
-    "effects": [],
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "skill:@choice",
+      "value": "3 + level / 3",
+      "btype": "circumstance",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "\u041a\u043e\u043c\u043f\u0435\u0442\u0435\u043d\u0446\u0438\u044f \u0444\u0430\u043c\u0438\u043b\u044c\u044f\u0440\u0430: +3 \u043e\u0431\u0441\u0442\u043e\u044f\u0442\u0435\u043b\u044c\u0441\u0442\u0432 \u043a \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u043e\u043c\u0443 \u043d\u0430\u0432\u044b\u043a\u0443, +1 \u043d\u0430 \u043a\u0430\u0436\u0434\u043e\u043c \u0442\u0440\u0435\u0442\u044c\u0435\u043c \u0443\u0440\u043e\u0432\u043d\u0435",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
     "triggers": [],
     "rerolls": [],
     "held_by": "",
@@ -2164,7 +2233,9 @@
      }
     ],
     "excludes": [],
-    "option": "volsh_familiar"
+    "option": "volsh_familiar",
+    "choice_kind": "skill",
+    "choice": "craft_3:\u043a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f"
    },
    {
     "_t": "Feat",
@@ -2195,7 +2266,9 @@
     "class_level": 1,
     "numbers": [],
     "excludes": [],
-    "option": "volsh_familiar"
+    "option": "volsh_familiar",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2232,7 +2305,9 @@
      }
     ],
     "excludes": [],
-    "option": "volsh_bond_book"
+    "option": "volsh_bond_book",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2261,7 +2336,9 @@
     "class_level": 1,
     "numbers": [],
     "excludes": [],
-    "option": "volsh_bond_book"
+    "option": "volsh_bond_book",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2305,7 +2382,9 @@
      }
     ],
     "excludes": [],
-    "option": "volsh_bond_book"
+    "option": "volsh_bond_book",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2334,7 +2413,9 @@
     "class_level": 1,
     "numbers": [],
     "excludes": [],
-    "option": "volsh_bond_book"
+    "option": "volsh_bond_book",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2371,7 +2452,9 @@
      }
     ],
     "excludes": [],
-    "option": "volsh_professionalism"
+    "option": "volsh_professionalism",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2400,7 +2483,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": "volsh_professionalism"
+    "option": "volsh_professionalism",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2429,7 +2514,9 @@
     "class_level": 0,
     "numbers": [],
     "excludes": [],
-    "option": "volsh_professionalism"
+    "option": "volsh_professionalism",
+    "choice_kind": "",
+    "choice": ""
    },
    {
     "_t": "Feat",
@@ -2501,7 +2588,9 @@
      }
     ],
     "excludes": [],
-    "option": "volsh_professionalism"
+    "option": "volsh_professionalism",
+    "choice_kind": "",
+    "choice": ""
    }
   ],
   "attacks": [],
@@ -3677,7 +3766,7 @@
           ],
           [
            "entry",
-           9
+           11
           ]
          ]
         },
@@ -3723,6 +3812,12 @@
       [
        "price",
        "free"
+      ],
+      [
+       "warnings",
+       [
+        3
+       ]
       ]
      ]
     },
@@ -3849,6 +3944,12 @@
       [
        "price",
        "free"
+      ],
+      [
+       "warnings",
+       [
+        3
+       ]
       ]
      ]
     },
@@ -4118,6 +4219,12 @@
       [
        "price",
        "free"
+      ],
+      [
+       "warnings",
+       [
+        3
+       ]
       ]
      ]
     },
@@ -4682,6 +4789,29 @@
    {
     "_t": "LogEntry",
     "seq": 30,
+    "command": "set_ability_choice",
+    "kind": "other",
+    "params": {
+     "_dict": [
+      [
+       "fid",
+       "volsh_familiar_2"
+      ],
+      [
+       "value",
+       "craft_3:\u043a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f"
+      ]
+     ]
+    },
+    "result": {
+     "_dict": []
+    },
+    "round": 0,
+    "at": ""
+   },
+   {
+    "_t": "LogEntry",
+    "seq": 31,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4713,7 +4843,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 31,
+    "seq": 32,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4745,7 +4875,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 32,
+    "seq": 33,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4777,7 +4907,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 33,
+    "seq": 34,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4809,7 +4939,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 34,
+    "seq": 35,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4841,7 +4971,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 35,
+    "seq": 36,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4873,7 +5003,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 36,
+    "seq": 37,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4905,7 +5035,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 37,
+    "seq": 38,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4937,7 +5067,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 38,
+    "seq": 39,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -4969,7 +5099,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 39,
+    "seq": 40,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5001,7 +5131,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 40,
+    "seq": 41,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5033,7 +5163,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 41,
+    "seq": 42,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5065,7 +5195,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 42,
+    "seq": 43,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5097,7 +5227,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 43,
+    "seq": 44,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5129,7 +5259,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 44,
+    "seq": 45,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5161,7 +5291,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 45,
+    "seq": 46,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5193,7 +5323,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 46,
+    "seq": 47,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5225,7 +5355,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 47,
+    "seq": 48,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5257,7 +5387,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 48,
+    "seq": 49,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5289,7 +5419,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 49,
+    "seq": 50,
     "command": "learn_spell",
     "kind": "purchase",
     "params": {
@@ -5321,7 +5451,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 50,
+    "seq": 51,
     "command": "buy_combat_basics",
     "kind": "purchase",
     "params": {
@@ -5345,7 +5475,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 51,
+    "seq": 52,
     "command": "buy_skill_rank",
     "kind": "purchase",
     "params": {
@@ -5369,7 +5499,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 52,
+    "seq": 53,
     "command": "buy_skill_rank",
     "kind": "purchase",
     "params": {
@@ -5393,7 +5523,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 53,
+    "seq": 54,
     "command": "buy_skill_rank",
     "kind": "purchase",
     "params": {
@@ -5417,7 +5547,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 54,
+    "seq": 55,
     "command": "add_entry",
     "kind": "edit",
     "params": {
@@ -5445,7 +5575,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 55,
+    "seq": 56,
     "command": "add_entry",
     "kind": "edit",
     "params": {
@@ -5473,7 +5603,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 56,
+    "seq": 57,
     "command": "add_entry",
     "kind": "edit",
     "params": {
@@ -5501,7 +5631,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 57,
+    "seq": 58,
     "command": "edit_sheet",
     "kind": "edit",
     "params": {
@@ -5520,7 +5650,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 58,
+    "seq": 59,
     "command": "long_rest",
     "kind": "rest",
     "params": {
@@ -5533,7 +5663,7 @@
     "at": ""
    }
   ],
-  "log_seq": 58,
+  "log_seq": 59,
   "combat_round": 0,
   "iterative_count": 0,
   "class_id": "volshebnik",

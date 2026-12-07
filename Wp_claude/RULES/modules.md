@@ -41,6 +41,7 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
 - Exhaustion: the balance max is shown as "энергия". It does NOT regenerate after combat; a short rest gives +1 (not
   above the natural max); 1 BP restores it to max (constants mechanics.energy_short_rest, mechanics.energy_bp_cost).
   Built reading (Q351): the combat hits that lower the balance max (the homerule cap) stay lost after the combat.
+  Owner (package 48, Q351): "Длинный полностью регенит все": the long rest restores the energy fully (lost 0).
   Example: max 4 (BP 1 + bonus 3), two hits -> 2 after combat (Классик: 4 again); short rest -> 3; 1 BP -> lost 0,
   max 0 + 0 + 3 = 3 (the spent BP is part of the max, rest.md).
 - Not built: the pursuit counter. Narrative only: level-up ritual, loot identification, merchants, clan help.

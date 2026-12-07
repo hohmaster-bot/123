@@ -203,8 +203,10 @@ def context(ch):
 def feat_bonuses(ch, ctx=None):
     """Feat effects: permanent while the feat is owned (package 11 D); a stance feat's effects only while
     it is the active stance (package 12, Q74)."""
+    from wp.model import ability_choice as ach       # package 48: effects on the target the player chose
     ctx = context(ch) if ctx is None else ctx
-    return tuple(e.as_bonus(f.title or f.fid, ctx) for f in ch.feats if stv.feat_applies(ch, f) for e in f.effects)
+    return tuple(e.as_bonus(f.title or f.fid, ctx) for f in ch.feats if stv.feat_applies(ch, f)
+                 for e in ach.effects(f))
 
 
 def effect_bonuses(ch, ctx=None):
