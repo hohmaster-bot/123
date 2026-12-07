@@ -151,10 +151,7 @@
    "log"
   ],
   "buy_professionalism": [
-   "skills",
-   "training",
-   "class",
-   "log"
+   "all"
   ],
   "buy_reaction": [
    "combat",
@@ -540,6 +537,9 @@
    "log"
   ],
   "set_ability_choice": [
+   "all"
+  ],
+  "use_active": [
    "all"
   ],
   "set_bab_override": [

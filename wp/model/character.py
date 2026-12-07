@@ -311,6 +311,8 @@ class Feat:
                                        # (an approach, a school ...): every ability of one option counts once in its group
     choice_kind: str = ""              # package 48: what the player chooses for the ability ("skill"; "" = nothing)
     choice: str = ""                   # package 48: the pick (a skill name): effects "skill:@choice" aim at it
+    choice_tier: str = ""              # package 49 (Q365): the tier the chosen skill counts as ("specialized")
+    actives: Tuple[Any, ...] = ()      # package 49 (D-C3): ClassActive panel buttons (wp/model/class_types.py)
 
 
 @dataclass(frozen=True)

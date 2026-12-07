@@ -147,7 +147,8 @@
    {"name": "text", "type": "str"}, {"name": "spells_known", "type": "dict"}
   ],
   "packs": [
-   {"name": "pack_kind", "type": "str", "required": true, "allowed": ["race", "class_level", "class_option"]}, {"name": "entries", "type": "list", "required": true}, {"name": "name_en", "type": "str"}
+   {"name": "pack_kind", "type": "str", "required": true, "allowed": ["race", "class_level", "class_option", "class_prof"]}, {"name": "entries", "type": "list", "required": true}, {"name": "name_en", "type": "str"},
+   {"name": "class", "type": "str"}, {"name": "number", "type": "int"}, {"name": "reminder", "type": "str"}
   ],
   "race_abilities": [
    {"name": "race", "type": "str", "required": true}, {"name": "ability_id", "type": "str"}, {"name": "name_en", "type": "str"},
@@ -166,7 +167,9 @@
    {"name": "level", "type": "int"}, {"name": "group", "type": "str"}, {"name": "pick", "type": "str"},
    {"name": "min_level", "type": "int"}, {"name": "numbers", "type": "list"},
    {"name": "excludes", "type": "list"}, {"name": "option", "type": "str"}, {"name": "repeatable", "type": "bool"},
-   {"name": "choice", "type": "str"}
+   {"name": "choice", "type": "str"},
+   {"name": "choice_tier", "type": "str", "allowed": ["", "advanced", "specialized"]},
+   {"name": "actives", "type": "list"}
   ],
   "trainings": [
    {"name": "module", "type": "str", "required": true}, {"name": "price", "type": "any", "required": true},

@@ -39,13 +39,14 @@ def buy_skill_rank(ch, name="", target=None, source=tr.TRAINING):
     i = next((k for k, s in enumerate(skills) if s.name == name), None)
     if i is None:
         raise CommandError("no skill %r" % (name,), "no_skill", values=(name,))
-    s = skills[i]
+    from wp.model import ability_choice as ach
+    s = replace(skills[i], tier=ach.skills(ch)[i].tier)      # package 49 (Q365): the counted tier
     have = sk.effective_ranks(s, ch.level)
     target = have + 1 if target is None else int(target)
     if target <= have:
         raise CommandError("%s already has rank %d" % (name, have), "already_has_rank", values=(name, have))
     cost = sk.ranks_cost(s.tier, have, target, ch.level)
-    skills[i] = replace(s, ranks=target)
+    skills[i] = replace(skills[i], ranks=target)
     new = replace(ch, skills=tuple(skills), training=_pay(ch, cost, source))
     return commit(new, "buy_skill_rank", "%s rank %d -> %d for %d" % (name, have, target, cost), {"cost": cost})
 

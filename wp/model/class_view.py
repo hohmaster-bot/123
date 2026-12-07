@@ -72,6 +72,8 @@ def warnings(ch):
                 out.append(("excludes", f.fid, x))
     from wp.model import ability_choice as ach
     out += [("choice_needed", fid, kind) for fid, kind in ach.missing(ch)]
+    if ch.professionalism > ch.level:        # package 49: professionalism by number warns above the level
+        out.append(("prof_over_level", ch.professionalism, ch.level))
     return tuple(out)
 
 

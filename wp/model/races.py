@@ -64,6 +64,15 @@ def _numbers(a):
                  for n in a.get("numbers", ()))
 
 
+def _actives(a):
+    """The panel buttons of a class ability (package 49, D-C3): ClassActive records."""
+    from wp.model.class_types import ClassActive
+    return tuple(ClassActive(x["id"], x.get("name", x["id"]), x.get("text", ""), str(x.get("spend", "")),
+                             str(x.get("drop_status", "")), int(x.get("set_overload", -1)),
+                             str(x.get("add_status", "")), tuple(x.get("hover", ())))
+                 for x in a.get("actives", ()))
+
+
 def ability_feat(rid, a, source=None):
     """The feat of a race ability; package 45: a class ability too (source class:<id>, with its choice group, pick
     hint, minimum level, class level and formula numbers)."""
@@ -73,7 +82,8 @@ def ability_feat(rid, a, source=None):
                 rerolls=rr.from_data(a.get("rerolls")), type_tags=tuple(a.get("type_tags", ())),
                 group=str(a.get("group", "")), pick=str(a.get("pick", "")), min_level=int(a.get("min_level", 0)),
                 class_level=int(a.get("level", 0)), numbers=_numbers(a), excludes=tuple(a.get("excludes", ())),
-                option=str(a.get("option", "")), choice_kind=str(a.get("choice", "")))
+                option=str(a.get("option", "")), choice_kind=str(a.get("choice", "")),
+                choice_tier=str(a.get("choice_tier", "")), actives=_actives(a))
 
 
 def _status(rid, d, source=None):
@@ -85,7 +95,7 @@ def _status(rid, d, source=None):
                   source=source or source_of(rid),
                   duration=d.get("duration", "infinite"), note=d.get("text", ""), triggers=_triggers(d),
                   charges=Pool(int(charges), int(charges)) if charges else None,
-                  rerolls=rr.from_data(d.get("rerolls")), **extra)
+                  rerolls=rr.from_data(d.get("rerolls")), tags=tuple(str(t) for t in d.get("tags", ())), **extra)
 
 
 def _pool(rid, p, source=None):

@@ -335,18 +335,6 @@
    ]
   },
   {
-   "id": "volsh_professionalism",
-   "name": "Волшебник: профессионализм",
-   "name_en": "Volshebnik: professionalism",
-   "pack_kind": "class_option",
-   "entries": [
-    "class_abilities:volsh_prof_spells",
-    "class_abilities:volsh_prof_science",
-    "class_abilities:volsh_prof_field_control",
-    "class_abilities:volsh_tower"
-   ]
-  },
-  {
    "id": "koldun_eastern",
    "name": "Восточный колдун",
    "name_en": "Eastern koldun",
@@ -358,6 +346,132 @@
     "class_abilities:koldun_eastern_no_contact",
     "class_abilities:koldun_eastern_storm"
    ]
+  },
+  {
+   "id": "volsh_prof_1",
+   "name": "Профессионализм Волшебник 1",
+   "name_en": "Professionalism Volshebnik 1",
+   "pack_kind": "class_prof",
+   "class": "volshebnik",
+   "number": 1,
+   "entries": [
+    "class_abilities:volsh_prof_spells",
+    "class_abilities:volsh_prof_science",
+    "class_abilities:volsh_prof_field_control"
+   ],
+   "reminder": "Профессионализм 1: выучите одно заклинание Вашего максимального круга («Каждый раз, когда Вы берете профессионализм, Вы изучаете одно заклинание Вашего максимального круга»)."
+  },
+  {
+   "id": "volsh_prof_2",
+   "name": "Профессионализм Волшебник 2",
+   "name_en": "Professionalism Volshebnik 2",
+   "pack_kind": "class_prof",
+   "class": "volshebnik",
+   "number": 2,
+   "entries": [
+    "class_abilities:volsh_tower"
+   ],
+   "reminder": "Профессионализм 2: выучите одно заклинание Вашего максимального круга («Каждый раз, когда Вы берете профессионализм, Вы изучаете одно заклинание Вашего максимального круга»)."
+  },
+  {
+   "id": "volsh_prof_3",
+   "name": "Профессионализм Волшебник 3",
+   "name_en": "Professionalism Volshebnik 3",
+   "pack_kind": "class_prof",
+   "class": "volshebnik",
+   "number": 3,
+   "entries": [],
+   "reminder": "Профессионализм 3: выучите одно заклинание Вашего максимального круга («Каждый раз, когда Вы берете профессионализм, Вы изучаете одно заклинание Вашего максимального круга»)."
+  },
+  {
+   "id": "volsh_prof_4",
+   "name": "Профессионализм Волшебник 4",
+   "name_en": "Professionalism Volshebnik 4",
+   "pack_kind": "class_prof",
+   "class": "volshebnik",
+   "number": 4,
+   "entries": [],
+   "reminder": "Профессионализм 4: выучите одно заклинание Вашего максимального круга («Каждый раз, когда Вы берете профессионализм, Вы изучаете одно заклинание Вашего максимального круга»)."
+  },
+  {
+   "id": "volsh_prof_5",
+   "name": "Профессионализм Волшебник 5",
+   "name_en": "Professionalism Volshebnik 5",
+   "pack_kind": "class_prof",
+   "class": "volshebnik",
+   "number": 5,
+   "entries": [],
+   "reminder": "Профессионализм 5: выучите одно заклинание Вашего максимального круга («Каждый раз, когда Вы берете профессионализм, Вы изучаете одно заклинание Вашего максимального круга»)."
+  },
+  {
+   "id": "volsh_prof_6",
+   "name": "Профессионализм Волшебник 6",
+   "name_en": "Professionalism Volshebnik 6",
+   "pack_kind": "class_prof",
+   "class": "volshebnik",
+   "number": 6,
+   "entries": [],
+   "reminder": "Профессионализм 6: выучите одно заклинание Вашего максимального круга («Каждый раз, когда Вы берете профессионализм, Вы изучаете одно заклинание Вашего максимального круга»)."
+  },
+  {
+   "id": "koldun_prof_1",
+   "name": "Профессионализм Колдун 1",
+   "name_en": "Professionalism Koldun 1",
+   "pack_kind": "class_prof",
+   "class": "koldun",
+   "number": 1,
+   "entries": [],
+   "reminder": "Профессионализм 1: «Вы получаете 2 продвинутых навыка. Вы распределяете 1 ранг по своим специализированным или продвинутым навыкам. Вы получаете 1 заклинание Вашего высшего круга.» Нечетный: «повысьте КС Ваших заклинаний на 1» (число КС заклинаний считается само)."
+  },
+  {
+   "id": "koldun_prof_2",
+   "name": "Профессионализм Колдун 2",
+   "name_en": "Professionalism Koldun 2",
+   "pack_kind": "class_prof",
+   "class": "koldun",
+   "number": 2,
+   "entries": [],
+   "reminder": "Профессионализм 2: «Вы получаете 2 продвинутых навыка. Вы распределяете 1 ранг по своим специализированным или продвинутым навыкам. Вы получаете 1 заклинание Вашего высшего круга.» Четный: «выучите заклинание на круг выше Вашего возможного»."
+  },
+  {
+   "id": "koldun_prof_3",
+   "name": "Профессионализм Колдун 3",
+   "name_en": "Professionalism Koldun 3",
+   "pack_kind": "class_prof",
+   "class": "koldun",
+   "number": 3,
+   "entries": [],
+   "reminder": "Профессионализм 3: «Вы получаете 2 продвинутых навыка. Вы распределяете 1 ранг по своим специализированным или продвинутым навыкам. Вы получаете 1 заклинание Вашего высшего круга.» Нечетный: «повысьте КС Ваших заклинаний на 1» (число КС заклинаний считается само)."
+  },
+  {
+   "id": "koldun_prof_4",
+   "name": "Профессионализм Колдун 4",
+   "name_en": "Professionalism Koldun 4",
+   "pack_kind": "class_prof",
+   "class": "koldun",
+   "number": 4,
+   "entries": [],
+   "reminder": "Профессионализм 4: «Вы получаете 2 продвинутых навыка. Вы распределяете 1 ранг по своим специализированным или продвинутым навыкам. Вы получаете 1 заклинание Вашего высшего круга.» Четный: «выучите заклинание на круг выше Вашего возможного»."
+  },
+  {
+   "id": "koldun_prof_5",
+   "name": "Профессионализм Колдун 5",
+   "name_en": "Professionalism Koldun 5",
+   "pack_kind": "class_prof",
+   "class": "koldun",
+   "number": 5,
+   "entries": [],
+   "reminder": "Профессионализм 5: «Вы получаете 2 продвинутых навыка. Вы распределяете 1 ранг по своим специализированным или продвинутым навыкам. Вы получаете 1 заклинание Вашего высшего круга.» Нечетный: «повысьте КС Ваших заклинаний на 1» (число КС заклинаний считается само)."
+  },
+  {
+   "id": "koldun_prof_6",
+   "name": "Профессионализм Колдун 6",
+   "name_en": "Professionalism Koldun 6",
+   "pack_kind": "class_prof",
+   "class": "koldun",
+   "number": 6,
+   "entries": [],
+   "reminder": "Профессионализм 6: «Вы получаете 2 продвинутых навыка. Вы распределяете 1 ранг по своим специализированным или продвинутым навыкам. Вы получаете 1 заклинание Вашего высшего круга.» Четный: «выучите заклинание на круг выше Вашего возможного»."
   }
  ]
 }

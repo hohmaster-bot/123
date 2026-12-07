@@ -50,6 +50,104 @@
     }
    ],
    "ilvl": 1
+  },
+  {
+   "id": "volsh_tower_source",
+   "name": "Башня волшебника: Магический источник (1)",
+   "kind": "misc",
+   "base_buff": true,
+   "base_slot_cost": 1
+  },
+  {
+   "id": "volsh_tower_field",
+   "name": "Башня волшебника: Магическое поле (1)",
+   "kind": "misc",
+   "base_buff": true,
+   "base_slot_cost": 1
+  },
+  {
+   "id": "volsh_tower_lab",
+   "name": "Башня волшебника: Магическая лаборатория (1)",
+   "kind": "misc",
+   "base_buff": true,
+   "base_slot_cost": 1,
+   "effects_off": [
+    {
+     "target": "skill:linguistics",
+     "value": 1
+    },
+    {
+     "target": "skill:magic_devices",
+     "value": 1
+    },
+    {
+     "target": "skill:magic_art",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "volsh_tower_library",
+   "name": "Башня волшебника: Магическая библиотека (1)",
+   "kind": "misc",
+   "base_buff": true,
+   "base_slot_cost": 1
+  },
+  {
+   "id": "volsh_tower_battle",
+   "name": "Башня волшебника: Боевая магия (1)",
+   "kind": "misc",
+   "base_buff": true,
+   "base_slot_cost": 1
+  },
+  {
+   "id": "volsh_tower_gold",
+   "name": "Башня волшебника: Золотая магия (3)",
+   "kind": "misc",
+   "base_buff": true,
+   "base_slot_cost": 3,
+   "rerolls": [
+    {
+     "id": "volsh_tower_gold",
+     "name": "Золотая магия: переброс (раз в сессию)",
+     "charges": 1,
+     "recharge": "manual"
+    }
+   ]
+  },
+  {
+   "id": "volsh_tower_silver",
+   "name": "Башня волшебника: Серебряная магия (2)",
+   "kind": "misc",
+   "base_buff": true,
+   "base_slot_cost": 2,
+   "effects_off": [
+    {
+     "target": "save",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "volsh_tower_bronze",
+   "name": "Башня волшебника: Бронзовая магия (1)",
+   "kind": "misc",
+   "base_buff": true,
+   "base_slot_cost": 1
+  },
+  {
+   "id": "volsh_tower_secret",
+   "name": "Башня волшебника: Магический секрет (4)",
+   "kind": "misc",
+   "base_buff": true,
+   "base_slot_cost": 4
+  },
+  {
+   "id": "volsh_tower_maze",
+   "name": "Башня волшебника: Лабиринт (2)",
+   "kind": "misc",
+   "base_buff": true,
+   "base_slot_cost": 2
   }
  ]
 }

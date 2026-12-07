@@ -322,6 +322,8 @@ def tick(ch, reductions=None):
         new = replace(new, balance_cap_hits=new.balance_cap_hits + rep.cap_hits)
     from wp.model import summons
     new, ended = summons.tick(new)                             # summons lifetime (package 48, RULES/summons.md)
+    from wp.model import actives
+    new = actives.drop_marks(new)                              # package 49: the field mark drops at overload 0
     return commit(new, "tick", "balance +%d, dot %d, heal %d, expired %s" % (
         rep.balance_gained, rep.dot_damage, rep.healed, ",".join(rep.expired + ended) or "-"),
         {"report": rep, "dice": rep.rolls, "summons_ended": ended})

@@ -188,13 +188,15 @@ def promote_skill(ch, name="", to_tier=sk.ADVANCED, source=tr.TRAINING):
     specialized); normal -> specialized pays both (skills.md)."""
     if to_tier not in (sk.ADVANCED, sk.SPECIALIZED):
         raise CommandError("to_tier must be advanced or specialized", "tier_must_advanced_specialized")
-    s = next((x for x in ch.skills if x.name == name), None)
+    from wp.model import ability_choice as ach
+    counted = ach.skills(ch)                 # package 49 (Q365): a counted tier is held (and counts as "other")
+    s = next((x for x in counted if x.name == name), None)
     if s is None:
         raise CommandError("no skill %r" % (name,), "no_skill", values=(name,))
     if sk.TIERS.index(to_tier) <= sk.TIERS.index(s.tier):
         raise CommandError("%s is already %s" % (name, s.tier), "already_promoted", values=(name, s.tier))
     try:
-        cost = sk.tier_cost(ch.skills, name, to_tier)
+        cost = sk.tier_cost(counted, name, to_tier)
     except ValueError as e:
         raise CommandError(str(e), "rule_refused")
     skills = tuple(replace(x, tier=to_tier) if x.name == name else x for x in ch.skills)
@@ -202,24 +204,43 @@ def promote_skill(ch, name="", to_tier=sk.ADVANCED, source=tr.TRAINING):
     return commit(new, "promote_skill", "%s -> %s for %d" % (name, to_tier, cost), {"cost": cost})
 
 
+def _prof_pack(class_id, n):
+    """(pack, entries, grants) of the shipped professionalism pack of a class and number (package 49)."""
+    from wp.catalog import packs
+    from wp.catalog import store as cs
+    cat = cs.load_shipped(packs.KIND)
+    for e in (cat.entries if cat else ()):
+        if e.get("pack_kind") == "class_prof" and e.get("class") == class_id and int(e.get("number", 0)) == n:
+            p = packs.params(e, packs.shipped_get())
+            return p["pack"], p["entries"], p["grants"]
+    return {"id": "%s_prof_%d" % (class_id, n), "pack_kind": "class_prof", "class": class_id, "number": n}, (), ()
+
+
 @command
-def buy_professionalism(ch, skills=(), class_skill_points=0, source=tr.TRAINING):
+def buy_professionalism(ch, skills=(), class_skill_points=0, source=tr.TRAINING, pack=None, entries=(), grants=()):
     """Professionalism 300 (training.md, Q29): 1 / 2 / 3 / 4 class skills become specialized for classes with 2+ / 4+ /
     6+ / 8+ skill points; only for classes WITHOUT their own professionalism (not checkable yet: no class data,
     Q104). Package 45 (owner Q105): bought at most <character level> times (Character.professionalism counts them).
     Package 46 (owner Q337: no class skill lists in the classes): the chosen skills are any skills. A class with its own
     professionalism (package 45, assumption Q333): the purchase takes no skills (the class text says what it gives;
-    its numbers read the count `professionalism`) and costs the same constant."""
+    its numbers read the count `professionalism`) and costs the same constant.
+    Package 49 (owner): a class with its own professionalism buys BY NUMBER: the same code path as Buy of the pack
+    "Professionalizm <Klass> N" of number count + 1 (pack_cmds.prof_take: the abilities of that number, the reminder,
+    warnings instead of refusals, also above the level); pack / entries may be given by the Session, else the
+    shipped pack of the class and number is used (none: the count and the price only)."""
+    if klass.own_professionalism(ch) and not tuple(skills):
+        from wp.commands import pack_cmds
+        if not pack:
+            pack, entries, grants = _prof_pack(ch.class_id, ch.professionalism + 1)
+        new, info = pack_cmds.prof_take(ch, pack, entries, grants, True, source)
+        return commit(new, "buy_professionalism", "professionalism %d (class %s)" % (new.professionalism, ch.class_id),
+                      info)
     if ch.professionalism + 1 > ch.level:
         raise CommandError("professionalism %d of %d (the character level)" % (ch.professionalism, ch.level),
                            "professionalism_limit", values=(ch.professionalism, ch.level))
-    if klass.own_professionalism(ch):
-        if tuple(skills):
-            raise CommandError("the class has its own professionalism", "class_own_professionalism",
-                               values=(ch.class_id,))
-        new = replace(ch, professionalism=ch.professionalism + 1, training=_pay(ch, tr.PROFESSIONALISM_COST, source))
-        return commit(new, "buy_professionalism", "professionalism %d (class %s)" % (new.professionalism, ch.class_id),
-                      {"cost": tr.PROFESSIONALISM_COST, "count": new.professionalism})
+    if klass.own_professionalism(ch):      # with skills (without them: prof_take above)
+        raise CommandError("the class has its own professionalism", "class_own_professionalism",
+                           values=(ch.class_id,))
     n = tr.professionalism_skills(class_skill_points)
     if n == 0:
         raise CommandError("professionalism needs a class with at least 2 skill points", "professionalism_needs_class_least")

@@ -119,7 +119,7 @@ class StatusesBlock(_Scroll):
             bar.addWidget(b)
         bar.addStretch(1)
         self.box.insertLayout(0, bar)
-        self.entries, self.rows = (), {}
+        self.entries, self.rows, self.summons, self.summon_rows = (), {}, (), {}
 
     def _filter_clicked(self):
         return self.set_mode(self.sender().property("mode"))
@@ -130,7 +130,9 @@ class StatusesBlock(_Scroll):
 
     def _read(self):
         if self.session.character is not None:
-            self.entries = tuple(self.session.view("statuses")["container"].entries)
+            st = self.session.view("statuses")
+            self.entries = tuple(st["container"].entries)
+            self.summons = tuple(st.get("summons", ()))
 
     def shown(self):
         return [e.eid for e in cl.filter_entries(self.entries, self.mode)]
@@ -190,7 +192,21 @@ class StatusesBlock(_Scroll):
                 name.setToolTip(tlg.link_tooltip(self.session.view("links"), "status:" + e.eid, tr, danger, base))
             self.rows[e.eid] = widgets
             self.list.addLayout(row)
+        self._summons(tr)
         self.list.addStretch(1)
+
+    def _summons(self, tr):
+        """Package 49 audit (owner 2026-11-26, RULES/summons.md): an ACTIVE creature in the statuses block: "Prizyv X
+        (N raundov)" with rounds, else "Prizyv X"; HP 0 or below is shown red (never removed)."""
+        self.summon_rows = {}
+        for cid, name, left, active, down in self.summons:
+            if not active:
+                continue
+            key = "statuses.summon_rounds" if left is not None else "statuses.summon"
+            lab = QLabel(tr(key, name=name, n=left))
+            lab.setObjectName("danger" if down else "muted")
+            self.summon_rows[cid] = lab
+            self.list.addWidget(lab)
 
     def toggle(self, sid, active):
         return self.run("remove_status" if active else "activate_status", sid=sid)
@@ -261,12 +277,24 @@ def action_label(tr, action, target, amount):
     return tr("trigger.action." + action, target=target, amount=amount)
 
 
+def active_tip(tr, hover):
+    """Package 49 (owner D-C3: "navesti myshkoj i uvidet' KS, uron tekushchij"): the live numbers of an active."""
+    lines = ["%s: %s" % (name, value) for name, value in hover.get("numbers", ())]
+    if hover.get("charges") is not None:
+        left, mx = hover["charges"]
+        lines.append(tr("actives.charges", left=left, max=mx))
+    if hover.get("refused"):
+        lines.append(tr("reason." + hover["refused"], values=tuple(hover.get("values", ()))))
+    return "\n".join(lines)
+
+
 class RemindersBlock(_Scroll):
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell, inline=True)
         self.reads = tuple(self.reads) + ("reminders", "statuses")
-        self.data = {"standing": (), "notes": (), "triggers": ()}
+        self.data = {"standing": (), "notes": (), "triggers": (), "actives": ()}
         self.trigger_rows = {}
+        self.active_buttons = {}
 
     def _read(self):
         if self.session.character is not None:
@@ -317,8 +345,22 @@ class RemindersBlock(_Scroll):
             widgets["handled"] = done
             self.trigger_rows[nid] = widgets
             self.list.addWidget(row)
-        if not (self.data["standing"] or self.data["notes"] or self.data.get("triggers")):
+        self._actives(tr)
+        if not (self.data["standing"] or self.data["notes"] or self.data.get("triggers") or self.data.get("actives")):
             lab = QLabel(tr("reminders.empty"))
             lab.setObjectName("muted")
             self.list.addWidget(lab)
         self.list.addStretch(1)
+
+    def _actives(self, tr):
+        """Package 49 (D-C3): one button per class ability active; the hover shows its live numbers."""
+        self.active_buttons = {}
+        for fid, aid, name, text, hover in self.data.get("actives", ()):
+            b = QPushButton(name)
+            b.setObjectName("small")
+            tip = active_tip(tr, hover)
+            b.setToolTip((text + "\n" + tip).strip() if text else tip)
+            b.setEnabled(not hover.get("refused"))
+            b.clicked.connect(lambda _=False, f=fid, a=aid: self.run("use_active", fid=f, aid=a))
+            self.active_buttons[(fid, aid)] = b
+            self.list.addWidget(b)

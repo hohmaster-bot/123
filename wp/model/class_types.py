@@ -69,3 +69,23 @@ class SpellDamage:
     range: str = ""                    # feet as text ("100") or a text ("touch")
     save: str = "none"                 # fort / ref / will / none
     save_effect: str = ""
+
+
+@dataclass(frozen=True)
+class ClassActive:
+    """An ACTIVE of a class ability (package 49, owner D-C3: "Esli eto aktivka, to ee nuzhno vynesti na panel' i imet'
+    vozmozhnost' navesti myshkoj i uvidet' KS, uron tekushchij i tak dalee"): a panel button (command use_active) whose
+    hover shows the live numbers. It does only what its data says, in this order:
+    spend: "feat:<id>" (one charge of that ability's usage; refused at 0) or "" (nothing spent);
+    drop_status: a status id switched off (the field mark of a one-shot school ability, kind (b));
+    set_overload: the overload becomes this number (-1 = unchanged);
+    add_status: a status id switched on for its own duration (the ability's own effect, kind (b));
+    hover: the number ids of the ability shown on hover (with the charges of `spend`)."""
+    aid: str
+    name: str = ""
+    text: str = ""
+    spend: str = ""
+    drop_status: str = ""
+    set_overload: int = -1
+    add_status: str = ""
+    hover: Tuple[str, ...] = ()

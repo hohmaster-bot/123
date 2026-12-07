@@ -8,6 +8,10 @@ the player's pick (Feat.choice, a skill name of the character) as base data; the
 - missing(ch): ((feat id, kind), ...) of the abilities whose choice is still empty (the class view warns
   "choice_needed"; the app warns, never blocks).
 The command set_ability_choice(fid, value) stores the pick (wp/commands/class_cmds.py).
+Package 49 (owner, Q365 was a bug: the familiar skill "pozvolyaet schitat' ego specializirovannym i prodvinutym"): an
+ability may say that the chosen skill COUNTS as a tier (entry field "choice_tier": "specialized"; Feat.choice_tier).
+The stored skill tier never changes; skills(ch) gives the skills with the counted tier on read (the roll, the free
+ranks up to the level, the prices, the skills view).
 """
 from dataclasses import replace
 
@@ -27,3 +31,25 @@ def effects(f):
 
 def missing(ch):
     return tuple((f.fid, f.choice_kind) for f in ch.feats if f.choice_kind and not f.choice)
+
+
+def counted_tiers(ch):
+    """{skill name: tier} the chosen skills count as (the highest one when several abilities name a skill)."""
+    from wp.core import skills as sk
+    out = {}
+    for f in ch.feats:
+        tier = getattr(f, "choice_tier", "")
+        if f.choice_kind == "skill" and f.choice and tier in sk.TIERS:
+            if sk.TIERS.index(tier) > sk.TIERS.index(out.get(f.choice, sk.NORMAL)):
+                out[f.choice] = tier
+    return out
+
+
+def skills(ch):
+    """The skills of the character with the counted tiers (read side; the stored tier is never written)."""
+    from wp.core import skills as sk
+    tiers = counted_tiers(ch)
+    if not tiers:
+        return ch.skills
+    return tuple(replace(s, tier=tiers[s.name]) if s.name in tiers
+                 and sk.TIERS.index(tiers[s.name]) > sk.TIERS.index(s.tier) else s for s in ch.skills)

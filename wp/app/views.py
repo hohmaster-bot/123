@@ -140,7 +140,13 @@ def statuses(ch, session=None):
     from wp.model import trigger_view as tv
     return {"container": cv.container_view(ch), "active": al.active_list(ch), "favorites": scr.favorites(ch),
             "reminders": scr.reminders(ch), "triggers": tv.notes_view(ch), "manual_conditions": ch.manual_conditions,
-            "not_backed": links.not_backed(ch), "summons": summons_rows(ch)}
+            "not_backed": links.not_backed(ch), "summons": summons_rows(ch), "actives": _actives(ch)}
+
+
+def _actives(ch):
+    """Package 49 (owner D-C3): the class ability actives (panel buttons) with their live hover numbers."""
+    from wp.model import actives
+    return actives.rows(ch)
 
 
 def summons_rows(ch):
@@ -157,7 +163,8 @@ def summons(ch, session=None):
 
 
 def skills(ch, session=None):
-    return tuple((s.name, s.tier, s.ranks, dv.skill_bonus(ch, s.name)) for s in ch.skills)
+    from wp.model import ability_choice as ach
+    return tuple((s.name, s.tier, s.ranks, dv.skill_bonus(ch, s.name)) for s in ach.skills(ch))
 
 
 def rest(ch, session=None):

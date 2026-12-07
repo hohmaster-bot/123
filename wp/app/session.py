@@ -112,7 +112,8 @@ class Session(object):
         ({"standing": ((key, values), ...), "notes": ((key, values), ...)})."""
         st = self.view("statuses") if self.character is not None else {}
         return {"standing": tuple(st.get("reminders", ())), "notes": tuple(self.notes),
-                "triggers": tuple(r for r in st.get("triggers", ()) if not r[-1])}    # unhandled notes (pkg 36)
+                "triggers": tuple(r for r in st.get("triggers", ()) if not r[-1]),    # unhandled notes (pkg 36)
+                "actives": tuple(st.get("actives", ()))}       # package 49 (D-C3): the panel buttons
 
     def dismiss_note(self, index):
         """Drop one one-shot reminder (or all with index None); subscribers get the topic "reminders"."""

@@ -268,7 +268,9 @@ def ac(ch, mode=acm.FRONT, from_shield_side=False, flank_drops_shield=True, shie
 # -------------------------------------------------------------------- skills
 
 def skill(ch, name):
-    for s in ch.skills:
+    """The skill with the tier it counts as (package 49, Q365: a familiar skill counts as specialized)."""
+    from wp.model import ability_choice as ach
+    for s in ach.skills(ch):
         if s.name == name:
             return s
     raise KeyError("no skill %r" % (name,))
