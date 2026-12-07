@@ -140,15 +140,15 @@
   ],
   "classes": [
    {"name": "hit_die", "type": "int"}, {"name": "bab_growth", "type": "str", "allowed": ["good", "medium", "poor"]},
-   {"name": "saves", "type": "dict"}, {"name": "class_skills", "type": "list"}, {"name": "spellbook", "type": "bool"},
+   {"name": "saves", "type": "dict"}, {"name": "spellbook", "type": "bool"},
    {"name": "divine", "type": "bool"}, {"name": "spell_failure_mode", "type": "str", "allowed": ["", "cancel", "zero_balance"]},
    {"name": "own_professionalism", "type": "bool"}, {"name": "notes", "type": "str"},
-   {"name": "typed_numbers", "type": "bool"}, {"name": "skill_points", "type": "str"}, {"name": "proficiency", "type": "str"},
+   {"name": "typed_numbers", "type": "bool"}, 
    {"name": "professionalism_text", "type": "str"}, {"name": "module", "type": "str"}, {"name": "name_en", "type": "str"},
    {"name": "text", "type": "str"}, {"name": "spells_known", "type": "dict"}
   ],
   "packs": [
-   {"name": "pack_kind", "type": "str", "required": true, "allowed": ["race", "class_level"]}, {"name": "entries", "type": "list", "required": true},
+   {"name": "pack_kind", "type": "str", "required": true, "allowed": ["race", "class_level", "class_option"]}, {"name": "entries", "type": "list", "required": true},
    {"name": "module", "type": "str"}, {"name": "name_en", "type": "str"}
   ],
   "race_abilities": [
@@ -168,7 +168,7 @@
    {"name": "statuses", "type": "list"}, {"name": "pools", "type": "list"}, {"name": "quirks", "type": "list"},
    {"name": "level", "type": "int"}, {"name": "group", "type": "str"}, {"name": "pick", "type": "str"},
    {"name": "min_level", "type": "int"}, {"name": "numbers", "type": "list"},
-   {"name": "excludes", "type": "list"}, {"name": "repeatable", "type": "bool"}
+   {"name": "excludes", "type": "list"}, {"name": "option", "type": "str"}, {"name": "repeatable", "type": "bool"}
   ],
   "trainings": [
    {"name": "module", "type": "str", "required": true}, {"name": "price", "type": "any", "required": true},

@@ -1,10 +1,12 @@
 """The class of the character (package 45, RULES/classes.md; owner D-C1, D-C2). Computed on read (D6).
 
-view(ch): the class entry the character took (name, hit die, skill points text, proficiency, professionalism text and
-count), its abilities (the feats with the source class:<id>, in the order taken, with their class level and choice
+view(ch): the class entry the character took (name, hit die, professionalism text and count; package 46, owner
+Q337: no class skills, proficiency or skill points), its abilities (the feats with the source class:<id>, in the order taken, with their class level and choice
 group), the formula numbers of those abilities (computed on the current sheet: level, stat modifiers, overload,
 professionalism, pool:<id> ...; a broken formula reads 0) and the warnings.
 warnings(ch): the app WARNS and never blocks (the GM polices it). Tuples of ids and numbers (journal safe):
+Package 46 (owner Q342 "rezh'"): an option is cut into single abilities (field option): a group counts OPTIONS, an option
+counts as taken when any of its abilities is taken.
 - ("group_over", group, taken, allowed): more options of a choice group than its pick hint allows at this level;
 - ("group_left", group, taken, allowed): fewer taken than allowed (a hint: N more may be picked);
 - ("below_level", ability id, min level, level): an option whose minimum level is above the character level;
@@ -37,13 +39,15 @@ def allowed(ch, pick):
 
 
 def groups(ch):
-    """{group: (taken, allowed)} of the class choice groups the character has options of."""
+    """{group: (taken, allowed)} of the class choice groups the character has options of (an option counts once;
+    a repeated copy <id>_<n> of an ability without an option counts as one more option)."""
     out = {}
     for f in class_feats(ch):
         if f.group:
-            taken, pick = out.get(f.group, (0, f.pick))
-            out[f.group] = (taken + 1, pick or f.pick)
-    return {g: (n, allowed(ch, p)) for g, (n, p) in out.items()}
+            taken, pick = out.get(f.group, (set(), f.pick))
+            taken.add(f.option or f.fid)
+            out[f.group] = (taken, pick or f.pick)
+    return {g: (len(n), allowed(ch, p)) for g, (n, p) in out.items()}
 
 
 def warnings(ch):
@@ -81,9 +85,9 @@ def numbers(ch):
 
 def view(ch):
     ci = klass.info(ch)
-    head = {} if ci is None else {"id": ci.cid, "name": ci.name, "hit_die": ci.hit_die, "skill_points": ci.skill_points,
-                                  "proficiency": ci.proficiency, "professionalism_text": ci.professionalism_text,
+    head = {} if ci is None else {"id": ci.cid, "name": ci.name, "hit_die": ci.hit_die,
+                                  "professionalism_text": ci.professionalism_text,
                                   "typed_numbers": ci.typed_numbers, "spellbook": ci.spellbook}
     return {"class": head, "professionalism": int(ch.professionalism),
-            "abilities": tuple((f.fid, f.title, f.class_level, f.group, f.text) for f in class_feats(ch)),
+            "abilities": tuple((f.fid, f.title, f.class_level, f.group, f.text, f.option) for f in class_feats(ch)),
             "groups": groups(ch), "numbers": numbers(ch), "warnings": warnings(ch)}

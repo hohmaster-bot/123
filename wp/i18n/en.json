@@ -628,7 +628,6 @@
  "reason.not_activated": "not activated: {values[0]}",
  "reason.not_allowed": "{values[0]}: this value is not allowed",
  "reason.not_app_setting": "{values[0]} is a {values[1]} setting: use the character command",
- "reason.not_class_skill": "not class skills: {values[0]}",
  "reason.not_consumable": "{values[0]} is not a consumable",
  "reason.not_enough_actions": "not enough actions: need {values[0]}, have {values[1]}",
  "reason.not_enough_attention_have": "not enough attention: have {values[0]}, spend {values[1]}",
@@ -1215,5 +1214,7 @@
  "rules.class.over_limit_spell_factor": "Spell price over the known limit (times)",
  "reason.abilities_incomplete": "The sheet must keep all six abilities: missing {values[0]}",
  "rules.class.over_limit_spell_factor.desc": "Koldun: a spell of a circle whose known spells reach the table number costs this many times more",
- "tabs_page.catalogs.pack_kind.class_level": "Class levels"
+ "tabs_page.catalogs.pack_kind.class_level": "Class levels",
+ "tabs_page.catalogs.pack_kind.class_option": "Class options",
+ "catalog.field.option": "Class option"
 }

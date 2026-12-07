@@ -32,12 +32,11 @@ def class_info(entry):
                            values=(entry.get("id", ""),))
     return ClassInfo(cid=entry["id"], name=entry.get("name", ""), hit_die=int(entry.get("hit_die", 0)),
                      bab_growth=entry.get("bab_growth", MEDIUM), saves=saves,
-                     class_skills=tuple(entry.get("class_skills", ())), spellbook=bool(entry.get("spellbook", False)),
+                     spellbook=bool(entry.get("spellbook", False)),
                      divine=bool(entry.get("divine", False)),
                      spell_failure_mode=entry.get("spell_failure_mode", ""),
                      own_professionalism=bool(entry.get("own_professionalism", False)), notes=entry.get("notes", ""),
                      typed_numbers=bool(entry.get("typed_numbers", False)),
-                     skill_points=str(entry.get("skill_points", "")), proficiency=str(entry.get("proficiency", "")),
                      professionalism_text=str(entry.get("professionalism_text", "")),
                      module=str(entry.get("module", "")),
                      spells_known={str(k): tuple(int(x) for x in v)

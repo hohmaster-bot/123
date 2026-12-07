@@ -84,6 +84,3 @@ def spells_known_limit(ch, circle):
     return int(row[int(circle)])
 
 
-def class_skills(ch):
-    ci = info(ch)
-    return ci.class_skills if ci is not None else None

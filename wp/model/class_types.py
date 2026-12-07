@@ -28,7 +28,6 @@ class ClassInfo:
     hit_die: int = 0                   # 0 = keep Character.hit_die
     bab_growth: str = MEDIUM           # good / medium / poor (factor table: constant class.bab_factor)
     saves: Dict[str, str] = field(default_factory=lambda: {"fort": POOR, "ref": POOR, "will": POOR})
-    class_skills: Tuple[str, ...] = ()     # skill ids (professionalism picks must be among them)
     spellbook: bool = False            # spells at half price by default (learn_spell)
     divine: bool = False               # divine caster: spell failure mode default zero_balance
     spell_failure_mode: str = ""       # "" = by the divine flag
@@ -36,8 +35,6 @@ class ClassInfo:
     notes: str = ""
     # package 45 (RULES/classes.md, owner D-C1): the class catalog of the owner texts
     typed_numbers: bool = False        # BAB / saves / mana are typed by the player (no level tables, D-C1)
-    skill_points: str = ""             # text formula, e.g. "2 + Int"
-    proficiency: str = ""              # weapon / armor proficiency text
     professionalism_text: str = ""     # the class professionalism text (its numbers are class numbers)
     module: str = ""
     spells_known: Dict[str, Tuple[int, ...]] = field(default_factory=dict)   # level -> known spells per circle 0..9

@@ -1006,5 +1006,7 @@
  "rules.class.over_limit_spell_factor": "Цена заклинания сверх лимита известных (раз)",
  "reason.abilities_incomplete": "У листа должны остаться все шесть характеристик: нет {values[0]}",
  "rules.class.over_limit_spell_factor.desc": "Колдун: заклинание круга, где известных уже столько, сколько в таблице, стоит дороже во столько раз",
- "tabs_page.catalogs.pack_kind.class_level": "Уровни классов"
+ "tabs_page.catalogs.pack_kind.class_level": "Уровни классов",
+ "tabs_page.catalogs.pack_kind.class_option": "Опции классов",
+ "catalog.field.option": "Опция класса"
 }

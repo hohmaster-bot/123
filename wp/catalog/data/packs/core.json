@@ -19,7 +19,6 @@
    "id": "koldun_1",
    "name": "Колдун, уровень 1 (база)",
    "name_en": "Koldun level 1 (base)",
-   "module": "core",
    "pack_kind": "class_level",
    "entries": [
     "classes:koldun",
@@ -32,7 +31,6 @@
    "id": "koldun_2",
    "name": "Колдун, уровень 2",
    "name_en": "Koldun level 2",
-   "module": "core",
    "pack_kind": "class_level",
    "entries": [
     "class_abilities:koldun_direct_contact"
@@ -42,7 +40,6 @@
    "id": "volshebnik_1",
    "name": "Волшебник, уровень 1 (база)",
    "name_en": "Volshebnik level 1 (base)",
-   "module": "core",
    "pack_kind": "class_level",
    "entries": [
     "classes:volshebnik",
@@ -54,12 +51,312 @@
    "id": "otstupnik_1",
    "name": "Отступник, уровень 1 (база)",
    "name_en": "Otstupnik level 1 (base)",
-   "module": "core",
    "pack_kind": "class_level",
    "entries": [
     "classes:otstupnik",
     "class_abilities:otst_spellcasting",
     "class_abilities:otst_unstable"
+   ]
+  },
+  {
+   "id": "koldun_tauma",
+   "name": "Тауматургия",
+   "name_en": "Thaumaturgy",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:koldun_tauma_shield",
+    "class_abilities:koldun_tauma_barrier"
+   ]
+  },
+  {
+   "id": "koldun_exo",
+   "name": "Экзомансия",
+   "name_en": "Exomancy",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:koldun_exo_charge",
+    "class_abilities:koldun_exo_echo"
+   ]
+  },
+  {
+   "id": "koldun_cerano",
+   "name": "Цераномансия",
+   "name_en": "Ceranomancy",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:koldun_cerano_front",
+    "class_abilities:koldun_cerano_cloud"
+   ]
+  },
+  {
+   "id": "koldun_pyro",
+   "name": "Пиромансия",
+   "name_en": "Pyromancy",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:koldun_pyro_spark",
+    "class_abilities:koldun_pyro_passion"
+   ]
+  },
+  {
+   "id": "koldun_geo",
+   "name": "Геомансия",
+   "name_en": "Geomancy",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:koldun_geo_armor",
+    "class_abilities:koldun_geo_sand"
+   ]
+  },
+  {
+   "id": "koldun_hydro",
+   "name": "Гидромансия",
+   "name_en": "Hydromancy",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:koldun_hydro_waves",
+    "class_abilities:koldun_hydro_fountain"
+   ]
+  },
+  {
+   "id": "koldun_thanato",
+   "name": "Танатропия",
+   "name_en": "Thanatropy",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:koldun_thanato_harvest",
+    "class_abilities:koldun_thanato_idol"
+   ]
+  },
+  {
+   "id": "koldun_sacro",
+   "name": "Сакромансия",
+   "name_en": "Sacromancy",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:koldun_sacro_tears",
+    "class_abilities:koldun_sacro_sacrifice"
+   ]
+  },
+  {
+   "id": "koldun_eldri",
+   "name": "Элдримансия",
+   "name_en": "Eldrimancy",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:koldun_eldri_hate",
+    "class_abilities:koldun_eldri_beast"
+   ]
+  },
+  {
+   "id": "volsh_bond_weapon",
+   "name": "Связь с предметом: оружие",
+   "name_en": "Bond item: weapon",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_bond_weapon",
+    "class_abilities:volsh_bond_weapon_1",
+    "class_abilities:volsh_bond_weapon_2",
+    "class_abilities:volsh_bond_weapon_3"
+   ]
+  },
+  {
+   "id": "volsh_bond_book",
+   "name": "Связь с предметом: книга заклинаний",
+   "name_en": "Bond item: spellbook",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_bond_book",
+    "class_abilities:volsh_bond_book_1",
+    "class_abilities:volsh_bond_book_2",
+    "class_abilities:volsh_bond_book_3"
+   ]
+  },
+  {
+   "id": "volsh_bond_jewelry",
+   "name": "Связь с предметом: бижутерия",
+   "name_en": "Bond item: jewelry",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_bond_jewelry",
+    "class_abilities:volsh_bond_jewelry_1",
+    "class_abilities:volsh_bond_jewelry_2",
+    "class_abilities:volsh_bond_jewelry_3"
+   ]
+  },
+  {
+   "id": "volsh_bond_staff",
+   "name": "Связь с предметом: посох или палочка",
+   "name_en": "Bond item: staff or wand",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_bond_staff",
+    "class_abilities:volsh_bond_staff_1",
+    "class_abilities:volsh_bond_staff_2",
+    "class_abilities:volsh_bond_staff_3"
+   ]
+  },
+  {
+   "id": "volsh_bond_armor",
+   "name": "Связь с предметом: доспех",
+   "name_en": "Bond item: armor",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_bond_armor",
+    "class_abilities:volsh_bond_armor_1",
+    "class_abilities:volsh_bond_armor_2",
+    "class_abilities:volsh_bond_armor_3"
+   ]
+  },
+  {
+   "id": "volsh_familiar",
+   "name": "Связь с существом: Фамильяр",
+   "name_en": "Bond creature: familiar",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_familiar",
+    "class_abilities:volsh_familiar_1",
+    "class_abilities:volsh_familiar_2",
+    "class_abilities:volsh_familiar_3"
+   ]
+  },
+  {
+   "id": "volsh_muse",
+   "name": "Связь с существом: Муза",
+   "name_en": "Bond creature: muse",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_muse",
+    "class_abilities:volsh_muse_1",
+    "class_abilities:volsh_muse_2",
+    "class_abilities:volsh_muse_3"
+   ]
+  },
+  {
+   "id": "volsh_avatar",
+   "name": "Связь с существом: Аватар",
+   "name_en": "Bond creature: avatar",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_avatar",
+    "class_abilities:volsh_avatar_1",
+    "class_abilities:volsh_avatar_2",
+    "class_abilities:volsh_avatar_3"
+   ]
+  },
+  {
+   "id": "volsh_school_abjuration",
+   "name": "Магическая школа: Отказ",
+   "name_en": "School: Abjuration",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_school_abjuration",
+    "class_abilities:volsh_school_abjuration_1",
+    "class_abilities:volsh_school_abjuration_2"
+   ]
+  },
+  {
+   "id": "volsh_school_conjuration",
+   "name": "Магическая школа: Призыв и создание",
+   "name_en": "School: Conjuration",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_school_conjuration",
+    "class_abilities:volsh_school_conjuration_1",
+    "class_abilities:volsh_school_conjuration_2",
+    "class_abilities:volsh_school_conjuration_3"
+   ]
+  },
+  {
+   "id": "volsh_school_divination",
+   "name": "Магическая школа: Прорицание",
+   "name_en": "School: Divination",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_school_divination",
+    "class_abilities:volsh_school_divination_1",
+    "class_abilities:volsh_school_divination_2"
+   ]
+  },
+  {
+   "id": "volsh_school_enchantment",
+   "name": "Магическая школа: Очарование",
+   "name_en": "School: Enchantment",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_school_enchantment",
+    "class_abilities:volsh_school_enchantment_1",
+    "class_abilities:volsh_school_enchantment_2"
+   ]
+  },
+  {
+   "id": "volsh_school_evocation",
+   "name": "Магическая школа: Боевая магия",
+   "name_en": "School: Evocation",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_school_evocation",
+    "class_abilities:volsh_school_evocation_1",
+    "class_abilities:volsh_school_evocation_2"
+   ]
+  },
+  {
+   "id": "volsh_school_illusion",
+   "name": "Магическая школа: Иллюзии",
+   "name_en": "School: Illusion",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_school_illusion",
+    "class_abilities:volsh_school_illusion_1",
+    "class_abilities:volsh_school_illusion_2"
+   ]
+  },
+  {
+   "id": "volsh_school_necromancy",
+   "name": "Магическая школа: Некромантия",
+   "name_en": "School: Necromancy",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_school_necromancy",
+    "class_abilities:volsh_school_necromancy_1",
+    "class_abilities:volsh_school_necromancy_2",
+    "class_abilities:volsh_school_necromancy_3"
+   ]
+  },
+  {
+   "id": "volsh_school_transmutation",
+   "name": "Магическая школа: Превращение",
+   "name_en": "School: Transmutation",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_school_transmutation",
+    "class_abilities:volsh_school_transmutation_1",
+    "class_abilities:volsh_school_transmutation_2"
+   ]
+  },
+  {
+   "id": "volsh_professionalism",
+   "name": "Волшебник: профессионализм",
+   "name_en": "Volshebnik: professionalism",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:volsh_prof_spells",
+    "class_abilities:volsh_prof_science",
+    "class_abilities:volsh_prof_field_control",
+    "class_abilities:volsh_tower"
+   ]
+  },
+  {
+   "id": "koldun_eastern",
+   "name": "Восточный колдун",
+   "name_en": "Eastern koldun",
+   "pack_kind": "class_option",
+   "entries": [
+    "class_abilities:koldun_eastern_blood",
+    "class_abilities:koldun_eastern_dispel",
+    "class_abilities:koldun_eastern_regen",
+    "class_abilities:koldun_eastern_no_contact",
+    "class_abilities:koldun_eastern_storm"
    ]
   }
  ]

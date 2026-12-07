@@ -305,6 +305,8 @@ class Feat:
     class_level: int = 0               # the class level that gives the ability (0 = not tied to a level)
     numbers: Tuple[ClassNumber, ...] = ()   # formula numbers the ability shows (approach DC ...)
     excludes: Tuple[str, ...] = ()     # abilities this one takes away (Vostochny koldun -> Pryamoy kontakt): warned
+    option: str = ""                   # package 46 (owner Q342 "rezh'"): the choice option the ability is cut from
+                                       # (an approach, a school ...): every ability of one option counts once in its group
 
 
 @dataclass(frozen=True)

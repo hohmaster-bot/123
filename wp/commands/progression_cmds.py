@@ -207,7 +207,7 @@ def buy_professionalism(ch, skills=(), class_skill_points=0, source=tr.TRAINING)
     """Professionalism 300 (training.md, Q29): 1 / 2 / 3 / 4 class skills become specialized for classes with 2+ / 4+ /
     6+ / 8+ skill points; only for classes WITHOUT their own professionalism (not checkable yet: no class data,
     Q104). Package 45 (owner Q105): bought at most <character level> times (Character.professionalism counts them).
-    With a class (package 25 B, closes Q104): every chosen skill must be in the class skill list. A class with its own
+    Package 46 (owner Q337: no class skill lists in the classes): the chosen skills are any skills. A class with its own
     professionalism (package 45, assumption Q333): the purchase takes no skills (the class text says what it gives;
     its numbers read the count `professionalism`) and costs the same constant."""
     if ch.professionalism + 1 > ch.level:
@@ -220,11 +220,6 @@ def buy_professionalism(ch, skills=(), class_skill_points=0, source=tr.TRAINING)
         new = replace(ch, professionalism=ch.professionalism + 1, training=_pay(ch, tr.PROFESSIONALISM_COST, source))
         return commit(new, "buy_professionalism", "professionalism %d (class %s)" % (new.professionalism, ch.class_id),
                       {"cost": tr.PROFESSIONALISM_COST, "count": new.professionalism})
-    allowed = klass.class_skills(ch)
-    if allowed is not None:
-        wrong = [s for s in skills if s not in allowed]
-        if wrong:
-            raise CommandError("not class skills: %s" % ", ".join(wrong), "not_class_skill", values=(", ".join(wrong),))
     n = tr.professionalism_skills(class_skill_points)
     if n == 0:
         raise CommandError("professionalism needs a class with at least 2 skill points", "professionalism_needs_class_least")

@@ -20,6 +20,7 @@ from wp.model import trainings as trn
 
 RACE = "race"
 CLASS_LEVEL = "class_level"            # package 45: "<Class> level N" packs (RULES/classes.md)
+CLASS_OPTION = "class_option"          # package 46 (owner Q342): one pack per choice option (an approach = its abilities)
 SKIPPED = ("feat_already_sheet", "skill_already_sheet", "class_already_taken")
 
 
@@ -83,5 +84,5 @@ def pack_buy(ch, pack=None, entries=(), grants=()):
 
 
 def _warned(ch, pack):
-    """Package 45: a class level pack lists the class warnings (never blocks)."""
-    return tk._warned(ch, "class_abilities") if pack.get("pack_kind") == CLASS_LEVEL else {}
+    """Package 45: a class level (package 46: or class option) pack lists the class warnings (never blocks)."""
+    return tk._warned(ch, "class_abilities") if pack.get("pack_kind") in (CLASS_LEVEL, CLASS_OPTION) else {}
