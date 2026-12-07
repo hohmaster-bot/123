@@ -6,8 +6,8 @@ PACKAGE <N> - <short name>
 <One or two sentences: what must be true for the player when this package is done.>
 
 ## Read
-- CLAUDE.md, Wp_claude/STATUS.md (always).
-- RULES sections: <file.md "Heading">, <file.md "Heading">.
+- CLAUDE.md is loaded by itself (the one start file); nothing else at the start.
+- RULES sections (read by SECTION, never a whole big file): <file.md "Heading">, <file.md "Heading">.
 - Code / tests to look at: <paths, if known>.
 
 ## Owner decisions
@@ -21,7 +21,7 @@ PACKAGE <N> - <short name>
 ## Done when
 - <Concrete check 1, e.g. "command X refuses Y with a reason".>
 - run_all.py: 0 failures; break_check.py: all caught (new entries for the new rules).
-- STATUS.md, OPEN_QUESTIONS.md / ARCH/decision_log.md, ARCH/history.md updated.
+- STATUS.md and the CLAUDE.md "Now" block, OPEN_QUESTIONS.md / ARCH/decision_log.md, ARCH/history.md updated.
 - Report Wp_claude/tests/PACKAGE<N>_REPORT.md written; everything pushed.
 
 ## Output format
