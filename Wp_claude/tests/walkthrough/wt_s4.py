@@ -35,23 +35,42 @@ def section4(kit):
         dlg.reject()
     kit.rec("4.1", "Training tab > Learn a spell", "dialog Shield circle 1: default / discount yes / no",
             YES if len(set(prices.values())) > 1 else PART, "-", "-", "",
-            "the offer shown: %s (owner: the bond book discount 50 %%)" % prices)
+            "the offer shown: %s (owner: the bond book discount 50 %%; Q377: not answered, the price stays, "
+            "the discount choice changes it)" % prices)
     sp = kit.tab("spells")
-    row = next((i for i, r in enumerate(sp.rows) if r[0]), None)
+    row = next((i for i, r in enumerate(sp.rows) if r[0] and int(r[1]) > 0), None)
     tip = sp.table.item(row, 0).toolTip() if row is not None else ""
-    kit.rec("4.2", "Spells tab", "hover a spell", PART if tip else NO, "yes" if tip else "no", kit.ru(sp)[0],
-            kit.shot("4_2", sp), "the hover shows only the stored text (%d chars); no circle / mana / overload / DC "
-                                 "numbers on hover (the spell records keep the text)" % len(tip))
+    nums = [k for k, t in (("circle", "\u041a\u0440\u0443\u0433"), ("DC", "\u041a\u0421"),
+                           ("mana", "\u041c\u0430\u043d\u0430"), ("overload", "\u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0430"))
+            if t in tip]
+    kit.rec("4.2", "Spells tab", "hover a spell", YES if len(nums) == 4 else PART, "yes" if tip else "no",
+            kit.ru(sp)[0], kit.shot("4_2", sp), "the hover names: %s (package 51, GP29)" % ", ".join(nums))
     spid = next((r[0] for r in sp.rows if r[0]), "")
     ok, msg, paid = _purchase(kit, "buy_spell_upgrade", spid=spid, name="test upgrade")
     kit.rec("4.3", "Training tab > Spell upgrade", "dialog: spell, name, Buy", YES if ok else NO, "-", "-", "",
             "paid %s %s; metamagic is a check box of the same dialog" % (paid, msg))
-    buttons = [b.text() for b in sp.buttons.values() if not b.isHidden()]
-    kit.rec("4.4", "Spells tab", "look for 'Cast'", NO, "-", "-", "",
-            "G4 CONFIRMED: no cast button anywhere (Spells tab buttons: %s; combat tab, quick access): cast_spell "
-            "(mana, balance, overload, pain, OT, concentration DC) cannot be reached" % ", ".join(buttons))
-    kit.rec("4.5", "Spells tab", "cantrip: charge, overload x2", NO, "-", "-", "", "G4: no cast, so no cantrip "
-            "cast either; the cantrip charges are shown only in the Feats tab (charges column)")
+    sp = kit.tab("spells")                         # package 51 (G4): Cast / Cantrip on the Spells tab
+    ch0 = ch()
+    row = next((i for i, r in enumerate(sp.rows) if r[0] and int(r[1]) == 1), None)
+    if row is not None:
+        sp.select(row)
+    sp.buttons["cast"].click()
+    pump()
+    ch1 = ch()
+    shown = kit.win.messages[-1] if kit.win.messages else ""
+    kit.rec("4.4", "Spells tab", "select a circle 1 spell, Cast", YES if (ch0.mana.current - ch1.mana.current,
+            ch1.overload - ch0.overload) == (1, 2) else NO, "-", kit.ru(sp)[0], kit.shot("4_4", sp),
+            "mana %s -> %s, balance %s -> %s, overload %s -> %s; the result: %s" % (
+                ch0.mana.current, ch1.mana.current, ch0.balance_current, ch1.balance_current, ch0.overload,
+                ch1.overload, shown.replace("\n", " / ")[:160]))
+    before = sp.buttons["cantrip"].text()
+    sp.select(0)
+    sp.buttons["cantrip"].click()
+    pump()
+    ch2 = ch()
+    kit.rec("4.5", "Spells tab", "Cantrip: charge, overload x2", YES if ch2.overload - ch1.overload == 4 else NO, "-",
+            "-", "", "button %s -> %s; overload %s -> %s (2 x 2)" % (before, sp.buttons["cantrip"].text(),
+                                                                       ch1.overload, ch2.overload))
     kit.editor(True)
     sp = kit.tab("spells")
     n = len(ch().spells)
@@ -158,7 +177,14 @@ def section6(kit):
     added, tip = kit.press(cat, "add")
     pump()
     sid = next((x for x in st.rows if x not in old), None)
-    if sid:
+    typed = False
+    if sid:                                        # package 51 (Q378): the dice in the status form (editor mode)
+        kit.editor(True)
+        st.edit(sid)
+        fd = kit.win.form_dialog
+        fd.set_text("per_tick_dice", "1d4")
+        typed = fd.save()
+        pump()
         st.rows[sid]["on"].click()
         pump()
     hp = []
@@ -166,10 +192,10 @@ def section6(kit):
         cb.buttons["zero"].click()
         pump()
         hp.append(_res(kit))
-    kit.rec("6.2", "Catalog > Statuses Add; statuses block On; Zero initiative x3", "bleeding 1d4 ticks",
-            YES if added and sid and hp[0] != r2 else NO, "-", kit.ru(st)[0], kit.shot("6_2", st),
-            "the catalog entry Bleeding has per_tick_hp 0 (the player types the HP per tick in the editor form; a "
-            "dice tick like 1d4 has no field); after each zero initiative: %s; status %s; messages %s" % (" | ".join(hp), sid, kit.win.messages[-3:]))
+    kit.rec("6.2", "Catalog > Statuses Add; status Edit: dice 1d4; On; Zero initiative x3", "bleeding 1d4 ticks",
+            YES if added and sid and typed and hp[0] != r2 else NO, "-", kit.ru(st)[0], kit.shot("6_2", st),
+            "dice typed: %s; after each zero initiative: %s; status %s; journal %s" % (
+                typed, " | ".join(hp), sid, kit.win.messages[-3:]))
     res.apply_edit("hp", "", "3")
     pump()
     kit.rec("6.2b", "HP tube editor", "temp HP field 3", YES if kit.session.view("resources")["temp_hp"] == 3 else NO,

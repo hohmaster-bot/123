@@ -727,7 +727,8 @@ Mechanism: ARCH/mechanisms.md#rerolls.
 - [OWNER, package 17, closes Q125] Also targets: pain_cap, pain_penalty_per_pain, damage_per_pain, item_hp and
   item_hardness (Effect.weapon = one item id, none = every item; read from statuses, feats, injuries, quirks and
   templates, not from item tabs, with no stat modifiers: Q127), morale_scale ("count morale X higher"),
-  short_rest_heal, short_rest_bp, spell_cost, spell_overload, mana_level, percent:<damage type>.
+  short_rest_heal, short_rest_bp, spell_cost, spell_overload, spell_balance_free (package 51, owner Q381: above 0 a
+  cast costs no balance), mana_level, percent:<damage type>.
   Tests (test_pkg17.py): pain 10 dies at cap 8, alive at cap 12; pain 2 -> -2, per pain +1 -> -4; sword HP 10 + 3 ->
   13, axe stays 10; hardness 5 + 2 -> 7; scale 4 + 2 -> morale +3; free heal 3 + 2; circle 2 mana 3 + 1; overload 2 + 1.
 
@@ -1050,6 +1051,19 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   abilities of number N; Add (editor mode): the same for free. Warnings, never blocks: N is not count + 1, or the
   count would exceed the level. The Training tab purchase for an own-professionalism class is the SAME code path as
   Buy of the next number. Клементин: exactly the pack 1 abilities, training 1000 / 0.
+
+#### Owner answers [OWNER 2026-12-08, package 51] (word for word)
+- Q380: "Мана — это источник из класса. Как и ББА, как и базовые спасброски (от класса + модификаторы статов +
+  остальное)." The class record (Character.class_info) holds the numbers the player types in the class card
+  (Character > Class card, editor mode; command set_class_numbers): class mana, caster type (mana / slots) for any
+  class; BAB and Fort / Ref / Will for a typed-numbers class (D-C1). They add to the stored sheet base (a correction,
+  0 by default); Sources name the class. Taking the same class again keeps them. Klementin: mana 8 = 6 race + 2
+  class; BAB 0, Will 2, caster mana. Ragmal absorber order temp HP -> mana -> HP confirmed (kept).
+- Q381: "Магия в доспехах" is an effect of the ability: target spell_balance_free 1 with the manual condition "в
+  своём доспехе-фокусе"; while it is on, a cast costs no balance (the reading is an assumption: Q383).
+  "Отбросить материалы": no feat text in the owner data: stays text.
+- Cast (G4): the Spells tab Cast / Cantrip runs cast_spell; a cantrip (circle 0) spends one charge of the class
+  cantrip ability (classes.json cantrip_charge, "5 кантрипов в день"), refused at 0.
 
 #### Structure
 - Class entry (catalog kind classes, classes.json): name, hit die, own professionalism (its text; its numbers are class numbers),
@@ -2397,6 +2411,11 @@ and never refunds. Prices are the constants of wp/core/training.py (data, not sc
   (package 25 B, Q104 closed; the package 15 note is archived).
 - learn_spell(name, circle, discount): 20 + 10 * circle^2, half with discount (a class with a book, or learning from a
   teacher or a scroll); circle 0..9. A minimal spell record (id, name, circle, source, cost, upgrades).
+  [OWNER 2026-12-08, package 51, Q377] "Клем получает в свою книгу ОДНО заклинание макс. круга за то, что взял себе
+  профессионализм. Оно ничего не стоило (300 за профессионализм уплачено)." learn_spell(source="professionalism"):
+  cost 0, one spell per professionalism purchase; with none left the spell is still learned with the warning
+  "no professionalism spell left" (warn, never block). The max circle is not checked (Q366). The book discount
+  50 % was not answered: the price stays (Q377 note in ARCH/decision_log.md).
 - buy_spell_upgrade(spid, name, metamagic): 25 * (1 + circle^2) per upgrade; three slots per spell; an upgrade takes 1
   slot, the second identical one 2 (each further identical one 1 more: Q106); a metamagic takes slots = its circles;
   refused when the slots do not fit.
@@ -3058,6 +3077,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | short_rest_bp | extra BP gained by the short rest |
 | short_rest_heal | added to the free heal of the short rest (after the 'larger of' rule) |
 | slots: | max spell slots of one circle (slots:1 ... slots:9, slots:0 = cantrips) |
+| spell_balance_free | above 0: a cast costs no balance (package 51, Magiya v dospekhah, owner Q381) |
 | spell_cost | mana cost of every circle 1+ spell (never below 0) |
 | spell_overload | overload gained by every cast (never below 0) |
 | spell_price_discount | training subtracted from a new spell's price after the spellbook half; minimum 1 |

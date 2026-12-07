@@ -26,6 +26,7 @@ from wp.app.session import Session  # noqa: E402
 from wp.model.character import Character, Spell, SpellUpgrade  # noqa: E402
 from wp.ui.page_window import open_page  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
+NL = chr(10)                # package 51: the spell hover has the cast lines after the text
 
 S = Suite("test_p42e")
 QAPP = QApplication.instance() or QApplication([])
@@ -57,7 +58,7 @@ def _tab():
     rows = cells(p)
     p.select(rows.index("Bolt"))
     QAPP.processEvents()
-    tip = p.table.item(rows.index("Bolt"), 0).toolTip()
+    tip = p.table.item(rows.index("Bolt"), 0).toolTip().split(NL)[0]   # package 51: the cast numbers follow
     details = p.details.text()
     upgrades = p.table.item(rows.index("Bolt"), 2).text()
     hidden = p.buttons["remove_taken"].isVisible(), p.buttons["edit_record"].isVisible()

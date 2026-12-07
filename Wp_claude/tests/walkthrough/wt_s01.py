@@ -107,15 +107,16 @@ def sheet_form(kit):
 
 def section1(kit):
     w = kit.win
-    has_new = "new" in w.actions
-    kit.rec("1.1", "Character menu", "look for 'New'", NO, "-", "-", "",
-            "no 'New character' in the menu: only 'New demo character' (a demo with stats, class, XP, damage). "
-            "WORKAROUND: Session.new(factory.new_character()) (the demo itself starts from an EMPTY Character(), "
-            "without the default skills and the unarmed weapon record of factory.new_character)" if not has_new else "")
-    from wp.model import factory
-    kit.session.new("Klementin", character=factory.new_character())   # WORKAROUND (1.1): the model's new character
-    w.character_changed()
-    pump()
+    has_new = "new_character" in w.actions               # package 51 (Q376): Character > New character
+    if has_new:
+        w.answer_text = "Klementin"
+        kit.act("new_character")
+        pump()
+    ok = has_new and kit.session.character is not None and len(kit.session.character.skills) == 2
+    kit.rec("1.1", "Character menu", "New character, type the name", YES if ok else NO, "-", kit.ru()[0], "",
+            "skills %s, weapon records %d (factory.new_character)" % (
+                [s.name for s in kit.session.character.skills], len(kit.session.character.weapons)) if ok else
+            "no 'New character' in the menu")
     dlg = sheet_form(kit)
     dlg.set_text("name", U["name"])
     ru = kit.ru(dlg)

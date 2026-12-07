@@ -77,9 +77,10 @@ def _spells():
             sorted(n for n in by[1] if n != mk.PROF_SPELL) == sorted(mk.CIRCLE1), prof[0].source, len(CH.spells))
 
 
-# owner: circle 0 x7, circle 1 x13 and the professionalism spell Expeditious Retreat (circle 1, free): 7 + 13 + 1
-S.case("spells", "spell list 7 + 13 + 1 = 21, the owner's names; the professionalism spell free (source class)",
-       (7, 13, 1, True, True, "class", 21))(_spells)
+# owner: circle 0 x7, circle 1 x13 and the professionalism spell Expeditious Retreat (circle 1, free): 7 + 13 + 1;
+# package 51 (owner Q377): its source is "professionalism" (was "class")
+S.case("spells", "spell list 7 + 13 + 1 = 21, the owner's names; the professionalism spell free (source "
+       "professionalism, Q377)", (7, 13, 1, True, True, "professionalism", 21))(_spells)
 
 
 def _resources():

@@ -95,10 +95,10 @@
   "mana": {
    "_t": "Pool",
    "current": 8,
-   "max": 2
+   "max": 0
   },
-  "mana_enabled": true,
-  "caster": "mage",
+  "mana_enabled": false,
+  "caster": null,
   "divine_slots": false,
   "spell_failure_mode": "",
   "slots": {
@@ -2255,8 +2255,8 @@
     "spid": "expeditious_retreat",
     "name": "Expeditious Retreat",
     "circle": 1,
-    "source": "class",
-    "cost": 13,
+    "source": "professionalism",
+    "cost": 0,
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
@@ -2543,7 +2543,7 @@
     ],
     [
      "will",
-     2
+     0
     ]
    ]
   },
@@ -3110,7 +3110,7 @@
           ],
           [
            "entry",
-           11
+           12
           ]
          ]
         },
@@ -3552,8 +3552,8 @@
    {
     "_t": "LogEntry",
     "seq": 15,
-    "command": "edit_sheet",
-    "kind": "edit",
+    "command": "set_class_numbers",
+    "kind": "other",
     "params": {
      "_dict": [
       [
@@ -3561,46 +3561,24 @@
        0
       ],
       [
-       "save_base",
-       {
-        "_dict": [
-         [
-          "fort",
-          0
-         ],
-         [
-          "ref",
-          0
-         ],
-         [
-          "will",
-          2
-         ]
-        ]
-       }
+       "fort",
+       0
+      ],
+      [
+       "ref",
+       0
+      ],
+      [
+       "will",
+       2
       ],
       [
        "caster",
-       "mage"
-      ],
-      [
-       "mana_enabled",
-       true
+       "mana"
       ],
       [
        "mana",
-       {
-        "_dict": [
-         [
-          "current",
-          0
-         ],
-         [
-          "max",
-          2
-         ]
-        ]
-       }
+       2
       ]
      ]
     },
@@ -3735,7 +3713,7 @@
       ],
       [
        "source",
-       "class"
+       "professionalism"
       ]
      ]
     },
@@ -3743,7 +3721,7 @@
      "_dict": [
       [
        "cost",
-       13
+       0
       ],
       [
        "spid",
@@ -5154,7 +5132,14 @@
    "module": "",
    "spells_known": {
     "_dict": []
-   }
+   },
+   "bab": 0,
+   "fort": 0,
+   "ref": 0,
+   "will": 2,
+   "caster": "mana",
+   "mana": 2,
+   "cantrip_charge": "feat:volsh_spellcasting"
   },
   "bab_override": null,
   "save_override": {

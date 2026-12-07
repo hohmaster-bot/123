@@ -28,12 +28,12 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 
 | id | what | where | proof | size | proposed package |
 |---|---|---|---|---|---|
-| GP01 | No cast: no "Cast" button anywhere (spells, cantrips, mana, overload, balance, OT, concentration DC); the views `spells` (failure, mana penalty) and the cast numbers are not used by the window (G4 CONFIRMED) | Spells tab, combat tab | WT 4.4, 4.5; VC spells | L | P51 "Cast in the window" |
+| GP01 | No cast: no "Cast" button anywhere (spells, cantrips, mana, overload, balance, OT, concentration DC); the views `spells` (failure, mana penalty) and the cast numbers are not used by the window (G4 CONFIRMED) | Spells tab, combat tab | WT 4.4, 4.5; VC spells | L | P51 fixed (Spells tab Cast / Cantrip, WALKTHROUGH_51 4.4, 4.5) |
 | GP02 | The Class tab is a placeholder: class abilities only as Feats rows; professionalism number and "Башня: занято X из Y" shown nowhere (G5 CONFIRMED) | Class tab | WT 3.1-class, 5.1, 7.3; SRC tower line, professionalism | L | P52 "Class tab" (ROADMAP Next) |
-| GP03 | The sheet form has no BAB, saves, caster, class mana (G1 CONFIRMED) | Character > Sheet editor | WT 1.9 | M | P51 "Character creation" |
-| GP04 | No HP roll of level 1 (G2 CONFIRMED) | experience strip / resources | WT 1.10 | M | P51 |
-| GP05 | No choice of the ability for a choice-ability (race +2 to one stat) (G3 CONFIRMED) | Feats / Race tab | WT 1.8 | M | P51 |
-| GP06 | No "New character" in the Character menu (only "New demo character") | Character menu | WT 1.1 | S | P51 (needs the start state: Q376) |
+| GP03 | The sheet form has no BAB, saves, caster, class mana (G1 CONFIRMED) | Character > Sheet editor | WT 1.9 | M | P51 fixed (the class card: BAB, saves, caster, class mana; Q380) |
+| GP04 | No HP roll of level 1 (G2 CONFIRMED) | experience strip / resources | WT 1.10 | M | P51 fixed (experience strip "Level HP" button, WALKTHROUGH_51 1.10) |
+| GP05 | No choice of the ability for a choice-ability (race +2 to one stat) (G3 CONFIRMED) | Feats / Race tab | WT 1.8 | M | P51 fixed (the choice window; the race "+2 to a stat" entries: Q382) |
+| GP06 | No "New character" in the Character menu (only "New demo character") | Character menu | WT 1.1 | S | P51 fixed (Character > New character, Q376) |
 | GP07 | The training catalog has only "Тренировка маны"; "Грамотность" has no owner text (G6 CONFIRMED, Q356) | Training tab | WT 1.11a | M | owner data, then a data package |
 
 ## Broken (works wrong)
@@ -44,11 +44,11 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 | GP11 | "Добавить драйв" (editor mode) is grey while there are no drives (Page.NEEDS_ROW greys every button of an empty table) | Drives tab | WT 10.1 | S | P50 fixed |
 | GP12 | The Training tab hid a taken training that is locked (Add of Тренировка маны without Магическое тело: shown nowhere, no Remove), and its Remove was grey while the qualification table was empty | Training tab | CS trainings | S | P50 fixed |
 | GP12b | The Training tab list does not refresh after a catalog FILE change (an own training entry appears only after 'show locked' off / on) | Training tab | WT 1.11b | S | P53 |
-| GP13 | The professionalism spell costs 13 in the window: the learn-spell dialog has no "free from professionalism"; the scenario ends 1.11 with 2 training (owner: 0) and the 3rd rank is refused | Training tab > Learn a spell | WT 1.11f, 1.11h, 2.4 | M | P51 (Q377) |
-| GP14 | The learn-spell offer ignores the bond book discount (the same 13 for every choice) | Training tab > Learn a spell | WT 4.1 | M | P51 (Q377) |
-| GP15 | "Bleeding 1d4": the catalog status has HP per tick 0 and no dice field; Zero initiative changes nothing | Catalog > Statuses | WT 6.2 | M | P53 "Combat details" (Q378) |
+| GP13 | The professionalism spell costs 13 in the window: the learn-spell dialog has no "free from professionalism"; the scenario ends 1.11 with 2 training (owner: 0) and the 3rd rank is refused | Training tab > Learn a spell | WT 1.11f, 1.11h, 2.4 | M | P51 fixed (learn-spell source professionalism = free, Q377; 1.11 ends 0) |
+| GP14 | The learn-spell offer ignores the bond book discount (the same 13 for every choice) | Training tab > Learn a spell | WT 4.1 | M | open: Q377 (the book discount not answered, the price kept) |
+| GP15 | "Bleeding 1d4": the catalog status has HP per tick 0 and no dice field; Zero initiative changes nothing | Catalog > Statuses | WT 6.2 | M | P51 fixed (the status form dice field, Q378; WALKTHROUGH_51 6.2) |
 | GP16 | Mechanics: changing a chosen rule set needs the editor mode, but Add is enabled without a hover and only the click says so | Catalog > Mechanics | CS mechanics (by hand) | S | P50 fixed |
-| GP17 | Closing the window saves silently and asks nothing (owner: "программа спрашивает") | window close | WT 2.2 | S | P51 (Q379: how it fits autosave) |
+| GP17 | Closing the window saves silently and asks nothing (owner: "программа спрашивает") | window close | WT 2.2 | S | P51 fixed (autosave setting; off: Save / Do not save / Cancel, Q379) |
 
 ## Missing UI (the core has it, the window does not)
 
@@ -63,26 +63,26 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 | GP26 | Trigger notes brought by packs are shown nowhere and have no Remove | reminders / Feats | CS packs (12) | M | P53 |
 | GP27 | The views `attacks` (attack list with to-hit / damage lines, crit) and `maneuvers` are not used by the window; the combat tab has one weapon button | combat tab | VC attacks, maneuvers; WT 6.3 | L | P53 |
 | GP28 | Hover hints: parameters 0 of 9 numbers, resources 0 of 8 rows (UI_WISHES 11: "reference numbers by click / hover with the source breakdown") | parameters, resources | WT 3.2, 3.3 | M | P54 "Hovers" |
-| GP29 | Spells on hover show only the stored text, no circle / mana / DC numbers | Spells tab | WT 4.2 | M | P51 (with cast) |
-| GP30 | Choice warnings after a pack Add are not shown in the window | Catalog > Packs | WT 1.7 | S | P51 |
+| GP29 | Spells on hover show only the stored text, no circle / mana / DC numbers | Spells tab | WT 4.2 | M | P51 fixed (the spell hover: circle, DC, mana, balance, overload, failure) |
+| GP30 | Choice warnings after a pack Add are not shown in the window | Catalog > Packs | WT 1.7 | S | P51 partly: the choice window opens after an Add / pack Add of a choice ability; the class view warnings list stays for P52 |
 | GP31 | Base slots have no Sources; the professionalism number is shown nowhere | Training / Class tab | SRC base slots, professionalism | S | P52 |
 
 ## Sources not by design (D-SRC / D-SRC2)
 
 | id | what | where | proof | size | proposed package |
 |---|---|---|---|---|---|
-| GP40 | Klementin's mana +2 is a number stored in the sheet ("mana_base") with no source record (the class mana belongs to the class: G1) | resources mana | SRC resources mana | M | P51 (Q380) |
+| GP40 | Klementin's mana +2 is a number stored in the sheet ("mana_base") with no source record (the class mana belongs to the class: G1) | resources mana | SRC resources mana | M | P51 fixed (class numbers in the class record, Sources = the class; Klementin migrated) |
 | GP41 | Load: Sources name only the formula row (gear.md), not the items that weigh | parameters / bottom strip load | CS weapons, armor, items | M | P54 |
 | GP42 | CMB after Finesse: Sources name only formula rows, not the feat | parameters cmb | CS feats | S | P54 |
 | GP43 | Numbers changed by race abilities (21 presses) and classes (3) do not name the record in Sources | Sources dialog | CS race_abilities, classes | M | P54 |
-| GP44 | Class data: "Магия в доспехах" (volsh_bond_armor_2) removes the balance penalty by text, nothing counts it; "Отбросить материалы" (koldun_discard_materials) grants a bonus trait by text, nothing is granted | class abilities data | SRC class data | S | owner (Q381) |
+| GP44 | Class data: "Магия в доспехах" (volsh_bond_armor_2) removes the balance penalty by text, nothing counts it; "Отбросить материалы" (koldun_discard_materials) grants a bonus trait by text, nothing is granted | class abilities data | SRC class data | S | P51: Magiya v dospekhah = effect spell_balance_free (reading Q383); Otbrosit' materialy stays text |
 
 ## Missing feature (not built)
 
 | id | what | where | proof | size | proposed package |
 |---|---|---|---|---|---|
 | GP50 | Summons windows (creature cards) | - | WT 10.5; CS summon_templates | L | ROADMAP Next (out of scope here) |
-| GP51 | A dice tick of a status (1d4 per tick) | statuses | WT 6.2 | M | P53 (Q378) |
+| GP51 | A dice tick of a status (1d4 per tick) | statuses | WT 6.2 | M | P51 fixed (with GP15) |
 | GP52 | Quirks in the catalog (the narrative tab adds them by hand) | Catalog | WT 10.2 | M | later |
 
 ## Texts and hints

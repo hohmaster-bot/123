@@ -176,6 +176,11 @@ and never refunds. Prices are the constants of wp/core/training.py (data, not sc
   (package 25 B, Q104 closed; the package 15 note is archived).
 - learn_spell(name, circle, discount): 20 + 10 * circle^2, half with discount (a class with a book, or learning from a
   teacher or a scroll); circle 0..9. A minimal spell record (id, name, circle, source, cost, upgrades).
+  [OWNER 2026-12-08, package 51, Q377] "Клем получает в свою книгу ОДНО заклинание макс. круга за то, что взял себе
+  профессионализм. Оно ничего не стоило (300 за профессионализм уплачено)." learn_spell(source="professionalism"):
+  cost 0, one spell per professionalism purchase; with none left the spell is still learned with the warning
+  "no professionalism spell left" (warn, never block). The max circle is not checked (Q366). The book discount
+  50 % was not answered: the price stays (Q377 note in ARCH/decision_log.md).
 - buy_spell_upgrade(spid, name, metamagic): 25 * (1 + circle^2) per upgrade; three slots per spell; an upgrade takes 1
   slot, the second identical one 2 (each further identical one 1 more: Q106); a metamagic takes slots = its circles;
   refused when the slots do not fit.

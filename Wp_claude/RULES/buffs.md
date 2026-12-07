@@ -204,7 +204,8 @@ Mechanism: ARCH/mechanisms.md#rerolls.
 - [OWNER, package 17, closes Q125] Also targets: pain_cap, pain_penalty_per_pain, damage_per_pain, item_hp and
   item_hardness (Effect.weapon = one item id, none = every item; read from statuses, feats, injuries, quirks and
   templates, not from item tabs, with no stat modifiers: Q127), morale_scale ("count morale X higher"),
-  short_rest_heal, short_rest_bp, spell_cost, spell_overload, mana_level, percent:<damage type>.
+  short_rest_heal, short_rest_bp, spell_cost, spell_overload, spell_balance_free (package 51, owner Q381: above 0 a
+  cast costs no balance), mana_level, percent:<damage type>.
   Tests (test_pkg17.py): pain 10 dies at cap 8, alive at cap 12; pain 2 -> -2, per pain +1 -> -4; sword HP 10 + 3 ->
   13, axe stays 10; hardness 5 + 2 -> 7; scale 4 + 2 -> morale +3; free heal 3 + 2; circle 2 mana 3 + 1; overload 2 + 1.
 

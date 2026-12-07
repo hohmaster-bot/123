@@ -88,32 +88,40 @@ def section1b(kit):
                 len(warn), len(shown), "; ".join(shown)[:120]))
     # 1.8 familiar skill choice (G3)
     page = kit.tab("feats")
-    has_choice = any("choice" in k for k in __import__("wp.app.forms", fromlist=["x"]).DEF["forms"]["feats"]["fields"])
-    kit.rec("1.8", "Feats tab (Edit form), Class tab", "look for the familiar skill choice", NO, "-", "-", "",
-            "G3 CONFIRMED: no window path to set_ability_choice (the feat form has no choice field: %s; the Class tab "
-            "is a placeholder). WORKAROUND later (after the skill is added)" % has_choice)
-    # 1.9 BAB / saves / caster / class mana (G1)
-    dlg = sheet_form(kit)
-    keys = sorted(dlg.widgets)
-    miss = [k for k in ("bab", "save_base", "caster", "mana_enabled", "mana") if not any(k in x for x in keys)]
-    dlg.reject()
-    kit.rec("1.9", "Character > Sheet editor", "look for BAB, saves, caster type, class mana", NO, "-", "-",
-            kit.shot("1_9", dlg), "G1 CONFIRMED: the sheet form has none of %s (fields: %s). WORKAROUND: edit_sheet" % (
-                ", ".join(miss), ", ".join(keys)[:200]))
-    from wp.core.damage import Pool
-    kit.session.dispatch("edit_sheet", bab=0, save_base={"fort": 0, "ref": 0, "will": 2}, caster="mage",
-                         mana_enabled=True, mana=Pool(0, 2))           # WORKAROUND (G1)
+    has_choice = "choice" in page.buttons                 # package 51 (G3): the Feats tab "Choice..." button
+    kit.rec("1.8", "Feats tab", "look for the familiar skill choice", YES if has_choice else NO, "-", "-", "",
+            "the Feats tab button 'Choice...' opens the choice window (the pick is made in 1.11d, after the skill "
+            "Kulinariya is added)" if has_choice else "no choice button")
+    # 1.9 BAB / saves / caster / class mana: the class card (package 51, Q380)
+    kit.editor(True)
+    kit.act("class_card")
+    dlg = kit.win.form_dialog
+    for k, v in (("bab", "0"), ("fort", "0"), ("ref", "0"), ("will", "2"), ("mana", "2")):
+        dlg.set_text(k, v)
+    dlg.set_text("caster", "mana")
+    ru = kit.ru(dlg)
+    ok = dlg.save()
+    ci = kit.char().class_info
+    rows = [r["name"] for r in kit.session.view("sources", number="mana_max")["rows"] if r["id"] == "class"]
+    kit.rec("1.9", "Character > Class card (editor mode)", "type BAB 0, saves 0 / 0 / 2, caster mage, class mana 2",
+            YES if ok and (ci.bab, ci.fort, ci.ref, ci.will, ci.caster, ci.mana) == (0, 0, 0, 2, "mana", 2) else NO,
+            "-", ru[0], kit.shot("1_9", dlg), "Sources of mana name the class: %s; %s" % (rows, ru[1]))
     kit.win.character_changed()
     pump()
     mana = kit.win.blocks["resources"].rows["mana"].data
     kit.rec("1.9b", "resources block", "read the mana max", YES if mana.get("max") == 8 else NO, "-", "-", "",
             "mana max %s (owner: 8)" % mana.get("max"))
     # 1.10 level 1 HP roll (G2)
-    strip = kit.win.blocks["experience_strip"]
-    kit.rec("1.10", "experience strip / resources / sheet editor", "look for the level 1 hit die roll", NO, "-", "-",
-            "", "G2 CONFIRMED: the roll dialog opens only on Level up (level 2+); level 1 has no roll field "
-                "(level button enabled: %s). WORKAROUND: set_hp_roll" % strip.level_button.isEnabled())
-    kit.session.dispatch("set_hp_roll", level=1, value=4)              # WORKAROUND (G2)
+    strip = kit.win.blocks["experience_strip"]               # package 51 (G2): the "Level HP" button
+    on = strip.hp_button.isEnabled()
+    strip.hp_button.click()
+    pump()
+    hd = kit.win.hp_dialog
+    hd.spins[0].setValue(4)
+    hd.accept()
+    pump()
+    kit.rec("1.10", "experience strip", "Level HP -> level 1 roll 4, OK", YES if on and kit.char().hp_rolls == (4,)
+            else NO, kit.ru(hd)[0], "-", "", "rolls %s (class die d%d)" % (kit.char().hp_rolls, hd.spins[0].maximum()))
     hp = kit.session.view("resources")["hp"]
     dlg = sheet_form(kit)
     dlg.set_text("training", "1000")
@@ -187,7 +195,18 @@ def training(kit):
     kit.rec("1.11d", "Catalog > Skills Add; Training tab purchases row", "Add 5 skills, Promote 4 (advanced)",
             YES if good else NO, "-", "-", "", "paid %s" % paid)
     fam = next((f for f in ch().feats if f.fid == "volsh_familiar_2"), None)
-    kit.session.dispatch("set_ability_choice", fid="volsh_familiar_2", value=cook)   # WORKAROUND (G3)
+    fp = kit.tab("feats")                                    # package 51 (G3): Feats tab > Choice... > the skill
+    fp.select([r[0] for r in fp.rows].index("volsh_familiar_2"))
+    pump()
+    fp.buttons["choice"].click()
+    pump()
+    cd = kit.win.choices_dialog
+    cd.combos["volsh_familiar_2"].setCurrentIndex(cd.combos["volsh_familiar_2"].findData(cook))
+    cd.accept()
+    pump()
+    picked = next(f.choice for f in ch().feats if f.fid == "volsh_familiar_2")
+    kit.rec("1.8b", "Feats tab > Choice...", "familiar skill -> Kulinariya", YES if picked == cook else NO, "-",
+            kit.ru(cd)[0], "", "picked %r" % picked)
     steps.append(("Kulinariya spec (familiar)", 0, 0))
     # spells
     def learn(names_, circle):
@@ -202,9 +221,9 @@ def training(kit):
     kit.rec("1.11e", "Training tab > Learn a spell", "dialog x20 (name, circle), Buy", YES if (c0, c1) == (56, 169)
             else NO, "-", "-", "", "circle 0: %s (owner 56); circle 1: %s (owner 169); familiar spell: %s" % (
                 c0, c1, fam is not None))
-    ok, msg, cost = _purchase(kit, "learn_spell", name=PROF_SPELL, circle="1")
+    ok, msg, cost = _purchase(kit, "learn_spell", name=PROF_SPELL, circle="1", source="professionalism")
     steps.append(("Expeditious Retreat (prof.)", 0, cost and cost[0]))
-    kit.rec("1.11f", "Training tab > Learn a spell", "Expeditious Retreat 'for the professionalism'",
+    kit.rec("1.11f", "Training tab > Learn a spell", "Expeditious Retreat, source professionalism (free)",
             YES if cost and cost[0] == 0 else NO, "-", "-", "",
             "paid %s: the dialog has no 'free: from the professionalism' choice (the pack reminder says '1 spell')" % (
                 cost and cost[0]) if not (cost and cost[0] == 0) else "")

@@ -114,15 +114,27 @@ def section2(kit, clem_path):
             YES if ok and same else NO, "-", "-", "",
             "the native file dialog itself is not driven (save_as_path / open_name); %s" % (
                 "identical" if same else "differs: " + ", ".join(k for k in before if before[k] != after.get(k))[:200]))
+    kit.act("top.settings")                       # package 51 (Q379): autosave off in the Settings window
+    kit.win.page_windows["settings"].page.w["autosave"].setChecked(False)
+    pump()
+    before_spirit = kit.session.character.spirit_current
     kit.session.dispatch("adjust_value", resource="spirit", delta=-1)
     asked = len(kit.win.messages)
+    kit.win.answer_choice = "cancel"
     kit.win.close()
     pump()
+    stayed = kit.session.character is not None
+    kit.win.answer_choice = "save"
+    kit.win.close()
+    pump()
+    questions = len(kit.win.messages) - asked
     w3 = kit.reopen(name)
     kept = kit.win.blocks["resources"].rows["spirit"].data["current"]
-    kit.rec("2.2", "window close", "change spirit -1, close the window", PART, "-", "-", "",
-            "nothing lost (close saves silently: spirit kept %s) but the program does NOT ask (owner: '\u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u0430 "
-            "\u0441\u043f\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u0442'); questions asked: %d" % (kept, len(kit.win.messages) - asked if False else 0))
+    kit.win.set_setting("autosave", True)
+    kit.rec("2.2", "Settings: autosave off; window close", "change spirit -1, close: Cancel, then Save",
+            YES if stayed and questions == 2 and kept == before_spirit - 1 else NO, "-", "-", "",
+            "asked %d times (Cancel kept the window: %s); spirit after Save %s (was %s)" % (
+                questions, stayed, kept, before_spirit))
     kit.session.dispatch("adjust_value", resource="spirit", delta=1)
     ch = kit.session.character
     j = kit.tab("journal")

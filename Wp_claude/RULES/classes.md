@@ -75,6 +75,19 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   count would exceed the level. The Training tab purchase for an own-professionalism class is the SAME code path as
   Buy of the next number. Клементин: exactly the pack 1 abilities, training 1000 / 0.
 
+## Owner answers [OWNER 2026-12-08, package 51] (word for word)
+- Q380: "Мана — это источник из класса. Как и ББА, как и базовые спасброски (от класса + модификаторы статов +
+  остальное)." The class record (Character.class_info) holds the numbers the player types in the class card
+  (Character > Class card, editor mode; command set_class_numbers): class mana, caster type (mana / slots) for any
+  class; BAB and Fort / Ref / Will for a typed-numbers class (D-C1). They add to the stored sheet base (a correction,
+  0 by default); Sources name the class. Taking the same class again keeps them. Klementin: mana 8 = 6 race + 2
+  class; BAB 0, Will 2, caster mana. Ragmal absorber order temp HP -> mana -> HP confirmed (kept).
+- Q381: "Магия в доспехах" is an effect of the ability: target spell_balance_free 1 with the manual condition "в
+  своём доспехе-фокусе"; while it is on, a cast costs no balance (the reading is an assumption: Q383).
+  "Отбросить материалы": no feat text in the owner data: stays text.
+- Cast (G4): the Spells tab Cast / Cantrip runs cast_spell; a cantrip (circle 0) spends one charge of the class
+  cantrip ability (classes.json cantrip_charge, "5 кантрипов в день"), refused at 0.
+
 ## Structure
 - Class entry (catalog kind classes, classes.json): name, hit die, own professionalism (its text; its numbers are class numbers),
   typed_numbers (BAB / saves stay the typed values, D-C1), spellbook, and for Колдун the known spells table

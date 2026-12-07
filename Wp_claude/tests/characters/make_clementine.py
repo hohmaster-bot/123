@@ -4,7 +4,8 @@ build() -> (character, steps): steps = [(group, purchase, training paid)] in the
 tests (model/test_pkg47b.py) compare them with the owner's prices. Readings (OPEN_QUESTIONS Q354-Q357):
 - the base stats before the race: Con 9, Cha 13 (the Ragmal race gives Con +2, Cha -2; the owner gives the stats after
   the race); the level 1 hit die roll 4 (d4 max); the class table numbers typed by hand from the sheet: BAB 0, base
-  saves Fort 0 / Ref 0 / Will 2, class mana 2 (sheet mana 8 - Ragmal mana 6), a mana caster;
+  saves Fort 0 / Ref 0 / Will 2, class mana 2 (sheet mana 8 - Ragmal mana 6), a mana caster; package 51 (owner Q380):
+  these are numbers of the CLASS record (set_class_numbers), the sheet keeps none;
 - the advanced skills bought in the owner's order (40, 60, 80, 100: no other advanced skill yet), THEN the familiar
   skill Kulinarija (package 49, owner Q365: the familiar skill counts as specialized and advanced on read; the stored
   tier stays normal; the owner's row "Spec Kulinarija 0"); ranks I of the three advanced skills the sheet shows at +6;
@@ -13,7 +14,7 @@ tests (model/test_pkg47b.py) compare them with the owner's prices. Readings (OPE
 - Gramotnost' is not in the catalog: bought as a catalog training made of the owner's line (name, price 100);
 - package 49 (owner: professionalism BY NUMBER): the professionalism purchase takes the pack "Professionalizm
   Volshebnik 1" (Nauchnoe koldovstvo, Kontrol' polya, the spell of the max circle; no tower before the 2nd); its
-  spell Expeditious Retreat is learned free (source class);
+  spell Expeditious Retreat is learned free (package 51, owner Q377: source professionalism, "Ono nichego ne stoilo");
 - the stick, the mage's book and the magic components are items with the owner's names only.
 Run: python Wp_claude/tests/characters/make_clementine.py  (writes clementine.json next to this file)"""
 import os
@@ -25,7 +26,6 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", ".."))
 from wp.catalog import packs  # noqa: E402
 from wp.catalog import store as cs  # noqa: E402
 from wp.commands import dispatch  # noqa: E402
-from wp.core.damage import Pool  # noqa: E402
 from wp.model import derived_view as dv  # noqa: E402
 from wp.model import factory  # noqa: E402
 from wp.model.character import Item  # noqa: E402
@@ -44,7 +44,7 @@ LITERACY = {"id": "gramotnost", "name": "\u0413\u0440\u0430\u043c\u043e\u0442\u0
             "text": "\u041e\u0441\u043e\u0431\u043e\u0435: \u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c (\u0438\u0437 \u0442\u0430\u0431\u043b\u0438\u0446\u044b \u0432\u043b\u0430\u0434\u0435\u043b\u044c\u0446\u0430, \u043f\u0430\u043a\u0435\u0442 47; \u0447\u0442\u043e \u0434\u0430\u0435\u0442 - \u0432\u043e\u043f\u0440\u043e\u0441 Q356)."}
 LANGUAGES = (("\u041c\u043e\u0440\u0434\u043e\u043d", True), ("\u041b\u044e\u0442\u0446", False))
 ITEMS = ("\u041f\u0430\u043b\u043a\u0430", "\u041a\u043d\u0438\u0433\u0430 \u043c\u0430\u0433\u0430", "\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043a\u043e\u043c\u043f\u043e\u043d\u0435\u043d\u0442\u044b")
-CLASS = "class"
+PROF = "professionalism"            # package 51 (Q377): the free spell of a professionalism purchase
 RACE = "race"
 
 
@@ -93,11 +93,10 @@ def build():
     b.pack("volsh_school_transmutation")
     b.pack("volsh_familiar")
     b.pack("volsh_bond_book")
-    b.run("edit_sheet", bab=0, save_base={"fort": 0, "ref": 0, "will": 2}, caster="mage", mana_enabled=True,
-          mana=Pool(0, 2))
+    b.run("set_class_numbers", bab=0, fort=0, ref=0, will=2, caster="mana", mana=2)   # package 51 (Q380): the class
     b.paid("\u041e\u0441\u043e\u0431\u043e\u0435", "\u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c", "catalog_buy", kind="trainings", entry=LITERACY)
     b.paid("\u041a\u043b\u0430\u0441\u0441", "\u041f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c 1", "buy_professionalism")   # pack 1 (pkg 49)
-    b.run("learn_spell", name=PROF_SPELL, circle=1, source=CLASS)
+    b.run("learn_spell", name=PROF_SPELL, circle=1, source=PROF)
     wood = b.skill("craft_3", WOOD)
     conc = b.skill("concentration")
     magic = b.skill("know_magic")
