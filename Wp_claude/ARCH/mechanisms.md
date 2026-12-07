@@ -21,7 +21,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 [Training purchases](#training-purchases) | [Pools](#pools) | [Rerolls](#rerolls) |
 [Comfort per fight](#comfort-per-fight) | [Generic form engine](#generic-form-engine) | [Rest](#rest) |
 [Injuries and pain](#injuries-and-pain) | [Notes](#notes) | [Layout and themes data](#layout-and-themes-data) |
-[Class catalog](#class-catalog)
+[Class catalog](#class-catalog) | [Rule sets](#rule-sets)
 
 ## AC ladder
 - What: which AC layer an attack roll landed in. base = 10 + every negative part; then the layers in a fixed order
@@ -287,7 +287,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Rules: RULES/catalog.md (files, sources, Buy and Add, single entries, packs, remove, player files, editing, taking
   weapons / armor / spells), RULES/races.md.
 - Tests: storage/test_catalogs, model/test_pkg39b, test_pkg39c, test_pkg40b .. test_pkg40e, test_pkg42d, test_pkg42e,
-  test_pkg46b, ui/test_p40c, ui/test_p46.
+  test_pkg46b, test_pkg47a, ui/test_p40c, ui/test_p46, ui/test_p47.
 - Limits: weapon groups are not taken yet (classes: package 45, see [Class catalog](#class-catalog)); a skill family
   needs a sub-skill name (Q304).
 
@@ -467,3 +467,32 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Limits: no UI tab for the class view yet (the catalog, packs, pools, statuses and effects show as before); no
   multiclass, no level tables, no levels 7+; class abilities grant no catalog feats yet; the sample classes stay
   (tests use them).
+
+## Rule sets
+- What: the catalog kind mechanics (tab "Mekhaniki", package 47) holds the rule sets Classic / Godbound / Ranniag;
+  exactly one is active (Character.mechanics, a snapshot of the taken entry: id, name, effects, chosen; default
+  Classic = no effects = every rule unchanged). A rule set is data: its effects set the declared choice switches
+  spell_classes, slots, slot_casting, item_brand, gear_wear, balance_energy (switches.json; read only from the active
+  rule set by `rule_set.value`, never from a feat) and other targets (Ranniag base_slots +3, counted through
+  derived_view.other_sources). Nothing is converted on a switch: slots, mana, brands and the lost energy stay stored;
+  Godbound hides the slots (sheet_numbers.slot_pools empty; the bridge keeps a stored circle the state does not hold)
+  and a slot caster casts by the mage rules (`rule_set.caster`); Ranniag: the item brand line (Item.brand; elsewhere
+  the name "<name> [<brand>]"), end_mission (gear wear), the energy (Character.energy_lost: the combat cap hits stay
+  lost after end_combat, short rest +1, restore_energy for BP).
+- Data: `wp/catalog/data/mechanics.json`, `wp/rules_data/switches.json`; `Character.mechanics` (`Mechanics`),
+  `Character.energy_lost`, `Item.brand`.
+- Commands: `catalog_add` / `catalog_buy` kind mechanics (the Session refuses a switch of a chosen rule set outside
+  the editor mode: editor_mode_needed; the result warns rules_change), `set_slots`, `end_mission`, `restore_energy`;
+  hooks in `short_rest` and `end_combat`.
+- Views: `resources` and `combat` ("mechanics": id, name, energy, wear, slots_forbidden, brand_line ...), `items`
+  (ItemView title, brand), the item form (field brand only where the rule set has the brand line).
+- Numbers: constants mechanics.wear_hp, mechanics.wear_charges, mechanics.energy_short_rest, mechanics.energy_bp_cost;
+  the effects of the entries (base_slots 3).
+- Code: `wp/model/rule_set.py`, `wp/commands/mechanics_cmds.py`, `wp/commands/catalog_take_cmds.py`,
+  `wp/model/sheet_numbers.py`, `wp/model/bridge.py`, `wp/commands/combat_cmds.py`, `wp/model/derived_view.py`
+  (balance max), `wp/app/session.py` (the editor gate), `wp/app/forms.py`, `wp/ui/resources_block.py` (Energy, its
+  button), `wp/ui/combat_tab.py` (End of mission), `wp/ui/tab_catalogs.py` (the warning).
+- Rules: RULES/modules.md.
+- Tests: model/test_pkg47a, ui/test_p47, model/test_pkg47b (Clementine).
+- Limits: not built: the pursuit counter; narrative only: level-up ritual, loot identification, merchants, clan help;
+  open readings Q349-Q353.

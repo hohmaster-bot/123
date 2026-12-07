@@ -2,7 +2,7 @@
 
 The UI talks only to `wp.app.session.Session` (D25): `session.view(panel id, **params)` gives the data of a panel, `session.dispatch(command, **params)` changes the character and returns the topics (panel ids) to refresh. Fields below are read from a sample character (tests/perf/heavy.py).
 
-Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `add_injury`, `add_qualification_ability`, `add_template`, `burn_quirk`, `buy_ability`, `buy_training`, `catalog_add`, `catalog_buy`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `move_hand_item`, `pack_add`, `pack_buy`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_held_by`, `set_manual_condition`, `set_race_name`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `start_combat`, `swap_slots`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`
+Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `add_injury`, `add_qualification_ability`, `add_template`, `burn_quirk`, `buy_ability`, `buy_training`, `catalog_add`, `catalog_buy`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `move_hand_item`, `pack_add`, `pack_buy`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_held_by`, `set_manual_condition`, `set_race_name`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `start_combat`, `swap_slots`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`
 
 ## attacks
 
@@ -99,6 +99,17 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `percent`: tuple[]
 - `in_combat`: bool
 - `iterative_count`: int
+- `mechanics`: map
+  - `brand_line`: bool
+  - `chosen`: bool
+  - `energy`: bool
+  - `energy_lost`: int
+  - `id`: str
+  - `name`: str
+  - `slot_casting`: str
+  - `slots_forbidden`: bool
+  - `spell_classes`: str
+  - `wear`: bool
 - `morale_active`: bool
 - `morale_bonus`: int
 - `morale_scale`: int
@@ -414,6 +425,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `restore_actions()`
   - `restore_all_balance(pick_id='')` reasons: not_enough_charges_have, restoring_blocked, wrong_pick
   - `restore_charges(owner_kind='item', owner_id='')`
+  - `restore_energy()` reasons: energy_full, no_energy, not_enough_bp
   - `restore_mana(amount=0)` reasons: amount_must_0, restoring_blocked
   - `restore_pool(pid='')` reasons: restoring_blocked
   - `restore_reactions()`
@@ -438,6 +450,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
   - `set_main_hand(rid='', side='')` reasons: no_attack_record
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
+  - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
   - `set_spell_damage(spid='', damage=())` reasons: not_found
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_favorite(sid='', value=True)`
@@ -573,6 +586,17 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `current`: int
   - `max`: int
   - `over_max`: bool
+- `mechanics`: map
+  - `brand_line`: bool
+  - `chosen`: bool
+  - `energy`: bool
+  - `energy_lost`: int
+  - `id`: str
+  - `name`: str
+  - `slot_casting`: str
+  - `slots_forbidden`: bool
+  - `spell_classes`: str
+  - `wear`: bool
 - `ot`: int
 - `overload`: int
 - `pain`: int
@@ -614,6 +638,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `restore_actions()`
   - `restore_all_balance(pick_id='')` reasons: not_enough_charges_have, restoring_blocked, wrong_pick
+  - `restore_energy()` reasons: energy_full, no_energy, not_enough_bp
   - `restore_mana(amount=0)` reasons: amount_must_0, restoring_blocked
   - `restore_pool(pid='')` reasons: restoring_blocked
   - `restore_reactions()`
@@ -622,6 +647,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_hp_roll(level=1, value=1)` reasons: hit_die_hp_must, no_hit_die_roll
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
+  - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
   - `set_temp_hp(value=0)` reasons: temp_hp_cannot_negative
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
@@ -717,11 +743,17 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `will`: Stat
 - `switches`: map
   - `at_negative_hp`: str
+  - `balance_energy`: str
   - `death_pain_cap`: int
   - `exp_percent`: int
+  - `gear_wear`: str
   - `heal_percent`: int
+  - `item_brand`: str
   - `natural_regen_percent`: int
   - `pain_reduction`: int
+  - `slot_casting`: str
+  - `slots`: str
+  - `spell_classes`: str
 - commands:
   - `activate_status(sid='', ticks=None)`
   - `add_experience(amount=0, note='', at='')`

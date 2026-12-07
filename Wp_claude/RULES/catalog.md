@@ -87,6 +87,8 @@ Mechanism: ARCH/mechanisms.md#catalog-kinds-sources-buy-add-packs.
   carry the module of their file; owner: "Классы вне модуля работают": the classes, class abilities and class packs
   have no module. The entry forms have the module field (a chooser: none + the list). Switching module MECHANICS is
   package 47. The module tag / file label load warning stays as above (Q348).
+- Package 47: the kind mechanics is the tab "Механики" (the rule sets; RULES/modules.md); it has no filters; its
+  entries carry no module field.
 
 ## Buy and Add [OWNER, package 39, decision 5; D38]
 - Every catalog entry a character can hold has two buttons. "Купить" (Buy) pays its price and checks its conditions

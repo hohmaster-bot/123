@@ -1635,7 +1635,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (837)
+## Лишние ключи (нигде не нужны) (846)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1663,6 +1663,8 @@
 - `combat.attacks`
 - `combat.cycle`
 - `combat.end`
+- `combat.mission`
+- `combat.mission_hint`
 - `combat.out`
 - `combat.quick`
 - `combat.reactions`
@@ -1764,6 +1766,7 @@
 - `form.field.base_slots`
 - `form.field.base_speed`
 - `form.field.bp_bonus`
+- `form.field.brand`
 - `form.field.charge_per_round`
 - `form.field.charges`
 - `form.field.charges_current`
@@ -2106,6 +2109,7 @@
 - `rerolls.rule.manual`
 - `rerolls.rule.short_rest`
 - `rerolls.use`
+- `resource.energy`
 - `resources.amount`
 - `resources.bad_edit`
 - `resources.button.damage_to_balance`
@@ -2114,6 +2118,7 @@
 - `resources.button.overload_minus`
 - `resources.button.overload_plus`
 - `resources.button.plus`
+- `resources.button.restore_energy`
 - `resources.button.take_damage`
 - `resources.damage_type`
 - `resources.edit_hint`
@@ -2276,6 +2281,7 @@
 - `tabs_page.catalog_kind.drive_types`
 - `tabs_page.catalog_kind.feats`
 - `tabs_page.catalog_kind.items`
+- `tabs_page.catalog_kind.mechanics`
 - `tabs_page.catalog_kind.packs`
 - `tabs_page.catalog_kind.race_abilities`
 - `tabs_page.catalog_kind.skills`
@@ -2297,6 +2303,7 @@
 - `tabs_page.catalogs.export_file`
 - `tabs_page.catalogs.import_file`
 - `tabs_page.catalogs.imported`
+- `tabs_page.catalogs.mechanics_ask`
 - `tabs_page.catalogs.new_entry`
 - `tabs_page.catalogs.new_file`
 - `tabs_page.catalogs.new_file_label`
@@ -2376,6 +2383,7 @@
 - `tabs_page.injuries.empty`
 - `tabs_page.injuries.summary`
 - `tabs_page.injuries.take`
+- `tabs_page.inventory.brand`
 - `tabs_page.inventory.effects`
 - `tabs_page.inventory.empty`
 - `tabs_page.inventory.equip`
@@ -2469,6 +2477,7 @@
 - `warning.block_under_minimum`
 - `warning.hp_controls_hidden`
 - `warning.low_contrast`
+- `warning.rules_change`
 - `xp.goal`
 - `xp.log`
 - `xp.no_goal`

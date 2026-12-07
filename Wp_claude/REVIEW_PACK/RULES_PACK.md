@@ -63,6 +63,7 @@ then the domain ratings and the top-10 list.
 - crafting.md
 - doll.md
 - races.md
+- modules.md
 - Appendix (drafts, not built): ac_zones.md
 - Data tables
 
@@ -132,6 +133,7 @@ Each file: rules, then numeric examples (use them as tests).
 | crafting.md | recipes, OV, craft DC, unusual items, ILVL |
 | doll.md | 22 doll slots |
 | races.md | races: what a race stores, taking / changing a race, paid traits, languages, movement (package 36) |
+| modules.md | the rule sets Классик / Годбаунд / Ранниаг (catalog tab "Механики", package 47) |
 
 Cross-cutting: ANY part of the sheet (item, feat, race, class, injury, quirk, buff) can change ANY base parameter
 (stats, resources, regen, caps, forbid recovery, add resources). Model this as one generic effect system.
@@ -1002,7 +1004,8 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   weapon / armor proficiency or skill points per level (entries, the class record, the class view). The source texts
   in classes_src/ stay unchanged. Consequence: the professionalism skills are not checked against a class list (Q346).
 - Q339: Магическая башня base slots counted from the tower, which the 2nd professionalism builds: professionalism
-  1 -> +0, 2 -> +2, 3 -> +4 (2 x (professionalism - 1) once professionalism >= 2).
+  1 -> +0, 2 -> +4, 3 -> +6 (2 x professionalism once professionalism >= 2). Package 47, owner: "Магическая башня
+  дает 0 / 4 / 6 и так далее" (package 46 had +0 / +2 / +4 by mistake).
 - Q334, Q335, Q336, Q338, Q340, Q341, Q343, Q344: as is.
 
 #### Structure
@@ -1063,8 +1066,8 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   situational damage + overload (natural attacks; "заряд поля" read as the overload, Q340).
 - Professionalism (package 46: 4 entries not tied to a level and one pack): a spell of the max circle per purchase,
   Научное колдовство, Контроль поля (text); Магическая башня "+2 слота базы за каждый вложенный профессионализм"
-  counted from the tower (the 2nd professionalism, owner Q339): base slots 2 x (professionalism - 1) once
-  professionalism >= 2 (1 -> +0, 2 -> +2, 3 -> +4), shown also as the separately marked number; the tower bonuses are statuses (On while
+  counted from the tower (the 2nd professionalism, owner Q339): base slots 2 x professionalism once
+  professionalism >= 2 (1 -> +0, 2 -> +4, 3 -> +6; package 47 owner), shown also as the separately marked number; the tower bonuses are statuses (On while
   in the tower; Лаборатория +1 to linguistics / magic devices / magic art, Серебряная магия +1 saves).
 
 #### Отступник (otstupnik.txt)
@@ -1975,6 +1978,8 @@ Mechanism: ARCH/mechanisms.md#catalog-kinds-sources-buy-add-packs.
   carry the module of their file; owner: "Классы вне модуля работают": the classes, class abilities and class packs
   have no module. The entry forms have the module field (a chooser: none + the list). Switching module MECHANICS is
   package 47. The module tag / file label load warning stays as above (Q348).
+- Package 47: the kind mechanics is the tab "Механики" (the rule sets; RULES/modules.md); it has no filters; its
+  entries carry no module field.
 
 #### Buy and Add [OWNER, package 39, decision 5; D38]
 - Every catalog entry a character can hold has two buttons. "Купить" (Buy) pays its price and checks its conditions
@@ -2507,6 +2512,55 @@ weapon group or module is written in code: a race is catalog data (since package
   pack name. Priced traits, buy-outs and the Mordon histories stay single entries. Renaming the race keeps every
   ability. A character saved before loads with its race as its race name and its abilities and numbers unchanged.
 
+## File: modules.md
+
+### Modules: the rule sets (catalog tab "Механики") [OWNER, package 47, 2026-12-07]
+Mechanism: ARCH/mechanisms.md#rule-sets.
+
+#### The tab and the choice [OWNER]
+- A catalog tab "Механики" (kind mechanics). Entries: Классик, Годбаунд, Ранниаг. Taking one (Add) switches the
+  character's rule set. Exactly one is active; Классик is the default for new and old characters.
+- Each entry carries a description text.
+- The rule sets are DATA (wp/catalog/data/mechanics.json): each entry lists effects that set declared rule switches
+  (wp/rules_data/switches.json, target switch:<id>) and other effect targets (base_slots). A new rule set is a new
+  entry where the switches allow it.
+- Switching later: editor mode only, with the warning "правила изменятся". NOTHING is converted or deleted. Slots and
+  mana are stored separately; the rule set only decides what is shown and what pays. Back to Классик: the slots return
+  exactly as they were. Current values are not synced; the player fixes them by hand.
+- Built reading (Q353): "later" = after a rule set was taken once; the first choice is free (outside the editor
+  mode too); taking the active one again is refused (mechanics_active).
+
+#### Классик [OWNER]
+- "Классик это откат работы программы к заводским (классическим, базовым, стартовым) настройкам согласно правилам" =
+  every current rule, unchanged (the entry has no effects).
+
+#### Годбаунд [OWNER]
+- "дает возможность учить всем классам все заклинания (описание) и запрещает брать слоты в классы".
+- Learning any spell is allowed for any class (no class-list limit). Built: switch spell_classes = any; Классик has
+  no class-list check either (package 42: the class list of a spell is a label, Q350).
+- Slots cannot be taken: the slot purchase set_slots is refused (slots_forbidden); the stored slots are hidden (not
+  shown, not paid) and kept (Q349).
+- Slot casters use mana and cast by the mage rules (classes_magic.md "Spell cost"): mana cost by the circle table,
+  balance = the mana cost, overload X, the mana level limit, the armor mana penalty.
+- Example (tests): slot caster, mana 10/10, slots circle 1 2/2, balance 4, circle 1 standard action: Классик -> slot
+  1/2, mana 10, balance 4, overload +4; Годбаунд -> mana 9, balance 3, overload +2, slots 2/2 kept and hidden.
+
+#### Ранниаг [OWNER]
+- Brand: "добавление Бренда в предмет". In Ранниаг a separate EDITABLE line "Бренд" in the item form and view. "В
+  случае перехода в другие механики бренд пишется после имени [название бренда]": in other rule sets the item shows as
+  "<name> [<brand>]". The brand is kept, never lost. Example: Меч, brand Бренд -> Классик "Меч [Бренд]".
+- "Базовая база растет на 3": +3 base points at the start (effect base_slots +3: base 5 -> 8).
+- Gear wear: an "end of mission" action. Everything that was ON the character (worn / held / carried, not at the base)
+  loses 1 HP (min 0); charged / consumable items lose 1 charge (constants mechanics.wear_hp, mechanics.wear_charges).
+  Example: armor 10 -> 9, a sword at 0 stays 0, an item at the base unchanged, a wand 5 HP 3 charges -> 4 HP 2
+  charges, potions 3 -> 2; an item without HP is not tracked (Q352).
+- Exhaustion: the balance max is shown as "энергия". It does NOT regenerate after combat; a short rest gives +1 (not
+  above the natural max); 1 BP restores it to max (constants mechanics.energy_short_rest, mechanics.energy_bp_cost).
+  Built reading (Q351): the combat hits that lower the balance max (the homerule cap) stay lost after the combat.
+  Example: max 4 (BP 1 + bonus 3), two hits -> 2 after combat (Классик: 4 again); short rest -> 3; 1 BP -> lost 0,
+  max 0 + 0 + 3 = 3 (the spent BP is part of the max, rest.md).
+- Not built: the pursuit counter. Narrative only: level-up ritual, loot identification, merchants, clan help.
+
 ## Appendix: ac_zones.md (DRAFT, not built; review optional)
 
 ### AC zones (AC by direction) [OWNER, package 13 H] - DRAFT, NOT IMPLEMENTED
@@ -2685,6 +2739,10 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | pain.death_cap | 8 | pain | pain count that kills |
 | rest.short_rest_costs | {"heal": 1, "charges": 2, "spirit": 2, "stat": 1, "pain": 1, "mana": 1, "divine": 1} | BP | short rest option prices |
 | rest.free_heal_base | 2 | HP | free heal of the short rest = this + level |
+| mechanics.wear_hp | 1 | HP | end of mission (Ranniag): every item on the character loses this much item HP (min 0) |
+| mechanics.wear_charges | 1 | charges | end of mission (Ranniag): a charged item loses this many charges, a consumable this many units (min 0) |
+| mechanics.energy_short_rest | 1 | balance | exhaustion (Ranniag): a short rest gives back this much lost energy (balance max) |
+| mechanics.energy_bp_cost | 1 | BP | exhaustion (Ranniag): restoring the energy (balance max) to the max costs this many BP |
 | skills.advanced_roll_bonus | 3 | roll | bonus of an advanced / specialized skill |
 | skills.rank_price | {"normal": 20, "advanced": 15, "specialized": 10} | map | +1 rank = price * new rank, by tier |
 | skills.promote_base | 40 | training | make advanced = base + per_other * others |
