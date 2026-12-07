@@ -153,7 +153,9 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
   9. [CORE DONE, package 48] Summons (RULES/summons.md): the creature cards, templates, lifetime, companions as data,
      commands and the view summons; the windows (Classic tab "Призывы" + card window, Lite small window) are next,
      sketch and variants: ARCH/summons_ui_memo.md.
-  10. Package 49: the classes Рейнджер, Скаут, Механик by ARCH/class_playbook.md (the Механик constructs and the
+  10. [DONE, package 49] Owner decisions on the 3 built classes (actives with a hover D-C3, the field mark kinds,
+     professionalism BY NUMBER packs, the tower base buff items) + the logic audit Wp_claude/tests/AUDIT_49.md.
+  11. Next package: the classes Рейнджер, Скаут, Механик by ARCH/class_playbook.md (the Механик constructs and the
      Рейнджер animal as summons data).
 
 ## Phase 6 - release v1.0

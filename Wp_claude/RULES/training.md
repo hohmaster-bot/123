@@ -116,6 +116,11 @@ Old beta had no real edit or training mode: just an "add X" button. The new app 
   do NOT develop it further (no new code for it).
 - Cannot exceed character level. [OWNER package 45, closes Q105] Professionalism can be bought at most <character
   level> times (Character.professionalism counts the purchases). Tests: level 3 -> 3 purchases, the 4th refused.
+  [OWNER package 49] A class with ITS OWN professionalism buys it BY NUMBER ("Я поэтому и говорил тебе нарезать все
+  способности"): the pack "Профессионализм <Класс> N" (Buy 300, the count +1, the abilities of number N; Add free in
+  the editor mode); "Warnings, never blocks: N is not count + 1, or the count would exceed the level"; the Training
+  tab purchase is the same code path as Buy of the next number. The refusal at the level stays only for the 300
+  option of a class without its own professionalism. RULES/classes.md "Owner decisions ... package 49".
 - Class abilities (ONLY class abilities) may reference professionalism level instead of character level.
 - Professionalism may also be a REQUIREMENT for activating items.
 - Example: a wizard gets Mage Tower: gives professionalism x2 slots, spendable on narrative bonuses; effectively base bonuses.

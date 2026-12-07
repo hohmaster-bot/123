@@ -4,6 +4,12 @@ The exact, repeatable steps learned from packages 45-47 (Колдун, Волш�
 order for every new class (Рейнджер, Скаут, Механик ...). Mechanism reference: ARCH/mechanisms.md#class-catalog;
 the owner rules: RULES/classes.md. Nothing here is a new rule.
 
+Owner hard rule (package 49): "Если я сказал, что работает определенным образом, значит определенным, и не другим. Не
+додумывать, спрашивать." Where the owner text says how something works, build exactly that; where it does not, NO
+invented mechanics: keep the text (a reminder where an event exists) and write an open question quoting the owner
+line; an assumption may only choose between readings the text allows, and says which. Every owner decision goes to
+RULES/*.md and ARCH/decision_log.md at once ("Я не хочу повторять одно и то же по 10 раз").
+
 ## 0. Pre-flight checklist
 - [ ] The owner text is in the chat / package, complete for levels 1-6 (the level table and every ability it names).
 - [ ] `git status` clean; STATUS.md and the last package report read.
@@ -53,6 +59,13 @@ the owner rules: RULES/classes.md. Nothing here is a new rule.
 | a bonus to a sheet number ("+2 к КД", "бонус удачи = перегрузке") | `effects`: target, value (number or formula), btype | #effects-and-targets |
 | a bonus only in a situation ("против заклинаний школы") | `effects` with `situational` text (never in a total) | #situational-bonuses |
 | a bonus to a target the player chooses ("на выбранный навык") | `choice: "skill"` + effect target `skill:@choice` (the player sets it: set_ability_choice) | #effects-and-targets |
+| "позволяет считать его специализированным и продвинутым" (the chosen skill) | `choice_tier: "specialized"` (counted on read) | #effects-and-targets |
+| an option that gives a buff (D-C3: "баф применяется как стандартный баф") | `statuses` (a standard status with its button), never an active | #statuses-and-ticks |
+| an active ("мгновенным действием", "сбросить метку", "один раз за бой ... сбросить перегрузку") (D-C3: "вынести на панель и ... навести мышкой и увидеть КС, урон текущий") | `actives`: id, name, text, spend ("feat:<id>"), drop_status (id or "tag:<tag>"), set_overload, add_status, hover (number ids) | #actives |
+| a mark / overload ability: (a) continuous "пока у Вас есть метка" with the cap the text names | an effect with `condition: "status_tag:field_mark"` (or a formula with the cap, e.g. min(overload, level)) | #actives |
+| (b) one-shot "сбросить метку" | an active drop_status "tag:field_mark" + add_status (only when the text names the duration) | #actives |
+| (c) "раз за бой / в сессию / в месяц" | `usage` charges (combat_start / manual) or a pool refilled by hand | #actives |
+| a bonus that "занимает слоты базы" (a base buff) | a catalog item with `base_buff: true`, `base_slot_cost: X` | RULES/gear.md "Base" |
 | a reroll ("перебросить") | `rerolls`: id, name, charges, recharge | #rerolls |
 | a number the player reads (DC, damage dice, rounds, a cap) | `numbers`: id, name, formula | #class-catalog |
 | a battlefield event to remember ("в нулевую инициативу", "в начале боя") | `triggers` (an event or manual, text, optional action) | #triggers-and-reminders |
@@ -63,11 +76,17 @@ purchases count), `pool:<id>` (the current of a pool), `bab`. Integer division r
 is `(level + 2) / 3`; a cap is `min(a, b)`. A rule number that is not a class number goes into
 `wp/rules_data/constants.json` (D23), never into code.
 
-## 5. Own professionalism
-- A class with its own professionalism: `own_professionalism: true`, the text in `professionalism_text`; the purchase
-  costs 300 (constant `training.professionalism_cost`) and can be bought up to <level> times (buy_professionalism).
-- Its abilities are entries not tied to a level (level 0) plus one option pack "<Класс>: профессионализм"; their
-  numbers read `professionalism` (e.g. Магическая башня 2 x professionalism once professionalism >= 2).
+## 5. Own professionalism (BY NUMBER, package 49 owner: "Я поэтому и говорил тебе нарезать все способности")
+- A class with its own professionalism: `own_professionalism: true`, the text in `professionalism_text`.
+- Cut the text BY NUMBER: what the 1st, 2nd, ... purchase gives ("Когда Вы берете профессионализм первый раз",
+  "Начиная со второго профессионализма", "Каждый нечетный / четный раз", "Каждый раз ..."). The abilities are entries
+  not tied to a level (level 0, no option); one pack per number N (1-6): pack_kind `class_prof`, fields `class`,
+  `number`, `entries` (the abilities of number N, may be empty), `reminder` (what the player does by hand: "1 spell
+  of the max circle", skills ...), name "Профессионализм <Класс> N".
+- Buy of pack N pays 300 (constant `training.professionalism_cost`), the count +1; Add (editor mode) is free; the
+  warnings prof_number / prof_over_level never block; the Training tab purchase (buy_professionalism) of such a class
+  is the same code path (the pack of number count + 1). Numbers that grow with the count read `professionalism`
+  (e.g. Магическая башня 2 x professionalism once professionalism >= 2).
 
 ## 6. Rule set notes (RULES/modules.md)
 - Godbound: no slots (set_slots refused, stored slots hidden); any class learns any spell; slot casters cast on mana by

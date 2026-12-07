@@ -1010,6 +1010,47 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   дает 0 / 4 / 6 и так далее" (package 46 had +0 / +2 / +4 by mistake).
 - Q334, Q335, Q336, Q338, Q340, Q341, Q343, Q344: as is.
 
+#### Owner decisions [OWNER 2026-12-07, package 49] (word for word)
+- Hard rule: "Если я сказал, что работает определенным образом, значит определенным, и не другим. Не додумывать,
+  спрашивать." Where the owner text says how something works, build exactly that; where it does not, no invented
+  mechanics: the text stays with a reminder and an open question quoting the owner line. "Я не хочу повторять одно и
+  то же по 10 раз": every owner decision goes into RULES/*.md and ARCH/decision_log.md at once.
+- Q358, a bug: "Если число жетонов ненависти колдуна превышает его уровень … вызывает зверя". Hate tokens have NO max
+  (a counter); the number "Зверь элдримансии: порог" = level.
+- Q359: "Если сказано аналогично, значит тот же бонус". The Отступник Фамильяр = the Волшебник familiar (Голос
+  фамильяра: the spell discount 2 x level; Компетенция фамильяра: +3 / +1 per 3rd level on the chosen skill; Захват
+  маны), computed from the Отступник level.
+- Q360: "Да, поэтому когда активна перегрузка и он не снимал метку магии, он будет получать бонус АЦ". Поле защиты:
+  the wizard himself gets the deflection AC = overload while the mark is on.
+- Q365, a bug: the familiar text "позволяет считать его специализированным и продвинутым": the chosen skill counts as
+  specialized and advanced (on read; the stored tier is not changed). Клементин stays Кулинария +9.
+- Q345-Q348, Q361-Q364: as is.
+- D-C3: "Если мы активируем опцию и она дает баф, то баф применяется как стандартный баф. У нас есть система бафов и
+  в ней есть нужные инструменты. Если это активка, то ее нужно вынести на панель и иметь возможность навести мышкой и
+  увидеть КС, урон текущий и так далее." A buff-giving option is a standard status; an active is a panel button
+  (command use_active) whose hover shows the live numbers (DC, damage, charges left, caps) and why it cannot be pressed.
+- Field mark: "некоторые разовые, некоторые работают и у них есть лимит в зависимости от уровня". Every Волшебник
+  bond / creature / school ability is classified ONLY by its text: (a) continuous while the mark / overload lasts,
+  with the cap the text names, stops when the mark goes; (b) one-shot: the text says the mark is dropped: a button
+  drops it and puts the ability's own effect as a status with the duration the text names; (c) per-time limits the
+  text names (once per combat / session / month) as charges. No cap or duration named: none added (text + question).
+  The table: Wp_claude/tests/PACKAGE49_REPORT.md "Field-mark table".
+- Magic tower: "По сути башня дает доп. слоты базы. Эти слоты можно использовать просто как базу, а можно по
+  договоренности с мастером заложить туда бафы, которые дают кнопки, или бонусы/бафы/другое." The 10 tower bonuses
+  are BASE BUFFS (the Q330 mechanism, RULES/gear.md "Base"): they occupy X base slots (X = the number in brackets) and
+  give their bonus until removed; over the slots: the usual over mark. The tower slots: +0 / +4 / +6 (Q339).
+- Контроль поля: "мгновенным действием начать свой первый раунд с четырьмя раундами перегрузки, как если бы
+  произнес кантрип 0 круга. Это тратит число доступных ему кантрипов в день." An active: the overload becomes 4 and
+  1 cantrip charge is spent; refused at 0 cantrips; the hover shows the cantrips left; not blocked after round 1 (the
+  GM polices it).
+- Professionalism BY NUMBER: "Я поэтому и говорил тебе нарезать все способности". Packs "Профессионализм <Класс> N":
+  Волшебник 1 = Научное колдовство + Контроль поля + 1 spell of the max circle; Волшебник 2 = Магическая башня + 1
+  spell; Волшебник 3+ = 1 spell; Колдун per its text (odd: spell DC +1; even: a spell a circle above; each: "2
+  продвинутых навыка … 1 ранг … 1 заклинание высшего круга" as a reminder). Buy of pack N: pay 300, the count +1, the
+  abilities of number N; Add (editor mode): the same for free. Warnings, never blocks: N is not count + 1, or the
+  count would exceed the level. The Training tab purchase for an own-professionalism class is the SAME code path as
+  Buy of the next number. Клементин: exactly the pack 1 abilities, training 1000 / 0.
+
 #### Structure
 - Class entry (catalog kind classes, classes.json): name, hit die, own professionalism (its text; its numbers are class numbers),
   typed_numbers (BAB / saves stay the typed values, D-C1), spellbook, and for Колдун the known spells table
@@ -1019,8 +1060,9 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   class:<class id>; field level = the class level that gives it, group / pick / min_level / needs / excludes for the
   warnings; repeatable options (Изучение магии, Зона помех) may be taken again (<id>_2 ...).
 - Option packs (packs/core.json, pack kind class_option, package 46): one per option, named as the option
-  ("Тауматургия", "Связь с предметом: бижутерия", "Магическая школа: Отказ", "Волшебник: профессионализм", "Восточный
-  колдун"); Add / Buy takes every ability of the option (how the options were cut: Q345).
+  ("Тауматургия", "Связь с предметом: бижутерия", "Магическая школа: Отказ", "Восточный
+  колдун"); Add / Buy takes every ability of the option (how the options were cut: Q345). The Волшебник professionalism is not an option pack since
+  package 49: the packs "Профессионализм <Класс> N" (pack kind class_prof).
 - Packs (packs/core.json, pack kind class_level): "<Класс>, уровень 1 (база)" = the class entry + the fixed level 1
   abilities; "<Класс>, уровень N" only where the level gives a fixed ability (Колдун, уровень 2 = Прямой контакт).
   A level that gives only a pick (Отступник 2, 4, 6: a secret) has no pack (assumption Q338).
@@ -1031,8 +1073,9 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   overload, professionalism (the purchases count) and pool:<id> (the current of a pool). Never stored.
 
 #### Колдун (koldun.txt)
-- d4; own professionalism: the
-  same buy_professionalism (300, Q333) at most <level> times; "Каждый нечетный раз ... повысьте КС Ваших заклинаний
+- d4; own professionalism BY NUMBER (package 49): the packs "Профессионализм Колдун 1..6" (300 each, Q333; the
+  Training purchase = the pack of the next number; warnings, never blocks) with the reminder of the line "Вы
+  получаете 2 продвинутых навыка ... 1 заклинание Вашего высшего круга"; "Каждый нечетный раз ... повысьте КС Ваших заклинаний
   на 1; каждый четный - выучите заклинание на круг выше": numbers (professionalism + 1) / 2 and professionalism / 2,
   the spell DC number 10 + Хар + the odd bonus (+ circle).
 - Level 1 (base): Заклинания и магическая энергия (text + numbers), Отбросить материалы (text: the bonus feat is not a
@@ -1044,8 +1087,8 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   колдуна/3 (округлить вверх)" = (level + 2) / 3. Экзомансия: pool temporary mana 2 x level refilled at the combat
   start, counter echo points, number echo / 5 (DC). Пиромансия: counter passion (number). Гидромансия: counter wave
   charges, zero-initiative reminder with a -1 button. Танатропия: counter harvest charges, zero-initiative reminder.
-  Элдримансия: pool hate tokens with max = level (over the max = the beast condition), +1 / -1 buttons, the beast
-  status (10 ticks, +5 ft speed). Геомансия, Сакромансия, Цераномансия: numbers and text.
+  Элдримансия: hate tokens = a counter without a max (package 49, owner Q358), +1 / -1 buttons, the number "порог" =
+  level (more tokens than the level = the beast), the beast status (10 ticks, +5 ft speed). Геомансия, Сакромансия, Цераномансия: numbers and text.
 - Known spells: the table is data; learning a spell of a circle whose known spells reach the table number costs
   double ("Превысив этот лимит, колдун тратит в два раза больше очков тренировок"; Q336).
 - Восточный колдун: 5 entries, one per line (package 46, Q345) and one pack; the line "Вы теряете способность «прямой
@@ -1064,21 +1107,29 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   маны max level by the long rest, number 3 + level / 3), Муза (numbers), Аватар (max HP + level).
   Package 48 (owner: Q354 is a bug): "Компетенция фамильяра" (+3 circumstance, +1 at every 3rd level) is an EFFECT
   on the skill the player chose for the familiar: 3 + level / 3 circumstance on that skill (the ability asks a skill
-  choice; the class view warns until it is set; ARCH/mechanisms.md#effects-and-targets "chosen target").
+  choice; the class view warns until it is set; ARCH/mechanisms.md#effects-and-targets "chosen target"). Package 49
+  (owner Q365): the chosen skill counts as specialized and advanced (choice_tier, on read).
 - Магическая школа (group volshebnik_school, pick 1): 8 schools (package 46: the school entry + its quoted abilities,
   a pack each); the mark "магического поля" is a status (an On button) of the school entry; "КС как 10 + интеллект +
   перегрузка" = number; Превращение «Нечеловеческая мощь»: its own mark button, the mark gives attack + overload and a
   situational damage + overload (natural attacks; "заряд поля" read as the overload, Q340).
-- Professionalism (package 46: 4 entries not tied to a level and one pack): a spell of the max circle per purchase,
-  Научное колдовство, Контроль поля (text); Магическая башня "+2 слота базы за каждый вложенный профессионализм"
+- Professionalism BY NUMBER (package 49; package 46 had one option pack): packs "Профессионализм Волшебник N" (1 =
+  Научное колдовство + Контроль поля (an active: overload 4, a cantrip) + the spell reminder; 2 = Магическая башня +
+  the spell reminder; 3-6 = the spell reminder); Магическая башня "+2 слота базы за каждый вложенный профессионализм"
   counted from the tower (the 2nd professionalism, owner Q339): base slots 2 x professionalism once
-  professionalism >= 2 (1 -> +0, 2 -> +4, 3 -> +6; package 47 owner), shown also as the separately marked number; the tower bonuses are statuses (On while
-  in the tower; Лаборатория +1 to linguistics / magic devices / magic art, Серебряная магия +1 saves; package 48
-  self-review: Золотая магия "перебросить один бросок в сессию" = a reroll (1 charge, refilled by hand)).
+  professionalism >= 2 (1 -> +0, 2 -> +4, 3 -> +6; package 47 owner), shown also as the separately marked number; package 49 (owner): the 10 tower bonuses are
+  BASE BUFFS (catalog items "Башня волшебника: <name> (X)", X base slots; Лаборатория +1 to linguistics / magic
+  devices / magic art, Серебряная магия +1 saves, Золотая магия a reroll (1 charge, refilled by hand); the others
+  text only).
+- Field mark (package 49): every school mark status has the tag field_mark; it drops at overload 0 (the tick, an
+  active); Поле защиты = deflection AC = overload while the mark is on (Q360); the one-shot (b) abilities have a button
+  "сбросить метку" (+ their own status: Шаг через измерения, Предсказанная фортуна until the end of combat;
+  Неостановимое чудовище 5 rounds); Стабильная магия an active (overload 0, its charge per combat).
 
 #### Отступник (otstupnik.txt)
 - d6; spellbook; 5 cantrips a day (charges); no own
-  professionalism (the 300 option).
+  professionalism (the 300 option). Фамильяр (secret, package 49 owner Q359) = the Волшебник familiar from the
+  Отступник level (discount 2 x level, competence on the chosen skill counted specialized, Захват маны pool level).
 - Нестабильная энергия: pool max level + Int mod (manual: "не восстанавливается самостоятельно"); "раз в день ...
   восстановить ... модификатору интеллекта" = one charge by the long rest and a button gain_pool int_mod;
   "сопротивление магии 10 + его количество нестабильной энергии" = effect spell_resistance 10 + pool:unstable;
@@ -2281,6 +2332,11 @@ Old beta had no real edit or training mode: just an "add X" button. The new app 
   do NOT develop it further (no new code for it).
 - Cannot exceed character level. [OWNER package 45, closes Q105] Professionalism can be bought at most <character
   level> times (Character.professionalism counts the purchases). Tests: level 3 -> 3 purchases, the 4th refused.
+  [OWNER package 49] A class with ITS OWN professionalism buys it BY NUMBER ("Я поэтому и говорил тебе нарезать все
+  способности"): the pack "Профессионализм <Класс> N" (Buy 300, the count +1, the abilities of number N; Add free in
+  the editor mode); "Warnings, never blocks: N is not count + 1, or the count would exceed the level"; the Training
+  tab purchase is the same code path as Buy of the next number. The refusal at the level stays only for the 300
+  option of a class without its own professionalism. RULES/classes.md "Owner decisions ... package 49".
 - Class abilities (ONLY class abilities) may reference professionalism level instead of character level.
 - Professionalism may also be a REQUIREMENT for activating items.
 - Example: a wizard gets Mage Tower: gives professionalism x2 slots, spendable on narrative bonuses; effectively base bonuses.

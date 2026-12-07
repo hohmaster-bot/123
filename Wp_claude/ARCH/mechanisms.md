@@ -16,7 +16,8 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 [Conditions](#conditions) | [Situational bonuses](#situational-bonuses) | [Rule switches](#rule-switches) |
 [Sources of a number](#sources-of-a-number) | [Item activation tabs](#item-activation-tabs) |
 [Qualification abilities](#qualification-abilities) | [Charges usage and recharge](#charges-usage-and-recharge) |
-[Statuses and ticks](#statuses-and-ticks) | [Triggers and reminders](#triggers-and-reminders) | [Held by](#held-by) |
+[Statuses and ticks](#statuses-and-ticks) | [Triggers and reminders](#triggers-and-reminders) | [Actives](#actives) |
+[Held by](#held-by) |
 [Catalog kinds sources Buy Add packs](#catalog-kinds-sources-buy-add-packs) |
 [Training purchases](#training-purchases) | [Pools](#pools) | [Rerolls](#rerolls) |
 [Comfort per fight](#comfort-per-fight) | [Generic form engine](#generic-form-engine) | [Rest](#rest) |
@@ -84,7 +85,10 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   (Feat.choice_kind; the pick Feat.choice, command `set_ability_choice`); its effects name it with the placeholder
   `skill:@choice`, put together on read (`wp/model/ability_choice.py`: derived_view.feat_bonuses, blocks,
   sheet_targets); nothing chosen = the placeholder effects count for nothing and the class view warns
-  choice_needed. Example: Kompetenciya famil'yara 3 + level / 3 circumstance on the chosen skill.
+  choice_needed. Example: Kompetenciya famil'yara 3 + level / 3 circumstance on the chosen skill. Package 49 (owner
+  Q365): the entry field `choice_tier` ("specialized") makes the chosen skill COUNT as that tier on read
+  (`ability_choice.skills`: the roll, the free ranks up to the level, the tier prices, the skills view; the stored
+  tier is never written).
 
 ## Rule constants as targets
 - What: every numeric constant of constants.json is the effect target `const:<id>`: an effect adds its value
@@ -248,6 +252,29 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Rules: RULES/buffs.md "Triggers", "Reminders from effects".
 - Tests: model/test_pkg36b, test_pkg38a, test_races36, test_races37, test_pkg42a.
 - Limits: no "end of session" event (Q122, narrative).
+
+## Actives
+- What: (package 49, owner D-C3) an ACTIVE of a class ability is a panel button; a buff an option gives is a standard
+  status (never an active). Pressing it (`use_active`) does only what its data says, in this order, as one command:
+  spend one charge of an ability usage ("feat:<id>", refused at 0 / on cooldown), switch a status off (an id or
+  "tag:<tag>": "tag:field_mark" = every school mark), set the overload, drop the field marks at overload 0, switch a
+  status on for its own duration. The hover shows the live numbers the active names (ability numbers), the charges
+  left of what it spends and the refusal of a dry run. Field mark kinds (the Volshebnik texts): (a) continuous while
+  the mark is on (effect condition `status_tag:field_mark`, e.g. Pole zashchity) or while the overload lasts, with
+  the cap the text names; (b) one-shot: a button drops the mark (+ the ability's own status with the duration the
+  text names); (c) per-time limits as charges (usage / pools). Every school mark status has the tag field_mark and is
+  switched off when the overload is 0 (the tick, an active).
+- Data: `ClassActive` (wp/model/class_types.py: aid, name, text, spend, drop_status, set_overload, add_status,
+  hover), `Feat.actives` (catalog entry field `actives` of class_abilities); status `tags` of ability statuses.
+- Commands: `use_active`.
+- Views: `statuses` ("actives": (feat id, active id, name, text, hover {numbers, charges, refused})).
+- Numbers: in the active data (the overload value) and the ability numbers.
+- Code: `wp/model/actives.py` (rows, hover, drop_marks), `wp/commands/active_cmds.py`, `wp/model/races.py`
+  (`_actives`), `wp/commands/combat_cmds.py` (tick -> drop_marks).
+- Rules: RULES/classes.md "Owner decisions [OWNER 2026-12-07, package 49]" (D-C3, field mark, Kontrol' polya).
+- Tests: model/test_pkg49a (kinds a / b / c, Kontrol' polya, the hover), test_pkg49b (hover).
+- Limits: the buttons are on the reminders panel (wp/ui/status_blocks.py, hover = the live numbers); the conditions the texts name
+  (the overload at least twice the max circle, "the first round") are the player's (Q366, owner: the GM polices).
 
 ## Held by
 - What: an ability (feat), a status, a quirk or a training may be held by another ability, an item, a quirk, a
@@ -457,6 +484,11 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   class is refused: no multiclass; the same is skipped). Professionalism: bought at most <level> times
   (Character.professionalism; own class professionalism without skills, Q333); the formula variable professionalism.
   Learning a spell over the class table of known spells costs double (constant class.over_limit_spell_factor).
+  Package 49 (owner): a class with its own professionalism buys it BY NUMBER: packs of pack_kind class_prof
+  ("Professionalizm <Klass> N": fields class, number, reminder, the abilities of number N); Buy pays 300, Add is
+  free, the count +1, the reminder becomes a trigger note; warnings, never refusals: prof_number (N is not count + 1),
+  prof_over_level (also in the class view); `buy_professionalism` of such a class = `pack_cmds.prof_take` of the next
+  number (the same code path). The Volshebnik tower bonuses are base buff items (RULES/gear.md "Base").
 - Data: `wp/catalog/data/classes.json`, `class_abilities/core.json`, `packs/core.json` (texts word for word from
   Wp_claude/RULES/classes_src/); `ClassInfo` (+ typed_numbers, professionalism_text, module, spells_known),
   `ClassNumber`, Feat (+ group, pick, min_level, class_level, numbers, excludes, option).

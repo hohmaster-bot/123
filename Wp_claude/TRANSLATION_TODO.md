@@ -2,14 +2,15 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (892)
+## Нет в ru.json (896)
 
-### catalog (124)
+### catalog (128)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
 - `catalog.field.activation_day`
 - `catalog.field.activation_decade`
+- `catalog.field.actives`
 - `catalog.field.attack_kind`
 - `catalog.field.auto`
 - `catalog.field.bab_growth`
@@ -20,6 +21,7 @@
 - `catalog.field.charge_per_round`
 - `catalog.field.charge_source`
 - `catalog.field.charges_max`
+- `catalog.field.choice_tier`
 - `catalog.field.consumable`
 - `catalog.field.cooldown_rounds`
 - `catalog.field.cost`
@@ -71,6 +73,7 @@
 - `catalog.field.needs_flight`
 - `catalog.field.no_parry`
 - `catalog.field.node`
+- `catalog.field.number`
 - `catalog.field.numbers`
 - `catalog.field.on_use_status`
 - `catalog.field.own_professionalism`
@@ -87,6 +90,7 @@
 - `catalog.field.quantity`
 - `catalog.field.range_ft`
 - `catalog.field.refresh_on_reuse`
+- `catalog.field.reminder`
 - `catalog.field.rerolls`
 - `catalog.field.sample`
 - `catalog.field.scale`
@@ -920,14 +924,15 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (693)
+## Нет в en.json (697)
 
-### catalog (124)
+### catalog (128)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
 - `catalog.field.activation_day`
 - `catalog.field.activation_decade`
+- `catalog.field.actives`
 - `catalog.field.attack_kind`
 - `catalog.field.auto`
 - `catalog.field.bab_growth`
@@ -938,6 +943,7 @@
 - `catalog.field.charge_per_round`
 - `catalog.field.charge_source`
 - `catalog.field.charges_max`
+- `catalog.field.choice_tier`
 - `catalog.field.consumable`
 - `catalog.field.cooldown_rounds`
 - `catalog.field.cost`
@@ -989,6 +995,7 @@
 - `catalog.field.needs_flight`
 - `catalog.field.no_parry`
 - `catalog.field.node`
+- `catalog.field.number`
 - `catalog.field.numbers`
 - `catalog.field.on_use_status`
 - `catalog.field.own_professionalism`
@@ -1005,6 +1012,7 @@
 - `catalog.field.quantity`
 - `catalog.field.range_ft`
 - `catalog.field.refresh_on_reuse`
+- `catalog.field.reminder`
 - `catalog.field.rerolls`
 - `catalog.field.sample`
 - `catalog.field.scale`
@@ -1633,7 +1641,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (846)
+## Лишние ключи (нигде не нужны) (850)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1652,6 +1660,7 @@
 - `ac_variant.melee_parry`
 - `ac_variant.ranged`
 - `ac_variant.with_dex`
+- `actives.charges`
 - `catalog_module.classic`
 - `catalog_module.godbound`
 - `catalog_module.ranniag`
@@ -2247,6 +2256,8 @@
 - `statuses.rounds`
 - `statuses.star_off`
 - `statuses.star_on`
+- `statuses.summon`
+- `statuses.summon_rounds`
 - `strip.add`
 - `strip.journal`
 - `strip.remove`
@@ -2309,6 +2320,7 @@
 - `tabs_page.catalogs.pack_entries`
 - `tabs_page.catalogs.pack_kind.class_level`
 - `tabs_page.catalogs.pack_kind.class_option`
+- `tabs_page.catalogs.pack_kind.class_prof`
 - `tabs_page.catalogs.pack_kind.race`
 - `tabs_page.catalogs.pack_summary`
 - `tabs_page.catalogs.range_from`
