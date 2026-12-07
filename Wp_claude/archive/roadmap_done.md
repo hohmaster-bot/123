@@ -1,0 +1,111 @@
+# ROADMAP: Phases 0-3 and the old class-system note (moved in package 51, word for word)
+
+## Phase 0 - setup
+- [x] Branch `Rework`.
+- [x] `Wp_claude/` skeleton and `CLAUDE.md` in `Rework`.
+- [x] Owner rules in `Wp_claude/RULES/` (+ `UI_WISHES.md`).
+- [x] Baseline tests from RULES examples: `Wp_claude/tests/test_rules_baseline.py`, results in `tests/BASELINE_REPORT.md`.
+- [x] `.gitignore` (`characters/`, `__pycache__/`).
+- [x] Legacy `_check.py` checked: fails on a broken formula; only the schema check is dead (see GOTCHAS).
+- [x] Owner approved decisions D2-D19 (all A).
+
+## Phase 1 - rules (owner + Claude, one domain at a time)
+- [x] Rules written in `RULES/` for all domains (see `RULES/index.md`), numeric examples are tests.
+- [x] Rules written, incl. stats, training, crafting, doll.
+- [x] Rules written, no open questions.
+
+## Phase 2 - core
+Test runner that can fail (done: baseline script). Golden tests from RULES. Fix core bugs. Split core into modules (D9).
+
+## Phase 3 - nodes without visuals
+PHASE 3 DONE (package 23): session layer (D25, ARCH/app_layer.md), view contract (ARCH/view_contract.md), read
+cache and perf budgets, AC zones as data. What is left (owner, package 23):
+  1. Independent review 5 (RULES_PACK.md): DONE; its fixes are package 27.
+  2. Overlay prototype (Phase 4) - needs the owner's screen drawings A1, A2.
+  3. The UI (Phase 5).
+  PDF export is NOT built (not in RULES; no package asked for it).
+- Package 27 done: fixes of review 5 (input checks by declared types, file and constant limits, topics test, undo
+  keeps settings and journal, journal modes with a history archive, D29).
+- Package 24 done: hands with sides, AC cell variants and defence settings as data, doll layout data (D26).
+- Package 25 done: undo / redo, class system v0 (data, one class), drives with level notes and principles,
+  hidden item properties (Q109), the stored-only picks as flags, spell damage as data (D27).
+- Package 26 done: actions as a resource, flask bars, experience log and level history, the Classic screen v1
+  description (UI_WISHES.md; the owner's sketches go to UI/sketches/).
+- What is left: independent review 5; overlay prototype (needs the owner's drawings); the UI; PDF export with Qt in
+  the UI phase (QPdfWriter). Not built: multiclass, reverting an arbitrary journal line (undo / redo is the session
+  stack), mechanics of the stored-only picks (they are flags), dice rolling (never, by design; the one exception,
+  the status damage dice, is built in package 44, D44).
+Commands (D5), stable ids (D7), persistence (D11), settings split (D13), effects (D14-D17), catalogs contract, i18n (D4: RU / EN switch, wp/i18n/ru.json and en.json, refusal reason ids as keys; Russian only
+until then), theme, panel registry.
+- Before Phase 4: the owner sends screen drawings with labels (A1, A2...), Claude turns them into screen descriptions.
+- UI note (maneuvers): show only name, cost and numbers by default; everything else (description, tags, effects,
+  source, notes) in a collapsed details area, so the interface is not cluttered. Stances get their own visual element.
+- Owner goal: FULL control over bonuses and rules through settings. For now every NEW rule constant or switch goes into
+  Character.rules_settings (data) instead of code.
+- What is left after package 17 (owner, package 17):
+  1. Phase 3 remainder: Russian texts in wp/i18n/ru.json (owner, TRANSLATION_TODO.md); a status catalog (buffs.md).
+     Done: settings (19), rule constants (20), i18n files, themes, panel registry (21).
+  2. AC zones: built as data in package 23 from the draft (Q154-Q157); the full table can replace the data.
+  3. Phase 4 Lite (overlay) spike, Phase 5 UI (two modes: Classic and Lite, D20), Phase 6 release.
+  4. Class system later (below).
+- Q122 CLOSED (owner, package 17; XP changed in package 26: a log with notes, no threshold): money is narrative; there is no "start session" or "end session" button,
+  only the end of cycle. Not built on purpose.
+- Rule exists, no code yet: weapon picks without a numeric effect that are not once-per-combat (one attack per turn
+  without the [attack] tag, ignore the first vulnerability, ignore 20% cover) are stored only; what an item
+  qualification unlocks (Q109); principles, PDF export, journal revert (not in RULES yet).
+
+## Class system (future, Q61; not built)
+- No multiclass. A class has flags for BAB growth and stat growth, and a good or poor progression per save
+  (good grows to 12, poor to 6 by level 20).
+- PF-like defaults (ASSUMPTION, to confirm when built): good save = 2 + level / 2, poor save = level / 3 (rounded down).
+- Until then base saves and BAB are typed by hand.
+
+
+## Phase 5: the per-package lines of packages 32-47 (moved in package 51, word for word)
+
+Step 1 DONE (package 32): the window shell (python run_wp.py), regions from the profile, the three themes live,
+RU / EN, scale, the first-run hint, the experience strip and the identity block with real data (D32).
+Step 2 DONE (package 33): the resources block (tubes, value editor, temp HP strip, pools, own buttons), the level-up
+button with the 1000 xp cost (owner), the font settings (D33).
+Step 3 DONE (package 34 part 1): the Sources view and dialog for every number (editor mode), the Parameters block,
+the AC block, the small-window steps (D34).
+Step 5 DONE (package 34 part 2): statuses / favourites / reminders blocks, the tab bar and the combat tab.
+Package 35 P1: fixes of the owner review (Zero initiative, squares one by one, Sources zero rows, dialog sizes, the
+wrapping tab bar, the AC audit, the no-sources hint, own temp HP). Step 6 DONE (package 35 P2): the bottom strip, the
+Journal and Settings tabs. Step 1b DONE (package 35 P3): the theme editor and the background picture.
+Step 7 DONE (package 35 P4): the content tabs (Race and Class stay placeholders).
+Step 8 DONE (package 35 P5): the Classic layout editor.
+Package 36: owner fixes, the engine D35 (RULES/races.md), races in the character and the 12 races as data.
+Package 37: universal mechanisms (D36: const:<id> targets, catalog trainings, links both ways) and the 12 races done properly.
+Package 38: token rules, Toughness / Endurance, Wall of Bones, comfort per fight, rerolls (the Rerolls block), the "!"
+notes of the layout, the effect editor (D37).
+Package 39: catalog sources and the two filters, race abilities as catalog entries, Buy / Add of any entry (D38), the
+notes menu item, Banner of Blood, the UI audit (tests/PACKAGE39_REPORT.md: what works, what cannot be edited yet).
+Package 40: comfort in the resources block, the catalog of single entries, ready packs and the free race name (D39),
+Remove in the editor mode, several player catalog files. Next (package 41, owner): the sheet editor and "edit
+anything", then Lite, classes / class level packs, weapon groups.
+Package 41: "edit anything": the generic data-driven form editor (D40), the sheet editor, taken records, catalog
+entries (edit / new / duplicate / delete / reset / import / export), rule constants, pools / attacks / maneuvers, the
+training purchase row. Next: Lite, classes / class level packs, weapon groups (owner).
+Package 42: "edit anything" finished (D42): list / table fields in the forms, the skill form, the character name apart
+from the file name, the structured training purchases, weapons / armor / spells taken from the catalog, the Spells tab
+and the catalog field filters; the dice rule (D41). Next: Lite, classes / class level packs, weapon groups (owner).
+Package 43: cleanup (D43): the mechanisms reference ARCH/mechanisms.md (read it first), the rules archive
+ARCH/rules_archive.md, the "as is" assumptions grouped for a bulk confirmation, a code cleanup table, the weapon
+qualification abilities by level (decision 3). Next: classes / class level packs, Lite, weapon groups (owner).
+Cleanup suggestions not done (PACKAGE43_REPORT.md "Code cleanup table"): one items.worn() for every "worn or held"
+check; one recharge table for usage / rerolls / pools / status charges; split app/session.py (462) before its next
+change (model/derived_view.py was split in package 44: model/item_view.py).
+Package 44: the bulk confirmation of the "as is" assumptions (archived), the derived_view split, base buffs (Q117),
+Heavy swing / Dragon tail until the next turn (Q286, refresh on reuse), the status damage dice (D44), the skill family
+sub-skill on Add / Buy. Next: classes / class level packs, Lite, weapon groups (owner).
+Package 45: the owner answers (Q330, Q105, Q309 ...), the class catalog (D-C1 / D-C2, RULES/classes.md): Koldun,
+Volshebnik, Otstupnik abilities of levels 1-6, class level packs, choice group warnings. Next: the other class texts
+(Reindzher, Skaut, Mekhanik: not pasted yet), a class tab in the UI for the view class, Lite, weapon groups (owner).
+Package 46: the class options cut into single abilities + one pack per option (owner Q342), no class skills /
+proficiency / skill points (Q337), the tower +0 / +2 / +4 (Q339); the catalog search by name, the types as tabs with
+their own filters (data), the module field (Classic / Godbound / Ranniag). Next: package 47 the module MECHANICS
+(Godbound mana casting, Ranniag wear / exhaustion), the other class texts, a class tab, Lite.
+Package 47: the tower +0 / +4 / +6; the rule sets (catalog tab Mechanics: Classic / Godbound / Ranniag, data,
+RULES/modules.md, editor-only switch, nothing converted); the owner's character Klementin built through the commands
+(tests/characters). Next: the owner on Q345-Q357, the other class texts, a class tab, Lite, the pursuit counter.

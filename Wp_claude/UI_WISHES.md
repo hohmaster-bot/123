@@ -50,7 +50,7 @@ Kept apart from RULES/. Nothing here changes numbers.
 ## Classic screen v2 (owner approved, package 29) - the binding spec of the UI phase
 Every block reads panel views through the Session (`session.view(panel)`, ARCH/view_contract.md) and changes the
 character only with `session.dispatch(command)`; it refreshes on the topics of the result (D25, D31). What the core
-still lacks for each block: ARCH/ui_gaps.md.
+still lacks for each block: Wp_claude/archive/ui_gaps.md.
 
 ### Wireframe (regions)
 ```

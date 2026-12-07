@@ -61,3 +61,9 @@ max, group, i18n label and description ids). Code never lists setting keys by ha
   [240, 20], pools [240, 18] (Q222). Fonts: font_family ("" = the theme family, then the system UI font),
   font_family_numbers ("" = the family), font_size (the base size, USED since package 33: closes Q216); ui_scale
   multiplies on top. Own buttons under a resource: a quick button with group "resource:<id>" (Q223).
+
+## Autosave and closing (package 51, owner Q379)
+- `autosave` (app, bool, default on; Settings window check box). On: closing the window or the character saves the
+  changes (no question). Off: closing with unsaved changes asks Save / Do not save / Cancel (`MainWindow.unsaved_answer`,
+  `Session.close(save=...)`, `Session.close_question()`); Cancel keeps the window and the character. Opening another
+  character or a new one asks the same.

@@ -55,7 +55,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   cell-scoped bonuses count only in their cell; the old modes use their preset cell (front / parry / touch 2, flank 6,
   flat-footed 8). The defense view takes the modes FROM the cells (`ac_zones_view.modes`, package 27): flank = the
   cell of the side without a shield (6, or 4 when every held shield is in the right hand).
-- Rules: RULES/ac_zones.md (cells, owner values), ARCH/ac_variants.md, ARCH/doll_hands.md.
+- Rules: RULES/ac_zones.md (cells, owner values), Wp_claude/archive/ac_variants.md, ARCH/doll_hands.md.
 - Tests: model/test_ac_zones, test_pkg24, test_pkg35a.
 - Limits: the cancel chance is shown, never rolled (D41). Q163 (removals win).
 
@@ -341,6 +341,9 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Rules: RULES/training.md, RULES/weapons.md "Cost of +1 grade", RULES/skills.md "Training cost",
   RULES/progression.md.
 - Tests: core/test_training, model/test_pkg15, test_pkg37a, test_pkg41e, test_pkg42c.
+- Package 51 (owner Q377): `learn_spell(source="professionalism")` costs 0, one per professionalism purchase
+  (`spell_cmds.prof_spells_left`), none left -> learned with the warning prof_spell_none_left (shown by the purchase
+  dialog); the learn-spell dialog has the field source (training / professionalism).
 - Limits: no refund of a training; Q320 closed, Q323.
 
 ## Pools
@@ -489,18 +492,28 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   free, the count +1, the reminder becomes a trigger note; warnings, never refusals: prof_number (N is not count + 1),
   prof_over_level (also in the class view); `buy_professionalism` of such a class = `pack_cmds.prof_take` of the next
   number (the same code path). The Volshebnik tower bonuses are base buff items (RULES/gear.md "Base").
+  Package 51 (owner Q380): the class record numbers typed by the player in the class card (Character > Class card,
+  editor mode; form "class"; command `set_class_numbers`): mana and caster type (any class), BAB and Fort / Ref /
+  Will (typed_numbers classes); they add to the stored sheet base; Sources name the class (`sources.class_row`);
+  the same class taken again keeps them. Cast (G4): the Spells tab Cast / Cantrip = `cast_spell(spid=...)`; a
+  cantrip spends the class cantrip charge (classes.json cantrip_charge "feat:<id>"); the effect target
+  spell_balance_free > 0 takes no balance (Magiya v dospekhah, Q381 / Q383); the hover and result numbers are the
+  dry run `ui_data.cast_offer`. Ability choices (stat / skill): the choice window (Character > Choices, the Race /
+  Feats tab "Choice...", after a catalog Add); view `choices`.
 - Data: `wp/catalog/data/classes.json`, `class_abilities/core.json`, `packs/core.json` (texts word for word from
   Wp_claude/RULES/classes_src/); `ClassInfo` (+ typed_numbers, professionalism_text, module, spells_known),
   `ClassNumber`, Feat (+ group, pick, min_level, class_level, numbers, excludes, option).
 - Commands: `catalog_add` / `catalog_buy` (kinds classes, class_abilities), `pack_add` / `pack_buy`, `set_class`,
-  `buy_professionalism`, `learn_spell`, `gain_pool`, `transfer_pool_mana`.
+  `set_class_numbers`, `set_ability_choice`, `cast_spell`, `buy_professionalism`, `learn_spell`, `gain_pool`,
+  `transfer_pool_mana`.
 - Views: `class` (class entry, abilities, groups, numbers, warnings), `catalogs`, `resources` (the pools), `sheet`.
 - Numbers: in the catalog data (pool max formulas, effect formulas, numbers); constants class.*.
 - Code: `wp/catalog/class_catalog.py`, `wp/model/class_view.py`, `wp/model/classes.py`, `wp/commands/class_cmds.py`,
   `wp/commands/catalog_take_cmds.py`, `wp/commands/pack_cmds.py`, `wp/model/races.py` (take_ability with a source).
 - Rules: RULES/classes.md, RULES/training.md "Professionalism".
 - Tests: model/test_pkg45b (structure, warnings, packs), test_pkg45c (Koldun), test_pkg45d (Volshebnik), test_pkg45e
-  (Otstupnik), test_pkg46a (the cut options, option packs, Q337 / Q339).
+  (Otstupnik), test_pkg46a (the cut options, option packs, Q337 / Q339), test_pkg51a (class numbers, cast, cantrip,
+  the professionalism spell), ui/test_p51.
 - Limits: no UI tab for the class view yet (the catalog, packs, pools, statuses and effects show as before); no
   multiclass, no level tables, no levels 7+; class abilities grant no catalog feats yet; the sample classes stay
   (tests use them).

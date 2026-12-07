@@ -15,7 +15,7 @@
 
 ## Classic v2 blocks (package 29, UI_WISHES.md "Classic screen v2")
 The screen is built of blocks; a block reads one or more registry views (the registry stays the list of VIEWS; the
-block ids below are layout blocks, added to the registry in the UI phase, ARCH/ui_gaps.md):
+block ids below are layout blocks, added to the registry in the UI phase, Wp_claude/archive/ui_gaps.md):
 - experience_strip (training.experience), identity (avatar: image target character; sheet), resources (resources,
   flasks), ac_block (defense.cells, display), parameters (sheet.stats, attacks, items.weight; a cell block),
   statuses (statuses), favorites (statuses favourites + abilities), reminders (notebook.drive_summary.reminders and

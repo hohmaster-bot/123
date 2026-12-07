@@ -2,7 +2,7 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (894)
+## Нет в ru.json (886)
 
 ### catalog (128)
 - `catalog.field.ability_id`
@@ -183,7 +183,7 @@
 - `panel.training`
 - `panel.training.desc`
 
-### reason (221)
+### reason (213)
 - `reason.action_needed`
 - `reason.activates_status_which_not`
 - `reason.already_activated`
@@ -216,10 +216,8 @@
 - `reason.bad_settings_file`
 - `reason.cannot_put_item_hp`
 - `reason.cannot_spend_negative_amount`
-- `reason.casting_blocked`
 - `reason.catalog_error`
 - `reason.catalog_exists`
-- `reason.character_not_caster`
 - `reason.character_open`
 - `reason.charges_must_0`
 - `reason.choose_day_decade`
@@ -254,7 +252,6 @@
 - `reason.has_no_charges`
 - `reason.healing_blocked`
 - `reason.hit_die_hp_already`
-- `reason.hit_die_hp_must`
 - `reason.hit_die_roll_must`
 - `reason.id_needed`
 - `reason.id_not_editable`
@@ -285,7 +282,6 @@
 - `reason.no_feat_catalog_given`
 - `reason.no_feat_sheet`
 - `reason.no_fight_comfort`
-- `reason.no_hit_die_roll`
 - `reason.no_injury_id`
 - `reason.no_language`
 - `reason.no_maneuver`
@@ -297,7 +293,6 @@
 - `reason.no_seed`
 - `reason.no_skill`
 - `reason.no_skill_catalog_given`
-- `reason.no_spell`
 - `reason.no_status_given`
 - `reason.no_status_id`
 - `reason.no_template`
@@ -311,12 +306,10 @@
 - `reason.not_enough_attention_have`
 - `reason.not_enough_balance_need`
 - `reason.not_enough_bp`
-- `reason.not_enough_charges_have`
 - `reason.not_enough_charges_need`
 - `reason.not_enough_comfort_have`
 - `reason.not_enough_free_hands`
 - `reason.not_enough_have_use`
-- `reason.not_enough_mana_slots`
 - `reason.not_enough_need_have`
 - `reason.not_enough_need_per`
 - `reason.not_enough_ov_need`
@@ -331,7 +324,6 @@
 - `reason.note_needs_name`
 - `reason.off_hand_record_must`
 - `reason.out_of_range`
-- `reason.over_mana_level`
 - `reason.owner_kind_must_one`
 - `reason.path_needed`
 - `reason.penalty_paid_balance_must`
@@ -1639,7 +1631,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (855)
+## Лишние ключи (нигде не нужны) (912)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1659,16 +1651,41 @@
 - `ac_variant.ranged`
 - `ac_variant.with_dex`
 - `actives.charges`
+- `cast.cantrips`
+- `cast.circle`
+- `cast.cost`
+- `cast.failed.cancel`
+- `cast.failed.zero_balance`
+- `cast.failure`
+- `cast.failure_ask`
+- `cast.mode.cancel`
+- `cast.mode.zero_balance`
+- `cast.no_concentration`
+- `cast.penalty`
+- `cast.refused`
+- `cast.short`
+- `cast.slot`
+- `cast.spell_dc`
+- `cast.title`
 - `catalog_module.classic`
 - `catalog_module.godbound`
 - `catalog_module.ranniag`
 - `catalog_source.user`
+- `choice.caster.mana`
+- `choice.caster.slots`
 - `choice.size.large`
 - `choice.size.medium`
 - `choice.size.small`
+- `choice.source.professionalism`
+- `choice.source.training`
 - `choice.tier.advanced`
 - `choice.tier.normal`
 - `choice.tier.specialized`
+- `choices.kind.skill`
+- `choices.kind.stat`
+- `choices.none`
+- `choices.not_chosen`
+- `choices.title`
 - `combat.actions`
 - `combat.attacks`
 - `combat.cycle`
@@ -1769,6 +1786,7 @@
 - `form.field.armor_penalty_applies`
 - `form.field.armor_type`
 - `form.field.attention`
+- `form.field.bab`
 - `form.field.balance_bonus`
 - `form.field.base`
 - `form.field.base_buff`
@@ -1777,6 +1795,7 @@
 - `form.field.base_speed`
 - `form.field.bp_bonus`
 - `form.field.brand`
+- `form.field.caster`
 - `form.field.charge_per_round`
 - `form.field.charges`
 - `form.field.charges_current`
@@ -1810,6 +1829,7 @@
 - `form.field.event`
 - `form.field.flags`
 - `form.field.focus`
+- `form.field.fort`
 - `form.field.full_ticks`
 - `form.field.grip`
 - `form.field.group`
@@ -1827,6 +1847,7 @@
 - `form.field.kind`
 - `form.field.languages`
 - `form.field.level`
+- `form.field.mana`
 - `form.field.max`
 - `form.field.max_dex`
 - `form.field.metamagic`
@@ -1847,6 +1868,7 @@
 - `form.field.ranks`
 - `form.field.reactions`
 - `form.field.recharge`
+- `form.field.ref`
 - `form.field.refresh_on_reuse`
 - `form.field.required_feat`
 - `form.field.required_tags`
@@ -1861,6 +1883,7 @@
 - `form.field.skill_penalty`
 - `form.field.skills`
 - `form.field.slot`
+- `form.field.source`
 - `form.field.spid`
 - `form.field.stat`
 - `form.field.story`
@@ -1881,6 +1904,7 @@
 - `form.field.usage.cooldown_rounds`
 - `form.field.usage.recharge`
 - `form.field.weight_l`
+- `form.field.will`
 - `form.field.xp_add`
 - `form.name_needed`
 - `form.not_allowed`
@@ -1900,6 +1924,11 @@
 - `hint.quick_access`
 - `hint.tube_editor`
 - `hint.understood`
+- `hp_rolls.button`
+- `hp_rolls.hint`
+- `hp_rolls.level`
+- `hp_rolls.tip`
+- `hp_rolls.title`
 - `identity.level`
 - `identity.no_class`
 - `identity.portrait`
@@ -1987,12 +2016,16 @@
 - `menu.catalog`
 - `menu.catalogs`
 - `menu.character`
+- `menu.choices`
+- `menu.class_card`
 - `menu.editor`
 - `menu.exit`
 - `menu.help`
 - `menu.hints_reset`
+- `menu.hp_rolls`
 - `menu.language`
 - `menu.layout_editor`
+- `menu.new_character`
 - `menu.new_demo`
 - `menu.notes`
 - `menu.open`
@@ -2143,6 +2176,7 @@
 - `rules_dialog.search`
 - `rules_dialog.set`
 - `rules_dialog.title`
+- `settings_tab.autosave`
 - `settings_tab.editor_mode`
 - `settings_tab.font_family`
 - `settings_tab.font_family_numbers`
@@ -2170,14 +2204,20 @@
 - `settings_tab.ui_scale`
 - `shell.error`
 - `shell.file_filter`
+- `shell.new_name`
 - `shell.no_backup`
 - `shell.placeholder`
+- `shell.question`
 - `shell.reads`
 - `shell.restore_backup`
 - `shell.saved`
 - `shell.title`
 - `shell.title_file`
 - `shell.unexpected`
+- `shell.unsaved`
+- `shell.unsaved_cancel`
+- `shell.unsaved_discard`
+- `shell.unsaved_save`
 - `situational.line`
 - `source.ac_base`
 - `source.ac_other`
@@ -2191,6 +2231,7 @@
 - `source.base`
 - `source.base_speed`
 - `source.bp_current`
+- `source.class`
 - `source.combat_cap`
 - `source.const_default`
 - `source.const_override`
@@ -2307,6 +2348,7 @@
 - `tabs_page.catalogs.all_types`
 - `tabs_page.catalogs.all_values`
 - `tabs_page.catalogs.buy`
+- `tabs_page.catalogs.class_card`
 - `tabs_page.catalogs.delete`
 - `tabs_page.catalogs.duplicate`
 - `tabs_page.catalogs.edit_entry`
@@ -2386,6 +2428,7 @@
 - `tabs_page.drives.up`
 - `tabs_page.edit_record`
 - `tabs_page.expand`
+- `tabs_page.feats.choice`
 - `tabs_page.feats.effects`
 - `tabs_page.feats.empty`
 - `tabs_page.feats.favorite`
@@ -2424,6 +2467,7 @@
 - `tabs_page.narrative.state.open`
 - `tabs_page.narrative.summary`
 - `tabs_page.narrative.text`
+- `tabs_page.race.choice`
 - `tabs_page.race.empty`
 - `tabs_page.race.name_hint`
 - `tabs_page.race.no_name`
@@ -2447,6 +2491,10 @@
 - `tabs_page.skills.empty`
 - `tabs_page.skills.rank_up`
 - `tabs_page.skills.summary`
+- `tabs_page.spells.cantrip`
+- `tabs_page.spells.cantrip_left`
+- `tabs_page.spells.cantrip_name`
+- `tabs_page.spells.cast`
 - `tabs_page.spells.circle`
 - `tabs_page.spells.empty`
 - `tabs_page.spells.summary`
@@ -2490,6 +2538,7 @@
 - `warning.block_under_minimum`
 - `warning.hp_controls_hidden`
 - `warning.low_contrast`
+- `warning.prof_spell_none_left`
 - `warning.rules_change`
 - `xp.goal`
 - `xp.log`
