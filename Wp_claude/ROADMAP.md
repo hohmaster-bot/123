@@ -125,6 +125,9 @@ Package 46: the class options cut into single abilities + one pack per option (o
 proficiency / skill points (Q337), the tower +0 / +2 / +4 (Q339); the catalog search by name, the types as tabs with
 their own filters (data), the module field (Classic / Godbound / Ranniag). Next: package 47 the module MECHANICS
 (Godbound mana casting, Ranniag wear / exhaustion), the other class texts, a class tab, Lite.
+Package 47: the tower +0 / +4 / +6; the rule sets (catalog tab Mechanics: Classic / Godbound / Ranniag, data,
+RULES/modules.md, editor-only switch, nothing converted); the owner's character Klementin built through the commands
+(tests/characters). Next: the owner on Q345-Q357, the other class texts, a class tab, Lite, the pursuit counter.
 Future items (owner, package 42; NOT built):
   - Spell database (owner decision 2; UI_WISHES 13c): a spell base for all classes adapted to the system (catalog
     kind spells, filters by circle and by class: "all base spells of circle 1"), reworked for our actions; English
