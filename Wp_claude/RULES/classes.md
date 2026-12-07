@@ -30,7 +30,8 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   weapon / armor proficiency or skill points per level (entries, the class record, the class view). The source texts
   in classes_src/ stay unchanged. Consequence: the professionalism skills are not checked against a class list (Q346).
 - Q339: Магическая башня base slots counted from the tower, which the 2nd professionalism builds: professionalism
-  1 -> +0, 2 -> +2, 3 -> +4 (2 x (professionalism - 1) once professionalism >= 2).
+  1 -> +0, 2 -> +4, 3 -> +6 (2 x professionalism once professionalism >= 2). Package 47, owner: "Магическая башня
+  дает 0 / 4 / 6 и так далее" (package 46 had +0 / +2 / +4 by mistake).
 - Q334, Q335, Q336, Q338, Q340, Q341, Q343, Q344: as is.
 
 ## Structure
@@ -91,8 +92,8 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   situational damage + overload (natural attacks; "заряд поля" read as the overload, Q340).
 - Professionalism (package 46: 4 entries not tied to a level and one pack): a spell of the max circle per purchase,
   Научное колдовство, Контроль поля (text); Магическая башня "+2 слота базы за каждый вложенный профессионализм"
-  counted from the tower (the 2nd professionalism, owner Q339): base slots 2 x (professionalism - 1) once
-  professionalism >= 2 (1 -> +0, 2 -> +2, 3 -> +4), shown also as the separately marked number; the tower bonuses are statuses (On while
+  counted from the tower (the 2nd professionalism, owner Q339): base slots 2 x professionalism once
+  professionalism >= 2 (1 -> +0, 2 -> +4, 3 -> +6; package 47 owner), shown also as the separately marked number; the tower bonuses are statuses (On while
   in the tower; Лаборатория +1 to linguistics / magic devices / magic art, Серебряная магия +1 saves).
 
 ## Отступник (otstupnik.txt)

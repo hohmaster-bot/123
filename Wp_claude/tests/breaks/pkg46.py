@@ -20,9 +20,9 @@ ENTRIES = [
          old='    "class_abilities:koldun_tauma_shield",\n    "class_abilities:koldun_tauma_barrier"\n',
          new='    "class_abilities:koldun_tauma_shield"\n', suites=M1,
          rule="Q342: the pack 'Taumaturgija' = Shchit + Bar'er"),
-    dict(id="p46-tower-number", file=AB, old='     "formula": "2 * max(0, professionalism - 1)"',
+    dict(id="p46-tower-number", file=AB, old='     "formula": "2 * professionalism * min(1, max(0, professionalism - 1))"',
          new='     "formula": "2 * professionalism"', suites=M1,
-         rule="Q339: the tower slots number 1 -> 0, 2 -> 2, 3 -> 4"),
+         rule="package 47 owner: the tower slots 1 -> 0, 2 -> 4, 3 -> 6"),
     dict(id="p46-no-skill-points", file=CV, old='{"id": ci.cid, "name": ci.name, "hit_die": ci.hit_die,\n',
          new='{"id": ci.cid, "name": ci.name, "hit_die": ci.hit_die, "skill_points": "",\n', suites=M1 + (
              "model/test_pkg45c.py",), rule="Q337: no skill points in the class view"),

@@ -128,10 +128,10 @@ def _tower():
     return sn.base_slots(volsh(4)), out, ch.training
 
 
-# owner Magicheskaja bashnja: "+2 base slots for each invested professionalism"; package 46 owner Q339: "professionalism
-# 1 -> +0, 2 -> +2, 3 -> +4": base 5; 1 -> 5; 2 -> 5 + 2 = 7; 3 -> 5 + 4 = 9; 300 each: 2000 - 900 = 1100
-S.case("tower", "base slots 5; professionalism 1 -> 5 (+0), 2 -> 7 (+2), 3 -> 9 (+4); 1100 left",
-       (5, [(5, 0), (7, 2), (9, 4)], 1100))(_tower)
+# owner Magicheskaja bashnja: "+2 base slots for each invested professionalism"; package 47 owner "Magicheskaja
+# bashnja daet 0 / 4 / 6": base 5; 1 -> 5; 2 -> 5 + 4 = 9; 3 -> 5 + 6 = 11; 300 each: 2000 - 900 = 1100
+S.case("tower", "base slots 5; professionalism 1 -> 5 (+0), 2 -> 9 (+4), 3 -> 11 (+6); 1100 left",
+       (5, [(5, 0), (9, 4), (11, 6)], 1100))(_tower)
 
 
 def _tower_status():

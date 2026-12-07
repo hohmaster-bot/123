@@ -5,7 +5,7 @@ creature, school, the Volshebnik professionalism, Vostochnyj koldun), e.g. "Shch
 plus one ready pack per option ("Taumaturgija" = Shchit + Bar'er); the group / pick warnings keep working: an option
 counts as taken when any of its abilities is taken; never a block.
 Owner Q337: "the list of class skills, weapons, armor, skill points is not needed in the classes".
-Owner Q339: the tower base slots "professionalism 1 -> +0, 2 -> +2, 3 -> +4".
+Owner Q339: the tower base slots; package 47 owner "Magicheskaja bashnja daet 0 / 4 / 6": 1 -> +0, 2 -> +4, 3 -> +6.
 Hero: every stat 10 (Volshebnik: Int 16), level 1, training 2000; base slots 5 (constant).
 Run: python Wp_claude/tests/model/test_pkg46a.py"""
 import os
@@ -91,9 +91,9 @@ def _tower():
     return out
 
 
-# owner Q339: "professionalism 1 -> +0, 2 -> +2, 3 -> +4" (2 x (professionalism - 1) from the 2nd); base slots 5
-S.case("tower", "tower slots: professionalism 1 -> +0 (5), 2 -> +2 (7), 3 -> +4 (9)",
-       [(1, 0, 5), (2, 2, 7), (3, 4, 9)])(_tower)
+# package 47 owner "Magicheskaja bashnja daet 0 / 4 / 6": 2 x professionalism once >= 2; base slots 5
+S.case("tower", "tower slots: professionalism 1 -> +0 (5), 2 -> +4 (9), 3 -> +6 (11)",
+       [(1, 0, 5), (2, 4, 9), (3, 6, 11)])(_tower)
 
 
 def _no_skills():

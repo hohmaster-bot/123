@@ -1741,7 +1741,7 @@
    "effects": [
     {
      "target": "base_slots",
-     "value": "2 * max(0, professionalism - 1)",
+     "value": "2 * professionalism * min(1, max(0, professionalism - 1))",
      "note": "Магическая башня: +2 слота базы за профессионализм (со второго: 1 -> 0, 2 -> 2, 3 -> 4)"
     }
    ],
@@ -1749,7 +1749,7 @@
     {
      "id": "tower_slots",
      "name": "Слоты базы башни (отмечены отдельно)",
-     "formula": "2 * max(0, professionalism - 1)"
+     "formula": "2 * professionalism * min(1, max(0, professionalism - 1))"
     }
    ]
   },
