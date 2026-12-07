@@ -71,5 +71,20 @@ def _run():
 S.case("fz-no-crash", "pkg 27 B: 3000 random steps over all commands: no exception, no view raising, no NaN, "
        "invariants hold, save / load stable", [])(_run)
 
+def _abilities():
+    from wp.commands import CommandError, dispatch
+    from wp.model import factory
+    ch = factory.new_character()
+    try:
+        dispatch(ch, "edit_sheet", abilities={"str": ch.abilities["str"]})
+        return "applied"
+    except CommandError as e:
+        return False, e.reason, sorted(ch.abilities) == sorted(factory.new_character().abilities)
+
+
+S.case("fz-abilities", "pkg 45 (a fuzz find; package 47: fixed here, the random sequence changed with the new "
+       "commands): edit_sheet without the six abilities is refused, the sheet keeps them",
+       (False, "abilities_incomplete", True))(_abilities)
+
 if __name__ == "__main__":
     sys.exit(S.run())

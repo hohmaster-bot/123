@@ -81,7 +81,7 @@ ENTRIES = [
          old=', "transfer_pool_mana": ["amount"]}', new="}", suites=ME,
          rule="Otstupnik: unstable energy moves back into mana (a negative amount)"),
     dict(id="p45-fuzz-abilities", file="wp/commands/edit_cmds.py", old="    if gone:\n", new="    if False:\n",
-         suites=("app/test_fuzz.py",), rule="edit_sheet keeps the six abilities"),
+         suites=("app/test_fuzz.py",), rule="edit_sheet keeps the six abilities (case fz-abilities, pkg 47)"),
     # ------------------------------------------------------------ P3 Koldun
     dict(id="p45-kol-dc", file=AB, old='"formula": "10 + cha_mod + (professionalism + 1) / 2"',
          new='"formula": "10 + cha_mod + professionalism / 2"', suites=MC,

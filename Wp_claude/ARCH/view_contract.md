@@ -843,6 +843,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `restore_mana(amount=0)` reasons: amount_must_0, restoring_blocked
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
+  - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
   - `set_spell_damage(spid='', damage=())` reasons: not_found
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
