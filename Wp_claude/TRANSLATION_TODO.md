@@ -2,7 +2,7 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (896)
+## Нет в ru.json (894)
 
 ### catalog (128)
 - `catalog.field.ability_id`
@@ -183,7 +183,7 @@
 - `panel.training`
 - `panel.training.desc`
 
-### reason (223)
+### reason (221)
 - `reason.action_needed`
 - `reason.activates_status_which_not`
 - `reason.already_activated`
@@ -260,7 +260,6 @@
 - `reason.id_not_editable`
 - `reason.id_taken`
 - `reason.image_too_big`
-- `reason.invalid_value`
 - `reason.item_destroyed`
 - `reason.item_not_fit_slot`
 - `reason.iterative_count_negative`
@@ -344,7 +343,6 @@
 - `reason.qualification_level_low`
 - `reason.restore_must_one`
 - `reason.restoring_blocked`
-- `reason.rule_refused`
 - `reason.same_slot`
 - `reason.save_failed`
 - `reason.seed_has_already_sprouted`
@@ -1641,7 +1639,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (850)
+## Лишние ключи (нигде не нужны) (855)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1665,6 +1663,12 @@
 - `catalog_module.godbound`
 - `catalog_module.ranniag`
 - `catalog_source.user`
+- `choice.size.large`
+- `choice.size.medium`
+- `choice.size.small`
+- `choice.tier.advanced`
+- `choice.tier.normal`
+- `choice.tier.specialized`
 - `combat.actions`
 - `combat.attacks`
 - `combat.cycle`
@@ -2081,7 +2085,6 @@
 - `qualification.level`
 - `qualification.need`
 - `qualification.not_worn`
-- `reason.editor_mode_needed`
 - `reason.effect_value_needed`
 - `reason.note_text_needed`
 - `reason.replace_const_only`

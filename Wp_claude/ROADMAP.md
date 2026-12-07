@@ -157,6 +157,17 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
      professionalism BY NUMBER packs, the tower base buff items) + the logic audit Wp_claude/tests/AUDIT_49.md.
   11. Next package: the classes Рейнджер, Скаут, Механик by ARCH/class_playbook.md (the Механик constructs and the
      Рейнджер animal as summons data).
+  12. [DONE, package 50] The player walkthrough through the window (tests/WALKTHROUGH_50.md, CATALOG_SWEEP_50.md,
+     SOURCES_50.md, GAPS_50.md); proposed packages from GAPS_50 (blockers first):
+     P51 Character creation and cast: Character > New (Q376), the sheet form G1 / class numbers from the class (Q380),
+       the level 1 HP roll (G2), the ability choice (G3), the cast button with the spell hover numbers (G4), the
+       learn-spell sources and discount (Q377), choice warnings after a pack, close asks (Q379).
+     P52 The Class tab (G5): abilities, professionalism number, the tower line and the base (items at the base,
+       used X of Y, Sources of base slots), undoing a class / pack.
+     P53 Combat and tabs details: pressure (morale scale) control, dice ticks (Q378), injury heal, add an item in the
+       Inventory, skills Remove / Sources, the attack list (view attacks), maneuvers, trigger notes, training reasons.
+     P54 Sources and hovers: load / CMB / race ability / class rows name their record, hovers of parameters and
+       resources, the view contract marks views without a window.
 
 ## Phase 6 - release v1.0
 Archive old docs, final cleanup.

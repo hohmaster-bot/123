@@ -1,33 +1,31 @@
 # Status (update at the end of every package; at most 40 lines)
 
 Branch: `Rework`. Phase: 5 (UI) Classic steps 1-8 DONE; races DONE (packages 36, 37); Lite not started.
-Last finished package: 49 (owner decisions on the 3 built classes: class actives with a live hover D-C3, the field
-mark kinds a / b / c, the tower bonuses as base buff items, Контроль поля, professionalism BY NUMBER packs; the logic
-audit Wp_claude/tests/AUDIT_49.md: 37 OK, 11 fixed, 2 questions).
-Last report: `Wp_claude/tests/PACKAGE49_REPORT.md`.
+Last finished package: 50 (the owner scenario walked through the window: WALKTHROUGH_50, CATALOG_SWEEP_50,
+SOURCES_50, GAPS_50 in Wp_claude/tests; D-SRC / D-SRC2 sources by design; small window fixes).
+Last report: `Wp_claude/tests/PACKAGE50_REPORT.md`.
 
-## Tests (last run in package 49)
-- `python Wp_claude/tests/run_all.py`: suites 165, passed 165, failed 0
-- `python Wp_claude/tests/break_check.py` (owner: NOT full in package 49): the touched entries 285, all caught after
-  the fixes (report). Last full run: package 48, 850 / 850.
-- break_check mode (CLAUDE.md, owner 2026-12-07): FULL only when engine mechanics are added / changed, else the
-  affected entries; the report says which.
-- UI suites tests/ui/*.py run headless inside run_all (skipped without PySide6); screenshots tests/ui_shots/.
+## Tests (last run in package 50)
+- `python Wp_claude/tests/run_all.py`: suites 166, passed 166, failed 0
+- `python Wp_claude/tests/break_check.py` (NOT full: no new engine mechanics): the entries of the changed files 62 +
+  the new p50 9 = 71, all caught (p37-show-locked retargeted). Last full run: package 48, 850 / 850.
+- UI suites tests/ui/*.py run headless inside run_all; screenshots tests/ui_shots/. Discovery drivers (not in
+  run_all): tests/walkthrough/ run_walkthrough.py, catalog_sweep.py, sources_check.py.
 - Legacy baseline (separate): 105 examples, 69 pass, 17 fail, 19 not built (BASELINE_REPORT.md).
 
 ## Open questions (OPEN_QUESTIONS.md; closed / bulk-confirmed ones word for word: ARCH/questions_archive.md)
-- Waiting for the owner: the overlay spike test; nothing blocking. Russian texts to fill: Wp_claude/TRANSLATION_TODO.md.
-- Open: 9 entries (Q366-Q372 package 49 readings; Q373, Q374 the audit).
+- Open: 15 entries (Q366-Q374 package 49; Q376-Q381 package 50: New character, learn-spell sources / discount,
+  dice ticks, close asks, class numbers by the class, two class data texts). Russian texts: TRANSLATION_TODO.md.
 
-## Next (ROADMAP.md)
-1. The owner: Q366-Q374; the class texts Рейнджер, Скаут, Механик (next package, by ARCH/class_playbook.md).
-2. Next: the summons windows (ARCH/summons_ui_memo.md), a class tab (view class), Lite, weapon groups (owner); the
-   Ranniag pursuit counter (not built); future: the spell database.
+## Next (ROADMAP.md, Phase 5 item 12)
+1. The owner: Q366-Q381. 2. P51 character creation + cast (G1-G4), P52 the Class tab (G5, tower, base), P53 combat
+   and tab details, P54 Sources and hovers (Wp_claude/tests/GAPS_50.md); the classes Рейнджер, Скаут, Механик.
 
-## Known gaps (rule exists, no code)
-- Stored-only weapon picks are flags without mechanics (package 25 E). Multiclass, reverting an arbitrary journal
-  line, PDF export (Qt, UI phase) are not built.
-- Not built on purpose: money, start / end of session (narrative, owner package 17). XP is a log (package 26).
+## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, blockers first)
+- Blockers: no cast (G4), Class tab placeholder (G5), no New character, sheet form without BAB / saves / caster (G1),
+  no level 1 HP roll (G2), no ability choice (G3), the training catalog has only Тренировка маны (G6, Q356).
+- Missing UI: pressure, injury heal, add item, the base, skills Remove / Sources, attack list. Not built: summons
+  windows, multiclass, PDF export; on purpose: money, session start / end; XP is a log.
 
 ## Where things are
 - Every engine mechanism (data, commands, views, numbers, tests): ARCH/mechanisms.md (D43). Retired text:

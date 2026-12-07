@@ -18,7 +18,7 @@
    «unarmed +0», отказ «rule_refused» без русского текста, «invalid value» вместо «не хватает ОТ».
 8. Подсказки при наведении: у 9 чисел параметров и 8 строк ресурсов нет подсказок; у заклинаний нет чисел.
 9. Мелкие S-строки без решения владельца исправлены в Части 5 (см. PACKAGE50_REPORT.md, раздел «Fixed»).
-10. Вопросы владельцу: Q376-Q379 (OPEN_QUESTIONS.md).
+10. Вопросы владельцу: Q376-Q381 (OPEN_QUESTIONS.md).
 
 Sources of the proof: WT = Wp_claude/tests/WALKTHROUGH_50.md (step id), CS = CATALOG_SWEEP_50.md, SRC =
 SOURCES_50.md, VC = the view check below (view_contract.md against wp/ui). Size: S = a small fix of one place,
@@ -42,7 +42,8 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 |---|---|---|---|---|---|
 | GP10 | A click on the "Комфорт" number raises an exception (no Sources number "comfort") | resources block | SRC resources comfort | S | P50 fixed |
 | GP11 | "Добавить драйв" (editor mode) is grey while there are no drives (Page.NEEDS_ROW greys every button of an empty table) | Drives tab | WT 10.1 | S | P50 fixed |
-| GP12 | The Training tab list of catalog trainings is stale after a catalog Add / Buy (empty until refreshed) | Training tab | WT 1.11b; CS trainings | S | P50 fixed |
+| GP12 | The Training tab hid a taken training that is locked (Add of Тренировка маны without Магическое тело: shown nowhere, no Remove), and its Remove was grey while the qualification table was empty | Training tab | CS trainings | S | P50 fixed |
+| GP12b | The Training tab list does not refresh after a catalog FILE change (an own training entry appears only after 'show locked' off / on) | Training tab | WT 1.11b | S | P53 |
 | GP13 | The professionalism spell costs 13 in the window: the learn-spell dialog has no "free from professionalism"; the scenario ends 1.11 with 2 training (owner: 0) and the 3rd rank is refused | Training tab > Learn a spell | WT 1.11f, 1.11h, 2.4 | M | P51 (Q377) |
 | GP14 | The learn-spell offer ignores the bond book discount (the same 13 for every choice) | Training tab > Learn a spell | WT 4.1 | M | P51 (Q377) |
 | GP15 | "Bleeding 1d4": the catalog status has HP per tick 0 and no dice field; Zero initiative changes nothing | Catalog > Statuses | WT 6.2 | M | P53 "Combat details" (Q378) |
@@ -70,11 +71,11 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 
 | id | what | where | proof | size | proposed package |
 |---|---|---|---|---|---|
-| GP40 | Klementin's mana +2 is a number stored in the sheet ("mana_base") with no source record (the class mana belongs to the class: G1) | resources mana | SRC resources mana | M | P51 (Q376) |
+| GP40 | Klementin's mana +2 is a number stored in the sheet ("mana_base") with no source record (the class mana belongs to the class: G1) | resources mana | SRC resources mana | M | P51 (Q380) |
 | GP41 | Load: Sources name only the formula row (gear.md), not the items that weigh | parameters / bottom strip load | CS weapons, armor, items | M | P54 |
 | GP42 | CMB after Finesse: Sources name only formula rows, not the feat | parameters cmb | CS feats | S | P54 |
 | GP43 | Numbers changed by race abilities (21 presses) and classes (3) do not name the record in Sources | Sources dialog | CS race_abilities, classes | M | P54 |
-| GP44 | Class data: "Магия в доспехах" (volsh_bond_armor_2) removes the balance penalty by text, nothing counts it; "Отбросить материалы" (koldun_discard_materials) grants a bonus trait by text, nothing is granted | class abilities data | SRC class data | S | owner (Q380) |
+| GP44 | Class data: "Магия в доспехах" (volsh_bond_armor_2) removes the balance penalty by text, nothing counts it; "Отбросить материалы" (koldun_discard_materials) grants a bonus trait by text, nothing is granted | class abilities data | SRC class data | S | owner (Q381) |
 
 ## Missing feature (not built)
 
@@ -88,15 +89,17 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 
 | id | what | where | proof | size | proposed package |
 |---|---|---|---|---|---|
-| GP60 | "reason.rule_refused" has no Russian text (English fallback) and hides the cause ("not enough training") | any refusal | WT 1.11h | S | P50 fixed (the text) |
+| GP60 | "reason.rule_refused" has no Russian text (English fallback) and hides the cause ("not enough training") | any refusal | WT 1.11h | S | P50 fixed: the Russian text; the cause (own reason codes for "not enough training") stays for P53 (5 tests name rule_refused) |
 | GP61 | The sheet form shows the size choices in English (small / medium / large) | Sheet editor | WT 1.4 | S | P50 fixed |
 | GP62 | The unarmed weapon shows as "unarmed +0 (0)" on the combat tab | combat tab | WT 6.3 | S | P53 |
-| GP63 | Catalog skills show the id and tier in English ("acrobatics", "normal") | Skills tab | CS skills | S | P50 fixed |
+| GP63 | Catalog skills show the id and tier in English ("acrobatics", "normal"; Klementin: "magic_art", "craft_3:кулинария") | Skills tab | CS skills; SRC skills | S | P50 fixed |
 | GP64 | The Sources dialog shows the raw prefix "source." before effect labels and the raw key "source.training:ragmal_mana" | Sources dialog | SRC load / fort / balance / mana; CS trainings | S | P50 fixed |
 | GP65 | Shipped sample entries have English names only (armor and shields 23, items 3, spells 2, feats 1) | catalog | CS (latin text) | S | TRANSLATION_TODO |
 | GP66 | The first-run hint is out of date ("Остальные блоки — позже") | first run | WT 0.5 | S | P50 fixed |
 | GP67 | The grey Buy hover names the id, not the name ("у adaptation нет цены ...") | Catalog | CS refusals | S | P50 fixed |
 | GP68 | "Take an injury" at OT 0 says "invalid value", not "not enough OT" | Injuries tab | WT 10.3 | S | P50 fixed |
+| GP69 | The Training tab shows the module id ("ranniag") and the locked hover names ids ("тренировка ragmal_mana закрыта (нужно magic_body)") | Training tab, Catalog | CS trainings | S | P53 |
+| GP69b | "reason.invalid_value" had no Russian text | any refusal | WT 10.1 (before the fix) | S | P50 fixed |
 
 ## Docs out of date
 
