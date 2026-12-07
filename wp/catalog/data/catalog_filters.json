@@ -1,0 +1,12 @@
+{
+ "format": 1,
+ "note": "Package 46 P3 (owner wish): the filters of each catalog TAB are data. kinds: kind -> its filters; a kind not listed gets default; the All tab gets all; the Ready packs tab gets packs. A filter: field (the entry field), type choice (one value: All + the values found, or the module list when values = modules) or range (from - to over the largest number of the fields listed; package 46: class abilities level from class_level / min_level). An entry without the field is not found by a chosen value (owner, P4: an entry without a module is NOT found by the module filter; All shows it).",
+ "all": [{"field": "module", "type": "choice", "values": "modules"}],
+ "default": [{"field": "module", "type": "choice", "values": "modules"}],
+ "packs": [{"field": "module", "type": "choice", "values": "modules"}],
+ "kinds": {
+  "race_abilities": [{"field": "race", "type": "choice"}, {"field": "module", "type": "choice", "values": "modules"}],
+  "class_abilities": [{"field": "class", "type": "choice"}, {"field": "level", "type": "range", "fields": ["level", "min_level"]}],
+  "spells": [{"field": "circle", "type": "choice"}, {"field": "classes", "type": "choice"}]
+ }
+}

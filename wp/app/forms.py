@@ -70,7 +70,8 @@ def _code_enum(name):
     return {"sizes": derived.SIZES, "recharges": usage.RECHARGES, "restores": pool_cmds.RESTORES,
             "durations": (effects.INFINITE, effects.TICKS, effects.END_OF_COMBAT),
             "trigger_events": triggers.EVENTS + (triggers.MANUAL,), "trigger_actions": ("",) + triggers.ACTIONS,
-            "reroll_recharges": rerolls.RECHARGES, "skill_tiers": skills.TIERS, "abilities": ABILITIES}[name]
+            "reroll_recharges": rerolls.RECHARGES, "skill_tiers": skills.TIERS, "abilities": ABILITIES,
+            "modules": _modules()}[name]
 
 
 def choices(session, key, form=""):
@@ -84,6 +85,11 @@ def choices(session, key, form=""):
         return tuple(_code_enum(src[len(CODE):]))
     from wp.catalog import store as cs
     return ("",) + tuple(e["id"] for e, _layer in cs.merged(session.catalog(src[len(CATALOG):])))
+
+
+def _modules():
+    from wp.catalog import catalog_filters as cf
+    return ("",) + cf.MODULES              # package 46 P4: the module list ("" = no module)
 
 
 def _limits(form, key):

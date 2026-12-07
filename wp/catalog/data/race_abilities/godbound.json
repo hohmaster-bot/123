@@ -88,7 +88,8 @@
    "race": "ankalian_survivor",
    "name": "Универсальность",
    "name_en": "Universality",
-   "text": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by)."
+   "text": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by).",
+   "module": "godbound"
   },
   {
    "id": "shadow_of_the_crown",
@@ -115,7 +116,8 @@
      "target": "comfort",
      "amount": 2
     }
-   ]
+   ],
+   "module": "godbound"
   },
   {
    "id": "adrenaline",
@@ -149,14 +151,16 @@
      ],
      "text": "+2 to all rolls for an hour; then fatigue until rested."
     }
-   ]
+   ],
+   "module": "godbound"
   },
   {
    "id": "life_among_horrors",
    "race": "ankalian_survivor",
    "name": "Жизнь среди ужасов",
    "name_en": "Life among horrors",
-   "text": "Does not lower combat morale from critical hits and pain; once per combat may spend 2 actions not to flee because of low morale."
+   "text": "Does not lower combat morale from critical hits and pain; once per combat may spend 2 actions not to flee because of low morale.",
+   "module": "godbound"
   },
   {
    "id": "lomit_renegade_stats",
@@ -224,7 +228,8 @@
    "race": "lomit_renegade",
    "name": "Универсальность",
    "name_en": "Universality",
-   "text": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by)."
+   "text": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by).",
+   "module": "godbound"
   },
   {
    "id": "adaptation",
@@ -241,7 +246,8 @@
      "target": "const:attention.level_offset",
      "value": 1
     }
-   ]
+   ],
+   "module": "godbound"
   },
   {
    "id": "flexible_mind",
@@ -255,7 +261,8 @@
      "event": "cycle_end",
      "text": "Flexible mind: you may move 2 drive points; all drive quests closed = +1 Attention"
     }
-   ]
+   ],
+   "module": "godbound"
   },
   {
    "id": "power_of_rationality",
@@ -269,7 +276,8 @@
      "value": 2,
      "situational": "vs magical effects"
     }
-   ]
+   ],
+   "module": "godbound"
   },
   {
    "id": "ulstanger_fugitive_stats",
@@ -337,14 +345,16 @@
    "race": "ulstanger_fugitive",
    "name": "Универсальность",
    "name_en": "Universality",
-   "text": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by)."
+   "text": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by).",
+   "module": "godbound"
   },
   {
    "id": "northerner",
    "race": "ulstanger_fugitive",
    "name": "Северянин",
    "name_en": "Northerner",
-   "text": "Gets the feats Endurance and Toughness: take them from the feat catalog without paying (source race) and link the taken feats here (held by)."
+   "text": "Gets the feats Endurance and Toughness: take them from the feat catalog without paying (source race) and link the taken feats here (held by).",
+   "module": "godbound"
   },
   {
    "id": "rage",
@@ -358,7 +368,8 @@
      "value": 1,
      "scope": "melee"
     }
-   ]
+   ],
+   "module": "godbound"
   },
   {
    "id": "necromancy_poisoning",
@@ -380,7 +391,8 @@
      "target": "pain_cap",
      "value": 4
     }
-   ]
+   ],
+   "module": "godbound"
   }
  ]
 }

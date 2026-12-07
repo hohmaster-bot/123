@@ -1216,5 +1216,17 @@
  "rules.class.over_limit_spell_factor.desc": "Koldun: a spell of a circle whose known spells reach the table number costs this many times more",
  "tabs_page.catalogs.pack_kind.class_level": "Class levels",
  "tabs_page.catalogs.pack_kind.class_option": "Class options",
- "catalog.field.option": "Class option"
+ "catalog.field.option": "Class option",
+ "tabs_page.catalogs.search": "Search by name",
+ "tabs_page.catalogs.range_from": "{field}: from",
+ "tabs_page.catalogs.range_to": "{field}: to",
+ "catalog.field.race": "Race",
+ "catalog.field.class": "Class",
+ "catalog.field.level": "Level",
+ "catalog_module.classic": "Classic",
+ "catalog_module.godbound": "Godbound",
+ "catalog_module.ranniag": "Ranniag",
+ "tabs_page.catalogs.range_from_value": "{field} from {value}",
+ "tabs_page.catalogs.range_to_value": "{field} to {value}",
+ "tabs_page.catalog_kind.class_abilities": "Class abilities"
 }

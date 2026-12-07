@@ -5,6 +5,7 @@
  "table_lines": 6,
  "long_text": ["text", "note", "notes", "description", "principle", "story", "level_notes"],
  "enums": {
+  "catalog.module": "code:modules",
   "size": "code:sizes",
   "recharge": "code:recharges",
   "usage.recharge": "code:recharges",

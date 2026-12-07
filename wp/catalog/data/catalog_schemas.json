@@ -7,7 +7,8 @@
   {"name": "sample", "type": "bool"},
   {"name": "short_name", "type": "str"},
   {"name": "source", "type": "str"},
-  {"name": "name_i18n", "type": "dict"}
+  {"name": "name_i18n", "type": "dict"},
+  {"name": "module", "type": "str"}
  ],
  "kinds": {
   "weapons": [
@@ -100,7 +101,6 @@
    {"name": "ignores_iterative", "type": "bool"},
    {"name": "refresh_on_reuse", "type": "bool"},
    {"name": "tags", "type": "list"},
-   {"name": "module", "type": "str"},
    {"name": "rerolls", "type": "list"},
    {"name": "description", "type": "str"}
   ],
@@ -126,7 +126,6 @@
    {"name": "effects", "type": "list"},
    {"name": "is_stance", "type": "bool"},
    {"name": "granted_maneuvers", "type": "list"},
-   {"name": "module", "type": "str"},
    {"name": "rerolls", "type": "list"}
   ],
   "drive_types": [
@@ -144,19 +143,17 @@
    {"name": "divine", "type": "bool"}, {"name": "spell_failure_mode", "type": "str", "allowed": ["", "cancel", "zero_balance"]},
    {"name": "own_professionalism", "type": "bool"}, {"name": "notes", "type": "str"},
    {"name": "typed_numbers", "type": "bool"}, 
-   {"name": "professionalism_text", "type": "str"}, {"name": "module", "type": "str"}, {"name": "name_en", "type": "str"},
+   {"name": "professionalism_text", "type": "str"}, {"name": "name_en", "type": "str"},
    {"name": "text", "type": "str"}, {"name": "spells_known", "type": "dict"}
   ],
   "packs": [
-   {"name": "pack_kind", "type": "str", "required": true, "allowed": ["race", "class_level", "class_option"]}, {"name": "entries", "type": "list", "required": true},
-   {"name": "module", "type": "str"}, {"name": "name_en", "type": "str"}
+   {"name": "pack_kind", "type": "str", "required": true, "allowed": ["race", "class_level", "class_option"]}, {"name": "entries", "type": "list", "required": true}, {"name": "name_en", "type": "str"}
   ],
   "race_abilities": [
    {"name": "race", "type": "str", "required": true}, {"name": "ability_id", "type": "str"}, {"name": "name_en", "type": "str"},
    {"name": "text", "type": "str"}, {"name": "price", "type": "int"}, {"name": "needs", "type": "str"}, {"name": "auto", "type": "bool"},
    {"name": "effects", "type": "list"}, {"name": "triggers", "type": "list"}, {"name": "usage", "type": "dict"},
-   {"name": "rerolls", "type": "list"}, {"name": "grants_feats", "type": "list"}, {"name": "held_by", "type": "str"},
-   {"name": "module", "type": "str"}, {"name": "statuses", "type": "list"}, {"name": "pools", "type": "list"},
+   {"name": "rerolls", "type": "list"}, {"name": "grants_feats", "type": "list"}, {"name": "held_by", "type": "str"}, {"name": "statuses", "type": "list"}, {"name": "pools", "type": "list"},
    {"name": "quirks", "type": "list"}, {"name": "languages", "type": "list"}, {"name": "speed", "type": "int"},
    {"name": "type_tags", "type": "list"}
   ],
@@ -164,7 +161,7 @@
    {"name": "class", "type": "str", "required": true}, {"name": "name_en", "type": "str"}, {"name": "text", "type": "str"},
    {"name": "price", "type": "int"}, {"name": "needs", "type": "str"}, {"name": "effects", "type": "list"},
    {"name": "triggers", "type": "list"}, {"name": "usage", "type": "dict"}, {"name": "rerolls", "type": "list"},
-   {"name": "grants_feats", "type": "list"}, {"name": "held_by", "type": "str"}, {"name": "module", "type": "str"},
+   {"name": "grants_feats", "type": "list"}, {"name": "held_by", "type": "str"},
    {"name": "statuses", "type": "list"}, {"name": "pools", "type": "list"}, {"name": "quirks", "type": "list"},
    {"name": "level", "type": "int"}, {"name": "group", "type": "str"}, {"name": "pick", "type": "str"},
    {"name": "min_level", "type": "int"}, {"name": "numbers", "type": "list"},
@@ -177,8 +174,7 @@
   ]
  },
  "take_note": "Package 39 (owner decision 5, D38): the kinds a character can take from the catalog (Buy / Add); price = the entry field of the price in training points (no field = no price: Buy is greyed, Add only). Package 40 (decision 3): packs are taken by pack_buy / pack_add (the sum of the prices of their entries); the kind races is retired (a race is a free name, a race pack sets it). Package 42 P4 (Q304): weapons, armor and shields are taken as inventory items with their stored fields (no weapon group mechanics; no training price: money is narrative, Add only), spells into the spell list (price_rule learn_spell: Buy pays the new spell price of the training rules, 20 + 10 * circle^2 with the book discount). Package 45 (RULES/classes.md): classes (the class of the character, no price: Add or a class level pack) and class_abilities (the shipped class abilities have no price: Add only; the app warns about choice groups, minimum levels and needs, never blocks).",
- "filters_note": "Package 42 P5: extra filters of the catalog window per kind: entry fields whose values (a list field: each item) become a chooser (All + the values found in the entries). Generic: another kind only adds a line (the future spell database: circle and class).",
- "filters": {"spells": ["circle", "classes"], "class_abilities": ["class", "group", "level"]},
+ "filters_note": "Package 46 P3: the filters of the catalog tabs moved to wp/catalog/data/catalog_filters.json (per tab, choice or range; the module list wp/catalog/data/modules.json).",
  "take": {
   "feats": {"price": "cost"}, "race_abilities": {"price": "price"}, "trainings": {"price": "price"},
   "items": {}, "statuses": {}, "skills": {}, "packs": {},

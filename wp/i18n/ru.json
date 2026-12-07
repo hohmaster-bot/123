@@ -1008,5 +1008,17 @@
  "rules.class.over_limit_spell_factor.desc": "Колдун: заклинание круга, где известных уже столько, сколько в таблице, стоит дороже во столько раз",
  "tabs_page.catalogs.pack_kind.class_level": "Уровни классов",
  "tabs_page.catalogs.pack_kind.class_option": "Опции классов",
- "catalog.field.option": "Опция класса"
+ "catalog.field.option": "Опция класса",
+ "tabs_page.catalogs.search": "Поиск по названию",
+ "tabs_page.catalogs.range_from": "{field}: от",
+ "tabs_page.catalogs.range_to": "{field}: до",
+ "catalog.field.race": "Раса",
+ "catalog.field.class": "Класс",
+ "catalog.field.level": "Уровень",
+ "catalog_module.classic": "Classic",
+ "catalog_module.godbound": "Godbound",
+ "catalog_module.ranniag": "Ранниаг",
+ "tabs_page.catalogs.range_from_value": "{field} от {value}",
+ "tabs_page.catalogs.range_to_value": "{field} до {value}",
+ "tabs_page.catalog_kind.class_abilities": "Способности классов"
 }

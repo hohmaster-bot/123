@@ -1,0 +1,18 @@
+{
+ "format": 1,
+ "note": "Package 46 P4: the game modules an entry or pack may name in its optional field module (data: a new module is a new line; the race module ids of data/packs/<module>.json + Classic). The name shown: the locale key catalog_module.<id>, else name.",
+ "modules": [
+  {
+   "id": "classic",
+   "name": "Classic"
+  },
+  {
+   "id": "godbound",
+   "name": "Godbound"
+  },
+  {
+   "id": "ranniag",
+   "name": "Ranniag"
+  }
+ ]
+}

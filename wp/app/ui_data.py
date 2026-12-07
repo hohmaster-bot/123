@@ -43,6 +43,12 @@ def catalog_index(session, source="", kind="", text="", fields=None):
     return cix.index({k: session.catalog(k) for k in csch.KINDS}, source, kind, text, fields)
 
 
+def module_name(mid):
+    """Package 46 P4: the name of a game module of the module list (wp/catalog/data/modules.json)."""
+    from wp.catalog import catalog_filters as cf
+    return cf.MODULE_NAMES.get(mid, mid)
+
+
 def catalog_entry(session, kind, eid):
     """One catalog entry as a plain dict, or None."""
     for e, _layer in cs.merged(session.catalog(kind)):

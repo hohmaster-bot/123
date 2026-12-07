@@ -14,7 +14,10 @@ def _load(path=PATH):
     with io.open(path, encoding="utf-8") as f:
         d = json.load(f)
     common = tuple(d["common"])
-    return {k: common + tuple(v) for k, v in d["kinds"].items()}
+    # package 46 P4: module is a common field; a kind that lists a common field itself (trainings: module required)
+    # keeps its own line instead
+    return {k: tuple(c for c in common if c["name"] not in {f["name"] for f in v}) + tuple(v)
+            for k, v in d["kinds"].items()}
 
 
 SCHEMAS = _load()
@@ -27,14 +30,6 @@ def _take(path=PATH):
 
 
 TAKE = _take()                         # package 39: kind -> {"price": field in training points} (Buy / Add)
-
-
-def _filters(path=PATH):
-    with io.open(path, encoding="utf-8") as f:
-        return {k: tuple(v) for k, v in dict(json.load(f).get("filters", {})).items()}
-
-
-FILTERS = _filters()                   # package 42 P5: kind -> the entry fields the catalog window filters by
 
 
 def _is(value, t):

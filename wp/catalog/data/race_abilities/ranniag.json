@@ -86,14 +86,16 @@
      "value": 10,
      "condition": "manual:running on all fours"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "red_sun_sight_azana",
    "race": "azana",
    "name": "Зрение красного солнца",
    "name_en": "Red sun sight",
-   "text": "Darkvision 60 ft; sees colours at half that distance. Cannot be blinded or dazzled."
+   "text": "Darkvision 60 ft; sees colours at half that distance. Cannot be blinded or dazzled.",
+   "module": "ranniag"
   },
   {
    "id": "dynamo",
@@ -114,7 +116,8 @@
      "name": "Статика",
      "max": "10 * level"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "unkillable_monster",
@@ -153,7 +156,8 @@
      "charge_per_round": 2,
      "text": "Regeneration 5 (acid, fire) while static > 0 and HP < 1; -2 static each turn."
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "end_of_session",
@@ -170,14 +174,16 @@
      "target": "",
      "amount": 4
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "hungry_monster",
    "race": "azana",
    "name": "Голодный монстр",
    "name_en": "Hungry monster",
-   "text": "Cannot get sick or poisoned from food / water; eats half as much. Any unusual potion except holy water gives 1 extra comfort (add it by hand)."
+   "text": "Cannot get sick or poisoned from food / water; eats half as much. Any unusual potion except holy water gives 1 extra comfort (add it by hand).",
+   "module": "ranniag"
   },
   {
    "id": "white_maiden_stats",
@@ -233,14 +239,16 @@
    "race": "white_maiden",
    "name": "Зрение мёртвых",
    "name_en": "Sight of the dead",
-   "text": "Ignores darkness; senses the living within 60 ft."
+   "text": "Ignores darkness; senses the living within 60 ft.",
+   "module": "ranniag"
   },
   {
    "id": "copying",
    "race": "white_maiden",
    "name": "Копирование",
    "name_en": "Copying",
-   "text": "Gets one feat and one racial ability of the body she parasitizes. No effects of its own: take them from the catalog and link the taken feat / ability here (held by)."
+   "text": "Gets one feat and one racial ability of the body she parasitizes. No effects of its own: take them from the catalog and link the taken feat / ability here (held by).",
+   "module": "ranniag"
   },
   {
    "id": "puppet",
@@ -267,14 +275,16 @@
      "value": 0,
      "note": "nothing"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "possession",
    "race": "white_maiden",
    "name": "Одержимость",
    "name_en": "Possession",
-   "text": "As a haze: drain the living for 2d6 days, then pour the force into a recently dead body; shadow attack (the enemy loses an action, d4 acid); spying in a shadow. Text only (the GM rolls)."
+   "text": "As a haze: drain the living for 2d6 days, then pour the force into a recently dead body; shadow attack (the enemy loses an action, d4 acid); spying in a shadow. Text only (the GM rolls).",
+   "module": "ranniag"
   },
   {
    "id": "principledness",
@@ -288,7 +298,8 @@
      "name": "Принцип девы",
      "text": "The principle of the maiden (the GM names the quirk)."
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "moon_elf_stats",
@@ -357,7 +368,8 @@
    "race": "moon_elf",
    "name": "Авангард",
    "name_en": "Vanguard",
-   "text": "The first ten feet over heavy terrain per round ignore the speed penalty."
+   "text": "The first ten feet over heavy terrain per round ignore the speed penalty.",
+   "module": "ranniag"
   },
   {
    "id": "primal_sight",
@@ -371,21 +383,24 @@
      "value": -4,
      "situational": "vs blinding and similar"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "state_keeping",
    "race": "moon_elf",
    "name": "Сохранение состояния",
    "name_en": "State keeping",
-   "text": "While HP and BP are positive they lose characteristics only from injuries (not from poisons, diseases, spells)."
+   "text": "While HP and BP are positive they lose characteristics only from injuries (not from poisons, diseases, spells).",
+   "module": "ranniag"
   },
   {
    "id": "meditation",
    "race": "moon_elf",
    "name": "Медитация",
    "name_en": "Meditation",
-   "text": "Cannot be put to sleep. Short rest 4 hours, no perception penalty; may spend 3 BP for the long-rest benefits (BP back only in a safe place)."
+   "text": "Cannot be put to sleep. Short rest 4 hours, no perception penalty; may spend 3 BP for the long-rest benefits (BP back only in a safe place).",
+   "module": "ranniag"
   },
   {
    "id": "dance_with_blades_moon",
@@ -405,7 +420,8 @@
      "source_ref": "feat:dance_with_blades_moon",
      "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat."
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "shadow_of_santerra",
@@ -425,7 +441,8 @@
      "source_ref": "feat:shadow_of_santerra",
      "text": "Invisible d4 rounds (type the rounds)."
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "mordon_stats",
@@ -516,14 +533,16 @@
    "race": "mordon",
    "name": "+2 к любой",
    "name_en": "Any +2",
-   "text": "+2 to any characteristic: tick ONE box 'Mordon +2 ...'."
+   "text": "+2 to any characteristic: tick ONE box 'Mordon +2 ...'.",
+   "module": "ranniag"
   },
   {
    "id": "blood_cleansing",
    "race": "mordon",
    "name": "Очищение крови",
    "name_en": "Blood cleansing",
-   "text": "If a negative status affects them they may lose 4 HP to shorten it by 1 round (by hand)."
+   "text": "If a negative status affects them they may lose 4 HP to shorten it by 1 round (by hand).",
+   "module": "ranniag"
   },
   {
    "id": "midnight_instinct",
@@ -541,21 +560,24 @@
       "9"
      ]
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "red_sun_sight_mordon",
    "race": "mordon",
    "name": "Зрение красного солнца",
    "name_en": "Red sun sight",
-   "text": "Darkvision 60 ft, colours at half that distance. Cannot be blinded or dazzled."
+   "text": "Darkvision 60 ft, colours at half that distance. Cannot be blinded or dazzled.",
+   "module": "ranniag"
   },
   {
    "id": "survival_history",
    "race": "mordon",
    "name": "История выживания",
    "name_en": "Survival history",
-   "text": "Roll 1d20 when taking the race (outside the program): 1-5 type 1, 6-10 type 2, 11-14 type 3, 15-16 type 4, 17-18 type 5, 19-20 type 6; then take that history."
+   "text": "Roll 1d20 when taking the race (outside the program): 1-5 type 1, 6-10 type 2, 11-14 type 3, 15-16 type 4, 17-18 type 5, 19-20 type 6; then take that history.",
+   "module": "ranniag"
   },
   {
    "id": "feast_of_ravens",
@@ -580,7 +602,8 @@
      "text": "Feast of Ravens: pressure -5 -> leave the combat"
     }
    ],
-   "auto": false
+   "auto": false,
+   "module": "ranniag"
   },
   {
    "id": "feast_of_ravens_buyout",
@@ -589,7 +612,8 @@
    "name_en": "Buy-out: Feast of Ravens",
    "text": "The drawback is bought out.",
    "price": 300,
-   "needs": "feast_of_ravens"
+   "needs": "feast_of_ravens",
+   "module": "ranniag"
   },
   {
    "id": "wall_of_bones",
@@ -627,7 +651,8 @@
    "auto": false,
    "grants_feats": [
     "toughness"
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "wall_of_bones_buyout",
@@ -654,7 +679,8 @@
     }
    ],
    "price": 300,
-   "needs": "wall_of_bones"
+   "needs": "wall_of_bones",
+   "module": "ranniag"
   },
   {
    "id": "banner_of_blood",
@@ -682,7 +708,8 @@
      "value": -1
     }
    ],
-   "auto": false
+   "auto": false,
+   "module": "ranniag"
   },
   {
    "id": "banner_of_blood_buyout",
@@ -701,7 +728,8 @@
     }
    ],
    "price": 400,
-   "needs": "banner_of_blood"
+   "needs": "banner_of_blood",
+   "module": "ranniag"
   },
   {
    "id": "fallen_of_dantalian",
@@ -723,7 +751,8 @@
      "value": -25
     }
    ],
-   "auto": false
+   "auto": false,
+   "module": "ranniag"
   },
   {
    "id": "fallen_of_dantalian_buyout",
@@ -738,7 +767,8 @@
     }
    ],
    "price": 500,
-   "needs": "fallen_of_dantalian"
+   "needs": "fallen_of_dantalian",
+   "module": "ranniag"
   },
   {
    "id": "goddess_of_humanity",
@@ -769,7 +799,8 @@
      "charges": 1,
      "recharge": "long_rest"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "goddess_of_humanity_buyout",
@@ -785,7 +816,8 @@
     }
    ],
    "price": 500,
-   "needs": "goddess_of_humanity"
+   "needs": "goddess_of_humanity",
+   "module": "ranniag"
   },
   {
    "id": "return_to_zero",
@@ -807,7 +839,8 @@
      "value": -5
     }
    ],
-   "auto": false
+   "auto": false,
+   "module": "ranniag"
   },
   {
    "id": "return_to_zero_buyout",
@@ -822,14 +855,16 @@
     }
    ],
    "price": 500,
-   "needs": "return_to_zero"
+   "needs": "return_to_zero",
+   "module": "ranniag"
   },
   {
    "id": "golden_grandeur",
    "race": "mordon",
    "name": "Золотое величие",
    "name_en": "Golden grandeur",
-   "text": "Up to 5000 MZ on jewellery worn constantly: per 1000 MZ an extra history roll (duplicates ignored). Take the extra history and set its 'held by' to the jewellery item: if the jewellery is lost the history is 'not backed'; paid-off drawbacks are remembered."
+   "text": "Up to 5000 MZ on jewellery worn constantly: per 1000 MZ an extra history roll (duplicates ignored). Take the extra history and set its 'held by' to the jewellery item: if the jewellery is lost the history is 'not backed'; paid-off drawbacks are remembered.",
+   "module": "ranniag"
   },
   {
    "id": "reflected_stats",
@@ -902,21 +937,24 @@
      "event": "manual",
      "text": "Rebirth: full HP, a new appearance; after the session rearrange characteristics and drives"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "red_sun_sight_reflected",
    "race": "reflected",
    "name": "Зрение красного солнца",
    "name_en": "Red sun sight",
-   "text": "Darkvision 60 ft, colours at half that distance. Cannot be blinded or dazzled."
+   "text": "Darkvision 60 ft, colours at half that distance. Cannot be blinded or dazzled.",
+   "module": "ranniag"
   },
   {
    "id": "prophecy",
    "race": "reflected",
    "name": "Самосбывающееся пророчество",
    "name_en": "Self-fulfilling prophecy",
-   "text": "Between sessions spend 1-20 spirit and announce a desired future; the GM gives hints. One at a time."
+   "text": "Between sessions spend 1-20 spirit and announce a desired future; the GM gives hints. One at a time.",
+   "module": "ranniag"
   },
   {
    "id": "chameleon",
@@ -950,7 +988,8 @@
      "value": 2,
      "btype": "racial"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "blessing_of_zero",
@@ -964,7 +1003,8 @@
      "value": 4,
      "condition": "in_combat&pressure_eq:0"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "rahim_stats",
@@ -1053,7 +1093,8 @@
      "value": 4,
      "btype": "racial"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "dragon_flight",
@@ -1068,7 +1109,8 @@
      "note": "average"
     }
    ],
-   "price": 600
+   "price": 600,
+   "module": "ranniag"
   },
   {
    "id": "dragon_good_flight",
@@ -1084,7 +1126,8 @@
     }
    ],
    "price": 300,
-   "needs": "dragon_flight"
+   "needs": "dragon_flight",
+   "module": "ranniag"
   },
   {
    "id": "dragon_tail",
@@ -1117,14 +1160,16 @@
      ],
      "text": "-2 AC until the start of the next turn (remove by hand; else ends after the second zero-initiative tick)."
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "dragon_sight",
    "race": "rahim",
    "name": "Драконье зрение",
    "name_en": "Dragon sight",
-   "text": "Darkvision 60 ft, colours over the whole distance."
+   "text": "Darkvision 60 ft, colours over the whole distance.",
+   "module": "ranniag"
   },
   {
    "id": "dragon_scales",
@@ -1145,7 +1190,8 @@
      "target": "resist:lightning",
      "value": 5
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "intent_in_word",
@@ -1169,7 +1215,8 @@
      "value": -6,
      "btype": "racial"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "silver_elf_stats",
@@ -1239,7 +1286,8 @@
    "race": "silver_elf",
    "name": "Авангард",
    "name_en": "Vanguard",
-   "text": "The first ten feet over heavy terrain per round ignore the speed penalty."
+   "text": "The first ten feet over heavy terrain per round ignore the speed penalty.",
+   "module": "ranniag"
   },
   {
    "id": "primal_sight_silver",
@@ -1253,7 +1301,8 @@
      "value": -4,
      "situational": "vs blinding and similar"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "integrity",
@@ -1280,7 +1329,8 @@
      "btype": "racial",
      "condition": "hp_full"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "pure_mind",
@@ -1295,7 +1345,8 @@
      "btype": "racial",
      "condition": "bp_full"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "dance_with_blades_silver",
@@ -1315,7 +1366,8 @@
      "source_ref": "feat:dance_with_blades_silver",
      "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat."
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "eradication_of_filth",
@@ -1334,7 +1386,8 @@
      "source_ref": "feat:eradication_of_filth",
      "text": "Heretic: Will DC 14 + level / 2 (the GM rolls)."
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "skerde_stats",
@@ -1406,7 +1459,8 @@
      "value": 15
     }
    ],
-   "price": 100
+   "price": 100,
+   "module": "ranniag"
   },
   {
    "id": "hold_breath",
@@ -1415,7 +1469,8 @@
    "name_en": "Hold breath",
    "text": "Holds breath for twenty minutes.",
    "price": 100,
-   "needs": "sea_dweller"
+   "needs": "sea_dweller",
+   "module": "ranniag"
   },
   {
    "id": "trophy_collection",
@@ -1447,28 +1502,32 @@
      "target": "stat:cha",
      "value": "tagged_base_slots:trophy / 4"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "thorough_expedition",
    "race": "skerde",
    "name": "Тщательная экспедиция",
    "name_en": "Thorough expedition",
-   "text": "HP equal to the number of base slots, at most 4 x level (in the race effects)."
+   "text": "HP equal to the number of base slots, at most 4 x level (in the race effects).",
+   "module": "ranniag"
   },
   {
    "id": "sense_of_the_swell",
    "race": "skerde",
    "name": "Чувство зыби",
    "name_en": "Sense of the swell",
-   "text": "Low-light vision and blindsense 20 ft."
+   "text": "Low-light vision and blindsense 20 ft.",
+   "module": "ranniag"
   },
   {
    "id": "sea_predator",
    "race": "skerde",
    "name": "Гибкость морского хищника",
    "name_en": "Flexibility of a sea predator",
-   "text": "Maximum damage in a grapple; breaking free restores the actions spent on it (by hand)."
+   "text": "Maximum damage in a grapple; breaking free restores the actions spent on it (by hand).",
+   "module": "ranniag"
   },
   {
    "id": "ragmal_stats",
@@ -1533,7 +1592,8 @@
    "race": "ragmal",
    "name": "Пылающий взгляд",
    "name_en": "Burning gaze",
-   "text": "Eyes give bright light 20 ft; may be suppressed."
+   "text": "Eyes give bright light 20 ft; may be suppressed.",
+   "module": "ranniag"
   },
   {
    "id": "magic_body",
@@ -1550,14 +1610,16 @@
      "target": "stat:str",
      "value": "mana_max / 10"
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "bottomless_belly",
    "race": "ragmal",
    "name": "Бездонное брюхо",
    "name_en": "Bottomless belly",
-   "text": "Unusual food gives extra training 10 x its ilvl, tripled for raising mana (by hand)."
+   "text": "Unusual food gives extra training 10 x its ilvl, tripled for raising mana (by hand).",
+   "module": "ranniag"
   },
   {
    "id": "blessing_of_people",
@@ -1583,7 +1645,8 @@
      "target": "natural_regen_percent",
      "value": 100
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "heavy_swing",
@@ -1616,7 +1679,8 @@
      ],
      "text": "2 temporary HP until the start of the next turn (remove by hand; else ends after the second zero-initiative tick)."
     }
-   ]
+   ],
+   "module": "ranniag"
   },
   {
    "id": "hunt_for_incarnations",
@@ -1656,7 +1720,8 @@
      ],
      "text": "+1 fire or acid damage per stack on all attacks and spells until the end of combat."
     }
-   ]
+   ],
+   "module": "ranniag"
   }
  ]
 }

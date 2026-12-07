@@ -6,8 +6,11 @@ disagrees with its file label is a warning under the summary; Buy / Add / Effect
 owner decision 3: the packs in sections by pack kind, each with its number of entries and the sum of their prices;
 Add = every entry free, Buy = pays that sum and checks every entry's conditions; a race pack sets the race name).
 Buy / Add are greyed with the reason on hover by a dry run (ui_data.catalog_offer).
+Package 46: a search box (P2: by the Russian / English name, live, with every filter, in both tabs); the types are
+TABS (P3: All + one per kind; the type chooser stays hidden as the state), each tab with ITS filters (data:
+wp/catalog/data/catalog_filters.json; a choice or a from / to range); the module filter (P4: the module list).
 """
-from PySide6.QtWidgets import QComboBox, QTabBar
+from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QTabBar
 
 from wp.app import ui_data
 from wp.i18n import i18n
@@ -31,22 +34,51 @@ class CatalogsPage(Page):
         self.tabs.addTab("")
         self.tabs.addTab("")
         self.tabs.currentChanged.connect(lambda _=0: self._show())
+        self.search = QLineEdit()           # package 46 P2: the search by name (live, with every other filter)
+        self.search.setClearButtonEnabled(True)
+        self.search.textChanged.connect(lambda _="": self._show())
         self.source = QComboBox()
         self.source.addItem("", ui_data.ALL)
         self.source.currentIndexChanged.connect(lambda _=0: self._show())
-        self.kind = QComboBox()
+        self.kind = QComboBox()             # the chosen type; package 46 P3: driven by the type tabs (hidden)
         self.kind.addItem("", ui_data.ALL)
         for k in ui_data.catalog_kinds():
             self.kind.addItem(k, k)
-        self.kind.currentIndexChanged.connect(lambda _=0: self._show())
+        self.kind.currentIndexChanged.connect(self._kind_changed)
+        self.kind.setVisible(False)
+        self.types = QTabBar()              # package 46 P3: one tab per catalog type, All first
+        self.types.setUsesScrollButtons(True)
+        self.types.setExpanding(False)
+        self.types.addTab("")
+        for _k in ui_data.catalog_kinds():
+            self.types.addTab("")
+        self.types.currentChanged.connect(self._type_changed)
         self.extra.addWidget(self.tabs)
+        self.extra.addWidget(self.search, 1)
         self.extra.addWidget(self.source)
         self.extra.addWidget(self.kind)
-        self.field_boxes = {}               # package 42 P5: the field filters of the chosen type (circle, class ...)
+        lay = self.layout()
+        at = lay.indexOf(self.table)
+        lay.insertWidget(at, self.types)
+        self.filter_row = QHBoxLayout()     # the filters of the shown tab (package 46 P3: data, catalog_filters.json)
+        lay.insertLayout(at + 1, self.filter_row)
+        self.field_boxes = {}               # choice filters: field -> chooser (package 42 P5)
+        self.range_boxes = {}               # range filters: field -> (from, to) (package 46 P3)
         self.field_kind = None
-        self.extra.addStretch(1)
+        self.filter_row.addStretch(1)
         self.labels = {}
         self.table.itemSelectionChanged.connect(self.update_take)
+
+    def _type_changed(self, i):
+        if self.kind.currentIndex() != i:
+            self.kind.setCurrentIndex(i)
+
+    def _kind_changed(self, i):
+        if self.types.currentIndex() != i:
+            self.types.blockSignals(True)
+            self.types.setCurrentIndex(i)
+            self.types.blockSignals(False)
+        self._show()
 
     def packs_tab(self):
         return self.tabs.currentIndex() == PACKS
@@ -75,15 +107,16 @@ class CatalogsPage(Page):
     def show_data(self, tr, s):
         self.tabs.setTabText(ENTRIES, tr("tabs_page.catalogs.tab_entries"))
         self.tabs.setTabText(PACKS, tr("tabs_page.catalogs.tab_packs"))
+        self.search.setPlaceholderText(tr("tabs_page.catalogs.search"))
         self.kind.setItemText(0, tr("tabs_page.catalogs.all_types"))
+        self.types.setTabText(0, tr("tabs_page.catalogs.all_types"))
         for i, k in enumerate(ui_data.catalog_kinds()):
             self.kind.setItemText(i + 1, tr("tabs_page.catalog_kind." + k))
+            self.types.setTabText(i + 1, tr("tabs_page.catalog_kind." + k))
         labels = ui_data.catalog_index(s)["sources"]
         self.labels = {lb.id: self.label_text(tr, lb) for lb in labels}
         self._sources(tr, labels)
-        self.kind.setVisible(not self.packs_tab())
-        for box in self.field_boxes.values():
-            box.setVisible(not self.packs_tab())
+        self.types.setVisible(not self.packs_tab())
         self.buttons["effects"].setVisible(not self.packs_tab())
         if self.packs_tab():
             self._packs(tr, s)
@@ -92,39 +125,91 @@ class CatalogsPage(Page):
         self.update_take()
         self.buttons["new_file"].setEnabled(bool(self.kind.currentData()) and not self.packs_tab())
 
-    def _field_filters(self, tr, values):
-        """Package 42 P5: one chooser per filter field of the chosen type (All + the values found), kept while the
-        type stays; built again for another type."""
-        kind = self.kind.currentData() or ui_data.ALL
+    def filter_kind(self):
+        return ui_data.PACKS if self.packs_tab() else (self.kind.currentData() or ui_data.ALL)
+
+    def value_text(self, tr, s, field, v):
+        """The text of a filter value: a module, race or class by its name, else the value."""
+        if field == "module":
+            key = "catalog_module." + v
+            return tr(key) if tr(key) != key else ui_data.module_name(v)
+        if field == "race":
+            return ui_data.race_labels(s).get(v, v)
+        if field == "class":
+            e = ui_data.catalog_entry(s, "classes", v)
+            return str(e.get("name") or v) if e else v
+        return v
+
+    def _clear_filters(self):
+        for box in list(self.field_boxes.values()) + [b for pair in self.range_boxes.values() for b in pair]:
+            self.filter_row.removeWidget(box)
+            box.hide()                      # off the screen now (deleteLater waits for the event loop)
+            box.setParent(None)
+            box.deleteLater()
+        self.field_boxes, self.range_boxes = {}, {}
+
+    def _box(self):
+        box = QComboBox()
+        box.currentIndexChanged.connect(lambda _=0: self._show())
+        self.filter_row.insertWidget(self.filter_row.count() - 1, box)
+        return box
+
+    @staticmethod
+    def _fill_box(box, first, items):
+        keep = box.currentData()
+        box.blockSignals(True)
+        box.clear()
+        box.addItem(first, ui_data.ALL)
+        for text, v in items:
+            box.addItem(text, v)
+        i = box.findData(keep)
+        box.setCurrentIndex(i if i >= 0 else 0)
+        box.blockSignals(False)
+
+    def _field_filters(self, tr, s, ix):
+        """Package 42 P5 / 46 P3: the filters of the shown tab (data: ix["filters"]): a chooser per choice filter (All
+        + the values), a from / to pair per range filter; kept while the tab stays, built again for another tab."""
+        kind = self.filter_kind()
         if kind != self.field_kind:
-            for box in self.field_boxes.values():
-                self.extra.removeWidget(box)
-                box.deleteLater()
-            self.field_boxes, self.field_kind = {}, kind
-            for f in values:
-                box = QComboBox()
-                box.currentIndexChanged.connect(lambda _=0: self._show())
-                self.extra.insertWidget(self.extra.indexOf(self.kind) + 1 + len(self.field_boxes), box)
-                self.field_boxes[f] = box
+            self._clear_filters()
+            self.field_kind = kind
+            for f in ix["filters"]:
+                if f.get("type") == "range":
+                    self.range_boxes[f["field"]] = (self._box(), self._box())
+                else:
+                    self.field_boxes[f["field"]] = self._box()
+        values = ix["field_values"]
         for f, box in self.field_boxes.items():
-            keep = box.currentData()
-            box.blockSignals(True)
-            box.clear()
-            box.addItem(tr("tabs_page.catalogs.all_values", field=tr("catalog.field." + f)), ui_data.ALL)
-            for v in values.get(f, ()):
-                box.addItem(v, v)
-            i = box.findData(keep)
-            box.setCurrentIndex(i if i >= 0 else 0)
-            box.blockSignals(False)
-            box.setVisible(not self.packs_tab())
+            name = tr("catalog.field." + f)
+            self._fill_box(box, tr("tabs_page.catalogs.all_values", field=name),
+                           [(self.value_text(tr, s, f, v), v) for v in values.get(f, ())])
+        for f, (lo, hi) in self.range_boxes.items():
+            name = tr("catalog.field." + f)
+            nums = values.get(f, ())
+            self._fill_box(lo, tr("tabs_page.catalogs.range_from", field=name),
+                           [(tr("tabs_page.catalogs.range_from_value", field=name, value=v), v) for v in nums])
+            self._fill_box(hi, tr("tabs_page.catalogs.range_to", field=name),
+                           [(tr("tabs_page.catalogs.range_to_value", field=name, value=v), v) for v in nums])
 
     def field_choice(self):
-        return {f: b.currentData() for f, b in self.field_boxes.items() if b.currentData()}
+        out = {f: b.currentData() for f, b in self.field_boxes.items() if b.currentData()}
+        for f, (lo, hi) in self.range_boxes.items():
+            if lo.currentData() or hi.currentData():
+                out[f] = (lo.currentData() or None, hi.currentData() or None)
+        return out
+
+    def _index(self, s, kind):
+        """The index of the shown tab with its filters and the search (package 46 P2 / P3)."""
+        source, text = self.source.currentData() or ui_data.ALL, self.search.text()
+        return ui_data.catalog_index(s, source, kind, text=text, fields=self.field_choice())
 
     def _entries(self, tr, s):
-        source, kind = self.source.currentData() or ui_data.ALL, self.kind.currentData() or ui_data.ALL
-        self._field_filters(tr, ui_data.catalog_index(s, source, kind)["field_values"])
-        ix = ui_data.catalog_index(s, source, kind, fields=self.field_choice())
+        kind = self.kind.currentData() or ui_data.ALL
+        if kind != self.field_kind:
+            self._field_filters(tr, s, ui_data.catalog_index(s, ui_data.ALL, kind))
+        ix = self._index(s, kind)
+        self._field_filters(tr, s, ix)
+        ix = self._index(s, kind)
         rows = sorted(ix["rows"], key=lambda r: (r.kind, r.id))
         text = tr("tabs_page.catalogs.summary", n=len(rows))
         if ix["warnings"]:
@@ -136,8 +221,13 @@ class CatalogsPage(Page):
                           self.labels.get(r.source, r.source), tr("tabs_page.layer." + r.layer)) for r in rows])
 
     def _packs(self, tr, s):
-        """Sections by pack kind: a title row, then the packs (id, name, entries and price, source, layer)."""
-        ix = ui_data.catalog_index(s, self.source.currentData() or ui_data.ALL, ui_data.PACKS)
+        """Sections by pack kind: a title row, then the packs (id, name, entries and price, source, layer); the
+        search and the packs tab filters (package 46: module) work here too."""
+        if self.field_kind != ui_data.PACKS:
+            self._field_filters(tr, s, ui_data.catalog_index(s, ui_data.ALL, ui_data.PACKS))
+        ix = self._index(s, ui_data.PACKS)
+        self._field_filters(tr, s, ix)
+        ix = self._index(s, ui_data.PACKS)
         packs = sorted(ix["rows"], key=lambda r: (str(r.entry.get("pack_kind", "")), r.name, r.id))
         rows, texts, kind = [], [], None
         for r in packs:
