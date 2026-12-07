@@ -40,6 +40,8 @@ Plan: `Wp_claude/ROADMAP.md`. Legacy tkinter code at repo root is reference only
 | HP, balance, pain, mana, overload, comfort | `RULES/resources.md` |
 | rest, BP / injuries, OT | `RULES/rest.md` / `RULES/injuries.md` |
 | classes, spells cost / gear, weight, base, items | `RULES/classes_magic.md` / `RULES/gear.md` |
+| adding a class from an owner text | `Wp_claude/ARCH/class_playbook.md` (steps, checklist, self-review: `Wp_claude/tools/class_check.py`) |
+| summons (creature cards, templates) | `RULES/summons.md`, `mechanisms.md#summons`, UI sketch `ARCH/summons_ui_memo.md` |
 | training, skills, weapon mastery | `RULES/progression.md`, `RULES/training.md`, `RULES/skills.md`, `RULES/weapons.md` |
 | AC cells / doll, slots / spells / stats / crafting | `RULES/ac_zones.md` / `RULES/doll.md` / `RULES/spells.md` / `RULES/stats.md` / `RULES/crafting.md` |
 | quirks, courts, lenses / catalogs | `RULES/narrative.md` / `RULES/catalog.md` |
@@ -59,7 +61,7 @@ Reading rules:
 - Do not re-read a file you just wrote or edited.
 - Screenshots (`Wp_claude/tests/ui_shots/`, owner package 39): in a part that changed the UI open only the shots of
   THAT part, dark theme only, only the ones needed; in a part without UI changes open none.
-- During a part run break_check only by id prefix; the full run once at the end of the part.
+- During a part run break_check only by id prefix (the full / affected choice at the end: "Testing").
 - Never paste long logs into messages or reports, only the summary lines.
 - Closed and bulk-confirmed questions: `Wp_claude/ARCH/questions_archive.md` (word for word). It is NOT read in
   normal work; find an entry by id only when the owner asks about it (never load it whole).
@@ -71,6 +73,10 @@ Visual and UX checks are done by the owner by hand.
 - All suites of the new code: `python Wp_claude/tests/run_all.py` (one summary line, exit 1 on any failure).
 - Break check: `python Wp_claude/tests/break_check.py [id-prefix]` breaks each rule in `Wp_claude/tests/breaks/*.py`
   on a temp copy and confirms a test fails (the working tree is never touched).
+- Which break_check run (owner 2026-12-07, replaces the Q314 habit: "если новой механики не было, то нет смысла
+  тестировать все, только то что затронуто"): the FULL `break_check.py` only in a package that adds or changes
+  engine MECHANICS (new rules / commands / formulas); otherwise (data, catalog entries, docs, UI only, fixes) only
+  the affected entries (by id prefix plus every changed entry) and run_all. The report states the mode and why.
 - Review scripts (`Wp_claude/tests/review*/`) are ASCII only too: `test_ascii_code.py` scans every file under
   `Wp_claude/tests/`, so a Cyrillic comment there fails run_all.
 - The legacy baseline is run separately: `python Wp_claude/tests/test_rules_baseline.py` (known failures in BASELINE_REPORT.md).

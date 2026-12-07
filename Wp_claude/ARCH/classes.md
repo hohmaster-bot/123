@@ -25,3 +25,5 @@
   fields group / pick / min_level / class_level / numbers (ClassNumber) / excludes / option (package 46: the choice
   option an ability is cut from; one pack of kind class_option per option); `wp/model/class_view.py` (view
   `class`: head, abilities, groups, numbers, warnings). Full description: ARCH/mechanisms.md#class-catalog.
+- Adding a new class from an owner text: the repeatable steps, the checklist and the self-review table are in
+  ARCH/class_playbook.md (package 48); the helper `python Wp_claude/tools/class_check.py <class id>`.
