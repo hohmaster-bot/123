@@ -11,8 +11,8 @@ ENTRIES = [
          new='"note": "-"\n    },\n    {\n     "target": "const:comfort.fight_minus",\n     "value": 0',
          suites=M1, rule="decision 7: Banner of Blood comfort per fight 1 less"),
     dict(id="p39-banner-max", file=RAN_AB,
-         old='"value": -1\n    }\n   ],\n   "auto": false\n  },\n  {\n   "id": "banner_of_blood_buyout"',
-         new='"value": 0\n    }\n   ],\n   "auto": false\n  },\n  {\n   "id": "banner_of_blood_buyout"',
+         old='"value": -1\n    }\n   ],\n   "auto": false,\n   "module": "ranniag"\n  },\n  {\n   "id": "banner_of_blood_buyout"',
+         new='"value": 0\n    }\n   ],\n   "auto": false,\n   "module": "ranniag"\n  },\n  {\n   "id": "banner_of_blood_buyout"',
          suites=M1, rule="decision 7: Banner of Blood comfort per fight at most 3"),
     dict(id="p39-banner-buyout", file=RAN_AB,
          old='"Buy-out: Banner of Blood",\n   "text": "The drawback is bought out.",\n   "effects": [',
@@ -59,8 +59,8 @@ ENTRIES += [
     dict(id="p39-save-label", file=ST, old='        out["source"] = _plain(cat.source)', new="        pass",
          suites=M2, rule="decision 2: a user file keeps its label on save"),
     dict(id="p39-ui-filter", file="wp/ui/tab_catalogs.py",   # package 40: the page moved
-         old='source, kind = self.source.currentData() or ui_data.ALL, self.kind.currentData()',   # package 42 P5
-         new='source, kind = ui_data.ALL, self.kind.currentData()', suites=UI2,
+         old='source, text = self.source.currentData() or ui_data.ALL, self.search.text()',   # package 46
+         new='source, text = ui_data.ALL, self.search.text()', suites=UI2,
          rule="decision 3: the window passes the chosen source"),
 ]
 M3 = ("model/test_pkg39c.py",)

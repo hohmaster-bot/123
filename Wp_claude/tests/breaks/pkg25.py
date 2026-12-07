@@ -27,9 +27,7 @@ ENTRIES = [
          suites=T, rule="pkg 25 B: the class hit die"),
     dict(id="p25-own-prof", file="wp/commands/progression_cmds.py", old="    if klass.own_professionalism(ch):",
          new="    if False:", suites=T, rule="training.md Q29: a class with its own professionalism refuses the 300 option"),
-    dict(id="p25-class-skill", file="wp/commands/progression_cmds.py",
-         old="        wrong = [s for s in skills if s not in allowed]", new="        wrong = []", suites=T,
-         rule="training.md: professionalism skills from the class list"),
+    # p25-class-skill retired in package 46: owner Q337 removed the class skill lists (and the check, Q346)
     dict(id="p25-spellbook", file="wp/commands/spell_cmds.py", old="        discount = klass.spellbook(ch)",
          new="        discount = False", suites=T, rule="training.md: a class with a book pays half"),
     dict(id="p25-divine", file="wp/model/classes.py", old="    return ci.divine if ci is not None else ch.divine_slots",
