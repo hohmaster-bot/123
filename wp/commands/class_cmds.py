@@ -2,6 +2,8 @@
 (catalog kind "classes"; catalog = a loaded catalog or its merged layers, None = the shipped file); "" removes the
 class (everything typed by hand as before). set_bab_override / set_save_override: hand values that win over the class
 (value None clears it).
+set_class_numbers(bab, fort, ref, will, caster, mana): package 51 (owner Q380): the numbers of the class record the
+player types (D-C1); None = unchanged; refused without a class. set_class of the SAME class keeps them.
 set_ability_choice(fid, value): package 48 (Q354 was a bug): the pick of an ability that asks a choice (Feat.choice_kind,
 e.g. the skill of Kompetenciya famil'yara); a skill must be one of the character's skills; "" clears the pick.
 """
@@ -42,7 +44,14 @@ def class_info(entry):
                      professionalism_text=str(entry.get("professionalism_text", "")),
                      module=str(entry.get("module", "")),
                      spells_known={str(k): tuple(int(x) for x in v)
-                                   for k, v in dict(entry.get("spells_known", {})).items()})
+                                   for k, v in dict(entry.get("spells_known", {})).items()},
+                     **{k: (str(entry[k]) if k in TEXT_NUMBERS else int(entry[k])) for k in CLASS_NUMBERS if k in entry})
+
+
+CLASS_NUMBERS = ("bab", "fort", "ref", "will", "caster", "mana", "cantrip_charge")   # package 51 (Q380)
+TEXT_NUMBERS = ("caster", "cantrip_charge")
+TYPED = ("bab", "fort", "ref", "will", "caster", "mana")       # typed by the player (set_class_numbers)
+CASTERS = ("", "mana", "slots")             # "" / magic.MAGE / magic.SLOTS
 
 
 @command
@@ -53,7 +62,29 @@ def set_class(ch, class_id="", catalog=None):
     if class_id not in entries:
         raise CommandError("no class %r" % (class_id,), "not_found", values=("classes", class_id))
     ci = class_info(entries[class_id])
+    if ch.class_info is not None and ch.class_info.cid == class_id:      # package 51: the typed numbers are kept
+        ci = replace(ci, **{k: getattr(ch.class_info, k) for k in TYPED})
     return commit(replace(ch, class_id=class_id, class_info=ci), "set_class", "class %s" % class_id)
+
+
+@command
+def set_class_numbers(ch, bab=None, fort=None, ref=None, will=None, caster=None, mana=None):
+    """Package 51 (owner Q380): the class numbers the player types into the class record (Sources name the class)."""
+    if not ch.class_id or ch.class_info is None:
+        raise CommandError("no class: take a class first", "no_class")
+    new = {}
+    for key, v in (("bab", bab), ("fort", fort), ("ref", ref), ("will", will), ("mana", mana)):
+        if v is not None:
+            new[key] = int(v)
+    if mana is not None and int(mana) < 0:
+        raise CommandError("mana cannot be negative", "out_of_range", values=(mana, 0, None))
+    if caster is not None:
+        if str(caster) not in CASTERS:
+            raise CommandError("caster must be one of %s" % (CASTERS,), "invalid_value", values=(caster,))
+        new["caster"] = str(caster)
+    ci = replace(ch.class_info, **new)
+    return commit(replace(ch, class_info=ci), "set_class_numbers",
+                  "class %s: " % ch.class_id + ", ".join("%s %s" % (k, v) for k, v in sorted(new.items())))
 
 
 @command
@@ -82,5 +113,8 @@ def set_ability_choice(ch, fid="", value=""):
     value = str(value or "")
     if value and feat.choice_kind == "skill" and not any(s.name == value for s in ch.skills):
         raise CommandError("no skill %r" % (value,), "not_found", values=("skills", value))
+    from wp.model.character import ABILITIES
+    if value and feat.choice_kind == "stat" and value not in ABILITIES:      # package 51 (G3)
+        raise CommandError("no stat %r" % (value,), "not_found", values=("stats", value))
     feats = tuple(replace(f, choice=value) if f.fid == fid else f for f in ch.feats)
     return commit(replace(ch, feats=feats), "set_ability_choice", "%s -> %s" % (fid, value or "-"))

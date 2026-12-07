@@ -186,3 +186,32 @@ def pack_info(session, pid):
         v = tk.price(x["kind"], x["entry"])
         total += v if isinstance(v, int) else 0
     return len(p["entries"]), total
+
+
+def cast_offer(session, spid="", circle=0):
+    """Package 51 (G4): the live numbers of a cast for the window (hover, the cast result): a dry run of the core
+    cast_spell on the open character (nothing is stored; the rules live only in the command) and the existing views:
+    {spid, name, text, circle, spell_dc, cantrips (current, max) or None, failure_applies, failure_pct, failure_mode,
+     mana_penalty, mana, balance, overload, slot, ot, pain, concentration_dc, refusal (a CommandError or None)}."""
+    from wp.commands import CommandError, dispatch
+    from wp.model import class_view
+    from wp.model import spell_view as sv
+    from wp.rules_data import rules as rd
+    ch = session.character
+    sp = next((s for s in ch.spells if s.spid == spid), None) if spid else None
+    c = sp.circle if sp is not None else int(circle)
+    with rd.using(ch):
+        v = sv.view(ch)
+        out = {"spid": spid, "name": sp.name if sp else "", "text": sp.text if sp else "", "circle": c,
+               "spell_dc": class_view.spell_dc(ch, c), "cantrips": class_view.cantrips(ch),
+               "failure_applies": v.failure_applies, "failure_pct": v.failure_pct, "failure_mode": v.failure_mode,
+               "mana_penalty": v.mana_penalty if c > 0 else 0, "refusal": None}
+        try:
+            r = dispatch(ch, "cast_spell", **({"spid": spid} if spid else {"circle": c}))
+        except CommandError as e:
+            out["refusal"] = e
+            return out
+    cost, res = r.info["cost"], r.info["result"]
+    out.update(mana=cost.mana, balance=cost.balance, overload=cost.overload, slot=cost.slot_circle,
+               ot=res.ot_gained, pain=res.pain_gained, concentration_dc=res.concentration_dc)
+    return out

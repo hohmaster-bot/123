@@ -76,13 +76,37 @@ def damage_to_balance(ch, amount=0):
         rep.balance_loss, rep.overflow, rep.pain_added), {"report": rep})
 
 
+def _cantrip_charge(ch, circle, from_item):
+    """Package 51 (RULES/classes.md "5 cantrips a day = 5 charges"): a cast of circle 0 spends one charge of the class
+    cantrip ability (ClassInfo.cantrip_charge "feat:<id>"; refused at 0 by spend_charge). Returns (character, left)."""
+    from wp.commands.base import REGISTRY
+    from wp.model import classes as klass
+    ci = klass.info(ch)
+    ref = ci.cantrip_charge if ci is not None else ""
+    if int(circle) != 0 or from_item or not ref.startswith("feat:"):
+        return ch, None
+    fid = ref[len("feat:"):]
+    if not any(f.fid == fid for f in ch.feats):
+        return ch, None
+    r = REGISTRY["spend_charge"](ch, owner_kind="feat", owner_id=fid)
+    return r.state, r.info.get("left")
+
+
 @command
 def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, from_item=False,
-               overload=None, penalty_balance=0):
+               overload=None, penalty_balance=0, spid=""):
     """Cast: mana/slot, balance, overload (formula or typed value), concentration DC.
     mana_cost None = the circle table (magic.CIRCLE_MANA). Mage, circle 1+: the armor spell penalty
     (spell_view) is added; penalty_balance = the part of it paid with balance (the rest with mana).
-    Mage: cost + penalty above the mana level (= level) -> refused (package 10, Q49)."""
+    Mage: cost + penalty above the mana level (= level) -> refused (package 10, Q49).
+    Package 51: spid = a spell of the character (its circle is cast; the journal names it); circle 0 spends the class
+    cantrip charge (refused at 0); an effect "spell_balance_free" > 0 (Magiya v dospekhah, Q381) makes the cast cost no
+    balance."""
+    if spid:
+        sp = next((s for s in ch.spells if s.spid == spid), None)
+        if sp is None:
+            raise CommandError("no spell %r" % (spid,), "no_spell", values=(spid,))
+        circle = sp.circle
     if not mg.valid_circle(circle):
         raise CommandError("circle must be 0..%d" % mg.CIRCLES[-1], "circle_out_of_range", values=(mg.CIRCLES[-1],),
                            circle=circle)
@@ -110,17 +134,23 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
                         circle0_slots=c0.max if c0 else 0, from_item=from_item, overload=overload,
                         extra_mana=extra - pb, extra_balance=pb)
     cost = replace(cost, overload=max(0, cost.overload + stg.value(ch, "spell_overload")))   # package 17
+    if stg.value(ch, "spell_balance_free") > 0:          # package 51 (Q381): no balance cost of the cast
+        cost = replace(cost, balance=0)
     if not mg.can_pay(bridge.to_caster(ch), cost):
         raise CommandError("not enough mana or slots", "not_enough_mana_slots")
-    state, res = mg.cast(bridge.to_caster(ch), cost)
-    new = bridge.from_caster(ch, state)
+    paid, left = _cantrip_charge(ch, circle, from_item)
+    state, res = mg.cast(bridge.to_caster(paid), cost)
+    new = bridge.from_caster(paid, state)
     if not ch.rules_settings.overload_enabled:     # rule switch: the overload counter is not applied (pkg 14 G)
         new = replace(new, overload=ch.overload)
-    summary = "circle %d: mana -%d, balance -%d, overload +%d" % (
-        circle, cost.mana, cost.balance, cost.overload)
+    summary = "%scircle %d: mana -%d, balance -%d, overload +%d" % (
+        (spid + " ") if spid else "", circle, cost.mana, cost.balance, cost.overload)
     if res.concentration_dc:
         summary += ", concentration DC %d" % res.concentration_dc
-    return commit(new, "cast_spell", summary, {"cost": cost, "result": res, "penalty": extra})
+    info = {"cost": cost, "result": res, "penalty": extra}
+    if left is not None:
+        info["cantrips_left"] = left
+    return commit(new, "cast_spell", summary, info)
 
 
 @command

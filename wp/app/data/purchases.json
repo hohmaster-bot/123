@@ -25,7 +25,7 @@
   {"id": "buy_professionalism", "fields": [{"key": "class_skill_points", "kind": "int", "default": "2", "low": 0, "high": 100},
                                            {"key": "skills", "kind": "table", "column": "skill", "choices": "skills"}]},
   {"id": "learn_spell", "fields": [{"key": "name", "kind": "text"}, {"key": "circle", "kind": "int", "default": "1", "low": 0, "high": 100},
-                                   {"key": "discount", "kind": "bool3"}]},
+                                   {"key": "discount", "kind": "bool3"}, {"key": "source", "kind": "enum", "choices": "code:spell_sources"}]},
   {"id": "buy_spell_upgrade", "fields": [{"key": "spid", "kind": "enum", "choices": "spells"}, {"key": "name", "kind": "text"},
                                          {"key": "metamagic", "kind": "int", "default": "0", "low": 0, "high": 100}]},
   {"id": "buy_maneuver", "fields": [{"key": "name", "kind": "text"}]},

@@ -47,9 +47,11 @@ def slots_forbidden(ch):
 
 def caster(ch):
     """The casting rules: a slot caster casts by the mage rules with mana while the rule set says so (Godbound)."""
-    if ch.caster == mg.SLOTS and value(ch, "slot_casting") == "mana":
+    from wp.model import classes as klass      # package 51 (Q380): the caster type of the class record
+    base = klass.caster(ch)
+    if base == mg.SLOTS and value(ch, "slot_casting") == "mana":
         return mg.MAGE
-    return ch.caster
+    return base
 
 
 def any_class_spells(ch):

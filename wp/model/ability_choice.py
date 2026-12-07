@@ -16,7 +16,9 @@ ranks up to the level, the prices, the skills view).
 from dataclasses import replace
 
 PLACEHOLDER = "@choice"
-KINDS = ("skill",)
+SKILL, STAT = "skill", "stat"
+KINDS = (SKILL, STAT)                  # package 51 (G3): a stat choice too ("+2 to a stat of the player's choice":
+                                       # effect target "stat:@choice"), race abilities may ask a choice as well
 
 
 def effects(f):
@@ -27,6 +29,22 @@ def effects(f):
         elif f.choice:
             out.append(replace(e, target=e.target.replace(PLACEHOLDER, f.choice)))
     return tuple(out)
+
+
+def options(ch, kind):
+    """((value, label), ...) the player may pick for a choice kind: the character's skills / the six stats."""
+    if kind == STAT:
+        from wp.model.character import ABILITIES
+        return tuple((a, a) for a in ABILITIES)
+    if kind == SKILL:
+        return tuple((s.name, s.name) for s in ch.skills)
+    return ()
+
+
+def view(ch):
+    """Package 51 (G3): every ability of the character that asks a choice: (fid, title, kind, choice, options)."""
+    return tuple((f.fid, f.title or f.fid, f.choice_kind, f.choice, options(ch, f.choice_kind))
+                 for f in ch.feats if f.choice_kind)
 
 
 def missing(ch):

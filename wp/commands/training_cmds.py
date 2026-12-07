@@ -66,12 +66,14 @@ def buy_hp(ch, source=tr.TRAINING):
 
 @command
 def set_hp_roll(ch, level=1, value=1):
-    """Edit the hit-die HP of one level (progression.md): 1..die (no resources spent)."""
-    level, value = int(level), int(value)
+    """Edit the hit-die HP of one level (progression.md): 1..die (no resources spent); package 51: the die of the class
+    (classes.hit_die: the class die, else Character.hit_die), as level_up."""
+    from wp.model import classes as klass
+    level, value, die = int(level), int(value), klass.hit_die(ch)
     if not 1 <= level <= len(ch.hp_rolls):
         raise CommandError("no hit-die roll for level %d" % level, "no_hit_die_roll", values=(level,))
-    if not 1 <= value <= ch.hit_die:
-        raise CommandError("hit-die HP must be 1..%d" % ch.hit_die, "hit_die_hp_must", values=(ch.hit_die,))
+    if not 1 <= value <= die:
+        raise CommandError("hit-die HP must be 1..%d" % die, "hit_die_hp_must", values=(die,))
     rolls = ch.hp_rolls[:level - 1] + (value,) + ch.hp_rolls[level:]
     return commit(replace(ch, hp_rolls=rolls), "set_hp_roll", "level %d hit-die HP = %d" % (level, value))
 

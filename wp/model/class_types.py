@@ -38,6 +38,15 @@ class ClassInfo:
     professionalism_text: str = ""     # the class professionalism text (its numbers are class numbers)
     module: str = ""
     spells_known: Dict[str, Tuple[int, ...]] = field(default_factory=dict)   # level -> known spells per circle 0..9
+    # package 51 (owner Q380: "Mana - eto istochnik iz klassa. Kak i BBA, kak i bazovye spasbroski"): the numbers of the
+    # class record the player types (D-C1); BAB / saves count for a typed_numbers class, mana / caster for any class
+    bab: int = 0
+    fort: int = 0
+    ref: int = 0
+    will: int = 0
+    caster: str = ""                   # "" / magic.MAGE / magic.SLOTS
+    mana: int = 0                      # the class mana (added to the mana max)
+    cantrip_charge: str = ""           # "feat:<id>": the ability whose charges are the cantrips a day (cast_spell circle 0)
 
     def __post_init__(self):
         freeze_fields(self, ("saves", "spells_known"))

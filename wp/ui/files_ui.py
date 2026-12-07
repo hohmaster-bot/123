@@ -21,8 +21,14 @@ class Files(object):
         return os.path.normcase(os.path.abspath(self.session.characters_dir))
 
     def _keep_changes(self):
-        if self.session.character is not None and self.session.dirty_since is not None:
+        """Before another character opens: autosave on saves the changes; off asks (package 51, Q379); False =
+        cancelled."""
+        answer = self.win.unsaved_answer()
+        if answer is None:
+            return False
+        if answer and self.session.character is not None and self.session.dirty_since is not None:
             self.session.save()
+        return True
 
     def _done(self, name):
         self.win.set_setting("last_character", name)
@@ -33,9 +39,30 @@ class Files(object):
         return False
 
     # ------------------------------------------------------------ actions
+    def new_character(self, name=None):
+        """Package 51 (owner Q376): Character > New character: asks the name, starts from factory.new_character()
+        (Vospriyatie, Poisk, Bezoruzhnyj boj); the name is the file name and the character name."""
+        tr = self.win.tr
+        if name is None:
+            name = self.win.ask_text(tr("menu.new_character"), tr("shell.new_name"))
+        name = (name or "").strip()
+        if not name or not self._keep_changes():
+            return False
+        try:
+            self.session.new_player(name)
+            r = self.session.dispatch("set_character_name", name=name)
+            if not r.ok:
+                return self._refused(r)
+            self.session.save()
+        except CommandError as e:
+            return self._refused(e)
+        self._done(name)
+        return True
+
     def new_demo(self):
         try:
-            self._keep_changes()
+            if not self._keep_changes():
+                return False
             name = demo.build(self.session)
         except CommandError as e:
             return self._refused(e)
@@ -44,7 +71,8 @@ class Files(object):
 
     def open_name(self, name):
         try:
-            self._keep_changes()
+            if not self._keep_changes():
+                return False
             self.session.open(name)
         except CommandError as e:
             backup = e.params.get("backup") if e.reason == "file_corrupt" else None

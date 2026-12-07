@@ -93,6 +93,29 @@ def spell_rows(spells):
     return out
 
 
+def cast_lines(tr, o):
+    """Package 51 (G4): the hover / result lines of a cast offer (ui_data.cast_offer): only its numbers, no rule here."""
+    lines = [tr("cast.circle", n=o["circle"])]
+    if o.get("spell_dc") is not None:
+        lines.append(tr("cast.spell_dc", n=o["spell_dc"]))
+    if o.get("cantrips") is not None and int(o["circle"]) == 0:
+        lines.append(tr("cast.cantrips", cur=o["cantrips"][0], max=o["cantrips"][1]))
+    if o.get("refusal") is not None:
+        return lines
+    lines.append(tr("cast.cost", mana=o["mana"], balance=o["balance"], overload=o["overload"]))
+    if o.get("slot") is not None:
+        lines.append(tr("cast.slot", n=o["slot"]))
+    if o.get("mana_penalty"):
+        lines.append(tr("cast.penalty", n=o["mana_penalty"]))
+    if o.get("ot"):
+        lines.append(tr("cast.short", ot=o["ot"], pain=o["pain"], dc=o["concentration_dc"]))
+    else:
+        lines.append(tr("cast.no_concentration"))
+    if o.get("failure_applies"):
+        lines.append(tr("cast.failure", pct=o["failure_pct"], mode=tr("cast.mode." + o["failure_mode"])))
+    return lines
+
+
 def feat_rows(sheet):
     """(id, title, charges, cooldown) of the character's feats."""
     return [(fid, title, ch, cd) for fid, title, ch, cd in sheet["feats"]]

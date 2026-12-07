@@ -6,6 +6,7 @@ and calls accept().
 EditPopup: the tube value editor ("+N" / "-N" / a number; for HP a second field = temporary HP).
 AmountDialog: an amount (and optionally a damage type) for Take damage / Heal / Damage to balance.
 RollDialog: the hit-die roll of a level-up (spin box, minimum 1).
+HpRollsDialog, ChoicesDialog (package 51): the hit-die HP of the levels (G2); the choice of the choice abilities (G3).
 Package 35: every dialog takes the size of its content or the size the owner dragged it to, never larger than the
 screen (dialog_size.SizedDialog; ids edit / amount / level_up).
 """
@@ -81,3 +82,104 @@ class RollDialog(_Base):
 
     def value(self):
         return int(self.roll.value())
+
+
+class HpRollsDialog(_Base):
+    """Package 51 (G2): the hit-die HP of every level (experience view hp_rolls, hit_die). The level 1 roll is a field
+    while the character is level 1; later every roll is edited only in the editor mode. OK runs set_hp_roll for each
+    changed level (journal, undo)."""
+
+    def __init__(self, parent, tr, rolls, die, editable):
+        super().__init__(parent, tr("hp_rolls.title"), tr)
+        self.rolls, self.spins = tuple(rolls), []
+        note = QLabel(tr("hp_rolls.hint", die=die))
+        note.setObjectName("muted")
+        note.setWordWrap(True)
+        self.form.addRow(note)
+        for i, v in enumerate(self.rolls):
+            s = QSpinBox()
+            s.setRange(1, max(1, int(die)))
+            s.setValue(max(1, min(int(v), max(1, int(die)))))
+            s.setEnabled(bool(editable(i + 1)))
+            self.form.addRow(tr("hp_rolls.level", level=i + 1), s)
+            self.spins.append(s)
+        self.setup_size(parent, "hp_rolls")
+
+    def changed(self):
+        """((level, value), ...) of the edited rolls."""
+        return tuple((i + 1, int(s.value())) for i, s in enumerate(self.spins)
+                     if s.isEnabled() and int(s.value()) != int(self.rolls[i]))
+
+
+def open_hp_rolls(win):
+    s = win.session
+    if s.character is None:
+        return None
+    xp = s.view("training")["experience"]
+    editor = bool(getattr(s, "editor_mode", False))
+    dlg = HpRollsDialog(win, win.tr, xp["hp_rolls"], xp["hit_die"],
+                        lambda level: editor or (level == 1 and int(xp["level"]) == 1))
+    dlg.accepted.connect(lambda: apply_hp_rolls(win, dlg))
+    win.hp_dialog = dlg
+    if not win.quiet:
+        dlg.open()
+    return dlg
+
+
+def apply_hp_rolls(win, dlg):
+    r = None
+    for level, value in dlg.changed():
+        r = win.session.dispatch("set_hp_roll", level=level, value=value)
+        if not r.ok:
+            win.refusal(r)
+            return r
+    return r
+
+
+class ChoicesDialog(_Base):
+    """Package 51 (G3): the abilities that ask a choice (view "choices": a skill, a stat; race and class abilities
+    alike): one list per ability; OK runs set_ability_choice for each changed pick (journal, undo). focus = the ability
+    the dialog was opened for (the Feats / Race tab button, a catalog Add): only that one is shown."""
+
+    def __init__(self, parent, tr, rows):
+        super().__init__(parent, tr("choices.title"), tr)
+        self.rows, self.combos = tuple(rows), {}
+        if not self.rows:
+            self.form.addRow(QLabel(tr("choices.none")))
+        for fid, title, kind, choice, options in self.rows:
+            c = QComboBox()
+            c.addItem(tr("choices.not_chosen"), "")
+            for value, label in options:
+                c.addItem(tr("stat." + label) if kind == "stat" else label, value)
+            i = c.findData(choice)
+            c.setCurrentIndex(max(0, i))
+            self.form.addRow("%s (%s)" % (title, tr("choices.kind." + kind)), c)
+            self.combos[fid] = c
+        self.setup_size(parent, "choices")
+
+    def changed(self):
+        return tuple((fid, self.combos[fid].currentData() or "") for fid, _t, _k, choice, _o in self.rows
+                     if (self.combos[fid].currentData() or "") != (choice or ""))
+
+
+def open_choices(win, focus=""):
+    s = win.session
+    if s.character is None:
+        return None
+    rows = [r for r in s.view("choices")["choices"] if not focus or r[0] == focus]
+    dlg = ChoicesDialog(win, win.tr, rows)
+    dlg.accepted.connect(lambda: apply_choices(win, dlg))
+    win.choices_dialog = dlg
+    if not win.quiet:
+        dlg.open()
+    return dlg
+
+
+def apply_choices(win, dlg):
+    r = None
+    for fid, value in dlg.changed():
+        r = win.session.dispatch("set_ability_choice", fid=fid, value=value)
+        if not r.ok:
+            win.refusal(r)
+            return r
+    return r

@@ -34,6 +34,7 @@ ABILITY = "ability:"
 CATALOG = "catalog:"
 CODE = "code:"
 SHEET = "sheet"
+CLASS = "class"                        # package 51 (owner Q380): the class card (set_class_numbers)
 PURCHASE = "purchase:"                 # package 42 P3: the form of a structured training purchase (purchase_forms.py)
 NAME_FIELDS = ("name", "title")
 CHAR_NAME = "name"                     # package 42 (decision 3): the character name (set_character_name; the file keeps
@@ -71,7 +72,10 @@ def _code_enum(name):
             "durations": (effects.INFINITE, effects.TICKS, effects.END_OF_COMBAT),
             "trigger_events": triggers.EVENTS + (triggers.MANUAL,), "trigger_actions": ("",) + triggers.ACTIONS,
             "reroll_recharges": rerolls.RECHARGES, "skill_tiers": skills.TIERS, "abilities": ABILITIES,
-            "modules": _modules()}[name]
+            "modules": _modules(), "spell_sources": SPELL_SOURCES}[name]
+
+
+SPELL_SOURCES = ("training", "professionalism")   # package 51 (owner Q377): the source of a learned spell
 
 
 def choices(session, key, form=""):
@@ -240,6 +244,18 @@ def _catalog_fields(session, kind, eid):
 
 
 ITEMS, BRAND = "items", "brand"
+TYPED_ONLY = ("bab", "fort", "ref", "will")    # the class card: BAB / saves only for a class with typed numbers
+
+
+def _class_fields(session):
+    """Package 51 (owner Q380): the numbers of the character's class record (ClassInfo), typed by the player."""
+    from wp.model.class_types import ClassInfo
+    ci = session.character.class_info if session.character is not None else None
+    if ci is None:
+        return []
+    hints = typecheck.hints(ClassInfo)
+    return [_field(session, CLASS, key, getattr(ci, key), hints[key]) for key in DEF["forms"][CLASS]["fields"]
+            if ci.typed_numbers or key not in TYPED_ONLY]
 
 
 def fields(session, form, oid=""):
@@ -248,6 +264,8 @@ def fields(session, form, oid=""):
         return purchase_forms.fields(session, form[len(PURCHASE):])
     if form == SHEET:
         return _sheet_fields(session)
+    if form == CLASS:
+        return _class_fields(session)
     if form.startswith(CATALOG):
         return _catalog_fields(session, form[len(CATALOG):], oid)
     out = _entry_fields(session, form, oid)
@@ -423,6 +441,10 @@ def plan(session, form, raws, oid="", path=""):
     values = parse_all(fs, raws)
     if form == SHEET:
         return _sheet_plan(session, fs, values)
+    if form == CLASS:
+        before = {f.key: f.value for f in fs}
+        changed = {k: v for k, v in values.items() if v is not None and v != before.get(k)}
+        return [("set_class_numbers", changed)] if changed else []
     before = {f.key: f.value for f in fs}
     if form.startswith(CATALOG):
         values = _schema_types(form[len(CATALOG):], values)

@@ -144,7 +144,10 @@
    {"name": "own_professionalism", "type": "bool"}, {"name": "notes", "type": "str"},
    {"name": "typed_numbers", "type": "bool"}, 
    {"name": "professionalism_text", "type": "str"}, {"name": "name_en", "type": "str"},
-   {"name": "text", "type": "str"}, {"name": "spells_known", "type": "dict"}
+   {"name": "text", "type": "str"}, {"name": "spells_known", "type": "dict"},
+   {"name": "bab", "type": "int"}, {"name": "fort", "type": "int"}, {"name": "ref", "type": "int"}, {"name": "will", "type": "int"},
+   {"name": "caster", "type": "str", "allowed": ["", "mana", "slots"]}, {"name": "mana", "type": "int"},
+   {"name": "cantrip_charge", "type": "str"}
   ],
   "packs": [
    {"name": "pack_kind", "type": "str", "required": true, "allowed": ["race", "class_level", "class_option", "class_prof"]}, {"name": "entries", "type": "list", "required": true}, {"name": "name_en", "type": "str"},
@@ -156,7 +159,8 @@
    {"name": "effects", "type": "list"}, {"name": "triggers", "type": "list"}, {"name": "usage", "type": "dict"},
    {"name": "rerolls", "type": "list"}, {"name": "grants_feats", "type": "list"}, {"name": "held_by", "type": "str"}, {"name": "statuses", "type": "list"}, {"name": "pools", "type": "list"},
    {"name": "quirks", "type": "list"}, {"name": "languages", "type": "list"}, {"name": "speed", "type": "int"},
-   {"name": "type_tags", "type": "list"}
+   {"name": "type_tags", "type": "list"},
+   {"name": "choice", "type": "str", "allowed": ["", "skill", "stat"]}
   ],
   "class_abilities": [
    {"name": "class", "type": "str", "required": true}, {"name": "name_en", "type": "str"}, {"name": "text", "type": "str"},
@@ -167,7 +171,7 @@
    {"name": "level", "type": "int"}, {"name": "group", "type": "str"}, {"name": "pick", "type": "str"},
    {"name": "min_level", "type": "int"}, {"name": "numbers", "type": "list"},
    {"name": "excludes", "type": "list"}, {"name": "option", "type": "str"}, {"name": "repeatable", "type": "bool"},
-   {"name": "choice", "type": "str"},
+   {"name": "choice", "type": "str", "allowed": ["", "skill", "stat"]},
    {"name": "choice_tier", "type": "str", "allowed": ["", "advanced", "specialized"]},
    {"name": "actives", "type": "list"}
   ],

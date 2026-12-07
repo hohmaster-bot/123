@@ -118,10 +118,13 @@ class ExperienceStrip(Block):
         self.level_button = QPushButton()
         self.level_button.setEnabled(False)
         self.level_button.clicked.connect(self.level_up)
+        self.hp_button = QPushButton()         # package 51 (G2): the hit-die HP of the levels (level 1 roll)
+        self.hp_button.clicked.connect(self.open_hp_rolls)
         self.box.addWidget(self.bar, 1)
         self.box.addWidget(self.total)
         self.box.addWidget(self.goal)
         self.box.addWidget(self.level_button)
+        self.box.addWidget(self.hp_button)
         self.box.addWidget(self.log_button)
         self.dialog = None
         self.session = None
@@ -133,6 +136,7 @@ class ExperienceStrip(Block):
         self._tr = tr
         self.log_button.setText(tr("xp.log"))
         self.level_button.setText(tr("levelup.button"))
+        self.hp_button.setText(tr("hp_rolls.button"))
         self._show()
 
     def refresh(self, session):
@@ -152,6 +156,14 @@ class ExperienceStrip(Block):
         goal = xp.get("next_level_at")
         self.goal.setText(tr("xp.goal", goal=goal) if goal else tr("xp.no_goal"))
         self.level_button.setEnabled(bool(xp.get("can_level_up")))
+        editor = bool(getattr(self.session, "editor_mode", False))
+        self.hp_button.setEnabled(editor or int(xp.get("level", 1)) == 1)       # package 51 (G2)
+        self.hp_button.setToolTip(tr("hp_rolls.tip", rolls=", ".join(str(r) for r in xp.get("hp_rolls", ())),
+                                     die=xp.get("hit_die", 0)))
+
+    def open_hp_rolls(self):
+        from wp.ui import dialogs
+        return None if self.win is None else dialogs.open_hp_rolls(self.win)
 
     def level_up(self):
         """Ask, then the roll dialog; the command runs on OK (window.ask / window.info; tests answer for the user)."""

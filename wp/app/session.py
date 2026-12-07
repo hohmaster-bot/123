@@ -265,6 +265,12 @@ class Session(object):
         files.create(self.characters_dir, name, character or Character())
         return self.open(name)
 
+    def new_player(self, name):
+        """Package 51 (owner Q376): Character > New character: the start state of factory.new_character()
+        (Vospriyatie, Poisk, Bezoruzhnyj boj)."""
+        from wp.model import factory
+        return self.new(name, factory.new_character())
+
     def open(self, name):
         self.character = files.load(self.characters_dir, name, self._sub())
         self.name, self.dirty_since = name, None
@@ -277,10 +283,16 @@ class Session(object):
         files.restore_backup(self.characters_dir, name, self._sub())
         return self.open(name)
 
-    def close(self):
-        if self.dirty_since is not None:
+    def close(self, save=None):
+        """save None: saves the changes when autosave is on (package 51, owner Q379: off -> the window asks first and
+        passes the answer: True = save, False = drop the changes)."""
+        if self.dirty_since is not None and (save or (save is None and self.setting("autosave"))):
             self.save()
-        self.character, self.name = None, ""
+        self.character, self.name, self.dirty_since = None, "", None
+
+    def close_question(self):
+        """Package 51 (Q379): True when closing would lose changes silently: changes not saved and autosave off."""
+        return self.character is not None and self.dirty_since is not None and not self.setting("autosave")
 
     def save(self):
         if self.character is None:

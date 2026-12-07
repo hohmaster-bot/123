@@ -9,7 +9,12 @@ With a class (Character.class_info, a snapshot of the catalog entry):
 - spellbook: the default discount of learn_spell; divine / spell_failure_mode: the failure mode default.
 - professionalism: a class with its own professionalism refuses the 300 option; picks must be class skills.
 Package 45 (RULES/classes.md D-C1): a class of the owner catalog has typed_numbers: BAB and saves stay the values the
-player types (Character.bab, save_base), the class gives the hit die, class skills, spellbook and professionalism.
+player types, the class gives the hit die, class skills, spellbook and professionalism.
+Package 51 (owner Q380: "Mana - eto istochnik iz klassa. Kak i BBA, kak i bazovye spasbroski (ot klassa + modifikatory
+statov + ostal'noe)"): the typed numbers live in the CLASS RECORD (ClassInfo bab / fort / ref / will, caster, mana;
+command set_class_numbers): a typed_numbers class gives BAB = class bab + Character.bab and base save = class save +
+Character.save_base (the stored sheet numbers stay a base, 0 for a new character, no sheet form edits them); any class
+gives its mana (added to the mana max) and its caster type (else Character.caster).
 """
 import math
 
@@ -34,18 +39,48 @@ def class_save(ci, key, level, ch=None):
 
 def bab(ch):
     ci = info(ch)
-    if ci is None or ci.typed_numbers:
+    if ci is None:
         return ch.bab
+    if ci.typed_numbers:
+        return ch.bab + int(ci.bab)
     return ch.bab_override if ch.bab_override is not None else class_bab(ci, ch.level, ch)
 
 
 def save_base(ch, key):
     ci = info(ch)
-    if ci is None or ci.typed_numbers:
+    if ci is None:
         return int(ch.save_base.get(key, 0))
+    if ci.typed_numbers:
+        return int(ch.save_base.get(key, 0)) + int(getattr(ci, key, 0))
     if key in ch.save_override:
         return int(ch.save_override[key])
     return class_save(ci, key, ch.level, ch)
+
+
+def class_part(ch, number):
+    """The part of a number the class record gives (Sources: the class row), 0 without a class: "bab", "fort", "ref",
+    "will" (a typed_numbers class), "mana" (any class)."""
+    ci = info(ch)
+    if ci is None or (number != "mana" and not ci.typed_numbers):
+        return 0
+    return int(getattr(ci, number, 0))
+
+
+def mana(ch):
+    """The class mana (package 51, Q380), 0 without a class."""
+    return class_part(ch, "mana")
+
+
+def caster(ch):
+    """The caster type: the class record's when it names one, else Character.caster (package 51, Q380)."""
+    ci = info(ch)
+    return ci.caster if ci is not None and ci.caster else ch.caster
+
+
+def mana_enabled(ch):
+    """Mana counts (short rest option, the resources): the sheet flag, or a mana caster / class mana (package 51)."""
+    from wp.core import magic as mg
+    return bool(ch.mana_enabled or caster(ch) == mg.MAGE or mana(ch) > 0)
 
 
 def hit_die(ch):

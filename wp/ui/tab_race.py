@@ -17,7 +17,7 @@ GROUP = None                           # a group title row (not an ability)
 class RacePage(Page):
     TAB = "race"
     COLS = ("name", "race")
-    ACTIONS = ("set_name",)
+    ACTIONS = ("set_name", "choice")
     NEEDS_ROW = False
     REMOVABLE = True
     EDITABLE = True
@@ -58,4 +58,10 @@ class RacePage(Page):
     def act(self, key):
         if key == "set_name":
             return self.run("set_race_name", name=self.name.text())
+        if key == "choice":                # package 51 (G3): the choice window of the selected race ability
+            row = self.selected()
+            if row is None or self.block.win is None:
+                return None
+            from wp.ui.dialogs import open_choices
+            return open_choices(self.block.win, row[1])
         return None

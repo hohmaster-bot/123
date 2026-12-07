@@ -48,6 +48,17 @@ class PurchaseDialog(FormDialog):
                 w.textChanged.connect(lambda *_a: self.update_offer())
         self.update_offer()
 
+    def save(self):
+        """Buy; package 51 (Q377): the warnings of the purchase (e.g. no professionalism spell left) are shown."""
+        ok = super().save()
+        if ok:
+            tr = self.win.tr
+            lines = [tr("warning." + w) for r in self.results for w in dict(r.info).get("warnings", ())
+                     if isinstance(w, str)]          # the class view warnings (tuples) have their own place
+            if lines:
+                self.win.info(tr("purchase." + self.pid), "\n".join(lines))
+        return ok
+
     def update_offer(self):
         tr, lang = self.win.tr, self.win.lang()
         deltas, refusal = pf.offer(self.session, self.pid, self.raws())

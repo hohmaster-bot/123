@@ -2,7 +2,8 @@
 
 Language RU / EN, the theme (shipped and own) and follow-the-system, the font family / numbers font / size, the UI
 scale, the one-time hints ("show all hints again", "hints off"), the journal mode, the quick grid size and columns,
-the resource tube style, the editor mode switch and "restore the default profile". Every change is an existing
+the resource tube style, autosave on / off (package 51, owner Q379: off -> closing with changes asks), the editor mode
+switch and "restore the default profile". Every change is an existing
 settings command (window.set_setting / session_settings: settings_set, hints_reset, profile_set, profile_reset) or
 the Session editor mode; nothing here touches the character (D25).
 """
@@ -60,6 +61,7 @@ class SettingsPage(QWidget):
         self.w["quick_cells"] = self._spin(_field_range("quick_cells"), lambda v: self.profile(quick_cells=v))
         self.w["quick_columns"] = self._spin(_field_range("quick_columns"), lambda v: self.profile(quick_columns=v))
         self.w["resource_style"] = self._combo(STYLES, lambda v: self.set("resource_style", v))
+        self.w["autosave"] = self._check(lambda on: self.set("autosave", on))    # package 51 (owner Q379)
         self.w["editor_mode"] = self._check(self.editor)
         self.w["layout_editor"] = self._button(self.open_layout_editor)        # package 35 P5
         self.w["rule_constants"] = self._button(self.open_rules)               # package 41 P4 (editor mode)
@@ -166,6 +168,7 @@ class SettingsPage(QWidget):
             self._pick(w["ui_scale"], str(float(s.setting("ui_scale"))))
             w["theme_follow_system"].setChecked(bool(s.setting("theme_follow_system")))
             w["hints_off"].setChecked(bool(s.setting("hints_off")))
+            w["autosave"].setChecked(bool(s.setting("autosave")))
             w["font_size"].setValue(int(s.setting("font_size")))
             prof = s.profile(CLASSIC)
             w["quick_cells"].setValue(int(prof.get("quick_cells") or 0))

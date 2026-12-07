@@ -9,7 +9,8 @@ from wp.rules_data import rules as rd
 
 
 def mana_max(ch):
-    return max(0, ch.mana.max + stg.value(ch, "mana_max"))
+    from wp.model import classes as klass      # package 51 (Q380): the class mana is a number of the class record
+    return max(0, ch.mana.max + klass.mana(ch) + stg.value(ch, "mana_max"))
 
 
 def mana_pool(ch):

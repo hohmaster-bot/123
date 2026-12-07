@@ -926,7 +926,15 @@
    "text": "Магия в доспехах: Волшебник не получает штрафа к балансу от произнесения заклинаний в своем доспехе-фокусе.",
    "group": "volshebnik_bond_item",
    "pick": "1",
-   "option": "volsh_bond_armor"
+   "option": "volsh_bond_armor",
+   "effects": [
+    {
+     "target": "spell_balance_free",
+     "value": 1,
+     "condition": "manual:в своём доспехе-фокусе",
+     "note": "Магия в доспехах: нет штрафа к балансу от произнесения заклинаний в доспехе-фокусе (пакет 51, Q381)"
+    }
+   ]
   },
   {
    "id": "volsh_bond_armor_3",

@@ -80,7 +80,7 @@ class SkillsPage(Page):
 class FeatsPage(Page):
     TAB = "feats"
     COLS = ("name", "charges", "cooldown")
-    ACTIONS = ("favorite", "fire", "link", "effects")
+    ACTIONS = ("favorite", "fire", "link", "effects", "choice")
     REMOVABLE = True
     EDITABLE = True
 
@@ -136,6 +136,9 @@ class FeatsPage(Page):
         row = self.selected()
         if row is None:
             return None
+        if key == "choice":                # package 51 (G3): the choice window of the ability (a skill, a stat)
+            from wp.ui.dialogs import open_choices
+            return None if self.block.win is None else open_choices(self.block.win, row[0])
         if key == "effects":               # package 38 P5: the effect editor of the ability
             return self.open_effects("feats", row[0])
         if key == "link":                  # package 37: link the selected ability to the chosen holder ("" = none)

@@ -1,4 +1,4 @@
-"""Read-only data of the Classic screen v2 (package 30; UI_WISHES.md "Classic screen v2", ARCH/ui_gaps.md).
+"""Read-only data of the Classic screen v2 (package 30; UI_WISHES.md "Classic screen v2", Wp_claude/archive/ui_gaps.md).
 
 - attack_number(ch, kind): the general MELEE / RANGED attack (owner, package 30): BAB + the modifier of the source
   stat (defaults: melee str, ranged dex; Character.attack_sources, set_attack_source) + pain (always) + morale (only

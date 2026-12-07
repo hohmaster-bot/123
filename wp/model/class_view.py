@@ -89,11 +89,32 @@ def numbers(ch):
                  for f in class_feats(ch) for n in f.numbers)
 
 
+SPELL_DC_BASE = "spell_dc_base"         # the class number "KS zaklinanij bez kruga (+ krug zaklinaniya)"
+
+
+def spell_dc(ch, circle):
+    """Package 51: the spell save DC of a circle = the class number spell_dc_base + the circle (the class texts:
+    "10 + krug zaklinaniya + modifikator"); None when the class has no such number."""
+    base = next((v for _f, nid, _n, v, _fo, _no in numbers(ch) if nid == SPELL_DC_BASE), None)
+    return None if base is None else int(base) + int(circle)
+
+
+def cantrips(ch):
+    """Package 51: (current, max) of the class cantrip charges (ClassInfo.cantrip_charge), or None."""
+    from wp.model import usage as us
+    ci = klass.info(ch)
+    ref = ci.cantrip_charge if ci is not None else ""
+    f = next((x for x in ch.feats if ref.startswith("feat:") and x.fid == ref[len("feat:"):]), None)
+    return us.charges("feat", f) if f is not None else None
+
+
 def view(ch):
     ci = klass.info(ch)
     head = {} if ci is None else {"id": ci.cid, "name": ci.name, "hit_die": ci.hit_die,
                                   "professionalism_text": ci.professionalism_text,
-                                  "typed_numbers": ci.typed_numbers, "spellbook": ci.spellbook}
+                                  "typed_numbers": ci.typed_numbers, "spellbook": ci.spellbook,
+                                  "bab": ci.bab, "fort": ci.fort, "ref": ci.ref, "will": ci.will,   # package 51 (Q380)
+                                  "caster": ci.caster, "mana": ci.mana, "cantrip_charge": ci.cantrip_charge}
     return {"class": head, "professionalism": int(ch.professionalism),
             "abilities": tuple((f.fid, f.title, f.class_level, f.group, f.text, f.option) for f in class_feats(ch)),
             "choices": tuple((f.fid, f.choice_kind, f.choice) for f in class_feats(ch) if f.choice_kind),

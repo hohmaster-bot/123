@@ -1,5 +1,9 @@
 """Spells (RULES/training.md "Other purchases", progression.md "Spell mastery"; package 15):
-learn_spell and buy_spell_upgrade. Only source "training" spends training points; no refunds."""
+learn_spell and buy_spell_upgrade. Only source "training" spends training points; no refunds.
+Package 51 (owner Q377: "Klem poluchaet v svoyu knigu ODNO zaklinanie maks. kruga za to, chto vzyal sebe
+professionalizm. Ono nichego ne stoilo (300 za professionalizm uplacheno)."): learn_spell source "professionalism" is free, one per
+professionalism purchase; when none is left the spell is still learned with the warning prof_spell_none_left (warn,
+never block). The max circle is not checked (the max circle number waits for Q366)."""
 from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
@@ -35,19 +39,35 @@ def new_spell_price(ch, circle, discount=None):
     return cost
 
 
+PROFESSIONALISM = "professionalism"     # package 51 (Q377): the free spell of a professionalism purchase
+
+
+def prof_spells_left(ch):
+    """The free professionalism spells not taken yet: purchases - spells of source professionalism (Q377)."""
+    return int(ch.professionalism) - sum(1 for s in ch.spells if s.source == PROFESSIONALISM)
+
+
 @command
 def learn_spell(ch, name="", circle=1, discount=None, source=tr.TRAINING):
     """New spell = 20 + 10 * circle^2; discount=True for classes with a book or learning from a teacher or a scroll:
-    half price (training.md)."""
+    half price (training.md). Source professionalism: free (package 51, Q377), warned when none is left."""
     if not name:
         raise CommandError("a spell needs a name", "spell_needs_name")
     if int(circle) not in CIRCLES:
         raise CommandError("circle must be 0..9", "circle_must_0_9")
-    cost = new_spell_price(ch, circle, discount)
+    warnings = ()
+    if source == PROFESSIONALISM:
+        cost = 0
+        if prof_spells_left(ch) <= 0:
+            warnings = ("prof_spell_none_left",)
+    else:
+        cost = new_spell_price(ch, circle, discount)
     sp = Spell(ids.make_id(name, (s.spid for s in ch.spells)), name, int(circle), source, cost)
     new = replace(ch, spells=ch.spells + (sp,), training=_pay(ch, cost, source))
-    return commit(new, "learn_spell", "spell %s (circle %d) for %d" % (sp.spid, sp.circle, cost),
-                  {"cost": cost, "spid": sp.spid})
+    info = {"cost": cost, "spid": sp.spid}
+    if warnings:
+        info["warnings"] = warnings
+    return commit(new, "learn_spell", "spell %s (circle %d) for %d (%s)" % (sp.spid, sp.circle, cost, source), info)
 
 
 def slots_used(spell):

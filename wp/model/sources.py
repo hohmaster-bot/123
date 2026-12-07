@@ -152,8 +152,17 @@ def _spirit(ch):
     return total, _floor(rows, total)
 
 
+def class_row(ch, value):
+    """Package 51 (owner Q380): a number of the class record, named by the class (e.g. "Volshebnik")."""
+    from wp.model import classes as klass
+    ci = klass.info(ch)
+    return _row("class", (ci.name or ci.cid) if ci is not None else "source.class", RULE, value, derived=True,
+                rule="classes.md")
+
+
 def _mana(ch):
-    rows = [stored_row("mana_base", ch.mana.max)] + _target_rows(ch, "mana_max", "mana_max")
+    from wp.model import classes as klass
+    rows = [stored_row("mana_base", ch.mana.max)] + ([class_row(ch, klass.mana(ch))] if klass.info(ch) else []) +         _target_rows(ch, "mana_max", "mana_max")
     total = dv.mana_pool(ch).max
     return total, _floor(rows, total)
 
@@ -183,10 +192,13 @@ def _temp(ch):
 
 def _lines(ch, number, lines, bonuses, rule="combat.md"):
     """A breakdown (label, value) with its "bonuses" line opened up into effect rows."""
+    from wp.model import classes as klass
     rows = []
     for label, value in lines:
         if label == "bonuses":
             rows += effect_rows(ch, bonuses) + off_rows(ch, number)
+        elif klass.info(ch) is not None and (label == "bab" or (label == "base" and number in SAVES)):
+            rows.append(class_row(ch, int(value)))      # package 51 (Q380): BAB / base save by the class
         else:
             rows.append(rule_row(label.replace(":", "_"), int(value), rule))
     return rows

@@ -352,6 +352,8 @@ class MainWindow(QMainWindow):
             self.sources.reload()
         for pw in self.page_windows.values():
             pw.refresh(self.session)
+        if topics:
+            menus.update_enabled(self)             # package 51: e.g. the class card after a class is taken
 
     def refresh_all(self):
         editing = bool(self.session.editor_mode)
@@ -398,6 +400,30 @@ class MainWindow(QMainWindow):
         text, ok = QInputDialog.getText(self, title, label)
         return text if ok else ""
 
+    def ask_choice(self, text, choices):
+        """Package 51 (Q379): a question with buttons; choices = ((key, label), ...); returns the key ("" when closed);
+        tests set answer_choice."""
+        self.messages.append(text)
+        if self.quiet:
+            return getattr(self, "answer_choice", "")
+        box = QMessageBox(self)
+        box.setWindowTitle(self.tr("shell.question"))
+        box.setText(text)
+        buttons = {box.addButton(label, QMessageBox.ActionRole): key for key, label in choices}
+        box.exec()
+        return buttons.get(box.clickedButton(), "")
+
+    def unsaved_answer(self):
+        """Package 51 (owner Q379): autosave off and changes not saved: "Sohranit' / Ne sohranyat' / Otmena".
+        Returns True (save), False (do not save), None (cancel); True without a question when nothing would be lost."""
+        if not self.session.close_question():
+            return True
+        tr = self.tr
+        key = self.ask_choice(tr("shell.unsaved", name=self.session.name),
+                              (("save", tr("shell.unsaved_save")), ("discard", tr("shell.unsaved_discard")),
+                               ("cancel", tr("shell.unsaved_cancel"))))
+        return {"save": True, "discard": False}.get(key)
+
     def info(self, title, text):
         """A message box (level-up reminders); tests record the text."""
         self.messages.append(text)
@@ -413,10 +439,14 @@ class MainWindow(QMainWindow):
         self.setGeometry(x, y, w, h)
 
     def closeEvent(self, event):
+        answer = self.unsaved_answer()     # package 51 (Q379): autosave off -> Save / Do not save / Cancel
+        if answer is None:
+            event.ignore()
+            return
         g = self.geometry()
         self.set_setting("window_classic", [g.x(), g.y(), g.width(), g.height()])
         try:
-            self.session.close()           # saves unsaved changes (backups first)
+            self.session.close(save=answer if self.session.close_question() else None)   # autosave on: saves
         except Exception as e:             # noqa: BLE001 - a failed save is shown, the window still closes
             self.refusal(e)
         super().closeEvent(event)

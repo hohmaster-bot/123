@@ -566,6 +566,9 @@
   "set_class": [
    "all"
   ],
+  "set_class_numbers": [
+   "all"
+  ],
   "set_condition_tag": [
    "items",
    "statuses",
@@ -606,6 +609,7 @@
   "set_hp_roll": [
    "resources",
    "sheet",
+   "training",
    "log"
   ],
   "set_ignore_bag_weight": [

@@ -24,8 +24,9 @@ EDITING = ("edit_entry", "new_entry", "duplicate", "delete", "reset", "export_fi
 class CatalogsPage(Page):
     TAB = "catalogs"
     COLS = ("id", "name", "type", "source", "layer")
-    ACTIONS = ("buy", "add", "effects", "new_file") + EDITING   # Buy / Add (39), a new user file (40), editing (41)
-    EDITOR_ACTIONS = EDITING            # package 41 P3: only in the editor mode (owner decision 2)
+    ACTIONS = ("buy", "add", "effects", "new_file", "class_card") + EDITING   # Buy / Add (39), a new user file (40),
+    # editing (41), the class card of the character's class (package 51, Q380: editor mode)
+    EDITOR_ACTIONS = EDITING + ("class_card",)   # package 41 P3: only in the editor mode (owner decision 2)
     NEEDS_ROW = False
 
     def __init__(self, block):
@@ -324,6 +325,12 @@ class CatalogsPage(Page):
         return self._done(s.catalog_command(row.kind, cmd[0], eid=row.id, **cmd[1]))
 
     def act(self, key):
+        if key == "class_card":            # package 51 (Q380): the numbers of the character's class record
+            from wp.ui.form_dialog import open_form
+            win = self.block.win
+            if win is None or self.session.character is None or self.session.character.class_info is None:
+                return None
+            return open_form(win, "class", title=self._tr("menu.class_card"))
         if key in EDITING:
             return self.edit(key)
         if key == "new_file":
@@ -346,7 +353,15 @@ class CatalogsPage(Page):
                 if win is None or not win.ask(self._tr("tabs_page.catalogs.mechanics_ask",
                                                        name=p["entry"].get("name", row.id))):
                     return None
-            return self.run(cmd, **p)
+            before = {c[0] for c in self.session.view("choices")["choices"]}
+            r = self.run(cmd, **p)
+            if r is not None and r.ok and self.block.win is not None:     # package 51 (G3): a new ability that asks
+                new = [fid for fid, _t, _k, picked, _o in self.session.view("choices")["choices"]
+                       if fid not in before and not picked]
+                if new:                                                     # a choice opens the choice window
+                    from wp.ui.dialogs import open_choices
+                    open_choices(self.block.win, new[0] if len(new) == 1 else "")
+            return r
         if row.kind not in ui_data.effect_catalog_kinds():
             return None
         return self.open_effects(catalog=(row.kind, row.id))

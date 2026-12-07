@@ -62,4 +62,10 @@ def progress_pct(ch) -> int:
 def view(ch):
     return {"total": total(ch), "next_level_at": int(LEVEL_COST), "progress_pct": progress_pct(ch),
             "can_level_up": can_level_up(ch), "max_banked": int(MAX_BANKED),
-            "log": tuple(reversed(ch.xp_log)), "level_history": ch.level_history}
+            "log": tuple(reversed(ch.xp_log)), "level_history": ch.level_history,
+            "hp_rolls": tuple(ch.hp_rolls), "hit_die": _hit_die(ch), "level": int(ch.level)}   # package 51 (G2)
+
+
+def _hit_die(ch):
+    from wp.model import classes as klass
+    return int(klass.hit_die(ch))

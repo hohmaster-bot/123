@@ -24,6 +24,7 @@ def build(win):
     bar = win.menuBar()
     win.actions, win.menus = {}, {}
     m = win.menus["character"] = bar.addMenu("")
+    _act(win, m, "new_character", lambda: win.files.new_character())          # package 51 (Q376)
     _act(win, m, "new_demo", lambda: win.files.new_demo())
     _act(win, m, "open", lambda: win.files.open_dialog())
     _act(win, m, "save", lambda: win.files.save())
@@ -31,6 +32,10 @@ def build(win):
     _act(win, m, "sheet_editor", lambda: __import__("wp.ui.form_dialog", fromlist=["x"]).open_form(
         win, "sheet", title=win.tr("menu.sheet_editor")))                     # package 41 P1: editor mode only
     _act(win, m, "records_editor", lambda: __import__("wp.ui.records_dialog", fromlist=["x"]).open_records(win))
+    _act(win, m, "class_card", lambda: __import__("wp.ui.form_dialog", fromlist=["x"]).open_form(
+        win, "class", title=win.tr("menu.class_card")))                         # package 51 (Q380): editor mode
+    _act(win, m, "hp_rolls", lambda: __import__("wp.ui.dialogs", fromlist=["x"]).open_hp_rolls(win))   # pkg 51 (G2)
+    _act(win, m, "choices", lambda: __import__("wp.ui.dialogs", fromlist=["x"]).open_choices(win))     # pkg 51 (G3)
     m.addSeparator()
     _act(win, m, "exit", win.close)
     v = win.menus["view"] = bar.addMenu("")
@@ -94,8 +99,8 @@ def retranslate(win, tr):
     win.actions["editor"].setChecked(bool(getattr(win.session, "editor_mode", False)))
     win.actions["top.settings"].setText(tr("menu.settings"))
     win.actions["top.catalog"].setText(tr("menu.catalog"))
-    for key in ("new_demo", "open", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
-                "layout_editor", "notes", "sheet_editor", "records_editor"):
+    for key in ("new_character", "new_demo", "open", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
+                "layout_editor", "notes", "sheet_editor", "records_editor", "class_card", "hp_rolls", "choices"):
         win.actions[key].setText(tr("menu." + key))
     lang = win.session.setting("language")
     for lg in LANGS:
@@ -104,10 +109,21 @@ def retranslate(win, tr):
     scale = float(win.session.setting("ui_scale"))
     for s in win.shell["scales"]:
         win.actions["scale.%s" % s].setChecked(float(s) == scale)   # the setting holds one of these values
+    update_enabled(win)
+    _theme_menu(win, tr)
+
+
+def update_enabled(win):
+    """Which Character menu entries can be used now (also after every command: package 51, a class taken through the
+    catalog enables the class card at once)."""
     win.actions["layout_editor"].setEnabled(bool(getattr(win.session, "editor_mode", False)))   # package 35 P5
     for key in ("sheet_editor", "records_editor"):                # package 41 (owner decision 2): editor mode only
         win.actions[key].setEnabled(bool(getattr(win.session, "editor_mode", False))
                                     and win.session.character is not None)
+    ch = win.session.character
+    win.actions["class_card"].setEnabled(bool(getattr(win.session, "editor_mode", False)) and ch is not None
+                                         and ch.class_info is not None)     # package 51 (Q380)
+    win.actions["hp_rolls"].setEnabled(ch is not None)
+    win.actions["choices"].setEnabled(ch is not None)
     win.actions["save"].setEnabled(win.session.character is not None)
     win.actions["save_as"].setEnabled(win.session.character is not None)
-    _theme_menu(win, tr)

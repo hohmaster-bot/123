@@ -6,6 +6,7 @@
  "long_text": ["text", "note", "notes", "description", "principle", "story", "level_notes"],
  "enums": {
   "catalog.module": "code:modules",
+  "class.caster": ["", "mana", "slots"],
   "size": "code:sizes",
   "recharge": "code:recharges",
   "usage.recharge": "code:recharges",
@@ -60,6 +61,7 @@
   "catalog.parents": {"enums": "groups", "columns": [["group", "str"]]}
  },
  "forms": {
+  "class": {"target": "class", "fields": ["bab", "fort", "ref", "will", "caster", "mana"], "note": "package 51 (owner Q380): the class card, the numbers of the class record (set_class_numbers); BAB and saves only for a class with typed numbers"},
   "sheet": {
    "target": "sheet",
    "fields": ["name", "ability:base", "level", "size", "base_speed", "training", "trauma", "attention", "comfort_bonus",

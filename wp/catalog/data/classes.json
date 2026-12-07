@@ -330,7 +330,8 @@
    "spell_failure_mode": "",
    "own_professionalism": true,
    "professionalism_text": "Профессионализм:\nКаждый раз, когда Вы берете профессионализм, Вы изучаете одно заклинание Вашего максимального круга.\n\nКогда Вы берете профессионализм первый раз, Вы получаете две способности, указанные ниже:\nНаучное колдовство: Получающий шанс провала заклинаний от использования союзниками технологического вооружения волшебник может вместо этого преобразовать “шанс провала до конца боя” в раунды перегрузки, по курсу 20% глушения - 1 раунд.\nОн может не использовать эту особенность, если не хочет.\nКонтроль поля:\nПо своему желанию волшебник может мгновенным действием начать свой первый раунд с четырьмя раундами перегрузки, как если бы произнес кантрип 0 круга. Это тратит число доступных ему кантрипов в день.",
-   "notes": "Package 45: the owner text gives no class skills, skill points or proficiency (Q337). Spellbook: 50% on learning spells."
+   "notes": "Package 45: the owner text gives no class skills, skill points or proficiency (Q337). Spellbook: 50% on learning spells.",
+   "cantrip_charge": "feat:volsh_spellcasting"
   },
   {
    "id": "otstupnik",
@@ -343,7 +344,8 @@
    "spell_failure_mode": "",
    "own_professionalism": false,
    "professionalism_text": "",
-   "notes": "Package 45: the owner calls it the warrior-mage. No own professionalism (the 300 option of training.md). Class skills: Профессия is not a skill of the catalog."
+   "notes": "Package 45: the owner calls it the warrior-mage. No own professionalism (the 300 option of training.md). Class skills: Профессия is not a skill of the catalog.",
+   "cantrip_charge": "feat:otst_spellcasting"
   }
  ]
 }
