@@ -60,7 +60,9 @@ def _other_kinds():
     return ix["field_values"], len(ix["rows"]) == len(ui_data.catalog_index(s, "", "feats", fields={})["rows"])
 
 
-S.case("kinds", "a kind without filter fields: no field values, the rows unchanged", ({}, True))(_other_kinds)
+# package 46 P3: a kind without its own filters gets the default ones (catalog_filters.json: module, the module list)
+S.case("kinds", "a kind without its own filters: the default module filter (the module list), the rows unchanged",
+       ({"module": ("classic", "godbound", "ranniag")}, True))(_other_kinds)
 
 
 def _rows():

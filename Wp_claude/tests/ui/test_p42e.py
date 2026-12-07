@@ -95,13 +95,14 @@ def _catalog():
     ids = [r.id for r in p.rows]
     p.kind.setCurrentIndex(p.kind.findData("feats"))
     QAPP.processEvents()
-    out = boxes, all_rows, values, ids, p.field_boxes
+    out = boxes, all_rows, values, ids, sorted(p.field_boxes)
     w.close()
     return out
 
 
 S.case("catalog", "the type spells has the filters circle and class; circles All, 0, 2; circle 2 -> fire_dart only; "
-       "another type has none", (["circle", "classes"], 2, ["", "0", "2"], ["fire_dart"], {}))(_catalog)
+       "another type (feats) has only the default module filter (package 46 P3)",
+       (["circle", "classes"], 2, ["", "0", "2"], ["fire_dart"], ["module"]))(_catalog)
 
 
 def _shot():

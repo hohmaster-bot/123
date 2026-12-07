@@ -102,13 +102,15 @@ ENTRIES = [
          new="                                                  source=\"\"),))", suites=M4 + UI4,
          rule="P4: a taken weapon records its source catalog:<id>"),
     # ------------------------------------------------------------ P5 the Spells tab, the catalog field filters
-    dict(id="p42-filter-match", file=CX, old="                 and all(v in _values(r.entry, f) for f, v in want.items()))",
+    dict(id="p42-filter-match", file=CX,   # package 46: the match goes through catalog_filters.keeps
+         old="                 and all(cf.keeps(r.entry, by.get(f, {\"field\": f, \"type\": cf.CHOICE}), c) for f, c in want.items()))",
          new="                 and True)", suites=M5 + UI5, rule="P5: a field filter keeps the rows with the value"),
-    dict(id="p42-filter-list", file=CX,
+    dict(id="p42-filter-list", file="wp/catalog/catalog_filters.py",   # package 46: moved there
          old="    return tuple(str(x) for x in v) if isinstance(v, (list, tuple)) else (str(v),)",
          new="    return (str(v),)", suites=M5, rule="P5: a list field (classes) matches each of its values"),
-    dict(id="p42-filter-data", file="wp/catalog/data/catalog_schemas.json",
-         old=' "filters": {"spells": ["circle", "classes"],', new=' "filters": {"spells": ["circle"],',
+    dict(id="p42-filter-data", file="wp/catalog/data/catalog_filters.json",   # package 46: the tab filters file
+         old='"spells": [{"field": "circle", "type": "choice"}, {"field": "classes", "type": "choice"}]',
+         new='"spells": [{"field": "circle", "type": "choice"}]',
          suites=M5 + UI5, rule="P5: the filter fields are data (spells: circle and class)"),
     dict(id="p42-spell-rows", file="wp/ui/tab_logic.py", old='        out.append(("", c, "", (), (), ""))\n', new="",
          suites=M5 + UI5, rule="P5: the spells are grouped by circle (a title row per circle)"),
