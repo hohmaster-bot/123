@@ -150,6 +150,11 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
   7. [DONE, package 35 P2 / P4; Race and Class placeholders] Tabs: Journal, Skills, Feats, Race, Class (class / race views), Injuries, Drives, Inventory / Doll, Training,
      Rest, Catalogs, Settings; expand to full screen without touching the profile.
   8. [DONE, package 35 P5] Layout editor: grid snap, resize, profiles, the three validation warnings, profile_reset.
+  9. [CORE DONE, package 48] Summons (RULES/summons.md): the creature cards, templates, lifetime, companions as data,
+     commands and the view summons; the windows (Classic tab "Призывы" + card window, Lite small window) are next,
+     sketch and variants: ARCH/summons_ui_memo.md.
+  10. Package 49: the classes Рейнджер, Скаут, Механик by ARCH/class_playbook.md (the Механик constructs and the
+     Рейнджер animal as summons data).
 
 ## Phase 6 - release v1.0
 Archive old docs, final cleanup.
