@@ -27,6 +27,13 @@ def pack(ch, pid, buy=False):
     return dispatch(ch, "pack_buy" if buy else "pack_add", **packs.shipped_params(pid))
 
 
+def packed(ch, *pids):
+    """Package 46: the ready packs added one after another (a class option pack = every ability of the option)."""
+    for p in pids:
+        ch = pack(ch, p).state
+    return ch
+
+
 def take(ch, aid, buy=False):
     return dispatch(ch, "catalog_buy" if buy else "catalog_add", kind="class_abilities", entry=ABILITIES[aid])
 

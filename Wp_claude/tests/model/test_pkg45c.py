@@ -13,6 +13,7 @@ import class_kit as ck  # noqa: E402
 from wp.commands import dispatch  # noqa: E402
 from wp.commands.spell_cmds import new_spell_price  # noqa: E402
 from wp.model import body_view as bv  # noqa: E402
+from wp.model import class_view as cv  # noqa: E402
 from wp.model import derived_view as dv  # noqa: E402
 
 S = Suite("test_pkg45c")
@@ -26,12 +27,13 @@ def koldun(level=1, *aids):
 def _head():
     ch = koldun()
     ci = ch.class_info
-    return ci.hit_die, dv.hp_max(ch), ci.skill_points, "magic_art" in ci.class_skills, ci.own_professionalism
+    return ci.hit_die, dv.hp_max(ch), ci.own_professionalism, cv.view(ch)["class"].get("skill_points", "none")
 
 
-# owner: "Kost' hitov: d4"; "Ochki navykov za uroven': 2 + Int"; own professionalism
-S.case("head", "Koldun: hit die d4 (HP 4 at level 1, Con 10), skill points '2 + Int' (text), class skills, own "
-       "professionalism", (4, 4, "2 + \u0418\u043d\u0442", True, True))(_head)
+# owner: "Kost' hitov: d4"; own professionalism; package 46 owner Q337: "the list of class skills, weapons, armor,
+# skill points is not needed in the classes" (the view has no skill points)
+S.case("head", "Koldun: hit die d4 (HP 4 at level 1, Con 10), own professionalism; no skill points in the class view",
+       (4, 4, True, "none"))(_head)
 
 
 def _prof():
@@ -51,8 +53,9 @@ S.case("professionalism", "odd purchase DC +1, even a spell a circle up: 12 -> (
 
 
 def _approach():
-    return (ck.number(koldun(1, "koldun_tauma"), "approach_dc"), ck.number(koldun(5, "koldun_thanato"), "approach_dc"),
-            ck.number(koldun(6, "koldun_eldri"), "approach_dc"))
+    return (ck.number(koldun(1, "koldun_tauma_shield"), "approach_dc"),
+            ck.number(koldun(5, "koldun_thanato_idol"), "approach_dc"),
+            ck.number(koldun(6, "koldun_eldri_hate"), "approach_dc"))
 
 
 # owner: "the save DC is 10 + CHA + half the koldun level": level 1: 10 + 2 + 0 = 12; level 5: 10 + 2 + 2 = 14;
@@ -62,7 +65,7 @@ S.case("approach-dc", "approach DC 10 + Cha + level / 2: level 1 -> 12, level 5 
 
 
 def _barrier():
-    return [ck.pool(koldun(n, "koldun_tauma"), "tauma_barrier")[1] for n in (1, 2, 3, 4, 6)]
+    return [ck.pool(koldun(n, "koldun_tauma_barrier"), "tauma_barrier")[1] for n in (1, 2, 3, 4, 6)]
 
 
 # owner Taumaturgija: barrier charges "equal to the koldun level / 3 (round up)": 1/3 -> 1, 2/3 -> 1, 3/3 = 1,
@@ -72,7 +75,7 @@ S.case("tauma-barrier", "barrier charges max level / 3 rounded up: levels 1, 2, 
 
 
 def _exo():
-    ch = koldun(3, "koldun_exo")
+    ch = koldun(3, "koldun_exo_charge", "koldun_exo_echo")
     c = dispatch(ch, "start_combat").state
     e = dispatch(c, "gain_pool", pid="exo_echo", amount="11").state
     return ck.pool(ch, "exo_mana"), ck.pool(c, "exo_mana"), ck.number(e, "echo_dc")
@@ -85,11 +88,11 @@ S.case("exo", "temporary mana max 2 x 3 = 6, refilled by the combat start (0 -> 
 
 
 def _eldri():
-    ch = koldun(2, "koldun_eldri")
-    h = ck.press(ck.press(ch, "koldun_eldri", "hate_turn"), "koldun_eldri", "hate_turn")
-    h3 = ck.press(h, "koldun_eldri", "hate_turn")
-    h2 = ck.press(h3, "koldun_eldri", "hate_hit")
-    b = ck.press(ch, "koldun_eldri", "beast")
+    ch = koldun(2, "koldun_eldri_hate", "koldun_eldri_beast")
+    h = ck.press(ck.press(ch, "koldun_eldri_hate", "hate_turn"), "koldun_eldri_hate", "hate_turn")
+    h3 = ck.press(h, "koldun_eldri_hate", "hate_turn")
+    h2 = ck.press(h3, "koldun_eldri_hate", "hate_hit")
+    b = ck.press(ch, "koldun_eldri_beast", "beast")
     return ck.pool(h, "eldri_hate"), ck.pool(h3, "eldri_hate"), ck.pool(h2, "eldri_hate")[0], bv.speed(ch), bv.speed(b)
 
 
@@ -130,15 +133,16 @@ S.case("known-spells", "known spells limit: circle 1 at level 1 = 2: 30, 30, the
 
 
 def _eastern():
-    ch = koldun(2, "koldun_eastern")
+    ch = koldun(2, "koldun_eastern_no_contact")
     r = ck.pack(ch, "koldun_2")
     return r.info.get("warnings"), [f.fid for f in r.state.feats][-1]
 
 
-# owner Vostochnyj koldun: "You lose the ability 'direct contact'": the level 2 pack still adds it (warn, never block)
-# and its result warns
-S.case("eastern", "Vostochnyj koldun + the level 2 pack: Prjamoj kontakt added, the pack result warns 'excludes'",
-       ((("excludes", "koldun_eastern", "koldun_direct_contact"),), "koldun_direct_contact"))(_eastern)
+# owner Vostochnyj koldun: "You lose the ability 'direct contact'" (package 46: its own line entry): the level 2 pack
+# still adds it (warn, never block) and its result warns
+S.case("eastern", "Vostochnyj koldun (the 'lose direct contact' line) + the level 2 pack: Prjamoj kontakt added, the "
+       "pack result warns 'excludes'",
+       ((("excludes", "koldun_eastern_no_contact", "koldun_direct_contact"),), "koldun_direct_contact"))(_eastern)
 
 
 if __name__ == "__main__":

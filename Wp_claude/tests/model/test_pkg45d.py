@@ -27,24 +27,28 @@ def volsh(level=1, *aids, **kw):
     return ck.at(ck.taken(ch, *aids), level=level, **kw)
 
 
+def vpack(level=1, *pids, **kw):
+    """Package 46: a Volshebnik with class option packs (a bond, a school ... = every ability of the option)."""
+    return ck.at(ck.packed(ck.pack(ck.hero(stats={"int": 16}), "volshebnik_1").state, *pids), level=level, **kw)
+
+
 def _head():
     ch = volsh()
     ci = ch.class_info
     use = next(f.usage for f in ch.feats if f.fid == "volsh_spellcasting")
-    return (ci.hit_die, ci.class_skills, ci.skill_points, ci.spellbook, (use.charges_max, use.recharge),
-            ck.number(ch, "spell_dc_base"))
+    return (ci.hit_die, ci.spellbook, (use.charges_max, use.recharge), ck.number(ch, "spell_dc_base"))
 
 
-# owner: "Kost' hitov: d4"; "5 cantrips a day" (charges, the long rest); a spellbook (50%); the text gives no class
-# skills or skill points (Q337); spell DC 10 + Int 3 = 13 (+ circle)
-S.case("head", "Volshebnik: d4, no class skills / skill points in the text, spellbook, 5 cantrips by the long rest, "
-       "DC 13", (4, (), "", True, (5, "long_rest"), 13))(_head)
+# owner: "Kost' hitov: d4"; "5 cantrips a day" (charges, the long rest); a spellbook (50%); spell DC 10 + Int 3 = 13
+# (+ circle); package 46 owner Q337: no class skills / skill points in the classes
+S.case("head", "Volshebnik: d4, spellbook, 5 cantrips by the long rest, DC 13", (4, True, (5, "long_rest"), 13))(
+    _head)
 
 
 def _jewelry():
     out = []
     for level, over in ((2, 0), (2, 1), (2, 3), (5, 3)):
-        ch = volsh(level, "volsh_bond_jewelry", overload=over)
+        ch = vpack(level, "volsh_bond_jewelry", overload=over)
         out.append((dv.ac(ch), sv.cmd(ch).total))
     return out
 
@@ -56,7 +60,7 @@ S.case("jewelry", "luck AC / CMD = min(overload, level): (2, 0) 10, (2, 1) 11, (
 
 
 def _staff():
-    ch = volsh(3, "volsh_bond_staff", overload=2)
+    ch = vpack(3, "volsh_bond_staff", overload=2)
     return ([sv.save(ch, k).total for k in ("fort", "ref", "will")], sv.save(ck.at(ch, overload=0), "will").total,
             ck.pool(ch, "volsh_reservoir")[1])
 
@@ -68,7 +72,7 @@ S.case("staff", "saves + overload 2 -> 2, 2, 2 (overload 0 -> 0); reservoir max 
 
 def _familiar():
     ch = volsh(3)
-    f = volsh(3, "volsh_familiar")
+    f = vpack(3, "volsh_familiar")
     return new_spell_price(ch, 2), new_spell_price(f, 2), ck.pool(f, "volsh_mana_grab")[1], ck.number(f, "competence")
 
 
@@ -80,8 +84,8 @@ S.case("familiar", "spell circle 2: 30 -> 30 - 2 x 3 = 24; mana grab max 3; comp
 
 
 def _avatar():
-    one = volsh(1, "volsh_avatar")
-    three = ck.at(volsh(3, "volsh_avatar"), hp_rolls=(4, 2, 3))
+    one = vpack(1, "volsh_avatar")
+    three = ck.at(vpack(3, "volsh_avatar"), hp_rolls=(4, 2, 3))
     return dv.hp_max(volsh()), dv.hp_max(one), dv.hp_max(three)
 
 
@@ -90,7 +94,7 @@ S.case("avatar", "max HP + level: 4 -> 5 (level 1); 9 + 3 = 12 (level 3)", (4, 5
 
 
 def _school():
-    ch = volsh(2, "volsh_school_evocation", overload=2)
+    ch = vpack(2, "volsh_school_evocation", overload=2)
     on = ck.press(ch, "volsh_school_evocation", "field_on")
     return (ck.number(ch, "school_dc"), ck.number(ck.at(ch, overload=0), "school_dc"),
             [s.sid for s in ch.statuses if s.active], [s.sid for s in on.statuses if s.active])
@@ -103,12 +107,12 @@ S.case("school", "school DC 10 + Int + overload: 15 (0 -> 13); the mark status o
 
 
 def _transmutation():
-    ch = volsh(2, "volsh_school_transmutation", overload=3)
-    on = ck.press(ch, "volsh_school_transmutation", "field_on")
+    ch = vpack(2, "volsh_school_transmutation", overload=3)
+    on = ck.press(ch, "volsh_school_transmutation_1", "power_on")
     return dv.total(ch, "attack"), dv.total(on, "attack"), dv.total(on, "damage")
 
 
-# owner Prevrashchenie: the mark of the field gives "a bonus to manufactured and natural attacks" equal to the field
+# owner Prevrashchenie "Nechelovecheskaja moshch'" (package 46: its own entry with its own mark button): the mark gives "a bonus to manufactured and natural attacks" equal to the field
 # charge (read as the overload, assumption Q340): overload 3 -> attack +3; the natural attack damage + overload is
 # situational (listed, never in a total)
 S.case("transmutation", "the transmutation mark: attack 0 -> 3 (overload 3); damage stays 0 (situational)",
@@ -116,7 +120,7 @@ S.case("transmutation", "the transmutation mark: attack 0 -> 3 (overload 3); dam
 
 
 def _tower():
-    ch = volsh(4, "volsh_professionalism")
+    ch = vpack(4, "volsh_professionalism")
     out = []
     for _ in range(3):
         ch = dispatch(ch, "buy_professionalism").state
@@ -124,15 +128,15 @@ def _tower():
     return sn.base_slots(volsh(4)), out, ch.training
 
 
-# owner Magicheskaja bashnja: "+2 base slots for each invested professionalism" counted from the second (Q339):
-# base 5; 1 -> 5 (0); 2 -> 5 + 4 = 9; 3 -> 5 + 6 = 11; 300 each: 2000 - 900 = 1100
-S.case("tower", "base slots 5; professionalism 1 -> 5 (+0), 2 -> 9 (+4), 3 -> 11 (+6); 1100 left",
-       (5, [(5, 0), (9, 4), (11, 6)], 1100))(_tower)
+# owner Magicheskaja bashnja: "+2 base slots for each invested professionalism"; package 46 owner Q339: "professionalism
+# 1 -> +0, 2 -> +2, 3 -> +4": base 5; 1 -> 5; 2 -> 5 + 2 = 7; 3 -> 5 + 4 = 9; 300 each: 2000 - 900 = 1100
+S.case("tower", "base slots 5; professionalism 1 -> 5 (+0), 2 -> 7 (+2), 3 -> 9 (+4); 1100 left",
+       (5, [(5, 0), (7, 2), (9, 4)], 1100))(_tower)
 
 
 def _tower_status():
     sk = {e["id"]: e for e in cs.load_shipped("skills").entries}
-    ch = dispatch(volsh(1, "volsh_professionalism"), "catalog_add", kind="skills", entry=sk["linguistics"]).state
+    ch = dispatch(vpack(1, "volsh_professionalism"), "catalog_add", kind="skills", entry=sk["linguistics"]).state
     lab = dispatch(ch, "activate_status", sid="volsh_tower_lab").state
     silver = dispatch(ch, "activate_status", sid="volsh_tower_silver").state
     return (dv.skill_bonus(ch, "linguistics"), dv.skill_bonus(lab, "linguistics"), sv.save(ch, "will").total,

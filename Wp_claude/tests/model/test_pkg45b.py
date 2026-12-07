@@ -1,9 +1,11 @@
 """Package 45 P2: the class catalog structure (RULES/classes.md, owner D-C1 / D-C2 [OWNER 2026-12-07]).
 Owner: "digitize class abilities of levels 1-6 as a catalog, like races"; "each option is a single entry with a group
 tag and a 'pick N' hint. The app WARNS and never blocks (the GM polices it)".
-Hand counts from the owner texts (Wp_claude/RULES/classes_src/): Koldun 3 level 1-2 abilities + Prjamoj kontakt
-+ Vostochnyj koldun + 9 approaches = 14; Volshebnik language + spells + 5 bond items + 3 bond creatures + 8 schools
-+ professionalism = 19; Otstupnik spells + unstable energy + 41 secrets (min level <= 6) = 43; 14 + 19 + 43 = 76.
+Hand counts from the owner texts (Wp_claude/RULES/classes_src/), package 46 (owner Q342 "rezh'": every ability of an
+option is its own entry): Koldun 3 level 1 abilities + Prjamoj kontakt + Vostochnyj koldun 5 lines + 9 approaches x 2
+named abilities = 3 + 1 + 5 + 18 = 27; Volshebnik language + spells + 5 bond items x (the bond + 3 abilities) + 3 bond
+creatures x (the bond + 3) + 8 schools (the school + 2 / 3 / 2 / 2 / 2 / 2 / 3 / 2 = 18 quoted abilities) + the
+professionalism 4 = 2 + 20 + 12 + 26 + 4 = 64; Otstupnik spells + unstable energy + 41 secrets = 43; 27 + 64 + 43 = 134.
 Hero: every stat 10, level 1, training 2000.
 Run: python Wp_claude/tests/model/test_pkg45b.py"""
 import os
@@ -33,8 +35,8 @@ def _counts():
 
 
 # owner: Koldun "d4", Volshebnik "d4", Otstupnik "d6"; packs: base of each class + Koldun level 2 (Prjamoj kontakt)
-S.case("data", "D-C1: 3 classes (d4, d4, d6); 76 abilities = 14 + 19 + 43; 4 class level packs",
-       ([4, 4, 6], 76, [14, 19, 43], ["koldun_1", "koldun_2", "otstupnik_1", "volshebnik_1"]))(_counts)
+S.case("data", "D-C1: 3 classes (d4, d4, d6); 134 abilities = 27 + 64 + 43 (package 46 cut); 4 class level packs",
+       ([4, 4, 6], 134, [27, 64, 43], ["koldun_1", "koldun_2", "otstupnik_1", "volshebnik_1"]))(_counts)
 
 
 def _base_pack():
@@ -73,14 +75,14 @@ S.case("typed-numbers", "D-C1: BAB and saves are the typed values (level 4: type
 
 
 def _over_left():
-    k = ck.taken(ck.pack(ck.hero(), "koldun_1").state, "koldun_tauma", "koldun_exo")
+    k = ck.packed(ck.hero(), "koldun_1", "koldun_tauma", "koldun_exo")
     o = ck.pack(ck.hero(die=6), "otstupnik_1").state
     o1 = ck.taken(o, "otst_destab")
     o6 = ck.at(o1, level=6)
     return cv.warnings(k), cv.warnings(o1), cv.warnings(o6)
 
 
-# owner D-C2: "The player picks ONE of the 9 approaches"; Otstupnik "three secrets at level 1, then one at each even
+# owner D-C2: "The player picks ONE of the 9 approaches" (two approach packs = 2 options of 4 abilities); Otstupnik "three secrets at level 1, then one at each even
 # level": pick 3 + level / 2 -> level 1: 3, level 6: 6
 S.case("groups", "warn, never block: 2 approaches of pick 1 -> over (2, 1); 1 secret at level 1 -> 1 of 3; level 6 "
        "-> 1 of 6", ((("group_over", "koldun_approach", 2, 1),), (("group_left", "otstupnik_secret", 1, 3),),
@@ -91,7 +93,7 @@ def _checks():
     o = ck.pack(ck.hero(die=6), "otstupnik_1").state
     r = ck.take(o, "otst_improvisation")
     bile = ck.taken(o, "otst_bile")
-    k = ck.taken(ck.pack(ck.hero(), "koldun_1").state, "koldun_direct_contact", "koldun_eastern")
+    k = ck.taken(ck.pack(ck.hero(), "koldun_1").state, "koldun_direct_contact", "koldun_eastern_no_contact")
     return (r.info["warnings"][-1], [w for w in cv.warnings(bile) if w[0] == "needs"],
             [w for w in cv.warnings(k) if w[0] == "excludes"])
 
@@ -100,7 +102,7 @@ def _checks():
 # 'direct contact'" -> warnings, every ability is still taken
 S.case("checks", "warnings: below level (6 > 1), needs (otst_unstable_strike), excludes (koldun_direct_contact)",
        (("below_level", "otst_improvisation", 6, 1), [("needs", "otst_bile", "otst_unstable_strike")],
-        [("excludes", "koldun_eastern", "koldun_direct_contact")]))(_checks)
+        [("excludes", "koldun_eastern_no_contact", "koldun_direct_contact")]))(_checks)
 
 
 def _repeat():
@@ -120,7 +122,7 @@ S.case("repeatable", "a repeatable secret 3 times: ids _2 / _3, group 3 of 3; an
 
 
 def _counter():
-    ch = ck.taken(ck.pack(ck.hero(), "koldun_1").state, "koldun_exo")
+    ch = ck.taken(ck.pack(ck.hero(), "koldun_1").state, "koldun_exo_echo")
     c = dispatch(ch, "gain_pool", pid="exo_echo", amount="7").state
     c2 = dispatch(c, "adjust_value", resource="pool:exo_echo", delta=4).state
     c3 = dispatch(c2, "spend_pool", pid="exo_echo", n=5).state
@@ -133,7 +135,7 @@ S.case("counter", "a counter pool: 0 (max 0), gain 7 -> 7 (max 7), +4 -> 11, spe
 
 
 def _vars():
-    ch = ck.taken(ck.pack(ck.hero(), "koldun_1").state, "koldun_exo")
+    ch = ck.taken(ck.pack(ck.hero(), "koldun_1").state, "koldun_exo_echo")
     c = dispatch(ch, "gain_pool", pid="exo_echo", amount="12").state
     c = ck.at(c, professionalism=3, overload=2)
     return (fx.safe_value("pool:exo_echo / 5", c), fx.safe_value("professionalism * 10", c),
@@ -157,13 +159,14 @@ S.case("save-load", "save -> load keeps the class, the group / pick / level / nu
 
 
 def _view():
-    ch = ck.taken(ck.pack(ck.hero(), "koldun_1").state, "koldun_tauma")
+    ch = ck.packed(ck.hero(), "koldun_1", "koldun_tauma")
     v = cv.view(ch)
     return (v["class"]["id"], v["class"]["hit_die"], [a[0] for a in v["abilities"]], v["groups"], v["warnings"])
 
 
-S.case("view", "view class: the class head, the abilities in the order taken, the group 1 of 1, no warnings",
-       ("koldun", 4, ["koldun_spellcasting", "koldun_discard_materials", "koldun_mana_regen", "koldun_tauma"],
+S.case("view", "view class: the class head, the abilities in the order taken, the group 1 of 1 (one option of two "
+       "abilities), no warnings", ("koldun", 4, ["koldun_spellcasting", "koldun_discard_materials", "koldun_mana_regen",
+                                                 "koldun_tauma_shield", "koldun_tauma_barrier"],
         {"koldun_approach": (1, 1)}, ()))(_view)
 
 def _all():
@@ -178,7 +181,7 @@ def _all():
 
 
 # every ability of the data fits the character (effects, statuses, pools, triggers): all taken onto one sheet each
-S.case("all-take", "every class ability is taken without a refusal: 14, 19, 43 on the three sheets", [14, 19, 43])(
+S.case("all-take", "every class ability is taken without a refusal: 27, 64, 43 on the three sheets", [27, 64, 43])(
     _all)
 
 if __name__ == "__main__":

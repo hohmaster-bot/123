@@ -29,14 +29,14 @@ def _head():
     ch = otst()
     ci = ch.class_info
     use = next(f.usage for f in ch.feats if f.fid == "otst_spellcasting")
-    return (ci.hit_die, dv.hp_max(ch), ci.skill_points, "magic_art" in ci.class_skills, ci.own_professionalism,
-            ci.spellbook, use.charges_max, ck.number(ch, "spell_dc_base"))
+    return (ci.hit_die, dv.hp_max(ch), ci.own_professionalism, ci.spellbook, use.charges_max,
+            ck.number(ch, "spell_dc_base"))
 
 
-# owner: "Kost' hitov: d6" (HP 6 at level 1); "2 + Int"; no own professionalism; a spellbook; 5 cantrips a day;
-# spell DC 10 + Int 2 = 12 (+ circle)
-S.case("head", "Otstupnik: d6 (HP 6), '2 + Int', class skills, no own professionalism, spellbook, 5 cantrips, DC 12",
-       (6, 6, "2 + \u0418\u043d\u0442", True, False, True, 5, 12))(_head)
+# owner: "Kost' hitov: d6" (HP 6 at level 1); no own professionalism; a spellbook; 5 cantrips a day; spell DC 10 + Int
+# 2 = 12 (+ circle); package 46 owner Q337: no class skills / skill points in the class
+S.case("head", "Otstupnik: d6 (HP 6), no own professionalism, spellbook, 5 cantrips, DC 12", (6, 6, False, True, 5, 12))(
+    _head)
 
 
 def _pool():

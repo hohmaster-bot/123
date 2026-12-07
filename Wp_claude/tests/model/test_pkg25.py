@@ -186,15 +186,17 @@ def _prof():
     sk = (Skill("athletics", "str"), Skill("stealth", "dex"))
     own = refusal(lambda: dispatch(classed("sample_cleric", skills=sk), "buy_professionalism", skills=("athletics",),
                                    class_skill_points=2))
-    wrong = refusal(lambda: dispatch(classed("sample_fighter", skills=sk), "buy_professionalism", skills=("stealth",),
-                                     class_skill_points=2))
+    other = run(classed("sample_fighter", skills=sk), ("buy_professionalism", {"skills": ("stealth",),
+                                                                               "class_skill_points": 2})).training
     ok = run(classed("sample_fighter", skills=sk), ("buy_professionalism", {"skills": ("athletics",),
                                                                             "class_skill_points": 2}))
-    return own, wrong, ok.training
+    return own, other, ok.training
 
 
-S.case("c-professionalism", "Q104 closed: a class with its own professionalism refuses; a skill outside the class list "
-       "refuses; a class skill: 1000 - 300 = 700", ("class_own_professionalism", "not_class_skill", 700))(_prof)
+# package 46 owner Q337: "the list of class skills ... is not needed in the classes": any skill is chosen (no class list)
+S.case("c-professionalism", "Q104 closed: a class with its own professionalism refuses; package 46 (Q337): no class "
+       "skill list, stealth and athletics both buy: 1000 - 300 = 700 each", ("class_own_professionalism", 700, 700))(
+    _prof)
 S.case("c-spellbook", "pkg 25 B: learn_spell circle 1 = 30; the sample mage (spellbook) pays half by default (15); an "
        "explicit discount=False pays 30", (15, 30, 30))(
     lambda: (run(classed("sample_mage"), ("learn_spell", {"name": "a", "circle": 1})).spells[0].cost,
