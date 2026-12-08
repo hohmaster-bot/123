@@ -128,7 +128,7 @@ main cost is the working context of a package (average ~210-290k per call), not 
 ## Tests and breaks
 - `python Wp_claude/tests/run_all.py`: suites 168, passed 168, failed 0 (re-run after the docs moves: the same)
 - `python Wp_claude/tests/break_check.py` FULL (package 51 changed engine mechanics: class numbers, cast, cantrip
-  charge, the professionalism spell, autosave): FULL (package 51 changed engine mechanics): entries 902, caught 900, 2 "not applied" (p45-cls-typed, p47-gb-caster: their lines moved by the package 51 edits of classes.py / rule_set.py); both retargeted, re-run: 2 / 2 caught. Final: 902 / 902 caught.
+  charge, the professionalism spell, autosave): entries 902, caught 900, 2 "not applied" (p45-cls-typed, p47-gb-caster: their lines moved by the package 51 edits of classes.py / rule_set.py); both retargeted, re-run: 2 / 2 caught. Final: 902 / 902 caught.
 - During the parts: break_check p51 (17 entries; the first run missed p51-prof-free: the test now checks the stored
   cost of the spell, then caught) and p50.
 - New tests: model/test_pkg51a.py (14 cases, numbers by hand: Klementin mana 6 + 2 = 8, BAB 0, Will 2; cast circle 1
