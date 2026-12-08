@@ -11,7 +11,8 @@ tests (model/test_pkg47b.py) compare them with the owner's prices. Readings (OPE
   tier stays normal; the owner's row "Spec Kulinarija 0"); ranks I of the three advanced skills the sheet shows at +6;
 - package 48 (Q354 was a bug): the familiar skill is chosen (set_ability_choice: Kompetenciya famil'yara -> Kulinarija),
   so its +3 circumstance counts in the skill (+6 -> +9, the owner's sheet);
-- Gramotnost' is not in the catalog: bought as a catalog training made of the owner's line (name, price 100);
+- Gramotnost' (package 55, owner): the special catalog FEAT "Gramotnost'" (feats/core.json, price 100) bought once
+  with catalog_buy kind feats (until package 54 a catalog training made of the owner's line; the same 100 paid);
 - package 49 (owner: professionalism BY NUMBER): the professionalism purchase takes the pack "Professionalizm
   Volshebnik 1" (Nauchnoe koldovstvo, Kontrol' polya, the spell of the max circle; no tower before the 2nd); its
   spell Expeditious Retreat is learned free (package 51, owner Q377: source professionalism, "Ono nichego ne stoilo");
@@ -40,8 +41,7 @@ CIRCLE1 = ("Sleep", "Color Spray", "Grease", "Obscuring Mist", "Enlarge Person",
 PROF_SPELL = "Expeditious Retreat"
 WOOD = "\u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0430 \u0434\u0435\u0440\u0435\u0432\u0430"
 COOK = "\u043a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f"
-LITERACY = {"id": "gramotnost", "name": "\u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c", "module": "ranniag", "price": 100,
-            "text": "\u041e\u0441\u043e\u0431\u043e\u0435: \u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c (\u0438\u0437 \u0442\u0430\u0431\u043b\u0438\u0446\u044b \u0432\u043b\u0430\u0434\u0435\u043b\u044c\u0446\u0430, \u043f\u0430\u043a\u0435\u0442 47; \u0447\u0442\u043e \u0434\u0430\u0435\u0442 - \u0432\u043e\u043f\u0440\u043e\u0441 Q356)."}
+LITERACY = "gramotnost"             # package 55: the catalog feat Gramotnost' (feats/core.json, cost 100)
 LANGUAGES = (("\u041c\u043e\u0440\u0434\u043e\u043d", True), ("\u041b\u044e\u0442\u0446", False))
 ITEMS = ("\u041f\u0430\u043b\u043a\u0430", "\u041a\u043d\u0438\u0433\u0430 \u043c\u0430\u0433\u0430", "\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043a\u043e\u043c\u043f\u043e\u043d\u0435\u043d\u0442\u044b")
 PROF = "professionalism"            # package 51 (Q377): the free spell of a professionalism purchase
@@ -50,6 +50,10 @@ RACE = "race"
 
 def _skills():
     return {e["id"]: e for e in cs.load_shipped("skills").entries}
+
+
+def _feats():
+    return {e["id"]: e for e in cs.load_shipped("feats").entries}
 
 
 def _mechanics():
@@ -94,7 +98,7 @@ def build():
     b.pack("volsh_familiar")
     b.pack("volsh_bond_book")
     b.run("set_class_numbers", bab=0, fort=0, ref=0, will=2, caster="mana", mana=2)   # package 51 (Q380): the class
-    b.paid("\u041e\u0441\u043e\u0431\u043e\u0435", "\u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c", "catalog_buy", kind="trainings", entry=LITERACY)
+    b.paid("\u041e\u0441\u043e\u0431\u043e\u0435", "\u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c", "catalog_buy", kind="feats", entry=_feats()[LITERACY])
     b.paid("\u041a\u043b\u0430\u0441\u0441", "\u041f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c 1", "buy_professionalism")   # pack 1 (pkg 49)
     b.run("learn_spell", name=PROF_SPELL, circle=1, source=PROF)
     wood = b.skill("craft_3", WOOD)
