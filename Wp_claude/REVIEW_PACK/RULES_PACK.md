@@ -727,8 +727,8 @@ Mechanism: ARCH/mechanisms.md#rerolls.
 - [OWNER, package 17, closes Q125] Also targets: pain_cap, pain_penalty_per_pain, damage_per_pain, item_hp and
   item_hardness (Effect.weapon = one item id, none = every item; read from statuses, feats, injuries, quirks and
   templates, not from item tabs, with no stat modifiers: Q127), morale_scale ("count morale X higher"),
-  short_rest_heal, short_rest_bp, spell_cost, spell_overload, spell_balance_free (package 51, owner Q381: above 0 a
-  cast costs no balance), mana_level, percent:<damage type>.
+  short_rest_heal, short_rest_bp, spell_cost, spell_overload, spell_armor_penalty_free (package 53, owner Q383: above 0
+  the armor adds no extra spell cost; the normal circle cost is paid), mana_level, percent:<damage type>.
   Tests (test_pkg17.py): pain 10 dies at cap 8, alive at cap 12; pain 2 -> -2, per pain +1 -> -4; sword HP 10 + 3 ->
   13, axe stays 10; hardness 5 + 2 -> 7; scale 4 + 2 -> morale +3; free heal 3 + 2; circle 2 mana 3 + 1; overload 2 + 1.
 
@@ -1059,8 +1059,10 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   class; BAB and Fort / Ref / Will for a typed-numbers class (D-C1). They add to the stored sheet base (a correction,
   0 by default); Sources name the class. Taking the same class again keeps them. Klementin: mana 8 = 6 race + 2
   class; BAB 0, Will 2, caster mana. Ragmal absorber order temp HP -> mana -> HP confirmed (kept).
-- Q381: "Магия в доспехах" is an effect of the ability: target spell_balance_free 1 with the manual condition "в
-  своём доспехе-фокусе"; while it is on, a cast costs no balance (the reading is an assumption: Q383).
+- Q381: "Магия в доспехах" is an effect of the ability with the manual condition "в своём доспехе-фокусе".
+  [OWNER, package 53, Q383 closed] "NO extra mana cost for casting in that armor. You pay the NORMAL cost anyway":
+  target spell_armor_penalty_free 1: while it is on, the armor spell penalty (extra mana) is 0; the normal circle
+  cost (mana / slot, balance) is paid. The failure chance: Q389.
   "Отбросить материалы": no feat text in the owner data: stays text.
 - Cast (G4): the Spells tab Cast / Cantrip runs cast_spell; a cantrip (circle 0) spends one charge of the class
   cantrip ability (classes.json cantrip_charge, "5 кантрипов в день"), refused at 0.
@@ -2163,6 +2165,22 @@ A spell is: name + damage (if any) + range or AoE (if any) + optional effect (bo
 - Slot casters use a slot of the needed circle; the same per-spell limit applies.
 - [OWNER, Q62 accepted] Each further +1 circle adds another +2 mana.
 
+#### Spell list [OWNER, package 53]
+- The Spells tab is the list: filters circle, school, name, "known / all" (known = the character's spells; all = the
+  spell catalog). Hover = the spell card (description, casting time, range, target / area, duration, save, SR,
+  components, school), the LIVE cost for this character, the upgrades taken, the source (book / catalog entry).
+- "Произнести" on the row spends what the cast rules say (classes_magic.md "Spell cost"; the armor rule: classes.md
+  Q381 / Q383). Not enough mana / no slot: a Russian warning, never a block; the mana goes to 0, no slot is spent;
+  the cost of the missing part: Q392.
+- "Изменить": the spell form (name, circle, school, description, range, duration, save, components, own mana cost:
+  empty = the circle table); saved with the character; the editor mode: the full form.
+- "Усиления": the spell mastery upgrade (progression.md "Spell mastery": 25 * (1 + circle^2), 3 slots) with the price
+  and the slots before buying; the taken upgrades on the row. A metamagic upgrade does not change the cast cost: Q391.
+- Spell prices (training.md): 20 + 10 x circle^2, book / teacher half, then the spell price discount [OWNER, Q377
+  closed as built]. Catalog Buy pays it; Add (free) only in the editor mode.
+- The classic spell catalog: Pathfinder 1e OGL data (wp/catalog/data/spells/SOURCE.md), module "classic", English
+  texts; circle = sorcerer / wizard level, else the lowest class level (Q390).
+
 ## File: skills_list.md
 
 ### Skills list (default catalog) [OWNER text, verbatim Russian; structure added]
@@ -3098,7 +3116,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | short_rest_bp | extra BP gained by the short rest |
 | short_rest_heal | added to the free heal of the short rest (after the 'larger of' rule) |
 | slots: | max spell slots of one circle (slots:1 ... slots:9, slots:0 = cantrips) |
-| spell_balance_free | above 0: a cast costs no balance (package 51, Magiya v dospekhah, owner Q381) |
+| spell_armor_penalty_free | above 0: the armor adds no extra spell cost; the normal circle cost is paid (package 53, Magiya v dospekhah, owner Q383) |
 | spell_cost | mana cost of every circle 1+ spell (never below 0) |
 | spell_overload | overload gained by every cast (never below 0) |
 | spell_price_discount | training subtracted from a new spell's price after the spellbook half; minimum 1 |

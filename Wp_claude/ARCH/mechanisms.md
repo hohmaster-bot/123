@@ -498,7 +498,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   Will (typed_numbers classes); they add to the stored sheet base; Sources name the class (`sources.class_row`);
   the same class taken again keeps them. Cast (G4): the Spells tab Cast / Cantrip = `cast_spell(spid=...)`; a
   cantrip spends the class cantrip charge (classes.json cantrip_charge "feat:<id>"); the effect target
-  spell_balance_free > 0 takes no balance (Magiya v dospekhah, Q381 / Q383); the hover and result numbers are the
+  spell_armor_penalty_free > 0 removes the armor extra cost only (Magiya v dospekhah, package 53, Q383); the hover and result numbers are the
   dry run `ui_data.cast_offer`. Ability choices (stat / skill): the choice window (Character > Choices, the Race /
   Feats tab "Choice...", after a catalog Add); view `choices`.
 - Data: `wp/catalog/data/classes.json`, `class_abilities/core.json`, `packs/core.json` (texts word for word from

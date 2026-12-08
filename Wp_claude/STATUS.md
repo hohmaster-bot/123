@@ -1,26 +1,25 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: 5 (UI) Classic steps 1-8 DONE; races, classes (3) DONE; Lite not started.
-Last finished package: 52 (the base and the inventory really work: Inventory rebuilt, new tabs Кукла and База,
-Разгрузка 10 L, move to / from the base, own items and base items, item requirements + "Я подхожу под условия" + a
-named qualification, the Class tab trimmed with own abilities). Audit: `Wp_claude/tests/BASE_AUDIT_52.md`.
-Last report: `Wp_claude/tests/PACKAGE52_REPORT.md`. Walkthrough re-run: `Wp_claude/tests/WALKTHROUGH_51.md`.
+Last finished package: 53 (spells: the classic spell catalog of 2905 OGL spells, the Spells tab as the spell list
+with filters and Cast / Edit / Upgrades on the row, the hover card with the live cost; Магия в доспехах = the
+normal cost (Q383), the Mordon stat pick (Q382)). Package 52: the containers (BASE_AUDIT_52.md).
+Last report: `Wp_claude/tests/PACKAGE53_REPORT.md`. Walkthrough re-run: `Wp_claude/tests/WALKTHROUGH_51.md`.
 
-## Tests (last run in package 52)
-- `python Wp_claude/tests/run_all.py`: suites 170, see PACKAGE52_REPORT.md "Tests and breaks".
-- `python Wp_claude/tests/break_check.py` (AFFECTED only: containers / requirements are not engine mechanics, owner):
-  95 entries (pkg52 + every entry on a changed file, 10 retargeted, p34-placeholder-tab retired): 95 / 95 caught.
-  Last FULL run: package 51 (902 / 902).
+## Tests (last run in package 53)
+- `python Wp_claude/tests/run_all.py`: suites 172, passed 172 (package 53).
+- `python Wp_claude/tests/break_check.py` FULL run (package 53 changes the cast cost): entries 923, caught 921 + the 2 fixed entries rerun and caught.
 - UI suites tests/ui/*.py run headless inside run_all; screenshots tests/ui_shots/. Discovery drivers (not in
   run_all): tests/walkthrough/ run_walkthrough.py, catalog_sweep.py, sources_check.py.
 - Legacy baseline (separate): 105 examples, 69 pass, 17 fail, 19 not built (BASELINE_REPORT.md).
 
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
-- Open: 17 entries (Q366-Q374 package 49; Q377 the book discount; Q382 which race entries ask "+2 to a stat";
-  Q383 the reading of Magiya v dospekhah; package 52: Q384 Разгрузка, Q385 the qualification price, Q386-Q388). Russian texts: TRANSLATION_TODO.md.
+- Open: 18 entries (Q366-Q374 package 49; package 52: Q384 Разгрузка, Q385 the qualification price, Q386-Q388;
+  package 53: Q389 the focus armor failure chance, Q390 the circle of a classic spell, Q391 metamagic upgrades,
+  Q392 the cost of a short cast). Closed in package 53: Q377, Q382, Q383. Russian texts: TRANSLATION_TODO.md.
 
 ## Next (ROADMAP.md, Phase 5 item 12)
-1. The owner: Q366-Q388. 2. P53 combat and tab details, P54 Sources and hovers (the base slots Sources)
+1. The owner: Q366-Q392. 2. Russian spell texts (the Russian package). 3. P53 combat and tab details, P54 Sources and hovers (the base slots Sources)
    (Wp_claude/tests/GAPS_50.md); the classes Рейнджер, Скаут, Механик.
 
 ## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, the P51 rows closed)

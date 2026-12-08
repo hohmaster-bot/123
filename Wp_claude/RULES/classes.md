@@ -82,8 +82,10 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   class; BAB and Fort / Ref / Will for a typed-numbers class (D-C1). They add to the stored sheet base (a correction,
   0 by default); Sources name the class. Taking the same class again keeps them. Klementin: mana 8 = 6 race + 2
   class; BAB 0, Will 2, caster mana. Ragmal absorber order temp HP -> mana -> HP confirmed (kept).
-- Q381: "Магия в доспехах" is an effect of the ability: target spell_balance_free 1 with the manual condition "в
-  своём доспехе-фокусе"; while it is on, a cast costs no balance (the reading is an assumption: Q383).
+- Q381: "Магия в доспехах" is an effect of the ability with the manual condition "в своём доспехе-фокусе".
+  [OWNER, package 53, Q383 closed] "NO extra mana cost for casting in that armor. You pay the NORMAL cost anyway":
+  target spell_armor_penalty_free 1: while it is on, the armor spell penalty (extra mana) is 0; the normal circle
+  cost (mana / slot, balance) is paid. The failure chance: Q389.
   "Отбросить материалы": no feat text in the owner data: stays text.
 - Cast (G4): the Spells tab Cast / Cantrip runs cast_spell; a cantrip (circle 0) spends one charge of the class
   cantrip ability (classes.json cantrip_charge, "5 кантрипов в день"), refused at 0.

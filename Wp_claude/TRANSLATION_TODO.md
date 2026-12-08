@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (884)
+## Нет в ru.json (881)
 
-### catalog (127)
+### catalog (124)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -41,7 +41,6 @@
 - `catalog.field.double`
 - `catalog.field.durability`
 - `catalog.field.durable`
-- `catalog.field.duration`
 - `catalog.field.effects_off`
 - `catalog.field.effects_on`
 - `catalog.field.excludes`
@@ -63,7 +62,6 @@
 - `catalog.field.ilvl`
 - `catalog.field.is_stance`
 - `catalog.field.kind`
-- `catalog.field.mana_cost`
 - `catalog.field.max_dex`
 - `catalog.field.min_level`
 - `catalog.field.name`
@@ -93,7 +91,6 @@
 - `catalog.field.rerolls`
 - `catalog.field.sample`
 - `catalog.field.scale`
-- `catalog.field.school`
 - `catalog.field.set`
 - `catalog.field.set_title`
 - `catalog.field.short_name`
@@ -912,9 +909,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (696)
+## Нет в en.json (693)
 
-### catalog (127)
+### catalog (124)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -951,7 +948,6 @@
 - `catalog.field.double`
 - `catalog.field.durability`
 - `catalog.field.durable`
-- `catalog.field.duration`
 - `catalog.field.effects_off`
 - `catalog.field.effects_on`
 - `catalog.field.excludes`
@@ -973,7 +969,6 @@
 - `catalog.field.ilvl`
 - `catalog.field.is_stance`
 - `catalog.field.kind`
-- `catalog.field.mana_cost`
 - `catalog.field.max_dex`
 - `catalog.field.min_level`
 - `catalog.field.name`
@@ -1003,7 +998,6 @@
 - `catalog.field.rerolls`
 - `catalog.field.sample`
 - `catalog.field.scale`
-- `catalog.field.school`
 - `catalog.field.set`
 - `catalog.field.set_title`
 - `catalog.field.short_name`
@@ -1628,7 +1622,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (1007)
+## Лишние ключи (нигде не нужны) (1050)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1808,6 +1802,7 @@
 - `form.cancel`
 - `form.field.action`
 - `form.field.amount`
+- `form.field.area`
 - `form.field.armor`
 - `form.field.armor_penalty_applies`
 - `form.field.armor_type`
@@ -1819,9 +1814,11 @@
 - `form.field.base_slot_cost`
 - `form.field.base_slots`
 - `form.field.base_speed`
+- `form.field.book`
 - `form.field.bp_bonus`
 - `form.field.brand`
 - `form.field.caster`
+- `form.field.casting_time`
 - `form.field.charge_per_round`
 - `form.field.charges`
 - `form.field.charges_current`
@@ -1830,6 +1827,7 @@
 - `form.field.class_skill_points`
 - `form.field.classes`
 - `form.field.comfort_bonus`
+- `form.field.components`
 - `form.field.condition_tag`
 - `form.field.consumable`
 - `form.field.cost`
@@ -1873,7 +1871,9 @@
 - `form.field.kind`
 - `form.field.languages`
 - `form.field.level`
+- `form.field.levels`
 - `form.field.mana`
+- `form.field.mana_cost`
 - `form.field.max`
 - `form.field.max_dex`
 - `form.field.metamagic`
@@ -1892,6 +1892,7 @@
 - `form.field.principle`
 - `form.field.qualification_abilities`
 - `form.field.quantity`
+- `form.field.range`
 - `form.field.ranks`
 - `form.field.reactions`
 - `form.field.recharge`
@@ -1903,6 +1904,8 @@
 - `form.field.requirements_met`
 - `form.field.rerolls`
 - `form.field.restore`
+- `form.field.save`
+- `form.field.school`
 - `form.field.seedling`
 - `form.field.severity`
 - `form.field.shield`
@@ -1914,6 +1917,7 @@
 - `form.field.slot`
 - `form.field.source`
 - `form.field.spid`
+- `form.field.sr`
 - `form.field.stat`
 - `form.field.story`
 - `form.field.tab`
@@ -2178,6 +2182,7 @@
 - `qualification.need`
 - `qualification.not_worn`
 - `reason.effect_value_needed`
+- `reason.not_enough_mana_slots`
 - `reason.note_text_needed`
 - `reason.replace_const_only`
 - `reason.scope_not_allowed`
@@ -2349,6 +2354,17 @@
 - `sources.title`
 - `sources.total`
 - `sources.unknown_constant`
+- `spell_card.area`
+- `spell_card.book`
+- `spell_card.casting_time`
+- `spell_card.components`
+- `spell_card.duration`
+- `spell_card.levels`
+- `spell_card.range`
+- `spell_card.save`
+- `spell_card.school`
+- `spell_card.sr`
+- `spell_card.target`
 - `statuses.dice`
 - `statuses.end`
 - `statuses.end_of_combat`
@@ -2453,15 +2469,18 @@
 - `tabs_page.class.effects`
 - `tabs_page.class.empty`
 - `tabs_page.class.own_edit`
+- `tabs_page.col.actions`
 - `tabs_page.col.base_buff`
 - `tabs_page.col.base_slots`
 - `tabs_page.col.bonus`
 - `tabs_page.col.bought`
 - `tabs_page.col.bp_cost`
 - `tabs_page.col.charges`
+- `tabs_page.col.circle`
 - `tabs_page.col.classes`
 - `tabs_page.col.comfort_received`
 - `tabs_page.col.cooldown`
+- `tabs_page.col.cost`
 - `tabs_page.col.heal_rating`
 - `tabs_page.col.id`
 - `tabs_page.col.in_hands`
@@ -2483,6 +2502,7 @@
 - `tabs_page.col.quest`
 - `tabs_page.col.race`
 - `tabs_page.col.ranks`
+- `tabs_page.col.school`
 - `tabs_page.col.severity`
 - `tabs_page.col.slot`
 - `tabs_page.col.source`
@@ -2582,13 +2602,30 @@
 - `tabs_page.skills.empty`
 - `tabs_page.skills.rank_up`
 - `tabs_page.skills.summary`
+- `tabs_page.spells.add`
+- `tabs_page.spells.any_circle`
+- `tabs_page.spells.any_school`
+- `tabs_page.spells.buy`
 - `tabs_page.spells.cantrip`
 - `tabs_page.spells.cantrip_left`
 - `tabs_page.spells.cantrip_name`
 - `tabs_page.spells.cast`
 - `tabs_page.spells.circle`
+- `tabs_page.spells.cost_mana`
+- `tabs_page.spells.cost_refused`
+- `tabs_page.spells.cost_slot`
+- `tabs_page.spells.edit_spell`
 - `tabs_page.spells.empty`
+- `tabs_page.spells.mode.all`
+- `tabs_page.spells.mode.known`
+- `tabs_page.spells.price`
+- `tabs_page.spells.search`
+- `tabs_page.spells.source`
 - `tabs_page.spells.summary`
+- `tabs_page.spells.summary_all`
+- `tabs_page.spells.upgrade_preview`
+- `tabs_page.spells.upgrades`
+- `tabs_page.spells.upgrades_taken`
 - `tabs_page.training.buy`
 - `tabs_page.training.catalog`
 - `tabs_page.training.empty`

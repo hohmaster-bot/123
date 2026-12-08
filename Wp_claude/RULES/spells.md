@@ -14,3 +14,19 @@ A spell is: name + damage (if any) + range or AoE (if any) + optional effect (bo
   classes_magic.md "Mana level").
 - Slot casters use a slot of the needed circle; the same per-spell limit applies.
 - [OWNER, Q62 accepted] Each further +1 circle adds another +2 mana.
+
+## Spell list [OWNER, package 53]
+- The Spells tab is the list: filters circle, school, name, "known / all" (known = the character's spells; all = the
+  spell catalog). Hover = the spell card (description, casting time, range, target / area, duration, save, SR,
+  components, school), the LIVE cost for this character, the upgrades taken, the source (book / catalog entry).
+- "Произнести" on the row spends what the cast rules say (classes_magic.md "Spell cost"; the armor rule: classes.md
+  Q381 / Q383). Not enough mana / no slot: a Russian warning, never a block; the mana goes to 0, no slot is spent;
+  the cost of the missing part: Q392.
+- "Изменить": the spell form (name, circle, school, description, range, duration, save, components, own mana cost:
+  empty = the circle table); saved with the character; the editor mode: the full form.
+- "Усиления": the spell mastery upgrade (progression.md "Spell mastery": 25 * (1 + circle^2), 3 slots) with the price
+  and the slots before buying; the taken upgrades on the row. A metamagic upgrade does not change the cast cost: Q391.
+- Spell prices (training.md): 20 + 10 x circle^2, book / teacher half, then the spell price discount [OWNER, Q377
+  closed as built]. Catalog Buy pays it; Add (free) only in the editor mode.
+- The classic spell catalog: Pathfinder 1e OGL data (wp/catalog/data/spells/SOURCE.md), module "classic", English
+  texts; circle = sorcerer / wizard level, else the lowest class level (Q390).
