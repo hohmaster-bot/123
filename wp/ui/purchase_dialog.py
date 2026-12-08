@@ -36,6 +36,7 @@ class PurchaseDialog(FormDialog):
                          texts=pf.texts(win.session, pid))
         self.save_button.setText(win.tr("purchase.buy"))
         self.offer_label = QLabel()
+        self.preview = None                # package 53: an extra line of numbers (raws -> text), e.g. a spell upgrade
         self.layout().insertWidget(self.layout().indexOf(self.message), self.offer_label)
         for w in self.widgets.values():
             if isinstance(w, TableField):
@@ -62,7 +63,9 @@ class PurchaseDialog(FormDialog):
     def update_offer(self):
         tr, lang = self.win.tr, self.win.lang()
         deltas, refusal = pf.offer(self.session, self.pid, self.raws())
-        self.offer_label.setText(deltas_text(tr, deltas) if refusal is None else "")
+        extra = self.preview(self.raws()) if self.preview is not None else ""
+        self.offer_label.setText("\n".join(x for x in (deltas_text(tr, deltas) if refusal is None else "", extra)
+                                           if x))
         self.save_button.setEnabled(refusal is None)
         self.save_button.setToolTip(refusal_text(self, tr, lang, refusal) if refusal is not None else "")
         return deltas, refusal

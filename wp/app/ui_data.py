@@ -213,5 +213,6 @@ def cast_offer(session, spid="", circle=0):
             return out
     cost, res = r.info["cost"], r.info["result"]
     out.update(mana=cost.mana, balance=cost.balance, overload=cost.overload, slot=cost.slot_circle,
-               ot=res.ot_gained, pain=res.pain_gained, concentration_dc=res.concentration_dc)
+               ot=res.ot_gained, pain=res.pain_gained, concentration_dc=res.concentration_dc,
+               mana_penalty=r.info.get("penalty", 0), short=r.info.get("short", {}))   # package 53
     return out

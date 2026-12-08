@@ -141,7 +141,7 @@ class FormDialog(SizedDialog, QDialog):
         return True
 
 
-PLAY_FORMS = ("items_own", "items_base", "feats_own")   # package 52: the player's OWN records, also in play
+PLAY_FORMS = ("items_own", "items_base", "feats_own", "spells_own")   # package 52 / 53: also in play
 
 
 def open_form(win, form, oid="", title="", path=""):
