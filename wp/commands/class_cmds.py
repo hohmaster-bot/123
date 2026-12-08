@@ -53,7 +53,8 @@ def class_info(entry):
 CLASS_NUMBERS = ("bab", "fort", "ref", "will", "caster", "mana", "cantrip_charge")   # package 51 (Q380)
 TEXT_NUMBERS = ("caster", "cantrip_charge")
 TYPED = ("bab", "fort", "ref", "will", "caster", "mana")       # typed by the player (set_class_numbers)
-MAGIC = ("progression", "progression_name", "progression_table", "progression_mana", "mana_mode")   # package 54
+MAGIC = ("progression", "progression_name", "progression_table", "progression_mana", "mana_mode",   # package 54
+         "mana_progression", "mana_progression_name")                                                 # package 55
 CASTERS = ("", "mana", "slots")             # "" / magic.MAGE / magic.SLOTS
 
 
@@ -109,6 +110,11 @@ def progressions(catalog=None):
     return tuple((cid, e.get("name", cid)) for cid, e in _entries(catalog).items() if e.get("circle_table"))
 
 
+def mana_progressions(catalog=None):
+    """Package 55: ((class id, name), ...) of the catalog classes that have a mana table (the mana picker)."""
+    return tuple((cid, e.get("name", cid)) for cid, e in _entries(catalog).items() if e.get("mana_table"))
+
+
 def _circle_row(table):
     from wp.core import magic as mg
     out = tuple(int(x) for x in table)
@@ -119,11 +125,15 @@ def _circle_row(table):
 
 
 @command
-def set_class_magic(ch, progression=None, circle_table=None, mana_mode=None, mana=None, catalog=None):
+def set_class_magic(ch, progression=None, circle_table=None, mana_mode=None, mana=None, catalog=None,
+                    mana_progression=None):
     """Package 54: the class magic setup without the catalog. progression: "" = the class's own circle table,
     "<class id>" = that catalog class's table (copied: the file works without the catalog), "own" = the typed
     circle_table (one circle per level from level 1); mana_mode "table" / "manual" (mana = the typed number, its
-    source "vruchnuyu"). None = unchanged. Refused without a class."""
+    source "vruchnuyu"). None = unchanged. Refused without a class.
+    Package 55 (owner, Q393 changed): the circle progression no longer brings a mana table. mana_progression =
+    "<class id>": that catalog class's MANA table is copied (mana_mode "progression"); mana_mode "none" = no class
+    mana. A class made by hand ("Svoj klass") has its mana by hand or none: table / progression are refused."""
     from wp.model import classes as klass
     if not ch.class_id or ch.class_info is None:
         raise CommandError("no class: take a class first", "no_class")
@@ -131,28 +141,40 @@ def set_class_magic(ch, progression=None, circle_table=None, mana_mode=None, man
     if progression is not None:
         progression = str(progression)
         if progression in ("", ci.cid):
-            new.update(progression="", progression_name="", progression_table=(), progression_mana=())
+            new.update(progression="", progression_name="", progression_table=())
         elif progression == klass.OWN:
             table = ci.progression_table if circle_table is None else _circle_row(circle_table)
-            new.update(progression=klass.OWN, progression_name="", progression_table=tuple(table),
-                       progression_mana=())
+            new.update(progression=klass.OWN, progression_name="", progression_table=tuple(table))
         else:
             entries = _entries(catalog)
             e = entries.get(progression)
             if e is None or not e.get("circle_table"):
                 raise CommandError("no class table %r" % (progression,), "not_found", values=("classes", progression))
             new.update(progression=progression, progression_name=e.get("name", progression),
-                       progression_table=_circle_row(e["circle_table"]),
-                       progression_mana=tuple(int(x) for x in e.get("mana_table", ())))
+                       progression_table=_circle_row(e["circle_table"]))
     elif circle_table is not None:
         if ci.progression != klass.OWN:
             raise CommandError("the circle table is typed only for the own progression", "invalid_value",
                                values=("circle_table",))
         new["progression_table"] = _circle_row(circle_table)
+    if mana_progression is not None:
+        e = _entries(catalog).get(str(mana_progression))
+        if e is None or not e.get("mana_table"):
+            raise CommandError("no class mana table %r" % (mana_progression,), "not_found",
+                               values=("classes", mana_progression))
+        new.update(mana_progression=str(mana_progression), mana_progression_name=e.get("name", mana_progression),
+                   progression_mana=tuple(int(x) for x in e["mana_table"]))
+        if mana_mode is None:
+            mana_mode = klass.PROGRESSION
     if mana_mode is not None:
         if str(mana_mode) not in klass.MANA_MODES:
             raise CommandError("mana mode must be one of %s" % (klass.MANA_MODES,), "invalid_value",
                                values=(mana_mode,))
+        if ch.class_id == OWN_CLASS and str(mana_mode) in (klass.TABLE, klass.PROGRESSION):
+            raise CommandError("a class made by hand has its mana by hand or none", "own_class_mana",
+                               values=(mana_mode,))
+        if str(mana_mode) == klass.PROGRESSION and not new.get("progression_mana", ci.progression_mana):
+            raise CommandError("choose the class whose mana table is used", "mana_progression_missing")
         new["mana_mode"] = str(mana_mode)
     if mana is not None:
         if int(mana) < 0:
@@ -162,7 +184,7 @@ def set_class_magic(ch, progression=None, circle_table=None, mana_mode=None, man
         return commit(ch, "set_class_magic", "no change")
     return commit(replace(ch, class_info=replace(ci, **new)), "set_class_magic",
                   "class %s: " % ch.class_id + ", ".join("%s %s" % (k, v) for k, v in sorted(new.items())
-                                                         if k not in ("progression_mana",)))
+                                                         if k not in ("progression_mana", "progression_table")))
 
 
 @command

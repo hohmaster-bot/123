@@ -54,8 +54,10 @@ class ClassInfo:
     progression: str = ""              # "" = the class's own circle table; "<class id>" = that class's; "own" = typed
     progression_name: str = ""         # the name of the class whose table is used (shown as the source)
     progression_table: Tuple[int, ...] = ()  # the copied / typed circle table of the progression ("" = unused)
-    progression_mana: Tuple[int, ...] = ()   # the mana table of the progression class (used when mana_table is empty)
-    mana_mode: str = ""                # "" = by the table when there is one, else the typed mana; "table" / "manual"
+    progression_mana: Tuple[int, ...] = ()   # package 55 (Q393): the copied mana table of the chosen MANA progression
+    mana_mode: str = ""                # "" = the own table, else typed > 0, else none; table / manual / progression / none
+    mana_progression: str = ""         # package 55: the class id whose mana table is used (mana_mode "progression")
+    mana_progression_name: str = ""    # its name (the source shown)
 
     def __post_init__(self):
         freeze_fields(self, ("saves", "spells_known"))
@@ -119,7 +121,10 @@ class ClassActive:
     add_status: a status id switched on for its own duration (the ability's own effect, kind (b));
     hover: the number ids of the ability shown on hover (with the charges of `spend`);
     min_overload: package 54: the condition "peregruzka ravna ili prevyshaet udvoennyj maksimal'nyj krug" as a formula;
-    a lower overload warns (warn, never block)."""
+    a lower overload warns (warn, never block).
+    ask / ask_adds: package 55 (owner, Dozhd' magii): a number of the ENEMY side the program cannot know (ask = its
+    prompt id, e.g. "vulnerabilities"): pressing the button asks the player (a number, default 0); the result is the
+    number ask_adds of the ability (e.g. the max circle) + the typed number ("krug N + uyazvimosti")."""
     aid: str
     name: str = ""
     text: str = ""
@@ -129,3 +134,5 @@ class ClassActive:
     add_status: str = ""
     hover: Tuple[str, ...] = ()
     min_overload: str = ""             # package 54 (Q366): a formula ("2 * max_circle"); below it use_active WARNS
+    ask: str = ""                      # package 55: the enemy-side number the player types (prompt id)
+    ask_adds: str = ""                 # package 55: the number id the typed number is added to

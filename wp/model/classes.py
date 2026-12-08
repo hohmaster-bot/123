@@ -70,7 +70,9 @@ def class_part(ch, number):
 
 TABLE = "table"
 MANUAL = "manual"
-MANA_MODES = (TABLE, MANUAL)
+PROGRESSION = "progression"            # package 55 (owner, Q393): the mana table of a class the player chose
+NONE = "none"                          # package 55: no class mana
+MANA_MODES = (TABLE, MANUAL, PROGRESSION, NONE)
 OWN = "own"                            # the progression the player types (set_class_magic)
 
 
@@ -81,31 +83,50 @@ def _row(table, level):
     return int(table[min(max(1, int(level)), len(table)) - 1])
 
 
-def _mana_table(ci):
-    return tuple(ci.mana_table) or tuple(ci.progression_mana)
+def _mana_table(ci, mode):
+    """Package 55 (owner, Q393 changed): the mana table of the class itself, or of the MANA progression the player
+    chose; never the table of the circle progression (the circle progression stays separate from the mana)."""
+    return tuple(ci.progression_mana) if mode == PROGRESSION else tuple(ci.mana_table)
 
 
 def mana_mode(ch):
-    """Package 54: "table" (the class mana table of the level) or "manual" (the typed number); "" = table when the
-    class has one."""
+    """Package 54/55: "table" (the class's own mana table), "progression" (the mana table of a chosen class),
+    "manual" (the typed number) or "none". "" (nothing chosen) = the own table when the class has one, else the typed
+    mana when one was typed (> 0), else none: a class WITHOUT a mana table has NO class mana by default."""
     ci = info(ch)
     if ci is None:
         return MANUAL
     if ci.mana_mode in MANA_MODES:
         return ci.mana_mode
-    return TABLE if _mana_table(ci) else MANUAL
+    if ci.mana_table:
+        return TABLE
+    return MANUAL if int(ci.mana) > 0 else NONE
 
 
 def mana(ch):
-    """The class mana (package 51, Q380; package 54: by the class level table or typed "vruchnuyu"), 0 without a
-    class. A table mode without a table gives 0."""
+    """The class mana (package 51, Q380; package 54: by the class level table or typed "vruchnuyu"; package 55: by
+    a chosen mana progression, or none), 0 without a class. A table mode without a table gives 0."""
     ci = info(ch)
     if ci is None:
         return 0
-    if mana_mode(ch) == TABLE:
-        v = _row(_mana_table(ci), ch.level)
+    mode = mana_mode(ch)
+    if mode == NONE:
+        return 0
+    if mode in (TABLE, PROGRESSION):
+        v = _row(_mana_table(ci, mode), ch.level)
         return 0 if v is None else v
     return int(ci.mana)
+
+
+def mana_source(ch):
+    """(mode, name) of the class mana for the Sources / the Class tab: the class name, the progression class name."""
+    ci = info(ch)
+    if ci is None:
+        return NONE, ""
+    mode = mana_mode(ch)
+    if mode == PROGRESSION:
+        return mode, ci.mana_progression_name or ci.mana_progression
+    return mode, ci.name or ci.cid
 
 
 def circle_table(ci):

@@ -37,9 +37,11 @@ def class_lines(tr, s):
     magic = cc.class_magic(s)
     for k, val in nums:
         source = src
-        if k == "mana":                    # package 54: the mana by the class table or typed "vruchnuyu"
-            source = (tr("class_tab.src.manual") if magic["mana_mode"] == magic["manual_mode"]
-                      else tr("class_tab.src.table", name=src))
+        if k == "mana":                    # package 54/55: the class table, a mana progression, "vruchnuyu", none
+            mode, name = magic["mana_source"]
+            source = {magic["manual_mode"]: tr("class_tab.src.manual"),
+                      magic["progression_mode"]: tr("class_tab.src.mana_progression", name=name),
+                      magic["none_mode"]: tr("class_tab.src.none")}.get(mode, tr("class_tab.src.table", name=src))
         out.append(tr("class_tab.number", label=tr("class_tab.n." + k), value=val, source=source))
     out.append(max_circle_line(tr, magic))
     out.append(tr("class_tab.number", label=tr("class_tab.n.caster"),
@@ -79,11 +81,16 @@ class ClassMagicDialog(QDialog):
         i = self.progression.findData(magic["progression"])
         self.progression.setCurrentIndex(max(0, i))
         form.addRow(tr("class_tab.magic.progression"), self.progression)
-        self.mana_mode = QComboBox()
-        self.mana_mode.addItem(tr("class_tab.mana.table"), magic["table_mode"])
-        self.mana_mode.addItem(tr("class_tab.mana.manual"), magic["manual_mode"])
+        self.mana_mode = QComboBox()           # package 55 (Q393): only the modes this class may choose
+        for mode in magic["mana_modes"]:
+            self.mana_mode.addItem(tr("class_tab.mana." + mode), mode)
         self.mana_mode.setCurrentIndex(max(0, self.mana_mode.findData(magic["mana_mode"])))
         form.addRow(tr("class_tab.magic.mana_mode"), self.mana_mode)
+        self.mana_class = QComboBox()          # package 55: the class whose MANA table is used (separate from circles)
+        for cid, name in magic["mana_progressions"]:
+            self.mana_class.addItem(name, cid)
+        self.mana_class.setCurrentIndex(max(0, self.mana_class.findData(magic["mana_progression"])))
+        form.addRow(tr("class_tab.magic.mana_class"), self.mana_class)
         self.mana = QSpinBox()
         self.mana.setRange(0, MANA_MAX)
         self.mana.setValue(int(magic["typed_mana"]))
@@ -114,6 +121,7 @@ class ClassMagicDialog(QDialog):
         for b in self.levels:
             b.setEnabled(own)
         self.mana.setEnabled(self.mana_mode.currentData() == self.magic["manual_mode"])
+        self.mana_class.setEnabled(self.mana_mode.currentData() == self.magic["progression_mode"])
 
     def params(self):
         p = {"progression": self.progression.currentData(), "mana_mode": self.mana_mode.currentData()}
@@ -121,6 +129,8 @@ class ClassMagicDialog(QDialog):
             p["circle_table"] = [b.value() for b in self.levels]
         if p["mana_mode"] == self.magic["manual_mode"]:
             p["mana"] = self.mana.value()
+        if p["mana_mode"] == self.magic["progression_mode"]:
+            p["mana_progression"] = self.mana_class.currentData()
         return p
 
 
