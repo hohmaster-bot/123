@@ -120,7 +120,7 @@ S.case("inventory", "catalog Add, New item + form, To unload, To base, hover, Us
 
 
 def _requirements():
-    it = Item("staff", "Posoh", hands=2, requirements="Int 13", needs_qualification="Kvalifikaciya (obrazec)")
+    it = Item("staff", "Posoh", hands=2, requirements="Int 13", qualification_n=1)
     s, w = started("req", Character(training=2000, items=(it,)))
     inv = page(w, "inventory")
     inv.select(0)
@@ -136,7 +136,7 @@ def _requirements():
             ru("warning.requirements_unmet") in msg, ticked)
 
 
-# unticked requirements + a qualification not owned: the yellow mark, both warnings in the hover; taken in the hands
+# unticked requirements + qualification level 1 of this item not bought (package 55): the yellow mark, both warnings in the hover; taken in the hands
 # anyway with the warning; the checkbox ticks it
 S.case("requirements", "requirements: mark, hover warnings, never blocked, the checkbox",
        (True, True, True, True, True, True))(_requirements)
@@ -196,14 +196,17 @@ S.case("base-tower", "a base item by hand into the tower slots; X of Y on Base a
 def _training_search():
     s, w = started("train")
     t = page(w, "training")
-    t.search.setText(ru("catalog.field.qualification")[:5])
+    t.search.setText(QUALI)
     QAPP.processEvents()
-    return [r[0] for r in t.cat_rows], t.catalog.item(0, 2).text()
+    return [r[0] for r in t.cat_rows], QUALI_PRICE in t.catalog.item(0, 2).text()
 
 
-# the search "Kvali" (the first 5 letters of the word Kvalifikaciya, ru) finds only the qualification sample; no price
-S.case("training-search", "the Training tab search finds the qualification; no price",
-       (["qualification_sample"], ""))(_training_search)
+# package 55: the sample entry is gone; the search "Kvali" finds the catalog training of the purchase "Kvalifikaciya s
+# predmetom" (RULES/training.md: 50 x N); its price is the rule text (the item and the level are chosen in its window)
+QUALI = "\u041a\u0432\u0430\u043b\u0438"
+QUALI_PRICE = "50 \u00d7 N"
+S.case("training-search", "the Training tab search finds the item qualification training; the price is the rule 50 x N",
+       (["tr_item_qualification"], True))(_training_search)
 
 
 def _class_tab():

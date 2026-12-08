@@ -45,12 +45,15 @@ def started(tag, race=None, ch=None):
     return s, w
 
 
+PURCHASE = "tr_"
+
+
 def _training():
     s, w = started("training", "ragmal")
     w.blocks["tabs"].select("training")
     p = w.blocks["combat"].pages["training"]
-    q_ids = ("qualification_sample",)      # package 52: the shipped qualification sample is listed too (open, no price)
-    rows = [p.catalog.item(r, 0).text() for r in range(p.catalog.rowCount()) if p.cat_rows[r][0] not in q_ids]
+    core = PURCHASE                        # package 55: the 23 core purchase trainings (tr_*) are open to everyone
+    rows = [p.catalog.item(r, 0).text() for r in range(p.catalog.rowCount()) if not p.cat_rows[r][0].startswith(core)]
     p.select_training("ragmal_mana")
     p.buy(3)
     mine = [r[0] for r in p.cat_rows].index("ragmal_mana")
@@ -58,7 +61,7 @@ def _training():
     s2, w2 = started("locked")
     w2.blocks["tabs"].select("training")
     q = w2.blocks["combat"].pages["training"]
-    hidden = len([r for r in q.cat_rows if r[0] not in q_ids])
+    hidden = len([r for r in q.cat_rows if not r[0].startswith(core)])
     q.show_locked.setChecked(True)
     return rows, after, hidden, q.catalog.item([r[0] for r in q.cat_rows].index("ragmal_mana"), 5).text()
 

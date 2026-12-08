@@ -92,8 +92,9 @@ def _second():
 
 
 S.case("b-second", "UI_WISHES 10: + strip adds the second strip (temp HP 4, attention 1, initiative +2; taller "
-       "height); - strip removes it (profile strips empty again)",
-       ((2, True, {"temp_hp": "4", "attention": "1", "initiative": "2"}), 1, ()))(_second)
+       "height); - strip removes it (profile strips empty again); package 55: fast healing and regeneration 0 are hidden",
+       ((2, True, {"temp_hp": "4", "attention": "1", "initiative": "2", "fast_healing": None, "regeneration": None}), 1,
+        ()))(_second)
 
 
 def _journal_button():

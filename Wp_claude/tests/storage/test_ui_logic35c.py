@@ -49,7 +49,7 @@ def _catalogs():
 
 
 S.case("r-ui-data", "D25: the catalog browser reads the data (5 shipped feats, pkg 37); setting ranges 6-48, quick cells "
-       "4-16; no background picture by default (package 54: + 9 classic metamagic feats = 14)", (True, 14, "shipped", (6, 48), (4, 16), ""))(_catalogs)
+       "4-16; no background picture by default (package 54: + 9 classic metamagic feats = 14; package 55: + Gramotnost' = 15)", (True, 15, "shipped", (6, 48), (4, 16), ""))(_catalogs)
 
 if __name__ == "__main__":
     try:

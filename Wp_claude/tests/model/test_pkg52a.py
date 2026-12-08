@@ -155,47 +155,38 @@ S.case("base-to-doll", "putting on an item from the base brings it along", ("dol
 
 
 def _requirements():
-    it = Item("staff", "\u041f\u043e\u0441\u043e\u0445", slot="", hands=2, requirements="\u0418\u043d\u0442\u0435\u043b\u043b\u0435\u043a\u0442 13", needs_qualification="\u041f\u043e\u0441\u043e\u0445\u0438")
+    it = Item("staff", "\u041f\u043e\u0441\u043e\u0445", slot="", hands=2, requirements="\u0418\u043d\u0442\u0435\u043b\u043b\u0435\u043a\u0442 13", qualification_n=1)
     ch = hero(it)
     marks0 = gv.requirement_marks(ch, it)
     held, warn = run(ch, "equip_hands", iid="staff")
     ticked = dispatch(ch, "set_requirements_met", iid="staff", on=True).state
     qual = replace(ticked, trainings=())
-    from wp.model.training_taken import TrainingTaken
-    owns = replace(ticked, trainings=(TrainingTaken("posohi", "\u041f\u043e\u0441\u043e\u0445\u0438", 1),))
+    owns = dispatch(ticked, "buy_item_qualification", iid="staff", to_level=1).state   # package 55: level 1 of THIS item
     return (marks0, held.item("staff").in_hands, warn, gv.requirement_marks(qual, qual.item("staff")),
             run(owns, "equip_hands", iid="staff")[1])
 
 
-# unticked + no qualification: both marks, held anyway with two warnings; ticked: only the qualification; owned: none
+# unticked + no qualification: both marks, held anyway with two warnings; ticked: only the qualification; level 1 bought
+# for this staff (package 55, Q385: the field is the level the item needs): none
 S.case("requirements", "requirements and qualification warn, never block",
        ((True, True), True, ("requirements_unmet", "qualification_missing"), (False, True), ()))(_requirements)
 
 
-def _qualification_entry():
-    entry = next(e for e, _l in cs.merged(cs.load_kind("trainings")) if e["id"] == "qualification_sample") \
-        if hasattr(cs, "load_kind") else None
-    return entry
-
-
 def _qualification():
+    """Package 55 (owner, Q385): the field is the qualification LEVEL of THIS item (50 per level); the named
+    qualification and its sample catalog entry are gone."""
     s = Session(tempfile.mkdtemp(), tempfile.mkdtemp())
-    it = Item("x", "X", needs_qualification="\u041a\u0432\u0430\u043b\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f (\u043e\u0431\u0440\u0430\u0437\u0435\u0446)")
-    s.new("Q", hero(it))
-    from wp.app import ui_data
-    p = ui_data.take_params(s, "trainings", "qualification_sample")
-    buy = s.dispatch("catalog_buy", **p)
-    direct = s.dispatch("buy_training", training=p["entry"]).reason      # the Training tab Buy: refused too
+    s.new("Q", hero(Item("x", "X", qualification_n=2)))
     missing0 = gv.requirement_marks(s.character, s.character.item("x"))[1]
-    add = s.dispatch("catalog_add", **p)
-    row = next(r for r in s.view("trainings") if r[0] == "qualification_sample")
-    return (p["entry"].get("price"), buy.ok, buy.reason, direct, missing0, add.ok,
-            gv.requirement_marks(s.character, s.character.item("x"))[1], row[3])
+    before = s.character.training
+    s.dispatch("buy_item_qualification", iid="x", to_level=2)
+    return (missing0, before - s.character.training, gv.requirement_marks(s.character, s.character.item("x"))[1],
+            any(r[0] == "qualification_sample" for r in s.view("trainings")))
 
 
-# the qualification is a catalog training with an EMPTY price: Buy refused (no_price), Add (free) gives it
-S.case("qualification", "a named qualification: price empty, Buy refused, Add owns it, the warning goes",
-       ("", False, "no_price", "no_price", True, True, False, ""))(_qualification)
+# needs level 2: missing; both levels bought for 2 x 50 = 100: not missing; no sample entry
+S.case("qualification", "the qualification level of this item: missing, 100 for 2 levels, then not missing; no sample",
+       (True, 100, False, False))(_qualification)
 
 
 def _tower():
@@ -237,7 +228,7 @@ S.case("own-abilities", "own abilities: permanent / on-off status / active with 
 
 
 def _save_reload():
-    it = Item("x", "X", text="\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435", requirements="\u0421\u0438\u043b\u0430 13", requirements_met=True, needs_qualification="Q",
+    it = Item("x", "X", text="\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435", requirements="\u0421\u0438\u043b\u0430 13", requirements_met=True, qualification_n=2,
               pouch=True, tags=("tower",))
     ch = hero(it, replace(SWORD, carried=False))
     ch = dispatch(ch, "add_own_ability", title="\u0423\u0434\u0430\u0440", mode="active", charges_max=1, number_formula="level").state
@@ -245,12 +236,12 @@ def _save_reload():
     cio.save(ch, path)
     back = cio.load(path)
     x = back.item("x")
-    return ((x.text, x.requirements, x.requirements_met, x.needs_qualification, x.pouch, x.tags),
+    return ((x.text, x.requirements, x.requirements_met, x.qualification_n, x.pouch, x.tags),
             back.item("sword").carried, back.feats == ch.feats, gv.place(x))
 
 
 S.case("save-reload", "the new fields and an own active survive save / load",
-       (("\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435", "\u0421\u0438\u043b\u0430 13", True, "Q", True, ("tower",)), False, True, "pouch"))(_save_reload)
+       (("\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435", "\u0421\u0438\u043b\u0430 13", True, 2, True, ("tower",)), False, True, "pouch"))(_save_reload)
 
 
 def _undo():

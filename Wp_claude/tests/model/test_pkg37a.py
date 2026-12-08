@@ -127,13 +127,14 @@ def _undo():
     s.dispatch("buy_training", training=TRAIN["ragmal_mana"], units=3)
     after = s.character.training, dv.mana_pool(s.character).max
     s.undo()
-    rows = [(r[0], r[6]) for r in s.view("trainings")]
-    return after, (s.character.training, dv.mana_pool(s.character).max), rows
+    rows = [(r[0], r[6]) for r in s.view("trainings") if not r[0].startswith("tr_")]
+    core = sum(1 for r in s.view("trainings") if r[0].startswith("tr_") and r[6])
+    return after, (s.character.training, dv.mana_pool(s.character).max), rows, core
 
 
 S.case("t-undo", "decision 2: undo the purchase: training 1400 -> 2000, mana 9 -> 6; the view lists the training as "
-       "open for the Ragmal (package 52: the shipped qualification sample is listed too)",
-       ((1400, 9), (2000, 6), [("qualification_sample", True), ("ragmal_mana", True)]))(_undo)
+       "open for the Ragmal (package 55: the qualification sample is gone; the 23 core purchases are open to all)",
+       ((1400, 9), (2000, 6), [("ragmal_mana", True)], 23))(_undo)
 
 
 # ---------------------------------------------------------------- 1.3 links both ways (decision 5)
