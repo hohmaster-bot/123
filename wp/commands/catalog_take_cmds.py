@@ -69,7 +69,7 @@ def _feat(ch, entry, cost):
         raise CommandError("feat already on the sheet: %s" % entry["id"], "feat_already_sheet", values=(entry["id"],))
     t = fcat.from_entries([entry]).templates[0]
     feat = Feat(fid=t.fid, title=t.name, flags=t.flags, source=CATALOG + t.fid, cost=cost, effects=t.effects,
-                granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls)
+                granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls, metamagic=t.metamagic)
     return replace(ch, feats=ch.feats + (feat,))
 
 
@@ -177,13 +177,19 @@ def _spell(ch, entry, cost):
         raise CommandError("spell already in the list: %s" % entry["id"], "spell_already_taken", values=(entry["id"],))
     sp = Spell(ids.make_id(entry["name"], (s.spid for s in ch.spells)), entry["name"], _circle(entry),
                CATALOG + entry["id"], int(cost), classes=tuple(str(c) for c in entry.get("classes", ())),
-               text=str(entry.get("description", "")), mana_cost=_mana(entry),
+               text=str(entry.get("description", "")), mana_cost=_mana(entry), damage=_damage(entry),
                **{k: str(entry.get(k, "") or "") for k in SPELL_CARD})
     return replace(ch, spells=ch.spells + (sp,))
 
 
 SPELL_CARD = ("school", "casting_time", "components", "range", "target", "area", "duration", "save", "sr", "book",
               "levels")
+
+
+def _damage(entry):
+    """Package 54: the damage components of a catalog spell (a list of dicts) as SpellDamage records."""
+    from wp.commands.spell_cmds import damage_component
+    return tuple(damage_component(d) for d in entry.get("damage", ()) or ())
 
 
 def _mana(entry):
@@ -239,9 +245,21 @@ def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None):
     raise CommandError("a character does not take %s entries one by one" % (kind,), "kind_not_taken", values=(kind,))
 
 
+def _with_circle(kind, e, circle):
+    """Package 54 (owner decision 5: "Esli dobavlyaesh' sebe spell, prosto vybiraj, kakim krugom ego zanesti"): a spell
+    taken at the chosen circle (None = the catalog circle); the price and the cast cost follow it; never refused by
+    the class."""
+    if kind != "spells" or circle is None:
+        return e
+    from wp.core import magic as mg
+    if not mg.valid_circle(int(circle)):
+        raise CommandError("circle must be 0..%d" % mg.CIRCLES[-1], "circle_out_of_range", values=(mg.CIRCLES[-1],))
+    return dict(e, circle=int(circle))
+
+
 @command
-def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None):
-    e = _entry(kind, entry)
+def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None):
+    e = _with_circle(kind, _entry(kind, entry), circle)
     cost = price(kind, e, ch)
     if cost is None:
         raise CommandError("%s has no price in training" % e["id"], "no_price",
@@ -258,8 +276,8 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None):
 
 
 @command
-def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None):
-    e = _entry(kind, entry)
+def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None):
+    e = _with_circle(kind, _entry(kind, entry), circle)
     new = taken(ch, kind, e, grants, sub, levels=levels)
     return commit(new, "catalog_add", "%s %s added free" % (kind, e["id"]),
                   dict({"kind": kind, "id": e["id"], "added": FREE}, **_warned(new, kind, ch)))
@@ -271,6 +289,10 @@ def _warned(ch, kind, before=None):
     if kind == "mechanics":
         from wp.commands import mechanics_cmds
         return mechanics_cmds.warned(before, ch)
+    if kind == "spells":                       # package 54: a spell above the max circle warns
+        from wp.commands.spell_cmds import circle_warnings
+        w = circle_warnings(ch, ch.spells[-1].circle) if ch.spells else ()
+        return {"warnings": w} if w else {}
     if kind not in ("class_abilities", "classes"):
         return {}
     from wp.model import class_view

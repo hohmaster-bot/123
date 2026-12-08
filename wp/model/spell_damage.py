@@ -18,8 +18,21 @@ def _value(text, level):
         return 0
 
 
+def dice(d, level):
+    """Package 54: the dice count at the caster level: dice_count (a formula) + dice_per for every per_levels levels,
+    at most dice_cap (0 = no cap); never below 0. Fireball 1d6 per level, max 10: level 5 = 5, level 12 = 10."""
+    n = _value(d.dice_count, level)
+    per = int(getattr(d, "dice_per", 0) or 0)
+    if per:
+        n += per * (int(level) // max(1, int(getattr(d, "per_levels", 1) or 1)))
+    cap = int(getattr(d, "dice_cap", 0) or 0)
+    if cap > 0:
+        n = min(n, cap)
+    return max(0, n)
+
+
 def component(d, level):
-    return {"dice_count": max(0, _value(d.dice_count, level)), "die_size": d.die_size, "flat": _value(d.flat, level),
+    return {"dice_count": dice(d, level), "die_size": d.die_size, "flat": _value(d.flat, level),
             "damage_type": d.damage_type, "area": d.area, "range": d.range, "save": d.save,
             "save_effect": d.save_effect}
 

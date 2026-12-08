@@ -91,6 +91,7 @@
   {"id": "magic.concentration_base", "value": 10, "type": "int", "group": "magic", "unit": "DC", "description": "concentration DC = base + per_ot * OT", "label": "rules.magic.concentration_base", "min": 0, "max": 1000000},
   {"id": "magic.concentration_per_ot", "value": 2, "type": "int", "group": "magic", "unit": "DC", "description": "concentration DC per OT gained", "label": "rules.magic.concentration_per_ot", "min": 0, "max": 1000000},
   {"id": "actions.standard", "value": 2, "type": "int", "group": "magic", "unit": "actions", "description": "a standard action (shift 1, move 1, full-round 3)", "label": "rules.actions.standard", "min": 0, "max": 1000000},
+  {"id": "magic.metamagic_mana_per_circle", "value": 2, "type": "int", "group": "magic", "unit": "mana", "description": "metamagic: each +1 circle raises the spell mana cost by this (RULES/spells.md Metamagic, package 54)", "label": "rules.magic.metamagic_mana_per_circle", "min": 0, "max": 1000000},
   {"id": "magic.slot_overload_mult", "value": 2, "type": "int", "group": "magic", "unit": "", "description": "slot casters and cantrips: overload = this * actions", "label": "rules.magic.slot_overload_mult", "min": 0, "max": 1000000},
   {"id": "pain.death_cap", "value": 8, "type": "int", "group": "pain", "unit": "pain", "description": "pain count that kills", "label": "rules.pain.death_cap", "min": 0, "max": 1000000},
   {"id": "rest.short_rest_costs", "value": {"heal": 1, "charges": 2, "spirit": 2, "stat": 1, "pain": 1, "mana": 1, "divine": 1}, "type": "map", "group": "rest", "unit": "BP", "description": "short rest option prices", "label": "rules.rest.short_rest_costs", "min": 0, "max": 1000000, "keys": ["charges", "divine", "heal", "mana", "pain", "spirit", "stat"], "value_type": "int"},
@@ -302,7 +303,12 @@
       "REC": "the index of the record in a page row (UI, not a rule)"
     },
     "wp/ui/tab_class.py": {
-      "CHARGES_MAX": "the charges spin box range of the own ability form (UI, not a rule)"
+      "CHARGES_MAX": "the charges spin box range of the own ability form (UI, not a rule)",
+      "MANA_MAX": "the spin box range of the typed class mana (UI, not a rule)",
+      "LEVELS": "the rows of the own circle table, levels 1..20 like the class tables (UI, not a rule)",
+      "TOP_CIRCLE": "the spin box range of a circle, circles 0-9 (UI, not a rule)",
+      "TABLE_COLS": "the columns of the own circle table grid (UI, not a rule)",
+      "PERCENT": "the default damage percent of an own metamagic = no change (percent arithmetic)"
     },
     "wp/ui/tab_settings.py": {
       "COMBO_CHARS": "a settings combo box shows about 10 characters (UI, not a rule)"
@@ -318,6 +324,18 @@
   "inline": {
     "wp/commands/journal.py": {
       "2": "depth of the short journal parameters"
+    },
+    "wp/app/spell_data.py": {
+      "100": "percent arithmetic (metamagic damage percent, 100 = no change)"
+    },
+    "wp/catalog/feats_catalog.py": {
+      "100": "percent arithmetic (metamagic damage percent, 100 = no change)"
+    },
+    "wp/commands/container_cmds.py": {
+      "100": "percent arithmetic (metamagic damage percent, 100 = no change)"
+    },
+    "wp/ui/tab_spells.py": {
+      "100": "percent arithmetic (metamagic damage percent, 100 = no change)"
     },
     "wp/core/damage.py": {
       "100": "percent arithmetic"

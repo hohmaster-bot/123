@@ -18,7 +18,7 @@ from wp.core.rest import Charge
 from wp.core.skills import Skill
 from wp.core.statuses import NegativeTraits
 from wp.core.weapons import Pick, Weapon
-from wp.model.class_types import ClassInfo, ClassNumber, QualificationAbility, SpellDamage
+from wp.model.class_types import ClassInfo, ClassNumber, Metamagic, QualificationAbility, SpellDamage
 from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
 from wp.model.training_taken import TrainingTaken
@@ -331,6 +331,7 @@ class Feat:
     choice: str = ""                   # package 48: the pick (a skill name): effects "skill:@choice" aim at it
     choice_tier: str = ""              # package 49 (Q365): the tier the chosen skill counts as ("specialized")
     actives: Tuple[Any, ...] = ()      # package 49 (D-C3): ClassActive panel buttons (wp/model/class_types.py)
+    metamagic: Optional[Metamagic] = None   # package 54 (owner decision 3): a metamagic feat (cast with it)
 
 
 @dataclass(frozen=True)

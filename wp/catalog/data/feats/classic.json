@@ -1,0 +1,139 @@
+{
+ "kind": "feats",
+ "format": 1,
+ "title": "Feats: metamagic (Pathfinder 1e, OGL; package 54)",
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "licence": "Open Game License 1.0a (Open Game Content): the feat names and circle increases of the Pathfinder Roleplaying Game Core Rulebook"
+ },
+ "source": {
+  "id": "classic",
+  "name": "Pathfinder 1e (OGL)",
+  "name_i18n": {
+   "en": "Pathfinder 1e (OGL)"
+  }
+ },
+ "entries": [
+  {
+   "id": "empower_spell",
+   "name": "Усилить заклинание",
+   "sample": false,
+   "name_en": "Empower Spell",
+   "module": "classic",
+   "desc": "Метамагия (Pathfinder 1e, Empower Spell): +2 круга. Все переменные числовые эффекты заклинания (урон, лечение, число целей) увеличиваются в полтора раза.",
+   "metamagic": {
+    "name": "Усилить заклинание",
+    "circle_up": 2,
+    "effect": "Все переменные числовые эффекты заклинания (урон, лечение, число целей) увеличиваются в полтора раза.",
+    "damage_percent": 150
+   }
+  },
+  {
+   "id": "maximize_spell",
+   "name": "Максимизировать заклинание",
+   "sample": false,
+   "name_en": "Maximize Spell",
+   "module": "classic",
+   "desc": "Метамагия (Pathfinder 1e, Maximize Spell): +3 круга. Все переменные числовые эффекты заклинания максимальны (кубы урона не бросаются).",
+   "metamagic": {
+    "name": "Максимизировать заклинание",
+    "circle_up": 3,
+    "effect": "Все переменные числовые эффекты заклинания максимальны (кубы урона не бросаются).",
+    "damage_max": true
+   }
+  },
+  {
+   "id": "extend_spell",
+   "name": "Продлить заклинание",
+   "sample": false,
+   "name_en": "Extend Spell",
+   "module": "classic",
+   "desc": "Метамагия (Pathfinder 1e, Extend Spell): +1 круг. Длительность заклинания удваивается (мгновенные, постоянные и на концентрацию не продлеваются).",
+   "metamagic": {
+    "name": "Продлить заклинание",
+    "circle_up": 1,
+    "effect": "Длительность заклинания удваивается (мгновенные, постоянные и на концентрацию не продлеваются)."
+   }
+  },
+  {
+   "id": "quicken_spell",
+   "name": "Ускоренное заклинание",
+   "sample": false,
+   "name_en": "Quicken Spell",
+   "module": "classic",
+   "desc": "Метамагия (Pathfinder 1e, Quicken Spell): +4 круга. Заклинание произносится быстрым действием.",
+   "metamagic": {
+    "name": "Ускоренное заклинание",
+    "circle_up": 4,
+    "effect": "Заклинание произносится быстрым действием."
+   }
+  },
+  {
+   "id": "silent_spell",
+   "name": "Безмолвное заклинание",
+   "sample": false,
+   "name_en": "Silent Spell",
+   "module": "classic",
+   "desc": "Метамагия (Pathfinder 1e, Silent Spell): +1 круг. Заклинание произносится без вербального компонента.",
+   "metamagic": {
+    "name": "Безмолвное заклинание",
+    "circle_up": 1,
+    "effect": "Заклинание произносится без вербального компонента."
+   }
+  },
+  {
+   "id": "still_spell",
+   "name": "Неподвижное заклинание",
+   "sample": false,
+   "name_en": "Still Spell",
+   "module": "classic",
+   "desc": "Метамагия (Pathfinder 1e, Still Spell): +1 круг. Заклинание произносится без соматического компонента.",
+   "metamagic": {
+    "name": "Неподвижное заклинание",
+    "circle_up": 1,
+    "effect": "Заклинание произносится без соматического компонента."
+   }
+  },
+  {
+   "id": "enlarge_spell",
+   "name": "Увеличить дальность заклинания",
+   "sample": false,
+   "name_en": "Enlarge Spell",
+   "module": "classic",
+   "desc": "Метамагия (Pathfinder 1e, Enlarge Spell): +1 круг. Дальность заклинания (близкая, средняя или дальняя) удваивается.",
+   "metamagic": {
+    "name": "Увеличить дальность заклинания",
+    "circle_up": 1,
+    "effect": "Дальность заклинания (близкая, средняя или дальняя) удваивается."
+   }
+  },
+  {
+   "id": "widen_spell",
+   "name": "Расширить заклинание",
+   "sample": false,
+   "name_en": "Widen Spell",
+   "module": "classic",
+   "desc": "Метамагия (Pathfinder 1e, Widen Spell): +3 круга. Площадь заклинания (взрыв, излучение, линия, распространение) удваивается.",
+   "metamagic": {
+    "name": "Расширить заклинание",
+    "circle_up": 3,
+    "effect": "Площадь заклинания (взрыв, излучение, линия, распространение) удваивается."
+   }
+  },
+  {
+   "id": "heighten_spell",
+   "name": "Повысить круг заклинания",
+   "sample": false,
+   "name_en": "Heighten Spell",
+   "module": "classic",
+   "desc": "Метамагия (Pathfinder 1e, Heighten Spell): круг заклинания выше на выбранное число (до 9-го круга). Заклинание считается заклинанием более высокого круга (до 9-го): КС, пробивание и все зависящие от круга эффекты как у этого круга.",
+   "metamagic": {
+    "name": "Повысить круг заклинания",
+    "circle_up": 1,
+    "effect": "Заклинание считается заклинанием более высокого круга (до 9-го): КС, пробивание и все зависящие от круга эффекты как у этого круга.",
+    "circle_up_max": 9
+   }
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 """Feat catalog shipped as data (RULES/catalog.md, training.md).
 
-Default feats live in the catalog file wp/catalog/data/feats.json (kind "feats", package 18). A feat copied into a
+Default feats live in the catalog folder wp/catalog/data/feats/ (kind "feats", package 18; package 54: core.json +
+classic.json = the PF1e metamagic feats). A feat copied into a
 sheet keeps its flags (e.g. "finesse": attacks with finesse weapons may use Dex).
 Feat price: entered by the author, default 200 (training.md); only source
 "training" spends training points.
@@ -9,13 +10,14 @@ import io
 import json
 import os
 from dataclasses import dataclass, replace
-from typing import Tuple
+from typing import Optional, Tuple
 
 from wp.catalog import store as cs
 from wp.core import rerolls as rr
 from wp.core.effects import Effect
 from wp.core.rerolls import Reroll
 from wp.core.formula import validate as validate_formula
+from wp.model.class_types import Metamagic
 from wp.rules_data import rules as rd
 
 KIND = "feats"
@@ -36,6 +38,7 @@ class FeatTemplate:
     granted_maneuvers: Tuple[str, ...] = ()
     is_stance: bool = False
     rerolls: Tuple[Reroll, ...] = ()   # package 38: reroll charges the feat grants
+    metamagic: Optional[Metamagic] = None   # package 54: a metamagic feat (copied to the sheet feat)
 
 
 @dataclass(frozen=True)
@@ -66,6 +69,24 @@ def _effect(d):
     return e
 
 
+METAMAGIC_KEYS = ("name", "circle_up", "circle_up_max", "effect", "damage_percent", "damage_max")
+
+
+def metamagic(d):
+    """Package 54: the metamagic of a catalog feat ({"circle_up": 2, "effect": ..., "damage_percent": 150}) or None."""
+    if not d:
+        return None
+    unknown = set(d) - set(METAMAGIC_KEYS)
+    if unknown:
+        raise ValueError("unknown metamagic fields in the feat catalog: %s" % ", ".join(sorted(unknown)))
+    m = Metamagic(name=str(d.get("name", "")), circle_up=int(d.get("circle_up", 1)),
+                  circle_up_max=int(d.get("circle_up_max", 0)), effect=str(d.get("effect", "")),
+                  damage_percent=int(d.get("damage_percent", 100)), damage_max=bool(d.get("damage_max", False)))
+    if m.circle_up < 0 or m.damage_percent < 0:
+        raise ValueError("metamagic numbers cannot be negative")
+    return m
+
+
 def from_entries(entries):
     out = tuple(FeatTemplate(fid=f["id"], name=f["name"], name_en=f.get("name_en", ""),
                              desc=f.get("desc", ""), cost=int(f.get("cost", int(DEFAULT_COST))),
@@ -73,7 +94,8 @@ def from_entries(entries):
                              effects=tuple(_effect(e) for e in f.get("effects", ())),
                              granted_maneuvers=tuple(f.get("granted_maneuvers", ())),
                              is_stance=bool(f.get("is_stance", False)),
-                             rerolls=rr.from_data(f.get("rerolls"))) for f in entries)
+                             rerolls=rr.from_data(f.get("rerolls")),
+                             metamagic=metamagic(f.get("metamagic"))) for f in entries)
     ids = [t.fid for t in out]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate feat ids in the catalog file")

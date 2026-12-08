@@ -19,6 +19,7 @@ from wp.model import restores as rst
 from wp.model import usage as us
 from wp.model import spell_view as sv
 from wp.model import rule_set
+from wp.rules_data import rules as rd
 
 
 def _negative_hp(before, after):
@@ -93,31 +94,41 @@ def _cantrip_charge(ch, circle, from_item):
 
 
 ARMOR_FREE = "spell_armor_penalty_free"     # package 53 (Q383): Magiya v dospekhah
-SHORT_WARNING = "cast_short"                 # package 53: the cast had not enough mana / no slot (warn, never block)
-WARNINGS = (SHORT_WARNING,)
+WARNINGS = ()                                # package 54: the short cast warning (cast_short) is gone (refused)
 
 
-def _payable(state, cost):
-    """Package 53 (owner: "warns (never blocks)"): the part of the cost the character can pay and what is missing.
-    Mana short: the mana goes to 0; no slot of the circle: no slot is spent. What the missing part should cost is an
-    open question (Q392): nothing more is taken. Returns (cost to pay, {"mana": missing, "slot": circle} or {})."""
-    if mg.can_pay(state, cost):
-        return cost, {}
-    short = {}
-    mana = min(cost.mana, max(0, state.mana.current))
-    if mana < cost.mana:
-        short["mana"] = cost.mana - mana
-    slot = cost.slot_circle
-    if slot is not None:
-        p = state.slots.get(slot)
+def _refuse_short(state, cost):
+    """Package 54 (owner decision 2, the owner's exception to "warn, never block": "Esli many ne hvataet, kast nevozmozhno
+    ispol'zovat'. Dolzhno pisat' <<ne hvataet many>>"; package 53 "warn and spend to 0" reverted, Q392 closed): a cast
+    the character cannot pay is refused, nothing is spent."""
+    if state.mana.current < cost.mana:
+        raise CommandError("not enough mana: need %d, have %d" % (cost.mana, state.mana.current), "not_enough_mana",
+                           values=(cost.mana, max(0, state.mana.current)))
+    if cost.slot_circle is not None:
+        p = state.slots.get(cost.slot_circle)
         if p is None or p.current < 1:
-            short["slot"], slot = slot, None
-    return replace(cost, mana=mana, slot_circle=slot), short
+            raise CommandError("no slot of circle %d" % cost.slot_circle, "no_slot_circle",
+                               values=(cost.slot_circle,))
+
+
+def _metamagic(ch, fid, up):
+    """Package 54 (owner decision 3): the metamagic feat and the circles it adds (a Heighten-like feat: the chosen
+    rise between its circle_up and circle_up_max). Refused: no such feat / no metamagic / a rise out of its range."""
+    f = next((x for x in ch.feats if x.fid == fid), None)
+    m = getattr(f, "metamagic", None)
+    if m is None:
+        raise CommandError("no metamagic feat %r" % (fid,), "no_metamagic", values=(fid,))
+    top = max(int(m.circle_up), int(m.circle_up_max))
+    n = int(m.circle_up) if up is None else int(up)
+    if not int(m.circle_up) <= n <= top:
+        raise CommandError("metamagic rise must be %d..%d" % (m.circle_up, top), "out_of_range",
+                           values=(n, m.circle_up, top))
+    return n
 
 
 @command
 def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, from_item=False,
-               overload=None, penalty_balance=0, spid=""):
+               overload=None, penalty_balance=0, spid="", metamagic="", metamagic_up=None):
     """Cast: mana/slot, balance, overload (formula or typed value), concentration DC.
     mana_cost None = the circle table (magic.CIRCLE_MANA). Mage, circle 1+: the armor spell penalty
     (spell_view) is added; penalty_balance = the part of it paid with balance (the rest with mana).
@@ -125,7 +136,11 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     Package 51: spid = a spell of the character (its circle is cast; the journal names it); circle 0 spends the class
     cantrip charge (refused at 0). Package 53 (owner, Q383 was wrong): an effect "spell_armor_penalty_free" > 0 (Magiya
     v dospekhah, in the focus armor) removes only the extra cost of the armor (the armor spell penalty); the normal
-    circle cost (mana / slot and balance) is paid as usual."""
+    circle cost (mana / slot and balance) is paid as usual.
+    Package 54 (owner decision 3): metamagic = a metamagic feat id: the spell is cast metamagic_up (default: the feat's
+    circle_up) circles higher, its mana cost + magic.metamagic_mana_per_circle per circle (RULES/spells.md
+    "Metamagic"); a slot caster spends a slot of the raised circle; the mana level limit applies to the raised cost.
+    Decision 2: not enough mana / no slot = refused, nothing spent ("Ne hvataet many" with the numbers)."""
     if spid:
         sp = next((s for s in ch.spells if s.spid == spid), None)
         if sp is None:
@@ -136,6 +151,15 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     if not mg.valid_circle(circle):
         raise CommandError("circle must be 0..%d" % mg.CIRCLES[-1], "circle_out_of_range", values=(mg.CIRCLES[-1],),
                            circle=circle)
+    up = 0
+    if metamagic:
+        up = _metamagic(ch, metamagic, metamagic_up)
+        per = int(rd.const("magic.metamagic_mana_per_circle", ch))
+        mana_cost = (mg.circle_mana(circle) if mana_cost is None else int(mana_cost)) + up * per
+        circle = int(circle) + up
+        if not mg.valid_circle(circle):
+            raise CommandError("circle must be 0..%d" % mg.CIRCLES[-1], "circle_out_of_range",
+                               values=(mg.CIRCLES[-1],), circle=circle)
     why = blk.action_block_reasons(ch, "spell_cast")
     if why:
         raise CommandError("casting is blocked by %s" % ", ".join(why), "casting_blocked", values=", ".join(why))
@@ -160,8 +184,7 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
                         circle0_slots=c0.max if c0 else 0, from_item=from_item, overload=overload,
                         extra_mana=extra - pb, extra_balance=pb)
     cost = replace(cost, overload=max(0, cost.overload + stg.value(ch, "spell_overload")))   # package 17
-    full = cost
-    cost, short = _payable(bridge.to_caster(ch), cost)    # package 53: not enough mana / slot warns, never blocks
+    _refuse_short(bridge.to_caster(ch), cost)           # package 54 (owner decision 2): refused, nothing spent
     paid, left = _cantrip_charge(ch, circle, from_item)
     state, res = mg.cast(bridge.to_caster(paid), cost)
     new = bridge.from_caster(paid, state)
@@ -171,11 +194,10 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
         (spid + " ") if spid else "", circle, cost.mana, cost.balance, cost.overload)
     if res.concentration_dc:
         summary += ", concentration DC %d" % res.concentration_dc
-    info = {"cost": full, "paid": cost, "result": res, "penalty": extra}
-    if short:
-        info["short"] = short
-        info["warnings"] = (SHORT_WARNING,)
-        summary += ", not enough: mana %d, slot %s" % (short.get("mana", 0), short.get("slot", "-"))
+    info = {"cost": cost, "paid": cost, "result": res, "penalty": extra, "circle": circle}
+    if metamagic:
+        info["metamagic"] = {"fid": metamagic, "up": up}
+        summary += ", metamagic %s +%d" % (metamagic, up)
     if left is not None:
         info["cantrips_left"] = left
     return commit(new, "cast_spell", summary, info)

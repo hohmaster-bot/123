@@ -85,6 +85,25 @@ def school_of(row):
     return "%s (%s)" % (s, sub) if sub else s
 
 
+# package 54 (owner decision 6): the damage of a few classic spells as data (dice per caster levels, cap, type); the
+# other spells keep their damage in the text (set it with Edit)
+DAMAGE = {
+    "Fireball": [{"dice_count": "0", "die_size": 6, "dice_per": 1, "per_levels": 1, "dice_cap": 10,
+                  "damage_type": "fire", "area": "burst", "save": "ref"}],
+    "Lightning Bolt": [{"dice_count": "0", "die_size": 6, "dice_per": 1, "per_levels": 1, "dice_cap": 10,
+                        "damage_type": "lightning", "area": "line", "save": "ref"}],
+    "Cone of Cold": [{"dice_count": "0", "die_size": 6, "dice_per": 1, "per_levels": 1, "dice_cap": 15,
+                      "damage_type": "cold", "area": "cone", "save": "ref"}],
+    "Burning Hands": [{"dice_count": "0", "die_size": 4, "dice_per": 1, "per_levels": 1, "dice_cap": 5,
+                       "damage_type": "fire", "area": "cone", "save": "ref"}],
+    "Shocking Grasp": [{"dice_count": "0", "die_size": 6, "dice_per": 1, "per_levels": 1, "dice_cap": 5,
+                        "damage_type": "lightning", "area": "single", "save": "none"}],
+    "Magic Missile": [{"dice_count": "min(1 + (level - 1) / 2, 5)", "die_size": 4,
+                       "flat": "min(1 + (level - 1) / 2, 5)", "damage_type": "force", "area": "single",
+                       "save": "none"}],
+}
+
+
 def entry(row, taken):
     circle = circle_of(row)
     if circle is None or circle > MAX_CIRCLE:
@@ -97,6 +116,8 @@ def entry(row, taken):
         e[key] = clean(row.get(col))
     area = clean(row.get("area")) or clean(row.get("effect"))
     e["area"] = area
+    if name in DAMAGE:
+        e["damage"] = DAMAGE[name]
     return e
 
 

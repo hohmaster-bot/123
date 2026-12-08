@@ -1581,7 +1581,19 @@
    "save": "Reflex half",
    "sr": "yes",
    "book": "PFRPG Core",
-   "area": "cone-shaped burst"
+   "area": "cone-shaped burst",
+   "damage": [
+    {
+     "dice_count": "0",
+     "die_size": 4,
+     "dice_per": 1,
+     "per_levels": 1,
+     "dice_cap": 5,
+     "damage_type": "fire",
+     "area": "cone",
+     "save": "ref"
+    }
+   ]
   },
   {
    "id": "call_lightning",
@@ -2419,7 +2431,19 @@
    "save": "Reflex half",
    "sr": "yes",
    "book": "PFRPG Core",
-   "area": "cone-shaped burst"
+   "area": "cone-shaped burst",
+   "damage": [
+    {
+     "dice_count": "0",
+     "die_size": 6,
+     "dice_per": 1,
+     "per_levels": 1,
+     "dice_cap": 15,
+     "damage_type": "cold",
+     "area": "cone",
+     "save": "ref"
+    }
+   ]
   },
   {
    "id": "confusion",
@@ -5750,7 +5774,19 @@
    "save": "Reflex half",
    "sr": "yes",
    "book": "PFRPG Core",
-   "area": "20-ft.-radius spread"
+   "area": "20-ft.-radius spread",
+   "damage": [
+    {
+     "dice_count": "0",
+     "die_size": 6,
+     "dice_per": 1,
+     "per_levels": 1,
+     "dice_cap": 10,
+     "damage_type": "fire",
+     "area": "burst",
+     "save": "ref"
+    }
+   ]
   },
   {
    "id": "flame_arrow",
@@ -8592,7 +8628,19 @@
    "save": "Reflex half",
    "sr": "yes",
    "book": "PFRPG Core",
-   "area": "120-ft. line"
+   "area": "120-ft. line",
+   "damage": [
+    {
+     "dice_count": "0",
+     "die_size": 6,
+     "dice_per": 1,
+     "per_levels": 1,
+     "dice_cap": 10,
+     "damage_type": "lightning",
+     "area": "line",
+     "save": "ref"
+    }
+   ]
   },
   {
    "id": "limited_wish",
@@ -9224,7 +9272,17 @@
    "save": "none",
    "sr": "yes",
    "book": "PFRPG Core",
-   "area": ""
+   "area": "",
+   "damage": [
+    {
+     "dice_count": "min(1 + (level - 1) / 2, 5)",
+     "die_size": 4,
+     "flat": "min(1 + (level - 1) / 2, 5)",
+     "damage_type": "force",
+     "area": "single",
+     "save": "none"
+    }
+   ]
   },
   {
    "id": "magic_mouth",
@@ -13304,7 +13362,19 @@
    "save": "none",
    "sr": "yes",
    "book": "PFRPG Core",
-   "area": ""
+   "area": "",
+   "damage": [
+    {
+     "dice_count": "0",
+     "die_size": 6,
+     "dice_per": 1,
+     "per_levels": 1,
+     "dice_cap": 5,
+     "damage_type": "lightning",
+     "area": "single",
+     "save": "none"
+    }
+   ]
   },
   {
    "id": "shout",

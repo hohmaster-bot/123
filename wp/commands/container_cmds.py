@@ -108,7 +108,7 @@ def item_usable(it):
 
 @command
 def add_own_ability(ch, title="", text="", mode="permanent", charges_max=0, recharge="manual", number_name="",
-                    number_formula=""):
+                    number_formula="", metamagic_circles=0, metamagic_effect="", metamagic_damage_percent=100):
     title = str(title).strip()
     if not title:
         raise CommandError("an ability needs a name", "name_required")
@@ -138,7 +138,14 @@ def add_own_ability(ch, title="", text="", mode="permanent", charges_max=0, rech
         statuses = ch.statuses + (Status(name=title, sid=sid, active=False, source="feat:" + fid,
                                          note=str(text)),)
         brought = ("statuses:" + sid,)
+    meta = None
+    if int(metamagic_circles or 0) > 0:      # package 54 (owner decision 3): the player's own metamagic feat
+        from wp.model.class_types import Metamagic
+        if int(metamagic_damage_percent) < 0:
+            raise CommandError("damage percent below 0", "out_of_range", values=(metamagic_damage_percent, 0, None))
+        meta = Metamagic(name=title, circle_up=int(metamagic_circles), effect=str(metamagic_effect or ""),
+                         damage_percent=int(metamagic_damage_percent))
     feat = Feat(fid=fid, title=title, source=OWN, text=str(text), usage=usage, numbers=numbers, actives=actives,
-                brought=brought)
+                brought=brought, metamagic=meta)
     new = replace(ch, feats=ch.feats + (feat,), statuses=statuses)
     return commit(new, "add_own_ability", "%s added" % title, {"fid": fid})

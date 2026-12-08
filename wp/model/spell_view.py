@@ -9,7 +9,9 @@ Computed on read (D6).
 - Mana casters: the extra cost is added to every mana spell (circle 1+), paid in any mix of mana and
   balance. Mana level = the character's level (package 10, Q49): one spell (its cost + the armor
   penalty) can cost at most that much mana; above it the spell cannot be cast (clear refusal).
-- Failure chance: slot casters always have it; mana casters only when the chance is > 0.
+- Failure chance: slot (divine) casters only; package 54 (owner decision 4: "Mehanika dospeha dlya arkannyh magov
+  (mana) - povyshaet stoimost' v mane dlya zakla. A dlya bozhestvennyh daet shans. ... u nego net shansa provala. V
+  dospehe ili bez."): a mana caster NEVER has the failure chance, only the extra mana cost (Q389 closed).
   The program rolls no dice: the player reports the roll (command resolve_spell_failure).
 - Failure mode: "cancel" (the spell is not cast) or "zero_balance" (the spell works, balance -> 0
   as an extra cost). Default: divine casters (Character.divine_slots) zero_balance, others cancel.
@@ -57,10 +59,7 @@ def failure_pct_raw(ch):
 
 def failure_applies(ch):
     from wp.model import rule_set              # Godbound: a slot caster casts as a mage (package 47)
-    caster = rule_set.caster(ch)
-    if caster == mg.SLOTS:
-        return True
-    return caster == mg.MAGE and failure_pct_raw(ch) > 0
+    return rule_set.caster(ch) == mg.SLOTS     # package 54 (owner decision 4): mana casters never
 
 
 def failure_mode(ch):

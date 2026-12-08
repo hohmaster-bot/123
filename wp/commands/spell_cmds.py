@@ -3,7 +3,8 @@ learn_spell and buy_spell_upgrade. Only source "training" spends training points
 Package 51 (owner Q377: "Klem poluchaet v svoyu knigu ODNO zaklinanie maks. kruga za to, chto vzyal sebe
 professionalizm. Ono nichego ne stoilo (300 za professionalizm uplacheno)."): learn_spell source "professionalism" is free, one per
 professionalism purchase; when none is left the spell is still learned with the warning prof_spell_none_left (warn,
-never block). The max circle is not checked (the max circle number waits for Q366)."""
+never block). Package 54 (Q366): a spell above the max circle of the class progression warns (spell_above_max_circle),
+never refused; the professionalism spell "of the max circle" too."""
 from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
@@ -47,6 +48,17 @@ def prof_spells_left(ch):
     return int(ch.professionalism) - sum(1 for s in ch.spells if s.source == PROFESSIONALISM)
 
 
+ABOVE_MAX = "spell_above_max_circle"
+WARNINGS = (ABOVE_MAX,)
+
+
+def circle_warnings(ch, circle):
+    """("spell_above_max_circle",) when the circle is above the max circle of the class progression, else ()."""
+    from wp.model import classes as klass
+    top = klass.max_circle(ch)
+    return (ABOVE_MAX,) if top is not None and int(circle) > top else ()
+
+
 @command
 def learn_spell(ch, name="", circle=1, discount=None, source=tr.TRAINING):
     """New spell = 20 + 10 * circle^2; discount=True for classes with a book or learning from a teacher or a scroll:
@@ -62,6 +74,7 @@ def learn_spell(ch, name="", circle=1, discount=None, source=tr.TRAINING):
             warnings = ("prof_spell_none_left",)
     else:
         cost = new_spell_price(ch, circle, discount)
+    warnings += circle_warnings(ch, circle)
     sp = Spell(ids.make_id(name, (s.spid for s in ch.spells)), name, int(circle), source, cost)
     new = replace(ch, spells=ch.spells + (sp,), training=_pay(ch, cost, source))
     info = {"cost": cost, "spid": sp.spid}
@@ -119,6 +132,9 @@ def _component(d):
     from wp.rules_data import rules as rd
     d = d if isinstance(d, SpellDamage) else SpellDamage(**{k: (str(v) if k in ("dice_count", "flat", "range") else v)
                                                              for k, v in dict(d).items()})
+    if int(d.dice_per) < 0 or int(d.per_levels) < 1 or int(d.dice_cap) < 0:
+        raise CommandError("dice per levels: per >= 0, levels >= 1, cap >= 0", "invalid_value",
+                           values=("dice_per",))
     if d.damage_type not in _damage_types():
         raise CommandError("unknown damage type %r" % (d.damage_type,), "unknown_damage_type", values=(d.damage_type,))
     if d.area not in rd.const("spells.areas"):
@@ -133,6 +149,11 @@ def _component(d):
         except fm.FormulaError as e:
             raise CommandError("bad formula %r: %s" % (text, e), "bad_effect_formula", values=(str(e),))
     return d
+
+
+def damage_component(d):
+    """A checked SpellDamage from a dict / record (the catalog Buy, set_spell_damage)."""
+    return _component(d)
 
 
 @command
