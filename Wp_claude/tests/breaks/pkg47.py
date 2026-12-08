@@ -27,7 +27,7 @@ ENTRIES = [
     dict(id="p47-gb-data-slots", file=MD, old='"target": "switch:slots",\n     "value": 0,\n     "note": "forbidden"',
          new='"target": "switch:slots",\n     "value": 0,\n     "note": "allowed"', suites=M1,
          rule="Godbound forbids slots (data)"),
-    dict(id="p47-gb-caster", file=RS, old="    if ch.caster == mg.SLOTS and value(ch, \"slot_casting\") == \"mana\":\n        return mg.MAGE\n",
+    dict(id="p47-gb-caster", file=RS, old="    if base == mg.SLOTS and value(ch, \"slot_casting\") == \"mana\":\n        return mg.MAGE\n",
          new="    if False:\n        return mg.MAGE\n", suites=M1,
          rule="owner Godbound: slot casters use mana and cast by the mage rules"),
     dict(id="p47-gb-hidden", file="wp/model/sheet_numbers.py",
