@@ -30,11 +30,20 @@ OVERLOAD_LOW = "active_overload_low"
 
 
 @command
-def use_active(ch, fid="", aid=""):
+def use_active(ch, fid="", aid="", asked=None):
+    """Package 55 (owner, Dozhd' magii): asked = the enemy-side number the player typed for an active with "ask"
+    (None = 0); info "asked" = (base number, asked, total) ("krug N + uyazvimosti"). Negative is refused."""
     f, a = ac.find(ch, fid, aid)
     if a is None:
         raise CommandError("no active %r of %r" % (aid, fid), "not_found", values=("actives", "%s/%s" % (fid, aid)))
     new, info = ch, {}
+    if getattr(a, "ask", ""):
+        n = int(asked or 0)
+        if n < 0:
+            raise CommandError("the typed number cannot be negative", "out_of_range", values=(n, 0, None), min=0)
+        base = ac.asked_base(ch, a)
+        value = int(base[1]) if base is not None else 0
+        info["asked"] = (value, n, value + n)
     if a.min_overload:                         # package 54 (Q366): the overload condition warns, never blocks
         from wp.model import class_view as cv
         need = cv.formula_value(ch, a.min_overload)

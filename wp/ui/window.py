@@ -31,6 +31,7 @@ ALL = "all"
 ADAPT_STEPS = ("normal", "gaps", "captions", "details")   # then the scroll (UI_WISHES point 12)
 GAP_DIVISOR = 2                        # the small window halves the gaps (UI, not a rule)
 EXPAND_GAPS = 4                        # gaps kept around an expanded tab (UI, not a rule)
+ASK_INT_MAX = 1000                     # the number prompt range (an input limit, not a rule)
 TABS = "tabs"
 
 
@@ -399,6 +400,16 @@ class MainWindow(QMainWindow):
         from PySide6.QtWidgets import QInputDialog
         text, ok = QInputDialog.getText(self, title, label)
         return text if ok else ""
+
+    def ask_int(self, title, label, default=0):
+        """Package 55: a number prompt (an enemy-side number: the vulnerabilities of the target); None when closed;
+        tests set answer_int."""
+        self.messages.append(label)
+        if self.quiet:
+            return getattr(self, "answer_int", default)
+        from PySide6.QtWidgets import QInputDialog
+        n, ok = QInputDialog.getInt(self, title, label, int(default), 0, ASK_INT_MAX)
+        return n if ok else None
 
     def ask_choice(self, text, choices):
         """Package 51 (Q379): a question with buttons; choices = ((key, label), ...); returns the key ("" when closed);

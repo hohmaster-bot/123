@@ -283,9 +283,18 @@ def active_tip(tr, hover):
     if hover.get("charges") is not None:
         left, mx = hover["charges"]
         lines.append(tr("actives.charges", left=left, max=mx))
+    if hover.get("ask"):                       # package 55: what the button launches ("krug N + uyazvimosti")
+        base = hover.get("ask_number") or ("", 0)
+        lines.append(tr("actives.launch." + hover["ask"], base=base[1]))
     if hover.get("refused"):
         lines.append(tr("reason." + hover["refused"], values=tuple(hover.get("values", ()))))
     return "\n".join(lines)
+
+
+def ask_label(tr, hover):
+    """Package 55: the prompt of an enemy-side number ("Skol'ko uyazvimostej u celi?") with the base number."""
+    name, value = hover.get("ask_number") or ("", 0)
+    return tr("actives.ask." + hover["ask"], name=name, base=value)
 
 
 class RemindersBlock(_Scroll):
@@ -352,6 +361,28 @@ class RemindersBlock(_Scroll):
             self.list.addWidget(lab)
         self.list.addStretch(1)
 
+    def press_active(self, fid, aid, hover, name):
+        """Package 55 (owner, Dozhd' magii): an active that depends on an enemy-side number asks it first (a number,
+        default 0; closing the prompt cancels); the result line shows "krug N + uyazvimosti V = X"."""
+        params = {"fid": fid, "aid": aid}
+        ask = hover.get("ask")
+        if ask:
+            if self.win is None:
+                return None
+            n = self.win.ask_int(name, ask_label(self.win.tr, hover), 0)
+            if n is None:
+                return None
+            params["asked"] = n
+        r = self.run("use_active", **params)
+        info = getattr(r, "info", None) or {}
+        if r.ok and ask and "asked" in info:
+            base, typed, total = info["asked"]
+            text = self.win.tr("actives.asked." + ask, base=base, asked=typed, total=total)
+            self.message.setText(text)
+            self.message.setVisible(True)
+            self.win.messages.append(text)
+        return r
+
     def _actives(self, tr):
         """Package 49 (D-C3): one button per class ability active; the hover shows its live numbers."""
         self.active_buttons = {}
@@ -361,6 +392,6 @@ class RemindersBlock(_Scroll):
             tip = active_tip(tr, hover)
             b.setToolTip((text + "\n" + tip).strip() if text else tip)
             b.setEnabled(not hover.get("refused"))
-            b.clicked.connect(lambda _=False, f=fid, a=aid: self.run("use_active", fid=f, aid=a))
+            b.clicked.connect(lambda _=False, f=fid, a=aid, h=hover, n=name: self.press_active(f, a, h, n))
             self.active_buttons[(fid, aid)] = b
             self.list.addWidget(b)

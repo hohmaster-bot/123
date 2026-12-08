@@ -49,13 +49,15 @@ def spend_pool(a):
 
 
 def _numbers(ch, f, a):
-    from wp.model import formulas
+    """Package 55 fix: the numbers on the FULL sheet context (class_view.formula_value: max_circle, armor_ac ...);
+    package 54 read them with the short context, so "max_circle" showed 0 on the hover."""
+    from wp.model import class_view as cv
     nums = {n.nid: n for x in ch.feats for n in x.numbers}
     out = []
     for nid in a.hover:
         n = nums.get(nid)
         if n is not None:
-            out.append((n.name, formulas.safe_value(n.formula, ch)))
+            out.append((n.name, cv.formula_value(ch, n.formula)))
     return tuple(out)
 
 
@@ -80,7 +82,18 @@ def hover(ch, f, a):
         REGISTRY["use_active"](ch, fid=f.fid, aid=a.aid)
     except CommandError as err:
         refused, values = err.reason, tuple(err.params.get("values", ()))
-    return {"numbers": _numbers(ch, f, a), "charges": _charges(ch, a), "refused": refused, "values": values}
+    return {"numbers": _numbers(ch, f, a), "charges": _charges(ch, a), "refused": refused, "values": values,
+            "ask": getattr(a, "ask", ""), "ask_number": asked_base(ch, a)}
+
+
+def asked_base(ch, a):
+    """Package 55: (name, value) of the number the typed enemy-side number is added to, or None."""
+    nid = getattr(a, "ask_adds", "")
+    if not nid:
+        return None
+    from wp.model import class_view as cv
+    n = next((n for x in ch.feats for n in x.numbers if n.nid == nid), None)
+    return None if n is None else (n.name, cv.formula_value(ch, n.formula))
 
 
 def rows(ch):
