@@ -10,7 +10,7 @@ cells_of(item, default) -> the rows of the Parameters block (the layout item's o
 No game rule is computed here (the core gives every number; load_category mirrors the core for the UI tests).
 """
 SIGNED = ("attack_melee", "attack_ranged", "initiative", "cmb", "fort", "ref", "will")
-STATS = ("initiative", "cmb", "cmd", "fort", "ref", "will")
+STATS = ("initiative", "cmb", "cmd", "fort", "ref", "will", "fast_healing", "regeneration")   # package 55
 LIGHT, HEAVY, OVER = "light", "heavy", "overload"
 
 

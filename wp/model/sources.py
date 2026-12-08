@@ -21,7 +21,8 @@ from wp.rules_data import rules as rd
 
 RULE, STORED, EFFECT, MANUAL = "rule", "stored", "effect", "manual"
 NUMBERS = ("hp_max", "balance_max", "spirit_max", "mana_max", "temp_hp", "attack_melee", "attack_ranged",
-           "initiative", "cmb", "cmd", "fort", "ref", "will", "speed", "load", "attention", "ot", "pain", "morale")
+           "initiative", "cmb", "cmd", "fort", "ref", "will", "speed", "load", "attention", "ot", "pain", "morale",
+           "fast_healing", "regeneration")      # package 55
 SAVES = ("fort", "ref", "will")
 MANUAL_PREFIX = "source:"
 STATUS = "status:"                     # package 34 part 2: the effects of one buff / status (read-only)
@@ -287,6 +288,12 @@ def _ac(ch, cell):
     return total, rows
 
 
+def _per_tick(ch, number):
+    """Package 55: fast healing / regeneration (HP per zero-initiative tick): the effects aimed at the target."""
+    from wp.model import sheet_targets as stg
+    return stg.value(ch, number), _target_rows(ch, number, number)
+
+
 def _floor(rows, total):
     """A floor of the rules (max(0, ...)) shown as its own row so the rows still add up."""
     diff = total - sum(r["value"] for r in rows if r["counted"])
@@ -295,7 +302,9 @@ def _floor(rows, total):
 
 _BUILD = {"hp_max": _hp, "balance_max": _balance, "spirit_max": _spirit, "mana_max": _mana, "temp_hp": _temp,
           "attack_melee": lambda ch: _attack(ch, "melee"), "attack_ranged": lambda ch: _attack(ch, "ranged"),
-          "speed": _speed, "load": _load, "attention": _attention, "ot": _ot, "pain": _pain, "morale": _morale}
+          "speed": _speed, "load": _load, "attention": _attention, "ot": _ot, "pain": _pain, "morale": _morale,
+          "fast_healing": lambda ch: _per_tick(ch, "fast_healing"),          # package 55
+          "regeneration": lambda ch: _per_tick(ch, "regeneration")}
 
 
 def _status(ch, sid):

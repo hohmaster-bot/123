@@ -19,7 +19,8 @@ TARGETS = {"hp_max": "hp_max", "balance_max": "balance_max", "spirit_max": "spir
            "attack_melee": "attack_melee", "attack_ranged": "attack_ranged", "initiative": "initiative",
            "cmb": "cmb", "cmd": "cmd", "fort": "save:fort", "ref": "save:ref", "will": "save:will",
            "speed": "speed", "load": "load_mod", "attention": "attention_per_cycle",
-           "temp_hp": "temp_hp", "ot": None, "pain": None, "morale": "morale_scale"}
+           "temp_hp": "temp_hp", "ot": None, "pain": None, "morale": "morale_scale",
+           "fast_healing": "fast_healing", "regeneration": "regeneration"}      # package 55
 POOL = "pool:"
 AC = "ac:"
 POOL_TARGET = "pool_max:"

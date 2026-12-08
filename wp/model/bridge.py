@@ -139,12 +139,14 @@ def from_caster(ch, c):
 
 
 def to_tick(ch):
+    from wp.model import sheet_targets as stg      # package 55: fast healing / regeneration of the sheet
     return TickState(vitals=to_vitals(ch), statuses=ch.statuses, overload=ch.overload,
                      balance_regen=dv.balance_regen(ch), negative_state=ch.negative_state,
                      traits=ch.traits, regen_blocked=blk.regen_blocked_by_effect(ch),
                      pools={p.pid: pv.current(ch, p) for p in ch.pools},
                      heal_blocked=blk.restore_blocked(ch, "hp"), hp_regen=ch.rules_settings.hp_regen_per_tick,
-                     overload_enabled=ch.rules_settings.overload_enabled)
+                     overload_enabled=ch.rules_settings.overload_enabled,
+                     fast_healing=stg.value(ch, "fast_healing"), regeneration=stg.value(ch, "regeneration"))
 
 
 def from_tick(ch, t):

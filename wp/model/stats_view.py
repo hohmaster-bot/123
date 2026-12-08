@@ -86,7 +86,15 @@ def cmd(ch):
                          ("bonuses", _typed(ch, bo.CMD))])
 
 
+def per_tick_heal(ch, target):
+    """Package 55: fast healing / regeneration of the sheet (the effect targets of the same name, HP per zero-initiative
+    tick; RULES/resources.md "Zero initiative phase")."""
+    from wp.model import sheet_targets as stg
+    return _stat(target, [("bonuses", stg.value(ch, target))])
+
+
 def view(ch):
     out = dict(saves(ch))
-    out.update(initiative=initiative(ch), cmb=cmb(ch), cmd=cmd(ch))
+    out.update(initiative=initiative(ch), cmb=cmb(ch), cmd=cmd(ch), fast_healing=per_tick_heal(ch, "fast_healing"),
+               regeneration=per_tick_heal(ch, "regeneration"))
     return out

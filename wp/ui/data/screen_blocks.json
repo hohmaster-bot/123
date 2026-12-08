@@ -92,7 +92,9 @@
  "second_strip": [
   "temp_hp",
   "attention",
-  "initiative"
+  "initiative",
+  "fast_healing",
+  "regeneration"
  ],
  "layout_grid": 10
 }

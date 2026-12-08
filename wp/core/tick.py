@@ -8,7 +8,12 @@ After everyone acted:
      owner's second example needs the overflow first). All orders are tried up to MAX_ORDER_ITEMS items, beyond that a
      greedy order (damages ascending, the regen tried at every place); a status with damage dice (per_tick_dice,
      package 44 P3) rolls them ONCE here (wp/core/dice.py) and the roll joins its fixed per_tick_hp as one damage item;
-  3. heals per tick and the rule switch hp_regen_per_tick, after the damage (no heal wasted at full HP).
+  3. heals per tick (heal statuses per_tick_hp > 0, the rule switch hp_regen_per_tick, and package 55: fast healing
+     and regeneration, the effect targets fast_healing / regeneration of the sheet): owner rule "in the order best
+     for the player with respect to OT": BOTH orders are computed (A: all heals after the balance items; B: all heals
+     before them, so a creature healed to HP >= 0 is no longer losing the dying / resting HP) and the one with the
+     smaller OT, then pain, then the higher balance, then the higher HP wins; a tie keeps A (no heal wasted at full
+     HP). RULES/resources.md "Zero initiative phase", assumption Q398.
 Overload counts down by 1 per tick after the regen check.
 """
 import itertools
@@ -38,6 +43,8 @@ class TickState:
     heal_blocked: bool = False         # block_restore hp: no HP restore in this tick (package 14 F)
     hp_regen: int = 0                  # rule switch hp_regen_per_tick (package 14 G)
     overload_enabled: bool = True      # rule switch: False -> the overload never blocks regen (package 14 G)
+    fast_healing: int = 0              # package 55: effect target fast_healing (HP per tick)
+    regeneration: int = 0              # package 55: effect target regeneration (HP per tick)
 
 
 @dataclass(frozen=True)
@@ -51,6 +58,7 @@ class TickReport:
     cap_hits: int = 0                  # flagged DoT hits that reached HP (balance cap homerule)
     acted: Tuple[int, ...] = ()        # indexes of the statuses that acted in this tick (package 14 F)
     rolls: Tuple[str, ...] = ()        # the damage dice rolled in this tick, one line each (package 44 P3)
+    heal_first: bool = False           # package 55: the heals went BEFORE the balance items (order B was better)
 
 
 def zero_initiative(state, reductions=None):
@@ -76,26 +84,56 @@ def zero_initiative(state, reductions=None):
         if amount > 0:
             items.append(("dot", amount, s))
     loss = hp_loss_per_tick(state.negative_state, state.traits)
-    if loss > 0 and _hp_after(v0, items, acting, state, reductions) < 0:
-        items.append(("loss", loss, None))
-    v, dot, cap_hits, gained = _best(v0, items, reductions)
+    heal = heal_total(acting, state)
+    after = _heals_after(v0, items, loss, heal, reductions)
+    first = _heals_first(v0, items, loss, heal, reductions) if heal > 0 else None
+    use_first = first is not None and _order_key(first[0]) < _order_key(after[0])
+    v, dot, cap_hits, gained, healed = first if use_first else after
     steps.append("balance")
-    healed = 0
-    for s in acting:
-        if s.per_tick_hp > 0 and not state.heal_blocked:
-            before = v.hp.current
-            v = replace(v, hp=restore(v.hp, s.per_tick_hp))
-            healed += v.hp.current - before
-    if state.hp_regen > 0 and not state.heal_blocked:   # rule switch hp_regen_per_tick (package 14 G)
-        before = v.hp.current
-        v = replace(v, hp=restore(v.hp, state.hp_regen))
-        healed += v.hp.current - before
     steps.append("dot")
 
     new = replace(state, vitals=v, statuses=new_statuses, overload=overload, pools=pools)
     return new, TickReport(steps=tuple(steps), expired=expired, balance_gained=gained,
                            regen_blocked=blocked, dot_damage=dot, healed=healed, cap_hits=cap_hits, acted=acted,
-                           rolls=tuple(dc.line(acting[i].sid or acting[i].name, r) for i, r in sorted(rolled.items())))
+                           rolls=tuple(dc.line(acting[i].sid or acting[i].name, r) for i, r in sorted(rolled.items())),
+                           heal_first=use_first)
+
+
+def heal_total(acting, state):
+    """The HP healed in this tick: heal statuses (per_tick_hp > 0), the rule switch hp_regen_per_tick, fast healing
+    and regeneration (package 55); 0 under block_restore hp."""
+    if state.heal_blocked:
+        return 0
+    return (sum(s.per_tick_hp for s in acting if s.per_tick_hp > 0) + max(0, state.hp_regen)
+            + max(0, state.fast_healing) + max(0, state.regeneration))
+
+
+def _healed(v, heal):
+    return replace(v, hp=restore(v.hp, heal)) if heal > 0 else v
+
+
+def _heals_after(v0, items, loss, heal, reductions):
+    """Order A: the balance items, then the heals; the dying / resting loss counts when the HP stay below 0 after
+    the damage and the heals of this tick (as before package 55)."""
+    if loss > 0 and _hp_after(v0, items, heal, reductions) < 0:
+        items = items + [("loss", loss, None)]
+    v, dot, cap_hits, gained = _best(v0, items, reductions)
+    healed = _healed(v, heal)
+    return healed, dot, cap_hits, gained, healed.hp.current - v.hp.current
+
+
+def _heals_first(v0, items, loss, heal, reductions):
+    """Order B (package 55): the heals first; a creature healed to HP >= 0 loses no dying / resting HP."""
+    v1 = _healed(v0, heal)
+    if loss > 0 and v1.hp.current < 0:
+        items = items + [("loss", loss, None)]
+    v, dot, cap_hits, gained = _best(v1, items, reductions)
+    return v, dot, cap_hits, gained, v1.hp.current - v0.hp.current
+
+
+def _order_key(v):
+    """Owner (package 55): the order best for the player with respect to OT: OT, then pain, then the balance, then HP."""
+    return (v.trauma, v.pain, -v.balance.current, -v.hp.current)
 
 
 def _apply(v, order, reductions):
@@ -138,12 +176,7 @@ def _best(v, items, reductions):
     return best if best is not None else (v, 0, 0, 0)
 
 
-def _hp_after(v, items, acting, state, reductions):
+def _hp_after(v, items, heal, reductions):
     """HP after the damage items and the heals of this tick (decides whether the negative-HP loss applies, as before)."""
     v, _, _, _ = _apply(v, items, reductions)
-    for s in acting:
-        if s.per_tick_hp > 0 and not state.heal_blocked:
-            v = replace(v, hp=restore(v.hp, s.per_tick_hp))
-    if state.hp_regen > 0 and not state.heal_blocked:
-        v = replace(v, hp=restore(v.hp, state.hp_regen))
-    return v.hp.current
+    return _healed(v, heal).hp.current
