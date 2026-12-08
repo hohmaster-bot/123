@@ -25,3 +25,21 @@ def class_record(session):
         nums = (("bab", klass.bab(ch)), ("fort", klass.save_base(ch, "fort")), ("ref", klass.save_base(ch, "ref")),
                 ("will", klass.save_base(ch, "will")), ("mana", klass.mana(ch)))
         return nums, klass.caster(ch) or ""
+
+
+def class_magic(session):
+    """Package 54: the class magic setup of the Class tab: {max_circle (None = none), circle_source (kind, name),
+    mana, mana_mode, progression, table (the circle table in use), progressions ((class id, name), ...)}; None
+    without a class."""
+    from wp.commands import class_cmds
+    from wp.model import classes as klass
+    from wp.rules_data import rules as rd
+    ch = session.character
+    ci = klass.info(ch) if ch is not None else None
+    if ci is None:
+        return None
+    with rd.using(ch):
+        return {"max_circle": klass.max_circle(ch), "circle_source": klass.max_circle_source(ch),
+                "mana": klass.mana(ch), "mana_mode": klass.mana_mode(ch), "progression": ci.progression,
+                "table": klass.circle_table(ci), "progressions": class_cmds.progressions(),
+                "own": klass.OWN, "table_mode": klass.TABLE, "manual_mode": klass.MANUAL, "typed_mana": int(ci.mana)}

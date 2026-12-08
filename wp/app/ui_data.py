@@ -188,7 +188,7 @@ def pack_info(session, pid):
     return len(p["entries"]), total
 
 
-def cast_offer(session, spid="", circle=0):
+def cast_offer(session, spid="", circle=0, metamagic="", metamagic_up=None):
     """Package 51 (G4): the live numbers of a cast for the window (hover, the cast result): a dry run of the core
     cast_spell on the open character (nothing is stored; the rules live only in the command) and the existing views:
     {spid, name, text, circle, spell_dc, cantrips (current, max) or None, failure_applies, failure_pct, failure_mode,
@@ -207,12 +207,16 @@ def cast_offer(session, spid="", circle=0):
                "failure_applies": v.failure_applies, "failure_pct": v.failure_pct, "failure_mode": v.failure_mode,
                "mana_penalty": v.mana_penalty if c > 0 else 0, "refusal": None}
         try:
-            r = dispatch(ch, "cast_spell", **({"spid": spid} if spid else {"circle": c}))
+            params = {"spid": spid} if spid else {"circle": c}
+            if metamagic:                  # package 54: the cast with a metamagic feat (the raised circle and cost)
+                params.update(metamagic=metamagic, metamagic_up=metamagic_up)
+            r = dispatch(ch, "cast_spell", **params)
         except CommandError as e:
             out["refusal"] = e
             return out
     cost, res = r.info["cost"], r.info["result"]
+    out["circle"] = r.info.get("circle", c)
     out.update(mana=cost.mana, balance=cost.balance, overload=cost.overload, slot=cost.slot_circle,
                ot=res.ot_gained, pain=res.pain_gained, concentration_dc=res.concentration_dc,
-               mana_penalty=r.info.get("penalty", 0), short=r.info.get("short", {}))   # package 53
+               mana_penalty=r.info.get("penalty", 0))
     return out

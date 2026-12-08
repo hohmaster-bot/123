@@ -27,7 +27,7 @@
   "triggers.action": "code:trigger_actions",
   "rerolls.recharge": "code:reroll_recharges",
   "skills.tier": "code:skill_tiers",
-  "skills.stat": "code:abilities"
+  "skills.stat": "code:abilities", "damage.damage_type": "catalog:damage_types", "damage.save": ["none", "fort", "ref", "will"]
  },
  "limits": {
   "level": [1, 100],
@@ -52,13 +52,15 @@
   "rerolls": {"row": "reroll", "id": "rrid", "columns": ["name", "charges_max", "charges_current", "recharge"]},
   "qualification_abilities": {"row": "qualification_ability", "id": "aid", "columns": ["text", "level"]},
   "groups": {"columns": ["group"]},
+  "spells.damage": {"row": "spell_damage", "enums": "damage", "columns": ["dice_count", "die_size", "dice_per", "per_levels", "dice_cap", "flat", "damage_type", "save"]},
   "catalog.triggers": {"id": "tid", "enums": "triggers", "check": "trigger",
                        "columns": [["event", "str"], ["text", "str"], ["action", "str"], ["target", "str"], ["amount", "int"]]},
   "catalog.rerolls": {"id": "id", "enums": "rerolls", "columns": [["name", "str"], ["charges", "int"], ["recharge", "str"]]},
   "catalog.usage": {"one": true, "enums": "usage", "columns": [["charges", "int"], ["recharge", "str"]]},
   "catalog.entries": {"columns": [["entry", "str"]]},
   "catalog.groups": {"columns": [["group", "str"]]},
-  "catalog.parents": {"enums": "groups", "columns": [["group", "str"]]}
+  "catalog.parents": {"enums": "groups", "columns": [["group", "str"]]},
+  "catalog.damage": {"enums": "damage", "dict_rows": true, "columns": [["dice_count", "str"], ["die_size", "int"], ["dice_per", "int"], ["per_levels", "int"], ["dice_cap", "int"], ["flat", "str"], ["damage_type", "str"], ["save", "str"]]}
  },
  "forms": {
   "class": {"target": "class", "fields": ["bab", "fort", "ref", "will", "caster", "mana"], "note": "package 51 (owner Q380): the class card, the numbers of the class record (set_class_numbers); BAB and saves only for a class with typed numbers"},
@@ -97,10 +99,10 @@
   "injuries": {"target": "entry", "fields": ["name", "severity", "heal_rating", "permanent", "triggers", "rerolls"]},
   "spells": {"target": "entry", "fields": ["name", "circle", "cost", "cost_actions", "classes", "text", "school",
                                          "casting_time", "components", "range", "target", "area", "duration", "save",
-                                         "sr", "book", "mana_cost"]},
+                                         "sr", "book", "mana_cost", "damage"]},
   "spells_own": {"target": "entry", "collection": "spells", "fields": ["name", "circle", "school", "text",
                                          "casting_time", "components", "range", "target", "area", "duration", "save",
-                                         "sr", "mana_cost"]},
+                                         "sr", "mana_cost", "damage"]},
   "skills": {"target": "entry", "fields": ["tier", "ranks", "stat", "armor_penalty_applies"]},
   "drives": {"target": "entry", "fields": ["name", "dtype", "level", "principle", "text"]},
   "pools": {"target": "entry", "fields": ["name", "max", "current", "restore"]},

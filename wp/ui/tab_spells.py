@@ -13,7 +13,8 @@ a warning, never a block (package 53). Edit opens the short form spells_own (pla
 Upgrades opens the spell upgrade purchase (buy_spell_upgrade) with the price and the slots before buying.
 No spell rule is computed here (D25).
 """
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QWidget
+from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QLineEdit, QMenu,
+                               QPushButton, QVBoxLayout, QWidget)
 
 from wp.app import spell_data as sd
 from wp.app import ui_data
@@ -25,13 +26,14 @@ NEWLINE = "\n"
 TAKEN_MARK = " " + chr(0x2713)       # a catalog spell the character already has
 ROW_CIRCLE = 1                         # the page rows: (id, circle, name, record)
 REC = 3
-ROW_BUTTONS = ("cast", "edit_spell", "upgrades")
+ROW_BUTTONS = ("cast", "metamagic")     # package 54 (owner decision 3): right next to the name; "metamagic" only
+                                       # with a metamagic feat; Edit / Upgrades stay the bottom buttons
 ACTIONS_COL = 1                        # the row buttons right after the name (a narrow block)
 
 
 class SpellsPage(Page):
     TAB = "spells"
-    COLS = ("name", "actions", "circle", "school", "cost", "upgrades")
+    COLS = ("name", "actions", "circle", "school", "cost", "damage", "upgrades")
     ACTIONS = ("cast", "cantrip", "edit_spell", "upgrades", "buy", "add")
     NEEDS_ROW = False
     REMOVABLE = True
@@ -111,11 +113,12 @@ class SpellsPage(Page):
             self.summary.setText(tr("tabs_page.spells.summary", n=len(rows)))
             for c in sorted({r[sd.CIRCLE] for r in rows}):
                 out.append(("", c, "", None))
-                texts.append((tr("tabs_page.spells.circle", n=c), "", "", "", "", ""))
+                texts.append((tr("tabs_page.spells.circle", n=c), "", "", "", "", "", ""))
                 for spid, name, circle, school, sp in (r for r in rows if r[sd.CIRCLE] == c):
                     o = ui_data.cast_offer(s, spid=spid)
                     out.append((spid, circle, name, sp))
                     texts.append(("    " + name, "", circle, school, self.cost_text(tr, o),
+                                  damage_text(tr, sd.damage(s, sp)),
                                   ", ".join("%s (%d)" % (u.name, u.slots) for u in sp.upgrades)))
         else:
             self.summary.setText(tr("tabs_page.spells.summary_all", n=len(rows), total=len(source)))
@@ -125,13 +128,13 @@ class SpellsPage(Page):
                     prices[circle] = sd.new_price(s, circle)
                 out.append((eid, circle, name, e))
                 texts.append((name + (TAKEN_MARK if taken else ""), tr("tabs_page.spells.price", n=prices[circle]),
-                              circle, school, self.cost_text(tr, offer(circle)), ""))
+                              circle, school, self.cost_text(tr, offer(circle)), damage_text(tr, sd.damage(s, e)), ""))
         self.table.clearContents()         # the old row buttons go with the old rows
         self.fill(out, texts)
         self.offers = offers
         self._tips(tr, s, out)
         if known:
-            self._row_buttons(tr, out)
+            self._row_buttons(tr, s, out)
         self._buttons(tr, s, known)
         self.show_details()
 
@@ -152,14 +155,18 @@ class SpellsPage(Page):
                 if item is not None:
                     item.setToolTip(tip)
 
-    def _row_buttons(self, tr, out):
+    def _row_buttons(self, tr, s, out):
+        meta = bool(sd.metamagic_feats(s))     # owner: "Esli net metamagii (chert), etoj knopki dazhe ne budet"
+        self.row_keys = {}
         for r, (rid, _c, _n, _rec) in enumerate(out):
             if not rid:
                 continue
             box = QWidget()
             lay = QHBoxLayout(box)
             lay.setContentsMargins(0, 0, 0, 0)
-            for key in ROW_BUTTONS:
+            keys = tuple(k for k in ROW_BUTTONS if k != "metamagic" or meta)
+            self.row_keys[rid] = keys
+            for key in keys:
                 b = QPushButton(tr("tabs_page.spells." + key))
                 b.setObjectName("small")
                 b.clicked.connect(lambda _=False, k=key, i=r: self.row_press(i, k))
@@ -197,8 +204,9 @@ class SpellsPage(Page):
         text = sd.description(rec) if rec is not None else ""
         lines = ([text] if text else []) + [tr("spell_card." + k, v=v) for k, v in sd.card(rec or {})]
         lines += tl.cast_lines(tr, o)
-        if o.get("short"):
-            lines.append(tr("warning.cast_short"))
+        dmg = damage_text(tr, sd.damage(s, rec)) if rec is not None else ""
+        if dmg:
+            lines.append(tr("tabs_page.spells.damage_line", text=dmg))
         if known and rec.upgrades:
             lines.append(tr("tabs_page.spells.upgrades_taken",
                             list=", ".join("%s (%d)" % (u.name, u.slots) for u in rec.upgrades)))
@@ -218,6 +226,8 @@ class SpellsPage(Page):
             return self.cast(rid) if rid else None
         if key == "cantrip":
             return self.cast(rid if rid and int(row[ROW_CIRCLE]) == 0 else "", circle=0)
+        if key == "metamagic":
+            return self.metamagic(rid) if rid else None
         if key == "edit_spell":
             return self.edit_spell(rid) if rid else None
         if key == "upgrades":
@@ -226,9 +236,22 @@ class SpellsPage(Page):
             return self.take(rid, key) if rid else None
         return None
 
-    def take(self, eid, key):
+    def take(self, eid, key, circle=None):
+        """Package 54 (owner decision 5): Buy / Add asks the circle (default = the catalog circle: the sorcerer /
+        wizard level, else the lowest); the price and the cast cost follow the chosen circle; never refused by class."""
         p = ui_data.take_params(self.session, "spells", eid)
-        return None if p is None else self.run(ui_data.take_command("spells", key), **p)
+        if p is None:
+            return None
+        if circle is not None:
+            return self.run(ui_data.take_command("spells", key), circle=int(circle), **p)
+        win = self.block.win
+        if win is None:
+            return self.run(ui_data.take_command("spells", key), **p)
+        dlg = self.circle_dialog = CircleDialog(win, self._tr, self.session, p["entry"], key)
+        dlg.accepted.connect(lambda: self.run(ui_data.take_command("spells", key), circle=dlg.circle(), **p))
+        if not win.quiet:
+            dlg.open()
+        return dlg
 
     def edit_spell(self, spid):
         """The spell form: the short form in play (the player's own changes), the full form in the editor mode."""
@@ -266,11 +289,44 @@ class SpellsPage(Page):
         return tr("tabs_page.spells.upgrade_preview", price=p["price"], used=p["used"], need=p["need"],
                   after=p["after"], max=p["max"], taken=taken)
 
-    def cast(self, spid="", circle=0):
-        """Cast through the core (one command: journal, undo); the result shows the core numbers and the warnings."""
+    def metamagic_tip(self, spid, fid, up):
+        """The hover of one metamagic: the computed cast (new circle, mana, balance ...), the effect, the damage."""
+        tr = self._tr
+        o = sd.metamagic_offer(self.session, spid, fid, up)
+        lines = [tr("tabs_page.spells.meta_head", name=o["metamagic"]["name"], up=up)]
+        lines += tl.cast_lines(tr, o)
+        if o["metamagic"]["effect"]:
+            lines.append(tr("tabs_page.spells.meta_effect", text=o["metamagic"]["effect"]))
+        dmg = damage_text(tr, o["damage"])
+        if dmg:
+            lines.append(tr("tabs_page.spells.damage_line", text=dmg))
+        return NEWLINE.join(lines) + self._refusal_line(o)
+
+    def metamagic(self, spid):
+        """The list of the available metamagics (a menu); the hover of each computes the result; a choice casts."""
+        win, tr = self.block.win, self._tr
+        opts = sd.metamagic_options(self.session, spid)
+        if win is None or not opts:
+            return None
+        menu = self.meta_menu = QMenu(win)
+        menu.setToolTipsVisible(True)
+        for fid, up, name, _m in opts:
+            a = menu.addAction(tr("tabs_page.spells.meta_item", name=name, up=up))
+            a.setToolTip(self.metamagic_tip(spid, fid, up))
+            a.triggered.connect(lambda _=False, f=fid, u=up: self.cast(spid, metamagic=f, up=u))
+        if not win.quiet:
+            from PySide6.QtGui import QCursor
+            menu.popup(QCursor.pos())
+        return menu
+
+    def cast(self, spid="", circle=0, metamagic="", up=None):
+        """Cast through the core (one command: journal, undo); the result shows the core numbers and the warnings.
+        Package 54: metamagic = a metamagic feat (the raised circle and cost); not enough mana = refused."""
         win, tr, s = self.block.win, self._tr, self.session
-        o = self.last = ui_data.cast_offer(s, spid=spid, circle=circle)
+        o = self.last = ui_data.cast_offer(s, spid=spid, circle=circle, metamagic=metamagic, metamagic_up=up)
         params = {"spid": spid} if spid else {"circle": int(circle)}
+        if metamagic:
+            params.update(metamagic=metamagic, metamagic_up=up)
         r = self.run("cast_spell", **params)
         if r is None or not r.ok or win is None:
             return r
@@ -284,3 +340,58 @@ class SpellsPage(Page):
             if r2 is not None and r2.ok and failed:
                 win.info(tr("cast.title", name=name), tr("cast.failed." + o["failure_mode"]))
         return r
+
+
+class CircleDialog(QDialog):
+    """The circle a catalog spell is taken at (owner: "prosto vybiraj, kakim krugom ego zanesti"): the class levels of
+    the spell, the circle picker, the price and the cast cost of the chosen circle."""
+
+    def __init__(self, win, tr, session, entry, key):
+        super().__init__(win)
+        self.tr, self.session, self.key = tr, session, key
+        self.setWindowTitle(tr("tabs_page.spells.circle_title", name=entry.get("name", "")))
+        lay = QVBoxLayout(self)
+        levels = str(entry.get("levels", "") or "")
+        if levels:
+            lay.addWidget(QLabel(tr("spell_card.levels", v=levels)))
+        self.box = QComboBox()
+        for c in sd.CIRCLES:
+            self.box.addItem(tr("tabs_page.spells.circle", n=c), c)
+        self.box.setCurrentIndex(max(0, self.box.findData(int(entry.get("circle", 0) or 0))))
+        lay.addWidget(self.box)
+        self.info = QLabel()
+        lay.addWidget(self.info)
+        self.box.currentIndexChanged.connect(lambda _i: self.update_info())
+        self.update_info()
+        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        lay.addWidget(buttons)
+
+    def circle(self):
+        return int(self.box.currentData())
+
+    def update_info(self):
+        c, tr = self.circle(), self.tr
+        o = sd.circle_offer(self.session, c)
+        cost = tr("tabs_page.spells.cost_refused") if o.get("refusal") is not None else (
+            tr("tabs_page.spells.cost_slot", n=o["slot"], overload=o["overload"]) if o.get("slot") is not None else
+            tr("tabs_page.spells.cost_mana", mana=o["mana"], balance=o["balance"], overload=o["overload"]))
+        price = tr("tabs_page.spells.price", n=sd.new_price(self.session, c)) if self.key == "buy" else ""
+        self.info.setText(tr("tabs_page.spells.circle_info", price=price, cost=cost))
+
+
+def damage_part(tr, part):
+    """One damage part: "5d6 ogon'" (+ the flat part), x percent (Empower) or the maximum (Maximize)."""
+    n, die, flat, dtype, pct, maxed, top = part
+    base = tr("spell_damage.dice", n=n, die=die) + (tr("spell_damage.flat", n=flat) if flat else "")
+    base = tr("spell_damage.part", dice=base, type=tr("damage_type." + dtype) if dtype else "").strip()
+    if maxed:
+        return tr("spell_damage.maxed", base=base, n=top * pct // 100)
+    if pct != 100:
+        return tr("spell_damage.percent", base=base, pct=pct)
+    return base
+
+
+def damage_text(tr, parts):
+    return ", ".join(damage_part(tr, p) for p in parts)

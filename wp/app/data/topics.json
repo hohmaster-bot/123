@@ -578,6 +578,9 @@
   "set_class": [
    "all"
   ],
+  "set_class_magic": [
+   "all"
+  ],
   "set_class_numbers": [
    "all"
   ],
@@ -662,6 +665,9 @@
    "log"
   ],
   "set_manual_condition": [
+   "all"
+  ],
+  "set_own_class": [
    "all"
   ],
   "set_primary_attack": [

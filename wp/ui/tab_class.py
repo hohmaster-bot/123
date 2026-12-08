@@ -1,19 +1,26 @@
 """Package 52 Part 3 (owner): the Class tab, trimmed. It shows only: the class record (name, level, mana, BAB, base
 saves, caster type), each number with its source (the class name: D-SRC, Sources), the professionalism number, the
-tower "X of Y used", and the player's OWN abilities with the button "Add own ability" (owner: "Class abilities are
+tower "X of Y used", package 54: the max circle (its source: the class table / a progression / own) and the
+buttons "Class magic" (the circle progression and the class mana by the table or by hand, set_class_magic) and "Own
+class" (a class record made by hand, set_own_class), and the player's OWN abilities with the button "Add own ability" (owner: "Class abilities are
 NOT built by us: the player creates his own"). An own ability is a permanent effect (the effect editor), an on / off
 buff (its own status: switched on the statuses panel; the effects of that status) or an active (a panel button,
 use_active, with the charges and the live number on hover). Every change is a command (add_own_ability, the short
 form feats_own, the effect editor): journal, undo, saved with the character.
 """
-from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLineEdit, QPlainTextEdit,
-                               QSpinBox, QVBoxLayout)
+from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGridLayout, QLabel, QLineEdit,
+                               QPlainTextEdit, QSpinBox, QVBoxLayout)
 
 from wp.app import gear_data as cc
 from wp.ui import gear_logic as gl
 from wp.ui.tab_pages import Page
 
 CHARGES_MAX = 1000                     # the spin box range (an input limit, not a rule)
+MANA_MAX = 100000                      # the spin box range of the typed class mana (an input limit, not a rule)
+LEVELS = 20                            # the rows of the own circle table (levels 1..20, the class tables' length)
+TOP_CIRCLE = 9                         # the spin box range of a circle (circles 0-9, package 16 B)
+TABLE_COLS = 5
+PERCENT = 100                          # the default damage percent of an own metamagic (no change)
 
 
 def class_lines(tr, s):
@@ -27,13 +34,94 @@ def class_lines(tr, s):
     src = head.get("name") or head.get("id")
     nums, caster = rec
     out = [tr("class_tab.record", name=src, level=ch.level)]
-    out += [tr("class_tab.number", label=tr("class_tab.n." + k), value=val, source=src) for k, val in nums]
+    magic = cc.class_magic(s)
+    for k, val in nums:
+        source = src
+        if k == "mana":                    # package 54: the mana by the class table or typed "vruchnuyu"
+            source = (tr("class_tab.src.manual") if magic["mana_mode"] == magic["manual_mode"]
+                      else tr("class_tab.src.table", name=src))
+        out.append(tr("class_tab.number", label=tr("class_tab.n." + k), value=val, source=source))
+    out.append(max_circle_line(tr, magic))
     out.append(tr("class_tab.number", label=tr("class_tab.n.caster"),
                   value=tr("class_tab.caster." + (caster or "none")), source=src))
     out.append(tr("class_tab.professionalism", n=v["professionalism"]))
     gear = s.view("items")["gear"]
     out.append(gl.counter(tr, "gear.tower_counter", *gear["tower"]))
     return out
+
+
+def max_circle_line(tr, magic):
+    """Package 54: "Maksimal'nyj krug: 1 (istochnik: Volshebnik, tablica klassa)"."""
+    kind, name = magic["circle_source"]
+    if magic["max_circle"] is None:
+        return tr("class_tab.max_circle_none")
+    source = {"class": tr("class_tab.src.table", name=name), "progression": tr("class_tab.src.progression", name=name),
+              magic["own"]: tr("class_tab.src.own")}.get(kind, name)
+    return tr("class_tab.number", label=tr("class_tab.n.max_circle"), value=magic["max_circle"], source=source)
+
+
+class ClassMagicDialog(QDialog):
+    """Package 54 (owner: "bez kataloga nastroit' sebe togo zhe otstupnika (stavit', naprimer, manu vruchnuyu i vybrat'
+    progressiyu krugov)"): the circle progression (the class tables / own: a level -> circle table the player fills)
+    and the class mana (by the class table / typed by hand)."""
+
+    def __init__(self, win, tr, magic):
+        super().__init__(win)
+        self.magic = magic
+        self.setWindowTitle(tr("class_tab.magic_title"))
+        lay = QVBoxLayout(self)
+        form = QFormLayout()
+        self.progression = QComboBox()
+        self.progression.addItem(tr("class_tab.prog.class"), "")
+        for cid, name in magic["progressions"]:
+            self.progression.addItem(name, cid)
+        self.progression.addItem(tr("class_tab.prog.own"), magic["own"])
+        i = self.progression.findData(magic["progression"])
+        self.progression.setCurrentIndex(max(0, i))
+        form.addRow(tr("class_tab.magic.progression"), self.progression)
+        self.mana_mode = QComboBox()
+        self.mana_mode.addItem(tr("class_tab.mana.table"), magic["table_mode"])
+        self.mana_mode.addItem(tr("class_tab.mana.manual"), magic["manual_mode"])
+        self.mana_mode.setCurrentIndex(max(0, self.mana_mode.findData(magic["mana_mode"])))
+        form.addRow(tr("class_tab.magic.mana_mode"), self.mana_mode)
+        self.mana = QSpinBox()
+        self.mana.setRange(0, MANA_MAX)
+        self.mana.setValue(int(magic["typed_mana"]))
+        form.addRow(tr("class_tab.magic.mana"), self.mana)
+        lay.addLayout(form)
+        lay.addWidget(QLabel(tr("class_tab.magic.table")))
+        grid = QGridLayout()
+        self.levels = []
+        table = tuple(magic["table"])
+        for lvl in range(1, LEVELS + 1):
+            box = QSpinBox()
+            box.setRange(0, TOP_CIRCLE)
+            box.setPrefix(tr("class_tab.magic.level", n=lvl))
+            box.setValue(int(table[min(lvl, len(table)) - 1]) if table else 0)
+            grid.addWidget(box, (lvl - 1) // TABLE_COLS, (lvl - 1) % TABLE_COLS)
+            self.levels.append(box)
+        lay.addLayout(grid)
+        self.progression.currentIndexChanged.connect(lambda _i: self._enable())
+        self.mana_mode.currentIndexChanged.connect(lambda _i: self._enable())
+        self._enable()
+        box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        box.accepted.connect(self.accept)
+        box.rejected.connect(self.reject)
+        lay.addWidget(box)
+
+    def _enable(self):
+        own = self.progression.currentData() == self.magic["own"]
+        for b in self.levels:
+            b.setEnabled(own)
+        self.mana.setEnabled(self.mana_mode.currentData() == self.magic["manual_mode"])
+
+    def params(self):
+        p = {"progression": self.progression.currentData(), "mana_mode": self.mana_mode.currentData()}
+        if p["progression"] == self.magic["own"]:
+            p["circle_table"] = [b.value() for b in self.levels]
+        if p["mana_mode"] == self.magic["manual_mode"]:
+            p["mana"] = self.mana.value()
+        return p
 
 
 class OwnAbilityDialog(QDialog):
@@ -54,9 +142,14 @@ class OwnAbilityDialog(QDialog):
         self.charges = QSpinBox()
         self.charges.setRange(0, CHARGES_MAX)
         self.number_name, self.number_formula = QLineEdit(), QLineEdit()
+        self.meta_circles, self.meta_effect, self.meta_pct = QSpinBox(), QLineEdit(), QSpinBox()   # package 54
+        self.meta_circles.setRange(0, TOP_CIRCLE)
+        self.meta_pct.setRange(0, CHARGES_MAX)
+        self.meta_pct.setValue(PERCENT)
         for key, w in (("name", self.title), ("text", self.text), ("mode", self.mode), ("charges", self.charges),
                        ("recharge", self.recharge), ("number_name", self.number_name),
-                       ("number_formula", self.number_formula)):
+                       ("number_formula", self.number_formula), ("meta_circles", self.meta_circles),
+                       ("meta_effect", self.meta_effect), ("meta_pct", self.meta_pct)):
             form.addRow(tr("class_tab.own." + key), w)
         lay.addLayout(form)
         box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
@@ -67,13 +160,15 @@ class OwnAbilityDialog(QDialog):
     def params(self):
         return {"title": self.title.text().strip(), "text": self.text.toPlainText(), "mode": self.mode.currentData(),
                 "charges_max": self.charges.value(), "recharge": self.recharge.currentData(),
-                "number_name": self.number_name.text().strip(), "number_formula": self.number_formula.text().strip()}
+                "number_name": self.number_name.text().strip(), "number_formula": self.number_formula.text().strip(),
+                "metamagic_circles": self.meta_circles.value(), "metamagic_effect": self.meta_effect.text().strip(),
+                "metamagic_damage_percent": self.meta_pct.value()}
 
 
 class ClassPage(Page):
     TAB = "class"
     COLS = ("name", "mode", "charges")
-    ACTIONS = ("add_own", "own_edit", "effects")
+    ACTIONS = ("add_own", "own_edit", "effects", "class_magic", "own_class")
 
     def show_data(self, tr, s):
         self.summary.setText("\n".join(class_lines(tr, s)))
@@ -85,6 +180,8 @@ class ClassPage(Page):
         for r, f in enumerate(own):
             self.table.item(r, 0).setToolTip(f.text)
         self.buttons["add_own"].setEnabled(True)
+        self.buttons["class_magic"].setEnabled(cc.class_magic(s) is not None)      # package 54
+        self.buttons["own_class"].setEnabled(True)
 
     @staticmethod
     def mode_of(f):
@@ -97,6 +194,26 @@ class ClassPage(Page):
 
     def act(self, key):
         win = self.block.win
+        if key == "class_magic":
+            magic = cc.class_magic(self.session)
+            if win is None or magic is None:
+                return None
+            dlg = self.magic_dialog = ClassMagicDialog(win, self._tr, magic)
+            dlg.accepted.connect(lambda: self.run("set_class_magic", **dlg.params()))
+            if not win.quiet:
+                dlg.open()
+            return dlg
+        if key == "own_class":
+            if win is None:
+                return None
+            from PySide6.QtWidgets import QInputDialog
+            dlg = self.own_class_dialog = QInputDialog(win)
+            dlg.setWindowTitle(self._tr("class_tab.own_class_title"))
+            dlg.setLabelText(self._tr("class_tab.own_class_name"))
+            dlg.accepted.connect(lambda: self.run("set_own_class", name=dlg.textValue()))
+            if not win.quiet:
+                dlg.open()
+            return dlg
         if key == "add_own":
             if win is None:
                 return None

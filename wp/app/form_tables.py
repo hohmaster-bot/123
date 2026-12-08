@@ -40,12 +40,13 @@ def row_class(tdef):
         return None
     from wp.core.rerolls import Reroll
     from wp.core.triggers import Trigger
-    from wp.model.class_types import QualificationAbility
-    return {"trigger": Trigger, "reroll": Reroll, "qualification_ability": QualificationAbility}[name]
+    from wp.model.class_types import QualificationAbility, SpellDamage
+    return {"trigger": Trigger, "reroll": Reroll, "qualification_ability": QualificationAbility,
+            "spell_damage": SpellDamage}[name]
 
 
 def _scalar(tdef):
-    return not tdef.get("id") and not tdef.get("row") and not tdef.get("one")
+    return not tdef.get("id") and not tdef.get("row") and not tdef.get("one") and not tdef.get("dict_rows")
 
 
 def columns(session, tdef, key):
@@ -156,6 +157,7 @@ def parse_table(field, raw_rows):
         raise fm.FormError("form.bad_data", (field.key, raw_rows))
     cls, idf = row_class(tdef), tdef.get("id")
     old = {_row_id(r, tdef): r for r in _rows(field.value, tdef)} if idf else {}
+    by_place = _rows(field.value, tdef) if not idf else []     # package 54: rows without an id keep their place
     taken = [k for k in old if k]
     out = []
     for i, raw in enumerate(raw_rows, 1):
@@ -165,11 +167,11 @@ def parse_table(field, raw_rows):
             if v not in (None, ""):
                 out.append(v)
             continue
-        base = old.get(str(raw.get(ID, "") or ""))
+        base = old.get(str(raw.get(ID, "") or "")) if idf else (by_place[i - 1] if i <= len(by_place) else None)
         name = cells.get("name") or cells.get("text")
         if cls is not None:
-            if base is None:
-                base = cls(**{idf: _new_id(name, tdef, taken)})
+            if base is None:                  # package 54: a row record without an id (SpellDamage)
+                base = cls(**({idf: _new_id(name, tdef, taken)} if idf else {}))
             rec = dataclasses.replace(base, **{k: v for k, v in cells.items() if v is not None})
         else:
             rec = dict(base or {})

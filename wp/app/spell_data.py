@@ -9,6 +9,12 @@ prices come from the commands' own price functions, the cast numbers from a dry 
 - circle_offer(session, circle): the cast numbers of a circle (cached per call by the caller);
 - new_price(session, circle): the training price of a new spell (learn_spell / catalog Buy);
 - upgrade_preview(session, spid, name, metamagic): {price, used, need, max, after, taken} before a spell upgrade.
+Package 54:
+- metamagic_options(session, spid): ((feat id, rise, feat name, Metamagic), ...) the character can cast the spell with
+  (the "Metamagiya" button exists only when the character has a metamagic feat);
+- metamagic_offer(session, spid, fid, up): the dry run of the cast with it (new circle, mana, balance ...) + the
+  effect text and the changed damage;
+- damage(session, rec, metamagic=None): the damage parts at the caster level (dice, die, flat, type, percent, max).
 """
 from wp.app import ui_data
 
@@ -18,6 +24,14 @@ NAME = 1                               # the row fields: (id, name, circle, scho
 CIRCLE = 2
 SCHOOL = 3
 MODES = (KNOWN, ALL)
+
+
+def _circles():
+    from wp.core import magic as mg
+    return tuple(mg.CIRCLES)
+
+
+CIRCLES = _circles()                   # the circles a spell may be taken at (0-9)
 
 
 def known_rows(session):
@@ -87,3 +101,52 @@ def upgrade_preview(session, spid, name="", metamagic=0):
     need = sc.upgrade_slots(sp, name, max(0, int(metamagic or 0)))
     return {"price": tr.mastery_cost(sp.circle), "used": used, "need": need, "max": int(tr.MASTERY_SLOTS),
             "after": used + need, "taken": tuple((u.name, int(u.slots)) for u in sp.upgrades)}
+
+
+def metamagic_feats(session):
+    return tuple(f for f in session.character.feats if getattr(f, "metamagic", None) is not None)
+
+
+def metamagic_options(session, spid):
+    from wp.core import magic as mg
+    sp = next((x for x in session.character.spells if x.spid == spid), None)
+    if sp is None:
+        return ()
+    out = []
+    for f in metamagic_feats(session):
+        m = f.metamagic
+        for up in range(int(m.circle_up), max(int(m.circle_up), int(m.circle_up_max)) + 1):
+            if int(sp.circle) + up <= mg.CIRCLES[-1]:
+                out.append((f.fid, up, m.name or f.title or f.fid, m))
+    return tuple(out)
+
+
+def damage(session, rec, metamagic=None):
+    """((dice, die, flat, damage type, percent, maxed, max value), ...) at the caster level (the character level,
+    Q170): a Spell record or a catalog entry; metamagic: the damage_percent / damage_max of a Metamagic."""
+    from wp.commands.spell_cmds import damage_component
+    from wp.model import spell_damage as sdm
+    ch = session.character
+    raw = rec.get("damage", ()) if isinstance(rec, dict) else rec.damage
+    pct = int(getattr(metamagic, "damage_percent", 100) or 100)
+    maxed = bool(getattr(metamagic, "damage_max", False))
+    out = []
+    for d in raw or ():
+        try:
+            c = sdm.component(damage_component(d), ch.level)
+        except Exception:                  # noqa: BLE001 - a broken catalog damage is not shown (views never raise)
+            continue
+        top = c["dice_count"] * int(c["die_size"]) + c["flat"]
+        out.append((c["dice_count"], int(c["die_size"]), c["flat"], c["damage_type"], pct, maxed, top))
+    return tuple(out)
+
+
+def metamagic_offer(session, spid, fid, up):
+    o = ui_data.cast_offer(session, spid=spid, metamagic=fid, metamagic_up=up)
+    f = next((x for x in metamagic_feats(session) if x.fid == fid), None)
+    sp = next((x for x in session.character.spells if x.spid == spid), None)
+    m = f.metamagic if f is not None else None
+    o["metamagic"] = {"fid": fid, "up": int(up), "name": (m.name or f.title) if m else fid,
+                      "effect": m.effect if m else ""}
+    o["damage"] = damage(session, sp, m) if sp is not None else ()
+    return o
