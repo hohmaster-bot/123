@@ -5,7 +5,7 @@ U = ("ui/test_p54.py",)
 
 ENTRIES = [
     dict(id="p54-mana-table", file="wp/model/classes.py",
-         old="        v = _row(_mana_table(ci), ch.level)", new="        v = None", suites=M,
+         old="        v = _row(_mana_table(ci, mode), ch.level)", new="        v = None", suites=M,
          rule="owner decision 1: the class mana comes from the class's own level table"),
     dict(id="p54-circle-row", file="wp/model/classes.py",
          old="    return int(table[min(max(1, int(level)), len(table)) - 1])", new="    return int(table[0])", suites=M,
@@ -55,6 +55,7 @@ ENTRIES = [
          old="    return dv.armor_bonus(ch)", new="    return 0", suites=M,
          rule="Q367: the armor AC bonus is a formula variable (Bunkernaya zashchita cap)"),
     dict(id="p54-class-tab-source", file="wp/ui/tab_class.py",
-         old='            source = (tr("class_tab.src.manual") if', new='            source = (src if', suites=U,
+         old='            source = {magic["manual_mode"]: tr("class_tab.src.manual"),',
+         new='            source = {magic["manual_mode"]: src,', suites=U,
          rule="owner decision 1: the class mana source 'vruchnuyu' on the Class tab"),
 ]

@@ -89,7 +89,7 @@ ENTRIES += [
          old='    rows.append(rule_row("pain_hp", pn.pain_from_hp(ch.hp_current), "resources.md"))', new="    pass",
          suites=M2, rule="resources.md: pain from HP below 0 is a pain source (rows add up)"),
     dict(id="p35-morale-target", file="wp/model/source_row.py",
-         old='"ot": None, "pain": None, "morale": "morale_scale"}', new='"ot": None, "pain": None, "morale": None}',
+         old='"ot": None, "pain": None, "morale": "morale_scale",', new='"ot": None, "pain": None, "morale": None,',
          suites=M2 + UI2, rule="defense.md: manual morale rows act on the morale scale (target morale_scale)"),
     dict(id="p35-note-empty", file="wp/commands/source_cmds.py", old="    if not str(text).strip():",
          new="    if False:", suites=M2, rule="pkg 35: a journal note needs a text"),

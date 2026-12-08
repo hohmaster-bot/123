@@ -148,6 +148,14 @@ def _fixed():
     return c1, p1.get("native"), c2, p2.get("native")
 
 
+def _no_price():
+    """A catalog training that is not a purchase and has no price is refused, never bought for 0."""
+    return reason(hero(), "buy_training", training={"id": "x", "name": "X", "module": "core", "price": ""})
+
+
+S.case("no-price", "a catalog training without a price and without a purchase: refused no_price", "no_price")(_no_price)
+
+
 S.case("catalog-fixed", "the purchase window of 'Novyj rodnoj yazyk' sends native = True; 'Novyj yazyk' native = False",
        ("buy_language", True, "buy_language", False))(_fixed)
 
