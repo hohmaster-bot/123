@@ -92,6 +92,29 @@ def _cantrip_charge(ch, circle, from_item):
     return r.state, r.info.get("left")
 
 
+ARMOR_FREE = "spell_armor_penalty_free"     # package 53 (Q383): Magiya v dospekhah
+SHORT_WARNING = "cast_short"                 # package 53: the cast had not enough mana / no slot (warn, never block)
+WARNINGS = (SHORT_WARNING,)
+
+
+def _payable(state, cost):
+    """Package 53 (owner: "warns (never blocks)"): the part of the cost the character can pay and what is missing.
+    Mana short: the mana goes to 0; no slot of the circle: no slot is spent. What the missing part should cost is an
+    open question (Q392): nothing more is taken. Returns (cost to pay, {"mana": missing, "slot": circle} or {})."""
+    if mg.can_pay(state, cost):
+        return cost, {}
+    short = {}
+    mana = min(cost.mana, max(0, state.mana.current))
+    if mana < cost.mana:
+        short["mana"] = cost.mana - mana
+    slot = cost.slot_circle
+    if slot is not None:
+        p = state.slots.get(slot)
+        if p is None or p.current < 1:
+            short["slot"], slot = slot, None
+    return replace(cost, mana=mana, slot_circle=slot), short
+
+
 @command
 def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, from_item=False,
                overload=None, penalty_balance=0, spid=""):
@@ -100,13 +123,16 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     (spell_view) is added; penalty_balance = the part of it paid with balance (the rest with mana).
     Mage: cost + penalty above the mana level (= level) -> refused (package 10, Q49).
     Package 51: spid = a spell of the character (its circle is cast; the journal names it); circle 0 spends the class
-    cantrip charge (refused at 0); an effect "spell_balance_free" > 0 (Magiya v dospekhah, Q381) makes the cast cost no
-    balance."""
+    cantrip charge (refused at 0). Package 53 (owner, Q383 was wrong): an effect "spell_armor_penalty_free" > 0 (Magiya
+    v dospekhah, in the focus armor) removes only the extra cost of the armor (the armor spell penalty); the normal
+    circle cost (mana / slot and balance) is paid as usual."""
     if spid:
         sp = next((s for s in ch.spells if s.spid == spid), None)
         if sp is None:
             raise CommandError("no spell %r" % (spid,), "no_spell", values=(spid,))
         circle = sp.circle
+        if mana_cost is None and sp.mana_cost is not None:     # package 53: the own cost of the spell (Edit)
+            mana_cost = sp.mana_cost
     if not mg.valid_circle(circle):
         raise CommandError("circle must be 0..%d" % mg.CIRCLES[-1], "circle_out_of_range", values=(mg.CIRCLES[-1],),
                            circle=circle)
@@ -121,7 +147,7 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
         mana_cost = max(0, mana_cost + stg.value(ch, "spell_cost"))   # effect target spell_cost (package 17)
     extra = 0
     if caster == mg.MAGE and not from_item:
-        if int(circle) > 0:
+        if int(circle) > 0 and stg.value(ch, ARMOR_FREE) <= 0:   # package 53 (Q383): the focus armor adds nothing
             extra = sv.mana_penalty(ch)
         why = sv.over_limit(ch, mana_cost, extra)
         if why:
@@ -134,10 +160,8 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
                         circle0_slots=c0.max if c0 else 0, from_item=from_item, overload=overload,
                         extra_mana=extra - pb, extra_balance=pb)
     cost = replace(cost, overload=max(0, cost.overload + stg.value(ch, "spell_overload")))   # package 17
-    if stg.value(ch, "spell_balance_free") > 0:          # package 51 (Q381): no balance cost of the cast
-        cost = replace(cost, balance=0)
-    if not mg.can_pay(bridge.to_caster(ch), cost):
-        raise CommandError("not enough mana or slots", "not_enough_mana_slots")
+    full = cost
+    cost, short = _payable(bridge.to_caster(ch), cost)    # package 53: not enough mana / slot warns, never blocks
     paid, left = _cantrip_charge(ch, circle, from_item)
     state, res = mg.cast(bridge.to_caster(paid), cost)
     new = bridge.from_caster(paid, state)
@@ -147,7 +171,11 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
         (spid + " ") if spid else "", circle, cost.mana, cost.balance, cost.overload)
     if res.concentration_dc:
         summary += ", concentration DC %d" % res.concentration_dc
-    info = {"cost": cost, "result": res, "penalty": extra}
+    info = {"cost": full, "paid": cost, "result": res, "penalty": extra}
+    if short:
+        info["short"] = short
+        info["warnings"] = (SHORT_WARNING,)
+        summary += ", not enough: mana %d, slot %s" % (short.get("mana", 0), short.get("slot", "-"))
     if left is not None:
         info["cantrips_left"] = left
     return commit(new, "cast_spell", summary, info)

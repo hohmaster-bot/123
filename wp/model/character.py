@@ -280,6 +280,19 @@ class Spell:
     cost_actions: int = 0              # shown only (package 26 A)
     classes: Tuple[str, ...] = ()      # package 42 P4: the classes of the catalog entry (text labels, no mechanics)
     text: str = ""                     # package 42 P4: the spell text (the catalog description)
+    # package 53: the spell card (copied from the catalog entry, the player may change it: Edit) and an own mana cost
+    school: str = ""
+    casting_time: str = ""
+    components: str = ""
+    range: str = ""
+    target: str = ""
+    area: str = ""
+    duration: str = ""
+    save: str = ""
+    sr: str = ""
+    book: str = ""
+    levels: str = ""                   # the class levels of the catalog spell, text ("sorcerer/wizard 2, magus 2")
+    mana_cost: Optional[int] = None    # None = the circle table (classes_magic.md "Spell cost"); a typed own cost
 
 
 @dataclass(frozen=True)

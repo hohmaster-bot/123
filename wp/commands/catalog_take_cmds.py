@@ -177,8 +177,18 @@ def _spell(ch, entry, cost):
         raise CommandError("spell already in the list: %s" % entry["id"], "spell_already_taken", values=(entry["id"],))
     sp = Spell(ids.make_id(entry["name"], (s.spid for s in ch.spells)), entry["name"], _circle(entry),
                CATALOG + entry["id"], int(cost), classes=tuple(str(c) for c in entry.get("classes", ())),
-               text=str(entry.get("description", "")))
+               text=str(entry.get("description", "")), mana_cost=_mana(entry),
+               **{k: str(entry.get(k, "") or "") for k in SPELL_CARD})
     return replace(ch, spells=ch.spells + (sp,))
+
+
+SPELL_CARD = ("school", "casting_time", "components", "range", "target", "area", "duration", "save", "sr", "book",
+              "levels")
+
+
+def _mana(entry):
+    v = entry.get("mana_cost")
+    return None if v is None else int(v)
 
 
 def _status(ch, entry):
