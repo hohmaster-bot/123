@@ -87,7 +87,12 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
     penalty after reductions) can cost at most that much; above it the spell CANNOT be cast (clear refusal, no cut).
     Tests: level 5, cost 3 + 2 -> cast; level 4 -> refused; level 4, cost 5 -> refused; level 4, penalty lowered to 1
     -> cast. Source note: the "magic" penalty adds extra mana/balance cost in any combination.
-  - Failure: slot casters always have the failure chance; mana casters only if the chance > 0. The app rolls no dice:
+  - [OWNER, package 54, decision 4; Q389 closed; RULE CHANGE] "Механика доспеха для арканных магов (мана) - повышает
+    стоимость в мане для закла. А для божественных даёт шанс. Т.к. волшебник использует ману, у него нет шанса
+    провала. В доспехе или без." MANA casters NEVER have the armor failure chance (only the extra mana cost above);
+    slot / divine casters have the failure chance (their failure modes below). Tests: mana caster, penalty 2 / 20%:
+    Sleep costs 1 + 2 = 3 mana, no chance; slot caster: chance 20%.
+  - Failure: slot casters always have the failure chance (mana casters: none, package 54). The app rolls no dice:
     the player reports the roll (command resolve_spell_failure). Failure mode of the caster (data): "cancel" = the
     spell is not cast and nothing paid is refunded [OWNER, package 10, closes Q51]; "zero_balance" = the spell still
     works and the balance drops to 0 as an extra cost. A slot caster with chance 0 has nothing to roll (accepted Q52). Divine

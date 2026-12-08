@@ -9,6 +9,8 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   abilities, professionalism, hit die. NOT needed: BAB / saves / mana / other-energy tables per level. The player
   types those himself; they are already editable, so do not build level tables. Abilities of level 7+ and options
   with a minimum level above 6 are out for now.
+  [Package 54, owner decision 1, below] the max spell circle and the class mana are level tables again: each caster
+  class has its own (the class text columns); BAB / saves stay typed.
 - D-C2: Колдун "Сила наследия" in the level table IS "Подход" (one ability, named twice). The player picks ONE of the
   9 approaches at level 1.
 - Choice groups (approach, school, bond item, bond creature, secrets): each option is a single entry with a group tag
@@ -85,10 +87,45 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
 - Q381: "Магия в доспехах" is an effect of the ability with the manual condition "в своём доспехе-фокусе".
   [OWNER, package 53, Q383 closed] "NO extra mana cost for casting in that armor. You pay the NORMAL cost anyway":
   target spell_armor_penalty_free 1: while it is on, the armor spell penalty (extra mana) is 0; the normal circle
-  cost (mana / slot, balance) is paid. The failure chance: Q389.
+  cost (mana / slot, balance) is paid. The failure chance: package 54 (owner decision 4, Q389 closed): a mana
+  caster has none at all (gear.md "Armor").
   "Отбросить материалы": no feat text in the owner data: stays text.
 - Cast (G4): the Spells tab Cast / Cantrip runs cast_spell; a cantrip (circle 0) spends one charge of the class
   cantrip ability (classes.json cantrip_charge, "5 кантрипов в день"), refused at 0.
+
+## Owner decisions [OWNER 2026-12-08, package 54] (word for word)
+- Decision 1: "волшебнику, колдуну и отступнику дается разный прирост кругов и маны с уровнем. А также в классе нужно
+  иметь возможность без каталога настроить себе того же отступника (ставить, например, ману вручную и выбрать
+  прогрессию кругов)."
+  Built: the class catalog entries Волшебник, Колдун, Отступник carry circle_table and mana_table (the class text
+  columns "Круг заклинаний" / "Магическая энергия", index 0 = level 1; above the table = its last row); caster "mana".
+  - Волшебник: circle 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9, 9; mana 2, 4, 7, 11, 16, 24, 33, 44,
+    56, 72, 88, 104, 120, 136, 152, 168, 184, 200, 216, 232.
+  - Колдун: circle 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9; mana 3, 5, 8, 14, 19, 29, 37, 51, 63, 81,
+    97, 115, 131, 149, 165, 183, 199, 217, 233, 249.
+  - Отступник: circle 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 6; mana 1, 2, 3, 5, 6, 9, 14, 17, 22,
+    29, 34, 41, 50, 57, 67, 81, 95, 113, 133, 144.
+  - The Class tab, without the catalog (button "Магия класса..."): "Прогрессия кругов" (by the own class table /
+    Волшебник / Колдун / Отступник / Своя: a level -> circle table of 20 levels the player fills) and "Мана класса"
+    (по таблице класса / вручную: a typed number, its source "вручную"); command set_class_magic; saved with the
+    character (the chosen table is copied: the file works without the catalog). "Свой класс..." (set_own_class)
+    makes a class record by hand (no tables: its progression and mana are set the same way). A class with no mana
+    table of its own reads "по таблице" from the mana table of the chosen progression class (Q393).
+  - MAX CIRCLE = a sheet number of the chosen progression at the character level, shown on the Class tab with its
+    source ("Волшебник, таблица класса" / "прогрессия: Отступник" / "своя прогрессия"); formula variable max_circle
+    (0 without a table). Wired (Q366 closed): the school condition "перегрузка ... равна или превышает его удвоенный
+    максимальный круг" (ClassActive.min_overload "2 * max_circle": a lower overload WARNS on the button, never
+    blocks); the numbers Взрыв барьера 3 x circle (damage cut, Bull Rush), 2d6 x circle (dice count), Шаг через
+    измерения 30 ft x circle, Предсказанная фортуна circle d20, Подавление боли 3 x circle temp HP and circle pain,
+    Дождь магии circle (+ the target's vulnerabilities by hand), Поход по кошмарам 2 x circle rounds, Старение 2 x
+    circle mark and circle damage; Неостановимое чудовище: the status gives +2 x circle to every stat and DR /silver
+    2 x circle (fast healing: a number, the sheet has no fast healing); Магический клинок min(overload, circle) and
+    min(overload / 2, circle) ("Максимальный бонус зачарования равен кругу волшебника"); a spell above the max circle
+    (learn, catalog Buy / Add, the professionalism spell "Вашего максимального круга") WARNS
+    (spell_above_max_circle), never refused.
+  - Klementin (Волшебник 1): max circle 1, class mana 2 (+ Ragmal 6 = 8).
+- Decision 7 (Q367, owner "да"): the worn armor AC bonus is the formula variable armor_ac; Бункерная защита shows the
+  number "максимум скопленных временных хитов" = 2 * armor_ac (armor 4 -> 8).
 
 ## Structure
 - Class entry (catalog kind classes, classes.json): name, hit die, own professionalism (its text; its numbers are class numbers),

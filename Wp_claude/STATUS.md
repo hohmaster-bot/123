@@ -1,25 +1,25 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: 5 (UI) Classic steps 1-8 DONE; races, classes (3) DONE; Lite not started.
-Last finished package: 53 (spells: the classic spell catalog of 2905 OGL spells, the Spells tab as the spell list
-with filters and Cast / Edit / Upgrades on the row, the hover card with the live cost; Магия в доспехах = the
-normal cost (Q383), the Mordon stat pick (Q382)). Package 52: the containers (BASE_AUDIT_52.md).
-Last report: `Wp_claude/tests/PACKAGE53_REPORT.md`. Walkthrough re-run: `Wp_claude/tests/WALKTHROUGH_51.md`.
+Last finished package: 54 (magic: the class level tables of the max circle and the class mana, Магия класса /
+Свой класс on the Class tab, max circle = a sheet number (Q366 wired), a short cast is refused again, 9 metamagic
+feats + the Метамагия row button, mana casters without the armor failure chance, Buy / Add asks the circle, spell damage).
+Last report: `Wp_claude/tests/PACKAGE54_REPORT.md`. Walkthrough re-run: `Wp_claude/tests/WALKTHROUGH_51.md`.
 
-## Tests (last run in package 53)
-- `python Wp_claude/tests/run_all.py`: suites 172, passed 172 (package 53).
-- `python Wp_claude/tests/break_check.py` FULL run (package 53 changes the cast cost): entries 923, caught 921 + the 2 fixed entries rerun and caught.
+## Tests (last run in package 54)
+- `python Wp_claude/tests/run_all.py`: suites 174, passed 174 (package 54).
+- `python Wp_claude/tests/break_check.py` FULL run (package 54 changes the cast, the armor failure, the class mana): entries 938, caught 931 + the 7 moved entries fixed, rerun and caught.
 - UI suites tests/ui/*.py run headless inside run_all; screenshots tests/ui_shots/. Discovery drivers (not in
   run_all): tests/walkthrough/ run_walkthrough.py, catalog_sweep.py, sources_check.py.
 - Legacy baseline (separate): 105 examples, 69 pass, 17 fail, 19 not built (BASELINE_REPORT.md).
 
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
-- Open: 18 entries (Q366-Q374 package 49; package 52: Q384 Разгрузка, Q385 the qualification price, Q386-Q388;
-  package 53: Q389 the focus armor failure chance, Q390 the circle of a classic spell, Q391 metamagic upgrades,
-  Q392 the cost of a short cast). Closed in package 53: Q377, Q382, Q383. Russian texts: TRANSLATION_TODO.md.
+- Open: 17 entries (Q368-Q374 package 49; package 52: Q384 Разгрузка, Q385 the qualification price, Q386-Q388;
+  package 54: Q393-Q396 assumptions (table of a class without one, metamagic effects, metamagic cantrip, school
+  numbers), Q397 the Колдун caster level). Closed in package 54: Q366, Q367, Q389-Q392. Russian texts: TRANSLATION_TODO.md.
 
 ## Next (ROADMAP.md, Phase 5 item 12)
-1. The owner: Q366-Q392. 2. Russian spell texts (the Russian package). 3. P53 combat and tab details, P54 Sources and hovers (the base slots Sources)
+1. The owner: Q368-Q397. 2. Russian spell texts (the Russian package). 3. P53 combat and tab details, P54 Sources and hovers (the base slots Sources)
    (Wp_claude/tests/GAPS_50.md); the classes Рейнджер, Скаут, Механик.
 
 ## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, the P51 rows closed)

@@ -25,6 +25,9 @@
 
 ## Mana source [OWNER]
 - Each class has its OWN mana table, entered by hand per level. Race/feats/abilities can add mana too.
+- [OWNER, package 54] The caster classes carry their level tables (max circle + class mana, classes.md "Owner
+  decisions package 54"); the Class tab sets the progression and the mana (by the table / by hand) without the
+  catalog.
   Example: race gives 6, class level 1 gives 2 (or put 2 in class and 6 in a racial ability).
 
 ## Spell cost [OWNER, confirmed]
@@ -48,7 +51,9 @@
   Example: balance 2, cost 5 -> OT 3, pain 1, DC 16.
 - Spells from magic items and consumables give no overload and cost no balance [OWNER]. Item activation still costs spirit.
 - Armor and shield spell penalties (extra mana cost, failure chance, failure mode "cancel" / "zero_balance"):
-  gear.md "Armor" [OWNER, package 9].
+  gear.md "Armor" [OWNER, package 9]; package 54: mana casters have no failure chance.
+- Not enough mana / no slot of the circle [OWNER, package 54]: the cast is refused, nothing spent ("Не хватает маны",
+  "Нет ячейки этого круга").
 
 ## Racial damage absorbers [OWNER]
 - Absorption is 1:1; absorbed part does not hit balance (like temp HP). Other traits/classes/races may add other absorbers.

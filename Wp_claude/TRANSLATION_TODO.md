@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (881)
+## Нет в ru.json (880)
 
-### catalog (124)
+### catalog (123)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -27,7 +27,6 @@
 - `catalog.field.cost`
 - `catalog.field.crit_mult`
 - `catalog.field.crit_range`
-- `catalog.field.damage`
 - `catalog.field.damage_medium`
 - `catalog.field.damage_medium2`
 - `catalog.field.damage_small`
@@ -909,9 +908,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (693)
+## Нет в en.json (692)
 
-### catalog (124)
+### catalog (123)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -934,7 +933,6 @@
 - `catalog.field.cost`
 - `catalog.field.crit_mult`
 - `catalog.field.crit_range`
-- `catalog.field.damage`
 - `catalog.field.damage_medium`
 - `catalog.field.damage_medium2`
 - `catalog.field.damage_small`
@@ -1622,7 +1620,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (1050)
+## Лишние ключи (нигде не нужны) (1105)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1680,6 +1678,15 @@
 - `class_tab.caster.mana`
 - `class_tab.caster.none`
 - `class_tab.caster.slots`
+- `class_tab.magic.level`
+- `class_tab.magic.mana`
+- `class_tab.magic.mana_mode`
+- `class_tab.magic.progression`
+- `class_tab.magic.table`
+- `class_tab.magic_title`
+- `class_tab.mana.manual`
+- `class_tab.mana.table`
+- `class_tab.max_circle_none`
 - `class_tab.mode.active`
 - `class_tab.mode.permanent`
 - `class_tab.mode.toggle`
@@ -1687,25 +1694,37 @@
 - `class_tab.n.caster`
 - `class_tab.n.fort`
 - `class_tab.n.mana`
+- `class_tab.n.max_circle`
 - `class_tab.n.ref`
 - `class_tab.n.will`
 - `class_tab.no_class`
 - `class_tab.number`
 - `class_tab.own.charges`
+- `class_tab.own.meta_circles`
+- `class_tab.own.meta_effect`
+- `class_tab.own.meta_pct`
 - `class_tab.own.mode`
 - `class_tab.own.name`
 - `class_tab.own.number_formula`
 - `class_tab.own.number_name`
 - `class_tab.own.recharge`
 - `class_tab.own.text`
+- `class_tab.own_class_name`
+- `class_tab.own_class_title`
 - `class_tab.own_title`
 - `class_tab.professionalism`
+- `class_tab.prog.class`
+- `class_tab.prog.own`
 - `class_tab.recharge.combat_end`
 - `class_tab.recharge.combat_start`
 - `class_tab.recharge.long_rest`
 - `class_tab.recharge.manual`
 - `class_tab.recharge.short_rest`
 - `class_tab.record`
+- `class_tab.src.manual`
+- `class_tab.src.own`
+- `class_tab.src.progression`
+- `class_tab.src.table`
 - `combat.actions`
 - `combat.attacks`
 - `combat.cycle`
@@ -1731,6 +1750,18 @@
 - `counter.overload`
 - `counter.pain`
 - `counter.speed`
+- `damage_type.acid`
+- `damage_type.bludgeoning`
+- `damage_type.cold`
+- `damage_type.fire`
+- `damage_type.force`
+- `damage_type.lightning`
+- `damage_type.negative`
+- `damage_type.piercing`
+- `damage_type.positive`
+- `damage_type.pure`
+- `damage_type.slashing`
+- `damage_type.sound`
 - `dialog.cancel`
 - `dialog.ok`
 - `drive.points`
@@ -1843,7 +1874,12 @@
 - `form.field.damage_small`
 - `form.field.damage_small2`
 - `form.field.damage_text`
+- `form.field.damage_type`
 - `form.field.description`
+- `form.field.dice_cap`
+- `form.field.dice_count`
+- `form.field.dice_per`
+- `form.field.die_size`
 - `form.field.discount`
 - `form.field.dtype`
 - `form.field.durability`
@@ -1852,6 +1888,7 @@
 - `form.field.entry`
 - `form.field.event`
 - `form.field.flags`
+- `form.field.flat`
 - `form.field.focus`
 - `form.field.fort`
 - `form.field.full_ticks`
@@ -1885,6 +1922,7 @@
 - `form.field.notes`
 - `form.field.ov`
 - `form.field.parents`
+- `form.field.per_levels`
 - `form.field.per_tick_dice`
 - `form.field.per_tick_hp`
 - `form.field.permanent`
@@ -2365,6 +2403,11 @@
 - `spell_card.school`
 - `spell_card.sr`
 - `spell_card.target`
+- `spell_damage.dice`
+- `spell_damage.flat`
+- `spell_damage.maxed`
+- `spell_damage.part`
+- `spell_damage.percent`
 - `statuses.dice`
 - `statuses.end`
 - `statuses.end_of_combat`
@@ -2466,8 +2509,10 @@
 - `tabs_page.catalogs.tab_packs`
 - `tabs_page.catalogs.warnings`
 - `tabs_page.class.add_own`
+- `tabs_page.class.class_magic`
 - `tabs_page.class.effects`
 - `tabs_page.class.empty`
+- `tabs_page.class.own_class`
 - `tabs_page.class.own_edit`
 - `tabs_page.col.actions`
 - `tabs_page.col.base_buff`
@@ -2481,6 +2526,7 @@
 - `tabs_page.col.comfort_received`
 - `tabs_page.col.cooldown`
 - `tabs_page.col.cost`
+- `tabs_page.col.damage`
 - `tabs_page.col.heal_rating`
 - `tabs_page.col.id`
 - `tabs_page.col.in_hands`
@@ -2611,11 +2657,18 @@
 - `tabs_page.spells.cantrip_name`
 - `tabs_page.spells.cast`
 - `tabs_page.spells.circle`
+- `tabs_page.spells.circle_info`
+- `tabs_page.spells.circle_title`
 - `tabs_page.spells.cost_mana`
 - `tabs_page.spells.cost_refused`
 - `tabs_page.spells.cost_slot`
+- `tabs_page.spells.damage_line`
 - `tabs_page.spells.edit_spell`
 - `tabs_page.spells.empty`
+- `tabs_page.spells.meta_effect`
+- `tabs_page.spells.meta_head`
+- `tabs_page.spells.meta_item`
+- `tabs_page.spells.metamagic`
 - `tabs_page.spells.mode.all`
 - `tabs_page.spells.mode.known`
 - `tabs_page.spells.price`

@@ -30,8 +30,11 @@ details live there, not here. If a change breaks a principle, it is a bug or an 
 - Choices of a class (groups, picks, levels, needs), professionalism numbers, a professionalism spell with none left
   (Q377), reminders of drives: the program warns, the GM decides (RULES/classes.md "Owner decisions", D30).
 - A refusal is only for an impossible state (no such entry, a spell above the mana level), with a reason text in
-  Russian. Package 53 (owner): a cast with too little mana / no slot is no longer refused: it warns, the mana goes
-  to 0 (the cost of the missing part: Q392).
+  Russian. THE OWNER'S EXCEPTION (package 54, decision 2; the package 53 "warn and spend to 0" reverted): "Если маны
+  не хватает, каст невозможно использовать. Должно писать «не хватает маны»." A cast with too little mana / no slot
+  of the circle is REFUSED, nothing spent ("Не хватает маны: нужно X, есть Y" / "Нет ячейки этого круга").
+- Package 54: a spell above the max circle of the class progression and a school ability below its overload
+  condition ("удвоенный максимальный круг") WARN, never block.
 - Package 52: item requirements (free text + the player's checkbox "Я подхожу под условия" + a named qualification),
   a doll item in another slot, an over-full base or Разгрузка: a yellow mark / a warning line, never a block
   (RULES/gear.md "Containers, requirements").

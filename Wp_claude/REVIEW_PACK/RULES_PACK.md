@@ -940,6 +940,9 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
 
 #### Mana source [OWNER]
 - Each class has its OWN mana table, entered by hand per level. Race/feats/abilities can add mana too.
+- [OWNER, package 54] The caster classes carry their level tables (max circle + class mana, classes.md "Owner
+  decisions package 54"); the Class tab sets the progression and the mana (by the table / by hand) without the
+  catalog.
   Example: race gives 6, class level 1 gives 2 (or put 2 in class and 6 in a racial ability).
 
 #### Spell cost [OWNER, confirmed]
@@ -963,7 +966,9 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
   Example: balance 2, cost 5 -> OT 3, pain 1, DC 16.
 - Spells from magic items and consumables give no overload and cost no balance [OWNER]. Item activation still costs spirit.
 - Armor and shield spell penalties (extra mana cost, failure chance, failure mode "cancel" / "zero_balance"):
-  gear.md "Armor" [OWNER, package 9].
+  gear.md "Armor" [OWNER, package 9]; package 54: mana casters have no failure chance.
+- Not enough mana / no slot of the circle [OWNER, package 54]: the cast is refused, nothing spent ("Не хватает маны",
+  "Нет ячейки этого круга").
 
 #### Racial damage absorbers [OWNER]
 - Absorption is 1:1; absorbed part does not hit balance (like temp HP). Other traits/classes/races may add other absorbers.
@@ -986,6 +991,8 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
   abilities, professionalism, hit die. NOT needed: BAB / saves / mana / other-energy tables per level. The player
   types those himself; they are already editable, so do not build level tables. Abilities of level 7+ and options
   with a minimum level above 6 are out for now.
+  [Package 54, owner decision 1, below] the max spell circle and the class mana are level tables again: each caster
+  class has its own (the class text columns); BAB / saves stay typed.
 - D-C2: Колдун "Сила наследия" in the level table IS "Подход" (one ability, named twice). The player picks ONE of the
   9 approaches at level 1.
 - Choice groups (approach, school, bond item, bond creature, secrets): each option is a single entry with a group tag
@@ -1062,10 +1069,45 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
 - Q381: "Магия в доспехах" is an effect of the ability with the manual condition "в своём доспехе-фокусе".
   [OWNER, package 53, Q383 closed] "NO extra mana cost for casting in that armor. You pay the NORMAL cost anyway":
   target spell_armor_penalty_free 1: while it is on, the armor spell penalty (extra mana) is 0; the normal circle
-  cost (mana / slot, balance) is paid. The failure chance: Q389.
+  cost (mana / slot, balance) is paid. The failure chance: package 54 (owner decision 4, Q389 closed): a mana
+  caster has none at all (gear.md "Armor").
   "Отбросить материалы": no feat text in the owner data: stays text.
 - Cast (G4): the Spells tab Cast / Cantrip runs cast_spell; a cantrip (circle 0) spends one charge of the class
   cantrip ability (classes.json cantrip_charge, "5 кантрипов в день"), refused at 0.
+
+#### Owner decisions [OWNER 2026-12-08, package 54] (word for word)
+- Decision 1: "волшебнику, колдуну и отступнику дается разный прирост кругов и маны с уровнем. А также в классе нужно
+  иметь возможность без каталога настроить себе того же отступника (ставить, например, ману вручную и выбрать
+  прогрессию кругов)."
+  Built: the class catalog entries Волшебник, Колдун, Отступник carry circle_table and mana_table (the class text
+  columns "Круг заклинаний" / "Магическая энергия", index 0 = level 1; above the table = its last row); caster "mana".
+  - Волшебник: circle 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9, 9; mana 2, 4, 7, 11, 16, 24, 33, 44,
+    56, 72, 88, 104, 120, 136, 152, 168, 184, 200, 216, 232.
+  - Колдун: circle 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9; mana 3, 5, 8, 14, 19, 29, 37, 51, 63, 81,
+    97, 115, 131, 149, 165, 183, 199, 217, 233, 249.
+  - Отступник: circle 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 6; mana 1, 2, 3, 5, 6, 9, 14, 17, 22,
+    29, 34, 41, 50, 57, 67, 81, 95, 113, 133, 144.
+  - The Class tab, without the catalog (button "Магия класса..."): "Прогрессия кругов" (by the own class table /
+    Волшебник / Колдун / Отступник / Своя: a level -> circle table of 20 levels the player fills) and "Мана класса"
+    (по таблице класса / вручную: a typed number, its source "вручную"); command set_class_magic; saved with the
+    character (the chosen table is copied: the file works without the catalog). "Свой класс..." (set_own_class)
+    makes a class record by hand (no tables: its progression and mana are set the same way). A class with no mana
+    table of its own reads "по таблице" from the mana table of the chosen progression class (Q393).
+  - MAX CIRCLE = a sheet number of the chosen progression at the character level, shown on the Class tab with its
+    source ("Волшебник, таблица класса" / "прогрессия: Отступник" / "своя прогрессия"); formula variable max_circle
+    (0 without a table). Wired (Q366 closed): the school condition "перегрузка ... равна или превышает его удвоенный
+    максимальный круг" (ClassActive.min_overload "2 * max_circle": a lower overload WARNS on the button, never
+    blocks); the numbers Взрыв барьера 3 x circle (damage cut, Bull Rush), 2d6 x circle (dice count), Шаг через
+    измерения 30 ft x circle, Предсказанная фортуна circle d20, Подавление боли 3 x circle temp HP and circle pain,
+    Дождь магии circle (+ the target's vulnerabilities by hand), Поход по кошмарам 2 x circle rounds, Старение 2 x
+    circle mark and circle damage; Неостановимое чудовище: the status gives +2 x circle to every stat and DR /silver
+    2 x circle (fast healing: a number, the sheet has no fast healing); Магический клинок min(overload, circle) and
+    min(overload / 2, circle) ("Максимальный бонус зачарования равен кругу волшебника"); a spell above the max circle
+    (learn, catalog Buy / Add, the professionalism spell "Вашего максимального круга") WARNS
+    (spell_above_max_circle), never refused.
+  - Klementin (Волшебник 1): max circle 1, class mana 2 (+ Ragmal 6 = 8).
+- Decision 7 (Q367, owner "да"): the worn armor AC bonus is the formula variable armor_ac; Бункерная защита shows the
+  number "максимум скопленных временных хитов" = 2 * armor_ac (armor 4 -> 8).
 
 #### Structure
 - Class entry (catalog kind classes, classes.json): name, hit die, own professionalism (its text; its numbers are class numbers),
@@ -1490,7 +1532,12 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
     penalty after reductions) can cost at most that much; above it the spell CANNOT be cast (clear refusal, no cut).
     Tests: level 5, cost 3 + 2 -> cast; level 4 -> refused; level 4, cost 5 -> refused; level 4, penalty lowered to 1
     -> cast. Source note: the "magic" penalty adds extra mana/balance cost in any combination.
-  - Failure: slot casters always have the failure chance; mana casters only if the chance > 0. The app rolls no dice:
+  - [OWNER, package 54, decision 4; Q389 closed; RULE CHANGE] "Механика доспеха для арканных магов (мана) - повышает
+    стоимость в мане для закла. А для божественных даёт шанс. Т.к. волшебник использует ману, у него нет шанса
+    провала. В доспехе или без." MANA casters NEVER have the armor failure chance (only the extra mana cost above);
+    slot / divine casters have the failure chance (their failure modes below). Tests: mana caster, penalty 2 / 20%:
+    Sleep costs 1 + 2 = 3 mana, no chance; slot caster: chance 20%.
+  - Failure: slot casters always have the failure chance (mana casters: none, package 54). The app rolls no dice:
     the player reports the roll (command resolve_spell_failure). Failure mode of the caster (data): "cancel" = the
     spell is not cast and nothing paid is refunded [OWNER, package 10, closes Q51]; "zero_balance" = the spell still
     works and the balance drops to 0 as an extra cost. A slot caster with chance 0 has nothing to roll (accepted Q52). Divine
@@ -2158,20 +2205,43 @@ A spell is: name + damage (if any) + range or AoE (if any) + optional effect (bo
   [package 12] Built as combat.md "Stances" (is_stance + active_stance). "Disable a bonus" (Dex to AC, dodge) is a block
   effect since package 13 (buffs.md "Block effects", e.g. block_bonus dodge on ac).
 
-#### Metamagic [OWNER, package 10, docs only; not built]
+#### Metamagic [OWNER, package 10; built in package 54]
 - Metamagic "+1 circle" raises the spell cost by 2 mana (circle table 0, 1, 3, 5, 7, 9, 11, 13, 15, 17 for circles 0-9).
 - A cantrip (cost 0) with +1 circle costs 2, so it is available from level 2 (the per-spell limit = level of mana,
   classes_magic.md "Mana level").
 - Slot casters use a slot of the needed circle; the same per-spell limit applies.
 - [OWNER, Q62 accepted] Each further +1 circle adds another +2 mana.
+- [OWNER, package 54, decision 3] "Разделяем источники. Есть заклинания, которые знает персонаж. Они могут быть с
+  улучшениями (например, +3 к концентрации или метамагия). Это значит, что заклинание не меняет стоимость в мане, но
+  при этом может иметь особые эффекты. Черта позволяет усиливать заклинания. Если открываешь список заклинаний,
+  которые знаешь, можешь выбрать «Произнести» или «Метамагия» (две кнопки вплотную к названию заклинания).
+  Произнести = как обычно. Метамагия покажет доступные метамагии, и если навести мышкой - считает изменения (тултип:
+  есть такая-то метамагия и даёт то-то). Если нет метамагии (черт), этой кнопки даже не будет."
+  - Learned upgrades (spell mastery, progression.md, incl. a learned metamagic) are part of the spell: NO mana change
+    (Q391 closed); their effects are shown on the row and the hover.
+  - Metamagic FEATS: a feat may carry a metamagic (name, circle increase, an optional "up to" increase, effect text,
+    damage percent, damage at the maximum). Catalog (module "classic", PF1e circle increases): Усилить заклинание
+    (Empower +2, damage x1.5), Максимизировать заклинание (Maximize +3, damage at the maximum), Продлить заклинание
+    (Extend +1), Ускоренное заклинание (Quicken +4), Безмолвное заклинание (Silent +1), Неподвижное заклинание
+    (Still +1), Увеличить дальность заклинания (Enlarge +1), Расширить заклинание (Widen +3), Повысить круг заклинания
+    (Heighten: +1 up to circle 9, the player picks). The player's own ability may be metamagic (the own-ability form:
+    +circles, effect, damage %).
+  - The known spell row: "Произнести" and "Метамагия" next to the name; "Метамагия" only with a metamagic feat; its
+    menu lists the metamagics (every rise of a Heighten-like feat up to circle 9); the hover computes the cast with it
+    (new circle, mana = the spell cost + 2 x rise, balance, overload, the effect, the changed damage); choosing one
+    casts it (cast_spell metamagic=<feat>): the same rules as a cast (not enough mana = refused; the mana level
+    limit; a slot caster spends a slot of the raised circle; a cantrip raised is a circle 1+ spell). "Изменить" and
+    "Усиления" are the bottom buttons of the selected row.
+  - Example (tested): Sleep (circle 1, 1 mana) with Empower at level 5: circle 3, mana 5, balance 5, overload 2.
 
 #### Spell list [OWNER, package 53]
 - The Spells tab is the list: filters circle, school, name, "known / all" (known = the character's spells; all = the
   spell catalog). Hover = the spell card (description, casting time, range, target / area, duration, save, SR,
   components, school), the LIVE cost for this character, the upgrades taken, the source (book / catalog entry).
 - "Произнести" on the row spends what the cast rules say (classes_magic.md "Spell cost"; the armor rule: classes.md
-  Q381 / Q383). Not enough mana / no slot: a Russian warning, never a block; the mana goes to 0, no slot is spent;
-  the cost of the missing part: Q392.
+  Q381 / Q383). [OWNER, package 54, decision 2; the package 53 warning reverted, Q392 closed] "Если маны не хватает,
+  каст невозможно использовать. Должно писать «не хватает маны»." Not enough mana: refused, nothing spent, "Не
+  хватает маны: нужно X, есть Y"; a slot caster without a slot: refused, "Нет ячейки этого круга".
 - "Изменить": the spell form (name, circle, school, description, range, duration, save, components, own mana cost:
   empty = the circle table); saved with the character; the editor mode: the full form.
 - "Усиления": the spell mastery upgrade (progression.md "Spell mastery": 25 * (1 + circle^2), 3 slots) with the price
@@ -2179,7 +2249,24 @@ A spell is: name + damage (if any) + range or AoE (if any) + optional effect (bo
 - Spell prices (training.md): 20 + 10 x circle^2, book / teacher half, then the spell price discount [OWNER, Q377
   closed as built]. Catalog Buy pays it; Add (free) only in the editor mode.
 - The classic spell catalog: Pathfinder 1e OGL data (wp/catalog/data/spells/SOURCE.md), module "classic", English
-  texts; circle = sorcerer / wizard level, else the lowest class level (Q390).
+  texts; the catalog circle = sorcerer / wizard level, else the lowest class level.
+- [OWNER, package 54, decision 5; Q390 closed] "В закле укажи в описании, какие классы на каком круге могут брать, и
+  всё. Не запрещай брать, но не удаляй описание. Если добавляешь себе спелл, просто выбирай, каким кругом его
+  занести." The class levels are kept (card "Круги по классам"); Buy / Add asks the circle (default = the catalog
+  circle); the price (training.md) and the cast cost follow the chosen circle, stored on the character's spell; never
+  refused by class. Tested: Fireball as circle 3 = price 110, cast 5 mana; as circle 4 = 180, 7 mana.
+
+#### Spell damage [OWNER, package 54, decision 6]
+- "Урон у заклинаний как правило несколько кубов на уровень или +куб каждые 2 уровня. Надо просто иметь возможность
+  добавить это в уроне."
+- A damage part (form "Изменить" table "Урон", the catalog card field damage): dice count (a formula, may use level),
+  die, "+ кубов" for every "уровней" caster levels, the cap of dice (0 = none), the flat part (a formula), the damage
+  type, the save. Caster level = the character level (Q170). Shown COMPUTED in the row and the hover ("5d6 огонь"),
+  no rolls; Empower shows "x150%", Maximize "максимум N".
+- Examples: Fireball 1d6 per level, max 10d6 (level 5 = 5d6, level 12 = 10d6); "+1d6 каждые 2 уровня" = 1 die per 2
+  levels; Magic Missile "1d4+1 за ракету, +1 ракета за 2 уровня после 1-го, макс 5" fits the formulas: dice and flat
+  min(1 + (level - 1) / 2, 5) (level 9 = 5d4+5). Shipped with damage data: Fireball, Lightning Bolt, Cone of Cold,
+  Burning Hands, Shocking Grasp, Magic Missile; the other classic spells keep the damage in the text (Edit).
 
 ## File: skills_list.md
 
@@ -2920,6 +3007,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | magic.concentration_base | 10 | DC | concentration DC = base + per_ot * OT |
 | magic.concentration_per_ot | 2 | DC | concentration DC per OT gained |
 | actions.standard | 2 | actions | a standard action (shift 1, move 1, full-round 3) |
+| magic.metamagic_mana_per_circle | 2 | mana | metamagic: each +1 circle raises the spell mana cost by this (RULES/spells.md Metamagic, package 54) |
 | magic.slot_overload_mult | 2 |  | slot casters and cantrips: overload = this * actions |
 | pain.death_cap | 8 | pain | pain count that kills |
 | rest.short_rest_costs | {"heal": 1, "charges": 2, "spirit": 2, "stat": 1, "pain": 1, "mana": 1, "divine": 1} | BP | short rest option prices |

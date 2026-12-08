@@ -493,6 +493,15 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   free, the count +1, the reminder becomes a trigger note; warnings, never refusals: prof_number (N is not count + 1),
   prof_over_level (also in the class view); `buy_professionalism` of such a class = `pack_cmds.prof_take` of the next
   number (the same code path). The Volshebnik tower bonuses are base buff items (RULES/gear.md "Base").
+  Package 54 (owner decision 1): the class entries carry circle_table / mana_table (the class text level tables);
+  ClassInfo keeps them and the player's setup (progression "" / <class id> / "own" with its copied table,
+  progression_mana, mana_mode table / manual; command `set_class_magic`, the Class tab "Magiya klassa..."; a class
+  made by hand: `set_own_class`, id own_class). `classes.max_circle` / `classes.mana` read the row of the level
+  (index 0 = level 1, above the table = the last row); the formula variables max_circle and armor_ac
+  (formula_vars._sheet). ClassActive.min_overload (a formula) warns in use_active (active_overload_low). A cast short
+  of mana / slot is refused (combat_cmds._refuse_short); cast_spell metamagic=<feat id> (Feat.metamagic, the
+  Metamagic record: circle_up, circle_up_max, effect, damage_percent, damage_max) raises the circle and the cost by
+  magic.metamagic_mana_per_circle per circle. SpellDamage dice_per / per_levels / dice_cap (spell_damage.dice).
   Package 51 (owner Q380): the class record numbers typed by the player in the class card (Character > Class card,
   editor mode; form "class"; command `set_class_numbers`): mana and caster type (any class), BAB and Fort / Ref /
   Will (typed_numbers classes); they add to the stored sheet base; Sources name the class (`sources.class_row`);

@@ -8,20 +8,43 @@ A spell is: name + damage (if any) + range or AoE (if any) + optional effect (bo
   [package 12] Built as combat.md "Stances" (is_stance + active_stance). "Disable a bonus" (Dex to AC, dodge) is a block
   effect since package 13 (buffs.md "Block effects", e.g. block_bonus dodge on ac).
 
-## Metamagic [OWNER, package 10, docs only; not built]
+## Metamagic [OWNER, package 10; built in package 54]
 - Metamagic "+1 circle" raises the spell cost by 2 mana (circle table 0, 1, 3, 5, 7, 9, 11, 13, 15, 17 for circles 0-9).
 - A cantrip (cost 0) with +1 circle costs 2, so it is available from level 2 (the per-spell limit = level of mana,
   classes_magic.md "Mana level").
 - Slot casters use a slot of the needed circle; the same per-spell limit applies.
 - [OWNER, Q62 accepted] Each further +1 circle adds another +2 mana.
+- [OWNER, package 54, decision 3] "Разделяем источники. Есть заклинания, которые знает персонаж. Они могут быть с
+  улучшениями (например, +3 к концентрации или метамагия). Это значит, что заклинание не меняет стоимость в мане, но
+  при этом может иметь особые эффекты. Черта позволяет усиливать заклинания. Если открываешь список заклинаний,
+  которые знаешь, можешь выбрать «Произнести» или «Метамагия» (две кнопки вплотную к названию заклинания).
+  Произнести = как обычно. Метамагия покажет доступные метамагии, и если навести мышкой - считает изменения (тултип:
+  есть такая-то метамагия и даёт то-то). Если нет метамагии (черт), этой кнопки даже не будет."
+  - Learned upgrades (spell mastery, progression.md, incl. a learned metamagic) are part of the spell: NO mana change
+    (Q391 closed); their effects are shown on the row and the hover.
+  - Metamagic FEATS: a feat may carry a metamagic (name, circle increase, an optional "up to" increase, effect text,
+    damage percent, damage at the maximum). Catalog (module "classic", PF1e circle increases): Усилить заклинание
+    (Empower +2, damage x1.5), Максимизировать заклинание (Maximize +3, damage at the maximum), Продлить заклинание
+    (Extend +1), Ускоренное заклинание (Quicken +4), Безмолвное заклинание (Silent +1), Неподвижное заклинание
+    (Still +1), Увеличить дальность заклинания (Enlarge +1), Расширить заклинание (Widen +3), Повысить круг заклинания
+    (Heighten: +1 up to circle 9, the player picks). The player's own ability may be metamagic (the own-ability form:
+    +circles, effect, damage %).
+  - The known spell row: "Произнести" and "Метамагия" next to the name; "Метамагия" only with a metamagic feat; its
+    menu lists the metamagics (every rise of a Heighten-like feat up to circle 9); the hover computes the cast with it
+    (new circle, mana = the spell cost + 2 x rise, balance, overload, the effect, the changed damage); choosing one
+    casts it (cast_spell metamagic=<feat>): the same rules as a cast (not enough mana = refused; the mana level
+    limit; a slot caster spends a slot of the raised circle; a cantrip raised is a circle 1+ spell). "Изменить" and
+    "Усиления" are the bottom buttons of the selected row.
+  - Example (tested): Sleep (circle 1, 1 mana) with Empower at level 5: circle 3, mana 5, balance 5, overload 2.
 
 ## Spell list [OWNER, package 53]
 - The Spells tab is the list: filters circle, school, name, "known / all" (known = the character's spells; all = the
   spell catalog). Hover = the spell card (description, casting time, range, target / area, duration, save, SR,
   components, school), the LIVE cost for this character, the upgrades taken, the source (book / catalog entry).
 - "Произнести" on the row spends what the cast rules say (classes_magic.md "Spell cost"; the armor rule: classes.md
-  Q381 / Q383). Not enough mana / no slot: a Russian warning, never a block; the mana goes to 0, no slot is spent;
-  the cost of the missing part: Q392.
+  Q381 / Q383). [OWNER, package 54, decision 2; the package 53 warning reverted, Q392 closed] "Если маны не хватает,
+  каст невозможно использовать. Должно писать «не хватает маны»." Not enough mana: refused, nothing spent, "Не
+  хватает маны: нужно X, есть Y"; a slot caster without a slot: refused, "Нет ячейки этого круга".
 - "Изменить": the spell form (name, circle, school, description, range, duration, save, components, own mana cost:
   empty = the circle table); saved with the character; the editor mode: the full form.
 - "Усиления": the spell mastery upgrade (progression.md "Spell mastery": 25 * (1 + circle^2), 3 slots) with the price
@@ -29,4 +52,21 @@ A spell is: name + damage (if any) + range or AoE (if any) + optional effect (bo
 - Spell prices (training.md): 20 + 10 x circle^2, book / teacher half, then the spell price discount [OWNER, Q377
   closed as built]. Catalog Buy pays it; Add (free) only in the editor mode.
 - The classic spell catalog: Pathfinder 1e OGL data (wp/catalog/data/spells/SOURCE.md), module "classic", English
-  texts; circle = sorcerer / wizard level, else the lowest class level (Q390).
+  texts; the catalog circle = sorcerer / wizard level, else the lowest class level.
+- [OWNER, package 54, decision 5; Q390 closed] "В закле укажи в описании, какие классы на каком круге могут брать, и
+  всё. Не запрещай брать, но не удаляй описание. Если добавляешь себе спелл, просто выбирай, каким кругом его
+  занести." The class levels are kept (card "Круги по классам"); Buy / Add asks the circle (default = the catalog
+  circle); the price (training.md) and the cast cost follow the chosen circle, stored on the character's spell; never
+  refused by class. Tested: Fireball as circle 3 = price 110, cast 5 mana; as circle 4 = 180, 7 mana.
+
+## Spell damage [OWNER, package 54, decision 6]
+- "Урон у заклинаний как правило несколько кубов на уровень или +куб каждые 2 уровня. Надо просто иметь возможность
+  добавить это в уроне."
+- A damage part (form "Изменить" table "Урон", the catalog card field damage): dice count (a formula, may use level),
+  die, "+ кубов" for every "уровней" caster levels, the cap of dice (0 = none), the flat part (a formula), the damage
+  type, the save. Caster level = the character level (Q170). Shown COMPUTED in the row and the hover ("5d6 огонь"),
+  no rolls; Empower shows "x150%", Maximize "максимум N".
+- Examples: Fireball 1d6 per level, max 10d6 (level 5 = 5d6, level 12 = 10d6); "+1d6 каждые 2 уровня" = 1 die per 2
+  levels; Magic Missile "1d4+1 за ракету, +1 ракета за 2 уровня после 1-го, макс 5" fits the formulas: dice and flat
+  min(1 + (level - 1) / 2, 5) (level 9 = 5d4+5). Shipped with damage data: Fireball, Lightning Bolt, Cone of Cold,
+  Burning Hands, Shocking Grasp, Magic Missile; the other classic spells keep the damage in the text (Edit).
