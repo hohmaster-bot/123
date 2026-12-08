@@ -55,7 +55,9 @@ def equip_hands(ch, iid="", side=""):
         raise CommandError("the %s hand is taken" % side, "hand_occupied", values=(side,))
     elif not side:
         side = next((s for s in hd.preferred(ch, it) if s in free), "")
-    return commit(_set_item(ch, iid, in_hands=True, hand=side), "equip_hands", "%s in hands" % it.name)
+    from wp.commands import container_cmds as cc  # package 52: requirements warn, never block
+    return commit(_set_item(ch, iid, in_hands=True, hand=side, carried=True, pouch=False), "equip_hands",
+                  "%s in hands" % it.name, {"warnings": cc.use_warnings(ch, it)})
 
 
 @command

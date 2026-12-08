@@ -1,0 +1,144 @@
+"""Package 52: the containers of the items and the player's own records (owner: "the base and the inventory must
+really work"). Warn, never block (DESIGN.md 4): every warning id goes to Result.info["warnings"] (i18n warning.<id>).
+
+- move_item(iid, place): bag / pouch (the unload) / base. The item leaves the doll and the hands. base = not carried
+  (no weight; base slots, a base buff gives its bonus there, RULES/gear.md "Base contents"); pouch = carried in the
+  unload (RULES/gear.md "Belt (unload)": consumables, base 10 L). Warnings: base_over (more base slots than the base
+  has), pouch_over (over the unload capacity), pouch_not_consumable (the unload is for consumables).
+- add_own_item(name, place, kind): an item made by hand (source "own"); kind "base" = an item placed on the base "by
+  agreement with the master" (owner): base buff, lies at the base, the tag tower when tower=True.
+- set_requirements_met(iid, on): the checkbox "I meet the conditions" (owner, package 52 Part 2).
+- add_own_ability(title, text, mode, charges_max, recharge, number_name, number_formula): the player's own ability
+  (owner: "Class abilities are NOT built by us: the player creates his own"): mode permanent (a feat: its effects
+  count while owned), toggle (a feat + its own status, off; D-SRC2 "on / off = a conditional buff"), active (a feat
+  with a panel button, use_active; the hover shows the charges and the number typed here).
+"""
+from dataclasses import replace
+
+from wp.commands.base import CommandError, command, commit
+from wp.core.effects import Status
+from wp.model import gear_view as gv
+from wp.model import ids
+from wp.model import sheet_numbers as sn
+from wp.model.character import Feat, Item, Usage
+from wp.model.class_types import ClassActive, ClassNumber
+
+OWN = "own"                            # the source of a record the player made by hand
+BASE_KIND = "base"                     # Item.kind of a base item "by agreement with the master"
+MODES = ("permanent", "toggle", "active")
+RECHARGES = ("manual", "short_rest", "long_rest", "combat_start", "combat_end")
+WARNINGS = ("base_over", "pouch_over", "pouch_not_consumable", "wrong_slot", "requirements_unmet",
+            "qualification_missing")
+
+
+def _item(ch, iid):
+    it = next((x for x in ch.items if x.iid == iid), None)
+    if it is None:
+        raise CommandError("no item %r" % (iid,), "no_such_item", values=(iid,))
+    return it
+
+
+def _put(ch, item):
+    return replace(ch, items=tuple(item if it.iid == item.iid else it for it in ch.items))
+
+
+def place_warnings(ch, it):
+    out = []
+    p = gv.place(it)
+    _used, _mx, base_over = sn.base_view(ch)
+    _pused, _cap, pouch_over = gv.pouch_view(ch)
+    if p == gv.BASE and base_over:
+        out.append("base_over")
+    if p == gv.POUCH:
+        if pouch_over:
+            out.append("pouch_over")
+        if not it.consumable:
+            out.append("pouch_not_consumable")
+    return out
+
+
+@command
+def move_item(ch, iid="", place=gv.BAG):
+    if place not in gv.PLACES:
+        raise CommandError("unknown place %r" % (place,), "unknown_place", values=(place,))
+    it = _item(ch, iid)
+    if gv.place(it) == place:
+        raise CommandError("%s is already there" % it.name, "already_there", values=(it.name,))
+    new_it = replace(it, equipped=False, in_hands=False, hand="", carried=place != gv.BASE, pouch=place == gv.POUCH)
+    new = _put(ch, new_it)
+    return commit(new, "move_item", "%s -> %s" % (it.name, place), {"warnings": place_warnings(new, new_it)})
+
+
+@command
+def add_own_item(ch, name="", place=gv.BAG, kind="", tower=False):
+    name = str(name).strip()
+    if not name:
+        raise CommandError("an item needs a name", "name_required")
+    if place not in gv.PLACES:
+        raise CommandError("unknown place %r" % (place,), "unknown_place", values=(place,))
+    base = kind == BASE_KIND
+    if base:
+        place = gv.BASE
+    iid = ids.make_id(name, [it.iid for it in ch.items])
+    it = Item(iid=iid, name=name, kind=kind, source=OWN, base_buff=base, carried=place != gv.BASE,
+              pouch=place == gv.POUCH, tags=(gv.TOWER_TAG,) if base and tower else ())
+    new = replace(ch, items=ch.items + (it,))
+    return commit(new, "add_own_item", "%s added" % name, {"iid": iid, "warnings": place_warnings(new, it)})
+
+
+@command
+def set_requirements_met(ch, iid="", on=True):
+    it = _item(ch, iid)
+    return commit(_put(ch, replace(it, requirements_met=bool(on))), "set_requirements_met",
+                  "%s requirements %s" % (it.name, bool(on)))
+
+
+def use_warnings(ch, it):
+    """The warnings of using / equipping an item (owner: requirements are anything, never a block)."""
+    unticked, missing = gv.requirement_marks(ch, it)
+    return (["requirements_unmet"] if unticked else []) + (["qualification_missing"] if missing else [])
+
+
+def item_usable(it):
+    """What "Use" does for an item: "consumable" (use_consumable), "charge" (spend_charge) or "" (nothing)."""
+    if it.consumable:
+        return "consumable"
+    return "charge" if it.usage is not None and it.usage.charges_max > 0 else ""
+
+
+@command
+def add_own_ability(ch, title="", text="", mode="permanent", charges_max=0, recharge="manual", number_name="",
+                    number_formula=""):
+    title = str(title).strip()
+    if not title:
+        raise CommandError("an ability needs a name", "name_required")
+    if mode not in MODES:
+        raise CommandError("unknown mode %r" % (mode,), "unknown_mode", values=(mode,))
+    if recharge not in RECHARGES:
+        raise CommandError("unknown recharge %r" % (recharge,), "unknown_recharge", values=(recharge,))
+    charges_max = int(charges_max or 0)
+    if charges_max < 0:
+        raise CommandError("charges below 0", "out_of_range", values=(charges_max, 0, None), min=0)
+    fid = ids.make_id(title, [f.fid for f in ch.feats] + [s.sid for s in ch.statuses])
+    usage = Usage(charges_max, charges_max, recharge) if charges_max else None
+    numbers, actives, brought, statuses = (), (), (), ch.statuses
+    if str(number_formula).strip():
+        from wp.core import formula as fm
+        from wp.model import formulas as fx
+        try:
+            fx.validate(str(number_formula).strip())
+        except fm.FormulaError as e:
+            raise CommandError("bad formula: %s" % e, "bad_effect_formula", values=(str(e),))
+        numbers = (ClassNumber(fid + "_n", str(number_name).strip() or title, str(number_formula).strip()),)
+    if mode == "active":
+        actives = (ClassActive(fid, title, str(text), "feat:" + fid if usage else "",
+                               hover=tuple(n.nid for n in numbers)),)
+    if mode == "toggle":
+        sid = ids.make_id(title + " on", [s.sid for s in ch.statuses] + [fid])
+        statuses = ch.statuses + (Status(name=title, sid=sid, active=False, source="feat:" + fid,
+                                         note=str(text)),)
+        brought = ("statuses:" + sid,)
+    feat = Feat(fid=fid, title=title, source=OWN, text=str(text), usage=usage, numbers=numbers, actives=actives,
+                brought=brought)
+    new = replace(ch, feats=ch.feats + (feat,), statuses=statuses)
+    return commit(new, "add_own_ability", "%s added" % title, {"fid": fid})

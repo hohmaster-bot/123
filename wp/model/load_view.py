@@ -9,7 +9,7 @@ from wp.model import items as itm
 
 def in_bag(it):
     """Bag = carried, not worn, not in the hands, not a weapon (gear.md "Bag")."""
-    return it.carried and not it.equipped and not it.in_hands and it.kind != "weapon"
+    return it.carried and not it.equipped and not it.in_hands and it.kind != "weapon" and not it.pouch   # pkg 52: the unload is worn
 
 
 def bag_weight_l(ch):

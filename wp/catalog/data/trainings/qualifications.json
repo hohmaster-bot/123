@@ -1,0 +1,28 @@
+{
+ "kind": "trainings",
+ "format": 1,
+ "title": "qualifications",
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "note": "Package 52 (owner Part 2): named qualifications an item may need (Item.needs_qualification). A qualification is BOUGHT like a feat; its price is not set yet (Wp_claude/OPEN_QUESTIONS.md Q385): the price field is EMPTY, Buy is refused (no_price), Add (free) works. The entry is a sample: the player or the GM writes the real ones in the catalog editor."
+ },
+ "source": {
+  "id": "core",
+  "name": "Базовые",
+  "name_i18n": {
+   "en": "Core"
+  }
+ },
+ "entries": [
+  {
+   "id": "qualification_sample",
+   "name": "Квалификация (образец)",
+   "sample": true,
+   "module": "core",
+   "price": "",
+   "qualification": true,
+   "text": "Образец квалификации: название пишется в поле «Квалификация» предмета; без неё предмет показывает предупреждение (никогда не запрет). Цена не задана (вопрос Q385)."
+  }
+ ]
+}

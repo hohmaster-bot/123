@@ -100,7 +100,9 @@ def activate_item(ch, iid="", kind=None):
         raise CommandError("not enough spirit: need %d, have %d" % (spirit, ch.spirit_current), "not_enough_spirit_need", values=(spirit, ch.spirit_current))
     on = replace(itm.switch(it, True, dv.picks(ch, it)), active_until=UNTIL[kind])        # enchanted: current HP +N
     new = replace(_put(ch, on), spirit_current=ch.spirit_current - spirit)
-    return commit(new, "activate_item", "%s activated for %d spirit (%s)" % (it.name, spirit, kind))
+    from wp.commands import container_cmds as cc  # package 52: requirements warn, never block
+    return commit(new, "activate_item", "%s activated for %d spirit (%s)" % (it.name, spirit, kind),
+                  {"warnings": cc.use_warnings(ch, it)})
 
 
 @command

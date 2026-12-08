@@ -51,7 +51,9 @@ def equip_item(ch, iid="", swap=False):
                                values=(it.slot, other.name), slot=it.slot, item=other.iid)
         if other is not None:
             ch = _put(ch, replace(other, equipped=False))
-    return commit(_put(ch, replace(it, equipped=True)), "equip_item", "%s worn" % it.name)
+    from wp.commands import container_cmds as cc  # package 52: requirements warn, never block
+    return commit(_put(ch, replace(it, equipped=True, carried=True, pouch=False)), "equip_item", "%s worn" % it.name,
+                  {"warnings": cc.use_warnings(ch, it)})
 
 
 @command
@@ -127,7 +129,9 @@ def use_consumable(ch, iid="", n=1):
             raise CommandError("%s activates status %r, which is not on the sheet" % (it.name, it.on_use_status), "activates_status_which_not", values=(it.name, it.on_use_status))
         new, started = cc._start(new, st)
         new = cc._put_status(new, started)
-    return commit(new, "use_consumable", "%s -%d (%d left)" % (it.name, n, it.quantity - n))
+    from wp.commands import container_cmds as cc  # package 52: requirements warn, never block
+    return commit(new, "use_consumable", "%s -%d (%d left)" % (it.name, n, it.quantity - n),
+                  {"warnings": cc.use_warnings(ch, it)})
 
 
 def _effects(effects):

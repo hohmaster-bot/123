@@ -65,6 +65,7 @@ def rows(ch, entries):
     out = []
     for e in entries:
         ok, why = unlocked(ch, e)
-        out.append((e["id"], e.get("name", e["id"]), e.get("module", ""), price(ch, e), units(ch, e["id"]),
+        cost = price(ch, e) if str(e.get("price", "")).strip() else ""     # package 52: no price yet (Q385)
+        out.append((e["id"], e.get("name", e["id"]), e.get("module", ""), cost, units(ch, e["id"]),
                     limit(ch, e), ok, why))
     return tuple(out)

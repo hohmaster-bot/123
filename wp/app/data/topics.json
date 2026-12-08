@@ -305,6 +305,18 @@
    "training",
    "log"
   ],
+  "add_own_ability": [
+   "all"
+  ],
+  "add_own_item": [
+   "all"
+  ],
+  "move_item": [
+   "all"
+  ],
+  "set_requirements_met": [
+   "all"
+  ],
   "equip_hands": [
    "all"
   ],

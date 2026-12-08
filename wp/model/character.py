@@ -143,6 +143,11 @@ class Item:
     triggers: Tuple[Trigger, ...] = ()   # reminders on events or by hand (package 36, decision 6)
     rerolls: Tuple[Reroll, ...] = ()   # package 38 (decision 7): reroll charges this carrier grants
     brand: str = ""                    # package 47 (Ranniag): the item brand; elsewhere shown "<name> [<brand>]"
+    pouch: bool = False                # package 52: in the unload (RULES/gear.md "Belt (unload)"); carried, weighs
+    text: str = ""                     # package 52: the description (a base item "by agreement with the master" too)
+    requirements: str = ""             # package 52 (owner): the requirements, free text (hover, form); never blocks
+    requirements_met: bool = False     # package 52: "the character meets the conditions", ticked by the player
+    needs_qualification: str = ""      # package 52: the name of a qualification (a catalog training) the item needs
 
 
 @dataclass(frozen=True)

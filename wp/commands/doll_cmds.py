@@ -2,7 +2,8 @@
 holds, swap two entries. Entries = the single doll slots and the two hands (model/doll_layout.py).
 
 - equip_to_slot(iid, slot, swap): a hand entry = equip_hands with that side (hands rules, refusal hands full /
-  hand taken); a single slot = equip_item; the item must fit: Item.slot is that slot (refusal item_not_fit_slot).
+  hand taken); a single slot = equip_item; package 52 (warn, never block): an item of another slot goes in with the
+  warning wrong_slot (Item.slot becomes the chosen slot); swap=True takes the old item off (it stays in the bag).
 - unequip_slot(slot): takes the item off (refusal slot_empty).
 - swap_slots(a, b): two hands = move_hand_item with swap; two single slots: each item must fit the other slot
   (refusal item_not_fit_slot); an empty side just moves.
@@ -32,9 +33,16 @@ def equip_to_slot(ch, iid="", slot="", swap=False):
     if slot in dl.HAND_ENTRIES:
         r = attack_cmds.equip_hands(ch, iid=iid, side=dl.HAND_ENTRIES[slot])
         return commit(r.state, "equip_to_slot", "%s in %s" % (iid, slot))
-    _fits(ch.item(iid), slot)
+    it = ch.item(iid)
+    warn = []
+    if it.slot != slot:                # package 52: warn, never block: the item now sits in the chosen slot
+        if it.slot:
+            warn.append("wrong_slot")
+        ch = replace(ch, items=tuple(replace(x, slot=slot, equipped=False) if x.iid == iid else x for x in ch.items))
     r = item_cmds.equip_item(ch, iid=iid, swap=swap)
-    return commit(r.state, "equip_to_slot", "%s in %s" % (iid, slot))
+    from wp.commands import container_cmds as cc
+    warn += cc.use_warnings(r.state, r.state.item(iid))
+    return commit(r.state, "equip_to_slot", "%s in %s" % (iid, slot), {"warnings": warn})
 
 
 def _holder(ch, slot):

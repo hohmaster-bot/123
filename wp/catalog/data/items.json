@@ -56,6 +56,7 @@
    "name": "Башня волшебника: Магический источник (1)",
    "kind": "misc",
    "base_buff": true,
+   "tags": ["tower"],
    "base_slot_cost": 1
   },
   {
@@ -63,6 +64,7 @@
    "name": "Башня волшебника: Магическое поле (1)",
    "kind": "misc",
    "base_buff": true,
+   "tags": ["tower"],
    "base_slot_cost": 1
   },
   {
@@ -70,6 +72,7 @@
    "name": "Башня волшебника: Магическая лаборатория (1)",
    "kind": "misc",
    "base_buff": true,
+   "tags": ["tower"],
    "base_slot_cost": 1,
    "effects_off": [
     {
@@ -91,6 +94,7 @@
    "name": "Башня волшебника: Магическая библиотека (1)",
    "kind": "misc",
    "base_buff": true,
+   "tags": ["tower"],
    "base_slot_cost": 1
   },
   {
@@ -98,6 +102,7 @@
    "name": "Башня волшебника: Боевая магия (1)",
    "kind": "misc",
    "base_buff": true,
+   "tags": ["tower"],
    "base_slot_cost": 1
   },
   {
@@ -105,6 +110,7 @@
    "name": "Башня волшебника: Золотая магия (3)",
    "kind": "misc",
    "base_buff": true,
+   "tags": ["tower"],
    "base_slot_cost": 3,
    "rerolls": [
     {
@@ -120,6 +126,7 @@
    "name": "Башня волшебника: Серебряная магия (2)",
    "kind": "misc",
    "base_buff": true,
+   "tags": ["tower"],
    "base_slot_cost": 2,
    "effects_off": [
     {
@@ -133,6 +140,7 @@
    "name": "Башня волшебника: Бронзовая магия (1)",
    "kind": "misc",
    "base_buff": true,
+   "tags": ["tower"],
    "base_slot_cost": 1
   },
   {
@@ -140,6 +148,7 @@
    "name": "Башня волшебника: Магический секрет (4)",
    "kind": "misc",
    "base_buff": true,
+   "tags": ["tower"],
    "base_slot_cost": 4
   },
   {
@@ -147,6 +156,7 @@
    "name": "Башня волшебника: Лабиринт (2)",
    "kind": "misc",
    "base_buff": true,
+   "tags": ["tower"],
    "base_slot_cost": 2
   }
  ]

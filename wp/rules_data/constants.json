@@ -125,6 +125,7 @@
   {"id": "items.broken_weapon_penalty", "value": -2, "type": "int", "group": "items", "unit": "to-hit", "description": "a broken weapon: attack and damage", "label": "rules.items.broken_weapon_penalty", "min": -1000000, "max": 1000000},
   {"id": "items.masterwork_attack", "value": 1, "type": "int", "group": "items", "unit": "to-hit", "description": "masterwork weapon attack bonus", "label": "rules.items.masterwork_attack", "min": 0, "max": 1000000},
   {"id": "items.masterwork_penalty_relief", "value": 1, "type": "int", "group": "items", "unit": "skill", "description": "masterwork armor: skill penalty smaller by", "label": "rules.items.masterwork_penalty_relief", "min": 0, "max": 1000000},
+  {"id": "items.pouch_capacity_l", "value": 10, "type": "int", "group": "items", "unit": "L", "description": "the unload (belt pouch) capacity in L (RULES/gear.md Belt (unload): Base 10 L); effects pouch_capacity add to it; over it is a warning", "label": "rules.items.pouch_capacity_l", "min": 0, "max": 1000000},
   {"id": "items.broken_at_fraction", "value": 2, "type": "int", "group": "items", "unit": "", "description": "broken at max HP / this and below", "label": "rules.items.broken_at_fraction", "min": 0, "max": 1000000},
   {"id": "items.broken_skill_mult", "value": 2, "type": "int", "group": "items", "unit": "", "description": "a broken armor's skill penalty is multiplied by", "label": "rules.items.broken_skill_mult", "min": 0, "max": 1000000},
   {"id": "items.hardness_per_enchant", "value": 2, "type": "int", "group": "items", "unit": "hardness", "description": "hardness + this * enchantment N", "label": "rules.items.hardness_per_enchant", "min": 0, "max": 1000000},
@@ -288,6 +289,9 @@
     },
     "wp/ui/tab_training.py": {
       "UNITS_MAX": "the units spin box range of the Training tab (UI, not a rule)"
+    },
+    "wp/ui/tab_class.py": {
+      "CHARGES_MAX": "the charges spin box range of the own ability form (UI, not a rule)"
     },
     "wp/ui/tab_settings.py": {
       "COMBO_CHARS": "a settings combo box shows about 10 characters (UI, not a rule)"

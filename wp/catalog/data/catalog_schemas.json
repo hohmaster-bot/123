@@ -59,7 +59,7 @@
    {"name": "durable", "type": "bool"}
   ],
   "items": [
-   {"name": "kind", "type": "str", "allowed": ["", "misc", "ammo"]},
+   {"name": "kind", "type": "str", "allowed": ["", "misc", "ammo", "base"]},
    {"name": "hands", "type": "int", "allowed": [0, 1, 2]},
    {"name": "slot", "type": "str"},
    {"name": "weight_l", "type": "int"},
@@ -75,6 +75,9 @@
    {"name": "qualification_n", "type": "int"},
    {"name": "base_slot_cost", "type": "int"},
    {"name": "base_buff", "type": "bool"},
+   {"name": "text", "type": "str"},
+   {"name": "requirements", "type": "str"},
+   {"name": "needs_qualification", "type": "str"},
    {"name": "hp", "type": "int"},
    {"name": "durability", "type": "int"},
    {"name": "rerolls", "type": "list"}
@@ -178,7 +181,7 @@
   "trainings": [
    {"name": "module", "type": "str", "required": true}, {"name": "price", "type": "any", "required": true},
    {"name": "repeatable", "type": "bool"}, {"name": "limit", "type": "any"}, {"name": "effects", "type": "list"},
-   {"name": "unlock", "type": "str"}, {"name": "text", "type": "str"}
+   {"name": "unlock", "type": "str"}, {"name": "text", "type": "str"}, {"name": "qualification", "type": "bool"}
   ],
   "mechanics": [
    {"name": "name_en", "type": "str"}, {"name": "text", "type": "str"}, {"name": "effects", "type": "list"},

@@ -117,6 +117,7 @@ def maneuvers(ch, session=None):
 
 def items(ch, session=None, doll_view="body"):
     from wp.model import doll_layout as dl
+    from wp.model import gear_view
     from wp.model import hands as hd
     background = None
     profile = None
@@ -126,7 +127,8 @@ def items(ch, session=None, doll_view="body"):
         background = images.resolve(session.app, dl.layout_of(profile).get("background", ""), session.user_dir)
     return {"doll": doll.doll_view(ch), "hands": hd.view(ch), "layout": dl.view(ch, profile, doll_view, background),
             "items": tuple(dv.item_view(ch, it.iid) for it in ch.items),
-            "weight": lv.weight_view(ch), "load": _load(ch), "base": dv.base_view(ch)}
+            "weight": lv.weight_view(ch), "load": _load(ch), "base": dv.base_view(ch),
+            "gear": gear_view.view(ch)}        # package 52: places, the unload, the tower, the requirement marks
 
 
 def _load(ch):

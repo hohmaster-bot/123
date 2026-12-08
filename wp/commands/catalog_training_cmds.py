@@ -20,6 +20,8 @@ def buy_training(ch, training=None, units=1):
     units = int(units)
     if units < 1:
         raise CommandError("buy at least one unit", "out_of_range", values=(units, 1, None), min=1)
+    if str(e.get("price", "")).strip() == "":     # package 52: a qualification without a price yet (Q385)
+        raise CommandError("%s has no price" % e["id"], "no_price", values=(e.get("name", e["id"]),))
     ok, why = trn.unlocked(ch, e)
     if not ok:
         raise CommandError("the training %s is locked" % e["id"], "training_locked", values=(e["id"],) + tuple(why[1]))

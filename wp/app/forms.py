@@ -202,10 +202,17 @@ def record(session, collection, oid):
     return rec
 
 
-def _entry_fields(session, collection, oid):
+def collection_of(form):
+    """Package 52: a short form of a collection ("items_own", "items_base", "feats_own") names its collection."""
+    spec = DEF["forms"].get(form, {})
+    return spec.get("collection", form)
+
+
+def _entry_fields(session, form, oid):
+    collection = collection_of(form)
     rec = record(session, collection, oid)
     out = []
-    for key in DEF["forms"][collection]["fields"]:
+    for key in DEF["forms"][form]["fields"]:
         value, t, nested_opt = _resolve(rec, key)
         out.append(_field(session, collection, key, value, t, nested_opt=nested_opt))
     return out
@@ -458,13 +465,13 @@ def plan(session, form, raws, oid="", path=""):
         return [("catalog:" + kind, ("catalog_edit_entry", dict(changed, eid=oid)))] if changed else []
     if not changed:
         return []
-    rec = record(session, form, oid)
+    rec = record(session, collection_of(form), oid)
     top = {}
     for key, v in changed.items():
         head = key.split(".")[0]
         base = dataclasses.replace(rec, **top) if top else rec
         top[head] = _nested(base, key, v)
-    return [("edit_entry", dict(top, collection=form, oid=oid))]
+    return [("edit_entry", dict(top, collection=collection_of(form), oid=oid))]
 
 
 def apply(session, form, raws, oid="", path=""):

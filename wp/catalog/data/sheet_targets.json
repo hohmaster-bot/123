@@ -14,6 +14,7 @@
     "pool_max:": "max of one resource pool (pool_max:<pool id>)",
     "comfort_max": "max comfort",
     "comfort_rate_bonus": "training per comfort point in exchange_comfort",
+    "pouch_capacity": "the unload (belt pouch) capacity in L (package 52, RULES/gear.md Belt (unload))",
     "parry": "parry layer",
     "attack_melee": "the general melee attack number of the sheet (package 34: its manual source rows)",
     "attack_ranged": "the general ranged attack number of the sheet (package 34: its manual source rows)",

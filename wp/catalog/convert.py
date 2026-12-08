@@ -6,7 +6,8 @@ from wp.core.effects import Effect, Status
 from wp.model.character import Item
 
 ITEM_FIELDS = ("kind", "hands", "slot", "weight_l", "quantity", "consumable", "activation_day", "activation_decade",
-               "on_use_status", "qualification_n", "base_slot_cost", "hp", "durability", "ilvl", "base_buff")
+               "on_use_status", "qualification_n", "base_slot_cost", "hp", "durability", "ilvl", "base_buff",
+               "text", "requirements", "needs_qualification")      # package 52: the description and requirements
 
 
 def effect(d):
@@ -17,6 +18,8 @@ def item_from_entry(entry, iid):
     fields = {k: entry[k] for k in ITEM_FIELDS if k in entry}
     if fields.get("base_buff"):        # package 45 (owner Q330): a base buff is taken straight to the base
         fields["carried"] = False
+    if entry.get("tags"):              # package 52: the tag tower of the tower base items (tagged_base_slots)
+        fields["tags"] = tuple(str(t) for t in entry["tags"])
     return Item(iid=iid, name=entry["name"], effects_off=tuple(effect(e) for e in entry.get("effects_off", ())),
                 effects_on=tuple(effect(e) for e in entry.get("effects_on", ())), source="catalog:" + entry["id"],
                 rerolls=rr.from_data(entry.get("rerolls")), **fields)
