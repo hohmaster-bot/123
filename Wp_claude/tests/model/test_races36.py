@@ -156,7 +156,7 @@ S.case("moon_elf", "Moon elf: Dex 12, Wis 12, Con 8, HP 8 - 1 + 6 = 13, speed 25
 
 def _mordon():
     c = took("mordon", items=(Item("ring", "golden ring", tags=("jewellery",)),))
-    plus = run(c, ("set_manual_condition", {"text": "Mordon +2 Str", "on": True}))
+    plus = run(c, ("set_ability_choice", {"fid": "mordon_stats", "value": "str"}))   # package 53 (Q382): the pick
     t1 = run(c, rp.buy("feast_of_ravens"))
     t4 = run(c, rp.buy("fallen_of_dantalian"))
     xp = run(t4, ("add_experience", {"amount": 100})).xp_log[-1].amount
@@ -169,9 +169,9 @@ def _mordon():
                                                                                         links.not_backed(lost)]))
 
 
-# Int 8, HP 8 + 8 = 16, speed 25; +2 Str by the box: 12; history 1: Dex 12, speed 25 + 5 = 30; history 4: mana 3,
+# Int 8, HP 8 + 8 = 16, speed 25; +2 Str by the stat pick (package 53, Q382): 12; history 1: Dex 12, speed 25 + 5 = 30; history 4: mana 3,
 # experience 100 -> 75; the buy-out 500: training 2000 - 500 = 1500, experience 100 again; history held by the ring
-S.case("mordon", "Mordon: Int 8, HP 16, speed 25; the box 'Mordon +2 Str' -> 12; history 1 Dex 12 and speed 30; "
+S.case("mordon", "Mordon: Int 8, HP 16, speed 25; the pick Str (package 53) -> 12; history 1 Dex 12 and speed 30; "
        "history 4 mana 3 and xp 100 -> 75, its buy-out (500) -> 100; a history held by the ring is not backed when "
        "the ring is gone", (((10, 10, 10, 8, 10, 10), 16, 25), 12, (12, 30), (3, 75, 1500, 100),
                            ((), ["feast_of_ravens"])))(_mordon)

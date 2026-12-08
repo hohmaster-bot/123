@@ -70,8 +70,8 @@ def _filters():
 
 S.case("filters", "decisions 2, 3: All + 3 labels; All types first; 464 rows (290 + 3 classes + 134 class abilities + 42 class packs + 3 mechanics + 3 summon templates + 10 tower base buffs, packages 45-49); Ranniag + packs 9 "
        "(package 40 P3: "
-       "the race packs; type Ready packs, source Ranniag); Ranniag + trainings 1",
-       (["All sources", "Core", "Godbound", "Ranniag"], "All types", 486, 9, ["Ready packs", "Ranniag"], 1))(_filters)
+       "the race packs; type Ready packs, source Ranniag); Ranniag + trainings 1; package 53: + the label Pathfinder 1e (OGL) and 2905 classic spells = 3391",
+       (["All sources", "Core", "Pathfinder 1e (OGL)", "Godbound", "Ranniag"], "All types", 3391, 9, ["Ready packs", "Ranniag"], 1))(_filters)
 
 def pick(p, eid):
     p.select([r.id for r in p.rows].index(eid))

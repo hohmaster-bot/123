@@ -133,6 +133,6 @@ ENTRIES += [
          new='"mana_max / 5"', suites=M4, rule="owner (Ragmal): +1 Str per 10 maximum mana"),
     dict(id="p36-ulstanger-heal", file="wp/catalog/data/race_abilities/godbound.json", old='"heal_percent"',
          new='"heal_percent_x"', suites=M4, rule="owner (Ulstanger): half healing from positive energy"),
-    dict(id="p36-mordon-choice", file="wp/catalog/data/race_abilities/ranniag.json", old='"manual:Mordon +2 Str"',
-         new='"manual:Mordon +2 Dex"', suites=M4, rule="owner (Mordon): +2 to the chosen characteristic"),
+    dict(id="p36-mordon-choice", file="wp/catalog/data/race_abilities/ranniag.json", old='"target": "stat:@choice"',
+         new='"target": "stat:dex"', suites=M4, rule="owner (Mordon): +2 to the chosen characteristic"),
 ]

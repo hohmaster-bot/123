@@ -53,9 +53,10 @@ def _search():
 
 
 # owner P2: case-insensitive part of the Russian or the English name: 'Shchit' / 'Bar'er taumaturgii' (2); upper case
-# the same; the pack 'Taumaturgija' (name_en Thaumaturgy) by its English and its Russian name (1); All tab 1
+# the same; the pack 'Taumaturgija' (name_en Thaumaturgy) by its English and its Russian name (1); All tab 2 (the pack
+# + the classic spell Collaborative Thaumaturgy, package 53)
 S.case("search", "search 'taumaturg' 2 class abilities (upper case too), the pack by 'thaum' and by its Russian name, "
-       "All + 'THAUMATURGY' 1", (2, 2, 1, 1, 1))(_search)
+       "All + 'THAUMATURGY' 2 (package 53: + a classic spell)", (2, 2, 1, 1, 2))(_search)
 
 
 def _together():
@@ -125,9 +126,10 @@ def _user():
     return r.ok, k, every, every_classic
 
 
-# a user feat with the module Classic: found by Classic (1); All modules: the 5 shipped feats + 1 = 6; All tab + Classic 1
-S.case("user-classic", "a user feat of the module Classic: Classic 1; all feats 6; All tab + Classic 1",
-       (True, 1, 6, 1))(_user)
+# a user feat with the module Classic: found by Classic (1); All modules: the 5 shipped feats + 1 = 6; All tab + Classic
+# 1 + the 2905 classic spells (package 53) = 2906
+S.case("user-classic", "a user feat of the module Classic: Classic 1; all feats 6; All tab + Classic 2906 (+ spells)",
+       (True, 1, 6, 2906))(_user)
 
 
 def _form():

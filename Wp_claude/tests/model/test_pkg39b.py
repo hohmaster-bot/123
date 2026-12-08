@@ -49,14 +49,15 @@ def user_file(tag, kind, label, entries):
 
 EMPTY = os.path.join(TMP, "empty")
 
-S.case("sources", "decision 3: the source list is built from the files: core, godbound, ranniag (no user file yet)",
-       ["core", "godbound", "ranniag"])(lambda: [lb.id for lb in cix.index(layers(EMPTY))["sources"]])
+S.case("sources", "decision 3: the source list is built from the files: core, classic (package 53), godbound, ranniag (no user file yet)",
+       ["core", "classic", "godbound", "ranniag"])(lambda: [lb.id for lb in cix.index(layers(EMPTY))["sources"]])
 S.case("labels-names", "decision 2: the shipped labels carry their names (ru) and the English name",
-       [("core", "\u0411\u0430\u0437\u043e\u0432\u044b\u0435", "Core"), ("godbound", "Godbound", "Godbound"),
+       [("core", "\u0411\u0430\u0437\u043e\u0432\u044b\u0435", "Core"), ("classic", "Pathfinder 1e (OGL)", "Pathfinder 1e (OGL)"),
+        ("godbound", "Godbound", "Godbound"),
         ("ranniag", "\u0420\u0430\u043d\u043d\u0438\u0430\u0433", "Ranniag")])(
     lambda: [(lb.id, lb.name, lb.name_i18n["en"]) for lb in cix.index(layers(EMPTY))["sources"]])
-S.case("all", "decision 3: All + All = every entry (290 + 3 classes + 134 class abilities + 42 class packs + 3 mechanics + 3 summon templates + 10 tower base buffs = 485 by hand, packages 45-49; package 52: + 1 qualification sample = 486); All + packs (12 races + "
-       "4 class levels + 26 class options + 12 professionalism packs, package 49) = 54", (486, 486, 54))(
+S.case("all", "decision 3: All + All = every entry (290 + 3 classes + 134 class abilities + 42 class packs + 3 mechanics + 3 summon templates + 10 tower base buffs = 485 by hand, packages 45-49; package 52: + 1 qualification sample = 486; package 53: + 2905 classic spells = 3391); All + packs (12 races + "
+       "4 class levels + 26 class options + 12 professionalism packs, package 49) = 54", (3391, 3391, 54))(
     lambda: (count(EMPTY), cix.index(layers(EMPTY))["total"], count(EMPTY, kind="packs")))
 S.case("ranniag-races", "decision 3: Ranniag + packs (races) = 9, Godbound + packs = 3, Ranniag + trainings = 1, Ranniag + All "
        "= 9 + 1 + 109 = 119, core + feats = 5, core + packs = 4 + 26 + 12 = 42 (the class levels, options, professionalism, packages 45, 46, 49)", (9, 3, 1, 119, 5, 42))(
@@ -76,10 +77,10 @@ def _new_label():
     return [lb.id for lb in ix["sources"]], count(f, "homebrew", "items"), count(f, "", "items"), count(f)
 
 
-# a temp user file with a new label: the label appears last; homebrew + items = 1; All + items = 13 + 1 = 14 (package 49: + the 10 tower base buffs); 485 + 1 = 486 (package 52: + the qualification sample = 487)
+# a temp user file with a new label: the label appears last; homebrew + items = 1; All + items = 13 + 1 = 14 (package 49: + the 10 tower base buffs); 485 + 1 = 486 (package 52: + the qualification sample = 487; package 53: + 2905 classic spells = 3392)
 # (package 45, Q330: the sample Strong left the items catalog)
-S.case("user-label", "decision 2: a user file with a new label -> it appears; its entry has it (1); All + items 14; 487",
-       (["core", "godbound", "ranniag", "homebrew"], 1, 14, 487))(_new_label)
+S.case("user-label", "decision 2: a user file with a new label -> it appears; its entry has it (1); All + items 14; 3392",
+       (["core", "classic", "godbound", "ranniag", "homebrew"], 1, 14, 3392))(_new_label)
 S.case("race-abilities", "decisions 3, 4: Ranniag + race abilities = 65 + 44 = 109, Godbound + race abilities = 12 + 15 = 27 "
        "(by hand, package 40)", (109, 27))(lambda: (count(EMPTY, "ranniag", "race_abilities"), count(EMPTY, "godbound", "race_abilities")))
 
@@ -106,7 +107,7 @@ def _override():
 
 # the override lives in the user file (label "user") but keeps the label of its shipped file
 S.case("override", "an edited shipped entry (override in the user file) keeps the label of its shipped file; the "
-       "user file adds its label user", ("core", "override", ["core", "godbound", "ranniag", "user"]))(_override)
+       "user file adds its label user", ("core", "override", ["core", "classic", "godbound", "ranniag", "user"]))(_override)
 
 
 def _create():
@@ -134,7 +135,7 @@ def _view():
     return len(v["rows"]), len(s.view("catalogs")["rows"]), v["kinds"] == schema.KINDS
 
 
-S.case("view", "the view catalogs takes the two filters (Ranniag + packs 9; All 486, packages 45-49 + the package 52 qualification sample)", (9, 486, True))(_view)
+S.case("view", "the view catalogs takes the two filters (Ranniag + packs 9; All 3391, packages 45-49 + the package 52 qualification sample + the package 53 classic spells)", (9, 3391, True))(_view)
 S.case("save-label", "a user file keeps its label on save (to_data writes the source field)", "homebrew")(
     lambda: cs.loads(cs.dumps(cs.load(os.path.join(user_file("keep", "items", {"id": "homebrew"}, []),
                                                    "items.json")))).source["id"])

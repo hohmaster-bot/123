@@ -38,15 +38,21 @@ def with_test_file(tag):
     return s
 
 
+SOURCES = ("core", "user")             # package 53: the samples + the test file (the classic spells have their label)
+
+
 def count(s, **fields):
-    return len(ui_data.catalog_index(s, "", "spells", fields=fields)["rows"])
+    return sum(len(ui_data.catalog_index(s, src, "spells", fields=fields)["rows"]) for src in SOURCES)
+
+
+def values(s, field):
+    return tuple(sorted({v for src in SOURCES for v in ui_data.catalog_index(s, src, "spells")["field_values"][field]}))
 
 
 def _filters():
     s = with_test_file("filters")
-    ix = ui_data.catalog_index(s, "", "spells")
     return (count(s, circle="1", classes="wizard"), count(s, circle="1"), count(s, classes="wizard"), count(s),
-            ix["field_values"]["circle"], ix["field_values"]["classes"], count(s, circle="9"))
+            values(s, "circle"), values(s, "classes"), count(s, circle="9"))
 
 
 S.case("filters", "circle 1 + wizard -> 2; circle 1 -> 4; wizard -> 3; all 7; the values found: circles 0 1 2 3, "

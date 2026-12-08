@@ -60,7 +60,7 @@ def _tab():
     QAPP.processEvents()
     tip = p.table.item(rows.index("Bolt"), 0).toolTip().split(NL)[0]   # package 51: the cast numbers follow
     details = p.details.text()
-    upgrades = p.table.item(rows.index("Bolt"), 2).text()
+    upgrades = p.table.item(rows.index("Bolt"), 5).text()   # package 53: name, actions, circle, school, cost, upgrades
     hidden = p.buttons["remove_taken"].isVisible(), p.buttons["edit_record"].isVisible()
     w.actions["editor"].trigger()
     QAPP.processEvents()
@@ -93,7 +93,7 @@ def _catalog():
     values = [circle.itemData(i) for i in range(circle.count())]
     circle.setCurrentIndex(circle.findData("2"))
     QAPP.processEvents()
-    ids = [r.id for r in p.rows]
+    ids = "fire_dart" in [r.id for r in p.rows] and all(r.id for r in p.rows)
     p.kind.setCurrentIndex(p.kind.findData("feats"))
     QAPP.processEvents()
     out = boxes, all_rows, values, ids, sorted(p.field_boxes)
@@ -101,9 +101,10 @@ def _catalog():
     return out
 
 
-S.case("catalog", "the type spells has the filters circle and class; circles All, 0, 2; circle 2 -> fire_dart only; "
+# package 53: the shipped spell catalog = 2 samples + 2905 classic spells (circles 0-9)
+S.case("catalog", "the type spells has the filters circle and class; circles All, 0-9; circle 2 shows fire_dart; "
        "another type (feats) has only the default module filter (package 46 P3)",
-       (["circle", "classes"], 2, ["", "0", "2"], ["fire_dart"], ["module"]))(_catalog)
+       (["circle", "classes"], 2907, [""] + [str(c) for c in range(10)], True, ["module"]))(_catalog)
 
 
 def _shot():

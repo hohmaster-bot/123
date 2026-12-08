@@ -205,8 +205,10 @@ def _armor():
         on.mana.current - cast.mana.current
 
 
-# Magiya v dospehah: off -> balance -1; ticked ("v svoyom dospehe-fokuse") -> balance -0, mana still -1
-S.case("armor-magic", "Magiya v dospehah: the cast costs no balance while the condition is ticked", (1, 0, 1))(_armor)
+# Package 53 (owner, Q383): the focus armor removes only the armor extra cost; the normal cost is paid:
+# off -> balance -1; ticked ("v svoyom dospehe-fokuse") -> balance -1 too, mana -1 (no armor penalty here)
+S.case("armor-magic", "Magiya v dospehah (package 53, Q383): the normal circle cost is paid in the focus armor",
+       (1, 1, 1))(_armor)
 
 if __name__ == "__main__":
     sys.exit(S.run())

@@ -233,13 +233,14 @@ S.case("w-list", "pkg 18: list filtered by text 'ring' -> ring_of_guard; sorted 
                              "volsh_tower_gold", "volsh_tower_maze", "volsh_tower_library", "volsh_tower_lab",
                              "volsh_tower_source", "volsh_tower_secret", "volsh_tower_field", "volsh_tower_silver")))(
     lambda: (tuple(v.id for v in cvw.list_entries(items(), "ring")), tuple(v.id for v in cvw.list_entries(items()))))
-S.case("w-kinds", "pkg 18: one shipped file per kind (package 25 B: + classes; 28 B: + drive_types; 47: + mechanics; 48: + summon_templates)", ("armor_shields", "classes", "damage_types", "doll_slots", "drive_types", "feats", "items", "mechanics", "skills",
-                                                        "spells", "statuses", "summon_templates", "weapon_groups", "weapons"))(
+S.case("w-kinds", "pkg 18: one shipped file per kind (package 25 B: + classes; 28 B: + drive_types; 47: + mechanics; 48: + summon_templates; 53: spells is a folder of module files)", ("armor_shields", "classes", "damage_types", "doll_slots", "drive_types", "feats", "items", "mechanics", "skills",
+                                                        "statuses", "summon_templates", "weapon_groups", "weapons"))(
     lambda: tuple(sorted(k for k in schema.KINDS if os.path.exists(cs.shipped_path(k)))))
 S.case("w-samples", "pkg 18 [OWNER]: shipped weapon (except unarmed), armor, item, spell, status rows are samples", [])(
     lambda: [(k, e["id"]) for k in ("weapons", "armor_shields", "items", "spells", "statuses")
              for e in cs.load_shipped(k).entries if not e.get("sample") and e["id"] != "unarmed_combat"
-             and not e["id"].startswith("volsh_tower_")])   # package 49: the tower base buffs are class data
+             and not e["id"].startswith("volsh_tower_")      # package 49: the tower base buffs are class data
+             and e.get("module") != "classic"])              # package 53: the classic spell database (owner)
 S.case("w-armor-sets", "catalog.md: the two armor sets keep their rows: set_1 8, set_2 15; moss garment AC 1 hardness 3",
        (8, 15, 1, 3))(lambda: (lambda s: (len(s["set_1"].rows), len(s["set_2"].rows), s["set_1"].row("moss_garment").ac_bonus,
                                           s["set_1"].row("moss_garment").hardness))(arm.load_sets()))
