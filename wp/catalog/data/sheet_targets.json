@@ -45,7 +45,7 @@
     "short_rest_bp": "extra BP gained by the short rest",
     "spell_cost": "mana cost of every circle 1+ spell (never below 0)",
     "spell_overload": "overload gained by every cast (never below 0)",
-    "spell_balance_free": "above 0: a cast costs no balance (package 51, Magiya v dospekhah, owner Q381)",
+    "spell_armor_penalty_free": "above 0: the armor adds no extra spell cost; the normal circle cost is paid (package 53, Magiya v dospekhah, owner Q383)",
     "mana_level": "the most one spell may cost in mana (level + this)",
     "percent:": "signed percent damage modifier of one type (percent:fire 50 = 50% more, -100 = immune)",
     "temp_hp": "own temp HP of the character (manual source rows, own feats / items; package 35, owner Q229): added on read, spent by damage after the 'by button' pool and before buff temp HP (counted in temp_hp_spent), cleared by the short rest; temp HP from an external effect is a status (temp_hp_left)",

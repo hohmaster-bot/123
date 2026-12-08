@@ -290,6 +290,17 @@
     "wp/ui/tab_training.py": {
       "UNITS_MAX": "the units spin box range of the Training tab (UI, not a rule)"
     },
+    "wp/app/spell_data.py": {
+      "NAME": "the index of the name in a spell list row (UI data, not a rule)",
+      "CIRCLE": "the index of the circle in a spell list row (UI data, not a rule)",
+      "SCHOOL": "the index of the school in a spell list row (UI data, not a rule)"
+    },
+    "wp/ui/tab_spells.py": {
+      "TAKEN_MARK": "the check mark character of a known catalog spell (UI, not a rule)",
+      "ACTIONS_COL": "the table column of the row buttons (UI, not a rule)",
+      "ROW_CIRCLE": "the index of the circle in a page row (UI, not a rule)",
+      "REC": "the index of the record in a page row (UI, not a rule)"
+    },
     "wp/ui/tab_class.py": {
       "CHARGES_MAX": "the charges spin box range of the own ability form (UI, not a rule)"
     },

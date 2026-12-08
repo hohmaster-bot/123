@@ -450,40 +450,16 @@
    "name": "Мордон: характеристики",
    "name_en": "Mordon: stats",
    "module": "ranniag",
+   "choice": "stat",
    "effects": [
     {
      "target": "stat:int",
      "value": -2
     },
     {
-     "target": "stat:str",
+     "target": "stat:@choice",
      "value": 2,
-     "condition": "manual:Mordon +2 Str"
-    },
-    {
-     "target": "stat:dex",
-     "value": 2,
-     "condition": "manual:Mordon +2 Dex"
-    },
-    {
-     "target": "stat:con",
-     "value": 2,
-     "condition": "manual:Mordon +2 Con"
-    },
-    {
-     "target": "stat:int",
-     "value": 2,
-     "condition": "manual:Mordon +2 Int"
-    },
-    {
-     "target": "stat:wis",
-     "value": 2,
-     "condition": "manual:Mordon +2 Wis"
-    },
-    {
-     "target": "stat:cha",
-     "value": 2,
-     "condition": "manual:Mordon +2 Cha"
+     "note": "+2 to the characteristic the player picks (package 53, Q382)"
     }
    ]
   },
@@ -533,7 +509,7 @@
    "race": "mordon",
    "name": "+2 к любой",
    "name_en": "Any +2",
-   "text": "+2 to any characteristic: tick ONE box 'Mordon +2 ...'.",
+   "text": "+2 to any characteristic: pick it in the ability choice window (Mordon: stats).",
    "module": "ranniag"
   },
   {

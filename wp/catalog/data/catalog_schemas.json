@@ -88,7 +88,17 @@
    {"name": "mana_cost", "type": "int_or_null"},
    {"name": "damage", "type": "list"},
    {"name": "description", "type": "str"},
-   {"name": "classes", "type": "list"}
+   {"name": "classes", "type": "list"},
+   {"name": "casting_time", "type": "str"},
+   {"name": "components", "type": "str"},
+   {"name": "range", "type": "str"},
+   {"name": "target", "type": "str"},
+   {"name": "area", "type": "str"},
+   {"name": "duration", "type": "str"},
+   {"name": "save", "type": "str"},
+   {"name": "sr", "type": "str"},
+   {"name": "book", "type": "str"},
+   {"name": "levels", "type": "str"}
   ],
   "statuses": [
    {"name": "duration", "type": "str", "allowed": ["ticks", "end_of_combat", "infinite", "instant"]},
