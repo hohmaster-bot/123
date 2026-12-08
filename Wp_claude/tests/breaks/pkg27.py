@@ -149,7 +149,7 @@ ENTRIES += [   # review 5 F30: the 15 rules no content suite caught (breaks5.py 
          new="best = own + (d if t in PHYSICAL else 0) + int(flat.get(t, 0))", suites=R,
          rule="one flat reduction per type: the larger of DR and resistance"),
     dict(id="p27-r5-spell-dice-negative", file="wp/model/spell_damage.py",
-         old="\"dice_count\": max(0, _value(d.dice_count, level))", new="\"dice_count\": _value(d.dice_count, level)",
+         old="        n = min(n, cap)\n    return max(0, n)", new="        n = min(n, cap)\n    return n",
          suites=R, rule="spell dice never below 0"),
     dict(id="p27-r5-spell-rollmod", file="wp/model/spell_damage.py", old="\"roll_modifier\": pain + morale}",
          new="\"roll_modifier\": pain - morale}", suites=R, rule="the spell damage roll gets pain + morale"),

@@ -166,7 +166,7 @@ def _feats():
 
 
 S.case("t-feats", "pkg 35: no feats -> the empty state; the feat catalog count comes from the catalog data (5, pkg 37)",
-       ("No feats yet", "Feats 0; in the catalog 5", True))(_feats)
+       ("No feats yet", "Feats 0; in the catalog 14", True))(_feats)  # package 54: + 9 metamagic feats
 
 
 def _catalogs():

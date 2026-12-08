@@ -127,9 +127,10 @@ def _user():
 
 
 # a user feat with the module Classic: found by Classic (1); All modules: the 5 shipped feats + 1 = 6; All tab + Classic
-# 1 + the 2905 classic spells (package 53) = 2906
-S.case("user-classic", "a user feat of the module Classic: Classic 1; all feats 6; All tab + Classic 2906 (+ spells)",
-       (True, 1, 6, 2906))(_user)
+# 1 + the 2905 classic spells (package 53) = 2906; package 54: + the 9 classic metamagic feats: Classic feats 10,
+# all feats 6 + 9 = 15, All + Classic 2915
+S.case("user-classic", "a user feat of the module Classic: Classic 1 + 9 metamagic = 10; all feats 15; All tab + Classic 2915 (+ spells)",
+       (True, 10, 15, 2915))(_user)
 
 
 def _form():

@@ -233,7 +233,7 @@ S.case("w-list", "pkg 18: list filtered by text 'ring' -> ring_of_guard; sorted 
                              "volsh_tower_gold", "volsh_tower_maze", "volsh_tower_library", "volsh_tower_lab",
                              "volsh_tower_source", "volsh_tower_secret", "volsh_tower_field", "volsh_tower_silver")))(
     lambda: (tuple(v.id for v in cvw.list_entries(items(), "ring")), tuple(v.id for v in cvw.list_entries(items()))))
-S.case("w-kinds", "pkg 18: one shipped file per kind (package 25 B: + classes; 28 B: + drive_types; 47: + mechanics; 48: + summon_templates; 53: spells is a folder of module files)", ("armor_shields", "classes", "damage_types", "doll_slots", "drive_types", "feats", "items", "mechanics", "skills",
+S.case("w-kinds", "pkg 18: one shipped file per kind (package 25 B: + classes; 28 B: + drive_types; 47: + mechanics; 48: + summon_templates; 53: spells is a folder of module files; 54: feats too)", ("armor_shields", "classes", "damage_types", "doll_slots", "drive_types", "items", "mechanics", "skills",
                                                         "statuses", "summon_templates", "weapon_groups", "weapons"))(
     lambda: tuple(sorted(k for k in schema.KINDS if os.path.exists(cs.shipped_path(k)))))
 S.case("w-samples", "pkg 18 [OWNER]: shipped weapon (except unarmed), armor, item, spell, status rows are samples", [])(

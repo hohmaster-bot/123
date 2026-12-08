@@ -5,7 +5,8 @@ B = ("model/test_pkg16b.py",)
 
 ENTRIES = [
     dict(id="p16-circle-check", file="wp/commands/combat_cmds.py",
-         old="    if not mg.valid_circle(circle):\n", new="    if False:\n",
+         old="            mana_cost = sp.mana_cost\n    if not mg.valid_circle(circle):\n",
+         new="            mana_cost = sp.mana_cost\n    if False:\n",
          suites=A, rule="pkg 16 A1/B: circle outside 0..9 is a CommandError"),
     dict(id="p16-twf-dangling", file="wp/commands/item_cmds.py",
          old="replace(r, twf=False, twf_off=\"\") if r.twf_off in gone else r", new="r",

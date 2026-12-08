@@ -20,7 +20,7 @@ ENTRIES = [
          old="([class_row(ch, klass.mana(ch))] if klass.info(ch) else [])", new="[]", suites=M,
          rule="Q380: the Sources of the mana name the class"),
     dict(id="p51-same-class-keeps", file="wp/commands/class_cmds.py",
-         old="        ci = replace(ci, **{k: getattr(ch.class_info, k) for k in TYPED})", new="        pass", suites=M,
+         old="        ci = replace(ci, **{k: getattr(ch.class_info, k) for k in TYPED + MAGIC})", new="        pass", suites=M,
          rule="Q380: taking the same class again keeps the typed numbers"),
     dict(id="p51-mana-negative", file="wp/commands/class_cmds.py", old="    if mana is not None and int(mana) < 0:",
          new="    if False:", suites=M, rule="Q380: the class mana cannot be negative"),

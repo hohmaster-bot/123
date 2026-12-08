@@ -327,10 +327,12 @@ ARM = Item("ar", "mail", equipped=True, armor=4, spell_penalty_mana=2, spell_fai
 SHD = Item("sh", "shield", kind=SHIELD, hands=1, in_hands=True, shield=1, spell_penalty_mana=1, spell_failure_pct=15)
 
 
+# package 54 (owner decision 4): the mage of _caster has no failure chance; the sum is read on the raw chance
 S.case("i-sum", "gear.md [OWNER pkg 9 I]: armor 2/20% + shield 1/15% -> 3 and 35%", (3, 35, ("ar", "sh")))(
-    lambda: (lambda v: (v.mana_penalty, v.failure_pct, v.sources))(sv.view(_caster(ARM, SHD))))
+    lambda: (lambda c, v: (v.mana_penalty, sv.failure_pct_raw(c), v.sources))(*(lambda c: (c, sv.view(c)))(
+        _caster(ARM, SHD))))
 S.case("i-bag-shield", "pkg 9 I: shield in the bag does not count -> 2 / 20%", (2, 20))(
-    lambda: (lambda v: (v.mana_penalty, v.failure_pct))(sv.view(_caster(ARM, replace(SHD, in_hands=False)))))
+    lambda: (lambda c: (sv.view(c).mana_penalty, sv.failure_pct_raw(c)))(_caster(ARM, replace(SHD, in_hands=False))))
 def _reduced():
     # package 11 D: the feat's reduction is a feat effect (it used to be entered as a status)
     return _caster(ARM, SHD, feats=(Feat("feat", title="feat", effects=(ef.Effect(sv.TARGET_MANA, -2),
@@ -340,8 +342,9 @@ def _reduced():
 S.case("i-reduction", "pkg 9 I: feat -2 mana, -50% failure -> 1 and 0 (floor, also the raw chance)", (1, 0, 0, 3, 35))(
     lambda: (lambda v: (v.mana_penalty, v.failure_pct, sv.failure_pct_raw(_reduced()), v.mana_penalty_items,
                         v.failure_items))(sv.view(_reduced())))
+# package 54 (owner decision 4): a mana caster has no failure chance: the cap is read on the raw chance
 S.case("i-cap-100", "pkg 9 I: failure 60% + 60% -> 100", 100)(
-    lambda: sv.view(_caster(replace(ARM, spell_failure_pct=60), replace(SHD, spell_failure_pct=60))).failure_pct)
+    lambda: sv.failure_pct_raw(_caster(replace(ARM, spell_failure_pct=60), replace(SHD, spell_failure_pct=60))))
 
 
 def _cast(ch, **kw):
@@ -356,7 +359,9 @@ S.case("i-cast-mix", "pkg 9 I: penalty 2 paid with balance: mana 7, balance 1", 
 S.case("i-cast-cap", "pkg 10 Q49: mana level = level 4: cost 3 + penalty 2 -> refused (no silent cut)", "refused")(
     lambda: refused(lambda: _cast(_caster(ARM, level=4))))
 S.case("i-cast-no-armor", "pkg 9 I: no armor -> no penalty", (7, 3, 0, False))(lambda: _cast(_caster()))
-S.case("i-failure-applies", "pkg 9 I: slot caster always; mage only with chance > 0", (True, False, True))(
+# package 54 (owner decision 4, RULE CHANGE gear.md "Armor"): a mana caster never has the failure chance (was: with a
+# chance > 0)
+S.case("i-failure-applies", "pkg 54: slot caster always; mage never, armor or not", (True, False, False))(
     lambda: (sv.view(_caster(caster=mg.SLOTS)).failure_applies, sv.view(_caster()).failure_applies,
              sv.view(_caster(ARM)).failure_applies))
 S.case("i-modes", "pkg 9 I: default cancel; divine -> zero_balance; set by hand", ("cancel", "zero_balance", "zero_balance"))(

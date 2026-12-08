@@ -1,7 +1,7 @@
 """Package 53 in the window (offscreen; without PySide6 the suite is SKIPPED, exit 0): the spell list.
 - the Spells tab of Klementin: the filters (circle, school, name search, known / all), the row buttons Cast / Edit /
   Upgrades, the hover card with the live cost;
-- Cast on the row (Sleep): mana -1, balance -1, overload +2 (RULES/classes_magic.md); no mana: a warning, cast;
+- Cast on the row (Sleep): mana -1, balance -1, overload +2 (RULES/classes_magic.md); no mana: refused (package 54);
 - Edit (play): the short form spells_own (range typed, saved); the editor mode opens the full form;
 - Upgrades: the purchase dialog with the spell chosen, the price 50 (circle 1: 25 * 2) and the slots 0 -> 1 of 3;
 - All (catalog): search "Fireball" -> one row, circle 3; Buy (the price 20 + 10 * 9 = 110 / 2 = 55 - 2 = 53 for
@@ -57,9 +57,14 @@ def row_of(p, rid):
 
 
 def row_button(p, rid, key):
+    """Package 54 (owner decision 3): the row has Cast / Metamagic next to the name; Edit / Upgrades are the bottom
+    buttons of the selected row."""
+    if key not in ("cast", "metamagic"):
+        p.select(row_of(p, rid))
+        return p.buttons[key]
     box = p.table.cellWidget(row_of(p, rid), 1)
-    texts = {k: p._tr("tabs_page.spells." + k) for k in ("cast", "edit_spell", "upgrades")}
-    return next(b for b in box.findChildren(QPushButton) if b.text() == texts[key])
+    text = p._tr("tabs_page.spells." + key)
+    return next(b for b in box.findChildren(QPushButton) if b.text() == text)
 
 
 def _list():
@@ -102,8 +107,9 @@ def _cast():
             b.mana.current, b.overload - a.overload, warned)
 
 
-S.case("cast", "Cast on the row (Sleep): mana -1, balance -1, overload +2; with 0 mana: cast, mana 0, a warning",
-       (1, 1, 2, 0, 2, True))(_cast)
+# package 54 (owner decision 2): with 0 mana the cast is refused ("Ne hvataet many"), nothing spent
+S.case("cast", "Cast on the row (Sleep): mana -1, balance -1, overload +2; with 0 mana: refused, mana 0, overload +0, "
+       "the message", (1, 1, 2, 0, 0, True))(_cast)
 
 
 def _edit():
@@ -142,7 +148,7 @@ def _upgrades():
     dlg.save()
     QAPP.processEvents()
     sp = next(x for x in s.character.spells if x.spid == "sleep")
-    up = p.table.item(row_of(p, "sleep"), 5).text()
+    up = p.table.item(row_of(p, "sleep"), 6).text()       # package 54: the damage column before the upgrades
     paid = 200 - s.character.training
     w.close()
     return chosen, "50" in preview and "1 \u0438\u0437 3" in preview, [(u.name, u.slots) for u in sp.upgrades], \
@@ -165,6 +171,7 @@ def _catalog():
     add_play = p.buttons["add"].isVisible()
     p.select(row_of(p, "fireball"))
     p.buttons["buy"].click()
+    p.circle_dialog.accept()                # package 54: the circle picker (default = the catalog circle 3)
     QAPP.processEvents()
     sp = s.character.spells[-1]
     w.actions["editor"].trigger()

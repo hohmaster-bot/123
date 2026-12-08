@@ -4,11 +4,8 @@ M = ("model/test_pkg53a.py",)
 U = ("ui/test_p53.py",)
 
 ENTRIES = [
-    dict(id="p53-cast-short-warn", file="wp/commands/combat_cmds.py", old='        short["mana"] = cost.mana - mana',
-         new="        pass", suites=M, rule="owner: not enough mana warns (never blocks), the warning names the mana"),
-    dict(id="p53-cast-short-floor", file="wp/commands/combat_cmds.py",
-         old="    mana = min(cost.mana, max(0, state.mana.current))", new="    mana = cost.mana", suites=M,
-         rule="a short cast spends what there is: the mana goes to 0, never below"),
+    # p53-cast-short-warn / p53-cast-short-floor removed in package 54: owner decision 2 reverted the short cast
+    # (refused now; the breaks p54-refuse-mana / p54-refuse-slot guard it)
     dict(id="p53-own-mana-cost", file="wp/commands/combat_cmds.py",
          old="        if mana_cost is None and sp.mana_cost is not None:", new="        if False:", suites=M,
          rule="Edit: the own mana cost of a spell is the cast cost"),
@@ -18,8 +15,8 @@ ENTRIES = [
     dict(id="p53-armor-normal-cost", file="wp/commands/combat_cmds.py",
          old="            extra = sv.mana_penalty(ch)", new="            extra = 0", suites=M,
          rule="outside the focus armor the armor spell penalty is paid (gear.md Armor)"),
-    dict(id="p53-row-buttons", file="wp/ui/tab_spells.py", old="            self._row_buttons(tr, out)",
-         new="            pass", suites=U, rule="owner decision 1: Cast / Edit / Upgrades on the spell row"),
+    dict(id="p53-row-buttons", file="wp/ui/tab_spells.py", old="            self._row_buttons(tr, s, out)",
+         new="            pass", suites=U, rule="owner decision 1: the row buttons of the spell (package 54: Cast / Metamagic)"),
     dict(id="p53-edit-play-form", file="wp/ui/tab_spells.py",
          old='        form = "spells" if getattr(self.session, "editor_mode", False) else "spells_own"',
          new='        form = "spells"', suites=U, rule="free changes only in the editor mode; in play the short form"),

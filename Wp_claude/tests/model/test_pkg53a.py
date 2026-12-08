@@ -4,7 +4,7 @@ Numbers by hand (RULES/classes_magic.md "Spell cost", training.md, progression.m
   new spell prices: circle 0 = (20 + 0) / 2 = 10 - 2 (familiar, 2 x level) = 8; circle 1 = (20 + 10) / 2 = 15 - 2 = 13.
 - Magiya v dospekhah (owner, package 53): armor spell penalty 2: outside the focus armor circle 1 costs mana 1 + 2 = 3,
   balance 1; in the focus armor (the condition ticked) mana 1, balance 1 (the NORMAL cost, no double charge).
-- Not enough mana: the cast warns (cast_short), the mana goes to 0, never refused.
+- Not enough mana: package 54 (owner decision 2) the cast is refused, nothing spent (the package 53 warning reverted).
 - Upgrade: 25 * (1 + 0) = 25 for a circle 0 spell, 25 * (1 + 1) = 50 for circle 1; one upgrade takes 1 slot of 3.
 - Mordon: Int -2 always; +2 to the picked stat (Str 10 -> 12), nothing before the pick.
 - Import: 2905 classic spells + 2 samples = 2907 shipped spell entries.
@@ -21,7 +21,7 @@ import class_kit as ck  # noqa: E402
 import race_packs as rp  # noqa: E402
 
 from wp.catalog import store as cs  # noqa: E402
-from wp.commands import dispatch  # noqa: E402
+from wp.commands import CommandError, dispatch  # noqa: E402
 from wp.commands.spell_cmds import new_spell_price  # noqa: E402
 from wp.model import derived_view as dv  # noqa: E402
 from wp.model.character import Character, Item  # noqa: E402
@@ -91,12 +91,16 @@ S.case("no-double", "two casts of Sleep: 1 mana each (no double charge), overloa
 def _short():
     ch = klem()
     ch = replace(ch, mana=replace(ch.mana, current=0))
-    after, info = cast(ch, spid="sleep")
-    return info.get("warnings"), info["short"], after.mana.current, after.overload - ch.overload
+    try:
+        cast(ch, spid="sleep")
+    except CommandError as e:
+        return e.reason, tuple(e.params.get("values", ())), ch.mana.current
+    return "allowed", (), ch.mana.current
 
 
-S.case("short", "no mana: the cast warns cast_short (never refused), mana stays 0, overload +2",
-       (("cast_short",), {"mana": 1}, 0, 2))(_short)
+# package 54 (owner decision 2, Q392 closed): the package 53 "warn and spend to 0" is reverted: the cast is refused
+S.case("short", "no mana: the cast is refused not_enough_mana (1 needed, 0 there), nothing spent",
+       ("not_enough_mana", (1, 0), 0))(_short)
 
 
 def _catalog_card():

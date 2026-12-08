@@ -60,7 +60,7 @@ def _tab():
     QAPP.processEvents()
     tip = p.table.item(rows.index("Bolt"), 0).toolTip().split(NL)[0]   # package 51: the cast numbers follow
     details = p.details.text()
-    upgrades = p.table.item(rows.index("Bolt"), 5).text()   # package 53: name, actions, circle, school, cost, upgrades
+    upgrades = p.table.item(rows.index("Bolt"), 6).text()   # package 54: name, actions, circle, school, cost, damage, upgrades
     hidden = p.buttons["remove_taken"].isVisible(), p.buttons["edit_record"].isVisible()
     w.actions["editor"].trigger()
     QAPP.processEvents()

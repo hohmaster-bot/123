@@ -7,7 +7,7 @@ UI4 = ("ui/test_p38b.py",)
 M5 = ("model/test_pkg38c.py",)
 UI5 = ("ui/test_p38c.py",)
 R = ("model/test_races37.py",)
-FEATS = "wp/catalog/data/feats.json"
+FEATS = "wp/catalog/data/feats/core.json"     # package 54: the feats catalog is a folder
 RAN = "wp/catalog/data/races/ranniag.json"
 RAN_AB = "wp/catalog/data/race_abilities/ranniag.json"   # package 39 P3: the abilities moved here
 CONST = "wp/rules_data/constants.json"
@@ -86,8 +86,8 @@ ENTRIES = [
     dict(id="p38-reroll-item", file="wp/catalog/convert.py",
          old='                rerolls=rr.from_data(entry.get("rerolls")), **fields)', new="                **fields)",
          suites=M3, rule="decision 7: an item grants rerolls"),
-    dict(id="p38-reroll-store", file="wp/storage/character_io.py", old="    Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber, ClassActive, Mechanics,",
-         new="    Trigger, TriggerNote, TrainingTaken, ClassNumber, ClassActive, Mechanics,", suites=M3, rule="decision 7: the count left is stored"),
+    dict(id="p38-reroll-store", file="wp/storage/character_io.py", old="    Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber, ClassActive, Metamagic, Mechanics,",
+         new="    Trigger, TriggerNote, TrainingTaken, ClassNumber, ClassActive, Metamagic, Mechanics,", suites=M3, rule="decision 7: the count left is stored"),
     dict(id="p38-reroll-block", file="wp/ui/reroll_block.py", old="            use.setEnabled(left > 0)",
          new="            use.setEnabled(True)", suites=UI3, rule="decision 7: no reroll left -> the button is off"),
     dict(id="p38-ui-command-label", file="wp/ui/status_blocks.py", old="        if own != key:\n            return own",

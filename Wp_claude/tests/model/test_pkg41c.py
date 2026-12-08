@@ -22,7 +22,14 @@ from wp.model.character import Character  # noqa: E402
 
 S = Suite("test_pkg41c")
 TMP = tempfile.mkdtemp(prefix="wp_p41c_")
-SHIPPED = open(cs.shipped_path("feats"), "rb").read()
+FEATS_DIR = os.path.join(cs.SHIPPED_DIR, "feats")     # package 54: the feats catalog is a folder of module files
+
+
+def shipped_bytes():
+    return b"".join(open(os.path.join(FEATS_DIR, n), "rb").read() for n in sorted(os.listdir(FEATS_DIR)))
+
+
+SHIPPED = shipped_bytes()
 
 
 def session(tag):
@@ -62,7 +69,7 @@ def _override():
     edited = (e["name"], e["cost"], layer)
     s.catalog_command("feats", "catalog_reset_entry", eid="toughness")
     e2, layer2 = next((e, l) for e, l in cs.merged(s.catalog("feats")) if e["id"] == "toughness")
-    return edited, (e2["name"] == old, e2["cost"], layer2), open(cs.shipped_path("feats"), "rb").read() == SHIPPED
+    return edited, (e2["name"] == old, e2["cost"], layer2), shipped_bytes() == SHIPPED
 
 
 S.case("override-reset", "decision 1: editing a shipped entry makes an override (Tough skin, 250); Reset -> the "

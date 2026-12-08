@@ -20,6 +20,7 @@ from common import REGISTRY, all_views, bad_numbers, drop, rand_params, temp_ses
 import fuzz as f4  # noqa: E402
 from wp.commands import CHANGED  # noqa: E402
 from wp.storage import character_io as cio  # noqa: E402
+from wp.rules_data import rules as rd  # noqa: E402
 
 S = Suite("test_fuzz")
 SEQUENCES, STEPS = 60, 50
@@ -47,7 +48,8 @@ def _run():
                 found.setdefault("exception %s in %s" % (type(e).__name__, cmd), (seed, i))
                 continue
             after = s.character
-            kinds = f4.invariants(before, after, _R(len(after.log) > len(before.log)), cmd) if res.ok else []
+            with rd.using(after):    # package 54: the character's own rule settings, like the command
+                kinds = f4.invariants(before, after, _R(len(after.log) > len(before.log)), cmd) if res.ok else []
             if not res.ok and after is not before:
                 kinds.append("state changed on a refusal")
             for k, x in all_views(s).items():
