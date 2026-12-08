@@ -31,11 +31,12 @@ COMBAT = "combat"
 PAGE_TOPICS = ("log", "items", "training", "injuries", "notebook", "rest", "skills", "combat", "defense")  # pages
 PAGES = {"journal": ("wp.ui.tab_journal", "JournalPage"), "settings": ("wp.ui.tab_settings", "SettingsPage"),
          "injuries": ("wp.ui.tab_pages", "InjuriesPage"), "drives": ("wp.ui.tab_pages", "DrivesPage"),
-         "rest": ("wp.ui.tab_pages", "RestPage"), "inventory": ("wp.ui.tab_pages2", "InventoryPage"),
+         "rest": ("wp.ui.tab_pages", "RestPage"), "inventory": ("wp.ui.tab_gear", "InventoryPage"),
          "training": ("wp.ui.tab_training", "TrainingPage"), "skills": ("wp.ui.tab_pages2", "SkillsPage"),
          "feats": ("wp.ui.tab_pages2", "FeatsPage"), "catalogs": ("wp.ui.tab_catalogs", "CatalogsPage"),
          "narrative": ("wp.ui.tab_narrative", "NarrativePage"), "race": ("wp.ui.tab_race", "RacePage"),
-         "spells": ("wp.ui.tab_spells", "SpellsPage")}
+         "spells": ("wp.ui.tab_spells", "SpellsPage"), "doll": ("wp.ui.tab_gear", "DollPage"),
+         "base": ("wp.ui.tab_gear", "BasePage"), "class": ("wp.ui.tab_class", "ClassPage")}
 STEP = 1                               # a square click spends / returns one action / reaction
 BUTTONS = ("combat", "zero", "cycle", "mission")  # package 35: "zero" = Zero initiative (the tick); package 47: the
                                                  # end of mission (gear wear; shown only where the rule set has it)
@@ -412,8 +413,10 @@ class CombatBlock(Block):
             self.message.setText(text)
             if self.win is not None:
                 self.win.messages.append(text)
-        else:
-            self.message.setText("")
+        else:                          # package 52: the warnings of a command (warn, never block) in the message line
+            warns = (getattr(r, "info", None) or {}).get("warnings", ())
+            self.message.setText("; ".join(self.win.tr("warning." + w) for w in warns)
+                                 if warns and self.win is not None else "")
         self.message.setVisible(bool(self.message.text()))
         return r
 

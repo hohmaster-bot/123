@@ -1,4 +1,4 @@
-"""The heavy content tabs (package 35 P4): Inventory, Training, Skills, Feats, Catalogs (wp/ui/tab_pages.py has the
+"""The heavy content tabs (package 35 P4): Inventory (package 52: wp/ui/tab_gear.py), Training, Skills, Feats, Catalogs (wp/ui/tab_pages.py has the
 common Page and the module rules). Inventory: items, weight, worn / in hands, the load; Equip / Take off
 (equip_item / unequip_item). Training: training points, level, base slots, reactions, comfort, attention and the item
 qualifications (buy_item_qualification). Skills: name, tier, ranks, bonus; +1 rank (buy_skill_rank). Feats: the
@@ -10,50 +10,13 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout
 from wp.app import ui_data
 from wp.ui import params_logic as pl
 from wp.ui import tab_logic as tl
-from wp.ui.tab_pages import Page, yes
+from wp.ui.tab_pages import Page
 
 NEWLINE = "\n"
 
 
-class InventoryPage(Page):
-    TAB = "inventory"
-    COLS = ("name", "weight", "quantity", "worn", "in_hands", "state")
-    ACTIONS = ("equip", "unequip", "effects")
-    REMOVABLE = True
-    EDITABLE = True
-
-    def removable(self):
-        row = self.selected()
-        return None if row is None else ("items", row[0])
-
-    def show_data(self, tr, s):
-        v = s.view("items")
-        rows = tl.item_rows(s.character.items, v["items"])
-        ld = v["load"]
-        cat = pl.load_category(ld["carried_l"], ld["light_max_l"], ld["heavy_max_l"])
-        self.summary.setText(tr("tabs_page.inventory.summary", load=tr("load.of", values=(ld["carried_l"],
-                                                                                       ld["heavy_max_l"])),
-                                cat=tr("load." + cat)))
-        self.fill(rows, [(name, weight, qty, yes(tr, worn), yes(tr, hands), state)
-                         for _iid, name, weight, qty, worn, hands, state in rows])
-        links = s.view("links")                  # package 37: what the item holds (hover)
-        danger = s.theme(self.block.win.system_dark() if self.block.win is not None else None)["colors"]["danger"]
-        theme = s.theme(self.block.win.system_dark() if self.block.win is not None else None)["colors"]
-        views = {x.iid: x for x in v["items"]}
-        for r, row in enumerate(rows):            # package 43 P4: the qualification abilities, always shown
-            q = tl.qualification_lines(views[row[0]].qualification, views[row[0]].qualification_level, tr)
-            base = "<br>".join(t if on else '<span style="color:%s">%s</span>' % (theme["muted"], t) for t, on in q)
-            if views[row[0]].brand:              # package 47 (Ranniag): the brand is its own line
-                base = "<br>".join(x for x in (tr("tabs_page.inventory.brand", brand=views[row[0]].brand), base) if x)
-            self.table.item(r, 0).setToolTip(tl.link_tooltip(links, "item:" + row[0], tr, danger, base))
-
-    def act(self, key):
-        row = self.selected()
-        if row is None:
-            return None
-        if key == "effects":
-            return self.open_effects("items", row[0])
-        return self.run("equip_item" if key == "equip" else "unequip_item", iid=row[0])
+# package 52: the Inventory tab moved to wp/ui/tab_gear.py (with the Doll and Base tabs)
+from wp.ui.tab_gear import InventoryPage  # noqa: E402,F401
 
 
 class SkillsPage(Page):

@@ -53,6 +53,8 @@
   "drives",
   "narrative",
   "inventory",
+  "doll",
+  "base",
   "training",
   "rest"
  ],
@@ -70,7 +72,10 @@
   "catalogs",
   "narrative",
   "race",
-  "spells"
+  "spells",
+  "class",
+  "doll",
+  "base"
  ],
  "quick": {
   "default": 8,

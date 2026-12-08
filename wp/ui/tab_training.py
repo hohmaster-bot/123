@@ -1,11 +1,13 @@
 """The Training tab (package 35 P4; package 37 P1.2, owner decision 2): the summary (training points, level, base
 slots, reactions, comfort, attention), package 41 P5: the purchases row (wp/ui/purchase_bar.py), the item qualifications (buy_item_qualification) and the CATALOG TRAININGS
-(kind trainings: name, module, price per unit, units bought, limit; Buy N units = buy_training). Locked trainings are
+(kind trainings: name, module, price per unit, units bought, limit; Buy N units = buy_training; package 52: a name
+search box, the qualifications are catalog trainings). Locked trainings are
 hidden until "show locked" is ticked; then they show the reason ("needs the ability Magic body"). A training's hover
 shows its links (held by / holds). Every change is a Session command (D25).
 """
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QHBoxLayout, QLabel, QPushButton, QSpinBox, QTableWidget, QTableWidgetItem)
+from PySide6.QtWidgets import (QCheckBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QSpinBox, QTableWidget,
+                               QTableWidgetItem)
 
 from wp.app import ui_data
 from wp.ui import tab_logic as tl
@@ -44,6 +46,9 @@ class TrainingPage(Page):
         self.show_locked = QCheckBox()
         self.show_locked.toggled.connect(lambda _=False: self._show())
         lay.addWidget(self.show_locked)
+        self.search = QLineEdit()          # package 52: find a training (a qualification) by a part of its name
+        self.search.textChanged.connect(lambda _=None: self._show())
+        lay.addWidget(self.search)
         self.catalog = QTableWidget(0, len(CAT_COLS))
         self.catalog.verticalHeader().setVisible(False)
         self.catalog.setSelectionBehavior(QTableWidget.SelectRows)
@@ -72,6 +77,7 @@ class TrainingPage(Page):
         self.structured.show_data(tr)
         self.cat_title.setText(tr("tabs_page.training.catalog"))
         self.show_locked.setText(tr("tabs_page.training.show_locked"))
+        self.search.setPlaceholderText(tr("tabs_page.training.search"))
         self.buy_button.setText(tr("tabs_page.training.buy"))
         self.catalog.setHorizontalHeaderLabels([tr("tabs_page.col." + c) for c in CAT_COLS])
         links = s.view("links")
@@ -79,7 +85,8 @@ class TrainingPage(Page):
         show = self.show_locked.isChecked()
         cat = [(tid, name, module, price, units, limit, ok, why)
                for tid, name, module, price, units, limit, ok, why in s.view("trainings")
-               if ok or show or units]           # a taken one is always listed (package 50, GP12)
+               if (ok or show or units)            # a taken one is always listed (package 50, GP12)
+               and tl.name_found(name, self.search.text())]
         self.cat_rows = cat
         self.catalog.setRowCount(len(cat))
         for i, (tid, name, module, price, units, limit, ok, why) in enumerate(cat):

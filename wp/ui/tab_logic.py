@@ -202,3 +202,8 @@ def nested(rows, links, ref_of):
     shown = {ref_of(r) for r, _d in out}
     out += [(r, 0) for r in rows if ref_of(r) not in shown]     # a link cycle: still listed
     return tuple(out)
+
+
+def name_found(name, text):
+    """Package 52: a case-insensitive part of the name ("" finds everything)."""
+    return str(text or "").strip().casefold() in str(name or "").casefold()
