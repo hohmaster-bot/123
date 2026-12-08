@@ -22,7 +22,8 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 [Training purchases](#training-purchases) | [Pools](#pools) | [Rerolls](#rerolls) |
 [Comfort per fight](#comfort-per-fight) | [Generic form engine](#generic-form-engine) | [Rest](#rest) |
 [Injuries and pain](#injuries-and-pain) | [Notes](#notes) | [Layout and themes data](#layout-and-themes-data) |
-[Class catalog](#class-catalog) | [Rule sets](#rule-sets) | [Summons](#summons)
+[Class catalog](#class-catalog) | [Rule sets](#rule-sets) | [Summons](#summons) |
+[Containers and requirements](#containers-and-requirements)
 
 ## AC ladder
 - What: which AC layer an attack roll landed in. base = 10 + every negative part; then the layers in a fixed order
@@ -572,3 +573,27 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Tests: model/test_pkg48b.
 - Limits: no windows yet (Classic tab, Lite window: the memo); no automation (charges / mana spent by hand); the
   card effects count only on the card (never on the owner's sheet); touch / flat-footed are as typed (no sources).
+
+## Containers and requirements
+- What: (package 52, owner "must be REAL, not stubs") one place per item: bag / pouch (Разгрузка) / base / doll slot /
+  hands (gear_view.place); the base is not carried, the pouch is carried (Q384); warnings, never blocks: base_over,
+  pouch_over, pouch_not_consumable, wrong_slot, requirements_unmet, qualification_missing (Result.info["warnings"],
+  i18n warning.<id>, shown in the message line of the tabs). Item requirements: free text + the player's checkbox + a
+  named qualification (a catalog training with the field qualification; owned = a training or an ability of that
+  name). The tower line: the base slots of the items tagged tower of the class number tower_slots. Own records: a
+  hand-made item (source own; kind base = a base buff at the base) and an own ability (permanent / toggle = a feat +
+  its status / active = a ClassActive with charges and a hover number).
+- Data: `Item.pouch`, `Item.text`, `Item.requirements`, `Item.requirements_met`, `Item.needs_qualification`, the item
+  tag tower, catalog trainings field `qualification` (wp/catalog/data/trainings/qualifications.json), constant
+  `items.pouch_capacity_l`, effect target `pouch_capacity`, forms items_own / items_base / feats_own (forms.json,
+  field collection).
+- Commands: `move_item`, `add_own_item`, `set_requirements_met`, `add_own_ability`; `equip_to_slot` (a wrong slot
+  warns), `equip_item` / `equip_hands` (from the base: carried again; requirement warnings), `use_consumable`,
+  `activate_item`, `buy_training` (an empty price refused: no_price).
+- Views: `items` ("gear": places, marks, pouch, base, tower), `trainings` (an empty price shown empty).
+- Numbers: constant items.pouch_capacity_l (10 L); the tower number of the class data.
+- Code: `wp/model/gear_view.py`, `wp/commands/container_cmds.py`, `wp/ui/tab_gear.py` (Inventory, Кукла, База),
+  `wp/ui/gear_logic.py`, `wp/ui/tab_class.py` (Класс), `wp/ui/tab_training.py` (name search).
+- Rules: RULES/gear.md "Containers, requirements", "Base contents", "Belt (unload)"; RULES/classes.md Q339.
+- Tests: model/test_pkg52a, ui/test_p52; breaks/pkg52.py.
+- Limits: Q384 (the unload), Q385 (the qualification price), Q386 (the tower counter), Q387, Q388.

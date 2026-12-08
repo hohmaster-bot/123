@@ -6,9 +6,9 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 51 (character creation, class card, cast, autosave, DESIGN.md, token diet). Report:
-`Wp_claude/tests/PACKAGE51_REPORT.md`. Next: ROADMAP.md Phase 5 item 12 (P52 Class tab, P53, P54) and the owner's
-answers to OPEN_QUESTIONS. Update this block at the end of every package (3 lines).
+Last package: 52 (the base, Разгрузка, Кукла, База and the inventory really work; item requirements and the named
+qualification; the Class tab with own abilities). Report: `Wp_claude/tests/PACKAGE52_REPORT.md`. Next: ROADMAP.md
+Phase 5 item 12 (P53, P54) and the owner's answers to OPEN_QUESTIONS (Q384-Q388 new). Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

@@ -29,7 +29,7 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 | id | what | where | proof | size | proposed package |
 |---|---|---|---|---|---|
 | GP01 | No cast: no "Cast" button anywhere (spells, cantrips, mana, overload, balance, OT, concentration DC); the views `spells` (failure, mana penalty) and the cast numbers are not used by the window (G4 CONFIRMED) | Spells tab, combat tab | WT 4.4, 4.5; VC spells | L | P51 fixed (Spells tab Cast / Cantrip, WALKTHROUGH_51 4.4, 4.5) |
-| GP02 | The Class tab is a placeholder: class abilities only as Feats rows; professionalism number and "Башня: занято X из Y" shown nowhere (G5 CONFIRMED) | Class tab | WT 3.1-class, 5.1, 7.3; SRC tower line, professionalism | L | P52 "Class tab" (ROADMAP Next) |
+| GP02 | The Class tab is a placeholder: class abilities only as Feats rows; professionalism number and "Башня: занято X из Y" shown nowhere (G5 CONFIRMED) | Class tab | WT 3.1-class, 5.1, 7.3; SRC tower line, professionalism | L | P52 fixed (Class tab: the class record with sources, professionalism, tower "занято X из Y", own abilities) |
 | GP03 | The sheet form has no BAB, saves, caster, class mana (G1 CONFIRMED) | Character > Sheet editor | WT 1.9 | M | P51 fixed (the class card: BAB, saves, caster, class mana; Q380) |
 | GP04 | No HP roll of level 1 (G2 CONFIRMED) | experience strip / resources | WT 1.10 | M | P51 fixed (experience strip "Level HP" button, WALKTHROUGH_51 1.10) |
 | GP05 | No choice of the ability for a choice-ability (race +2 to one stat) (G3 CONFIRMED) | Feats / Race tab | WT 1.8 | M | P51 fixed (the choice window; the race "+2 to a stat" entries: Q382) |
@@ -57,7 +57,7 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 | GP20 | Pressure (= the morale scale, RULES/races.md "Combat pressure"): no control; only a manual Sources row in the editor mode | combat tab / bottom strip | WT 6.1 | S | P53 |
 | GP21 | No heal / remove of an injury (remove_injury exists) | Injuries tab | WT 10.3 | S | P53 |
 | GP22 | No "add an item" in the Inventory: an own item needs the catalog editor | Inventory tab | WT 1.12 | M | P53 |
-| GP23 | The base: no control to put an item at the base or take it (Item.carried), "used X of Y" not shown | Inventory / Class tab | WT 7.4 | M | P52 |
+| GP23 | The base: no control to put an item at the base or take it (Item.carried), "used X of Y" not shown | Inventory / Class tab | WT 7.4 | M | P52 fixed (move_item, the База tab, "занято X из Y") |
 | GP24 | Skills tab: no Remove (SkillsPage is not removable) and no Sources of a skill bonus | Skills tab | CS skills (45); SRC skills | M | P53 |
 | GP25 | A class, a race pack (race name, speed), a professionalism pack cannot be undone in the window | Catalog / Race / Class | CS classes, packs | M | P52 (with the class tab) |
 | GP26 | Trigger notes brought by packs are shown nowhere and have no Remove | reminders / Feats | CS packs (12) | M | P53 |
@@ -65,7 +65,7 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 | GP28 | Hover hints: parameters 0 of 9 numbers, resources 0 of 8 rows (UI_WISHES 11: "reference numbers by click / hover with the source breakdown") | parameters, resources | WT 3.2, 3.3 | M | P54 "Hovers" |
 | GP29 | Spells on hover show only the stored text, no circle / mana / DC numbers | Spells tab | WT 4.2 | M | P51 fixed (the spell hover: circle, DC, mana, balance, overload, failure) |
 | GP30 | Choice warnings after a pack Add are not shown in the window | Catalog > Packs | WT 1.7 | S | P51 partly: the choice window opens after an Add / pack Add of a choice ability; the class view warnings list stays for P52 |
-| GP31 | Base slots have no Sources; the professionalism number is shown nowhere | Training / Class tab | SRC base slots, professionalism | S | P52 |
+| GP31 | Base slots have no Sources; the professionalism number is shown nowhere | Training / Class tab | SRC base slots, professionalism | S | P52 partly: the professionalism number and the tower line on the Class tab; the Sources window of the base slots still missing (P54) |
 
 ## Sources not by design (D-SRC / D-SRC2)
 

@@ -1649,6 +1649,25 @@ Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
 - The view gives the carried weight, the category key (light / heavy / overload), both limits and the text "40 of X"
   (X = the maximum). Example: Str 14 (+2): light up to 7.9 B = 79 L, maximum 12.9 B = 129 L.
 
+#### Containers, requirements [OWNER package 52; built in package 52]
+Mechanism: ARCH/mechanisms.md#containers-and-requirements.
+- Owner: "The base, the inventory, Разгрузка, Кукла and База must be REAL, not stubs." An item is in ONE place: the
+  bag, the Разгрузка (Item.pouch), the base (not carried), a doll slot (worn) or the hands. Moving is a command
+  (move_item: bag / pouch / base); putting on an item from the base brings it along.
+- Разгрузка (Q384, the safest version): consumables, capacity "Base 10 L" (constant items.pouch_capacity_l; effects
+  pouch_capacity add); over it or a non-consumable = a warning, never a block; its items are carried (they weigh).
+  Tests: potions 3 x 2 L = 6 of 10; + a rope 5 L = 11 of 10, two warnings; a worn belt pouch_capacity +5 -> 15.
+- Кукла: one item per slot (swap takes the old one off); an item put into ANOTHER slot goes in with the warning
+  "обычно носят в другом слоте" (warn, never block); the bonuses of a worn item count while it is worn (D-SRC2).
+- База: "занято X из Y" on the База tab (and the tower line "Башня: занято X из Y" on the База and Класс tabs,
+  Q339 / Q386); a base item "by agreement with the master" is made by hand (kind base: name, description, slots,
+  bonus in the effect editor, a button = charges); over the slots = a warning. Tests: 6 items of 1 slot on 5 slots ->
+  6 of 5 with the warning; "Strong" made by hand: 10 slots, +2 Str at the base only.
+- Requirements (owner: "requirements of an item can be ANYTHING, so they are written in the item DESCRIPTION"): the
+  field "Требования" (free text), the checkbox "Я подхожу под условия" (the player ticks it), the field
+  "Квалификация" (a name; the qualification is BOUGHT like a feat: a catalog training, price not set yet, Q385).
+  Unticked requirements or a qualification not owned: a yellow mark and a warning, never a block (Q388).
+
 ## File: progression.md
 
 ### Progression
@@ -2917,6 +2936,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | items.broken_weapon_penalty | -2 | to-hit | a broken weapon: attack and damage |
 | items.masterwork_attack | 1 | to-hit | masterwork weapon attack bonus |
 | items.masterwork_penalty_relief | 1 | skill | masterwork armor: skill penalty smaller by |
+| items.pouch_capacity_l | 10 | L | the unload (belt pouch) capacity in L (RULES/gear.md Belt (unload): Base 10 L); effects pouch_capacity add to it; over it is a warning |
 | items.broken_at_fraction | 2 |  | broken at max HP / this and below |
 | items.broken_skill_mult | 2 |  | a broken armor's skill penalty is multiplied by |
 | items.hardness_per_enchant | 2 | hardness | hardness + this * enchantment N |
@@ -3070,6 +3090,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | parry_cells | AC cells where parry works: effect cells added (value >= 0) or removed (value < 0) (package 24 B2) |
 | percent: | signed percent damage modifier of one type (percent:fire 50 = 50% more, -100 = immune) |
 | pool_max: | max of one resource pool (pool_max:<pool id>) |
+| pouch_capacity | the unload (belt pouch) capacity in L (package 52, RULES/gear.md Belt (unload)) |
 | reactions | reactions per round |
 | reminder: | a standing reminder (reminder:<key>, text reminder.<key>): shown while the sum of its effects is above 0 (package 38: the Mordon bleeding x2, removed by the buy-out -1) |
 | resist: | flat resistance to one damage type (resist:fire ...); never stacks, the larger wins |

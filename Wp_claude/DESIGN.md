@@ -30,6 +30,9 @@ details live there, not here. If a change breaks a principle, it is a bug or an 
 - Choices of a class (groups, picks, levels, needs), professionalism numbers, a professionalism spell with none left
   (Q377), reminders of drives: the program warns, the GM decides (RULES/classes.md "Owner decisions", D30).
 - A refusal is only for an impossible state (not enough mana to pay, no such entry), with a reason text in Russian.
+- Package 52: item requirements (free text + the player's checkbox "Я подхожу под условия" + a named qualification),
+  a doll item in another slot, an over-full base or Разгрузка: a yellow mark / a warning line, never a block
+  (RULES/gear.md "Containers, requirements").
 - Where: RULES/classes.md, RULES/narrative.md, wp/i18n (reason.* / warning.* keys).
 
 ## 5. The editor mode

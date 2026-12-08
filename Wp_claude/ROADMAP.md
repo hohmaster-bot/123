@@ -63,7 +63,7 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
        the level 1 HP roll (G2), the ability choice (G3), the cast button with the spell hover numbers (G4), the
        learn-spell sources (Q377; the book discount still open), the choice window after a pack, close asks (Q379),
        the status dice field (Q378), DESIGN.md, the docs diet (WALKTHROUGH_51.md, PACKAGE51_REPORT.md).
-     P52 The Class tab (G5): abilities, professionalism number, the tower line and the base (items at the base,
+     P52 DONE (package 52, PACKAGE52_REPORT.md). The Class tab (G5): abilities, professionalism number, the tower line and the base (items at the base,
        used X of Y, Sources of base slots), undoing a class / pack.
      P53 Combat and tabs details: pressure (morale scale) control, injury heal, add an item in the
        Inventory, skills Remove / Sources, the attack list (view attacks), maneuvers, trigger notes, training reasons.

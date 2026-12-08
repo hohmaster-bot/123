@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (886)
+## Нет в ru.json (884)
 
-### catalog (128)
+### catalog (127)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -85,7 +85,6 @@
 - `catalog.field.pick`
 - `catalog.field.price_sp`
 - `catalog.field.professionalism_text`
-- `catalog.field.qualification`
 - `catalog.field.qualification_n`
 - `catalog.field.quantity`
 - `catalog.field.range_ft`
@@ -183,7 +182,7 @@
 - `panel.training`
 - `panel.training.desc`
 
-### reason (213)
+### reason (212)
 - `reason.action_needed`
 - `reason.activates_status_which_not`
 - `reason.already_activated`
@@ -376,7 +375,6 @@
 - `reason.unknown_group`
 - `reason.unknown_kind`
 - `reason.unknown_maneuver_fields_put`
-- `reason.unknown_mode`
 - `reason.unknown_note_kind`
 - `reason.unknown_parameter`
 - `reason.unknown_per_tick_restore`
@@ -914,9 +912,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (697)
+## Нет в en.json (696)
 
-### catalog (128)
+### catalog (127)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -997,7 +995,6 @@
 - `catalog.field.pick`
 - `catalog.field.price_sp`
 - `catalog.field.professionalism_text`
-- `catalog.field.qualification`
 - `catalog.field.qualification_n`
 - `catalog.field.quantity`
 - `catalog.field.range_ft`
@@ -1631,7 +1628,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (912)
+## Лишние ключи (нигде не нужны) (1007)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1686,6 +1683,35 @@
 - `choices.none`
 - `choices.not_chosen`
 - `choices.title`
+- `class_tab.caster.mana`
+- `class_tab.caster.none`
+- `class_tab.caster.slots`
+- `class_tab.mode.active`
+- `class_tab.mode.permanent`
+- `class_tab.mode.toggle`
+- `class_tab.n.bab`
+- `class_tab.n.caster`
+- `class_tab.n.fort`
+- `class_tab.n.mana`
+- `class_tab.n.ref`
+- `class_tab.n.will`
+- `class_tab.no_class`
+- `class_tab.number`
+- `class_tab.own.charges`
+- `class_tab.own.mode`
+- `class_tab.own.name`
+- `class_tab.own.number_formula`
+- `class_tab.own.number_name`
+- `class_tab.own.recharge`
+- `class_tab.own.text`
+- `class_tab.own_title`
+- `class_tab.professionalism`
+- `class_tab.recharge.combat_end`
+- `class_tab.recharge.combat_start`
+- `class_tab.recharge.long_rest`
+- `class_tab.recharge.manual`
+- `class_tab.recharge.short_rest`
+- `class_tab.record`
 - `combat.actions`
 - `combat.attacks`
 - `combat.cycle`
@@ -1854,6 +1880,7 @@
 - `form.field.n`
 - `form.field.name`
 - `form.field.needs`
+- `form.field.needs_qualification`
 - `form.field.note`
 - `form.field.notes`
 - `form.field.ov`
@@ -1872,6 +1899,8 @@
 - `form.field.refresh_on_reuse`
 - `form.field.required_feat`
 - `form.field.required_tags`
+- `form.field.requirements`
+- `form.field.requirements_met`
 - `form.field.rerolls`
 - `form.field.restore`
 - `form.field.seedling`
@@ -1914,6 +1943,36 @@
 - `form.save`
 - `form.title`
 - `form.too_long`
+- `gear.activate_day_ask`
+- `gear.base_counter`
+- `gear.doll_summary`
+- `gear.drop_ask`
+- `gear.empty_slot`
+- `gear.hover.base_buff`
+- `gear.hover.base_slots`
+- `gear.hover.charges`
+- `gear.hover.effects`
+- `gear.hover.place`
+- `gear.hover.qualification`
+- `gear.hover.requirements`
+- `gear.hover.source`
+- `gear.meets`
+- `gear.new_base_title`
+- `gear.new_item_label`
+- `gear.new_item_title`
+- `gear.no_activation_price`
+- `gear.place.bag`
+- `gear.place.base`
+- `gear.place.doll`
+- `gear.place.doll_slot`
+- `gear.place.hands`
+- `gear.place.pouch`
+- `gear.pouch_counter`
+- `gear.source.catalog`
+- `gear.source.none`
+- `gear.source.own`
+- `gear.tower_box`
+- `gear.tower_counter`
 - `hint.ac_block`
 - `hint.cell_block`
 - `hint.custom_buttons`
@@ -2219,6 +2278,8 @@
 - `shell.unsaved_discard`
 - `shell.unsaved_save`
 - `situational.line`
+- `slot.left_hand`
+- `slot.right_hand`
 - `source.ac_base`
 - `source.ac_other`
 - `source.armor`
@@ -2305,9 +2366,11 @@
 - `strip.add`
 - `strip.journal`
 - `strip.remove`
+- `tab.base`
 - `tab.catalogs`
 - `tab.class`
 - `tab.combat`
+- `tab.doll`
 - `tab.drives`
 - `tab.feats`
 - `tab.injuries`
@@ -2325,6 +2388,12 @@
 - `tabs.fewer`
 - `tabs.more`
 - `tabs.pin`
+- `tabs_page.base.effects`
+- `tabs_page.base.empty`
+- `tabs_page.base.new_base_item`
+- `tabs_page.base.own_edit`
+- `tabs_page.base.take`
+- `tabs_page.base.use`
 - `tabs_page.catalog_kind.armor_shields`
 - `tabs_page.catalog_kind.class_abilities`
 - `tabs_page.catalog_kind.classes`
@@ -2380,6 +2449,12 @@
 - `tabs_page.catalogs.tab_entries`
 - `tabs_page.catalogs.tab_packs`
 - `tabs_page.catalogs.warnings`
+- `tabs_page.class.add_own`
+- `tabs_page.class.effects`
+- `tabs_page.class.empty`
+- `tabs_page.class.own_edit`
+- `tabs_page.col.base_buff`
+- `tabs_page.col.base_slots`
 - `tabs_page.col.bonus`
 - `tabs_page.col.bought`
 - `tabs_page.col.bp_cost`
@@ -2390,14 +2465,17 @@
 - `tabs_page.col.heal_rating`
 - `tabs_page.col.id`
 - `tabs_page.col.in_hands`
+- `tabs_page.col.item`
 - `tabs_page.col.layer`
 - `tabs_page.col.level`
 - `tabs_page.col.limit`
+- `tabs_page.col.mode`
 - `tabs_page.col.module`
 - `tabs_page.col.name`
 - `tabs_page.col.needs`
 - `tabs_page.col.option`
 - `tabs_page.col.permanent`
+- `tabs_page.col.place`
 - `tabs_page.col.price`
 - `tabs_page.col.principle`
 - `tabs_page.col.qualification`
@@ -2406,6 +2484,7 @@
 - `tabs_page.col.race`
 - `tabs_page.col.ranks`
 - `tabs_page.col.severity`
+- `tabs_page.col.slot`
 - `tabs_page.col.source`
 - `tabs_page.col.state`
 - `tabs_page.col.taken`
@@ -2418,6 +2497,9 @@
 - `tabs_page.col.worn`
 - `tabs_page.collapse`
 - `tabs_page.condition`
+- `tabs_page.doll.empty`
+- `tabs_page.doll.put`
+- `tabs_page.doll.take_off`
 - `tabs_page.drives.add_drive`
 - `tabs_page.drives.down`
 - `tabs_page.drives.empty`
@@ -2439,12 +2521,21 @@
 - `tabs_page.injuries.empty`
 - `tabs_page.injuries.summary`
 - `tabs_page.injuries.take`
+- `tabs_page.inventory.activate`
 - `tabs_page.inventory.brand`
+- `tabs_page.inventory.drop`
 - `tabs_page.inventory.effects`
 - `tabs_page.inventory.empty`
 - `tabs_page.inventory.equip`
+- `tabs_page.inventory.hands`
+- `tabs_page.inventory.new_item`
+- `tabs_page.inventory.own_edit`
 - `tabs_page.inventory.summary`
+- `tabs_page.inventory.to_bag`
+- `tabs_page.inventory.to_base`
+- `tabs_page.inventory.to_pouch`
 - `tabs_page.inventory.unequip`
+- `tabs_page.inventory.use`
 - `tabs_page.layer.override`
 - `tabs_page.layer.shipped`
 - `tabs_page.layer.user`
@@ -2503,6 +2594,7 @@
 - `tabs_page.training.empty`
 - `tabs_page.training.open`
 - `tabs_page.training.qualify`
+- `tabs_page.training.search`
 - `tabs_page.training.show_locked`
 - `tabs_page.training.summary`
 - `tabs_page.yes`
