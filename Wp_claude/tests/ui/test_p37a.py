@@ -49,16 +49,18 @@ def _training():
     s, w = started("training", "ragmal")
     w.blocks["tabs"].select("training")
     p = w.blocks["combat"].pages["training"]
-    rows = [p.catalog.item(r, 0).text() for r in range(p.catalog.rowCount())]
+    q_ids = ("qualification_sample",)      # package 52: the shipped qualification sample is listed too (open, no price)
+    rows = [p.catalog.item(r, 0).text() for r in range(p.catalog.rowCount()) if p.cat_rows[r][0] not in q_ids]
     p.select_training("ragmal_mana")
     p.buy(3)
-    after = s.character.training, p.catalog.item(0, 3).text()
+    mine = [r[0] for r in p.cat_rows].index("ragmal_mana")
+    after = s.character.training, p.catalog.item(mine, 3).text()
     s2, w2 = started("locked")
     w2.blocks["tabs"].select("training")
     q = w2.blocks["combat"].pages["training"]
-    hidden = q.catalog.rowCount()
+    hidden = len([r for r in q.cat_rows if r[0] not in q_ids])
     q.show_locked.setChecked(True)
-    return rows, after, hidden, q.catalog.item(0, 5).text()
+    return rows, after, hidden, q.catalog.item([r[0] for r in q.cat_rows].index("ragmal_mana"), 5).text()
 
 
 S.case("t-tab", "decision 2: the Ragmal sees Mana training; Buy 3 units: 2000 - 600 = 1400, units 3; a hero without the "

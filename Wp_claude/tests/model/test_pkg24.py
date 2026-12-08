@@ -296,8 +296,9 @@ def _doll_items():
 
 
 S.case("d-commands", "pkg 24 C: equip into chosen entries; swap the two hands; unequip; refusals: slot taken, item "
-       "does not fit, a head item cannot go to the fingers, an empty slot",
-       (("sh", "sw", "rg", "ht"), ("sw", "sh"), "", "slot_occupied", "item_not_fit_slot", "item_not_fit_slot",
+       "does not fit (package 52: a wrong slot only warns, so the head item into the TAKEN fingers is refused as "
+       "slot_occupied), a head item cannot swap with the fingers, an empty slot",
+       (("sh", "sw", "rg", "ht"), ("sw", "sh"), "", "slot_occupied", "slot_occupied", "item_not_fit_slot",
         "slot_empty"))(_doll_items)
 S.case("d-hands-full", "doll.md: a third one-handed item into a hand entry: refused (hands full)",
        "not_enough_free_hands")(

@@ -114,9 +114,9 @@ def _inventory():
 
 
 # load: Str 14 -> light up to 86, max 129 (gear.md table as in package 34); the cloak 20 L -> "20 of 129 light"
-S.case("t-inventory", "gear.md: the cloak 20 L, 1; load 20 of 129 (light); Equip -> worn; Expand hides the other "
+S.case("t-inventory", "gear.md: the cloak (package 52: column Where = Bag) 20 L; load 20 of 129 (light); Equip -> worn; Expand hides the other "
        "blocks and Collapse brings them back; the profile is never rewritten",
-       (["cloak", "20", "1"], "Load 20 of 129 (light)", True, (True, "combat"), None, True, True, True))(_inventory)
+       (["cloak", "Bag", "20"], "Load 20 of 129 (light); Unload: 0 of 10 L; Base: 0 of 5 used", True, (True, "combat"), None, True, True, True))(_inventory)
 
 
 def _training():

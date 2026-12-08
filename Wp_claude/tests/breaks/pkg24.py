@@ -43,6 +43,7 @@ ENTRIES = [
          suites=T, rule="pkg 24 B3: the ranged / parry rule is a per-character setting"),
     dict(id="p24-doll-overlap", file="wp/model/doll_layout.py", old="                out.append((OVERLAP, a[\"id\"], b[\"id\"]))",
          new="                pass", suites=T, rule="pkg 24 C2: overlapping rectangles are a warning"),
-    dict(id="p24-doll-fit", file="wp/commands/doll_cmds.py", old="    if it.slot != slot:", new="    if False:", suites=T,
-         rule="pkg 24 C1: an item must fit the slot"),
+    dict(id="p24-doll-fit", file="wp/commands/doll_cmds.py", old="    if it.slot != slot:                # package 52",
+         new="    if False:", suites=T + ("model/test_pkg52a.py",),
+         rule="pkg 24 C1, package 52 (warn, never block): an item put into another slot goes into THAT slot"),
 ]

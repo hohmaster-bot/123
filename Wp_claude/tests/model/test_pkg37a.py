@@ -132,7 +132,8 @@ def _undo():
 
 
 S.case("t-undo", "decision 2: undo the purchase: training 1400 -> 2000, mana 9 -> 6; the view lists the training as "
-       "open for the Ragmal", ((1400, 9), (2000, 6), [("ragmal_mana", True)]))(_undo)
+       "open for the Ragmal (package 52: the shipped qualification sample is listed too)",
+       ((1400, 9), (2000, 6), [("qualification_sample", True), ("ragmal_mana", True)]))(_undo)
 
 
 # ---------------------------------------------------------------- 1.3 links both ways (decision 5)

@@ -65,9 +65,8 @@ ENTRIES = [
     dict(id="p34-square-spend", file="wp/ui/combat_tab.py", old='            b.setProperty("spent", bool(spent))',
          new='            b.setProperty("spent", False)', suites=UI2,
          rule="combat.md: spent squares are greyed (pkg 35: still clickable, a click returns one)"),
-    dict(id="p34-placeholder-tab", file="wp/ui/combat_tab.py",
-         old='        if self.tab not in SB["implemented_tabs"] or self.tab != COMBAT:', new="        if False:", suites=UI2,
-         rule="pkg 34: a tab without content shows only its placeholder"),
+    # p34-placeholder-tab retired in package 52: every tab has content now (the Class tab was the last placeholder),
+    # so no window tab can show the placeholder any more (ui/test_combat34 c-tabs checks the Class tab has none).
     dict(id="p34-quick-cells", file="wp/app/session.py",
          old='        return {"cells": int(prof.get("quick_cells") or 0),', new='        return {"cells": 0,', suites=UI2,
          rule="UI_WISHES 9: the quick grid size from the profile"),

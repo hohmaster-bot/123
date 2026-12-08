@@ -25,7 +25,7 @@ ENTRIES = [
     dict(id="p41-sheet-ability", file=FM, old='            out.append(("edit_ability", {"name": a, f: v}))',
          new="            pass", suites=M1 + UI1, rule="decision 1: the stats are edited (edit_ability)"),
     dict(id="p41-ui-gate", file="wp/ui/form_dialog.py",
-         old='    if not getattr(win.session, "editor_mode", False) or', new="    if False or", suites=UI1,
+         old='    elif not getattr(win.session, "editor_mode", False) or', new="    elif False or", suites=UI1,
          rule="decision 2: the new editors open only in the editor mode"),
 ]
 M2 = ("model/test_pkg41b.py",)
@@ -37,8 +37,8 @@ ENTRIES += [
     dict(id="p41-record-empty", file=FM, old="        opt = opt or inner is not t", new="        opt = opt",
          suites=M2 + UI2, rule="the empty charge fields of a record without charges stay empty"),
     dict(id="p41-record-one-step", file=FM,
-         old='    return [("edit_entry", dict(top, collection=form, oid=oid))]',
-         new='    return [("edit_entry", {k: v, "collection": form, "oid": oid}) for k, v in top.items()]', suites=M2,
+         old='    return [("edit_entry", dict(top, collection=collection_of(form), oid=oid))]',
+         new='    return [("edit_entry", {k: v, "collection": collection_of(form), "oid": oid}) for k, v in top.items()]', suites=M2,
          rule="decision 2: one edit of a record = one command (one undo step)"),
     dict(id="p41-ui-edit-visible", file="wp/ui/tab_pages.py",
          old="        for k in (REMOVE, EDIT) + self.EDITOR_ACTIONS:", new="        for k in (REMOVE,):", suites=UI2,

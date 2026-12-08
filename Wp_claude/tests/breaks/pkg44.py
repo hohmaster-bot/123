@@ -15,7 +15,7 @@ ENTRIES = [
          rule="decision 3: only a base buff gives its bonuses at the base (a longsword at the base gives nothing)"),
     dict(id="p44-base-none", file="wp/model/item_view.py", old="+ dv.base_buffs(ch):", new="+ []:", suites=M2,
          rule="decision 3: a base buff at the base gives its acting tab (Strong +2 Str)"),
-    dict(id="p44-base-convert", file="wp/catalog/convert.py", old=', "ilvl", "base_buff")', new=', "ilvl")', suites=M2,
+    dict(id="p44-base-convert", file="wp/catalog/convert.py", old=', "ilvl", "base_buff",', new=', "ilvl",', suites=M2,
          rule="decision 3: the catalog flag base_buff reaches the item"),
     dict(id="p44-base-sample", file="wp/catalog/convert.py", old='        fields["carried"] = False\n',
          new='        fields["carried"] = True\n', suites=M2,

@@ -52,7 +52,7 @@ ENTRIES = [
     dict(id="p37-nested", file="wp/ui/tab_logic.py", old="            children.setdefault(holder, []).append(r)",
          new="            top.append(r)", suites=UI, rule="decision 5: a dependent is listed under its holder"),
     dict(id="p37-show-locked", file="wp/ui/tab_training.py",
-         old="               if ok or show or units]", new="               if True]", suites=UI,
+         old="               if (ok or show or units)", new="               if (True)", suites=UI,
          rule="decision 2: locked trainings are hidden until 'show locked'"),
     # ---------------------------------------------------------------- P2: the 12 races done properly
     dict(id="p37-race-usage", file="wp/model/races.py", old='held_by=a.get("held_by", ""), usage=_usage(a),\n',

@@ -1,0 +1,41 @@
+"""Break registry: package 52 (the base, the unload, the doll, the inventory really work; item requirements and the
+named qualification; the Class tab; the player's own items and abilities)."""
+M = ("model/test_pkg52a.py",)
+U = ("ui/test_p52.py",)
+
+ENTRIES = [
+    dict(id="p52-base-not-carried", file="wp/commands/container_cmds.py", old='hand="", carried=place != gv.BASE',
+         new='hand="", carried=True', suites=M,
+         rule="gear.md Base contents: an item at the base is not carried (no weight, base slots)"),
+    dict(id="p52-base-over-warn", file="wp/commands/container_cmds.py", old='        out.append("base_over")',
+         new="        pass", suites=M, rule="gear.md Base: over the slots is shown (a warning), never refused"),
+    dict(id="p52-pouch-capacity", file="wp/model/gear_view.py",
+         old='rd.const("items.pouch_capacity_l", ch) + stg.value(ch, POUCH_TARGET)',
+         new='rd.const("items.pouch_capacity_l", ch)', suites=M,
+         rule="gear.md Belt (unload): buffs can add unload capacity (effect pouch_capacity)"),
+    dict(id="p52-pouch-weighs", file="wp/model/load_view.py", old="               if it.carried and not (",
+         new="               if it.carried and not it.pouch and not (", suites=M,
+         rule="Q384: the unload is carried: it counts in the load"),
+    dict(id="p52-pouch-consumable", file="wp/commands/container_cmds.py",
+         old='            out.append("pouch_not_consumable")', new="            pass", suites=M,
+         rule="gear.md Belt (unload): consumables; another item warns"),
+    dict(id="p52-wrong-slot-warn", file="wp/commands/doll_cmds.py", old='            warn.append("wrong_slot")',
+         new="            pass", suites=M, rule="warn, never block: a wrong doll slot warns"),
+    dict(id="p52-req-unticked", file="wp/model/gear_view.py",
+         old="    unticked = bool(it.requirements.strip()) and not it.requirements_met",
+         new="    unticked = False", suites=M + U, rule="owner Part 2: unticked requirements warn (the yellow mark)"),
+    dict(id="p52-qual-missing", file="wp/model/gear_view.py",
+         old="    missing = bool(q) and q not in", new="    missing = False and q not in", suites=M + U,
+         rule="owner Part 2: a qualification the character does not own warns"),
+    dict(id="p52-qual-no-price", file="wp/commands/catalog_training_cmds.py",
+         old='    if str(e.get("price", "")).strip() == "":', new="    if False:", suites=M,
+         rule="Q385: a qualification without a price is not bought for 0"),
+    dict(id="p52-tower-tag", file="wp/model/gear_view.py", old='TOWER_TAG = "tower"', new='TOWER_TAG = "towers"',
+         suites=M + U, rule="Q339: the tower slots used = the base slots of the tower items"),
+    dict(id="p52-equip-from-base", file="wp/commands/item_cmds.py",
+         old="replace(it, equipped=True, carried=True, pouch=False)", new="replace(it, equipped=True)", suites=M,
+         rule="putting on an item from the base brings it along"),
+    dict(id="p52-own-toggle-status", file="wp/commands/container_cmds.py",
+         old='        brought = ("statuses:" + sid,)', new="        brought = ()", suites=M,
+         rule="D-SRC2: an on / off own ability is a buff (its own status)"),
+]

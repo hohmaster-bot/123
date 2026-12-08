@@ -105,7 +105,7 @@ def _class_placeholder():
     return c.stack.currentWidget() is c.placeholder, c.placeholder.text()
 
 
-S.case("r-class", "pkg 36: the Class tab stays a placeholder", (True, "Class: this tab comes in a later step"))(
+S.case("r-class", "pkg 36: the Class tab stayed a placeholder; package 52: it has content (no placeholder)", (False, ""))(
     _class_placeholder)
 
 
