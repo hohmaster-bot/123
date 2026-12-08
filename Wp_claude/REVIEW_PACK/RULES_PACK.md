@@ -1091,8 +1091,12 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
     Волшебник / Колдун / Отступник / Своя: a level -> circle table of 20 levels the player fills) and "Мана класса"
     (по таблице класса / вручную: a typed number, its source "вручную"); command set_class_magic; saved with the
     character (the chosen table is copied: the file works without the catalog). "Свой класс..." (set_own_class)
-    makes a class record by hand (no tables: its progression and mana are set the same way). A class with no mana
-    table of its own reads "по таблице" from the mana table of the chosen progression class (Q393).
+    makes a class record by hand (no tables: its progression and mana are set the same way).
+  - CHANGED by the owner (package 55, Q393 closed): a class WITHOUT a mana table of its own has NO class mana by
+    default ("нет маны класса"); the player chooses: the mana by hand ("вручную") or a mana progression (the mana table
+    of Волшебник / Колдун / Отступник, chosen separately: "Мана класса: прогрессия"). The circle progression gives no
+    mana (the package 54 fallback is removed). An own class ("Свой класс..."): the mana by hand or none (a table /
+    progression is refused "own_class_mana"). A class with a mana table of its own reads it by default.
   - MAX CIRCLE = a sheet number of the chosen progression at the character level, shown on the Class tab with its
     source ("Волшебник, таблица класса" / "прогрессия: Отступник" / "своя прогрессия"); formula variable max_circle
     (0 without a table). Wired (Q366 closed): the school condition "перегрузка ... равна или превышает его удвоенный
@@ -1340,7 +1344,16 @@ After everyone acted, in this order [OWNER]:
    pain) and then the highest final balance (Q150). Every order is tried up to 6 items (data tick.max_order_items),
    beyond that a greedy order (damages ascending, the regen tried at every place). Only the tick; ordinary commands
    apply at once.
-3. Heals per tick (fast healing, regeneration) after the damage.
+3. Heals per tick (fast healing, regeneration; sheet numbers, effect targets fast_healing / regeneration, e.g.
+   Неостановимое чудовище fast healing 2 x max circle) - package 55 [OWNER: "in the order best for the player with
+   respect to ОТ"]: the program computes both orders, (A) the heals AFTER step 2 (balance regen, DoT, dying loss) and
+   (B) the heals FIRST (then step 2; the dying / resting loss happens only if HP is still below 0 after the heal), and
+   keeps the order with the lower ОТ, then pain, then the higher balance, then the higher HP; a tie keeps (A) (a heal
+   before the damage is lost at full HP). Assumption Q398 (also: regeneration heals like fast healing).
+   Tests (by hand, tests/model/test_pkg55a.py): HP 10/20, balance 0, bleed 3, fast healing 5: the bleed with no
+   balance gives ОТ 3, pain 1 in both orders; HP 10 - 3 + 5 = 12 both: a tie, (A). HP 20/20: (A) 20, (B) 17 (the heal
+   lost): (A). Dying at HP -4: (A) ОТ 5, pain 2; (B) +5 = 1 (not dying, no loss), bleed -> -2: ОТ 3, pain 1: (B).
+   Regeneration 2 + fast healing 3 = 5 per tick (HP 10 - 3 + 5 = 12).
    Tests: balance 5/5, dying -2, bleeding -4, regen +1 -> -2, +1, -4 = 3, 4, 0: no OT, no pain (regen first would
    give 5, 3, -1: OT 1, pain 1); balance 3 (cap 5), regen +1, damage -4 -> regen first: 0, no OT; at the cap the regen
    does not go above it; no DoT: plain regen.
@@ -1460,6 +1473,10 @@ Mechanism: ARCH/mechanisms.md#rule-switches.
 #### Qualification
 Mechanism: ARCH/mechanisms.md#qualification-abilities.
 - Tied to a specific item; does not work for other items (training.md). In levels, each level costs 50 training.
+- [package 55, Q385 closed] The item field "Квалификация (нужный уровень)" = the qualification LEVEL this item needs.
+  Fewer levels bought for it = the yellow mark and the warning on Надеть / В руки / Использовать / Активировать, never a
+  block. Buy the next level from the Inventory: the row button "Квалификация +1"; the hover says "куплено X из N" and
+  the price of the next level (50). Tests: level 1 = 50, level 3 = 150.
 - [OWNER, package 43, decision 3] The levels unlock the item's QUALIFICATION ABILITIES ("способность квалификации" /
   "квалификация оружия X"; en "qualification ability"; NOT "hidden properties", NOT "specialization"). Most weapons
   have none. An item that has them may give them LEVELS with different bonuses (e.g. qualification 1 = the bonuses of
@@ -1477,6 +1494,10 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
 #### Belt (unload) [OWNER]
 - Consumables slots (potions, scrolls). Base 10 L. Activation usually 1 spirit, can differ.
 - Special slot, buffs or injuries can add bonus belt slots.
+- [OWNER, package 55, closes Q384] "Разгрузка is part of the inventory, L is weight": the Разгрузка is a part of the
+  inventory; its capacity "10 L" is a WEIGHT in L (not a count of slots). Built as package 52: the counter "Разгрузка:
+  X из 10 L" sums the weight of the items in it; over the capacity = a warning, never a block; the items count in the
+  load like the rest of the inventory.
 
 #### Bag
 - Everything not worn and not a weapon. Button "drop bag" excludes its weight until picked up again.
@@ -2564,6 +2585,24 @@ Mechanism: ARCH/mechanisms.md#training-purchases.
   (const:training.comfort_exchange_level_offset, const:attention.level_offset). Lomit Adaptation: at level 2 the
   exchange gives 5 + 5 x 3 = 20 instead of 15; Attention 1 + 3 / 3 = 2 instead of 1.
 
+#### Every purchase in the catalog [OWNER, package 55 Part 2 (GP07, Q356)]
+- Every purchase of this file is ALSO a catalog training (wp/catalog/data/trainings/core.json, module core, 23
+  entries: ability +1, skill rank / advanced / specialized, +1 max HP, base point, +1 reaction, attention course,
+  weapon / shield / armor grade, language (and native, make native), seed, sprout, combat maneuver, new spell, spell
+  upgrade, professionalism, comfort exchange, item qualification). The Training tab search finds them; Buy runs THE
+  SAME purchase command as the purchase window (DESIGN.md 7: one code path), so the price formula, the source (D-SRC:
+  the purchase's own source row, "тренировка") and the refusals are the rules above, unchanged. An entry with inputs
+  (which stat, which skill, which item ...) opens the purchase window of its command; the price column shows the price
+  of the command (dry run) or, when it needs the inputs, the rule text ("200 × новое число реакций").
+- Not a catalog training: "Новая черта или изменение классовых способностей - 200+ очков, по договоренности с ДМом" (no
+  command pays for an own ability; the price is agreed with the master) - assumption Q399.
+- The special feat "Грамотность" (package 55 Part 3, owner): a catalog FEAT (feats/core.json gramotnost), price 100,
+  gives literacy. Klementin's literacy is this feat (his file rebuilt; paid once, 100).
+- Qualification (package 55, Q385 closed): the item field is the qualification LEVEL that THIS item needs (form field
+  "Квалификация (нужный уровень)"); the levels are bought for THIS item, 50 per level (level 1 = 50, level 3 = 150);
+  the Inventory row button "Квалификация +1" and the item hover show the bought level, the need and the next price.
+  The package 52 named qualification and its sample entry "Квалификация (образец)" are gone.
+
 ## File: crafting.md
 
 ### Recipes and crafting [OWNER]
@@ -3177,6 +3216,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | dr | damage reduction vs physical damage; Effect.note = the bypass text (narrative only); Effect.stacks: total = the largest non-stacking entry + all stacking entries |
 | exp_percent | experience received changed by this percent (-25 = a quarter less; package 36, rule switch) |
 | extra_hit_dice | one extra hit die per effect; the value is the HP of that die; it counts max(1, value + current Con mod) like every die |
+| fast_healing | fast healing: HP healed at every zero-initiative tick (package 55, RULES/resources.md Zero initiative phase) |
 | heal_percent | healing by the Heal button changed by this percent (-50 = half; package 36, rule switch) |
 | hp_max | max HP |
 | item_hardness | hardness of items (Effect.weapon = one item id; none = every item); never below 0 |
@@ -3198,6 +3238,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | pool_max: | max of one resource pool (pool_max:<pool id>) |
 | pouch_capacity | the unload (belt pouch) capacity in L (package 52, RULES/gear.md Belt (unload)) |
 | reactions | reactions per round |
+| regeneration | regeneration: HP healed at every zero-initiative tick (package 55; the sheet treats it like fast healing, Q398) |
 | reminder: | a standing reminder (reminder:<key>, text reminder.<key>): shown while the sum of its effects is above 0 (package 38: the Mordon bleeding x2, removed by the buy-out -1) |
 | resist: | flat resistance to one damage type (resist:fire ...); never stacks, the larger wins |
 | shield_cells | AC cells a held shield covers: cells added (value >= 0) or removed (value < 0) (package 24 B2) |

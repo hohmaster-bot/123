@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (880)
+## Нет в ru.json (879)
 
-### catalog (123)
+### catalog (122)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -82,7 +82,6 @@
 - `catalog.field.pick`
 - `catalog.field.price_sp`
 - `catalog.field.professionalism_text`
-- `catalog.field.qualification_n`
 - `catalog.field.quantity`
 - `catalog.field.range_ft`
 - `catalog.field.refresh_on_reuse`
@@ -908,9 +907,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (692)
+## Нет в en.json (691)
 
-### catalog (123)
+### catalog (122)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -988,7 +987,6 @@
 - `catalog.field.pick`
 - `catalog.field.price_sp`
 - `catalog.field.professionalism_text`
-- `catalog.field.qualification_n`
 - `catalog.field.quantity`
 - `catalog.field.range_ft`
 - `catalog.field.refresh_on_reuse`
@@ -1620,7 +1618,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (1105)
+## Лишние ключи (нигде не нужны) (1122)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1639,7 +1637,10 @@
 - `ac_variant.melee_parry`
 - `ac_variant.ranged`
 - `ac_variant.with_dex`
+- `actives.ask.vulnerabilities`
+- `actives.asked.vulnerabilities`
 - `actives.charges`
+- `actives.launch.vulnerabilities`
 - `cast.cantrips`
 - `cast.circle`
 - `cast.cost`
@@ -1680,11 +1681,14 @@
 - `class_tab.caster.slots`
 - `class_tab.magic.level`
 - `class_tab.magic.mana`
+- `class_tab.magic.mana_class`
 - `class_tab.magic.mana_mode`
 - `class_tab.magic.progression`
 - `class_tab.magic.table`
 - `class_tab.magic_title`
 - `class_tab.mana.manual`
+- `class_tab.mana.none`
+- `class_tab.mana.progression`
 - `class_tab.mana.table`
 - `class_tab.max_circle_none`
 - `class_tab.mode.active`
@@ -1721,7 +1725,9 @@
 - `class_tab.recharge.manual`
 - `class_tab.recharge.short_rest`
 - `class_tab.record`
+- `class_tab.src.mana_progression`
 - `class_tab.src.manual`
+- `class_tab.src.none`
 - `class_tab.src.own`
 - `class_tab.src.progression`
 - `class_tab.src.table`
@@ -1900,6 +1906,7 @@
 - `form.field.hit_die`
 - `form.field.hp`
 - `form.field.hp_bonus`
+- `form.field.iid`
 - `form.field.ilvl`
 - `form.field.injury_id`
 - `form.field.is_stance`
@@ -1917,7 +1924,6 @@
 - `form.field.n`
 - `form.field.name`
 - `form.field.needs`
-- `form.field.needs_qualification`
 - `form.field.note`
 - `form.field.notes`
 - `form.field.ov`
@@ -1928,7 +1934,9 @@
 - `form.field.permanent`
 - `form.field.primary`
 - `form.field.principle`
+- `form.field.projects`
 - `form.field.qualification_abilities`
+- `form.field.qualification_n`
 - `form.field.quantity`
 - `form.field.range`
 - `form.field.ranks`
@@ -1966,6 +1974,7 @@
 - `form.field.tier`
 - `form.field.title`
 - `form.field.to_hit`
+- `form.field.to_level`
 - `form.field.training`
 - `form.field.trauma`
 - `form.field.triggers`
@@ -1996,6 +2005,8 @@
 - `gear.hover.effects`
 - `gear.hover.place`
 - `gear.hover.qualification`
+- `gear.hover.qualification_need`
+- `gear.hover.qualification_next`
 - `gear.hover.requirements`
 - `gear.hover.source`
 - `gear.meets`
@@ -2158,6 +2169,7 @@
 - `number.balance_max`
 - `number.cmb`
 - `number.cmd`
+- `number.fast_healing`
 - `number.fort`
 - `number.hp_max`
 - `number.initiative`
@@ -2167,6 +2179,7 @@
 - `number.ot`
 - `number.pain`
 - `number.ref`
+- `number.regeneration`
 - `number.speed`
 - `number.spirit_max`
 - `number.temp_hp`
@@ -2596,6 +2609,7 @@
 - `tabs_page.inventory.hands`
 - `tabs_page.inventory.new_item`
 - `tabs_page.inventory.own_edit`
+- `tabs_page.inventory.qualify`
 - `tabs_page.inventory.summary`
 - `tabs_page.inventory.to_bag`
 - `tabs_page.inventory.to_base`
@@ -2683,6 +2697,7 @@
 - `tabs_page.training.catalog`
 - `tabs_page.training.empty`
 - `tabs_page.training.open`
+- `tabs_page.training.price_rule`
 - `tabs_page.training.qualify`
 - `tabs_page.training.search`
 - `tabs_page.training.show_locked`

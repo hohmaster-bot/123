@@ -197,6 +197,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Rules: RULES/gear.md "Qualification", RULES/training.md "Qualification", "Purchase and progression commands".
 - Tests: model/test_pkg43d, ui/test_p43d, model/test_pkg25 (D), test_pkg15, test_pkg33, test_pkg42a.
 - Limits: Q329 (50 per level step, "in a slot" = worn or held, the top level, the UI lines).
+- Package 55 (Q385): Item.qualification_n = the level THIS item needs (gear_view.requirement_marks: fewer bought = the mark and the warning); gear_data.qualification_offer (level, top, need, the dry-run price of buy_item_qualification); the Inventory button "qualify" (to level + 1) and the hover lines (gear_logic.hover_lines). The named qualification (needs_qualification) and its sample catalog entry are gone.
 
 ## Charges usage and recharge
 - What: anything usable (item, feat, attack record, maneuver, status) may have charges and a cooldown; spending is
@@ -235,6 +236,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   test_pkg22, test_cap_cycle.
 - Limits: only the status damage dice are rolled (D41, package 44 decision 4; tests through dice.using with a fake
   roller: model/test_pkg44b); item / attack dice stay text. Q150 (the order).
+- Package 55 (owner, Q398): TickState.fast_healing / regeneration (sheet numbers, bridge.to_tick, effect targets fast_healing / regeneration); tick._heals_after (A) and _heals_first (B: the dying / resting loss only if HP < 0 after the heal) are both computed; _order_key (ОТ, pain, -balance, -HP) picks; a tie keeps (A); TickReport.heal_first.
 
 ## Triggers and reminders
 - What: a carrier (feat / race ability, item, active status, quirk not burned, injury) may hold triggers on an event
@@ -276,6 +278,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Tests: model/test_pkg49a (kinds a / b / c, Kontrol' polya, the hover), test_pkg49b (hover).
 - Limits: the buttons are on the reminders panel (wp/ui/status_blocks.py, hover = the live numbers); the conditions the texts name
   (the overload at least twice the max circle, "the first round") are the player's (Q366, owner: the GM polices).
+- Package 55 (Дождь магии): ClassActive.ask / ask_adds: the button asks a number (window.ask_int, default 0; quiet tests: answer_int); use_active(asked=N) reports info["asked"] = (base, N, base + N), base = the hover number (asked_base); a negative number is refused out_of_range. The hover numbers read class_view.formula_value (max_circle).
 
 ## Held by
 - What: an ability (feat), a status, a quirk or a training may be held by another ability, an item, a quirk, a
@@ -346,6 +349,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   (`spell_cmds.prof_spells_left`), none left -> learned with the warning prof_spell_none_left (shown by the purchase
   dialog); the learn-spell dialog has the field source (training / professionalism).
 - Limits: no refund of a training; Q320 closed, Q323.
+- Package 55 (GP07, Q356): every purchase is also a catalog training (trainings/core.json: purchase = the command id, params = fixed parameters, fields = the window inputs, price_text = the rule). catalog_take_cmds.run_purchase calls REGISTRY[purchase](**params) (DESIGN.md 7); catalog_buy / buy_training delegate; catalog_add of a purchase entry is refused purchase_entry; purchase_forms "catalog:<id>" opens the window of the same command; views._purchase_price = the dry run when no input is needed.
 
 ## Pools
 - What: class / race resource pools: max is a number or a formula over the current sheet; current is stored, never
@@ -527,6 +531,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Limits: no UI tab for the class view yet (the catalog, packs, pools, statuses and effects show as before); no
   multiclass, no level tables, no levels 7+; class abilities grant no catalog feats yet; the sample classes stay
   (tests use them).
+- Package 55 (Q393 changed): classes.mana_mode default = the own table, else "manual" if a typed mana > 0, else "none"; mode "progression" reads ClassInfo.progression_mana copied from the chosen mana_progression (set_class_magic mana_progression=...); the circle progression gives no mana; own class: manual / none (refused own_class_mana).
 
 ## Rule sets
 - What: the catalog kind mechanics (tab "Mekhaniki", package 47) holds the rule sets Classic / Godbound / Ranniag;

@@ -15,6 +15,10 @@
 ## Qualification
 Mechanism: ARCH/mechanisms.md#qualification-abilities.
 - Tied to a specific item; does not work for other items (training.md). In levels, each level costs 50 training.
+- [package 55, Q385 closed] The item field "Квалификация (нужный уровень)" = the qualification LEVEL this item needs.
+  Fewer levels bought for it = the yellow mark and the warning on Надеть / В руки / Использовать / Активировать, never a
+  block. Buy the next level from the Inventory: the row button "Квалификация +1"; the hover says "куплено X из N" and
+  the price of the next level (50). Tests: level 1 = 50, level 3 = 150.
 - [OWNER, package 43, decision 3] The levels unlock the item's QUALIFICATION ABILITIES ("способность квалификации" /
   "квалификация оружия X"; en "qualification ability"; NOT "hidden properties", NOT "specialization"). Most weapons
   have none. An item that has them may give them LEVELS with different bonuses (e.g. qualification 1 = the bonuses of
@@ -32,6 +36,10 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
 ## Belt (unload) [OWNER]
 - Consumables slots (potions, scrolls). Base 10 L. Activation usually 1 spirit, can differ.
 - Special slot, buffs or injuries can add bonus belt slots.
+- [OWNER, package 55, closes Q384] "Разгрузка is part of the inventory, L is weight": the Разгрузка is a part of the
+  inventory; its capacity "10 L" is a WEIGHT in L (not a count of slots). Built as package 52: the counter "Разгрузка:
+  X из 10 L" sums the weight of the items in it; over the capacity = a warning, never a block; the items count in the
+  load like the rest of the inventory.
 
 ## Bag
 - Everything not worn and not a weapon. Button "drop bag" excludes its weight until picked up again.

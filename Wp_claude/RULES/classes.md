@@ -109,8 +109,12 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
     Волшебник / Колдун / Отступник / Своя: a level -> circle table of 20 levels the player fills) and "Мана класса"
     (по таблице класса / вручную: a typed number, its source "вручную"); command set_class_magic; saved with the
     character (the chosen table is copied: the file works without the catalog). "Свой класс..." (set_own_class)
-    makes a class record by hand (no tables: its progression and mana are set the same way). A class with no mana
-    table of its own reads "по таблице" from the mana table of the chosen progression class (Q393).
+    makes a class record by hand (no tables: its progression and mana are set the same way).
+  - CHANGED by the owner (package 55, Q393 closed): a class WITHOUT a mana table of its own has NO class mana by
+    default ("нет маны класса"); the player chooses: the mana by hand ("вручную") or a mana progression (the mana table
+    of Волшебник / Колдун / Отступник, chosen separately: "Мана класса: прогрессия"). The circle progression gives no
+    mana (the package 54 fallback is removed). An own class ("Свой класс..."): the mana by hand or none (a table /
+    progression is refused "own_class_mana"). A class with a mana table of its own reads it by default.
   - MAX CIRCLE = a sheet number of the chosen progression at the character level, shown on the Class tab with its
     source ("Волшебник, таблица класса" / "прогрессия: Отступник" / "своя прогрессия"); formula variable max_circle
     (0 without a table). Wired (Q366 closed): the school condition "перегрузка ... равна или превышает его удвоенный

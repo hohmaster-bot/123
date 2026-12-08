@@ -204,3 +204,21 @@ Mechanism: ARCH/mechanisms.md#training-purchases.
 - Level offsets: a source may count the character one level higher for the comfort exchange or for Attention only
   (const:training.comfort_exchange_level_offset, const:attention.level_offset). Lomit Adaptation: at level 2 the
   exchange gives 5 + 5 x 3 = 20 instead of 15; Attention 1 + 3 / 3 = 2 instead of 1.
+
+## Every purchase in the catalog [OWNER, package 55 Part 2 (GP07, Q356)]
+- Every purchase of this file is ALSO a catalog training (wp/catalog/data/trainings/core.json, module core, 23
+  entries: ability +1, skill rank / advanced / specialized, +1 max HP, base point, +1 reaction, attention course,
+  weapon / shield / armor grade, language (and native, make native), seed, sprout, combat maneuver, new spell, spell
+  upgrade, professionalism, comfort exchange, item qualification). The Training tab search finds them; Buy runs THE
+  SAME purchase command as the purchase window (DESIGN.md 7: one code path), so the price formula, the source (D-SRC:
+  the purchase's own source row, "тренировка") and the refusals are the rules above, unchanged. An entry with inputs
+  (which stat, which skill, which item ...) opens the purchase window of its command; the price column shows the price
+  of the command (dry run) or, when it needs the inputs, the rule text ("200 × новое число реакций").
+- Not a catalog training: "Новая черта или изменение классовых способностей - 200+ очков, по договоренности с ДМом" (no
+  command pays for an own ability; the price is agreed with the master) - assumption Q399.
+- The special feat "Грамотность" (package 55 Part 3, owner): a catalog FEAT (feats/core.json gramotnost), price 100,
+  gives literacy. Klementin's literacy is this feat (his file rebuilt; paid once, 100).
+- Qualification (package 55, Q385 closed): the item field is the qualification LEVEL that THIS item needs (form field
+  "Квалификация (нужный уровень)"); the levels are bought for THIS item, 50 per level (level 1 = 50, level 3 = 150);
+  the Inventory row button "Квалификация +1" and the item hover show the bought level, the need and the next price.
+  The package 52 named qualification and its sample entry "Квалификация (образец)" are gone.

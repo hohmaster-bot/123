@@ -751,9 +751,11 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - `stats`: map
   - `cmb`: Stat
   - `cmd`: Stat
+  - `fast_healing`: Stat
   - `fort`: Stat
   - `initiative`: Stat
   - `ref`: Stat
+  - `regeneration`: Stat
   - `will`: Stat
 - `switches`: map
   - `at_negative_hp`: str

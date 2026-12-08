@@ -125,7 +125,16 @@ After everyone acted, in this order [OWNER]:
    pain) and then the highest final balance (Q150). Every order is tried up to 6 items (data tick.max_order_items),
    beyond that a greedy order (damages ascending, the regen tried at every place). Only the tick; ordinary commands
    apply at once.
-3. Heals per tick (fast healing, regeneration) after the damage.
+3. Heals per tick (fast healing, regeneration; sheet numbers, effect targets fast_healing / regeneration, e.g.
+   Неостановимое чудовище fast healing 2 x max circle) - package 55 [OWNER: "in the order best for the player with
+   respect to ОТ"]: the program computes both orders, (A) the heals AFTER step 2 (balance regen, DoT, dying loss) and
+   (B) the heals FIRST (then step 2; the dying / resting loss happens only if HP is still below 0 after the heal), and
+   keeps the order with the lower ОТ, then pain, then the higher balance, then the higher HP; a tie keeps (A) (a heal
+   before the damage is lost at full HP). Assumption Q398 (also: regeneration heals like fast healing).
+   Tests (by hand, tests/model/test_pkg55a.py): HP 10/20, balance 0, bleed 3, fast healing 5: the bleed with no
+   balance gives ОТ 3, pain 1 in both orders; HP 10 - 3 + 5 = 12 both: a tie, (A). HP 20/20: (A) 20, (B) 17 (the heal
+   lost): (A). Dying at HP -4: (A) ОТ 5, pain 2; (B) +5 = 1 (not dying, no loss), bleed -> -2: ОТ 3, pain 1: (B).
+   Regeneration 2 + fast healing 3 = 5 per tick (HP 10 - 3 + 5 = 12).
    Tests: balance 5/5, dying -2, bleeding -4, regen +1 -> -2, +1, -4 = 3, 4, 0: no OT, no pain (regen first would
    give 5, 3, -1: OT 1, pain 1); balance 3 (cap 5), regen +1, damage -4 -> regen first: 0, no OT; at the cap the regen
    does not go above it; no DoT: plain regen.
