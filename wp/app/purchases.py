@@ -58,6 +58,9 @@ def source_choices(session, src):
         return tuple((x.spid, x.name) for x in ch.spells)
     if src == "injuries":
         return tuple((x.jid, x.name) for x in ch.injuries)
+    if src == "items":                            # package 55: the items that have a qualification (50 per level)
+        from wp.model import items as itm
+        return tuple((x.iid, x.name) for x in ch.items if itm.top_level(x) > 0)
     return ()
 
 

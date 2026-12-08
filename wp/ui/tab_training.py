@@ -14,6 +14,7 @@ from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import REMOVE, Page
 
 CAT_COLS = ("name", "module", "price", "units", "limit", "state")
+NL = "\n"
 UNITS_MAX = 1000                       # the units spin box range (the limit is checked by the command)
 
 
@@ -88,6 +89,7 @@ class TrainingPage(Page):
                if (ok or show or units)            # a taken one is always listed (package 50, GP12)
                and tl.name_found(name, self.search.text())]
         self.cat_rows = cat
+        texts_of = ui_data.training_texts(s, tr)          # package 55: the text and the price formula on hover
         self.catalog.setRowCount(len(cat))
         for i, (tid, name, module, price, units, limit, ok, why) in enumerate(cat):
             state = tr("tabs_page.training.open") if ok else tr(why[0], values=tuple(why[1]))
@@ -95,7 +97,8 @@ class TrainingPage(Page):
             for c, t in enumerate(texts):
                 it = QTableWidgetItem(str(t))
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)
-                it.setToolTip(tl.link_tooltip(links, "training:" + tid, tr, danger, state))
+                it.setToolTip(tl.link_tooltip(links, "training:" + tid, tr, danger,
+                                              NL.join(x for x in (state, texts_of.get(tid, "")) if x)))
                 self.catalog.setItem(i, c, it)
         self.catalog.resizeColumnsToContents()
         self.buy_button.setEnabled(bool(cat))
@@ -111,6 +114,10 @@ class TrainingPage(Page):
         if not 0 <= r < len(self.cat_rows):
             return None
         entry = ui_data.catalog_entry(self.session, "trainings", self.cat_rows[r][0])
+        if entry and entry.get("purchase"):     # package 55: the purchase window of the SAME command (DESIGN.md 7)
+            from wp.app import purchase_forms as pf
+            from wp.ui.purchase_dialog import open_purchase
+            return None if self.block.win is None else open_purchase(self.block.win, pf.CATALOG + entry["id"])
         return self.run("buy_training", training=entry, units=int(units or self.units.value()))
 
     def act(self, key):

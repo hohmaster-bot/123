@@ -342,6 +342,10 @@ class CatalogsPage(Page):
             p = ui_data.take_params(self.session, row.kind, row.id)
             if p is None:
                 return None
+            if key == "buy" and p["entry"].get("purchase") and self.block.win is not None:   # package 55 (GP07)
+                from wp.app import purchase_forms as pf
+                from wp.ui.purchase_dialog import open_purchase
+                return open_purchase(self.block.win, pf.CATALOG + row.id)
             if ui_data.needs_sub(self.session, row.kind, row.id):   # package 44 P4: a family asks the sub-skill name
                 win = self.block.win
                 sub = win.ask_text(self._tr("tabs_page.catalogs.sub_title"),

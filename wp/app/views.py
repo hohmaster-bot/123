@@ -33,6 +33,7 @@ from wp.settings import store as st
 
 DEFENSE_SETTINGS = "rules.ac_zones"     # the rule constants listed by the defense panel (package 24 B3)
 LOG_TAIL = 50                          # not a rule: how many journal lines the log view returns by default
+PRICE_COL = 3                          # the price column of a training row (a tuple index, not a rule)
 
 
 def _pool(p):
@@ -225,7 +226,21 @@ def trainings(ch, session=None):
     from wp.model import trainings as trn
     if session is None:
         return ()
-    return trn.rows(ch, [json.loads(json.dumps(e)) for e, _layer in cs.merged(session.catalog("trainings"))])
+    entries = [json.loads(json.dumps(e)) for e, _layer in cs.merged(session.catalog("trainings"))]
+    return tuple(_purchase_price(session, e, r) for e, r in zip(entries, trn.rows(ch, entries)))
+
+
+def _purchase_price(session, e, row):
+    """Package 55: a purchase entry without inputs shows the price of a dry run of its command (the rule lives only
+    in the command); one with inputs keeps the rule formula (price_text)."""
+    if not e.get("purchase") or e.get("fields") or e.get("params"):
+        return row
+    from wp.app import purchase_forms as pf
+    if pf.spec(session, e["purchase"])["fields"]:
+        return row
+    deltas, refusal = pf.offer(session, e["purchase"])
+    spent = -dict(deltas or ()).get("training", 0) if refusal is None else 0
+    return row[:PRICE_COL] + (spent,) + row[PRICE_COL + 1:] if spent > 0 else row
 
 
 def links(ch, session=None):

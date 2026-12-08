@@ -5,6 +5,9 @@ through the generic form engine (D40: form "purchase:<command>"): every field is
 command itself keeps every rule (price, refusal). Normal play, not the editor mode. Qt-free.
 
 items() -> the structured purchases. fields(session, pid) -> [forms.Field] with the default texts.
+Package 55 (GP07, Q356): pid may also be a simple purchase (its one choice becomes one field) or "catalog:<training
+id>": a catalog training entry with "purchase" (the command), "params" (fixed parameters) and "fields" (its inputs;
+default: the inputs of that purchase); the same command runs (DESIGN.md 7: one code path per action).
 plan(session, pid, raws) -> [(command, params)] (one command), or raises forms.FormError.
 offer(session, pid, raws=None) -> (deltas, refusal): a dry run of the command on the open character (nothing is
     stored); deltas = ((field, change), ...) of the shown fields (training, attention, comfort, OV, OT, base points)
@@ -22,17 +25,61 @@ def items():
     return tuple(pu.DEF["structured"])
 
 
+CATALOG = "catalog:"                   # package 55: a catalog training that runs a purchase command
+
+
 def item(pid):
     return next(x for x in items() if x["id"] == pid)
 
 
-def texts(session, pid):
-    """{key: shown text} of the choices of the enum fields ((value, text) pairs of the record sources)."""
+def _simple(pid):
+    """The form spec of a purchase of the purchases row: its one choice as a field (a typed text or a list)."""
+    x = next((x for x in pu.ITEMS if x["id"] == pid), None)
+    if x is None or not x.get("param"):
+        return {"id": pid, "fields": []}
+    if x.get("choices") == pu.TEXT:
+        return {"id": pid, "fields": [{"key": x["param"], "kind": "text"}]}
+    return {"id": pid, "fields": [{"key": x["param"], "kind": "enum", "choices": x["choices"]}]}
+
+
+def entry(session, pid):
+    """The catalog training entry of a "catalog:<id>" pid (None for a plain purchase id or a gone entry)."""
+    if not pid.startswith(CATALOG):
+        return None
+    from wp.app import ui_data
+    return ui_data.catalog_entry(session, "trainings", pid[len(CATALOG):])
+
+
+def spec(session, pid):
+    """{"id": the command, "fields": [field definitions], "fixed": {parameters}} of a purchase."""
+    e = entry(session, pid)
+    if pid.startswith(CATALOG):
+        cmd = str((e or {}).get("purchase", ""))
+        base = spec(session, cmd) if cmd else {"id": "", "fields": []}
+        fields = (e or {}).get("fields")
+        return {"id": cmd, "fields": list(base["fields"] if fields is None else fields),
+                "fixed": dict((e or {}).get("params") or {})}
+    x = next((x for x in items() if x["id"] == pid), None)
+    return dict(x, fixed={}) if x is not None else dict(_simple(pid), fixed={})
+
+
+def texts(session, pid, tr=None):
+    """{key: shown text} of the choices of the enum fields ((value, text) pairs of the record sources); package 55:
+    the six stats by their names when tr is given."""
     out = {}
-    for d in item(pid).get("fields", ()):
+    for d in spec(session, pid).get("fields", ()):
         if d.get("choices") and not d["choices"].startswith(forms.CODE):
-            out[d.get("column", d["key"])] = dict(pu.source_choices(session, d["choices"]) or ())
+            pairs = dict(pu.source_choices(session, d["choices"]) or ())
+            if d["choices"] == "stats" and tr is not None:
+                pairs = {v: tr("stat." + v) for v in pairs}
+            out[d.get("column", d["key"])] = pairs
     return out
+
+
+def title(session, pid, tr):
+    """The dialog title: the catalog entry name, else the purchase name."""
+    e = entry(session, pid)
+    return str(e.get("name") or e["id"]) if e else tr("purchase." + pid)
 
 
 def _choices(session, src):
@@ -43,7 +90,7 @@ def _choices(session, src):
 
 def fields(session, pid):
     out = []
-    for d in item(pid).get("fields", ()):
+    for d in spec(session, pid).get("fields", ()):
         kind = _KINDS[d["kind"]]
         default = d.get("default", "")
         if kind == forms.TABLE:
@@ -66,8 +113,11 @@ def defaults(session, pid):
 
 
 def plan(session, pid, raws):
+    sp = spec(session, pid)
     values = forms.parse_all(fields(session, pid), raws)
-    return [(pid, {k: (list(v) if isinstance(v, tuple) else v) for k, v in values.items() if v is not None})]
+    params = dict(sp.get("fixed") or {})
+    params.update({k: (list(v) if isinstance(v, tuple) else v) for k, v in values.items() if v is not None})
+    return [(sp["id"], params)]
 
 
 def offer(session, pid, raws=None):

@@ -203,7 +203,8 @@
       "MAX_PCT": "a chance is at most 100 percent"
     },
     "wp/app/views.py": {
-      "LOG_TAIL": "how many journal lines the log view shows (UI, not a rule)"
+      "LOG_TAIL": "how many journal lines the log view shows (UI, not a rule)",
+      "PRICE_COL": "the price column of a training row (a tuple index, not a rule)"
     },
     "wp/model/ac_zones_view.py": {
       "PCT_MAX": "a percent is at most 100 (not a rule)"
@@ -318,7 +319,8 @@
     },
     "wp/ui/window.py": {
       "EXPAND_GAPS": "gaps kept around an expanded tab (UI, not a rule)",
-      "GAP_DIVISOR": "the small window halves the gaps (UI_WISHES 12, not a rule)"
+      "GAP_DIVISOR": "the small window halves the gaps (UI_WISHES 12, not a rule)",
+      "ASK_INT_MAX": "the number prompt range (an input limit, not a rule)"
     }
   },
   "inline": {

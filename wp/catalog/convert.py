@@ -7,7 +7,7 @@ from wp.model.character import Item
 
 ITEM_FIELDS = ("kind", "hands", "slot", "weight_l", "quantity", "consumable", "activation_day", "activation_decade",
                "on_use_status", "qualification_n", "base_slot_cost", "hp", "durability", "ilvl", "base_buff",
-               "text", "requirements", "needs_qualification")      # package 52: the description and requirements
+               "text", "requirements")      # package 52: the description and requirements
 
 
 def effect(d):

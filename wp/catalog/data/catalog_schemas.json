@@ -77,7 +77,6 @@
    {"name": "base_buff", "type": "bool"},
    {"name": "text", "type": "str"},
    {"name": "requirements", "type": "str"},
-   {"name": "needs_qualification", "type": "str"},
    {"name": "hp", "type": "int"},
    {"name": "durability", "type": "int"},
    {"name": "rerolls", "type": "list"}
@@ -193,7 +192,9 @@
   "trainings": [
    {"name": "module", "type": "str", "required": true}, {"name": "price", "type": "any", "required": true},
    {"name": "repeatable", "type": "bool"}, {"name": "limit", "type": "any"}, {"name": "effects", "type": "list"},
-   {"name": "unlock", "type": "str"}, {"name": "text", "type": "str"}, {"name": "qualification", "type": "bool"}
+   {"name": "unlock", "type": "str"}, {"name": "text", "type": "str"}, {"name": "qualification", "type": "bool"},
+   {"name": "name_en", "type": "str"}, {"name": "purchase", "type": "str"}, {"name": "params", "type": "dict"},
+   {"name": "fields", "type": "list"}, {"name": "price_text", "type": "str"}
   ],
   "mechanics": [
    {"name": "name_en", "type": "str"}, {"name": "text", "type": "str"}, {"name": "effects", "type": "list"},

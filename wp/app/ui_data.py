@@ -57,6 +57,17 @@ def catalog_entry(session, kind, eid):
     return None
 
 
+def training_texts(session, tr):
+    """{training id: hover text} (package 55): the entry text and, for a purchase, the price formula of the rules."""
+    out = {}
+    for e, _layer in cs.merged(session.catalog("trainings")):
+        lines = [str(e.get("text") or "")]
+        if e.get("price_text"):
+            lines.append(tr("tabs_page.training.price_rule", text=e["price_text"]))
+        out[e["id"]] = "\n".join(x for x in lines if x)
+    return out
+
+
 def take_params(session, kind, eid):
     """The parameters of catalog_buy / catalog_add for one entry (package 39): {"kind", "entry", "grants"} (grants =
     the catalog feats a race ability grants for free), or None when the entry is gone. Package 40: a pack gives the

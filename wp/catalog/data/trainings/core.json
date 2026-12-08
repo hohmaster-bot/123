@@ -1,0 +1,308 @@
+{
+ "kind": "trainings",
+ "format": 1,
+ "title": "core",
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "note": "Package 55 (GP07, Q356): every training purchase of RULES/training.md (and the skill / weapon purchases of skills.md, weapons.md) as a catalog training. purchase = the purchase command it runs (the same command as the Training tab button: DESIGN.md 7), params = fixed parameters, fields = its inputs (default: the inputs of that purchase), price_text = the price formula of the rules (the price itself is the dry run of the command), price empty (Buy opens the purchase window)."
+ },
+ "source": {
+  "id": "core",
+  "name": "Базовые",
+  "name_i18n": {
+   "en": "Core"
+  }
+ },
+ "entries": [
+  {
+   "id": "tr_ability",
+   "name": "Повысить характеристику",
+   "name_en": "Raise an ability score",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_ability",
+   "price_text": "150 × max(1, новый модификатор)",
+   "text": "+1 к характеристике. Цена считается по базе + расовому бонусу; бонусы предметов и причуд цену не повышают (training.md «Ability score cost»)."
+  },
+  {
+   "id": "tr_skill_rank",
+   "name": "Ранг навыка",
+   "name_en": "Skill rank",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_skill_rank",
+   "price_text": "обычный 20 × новый ранг; продвинутый 15 × ранг; специализированный 10 × ранг (только ранги выше уровня)",
+   "text": "+1 ранг навыка (skills.md «Training cost»)."
+  },
+  {
+   "id": "tr_skill_advanced",
+   "name": "Сделать навык продвинутым",
+   "name_en": "Make a skill advanced",
+   "module": "core",
+   "price": "",
+   "purchase": "promote_skill",
+   "price_text": "40 + 20 за каждый другой продвинутый навык (специализированные тоже считаются)",
+   "text": "Обычный навык становится продвинутым (skills.md «Training cost»).",
+   "params": {
+    "to_tier": "advanced"
+   },
+   "fields": [
+    {
+     "key": "name",
+     "kind": "enum",
+     "choices": "skills"
+    }
+   ]
+  },
+  {
+   "id": "tr_skill_specialized",
+   "name": "Сделать навык специализированным",
+   "name_en": "Make a skill specialized",
+   "module": "core",
+   "price": "",
+   "purchase": "promote_skill",
+   "price_text": "200 + 50 за каждый другой специализированный навык (из обычного — плюс цена продвинутого)",
+   "text": "Навык становится специализированным (skills.md «Training cost»).",
+   "params": {
+    "to_tier": "specialized"
+   },
+   "fields": [
+    {
+     "key": "name",
+     "kind": "enum",
+     "choices": "skills"
+    }
+   ]
+  },
+  {
+   "id": "tr_hp",
+   "name": "+1 к максимуму хитов",
+   "name_en": "+1 max HP",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_hp",
+   "price_text": "50 за 1 хит; до капа КХП × уровень + ВЫН × уровень",
+   "text": "«Увеличение макс хитов на 1 - 50 очков. Увеличивать макс хиты можно до капа, который можно было получить естественным образом (классовый КХП*уровень + ВЫН*уровень).»"
+  },
+  {
+   "id": "tr_base_point",
+   "name": "Очко базы",
+   "name_en": "Base point",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_base_slot",
+   "price_text": "100 за очко; максимум 10 × уровень",
+   "text": "Одно очко (слот) базы (training.md «Base points»)."
+  },
+  {
+   "id": "tr_reaction",
+   "name": "+1 реакция",
+   "name_en": "+1 reaction",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_reaction",
+   "price_text": "200 × новое число реакций",
+   "text": "«Получить +1 реакцию - 200*новое число реакций.»"
+  },
+  {
+   "id": "tr_attention_course",
+   "name": "Курс трансформации внимания +1",
+   "name_en": "Attention course +1",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_attention_course",
+   "price_text": "200",
+   "text": "«Повысить курс трансформация внимания на 1 - 200 (имеется в виду трансформация внимания в ОВ и пр., складывается с бонусом от характеристики).»"
+  },
+  {
+   "id": "tr_weapon_grade",
+   "name": "+1 ступень владения оружием",
+   "name_en": "+1 weapon grade",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_weapon_grade",
+   "price_text": "(30 + 5 × X) × сложность × масштаб; X — число других групп на уровне «Эксперт» (8) и выше",
+   "text": "Ступень владения оружием (weapons.md «Cost of +1 grade»)."
+  },
+  {
+   "id": "tr_combat_basics",
+   "name": "Основы боя",
+   "name_en": "Combat basics",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_combat_basics",
+   "price_text": "50 / 100 / 150 за масштаб 1 / 2 / 3; один раз на ветку",
+   "text": "Разовый подъём на (5 − сложность) ступеней для оружия, разновидности или группы (weapons.md «Combat basics»)."
+  },
+  {
+   "id": "tr_shield_grade",
+   "name": "Владение щитами: следующая ступень",
+   "name_en": "Shield proficiency: next grade",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_shield_grade",
+   "price_text": "100 за ступень: нет → лёгкие → тяжёлые → ростовые",
+   "text": "«Владение новой категорией щитов - 100 очков.» Тяжёлые и ростовые щиты добавляют свой бонус щита к балансу; ростовые — ещё +2 парирования."
+  },
+  {
+   "id": "tr_armor_grade",
+   "name": "Владение доспехами: следующая категория",
+   "name_en": "Armor proficiency: next category",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_armor_grade",
+   "price_text": "250 за ступень: нет → лёгкие → средние → тяжёлые",
+   "text": "«Владение новой категорией доспехов - 250 очков.» Парирование 0 / 2 / 4 / 6 по категории, +1 на каждом нечётном уровне начиная с 3-го."
+  },
+  {
+   "id": "tr_language",
+   "name": "Выучить язык",
+   "name_en": "Learn a language",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_language",
+   "price_text": "30 × число проектов от ближайшего родного",
+   "text": "«Выучить язык - 30*число проектов от ближайшего родного.» Число проектов вводится при покупке.",
+   "params": {
+    "native": false
+   },
+   "fields": [
+    {
+     "key": "title",
+     "kind": "text"
+    },
+    {
+     "key": "projects",
+     "kind": "int",
+     "default": "1",
+     "low": 1,
+     "high": 100
+    }
+   ]
+  },
+  {
+   "id": "tr_language_native",
+   "name": "Новый родной язык",
+   "name_en": "New native language",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_language",
+   "price_text": "первый родной — бесплатно; 50, пока родных меньше модификатора Инт; сверх — 100",
+   "text": "«Сделать язык родным - 50 (если родных меньше Инт). Сверх этого числа - 100.»",
+   "params": {
+    "native": true
+   },
+   "fields": [
+    {
+     "key": "title",
+     "kind": "text"
+    }
+   ]
+  },
+  {
+   "id": "tr_make_native",
+   "name": "Сделать язык родным",
+   "name_en": "Make a language native",
+   "module": "core",
+   "price": "",
+   "purchase": "make_language_native",
+   "price_text": "первый родной — бесплатно; 50, пока родных меньше модификатора Инт; сверх — 100",
+   "text": "Уже известный язык становится родным (training.md «Languages»)."
+  },
+  {
+   "id": "tr_seed",
+   "name": "Получить зерно",
+   "name_en": "Get a seed",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_seed",
+   "price_text": "200",
+   "text": "«Получить зерно - 200.»"
+  },
+  {
+   "id": "tr_sprout",
+   "name": "Прорастить зерно",
+   "name_en": "Sprout a seed",
+   "module": "core",
+   "price": "",
+   "purchase": "sprout_seed",
+   "price_text": "200",
+   "text": "«Прорастить зерно - 200.» Сама причуда — по сюжету."
+  },
+  {
+   "id": "tr_maneuver",
+   "name": "Новый прием боя",
+   "name_en": "New combat maneuver",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_maneuver",
+   "price_text": "250",
+   "text": "«Новый прием боя - 250 очков (Вы разрабатываете прием для оружия, которым владеете ...). Суть приема определяет мастер.»"
+  },
+  {
+   "id": "tr_spell",
+   "name": "Новое заклинание",
+   "name_en": "New spell",
+   "module": "core",
+   "price": "",
+   "purchase": "learn_spell",
+   "price_text": "20 + 10 × круг²; книга / учитель / свиток — вдвое дешевле",
+   "text": "«Новое заклинание - 20 + 10*круг^2. Классы с книгой или возможностью изучить заклинание от учителя или из свитка получают скидку в 2 раза.»"
+  },
+  {
+   "id": "tr_spell_upgrade",
+   "name": "Усиление заклинания",
+   "name_en": "Spell upgrade",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_spell_upgrade",
+   "price_text": "25 × (1 + круг²) за усиление; три ячейки на заклинание",
+   "text": "Усиление выученного заклинания (training.md «Purchase and progression commands»)."
+  },
+  {
+   "id": "tr_professionalism",
+   "name": "Профессионализм",
+   "name_en": "Professionalism",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_professionalism",
+   "price_text": "300",
+   "text": "«Профессионализм - 300 очков. Вы получаете специализированными 1/2/3/4 навыков из списка Вашего класса (для классов с 2+, 4+, 6+, 8+ скп).» Класс со своим профессионализмом покупает его пакетом по номеру."
+  },
+  {
+   "id": "tr_comfort",
+   "name": "Обменять комфорт на тренировку",
+   "name_en": "Exchange comfort for training",
+   "module": "core",
+   "price": "",
+   "purchase": "exchange_comfort",
+   "price_text": "1 комфорт = (уровень + 1) × 5 очков тренировки",
+   "text": "«... может обменивать комфорт очки тренировок по курсу (ЛВЛ+1)*5.» Эта покупка ДАЁТ очки тренировки."
+  },
+  {
+   "id": "tr_item_qualification",
+   "name": "Квалификация с предметом",
+   "name_en": "Item qualification",
+   "module": "core",
+   "price": "",
+   "purchase": "buy_item_qualification",
+   "price_text": "50 × N, где N — число уровней (50 за уровень)",
+   "text": "«Квалификация с предметом - 50*N, где N - указанное в предмете число.» Привязана к ЭТОМУ предмету. «До уровня» 0 = сразу до верха.",
+   "fields": [
+    {
+     "key": "iid",
+     "kind": "enum",
+     "choices": "items"
+    },
+    {
+     "key": "to_level",
+     "kind": "int",
+     "default": "0",
+     "low": 0,
+     "high": 100
+    }
+   ]
+  }
+ ]
+}

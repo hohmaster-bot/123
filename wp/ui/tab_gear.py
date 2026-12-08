@@ -39,7 +39,7 @@ class GearPage(Page):
     def item_hover(self, s, r, it, gear):
         theme = self.colors(s)
         q = tl.qualification_lines(gl_view(s, it.iid).qualification, gl_view(s, it.iid).qualification_level, self._tr)
-        base = gl.html(gl.hover_lines(it, gear, self._tr, theme["warning"])
+        base = gl.html(gl.hover_lines(it, gear, self._tr, theme["warning"], gv.qualification_offer(s, it.iid))
                        + [(t, "" if on else theme["muted"]) for t, on in q])
         self.table.item(r, 0).setToolTip(tl.link_tooltip(s.view("links"), "item:" + it.iid, self._tr, theme["danger"],
                                                          base))
@@ -96,8 +96,8 @@ def gl_view(s, iid):
 class InventoryPage(GearPage):
     TAB = "inventory"
     COLS = ("name", "place", "weight", "quantity", "state")
-    ACTIONS = ("equip", "hands", "unequip", "to_pouch", "to_base", "to_bag", "use", "activate", "new_item",
-               "own_edit", "effects", "drop")
+    ACTIONS = ("equip", "hands", "unequip", "to_pouch", "to_base", "to_bag", "use", "activate", "qualify",
+               "new_item", "own_edit", "effects", "drop")
     REMOVABLE = True
     EDITABLE = True
 
@@ -140,6 +140,12 @@ class InventoryPage(GearPage):
         it = self.item_of(row[0]) if row is not None and self.session is not None else None
         self._filling = True
         self.meets.setEnabled(it is not None)
+        if "qualify" in self.buttons:      # package 55: greyed with the refusal on hover (a dry run of the command)
+            o = gv.qualification_offer(self.session, it.iid) if it is not None else None
+            ok = o is not None and o["refusal"] is None
+            self.buttons["qualify"].setEnabled(ok)
+            self.buttons["qualify"].setToolTip(self._tr("gear.hover.qualification_next", level=o["level"] + 1,
+                                                        price=o["price"]) if ok else "")
         self.meets.setChecked(bool(it is not None and it.requirements_met))
         self._filling = False
 
@@ -169,6 +175,9 @@ class InventoryPage(GearPage):
             return self.use(it)
         if key == "activate":
             return self.activate(it)
+        if key == "qualify":                # package 55 (Q385): the next qualification level of THIS item
+            o = gv.qualification_offer(self.session, it.iid)
+            return self.run("buy_item_qualification", iid=it.iid, to_level=o["level"] + 1)
         if key == "own_edit":
             return self.edit_item(it)
         if key == "effects":

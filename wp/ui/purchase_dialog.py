@@ -32,8 +32,8 @@ def refusal_text(dlg_or_win, tr, lang, refusal):
 class PurchaseDialog(FormDialog):
     def __init__(self, win, pid):
         self.pid = pid
-        super().__init__(win, forms.PURCHASE + pid, title=win.tr("purchase." + pid),
-                         texts=pf.texts(win.session, pid))
+        super().__init__(win, forms.PURCHASE + pid, title=pf.title(win.session, pid, win.tr),
+                         texts=pf.texts(win.session, pid, win.tr))
         self.save_button.setText(win.tr("purchase.buy"))
         self.offer_label = QLabel()
         self.preview = None                # package 53: an extra line of numbers (raws -> text), e.g. a spell upgrade
@@ -57,7 +57,7 @@ class PurchaseDialog(FormDialog):
             lines = [tr("warning." + w) for r in self.results for w in dict(r.info).get("warnings", ())
                      if isinstance(w, str)]          # the class view warnings (tuples) have their own place
             if lines:
-                self.win.info(tr("purchase." + self.pid), "\n".join(lines))
+                self.win.info(pf.title(self.session, self.pid, tr), "\n".join(lines))
         return ok
 
     def update_offer(self):

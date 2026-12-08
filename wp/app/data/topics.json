@@ -113,41 +113,49 @@
   "buy_armor_grade": [
    "defense",
    "training",
+   "trainings",
    "log"
   ],
   "buy_attention_course": [
    "training",
+   "trainings",
    "log"
   ],
   "buy_base_slot": [
    "items",
    "training",
+   "trainings",
    "log"
   ],
   "buy_combat_basics": [
    "attacks",
    "defense",
    "training",
+   "trainings",
    "log"
   ],
   "buy_hp": [
    "resources",
    "training",
    "rest",
+   "trainings",
    "log"
   ],
   "buy_item_qualification": [
    "items",
    "training",
+   "trainings",
    "log"
   ],
   "buy_language": [
    "training",
+   "trainings",
    "log"
   ],
   "buy_maneuver": [
    "maneuvers",
    "training",
+   "trainings",
    "log"
   ],
   "buy_professionalism": [
@@ -157,27 +165,32 @@
    "combat",
    "resources",
    "training",
+   "trainings",
    "log"
   ],
   "buy_seed": [
    "notebook",
    "training",
+   "trainings",
    "log"
   ],
   "buy_shield_grade": [
    "defense",
    "resources",
    "training",
+   "trainings",
    "log"
   ],
   "buy_skill_rank": [
    "skills",
    "training",
+   "trainings",
    "log"
   ],
   "buy_spell_upgrade": [
    "spells",
    "training",
+   "trainings",
    "log"
   ],
   "buy_training": [
@@ -187,6 +200,7 @@
    "attacks",
    "defense",
    "training",
+   "trainings",
    "log"
   ],
   "cast_spell": [
@@ -329,6 +343,7 @@
   "exchange_comfort": [
    "resources",
    "training",
+   "trainings",
    "log"
   ],
   "fire_trigger": [
@@ -348,6 +363,7 @@
   "learn_spell": [
    "spells",
    "training",
+   "trainings",
    "log"
   ],
   "level_up": [
@@ -361,6 +377,7 @@
   ],
   "make_language_native": [
    "training",
+   "trainings",
    "log"
   ],
   "move_hand_item": [
@@ -384,6 +401,7 @@
   "promote_skill": [
    "skills",
    "training",
+   "trainings",
    "log"
   ],
   "raise_heal_rating": [
@@ -785,6 +803,7 @@
   "sprout_seed": [
    "notebook",
    "training",
+   "trainings",
    "log"
   ],
   "start_combat": [
@@ -903,8 +922,7 @@
    "resources",
    "spells",
    "log"
-  ]
-,
+  ],
   "summon_from_template": [
    "statuses",
    "log"

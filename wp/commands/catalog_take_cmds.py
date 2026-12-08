@@ -257,9 +257,28 @@ def _with_circle(kind, e, circle):
     return dict(e, circle=int(circle))
 
 
+def purchase_of(kind, e):
+    """Package 55 (GP07, Q356): the purchase command of a catalog training that runs one ("purchase"), or ""."""
+    return str(e.get("purchase") or "") if kind == "trainings" and isinstance(e, dict) else ""
+
+
+def run_purchase(ch, e, params=None):
+    """The catalog training runs THE purchase command (DESIGN.md 7, one code path): its fixed params + the player's
+    inputs; the command keeps every rule (price, refusal) and writes the journal."""
+    from wp.commands.base import REGISTRY
+    cmd = purchase_of("trainings", e)
+    if cmd not in REGISTRY:
+        raise CommandError("no purchase %r" % (cmd,), "not_found", values=("purchases", cmd))
+    p = dict(e.get("params") or {})
+    p.update(dict(params or {}))
+    return REGISTRY[cmd](ch, **p)
+
+
 @command
-def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None):
+def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, params=None):
     e = _with_circle(kind, _entry(kind, entry), circle)
+    if purchase_of(kind, e):
+        return run_purchase(ch, e, params)
     cost = price(kind, e, ch)
     if cost is None:
         raise CommandError("%s has no price in training" % e["id"], "no_price",
@@ -278,6 +297,8 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=
 @command
 def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None):
     e = _with_circle(kind, _entry(kind, entry), circle)
+    if purchase_of(kind, e):            # package 55: a purchase is bought (Buy); a free change is the sheet editor
+        raise CommandError("%s is a purchase: Buy runs it" % e["id"], "purchase_entry", values=(e.get("name", e["id"]),))
     new = taken(ch, kind, e, grants, sub, levels=levels)
     return commit(new, "catalog_add", "%s %s added free" % (kind, e["id"]),
                   dict({"kind": kind, "id": e["id"], "added": FREE}, **_warned(new, kind, ch)))

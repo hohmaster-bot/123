@@ -42,4 +42,39 @@ def class_magic(session):
         return {"max_circle": klass.max_circle(ch), "circle_source": klass.max_circle_source(ch),
                 "mana": klass.mana(ch), "mana_mode": klass.mana_mode(ch), "progression": ci.progression,
                 "table": klass.circle_table(ci), "progressions": class_cmds.progressions(),
-                "own": klass.OWN, "table_mode": klass.TABLE, "manual_mode": klass.MANUAL, "typed_mana": int(ci.mana)}
+                "own": klass.OWN, "table_mode": klass.TABLE, "manual_mode": klass.MANUAL, "typed_mana": int(ci.mana),
+                # package 55 (Q393 changed): the mana modes the class may choose and the mana progression picker
+                "none_mode": klass.NONE, "progression_mode": klass.PROGRESSION, "mana_source": klass.mana_source(ch),
+                "mana_progression": ci.mana_progression, "mana_progressions": class_cmds.mana_progressions(),
+                "mana_modes": _mana_modes(ch, ci)}
+
+
+def _mana_modes(ch, ci):
+    """Package 55 (owner): a class made by hand: by hand or none; another class: its own table (when it has one), a
+    chosen mana progression, by hand, none."""
+    from wp.commands import class_cmds
+    from wp.model import classes as klass
+    if ch.class_id == class_cmds.OWN_CLASS:
+        return (klass.MANUAL, klass.NONE)
+    return ((klass.TABLE,) if ci.mana_table else ()) + (klass.PROGRESSION, klass.MANUAL, klass.NONE)
+
+
+def qualification_offer(session, iid):
+    """Package 55 (owner, Q385): the qualification of THIS item for its hover and the Inventory button "Kvalifikaciya
+    +1": {"level", "top", "need", "price" (the training the next level costs, a dry run of buy_item_qualification:
+    the rule lives only in the command) or None, "refusal" (a CommandError) or None}; None for an unknown item."""
+    from wp.commands import CommandError, dispatch
+    from wp.model import items as itm
+    ch = session.character
+    it = next((x for x in ch.items if x.iid == iid), None) if ch is not None else None
+    if it is None:
+        return None
+    level, top = itm.qualification_level(it), itm.top_level(it)
+    out = {"level": level, "top": top, "need": int(it.qualification_n), "price": None, "refusal": None}
+    try:
+        r = dispatch(ch, "buy_item_qualification", iid=iid, to_level=level + 1)
+    except CommandError as e:
+        out["refusal"] = e
+        return out
+    out["price"] = ch.training - r.state.training
+    return out

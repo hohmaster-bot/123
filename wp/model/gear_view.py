@@ -8,8 +8,9 @@ Computed on read (D6); nothing here is stored.
 - tower_view(ch): (used, max): the base slots of the items tagged "tower" lying at the base (tagged_base_slots) of the
   class number "tower_slots" (the class ability data, RULES/classes.md Q339: 0 / 4 / 6); the tower slots are part of
   the base slots ("Vy vse eshche mozhete ispol'zovat' eti sloty bazy kak obychnye").
-- owned_qualifications(ch): the names (lower case) of the catalog trainings the character has (units > 0) and of the
-  abilities he owns; requirement_marks(ch, it): (requirements not ticked, qualification missing) for the warnings.
+- requirement_marks(ch, it): (requirements not ticked, qualification missing) for the warnings. Package 55 (owner,
+  Q385): the item field "Kvalifikaciya" is the qualification LEVEL this item needs (Item.qualification_n, gear.md /
+  training.md: 50 x N, bought per level for THIS item); missing = the level bought is below it (warn, never block).
 """
 from wp.model import items as itm
 from wp.model import sheet_numbers as sn
@@ -62,26 +63,18 @@ def tower_view(ch):
     return used, mx, used > mx
 
 
-def owned_qualifications(ch):
-    names = {t.name.strip().lower() for t in ch.trainings if t.units > 0}
-    names |= {(f.title or f.fid).strip().lower() for f in ch.feats}
-    return names
-
-
-def requirement_marks(ch, it, owned=None):
-    """(unticked, missing): requirements written and "I meet the conditions" not ticked; a qualification named that
-    the character does not own. Warnings only (owner: never block use)."""
+def requirement_marks(ch, it):
+    """(unticked, missing): requirements written and "I meet the conditions" not ticked; the qualification level the
+    item needs (qualification_n) not bought yet for this item. Warnings only (owner: never block use)."""
     unticked = bool(it.requirements.strip()) and not it.requirements_met
-    q = it.needs_qualification.strip().lower()
-    missing = bool(q) and q not in (owned if owned is not None else owned_qualifications(ch))
+    missing = int(it.qualification_n) > 0 and itm.qualification_level(it) < int(it.qualification_n)
     return unticked, missing
 
 
 def view(ch):
     """{"places": {iid: place}, "marks": {iid: (unticked, missing)}, "met": {iid: ticked}, "pouch": (used, cap, over),
     "base": (used, max, over), "tower": (used, max, over)}."""
-    owned = owned_qualifications(ch)
     return {"places": {it.iid: place(it) for it in ch.items},
-            "marks": {it.iid: requirement_marks(ch, it, owned) for it in ch.items},
+            "marks": {it.iid: requirement_marks(ch, it) for it in ch.items},
             "met": {it.iid: it.requirements_met for it in ch.items},     # the checkbox (set_requirements_met)
             "pouch": pouch_view(ch), "base": sn.base_view(ch), "tower": tower_view(ch)}

@@ -49,8 +49,9 @@ def _effects(it):
             for e in tab]
 
 
-def hover_lines(it, gear, tr, warn_color):
-    """(text, colour or "") lines of the item hover."""
+def hover_lines(it, gear, tr, warn_color, qual=None):
+    """(text, colour or "") lines of the item hover; qual = gear_data.qualification_offer (package 55: the levels of
+    THIS item and the price of the next one, the button "Kvalifikaciya +1")."""
     out = []
     if it.text.strip():
         out.append((it.text.strip(), ""))
@@ -59,10 +60,14 @@ def hover_lines(it, gear, tr, warn_color):
         out.append((tr("gear.hover.requirements", text=it.requirements.strip()), ""))
         if unticked:
             out.append((WARN_MARK + " " + tr("warning.requirements_unmet"), warn_color))
-    if it.needs_qualification.strip():
-        out.append((tr("gear.hover.qualification", name=it.needs_qualification.strip()), ""))
-        if missing:
-            out.append((WARN_MARK + " " + tr("warning.qualification_missing"), warn_color))
+    if qual is not None and qual["top"] > 0:
+        out.append((tr("gear.hover.qualification", level=qual["level"], top=qual["top"]), ""))
+        if qual["need"] > 0:
+            out.append((tr("gear.hover.qualification_need", n=qual["need"]), ""))
+        if qual["price"] is not None:
+            out.append((tr("gear.hover.qualification_next", level=qual["level"] + 1, price=qual["price"]), ""))
+    if missing:
+        out.append((WARN_MARK + " " + tr("warning.qualification_missing"), warn_color))
     out.append((tr("gear.hover.source", source=source_text(tr, it.source)), ""))
     out.append((tr("gear.hover.place", place=place_text(tr, it, gear["places"][it.iid])), ""))
     if it.base_buff or gear["places"][it.iid] == gd.BASE:

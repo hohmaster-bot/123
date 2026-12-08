@@ -13,10 +13,14 @@ from wp.model.training_taken import TrainingTaken
 
 
 @command
-def buy_training(ch, training=None, units=1):
+def buy_training(ch, training=None, units=1, params=None):
+    """Package 55: a catalog training with "purchase" runs that purchase command (catalog_take_cmds.run_purchase)."""
     e = training
     if not e or not isinstance(e, dict) or not e.get("id"):
         raise CommandError("no training entry given", "no_training_given")
+    if e.get("purchase"):
+        from wp.commands.catalog_take_cmds import run_purchase
+        return run_purchase(ch, e, params)
     units = int(units)
     if units < 1:
         raise CommandError("buy at least one unit", "out_of_range", values=(units, 1, None), min=1)
