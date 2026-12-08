@@ -45,12 +45,15 @@ def class_info(entry):
                      module=str(entry.get("module", "")),
                      spells_known={str(k): tuple(int(x) for x in v)
                                    for k, v in dict(entry.get("spells_known", {})).items()},
+                     circle_table=tuple(int(x) for x in entry.get("circle_table", ())),    # package 54
+                     mana_table=tuple(int(x) for x in entry.get("mana_table", ())),
                      **{k: (str(entry[k]) if k in TEXT_NUMBERS else int(entry[k])) for k in CLASS_NUMBERS if k in entry})
 
 
 CLASS_NUMBERS = ("bab", "fort", "ref", "will", "caster", "mana", "cantrip_charge")   # package 51 (Q380)
 TEXT_NUMBERS = ("caster", "cantrip_charge")
 TYPED = ("bab", "fort", "ref", "will", "caster", "mana")       # typed by the player (set_class_numbers)
+MAGIC = ("progression", "progression_name", "progression_table", "progression_mana", "mana_mode")   # package 54
 CASTERS = ("", "mana", "slots")             # "" / magic.MAGE / magic.SLOTS
 
 
@@ -63,7 +66,7 @@ def set_class(ch, class_id="", catalog=None):
         raise CommandError("no class %r" % (class_id,), "not_found", values=("classes", class_id))
     ci = class_info(entries[class_id])
     if ch.class_info is not None and ch.class_info.cid == class_id:      # package 51: the typed numbers are kept
-        ci = replace(ci, **{k: getattr(ch.class_info, k) for k in TYPED})
+        ci = replace(ci, **{k: getattr(ch.class_info, k) for k in TYPED + MAGIC})
     return commit(replace(ch, class_id=class_id, class_info=ci), "set_class", "class %s" % class_id)
 
 
@@ -85,6 +88,81 @@ def set_class_numbers(ch, bab=None, fort=None, ref=None, will=None, caster=None,
     ci = replace(ch.class_info, **new)
     return commit(replace(ch, class_info=ci), "set_class_numbers",
                   "class %s: " % ch.class_id + ", ".join("%s %s" % (k, v) for k, v in sorted(new.items())))
+
+
+OWN_CLASS = "own_class"                    # package 54: the class id of a class made by hand on the Class tab
+
+
+@command
+def set_own_class(ch, name=""):
+    """Package 54 (owner: "v klasse nuzhno imet' vozmozhnost' bez kataloga nastroit' sebe togo zhe otstupnika"): a
+    class record made by hand (typed numbers, no tables); its magic is set with set_class_magic."""
+    name = str(name or "").strip()
+    if not name:
+        raise CommandError("the class needs a name", "empty_name")
+    ci = ClassInfo(cid=OWN_CLASS, name=name, typed_numbers=True)
+    return commit(replace(ch, class_id=OWN_CLASS, class_info=ci), "set_own_class", "own class %s" % name)
+
+
+def progressions(catalog=None):
+    """((class id, name), ...) of the catalog classes that have a circle table (the progression picker)."""
+    return tuple((cid, e.get("name", cid)) for cid, e in _entries(catalog).items() if e.get("circle_table"))
+
+
+def _circle_row(table):
+    from wp.core import magic as mg
+    out = tuple(int(x) for x in table)
+    if not out or any(x not in mg.CIRCLES for x in out):
+        raise CommandError("circles must be 0..%d" % mg.CIRCLES[-1], "circle_out_of_range",
+                           values=(mg.CIRCLES[-1],))
+    return out
+
+
+@command
+def set_class_magic(ch, progression=None, circle_table=None, mana_mode=None, mana=None, catalog=None):
+    """Package 54: the class magic setup without the catalog. progression: "" = the class's own circle table,
+    "<class id>" = that catalog class's table (copied: the file works without the catalog), "own" = the typed
+    circle_table (one circle per level from level 1); mana_mode "table" / "manual" (mana = the typed number, its
+    source "vruchnuyu"). None = unchanged. Refused without a class."""
+    from wp.model import classes as klass
+    if not ch.class_id or ch.class_info is None:
+        raise CommandError("no class: take a class first", "no_class")
+    ci, new = ch.class_info, {}
+    if progression is not None:
+        progression = str(progression)
+        if progression in ("", ci.cid):
+            new.update(progression="", progression_name="", progression_table=(), progression_mana=())
+        elif progression == klass.OWN:
+            table = ci.progression_table if circle_table is None else _circle_row(circle_table)
+            new.update(progression=klass.OWN, progression_name="", progression_table=tuple(table),
+                       progression_mana=())
+        else:
+            entries = _entries(catalog)
+            e = entries.get(progression)
+            if e is None or not e.get("circle_table"):
+                raise CommandError("no class table %r" % (progression,), "not_found", values=("classes", progression))
+            new.update(progression=progression, progression_name=e.get("name", progression),
+                       progression_table=_circle_row(e["circle_table"]),
+                       progression_mana=tuple(int(x) for x in e.get("mana_table", ())))
+    elif circle_table is not None:
+        if ci.progression != klass.OWN:
+            raise CommandError("the circle table is typed only for the own progression", "invalid_value",
+                               values=("circle_table",))
+        new["progression_table"] = _circle_row(circle_table)
+    if mana_mode is not None:
+        if str(mana_mode) not in klass.MANA_MODES:
+            raise CommandError("mana mode must be one of %s" % (klass.MANA_MODES,), "invalid_value",
+                               values=(mana_mode,))
+        new["mana_mode"] = str(mana_mode)
+    if mana is not None:
+        if int(mana) < 0:
+            raise CommandError("mana cannot be negative", "out_of_range", values=(mana, 0, None))
+        new["mana"] = int(mana)
+    if not new:
+        return commit(ch, "set_class_magic", "no change")
+    return commit(replace(ch, class_info=replace(ci, **new)), "set_class_magic",
+                  "class %s: " % ch.class_id + ", ".join("%s %s" % (k, v) for k, v in sorted(new.items())
+                                                         if k not in ("progression_mana",)))
 
 
 @command

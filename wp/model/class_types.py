@@ -47,6 +47,15 @@ class ClassInfo:
     caster: str = ""                   # "" / magic.MAGE / magic.SLOTS
     mana: int = 0                      # the class mana (added to the mana max)
     cantrip_charge: str = ""           # "feat:<id>": the ability whose charges are the cantrips a day (cast_spell circle 0)
+    # package 54 (owner: "volshebniku, koldunu i otstupniku daetsya raznyj prirost krugov i many s urovnem"): the level
+    # tables of the class text (index 0 = level 1) and the player's own setup without the catalog (set_class_magic)
+    circle_table: Tuple[int, ...] = ()       # the max spell circle per level (column "Krug zaklinanij")
+    mana_table: Tuple[int, ...] = ()         # the class mana per level (column "Magicheskaya energiya")
+    progression: str = ""              # "" = the class's own circle table; "<class id>" = that class's; "own" = typed
+    progression_name: str = ""         # the name of the class whose table is used (shown as the source)
+    progression_table: Tuple[int, ...] = ()  # the copied / typed circle table of the progression ("" = unused)
+    progression_mana: Tuple[int, ...] = ()   # the mana table of the progression class (used when mana_table is empty)
+    mana_mode: str = ""                # "" = by the table when there is one, else the typed mana; "table" / "manual"
 
     def __post_init__(self):
         freeze_fields(self, ("saves", "spells_known"))
@@ -58,6 +67,20 @@ class ClassNumber:
     name: str = ""
     formula: str = "0"                 # wp/core/formula.py; a broken formula reads 0 (views never raise)
     note: str = ""
+
+
+@dataclass(frozen=True)
+class Metamagic:
+    """Package 54 (owner decision 3: "Cherta pozvolyaet usilivat' zaklinaniya"): the metamagic a feat carries.
+    circle_up: how many circles the spell rises (RULES/spells.md "Metamagic": +2 mana per circle); circle_up_max >
+    circle_up: the player picks the rise up to it (Heighten); effect: the text shown on hover; damage_percent: the spell
+    damage x percent / 100 (Empower 150); damage_max: the damage dice count at their maximum (Maximize)."""
+    name: str = ""
+    circle_up: int = 1
+    circle_up_max: int = 0
+    effect: str = ""
+    damage_percent: int = 100
+    damage_max: bool = False
 
 
 @dataclass(frozen=True)
@@ -78,6 +101,11 @@ class SpellDamage:
     range: str = ""                    # feet as text ("100") or a text ("touch")
     save: str = "none"                 # fort / ref / will / none
     save_effect: str = ""
+    # package 54 (owner decision 6: "neskol'ko kubov na uroven' ili +kub kazhdye 2 urovnya"): dice_per more dice for
+    # every per_levels caster levels (added to dice_count), at most dice_cap dice (0 = no cap)
+    dice_per: int = 0
+    per_levels: int = 1
+    dice_cap: int = 0
 
 
 @dataclass(frozen=True)
@@ -89,7 +117,9 @@ class ClassActive:
     drop_status: a status id switched off (the field mark of a one-shot school ability, kind (b));
     set_overload: the overload becomes this number (-1 = unchanged);
     add_status: a status id switched on for its own duration (the ability's own effect, kind (b));
-    hover: the number ids of the ability shown on hover (with the charges of `spend`)."""
+    hover: the number ids of the ability shown on hover (with the charges of `spend`);
+    min_overload: package 54: the condition "peregruzka ravna ili prevyshaet udvoennyj maksimal'nyj krug" as a formula;
+    a lower overload warns (warn, never block)."""
     aid: str
     name: str = ""
     text: str = ""
@@ -98,3 +128,4 @@ class ClassActive:
     set_overload: int = -1
     add_status: str = ""
     hover: Tuple[str, ...] = ()
+    min_overload: str = ""             # package 54 (Q366): a formula ("2 * max_circle"); below it use_active WARNS

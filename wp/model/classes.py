@@ -63,12 +63,72 @@ def class_part(ch, number):
     ci = info(ch)
     if ci is None or (number != "mana" and not ci.typed_numbers):
         return 0
+    if number == "mana":
+        return mana(ch)
     return int(getattr(ci, number, 0))
 
 
+TABLE = "table"
+MANUAL = "manual"
+MANA_MODES = (TABLE, MANUAL)
+OWN = "own"                            # the progression the player types (set_class_magic)
+
+
+def _row(table, level):
+    """The value of a level table (index 0 = level 1; above the table = its last row), None for an empty table."""
+    if not table:
+        return None
+    return int(table[min(max(1, int(level)), len(table)) - 1])
+
+
+def _mana_table(ci):
+    return tuple(ci.mana_table) or tuple(ci.progression_mana)
+
+
+def mana_mode(ch):
+    """Package 54: "table" (the class mana table of the level) or "manual" (the typed number); "" = table when the
+    class has one."""
+    ci = info(ch)
+    if ci is None:
+        return MANUAL
+    if ci.mana_mode in MANA_MODES:
+        return ci.mana_mode
+    return TABLE if _mana_table(ci) else MANUAL
+
+
 def mana(ch):
-    """The class mana (package 51, Q380), 0 without a class."""
-    return class_part(ch, "mana")
+    """The class mana (package 51, Q380; package 54: by the class level table or typed "vruchnuyu"), 0 without a
+    class. A table mode without a table gives 0."""
+    ci = info(ch)
+    if ci is None:
+        return 0
+    if mana_mode(ch) == TABLE:
+        v = _row(_mana_table(ci), ch.level)
+        return 0 if v is None else v
+    return int(ci.mana)
+
+
+def circle_table(ci):
+    """The circle table in use: the progression's (another class / own) or the class's own."""
+    return tuple(ci.progression_table) if ci.progression else tuple(ci.circle_table)
+
+
+def max_circle(ch):
+    """Package 54: the max spell circle of the level from the chosen progression; None = no class / no table."""
+    ci = info(ch)
+    return None if ci is None else _row(circle_table(ci), ch.level)
+
+
+def max_circle_source(ch):
+    """(kind, name) of the max circle: ("class", class name) / ("progression", class name) / ("own", "")."""
+    ci = info(ch)
+    if ci is None:
+        return "", ""
+    if ci.progression == OWN:
+        return OWN, ""
+    if ci.progression:
+        return "progression", ci.progression_name or ci.progression
+    return "class", ci.name or ci.cid
 
 
 def caster(ch):

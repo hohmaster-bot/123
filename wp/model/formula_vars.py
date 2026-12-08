@@ -47,10 +47,21 @@ def pool_current(ch, pid):
     return next((max(0, int(p.current)) for p in ch.pools if p.pid == pid), 0)
 
 
+def _max_circle(ch):
+    from wp.model import classes as klass
+    return klass.max_circle(ch) or 0
+
+
+def _armor_ac(ch):
+    from wp.model import derived_view as dv
+    return dv.armor_bonus(ch)
+
+
 def _sheet(key):
     from wp.model import body_view as bv
     from wp.model import sheet_numbers as sn
-    table = {"hp_max": _pool_max("hp"), "mana_max": _pool_max("mana"), "balance_max": _pool_max("balance"),
+    table = {"max_circle": _max_circle, "armor_ac": _armor_ac,      # package 54 (Q366, Q367)
+             "hp_max": _pool_max("hp"), "mana_max": _pool_max("mana"), "balance_max": _pool_max("balance"),
              "spirit_max": _pool_max("spirit"), "bp_max": _pool_max("bp"), "comfort_max": _pool_max("comfort"),
              "base_slots": sn.base_slots, "pain": bv.pain_total, "morale": _morale}
     return table.get(key)

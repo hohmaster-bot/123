@@ -35,6 +35,11 @@ def _value(ch, formula):
         return 0
 
 
+def formula_value(ch, formula):
+    """A formula on the current sheet (a broken one reads 0)."""
+    return _value(ch, formula)
+
+
 def allowed(ch, pick):
     """The pick hint of a group at the character level ("" = no limit: None)."""
     return _value(ch, pick) if str(pick).strip() else None

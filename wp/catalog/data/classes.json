@@ -68,6 +68,10 @@
    "id": "koldun",
    "name": "Колдун",
    "name_en": "Koldun",
+   "caster": "mana",
+   "circle_table": [1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9],
+   "mana_table": [3, 5, 8, 14, 19, 29, 37, 51, 63, 81, 97, 115, 131, 149, 165, 183, 199, 217, 233, 249],
+   "tables_note": "package 54: the level table of the class text (columns \"Круг заклинаний\" and \"Магическая энергия\"), index 0 = level 1",
    "hit_die": 4,
    "typed_numbers": true,
    "spellbook": false,
@@ -317,12 +321,16 @@
      3
     ]
    },
-   "notes": "Package 45 (RULES/classes.md): BAB, saves and mana are typed by the player (D-C1). Class skills: Профессия is not a skill of the catalog. Known spells table: over the limit a new spell costs double."
+   "notes": "Package 45 (RULES/classes.md): BAB and saves are typed by the player (D-C1); the max circle and the class mana come from the level table (package 54). Class skills: Профессия is not a skill of the catalog. Known spells table: over the limit a new spell costs double."
   },
   {
    "id": "volshebnik",
    "name": "Волшебник",
    "name_en": "Volshebnik",
+   "caster": "mana",
+   "circle_table": [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9, 9],
+   "mana_table": [2, 4, 7, 11, 16, 24, 33, 44, 56, 72, 88, 104, 120, 136, 152, 168, 184, 200, 216, 232],
+   "tables_note": "package 54: the level table of the class text (columns \"Круг заклинаний\" and \"Магическая энергия\"), index 0 = level 1",
    "hit_die": 4,
    "typed_numbers": true,
    "spellbook": true,
@@ -337,6 +345,10 @@
    "id": "otstupnik",
    "name": "Отступник",
    "name_en": "Otstupnik",
+   "caster": "mana",
+   "circle_table": [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 6],
+   "mana_table": [1, 2, 3, 5, 6, 9, 14, 17, 22, 29, 34, 41, 50, 57, 67, 81, 95, 113, 133, 144],
+   "tables_note": "package 54: the level table of the class text (columns \"Круг заклинаний\" and \"Магическая энергия\"), index 0 = level 1",
    "hit_die": 6,
    "typed_numbers": true,
    "spellbook": true,

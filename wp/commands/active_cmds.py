@@ -26,12 +26,21 @@ def _dropped(s, what):
     return what[len(TAG):] in s.tags if what.startswith(TAG) else s.sid == what
 
 
+OVERLOAD_LOW = "active_overload_low"
+
+
 @command
 def use_active(ch, fid="", aid=""):
     f, a = ac.find(ch, fid, aid)
     if a is None:
         raise CommandError("no active %r of %r" % (aid, fid), "not_found", values=("actives", "%s/%s" % (fid, aid)))
     new, info = ch, {}
+    if a.min_overload:                         # package 54 (Q366): the overload condition warns, never blocks
+        from wp.model import class_view as cv
+        need = cv.formula_value(ch, a.min_overload)
+        if int(ch.overload) < need:
+            info["warnings"] = (OVERLOAD_LOW,)
+            info["overload_needed"] = need
     ref = ac.spend_ref(a)
     if ref:
         r = REGISTRY["spend_charge"](new, owner_kind="feat", owner_id=ref)

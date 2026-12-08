@@ -139,7 +139,8 @@
    {"name": "effects", "type": "list"},
    {"name": "is_stance", "type": "bool"},
    {"name": "granted_maneuvers", "type": "list"},
-   {"name": "rerolls", "type": "list"}
+   {"name": "rerolls", "type": "list"},
+   {"name": "metamagic", "type": "dict"}
   ],
   "drive_types": [
    {"name": "description", "type": "str"}
@@ -160,7 +161,8 @@
    {"name": "text", "type": "str"}, {"name": "spells_known", "type": "dict"},
    {"name": "bab", "type": "int"}, {"name": "fort", "type": "int"}, {"name": "ref", "type": "int"}, {"name": "will", "type": "int"},
    {"name": "caster", "type": "str", "allowed": ["", "mana", "slots"]}, {"name": "mana", "type": "int"},
-   {"name": "cantrip_charge", "type": "str"}
+   {"name": "cantrip_charge", "type": "str"}, {"name": "circle_table", "type": "list"}, {"name": "mana_table", "type": "list"},
+   {"name": "tables_note", "type": "str"}
   ],
   "packs": [
    {"name": "pack_kind", "type": "str", "required": true, "allowed": ["race", "class_level", "class_option", "class_prof"]}, {"name": "entries", "type": "list", "required": true}, {"name": "name_en", "type": "str"},
