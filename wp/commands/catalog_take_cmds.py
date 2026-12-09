@@ -178,6 +178,7 @@ def _spell(ch, entry, cost):
     sp = Spell(ids.make_id(entry["name"], (s.spid for s in ch.spells)), entry["name"], _circle(entry),
                CATALOG + entry["id"], int(cost), classes=tuple(str(c) for c in entry.get("classes", ())),
                text=str(entry.get("description", "")), mana_cost=_mana(entry), damage=_damage(entry),
+               status_block=status_block(entry),
                **{k: str(entry.get(k, "") or "") for k in SPELL_CARD})
     return replace(ch, spells=ch.spells + (sp,))
 
@@ -190,6 +191,15 @@ def _damage(entry):
     """Package 54: the damage components of a catalog spell (a list of dicts) as SpellDamage records."""
     from wp.commands.spell_cmds import damage_component
     return tuple(damage_component(d) for d in entry.get("damage", ()) or ())
+
+
+def status_block(entry):
+    """Package 56: the status block of a catalog spell (a list of dicts) as SpellStatus records (unknown keys
+    dropped: no migrations)."""
+    from wp.model.class_types import SpellStatus
+    keys = set(SpellStatus.__dataclass_fields__)
+    return tuple(SpellStatus(**{k: str(v) for k, v in dict(d).items() if k in keys})
+                 for d in entry.get("status_block", ()) or ())
 
 
 def _mana(entry):

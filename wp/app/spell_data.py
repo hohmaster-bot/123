@@ -150,3 +150,26 @@ def metamagic_offer(session, spid, fid, up):
                       "effect": m.effect if m else ""}
     o["damage"] = damage(session, sp, m) if sp is not None else ()
     return o
+
+
+def status_rows(session, rec):
+    """Package 56: the status block of a spell (a known Spell or a catalog entry): ((index, name, kind, rounds,
+    duration formula, escape DC, text), ...); rounds = the formula on the current sheet for a known spell (None =
+    until ended, or a catalog entry)."""
+    from wp.commands import status_cmds as sc
+    from wp.commands.catalog_take_cmds import status_block
+    if rec is None:
+        return ()
+    block = status_block(rec) if isinstance(rec, dict) else rec.status_block
+    out = []
+    for i, row in enumerate(block):
+        n = None
+        if not isinstance(rec, dict):
+            from wp.rules_data import rules as rd
+            try:
+                with rd.using(session.character):
+                    n = sc.rounds(session.character, row)
+            except Exception:              # a broken formula: no number (the command refuses it with a reason)
+                n = None
+        out.append((i, row.name, row.kind, n, row.rounds, row.escape_dc, row.text))
+    return tuple(out)

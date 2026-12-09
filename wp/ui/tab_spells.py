@@ -26,7 +26,8 @@ NEWLINE = "\n"
 TAKEN_MARK = " " + chr(0x2713)       # a catalog spell the character already has
 ROW_CIRCLE = 1                         # the page rows: (id, circle, name, record)
 REC = 3
-ROW_BUTTONS = ("cast", "metamagic")     # package 54 (owner decision 3): right next to the name; "metamagic" only
+ROW_BUTTONS = ("cast", "metamagic", "status")   # package 54 (owner decision 3): right next to the name; "metamagic" only
+                                       # package 56: "status" only for a spell with a status block
                                        # with a metamagic feat; Edit / Upgrades stay the bottom buttons
 ACTIONS_COL = 1                        # the row buttons right after the name (a narrow block)
 
@@ -34,7 +35,7 @@ ACTIONS_COL = 1                        # the row buttons right after the name (a
 class SpellsPage(Page):
     TAB = "spells"
     COLS = ("name", "actions", "circle", "school", "cost", "damage", "upgrades")
-    ACTIONS = ("cast", "cantrip", "edit_spell", "upgrades", "buy", "add")
+    ACTIONS = ("cast", "cantrip", "edit_spell", "upgrades", "buy", "add", "copy")
     NEEDS_ROW = False
     REMOVABLE = True
     EDITABLE = True
@@ -158,13 +159,14 @@ class SpellsPage(Page):
     def _row_buttons(self, tr, s, out):
         meta = bool(sd.metamagic_feats(s))     # owner: "Esli net metamagii (chert), etoj knopki dazhe ne budet"
         self.row_keys = {}
-        for r, (rid, _c, _n, _rec) in enumerate(out):
+        for r, (rid, _c, _n, rec) in enumerate(out):
             if not rid:
                 continue
             box = QWidget()
             lay = QHBoxLayout(box)
             lay.setContentsMargins(0, 0, 0, 0)
-            keys = tuple(k for k in ROW_BUTTONS if k != "metamagic" or meta)
+            keys = tuple(k for k in ROW_BUTTONS if (k != "metamagic" or meta)
+                         and (k != "status" or bool(getattr(rec, "status_block", ()))))
             self.row_keys[rid] = keys
             for key in keys:
                 b = QPushButton(tr("tabs_page.spells." + key))
@@ -183,6 +185,7 @@ class SpellsPage(Page):
             self.buttons[k].setVisible(known)
         self.buttons["buy"].setVisible(not known)
         self.buttons["add"].setVisible(not known and bool(getattr(s, "editor_mode", False)))
+        self.buttons["copy"].setVisible(True)      # package 56: copy the description (known and catalog rows)
         cant = ui_data.cast_offer(s, circle=0)
         self.buttons["cantrip"].setToolTip(NEWLINE.join(tl.cast_lines(tr, cant)) + self._refusal_line(cant))
         if cant.get("cantrips") is not None:
@@ -207,6 +210,8 @@ class SpellsPage(Page):
         dmg = damage_text(tr, sd.damage(s, rec)) if rec is not None else ""
         if dmg:
             lines.append(tr("tabs_page.spells.damage_line", text=dmg))
+        from wp.ui import spell_status_ui as ssu        # package 56: the statuses of the spell card
+        lines += ssu.tip_lines(tr, sd.status_rows(s, rec))
         if known and rec.upgrades:
             lines.append(tr("tabs_page.spells.upgrades_taken",
                             list=", ".join("%s (%d)" % (u.name, u.slots) for u in rec.upgrades)))
@@ -228,6 +233,11 @@ class SpellsPage(Page):
             return self.cast(rid if rid and int(row[ROW_CIRCLE]) == 0 else "", circle=0)
         if key == "metamagic":
             return self.metamagic(rid) if rid else None
+        if key in ("status", "copy"):              # package 56: the spell statuses menu, the description copy
+            from wp.ui import spell_status_ui as ssu
+            if key == "status":
+                return ssu.status_menu(self, rid) if rid else None
+            return ssu.copy_text(self, row[REC]) if rid else None
         if key == "edit_spell":
             return self.edit_spell(rid) if rid else None
         if key == "upgrades":
