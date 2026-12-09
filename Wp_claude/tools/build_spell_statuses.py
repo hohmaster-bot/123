@@ -221,12 +221,14 @@ def generated(e, words, conds_map=None):
             entry["one_shot"] = one_shot
     row = {"name": name, "kind": kind, "rounds": rounds, "escape_dc": escape_of(e.get("save"), words),
            "status": entry["id"] if entry else _condition(kind, conds, conds_map or {}), "made": AUTO, "text": "%s %s" % (words["mark"], text)}
+    if not row["status"]:
+        del row["status"]                # an empty reference is not stored (the form drops it)
     doubts = list(unsure)
     if rnote:
         doubts.append("duration: " + rnote)
     if kind == "debuff" and conds:
         doubts.append("conditions in the text: " + ", ".join(conds))
-    if not entry and row["status"]:
+    if not entry and row.get("status"):
         doubts.append("effects of the condition status %s" % row["status"])
     elif not entry:
         doubts.append("text only (no unambiguous number)")

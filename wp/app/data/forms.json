@@ -67,7 +67,7 @@
   "catalog.groups": {"columns": [["group", "str"]]},
   "catalog.parents": {"enums": "groups", "columns": [["group", "str"]]},
   "catalog.damage": {"enums": "damage", "dict_rows": true, "columns": [["dice_count", "str"], ["die_size", "int"], ["dice_per", "int"], ["per_levels", "int"], ["dice_cap", "int"], ["flat", "str"], ["damage_type", "str"], ["save", "str"]]},
-  "catalog.status_block": {"enums": "status_block", "dict_rows": true, "columns": [["name", "str"], ["kind", "str"], ["rounds", "str"], ["escape_dc", "str"], ["status", "str"], ["text", "str"]]},
+  "catalog.status_block": {"enums": "status_block", "dict_rows": true, "columns": [["name", "str"], ["kind", "str"], ["rounds", "str"], ["escape_dc", "str"], ["status", "str"], ["text", "str"], ["made", "str"]]},
   "catalog.one_shot": {"enums": "one_shot", "dict_rows": true, "columns": [["resource", "str"], ["amount", "int"]]}
  },
  "forms": {

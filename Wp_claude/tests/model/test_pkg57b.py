@@ -74,7 +74,7 @@ def _color_spray():
     sp = ch.spells[-1]
     t = dispatch(ch, "spell_status", spid=sp.spid, index=0, timer=True).state
     on = next(s for s in t.statuses if s.source == "spell:" + sp.spid)
-    return row["made"], row["kind"], row["status"], row["rounds"], row["escape_dc"] == VOLYA, on.kind, on.effects, on.duration
+    return row["made"], row["kind"], row.get("status", ""), row["rounds"], row["escape_dc"] == VOLYA, on.kind, on.effects, on.duration
 
 
 S.case("color-spray", "Color Spray: hand-made debuff, text only, Will escape, no formula; a timer until ended",

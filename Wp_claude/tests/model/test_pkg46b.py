@@ -103,7 +103,7 @@ def _modules():
 # owner P4: the module list Classic, Godbound, Ranniag (data); the race entries filled from their files (27, 109);
 # All + Ranniag 119; the 6 classes have no module: All modules 6, Godbound 0 (an entry without a module is not found)
 S.case("modules", "module list; race abilities Godbound 27, Ranniag 109; All + Ranniag 119; classes 6, + Godbound 0",
-       (("classic", "godbound", "ranniag"), 27, 109, 119, 6, 0, 0))(_modules)
+       (("classic", "psionics", "godbound", "ranniag"), 27, 109, 119, 6, 0, 0))(_modules)
 
 
 def _packs():
@@ -114,7 +114,7 @@ def _packs():
 # owner P4: packs have the module field: the 12 race packs carry theirs (9 Ranniag, 3 Godbound); the 42 class packs
 # have none (hidden by a module choice); all 54 (package 49: 12 professionalism packs, the old option pack gone)
 S.case("packs-module", "the Ready packs tab: module filter; 54 packs; Ranniag 9, Godbound 3, Classic 0",
-       ({"module": ("classic", "godbound", "ranniag")}, 54, 9, 3, 0))(_packs)
+       ({"module": ("classic", "psionics", "godbound", "ranniag")}, 54, 9, 3, 0))(_packs)
 
 
 def _user():
@@ -129,8 +129,8 @@ def _user():
 # a user feat with the module Classic: found by Classic (1); All modules: the 5 shipped feats + 1 = 6; All tab + Classic
 # 1 + the 2905 classic spells (package 53) = 2906; package 54: + the 9 classic metamagic feats: Classic feats 10,
 # all feats 6 + 9 = 15, All + Classic 2915
-S.case("user-classic", "a user feat of the module Classic: Classic 1 + 9 metamagic = 10; all feats 16 (package 55: + Gramotnost'); All tab + Classic 2915 (+ spells); package 56: + 9 classic statuses = 2924",
-       (True, 10, 16, 2924))(_user)
+S.case("user-classic", "a user feat of the module Classic: Classic 1 + 9 metamagic = 10; all feats 16 (package 55: + Gramotnost'); All tab + Classic 2915 (+ spells); package 56: + 9 classic statuses = 2924; package 57: + 5 OGL conditions + 2 hand-made spell statuses + 33 tool statuses = 2964 (the psionic powers are the module psionics)",
+       (True, 10, 16, 2964))(_user)
 
 
 def _form():
@@ -142,7 +142,7 @@ def _form():
 # owner P4: "The edit forms get the module field": a chooser of "" (no module) + the module list; trainings keep their
 # own (required) module line once
 S.case("form", "the entry form has the module chooser ('', classic, godbound, ranniag); trainings: one module field",
-       (("", "classic", "godbound", "ranniag"), 1))(_form)
+       (("", "classic", "psionics", "godbound", "ranniag"), 1))(_form)
 
 if __name__ == "__main__":
     sys.exit(S.run())

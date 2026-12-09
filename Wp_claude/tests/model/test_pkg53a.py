@@ -162,8 +162,8 @@ def _import():
     return len(SPELLS), len(classic), circles, SPELLS["fireball"]["circle"], SPELLS["wish"]["circle"]
 
 
-S.case("import", "the spell catalog: 2907 entries, 2905 classic, circles 0-9; Fireball 3, Wish 9",
-       (2907, 2905, list(range(10)), 3, 9))(_import)
+S.case("import", "the spell catalog: 2907 entries, 2905 classic, circles 0-9; Fireball 3, Wish 9; package 57: + 287 psionic powers = 3194",
+       (3194, 2905, list(range(10)), 3, 9))(_import)
 
 if __name__ == "__main__":
     sys.exit(S.run())

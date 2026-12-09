@@ -789,7 +789,9 @@ sources), plus the STATUS CATALOG, plus the owner's own saved source (for exampl
 - A status of the catalog is applied to oneself with the duration ENTERED BY HAND (0 = its own duration); applied
   again it gets the new rounds (no second copy). "Просто таймер": the rounds and the text only, no effect on the sheet.
 - "Сохранить как источник...": the status (or an inactive copy of a catalog entry) goes to an own source of the
-  player; own sources live in the character file (Q405).
+  player. Own sources live in the CATALOG shared by all characters [OWNER, Q405 answer, package 57]: a user catalog
+  file of the status kind (catalogs/statuses.json, the entry field own_source = the source name); a character whose
+  status names an own source missing from the catalog is opened with a warning (never blocked).
 - The hover of every row: the source, buff / debuff / timer, the state and the rounds left, the escape DC, the
   aftermath, the effect text and the effect lines.
 - A status has: kind (buff / debuff / timer), escape DC (a text: an ability or a number; shown, never rolled), a
@@ -807,7 +809,14 @@ of the status / consumable ("после окончания: статус X"), wi
 - A consumable (Разгрузка) may name an aftermath: it comes when the status of the use ends; a consumable without a
   status gets it right after the use.
 - Example (owner): rage +4 Str, +2 temp HP once at activation, -2 AC, 6 rounds; started in round 1 it ends at the
-  start of round 7; then "Утомлён" (catalog seed: -2 Str, -2 Dex, until ended by hand: Q404).
+  start of round 7; then "Утомлён" (catalog seed: -2 Str, -2 Dex) for 12 rounds (below). The example numbers are
+  FIXED (the real rage scales with level): the player corrects them at level-up.
+- Duration of the aftermath [OWNER, Q404 answer, package 57]: "the AFTERMATH duration = TWICE the number of rounds the
+  source status ACTUALLY lasted (rage lasted 6 rounds -> Утомлён 12 rounds; rage ended by hand after 3 rounds -> 6)".
+  Every active status counts the rounds it ran (the zero-initiative tick; an interrupted status counts the rounds it
+  did run; switched on again it counts from 0). The status names the duration rule of its aftermath: its own duration
+  (default), N rounds, until ended by hand, or "× прошедших раундов" (a factor; 0 = the rule constant
+  tick.aftermath_lasted_factor = 2; the rage example: × 2). 0 rounds ran × a factor = 0 rounds: no aftermath (Q412).
 
 #### Spell status block [OWNER 2026-12-08, package 56]
 Owner words: "A SPELL carries its status block in its OWN card: name, text, buff / debuff, duration formula (like the
@@ -3144,6 +3153,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | training.feat_default_cost | 200 | training | feat price when the author gives none |
 | new.hit_die | 8 | HP | hit die of a new character (and its level-1 HP) |
 | new.reactions | 1 | reactions | reactions of a new character |
+| tick.aftermath_lasted_factor | 2 | factor | package 57 (owner Q404): an aftermath of the rule lasted runs this many times the rounds its status ran (rage 6 rounds -> fatigue 12) when the status names no factor |
 | tick.max_order_items | 6 | items | all orders of the tick's balance items are tried up to this many (then greedy) |
 | hands.default_shield_side | "left" | hand | a shield taken up without a side goes to this hand (ac_zones.md: shield in the LEFT hand) |
 | hands.default_weapon_sides | ["right", "left"] | hands | an item other than a shield goes to the first free hand of this list (assumption Q160) |

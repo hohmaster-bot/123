@@ -7,6 +7,10 @@
    "name": "Classic"
   },
   {
+   "id": "psionics",
+   "name": "Psionics (SRD 3.5, OGL)"
+  },
+  {
    "id": "godbound",
    "name": "Godbound"
   },

@@ -2,7 +2,7 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (878)
+## Нет в ru.json (920)
 
 ### catalog (121)
 - `catalog.field.ability_id`
@@ -395,7 +395,7 @@
 - `resource.ov`
 - `resource.training`
 
-### rules (323)
+### rules (325)
 - `rules.ability.mod_base`
 - `rules.ability.mod_base.desc`
 - `rules.ability.mod_divisor`
@@ -593,6 +593,8 @@
 - `rules.spirit.base.desc`
 - `rules.spirit.per_cha`
 - `rules.spirit.per_cha.desc`
+- `rules.tick.aftermath_lasted_factor`
+- `rules.tick.aftermath_lasted_factor.desc`
 - `rules.tick.max_order_items`
 - `rules.tick.max_order_items.desc`
 - `rules.training.ability_step`
@@ -885,11 +887,51 @@
 ### slot (1)
 - `slot.hands`
 
-### status (4)
+### status (44)
 - `status.bleeding`
+- `status.blinded`
 - `status.cursed_darkness`
+- `status.dazzled`
 - `status.ki_aura`
+- `status.mage_armor`
 - `status.rage`
+- `status.shaken`
+- `status.shield_spell`
+- `status.sickened`
+- `status.spellauto_ablative_barrier`
+- `status.spellauto_allied_cloak`
+- `status.spellauto_bear_s_endurance`
+- `status.spellauto_blood_armor`
+- `status.spellauto_bull_s_strength`
+- `status.spellauto_cat_s_grace`
+- `status.spellauto_celestial_companion`
+- `status.spellauto_delusional_pride`
+- `status.spellauto_desecrate`
+- `status.spellauto_eagle_s_splendor`
+- `status.spellauto_enlarge_person`
+- `status.spellauto_ferment`
+- `status.spellauto_fox_s_cunning`
+- `status.spellauto_haunting_choir`
+- `status.spellauto_heckle`
+- `status.spellauto_heroism`
+- `status.spellauto_inflict_pain`
+- `status.spellauto_ironbeard`
+- `status.spellauto_mental_barrier_i`
+- `status.spellauto_orchid_s_drop`
+- `status.spellauto_owl_s_wisdom`
+- `status.spellauto_perfect_placement`
+- `status.spellauto_pesh_vigor`
+- `status.spellauto_pup_shape`
+- `status.spellauto_rage`
+- `status.spellauto_reduce_person`
+- `status.spellauto_resistance`
+- `status.spellauto_retribution`
+- `status.spellauto_shield_companion`
+- `status.spellauto_shield_other`
+- `status.spellauto_stunning_barrier`
+- `status.spellauto_unliving_rage`
+- `status.spellauto_unprepared_combatant`
+- `status.stunned`
 
 ### theme (3)
 - `theme.dark`
@@ -906,7 +948,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (690)
+## Нет в en.json (732)
 
 ### catalog (121)
 - `catalog.field.ability_id`
@@ -1066,7 +1108,7 @@
 - `panel.training`
 - `panel.training.desc`
 
-### rules (323)
+### rules (325)
 - `rules.ability.mod_base`
 - `rules.ability.mod_base.desc`
 - `rules.ability.mod_divisor`
@@ -1264,6 +1306,8 @@
 - `rules.spirit.base.desc`
 - `rules.spirit.per_cha`
 - `rules.spirit.per_cha.desc`
+- `rules.tick.aftermath_lasted_factor`
+- `rules.tick.aftermath_lasted_factor.desc`
 - `rules.tick.max_order_items`
 - `rules.tick.max_order_items.desc`
 - `rules.training.ability_step`
@@ -1600,8 +1644,48 @@
 - `skill.survival`
 - `skill.weapon_tricks`
 
-### status (1)
+### status (41)
 - `status.bleeding`
+- `status.blinded`
+- `status.dazzled`
+- `status.mage_armor`
+- `status.shaken`
+- `status.shield_spell`
+- `status.sickened`
+- `status.spellauto_ablative_barrier`
+- `status.spellauto_allied_cloak`
+- `status.spellauto_bear_s_endurance`
+- `status.spellauto_blood_armor`
+- `status.spellauto_bull_s_strength`
+- `status.spellauto_cat_s_grace`
+- `status.spellauto_celestial_companion`
+- `status.spellauto_delusional_pride`
+- `status.spellauto_desecrate`
+- `status.spellauto_eagle_s_splendor`
+- `status.spellauto_enlarge_person`
+- `status.spellauto_ferment`
+- `status.spellauto_fox_s_cunning`
+- `status.spellauto_haunting_choir`
+- `status.spellauto_heckle`
+- `status.spellauto_heroism`
+- `status.spellauto_inflict_pain`
+- `status.spellauto_ironbeard`
+- `status.spellauto_mental_barrier_i`
+- `status.spellauto_orchid_s_drop`
+- `status.spellauto_owl_s_wisdom`
+- `status.spellauto_perfect_placement`
+- `status.spellauto_pesh_vigor`
+- `status.spellauto_pup_shape`
+- `status.spellauto_rage`
+- `status.spellauto_reduce_person`
+- `status.spellauto_resistance`
+- `status.spellauto_retribution`
+- `status.spellauto_shield_companion`
+- `status.spellauto_shield_other`
+- `status.spellauto_stunning_barrier`
+- `status.spellauto_unliving_rage`
+- `status.spellauto_unprepared_combatant`
+- `status.stunned`
 
 ### theme (3)
 - `theme.dark`
@@ -1616,7 +1700,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (1201)
+## Лишние ключи (нигде не нужны) (1220)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1635,9 +1719,15 @@
 - `ac_variant.melee_parry`
 - `ac_variant.ranged`
 - `ac_variant.with_dex`
+- `actives.ask.fail_margin`
+- `actives.ask.vuln_bonus`
 - `actives.ask.vulnerabilities`
+- `actives.asked.fail_margin`
+- `actives.asked.vuln_bonus`
 - `actives.asked.vulnerabilities`
 - `actives.charges`
+- `actives.launch.fail_margin`
+- `actives.launch.vuln_bonus`
 - `actives.launch.vulnerabilities`
 - `cast.cantrips`
 - `cast.circle`
@@ -1657,8 +1747,13 @@
 - `cast.title`
 - `catalog_module.classic`
 - `catalog_module.godbound`
+- `catalog_module.psionics`
 - `catalog_module.ranniag`
 - `catalog_source.user`
+- `choice.aftermath_rule.`
+- `choice.aftermath_rule.lasted`
+- `choice.aftermath_rule.rounds`
+- `choice.aftermath_rule.until_ended`
 - `choice.caster.mana`
 - `choice.caster.slots`
 - `choice.size.large`
@@ -1841,6 +1936,8 @@
 - `form.field.action`
 - `form.field.aftermath`
 - `form.field.aftermath_ask`
+- `form.field.aftermath_n`
+- `form.field.aftermath_rule`
 - `form.field.amount`
 - `form.field.area`
 - `form.field.armor`
@@ -1921,6 +2018,7 @@
 - `form.field.languages`
 - `form.field.level`
 - `form.field.levels`
+- `form.field.made`
 - `form.field.mana`
 - `form.field.mana_cost`
 - `form.field.max`
@@ -2451,6 +2549,7 @@
 - `status_window.kind.debuff`
 - `status_window.kind.none`
 - `status_window.kind.timer`
+- `status_window.own_source_missing`
 - `status_window.place.entry`
 - `status_window.place.spell`
 - `status_window.place.spell_entry`
@@ -2475,9 +2574,13 @@
 - `status_window.summary`
 - `status_window.tip.aftermath`
 - `status_window.tip.aftermath_ask`
+- `status_window.tip.aftermath_rule.lasted`
+- `status_window.tip.aftermath_rule.rounds`
+- `status_window.tip.aftermath_rule.until_ended`
 - `status_window.tip.effects`
 - `status_window.tip.escape`
 - `status_window.tip.kind`
+- `status_window.tip.lasted`
 - `status_window.tip.source`
 - `status_window.tip.state`
 - `status_window.tip.timer`

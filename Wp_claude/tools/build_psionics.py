@@ -3,7 +3,7 @@ License 1.0a; its Product Identity list names no psionic power) as catalog spell
     python Wp_claude/tools/build_psionics.py              (download the four SRD power pages)
     python Wp_claude/tools/build_psionics.py --dir PATH   (local copies psionicPowersAtoC.html ... QtoW.html)
 Source: the HTML SRD v3.5 (wp/catalog/data/spells/SOURCE.md names the mirror and the date). Output:
-wp/catalog/data/spells/psionic.json (kind spells, module classic, English texts; Russian later).
+wp/catalog/data/spells/psionic.json (kind spells, module psionics, English texts; Russian later).
 - school = the DISCIPLINE line of the power ("Telepathy [Mind-Affecting]"); the field discipline = its first word
   (clairsentience, metacreativity, psychokinesis, psychometabolism, psychoportation, telepathy);
 - levels = the Level line ("Psion/wilder 3, psychic warrior 3"; a specialist "Telepath 2" = the psion of that
@@ -80,7 +80,7 @@ def entry(name, block, taken):
     m = re.match(r"\s*(?:<span[^>]*>(.*?)</span>|([^<]+)<br)", body, re.S)
     school = text_of(m.group(1) or m.group(2)) if m else ""
     first = school.split(" ")[0].lower() if school else ""
-    e = {"name": name, "module": "classic", "school": school,
+    e = {"name": name, "module": "psionics", "school": school,
          "discipline": next((d for d in DISCIPLINES if d[:9] == first[:9]), first)}   # "Psychokinetic" (SRD typo)
     for label, key in FIELDS:
         f = re.search(r"<(?:b|span style=\"font-weight: bold;\")>\s*%s:\s*</(?:b|span)>(.*?)<br" % re.escape(label),
