@@ -240,7 +240,7 @@ S.case("w-samples", "pkg 18 [OWNER]: shipped weapon (except unarmed), armor, ite
     lambda: [(k, e["id"]) for k in ("weapons", "armor_shields", "items", "spells", "statuses")
              for e in cs.load_shipped(k).entries if not e.get("sample") and e["id"] != "unarmed_combat"
              and not e["id"].startswith("volsh_tower_")      # package 49: the tower base buffs are class data
-             and e.get("module") != "classic"])              # package 53: the classic spell database (owner)
+             and e.get("module") not in ("classic", "psionics")])   # package 53: the classic spell database (owner); 57: psionics
 S.case("w-armor-sets", "catalog.md: the two armor sets keep their rows: set_1 8, set_2 15; moss garment AC 1 hardness 3",
        (8, 15, 1, 3))(lambda: (lambda s: (len(s["set_1"].rows), len(s["set_2"].rows), s["set_1"].row("moss_garment").ac_bonus,
                                           s["set_1"].row("moss_garment").hardness))(arm.load_sets()))

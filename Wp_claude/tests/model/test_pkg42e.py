@@ -68,7 +68,7 @@ def _other_kinds():
 
 # package 46 P3: a kind without its own filters gets the default ones (catalog_filters.json: module, the module list)
 S.case("kinds", "a kind without its own filters: the default module filter (the module list), the rows unchanged",
-       ({"module": ("classic", "godbound", "ranniag")}, True))(_other_kinds)
+       ({"module": ("classic", "psionics", "godbound", "ranniag")}, True))(_other_kinds)
 
 
 def _rows():
