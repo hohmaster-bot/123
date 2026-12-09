@@ -14,7 +14,7 @@ Rules (RULES/catalog.md "Spell statuses by the tool"):
   entangled ...) or a penalty -> debuff; else a lasting "+N ... bonus" -> buff; else no block.
 - rounds: the duration line -> a formula in rounds ("1 round/level" -> "level", "1 min./level" -> "10 * level",
   "1 hour/level" -> "600 * level"); dice, "see text", concentration, "until discharged" -> uncertain.
-- escape DC: the saving throw line ("Will negates" -> "Voля, KS zaklinaniya" in Russian); harmless / none -> "".
+- escape DC: the saving throw line ("Will negates" -> "Volya, KS zaklinaniya" in Russian); harmless / none -> "".
 - effects ONLY for "+N <type> bonus on|to <targets>" (or "-N penalty") whose every target is AC / a save / attack
   rolls / an ability score and whose sentence has no condition ("against", "per", "for every", "caster level" ...);
   a fixed "N temporary hit points" -> the one-time part. Anything else: the text only, NO effects.
@@ -280,7 +280,7 @@ def build(spells, words, conds_map=None):
 def review_text(lines, counts):
     out = ["# Spell statuses made by the tool: review list (package 57)", "",
            "Made by `python Wp_claude/tools/build_spell_statuses.py` from the OGL English text (circles 0-%d). Every "
-           "row is marked \"авто, проверить\" in the catalog. Check the kind, the rounds and the effects; a row you "
+           "row is marked \"\u0430\u0432\u0442\u043e, \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c\" in the catalog. Check the kind, the rounds and the effects; a row you "
            "fix by hand: set its field made to \"hand\" (the tool then never overwrites it)." % MAX_CIRCLE, "",
            "Counts: buff %(buff)d, debuff %(debuff)d, with effects %(effects)d, hand-made kept %(kept)d, "
            "no status %(none)d." % counts, "",

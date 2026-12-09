@@ -29,8 +29,8 @@ from wp.model import derived_view as dv  # noqa: E402
 S = Suite("test_p57")
 TMP = tempfile.mkdtemp(prefix="wp_p57_")
 STATUSES = {e["id"]: e for e in cs.load_shipped("statuses").entries}
-ALLIES = "Союзники"
-RAGE = "Ярость (пример)"
+ALLIES = "\u0421\u043e\u044e\u0437\u043d\u0438\u043a\u0438"
+RAGE = "\u042f\u0440\u043e\u0441\u0442\u044c (\u043f\u0440\u0438\u043c\u0435\u0440)"
 
 
 def session(tag, name, ch=None):
@@ -81,10 +81,10 @@ S.case("second-character", "another character sees Soyuzniki with the entry; app
 def _catalog_row():
     s = session("c", "third")
     row = next(r for r in sw.rows(s, sw.CATALOG) if r.name == STATUSES["shaken"]["name"])
-    res = sw.save_as_source(s, row, "Враги")
-    e = next(x for x in user_file() if x.get("own_source") == "Враги")
+    res = sw.save_as_source(s, row, "\u0412\u0440\u0430\u0433\u0438")
+    e = next(x for x in user_file() if x.get("own_source") == "\u0412\u0440\u0430\u0433\u0438")
     return res.ok, e["name"], len(s.character.statuses) == len(ck.hero().statuses), [r.place for r in sw.rows(
-        s, sw.GROUP + "Враги")]
+        s, sw.GROUP + "\u0412\u0440\u0430\u0433\u0438")]
 
 
 S.case("catalog-row", "a catalog row saved as a source: copied with own_source, no sheet copy",
@@ -95,7 +95,7 @@ def _missing():
     s = session("d", "fourth")
     s.dispatch("apply_status", entry=STATUSES["shaken"], ticks=3)
     st = next(x for x in s.character.statuses if x.source == "catalog:shaken")
-    s.dispatch("set_status_group", sid=st.sid, group="Нет такого")
+    s.dispatch("set_status_group", sid=st.sid, group="\u041d\u0435\u0442 \u0442\u0430\u043a\u043e\u0433\u043e")
     s.save()
     again = Session(s.characters_dir, os.path.join(TMP, "user"))
     again.open("fourth")
@@ -109,7 +109,7 @@ def _missing():
 
 
 S.case("missing", "a missing own source: the character opens with one reminder naming it; a known one: none",
-       (True, (("status_window.own_source_missing", ("Нет такого",)),), ()))(
+       (True, (("status_window.own_source_missing", ("\u041d\u0435\u0442 \u0442\u0430\u043a\u043e\u0433\u043e",)),), ()))(
     _missing)
 
 

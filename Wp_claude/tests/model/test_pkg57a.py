@@ -24,8 +24,8 @@ from wp.model import derived_view as dv  # noqa: E402
 
 S = Suite("test_pkg57a")
 STATUSES = {e["id"]: e for e in cs.load_shipped("statuses").entries}
-RAGE = "Ярость (пример)"
-TIRED = "Утомлён"
+RAGE = "\u042f\u0440\u043e\u0441\u0442\u044c (\u043f\u0440\u0438\u043c\u0435\u0440)"
+TIRED = "\u0423\u0442\u043e\u043c\u043b\u0451\u043d"
 
 
 def st(ch, name):
@@ -44,7 +44,7 @@ def rage(**kw):
 
 def _example():
     e = STATUSES["rage_example"]
-    return e["aftermath_rule"], e["aftermath_n"], "ФИКСИРОВАННЫЕ" in e["text"]
+    return e["aftermath_rule"], e["aftermath_n"], "\u0424\u0418\u041a\u0421\u0418\u0420\u041e\u0412\u0410\u041d\u041d\u042b\u0415" in e["text"]
 
 
 S.case("example-data", "the rage example: rule lasted, factor 2; the text says the numbers are FIXED",

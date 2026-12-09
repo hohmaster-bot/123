@@ -32,7 +32,7 @@ SPELLS = {e["id"]: e for e in cs.load_shipped("spells").entries}
 BY_NAME = {e["name"]: e for e in cs.load_shipped("spells").entries}
 WORDS = bss.load(bss.WORDS)
 FILE = bss.load(bss.SPELLS)
-VOLYA = "Воля, КС заклинания"
+VOLYA = "\u0412\u043e\u043b\u044f, \u041a\u0421 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u044f"
 
 
 def _spell(level, name):
@@ -90,7 +90,7 @@ def _bulls():
 
 
 S.case("bulls-strength", "tool: Bull's Strength auto, marked, Russian name; level 5 -> 50 rounds, Str 10 -> 14",
-       ("auto", True, "Сила быка", 50, 10, 14))(_bulls)
+       ("auto", True, "\u0421\u0438\u043b\u0430 \u0431\u044b\u043a\u0430", 50, 10, 14))(_bulls)
 
 
 def _none():

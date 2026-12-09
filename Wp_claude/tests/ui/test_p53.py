@@ -182,9 +182,9 @@ def _catalog():
 
 
 # Fireball circle 3: (20 + 90) // 2 = 55 (Klementin has the book) - 2 (familiar) = 53
-S.case("catalog", "All: 2907 spells; search fireball -> 3 rows (Fireball 3, Controlled 4, Delayed Blast 7); Buy 53; "
+S.case("catalog", "All: 2907 spells (package 57: + 287 psionic powers = 3194); search fireball -> 3 rows (Fireball 3, Controlled 4, Delayed Blast 7); Buy 53; "
        "Add only in the editor mode",
-       (2907, [("fireball", 3), ("controlled_fireball", 4), ("delayed_blast_fireball", 7)], False, ("Fireball", 3, 53, "catalog:fireball"), True))(_catalog)
+       (3194, [("fireball", 3), ("controlled_fireball", 4), ("delayed_blast_fireball", 7)], False, ("Fireball", 3, 53, "catalog:fireball"), True))(_catalog)
 
 
 def _shot():
