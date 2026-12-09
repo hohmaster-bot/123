@@ -94,6 +94,21 @@ class QualificationAbility:
 
 
 @dataclass(frozen=True)
+class SpellStatus:
+    """Package 56 (owner 2026-12-08): one status of the status block of a spell card ("name, text, buff / debuff,
+    duration formula (like the damage formula, e.g. caster level rounds), escape DC (an ability or a number, can differ
+    per status)"). A buff is put on oneself for the rounds the formula gives (spell_status); a debuff is on enemies:
+    the player may add it as a timer only (no effects, the rounds and the text). status: a status catalog id whose
+    effects and one-time part a buff gives ("" = the text only)."""
+    name: str = ""
+    text: str = ""
+    kind: str = "buff"                 # "buff" / "debuff"
+    rounds: str = ""                   # formula of rounds (wp/core/formula.py, e.g. "level"); "" = until ended
+    escape_dc: str = ""                # text: an ability ("Sila") or a number ("15"); shown, never rolled
+    status: str = ""                   # a status catalog id (effects of a buff on oneself)
+
+
+@dataclass(frozen=True)
 class SpellDamage:
     dice_count: str = "0"              # formula (wp/core/formula.py), may use level, e.g. "level / 2"
     die_size: int = 6

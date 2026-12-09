@@ -8,4 +8,4 @@ from wp.commands import (pack_cmds, remove_cmds, attack_cmds, combat_cmds, gear_
                          usage_cmds, edit_cmds, notebook_cmds, settings_char_cmds, reaction_cmds, doll_cmds, class_cmds, action_cmds, xp_cmds, drive_cmds, screen_cmds, source_cmds, trigger_cmds, race_cmds,
                          catalog_training_cmds, comfort_cmds, reroll_cmds,
                          effect_cmds, catalog_take_cmds, mechanics_cmds, summon_cmds, active_cmds,
-                         container_cmds)  # (register)
+                         container_cmds, status_cmds)  # (register)

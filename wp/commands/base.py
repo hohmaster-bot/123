@@ -79,6 +79,15 @@ def _fire_events(before, result, cmd):
     return result if state is result.state else replace(result, state=state)
 
 
+def _aftermath(before, result):
+    """Package 56 (owner 2026-12-08): a status that ended in this command applies or asks its aftermath."""
+    from wp.model import aftermath
+    state, done = aftermath.after_end(before, result.state)
+    if not done:
+        return result
+    return replace(result, state=state, info=dict(result.info, aftermath=done))
+
+
 def _track_morale(result):
     """Package 38 (owner decision 5): after a changing command in combat the stored peak follows |morale|."""
     if CHANGED not in result.events or not hasattr(result.state, "combat_morale_peak"):
@@ -115,6 +124,7 @@ def dispatch(ch, cmd, listeners=(), /, **params):
         raise CommandError("the result of %s does not fit the character: %s" % (cmd, bad), WRONG_TYPE, command=cmd,
                            values=(bad,))
     result = _fire_events(ch, result, cmd)   # package 36 (decision 6): event triggers become reminder notes
+    result = _aftermath(ch, result)          # package 56: the aftermath of every status this command ended
     result = _track_morale(result)           # package 38: the largest |morale| of the combat (comfort per fight)
     if CHANGED in result.events and result.state == ch:
         result = replace(result, events=tuple(e for e in result.events if e != CHANGED))   # no-op: not logged (F7)

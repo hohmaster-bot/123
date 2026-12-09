@@ -37,6 +37,11 @@ class Entry:
     manageable: bool = False           # True only for kind "status" (the status commands act on it)
     effects: Tuple[Effect, ...] = ()   # the entry's effects (statuses, injuries: package 14 D)
     per_tick_dice: str = ""            # damage dice rolled at every tick (package 44 P3), shown on the status hover
+    status_kind: str = ""              # package 56: buff / debuff / timer
+    escape_dc: str = ""                # package 56: the escape DC text
+    aftermath: str = ""                # package 56: the status applied after the end ("" = none)
+    aftermath_ask: bool = False
+    own_source: str = ""               # package 56: the player's own source of the status window
 
 
 @dataclass(frozen=True)
@@ -50,7 +55,8 @@ def _status_entry(s):
                  remaining=s.remaining, full_ticks=s.full_ticks,
                  charges=(s.charges.current, s.charges.max) if s.charges is not None else None,
                  hidden=s.hidden, favorite=s.favorite, condition_tag=s.condition_tag, manageable=True,
-                 effects=s.effects, note=s.note, per_tick_dice=s.per_tick_dice)
+                 effects=s.effects, note=s.note, per_tick_dice=s.per_tick_dice, status_kind=s.kind, escape_dc=s.escape_dc,
+                 aftermath=s.aftermath, aftermath_ask=s.aftermath_ask, own_source=s.own_source)
 
 
 def _injury_entries(ch):

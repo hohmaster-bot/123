@@ -34,6 +34,9 @@ INSTANT = "instant"
 
 TEMP_HP = "temp_hp"
 
+BUFF, DEBUFF, TIMER = "buff", "debuff", "timer"     # package 56: Status.kind ("" = not said)
+KINDS = ("", BUFF, DEBUFF, TIMER)
+
 
 OVERLOAD = "overload"      # value source: the current overload number
 STAT_MOD = "stat_mod:"     # context key prefix: "stat_mod:str" = the CURRENT Str modifier
@@ -154,6 +157,12 @@ class Status:
     held_kept: bool = True
     tags: Tuple[str, ...] = ()         # package 38: free tags ("bleeding"): the condition status_tag:<tag>
     refresh_on_reuse: bool = False     # package 44 (Q286): used again while active -> the full duration again, no stack
+    # package 56 (owner 2026-12-08, the status window): what kind of status, the escape DC, the aftermath, own source
+    kind: str = ""                     # "" / "buff" / "debuff" / "timer" ("prosto tajmer": no effects, rounds only)
+    escape_dc: str = ""                # text: an ability ("Sila") or a number / formula ("15"); shown, never rolled
+    aftermath: str = ""                # a status id applied when this one ENDS (by the tick or by hand); "" = none
+    aftermath_ask: bool = False        # False = applied automatically; True = a reminder with an "apply" button
+    own_source: str = ""               # the player's own saved source of the status window ("Soyuzniki"); "" = none
 
     def __post_init__(self):
         freeze_fields(self, ("per_tick_restore",))     # read-only (package 16 A7)
@@ -177,10 +186,10 @@ def is_effective(status):
 
 def bonuses_from(statuses, context=None):
     """Typed bonuses of every effective status (feed into bonuses.total).
-    context: values effects may read, e.g. {OVERLOAD: 3}."""
+    context: values effects may read, e.g. {OVERLOAD: 3}. A timer-only status (package 56) gives nothing."""
     out = []
     for s in statuses:
-        if is_effective(s):
+        if is_effective(s) and s.kind != TIMER:
             ctx = _Stacks(context, max(1, s.stacks))
             out.extend(e.as_bonus(s.name, ctx) for e in s.effects)
     return tuple(out)

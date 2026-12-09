@@ -5173,7 +5173,17 @@
    "save": "Reflex partial; see text",
    "sr": "no",
    "book": "PFRPG Core",
-   "area": "plants in a 40-ft.-radius spread"
+   "area": "plants in a 40-ft.-radius spread",
+   "status_block": [
+    {
+     "name": "Запутан",
+     "kind": "debuff",
+     "rounds": "10 * level",
+     "escape_dc": "Сила или Мастер побега, КС заклинания",
+     "status": "entangled",
+     "text": "Дебафф на врагов (OGL Entangle): -2 к атаке, -4 к Ловкости, движение вдвое медленнее; освободиться: Сила или Мастер побега против КС заклинания. 1 минута (10 раундов) на уровень."
+    }
+   ]
   },
   {
    "id": "enthrall",
@@ -7076,7 +7086,17 @@
    "save": "Fortitude negates (harmless)",
    "sr": "yes (harmless)",
    "book": "PFRPG Core",
-   "area": ""
+   "area": "",
+   "status_block": [
+    {
+     "name": "Ускорение",
+     "kind": "buff",
+     "rounds": "level",
+     "escape_dc": "",
+     "status": "haste",
+     "text": "Бафф (OGL Haste): +1 к атаке, +1 уклонения к КБ и Рефлексу, +30 фт. скорости; 1 раунд на уровень заклинателя."
+    }
+   ]
   },
   {
    "id": "heal",
@@ -13626,7 +13646,17 @@
    "save": "Will negates",
    "sr": "yes",
    "book": "PFRPG Core",
-   "area": ""
+   "area": "",
+   "status_block": [
+    {
+     "name": "Замедление",
+     "kind": "debuff",
+     "rounds": "level",
+     "escape_dc": "Воля, КС заклинания",
+     "status": "slowed",
+     "text": "Дебафф на врагов (OGL Slow): одно стандартное действие или действие движения за раунд, -1 к атаке, КБ и Рефлексу, скорость вдвое меньше. 1 раунд на уровень."
+    }
+   ]
   },
   {
    "id": "snare",

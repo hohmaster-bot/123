@@ -1,0 +1,203 @@
+{
+ "kind": "statuses",
+ "format": 1,
+ "title": "Statuses: conditions (Pathfinder 1e, OGL; package 56 seed)",
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "licence": "Open Game License 1.0a (Open Game Content): the condition names and numbers of the Pathfinder Roleplaying Game Core Rulebook",
+  "seed": "семя, автор заполнит (package 56): only the numbers of the OGL text; the duration is typed when applied"
+ },
+ "source": {
+  "id": "classic",
+  "name": "Pathfinder 1e (OGL)",
+  "name_i18n": {
+   "en": "Pathfinder 1e (OGL)"
+  }
+ },
+ "entries": [
+  {
+   "id": "flanked",
+   "name": "Фланкирован",
+   "name_en": "Flanked",
+   "sample": true,
+   "module": "classic",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, фланкирование): противники, которые фланкируют вас, получают +2 к броскам атаки по вам. Чисел вашего листа не меняет (бонус у атакующих)."
+  },
+  {
+   "id": "haste",
+   "name": "Ускорение",
+   "name_en": "Haste",
+   "sample": true,
+   "module": "classic",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "note": "Ускорение"
+    },
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "dodge",
+     "note": "Ускорение"
+    },
+    {
+     "target": "save:ref",
+     "value": 1,
+     "note": "Ускорение: в OGL бонус уклонения; здесь уклонение только для КБ, поэтому без типа (Q402)"
+    },
+    {
+     "target": "speed",
+     "value": 30,
+     "btype": "enhancement",
+     "note": "Ускорение: не больше удвоенной скорости"
+    }
+   ],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, заклинание Haste): +1 к броскам атаки, +1 бонус уклонения к КБ и к спасброскам Рефлекса, +30 фт. к скорости (не больше удвоенной скорости); при полной атаке одна дополнительная атака с полным бонусом. Не складывается с другими эффектами ускорения."
+  },
+  {
+   "id": "entangled",
+   "name": "Запутан",
+   "name_en": "Entangled",
+   "sample": true,
+   "module": "classic",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "note": "Запутан"
+    },
+    {
+     "target": "stat:dex",
+     "value": -4,
+     "note": "Запутан"
+    }
+   ],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Entangled): -2 к броскам атаки, -4 к Ловкости; движется со скоростью вдвое меньше, не может бегать и делать рывок; для заклинания нужна проверка концентрации (КС 15 + круг заклинания)."
+  },
+  {
+   "id": "fatigued",
+   "name": "Утомлён",
+   "name_en": "Fatigued",
+   "sample": true,
+   "module": "classic",
+   "kind": "debuff",
+   "duration": "infinite",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": -2,
+     "note": "Утомлён"
+    },
+    {
+     "target": "stat:dex",
+     "value": -2,
+     "note": "Утомлён"
+    }
+   ],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Fatigued): -2 к Силе и Ловкости; не может бегать и делать рывок. Ещё одно утомление делает измождённым. Длится, пока не закончат вручную (отдых)."
+  },
+  {
+   "id": "frightened",
+   "name": "Испуган",
+   "name_en": "Frightened",
+   "sample": true,
+   "module": "classic",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "note": "Испуган"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "note": "Испуган"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "note": "Испуган"
+    }
+   ],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Frightened): -2 к броскам атаки, спасброскам, проверкам навыков и характеристик; бежит от источника страха."
+  },
+  {
+   "id": "dazed",
+   "name": "Ошеломлён",
+   "name_en": "Dazed",
+   "sample": true,
+   "module": "classic",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Dazed): не может действовать; штрафа к КБ нет. Обычно длится 1 раунд."
+  },
+  {
+   "id": "invisible",
+   "name": "Невидимость",
+   "name_en": "Invisible",
+   "sample": true,
+   "module": "classic",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 2,
+     "situational": "против противников, которые вас не видят",
+     "note": "Невидимость"
+    }
+   ],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Invisible): +2 к броскам атаки по видящим противникам; цель теряет бонус Ловкости к КБ против вас."
+  },
+  {
+   "id": "slowed",
+   "name": "Замедление",
+   "name_en": "Slowed",
+   "sample": true,
+   "module": "classic",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -1,
+     "note": "Замедление"
+    },
+    {
+     "target": "ac",
+     "value": -1,
+     "note": "Замедление"
+    },
+    {
+     "target": "save:ref",
+     "value": -1,
+     "note": "Замедление"
+    }
+   ],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, заклинание Slow): за раунд только одно стандартное действие или одно действие движения; -1 к броскам атаки, к КБ и к спасброскам Рефлекса; скорость вдвое меньше."
+  },
+  {
+   "id": "nauseated",
+   "name": "Тошнота",
+   "name_en": "Nauseated",
+   "sample": true,
+   "module": "classic",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Nauseated): не может атаковать, колдовать, концентрироваться; за раунд только одно действие движения."
+  }
+ ]
+}

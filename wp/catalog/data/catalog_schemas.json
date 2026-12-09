@@ -97,7 +97,8 @@
    {"name": "save", "type": "str"},
    {"name": "sr", "type": "str"},
    {"name": "book", "type": "str"},
-   {"name": "levels", "type": "str"}
+   {"name": "levels", "type": "str"},
+   {"name": "status_block", "type": "list"}
   ],
   "statuses": [
    {"name": "duration", "type": "str", "allowed": ["ticks", "end_of_combat", "infinite", "instant"]},
@@ -114,7 +115,13 @@
    {"name": "refresh_on_reuse", "type": "bool"},
    {"name": "tags", "type": "list"},
    {"name": "rerolls", "type": "list"},
-   {"name": "description", "type": "str"}
+   {"name": "description", "type": "str"},
+   {"name": "kind", "type": "str", "allowed": ["", "buff", "debuff", "timer"]},
+   {"name": "escape_dc", "type": "str"},
+   {"name": "aftermath", "type": "str"},
+   {"name": "aftermath_ask", "type": "bool"},
+   {"name": "one_shot", "type": "list"},
+   {"name": "text", "type": "str"}
   ],
   "skills": [
    {"name": "stat", "type": "str", "required": true, "allowed": ["str", "dex", "con", "int", "wis", "cha"]},

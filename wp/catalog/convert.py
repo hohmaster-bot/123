@@ -2,12 +2,13 @@
 Fields kept only in the catalog (no sheet field): items ignore_bag_weight (a character flag). ilvl -> Item.ilvl (Q133)."""
 from wp.core import rerolls as rr
 from wp.core.damage import Pool
-from wp.core.effects import Effect, Status
+from wp.core.effects import Effect, OneShot, Status
 from wp.model.character import Item
 
 ITEM_FIELDS = ("kind", "hands", "slot", "weight_l", "quantity", "consumable", "activation_day", "activation_decade",
                "on_use_status", "qualification_n", "base_slot_cost", "hp", "durability", "ilvl", "base_buff",
-               "text", "requirements")      # package 52: the description and requirements
+               "text", "requirements",      # package 52: the description and requirements
+               "aftermath", "aftermath_ask")  # package 56: the status applied after the use / the end
 
 
 def effect(d):
@@ -37,4 +38,14 @@ def status_from_entry(entry, sid=""):
                   ignores_iterative=bool(entry.get("ignores_iterative", False)), active=False,
                   refresh_on_reuse=bool(entry.get("refresh_on_reuse", False)),
                   tags=tuple(str(t) for t in entry.get("tags", ())), rerolls=rr.from_data(entry.get("rerolls")),
-                  source="catalog:" + entry["id"])
+                  source="catalog:" + entry["id"], one_shot=one_shots(entry.get("one_shot")),
+                  note=str(entry.get("text") or entry.get("description") or ""),
+                  **{k: entry[k] for k in STATUS_EXTRA if k in entry})
+
+
+STATUS_EXTRA = ("kind", "escape_dc", "aftermath", "aftermath_ask")    # package 56: the status window fields
+
+
+def one_shots(rows):
+    """Package 56: the one-time part of a catalog status ([{"resource": "temp_hp", "amount": 2}]): OneShot records."""
+    return tuple(OneShot(str(o["resource"]), int(o["amount"])) for o in (rows or ()))

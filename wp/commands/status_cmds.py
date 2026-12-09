@@ -1,0 +1,148 @@
+"""Status window commands (package 56, owner 2026-12-08; RULES/buffs.md "Status window").
+
+apply_status(entry, ticks, timer, source): a status catalog entry (or the status of a spell an ally cast) put on the
+    character with the duration ENTERED BY HAND (ticks; none = the entry's own duration). timer=True: "prosto tajmer"
+    (no effects, no one-time part: the rounds and the text only). The same entry already on the sheet (same source
+    and name) is switched on again (inactive) or gets the new number of rounds (active): no second copy.
+spell_status(spid, index, timer, ticks): the status block row `index` of a known spell: a BUFF on oneself for the
+    rounds its duration formula gives on the current sheet (e.g. "level"); timer=True (a DEBUFF on enemies, or any
+    row) adds it as a timer only. The status gets the effects and the one-time part of its catalog status.
+set_status_group(sid, group, entry): "sokhranit' kak istochnik...": the status goes to the player's own source of the
+    window ("Soyuzniki"); with an entry (a catalog row not on the sheet) an inactive copy is saved there.
+Everything else (on / off, end, change the rounds, delete) is the status container commands (combat_cmds).
+"""
+from dataclasses import replace
+
+from wp.commands.base import REGISTRY, CommandError, command, commit
+from wp.core import effects as ef
+
+CATALOG = "catalog:"
+SPELL = "spell:"
+
+
+def _shipped(aid):
+    from wp.model import aftermath
+    return aftermath.catalog_entry(aid) if aid else None
+
+
+def _ticks(ticks):
+    if ticks is None or ticks == "":
+        return None
+    n = int(ticks)
+    if n <= 0:
+        raise CommandError("rounds must be above 0", "status_rounds_positive", values=(n,))
+    return n
+
+
+def _built(entry, ticks, timer, source):
+    """The Status of an entry: its own duration, or N ticks typed by the player; a timer has no effects."""
+    from wp.catalog import convert
+    if not entry or not str(entry.get("name", "")).strip():
+        raise CommandError("no status given", "no_status_given")
+    st = convert.status_from_entry(dict(entry, id=str(entry.get("id") or entry["name"])))
+    st = replace(st, source=source or st.source)
+    if ticks is not None:
+        st = replace(st, duration=ef.TICKS, full_ticks=ticks, remaining=0)
+    if timer:
+        st = replace(st, kind=ef.TIMER, effects=(), one_shot=(), per_tick_hp=0, per_tick_dice="", per_tick_restore={},
+                     triggers=(), rerolls=(), charges=None, charge_per_round=0, aftermath="")
+    return st
+
+
+def _same(ch, st):
+    return next((s for s in ch.statuses if s.source == st.source and s.name == st.name and s.kind == st.kind), None)
+
+
+def _put_on(ch, st, ticks):
+    """The character with st active: a new entry (add_status), or the same entry on again / with the new rounds."""
+    have = _same(ch, st)
+    if have is None:
+        r = REGISTRY["add_status"](ch, status=st, ticks=ticks, active=True)
+        return r.state, r.state.statuses[-1].sid
+    if not have.active:
+        if ticks is not None and have.duration != ef.TICKS:
+            have = replace(have, duration=ef.TICKS, full_ticks=ticks)
+            ch = replace(ch, statuses=tuple(have if s.sid == have.sid else s for s in ch.statuses))
+        return REGISTRY["activate_status"](ch, sid=have.sid, ticks=ticks).state, have.sid
+    if have.duration == ef.TICKS:
+        return REGISTRY["set_status_duration"](ch, sid=have.sid, remaining=ticks or have.full_ticks or 1).state, have.sid
+    raise CommandError("status %s is already active" % have.name, "status_already_active", values=(have.name,))
+
+
+@command
+def apply_status(ch, entry=None, ticks=None, timer=False, source=""):
+    """Put a catalog status on the character for ticks rounds typed by hand (owner: "an ally cast something on me")."""
+    entry = dict(entry or {})
+    if not source and entry.get("id"):
+        source = CATALOG + str(entry["id"])
+    st = _built(entry, _ticks(ticks), bool(timer), source)
+    if st.duration == ef.TICKS and not (_ticks(ticks) or st.full_ticks):
+        raise CommandError("status %s lasts N ticks: give the number of ticks (> 0)" % st.name, "status_lasts_n_ticks",
+                           values=(st.name,))
+    new, sid = _put_on(ch, st, _ticks(ticks))
+    return commit(new, "apply_status", "%s on (%s)" % (st.name, "timer" if timer else "status"), {"sid": sid})
+
+
+def block_row(ch, spid, index):
+    sp = next((s for s in ch.spells if s.spid == spid), None)
+    if sp is None:
+        raise CommandError("no spell %r" % (spid,), "no_spell", values=(spid,))
+    index = int(index)
+    if not 0 <= index < len(sp.status_block):
+        raise CommandError("spell %s has no status %d" % (sp.name, index), "spell_status_missing",
+                           values=(sp.name, index + 1))
+    return sp, sp.status_block[index]
+
+
+def rounds(ch, row):
+    """The rounds of a spell status on the current sheet (its duration formula; "" = until ended: None)."""
+    if not str(row.rounds).strip():
+        return None
+    from wp.core import formula as fm
+    from wp.model import class_view
+    from wp.model import formulas as fx
+    try:
+        fx.validate(str(row.rounds))
+    except fm.FormulaError as e:
+        raise CommandError("bad formula %r: %s" % (row.rounds, e), "bad_effect_formula", values=(str(e),))
+    return int(class_view.formula_value(ch, str(row.rounds)))
+
+
+def row_entry(sp, row, index):
+    """A catalog-like entry of a spell status row: the catalog status it names (effects, one-time part) + its text."""
+    base = dict(_shipped(row.status) or {})
+    return dict(base, id="%s_%d" % (sp.spid, index), name=row.name or base.get("name") or sp.name,
+                text=row.text or base.get("text") or base.get("description", ""),
+                kind=row.kind if row.kind in (ef.BUFF, ef.DEBUFF) else ef.BUFF, escape_dc=row.escape_dc,
+                duration=ef.INFINITE)
+
+
+@command
+def spell_status(ch, spid="", index=0, timer=False, ticks=None):
+    """A spell's own status: a buff on oneself for the rounds of its formula, or a timer only (a debuff)."""
+    sp, row = block_row(ch, spid, index)
+    n = _ticks(ticks) if ticks not in (None, "") else rounds(ch, row)
+    if n is not None and n <= 0:
+        raise CommandError("status %s: the formula gives %d rounds" % (row.name, n), "status_rounds_positive",
+                           values=(n,))
+    st = _built(row_entry(sp, row, int(index)), n, bool(timer), SPELL + sp.spid)
+    new, sid = _put_on(ch, st, n)
+    return commit(new, "spell_status", "%s %s %s" % (sp.spid, row.name, "timer" if timer else "self"),
+                  {"sid": sid, "rounds": n})
+
+
+@command
+def set_status_group(ch, sid="", group="", entry=None):
+    """Save a status in the player's own source of the window (group "" = out of it again)."""
+    group = str(group or "").strip()
+    if entry:
+        if not group:
+            raise CommandError("a source needs a name", "name_required")
+        st = ef.deactivate(replace(_built(dict(entry), None, False, ""), own_source=group))
+        r = REGISTRY["add_status"](ch, status=st)
+        return commit(r.state, "set_status_group", "%s -> %s" % (st.name, group), {"sid": r.state.statuses[-1].sid})
+    st = next((s for s in ch.statuses if s.sid == sid), None)
+    if st is None:
+        raise CommandError("no status with id %r" % (sid,), "no_status_id", values=(sid,))
+    new = replace(ch, statuses=tuple(replace(s, own_source=group) if s.sid == sid else s for s in ch.statuses))
+    return commit(new, "set_status_group", "%s -> %s" % (st.name, group or "-"))

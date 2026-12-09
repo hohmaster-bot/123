@@ -18,7 +18,7 @@ from wp.core.rest import Charge
 from wp.core.skills import Skill
 from wp.core.statuses import NegativeTraits
 from wp.core.weapons import Pick, Weapon
-from wp.model.class_types import ClassInfo, ClassNumber, Metamagic, QualificationAbility, SpellDamage
+from wp.model.class_types import ClassInfo, ClassNumber, Metamagic, QualificationAbility, SpellDamage, SpellStatus
 from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
 from wp.model.training_taken import TrainingTaken
@@ -94,6 +94,8 @@ class Item:
     quantity: int = 1                  # how many (weight = unit weight * quantity; gear.md "Consumables", pkg 13 D)
     consumable: bool = False           # used up by use_consumable; at quantity 0 "spent" (grey, weight 0)
     on_use_status: str = ""            # status id activated when the consumable is used
+    aftermath: str = ""                # package 56: a status id applied after the use (when on_use_status ends, or at once)
+    aftermath_ask: bool = False        # package 56: False = applied automatically, True = a reminder with a button
     usage: Optional[Usage] = None      # charges and cooldown of the item (package 14 B, Q94)
     effects_off: Tuple[Effect, ...] = ()   # tab "not activated" (D17)
     effects_on: Tuple[Effect, ...] = ()    # tab "activated" (D17)
@@ -292,6 +294,7 @@ class Spell:
     book: str = ""
     levels: str = ""                   # the class levels of the catalog spell, text ("sorcerer/wizard 2, magus 2")
     mana_cost: Optional[int] = None    # None = the circle table (classes_magic.md "Spell cost"); a typed own cost
+    status_block: Tuple[SpellStatus, ...] = ()   # package 56: the statuses the spell gives (its own card)
 
 
 @dataclass(frozen=True)

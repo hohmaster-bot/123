@@ -1,7 +1,7 @@
 {
  "kind": "statuses",
  "format": 1,
- "title": "Statuses (test samples from buffs.md)",
+ "title": "Statuses: core (test samples from buffs.md; package 56: the owner's rage example)",
  "counter": 0,
  "retired": [],
  "meta": {},
@@ -66,6 +66,36 @@
     "bleeding"
    ],
    "description": "Bleeding: the player sets the HP lost per tick himself (per_tick_hp below 0). The tag bleeding turns on the reminders of the carriers that react to bleeding (package 38)."
+  },
+  {
+   "id": "rage_example",
+   "name": "Ярость (пример)",
+   "sample": true,
+   "module": "core",
+   "kind": "buff",
+   "duration": "ticks",
+   "full_ticks": 6,
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 4,
+     "note": "Ярость: +4 Силы"
+    },
+    {
+     "target": "ac",
+     "value": -2,
+     "note": "Ярость: -2 КБ"
+    }
+   ],
+   "one_shot": [
+    {
+     "resource": "temp_hp",
+     "amount": 2
+    }
+   ],
+   "aftermath": "fatigued",
+   "aftermath_ask": false,
+   "text": "Пример владельца (2026-12-08): +4 Силы, +2 временных хита один раз при включении, -2 КБ, 6 раундов. Можно закончить по желанию; после окончания (вручную или по времени) - последствие «Утомлён» (утомление после ярости)."
   }
  ]
 }
