@@ -51,3 +51,45 @@ STATUS_EXTRA = ("kind", "escape_dc", "aftermath", "aftermath_ask",    # package 
 def one_shots(rows):
     """Package 56: the one-time part of a catalog status ([{"resource": "temp_hp", "amount": 2}]): OneShot records."""
     return tuple(OneShot(str(o["resource"]), int(o["amount"])) for o in (rows or ()))
+
+
+ENTRY_SKIP = ("sid", "source", "active", "remaining", "rounds_lasted", "temp_hp_left", "stacks", "cooldown_current",
+              "hidden", "favorite", "held_by", "held_kept")    # the state of one character, not of a catalog entry
+
+
+def _plain(v):
+    if isinstance(v, (tuple, list)):
+        return [_plain(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _plain(x) for k, x in v.items()}
+    return v
+
+
+def entry_from_status(st, own_source=""):
+    """Package 57 (owner Q405): a sheet status as a status catalog entry (the fields that differ from the defaults;
+    the state of the character - on / off, rounds left, rounds lasted - is not copied). own_source names the
+    player's own source of the status window (the entry lives in the user catalog, shared by all characters)."""
+    from dataclasses import fields as dc_fields
+    out = {"name": st.name}
+    defaults = Status("x")
+    for f in dc_fields(Status):
+        k = f.name
+        if k in ENTRY_SKIP or k in ("name", "effects", "one_shot", "charges", "note", "triggers", "rerolls",
+                                    "per_tick_restore", "tags"):
+            continue
+        v = getattr(st, k)
+        if v != getattr(defaults, k):
+            out[k] = _plain(v)
+    if st.effects:
+        out["effects"] = [{k: _plain(v) for k, v in e.__dict__.items() if v != getattr(Effect(e.target), k)
+                           or k == "target"} for e in st.effects]
+    if st.one_shot:
+        out["one_shot"] = [{"resource": o.resource, "amount": o.amount} for o in st.one_shot]
+    if st.charges is not None:
+        out["charges_max"] = st.charges.max
+    if st.tags:
+        out["tags"] = list(st.tags)
+    if st.note:
+        out["text"] = st.note
+    out["own_source"] = own_source or st.own_source
+    return out

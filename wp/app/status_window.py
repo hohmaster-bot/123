@@ -109,8 +109,53 @@ def _rule(st):
 
 
 def groups(ch):
-    """The player's own saved sources (their names, in the order first used)."""
+    """The own sources named by the statuses of the sheet (their names, in the order first used)."""
     return tuple(dict.fromkeys(s.own_source for s in ch.statuses if s.own_source))
+
+
+OWN_FIELD = "own_source"
+KIND = "statuses"
+MISSING_NOTE = "status_window.own_source_missing"
+
+
+def catalog_groups(session):
+    """Package 57 (owner Q405): the own sources of the status CATALOG (user files, shared by all characters)."""
+    return tuple(dict.fromkeys(str(e.get(OWN_FIELD)) for e, _l in cs.merged(session.catalog(KIND)) if e.get(OWN_FIELD)))
+
+
+def all_groups(session):
+    ch = session.character
+    return tuple(dict.fromkeys(catalog_groups(session) + (groups(ch) if ch else ())))
+
+
+def missing_sources(session, ch):
+    """The own sources the statuses of the character name that the catalog does not have (opened with a warning)."""
+    have = set(catalog_groups(session))
+    return tuple(g for g in groups(ch) if g not in have)
+
+
+def missing_notes(session, ch):
+    """The one-shot reminders of a character just opened: one per own source missing from the catalog."""
+    return tuple((MISSING_NOTE, (g,)) for g in missing_sources(session, ch))
+
+
+def save_as_source(session, row, group):
+    """"Sokhranit' kak istochnik...": the status of the row goes to the CATALOG as an entry of the own source `group`
+    (a catalog command: the user file statuses.json, shared by all characters); a status of the sheet is linked to it
+    (set_status_group: the same record shows under the source). Returns the result of the catalog command."""
+    from wp.catalog import convert
+    group = str(group or "").strip()
+    ch = session.character
+    if row.place == SHEET:
+        st = next(s for s in ch.statuses if s.sid == row.sid)
+        fields = convert.entry_from_status(st, group)
+    else:
+        fields = {k: v for k, v in dict(row.entry or {}).items() if k not in ("id", "sample", "module")}
+        fields[OWN_FIELD] = group
+    res = session.catalog_command(KIND, "catalog_add_entry", fields=fields)
+    if res.ok and row.place == SHEET:
+        session.dispatch("set_status_group", sid=row.sid, group=group)
+    return res
 
 
 def _entry_row(ch, e, key, place, entry, extra=None):
@@ -191,7 +236,12 @@ def _rows(session, ch, source):
     if source == ALL:
         return tuple(sheet)
     if source.startswith(GROUP):
-        return tuple(r for r in sheet if r.group == source[len(GROUP):])
+        g = source[len(GROUP):]
+        mine = [r for r in sheet if r.group == g]          # the sheet record is shown, not its catalog copy
+        names, refs = {r.name for r in mine}, {r.source for r in mine}
+        entries = [e for e, _l in cs.merged(session.catalog(KIND)) if e.get(OWN_FIELD) == g
+                   and e.get("name") not in names and "catalog:" + str(e["id"]) not in refs]
+        return tuple([_entry_row(ch, e, "catalog:" + e["id"], ENTRY, e) for e in entries] + mine)
     if source == CATALOG:
         return tuple(_entry_row(ch, e, "catalog:" + e["id"], ENTRY, e) for e, _l in cs.merged(session.catalog("statuses")))
     if source == SPELL_CATALOG:
@@ -206,7 +256,7 @@ def _rows(session, ch, source):
 def sources(session):
     """The switcher: the fixed sources and the player's own ones (group:<name>)."""
     ch = session.character
-    return FIXED + CATEGORIES + tuple(GROUP + g for g in (groups(ch) if ch else ())) + (CATALOG, SPELL_CATALOG)
+    return FIXED + CATEGORIES + tuple(GROUP + g for g in (all_groups(session) if ch else ())) + (CATALOG, SPELL_CATALOG)
 
 
 def actions(row):

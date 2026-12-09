@@ -276,6 +276,8 @@ class Session(object):
         self.name, self.dirty_since = name, None
         self._undo, self._redo = [], []
         self.notes = ()                # one-shot reminders belong to the open character
+        from wp.app import status_window as sw
+        self.notes = sw.missing_notes(self, self.character)   # package 57 (Q405): an own source not in the catalog warns
         self._journal()                # an imported long journal goes into the archive at once
         return self.character
 

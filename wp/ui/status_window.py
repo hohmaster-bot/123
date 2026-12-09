@@ -7,7 +7,8 @@ the status catalog / the statuses of the spell catalog) over one table: name, bu
 rounds left, the escape DC, the aftermath. Buttons (what the selected row allows, app/status_window.actions):
 On / End (activate_status / remove_status: the same record the Class tab switches), Rounds... (set_status_duration),
 Apply... (apply_status: the rounds typed by hand, 0 = its own duration), Timer only... (apply_status timer / the
-spell_status timer), On myself (spell_status: the rounds of the spell formula), Save as source... (set_status_group),
+spell_status timer), On myself (spell_status: the rounds of the spell formula), Save as source... (package 57: a
+catalog entry of the own source in the user catalog, app/status_window.save_as_source),
 Edit (the short form statuses_own), Delete (delete_status). Every change is a Session command (D25).
 """
 from PySide6.QtWidgets import QComboBox
@@ -177,9 +178,7 @@ class StatusWindowPage(Page):
         name = win.ask_text(self._tr("status_window.title"), self._tr("status_window.ask.group", name=r.name)).strip()
         if not name:
             return None
-        if r.place == sw.SHEET:
-            res = self.run("set_status_group", sid=r.sid, group=name)
-        else:
-            res = self.run("set_status_group", entry=r.entry, group=name)
+        res = self.block.step(sw.save_as_source(self.session or self.block.session, r, name))   # pkg 57: the catalog
+        self._show()
         self.set_source(sw.GROUP + name)
         return res

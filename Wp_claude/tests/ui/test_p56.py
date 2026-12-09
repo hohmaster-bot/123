@@ -150,6 +150,7 @@ def _ask_note():
     s, w = klementin("ask")
     s.dispatch("apply_status", entry=dict(STATUSES["rage_example"], aftermath_ask=True))
     sid = next(x for x in s.character.statuses if x.name == RAGE).sid
+    s.dispatch("tick")                 # package 57 (Q404): 1 round ran, the fatigue 2 rounds (0 rounds: none)
     s.dispatch("remove_status", sid=sid)
     QAPP.processEvents()
     rb = w.blocks["reminders"] if "reminders" in w.blocks else None

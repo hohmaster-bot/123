@@ -1728,5 +1728,6 @@
  "status_window.tip.aftermath_rule.rounds": "Aftermath duration: {n} rounds",
  "status_window.tip.aftermath_rule.until_ended": "Aftermath duration: until ended by hand",
  "status_window.tip.aftermath_rule.lasted": "Aftermath duration: {n} x rounds lasted (lasted {lasted}: {total} rounds)",
- "status_window.tip.lasted": "Rounds lasted: {n}"
+ "status_window.tip.lasted": "Rounds lasted: {n}",
+ "status_window.own_source_missing": "Own status source \"{values[0]}\" is not in the catalog: the statuses stay, save the source again (\"Save as source...\")."
 }

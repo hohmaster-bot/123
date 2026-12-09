@@ -1531,5 +1531,6 @@
  "status_window.tip.aftermath_rule.rounds": "Длительность последствия: {n} раундов",
  "status_window.tip.aftermath_rule.until_ended": "Длительность последствия: пока не закончат вручную",
  "status_window.tip.aftermath_rule.lasted": "Длительность последствия: {n} × прошедших раундов (прошло {lasted}: {total} раундов)",
- "status_window.tip.lasted": "Прошло раундов: {n}"
+ "status_window.tip.lasted": "Прошло раундов: {n}",
+ "status_window.own_source_missing": "Свой источник статусов «{values[0]}» не найден в каталоге: статусы персонажа остались, но источник надо сохранить снова («Сохранить как источник...»)."
 }
