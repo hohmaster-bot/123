@@ -30,7 +30,9 @@ except ImportError:
 
 import make_clementine as mk  # noqa: E402
 
+from wp.app import ui_data  # noqa: E402
 from wp.app.session import Session  # noqa: E402
+from wp.i18n import i18n  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
 
 S = Suite("test_p58")
@@ -333,6 +335,50 @@ S.case("attack-list", "GP27 / GP62: Klementin (BAB 0, Str 10) with a dagger in t
        (("\u041a\u0438\u043d\u0436\u0430\u043b +3", "\u0443\u0440\u043e\u043d 1d4+3", "\u043a\u0440\u0438\u0442 \u043e\u0442 19, x2",
          "\u0431\u043b\u0438\u0436\u043d\u0438\u0439 \u0431\u043e\u0439", "\u0411\u0435\u0437\u043e\u0440\u0443\u0436\u043d\u044b\u0439 +3", "\u0443\u0440\u043e\u043d 1d3+3"),
         (True, True, True, True), (1, "\u041a\u0438\u043d\u0436\u0430\u043b -2"), True))(_attacks)
+
+
+# ------------------------------------------------------------------ P7 training tab
+MAGIC_BODY = "\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u0442\u0435\u043b\u043e"
+
+
+def blank(tag):
+    from wp.model import factory
+    s = Session(os.path.join(TMP, tag, "characters"), os.path.join(TMP, tag, "settings"))
+    w = MainWindow(s, quiet=True, system_dark=True)
+    w.set_setting("language", "ru")
+    s.new("Hero", replace(factory.new_character(), training=2000))
+    w.character_changed()
+    QAPP.processEvents()
+    return s, w
+
+
+def _training_tab():
+    s, w = blank("training")
+    w.blocks["tabs"].select("training")
+    QAPP.processEvents()
+    page = w.blocks["combat"].pages["training"]
+    page.show_locked.setChecked(True)
+    QAPP.processEvents()
+    ids = [r[0] for r in page.cat_rows]
+    i = ids.index("ragmal_mana")
+    cells = [page.catalog.item(i, c).text() for c in range(page.catalog.columnCount())]
+    tip = page.catalog.item(i, 0).toolTip()
+    names = (MAGIC_BODY in cells[-1], cells[1], "magic_body" not in tip + "".join(cells))
+    page.show_locked.setChecked(False)
+    QAPP.processEvents()
+    before = len(page.cat_rows)
+    r = s.catalog_command("trainings", "catalog_add_entry", fields={"name": "Gruppa krika", "price": 50, "module": "core"})
+    QAPP.processEvents()
+    after = [r2[1] for r2 in page.cat_rows]
+    refused = s.dispatch("buy_training", training=ui_data.catalog_entry(s, "trainings", "ragmal_mana"))
+    text = i18n.text_for(refused, "ru")
+    return names, r.ok, len(after) - before, "Gruppa krika" in after, refused.reason, "ragmal" not in text
+
+
+S.case("training-tab", "GP69: the locked hover / state name the ability ('Magicheskoe telo'), the module column the "
+       "module name (Ranniag), no id; GP12b: a new own training appears at once (no show-locked toggle); the locked "
+       "Buy names the training, no id",
+       ((True, "Ranniag", True), True, 1, True, "training_locked", True))(_training_tab)
 
 
 if __name__ == "__main__":

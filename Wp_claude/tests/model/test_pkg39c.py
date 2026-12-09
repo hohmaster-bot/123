@@ -100,7 +100,7 @@ S.case("add-m5", "decision 4: Add Mordon type 5 only -> that ability, nothing el
 S.case("buy", "decision 5: Buy the type 5 buy-out (500 training) after Add type 5: training 2000 -> 1500",
        (1500, 500))(lambda: (lambda b: (b.training, next(f for f in b.feats if f.fid == M5_OUT).cost))(
     buy(add(hero(), "race_abilities", M5), "race_abilities", M5_OUT)))
-S.case("buy-poor", "decision 5: Buy without enough training (400 < 500) is refused with the reason", "rule_refused")(
+S.case("buy-poor", "decision 5: Buy without enough training (400 < 500) is refused with the reason", "not_enough_training")(
     lambda: ref(lambda: buy(add(hero(training=400), "race_abilities", M5), "race_abilities", M5_OUT)))
 S.case("buy-no-price", "decision 5: type 5 has no price: Buy is refused (no_price), Add works", "no_price")(
     lambda: ref(lambda: buy(hero(), "race_abilities", M5)))

@@ -41,8 +41,8 @@ ENTRIES += [
     # ------------------------------------------------------------ P3 ready packs, the race name (decisions 3, 4)
     dict(id="p40-pack-name", file=PK, old="        ch = replace(ch, race_name=str(pack.get(\"name\") or pack[\"id\"]))",
          new="        pass", suites=M3 + UI3, rule="decision 3: taking a race pack sets the race name"),
-    dict(id="p40-pack-pay", file=PK, old="        left = tr.pay(ch.training, cost, tr.TRAINING)",
-         new="        left = ch.training", suites=M3, rule="decision 3: Buy pays the sum of the priced entries"),
+    dict(id="p40-pack-pay", file=PK, old="    left = pay_training(ch.training, cost, tr.TRAINING)",
+         new="    left = ch.training", suites=M3, rule="decision 3: Buy pays the sum of the priced entries"),
     dict(id="p40-pack-sum", file=PK, old="        cost += c\n", new="        cost = c\n", suites=M3,
          rule="decision 3: the price of a pack is the SUM of its priced entries"),
     dict(id="p40-pack-check", file=PK, old="        c = _cost(ch, kind, e) if check else 0\n        try:\n"

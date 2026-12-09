@@ -67,8 +67,24 @@ def _feat_name(session, fid):
     f = next((x for x in (ch.feats if ch is not None else ()) if x.fid == fid), None)
     if f is not None and f.title:
         return f.title
-    e = catalog_entry(session, "class_abilities", fid) or catalog_entry(session, "feats", fid) or {}
+    e = (catalog_entry(session, "class_abilities", fid) or catalog_entry(session, "feats", fid)
+         or catalog_entry(session, "race_abilities", fid) or {})
     return str(e.get("name") or fid)
+
+
+
+
+def lock_text(session, tr, why):
+    """Package 58 (GP69): the reason a catalog training is locked ("training.locked.<kind>", (id,)) in words, the
+    needed ability by its name, a race by the name of its module (the race abilities live in a module); a quirk and
+    a tag have no catalog name and stay as written."""
+    key, vals = why[0], list(why[1])
+    _head, _dot, kind = key.rpartition(".")
+    if vals and kind == "feat":
+        vals[0] = _feat_name(session, vals[0])
+    elif vals and kind == "race":
+        vals[0] = module_name(vals[0])
+    return tr(key, values=tuple(vals))
 
 
 def _group_name(session, group):

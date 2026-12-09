@@ -7,7 +7,7 @@ never block). Package 54 (Q366): a spell above the max circle of the class progr
 never refused; the professionalism spell "of the max circle" too."""
 from dataclasses import replace
 
-from wp.commands.base import CommandError, command, commit
+from wp.commands.base import CommandError, command, commit, pay_training
 from wp.core import magic as mg
 from wp.core import training as tr
 from wp.model import ids
@@ -19,10 +19,7 @@ CIRCLES = mg.CIRCLES               # circles 0-9 (classes_magic.md, package 16 B
 
 
 def _pay(ch, cost, source):
-    try:
-        return tr.pay(ch.training, cost, source)
-    except ValueError as e:
-        raise CommandError(str(e), "rule_refused")
+    return pay_training(ch.training, cost, source)
 
 
 def new_spell_price(ch, circle, discount=None):

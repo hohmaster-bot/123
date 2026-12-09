@@ -2,9 +2,8 @@
 from dataclasses import replace
 
 from wp.catalog import skills_catalog as sc
-from wp.commands.base import CommandError, command, commit
+from wp.commands.base import CommandError, command, commit, pay_training
 from wp.core import derived as dvc
-from wp.core import training as tr
 from wp.model.character import Feat
 from wp.rules_data import rules as rd
 
@@ -32,10 +31,7 @@ def add_feat(ch, catalog=None, fid="", source="training"):
     if any(f.fid == fid for f in ch.feats):
         raise CommandError("feat already on the sheet: %s" % fid, "feat_already_sheet", values=(fid,))
     price = t.cost
-    try:
-        left = tr.pay(ch.training, price, source)
-    except ValueError as e:
-        raise CommandError(str(e), "rule_refused")
+    left = pay_training(ch.training, price, source)
     feat = Feat(fid=fid, title=t.name, flags=t.flags, source=source, cost=price, effects=t.effects,
                 granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls)
     new = replace(ch, feats=ch.feats + (feat,), training=left)

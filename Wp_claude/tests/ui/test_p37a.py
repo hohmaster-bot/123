@@ -68,7 +68,7 @@ def _training():
 
 S.case("t-tab", "decision 2: the Ragmal sees Mana training; Buy 3 units: 2000 - 600 = 1400, units 3; a hero without the "
        "ability sees nothing until 'show locked', then the reason",
-       (["\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 \u043c\u0430\u043d\u044b"], (1400, "3"), 0, "needs the ability magic_body"))(_training)
+       (["\u0422\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 \u043c\u0430\u043d\u044b"], (1400, "3"), 0, "needs the ability \u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u0442\u0435\u043b\u043e"))(_training)   # package 58 (GP69): the name, not the id
 
 
 def _links():

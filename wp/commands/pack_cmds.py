@@ -14,7 +14,7 @@ from dataclasses import replace
 
 from wp.catalog import schema
 from wp.commands import catalog_take_cmds as tk
-from wp.commands.base import CommandError, command, commit
+from wp.commands.base import CommandError, command, commit, pay_training
 from wp.core import training as tr
 from wp.model import trainings as trn
 
@@ -84,10 +84,7 @@ def prof_take(ch, pack, entries, grants, pay, source=tr.TRAINING):
     new = replace(new, professionalism=count + 1)
     cost = tr.PROFESSIONALISM_COST if pay else 0
     if pay:
-        try:
-            new = replace(new, training=tr.pay(ch.training, cost, source))
-        except ValueError as err:
-            raise CommandError(str(err), "rule_refused")
+        new = replace(new, training=pay_training(ch.training, cost, source))
     if pack.get("reminder"):
         from wp.core import triggers as tg
         from wp.model import trigger_view as tv
@@ -115,10 +112,7 @@ def pack_buy(ch, pack=None, entries=(), grants=()):
         return commit(new, "pack_buy", "pack %s: professionalism %d for %d" % (pack["id"], info["count"],
                                                                              info["cost"]), info)
     new, added, skipped, cost = _take(ch, pack, entries, grants, True)
-    try:
-        left = tr.pay(ch.training, cost, tr.TRAINING)
-    except ValueError as err:
-        raise CommandError(str(err), "rule_refused")
+    left = pay_training(ch.training, cost, tr.TRAINING)
     return commit(replace(new, training=left), "pack_buy", "pack %s: %d for %d" % (pack["id"], len(added), cost),
                   dict({"id": pack["id"], "added": added, "skipped": skipped, "cost": cost}, **_warned(new, pack)))
 

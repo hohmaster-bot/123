@@ -74,7 +74,7 @@ def _buy():
 # 600 + 300 = 900 (the speed part has no price: free): 2000 - 900 = 1100; 800 < 900 -> refused, nothing added
 S.case("buy-sum", "decision 3: Buy pays the sum of the priced entries 600 + 300 = 900: 2000 -> 1100 (the speed part "
        "free); with 800 refused", (1100, ["dragon_flight", "dragon_good_flight", "rahim_speed"], 900, "Wings",
-                                   "rule_refused"))(_buy)
+                                   "not_enough_training"))(_buy)
 
 
 def _buy_conditions():

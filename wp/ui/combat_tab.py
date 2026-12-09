@@ -28,7 +28,8 @@ from wp.ui.screen_blocks import SB
 from wp.ui.status_blocks import _clear
 
 COMBAT = "combat"
-PAGE_TOPICS = ("log", "items", "training", "injuries", "notebook", "rest", "skills", "combat", "defense")  # pages
+PAGE_TOPICS = ("log", "items", "training", "injuries", "notebook", "rest", "skills", "combat", "defense",
+               "catalogs")     # pages; package 58 (GP12b): a catalog (file) change refreshes the Training tab list
 PAGES = {"journal": ("wp.ui.tab_journal", "JournalPage"), "settings": ("wp.ui.tab_settings", "SettingsPage"),
          "injuries": ("wp.ui.tab_pages", "InjuriesPage"), "drives": ("wp.ui.tab_pages", "DrivesPage"),
          "rest": ("wp.ui.tab_pages", "RestPage"), "inventory": ("wp.ui.tab_gear", "InventoryPage"),

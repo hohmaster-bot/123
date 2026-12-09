@@ -28,7 +28,7 @@ from wp.catalog import feats_catalog as fcat
 from wp.catalog import race_catalog as rcat
 from wp.catalog import schema
 from wp.catalog import skills_catalog as sc
-from wp.commands.base import CommandError, command, commit
+from wp.commands.base import CommandError, command, commit, pay_training
 from wp.commands.race_cmds import _granted
 from wp.core import training as tr
 from wp.model import ids
@@ -296,10 +296,7 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=
     if kind == "trainings":
         cost = trn.price(ch, e)
     new = taken(ch, kind, e, grants, sub, int(cost), check=True, levels=levels)
-    try:
-        left = tr.pay(ch.training, int(cost), tr.TRAINING)
-    except ValueError as err:
-        raise CommandError(str(err), "rule_refused")
+    left = pay_training(ch.training, int(cost), tr.TRAINING)
     return commit(replace(new, training=left), "catalog_buy", "%s %s for %d" % (kind, e["id"], int(cost)),
                   dict({"kind": kind, "id": e["id"], "cost": int(cost)}, **_warned(new, kind, ch)))
 

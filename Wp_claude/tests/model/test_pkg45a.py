@@ -133,7 +133,7 @@ def _rahim_buy():
 
 # Buy of the Rahim pack pays Flight 600 + Good flight 300: 2000 - 900 = 1100; with 800 training refused
 S.case("q309-rahim", "Q309: Buy of the Rahim pack pays 600 + 300 = 900 (2000 -> 1100) and takes both; 800 -> refused",
-       (1100, True, True, "rule_refused"))(_rahim_buy)
+       (1100, True, True, "not_enough_training"))(_rahim_buy)
 
 
 def _skerde():

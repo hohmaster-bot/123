@@ -167,8 +167,8 @@ ENTRIES += [
          new="            b.setVisible(True)", suites=UI4,
          rule="UI_WISHES 9: expanding a tab hides the other regions for a while"),
     dict(id="p35-page-topics", file="wp/ui/combat_tab.py",
-         old='        self.reads = tuple(self.reads) + ("statuses", "attacks", "sheet", "resources") + PAGE_TOPICS',
-         new='        self.reads = tuple(self.reads) + ("statuses", "attacks", "sheet", "resources")', suites=UI4,
+         old='"maneuvers", "sheet", "resources") + PAGE_TOPICS',      # package 58: + maneuvers
+         new='"maneuvers", "sheet", "resources")', suites=UI4,
          rule="pkg 35: a tab page shows the new numbers after a command"),
 ]
 

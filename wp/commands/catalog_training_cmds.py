@@ -6,7 +6,7 @@ snapshot of the unit effects). Journal, undo; no refund.
 from dataclasses import replace
 
 from wp.catalog import convert
-from wp.commands.base import CommandError, command, commit
+from wp.commands.base import CommandError, command, commit, pay_training
 from wp.core import training as tr
 from wp.model import trainings as trn
 from wp.model.training_taken import TrainingTaken
@@ -28,15 +28,13 @@ def buy_training(ch, training=None, units=1, params=None):
         raise CommandError("%s has no price" % e["id"], "no_price", values=(e.get("name", e["id"]),))
     ok, why = trn.unlocked(ch, e)
     if not ok:
-        raise CommandError("the training %s is locked" % e["id"], "training_locked", values=(e["id"],) + tuple(why[1]))
+        raise CommandError("the training %s is locked" % e["id"], "training_locked",       # by name (GP69)
+                           values=(e.get("name") or e["id"],))
     have, cap = trn.units(ch, e["id"]), trn.limit(ch, e)
     if cap is not None and have + units > cap:
         raise CommandError("the limit of %s is %d units" % (e["id"], cap), "training_limit", values=(e["id"], cap, have))
     cost = trn.price(ch, e) * units
-    try:
-        left = tr.pay(ch.training, cost, tr.TRAINING)
-    except ValueError as err:
-        raise CommandError(str(err), "rule_refused")
+    left = pay_training(ch.training, cost, tr.TRAINING)
     old = trn.taken(ch, e["id"])
     rec = TrainingTaken(e["id"], e.get("name", e["id"]), have + units,
                         tuple(convert.effect(x) for x in e.get("effects", ())), e.get("module", ""))

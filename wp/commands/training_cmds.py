@@ -3,7 +3,7 @@ shield and armor grades, languages.
 Only source = training spends training points."""
 from dataclasses import replace
 
-from wp.commands.base import CommandError, command, commit
+from wp.commands.base import CommandError, command, commit, pay_training
 from wp.model import classes as klass
 from wp.core import skills as sk
 from wp.core import training as tr
@@ -14,10 +14,7 @@ from wp.model.character import Language
 
 
 def _pay(ch, cost, source):
-    try:
-        return tr.pay(ch.training, cost, source)
-    except ValueError as e:
-        raise CommandError(str(e), "rule_refused")
+    return pay_training(ch.training, cost, source)
 
 
 @command

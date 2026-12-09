@@ -92,8 +92,8 @@ class TrainingPage(Page):
         texts_of = ui_data.training_texts(s, tr)          # package 55: the text and the price formula on hover
         self.catalog.setRowCount(len(cat))
         for i, (tid, name, module, price, units, limit, ok, why) in enumerate(cat):
-            state = tr("tabs_page.training.open") if ok else tr(why[0], values=tuple(why[1]))
-            texts = (name, module, price, units, "" if limit is None else limit, state)
+            state = tr("tabs_page.training.open") if ok else ui_data.lock_text(s, tr, why)    # names (GP69)
+            texts = (name, ui_data.module_name(module) if module else "", price, units, "" if limit is None else limit, state)
             for c, t in enumerate(texts):
                 it = QTableWidgetItem(str(t))
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)

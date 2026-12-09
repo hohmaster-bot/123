@@ -59,6 +59,16 @@ def commit(ch, command, summary, info=None):
 REGISTRY = {}
 
 
+
+def pay_training(available, cost, source):
+    """Package 58 (GP60): the training balance after a payment (wp/core/training.pay); too little training is the
+    refusal not_enough_training with (cost, available) for the window text, not the general rule_refused."""
+    from wp.core import training as tr
+    try:
+        return tr.pay(available, cost, source)
+    except ValueError as err:
+        raise CommandError(str(err), "not_enough_training", values=(int(cost), int(available)))
+
 def command(fn):
     """Register a command under its function name."""
     REGISTRY[fn.__name__] = fn

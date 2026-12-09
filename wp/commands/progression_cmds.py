@@ -5,7 +5,7 @@ Only source "training" spends training points; no refunds anywhere."""
 import math
 from dataclasses import replace
 
-from wp.commands.base import CommandError, command, commit
+from wp.commands.base import CommandError, command, commit, pay_training
 from wp.model import classes as klass
 from wp.core import injuries as inj
 from wp.core import skills as sk
@@ -19,10 +19,7 @@ HALF = 0.5                             # round half up (not a rule number: the r
 
 
 def _pay(ch, cost, source):
-    try:
-        return tr.pay(ch.training, cost, source)
-    except ValueError as e:
-        raise CommandError(str(e), "rule_refused")
+    return pay_training(ch.training, cost, source)
 
 
 def attention_value(ch, stat):

@@ -177,5 +177,24 @@ S.case("warning-texts", "P8: warnings by names: an id stays a key; a group shows
        "names both abilities; numbers kept", ["warning.base_over|", "warning.group_over|Alpha, Beta,2,1",
                                              "warning.needs|Alpha,Beta", "warning.prof_over_level|2,1"])(_warning_texts)
 
+# ---------------------------------------------------------------- P7 (GP60): not enough training has its own reason
+def _poor():
+    from wp.i18n import i18n
+    out = []
+    for cmd, kw in (("buy_ability", {"name": "str"}), ("buy_reaction", {})):
+        try:
+            dispatch(ck.hero(training=100), cmd, **kw)
+        except CommandError as e:
+            out.append((e.reason, tuple(e.params["values"]), i18n.text_for(e, "ru")))
+    return out
+
+
+# Str 10 -> 11: 150 x max(1, new mod 0) = 150 (training.md); a 2nd reaction: 200 x 2 = 400; both > 100
+S.case("not-enough-training", "GP60: buying with 100 training: Str +1 (150) and a reaction (400) are refused with "
+       "not_enough_training, the price and the balance in the Russian text",
+       [("not_enough_training", (150, 100), "\u041d\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0438: \u043d\u0443\u0436\u043d\u043e 150, \u0435\u0441\u0442\u044c 100"),
+        ("not_enough_training", (400, 100), "\u041d\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0438: \u043d\u0443\u0436\u043d\u043e 400, \u0435\u0441\u0442\u044c 100")])(_poor)
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

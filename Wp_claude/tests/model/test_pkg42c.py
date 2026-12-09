@@ -137,7 +137,7 @@ def _refused():
 
 S.case("refused", "training 100: professionalism 300 and a maneuver 250 refused by the dry run (the spell 60 fits); "
        "no attention left -> refused; 0 comfort to exchange -> refused by the form",
-       (["rule_refused", None, "rule_refused"], 100, "no_attention", "form.out_of_range"))(_refused)
+       (["not_enough_training", None, "not_enough_training"], 100, "no_attention", "form.out_of_range"))(_refused)
 
 
 def _commands():

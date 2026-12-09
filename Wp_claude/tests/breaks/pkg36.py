@@ -112,7 +112,7 @@ ENTRIES += [
          old="    if check and need and not any(f.fid == need for f in ch.feats):", new="    if False:", suites=M3,
          rule="decision 9: a chain: the second ability needs the first"),
     dict(id="p36-race-price", file="wp/commands/catalog_take_cmds.py",   # package 40: the catalog Buy pays it
-         old="        left = tr.pay(ch.training, int(cost), tr.TRAINING)", new="        left = ch.training",
+         old="    left = pay_training(ch.training, int(cost), tr.TRAINING)", new="    left = ch.training",
          suites=M3 + UI3, rule="decision 9: a race trait is paid in training"),
 ]
 
