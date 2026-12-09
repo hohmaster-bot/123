@@ -152,6 +152,14 @@ def metamagic_offer(session, spid, fid, up):
     return o
 
 
+def until_ended_over(session):
+    """Package 58 (owner 2026-12-09): a spell status of MORE rounds than this is put on until ended."""
+    from wp.commands import status_cmds as sc
+    from wp.rules_data import rules as rd
+    with rd.using(session.character):
+        return sc.until_ended_over()
+
+
 def status_rows(session, rec):
     """Package 56: the status block of a spell (a known Spell or a catalog entry): ((index, name, kind, rounds,
     duration formula, escape DC, text), ...); rounds = the formula on the current sheet for a known spell (None =

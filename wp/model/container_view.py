@@ -45,6 +45,8 @@ class Entry:
     aftermath_rule: str = ""           # package 57: the aftermath duration rule, its number, the rounds this one ran
     aftermath_n: int = 0
     rounds_lasted: int = 0
+    duration_text: str = ""            # package 58: the original duration text of a spell status
+    nominal_rounds: int = 0            # package 58: >0 = until ended by the owner rule (the rounds it would have had)
 
 
 @dataclass(frozen=True)
@@ -60,7 +62,8 @@ def _status_entry(s):
                  hidden=s.hidden, favorite=s.favorite, condition_tag=s.condition_tag, manageable=True,
                  effects=s.effects, note=s.note, per_tick_dice=s.per_tick_dice, status_kind=s.kind, escape_dc=s.escape_dc,
                  aftermath=s.aftermath, aftermath_ask=s.aftermath_ask, own_source=s.own_source,
-                 aftermath_rule=s.aftermath_rule, aftermath_n=s.aftermath_n, rounds_lasted=s.rounds_lasted)
+                 aftermath_rule=s.aftermath_rule, aftermath_n=s.aftermath_n, rounds_lasted=s.rounds_lasted,
+                 duration_text=s.duration_text, nominal_rounds=s.nominal_rounds)
 
 
 def _injury_entries(ch):

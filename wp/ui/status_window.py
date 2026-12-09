@@ -64,12 +64,16 @@ class StatusWindowPage(Page):
         if r.place in (sw.ENTRY, sw.SPELL_ENTRY) and r.sid is None:
             return tr("status_window.state.catalog")
         if r.place == sw.SPELL_ROW and r.sid is None:
+            if r.nominal_rounds:           # package 58: the owner rule (more than 20 rounds = until ended)
+                return tr("status_window.state.formula_long", n=r.rounds)
             return (tr("status_window.state.formula", n=r.rounds) if r.rounds is not None
                     else tr("status_window.state.until_end"))
         if not r.active:
             return tr("status_window.state.off")
         if r.duration == sw.TICKS:
             return tr("status_window.state.rounds", n=r.remaining)
+        if r.nominal_rounds:
+            return tr("status_window.state.nominal")
         return tr("status_window.state.on_" + (r.duration if r.duration in (sw.END_OF_COMBAT,) else "infinite"))
 
     def kind_text(self, tr, kind):
@@ -85,6 +89,10 @@ class StatusWindowPage(Page):
         lines = [tr("status_window.tip.source", src=self.place_text(tr, r) + (" (%s)" % r.source if r.source else "")),
                  tr("status_window.tip.kind", kind=self.kind_text(tr, r.kind)),
                  tr("status_window.tip.state", state=self.state_text(tr, r))]
+        long_n = r.nominal_rounds
+        if long_n:                         # package 58: "dlitel'nost': 1 chas/ur. (uslovno beskonechno)"
+            lines.append(tr("statuses.nominal_tip", text=r.duration_text or tr("statuses.nominal_rounds", n=long_n),
+                            n=long_n))
         if r.escape_dc:
             lines.append(tr("status_window.tip.escape", dc=r.escape_dc))
         if r.aftermath is not None:

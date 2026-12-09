@@ -211,7 +211,7 @@ class SpellsPage(Page):
         if dmg:
             lines.append(tr("tabs_page.spells.damage_line", text=dmg))
         from wp.ui import spell_status_ui as ssu        # package 56: the statuses of the spell card
-        lines += ssu.tip_lines(tr, sd.status_rows(s, rec))
+        lines += ssu.tip_lines(tr, sd.status_rows(s, rec), sd.until_ended_over(s))
         if known and rec.upgrades:
             lines.append(tr("tabs_page.spells.upgrades_taken",
                             list=", ".join("%s (%d)" % (u.name, u.slots) for u in rec.upgrades)))

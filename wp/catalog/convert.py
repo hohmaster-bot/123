@@ -45,7 +45,8 @@ def status_from_entry(entry, sid=""):
 
 
 STATUS_EXTRA = ("kind", "escape_dc", "aftermath", "aftermath_ask",    # package 56: the status window fields
-                "aftermath_rule", "aftermath_n", "own_source")    # package 57: the aftermath duration, own source
+                "aftermath_rule", "aftermath_n", "own_source",   # package 57: the aftermath duration, own source
+                "duration_text", "nominal_rounds")   # package 58: the spell duration text, until ended by the rule
 
 
 def one_shots(rows):

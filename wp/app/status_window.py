@@ -53,6 +53,8 @@ class Row(NamedTuple):
     aftermath_n: int = 0               # the rounds the aftermath gets now (rule "lasted": factor x lasted)
     lasted: int = 0
     aftermath_rounds: Optional[int] = None
+    duration_text: str = ""            # package 58: the original duration text of a spell status ("1 hour/level")
+    nominal_rounds: int = 0            # package 58: >0 = until ended by the owner rule (more than 20 rounds)
 
 
 def category(ch, st):
@@ -94,7 +96,7 @@ def _sheet_row(ch, st):
                active=st.active, remaining=st.remaining, duration=st.duration, escape_dc=st.escape_dc, text=st.note,
                effects=effect_lines(st.effects) + tuple("%s +%d" % (o.resource, o.amount) for o in st.one_shot),
                aftermath=aftermath.text_of(ch, st), source=st.source, group=st.own_source, full_ticks=st.full_ticks,
-               **_rule(st))
+               duration_text=st.duration_text, nominal_rounds=st.nominal_rounds, **_rule(st))
 
 
 def _rule(st):
@@ -168,7 +170,8 @@ def _entry_row(ch, e, key, place, entry, extra=None):
                escape_dc=st.escape_dc, text=st.note, effects=effect_lines(st.effects)
                + tuple("%s +%d" % (o.resource, o.amount) for o in st.one_shot), entry=entry,
                source=str(e.get("id", "")), full_ticks=st.full_ticks, aftermath=_entry_after(e),
-               group=str(e.get("own_source") or ""), **dict(_rule(st), **(extra or {})))
+               group=str(e.get("own_source") or ""), duration_text=st.duration_text,
+               **dict(_rule(st), **(extra or {})))
 
 
 def _entry_after(e):
@@ -194,8 +197,10 @@ def _spell_rows(ch):
             r = _entry_row(ch, e, "spell:%s:%d" % (sp.spid, i), SPELL_ROW, e,
                            {"spid": sp.spid, "index": i, "rounds": n})
             on = next((s for s in ch.statuses if s.source == "spell:" + sp.spid and s.name == r.name), None)
+            long_n = n if n is not None and n > sc.until_ended_over() else 0     # package 58: the owner rule
             out.append(r._replace(category=SPELLS, sid=on.sid if on else None, active=bool(on and on.active),
-                                  remaining=on.remaining if on else 0, kind=row.kind))
+                                  remaining=on.remaining if on else 0, kind=row.kind,
+                                  nominal_rounds=on.nominal_rounds if on else long_n))
     return out
 
 
@@ -207,7 +212,7 @@ def _spell_catalog_rows(session, ch):
         if not e.get("status_block"):
             continue
         for i, row in enumerate(status_block(e)):
-            ent = dict(sc.row_entry(_Spell(e["id"], e["name"]), row, i), id="spellcat_%s_%d" % (e["id"], i))
+            ent = dict(sc.row_entry(_Spell(e["id"], e["name"], str(e.get("duration") or "")), row, i), id="spellcat_%s_%d" % (e["id"], i))
             r = _entry_row(ch, ent, "spellcat:%s:%d" % (e["id"], i), SPELL_ENTRY, ent)
             out.append(r._replace(category=SPELL_CATALOG, kind=row.kind,
                                   text=r.text + ("\n" if r.text else "") + "(%s: %s)" % (e["name"], row.rounds)))
@@ -217,6 +222,7 @@ def _spell_catalog_rows(session, ch):
 class _Spell(NamedTuple):
     spid: str
     name: str
+    duration: str = ""
 
 
 def rows(session, source):
@@ -266,7 +272,7 @@ def actions(row):
     out = []
     if row.place == SHEET:
         out.append("end" if row.active else "on")
-        if row.rounds == ef.TICKS and row.active:
+        if row.duration == ef.TICKS and row.active:     # package 58: was row.rounds (the button never showed)
             out.append("rounds")
         out += ["save", "edit", "delete"]
     elif row.place == SPELL_ROW:

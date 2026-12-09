@@ -15,17 +15,19 @@ from wp.app import status_window as sw
 NEWLINE = "\n"
 
 
-def _rounds(tr, n, formula):
+def _rounds(tr, n, formula, limit=None):
+    if n is not None and limit is not None and n > limit:      # package 58: more than 20 rounds = until ended
+        return tr("spell_status.rounds_long", n=n)
     if n is not None:
         return tr("spell_status.rounds", n=n)
     return tr("spell_status.formula", f=formula) if formula else tr("spell_status.until_end")
 
 
-def tip_lines(tr, rows):
+def tip_lines(tr, rows, limit=None):
     out = []
     for _i, name, kind, n, formula, dc, text in rows:
         out.append(tr("spell_status.line", name=name, kind=tr("status_window.kind." + kind),
-                      rounds=_rounds(tr, n, formula)))
+                      rounds=_rounds(tr, n, formula, limit)))
         if dc:
             out.append(tr("spell_status.escape", dc=dc))
         if text:
@@ -41,12 +43,13 @@ def status_menu(page, spid):
         return None
     menu = page.status_menu_widget = QMenu(win)
     menu.setToolTipsVisible(True)
+    limit = sd.until_ended_over(s)
     for i, name, kind, n, formula, _dc, text in rows:
         if kind != sw.DEBUFF:
-            a = menu.addAction(tr("spell_status.self", name=name, rounds=_rounds(tr, n, formula)))
+            a = menu.addAction(tr("spell_status.self", name=name, rounds=_rounds(tr, n, formula, limit)))
             a.setToolTip(text)
             a.triggered.connect(lambda _=False, k=i: page.run("spell_status", spid=spid, index=k))
-        a = menu.addAction(tr("spell_status.timer", name=name, rounds=_rounds(tr, n, formula)))
+        a = menu.addAction(tr("spell_status.timer", name=name, rounds=_rounds(tr, n, formula, limit)))
         a.setToolTip(text)
         a.triggered.connect(lambda _=False, k=i, m=n: timer(page, spid, k, m))
     if not win.quiet:
@@ -70,7 +73,7 @@ def copy_text(page, rec):
         return ""
     tr = page._tr
     lines = [str(rec.get("name", "") if isinstance(rec, dict) else rec.name), sd.description(rec)]
-    lines += tip_lines(tr, sd.status_rows(page.session, rec))
+    lines += tip_lines(tr, sd.status_rows(page.session, rec), sd.until_ended_over(page.session))
     text = NEWLINE.join(x for x in lines if x)
     from PySide6.QtGui import QGuiApplication
     QGuiApplication.clipboard().setText(text)

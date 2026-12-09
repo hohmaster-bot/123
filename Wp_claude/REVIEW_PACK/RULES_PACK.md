@@ -828,6 +828,19 @@ damage formula, e.g. "caster level rounds"), escape DC (fields: ability or numbe
 - The statuses of a catalog spell are copied into the spell card when it is taken; the spell catalog statuses are
   also a source of the status window (an ally's spell: applied with the rounds typed by hand).
 
+#### Long spell statuses [OWNER 2026-12-09, package 58]
+Owner rule: a spell status (and any status applied from a spell block) whose duration is MORE THAN 20 ROUNDS is
+treated as practically INFINITE.
+- When it is applied (the spell card "На себя" / "Только таймер", the status window, "Применить" of a spell catalog
+  status) it gets the duration "until ended": no round countdown, no timer shown; it ends by hand.
+- The hover says "Длительность: <the original text, e.g. 1 hour/level> (условно бесконечно)"; the original duration
+  text of the spell is kept on the status.
+- 20 rounds or less keeps the timer. The limit is the constant `tick.spell_until_ended_over` (20).
+- Examples: Mage Armor (600 x level) and Bull's Strength (10 x level) are until ended at any level; Haste (level
+  rounds) keeps its timer up to level 20 and is until ended at level 21+; Entangle (10 x level): level 2 = 20 rounds
+  (timer), level 3 = 30 (until ended).
+- A status of the plain status catalog (not a spell) keeps the rounds typed by hand (Q420).
+
 ## File: rest.md
 
 ### Rest
@@ -3171,6 +3184,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | new.hit_die | 8 | HP | hit die of a new character (and its level-1 HP) |
 | new.reactions | 1 | reactions | reactions of a new character |
 | tick.aftermath_lasted_factor | 2 | factor | package 57 (owner Q404): an aftermath of the rule lasted runs this many times the rounds its status ran (rage 6 rounds -> fatigue 12) when the status names no factor |
+| tick.spell_until_ended_over | 20 | rounds | package 58 (owner 2026-12-09): a spell status lasting MORE than this many rounds is applied until ended (practically infinite, no timer); the hover keeps the original duration text |
 | tick.max_order_items | 6 | items | all orders of the tick's balance items are tried up to this many (then greedy) |
 | hands.default_shield_side | "left" | hand | a shield taken up without a side goes to this hand (ac_zones.md: shield in the LEFT hand) |
 | hands.default_weapon_sides | ["right", "left"] | hands | an item other than a shield goes to the first free hand of this list (assumption Q160) |

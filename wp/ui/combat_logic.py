@@ -12,6 +12,7 @@ tab_list(item, default) -> the tab ids of the tab bar (the layout item's own "ta
 """
 ALL, ACTIVE, FAVORITES = "all", "active", "favorites"
 MODES = (ALL, ACTIVE, FAVORITES)
+NL = "\n"                              # the line break of a hover text (package 58)
 TICKS = "ticks"                        # Status.duration kinds (core effects.TICKS / END_OF_COMBAT)
 END_OF_COMBAT = "end_of_combat"
 
@@ -33,7 +34,18 @@ def entry_text(entry):
         return "statuses.rounds", (rem,)
     if kind == END_OF_COMBAT:
         return "statuses.end_of_combat", ()
+    if getattr(entry, "nominal_rounds", 0):          # package 58: a long spell status (more than 20 rounds)
+        return "statuses.nominal", ()
     return "statuses.infinite", ()
+
+
+def nominal_tip(tr, entry):
+    """Package 58 (owner 2026-12-09): "dlitel'nost': <the original text> (uslovno beskonechno)"; "" if not one."""
+    n = getattr(entry, "nominal_rounds", 0)
+    if not n:
+        return ""
+    text = getattr(entry, "duration_text", "") or tr("statuses.nominal_rounds", n=n)
+    return tr("statuses.nominal_tip", text=text, n=n)
 
 
 def next_square(squares):

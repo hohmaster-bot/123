@@ -7,6 +7,9 @@ apply_status(entry, ticks, timer, source): a status catalog entry (or the status
 spell_status(spid, index, timer, ticks): the status block row `index` of a known spell: a BUFF on oneself for the
     rounds its duration formula gives on the current sheet (e.g. "level"); timer=True (a DEBUFF on enemies, or any
     row) adds it as a timer only. The status gets the effects and the one-time part of its catalog status.
+    Package 58 (owner 2026-12-09): a spell status of MORE than tick.spell_until_ended_over (20) rounds is put on
+    until ended (no countdown); its hover says the original duration text "(uslovno beskonechno)". The same rule for
+    apply_status of a spell catalog status (source spell:...).
 set_status_group(sid, group, entry): "sokhranit' kak istochnik...": the status goes to the player's own source of the
     window ("Soyuzniki"); with an entry (a catalog row not on the sheet) an inactive copy is saved there.
 Everything else (on / off, end, change the rounds, delete) is the status container commands (combat_cmds).
@@ -53,12 +56,47 @@ def _same(ch, st):
     return next((s for s in ch.statuses if s.source == st.source and s.name == st.name and s.kind == st.kind), None)
 
 
+DURATION_FIELDS = ("duration", "full_ticks", "nominal_rounds", "duration_text")
+
+
+def until_ended_over():
+    """Package 58 (owner 2026-12-09): a spell status of MORE rounds than this is applied until ended."""
+    from wp.rules_data import rules as rd
+    return int(rd.const("tick.spell_until_ended_over"))
+
+
+def long_rule(st, n):
+    """(status, ticks) after the owner rule of long spell statuses: more than until_ended_over() rounds = until ended
+    (no countdown, no timer), the rounds it would have had kept in nominal_rounds for the hover; else unchanged."""
+    if n is None or n <= until_ended_over():
+        return st, n
+    return replace(st, duration=ef.INFINITE, full_ticks=0, remaining=0, nominal_rounds=int(n)), None
+
+
+def _synced(ch, have, st):
+    """The sheet entry `have` with the duration fields of the new status st (a spell status long or short now)."""
+    if all(getattr(have, k) == getattr(st, k) for k in DURATION_FIELDS):
+        return ch, have
+    was_ticks = have.duration == ef.TICKS
+    have = replace(have, **{k: getattr(st, k) for k in DURATION_FIELDS})
+    if have.duration != ef.TICKS:
+        have = replace(have, remaining=0)
+    elif not was_ticks and have.active:
+        have = replace(have, remaining=have.full_ticks)
+    return replace(ch, statuses=tuple(have if s.sid == have.sid else s for s in ch.statuses)), have
+
+
 def _put_on(ch, st, ticks):
     """The character with st active: a new entry (add_status), or the same entry on again / with the new rounds."""
     have = _same(ch, st)
     if have is None:
         r = REGISTRY["add_status"](ch, status=st, ticks=ticks, active=True)
         return r.state, r.state.statuses[-1].sid
+    if st.nominal_rounds or have.nominal_rounds:
+        was = have
+        ch, have = _synced(ch, have, st)
+        if have.active and was.duration != have.duration:
+            return ch, have.sid
     if not have.active:
         if ticks is not None and have.duration != ef.TICKS:
             have = replace(have, duration=ef.TICKS, full_ticks=ticks)
@@ -75,11 +113,14 @@ def apply_status(ch, entry=None, ticks=None, timer=False, source=""):
     entry = dict(entry or {})
     if not source and entry.get("id"):
         source = CATALOG + str(entry["id"])
-    st = _built(entry, _ticks(ticks), bool(timer), source)
-    if st.duration == ef.TICKS and not (_ticks(ticks) or st.full_ticks):
+    n = _ticks(ticks)
+    st = _built(entry, n, bool(timer), source)
+    if st.duration == ef.TICKS and not (n or st.full_ticks):
         raise CommandError("status %s lasts N ticks: give the number of ticks (> 0)" % st.name, "status_lasts_n_ticks",
                            values=(st.name,))
-    new, sid = _put_on(ch, st, _ticks(ticks))
+    if source.startswith(SPELL):           # package 58: the status of a spell (an ally's spell of the catalog)
+        st, n = long_rule(st, n if n is not None else (st.full_ticks if st.duration == ef.TICKS else None))
+    new, sid = _put_on(ch, st, n)
     return commit(new, "apply_status", "%s on (%s)" % (st.name, "timer" if timer else "status"), {"sid": sid})
 
 
@@ -114,7 +155,7 @@ def row_entry(sp, row, index):
     return dict(base, id="%s_%d" % (sp.spid, index), name=row.name or base.get("name") or sp.name,
                 text=row.text or base.get("text") or base.get("description", ""),
                 kind=row.kind if row.kind in (ef.BUFF, ef.DEBUFF) else ef.BUFF, escape_dc=row.escape_dc,
-                duration=ef.INFINITE)
+                duration=ef.INFINITE, duration_text=str(getattr(sp, "duration", "") or ""), nominal_rounds=0)
 
 
 @command
@@ -125,10 +166,11 @@ def spell_status(ch, spid="", index=0, timer=False, ticks=None):
     if n is not None and n <= 0:
         raise CommandError("status %s: the formula gives %d rounds" % (row.name, n), "status_rounds_positive",
                            values=(n,))
-    st = _built(row_entry(sp, row, int(index)), n, bool(timer), SPELL + sp.spid)
-    new, sid = _put_on(ch, st, n)
-    return commit(new, "spell_status", "%s %s %s" % (sp.spid, row.name, "timer" if timer else "self"),
-                  {"sid": sid, "rounds": n})
+    st, ticks = long_rule(_built(row_entry(sp, row, int(index)), n, bool(timer), SPELL + sp.spid), n)
+    new, sid = _put_on(ch, st, ticks)
+    return commit(new, "spell_status", "%s %s %s%s" % (sp.spid, row.name, "timer" if timer else "self",
+                                                       " until ended" if st.nominal_rounds else ""),
+                  {"sid": sid, "rounds": n, "until_ended": bool(st.nominal_rounds)})
 
 
 @command

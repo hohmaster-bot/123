@@ -1540,5 +1540,12 @@
  "actives.launch.fail_margin": "Уязвимости цели: 1 + 1 за каждые полные 5 провала спасброска рефлекса (спросит при нажатии)",
  "actives.ask.vuln_bonus": "Какие бонусы даёт сама уязвимость? ({name}: {base} + бонусы)",
  "actives.asked.vuln_bonus": "Урон молнией: уровень {base} + бонусы уязвимости {asked} = {total} (электричество)",
- "actives.launch.vuln_bonus": "Удар молнией: уровень колдуна {base} + бонусы от самой уязвимости (спросит при нажатии)"
+ "actives.launch.vuln_bonus": "Удар молнией: уровень колдуна {base} + бонусы от самой уязвимости (спросит при нажатии)",
+ "statuses.nominal": "условно бесконечно",
+ "statuses.nominal_rounds": "{n} раундов",
+ "statuses.nominal_tip": "Длительность: {text} (условно бесконечно)",
+ "status_window.state.formula_long": "по формуле: {n} раундов → условно бесконечно",
+ "status_window.state.nominal": "вкл (условно бесконечно)",
+ "rules.tick.spell_until_ended_over": "Статус заклинания дольше N раундов — условно бесконечный",
+ "spell_status.rounds_long": "{n} раундов → условно бесконечно"
 }

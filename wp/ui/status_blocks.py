@@ -189,6 +189,7 @@ class StatusesBlock(_Scroll):
                 win = self.win
                 danger = self.session.theme(win.system_dark() if win is not None else None)["colors"]["danger"]
                 base = tr("statuses.dice", values=(e.per_tick_dice,)) if e.per_tick_dice else ""   # package 44 P3
+                base = cl.NL.join(x for x in (base, cl.nominal_tip(tr, e)) if x)            # package 58
                 name.setToolTip(tlg.link_tooltip(self.session.view("links"), "status:" + e.eid, tr, danger, base))
             self.rows[e.eid] = widgets
             self.list.addLayout(row)

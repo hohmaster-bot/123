@@ -208,7 +208,7 @@ S.case("haste-self", "Haste on myself = caster level rounds: level 5 -> 5, level
 
 
 def _entangle_timer():
-    ch = _spell(3, "entangle")
+    ch = _spell(2, "entangle")         # package 58: level 2 = 20 rounds (more than 20 = until ended, test_pkg58a)
     sp = ch.spells[-1]
     on = dispatch(ch, "spell_status", spid=sp.spid, index=0, timer=True).state
     e = st(on, "\u0417\u0430\u043f\u0443\u0442\u0430\u043d")
@@ -216,8 +216,8 @@ def _entangle_timer():
             reason(ch, "spell_status", spid=sp.spid, index=3))
 
 
-S.case("entangle-timer", "Entangle as a timer only at level 3: 10 x 3 = 30 rounds, no effect, the escape DC text; "
-       "a missing row refused", (30, "timer", (), 10, 0, "\u0421\u0438\u043b\u0430 \u0438\u043b\u0438 \u041c\u0430\u0441\u0442\u0435\u0440 \u043f\u043e\u0431\u0435\u0433\u0430, \u041a\u0421 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u044f",
+S.case("entangle-timer", "Entangle as a timer only at level 2: 10 x 2 = 20 rounds (the owner limit 20 keeps the "
+       "timer, package 58), no effect, the escape DC text; a missing row refused", (20, "timer", (), 10, 0, "\u0421\u0438\u043b\u0430 \u0438\u043b\u0438 \u041c\u0430\u0441\u0442\u0435\u0440 \u043f\u043e\u0431\u0435\u0433\u0430, \u041a\u0421 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u044f",
                                  "spell_status_missing"))(_entangle_timer)
 
 

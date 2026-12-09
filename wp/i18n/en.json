@@ -1737,5 +1737,12 @@
  "actives.launch.fail_margin": "Vulnerabilities of the target: 1 + 1 per full 5 of the failed Reflex save (asks when pressed)",
  "actives.ask.vuln_bonus": "What bonuses does the vulnerability itself give? ({name}: {base} + bonuses)",
  "actives.asked.vuln_bonus": "Lightning: level {base} + vulnerability bonuses {asked} = {total} (electricity)",
- "actives.launch.vuln_bonus": "Lightning strike: warlock level {base} + the bonuses of the vulnerability itself (asks when pressed)"
+ "actives.launch.vuln_bonus": "Lightning strike: warlock level {base} + the bonuses of the vulnerability itself (asks when pressed)",
+ "statuses.nominal": "practically infinite",
+ "statuses.nominal_rounds": "{n} rounds",
+ "statuses.nominal_tip": "Duration: {text} (practically infinite)",
+ "status_window.state.formula_long": "by formula: {n} rounds -> practically infinite",
+ "status_window.state.nominal": "on (practically infinite)",
+ "rules.tick.spell_until_ended_over": "A spell status longer than N rounds is practically infinite",
+ "spell_status.rounds_long": "{n} rounds -> practically infinite"
 }

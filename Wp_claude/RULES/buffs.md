@@ -304,3 +304,16 @@ damage formula, e.g. "caster level rounds"), escape DC (fields: ability or numbe
   to the statuses as a TIMER ONLY ("просто таймер"); the hover of the timer shows the rounds left and the effect.
 - The statuses of a catalog spell are copied into the spell card when it is taken; the spell catalog statuses are
   also a source of the status window (an ally's spell: applied with the rounds typed by hand).
+
+## Long spell statuses [OWNER 2026-12-09, package 58]
+Owner rule: a spell status (and any status applied from a spell block) whose duration is MORE THAN 20 ROUNDS is
+treated as practically INFINITE.
+- When it is applied (the spell card "На себя" / "Только таймер", the status window, "Применить" of a spell catalog
+  status) it gets the duration "until ended": no round countdown, no timer shown; it ends by hand.
+- The hover says "Длительность: <the original text, e.g. 1 hour/level> (условно бесконечно)"; the original duration
+  text of the spell is kept on the status.
+- 20 rounds or less keeps the timer. The limit is the constant `tick.spell_until_ended_over` (20).
+- Examples: Mage Armor (600 x level) and Bull's Strength (10 x level) are until ended at any level; Haste (level
+  rounds) keeps its timer up to level 20 and is until ended at level 21+; Entangle (10 x level): level 2 = 20 rounds
+  (timer), level 3 = 30 (until ended).
+- A status of the plain status catalog (not a spell) keeps the rounds typed by hand (Q420).

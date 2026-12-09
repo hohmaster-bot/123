@@ -2,7 +2,7 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (920)
+## Нет в ru.json (921)
 
 ### catalog (121)
 - `catalog.field.ability_id`
@@ -395,7 +395,7 @@
 - `resource.ov`
 - `resource.training`
 
-### rules (325)
+### rules (326)
 - `rules.ability.mod_base`
 - `rules.ability.mod_base.desc`
 - `rules.ability.mod_divisor`
@@ -597,6 +597,7 @@
 - `rules.tick.aftermath_lasted_factor.desc`
 - `rules.tick.max_order_items`
 - `rules.tick.max_order_items.desc`
+- `rules.tick.spell_until_ended_over.desc`
 - `rules.training.ability_step`
 - `rules.training.ability_step.desc`
 - `rules.training.armor_grade_cost`
@@ -948,7 +949,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (732)
+## Нет в en.json (733)
 
 ### catalog (121)
 - `catalog.field.ability_id`
@@ -1108,7 +1109,7 @@
 - `panel.training`
 - `panel.training.desc`
 
-### rules (325)
+### rules (326)
 - `rules.ability.mod_base`
 - `rules.ability.mod_base.desc`
 - `rules.ability.mod_divisor`
@@ -1310,6 +1311,7 @@
 - `rules.tick.aftermath_lasted_factor.desc`
 - `rules.tick.max_order_items`
 - `rules.tick.max_order_items.desc`
+- `rules.tick.spell_until_ended_over.desc`
 - `rules.training.ability_step`
 - `rules.training.ability_step.desc`
 - `rules.training.armor_grade_cost`
@@ -1700,7 +1702,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (1220)
+## Лишние ключи (нигде не нужны) (1226)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -2537,6 +2539,7 @@
 - `spell_status.formula`
 - `spell_status.line`
 - `spell_status.rounds`
+- `spell_status.rounds_long`
 - `spell_status.self`
 - `spell_status.timer`
 - `spell_status.until_end`
@@ -2566,6 +2569,8 @@
 - `status_window.source.spells`
 - `status_window.state.catalog`
 - `status_window.state.formula`
+- `status_window.state.formula_long`
+- `status_window.state.nominal`
 - `status_window.state.off`
 - `status_window.state.on_end_of_combat`
 - `status_window.state.on_infinite`
@@ -2592,6 +2597,9 @@
 - `statuses.filter.all`
 - `statuses.filter.favorites`
 - `statuses.infinite`
+- `statuses.nominal`
+- `statuses.nominal_rounds`
+- `statuses.nominal_tip`
 - `statuses.off`
 - `statuses.on`
 - `statuses.rounds`

@@ -171,6 +171,10 @@ class Status:
     rounds_lasted: int = 0
     aftermath_rule: str = ""
     aftermath_n: int = 0
+    # package 58 (owner 2026-12-09, RULES/buffs.md "Long spell statuses"): the original duration text of a spell status
+    # ("1 hour/level") and, when the rule made it until ended, the rounds its formula gave (0 = a real duration)
+    duration_text: str = ""
+    nominal_rounds: int = 0
 
     def __post_init__(self):
         freeze_fields(self, ("per_tick_restore",))     # read-only (package 16 A7)
