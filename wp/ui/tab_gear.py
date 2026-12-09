@@ -156,8 +156,9 @@ class InventoryPage(GearPage):
         return self.run("set_requirements_met", iid=row[0], on=bool(on))
 
     def act(self, key):
-        if key == "new_item":
-            return self.new_item()
+        if key == "new_item":                # package 58 (GP22): the short form, the item appears at once
+            from wp.ui.quick_item import open_quick_item
+            return open_quick_item(self)
         row = self.selected()
         if row is None:
             return None

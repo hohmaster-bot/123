@@ -22,22 +22,44 @@ from wp.ui.tab_gear import InventoryPage  # noqa: E402,F401
 class SkillsPage(Page):
     TAB = "skills"
     COLS = ("name", "tier", "ranks", "bonus")
-    ACTIONS = ("rank_up",)
+    ACTIONS = ("rank_up", "sources")
     EDITABLE = True                    # package 42 P2: the skill form (tier, ranks by hand, flags; editor mode)
+    REMOVABLE = True                   # package 58 (GP24): Remove a skill (editor mode, remove_taken)
+    BONUS_COL = 3
 
     def target(self):
         row = self.selected()
         return None if row is None else ("skills", row[0])
+
+    def removable(self):
+        return self.target()
 
     def show_data(self, tr, s):
         rows = tl.skill_rows(s.view("skills"))
         self.summary.setText(tr("tabs_page.skills.summary", tp=s.view("training")["training"], n=len(rows)))
         self.fill(rows, [(tl.skill_name(tr, name), tl.label(tr, "tier." + tier, tier), ranks, pl.signed(bonus))
                          for name, tier, ranks, bonus in rows])
+        for r, (name, _tier, _ranks, _bonus) in enumerate(rows):     # package 58 (GP24): the sources on hover
+            self.table.item(r, self.BONUS_COL).setToolTip(self.sources_tip(tr, s, name))
+        if "sources" in self.buttons:
+            self.buttons["sources"].setToolTip(tr("tabs_page.skills.sources_hint"))
+
+    def sources_tip(self, tr, s, name):
+        """"Ranks +1, Intelligence +2, advanced +3, <record> +1": every part of the bonus with its source."""
+        from wp.ui.sources_dialog import row_label
+        v = s.view("sources", number="skill:" + name)
+        parts = [tr("tabs_page.skills.source_part", name=row_label(tr, s, r["name"]), value=pl.signed(r["value"]))
+                 for r in v["rows"] if r["value"] and r["counted"]]
+        return tr("tabs_page.skills.sources_tip", total=pl.signed(v["total"]), parts=", ".join(parts) or "0")
 
     def act(self, key):
         row = self.selected()
-        return None if row is None else self.run("buy_skill_rank", name=row[0])
+        if row is None:
+            return None
+        if key == "sources":               # package 58 (GP24): the Sources window of the skill bonus
+            from wp.ui.sources_dialog import open_sources
+            return None if self.block.win is None else open_sources(self.block.win, "skill:" + row[0])
+        return self.run("buy_skill_rank", name=row[0])
 
 
 class FeatsPage(Page):

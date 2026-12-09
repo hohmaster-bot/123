@@ -321,6 +321,9 @@
     "wp/ui/combat_pressure.py": {
       "STEP": "a -1 / +1 press moves the pressure scale by one (UI, not a rule)"
     },
+    "wp/ui/quick_item.py": {
+      "WEIGHT_MAX": "the spin box range of the short item form (UI, not a rule)"
+    },
     "wp/ui/combat_tab.py": {
       "STEP": "a square click spends one action / reaction (UI, not a rule)"
     },

@@ -28,6 +28,22 @@ SHOW_ALL = "sources_show_all"
 FRAME_SIDES = 2                        # the table frame is on both sides (UI)
 
 
+def row_label(tr, session, raw):
+    """A row name: its locale text; an effect label without a key shows the label itself (package 50, GP64: never
+    the raw "source." prefix); "training:<id>" shows the catalog training's name; "stat.<id>" (package 58: the key
+    ability of a skill) its name."""
+    if raw.startswith("stat."):
+        return tr(raw)
+    if not raw.startswith(("source.", "layer.")):
+        return raw
+    rest = raw.split(".", 1)[1]
+    if rest.startswith("training:"):
+        from wp.app import ui_data
+        e = ui_data.catalog_entry(session, "trainings", rest[len("training:"):]) or {}
+        rest = e.get("name") or rest
+    return tl.label(tr, raw, rest)
+
+
 class SourcesDialog(SizedDialog, QDialog):
     def __init__(self, win, number):
         super().__init__(win)
@@ -67,16 +83,12 @@ class SourcesDialog(SizedDialog, QDialog):
         self.setup_size(win, "sources")
 
     def row_name(self, tr, raw):
-        """A row name: its locale text; an effect label without a key shows the label itself (package 50, GP64:
-        never the raw "source." prefix); "training:<id>" shows the catalog training's name."""
-        if not raw.startswith(("source.", "layer.")):
-            return raw
-        rest = raw.split(".", 1)[1]
-        if rest.startswith("training:"):
-            from wp.app import ui_data
-            e = ui_data.catalog_entry(self.session, "trainings", rest[len("training:"):]) or {}
-            rest = e.get("name") or rest
-        return tl.label(tr, raw, rest)
+        return row_label(tr, self.session, raw)
+
+    def number_name(self, tr):
+        if self.number.startswith("skill:"):    # package 58 (GP24): the bonus of one skill, by its name
+            return tr("sources.skill", name=tl.skill_name(tr, self.number[len("skill:"):]))
+        return tr("number." + self.number) if not self.number.startswith(("pool:", "ac:", "status:")) else self.number
 
     def tr(self, key, **params):
         return self.win.tr(key, **params)
@@ -86,10 +98,14 @@ class SourcesDialog(SizedDialog, QDialog):
         if self.session.character is None:
             return
         tr = self.tr
-        self.view = v = self.session.view("sources", number=self.number)
+        try:
+            self.view = v = self.session.view("sources", number=self.number)
+        except Exception:                  # noqa: BLE001 - package 58: the number is gone (a skill removed): close
+            self.view = None
+            self.close()
+            return
         edit = bool(v["editable"])
-        self.setWindowTitle(tr("sources.title", number=tr("number." + self.number)
-                               if not self.number.startswith(("pool:", "ac:", "status:")) else self.number))
+        self.setWindowTitle(tr("sources.title", number=self.number_name(tr)))
         self.total.setText(tr("sources.effects") if v.get("effects_only") else tr("sources.total", total=v["total"]))
         self.table.setHorizontalHeaderLabels([tr("sources.col." + c) for c in ("name", "kind", "value", "on")] + [""])
         self.show_all.setText(tr("sources.show_all"))

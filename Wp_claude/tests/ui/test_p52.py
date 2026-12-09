@@ -88,10 +88,11 @@ def _inventory():
                                                                 weight_l=1),)))
     catalog_add(w, "items", "healing_potion")
     inv = page(w, "inventory")
-    w.answer_text = "Fonar'"
-    inv.press("new_item")
+    inv.press("new_item")                  # package 58 (GP22): the short form "Dobavit' predmet"
+    form = type(w.item_dialog).__name__ if getattr(w, "item_dialog", None) is not None else ""
+    w.item_dialog.name.setText("Fonar'")
+    w.item_dialog.accept()
     own = s.character.items[-1]
-    form = type(w.form_dialog).__name__ if getattr(w, "form_dialog", None) is not None else ""
     inv.refresh(s)
     inv.select(row_of(inv, "healing_potion"))
     inv.press("to_pouch")
@@ -116,7 +117,7 @@ def _inventory():
 
 
 S.case("inventory", "catalog Add, New item + form, To unload, To base, hover, Use, To bag, Drop",
-       ("own", "FormDialog", ("pouch", 1), ("base", True), (True, True), 1, "bag", False))(_inventory)
+       ("own", "QuickItemDialog", ("pouch", 1), ("base", True), (True, True), 1, "bag", False))(_inventory)
 
 
 def _requirements():

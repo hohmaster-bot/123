@@ -161,5 +161,76 @@ S.case("injuries", "GP21: OT 7, a light injury taken (-2 = 5); 'Travma vylechena
        (5, 2, HEALED, True, (1, 5), True, 0, 0, True, True))(_injuries)
 
 
+# ------------------------------------------------------------------ P3 add an item
+ROPE = "\u0412\u0435\u0440\u0451\u0432\u043a\u0430"
+FLASK = "\u0424\u043b\u044f\u0433\u0430"
+
+
+def _add_item():
+    s, w = klementin("item")
+    b = combat(w)
+    page = b.tab_page("inventory")
+    b.show_tab("inventory")
+    label = page.buttons["new_item"].text()
+    n0 = len(s.character.items)
+    page.buttons["new_item"].click()
+    dlg = w.item_dialog
+    dlg.name.setText(ROPE)
+    dlg.weight.setValue(3)
+    dlg.quantity.setValue(2)
+    dlg.place.setCurrentIndex(dlg.place.findData("bag"))
+    dlg.slot.setCurrentIndex(dlg.slot.findData("belt"))
+    dlg.accept()
+    it = s.character.items[-1]
+    rope = (it.name, it.weight_l, it.quantity, it.slot, it.carried, it.pouch, it.source)
+    in_rows = ROPE in [r[1] for r in page.rows]
+    page.buttons["new_item"].click()
+    dlg = w.item_dialog
+    dlg.name.setText(FLASK)
+    dlg.weight.setValue(12)
+    dlg.place.setCurrentIndex(dlg.place.findData("pouch"))
+    dlg.accept()
+    warned = bool(b.message.text())
+    page.buttons["new_item"].click()
+    w.item_dialog.accept()                     # no name: nothing added
+    return label, len(s.character.items) - n0, rope, in_rows, s.character.items[-1].pouch, warned
+
+
+S.case("add-item", "GP22: 'Dobavit' predmet' -> the short form: Verevka 3 L x 2, bag, slot belt: in the inventory at "
+       "once (own); Flyaga 12 L to the unload (10 L): added with a warning; no name: nothing",
+       ("\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u043f\u0440\u0435\u0434\u043c\u0435\u0442", 2,
+        (ROPE, 3, 2, "belt", True, False, "own"), True, True, True))(_add_item)
+
+
+# ------------------------------------------------------------------ P4 skills: sources, remove
+def _skills():
+    s, w = klementin("skills")
+    b = combat(w)
+    page = b.tab_page("skills")
+    b.show_tab("skills")
+    i = [r[0] for r in page.rows].index("know_magic")
+    tip = page.table.item(i, page.BONUS_COL).toolTip()
+    page.select(i)
+    page.buttons["sources"].click()
+    v = w.sources.view
+    rows = [(r["name"], r["value"]) for r in v["rows"] if r["value"]]
+    title = w.sources.windowTitle()
+    remove_hidden = not page.buttons["remove_taken"].isVisible()
+    s.set_editor_mode(True)
+    w.refresh_all() if hasattr(w, "refresh_all") else page.refresh(s)
+    QAPP.processEvents()
+    i = [r[0] for r in page.rows].index("know_magic")
+    page.select(i)
+    page.buttons["remove_taken"].click()
+    gone = "know_magic" not in [k.name for k in s.character.skills]
+    s.set_editor_mode(False)
+    return (v["total"], rows, "+6" in tip and "+3" in tip, "\u00ab" in title, remove_hidden, gone)
+
+
+S.case("skills", "GP24: know_magic of Klementin = ranks 1 + Int 2 + advanced 3 = +6: the hover and the Sources window "
+       "name every part; Remove only in the editor mode removes the skill",
+       (6, [("source.skill_ranks", 1), ("stat.int", 2), ("source.skill_tier", 3)], True, True, True, True))(_skills)
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

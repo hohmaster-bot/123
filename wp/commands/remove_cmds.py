@@ -11,7 +11,8 @@ from dataclasses import replace
 from wp.commands.base import CommandError, command, commit
 
 TAKEN = {"feats": "fid", "items": "iid", "statuses": "sid", "quirks": "kid", "trainings": "tid",
-         "spells": "spid"}             # package 42 P5: a taken spell (the Spells tab Remove)
+         "spells": "spid",             # package 42 P5: a taken spell (the Spells tab Remove)
+         "skills": "name"}             # package 58 (GP24): a skill (the Skills tab Remove; no training refunded)
 BROUGHT = {"feats": "fid", "statuses": "sid", "pools": "pid", "quirks": "kid", "languages": "lid"}
 BASE_SPEED = "base_speed"
 EDITOR_ONLY = ("remove_taken",)

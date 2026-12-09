@@ -23,9 +23,9 @@ from wp.model import derived_view as dv  # noqa: E402
 S = Suite("test_pkg58b")
 
 
-def reason(ch, name, **kw):
+def reason(ch, cmd, **kw):
     try:
-        dispatch(ch, name, **kw)
+        dispatch(ch, cmd, **kw)
     except CommandError as e:
         return e.reason
     return "allowed"
@@ -95,6 +95,51 @@ S.case("permanent-warns", "a permanent injury: removed with the warning (never b
     _permanent)
 S.case("not-enough-ot", "a medium injury at OT 3: not_enough_ot", "not_enough_ot")(
     lambda: reason(replace(ck.hero(), trauma=3), "add_injury", severity="medium"))
+
+# ------------------------------------------------------------------ P3 add an item, P4 skills
+def _own_item():
+    r = dispatch(ck.hero(), "add_own_item", name="rope", weight_l=3, quantity=2, slot="belt")
+    it = r.state.items[-1]
+    pouch = dispatch(ck.hero(), "add_own_item", name="flask", weight_l=12, place="pouch")
+    return ((it.weight_l, it.quantity, it.slot, it.carried, it.source), tuple(pouch.info["warnings"]),
+            reason(ck.hero(), "add_own_item", name="x", weight_l=-1),
+            reason(ck.hero(), "add_own_item", name="x", quantity=0))
+
+
+S.case("own-item", "add_own_item: rope 3 L x 2, slot belt, carried, own; a 12 L flask in the unload (10 L, consumables) warns twice; "
+       "weight -1 / quantity 0 refused", ((3, 2, "belt", True, "own"), ("pouch_over", "pouch_not_consumable"), "out_of_range",
+                                          "out_of_range"))(_own_item)
+
+
+def _skill_sources():
+    from wp.model import sources
+    from wp.model.character import Skill
+    from wp.core.effects import Effect, Status
+    ch = replace(ck.hero(), skills=(Skill("know_magic", tier="advanced", ranks=1, stat="int"),))
+    st = Status("lore", effects=(Effect("skill:know_magic", 2, "competence"),))
+    ch = dispatch(ch, "add_status", status=st, active=True).state
+    v = sources.view(ch, "skill:know_magic")
+    rows = [(r["name"], r["value"]) for r in v["rows"] if r["value"]]
+    return v["total"], dv.skill_bonus(ch, "know_magic"), rows, sources.known(ch, "skill:nope")
+
+
+S.case("skill-sources", "skill sources: ranks 1 + advanced 3 + the status 'lore' +2 competence (+ Int mod of the "
+       "hero) = the skill bonus, the status named; an unknown skill is not a number",
+       (6 + dv.ability_mod(ck.hero(), "int"), 6 + dv.ability_mod(ck.hero(), "int"),
+                                  [("source.skill_ranks", 1), ("source.skill_tier", 3), ("lore", 2)]
+                                  + ([("stat.int", dv.ability_mod(ck.hero(), "int"))]
+                                     if dv.ability_mod(ck.hero(), "int") else []), False))(_skill_sources)
+
+
+def _remove_skill():
+    from wp.model.character import Skill
+    ch = replace(ck.hero(), skills=(Skill("know_magic", tier="advanced", ranks=1, stat="int"), Skill("search", stat="int")))
+    r = dispatch(ch, "remove_taken", collection="skills", oid="know_magic")
+    return tuple(s.name for s in r.state.skills), r.state.training == ch.training
+
+
+S.case("remove-skill", "remove_taken of a skill: only that skill goes, no training refunded", (("search",), True))(
+    _remove_skill)
 
 if __name__ == "__main__":
     sys.exit(S.run())

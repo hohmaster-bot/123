@@ -70,10 +70,16 @@ def move_item(ch, iid="", place=gv.BAG):
 
 
 @command
-def add_own_item(ch, name="", place=gv.BAG, kind="", tower=False):
+def add_own_item(ch, name="", place=gv.BAG, kind="", tower=False, weight_l=0, quantity=1, slot=""):
+    """Package 58 (GP22): the short form of the Inventory tab also gives the weight (L), the quantity and the slot."""
     name = str(name).strip()
     if not name:
         raise CommandError("an item needs a name", "name_required")
+    weight_l, quantity, slot = int(weight_l or 0), int(quantity if quantity not in (None, "") else 1), str(slot or "")
+    if weight_l < 0:
+        raise CommandError("the weight cannot be negative", "out_of_range", values=(weight_l, 0, None), min=0)
+    if quantity < 1:
+        raise CommandError("the quantity is at least 1", "out_of_range", values=(quantity, 1, None), min=1)
     if place not in gv.PLACES:
         raise CommandError("unknown place %r" % (place,), "unknown_place", values=(place,))
     base = kind == BASE_KIND
@@ -81,7 +87,8 @@ def add_own_item(ch, name="", place=gv.BAG, kind="", tower=False):
         place = gv.BASE
     iid = ids.make_id(name, [it.iid for it in ch.items])
     it = Item(iid=iid, name=name, kind=kind, source=OWN, base_buff=base, carried=place != gv.BASE,
-              pouch=place == gv.POUCH, tags=(gv.TOWER_TAG,) if base and tower else ())
+              pouch=place == gv.POUCH, tags=(gv.TOWER_TAG,) if base and tower else (), weight_l=weight_l,
+              quantity=quantity, slot=slot)
     new = replace(ch, items=ch.items + (it,))
     return commit(new, "add_own_item", "%s added" % name, {"iid": iid, "warnings": place_warnings(new, it)})
 

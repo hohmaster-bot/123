@@ -1766,5 +1766,22 @@
  "tabs_page.injuries.heal_hint_none": "Select an injury in the table",
  "tabs_page.injuries.heal_hint": "'{name}': once per cycle roll d12 outside the program; at most the healing rating ({rl}) = healed, press. Healing costs no OT (rule 'Healing rating').",
  "tabs_page.injuries.heal_hint_permanent": "'{name}' is a permanent injury: not healed normally, narrative removal only. The button removes it with a warning.",
- "warning.injury_permanent": "A permanent injury removed: usually only by the story"
+ "warning.injury_permanent": "A permanent injury removed: usually only by the story",
+ "gear.quick.title": "Add an item",
+ "gear.quick.name": "Name",
+ "gear.quick.weight": "Weight",
+ "gear.quick.litres": "L",
+ "gear.quick.quantity": "Quantity",
+ "gear.quick.place": "Where",
+ "gear.quick.slot": "Doll slot",
+ "gear.quick.no_slot": "none",
+ "gear.quick.place_hint": "Bag: carried; Unload: consumables, 10 L by default (over it: a warning); Base: not carried, no weight",
+ "tabs_page.skills.sources": "Sources",
+ "tabs_page.skills.sources_hint": "The Sources window of the selected skill bonus",
+ "tabs_page.skills.source_part": "{name} {value}",
+ "tabs_page.skills.sources_tip": "Bonus {total}: {parts}",
+ "sources.skill": "skill '{name}'",
+ "source.skill_ranks": "ranks",
+ "source.skill_tier": "advanced skill",
+ "source.skill_armor": "armor penalty"
 }

@@ -1706,7 +1706,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (1245)
+## Лишние ключи (нигде не нужны) (1262)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -2137,6 +2137,15 @@
 - `gear.place.hands`
 - `gear.place.pouch`
 - `gear.pouch_counter`
+- `gear.quick.litres`
+- `gear.quick.name`
+- `gear.quick.no_slot`
+- `gear.quick.place`
+- `gear.quick.place_hint`
+- `gear.quick.quantity`
+- `gear.quick.slot`
+- `gear.quick.title`
+- `gear.quick.weight`
 - `gear.source.catalog`
 - `gear.source.none`
 - `gear.source.own`
@@ -2496,6 +2505,9 @@
 - `source.pool_base`
 - `source.shield`
 - `source.size`
+- `source.skill_armor`
+- `source.skill_ranks`
+- `source.skill_tier`
 - `source.speed_other`
 - `source.spirit_base`
 - `source.stat_cha`
@@ -2532,6 +2544,7 @@
 - `sources.remove`
 - `sources.show_all`
 - `sources.situational`
+- `sources.skill`
 - `sources.title`
 - `sources.total`
 - `sources.unknown_constant`
@@ -2858,6 +2871,10 @@
 - `tabs_page.severity.medium`
 - `tabs_page.skills.empty`
 - `tabs_page.skills.rank_up`
+- `tabs_page.skills.source_part`
+- `tabs_page.skills.sources`
+- `tabs_page.skills.sources_hint`
+- `tabs_page.skills.sources_tip`
 - `tabs_page.skills.summary`
 - `tabs_page.spells.add`
 - `tabs_page.spells.any_circle`

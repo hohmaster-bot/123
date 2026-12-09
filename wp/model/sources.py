@@ -38,6 +38,9 @@ def known(ch, number):
         return number[len(sr.AC):] in acz.CELLS
     if number.startswith(STATUS):
         return any(s.sid == number[len(STATUS):] for s in ch.statuses)
+    from wp.model import skill_sources
+    if number.startswith(skill_sources.PREFIX):      # package 58 (GP24): the bonus of one skill
+        return skill_sources.known(ch, number)
     return number.startswith(sr.CONST)      # package 37: any name (an unknown one gives a warning, never a raise)
 
 
@@ -355,6 +358,11 @@ def view(ch, number):
         total, rows = _status(ch, number[len(STATUS):])
         return {"number": number, "total": 0, "rows": tuple(rows), "target": "", "editable_target": False,
                 "effects_only": True}
+    from wp.model import skill_sources
+    if number.startswith(skill_sources.PREFIX):      # package 58 (GP24): read-only, no manual rows
+        total, rows = skill_sources.view(ch, number[len(skill_sources.PREFIX):])
+        return {"number": number, "total": int(total), "rows": tuple(rows), "target": "", "editable_target": False,
+                "effects_only": False}
     if number.startswith(sr.POOL):
         total, rows = _pool(ch, number[len(sr.POOL):])
     elif number.startswith(sr.AC):

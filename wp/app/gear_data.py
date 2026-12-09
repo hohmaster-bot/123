@@ -10,6 +10,12 @@ OWN, BASE_KIND, MODES, RECHARGES = cc.OWN, cc.BASE_KIND, cc.MODES, cc.RECHARGES
 ENTRY_IDS, HAND_ENTRIES = dl.ENTRY_IDS, dl.HAND_ENTRIES
 
 
+def slot_ids(session):
+    """Package 58: the doll slot ids an own item may name (the catalog doll_slots; "" = none)."""
+    from wp.app import forms
+    return tuple(x for x in (forms.choices(session, "slot") or ()) if x)
+
+
 def usable(it):
     return cc.item_usable(it)
 
