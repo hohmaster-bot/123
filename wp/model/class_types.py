@@ -139,7 +139,8 @@ class ClassActive:
     a lower overload warns (warn, never block).
     ask / ask_adds: package 55 (owner, Dozhd' magii): a number of the ENEMY side the program cannot know (ask = its
     prompt id, e.g. "vulnerabilities"): pressing the button asks the player (a number, default 0); the result is the
-    number ask_adds of the ability (e.g. the max circle) + the typed number ("krug N + uyazvimosti")."""
+    number ask_adds of the ability (e.g. the max circle) + the typed number ("krug N + uyazvimosti"); package 57:
+    ask_formula = the result as a formula of the typed number (variable "asked", e.g. "1 + asked / 5")."""
     aid: str
     name: str = ""
     text: str = ""
@@ -151,3 +152,5 @@ class ClassActive:
     min_overload: str = ""             # package 54 (Q366): a formula ("2 * max_circle"); below it use_active WARNS
     ask: str = ""                      # package 55: the enemy-side number the player types (prompt id)
     ask_adds: str = ""                 # package 55: the number id the typed number is added to
+    ask_formula: str = ""              # package 57 (Q400): the result as a formula of the typed number "asked"
+                                       # ("1 + asked / 5": Khaos bitvy); "" = ask_adds + asked

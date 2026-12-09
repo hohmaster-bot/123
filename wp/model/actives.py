@@ -86,6 +86,20 @@ def hover(ch, f, a):
             "ask": getattr(a, "ask", ""), "ask_number": asked_base(ch, a)}
 
 
+ASKED = "asked"
+
+
+def asked_total(ch, a, base, n):
+    """Package 57 (Q400): the result of an asked active: its ask_formula with the typed number as "asked" (a broken
+    formula reads 0), else the base number + the typed number."""
+    formula = getattr(a, "ask_formula", "")
+    if not formula:
+        return base + n
+    import re
+    from wp.model import class_view as cv
+    return cv.formula_value(ch, re.sub(r"\b%s\b" % ASKED, "(%d)" % int(n), formula))
+
+
 def asked_base(ch, a):
     """Package 55: (name, value) of the number the typed enemy-side number is added to, or None."""
     nid = getattr(a, "ask_adds", "")

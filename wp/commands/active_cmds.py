@@ -43,7 +43,7 @@ def use_active(ch, fid="", aid="", asked=None):
             raise CommandError("the typed number cannot be negative", "out_of_range", values=(n, 0, None), min=0)
         base = ac.asked_base(ch, a)
         value = int(base[1]) if base is not None else 0
-        info["asked"] = (value, n, value + n)
+        info["asked"] = (value, n, ac.asked_total(ch, a, value, n))
     if a.min_overload:                         # package 54 (Q366): the overload condition warns, never blocks
         from wp.model import class_view as cv
         need = cv.formula_value(ch, a.min_overload)

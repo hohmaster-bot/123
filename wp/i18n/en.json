@@ -1729,5 +1729,11 @@
  "status_window.tip.aftermath_rule.until_ended": "Aftermath duration: until ended by hand",
  "status_window.tip.aftermath_rule.lasted": "Aftermath duration: {n} x rounds lasted (lasted {lasted}: {total} rounds)",
  "status_window.tip.lasted": "Rounds lasted: {n}",
- "status_window.own_source_missing": "Own status source \"{values[0]}\" is not in the catalog: the statuses stay, save the source again (\"Save as source...\")."
+ "status_window.own_source_missing": "Own status source \"{values[0]}\" is not in the catalog: the statuses stay, save the source again (\"Save as source...\").",
+ "actives.ask.fail_margin": "By how much did the target fail its Reflex save? (vulnerabilities: 1 + 1 per 5 of the failure)",
+ "actives.asked.fail_margin": "Vulnerabilities of the target: 1 + failure {asked} / 5 = {total}",
+ "actives.launch.fail_margin": "Vulnerabilities of the target: 1 + 1 per full 5 of the failed Reflex save (asks when pressed)",
+ "actives.ask.vuln_bonus": "What bonuses does the vulnerability itself give? ({name}: {base} + bonuses)",
+ "actives.asked.vuln_bonus": "Lightning: level {base} + vulnerability bonuses {asked} = {total} (electricity)",
+ "actives.launch.vuln_bonus": "Lightning strike: warlock level {base} + the bonuses of the vulnerability itself (asks when pressed)"
 }

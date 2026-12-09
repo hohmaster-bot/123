@@ -71,7 +71,8 @@ def _actives(a):
     return tuple(ClassActive(x["id"], x.get("name", x["id"]), x.get("text", ""), str(x.get("spend", "")),
                              str(x.get("drop_status", "")), int(x.get("set_overload", -1)),
                              str(x.get("add_status", "")), tuple(x.get("hover", ())),
-                             str(x.get("min_overload", "")), str(x.get("ask", "")), str(x.get("ask_adds", "")))
+                             str(x.get("min_overload", "")), str(x.get("ask", "")), str(x.get("ask_adds", "")),
+                             str(x.get("ask_formula", "")))
                  for x in a.get("actives", ()))
 
 

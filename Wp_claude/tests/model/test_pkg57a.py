@@ -125,5 +125,39 @@ S.case("counting", "until ended counts too (2); an inactive status does not coun
        (2, 2, 0))(_counting)
 
 
+# ------------------------------------------------------------------ Part 5 (Q400): enemy-side numbers
+# Khaos bitvy (volshebnik.txt 117): "Pri provale cel' poluchaet uyazvimost', plyus dopolnitel'nuyu uyazvimost' za
+# kazhdye 5 provala": failed by 0 -> 1, by 4 -> 1, by 7 -> 2, by 10 -> 3. Oblako ceranomansii (koldun.txt 301):
+# "1 urona elektrichestvom za uroven' koldyna plyus bonusy ot samoj uyazvimosti": level 4 + bonuses 2 = 6; none -> 4.
+def _chaos():
+    from dataclasses import replace
+    from wp.model import actives as ac
+    ch = ck.taken(replace(dispatch(ck.hero(), "set_class", class_id="volshebnik").state, level=5),
+                  "volsh_school_evocation_1")
+    f = next(x for x in ch.feats if x.fid == "volsh_school_evocation_1")
+    h = ac.hover(ch, f, f.actives[0])
+    got = [dispatch(ch, "use_active", fid=f.fid, aid="chaos_vulns", asked=n).info["asked"][2] for n in (0, 4, 7, 10)]
+    return h["ask"], got
+
+
+S.case("chaos", "Khaos bitvy asks the failure margin: 0 -> 1, 4 -> 1, 7 -> 2, 10 -> 3", ("fail_margin", [1, 1, 2, 3]))(
+    _chaos)
+
+
+def _cloud():
+    from dataclasses import replace
+    from wp.model import actives as ac
+    ch = ck.taken(replace(dispatch(ck.hero(), "set_class", class_id="koldun").state, level=4), "koldun_cerano_cloud")
+    f = next(x for x in ch.feats if x.fid == "koldun_cerano_cloud")
+    a = next(x for x in f.actives if x.aid == "cloud_bolt")
+    h = ac.hover(ch, f, a)
+    return (h["ask"], h["ask_number"][1], dispatch(ch, "use_active", fid=f.fid, aid="cloud_bolt", asked=2).info["asked"],
+            dispatch(ch, "use_active", fid=f.fid, aid="cloud_bolt").info["asked"])
+
+
+S.case("cloud", "Oblako ceranomansii, level 4: asks the vulnerability bonuses; 2 -> 4 + 2 = 6; none -> 4",
+       ("vuln_bonus", 4, (4, 2, 6), (4, 0, 4)))(_cloud)
+
+
 if __name__ == "__main__":
     sys.exit(S.run())
