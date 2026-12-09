@@ -1,22 +1,20 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: 5 (UI) Classic steps 1-8 DONE; races, classes (3) DONE; Lite not started.
-Last finished package: 55 (the item qualification level + "Квалификация +1" (Q385), every training purchase of
-RULES/training.md in the catalog (GP07), the feat Грамотность, no class mana without a table (Q393 changed), metamagic
-cost tests (Q395), Дождь магии asks the vulnerabilities, fast healing / regeneration at zero initiative (Q398)).
-Last report: `Wp_claude/tests/PACKAGE55_REPORT.md`. Walkthrough re-run: `Wp_claude/tests/WALKTHROUGH_51.md`.
+Last finished package: 56 (statuses: the status window "Окно статусов..." with sources Класс / Заклинания / Квирк /
+Предмет / own sources / the status catalog / the spell catalog; the status catalog folder + the OGL seed; kind, escape
+DC, aftermath automatic or asked (tick, manual end, consumable); the spell status block: buff "На себя", debuff
+"Просто таймер"; the Class tab on / off shares the window record).
+Last report: `Wp_claude/tests/PACKAGE56_REPORT.md`. Walkthrough re-run: `Wp_claude/tests/WALKTHROUGH_51.md`.
 
-## Tests (last run in package 55)
-- `python Wp_claude/tests/run_all.py`: suites 176, passed 176 (package 55).
-- `python Wp_claude/tests/break_check.py` FULL run (package 55 changes the tick, the class mana, the catalog purchase path): entries 956, caught 929 + 27 rerun and caught (22 a stale test copy, 5 moved patterns updated).
-- UI suites tests/ui/*.py run headless inside run_all; screenshots tests/ui_shots/. Discovery drivers (not in
-  run_all): tests/walkthrough/ run_walkthrough.py, catalog_sweep.py, sources_check.py.
-- Legacy baseline (separate): 105 examples, 69 pass, 17 fail, 19 not built (BASELINE_REPORT.md).
+## Tests (last run in package 56)
+- `python Wp_claude/tests/run_all.py`: suites 178, passed 178 (package 56).
+- `python Wp_claude/tests/break_check.py` FULL run (package 56 adds the aftermath hook, timer statuses, one-time catalog effects): entries 979, caught 976 + 3 moved patterns updated and rerun, caught.
 
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
-- Open: 14 entries (Q368-Q374 package 49; package 54: Q394 metamagic effects, Q396 school numbers, Q397 the Колдун
-  caster level; package 55: Q398 heal order, Q399 "новая черта 200+", Q400 Дождь магии per target, Q401 Грамотность).
-  Closed in package 55: Q384-Q388, Q393, Q395. Russian texts: TRANSLATION_TODO.md.
+- Open: 24 entries (Q368-Q374 package 49; package 54: Q394 metamagic effects, Q396 school numbers, Q397 the Колдун
+  caster level; package 55: Q398 heal order, Q399 "новая черта 200+", Q400 Дождь магии per target, Q401 Грамотность;
+  package 56: Q402-Q411 status assumptions). Closed in package 56: none. Russian texts: TRANSLATION_TODO.md.
 
 ## Next (ROADMAP.md, Phase 5 item 12)
 1. The owner: Q368-Q401. 2. Russian spell texts (the Russian package). 3. P53 combat and tab details, P54 Sources and hovers (the base slots Sources)

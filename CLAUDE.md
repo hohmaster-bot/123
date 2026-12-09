@@ -6,11 +6,11 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 55 (the item qualification level + "Квалификация +1", every training purchase in the catalog, the feat
-Грамотность, no class mana without a table (Q393 changed), metamagic cost tests, Дождь магии asks the vulnerabilities,
-fast healing / regeneration at zero initiative). Report: `Wp_claude/tests/PACKAGE55_REPORT.md`. Next: ROADMAP.md
-Phase 5 item 12 (P53 combat and tab details) and the owner's answers to OPEN_QUESTIONS (Q398-Q401 new). Update this
-block every package.
+Last package: 56 (statuses: the status window "Окно статусов..." by source + the status catalog folder with the OGL
+seed, kind / escape DC / aftermath (automatic or asked, after the tick, a manual end, a consumable), the spell status
+block (buff on myself for the formula rounds, debuff as a timer only), the Class tab on / off = the same record).
+Report: `Wp_claude/tests/PACKAGE56_REPORT.md`. Next: ROADMAP.md Phase 5 item 12 (P53 combat and tab details) and the
+owner's answers to OPEN_QUESTIONS (Q402-Q411 new). Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

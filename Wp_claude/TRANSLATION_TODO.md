@@ -2,9 +2,9 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (879)
+## Нет в ru.json (878)
 
-### catalog (122)
+### catalog (121)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -60,7 +60,6 @@
 - `catalog.field.ignores_iterative`
 - `catalog.field.ilvl`
 - `catalog.field.is_stance`
-- `catalog.field.kind`
 - `catalog.field.max_dex`
 - `catalog.field.min_level`
 - `catalog.field.name`
@@ -907,9 +906,9 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (691)
+## Нет в en.json (690)
 
-### catalog (122)
+### catalog (121)
 - `catalog.field.ability_id`
 - `catalog.field.ac_bonus`
 - `catalog.field.access_class`
@@ -965,7 +964,6 @@
 - `catalog.field.ignores_iterative`
 - `catalog.field.ilvl`
 - `catalog.field.is_stance`
-- `catalog.field.kind`
 - `catalog.field.max_dex`
 - `catalog.field.min_level`
 - `catalog.field.name`
@@ -1618,7 +1616,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (1122)
+## Лишние ключи (нигде не нужны) (1201)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1731,6 +1729,9 @@
 - `class_tab.src.own`
 - `class_tab.src.progression`
 - `class_tab.src.table`
+- `class_tab.toggle_off`
+- `class_tab.toggle_on`
+- `class_tab.toggle_rounds`
 - `combat.actions`
 - `combat.attacks`
 - `combat.cycle`
@@ -1838,6 +1839,8 @@
 - `form.bad_row`
 - `form.cancel`
 - `form.field.action`
+- `form.field.aftermath`
+- `form.field.aftermath_ask`
 - `form.field.amount`
 - `form.field.area`
 - `form.field.armor`
@@ -1892,6 +1895,8 @@
 - `form.field.durable`
 - `form.field.duration`
 - `form.field.entry`
+- `form.field.escape`
+- `form.field.escape_dc`
 - `form.field.event`
 - `form.field.flags`
 - `form.field.flat`
@@ -1926,7 +1931,10 @@
 - `form.field.needs`
 - `form.field.note`
 - `form.field.notes`
+- `form.field.on_use_status`
+- `form.field.one_shot`
 - `form.field.ov`
+- `form.field.own_source`
 - `form.field.parents`
 - `form.field.per_levels`
 - `form.field.per_tick_dice`
@@ -1949,7 +1957,9 @@
 - `form.field.requirements`
 - `form.field.requirements_met`
 - `form.field.rerolls`
+- `form.field.resource`
 - `form.field.restore`
+- `form.field.rounds`
 - `form.field.save`
 - `form.field.school`
 - `form.field.seedling`
@@ -1965,6 +1975,8 @@
 - `form.field.spid`
 - `form.field.sr`
 - `form.field.stat`
+- `form.field.status`
+- `form.field.status_block`
 - `form.field.story`
 - `form.field.tab`
 - `form.field.tag_mode`
@@ -2147,6 +2159,7 @@
 - `menu.scale`
 - `menu.settings`
 - `menu.sheet_editor`
+- `menu.statuses`
 - `menu.theme`
 - `menu.theme_editor`
 - `menu.theme_follow_system`
@@ -2421,6 +2434,54 @@
 - `spell_damage.maxed`
 - `spell_damage.part`
 - `spell_damage.percent`
+- `spell_status.ask_rounds`
+- `spell_status.escape`
+- `spell_status.formula`
+- `spell_status.line`
+- `spell_status.rounds`
+- `spell_status.self`
+- `spell_status.timer`
+- `spell_status.until_end`
+- `status.aftermath_note`
+- `status_window.ask.apply`
+- `status_window.ask.group`
+- `status_window.ask.rounds`
+- `status_window.edit`
+- `status_window.kind.buff`
+- `status_window.kind.debuff`
+- `status_window.kind.none`
+- `status_window.kind.timer`
+- `status_window.place.entry`
+- `status_window.place.spell`
+- `status_window.place.spell_entry`
+- `status_window.source.active`
+- `status_window.source.all`
+- `status_window.source.catalog`
+- `status_window.source.class`
+- `status_window.source.group`
+- `status_window.source.item`
+- `status_window.source.other`
+- `status_window.source.quirk`
+- `status_window.source.race`
+- `status_window.source.spell_catalog`
+- `status_window.source.spells`
+- `status_window.state.catalog`
+- `status_window.state.formula`
+- `status_window.state.off`
+- `status_window.state.on_end_of_combat`
+- `status_window.state.on_infinite`
+- `status_window.state.rounds`
+- `status_window.state.until_end`
+- `status_window.summary`
+- `status_window.tip.aftermath`
+- `status_window.tip.aftermath_ask`
+- `status_window.tip.effects`
+- `status_window.tip.escape`
+- `status_window.tip.kind`
+- `status_window.tip.source`
+- `status_window.tip.state`
+- `status_window.tip.timer`
+- `status_window.title`
 - `statuses.dice`
 - `statuses.end`
 - `statuses.end_of_combat`
@@ -2527,6 +2588,8 @@
 - `tabs_page.class.empty`
 - `tabs_page.class.own_class`
 - `tabs_page.class.own_edit`
+- `tabs_page.class.status_edit`
+- `tabs_page.class.toggle`
 - `tabs_page.col.actions`
 - `tabs_page.col.base_buff`
 - `tabs_page.col.base_slots`
@@ -2540,10 +2603,12 @@
 - `tabs_page.col.cooldown`
 - `tabs_page.col.cost`
 - `tabs_page.col.damage`
+- `tabs_page.col.escape`
 - `tabs_page.col.heal_rating`
 - `tabs_page.col.id`
 - `tabs_page.col.in_hands`
 - `tabs_page.col.item`
+- `tabs_page.col.kind`
 - `tabs_page.col.layer`
 - `tabs_page.col.level`
 - `tabs_page.col.limit`
@@ -2673,6 +2738,7 @@
 - `tabs_page.spells.circle`
 - `tabs_page.spells.circle_info`
 - `tabs_page.spells.circle_title`
+- `tabs_page.spells.copy`
 - `tabs_page.spells.cost_mana`
 - `tabs_page.spells.cost_refused`
 - `tabs_page.spells.cost_slot`
@@ -2688,11 +2754,22 @@
 - `tabs_page.spells.price`
 - `tabs_page.spells.search`
 - `tabs_page.spells.source`
+- `tabs_page.spells.status`
 - `tabs_page.spells.summary`
 - `tabs_page.spells.summary_all`
 - `tabs_page.spells.upgrade_preview`
 - `tabs_page.spells.upgrades`
 - `tabs_page.spells.upgrades_taken`
+- `tabs_page.status_window.apply`
+- `tabs_page.status_window.delete`
+- `tabs_page.status_window.edit`
+- `tabs_page.status_window.empty`
+- `tabs_page.status_window.end`
+- `tabs_page.status_window.on`
+- `tabs_page.status_window.rounds`
+- `tabs_page.status_window.save`
+- `tabs_page.status_window.self`
+- `tabs_page.status_window.timer`
 - `tabs_page.training.buy`
 - `tabs_page.training.catalog`
 - `tabs_page.training.empty`

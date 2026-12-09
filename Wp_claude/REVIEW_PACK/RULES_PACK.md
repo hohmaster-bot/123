@@ -779,6 +779,46 @@ Mechanism: ARCH/mechanisms.md#rule-constants-as-targets.
   Feats tab lists a dependent under its parent ability; the link is set or removed by a command (journal, undo).
 - damage_per_pain may be scoped to melee or ranged attacks (Ulstanger Rage: melee).
 
+#### Status window [OWNER 2026-12-08, package 56]
+Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 56 lines). Owner words: "A STATUS WINDOW with a table that
+pulls the character's EXISTING statuses and can be switched BY SOURCE: Класс, Заклинания, Квирк, Предмет (and the other
+sources), plus the STATUS CATALOG, plus the owner's own saved source (for example "Союзники")."
+- Menu Character > "Окно статусов...". Sources: active now, all statuses of the character, Класс, Раса, Заклинания,
+  Квирк, Предмет, by hand / other, the player's own saved sources, the status catalog, the statuses of the spell
+  catalog. One status of the sheet is ONE record: the Class tab, the statuses panel and the window switch the same one.
+- A status of the catalog is applied to oneself with the duration ENTERED BY HAND (0 = its own duration); applied
+  again it gets the new rounds (no second copy). "Просто таймер": the rounds and the text only, no effect on the sheet.
+- "Сохранить как источник...": the status (or an inactive copy of a catalog entry) goes to an own source of the
+  player; own sources live in the character file (Q405).
+- The hover of every row: the source, buff / debuff / timer, the state and the rounds left, the escape DC, the
+  aftermath, the effect text and the effect lines.
+- A status has: kind (buff / debuff / timer), escape DC (a text: an ability or a number; shown, never rolled), a
+  one-time part applied ONCE at activation (temp HP of a status live with it and go when it ends), a duration in
+  rounds or until ended, the aftermath.
+
+#### Aftermath [OWNER 2026-12-08, package 56]
+Owner words: "On end (manual or automatic) an AFTERMATH debuff can be applied (rage fatigue) ... it is an optional field
+of the status / consumable ("после окончания: статус X"), with a switch whether it is applied automatically or asked."
+- When a status ends - its rounds ran out at the tick, the player ended it, its rounds were set to 0, the end of
+  combat, a per-round payment failed, an active switched it off - its aftermath (a status of the sheet or of the
+  status catalog) is switched on for its OWN duration (automatic), or a reminder asks with the button "apply"
+  (asked). An automatic aftermath that cannot start by itself (N rounds without a number, no charges) is asked.
+  A deleted entry has no aftermath.
+- A consumable (Разгрузка) may name an aftermath: it comes when the status of the use ends; a consumable without a
+  status gets it right after the use.
+- Example (owner): rage +4 Str, +2 temp HP once at activation, -2 AC, 6 rounds; started in round 1 it ends at the
+  start of round 7; then "Утомлён" (catalog seed: -2 Str, -2 Dex, until ended by hand: Q404).
+
+#### Spell status block [OWNER 2026-12-08, package 56]
+Owner words: "A SPELL carries its status block in its OWN card: name, text, buff / debuff, duration formula (like the
+damage formula, e.g. "caster level rounds"), escape DC (fields: ability or number, can differ per status)."
+- A buff (Haste) has the button "На себя": on oneself for the rounds of its formula on the current sheet (the formula
+  variable level = the caster level: Q403); its effects come from the catalog status the row names.
+- A debuff (Entangle) is on enemies: there is no enemy list; the spell hover shows the effect; the player may add it
+  to the statuses as a TIMER ONLY ("просто таймер"); the hover of the timer shows the rounds left and the effect.
+- The statuses of a catalog spell are copied into the spell card when it is taken; the spell catalog statuses are
+  also a source of the status window (an ally's spell: applied with the rounds typed by hand).
+
 ## File: rest.md
 
 ### Rest

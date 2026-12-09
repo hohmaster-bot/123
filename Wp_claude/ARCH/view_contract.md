@@ -2,7 +2,7 @@
 
 The UI talks only to `wp.app.session.Session` (D25): `session.view(panel id, **params)` gives the data of a panel, `session.dispatch(command, **params)` changes the character and returns the topics (panel ids) to refresh. Fields below are read from a sample character (tests/perf/heavy.py).
 
-Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `catalog_add`, `catalog_buy`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `move_hand_item`, `move_item`, `pack_add`, `pack_buy`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_held_by`, `set_manual_condition`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `start_combat`, `swap_slots`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`
+Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `apply_status`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `catalog_add`, `catalog_buy`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `move_hand_item`, `move_item`, `pack_add`, `pack_buy`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_held_by`, `set_manual_condition`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_combat`, `swap_slots`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
 
 ## attacks
 
@@ -62,6 +62,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
   - `set_main_hand(rid='', side='')` reasons: no_attack_record
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
+  - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_twf(rid='', off='', on=True)` reasons: no_attack_record, off_hand_record_must, two_weapon_combination_needs, without_off_hand_record
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
@@ -221,6 +222,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
+  - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `spend_pool(pid='', n=1)` reasons: cannot_spend_negative_amount, not_enough_need_have
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
@@ -347,7 +349,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
-  - `use_consumable(iid='', n=1)` reasons: activates_status_which_not, not_consumable, not_enough_have_use, use_least_1
 
 ## log
 
@@ -467,6 +468,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_spell_damage(spid='', damage=())` reasons: not_found
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_favorite(sid='', value=True)`
+  - `set_status_group(sid='', group='', entry=None)` reasons: name_required, no_status_id
   - `set_status_hidden(sid='', value=True)`
   - `set_temp_hp(value=0)` reasons: temp_hp_cannot_negative
   - `set_trigger_handled(nid='', handled=True)`
@@ -485,7 +487,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
-  - `use_consumable(iid='', n=1)` reasons: activates_status_which_not, not_consumable, not_enough_have_use, use_least_1
 
 ## maneuvers
 
@@ -662,6 +663,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
+  - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_temp_hp(value=0)` reasons: temp_hp_cannot_negative
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
@@ -672,7 +674,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
-  - `use_consumable(iid='', n=1)` reasons: activates_status_which_not, not_consumable, not_enough_have_use, use_least_1
 
 ## rest
 
@@ -795,6 +796,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_charges(owner_kind='item', owner_id='', value=0)` reasons: charges_must_0
   - `set_hp_roll(level=1, value=1)` reasons: hit_die_hp_must, no_hit_die_roll
   - `set_ignore_bag_weight(value=True)`
+  - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `spend_pool(pid='', n=1)` reasons: cannot_spend_negative_amount, not_enough_need_have
@@ -822,6 +824,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
+  - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
 
@@ -929,6 +932,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_favorite(sid='', value=True)`
+  - `set_status_group(sid='', group='', entry=None)` reasons: name_required, no_status_id
   - `set_status_hidden(sid='', value=True)`
   - `set_trigger_handled(nid='', handled=True)`
   - `set_value(resource='hp', value=0)` reasons: out_of_range
@@ -936,7 +940,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `summon_from_template(entry=None)` reasons: no_entry_given
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
-  - `use_consumable(iid='', n=1)` reasons: activates_status_which_not, not_consumable, not_enough_have_use, use_least_1
 
 ## training
 
