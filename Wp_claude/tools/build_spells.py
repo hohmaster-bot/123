@@ -131,14 +131,25 @@ def other_ids():
     return out
 
 
+def kept_blocks():
+    """{spell id: status_block} of the current catalog file (package 57: build_spell_statuses.py writes them)."""
+    if not os.path.exists(OUT):
+        return {}
+    with io.open(OUT, encoding="utf-8") as f:
+        return {e["id"]: e["status_block"] for e in json.load(f).get("entries", []) if e.get("status_block")}
+
+
 def build(text):
     rows = list(csv.DictReader(io.StringIO(text), delimiter="\t"))
     taken, out, skipped = other_ids(), [], 0
+    blocks = kept_blocks()
     for row in rows:
         e = entry(row, taken)
         if e is None:
             skipped += 1
         else:
+            if e["id"] in blocks:       # package 57: the status blocks (hand-made and the tool's) survive a rebuild
+                e["status_block"] = blocks[e["id"]]
             out.append(e)
     return rows, out, skipped
 

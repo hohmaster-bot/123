@@ -1,0 +1,659 @@
+{
+ "kind": "statuses",
+ "format": 1,
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "made_by": "Wp_claude/tools/build_spell_statuses.py",
+  "licence": "Open Game License 1.0a (Open Game Content)"
+ },
+ "title": "Statuses of spells, circles 0-3 (made by the tool, auto: check)",
+ "source": {
+  "id": "classic",
+  "name": "Pathfinder 1e (OGL)",
+  "name_i18n": {
+   "en": "Pathfinder 1e (OGL)"
+  }
+ },
+ "entries": [
+  {
+   "id": "spellauto_bear_s_endurance",
+   "name": "Выносливость медведя",
+   "name_en": "Bear's Endurance",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:con",
+     "value": 4,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Bear's Endurance» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_bull_s_strength",
+   "name": "Сила быка",
+   "name_en": "Bull's Strength",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 4,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Bull's Strength» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_cat_s_grace",
+   "name": "Кошачья грация",
+   "name_en": "Cat's Grace",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:dex",
+     "value": 4,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Cat's Grace» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_desecrate",
+   "name": "Осквернение",
+   "name_en": "Desecrate",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 1,
+     "btype": "profane"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "profane"
+    }
+   ],
+   "text": "Статус заклинания «Desecrate» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_eagle_s_splendor",
+   "name": "Великолепие орла",
+   "name_en": "Eagle's Splendor",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:cha",
+     "value": 4,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Eagle's Splendor» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_enlarge_person",
+   "name": "Увеличение персоны",
+   "name_en": "Enlarge Person",
+   "module": "classic",
+   "made": "auto",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "size"
+    },
+    {
+     "target": "attack",
+     "value": -1
+    }
+   ],
+   "text": "Статус заклинания «Enlarge Person» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_fox_s_cunning",
+   "name": "Хитрость лиса",
+   "name_en": "Fox's Cunning",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:int",
+     "value": 4,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Fox's Cunning» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_heroism",
+   "name": "Героизм",
+   "name_en": "Heroism",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "skill",
+     "value": 2,
+     "btype": "morale"
+    }
+   ],
+   "text": "Статус заклинания «Heroism» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_owl_s_wisdom",
+   "name": "Мудрость совы",
+   "name_en": "Owl's Wisdom",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:wis",
+     "value": 4,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Owl's Wisdom» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_rage",
+   "name": "Ярость (заклинание)",
+   "name_en": "Rage",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "stat:con",
+     "value": 2,
+     "btype": "morale"
+    },
+    {
+     "target": "ac",
+     "value": -2
+    }
+   ],
+   "text": "Статус заклинания «Rage» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_reduce_person",
+   "name": "Уменьшение персоны",
+   "name_en": "Reduce Person",
+   "module": "classic",
+   "made": "auto",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:dex",
+     "value": 2,
+     "btype": "size"
+    },
+    {
+     "target": "attack",
+     "value": 1
+    }
+   ],
+   "text": "Статус заклинания «Reduce Person» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_resistance",
+   "name": "Сопротивление",
+   "name_en": "Resistance",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "resistance"
+    }
+   ],
+   "text": "Статус заклинания «Resistance» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_shield_other",
+   "name": "Щит другого",
+   "name_en": "Shield Other",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "deflection"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "resistance"
+    }
+   ],
+   "text": "Статус заклинания «Shield Other» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_retribution",
+   "name": "Возмездие",
+   "name_en": "Retribution",
+   "module": "classic",
+   "made": "auto",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -4
+    }
+   ],
+   "text": "Статус заклинания «Retribution» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_delusional_pride",
+   "name": "Безумная гордыня",
+   "name_en": "Delusional Pride",
+   "module": "classic",
+   "made": "auto",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2
+    },
+    {
+     "target": "skill",
+     "value": -2
+    }
+   ],
+   "text": "Статус заклинания «Delusional Pride» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_haunting_choir",
+   "name": "Призрачный хор",
+   "name_en": "Haunting Choir",
+   "module": "classic",
+   "made": "auto",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2
+    },
+    {
+     "target": "skill",
+     "value": -2
+    }
+   ],
+   "text": "Статус заклинания «Haunting Choir» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_unprepared_combatant",
+   "name": "Неподготовленный боец",
+   "name_en": "Unprepared Combatant",
+   "module": "classic",
+   "made": "auto",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save:ref",
+     "value": -4
+    }
+   ],
+   "text": "Статус заклинания «Unprepared Combatant» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_orchid_s_drop",
+   "name": "Капля орхидеи",
+   "name_en": "Orchid's Drop",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 2,
+     "btype": "alchemical"
+    }
+   ],
+   "text": "Статус заклинания «Orchid's Drop» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_ablative_barrier",
+   "name": "Абляционный барьер",
+   "name_en": "Ablative Barrier",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "armor"
+    }
+   ],
+   "text": "Статус заклинания «Ablative Barrier» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_pup_shape",
+   "name": "Облик щенка",
+   "name_en": "Pup Shape",
+   "module": "classic",
+   "made": "auto",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:dex",
+     "value": 4,
+     "btype": "size"
+    }
+   ],
+   "text": "Статус заклинания «Pup Shape» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_ironbeard",
+   "name": "Железная борода",
+   "name_en": "Ironbeard",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "armor"
+    }
+   ],
+   "text": "Статус заклинания «Ironbeard» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_blood_armor",
+   "name": "Кровяной доспех",
+   "name_en": "Blood Armor",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Blood Armor» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_shield_companion",
+   "name": "Щит спутника",
+   "name_en": "Shield Companion",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "deflection"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "resistance"
+    }
+   ],
+   "text": "Статус заклинания «Shield Companion» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_stunning_barrier",
+   "name": "Оглушающий барьер",
+   "name_en": "Stunning Barrier",
+   "module": "classic",
+   "made": "auto",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "deflection"
+    },
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "resistance"
+    }
+   ],
+   "text": "Статус заклинания «Stunning Barrier» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_unliving_rage",
+   "name": "Ярость неживого",
+   "name_en": "Unliving Rage",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "profane"
+    },
+    {
+     "target": "stat:cha",
+     "value": 2,
+     "btype": "profane"
+    },
+    {
+     "target": "ac",
+     "value": -2
+    }
+   ],
+   "text": "Статус заклинания «Unliving Rage» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_inflict_pain",
+   "name": "Причинение боли",
+   "name_en": "Inflict Pain",
+   "module": "classic",
+   "made": "auto",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -4
+    },
+    {
+     "target": "skill",
+     "value": -4
+    }
+   ],
+   "text": "Статус заклинания «Inflict Pain» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_mental_barrier_i",
+   "name": "Ментальный барьер I",
+   "name_en": "Mental Barrier I",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 4,
+     "btype": "shield"
+    }
+   ],
+   "text": "Статус заклинания «Mental Barrier I» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_pesh_vigor",
+   "name": "Бодрость от пеша",
+   "name_en": "Pesh Vigor",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "stat:str",
+     "value": 2,
+     "btype": "enhancement"
+    }
+   ],
+   "text": "Статус заклинания «Pesh Vigor» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_perfect_placement",
+   "name": "Идеальное положение",
+   "name_en": "Perfect Placement",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 1,
+     "btype": "insight"
+    },
+    {
+     "target": "save:ref",
+     "value": 1,
+     "btype": "insight"
+    }
+   ],
+   "text": "Статус заклинания «Perfect Placement» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_heckle",
+   "name": "Насмешки",
+   "name_en": "Heckle",
+   "module": "classic",
+   "made": "auto",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2
+    },
+    {
+     "target": "save",
+     "value": -2
+    },
+    {
+     "target": "stat:wis",
+     "value": -2
+    }
+   ],
+   "text": "Статус заклинания «Heckle» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_ferment",
+   "name": "Брожение",
+   "name_en": "Ferment",
+   "module": "classic",
+   "made": "auto",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2
+    },
+    {
+     "target": "save",
+     "value": -2
+    }
+   ],
+   "text": "Статус заклинания «Ferment» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_allied_cloak",
+   "name": "Союзный плащ",
+   "name_en": "Allied Cloak",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 2,
+     "btype": "shield"
+    }
+   ],
+   "text": "Статус заклинания «Allied Cloak» (авто, проверить): эффекты взяты из чисел текста OGL."
+  },
+  {
+   "id": "spellauto_celestial_companion",
+   "name": "Небесный спутник",
+   "name_en": "Celestial Companion",
+   "module": "classic",
+   "made": "auto",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "save",
+     "value": 1,
+     "btype": "sacred"
+    }
+   ],
+   "text": "Статус заклинания «Celestial Companion» (авто, проверить): эффекты взяты из чисел текста OGL."
+  }
+ ]
+}

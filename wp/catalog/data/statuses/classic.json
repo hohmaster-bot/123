@@ -198,6 +198,149 @@
    "duration": "ticks",
    "effects": [],
    "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Nauseated): не может атаковать, колдовать, концентрироваться; за раунд только одно действие движения."
+  },
+  {
+   "id": "shaken",
+   "name": "Потрясён",
+   "name_en": "Shaken",
+   "sample": true,
+   "module": "classic",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "note": "Потрясён"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "note": "Потрясён"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "note": "Потрясён"
+    }
+   ],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Shaken): -2 к броскам атаки, спасброскам, проверкам навыков и характеристик."
+  },
+  {
+   "id": "sickened",
+   "name": "Недомогание",
+   "name_en": "Sickened",
+   "sample": true,
+   "module": "classic",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -2,
+     "note": "Недомогание"
+    },
+    {
+     "target": "save",
+     "value": -2,
+     "note": "Недомогание"
+    },
+    {
+     "target": "skill",
+     "value": -2,
+     "note": "Недомогание"
+    }
+   ],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Sickened): -2 к броскам атаки, урона оружием, спасброскам, проверкам навыков и характеристик (урон оружием - текстом)."
+  },
+  {
+   "id": "dazzled",
+   "name": "Ослеплён светом",
+   "name_en": "Dazzled",
+   "sample": true,
+   "module": "classic",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "attack",
+     "value": -1,
+     "note": "Ослеплён светом"
+    }
+   ],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Dazzled): -1 к броскам атаки и к проверкам Восприятия, основанным на зрении (Восприятие - текстом)."
+  },
+  {
+   "id": "blinded",
+   "name": "Ослеплён",
+   "name_en": "Blinded",
+   "sample": true,
+   "module": "classic",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": -2,
+     "note": "Ослеплён"
+    }
+   ],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Blinded): -2 к КБ, теряет бонус Ловкости к КБ, -4 к большинству навыков на Силе и Ловкости, 50% промаха по противникам (остальное - текстом)."
+  },
+  {
+   "id": "stunned",
+   "name": "Оглушён",
+   "name_en": "Stunned",
+   "sample": true,
+   "module": "classic",
+   "kind": "debuff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": -2,
+     "note": "Оглушён"
+    }
+   ],
+   "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Stunned): роняет всё из рук, не может действовать, -2 к КБ, теряет бонус Ловкости к КБ (остальное - текстом)."
+  },
+  {
+   "id": "mage_armor",
+   "name": "Доспех мага",
+   "name_en": "Mage Armor",
+   "sample": false,
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 4,
+     "note": "Доспех мага",
+     "btype": "armor"
+    }
+   ],
+   "text": "OGL (Mage Armor): +4 бонус доспеха к КБ; без штрафа доспеха к навыкам, без шанса провала тайных заклинаний; действует и против бестелесных."
+  },
+  {
+   "id": "shield_spell",
+   "name": "Щит (заклинание)",
+   "name_en": "Shield",
+   "sample": false,
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "ac",
+     "value": 4,
+     "note": "Щит",
+     "btype": "shield"
+    }
+   ],
+   "text": "OGL (Shield): +4 бонус щита к КБ (и против бестелесных касаний); НЕВОСПРИИМЧИВОСТЬ к «Волшебной стреле» (Magic Missile), направленной в вас - текстом."
   }
  ]
 }
