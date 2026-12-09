@@ -36,6 +36,7 @@ def build(win):
         win, "class", title=win.tr("menu.class_card")))                         # package 51 (Q380): editor mode
     _act(win, m, "hp_rolls", lambda: __import__("wp.ui.dialogs", fromlist=["x"]).open_hp_rolls(win))   # pkg 51 (G2)
     _act(win, m, "choices", lambda: __import__("wp.ui.dialogs", fromlist=["x"]).open_choices(win))     # pkg 51 (G3)
+    _act(win, m, "statuses", lambda: __import__("wp.ui.page_window", fromlist=["x"]).open_page(win, "statuses"))  # p56
     m.addSeparator()
     _act(win, m, "exit", win.close)
     v = win.menus["view"] = bar.addMenu("")
@@ -100,7 +101,8 @@ def retranslate(win, tr):
     win.actions["top.settings"].setText(tr("menu.settings"))
     win.actions["top.catalog"].setText(tr("menu.catalog"))
     for key in ("new_character", "new_demo", "open", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
-                "layout_editor", "notes", "sheet_editor", "records_editor", "class_card", "hp_rolls", "choices"):
+                "layout_editor", "notes", "sheet_editor", "records_editor", "class_card", "hp_rolls", "choices",
+                "statuses"):
         win.actions[key].setText(tr("menu." + key))
     lang = win.session.setting("language")
     for lg in LANGS:
@@ -125,5 +127,6 @@ def update_enabled(win):
                                          and ch.class_info is not None)     # package 51 (Q380)
     win.actions["hp_rolls"].setEnabled(ch is not None)
     win.actions["choices"].setEnabled(ch is not None)
+    win.actions["statuses"].setEnabled(ch is not None)             # package 56: the status window
     win.actions["save"].setEnabled(win.session.character is not None)
     win.actions["save_as"].setEnabled(win.session.character is not None)

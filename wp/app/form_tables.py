@@ -40,9 +40,10 @@ def row_class(tdef):
         return None
     from wp.core.rerolls import Reroll
     from wp.core.triggers import Trigger
-    from wp.model.class_types import QualificationAbility, SpellDamage
+    from wp.core.effects import OneShot
+    from wp.model.class_types import QualificationAbility, SpellDamage, SpellStatus
     return {"trigger": Trigger, "reroll": Reroll, "qualification_ability": QualificationAbility,
-            "spell_damage": SpellDamage}[name]
+            "spell_damage": SpellDamage, "spell_status": SpellStatus, "one_shot": OneShot}[name]
 
 
 def _scalar(tdef):

@@ -11,7 +11,8 @@ from PySide6.QtWidgets import QDialog, QLabel, QVBoxLayout
 from wp.i18n import i18n
 from wp.ui.dialog_size import SizedDialog
 
-PAGES = {"settings": ("wp.ui.tab_settings", "SettingsPage"), "catalogs": ("wp.ui.tab_catalogs", "CatalogsPage")}
+PAGES = {"settings": ("wp.ui.tab_settings", "SettingsPage"), "catalogs": ("wp.ui.tab_catalogs", "CatalogsPage"),
+         "statuses": ("wp.ui.status_window", "StatusWindowPage")}     # package 56: the status window
 
 
 class PageWindow(SizedDialog, QDialog):

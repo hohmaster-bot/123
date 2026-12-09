@@ -309,6 +309,12 @@ class RemindersBlock(_Scroll):
         if self.session.character is not None:
             self.data = self.session.reminders_view()
 
+    def _status_name(self, sid):
+        """Package 56: the name of a status of the sheet (the aftermath reminder names both statuses)."""
+        ch = self.session.character if self.session is not None else None
+        st = next((s for s in ch.statuses if s.sid == sid), None) if ch is not None else None
+        return st.name if st is not None else sid
+
     def texts(self):
         tr = self._tr
         return [tr(k, values=tuple(v)) for k, v in self.data["standing"] + self.data["notes"]]
@@ -333,16 +339,17 @@ class RemindersBlock(_Scroll):
             row.addWidget(x)
             self.list.addLayout(row)
         self.trigger_rows = {}
-        for nid, _src, text, action, target, amount, _handled in self.data.get("triggers", ()):
+        for nid, src, text, action, target, amount, _handled in self.data.get("triggers", ()):
             row = QWidget()                    # a trigger reminder: text, the optional action button, Handled
             hl = QHBoxLayout(row)
             hl.setContentsMargins(0, 0, 0, 0)
-            lab = QLabel(tr(text, amount=amount, target=target))    # a text key (package 38) or a plain text
+            name, ended = self._status_name(target), self._status_name(src.split(":", 1)[-1])   # package 56
+            lab = QLabel(tr(text, amount=amount, target=target, name=name, ended=ended))   # a text key or a plain text
             lab.setWordWrap(True)
             hl.addWidget(lab, 1)
             widgets = {"text": lab}
             if action:
-                b = QPushButton(action_label(tr, action, target, amount))
+                b = QPushButton(action_label(tr, action, name if action == "add_status" else target, amount))
                 b.setObjectName("small")
                 b.clicked.connect(lambda _=False, n=nid: self.run("run_trigger_action", nid=n))
                 hl.addWidget(b)

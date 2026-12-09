@@ -178,13 +178,13 @@ class OwnAbilityDialog(QDialog):
 class ClassPage(Page):
     TAB = "class"
     COLS = ("name", "mode", "charges")
-    ACTIONS = ("add_own", "own_edit", "effects", "class_magic", "own_class")
+    ACTIONS = ("add_own", "own_edit", "effects", "class_magic", "own_class", "toggle", "status_edit")
 
     def show_data(self, tr, s):
         self.summary.setText("\n".join(class_lines(tr, s)))
         own = [f for f in s.character.feats if f.source == cc.OWN]
         rows = [(f.fid,) for f in own]
-        self.fill(rows, [(f.title or f.fid, tr("class_tab.mode." + self.mode_of(f)),
+        self.fill(rows, [(f.title or f.fid, self.mode_text(tr, f),
                           "" if f.usage is None else "%d/%d" % (f.usage.charges_current, f.usage.charges_max))
                          for f in own])
         for r, f in enumerate(own):
@@ -192,6 +192,21 @@ class ClassPage(Page):
         self.buttons["add_own"].setEnabled(True)
         self.buttons["class_magic"].setEnabled(cc.class_magic(s) is not None)      # package 54
         self.buttons["own_class"].setEnabled(True)
+
+    def toggle_status(self, f):
+        """Package 56: the status of an on / off ability (the SAME record the status window switches), or None."""
+        sid = next((b.split(":", 1)[1] for b in f.brought if b.startswith("statuses:")), "")
+        return next((s for s in self.session.character.statuses if s.sid == sid), None) if sid else None
+
+    def mode_text(self, tr, f):
+        text = tr("class_tab.mode." + self.mode_of(f))
+        st = self.toggle_status(f)
+        if st is None:
+            return text
+        if not st.active:
+            return tr("class_tab.toggle_off", mode=text)
+        return tr("class_tab.toggle_rounds" if st.duration == "ticks" else "class_tab.toggle_on", mode=text,
+                  n=st.remaining)
 
     @staticmethod
     def mode_of(f):
@@ -240,5 +255,21 @@ class ClassPage(Page):
         if key == "own_edit":
             from wp.ui.form_dialog import open_form
             return open_form(win, "feats_own", f.fid, title=self._tr("tabs_page.edit_record"))
+        st = self.toggle_status(f)
+        if key in ("toggle", "status_edit"):      # package 56: on / off here AND in the status window (one state)
+            if st is None:
+                return None
+            if key == "status_edit":
+                from wp.ui.form_dialog import open_form
+                return open_form(win, "statuses_own", st.sid, title=self._tr("status_window.edit"))
+            if st.active:
+                return self.run("remove_status", sid=st.sid)
+            ticks = None
+            if st.duration == "ticks" and not st.full_ticks:
+                ticks = win.ask_int(self._tr("status_window.title"),
+                                    self._tr("status_window.ask.rounds", name=st.name), 1)
+                if not ticks:
+                    return None
+            return self.run("activate_status", sid=st.sid, ticks=ticks)
         status = next((b.split(":", 1)[1] for b in f.brought if b.startswith("statuses:")), "")
         return self.open_effects("statuses", status) if status else self.open_effects("feats", f.fid)

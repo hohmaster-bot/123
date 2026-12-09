@@ -70,6 +70,16 @@
    "statuses",
    "log"
   ],
+  "apply_status": [
+   "all"
+  ],
+  "spell_status": [
+   "all"
+  ],
+  "set_status_group": [
+   "statuses",
+   "log"
+  ],
   "add_template": [
    "all"
   ],
@@ -709,6 +719,11 @@
    "log"
   ],
   "set_status_duration": [
+   "attacks",
+   "defense",
+   "resources",
+   "sheet",
+   "skills",
    "statuses",
    "log"
   ],
@@ -848,10 +863,7 @@
    "log"
   ],
   "use_consumable": [
-   "items",
-   "resources",
-   "statuses",
-   "log"
+   "all"
   ],
   "gain_fight_comfort": [
    "resources",

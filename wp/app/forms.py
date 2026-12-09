@@ -72,7 +72,13 @@ def _code_enum(name):
             "durations": (effects.INFINITE, effects.TICKS, effects.END_OF_COMBAT),
             "trigger_events": triggers.EVENTS + (triggers.MANUAL,), "trigger_actions": ("",) + triggers.ACTIONS,
             "reroll_recharges": rerolls.RECHARGES, "skill_tiers": skills.TIERS, "abilities": ABILITIES,
-            "modules": _modules(), "spell_sources": SPELL_SOURCES}[name]
+            "modules": _modules(), "spell_sources": SPELL_SOURCES,
+            "one_shot_resources": (effects.TEMP_HP,) + _restores()}[name]
+
+
+def _restores():
+    from wp.model import restores
+    return restores.BASE                   # package 56: the one-time part of a status (temp HP, hp, mana ...)
 
 
 SPELL_SOURCES = ("training", "professionalism")   # package 51 (owner Q377): the source of a learned spell
