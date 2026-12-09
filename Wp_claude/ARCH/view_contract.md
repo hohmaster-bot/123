@@ -412,6 +412,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
+  - `delete_trigger_note(nid='')`
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
   - `edit_creature(cid='', fields=None)` reasons: creature_needs_name
@@ -913,6 +914,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
+  - `delete_trigger_note(nid='')`
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
   - `edit_creature(cid='', fields=None)` reasons: creature_needs_name

@@ -254,8 +254,9 @@ class CombatBlock(Block):
         self.attacks_title = QLabel()
         self.attacks_title.setObjectName("muted")
         lay.addWidget(self.attacks_title)
-        self.attacks = QVBoxLayout()
-        lay.addLayout(self.attacks)
+        from wp.ui.attack_list import AttackList     # package 58 (P6, GP27): the attack and maneuver list
+        self.attack_list = AttackList(self)
+        lay.addWidget(self.attack_list)
         self.quick_title = QLabel()
         self.quick_title.setObjectName("muted")
         lay.addWidget(self.quick_title)
@@ -273,7 +274,7 @@ class CombatBlock(Block):
         self.stack.addWidget(self.placeholder)
         self.tab = COMBAT
         self.pages = {}                      # the other implemented tabs (package 35): built on first use
-        self.reads = tuple(self.reads) + ("statuses", "attacks", "sheet", "resources") + PAGE_TOPICS
+        self.reads = tuple(self.reads) + ("statuses", "attacks", "maneuvers", "sheet", "resources") + PAGE_TOPICS
         self._tr, self.session, self.combat, self.active, self.quick = None, None, None, None, None
         self.squares, self.reaction_squares, self.quick_cells = [], [], []
 
@@ -364,12 +365,7 @@ class CombatBlock(Block):
         self.reaction_squares = self._squares(self.reactions_row, c["reaction_squares"], "reaction",
                                               "spend_reaction", "return_reaction", "restore_reactions")
         self.attacks_title.setText(tr("combat.attacks"))
-        _clear(self.attacks)
-        for a in getattr(self.active, "attacks", ()):
-            b = QPushButton("%s %+d (%s)" % (a.weapon or a.record, a.to_hit, a.damage))
-            b.setObjectName("small")
-            b.clicked.connect(lambda _=False, rid=a.record: self.run("use_attack", rid=rid))
-            self.attacks.addWidget(b)
+        self.attack_list.show_rows(tr, self.session)
         self._quick_grid()
 
     def _squares(self, row, squares, kind, spend, give_back, restore):

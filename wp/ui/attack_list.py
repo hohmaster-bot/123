@@ -1,0 +1,139 @@
+"""The attack list of the combat tab (package 58, P6: GP27, GP62; UI_WISHES "Classic screen v2" the attack list).
+
+One row per attack record (wp/app/attack_rows.py): the weapon button "<name> +N" (a click = use_attack: the quick
+weapon button of package 34 stays; the unarmed attack is "Bezoruzhnyj +N"), the damage ("uron 1d8+3"; extra dice of
+the weapon shown, never rolled), the critical range / multiplier ("krit ot 19, x2") and the type (blizhnij /
+dal'nij / metatel'nyj). One row per maneuver: its name, the numbers with each matching weapon (to-hit, damage, CMB)
+and its price. Every hover names the parts of its number and their SOURCES (D-SRC): BAB, the ability, size,
+qualification, pain, the iterative penalty and each typed bonus with the records that give it. The program rolls no
+dice (DESIGN.md 2). An attack that is not available (its weapon not in the hands) is shown greyed with the reason.
+"""
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
+
+from wp.app import attack_rows as ar
+from wp.ui import tab_logic as tl
+
+NL = "\n"
+FIXED = {"bab": "attack.line.bab", "size": "attack.line.size", "qualification": "attack.line.qualification",
+         "pain": "attack.line.pain", "iterative": "attack.line.iterative",
+         "pain: race bonus": "attack.line.pain_race", "damage stat: none": "attack.line.no_stat"}
+
+
+def signed(n):
+    return "%+d" % int(n)
+
+
+def line_label(tr, label):
+    """A line label of attack_view as Russian words: "stat:str" -> Sila, "str:one" -> Sila (odna ruka), a bonus type
+    -> its name."""
+    if label in FIXED:
+        return tr(FIXED[label])
+    head, sep, tail = label.partition(":")
+    if sep and head == "stat":
+        return tr("stat." + tail)
+    if sep:
+        grip = tl.label(tr, "attack.grip." + tail, tail)
+        return tr("attack.line.stat_part", stat=tr("stat." + head), how=grip)
+    return tl.label(tr, "btype." + label, label)
+
+
+def source_text(tr, s):
+    """A source name: a record name as it is, an i18n key "source.<id>" in words (the id when no text)."""
+    head, _dot, rest = s.partition(".")
+    return tl.label(tr, s, rest) if head == "source" and rest else s
+
+
+def lines_tip(tr, title, total, lines):
+    out = [tr("attack.tip.total", what=title, total=signed(total))]
+    for label, value, sources in lines:
+        if not value and not (label in FIXED or ":" in label):
+            continue                          # a typed bonus of 0 says nothing; BAB / the ability / size always shown
+        who = (" (" + ", ".join(source_text(tr, s) for s in sources) + ")") if sources else ""
+        out.append(tr("attack.tip.line", label=line_label(tr, label), value=signed(value), sources=who))
+    return NL.join(out)
+
+
+def damage_text(tr, r):
+    base = (r["dice"] + ("%+d" % r["damage"] if r["damage"] else "")) if r["dice"] else signed(r["damage"])
+    extra = "".join(" +%s%s" % (d, (" " + n) if n else "") for d, n in r["extra_dice"])
+    return tr("attack.damage", text=base + extra)
+
+
+def crit_text(tr, r):
+    return tr("attack.crit", range=r["crit_range"], mult=r["crit_mult"])
+
+
+def attack_name(tr, r):
+    return r["name"] or tr("attack.unarmed")
+
+
+class AttackList(QWidget):
+    def __init__(self, block):
+        super().__init__()
+        self.block = block
+        self.box = QVBoxLayout(self)
+        self.box.setContentsMargins(0, 0, 0, 0)
+        self.rows, self.widgets = (), {}
+
+    def _clear(self):
+        while self.box.count():
+            item = self.box.takeAt(0)
+            lay = item.layout()
+            if lay is not None:
+                while lay.count():
+                    w = lay.takeAt(0).widget()
+                    if w is not None:
+                        w.setParent(None)
+                        w.deleteLater()
+            elif item.widget() is not None:
+                item.widget().setParent(None)
+                item.widget().deleteLater()
+
+    def show_rows(self, tr, session):
+        self._clear()
+        self.rows = ar.rows(session) if session is not None else ()
+        self.widgets = {}
+        for r in self.rows:
+            line = QHBoxLayout()
+            if r["kind"] == "attack":
+                ws = self._attack(tr, r, line)
+            else:
+                ws = self._maneuver(tr, r, line)
+            line.addStretch(1)
+            self.box.addLayout(line)
+            self.widgets[(r["kind"], r["id"])] = ws
+
+    def _attack(self, tr, r, line):
+        b = QPushButton(tr("attack.button", name=attack_name(tr, r), hit=signed(r["to_hit"])))
+        b.setObjectName("small")
+        b.clicked.connect(lambda _=False, rid=r["id"]: self.block.run("use_attack", rid=rid))
+        b.setEnabled(r["available"])
+        tip = lines_tip(tr, tr("attack.what.hit"), r["to_hit"], r["hit_lines"])
+        if not r["available"]:
+            tip = tr("attack.missing", items=", ".join(r["missing"]) or "?") + NL + tip
+        b.setToolTip(tip)
+        dmg = QLabel(damage_text(tr, r))
+        dmg.setToolTip(lines_tip(tr, tr("attack.what.damage"), r["damage"], r["damage_lines"]))
+        crit = QLabel(crit_text(tr, r))
+        crit.setToolTip(tr("attack.tip.crit", range=r["crit_range"], mult=r["crit_mult"], lucky=r["lucky"],
+                           hint=r["crit_hint"]))
+        kind = QLabel(tl.label(tr, "attack.type." + r["type"], r["type"]))
+        kind.setObjectName("muted")
+        for w in (b, dmg, crit, kind):
+            line.addWidget(w)
+        return {"button": b, "damage": dmg, "crit": crit, "type": kind}
+
+    def _maneuver(self, tr, r, line):
+        name = QLabel(tr("attack.maneuver", name=r["name"]))
+        parts = [tr("attack.maneuver_weapon", name=n or tr("attack.unarmed"), hit=signed(h), dmg=signed(d),
+                    cmb=signed(c)) for n, h, d, c in r["weapons"]]
+        nums = QLabel("; ".join(parts) or tr("attack.maneuver_none"))
+        acts, bal, spirit, *_rest = tuple(r["cost"]) + (0, 0, 0)
+        cost = QLabel(tr("attack.maneuver_cost", actions=acts, balance=bal, spirit=spirit))
+        cost.setObjectName("muted")
+        tip = NL.join([tr("attack.maneuver_tip")] + [tr("maneuver.reason." + x) for x in r["reasons"]])
+        for w in (name, nums, cost):
+            w.setToolTip(tip)
+            w.setEnabled(r["available"])
+            line.addWidget(w)
+        return {"name": name, "numbers": nums, "cost": cost}

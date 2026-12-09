@@ -1,0 +1,83 @@
+"""Package 58 (P6, GP27, GP62): the attack list of the combat tab, Qt-free (D25: wp/ui reads only wp/app). One row per
+visible attack record (the weapons in the hands, natural attacks, the unarmed attack always: RULES/combat.md
+"Attacks are shown only for weapons held in the hands ... plus the unarmed attack always") and one per maneuver of the
+character (RULES/combat.md "Maneuvers"). Numbers only: the program rolls no dice (DESIGN.md 2).
+
+attack(s): {"kind": "attack", "id": record id, "weapon": item iid or "unarmed", "name": the item name ("" = unarmed),
+    "type": melee / ranged / thrown, "group", "available", "missing" (names), "to_hit", "damage", "dice" (the dice of
+    the character's size, "" = none), "extra_dice" ((dice, note), ...), "crit_range", "crit_mult", "lucky",
+    "iterative", "hit_lines" / "damage_lines": ((label, value, (source names ...)), ...)}.
+maneuver(s): {"kind": "maneuver", "id", "name", "available", "reasons" (ids), "cost" (actions, balance, spirit),
+    "weapons": ((weapon name, to_hit, damage, cmb), ...)}.
+Every number comes from the views attacks / maneuvers (wp/model/attack_view.py, maneuver_view.py); the names of the
+sources are the records that give them (D-SRC): an item, a status, a feat, a weapon group (its name), else the id.
+"""
+from wp.model import attack_kind as akd
+from wp.model import attack_view as av
+from wp.model import maneuver_view as mv
+from wp.model import records as rec
+from wp.model import sources as src
+
+UNARMED = rec.UNARMED
+SMALL = "small"
+KEY = "source."
+
+
+def _name(ch, iid):
+    if iid == UNARMED:
+        return ""
+    it = next((x for x in ch.items if x.iid == iid), None)
+    return it.name if it is not None else iid
+
+
+def _source(ch, s):
+    """The name of the record of a bonus source: a sheet record by its name, else the i18n key "source.<id>" (the
+    window translates it: "morale scale" -> source.morale_scale); an item by its name, a weapon group by its title."""
+    name = src.source_name(ch, s)
+    if not name.startswith(KEY):
+        return name
+    if any(it.name == s for it in ch.items):        # an item bonus names the item by its name
+        return s
+    entry = next((w for w in ch.weapons if w.weapon.name == s), None)
+    if entry is not None:                           # a weapon group (proficiency): its title, else its id
+        return entry.title or s
+    return KEY + s.replace(" ", "_")
+
+
+def _lines(ch, lines):
+    return tuple((ln.label, int(ln.value), tuple(_source(ch, s) for s in ln.sources if s)) for ln in lines)
+
+
+def _dice(ch, a):
+    """The damage dice of the character's size (small -> the small column, otherwise the medium one: Q421)."""
+    small, medium, *_rest = tuple(a.dice) + ("", "")
+    return (small if ch.size == SMALL else medium) or ""
+
+
+def attack_row(ch, a):
+    item = next((x for x in ch.items if x.iid == a.weapon), None)
+    record = next((r for r in ch.attacks + rec.visible(ch) if r.rid == a.record), None)
+    kind = akd.kind(record, item) if record is not None else akd.MELEE
+    return {"kind": "attack", "id": a.record, "weapon": a.weapon, "name": _name(ch, a.weapon), "type": kind,
+            "group": a.group, "available": bool(a.available), "missing": tuple(_name(ch, m) or m for m in a.missing),
+            "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a),
+            "extra_dice": tuple(a.extra_dice), "crit_range": int(a.crit_range), "crit_mult": int(a.crit_mult),
+            "lucky": int(a.lucky), "iterative": int(a.iterative), "hit_lines": _lines(ch, a.to_hit_lines),
+            "damage_lines": _lines(ch, a.damage_lines), "crit_hint": a.crit_hint}
+
+
+def maneuver_row(ch, m):
+    return {"kind": "maneuver", "id": m.mid, "name": m.name, "available": bool(m.available),
+            "reasons": tuple(m.reasons), "cost": tuple(m.cost),
+            "weapons": tuple((_name(ch, w.item), int(w.to_hit), int(w.damage), int(w.cmb)) for w in m.weapons)}
+
+
+def rows(session):
+    """The attack rows then the maneuver rows of the open character (read with its rule constants, GOTCHAS)."""
+    ch = session.character
+    if ch is None:
+        return ()
+    from wp.rules_data import rules as rd
+    with rd.using(ch):
+        return (tuple(attack_row(ch, a) for a in av.all_attacks(ch))
+                + tuple(maneuver_row(ch, m) for m in mv.maneuver_view(ch)))

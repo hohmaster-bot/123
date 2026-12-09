@@ -291,5 +291,49 @@ S.case("trigger-notes", "GP26: the professionalism pack reminder is a note of th
        (1, True, True, True, True))(_notes)
 
 
+# ------------------------------------------------------------------ P6 attack list
+MULT = "\u00d7"
+
+
+def _attacks():
+    s, w = klementin("attacks")
+    from wp.ui.page_window import open_page
+    p = open_page(w, "catalogs").page
+    p.kind.setCurrentIndex(p.kind.findData("weapons"))
+    QAPP.processEvents()
+    pick(p, "dagger")
+    p.act("add")
+    iid = s.character.items[-1].iid
+    s.dispatch("equip_hands", iid=iid)
+    s.dispatch("add_attack", iid=iid, group="basic_simple")
+    b = combat(w)
+    b.press("combat")
+    s.dispatch("set_morale", value=7)        # pressure 7 -> morale bonus +3 (the pressure case above)
+    QAPP.processEvents()
+    al = b.attack_list
+    rid = iid + ":basic_simple:one"
+    dag = al.widgets[("attack", rid)]
+    una = al.widgets[("attack", "unarmed")]
+    hit_tip = dag["button"].toolTip()
+    first = (dag["button"].text(), dag["damage"].text(), dag["crit"].text().replace(MULT, "x"), dag["type"].text(), una["button"].text(),
+             una["damage"].text())
+    tips = ("\u0411\u041c\u0410 +0" in hit_tip, "\u0421\u0438\u043b\u0430 +0" in hit_tip,
+            "\u0448\u043a\u0430\u043b\u0430 \u043c\u043e\u0440\u0430\u043b\u0438" in hit_tip, "morale" not in hit_tip)
+    dag["button"].click()
+    QAPP.processEvents()
+    dag = b.attack_list.widgets[("attack", rid)]
+    second = (s.character.iterative_count, dag["button"].text())
+    pic = shot(b, "combat_attacks_dark.png", (620, 640))
+    return first, tips, second, pic
+
+
+S.case("attack-list", "GP27 / GP62: Klementin (BAB 0, Str 10) with a dagger in the hand and pressure 7 (morale +3): "
+       "'Kinzhal +3', 'uron 1d4+3', 'krit ot 19, x2', blizhnij boj; 'Bezoruzhnyj +3', 'uron 1d3+3'; the hover names "
+       "BMA +0, Sila +0 and 'shkala morali' (no raw id); the button = use_attack: count 1, next 'Kinzhal -2'",
+       (("\u041a\u0438\u043d\u0436\u0430\u043b +3", "\u0443\u0440\u043e\u043d 1d4+3", "\u043a\u0440\u0438\u0442 \u043e\u0442 19, x2",
+         "\u0431\u043b\u0438\u0436\u043d\u0438\u0439 \u0431\u043e\u0439", "\u0411\u0435\u0437\u043e\u0440\u0443\u0436\u043d\u044b\u0439 +3", "\u0443\u0440\u043e\u043d 1d3+3"),
+        (True, True, True, True), (1, "\u041a\u0438\u043d\u0436\u0430\u043b -2"), True))(_attacks)
+
+
 if __name__ == "__main__":
     sys.exit(S.run())
