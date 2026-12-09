@@ -160,3 +160,20 @@ Mechanism: ARCH/mechanisms.md#generic-form-engine.
 - Classes and weapon groups are not taken (greyed).
 - Tests: Add a longsword -> an item with its weight and damage text; wear leather armor -> AC 10 -> 12; Add a spell
   -> the spell list; Buy a circle 0 spell -> 20 training; undo.
+
+## Spell statuses by the tool [OWNER, package 57 P3; Q418]
+- The status block of a catalog spell of circles 0-3 is made by `python Wp_claude/tools/build_spell_statuses.py` from
+  the OGL English text (re-runnable; `--check` counts only). Every generated row has made "auto" and its text starts
+  with "[авто, проверить]"; the owner checks the list `Wp_claude/tools/spell_status_review.md`.
+- kind: the save line says "harmless" -> buff; a named condition or a penalty -> debuff; a lasting "+N ... bonus" ->
+  buff; else no block. Rounds from the duration line (1 round/level -> level, 1 min./level -> 10 * level, 1 hour/level
+  -> 600 * level). Escape DC from the saving throw line ("Воля, КС заклинания").
+- Effects ONLY when the text names one number for a sheet target the program has (AC, attack, a save, a stat, speed,
+  fixed temporary HP) and no doubt word; anything else is the text only. A debuff naming exactly one seeded condition
+  gets that catalog status.
+- A block with any row not made "auto" is hand-made and never touched (the package 56 seeds, Mage Armor: AC +4 armor,
+  600 * level rounds; Shield: AC +4 shield, 10 * level rounds; Color Spray: debuff, Воля, text only).
+- Psionic powers (package 57 P4; Q413, Q414): the SRD 3.5 powers are catalog spells of the module psionics, the
+  discipline is the school, the circle the lowest level of the Level line, the mana from the circle table.
+- Tests: model/test_pkg57b (Mage Armor 1800 rounds at level 3 and AC +4, Bull's Strength level 5 -> 50 rounds, a spell
+  with no status, the counts, an idempotent re-run), model/test_pkg57c.
