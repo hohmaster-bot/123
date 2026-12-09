@@ -48,7 +48,8 @@ ENTRIES = [
          old="               status_block=status_block(entry),\n", new="", suites=M + U,
          rule="owner: the status block lives in the spell's OWN card (copied from the catalog)"),
     dict(id="p56-consumable-aftermath", file="wp/commands/item_cmds.py",
-         old="            started = replace(started, aftermath=it.aftermath, aftermath_ask=it.aftermath_ask)",
+         old="            started = replace(started, aftermath=it.aftermath, aftermath_ask=it.aftermath_ask,\n"
+             "                              aftermath_rule=it.aftermath_rule, aftermath_n=it.aftermath_n)",
          new="            pass", suites=M,
          rule="owner: the aftermath of a consumable comes when its status ends"),
     dict(id="p56-consumable-now", file="wp/commands/item_cmds.py",

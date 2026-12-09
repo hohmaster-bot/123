@@ -71,7 +71,7 @@ ENTRIES = [
          new="    if have is None or have < n:\n        return status, pools",
          suites=("model/test_pkg14.py",), rule="buffs.md: a status that cannot pay ends at once"),
     dict(id="status-inactive-ticks", file="wp/core/effects.py",
-         old="    if status.duration != TICKS or not status.active:", new="    if status.duration != TICKS:",
+         old="    if not status.active:\n        return status\n    lasted", new="    lasted",   # package 57: moved
          suites=("model/test_pkg11.py",), rule="buffs.md container: an inactive status does not tick"),
     dict(id="stat-mod-ignored", file="wp/core/effects.py",
          old="        if self.stat_mod is not None:\n", new="        if False:\n",

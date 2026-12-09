@@ -43,7 +43,8 @@ ENTRIES = [
          new="        if False:", suites=M,
          rule="owner: an own class has its mana by hand or none"),
     dict(id="p55-rain-asked", file="wp/commands/active_cmds.py",
-         old="        info[\"asked\"] = (value, n, value + n)", new="        info[\"asked\"] = (value, 0, value)", suites=M,
+         old="        info[\"asked\"] = (value, n, ac.asked_total(ch, a, value, n))",   # package 57: moved
+         new="        info[\"asked\"] = (value, 0, value)", suites=M,
          rule="Dozhd' magii: missiles = the max circle + the vulnerabilities the player types"),
     dict(id="p55-rain-prompt", file="wp/ui/status_blocks.py",
          old='            params["asked"] = n', new='            pass', suites=U,
