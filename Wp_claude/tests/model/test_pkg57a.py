@@ -99,6 +99,19 @@ S.case("rules", "rounds 5 -> 5; until ended -> infinite; '' -> own (infinite); f
        (("ticks", 5), (True, "infinite"), (True, "infinite"), 8))(_rules)
 
 
+def _until_after_timed():
+    timed = dict(STATUSES["fatigued"], duration="ticks", full_ticks=3)
+    on = dispatch(ck.hero(), "apply_status", entry=timed).state
+    gone = tick(on, 3)
+    again = dispatch(gone, "apply_status", entry=dict(STATUSES["rage_example"], aftermath_rule="until_ended")).state
+    t = st(tick(again, 6), TIRED)
+    return st(gone, TIRED).active, st(gone, TIRED).duration, t.active, t.duration
+
+
+S.case("until-after-timed", "a 3-round Utomlyon on the sheet ran out (ticks, off); a rage with the rule "
+       "'until ended' makes it infinite again", (False, "ticks", True, "infinite"))(_until_after_timed)
+
+
 def _ask():
     done = tick(rage(aftermath_ask=True), 6)
     t = st(done, TIRED)

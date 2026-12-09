@@ -6,11 +6,11 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 56 (statuses: the status window "Окно статусов..." by source + the status catalog folder with the OGL
-seed, kind / escape DC / aftermath (automatic or asked, after the tick, a manual end, a consumable), the spell status
-block (buff on myself for the formula rounds, debuff as a timer only), the Class tab on / off = the same record).
-Report: `Wp_claude/tests/PACKAGE56_REPORT.md`. Next: ROADMAP.md Phase 5 item 12 (P53 combat and tab details) and the
-owner's answers to OPEN_QUESTIONS (Q402-Q411 new). Update this block every package.
+Last package: 57 (statuses follow-up: the aftermath lasts x2 the rounds the source lasted, own status sources in the
+shared user catalog, the spell status tool for circles 0-3 (`Wp_claude/tools/build_spell_statuses.py`, review list
+`Wp_claude/tools/spell_status_review.md`), 287 SRD psionic powers (module psionics), Хаос битвы / Облако цераномансии
+ask the enemy-side number). Report: `Wp_claude/tests/PACKAGE57_REPORT.md`. Next: ROADMAP.md Phase 5 item 12 (P53
+combat and tab details) and the owner's answers to OPEN_QUESTIONS (Q412-Q419 new). Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

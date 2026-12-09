@@ -1,23 +1,23 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: 5 (UI) Classic steps 1-8 DONE; races, classes (3) DONE; Lite not started.
-Last finished package: 56 (statuses: the status window "Окно статусов..." with sources Класс / Заклинания / Квирк /
-Предмет / own sources / the status catalog / the spell catalog; the status catalog folder + the OGL seed; kind, escape
-DC, aftermath automatic or asked (tick, manual end, consumable); the spell status block: buff "На себя", debuff
-"Просто таймер"; the Class tab on / off shares the window record).
-Last report: `Wp_claude/tests/PACKAGE56_REPORT.md`. Walkthrough re-run: `Wp_claude/tests/WALKTHROUGH_51.md`.
+Last finished package: 57 (statuses follow-up: the aftermath x rounds lasted, own sources in the shared user
+catalog; the spell status tool for circles 0-3 + review list; 287 SRD psionic powers; Хаос битвы / Облако
+цераномансии ask the enemy-side number).
+Last report: `Wp_claude/tests/PACKAGE57_REPORT.md`. Walkthrough re-run: `Wp_claude/tests/WALKTHROUGH_51.md`.
 
-## Tests (last run in package 56)
-- `python Wp_claude/tests/run_all.py`: suites 178, passed 178 (package 56).
-- `python Wp_claude/tests/break_check.py` FULL run (package 56 adds the aftermath hook, timer statuses, one-time catalog effects): entries 979, caught 976 + 3 moved patterns updated and rerun, caught.
+## Tests (last run in package 57)
+- `python Wp_claude/tests/run_all.py`: suites 182, passed 182 (package 57).
+- `python Wp_claude/tests/break_check.py` FULL run (package 57: the aftermath duration rule, the rounds-lasted counter, the psionic import): entries 998, caught 973; 24 not applied (suites still failing at the start) rerun: caught; 1 real miss fixed by a new test, rerun: caught.
 
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
-- Open: 24 entries (Q368-Q374 package 49; package 54: Q394 metamagic effects, Q396 school numbers, Q397 the Колдун
-  caster level; package 55: Q398 heal order, Q399 "новая черта 200+", Q400 Дождь магии per target, Q401 Грамотность;
-  package 56: Q402-Q411 status assumptions). Closed in package 56: none. Russian texts: TRANSLATION_TODO.md.
+- Open: Q368-Q374 package 49; package 54: Q394, Q396, Q397; package 55: Q398, Q399, Q401; package 56: Q402, Q403,
+  Q406-Q411; package 57: Q412-Q419 (aftermath at 0 rounds, psionics circle / mana, Foundry data, enemy numbers,
+  own sources, the spell status tool, aftermath fields). Closed in package 57: Q400, Q404, Q405. Russian texts:
+  TRANSLATION_TODO.md (+ the psionic powers and OGL statuses in English).
 
 ## Next (ROADMAP.md, Phase 5 item 12)
-1. The owner: Q368-Q401. 2. Russian spell texts (the Russian package). 3. P53 combat and tab details, P54 Sources and hovers (the base slots Sources)
+1. The owner: Q368-Q419 and the review list Wp_claude/tools/spell_status_review.md. 2. Russian spell texts (the Russian package). 3. P53 combat and tab details, P54 Sources and hovers (the base slots Sources)
    (Wp_claude/tests/GAPS_50.md); the classes Рейнджер, Скаут, Механик.
 
 ## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, the P51 rows closed)
