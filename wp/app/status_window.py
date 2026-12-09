@@ -49,6 +49,10 @@ class Row(NamedTuple):
     source: str = ""                   # the stored source ref of a sheet status / the catalog id of an entry
     group: str = ""
     full_ticks: int = 0
+    aftermath_rule: str = ""           # package 57: the duration rule of the aftermath, its number, the rounds lasted,
+    aftermath_n: int = 0               # the rounds the aftermath gets now (rule "lasted": factor x lasted)
+    lasted: int = 0
+    aftermath_rounds: Optional[int] = None
 
 
 def category(ch, st):
@@ -89,7 +93,19 @@ def _sheet_row(ch, st):
     return Row(key="sheet:" + st.sid, name=st.name, kind=st.kind, place=SHEET, category=category(ch, st), sid=st.sid,
                active=st.active, remaining=st.remaining, duration=st.duration, escape_dc=st.escape_dc, text=st.note,
                effects=effect_lines(st.effects) + tuple("%s +%d" % (o.resource, o.amount) for o in st.one_shot),
-               aftermath=aftermath.text_of(ch, st), source=st.source, group=st.own_source, full_ticks=st.full_ticks)
+               aftermath=aftermath.text_of(ch, st), source=st.source, group=st.own_source, full_ticks=st.full_ticks,
+               **_rule(st))
+
+
+def _rule(st):
+    """Package 57: the aftermath duration fields of a row (the factor 0 = the rule constant)."""
+    from wp.model import aftermath
+    from wp.rules_data import rules as rd
+    n = st.aftermath_n
+    if st.aftermath_rule == ef.AFTER_LASTED and n <= 0:
+        n = int(rd.const("tick.aftermath_lasted_factor"))
+    return {"aftermath_rule": st.aftermath_rule if st.aftermath else "", "aftermath_n": n, "lasted": st.rounds_lasted,
+            "aftermath_rounds": aftermath.rounds_of(st.aftermath_rule, st.aftermath_n, st.rounds_lasted)}
 
 
 def groups(ch):
@@ -106,7 +122,18 @@ def _entry_row(ch, e, key, place, entry, extra=None):
                active=bool(on and on.active), remaining=on.remaining if on else 0, duration=st.duration,
                escape_dc=st.escape_dc, text=st.note, effects=effect_lines(st.effects)
                + tuple("%s +%d" % (o.resource, o.amount) for o in st.one_shot), entry=entry,
-               source=str(e.get("id", "")), full_ticks=st.full_ticks, **(extra or {}))
+               source=str(e.get("id", "")), full_ticks=st.full_ticks, aftermath=_entry_after(e),
+               group=str(e.get("own_source") or ""), **dict(_rule(st), **(extra or {})))
+
+
+def _entry_after(e):
+    """(aftermath name, asked) of a catalog entry, or None."""
+    aid = str(e.get("aftermath") or "")
+    if not aid:
+        return None
+    from wp.model import aftermath
+    have = aftermath.catalog_entry(aid)
+    return (have["name"] if have else aid), bool(e.get("aftermath_ask"))
 
 
 def _spell_rows(ch):

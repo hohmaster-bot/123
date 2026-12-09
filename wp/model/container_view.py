@@ -42,6 +42,9 @@ class Entry:
     aftermath: str = ""                # package 56: the status applied after the end ("" = none)
     aftermath_ask: bool = False
     own_source: str = ""               # package 56: the player's own source of the status window
+    aftermath_rule: str = ""           # package 57: the aftermath duration rule, its number, the rounds this one ran
+    aftermath_n: int = 0
+    rounds_lasted: int = 0
 
 
 @dataclass(frozen=True)
@@ -56,7 +59,8 @@ def _status_entry(s):
                  charges=(s.charges.current, s.charges.max) if s.charges is not None else None,
                  hidden=s.hidden, favorite=s.favorite, condition_tag=s.condition_tag, manageable=True,
                  effects=s.effects, note=s.note, per_tick_dice=s.per_tick_dice, status_kind=s.kind, escape_dc=s.escape_dc,
-                 aftermath=s.aftermath, aftermath_ask=s.aftermath_ask, own_source=s.own_source)
+                 aftermath=s.aftermath, aftermath_ask=s.aftermath_ask, own_source=s.own_source,
+                 aftermath_rule=s.aftermath_rule, aftermath_n=s.aftermath_n, rounds_lasted=s.rounds_lasted)
 
 
 def _injury_entries(ch):

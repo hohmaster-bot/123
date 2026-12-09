@@ -1715,5 +1715,18 @@
  "status.invisible": "Invisible",
  "status.slowed": "Slowed",
  "status.nauseated": "Nauseated",
- "form.field.rounds": "Rounds (a formula, e.g. level)"
+ "form.field.rounds": "Rounds (a formula, e.g. level)",
+ "form.field.aftermath_rule": "Aftermath: duration",
+ "form.field.aftermath_n": "Aftermath: rounds or factor (0 = 2)",
+ "catalog.field.aftermath_rule": "Aftermath: duration",
+ "catalog.field.aftermath_n": "Aftermath: rounds or factor",
+ "catalog.field.own_source": "Own source (status window)",
+ "choice.aftermath_rule.": "the status's own duration",
+ "choice.aftermath_rule.rounds": "N rounds",
+ "choice.aftermath_rule.until_ended": "until ended by hand",
+ "choice.aftermath_rule.lasted": "x rounds the source lasted",
+ "status_window.tip.aftermath_rule.rounds": "Aftermath duration: {n} rounds",
+ "status_window.tip.aftermath_rule.until_ended": "Aftermath duration: until ended by hand",
+ "status_window.tip.aftermath_rule.lasted": "Aftermath duration: {n} x rounds lasted (lasted {lasted}: {total} rounds)",
+ "status_window.tip.lasted": "Rounds lasted: {n}"
 }

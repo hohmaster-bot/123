@@ -89,6 +89,11 @@ class StatusWindowPage(Page):
         if r.aftermath is not None:
             lines.append(tr("status_window.tip.aftermath_ask" if r.aftermath[1] else "status_window.tip.aftermath",
                             name=r.aftermath[0]))
+            if r.aftermath_rule:           # package 57: the duration of the aftermath (x lasted: the numbers)
+                lines.append(tr("status_window.tip.aftermath_rule." + r.aftermath_rule, n=r.aftermath_n,
+                                lasted=r.lasted, total=r.aftermath_rounds if r.aftermath_rounds is not None else 0))
+        if r.place == sw.SHEET and r.lasted:
+            lines.append(tr("status_window.tip.lasted", n=r.lasted))
         if r.text:
             lines.append(r.text)
         if r.effects:

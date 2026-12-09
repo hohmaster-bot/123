@@ -8,7 +8,8 @@ from wp.model.character import Item
 ITEM_FIELDS = ("kind", "hands", "slot", "weight_l", "quantity", "consumable", "activation_day", "activation_decade",
                "on_use_status", "qualification_n", "base_slot_cost", "hp", "durability", "ilvl", "base_buff",
                "text", "requirements",      # package 52: the description and requirements
-               "aftermath", "aftermath_ask")  # package 56: the status applied after the use / the end
+               "aftermath", "aftermath_ask",  # package 56: the status applied after the use / the end
+               "aftermath_rule", "aftermath_n")   # package 57: its duration rule
 
 
 def effect(d):
@@ -43,7 +44,8 @@ def status_from_entry(entry, sid=""):
                   **{k: entry[k] for k in STATUS_EXTRA if k in entry})
 
 
-STATUS_EXTRA = ("kind", "escape_dc", "aftermath", "aftermath_ask")    # package 56: the status window fields
+STATUS_EXTRA = ("kind", "escape_dc", "aftermath", "aftermath_ask",    # package 56: the status window fields
+                "aftermath_rule", "aftermath_n", "own_source")    # package 57: the aftermath duration, own source
 
 
 def one_shots(rows):

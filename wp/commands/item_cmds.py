@@ -129,12 +129,14 @@ def use_consumable(ch, iid="", n=1):
             raise CommandError("%s activates status %r, which is not on the sheet" % (it.name, it.on_use_status), "activates_status_which_not", values=(it.name, it.on_use_status))
         new, started = cc._start(new, st)
         if it.aftermath:               # package 56: the aftermath of this use comes when the status ends
-            started = replace(started, aftermath=it.aftermath, aftermath_ask=it.aftermath_ask)
+            started = replace(started, aftermath=it.aftermath, aftermath_ask=it.aftermath_ask,
+                              aftermath_rule=it.aftermath_rule, aftermath_n=it.aftermath_n)
         new = cc._put_status(new, started)
     after = ()
     if it.aftermath and not it.on_use_status:   # package 56: no status of the use: the aftermath right after the use
         from wp.model import aftermath
-        new, done = aftermath.apply(new, "item:" + it.iid, it.aftermath, it.aftermath_ask)
+        new, done = aftermath.apply(new, "item:" + it.iid, it.aftermath, it.aftermath_ask, it.aftermath_rule,
+                                    it.aftermath_n)
         after = ((it.name,) + done,)
     from wp.commands import container_cmds as cc  # package 52: requirements warn, never block
     return commit(new, "use_consumable", "%s -%d (%d left)" % (it.name, n, it.quantity - n),

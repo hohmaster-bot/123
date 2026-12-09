@@ -35,6 +35,8 @@ INSTANT = "instant"
 TEMP_HP = "temp_hp"
 
 BUFF, DEBUFF, TIMER = "buff", "debuff", "timer"     # package 56: Status.kind ("" = not said)
+AFTER_OWN, AFTER_ROUNDS, AFTER_UNTIL_ENDED, AFTER_LASTED = "", "rounds", "until_ended", "lasted"   # pkg 57: aftermath_rule
+AFTER_RULES = (AFTER_OWN, AFTER_ROUNDS, AFTER_UNTIL_ENDED, AFTER_LASTED)
 KINDS = ("", BUFF, DEBUFF, TIMER)
 
 
@@ -163,6 +165,12 @@ class Status:
     aftermath: str = ""                # a status id applied when this one ENDS (by the tick or by hand); "" = none
     aftermath_ask: bool = False        # False = applied automatically; True = a reminder with an "apply" button
     own_source: str = ""               # the player's own saved source of the status window ("Soyuzniki"); "" = none
+    # package 57 (owner Q404): the rounds this status ran (counted by the tick, kept when it ends) and the duration
+    # rule of its aftermath: "" = the aftermath's own duration, "rounds" = aftermath_n rounds, "until_ended",
+    # "lasted" = aftermath_n (0: the constant tick.aftermath_lasted_factor) x rounds_lasted
+    rounds_lasted: int = 0
+    aftermath_rule: str = ""
+    aftermath_n: int = 0
 
     def __post_init__(self):
         freeze_fields(self, ("per_tick_restore",))     # read-only (package 16 A7)
@@ -238,7 +246,7 @@ def activate(status, ticks=None, cost=1):
         remaining = int(ticks)
     else:
         remaining = status.full_ticks or status.remaining
-    return replace(status, charges=charges, active=True, remaining=remaining)
+    return replace(status, charges=charges, active=True, remaining=remaining, rounds_lasted=0)
 
 
 def deactivate(status):
@@ -266,13 +274,17 @@ def apply_one_shot(status, temp_hp):
 
 def tick_duration(status):
     """Duration -1 for an ACTIVE TICKS status; at 0 it becomes inactive (the entry stays).
-    An inactive status does not tick."""
-    if status.duration != TICKS or not status.active:
+    An inactive status does not tick. Package 57 (Q404): every active status counts the rounds it ran
+    (rounds_lasted +1; kept when it ends: the aftermath "x lasted" reads it)."""
+    if not status.active:
         return status
+    lasted = status.rounds_lasted + 1
+    if status.duration != TICKS:
+        return replace(status, rounds_lasted=lasted)
     left = status.remaining - 1
     if left <= 0:
-        return deactivate(status)
-    return replace(status, remaining=left)
+        return deactivate(replace(status, rounds_lasted=lasted))
+    return replace(status, remaining=left, rounds_lasted=lasted)
 
 
 def expired_now(before, after):

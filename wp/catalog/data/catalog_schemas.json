@@ -120,6 +120,9 @@
    {"name": "escape_dc", "type": "str"},
    {"name": "aftermath", "type": "str"},
    {"name": "aftermath_ask", "type": "bool"},
+   {"name": "aftermath_rule", "type": "str", "allowed": ["", "rounds", "until_ended", "lasted"]},
+   {"name": "aftermath_n", "type": "int"},
+   {"name": "own_source", "type": "str"},
    {"name": "one_shot", "type": "list"},
    {"name": "text", "type": "str"}
   ],

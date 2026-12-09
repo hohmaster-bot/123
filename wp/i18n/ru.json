@@ -1518,5 +1518,18 @@
  "status.invisible": "Невидимость",
  "status.slowed": "Замедление",
  "status.nauseated": "Тошнота",
- "form.field.rounds": "Раунды (формула, напр. level)"
+ "form.field.rounds": "Раунды (формула, напр. level)",
+ "form.field.aftermath_rule": "Последствие: длительность",
+ "form.field.aftermath_n": "Последствие: раунды или множитель (0 = 2)",
+ "catalog.field.aftermath_rule": "Последствие: длительность",
+ "catalog.field.aftermath_n": "Последствие: раунды или множитель",
+ "catalog.field.own_source": "Свой источник (окно статусов)",
+ "choice.aftermath_rule.": "своя длительность статуса",
+ "choice.aftermath_rule.rounds": "N раундов",
+ "choice.aftermath_rule.until_ended": "пока не закончат вручную",
+ "choice.aftermath_rule.lasted": "× прошедших раундов источника",
+ "status_window.tip.aftermath_rule.rounds": "Длительность последствия: {n} раундов",
+ "status_window.tip.aftermath_rule.until_ended": "Длительность последствия: пока не закончат вручную",
+ "status_window.tip.aftermath_rule.lasted": "Длительность последствия: {n} × прошедших раундов (прошло {lasted}: {total} раундов)",
+ "status_window.tip.lasted": "Прошло раундов: {n}"
 }

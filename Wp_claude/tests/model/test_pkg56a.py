@@ -105,7 +105,7 @@ S.case("rage", "Str 14, AC -2, temp HP +2 once (still 2 after a tick), 6 rounds;
 
 
 def _rage_by_hand():
-    on = dispatch(ck.hero(), "apply_status", entry=STATUSES["rage_example"]).state
+    on = tick(dispatch(ck.hero(), "apply_status", entry=STATUSES["rage_example"]).state)   # pkg 57: 1 round ran (Q404)
     r = dispatch(on, "remove_status", sid=st(on, "\u042f\u0440\u043e\u0441\u0442\u044c (\u043f\u0440\u0438\u043c\u0435\u0440)").sid)
     return st(r.state, "\u0423\u0442\u043e\u043c\u043b\u0451\u043d").active, r.info.get("aftermath")
 

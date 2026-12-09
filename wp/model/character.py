@@ -96,6 +96,8 @@ class Item:
     on_use_status: str = ""            # status id activated when the consumable is used
     aftermath: str = ""                # package 56: a status id applied after the use (when on_use_status ends, or at once)
     aftermath_ask: bool = False        # package 56: False = applied automatically, True = a reminder with a button
+    aftermath_rule: str = ""           # package 57: the duration rule of the aftermath (effects.AFTER_RULES)
+    aftermath_n: int = 0               # package 57: its rounds / factor
     usage: Optional[Usage] = None      # charges and cooldown of the item (package 14 B, Q94)
     effects_off: Tuple[Effect, ...] = ()   # tab "not activated" (D17)
     effects_on: Tuple[Effect, ...] = ()    # tab "activated" (D17)

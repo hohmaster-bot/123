@@ -9,6 +9,11 @@ its duration was set to 0, the end of combat, a per-round payment failed, an act
     when it cannot start by itself (an N-ticks status without its number of ticks, no charges) it is asked instead;
   - asked (aftermath_ask True): becomes a reminder note with the button "apply" (trigger action add_status, the
     reminders panel; nothing changes until the player presses it).
+Package 57 (owner Q404: "the AFTERMATH duration = TWICE the number of rounds the source status ACTUALLY lasted"): the
+ended status names the duration rule of its aftermath (aftermath_rule / aftermath_n): its own duration (""), N rounds,
+until ended, or "x lasted" = the factor (aftermath_n; 0 = the constant tick.aftermath_lasted_factor, 2) x the rounds the
+status ran (rounds_lasted, counted by the tick; a status ended by hand counts the rounds it did run). 0 rounds lasted
+x a factor = 0 rounds: no aftermath (Q412).
 One place does it for every command: commands/base.dispatch compares the statuses before and after the command
 (after_end). A deleted entry (delete_status) has no aftermath. The status window and the hovers show the field.
 """
@@ -60,11 +65,41 @@ def _ask(ch, source, st):
     return tv._add(ch, [(source, tg.Trigger(TID, tg.MANUAL, NOTE_TEXT, "add_status", st.sid))])
 
 
-def apply(ch, source, aid, ask=False):
-    """(character, (mode, aftermath name)) with the aftermath aid of `source` applied or asked."""
+ZERO = "zero"
+
+
+def rounds_of(rule, n, lasted):
+    """The rounds of an aftermath by its rule: None = its own duration / until ended, else a number of rounds."""
+    if rule == ef.AFTER_ROUNDS:
+        return max(0, int(n))
+    if rule == ef.AFTER_LASTED:
+        from wp.rules_data import rules as rd
+        factor = int(n) if int(n) > 0 else int(rd.const("tick.aftermath_lasted_factor"))
+        return factor * max(0, int(lasted))
+    return None
+
+
+def _timed(ch, st, rule, n, lasted):
+    """The sheet aftermath entry with the duration of the rule (a status already running is left as it is)."""
+    if not rule or st.active:
+        return ch, st
+    ticks = rounds_of(rule, n, lasted)
+    if rule == ef.AFTER_UNTIL_ENDED:
+        st2 = replace(st, duration=ef.INFINITE, full_ticks=0, remaining=0)
+    else:
+        st2 = replace(st, duration=ef.TICKS, full_ticks=ticks, remaining=0)
+    return replace(ch, statuses=tuple(st2 if s.sid == st.sid else s for s in ch.statuses)), st2
+
+
+def apply(ch, source, aid, ask=False, rule="", n=0, lasted=0):
+    """(character, (mode, aftermath name)) with the aftermath aid of `source` applied or asked; rule / n / lasted:
+    the duration rule of package 57 (default: the aftermath's own duration)."""
+    if rule in (ef.AFTER_ROUNDS, ef.AFTER_LASTED) and not rounds_of(rule, n, lasted):
+        return ch, (ZERO, aid)
     ch, st = on_sheet(ch, aid)
     if st is None:
         return ch, (MISSING, aid)
+    ch, st = _timed(ch, st, rule, n, lasted)
     if not ask:
         if st.active and not st.refresh_on_reuse:
             return ch, (ALREADY, st.name)
@@ -85,7 +120,8 @@ def after_end(before, after):
     out = []
     for st in ended(before, after):
         if st.aftermath and st.aftermath != st.sid:
-            after, (mode, name) = apply(after, "status:" + st.sid, st.aftermath, st.aftermath_ask)
+            after, (mode, name) = apply(after, "status:" + st.sid, st.aftermath, st.aftermath_ask, st.aftermath_rule,
+                                        st.aftermath_n, st.rounds_lasted)
             out.append((st.name, mode, name))
     return after, tuple(out)
 
