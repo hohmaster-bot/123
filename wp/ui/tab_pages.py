@@ -180,7 +180,7 @@ class InjuriesPage(Page):
         return None if row is None else ("injuries", row[0])
 
     COLS = ("name", "severity", "heal_rating", "permanent", "charges")
-    ACTIONS = ("take", "effects")
+    ACTIONS = ("take", "heal", "effects")
     NEEDS_ROW = False
 
     def __init__(self, block):
@@ -190,6 +190,21 @@ class InjuriesPage(Page):
             self.severity.addItem(sv, sv)
         self.extra.addWidget(self.severity)
         self.extra.addStretch(1)
+        self.table.itemSelectionChanged.connect(self.heal_hint)
+
+    def heal_hint(self):
+        """Package 58 (GP21, RULES/injuries.md "Healing rating"): the heal button only with a row; its hover names the
+        rule (d12 rolled outside the program, <= the healing rating = healed; a permanent one: narrative only)."""
+        b, row, tr = self.buttons["heal"], self.selected(), self._tr
+        b.setEnabled(row is not None)
+        if tr is None:
+            return
+        if row is None:
+            b.setToolTip(tr("tabs_page.injuries.heal_hint_none"))
+            return
+        _jid, name, _sev, rl, permanent, _charges = row
+        b.setToolTip(tr("tabs_page.injuries.heal_hint_permanent" if permanent else "tabs_page.injuries.heal_hint",
+                        name=name, rl=rl))
 
     def show_data(self, tr, s):
         v = s.view("injuries")
@@ -197,13 +212,18 @@ class InjuriesPage(Page):
         self.summary.setText(tr("tabs_page.injuries.summary", ot=v["trauma"], n=len(rows)))
         for i, sv in enumerate(SEVERITIES):
             self.severity.setItemText(i, tr("tabs_page.severity." + sv))
-        self.fill(rows, [(name, tr("tabs_page.severity." + sev) if sev in SEVERITIES else sev, heal, yes(tr, perm),
+        sev_text = {sv: tr("tabs_page.severity." + sv) for sv in SEVERITIES}     # pkg 58: "light" -> its Russian word
+        self.fill(rows, [(sev_text.get(name, name), sev_text.get(sev, sev), heal, yes(tr, perm),
                           charges) for _jid, name, sev, heal, perm, charges in rows])
+        self.heal_hint()
 
     def act(self, key):
         if key == "effects":
             row = self.selected()
             return self.open_effects("injuries", row[0] if row else "")
+        if key == "heal":                  # package 58 (GP21): the core command remove_injury, no OT price
+            row = self.selected()
+            return None if row is None else self.run("remove_injury", injury_id=row[0])
         return self.run("add_injury", severity=self.severity.currentData())
 
 

@@ -84,10 +84,26 @@ def _resource_buttons(session):
 def combat(ch, session=None):
     return {"in_combat": ch.in_combat, "round": ch.combat_round, "iterative_count": ch.iterative_count,
             "next_iterative": itv.penalty(ch), "morale_scale": ch.morale_scale, "morale_bonus": dv.morale_bonus(ch),
+            "morale": _morale(ch),
             "negative_state": ch.negative_state, "dead": dv.is_dead(ch), "reactions": _pool(reaction_cmds.reactions_pool(ch)),
             "stance": stv.stance_view(ch), "defense": dfv.defense_view(ch), "actions": action_cmds.actions_view(ch),
             "morale_active": ch.in_combat, "action_squares": _squares(action_cmds.actions_pool(ch)),
             "reaction_squares": _squares(reaction_cmds.reactions_pool(ch)), "mechanics": rule_set.view(ch)}
+
+
+def _morale(ch):
+    """Package 58 (GP20): the pressure control: the stored scale, the effects "count morale X higher", the scale the
+    bonus reads, the bonus on rolls, the limits of the scale (defense.md "Morale (battle)")."""
+    from wp.commands import morale_cmds
+    from wp.model import sheet_targets as stg
+    extra = int(stg.value(ch, "morale_scale"))
+    lo, hi = morale_cmds.limits()
+    from wp.rules_data import rules as rd
+    scale = ch.morale_scale + extra
+    mood = ("losing" if scale <= int(rd.const("morale.losing_at")) else
+            "winning" if scale >= int(rd.const("morale.winning_at")) else "")
+    return {"stored": ch.morale_scale, "effects": extra, "scale": scale, "bonus": dv.morale_bonus(ch),
+            "min": lo, "max": hi, "active": ch.in_combat, "mood": mood, "divisor": int(rd.const("morale.divisor"))}
 
 
 def _squares(pool):

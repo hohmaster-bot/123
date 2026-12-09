@@ -3112,6 +3112,8 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | ability.mod_base | 10 | score | modifier = (score - base) // divisor |
 | ability.mod_divisor | 2 |  | modifier divisor |
 | bp.cap_divisor | 4 | HP | BP cap = ceil(max HP / this) |
+| morale.losing_at | -5 | scale | package 58 (defense.md Morale): at this scale or lower the pressure control says 'We are losing!' |
+| morale.winning_at | 5 | scale | package 58 (defense.md Morale): at this scale or higher the pressure control says 'We are winning!' |
 | morale.divisor | 2 |  | morale bonus = trunc(scale / this) |
 | ac.base | 10 | AC | AC base before layers |
 | ac.encumbrance_dodge_cap | 2 | AC | encumbered: Dex + dodge at most |

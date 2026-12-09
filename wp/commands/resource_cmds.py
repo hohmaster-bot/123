@@ -183,4 +183,7 @@ def remove_injury(ch, injury_id=""):
     left = tuple(j for j in ch.injuries if j.jid != injury_id)
     if len(left) == len(ch.injuries):
         raise CommandError("no injury with id %r" % (injury_id,), "no_injury_id", values=(injury_id,))
-    return commit(replace(ch, injuries=left), "remove_injury", "injury %s removed" % injury_id)
+    gone = next(j for j in ch.injuries if j.jid == injury_id)
+    # package 58 (GP21): a permanent injury "cannot be healed normally; narrative removal only": warned, never blocked
+    info = {"warnings": ("injury_permanent",)} if gone.permanent else {}
+    return commit(replace(ch, injuries=left), "remove_injury", "injury %s removed" % injury_id, info)

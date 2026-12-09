@@ -447,6 +447,9 @@
   "remove_injury": [
    "all"
   ],
+  "set_morale": [
+   "all"
+  ],
   "remove_item": [
    "all"
   ],

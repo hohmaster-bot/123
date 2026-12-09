@@ -78,6 +78,8 @@
   {"id": "ability.mod_base", "value": 10, "type": "int", "group": "derived", "unit": "score", "description": "modifier = (score - base) // divisor", "label": "rules.ability.mod_base", "min": 0, "max": 1000000},
   {"id": "ability.mod_divisor", "value": 2, "type": "int", "group": "derived", "unit": "", "description": "modifier divisor", "label": "rules.ability.mod_divisor", "min": 1, "max": 1000000},
   {"id": "bp.cap_divisor", "value": 4, "type": "int", "group": "derived", "unit": "HP", "description": "BP cap = ceil(max HP / this)", "label": "rules.bp.cap_divisor", "min": 1, "max": 1000000},
+  {"id": "morale.losing_at", "value": -5, "type": "int", "group": "derived", "unit": "scale", "description": "package 58 (defense.md Morale): at this scale or lower the pressure control says 'We are losing!'", "label": "rules.morale.losing_at", "min": -1000000, "max": 1000000},
+  {"id": "morale.winning_at", "value": 5, "type": "int", "group": "derived", "unit": "scale", "description": "package 58 (defense.md Morale): at this scale or higher the pressure control says 'We are winning!'", "label": "rules.morale.winning_at", "min": -1000000, "max": 1000000},
   {"id": "morale.divisor", "value": 2, "type": "int", "group": "derived", "unit": "", "description": "morale bonus = trunc(scale / this)", "label": "rules.morale.divisor", "min": 1, "max": 1000000},
   {"id": "ac.base", "value": 10, "type": "int", "group": "defense", "unit": "AC", "description": "AC base before layers", "label": "rules.ac.base", "min": 0, "max": 1000000},
   {"id": "ac.encumbrance_dodge_cap", "value": 2, "type": "int", "group": "defense", "unit": "AC", "description": "encumbered: Dex + dodge at most", "label": "rules.ac.encumbrance_dodge_cap", "min": 0, "max": 1000000},
@@ -315,6 +317,9 @@
     },
     "wp/ui/tab_settings.py": {
       "COMBO_CHARS": "a settings combo box shows about 10 characters (UI, not a rule)"
+    },
+    "wp/ui/combat_pressure.py": {
+      "STEP": "a -1 / +1 press moves the pressure scale by one (UI, not a rule)"
     },
     "wp/ui/combat_tab.py": {
       "STEP": "a square click spends one action / reaction (UI, not a rule)"

@@ -148,8 +148,8 @@ def _refusals():
     return (r.ok, r.reason, i18n.text_for(r, "ru"), i18n.t("reason.rule_refused", "ru"))
 
 
-S.case("refusal-texts", "GP68 / GP60: an injury at OT 0 says 'malo OT: nuzhno 2, est' 0'; rule_refused in Russian",
-       (False, "not_enough_ot", u"\u043c\u0430\u043b\u043e \u041e\u0422: \u043d\u0443\u0436\u043d\u043e 2, \u0435\u0441\u0442\u044c 0",
+S.case("refusal-texts", "GP68 / GP60: an injury at OT 0 says 'Ne khvataet OT: nuzhno 2, est' 0' (package 58); rule_refused in Russian",
+       (False, "not_enough_ot", u"\u041d\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442 \u041e\u0422: \u043d\u0443\u0436\u043d\u043e 2, \u0435\u0441\u0442\u044c 0",
         u"\u043f\u0440\u0430\u0432\u0438\u043b\u0430 \u044d\u0442\u043e\u0433\u043e \u043d\u0435 "
         u"\u043f\u043e\u0437\u0432\u043e\u043b\u044f\u044e\u0442"))(_refusals)
 

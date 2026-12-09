@@ -2,7 +2,7 @@
 
 Сделано инструментом Wp_claude/tools/i18n_report.py. Впишите текст в wp/i18n/ru.json (и en.json) по ключу и запустите инструмент снова.
 
-## Нет в ru.json (921)
+## Нет в ru.json (923)
 
 ### catalog (121)
 - `catalog.field.ability_id`
@@ -395,7 +395,7 @@
 - `resource.ov`
 - `resource.training`
 
-### rules (326)
+### rules (328)
 - `rules.ability.mod_base`
 - `rules.ability.mod_base.desc`
 - `rules.ability.mod_divisor`
@@ -533,10 +533,12 @@
 - `rules.magic.slot_overload_mult.desc`
 - `rules.morale.divisor`
 - `rules.morale.divisor.desc`
+- `rules.morale.losing_at.desc`
 - `rules.morale.scale_max`
 - `rules.morale.scale_max.desc`
 - `rules.morale.scale_min`
 - `rules.morale.scale_min.desc`
+- `rules.morale.winning_at.desc`
 - `rules.narrative.drive_max`
 - `rules.narrative.drive_max.desc`
 - `rules.narrative.lens_start`
@@ -949,7 +951,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Нет в en.json (733)
+## Нет в en.json (735)
 
 ### catalog (121)
 - `catalog.field.ability_id`
@@ -1109,7 +1111,7 @@
 - `panel.training`
 - `panel.training.desc`
 
-### rules (326)
+### rules (328)
 - `rules.ability.mod_base`
 - `rules.ability.mod_base.desc`
 - `rules.ability.mod_divisor`
@@ -1247,10 +1249,12 @@
 - `rules.magic.slot_overload_mult.desc`
 - `rules.morale.divisor`
 - `rules.morale.divisor.desc`
+- `rules.morale.losing_at.desc`
 - `rules.morale.scale_max`
 - `rules.morale.scale_max.desc`
 - `rules.morale.scale_min`
 - `rules.morale.scale_min.desc`
+- `rules.morale.winning_at.desc`
 - `rules.narrative.drive_max`
 - `rules.narrative.drive_max.desc`
 - `rules.narrative.lens_start`
@@ -1702,7 +1706,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (1226)
+## Лишние ключи (нигде не нужны) (1245)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -2305,6 +2309,19 @@
 - `param.initiative`
 - `param.ref`
 - `param.will`
+- `pressure.ask`
+- `pressure.line`
+- `pressure.minus`
+- `pressure.mood.losing`
+- `pressure.mood.winning`
+- `pressure.plus`
+- `pressure.set`
+- `pressure.tip.bonus`
+- `pressure.tip.effects`
+- `pressure.tip.limits`
+- `pressure.tip.rolls`
+- `pressure.tip.stored`
+- `pressure.title`
 - `purchase.attention_to_base_points`
 - `purchase.attention_to_training`
 - `purchase.buy`
@@ -2774,6 +2791,10 @@
 - `tabs_page.feats.summary`
 - `tabs_page.injuries.effects`
 - `tabs_page.injuries.empty`
+- `tabs_page.injuries.heal`
+- `tabs_page.injuries.heal_hint`
+- `tabs_page.injuries.heal_hint_none`
+- `tabs_page.injuries.heal_hint_permanent`
 - `tabs_page.injuries.summary`
 - `tabs_page.injuries.take`
 - `tabs_page.inventory.activate`
@@ -2922,7 +2943,9 @@
 - `warning.block_outside_window`
 - `warning.block_under_minimum`
 - `warning.hp_controls_hidden`
+- `warning.injury_permanent`
 - `warning.low_contrast`
+- `warning.morale_clamped`
 - `warning.prof_spell_none_left`
 - `warning.rules_change`
 - `xp.goal`
