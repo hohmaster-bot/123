@@ -746,6 +746,10 @@
    "statuses",
    "log"
   ],
+  "delete_trigger_note": [
+   "statuses",
+   "log"
+  ],
   "set_twf": [
    "attacks",
    "log"

@@ -360,6 +360,14 @@ class RemindersBlock(_Scroll):
             done.clicked.connect(lambda _=False, n=nid: self.run("set_trigger_handled", nid=n, handled=True))
             hl.addWidget(done)
             widgets["handled"] = done
+            drop = QPushButton(tr("trigger.delete"))       # package 58 (GP26): remove the note from the list
+            drop.setObjectName("small")
+            drop.clicked.connect(lambda _=False, n=nid: self.run("delete_trigger_note", nid=n))
+            hl.addWidget(drop)
+            widgets["delete"] = drop
+            from wp.app import ui_data
+            who = ui_data.note_source(self.session, src)
+            lab.setToolTip(tr("trigger.source", name=who) if who else "")
             self.trigger_rows[nid] = widgets
             self.list.addWidget(row)
         self._actives(tr)

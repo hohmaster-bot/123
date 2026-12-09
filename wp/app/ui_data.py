@@ -57,6 +57,71 @@ def catalog_entry(session, kind, eid):
     return None
 
 
+FEAT_WARNINGS = ("below_level", "needs", "excludes", "choice_needed")   # the first value is an ability id
+NAMED_SECOND = ("needs", "excludes")                                      # the second value too
+
+
+def _feat_name(session, fid):
+    """The name of an ability: the character's record, else the class ability catalog (a copy <id>_<n>: its base)."""
+    ch = session.character
+    f = next((x for x in (ch.feats if ch is not None else ()) if x.fid == fid), None)
+    if f is not None and f.title:
+        return f.title
+    e = catalog_entry(session, "class_abilities", fid) or catalog_entry(session, "feats", fid) or {}
+    return str(e.get("name") or fid)
+
+
+def _group_name(session, group):
+    """A choice group has no name of its own: the names of the character's abilities in it ("A, B")."""
+    ch = session.character
+    names = [f.title or f.fid for f in (ch.feats if ch is not None else ()) if getattr(f, "group", "") == group]
+    return ", ".join(dict.fromkeys(names)) or group
+
+
+def warning_texts(session, tr, warnings):
+    """Package 58 (P8, GP30): the texts of the warnings of a command result. A warning is an id ("base_over") or a
+    tuple (id, values...) of the class view (choice groups, levels, needs, the choice window, professionalism):
+    ids of abilities and groups are shown by their NAMES, never raw ids (GP69)."""
+    out = []
+    for w in warnings or ():
+        if isinstance(w, str):
+            out.append(tr("warning." + w))
+            continue
+        wid, vals = str(w[0]), list(w[1:])
+        if wid in ("group_over", "group_left") and vals:
+            vals[0] = _group_name(session, vals[0])
+        if wid in FEAT_WARNINGS and vals:
+            vals[0] = _feat_name(session, vals[0])
+        if wid in NAMED_SECOND and len(vals) > 1:
+            vals[1] = _feat_name(session, vals[1])
+        if wid == "choice_needed" and len(vals) > 1:
+            vals[1] = tr("choice.kind." + str(vals[1]))
+        out.append(tr("warning." + wid, values=tuple(vals)))
+    return out
+
+
+NOTE_SOURCES = {"pack": ("packs", None), "feat": (None, "feats"), "item": (None, "items"), "status": (None, "statuses"),
+                "quirk": (None, "quirks"), "injury": (None, "injuries")}
+
+
+def note_source(session, src):
+    """Package 58 (GP26): the name of the carrier of a reminder note ("pack:volsh_prof_1" -> the pack name, a feat /
+    item / status / quirk / injury of the sheet -> its name); "" when unknown."""
+    kind, _, oid = str(src or "").partition(":")
+    if kind not in NOTE_SOURCES:
+        return ""
+    catalog, coll = NOTE_SOURCES[kind]
+    if catalog is not None:
+        e = catalog_entry(session, catalog, oid) or {}
+        return str(e.get("name") or oid)
+    ch = session.character
+    for rec in getattr(ch, coll, ()) if ch is not None else ():
+        rid = next((getattr(rec, k) for k in ("fid", "iid", "sid", "kid", "jid") if hasattr(rec, k)), "")
+        if rid == oid:
+            return str(getattr(rec, "title", "") or getattr(rec, "name", "") or oid)
+    return oid
+
+
 def training_texts(session, tr):
     """{training id: hover text} (package 55): the entry text and, for a purchase, the price formula of the rules."""
     out = {}

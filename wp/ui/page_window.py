@@ -13,6 +13,7 @@ from wp.ui.dialog_size import SizedDialog
 
 PAGES = {"settings": ("wp.ui.tab_settings", "SettingsPage"), "catalogs": ("wp.ui.tab_catalogs", "CatalogsPage"),
          "statuses": ("wp.ui.status_window", "StatusWindowPage")}     # package 56: the status window
+NEWLINE = "\n"
 
 
 class PageWindow(SizedDialog, QDialog):
@@ -44,6 +45,10 @@ class PageWindow(SizedDialog, QDialog):
 
     def _result(self, r):
         text = "" if r.ok else i18n.text_for(r, self.win.lang())
+        if r.ok:                               # package 58 (P8, GP30): the warnings of an Add / Buy (pack choices)
+            from wp.app import ui_data
+            warns = (getattr(r, "info", None) or {}).get("warnings", ())
+            text = NEWLINE.join(ui_data.warning_texts(self.session, self.win.tr, warns))
         if text:
             self.win.messages.append(text)
         self.message.setText(text)

@@ -232,5 +232,64 @@ S.case("skills", "GP24: know_magic of Klementin = ranks 1 + Int 2 + advanced 3 =
        (6, [("source.skill_ranks", 1), ("stat.int", 2), ("source.skill_tier", 3)], True, True, True, True))(_skills)
 
 
+# ------------------------------------------------------------------ P8 pack warnings, P5 trigger notes
+GROUP = "\u0413\u0440\u0443\u043f\u043f\u0430 \u0432\u044b\u0431\u043e\u0440\u0430"
+SOURCE = "\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u043d\u0430\u043f\u043e\u043c\u0438\u043d\u0430\u043d\u0438\u044f"
+
+
+def catalogs(w):
+    from wp.ui.page_window import open_page
+    pw = open_page(w, "catalogs")
+    pw.page.show_packs()
+    QAPP.processEvents()
+    return pw
+
+
+def pick(p, eid):
+    p.select([getattr(r, "id", None) for r in p.rows].index(eid))
+    QAPP.processEvents()
+
+
+def _pack_warnings():
+    s, w = klementin("packwarn")
+    pw = catalogs(w)
+    pick(pw.page, "volsh_school_evocation")
+    r = pw.page.act("add")
+    text = pw.message.text()
+    return (r.ok, GROUP in text, "volshebnik_school" in text, "2" in text and "1" in text, not pw.message.isHidden())
+
+
+S.case("pack-warnings", "GP30: Klementin (a school taken) adds the pack of a second school: the catalog window shows "
+       "'Gruppa vybora <names>: vybrano 2, a mozhno 1' with the ability names, no raw group id",
+       (True, True, False, True, True))(_pack_warnings)
+
+
+def _notes():
+    s, w = klementin("notes")
+    pw = catalogs(w)
+    pick(pw.page, "volsh_prof_2")
+    pw.page.act("add")                     # professionalism 2: its reminder becomes a trigger note
+    QAPP.processEvents()
+    rem = w.blocks["reminders"]
+    rem.refresh(s)
+    QAPP.processEvents()
+    pack_notes = [n for n in s.character.trigger_notes if n.source == "pack:volsh_prof_2"]
+    nid = pack_notes[0].nid
+    row = rem.trigger_rows.get(nid, {})
+    tip = row["text"].toolTip() if row else ""
+    shown = bool(row) and "delete" in row
+    row["delete"].click()
+    QAPP.processEvents()
+    gone = all(n.nid != nid for n in s.character.trigger_notes)
+    s.undo() if hasattr(s, "undo") else None
+    back = any(n.nid == nid for n in s.character.trigger_notes)
+    return len(pack_notes), shown, SOURCE in tip and "2" in tip, gone, back
+
+
+S.case("trigger-notes", "GP26: the professionalism pack reminder is a note of the reminders block with the source "
+       "(the pack name) on hover and 'Ubrat'': removed; undo brings it back",
+       (1, True, True, True, True))(_notes)
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

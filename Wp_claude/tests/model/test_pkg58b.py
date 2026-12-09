@@ -141,5 +141,41 @@ def _remove_skill():
 S.case("remove-skill", "remove_taken of a skill: only that skill goes, no training refunded", (("search",), True))(
     _remove_skill)
 
+# ------------------------------------------------------------------ P5 notes, P8 warnings
+def _delete_note():
+    from wp.core.triggers import TriggerNote
+    ch = replace(ck.hero(), trigger_notes=(TriggerNote("tn1", "pack:x", "prof_1", "manual", "a"),
+                                           TriggerNote("tn2", "pack:x", "prof_2", "manual", "b")), trigger_counter=2)
+    r = dispatch(ch, "delete_trigger_note", nid="tn1")
+    return tuple(n.nid for n in r.state.trigger_notes), r.state.trigger_counter, reason(ch, "delete_trigger_note",
+                                                                                        nid="tn9")
+
+
+S.case("delete-note", "delete_trigger_note: the note goes, the counter stays (ids never reused); unknown refused",
+       (("tn2",), 2, "not_found"))(_delete_note)
+
+
+class _Session:
+    def __init__(self, ch):
+        self.character = ch
+
+    def catalog(self, kind):
+        from wp.catalog import store as cs
+        return cs.load_shipped(kind)
+
+
+def _warning_texts():
+    from wp.app import ui_data
+    from wp.model.character import Feat
+    ch = replace(ck.hero(), feats=(Feat("a1", title="Alpha", group="g1"), Feat("b1", title="Beta", group="g1")))
+    tr = lambda key, values=(), **kw: "%s|%s" % (key, ",".join(str(v) for v in values))  # noqa: E731
+    return ui_data.warning_texts(_Session(ch), tr, ("base_over", ("group_over", "g1", 2, 1), ("needs", "a1", "b1"),
+                                                    ("prof_over_level", 2, 1)))
+
+
+S.case("warning-texts", "P8: warnings by names: an id stays a key; a group shows the names of its abilities; needs "
+       "names both abilities; numbers kept", ["warning.base_over|", "warning.group_over|Alpha, Beta,2,1",
+                                             "warning.needs|Alpha,Beta", "warning.prof_over_level|2,1"])(_warning_texts)
+
 if __name__ == "__main__":
     sys.exit(S.run())

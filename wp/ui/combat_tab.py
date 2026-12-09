@@ -419,7 +419,8 @@ class CombatBlock(Block):
                 self.win.messages.append(text)
         else:                          # package 52: the warnings of a command (warn, never block) in the message line
             warns = (getattr(r, "info", None) or {}).get("warnings", ())
-            self.message.setText("; ".join(self.win.tr("warning." + w) for w in warns)
+            from wp.app import ui_data         # package 58 (P8, GP30): the class view warnings too, by names
+            self.message.setText("; ".join(ui_data.warning_texts(self.session, self.win.tr, warns))
                                  if warns and self.win is not None else "")
         self.message.setVisible(bool(self.message.text()))
         return r

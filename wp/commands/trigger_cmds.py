@@ -77,6 +77,15 @@ def set_trigger_handled(ch, nid="", handled=True):
 
 
 @command
+def delete_trigger_note(ch, nid=""):
+    """Package 58 (GP26): remove a reminder note (a pack reminder, a fired trigger, an asked aftermath) from the list;
+    the carrier keeps its trigger (it fires again on its event). Undo brings the note back."""
+    _note(ch, nid)
+    return commit(replace(ch, trigger_notes=tuple(n for n in ch.trigger_notes if n.nid != nid)), "delete_trigger_note",
+                  nid)
+
+
+@command
 def set_manual_condition(ch, text="", on=True):
     text = str(text).strip()
     if not text:

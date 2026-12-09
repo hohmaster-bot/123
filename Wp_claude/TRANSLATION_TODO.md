@@ -1706,7 +1706,7 @@
 - `warning.no_image`
 - `warning.unknown_source`
 
-## Лишние ключи (нигде не нужны) (1262)
+## Лишние ключи (нигде не нужны) (1274)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1762,6 +1762,8 @@
 - `choice.aftermath_rule.until_ended`
 - `choice.caster.mana`
 - `choice.caster.slots`
+- `choice.kind.skill`
+- `choice.kind.stat`
 - `choice.size.large`
 - `choice.size.medium`
 - `choice.size.small`
@@ -2955,14 +2957,24 @@
 - `trigger.action.reduce_injury_points`
 - `trigger.action.run_command`
 - `trigger.command.gain_fight_comfort`
+- `trigger.delete`
 - `trigger.fight_comfort`
 - `trigger.handled`
+- `trigger.source`
+- `warning.below_level`
 - `warning.block_outside_window`
 - `warning.block_under_minimum`
+- `warning.choice_needed`
+- `warning.excludes`
+- `warning.group_left`
+- `warning.group_over`
 - `warning.hp_controls_hidden`
 - `warning.injury_permanent`
 - `warning.low_contrast`
 - `warning.morale_clamped`
+- `warning.needs`
+- `warning.prof_number`
+- `warning.prof_over_level`
 - `warning.prof_spell_none_left`
 - `warning.rules_change`
 - `xp.goal`

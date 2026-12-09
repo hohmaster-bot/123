@@ -54,8 +54,9 @@ class PurchaseDialog(FormDialog):
         ok = super().save()
         if ok:
             tr = self.win.tr
-            lines = [tr("warning." + w) for r in self.results for w in dict(r.info).get("warnings", ())
-                     if isinstance(w, str)]          # the class view warnings (tuples) have their own place
+            from wp.app import ui_data         # package 58 (P8): the class view warnings too, by names
+            lines = [x for r in self.results for x in ui_data.warning_texts(self.session, tr,
+                                                                              dict(r.info).get("warnings", ()))]
             if lines:
                 self.win.info(pf.title(self.session, self.pid, tr), "\n".join(lines))
         return ok

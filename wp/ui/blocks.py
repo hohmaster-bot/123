@@ -185,7 +185,8 @@ class ExperienceStrip(Block):
             win.refusal(r)
             return r
         lines = [tr(k, values=tuple(v)) for k, v in dict(r.info).get("reminders", ())]
-        lines += [tr("warning." + w) for w in dict(r.info).get("warnings", ())]
+        from wp.app import ui_data             # package 58: tuple warnings (the class view) by names
+        lines += ui_data.warning_texts(self.session, tr, dict(r.info).get("warnings", ()))
         win.info(tr("levelup.done", level=dict(r.info).get("level")), NEWLINE.join(lines))
         return r
 

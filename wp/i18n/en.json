@@ -1783,5 +1783,17 @@
  "sources.skill": "skill '{name}'",
  "source.skill_ranks": "ranks",
  "source.skill_tier": "advanced skill",
- "source.skill_armor": "armor penalty"
+ "source.skill_armor": "armor penalty",
+ "trigger.delete": "Remove",
+ "trigger.source": "Reminder source: {name}",
+ "warning.group_over": "Choice group '{values[0]}': {values[1]} taken, {values[2]} allowed (a warning, the GM decides)",
+ "warning.group_left": "Choice group '{values[0]}': {values[1]} of {values[2]} taken: more may be picked",
+ "warning.below_level": "'{values[0]}' is from level {values[1]}, the character is level {values[2]}",
+ "warning.needs": "'{values[0]}' needs '{values[1]}', which is not taken",
+ "warning.excludes": "'{values[0]}' excludes '{values[1]}'",
+ "warning.choice_needed": "'{values[0]}': choose the {values[1]} (the 'Choice' button of the Feats tab)",
+ "warning.prof_over_level": "Professionalism {values[0]} is above the level {values[1]}",
+ "warning.prof_number": "Professionalism number {values[0]} taken, the next one is {values[1]}",
+ "choice.kind.skill": "skill",
+ "choice.kind.stat": "ability"
 }

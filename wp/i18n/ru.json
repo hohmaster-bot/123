@@ -1586,5 +1586,17 @@
  "sources.skill": "навык «{name}»",
  "source.skill_ranks": "ранги",
  "source.skill_tier": "продвинутый навык",
- "source.skill_armor": "штраф доспехов"
+ "source.skill_armor": "штраф доспехов",
+ "trigger.delete": "Убрать",
+ "trigger.source": "Источник напоминания: {name}",
+ "warning.group_over": "Группа выбора «{values[0]}»: выбрано {values[1]}, а можно {values[2]} (предупреждение, решает мастер)",
+ "warning.group_left": "Группа выбора «{values[0]}»: выбрано {values[1]} из {values[2]} — можно выбрать ещё",
+ "warning.below_level": "«{values[0]}» — с уровня {values[1]}, у персонажа уровень {values[2]}",
+ "warning.needs": "«{values[0]}» требует «{values[1]}», а её нет",
+ "warning.excludes": "«{values[0]}» несовместима с «{values[1]}»",
+ "warning.choice_needed": "«{values[0]}»: нужно выбрать {values[1]} (кнопка «Выбор» на вкладке «Способности»)",
+ "warning.prof_over_level": "Профессионализм {values[0]} больше уровня {values[1]}",
+ "warning.prof_number": "Взят профессионализм номер {values[0]}, а следующий по счёту — {values[1]}",
+ "choice.kind.skill": "навык",
+ "choice.kind.stat": "характеристику"
 }

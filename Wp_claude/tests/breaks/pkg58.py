@@ -75,4 +75,17 @@ ENTRIES = [
     dict(id="p58-skill-effects", file="wp/model/skill_sources.py",
          old="    rows += src.effect_rows(ch, bonuses(ch, name))\n", new="",
          suites=("model/test_pkg58b.py", "ui/test_p58.py"), rule="the typed bonuses of a skill are named by record"),
+    # P5: trigger notes removable, P8: pack warnings in the window
+    dict(id="p58-note-delete", file="wp/commands/trigger_cmds.py",
+         old="    return commit(replace(ch, trigger_notes=tuple(n for n in ch.trigger_notes if n.nid != nid)),",
+         new="    return commit(ch,", suites=B + U, rule="GP26: a reminder note can be removed"),
+    dict(id="p58-note-button", file="wp/ui/status_blocks.py",
+         old='            widgets["delete"] = drop\n', new="",
+         suites=U, rule="GP26: the remove button of a note in the reminders block"),
+    dict(id="p58-warn-group", file="wp/app/ui_data.py",
+         old="            vals[0] = _group_name(session, vals[0])\n", new="            pass\n",
+         suites=B + U, rule="GP69: warnings name groups by the ability names, not ids"),
+    dict(id="p58-warn-window", file="wp/ui/page_window.py",
+         old="        if r.ok:                               # package 58", new="        if False:   # package 58",
+         suites=U, rule="GP30: the catalog window shows the warnings of a pack Add"),
 ]
