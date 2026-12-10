@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QPushButton, QTab
                                QVBoxLayout, QWidget)
 
 from wp.ui import tab_logic as tl
+from wp.ui.flow_layout import FlowLayout, fit_columns
 
 SEVERITIES = ("light", "medium", "heavy")
 
@@ -55,7 +56,7 @@ class Page(QWidget):
         self.empty.setObjectName("muted")
         self.empty.setWordWrap(True)
         lay.addWidget(self.empty)
-        bar = QHBoxLayout()
+        bar = FlowLayout()                 # package 60 P6: the buttons wrap; a Russian word is never cut
         self.buttons = {}
         for key in self.ACTIONS + ((EDIT,) if self.EDITABLE else ()) + ((REMOVE,) if self.REMOVABLE else ()):
             b = QPushButton()
@@ -118,7 +119,7 @@ class Page(QWidget):
                 it = QTableWidgetItem(str(v))
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)
                 self.table.setItem(i, c, it)
-        self.table.resizeColumnsToContents()
+        fit_columns(self.table)
         self.empty.setText(self._tr("tabs_page.%s.empty" % self.TAB) if not rows else "")
         self.empty.setVisible(not rows)
         for key, b in self.buttons.items():    # an editor Add works on an empty table too (package 50, GP11)

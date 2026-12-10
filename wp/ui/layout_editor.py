@@ -20,6 +20,7 @@ from wp.ui import layout_logic as ll
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.notes_panel import NotesPanel
 from wp.ui.screen_blocks import SB
+from wp.ui.flow_layout import fit_columns
 
 CLASSIC = "classic"
 PANELS = "panels"
@@ -111,7 +112,7 @@ class LayoutEditor(SizedDialog, QDialog):
                 cell = QTableWidgetItem(str(t))
                 cell.setFlags(cell.flags() & ~Qt.ItemIsEditable)
                 self.table.setItem(r, c, cell)
-        self.table.resizeColumnsToContents()
+        fit_columns(self.table)
         if keep is not None:
             ids = [i["id"] for i in self.items]
             if keep in ids:

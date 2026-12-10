@@ -18,6 +18,7 @@ from wp.i18n import i18n
 from wp.theme import themes
 from wp.ui import theme_logic as tl
 from wp.ui.dialog_size import SizedDialog
+from wp.ui.flow_layout import fit_columns
 
 C_TOKEN, C_COLOR = range(2)
 COLS = 2
@@ -135,7 +136,7 @@ class ThemeEditor(SizedDialog, QDialog):
             self.dim.setValue(int(self.session.setting("background_dim")))
             self.readable.setText(tr("theme_editor.readable"))
             self.readable.setChecked(bool(self.session.setting("background_readable")))
-            self.table.resizeColumnsToContents()
+            fit_columns(self.table)
         finally:
             self._busy = False
 

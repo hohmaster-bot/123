@@ -249,6 +249,9 @@
       "NEWLINE": "chr(10): one reminder per line (UI, not a rule)",
       "SHELL_ROLL_MAX": "the roll spin box upper end; the core checks the die (UI, not a rule)"
     },
+    "wp/ui/flow_layout.py": {
+      "GAP": "px between the widgets of a wrapping row (UI, package 60, not a rule)"
+    },
     "wp/ui/menus.py": {
       "PERCENT": "percent arithmetic of the scale label (UI, not a rule)"
     },

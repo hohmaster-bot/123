@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (QCheckBox, QHBoxLayout, QLabel, QLineEdit, QPushB
 from wp.app import ui_data
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import REMOVE, Page
+from wp.ui.flow_layout import fit_columns
 
 CAT_COLS = ("name", "module", "price", "units", "limit", "state")
 NL = "\n"
@@ -112,7 +113,7 @@ class TrainingPage(Page):
                 it.setToolTip(tl.link_tooltip(links, "training:" + tid, tr, danger,
                                               NL.join(x for x in (state, texts_of.get(tid, "")) if x)))
                 self.catalog.setItem(i, c, it)
-        self.catalog.resizeColumnsToContents()
+        fit_columns(self.catalog)
         self.buy_button.setEnabled(bool(cat))
         if REMOVE in self.buttons:      # package 50: Remove acts on the catalog list, not on the qualification rows
             self.buttons[REMOVE].setEnabled(bool(cat))

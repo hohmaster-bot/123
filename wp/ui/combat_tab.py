@@ -24,6 +24,7 @@ from wp.i18n import i18n
 from wp.ui import combat_logic as cl
 from wp.ui import dialog_logic as dl
 from wp.ui.blocks import Block
+from wp.ui.flow_layout import FlowLayout
 from wp.ui.screen_blocks import SB
 from wp.ui.status_blocks import _clear
 
@@ -229,7 +230,7 @@ class CombatBlock(Block):
         self.page = QWidget()
         lay = QVBoxLayout(self.page)
         lay.setContentsMargins(0, 0, 0, 0)
-        top = QHBoxLayout()
+        top = FlowLayout()                 # package 60 P6: the Russian buttons wrap instead of widening the column
         self.buttons = {}
         for key in BUTTONS:
             b = QPushButton()

@@ -6,11 +6,12 @@ default inputs greys a button with the refusal on hover (a purchase that needs a
 PurchaseDialog: the generic form dialog (D40) of the purchase fields; every change re-runs the dry run: the price and
 what is gained are shown, Buy is greyed with the refusal on hover. Buy runs the command (journal, undo).
 """
-from PySide6.QtWidgets import QCheckBox, QComboBox, QGridLayout, QLabel, QLineEdit, QPlainTextEdit, QPushButton, QWidget
+from PySide6.QtWidgets import QCheckBox, QComboBox, QLabel, QLineEdit, QPlainTextEdit, QPushButton, QWidget
 
 from wp.app import forms
 from wp.app import purchase_forms as pf
 from wp.i18n import i18n
+from wp.ui.flow_layout import FlowLayout, flow_policy
 from wp.ui.form_dialog import FormDialog
 from wp.ui.form_table import TableField
 
@@ -87,16 +88,15 @@ class StructuredBar(QWidget):
     def __init__(self, page):
         super().__init__()
         self.page, self._tr = page, None
-        lay = QGridLayout(self)
-        lay.setContentsMargins(0, 0, 0, 0)
-        self.buttons = {}
-        cols = int(pf.pu.DEF["structured_columns"])
-        for i, x in enumerate(pf.items()):
+        lay = FlowLayout(self)             # package 60 P6: the buttons wrap by the width (was a fixed grid of
+        self.buttons = {}                  # data "structured_columns" columns that cut the Russian words)
+        flow_policy(self)
+        for x in pf.items():
             b = QPushButton()
             b.setObjectName("small")
             b.clicked.connect(lambda _=False, pid=x["id"]: self.press(pid))
             self.buttons[x["id"]] = b
-            lay.addWidget(b, i // cols, i % cols)
+            lay.addWidget(b)
 
     def show_data(self, tr):
         self._tr = tr

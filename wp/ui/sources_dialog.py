@@ -20,6 +20,7 @@ from wp.ui import dialog_logic as dl
 from wp.app import number_tips as nt
 from wp.ui import tab_logic as tl
 from wp.ui.dialog_size import SizedDialog
+from wp.ui.flow_layout import fit_columns
 
 COLS = 5                               # name, kind, value, on, remove
 C_NAME, C_KIND, C_VALUE, C_ON, C_REMOVE = range(COLS)
@@ -191,7 +192,7 @@ class SourcesDialog(SizedDialog, QDialog):
             self.message.setText(tr("sources.read_only_number"))
         elif not edit:
             self.message.setText(tr("sources.read_only"))
-        self.table.resizeColumnsToContents()
+        fit_columns(self.table)
         self.table.resizeRowsToContents()
         self._fit_table()
 

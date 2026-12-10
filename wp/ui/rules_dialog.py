@@ -12,6 +12,7 @@ from wp.app import rule_constants as rc
 from wp.i18n import i18n
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.form_dialog import label_of
+from wp.ui.flow_layout import fit_columns
 
 COLS = ("name", "id", "default", "value", "changed")
 
@@ -66,7 +67,7 @@ class RulesDialog(SizedDialog, QDialog):
                 it = QTableWidgetItem(str(text))
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)
                 self.table.setItem(i, c, it)
-        self.table.resizeColumnsToContents()
+        fit_columns(self.table)
         if keep is not None:
             self.pick(keep)
 
