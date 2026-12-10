@@ -94,7 +94,7 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 | GP62 | The unarmed weapon shows as "unarmed +0 (0)" on the combat tab | combat tab | WT 6.3 | S | P53; DONE package 58 |
 | GP63 | Catalog skills show the id and tier in English ("acrobatics", "normal"; Klementin: "magic_art", "craft_3:кулинария") | Skills tab | CS skills; SRC skills | S | P50 fixed |
 | GP64 | The Sources dialog shows the raw prefix "source." before effect labels and the raw key "source.training:ragmal_mana" | Sources dialog | SRC load / fort / balance / mana; CS trainings | S | P50 fixed |
-| GP65 | Shipped sample entries have English names only (armor and shields 23, items 3, spells 2, feats 1) | catalog | CS (latin text) | S | TRANSLATION_TODO |
+| GP65 | [DONE package 60] Shipped sample entries have English names only (armor and shields 23, items 3, spells 2, feats 1): Russian names, English in name_en; spells stay English (owner 2026-12-10); feat Me Liquescit kept (Q430) | catalog | CS (latin text) | S | TRANSLATION_TODO |
 | GP66 | The first-run hint is out of date ("Остальные блоки — позже") | first run | WT 0.5 | S | P50 fixed |
 | GP67 | The grey Buy hover names the id, not the name ("у adaptation нет цены ...") | Catalog | CS refusals | S | P50 fixed |
 | GP68 | "Take an injury" at OT 0 says "invalid value", not "not enough OT" | Injuries tab | WT 10.3 | S | P50 fixed |

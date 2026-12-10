@@ -73,7 +73,10 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
      [DONE, package 59, PACKAGE59_REPORT.md] P54 Sources and hovers: load / CMB / race ability / class rows name their
        record, hovers of parameters and resources, the base slots Sources, the defense line (DR, resistances, SR, iterative,
        stance), the view contract marks views without a window.
-     Next: package 60 = the Russian package (spell texts, TRANSLATION_TODO); package 61 = the final check.
+     [DONE, package 60, PACKAGE60_REPORT.md] The Russian interface (owner 2026-12-10: spells are not translated): every
+       ru / en key filled, the glossary words, refusals with names and numbers, Russian names of the shipped non-spell
+       entries (English in name_en), enforcement tests, Russian screenshots with the cut-off places fixed.
+     Next: package 61 = the final check.
 
 ## Phase 6 - release v1.0
 Archive old docs, final cleanup.

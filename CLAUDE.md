@@ -6,12 +6,13 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 59 (Sources and hovers, roadmap P54: hovers of the parameters / resources / bottom strip from the
-Sources view (`wp/app/number_tips.py`), every Sources row names its record kind (`wp/model/source_names.py`), load
-items, Finesse on CMB, Sources of base slots and comfort max (`wp/model/sources_more.py`), the combat defense line
-(`wp/ui/combat_defense.py`: DR, resistances, SR, iterative, stance, state), view_contract marks windowless views).
-Report: `Wp_claude/tests/PACKAGE59_REPORT.md`. Next: package 60 (the Russian package), 61 (the final check) and the
-owner's answers to OPEN_QUESTIONS (Q425-Q429 new). Update this block every package.
+Last package: 60 (the Russian interface; owner 2026-12-10: spells stay English): every ru / en key filled (0 missing),
+the package glossary words (ББМ, БЗМ, ББА, ХП, КД, Рефлекс, Вещмешок, the 22 doll slots), refusal ids shown by names
+(`wp/i18n/i18n.py` shown()), Russian names of shipped non-spell entries with `name_en` (ids still made from the
+English), enforcement tests (`tests/storage/test_i18n_p60.py`), wrapping button rows (`wp/ui/flow_layout.py`),
+owner term docs in `Wp_claude/RULES/owner_docs/` (older than RULES, terms only). Report:
+`Wp_claude/tests/PACKAGE60_REPORT.md`. Next: package 61 (the final check) and the owner's answers to OPEN_QUESTIONS
+(Q430-Q439 new). Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.
