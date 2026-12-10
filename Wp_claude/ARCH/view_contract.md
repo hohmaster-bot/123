@@ -10,6 +10,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `attacks` and on the commands that refresh every panel
 - returns: tuple[AttackView]
+- window: NOT CALLED; shown by ui/attack_list.py through app/attack_rows.py (the model attack_view directly)
 - (each item: tuple[AttackView])
   - `record`: str
   - `weapon`: str
@@ -75,6 +76,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `catalogs` and on the commands that refresh every panel
 - returns: map
+- window: NOT CALLED; shown by ui/tab_catalogs.py through app/ui_data.catalog_index (Session.catalog)
 - `kinds`: tuple[str]
 - commands:
 
@@ -84,6 +86,8 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `combat` and on the commands that refresh every panel
 - returns: map
+- window: ui/combat_tab.py
+- fields no window reads: `morale_active`, `morale_bonus`
 - `action_squares`: tuple[tuple[bool|int]]
 - `actions`: map
   - `current`: int
@@ -160,6 +164,8 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `defense` and on the commands that refresh every panel
 - returns: map
+- window: ui/screen_blocks.py
+- fields no window reads: `cell_lines`
 - `abilities`: tuple[]
 - `cell_labels`: map
   - `1`: str
@@ -244,6 +250,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: no
 - refreshes on its topic `editor` and on the commands that refresh every panel
 - returns: map
+- window: NONE (no window reads this view yet)
 - `collections`: map
   - `attacks`: str
   - `charges`: str
@@ -273,6 +280,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: no
 - refreshes on its topic `injuries` and on the commands that refresh every panel
 - returns: map
+- window: ui/tab_pages.py
 - `injuries`: tuple[Injury]
 - `trauma`: int
 - commands:
@@ -292,6 +300,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `items` and on the commands that refresh every panel
 - returns: map
+- window: ui/screen_blocks.py, ui/tab_class.py, ui/tab_gear.py, ui/tab_training.py
 - `base`: tuple[bool|int]
 - `doll`: map
   - `armor`: str
@@ -366,6 +375,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `log` and on the commands that refresh every panel
 - returns: tuple[LogEntry]
+- window: NOT CALLED; shown by ui/tab_journal.py through Session.journal_view / full_log
 - (each item: tuple[LogEntry])
   - `seq`: int
   - `command`: str
@@ -505,6 +515,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `maneuvers` and on the commands that refresh every panel
 - returns: tuple[ManeuverView]
+- window: NOT CALLED; shown by ui/attack_list.py through app/attack_rows.py (the model maneuver_view directly)
 - (each item: tuple[ManeuverView])
   - `mid`: str
   - `name`: str
@@ -545,6 +556,8 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `notebook` and on the commands that refresh every panel
 - returns: map
+- window: ui/tab_pages.py
+- fields no window reads: `journal_notes`, `lenses`
 - `courts`: tuple[]
 - `drive_summary`: map
   - `distributed`: int
@@ -585,6 +598,8 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `resources` and on the commands that refresh every panel
 - returns: map
+- window: ui/resources_block.py, ui/tab_pages.py
+- fields no window reads: `flasks`
 - `actions`: map
   - `current`: int
   - `max`: int
@@ -692,6 +707,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `rest` and on the commands that refresh every panel
 - returns: map
+- window: ui/tab_pages.py
 - `free_heal`: int
 - `options`: tuple[tuple[int|str]]
 - commands:
@@ -713,6 +729,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `settings` and on the commands that refresh every panel
 - returns: tuple[SettingView]
+- window: NOT CALLED; shown by ui/tab_settings.py through Session.setting / settings
 - (each item: tuple[SettingView])
   - `key`: str
   - `domain`: str
@@ -733,6 +750,8 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: no
 - refreshes on its topic `sheet` and on the commands that refresh every panel
 - returns: map
+- window: ui/blocks.py, ui/screen_blocks.py, ui/tab_pages2.py
+- fields no window reads: `bab_override`, `save_override`, `switches`
 - `abilities`: map
   - `cha`: tuple[int]
   - `con`: tuple[int]
@@ -820,6 +839,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `skills` and on the commands that refresh every panel
 - returns: tuple[tuple[int|str]]
+- window: ui/tab_pages2.py
 - (each item: tuple[tuple[int|str]])
 - commands:
   - `activate_status(sid='', ticks=None)`
@@ -845,6 +865,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: no
 - refreshes on its topic `spells` and on the commands that refresh every panel
 - returns: map
+- window: NOT CALLED; shown by ui/tab_spells.py through app/spell_data.py and app/ui_data.py (the model directly)
 - `damage`: tuple[]
 - `mana`: map
   - `current`: int
@@ -884,6 +905,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `statuses` and on the commands that refresh every panel
 - returns: map
+- window: ui/combat_tab.py, ui/status_blocks.py
 - `active`: ActiveList
   - `attacks`: tuple[ActiveAttack]
   - `activated_items`: tuple[]
@@ -959,6 +981,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `training` and on the commands that refresh every panel
 - returns: map
+- window: ui/blocks.py, ui/dialogs.py, ui/tab_pages.py, ui/tab_pages2.py, ui/tab_training.py
 - `attention`: int
 - `base_slots`: int
 - `comfort`: map
