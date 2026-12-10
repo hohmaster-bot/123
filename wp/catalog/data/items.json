@@ -15,7 +15,9 @@
  "entries": [
   {
    "id": "rope",
-   "name": "Rope",
+   "name": "Верёвка",
+   "name_en": "Rope",
+   "name_i18n": {"en": "Rope"},
    "sample": true,
    "kind": "misc",
    "weight_l": 10,
@@ -25,7 +27,9 @@
   },
   {
    "id": "healing_potion",
-   "name": "Healing potion",
+   "name": "Зелье лечения",
+   "name_en": "Healing potion",
+   "name_i18n": {"en": "Healing potion"},
    "sample": true,
    "kind": "misc",
    "consumable": true,
@@ -36,7 +40,9 @@
   },
   {
    "id": "ring_of_guard",
-   "name": "Ring of guard",
+   "name": "Кольцо защиты",
+   "name_en": "Ring of guard",
+   "name_i18n": {"en": "Ring of guard"},
    "sample": true,
    "kind": "misc",
    "slot": "fingers",

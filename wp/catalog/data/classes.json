@@ -15,7 +15,9 @@
  "entries": [
   {
    "id": "sample_fighter",
-   "name": "Sample fighter",
+   "name": "Образец: воин",
+   "name_en": "Sample fighter",
+   "name_i18n": {"en": "Sample fighter"},
    "sample": true,
    "hit_die": 10,
    "bab_growth": "good",
@@ -32,7 +34,9 @@
   },
   {
    "id": "sample_mage",
-   "name": "Sample mage",
+   "name": "Образец: маг",
+   "name_en": "Sample mage",
+   "name_i18n": {"en": "Sample mage"},
    "sample": true,
    "hit_die": 6,
    "bab_growth": "poor",
@@ -49,7 +53,9 @@
   },
   {
    "id": "sample_cleric",
-   "name": "Sample cleric",
+   "name": "Образец: жрец",
+   "name_en": "Sample cleric",
+   "name_i18n": {"en": "Sample cleric"},
    "sample": true,
    "hit_die": 8,
    "bab_growth": "medium",

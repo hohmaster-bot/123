@@ -130,13 +130,18 @@ def _training(ch, entry, check):
     return replace(ch, trainings=ch.trainings + (rec,))
 
 
+def _id_name(entry):
+    """The name an id is made from: the English name of a renamed shipped entry (package 60: ids stay as before)."""
+    return entry.get("name_en") or entry["name"]
+
+
 def _item(ch, entry):
-    item = convert.item_from_entry(entry, ids.make_id(entry["name"], (i.iid for i in ch.items)))
+    item = convert.item_from_entry(entry, ids.make_id(_id_name(entry), (i.iid for i in ch.items)))
     return replace(ch, items=ch.items + (item,))
 
 
 def _new_iid(ch, entry):
-    return ids.make_id(entry["name"], (i.iid for i in ch.items))
+    return ids.make_id(_id_name(entry), (i.iid for i in ch.items))
 
 
 def _weapon(ch, entry, levels):
@@ -208,7 +213,7 @@ def _mana(entry):
 
 
 def _status(ch, entry):
-    st = convert.status_from_entry(entry, ids.make_id(entry["name"], (s.sid for s in ch.statuses)))
+    st = convert.status_from_entry(entry, ids.make_id(_id_name(entry), (s.sid for s in ch.statuses)))
     return replace(ch, statuses=ch.statuses + (st,))
 
 

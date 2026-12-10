@@ -228,10 +228,11 @@ def _file_export():
 S.case("c-file-export", "catalog.md sharing: a whole catalog file exported and imported back is the same", True)(_file_export)
 
 # ---------------------------------------------------------------- views, kinds, samples
-S.case("w-list", "pkg 18: list filtered by text 'ring' -> ring_of_guard; sorted by name (package 45, Q330: the sample Strong is not a catalog item; package 49: + the 10 tower base buffs, by their Russian names: Boevaya, Bronzovaya, Zolotaya, Labirint, Magicheskaya biblioteka / laboratoriya, Magicheskij istochnik / sekret, Magicheskoe pole, Serebryanaya)",
-       (("ring_of_guard",), ("healing_potion", "ring_of_guard", "rope", "volsh_tower_battle", "volsh_tower_bronze",
+S.case("w-list", "pkg 18: list filtered by text 'ring' -> ring_of_guard; sorted by name (package 45, Q330: the sample Strong is not a catalog item; package 49: + the 10 tower base buffs, by their Russian names: Boevaya, Bronzovaya, Zolotaya, Labirint, Magicheskaya biblioteka / laboratoriya, Magicheskij istochnik / sekret, Magicheskoe pole, Serebryanaya; package 60: the 3 items by their Russian names Verevka, Zelye lecheniya, Koltso zashchity, after Bashnya)",
+       (("ring_of_guard",), ("volsh_tower_battle", "volsh_tower_bronze",
                              "volsh_tower_gold", "volsh_tower_maze", "volsh_tower_library", "volsh_tower_lab",
-                             "volsh_tower_source", "volsh_tower_secret", "volsh_tower_field", "volsh_tower_silver")))(
+                             "volsh_tower_source", "volsh_tower_secret", "volsh_tower_field", "volsh_tower_silver",
+                             "rope", "healing_potion", "ring_of_guard")))(
     lambda: (tuple(v.id for v in cvw.list_entries(items(), "ring")), tuple(v.id for v in cvw.list_entries(items()))))
 S.case("w-kinds", "pkg 18: one shipped file per kind (package 25 B: + classes; 28 B: + drive_types; 47: + mechanics; 48: + summon_templates; 53: spells is a folder of module files; 54: feats too; 56: statuses too)", ("armor_shields", "classes", "damage_types", "doll_slots", "drive_types", "items", "mechanics", "skills",
                                                         "summon_templates", "weapon_groups", "weapons"))(

@@ -3234,28 +3234,28 @@ Every number can be changed per character (rules_settings). Values as shipped.
 
 | slot id | name |
 |---|---|
-| hands | Hands |
-| armor | Armor / clothes |
-| belt | Belt |
-| body | Body |
-| chest | Chest |
-| eyes | Eyes |
-| gloves | Hands (gloves) |
-| head | Head |
-| neck | Neck |
-| fingers | Fingers |
-| back | Back |
-| shoulders | Shoulders |
-| legs | Legs |
-| feet | Feet |
-| belt_pouch | Belt pouch (unload) |
-| companion | Combat companion / squire |
-| pet | Pet / familiar |
-| modifier | Modifier |
-| craft_tools | Craft tools |
-| camp_tools | Camp tools |
-| magic_components | Magic components |
-| worship_item | Worship item |
+| hands | Две руки |
+| armor | Броня |
+| belt | Пояс |
+| body | Тело |
+| chest | Грудь |
+| eyes | Глаза |
+| gloves | Руки (перчатки) |
+| head | Голова |
+| neck | Шея |
+| fingers | Пальцы |
+| back | Спина |
+| shoulders | Плечи |
+| legs | Ноги |
+| feet | Ступни |
+| belt_pouch | Разгрузка |
+| companion | Боевой спутник |
+| pet | Питомец |
+| modifier | Модификатор |
+| craft_tools | Инструменты ремесленные |
+| camp_tools | Инструменты походные |
+| magic_components | Магические компоненты |
+| worship_item | Предмет поклонения |
 
 ### Weapon qualification levels (weapons.json)
 

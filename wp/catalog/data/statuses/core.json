@@ -15,7 +15,9 @@
  "entries": [
   {
    "id": "rage",
-   "name": "Rage",
+   "name": "Ярость",
+   "name_en": "Rage",
+   "name_i18n": {"en": "Rage"},
    "sample": true,
    "duration": "ticks",
    "full_ticks": 3,
@@ -30,7 +32,9 @@
   },
   {
    "id": "ki_aura",
-   "name": "Ki aura",
+   "name": "Аура ки",
+   "name_en": "Ki aura",
+   "name_i18n": {"en": "Ki aura"},
    "sample": true,
    "duration": "ticks",
    "full_ticks": 3,
@@ -46,7 +50,9 @@
   },
   {
    "id": "cursed_darkness",
-   "name": "Cursed darkness",
+   "name": "Проклятая тьма",
+   "name_en": "Cursed darkness",
+   "name_i18n": {"en": "Cursed darkness"},
    "sample": true,
    "duration": "infinite",
    "charges_max": 9,

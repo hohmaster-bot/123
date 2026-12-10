@@ -98,7 +98,7 @@ def _add(layers, fields, info=None, path=""):
     fields = dict(fields)
     if not fields.get("name"):
         raise CommandError("an entry needs a name", "entry_needs_name")
-    eid, counter = cs.new_id(layers, fields["name"])
+    eid, counter = cs.new_id(layers, fields.get("name_en") or fields["name"])   # package 60: ids from the English
     fields["id"] = eid
     fields.setdefault("sample", False)
     entry = cs.freeze(_valid(layers.kind, fields))

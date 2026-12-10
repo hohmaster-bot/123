@@ -15,133 +15,177 @@
  "entries": [
   {
    "id": "hands",
-   "name": "Hands",
+   "name": "Две руки",
+   "name_en": "Hands",
+   "name_i18n": {"en": "Hands"},
    "sample": false,
    "hands": true
   },
   {
    "id": "armor",
-   "name": "Armor / clothes",
+   "name": "Броня",
+   "name_en": "Armor / clothes",
+   "name_i18n": {"en": "Armor / clothes"},
    "sample": false,
    "hands": false
   },
   {
    "id": "belt",
-   "name": "Belt",
+   "name": "Пояс",
+   "name_en": "Belt",
+   "name_i18n": {"en": "Belt"},
    "sample": false,
    "hands": false
   },
   {
    "id": "body",
-   "name": "Body",
+   "name": "Тело",
+   "name_en": "Body",
+   "name_i18n": {"en": "Body"},
    "sample": false,
    "hands": false
   },
   {
    "id": "chest",
-   "name": "Chest",
+   "name": "Грудь",
+   "name_en": "Chest",
+   "name_i18n": {"en": "Chest"},
    "sample": false,
    "hands": false
   },
   {
    "id": "eyes",
-   "name": "Eyes",
+   "name": "Глаза",
+   "name_en": "Eyes",
+   "name_i18n": {"en": "Eyes"},
    "sample": false,
    "hands": false
   },
   {
    "id": "gloves",
-   "name": "Hands (gloves)",
+   "name": "Руки (перчатки)",
+   "name_en": "Hands (gloves)",
+   "name_i18n": {"en": "Hands (gloves)"},
    "sample": false,
    "hands": false
   },
   {
    "id": "head",
-   "name": "Head",
+   "name": "Голова",
+   "name_en": "Head",
+   "name_i18n": {"en": "Head"},
    "sample": false,
    "hands": false
   },
   {
    "id": "neck",
-   "name": "Neck",
+   "name": "Шея",
+   "name_en": "Neck",
+   "name_i18n": {"en": "Neck"},
    "sample": false,
    "hands": false
   },
   {
    "id": "fingers",
-   "name": "Fingers",
+   "name": "Пальцы",
+   "name_en": "Fingers",
+   "name_i18n": {"en": "Fingers"},
    "sample": false,
    "hands": false
   },
   {
    "id": "back",
-   "name": "Back",
+   "name": "Спина",
+   "name_en": "Back",
+   "name_i18n": {"en": "Back"},
    "sample": false,
    "hands": false
   },
   {
    "id": "shoulders",
-   "name": "Shoulders",
+   "name": "Плечи",
+   "name_en": "Shoulders",
+   "name_i18n": {"en": "Shoulders"},
    "sample": false,
    "hands": false
   },
   {
    "id": "legs",
-   "name": "Legs",
+   "name": "Ноги",
+   "name_en": "Legs",
+   "name_i18n": {"en": "Legs"},
    "sample": false,
    "hands": false
   },
   {
    "id": "feet",
-   "name": "Feet",
+   "name": "Ступни",
+   "name_en": "Feet",
+   "name_i18n": {"en": "Feet"},
    "sample": false,
    "hands": false
   },
   {
    "id": "belt_pouch",
-   "name": "Belt pouch (unload)",
+   "name": "Разгрузка",
+   "name_en": "Belt pouch (unload)",
+   "name_i18n": {"en": "Belt pouch (unload)"},
    "sample": false,
    "hands": false
   },
   {
    "id": "companion",
-   "name": "Combat companion / squire",
+   "name": "Боевой спутник",
+   "name_en": "Combat companion / squire",
+   "name_i18n": {"en": "Combat companion / squire"},
    "sample": false,
    "hands": false
   },
   {
    "id": "pet",
-   "name": "Pet / familiar",
+   "name": "Питомец",
+   "name_en": "Pet / familiar",
+   "name_i18n": {"en": "Pet / familiar"},
    "sample": false,
    "hands": false
   },
   {
    "id": "modifier",
-   "name": "Modifier",
+   "name": "Модификатор",
+   "name_en": "Modifier",
+   "name_i18n": {"en": "Modifier"},
    "sample": false,
    "hands": false
   },
   {
    "id": "craft_tools",
-   "name": "Craft tools",
+   "name": "Инструменты ремесленные",
+   "name_en": "Craft tools",
+   "name_i18n": {"en": "Craft tools"},
    "sample": false,
    "hands": false
   },
   {
    "id": "camp_tools",
-   "name": "Camp tools",
+   "name": "Инструменты походные",
+   "name_en": "Camp tools",
+   "name_i18n": {"en": "Camp tools"},
    "sample": false,
    "hands": false
   },
   {
    "id": "magic_components",
-   "name": "Magic components",
+   "name": "Магические компоненты",
+   "name_en": "Magic components",
+   "name_i18n": {"en": "Magic components"},
    "sample": false,
    "hands": false
   },
   {
    "id": "worship_item",
-   "name": "Worship item",
+   "name": "Предмет поклонения",
+   "name_en": "Worship item",
+   "name_i18n": {"en": "Worship item"},
    "sample": false,
    "hands": false
   }

@@ -139,7 +139,8 @@ class CatalogsPage(Page):
         if field == "class":
             e = ui_data.catalog_entry(s, "classes", v)
             return str(e.get("name") or v) if e else v
-        return v
+        key = "choice.%s.%s" % (field, v)       # package 60 P4: a stored choice value by its Russian word
+        return tr(key) if tr(key) != key else v
 
     def _clear_filters(self):
         for box in list(self.field_boxes.values()) + [b for pair in self.range_boxes.values() for b in pair]:

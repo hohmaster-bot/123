@@ -20,73 +20,97 @@
  "entries": [
   {
    "id": "piercing",
-   "name": "piercing",
+   "name": "колющий",
+   "name_en": "piercing",
+   "name_i18n": {"en": "piercing"},
    "sample": false,
    "physical": true
   },
   {
    "id": "slashing",
-   "name": "slashing",
+   "name": "рубящий",
+   "name_en": "slashing",
+   "name_i18n": {"en": "slashing"},
    "sample": false,
    "physical": true
   },
   {
    "id": "bludgeoning",
-   "name": "bludgeoning",
+   "name": "дробящий",
+   "name_en": "bludgeoning",
+   "name_i18n": {"en": "bludgeoning"},
    "sample": false,
    "physical": true
   },
   {
    "id": "fire",
-   "name": "fire",
+   "name": "огонь",
+   "name_en": "fire",
+   "name_i18n": {"en": "fire"},
    "sample": false,
    "physical": false
   },
   {
    "id": "cold",
-   "name": "cold",
+   "name": "холод",
+   "name_en": "cold",
+   "name_i18n": {"en": "cold"},
    "sample": false,
    "physical": false
   },
   {
    "id": "lightning",
-   "name": "lightning",
+   "name": "электричество",
+   "name_en": "lightning",
+   "name_i18n": {"en": "lightning"},
    "sample": false,
    "physical": false
   },
   {
    "id": "acid",
-   "name": "acid",
+   "name": "кислота",
+   "name_en": "acid",
+   "name_i18n": {"en": "acid"},
    "sample": false,
    "physical": false
   },
   {
    "id": "sound",
-   "name": "sound",
+   "name": "звук",
+   "name_en": "sound",
+   "name_i18n": {"en": "sound"},
    "sample": false,
    "physical": false
   },
   {
    "id": "force",
-   "name": "force",
+   "name": "силовой",
+   "name_en": "force",
+   "name_i18n": {"en": "force"},
    "sample": false,
    "physical": false
   },
   {
    "id": "positive",
-   "name": "positive",
+   "name": "позитивная энергия",
+   "name_en": "positive",
+   "name_i18n": {"en": "positive"},
    "sample": false,
    "physical": false
   },
   {
    "id": "negative",
-   "name": "negative",
+   "name": "негативная энергия",
+   "name_en": "negative",
+   "name_i18n": {"en": "negative"},
    "sample": false,
    "physical": false
   },
   {
    "id": "pure",
-   "name": "pure",
+   "name": "чистый",
+   "name_en": "pure",
+   "name_i18n": {"en": "pure"},
    "sample": false,
    "physical": false
   }
