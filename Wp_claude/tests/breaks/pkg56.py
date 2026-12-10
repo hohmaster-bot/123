@@ -81,7 +81,7 @@ ENTRIES = [
          new="                         and k != \"status\")", suites=U,
          rule="owner: a buff gets a button on the Spells tab row"),
     dict(id="p56-spell-hover", file="wp/ui/tab_spells.py",
-         old="        lines += ssu.tip_lines(tr, sd.status_rows(s, rec))\n", new="", suites=U,
+         old="        lines += ssu.tip_lines(tr, sd.status_rows(s, rec), sd.until_ended_over(s))\n", new="", suites=U,
          rule="owner: the spell hover shows the status text"),
     dict(id="p56-reminder-name", file="wp/ui/status_blocks.py",
          old="                b = QPushButton(action_label(tr, action, name if action == \"add_status\" else target, amount))",

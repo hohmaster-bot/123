@@ -115,7 +115,7 @@ ENTRIES = [
     dict(id="p42-spell-rows", file="wp/ui/tab_logic.py", old='        out.append(("", c, "", (), (), ""))\n', new="",
          suites=M5 + UI5, rule="P5: the spells are grouped by circle (a title row per circle)"),
     dict(id="p42-spell-remove", file="wp/commands/remove_cmds.py",
-         old='         "spells": "spid"}             # package 42 P5', new='         }             # package 42 P5',
+         old='         "spells": "spid",             # package 42 P5', new='                                       # package 42 P5',
          suites=M5 + UI5, rule="P5: a taken spell is removed in the editor mode"),
     dict(id="p42-ui-spells-tab", file="wp/ui/data/screen_blocks.json", old='  "race",\n  "spells",\n  "class",',
          new='  "race",\n  "class",', suites=UI5, rule="P5: the Spells tab has content"),

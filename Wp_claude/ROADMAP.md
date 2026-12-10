@@ -68,9 +68,9 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
      Package 53 DONE (owner text "SPELLS: DATABASE, LIST, CAST, EDIT, UPGRADES", PACKAGE53_REPORT.md): the classic
        spell catalog (2905 OGL spells), the spell list tab (filters, Cast / Edit / Upgrades on the row, the card
        hover), Q383 (the focus armor) and Q382 (the race stat pick) fixed. The roadmap P53 below is still to do.
-     P53 Combat and tabs details: pressure (morale scale) control, injury heal, add an item in the
+     [DONE, package 58, PACKAGE58_REPORT.md] P53 Combat and tabs details: pressure (morale scale) control, injury heal, add an item in the
        Inventory, skills Remove / Sources, the attack list (view attacks), maneuvers, trigger notes, training reasons.
-     P54 Sources and hovers: load / CMB / race ability / class rows name their record, hovers of parameters and
+     P54 = package 59 (next) Sources and hovers: load / CMB / race ability / class rows name their record, hovers of parameters and
        resources, the view contract marks views without a window.
 
 ## Phase 6 - release v1.0

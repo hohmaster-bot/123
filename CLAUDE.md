@@ -6,11 +6,12 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 57 (statuses follow-up: the aftermath lasts x2 the rounds the source lasted, own status sources in the
-shared user catalog, the spell status tool for circles 0-3 (`Wp_claude/tools/build_spell_statuses.py`, review list
-`Wp_claude/tools/spell_status_review.md`), 287 SRD psionic powers (module psionics), Хаос битвы / Облако цераномансии
-ask the enemy-side number). Report: `Wp_claude/tests/PACKAGE57_REPORT.md`. Next: ROADMAP.md Phase 5 item 12 (P53
-combat and tab details) and the owner's answers to OPEN_QUESTIONS (Q412-Q419 new). Update this block every package.
+Last package: 58 (combat and tab details, roadmap P53: the pressure control, "Травма вылечена", the short
+"Добавить предмет" form, skills Remove / Sources, reminder notes removable, the attack list from the views attacks /
+maneuvers (`wp/app/attack_rows.py`, `wp/ui/attack_list.py`), the Training tab refresh / names / not_enough_training,
+pack warnings in the window; owner 2026-12-09: a spell status of more than 20 rounds is until ended).
+Report: `Wp_claude/tests/PACKAGE58_REPORT.md`. Next: package 59 (ROADMAP P54 Sources and hovers of parameters) and
+the owner's answers to OPEN_QUESTIONS (Q420-Q424 new). Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

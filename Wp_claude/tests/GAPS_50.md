@@ -43,7 +43,7 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 | GP10 | A click on the "Комфорт" number raises an exception (no Sources number "comfort") | resources block | SRC resources comfort | S | P50 fixed |
 | GP11 | "Добавить драйв" (editor mode) is grey while there are no drives (Page.NEEDS_ROW greys every button of an empty table) | Drives tab | WT 10.1 | S | P50 fixed |
 | GP12 | The Training tab hid a taken training that is locked (Add of Тренировка маны without Магическое тело: shown nowhere, no Remove), and its Remove was grey while the qualification table was empty | Training tab | CS trainings | S | P50 fixed |
-| GP12b | The Training tab list does not refresh after a catalog FILE change (an own training entry appears only after 'show locked' off / on) | Training tab | WT 1.11b | S | P53 |
+| GP12b | The Training tab list does not refresh after a catalog FILE change (an own training entry appears only after 'show locked' off / on) | Training tab | WT 1.11b | S | P53; DONE package 58 |
 | GP13 | The professionalism spell costs 13 in the window: the learn-spell dialog has no "free from professionalism"; the scenario ends 1.11 with 2 training (owner: 0) and the 3rd rank is refused | Training tab > Learn a spell | WT 1.11f, 1.11h, 2.4 | M | P51 fixed (learn-spell source professionalism = free, Q377; 1.11 ends 0) |
 | GP14 | The learn-spell offer ignores the bond book discount (the same 13 for every choice) | Training tab > Learn a spell | WT 4.1 | M | open: Q377 (the book discount not answered, the price kept) |
 | GP15 | "Bleeding 1d4": the catalog status has HP per tick 0 and no dice field; Zero initiative changes nothing | Catalog > Statuses | WT 6.2 | M | P51 fixed (the status form dice field, Q378; WALKTHROUGH_51 6.2) |
@@ -54,17 +54,17 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 
 | id | what | where | proof | size | proposed package |
 |---|---|---|---|---|---|
-| GP20 | Pressure (= the morale scale, RULES/races.md "Combat pressure"): no control; only a manual Sources row in the editor mode | combat tab / bottom strip | WT 6.1 | S | P53 |
-| GP21 | No heal / remove of an injury (remove_injury exists) | Injuries tab | WT 10.3 | S | P53 |
-| GP22 | No "add an item" in the Inventory: an own item needs the catalog editor | Inventory tab | WT 1.12 | M | P53 |
+| GP20 | Pressure (= the morale scale, RULES/races.md "Combat pressure"): no control; only a manual Sources row in the editor mode | combat tab / bottom strip | WT 6.1 | S | P53; DONE package 58 |
+| GP21 | No heal / remove of an injury (remove_injury exists) | Injuries tab | WT 10.3 | S | P53; DONE package 58 |
+| GP22 | No "add an item" in the Inventory: an own item needs the catalog editor | Inventory tab | WT 1.12 | M | P53; DONE package 58 |
 | GP23 | The base: no control to put an item at the base or take it (Item.carried), "used X of Y" not shown | Inventory / Class tab | WT 7.4 | M | P52 fixed (move_item, the База tab, "занято X из Y") |
-| GP24 | Skills tab: no Remove (SkillsPage is not removable) and no Sources of a skill bonus | Skills tab | CS skills (45); SRC skills | M | P53 |
+| GP24 | Skills tab: no Remove (SkillsPage is not removable) and no Sources of a skill bonus | Skills tab | CS skills (45); SRC skills | M | P53; DONE package 58 |
 | GP25 | A class, a race pack (race name, speed), a professionalism pack cannot be undone in the window | Catalog / Race / Class | CS classes, packs | M | P52 (with the class tab) |
-| GP26 | Trigger notes brought by packs are shown nowhere and have no Remove | reminders / Feats | CS packs (12) | M | P53 |
-| GP27 | The views `attacks` (attack list with to-hit / damage lines, crit) and `maneuvers` are not used by the window; the combat tab has one weapon button | combat tab | VC attacks, maneuvers; WT 6.3 | L | P53 |
+| GP26 | Trigger notes brought by packs are shown nowhere and have no Remove | reminders / Feats | CS packs (12) | M | P53; DONE package 58 |
+| GP27 | The views `attacks` (attack list with to-hit / damage lines, crit) and `maneuvers` are not used by the window; the combat tab has one weapon button | combat tab | VC attacks, maneuvers; WT 6.3 | L | P53; DONE package 58 |
 | GP28 | Hover hints: parameters 0 of 9 numbers, resources 0 of 8 rows (UI_WISHES 11: "reference numbers by click / hover with the source breakdown") | parameters, resources | WT 3.2, 3.3 | M | P54 "Hovers" |
 | GP29 | Spells on hover show only the stored text, no circle / mana / DC numbers | Spells tab | WT 4.2 | M | P51 fixed (the spell hover: circle, DC, mana, balance, overload, failure) |
-| GP30 | Choice warnings after a pack Add are not shown in the window | Catalog > Packs | WT 1.7 | S | P51 partly: the choice window opens after an Add / pack Add of a choice ability; the class view warnings list stays for P52 |
+| GP30 | Choice warnings after a pack Add are not shown in the window | Catalog > Packs | WT 1.7 | S | P51 partly: the choice window opens after an Add / pack Add of a choice ability; the class view warnings list stays for P52; DONE package 58 |
 | GP31 | Base slots have no Sources; the professionalism number is shown nowhere | Training / Class tab | SRC base slots, professionalism | S | P52 partly: the professionalism number and the tower line on the Class tab; the Sources window of the base slots still missing (P54) |
 
 ## Sources not by design (D-SRC / D-SRC2)
@@ -89,16 +89,16 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 
 | id | what | where | proof | size | proposed package |
 |---|---|---|---|---|---|
-| GP60 | "reason.rule_refused" has no Russian text (English fallback) and hides the cause ("not enough training") | any refusal | WT 1.11h | S | P50 fixed: the Russian text; the cause (own reason codes for "not enough training") stays for P53 (5 tests name rule_refused) |
+| GP60 | "reason.rule_refused" has no Russian text (English fallback) and hides the cause ("not enough training") | any refusal | WT 1.11h | S | P50 fixed: the Russian text; the cause (own reason codes for "not enough training") stays for P53 (5 tests name rule_refused); DONE package 58 |
 | GP61 | The sheet form shows the size choices in English (small / medium / large) | Sheet editor | WT 1.4 | S | P50 fixed |
-| GP62 | The unarmed weapon shows as "unarmed +0 (0)" on the combat tab | combat tab | WT 6.3 | S | P53 |
+| GP62 | The unarmed weapon shows as "unarmed +0 (0)" on the combat tab | combat tab | WT 6.3 | S | P53; DONE package 58 |
 | GP63 | Catalog skills show the id and tier in English ("acrobatics", "normal"; Klementin: "magic_art", "craft_3:кулинария") | Skills tab | CS skills; SRC skills | S | P50 fixed |
 | GP64 | The Sources dialog shows the raw prefix "source." before effect labels and the raw key "source.training:ragmal_mana" | Sources dialog | SRC load / fort / balance / mana; CS trainings | S | P50 fixed |
 | GP65 | Shipped sample entries have English names only (armor and shields 23, items 3, spells 2, feats 1) | catalog | CS (latin text) | S | TRANSLATION_TODO |
 | GP66 | The first-run hint is out of date ("Остальные блоки — позже") | first run | WT 0.5 | S | P50 fixed |
 | GP67 | The grey Buy hover names the id, not the name ("у adaptation нет цены ...") | Catalog | CS refusals | S | P50 fixed |
 | GP68 | "Take an injury" at OT 0 says "invalid value", not "not enough OT" | Injuries tab | WT 10.3 | S | P50 fixed |
-| GP69 | The Training tab shows the module id ("ranniag") and the locked hover names ids ("тренировка ragmal_mana закрыта (нужно magic_body)") | Training tab, Catalog | CS trainings | S | P53 |
+| GP69 | The Training tab shows the module id ("ranniag") and the locked hover names ids ("тренировка ragmal_mana закрыта (нужно magic_body)") | Training tab, Catalog | CS trainings | S | P53; DONE package 58 |
 | GP69b | "reason.invalid_value" had no Russian text | any refusal | WT 10.1 (before the fix) | S | P50 fixed |
 
 ## Docs out of date

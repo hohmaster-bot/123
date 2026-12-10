@@ -75,7 +75,9 @@ def _ui():
     ok = p.act("add").ok
     mid = s.character.mechanics.mid
     w.close()
-    return tab, ids, mission_before, first, shown, refused, len(w.messages) > asked, ok, mid
+    question = w.tr("tabs_page.catalogs.mechanics_ask", name="").split("'")[0]   # package 58: the QUESTION, not
+    asked = any(str(m).startswith(question) for m in w.messages[asked:])           # any message (warnings too)
+    return tab, ids, mission_before, first, shown, refused, asked, ok, mid
 
 
 # owner: a NEW catalog tab "Mekhaniki" with Klassik / Godbaund / Ranniag; taking one switches the rule set; Ranniag
