@@ -62,19 +62,19 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 | GP25 | A class, a race pack (race name, speed), a professionalism pack cannot be undone in the window | Catalog / Race / Class | CS classes, packs | M | P52 (with the class tab) |
 | GP26 | Trigger notes brought by packs are shown nowhere and have no Remove | reminders / Feats | CS packs (12) | M | P53; DONE package 58 |
 | GP27 | The views `attacks` (attack list with to-hit / damage lines, crit) and `maneuvers` are not used by the window; the combat tab has one weapon button | combat tab | VC attacks, maneuvers; WT 6.3 | L | P53; DONE package 58 |
-| GP28 | Hover hints: parameters 0 of 9 numbers, resources 0 of 8 rows (UI_WISHES 11: "reference numbers by click / hover with the source breakdown") | parameters, resources | WT 3.2, 3.3 | M | P54 "Hovers" |
+| GP28 | Hover hints: parameters 0 of 9 numbers, resources 0 of 8 rows (UI_WISHES 11: "reference numbers by click / hover with the source breakdown") | parameters, resources | WT 3.2, 3.3 | M | P54; DONE package 59 |
 | GP29 | Spells on hover show only the stored text, no circle / mana / DC numbers | Spells tab | WT 4.2 | M | P51 fixed (the spell hover: circle, DC, mana, balance, overload, failure) |
 | GP30 | Choice warnings after a pack Add are not shown in the window | Catalog > Packs | WT 1.7 | S | P51 partly: the choice window opens after an Add / pack Add of a choice ability; the class view warnings list stays for P52; DONE package 58 |
-| GP31 | Base slots have no Sources; the professionalism number is shown nowhere | Training / Class tab | SRC base slots, professionalism | S | P52 partly: the professionalism number and the tower line on the Class tab; the Sources window of the base slots still missing (P54) |
+| GP31 | Base slots have no Sources; the professionalism number is shown nowhere | Training / Class tab | SRC base slots, professionalism | S | P52 partly; DONE package 59 (the base slots Sources) |
 
 ## Sources not by design (D-SRC / D-SRC2)
 
 | id | what | where | proof | size | proposed package |
 |---|---|---|---|---|---|
 | GP40 | Klementin's mana +2 is a number stored in the sheet ("mana_base") with no source record (the class mana belongs to the class: G1) | resources mana | SRC resources mana | M | P51 fixed (class numbers in the class record, Sources = the class; Klementin migrated) |
-| GP41 | Load: Sources name only the formula row (gear.md), not the items that weigh | parameters / bottom strip load | CS weapons, armor, items | M | P54 |
-| GP42 | CMB after Finesse: Sources name only formula rows, not the feat | parameters cmb | CS feats | S | P54 |
-| GP43 | Numbers changed by race abilities (21 presses) and classes (3) do not name the record in Sources | Sources dialog | CS race_abilities, classes | M | P54 |
+| GP41 | Load: Sources name only the formula row (gear.md), not the items that weigh | parameters / bottom strip load | CS weapons, armor, items | M | P54; DONE package 59 |
+| GP42 | CMB after Finesse: Sources name only formula rows, not the feat | parameters cmb | CS feats | S | P54; DONE package 59 |
+| GP43 | Numbers changed by race abilities (21 presses) and classes (3) do not name the record in Sources | Sources dialog | CS race_abilities, classes | M | P54; DONE package 59 |
 | GP44 | Class data: "Магия в доспехах" (volsh_bond_armor_2) removes the balance penalty by text, nothing counts it; "Отбросить материалы" (koldun_discard_materials) grants a bonus trait by text, nothing is granted | class abilities data | SRC class data | S | P51: Magiya v dospekhah = effect spell_balance_free (reading Q383); Otbrosit' materialy stays text |
 
 ## Missing feature (not built)
@@ -107,7 +107,7 @@ M = a package part, L = a package. "P50 fixed" = fixed in Part 5 of this package
 |---|---|---|---|---|---|
 | GP70 | STATUS "Known gaps" lists only weapon picks / multiclass / PDF; the gaps above are missing | STATUS.md | this file | S | P50 fixed (STATUS updated) |
 | GP71 | ROADMAP "Next" has no cast UI, character creation, combat details, hovers | ROADMAP.md | this file | S | P50 fixed (ROADMAP updated) |
-| GP72 | view_contract.md does not say which views have no window yet (attacks, maneuvers, spells, editor, settings, log) | ARCH/view_contract.md (generated) | VC | S | P54 (the generator) |
+| GP72 | view_contract.md does not say which views have no window yet (attacks, maneuvers, spells, editor, settings, log) | ARCH/view_contract.md (generated) | VC | S | P54; DONE package 59 |
 
 ## The view check (VC)
 

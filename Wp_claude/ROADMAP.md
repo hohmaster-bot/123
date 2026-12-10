@@ -70,8 +70,10 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
        hover), Q383 (the focus armor) and Q382 (the race stat pick) fixed. The roadmap P53 below is still to do.
      [DONE, package 58, PACKAGE58_REPORT.md] P53 Combat and tabs details: pressure (morale scale) control, injury heal, add an item in the
        Inventory, skills Remove / Sources, the attack list (view attacks), maneuvers, trigger notes, training reasons.
-     P54 = package 59 (next) Sources and hovers: load / CMB / race ability / class rows name their record, hovers of parameters and
-       resources, the view contract marks views without a window.
+     [DONE, package 59, PACKAGE59_REPORT.md] P54 Sources and hovers: load / CMB / race ability / class rows name their
+       record, hovers of parameters and resources, the base slots Sources, the defense line (DR, resistances, SR, iterative,
+       stance), the view contract marks views without a window.
+     Next: package 60 = the Russian package (spell texts, TRANSLATION_TODO); package 61 = the final check.
 
 ## Phase 6 - release v1.0
 Archive old docs, final cleanup.
