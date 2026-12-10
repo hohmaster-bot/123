@@ -22,7 +22,8 @@ from wp.rules_data import rules as rd
 RULE, STORED, EFFECT, MANUAL = "rule", "stored", "effect", "manual"
 NUMBERS = ("hp_max", "balance_max", "spirit_max", "mana_max", "temp_hp", "attack_melee", "attack_ranged",
            "initiative", "cmb", "cmd", "fort", "ref", "will", "speed", "load", "attention", "ot", "pain", "morale",
-           "fast_healing", "regeneration")      # package 55
+           "fast_healing", "regeneration",      # package 55
+           "base_slots", "comfort_max")         # package 59 (GP31, GP28): the base slots, the comfort maximum
 SAVES = ("fort", "ref", "will")
 MANUAL_PREFIX = "source:"
 STATUS = "status:"                     # package 34 part 2: the effects of one buff / status (read-only)
@@ -44,9 +45,12 @@ def known(ch, number):
     return number.startswith(sr.CONST)      # package 37: any name (an unknown one gives a warning, never a raise)
 
 
-def _row(rid, name, kind, value, on=True, derived=False, manual=False, counted=True, rule=""):
+def _row(rid, name, kind, value, on=True, derived=False, manual=False, counted=True, rule="", record="", via=()):
+    """record (package 59, GP43): the kind of record behind the row (source_names.KINDS; "" = a rule / formula row);
+    via: the records that changed a formula row (GP42: the Finesse feat on CMB with Dex)."""
     return {"id": rid, "name": name, "kind": kind, "value": int(value), "on": bool(on), "derived": bool(derived),
-            "manual": bool(manual), "counted": bool(counted and on), "rule": rule}
+            "manual": bool(manual), "counted": bool(counted and on), "rule": rule, "record": record,
+            "via": tuple(via)}
 
 
 def rule_row(rid, value, rule):
@@ -59,12 +63,16 @@ def stored_row(rid, value):
 
 # ------------------------------------------------------------------ effect rows (one per source, with stacking)
 def source_name(ch, src):
-    for coll, key, title in (("statuses", "sid", "name"), ("feats", "fid", "title"), ("items", "iid", "name"),
-                             ("injuries", "jid", "name"), ("quirks", "kid", "name"), ("templates", "tid", "name")):
-        for r in getattr(ch, coll):
-            if getattr(r, key, None) == src:
-                return getattr(r, title, "") or src
-    return "source." + (src or "unknown")     # morale, pain ... (i18n keys source.<id>)
+    """The record name (package 59: by id or by name, source_names.record); a rule source as the i18n key
+    source.<id> (morale, pain ...)."""
+    from wp.model import source_names as sn
+    return sn.name_of(ch, src) or "source." + (src or "unknown")
+
+
+def _record_kind(ch, src):
+    from wp.model import source_names as sn
+    got = sn.record(ch, src)
+    return got[1] if got else ""
 
 
 def _counted(bonuses):
@@ -94,15 +102,16 @@ def effect_rows(ch, bonuses):
     for b, on in zip(bonuses, flags):
         if b.source.startswith(MANUAL_PREFIX) and b.source[len(MANUAL_PREFIX):] in manual:
             r = manual[b.source[len(MANUAL_PREFIX):]]
-            rows.append(_row(r.sid, r.name, MANUAL, b.value, manual=True, counted=on))
+            rows.append(_row(r.sid, r.name, MANUAL, b.value, manual=True, counted=on, record="manual"))
         else:
-            rows.append(_row(b.source or b.btype, source_name(ch, b.source), EFFECT, b.value, counted=on))
+            rows.append(_row(b.source or b.btype, source_name(ch, b.source), EFFECT, b.value, counted=on,
+                             record=_record_kind(ch, b.source)))
     return rows
 
 
 def off_rows(ch, number):
     """Manual rows switched off (they give no effect, so they are not among the bonuses)."""
-    return [_row(r.sid, r.name, MANUAL, r.value, on=False, manual=True) for r in ch.source_rows
+    return [_row(r.sid, r.name, MANUAL, r.value, on=False, manual=True, record="manual") for r in ch.source_rows
             if r.number == number and not r.on]
 
 
@@ -161,7 +170,7 @@ def class_row(ch, value):
     from wp.model import classes as klass
     ci = klass.info(ch)
     return _row("class", (ci.name or ci.cid) if ci is not None else "source.class", RULE, value, derived=True,
-                rule="classes.md")
+                rule="classes.md", record="class")
 
 
 def _mana(ch):
@@ -204,8 +213,31 @@ def _lines(ch, number, lines, bonuses, rule="combat.md"):
         elif klass.info(ch) is not None and (label == "bab" or (label == "base" and number in SAVES)):
             rows.append(class_row(ch, int(value)))      # package 51 (Q380): BAB / base save by the class
         else:
-            rows.append(rule_row(label.replace(":", "_"), int(value), rule))
+            row = rule_row(label.replace(":", "_"), int(value), rule)
+            if label == "stat:dex" and number in FINESSE_NUMBERS:      # package 59 (GP42): the feat that chose Dex
+                from wp.model import source_names as sn
+                row["via"] = sn.finesse_feats(ch) if _by_finesse(ch, number) else ()
+            rows.append(row)
     return rows
+
+
+FINESSE_NUMBERS = ("cmb", "attack_melee")
+
+
+def _by_finesse(ch, number):
+    """Dex stands there because of the Finesse flag (combat.md "has finesse"), not by a record's own choice."""
+    from wp.catalog.feats_catalog import FINESSE, has_flag
+    if not has_flag(ch, FINESSE):
+        return False
+    if number == "cmb":
+        return True
+    from wp.model import attack_view as av
+    from wp.model import screen_view as scr
+    src = scr.attack_source(ch, "melee")
+    rec = next((r for r in ch.attacks if src == scr.RECORD + r.rid), None)
+    item = next((it for it in ch.items if rec is not None and it.iid == rec.item), None)
+    return rec is not None and not rec.stat and item is not None and bool(item.finesse) and \
+        av.attack_stat(ch, item, rec) == "dex"
 
 
 def _attack(ch, kind):
@@ -260,9 +292,16 @@ def _ot(ch):
 def _pain(ch):
     """Pain: every pain entry (resources.md "Pain") and the temporary pain from HP below 0; read-only."""
     from wp.core import pain as pn
-    rows = [_row("pain:%d" % i, e.source or "source.pain_entry", STORED, e.amount) for i, e in enumerate(ch.pain)]
+    rows = [_row("pain:%d" % i, PAIN_SOURCES.get(e.source, e.source) or "source.pain_entry", STORED, e.amount)
+            for i, e in enumerate(ch.pain)]
     rows.append(rule_row("pain_hp", pn.pain_from_hp(ch.hp_current), "resources.md"))
     return dv.pain_total(ch), rows
+
+
+# package 59 (GP43): the pain entries the engine writes, by their i18n key (never the English text)
+PAIN_SOURCES = {"balance overflow": "source.pain_overflow", "balance damage overflow": "source.pain_overflow",
+                "tick: balance overflow": "source.pain_tick_overflow", "HP cost overflow": "source.pain_hp_cost",
+                "spell: balance short": "source.pain_spell_balance"}
 
 
 def _morale(ch):
@@ -307,7 +346,14 @@ _BUILD = {"hp_max": _hp, "balance_max": _balance, "spirit_max": _spirit, "mana_m
           "attack_melee": lambda ch: _attack(ch, "melee"), "attack_ranged": lambda ch: _attack(ch, "ranged"),
           "speed": _speed, "load": _load, "attention": _attention, "ot": _ot, "pain": _pain, "morale": _morale,
           "fast_healing": lambda ch: _per_tick(ch, "fast_healing"),          # package 55
-          "regeneration": lambda ch: _per_tick(ch, "regeneration")}
+          "regeneration": lambda ch: _per_tick(ch, "regeneration"),
+          "base_slots": lambda ch: _more().base_slots(ch),                  # package 59 (GP31)
+          "comfort_max": lambda ch: _more().comfort_max(ch)}               # package 59 (GP28)
+
+
+def _more():
+    from wp.model import sources_more
+    return sources_more
 
 
 def _status(ch, sid):
@@ -376,6 +422,10 @@ def view(ch, number):
            "editable_target": bool(target), "effects_only": False}
     if number == "temp_hp":
         out["external"] = int(dv.temp_hp_external(ch))      # buffs: the statuses block shows them (package 35)
+    if number == "load":                 # package 59 (GP41): the items that weigh, the unload, the limits
+        out["load"] = _more().load_detail(ch)
+    if number == "base_slots":           # package 59 (GP31): what takes the slots, the tower part
+        out["base"] = _more().base_detail(ch)
     from wp.model import formula_vars as fv
     from wp.model import situational as sit
     out["situational"] = sit.situational(ch, number)        # package 36: never in the total, a row of their own
