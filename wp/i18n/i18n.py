@@ -4,13 +4,15 @@ t(key, lang, **params): the string of `lang`, else the Russian one, else the key
 text (reason.*) tries lang, then English, then Russian (package 27 F12).
 {name} is replaced by params[name] ({values[0]} works for the "values" of a refusal); an unknown {name} stays as is.
 plural(key, n, lang): picks key.one / key.few / key.many (ru) or key.one / key.other (en) by n.
-text_for(error, lang): the text of a refusal (CommandError) from "reason.<reason id>" and its params.
+text_for(error, lang): the text of a refusal (CommandError) from "reason.<reason id>" and its params; an id among the
+values is shown by its name (shown(), package 60 P3).
 language(app): the current language from the app settings (setting "language"; switched by settings_set).
 strings(prefix, lang): every key with this prefix and its text (with the fallbacks), for the UI.
 """
 import io
 import json
 import os
+import re
 import string
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
@@ -104,10 +106,31 @@ def plural(key, n, lang=BASE, **params):
     return key if text is None else _format(text, dict(params, n=n))
 
 
+# package 60 P3: an id inside a refusal (a resource, a stat, a slot, a field ...) is shown by its name, never raw
+SHOWN_PREFIXES = ("resource.", "stat.", "param.", "damage.", "slot.", "tier.", "ac.shield_side.", "attack.grip.",
+                  "attack.type.", "choice.size.", "mode.", "catalog.kind.", "catalog.field.", "status.")
+_ID = re.compile(r"^[a-z][a-z0-9_]*$")
+
+
+def shown(value, lang=BASE):
+    """The text of a refusal value: an id-like word with a name key (SHOWN_PREFIXES, first found) -> that name; a list
+    or tuple -> its items so shown, joined by ", "; everything else as it is."""
+    if isinstance(value, (list, tuple, set, frozenset)):
+        items = sorted(value, key=str) if isinstance(value, (set, frozenset)) else value
+        return ", ".join(str(shown(v, lang)) for v in items)
+    if isinstance(value, str) and _ID.match(value):
+        for p in SHOWN_PREFIXES:
+            text = raw(p + value, lang)
+            if text:
+                return text
+    return value
+
+
 def text_for(error, lang=BASE):
     params = dict(getattr(error, "params", {}) or {})
     if "values" in params:
-        params["values"] = tuple(params["values"]) if isinstance(params["values"], (list, tuple)) else (params["values"],)
+        vals = tuple(params["values"]) if isinstance(params["values"], (list, tuple)) else (params["values"],)
+        params["values"] = tuple(shown(v, lang) for v in vals)
     return t("reason." + getattr(error, "reason", "invalid_value"), lang, **params)
 
 
