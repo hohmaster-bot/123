@@ -244,6 +244,9 @@ class CombatBlock(Block):
         from wp.ui.combat_pressure import PressureRow    # package 58 (GP20): the pressure, only in combat
         self.pressure = PressureRow(self)
         lay.addWidget(self.pressure)
+        from wp.ui.combat_defense import DefenseRow      # package 59 (P6): DR, resistances, SR, iterative, stance
+        self.defense_row = DefenseRow(self)
+        lay.addWidget(self.defense_row)
         self.actions_row, self.reactions_row = QHBoxLayout(), QHBoxLayout()
         self.actions_label, self.reactions_label = QLabel(), QLabel()
         for label, row in ((self.actions_label, self.actions_row), (self.reactions_label, self.reactions_row)):
@@ -359,6 +362,7 @@ class CombatBlock(Block):
         self.buttons["mission"].setVisible(bool(c.get("mechanics", {}).get("wear")))
         self.round.setText(tr("combat.round", n=c["round"]) if c["in_combat"] else tr("combat.out"))
         self.pressure.show(tr, c)
+        self.defense_row.show(tr, c, self.session)
         self.actions_label.setText(tr("combat.actions"))
         self.reactions_label.setText(tr("combat.reactions"))
         self.squares = self._squares(self.actions_row, c["action_squares"], "action", "spend_actions",

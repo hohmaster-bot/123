@@ -59,6 +59,15 @@ def damage_text(tr, r):
     return tr("attack.damage", text=base + extra)
 
 
+def dice_note(tr, r):
+    """Package 59 (P8, Q421): which dice column the damage shows (RULES/weapons.md: the card has small and medium
+    only; a large character sees the medium column)."""
+    size = r.get("size") or "medium"
+    if size == "large":
+        return tr("attack.dice_large")
+    return tr("attack.dice_note", size=tl.label(tr, "choice.size." + size, size))
+
+
 def crit_text(tr, r):
     return tr("attack.crit", range=r["crit_range"], mult=r["crit_mult"])
 
@@ -113,7 +122,7 @@ class AttackList(QWidget):
             tip = tr("attack.missing", items=", ".join(r["missing"]) or "?") + NL + tip
         b.setToolTip(tip)
         dmg = QLabel(damage_text(tr, r))
-        dmg.setToolTip(lines_tip(tr, tr("attack.what.damage"), r["damage"], r["damage_lines"]))
+        dmg.setToolTip(lines_tip(tr, tr("attack.what.damage"), r["damage"], r["damage_lines"]) + NL + dice_note(tr, r))
         crit = QLabel(crit_text(tr, r))
         crit.setToolTip(tr("attack.tip.crit", range=r["crit_range"], mult=r["crit_mult"], lucky=r["lucky"],
                            hint=r["crit_hint"]))

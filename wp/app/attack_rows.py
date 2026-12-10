@@ -63,6 +63,7 @@ def attack_row(ch, a):
             "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a),
             "extra_dice": tuple(a.extra_dice), "crit_range": int(a.crit_range), "crit_mult": int(a.crit_mult),
             "lucky": int(a.lucky), "iterative": int(a.iterative), "hit_lines": _lines(ch, a.to_hit_lines),
+            "size": ch.size,                   # package 59 (P8, Q421): the damage hover names the dice column
             "damage_lines": _lines(ch, a.damage_lines), "crit_hint": a.crit_hint}
 
 
