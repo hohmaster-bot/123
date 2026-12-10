@@ -23,8 +23,8 @@ ENTRIES = [
     dict(id="p50-form-choice", file="wp/ui/form_dialog.py",
          old='or tl.label(self.win.tr, "choice.%s.%s" % (f.key, c), c)', new="or c", suites=U,
          rule="GP61: a form choice by its locale text"),
-    dict(id="p50-source-prefix", file="wp/ui/sources_dialog.py", old="    return tl.label(tr, raw, rest)",
-         new="    return tl.label(tr, raw, raw)", suites=U, rule="GP64: no raw 'source.' in the Sources rows"),
+    dict(id="p50-source-prefix", file="wp/app/number_tips.py",       # package 59: moved to number_tips.row_name
+         old='    return _label(tr, "attack.line." + rest, rest)', new="    return raw", suites=U, rule="GP64: no raw 'source.' in the Sources rows"),
     dict(id="p50-injury-reason", file="wp/commands/resource_cmds.py",
          old='raise CommandError("not enough OT", "not_enough_ot", values=(need, ch.trauma))',
          new='raise ValueError("not enough OT")', suites=U, rule="GP68: an injury at OT 0 gives the reason not_enough_ot"),
