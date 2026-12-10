@@ -9,6 +9,7 @@ Reads only views (strip_logic); never changes the character itself (D25).
 """
 from PySide6.QtWidgets import QHBoxLayout, QPushButton, QVBoxLayout
 
+from wp.app import number_tips as nt
 from wp.ui import strip_logic as sl
 from wp.ui.blocks import Block
 from wp.ui.screen_blocks import SB, Cell, _repolish
@@ -131,6 +132,8 @@ class BottomStrip(Block):
             else:
                 c.note.setText(tr(note) if note else "")
             _repolish(c.value, "overload" if style == "overload" else SB["levels"]["working"])
+            moves = ()
             if nid == "speed":                 # package 36 (decision 10): fly / swim / climb on hover, in feet
-                c.setToolTip("\n".join(tr("move.line", mode=tr("move." + m), feet=ft, quality=q)
-                                        for m, ft, q, _src in d["sheet"].get("moves", ())))
+                moves = tuple(tr("move.line", mode=tr("move." + m), feet=ft, quality=q)
+                              for m, ft, q, _src in d["sheet"].get("moves", ()))
+            c.setToolTip(nt.tip(tr, self.session, sl.number_of(nid), c.value.text(), moves))   # package 59 (GP28)

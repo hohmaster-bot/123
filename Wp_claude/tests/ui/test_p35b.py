@@ -78,7 +78,7 @@ def _clicks():
 
 S.case("b-click", "pkg 35: a strip cell opens the Sources dialog of its number (OT 1, pain 1, speed 20, load = the Str "
        "mod +2 of the limits)", [("ot", "Total 1"), ("pain", "Total 1"), ("speed", "Total 20"),
-                                   ("load", "Total 2")])(_clicks)
+                                   ("load", "Load limits shift: +2 B (20 L)")])(_clicks)   # package 59: the load total is the shift
 
 
 def _second():

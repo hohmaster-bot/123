@@ -18,6 +18,7 @@ import os
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
+from wp.app import number_tips as nt
 from wp.i18n import i18n
 from wp.ui import dialogs
 from wp.ui import tube_logic as tl
@@ -32,7 +33,8 @@ OVERLOAD = "overload"
 BALANCE = "balance"
 ENERGY_BUTTON = "restore_energy"          # package 47: shown only where the rule set has the energy
 STEP = 1                               # the -1 / +1 buttons
-MAX_OF = {"hp": "hp_max", "balance": "balance_max", "spirit": "spirit_max", "mana": "mana_max"}   # sources (pkg 34)
+MAX_OF = {"hp": "hp_max", "balance": "balance_max", "spirit": "spirit_max", "mana": "mana_max",   # sources (pkg 34)
+          "comfort": "comfort_max"}                                   # package 59 (GP28): comfort has Sources now
 NO_SOURCES = "no_sources"              # the one-time hint of a maximum 0 without sources (package 35 P1)
 ROW_GAP = 2                            # px between the label, the tube and the buttons of one row
 
@@ -271,6 +273,19 @@ class ResourcesBlock(Block):
             if ENERGY_BUTTON in row.button_widgets:
                 row.button_widgets[ENERGY_BUTTON].setVisible(energy)
             self._empty_hint(row, data)
+            self._tip(row, data, v)
+
+    def _tip(self, row, data, v):
+        """Package 59 (GP28): the hover of a row: the name, "cur / max", the rule, the sources of the maximum."""
+        tr = self._tr
+        extra = []
+        if row.rid == MANA and v.get(OVERLOAD):
+            extra.append(tr("tip.overload", n=int(v[OVERLOAD])))
+        text = nt.tip(tr, self.session, MAX_OF.get(row.rid, row.rid),
+                      "%d / %d" % (int(data["current"]), int(data["max"])), extra, name=row.label.text())
+        for w in (row, row.label, row.value):
+            w.setToolTip(text)
+        row.chip.setToolTip(tr("tip.overload", n=int(v.get(OVERLOAD, 0))) if row.rid == MANA else "")
 
     def no_sources(self, rid, data):
         """A maximum of 0 that has no source giving it a value (package 35 P1, owner review 7)."""

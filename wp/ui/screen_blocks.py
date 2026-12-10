@@ -16,6 +16,7 @@ import os
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QGridLayout, QLabel, QVBoxLayout
 
+from wp.app import number_tips as nt
 from wp.ui import params_logic as pl
 from wp.ui.blocks import Block
 from wp.ui.sources_dialog import open_sources
@@ -88,7 +89,7 @@ class ParametersBlock(Block):
                 cell = Cell(nid, self.open_sources)
                 self.cells[nid] = cell
                 self.grid.addWidget(cell, r, c)
-        self._tr, self.sheet, self.items = None, None, None
+        self._tr, self.sheet, self.items, self.session = None, None, None, None
 
     def open_sources(self, nid):
         return open_sources(self.win, nid) if self.win is not None else None
@@ -102,6 +103,7 @@ class ParametersBlock(Block):
         super().refresh(session)
         if session.character is None:
             return
+        self.session = session                 # package 59 (GP28): the hovers read the Sources view
         self.sheet, self.items = session.view("sheet"), session.view("items")
         self.situational = session.view("situational")
         self._show()
@@ -123,7 +125,8 @@ class ParametersBlock(Block):
                 cell.note.setText(src or "")
             _repolish(cell.value, "overload" if style == pl.OVER else SB["levels"]["working"])
             _repolish(cell.note, "overload" if style == pl.OVER else "muted")
-            cell.set_situational(dict(getattr(self, "situational", {}) or {}).get(nid, ()), tr)
+            base_tip = nt.tip(tr, self.session, nid, cell.value.text()) if self.session is not None else ""
+            cell.set_situational(dict(getattr(self, "situational", {}) or {}).get(nid, ()), tr, base_tip)
 
 
 class AcBlock(Block):

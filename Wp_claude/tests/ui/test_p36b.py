@@ -64,7 +64,8 @@ def _cells():
     fort = w.blocks["parameters"].cells["fort"]
     ac = w.blocks["ac_block"].cells["2"]
     d = open_sources(w, "fort")
-    return fort.value.text(), fort.caption.text(), fort.toolTip(), ac.caption.text().endswith(" *"), \
+    tip = fort.toolTip().split("\n")[-1]       # package 59: the number hover first, the situational lines last
+    return fort.value.text(), fort.caption.text(), tip, ac.caption.text().endswith(" *"), \
         "vs traps" in ac.toolTip(), any("situational" in x and "vs magic" in x for x in d.extra.text().split("; "))
 
 
@@ -82,7 +83,8 @@ def _speed_and_condition():
     box.setChecked(True)
     after = w.blocks["parameters"].cells["attack_melee"].value.text()
     d = open_sources(w, "attack_melee")
-    return speed, before, after, "while manual:on a horse: holds now" in d.extra.text()
+    moves = [x for x in speed.split("\n") if x.startswith("fly")]     # package 59: inside the number hover
+    return (moves[0] if moves else speed), before, after, "while manual:on a horse: holds now" in d.extra.text()
 
 
 S.case("c-speed-cond", "decisions 10, 7: the speed hover lists fly 20 ft average; the status box 'on a horse' turns "

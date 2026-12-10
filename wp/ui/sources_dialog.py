@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (QCheckBox, QDialog, QHBoxLayout, QLabel, QLineEdi
 
 from wp.i18n import i18n
 from wp.ui import dialog_logic as dl
+from wp.app import number_tips as nt
 from wp.ui import tab_logic as tl
 from wp.ui.dialog_size import SizedDialog
 
@@ -31,17 +32,30 @@ FRAME_SIDES = 2                        # the table frame is on both sides (UI)
 def row_label(tr, session, raw):
     """A row name: its locale text; an effect label without a key shows the label itself (package 50, GP64: never
     the raw "source." prefix); "training:<id>" shows the catalog training's name; "stat.<id>" (package 58: the key
-    ability of a skill) its name."""
-    if raw.startswith("stat."):
-        return tr(raw)
-    if not raw.startswith(("source.", "layer.")):
-        return raw
-    rest = raw.split(".", 1)[1]
-    if rest.startswith("training:"):
-        from wp.app import ui_data
-        e = ui_data.catalog_entry(session, "trainings", rest[len("training:"):]) or {}
-        rest = e.get("name") or rest
-    return tl.label(tr, raw, rest)
+    ability of a skill) its name. Package 59: one code for the dialog and the hovers (wp/app/number_tips.row_name;
+    a row dict also names the feat that changed a formula row, GP42)."""
+    return nt.row_name(tr, session, raw)
+
+
+def detail_lines(tr, v):
+    """Package 59: the load (GP41: every item that weighs with its L and place, the unload, the limits and the
+    formula) and the base slots (GP31: the items at the base, the tower part) under the total."""
+    out = []
+    ld = v.get("load")
+    if ld:
+        out.append(tr("sources.load.carried", carried=ld["carried"], light=ld["light"], heavy=ld["heavy"],
+                      cat=tr("load." + ld["category"])))
+        for name, w, place in sorted(ld["items"], key=lambda x: -x[1]):
+            out.append(tr("sources.load.item", name=name, l=w, place=tl.label(tr, "sources.place." + place, place)))
+        used, cap, over = ld["pouch"]
+        out.append(tr("sources.load.pouch", used=used, cap=cap) + (" " + tr("sources.over") if over else ""))
+        out.append(tr("sources.load.formula", light=ld["base_light"], heavy=ld["base_heavy"], per=ld["per_b"]))
+    base = v.get("base")
+    if base:
+        out += nt.base_lines(tr, base)
+        out += [tr("sources.base.item", name=n, n=k) + (" " + tr("sources.base.tower") if t else "")
+                for n, k, t in base["items"]]
+    return out
 
 
 class SourcesDialog(SizedDialog, QDialog):
@@ -86,9 +100,20 @@ class SourcesDialog(SizedDialog, QDialog):
         return row_label(tr, self.session, raw)
 
     def number_name(self, tr):
-        if self.number.startswith("skill:"):    # package 58 (GP24): the bonus of one skill, by its name
-            return tr("sources.skill", name=tl.skill_name(tr, self.number[len("skill:"):]))
-        return tr("number." + self.number) if not self.number.startswith(("pool:", "ac:", "status:")) else self.number
+        """The number in words (package 59, GP43: a pool, an AC cell and a status by their names, never an id)."""
+        n, ch = self.number, self.session.character
+        if n.startswith("skill:"):              # package 58 (GP24): the bonus of one skill, by its name
+            return tr("sources.skill", name=tl.skill_name(tr, n[len("skill:"):]))
+        head, _sep, rest = n.partition(":")
+        if head == "pool":
+            p = next((x for x in ch.pools if x.pid == rest), None) if ch is not None else None
+            return (p.name if p is not None and p.name else rest)
+        if head == "status":
+            st = next((x for x in ch.statuses if x.sid == rest), None) if ch is not None else None
+            return (st.name if st is not None and st.name else rest)
+        if head == "ac":
+            return tr("sources.ac_cell", cell=tl.label(tr, "ac_cell." + rest, rest))
+        return tl.label(tr, "number." + n, n)
 
     def tr(self, key, **params):
         return self.win.tr(key, **params)
@@ -107,6 +132,8 @@ class SourcesDialog(SizedDialog, QDialog):
         edit = bool(v["editable"])
         self.setWindowTitle(tr("sources.title", number=self.number_name(tr)))
         self.total.setText(tr("sources.effects") if v.get("effects_only") else tr("sources.total", total=v["total"]))
+        if v.get("load"):                  # package 59 (GP41): the rows shift the load limits (in B)
+            self.total.setText(tr("sources.load.total", total="%+d" % v["total"], l=v["total"] * v["load"]["per_b"]))
         self.table.setHorizontalHeaderLabels([tr("sources.col." + c) for c in ("name", "kind", "value", "on")] + [""])
         self.show_all.setText(tr("sources.show_all"))
         rows = dl.visible_rows(v["rows"], self.show_all.isChecked())
@@ -127,14 +154,14 @@ class SourcesDialog(SizedDialog, QDialog):
             extra.append(tr("sources.cycle"))
         if v.get("warning"):
             extra.append(tr("sources." + v["warning"]))
-        self.extra.setText("; ".join(extra))
+        details = detail_lines(tr, v)                          # package 59: load items, base slots
+        self.extra.setText("\n".join(["; ".join(extra)] + details if extra else details))
         self.extra.setVisible(bool(extra))
         self.table.setRowCount(len(rows))
         for i, r in enumerate(rows):
-            name = self.row_name(tr, r["name"])
+            name = self.row_name(tr, r)
             self._cell(i, C_NAME, name)
-            kind = tr("sources.kind." + r["kind"]) + (" (%s)" % r["rule"] if r["rule"] else "")
-            self._cell(i, C_KIND, kind)
+            self._cell(i, C_KIND, nt.record_text(tr, r))         # package 59 (GP43): the kind of record
             if edit and r["manual"]:
                 spin = QSpinBox()
                 spin.setRange(-VALUE_LIMIT, VALUE_LIMIT)

@@ -182,6 +182,10 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/app/number_tips.py": {
+      "WRAP": "characters of one hover breakdown line (UI layout)",
+      "SHOW_ITEMS": "load items named in a hover before \"and N more\" (UI layout)"
+    },
     "wp/catalog/store.py": {
       "FORMAT": "catalog file format version"
     },

@@ -55,13 +55,16 @@ def started(tag, editor=False):
 def _comfort():
     s, w = started("comfort")
     try:
-        return w.blocks["resources"].open_sources("comfort"), "ok"
+        d = w.blocks["resources"].open_sources("comfort")
+        gone = w.blocks["resources"].open_sources("pool:no_such_pool")     # a number without Sources: nothing
+        return (d.number if d is not None else None), gone, "ok"
     except Exception as e:  # noqa: BLE001
-        return "raised", type(e).__name__
+        return "raised", None, type(e).__name__
 
 
-# comfort has no Sources number: the click returns None and raises nothing
-S.case("comfort-click", "GP10: a click on the Komfort number opens nothing and raises nothing", (None, "ok"))(_comfort)
+# package 59 (GP28): comfort has the Sources number comfort_max now: the click opens it and raises nothing
+S.case("comfort-click", "GP10 / package 59: a click on the Komfort number opens its Sources; a number without Sources opens nothing",
+       ("comfort_max", None, "ok"))(_comfort)
 
 
 def _drive():

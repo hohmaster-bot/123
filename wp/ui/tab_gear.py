@@ -11,7 +11,7 @@ warns), Take off (unequip_slot). Base: the items at the base, "X of Y used" and 
 base, the short base form), Take to bag, Use, Effects.
 """
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QCheckBox, QComboBox
+from PySide6.QtWidgets import QCheckBox, QComboBox, QPushButton
 
 from wp.app import gear_data as gv
 from wp.ui import gear_logic as gl
@@ -257,7 +257,15 @@ class BasePage(GearPage):
         super().__init__(block)
         self.tower = QCheckBox()           # a new base item goes into the tower slots (tag tower)
         self.extra.addWidget(self.tower)
+        self.slots_button = QPushButton()  # package 59 (GP31): the Sources of the base slots
+        self.slots_button.setObjectName("small")
+        self.slots_button.clicked.connect(lambda _=False: self.open_slot_sources())
+        self.extra.addWidget(self.slots_button)
         self.extra.addStretch(1)
+
+    def open_slot_sources(self):
+        from wp.ui.sources_dialog import open_sources
+        return open_sources(self.block.win, "base_slots") if self.block.win is not None else None
 
     def tower_box(self):
         return self.tower.isChecked()
@@ -270,6 +278,11 @@ class BasePage(GearPage):
         if gear["tower"][1] or gear["tower"][0]:
             lines.append(gl.counter(tr, "gear.tower_counter", *gear["tower"]))
         self.summary.setText("; ".join(lines))
+        from wp.app import number_tips as nt      # package 59 (GP31): "zanyato X iz Y" names every part of Y
+        tip = nt.tip(tr, s, "base_slots")
+        self.summary.setToolTip(tip)
+        self.slots_button.setText(tr("tabs_page.base.slots_button"))
+        self.slots_button.setToolTip(tip)
         self.fill([(it.iid,) for it in rows], [(it.name, it.base_slot_cost, tr("tabs_page.yes") if it.base_buff
                                                 else "") for it in rows])
         for r, it in enumerate(rows):

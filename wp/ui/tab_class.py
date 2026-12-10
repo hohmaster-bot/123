@@ -182,6 +182,8 @@ class ClassPage(Page):
 
     def show_data(self, tr, s):
         self.summary.setText("\n".join(class_lines(tr, s)))
+        from wp.app import number_tips as nt      # package 59 (GP31): the tower line "zanyato X iz Y" by its parts
+        self.summary.setToolTip(nt.tip(tr, s, "base_slots"))
         own = [f for f in s.character.feats if f.source == cc.OWN]
         rows = [(f.fid,) for f in own]
         self.fill(rows, [(f.title or f.fid, self.mode_text(tr, f),

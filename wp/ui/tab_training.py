@@ -63,12 +63,24 @@ class TrainingPage(Page):
         self.buy_button.clicked.connect(lambda _=False: self.buy())
         bar.addWidget(self.units)
         bar.addWidget(self.buy_button)
+        self.slots_button = QPushButton()  # package 59 (GP31): the Sources of the base slots
+        self.slots_button.setObjectName("small")
+        self.slots_button.clicked.connect(lambda _=False: self.open_slot_sources())
+        bar.addWidget(self.slots_button)
         bar.addStretch(1)
         lay.addLayout(bar)
         self.cat_rows = []
 
+    def open_slot_sources(self):
+        from wp.ui.sources_dialog import open_sources
+        return open_sources(self.block.win, "base_slots") if self.block.win is not None else None
+
     def show_data(self, tr, s):
         v = s.view("training")
+        from wp.app import number_tips as nt      # package 59 (GP31): the base slots hover and Sources
+        self.slots_button.setText(tr("tabs_page.base.slots_button"))
+        self.slots_button.setToolTip(nt.tip(tr, s, "base_slots"))
+        self.summary.setToolTip(nt.tip(tr, s, "base_slots"))
         tp, level, slots, reactions, comfort, attention = tl.training_summary(v)
         self.summary.setText(tr("tabs_page.training.summary", tp=tp, level=level, slots=slots, reactions=reactions,
                                 comfort=comfort, attention=attention))
