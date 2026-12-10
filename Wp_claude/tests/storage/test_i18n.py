@@ -26,6 +26,9 @@ from wp.storage import character_io as cio  # noqa: E402
 S = Suite("test_i18n")
 SILA = "\u0421\u0438\u043b\u0430"                       # "Sila" (Strength)
 POISK = "\u041f\u043e\u0438\u0441\u043a"                # "Poisk" (Search)
+# "Ne hvataet: Ki - nuzhno 5, est 3" (package 60 P3: the form "not enough X: need N, have M")
+NOT_ENOUGH_KI = ("\u041d\u0435 \u0445\u0432\u0430\u0442\u0430\u0435\u0442: Ki \u2014 \u043d\u0443\u0436\u043d\u043e 5, "
+                 "\u0435\u0441\u0442\u044c 3")
 
 
 def refusal(ch, name, **kw):
@@ -38,13 +41,26 @@ def refusal(ch, name, **kw):
 
 S.case("t-ru", "pkg 21: stat.str in Russian = the beta name", SILA)(lambda: i18n.t("stat.str"))
 S.case("t-en", "pkg 21: stat.str in English", "Strength")(lambda: i18n.t("stat.str", "en"))
-S.case("t-fallback-ru", "pkg 21: a key missing in en falls back to ru (skill.search)", POISK)(lambda: i18n.t("skill.search", "en"))
+def with_key(lang, key, text, fn):
+    """Package 60: every key now has both languages; a fallback is tested with a key put into one language only."""
+    i18n.load(lang)[key] = text
+    try:
+        return fn()
+    finally:
+        i18n.load(lang).pop(key, None)
+
+
+S.case("t-fallback-ru", "pkg 21 (package 60: a key only in ru): a key missing in en falls back to ru", POISK)(
+    lambda: with_key("ru", "zz.only_ru", POISK, lambda: i18n.t("zz.only_ru", "en")))
 S.case("t-fallback-key", "pkg 21: a key missing everywhere shows the key id, never raises", "ui.no_such_key")(
     lambda: i18n.t("ui.no_such_key", "en"))
 S.case("t-params", "pkg 21: {values[i]} from the refusal params: Ki need 5, have 3", "not enough Ki: need 5, have 3")(
     lambda: i18n.text_for(refusal(Character(pools=(ResourcePool("ki", "Ki", 3, 3),)), "spend_pool", pid="ki", n=5), "en"))
-S.case("t-reason-ru-missing", "owner (package 27 F12): no Russian refusal text yet -> the English one (lang -> en -> "
-       "ru -> key)", "not enough Ki: need 5, have 3")(
+S.case("t-reason-ru-missing", "owner (package 27 F12; package 60: a reason only in en): no Russian refusal text -> "
+       "the English one (lang -> en -> ru -> key)", "only english 5")(
+    lambda: with_key("en", "reason.zz_only_en", "only english {values[0]}", lambda: i18n.t(
+        "reason.zz_only_en", "ru", values=(5,))))
+S.case("t-reason-ru", "package 60 P3: the Russian refusal text with the numbers", NOT_ENOUGH_KI)(
     lambda: i18n.text_for(refusal(Character(pools=(ResourcePool("ki", "Ki", 3, 3),)), "spend_pool", pid="ki", n=5), "ru"))
 S.case("t-reason-no-text", "package 27 F12: a refusal with no text in any language -> its key id",
        "reason.zz_none")(lambda: i18n.t("reason.zz_none", "ru"))

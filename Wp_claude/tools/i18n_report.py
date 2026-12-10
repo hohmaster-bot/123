@@ -27,6 +27,7 @@ H_NOTE = ("\u0421\u0434\u0435\u043b\u0430\u043d\u043e \u0438\u043d\u0441\u0442\u
           "\u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442 \u0441\u043d\u043e\u0432\u0430.")
 H_RU = "## \u041d\u0435\u0442 \u0432 ru.json"
 H_EN = "## \u041d\u0435\u0442 \u0432 en.json"
+H_SPELLS = "\u0417\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u044f \u0438 \u043f\u0441\u0438\u043e\u043d\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u0441\u0438\u043b\u044b: \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u044f \u043d\u0435 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044f\u0442\u0441\u044f, \u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u0432\u043b\u0430\u0434\u0435\u043b\u044c\u0446\u0430 (\u043f\u0430\u043a\u0435\u0442 60)."
 H_UNUSED = "## \u041b\u0438\u0448\u043d\u0438\u0435 \u043a\u043b\u044e\u0447\u0438 (\u043d\u0438\u0433\u0434\u0435 \u043d\u0435 \u043d\u0443\u0436\u043d\u044b)"
 
 
@@ -63,7 +64,7 @@ def _grouped(ks, need):
 def report_text():
     need = keys.required()
     ru, en, extra = missing("ru", need), missing("en", need), unused(need)
-    lines = [H_TITLE, "", H_NOTE, "", "%s (%d)" % (H_RU, len(ru))] + _grouped(ru, need)
+    lines = [H_TITLE, "", H_NOTE, "", H_SPELLS, "", "%s (%d)" % (H_RU, len(ru))] + _grouped(ru, need)
     lines += ["", "%s (%d)" % (H_EN, len(en))] + _grouped(en, need)
     lines += ["", "%s (%d)" % (H_UNUSED, len(extra))] + ["- `%s`" % k for k in extra]
     return "\n".join(lines) + "\n"
