@@ -235,8 +235,11 @@ def tick_hp(state, hp=-3):
     return dispatch(ch, "tick").state.hp_current
 
 
-S.case("p6-ticks", "resources.md: HP -3, a tick: dying -> -5, resting -> -4, stabilized -> -3, none -> -3",
-       (-5, -4, -3, -3))(lambda: (tick_hp("dying"), tick_hp("resting"), tick_hp("stabilized"), tick_hp("")))
+S.case("p6-ticks", "resources.md: HP -3, a tick: dying -> -5, resting -> -4, stabilized -> -3; package 64 (Q453 "
+       "changed): none below 0 -> refused negative_state_needed, an old file with none ticks as dying -> -5",
+       (-5, -4, -3, "negative_state_needed", -5))(
+    lambda: (tick_hp("dying"), tick_hp("resting"), tick_hp("stabilized"), refused(lambda: tick_hp("")),
+             dispatch(low(), "tick").state.hp_current))
 S.case("p6-refused-hp", "HP 2, dying -> refused (negative_state_hp)", "negative_state_hp")(
     lambda: refused(lambda: dispatch(low(2), "set_negative_state", state="dying")))
 S.case("p6-unknown", "an unknown state -> refused", "negative_state_unknown")(

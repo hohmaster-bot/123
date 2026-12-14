@@ -47,33 +47,20 @@ RESOURCE_GROUP = "resource:"           # quick buttons shown under a resource (p
 EDITOR_NEEDED = "editor_mode_needed"   # refusal of an editor-only command outside the editor mode
 
 
-def _topics():
-    with io.open(TOPICS_PATH, encoding="utf-8") as f:
-        return json.load(f)["commands"]
-
-
-TOPICS = _topics()
-UNDO_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "undo.json")
-
-
-def _undo_table():
-    with io.open(UNDO_PATH, encoding="utf-8") as f:
+def _json(path):
+    with io.open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
-NON_UNDOABLE = frozenset(_undo_table()["non_undoable"])
-KEEP_CURRENT = tuple(_undo_table()["keep_current"])   # fields an undo / redo takes from the current state (F3 F17)
+TOPICS = _json(TOPICS_PATH)["commands"]
+UNDO_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "undo.json")
+NON_UNDOABLE = frozenset(_json(UNDO_PATH)["non_undoable"])
+KEEP_CURRENT = tuple(_json(UNDO_PATH)["keep_current"])   # fields an undo / redo takes from the current state (F3 F17)
 SHORT = "short"
 QUICK = "run_quick"                   # the undo entry of a quick button (package 30)
 STAMPS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "stamps.json")
 
-
-def _stamped():
-    with io.open(STAMPS_PATH, encoding="utf-8") as f:
-        return frozenset(json.load(f)["stamped"])
-
-
-STAMPED = _stamped()                   # commands that get at = the Session clock stamp (package 26 C)
+STAMPED = frozenset(_json(STAMPS_PATH)["stamped"])                   # commands that get at = the Session clock stamp (package 26 C)
 
 
 def topics_of(command):
@@ -106,6 +93,7 @@ class Session(object):
         self._redo = []
         self.editor_mode = False       # package 34: the editor mode (UI state, not saved); gates EDITOR_ONLY
         self.notes = ()                # package 34: one-shot reminders of command results, until dismissed
+        self.ask_negative_state = None   # package 64 (Q453): the window's question "pri smerti / bez soznaniya"
 
     def reminders_view(self):
         """The standing reminders of the character (statuses view) + the one-shot ones of this Session
@@ -358,7 +346,21 @@ class Session(object):
             self._undo = (self._undo + [(self.character, command)])[-int(self.setting("undo_depth")):]
             self._redo = []
         self.character = result.state
-        return self._changed(topics_of(command), dict(result.info))
+        return self._changed(topics_of(command), self._ask_negative(dict(result.info)))
+
+    def _ask_negative(self, info):
+        from wp.app import negative_ask        # package 64 (Q453): HP dropped below 0 -> the question at once
+        return negative_ask.ask(self, info)
+        choice = self.ask_negative_state()
+        if choice not in (nst.DYING, nst.RESTING):
+            return info
+        info["warnings"] = tuple(w for w in info.get("warnings", ()) if not (isinstance(w, tuple) and w and
+                                                                           w[0] == NEGATIVE_DEFAULT))
+        if choice != nst.DYING:
+            with journal.stamped(files.stamp(self.clock())):
+                self.character = character_dispatch(self.character, "set_negative_state", state=choice).state
+        info["negative_state"] = choice
+        return info
 
     def _changed(self, topics, info):
         new = tuple((k, tuple(v)) for k, v in info.get("reminders", ()))
@@ -385,11 +387,13 @@ class Session(object):
             if button is None:
                 return DispatchResult(False, reason="not_found", params={"values": ("quick_buttons", button)})
         steps = list(button.get("macro") or ()) or ([button["action"]] if button.get("action") else [])
-        state, topics = self.character, []
+        state, topics, asked = self.character, [], {}
         with journal.stamped(files.stamp(self.clock())):
             for i, step in enumerate(steps):
                 try:
-                    state = character_dispatch(state, step["command"], **dict(step.get("params", {}))).state
+                    done = character_dispatch(state, step["command"], **dict(step.get("params", {})))
+                    state = done.state
+                    asked.update({k: v for k, v in done.info.items() if k in ("warnings", "negative_state_ask")})
                 except (CommandError, KeyError, TypeError) as e:
                     reason = getattr(e, "reason", "invalid_value")
                     return DispatchResult(False, reason=reason, params=dict(getattr(e, "params", {}), step=i + 1),
@@ -401,7 +405,7 @@ class Session(object):
             self._undo = (self._undo + [(self.character, QUICK)])[-int(self.setting("undo_depth")):]
             self._redo = []
         self.character = state
-        return self._changed(tuple(topics), {"steps": len(steps)})
+        return self._changed(tuple(topics), self._ask_negative(dict(asked, steps=len(steps))))
 
     def can_undo(self):
         return bool(self._undo)

@@ -99,6 +99,45 @@ def _aftermath(before, result):
     return replace(result, state=state, info=dict(result.info, aftermath=done))
 
 
+NEGATIVE_DEFAULT = "negative_state_default"   # package 64: the warning when the question was not shown
+SWITCH_DYING = "dying"                         # the default of the switch at_negative_hp (rules_data/switches.json)
+
+
+def negative_default_on(ch):
+    """Package 64 (Q453): HP below 0 default to dying unless a switch at_negative_hp says otherwise (package 36)."""
+    from wp.model import switches as sw
+    from wp.rules_data import rules as rd
+    with rd.using(ch):
+        return str(sw.value(ch, "at_negative_hp") or SWITCH_DYING) == SWITCH_DYING
+NEGATIVE_ASK = "negative_state_ask"            # package 64: the info flag "ask the player now" (Session / window)
+
+
+def _negative_default(result):
+    """Package 64 (owner 2026-12-15, Q453): HP below 0 never stay without a state. When a command leaves HP below 0
+    with no state (the moment of the drop: damage, a balance overflow, ability damage, a tick, a set value), the state
+    becomes dying and the info asks the player (Session.ask_negative_state: "pri smerti" / "bez soznaniya"); when the
+    question cannot be shown the state stays dying with the warning negative_state_default (the HP per tick).
+    A race / ability switch at_negative_hp other than dying (package 36: "status:<id>" INSTEAD of dying, "nothing")
+    keeps its own rule: no state, no question (Q456)."""
+    state = result.state
+    if getattr(state, "negative_state", "") is not None or int(getattr(state, "hp_current", 0)) >= 0:
+        return result
+    from wp.core import statuses as nst
+    if not negative_default_on(state):
+        return result
+    from wp.model import derived_view as dv
+    from wp.rules_data import rules as rd
+    state = replace(state, negative_state=nst.DYING)
+    info = dict(result.info, negative_state=nst.DYING)
+    with rd.using(state):
+        dead = dv.is_dead(state)
+        loss = int(nst.hp_loss_per_tick(nst.DYING, state.traits))
+    if not dead:                       # a dead character is not asked (the combat tab shows death)
+        info["warnings"] = tuple(info.get("warnings", ())) + ((NEGATIVE_DEFAULT, loss),)
+        info[NEGATIVE_ASK] = True
+    return replace(result, state=state, info=info)
+
+
 def _track_morale(result):
     """Package 38 (owner decision 5): after a changing command in combat the stored peak follows |morale|."""
     if CHANGED not in result.events or not hasattr(result.state, "combat_morale_peak"):
@@ -136,6 +175,7 @@ def dispatch(ch, cmd, listeners=(), /, **params):
                            values=(bad,))
     result = _fire_events(ch, result, cmd)   # package 36 (decision 6): event triggers become reminder notes
     result = _aftermath(ch, result)          # package 56: the aftermath of every status this command ended
+    result = _negative_default(result)       # package 64 (Q453): HP below 0 -> dying, the player is asked
     result = _track_morale(result)           # package 38: the largest |morale| of the combat (comfort per fight)
     if CHANGED in result.events and result.state == ch:
         result = replace(result, events=tuple(e for e in result.events if e != CHANGED))   # no-op: not logged (F7)

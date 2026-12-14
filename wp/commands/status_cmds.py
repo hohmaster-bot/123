@@ -200,7 +200,8 @@ def set_negative_state(ch, state=""):
     """Package 63 (owner 2026-12-14, Q426): the player SETS the state below 0 HP (RULES/resources.md "Statuses at hp
     < 0": "player sets manually"): dying (-2 HP per tick), resting (-1), stabilized (0); "" = none chosen. The state
     lives only while HP < 0 (base.normalize clears it at HP >= 0), so setting one at HP >= 0 is refused (an impossible
-    state). Stabilized needs auto-stabilize or a d100 90+ roll made at the table: the program does not roll, so it is
+    state); package 64 (Q453): "" (none) below 0 HP is refused too (the drop itself sets dying and asks).
+    Stabilized needs auto-stabilize or a d100 90+ roll made at the table: the program does not roll, so it is
     set with a warning when the sheet has no auto-stabilize (warn, never block)."""
     from wp.core import statuses as nst
     state = str(state or "")
@@ -208,6 +209,10 @@ def set_negative_state(ch, state=""):
         raise CommandError("unknown state %r" % (state,), "negative_state_unknown", values=(state,))
     if state and not nst.in_negatives(ch.hp_current):
         raise CommandError("the state below 0 HP needs HP below 0 (HP %d)" % ch.hp_current, "negative_state_hp",
+                           values=(ch.hp_current,))
+    from wp.commands.base import negative_default_on
+    if not state and nst.in_negatives(ch.hp_current) and negative_default_on(ch):    # package 64 (Q453)
+        raise CommandError("HP below 0 need a state (HP %d)" % ch.hp_current, "negative_state_needed",
                            values=(ch.hp_current,))
     info = {}
     if state == nst.STABILIZED and not ch.traits.auto_stabilize:

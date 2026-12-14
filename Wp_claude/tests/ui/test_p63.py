@@ -157,10 +157,10 @@ if QT:
         return (hidden_at_full, s.character.hp_current < 0, shown, items, state,
                 w.tr("defense_row.state.dying") in names, w.tr("status_window.place.state") in places, ok1, ok2)
 
-    S.case("negative-state", "resources.md (Q426): hidden at HP 4; HP -2 -> the control with none / dying / resting / "
-           "stabilized; dying chosen -> negative_state dying; statuses window 'active now' shows the state (source "
-           "Sostoyanie); shots saved",
-           (True, True, True, ["", "dying", "resting", "stabilized"], "dying", True, True, True, True))(_negative)
+    S.case("negative-state", "resources.md (Q426): hidden at HP 4; HP -2 -> the control with dying / resting / "
+           "stabilized (package 64, Q453 changed: the drop set dying, no 'none' item); dying chosen -> negative_state "
+           "dying; statuses window 'active now' shows the state (source Sostoyanie); shots saved",
+           (True, True, True, ["dying", "resting", "stabilized"], "dying", True, True, True, True))(_negative)
 else:
     S.case("skipped", "PySide6 is not installed: the window part is SKIPPED", True)(lambda: True)
 

@@ -100,6 +100,7 @@ class MainWindow(QMainWindow):
         menus.build(self)
         self.statusBar()
         session.subscribe(self.on_topics)
+        session.ask_negative_state = self.ask_negative_state     # package 64 (Q453): HP below 0 -> the question
         hints = QGuiApplication.styleHints()
         if hasattr(hints, "colorSchemeChanged"):
             hints.colorSchemeChanged.connect(lambda *_: self.apply_settings())
@@ -411,18 +412,35 @@ class MainWindow(QMainWindow):
         n, ok = QInputDialog.getInt(self, title, label, int(default), int(lo), ASK_INT_MAX)   # pkg 58: lo < 0
         return n if ok else None
 
-    def ask_choice(self, text, choices):
+    def choice_box(self, text, choices, default=""):
+        """The box of ask_choice: one button per (key, label), `default` the default button (package 64)."""
+        box = QMessageBox(self)
+        box.setWindowTitle(self.tr("shell.question"))
+        box.setText(text)
+        box.keys = {box.addButton(label, QMessageBox.ActionRole): key for key, label in choices}
+        for b in [b for b, k in box.keys.items() if k == default]:
+            box.setDefaultButton(b)
+        return box
+
+    def ask_choice(self, text, choices, default=""):
         """Package 51 (Q379): a question with buttons; choices = ((key, label), ...); returns the key ("" when closed);
         tests set answer_choice."""
         self.messages.append(text)
         if self.quiet:
             return getattr(self, "answer_choice", "")
-        box = QMessageBox(self)
-        box.setWindowTitle(self.tr("shell.question"))
-        box.setText(text)
-        buttons = {box.addButton(label, QMessageBox.ActionRole): key for key, label in choices}
+        box = self.choice_box(text, choices, default)
         box.exec()
-        return buttons.get(box.clickedButton(), "")
+        return box.keys.get(box.clickedButton(), "")
+
+    def negative_choices(self):
+        tr = self.tr
+        return tr("negative_ask.text"), (("dying", tr("negative_ask.dying")), ("resting", tr("negative_ask.resting")))
+
+    def ask_negative_state(self):
+        """Package 64 (owner 2026-12-15, Q453): HP dropped below 0 with no state: "Pri smerti" (default) or "Bez
+        soznaniya"; closed / quiet without an answer -> "" (dying stays with the warning)."""
+        text, choices = self.negative_choices()
+        return self.ask_choice(text, choices, "dying")
 
     def unsaved_answer(self):
         """Package 51 (owner Q379): autosave off and changes not saved: "Sohranit' / Ne sohranyat' / Otmena".

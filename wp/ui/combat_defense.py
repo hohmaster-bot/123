@@ -122,7 +122,8 @@ class DefenseRow(QWidget):
         below = int(combat.get("hp_current", 0)) < 0 and not combat.get("dead")
         self.negative.blockSignals(True)
         self.negative.clear()
-        self.negative.addItem(tr("defense_row.negative_none"), "")
+        if not combat.get("negative_state"):          # package 64 (Q453): only an old file has no state below 0
+            self.negative.addItem(tr("defense_row.negative_none"), "")
         for s, n in dict(combat.get("negative_loss", {})).items():
             self.negative.addItem(tr("defense_row.negative_short." + s), s)     # short: the combat block is narrow
             self.negative.setItemData(self.negative.count() - 1, tr("defense_row.negative_opt." + s, n=n),
