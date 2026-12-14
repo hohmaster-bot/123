@@ -15,7 +15,8 @@
       "race": 0,
       "bonuses": [],
       "damage": 0,
-      "permanent": 0
+      "permanent": 0,
+      "drain_notes": []
      }
     ],
     [
@@ -26,7 +27,8 @@
       "race": 0,
       "bonuses": [],
       "damage": 0,
-      "permanent": 0
+      "permanent": 0,
+      "drain_notes": []
      }
     ],
     [
@@ -37,7 +39,8 @@
       "race": 0,
       "bonuses": [],
       "damage": 0,
-      "permanent": 0
+      "permanent": 0,
+      "drain_notes": []
      }
     ],
     [
@@ -48,7 +51,8 @@
       "race": 0,
       "bonuses": [],
       "damage": 0,
-      "permanent": 0
+      "permanent": 0,
+      "drain_notes": []
      }
     ],
     [
@@ -59,7 +63,8 @@
       "race": 0,
       "bonuses": [],
       "damage": 0,
-      "permanent": 0
+      "permanent": 0,
+      "drain_notes": []
      }
     ],
     [
@@ -70,7 +75,8 @@
       "race": 0,
       "bonuses": [],
       "damage": 0,
-      "permanent": 0
+      "permanent": 0,
+      "drain_notes": []
      }
     ]
    ]
@@ -176,7 +182,18 @@
     "held_by": "",
     "held_kept": true,
     "tags": [],
-    "refresh_on_reuse": true
+    "refresh_on_reuse": true,
+    "kind": "",
+    "escape_dc": "",
+    "aftermath": "",
+    "aftermath_ask": false,
+    "own_source": "",
+    "rounds_lasted": 0,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
+    "duration_text": "",
+    "nominal_rounds": 0,
+    "keep_on_long_rest": false
    },
    {
     "_t": "Status",
@@ -239,7 +256,18 @@
     "held_by": "",
     "held_kept": true,
     "tags": [],
-    "refresh_on_reuse": false
+    "refresh_on_reuse": false,
+    "kind": "",
+    "escape_dc": "",
+    "aftermath": "",
+    "aftermath_ask": false,
+    "own_source": "",
+    "rounds_lasted": 0,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
+    "duration_text": "",
+    "nominal_rounds": 0,
+    "keep_on_long_rest": false
    },
    {
     "_t": "Status",
@@ -280,7 +308,18 @@
     "tags": [
      "field_mark"
     ],
-    "refresh_on_reuse": false
+    "refresh_on_reuse": false,
+    "kind": "",
+    "escape_dc": "",
+    "aftermath": "",
+    "aftermath_ask": false,
+    "own_source": "",
+    "rounds_lasted": 0,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
+    "duration_text": "",
+    "nominal_rounds": 0,
+    "keep_on_long_rest": false
    },
    {
     "_t": "Status",
@@ -368,7 +407,18 @@
     "tags": [
      "field_mark"
     ],
-    "refresh_on_reuse": false
+    "refresh_on_reuse": false,
+    "kind": "",
+    "escape_dc": "",
+    "aftermath": "",
+    "aftermath_ask": false,
+    "own_source": "",
+    "rounds_lasted": 0,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
+    "duration_text": "",
+    "nominal_rounds": 0,
+    "keep_on_long_rest": false
    },
    {
     "_t": "Status",
@@ -592,7 +642,18 @@
     "held_by": "",
     "held_kept": true,
     "tags": [],
-    "refresh_on_reuse": false
+    "refresh_on_reuse": false,
+    "kind": "",
+    "escape_dc": "",
+    "aftermath": "",
+    "aftermath_ask": false,
+    "own_source": "",
+    "rounds_lasted": 0,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
+    "duration_text": "",
+    "nominal_rounds": 0,
+    "keep_on_long_rest": false
    }
   ],
   "injuries": [],
@@ -635,6 +696,10 @@
     "quantity": 1,
     "consumable": false,
     "on_use_status": "",
+    "aftermath": "",
+    "aftermath_ask": false,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
     "usage": null,
     "effects_off": [],
     "effects_on": [],
@@ -715,6 +780,10 @@
     "quantity": 1,
     "consumable": false,
     "on_use_status": "",
+    "aftermath": "",
+    "aftermath_ask": false,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
     "usage": null,
     "effects_off": [],
     "effects_on": [],
@@ -793,6 +862,10 @@
     "quantity": 1,
     "consumable": false,
     "on_use_status": "",
+    "aftermath": "",
+    "aftermath_ask": false,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
     "usage": null,
     "effects_off": [],
     "effects_on": [],
@@ -871,6 +944,10 @@
     "quantity": 1,
     "consumable": false,
     "on_use_status": "",
+    "aftermath": "",
+    "aftermath_ask": false,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
     "usage": null,
     "effects_off": [],
     "effects_on": [],
@@ -1910,7 +1987,8 @@
       ],
       "min_overload": "2 * max_circle",
       "ask": "",
-      "ask_adds": ""
+      "ask_adds": "",
+      "ask_formula": ""
      }
     ],
     "metamagic": null
@@ -2249,7 +2327,8 @@
       ],
       "min_overload": "",
       "ask": "",
-      "ask_adds": ""
+      "ask_adds": "",
+      "ask_formula": ""
      }
     ],
     "metamagic": null
@@ -2442,7 +2521,8 @@
       "hover": [],
       "min_overload": "",
       "ask": "",
-      "ask_adds": ""
+      "ask_adds": "",
+      "ask_formula": ""
      }
     ],
     "metamagic": null
@@ -2553,7 +2633,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2578,7 +2659,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2603,7 +2685,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2628,7 +2711,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2653,7 +2737,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2678,7 +2763,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2703,7 +2789,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2728,7 +2815,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2753,7 +2841,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2778,7 +2867,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2803,7 +2893,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2828,7 +2919,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2853,7 +2945,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2878,7 +2971,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2903,7 +2997,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2928,7 +3023,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2953,7 +3049,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -2978,7 +3075,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -3003,7 +3101,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -3028,7 +3127,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    },
    {
     "_t": "Spell",
@@ -3053,7 +3153,8 @@
     "sr": "",
     "book": "",
     "levels": "",
-    "mana_cost": null
+    "mana_cost": null,
+    "status_block": []
    }
   ],
   "professionalism": 1,
@@ -3120,7 +3221,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -3184,7 +3288,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -3207,7 +3314,10 @@
      "_dict": []
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -3230,7 +3340,10 @@
      "_dict": []
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -3253,7 +3366,10 @@
      "_dict": []
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -3276,7 +3392,10 @@
      "_dict": []
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -3299,7 +3418,10 @@
      "_dict": []
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -3527,7 +3649,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -3559,7 +3684,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -3591,7 +3719,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -3703,7 +3834,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -3815,7 +3949,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -3947,7 +4084,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4079,7 +4219,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4118,7 +4261,10 @@
      "_dict": []
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4181,7 +4327,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4211,7 +4360,7 @@
       ],
       [
        "cost",
-       "Ref"
+       300
       ],
       [
        "count",
@@ -4230,7 +4379,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4266,7 +4418,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4341,7 +4496,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4416,7 +4574,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4491,7 +4652,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4566,7 +4730,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4594,7 +4761,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4622,7 +4792,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4650,7 +4823,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4678,7 +4854,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4753,7 +4932,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4776,7 +4958,15 @@
      "_dict": []
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": [
+      [
+       "fid",
+       "\u041a\u043e\u043c\u043f\u0435\u0442\u0435\u043d\u0446\u0438\u044f \u0444\u0430\u043c\u0438\u043b\u044c\u044f\u0440\u0430"
+      ]
+     ]
+    }
    },
    {
     "_t": "LogEntry",
@@ -4808,7 +4998,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4840,7 +5033,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4872,7 +5068,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4904,7 +5103,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4936,7 +5138,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -4968,7 +5173,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5000,7 +5208,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5032,7 +5243,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5064,7 +5278,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5096,7 +5313,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5128,7 +5348,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5160,7 +5383,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5192,7 +5418,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5224,7 +5453,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5256,7 +5488,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5288,7 +5523,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5320,7 +5558,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5352,7 +5593,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5384,7 +5628,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5416,7 +5663,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5440,7 +5690,15 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": [
+      [
+       "wid",
+       "\u0420\u0443\u043a\u043e\u043f\u0430\u0448\u043d\u044b\u0439 \u0431\u043e\u0439"
+      ]
+     ]
+    }
    },
    {
     "_t": "LogEntry",
@@ -5464,7 +5722,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5488,7 +5749,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5512,7 +5776,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5540,7 +5807,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5568,7 +5838,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5596,7 +5869,10 @@
      ]
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5615,7 +5891,10 @@
      "_dict": []
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    },
    {
     "_t": "LogEntry",
@@ -5629,7 +5908,10 @@
      "_dict": []
     },
     "round": 0,
-    "at": ""
+    "at": "",
+    "names": {
+     "_dict": []
+    }
    }
   ],
   "log_seq": 57,

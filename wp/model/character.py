@@ -343,7 +343,9 @@ class Feat:
 
 @dataclass(frozen=True)
 class LogEntry:
-    """Journal entry (package 14 H): ids and numbers only, no texts."""
+    """Journal entry (package 14 H): ids and numbers only, no texts; package 64 (Q448): `names` = the names the player
+    gave the records its id params name (an item, a status, a spell ...), kept so a removed record still reads by
+    name (user data, not UI texts: the line words come from wp/i18n, wp/app/journal_text.py)."""
     seq: int = 0                       # order counter (Character.log_seq)
     command: str = ""                  # command id
     kind: str = ""                     # item / spell / damage / heal / status / charges / rest / injury / stance / combat / other
@@ -351,9 +353,10 @@ class LogEntry:
     result: Dict[str, Any] = field(default_factory=dict)
     round: int = 0                     # combat round (0 = not in combat)
     at: str = ""                       # time stamp of the Session clock (package 27 E; "" without a Session)
+    names: Dict[str, Any] = field(default_factory=dict)   # package 64 (Q448): param -> the record's own name
 
     def __post_init__(self):
-        freeze_fields(self, ("params", "result"))
+        freeze_fields(self, ("params", "result", "names"))
 
 
 @dataclass(frozen=True)

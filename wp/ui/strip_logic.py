@@ -7,8 +7,8 @@ cell(nid, res, combat, sheet, items, totals) -> (value text or (key, values), no
     pain, morale (the scale: its sources total, totals["morale"], so it equals the Sources dialog), speed, load ("X of max" + the category and the limits); None when the cell is hidden (morale
     outside combat).
 number_of(nid) -> the sources number the cell opens (the Sources dialog).
-journal_lines(log, kind, text) -> the journal entries newest first, filtered by kind ("" = all) and a text (in the
-    command id, the kind or the params / result values; case-insensitive).
+journal_lines(log, kind, text, words) -> the journal entries newest first, filtered by kind ("" = all) and a text (in the
+    command id, the kind, the params / result values or the line in words; case-insensitive).
 line_text(entry) -> "seq round command params -> result" (ids and numbers only: the journal stores no texts).
 """
 from wp.ui import params_logic as pl
@@ -54,9 +54,11 @@ def _hay(e):
                     ["%s=%s" % kv for kv in sorted(dict(e.result).items())]).lower()
 
 
-def journal_lines(log, kind="", text=""):
+def journal_lines(log, kind="", text="", words=None):
+    """words(entry) -> the line in the player's language (package 64): the text filter searches it too."""
     t = str(text or "").strip().lower()
-    return [e for e in reversed(tuple(log)) if (not kind or e.kind == kind) and (not t or t in _hay(e))]
+    return [e for e in reversed(tuple(log)) if (not kind or e.kind == kind) and
+            (not t or t in _hay(e) or (words is not None and t in words(e).lower()))]
 
 
 def line_text(e):

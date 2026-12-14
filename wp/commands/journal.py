@@ -65,10 +65,16 @@ def short(v, depth=0):
         for f in _ID_FIELDS:
             if hasattr(v, f) and isinstance(getattr(v, f), str) and getattr(v, f):
                 return getattr(v, f)
-        if depth < 1:
+        if depth < 2:                  # package 64: a report inside the result keeps its numbers (the journal line)
             return {f.name: short(getattr(v, f.name), depth + 1) for f in dataclasses.fields(v)
-                    if isinstance(getattr(v, f.name), _PRIMITIVE + (tuple,))}
+                    if isinstance(getattr(v, f.name), _PRIMITIVE + (tuple,)) or _number(getattr(v, f.name))}
+    if _number(v):                     # package 64: a rule constant (rules_data Ref: a price) by its number
+        return int(v)
     return type(v).__name__
+
+
+def _number(v):
+    return not isinstance(v, (_PRIMITIVE, type)) and hasattr(v, "__index__")
 
 
 _AT = contextvars.ContextVar("journal_at", default="")
@@ -89,12 +95,71 @@ def stamped(at):
         _AT.reset(token)
 
 
+_NAME_FIELDS = ("name", "title", "label")
+_REF_KEYS = ("ref", "status", "entry", "record", "pack", "training", "template", "holder", "a", "b", "off")
+_SKIP = ("log",)                       # the journal itself is never searched for names
+_DEPTH = 2
+
+
+def _record_name(r):
+    for f in _NAME_FIELDS:
+        v = getattr(r, f, None)
+        if isinstance(v, str) and v:
+            return v
+    return ""
+
+
+def _walk(v, out, depth=0):
+    """id -> name of every named record (a str field ending in "id" of a dataclass with a name / title / label)."""
+    if isinstance(v, (tuple, list)):
+        for x in v:
+            _walk(x, out, depth)
+    elif isinstance(v, dict):
+        for x in v.values():
+            _walk(x, out, depth)
+    elif dataclasses.is_dataclass(v) and not isinstance(v, type):
+        name = _record_name(v)
+        for f in dataclasses.fields(v):
+            x = getattr(v, f.name)
+            if name and f.name.endswith("id") and isinstance(x, str) and x:
+                out.setdefault(x, name)
+            elif name and dataclasses.is_dataclass(x) and isinstance(getattr(x, "name", None), str) and x.name:
+                out.setdefault(x.name, name)   # a titled wrapper: WeaponEntry(weapon.name = the id, title)
+            elif depth < _DEPTH and f.name not in _SKIP and isinstance(x, (tuple, list, dict)):
+                _walk(x, out, depth + 1)
+
+
+def names_of(states, params):
+    """Package 64 (Q448): {param: the record's name} for the id params (looked up in the states before / after)."""
+    wanted = {k: (v if isinstance(v, str) else short(v)) for k, v in params.items()
+              if k.endswith("id") or k in _REF_KEYS}
+    wanted = {k: v for k, v in wanted.items() if isinstance(v, str) and v}
+    if not wanted:
+        return {}
+    index = {}
+    for ch in states:
+        _walk(ch, index)
+    return names_in(index, wanted)
+
+
+def index_of(ch):
+    """id -> name of every named record of the character (journal_text: old lines written before package 64)."""
+    out = {}
+    _walk(ch, out)
+    return out
+
+
+def names_in(index, params):
+    return {k: index[v] for k, v in params.items() if (k.endswith("id") or k in _REF_KEYS) and isinstance(v, str)
+            and v in index and index[v] != v}
+
+
 def record(before, result, command, params):
     """The result with a journal entry appended to its state (called by dispatch for changed states)."""
     ch = result.state
     entry = LogEntry(seq=before.log_seq + 1, command=command, kind=kind_of(command),
                      params={k: short(v) for k, v in params.items()}, result=short(dict(result.info)),
-                     round=ch.combat_round if ch.in_combat else 0, at=_AT.get())
+                     round=ch.combat_round if ch.in_combat else 0, at=_AT.get(), names=names_of((before, ch), params))
     log = ch.log + (entry,)
     limit = ch.rules_settings.log_limit
     if limit > 0:

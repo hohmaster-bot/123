@@ -4,11 +4,14 @@ Lines from the Session: the short mode shows the lines in memory (journal_short_
 with the archive (Session.full_log); newest first; a filter by kind (the journal kinds) and by text; Undo / Redo
 through the Session stack (enabled by can_undo / can_redo); the mode switch short / full (the app setting
 journal_mode, a settings command); a note field: the command journal_note (a journal line with the player's text).
+Package 64 (owner 2026-12-15, Q448): every line in the player's language (wp/app/journal_text.py: the command's name and
+its values by name, never the command id); the text filter searches that line too.
 Read-only otherwise: nothing else changes the character (D25).
 """
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QListWidget, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import ui_data
+from wp.i18n import i18n
 from wp.ui import strip_logic as sl
 
 MODES = ("short", "full")
@@ -88,13 +91,15 @@ class JournalPage(QWidget):
         self.mode.setCurrentIndex(MODES.index(s.setting("journal_mode")))
         self.undo_button.setEnabled(s.can_undo())
         self.redo_button.setEnabled(s.can_redo())
-        self.lines = sl.journal_lines(self.source(), self.kinds[max(0, self.kind.currentIndex())], self.text.text())
+        from wp.app import journal_text as jt
+        lang = s.setting("language") if s.setting("language") in i18n.LANGS else i18n.BASE
+        self.lines = sl.journal_lines(self.source(), self.kinds[max(0, self.kind.currentIndex())], self.text.text(),
+                                      lambda e: jt.line(e, lang, s.character))
         self.list.clear()
-        from wp.app import ability_hits as ah
+        from wp.app import ability_hits as ah     # package 64: the time as the player reads it (14.12.2026 13:07)
         for e in self.lines:
-            hit = ah.hit_text(self._tr, e.result)      # package 62: an ability damage / drain line in words
-            text = ("%d. %s" % (e.seq, hit)) if hit else sl.line_text(e)
-            self.list.addItem("%s  [%s]  %s" % (e.at or "-", self._tr("journal.kind." + e.kind), text))
+            self.list.addItem("%s  [%s]  %s" % (ah.when_text(e.at) or "-", self._tr("journal.kind." + e.kind),
+                                                 jt.line(e, lang, s.character)))
 
     # ------------------------------------------------------------ actions (Session only)
     def set_mode(self, index):

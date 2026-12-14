@@ -183,6 +183,9 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/commands/journal.py": {
+      "_DEPTH": "how deep the journal looks for the names of records (code, not a rule; package 64)"
+    },
     "wp/app/number_tips.py": {
       "WRAP": "characters of one hover breakdown line (UI layout)",
       "SHOW_ITEMS": "load items named in a hover before \"and N more\" (UI layout)"

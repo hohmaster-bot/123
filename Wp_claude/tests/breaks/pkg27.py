@@ -133,8 +133,8 @@ ENTRIES += [
     dict(id="p27-journal-failed", file="wp/app/session.py", old="        except OSError:\n            return\n        self.character = replace(ch, log=log[len(block):])",
          new="        except OSError:\n            pass\n        self.character = replace(ch, log=log[len(block):])", suites=D,
          rule="F29: a failed append keeps the lines in memory"),
-    dict(id="p27-journal-stamp", file="wp/commands/journal.py", old="round=ch.combat_round if ch.in_combat else 0, at=_AT.get())",
-         new="round=ch.combat_round if ch.in_combat else 0)", suites=D, rule="F29: every journal line has its time stamp"),
+    dict(id="p27-journal-stamp", file="wp/commands/journal.py", old="round=ch.combat_round if ch.in_combat else 0, at=_AT.get(), names=",
+         new="round=ch.combat_round if ch.in_combat else 0, names=", suites=D, rule="F29: every journal line has its time stamp"),
 ]
 R = ("model/test_pkg27_rules.py",)
 ENTRIES += [   # review 5 F30: the 15 rules no content suite caught (breaks5.py own), now with numeric tests
