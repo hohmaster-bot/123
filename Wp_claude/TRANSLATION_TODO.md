@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (1478)
+## Лишние ключи (нигде не нужны) (1482)
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -364,6 +364,8 @@
 - `form.bad_number`
 - `form.bad_row`
 - `form.cancel`
+- `form.field.ability_damage`
+- `form.field.ability_permanent`
 - `form.field.action`
 - `form.field.aftermath`
 - `form.field.aftermath_ask`
@@ -853,6 +855,7 @@
 - `resources.edit_temp`
 - `resources.edit_value`
 - `resources.overload`
+- `rule_links.tip`
 - `rules_dialog.col.changed`
 - `rules_dialog.col.default`
 - `rules_dialog.col.id`
@@ -928,6 +931,7 @@
 - `source.const_default`
 - `source.const_override`
 - `source.floor`
+- `source.heavy_load`
 - `source.hit_dice`
 - `source.hp_bonus`
 - `source.hp_race`

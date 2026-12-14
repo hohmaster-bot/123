@@ -53,36 +53,36 @@ Search a file by its heading (`grep -n "^## "`), then read only that section.
   sections: Actions [OWNER] (3) | Attack tag and iteration [OWNER] (10) | Crit [OWNER] (25) | Lucky attack [OWNER] (37) | Attack records [OWNER] (46) | Two-weapon fighting [OWNER, verbatim] (59) | Empty-hand parry [OWNER] (123) | Unarmed [OWNER] (131) | Maneuvers (134) | Size and speed [OWNER, package 11 C; closes Q57, Q66] (142) | Spells damage (163) | Stances (167) | Attack kinds [OWNER, package 17, part of Q122] (186) | Reactions [OWNER, package 22 A2] (196) | Damage roll and pain [package 22 B5] (206) | Dice: who rolls [OWNER, package 42, decision 1] (214) | General attack numbers (package 30) [OWNER; closes Q198] (227)
 - `crafting.md` (17 lines): recipes, OV, craft DC, unusual items, ILVL
   sections: Recipe (new entity, tab "Recipes/Crafting") (3) | Unusual items (first six categories only) (10) | Item level (16)
-- `defense.md` (82 lines): AC types, positioning, touch, typed bonuses, morale
-  sections: Positioning [OWNER] (3) | Typed bonus pools [OWNER] (20) | Saves and initiative [package 10; Q55, Q56, Q61 answered in package 11] (33) | Morale (battle) [OWNER] (44) | Does NOT receive roll bonuses (55) | Damage pipeline [package 22 B6: the ONE text, checked against the code wp/core/damage.py] (59) | Damage order and percent modifiers [OWNER, package 17] (72)
+- `defense.md` (84 lines): AC types, positioning, touch, typed bonuses, morale
+  sections: Positioning [OWNER] (3) | Typed bonus pools [OWNER] (22) | Saves and initiative [package 10; Q55, Q56, Q61 answered in package 11] (35) | Morale (battle) [OWNER] (46) | Does NOT receive roll bonuses (57) | Damage pipeline [package 22 B6: the ONE text, checked against the code wp/core/damage.py] (61) | Damage order and percent modifiers [OWNER, package 17] (74)
 - `defense_layers.md` (54 lines): AC ladder: which layer an attack roll landed in, owner texts per layer
   sections: Penalties, dodge, flat [OWNER, packages 4-5] (18) | Owner texts (bound to the layer TYPE, stored as data: wp/catalog/data/defense_layers.json) (37)
 - `doll.md` (32 lines): 22 doll slots
   sections: (no ## headings)
-- `gear.md` (281 lines): doll, hands, belt, bag, weight/load, base, armor, qualification, item codes
-  sections: Doll [OWNER] (3) | Qualification (15) | Belt (unload) [OWNER] (36) | Bag (44) | Weight [OWNER] (50) | Base (resource for strengthening) [OWNER] (66) | Armor [OWNER] (78) | Masterwork [OWNER, package 8; package 9 closes Q39, Q40] (115) | Enchantment [OWNER, package 5] (130) | Item HP [OWNER, package 6, closes Q31] (154) | Item codes / sharing [OWNER] (199) | Enabled / disabled (activation) [OWNER] (204) | Consumables [OWNER, package 13 D] (220) | Charges and cooldown [OWNER, package 14 B; closes Q94] (232) | Base contents [OWNER text above; built in package 16 G7] (246) | Load display (package 30) [OWNER; closes Q197; the numbers do not change] (258) | Containers, requirements [OWNER package 52; built in package 52] (264)
-- `injuries.md` (45 lines): trauma points, injuries
-  sections: Trauma points (OT) [OWNER] (4) | Injury [OWNER] (18) | Healing rating (RL) [OWNER] (36)
+- `gear.md` (292 lines): doll, hands, belt, bag, weight/load, base, armor, qualification, item codes
+  sections: Doll [OWNER] (3) | Qualification (15) | Belt (unload) [OWNER] (36) | Bag (44) | Weight [OWNER] (50) | Base (resource for strengthening) [OWNER] (76) | Armor [OWNER] (89) | Masterwork [OWNER, package 8; package 9 closes Q39, Q40] (126) | Enchantment [OWNER, package 5] (141) | Item HP [OWNER, package 6, closes Q31] (165) | Item codes / sharing [OWNER] (210) | Enabled / disabled (activation) [OWNER] (215) | Consumables [OWNER, package 13 D] (231) | Charges and cooldown [OWNER, package 14 B; closes Q94] (243) | Base contents [OWNER text above; built in package 16 G7] (257) | Load display (package 30) [OWNER; closes Q197; the numbers do not change] (269) | Containers, requirements [OWNER package 52; built in package 52] (275)
+- `injuries.md` (55 lines): trauma points, injuries
+  sections: Trauma points (OT) [OWNER] (4) | Injury [OWNER] (28) | Healing rating (RL) [OWNER] (46)
 - `modules.md` (47 lines): the rule sets Классик / Годбаунд / Ранниаг (catalog tab "Механики", package 47)
   sections: The tab and the choice [OWNER] (4) | Классик [OWNER] (17) | Годбаунд [OWNER] (21) | Ранниаг [OWNER] (32)
-- `narrative.md` (91 lines): quirks, stories, courts, quests, drives, attention
-  sections: Courts (Dvory) [OWNER] (9) | Cycle end button (idea) [OWNER] (15) | Lens [OWNER] (25) | Notebook commands [OWNER, package 16 F] (33) | Not built on purpose [OWNER, package 17, closes Q122] (41) | Drives: level notes and principles (package 25) [OWNER] (50) | Drives (package 28) [OWNER] (56) | Race narrative and end of session [OWNER, package 36] (88)
+- `narrative.md` (93 lines): quirks, stories, courts, quests, drives, attention
+  sections: Courts (Dvory) [OWNER] (9) | Cycle end button (idea) [OWNER] (15) | Lens [OWNER] (27) | Notebook commands [OWNER, package 16 F] (35) | Not built on purpose [OWNER, package 17, closes Q122] (43) | Drives: level notes and principles (package 25) [OWNER] (52) | Drives (package 28) [OWNER] (58) | Race narrative and end of session [OWNER, package 36] (90)
 - `progression.md` (60 lines): level up, training, weapon mastery, spell mastery
   sections: Level up [OWNER] (3) | Weapon mastery (31) | Spell mastery [OWNER] (34) | Class system v0 (package 25) [OWNER consent, package 25 B; ASSUMPTION values marked] (47)
 - `races.md` (102 lines): races: what a race stores, taking / changing a race, paid traits, languages, movement (package 36)
   sections: What a race stores [OWNER, decision 1] (6) | Taking and changing a race [OWNER, decision 15] (12) | Paid traits and chains [OWNER, decision 9] (18) | Languages [OWNER, decision 16] (25) | Movement [OWNER, decision 10] (29) | Combat pressure [OWNER, decision 4] (33) | Tests (36) | Package 37 [OWNER, decisions 2-6] (40) | Package 38 [OWNER, decisions 1-6] (65) | Package 39 [OWNER, decision 7] (74) | Package 39 [OWNER, decision 4] (79) | Package 40 [OWNER, decisions 1, 2] (88)
-- `resources.md` (236 lines): HP, temp HP, balance, pain, trauma points, spirit, mana, overload, comfort, class resources, zero initiative, buffs
-  sections: HP and temp HP [OWNER] (3) | Damage pipeline [OWNER] (17) | Balance [OWNER] (33) | Pain [OWNER] (86) | Zero initiative phase [OWNER] (120) | Spirit, mana, overload [OWNER] (148) | Class resources [OWNER] (164) | Comfort [OWNER] (168) | Comfort per fight [OWNER, package 38, decision 5; closes Q280] (172) | Over max [OWNER, confirmed] (182) | Base, attention, money -> gear.md / narrative.md (191) | Resource pools [OWNER, package 13 C] (193) | Rule switches [OWNER, package 14 G] (204) | Journal [OWNER, package 14 H] (219) | Rule switches of races and abilities [OWNER, package 36, decisions 3, 17] (227)
+- `resources.md` (245 lines): HP, temp HP, balance, pain, trauma points, spirit, mana, overload, comfort, class resources, zero initiative, buffs
+  sections: HP and temp HP [OWNER] (3) | Damage pipeline [OWNER] (17) | Balance [OWNER] (33) | Pain [OWNER] (89) | Zero initiative phase [OWNER] (123) | Spirit, mana, overload [OWNER] (151) | Class resources [OWNER] (169) | Comfort [OWNER] (173) | Comfort per fight [OWNER, package 38, decision 5; closes Q280] (181) | Over max [OWNER, confirmed] (191) | Base, attention, money -> gear.md / narrative.md (200) | Resource pools [OWNER, package 13 C] (202) | Rule switches [OWNER, package 14 G] (213) | Journal [OWNER, package 14 H] (228) | Rule switches of races and abilities [OWNER, package 36, decisions 3, 17] (236)
 - `rest.md` (81 lines): short rest, long rest, BP
   sections: BP and balance [OWNER] (6) | Action UI [OWNER] (22) | Long rest [OWNER] (26) | Short rest [OWNER] (39) | What is restored when [package 22 B8: a summary of the current rules, nothing new] (62)
 - `skills.md` (43 lines): skill categories and costs
   sections: Roll bonus (5) | Categories (8) | Skill catalog [OWNER] (18) | Training cost (27) | Creation and free grants [OWNER] (39)
 - `skills_list.md` (71 lines): default skill catalog (45 templates, data, owner text)
   sections: СИЛА (STR) (16) | ЛОВКОСТЬ (DEX) (19) | ВЫНОСЛИВОСТЬ (CON) (28) | ИНТЕЛЛЕКТ (INT) (31) | МУДРОСТЬ (WIS) (56) | ХАРИЗМА (CHA) (63)
-- `spells.md` (72 lines): spell record, effect link, damage editor [BETA], stance = feat checkbox
+- `spells.md` (73 lines): spell record, effect link, damage editor [BETA], stance = feat checkbox
   sections: Metamagic [OWNER, package 10; built in package 54] (11) | Spell list [OWNER, package 53] (40) | Spell damage [OWNER, package 54, decision 6] (62)
-- `stats.md` (10 lines): stat damage, current/max, permanent stat damage
-  sections: (no ## headings)
+- `stats.md` (22 lines): stat damage, current/max, permanent stat damage
+  sections: Ability damage lowers the balance [OWNER 2026-12-10, package 61] (12)
 - `summons.md` (56 lines): summons: creature cards, templates, lifetime, companions (owner decisions, package 48)
   sections: Owner decisions 2026-11-26 [OWNER] (6) | Owner decisions 2026-12-07 (UI, for the memo only) [OWNER] (27) | How it is built (package 48; readings marked with their question id) (36) | Examples (tests: Wp_claude/tests/model/test_pkg48b.py) (52)
 - `training.md` (224 lines): modes (play/training/edit), sources and cost, ability/armor/shield/language prices, seeds, qualification, professionalism, attention course

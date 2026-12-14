@@ -6,13 +6,12 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 60 (the Russian interface; owner 2026-12-10: spells stay English): every ru / en key filled (0 missing),
-the package glossary words (ББМ, БЗМ, ББА, ХП, КД, Рефлекс, Вещмешок, the 22 doll slots), refusal ids shown by names
-(`wp/i18n/i18n.py` shown()), Russian names of shipped non-spell entries with `name_en` (ids still made from the
-English), enforcement tests (`tests/storage/test_i18n_p60.py`), wrapping button rows (`wp/ui/flow_layout.py`),
-owner term docs in `Wp_claude/RULES/owner_docs/` (older than RULES, terms only). Report:
-`Wp_claude/tests/PACKAGE60_REPORT.md`. Next: package 61 (the final check) and the owner's answers to OPEN_QUESTIONS
-(Q430-Q439 new). Update this block every package.
+Last package: 61 (rules sync with the owner answers 2026-12-10 on the old documents): comfort max 10
+(training.comfort_max), spirit max (level + Cha mod) x 5 (spirit.multiplier), the heavy load from the light
+threshold (armor check penalty -2, dodge cap +2, -10 ft; `load_view.heavy_load`), ability damage -2 / drain -3
+balance per point (`edit_ability`, sheet editor fields), rule document buttons from `wp/app/data/rule_links.json`
+(Injuries, combat, Inventory). Report: `Wp_claude/tests/PACKAGE61_REPORT.md`. Next: package 62 (the final check)
+and the owner's answers to OPEN_QUESTIONS (Q440-Q442 new). Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

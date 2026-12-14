@@ -64,7 +64,8 @@ A spell is: name + damage (if any) + range or AoE (if any) + optional effect (bo
   добавить это в уроне."
 - A damage part (form "Изменить" table "Урон", the catalog card field damage): dice count (a formula, may use level),
   die, "+ кубов" for every "уровней" caster levels, the cap of dice (0 = none), the flat part (a formula), the damage
-  type, the save. Caster level = the character level (Q170). Shown COMPUTED in the row and the hover ("5d6 огонь"),
+  type, the save. Caster level = the character level (Q170); [OWNER 2026-12-10, package 61] pain does NOT lower
+  the caster level: the pain penalty applies to rolls only (checked: no code lowers it; tested). Shown COMPUTED in the row and the hover ("5d6 огонь"),
   no rolls; Empower shows "x150%", Maximize "максимум N".
 - Examples: Fireball 1d6 per level, max 10d6 (level 5 = 5d6, level 12 = 10d6); "+1d6 каждые 2 уровня" = 1 die per 2
   levels; Magic Missile "1d4+1 за ракету, +1 ракета за 2 уровня после 1-го, макс 5" fits the formulas: dice and flat

@@ -76,7 +76,11 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
      [DONE, package 60, PACKAGE60_REPORT.md] The Russian interface (owner 2026-12-10: spells are not translated): every
        ru / en key filled, the glossary words, refusals with names and numbers, Russian names of the shipped non-spell
        entries (English in name_en), enforcement tests, Russian screenshots with the cut-off places fixed.
-     Next: package 61 = the final check.
+     [DONE, package 61, PACKAGE61_REPORT.md] Rules sync with the owner's answers on the old rule documents
+       (2026-12-10): comfort max 10, spirit max (level + Cha mod) x 5, the heavy load armor penalty (and the dodge cap
+       and -10 ft from the light threshold), ability damage / drain lowers the balance, the rule document buttons of
+       the Injuries, combat and Inventory tabs; checks: base slots, parry, attention, caster level.
+     Next: package 62 = the final check.
 
 ## Phase 6 - release v1.0
 Archive old docs, final cleanup.

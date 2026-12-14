@@ -214,6 +214,8 @@ The UI is not built yet: only the calculation and the data exist.
   Parry value [OWNER, package 5] = armor proficiency (none 0, light 2, medium 4, heavy 6) + 1 per odd level from 3
   + 2 for the "tower shields" proficiency grade + weapon mastery parry picks. It comes from PROFICIENCY, not from an
   item in the hand (training.md).
+  [OWNER 2026-12-10, package 61] "Parry: the program is right": the old document ("2 при владении доспехом") does
+  not change it; the values above stay (no change).
 - Touch: ignores natural armor, shield, parry, armor bonuses; only the armor's "touch AC" bonus counts, as the armor
   layer of the touch AC (gear.md "Armor", package 9).
 - Need UI toggle: shield bonus on/off in AC, or show small secondary number "AC with shield".
@@ -939,6 +941,16 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
   * Attention: 1 attention removes max(2, Str modifier) OT [OWNER; 'strength mod' = Str modifier, confirmed by parallel RL wording].
   * Other ways exist (manual).
 - Rules text lives in the wiki: UI should link (small icon) from relevant tabs. [UI wish]
+- [OWNER 2026-12-10, package 61] The program only MONITORS injuries and OT; the ways to remove OT (items, checks)
+  are the player's. The Injuries tab has the button "Правила травм" that opens the owner's rule document
+  (https://docs.google.com/document/d/1l4KyVopdcucCTNUmnr8mIlofrqEBbxVwr96YC7L32Rc) in the browser; the combat tab
+  (document 13IL-AgN3BXbVmu9Q2hTuVMk_ZNSY4KP5vp5E6tUqFN8) and the Inventory tab (document
+  1iAII8E58KHt60JxRPFJuRODnD54aF6-ulrpxFRlkfh0) have the same kind of button. The links are data the owner edits:
+  wp/app/data/rule_links.json (a list: tab -> title -> url), not code.
+- NOT BUILT on purpose [OWNER 2026-12-10, package 61: the player handles it]: restoring the balance by a check or
+  by spirit, self-hypnosis, OT removal by checks or by destroying items, first aid (already in the short rest BP
+  options), alignment / humanity (none; principles are in the drives), a 25-point ability buy (ability prices are
+  the training rules only).
 - Commands [package 15]: add_injury (take an injury: -2 / -5 / -12 OT), remove_ot_comfort(n) (-3 OT per comfort),
   remove_ot_attention(n) (-(max(2, Str mod) + attention course) OT per attention), raise_heal_rating(injury_id)
   (1 attention -> RL + max(2, Str mod) + attention course). OT never below 0; refused without OT, comfort or
@@ -1319,6 +1331,9 @@ Spell Resistance is separate (vs spells, not a damage step).
 - Balance FLOORS at 0 (never negative). Overflow = damage - balance. Pain +1 per hit with overflow > 0
   (also when balance is already 0). Overflow -> trauma points (ОТ). HP always loses the full damage.
 - Example [OWNER]: balance 1, hit 10 -> HP -10, balance 0, overflow 9 -> trauma +9, pain +1.
+- [OWNER 2026-12-10, package 61] Ability damage lowers the current balance by 2 x the points, ability drain by
+  3 x; the balance just floors at 0 there (no pain, no OT; Q440). Details: stats.md "Ability damage lowers the
+  balance".
   Then hits of 1 and 1 (balance not restored): each HP -1, pain +1, trauma +1 -> totals HP -12, pain 3, trauma 11.
 - Damage input: button "take damage" + optional DR/- and Resistance selector (by damage type) applied before the above.
   DR/Resistance come from the sheet's effects. [UI wish]
@@ -1428,11 +1443,13 @@ After everyone acted, in this order [OWNER]:
 
 #### Spirit, mana, overload [OWNER]
 - Everyone has: HP, balance, balance regen, spirit, trauma points. Spirit pays item activations (1 spirit per "day" = until the short rest, or 5 per "decade" = until the long rest).
-- Spirit max [OWNER] = 5 + 5 * Cha modifier, never below 0 (Cha mod -1 or lower -> 0), plus bonuses/penalties by source.
-  [OWNER, package 9, closes Q33] Order: max(0, 5 + 5 * Cha mod) FIRST, THEN the bonuses (race, class, feats, other; may
-  be negative); the total is never below 0. Tests: Cha mod -2 (base -5 -> 0) + 3 = 3; + (-1) = 0; Cha mod +2 + 3 = 18.
-  Not typed in by hand. Tests: Cha mod +2 -> 15; -1 -> 0; -2 -> 0; +2 with bonus +3 -> 18.
-  The total after bonuses and penalties is never below 0 [OWNER] (Cha 8 with penalty -2 -> 0).
+- Spirit max [OWNER 2026-12-10, package 61; replaces "5 + 5 * Cha modifier"] = (level + Cha MODIFIER) * 5, never
+  below 0, plus bonuses/penalties by source (owner: "(уровень + Хар) x 5", the old document confirmed; Cha = the
+  modifier). Constant spirit.multiplier (5).
+  [OWNER, package 9, closes Q33] Order: max(0, (level + Cha mod) * 5) FIRST, THEN the bonuses (race, class, feats,
+  other; may be negative); the total is never below 0. Not typed in by hand.
+  Tests [package 61]: level 1, Cha mod +1 -> 10; level 3, Cha mod +2 -> 25; level 1, Cha mod -2 -> 0; level 1,
+  Cha mod -2 with bonus +3 -> 3; level 1, Cha mod +2 with bonus +3 -> 18; level 1, Cha mod -1 with penalty -2 -> 0.
 - Casters (mage): mana instead of slots. Divine casters: slots.
 - Mage cast cost: mana 1/3/5 by circle AND the same amount of balance. Gains X overload
   (X = casting time in ACTIONS, usually 2; spell duration does not matter) [OWNER, changed].
@@ -1447,7 +1464,11 @@ After everyone acted, in this order [OWNER]:
 - Rage-like buffs show charges left (2/3) and duration; duration ticks with initiative.
 
 #### Comfort [OWNER]
-- Resource burned during play or exchanged for training. Max formula 5 + 5*level, modifiable by class/race/items.
+- Resource burned during play or exchanged for training. [OWNER 2026-12-10, package 61; replaces "Max formula
+  5 + 5*level"] "максимум комфорта 10 (на начало цикла, игрок просто следит, чтобы потратить лишнее)": comfort max =
+  10 (constant training.comfort_max) at every level, still changed by effects "comfort_max" (class/race/items).
+  The exchange rate is unchanged: 1 comfort = 5 + 5 x level training (training.md).
+  Tests: level 1 / 3 / 7 -> max 10; effect +2 -> 12; 13 comfort -> shown red (over max), never blocked.
 - Chip goes red when current > max; player spends it down by the next session (see Over max).
 
 #### Comfort per fight [OWNER, package 38, decision 5; closes Q280]
@@ -1574,6 +1595,16 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   Both thresholds shift by Str MODIFIER (in B). Examples: +2 -> 7.9 / 12.9; -2 -> 3.9 / 8.9; +3 -> 8.9 / 13.9; -1 -> 4.9 / 9.9.
   Above heavy: drag only or drop something (encumbrance icon).
 - Encumbrance effect: dodge bonus to AC capped at +2; Dex gives dodge; speed -10 ft. [package 11 C: the speed -10 ft is computed, combat.md "Size and speed"]
+- HEAVY LOAD [OWNER 2026-12-10, package 61; the old document "Нагрузка": "максимум он может носить до 10+модификатор
+  силы, но тогда он теряет 10 футов скорости, снижает свое максимальное уклонение до 2 и получает штраф доспеха +2"]:
+  above the light threshold up to the maximum ("Нагрузка" of the load display) the character has: Dex + dodge to AC
+  at most +2, speed -10 ft AND the armor check penalty worse by 2 (constant load.heavy_armor_penalty -2; only the
+  skills that take the armor penalty). Until package 61 the dodge cap and the -10 ft started above the maximum
+  only; now they start above the light threshold. Above the maximum (drag only) the same three apply, not twice
+  (assumption, Q441). The heavy load part of the armor penalty is its own part: the reductions of the armor penalty
+  (effect "armor_skill_penalty") reduce the items part only (assumption, Q441). Sources name it "Тяжёлая нагрузка"
+  (skills, speed, the AC cells). Tests: Str 10, 80 L (light max 59) -> speed 20 - 10 = 10, Dex 18 (+4) -> dodge
+  +2, a skill with the armor penalty -2 (with armor -3 -> -5), a skill without it unchanged; 59 L -> no change.
 - Armor slowdown [OWNER, package 12, Q72]: a WORN armor (on the doll, not at 0 HP: the same items as the armor bonus)
   subtracts its speed_penalty_ft from the derived speed. Effect target "armor_slowdown_reduction" (feats, abilities,
   statuses, items): a positive value reduces the slowdown, never below 0 slowdown in total; the value "all" ignores it
@@ -1585,6 +1616,7 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
 
 #### Base (resource for strengthening) [OWNER]
 - Blessings, immaterial and material things at player's home. Start 5 slots, max 10*level.
+  [OWNER 2026-12-10, package 61] "Base slots start 5 (+3 Ranniag)": already so, no change (tested).
 - Item = 1 slot normally, some items/buffs more. "Grey" items take 0 slots.
 - Example: item "Strong" gives +2 Str and takes 10 slots.
 - [OWNER package 45, Q330] "Strong works like this: it occupies X base slots, e.g. 10. It gives the character a bonus,
@@ -2036,6 +2068,8 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
 #### Cycle end button (idea) [OWNER]
 - Button "end of cycle" [OWNER]: adds Attention (1 + levels reached that are multiples of 3: 3, 6, 9... + 1 per drive
   at level 4+) and burns unspent time points (OV); it also drops BP above max (overcap, rest.md) [OWNER, package 8].
+  [OWNER 2026-12-10, package 61] Attention per cycle = 1 + 1 per drive of level 4+ + 1 per 3 levels: checked, the
+  program does exactly this (no change; tests: level 2 -> 1, level 3 -> 2, level 7 with drives 4, 5, 3 -> 5).
   Nothing else. The cycle length is set by the GM (module).
   Example: level 7, two drives at 4+ -> 1 + 2 + 2 = 5.
 - The end of a cycle implies a long rest, but they are separate buttons: one never triggers the other [OWNER].
@@ -2361,7 +2395,8 @@ A spell is: name + damage (if any) + range or AoE (if any) + optional effect (bo
   добавить это в уроне."
 - A damage part (form "Изменить" table "Урон", the catalog card field damage): dice count (a formula, may use level),
   die, "+ кубов" for every "уровней" caster levels, the cap of dice (0 = none), the flat part (a formula), the damage
-  type, the save. Caster level = the character level (Q170). Shown COMPUTED in the row and the hover ("5d6 огонь"),
+  type, the save. Caster level = the character level (Q170); [OWNER 2026-12-10, package 61] pain does NOT lower
+  the caster level: the pain penalty applies to rolls only (checked: no code lowers it; tested). Shown COMPUTED in the row and the hover ("5d6 огонь"),
   no rolls; Empower shows "x150%", Maximize "максимум N".
 - Examples: Fireball 1d6 per level, max 10d6 (level 5 = 5d6, level 12 = 10d6); "+1d6 каждые 2 уровня" = 1 die per 2
   levels; Magic Missile "1d4+1 за ракету, +1 ракета за 2 уровня после 1-го, макс 5" fits the formulas: dice and flat
@@ -2454,6 +2489,18 @@ Mechanical hooks mentioned by the owner (only these are rules, the rest is flavo
 - Derived values (HP, balance, saves, skills) use the CURRENT stat value.
 - Tests: Str 18/18, drain 1 -> 17/18; short rest 1 BP -> 18/18; permanent damage 1 on 18/18 -> 17/17;
   Str 18 with damage 3 (15/18), permanent damage 1 -> 14/17 [OWNER].
+
+#### Ability damage lowers the balance [OWNER 2026-12-10, package 61]
+- The old document "Баланс": "Получение урона по характеристикам снижает баланс - на удвоенное число потерянных
+  характеристик для ability damage и на утроенное для ability drain."
+- Ability damage (the field "damage": the current value only) lowers the CURRENT balance by 2 x the points lost;
+  ability drain = the PERMANENT damage of this file (the field "permanent": max and current) lowers it by 3 x
+  (constants balance.per_ability_damage 2, balance.per_ability_drain 3). Only a rise counts: restoring the points
+  gives no balance back. The balance floors at 0: no pain, no OT (assumption of package 61, Q440; the drain =
+  "permanent" mapping is Q440 too). Where: the sheet editor (command edit_ability), the only place where the window
+  records ability damage; the journal line names the balance lost.
+- Tests: balance 10, damage 1 -> 8 (-2); drain 1 -> 7 (-3); damage 2 + drain 1 at once -> 3; balance 1, damage 1 ->
+  0 (no pain, OT unchanged); damage 3 -> 1 (restore) -> balance unchanged.
 
 ## File: training.md
 
@@ -3066,8 +3113,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | training.base_point_tenths_min | 4 | tenths | attention option 4: minimum per attention |
 | training.spell_min_price | 1 | training | a new spell costs at least this |
 | training.base_max_per_level | 10 | slots | max base slots = this * level |
-| training.comfort_max_base | 5 | comfort | comfort max = base + per_level * level |
-| training.comfort_max_per_level | 5 | comfort | comfort max per level |
+| training.comfort_max | 10 | comfort | comfort max at every level (owner 2026-12-10, package 61); effects comfort_max change it |
 | training.comfort_rate_base | 5 | training | 1 comfort = base + per_level * level training |
 | training.comfort_rate_per_level | 5 | training | comfort rate per level |
 | training.attention_comfort_min | 1.0 | comfort | attention option 2: at least this |
@@ -3102,13 +3148,16 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | load.light_max_l | 59 | L | light load up to this (5.9 B) |
 | load.heavy_max_l | 109 | L | heavy load up to this (10.9 B) |
 | load.l_per_b | 10 | L | L in one B; thresholds shift by Str mod * this |
+| load.heavy_armor_penalty | -2 | penalty | heavy load or above: the armor check penalty of the skills changes by this (owner 2026-12-10, package 61) |
+| balance.per_ability_damage | 2 | balance | 1 point of ability damage lowers the current balance by this (owner 2026-12-10, package 61) |
+| balance.per_ability_drain | 3 | balance | 1 point of ability drain (permanent damage) lowers the current balance by this (owner 2026-12-10, package 61) |
 | morale.scale_min | -10 | scale | morale scale lowest |
 | morale.scale_max | 10 | scale | morale scale highest |
 | pain.hp_step | 3 | HP | 1 pain per this many HP below 0 |
 | size.attack_ac | {"small": 1, "medium": 0, "large": -1} | map | size to attack and AC |
 | size.cmb_cmd | {"small": -1, "medium": 0, "large": 1} | map | size to CMB and CMD |
 | speed.base_ft | 20 | ft | default race speed |
-| speed.encumbrance_ft | -10 | ft | speed change while encumbered (weight) |
+| speed.encumbrance_ft | -10 | ft | speed change under the heavy load or above (weight; package 61: above the light threshold) |
 | ability.mod_base | 10 | score | modifier = (score - base) // divisor |
 | ability.mod_divisor | 2 |  | modifier divisor |
 | bp.cap_divisor | 4 | HP | BP cap = ceil(max HP / this) |
@@ -3116,7 +3165,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | morale.winning_at | 5 | scale | package 58 (defense.md Morale): at this scale or higher the pressure control says 'We are winning!' |
 | morale.divisor | 2 |  | morale bonus = trunc(scale / this) |
 | ac.base | 10 | AC | AC base before layers |
-| ac.encumbrance_dodge_cap | 2 | AC | encumbered: Dex + dodge at most |
+| ac.encumbrance_dodge_cap | 2 | AC | heavy load or above (package 61): Dex + dodge at most |
 | ac.armor_grade_parry | {"none": 0, "light": 2, "medium": 4, "heavy": 6} | map | parry by armor proficiency grade |
 | ac.tower_grade_parry | 2 | AC | parry of the tower shield proficiency grade |
 | ac.odd_level_step | 2 | levels | parry +1 per this many levels from level 3 |
@@ -3152,8 +3201,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | proficiency.shield_need | {"": 1, "light": 1, "heavy": 2, "tower": 3} | map | shield type -> rank needed |
 | proficiency.armor_rank | {"none": 0, "light": 1, "medium": 2, "heavy": 3} | map | armor proficiency grade -> rank |
 | proficiency.armor_need | {"": 1, "light": 1, "medium": 2, "heavy": 3} | map | armor type -> rank needed |
-| spirit.base | 5 | spirit | spirit max = base + per_cha * Cha mod |
-| spirit.per_cha | 5 | spirit | spirit per Cha modifier |
+| spirit.multiplier | 5 | spirit | spirit max = (level + Cha mod) * this (owner 2026-12-10, package 61) |
 | attention.drive_level | 4 | level | a drive at this level or above gives +1 attention |
 | items.broken_defense_divisor | 2 |  | a broken armor / shield bonus is divided by this |
 | attention.level_offset | 0 | levels | levels added for the Attention per cycle only (package 37: a source changes it through const:attention.level_offset) |

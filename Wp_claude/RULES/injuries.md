@@ -10,6 +10,16 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
   * Attention: 1 attention removes max(2, Str modifier) OT [OWNER; 'strength mod' = Str modifier, confirmed by parallel RL wording].
   * Other ways exist (manual).
 - Rules text lives in the wiki: UI should link (small icon) from relevant tabs. [UI wish]
+- [OWNER 2026-12-10, package 61] The program only MONITORS injuries and OT; the ways to remove OT (items, checks)
+  are the player's. The Injuries tab has the button "Правила травм" that opens the owner's rule document
+  (https://docs.google.com/document/d/1l4KyVopdcucCTNUmnr8mIlofrqEBbxVwr96YC7L32Rc) in the browser; the combat tab
+  (document 13IL-AgN3BXbVmu9Q2hTuVMk_ZNSY4KP5vp5E6tUqFN8) and the Inventory tab (document
+  1iAII8E58KHt60JxRPFJuRODnD54aF6-ulrpxFRlkfh0) have the same kind of button. The links are data the owner edits:
+  wp/app/data/rule_links.json (a list: tab -> title -> url), not code.
+- NOT BUILT on purpose [OWNER 2026-12-10, package 61: the player handles it]: restoring the balance by a check or
+  by spirit, self-hypnosis, OT removal by checks or by destroying items, first aid (already in the short rest BP
+  options), alignment / humanity (none; principles are in the drives), a 25-point ability buy (ability prices are
+  the training rules only).
 - Commands [package 15]: add_injury (take an injury: -2 / -5 / -12 OT), remove_ot_comfort(n) (-3 OT per comfort),
   remove_ot_attention(n) (-(max(2, Str mod) + attention course) OT per attention), raise_heal_rating(injury_id)
   (1 attention -> RL + max(2, Str mod) + attention course). OT never below 0; refused without OT, comfort or

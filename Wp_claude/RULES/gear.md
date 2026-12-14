@@ -75,6 +75,7 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
 
 ## Base (resource for strengthening) [OWNER]
 - Blessings, immaterial and material things at player's home. Start 5 slots, max 10*level.
+  [OWNER 2026-12-10, package 61] "Base slots start 5 (+3 Ranniag)": already so, no change (tested).
 - Item = 1 slot normally, some items/buffs more. "Grey" items take 0 slots.
 - Example: item "Strong" gives +2 Str and takes 10 slots.
 - [OWNER package 45, Q330] "Strong works like this: it occupies X base slots, e.g. 10. It gives the character a bonus,
