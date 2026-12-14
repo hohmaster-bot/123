@@ -36,6 +36,8 @@
  "limits": {
   "level": [1, 100],
   "ability:base": [0, 100],
+  "ability:damage": [0, 100],
+  "ability:permanent": [0, 100],
   "base_speed": [0, 1000],
   "hands": [0, 2],
   "quantity": [0, 1000000],
@@ -74,7 +76,7 @@
   "class": {"target": "class", "fields": ["bab", "fort", "ref", "will", "caster", "mana"], "note": "package 51 (owner Q380): the class card, the numbers of the class record (set_class_numbers); BAB and saves only for a class with typed numbers"},
   "sheet": {
    "target": "sheet",
-   "fields": ["name", "ability:base", "level", "size", "base_speed", "training", "trauma", "attention", "comfort_bonus",
+   "fields": ["name", "ability:base", "ability:damage", "ability:permanent", "level", "size", "base_speed", "training", "trauma", "attention", "comfort_bonus",
               "base_slots", "hit_die", "hp_bonus", "balance_bonus", "bp_bonus", "reactions", "ov", "xp_add", "languages"],
    "special": {
     "name": {"command": "set_character_name", "param": "name", "kind": "text"},

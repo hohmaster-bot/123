@@ -6,7 +6,9 @@ name field; a new record without an id gets one made by the program.
 - edit_sheet(**fields): any Character field except the journal and the collections below (numbers, flags, Pools,
   PainProfile, RulesSettings, the slots / resources / save dicts...). The abilities dict must keep the six
   abilities (package 45: refused abilities_incomplete).
-- edit_ability(name, **fields): base / race / bonuses / damage / permanent of one ability.
+- edit_ability(name, **fields): base / race / bonuses / damage / permanent of one ability. Package 61 (owner
+  2026-12-10, RULES/stats.md "Ability damage lowers the balance"): a RISE of damage lowers the current balance by
+  2 x the points, a rise of permanent (the ability drain) by 3 x; the balance floors at 0 (no pain, no OT).
 - edit_rules(**fields): fields of rules_settings.
 - add_entry(collection, record) / edit_entry(collection, oid, **fields) / remove_entry(collection, oid): one record of
   a collection (COLLECTIONS). Effects given here are validated like everywhere (formulas, package 14 C).
@@ -19,6 +21,7 @@ from wp.commands.base import CommandError, command, commit
 from wp.core import formula as fm
 from wp.model import formulas as fx
 from wp.model import ids
+from wp.rules_data import rules as rd
 
 # collection -> id field ("weapon.name" = the id is inside the record)
 COLLECTIONS = {
@@ -102,10 +105,24 @@ def edit_sheet(ch, **fields):
 def edit_ability(ch, name="", **fields):
     if name not in ch.abilities:
         raise CommandError("no ability %r" % (name,), "not_found", values=(name,))
-    ab = _fields(ch.abilities[name], fields)
+    old = ch.abilities[name]
+    ab = _fields(old, fields)
     abilities = dict(ch.abilities)
     abilities[name] = ab
-    return commit(replace(ch, abilities=abilities), "edit_ability", "edit %s" % name)
+    new = replace(ch, abilities=abilities)
+    lost = balance_loss(ch, old, ab)
+    if lost:                           # package 61: ability damage / drain lowers the balance, floor 0
+        new = replace(new, balance_current=max(0, ch.balance_current - lost))
+        gone = ch.balance_current - new.balance_current
+        return commit(new, "edit_ability", "edit %s: balance -%d" % (name, gone), {"balance_lost": gone})
+    return commit(new, "edit_ability", "edit %s" % name)
+
+
+def balance_loss(ch, old, ab):
+    """Package 61 (stats.md): 2 x the damage points gained + 3 x the drain (permanent) points gained; a fall gives
+    nothing back."""
+    return (int(rd.const("balance.per_ability_damage", ch)) * max(0, ab.damage - old.damage)
+            + int(rd.const("balance.per_ability_drain", ch)) * max(0, ab.permanent - old.permanent))
 
 
 @command

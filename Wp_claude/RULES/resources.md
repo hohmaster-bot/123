@@ -38,6 +38,9 @@ Spell Resistance is separate (vs spells, not a damage step).
 - Balance FLOORS at 0 (never negative). Overflow = damage - balance. Pain +1 per hit with overflow > 0
   (also when balance is already 0). Overflow -> trauma points (ОТ). HP always loses the full damage.
 - Example [OWNER]: balance 1, hit 10 -> HP -10, balance 0, overflow 9 -> trauma +9, pain +1.
+- [OWNER 2026-12-10, package 61] Ability damage lowers the current balance by 2 x the points, ability drain by
+  3 x; the balance just floors at 0 there (no pain, no OT; Q440). Details: stats.md "Ability damage lowers the
+  balance".
   Then hits of 1 and 1 (balance not restored): each HP -1, pain +1, trauma +1 -> totals HP -12, pain 3, trauma 11.
 - Damage input: button "take damage" + optional DR/- and Resistance selector (by damage type) applied before the above.
   DR/Resistance come from the sheet's effects. [UI wish]

@@ -17,10 +17,12 @@ from wp.ui.form_table import TableField
 
 
 def label_of(tr, key):
-    """form.field.<key> (a stat field: the stat name), else catalog.field.<key>, else the key."""
+    """form.field.<key> (a stat field: the stat name and form.field.ability_<field>, else form.field.<field>), else
+    catalog.field.<key>, else the key."""
     if key.startswith(forms.ABILITY):
         _, a, f = key.split(":")
-        return "%s (%s)" % (tr("stat." + a), tr("form.field." + f))
+        own = "form.field.ability_" + f        # package 61: the damage / drain words of a stat
+        return "%s (%s)" % (tr("stat." + a), tr(own) if tr(own) != own else tr("form.field." + f))
     for k in ("form.field." + key, "catalog.field." + key):
         if tr(k) != k:
             return tr(k)
