@@ -35,7 +35,7 @@ class AcInput:
     shield: int = 0
     size_mod: int = 0
     max_dex: Optional[int] = None  # armor max Dex, None = no cap
-    overloaded: bool = False
+    overloaded: bool = False           # package 61: the heavy load or above (Dex + dodge capped)
     shield_enabled: bool = True    # UI toggle (also off after an attack with the shield)
     flank_drops_shield: bool = True    # checkbox: in FLANK mode the shield is dropped (attacker "may")
     touch_armor: int = 0           # worn armor bonus to TOUCH AC only (armor layer in TOUCH mode)

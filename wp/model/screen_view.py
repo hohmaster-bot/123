@@ -81,12 +81,13 @@ def shield_side(ch):
     return held[0] if len(set(held)) == 1 else hd.BOTH
 
 
-def cell_lines(ch):
-    """{cell: ((layer, value), ...)} of the melee variant of every AC cell (the number's sources)."""
+def cell_lines(ch, inp=None):
+    """{cell: ((layer, value), ...)} of the melee variant of every AC cell (the number's sources). inp: another
+    AcInput of the character (package 61: the Sources of the heavy load cap compare with the uncapped one)."""
     from wp.core import ac as acm
     from wp.core import ac_zones as acz
     from wp.model import ac_zones_view as zv
-    inp = dv.ac_input(ch)
+    inp = dv.ac_input(ch) if inp is None else inp
     rules = zv.rules(ch)
     shields = zv.shields(ch)
     out = {}

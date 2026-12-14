@@ -54,6 +54,16 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   Both thresholds shift by Str MODIFIER (in B). Examples: +2 -> 7.9 / 12.9; -2 -> 3.9 / 8.9; +3 -> 8.9 / 13.9; -1 -> 4.9 / 9.9.
   Above heavy: drag only or drop something (encumbrance icon).
 - Encumbrance effect: dodge bonus to AC capped at +2; Dex gives dodge; speed -10 ft. [package 11 C: the speed -10 ft is computed, combat.md "Size and speed"]
+- HEAVY LOAD [OWNER 2026-12-10, package 61; the old document "Нагрузка": "максимум он может носить до 10+модификатор
+  силы, но тогда он теряет 10 футов скорости, снижает свое максимальное уклонение до 2 и получает штраф доспеха +2"]:
+  above the light threshold up to the maximum ("Нагрузка" of the load display) the character has: Dex + dodge to AC
+  at most +2, speed -10 ft AND the armor check penalty worse by 2 (constant load.heavy_armor_penalty -2; only the
+  skills that take the armor penalty). Until package 61 the dodge cap and the -10 ft started above the maximum
+  only; now they start above the light threshold. Above the maximum (drag only) the same three apply, not twice
+  (assumption, Q441). The heavy load part of the armor penalty is its own part: the reductions of the armor penalty
+  (effect "armor_skill_penalty") reduce the items part only (assumption, Q441). Sources name it "Тяжёлая нагрузка"
+  (skills, speed, the AC cells). Tests: Str 10, 80 L (light max 59) -> speed 20 - 10 = 10, Dex 18 (+4) -> dodge
+  +2, a skill with the armor penalty -2 (with armor -3 -> -5), a skill without it unchanged; 59 L -> no change.
 - Armor slowdown [OWNER, package 12, Q72]: a WORN armor (on the doll, not at 0 HP: the same items as the armor bonus)
   subtracts its speed_penalty_ft from the derived speed. Effect target "armor_slowdown_reduction" (feats, abilities,
   statuses, items): a positive value reduces the slowdown, never below 0 slowdown in total; the value "all" ignores it

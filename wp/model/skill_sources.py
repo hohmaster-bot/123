@@ -42,8 +42,11 @@ def view(ch, name):
     if s.tier in (sk.ADVANCED, sk.SPECIALIZED):
         rows.append(src.rule_row("skill_tier", sk.ADVANCED_ROLL_BONUS, RULE_FILE))
     if s.armor_penalty_applies:
-        pen = dv.armor_skill_penalty(ch)
+        pen = dv.item_skill_penalty(ch)
         if pen:
             rows.append(src.rule_row("skill_armor", pen, "gear.md"))
+        load = dv.load_skill_penalty(ch)
+        if load:                       # package 61: the heavy load part of the armor penalty is named
+            rows.append(src.rule_row("heavy_load", load, "gear.md"))
     rows += src.effect_rows(ch, bonuses(ch, name))
     return dv.skill_bonus(ch, name), rows

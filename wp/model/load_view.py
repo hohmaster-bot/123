@@ -49,3 +49,9 @@ def load_status(ch):
 
 def overloaded(ch):
     return load_status(ch) == cdv.LOAD_OVER
+
+
+def heavy_load(ch):
+    """Package 61 (owner 2026-12-10, gear.md "Weight"): above the light threshold (the load, up to the maximum, and
+    above it): Dex + dodge at most +2, speed -10 ft, the armor check penalty worse by 2."""
+    return load_status(ch) != cdv.LOAD_LIGHT

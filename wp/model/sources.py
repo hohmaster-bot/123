@@ -260,9 +260,12 @@ def _speed(ch):
     rows = [stored_row("base_speed", ch.base_speed)] + effect_rows(ch, typed_bonuses(ch, bo.SPEED)) + \
         off_rows(ch, "speed")
     rows.append(rule_row("armor_slowdown", -bv.armor_slowdown(ch), "gear.md"))
+    if dv.heavy_load(ch):              # package 61: the heavy load -10 ft is named (gear.md "Weight")
+        from wp.core import derived as cdv
+        rows.append(rule_row("heavy_load", int(cdv.OVERLOAD_SPEED_FT), "gear.md"))
     total = bv.speed(ch)
     over = total - sum(r["value"] for r in rows if r["counted"])
-    if over:                           # overload -10 ft and the speed multiplier (gear.md, rule switch)
+    if over:                           # the speed multiplier (rule switch)
         rows.append(rule_row("speed_other", over, "gear.md"))
     return total, rows
 
@@ -313,6 +316,12 @@ def _ac(ch, cell):
     from wp.model import screen_view as scr
     total = zv.cells(ch)[cell]["full"]
     parts = scr.cell_lines(ch)[cell]
+    load_cap = 0
+    if dv.heavy_load(ch):              # package 61: the heavy load caps Dex + dodge; the cut is its own row
+        from dataclasses import replace
+        free = dict(scr.cell_lines(ch, replace(dv.ac_input(ch), overloaded=False))[cell])
+        load_cap = int(dict(parts).get(bo.DODGE, 0)) - int(free.get(bo.DODGE, 0))
+        parts = tuple((layer, free[layer] if layer == bo.DODGE else value) for layer, value in parts)
     manual = [r for r in ch.source_rows if r.number == sr.AC + cell]
     on_sum = sum(int(r.value) for r in manual if r.on)
     rows = []
@@ -321,6 +330,8 @@ def _ac(ch, cell):
         if v or layer != bo.FLAT:
             rows.append(_row("layer_" + layer, "layer." + layer, RULE, v, derived=True, rule="defense_layers.md"))
     rows += [_row(r.sid, r.name, MANUAL, r.value, on=r.on, manual=True) for r in manual]
+    if load_cap:
+        rows.append(rule_row("heavy_load", load_cap, "gear.md"))
     rows = [rule_row("ac_base", rd.const("ac.base"), "defense.md")] + rows
     diff = total - sum(r["value"] for r in rows if r["counted"])
     if diff:                           # a rule the layers do not name (shown, so the rows add up)

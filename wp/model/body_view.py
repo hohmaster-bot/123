@@ -78,6 +78,7 @@ def armor_slowdown(ch):
 
 def speed(ch):
     """Speed in feet = race base speed + typed bonuses (target "speed": items, abilities, statuses,
-    feats) - armor slowdown + overload -10 ft (gear.md); then * speed_multiplier, rounded down (rule switch, pkg 14 G)."""
-    s = dv.speed(ch.base_speed, dvw.total(ch, bo.SPEED), dvw.overloaded(ch), armor_slowdown(ch))
+    feats) - armor slowdown + heavy load -10 ft (gear.md, package 61: above the light threshold); then *
+    speed_multiplier, rounded down (rule switch, pkg 14 G)."""
+    s = dv.speed(ch.base_speed, dvw.total(ch, bo.SPEED), dvw.heavy_load(ch), armor_slowdown(ch))
     return int(math.floor(s * Fraction(str(ch.rules_settings.speed_multiplier))))

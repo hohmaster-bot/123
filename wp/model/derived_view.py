@@ -26,7 +26,7 @@ from wp.model import sheet_targets as stg
 from wp.model.body_view import (armor_slowdown, is_dead, morale_bonus, pain_penalty,  # noqa: F401
                                 pain_profile, pain_total, size_cmb, size_mod, speed)
 from wp.model.load_view import (WeightView, bag_weight_l, carried_weight_l, condition_tags,  # noqa: F401
-                                in_bag, load_status, overloaded, weight_view)
+                                heavy_load, in_bag, load_status, overloaded, weight_view)
 from wp.model.item_view import (  # noqa: F401  the item part (package 44 P2), re-exported
     picks, works, _equipped, _in_hands, hands_used, item_active, enchant,
     item_tab, item_durability, item_hp_max, item_hp_current, item_state, ItemView, item_view,
@@ -255,7 +255,7 @@ def ac_input(ch, flank_drops_shield=True, shield_enabled=True):
                        natural=max([it.natural for it in eq] or [0]),
                        shield=shield_bonus(ch),
                        size_mod=size_mod(ch), max_dex=min(caps) + stg.value(ch, "max_dex") if caps else None,
-                       overloaded=overloaded(ch), shield_enabled=shield_enabled, touch_armor=touch_armor(ch),
+                       overloaded=heavy_load(ch), shield_enabled=shield_enabled, touch_armor=touch_armor(ch),
                        flank_drops_shield=flank_drops_shield,
                        bonuses=tuple(b for b in all_bonuses(ch) if b.target == bo.AC),
                        blocked=frozenset(blk.blocked_types(ch, bo.AC)))
@@ -280,12 +280,25 @@ def skill(ch, name):
     raise KeyError("no skill %r" % (name,))
 
 
-def armor_skill_penalty(ch):
+def item_skill_penalty(ch):
     """Penalty to Str/Dex skills (gear.md 'Armor'): worn items + shields held in a hand (a shield
     counts as armor, package 8 R4); masterwork -1 smaller, broken doubled (items.skill_penalty)."""
     held = [it for it in _in_hands(ch) if not it.equipped and rec.is_shield(it)]
     pen = sum(itm.skill_penalty(it, picks(ch, it)) for it in _equipped(ch) + held)
     return min(0, pen + stg.value(ch, "armor_skill_penalty")) if pen < 0 else pen
+
+
+LOAD_ARMOR_PENALTY = rd.ref("load.heavy_armor_penalty")
+
+
+def load_skill_penalty(ch):
+    """Package 61 (owner 2026-12-10, gear.md "Weight"): the heavy load makes the armor check penalty worse by 2."""
+    return int(LOAD_ARMOR_PENALTY) if heavy_load(ch) else 0
+
+
+def armor_skill_penalty(ch):
+    """The armor check penalty of the skills that take it: the items part + the heavy load part."""
+    return item_skill_penalty(ch) + load_skill_penalty(ch)
 
 
 def skill_bonus(ch, name):
