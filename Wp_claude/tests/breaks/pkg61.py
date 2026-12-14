@@ -37,7 +37,7 @@ ENTRIES = [
          old="overloaded=heavy_load(ch), shield_enabled", new="overloaded=overloaded(ch), shield_enabled",
          suites=B, rule="gear.md: the heavy load caps Dex + dodge at +2"),
     dict(id="p61-heavy-skill-row", file="wp/model/skill_sources.py",
-         old='            rows.append(src.rule_row("heavy_load", load, "gear.md"))', new="            pass",
+         old='        rows.append(src.rule_row("heavy_load", load, "gear.md"))', new="        pass",   # moved in package 63
          suites=B, rule="Sources of a skill name the heavy load part of the armor penalty"),
     dict(id="p61-heavy-speed-row", file="wp/model/sources.py",
          old='        rows.append(rule_row("heavy_load", int(cdv.OVERLOAD_SPEED_FT), "gear.md"))', new="        pass",

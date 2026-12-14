@@ -22,7 +22,8 @@ ENTRIES = [
          new='        return self.run("end_cycle")', suites=UI,
          rule="owner review 1: Zero initiative runs the zero-initiative tick"),
     dict(id="p35-zero-rows", file="wp/ui/dialog_logic.py",
-         old='    return [r for r in rows if show_all or int(r.get("value", 0)) != 0]', new="    return list(rows)",
+         old='    shown = [r for r in rows if show_all or int(r.get("value", 0)) != 0]',   # moved in package 63
+         new="    shown = list(rows)",
          suites=L + UI, rule="owner review 3: rows of value 0 are hidden by default"),
     dict(id="p35-editor-show-all", file="wp/ui/dialog_logic.py", old="    return True if editor else bool(saved)",
          new="    return bool(saved)", suites=L + UI, rule="owner review 3: in the editor mode show all starts ON"),
