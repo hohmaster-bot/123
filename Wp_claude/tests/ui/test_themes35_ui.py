@@ -68,10 +68,10 @@ def _editor():
     return locked, mine != "dark", live, warn, shipped_dark, s.setting("theme")
 
 
-S.case("t-editor", "owner 16: a shipped theme is locked (copy first), 56 token rows; copy -> an own theme made active; "
+S.case("t-editor", "owner 16: a shipped theme is locked (copy first), 58 token rows (package 62: + stat_good, stat_bad); copy -> an own theme made active; "
        "a colour changes LIVE (the window style has it); text #777777 on white warns (4.48 < 4.5, never refused); the "
        "shipped dark stays untouched; remove the own theme -> back to dark",
-       (("shipped_theme", 56), True, True, True, True, "dark"))(_editor)
+       (("shipped_theme", 58), True, True, True, True, "dark"))(_editor)
 
 
 def _background():

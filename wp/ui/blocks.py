@@ -14,7 +14,8 @@ from wp.panels import registry
 
 PCT_MAX = 100                          # the progress bar runs 0..100 (progress_pct of the experience view)
 NEWLINE = chr(10)                      # one reminder per line in the message box
-SHELL_ROLL_MAX = 1000                  # the roll spin box upper end (the core refuses a roll above the die)
+SHELL_ROLL_MAX = 1000
+STATS_GAP = 4                          # px between the numbers of the stats line (package 62, UI)                  # the roll spin box upper end (the core refuses a roll above the die)
 
 
 class Block(QFrame):
@@ -208,6 +209,10 @@ class IdentityBlock(Block):
         self.level = QLabel()
         for w in (self.name, self.klass, self.level):
             col.addWidget(w)
+        from wp.ui.flow_layout import FlowLayout
+        self.stats_box = FlowLayout(spacing=STATS_GAP)   # package 62: "Sil 11, Lov 10, ..." (wraps when narrow)
+        self.stats = {}
+        col.addLayout(self.stats_box)
         col.addStretch(1)
         row.addWidget(self.portrait)
         row.addLayout(col, 1)
@@ -215,6 +220,7 @@ class IdentityBlock(Block):
         self.box.addStretch(1)
         self._tr = None
         self._sheet = None
+        self.session = None
 
     def retranslate(self, tr):
         super().retranslate(tr)
@@ -224,6 +230,7 @@ class IdentityBlock(Block):
 
     def refresh(self, session):
         super().refresh(session)
+        self.session = session
         self._sheet = session.view("sheet") if session.character is not None else None
         self._show()
 
@@ -235,6 +242,33 @@ class IdentityBlock(Block):
         info = sh.get("class")
         self.klass.setText(getattr(info, "name", "") or sh.get("class_id") or tr("identity.no_class"))
         self.level.setText(tr("identity.level", level=sh["level"]))
+        self._show_stats(tr, sh.get("ability_table") or {})
+
+    def _show_stats(self, tr, table):
+        """Package 62 (owner 2026-12-14): the six CURRENT scores in one line, coloured by their mark (stat_good /
+        stat_bad), the hover = the Sources breakdown, a click = the Sources of that ability."""
+        from wp.app import ability_hits as ah
+        from wp.ui import tab_abilities as tab
+        from wp.ui.resources_block import ClickLabel
+        parts = ah.stats_line(tr, table)
+        for i, (a, text, mark) in enumerate(parts):
+            lab = self.stats.get(a)
+            if lab is None:
+                lab = ClickLabel()
+                lab.clicked.connect(lambda ab=a: tab.open_sources(self.win, ab))
+                self.stats[a] = lab
+                self.stats_box.addWidget(lab)
+            lab.setText(text + ("," if i < len(parts) - 1 else ""))
+            name = tab.mark_name(mark)
+            if lab.objectName() != name:
+                lab.setObjectName(name)
+                lab.style().unpolish(lab)
+                lab.style().polish(lab)
+            lab.setToolTip(tab.tip(tr, self.session, a, table[a]) if self.session is not None else "")
+
+    def stats_text(self):
+        """The stats line as the player reads it (tests)."""
+        return " ".join(self.stats[a].text() for a in self.stats)
 
 
 TYPES = {"experience_strip": ExperienceStrip, "identity": IdentityBlock}

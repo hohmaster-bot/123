@@ -8,7 +8,23 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (1482)
+## Лишние ключи (нигде не нужны) (1546)
+- `ability_hit.balance`
+- `ability_hit.done.damage`
+- `ability_hit.done.drain`
+- `ability_hit.done.restore`
+- `ability_hit.done.undrain`
+- `ability_hit.group.damage`
+- `ability_hit.group.drain`
+- `ability_hit.mark.damage`
+- `ability_hit.mark.drain`
+- `ability_hit.marks`
+- `ability_hit.note`
+- `ability_hit.note_hint`
+- `ability_hit.title.damage`
+- `ability_hit.title.drain`
+- `ability_hit.title.restore`
+- `ability_hit.title.undrain`
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -910,6 +926,10 @@
 - `situational.line`
 - `slot.left_hand`
 - `slot.right_hand`
+- `source.ability_base`
+- `source.ability_damage`
+- `source.ability_drain`
+- `source.ability_race`
 - `source.ac_base`
 - `source.ac_other`
 - `source.armor`
@@ -1045,6 +1065,24 @@
 - `spell_status.self`
 - `spell_status.timer`
 - `spell_status.until_end`
+- `stat_dat.cha`
+- `stat_dat.con`
+- `stat_dat.dex`
+- `stat_dat.int`
+- `stat_dat.str`
+- `stat_dat.wis`
+- `stat_gen.cha`
+- `stat_gen.con`
+- `stat_gen.dex`
+- `stat_gen.int`
+- `stat_gen.str`
+- `stat_gen.wis`
+- `stat_short.cha`
+- `stat_short.con`
+- `stat_short.dex`
+- `stat_short.int`
+- `stat_short.str`
+- `stat_short.wis`
 - `status.aftermath_note`
 - `status_window.ask.apply`
 - `status_window.ask.group`
@@ -1112,6 +1150,7 @@
 - `strip.add`
 - `strip.journal`
 - `strip.remove`
+- `tab.abilities`
 - `tab.base`
 - `tab.catalogs`
 - `tab.class`
@@ -1134,6 +1173,17 @@
 - `tabs.fewer`
 - `tabs.more`
 - `tabs.pin`
+- `tabs_page.abilities.damage`
+- `tabs_page.abilities.damage_hint`
+- `tabs_page.abilities.drain`
+- `tabs_page.abilities.drain_hint`
+- `tabs_page.abilities.empty`
+- `tabs_page.abilities.restore`
+- `tabs_page.abilities.restore_hint`
+- `tabs_page.abilities.row`
+- `tabs_page.abilities.sources`
+- `tabs_page.abilities.sources_hint`
+- `tabs_page.abilities.summary`
 - `tabs_page.base.effects`
 - `tabs_page.base.empty`
 - `tabs_page.base.new_base_item`
@@ -1204,10 +1254,13 @@
 - `tabs_page.class.own_edit`
 - `tabs_page.class.status_edit`
 - `tabs_page.class.toggle`
+- `tabs_page.col.ability`
 - `tabs_page.col.actions`
+- `tabs_page.col.base`
 - `tabs_page.col.base_buff`
 - `tabs_page.col.base_slots`
 - `tabs_page.col.bonus`
+- `tabs_page.col.bonuses`
 - `tabs_page.col.bought`
 - `tabs_page.col.bp_cost`
 - `tabs_page.col.charges`
@@ -1217,6 +1270,8 @@
 - `tabs_page.col.cooldown`
 - `tabs_page.col.cost`
 - `tabs_page.col.damage`
+- `tabs_page.col.drain`
+- `tabs_page.col.drain_source`
 - `tabs_page.col.escape`
 - `tabs_page.col.heal_rating`
 - `tabs_page.col.id`
@@ -1226,6 +1281,7 @@
 - `tabs_page.col.layer`
 - `tabs_page.col.level`
 - `tabs_page.col.limit`
+- `tabs_page.col.mod`
 - `tabs_page.col.mode`
 - `tabs_page.col.module`
 - `tabs_page.col.name`
@@ -1233,6 +1289,7 @@
 - `tabs_page.col.option`
 - `tabs_page.col.permanent`
 - `tabs_page.col.place`
+- `tabs_page.col.points`
 - `tabs_page.col.price`
 - `tabs_page.col.principle`
 - `tabs_page.col.qualification`
@@ -1244,6 +1301,8 @@
 - `tabs_page.col.severity`
 - `tabs_page.col.slot`
 - `tabs_page.col.source`
+- `tabs_page.col.sources`
+- `tabs_page.col.stat`
 - `tabs_page.col.state`
 - `tabs_page.col.taken`
 - `tabs_page.col.text`
@@ -1252,6 +1311,7 @@
 - `tabs_page.col.units`
 - `tabs_page.col.upgrades`
 - `tabs_page.col.weight`
+- `tabs_page.col.when`
 - `tabs_page.col.worn`
 - `tabs_page.collapse`
 - `tabs_page.condition`
@@ -1275,6 +1335,10 @@
 - `tabs_page.feats.fire`
 - `tabs_page.feats.link`
 - `tabs_page.feats.summary`
+- `tabs_page.injuries.drain_none`
+- `tabs_page.injuries.drain_remove`
+- `tabs_page.injuries.drain_remove_hint`
+- `tabs_page.injuries.drain_title`
 - `tabs_page.injuries.effects`
 - `tabs_page.injuries.empty`
 - `tabs_page.injuries.heal`

@@ -340,17 +340,36 @@ class ResourcesBlock(Block):
         if button in ("overload_minus", "overload_plus"):
             return self.run("adjust_value", resource=OVERLOAD, delta=STEP if button == "overload_plus" else -STEP)
         types = tuple(self.view.get("damage_types", ())) if button == "take_damage" else ()
-        dlg = dialogs.AmountDialog(self.win, self.tr, self.tr("resources.button." + button), RES["damage_max"], types)
+        if types:                      # package 62 (owner 2026-12-14): + ability damage / drain, as points
+            from wp.app import ability_hits as ah
+            types += tuple(ah.choices(self.tr))
+        dlg = dialogs.AmountDialog(self.win, self.tr, self.tr("resources.button." + button), RES["damage_max"], types,
+                                   with_note=bool(types))
         dlg.accepted.connect(lambda: self._amount(button, dlg))
         return self._open(dlg)
 
     def _amount(self, button, dlg):
         amount, dtype = dlg.values()
+        from wp.app import ability_hits as ah
+        hit = ah.parse(dtype) if button == "take_damage" else None
+        if hit is not None:            # package 62: points to the ability (edit_ability), never HP
+            return self.ability_hit(hit[1], amount, hit[0], dlg.note_text())
         if button == "take_damage":
             return self.run("take_damage", amount=amount, dtype=dtype)
         if button == "heal":
             return self.run("restore", resource=HP, amount=amount)
         return self.run("damage_to_balance", amount=amount)
+
+    def ability_hit(self, ability, points, kind, note=""):
+        """Package 62: ability damage / drain / restore / undrain through edit_ability; the message names it."""
+        from wp.app import ability_hits as ah
+        if self.session is None or self.session.character is None:
+            return None
+        r = self.session.dispatch("edit_ability", **ah.params(self.session.character, ability, points, kind, note))
+        if not r.ok:
+            return self._result(r)
+        self.say(ah.hit_text(self.tr, r.info))
+        return r
 
     def open_sources(self, rid):
         """The sources of the resource's maximum (package 34)."""

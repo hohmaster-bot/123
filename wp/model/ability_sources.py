@@ -1,0 +1,102 @@
+"""Package 62 (owner 2026-12-14): the Sources of one ability score (the number "ability:<id>" of the Sources window,
+read-only like "skill:<name>") and the stats line / the Abilities tab data.
+
+The score shown is the CURRENT value: base + race + the stored bonuses + the effects aimed at "stat:<id>" (typed
+stacking, sheet_targets.value) - the damage - the drain (Ability.permanent; RULES/stats.md). One row per part, named
+(D-SRC: the item, status, feat ... that gives it); the rows add up to derived_view.ability_current.
+
+mark(ch, name): "bad" when anything lowers the score (damage, drain, a negative bonus or effect), "good" when it has
+only bonuses (a positive stored bonus or effect), "" otherwise. The race part counts as the base (not a bonus).
+A view never raises (GOTCHAS): an unknown ability gives no rows.
+"""
+from wp.core import bonuses as bo
+from wp.model import blocks as blk
+from wp.model import derived_view as dv
+from wp.model import sheet_targets as stg
+
+PREFIX = "ability:"
+RULE_FILE = "stats.md"
+GOOD, BAD = "good", "bad"
+
+
+def known(ch, number):
+    return number.startswith(PREFIX) and number[len(PREFIX):] in ch.abilities
+
+
+def effect_bonuses(ch, name):
+    """The effects aimed at stat:<name> (the same list sheet_targets.value stacks; the stored scores context)."""
+    target = stg.STAT + name
+    if not stg._has(ch, target):
+        return []
+    bs = [b for b in stg.sheet_bonuses(ch, stg.base_context(ch))
+          if b.target == target and b.btype not in bo.AC_ONLY_TYPES and not b.cells]
+    return blk.unblocked(ch, bs, target)
+
+
+def view(ch, name):
+    """(total, rows) of the ability `name`."""
+    from wp.model import sources as src
+    if name not in ch.abilities:
+        return 0, []
+    ab = ch.ability(name)
+    rows = [src.stored_row("ability_base", ab.base)]
+    if ab.race:
+        rows.append(src.stored_row("ability_race", ab.race))
+    for s, v in ab.bonuses:
+        rows.append(src._row("stored:" + str(s), src.source_name(ch, s), src.STORED, v,
+                             record=src._record_kind(ch, s)))
+    rows += src.effect_rows(ch, effect_bonuses(ch, name))
+    if ab.damage:
+        rows.append(src.stored_row("ability_damage", -ab.damage))
+    if ab.permanent:
+        rows.append(src.stored_row("ability_drain", -ab.permanent))
+    return dv.ability_current(ch, name), rows
+
+
+RACE_RECORD = "race"                   # an effect of a race ability counts as the race part (Q443)
+
+
+def _parts(ch, name):
+    """(race part of the effects and stored bonuses, the other bonus values that count)."""
+    from wp.model import sources as src
+    ab = ch.ability(name)
+    race, other = 0, []
+    for s, v in ab.bonuses:
+        if src._record_kind(ch, s) == RACE_RECORD:
+            race += v
+        else:
+            other.append(v)
+    for r in src.effect_rows(ch, effect_bonuses(ch, name)):
+        if not r["counted"]:
+            continue
+        if r.get("record") == RACE_RECORD:
+            race += r["value"]
+        else:
+            other.append(r["value"])
+    return race, other
+
+
+def mark(ch, name):
+    """bad: damage, drain or a penalty (not of the race); good: only bonuses; "" otherwise (Q443: race = base)."""
+    if name not in ch.abilities:
+        return ""
+    ab = ch.ability(name)
+    _race, values = _parts(ch, name)
+    if ab.damage > 0 or ab.permanent > 0 or any(v < 0 for v in values):
+        return BAD
+    return GOOD if any(v > 0 for v in values) else ""
+
+
+def table(ch):
+    """{ability: {current, mod, base, race, bonuses, damage, drain, mark}} (the stats line and the Abilities tab);
+    base + race + bonuses - damage - drain = current."""
+    out = {}
+    for a in ch.abilities:
+        ab = ch.ability(a)
+        cur = dv.ability_current(ch, a)
+        race = ab.race + _parts(ch, a)[0]
+        bonus = cur - ab.base - race + ab.damage + ab.permanent      # the other stored bonuses and effects
+        out[a] = {"current": int(cur), "mod": int(dv.ability_mod(ch, a)), "base": int(ab.base), "race": int(race),
+                  "bonuses": int(bonus), "damage": int(ab.damage), "drain": int(ab.permanent), "mark": mark(ch, a),
+                  "drain_notes": tuple(ab.drain_notes)}
+    return out

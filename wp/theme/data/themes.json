@@ -66,7 +66,9 @@
     "block_border_edit": "#5b9bd5",
     "hidden_mark": "#e0a800",
     "hint_background": "#2b3a4a",
-    "background_overlay": "#1b1d21cc"
+    "background_overlay": "#1b1d21cc",
+    "stat_good": "#86cfa3",
+    "stat_bad": "#ec8c86"
    },
    "fonts": {
     "family": "Segoe UI",
@@ -141,7 +143,9 @@
     "block_border_edit": "#3a6ea5",
     "hidden_mark": "#a86f00",
     "hint_background": "#e4edf7",
-    "background_overlay": "#f4f4f2cc"
+    "background_overlay": "#f4f4f2cc",
+    "stat_good": "#2f7d50",
+    "stat_bad": "#b2453b"
    },
    "fonts": {
     "family": "Segoe UI",
@@ -216,7 +220,9 @@
     "block_border_edit": "#7f9fbf",
     "hidden_mark": "#c7a86a",
     "hint_background": "#3a4654",
-    "background_overlay": "#2b313acc"
+    "background_overlay": "#2b313acc",
+    "stat_good": "#a3cbb4",
+    "stat_bad": "#dc9a94"
    },
    "fonts": {
     "family": "Segoe UI",

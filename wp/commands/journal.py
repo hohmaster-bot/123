@@ -74,6 +74,11 @@ def short(v, depth=0):
 _AT = contextvars.ContextVar("journal_at", default="")
 
 
+def current_stamp():
+    """The time stamp of the command running now ("" outside a Session; package 62: the drain entries)."""
+    return _AT.get()
+
+
 @contextlib.contextmanager
 def stamped(at):
     """Journal lines written inside get the time stamp `at` (the Session clock; package 27 E)."""

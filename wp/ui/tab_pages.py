@@ -16,6 +16,8 @@ from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import FlowLayout, fit_columns
 
 SEVERITIES = ("light", "medium", "heavy")
+DRAIN_COLS = ("stat", "points", "when", "drain_source")      # package 62: the drain section of the Injuries tab
+DRAIN_TABLE_H = 140                    # px, the drain table height (UI)
 
 
 REMOVE = "remove_taken"                # package 40 P4 (decision 5): the editor-mode Remove button
@@ -195,6 +197,56 @@ class InjuriesPage(Page):
         self.extra.addWidget(self.severity)
         self.extra.addStretch(1)
         self.table.itemSelectionChanged.connect(self.heal_hint)
+        self._drain_section()
+
+    def _drain_section(self):
+        """Package 62 (owner 2026-12-14): "Ability drain": one row per drained ability (ability, points, when, the
+        text the player typed) and "Remove drain..." (points back to the max and the current; no balance back)."""
+        self.dialog = None
+        self.drain_title = QLabel()
+        self.drain_title.setObjectName("block_title")
+        self.drains = QTableWidget(0, len(DRAIN_COLS))
+        self.drains.verticalHeader().setVisible(False)
+        self.drains.setSelectionBehavior(QTableWidget.SelectRows)
+        self.drains.setSelectionMode(QTableWidget.SingleSelection)
+        self.drains.setMaximumHeight(DRAIN_TABLE_H)
+        self.drain_button = QPushButton()
+        self.drain_button.setObjectName("small")
+        self.drain_button.clicked.connect(self.remove_drain)
+        lay = self.layout()
+        lay.addWidget(self.drain_title)
+        lay.addWidget(self.drains)
+        row = QHBoxLayout()
+        row.addWidget(self.drain_button)
+        row.addStretch(1)
+        lay.addLayout(row)
+        self.drain_rows = []
+
+    def show_drains(self, tr, v):
+        self.drain_title.setText(tr("tabs_page.injuries.drain_title"))
+        self.drains.setHorizontalHeaderLabels([tr("tabs_page.col." + c) for c in DRAIN_COLS])
+        self.drain_rows = list(v.get("drains", ()))
+        self.drains.setRowCount(len(self.drain_rows))
+        from wp.app import ability_hits as ah
+        for i, (a, n, at, text) in enumerate(self.drain_rows):
+            for c, val in enumerate((tr("stat." + a), n, ah.when_text(at) or "-", text or "-")):
+                it = QTableWidgetItem(str(val))
+                it.setFlags(it.flags() & ~Qt.ItemIsEditable)
+                self.drains.setItem(i, c, it)
+        fit_columns(self.drains)
+        self.drains.setVisible(bool(self.drain_rows))
+        self.drain_button.setText(tr("tabs_page.injuries.drain_remove"))
+        self.drain_button.setToolTip(tr("tabs_page.injuries.drain_remove_hint"))
+        self.drain_button.setEnabled(bool(self.drain_rows))
+        self.drain_title.setToolTip(tr("tabs_page.injuries.drain_none") if not self.drain_rows else "")
+
+    def remove_drain(self):
+        from wp.app import ability_hits as ah
+        from wp.ui import tab_abilities as tab
+        r = self.drains.currentRow()
+        ability = self.drain_rows[r][0] if 0 <= r < len(self.drain_rows) else (
+            self.drain_rows[0][0] if self.drain_rows else None)
+        return tab.open_hit(self, ah.UNDRAIN, ability)
 
     def heal_hint(self):
         """Package 58 (GP21, RULES/injuries.md "Healing rating"): the heal button only with a row; its hover names the
@@ -220,6 +272,7 @@ class InjuriesPage(Page):
         self.fill(rows, [(sev_text.get(name, name), sev_text.get(sev, sev), heal, yes(tr, perm),
                           charges) for _jid, name, sev, heal, perm, charges in rows])
         self.heal_hint()
+        self.show_drains(tr, v)
 
     def act(self, key):
         if key == "effects":

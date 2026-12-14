@@ -245,8 +245,15 @@
       "FLARE": "WCAG 2 relative luminance / contrast formula (not a game rule)",
       "HEX": "WCAG 2 relative luminance / contrast formula (not a game rule)"
     },
+    "wp/ui/tab_abilities.py": {
+      "MAX_POINTS": "the spin box upper end of one ability hit (UI, not a rule)"
+    },
+    "wp/ui/tab_pages.py": {
+      "DRAIN_TABLE_H": "px, the drain table height of the Injuries tab (UI, not a rule)"
+    },
     "wp/ui/blocks.py": {
       "PCT_MAX": "the progress bar range 0..100 (UI, not a rule)",
+      "STATS_GAP": "px between the numbers of the stats line (UI, not a rule)",
       "NEWLINE": "chr(10): one reminder per line (UI, not a rule)",
       "SHELL_ROLL_MAX": "the roll spin box upper end; the core checks the die (UI, not a rule)"
     },

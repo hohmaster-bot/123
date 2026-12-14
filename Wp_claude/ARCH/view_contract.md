@@ -281,6 +281,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - refreshes on its topic `injuries` and on the commands that refresh every panel
 - returns: map
 - window: ui/tab_pages.py
+- `drains`: tuple[]
 - `injuries`: tuple[Injury]
 - `trauma`: int
 - commands:
@@ -750,7 +751,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: no
 - refreshes on its topic `sheet` and on the commands that refresh every panel
 - returns: map
-- window: ui/blocks.py, ui/screen_blocks.py, ui/tab_pages2.py
+- window: ui/blocks.py, ui/screen_blocks.py, ui/tab_abilities.py, ui/tab_pages2.py
 - fields no window reads: `bab_override`, `save_override`, `switches`
 - `abilities`: map
   - `cha`: tuple[int]
@@ -759,6 +760,13 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `int`: tuple[int]
   - `str`: tuple[int]
   - `wis`: tuple[int]
+- `ability_table`: map
+  - `cha`: map
+  - `con`: map
+  - `dex`: map
+  - `int`: map
+  - `str`: map
+  - `wis`: map
 - `attack_melee`: map
   - `lines`: tuple[tuple[int|str]]
   - `source`: str

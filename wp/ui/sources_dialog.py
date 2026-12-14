@@ -106,6 +106,8 @@ class SourcesDialog(SizedDialog, QDialog):
         if n.startswith("skill:"):              # package 58 (GP24): the bonus of one skill, by its name
             return tr("sources.skill", name=tl.skill_name(tr, n[len("skill:"):]))
         head, _sep, rest = n.partition(":")
+        if head == "ability":                   # package 62: one ability score
+            return tr("stat." + rest)
         if head == "pool":
             p = next((x for x in ch.pools if x.pid == rest), None) if ch is not None else None
             return (p.name if p is not None and p.name else rest)

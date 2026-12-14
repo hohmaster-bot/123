@@ -34,6 +34,9 @@ S.case("d-pinned", "owner review 5: 13 tabs pinned to 2 rows -> 7 + 6; 3 rows ->
        "rows -> 3 rows of one", ([7, 6], [5, 5, 3], [], [1, 1, 1]))(
     lambda: ([len(r) for r in dl.pinned_rows(13, 2)], [len(r) for r in dl.pinned_rows(13, 3)], dl.pinned_rows(13, 0),
              [len(r) for r in dl.pinned_rows(3, 5)]))
+S.case("d-pinned-exact", "package 62 (button sweep): 16 tabs pinned to 5 rows -> exactly 5 rows (4 + 3 + 3 + 3 + 3), "
+       "every tab once", ([4, 3, 3, 3, 3], list(range(16))))(
+    lambda: ([len(r) for r in dl.pinned_rows(16, 5)], [i for r in dl.pinned_rows(16, 5) for i in r]))
 
 DEF = {"cells": {"2": {"variants": ({"id": "melee", "label": "ac_variant.melee", "ac": 13},
                                     {"id": "melee_parry", "label": "ac_variant.melee_parry", "ac": 14})}}}

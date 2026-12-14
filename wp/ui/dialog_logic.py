@@ -8,7 +8,6 @@ fit_size(content, saved, screen) -> (w, h) of a dialog: the size the owner dragg
 flow_rows(widths, avail, gap) -> rows of item indexes: the items flow onto further rows when the width is short.
 pinned_rows(count, rows) -> rows of item indexes for a pinned tab bar: exactly `rows` rows (0 = automatic).
 """
-import math
 
 
 def visible_rows(rows, show_all):
@@ -40,7 +39,19 @@ def flow_rows(widths, avail, gap):
 
 
 def pinned_rows(count, rows):
+    """Full rows first (13 in 3 -> 5 + 5 + 3, owner review 5); when that gives fewer rows than pinned, the rows are
+    balanced so the number is exact (package 62: 16 tabs pinned to 5 rows were 4 rows of 4)."""
     if rows <= 0 or count <= 0:
         return []
-    per = int(math.ceil(count / float(min(rows, count))))
-    return [list(range(i, min(count, i + per))) for i in range(0, count, per)]
+    n = min(rows, count)
+    per = -(-count // n)
+    full = [list(range(i, min(count, i + per))) for i in range(0, count, per)]
+    if len(full) == n:
+        return full
+    per, extra = divmod(count, n)
+    out, i = [], 0
+    for r in range(n):
+        size = per + (1 if r < extra else 0)
+        out.append(list(range(i, i + size)))
+        i += size
+    return out

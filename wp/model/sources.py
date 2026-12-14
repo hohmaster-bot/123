@@ -42,6 +42,9 @@ def known(ch, number):
     from wp.model import skill_sources
     if number.startswith(skill_sources.PREFIX):      # package 58 (GP24): the bonus of one skill
         return skill_sources.known(ch, number)
+    from wp.model import ability_sources
+    if number.startswith(ability_sources.PREFIX):    # package 62: one ability score
+        return ability_sources.known(ch, number)
     return number.startswith(sr.CONST)      # package 37: any name (an unknown one gives a warning, never a raise)
 
 
@@ -416,6 +419,11 @@ def view(ch, number):
     from wp.model import skill_sources
     if number.startswith(skill_sources.PREFIX):      # package 58 (GP24): read-only, no manual rows
         total, rows = skill_sources.view(ch, number[len(skill_sources.PREFIX):])
+        return {"number": number, "total": int(total), "rows": tuple(rows), "target": "", "editable_target": False,
+                "effects_only": False}
+    from wp.model import ability_sources
+    if number.startswith(ability_sources.PREFIX):    # package 62: read-only, no manual rows
+        total, rows = ability_sources.view(ch, number[len(ability_sources.PREFIX):])
         return {"number": number, "total": int(total), "rows": tuple(rows), "target": "", "editable_target": False,
                 "effects_only": False}
     if number.startswith(sr.POOL):

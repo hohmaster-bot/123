@@ -49,6 +49,7 @@
   "spells",
   "race",
   "class",
+  "abilities",
   "injuries",
   "drives",
   "narrative",
@@ -74,6 +75,7 @@
   "race",
   "spells",
   "class",
+  "abilities",
   "doll",
   "base"
  ],

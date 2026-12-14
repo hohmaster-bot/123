@@ -57,7 +57,9 @@
   "block_border_edit",
   "hidden_mark",
   "hint_background",
-  "background_overlay"
+  "background_overlay",
+  "stat_good",
+  "stat_bad"
  ],
  "fonts": {
   "family": "string",

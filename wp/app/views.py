@@ -233,7 +233,12 @@ def sheet(ch, session=None):
             "bab_override": ch.bab_override, "save_override": dict(ch.save_override),
             "feats": _feat_rows(ch), "attack_melee": _attack(ch, "melee"), "attack_ranged": _attack(ch, "ranged"),
             "class": ch.class_info, "name": (ch.name or (session.name if session is not None else "")), "moves": _moves(ch),
-            "switches": _switches(ch)}
+            "switches": _switches(ch), "ability_table": _ability_table(ch)}
+
+
+def _ability_table(ch):
+    from wp.model import ability_sources            # package 62: the stats line and the Abilities tab
+    return ability_sources.table(ch)
 
 
 def trainings(ch, session=None):
@@ -333,7 +338,10 @@ def spells(ch, session=None):
 
 
 def injuries(ch, session=None):
-    return {"injuries": ch.injuries, "trauma": ch.trauma}
+    """Package 62: + drains, one row per drained ability (ability, points, last when, the texts the player typed)."""
+    drains = tuple((a, ab.permanent, (ab.drain_notes[-1][0] if ab.drain_notes else ""),
+                    "; ".join(text for _at, _n, text in ab.drain_notes if text)) for a, ab in ch.abilities.items() if ab.permanent)
+    return {"injuries": ch.injuries, "trauma": ch.trauma, "drains": drains}
 
 
 def editor(ch, session=None):

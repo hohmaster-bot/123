@@ -90,8 +90,11 @@ class JournalPage(QWidget):
         self.redo_button.setEnabled(s.can_redo())
         self.lines = sl.journal_lines(self.source(), self.kinds[max(0, self.kind.currentIndex())], self.text.text())
         self.list.clear()
+        from wp.app import ability_hits as ah
         for e in self.lines:
-            self.list.addItem("%s  [%s]  %s" % (e.at or "-", self._tr("journal.kind." + e.kind), sl.line_text(e)))
+            hit = ah.hit_text(self._tr, e.result)      # package 62: an ability damage / drain line in words
+            text = ("%d. %s" % (e.seq, hit)) if hit else sl.line_text(e)
+            self.list.addItem("%s  [%s]  %s" % (e.at or "-", self._tr("journal.kind." + e.kind), text))
 
     # ------------------------------------------------------------ actions (Session only)
     def set_mode(self, index):

@@ -124,13 +124,15 @@ def _damage():
     dlg.accept()
     v = res(s)
     e = s.character.log[-1]
-    return (dlg.kind.count(), cur(s, "hp"), v["temp_hp"], cur(s, "balance"), v["ot"], v["pain"], e.command,
+    types = [dlg.kind.itemData(i) for i in range(dlg.kind.count())]     # package 62: + 12 ability entries
+    plain = [t for t in types if not str(t).startswith(("ability_damage:", "ability_drain:"))]
+    return ((len(plain), len(types) - len(plain)), cur(s, "hp"), v["temp_hp"], cur(s, "balance"), v["ot"], v["pain"], e.command,
             e.params.get("dtype"))
 
 
-S.case("r-damage", "resources.md: Take damage 6 fire (12 types): temp 4 absorbs 4, HP 11 - 2 = 9, balance 0 floors, "
+S.case("r-damage", "resources.md: Take damage 6 fire (12 types + package 62: 6 ability damage + 6 drain): temp 4 absorbs 4, HP 11 - 2 = 9, balance 0 floors, "
        "overflow 2 -> OT 1 + 2 = 3, pain 1 + 1 = 2; the journal keeps the type fire",
-       (12, 9, 0, 0, 3, 2, "take_damage", "fire"))(_damage)
+       ((12, 12), 9, 0, 0, 3, 2, "take_damage", "fire"))(_damage)
 
 
 def _balance():

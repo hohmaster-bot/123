@@ -102,20 +102,58 @@ def edit_sheet(ch, **fields):
 
 
 @command
-def edit_ability(ch, name="", **fields):
+def edit_ability(ch, name="", note="", **fields):
     if name not in ch.abilities:
         raise CommandError("no ability %r" % (name,), "not_found", values=(name,))
     old = ch.abilities[name]
     ab = _fields(old, fields)
+    if "drain_notes" not in fields:    # package 62: the drain entries follow `permanent` (the Injuries tab rows)
+        ab = replace(ab, drain_notes=drain_notes(old, ab, note))
     abilities = dict(ch.abilities)
     abilities[name] = ab
     new = replace(ch, abilities=abilities)
+    info = hit_info(name, old, ab, new)
     lost = balance_loss(ch, old, ab)
     if lost:                           # package 61: ability damage / drain lowers the balance, floor 0
         new = replace(new, balance_current=max(0, ch.balance_current - lost))
-        gone = ch.balance_current - new.balance_current
-        return commit(new, "edit_ability", "edit %s: balance -%d" % (name, gone), {"balance_lost": gone})
-    return commit(new, "edit_ability", "edit %s" % name)
+        info["balance_lost"] = ch.balance_current - new.balance_current
+    return commit(new, "edit_ability", "edit %s" % name, info)
+
+
+HITS = ("damage", "restore", "drain", "undrain")      # package 62: what one ability change was (journal, message)
+DAMAGE_HIT, RESTORE_HIT, DRAIN_HIT, UNDRAIN_HIT = HITS
+
+
+def hit_info(name, old, ab, new):
+    """Package 62 (owner 2026-12-14): {hit, ability, points, current, max} when only the damage or only the drain
+    changed (the play buttons and the sheet editor alike); {} for any other edit. current / max = the shown score
+    (with the effects, derived_view.ability_current) and that score without the damage."""
+    from wp.model import derived_view as dv
+    dd, dp = ab.damage - old.damage, ab.permanent - old.permanent
+    if (dd and dp) or not (dd or dp):
+        return {}
+    hit = (DAMAGE_HIT if dd > 0 else RESTORE_HIT) if dd else (DRAIN_HIT if dp > 0 else UNDRAIN_HIT)
+    cur = int(dv.ability_current(new, name))
+    return {"hit": hit, "ability": name, "points": abs(dd or dp), "current": cur, "max": cur + ab.damage}
+
+
+def drain_notes(old, ab, note=""):
+    """Package 62: a rise of `permanent` adds (when, points, text); a fall drops the oldest points first."""
+    from wp.commands import journal
+    notes = [list(n) for n in old.drain_notes]
+    gained = ab.permanent - old.permanent
+    if gained > 0:
+        notes.append([journal.current_stamp(), gained, str(note or "")])
+    left = max(0, -gained)
+    while left and notes:
+        take = min(left, int(notes[0][1]))
+        notes[0][1] = int(notes[0][1]) - take
+        left -= take
+        if notes[0][1] <= 0:
+            notes.pop(0)
+    if ab.permanent <= 0:
+        notes = []
+    return tuple((str(a), int(p), str(t)) for a, p, t in notes)
 
 
 def balance_loss(ch, old, ab):

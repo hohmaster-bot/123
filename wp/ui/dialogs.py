@@ -54,7 +54,10 @@ class EditPopup(_Base):
 
 
 class AmountDialog(_Base):
-    def __init__(self, parent, tr, title, maximum, types=()):
+    """An amount (and a damage type). types: ids (label tr("damage.<id>")) or (id, label) pairs (package 62: the
+    ability damage / drain groups); with_note: the optional text "what did it" (kept with an ability drain)."""
+
+    def __init__(self, parent, tr, title, maximum, types=(), with_note=False):
         super().__init__(parent, title, tr)
         self.amount = QSpinBox()
         self.amount.setRange(0, int(maximum))
@@ -63,12 +66,28 @@ class AmountDialog(_Base):
         if types:
             self.kind = QComboBox()
             for t in types:
-                self.kind.addItem(tr("damage." + t), t)
+                tid, label = t if isinstance(t, (tuple, list)) else (t, tr("damage." + t))
+                self.kind.addItem(label, tid)
             self.form.addRow(tr("resources.damage_type"), self.kind)
+        self.note = None
+        if with_note:
+            self.note = QLineEdit()
+            self.note.setPlaceholderText(tr("ability_hit.note_hint"))
+            self.form.addRow(tr("ability_hit.note"), self.note)
         self.setup_size(parent, "amount")
 
     def values(self):
         return int(self.amount.value()), (self.kind.currentData() if self.kind is not None else None)
+
+    def note_text(self):
+        return self.note.text().strip() if self.note is not None else ""
+
+    def choose(self, tid):
+        """Select the type `tid` (tests and the Abilities tab buttons)."""
+        if self.kind is not None:
+            i = self.kind.findData(tid)
+            if i >= 0:
+                self.kind.setCurrentIndex(i)
 
 
 class RollDialog(_Base):

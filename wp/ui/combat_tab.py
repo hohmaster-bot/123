@@ -39,7 +39,8 @@ PAGES = {"journal": ("wp.ui.tab_journal", "JournalPage"), "settings": ("wp.ui.ta
          "feats": ("wp.ui.tab_pages2", "FeatsPage"), "catalogs": ("wp.ui.tab_catalogs", "CatalogsPage"),
          "narrative": ("wp.ui.tab_narrative", "NarrativePage"), "race": ("wp.ui.tab_race", "RacePage"),
          "spells": ("wp.ui.tab_spells", "SpellsPage"), "doll": ("wp.ui.tab_gear", "DollPage"),
-         "base": ("wp.ui.tab_gear", "BasePage"), "class": ("wp.ui.tab_class", "ClassPage")}
+         "base": ("wp.ui.tab_gear", "BasePage"), "class": ("wp.ui.tab_class", "ClassPage"),
+         "abilities": ("wp.ui.tab_abilities", "AbilitiesPage")}       # package 62
 STEP = 1                               # a square click spends / returns one action / reaction
 BUTTONS = ("combat", "zero", "cycle", "mission")  # package 35: "zero" = Zero initiative (the tick); package 47: the
                                                  # end of mission (gear wear; shown only where the rule set has it)

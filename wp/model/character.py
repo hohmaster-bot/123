@@ -41,6 +41,9 @@ class Ability:
     bonuses: Tuple[Tuple[str, int], ...] = ()   # (source, value): items, quirks...
     damage: int = 0
     permanent: int = 0
+    # package 62 (owner 2026-12-14): the drain (permanent) entries for the Injuries tab: (when, points, the text the
+    # player typed); the sum is `permanent`, a lowered permanent drops the oldest points first
+    drain_notes: Tuple[Tuple[str, int, str], ...] = ()
 
     @property
     def score_max(self):
