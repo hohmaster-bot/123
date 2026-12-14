@@ -1,7 +1,7 @@
 """Package 61 part 3 (owner answers 2026-12-10, numbers by hand from RULES):
 - answer 7 (stats.md "Ability damage lowers the balance"): ability damage lowers the current balance by 2 x the
-  points, the drain (the permanent damage) by 3 x; the balance floors at 0 (no pain, no OT, Q440): balance 10,
-  damage 1 -> 8; drain 1 -> 7; damage 2 + drain 1 in one edit -> 3; balance 1, damage 1 -> 0, pain and OT unchanged;
+  points, the drain (the permanent damage) by 3 x (package 63: the overflow -> OT and +1 pain): balance 10,
+  damage 1 -> 8; drain 1 -> 7; damage 2 + drain 1 in one edit -> 3; balance 1, damage 1 -> 0, OT 1, pain 1;
   damage 3 -> 1 (a restore) -> the balance unchanged; through the sheet editor form (the window path) too.
 - answer 8 (spells.md "Caster level = the character level"): pain does not lower the caster level: level 5, pain 6 ->
   the spell damage level 5, 5d6 (dice_count "level"), the roll modifier carries the pain penalty only; the formula
@@ -53,7 +53,7 @@ S.case("drain-1", "stats.md: balance 10, ability drain (permanent) 1 -> 7 (-3)",
     lambda: (lambda c: (c.balance_current, c.abilities["str"].permanent))(edit(hero(), permanent=1)))
 S.case("both", "stats.md: damage 2 and drain 1 in one edit: 10 - 4 - 3 -> 3", 3)(
     lambda: edit(hero(), damage=2, permanent=1).balance_current)
-S.case("floor", "stats.md (Q440): balance 1, damage 1 -> 0; no pain, OT unchanged", (0, 0, 0))(
+S.case("floor", "stats.md (Q440 changed, package 63): balance 1, damage 1 (needs 2) -> 0, OT 1, pain 1", (0, 1, 1))(
     lambda: (lambda c: (c.balance_current, dv.pain_total(c), c.trauma))(edit(hero(1), damage=1)))
 S.case("restore", "stats.md: damage 3 -> 1 (restored) gives no balance back", 4)(
     lambda: edit(edit(hero(), damage=3), damage=1).balance_current)

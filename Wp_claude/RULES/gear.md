@@ -60,10 +60,16 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   at most +2, speed -10 ft AND the armor check penalty worse by 2 (constant load.heavy_armor_penalty -2; only the
   skills that take the armor penalty). Until package 61 the dodge cap and the -10 ft started above the maximum
   only; now they start above the light threshold. Above the maximum (drag only) the same three apply, not twice
-  (assumption, Q441). The heavy load part of the armor penalty is its own part: the reductions of the armor penalty
-  (effect "armor_skill_penalty") reduce the items part only (assumption, Q441). Sources name it "Тяжёлая нагрузка"
+  (package 61; kept, Q441 closed in package 63). The heavy load part of the armor penalty is its own part: the reductions of the armor penalty
+  (effect "armor_skill_penalty") reduce the items part only (package 61; kept, Q441 closed in package 63). Sources name it "Тяжёлая нагрузка"
   (skills, speed, the AC cells). Tests: Str 10, 80 L (light max 59) -> speed 20 - 10 = 10, Dex 18 (+4) -> dodge
   +2, a skill with the armor penalty -2 (with armor -3 -> -5), a skill without it unchanged; 59 L -> no change.
+- [OWNER 2026-12-14, package 63, Q441 changed] The heavy load armor check penalty (-2) applies ONLY to the skills
+  based on Сил and Лов: not to every skill that takes the armor penalty, not to crafting, not to the skills of the
+  other abilities. The dodge cap +2 and the -10 ft stay. The items part of the armor penalty is unchanged (the
+  skills that take it). A Сил / Лов skill gets the -2 by its ability alone (the shipped Сил / Лов skills all take
+  the armor penalty, so both readings give the same numbers; assumption Q451). Tests: heavy load, no armor: Атлетика
+  (Сил; the owner's "Climb", the climbing skill of this list) -2, Акробатика (Лов) -2, Восприятие (Муд) 0.
 - Armor slowdown [OWNER, package 12, Q72]: a WORN armor (on the doll, not at 0 HP: the same items as the armor bonus)
   subtracts its speed_penalty_ft from the derived speed. Effect target "armor_slowdown_reduction" (feats, abilities,
   statuses, items): a positive value reduces the slowdown, never below 0 slowdown in total; the value "all" ignores it

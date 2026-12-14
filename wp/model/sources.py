@@ -305,7 +305,8 @@ def _pain(ch):
 # package 59 (GP43): the pain entries the engine writes, by their i18n key (never the English text)
 PAIN_SOURCES = {"balance overflow": "source.pain_overflow", "balance damage overflow": "source.pain_overflow",
                 "tick: balance overflow": "source.pain_tick_overflow", "HP cost overflow": "source.pain_hp_cost",
-                "spell: balance short": "source.pain_spell_balance"}
+                "spell: balance short": "source.pain_spell_balance",
+                "ability damage overflow": "source.pain_ability"}
 
 
 def _morale(ch):

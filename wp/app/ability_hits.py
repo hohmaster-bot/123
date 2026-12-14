@@ -56,7 +56,9 @@ def hit_text(tr, info):
     text = tr("ability_hit.done." + hit, dat=tr("stat_dat." + a), gen=tr("stat_gen." + a), stat=tr("stat." + a),
               n=int(info.get("points", 0)), cur=int(info.get("current", 0)), max=int(info.get("max", 0)))
     lost = int(info.get("balance_lost", 0) or 0)
-    return text + (tr("ability_hit.balance", n=lost) if lost else "")
+    text += tr("ability_hit.balance", n=lost) if lost else ""
+    over = int(info.get("trauma_added", 0) or 0)     # package 63 (Q440 changed): the overflow -> OT and pain
+    return text + (tr("ability_hit.overflow", n=over, pain=int(info.get("pain_added", 0) or 0)) if over else "")
 
 
 def stats_line(tr, table):

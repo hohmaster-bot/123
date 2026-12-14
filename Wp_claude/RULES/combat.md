@@ -134,6 +134,8 @@
 ## Maneuvers
 - CMB / CMD / SR (SR not added yet, trait of race/class/feat).
 - CMD does NOT follow AC rules. CMB gets weapon-group bonuses and others.
+- [OWNER 2026-12-14, package 63, Q439 closed: "keep as built"] The old document ББМ = ББА + Сил and БЗМ = 10 + ББА +
+  Сил + Лов has no size; the program adds the size (and Finesse) as RULES say: RULES win, no change.
 - Attack and CMB can use Dex instead of Str via option on the Attack/CMB or settings ("has finesse"):
   then the better of Str/Dex is used.
 - Size (small/medium/large) affects attack, CMB, CMD.

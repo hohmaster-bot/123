@@ -131,6 +131,16 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
 - Decision 7 (Q367, owner "да"): the worn armor AC bonus is the formula variable armor_ac; Бункерная защита shows the
   number "максимум скопленных временных хитов" = 2 * armor_ac (armor 4 -> 8).
 
+## Owner answers [OWNER 2026-12-14, package 63] (QUESTIONS_RC.md: "keep as built", the owner did not object)
+- Q368: the mark «магического поля» drops when the overload reaches 0 at the zero initiative tick (or by «Стабильная
+  магия»); typing the overload 0 by hand does not drop it. Kept as built.
+- Q369: the one-shot wizard abilities whose effect is on another creature (Взрыв барьера, Подавление боли, Дождь
+  магии, Старение): the button drops the mark only; the effect on the ally / enemy stays text. Kept as built.
+- Q371: the 10 tower bonuses are shipped base items; only the numbers the sheet has are effects (Лаборатория,
+  Серебряная и Золотая магия); the rest are names / text. Kept as built.
+- Q394: metamagic changes the circle and the mana (+2 per circle); Quicken does not change the overload (2 actions);
+  Heighten does not raise the DC. Kept as built (spells.md "Metamagic").
+
 ## Structure
 - Class entry (catalog kind classes, classes.json): name, hit die, own professionalism (its text; its numbers are class numbers),
   typed_numbers (BAB / saves stay the typed values, D-C1), spellbook, and for Колдун the known spells table

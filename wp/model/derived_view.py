@@ -291,8 +291,14 @@ def item_skill_penalty(ch):
 LOAD_ARMOR_PENALTY = rd.ref("load.heavy_armor_penalty")
 
 
-def load_skill_penalty(ch):
-    """Package 61 (owner 2026-12-10, gear.md "Weight"): the heavy load makes the armor check penalty worse by 2."""
+LOAD_PENALTY_STATS = ("str", "dex")      # package 63 (owner 2026-12-14, Q441 changed): Sil and Lov skills only
+
+
+def load_skill_penalty(ch, s=None):
+    """Package 61 (owner 2026-12-10, gear.md "Weight"): the heavy load makes the armor check penalty worse by 2.
+    Package 63 (Q441 changed): ONLY for the skills based on Str and Dex (s = the skill; s None = the general number)."""
+    if s is not None and s.stat not in LOAD_PENALTY_STATS:
+        return 0
     return int(LOAD_ARMOR_PENALTY) if heavy_load(ch) else 0
 
 
@@ -302,9 +308,11 @@ def armor_skill_penalty(ch):
 
 
 def skill_bonus(ch, name):
+    """Package 63: the items part of the armor penalty goes to the skills that take it (armor_penalty_applies); the
+    heavy load part to the Str / Dex skills (load_skill_penalty)."""
     s = skill(ch, name)
     return sk.roll_bonus(s, ch.level, ability_mod(ch, s.stat), total(ch, bo.SKILL, skill=s.name),
-                         armor_skill_penalty(ch))
+                         item_skill_penalty(ch)) + load_skill_penalty(ch, s)
 
 
 # ------------------------------------------------------------------- weapons

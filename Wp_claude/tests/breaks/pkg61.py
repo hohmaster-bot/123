@@ -26,8 +26,9 @@ ENTRIES = [
     dict(id="p61-heavy-from-light", file="wp/model/load_view.py",
          old="    return load_status(ch) != cdv.LOAD_LIGHT", new="    return load_status(ch) == cdv.LOAD_OVER",
          suites=B, rule="gear.md (owner 2026-12-10): the heavy load starts above the light threshold"),
-    dict(id="p61-heavy-armor-penalty", file="wp/model/derived_view.py",
-         old="    return item_skill_penalty(ch) + load_skill_penalty(ch)", new="    return item_skill_penalty(ch)",
+    dict(id="p61-heavy-armor-penalty", file="wp/model/derived_view.py",   # moved in package 63 (skill_bonus)
+         old="                         item_skill_penalty(ch)) + load_skill_penalty(ch, s)",
+         new="                         item_skill_penalty(ch))",
          suites=B, rule="gear.md: the heavy load makes the armor check penalty worse by 2"),
     dict(id="p61-heavy-speed", file="wp/model/body_view.py",
          old="dvw.heavy_load(ch), armor_slowdown(ch))", new="dvw.overloaded(ch), armor_slowdown(ch))",
@@ -51,8 +52,9 @@ ENTRIES = [
     dict(id="p61-drain-x3", file="wp/commands/edit_cmds.py",
          old="max(0, ab.permanent - old.permanent))", new="max(0, ab.damage - old.damage))",
          suites=C, rule="stats.md: the ability drain (permanent) lowers the balance by 3 x the points"),
-    dict(id="p61-balance-floor", file="wp/commands/edit_cmds.py",
-         old="balance_current=max(0, ch.balance_current - lost))", new="balance_current=ch.balance_current - lost)",
+    dict(id="p61-balance-floor", file="wp/commands/edit_cmds.py",    # moved in package 63 (the balance hit)
+         old="        new = ability_hit_balance(new, lost, info)",
+         new="        new = replace(new, balance_current=new.balance_current - lost)",
          suites=C, rule="stats.md (Q440): the balance floors at 0"),
     dict(id="p61-restore-free", file="wp/commands/edit_cmds.py",
          old="* max(0, ab.damage - old.damage)", new="* abs(ab.damage - old.damage)",

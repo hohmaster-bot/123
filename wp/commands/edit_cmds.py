@@ -8,7 +8,8 @@ name field; a new record without an id gets one made by the program.
   abilities (package 45: refused abilities_incomplete).
 - edit_ability(name, **fields): base / race / bonuses / damage / permanent of one ability. Package 61 (owner
   2026-12-10, RULES/stats.md "Ability damage lowers the balance"): a RISE of damage lowers the current balance by
-  2 x the points, a rise of permanent (the ability drain) by 3 x; the balance floors at 0 (no pain, no OT).
+  2 x the points, a rise of permanent (the ability drain) by 3 x; package 63 (Q440 changed): the part below 0 of
+  the balance becomes OT and gives +1 pain, like a hit (resources.md "Balance").
 - edit_rules(**fields): fields of rules_settings.
 - add_entry(collection, record) / edit_entry(collection, oid, **fields) / remove_entry(collection, oid): one record of
   a collection (COLLECTIONS). Effects given here are validated like everywhere (formulas, package 14 C).
@@ -114,10 +115,28 @@ def edit_ability(ch, name="", note="", **fields):
     new = replace(ch, abilities=abilities)
     info = hit_info(name, old, ab, new)
     lost = balance_loss(ch, old, ab)
-    if lost:                           # package 61: ability damage / drain lowers the balance, floor 0
-        new = replace(new, balance_current=max(0, ch.balance_current - lost))
-        info["balance_lost"] = ch.balance_current - new.balance_current
+    if lost:                           # package 63 (Q440 changed): like a hit, the overflow -> OT and +1 pain
+        new = ability_hit_balance(new, lost, info)
     return commit(new, "edit_ability", "edit %s" % name, info)
+
+
+def ability_hit_balance(ch, lost, info):
+    """Package 63 (owner 2026-12-14, Q440: "istoshchenie i uron nanosit bol' i OT"): the balance loss of one ability
+    damage / drain change goes through the balance hit of resources.md "Balance" (the damage_to_balance path): the
+    balance floors at 0, the part below 0 becomes OT and gives +1 pain (one change = one hit, Q450); HP untouched;
+    the balance cap of combat does not drop (Q450)."""
+    from wp.core import damage as dm
+    from wp.model import bridge
+    v, rep = dm.balance_hit(bridge.to_vitals(ch), int(lost))
+    new = bridge.from_vitals(ch, v, pain_source=ABILITY_PAIN_SOURCE)
+    info["balance_lost"] = rep.balance_loss
+    if rep.overflow:
+        info["trauma_added"] = rep.overflow
+        info["pain_added"] = rep.pain_added
+    return new
+
+
+ABILITY_PAIN_SOURCE = "ability damage overflow"   # the pain entry (named by source.pain_ability in the Sources)
 
 
 HITS = ("damage", "restore", "drain", "undrain")      # package 62: what one ability change was (journal, message)

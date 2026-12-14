@@ -2816,5 +2816,7 @@
  "rest_dialog.mana": "Mana: the amount the master gives ({cost} BP, the first time free)",
  "rest_dialog.divine": "Divine slot: circle (0 = none; {cost} BP)",
  "rest_dialog.hint": "If the BP are not enough, the program says so and changes nothing.",
- "rest_dialog.nothing": "Short rest: nothing to restore (HP, BP and the rest are already full)."
+ "rest_dialog.nothing": "Short rest: nothing to restore (HP, BP and the rest are already full).",
+ "source.pain_ability": "ability damage / drain: balance overflow",
+ "ability_hit.overflow": ", OT +{n}, pain +{pain}"
 }
