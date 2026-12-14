@@ -142,11 +142,10 @@ def training(kit):
     page.show_locked.setChecked(True)
     pump()
     names = [r[1] for r in page.cat_rows]
-    has = U["literacy"] in names
-    kit.rec("1.11a", "Training tab > catalog trainings", "look for Gramotnost'", YES if has else NO, "-", "-",
-            kit.shot("1_11a", page), "G6 CONFIRMED: the training catalog has %d entries: %s" % (len(names),
-                                                                                              ", ".join(names))
-            if not has else "")
+    cat = kit.catalog()                       # package 62: Gramotnost' is a catalog feat since package 55 (price 100)
+    has = U["literacy"] in names or kit.cat_select(cat, "feats", "gramotnost")
+    kit.rec("1.11a", "Training tab > catalog trainings; Catalog > Feats", "look for Gramotnost'", YES if has else NO,
+            "-", "-", kit.shot("1_11a", page), "" if has else "not in the trainings (%d) nor the feats" % len(names))
     ok, msg = _own_entry(kit, "trainings", {"name": U["literacy"], "price": "100"})
     bought = None
     page = kit.tab("training")

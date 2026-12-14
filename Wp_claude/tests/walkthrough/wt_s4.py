@@ -91,9 +91,10 @@ def section5(kit):
     ch = kit.char
     rem = kit.win.blocks["reminders"]
     st = kit.win.blocks["statuses"]
-    kit.rec("5.1", "Class tab", "all abilities, choices, professionalism by number, the tower line", NO, "-", "-",
-            "wt_3_class.png", "G5 CONFIRMED: the Class tab is a placeholder; the class abilities are only rows of the "
-                              "Feats tab; the professionalism number shows nowhere; no 'tower: X of Y'")
+    cls = kit.tab("class")                    # package 62: the Class tab exists since package 52 (G5 closed)
+    kit.rec("5.1", "Class tab", "all abilities, choices, professionalism by number, the tower line",
+            YES if cls.summary.text().strip() else NO, "-", kit.ru(cls)[0], kit.shot("5_1", cls),
+            "" if cls.summary.text().strip() else "the Class tab shows no class lines")
     mark = next((sid for sid in st.rows if "field_mark" in sid), None)
     res = kit.win.blocks["resources"]
     before = kit.session.view("sheet")["attack_melee"]

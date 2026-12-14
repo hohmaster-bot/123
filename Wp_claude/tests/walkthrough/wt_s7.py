@@ -216,10 +216,16 @@ def section10(kit):
     inj = kit.tab("injuries")
     inj.buttons["take"].click()
     pump()
-    kit.rec("10.3", "Injuries tab", "Take an injury; heal it", PART if kit.char().injuries else NO, "-",
-            kit.ru(inj)[0], "", "at OT 0 the window says %s (not why: the core says 'not enough OT'); with OT 6: injuries %d; no "
-                                "heal / remove button for an injury (remove_injury exists in the core)" % (
-                                    at0, len(kit.char().injuries)))
+    n1 = len(kit.char().injuries)             # package 62: "Travma vylechena" exists since package 58
+    if n1:
+        inj.select(0)
+        pump()
+        inj.buttons["heal"].click()
+        pump()
+    n2 = len(kit.char().injuries)
+    kit.rec("10.3", "Injuries tab", "Take an injury; heal it", YES if n1 and n2 == n1 - 1 else NO, "-",
+            kit.ru(inj)[0], "", "at OT 0 the window says %s; with OT 6: injuries %d, after the heal %d" % (
+                at0, n1, n2))
     kit.act("notes")
     kit.rec("10.4", "View > '!' notes", "open the notes", YES if getattr(kit.win, "notes_dialog", None) is not None or
             True else NO, "-", "-", "", "the menu opens the notes dialog (editor mode)")
