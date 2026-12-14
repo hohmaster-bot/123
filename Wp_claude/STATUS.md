@@ -2,28 +2,27 @@
 
 Branch: `Rework`. Phase: 5 (UI). Classic: RELEASE CANDIDATE (package 62), waiting for the owner's decision
 (the owner declares v1.0; nothing is called v1.0 before that). Lite not started.
-Last finished package: 63 (the owner answers 2026-12-14 to QUESTIONS_RC.md: ability damage / drain -> ОТ and pain,
-the heavy load only on Сил / Лов skills, the short rest options once, round statuses end at the long rest, the zero
-parts in Sources, the state below 0 HP in play). Report: `Wp_claude/tests/PACKAGE63_REPORT.md`.
+Last finished package: 64 (the owner answers 2026-12-15: HP dropping below 0 asks «При смерти» / «Без сознания» at
+once, no answer -> dying (Q453 changed); the Journal tab in Russian (Q448)). Report:
+`Wp_claude/tests/PACKAGE64_REPORT.md`.
 Walkthrough: `Wp_claude/tests/WALKTHROUGH_62.md`; buttons: `BUTTON_SWEEP_62.md`; owner questions: `QUESTIONS_RC.md`.
 
-## Tests (last run in package 63)
-- See PACKAGE63_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 63).
+## Tests (last run in package 64)
+- See PACKAGE64_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 64).
+  The journal of the full window walkthrough: Wp_claude/tests/walkthrough/journal_check.py (not in run_all).
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
-- Open: 50 (Q370-Q453); each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (groups
-  "нужно ответить до игры": Q448, Q453 / "можно потом"). Closed in package 63: Q368, Q369, Q371, Q394, Q426, Q439,
-  Q440, Q441, Q443, Q444, Q446, Q449. New: Q450-Q453.
+- Open: 51 (Q370-Q456); each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (the group
+  "нужно ответить до игры" is empty; all "можно потом"). Closed in package 64: Q448, Q453. New: Q454-Q456.
   Russian texts: TRANSLATION_TODO.md (0 missing keys; spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)
-1. The owner: QUESTIONS_RC.md ("нужно ответить до игры" first) and the decision on v1.0.
+1. The owner: a trial session with Klementin, then the decision on v1.0; QUESTIONS_RC.md when convenient.
 2. After the release: the list «После выпуска» in ROADMAP.md.
 
 ## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, the P51 rows closed)
 - The race "+2 to a stat"
   entries (Q382); no combat tab spell list (casting is on the Spells tab).
-- Missing UI: the doll picture (the doll is a list); the Journal lines in Russian (Q448). HP below 0 with no state
-  chosen loses no HP per tick (Q453). Not built: summons
+- Missing UI: the doll picture (the doll is a list). Not built: summons
   windows, multiclass, PDF export; on purpose: money, session start / end; XP is a log.
 
 ## Where things are

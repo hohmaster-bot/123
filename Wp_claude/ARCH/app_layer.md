@@ -42,6 +42,15 @@ The future Qt UI talks ONLY to `wp.app.session.Session`. It never imports wp.cor
   append-only (fsync; a failed append keeps the lines in memory), indexed by date (`<name>.history.idx.json`), and
   travels with rename / duplicate / trash; an export holds the whole journal. Session: `journal_view(count,
   offset)`, `history_view(from_date, to_date, page, size)`, `full_log()`. Undo does not depend on the journal.
+- [package 64, Q448] The Journal tab line in words: `wp/app/journal_text.py` (one i18n key journal.cmd.<command>
+  per command: "<name>: <details>", placeholders over params / result, optional parts [ ], modifiers {?x} {!x} {+x}
+  {x@ns}, {_rest}); a LogEntry keeps `names` (the record names of its id params, journal.names_of) so a removed
+  record reads by name; reports in the result keep their numbers (journal.short); old lines look names up in the open
+  character. test_pkg64a fails on a command without a text.
+- [package 64, Q453] HP dropping below 0 with no state: `commands/base.dispatch` sets dying and the info flag
+  negative_state_ask (+ the warning negative_state_default); `Session.ask_negative_state` (the window installs
+  `MainWindow.ask_negative_state`) answers dying / resting at once (`wp/app/negative_ask.py`: resting in the same undo
+  step); no answer: dying with the warning. A switch at_negative_hp other than dying keeps its rule (Q456).
 - [package 28] The notebook view gives every drive its flags (taboo_required, principle_missing, quest_allowed,
   quest_mandatory, quest_missing, obsessed), the spirit hint and text keys, and drive_summary (distributed / start
   points, reminders). level_up and end_cycle results carry `info["reminders"]` ((text key, values) pairs).

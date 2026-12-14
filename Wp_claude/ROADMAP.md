@@ -88,6 +88,8 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
        drain past the balance -> ОТ and pain (Q440), the heavy load -2 only on Сил / Лов skills (Q441), the short
        rest options once each but the heal (Q446), round statuses end at the long rest (Q444, field «Не снимается
        длинным отдыхом»), the zero parts in Sources (Q449), the state below 0 HP in play (Q426); Q450-Q453.
+     [DONE, package 64, PACKAGE64_REPORT.md] The owner answers 2026-12-15: HP dropping below 0 asks «При смерти» /
+       «Без сознания» at once, no answer -> dying (Q453 changed); the Journal tab in Russian (Q448); Q454-Q456.
      Classic: RELEASE CANDIDATE (package 62). The owner declares v1.0 ("версия 1.0 будет, когда я решу, что мы
        готовы"); nothing is called v1.0 before that.
 
@@ -103,8 +105,8 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
 - Multiclass.
 - Russian texts of the race abilities (Q436).
 - The main window wider than 1280 px.
-- From the package 62 check: a Russian journal (Q448), the item professionalism requirement (Q374), the rule_refused
-  detail (Q438). (The zero parts in Sources (Q449) and the state below 0 HP (Q426): done in package 63.)
+- From the package 62 check: the item professionalism requirement (Q374), the rule_refused detail (Q438). (The zero
+  parts in Sources (Q449) and the state below 0 HP (Q426): done in package 63; the Russian journal (Q448): package 64.)
 
 ## Phase 6 - release v1.0
 Archive old docs, final cleanup.

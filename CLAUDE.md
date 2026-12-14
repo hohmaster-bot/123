@@ -6,13 +6,13 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 63 (the owner answers 2026-12-14 to QUESTIONS_RC.md; Classic stays a RELEASE CANDIDATE: the owner
-declares v1.0, never call anything v1.0): ability damage / drain past the balance -> ОТ and pain (Q440), the heavy load
--2 only on Сил / Лов skills (Q441), the short rest options once each but the heal (Q446), round statuses end at the
-long rest unless «Не снимается длинным отдыхом» (Q444), the zero parts in Sources (Q449), the state below 0 HP on the
-combat tab and in the statuses window (Q426). Report: `Wp_claude/tests/PACKAGE63_REPORT.md`. Next: the owner's answers
-(QUESTIONS_RC.md: Q448, Q453 first; Q450-Q453 new) and the decision on v1.0; then ROADMAP «После выпуска». Update this
-block every package.
+Last package: 64 (the owner answers 2026-12-15; Classic stays a RELEASE CANDIDATE: the owner declares v1.0, never
+call anything v1.0): HP dropping below 0 with no state ASKS at once «При смерти» (default) / «Без сознания», no answer
+-> dying with a warning, HP below 0 never without a state (Q453 changed; a race switch at_negative_hp keeps its rule,
+Q456); the Journal tab in Russian: journal.cmd.<command> for every command, values by name (wp/app/journal_text.py,
+LogEntry.names), test that every command has a text (Q448). Report: `Wp_claude/tests/PACKAGE64_REPORT.md`. Next: a
+trial session with Klementin and the owner's decision on v1.0 (QUESTIONS_RC.md: all «можно потом», Q454-Q456 new);
+then ROADMAP «После выпуска». Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

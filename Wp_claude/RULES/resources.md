@@ -127,6 +127,21 @@ Spell Resistance is separate (vs spells, not a damage step).
   window shows the chosen state in «Активные сейчас» (and «Все»), source «Состояние». HP below 0 with no state
   chosen loses no HP per tick (unchanged; Q453). Tests: HP -3, dying -> a tick -> HP -5; resting -> -4; stabilized
   -> -3; HP 2, dying -> refused; healed to 0 -> the state cleared.
+- [OWNER 2026-12-15, package 64, Q453 changed] "when HP drop BELOW 0 and no state is chosen, the program ASKS at once
+  (the moment of the drop, any command that causes it: take damage, balance overflow, ability damage, a tick):
+  «ХП ниже 0. Продолжаете сражаться (при смерти) или теряете сознание?» with the choices «При смерти» (default) /
+  «Без сознания». If the question cannot be shown (quiet mode, tests, scheduled tick) the state becomes «при смерти»
+  with a warning. «Стабилизирован» stays a later manual choice (package 63 control). The state is cleared when HP
+  reach 0 or more (unchanged). So HP below 0 never stays without a state: a tick always takes the HP of RULES
+  (−2 / −1 / 0)." Built: the command that leaves HP below 0 with no state sets dying and asks (a set value by hand
+  too); «Без сознания» runs set_negative_state in the same undo step (one undo takes back the drop and the choice);
+  no answer: dying + the warning «ХП ниже 0: состояние «при смерти» (−2 ХП за тик) ...»; the control «Ниже 0 ХП:»
+  has no «не выбрано» any more (set_negative_state "" below 0 is refused, reason negative_state_needed); an old file
+  with HP below 0 and no state ticks as dying. A dead character (pain at the cap) is not asked (assumption, Q454).
+  A race / ability switch at_negative_hp other than dying ("Rule switches of races and abilities": status:<id>
+  INSTEAD of dying, or nothing) keeps that rule: no state set, no question, no HP per tick (assumption, Q456).
+  Tests: HP 2, damage 5 -> HP -3, asked; «Без сознания» -> resting, a tick -> -4; quiet -> dying, a tick -> -5;
+  healed to 1 -> cleared; already below 0 and hit again -> not asked again.
 - Damage UI [OWNER]: [Take damage][gear icon]; gear opens DR/- and Resistance selection.
 - Some abilities ignore death for a couple of rounds (not modeled), some change the cap (modeled).
 
@@ -242,6 +257,15 @@ Mechanism: ARCH/mechanisms.md#rule-switches.
 - Entries store ids and numbers only, no texts (the UI translates through wp/i18n). Old text entries load with their
   command id only. Read-only or softly refused commands (nothing changed) are not logged. No cap by default
   (log_limit 0). No revert.
+- [OWNER 2026-12-15, package 64, Q448] "the Journal tab in Russian. Every journal line shows a Russian name of its
+  command and its values by name, never the command id or raw parameters: e.g. «Получен урон: 3 (огонь)» instead of
+  «take_damage (amount=3)», «Произнесено заклинание: Сон (круг 1, мана −1)», «Покупка: Грамотность (−100
+  тренировки)». One i18n key per command (journal.cmd.<command>) with placeholders; the values through the package
+  60 shown() (names of stats, resources, slots, statuses, items). A command without its own text falls back to a
+  generic Russian line «<Русское название команды>: <значения по именам>», never English. Undo / redo keep working."
+  Built: wp/app/journal_text.py; an entry also keeps the names of the records its id params name (LogEntry.names: a
+  removed item still reads by name; user data, not UI text); spell names stay English (Q445); the time shows as
+  «14.12.2026 23:08»; undo / redo read «Отмена: <name>» / «Повтор: <name>».
 
 ## Rule switches of races and abilities [OWNER, package 36, decisions 3, 17]
 - A declared list in data (wp/rules_data/switches.json), read through one function: at_negative_hp (dying / nothing /
