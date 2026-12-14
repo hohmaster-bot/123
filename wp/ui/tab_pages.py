@@ -11,6 +11,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
 
+from wp.ui import rule_links_ui as rlu
 from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import FlowLayout, fit_columns
 
@@ -38,6 +39,7 @@ class Page(QWidget):
         self.summary = QLabel()
         self.summary.setWordWrap(True)
         top.addWidget(self.summary, 1)
+        self.rule_buttons = rlu.add_buttons(top, self.TAB)    # package 61: the owner's rule documents of the tab
         self.expand_button = None
         if self.TAB in tl.HEAVY:
             self.expand_button = QPushButton()
@@ -75,6 +77,7 @@ class Page(QWidget):
             b.setText(tr("tabs_page." + k) if k in (REMOVE, EDIT) else tr("tabs_page.%s.%s" % (self.TAB, k)))
         if self.expand_button is not None:
             self.expand_button.setText(tr("tabs_page.collapse") if self.expanded() else tr("tabs_page.expand"))
+        rlu.retranslate(self.rule_buttons, tr)
         self._show()
 
     def refresh(self, session):

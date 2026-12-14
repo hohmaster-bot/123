@@ -778,6 +778,7 @@
  "reminders.empty": "No reminders",
  "rerolls.empty": "No rerolls",
  "rerolls.restore": "Restore",
+ "rule_links.tip": "Open the rule document in the browser: {url}",
  "rerolls.row": "{name} ({source}): {left} of {max}, {rule}",
  "rerolls.rule.combat_end": "combat end",
  "rerolls.rule.combat_start": "combat start",

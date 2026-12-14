@@ -23,6 +23,7 @@ from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QPushButton, QSt
 from wp.i18n import i18n
 from wp.ui import combat_logic as cl
 from wp.ui import dialog_logic as dl
+from wp.ui import rule_links_ui as rlu
 from wp.ui.blocks import Block
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.screen_blocks import SB
@@ -238,6 +239,7 @@ class CombatBlock(Block):
             b.clicked.connect(lambda _=False, k=key: self.press(k))
             self.buttons[key] = b
             top.addWidget(b)
+        self.rule_buttons = rlu.add_buttons(top, COMBAT)    # package 61: the owner's combat rule document
         lay.addLayout(top)
         self.round = QLabel()
         self.round.setObjectName("muted")
@@ -311,6 +313,7 @@ class CombatBlock(Block):
     def retranslate(self, tr):
         super().retranslate(tr)
         self._tr = tr
+        rlu.retranslate(self.rule_buttons, tr)
         for page in self.pages.values():
             page.retranslate(tr)
         self._show()

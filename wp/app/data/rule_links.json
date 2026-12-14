@@ -1,0 +1,8 @@
+{
+ "note": "Package 61 (owner answer 9, 2026-12-10): the links to the owner's rule documents shown as buttons on the tabs. The owner edits this list: tab (injuries / combat / inventory, or any tab id of the window: drives, rest, skills, feats, spells, training, class, race, doll, base, narrative, catalogs), title (the button text), url (http or https; opened in the browser). An entry without a tab, title or a web address is skipped, never an error.",
+ "links": [
+  {"tab": "injuries", "title": "Правила травм", "url": "https://docs.google.com/document/d/1l4KyVopdcucCTNUmnr8mIlofrqEBbxVwr96YC7L32Rc"},
+  {"tab": "combat", "title": "Правила боя", "url": "https://docs.google.com/document/d/13IL-AgN3BXbVmu9Q2hTuVMk_ZNSY4KP5vp5E6tUqFN8"},
+  {"tab": "inventory", "title": "Правила предметов", "url": "https://docs.google.com/document/d/1iAII8E58KHt60JxRPFJuRODnD54aF6-ulrpxFRlkfh0"}
+ ]
+}

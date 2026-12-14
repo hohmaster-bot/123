@@ -534,6 +534,7 @@
  "reminders.empty": "Напоминаний нет",
  "rerolls.empty": "Перебросов нет",
  "rerolls.restore": "Вернуть",
+ "rule_links.tip": "Открыть документ правил в браузере: {url}",
  "rerolls.row": "{name} ({source}): {left} из {max}, {rule}",
  "rerolls.rule.combat_end": "конец боя",
  "rerolls.rule.combat_start": "начало боя",
