@@ -37,6 +37,8 @@ OPT_MANA = "mana"            # restore mana by regen (amount: GM, manual)
 OPT_DIVINE = "divine"        # restore divine casts (Court chance rolled outside)
 
 COST = rd.ref("rest.short_rest_costs")
+# package 63 (owner 2026-12-14, Q446 changed): every option ONCE per short rest, except the heal (any number of times)
+REPEATABLE = (OPT_HEAL,)
 
 
 @dataclass(frozen=True)
@@ -71,6 +73,7 @@ class ShortRest:
     free_heal: int                # 2 + level or more (race/effect)
     heals_done: int = 1           # the free heal is done at start
     mana_free_used: bool = False
+    taken: Tuple[str, ...] = ()   # package 63: the options bought in this rest (a once option is not bought twice)
 
 
 def _restore_full(pool):
@@ -145,12 +148,20 @@ def _pay(state, cost):
     return replace(state, bp=replace(state.bp, current=state.bp.current - cost))
 
 
+def option_taken(rest, option):
+    """Package 63 (rest.md, Q446 changed): a once option already bought in this short rest."""
+    return option not in REPEATABLE and option in rest.taken
+
+
 def spend(rest, option, stat=None, mana_amount=0, circle=None):
     """Pay for one option. stat: which stat (OPT_STAT); mana_amount: X set by
     the GM (OPT_MANA); circle: which slot returns (OPT_DIVINE, success rolled
-    outside the app)."""
+    outside the app). Package 63: every option but the heal once per rest (refused the second time)."""
     if option not in dict(options(rest)):
         raise ValueError("option not available: %r" % (option,))
+    if option_taken(rest, option):
+        raise ValueError("option already taken in this short rest: %r" % (option,))
+    rest = replace(rest, taken=rest.taken + (option,))
     s = _pay(rest.state, option_cost(rest, option))
     if option == OPT_HEAL:
         s = replace(s, hp=_heal(s.hp, rest.free_heal))

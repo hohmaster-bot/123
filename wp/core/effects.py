@@ -175,6 +175,9 @@ class Status:
     # ("1 hour/level") and, when the rule made it until ended, the rounds its formula gave (0 = a real duration)
     duration_text: str = ""
     nominal_rounds: int = 0
+    # package 63 (owner 2026-12-14, Q444 changed): a status counted in rounds ends at the long rest unless this is on
+    # ("Ne snimaetsya dlinnym otdykhom"); an until-ended status is never touched by the long rest
+    keep_on_long_rest: bool = False
 
     def __post_init__(self):
         freeze_fields(self, ("per_tick_restore",))     # read-only (package 16 A7)
@@ -256,6 +259,12 @@ def activate(status, ticks=None, cost=1):
 def deactivate(status):
     """End the status now: inactive, no time left, its temp HP gone; the entry stays."""
     return replace(status, active=False, remaining=0, temp_hp_left=0, stacks=0)
+
+
+def ends_on_long_rest(status):
+    """Package 63 (RULES/rest.md "Long rest", Q444 changed): an ACTIVE status counted in rounds without the flag
+    keep_on_long_rest ends at the long rest."""
+    return status.active and status.duration == TICKS and not status.keep_on_long_rest
 
 
 def set_active(status, on):

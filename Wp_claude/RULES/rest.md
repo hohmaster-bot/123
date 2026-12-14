@@ -35,6 +35,13 @@ Terms: BP (БП) = pain threshold, a resource shown "cur of max" (e.g. 4/4). Bal
 - Does NOT restore only injuries and curses. Temp HP is not touched (a possible checkbox "clear temp HP" later).
 - Items with charges get checkbox "restore charges on long rest"; consumables are not restored.
 - Long rest NEVER clears trauma points (OT), comfort, or injury charges: those are reset by hand only [OWNER confirmed].
+- [OWNER 2026-12-14, package 63, Q444 changed] Statuses that count in ROUNDS end at the long rest by default (e.g. the
+  rage aftermath «Утомлён»). A status field «Не снимается длинным отдыхом» (default off) keeps the exceptions the owner
+  wants. Until-ended statuses are not touched (unchanged). The long rest message lists what ended («Закончились
+  статусы в раундах: ...»). A status ended by the long rest gives its aftermath like any end (buffs.md "Aftermath");
+  an aftermath that is itself a round status without the flag ends in the same rest (its rounds pass within the
+  rest; assumption Q452). Tests: Утомлён 12 rounds -> gone after the long rest; the same with the flag -> stays;
+  an until-ended status -> stays.
 
 ## Short rest [OWNER]
 - [package 17] Effects "short_rest_heal" (added to the free heal after the "larger of" rule) and
@@ -50,8 +57,15 @@ Terms: BP (БП) = pain threshold, a resource shown "cur of max" (e.g. 4/4). Bal
    | Restore all spirit | 2 BP |
    | Restore 1 stat: returns 1 point of stat damage (stats.md) | 1 BP |
    | Remove 1 pain | 1 BP |
-   | Restore mana by regen (the rest regeneration; a GM / ability restore is restore_mana, classes_magic.md) | free once, then 1 BP |
+   | Restore mana by regen (the rest regeneration; a GM / ability restore is restore_mana, classes_magic.md) | free (once, package 63) |
    | Restore divine casts (chance from Court; only for a character with divine slots [OWNER, package 8]) | 1 BP |
+   [OWNER 2026-12-14, package 63, Q446 changed] EVERY option can be taken ONCE per short rest, EXCEPT the heal
+   (2 + level per pick; each pick after the free one costs 1 BP), which can be taken any number of times. Once:
+   pain (1 pain), charges, spirit, ability damage (ONE point of ONE ability), mana (so the mana option is always the
+   free one: the "then 1 BP" price of the table is never reached), a divine slot. A second take of a once option is
+   refused (reason rest_option_taken); the short rest window greys a used option with the hover «уже взято в этом
+   отдыхе» (the other abilities once one ability is picked). Tests: pain twice -> refused; heal 3 times -> 3 BP paid
+   (3 picks after the free heal); Str and Dex damage in one rest -> refused; mana, then mana -> refused.
 4. Only options with something to restore are shown (stat not damaged -> "Restore 1 stat" hidden; same for every option).
 5. Other BP sources (allies, skill checks, class, feats) add BP (may go above max). Effects can modify rest
    (e.g. owner's race doubles the natural recovery bonus on short rest).

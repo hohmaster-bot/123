@@ -203,8 +203,17 @@ def status_block(entry):
     dropped: no migrations)."""
     from wp.model.class_types import SpellStatus
     keys = set(SpellStatus.__dataclass_fields__)
-    return tuple(SpellStatus(**{k: str(v) for k, v in dict(d).items() if k in keys})
+    return tuple(SpellStatus(**{k: _block_value(k, v) for k, v in dict(d).items() if k in keys})
                  for d in entry.get("status_block", ()) or ())
+
+
+BLOCK_FLAGS = ("keep_on_long_rest",)  # package 63: the yes / no fields of a status block row (the rest are texts)
+
+
+def _block_value(key, v):
+    if key in BLOCK_FLAGS:
+        return v is True or str(v).strip().lower() in ("true", "1", "yes")
+    return str(v)
 
 
 def _mana(entry):

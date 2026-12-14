@@ -92,7 +92,8 @@ def _fire_events(before, result, cmd):
 def _aftermath(before, result):
     """Package 56 (owner 2026-12-08): a status that ended in this command applies or asks its aftermath."""
     from wp.model import aftermath
-    state, done = aftermath.after_end(before, result.state)
+    skip = set((result.info or {}).get("aftermath_done", ()))   # package 63: the long rest applied them itself
+    state, done = aftermath.after_end(before, result.state, skip)
     if not done:
         return result
     return replace(result, state=state, info=dict(result.info, aftermath=done))

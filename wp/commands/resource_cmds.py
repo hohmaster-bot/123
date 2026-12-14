@@ -110,6 +110,8 @@ def short_rest(ch, spends=(), other_heal=0, extra_bp=0, keep_overcap=False):
     session = rs.start_short_rest(bridge.to_rest(ch), other_heal, int(extra_bp) + stg.value(ch, "short_rest_bp"),
                                   stg.value(ch, "short_rest_heal"))     # effect targets (package 17)
     for opt, params in spends:
+        if rs.option_taken(session, opt):      # package 63 (rest.md, Q446 changed): once per rest but the heal
+            raise CommandError("short rest option taken twice: %s" % opt, "rest_option_taken", values=(opt,))
         session = rs.spend(session, opt, **dict(params))
     new = switch_off_items(bridge.from_rest(ch, rs.apply_short_rest(session, keep_overcap)), SHORT)
     if ch.bp_long_rest_only:           # package 37: the BP of a long-rest-only cost stay missing until the long rest
@@ -145,10 +147,10 @@ def long_rest(ch):
 def long_rest_end_combat(ch):
     """End the combat (exactly like end_combat), then the long rest (package 16 A5)."""
     from wp.commands.gear_cmds import end_combat_state
-    return _long_rest(end_combat_state(ch) if ch.in_combat else ch, "long_rest_end_combat")
+    return _long_rest(end_combat_state(ch) if ch.in_combat else ch, "long_rest_end_combat", before=ch)
 
 
-def _long_rest(ch, name="long_rest"):
+def _long_rest(ch, name="long_rest", before=None):
     # charges of statuses (rage 2/3) come back through the bridge as ability charges (buffs.md)
     new = switch_off_items(bridge.from_rest(ch, rs.long_rest(bridge.to_rest(ch))), LONG)
     new = replace(new, overload=0, bp_long_rest_only=0)        # package 37: the long rest brings every BP back
@@ -161,7 +163,32 @@ def _long_rest(ch, name="long_rest"):
     new = us.recharge(new, us.LONG_REST, us.SHORT_REST)  # usage charges (package 14 B, Q96)
     # status charges follow their SOURCE; a status without a source is not refilled (Q108, package 16 G3)
     new = us.status_recharge(ch, new, (us.LONG_REST, us.SHORT_REST), revert=True)
-    return commit(new, name, "long rest")
+    new, info = end_round_statuses(ch if before is None else before, new)
+    ended = info.get("ended", ())
+    return commit(new, name, "long rest" + ("; ended: %s" % ", ".join(ended) if ended else ""), info)
+
+
+def end_round_statuses(before, ch):
+    """Package 63 (owner 2026-12-14, Q444 changed, rest.md "Long rest"): the long rest ends every active status
+    counted in rounds (effects.ends_on_long_rest: not the flag keep_on_long_rest; until-ended statuses untouched).
+    Their aftermath is applied here (an ended status gives its aftermath, buffs.md "Aftermath"); an aftermath that is
+    itself a round status without the flag ends too (its rounds pass within the rest, Q452). The handled ids go to
+    info["aftermath_done"] so the dispatch does not apply them twice (before: the character before the command, so
+    the statuses the end of combat ended get their aftermath here too). Returns (character, info: {} when none)."""
+    from wp.core import effects as ef
+    from wp.model import aftermath
+    gone = [s for s in ch.statuses if ef.ends_on_long_rest(s)]
+    ids = {s.sid for s in gone}
+    mid = replace(ch, statuses=tuple(ef.deactivate(s) if s.sid in ids else s for s in ch.statuses))
+    handled = {s.sid for s in aftermath.ended(before, mid)}
+    mid, done = aftermath.after_end(before, mid)
+    late = [s for s in mid.statuses if ef.ends_on_long_rest(s)]
+    late_ids = {s.sid for s in late}
+    new = replace(mid, statuses=tuple(ef.deactivate(s) if s.sid in late_ids else s for s in mid.statuses))
+    names = [s.name for s in gone] + [s.name for s in late]
+    if not names and not done:
+        return new, {}
+    return new, {"ended": tuple(names), "aftermath_done": tuple(sorted(handled | late_ids)), "aftermath": done}
 
 
 @command

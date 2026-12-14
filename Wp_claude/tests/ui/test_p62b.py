@@ -2,7 +2,8 @@
 Russian, dark theme:
 - Rest tab "Korotkiy otdykh" (rest.md "Short rest"): the BP options are bought in a dialog (until package 62 only the
   free gains ran); damage 11 (Ragmal: mana 8 first) -> HP 1/4, Str damage 2, BP 1/1: the free gains +1 BP (overcap 2) and 2 + level = 3 HP, then
-  "uron kharakteristike: Sila" 2 x 1 BP -> BP 0, Str damage 0, HP 4; nothing to restore -> the status bar says so;
+  "uron kharakteristike: Sila" 1 BP (package 63: one point once per rest) -> BP 1, Str damage 1, HP 4; nothing to
+  restore -> the status bar says so;
 - Settings / theme editor: the shipped themes by their Russian names (no "Dark", "Light", "Grey-blue");
 - "Vybor sposobnostey...": the skill choice lists skill names, not ids (no "perception");
 - Catalog "Kopirovat' kod" on one character, "Vstavit' kod..." on another: the entry arrives (gear.md item codes).
@@ -71,7 +72,7 @@ if QT:
         dlg = page.press("short")
         has = sorted(dlg.stats) if dlg is not None and hasattr(dlg, "stats") else None
         if dlg is not None and hasattr(dlg, "stats"):
-            dlg.stats["str"].setValue(2)
+            dlg.stats["str"].setValue(2)          # package 63 (Q446 changed): one point once: the box stops at 1
             dlg.accept()
             pump()
         ch = s.character
@@ -85,9 +86,9 @@ if QT:
         nothing = w2.tr("rest_dialog.nothing")
         return got + (nothing in w2.messages[n:], w2.statusBar().currentMessage() == nothing)
 
-    S.case("rest-options", "rest.md: Str damage 2, HP 1/4, BP 1/1 -> the dialog offers Sila; 2 points: damage 0, "
-           "BP 1 + 1 - 2 = 0, HP 1 + 3 = 4; journal short_rest; nothing to restore -> the message and the status bar",
-           (["str"], 0, 0, 4, "short_rest", True, True))(_rest)
+    S.case("rest-options", "rest.md: Str damage 2, HP 1/4, BP 1/1 -> the dialog offers Sila; package 63: one point "
+           "once per rest: damage 1, BP 1 + 1 - 1 = 1, HP 1 + 3 = 4; journal short_rest; nothing to restore -> the "
+           "message and the status bar", (["str"], 1, 1, 4, "short_rest", True, True))(_rest)
 
     def _themes():
         s, w = klementin("themes")

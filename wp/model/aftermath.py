@@ -113,12 +113,15 @@ def apply(ch, source, aid, ask=False, rule="", n=0, lasted=0):
     return _ask(ch, source, st), (ASK, st.name)
 
 
-def after_end(before, after):
-    """(character, ((ended name, mode, aftermath name), ...)): the aftermath of every status this command ended."""
+def after_end(before, after, skip=()):
+    """(character, ((ended name, mode, aftermath name), ...)): the aftermath of every status this command ended;
+    skip: status ids whose end the command handled itself (package 63: the long rest)."""
     if not hasattr(after, "statuses") or not hasattr(after, "trigger_notes"):
         return after, ()
     out = []
     for st in ended(before, after):
+        if st.sid in skip:
+            continue
         if st.aftermath and st.aftermath != st.sid:
             after, (mode, name) = apply(after, "status:" + st.sid, st.aftermath, st.aftermath_ask, st.aftermath_rule,
                                         st.aftermath_n, st.rounds_lasted)

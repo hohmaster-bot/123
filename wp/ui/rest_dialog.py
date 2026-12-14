@@ -15,7 +15,7 @@ from wp.ui.dialogs import _Base
 
 COUNT_MAX = 20                         # the spin box upper end of one option (UI, not a rule)
 AMOUNT_MAX = 1000                      # the mana amount / the circle spin box upper end (UI, not a rule)
-REPEATABLE = ("heal", "pain")          # options that may be bought several times in one rest (rest.md)
+REPEATABLE = ("heal",)                 # package 63 (rest.md, Q446 changed): only the heal more than once per rest
 STAT, MANA, DIVINE = "stat", "mana", "divine"
 
 
@@ -34,7 +34,8 @@ class ShortRestDialog(_Base):
                     dmg = int(abilities.get(a, {}).get("damage", 0))
                     if dmg:
                         box = QSpinBox()
-                        box.setRange(0, dmg)
+                        box.setRange(0, 1)     # package 63: one point of ONE ability, once per rest
+                        box.valueChanged.connect(self._lock_stats)
                         self.stats[a] = box
                         self.form.addRow(tr("rest_dialog.stat", stat=tr("stat." + a), cost=cost), box)
                 continue
@@ -58,6 +59,19 @@ class ShortRestDialog(_Base):
         self.form.addRow(hint)
         self.setup_size(win, "amount")
 
+    def _lock_stats(self, *_):
+        """Package 63 (rest.md, Q446 changed): the ability damage option is once per rest: when one ability is
+        picked, the others are greyed with the hover "uzhe vzyato v etom otdykhe"."""
+        picked = [a for a, box in self.stats.items() if box.value()]
+        for a, box in self.stats.items():
+            taken = bool(picked) and a not in picked
+            box.setEnabled(not taken)
+            box.setToolTip(self.tr_("rest_dialog.taken") if taken else "")
+
+    def taken(self):
+        """The ability rows greyed as taken (tests, the button sweep)."""
+        return tuple(a for a, box in self.stats.items() if not box.isEnabled())
+
     def spends(self):
         """The spends of short_rest in the order of the rest view."""
         out = []
@@ -70,6 +84,23 @@ class ShortRestDialog(_Base):
         if self.circle is not None and self.circle.value():
             out.append((DIVINE, {"circle": int(self.circle.value())}))
         return tuple(out)
+
+
+def long_rest_text(tr, info):
+    """Package 63 (owner 2026-12-14, Q444 changed): the long rest message names the round statuses it ended."""
+    ended = tuple((info or {}).get("ended", ()))
+    return tr("rest_dialog.long_ended", names=", ".join(ended)) if ended else tr("rest_dialog.long_done")
+
+
+def run_long_rest(page):
+    """The Rest tab button "Dolgij otdykh": one long_rest command; the message lists the statuses it ended."""
+    r = page.run("long_rest")
+    win = page.block.win
+    if win is not None and r is not None and r.ok:
+        text = long_rest_text(page._tr, getattr(r, "info", None))
+        win.status(text)
+        win.messages.append(text)
+    return r
 
 
 def open_short_rest(page):

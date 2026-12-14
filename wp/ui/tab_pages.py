@@ -365,4 +365,5 @@ class RestPage(Page):
         if key == "short":                 # package 62: the BP options are bought in the dialog (rest_dialog)
             from wp.ui.rest_dialog import open_short_rest
             return open_short_rest(self)
-        return self.run("long_rest")
+        from wp.ui.rest_dialog import run_long_rest
+        return run_long_rest(self)

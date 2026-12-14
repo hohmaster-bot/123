@@ -106,6 +106,7 @@ class SpellStatus:
     rounds: str = ""                   # formula of rounds (wp/core/formula.py, e.g. "level"); "" = until ended
     escape_dc: str = ""                # text: an ability ("Sila") or a number ("15"); shown, never rolled
     status: str = ""                   # a status catalog id (effects of a buff on oneself)
+    keep_on_long_rest: bool = False    # package 63 (Q444 changed): the status stays through the long rest
 
 
 @dataclass(frozen=True)

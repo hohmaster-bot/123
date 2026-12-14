@@ -17,6 +17,10 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   ("Gone" = inactive since package 11: the entry stays in the container.)
 - [OWNER, package 8] An N-ticks status needs its number: adding one without ticks is refused with a clear message.
   A status id already on the sheet cannot be added a second time.
+- [OWNER 2026-12-14, package 63, Q444 changed] The long rest ends every ACTIVE status counted in rounds (N ticks), e.g.
+  the rage aftermath «Утомлён», unless the status has the field «Не снимается длинным отдыхом» (keep_on_long_rest,
+  default off; in the status forms, the status catalog schema and the spell status block). Until-ended statuses (and
+  until end of combat, instant) are not touched by the long rest. Details and tests: rest.md "Long rest".
 - Until end of combat.
 - Narrative infinite: until the GM cancels.
 - Instant/one-shot (applied once, e.g. temp HP).
