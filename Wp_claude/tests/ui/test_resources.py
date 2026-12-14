@@ -61,9 +61,9 @@ def _tubes():
             b.rows["spirit"].value.text(), b.rows["mana"].chip.text(), b.rows["pool:ki"].value.text())
 
 
-S.case("r-tubes", "UI_WISHES 3: HP, balance, spirit, mana, comfort (package 40), the pool Ki; HP 11 / 16 with temp 4; spirit 7 / 10; "
+S.case("r-tubes", "UI_WISHES 3: HP, balance, spirit, mana, comfort (package 40), the pool Ki; HP 11 / 16 with temp 4; spirit 7 / 15 (level 2 + Cha 1) x 5, package 61; "
        "the overload chip 1; Ki 3 / 3", (["balance", "comfort", "hp", "mana", "pool:ki", "spirit"], (11, 16, 4), "11 / 16",
-                                         "7 / 10", "overload 1", "3 / 3"))(_tubes)
+                                         "7 / 15", "overload 1", "3 / 3"))(_tubes)
 
 
 # ---------------------------------------------------------------- the value editor

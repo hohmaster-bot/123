@@ -52,8 +52,8 @@ def _row():
     return row.label.text(), row.value.text(), sorted(row.button_widgets)
 
 
-S.case("comfort-row", "decision 7: the comfort row in the default profile: label, 3 / 15 (level 2), -1 / +1",
-       ("Comfort", "3 / 15", ["minus", "plus"]))(_row)
+S.case("comfort-row", "decision 7: the comfort row in the default profile: label, 3 / 10 (max 10, package 61), -1 / +1",
+       ("Comfort", "3 / 10", ["minus", "plus"]))(_row)
 
 
 def _editor():

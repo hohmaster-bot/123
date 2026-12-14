@@ -62,11 +62,11 @@ S.case("add-remove", "decision 9: +2 attack added to a feat: attack bonus 0 -> 2
        (0, 2, 0))(lambda: (attack(hero()), attack(run(hero(), add2)),
                            attack(run(hero(), add2, ("effect_remove", {"collection": "feats", "oid": "brave",
                                                                        "index": 0})))))
-# comfort max = base 5 + 5 x level 1 = 10; base replaced by 20 -> 20 + 5 = 25
-S.case("replace-const", "decision 9: replace a rule constant: comfort max base 5 -> 20: max 10 -> 25", (10, 25))(
+# comfort max = 10 (package 61, owner 2026-12-10); the constant replaced by 20 -> 20
+S.case("replace-const", "decision 9: replace a rule constant: comfort max 10 -> 20", (10, 20))(
     lambda: (comfort_max(hero()), comfort_max(run(hero(), ("effect_add", {
         "collection": "feats", "oid": "brave",
-        "form": {"target": "const:training.comfort_max_base", "value": "20", "mode": "replace"}})))))
+        "form": {"target": "const:training.comfort_max", "value": "20", "mode": "replace"}})))))
 S.case("change", "decision 9: change the effect +2 -> formula level + 3 = 4 at level 1", 4)(
     lambda: attack(run(hero(), add2, ("effect_change", {"collection": "feats", "oid": "brave", "index": 0,
                                                         "form": {"target": "attack", "value": "level + 3"}}))))

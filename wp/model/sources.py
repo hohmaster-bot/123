@@ -156,9 +156,7 @@ def _balance(ch):
 
 
 def _spirit(ch):
-    from wp.model.derived_view import SPIRIT_BASE, SPIRIT_PER_CHA
-    base = max(0, SPIRIT_BASE + SPIRIT_PER_CHA * dv.ability_mod(ch, "cha"))
-    rows = [rule_row("spirit_base", base, "resources.md")]
+    rows = [rule_row("spirit_base", dv.spirit_base(ch), "resources.md")]
     rows += [_row("bonus:%d" % i, name, STORED, v) for i, (name, v) in enumerate(ch.spirit_bonuses)]
     rows += _target_rows(ch, "spirit_max", "spirit_max")
     total = dv.spirit_max(ch)

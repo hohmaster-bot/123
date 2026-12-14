@@ -90,12 +90,12 @@ S.case("base-detail", "Strong at the base takes 3 of 10; the item named; no towe
         so.view(Character(base_points_tenths=20, feats=(BASE_FEAT,), items=(STRONG,)), "base_slots")["base"]))
 
 # ------------------------------------------------------------------ GP28: comfort max
-S.case("comfort", "5 + 5 x level: level 1 -> 10, level 3 -> 20, stored bonus 2 -> 22",
-       (10, 20, 22))(lambda: tuple(so.view(c, "comfort_max")["total"] for c in (
+S.case("comfort", "package 61 (owner 2026-12-10): max 10: level 1 -> 10, level 3 -> 10, stored bonus 2 -> 12",
+       (10, 10, 12))(lambda: tuple(so.view(c, "comfort_max")["total"] for c in (
            Character(level=1), Character(level=3), Character(level=3, comfort_bonus=2))))
 
-S.case("comfort-rows", "level 3, bonus 2: the rule row 20 and the stored bonus 2, no floor row",
-       [("source.comfort_level", 20), ("source.comfort_bonus", 2)])(
+S.case("comfort-rows", "level 3, bonus 2: the rule row 10 and the stored bonus 2, no floor row (package 61)",
+       [("source.comfort_level", 10), ("source.comfort_bonus", 2)])(
     lambda: [(r["name"], r["value"]) for r in so.view(Character(level=3, comfort_bonus=2), "comfort_max")["rows"]
              if r["counted"]])
 S.case("base-rows", "20 tenths: the stored row 5 and the base points row 2", [("source.base_bought", 5),

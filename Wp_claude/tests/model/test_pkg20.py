@@ -122,8 +122,8 @@ S.case("g-dying", "resources.md dying: -2 HP per tick (-3 -> -5); 3 per tick -> 
     lambda: tuple(run(c, ("tick", {})).hp_current for c in (
         hero(hp_current=-3, negative_state=DYING),
         with_k(hero(hp_current=-3, negative_state=DYING), {"dying.hp_loss": {"dying": 3, "resting": 1, "stabilized": 0}}))))
-S.case("g-sheet", "resources.md: spirit 5 + 5 * Cha 0 = 5; spirit.base 6 -> 6", (5, 6))(
-    lambda: tuple(view(c, lambda c=c: dv.spirit_max(c)) for c in (hero(), with_k(hero(), {"spirit.base": 6}))))
+S.case("g-sheet", "resources.md (package 61): spirit (level 1 + Cha 0) x 5 = 5; spirit.multiplier 6 -> 6", (5, 6))(
+    lambda: tuple(view(c, lambda c=c: dv.spirit_max(c)) for c in (hero(), with_k(hero(), {"spirit.multiplier": 6}))))
 
 
 def enchanted():

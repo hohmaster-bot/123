@@ -6,7 +6,7 @@
   2nd), the floor at 0. The total is sheet_numbers.base_slots (the same function the window shows).
 - base_detail(ch) -> {"used", "max", "over", "items": ((name, slots, tower), ...), "tower": (used, max, over),
   "professionalism"}: what takes the slots (gear.md "Base contents"), the tower part (classes.md Q339).
-- comfort_max(ch) -> (total, rows): resources.md "Comfort": 5 + 5 x level (the rule row), the stored bonus, every
+- comfort_max(ch) -> (total, rows): resources.md "Comfort": 10 (the rule row, owner 2026-12-10), the stored bonus, every
   effect "comfort_max" by its record.
 - load_detail(ch) -> {"carried", "light", "heavy", "category", "str", "items": ((name, L, place), ...), "pouch":
   (used, capacity, over), "bag_dropped", "base_light", "base_heavy", "per_b"}: RULES/gear.md "Weight", "Belt
@@ -39,7 +39,7 @@ def base_detail(ch):
 def comfort_max(ch):
     from wp.model import derived_view as dv
     from wp.core import training as tr
-    rows = [so.rule_row("comfort_level", tr.comfort_max(ch.level), "resources.md"),
+    rows = [so.rule_row("comfort_level", tr.comfort_max(), "resources.md"),
             so.stored_row("comfort_bonus", ch.comfort_bonus)]
     rows += so._target_rows(ch, "comfort_max", "comfort_max")
     total = dv.comfort_max(ch)

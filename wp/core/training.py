@@ -7,8 +7,7 @@ from wp.rules_data import rules as rd
 
 # rule numbers that were inline literals (package 20: data, wp/rules_data/constants.json)
 BASE_MAX_PER_LEVEL = rd.ref("training.base_max_per_level")   # max base slots = this * level
-COMFORT_MAX_BASE = rd.ref("training.comfort_max_base")   # comfort max = base + per_level * level
-COMFORT_MAX_PER_LEVEL = rd.ref("training.comfort_max_per_level")   # comfort max per level
+COMFORT_MAX = rd.ref("training.comfort_max")   # comfort max at every level (owner 2026-12-10, package 61)
 COMFORT_RATE_BASE = rd.ref("training.comfort_rate_base")   # 1 comfort = base + per_level * level training
 COMFORT_RATE_PER_LEVEL = rd.ref("training.comfort_rate_per_level")   # comfort rate per level
 ATTENTION_COMFORT_MIN = rd.ref("training.attention_comfort_min")   # attention option 2: at least this
@@ -132,9 +131,9 @@ def level_up_training(new_level):
     return LEVEL_UP_PER_LEVEL * int(new_level)
 
 
-def comfort_max(level, bonus=0):
-    """Comfort max = 5 + 5 * level, modifiable by class/race/items."""
-    return COMFORT_MAX_BASE + COMFORT_MAX_PER_LEVEL * int(level) + int(bonus)
+def comfort_max(bonus=0):
+    """Comfort max = 10 at every level (resources.md "Comfort", owner 2026-12-10), modifiable by class/race/items."""
+    return COMFORT_MAX + int(bonus)
 
 
 def comfort_rate(level, bonus=0):

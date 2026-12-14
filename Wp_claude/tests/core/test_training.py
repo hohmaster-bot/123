@@ -62,7 +62,8 @@ S.case("level-up", "progression.md: level-up = 100 * new level", (200, 300))(
     lambda: (t.level_up_training(2), t.level_up_training(3)))
 
 # resources.md Comfort.
-S.case("comfort-max", "resources.md: comfort max 5 + 5*level (level 3 -> 20)", 20)(lambda: t.comfort_max(3))
+S.case("comfort-max", "resources.md (owner 2026-12-10, package 61): comfort max 10 at every level; bonus 2 -> 12", (10, 12))(
+    lambda: (t.comfort_max(), t.comfort_max(2)))
 
 # training.md Comfort for training [OWNER]: 1 comfort = 5 + 5 * level.
 S.case("comfort-rate", "training.md Comfort for training [OWNER]: 10, 15, 20 at levels 1-3", (10, 15, 20))(

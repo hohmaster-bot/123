@@ -147,11 +147,13 @@ After everyone acted, in this order [OWNER]:
 
 ## Spirit, mana, overload [OWNER]
 - Everyone has: HP, balance, balance regen, spirit, trauma points. Spirit pays item activations (1 spirit per "day" = until the short rest, or 5 per "decade" = until the long rest).
-- Spirit max [OWNER] = 5 + 5 * Cha modifier, never below 0 (Cha mod -1 or lower -> 0), plus bonuses/penalties by source.
-  [OWNER, package 9, closes Q33] Order: max(0, 5 + 5 * Cha mod) FIRST, THEN the bonuses (race, class, feats, other; may
-  be negative); the total is never below 0. Tests: Cha mod -2 (base -5 -> 0) + 3 = 3; + (-1) = 0; Cha mod +2 + 3 = 18.
-  Not typed in by hand. Tests: Cha mod +2 -> 15; -1 -> 0; -2 -> 0; +2 with bonus +3 -> 18.
-  The total after bonuses and penalties is never below 0 [OWNER] (Cha 8 with penalty -2 -> 0).
+- Spirit max [OWNER 2026-12-10, package 61; replaces "5 + 5 * Cha modifier"] = (level + Cha MODIFIER) * 5, never
+  below 0, plus bonuses/penalties by source (owner: "(уровень + Хар) x 5", the old document confirmed; Cha = the
+  modifier). Constant spirit.multiplier (5).
+  [OWNER, package 9, closes Q33] Order: max(0, (level + Cha mod) * 5) FIRST, THEN the bonuses (race, class, feats,
+  other; may be negative); the total is never below 0. Not typed in by hand.
+  Tests [package 61]: level 1, Cha mod +1 -> 10; level 3, Cha mod +2 -> 25; level 1, Cha mod -2 -> 0; level 1,
+  Cha mod -2 with bonus +3 -> 3; level 1, Cha mod +2 with bonus +3 -> 18; level 1, Cha mod -1 with penalty -2 -> 0.
 - Casters (mage): mana instead of slots. Divine casters: slots.
 - Mage cast cost: mana 1/3/5 by circle AND the same amount of balance. Gains X overload
   (X = casting time in ACTIONS, usually 2; spell duration does not matter) [OWNER, changed].
@@ -166,7 +168,11 @@ After everyone acted, in this order [OWNER]:
 - Rage-like buffs show charges left (2/3) and duration; duration ticks with initiative.
 
 ## Comfort [OWNER]
-- Resource burned during play or exchanged for training. Max formula 5 + 5*level, modifiable by class/race/items.
+- Resource burned during play or exchanged for training. [OWNER 2026-12-10, package 61; replaces "Max formula
+  5 + 5*level"] "максимум комфорта 10 (на начало цикла, игрок просто следит, чтобы потратить лишнее)": comfort max =
+  10 (constant training.comfort_max) at every level, still changed by effects "comfort_max" (class/race/items).
+  The exchange rate is unchanged: 1 comfort = 5 + 5 x level training (training.md).
+  Tests: level 1 / 3 / 7 -> max 10; effect +2 -> 12; 13 comfort -> shown red (over max), never blocked.
 - Chip goes red when current > max; player spends it down by the next session (see Over max).
 
 ## Comfort per fight [OWNER, package 38, decision 5; closes Q280]

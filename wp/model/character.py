@@ -373,7 +373,7 @@ class Character:
     balance_regen_bonus: int = 0
     bp_current: int = 0                # may be above max: "overcap" (narrative BP...), package 8 C
     bp_bonus: int = 0
-    # spirit: max derived (5 + 5 * Cha mod, min 0, + bonuses by source)
+    # spirit: max derived ((level + Cha mod) * 5, min 0, + bonuses by source; package 61)
     spirit_current: int = 0
     spirit_bonuses: Tuple[Tuple[str, int], ...] = ()
     # pools with a max typed by hand (class tables)

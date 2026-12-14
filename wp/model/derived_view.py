@@ -124,13 +124,17 @@ def balance_regen(ch):
     return dv.balance_regen(ch.level, ability_mod(ch, "con"), other)
 
 
-SPIRIT_BASE = rd.ref("spirit.base")
-SPIRIT_PER_CHA = rd.ref("spirit.per_cha")
+SPIRIT_MULT = rd.ref("spirit.multiplier")
+
+
+def spirit_base(ch):
+    """(level + Cha mod) * 5, never below 0 (resources.md "Spirit", owner 2026-12-10, package 61)."""
+    return max(0, SPIRIT_MULT * (int(ch.level) + ability_mod(ch, "cha")))
 
 
 def spirit_max(ch):
-    """5 + 5 * Cha mod, never below 0, then bonuses/penalties by source; the total is never below 0."""
-    base = max(0, SPIRIT_BASE + SPIRIT_PER_CHA * ability_mod(ch, "cha"))
+    """spirit_base, then bonuses/penalties by source; the total is never below 0."""
+    base = spirit_base(ch)
     return max(0, base + sum(v for _, v in ch.spirit_bonuses) + stg.value(ch, "spirit_max"))
 
 
@@ -183,7 +187,7 @@ def temp_hp_total(ch):
 
 
 def comfort_max(ch):
-    return tr.comfort_max(ch.level, ch.comfort_bonus + stg.value(ch, "comfort_max"))
+    return tr.comfort_max(ch.comfort_bonus + stg.value(ch, "comfort_max"))
 
 
 def comfort_pool(ch):
