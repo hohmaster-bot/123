@@ -142,6 +142,8 @@ class SourcesDialog(SizedDialog, QDialog):
         rows = dl.visible_rows(v["rows"], self.show_all.isChecked())
         self.hidden = len(v["rows"]) - len(rows)
         extra = []
+        if rows and not any(int(r["value"]) for r in v["rows"]):   # package 63 (Q449): every part 0: the formula
+            extra.append(tr("sources.zero_formula", formula=" ".join(nt.breakdown(tr, self.session, v))))
         if v.get("variants"):
             extra.append(", ".join(tr("ac.variant_value", label=tr(label), ac=ac) for _, label, ac in v["variants"]))
         if v.get("external"):

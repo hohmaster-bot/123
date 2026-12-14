@@ -2824,5 +2824,21 @@
  "form.field.keep_on_long_rest": "Не снимается длинным отдыхом",
  "catalog.field.keep_on_long_rest": "Не снимается длинным отдыхом",
  "rest_dialog.long_ended": "Долгий отдых: всё восстановлено. Закончились статусы в раундах: {names}.",
- "rest_dialog.long_done": "Долгий отдых: всё восстановлено."
+ "rest_dialog.long_done": "Долгий отдых: всё восстановлено.",
+ "sources.zero_formula": "Все части равны 0: {formula}",
+ "reason.negative_state_unknown": "Нет такого состояния ниже 0 ХП: {values[0]}",
+ "reason.negative_state_hp": "Состояние ниже 0 ХП выставляется только при ХП ниже 0 (сейчас ХП {values[0]})",
+ "warning.stabilize_roll": "Стабилизация: нужен успешный бросок d100 от 90 (бросаете сами) или черта «Автостабилизация»",
+ "defense_row.negative": "Ниже 0 ХП:",
+ "defense_row.negative_none": "не выбрано (ХП не теряются)",
+ "defense_row.negative_opt.dying": "при смерти (−{n} ХП за тик)",
+ "defense_row.negative_opt.resting": "без сознания, отдых (−{n} ХП за тик)",
+ "defense_row.negative_opt.stabilized": "стабилизирован ({n} ХП за тик)",
+ "defense_row.tip_negative": "Выберите состояние ниже 0 ХП (правила: «Состояния при ХП ниже 0»). Оно меняет потерю ХП на тике нулевой инициативы и пропадает при ХП 0 и выше.",
+ "status_window.place.state": "Состояние",
+ "status_window.source.state": "Состояние",
+ "status_window.state.below_zero": "пока ХП ниже 0",
+ "defense_row.negative_short.dying": "при смерти",
+ "defense_row.negative_short.resting": "без сознания",
+ "defense_row.negative_short.stabilized": "стабилизирован"
 }

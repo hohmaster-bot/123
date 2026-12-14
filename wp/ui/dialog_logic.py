@@ -11,7 +11,10 @@ pinned_rows(count, rows) -> rows of item indexes for a pinned tab bar: exactly `
 
 
 def visible_rows(rows, show_all):
-    return [r for r in rows if show_all or int(r.get("value", 0)) != 0]
+    """The rows shown: the zero rows hidden unless show all; package 63 (owner Q449): when EVERY row is 0 the zero
+    parts are shown (the formula), never an empty table."""
+    shown = [r for r in rows if show_all or int(r.get("value", 0)) != 0]
+    return shown if shown else list(rows)
 
 
 def show_all_start(saved, editor):

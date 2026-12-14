@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (1558)
+## Лишние ключи (нигде не нужны) (1578)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -21,6 +21,7 @@
 - `ability_hit.marks`
 - `ability_hit.note`
 - `ability_hit.note_hint`
+- `ability_hit.overflow`
 - `ability_hit.title.damage`
 - `ability_hit.title.drain`
 - `ability_hit.title.restore`
@@ -291,6 +292,14 @@
 - `defense_row.dr`
 - `defense_row.entry`
 - `defense_row.iterative`
+- `defense_row.negative`
+- `defense_row.negative_none`
+- `defense_row.negative_opt.dying`
+- `defense_row.negative_opt.resting`
+- `defense_row.negative_opt.stabilized`
+- `defense_row.negative_short.dying`
+- `defense_row.negative_short.resting`
+- `defense_row.negative_short.stabilized`
 - `defense_row.percent`
 - `defense_row.resist`
 - `defense_row.sr`
@@ -302,6 +311,7 @@
 - `defense_row.state.stabilized`
 - `defense_row.tip_dr`
 - `defense_row.tip_iterative`
+- `defense_row.tip_negative`
 - `defense_row.tip_percent`
 - `defense_row.tip_resist`
 - `defense_row.tip_sr`
@@ -463,6 +473,7 @@
 - `form.field.is_stance`
 - `form.field.item`
 - `form.field.iterative_step`
+- `form.field.keep_on_long_rest`
 - `form.field.kind`
 - `form.field.languages`
 - `form.field.level`
@@ -874,10 +885,13 @@
 - `rest_dialog.divine`
 - `rest_dialog.free`
 - `rest_dialog.hint`
+- `rest_dialog.long_done`
+- `rest_dialog.long_ended`
 - `rest_dialog.mana`
 - `rest_dialog.nothing`
 - `rest_dialog.option`
 - `rest_dialog.stat`
+- `rest_dialog.taken`
 - `rule_links.tip`
 - `rules_dialog.col.changed`
 - `rules_dialog.col.default`
@@ -968,6 +982,7 @@
 - `source.morale_scale`
 - `source.ot_stored`
 - `source.pain`
+- `source.pain_ability`
 - `source.pain_entry`
 - `source.pain_hp`
 - `source.pain_hp_cost`
@@ -1047,6 +1062,7 @@
 - `sources.total`
 - `sources.unknown_constant`
 - `sources.via`
+- `sources.zero_formula`
 - `spell_card.area`
 - `spell_card.book`
 - `spell_card.casting_time`
@@ -1103,6 +1119,7 @@
 - `status_window.place.entry`
 - `status_window.place.spell`
 - `status_window.place.spell_entry`
+- `status_window.place.state`
 - `status_window.source.active`
 - `status_window.source.all`
 - `status_window.source.catalog`
@@ -1114,6 +1131,8 @@
 - `status_window.source.race`
 - `status_window.source.spell_catalog`
 - `status_window.source.spells`
+- `status_window.source.state`
+- `status_window.state.below_zero`
 - `status_window.state.catalog`
 - `status_window.state.formula`
 - `status_window.state.formula_long`
@@ -1563,6 +1582,7 @@
 - `warning.prof_over_level`
 - `warning.prof_spell_none_left`
 - `warning.rules_change`
+- `warning.stabilize_roll`
 - `xp.goal`
 - `xp.log`
 - `xp.no_goal`

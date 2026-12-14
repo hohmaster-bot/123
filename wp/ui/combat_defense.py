@@ -7,6 +7,7 @@ modifiers per type (defense.percent), spell resistance (defense.spell_resistance
 choice = set_active_stance, RULES/combat.md "Stances"). Every part is hidden when it is 0 / none; every hover names
 the records that give the number (D-SRC: wp/app/number_tips.record_name). Nothing is computed here.
 """
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QWidget
 
 from wp.app import number_tips as nt
@@ -44,6 +45,11 @@ class DefenseRow(QWidget):
         self.state = QLabel()               # the state at HP below 0 and death (combat view negative_state, dead)
         self.state.setObjectName("overload")
         lay.addWidget(self.state)
+        self.negative_label = QLabel()      # package 63 (owner Q426): the player sets the state below 0 HP
+        lay.addWidget(self.negative_label)
+        self.negative = QComboBox()
+        self.negative.activated.connect(self._negative_chosen)
+        lay.addWidget(self.negative)
         self.stance_label = QLabel()
         self.stance_label.setObjectName("muted")
         lay.addWidget(self.stance_label)
@@ -95,6 +101,7 @@ class DefenseRow(QWidget):
         self.state.setText(tl.label(tr, "defense_row.state." + state, state) if state else "")
         self.state.setToolTip(tl.label(tr, "defense_row.tip_state." + state, "") if state else "")
         self.state.setVisible(bool(state))
+        below = self._negative(tr, combat)
         st = combat["stance"]
         self.stance_label.setText(tr("defense_row.stance"))
         self.stance.blockSignals(True)
@@ -108,7 +115,34 @@ class DefenseRow(QWidget):
         has_stance = bool(st.stances)
         self.stance.setVisible(has_stance)
         self.stance_label.setVisible(has_stance)
-        self.setVisible(bool(self.labels) or shown or has_stance or bool(state))
+        self.setVisible(bool(self.labels) or shown or has_stance or bool(state) or below)
+
+    def _negative(self, tr, combat):
+        """Package 63 (Q426): the state choice, shown only while HP < 0 (RULES/resources.md "Statuses at hp < 0")."""
+        below = int(combat.get("hp_current", 0)) < 0 and not combat.get("dead")
+        self.negative.blockSignals(True)
+        self.negative.clear()
+        self.negative.addItem(tr("defense_row.negative_none"), "")
+        for s, n in dict(combat.get("negative_loss", {})).items():
+            self.negative.addItem(tr("defense_row.negative_short." + s), s)     # short: the combat block is narrow
+            self.negative.setItemData(self.negative.count() - 1, tr("defense_row.negative_opt." + s, n=n),
+                                      Qt.ToolTipRole)
+        self.negative.setCurrentIndex(max(0, self.negative.findData(combat.get("negative_state") or "")))
+        self.negative.blockSignals(False)
+        self.negative_label.setText(tr("defense_row.negative"))
+        self.negative.setToolTip(tr("defense_row.tip_negative"))
+        self.negative.setVisible(below)
+        self.negative_label.setVisible(below)
+        if below:                          # the chosen state is in the box (its words): no second label
+            self.state.setVisible(False)
+        return below
+
+    def choose_negative(self, state):
+        """The combo box choice (also the tests / the button sweep): one set_negative_state command."""
+        return self.block.run("set_negative_state", state=state or "")
+
+    def _negative_chosen(self, index):
+        return self.choose_negative(self.negative.itemData(index) or "")
 
     def _stance_chosen(self, index):
         fid = self.stance.itemData(index) or None

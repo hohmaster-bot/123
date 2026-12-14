@@ -2824,5 +2824,21 @@
  "form.field.keep_on_long_rest": "Not ended by the long rest",
  "catalog.field.keep_on_long_rest": "Not ended by the long rest",
  "rest_dialog.long_ended": "Long rest: everything restored. Round statuses ended: {names}.",
- "rest_dialog.long_done": "Long rest: everything restored."
+ "rest_dialog.long_done": "Long rest: everything restored.",
+ "sources.zero_formula": "Every part is 0: {formula}",
+ "reason.negative_state_unknown": "no such state below 0 HP: {values[0]}",
+ "reason.negative_state_hp": "the state below 0 HP needs HP below 0 (HP now {values[0]})",
+ "warning.stabilize_roll": "stabilized: needs a d100 roll of 90+ (you roll it) or auto-stabilize",
+ "defense_row.negative": "Below 0 HP:",
+ "defense_row.negative_none": "not chosen (no HP loss)",
+ "defense_row.negative_opt.dying": "dying (−{n} HP per tick)",
+ "defense_row.negative_opt.resting": "unconscious, resting (−{n} HP per tick)",
+ "defense_row.negative_opt.stabilized": "stabilized ({n} HP per tick)",
+ "defense_row.tip_negative": "Choose the state below 0 HP (rules: \"Statuses at HP below 0\"). It changes the HP loss of the zero initiative tick and is cleared at HP 0 and above.",
+ "status_window.place.state": "State",
+ "status_window.source.state": "State",
+ "status_window.state.below_zero": "while HP below 0",
+ "defense_row.negative_short.dying": "dying",
+ "defense_row.negative_short.resting": "unconscious",
+ "defense_row.negative_short.stabilized": "stabilized"
 }

@@ -39,8 +39,9 @@ Spell Resistance is separate (vs spells, not a damage step).
   (also when balance is already 0). Overflow -> trauma points (ОТ). HP always loses the full damage.
 - Example [OWNER]: balance 1, hit 10 -> HP -10, balance 0, overflow 9 -> trauma +9, pain +1.
 - [OWNER 2026-12-10, package 61] Ability damage lowers the current balance by 2 x the points, ability drain by
-  3 x; the balance just floors at 0 there (no pain, no OT; Q440). Details: stats.md "Ability damage lowers the
-  balance".
+  3 x. [OWNER 2026-12-14, package 63, Q440 changed] "истощение и урон наносит боль и ОТ": the part below 0 becomes
+  OT and +1 pain, exactly like a hit (one ability damage / drain entry = one hit, Q450). Details: stats.md "Ability
+  damage lowers the balance".
   Then hits of 1 and 1 (balance not restored): each HP -1, pain +1, trauma +1 -> totals HP -12, pain 3, trauma 11.
 - Damage input: button "take damage" + optional DR/- and Resistance selector (by damage type) applied before the above.
   DR/Resistance come from the sheet's effects. [UI wish]
@@ -117,6 +118,15 @@ Spell Resistance is separate (vs spells, not a damage step).
 - Pain removal: rest / long rest options, rare spells, events.
 - Diehard (checkbox) changes dying: 2 clean actions, 3rd still costs pain, HP loss per tick 0 (custom amount possible).
 - Auto-stabilize (separate trait): player may always choose "stabilized" while negative.
+- [OWNER 2026-12-14, package 63, Q426] "в статусах нет?": the status catalog has no such states (checked: core.json,
+  classic.json, spells_auto.json), so the combat tab defense / state line has the control «Ниже 0 ХП:» (shown only
+  while HP < 0): не выбрано / при смерти / без сознания, отдых / стабилизирован (command set_negative_state). The
+  state changes the HP loss of the zero initiative tick (-2 dying, -1 resting, 0 stabilized; constant dying.hp_loss;
+  Diehard as above). It is refused at HP >= 0 (it exists only below 0 and is cleared at 0+). Stabilized without
+  auto-stabilize is set with a warning (the d100 90+ roll is made at the table; warn, never block). The statuses
+  window shows the chosen state in «Активные сейчас» (and «Все»), source «Состояние». HP below 0 with no state
+  chosen loses no HP per tick (unchanged; Q453). Tests: HP -3, dying -> a tick -> HP -5; resting -> -4; stabilized
+  -> -3; HP 2, dying -> refused; healed to 0 -> the state cleared.
 - Damage UI [OWNER]: [Take damage][gear icon]; gear opens DR/- and Resistance selection.
 - Some abilities ignore death for a couple of rounds (not modeled), some change the cap (modeled).
 

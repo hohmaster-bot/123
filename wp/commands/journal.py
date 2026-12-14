@@ -18,7 +18,7 @@ KIND = {
     "damage": ("take_damage", "damage_to_balance", "pay_hp_cost", "spend_balance"),
     "heal": ("restore", "set_value", "set_temp_hp", "restore_mana"),
     "status": ("add_status", "activate_status", "remove_status", "delete_status", "set_status_duration",
-               "set_status_hidden", "set_status_favorite"),
+               "set_status_hidden", "set_status_favorite", "set_negative_state"),
     "charges": ("spend_charge", "set_charges", "restore_charges", "spend_pool", "restore_pool", "add_pool",
                 "edit_pool", "remove_pool", "spend_bp", "restore_all_balance", "spend_reaction", "restore_reactions",
                 "spend_reroll", "restore_reroll"),

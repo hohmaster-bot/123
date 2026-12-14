@@ -422,6 +422,8 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
 #### Maneuvers
 - CMB / CMD / SR (SR not added yet, trait of race/class/feat).
 - CMD does NOT follow AC rules. CMB gets weapon-group bonuses and others.
+- [OWNER 2026-12-14, package 63, Q439 closed: "keep as built"] The old document ББМ = ББА + Сил and БЗМ = 10 + ББА +
+  Сил + Лов has no size; the program adds the size (and Finesse) as RULES say: RULES win, no change.
 - Attack and CMB can use Dex instead of Str via option on the Attack/CMB or settings ("has finesse"):
   then the better of Str/Dex is used.
 - Size (small/medium/large) affects attack, CMB, CMD.
@@ -542,6 +544,10 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   ("Gone" = inactive since package 11: the entry stays in the container.)
 - [OWNER, package 8] An N-ticks status needs its number: adding one without ticks is refused with a clear message.
   A status id already on the sheet cannot be added a second time.
+- [OWNER 2026-12-14, package 63, Q444 changed] The long rest ends every ACTIVE status counted in rounds (N ticks), e.g.
+  the rage aftermath «Утомлён», unless the status has the field «Не снимается длинным отдыхом» (keep_on_long_rest,
+  default off; in the status forms, the status catalog schema and the spell status block). Until-ended statuses (and
+  until end of combat, instant) are not touched by the long rest. Details and tests: rest.md "Long rest".
 - Until end of combat.
 - Narrative infinite: until the GM cancels.
 - Instant/one-shot (applied once, e.g. temp HP).
@@ -882,6 +888,13 @@ Terms: BP (БП) = pain threshold, a resource shown "cur of max" (e.g. 4/4). Bal
 - Does NOT restore only injuries and curses. Temp HP is not touched (a possible checkbox "clear temp HP" later).
 - Items with charges get checkbox "restore charges on long rest"; consumables are not restored.
 - Long rest NEVER clears trauma points (OT), comfort, or injury charges: those are reset by hand only [OWNER confirmed].
+- [OWNER 2026-12-14, package 63, Q444 changed] Statuses that count in ROUNDS end at the long rest by default (e.g. the
+  rage aftermath «Утомлён»). A status field «Не снимается длинным отдыхом» (default off) keeps the exceptions the owner
+  wants. Until-ended statuses are not touched (unchanged). The long rest message lists what ended («Закончились
+  статусы в раундах: ...»). A status ended by the long rest gives its aftermath like any end (buffs.md "Aftermath");
+  an aftermath that is itself a round status without the flag ends in the same rest (its rounds pass within the
+  rest; assumption Q452). Tests: Утомлён 12 rounds -> gone after the long rest; the same with the flag -> stays;
+  an until-ended status -> stays.
 
 #### Short rest [OWNER]
 - [package 17] Effects "short_rest_heal" (added to the free heal after the "larger of" rule) and
@@ -897,8 +910,15 @@ Terms: BP (БП) = pain threshold, a resource shown "cur of max" (e.g. 4/4). Bal
    | Restore all spirit | 2 BP |
    | Restore 1 stat: returns 1 point of stat damage (stats.md) | 1 BP |
    | Remove 1 pain | 1 BP |
-   | Restore mana by regen (the rest regeneration; a GM / ability restore is restore_mana, classes_magic.md) | free once, then 1 BP |
+   | Restore mana by regen (the rest regeneration; a GM / ability restore is restore_mana, classes_magic.md) | free (once, package 63) |
    | Restore divine casts (chance from Court; only for a character with divine slots [OWNER, package 8]) | 1 BP |
+   [OWNER 2026-12-14, package 63, Q446 changed] EVERY option can be taken ONCE per short rest, EXCEPT the heal
+   (2 + level per pick; each pick after the free one costs 1 BP), which can be taken any number of times. Once:
+   pain (1 pain), charges, spirit, ability damage (ONE point of ONE ability), mana (so the mana option is always the
+   free one: the "then 1 BP" price of the table is never reached), a divine slot. A second take of a once option is
+   refused (reason rest_option_taken); the short rest window greys a used option with the hover «уже взято в этом
+   отдыхе» (the other abilities once one ability is picked). Tests: pain twice -> refused; heal 3 times -> 3 BP paid
+   (3 picks after the free heal); Str and Dex damage in one rest -> refused; mana, then mana -> refused.
 4. Only options with something to restore are shown (stat not damaged -> "Restore 1 stat" hidden; same for every option).
 5. Other BP sources (allies, skill checks, class, feats) add BP (may go above max). Effects can modify rest
    (e.g. owner's race doubles the natural recovery bonus on short rest).
@@ -1187,6 +1207,16 @@ invented. Отступник is the class the owner calls "воин-маг". Mec
 - Decision 7 (Q367, owner "да"): the worn armor AC bonus is the formula variable armor_ac; Бункерная защита shows the
   number "максимум скопленных временных хитов" = 2 * armor_ac (armor 4 -> 8).
 
+#### Owner answers [OWNER 2026-12-14, package 63] (QUESTIONS_RC.md: "keep as built", the owner did not object)
+- Q368: the mark «магического поля» drops when the overload reaches 0 at the zero initiative tick (or by «Стабильная
+  магия»); typing the overload 0 by hand does not drop it. Kept as built.
+- Q369: the one-shot wizard abilities whose effect is on another creature (Взрыв барьера, Подавление боли, Дождь
+  магии, Старение): the button drops the mark only; the effect on the ally / enemy stays text. Kept as built.
+- Q371: the 10 tower bonuses are shipped base items; only the numbers the sheet has are effects (Лаборатория,
+  Серебряная и Золотая магия); the rest are names / text. Kept as built.
+- Q394: metamagic changes the circle and the mana (+2 per circle); Quicken does not change the overload (2 actions);
+  Heighten does not raise the DC. Kept as built (spells.md "Metamagic").
+
 #### Structure
 - Class entry (catalog kind classes, classes.json): name, hit die, own professionalism (its text; its numbers are class numbers),
   typed_numbers (BAB / saves stay the typed values, D-C1), spellbook, and for Колдун the known spells table
@@ -1332,8 +1362,9 @@ Spell Resistance is separate (vs spells, not a damage step).
   (also when balance is already 0). Overflow -> trauma points (ОТ). HP always loses the full damage.
 - Example [OWNER]: balance 1, hit 10 -> HP -10, balance 0, overflow 9 -> trauma +9, pain +1.
 - [OWNER 2026-12-10, package 61] Ability damage lowers the current balance by 2 x the points, ability drain by
-  3 x; the balance just floors at 0 there (no pain, no OT; Q440). Details: stats.md "Ability damage lowers the
-  balance".
+  3 x. [OWNER 2026-12-14, package 63, Q440 changed] "истощение и урон наносит боль и ОТ": the part below 0 becomes
+  OT and +1 pain, exactly like a hit (one ability damage / drain entry = one hit, Q450). Details: stats.md "Ability
+  damage lowers the balance".
   Then hits of 1 and 1 (balance not restored): each HP -1, pain +1, trauma +1 -> totals HP -12, pain 3, trauma 11.
 - Damage input: button "take damage" + optional DR/- and Resistance selector (by damage type) applied before the above.
   DR/Resistance come from the sheet's effects. [UI wish]
@@ -1410,6 +1441,15 @@ Spell Resistance is separate (vs spells, not a damage step).
 - Pain removal: rest / long rest options, rare spells, events.
 - Diehard (checkbox) changes dying: 2 clean actions, 3rd still costs pain, HP loss per tick 0 (custom amount possible).
 - Auto-stabilize (separate trait): player may always choose "stabilized" while negative.
+- [OWNER 2026-12-14, package 63, Q426] "в статусах нет?": the status catalog has no such states (checked: core.json,
+  classic.json, spells_auto.json), so the combat tab defense / state line has the control «Ниже 0 ХП:» (shown only
+  while HP < 0): не выбрано / при смерти / без сознания, отдых / стабилизирован (command set_negative_state). The
+  state changes the HP loss of the zero initiative tick (-2 dying, -1 resting, 0 stabilized; constant dying.hp_loss;
+  Diehard as above). It is refused at HP >= 0 (it exists only below 0 and is cleared at 0+). Stabilized without
+  auto-stabilize is set with a warning (the d100 90+ roll is made at the table; warn, never block). The statuses
+  window shows the chosen state in «Активные сейчас» (and «Все»), source «Состояние». HP below 0 with no state
+  chosen loses no HP per tick (unchanged; Q453). Tests: HP -3, dying -> a tick -> HP -5; resting -> -4; stabilized
+  -> -3; HP 2, dying -> refused; healed to 0 -> the state cleared.
 - Damage UI [OWNER]: [Take damage][gear icon]; gear opens DR/- and Resistance selection.
 - Some abilities ignore death for a couple of rounds (not modeled), some change the cap (modeled).
 
@@ -1601,10 +1641,16 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   at most +2, speed -10 ft AND the armor check penalty worse by 2 (constant load.heavy_armor_penalty -2; only the
   skills that take the armor penalty). Until package 61 the dodge cap and the -10 ft started above the maximum
   only; now they start above the light threshold. Above the maximum (drag only) the same three apply, not twice
-  (assumption, Q441). The heavy load part of the armor penalty is its own part: the reductions of the armor penalty
-  (effect "armor_skill_penalty") reduce the items part only (assumption, Q441). Sources name it "Тяжёлая нагрузка"
+  (package 61; kept, Q441 closed in package 63). The heavy load part of the armor penalty is its own part: the reductions of the armor penalty
+  (effect "armor_skill_penalty") reduce the items part only (package 61; kept, Q441 closed in package 63). Sources name it "Тяжёлая нагрузка"
   (skills, speed, the AC cells). Tests: Str 10, 80 L (light max 59) -> speed 20 - 10 = 10, Dex 18 (+4) -> dodge
   +2, a skill with the armor penalty -2 (with armor -3 -> -5), a skill without it unchanged; 59 L -> no change.
+- [OWNER 2026-12-14, package 63, Q441 changed] The heavy load armor check penalty (-2) applies ONLY to the skills
+  based on Сил and Лов: not to every skill that takes the armor penalty, not to crafting, not to the skills of the
+  other abilities. The dodge cap +2 and the -10 ft stay. The items part of the armor penalty is unchanged (the
+  skills that take it). A Сил / Лов skill gets the -2 by its ability alone (the shipped Сил / Лов skills all take
+  the armor penalty, so both readings give the same numbers; assumption Q451). Tests: heavy load, no armor: Атлетика
+  (Сил; the owner's "Climb", the climbing skill of this list) -2, Акробатика (Лов) -2, Восприятие (Муд) 0.
 - Armor slowdown [OWNER, package 12, Q72]: a WORN armor (on the doll, not at 0 HP: the same items as the armor bonus)
   subtracts its speed_penalty_ft from the derived speed. Effect target "armor_slowdown_reduction" (feats, abilities,
   statuses, items): a positive value reduces the slowdown, never below 0 slowdown in total; the value "all" ignores it
@@ -2490,17 +2536,28 @@ Mechanical hooks mentioned by the owner (only these are rules, the rest is flavo
 - Tests: Str 18/18, drain 1 -> 17/18; short rest 1 BP -> 18/18; permanent damage 1 on 18/18 -> 17/17;
   Str 18 with damage 3 (15/18), permanent damage 1 -> 14/17 [OWNER].
 
+#### Stats line colours [OWNER 2026-12-14, package 63, Q443 closed: "keep as built"]
+- The stats line of the identity block («Сил 11, Лов 10 ...»): the RACE part counts as the base (Рагмал Хар 13 - 2 =
+  11 and Вын 9 + 2 = 11 in the normal colour); red = damage, drain or a negative non-race bonus; green = only positive
+  non-race bonuses. The tab «Характеристики» shows the race in its own column.
+
 #### Ability damage lowers the balance [OWNER 2026-12-10, package 61]
 - The old document "Баланс": "Получение урона по характеристикам снижает баланс - на удвоенное число потерянных
   характеристик для ability damage и на утроенное для ability drain."
 - Ability damage (the field "damage": the current value only) lowers the CURRENT balance by 2 x the points lost;
   ability drain = the PERMANENT damage of this file (the field "permanent": max and current) lowers it by 3 x
   (constants balance.per_ability_damage 2, balance.per_ability_drain 3). Only a rise counts: restoring the points
-  gives no balance back. The balance floors at 0: no pain, no OT (assumption of package 61, Q440; the drain =
-  "permanent" mapping is Q440 too). Where: the sheet editor (command edit_ability), the only place where the window
+  gives no balance back. (Package 61 floored the balance at 0 with no pain / OT: REPLACED by the owner line below.)
+- [OWNER 2026-12-14, package 63, Q440 changed] "истощение и урон наносит боль и ОТ". The balance loss of ability
+  damage / drain works like a hit on the balance (resources.md "Balance"): the balance floors at 0, the part that
+  would take it below 0 becomes OT and gives +1 pain; HP are not touched. One ability damage / drain entry (one
+  change of one ability) = one hit: +1 pain once, whatever the points (assumption Q450); the combat balance cap does
+  not drop from it (assumption Q450: no rule names the cap here). The drain = "permanent" mapping stays (Q440 (a),
+  confirmed by the owner: "keep as built"). Where: the sheet editor (command edit_ability), the only place where the window
   records ability damage; the journal line names the balance lost.
-- Tests: balance 10, damage 1 -> 8 (-2); drain 1 -> 7 (-3); damage 2 + drain 1 at once -> 3; balance 1, damage 1 ->
-  0 (no pain, OT unchanged); damage 3 -> 1 (restore) -> balance unchanged.
+- Tests: balance 10, damage 1 -> 8 (-2); drain 1 -> 7 (-3); damage 2 + drain 1 at once -> 3; damage 3 -> 1
+  (restore) -> balance unchanged. Package 63: balance 5, Str damage 1 -> 3, no pain; balance 3, damage 2 (needs 4)
+  -> 0, OT 1, pain +1; balance 2, drain 1 (needs 3) -> 0, OT 1, pain +1; balance 1, damage 1 -> 0, OT 1, pain +1.
 
 ## File: training.md
 

@@ -575,6 +575,9 @@
   "set_active_stance": [
    "all"
   ],
+  "set_negative_state": [
+   "all"
+  ],
   "set_attack_source": [
    "sheet",
    "log"

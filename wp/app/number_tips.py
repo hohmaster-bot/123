@@ -83,8 +83,12 @@ def breakdown(tr, session, view):
     """The breakdown lines of a Sources view (the counted rows that are not 0)."""
     rows = [r for r in view["rows"] if r["counted"] and r["value"]]
     total = int(view["total"])
-    if not rows:
-        return [tr("tip.no_sources", total=total)]
+    if not rows:                       # package 63 (owner Q449): all parts 0 -> the formula with its zero parts
+        rows = [r for r in view["rows"] if r["counted"]]
+        if not rows:
+            return [tr("tip.no_sources", total=total)]
+        return _join([("" if i == 0 else " + ") + _named(tr, session, r) + " 0" for i, r in enumerate(rows)]
+                     + [" = " + _value(total)])
     if len(rows) == 1 and int(rows[0]["value"]) == total:
         r = rows[0]
         return [tr("tip.single", name=_named(tr, session, r))]
@@ -94,6 +98,11 @@ def breakdown(tr, session, view):
         sign = "" if i == 0 else (" + " if v >= 0 else " - ")
         parts.append(sign + _named(tr, session, r) + " " + _value(abs(v) if i else v))
     parts.append(" = " + _value(total))
+    return _join(parts)
+
+
+def _join(parts):
+    """The parts of a breakdown wrapped at WRAP characters; the total stays on the last line."""
     lines, cur = [], ""
     for p in parts:
         if cur and len(cur) + len(p) > WRAP and not p.startswith(" = "):   # the total stays on its line

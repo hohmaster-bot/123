@@ -60,7 +60,13 @@ class StatusWindowPage(Page):
         self.source.blockSignals(False)
         self._filling = False
 
+    def row_name(self, tr, r):
+        """Package 63: the state below 0 HP by its words; every other row by its own name."""
+        return tr("defense_row.state." + r.name) if r.place == sw.STATE else r.name
+
     def state_text(self, tr, r):
+        if r.place == sw.STATE:            # package 63 (Q426): "poka KhP nizhe 0", the HP loss in the hover
+            return tr("status_window.state.below_zero")
         if r.place in (sw.ENTRY, sw.SPELL_ENTRY) and r.sid is None:
             return tr("status_window.state.catalog")
         if r.place == sw.SPELL_ROW and r.sid is None:
@@ -86,6 +92,9 @@ class StatusWindowPage(Page):
         return tr("status_window.place." + r.place)
 
     def tip(self, tr, r):
+        if r.place == sw.STATE:
+            return NEWLINE.join([tr("status_window.tip.source", src=self.place_text(tr, r)),
+                                 tr("defense_row.tip_state." + r.name), tr("defense_row.tip_negative")])
         lines = [tr("status_window.tip.source", src=self.place_text(tr, r) + (" (%s)" % r.source if r.source else "")),
                  tr("status_window.tip.kind", kind=self.kind_text(tr, r.kind)),
                  tr("status_window.tip.state", state=self.state_text(tr, r))]
@@ -120,7 +129,7 @@ class StatusWindowPage(Page):
         self.shown = rows
         self.summary.setText(tr("status_window.summary", source=self.source_label(tr, src), n=len(rows),
                                 active=sum(1 for x in s.character.statuses if x.active)))
-        self.fill(list(rows), [(r.name, self.kind_text(tr, r.kind), self.state_text(tr, r), r.escape_dc,
+        self.fill(list(rows), [(self.row_name(tr, r), self.kind_text(tr, r.kind), self.state_text(tr, r), r.escape_dc,
                                 self.place_text(tr, r)) for r in rows])
         for i, r in enumerate(rows):
             t = self.tip(tr, r)

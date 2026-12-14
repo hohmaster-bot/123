@@ -12,6 +12,7 @@ spell_status(spid, index, timer, ticks): the status block row `index` of a known
     apply_status of a spell catalog status (source spell:...).
 set_status_group(sid, group, entry): "sokhranit' kak istochnik...": the status goes to the player's own source of the
     window ("Soyuzniki"); with an entry (a catalog row not on the sheet) an inactive copy is saved there.
+set_negative_state(state): package 63 (Q426): the state below 0 HP chosen by the player (dying / resting / stabilized).
 Everything else (on / off, end, change the rounds, delete) is the status container commands (combat_cmds).
 """
 from dataclasses import replace
@@ -155,6 +156,7 @@ def row_entry(sp, row, index):
     return dict(base, id="%s_%d" % (sp.spid, index), name=row.name or base.get("name") or sp.name,
                 text=row.text or base.get("text") or base.get("description", ""),
                 kind=row.kind if row.kind in (ef.BUFF, ef.DEBUFF) else ef.BUFF, escape_dc=row.escape_dc,
+                keep_on_long_rest=bool(row.keep_on_long_rest or base.get("keep_on_long_rest", False)),
                 duration=ef.INFINITE, duration_text=str(getattr(sp, "duration", "") or ""), nominal_rounds=0)
 
 
@@ -188,3 +190,27 @@ def set_status_group(ch, sid="", group="", entry=None):
         raise CommandError("no status with id %r" % (sid,), "no_status_id", values=(sid,))
     new = replace(ch, statuses=tuple(replace(s, own_source=group) if s.sid == sid else s for s in ch.statuses))
     return commit(new, "set_status_group", "%s -> %s" % (st.name, group or "-"))
+
+
+NEGATIVE_STATES = ("dying", "resting", "stabilized")    # wp/core/statuses.py: DYING, RESTING, STABILIZED
+
+
+@command
+def set_negative_state(ch, state=""):
+    """Package 63 (owner 2026-12-14, Q426): the player SETS the state below 0 HP (RULES/resources.md "Statuses at hp
+    < 0": "player sets manually"): dying (-2 HP per tick), resting (-1), stabilized (0); "" = none chosen. The state
+    lives only while HP < 0 (base.normalize clears it at HP >= 0), so setting one at HP >= 0 is refused (an impossible
+    state). Stabilized needs auto-stabilize or a d100 90+ roll made at the table: the program does not roll, so it is
+    set with a warning when the sheet has no auto-stabilize (warn, never block)."""
+    from wp.core import statuses as nst
+    state = str(state or "")
+    if state and state not in NEGATIVE_STATES:
+        raise CommandError("unknown state %r" % (state,), "negative_state_unknown", values=(state,))
+    if state and not nst.in_negatives(ch.hp_current):
+        raise CommandError("the state below 0 HP needs HP below 0 (HP %d)" % ch.hp_current, "negative_state_hp",
+                           values=(ch.hp_current,))
+    info = {}
+    if state == nst.STABILIZED and not ch.traits.auto_stabilize:
+        info["warnings"] = ("stabilize_roll",)
+    new = replace(ch, negative_state=state or None)
+    return commit(new, "set_negative_state", "state below 0 HP: %s" % (state or "-"), info)

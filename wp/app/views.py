@@ -81,11 +81,18 @@ def _resource_buttons(session):
     return {k: tuple(v) for k, v in out.items()}
 
 
+def _negative_loss(ch):
+    """Package 63: the HP lost per zero-initiative tick in each state below 0 HP (RULES/resources.md, with the traits)."""
+    from wp.core import statuses as nst
+    return {s: int(nst.hp_loss_per_tick(s, ch.traits)) for s in (nst.DYING, nst.RESTING, nst.STABILIZED)}
+
+
 def combat(ch, session=None):
     return {"in_combat": ch.in_combat, "round": ch.combat_round, "iterative_count": ch.iterative_count,
             "next_iterative": itv.penalty(ch), "morale_scale": ch.morale_scale, "morale_bonus": dv.morale_bonus(ch),
             "morale": _morale(ch),
             "negative_state": ch.negative_state, "dead": dv.is_dead(ch), "reactions": _pool(reaction_cmds.reactions_pool(ch)),
+            "hp_current": ch.hp_current, "negative_loss": _negative_loss(ch),     # package 63 (Q426): the state control
             "stance": stv.stance_view(ch), "defense": dfv.defense_view(ch), "actions": action_cmds.actions_view(ch),
             "morale_active": ch.in_combat, "action_squares": _squares(action_cmds.actions_pool(ch)),
             "reaction_squares": _squares(reaction_cmds.reactions_pool(ch)), "mechanics": rule_set.view(ch)}

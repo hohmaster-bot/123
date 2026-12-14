@@ -25,6 +25,7 @@ FIXED = (ACTIVE, ALL)
 # the status words the window needs (wp/ui imports nothing of the core, D25)
 TICKS, END_OF_COMBAT, TIMER, DEBUFF = ef.TICKS, ef.END_OF_COMBAT, ef.TIMER, ef.DEBUFF
 SHEET, ENTRY, SPELL_ROW, SPELL_ENTRY = "sheet", "entry", "spell", "spell_entry"   # Row.place
+STATE = "state"                        # package 63 (Q426): the state below 0 HP (not a status record: a row to see)
 OWN = "own"
 
 
@@ -235,8 +236,22 @@ def rows(session, source):
         return _rows(session, ch, source)
 
 
+def state_row(ch):
+    """Package 63 (owner Q426: "v statusakh net?"): the state below 0 HP chosen by the player (dying / resting /
+    stabilized) as a row of "active now" (source "Sostoyanie"; name = the state id, the window names it); None when
+    no state is set. remaining = the HP lost per tick in it (RULES/resources.md, with the traits)."""
+    if not ch.negative_state:
+        return None
+    from wp.core import statuses as nst
+    return Row(key=STATE + ":" + ch.negative_state, name=ch.negative_state, kind=DEBUFF, place=STATE, category=STATE,
+               active=True, remaining=int(nst.hp_loss_per_tick(ch.negative_state, ch.traits)))
+
+
 def _rows(session, ch, source):
     sheet = [_sheet_row(ch, s) for s in ch.statuses]
+    state = state_row(ch)
+    if source in (ACTIVE, ALL) and state is not None:
+        sheet = [state] + sheet
     if source == ACTIVE:
         return tuple(r for r in sheet if r.active)
     if source == ALL:
@@ -270,6 +285,8 @@ def actions(row):
     if row is None:
         return ()
     out = []
+    if row.place == STATE:             # package 63: set on the combat tab (set_negative_state); nothing to press here
+        return ()
     if row.place == SHEET:
         out.append("end" if row.active else "on")
         if row.duration == ef.TICKS and row.active:     # package 58: was row.rounds (the button never showed)
