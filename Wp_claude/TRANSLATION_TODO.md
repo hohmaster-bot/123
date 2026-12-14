@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (1546)
+## Лишние ключи (нигде не нужны) (1558)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -871,6 +871,13 @@
 - `resources.edit_temp`
 - `resources.edit_value`
 - `resources.overload`
+- `rest_dialog.divine`
+- `rest_dialog.free`
+- `rest_dialog.hint`
+- `rest_dialog.mana`
+- `rest_dialog.nothing`
+- `rest_dialog.option`
+- `rest_dialog.stat`
 - `rule_links.tip`
 - `rules_dialog.col.changed`
 - `rules_dialog.col.default`
@@ -1215,6 +1222,9 @@
 - `tabs_page.catalogs.all_values`
 - `tabs_page.catalogs.buy`
 - `tabs_page.catalogs.class_card`
+- `tabs_page.catalogs.code_copied`
+- `tabs_page.catalogs.code_imported`
+- `tabs_page.catalogs.copy_code`
 - `tabs_page.catalogs.delete`
 - `tabs_page.catalogs.duplicate`
 - `tabs_page.catalogs.edit_entry`
@@ -1234,6 +1244,8 @@
 - `tabs_page.catalogs.pack_kind.class_prof`
 - `tabs_page.catalogs.pack_kind.race`
 - `tabs_page.catalogs.pack_summary`
+- `tabs_page.catalogs.paste_code`
+- `tabs_page.catalogs.paste_label`
 - `tabs_page.catalogs.range_from`
 - `tabs_page.catalogs.range_from_value`
 - `tabs_page.catalogs.range_to`

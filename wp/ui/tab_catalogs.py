@@ -24,7 +24,7 @@ EDITING = ("edit_entry", "new_entry", "duplicate", "delete", "reset", "export_fi
 class CatalogsPage(Page):
     TAB = "catalogs"
     COLS = ("id", "name", "type", "source", "layer")
-    ACTIONS = ("buy", "add", "effects", "new_file", "class_card") + EDITING   # Buy / Add (39), a new user file (40),
+    ACTIONS = ("buy", "add", "effects", "copy_code", "paste_code", "new_file", "class_card") + EDITING   # Buy / Add (39), a new user file (40),
     # editing (41), the class card of the character's class (package 51, Q380: editor mode)
     EDITOR_ACTIONS = EDITING + ("class_card",)   # package 41 P3: only in the editor mode (owner decision 2)
     NEEDS_ROW = False
@@ -290,6 +290,30 @@ class CatalogsPage(Page):
         self._show()
         return r
 
+    def copy_code(self, row):
+        """Package 62 (gear.md "Item codes / sharing"): the code of the selected entry to the clipboard (and shown)."""
+        from wp.app import catalog_files as cf
+        win, tr = self.block.win, self._tr
+        code = cf.entry_code(self.session, row.kind, row.id)
+        if not code or win is None:
+            return None
+        from PySide6.QtGui import QGuiApplication
+        QGuiApplication.clipboard().setText(code)
+        win.info(tr("menu.catalog"), tr("tabs_page.catalogs.code_copied", name=row.name) + "\n" + code)
+        return code
+
+    def paste_code(self):
+        from wp.app import catalog_files as cf
+        win, tr = self.block.win, self._tr
+        if win is None:
+            return None
+        code = win.ask_text(tr("tabs_page.catalogs.paste_code"), tr("tabs_page.catalogs.paste_label"))
+        if not code or not code.strip():
+            return None
+        r = cf.import_code(self.session, code)
+        return self._done(r, "tabs_page.catalogs.code_imported", name=r.info.get("name", ""),
+                          kind=tr("catalog.kind." + str(r.info.get("kind", ""))))
+
     def edit(self, key):
         """Package 41 P3 (decision 1): the catalog entry editing of the editor mode; every change goes to the user
         files (D21), the shipped files never change."""
@@ -336,7 +360,11 @@ class CatalogsPage(Page):
             return self.edit(key)
         if key == "new_file":
             return self.new_file()
+        if key == "paste_code":            # package 62: an entry code of another player -> a new user entry
+            return self.paste_code()
         row = self.selected()
+        if key == "copy_code":
+            return self.copy_code(row) if row is not None else None
         if row is None:
             return None
         if key in ("buy", "add"):

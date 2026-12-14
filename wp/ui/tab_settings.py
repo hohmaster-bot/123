@@ -15,6 +15,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QFormLayout, QPushButton, Q
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui.shell_data import SHELL
+from wp.ui import tab_logic
 
 CLASSIC = "classic"
 COMBO_CHARS = 10                       # a combo box shows about this many characters (it never widens the tab)
@@ -161,7 +162,7 @@ class SettingsPage(QWidget):
             tv = s.themes_view()
             w["theme"].clear()
             for tid, name, _layer, _warn in tv["themes"]:
-                w["theme"].addItem(name or tid, tid)
+                w["theme"].addItem(tab_logic.label(self._tr, "theme." + tid, name or tid), tid)   # p62: shipped in Russian
             self._pick(w["theme"], s.setting("theme"))
             for key in ("language", "font_family", "font_family_numbers", "journal_mode", "resource_style"):
                 self._pick(w[key], s.setting(key))

@@ -2804,5 +2804,17 @@
  "source.ability_base": "base",
  "source.ability_race": "race",
  "source.ability_damage": "damage",
- "source.ability_drain": "drain"
+ "source.ability_drain": "drain",
+ "tabs_page.catalogs.copy_code": "Copy code",
+ "tabs_page.catalogs.paste_code": "Paste code...",
+ "tabs_page.catalogs.paste_label": "Entry code (another player copies it with 'Copy code'):",
+ "tabs_page.catalogs.code_copied": "The code of '{name}' is in the clipboard. Send it to another player; they press 'Paste code...':",
+ "tabs_page.catalogs.code_imported": "The entry '{name}' ({kind}) is in your catalog now. Take it with 'Add' or 'Buy'.",
+ "rest_dialog.free": "Free: +1 BP and a heal of {heal} HP. Then BP may buy the options below (0 = none).",
+ "rest_dialog.option": "{name} ({cost} BP)",
+ "rest_dialog.stat": "Ability damage: {stat} ({cost} BP per point; no rest removes drain)",
+ "rest_dialog.mana": "Mana: the amount the master gives ({cost} BP, the first time free)",
+ "rest_dialog.divine": "Divine slot: circle (0 = none; {cost} BP)",
+ "rest_dialog.hint": "If the BP are not enough, the program says so and changes nothing.",
+ "rest_dialog.nothing": "Short rest: nothing to restore (HP, BP and the rest are already full)."
 }

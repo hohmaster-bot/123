@@ -245,6 +245,7 @@
       "FLARE": "WCAG 2 relative luminance / contrast formula (not a game rule)",
       "HEX": "WCAG 2 relative luminance / contrast formula (not a game rule)"
     },
+    "wp/ui/rest_dialog.py": ["COUNT_MAX", "AMOUNT_MAX"],
     "wp/ui/tab_abilities.py": {
       "MAX_POINTS": "the spin box upper end of one ability hit (UI, not a rule)"
     },

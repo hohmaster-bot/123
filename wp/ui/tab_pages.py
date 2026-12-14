@@ -362,4 +362,7 @@ class RestPage(Page):
         self.fill(rows, [(tr("tabs_page.rest.option." + o), c) for o, c in rows])
 
     def act(self, key):
-        return self.run("short_rest" if key == "short" else "long_rest")
+        if key == "short":                 # package 62: the BP options are bought in the dialog (rest_dialog)
+            from wp.ui.rest_dialog import open_short_rest
+            return open_short_rest(self)
+        return self.run("long_rest")

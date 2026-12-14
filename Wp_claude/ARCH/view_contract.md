@@ -708,7 +708,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `rest` and on the commands that refresh every panel
 - returns: map
-- window: ui/tab_pages.py
+- window: ui/rest_dialog.py, ui/tab_pages.py
 - `free_heal`: int
 - `options`: tuple[tuple[int|str]]
 - commands:
@@ -751,7 +751,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: no
 - refreshes on its topic `sheet` and on the commands that refresh every panel
 - returns: map
-- window: ui/blocks.py, ui/screen_blocks.py, ui/tab_abilities.py, ui/tab_pages2.py
+- window: ui/blocks.py, ui/rest_dialog.py, ui/screen_blocks.py, ui/tab_abilities.py, ui/tab_pages2.py
 - fields no window reads: `bab_override`, `save_override`, `switches`
 - `abilities`: map
   - `cha`: tuple[int]

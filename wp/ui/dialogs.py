@@ -169,7 +169,7 @@ class ChoicesDialog(_Base):
             c = QComboBox()
             c.addItem(tr("choices.not_chosen"), "")
             for value, label in options:
-                c.addItem(tr("stat." + label) if kind == "stat" else label, value)
+                c.addItem(tr("stat." + label) if kind == "stat" else _skill_label(tr, label), value)   # p62: no ids
             i = c.findData(choice)
             c.setCurrentIndex(max(0, i))
             self.form.addRow("%s (%s)" % (title, tr("choices.kind." + kind)), c)
@@ -179,6 +179,11 @@ class ChoicesDialog(_Base):
     def changed(self):
         return tuple((fid, self.combos[fid].currentData() or "") for fid, _t, _k, choice, _o in self.rows
                      if (self.combos[fid].currentData() or "") != (choice or ""))
+
+
+def _skill_label(tr, name):
+    from wp.ui.tab_logic import skill_name
+    return skill_name(tr, name)
 
 
 def open_choices(win, focus=""):

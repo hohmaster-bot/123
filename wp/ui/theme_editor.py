@@ -17,6 +17,7 @@ from PySide6.QtCore import Qt
 from wp.i18n import i18n
 from wp.theme import themes
 from wp.ui import theme_logic as tl
+from wp.ui import tab_logic
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import fit_columns
 
@@ -94,7 +95,7 @@ class ThemeEditor(SizedDialog, QDialog):
             view = self.session.themes_view(self.win.system_dark())
             self.theme.clear()
             for tid, name, _layer, _warn in view["themes"]:
-                self.theme.addItem(name or tid, tid)
+                self.theme.addItem(tab_logic.label(tr, "theme." + tid, name or tid), tid)   # package 62: shipped in Russian
             self.theme.setCurrentIndex(max(0, self.theme.findData(view["active"])))
             t = self.current()
             own = tl.editable(t["id"], themes.shipped_ids())
