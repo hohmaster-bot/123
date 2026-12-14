@@ -1,5 +1,5 @@
 # Roadmap
-Current: Phase 5 (UI, Classic) in progress; Phases 0-3 done (moved word for word to archive/roadmap_done.md, package 51). Last finished package and what is next: STATUS.md.
+Current: Phase 5 (UI): Classic is a RELEASE CANDIDATE (package 62; the owner declares v1.0); Phases 0-3 done (moved word for word to archive/roadmap_done.md, package 51). Last finished package and what is next: STATUS.md.
 Finished-package history: ARCH/history.md.
 
 ## Phases 0-3 (done)
@@ -80,7 +80,27 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
        (2026-12-10): comfort max 10, spirit max (level + Cha mod) x 5, the heavy load armor penalty (and the dodge cap
        and -10 ft from the light threshold), ability damage / drain lowers the balance, the rule document buttons of
        the Injuries, combat and Inventory tabs; checks: base slots, parry, attention, caster level.
-     Next: package 62 = the final check.
+     [DONE, package 62, PACKAGE62_REPORT.md] The full check of Classic: ability damage / drain in play (HP button,
+       the tab «Характеристики», the stats line, the Injuries section), the walkthrough (WALKTHROUGH_62.md), every
+       button (BUTTON_SWEEP_62.md), fixes (entry codes, short rest options, Russian theme and skill names),
+       QUESTIONS_RC.md.
+     Classic: RELEASE CANDIDATE (package 62). The owner declares v1.0 ("версия 1.0 будет, когда я решу, что мы
+       готовы"); nothing is called v1.0 before that.
+
+## После выпуска (after the release; not in the release candidate)
+- Shared catalog from spreadsheets (Claude design): one stable ID per catalog entry, read-only links, a dated JSON
+  snapshot download; no quirks; spells only as small author modules.
+- The site «Предметы» inbox: record format board/main/items/{id} with k, n, ds, lv, ml, wt, bs, ty, cu, code, src,
+  fr, ref, ts, got, gts, gby.
+- Summons windows.
+- Lite (the overlay, Phase 4).
+- Settings simplification.
+- Classes Рейнджер / Скаут / Механик.
+- Multiclass.
+- Russian texts of the race abilities (Q436).
+- The main window wider than 1280 px.
+- From the package 62 check: a Russian journal (Q448), the zero parts in Sources (Q449), a button for the state below
+  0 HP (Q426), the item professionalism requirement (Q374), the rule_refused detail (Q438).
 
 ## Phase 6 - release v1.0
 Archive old docs, final cleanup.

@@ -148,9 +148,9 @@ ENTRIES += [
          old='        return self.run("drive_buy_up" if key == "up" else "drive_buy_down", did=row[0])',
          new='        return self.run("drive_buy_down", did=row[0])', suites=UI4,
          rule="narrative.md: +1 buys a drive level for comfort"),
-    dict(id="p35-tab-rest", file="wp/ui/tab_pages.py",
-         old='        return self.run("short_rest" if key == "short" else "long_rest")',
-         new='        return self.run("long_rest")', suites=UI4, rule="rest.md: Short rest runs the short rest"),
+    dict(id="p35-tab-rest", file="wp/ui/rest_dialog.py",      # moved in package 62 (the short rest options dialog)
+         old='    dlg.accepted.connect(lambda: page.run("short_rest", spends=dlg.spends()))',
+         new='    dlg.accepted.connect(lambda: page.run("long_rest"))', suites=UI4, rule="rest.md: Short rest runs the short rest"),
     dict(id="p35-tab-empty", file="wp/ui/tab_pages.py",
          old='        self.empty.setText(self._tr("tabs_page.%s.empty" % self.TAB) if not rows else "")',
          new='        self.empty.setText("")', suites=UI4, rule="pkg 35: an empty view shows the empty state"),

@@ -142,7 +142,9 @@ def _rest():
     s, w, p = started("rest", "rest", ch)
     s.dispatch("set_value", resource="hp", value=3)
     rows = [r[0] for r in cells(p)]
-    p.act("short")
+    dlg = p.act("short")                 # package 62: the options dialog (rest.md: the BP options); OK runs short_rest
+    if dlg is not None and hasattr(dlg, "accept"):
+        dlg.accept()
     return rows, [e.command for e in s.character.log][-1], shot(w, "rest")
 
 

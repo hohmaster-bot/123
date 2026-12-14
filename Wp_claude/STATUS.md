@@ -1,30 +1,26 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
-Branch: `Rework`. Phase: 5 (UI) Classic steps 1-8 DONE; races, classes (3) DONE; Lite not started.
-Last finished package: 61 (rules sync with the owner answers 2026-12-10: comfort max 10, spirit (level + Cha mod)
-x 5, the heavy load armor penalty, ability damage / drain lowers the balance, rule document buttons).
-Last report: `Wp_claude/tests/PACKAGE61_REPORT.md`. Walkthrough re-run: `Wp_claude/tests/WALKTHROUGH_51.md`.
+Branch: `Rework`. Phase: 5 (UI). Classic: RELEASE CANDIDATE (package 62), waiting for the owner's decision
+(the owner declares v1.0; nothing is called v1.0 before that). Lite not started.
+Last finished package: 62 (the full check of Classic: ability damage / drain in play, the stats line, the tab
+«Характеристики»; walkthrough, every button, fixes). Report: `Wp_claude/tests/PACKAGE62_REPORT.md`.
+Walkthrough: `Wp_claude/tests/WALKTHROUGH_62.md`; buttons: `BUTTON_SWEEP_62.md`; owner questions: `QUESTIONS_RC.md`.
 
-## Tests (last run in package 61)
-- Tests (package 61, run in this session): run_all 194 suites passed; FULL break_check 1086 entries, 1 moved pattern
-  (spirit-floor-after-bonus) updated and rerun: caught.
+## Tests (last run in package 62)
+- See PACKAGE62_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 62).
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
-- Open: Q368-Q374 package 49; package 54: Q394, Q396, Q397; package 55: Q398, Q399, Q401; package 56: Q402, Q403,
-  Q406-Q411; package 57: Q412-Q419 (aftermath at 0 rounds, psionics circle / mana, Foundry data, enemy numbers,
-  own sources, the spell status tool, aftermath fields); package 58: Q420-Q424 (assumptions); package 59:
-  Q425-Q429 (assumptions; Q425 = hover rule lines to check); package 60: Q430-Q439 (terms; Q436 = the English
-  race / feat texts); package 61: Q440-Q442 (assumptions; Q439 only the ББМ / БЗМ part left). Closed in
-  package 57: Q400, Q404, Q405. Russian texts: TRANSLATION_TODO.md (0 missing keys;
-  spells, psionic powers and OGL statuses stay English, owner decision 2026-12-10).
+- Open: 58 (Q368-Q449); each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (groups
+  "нужно ответить до игры" / "можно потом"). Closed in package 62: Q432 (Сил, Лов, Вын, Инт, Муд, Хар), Q440 (d).
+  Russian texts: TRANSLATION_TODO.md (0 missing keys; spells, psionic powers and OGL statuses stay English).
 
-## Next (ROADMAP.md, Phase 5 item 12)
-1. The owner: Q368-Q442 and the review list Wp_claude/tools/spell_status_review.md. 2. Package 62: the final
-   check; then the classes Рейнджер, Скаут, Механик.
+## Next (ROADMAP.md)
+1. The owner: QUESTIONS_RC.md ("нужно ответить до игры" first) and the decision on v1.0.
+2. After the release: the list «После выпуска» in ROADMAP.md.
 
 ## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, the P51 rows closed)
 - The race "+2 to a stat"
   entries (Q382); no combat tab spell list (casting is on the Spells tab).
-- Missing UI: the doll picture (the doll is a list). Not built: summons
+- Missing UI: the doll picture (the doll is a list); the Journal lines in Russian (Q448). Not built: summons
   windows, multiclass, PDF export; on purpose: money, session start / end; XP is a log.
 
 ## Where things are

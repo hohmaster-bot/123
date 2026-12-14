@@ -6,12 +6,12 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 61 (rules sync with the owner answers 2026-12-10 on the old documents): comfort max 10
-(training.comfort_max), spirit max (level + Cha mod) x 5 (spirit.multiplier), the heavy load from the light
-threshold (armor check penalty -2, dodge cap +2, -10 ft; `load_view.heavy_load`), ability damage -2 / drain -3
-balance per point (`edit_ability`, sheet editor fields), rule document buttons from `wp/app/data/rule_links.json`
-(Injuries, combat, Inventory). Report: `Wp_claude/tests/PACKAGE61_REPORT.md`. Next: package 62 (the final check)
-and the owner's answers to OPEN_QUESTIONS (Q440-Q442 new). Update this block every package.
+Last package: 62 (the full check of Classic, RELEASE CANDIDATE: the owner declares v1.0, never call anything v1.0):
+ability damage / drain in play (HP "Take damage" types -> edit_ability, drain notes, Injuries section), the stats
+line (Сил, Лов, Вын, Инт, Муд, Хар), the tab "abilities"; walkthrough `Wp_claude/tests/WALKTHROUGH_62.md`
+(run_walkthrough.py), every button `BUTTON_SWEEP_62.md` (walkthrough/button_sweep.py), the owner question list
+`QUESTIONS_RC.md`. Report: `Wp_claude/tests/PACKAGE62_REPORT.md`. Next: the owner's answers (QUESTIONS_RC.md, Q443-Q449
+new) and the decision on v1.0; then ROADMAP «После выпуска». Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.
