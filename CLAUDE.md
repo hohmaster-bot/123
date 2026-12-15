@@ -6,13 +6,14 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 64 (the owner answers 2026-12-15; Classic stays a RELEASE CANDIDATE: the owner declares v1.0, never
-call anything v1.0): HP dropping below 0 with no state ASKS at once «При смерти» (default) / «Без сознания», no answer
--> dying with a warning, HP below 0 never without a state (Q453 changed; a race switch at_negative_hp keeps its rule,
-Q456); the Journal tab in Russian: journal.cmd.<command> for every command, values by name (wp/app/journal_text.py,
-LogEntry.names), test that every command has a text (Q448). Report: `Wp_claude/tests/PACKAGE64_REPORT.md`. Next: a
-trial session with Klementin and the owner's decision on v1.0 (QUESTIONS_RC.md: all «можно потом», Q454-Q456 new);
-then ROADMAP «После выпуска». Update this block every package.
+Last package: 65 (the owner's design system, `Wp_claude/UI/DESIGN_SYSTEM.md` = the only source of truth for the look;
+stages 0 and 1 done; Classic («Полноэкранный») stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything
+v1.0): Klementin's bond item is the staff (L4); the interface inventory (`UI/INVENTORY.md`, made by
+tools/make_ui_inventory.py; a NEW button / window / command needs a row in `UI/inventory_rules.json`, test_p65a); the
+layout spec (wp/ui/layout_spec.py + data/layout_spec.json, NOT wired into the window) and the wireframes
+(`UI/WIREFRAMES.md`, tools/ds_wireframes.py). Report: `Wp_claude/tests/PACKAGE65_REPORT.md`. Next: the owner looks at
+the wireframes (Q457-Q467), then stage 2 (tokens, settings); L1-L3 of section 13 are separate packages. Update this
+block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.
@@ -46,7 +47,7 @@ then ROADMAP «После выпуска». Update this block every package.
 | any engine mechanism | `Wp_claude/ARCH/mechanisms.md#<section>` first, then the RULES file it links |
 | game rules | `Wp_claude/RULES/index.md` (Sections block) + one domain file (buffs, defense, combat, resources, rest, injuries, classes_magic, classes, gear, progression, training, skills, weapons, spells, stats, narrative, catalog, modules, summons) |
 | adding a class | `Wp_claude/ARCH/class_playbook.md`, `Wp_claude/tools/class_check.py` |
-| UI | `Wp_claude/UI_WISHES.md` + `Wp_claude/ARCH/surfaces.md`; views: `ARCH/view_contract.md` (generated, by view) |
+| UI | `Wp_claude/UI/DESIGN_SYSTEM.md` (by section) + `UI_WISHES.md` + `Wp_claude/ARCH/surfaces.md`; views: `ARCH/view_contract.md` (generated, by view) |
 | architecture | `Wp_claude/ARCH/decisions.md` (D1-D44) + topic file (app_layer, settings, constants, i18n, panels, themes, classes, doll_hands) |
 | open / closed questions | `Wp_claude/OPEN_QUESTIONS.md` / `ARCH/decision_log.md` (grep the id) |
 | plan / done packages | `Wp_claude/ROADMAP.md` / `ARCH/history.md` (grep the package) |

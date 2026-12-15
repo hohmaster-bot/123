@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (1895)
+## Лишние ключи (нигде не нужны) (1954)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -979,6 +979,65 @@
 - `layer.penalty`
 - `layer.shield`
 - `layer.size`
+- `layout.act.actions`
+- `layout.act.attacks`
+- `layout.act.morale`
+- `layout.act.reaction`
+- `layout.act.skills`
+- `layout.block.ac`
+- `layout.block.actions`
+- `layout.block.favorites`
+- `layout.block.header`
+- `layout.block.more`
+- `layout.block.params`
+- `layout.block.quick`
+- `layout.block.reminders`
+- `layout.block.resources`
+- `layout.block.statuses`
+- `layout.block.strip`
+- `layout.block.tabs`
+- `layout.level_word`
+- `layout.lite.damage`
+- `layout.lite.fight`
+- `layout.lite.heal`
+- `layout.lite.life`
+- `layout.lite.pill`
+- `layout.lite.quick`
+- `layout.lite.round`
+- `layout.lite.statuses`
+- `layout.menu`
+- `layout.res.balance`
+- `layout.res.energy`
+- `layout.res.overload`
+- `layout.scroll`
+- `layout.sheet.abilities`
+- `layout.sheet.attack_abilities`
+- `layout.sheet.class_abilities`
+- `layout.sheet.defence_abilities`
+- `layout.sheet.drives`
+- `layout.sheet.feats`
+- `layout.sheet.fight`
+- `layout.sheet.fight_numbers`
+- `layout.sheet.gear`
+- `layout.sheet.params`
+- `layout.sheet.quirks`
+- `layout.sheet.racials`
+- `layout.sheet.saves`
+- `layout.sheet.skills`
+- `layout.sheet.title`
+- `layout.sheet_button`
+- `layout.short.favorites`
+- `layout.short.reminders`
+- `layout.status.add`
+- `layout.status.all`
+- `layout.status.combat`
+- `layout.status.empty`
+- `layout.status.end`
+- `layout.status.long`
+- `layout.status.on`
+- `layout.status.short`
+- `layout.two_tabs`
+- `layout.xp`
 - `layout_editor.col.block`
 - `layout_editor.col.column`
 - `layout_editor.col.position`

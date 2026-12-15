@@ -1,5 +1,7 @@
 # UI wishes (design, NOT rules)
 Kept apart from RULES/. Nothing here changes numbers.
+Since package 65 the look is decided by UI/DESIGN_SYSTEM.md (the owner, 2026-12-15); where it differs, it wins (it changes
+"Classic screen v2" point 9: the tab «Бой» becomes the combat actions panel). What it does not mention stays as here.
 - Damage: [Take damage][gear]; gear = DR/- and Resistance picker by damage type.
 - Dying: painful action slots highlighted red; player taps spent actions (or skips).
 - Over-max values shown red (comfort, base, load); load/base overload icon.

@@ -93,6 +93,13 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
      Classic: RELEASE CANDIDATE (package 62). The owner declares v1.0 ("версия 1.0 будет, когда я решу, что мы
        готовы"); nothing is called v1.0 before that.
 
+## Design system (the owner, 2026-12-15): Wp_claude/UI/DESIGN_SYSTEM.md section 15, each stage = a package
+- 0 inventory, 1 wireframes: DONE in package 65 (UI/INVENTORY.md, UI/WIREFRAMES.md); the owner looks at them and
+  confirms the list of WIREFRAMES.md (+ Q457-Q467) before stage 2.
+- 2 tokens and settings (sections 11, 12) -> 3 component gallery (the owner looks) -> 4 the Fullscreen mode from
+  wp/ui/layout_spec.py, the character sheet and its PDF -> 5 damage window, quick access, icons, rings -> 6 Lite.
+- Section 13 (rules, separate packages): L1 mixed damage, L2, L3 only combat pools in the resource column. L4 done (65).
+
 ## После выпуска (after the release; not in the release candidate)
 - Shared catalog from spreadsheets (Claude design): one stable ID per catalog entry, read-only links, a dated JSON
   snapshot download; no quirks; spells only as small author modules.
