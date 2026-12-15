@@ -2,21 +2,21 @@
 
 Branch: `Rework`. Phase: 5 (UI). Classic: RELEASE CANDIDATE (package 62), waiting for the owner's decision
 (the owner declares v1.0; nothing is called v1.0 before that). Lite not started.
-Last finished package: 65 (the design system UI/DESIGN_SYSTEM.md, stages 0 and 1: Klementin's bond item is the staff
-(L4); the interface inventory UI/INVENTORY.md + its check; the layout spec wp/ui/layout_spec.py and the wireframes
-UI/WIREFRAMES.md; the window itself is unchanged). Report: `Wp_claude/tests/PACKAGE65_REPORT.md`.
+Last finished package: 66 (the design system, part 2: the owner's answers UI/DESIGN_DECISIONS_2026-12-15.md; the layout
+spec and the wireframes corrected, not wired; the REAL read-only character sheet, menu View, F2; the menu Rules; the
+wireframes of the item tabs, UI/TABS_INVENTORY.md). Report: `Wp_claude/tests/PACKAGE66_REPORT.md`.
 Walkthrough: `Wp_claude/tests/WALKTHROUGH_62.md`; buttons: `BUTTON_SWEEP_62.md`; owner questions: `QUESTIONS_RC.md`.
 
-## Tests (last run in package 65)
-- See PACKAGE65_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 65).
+## Tests (last run in package 66)
+- See PACKAGE66_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 66).
   The journal of the full window walkthrough: Wp_claude/tests/walkthrough/journal_check.py (not in run_all).
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
-- Open: 62 (Q370-Q467); each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (the group
-  "нужно ответить до игры" is empty). Closed in package 65: none. New: Q457-Q467 (the new screens, before stage 4).
+- Open: 67 (Q370-Q481); each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (the group
+  "нужно ответить до игры" is empty). Closed in package 66: Q458-Q466. New: Q468-Q481 (the sheet, the item tabs).
   Russian texts: TRANSLATION_TODO.md (0 missing keys; spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)
-1. The owner looks at UI/WIREFRAMES.md and confirms its list (+ Q457-Q467); then design stage 2 (tokens, settings).
+1. The owner looks at UI/WIREFRAMES.md and the sheet (F2), answers Q468-Q481; then design stage 2 (tokens, settings).
 2. A trial session with Klementin, the decision on v1.0. 3. After the release: the list «После выпуска» in ROADMAP.md.
 
 ## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, the P51 rows closed)

@@ -151,7 +151,8 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Data: `Character.source_rows` (SourceRow), `wp/model/source_row.py` (TARGETS).
 - Commands: `source_add`, `source_edit`, `source_toggle`, `source_remove` (editor mode only, refusal
   editor_mode_needed).
-- Views: `sources` (param number: NUMBERS, pool:<id>, ac:<cell>).
+- Views: `sources` (param number: NUMBERS, pool:<id>, ac:<cell>; read-only: skill:<name>, sheet:<id> = the numbers only
+  the character sheet shows, `wp/model/sheet_sources.py`, package 66).
 - Numbers: none of its own (reads the same functions as every view).
 - Code: `wp/model/sources.py`, `wp/ui/sources_dialog.py`.
 - Rules: D34; ARCH/surfaces.md "Classic window shell".

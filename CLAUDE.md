@@ -6,14 +6,15 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 65 (the owner's design system, `Wp_claude/UI/DESIGN_SYSTEM.md` = the only source of truth for the look;
-stages 0 and 1 done; Classic («Полноэкранный») stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything
-v1.0): Klementin's bond item is the staff (L4); the interface inventory (`UI/INVENTORY.md`, made by
-tools/make_ui_inventory.py; a NEW button / window / command needs a row in `UI/inventory_rules.json`, test_p65a); the
-layout spec (wp/ui/layout_spec.py + data/layout_spec.json, NOT wired into the window) and the wireframes
-(`UI/WIREFRAMES.md`, tools/ds_wireframes.py). Report: `Wp_claude/tests/PACKAGE65_REPORT.md`. Next: the owner looks at
-the wireframes (Q457-Q467), then stage 2 (tokens, settings); L1-L3 of section 13 are separate packages. Update this
-block every package.
+Last package: 66 (the owner's design system, `Wp_claude/UI/DESIGN_SYSTEM.md` = the source of truth for the look; where
+the owner's answers differ, `UI/DESIGN_DECISIONS_2026-12-15.md` wins; stages 0 and 1 done; Classic («Полноэкранный»)
+stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything v1.0): the layout spec (wp/ui/layout_spec.py +
+data/layout_spec.json, NOT wired into the window) and the wireframes corrected (`UI/WIREFRAMES.md`); the real read-only
+character sheet (wp/ui/sheet_window.py, sheet_page.py, F2); the menu «Правила»; the item tabs (`UI/TABS_INVENTORY.md`,
+wireframes only). A NEW button / window / command needs a row in `UI/inventory_rules.json` + tools/make_ui_inventory.py
+(test_p65a). Report: `Wp_claude/tests/PACKAGE66_REPORT.md`. Next: the owner's answers to Q468-Q481, then stage 2 (tokens,
+settings); statuses (Q457), sources that add resources (Q467), own counters (Q464), L1-L3 = separate packages. Update
+this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

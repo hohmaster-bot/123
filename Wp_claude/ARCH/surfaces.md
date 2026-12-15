@@ -54,7 +54,9 @@ language (RU / EN, D4) and theme.
   tab) and the identity block (sheet: name, class, level; a portrait frame). Every other block names the views it
   will read (registry.reads).
 - Menus (wp/ui/menus.py): Character (New demo character, Open, Save, Save as, Exit), View (Theme: the theme list +
-  Follow the system; Language RU / EN; Scale 80-150 %), Help (Show hints again). Save as into the characters folder
+  Follow the system; Language RU / EN; Scale 80-150 %), Help (Show hints again). Package 66: Rules beside Settings (the
+  links of wp/app/data/rule_links.json, opened in the browser); View > Character sheet (F2) = the read-only sheet, an
+  own window (wp/ui/sheet_window.py; its rows wp/ui/sheet_page.py: only the views of the game screens, no own maths). Save as into the characters folder
   makes a new character; elsewhere it exports a copy (Q218). Open from another folder imports the file first.
 - Live settings: theme, language, scale and follow-the-system go through session.settings (saved at once); the
   Session sends the topic "settings" and the window re-applies the style sheet (qss.build_qss), the texts and the gaps.
