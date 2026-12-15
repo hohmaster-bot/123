@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QPushButton, QTableWidget
                                QWidget)
 
 from wp.app import form_tables, forms
+from wp.ui import components as cp
 
 
 class TableField(QWidget):
@@ -27,6 +28,7 @@ class TableField(QWidget):
         lay.addWidget(self.table)
         bar = QHBoxLayout()
         self.add_button, self.remove_button = QPushButton(tr("form.row_add")), QPushButton(tr("form.row_remove"))
+        cp.by_key(self.remove_button, "row_remove", small=False)
         self.add_button.clicked.connect(lambda: self.add_row())
         self.remove_button.clicked.connect(lambda: self.remove_row())
         bar.addWidget(self.add_button)

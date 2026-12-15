@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QLineEdit, QPushBu
 
 from wp.app import purchases as pu
 from wp.i18n import i18n
+from wp.ui import components as cp
 
 
 class PurchaseBar(QWidget):
@@ -23,8 +24,7 @@ class PurchaseBar(QWidget):
         self.text = QLineEdit()
         self.text.textChanged.connect(lambda _t: self.update_offer())
         self.price = QLabel()
-        self.button = QPushButton()
-        self.button.setObjectName("small")
+        self.button = cp.by_key(QPushButton(), "buy")
         self.button.clicked.connect(self.buy)
         for w in (self.what, self.choice, self.text):
             lay.addWidget(w)

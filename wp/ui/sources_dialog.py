@@ -16,6 +16,8 @@ from PySide6.QtWidgets import (QCheckBox, QDialog, QHBoxLayout, QLabel, QLineEdi
                                QTableWidget, QTableWidgetItem, QVBoxLayout)
 
 from wp.i18n import i18n
+from wp.i18n import numbers as num
+from wp.ui import components as cp
 from wp.ui import dialog_logic as dl
 from wp.app import number_tips as nt
 from wp.ui import tab_logic as tl
@@ -177,14 +179,13 @@ class SourcesDialog(SizedDialog, QDialog):
                 box.setChecked(r["on"])
                 box.toggled.connect(lambda on, sid=r["id"]: self.toggle(sid, on))
                 self.table.setCellWidget(i, C_ON, box)
-                rm = QPushButton(tr("sources.remove"))
-                rm.setObjectName("small")
+                rm = cp.by_key(QPushButton(tr("sources.remove")), "remove")
                 rm.clicked.connect(lambda _=False, sid=r["id"]: self.remove(sid))
                 self.table.setCellWidget(i, C_REMOVE, rm)
             else:
                 for col in (C_VALUE, C_ON, C_REMOVE):
                     self.table.removeCellWidget(i, col)
-                self._cell(i, C_VALUE, "%+d" % r["value"] if r["value"] else "0")
+                self._cell(i, C_VALUE, num.signed(r["value"]) if r["value"] else "0")
                 self._cell(i, C_ON, tr("sources.on") if r["on"] else tr("sources.off"))
                 lost = r["on"] and not r["counted"] and r["value"]
                 self._cell(i, C_REMOVE, tr("sources.not_counted") if lost else "")
@@ -193,9 +194,9 @@ class SourcesDialog(SizedDialog, QDialog):
         self.add_button.setText(tr("sources.add"))
         self.new_name.setPlaceholderText(tr("sources.new_name"))
         if not v["editable_target"]:
-            self.message.setText(tr("sources.read_only_number"))
+            cp.say(self.message, tr("sources.read_only_number"))
         elif not edit:
-            self.message.setText(tr("sources.read_only"))
+            cp.say(self.message, tr("sources.read_only"))
         fit_columns(self.table)
         self.table.resizeRowsToContents()
         self._fit_table()
@@ -227,10 +228,10 @@ class SourcesDialog(SizedDialog, QDialog):
         r = self.session.dispatch(command, **params)
         if not r.ok:
             text = i18n.text_for(r, self.win.lang())
-            self.message.setText(text)
+            cp.say(self.message, text, cp.ERROR)
             self.win.messages.append(text)
         else:
-            self.message.setText("")
+            cp.say(self.message, "")
         self.reload()
         return r
 

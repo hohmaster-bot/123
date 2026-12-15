@@ -10,12 +10,14 @@ Reads only views (strip_logic); never changes the character itself (D25).
 from PySide6.QtWidgets import QHBoxLayout, QPushButton, QVBoxLayout
 
 from wp.app import number_tips as nt
+from wp.ui import components as cp
 from wp.ui import strip_logic as sl
 from wp.ui.blocks import Block
 from wp.ui.screen_blocks import SB, Cell, _repolish
 from wp.ui.sources_dialog import open_sources
 
 CLASSIC = "classic"
+MARKED = ("pain",)                     # its colour is close to the class pools for a colour-blind eye (package 67)
 
 
 class BottomStrip(Block):
@@ -113,7 +115,7 @@ class BottomStrip(Block):
             return
         d = self.data
         for (r, nid), c in self.cells.items():
-            c.caption.setText(tr("number." + nid))
+            c.caption.setText((cp.mark(nid) + " " if nid in MARKED else "") + tr("number." + nid))
             got = sl.cell(nid, d["resources"], d["combat"], d["sheet"], d["items"], d["totals"])
             c.setVisible(got is not None)
             if got is None:

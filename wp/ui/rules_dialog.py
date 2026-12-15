@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (QDialog, QHBoxLayout, QLabel, QLineEdit, QPushBut
 from wp.app import forms
 from wp.app import rule_constants as rc
 from wp.i18n import i18n
+from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.form_dialog import label_of
 from wp.ui.flow_layout import fit_columns
@@ -42,6 +43,8 @@ class RulesDialog(SizedDialog, QDialog):
         bar = QHBoxLayout()
         self.value = QLineEdit()
         self.set_button, self.reset_button = QPushButton(tr("rules_dialog.set")), QPushButton(tr("rules_dialog.reset"))
+        cp.by_key(self.set_button, "set_button", small=False)
+        cp.by_key(self.reset_button, "reset", small=False)
         self.set_button.clicked.connect(self.set_value)
         self.reset_button.clicked.connect(self.reset)
         bar.addWidget(self.value, 1)
@@ -86,9 +89,9 @@ class RulesDialog(SizedDialog, QDialog):
 
     def _result(self, r):
         if not r.ok:
-            self.message.setText(i18n.text_for(r, self.win.lang()))
+            cp.say(self.message, i18n.text_for(r, self.win.lang()), cp.ERROR)
             return r
-        self.message.setText("")
+        cp.say(self.message, "")
         self.reload()
         return r
 
@@ -101,7 +104,7 @@ class RulesDialog(SizedDialog, QDialog):
         except forms.FormError as e:
             vals = list(e.values)
             vals[0] = next((r[1] for r in self.rows if r[0] == key), label_of(self.win.tr, vals[0]))
-            self.message.setText(self.win.tr(e.key, values=tuple(vals)))
+            cp.say(self.message, self.win.tr(e.key, values=tuple(vals)), cp.ERROR)
             return None
 
     def reset(self):

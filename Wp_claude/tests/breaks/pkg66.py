@@ -74,7 +74,8 @@ ENTRIES = [
          rule="RULES/resources.md: the balance recovery = level + Con"),
     dict(id="p66-src-touch", file=SHEET, old="touch=True", new="touch=False", suites=B,
          rule="RULES/defense.md: the touch AC has no armor, shield and natural armor"),
-    dict(id="p66-src-heal", file=SHEET, old="    total = restores.rest_gain(ch, free)", new="    total = free", suites=B,
+    dict(id="p66-src-heal", file="wp/model/restores.py", old="    return plain, rest_gain(ch, plain)",
+         new="    return plain, plain", suites=B,
          rule="RULES/rest.md: the HP of a short rest with the rest rules of the character"),
     # ------------------------------------------------ part C: the wireframes of the item tabs
     dict(id="p66-tab-hidden", file="Wp_claude/tools/ds_tabs.py", old="            d.line(y, right, cells, it is chosen)\n",

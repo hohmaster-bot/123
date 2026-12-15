@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QFormLayout, QHBoxLayout, QLa
 
 from wp.app import effect_editor as ee
 from wp.i18n import i18n
+from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
 
 MODES = ("add", "replace")
@@ -57,7 +58,7 @@ class EffectDialog(SizedDialog, QDialog):
         bar = QHBoxLayout()
         self.buttons = {}
         for op in OPS:
-            b = QPushButton()
+            b = cp.by_key(QPushButton(), op, small=False)
             b.clicked.connect(lambda _=False, o=op: self.act(o))
             self.buttons[op] = b
             bar.addWidget(b)
@@ -191,7 +192,7 @@ class EffectDialog(SizedDialog, QDialog):
             r = ee.catalog_apply(self.session, kind, eid, op, row, self.form(), field)
         else:
             r = ee.apply(self.session, op, s[0], s[1], row, self.form(), field)
-        self.message.setText("" if r.ok else i18n.text_for(r, self.win.lang()))
+        cp.say(self.message, "" if r.ok else i18n.text_for(r, self.win.lang()), cp.ERROR)
         self._list(len(self.effects) if op == "add" and r.ok else (row if op != "remove" else -1))
         return r
 

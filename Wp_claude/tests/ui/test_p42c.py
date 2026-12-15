@@ -74,7 +74,7 @@ def _dialog():
 
 
 S.case("dialog", "the spell dialog: without a name Buy is greyed; Bolt circle 2 -> 'training -60'; Buy -> 1940",
-       (False, "training -60", True, 1940, ["Bolt"]))(_dialog)
+       (False, "training \u221260", True, 1940, ["Bolt"]))(_dialog)
 
 if __name__ == "__main__":
     sys.exit(S.run())

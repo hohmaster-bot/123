@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBox
 
 from wp.app import forms
 from wp.i18n import i18n
+from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.form_table import TableField
@@ -55,6 +56,7 @@ class FormDialog(SizedDialog, QDialog):
         bar = QHBoxLayout()
         bar.addStretch(1)
         self.save_button, self.cancel_button = QPushButton(tr("form.save")), QPushButton(tr("form.cancel"))
+        cp.by_key(self.save_button, "save", small=False)
         self.save_button.clicked.connect(self.save)
         self.cancel_button.clicked.connect(self.reject)
         bar.addWidget(self.save_button)
@@ -132,13 +134,13 @@ class FormDialog(SizedDialog, QDialog):
         try:
             self.results = forms.apply(self.session, self.form, self.raws(), self.oid, self.path)
         except forms.FormError as e:
-            self.message.setText(self.error_text(e))
+            cp.say(self.message, self.error_text(e), cp.ERROR)
             return False
         bad = next((r for r in self.results if not r.ok), None)
         if bad is not None:
-            self.message.setText(i18n.text_for(bad, lang))
+            cp.say(self.message, i18n.text_for(bad, lang), cp.ERROR)
             return False
-        self.message.setText("")
+        cp.say(self.message, "")
         self.accept()
         return True
 

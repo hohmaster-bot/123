@@ -118,8 +118,7 @@ L3 = ("storage/test_themes35.py",)
 UI3 = ("ui/test_themes35_ui.py",)
 ENTRIES += [
     dict(id="p35-contrast-warn", file="wp/ui/theme_logic.py",
-         old='            out.append((fg, bg, round(r, PLACES), r >= themes.SCHEMA["contrast_min"]))',
-         new='            out.append((fg, bg, round(r, PLACES), True))', suites=L3 + UI3,
+         old="        if not ok and (element not in worst", new="        if False and (element not in worst", suites=L3 + UI3,
          rule="owner 16: a contrast under 4.5:1 warns"),
     dict(id="p35-dim-round", file="wp/ui/theme_logic.py",
          old="    return int(d * ALPHA_MAX / float(PCT) + ROUND_HALF)", new="    return int(d * ALPHA_MAX / float(PCT))",

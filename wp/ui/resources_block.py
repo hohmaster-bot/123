@@ -15,11 +15,14 @@ import io
 import json
 import os
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 from wp.app import number_tips as nt
 from wp.i18n import i18n
+from wp.i18n import numbers as num
+from wp.theme import qss
+from wp.ui import components as cp
 from wp.ui import dialogs
 from wp.ui import tube_logic as tl
 from wp.ui.blocks import Block
@@ -36,6 +39,8 @@ STEP = 1                               # the -1 / +1 buttons
 MAX_OF = {"hp": "hp_max", "balance": "balance_max", "spirit": "spirit_max", "mana": "mana_max",   # sources (pkg 34)
           "comfort": "comfort_max"}                                   # package 59 (GP28): comfort has Sources now
 NO_SOURCES = "no_sources"              # the one-time hint of a maximum 0 without sources (package 35 P1)
+VALUE_NAMES = {True: ("value_main", "over_main"), False: ("value", "over_max")}   # the HP number is the biggest (12.2)
+TUBE_AIR = 4                           # px of the hit area kept above and under the tube together
 ROW_GAP = 2                            # px between the label, the tube and the buttons of one row
 
 
@@ -48,7 +53,15 @@ RES = load()
 
 
 class ClickLabel(QLabel):
+    """A text that is clicked; never smaller than the least click area (package 67, addendum 7)."""
     clicked = Signal()
+    LEAST = int(qss.load_shell()["min_target"])
+
+    def minimumSizeHint(self):
+        return super().minimumSizeHint().expandedTo(QSize(self.LEAST, self.LEAST))
+
+    def sizeHint(self):
+        return super().sizeHint().expandedTo(QSize(self.LEAST, self.LEAST))
 
     def mouseReleaseEvent(self, event):
         if event.button() == Qt.LeftButton:
@@ -75,6 +88,7 @@ class Row(QWidget):
         lay.setSpacing(ROW_GAP)
         top = QHBoxLayout()
         self.label = QLabel(self)
+        self.label.setObjectName("" if compact else "row_label")
         self.chip = QLabel(self)
         self.chip.setObjectName("chip")
         self.chip.setVisible(rid == MANA)
@@ -82,6 +96,12 @@ class Row(QWidget):
         self.value.setObjectName("value")
         self.value.clicked.connect(lambda: block.open_sources(self.rid))     # the max: its sources (package 34)
         self.value.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+        self.mark = QLabel(self)           # package 67: the pools and the pain look alike to a colour-blind eye: a sign
+        self.mark.setObjectName("mark")
+        self.mark.setText(cp.mark(POOL))
+        self.mark.setVisible(kind == POOL)
+        if not compact:
+            top.addWidget(self.mark)
         top.addWidget(self.label)
         top.addWidget(self.chip)
         top.addStretch(1)
@@ -90,12 +110,12 @@ class Row(QWidget):
         self.tube.clicked.connect(block.open_editor)
         self.buttons = QHBoxLayout()
         if compact:                    # one line: name, thin bar with the number, -1 / +1, own buttons
+            self.buttons.addWidget(self.mark)
             self.buttons.addWidget(self.label)
             self.buttons.addWidget(self.tube, 1)
         self.button_widgets = {}
         for b in RES["buttons"].get(kind, ()):
-            w = QPushButton(self)
-            w.setObjectName("small")
+            w = cp.by_key(QPushButton(self), b)
             w.clicked.connect(lambda _=False, b=b: block.press(self.rid, b))
             self.button_widgets[b] = w
             self.buttons.addWidget(w)
@@ -116,8 +136,7 @@ class Row(QWidget):
         self.hint_text = ClickLabel(self.hint)
         self.hint_text.setWordWrap(True)
         self.hint_text.clicked.connect(lambda: block.open_sources(self.rid))
-        self.hint_button = QPushButton(self.hint)
-        self.hint_button.setObjectName("small")
+        self.hint_button = cp.by_key(QPushButton(self.hint), "understood")
         self.hint_button.clicked.connect(block.dismiss_hint)
         hl.addWidget(self.hint_text, 1)
         hl.addWidget(self.hint_button)
@@ -140,8 +159,8 @@ class Row(QWidget):
         self.data = dict(data)
         cur, mx = int(data["current"]), int(data["max"])
         self.label.setText(self.name or tr("resource." + self.rid))
-        self.value.setText("%d / %d" % (cur, mx))
-        _repolish(self.value, "over_max" if tl.over_max(cur, mx) else "value")
+        self.value.setText(num.of(cur, mx))
+        _repolish(self.value, VALUE_NAMES[self.rid == HP][bool(tl.over_max(cur, mx))])
         if self.rid == MANA:
             self.chip.setText(tr("resources.overload", n=int(overload)))
         self.tube.set_values(cur, mx, temp, step, temp_step)
@@ -238,7 +257,8 @@ class ResourcesBlock(Block):
         auto = bool(s.setting("resource_autoswitch"))
         if auto and n_rows:
             fit = (self.saved.height() - RES["block_overhead"] * self.scale) / n_rows - RES["row_overhead"] * self.scale
-            h = min(h, fit)
+            # package 67: the hit area of the tube takes its height anyway, so the tube is not cut below it
+            h = min(h, max(fit, float(self.colors.get("target", 0)) - TUBE_AIR))
         mode = tl.pick_mode(h / self.scale, auto, RES["modes"])
         if mode == "thin":
             h = max(h, RES["thin_min"] * self.scale)
@@ -274,6 +294,7 @@ class ResourcesBlock(Block):
                 row.button_widgets[ENERGY_BUTTON].setVisible(energy)
             self._empty_hint(row, data)
             self._tip(row, data, v)
+        self.fit_content()
 
     def _tip(self, row, data, v):
         """Package 59 (GP28): the hover of a row: the name, "cur / max", the rule, the sources of the maximum."""
@@ -282,7 +303,7 @@ class ResourcesBlock(Block):
         if row.rid == MANA and v.get(OVERLOAD):
             extra.append(tr("tip.overload", n=int(v[OVERLOAD])))
         text = nt.tip(tr, self.session, MAX_OF.get(row.rid, row.rid),
-                      "%d / %d" % (int(data["current"]), int(data["max"])), extra, name=row.label.text())
+                      num.of(int(data["current"]), int(data["max"])), extra, name=row.label.text())
         for w in (row, row.label, row.value):
             w.setToolTip(text)
         row.chip.setToolTip(tr("tip.overload", n=int(v.get(OVERLOAD, 0))) if row.rid == MANA else "")
@@ -310,20 +331,20 @@ class ResourcesBlock(Block):
         return None
 
     # ------------------------------------------------------------ commands (only through the Session)
-    def say(self, text):
-        self.message.setText(text)
+    def say(self, text, state=""):
+        cp.say(self.message, text, state)
         if self.win is not None:
             self.win.messages.append(text)
 
     def _result(self, r):
         lang = self.win.lang() if self.win is not None else i18n.BASE
         if not r.ok:
-            self.say(i18n.text_for(r, lang))
+            self.say(i18n.text_for(r, lang), cp.ERROR)
             return r
         info = dict(r.info or {})
         lines = [self.tr(k, values=tuple(vals)) for k, vals in info.get("reminders", ())]
         lines += [self.tr("warning." + w) for w in info.get("warnings", ())]
-        self.say("; ".join(lines))
+        self.say("; ".join(lines), cp.WARNING if info.get("warnings") else "")
         return r
 
     def run(self, command, **params):
@@ -385,7 +406,7 @@ class ResourcesBlock(Block):
 
     def open_editor(self, rid):
         row = self.rows[rid]
-        cur = "%d / %d" % (int(row.data["current"]), int(row.data["max"]))
+        cur = num.of(int(row.data["current"]), int(row.data["max"]))
         temp = str(self.view.get("temp_hp", 0)) if rid == HP else ""
         dlg = dialogs.EditPopup(self.win, self.tr, row.label.text(), cur, rid == HP, temp)
         dlg.accepted.connect(lambda: self.apply_edit(rid, *dlg.texts()))
@@ -407,7 +428,7 @@ class ResourcesBlock(Block):
                     raise tl.EditError(temp_text)
                 r = self.run("set_temp_hp", value=n)
         except tl.EditError as e:
-            self.say(self.tr(e.key, text=e.text))
+            self.say(self.tr(e.key, text=e.text), cp.ERROR)
         return r
 
     def _open(self, dlg):

@@ -9,6 +9,7 @@ import importlib
 from PySide6.QtWidgets import QDialog, QLabel, QVBoxLayout
 
 from wp.i18n import i18n
+from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
 
 PAGES = {"settings": ("wp.ui.tab_settings", "SettingsPage"), "catalogs": ("wp.ui.tab_catalogs", "CatalogsPage"),
@@ -51,7 +52,7 @@ class PageWindow(SizedDialog, QDialog):
             text = NEWLINE.join(ui_data.warning_texts(self.session, self.win.tr, warns))
         if text:
             self.win.messages.append(text)
-        self.message.setText(text)
+        cp.say(self.message, text, cp.WARNING if r.ok else cp.ERROR)
         self.message.setVisible(bool(text))
         return r
 

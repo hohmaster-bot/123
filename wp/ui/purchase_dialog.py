@@ -11,13 +11,14 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QLabel, QLineEdit, QPlainTex
 from wp.app import forms
 from wp.app import purchase_forms as pf
 from wp.i18n import i18n
+from wp.i18n import numbers as num
 from wp.ui.flow_layout import FlowLayout, flow_policy
 from wp.ui.form_dialog import FormDialog
 from wp.ui.form_table import TableField
 
 
 def signed(n):
-    return "%+d" % n
+    return num.signed(n)
 
 
 def deltas_text(tr, deltas):

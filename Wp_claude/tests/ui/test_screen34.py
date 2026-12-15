@@ -142,7 +142,7 @@ S.case("u-overload", "gear.md: 130 L carried > 129 -> '130 of 129', the overload
 def _small():
     s, w = started("small")
     before = s.profile("classic")
-    w.resize(1400, 1000)
+    w.resize(1400, 1200)               # package 67: higher buttons and wider gaps ask for about 1100 px
     w.show()
     QAPP.processEvents()
     big = w.adapt_level

@@ -81,7 +81,7 @@ S.case("editor", "decision 8: add on a block and on a tab: two '!' marks (the ta
        "edit, move to the bottom strip, delete; an empty text is refused with a message",
        ([(True, "!", "Check Fort", True), (True, "!", "Ask the GM about mana", False)],
         [(True, "!", "Check Fort", True), (True, "!", "Ask the GM about mana", True)],
-        [("bottom_strip", "Check Fort and Will")], 1, False, "a note needs its text"))(_editor)
+        [("bottom_strip", "Check Fort and Will")], 1, False, "\u2716 a note needs its text"))(_editor)
 
 
 def _click():

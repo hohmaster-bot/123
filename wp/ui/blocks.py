@@ -8,14 +8,28 @@ make(pid, item, shell) -> the block of a layout item; block.reads = the views it
 block.retranslate(tr), block.refresh(session); block.sizeHint() = the saved size of the layout item.
 """
 from PySide6.QtCore import QSize, Qt
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QProgressBar, QPushButton, QSizePolicy, QVBoxLayout
+from PySide6.QtWidgets import (QFrame, QHBoxLayout, QLabel, QLayout, QProgressBar, QPushButton, QSizePolicy,
+                               QVBoxLayout, QWidget)
 
 from wp.panels import registry
+from wp.ui import components as cp
 
 PCT_MAX = 100                          # the progress bar runs 0..100 (progress_pct of the experience view)
+NAME_EXTRA, NAME_STEP = 72, 24         # px the identity block may grow for a long name, and the step it tries
 NEWLINE = chr(10)                      # one reminder per line in the message box
 SHELL_ROLL_MAX = 1000
 STATS_GAP = 4                          # px between the numbers of the stats line (package 62, UI)                  # the roll spin box upper end (the core refuses a roll above the die)
+
+
+def fresh(widget):
+    """Package 67: forget every size measured inside `widget` (a layout keeps the sizes of its inner layouts, so after a
+    new text, font or gap the rows were measured with the old ones and cut)."""
+    for w in widget.findChildren(QWidget):
+        w.ensurePolished()
+        w.updateGeometry()                 # an inner layout also keeps the sizes of its widgets
+    for lay in [widget.layout()] + widget.findChildren(QLayout):
+        if lay is not None:
+            lay.invalidate()
 
 
 class Block(QFrame):
@@ -62,8 +76,8 @@ class Block(QFrame):
         lay = self.layout()
         if lay is None:
             return
-        lay.invalidate()
-        need, base = lay.minimumSize(), self.base_size()
+        fresh(self)
+        need, base = lay.totalMinimumSize(), self.base_size()      # total = with the border of the frame
         if self.strip:
             self.setFixedHeight(max(base.height(), need.height()))
             self.setMinimumWidth(max(int(self.entry["min_size"][0]), need.width()))
@@ -110,16 +124,19 @@ class ExperienceStrip(Block):
         self.bar = QProgressBar()
         self.bar.setObjectName("xp")
         self.bar.setRange(0, PCT_MAX)
-        self.bar.setTextVisible(True)
+        self.bar.setTextVisible(False)         # package 67: a number is never drawn over a fill
+        self.percent = QLabel()
+        self.percent.setObjectName("value")
         self.total = QLabel()
         self.total.setObjectName("big")
         self.goal = QLabel()
-        self.level_button = QPushButton()
+        self.level_button = cp.by_key(QPushButton(), "level_up", small=False)
         self.level_button.setEnabled(False)
         self.level_button.clicked.connect(self.level_up)
         self.hp_button = QPushButton()         # package 51 (G2): the hit-die HP of the levels (level 1 roll)
         self.hp_button.clicked.connect(self.open_hp_rolls)
         self.box.addWidget(self.bar, 1)
+        self.box.addWidget(self.percent)
         self.box.addWidget(self.total)
         self.box.addWidget(self.goal)
         self.box.addWidget(self.level_button)
@@ -148,7 +165,7 @@ class ExperienceStrip(Block):
         xp, tr = self._xp, self._tr
         pct = xp.get("progress_pct")
         self.bar.setValue(int(pct) if pct is not None else 0)
-        self.bar.setFormat("%d%%" % int(pct) if pct is not None else "")
+        self.percent.setText("%d%%" % int(pct) if pct is not None else "")
         self.total.setText(tr("xp.total", total=xp["total"]))
         goal = xp.get("next_level_at")
         self.goal.setText(tr("xp.goal", goal=goal) if goal else tr("xp.no_goal"))
@@ -201,6 +218,7 @@ class IdentityBlock(Block):
         col = QVBoxLayout()
         self.name = QLabel()
         self.name.setObjectName("big")
+        self.name.setWordWrap(True)            # package 67: a long name is never cut and never widens the window
         self.klass = QLabel()
         self.level = QLabel()
         for w in (self.name, self.klass, self.level):
@@ -239,6 +257,18 @@ class IdentityBlock(Block):
         self.klass.setText(getattr(info, "name", "") or sh.get("class_id") or tr("identity.no_class"))
         self.level.setText(tr("identity.level", level=sh["level"]))
         self._show_stats(tr, sh.get("ability_table") or {})
+        self.fit_content()
+
+    def fit_content(self):
+        """Package 67: a long name wraps and is shown whole: the block grows a little wider where that saves lines, then
+        higher."""
+        fresh(self)
+        base = self.base_size()
+        least = max(base.width(), self.box.totalMinimumSize().width())
+        widths = range(least, least + NAME_EXTRA + 1, NAME_STEP)
+        h, w = min((max(base.height(), self.box.totalHeightForWidth(x)), x) for x in widths)
+        self.setFixedSize(w, h)
+        self.updateGeometry()
 
     def _show_stats(self, tr, table):
         """Package 62 (owner 2026-12-14): the six CURRENT scores in one line, coloured by their mark (stat_good /

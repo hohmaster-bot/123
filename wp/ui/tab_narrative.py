@@ -5,6 +5,7 @@ done), Burn / restore a quirk (burn_quirk), Remove (remove_entry). Read-only oth
 """
 from PySide6.QtWidgets import QComboBox, QLineEdit
 
+from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import Page
 
@@ -52,7 +53,7 @@ class NarrativePage(Page):
                  for _oid, name, state, text in rows]
         self.fill(rows, texts)
         links = s.view("links")                  # package 37: the quirk links both ways on hover
-        danger = s.theme(self.block.win.system_dark() if self.block.win is not None else None)["colors"]["danger"]
+        danger = cp.danger_color(s, self.block.win)
         for r, (oid, _name, _state, text) in enumerate(rows):
             tip = tl.link_tooltip(links, "quirk:" + oid, tr, danger, text) if kind == "quirk" else text
             for c in range(self.table.columnCount()):

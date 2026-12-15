@@ -67,7 +67,7 @@ def _save():
 
 
 S.case("save", "decision 2: a bad stat -> the message, nothing saved; 16 and small saved by commands",
-       ((False, "Strength (base): \"abc\" is not a whole number", 10), (True, 16, "small")))(_save)
+       ((False, "\u2716 Strength (base): \"abc\" is not a whole number", 10), (True, 16, "small")))(_save)
 
 
 def _shot():

@@ -13,16 +13,17 @@ window_classic (saved on close, restored on open). The first-run hint shows unti
 """
 import json
 
-from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QColor, QFontDatabase, QGuiApplication, QPainter, QPixmap
+from PySide6.QtCore import QEvent, Qt, QTimer
+from PySide6.QtGui import QColor, QPainter, QPixmap
 from PySide6.QtWidgets import (QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QScrollArea,
                                QStyle, QStyleOption, QVBoxLayout, QWidget)
 
 from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
 from wp.i18n import i18n
-from wp.theme import qss
+from wp.i18n import numbers as num
 from wp.app import ui_data
-from wp.ui import blocks, menus, note_marks
+from wp.ui import blocks, look, menus, note_marks
+from wp.ui import components as cp
 from wp.ui import theme_logic as thl
 from wp.ui.files_ui import Files
 from wp.ui.shell_data import SHELL
@@ -30,6 +31,7 @@ from wp.ui.shell_data import SHELL
 ALL = "all"
 ADAPT_STEPS = ("normal", "gaps", "captions", "details")   # then the scroll (UI_WISHES point 12)
 GAP_DIVISOR = 2                        # the small window halves the gaps (UI, not a rule)
+BLOCK_GAP, INNER_GAP = "space_4", "space_2"     # between blocks / inside a block (package 67, addendum 1 item 6)
 EXPAND_GAPS = 4                        # gaps kept around an expanded tab (UI, not a rule)
 ASK_INT_MAX = 1000                     # the number prompt range (an input limit, not a rule)
 TABS = "tabs"
@@ -43,7 +45,7 @@ class HintBar(QFrame):
         row = QHBoxLayout(self)
         self.text = QLabel()
         self.text.setWordWrap(True)
-        self.button = QPushButton()
+        self.button = cp.by_key(QPushButton(), "understood", small=False)
         self.button.clicked.connect(lambda: win.session_settings("hint_dismiss", hint_id=hint_id))
         row.addWidget(self.text, 1)
         row.addWidget(self.button)
@@ -91,6 +93,7 @@ class MainWindow(QMainWindow):
         self.messages = []
         self.qss = ""
         self._system_dark = system_dark    # tests set it; None = ask Qt
+        self._system_contrast = None       # the same: {} = off, the five system colours = a Windows contrast theme
         self.files = Files(self)
         self.blocks = {}
         self.expanded = None               # a tab expanded to the full screen (package 35 P4)
@@ -101,9 +104,8 @@ class MainWindow(QMainWindow):
         self.statusBar()
         session.subscribe(self.on_topics)
         session.ask_negative_state = self.ask_negative_state     # package 64 (Q453): HP below 0 -> the question
-        hints = QGuiApplication.styleHints()
-        if hasattr(hints, "colorSchemeChanged"):
-            hints.colorSchemeChanged.connect(lambda *_: self.apply_settings())
+        cp.tabular_app()                  # digits of one width in every window (package 67)
+        look.watch(self)
         self.restore_geometry()
         self.apply_settings()
         self.refresh_all()
@@ -185,37 +187,29 @@ class MainWindow(QMainWindow):
 
     # ------------------------------------------------------------ settings: theme, language, scale (live)
     def tr(self, key, **params):
-        return i18n.t(key, self.lang(), **params)
+        return num.pretty(i18n.t(key, self.lang(), **params))
 
     def lang(self):
         lg = self.session.setting("language")
         return lg if lg in i18n.LANGS else i18n.BASE
 
     def system_dark(self):
-        if self._system_dark is not None:
-            return self._system_dark
-        scheme = QGuiApplication.styleHints().colorScheme() if hasattr(QGuiApplication.styleHints(),
-                                                                         "colorScheme") else None
-        if scheme == Qt.ColorScheme.Dark:
-            return True
-        if scheme == Qt.ColorScheme.Light:
-            return False
-        return None
+        return look.system_dark(self)
+
+    def theme(self):
+        """The theme shown now (package 67): the chosen one, or the system colours of a Windows contrast theme."""
+        return look.theme(self)
 
     def fonts(self, theme):
-        """The app font settings (package 33): family, numbers family, base size; not installed -> fallback."""
-        s = self.session
-        return qss.fonts(theme, s.setting("font_family"), s.setting("font_family_numbers"), s.setting("font_size"),
-                         QFontDatabase.families(), QFontDatabase.systemFont(QFontDatabase.GeneralFont).family())
+        return look.fonts(self, theme)
 
     def apply_settings(self):
-        theme = self.session.theme(self.system_dark())
+        theme, self.contrast_shown = self.theme(), look.system_contrast(self)
         scale = float(self.session.setting("ui_scale"))
-        fonts = self.fonts(theme)
-        self.qss = qss.build_qss(theme, scale, fonts=fonts) + self.background(theme)
+        self.qss = look.style(self, theme) + self.background(theme)
         self.setStyleSheet(self.qss)
-        self.gap = int(qss.scaled(theme, scale)["spacing"])
-        colors = qss.scaled(theme, scale, fonts=fonts)
+        self.tokens = colors = look.tokens(self, theme)
+        self.gap, self.inner_gap = int(colors[BLOCK_GAP]), int(colors[INNER_GAP])
         for b in self.blocks.values():
             b.apply_look(colors, scale, self.session)
         self.retranslate()
@@ -255,23 +249,31 @@ class MainWindow(QMainWindow):
         """0 = normal; 1 = smaller gaps; 2 = + no block captions; 3 = + no details (small notes); then scroll.
         Never written to the layout profile (D31)."""
         lv_gaps, lv_captions, lv_details = (ADAPT_STEPS.index(k) for k in ADAPT_STEPS[1:])
-        gap = self.gap if level < lv_gaps else max(1, self.gap // GAP_DIVISOR)
+        cut = 1 if level < lv_gaps else GAP_DIVISOR
+        gap, inner = max(1, self.gap // cut), max(1, self.inner_gap // cut)
         for lay in self.layouts:
             lay.setSpacing(gap)
         self.outer.setContentsMargins(gap, gap, gap, gap)
         for b in self.blocks.values():
-            b.set_gap(gap)
+            b.set_gap(inner)
             b.set_compact(level >= lv_captions, level >= lv_details)
+            b.fit_content()                    # package 67: measured with the gaps of this step
         self.adapt_level = level
 
     def adapt(self):
-        have = self.scroll.viewport().size()
+        """The first step where everything fits; a window too low for every step scrolls down at the first step whose
+        WIDTH fits (package 67: a scroll does not take the captions away); too narrow: the last step."""
+        have, wide = self.scroll.viewport().size(), None
         for level in range(len(ADAPT_STEPS)):
             self._apply_level(level)
             need = self.central.minimumSizeHint()
-            if need.width() <= have.width() and need.height() <= have.height():
-                return level
-        return self.adapt_level            # the last step: the area scrolls
+            if need.width() <= have.width():
+                if need.height() <= have.height():
+                    return level
+                wide = level if wide is None else wide
+        if wide is not None:
+            self._apply_level(wide)
+        return self.adapt_level
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
@@ -461,6 +463,11 @@ class MainWindow(QMainWindow):
 
     def status(self, text):
         self.statusBar().showMessage(text)
+
+    def event(self, event):
+        if event.type() == QEvent.ApplicationPaletteChange and hasattr(self, "contrast_shown"):
+            look.palette_changed(self)         # package 67: a Windows contrast theme switched on / off
+        return super().event(event)
 
     # ------------------------------------------------------------ geometry
     def restore_geometry(self):

@@ -156,7 +156,7 @@ def _doll():
     d.select(entries.index("neck"))
     d.choice.setCurrentIndex(d.choice.findData("hat"))
     d.press("put")
-    warn = w.blocks["combat"].message.text() == ru("warning.wrong_slot")
+    warn = w.blocks["combat"].message.text().endswith(ru("warning.wrong_slot"))
     hat_at = s.character.item("hat").slot, s.character.item("hat").equipped
     d.select(entries.index("fingers"))
     d.press("take_off")

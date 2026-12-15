@@ -4,9 +4,12 @@ FlowLayout(spacing): addWidget / addStretch (a stretch is ignored: rows are left
 rows, so the page grows down instead of cutting the texts.
 """
 from PySide6.QtCore import QPoint, QRect, QSize, Qt
-from PySide6.QtWidgets import QLayout, QSizePolicy
+from PySide6.QtWidgets import QLayout, QSizePolicy, QWidget
+
+from wp.theme import qss
 
 GAP = 4
+ROW_AIR = 6                            # px above and under the text of a table row together
 
 
 class FlowLayout(QLayout):
@@ -58,7 +61,7 @@ class FlowLayout(QLayout):
     def _place(self, rect, test):
         m = self.contentsMargins()
         r = rect.adjusted(m.left(), m.top(), -m.right(), -m.bottom())
-        x, y, line = r.x(), r.y(), 0
+        x, y, line, row = r.x(), r.y(), 0, []
         for it in self._items:
             w = it.widget()
             if w is not None and w.isHidden():
@@ -66,12 +69,28 @@ class FlowLayout(QLayout):
             hint = it.sizeHint()
             nx = x + hint.width() + self._gap
             if nx - self._gap > r.right() + 1 and line > 0:
-                x, y = r.x(), y + line + self._gap
+                self._row(row, y, line, test)
+                x, y, row = r.x(), y + line + self._gap, []
                 nx, line = x + hint.width() + self._gap, 0
-            if not test:
-                it.setGeometry(QRect(QPoint(x, y), hint))
+            row.append((it, x, hint))
             x, line = nx, max(line, hint.height())
+        self._row(row, y, line, test)
         return y + line - rect.y() + m.bottom()
+
+    @staticmethod
+    def _row(row, y, line, test):
+        """Package 67: the items of one row stand on its middle line (a text beside a button is not lifted)."""
+        if not test:
+            for it, x, hint in row:
+                it.setGeometry(QRect(QPoint(x, y + (line - hint.height()) // 2), hint))
+
+
+def fit_rows(table):
+    """Package 67: no row is lower than the smallest hit area (its text may ask for more)."""
+    head = table.verticalHeader()
+    low = int(qss.load_shell()["min_target"])
+    head.setMinimumSectionSize(low)
+    head.setDefaultSectionSize(max(low, table.fontMetrics().height() + ROW_AIR))
 
 
 def fit_columns(table):
@@ -80,11 +99,32 @@ def fit_columns(table):
     table.ensurePolished()
     for h in (table.horizontalHeader(), table.verticalHeader()):
         h.ensurePolished()
+    fit_rows(table)
     table.resizeColumnsToContents()
     head = table.horizontalHeader()
     for i in range(table.columnCount()):
         if not head.isSectionHidden(i) and head.sectionSize(i) < head.sectionSizeHint(i):
             head.resizeSection(i, head.sectionSizeHint(i))
+    _fit_cell_widgets(table)
+
+
+def _fit_cell_widgets(table):
+    """Package 67: the buttons inside a table keep their full texts and height (measured with the style applied)."""
+    head, side = table.horizontalHeader(), table.verticalHeader()
+    for r in range(table.rowCount()):
+        for c in range(table.columnCount()):
+            w = table.cellWidget(r, c)
+            if w is None or w.layout() is None:
+                continue
+            for child in w.findChildren(QWidget):
+                child.ensurePolished()
+            w.layout().invalidate()
+            need = w.layout().sizeHint()
+            wide = need.width() + table.fontMetrics().height()      # the style keeps a little air round a cell
+            if head.sectionSize(c) < wide:
+                head.resizeSection(c, wide)
+            if side.sectionSize(r) < need.height():
+                side.resizeSection(r, need.height())
 
 
 def flow_policy(widget):

@@ -4,12 +4,11 @@ UI = ("ui/test_shell.py",)
 P = ("storage/test_themes_panels.py",)
 
 ENTRIES = [
-    dict(id="p32-qss-scale", file="wp/theme/qss.py", old="            toks[k] = str(int(round(v * float(scale))))",
-         new="            toks[k] = str(int(round(v)))", suites=Q, rule="pkg 32: the scale multiplies fonts and gaps"),
-    dict(id="p32-qss-fallback", file="wp/theme/qss.py", old="    toks = tokens(_dark() if fallback is None else fallback)",
-         new="    toks = {}", suites=Q, rule="pkg 32: a missing token falls back to the dark theme"),
-    dict(id="p32-qss-min-font", file="wp/theme/qss.py", old="                v = max(v, float(shell[\"min_font_px\"]))",
-         new="                v = v", suites=Q, rule="UI_WISHES Classic v2 11: the smallest font is 11 px at 100%"),
+    dict(id="p32-qss-scale", file="wp/theme/qss.py", old="            v = float(toks[k]) * float(scale)",
+         new="            v = float(toks[k])", suites=Q, rule="pkg 32: the scale multiplies fonts and gaps"),
+    dict(id="p32-qss-fallback", file="wp/theme/qss.py", old="    toks = tokens(base)\n", new="    toks = {}\n", suites=Q, rule="pkg 32: a missing token falls back to the dark theme"),
+    dict(id="p32-qss-min-font", file="wp/theme/qss.py", old="            toks[k] = _px(max(v, float(shell[\"min_font_px\"])))",
+         new="            toks[k] = _px(v)", suites=Q, rule="package 67 (addendum 1 item 8): no text under 12 px after the scale"),
     dict(id="p32-qss-rgba", file="wp/theme/qss.py", old="    m = _HEX8.match(str(value))", new="    m = None", suites=Q,
          rule="pkg 32: #rrggbbaa becomes rgba() (Qt reads #aarrggbb)"),
     dict(id="p32-hint-shown-once", file="wp/ui/window.py",
@@ -32,8 +31,8 @@ ENTRIES = [
     dict(id="p32-only-session", file="wp/ui/blocks.py", old="from wp.panels import registry\n",
          new="from wp.panels import registry\nfrom wp.model import character  # noqa: F401\n", suites=UI,
          rule="D25: the UI never imports the core / model / commands"),
-    dict(id="p32-block-size", file="wp/ui/blocks.py", old="        need, base = lay.minimumSize(), self.base_size()",
-         new="        need, base = lay.minimumSize(), lay.minimumSize()", suites=UI,
+    dict(id="p32-block-size", file="wp/ui/blocks.py", old="        need, base = lay.totalMinimumSize(), self.base_size()",
+         new="        need, base = lay.totalMinimumSize(), lay.totalMinimumSize()", suites=UI,
          rule="pkg 32: blocks keep their saved sizes (pkg 36: the saved size is the lower bound of the content fit)"),
     dict(id="p32-refusal-shown", file="wp/ui/files_ui.py", old="        self.win.refusal(err)\n        return False",
          new="        return False", suites=UI, rule="pkg 32: a refusal is shown as its text, never silently"),

@@ -8,10 +8,12 @@ and its price. Every hover names the parts of its number and their SOURCES (D-SR
 qualification, pain, the iterative penalty and each typed bonus with the records that give it. The program rolls no
 dice (DESIGN.md 2). An attack that is not available (its weapon not in the hands) is shown greyed with the reason.
 """
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import attack_rows as ar
+from wp.i18n import numbers as num
 from wp.ui import tab_logic as tl
+from wp.ui.flow_layout import FlowLayout
 
 NL = "\n"
 FIXED = {"bab": "attack.line.bab", "size": "attack.line.size", "qualification": "attack.line.qualification",
@@ -20,7 +22,7 @@ FIXED = {"bab": "attack.line.bab", "size": "attack.line.size", "qualification": 
 
 
 def signed(n):
-    return "%+d" % int(n)
+    return num.signed(int(n))
 
 
 def line_label(tr, label):
@@ -54,7 +56,7 @@ def lines_tip(tr, title, total, lines):
 
 
 def damage_text(tr, r):
-    base = (r["dice"] + ("%+d" % r["damage"] if r["damage"] else "")) if r["dice"] else signed(r["damage"])
+    base = (r["dice"] + (signed(r["damage"]) if r["damage"] else "")) if r["dice"] else signed(r["damage"])
     extra = "".join(" +%s%s" % (d, (" " + n) if n else "") for d, n in r["extra_dice"])
     return tr("attack.damage", text=base + extra)
 
@@ -103,7 +105,7 @@ class AttackList(QWidget):
         self.rows = ar.rows(session) if session is not None else ()
         self.widgets = {}
         for r in self.rows:
-            line = QHBoxLayout()
+            line = FlowLayout()            # package 67: a long attack wraps, its button is never cut
             if r["kind"] == "attack":
                 ws = self._attack(tr, r, line)
             else:

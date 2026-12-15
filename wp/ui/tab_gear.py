@@ -14,6 +14,7 @@ from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QCheckBox, QComboBox, QPushButton
 
 from wp.app import gear_data as gv
+from wp.ui import components as cp
 from wp.ui import gear_logic as gl
 from wp.ui import params_logic as pl
 from wp.ui import tab_logic as tl
@@ -28,7 +29,7 @@ class GearPage(Page):
 
     def colors(self, s):
         win = self.block.win
-        return s.theme(win.system_dark() if win is not None else None)["colors"]
+        return (win.theme() if win is not None else s.theme())["colors"]
 
     def fill(self, rows, texts):
         super().fill(rows, texts)
@@ -41,8 +42,8 @@ class GearPage(Page):
         q = tl.qualification_lines(gl_view(s, it.iid).qualification, gl_view(s, it.iid).qualification_level, self._tr)
         base = gl.html(gl.hover_lines(it, gear, self._tr, theme["warning"], gv.qualification_offer(s, it.iid))
                        + [(t, "" if on else theme["muted"]) for t, on in q])
-        self.table.item(r, 0).setToolTip(tl.link_tooltip(s.view("links"), "item:" + it.iid, self._tr, theme["danger"],
-                                                         base))
+        self.table.item(r, 0).setToolTip(tl.link_tooltip(s.view("links"), "item:" + it.iid, self._tr,
+                                                         cp.danger_color(s, self.block.win), base))
 
     def mark(self, s, r, marked):
         if marked:

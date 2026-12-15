@@ -179,6 +179,8 @@ class AcBlock(Block):
                 cell.caption.setText(tr("ac_cell." + cid))
                 side = d.get("shield_side") or ""
                 cell.value.setText(tr("ac.shield_side." + side) if side else "")
+                cell.value.setWordWrap(True)       # package 67: words, not a number: they never widen the block
+                cell.value.setObjectName("row_label")      # ... and words are not as large as a number
                 cell.note.setText("")
                 continue
             primary, secondary, label, shield = info[cid]

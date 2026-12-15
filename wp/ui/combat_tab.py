@@ -22,6 +22,7 @@ from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QPushButton, QSt
 
 from wp.i18n import i18n
 from wp.ui import combat_logic as cl
+from wp.ui import components as cp
 from wp.ui import dialog_logic as dl
 from wp.ui import rule_links_ui as rlu
 from wp.ui.blocks import Block
@@ -235,8 +236,7 @@ class CombatBlock(Block):
         top = FlowLayout()                 # package 60 P6: the Russian buttons wrap instead of widening the column
         self.buttons = {}
         for key in BUTTONS:
-            b = QPushButton()
-            b.setObjectName("small")
+            b = cp.by_key(QPushButton(), key)
             b.clicked.connect(lambda _=False, k=key: self.press(k))
             self.buttons[key] = b
             top.addWidget(b)
@@ -420,14 +420,14 @@ class CombatBlock(Block):
     def _result(self, r):
         if not r.ok:
             text = i18n.text_for(r, self.win.lang() if self.win is not None else i18n.BASE)
-            self.message.setText(text)
+            cp.say(self.message, text, cp.ERROR)
             if self.win is not None:
                 self.win.messages.append(text)
         else:                          # package 52: the warnings of a command (warn, never block) in the message line
             warns = (getattr(r, "info", None) or {}).get("warnings", ())
             from wp.app import ui_data         # package 58 (P8, GP30): the class view warnings too, by names
-            self.message.setText("; ".join(ui_data.warning_texts(self.session, self.win.tr, warns))
-                                 if warns and self.win is not None else "")
+            cp.say(self.message, "; ".join(ui_data.warning_texts(self.session, self.win.tr, warns))
+                   if warns and self.win is not None else "", cp.WARNING)
         self.message.setVisible(bool(self.message.text()))
         return r
 

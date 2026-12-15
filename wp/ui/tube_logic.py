@@ -12,6 +12,8 @@ These are display numbers and text parsing, never game rules (the core checks ev
 """
 import re
 
+from wp.i18n import numbers as num
+
 ADD, SET = "add", "set"
 POOL = "pool"
 _EDIT = re.compile(r"^\s*([+-]?)\s*(\d+)\s*$")
@@ -27,7 +29,7 @@ class EditError(ValueError):
 
 
 def parse_edit(text):
-    m = _EDIT.match(str(text or ""))
+    m = _EDIT.match(num.read(text or ""))
     if not m:
         raise EditError(text)
     sign, n = m.groups()

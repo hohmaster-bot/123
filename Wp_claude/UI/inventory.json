@@ -147,7 +147,7 @@
   {
    "id": "block:bottom_strip/BottomStrip.cells.pain",
    "area": "block:bottom_strip",
-   "label": "Боль",
+   "label": "▼ Боль",
    "kind": "click",
    "owner": "BottomStrip",
    "file": "wp/ui/bottom_strip.py",
@@ -529,9 +529,21 @@
    "note": "Исправление числа"
   },
   {
+   "id": "block:resources/balance/Row.value",
+   "area": "block:resources",
+   "label": "N / N",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resources_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Щелчок по «сейчас / максимум» открывает источники числа"
+  },
+  {
    "id": "block:resources/comfort/Row.button_widgets.minus",
    "area": "block:resources",
-   "label": "-1",
+   "label": "−1",
    "kind": "button",
    "owner": "Row",
    "file": "wp/ui/resources_block.py",
@@ -563,6 +575,18 @@
    "target": "resources",
    "duplicate": "adjust",
    "note": "Группа «Учёт» внизу колонки (ответ Q464)"
+  },
+  {
+   "id": "block:resources/comfort/Row.value",
+   "area": "block:resources",
+   "label": "N / N",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resources_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Щелчок по «сейчас / максимум» открывает источники числа"
   },
   {
    "id": "block:resources/hp/Row.button_widgets.heal",
@@ -613,9 +637,21 @@
    "note": "Исправление числа"
   },
   {
+   "id": "block:resources/hp/Row.value",
+   "area": "block:resources",
+   "label": "N / N",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resources_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Щелчок по «сейчас / максимум» открывает источники числа"
+  },
+  {
    "id": "block:resources/mana/Row.button_widgets.minus",
    "area": "block:resources",
-   "label": "-1",
+   "label": "−1",
    "kind": "button",
    "owner": "Row",
    "file": "wp/ui/resources_block.py",
@@ -627,7 +663,7 @@
   {
    "id": "block:resources/mana/Row.button_widgets.overload_minus",
    "area": "block:resources",
-   "label": "перегрузка -",
+   "label": "перегрузка −",
    "kind": "button",
    "owner": "Row",
    "file": "wp/ui/resources_block.py",
@@ -673,9 +709,21 @@
    "note": "Исправление числа"
   },
   {
+   "id": "block:resources/mana/Row.value",
+   "area": "block:resources",
+   "label": "N / N",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resources_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Щелчок по «сейчас / максимум» открывает источники числа"
+  },
+  {
    "id": "block:resources/pool/Row.button_widgets.minus",
    "area": "block:resources",
-   "label": "-1",
+   "label": "−1",
    "kind": "button",
    "owner": "Row",
    "file": "wp/ui/resources_block.py",
@@ -709,9 +757,21 @@
    "note": "Исправление числа"
   },
   {
+   "id": "block:resources/pool/Row.value",
+   "area": "block:resources",
+   "label": "N / N",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resources_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Щелчок по «сейчас / максимум» открывает источники числа"
+  },
+  {
    "id": "block:resources/spirit/Row.button_widgets.minus",
    "area": "block:resources",
-   "label": "-1",
+   "label": "−1",
    "kind": "button",
    "owner": "Row",
    "file": "wp/ui/resources_block.py",
@@ -743,6 +803,18 @@
    "target": "resources",
    "duplicate": "adjust",
    "note": "Исправление числа"
+  },
+  {
+   "id": "block:resources/spirit/Row.value",
+   "area": "block:resources",
+   "label": "N / N",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resources_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Щелчок по «сейчас / максимум» открывает источники числа"
   },
   {
    "id": "block:statuses/StatusesBlock.filters.active",
@@ -5365,6 +5437,126 @@
    "note": "Каталог"
   },
   {
+   "id": "window:PageWindow:settings/BackgroundBox.add_image",
+   "area": "window:PageWindow:settings",
+   "label": "Добавить картинку...",
+   "kind": "button",
+   "owner": "BackgroundBox",
+   "file": "wp/ui/background_box.py",
+   "frequency": "setup",
+   "target": "settings.look",
+   "duplicate": "",
+   "note": "Фон окна"
+  },
+  {
+   "id": "window:PageWindow:settings/BackgroundBox.dim",
+   "area": "window:PageWindow:settings",
+   "label": "Насколько затемнять картинку фона",
+   "kind": "slider",
+   "owner": "BackgroundBox",
+   "file": "wp/ui/background_box.py",
+   "frequency": "setup",
+   "target": "settings.look",
+   "duplicate": "",
+   "note": "Фон окна"
+  },
+  {
+   "id": "window:PageWindow:settings/BackgroundBox.image",
+   "area": "window:PageWindow:settings",
+   "label": "нет",
+   "kind": "list",
+   "owner": "BackgroundBox",
+   "file": "wp/ui/background_box.py",
+   "frequency": "setup",
+   "target": "settings.look",
+   "duplicate": "",
+   "note": "Фон окна"
+  },
+  {
+   "id": "window:PageWindow:settings/BackgroundBox.readable",
+   "area": "window:PageWindow:settings",
+   "label": "Числа хорошо видны",
+   "kind": "check",
+   "owner": "BackgroundBox",
+   "file": "wp/ui/background_box.py",
+   "frequency": "setup",
+   "target": "settings.look",
+   "duplicate": "",
+   "note": "Фон окна"
+  },
+  {
+   "id": "window:PageWindow:settings/LookPreview.buttons.danger",
+   "area": "window:PageWindow:settings",
+   "label": "Удалить",
+   "kind": "button",
+   "owner": "LookPreview",
+   "file": "wp/ui/look_preview.py",
+   "frequency": "setup",
+   "target": "settings.look",
+   "duplicate": "",
+   "note": "Предпросмотр: образцы, ничего не меняют"
+  },
+  {
+   "id": "window:PageWindow:settings/LookPreview.buttons.primary",
+   "area": "window:PageWindow:settings",
+   "label": "Главная кнопка",
+   "kind": "button",
+   "owner": "LookPreview",
+   "file": "wp/ui/look_preview.py",
+   "frequency": "setup",
+   "target": "settings.look",
+   "duplicate": "",
+   "note": "Предпросмотр: образцы, ничего не меняют"
+  },
+  {
+   "id": "window:PageWindow:settings/LookPreview.buttons.secondary",
+   "area": "window:PageWindow:settings",
+   "label": "Обычная",
+   "kind": "button",
+   "owner": "LookPreview",
+   "file": "wp/ui/look_preview.py",
+   "frequency": "setup",
+   "target": "settings.look",
+   "duplicate": "",
+   "note": "Предпросмотр: образцы, ничего не меняют"
+  },
+  {
+   "id": "window:PageWindow:settings/LookPreview.tube",
+   "area": "window:PageWindow:settings",
+   "label": "колба",
+   "kind": "click",
+   "owner": "LookPreview",
+   "file": "wp/ui/look_preview.py",
+   "frequency": "setup",
+   "target": "settings.look",
+   "duplicate": "",
+   "note": "Предпросмотр: образцы, ничего не меняют"
+  },
+  {
+   "id": "window:PageWindow:settings/SettingsPage.sections",
+   "area": "window:PageWindow:settings",
+   "label": "",
+   "kind": "table",
+   "owner": "SettingsPage",
+   "file": "wp/ui/tab_settings.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Список разделов настроек слева (раздел 11)"
+  },
+  {
+   "id": "window:PageWindow:settings/SettingsPage.size",
+   "area": "window:PageWindow:settings",
+   "label": "",
+   "kind": "slider",
+   "owner": "SettingsPage",
+   "file": "wp/ui/tab_settings.py",
+   "frequency": "setup",
+   "target": "settings.look",
+   "duplicate": "",
+   "note": "Плотность и ползунок размера текста"
+  },
+  {
    "id": "window:PageWindow:settings/SettingsPage.w.autosave",
    "area": "window:PageWindow:settings",
    "label": "",
@@ -5375,6 +5567,54 @@
    "target": "settings.extra",
    "duplicate": "",
    "note": "Ответ Q460"
+  },
+  {
+   "id": "window:PageWindow:settings/SettingsPage.w.backups_count",
+   "area": "window:PageWindow:settings",
+   "label": "Резервных копий",
+   "kind": "number",
+   "owner": "SettingsPage",
+   "file": "wp/ui/tab_settings.py",
+   "frequency": "setup",
+   "target": "settings.extra",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:PageWindow:settings/SettingsPage.w.backups_folder",
+   "area": "window:PageWindow:settings",
+   "label": "Папка резервных копий",
+   "kind": "text",
+   "owner": "SettingsPage",
+   "file": "wp/ui/tab_settings.py",
+   "frequency": "setup",
+   "target": "settings.extra",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:PageWindow:settings/SettingsPage.w.default_mode",
+   "area": "window:PageWindow:settings",
+   "label": "Открывать при запуске",
+   "kind": "list",
+   "owner": "SettingsPage",
+   "file": "wp/ui/tab_settings.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "",
+   "note": "Что открывать при запуске"
+  },
+  {
+   "id": "window:PageWindow:settings/SettingsPage.w.density",
+   "area": "window:PageWindow:settings",
+   "label": "Плотность",
+   "kind": "list",
+   "owner": "SettingsPage",
+   "file": "wp/ui/tab_settings.py",
+   "frequency": "setup",
+   "target": "settings.look",
+   "duplicate": "",
+   "note": "Плотность и ползунок размера текста"
   },
   {
    "id": "window:PageWindow:settings/SettingsPage.w.editor_mode",
@@ -5415,7 +5655,7 @@
   {
    "id": "window:PageWindow:settings/SettingsPage.w.font_size",
    "area": "window:PageWindow:settings",
-   "label": "Размер шрифта",
+   "label": "Точный размер текста",
    "kind": "number",
    "owner": "SettingsPage",
    "file": "wp/ui/tab_settings.py",
@@ -5521,6 +5761,18 @@
    "note": "10.4: шестерёнка на самой панели"
   },
   {
+   "id": "window:PageWindow:settings/SettingsPage.w.resource_autoswitch",
+   "area": "window:PageWindow:settings",
+   "label": "",
+   "kind": "check",
+   "owner": "SettingsPage",
+   "file": "wp/ui/tab_settings.py",
+   "frequency": "setup",
+   "target": "settings.extra",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "window:PageWindow:settings/SettingsPage.w.resource_style",
    "area": "window:PageWindow:settings",
    "label": "Вид колб",
@@ -5554,7 +5806,7 @@
    "frequency": "setup",
    "target": "settings.look",
    "duplicate": "theme",
-   "note": ""
+   "note": "Последний пункт списка: «Как в системе»"
   },
   {
    "id": "window:PageWindow:settings/SettingsPage.w.theme_editor",
@@ -5566,18 +5818,6 @@
    "frequency": "setup",
    "target": "settings.extra",
    "duplicate": "theme_editor",
-   "note": ""
-  },
-  {
-   "id": "window:PageWindow:settings/SettingsPage.w.theme_follow_system",
-   "area": "window:PageWindow:settings",
-   "label": "",
-   "kind": "check",
-   "owner": "SettingsPage",
-   "file": "wp/ui/tab_settings.py",
-   "frequency": "setup",
-   "target": "settings.look",
-   "duplicate": "theme",
    "note": ""
   },
   {
@@ -6493,18 +6733,6 @@
    "note": "Одно окно для любого числа листа"
   },
   {
-   "id": "window:ThemeEditor/ThemeEditor.add_image",
-   "area": "window:ThemeEditor",
-   "label": "Добавить картинку...",
-   "kind": "button",
-   "owner": "ThemeEditor",
-   "file": "wp/ui/theme_editor.py",
-   "frequency": "setup",
-   "target": "settings.look",
-   "duplicate": "",
-   "note": "Фон окна"
-  },
-  {
    "id": "window:ThemeEditor/ThemeEditor.copy_button",
    "area": "window:ThemeEditor",
    "label": "Копировать",
@@ -6515,42 +6743,6 @@
    "target": "settings.extra",
    "duplicate": "",
    "note": "Редактор тем"
-  },
-  {
-   "id": "window:ThemeEditor/ThemeEditor.dim",
-   "area": "window:ThemeEditor",
-   "label": "",
-   "kind": "slider",
-   "owner": "ThemeEditor",
-   "file": "wp/ui/theme_editor.py",
-   "frequency": "setup",
-   "target": "settings.look",
-   "duplicate": "",
-   "note": "Фон окна"
-  },
-  {
-   "id": "window:ThemeEditor/ThemeEditor.image",
-   "area": "window:ThemeEditor",
-   "label": "нет",
-   "kind": "list",
-   "owner": "ThemeEditor",
-   "file": "wp/ui/theme_editor.py",
-   "frequency": "setup",
-   "target": "settings.look",
-   "duplicate": "",
-   "note": "Фон окна"
-  },
-  {
-   "id": "window:ThemeEditor/ThemeEditor.readable",
-   "area": "window:ThemeEditor",
-   "label": "Числа хорошо видны",
-   "kind": "check",
-   "owner": "ThemeEditor",
-   "file": "wp/ui/theme_editor.py",
-   "frequency": "setup",
-   "target": "settings.look",
-   "duplicate": "",
-   "note": "Фон окна"
   },
   {
    "id": "window:ThemeEditor/ThemeEditor.remove_button",
@@ -6591,7 +6783,7 @@
   {
    "id": "window:ThemeEditor/ThemeEditor.theme",
    "area": "window:ThemeEditor",
-   "label": "Тёмная / Светлая / Серо-синяя",
+   "label": "Тёмная / Светлая / Серо-голубая",
    "kind": "list",
    "owner": "ThemeEditor",
    "file": "wp/ui/theme_editor.py",

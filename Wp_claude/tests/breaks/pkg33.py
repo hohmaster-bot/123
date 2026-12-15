@@ -66,7 +66,7 @@ ENTRIES = [
          old='            return self.run("take_damage", amount=amount, dtype=dtype)',
          new='            return self.run("take_damage", amount=amount)', suites=UI,
          rule="UI_WISHES 4: Take damage passes the chosen damage type"),
-    dict(id="p33-refusal-line", file="wp/ui/resources_block.py", old="            self.say(i18n.text_for(r, lang))",
+    dict(id="p33-refusal-line", file="wp/ui/resources_block.py", old="            self.say(i18n.text_for(r, lang), cp.ERROR)",
          new="            self.say(\"\")", suites=UI, rule="pkg 33: a refusal shows its text in the message line"),
     dict(id="p33-level-button", file="wp/ui/blocks.py",
          old='        self.level_button.setEnabled(bool(xp.get("can_level_up")))',

@@ -6,6 +6,7 @@ remove_maneuver): every change a command (journal, undo). Stances are feats (the
 from PySide6.QtWidgets import QComboBox, QDialog, QHBoxLayout, QLabel, QListWidget, QPushButton, QVBoxLayout
 
 from wp.i18n import i18n
+from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.form_dialog import open_form
 
@@ -31,7 +32,7 @@ class RecordsDialog(SizedDialog, QDialog):
         bar = QHBoxLayout()
         self.buttons = {}
         for key in ("add", "edit", "remove"):
-            b = QPushButton(tr("records_dialog." + key))
+            b = cp.by_key(QPushButton(tr("records_dialog." + key)), key, small=False)
             b.clicked.connect(lambda _=False, k=key: self.act(k))
             self.buttons[key] = b
             bar.addWidget(b)
@@ -67,7 +68,7 @@ class RecordsDialog(SizedDialog, QDialog):
 
     def _run(self, command, **params):
         r = self.session.dispatch(command, **params)
-        self.message.setText("" if r.ok else i18n.text_for(r, self.win.lang()))
+        cp.say(self.message, "" if r.ok else i18n.text_for(r, self.win.lang()), cp.ERROR)
         self.reload()
         return r
 

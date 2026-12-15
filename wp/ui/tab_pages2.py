@@ -8,6 +8,7 @@ character's feats with charges and cooldown; a star makes one a favourite (set_f
 from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout
 
 from wp.app import ui_data
+from wp.ui import components as cp
 from wp.ui import params_logic as pl
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import Page
@@ -92,7 +93,7 @@ class FeatsPage(Page):
         self.fill(rows, [(self.INDENT * d + (title or fid), "" if charges is None else charges,
                           "" if cooldown is None else cooldown) for (fid, title, charges, cooldown), d in rows_depth])
         texts = {f.fid: f.text for f in s.character.feats}
-        danger = s.theme(self.block.win.system_dark() if self.block.win is not None else None)["colors"]["danger"]
+        danger = cp.danger_color(s, self.block.win)
         for r, (fid, _t, _c, _cd) in enumerate(rows):
             self.table.item(r, 0).setToolTip(tl.link_tooltip(links, "feat:" + fid, tr, danger, texts.get(fid, "")))
         self.holder.clear()

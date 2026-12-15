@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2053)
+## Лишние ключи (нигде не нужны) (2103)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -158,8 +158,6 @@
 - `char_sheet.section.saves`
 - `char_sheet.section.skills`
 - `char_sheet.section.title`
-- `char_sheet.specialization`
-- `char_sheet.speed_armor`
 - `char_sheet.tag.dragon`
 - `char_sheet.tag.elf`
 - `char_sheet.tag.fey`
@@ -317,6 +315,26 @@
 - `combat.start`
 - `combat.zero`
 - `combat.zero_hint`
+- `contrast.action_spent`
+- `contrast.action_square`
+- `contrast.button_danger`
+- `contrast.button_primary`
+- `contrast.button_secondary`
+- `contrast.chip`
+- `contrast.danger_text`
+- `contrast.focus`
+- `contrast.icon`
+- `contrast.muted`
+- `contrast.note_mark`
+- `contrast.outline`
+- `contrast.overlay`
+- `contrast.overload_chip`
+- `contrast.shield`
+- `contrast.stat`
+- `contrast.text`
+- `contrast.tier`
+- `contrast.tube`
+- `contrast.warning_text`
 - `counter.attention`
 - `counter.load`
 - `counter.morale`
@@ -1015,6 +1033,7 @@
 - `lang.en`
 - `lang.ru`
 - `layer.armor`
+- `layer.base`
 - `layer.circumstance`
 - `layer.competence`
 - `layer.deflection`
@@ -1322,6 +1341,7 @@
 - `rerolls.rule.short_rest`
 - `rerolls.use`
 - `resource.energy`
+- `resource.pool`
 - `resources.amount`
 - `resources.bad_edit`
 - `resources.button.damage_to_balance`
@@ -1358,7 +1378,18 @@
 - `rules_dialog.set`
 - `rules_dialog.title`
 - `settings_tab.autosave`
+- `settings_tab.background`
+- `settings_tab.backups_count`
+- `settings_tab.backups_folder`
+- `settings_tab.default_mode`
+- `settings_tab.density`
+- `settings_tab.density.compact`
+- `settings_tab.density.normal`
+- `settings_tab.density.roomy`
+- `settings_tab.dim`
 - `settings_tab.editor_mode`
+- `settings_tab.flask_height`
+- `settings_tab.flask_width`
 - `settings_tab.font_family`
 - `settings_tab.font_family_numbers`
 - `settings_tab.font_size`
@@ -1367,21 +1398,40 @@
 - `settings_tab.hints_reset_button`
 - `settings_tab.journal_mode`
 - `settings_tab.language`
+- `settings_tab.later`
 - `settings_tab.layout_editor`
 - `settings_tab.layout_editor_button`
+- `settings_tab.mode.classic`
+- `settings_tab.mode.lite`
+- `settings_tab.percent`
+- `settings_tab.preview.danger`
+- `settings_tab.preview.note`
+- `settings_tab.preview.primary`
+- `settings_tab.preview.secondary`
+- `settings_tab.preview.text`
+- `settings_tab.preview.title`
 - `settings_tab.profile_reset`
 - `settings_tab.profile_reset_button`
 - `settings_tab.quick_cells`
 - `settings_tab.quick_columns`
+- `settings_tab.resource_autoswitch`
+- `settings_tab.resource_size`
 - `settings_tab.resource_style`
 - `settings_tab.rule_constants`
 - `settings_tab.rule_constants_button`
+- `settings_tab.section.extra`
+- `settings_tab.section.icons`
+- `settings_tab.section.language`
+- `settings_tab.section.lite`
+- `settings_tab.section.look`
+- `settings_tab.section.modes`
+- `settings_tab.section.quick`
 - `settings_tab.style.flat`
 - `settings_tab.style.glass`
+- `settings_tab.text_size`
 - `settings_tab.theme`
 - `settings_tab.theme_editor`
 - `settings_tab.theme_editor_button`
-- `settings_tab.theme_follow_system`
 - `settings_tab.ui_scale`
 - `shell.error`
 - `shell.file_filter`

@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QHBoxLayout
 from wp.app import spell_data as sd
 from wp.app import ui_data
 from wp.i18n import i18n
+from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import Page
 from wp.ui.flow_layout import fit_columns
@@ -170,8 +171,7 @@ class SpellsPage(Page):
                          and (k != "status" or bool(getattr(rec, "status_block", ()))))
             self.row_keys[rid] = keys
             for key in keys:
-                b = QPushButton(tr("tabs_page.spells." + key))
-                b.setObjectName("small")
+                b = cp.by_key(QPushButton(tr("tabs_page.spells." + key)), key)
                 b.clicked.connect(lambda _=False, k=key, i=r: self.row_press(i, k))
                 lay.addWidget(b)
             self.table.setCellWidget(r, ACTIONS_COL, box)

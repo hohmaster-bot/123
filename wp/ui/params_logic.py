@@ -9,6 +9,8 @@ ac_cells(defense) -> {cell: (total, label key, shield)}; the shield cells come f
 cells_of(item, default) -> the rows of the Parameters block (the layout item's own "cells" or the default).
 No game rule is computed here (the core gives every number; load_category mirrors the core for the UI tests).
 """
+from wp.i18n import numbers as num
+
 SIGNED = ("attack_melee", "attack_ranged", "initiative", "cmb", "fort", "ref", "will")
 STATS = ("initiative", "cmb", "cmd", "fort", "ref", "will", "fast_healing", "regeneration")   # package 55
 LIGHT, HEAVY, OVER = "light", "heavy", "overload"
@@ -16,7 +18,7 @@ LIGHT, HEAVY, OVER = "light", "heavy", "overload"
 
 def signed(n):
     n = int(n)
-    return "%+d" % n if n else "0"
+    return num.signed(n) if n else "0"
 
 
 def load_category(carried, light_max, heavy_max):

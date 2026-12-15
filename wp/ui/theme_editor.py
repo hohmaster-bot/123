@@ -1,21 +1,21 @@
 """The theme editor (package 35 P3, ROADMAP step 1b; UI_WISHES "Classic screen v2" point 16).
 
-A dialog (SizedDialog, id "theme_editor") opened from the Settings tab: the theme list (shipped and own; the active
+A dialog (SizedDialog, id "theme_editor") opened from Settings, "More": the theme list (shipped and own; the active
 one is shown live), "Copy" (theme_copy: a new own theme with the same tokens, made active), "Reset to the shipped one"
 (theme_reset: drops a user override of a shipped theme), "Remove" (an own theme), every colour token with its colour
 (a click picks a colour: theme_edit, saved at once, so the window restyles LIVE), the contrast lines (a warning under
-4.5:1, never a refusal), the background picture (none by default; "Add picture..." copies a file into the image
-registry: image_add kind background), its dimming (background_dim 0..100) and "keep numbers readable"
-(background_readable). The three shipped themes are never edited: the token buttons are disabled on them (copy one).
+4.5:1, never a refusal; package 67: the warning names what is hard to read). The background picture lives in Settings,
+the section "Look" (wp/ui/background_box.py). The three shipped themes are never edited: the token buttons are disabled on them (copy one).
 Every change is a Session theme command or a settings command; nothing touches the character (D25).
 """
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import (QCheckBox, QColorDialog, QComboBox, QDialog, QFileDialog, QHBoxLayout, QLabel,
-                               QPushButton, QSlider, QTableWidget, QTableWidgetItem, QVBoxLayout)
+from PySide6.QtWidgets import (QColorDialog, QComboBox, QDialog, QHBoxLayout, QLabel, QPushButton, QTableWidget,
+                               QTableWidgetItem, QVBoxLayout)
 from PySide6.QtCore import Qt
 
 from wp.i18n import i18n
 from wp.theme import themes
+from wp.ui import components as cp
 from wp.ui import theme_logic as tl
 from wp.ui import tab_logic
 from wp.ui.dialog_size import SizedDialog
@@ -23,7 +23,6 @@ from wp.ui.flow_layout import fit_columns
 
 C_TOKEN, C_COLOR = range(2)
 COLS = 2
-NO_IMAGE = ""
 HEX_RGB = 7                            # "#rrggbb" of a "#rrggbbaa" token (the alpha is not shown)
 
 
@@ -40,8 +39,8 @@ class ThemeEditor(SizedDialog, QDialog):
         self.reset_button.clicked.connect(self.reset)
         self.remove_button.clicked.connect(self.remove)
         top.addWidget(self.theme, 1)
-        for b in (self.copy_button, self.reset_button, self.remove_button):
-            b.setObjectName("small")
+        for key, b in (("copy", self.copy_button), ("reset", self.reset_button), ("remove", self.remove_button)):
+            cp.by_key(b, key)
             top.addWidget(b)
         lay.addLayout(top)
         self.note = QLabel()
@@ -55,23 +54,6 @@ class ThemeEditor(SizedDialog, QDialog):
         self.contrast = QLabel()
         self.contrast.setWordWrap(True)
         lay.addWidget(self.contrast)
-        bg = QHBoxLayout()
-        self.image = QComboBox()
-        self.image.activated.connect(lambda i: self.win.set_setting("background_image", self.image.itemData(i)))
-        self.add_image = QPushButton()
-        self.add_image.setObjectName("small")
-        self.add_image.clicked.connect(self.pick_image)
-        self.dim = QSlider(Qt.Horizontal)
-        self.dim.setRange(0, tl.PCT)
-        self.dim.sliderReleased.connect(lambda: self.win.set_setting("background_dim", int(self.dim.value())))
-        self.readable = QCheckBox()
-        self.readable.toggled.connect(lambda on: None if self._busy else self.win.set_setting("background_readable",
-                                                                                              bool(on)))
-        for w in (self.image, self.add_image, self.dim, self.readable):
-            bg.addWidget(w)
-        self.bg_label = QLabel()
-        lay.addWidget(self.bg_label)
-        lay.addLayout(bg)
         self.message = QLabel()
         self.message.setObjectName("message")
         self.message.setWordWrap(True)
@@ -121,22 +103,9 @@ class ThemeEditor(SizedDialog, QDialog):
                 self.table.setItem(i, C_COLOR, cell)
             self.table.setEnabled(True)
             self.editable = own
-            rows = tl.contrast_rows(t)
-            bad = [r for r in rows if not r[-1]]
-            self.contrast.setText("; ".join(tr("theme_editor.low_contrast", fg=fg, bg=bg, ratio=ratio)
-                                            for fg, bg, ratio, _ in bad) or tr("theme_editor.contrast_ok"))
-            self.contrast.setObjectName("message" if bad else "muted")
-            self.bg_label.setText(tr("theme_editor.background"))
-            self.image.clear()
-            self.image.addItem(tr("theme_editor.no_image"), NO_IMAGE)
-            for rec in self.session.app.images:
-                if rec.get("kind") == "background":
-                    self.image.addItem(rec.get("name") or rec["id"], rec["id"])
-            self.image.setCurrentIndex(max(0, self.image.findData(self.session.setting("background_image"))))
-            self.add_image.setText(tr("theme_editor.add_image"))
-            self.dim.setValue(int(self.session.setting("background_dim")))
-            self.readable.setText(tr("theme_editor.readable"))
-            self.readable.setChecked(bool(self.session.setting("background_readable")))
+            bad = tl.warning_lines(tr, t)
+            self.contrast.setObjectName("message")
+            cp.say(self.contrast, "\n".join(bad) or tr("theme_editor.contrast_ok"), cp.WARNING if bad else cp.SUCCESS)
             fit_columns(self.table)
         finally:
             self._busy = False
@@ -145,10 +114,10 @@ class ThemeEditor(SizedDialog, QDialog):
     def _done(self, r):
         if not r.ok:
             text = i18n.text_for(r, self.win.lang())
-            self.message.setText(text)
+            cp.say(self.message, text, cp.ERROR)
             self.win.messages.append(text)
         else:
-            self.message.setText("")
+            cp.say(self.message, "")
         self.reload()
         return r
 
@@ -184,18 +153,6 @@ class ThemeEditor(SizedDialog, QDialog):
             return None
         c = QColorDialog.getColor(QColor(self.table.item(row, C_COLOR).text()[:HEX_RGB]), self)
         return self.set_color(token, c.name()) if c.isValid() else None
-
-    def add_picture(self, path):
-        r = self.win.session_settings("image_add", source=path, kind="background", user_folder=self.session.user_dir)
-        if r.ok:
-            self.win.set_setting("background_image", r.info["id"])
-        return self._done(r)
-
-    def pick_image(self):
-        if self.win.quiet:
-            return None
-        path, _ = QFileDialog.getOpenFileName(self, self.tr("theme_editor.add_image"))
-        return self.add_picture(path) if path else None
 
 
 def open_editor(win):

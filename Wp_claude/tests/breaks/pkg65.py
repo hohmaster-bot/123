@@ -9,8 +9,8 @@ DS = "UI/DESIGN_SYSTEM.md "
 ENTRIES = [
     # part B: the inventory
     dict(id="p65-inventory-new-control", file="wp/ui/blocks.py",
-         old="        self.level_button = QPushButton()",
-         new="        self.level_button = QPushButton()\n        self.made_up = QPushButton(\"?\", self)", suites=I,
+         old="        self.level_button = cp.by_key(QPushButton(), \"level_up\", small=False)",
+         new="        self.level_button = cp.by_key(QPushButton(), \"level_up\", small=False)\n        self.made_up = QPushButton(\"?\", self)", suites=I,
          rule=DS + "15 stage 0: a control the inventory does not know fails the check"),
     dict(id="p65-inventory-entry", file="Wp_claude/UI/inventory.json",
          old='"id": "block:bottom_strip/BottomStrip.strip_button"',

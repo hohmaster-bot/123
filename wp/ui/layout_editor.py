@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QHBoxLayout, QLabe
 
 from wp.app import ui_data
 from wp.i18n import i18n
+from wp.ui import components as cp
 from wp.ui import layout_logic as ll
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.notes_panel import NotesPanel
@@ -61,8 +62,7 @@ class LayoutEditor(SizedDialog, QDialog):
         self.tab_rows.editingFinished.connect(lambda: self.set_tab_rows(self.tab_rows.value()))
         bottom.addWidget(self.tab_rows_label)
         bottom.addWidget(self.tab_rows)
-        self.reset_button = QPushButton()
-        self.reset_button.setObjectName("small")
+        self.reset_button = cp.by_key(QPushButton(), "reset")
         self.reset_button.clicked.connect(self.reset)
         bottom.addWidget(self.reset_button)
         bottom.addStretch(1)
@@ -147,9 +147,9 @@ class LayoutEditor(SizedDialog, QDialog):
     def _done(self, r, keep):
         if r is not None and not r.ok:
             text = i18n.text_for(r, self.win.lang())
-            self.message.setText(text)
+            cp.say(self.message, text, cp.ERROR)
         else:
-            self.message.setText("")
+            cp.say(self.message, "")
         self.reload(keep)
         return r
 

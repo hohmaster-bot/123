@@ -12,6 +12,7 @@ from PySide6.QtWidgets import QPushButton
 from wp.app import ability_hits as ah
 from wp.app import number_tips as nt
 from wp.app.ability_hits import ABILITIES
+from wp.i18n import numbers as num
 from wp.ui import dialogs
 from wp.ui.tab_pages import Page
 
@@ -131,7 +132,7 @@ class AbilitiesPage(Page):
         from wp.theme import qss
         win = self.block.win
         try:
-            return qss.scaled(s.theme(win.system_dark() if win is not None else True), 1.0)
+            return qss.scaled(win.theme() if win is not None else s.theme(True), 1.0)
         except Exception:              # noqa: BLE001 - no theme: the normal colour
             return {}
 
@@ -149,7 +150,7 @@ class AbilitiesPage(Page):
 
 def signed(n):
     n = int(n)
-    return ("+%d" % n) if n > 0 else str(n)
+    return num.signed(n) if n else "0"
 
 
 def minus(n):

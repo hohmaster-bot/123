@@ -70,7 +70,7 @@ def _rules():
 
 
 S.case("rules", "decision 1: search -> 1 row; set 2 (changed); 'x' refused with its message; reset -> default",
-       (1, (2, "yes"), "Comfort per fight: minus: \"x\" is not a whole number", {}))(_rules)
+       (1, (2, "yes"), "\u2716 Comfort per fight: minus: \"x\" is not a whole number", {}))(_rules)
 
 
 def _pool():

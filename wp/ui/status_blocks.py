@@ -13,6 +13,7 @@ from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QPushButton, QScro
 
 from wp.i18n import i18n
 from wp.ui import combat_logic as cl
+from wp.ui import components as cp
 from wp.ui.blocks import Block
 from wp.ui.sources_dialog import open_sources
 
@@ -92,11 +93,11 @@ class _Scroll(Block):
         r = self.session.dispatch(command, **params)
         if not r.ok:
             text = i18n.text_for(r, self.win.lang() if self.win is not None else i18n.BASE)
-            self.message.setText(text)
+            cp.say(self.message, text, cp.ERROR)
             if self.win is not None:
                 self.win.messages.append(text)
         else:
-            self.message.setText("")
+            cp.say(self.message, "")
         self.message.setVisible(bool(self.message.text()))
         return r
 
@@ -110,8 +111,7 @@ class StatusesBlock(_Scroll):
         bar.addWidget(self.title)
         self.filters = {}
         for m in cl.MODES:
-            b = QPushButton()
-            b.setObjectName("small")
+            b = cp.by_key(QPushButton(), "filter")
             b.setCheckable(True)
             b.setProperty("mode", m)
             b.clicked.connect(self._filter_clicked)    # a bound method, no lambda: no cycle kept past a rebuild
@@ -173,8 +173,7 @@ class StatusesBlock(_Scroll):
                     ed.clicked.connect(lambda _=False, sid=e.eid: self.edit(sid))
                     row.addWidget(ed)
                     widgets["edit"] = ed
-                    rm = QPushButton(tr("tabs_page.remove_taken"))
-                    rm.setObjectName("small")
+                    rm = cp.by_key(QPushButton(tr("tabs_page.remove_taken")), "remove")
                     rm.clicked.connect(lambda _=False, sid=e.eid: self.remove(sid))
                     row.addWidget(rm)
                     widgets["remove"] = rm
@@ -187,7 +186,7 @@ class StatusesBlock(_Scroll):
             if e.kind == STATUS and self.session is not None and self.session.character is not None:
                 from wp.ui import tab_logic as tlg            # package 37: the status links on hover
                 win = self.win
-                danger = self.session.theme(win.system_dark() if win is not None else None)["colors"]["danger"]
+                danger = cp.danger_color(self.session, win)
                 base = tr("statuses.dice", values=(e.per_tick_dice,)) if e.per_tick_dice else ""   # package 44 P3
                 base = cl.NL.join(x for x in (base, cl.nominal_tip(tr, e)) if x)            # package 58
                 name.setToolTip(tlg.link_tooltip(self.session.view("links"), "status:" + e.eid, tr, danger, base))
@@ -360,8 +359,7 @@ class RemindersBlock(_Scroll):
             done.clicked.connect(lambda _=False, n=nid: self.run("set_trigger_handled", nid=n, handled=True))
             hl.addWidget(done)
             widgets["handled"] = done
-            drop = QPushButton(tr("trigger.delete"))       # package 58 (GP26): remove the note from the list
-            drop.setObjectName("small")
+            drop = cp.by_key(QPushButton(tr("trigger.delete")), "trigger_delete")      # package 58 (GP26)
             drop.clicked.connect(lambda _=False, n=nid: self.run("delete_trigger_note", nid=n))
             hl.addWidget(drop)
             widgets["delete"] = drop
@@ -394,7 +392,7 @@ class RemindersBlock(_Scroll):
         if r.ok and ask and "asked" in info:
             base, typed, total = info["asked"]
             text = self.win.tr("actives.asked." + ask, base=base, asked=typed, total=total)
-            self.message.setText(text)
+            cp.say(self.message, text, cp.ERROR)
             self.message.setVisible(True)
             self.win.messages.append(text)
         return r

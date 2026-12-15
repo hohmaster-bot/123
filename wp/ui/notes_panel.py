@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QLineEdit, QListWi
 
 from wp.app import ui_data
 from wp.i18n import i18n
+from wp.ui import components as cp
 
 CLASSIC = "classic"
 KEYS = ("add", "save", "move", "delete")
@@ -31,8 +32,7 @@ class NotesPanel(QWidget):
         row.addWidget(self.text, 1)
         self.buttons = {}
         for k in KEYS:
-            b = QPushButton()
-            b.setObjectName("small")
+            b = cp.by_key(QPushButton(), k)
             b.clicked.connect(lambda _=False, k=k: self.act(k))
             self.buttons[k] = b
             row.addWidget(b)
@@ -105,7 +105,7 @@ class NotesPanel(QWidget):
             r = self.session.settings("note_move", pid=pid, nid=n["id"], target=self.place.currentData() or "")
         else:
             r = self.session.settings("note_remove", pid=pid, nid=n["id"])
-        self.message.setText("" if r.ok else i18n.text_for(r, self.win.lang()))
+        cp.say(self.message, "" if r.ok else i18n.text_for(r, self.win.lang()), cp.ERROR)
         keep = dict(r.info).get("id") if r.ok and key != "delete" else None
         self.reload(keep)
         return r

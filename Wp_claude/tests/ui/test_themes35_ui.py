@@ -25,6 +25,7 @@ except ImportError:
 from wp.app.session import Session  # noqa: E402
 from wp.theme import themes  # noqa: E402
 from wp.ui import app as ua  # noqa: E402
+from wp.ui.page_window import open_page  # noqa: E402
 from wp.ui.theme_editor import open_editor  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
 
@@ -62,22 +63,22 @@ def _editor():
     e.set_color("text", "#777777")                       # on white: 4.48 < 4.5 (hand numbers in test_themes35)
     e.set_color("background", "#ffffff")
     e.set_color("surface", "#ffffff")
-    warn = "low contrast" in e.contrast.text()
+    warn = "Hard to read" in e.contrast.text()
     shipped_dark = dict(themes.shipped().find("dark")["colors"])["accent"] != "#ff00aa"
     e.remove()
     return locked, mine != "dark", live, warn, shipped_dark, s.setting("theme")
 
 
-S.case("t-editor", "owner 16: a shipped theme is locked (copy first), 58 token rows (package 62: + stat_good, stat_bad); copy -> an own theme made active; "
+S.case("t-editor", "owner 16: a shipped theme is locked (copy first), 66 token rows (package 67: + 8); copy -> an own theme made active; "
        "a colour changes LIVE (the window style has it); text #777777 on white warns (4.48 < 4.5, never refused); the "
        "shipped dark stays untouched; remove the own theme -> back to dark",
-       (("shipped_theme", 58), True, True, True, True, "dark"))(_editor)
+       (("shipped_theme", 66), True, True, True, True, "dark"))(_editor)
 
 
 def _background():
     s, w = started("background")
     none = s.setting("background_image"), w.central.pixmap is None
-    e = open_editor(w)
+    e = open_page(w, "settings").page.w["background"]        # package 67: the background lives in Settings
     e.add_picture(picture("bg"))
     w.set_setting("background_dim", 50)
     shown = w.central.pixmap is not None, w.central.alpha, "QFrame#block" in w.qss
@@ -106,8 +107,7 @@ def _shots():
         path = os.path.join(SHOTS, "themes_%s.png" % tid)
         out.append(bool(e.grab().save(path, "PNG")) and os.path.getsize(path) > 0)
         e.close()
-    e = open_editor(w)
-    e.add_picture(picture("shot"))
+    open_page(w, "settings").page.w["background"].add_picture(picture("shot"))
     w.choose_theme("dark")
     QAPP.processEvents()
     path = os.path.join(SHOTS, "themes_background_dark.png")

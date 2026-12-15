@@ -77,7 +77,7 @@ def _edit():
 
 
 S.case("r-edit", "UI_WISHES 4: +5 -> 11 + 5 = 16, -3 -> 13, 30 replaces (30 over the max 16: the over-max colour, "
-       "not clamped); adjust / adjust / set", ([16, 13, 30], "over_max", ["adjust_value", "adjust_value", "set_value"]))(
+       "not clamped); adjust / adjust / set", ([16, 13, 30], "over_main", ["adjust_value", "adjust_value", "set_value"]))(
     _edit)
 
 
@@ -102,7 +102,7 @@ def _negative():
 
 
 S.case("r-negative", "rules (pkg 27 F19): mana 5 - 9 = -4 refused with its text; bad text -> the editor text",
-       (False, "out_of_range", 'Cannot read "abc": type +N, -N or a number', 5))(_negative)
+       (False, "out_of_range", '\u2716 Cannot read "abc": type +N, -N or a number', 5))(_negative)
 
 
 def _negative_text():
@@ -112,7 +112,7 @@ def _negative_text():
 
 
 S.case("r-refusal-text", "pkg 33: a refusal shows its i18n text in the message line (no traceback)",
-       "-4 is out of range")(_negative_text)
+       "\u2716 \u22124 is out of range")(_negative_text)
 
 
 # ---------------------------------------------------------------- mechanics buttons
@@ -179,15 +179,15 @@ S.case("r-plus-minus", "UI_WISHES 4: mana 5 + 1 -> 6, -1 -> 5; spirit 7 - 1 = 6;
 def _style():
     s, w, b = started("style")
     t = b.rows["hp"].tube
-    before = (t.height(), t.maximumWidth(), t.current, t.style_name)
+    before = (t.bar_height, t.height(), t.maximumWidth(), t.current, t.style_name)
     w.set_setting("resource_style", "flat")
     t = b.rows["hp"].tube
-    return before, (t.height(), t.maximumWidth(), t.current, t.style_name)
+    return before, (t.bar_height, t.height(), t.maximumWidth(), t.current, t.style_name)
 
 
-S.case("r-style", "UI_WISHES 3: glass -> flat keeps the size and the value (HP tube 10 px high: the block fits "
-       "(380 - 52) / 6 - 44 = 10.7 < 26 (package 40: 6 rows with comfort); width 240)",
-       ((10, 240, 11, "glass"), (10, 240, 11, "flat")))(_style)
+S.case("r-style", "UI_WISHES 3: glass -> flat keeps the size and the value (HP tube 20 px high in a hit "
+       "area of 24 (package 67: the auto-switch stops 4 px below the hit area); width 240)",
+       ((20, 24, 240, 11, "glass"), (20, 24, 240, 11, "flat")))(_style)
 
 
 def _autoswitch():
@@ -195,13 +195,13 @@ def _autoswitch():
     size = dict(s.setting("resource_size"))
     size["mana"] = [240, 6]
     w.set_setting("resource_size", size)
-    thin = (b.rows["mana"].tube.mode, b.rows["mana"].tube.height(), b.rows["mana"].value.isHidden())
+    thin = (b.rows["mana"].tube.mode, b.rows["mana"].tube.bar_height, b.rows["mana"].tube.height(), b.rows["mana"].value.isHidden())
     w.set_setting("resource_autoswitch", False)
     return thin, b.rows["mana"].tube.mode, b.rows["hp"].tube.height()
 
 
-S.case("r-autoswitch", "UI_WISHES 3: mana height 6 < medium 10 -> the thin bar (12 px minimum, the number inside, "
-       "the value text hidden); auto-switch off -> big, HP back to its 26", (("thin", 12, True), "big", 26))(_autoswitch)
+S.case("r-autoswitch", "UI_WISHES 3: mana height 6 < medium 10 -> the thin bar (12 px minimum, 24 px of hit "
+       "area, the number beside it: package 67; the value text hidden); auto-switch off -> big, HP back to its 26", (("thin", 12, 24, True), "big", 26))(_autoswitch)
 
 
 def _pools():

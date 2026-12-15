@@ -1,0 +1,8 @@
+{
+ "format": 1,
+ "note": "Package 67 (UI/DESIGN_SYSTEM.md 10.9): the kind of a button by its own key (wp/ui/components.py). primary = the 1-2 main actions of a block or the confirming button of a dialog; danger = it removes, throws away or resets; segment = one part of a filter. A key that is not here = a secondary button. signs = the sign before a message of that state.",
+ "primary": ["take_damage", "heal", "damage_to_balance", "level_up", "understood", "save", "buy", "combat", "cast", "long", "short", "apply", "set_button"],
+ "danger": ["remove_taken", "remove", "delete", "drop", "reset", "profile_reset", "trigger_delete", "row_remove"],
+ "segment": ["filter"],
+ "signs": {"error": "✖", "warning": "⚠", "success": "✓"}
+}

@@ -11,6 +11,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
 
+from wp.ui import components as cp
 from wp.ui import rule_links_ui as rlu
 from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import FlowLayout, fit_columns
@@ -63,8 +64,7 @@ class Page(QWidget):
         bar = FlowLayout()                 # package 60 P6: the buttons wrap; a Russian word is never cut
         self.buttons = {}
         for key in self.ACTIONS + ((EDIT,) if self.EDITABLE else ()) + ((REMOVE,) if self.REMOVABLE else ()):
-            b = QPushButton()
-            b.setObjectName("small")
+            b = cp.by_key(QPushButton(), key)
             b.clicked.connect(lambda _=False, k=key: self.press(k))
             self.buttons[key] = b
             bar.addWidget(b)

@@ -6,13 +6,14 @@ hidden until "show locked" is ticked; then they show the reason ("needs the abil
 shows its links (held by / holds). Every change is a Session command (D25).
 """
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QSpinBox, QTableWidget,
+from PySide6.QtWidgets import (QCheckBox, QLabel, QLineEdit, QPushButton, QSpinBox, QTableWidget,
                                QTableWidgetItem)
 
 from wp.app import ui_data
+from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import REMOVE, Page
-from wp.ui.flow_layout import fit_columns
+from wp.ui.flow_layout import FlowLayout, fit_columns
 
 CAT_COLS = ("name", "module", "price", "units", "limit", "state")
 NL = "\n"
@@ -56,11 +57,10 @@ class TrainingPage(Page):
         self.catalog.setSelectionBehavior(QTableWidget.SelectRows)
         self.catalog.setSelectionMode(QTableWidget.SingleSelection)
         lay.addWidget(self.catalog, 1)
-        bar = QHBoxLayout()
+        bar = FlowLayout()                 # package 67: the buttons wrap, a Russian word is never cut
         self.units = QSpinBox()
         self.units.setRange(1, UNITS_MAX)
-        self.buy_button = QPushButton()
-        self.buy_button.setObjectName("small")
+        self.buy_button = cp.by_key(QPushButton(), "buy")
         self.buy_button.clicked.connect(lambda _=False: self.buy())
         bar.addWidget(self.units)
         bar.addWidget(self.buy_button)
@@ -95,7 +95,7 @@ class TrainingPage(Page):
         self.buy_button.setText(tr("tabs_page.training.buy"))
         self.catalog.setHorizontalHeaderLabels([tr("tabs_page.col." + c) for c in CAT_COLS])
         links = s.view("links")
-        danger = s.theme(self.block.win.system_dark() if self.block.win is not None else None)["colors"]["danger"]
+        danger = cp.danger_color(s, self.block.win)
         show = self.show_locked.isChecked()
         cat = [(tid, name, module, price, units, limit, ok, why)
                for tid, name, module, price, units, limit, ok, why in s.view("trainings")
