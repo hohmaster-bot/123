@@ -38,8 +38,9 @@ def _rows():
 
 
 S.case("t-rows", "owner 16: the contrast lines warn (never refuse): text on background / surface 4.48 not ok, chip "
-       "text 21 ok", (("text", "background", 4.48, False), ("text", "surface", 4.48, False),
-                      ("chip_text", "chip_neutral", 21.0, True)))(_rows)
+       "text 21 ok", (("text", "background", 4.48, 4.5, False, "text"),
+                      ("text", "surface", 4.48, 4.5, False, "text"),
+                      ("chip_text", "chip_neutral", 21.0, 4.5, True, "chip")))(_rows)
 
 
 def _copy():
@@ -93,8 +94,8 @@ S.case("t-dim", "owner 16: background_dim 0 -> alpha 0; 50 -> 127.5 rounds half 
 S.case("t-readable", "owner 16: 'keep numbers readable' puts the token background_overlay behind the blocks; off = none",
        (True, ""))(lambda: ("QFrame#block" in tl.background_qss(themes.shipped().find("dark"), True),
                             tl.background_qss(themes.shipped().find("dark"), False)))
-S.case("t-tokens", "owner 16: every colour of the screen is a token: the editor lists all 58 schema colours (package 62: + stat_good, stat_bad); the "
-       "shipped themes are not editable", (58, False, True))(
+S.case("t-tokens", "owner 16: every colour of the screen is a token: the editor lists all 66 schema colours (package 67: + 8); the "
+       "shipped themes are not editable", (66, False, True))(
     lambda: (len(tl.color_tokens()), tl.editable("dark", themes.shipped_ids()), tl.editable("my", themes.shipped_ids())))
 
 if __name__ == "__main__":

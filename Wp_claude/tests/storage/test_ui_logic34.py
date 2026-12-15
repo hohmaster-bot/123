@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import Suite  # noqa: E402
 
+from wp.i18n import numbers as num  # noqa: E402
 from wp.core.pain import PainEntry  # noqa: E402
 from wp.app import views as vw  # noqa: E402
 from wp.model.character import ABILITIES, Ability, Character, Item  # noqa: E402
@@ -33,7 +34,7 @@ def cell(ch, nid):
     return pl.number_of(sh, it, nid)
 
 
-S.case("p-signed", "pkg 34: +4, -1, 0", ("+4", "-1", "0"))(lambda: (pl.signed(4), pl.signed(-1), pl.signed(0)))
+S.case("p-signed", "pkg 34: +4, -1, 0 (package 67, addendum 1 item 5: the real minus sign)", ("+4", "\u22121", "0"))(lambda: (pl.signed(4), pl.signed(-1), pl.signed(0)))
 S.case("p-attack", "combat.md: melee +4, ranged +7; pain 1 -> +3 / +6; morale 4 only in combat: +4 / +6",
        (("+4", ""), ("+7", ""), ("+3", ""), ("+6", ""), ("+4", ""), ("+6", "")))(
     lambda: (cell(hero(), "attack_melee"), cell(hero(), "attack_ranged"),
@@ -81,8 +82,9 @@ def _imports(path):
         [a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names]
 
 
-S.case("p-no-qt", "pkg 34: params_logic imports no Qt and nothing of the core", [])(
-    lambda: [m for m in _imports(pl.__file__) if m.startswith(("PySide6", "wp."))])
+S.case("p-no-qt", "pkg 34: params_logic imports no Qt and nothing of the core (package 67: the way a number is written, "
+       "wp/i18n/numbers.py, imports nothing itself)", (["wp.i18n"], []))(
+    lambda: tuple([m for m in _imports(f) if m.startswith(("PySide6", "wp."))] for f in (pl.__file__, num.__file__)))
 
 if __name__ == "__main__":
     sys.exit(S.run())

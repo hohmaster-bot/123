@@ -16,22 +16,16 @@ from dataclasses import replace
 from wp.catalog import store as cs
 from wp.commands.base import CommandError
 from wp.core.frozen import FrozenDict
+from wp.theme import contrast as ct
 from wp.theme import qss
+from wp.theme.contrast import contrast_ratio, luminance  # noqa: F401 - the old names (package 31)
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 SHIPPED = os.path.join(DATA, "themes.json")
 KIND = "themes"
 COLOR = re.compile(r"^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$")
 DEFAULT = "dark"                       # the theme of a new profile (owner, package 31)
-CHANNEL_MAX = 255.0                    # WCAG 2 relative luminance (not a game rule)
-LOW_LIMIT = 0.03928
-LOW_DIVISOR = 12.92
-GAMMA_OFFSET = 0.055
-GAMMA = 2.4
-WEIGHT_R, WEIGHT_G, WEIGHT_B = 0.2126, 0.7152, 0.0722
-FLARE = 0.05
-HEX = 16
-CONTRAST_PAIRS = (("text", "background"), ("text", "surface"), ("chip_text", "chip_neutral"))
+LIGHT = "light"                        # the shipped theme that fills a bright own theme (package 67)
 
 
 def _schema():
@@ -128,7 +122,7 @@ def theme_edit(layers, tid="", **fields):
     if "id" in fields:
         raise CommandError("an id cannot be changed", "id_not_editable", values=("id",))
     entry, _ = _current(layers, tid)
-    t = json.loads(json.dumps(cs._plain(entry)))
+    t = complete(json.loads(json.dumps(cs._plain(entry))))
     for k, v in fields.items():
         if k in ("colors", "fonts") and isinstance(v, dict):
             t[k] = dict(t.get(k, {}), **v)
@@ -185,37 +179,31 @@ def theme_reset(layers, tid=""):
     return replace(layers, user=replace(user, entries=tuple(e for e in user.entries if e["id"] != tid)))
 
 
-# ------------------------------------------------------------------ contrast (WCAG 2)
+# ------------------------------------------------------------------ contrast (wp/theme/contrast.py, package 67)
 
-def _channel(c):
-    c = c / CHANNEL_MAX
-    return c / LOW_DIVISOR if c <= LOW_LIMIT else ((c + GAMMA_OFFSET) / (1 + GAMMA_OFFSET)) ** GAMMA
-
-
-def luminance(color):
-    """The relative luminance of #rrggbb (the alpha part, if any, is ignored)."""
-    r, g, b = (int(color[i:i + 2], HEX) for i in (1, 3, 5))
-    return WEIGHT_R * _channel(r) + WEIGHT_G * _channel(g) + WEIGHT_B * _channel(b)
-
-
-def contrast_ratio(color_a, color_b):
-    """(lighter + 0.05) / (darker + 0.05), 1 .. 21 (WCAG 2.x)."""
-    la, lb = luminance(color_a), luminance(color_b)
-    hi, lo = max(la, lb), min(la, lb)
-    return (hi + FLARE) / (lo + FLARE)
+def contrast_rows(theme):
+    """((fg, bg, ratio, the needed ratio, ok, element), ...) for every real token pair of the schema."""
+    return ct.check_pairs(theme, SCHEMA)
 
 
 def warnings(theme):
-    """Contrast warnings (never refusals, owner): every pair of CONTRAST_PAIRS below the schema's contrast_min:
-    (warning id low_contrast, (text token, background token, ratio rounded to 2 places))."""
-    colors = theme.get("colors") or {}
-    out = []
-    for fg, bg in CONTRAST_PAIRS:
-        if fg in colors and bg in colors:
-            r = contrast_ratio(colors[fg], colors[bg])
-            if r < SCHEMA["contrast_min"]:
-                out.append(("low_contrast", (fg, bg, round(r, 2))))
-    return tuple(out)
+    """Contrast warnings (never refusals, owner): every failing pair: (warning id low_contrast, (text token, background
+    token, ratio, the needed ratio, the element that is hard to read)). A shipped theme must have none (a test)."""
+    return tuple(("low_contrast", (fg, bg, r, need, element)) for fg, bg, r, need, ok, element in contrast_rows(theme)
+                 if not ok)
+
+
+def complete(theme):
+    """The theme with every colour / size token it lacks (package 67: new tokens in an own theme made before them):
+    "derived" of the schema from its own colours, the rest from the shipped theme of the same brightness."""
+    base = cs._plain(qss.fallback_of(theme))
+    out = dict(cs._plain(theme))
+    out["colors"] = qss.all_colors(out, base)
+    for name in SCHEMA["fonts"]:
+        out.setdefault("fonts", {}).setdefault(name, base["fonts"][name])
+    for name in SCHEMA["scalars"]:
+        out.setdefault(name, base[name])
+    return out
 
 
 def view(app, layers, system_dark=None):

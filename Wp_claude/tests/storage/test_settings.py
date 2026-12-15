@@ -86,14 +86,14 @@ S.case("v-defaults-valid", "pkg 19: every default passes its own schema", [])(
 
 # ---------------------------------------------------------------- set / reset / view
 def _reset_group():
-    a = run(app(), ("settings_set", {"key": "font_size", "value": 14}), ("settings_set", {"key": "ui_scale", "value": 2.0}))
+    a = run(app(), ("settings_set", {"key": "font_size", "value": 14}), ("settings_set", {"key": "ui_scale", "value": 1.5}))
     v = sv.get(a, None, "font_size")
     b = run(a, ("settings_reset_group", {"group": "general"}))
     return v.value, v.changed, st.get(b, "font_size"), st.get(b, "ui_scale"), sv.get(b, None, "font_size").changed
 
 
-S.case("r-set-reset-group", "pkg 19: font 14 (changed) -> reset group general -> 12 and 1.0, not changed",
-       (14, True, 12, 1.0, False))(_reset_group)
+S.case("r-set-reset-group", "pkg 19: font 14 (changed) -> reset group general -> 13 (package 67) and 1.0, not changed",
+       (14, True, 13, 1.0, False))(_reset_group)
 S.case("r-reset-one", "pkg 19: settings_reset brings one key back to its default", "ru")(
     lambda: st.get(run(app(), ("settings_set", {"key": "language", "value": "en"}), ("settings_reset", {"key": "language"})),
                    "language"))
@@ -108,12 +108,12 @@ def _round_trip():
     return st.get(b, "language"), st.get(b, "font_size"), st.to_data(b) == st.to_data(a)
 
 
-S.case("f-round-trip", "pkg 19: empty folder -> defaults; set en, save, load -> en; the rest default", ("en", 12, True))(_round_trip)
+S.case("f-round-trip", "pkg 19: empty folder -> defaults; set en, save, load -> en; the rest default", ("en", 13, True))(_round_trip)
 
 
 def _unknown_kept():
     text = json.dumps({"kind": "app_settings", "format": 1, "values": {"future_key": 7}, "zzz": 1})
-    a = run(st.loads(text), ("settings_set", {"key": "font_size", "value": 10}))
+    a = run(st.loads(text), ("settings_set", {"key": "font_size", "value": 14}))
     data = st.to_data(a)
     return data["values"]["future_key"], "zzz" in data
 
@@ -123,7 +123,7 @@ S.case("f-unknown", "pkg 19: an unknown key inside values is kept; an unknown to
 
 def _atomic():
     d = folder()
-    a = run(st.load(d), ("settings_set", {"key": "font_size", "value": 10}))
+    a = run(st.load(d), ("settings_set", {"key": "font_size", "value": 14}))
     st.save(a)
     path = os.path.join(d, st.FILE)
     old = io.open(path, encoding="utf-8").read()

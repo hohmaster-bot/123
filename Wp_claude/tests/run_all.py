@@ -28,7 +28,7 @@ def suites(base=HERE):
 
 
 def run(path, cwd=ROOT):
-    r = subprocess.run([sys.executable, path], capture_output=True, text=True, cwd=cwd)
+    r = subprocess.run([sys.executable, path], capture_output=True, text=True, errors="replace", cwd=cwd)
     return r.returncode, (r.stdout + r.stderr).strip().splitlines()
 
 

@@ -9,6 +9,8 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+if hasattr(sys.stdout, "reconfigure"):     # package 67: the minus sign U+2212 is not in the code page of a Russian console
+    sys.stdout.reconfigure(errors="backslashreplace")
 
 
 class Suite(object):

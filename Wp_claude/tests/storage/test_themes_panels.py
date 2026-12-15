@@ -54,7 +54,7 @@ def broken(**change):
         elif k == "color":
             t["colors"]["accent"] = v
         elif k == "font":
-            t["fonts"]["base"] = v
+            t["fonts"]["body"] = v
     return t
 
 

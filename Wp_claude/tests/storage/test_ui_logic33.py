@@ -76,13 +76,13 @@ S.case("f-numbers", "owner: font_family_numbers Consolas for the numbers only", 
     lambda: (lambda f: (f["font_family"], f["font_numbers"],
                         'font-family: "Consolas"' in qss.build_qss(DARK, 1.0, fonts=f)))(
         qss.fonts(DARK, "", "Consolas", 12, ("Consolas", "Segoe UI"))))
-S.case("f-size", "owner: font_size 14 is the base: 14 x 1.5 = 21 px; small 10 x 14 / 12 = 11.67 x 1.5 = 17.5 -> 18",
-       ("21", "18"))(
-    lambda: (lambda t: (t["font_base"], t["font_small"]))(
+S.case("f-size", "owner: font_size 14 is the body: 14 x 1.5 = 21 px; caption 12 x 14 / 13 = 12.92 x 1.5 = 19.38 -> 19",
+       ("21", "19"))(
+    lambda: (lambda t: (t["font_body"], t["font_caption"]))(
         qss.scaled(DARK, 1.5, fonts=qss.fonts(DARK, "", "", 14, None))))
-S.case("f-large", "owner: large 16 x 14 / 12 = 18.67 x 1.5 = 28 px; font_size 12 x 1.0 -> base 12", ("28", "12"))(
-    lambda: (qss.scaled(DARK, 1.5, fonts=qss.fonts(DARK, "", "", 14, None))["font_large"],
-             qss.scaled(DARK, 1.0, fonts=qss.fonts(DARK, "", "", 12, None))["font_base"]))
+S.case("f-large", "owner: number 18 x 14 / 13 = 19.38 x 1.5 = 29.08 -> 29 px; font_size 12 x 1.0 -> body 12", ("29", "12"))(
+    lambda: (qss.scaled(DARK, 1.5, fonts=qss.fonts(DARK, "", "", 14, None))["font_number"],
+             qss.scaled(DARK, 1.0, fonts=qss.fonts(DARK, "", "", 12, None))["font_body"]))
 S.case("f-fallback", "owner: a font that is not installed falls back to the theme family (Segoe UI), then the system "
        "font", ("Segoe UI", "Arial"))(
     lambda: (qss.fonts(DARK, "No Such Font", "", 12, ("Segoe UI",))["font_family"],

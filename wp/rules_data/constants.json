@@ -244,18 +244,6 @@
     "wp/commands/progression_cmds.py": {
       "HALF": "round half up (the rounding, not a rule number)"
     },
-    "wp/theme/themes.py": {
-      "CHANNEL_MAX": "WCAG 2 relative luminance / contrast formula (not a game rule)",
-      "LOW_LIMIT": "WCAG 2 relative luminance / contrast formula (not a game rule)",
-      "LOW_DIVISOR": "WCAG 2 relative luminance / contrast formula (not a game rule)",
-      "GAMMA_OFFSET": "WCAG 2 relative luminance / contrast formula (not a game rule)",
-      "GAMMA": "WCAG 2 relative luminance / contrast formula (not a game rule)",
-      "WEIGHT_R": "WCAG 2 relative luminance / contrast formula (not a game rule)",
-      "WEIGHT_G": "WCAG 2 relative luminance / contrast formula (not a game rule)",
-      "WEIGHT_B": "WCAG 2 relative luminance / contrast formula (not a game rule)",
-      "FLARE": "WCAG 2 relative luminance / contrast formula (not a game rule)",
-      "HEX": "WCAG 2 relative luminance / contrast formula (not a game rule)"
-    },
     "wp/ui/rest_dialog.py": ["COUNT_MAX", "AMOUNT_MAX"],
     "wp/ui/tab_abilities.py": {
       "MAX_POINTS": "the spin box upper end of one ability hit (UI, not a rule)"
@@ -270,27 +258,30 @@
       "SHELL_ROLL_MAX": "the roll spin box upper end; the core checks the die (UI, not a rule)"
     },
     "wp/ui/flow_layout.py": {
-      "GAP": "px between the widgets of a wrapping row (UI, package 60, not a rule)"
+      "GAP": "px between the widgets of a wrapping row (UI, package 60, not a rule)",
+      "ROW_AIR": "px above and under a table row text (UI, not a rule; package 67)"
     },
     "wp/ui/menus.py": {
       "PERCENT": "percent arithmetic of the scale label (UI, not a rule)"
     },
     "wp/ui/resources_block.py": {
       "STEP": "the -1 / +1 buttons of the resources block (UI_WISHES 4, not a rule)",
-      "ROW_GAP": "px between the parts of a resource row (UI, not a rule)"
+      "ROW_GAP": "px between the parts of a resource row (UI, not a rule)",
+      "TUBE_AIR": "px of the hit area round the tube (UI, not a rule; package 67)"
     },
     "wp/ui/tube.py": {
       "PCT": "tube_gloss is a percent (UI, not a rule)",
       "ALPHA_MAX": "the largest colour alpha (UI, not a rule)",
       "TEMP_PART": "the temp HP strip = the bottom third of the tube (UI_WISHES 5, not a rule)",
       "LIGHTER": "the liquid gradient factor (UI, not a rule)",
-      "DARKER": "the liquid gradient factor (UI, not a rule)",
       "EDGE": "half a pixel for crisp outlines (UI, not a rule)",
       "HALF": "a rounded end = half the height (UI, not a rule)",
       "RADIUS": "the corner radius without a theme value (UI, not a rule)",
       "GLOSS": "the highlight strength without a theme value (UI, not a rule)",
       "GLOSS_INSET": "the highlight band inset in px (UI, not a rule)",
-      "GLOSS_PART": "the highlight band = the top third (UI, not a rule)"
+      "GLOSS_PART": "the highlight band = the top third (UI, not a rule)",
+      "EMPTY_GLOSS": "the highlight of the empty part is weaker (UI, not a rule; package 67)",
+      "HIT": "px, the least hit area without a theme value (UI, not a rule; package 67)"
     },
     "wp/ui/tube_logic.py": {
       "LARGE": "pools drawn large by default (UI_WISHES 6, not a rule)"
@@ -311,8 +302,7 @@
     "wp/ui/theme_logic.py": {
       "ALPHA_MAX": "an 8-bit alpha channel (not a rule)",
       "PCT": "background_dim is a percent (not a rule)",
-      "ROUND_HALF": "round half up (not a rule)",
-      "PLACES": "the contrast ratio is shown with 2 decimals (not a rule)"
+      "ROUND_HALF": "round half up (not a rule)"
     },
     "wp/ui/layout_logic.py": {
       "ROUND_HALF": "round half up when snapping to the layout grid (UI, not a rule)"
@@ -343,7 +333,8 @@
       "PERCENT": "the default damage percent of an own metamagic = no change (percent arithmetic)"
     },
     "wp/ui/tab_settings.py": {
-      "COMBO_CHARS": "a settings combo box shows about 10 characters (UI, not a rule)"
+      "COMBO_CHARS": "a settings combo box shows about 10 characters (UI, not a rule)",
+      "PERCENT": "percent arithmetic of the scale label (UI, not a rule; package 67)"
     },
     "wp/ui/combat_pressure.py": {
       "STEP": "a -1 / +1 press moves the pressure scale by one (UI, not a rule)"
@@ -358,6 +349,42 @@
       "EXPAND_GAPS": "gaps kept around an expanded tab (UI, not a rule)",
       "GAP_DIVISOR": "the small window halves the gaps (UI_WISHES 12, not a rule)",
       "ASK_INT_MAX": "the number prompt range (an input limit, not a rule)"
+    },
+    "wp/theme/contrast.py": {
+      "CHANNEL_MAX": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "LOW_LIMIT": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "LOW_DIVISOR": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "GAMMA_OFFSET": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "GAMMA": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "WEIGHT_R": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "WEIGHT_G": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "WEIGHT_B": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "FLARE": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "HEX": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "HALF": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "RGB": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "ALPHA_AT": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
+      "PLACES": "a ratio is shown with 2 decimals (UI, not a rule; package 67)",
+      "PCT": "percent arithmetic (not a rule)",
+      "LIQUID": "the glass gradient of the flask, the same as in wp/ui/tube.py (UI, not a rule; package 67)"
+    },
+    "wp/theme/vision.py": {
+      "KINDS": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "LOW_LINEAR": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "TO_XYZ": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "WHITE_D65": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "LAB_DELTA": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "LAB_SHIFT": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "G7": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "PLACES": "a distance is shown with 1 decimal (UI, not a rule; package 67)",
+      "CLOSE": "the report calls a pair closer than this close (UI, not a rule; package 67)"
+    },
+    "wp/theme/qss.py": {
+      "BRIGHT": "the background luminance from which a theme counts as light (UI, not a rule; package 67)",
+      "SIDES": "a border stands on both sides (UI, not a rule; package 67)"
+    },
+    "wp/ui/look_preview.py": {
+      "TUBE": "px, the flask of the preview (UI, not a rule; package 67)"
     }
   },
   "inline": {
@@ -427,10 +454,7 @@
       "100": "Russian plural forms (grammar, not a game rule)"
     },
     "wp/theme/themes.py": {
-      "100": "a percent token is 0..100",
-      "2": "hex pair length / rounding places of a ratio (not a rule)",
-      "3": "offset of the green pair in #rrggbb (not a rule)",
-      "5": "offset of the blue pair in #rrggbb (not a rule)"
+      "100": "a percent token is 0..100"
     },
     "wp/app/files.py": {
       "1000": "milliseconds in a second (backup time stamps)",
@@ -446,6 +470,38 @@
     },
     "wp/theme/qss.py": {
       "16": "hexadecimal colour digits (#rrggbbaa)"
+    },
+    "wp/theme/contrast.py": {
+      "2": "a hex pair (not a rule; package 67)"
+    },
+    "wp/ui/flow_layout.py": {
+      "2": "a widget is centred in its row: half of the free height (UI, not a rule; package 67)"
+    },
+    "wp/theme/vision.py": {
+      "0.015": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "0.045": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "0.17": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "0.2": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "0.24": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "0.32": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "2": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "3": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "4": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "6": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "7": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "16": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "20": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "25": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "30": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "50": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "60": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "63": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "116": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "180": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "200": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "275": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "360": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
+      "500": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)"
     }
   }
 }
