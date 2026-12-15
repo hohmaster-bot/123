@@ -9,6 +9,7 @@ tip (a ready hover of a row without a number), mark ("" / "advanced" / "speciali
 from collections import namedtuple
 
 from wp.app import attack_rows, gear_data as gd, number_tips as nt
+from wp.i18n import numbers as num
 from wp.ui import gear_logic as gl
 from wp.ui import params_logic as pl
 from wp.ui import tab_logic as tl
@@ -23,11 +24,14 @@ COLUMN = {"title": FULL, "drives": FULL, "abilities": LEFT, "parameters": LEFT, 
           "feats": NAMES, "racials": NAMES, "class_abilities": NAMES, "quirks": NAMES}
 ABILITIES = ("str", "dex", "con", "int", "wis", "cha")
 SHEET = "sheet:"                       # the prefix of the numbers of wp/model/sheet_sources.py
+RACE = "race:"
 PERCEPTION, SEARCH = "perception", "search"
 STARS = {"advanced": "\u2605", "specialized": "\u272a"}
 WEAPON, ARMOR, SHIELD, OTHER = "weapon", "armor", "shield", "other"
 GEAR = (WEAPON, ARMOR, SHIELD, OTHER)
-Ability = namedtuple("Ability", "fid title level group text option")       # a row of the class view
+SHOWN = ("stat:", "save:", "skill:", "hp_max", "mana_max", "spirit_max", "balance_max", "bp_max", "speed")
+ACTS = ("text", "flags", "triggers", "rerolls", "usage", "granted_maneuvers", "actives", "metamagic", "choice_kind")
+BASE_SPEED = "base_speed:"             # what a race brings to the speed (Feat.brought)
 Active = namedtuple("Active", "aid kind title text", defaults=("", ""))   # a row of the reminders view
 
 
@@ -53,7 +57,7 @@ class _Reader(object):
 
     def pool(self, key, number):
         v = self.res[key]
-        return self.row(self.tr("resource." + key), "%d / %d" % (v["current"], v["max"]), number)
+        return self.row(self.tr("resource." + key), num.of(v["current"], v["max"]), number)
 
     def stat(self, nid, label=""):
         return self.row(label or self.tr("number." + nid), pl.number_of(self.sheet, self.items, nid)[0], nid)
@@ -76,11 +80,6 @@ def _title(r):
            Row(r.t("experience"), "%d / %d" % (xp["total"], xp["next_level_at"])), Row(r.t("level"), str(r.sheet["level"]))]
     if c:
         out.append(Row(r.t("class"), c["name"]))
-    made = [Ability(*a) for a in r.klass["abilities"]]
-    chosen = [a for a in made if a.group and a.fid == a.option and r.klass["groups"].get(a.group, (0, 0))[1] == 1]
-    if chosen:                            # a group "choose one" of the class: its chosen head is the specialization
-        out.append(Row(r.t("specialization"), "; ".join(a.title for a in chosen), tip="\n\n".join(
-            x for x in (r.text(a.text) for a in chosen) if x)))
     if r.race["name"]:
         out.append(Row(r.t("race"), r.race["name"]))
     if r.race["type_tags"]:
@@ -89,7 +88,7 @@ def _title(r):
     if langs:
         out.append(Row(r.t("languages"), ", ".join(
             r.t("native", name=x.name) if x.native else x.name for x in langs)))
-    return out
+    return [x for x in out if x.value.strip()]             # package 67: only what is filled
 
 
 def _drives(r):
@@ -134,8 +133,7 @@ def _skills(r):
 
 def _fight(r):
     out = [r.stat("initiative")] + [_skill(r, n, False) for n in (PERCEPTION, SEARCH) if n in r.bonus]
-    slow = any(x["id"] == "armor_slowdown" and x["value"] for x in r.s.view("sources", number="speed")["rows"])
-    out.append(r.row(r.t("speed_armor") if slow else r.tr("number.speed"), int(r.sheet["speed"]), "speed"))
+    out.append(r.row(r.tr("number.speed"), int(r.sheet["speed"]), "speed"))     # the CURRENT speed: armor, load counted
     return out + [r.own("parry"), r.own("rest_heal"), r.own("professionalism")]
 
 
@@ -192,12 +190,23 @@ def _gear(r):
     return out
 
 
+def only_numbers(feat):
+    """Package 67 (Q481): an ability that holds nothing but numbers standing elsewhere on the sheet (scores, mana, speed,
+    the type of the race): no text, nothing to use, no conditional effect. An entry without anything is not one."""
+    brought = [b for b in feat.brought if not b.startswith(BASE_SPEED)]
+    if any(getattr(feat, name) for name in ACTS) or brought:
+        return False
+    if any(not str(e.target).startswith(SHOWN) or e.condition or e.situational for e in feat.effects):
+        return False
+    return bool(feat.effects or feat.type_tags or feat.brought)
+
+
 def _feats(prefix):
     def rows(r):
         out = []
         for f in r.ch.feats:
-            kind = next((p for p in ("race:", "class:") if f.source.startswith(p)), "")
-            if kind == prefix:
+            kind = next((p for p in (RACE, "class:") if f.source.startswith(p)), "")
+            if kind == prefix and not (kind == RACE and only_numbers(f)):
                 out.append(Row(f.title or f.fid, tip=r.text(f.text)))
         return out
     return rows

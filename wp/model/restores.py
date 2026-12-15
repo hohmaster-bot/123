@@ -106,6 +106,16 @@ def rest_hp(before, after):
     return replace(after, hp_current=min(dv.hp_max(after), before.hp_current + new_gain))
 
 
+def short_rest_heal(ch):
+    """(plain, total): the free HP of a short rest with the effects "short_rest_heal", and the same with the character's
+    rest rules: what the command really gives (below the max). The Rest tab, its dialog and the sheet read this one."""
+    from wp.core import rest
+    from wp.model import bridge
+    from wp.model import sheet_targets as stg
+    plain = rest.start_short_rest(bridge.to_rest(ch), heal_bonus=stg.value(ch, "short_rest_heal")).free_heal
+    return plain, rest_gain(ch, plain)
+
+
 def rest_gain(ch, gain):
     """The HP a rest gives for a plain gain, with the character's rest rules (package 66: also the number of the
     read-only sheet, so both read one rule)."""

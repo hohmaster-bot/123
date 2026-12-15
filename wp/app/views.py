@@ -196,7 +196,8 @@ def skills(ch, session=None):
 
 def rest(ch, session=None):
     session_state = rs.start_short_rest(bridge.to_rest(ch))
-    return {"free_heal": session_state.free_heal, "options": rs.options(session_state)}
+    from wp.model import restores
+    return {"free_heal": restores.short_rest_heal(ch)[1], "options": rs.options(session_state)}
 
 
 def log(ch, session=None, tail=LOG_TAIL):

@@ -135,7 +135,7 @@ for _cid in CASES:
         bad = []
         for n, text in shown(dlg)[0].items():
             v = s.view("sources", number=n)
-            last = int(re.findall(r"-?\d+", text.split("(")[0])[-1])
+            last = int(re.findall(r"-?\d+", text.replace("\u2212", "-").split("(")[0])[-1])
             if v["total"] != last or sum(r["value"] for r in v["rows"] if r["counted"]) != v["total"]:
                 bad.append((n, text, v["total"]))
         return bad

@@ -76,10 +76,8 @@ def _bab(ch, src):
 
 def _rest_heal(ch, src):
     from wp.core import rest
-    from wp.model import bridge, restores
-    heal = stg.value(ch, "short_rest_heal")
-    free = rest.start_short_rest(bridge.to_rest(ch), heal_bonus=heal).free_heal
-    total = restores.rest_gain(ch, free)
+    from wp.model import restores
+    free, total = restores.short_rest_heal(ch)
     rows = [src.rule_row("short_rest_free", rest.free_heal_amount(ch.level), "rest.md")]
     rows += src.effect_rows(ch, src.target_bonuses(ch, "short_rest_heal"))
     if total != free:

@@ -14,6 +14,7 @@ from typing import Optional, Tuple
 from wp.catalog import store as cs
 from wp.model.character import SHIELD, Item
 
+ARMOR_SLOT = "armor"                   # the doll slot of armor (catalog doll_slots, RULES/doll.md)
 KIND = "armor_shields"
 ARMOR = "armor"
 KINDS = (ARMOR, SHIELD)
@@ -88,11 +89,12 @@ def load_sets(user_folder=None):
 
 
 def make_item(row, iid):
-    """An Item from a catalog row: armor is worn gear, a shield goes to the hands (1 hand)."""
+    """An Item from a catalog row: armor is worn gear in the doll slot "armor" (package 67, Q477: every item has its slot;
+    without one the doll did not show it), a shield goes to the hands (1 hand)."""
     common = dict(iid=iid, name=row.name, weight_l=row.weight_l, max_dex=row.max_dex,
                   skill_penalty=-abs(row.skill_penalty), spell_penalty_mana=row.spell_penalty_mana,
                   spell_failure_pct=row.spell_failure_pct, speed_penalty_ft=row.speed_penalty_ft,
                   durability=row.hardness, hp=row.hp, durable=row.durable)
     if row.kind == SHIELD:
         return Item(kind=SHIELD, hands=1, shield=row.ac_bonus, shield_type=row.category, **common)
-    return Item(armor=row.ac_bonus, armor_type=row.category, touch_bonus=row.touch_bonus, **common)
+    return Item(slot=ARMOR_SLOT, armor=row.ac_bonus, armor_type=row.category, touch_bonus=row.touch_bonus, **common)
