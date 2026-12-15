@@ -183,6 +183,9 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/ui/layout_need.py": {
+      "MEAN": "the estimated width of a letter as a part of the font size (UI geometry, not a rule; package 65)"
+    },
     "wp/commands/journal.py": {
       "_DEPTH": "how deep the journal looks for the names of records (code, not a rule; package 64)"
     },
@@ -353,6 +356,12 @@
     }
   },
   "inline": {
+    "wp/ui/layout_need.py": {
+      "2": "both sides of a block, half of a gap (UI geometry, not a rule; package 65)"
+    },
+    "wp/ui/layout_spec.py": {
+      "2": "both window edges; pairs of edges (UI geometry, not a rule; package 65)"
+    },
     "wp/commands/journal.py": {
       "2": "depth of the short journal parameters"
     },

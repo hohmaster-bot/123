@@ -1,0 +1,199 @@
+"""The layout spec of the new Fullscreen mode (package 65, UI/DESIGN_SYSTEM.md sections 6, 7): pure data + arithmetic.
+
+The numbers live in wp/ui/data/layout_spec.json: per block the title (an i18n key), the minimal and preferred width, the
+stretch, the order and the visibility rule; the breakpoints of section 7; the sizes of section 12.3. This module answers
+"which blocks, where, how big" for ANY window size and ANY character (facts of wp/ui/layout_facts.py). No Qt here.
+
+NOT wired into the window: package 65 only draws wireframes from it (tools/ds_wireframes.py); the window is rebuilt in
+stage 4, after the owner has seen the pictures.
+
+plan(width, height, facts) -> {"breakpoint", "squeeze", "rects": {block: (x, y, w, h)}, "columns": ((x, w), ...),
+"fits": bool, "ctx": the plan itself for wp/ui/layout_need.py}. When the working area of the tabs would get lower than
+its minimum, the plan squeezes in the order of principle 3: the gaps first, then the secondary things fold into
+counters ("squeeze" in the data)."""
+import io
+import json
+import os
+
+from wp.ui import layout_need as need
+
+PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "layout_spec.json")
+
+
+def load(path=PATH):
+    with io.open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+SPEC = load()
+
+
+def blocks(spec=SPEC):
+    """The block ids in their order."""
+    return tuple(sorted(spec["blocks"], key=lambda b: spec["blocks"][b]["order"]))
+
+
+def breakpoint(width, spec=SPEC):
+    """The row of the breakpoint table for a window width (a narrower window = the first row)."""
+    rows = spec["breakpoints"]
+    for b in rows:
+        if width >= b["from"] and (b["to"] is None or width <= b["to"]):
+            return b
+    return rows[0]
+
+
+def shown(bid, facts, squeeze=None, spec=SPEC):
+    """Is the block there for this character? An empty one is not (principles 4 and 10); a folded one is a counter."""
+    rule = spec["blocks"][bid].get("show")
+    if rule and not facts.get(rule):
+        return False
+    return not (squeeze and bid in squeeze["fold"])
+
+
+def tabs(facts, spec=SPEC):
+    """(tabs of the row, tabs under "More") for a character: a tab without data (no spells) is not shown."""
+    ids = [t for t in spec["tab_order"] if t not in spec["tab_show"] or facts.get(spec["tab_show"][t])]
+    n = spec["tabs_pinned"]
+    pinned = [t for t in spec["tab_order"][:n] if t in ids]
+    return tuple(pinned), tuple(t for t in ids if t not in pinned)
+
+
+def sizes(squeeze, spec=SPEC):
+    """The sizes under one squeeze step: the empty space and the list rows shrink (section 11, density), never below
+    the press target of 24 px; the numbers and the buttons of a combat action keep their size."""
+    s = dict(spec["sizes"])
+    for k in ("gap", "pad", "inner"):
+        s[k] = int(s[k] * squeeze["scale"])
+    s["quick"], s["row"] = squeeze["quick"], squeeze["row"]
+    return s
+
+
+def share(total, parts):
+    """Widths or heights of neighbours: parts = ((minimum, stretch), ...); the free space goes by the stretch, nobody
+    gets less than the minimum. The sum is exactly total when somebody stretches."""
+    out = [p[0] for p in parts]
+    live = [i for i, p in enumerate(parts) if p[1] > 0]
+    while live:
+        free = total - sum(out[i] for i in range(len(parts)) if i not in live)
+        weight = sum(parts[i][1] for i in live)
+        low = [i for i in live if free * parts[i][1] / weight < parts[i][0]]
+        if not low:
+            rest = free
+            for n, i in enumerate(live):
+                out[i] = rest if n == len(live) - 1 else int(free * parts[i][1] / weight)
+                rest -= out[i]
+            return out
+        live = [i for i in live if i not in low]
+    return out
+
+
+class _Plan(object):
+    def __init__(self, bp, squeeze, facts, spec, measure):
+        self.bp, self.squeeze, self.facts, self.spec, self.measure = bp, squeeze, facts, spec, measure
+        self.s = sizes(squeeze, spec)
+        self.rects, self.columns = {}, []
+
+    # ---------------------------------------------------------------- the tree
+    def kids(self, node):
+        """(direction, children that are shown) of a node; a block has no children."""
+        if isinstance(node, str):
+            return "", ()
+        way = "row" if "row" in node else "col"
+        return way, tuple(k for k in node[way] if self.there(k))
+
+    def there(self, node):
+        if isinstance(node, str):
+            return shown(node, self.facts, self.squeeze, self.spec)
+        return bool(self.kids(node)[1])
+
+    def min_w(self, node):
+        way, kids = self.kids(node)
+        if not way:
+            if node == "resources":
+                return self.bp["left"]
+            return max(self.spec["blocks"][node]["min_w"], need.min_width(node, self))
+        ws = [self.min_w(k) for k in kids]
+        return sum(ws) + self.s["gap"] * (len(ws) - 1) if way == "row" else max(ws)
+
+    def stretch(self, node):
+        if isinstance(node, str):
+            return self.spec["blocks"][node]["stretch"]
+        return node.get("stretch", 1)
+
+    def widths(self, kids, w):
+        free = w - self.s["gap"] * (len(kids) - 1)
+        return share(free, [(self.min_w(k), self.stretch(k)) for k in kids])
+
+    def height(self, node, w):
+        """The height a node needs at this width (the minimum: growing nodes take the rest)."""
+        way, kids = self.kids(node)
+        if not way:
+            return need.height(node, w, self)
+        if way == "row":
+            return max(self.height(k, kw) for k, kw in zip(kids, self.widths(kids, w)))
+        return sum(self.height(k, w) for k in kids) + self.s["gap"] * (len(kids) - 1)
+
+    def grow(self, node):
+        way, kids = self.kids(node)
+        if not way:
+            b = self.spec["blocks"][node]
+            return b.get("grow", 0) if self.facts.get(b.get("grow_if", ""), True) else 0
+        return max(self.grow(k) for k in kids)
+
+    def put(self, node, x, y, w, h):
+        way, kids = self.kids(node)
+        if not way:
+            self.rects[node] = (x, y, w, h)
+            return
+        if way == "row":
+            for k, kw in zip(kids, self.widths(kids, w)):
+                self.put(k, x, y, kw, h)
+                x += kw + self.s["gap"]
+            return
+        ranks = [self.grow(k) for k in kids]
+        top = max(ranks)
+        hs = share(h - self.s["gap"] * (len(kids) - 1),
+                   [(self.height(k, w), 1 if r == top else 0) for k, r in zip(kids, ranks)])
+        for k, kh in zip(kids, hs):
+            self.put(k, x, y, w, kh)
+            y += kh + self.s["gap"]
+
+    def run(self, width, height):
+        s, body = self.s, self.bp["body"]
+        x, w = s["outer"], width - 2 * s["outer"]
+        head, strip = need.height("header", w, self), need.height("strip", w, self)
+        top = s["menu"]
+        self.rects["header"] = (x, top, w, head)
+        y = top + head + s["gap"]
+        h = height - y - strip - s["gap"] - s["outer"]
+        kids = self.kids(body)[1]
+        at = x
+        for kw in self.widths(kids, w):
+            self.columns.append((at, kw))
+            at += kw + s["gap"]
+        self.put(body, x, y, w, h)
+        self.rects["strip"] = (x, height - s["outer"] - strip, w, strip)
+        fits_w = self.min_w(body) <= w and max(need.min_width("header", self), need.min_width("strip", self)) <= w
+        return {"breakpoint": self.bp["id"], "squeeze": self.squeeze["id"], "rects": self.rects, "sizes": s,
+                "columns": tuple(self.columns), "width": width, "height": height, "fold": tuple(self.squeeze["fold"]),
+                "stats": need.stats_mode(w, self), "fits": fits_w and self.height(body, w) <= h,
+                "min_w": self.min_w(body), "body": (y, h), "ctx": self}
+
+
+def plan(width, height, facts, measure=need.estimate, spec=SPEC):
+    """The rectangles of every shown block at a window size for one character."""
+    bp, out = breakpoint(width, spec), None
+    for squeeze in spec["squeeze"]:
+        out = _Plan(bp, squeeze, facts, spec, measure).run(width, height)
+        if out["fits"]:
+            break
+    return out
+
+
+def widest_gap(got):
+    """The widest empty horizontal stripe between the window edges and the columns, in px."""
+    edges = [0]
+    for x, w in got["columns"]:
+        edges += [x, x + w]
+    edges.append(got["width"])
+    return max(edges[i + 1] - edges[i] for i in range(0, len(edges), 2))

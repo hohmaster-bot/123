@@ -4,7 +4,7 @@ Each registry entry (Wp_claude/tests/breaks/*.py, list ENTRIES) breaks ONE rule 
 test suites that must fail:
     dict(id="...", file="wp/...", old="exact text", new="broken text", suites=("core/test_x.py", ...), rule="...")
 `old` / `new` are written with "\\n"; they are matched with the file's own line endings.
-The runner copies wp/, Wp_claude/tests/, Wp_claude/RULES/ and Wp_claude/tools/ to a TEMP directory, checks that
+The runner copies wp/, Wp_claude/tests/, Wp_claude/RULES/, Wp_claude/UI/ and Wp_claude/tools/ to a TEMP directory, checks that
 each named suite passes there WITHOUT a break (else the entry proves nothing: "not applied"), applies one break at a time
 THERE (the working tree is never touched), runs only the named suites, and reports caught / missed per entry.
 Exit code 1 if any entry is missed or does not apply.
@@ -22,7 +22,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 COPY = ("wp", os.path.join("Wp_claude", "tests"), os.path.join("Wp_claude", "RULES"), os.path.join("Wp_claude", "tools"),
         os.path.join("Wp_claude", "TRANSLATION_TODO.md"), os.path.join("Wp_claude", "REVIEW_PACK"),
-        os.path.join("Wp_claude", "ARCH"))                # view_contract.md (review 5 F30)
+        os.path.join("Wp_claude", "ARCH"),                # view_contract.md (review 5 F30)
+        os.path.join("Wp_claude", "UI"))                  # package 65: the interface inventory
 
 
 def registry():

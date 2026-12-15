@@ -1,0 +1,84 @@
+{
+ "note": "Package 65 (UI/DESIGN_SYSTEM.md sections 6-9): the layout SPEC of the new screens. Pure data, read by wp/ui/layout_spec.py and drawn by tools/ds_wireframes.py. NOT wired into the window yet (stage 4). Sizes are logical pixels of UI/DESIGN_SYSTEM.md sections 7, 12.1, 12.3 (UI numbers, not game rules). title = an i18n key. show = a fact of the character that must not be empty (wp/ui/layout_facts.py); grow = who takes the free height (the highest present rank).",
+ "min_window": [1024, 700],
+ "sizes": {"outer": 8, "gap": 8, "pad": 12, "inner": 8, "head": 20, "menu": 24, "row": 28, "button": 28, "main": 32, "tab": 32, "cell_w": 92, "cell_h": 64, "quick": 48, "square": 32, "max_gap": 24, "caption": 12, "body": 13, "label": 14, "number": 18, "big": 24, "line": 16, "name_line": 19, "name_min": 200, "xp_w": 180, "quick_row": 8, "pool_tail": 44, "status_tail": 150, "empty_row": 24, "frame": 4},
+ "squeeze": [
+  {"id": "normal", "scale": 1, "quick": 48, "row": 28, "fold": []},
+  {"id": "gaps", "scale": 0.75, "quick": 40, "row": 24, "fold": []},
+  {"id": "more", "scale": 0.75, "quick": 40, "row": 24, "fold": ["favorites", "reminders", "attacks"], "one_row": ["quick"]}
+ ],
+ "blocks": {
+  "header": {"title": "layout.block.header", "order": 1, "area": "top", "min_w": 800, "pref_w": 1340, "stretch": 1},
+  "resources": {"title": "layout.block.resources", "order": 2, "min_w": 240, "pref_w": 260, "stretch": 0, "grow": 1},
+  "ac": {"title": "layout.block.ac", "order": 3, "min_w": 316, "pref_w": 316, "stretch": 1, "grow": 0},
+  "params": {"title": "layout.block.params", "order": 4, "min_w": 316, "pref_w": 316, "stretch": 1, "grow": 0},
+  "statuses": {"title": "layout.block.statuses", "order": 5, "min_w": 280, "pref_w": 640, "stretch": 1, "grow": 2, "grow_if": "statuses"},
+  "quick": {"title": "layout.block.quick", "order": 6, "min_w": 280, "pref_w": 464, "stretch": 1, "grow": 1},
+  "favorites": {"title": "layout.block.favorites", "order": 7, "min_w": 120, "pref_w": 304, "stretch": 1, "grow": 0, "show": "favorites"},
+  "reminders": {"title": "layout.block.reminders", "order": 8, "min_w": 120, "pref_w": 304, "stretch": 1, "grow": 0, "show": "reminders"},
+  "tabs": {"title": "layout.block.tabs", "order": 9, "min_w": 320, "pref_w": 640, "stretch": 1, "grow": 3, "min_work": 112},
+  "more": {"title": "layout.block.more", "order": 10, "parent": "tabs", "min_w": 72, "pref_w": 72, "stretch": 0},
+  "actions": {"title": "layout.block.actions", "order": 11, "min_w": 320, "pref_w": 640, "stretch": 1, "grow": 0},
+  "strip": {"title": "layout.block.strip", "order": 12, "area": "bottom", "min_w": 600, "pref_w": 1340, "stretch": 1}
+ },
+ "breakpoints": [
+  {"id": "narrow", "from": 1024, "to": 1365, "columns": 2, "left": 240, "stats": ["numbers"],
+   "body": {"row": ["resources", {"id": "right", "stretch": 1, "col": [{"row": ["ac", "params"]}, "tabs", {"row": ["statuses", {"stretch": 1, "col": ["quick", {"row": ["favorites", "reminders"]}]}]}, "actions"]}]}},
+  {"id": "middle", "from": 1366, "to": 1919, "columns": 3, "left": 260, "stats": ["six", "three"],
+   "body": {"row": ["resources", {"id": "center", "stretch": 1, "col": [{"row": ["ac", "params"]}, "statuses", "quick", {"row": ["favorites", "reminders"]}]}, {"id": "right", "stretch": 1, "col": ["tabs", "actions"]}]}},
+  {"id": "wide", "from": 1920, "to": 2559, "columns": 3, "left": 280, "stats": ["six", "three"],
+   "body": {"row": ["resources", {"id": "center", "stretch": 1, "col": [{"row": ["ac", "params"]}, "statuses", "quick", {"row": ["favorites", "reminders"]}]}, {"id": "right", "stretch": 2, "col": ["tabs", "actions"]}]}},
+  {"id": "huge", "from": 2560, "to": null, "columns": 3, "left": 280, "stats": ["six", "three"], "two_tabs": true,
+   "body": {"row": ["resources", {"id": "center", "stretch": 1, "col": [{"row": ["ac", "params"]}, "statuses", "quick", {"row": ["favorites", "reminders"]}]}, {"id": "right", "stretch": 2, "col": ["tabs", "actions"]}]}}
+ ],
+ "resource_rows": [
+  {"id": "hp", "title": "resource.hp", "height": 84, "buttons": ["resources.button.take_damage", "resources.button.heal"]},
+  {"id": "balance", "title": "layout.res.balance", "height": 68, "buttons": ["resources.button.damage_to_balance", "layout.res.energy"], "show": "balance_max"},
+  {"id": "spirit", "title": "resource.spirit", "height": 48, "buttons": ["\u22121", "+1"], "show": "spirit_max"},
+  {"id": "mana", "title": "resource.mana", "height": 68, "buttons": ["\u22121", "+1", "layout.res.overload"], "show": "mana_max"},
+  {"id": "comfort", "title": "resource.comfort", "height": 48, "buttons": ["\u22121", "+1"], "show": "comfort_max"}
+ ],
+ "pool_row": 48,
+ "ac_cells": ["ac_cell.1", "ac_cell.2", "ac_cell.3", "ac_cell.4", "ac_cell.5", "ac_cell.6", "ac_cell.7", "ac_cell.8", "ac_cell.9"],
+ "param_cells": ["number.attack_melee", "number.attack_ranged", "number.initiative", "number.cmb", "number.cmd", "number.load", "number.fort", "number.ref", "number.will"],
+ "tab_order": ["skills", "spells", "inventory", "feats", "class", "race", "journal", "abilities", "injuries", "drives", "narrative", "doll", "base", "training"],
+ "tabs_pinned": 7,
+ "tab_show": {"spells": "spells"},
+ "more_extra": ["tab.catalogs", "tab.settings"],
+ "status_filters": ["layout.status.combat", "layout.status.long", "layout.status.all", "layout.status.add"],
+ "action_rows": [
+  [["main", "combat.start"], ["label", "layout.act.actions"], ["square", "actions"], ["label", "layout.act.reaction"], ["square", "reactions"], ["button", "combat.zero"]],
+  [["main", "resources.button.take_damage"], ["main", "resources.button.heal"], ["button", "tab.rest"], ["button", "layout.act.skills"], ["button", "layout.act.morale"]]
+ ],
+ "strip_cells": ["number.ot", "number.pain", "number.morale", "number.speed", "number.load"],
+ "sheet": {
+  "min_w": 760, "pref_w": 900, "gap": 16, "line": 22, "head": 28, "pad": 12,
+  "sections": [
+   {"id": "title", "title": "layout.sheet.title", "col": "full", "lines": 4},
+   {"id": "drives", "title": "layout.sheet.drives", "col": "full", "count": "drives", "extra": "courts", "show": "drives_courts"},
+   {"id": "abilities", "title": "layout.sheet.abilities", "col": "left", "lines": 6},
+   {"id": "params", "title": "layout.sheet.params", "col": "left", "lines": 5, "extra": "sheet_resources"},
+   {"id": "saves", "title": "layout.sheet.saves", "col": "left", "lines": 3},
+   {"id": "skills", "title": "layout.sheet.skills", "col": "left", "count": "skills", "show": "skills"},
+   {"id": "fight", "title": "layout.sheet.fight", "col": "right", "lines": 8},
+   {"id": "fight_numbers", "title": "layout.sheet.fight_numbers", "col": "right", "lines": 6},
+   {"id": "attack_abilities", "title": "layout.sheet.attack_abilities", "col": "right", "count": "special_attacks", "show": "special_attacks"},
+   {"id": "defence_abilities", "title": "layout.sheet.defence_abilities", "col": "right", "count": "special_defences", "show": "special_defences"},
+   {"id": "gear", "title": "layout.sheet.gear", "col": "right", "count": "gear", "show": "gear"},
+   {"id": "feats", "title": "layout.sheet.feats", "col": "full", "names": 2, "count": "feats", "show": "feats"},
+   {"id": "racials", "title": "layout.sheet.racials", "col": "full", "names": 2, "count": "racials", "show": "racials"},
+   {"id": "class_abilities", "title": "layout.sheet.class_abilities", "col": "full", "names": 2, "count": "class_abilities", "show": "class_abilities"},
+   {"id": "quirks", "title": "layout.sheet.quirks", "col": "full", "names": 2, "count": "quirks", "show": "quirks"}
+  ]
+ },
+ "lite": {
+  "number": 16, "hp": 20, "caption": 12, "button": 28, "pad": 8, "gap": 8, "row": 24,
+  "pill": {"title": "layout.lite.pill", "w": 240, "h": 36},
+  "panels": [
+   {"id": "life", "title": "layout.lite.life", "w": 280, "pos": [16, 72]},
+   {"id": "fight", "title": "layout.lite.fight", "w": 280, "pos": [16, 260]},
+   {"id": "statuses", "title": "layout.lite.statuses", "w": 280, "pos": [16, 420], "show": "statuses"},
+   {"id": "quick", "title": "layout.lite.quick", "w": 464, "pos": [400, 660]}
+  ]
+ }
+}
