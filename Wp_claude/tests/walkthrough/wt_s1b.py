@@ -76,7 +76,7 @@ def section1b(kit):
     cat = kit.catalog()
     msgs = len(kit.win.messages)
     got = []
-    for pid in ("volshebnik_1", "volsh_school_transmutation", "volsh_familiar", "volsh_bond_book"):
+    for pid in ("volshebnik_1", "volsh_school_transmutation", "volsh_familiar", "volsh_bond_staff"):
         kit.cat_select(cat, None, pid, packs=True)
         done, tip = kit.press(cat, "add")
         got.append(bool(done))

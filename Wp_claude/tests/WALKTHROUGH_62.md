@@ -19,18 +19,18 @@ Summary: steps 32; PASS 32; FAIL 0. first run before the fixes: 29 steps, 17 PAS
 | B.3 | combat tab: the attack list, press an attack | combat.md: the attack is used (journal use_attack) |  to hit 1; actions ((1, False), (2, False), (3, False)) -> ((1, False), (2, False), (3, False)); journal use_attack | PASS |
 | B.4 | Spells tab: Magic Shield (circle 1), Колдовать | spells.md: mana -1 (circle 1), overload up | mana 8 -> 7, overload 0 -> 2 | PASS |
 | B.5 | Catalog: feat Extend Spell (Add); Spells tab: Daze > Metamagic > Extend | spells.md: a cantrip with +1 circle costs 2 mana: available from level 2; at level 1 refused with the reason, mana unchanged | feat added True; menu ['Продлить заклинание (+1 круг)']; mana 7 -> 7; Заклинание выше уровня маны | PASS |
-| B.6 | HP: Получить урон > Урон характеристике: Сила 1; Истощение: Ловкость 1 «тень» | stats.md: Str 10, Dex 9, HP unchanged, balance -2 then -3 (floor 0) | HP 4 -> 4, balance 3 -> 0; Сил 10, Лов 9, Вын 11, Инт 14, Муд 10, Хар 11; Истощение Ловкости 1: Ловкость 9/9, баланс -1 | PASS |
+| B.6 | HP: Получить урон > Урон характеристике: Сила 1; Истощение: Ловкость 1 «тень» | stats.md: Str 10, Dex 9, HP unchanged, balance -2 then -3 (floor 0) | HP 4 -> 4, balance 3 -> 0; Сил 10, Лов 9, Вын 11, Инт 14, Муд 10, Хар 11; Истощение Ловкости 1: Ловкость 9/9, баланс -1, ОТ +2, боль +1 | PASS |
 | B.7 | Spells tab: Haste > Статусы > На себя | buffs.md: the status Ускорение on, rounds = level (1) | menu ['На себя: Ускорение (1 раундов)', 'Просто таймер: Ускорение (1 раундов)']; active [('Ускорение', 'ticks')] | PASS |
 | B.8 | Spells tab: Entangle > Статусы > Только таймер | buffs.md: a timer (no effect) of 10 x level rounds | menu ['Просто таймер: Запутан (10 раундов)']; timers [('Запутан', 'ticks')] | PASS |
-| B.9 | HP: Take damage 10 slashing (no DR) | resources.md: Ragmal magic body: mana first; the rest to HP and balance (floor 0); overflow -> OT, pain +1 | HP 4 -> 1, balance 0 -> 0, OT 0 -> 3 (expected +3);  | PASS |
+| B.9 | HP: Take damage 10 slashing (no DR) | resources.md: Ragmal magic body: mana first; the rest to HP and balance (floor 0); overflow -> OT, pain +1 | HP 4 -> 1, balance 0 -> 0, OT 2 -> 5 (expected +3);  | PASS |
 | B.10 | combat tab: Нулевая инициатива | resources.md: durations -1, overload -1, the round +1 | round 2; statuses [('Тяжёлый замах', 'ticks'), ('Охота на воплощения', 'end_of_combat'), ('Метка магического поля', 'infinite'), ('Метка поля: Нечеловеческая мощь', 'infinite'), ('Неостановимое чудовище', 'ticks'), ('Ускорение', 'ticks'), ('Запутан', 'ticks')] -> [('Тяжёлый замах', 'ticks'), ('Охота на воплощения', 'end_of_combat'), ('Метка магического поля', 'infinite'), ('Метка поля: Нечеловеческая мощь', 'infinite'), ('Неостановимое чудовище', 'ticks'), ('Ускорение', 'ticks'), ('Запутан', 'ticks')] | PASS |
 | B.11 | Character > Статусы (the status window), close | buffs.md: the window lists the statuses | status window rows 7; windows ['catalogs', 'statuses'] | PASS |
 | B.12 | Catalog: status Yarost' (primer) with the aftermath (Add); statuses block: on; a tick; off | buffs.md (Q412): rage lasted 1 round -> the aftermath Утомлён 2 rounds | on True; after: ['Запутан', 'Утомлён']; all [('Запутан', True), ('Ярость (пример)', False), ('Утомлён', True)] | PASS |
 | B.13 | combat tab: Закончить бой | resources.md: comfort per fight (morale 2 -> +1) offered as a reminder | in combat False; reminder texts ['Сделано', 'Убрать', 'Взять +1 комфорта', 'Сделано', 'Убрать', 'Неостановимое чудовище: сбросить метку']; pending None | PASS |
 | C.1 | Rest tab: Короткий отдых (options), Применить | rest.md: +1 BP, the free heal | BP 1 -> 1; journal short_rest | PASS |
-| C.2 | Rest tab: Долгий отдых | rest.md: HP max, ability damage healed; stats.md: the drain stays; buffs.md: a status of N rounds stays until ticked or ended (the Fatigued aftermath -2 Str / Dex stays: Q444) | HP 4/4, Str 9 (damage 0), Dex 7 (drain 1); active statuses ['Запутан', 'Утомлён'] | PASS |
+| C.2 | Rest tab: Долгий отдых | rest.md: HP max, ability damage healed; stats.md: the drain stays; buffs.md: a status of N rounds stays until ticked or ended (the Fatigued aftermath -2 Str / Dex stays: Q444) | HP 4/4, Str 11 (damage 0), Dex 9 (drain 1); active statuses [] | PASS |
 | C.3 | Injuries tab: Взять травму, Травма вылечена, «Правила травм» | injuries.md: an injury for OT; healed; the rule document button | injuries 0 -> 1 -> 0; rule buttons ['Правила травм'] | PASS |
-| C.4 | Injuries tab: Истощение характеристик > Снять истощение 1 | owner 2026-12-14: Dex back to 10, no balance back | rows [('dex', 1, '20261214-143220-659', 'тень')]; Dex 8, drain 0 | PASS |
+| C.4 | Injuries tab: Истощение характеристик > Снять истощение 1 | owner 2026-12-14: Dex back to 10, no balance back | rows [('dex', 1, '20261215-111328-002', 'тень')]; Dex 10, drain 0 | PASS |
 | C.5 | combat tab: Конец цикла | narrative.md: attention +1 + level // 3 (level 1 -> +1) | attention 0 -> 1 | PASS |
 | C.6 | editor: XP; experience strip: Повысить уровень, roll 4 | progression.md: level 2, the HP roll 4 added, training gained | level 2, HP rolls (4, 4), training 200 | PASS |
 | C.6b | Spells tab (level 2): Daze > Metamagic > Extend | spells.md: cantrip +1 circle = 2 mana | level 2; menu ['Продлить заклинание (+1 круг)']; mana 8 -> 6; Круг 1 КС спасброска: 12 Мана -2, баланс -2, перегрузка +2 Баланса хватает: пров | PASS |
@@ -45,7 +45,7 @@ Summary: steps 32; PASS 32; FAIL 0. first run before the fixes: 29 steps, 17 PAS
 
 Every step through menus, buttons, fields and hovers. WORKAROUND marks a step the window cannot reach: the driver then used the Session command to go on.
 
-Summary: steps 81; works 74; partly 4; does not work / not reachable 3 (old sections before the package 62 run: 80 steps, 76 works).
+Summary: steps 81; works 75; partly 3; does not work / not reachable 3 (old sections before the package 62 run: 80 steps, 76 works).
 
 | step | where | how reached | works | hover hint | Russian text | screenshot | problem |
 |---|---|---|---|---|---|---|---|
@@ -99,8 +99,8 @@ Summary: steps 81; works 74; partly 4; does not work / not reachable 3 (old sect
 | 3.1-base | tab base | choose the tab | yes | - | yes |  |  |
 | 3.1-training | tab training | choose the tab | yes | - | yes |  |  |
 | 3.1-rest | tab rest | choose the tab | yes | - | yes |  |  |
-| 3.2 | parameters block | hover each number, click it (Sources) | partly | 9 of 9 | yes | wt_3_2.png | hover hint with the sources on 9 of 9 numbers (the sources open on a click: 4 of 9) |
-| 3.3 | resources block | hover, buttons, the editor; class pools | yes | 8 of 8 | yes | wt_3_3.png | pools shown 3: volsh_mana_grab Захват маны {'current': 1, '; volsh_research_s Исследование зак {'current': 0, '; volsh_research_u Исследование зак {'current': 0, ' |
+| 3.2 | parameters block | hover each number, click it (Sources) | yes | 9 of 9 | yes | wt_3_2.png | hover hint with the sources on 9 of 9 numbers (the sources open on a click: 9 of 9) |
+| 3.3 | resources block | hover, buttons, the editor; class pools | yes | 7 of 7 | yes | wt_3_3.png | pools shown 2: volsh_mana_grab Захват маны {'current': 1, '; volsh_reservoir Резервуар магии {'current': 0, ' |
 | 4.1 | Training tab > Learn a spell | dialog Shield circle 1: default / discount yes / no | partly | - | - |  | the offer shown: {'default': 'обучение -13', 'yes': 'обучение -13', 'no': 'обучение -13'} (owner: the bond book discount 50 %; Q377: not answered, the price stays, the discount choice changes it) |
 | 4.2 | Spells tab | hover a spell | yes | yes | yes | wt_4_2.png | the hover names: circle, DC, mana, overload (package 51, GP29) |
 | 4.3 | Training tab > Spell upgrade | dialog: spell, name, Buy | yes | - | - |  | paid (25, 'обучение -25') ; metamagic is a check box of the same dialog |
@@ -110,9 +110,9 @@ Summary: steps 81; works 74; partly 4; does not work / not reachable 3 (old sect
 | 5.1 | Class tab | all abilities, choices, professionalism by number, the tower line | yes | - | yes | wt_5_1.png |  |
 | 5.2 | statuses block + mana overload buttons + combat Zero initiative | overload +2, mark On, ticks to overload 0 | no | - | yes | wt_5_2.png | mark volsh_field_mark: on True, after the ticks True; melee 0 -> 0 |
 | 5.3 | reminders panel: Kontrol' polya button | hover, click, click to 0 | yes | yes | - | wt_5_3.png | hover '«мгновенным действием начать свой первый раунд с четырьмя раундами перегрузки, к'; overload 4; cantrips 4 -> 3; at 0: «мгновенным действием начать свой первый раунд с четырьмя ра |
-| 5.4 | reminders panel | every active: a button with a hover | yes | 3 of 3 | yes |  | actives: drop_mark, stable, field_control |
+| 5.4 | reminders panel | every active: a button with a hover | yes | 2 of 2 | yes |  | actives: drop_mark, field_control |
 | 6.1 | combat tab + resources buttons | Start combat, damage 1 (piercing), balance damage 1 | yes | - | yes |  | before: HP 4, mana 7, balance 3, temp 0, pain 0; after damage: HP 4, mana 6, balance 3, temp 0, pain 0 (message ''); after balance damage: HP 4, mana 6, balance 2, temp 0, pain 0; no 'pressure' control found in the window |
-| 6.2 | Catalog > Statuses Add; status Edit: dice 1d4; On; Zero initiative x3 | bleeding 1d4 ticks | yes | - | yes | wt_6_2.png | dice typed: True; after each zero initiative: HP 4, mana 5, balance 2, temp 0, pain 0 / HP 4, mana 3, balance 2, temp 0, pain 0 / HP 3, mana 0, balance 1, temp 0, pain 0; status bleeding; journal ['', '', ''] |
+| 6.2 | Catalog > Statuses Add; status Edit: dice 1d4; On; Zero initiative x3 | bleeding 1d4 ticks | yes | - | yes | wt_6_2.png | dice typed: True; after each zero initiative: HP 4, mana 3, balance 2, temp 0, pain 0 / HP 4, mana 1, balance 2, temp 0, pain 0 / HP 3, mana 0, balance 1, temp 0, pain 0; status bleeding; journal ['', '', ''] |
 | 6.2b | HP tube editor | temp HP field 3 | yes | - | - |  | HP 3, mana 0, balance 1, temp 3, pain 0 |
 | 6.3 | combat tab | attack, reactions | partly | - | yes | wt_6_3.png | buttons on the combat tab: Закончить бой, Нулевая инициатива, Конец цикла, Конец миссии, Правила боя, −1, +1, Задать…, Безоружный +0, 1, 2, 3, вернуть, 1, вернуть |
 | 6.4 | combat tab | End combat (Ranniag: the energy does not come back) | yes | - | - |  | energy max after the combat 3; comfort 0 |

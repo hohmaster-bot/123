@@ -16,6 +16,8 @@ tests (model/test_pkg47b.py) compare them with the owner's prices. Readings (OPE
 - package 49 (owner: professionalism BY NUMBER): the professionalism purchase takes the pack "Professionalizm
   Volshebnik 1" (Nauchnoe koldovstvo, Kontrol' polya, the spell of the max circle; no tower before the 2nd); its
   spell Expeditious Retreat is learned free (package 51, owner Q377: source professionalism, "Ono nichego ne stoilo");
+- package 65 (owner 2026-12-15, DESIGN_SYSTEM L4): the bond item is the STAFF (volsh_bond_staff), the bond creature the
+  familiar; no book bond (the spellbook is the standard one every Volshebnik has: volsh_spellcasting);
 - the stick, the mage's book and the magic components are items with the owner's names only.
 Run: python Wp_claude/tests/characters/make_clementine.py  (writes clementine.json next to this file)"""
 import os
@@ -96,7 +98,7 @@ def build():
     b.pack("volshebnik_1")
     b.pack("volsh_school_transmutation")
     b.pack("volsh_familiar")
-    b.pack("volsh_bond_book")
+    b.pack("volsh_bond_staff")
     b.run("set_class_numbers", bab=0, fort=0, ref=0, will=2, caster="mana", mana=2)   # package 51 (Q380): the class
     b.paid("\u041e\u0441\u043e\u0431\u043e\u0435", "\u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c", "catalog_buy", kind="feats", entry=_feats()[LITERACY])
     b.paid("\u041a\u043b\u0430\u0441\u0441", "\u041f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c 1", "buy_professionalism")   # pack 1 (pkg 49)

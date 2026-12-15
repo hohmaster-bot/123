@@ -23,7 +23,8 @@ Group	Purchase	Cost
 Circle 0 spells at start: Daze, Message, Spark, Detect magic, Detect poison, Arcane Mark, Prestidigitation (owner wrote "Prestigination").
 Circle 1 spells at start: Sleep, Color Spray, Grease, Obscuring Mist, Enlarge Person, Magic Weapon, Mage Armor, Magic Shield, Protection from Evil, Vanish, Liberating Command, Burning Hands, True Strike.
 The spell for the professionalism: Expeditious Retreat (circle 1).
-Bond creature: Фамильяр (ASSUMPTION: the familiar's skill bonus went to Кулинария). Bond item: ASSUMPTION Книга заклинаний (the sheet lists a mage's book).
+Bond creature: Фамильяр (the familiar's skill bonus went to Кулинария). Bond item: посох (the staff, from the owner's sheet).
+Owner 2026-12-15 (package 65, UI/DESIGN_SYSTEM.md L4): «Связь с предметом у клементина это посох, а связь с существом - это фамильяр. нету у него связи с книгой, есть стандартная как и у всех волшебников». The mage's book of the sheet is the standard Volshebnik spellbook, an item, not a bond.
 Values from the owner's Google sheet, read by the chat assistant; use them as EXPECTED numbers in the tests: HP 4/4, Spirit 5/5, Mana 8/8, BP 1/1, Balance 4/4 (restore +1), HP per 1 BP +6; Fort +2, Ref 0, Will +2; BAB 0, CMB 0, CMD 10; AC 10, touch 10, flat-footed 10; Speed 20; Initiative 0; languages Mordon (native), Lutz; skills Cooking III +9, Carpentry III +6, Concentration +3, Spellcraft +6, Arcana +6; weapons: a stick and fists; other: mage's book, magic components.
 
 Rules for this part:

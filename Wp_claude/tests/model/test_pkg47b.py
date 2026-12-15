@@ -139,13 +139,13 @@ def _build():
     fids = {f.fid for f in CH.feats}
     race = [f.fid for f in CH.feats if f.source == "race:ragmal"]
     return (CH.mechanics.mid, CH.class_id, CH.race_name, len(race),
-            all(x in fids for x in ("volsh_familiar", "volsh_school_transmutation", "volsh_bond_book")),
+            all(x in fids for x in ("volsh_familiar", "volsh_school_transmutation", "volsh_bond_staff")),
             CH.professionalism, sn.base_slots(CH))
 
 
 # owner: Volshebnik, school Prevrashchenie, race Ragmal (11 race abilities of the pack), Ranniag (base 5 + 3 = 8),
 # professionalism 1 (the tower: +0 at professionalism 1)
-S.case("build", "Ranniag, Volshebnik, race Ragmal (11 abilities), familiar + school + book + professionalism; base 8",
+S.case("build", "Ranniag, Volshebnik, race Ragmal (11 abilities), familiar + school + staff + professionalism; base 8",
        ("ranniag", "volshebnik", "\u0420\u0430\u0433\u043c\u0430\u043b", 11, True, 1, 8))(_build)
 
 S.case("save-load", "save / load round trip", True)(lambda: cio.loads(cio.dumps(CH)) == CH)

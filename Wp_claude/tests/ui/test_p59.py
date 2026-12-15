@@ -1,6 +1,6 @@
 """Package 59 in the window (offscreen; without PySide6 the suite is SKIPPED, exit 0). Klementin (make_clementine).
 - P1 GP28: every number of the parameters block (9) and every row of the resources block (HP, balance, spirit, mana,
-  comfort and the 3 class pools = 8) has a hover: the name and value, the rule line, the breakdown, "Shchelchok";
+  comfort and the 2 class pools = 7) has a hover: the name and value, the rule line, the breakdown, "Shchelchok";
   3..7 lines; no raw key ("source.", "number.", "tip.") anywhere. The mana hover is the breakdown of the Sources
   (class Volshebnik 2 + Ragmal mana 6 = 8, the same rows as the dialog); a single source says "istochnik: <name>".
   Clicking a number still opens the Sources dialog. The bottom strip numbers have hovers too. Screenshots:
@@ -139,8 +139,8 @@ def _resources():
     return len(ok), len(tips), want in mana, "= 8" in mana, counted, comfort is not None, shot
 
 
-S.case("resources", "8 of 8 rows have a hover; mana: 'Volshebnik (klass) 2 + ... = 8' = the Sources rows 2 and 6; "
-       "comfort opens its Sources; screenshot", (8, 8, True, True, [2, 6], True, True))(_resources)
+S.case("resources", "7 of 7 rows have a hover (package 65: the staff bond has 1 pool, the book bond had 2); mana: "
+       "'Volshebnik (klass) 2 + ... = 8' = the Sources rows 2 and 6; comfort opens its Sources; screenshot", (7, 7, True, True, [2, 6], True, True))(_resources)
 
 
 # ------------------------------------------------------------------ P2 load
