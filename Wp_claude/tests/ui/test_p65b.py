@@ -1,7 +1,7 @@
-"""Package 65, stage 1 (UI/DESIGN_SYSTEM.md sections 6, 7, 10.7, 16): the layout SPEC of the Fullscreen mode
-(wp/ui/layout_spec.py, layout_need.py, layout_facts.py, wp/ui/data/layout_spec.json) - no Qt needed. Three data cases
-(tools/demo_characters.py): Klementin, a warrior without magic, a heavy character (12 pools, 17 statuses, long names).
-Checked on every window width from 1024 to 2700 and on the four sizes of the document:
+"""Package 65, stage 1, with the owner's answers of package 66 (UI/DESIGN_SYSTEM.md sections 6, 7, 10.7, 16): the layout SPEC of the Fullscreen mode
+(wp/ui/layout_spec.py, layout_need.py, layout_facts.py, wp/ui/data/layout_spec.json) - no Qt needed. Four data cases
+(tools/demo_characters.py): Klementin, a warrior without magic, a heavy character (12 pools, 17 statuses, long names),
+a warrior with 5 actions and 3 reactions. Checked on every window width from 1024 to 2700 and on five sizes:
 - no horizontal scroll: the least widths of the visible columns fit the window;
 - no empty stripe between the columns wider than space_6 (24 px);
 - the abilities of the header: 6 in a row, 3 + 3 or numbers only, never 5 + 1;
@@ -38,7 +38,7 @@ except ImportError:                    # without PySide6: the estimate of the sp
 
 S = Suite("test_p65b")
 TMP = tempfile.mkdtemp(prefix="wp_p65b_")
-SIZES = ((1024, 700), (1366, 768), (1920, 1080), (2560, 1440))
+SIZES = ((1024, 700), (1280, 720), (1366, 768), (1920, 1080), (2560, 1440))
 # "issledovanie zaklinaniy", the ability of the book
 RESEARCH = ("\u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u0435 "
             "\u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0439")
@@ -63,13 +63,13 @@ def plans(sizes):
 
 
 ALL = plans([(w, 700 if w < 1366 else 768) for w in WIDTHS])
-FOUR = plans(SIZES)
+SOME = plans(SIZES)
 
 
-@S.case("columns", "section 7: 1024-1365 two columns (left 240), 1366-1919 three (260), from 1920 three (280); the "
+@S.case("columns", "section 7 with the owner's Q466: 1024-1365 three columns (left 240), 1366-1919 three (260), from 1920 three (280); the "
         "right "
         "column gets twice the centre from 1920 when nobody is at the minimum (2560)",
-        [(2, 240), (2, 240), (3, 260), (3, 260), (3, 280), (3, 280), (3, 280), True])
+        [(3, 240), (3, 240), (3, 260), (3, 260), (3, 280), (3, 280), (3, 280), True])
 def _():
     out = []
     for w in (1024, 1365, 1366, 1919, 1920, 2559, 2560):
@@ -92,10 +92,10 @@ def _():
 
 
 @S.case("no-wide-gap", "section 16 point 6: no empty stripe wider than space_6 = 24 px between the columns or at the "
-        "window edges, and the column is filled by its blocks (every width, the three characters)", [])
+        "window edges, and the column is filled by its blocks (every width, the four characters)", [])
 def _():
     out = []
-    for cid, w, h, got in ALL + FOUR:
+    for cid, w, h, got in ALL + SOME:
         if ls.widest_gap(got) > 24:
             out.append((cid, w, "columns"))
         y0, bh = got["body"]
@@ -131,7 +131,7 @@ def _():
     ctx = ls.plan(1366, 768, FACTS["clementine"])["ctx"]
     six = need.header_fixed(ctx) + need.stats_width("six", ctx)
     three = need.header_fixed(ctx) + need.stats_width("three", ctx)
-    return need.stats_mode(six, ctx), need.stats_mode(six - 1, ctx), need.stats_mode(three - 1, ctx)
+    return tuple(need.header_plan(w, ctx)[0] for w in (six, six - 1, three - 1))
 
 
 @S.case("inventory-has-a-block", "section 15 stage 1: every control of UI/inventory.json whose target is the main "
@@ -153,13 +153,13 @@ def _():
 @S.case("empty-is-hidden", "principles 4 and 10: the warrior has no mana, spirit and pool rows, no Spells tab, no "
         "favourites "
         "and no reminders block; Klementin has the mana row and the Spells tab; the rows come from the data",
-        (["hp", "balance", "comfort"], False, False, ["hp", "balance", "spirit", "mana", "comfort"], True, 2, 12))
+        (["hp", "balance"], False, False, ["hp", "balance", "spirit", "mana"], True, 2, 12))
 def _():
     w, c, h = FACTS["warrior"], FACTS["clementine"], FACTS["heavy"]
     rects = ls.plan(1920, 1080, w)["rects"]
-    return ([r["id"] for r in need.resource_rows(w, ls.SPEC)], "spells" in sum(ls.tabs(w), ()),
+    return ([r["id"] for r in need.resource_rows(w, ls.SPEC)], "spells" in ls.tabs(w),
             "favorites" in rects or "reminders" in rects, [r["id"] for r in need.resource_rows(c, ls.SPEC)],
-            "spells" in ls.tabs(c)[0], len(c["pools"]), len(h["pools"]))
+            "spells" in ls.tabs(c), len(c["pools"]), len(h["pools"]))
 
 
 def _rows_of(it):
@@ -174,12 +174,12 @@ def _rows_of(it):
     return len(rows)
 
 
-@S.case("nothing-cut", "section 16: on the four sizes every text stands whole in its own place (wrapped, not cut), "
+@S.case("nothing-cut", "section 16: on the five sizes every text stands whole in its own place (wrapped, not cut), "
         "every "
         "item is inside its block, two items of a block never overlap; the heavy names too", [])
 def _():
     out = []
-    for cid, w, h, got in FOUR:
+    for cid, w, h, got in SOME:
         for bid, (x, y, bw, bh) in got["rects"].items():
             its = ds_inner.items(bid, got, tr)
             for it in its:
@@ -198,31 +198,33 @@ def _():
     return out
 
 
-@S.case("fits-and-order", "section 7: the four sizes fit in height with a working area of the tabs of at least 112 "
-        "px; at "
-        "1024 the order of the right column: AC + Parameters, tabs, statuses + quick access, actions; blocks never "
-        "overlap",
-        ([], ["ac", "tabs", "statuses", "actions"], []))
+@S.case("fits-and-order", "section 7: the five sizes fit in height with a working area of the tabs of at least 112 "
+        "px; at 1024 (Q466) the middle column goes AC, statuses, actions, the right one tabs, quick access; blocks "
+        "never overlap", ([], ["ac", "statuses", "actions"], ["tabs", "quick"], []))
 def _():
-    bad = [(cid, w) for cid, w, h, got in FOUR if not got["fits"] or got["rects"]["tabs"][3] < 32 + 112]
+    bad = [(cid, w) for cid, w, h, got in SOME if not got["fits"] or got["rects"]["tabs"][3] < 32 + 112]
     r = ls.plan(1024, 700, FACTS["heavy"])["rects"]
-    order = sorted(("ac", "tabs", "statuses", "actions"), key=lambda b: r[b][1])
+    cols = [sorted(ids, key=lambda b: r[b][1]) if len({r[b][0] for b in ids}) == 1 else "apart"
+            for ids in (("actions", "statuses", "ac"), ("quick", "tabs"))]
     cross = []
-    for cid, w, h, got in ALL + FOUR:
+    for cid, w, h, got in ALL + SOME:
         rs = sorted(got["rects"].items())
         for n, (a, (ax, ay, aw, ah)) in enumerate(rs):
             for b, (bx, by, bw, bh) in rs[n + 1:]:
                 if ax < bx + bw and bx < ax + aw and ay < by + bh and by < ay + ah:
                     cross.append((cid, w, a, b))
-    return bad, order, cross
+    return bad, cols[0], cols[1], cross
 
 
 @S.case("squeeze-order", "principle 3: short of height the gaps shrink first, then the secondary blocks fold into "
-        "counters; the press targets never go below 24 px", (["normal", "gaps", "more"], True, "normal", "more"))
+        "counters; the press targets never go below 24 px; what folds goes one after another (the heavy character at "
+        "1024x700 with the first-run line: the last step)",
+        (["normal", "gaps", "more", "last"], True, True, "normal", "last"))
 def _():
     steps = [q["id"] for q in ls.SPEC["squeeze"]]
     small = [ls.sizes(q)[k] for q in ls.SPEC["squeeze"] for k in ("row", "button", "quick", "square", "main")]
-    return (steps, min(small) >= 24, ls.plan(1366, 768, FACTS["heavy"])["squeeze"],
+    folds = [set(q["fold"]) for q in ls.SPEC["squeeze"]]
+    return (steps, min(small) >= 24, all(a <= b for a, b in zip(folds, folds[1:])), ls.plan(1366, 768, FACTS["heavy"])["squeeze"],
             ls.plan(1024, 700, FACTS["heavy"])["squeeze"])
 
 

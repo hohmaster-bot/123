@@ -1,14 +1,16 @@
-"""The layout spec of the new Fullscreen mode (package 65, UI/DESIGN_SYSTEM.md sections 6, 7): pure data + arithmetic.
+"""The layout spec of the new Fullscreen mode (packages 65 and 66, UI/DESIGN_SYSTEM.md sections 6, 7 with the owner's
+changes in UI/DESIGN_DECISIONS_2026-12-15.md): pure data + arithmetic.
 
 The numbers live in wp/ui/data/layout_spec.json: per block the title (an i18n key), the minimal and preferred width, the
 stretch, the order and the visibility rule; the breakpoints of section 7; the sizes of section 12.3. This module answers
 "which blocks, where, how big" for ANY window size and ANY character (facts of wp/ui/layout_facts.py). No Qt here.
 
-NOT wired into the window: package 65 only draws wireframes from it (tools/ds_wireframes.py); the window is rebuilt in
+NOT wired into the window: the packages only draw wireframes from it (tools/ds_wireframes.py); the window is rebuilt in
 stage 4, after the owner has seen the pictures.
 
 plan(width, height, facts) -> {"breakpoint", "squeeze", "rects": {block: (x, y, w, h)}, "columns": ((x, w), ...),
-"fits": bool, "ctx": the plan itself for wp/ui/layout_need.py}. When the working area of the tabs would get lower than
+"stats": the form of the abilities, "state": "header" or "strip" (where OT, pain, morale and load stand), "switch":
+((block ids, the shown one), ...), "fits": bool, "ctx": the plan itself for wp/ui/layout_need.py}. When the working area of the tabs would get lower than
 its minimum, the plan squeezes in the order of principle 3: the gaps first, then the secondary things fold into
 counters ("squeeze" in the data)."""
 import io
@@ -51,11 +53,9 @@ def shown(bid, facts, squeeze=None, spec=SPEC):
 
 
 def tabs(facts, spec=SPEC):
-    """(tabs of the row, tabs under "More") for a character: a tab without data (no spells) is not shown."""
-    ids = [t for t in spec["tab_order"] if t not in spec["tab_show"] or facts.get(spec["tab_show"][t])]
-    n = spec["tabs_pinned"]
-    pinned = [t for t in spec["tab_order"][:n] if t in ids]
-    return tuple(pinned), tuple(t for t in ids if t not in pinned)
+    """The tabs of a character in their order: a tab without data (no spells) is not there. How many stand in the row
+    and how many under "More" is a question of the width (layout_need.tab_row)."""
+    return tuple(t for t in spec["tab_order"] if t not in spec["tab_show"] or facts.get(spec["tab_show"][t]))
 
 
 def sizes(squeeze, spec=SPEC):
@@ -87,19 +87,41 @@ def share(total, parts):
     return out
 
 
+def column(room, parts):
+    """The heights of a column: parts = ((least, wanted, grow rank), ...). Everybody gets the least, then the lists up
+    to what they want (from the top), then the rest goes to the highest rank; without a rank to the last one."""
+    out = [p[0] for p in parts]
+    free = max(0, room - sum(out))
+    for i, (least, want, _rank) in enumerate(parts):
+        more = min(free, max(0, want - least))
+        out[i], free = out[i] + more, free - more
+    top = max(p[2] for p in parts)
+    live = [i for i, p in enumerate(parts) if p[2] == top] if top else [len(parts) - 1]
+    for n, i in enumerate(live):
+        out[i] += free // len(live) + (free % len(live) if n == len(live) - 1 else 0)
+    return out
+
+
 class _Plan(object):
     def __init__(self, bp, squeeze, facts, spec, measure):
         self.bp, self.squeeze, self.facts, self.spec, self.measure = bp, squeeze, facts, spec, measure
         self.s = sizes(squeeze, spec)
-        self.rects, self.columns = {}, []
+        self.rects, self.columns, self.switches = {}, [], []
+        self.stats = self.state = ""
 
     # ---------------------------------------------------------------- the tree
     def kids(self, node):
         """(direction, children that are shown) of a node; a block has no children."""
         if isinstance(node, str):
             return "", ()
+        if "switch" in node:                   # one place for two blocks: the picked one is drawn
+            return "col", (self.picked(node),)
         way = "row" if "row" in node else "col"
         return way, tuple(k for k in node[way] if self.there(k))
+
+    def picked(self, node):
+        want = self.facts.get("switch_pick")
+        return want if want in node["switch"] else node["switch"][0]
 
     def there(self, node):
         if isinstance(node, str):
@@ -133,11 +155,19 @@ class _Plan(object):
             return max(self.height(k, kw) for k, kw in zip(kids, self.widths(kids, w)))
         return sum(self.height(k, w) for k in kids) + self.s["gap"] * (len(kids) - 1)
 
+    def want(self, node, w):
+        """The height at which nothing of the node scrolls (a list block: all its rows)."""
+        if isinstance(node, str):
+            return need.wanted(node, w, self)
+        way, kids = self.kids(node)
+        if way == "row":
+            return max(self.want(k, kw) for k, kw in zip(kids, self.widths(kids, w)))
+        return sum(self.want(k, w) for k in kids) + self.s["gap"] * (len(kids) - 1)
+
     def grow(self, node):
         way, kids = self.kids(node)
         if not way:
-            b = self.spec["blocks"][node]
-            return b.get("grow", 0) if self.facts.get(b.get("grow_if", ""), True) else 0
+            return self.spec["blocks"][node].get("grow", 0)
         return max(self.grow(k) for k in kids)
 
     def put(self, node, x, y, w, h):
@@ -145,15 +175,15 @@ class _Plan(object):
         if not way:
             self.rects[node] = (x, y, w, h)
             return
+        if "switch" in node:
+            self.switches.append((tuple(node["switch"]), kids[0]))
         if way == "row":
             for k, kw in zip(kids, self.widths(kids, w)):
                 self.put(k, x, y, kw, h)
                 x += kw + self.s["gap"]
             return
-        ranks = [self.grow(k) for k in kids]
-        top = max(ranks)
-        hs = share(h - self.s["gap"] * (len(kids) - 1),
-                   [(self.height(k, w), 1 if r == top else 0) for k, r in zip(kids, ranks)])
+        hs = column(h - self.s["gap"] * (len(kids) - 1),
+                    [(self.height(k, w), self.want(k, w), self.grow(k)) for k in kids])
         for k, kh in zip(kids, hs):
             self.put(k, x, y, w, kh)
             y += kh + self.s["gap"]
@@ -161,22 +191,27 @@ class _Plan(object):
     def run(self, width, height):
         s, body = self.s, self.bp["body"]
         x, w = s["outer"], width - 2 * s["outer"]
-        head, strip = need.height("header", w, self), need.height("strip", w, self)
-        top = s["menu"]
+        self.stats, self.state = need.header_plan(w, self)
+        head, top = need.height("header", w, self), s["menu"]
         self.rects["header"] = (x, top, w, head)
         y = top + head + s["gap"]
-        h = height - y - strip - s["gap"] - s["outer"]
+        low = height - s["outer"]
+        for bid in ("strip", "hint"):           # from the bottom up; the strip only when the header has no room
+            if self.state == "strip" if bid == "strip" else self.there(bid):
+                bh = need.height(bid, w, self)
+                self.rects[bid] = (x, low - bh, w, bh)
+                low -= bh + s["gap"]
+        h = low - y
         kids = self.kids(body)[1]
         at = x
         for kw in self.widths(kids, w):
             self.columns.append((at, kw))
             at += kw + s["gap"]
         self.put(body, x, y, w, h)
-        self.rects["strip"] = (x, height - s["outer"] - strip, w, strip)
-        fits_w = self.min_w(body) <= w and max(need.min_width("header", self), need.min_width("strip", self)) <= w
+        fits_w = self.min_w(body) <= w and need.min_width("header", self) <= w
         return {"breakpoint": self.bp["id"], "squeeze": self.squeeze["id"], "rects": self.rects, "sizes": s,
                 "columns": tuple(self.columns), "width": width, "height": height, "fold": tuple(self.squeeze["fold"]),
-                "stats": need.stats_mode(w, self), "fits": fits_w and self.height(body, w) <= h,
+                "stats": self.stats, "state": self.state, "switch": tuple(self.switches), "fits": fits_w and self.height(body, w) <= h,
                 "min_w": self.min_w(body), "body": (y, h), "ctx": self}
 
 

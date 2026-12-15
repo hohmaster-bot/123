@@ -1,4 +1,4 @@
-"""Package 65: what stands INSIDE the blocks of the wireframes (tools/ds_wireframes.py), as plain rectangles.
+"""Packages 65 and 66: what stands INSIDE the blocks of the wireframes (tools/ds_wireframes.py), as plain rectangles.
 
 items(block, got, tr) -> [dict(x, y, w, h, kind, text, px, align, lines)] for a plan of wp/ui/layout_spec.py, in window
 coordinates; every text wraps inside its own rectangle, so a test can prove that nothing is cut and nothing overlaps
@@ -41,10 +41,10 @@ class Box(object):
     def tag(self):
         return "%d%s%d" % (self.w, PX, self.h)
 
-    def rows(self, items, y, heights, paint, counter=True):
+    def rows(self, items, y, heights, paint, counter=True, bottom=0):
         """A list that scrolls inside when it is longer than its room (section 7): whole rows + a counter (or the count
-        already stands in the title line)."""
-        bottom = self.y + self.h - self.s["pad"]
+        already stands in the title line). Returns the lower edge of the list."""
+        bottom = bottom or self.y + self.h - self.s["pad"]
         n = need.scroll(heights, bottom - y)
         if n < len(items) and counter:
             n = need.scroll(heights, bottom - y - self.s["line"])
@@ -54,29 +54,39 @@ class Box(object):
         if n < len(items) and counter:
             self.add(self.left, bottom - self.s["line"], self.right - self.left, self.s["line"], "muted",
                      self.tr("layout.scroll", n=n, all=len(items)), self.s["caption"])
-        return n
+            return bottom
+        return y
 
 
 def header(b):
-    s, f, mode = b.s, b.f, b.got["stats"]
-    y, p = b.y + s["pad"] // 2, b.p
+    """Portrait, the name block, the six abilities right after it, the experience bar (takes the rest), the button."""
+    s, f, mode, p = b.s, b.f, b.got["stats"], b.p
+    y = b.y + s["pad"] // 2
     side = 2 * s["head"]
     b.add(b.left, y, side, side, "cell")
-    sheet = b.width(b.tr("layout.sheet_button"), s["body"]) + 2 * s["pad"]
-    sw, xp = need.stats_width(mode, p), s["xp_w"]
-    x2 = b.right - sheet
-    b.add(x2, y + 6, sheet, s["main"], "button", b.tr("layout.sheet_button"), s["body"], "center")
-    x1 = x2 - s["gap"] - xp
-    b.add(x1, y, xp, s["head"], "text", b.tr("layout.xp", have=f["xp"][0], next=f["xp"][1]), s["caption"])
-    b.add(x1, y + s["head"], xp, 8, "tube")
-    x0 = x1 - s["gap"] - sw
-    stats(b, x0, y, sw, mode)
-    nx = b.left + side + s["gap"]
-    nw = x0 - s["gap"] - nx
+    nx, nw = b.left + side + s["gap"], need.name_width(b.w, p)
     n = need.lines(f["name"], s["label"], nw, p.measure)
     b.add(nx, y, nw, n * s["name_line"], "title", f["name"], s["label"])
-    who = " \u00b7 ".join(x for x in (f["class"], "%s %s" % (b.tr("layout.level_word"), f["level"]), f["race"]) if x)
-    b.add(nx, y + n * s["name_line"], nw, s["line"], "muted", who, s["caption"])
+    at = y + n * s["name_line"]
+    low = need.lines(need.who(p), s["caption"], nw, p.measure) * s["line"]
+    b.add(nx, at, nw, low, "muted", need.who(p), s["caption"])
+    if b.got["state"] == "header":
+        state(b, nx, at + low, s["press"])
+    x0, sw = nx + nw + s["gap"], need.stats_width(mode, p)
+    stats(b, x0, y, sw, mode)
+    sheet = need.sheet_button(p)
+    x2, x1 = b.right - sheet, x0 + sw + s["gap"]
+    b.add(x2, y + 6, sheet, s["main"], "button", b.tr("layout.sheet_button"), s["body"], "center")
+    xp = x2 - s["gap"] - x1
+    b.add(x1, y, xp, s["head"], "text", b.tr("layout.xp", have=f["xp"][0], next=f["xp"][1]), s["caption"])
+    b.add(x1, y + s["head"], xp, 8, "tube")
+
+
+def state(b, x, y, h):
+    """OT, pain, morale, load: the line under the name, or the bottom strip (one place per window size)."""
+    for text, w in zip(need.state_texts(b.p), need.state_widths(b.p)):
+        b.add(x, y, w, h, "text", text, b.s["body"])
+        x += w + b.s["inner"]
 
 
 def stats(b, x, y, w, mode):
@@ -105,14 +115,28 @@ def resources(b):
         nw = b.width(cur, px) + 4
         b.add(b.left, y, b.right - b.left - nw - 4, line, "text", tr(r["title"]), s["label"])
         b.add(b.right - nw, y, nw, line, "number", cur, px, "right")
-        if r["id"] in ("spirit", "comfort"):                 # a thin flask with the buttons beside it
+        if r["id"] in ("spirit", "rerolls"):                 # a thin flask with the buttons beside it
             thin(b, y + line)
         else:
             b.add(b.left, y + line + 2, b.right - b.left, 20 if big else 14, "tube")
             buttons(b, y + line + 2 + (20 if big else 14) + 4, r["buttons"])
         y += r["height"] + s["inner"]
     hs = [need.pool_height(n, b.w, b.p) for n, _c, _m in f["pools"]]
-    b.rows(f["pools"], y, hs, lambda it, at, h: pool(b, it, at, h))
+    group, high = need.account(b.w, b.p)
+    low = b.y + b.h - s["pad"] - high
+    end = b.rows(f["pools"], y, hs, lambda it, at, h: pool(b, it, at, h), bottom=low)
+    account(b, group, min(low, end))
+
+
+def account(b, group, y):
+    """The second group: a line, its title, the plain numbers; the player's own counter is an example (not built)."""
+    s = b.s
+    b.add(b.left, y + s["inner"] // 2, b.right - b.left, s["sep"], "tube")
+    if "account" not in b.got["fold"]:
+        b.add(b.left, y + s["sep"] + s["inner"] // 2 + 2, b.right - b.left, s["line"], "muted",
+              b.tr(b.p.spec["account"]["title"]), s["caption"])
+    for x, gy, w, text, kind in group:
+        b.add(b.left + x, y + gy, w, s["press"] - 2, kind, text, s["body"])
 
 
 def thin(b, y):
@@ -141,7 +165,7 @@ def pool(b, it, y, h):
 
 def grid(b, title, note, labels, values):
     s = b.s
-    y = b.head(title, note) + s["inner"]
+    y = (switch(b, note) if any(b.bid in ids for ids, _on in b.got["switch"]) else b.head(title, note)) + s["inner"]
     cw = (b.right - b.left - 2 * s["inner"]) // 3
     for i, (label, value) in enumerate(zip(labels, values)):
         row, col = divmod(i, 3)
@@ -149,6 +173,20 @@ def grid(b, title, note, labels, values):
         b.add(cx, cy, cw, s["cell_h"], "cell")
         b.add(cx + 1, cy + 3, cw - 2, 16, "muted", label, s["caption"], "center")
         b.add(cx + 2, cy + 24, cw - 4, 32, "number", value, s["number"], "center")
+
+
+def switch(b, note):
+    """One place for two blocks (the owner, Q466): their names are two buttons, the shown one is pressed."""
+    x, y, s = b.left, b.y + b.s["pad"], b.s
+    for ids, on in b.got["switch"]:
+        for bid in ids:
+            text = b.tr("layout.block." + bid)
+            w = b.width(text, s["body"]) + 2 * s["inner"]
+            b.add(x, y - 2, w, s["press"], "main" if bid == on else "button", text, s["body"], "center")
+            x += w + s["sep"]
+    if note:
+        b.add(x + s["inner"], y, b.right - x - s["inner"], s["head"], "muted", note, s["caption"], "right")
+    return y + s["head"]
 
 
 def ac(b):
@@ -163,33 +201,23 @@ def params(b):
 
 
 def statuses(b):
-    s, f, tr = b.s, b.f, b.tr
-    x, y = b.left, b.y + s["pad"]
-    if b.got["fold"]:              # principle 3: the filters become one button, the secondary blocks become counters
-        texts = [tr("layout.status.short", n=len(f["statuses"])), "+"]
-        texts += ["%s %d" % (tr("layout.short." + k), n) for k, n in (
-            ("favorites", len(f["favorites"])), ("reminders", f["reminders"])) if n]
-    else:
-        title = tr("layout.block.statuses")
-        tw = b.width(title, s["label"]) + 8
-        b.add(x, y, tw, s["row"], "title", title, s["label"])
-        x += tw + s["inner"]
-        texts = [tr(k) for k in b.p.spec["status_filters"]]
-    for t in texts:
-        w = max(24, b.width(t, s["body"]) + 2 * s["inner"])
-        b.add(x, y, w, s["row"], "button", t, s["body"], "center")
-        x += w + 4
-    y += s["row"] + s["inner"]
+    s, f = b.s, b.f
+    y = b.y + s["pad"]
+    head, high = need.status_head(b.w, b.p)
+    for x, hy, w, kind, text in head:
+        b.add(b.left + x, y + hy, w, s["row"], kind, text, s["label"] if kind == "title" else s["body"],
+              "left" if kind == "title" else "center")
+    y += high + s["inner"]
     if not f["statuses"]:
-        b.add(b.left, y, b.right - b.left, 24, "muted", tr("layout.status.empty"), s["body"])
+        b.add(b.left, y, b.right - b.left, s["empty_row"], "muted", b.tr("layout.status.empty"), s["body"])
         return
     hs = [need.status_height(n, b.w, b.p) for n, _on in f["statuses"]]
-    b.rows(f["statuses"], y, hs, lambda it, at, h: status(b, it, at, h), not b.got["fold"])
+    b.rows(f["statuses"], y, hs, lambda it, at, h: status(b, it, at, h), "filters" not in b.got["fold"])
 
 
 def status(b, it, y, h):
     name, on = it
-    b.add(b.left, y, b.right - b.left - b.s["status_tail"], h - 4, "text", ("\u25cf " if on else "\u25cb ") + name,
+    b.add(b.left, y, b.right - b.left - b.s["status_tail"], h - 4, "text", need.MARKS[bool(on)] + name,
           b.s["body"])
     b.add(b.right - 70, y, 70, 24, "button", b.tr("layout.status.end" if on else "layout.status.on"), b.s["caption"],
           "center")
@@ -222,16 +250,14 @@ def reminders(b):
 
 def tabs(b):
     s, tr = b.s, b.tr
-    pinned, more = ls.tabs(b.f, b.p.spec)
-    x, y = b.x + 4, b.y + 2
-    mw = b.width(tr("layout.block.more") + " \u25be", s["body"]) + 2 * s["inner"]
-    for t in pinned:
-        w = b.width(tr("tab." + t), s["body"]) + 2 * s["inner"]
-        if x + w > b.x + b.w - mw - 8:
-            break
-        b.add(x, y, w, s["tab"] - 4, "tab", tr("tab." + t), s["body"], "center")
-        x += w + 4
-    b.add(x, y, mw, s["tab"] - 4, "tab", tr("layout.block.more") + " \u25be", s["body"], "center")
+    shown, more = need.tab_row(ls.tabs(b.f, b.p.spec), b.w, b.p)
+    x, y = b.x + s["frame"], b.y + 2
+    row = [(need.tab_width(t, b.p), tr("tab." + t)) for t in shown]
+    if more:
+        row.append((need.more_width(b.p), tr("layout.block.more") + " \u25be"))
+    for w, text in row:
+        b.add(x, y, w, s["tab"] - 4, "tab", text, s["body"], "center")
+        x += w + s["tab_gap"]
     top = b.y + s["tab"] + 2
     b.add(b.x + 4, top, b.w - 8, b.y + b.h - top - 4, "work")
     if b.p.bp.get("two_tabs"):
@@ -247,14 +273,20 @@ def actions(b):
 
 
 def strip(b):
-    s, keys = b.s, b.p.spec["strip_cells"]
-    w = (b.w - 2 * s["pad"] - 100) // len(keys)
-    for i, k in enumerate(keys):
-        b.add(b.left + i * w, b.y + 4, w - 8, s["row"] - 8, "text", "%s %s" % (b.tr(k), b.f["numbers"][k]), s["body"])
+    state(b, b.left, b.y + 2, b.s["press"])
+
+
+def hint(b):
+    """The first-run line over the bottom edge: gone after "Understood!" (the owner, Q462)."""
+    s, bw = b.s, need.hint_button(b.p) - 2 * b.s["pad"] - b.s["gap"]
+    b.add(b.left, b.y + 2, b.right - b.left - bw - s["gap"], b.h - 4, "text", b.tr(b.f["hint"]), s["body"])
+    b.add(b.right - bw, b.y + (b.h - s["button"]) // 2, bw, s["button"], "button", b.tr("hint.understood"), s["body"],
+          "center")
 
 
 PAINT = {"header": header, "resources": resources, "ac": ac, "params": params, "statuses": statuses, "quick": quick,
-         "favorites": favorites, "reminders": reminders, "tabs": tabs, "actions": actions, "strip": strip}
+         "favorites": favorites, "reminders": reminders, "tabs": tabs, "actions": actions, "hint": hint,
+         "strip": strip}
 
 
 def items(bid, got, tr):

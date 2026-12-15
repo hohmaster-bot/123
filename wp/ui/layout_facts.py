@@ -1,8 +1,8 @@
-"""What the layout of the new screens needs to know about a character (package 65, UI/DESIGN_SYSTEM.md principle 10).
+"""What the layout of the new screens needs to know about a character (packages 65 and 66, UI/DESIGN_SYSTEM.md principle 10).
 
 facts(session) -> plain numbers and names read from the same views the window blocks read. No character, class, race or
 module is named here: a block is shown because its data is not empty (wp/ui/layout_spec.py, "show"). No Qt. Not wired
-into the window yet (package 65 builds only the spec and the wireframes)."""
+into the window yet (only the spec and the wireframes are built)."""
 from wp.app import attack_rows
 from wp.ui import params_logic as pl
 
@@ -10,6 +10,7 @@ ABILITIES = ("str", "dex", "con", "int", "wis", "cha")       # the fixed order o
 RACE, CLASS = "race:", "class:"
 YOU = "5"
 GRID = (("1", "2", "3"), ("4", YOU, "6"), ("7", "8", "9"))
+HINT = "first_run"                                           # the first-run line of the window
 PARAMS = ("attack_melee", "attack_ranged", "initiative", "cmb", "cmd", "fort", "ref", "will")
 
 
@@ -38,14 +39,16 @@ def facts(session):
     racials, class_abilities, feats = _feats(ch)
     attacks = attack_rows.rows(session)
     names = {i: n for i, n in _names(ch)}
+    rerolls = [(left, most) for *_source, left, most, _when in session.view("rerolls")]
     return {
         "name": ch.name, "class": sheet["class"].name if sheet["class"] else "", "race": ch.race_name,
         "level": sheet["level"], "xp": (xp["total"], xp["next_level_at"]), "can_level": bool(xp["can_level_up"]),
         "abilities": tuple((a,) + tuple(sheet["abilities"][a]) for a in ABILITIES),
         "hp": _pool(res["hp"]), "balance": _pool(res["balance"]), "spirit": _pool(res["spirit"]),
-        "mana": _pool(res["mana"]), "comfort": _pool(res["comfort"]),
+        "mana": _pool(res["mana"]), "account": {"comfort": res["comfort"]["current"], "training": ch.training, "attention": ch.attention},
+        "rerolls": (sum(a for a, _m in rerolls), sum(m for _a, m in rerolls)), "rerolls_max": sum(m for _a, m in rerolls),
         "balance_max": res["balance"]["max"], "spirit_max": res["spirit"]["max"], "mana_max": res["mana"]["max"],
-        "comfort_max": res["comfort"]["max"],
+        "hint": "hint." + HINT if session.hint_visible(HINT) else "",
         "pools": tuple((name, p["current"], p["max"]) for _pid, name, p, *_rest in res["pools"]),
         "statuses": tuple((s.name, s.active) for s in sorted(ch.statuses, key=lambda s: not s.active)),   # on first
         "favorites": tuple(names.get(i, i) for i in tuple(favs["statuses"]) + tuple(favs["abilities"])),
@@ -73,14 +76,15 @@ def _ac(defense):
 
 
 def _numbers(session, res, sheet, items):
-    """The texts of the Parameters block and of the bottom strip by their number id."""
+    """The texts of the Parameters block and of the state line by their number id (morale = the final scale: the typed
+    one and the effects on it)."""
     out = {"number." + n: pl.number_of(sheet, items, n)[0] for n in PARAMS}
     load = items["load"]
     out["number.load"] = "%s / %s" % (load["carried_l"], load["heavy_max_l"])
     combat = session.view("combat")
-    for nid, v in (("ot", res["ot"]), ("pain", res["pain"]), ("morale", combat["morale_scale"]),
+    for nid, v in (("ot", res["ot"]), ("pain", res["pain"]), ("morale", combat["morale"]["scale"]),
                    ("speed", sheet["speed"])):
-        out["number." + nid] = str(int(v))
+        out["number." + nid] = ("%+d" if nid == "morale" and v else "%d") % int(v)
     return out
 
 

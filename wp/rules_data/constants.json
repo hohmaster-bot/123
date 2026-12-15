@@ -183,7 +183,12 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/ui/sheet_window.py": {
+      "COLUMN_GAP": "px between the two columns of a section of the sheet (UI layout; package 66)",
+      "NAME_COLUMNS": "the names stand in two columns (UI layout; package 66)"
+    },
     "wp/ui/layout_need.py": {
+      "EDGE": "px round a text inside its box (UI geometry, not a rule; package 66)",
       "MEAN": "the estimated width of a letter as a part of the font size (UI geometry, not a rule; package 65)"
     },
     "wp/commands/journal.py": {

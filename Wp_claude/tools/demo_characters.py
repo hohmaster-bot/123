@@ -1,9 +1,12 @@
-"""Demo characters of the design packages (package 65, UI/DESIGN_SYSTEM.md principle 10): the three data cases of the
+"""Demo characters of the design packages (65, 66; UI/DESIGN_SYSTEM.md principle 10): the four data cases of the
 wireframes and of the interface inventory. Built ONLY through the normal commands from the shipped catalogs (no new
 rules, no file written; the texts are in demo_characters.json):
 - clementine(): the owner's character (tests/characters/clementine.json);
 - warrior(): a fighter without magic (class sample_fighter: no mana, no spells, no class pools);
-- heavy(): Clementine with 10 more pools (12), 12 more statuses (combat and long ones), long names.
+- heavy(): Clementine with 10 more pools (12), 12 more statuses (combat and long ones), long names, a thing that gives
+  a reroll;
+- swift(): the warrior with an own status "actions +2, reactions +2" (the ordinary effects actions_max and reactions of
+  RULES/combat.md): 5 actions and 3 reactions.
 CASES = ((id, builder), ...). Run: python Wp_claude/tools/demo_characters.py  (prints a short summary of each)."""
 import io
 import json
@@ -20,6 +23,7 @@ from wp.commands import dispatch  # noqa: E402
 from wp.core import effects as ef  # noqa: E402
 from wp.model import derived_view as dv  # noqa: E402
 from wp.model import factory  # noqa: E402
+from wp.model.character import Status  # noqa: E402
 from wp.storage import character_io as cio  # noqa: E402
 
 CLEM = os.path.join(ROOT, "Wp_claude", "tests", "characters", "clementine.json")
@@ -70,12 +74,24 @@ def warrior():
     return run.ch
 
 
+def swift():
+    d = data()["swift"]
+    run = _Run(warrior())
+    run("set_character_name", name=d["name"])
+    st = Status(d["status"], sid=d["sid"], duration=ef.TICKS, remaining=ROUNDS,
+                effects=tuple(ef.Effect(target, value) for target, value in d["effects"]))
+    run("add_entry", collection="statuses", record=st)               # a new status is on at once
+    return run.ch
+
+
 def heavy():
     d = data()["heavy"]
     run = _Run(clementine())
     run("set_character_name", name=d["name"])
     for i, name in enumerate(d["pools"]):
         run("add_pool", name=name, max=POOL_BASE + i, current=1 + i)
+    for kind, eid in d["take"]:
+        run("catalog_add", kind=kind, entry=entry(kind, eid))
     own = [s.sid for s in run.ch.statuses]           # Clementine's own statuses stay off
     for eid in d["statuses"]:
         run("catalog_add", kind="statuses", entry=entry("statuses", eid))
@@ -89,15 +105,15 @@ def heavy():
     return run.ch
 
 
-CASES = (("clementine", clementine), ("warrior", warrior), ("heavy", heavy))
+CASES = (("clementine", clementine), ("warrior", warrior), ("heavy", heavy), ("swift", swift))
 
 
 def main():
     for cid, make in CASES:
         ch = make()
-        print("%-10s pools %d, statuses %d (on %d), spells %d, mana max %d" % (
+        print("%-10s pools %d, statuses %d (on %d), spells %d, mana max %d, reactions %d" % (
             cid, len(ch.pools), len(ch.statuses), sum(1 for s in ch.statuses if s.active), len(ch.spells),
-            dv.mana_pool(ch).max))
+            dv.mana_pool(ch).max, dv.reactions(ch)))
     return 0
 
 
