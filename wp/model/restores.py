@@ -99,11 +99,20 @@ def one_shot(ch, status):
 
 def rest_hp(before, after):
     """HP a rest gave -> floor(gain * rest_regen_multiplier) + rest_regen_bonus, never above the max."""
-    from wp.model import switches as sw
-    rs = after.rules_settings
     gain = after.hp_current - before.hp_current
-    pct = sw.value(after, "natural_regen_percent")       # package 36 rule switch: 100 = double
-    if gain <= 0 or (rs.rest_regen_multiplier == 1 and rs.rest_regen_bonus == 0 and not pct):
+    new_gain = rest_gain(after, gain)
+    if new_gain == gain:
         return after
-    new_gain = int(math.floor(sw.percent(gain, pct) * Fraction(str(rs.rest_regen_multiplier)))) + int(rs.rest_regen_bonus)
-    return replace(after, hp_current=min(dv.hp_max(after), before.hp_current + max(0, new_gain)))
+    return replace(after, hp_current=min(dv.hp_max(after), before.hp_current + new_gain))
+
+
+def rest_gain(ch, gain):
+    """The HP a rest gives for a plain gain, with the character's rest rules (package 66: also the number of the
+    read-only sheet, so both read one rule)."""
+    from wp.model import switches as sw
+    rs = ch.rules_settings
+    pct = sw.value(ch, "natural_regen_percent")       # package 36 rule switch: 100 = double
+    if gain <= 0 or (rs.rest_regen_multiplier == 1 and rs.rest_regen_bonus == 0 and not pct):
+        return gain
+    return max(0, int(math.floor(sw.percent(gain, pct) * Fraction(str(rs.rest_regen_multiplier))))
+               + int(rs.rest_regen_bonus))

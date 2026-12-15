@@ -125,7 +125,8 @@ def defense(ch, session=None):
     from wp.model import screen_view as scr
     the_cells = ac_zones_view.cells(ch)
     return {"modes": ac_zones_view.modes(ch, the_cells), "cells": the_cells, "shield_side": scr.shield_side(ch),
-            "cell_lines": scr.cell_lines(ch), "cell_labels": {c: "ac_cell." + c for c in the_cells},
+            "cell_lines": scr.cell_lines(ch), "mode_cells": ac_zones_view.mode_cells(ch),
+            "cell_labels": {c: "ac_cell." + c for c in the_cells},
             "display": ac_zones_view.display(app), "defense": dfv.defense_view(ch),
             "abilities": pick_flags.abilities(ch),
             "settings": settings_view.list_settings(app, ch, group=DEFENSE_SETTINGS)}

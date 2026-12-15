@@ -45,6 +45,9 @@ def known(ch, number):
     from wp.model import ability_sources
     if number.startswith(ability_sources.PREFIX):    # package 62: one ability score
         return ability_sources.known(ch, number)
+    from wp.model import sheet_sources
+    if number.startswith(sheet_sources.PREFIX):      # package 66: the numbers of the read-only character sheet
+        return sheet_sources.known(ch, number)
     return number.startswith(sr.CONST)      # package 37: any name (an unknown one gives a warning, never a raise)
 
 
@@ -425,6 +428,11 @@ def view(ch, number):
     from wp.model import ability_sources
     if number.startswith(ability_sources.PREFIX):    # package 62: read-only, no manual rows
         total, rows = ability_sources.view(ch, number[len(ability_sources.PREFIX):])
+        return {"number": number, "total": int(total), "rows": tuple(rows), "target": "", "editable_target": False,
+                "effects_only": False}
+    from wp.model import sheet_sources
+    if number.startswith(sheet_sources.PREFIX):      # package 66: read-only, no manual rows
+        total, rows = sheet_sources.view(ch, number[len(sheet_sources.PREFIX):])
         return {"number": number, "total": int(total), "rows": tuple(rows), "target": "", "editable_target": False,
                 "effects_only": False}
     if number.startswith(sr.POOL):

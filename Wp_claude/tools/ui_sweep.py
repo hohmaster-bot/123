@@ -215,7 +215,7 @@ class Sweep(object):
         owners = {key_of(m): key for key, m in self.win.menus.items()}
         for key, act in sorted(self.win.actions.items()):
             menu = next((owners[key_of(m)] for m in self.win.menus.values() if act in m.actions()), "bar")
-            group = key.split(".")[0] if key.split(".")[0] in ("theme", "lang", "scale") else key
+            group = key.split(".")[0] if key.split(".")[0] in ("theme", "lang", "scale", "rule") else key
             self.add({"id": "menu:%s/%s" % (menu, group), "area": "menu:" + menu, "kind": "menu",
                       "label": clean(act.text()), "owner": "menus", "file": "wp/ui/menus.py"})
             skip = key in SKIP_ACTIONS or key.startswith("new_") or group != key

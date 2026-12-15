@@ -67,7 +67,7 @@ ENTRIES += [
          old='    return max(0, pn.total_pain(ch.pain, ch.hp_current) - stg.value(ch, "pain_reduction"))',
          new="    return max(0, pn.total_pain(ch.pain, ch.hp_current))", suites=M2,
          rule="owner (puppet): pain_reduction lowers the effective pain"),
-    dict(id="p36-regen-pct", file="wp/model/restores.py", old='    pct = sw.value(after, "natural_regen_percent")',
+    dict(id="p36-regen-pct", file="wp/model/restores.py", old='    pct = sw.value(ch, "natural_regen_percent")',
          new="    pct = 0", suites=M2, rule="owner (Ragmal): natural regeneration doubled"),
     dict(id="p36-negative-hp", file="wp/commands/combat_cmds.py", old="    new = _negative_hp(ch, new)\n",
          new="", suites=M2, rule="owner (Azana): HP below 0 gives the switch status, not dying"),

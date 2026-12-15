@@ -116,9 +116,9 @@
    "owner": "BottomStrip",
    "file": "wp/ui/bottom_strip.py",
    "frequency": "rare",
-   "target": "strip",
+   "target": "header",
    "duplicate": "load",
-   "note": ""
+   "note": "Строка под именем; полоса только если в шапке нет места"
   },
   {
    "id": "block:bottom_strip/BottomStrip.cells.morale",
@@ -128,9 +128,9 @@
    "owner": "BottomStrip",
    "file": "wp/ui/bottom_strip.py",
    "frequency": "rare",
-   "target": "strip",
+   "target": "header",
    "duplicate": "morale",
-   "note": ""
+   "note": "Итоговая мораль; щелчок меняет её"
   },
   {
    "id": "block:bottom_strip/BottomStrip.cells.ot",
@@ -140,9 +140,9 @@
    "owner": "BottomStrip",
    "file": "wp/ui/bottom_strip.py",
    "frequency": "rare",
-   "target": "strip",
+   "target": "header",
    "duplicate": "",
-   "note": ""
+   "note": "Строка под именем; полоса только если в шапке нет места"
   },
   {
    "id": "block:bottom_strip/BottomStrip.cells.pain",
@@ -152,9 +152,9 @@
    "owner": "BottomStrip",
    "file": "wp/ui/bottom_strip.py",
    "frequency": "rare",
-   "target": "strip",
+   "target": "header",
    "duplicate": "",
-   "note": ""
+   "note": "Строка под именем; полоса только если в шапке нет места"
   },
   {
    "id": "block:bottom_strip/BottomStrip.cells.speed",
@@ -164,9 +164,9 @@
    "owner": "BottomStrip",
    "file": "wp/ui/bottom_strip.py",
    "frequency": "rare",
-   "target": "strip",
+   "target": "params",
    "duplicate": "",
-   "note": ""
+   "note": "В Параметрах на месте нагрузки"
   },
   {
    "id": "block:bottom_strip/BottomStrip.journal_button",
@@ -176,9 +176,9 @@
    "owner": "BottomStrip",
    "file": "wp/ui/bottom_strip.py",
    "frequency": "rare",
-   "target": "strip",
+   "target": "gone",
    "duplicate": "journal",
-   "note": ""
+   "note": "Журнал остаётся вкладкой"
   },
   {
    "id": "block:bottom_strip/BottomStrip.strip_button",
@@ -217,18 +217,6 @@
    "note": "Рядом с полоской опыта"
   },
   {
-   "id": "block:experience_strip/ExperienceStrip.log_button",
-   "area": "block:experience_strip",
-   "label": "Журнал опыта",
-   "kind": "button",
-   "owner": "ExperienceStrip",
-   "file": "wp/ui/blocks.py",
-   "frequency": "rare",
-   "target": "",
-   "duplicate": "",
-   "note": "Кнопка всегда выключена: вопрос Q463"
-  },
-  {
    "id": "block:favorites/FavoritesBlock.button[*]",
    "area": "block:favorites",
    "label": "burning_gaze ★",
@@ -248,9 +236,9 @@
    "owner": "HintBar",
    "file": "wp/ui/window.py",
    "frequency": "rare",
-   "target": "",
+   "target": "hint",
    "duplicate": "",
-   "note": "Разовая подсказка над окном; в схеме 6.1 места нет: вопрос Q462"
+   "note": "Одна строка у нижнего края, уходит после «Понятно!» (ответ Q462)"
   },
   {
    "id": "block:identity/IdentityBlock.stats.cha",
@@ -404,9 +392,9 @@
    "owner": "ParametersBlock",
    "file": "wp/ui/screen_blocks.py",
    "frequency": "rare",
-   "target": "params",
+   "target": "header",
    "duplicate": "load",
-   "note": ""
+   "note": "В Параметрах вместо неё Скорость"
   },
   {
    "id": "block:parameters/ParametersBlock.cells.ref",
@@ -476,9 +464,9 @@
    "owner": "RerollsBlock",
    "file": "wp/ui/reroll_block.py",
    "frequency": "combat",
-   "target": "",
+   "target": "resources",
    "duplicate": "",
-   "note": "Блока «Перебросы» нет в схеме 6.1: вопрос Q461"
+   "note": "Обычный ресурс колонки, виден, когда перебросы есть (ответ Q461)"
   },
   {
    "id": "block:rerolls/RerollsBlock.widgets.*.use",
@@ -488,9 +476,9 @@
    "owner": "RerollsBlock",
    "file": "wp/ui/reroll_block.py",
    "frequency": "combat",
-   "target": "",
+   "target": "resources",
    "duplicate": "",
-   "note": "Блока «Перебросы» нет в схеме 6.1: вопрос Q461"
+   "note": "Обычный ресурс колонки, виден, когда перебросы есть (ответ Q461)"
   },
   {
    "id": "block:resources/MainWindow.note_marks.*",
@@ -550,7 +538,7 @@
    "frequency": "rare",
    "target": "resources",
    "duplicate": "adjust",
-   "note": "В списке 6.1 Комфорт не назван: вопрос Q464"
+   "note": "Группа «Учёт» внизу колонки (ответ Q464)"
   },
   {
    "id": "block:resources/comfort/Row.button_widgets.plus",
@@ -562,7 +550,7 @@
    "frequency": "rare",
    "target": "resources",
    "duplicate": "adjust",
-   "note": "В списке 6.1 Комфорт не назван: вопрос Q464"
+   "note": "Группа «Учёт» внизу колонки (ответ Q464)"
   },
   {
    "id": "block:resources/comfort/Row.tube",
@@ -574,7 +562,7 @@
    "frequency": "rare",
    "target": "resources",
    "duplicate": "adjust",
-   "note": "В списке 6.1 Комфорт не назван: вопрос Q464"
+   "note": "Группа «Учёт» внизу колонки (ответ Q464)"
   },
   {
    "id": "block:resources/hp/Row.button_widgets.heal",
@@ -1340,9 +1328,9 @@
    "owner": "menus",
    "file": "wp/ui/menus.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
-   "note": "6.1 называет каталоги вкладкой, сейчас это окно: вопрос Q458"
+   "note": "Окно (ответ Q458); ещё путь: «Ещё», когда вкладки не помещаются"
   },
   {
    "id": "menu:bar/top.settings",
@@ -1352,9 +1340,9 @@
    "owner": "menus",
    "file": "wp/ui/menus.py",
    "frequency": "setup",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
-   "note": "6.1 называет настройки вкладкой, раздел 11 окном: вопрос Q458"
+   "note": "Окно (ответ Q458); ещё путь: «Ещё», когда вкладки не помещаются"
   },
   {
    "id": "menu:character/choices",
@@ -1366,7 +1354,7 @@
    "frequency": "setup",
    "target": "menu",
    "duplicate": "choices",
-   "note": "Меню «Персонаж»: вопрос Q459"
+   "note": "Меню «Персонаж»"
   },
   {
    "id": "menu:character/class_card",
@@ -1378,7 +1366,7 @@
    "frequency": "editor",
    "target": "editor",
    "duplicate": "class_card",
-   "note": "Меню «Персонаж»: вопрос Q459"
+   "note": "Меню «Персонаж»"
   },
   {
    "id": "menu:character/exit",
@@ -1390,7 +1378,7 @@
    "frequency": "rare",
    "target": "menu",
    "duplicate": "",
-   "note": "Меню «Персонаж»: вопрос Q459"
+   "note": "Меню «Персонаж»"
   },
   {
    "id": "menu:character/hp_rolls",
@@ -1402,7 +1390,7 @@
    "frequency": "rare",
    "target": "menu",
    "duplicate": "hp_rolls",
-   "note": "Меню «Персонаж» в документе не названо: вопрос Q459"
+   "note": "Меню «Персонаж» остаётся (ответ Q459)"
   },
   {
    "id": "menu:character/new_character",
@@ -1414,7 +1402,7 @@
    "frequency": "rare",
    "target": "menu",
    "duplicate": "",
-   "note": "Меню «Персонаж»: вопрос Q459"
+   "note": "Меню «Персонаж»"
   },
   {
    "id": "menu:character/new_demo",
@@ -1426,7 +1414,7 @@
    "frequency": "rare",
    "target": "menu",
    "duplicate": "",
-   "note": "Меню «Персонаж»: вопрос Q459"
+   "note": "Меню «Персонаж»"
   },
   {
    "id": "menu:character/open",
@@ -1438,7 +1426,7 @@
    "frequency": "rare",
    "target": "menu",
    "duplicate": "",
-   "note": "Меню «Персонаж»: вопрос Q459"
+   "note": "Меню «Персонаж»"
   },
   {
    "id": "menu:character/records_editor",
@@ -1450,7 +1438,7 @@
    "frequency": "editor",
    "target": "editor",
    "duplicate": "",
-   "note": "Меню «Персонаж»: вопрос Q459. «Лист персонажа...» здесь РЕДАКТОР: имя совпадает с новым видом «Лист персонажа»"
+   "note": "Меню «Персонаж»; «Редактор листа...» переименован в пакете 66"
   },
   {
    "id": "menu:character/save",
@@ -1462,7 +1450,7 @@
    "frequency": "rare",
    "target": "menu",
    "duplicate": "",
-   "note": "Меню «Персонаж»: вопрос Q459"
+   "note": "Меню «Персонаж»"
   },
   {
    "id": "menu:character/save_as",
@@ -1474,19 +1462,19 @@
    "frequency": "rare",
    "target": "menu",
    "duplicate": "",
-   "note": "Меню «Персонаж»: вопрос Q459"
+   "note": "Меню «Персонаж»"
   },
   {
    "id": "menu:character/sheet_editor",
    "area": "menu:character",
-   "label": "Лист персонажа...",
+   "label": "Редактор листа...",
    "kind": "menu",
    "owner": "menus",
    "file": "wp/ui/menus.py",
    "frequency": "editor",
    "target": "editor",
    "duplicate": "",
-   "note": "Меню «Персонаж»: вопрос Q459. «Лист персонажа...» здесь РЕДАКТОР: имя совпадает с новым видом «Лист персонажа»"
+   "note": "Меню «Персонаж»; «Редактор листа...» переименован в пакете 66"
   },
   {
    "id": "menu:character/statuses",
@@ -1525,6 +1513,18 @@
    "note": ""
   },
   {
+   "id": "menu:rules/rule",
+   "area": "menu:rules",
+   "label": "Правила травм",
+   "kind": "menu",
+   "owner": "menus",
+   "file": "wp/ui/menus.py",
+   "frequency": "rare",
+   "target": "menu.rules",
+   "duplicate": "rules",
+   "note": "Список документов из wp/app/data/rule_links.json"
+  },
+  {
    "id": "menu:scale/scale",
    "area": "menu:scale",
    "label": "N %",
@@ -1535,6 +1535,18 @@
    "target": "settings.look",
    "duplicate": "scale",
    "note": ""
+  },
+  {
+   "id": "menu:view/character_sheet",
+   "area": "menu:view",
+   "label": "Лист персонажа",
+   "kind": "menu",
+   "owner": "menus",
+   "file": "wp/ui/menus.py",
+   "frequency": "rare",
+   "target": "sheet",
+   "duplicate": "",
+   "note": "Только чтение; клавиша F2"
   },
   {
    "id": "menu:view/editor",
@@ -1772,7 +1784,7 @@
    "owner": "_done",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -1784,7 +1796,7 @@
    "owner": "act",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -1796,7 +1808,7 @@
    "owner": "act",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -1808,7 +1820,7 @@
    "owner": "copy_code",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -1820,7 +1832,7 @@
    "owner": "edit",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -1832,7 +1844,7 @@
    "owner": "new_file",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -1844,7 +1856,7 @@
    "owner": "paste_code",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -2218,7 +2230,7 @@
    "frequency": "rare",
    "target": "actions",
    "duplicate": "",
-   "note": ""
+   "note": "Под одной кнопкой «Прочее ▾» (ответ Q465)"
   },
   {
    "id": "tab:combat/CombatBlock.buttons.mission",
@@ -2230,7 +2242,7 @@
    "frequency": "rare",
    "target": "actions",
    "duplicate": "",
-   "note": ""
+   "note": "Под одной кнопкой «Прочее ▾» (ответ Q465)"
   },
   {
    "id": "tab:combat/CombatBlock.buttons.zero",
@@ -2276,9 +2288,9 @@
    "owner": "CombatBlock",
    "file": "wp/ui/combat_tab.py",
    "frequency": "rare",
-   "target": "actions",
-   "duplicate": "",
-   "note": "Ссылка на документ правил"
+   "target": "menu.rules",
+   "duplicate": "rules",
+   "note": "Кнопка документа правил"
   },
   {
    "id": "tab:combat/CombatBlock.squares.*",
@@ -2324,9 +2336,9 @@
    "owner": "PressureRow",
    "file": "wp/ui/combat_pressure.py",
    "frequency": "combat",
-   "target": "actions",
+   "target": "header",
    "duplicate": "morale",
-   "note": ""
+   "note": "Щелчок по морали в шапке"
   },
   {
    "id": "tab:combat/PressureRow.buttons.plus",
@@ -2336,9 +2348,9 @@
    "owner": "PressureRow",
    "file": "wp/ui/combat_pressure.py",
    "frequency": "combat",
-   "target": "actions",
+   "target": "header",
    "duplicate": "morale",
-   "note": ""
+   "note": "Щелчок по морали в шапке"
   },
   {
    "id": "tab:combat/PressureRow.buttons.set",
@@ -2348,9 +2360,9 @@
    "owner": "PressureRow",
    "file": "wp/ui/combat_pressure.py",
    "frequency": "combat",
-   "target": "actions",
+   "target": "header",
    "duplicate": "morale",
-   "note": ""
+   "note": "Щелчок по морали в шапке"
   },
   {
    "id": "tab:doll/DollPage.buttons.put",
@@ -2648,9 +2660,9 @@
    "owner": "InjuriesPage",
    "file": "wp/ui/tab_pages.py",
    "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
+   "target": "menu.rules",
+   "duplicate": "rules",
+   "note": "Кнопка документа правил"
   },
   {
    "id": "tab:injuries/InjuriesPage.severity",
@@ -2888,9 +2900,9 @@
    "owner": "InventoryPage",
    "file": "wp/ui/tab_gear.py",
    "frequency": "rare",
-   "target": "tabs",
-   "duplicate": "",
-   "note": ""
+   "target": "menu.rules",
+   "duplicate": "rules",
+   "note": "Кнопка документа правил"
   },
   {
    "id": "tab:inventory/InventoryPage.table",
@@ -3851,6 +3863,18 @@
    "target": "actions",
    "duplicate": "ability_damage",
    "note": "Окно урона, лечения, урона характеристике: станет окном 10.3"
+  },
+  {
+   "id": "window:CharacterSheet/SheetRow.value",
+   "area": "window:CharacterSheet",
+   "label": "N / N (N)",
+   "kind": "click",
+   "owner": "SheetRow",
+   "file": "wp/ui/sheet_window.py",
+   "frequency": "rare",
+   "target": "sheet",
+   "duplicate": "",
+   "note": "Лист персонажа, только чтение: щелчок по числу открывает его источники"
   },
   {
    "id": "window:ChoicesDialog/ChoicesDialog.button[ОК]",
@@ -5132,7 +5156,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5144,7 +5168,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "spell_buy",
    "note": "Каталог"
   },
@@ -5156,7 +5180,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "class_card",
    "note": "Каталог"
   },
@@ -5168,7 +5192,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5180,7 +5204,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5192,7 +5216,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5204,7 +5228,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5216,7 +5240,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5228,7 +5252,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5240,7 +5264,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5252,7 +5276,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5264,7 +5288,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5276,7 +5300,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5288,7 +5312,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "editor",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5300,7 +5324,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5312,7 +5336,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5324,7 +5348,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5336,7 +5360,7 @@
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "menu",
    "duplicate": "",
    "note": "Каталог"
   },
@@ -5350,7 +5374,7 @@
    "frequency": "setup",
    "target": "settings.extra",
    "duplicate": "",
-   "note": "В разделе 11 не названо: вопрос Q460"
+   "note": "Ответ Q460"
   },
   {
    "id": "window:PageWindow:settings/SettingsPage.w.editor_mode",
@@ -5434,7 +5458,7 @@
    "frequency": "setup",
    "target": "settings.extra",
    "duplicate": "",
-   "note": "В разделе 11 не названо: вопрос Q460"
+   "note": "Ответ Q460"
   },
   {
    "id": "window:PageWindow:settings/SettingsPage.w.language",
@@ -5518,7 +5542,7 @@
    "frequency": "editor",
    "target": "settings.extra",
    "duplicate": "",
-   "note": "Числа правил; в разделе 11 не названы: вопрос Q460"
+   "note": "Числа правил (ответ Q460)"
   },
   {
    "id": "window:PageWindow:settings/SettingsPage.w.theme",
@@ -6310,7 +6334,7 @@
    "frequency": "editor",
    "target": "settings.extra",
    "duplicate": "",
-   "note": "Числа правил: вопрос Q460"
+   "note": "Числа правил (ответ Q460)"
   },
   {
    "id": "window:RulesDialog/RulesDialog.search",
@@ -6322,7 +6346,7 @@
    "frequency": "editor",
    "target": "settings.extra",
    "duplicate": "",
-   "note": "Числа правил: вопрос Q460"
+   "note": "Числа правил (ответ Q460)"
   },
   {
    "id": "window:RulesDialog/RulesDialog.set_button",
@@ -6334,7 +6358,7 @@
    "frequency": "editor",
    "target": "settings.extra",
    "duplicate": "",
-   "note": "Числа правил: вопрос Q460"
+   "note": "Числа правил (ответ Q460)"
   },
   {
    "id": "window:RulesDialog/RulesDialog.table",
@@ -6346,7 +6370,7 @@
    "frequency": "editor",
    "target": "settings.extra",
    "duplicate": "",
-   "note": "Числа правил: вопрос Q460"
+   "note": "Числа правил (ответ Q460)"
   },
   {
    "id": "window:RulesDialog/RulesDialog.value",
@@ -6358,7 +6382,7 @@
    "frequency": "editor",
    "target": "settings.extra",
    "duplicate": "",
-   "note": "Числа правил: вопрос Q460"
+   "note": "Числа правил (ответ Q460)"
   },
   {
    "id": "window:ShortRestDialog/ShortRestDialog.button[ОК]",
@@ -7689,8 +7713,8 @@
     "wp/ui/reroll_block.py"
    ],
    "frequency": "combat",
-   "target": "",
-   "note": "Перебросы: вопрос Q461"
+   "target": "resources",
+   "note": "Перебросы: ресурс колонки (ответ Q461)"
   },
   {
    "id": "return_action",
@@ -8215,8 +8239,8 @@
     "wp/ui/reroll_block.py"
    ],
    "frequency": "combat",
-   "target": "",
-   "note": "Перебросы: вопрос Q461"
+   "target": "resources",
+   "note": "Перебросы: ресурс колонки (ответ Q461)"
   },
   {
    "id": "sprout_seed",
@@ -8333,6 +8357,7 @@
  ],
  "windows": [
   "window:AmountDialog",
+  "window:CharacterSheet",
   "window:ChoicesDialog",
   "window:CircleDialog",
   "window:ClassMagicDialog",

@@ -1,14 +1,19 @@
 """The menu bar of the Classic window shell (package 32): Character (New demo character, Open, Save, Save as, Exit),
 View (Theme: the theme list + follow the system; Language RU / EN; Scale; Editor mode, package 34; "!" notes...
-without the editor mode, package 39), Help (show hints
-again).
+without the editor mode, package 39; package 66: the read-only character sheet, F2), Settings, Rules (package 66: the
+owner's rule documents of wp/app/data/rule_links.json, opened in the browser), Catalog, Help (show hints again).
 Every choice goes through the Session: character files through wp/app/files.py rules (window.files), app settings
 through session.settings(...). build(win) makes the actions once; retranslate(win, tr) renames them and rebuilds the
 theme list (own themes may appear)."""
 from PySide6.QtGui import QAction, QActionGroup
 
+from wp.app import rule_links as rl
+from wp.ui import rule_links_ui as rlu
+
 PERCENT = 100                          # the label of a scale: 1.25 -> "125 %"
 LANGS = ("ru", "en")
+SHEET_KEY = "F2"
+RULE = "rule."                         # the actions of the menu Rules: rule.0, rule.1 ... in the file order
 
 
 def _act(win, menu, key, slot, checkable=False):
@@ -40,6 +45,9 @@ def build(win):
     m.addSeparator()
     _act(win, m, "exit", win.close)
     v = win.menus["view"] = bar.addMenu("")
+    a = _act(win, v, "character_sheet", lambda: __import__("wp.ui.sheet_window", fromlist=["x"]).open_sheet(win))
+    a.setShortcut(SHEET_KEY)                                                    # package 66: the read-only sheet
+    v.addSeparator()
     win.menus["theme"] = v.addMenu("")
     win.theme_group = None
     win.menus["language"] = v.addMenu("")
@@ -64,8 +72,23 @@ def build(win):
         a.triggered.connect(lambda _=False, pg=page: __import__("wp.ui.page_window", fromlist=["x"]).open_page(win, pg))
         bar.addAction(a)
         win.actions["top." + key] = a
+        if key == "settings":
+            _rules_menu(win, bar)
     h = win.menus["help"] = bar.addMenu("")
     _act(win, h, "hints_reset", lambda: win.session_settings("hints_reset"))
+
+
+def _rules_menu(win, bar):
+    """Package 66 (owner answer 8): the menu Rules beside Settings: every link of the owner's list opens in the browser.
+    The titles are the owner's data; an empty list hides the menu. The buttons of the tabs keep working."""
+    m = win.menus["rules"] = bar.addMenu("")
+    m.setToolTipsVisible(True)
+    links = rl.load()
+    for i, link in enumerate(links):
+        a = _act(win, m, RULE + str(i), lambda _=False, u=link.url: rlu.open_url(u))
+        a.setText(link.title.replace("&", "&&"))
+        a.setProperty(rlu.URL, link.url)
+    m.menuAction().setVisible(bool(links))
 
 
 def _theme_menu(win, tr):
@@ -95,14 +118,15 @@ def _theme_menu(win, tr):
 
 
 def retranslate(win, tr):
-    for key in ("character", "view", "theme", "language", "scale", "help"):
+    for key in ("character", "view", "theme", "language", "scale", "rules", "help"):
         win.menus[key].setTitle(tr("menu." + key))
+    rlu.retranslate([a for key, a in win.actions.items() if key.startswith(RULE)], tr)
     win.actions["editor"].setChecked(bool(getattr(win.session, "editor_mode", False)))
     win.actions["top.settings"].setText(tr("menu.settings"))
     win.actions["top.catalog"].setText(tr("menu.catalog"))
     for key in ("new_character", "new_demo", "open", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
                 "layout_editor", "notes", "sheet_editor", "records_editor", "class_card", "hp_rolls", "choices",
-                "statuses"):
+                "statuses", "character_sheet"):
         win.actions[key].setText(tr("menu." + key))
     lang = win.session.setting("language")
     for lg in LANGS:
@@ -128,5 +152,6 @@ def update_enabled(win):
     win.actions["hp_rolls"].setEnabled(ch is not None)
     win.actions["choices"].setEnabled(ch is not None)
     win.actions["statuses"].setEnabled(ch is not None)             # package 56: the status window
+    win.actions["character_sheet"].setEnabled(ch is not None)      # package 66
     win.actions["save"].setEnabled(win.session.character is not None)
     win.actions["save_as"].setEnabled(win.session.character is not None)

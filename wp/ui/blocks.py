@@ -102,8 +102,8 @@ class Placeholder(Block):
 
 class ExperienceStrip(Block):
     """The glass bar (progress_pct), the total, the goal (always exp.level_cost, package 33), the "Level up" button
-    (enabled at can_level_up: asks "Raise the level?", then the hit-die roll, runs level_up and shows the reminders)
-    and the "Experience log" button (opens in a later step)."""
+    (enabled at can_level_up: asks "Raise the level?", then the hit-die roll, runs level_up and shows the
+    reminders). Package 66 (Q463): the always disabled "Experience log" button is gone."""
 
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
@@ -114,8 +114,6 @@ class ExperienceStrip(Block):
         self.total = QLabel()
         self.total.setObjectName("big")
         self.goal = QLabel()
-        self.log_button = QPushButton()
-        self.log_button.setEnabled(False)
         self.level_button = QPushButton()
         self.level_button.setEnabled(False)
         self.level_button.clicked.connect(self.level_up)
@@ -126,7 +124,6 @@ class ExperienceStrip(Block):
         self.box.addWidget(self.goal)
         self.box.addWidget(self.level_button)
         self.box.addWidget(self.hp_button)
-        self.box.addWidget(self.log_button)
         self.dialog = None
         self.session = None
         self._tr = None
@@ -135,7 +132,6 @@ class ExperienceStrip(Block):
     def retranslate(self, tr):
         super().retranslate(tr)
         self._tr = tr
-        self.log_button.setText(tr("xp.log"))
         self.level_button.setText(tr("levelup.button"))
         self.hp_button.setText(tr("hp_rolls.button"))
         self._show()

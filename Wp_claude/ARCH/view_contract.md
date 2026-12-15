@@ -169,7 +169,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `defense` and on the commands that refresh every panel
 - returns: map
-- window: ui/layout_facts.py, ui/screen_blocks.py
+- window: ui/layout_facts.py, ui/screen_blocks.py, ui/sheet_page.py
 - fields no window reads: `cell_lines`
 - `abilities`: tuple[]
 - `cell_labels`: map
@@ -211,6 +211,12 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `primary`: str
   - `secondary`: str
   - `slash`: tuple[str]
+- `mode_cells`: map
+  - `flank`: str
+  - `flat_footed`: str
+  - `front`: str
+  - `parry`: str
+  - `touch`: str
 - `modes`: map
   - `flank`: int
   - `flat_footed`: int
@@ -306,7 +312,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `items` and on the commands that refresh every panel
 - returns: map
-- window: ui/layout_facts.py, ui/screen_blocks.py, ui/tab_class.py, ui/tab_gear.py, ui/tab_training.py
+- window: ui/layout_facts.py, ui/screen_blocks.py, ui/sheet_page.py, ui/tab_class.py, ui/tab_gear.py, ui/tab_training.py
 - `base`: tuple[bool|int]
 - `doll`: map
   - `armor`: str
@@ -563,7 +569,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `notebook` and on the commands that refresh every panel
 - returns: map
-- window: ui/layout_facts.py, ui/tab_pages.py
+- window: ui/layout_facts.py, ui/sheet_page.py, ui/tab_pages.py
 - fields no window reads: `journal_notes`, `lenses`
 - `courts`: tuple[]
 - `drive_summary`: map
@@ -605,7 +611,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `resources` and on the commands that refresh every panel
 - returns: map
-- window: ui/layout_facts.py, ui/resources_block.py, ui/tab_pages.py
+- window: ui/layout_facts.py, ui/resources_block.py, ui/sheet_page.py, ui/tab_pages.py
 - fields no window reads: `flasks`
 - `actions`: map
   - `current`: int
@@ -757,8 +763,8 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: no
 - refreshes on its topic `sheet` and on the commands that refresh every panel
 - returns: map
-- window: ui/blocks.py, ui/layout_facts.py, ui/rest_dialog.py, ui/screen_blocks.py, ui/tab_abilities.py, ui/tab_pages2.py
-- fields no window reads: `bab_override`, `save_override`, `switches`
+- window: ui/blocks.py, ui/layout_facts.py, ui/rest_dialog.py, ui/screen_blocks.py, ui/sheet_page.py, ui/sheet_window.py, ui/tab_abilities.py, ui/tab_pages2.py
+- fields no window reads: `bab_override`, `save_override`
 - `abilities`: map
   - `cha`: tuple[int]
   - `con`: tuple[int]
@@ -853,7 +859,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `skills` and on the commands that refresh every panel
 - returns: tuple[tuple[int|str]]
-- window: ui/layout_facts.py, ui/tab_pages2.py
+- window: ui/layout_facts.py, ui/sheet_page.py, ui/tab_pages2.py
 - (each item: tuple[tuple[int|str]])
 - commands:
   - `activate_status(sid='', ticks=None)`
@@ -995,7 +1001,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `training` and on the commands that refresh every panel
 - returns: map
-- window: ui/blocks.py, ui/dialogs.py, ui/layout_facts.py, ui/tab_pages.py, ui/tab_pages2.py, ui/tab_training.py
+- window: ui/blocks.py, ui/dialogs.py, ui/layout_facts.py, ui/sheet_page.py, ui/tab_pages.py, ui/tab_pages2.py, ui/tab_training.py
 - `attention`: int
 - `base_slots`: int
 - `comfort`: map
