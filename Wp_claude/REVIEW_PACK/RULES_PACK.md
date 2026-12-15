@@ -1891,6 +1891,8 @@ Mechanism: ARCH/mechanisms.md#containers-and-requirements.
 - Разгрузка (Q384, the safest version): consumables, capacity "Base 10 L" (constant items.pouch_capacity_l; effects
   pouch_capacity add); over it or a non-consumable = a warning, never a block; its items are carried (they weigh).
   Tests: potions 3 x 2 L = 6 of 10; + a rope 5 L = 11 of 10, two warnings; a worn belt pouch_capacity +5 -> 15.
+- [OWNER, package 67] "Every item has a slot; no slot = a base bonus." Every armor of the catalog goes into the slot "armor"
+  («Броня»), a shield into the hands; every worn item is visible on the doll (check: doll_layout.unseen). Own items: Q482.
 - Кукла: one item per slot (swap takes the old one off); an item put into ANOTHER slot goes in with the warning
   "обычно носят в другом слоте" (warn, never block); the bonuses of a worn item count while it is worn (D-SRC2).
 - База: "занято X из Y" on the База tab (and the tower line "Башня: занято X из Y" on the База and Класс tabs,

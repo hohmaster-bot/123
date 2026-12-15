@@ -27,3 +27,14 @@
   fonts_optional) over the family; the base = the app setting font_size, small / large keep the theme ratio; the
   scale and the 11 px minimum apply after. build_qss / scaled take fonts=; the token font_numbers styles the numbers
   (QLabel#value, #big, #over_max). tube_gloss is a flat token too (the tube highlight).
+- [package 67, UI/DESIGN_ADDENDUM_1.md] Where the lines above differ, this one wins. `wp/theme/contrast.py`: WCAG with alpha
+  composited (a half-transparent background over black and white); the pairs, their limits (4.5 / 3) and the element
+  each makes unreadable are data (theme_schema.json "pairs"); a shipped theme must pass all (a test), an own theme is warned
+  with the NAME of the element. `vision.py`: protanopia / deuteranopia / tritanopia (Machado 2009) + CIEDE2000, the signs
+  beside the colours = theme_schema.json "marks". `system_contrast.py` + `wp/ui/look.py`: a Windows contrast theme replaces
+  every theme by the five system colours. The type scale 12 / 13 / 14 / 18 / 24 / 28 with line heights; font_small is gone;
+  min_font_px = 12 AFTER the scale. qss_template.json: spaces space_1 .. space_8 times the density (compact 0.75, normal 1,
+  roomy 1.25; app setting `density`), controls 28 / 32 px, min_target 24 (never times the density), the states and the three
+  kinds of buttons (`wp/ui/components.py`, `wp/ui/data/button_kinds.json`). No Lite plate yet: it must use overlay_opacity
+  (contrast.overlay_contrast checks the text on it). Tables: `tools/theme_check.py`; literal paddings: `tools/ui_spacing.py`
+  (a list only; stage 4 enforces); pictures and the size checks: `tools/ds_look_shots.py`.

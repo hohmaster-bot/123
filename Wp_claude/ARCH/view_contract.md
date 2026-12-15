@@ -612,7 +612,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - refreshes on its topic `resources` and on the commands that refresh every panel
 - returns: map
 - window: ui/layout_facts.py, ui/resources_block.py, ui/sheet_page.py, ui/tab_pages.py
-- fields no window reads: `flasks`
 - `actions`: map
   - `current`: int
   - `max`: int

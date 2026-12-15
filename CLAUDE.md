@@ -6,15 +6,15 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 66 (the owner's design system, `Wp_claude/UI/DESIGN_SYSTEM.md` = the source of truth for the look; where
-the owner's answers differ, `UI/DESIGN_DECISIONS_2026-12-15.md` wins; stages 0 and 1 done; Classic («Полноэкранный»)
-stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything v1.0): the layout spec (wp/ui/layout_spec.py +
-data/layout_spec.json, NOT wired into the window) and the wireframes corrected (`UI/WIREFRAMES.md`); the real read-only
-character sheet (wp/ui/sheet_window.py, sheet_page.py, F2); the menu «Правила»; the item tabs (`UI/TABS_INVENTORY.md`,
-wireframes only). A NEW button / window / command needs a row in `UI/inventory_rules.json` + tools/make_ui_inventory.py
-(test_p65a). Report: `Wp_claude/tests/PACKAGE66_REPORT.md`. Next: the owner's answers to Q468-Q481, then stage 2 (tokens,
-settings); statuses (Q457), sources that add resources (Q467), own counters (Q464), L1-L3 = separate packages. Update
-this block every package.
+Last package: 67 (the owner's design system, `Wp_claude/UI/DESIGN_SYSTEM.md` = the source of truth for the look; where they
+differ, `UI/DESIGN_DECISIONS_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 done; Classic («Полноэкранный»)
+stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything v1.0): tokens, contrast with the named element,
+colour-vision signs, density, text size, a Windows contrast theme, component states (wp/theme, wp/ui/components.py), the
+settings window by sections; the main window still has the OLD layout (layout_spec.py is not wired: stage 4). Sizes:
+`tools/ds_look_shots.py --check` (no text < 12 px, no control < 24, no cut word). A NEW button / window / command needs a row
+in `UI/inventory_rules.json` + tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE67_REPORT.md`. Next:
+the owner looks, then stage 3 (component gallery; not started on its own); statuses (Q457), sources that add resources
+(Q467), own counters (Q464), L1-L3 = separate packages. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

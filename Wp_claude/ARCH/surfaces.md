@@ -130,3 +130,9 @@ language (RU / EN, D4) and theme.
   pin, restore the default profile, the warnings; every change is layout_edit / profile_set / profile_reset; the
   window rebuilds its regions when the panels change (window.rebuild); in the editor mode the blocks get the
   block_border_edit border. Tests: ui/test_layout35.py (shots layout_editor_*).
+- Package 67 (design stage 2): the SETTINGS window = the sections on the left, the page on the right (wp/ui/tab_settings.py:
+  Внешний вид, Режимы, Лайт, Быстрый доступ, Значки и картинки, Язык, Дополнительно; the three not built ones say «Появится
+  позже»), the live preview (look_preview.py), the background picture moved there from the theme editor
+  (background_box.py). Every block measures itself with its border (blocks.fit_content, fresh) at every step of a small
+  window; a window too low scrolls down at the first step whose WIDTH fits. Numbers: wp/i18n/numbers.py (the minus sign).
+  Tests: storage/test_p67a.py, ui/test_p67b.py, ui/test_p67d.py.
