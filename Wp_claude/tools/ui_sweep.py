@@ -1,0 +1,317 @@
+"""The walk of the interface sweep (package 65): see ui_scan.py. Every block, tab, menu and window of one offscreen
+window with the heavy demo character; sweep() -> {"controls", "windows", "errors", "missed", "commands"}.
+Run: python Wp_claude/tools/ui_sweep.py  (prints every control)."""
+import os
+import sys
+import tempfile
+from dataclasses import replace
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+from ui_scan import (CLICK_CLASSES, QAPP, clean, commands, controls, dialog_classes, forms,  # noqa: E402
+                     key_of, known_texts, pump,
+                     questions, record, tops)
+from PySide6.QtCore import QTimer  # noqa: E402
+from PySide6.QtWidgets import QAbstractButton, QDialog, QMenu, QTableView  # noqa: E402
+import shiboken6  # noqa: E402
+
+import demo_characters as demo  # noqa: E402
+from wp.app.session import Session  # noqa: E402
+from wp.core.effects import Effect  # noqa: E402
+from wp.core.rerolls import Reroll  # noqa: E402
+from wp.storage import character_io as cio  # noqa: E402
+from wp.ui.window import MainWindow  # noqa: E402
+
+SKIP_ACTIONS = ("exit",)               # would end the sweep window
+CLOSE_MS = 50                          # a modal window left open is read and closed by this timer
+DEPTH = 2                              # a window opened from a window is read too, its buttons are not pressed
+
+
+class Sweep(object):
+    """One window with the heavy character; found = {id: record with count}."""
+
+    def __init__(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="wp_ui_scan_")
+        self.session = Session(os.path.join(self.tmp.name, "characters"), os.path.join(self.tmp.name, "settings"))
+        os.makedirs(self.session.characters_dir, exist_ok=True)
+        self.win = MainWindow(self.session, quiet=True, system_dark=True)
+        self.win.set_setting("language", "ru")
+        self.win.resize(1920, 1080)
+        self.win.show()
+        self.found, self.pressed, self.windows, self.errors = {}, set(), set(), []
+        cio.save(self.character(), os.path.join(self.session.characters_dir, "scan.json"))
+        self.own_buttons()
+        self.timer = QTimer()
+        self.timer.timeout.connect(self.modal)
+        self.timer.start(CLOSE_MS)
+        self.reload()
+
+    def modal(self):
+        """A window that waits for an answer (a file list, a text prompt): read, then closed by the timer."""
+        m = QAPP.activeModalWidget()
+        if isinstance(m, QDialog) and shiboken6.isValid(m):
+            area = "window:" + window_name(m)
+            self.scan(m, area)
+            self.windows.add(area)
+            m.reject()
+
+    def character(self):
+        """The heavy demo character in combat (its rows, squares and lists exist)."""
+        from wp.commands import dispatch
+        ch = dispatch(demo.heavy(), "start_combat").state
+        ch = dispatch(ch, "set_value", resource="hp", value=-1).state     # the "below 0" control (package 63)
+        for s in ch.statuses[:1]:
+            ch = dispatch(ch, "set_status_favorite", sid=s.sid, value=True).state
+        for kind, eid in (("spells", "haste"), ("feats", "empower_spell")):     # the spell menus need them
+            ch = dispatch(ch, "catalog_add", kind=kind, entry=demo.entry(kind, eid)).state
+        ch = dispatch(ch, "set_favorite", kind="feat", oid=ch.feats[0].fid, on=True).state
+        # shown only with such data: a reroll charge and a manual condition box (read by the sweep, never saved)
+        st = ch.statuses[0]
+        cond = Effect(target="ac", value=1, condition="manual:" + st.name)
+        return replace(ch, feats=(replace(ch.feats[0], rerolls=(Reroll("r1", "reroll", 1, 1, "manual"),)),)
+                       + ch.feats[1:], statuses=(replace(st, effects=st.effects + (cond,)),) + ch.statuses[1:])
+
+    def own_buttons(self):
+        """The player's own quick buttons (one in the grid, one under HP) and a "!" note on the resources block."""
+        for group in ("", "resource:hp"):
+            self.session.settings("quick_add", button={"label": "quick", "action": {"command": "tick", "params": {}},
+                                                       "group": group})
+        self.session.settings("note_add", target="resources", text="!")
+
+    def reload(self):
+        self.win.files.open_name("scan")
+        self.session.set_editor_mode(True)
+        pump()
+
+    def close(self):
+        self.timer.stop()
+        self.win.hide()
+        self.win.deleteLater()
+        pump()
+        self.tmp.cleanup()
+
+    def add(self, rec):
+        old = self.found.get(rec["id"])
+        if old is None:
+            self.found[rec["id"]] = dict(rec, count=1)
+        else:
+            old["count"] += 1
+        return rec["id"]
+
+    # ------------------------------------------------------------ reading
+    def scan(self, root, area, skip=()):
+        out = []
+        for w in controls(root, skip):
+            rec = record(w, area)
+            before = rec["id"] in self.found
+            self.add(rec)
+            if not before:
+                out.append((rec["id"], w))
+            if hasattr(w, "menu") and w.menu() is not None:
+                self.scan_menu(w.menu(), "popup:" + area.split(":", 1)[-1])
+        return out
+
+    def scan_menu(self, menu, area):
+        for a in menu.actions():
+            if a.isSeparator() or not a.text():
+                continue
+            label = clean(a.text())
+            self.add({"id": "%s/%s" % (area, label if label in known_texts() else "*"), "area": area, "kind": "menu",
+                      "label": label, "owner": "QMenu", "file": ""})
+
+    def press(self, cid, w, area, depth):
+        """Press one button once and read every window / popup menu that it opened."""
+        if cid in self.pressed or not shiboken6.isValid(w) or not w.isEnabled():
+            return
+        self.pressed.add(cid)
+        self.win.answer, self.win.answer_text, self.win.answer_path = False, "", ""
+        before = set(tops())
+        try:
+            w.click()
+        except Exception as e:  # noqa: BLE001 - a crash is a finding of the button sweep, the list goes on
+            self.errors.append("%s: %s" % (cid, e))
+        pump(1)
+        self.opened(before, area, depth)
+
+    def opened(self, before, area, depth):
+        for x in [x for k, x in tops().items() if k not in before]:
+            if not shiboken6.isValid(x):
+                continue
+            if isinstance(x, QMenu):
+                self.scan_menu(x, "popup:" + area.split(":", 1)[-1])
+                x.close()
+                continue
+            self.read_window(x, depth)
+
+    def read_window(self, dlg, depth):
+        """A dialog or page window: its controls, then (one level deeper) the windows its buttons open."""
+        area = "window:" + window_name(dlg)
+        new = self.scan(dlg, area)
+        self.windows.add(area)
+        if depth < DEPTH:
+            table = getattr(getattr(dlg, "page", dlg), "table", None)
+            if isinstance(table, QTableView) and table.model() is not None and table.model().rowCount():
+                table.selectRow(0)
+                pump(1)
+            for cid, w in new:
+                if isinstance(w, QAbstractButton) and clean(w.text()) not in self.ends():
+                    self.press(cid, w, area, depth + 1)
+        if shiboken6.isValid(dlg):
+            dlg.close()
+
+    def ends(self):
+        tr = self.win.tr
+        return {tr("dialog.ok"), tr("dialog.cancel")}
+
+    # ------------------------------------------------------------ the whole interface
+    def blocks(self):
+        """The main window blocks (the combat block holds the tab pages: read by tabs())."""
+        for bid, b in self.win.blocks.items():
+            if bid == "combat":
+                continue
+            new = self.scan(b, "block:" + bid)
+            for cid, w in new:
+                if isinstance(w, QAbstractButton) and bid != "tabs":
+                    self.press(cid, w, "block:" + bid, 0)
+                elif type(w).__name__ in CLICK_CLASSES:
+                    self.click_number(w, "block:" + bid)
+            self.reload()
+        self.scan(self.win.hint, "block:hint")
+
+    def click_number(self, w, area):
+        if type(w).__name__ in self.pressed:           # every clickable number of a class opens the same window
+            return
+        self.pressed.add(type(w).__name__)
+        before = set(tops())
+        if type(w).__name__ == "Cell":
+            w.on_click(w.nid)
+        elif type(w).__name__ == "Tube":
+            w.clicked.emit(getattr(w, "rid", "hp"))
+        else:
+            w.clicked.emit()
+        pump(1)
+        self.opened(before, area, 1)
+
+    def tabs(self):
+        tabs, stack = self.win.blocks["tabs"], self.win.blocks["combat"]
+        for tab in tabs.tabs:
+            self.reload()
+            tabs.select(tab)
+            pump()
+            page = stack.pages.get(tab, stack.page)
+            table = getattr(page, "table", None)
+            if isinstance(table, QTableView) and table.model().rowCount():
+                table.selectRow(0)
+                pump(1)
+            area = "tab:" + tab
+            for cid, w in self.scan(page, area):
+                if isinstance(w, QAbstractButton):
+                    self.press(cid, w, area, 0)
+
+    def menus(self):
+        self.reload()
+        owners = {key_of(m): key for key, m in self.win.menus.items()}
+        for key, act in sorted(self.win.actions.items()):
+            menu = next((owners[key_of(m)] for m in self.win.menus.values() if act in m.actions()), "bar")
+            group = key.split(".")[0] if key.split(".")[0] in ("theme", "lang", "scale") else key
+            self.add({"id": "menu:%s/%s" % (menu, group), "area": "menu:" + menu, "kind": "menu",
+                      "label": clean(act.text()), "owner": "menus", "file": "wp/ui/menus.py"})
+            skip = key in SKIP_ACTIONS or key.startswith("new_") or group != key
+            if skip or act.isCheckable() or not act.isEnabled():
+                continue
+            before = set(tops()) - {key_of(p) for p in self.win.page_windows.values()}
+            act.trigger()
+            pump(1)
+            self.opened(before, "menu:" + menu, 0)
+            if self.session.character is None:
+                self.reload()
+
+    def extra(self):
+        """The windows that need a special step: the level-up roll (the question answered yes), the rule numbers
+        (settings, editor mode), the circle of a catalog spell (the Spells tab, all spells)."""
+        from wp.app import purchase_forms as pf
+        from wp.ui import spell_status_ui as ssu
+        from wp.ui.purchase_dialog import open_purchase
+        from wp.ui.rules_dialog import open_rules
+        self.reload()
+        self.win.answer = True
+        page = None
+        tabs = self.win.blocks["tabs"]
+        tabs.select("spells")
+        page = self.win.blocks["combat"].pages["spells"]
+        page.mode.setCurrentIndex(page.mode.count() - 1)
+        pump()
+        page.table.selectRow(0)
+        known = [sp.spid for sp in self.session.character.spells]
+        for fn in (lambda: page.metamagic(next(sp.spid for sp in self.session.character.spells if sp.circle)),
+                   lambda: next((m for m in (ssu.status_menu(page, i) for i in known) if m), None)):
+            before = set(tops())
+            fn()
+            pump(1)
+            self.opened(before, "tab:spells", DEPTH)
+        openers = [lambda: self.win.blocks["experience_strip"].level_up(), lambda: open_rules(self.win),
+                   lambda: page.act("add")] + [lambda p=x["id"]: open_purchase(self.win, p) for x in pf.items()]
+        for fn in openers:                 # every purchase window, also one whose button is off for this character
+            before = set(tops())
+            fn()
+            pump(1)
+            self.opened(before, "window:extra", DEPTH)
+        self.win.answer = False
+
+    def boxes(self):
+        """The question boxes with named answers (package 51 / 64): built, never shown."""
+        text, choices = self.win.negative_choices()
+        for name, (txt, ch) in (("negative_ask", (text, choices)),
+                                ("unsaved", (self.win.tr("shell.unsaved", name=""), tuple(
+                                    (k, self.win.tr("shell.unsaved_" + k)) for k in ("save", "discard", "cancel"))))):
+            for key, label in ch:
+                self.add({"id": "window:choice_box:%s/%s" % (name, key), "area": "window:choice_box:" + name,
+                          "kind": "button", "label": clean(label), "owner": "MainWindow", "file": "wp/ui/window.py"})
+
+    def run(self):
+        self.blocks()
+        self.tabs()
+        self.menus()
+        self.extra()
+        self.boxes()
+        return self.found
+
+
+def window_name(dlg):
+    """The class of a window and what it shows: FormDialog:sheet, PageWindow:settings."""
+    name = type(dlg).__name__
+    for attr in ("form", "page_id", "pid"):
+        v = getattr(dlg, attr, None)
+        if isinstance(v, str) and v:
+            return "%s:%s" % (name, "catalog:*" if v.startswith("catalog:") else v)
+    return name
+
+
+def sweep():
+    """{"controls": {id: record}, "windows": set, "missed": window classes never opened, "commands": {...}}."""
+    s = Sweep()
+    try:
+        found = dict(s.run())
+        found.update(questions(s.win.tr))
+        found.update(forms())
+        names = {w.split(":")[1] for w in s.windows}
+        return {"controls": found, "windows": sorted(s.windows), "errors": s.errors,
+                "missed": sorted(n for n in dialog_classes() if n not in names), "commands": commands()}
+    finally:
+        s.close()
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    got = sweep()
+    for cid, r in sorted(got["controls"].items()):
+        print("%s | %s | %s | %d" % (cid, r["label"], r["kind"], r["count"]))
+    print("controls %d, windows %d, missed windows %s, errors %s" % (
+        len(got["controls"]), len(got["windows"]), got["missed"], got["errors"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

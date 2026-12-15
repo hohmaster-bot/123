@@ -1,0 +1,19 @@
+{
+ "note": "Package 65: the texts of the demo characters (demo_characters.py). Names and catalog ids only, no rules: every number is an ordinary typed value.",
+ "warrior": {
+  "name": "Демо-воин Бранд",
+  "class_id": "sample_fighter",
+  "abilities": {"str": 16, "dex": 13, "con": 14, "int": 10, "wis": 12, "cha": 8},
+  "take": [["armor_shields", "chainmail"], ["armor_shields", "heavy_wooden_shield"], ["weapons", "club"], ["weapons", "dagger"], ["items", "rope"]],
+  "wear": "chainmail", "hold": ["heavy_wooden_shield", "dubinka"]
+ },
+ "heavy": {
+  "name": "Максимилиан-Александр «Неутомимый» фон Штернберг-Вальденбург",
+  "pools": ["Ярость предков и забытых королей", "Ки", "Канал положительной энергии", "Наложение рук", "Неистовство бури",
+            "Стойкость гор", "Очки гениальности", "Песнь барда: вдохновение отваги", "Вызов рыцаря", "Запас алхимических снадобий"],
+  "statuses": ["haste", "flanked", "shaken", "entangled", "dazzled", "mage_armor", "shield_spell", "sickened",
+               "spellauto_heroism", "spellauto_bull_s_strength", "spellauto_bear_s_endurance", "ki_aura"],
+  "drives": ["Найти пропавшую библиотеку ордена Серебряного Пламени", "Отомстить за павших товарищей"],
+  "favorites": [["feat", "burning_gaze"], ["feat", "heavy_swing"], ["feat", "magic_body"]]
+ }
+}
