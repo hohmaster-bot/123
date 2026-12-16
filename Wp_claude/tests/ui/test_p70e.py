@@ -362,6 +362,29 @@ S.case("table", "owner: at 1920 no big empty gap on the right, 1024 does not scr
        "width and follow the window", {(True, 0)})(_table)
 
 
+def _wrap():
+    """One column a few px too narrow for its name: the row gets two lines, nothing is cut to "..."."""
+    from PySide6.QtWidgets import QTableWidget, QTableWidgetItem
+    from wp.ui.flow_layout import fill_width, fit_columns
+    out = []
+    for less in (1, 2, 3, 6, 20):
+        t = QTableWidget(1, 2)
+        for c, x in enumerate(("Handle: long name", "5")):
+            t.setItem(0, c, QTableWidgetItem(x))
+        t.show()
+        fit_columns(t)
+        line = t.rowHeight(0)
+        t.setFixedWidth(t.horizontalHeader().length() - less + t.width() - t.viewport().width())
+        fill_width(t)
+        pump()
+        out.append(t.rowHeight(0) >= line + t.fontMetrics().height() - 6)
+    return out
+
+
+S.case("wrap", "design principle 10: a name that does not fit goes to a second line, never '...' (also when a few px are missing)",
+       [True] * 5)(_wrap)
+
+
 def _long_load():
     s, w = started(size=(1366, 768))
     s.set_editor_mode(True)

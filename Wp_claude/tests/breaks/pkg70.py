@@ -115,4 +115,6 @@ ENTRIES = [
          rule="a table a little too wide wraps its names"),
     dict(id="p70-table-follows", file="wp/ui/flow_layout.py", old="        if event.type() == QEvent.Resize:", new="        if False:",
          suites=E, rule="the columns follow the window"),
+    dict(id="p70-table-wrap", file="wp/ui/flow_layout.py", old="            self.wrap_first(sizes[0])\n", new="", suites=E,
+         rule="a name a few px too long is wrapped, not cut"),
 ]

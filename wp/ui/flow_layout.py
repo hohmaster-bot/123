@@ -155,10 +155,24 @@ class _Filler(QObject):
         """The first column without a cut word: its longest word instead of its longest text (the rest wraps)."""
         t = self.table
         fm = t.fontMetrics()
-        texts = [it.text() for it in (t.item(r, 0) for r in range(t.rowCount())) if it is not None]
+        texts = [x for _r, x in self.texts()]
         full = max([fm.horizontalAdvance(x) for x in texts], default=0)
         word = max([fm.horizontalAdvance(w) for x in texts for w in x.split()], default=0)
         return max(self.base[0] - full + word, t.horizontalHeader().sectionSizeHint(0))
+
+    def texts(self):
+        t = self.table
+        return [(r, t.item(r, 0).text()) for r in range(t.rowCount()) if t.item(r, 0) is not None]
+
+    def wrap_first(self, width):
+        """The rows high enough for the wrapped names: Qt rounds a text that is a pixel too long down to one line and then
+        cuts it, so the place for the text is measured here (with the fonts of Windows it happens)."""
+        fm, side = self.table.fontMetrics(), self.table.verticalHeader()
+        room = width - (self.base[0] - max([fm.horizontalAdvance(x) for _r, x in self.texts()], default=0))
+        for r, x in self.texts():
+            need = fm.boundingRect(QRect(0, 0, room, room), Qt.TextWordWrap, x).height() + ROW_AIR
+            if side.sectionSize(r) < need:
+                side.resizeSection(r, need)
 
     def apply(self):
         if self.busy or not self.base or set(self.base) != {i for i in range(self.table.columnCount())
@@ -175,6 +189,7 @@ class _Filler(QObject):
             head.resizeSection(i, w)
         if sizes.get(0, 0) < self.base.get(0, 0):
             self.table.resizeRowsToContents()
+            self.wrap_first(sizes[0])
             _fit_cell_widgets(self.table)
         self.busy = False
 
