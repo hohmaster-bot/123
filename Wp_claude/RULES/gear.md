@@ -1,5 +1,7 @@
 # Gear
 
+The tabs of the items, the place of an item, charges, money and food: items_tabs.md [OWNER, package 69].
+
 ## Doll [OWNER]
 - Doll = worn or ready items. Two hands: items in hands needing > 2 hands total cannot be equipped. Rest of doll is worn.
 - Hands [OWNER]: there is no separate shield slot. The two hands are one shared slot for everything that needs hands:
@@ -238,7 +240,7 @@ Mechanism: ARCH/mechanisms.md#item-activation-tabs.
 - Item fields quantity (default 1) and consumable (bool). Weight counts unit weight * quantity (for every item).
 - Command use_consumable(item_id, n=1): quantity -n, refused below 0 (and for a non-consumable). At quantity 0 the item
   stays in the list, greyed (derived flag spent) and weighs 0; only remove_item deletes it. Items are never removed
-  automatically.
+  automatically, except with the checkbox «Удалять, когда закончится» [OWNER, package 69] (items_tabs.md "Unload").
 - Optional field on_use_status (a status id in the container): using the consumable activates that status; if the
   status cannot be activated (already active, no charge...) the whole use is refused (assumption Q87).
 - [OWNER, Q86] The older field count is removed; only quantity remains (old files: count is dropped on load; the
@@ -269,7 +271,7 @@ Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
   slots and give permanent bonuses while they lie at the base (flag Item.base_buff, editable in the item form; the
   owner example "Strong" is one; package 45: not a shipped catalog item). Ordinary weapons, armor, activated items and slot items give NOTHING at the base;
   their bonuses act only while worn / held. An item gives either its normal bonuses or, when activated, its activated
-  bonuses. An item without the flag (old files) is not a base buff. Tests: Strong at the base -> Str 12; a longsword
+  bonuses. [OWNER, package 69, Q482 final] A base item = an item WITHOUT a slot (items_tabs.md); the flag alone also marks one. Tests: Strong at the base -> Str 12; a longsword
   with +1 attack at the base -> attack unchanged, held -> +1.
 
 ## Load display (package 30) [OWNER; closes Q197; the numbers do not change]
@@ -287,7 +289,7 @@ Mechanism: ARCH/mechanisms.md#containers-and-requirements.
   pouch_capacity add); over it or a non-consumable = a warning, never a block; its items are carried (they weigh).
   Tests: potions 3 x 2 L = 6 of 10; + a rope 5 L = 11 of 10, two warnings; a worn belt pouch_capacity +5 -> 15.
 - [OWNER, package 67] "Every item has a slot; no slot = a base bonus." Every armor of the catalog goes into the slot "armor"
-  («Броня»), a shield into the hands; every worn item is visible on the doll (check: doll_layout.unseen). Own items: Q482.
+  («Броня»), a shield into the hands; every worn item is visible on the doll (check: doll_layout.unseen). Own items (Q482, package 69): the same rule.
 - Кукла: one item per slot (swap takes the old one off); an item put into ANOTHER slot goes in with the warning
   "обычно носят в другом слоте" (warn, never block); the bonuses of a worn item count while it is worn (D-SRC2).
 - База: "занято X из Y" on the База tab (and the tower line "Башня: занято X из Y" on the База and Класс tabs,

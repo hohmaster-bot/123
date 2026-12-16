@@ -253,7 +253,11 @@ Mechanism: ARCH/mechanisms.md#resources-from-sources.
 - Rerolls (buffs.md "Rerolls") are an ordinary resource row of the column, shown only when the character has some; no
   block of their own. The mechanics and the numbers are unchanged.
 - Own counters of the player (Q464): «Название (число)», an optional maximum; add, rename, change, reorder, delete; below
-  0 refused, above the maximum kept and shown as over max (assumption Q485). No game rule touches them.
+  0 refused, above the maximum kept and shown as over max [OWNER, package 69, Q485]. No game rule touches them.
+- [OWNER, package 69, Q485] Comfort may go above its maximum: the part above it is drawn on the bar like temporary HP on the
+  HP bar. Test: 13 of 10 -> a strip of 3.
+- [OWNER, package 69, Q487] The resource of an item exists while the item is owned (bag included); Q488: «Обожание музы»
+  keeps its monthly counter. Q486: «ОВ» means only «Очки времени» (narrative.md "Cycle end button (idea)"), attention is «Внимание».
 - «Резервуар магии» (staff; "Обмен магической энергией производится одним действием"): mana <-> reservoir
   1:1 both ways, max = the wizard level.
 - Tests: Clementine (level 1): mana 8, reservoir 0/1 -> 7 and 1/1 -> back 8 and 0/1; a second point in is refused;

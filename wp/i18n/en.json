@@ -3570,7 +3570,7 @@
  "gear.base_bonus": "gives a bonus",
  "gear.base_stored": "stored",
  "gear.pouch_hint": "The unload capacity in litres; over it is a warning",
- "gear.delete_empty_hint": "On: the item is deleted by itself at 0 charges. Undo brings it back.",
+ "gear.delete_empty_hint": "On: the item is deleted by itself at 0 charges (bring it back: the Journal tab, undo). Off: it stays in the list, grey",
  "gear.money": "Money",
  "gear.money_unit": "gold",
  "gear.money_hint": "Gold: type any number, parts too. 1 gold = {n} silver. A catalog purchase takes its price",

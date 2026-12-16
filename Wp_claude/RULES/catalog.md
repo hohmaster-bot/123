@@ -24,8 +24,8 @@
   data; rules per game may change.
 - Shop is just a layer on the catalog [OWNER]: taking an item from the catalog can buy it at once (gold deducted automatically);
   taking a feat can buy it for training (only if the checkbox "pay with training" is on). Items only for gold.
-  [OWNER, package 17] Money is NARRATIVE: the app keeps no money and deducts nothing (Q122 closed); the shop layer
-  only copies an item from the catalog.
+  [OWNER, package 69; replaces package 17 "money is narrative", Q122] the line «Деньги»: a purchase takes the price of the
+  card when it has one, below 0 = a warning (items_tabs.md "Money").
   Old characters are not migrated (D1).
 
 ## Sources by design [OWNER, package 50, D-SRC / D-SRC2]
@@ -153,7 +153,8 @@ Mechanism: ARCH/mechanisms.md#generic-form-engine.
 ## Taking weapons, armor, shields and spells [OWNER, package 42 P4; Q304]
 - Weapons, armor and shields are taken from the catalog into the inventory as items with the stored fields of their
   card (weight, damage dice as TEXT, crit, hands, weapon groups as a stored field, armor / shield bonus, max Dex,
-  penalties, hardness, HP). No weapon group mechanics; no training price (money is narrative): Add only, Buy is greyed.
+  penalties, hardness, HP). No weapon group mechanics; no training price. [OWNER, package 69] Buy takes
+  the MONEY price of the card (items_tabs.md "Money"); a card without a price: Add only, Buy is greyed.
 - Spells are taken into the spell list of the character (name, circle, classes, text, source catalog:<id>). Buy pays
   the new spell price of the training rules (20 + 10 * circle^2, half with a book); Add is free. A spell already
   taken from the same entry is refused.

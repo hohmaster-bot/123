@@ -41,7 +41,7 @@
   +2 Str 12 -> burned 10 -> restored 12.
 
 ## Not built on purpose [OWNER, package 17, closes Q122]
-- Money is NARRATIVE: no mechanics, no counters, no prices in the app. There is no "start session" and no "end of
+- [OWNER, package 69; replaces "money is NARRATIVE"] Money is one number (items_tabs.md "Money"). There is no "start session" and no "end of
   session" button: only the end of cycle (above).
 - [OWNER, package 26 C; replaces "XP is narrative"] Experience (XP) is a tracked counter with a log and notes: every
   entry has an amount (may be negative), an optional note and a time stamp; the total is the sum of the log. No
