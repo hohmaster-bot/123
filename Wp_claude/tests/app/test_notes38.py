@@ -61,9 +61,10 @@ S.case("refused", "decision 8: an unknown place, an empty text, an unknown note 
              ref(lambda: run(app(), ("note_edit", {"nid": "note_9", "text": "x"}))),
              ref(lambda: run(app(), ("note_add", {"target": "combat", "text": "x"}),
                              ("note_edit", {"nid": "note_1", "text": ""})))))
-S.case("targets", "decision 8: every block of the profile and every tab is a place (the tab list from the screen data)",
-       (True, True, True, True))(
-    lambda: (lambda t: ("combat" in t, "bottom_strip" in t, "tab:combat" in t, "tab:rest" in t))(
+S.case("targets", "decision 8: every block of the profile and every tab is a place (the tab list from the screen data; the "
+       "tab Combat is gone since package 70)", (True, True, True, True, False))(
+    lambda: (lambda t: ("combat" in t, "bottom_strip" in t, "tab:injuries" in t, "tab:pouch" in t,
+                         "tab:combat" in t))(
         nt.targets(st.profile(app(), "classic"), __import__("wp.settings.note_cmds", fromlist=["tabs"]).tabs())))
 
 

@@ -252,13 +252,8 @@
       "MAX_POINTS": "the spin box upper end of one ability hit (UI, not a rule)"
     },
     "wp/ui/tab_pages.py": {
-      "DRAIN_TABLE_H": "px, the drain table height of the Injuries tab (UI, not a rule)"
-    },
-    "wp/ui/blocks.py": {
-      "PCT_MAX": "the progress bar range 0..100 (UI, not a rule)",
-      "STATS_GAP": "px between the numbers of the stats line (UI, not a rule)",
-      "NEWLINE": "chr(10): one reminder per line (UI, not a rule)",
-      "SHELL_ROLL_MAX": "the roll spin box upper end; the core checks the die (UI, not a rule)"
+      "DRAIN_TABLE_H": "px, the drain table height of the Injuries tab (UI, not a rule)",
+      "OT_FIELD_W": "px, the OT field (UI, not a rule; package 70)"
     },
     "wp/ui/flow_layout.py": {
       "GAP": "px between the widgets of a wrapping row (UI, package 60, not a rule)",
@@ -269,8 +264,7 @@
     },
     "wp/ui/resources_block.py": {
       "STEP": "the -1 / +1 buttons of the resources block (UI_WISHES 4, not a rule)",
-      "ROW_GAP": "px between the parts of a resource row (UI, not a rule)",
-      "TUBE_AIR": "px of the hit area round the tube (UI, not a rule; package 67)"
+      "LEAST": "px, the resources always shown (UI, not a rule; package 70)"
     },
     "wp/ui/tube.py": {
       "PCT": "tube_gloss is a percent (UI, not a rule)",
@@ -365,12 +359,14 @@
       "WIDE_COLS": "the columns of the wide doll (UI, not a rule; package 69)"
     },
     "wp/ui/combat_tab.py": {
-      "STEP": "a square click spends one action / reaction (UI, not a rule)"
+      "STEP": "a square click spends one action / reaction (UI, not a rule)",
+      "CHUNK": "squares that stay together in a row (UI, not a rule; package 70)",
+      "SPACE": "px between the squares (UI, not a rule; package 70)",
+      "ATTACKS_LEAST": "px, the attacks always shown (UI, not a rule; package 70)"
     },
     "wp/ui/window.py": {
-      "EXPAND_GAPS": "gaps kept around an expanded tab (UI, not a rule)",
-      "GAP_DIVISOR": "the small window halves the gaps (UI_WISHES 12, not a rule)",
-      "ASK_INT_MAX": "the number prompt range (an input limit, not a rule)"
+      "ASK_INT_MAX": "the number prompt range (an input limit, not a rule)",
+      "STATUS_MS": "ms, a line of the status bar (UI, not a rule; package 70)"
     },
     "wp/theme/contrast.py": {
       "CHANNEL_MAX": "WCAG 2 contrast formula, sRGB (not a game rule; package 67)",
@@ -407,6 +403,34 @@
     },
     "wp/ui/look_preview.py": {
       "TUBE": "px, the flask of the preview (UI, not a rule; package 67)"
+    },
+    "wp/ui/board.py": {
+      "AIR": "the gaps between the blocks from 1920 (UI, not a rule; package 70)",
+      "EXTRA": "px, the sizes of a block that the spec does not know (UI, not a rule; package 70)"
+    },
+    "wp/ui/header_block.py": {
+      "PCT_MAX": "the bar runs 0..100 (UI, not a rule; package 70)",
+      "NEWLINE": "a line break (UI, not a rule; package 70)",
+      "SHELL_ROLL_MAX": "the upper end of the roll box, the core checks the die (UI, not a rule; package 70)",
+      "HALF": "3 + 3 abilities in two rows (UI, not a rule; package 70)",
+      "NAME_MIN": "px, the name (UI, not a rule; package 70)",
+      "XP_MIN": "px, the experience (UI, not a rule; package 70)",
+      "BAR": "px, the bar (UI, not a rule; package 70)",
+      "WORDS": "px between the words (UI, not a rule; package 70)"
+    },
+    "wp/ui/quick_block.py": {
+      "ALL": "px, no scroll (UI, not a rule; package 70)"
+    },
+    "wp/ui/resource_row.py": {
+      "MARKER": "px, the colour marker (UI, not a rule; package 70)",
+      "ROW_GAP": "px between the parts of a row (UI, not a rule; package 70)"
+    },
+    "wp/ui/state_line.py": {
+      "GAP": "px between the parts of the line (UI, not a rule; package 70)"
+    },
+    "wp/ui/status_blocks.py": {
+      "ROWS_LEAST": "px, the rows always shown (UI, not a rule; package 70)",
+      "ONE_ROW": "px, one row (UI, not a rule; package 70)"
     }
   },
   "inline": {
@@ -524,6 +548,29 @@
       "275": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
       "360": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)",
       "500": "the colour-vision formulas: Machado 2009, sRGB -> Lab, CIEDE2000 (not a game rule; package 67)"
+    },
+    "wp/ui/board.py": {
+      "8": "px, the first gap before the theme is read (UI, not a rule; package 70)",
+      "2": "a place in a tuple (the plan) (UI, not a rule; package 70)",
+      "3": "a place in a tuple (the height) (UI, not a rule; package 70)"
+    },
+    "wp/ui/header_block.py": {
+      "2": "half of a gap, both sides (UI, not a rule; package 70)"
+    },
+    "wp/ui/quick_block.py": {
+      "2": "half of a gap (UI, not a rule; package 70)"
+    },
+    "wp/ui/resource_row.py": {
+      "4": "the round corner of the marker (UI, not a rule; package 70)"
+    },
+    "wp/ui/screen_blocks.py": {
+      "2": "half of a gap (UI, not a rule; package 70)"
+    },
+    "wp/ui/status_blocks.py": {
+      "3": "a place in a tuple (the summons) (UI, not a rule; package 70)"
+    },
+    "wp/ui/work_tabs.py": {
+      "4": "a quarter of a gap between the tabs (UI, not a rule; package 70)"
     }
   }
 }
