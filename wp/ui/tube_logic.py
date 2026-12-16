@@ -63,6 +63,11 @@ def over_max(current, maximum):
     return maximum is not None and int(current) > int(maximum)
 
 
+def above_max(current, maximum):
+    """Package 69 (owner Q485): the points above the maximum, drawn with the strip of the temporary HP."""
+    return max(0, int(current) - int(maximum or 0))
+
+
 def ticks(maximum, step):
     """Positions of the segment ticks: every `step` points, strictly inside the tube."""
     if not maximum or int(maximum) <= 0 or not step or int(step) <= 0:

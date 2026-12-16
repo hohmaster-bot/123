@@ -11,6 +11,7 @@ Every change is a Session command; the blocks read only views (D25).
 """
 from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
+from wp.app import favorite_names as fn
 from wp.i18n import i18n
 from wp.ui import combat_logic as cl
 from wp.ui import components as cp
@@ -236,12 +237,11 @@ class StatusesBlock(_Scroll):
 class FavoritesBlock(_Scroll):
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell, vertical=False, inline=True)
-        self.favs, self.names = {"statuses": (), "abilities": ()}, {}
+        self.favs = {"statuses": (), "abilities": ()}
 
     def _read(self):
         if self.session.character is not None:
             self.favs = dict(self.session.view("statuses")["favorites"])
-            self.names = {s.sid: s.name for s in self.session.character.statuses}
 
     def _show(self):
         if self._tr is None:
@@ -249,17 +249,17 @@ class FavoritesBlock(_Scroll):
         _clear(self.list)
         self.chips = []
         for sid in self.favs.get("statuses", ()):
-            chip = QLabel(self.names.get(sid, sid))
+            chip = QLabel(fn.name(self.session, self._tr, "status", sid))
             chip.setObjectName("fav_chip")
             self.list.addWidget(chip)
             self.chips.append(chip.text())
         for key in self.favs.get("abilities", ()):
             kind, _, oid = key.partition(":")
-            b = QPushButton(oid + " " + self._tr("statuses.star_on"))
+            b = QPushButton(fn.name(self.session, self._tr, kind, oid) + " " + self._tr("statuses.star_on"))
             b.setObjectName("small")
             b.clicked.connect(lambda _=False, k=kind, o=oid: self.run("set_favorite", kind=k, oid=o, on=False))
             self.list.addWidget(b)
-            self.chips.append(oid)
+            self.chips.append(fn.name(self.session, self._tr, kind, oid))
         if not self.chips:
             empty = QLabel(self._tr("favorites.empty"))
             empty.setObjectName("muted")

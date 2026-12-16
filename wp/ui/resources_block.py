@@ -325,7 +325,8 @@ class ResourcesBlock(Block):
             w, h, mode = self.tube_height(kind, 0 if row.compact else n_rows)
             if row.compact:
                 mode = "thin"
-            temp = v.get("temp_hp", 0) if rid == HP else 0
+            temp = v.get("temp_hp", 0) if rid == HP else tl.above_max(data["current"], data["max"]) \
+                if rid in RES["overflow_strip"] else 0
             row.tube.set_look(style, mode, self.colors, w, h)
             row.show_data(data, tr, v.get(OVERLOAD, 0), temp, seg.get(kind, seg.get(POOL, 0)),
                           seg.get("temp_hp", RES["temp_step"]))

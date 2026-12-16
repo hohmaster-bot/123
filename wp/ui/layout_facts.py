@@ -3,7 +3,7 @@
 facts(session) -> plain numbers and names read from the same views the window blocks read. No character, class, race or
 module is named here: a block is shown because its data is not empty (wp/ui/layout_spec.py, "show"). No Qt. Not wired
 into the window yet (only the spec and the wireframes are built)."""
-from wp.app import attack_rows
+from wp.app import attack_rows, favorite_names
 from wp.ui import params_logic as pl
 
 ABILITIES = ("str", "dex", "con", "int", "wis", "cha")       # the fixed order of the header (section 10.7)
@@ -52,7 +52,8 @@ def facts(session):
         "pools": tuple((name, p["current"], p["max"]) for pid, name, p, *_rest in res["pools"]
                        if res["pool_info"][pid]["where"] == "resources"),      # package 68: the place of a resource
         "statuses": tuple((s.name, s.active) for s in sorted(ch.statuses, key=lambda s: not s.active)),   # on first
-        "favorites": tuple(names.get(i, i) for i in tuple(favs["statuses"]) + tuple(favs["abilities"])),
+        "favorites": tuple(favorite_names.name(session, str, *key) for key in [("status", s) for s in favs["statuses"]]
+                           + [a.split(":", 1) for a in favs["abilities"]]),
         "reminders": len(rem["standing"]) + len(rem["notes"]) + len(rem["triggers"]) + len(rem["actives"]),
         "spells": len(ch.spells),
         "attacks": tuple((r["name"], r.get("to_hit")) for r in attacks if r["kind"] == "attack"),
