@@ -455,6 +455,8 @@
    "log"
   ],
   "raise_heal_rating": [
+   "resources",
+   "training",
    "injuries",
    "log"
   ],

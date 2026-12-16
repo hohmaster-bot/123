@@ -714,6 +714,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `move_counter(cid='', by=0)`
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
+  - `raise_heal_rating(injury_id='')` reasons: no_attention, no_injury_id
   - `remove_counter(cid='')`
   - `remove_ot_attention(n=1)` reasons: no_ot_remove, not_enough_attention_have, spend_least_1_attention
   - `remove_ot_comfort(n=1)` reasons: no_ot_remove, not_enough_comfort_have, spend_least_1_comfort
@@ -1089,6 +1090,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `make_language_native(lid='', source='training')` reasons: already_native, no_language
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
+  - `raise_heal_rating(injury_id='')` reasons: no_attention, no_injury_id
   - `remove_experience_entry(xid='')`
   - `remove_level_history(lid='')`
   - `remove_ot_attention(n=1)` reasons: no_ot_remove, not_enough_attention_have, spend_least_1_attention

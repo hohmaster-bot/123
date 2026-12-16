@@ -167,6 +167,18 @@ def _feats():
     return p.empty.text(), p.summary.text(), shot(w, "feats")
 
 
+def _note_row():
+    """Package 68: journal_note touches only the topics notebook and log, so this checks the own topics of the pages."""
+    s, w, p = started("noterow", "journal")
+    n = p.list.count()
+    ok = s.dispatch("journal_note", text="a note").ok
+    QAPP.processEvents()
+    return ok, p.list.count() - n
+
+
+S.case("t-note-row", "pkg 35: a journal note shows on the open tab at once: one row more", (True, 1))(_note_row)
+
+
 S.case("t-feats", "pkg 35: no feats -> the empty state; the feat catalog count comes from the catalog data (5, pkg 37)",
        ("No feats yet", "Feats 0; in the catalog 15", True))(_feats)  # package 54: + 9 metamagic feats; 55: + Gramotnost'
 

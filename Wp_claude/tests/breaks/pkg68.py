@@ -54,6 +54,9 @@ ENTRIES = [
     dict(id="p68-form-start", file="wp/app/data/forms.json", old='"empty": ["max", "start"], ', new="", suites=U,
          rule="part A: the start of a resource may stay empty in the form (= full)"),
     # ------------------------------------------------------------ B: own counters
+    dict(id="p68-heal-rating-topics", file="wp/app/data/topics.json",
+         old='  "raise_heal_rating": [\n   "resources",\n', new='  "raise_heal_rating": [\n', suites=("app/test_topics.py",),
+         rule="B: the attention of the group Uchyot is fresh after the heal rating is raised"),
     dict(id="p68-counter-negative", file=CNT, old="        if v is not None and v < 0:", new="        if False:", suites=M + U,
          rule="Q464: a counter below 0 is refused"),
     dict(id="p68-counter-name", file=CNT, old="    if not c.name:", new="    if False:", suites=M, rule="Q464: a counter has a name"),

@@ -66,5 +66,22 @@ def _damage():
 
 S.case("t-damage", "F2: take_damage 12: every changed panel is in its topics", [])(_damage)
 
+
+def _heal_rating():
+    """Package 68: the random parameters seldom name a real injury, so this command has its own case."""
+    s = temp_session()
+    s.dispatch("edit_sheet", attention=3, trauma=10)
+    s.dispatch("add_injury")
+    before, jid = all_views(s), s.character.injuries[-1].jid
+    ok = s.dispatch("raise_heal_rating", injury_id=jid).ok
+    after = all_views(s)
+    changed = {k for k in after if after[k] != before[k]}
+    drop(s)
+    return ok, "resources" in changed, sorted(changed - set(sess.topics_of("raise_heal_rating")))
+
+
+S.case("t-heal-rating", "F2: raise_heal_rating pays 1 attention (the group Uchyot shows it): every changed panel is in "
+       "its topics", (True, True, []))(_heal_rating)
+
 if __name__ == "__main__":
     sys.exit(S.run())
