@@ -305,7 +305,7 @@ def _bleed():
     dlg = w.form_dialog
     dlg.set_text("per_tick_dice", "1d4")
     saved = dlg.save()
-    w.blocks["statuses"].toggle(sid, False)
+    w.blocks["statuses"].toggle(sid)
     with dice.using(Fixed(3)):
         s.dispatch("tick")
     return saved, s.character.statuses[-1].per_tick_dice, 8 - s.character.hp_current

@@ -165,7 +165,7 @@ def make(pid, item, shell):
 
 
 TYPES = {"experience_strip": ("wp.ui.header_block", "ExperienceStrip"), "identity": ("wp.ui.header_block", "IdentityBlock"),
-         "resources": ("wp.ui.resources_block", "ResourcesBlock"), "statuses": ("wp.ui.status_blocks", "StatusesBlock"),
+         "resources": ("wp.ui.resources_block", "ResourcesBlock"), "statuses": ("wp.ui.status_list", "StatusesBlock"),
          "favorites": ("wp.ui.status_blocks", "FavoritesBlock"), "reminders": ("wp.ui.status_blocks", "RemindersBlock"),
          "tabs": ("wp.ui.work_tabs", "TabsBlock"), "combat": ("wp.ui.combat_tab", "CombatBlock"),
          "quick_access": ("wp.ui.quick_block", "QuickBlock"), "bottom_strip": ("wp.ui.bottom_strip", "BottomStrip"),

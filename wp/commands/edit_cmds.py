@@ -225,6 +225,14 @@ def _find(ch, collection, oid):
     return key, rec
 
 
+def _status_end(st):
+    """Package 72 D: another end for a RUNNING status: a number of rounds counts from now, any other end has none."""
+    from wp.core import effects as ef
+    if st.duration != ef.TICKS:
+        return replace(st, remaining=0, full_ticks=0, nominal_rounds=0)
+    return replace(st, remaining=st.full_ticks, nominal_rounds=0) if st.active and st.full_ticks > 0 else st
+
+
 @command
 def edit_entry(ch, collection="", oid="", **fields):
     key, rec = _find(ch, collection, oid)
@@ -232,6 +240,8 @@ def edit_entry(ch, collection="", oid="", **fields):
     if key == "weapon.name" and new_rec.weapon.name != oid:
         raise CommandError("ids cannot be changed: weapon.name", "id_not_editable", values=("weapon.name",))
     _check_effects(new_rec)
+    if collection == "statuses" and ("duration" in fields or "full_ticks" in fields):
+        new_rec = _status_end(new_rec)
     rows = tuple(new_rec if _oid(r, key) == oid else r for r in getattr(ch, collection))
     return commit(replace(ch, **{collection: rows}), "edit_entry", "%s %s: %s" % (collection, oid, ", ".join(sorted(fields))))
 

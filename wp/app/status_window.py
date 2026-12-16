@@ -2,8 +2,8 @@
 window shows these rows and runs the commands they name; no game number is computed here (the rounds of a spell status
 come from the dry formula of the command module, status_cmds.rounds).
 
-The source switcher (SOURCES): "active now", every status of the character, then the statuses by their source (class,
-race, spells, quirk, item, by hand), the player's own saved sources (group:<name>, e.g. "Soyuzniki"), the STATUS
+The source switcher (SOURCES): "active now", every status of the character, then the statuses by their source (the source
+kinds of wp/model/status_kinds.py: class, race, item, feat, stance, spells, ability ...; own, basic), the player's own saved sources (group:<name>, e.g. "Soyuzniki"), the STATUS
 CATALOG and the statuses of the SPELL CATALOG (statuses a spell gives, without damage). One status of the sheet is one
 row whichever source shows it (one state, two places: the Class tab switches the same record).
 
@@ -15,15 +15,19 @@ from typing import Any, NamedTuple, Optional, Tuple
 
 from wp.catalog import store as cs
 from wp.core import effects as ef
+from wp.model import spell_blocks
+from wp.model import status_kinds as sk
 
-ACTIVE, ALL, CLASS, RACE, SPELLS, QUIRK, ITEM, OTHER = "active", "all", "class", "race", "spells", "quirk", "item", "other"
+ACTIVE, ALL = "active", "all"
+CLASS, RACE, SPELLS, QUIRK, ITEM, OTHER = sk.CLASS, sk.RACE, sk.SPELL, sk.QUIRK, sk.ITEM, sk.OTHER
 CATALOG, SPELL_CATALOG = "catalog", "spell_catalog"
 GROUP = "group:"
-CATEGORIES = (CLASS, RACE, SPELLS, QUIRK, ITEM, OTHER)
-SOURCES = (ACTIVE, ALL) + CATEGORIES + (CATALOG, SPELL_CATALOG)
+CATEGORIES = sk.SOURCE_KINDS              # package 72: the source kinds of the status list, one list for both places
+SOURCES = (ACTIVE, ALL) + CATEGORIES + sk.TABS + (CATALOG, SPELL_CATALOG)
 FIXED = (ACTIVE, ALL)
 # the status words the window needs (wp/ui imports nothing of the core, D25)
 TICKS, END_OF_COMBAT, TIMER, DEBUFF = ef.TICKS, ef.END_OF_COMBAT, ef.TIMER, ef.DEBUFF
+PICKED_ENDS = ef.PICKED_ENDS
 SHEET, ENTRY, SPELL_ROW, SPELL_ENTRY = "sheet", "entry", "spell", "spell_entry"   # Row.place
 STATE = "state"                        # package 63 (Q426): the state below 0 HP (not a status record: a row to see)
 OWN = "own"
@@ -56,28 +60,12 @@ class Row(NamedTuple):
     aftermath_rounds: Optional[int] = None
     duration_text: str = ""            # package 58: the original duration text of a spell status ("1 hour/level")
     nominal_rounds: int = 0            # package 58: >0 = until ended by the owner rule (more than 20 rounds)
+    favorite: bool = False
 
 
 def category(ch, st):
-    """The source of a status of the sheet as the window groups it."""
-    src = st.source or ""
-    if src.startswith("spell:"):
-        return SPELLS
-    if src.startswith("class:"):
-        return CLASS
-    if src.startswith("race:"):
-        return RACE
-    if src.startswith("quirk:"):
-        return QUIRK
-    if src.startswith("item:") or any(it.on_use_status == st.sid for it in ch.items):
-        return ITEM
-    if src.startswith("feat:"):
-        f = next((x for x in ch.feats if x.fid == src[len("feat:"):]), None)
-        if f is not None and f.source.startswith("race:"):
-            return RACE
-        if f is not None and (f.source == OWN or f.source.startswith("class:")):
-            return CLASS
-    return OTHER
+    """The source of a status of the sheet as the window groups it (package 72: wp/model/status_kinds.py)."""
+    return sk.kind_of(ch, st)
 
 
 def effect_lines(effects):
@@ -97,7 +85,8 @@ def _sheet_row(ch, st):
                active=st.active, remaining=st.remaining, duration=st.duration, escape_dc=st.escape_dc, text=st.note,
                effects=effect_lines(st.effects) + tuple("%s +%d" % (o.resource, o.amount) for o in st.one_shot),
                aftermath=aftermath.text_of(ch, st), source=st.source, group=st.own_source, full_ticks=st.full_ticks,
-               duration_text=st.duration_text, nominal_rounds=st.nominal_rounds, **_rule(st))
+               duration_text=st.duration_text, nominal_rounds=st.nominal_rounds,
+               favorite=st.favorite, **_rule(st))
 
 
 def _rule(st):
@@ -189,7 +178,7 @@ def _spell_rows(ch):
     from wp.commands import status_cmds as sc
     out = []
     for sp in ch.spells:
-        for i, row in enumerate(sp.status_block):
+        for i, row in enumerate(spell_blocks.of(sp)):
             try:
                 n = sc.rounds(ch, row)
             except Exception:              # a broken formula: shown as "until ended" (the command refuses it)
@@ -207,12 +196,11 @@ def _spell_rows(ch):
 
 def _spell_catalog_rows(session, ch):
     from wp.commands import status_cmds as sc
-    from wp.commands.catalog_take_cmds import status_block
     out = []
     for e, _layer in cs.merged(session.catalog("spells")):
         if not e.get("status_block"):
             continue
-        for i, row in enumerate(status_block(e)):
+        for i, row in enumerate(spell_blocks.from_entry(e)):
             ent = dict(sc.row_entry(_Spell(e["id"], e["name"], str(e.get("duration") or "")), row, i), id="spellcat_%s_%d" % (e["id"], i))
             r = _entry_row(ch, ent, "spellcat:%s:%d" % (e["id"], i), SPELL_ENTRY, ent)
             out.append(r._replace(category=SPELL_CATALOG, kind=row.kind,
@@ -268,6 +256,10 @@ def _rows(session, ch, source):
     if source == SPELL_CATALOG:
         return tuple(_spell_catalog_rows(session, ch))
     out = [r for r in sheet if r.category == source]
+    if source in sk.TABS:              # package 72: the tabs "Basic" and "Own" offer the catalog ones too
+        refs = {r.source for r in out}
+        out += [_entry_row(ch, e, "catalog:" + e["id"], ENTRY, e) for e, layer in cs.merged(session.catalog(KIND))
+                if sk.entry_kind(e, layer != cs.USER) == source and "catalog:" + str(e["id"]) not in refs]
     if source == SPELLS:
         shown = {r.sid for r in out}
         out = [r for r in _spell_rows(ch) if r.sid is None or r.sid not in shown] + out
@@ -275,13 +267,18 @@ def _rows(session, ch, source):
 
 
 def sources(session):
-    """The switcher: the fixed sources and the player's own ones (group:<name>)."""
+    """The switcher: active / all, the source kinds that have statuses now (the spells also by the known spells), the
+    tabs "Own" and "Basic", the player's own sources (group:<name>), the two catalogs."""
     ch = session.character
-    return FIXED + CATEGORIES + tuple(GROUP + g for g in (all_groups(session) if ch else ())) + (CATALOG, SPELL_CATALOG)
+    kinds = [category(ch, s) for s in ch.statuses] if ch else []
+    if ch and any(spell_blocks.of(sp) for sp in ch.spells):
+        kinds.append(SPELLS)
+    return (FIXED + sk.present(kinds) + sk.TABS + tuple(GROUP + g for g in (all_groups(session) if ch else ()))
+            + (CATALOG, SPELL_CATALOG))
 
 
 def actions(row):
-    """Which buttons a row allows: on, end, rounds, apply, timer, self, save, edit, delete."""
+    """Which buttons a row allows: on, end, rounds, apply, timer, self, star, save, edit, delete."""
     if row is None:
         return ()
     out = []
@@ -291,7 +288,7 @@ def actions(row):
         out.append("end" if row.active else "on")
         if row.duration == ef.TICKS and row.active:     # package 58: was row.rounds (the button never showed)
             out.append("rounds")
-        out += ["save", "edit", "delete"]
+        out += ["star", "save", "edit", "delete"]
     elif row.place == SPELL_ROW:
         out += (["self"] if row.kind != ef.DEBUFF else []) + ["timer"]
         if row.sid is not None:

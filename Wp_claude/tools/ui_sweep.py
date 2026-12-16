@@ -276,6 +276,28 @@ class Sweep(object):
             self.opened(before, "window:extra", DEPTH)
         self.win.answer = False
         self.items()
+        self.statuses()
+
+    def statuses(self):
+        """Package 72: "+ Status" on its page "Make one" with one effect added, the question when a status ends, the menu
+        of a status box and the menu of the filters of a small window."""
+        from wp.ui.end_field import ask_end
+        from wp.ui.status_add import open_status_add
+        block = self.win.blocks["statuses"]
+
+        def make():
+            d = open_status_add(self.win, "new")
+            d.effect.target.setEditText("ac")
+            d.effect.value.setText("1")
+            d.add_effect()
+        for fn in (make, lambda: ask_end(self.win, "scan")):
+            before = set(tops())
+            fn()
+            pump(1)
+            self.opened(before, "block:statuses", DEPTH)
+        for box in block.boxes:
+            self.scan_menu(box.menu(), "popup:statuses")
+        self.scan_menu(block.filter_menu(), "popup:statuses")
 
     def items(self):
         """Package 69: the durability and charges windows, the menus of a filled slot and of an own unarmed version. The

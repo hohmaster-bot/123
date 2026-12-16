@@ -72,7 +72,7 @@ def _code_enum(name):
     return {"sizes": derived.SIZES, "recharges": usage.SHOWN, "restores": pool_cmds.RESTORES,
             "pool_places": resource_types.WHERE, "pool_action_kinds": resource_types.ACTION_KINDS,
             "pool_action_sides": ("", resource_types.SELF) + tuple(pool_actions.SHEET),
-            "durations": (effects.INFINITE, effects.TICKS, effects.END_OF_COMBAT),
+            "durations": effects.PICKED_ENDS + (effects.TICKS,),
             "trigger_events": triggers.EVENTS + (triggers.MANUAL,), "trigger_actions": ("",) + triggers.ACTIONS,
             "reroll_recharges": rerolls.RECHARGES, "skill_tiers": skills.TIERS, "abilities": ABILITIES,
             "modules": _modules(), "spell_sources": SPELL_SOURCES,

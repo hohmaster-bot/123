@@ -23,6 +23,7 @@
    "sample": true,
    "module": "classic",
    "kind": "debuff",
+   "source_kind": "basic",
    "duration": "ticks",
    "effects": [],
    "text": "Семя, автор заполнит. OGL (Pathfinder 1e, фланкирование): противники, которые фланкируют вас, получают +2 к броскам атаки по вам. Чисел вашего листа не меняет (бонус у атакующих)."
@@ -34,6 +35,7 @@
    "sample": true,
    "module": "classic",
    "kind": "buff",
+   "source_kind": "spell",
    "duration": "ticks",
    "effects": [
     {
@@ -68,6 +70,7 @@
    "sample": true,
    "module": "classic",
    "kind": "debuff",
+   "source_kind": "basic",
    "duration": "ticks",
    "effects": [
     {
@@ -90,6 +93,7 @@
    "sample": true,
    "module": "classic",
    "kind": "debuff",
+   "source_kind": "basic",
    "duration": "infinite",
    "effects": [
     {
@@ -112,6 +116,7 @@
    "sample": true,
    "module": "classic",
    "kind": "debuff",
+   "source_kind": "basic",
    "duration": "ticks",
    "effects": [
     {
@@ -139,6 +144,7 @@
    "sample": true,
    "module": "classic",
    "kind": "debuff",
+   "source_kind": "basic",
    "duration": "ticks",
    "effects": [],
    "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Dazed): не может действовать; штрафа к КБ нет. Обычно длится 1 раунд."
@@ -150,6 +156,7 @@
    "sample": true,
    "module": "classic",
    "kind": "buff",
+   "source_kind": "basic",
    "duration": "ticks",
    "effects": [
     {
@@ -168,6 +175,7 @@
    "sample": true,
    "module": "classic",
    "kind": "debuff",
+   "source_kind": "spell",
    "duration": "ticks",
    "effects": [
     {
@@ -195,6 +203,7 @@
    "sample": true,
    "module": "classic",
    "kind": "debuff",
+   "source_kind": "basic",
    "duration": "ticks",
    "effects": [],
    "text": "Семя, автор заполнит. OGL (Pathfinder 1e, состояние Nauseated): не может атаковать, колдовать, концентрироваться; за раунд только одно действие движения."
@@ -206,6 +215,7 @@
    "sample": true,
    "module": "classic",
    "kind": "debuff",
+   "source_kind": "basic",
    "duration": "ticks",
    "effects": [
     {
@@ -233,6 +243,7 @@
    "sample": true,
    "module": "classic",
    "kind": "debuff",
+   "source_kind": "basic",
    "duration": "ticks",
    "effects": [
     {
@@ -260,6 +271,7 @@
    "sample": true,
    "module": "classic",
    "kind": "debuff",
+   "source_kind": "basic",
    "duration": "ticks",
    "effects": [
     {
@@ -277,6 +289,7 @@
    "sample": true,
    "module": "classic",
    "kind": "debuff",
+   "source_kind": "basic",
    "duration": "ticks",
    "effects": [
     {
@@ -294,6 +307,7 @@
    "sample": true,
    "module": "classic",
    "kind": "debuff",
+   "source_kind": "basic",
    "duration": "ticks",
    "effects": [
     {
@@ -312,6 +326,7 @@
    "module": "classic",
    "made": "hand",
    "kind": "buff",
+   "source_kind": "spell",
    "duration": "ticks",
    "effects": [
     {
@@ -331,6 +346,7 @@
    "module": "classic",
    "made": "hand",
    "kind": "buff",
+   "source_kind": "spell",
    "duration": "ticks",
    "effects": [
     {

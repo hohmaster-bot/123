@@ -626,7 +626,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `resources` and on the commands that refresh every panel
 - returns: map
-- window: ui/layout_facts.py, ui/pool_rows.py, ui/resources_block.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
+- window: app/status_list.py, ui/layout_facts.py, ui/pool_rows.py, ui/resources_block.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
 - `account`: map
   - `attention`: int
   - `training`: int
@@ -970,7 +970,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `statuses` and on the commands that refresh every panel
 - returns: map
-- window: ui/layout_facts.py, ui/status_blocks.py
+- window: app/status_list.py, ui/layout_facts.py, ui/status_blocks.py, ui/status_list.py
 - `active`: ActiveList
   - `attacks`: tuple[ActiveAttack]
   - `activated_items`: tuple[]

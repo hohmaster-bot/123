@@ -102,7 +102,8 @@
    {"name": "status_block", "type": "list"}
   ],
   "statuses": [
-   {"name": "duration", "type": "str", "allowed": ["ticks", "end_of_combat", "infinite", "instant"]},
+   {"name": "duration", "type": "str", "allowed": ["ticks", "end_of_combat", "infinite", "instant", "short_rest", "long_rest"]},
+   {"name": "source_kind", "type": "str", "allowed": ["", "basic", "own", "class", "race", "item", "feat", "stance", "spell", "ability", "quirk", "injury", "training", "template", "mechanics", "other"]},
    {"name": "full_ticks", "type": "int"},
    {"name": "effects", "type": "list"},
    {"name": "per_tick_hp", "type": "int"},

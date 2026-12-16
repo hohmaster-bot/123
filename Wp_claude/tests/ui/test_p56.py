@@ -121,7 +121,7 @@ def _class_toggle():
     on_class = next(x for x in s.character.statuses if x.name == SHIELD).active
     pw = window(w)
     p = pw.page
-    p.set_source("class")
+    p.set_source("ability")            # package 72: the player's own ability is the kind "Abilities"
     QAPP.processEvents()
     i = row_of(p, SHIELD)
     in_window = p.shown[i].active
@@ -141,7 +141,7 @@ def _class_toggle():
     return on_class, in_window, off, mode.endswith("\u0432\u044b\u043a\u043b"), group, ok
 
 
-S.case("class-toggle", "one state, two places: on in the Class tab = on in the window (source Class); ended in the "
+S.case("class-toggle", "one state, two places: on in the Class tab = on in the window (source Abilities, package 72); ended in the "
        "window = off in the Class tab; saved to the own source 'Soyuzniki'; the dark screenshot",
        (True, True, False, True, ("group:" + ALLIES, [SHIELD]), True))(_class_toggle)
 

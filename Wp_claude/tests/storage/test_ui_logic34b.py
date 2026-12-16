@@ -11,6 +11,7 @@ from wp.app import views as vw  # noqa: E402
 from wp.commands import dispatch  # noqa: E402
 from wp.core.effects import Status  # noqa: E402
 from wp.model.character import Character  # noqa: E402
+from wp.app import status_end as se  # noqa: E402
 from wp.ui import combat_logic as cl  # noqa: E402
 
 S = Suite("test_ui_logic34b")
@@ -20,15 +21,9 @@ CH = Character(statuses=(Status("Rage", sid="rage", duration="ticks", remaining=
 ENTRIES = vw.VIEWS["statuses"](CH)["container"].entries
 
 
-def ids(mode):
-    return [e.eid for e in cl.filter_entries(ENTRIES, mode)]
-
-
-S.case("f-filters", "UI_WISHES 8: All = every entry; Active = rage (hidden left out); Favorites = bless (hidden out)",
-       (["rage", "bless", "hid"], ["rage"], ["bless"]))(lambda: (ids("all"), ids("active"), ids("favorites")))
 S.case("f-text", "buffs.md: rage 3 rounds left; bless inactive -> off; an endless active buff -> no end",
        (("statuses.rounds", (3,)), ("statuses.off", ()), ("statuses.infinite", ())))(
-    lambda: tuple(cl.entry_text(e) for e in ENTRIES))
+    lambda: tuple(se.entry_text(e) for e in ENTRIES))
 
 
 def _squares(spent):

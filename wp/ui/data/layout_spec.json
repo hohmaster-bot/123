@@ -47,7 +47,7 @@
  "tab_order": ["skills", "spells", "inventory", "pouch", "doll", "base", "feats", "class", "race", "journal", "abilities", "injuries", "drives", "narrative", "training"],
  "tab_show": {"spells": "spells"},
  "more_extra": ["tab.catalogs", "tab.settings"],
- "status_filters": ["layout.status.combat", "layout.status.long", "layout.status.all", "layout.status.add"],
+ "status_filters": ["statuses.filter.all", "status_kind.class", "status_kind.race", "status_kind.own", "status_kind.basic", "layout.status.add"],
  "action_rows": [
   [["main", "combat.start"], ["label", "layout.act.actions"], ["square", "actions"], ["label", "layout.act.reaction"], ["square", "reactions"], ["button", "combat.zero"]],
   [["main", "resources.button.take_damage"], ["main", "resources.button.heal"], ["button", "tab.rest"], ["button", "layout.act.rare"]]

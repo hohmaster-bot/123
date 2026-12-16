@@ -165,10 +165,10 @@ def status_rows(session, rec):
     duration formula, escape DC, text), ...); rounds = the formula on the current sheet for a known spell (None =
     until ended, or a catalog entry)."""
     from wp.commands import status_cmds as sc
-    from wp.commands.catalog_take_cmds import status_block
+    from wp.model import spell_blocks
     if rec is None:
         return ()
-    block = status_block(rec) if isinstance(rec, dict) else rec.status_block
+    block = spell_blocks.from_entry(rec) if isinstance(rec, dict) else spell_blocks.of(rec)
     out = []
     for i, row in enumerate(block):
         n = None

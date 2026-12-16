@@ -28,7 +28,10 @@ PLACES = 1
 CLOSE = 10.0                           # below this distance a pair is called close in the report
 GROUPS = {"resources": ("hp", "balance", "mana", "spirit", "comfort", "pool", "temp_hp", "pain"),
           "ac": ("ac_base", "ac_armor", "ac_shield", "ac_natural", "ac_deflection", "ac_dodge", "ac_size", "ac_insight",
-                 "ac_morale", "ac_luck", "ac_competence", "ac_circumstance", "ac_flat")}
+                 "ac_morale", "ac_luck", "ac_competence", "ac_circumstance", "ac_flat"),
+          "statuses": ("status_class", "status_race", "status_item", "status_feat", "status_stance", "status_spells",
+                       "status_ability", "status_quirk", "status_injury", "status_training", "status_template",
+                       "status_mechanics", "status_other", "status_basic", "status_own")}
 
 
 def _mul(matrix, v):

@@ -565,45 +565,9 @@
    "note": "Клетка игрока; назначает её пока только запись кнопки (этап 5)"
   },
   {
-   "id": "block:reminders/RemindersBlock.active_buttons.*",
-   "area": "block:reminders",
-   "label": "Неостановимое чудовище: сбросить метку",
-   "kind": "button",
-   "owner": "RemindersBlock",
-   "file": "wp/ui/status_blocks.py",
-   "frequency": "combat",
-   "target": "reminders",
-   "duplicate": "",
-   "note": "Способности с действием: особые атаки; их же можно положить в ячейку"
-  },
-  {
    "id": "block:reminders/RemindersBlock.head",
    "area": "block:reminders",
-   "label": "Напоминания (N) ▾",
-   "kind": "button",
-   "owner": "RemindersBlock",
-   "file": "wp/ui/status_blocks.py",
-   "frequency": "rare",
-   "target": "reminders",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "block:reminders/RemindersBlock.trigger_rows.*.delete",
-   "area": "block:reminders",
-   "label": "Убрать",
-   "kind": "button",
-   "owner": "RemindersBlock",
-   "file": "wp/ui/status_blocks.py",
-   "frequency": "rare",
-   "target": "reminders",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "block:reminders/RemindersBlock.trigger_rows.*.handled",
-   "area": "block:reminders",
-   "label": "Сделано",
+   "label": "Напоминания (N) ▸",
    "kind": "button",
    "owner": "RemindersBlock",
    "file": "wp/ui/status_blocks.py",
@@ -1033,28 +997,28 @@
    "note": "Щелчок по «сейчас / максимум» открывает источники числа"
   },
   {
-   "id": "block:statuses/StatusesBlock.add",
+   "id": "block:statuses/StatusBox.name",
    "area": "block:statuses",
-   "label": "+ Добавить",
+   "label": "При смерти (ХП ниже N)",
    "kind": "button",
-   "owner": "StatusesBlock",
-   "file": "wp/ui/status_blocks.py",
+   "owner": "StatusBox",
+   "file": "wp/ui/status_list.py",
    "frequency": "rare",
    "target": "statuses",
    "duplicate": "",
    "note": ""
   },
   {
-   "id": "block:statuses/StatusesBlock.filters.active",
+   "id": "block:statuses/StatusesBlock.add",
    "area": "block:statuses",
-   "label": "Активные",
+   "label": "+ Статус",
    "kind": "button",
    "owner": "StatusesBlock",
-   "file": "wp/ui/status_blocks.py",
+   "file": "wp/ui/status_list.py",
    "frequency": "rare",
    "target": "statuses",
    "duplicate": "",
-   "note": "Станет «В бою / Долгие / Все» (10.11)"
+   "note": ""
   },
   {
    "id": "block:statuses/StatusesBlock.filters.all",
@@ -1062,94 +1026,94 @@
    "label": "Все",
    "kind": "button",
    "owner": "StatusesBlock",
-   "file": "wp/ui/status_blocks.py",
+   "file": "wp/ui/status_list.py",
    "frequency": "rare",
    "target": "statuses",
    "duplicate": "",
-   "note": "Станет «В бою / Долгие / Все» (10.11)"
+   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
   },
   {
-   "id": "block:statuses/StatusesBlock.filters.favorites",
+   "id": "block:statuses/StatusesBlock.filters.basic",
    "area": "block:statuses",
-   "label": "Избранные",
+   "label": "Базовые",
    "kind": "button",
    "owner": "StatusesBlock",
-   "file": "wp/ui/status_blocks.py",
+   "file": "wp/ui/status_list.py",
    "frequency": "rare",
    "target": "statuses",
    "duplicate": "",
-   "note": "Станет «В бою / Долгие / Все» (10.11)"
+   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
   },
   {
-   "id": "block:statuses/StatusesBlock.rows.*.conditions.*",
+   "id": "block:statuses/StatusesBlock.filters.class",
    "area": "block:statuses",
-   "label": "Тяжёлый замах",
-   "kind": "check",
+   "label": "Класс",
+   "kind": "button",
    "owner": "StatusesBlock",
-   "file": "wp/ui/status_blocks.py",
+   "file": "wp/ui/status_list.py",
    "frequency": "rare",
    "target": "statuses",
    "duplicate": "",
-   "note": ""
+   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
   },
   {
-   "id": "block:statuses/StatusesBlock.rows.*.edit",
+   "id": "block:statuses/StatusesBlock.filters.injury",
    "area": "block:statuses",
-   "label": "Изменить",
+   "label": "Травмы",
    "kind": "button",
    "owner": "StatusesBlock",
-   "file": "wp/ui/status_blocks.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "status_switch",
-   "note": "В строке статуса"
-  },
-  {
-   "id": "block:statuses/StatusesBlock.rows.*.name",
-   "area": "block:statuses",
-   "label": "Тяжёлый замах",
-   "kind": "button",
-   "owner": "StatusesBlock",
-   "file": "wp/ui/status_blocks.py",
+   "file": "wp/ui/status_list.py",
    "frequency": "rare",
    "target": "statuses",
    "duplicate": "",
-   "note": ""
+   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
   },
   {
-   "id": "block:statuses/StatusesBlock.rows.*.on",
+   "id": "block:statuses/StatusesBlock.filters.own",
    "area": "block:statuses",
-   "label": "Вкл",
+   "label": "Свои",
    "kind": "button",
    "owner": "StatusesBlock",
-   "file": "wp/ui/status_blocks.py",
-   "frequency": "combat",
-   "target": "statuses",
-   "duplicate": "status_switch",
-   "note": ""
-  },
-  {
-   "id": "block:statuses/StatusesBlock.rows.*.remove",
-   "area": "block:statuses",
-   "label": "Удалить",
-   "kind": "button",
-   "owner": "StatusesBlock",
-   "file": "wp/ui/status_blocks.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "status_switch",
-   "note": "В строке статуса"
-  },
-  {
-   "id": "block:statuses/StatusesBlock.rows.*.star",
-   "area": "block:statuses",
-   "label": "★",
-   "kind": "button",
-   "owner": "StatusesBlock",
-   "file": "wp/ui/status_blocks.py",
+   "file": "wp/ui/status_list.py",
    "frequency": "rare",
    "target": "statuses",
-   "duplicate": "favorite",
+   "duplicate": "",
+   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
+  },
+  {
+   "id": "block:statuses/StatusesBlock.filters.race",
+   "area": "block:statuses",
+   "label": "Раса",
+   "kind": "button",
+   "owner": "StatusesBlock",
+   "file": "wp/ui/status_list.py",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
+  },
+  {
+   "id": "block:statuses/StatusesBlock.filters.spells",
+   "area": "block:statuses",
+   "label": "Заклинания",
+   "kind": "button",
+   "owner": "StatusesBlock",
+   "file": "wp/ui/status_list.py",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"
+  },
+  {
+   "id": "block:statuses/StatusesBlock.off_line",
+   "area": "block:statuses",
+   "label": "Выключенные: N ▸",
+   "kind": "button",
+   "owner": "StatusesBlock",
+   "file": "wp/ui/status_list.py",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
    "note": ""
   },
   {
@@ -2137,6 +2101,198 @@
    "note": "Меню кнопок «Метамагия» и «Статусы» строки заклинания"
   },
   {
+   "id": "popup:statuses/*",
+   "area": "popup:statuses",
+   "label": "Тяжёлый замах",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Базовые",
+   "area": "popup:statuses",
+   "label": "Базовые",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/В избранное",
+   "area": "popup:statuses",
+   "label": "В избранное",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Вкл",
+   "area": "popup:statuses",
+   "label": "Вкл",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Все",
+   "area": "popup:statuses",
+   "label": "Все",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Выбрать картинку",
+   "area": "popup:statuses",
+   "label": "Выбрать картинку",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Заклинания",
+   "area": "popup:statuses",
+   "label": "Заклинания",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Изменить статус",
+   "area": "popup:statuses",
+   "label": "Изменить статус",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Класс",
+   "area": "popup:statuses",
+   "label": "Класс",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Открыть в окне статусов",
+   "area": "popup:statuses",
+   "label": "Открыть в окне статусов",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Откуда числа",
+   "area": "popup:statuses",
+   "label": "Откуда числа",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Раса",
+   "area": "popup:statuses",
+   "label": "Раса",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Свои",
+   "area": "popup:statuses",
+   "label": "Свои",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Убрать из избранного",
+   "area": "popup:statuses",
+   "label": "Убрать из избранного",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Удалить с листа",
+   "area": "popup:statuses",
+   "label": "Удалить с листа",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Удалить со всем, что он принёс",
+   "area": "popup:statuses",
+   "label": "Удалить со всем, что он принёс",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
    "id": "popup:tabs/Драйвы",
    "area": "popup:tabs",
    "label": "Драйвы",
@@ -2365,12 +2521,48 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/status_add.py:pick_picture:ask_path",
+   "area": "question",
+   "label": "Картинка",
+   "kind": "ask_path",
+   "owner": "pick_picture",
+   "file": "wp/ui/status_add.py",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/status_add.py:set_picture:ask_path",
+   "area": "question",
+   "label": "Картинка",
+   "kind": "ask_path",
+   "owner": "set_picture",
+   "file": "wp/ui/status_add.py",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/status_blocks.py:press_active:ask_int",
    "area": "question",
    "label": "",
    "kind": "ask_int",
    "owner": "press_active",
    "file": "wp/ui/status_blocks.py",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/status_list.py:__init__:info",
+   "area": "question",
+   "label": "",
+   "kind": "info",
+   "owner": "__init__",
+   "file": "wp/ui/status_list.py",
    "frequency": "rare",
    "target": "statuses",
    "duplicate": "",
@@ -4561,6 +4753,18 @@
    "note": "На своей вкладке"
   },
   {
+   "id": "tab:spells/SpellsPage.buttons.to_self",
+   "area": "tab:spells",
+   "label": "Применить к себе",
+   "kind": "button",
+   "owner": "SpellsPage",
+   "file": "wp/ui/tab_spells.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:spells/SpellsPage.buttons.upgrades",
    "area": "tab:spells",
    "label": "Усиления",
@@ -5461,6 +5665,42 @@
    "note": "Редактор эффектов записи"
   },
   {
+   "id": "window:EndDialog/EndDialog.cancel",
+   "area": "window:EndDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "EndDialog",
+   "file": "wp/ui/end_field.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Вопрос «когда закончится» (пакет 72)"
+  },
+  {
+   "id": "window:EndDialog/EndDialog.end",
+   "area": "window:EndDialog",
+   "label": "Вручную / Конец боя / Короткий отдых",
+   "kind": "list",
+   "owner": "EndDialog",
+   "file": "wp/ui/end_field.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Вопрос «когда закончится» (пакет 72)"
+  },
+  {
+   "id": "window:EndDialog/EndDialog.ok",
+   "area": "window:EndDialog",
+   "label": "Поставить",
+   "kind": "button",
+   "owner": "EndDialog",
+   "file": "wp/ui/end_field.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Вопрос «когда закончится» (пакет 72)"
+  },
+  {
    "id": "window:FormDialog:catalog:*/FormDialog.cancel_button",
    "area": "window:FormDialog:catalog:*",
    "label": "Отмена",
@@ -5923,90 +6163,6 @@
    "kind": "list",
    "owner": "FormDialog",
    "file": "wp/ui/form_dialog.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:statuses/FormDialog.cancel_button",
-   "area": "window:FormDialog:statuses",
-   "label": "Отмена",
-   "kind": "button",
-   "owner": "FormDialog",
-   "file": "wp/ui/form_dialog.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:statuses/FormDialog.save_button",
-   "area": "window:FormDialog:statuses",
-   "label": "Сохранить",
-   "kind": "button",
-   "owner": "FormDialog",
-   "file": "wp/ui/form_dialog.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:statuses/FormDialog.widgets.*",
-   "area": "window:FormDialog:statuses",
-   "label": "Название",
-   "kind": "text",
-   "owner": "FormDialog",
-   "file": "wp/ui/form_dialog.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:statuses/TableField.add_button",
-   "area": "window:FormDialog:statuses",
-   "label": "+ строка",
-   "kind": "button",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:statuses/TableField.list[*]",
-   "area": "window:FormDialog:statuses",
-   "label": "Временные ХП / ХП / Мана",
-   "kind": "list",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:statuses/TableField.remove_button",
-   "area": "window:FormDialog:statuses",
-   "label": "- строка",
-   "kind": "button",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:statuses/TableField.table",
-   "area": "window:FormDialog:statuses",
-   "label": "Событие, Текст, Действие, Цель, Число",
-   "kind": "table",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
    "frequency": "editor",
    "target": "editor",
    "duplicate": "",
@@ -6793,6 +6949,18 @@
    "note": "Каталог"
   },
   {
+   "id": "window:PageWindow:catalogs/CatalogsPage.buttons.to_self",
+   "area": "window:PageWindow:catalogs",
+   "label": "Применить к себе",
+   "kind": "button",
+   "owner": "CatalogsPage",
+   "file": "wp/ui/tab_catalogs.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Каталог"
+  },
+  {
    "id": "window:PageWindow:catalogs/CatalogsPage.field_boxes.module",
    "area": "window:PageWindow:catalogs",
    "label": "Игровой модуль: все / Классик / Псионика (SRD N.N, OGL)",
@@ -7468,6 +7636,18 @@
    "id": "window:PageWindow:statuses/StatusWindowPage.buttons.self",
    "area": "window:PageWindow:statuses",
    "label": "На себя",
+   "kind": "button",
+   "owner": "StatusWindowPage",
+   "file": "wp/ui/status_window.py",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно статусов: то, что откроет «+ Добавить»"
+  },
+  {
+   "id": "window:PageWindow:statuses/StatusWindowPage.buttons.star",
+   "area": "window:PageWindow:statuses",
+   "label": "В избранное / убрать",
    "kind": "button",
    "owner": "StatusWindowPage",
    "file": "wp/ui/status_window.py",
@@ -8281,18 +8461,6 @@
    "note": "Короткий отдых"
   },
   {
-   "id": "window:ShortRestDialog/ShortRestDialog.counts.spirit",
-   "area": "window:ShortRestDialog",
-   "label": "дух (N БП)",
-   "kind": "number",
-   "owner": "ShortRestDialog",
-   "file": "wp/ui/rest_dialog.py",
-   "frequency": "combat",
-   "target": "actions",
-   "duplicate": "",
-   "note": "Короткий отдых"
-  },
-  {
    "id": "window:ShortRestDialog/ShortRestDialog.mana",
    "area": "window:ShortRestDialog",
    "label": "Мана: сколько даёт мастер (N БП, один раз за отдых)",
@@ -8363,6 +8531,270 @@
    "target": "params",
    "duplicate": "",
    "note": "Одно окно для любого числа листа"
+  },
+  {
+   "id": "window:StatusAddDialog/EffectRow.btype",
+   "area": "window:StatusAddDialog",
+   "label": "без типа / алхимический / доспех",
+   "kind": "list",
+   "owner": "EffectRow",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/EffectRow.plus",
+   "area": "window:StatusAddDialog",
+   "label": "+ Эффект",
+   "kind": "button",
+   "owner": "EffectRow",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/EffectRow.target",
+   "area": "window:StatusAddDialog",
+   "label": "КД / Действий / Штраф доспеха к навыкам",
+   "kind": "list",
+   "owner": "EffectRow",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/EffectRow.value",
+   "area": "window:StatusAddDialog",
+   "label": "число",
+   "kind": "text",
+   "owner": "EffectRow",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.after",
+   "area": "window:StatusAddDialog",
+   "label": "Что начнётся после",
+   "kind": "list",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.after_ask",
+   "area": "window:StatusAddDialog",
+   "label": "Спросить перед этим",
+   "kind": "check",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.basic",
+   "area": "window:StatusAddDialog",
+   "label": "Показывать во вкладке «Базовые»",
+   "kind": "check",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.button[*]",
+   "area": "window:StatusAddDialog",
+   "label": "КД N  ✕",
+   "kind": "button",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.cancel",
+   "area": "window:StatusAddDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.end",
+   "area": "window:StatusAddDialog",
+   "label": "Вручную / Конец боя / Короткий отдых",
+   "kind": "list",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.list",
+   "area": "window:StatusAddDialog",
+   "label": "",
+   "kind": "table",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.make",
+   "area": "window:StatusAddDialog",
+   "label": "+ Добавить",
+   "kind": "button",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.name",
+   "area": "window:StatusAddDialog",
+   "label": "Название",
+   "kind": "text",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.ok",
+   "area": "window:StatusAddDialog",
+   "label": "Поставить",
+   "kind": "button",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.pages.basic",
+   "area": "window:StatusAddDialog",
+   "label": "Базовые",
+   "kind": "button",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.pages.catalog",
+   "area": "window:StatusAddDialog",
+   "label": "Каталог",
+   "kind": "button",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.pages.new",
+   "area": "window:StatusAddDialog",
+   "label": "Создать свой",
+   "kind": "button",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.pages.own",
+   "area": "window:StatusAddDialog",
+   "label": "Свои",
+   "kind": "button",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.pages.spells",
+   "area": "window:StatusAddDialog",
+   "label": "Заклинания",
+   "kind": "button",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.picture",
+   "area": "window:StatusAddDialog",
+   "label": "Выбрать файл",
+   "kind": "button",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.search",
+   "area": "window:StatusAddDialog",
+   "label": "Поиск по названию",
+   "kind": "text",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
+  },
+  {
+   "id": "window:StatusAddDialog/StatusAddDialog.text",
+   "area": "window:StatusAddDialog",
+   "label": "Описание",
+   "kind": "text",
+   "owner": "StatusAddDialog",
+   "file": "wp/ui/status_add.py",
+   "frequency": "combat",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Окно «+ Статус» (пакет 72)"
   },
   {
    "id": "window:ThemeEditor/ThemeEditor.copy_button",
@@ -8498,7 +8930,7 @@
   {
    "id": "activate_status",
    "files": [
-    "wp/ui/status_blocks.py",
+    "wp/ui/status_list.py",
     "wp/ui/status_window.py",
     "wp/ui/tab_class.py"
    ],
@@ -8660,6 +9092,7 @@
   {
    "id": "apply_status",
    "files": [
+    "wp/ui/status_add.py",
     "wp/ui/status_window.py"
    ],
    "frequency": "combat",
@@ -8982,6 +9415,7 @@
   {
    "id": "delete_status",
    "files": [
+    "wp/ui/status_list.py",
     "wp/ui/status_window.py"
    ],
    "frequency": "rare",
@@ -9053,6 +9487,8 @@
   {
    "id": "edit_entry",
    "files": [
+    "wp/ui/status_list.py",
+    "wp/ui/status_window.py",
     "wp/ui/tab_catalogs.py",
     "wp/ui/tab_narrative.py",
     "wp/app/forms.py"
@@ -9486,7 +9922,7 @@
   {
    "id": "remove_status",
    "files": [
-    "wp/ui/status_blocks.py",
+    "wp/ui/status_list.py",
     "wp/ui/status_window.py",
     "wp/ui/tab_class.py"
    ],
@@ -9497,7 +9933,7 @@
   {
    "id": "remove_taken",
    "files": [
-    "wp/ui/status_blocks.py",
+    "wp/ui/status_list.py",
     "wp/ui/tab_pages.py"
    ],
    "frequency": "editor",
@@ -9894,7 +10330,7 @@
   {
    "id": "set_manual_condition",
    "files": [
-    "wp/ui/status_blocks.py",
+    "wp/ui/status_list.py",
     "wp/ui/tab_pages2.py"
    ],
    "frequency": "combat",
@@ -10015,7 +10451,8 @@
   {
    "id": "set_status_favorite",
    "files": [
-    "wp/ui/status_blocks.py"
+    "wp/ui/status_list.py",
+    "wp/ui/status_window.py"
    ],
    "frequency": "rare",
    "target": "statuses",
@@ -10123,6 +10560,7 @@
    "files": [
     "wp/ui/spell_status_ui.py",
     "wp/ui/status_window.py",
+    "wp/ui/tab_spells.py",
     "wp/app/form_tables.py",
     "wp/app/data/forms.json"
    ],
@@ -10321,6 +10759,7 @@
   "window:DurabilityDialog",
   "window:EditPopup",
   "window:EffectDialog",
+  "window:EndDialog",
   "window:FormDialog:catalog:*",
   "window:FormDialog:class",
   "window:FormDialog:drives",
@@ -10330,7 +10769,6 @@
   "window:FormDialog:pools",
   "window:FormDialog:sheet",
   "window:FormDialog:skills",
-  "window:FormDialog:statuses",
   "window:HpRollsDialog",
   "window:ItemCard",
   "window:LayoutEditor",
@@ -10362,6 +10800,7 @@
   "window:RulesDialog",
   "window:ShortRestDialog",
   "window:SourcesDialog",
+  "window:StatusAddDialog",
   "window:ThemeEditor"
  ]
 }

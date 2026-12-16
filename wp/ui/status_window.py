@@ -6,7 +6,7 @@ the status catalog / the statuses of the spell catalog) over one table: name, bu
 (on, rounds left), the escape DC, the source. The hover of every row: the source, the effect text and lines, the
 rounds left, the escape DC, the aftermath. Buttons (what the selected row allows, app/status_window.actions):
 On / End (activate_status / remove_status: the same record the Class tab switches), Rounds... (set_status_duration),
-Apply... (apply_status: the rounds typed by hand, 0 = its own duration), Timer only... (apply_status timer / the
+Apply... (apply_status: the one field "when it ends", package 72: rounds or a picked end), Timer only... (apply_status timer / the
 spell_status timer), On myself (spell_status: the rounds of the spell formula), Save as source... (package 57: a
 catalog entry of the own source in the user catalog, app/status_window.save_as_source),
 Edit (the short form statuses_own), Delete (delete_status). Every change is a Session command (D25).
@@ -14,6 +14,7 @@ Edit (the short form statuses_own), Delete (delete_status). Every change is a Se
 from PySide6.QtWidgets import QComboBox
 
 from wp.app import status_window as sw
+from wp.ui.end_field import ask_end, params
 from wp.ui.tab_pages import Page
 
 NEWLINE = "\n"
@@ -22,7 +23,7 @@ NEWLINE = "\n"
 class StatusWindowPage(Page):
     TAB = "status_window"
     COLS = ("name", "kind", "state", "escape", "source")
-    ACTIONS = ("on", "end", "rounds", "apply", "timer", "self", "save", "edit", "delete")
+    ACTIONS = ("on", "end", "rounds", "apply", "timer", "self", "star", "save", "edit", "delete")
 
     def __init__(self, block):
         super().__init__(block)
@@ -43,9 +44,19 @@ class StatusWindowPage(Page):
             self.source.setCurrentIndex(i)
         return i >= 0
 
+    def show_status(self, sid):
+        """Package 72: a click on a box of the main window: every status of the character, that one selected."""
+        self.set_source(sw.ALL)
+        i = next((i for i, r in enumerate(self.shown) if r.sid == sid), -1)
+        if i >= 0:
+            self.select(i)
+        return i >= 0
+
     def source_label(self, tr, src):
         if src.startswith(sw.GROUP):
             return tr("status_window.source.group", name=src[len(sw.GROUP):])
+        if src in sw.CATEGORIES + sw.sk.TABS:
+            return tr("status_kind." + src)
         return tr("status_window.source." + src)
 
     def _sources(self, tr, s):
@@ -80,14 +91,14 @@ class StatusWindowPage(Page):
             return tr("status_window.state.rounds", n=r.remaining)
         if r.nominal_rounds:
             return tr("status_window.state.nominal")
-        return tr("status_window.state.on_" + (r.duration if r.duration in (sw.END_OF_COMBAT,) else "infinite"))
+        return tr("status_window.state.on_" + (r.duration if r.duration in sw.PICKED_ENDS else "infinite"))
 
     def kind_text(self, tr, kind):
         return tr("status_window.kind." + (kind or "none"))
 
     def place_text(self, tr, r):
         if r.place == sw.SHEET:
-            label = tr("status_window.source." + r.category)
+            label = tr("status_kind." + r.category)
             return label + (" / " + r.group if r.group else "")
         return tr("status_window.place." + r.place)
 
@@ -157,10 +168,17 @@ class StatusWindowPage(Page):
         if key == "on":
             ticks = None
             if r.duration == sw.TICKS and not r.full_ticks:
-                ticks = self._ask_rounds("status_window.ask.rounds", 1, name=r.name)
-                if not ticks:
+                how = ask_end(self.block.win, r.name)      # package 72 D: the one field, by hand by default
+                if how is None:
                     return None
+                if not how["full_ticks"]:
+                    got = self.run("edit_entry", collection="statuses", oid=r.sid, **how)
+                    if not got.ok:
+                        return got
+                ticks = how["full_ticks"] or None
             return self.run("activate_status", sid=r.sid, ticks=ticks)
+        if key == "star":
+            return self.run("set_status_favorite", sid=r.sid, value=not r.favorite)
         if key == "end":
             return self.run("remove_status", sid=r.sid)
         if key == "rounds":
@@ -171,13 +189,14 @@ class StatusWindowPage(Page):
         if key == "timer" and r.place == sw.SPELL_ROW and r.rounds is not None:
             return self.run("spell_status", spid=r.spid, index=r.index, timer=True)
         if key in ("apply", "timer"):
-            n = self._ask_rounds("status_window.ask.apply", r.full_ticks, name=r.name)
-            if n is None:
+            own = (r.duration, r.full_ticks) if r.duration != sw.TICKS or r.full_ticks else ()
+            how = ask_end(self.block.win, r.name, *own)    # package 72 D: its own end is offered, else by hand
+            if how is None:
                 return None
             if r.place == sw.SPELL_ROW:
-                return self.run("spell_status", spid=r.spid, index=r.index, timer=True, ticks=n or None)
-            return self.run("apply_status", entry=r.entry, ticks=n or None, timer=key == "timer",
-                            source="spell:catalog:" + r.source if r.place == sw.SPELL_ENTRY else "")
+                return self.run("spell_status", spid=r.spid, index=r.index, timer=True, **params(how))
+            return self.run("apply_status", entry=r.entry, timer=key == "timer",
+                            source="spell:catalog:" + r.source if r.place == sw.SPELL_ENTRY else "", **params(how))
         if key == "save":
             return self.save_group(r)
         if key == "edit":

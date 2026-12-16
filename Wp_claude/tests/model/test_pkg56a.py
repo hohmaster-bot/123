@@ -271,8 +271,8 @@ def _own_toggle():
     return sw.category(ch, s0), dispatch(ch, "activate_status", sid=s0.sid).state.statuses[-1].active
 
 
-S.case("own-toggle", "an own on / off ability: its status is under Class; switched on by the same record",
-       ("class", True))(_own_toggle)
+S.case("own-toggle", "an own on / off ability: its status is under Abilities (package 72: the source kind); switched on by the same record",
+       ("ability", True))(_own_toggle)
 
 
 def _group():

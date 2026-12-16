@@ -183,6 +183,18 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/ui/status_list.py": {
+     "ICON": "px, the picture of a status (UI, not a rule; package 72)",
+     "NAME_LEAST": "px, the narrowest name (UI, not a rule; package 72)",
+     "AIR": "px inside a box (UI, not a rule; package 72)"
+    },
+    "wp/ui/status_add.py": {
+     "TEXT_LINES": "the lines of the text field (UI, not a rule; package 72)",
+     "VALUE_AIR": "px round the words of the number field (UI, not a rule; package 72)"
+    },
+    "wp/app/status_add.py": {
+     "LIMIT": "the rows of one page of the dialog (UI, not a rule; package 72)"
+    },
     "wp/ui/sheet_window.py": {
       "COLUMN_GAP": "px between the two columns of a section of the sheet (UI layout; package 66)",
       "NAME_COLUMNS": "the names stand in two columns (UI layout; package 66)"
@@ -434,6 +446,17 @@
     }
   },
   "inline": {
+    "wp/ui/status_list.py": {
+     "3": "a place in a tuple (the summons) (UI, not a rule; package 72)"
+    },
+    "wp/ui/status_add.py": {
+     "2": "a stretch of a row or a place in a tuple (UI, not a rule; package 72)",
+     "3": "a stretch of a row or a place in a tuple (UI, not a rule; package 72)",
+     "4": "a place in a tuple (the source of a row) (UI, not a rule; package 72)"
+    },
+    "wp/app/status_list.py": {
+     "2": "a place in a tuple (the text after the colon) (UI, not a rule; package 72)"
+    },
     "wp/ui/layout_need.py": {
       "2": "both sides of a block, half of a gap (UI geometry, not a rule; package 65)"
     },
@@ -565,9 +588,6 @@
     },
     "wp/ui/screen_blocks.py": {
       "2": "half of a gap (UI, not a rule; package 70)"
-    },
-    "wp/ui/status_blocks.py": {
-      "3": "a place in a tuple (the summons) (UI, not a rule; package 70)"
     },
     "wp/ui/work_tabs.py": {
       "4": "a quarter of a gap between the tabs (UI, not a rule; package 70)"

@@ -1,9 +1,6 @@
-"""The statuses, favourites and reminders blocks of the Classic window (package 34 part 2, Phase 5 step 5;
-UI_WISHES "Classic screen v2" point 8).
+"""The favourites and reminders blocks of the Classic window (package 34 part 2, Phase 5 step 5; UI_WISHES "Classic
+screen v2" point 8) and what they share with the statuses block (_Scroll, _clear; that block: status_list.py, pkg 72).
 
-StatusesBlock: the buffs / statuses / injuries of the statuses view (container entries) with the filter All / Active /
-Favorites (combat_logic.filter_entries); each row: the name (a click opens its effects in the Sources dialog), the
-duration / charges text, an On / Off button (activate_status / remove_status) and a star (set_status_favorite).
 FavoritesBlock: the favourite statuses and abilities (statuses view "favorites"); a click on an ability star removes
 it (set_favorite on=False). RemindersBlock: the standing reminders of the character and the one-shot reminders of
 this Session (Session.reminders_view; a one-shot one has a dismiss button: Session.dismiss_note).
@@ -11,11 +8,10 @@ Every change is a Session command; the blocks read only views (D25).
 Package 70 (stage 4): no favourites / no reminders = the block is not there; the reminders are one line "Reminders (n)"
 that opens by itself where there is room and by a click where there is none.
 """
-from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import favorite_names as fn
 from wp.i18n import i18n
-from wp.ui import combat_logic as cl
 from wp.ui import components as cp
 from wp.ui.blocks import Block
 from wp.ui.flow_layout import FlowLayout
@@ -97,150 +93,6 @@ class _Scroll(Block):
         self.message.setVisible(bool(self.message.text()))
         self.changed()
         return r
-
-
-class StatusesBlock(_Scroll):
-    def __init__(self, pid, item, shell):
-        super().__init__(pid, item, shell)
-        self.mode = cl.ALL
-        self.box.removeWidget(self.title)
-        bar = FlowLayout()
-        bar.addWidget(self.title)
-        self.filters = {}
-        for m in cl.MODES:
-            b = cp.by_key(QPushButton(), "filter")
-            b.setCheckable(True)
-            b.setProperty("mode", m)
-            b.clicked.connect(self._filter_clicked)    # a bound method, no lambda: no cycle kept past a rebuild
-            self.filters[m] = b
-            bar.addWidget(b)
-        self.add = cp.by_key(QPushButton(), "status_add")
-        self.add.clicked.connect(self.open_window)
-        bar.addWidget(self.add)
-        self.box.insertLayout(0, bar)
-        self.entries, self.rows, self.summons, self.summon_rows = (), {}, (), {}
-
-    def _filter_clicked(self):
-        return self.set_mode(self.sender().property("mode"))
-
-    def open_window(self):
-        """Every status of the catalog and the own ones: the status window (package 56)."""
-        from wp.ui.page_window import open_page
-        return None if self.win is None or self.session.character is None else open_page(self.win, "statuses")
-
-    def set_mode(self, mode):
-        self.mode = mode
-        self._show()
-        self.changed()
-
-    def _read(self):
-        if self.session.character is not None:
-            st = self.session.view("statuses")
-            self.entries = tuple(st["container"].entries)
-            self.summons = tuple(st.get("summons", ()))
-
-    def shown(self):
-        return [e.eid for e in cl.filter_entries(self.entries, self.mode)]
-
-    def _show(self):
-        if self._tr is None:
-            return
-        tr = self._tr
-        self.add.setText(tr("layout.status.add"))
-        for m, b in self.filters.items():
-            b.setText(tr("statuses.filter." + m))
-            b.setChecked(m == self.mode)
-        _clear(self.list)
-        self.rows = {}
-        if not self.entries and not any(s[3] for s in self.summons):      # one line invites (design 10.1)
-            empty = QLabel(tr("layout.status.empty"))
-            empty.setObjectName("muted")
-            self.list.addWidget(empty)
-        for e in cl.filter_entries(self.entries, self.mode):
-            row = FlowLayout()
-            name = QPushButton(e.name or e.eid)
-            name.setObjectName("link")
-            name.clicked.connect(lambda _=False, sid=e.eid: self.open_effects(sid))
-            key, values = cl.entry_text(e)
-            info = QLabel(tr(key, values=values) + (" %d/%d" % tuple(e.charges) if e.charges else ""))
-            info.setObjectName("muted")
-            row.addWidget(name)
-            row.addWidget(info)
-            widgets = {"name": name, "info": info}
-            if e.kind == STATUS:
-                on = QPushButton(tr("statuses.on") if not e.active else tr("statuses.end"))
-                on.setObjectName("small")
-                on.clicked.connect(lambda _=False, sid=e.eid, a=e.active: self.toggle(sid, a))
-                star = QPushButton(tr("statuses.star_on") if e.favorite else tr("statuses.star_off"))
-                star.setObjectName("fav_on" if e.favorite else "fav_off")
-                star.clicked.connect(lambda _=False, sid=e.eid, f=e.favorite: self.favorite(sid, not f))
-                row.addWidget(on)
-                row.addWidget(star)
-                widgets.update(on=on, star=star)
-                if getattr(self.session, "editor_mode", False):   # package 40 P4 (decision 5): editor mode only
-                    ed = QPushButton(tr("tabs_page.edit_record"))      # package 41 P2: the generic form
-                    ed.setObjectName("small")
-                    ed.clicked.connect(lambda _=False, sid=e.eid: self.edit(sid))
-                    row.addWidget(ed)
-                    widgets["edit"] = ed
-                    rm = cp.by_key(QPushButton(tr("tabs_page.remove_taken")), "remove")
-                    rm.clicked.connect(lambda _=False, sid=e.eid: self.remove(sid))
-                    row.addWidget(rm)
-                    widgets["remove"] = rm
-                for text in manual_conditions(self.session, e.eid):      # package 36: the manual condition box
-                    box = QCheckBox(text)
-                    box.setChecked(text in self.session.character.manual_conditions)
-                    box.toggled.connect(lambda on, t=text: self.run("set_manual_condition", text=t, on=bool(on)))
-                    row.addWidget(box)
-                    widgets.setdefault("conditions", {})[text] = box
-            if e.kind == STATUS and self.session is not None and self.session.character is not None:
-                from wp.ui import tab_logic as tlg            # package 37: the status links on hover
-                win = self.win
-                danger = cp.danger_color(self.session, win)
-                base = tr("statuses.dice", values=(e.per_tick_dice,)) if e.per_tick_dice else ""   # package 44 P3
-                base = cl.NL.join(x for x in (base, cl.nominal_tip(tr, e)) if x)            # package 58
-                name.setToolTip(tlg.link_tooltip(self.session.view("links"), "status:" + e.eid, tr, danger, base))
-            self.rows[e.eid] = widgets
-            self.list.addLayout(row)
-        self._summons(tr)
-        self.list.addStretch(1)
-
-    def _summons(self, tr):
-        """Package 49 audit (owner 2026-11-26, RULES/summons.md): an ACTIVE creature in the statuses block: "Prizyv X
-        (N raundov)" with rounds, else "Prizyv X"; HP 0 or below is shown red (never removed)."""
-        self.summon_rows = {}
-        for cid, name, left, active, down in self.summons:
-            if not active:
-                continue
-            key = "statuses.summon_rounds" if left is not None else "statuses.summon"
-            lab = QLabel(tr(key, name=name, n=left))
-            lab.setObjectName("danger" if down else "muted")
-            self.summon_rows[cid] = lab
-            self.list.addWidget(lab)
-
-    def toggle(self, sid, active):
-        return self.run("remove_status" if active else "activate_status", sid=sid)
-
-    def edit(self, sid):
-        """Package 41 P2: the generic form of the status (editor mode only, D40)."""
-        if self.win is None:
-            return None
-        from wp.ui.form_dialog import open_form
-        return open_form(self.win, "statuses", sid, title=self._tr("tabs_page.edit_record"))
-
-    def remove(self, sid):
-        """Package 40 P4: remove the status with everything it brought (editor mode only, remove_taken)."""
-        return self.run("remove_taken", collection="statuses", oid=sid)
-
-    def favorite(self, sid, value):
-        return self.run("set_status_favorite", sid=sid, value=bool(value))
-
-    def open_effects(self, sid):
-        if self.win is None or self.session.character is None:
-            return None
-        if not any(s.sid == sid for s in self.session.character.statuses):
-            return None                # an injury: no effects view yet
-        return open_sources(self.win, "status:" + sid)
 
 
 class FavoritesBlock(_Scroll):

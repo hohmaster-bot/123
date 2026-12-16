@@ -3,6 +3,7 @@ from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
 from wp.core import damage as dm
+from wp.core import effects as ef
 from wp.core import injuries as inj
 from wp.core import rest as rs
 from wp.commands import pool_cmds as pools
@@ -119,6 +120,7 @@ def short_rest(ch, spends=(), other_heal=0, extra_bp=0, keep_overcap=False):
         new = replace(new, bp_current=min(new.bp_current, cap))
     # rest.md [OWNER]: after the spends the short rest clears ALL temp HP
     new = replace(new, temp_hp=0, statuses=tuple(replace(s, temp_hp_left=0) for s in new.statuses))
+    new = replace(new, statuses=ef.end_at(new.statuses, ef.SHORT_REST))     # package 72: "until the short rest"
     new = replace(new, temp_hp_spent=stg.value(new, dv.TEMP_HP_TARGET))     # own effect temp HP too (pkg 35)
     new = pools.restore_by(new, pools.SHORT_REST)      # resource pools with restore "short_rest" (package 13 C)
     new = rst.guard(ch, rst.rest_hp(ch, new))           # rest HP switch, then restore blocks (package 14 F, G)
@@ -175,9 +177,8 @@ def end_round_statuses(before, ch):
     itself a round status without the flag ends too (its rounds pass within the rest, Q452). The handled ids go to
     info["aftermath_done"] so the dispatch does not apply them twice (before: the character before the command, so
     the statuses the end of combat ended get their aftermath here too). Returns (character, info: {} when none)."""
-    from wp.core import effects as ef
     from wp.model import aftermath
-    gone = [s for s in ch.statuses if ef.ends_on_long_rest(s)]
+    gone = [s for s in ch.statuses if ef.ends_on_long_rest(s) or (s.active and s.duration == ef.LONG_REST)]   # pkg 72
     ids = {s.sid for s in gone}
     mid = replace(ch, statuses=tuple(ef.deactivate(s) if s.sid in ids else s for s in ch.statuses))
     handled = {s.sid for s in aftermath.ended(before, mid)}

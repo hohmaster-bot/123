@@ -141,7 +141,8 @@ def _metamagic():
 
 
 S.case("metamagic", "no feat: only '\u041f\u0440\u043e\u0438\u0437\u043d\u0435\u0441\u0442\u0438'; with Empower: '\u041f\u0440\u043e\u0438\u0437\u043d\u0435\u0441\u0442\u0438', '\u041c\u0435\u0442\u0430\u043c\u0430\u0433\u0438\u044f'; the hover: circle 3, mana 5; "
-       "the choice casts and spends 5", (["\u041f\u0440\u043e\u0438\u0437\u043d\u0435\u0441\u0442\u0438"], ["\u041f\u0440\u043e\u0438\u0437\u043d\u0435\u0441\u0442\u0438", "\u041c\u0435\u0442\u0430\u043c\u0430\u0433\u0438\u044f"], 1, True, True, 5, True))(_metamagic)
+       "the choice casts and spends 5 (Statuses on both: package 72, the block of the catalog spell of this name)",
+       (["\u041f\u0440\u043e\u0438\u0437\u043d\u0435\u0441\u0442\u0438", "\u0421\u0442\u0430\u0442\u0443\u0441\u044b"], ["\u041f\u0440\u043e\u0438\u0437\u043d\u0435\u0441\u0442\u0438", "\u041c\u0435\u0442\u0430\u043c\u0430\u0433\u0438\u044f", "\u0421\u0442\u0430\u0442\u0443\u0441\u044b"], 1, True, True, 5, True))(_metamagic)
 
 
 def _damage():

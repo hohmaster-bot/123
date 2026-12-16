@@ -91,9 +91,9 @@ ENTRIES += [
          old='                self.buttons[k].setVisible(bool(getattr(self.session, "editor_mode", False)))',
          new="                self.buttons[k].setVisible(True)", suites=UI4,   # package 41: the loop of P2
          rule="decision 5: the Remove button is not visible outside the editor mode"),
-    dict(id="p40-ui-remove-status", file="wp/ui/status_blocks.py",
-         old='                if getattr(self.session, "editor_mode", False):   # package 40 P4',
-         new="                if False:   # package 40 P4", suites=UI4, rule="decision 5: statuses have Remove too"),
+    dict(id="p40-ui-remove-status", file="wp/ui/status_list.py",
+         old='            if getattr(b.session, "editor_mode", False):     # package 40 P4',
+         new="            if False:     # package 40 P4", suites=UI4, rule="decision 5: statuses have Remove too"),
     dict(id="p40-ui-remove-race", file="wp/ui/tab_race.py",
          old="    REMOVABLE = True\n", new="    REMOVABLE = False\n", suites=UI4,
          rule="decision 5: the Race tab has Remove"),

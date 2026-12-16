@@ -53,6 +53,7 @@ def status_from_entry(entry, sid=""):
 STATUS_EXTRA = ("kind", "escape_dc", "aftermath", "aftermath_ask",    # package 56: the status window fields
                 "aftermath_rule", "aftermath_n", "own_source",   # package 57: the aftermath duration, own source
                 "duration_text", "nominal_rounds",   # package 58: the spell duration text, until ended by the rule
+                "source_kind",         # package 72: the source kind (class, basic, spell ...)
                 "keep_on_long_rest")   # package 63 (Q444 changed): a round status that stays through the long rest
 
 

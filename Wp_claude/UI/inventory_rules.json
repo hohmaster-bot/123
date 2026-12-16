@@ -70,9 +70,13 @@
   ["^block:ac_block/", "rare", "ac", "", "Щелчок открывает источники"],
   ["^block:parameters/", "rare", "params", "", "Щелчок открывает источники"],
   ["^block:statuses/.*rows\\.\\*\\.(edit|remove)$", "editor", "editor", "status_switch", "В строке статуса"],
+  ["^popup:statuses/(Изменить статус|Удалить с листа|Удалить со всем.*)$", "editor", "statuses", "status_switch", "Меню статуса (пакет 72)"],
+  ["^popup:statuses", "rare", "statuses", "", "Меню статуса и меню фильтра (пакет 72)"],
+  ["^window:StatusAddDialog", "combat", "statuses", "", "Окно «+ Статус» (пакет 72)"],
+  ["^window:EndDialog", "combat", "statuses", "", "Вопрос «когда закончится» (пакет 72)"],
   ["^block:statuses/.*rows\\.\\*\\.star$", "rare", "statuses", "favorite", ""],
   ["^block:statuses/.*rows\\.\\*\\.on$", "combat", "statuses", "status_switch", ""],
-  ["^block:statuses/.*filters", "rare", "statuses", "", "Станет «В бою / Долгие / Все» (10.11)"],
+  ["^block:statuses/.*filters", "rare", "statuses", "", "Фильтр по виду источника, «Свои», «Базовые» (пакет 72)"],
   ["^block:statuses/", "rare", "statuses", "", ""],
   ["^block:favorites/", "rare", "favorites", "favorite", ""],
   ["^block:reminders/.*active_buttons", "combat", "reminders", "", "Способности с действием: особые атаки; их же можно положить в ячейку"],
@@ -258,6 +262,7 @@
   "menu:bar": "Верхняя строка меню", "menu:character": "Меню «Персонаж»", "menu:view": "Меню «Вид»", "menu:help": "Меню «Справка»", "menu:rules": "Меню «Правила»", "window:CharacterSheet": "Окно «Лист персонажа» (только чтение)",
   "menu:language": "Меню «Вид» → «Язык»", "menu:scale": "Меню «Вид» → «Масштаб»", "block:hint": "Строка первой подсказки",
   "popup:resources": "Меню своего счётчика", "popup:doll": "Меню слота куклы",
+  "popup:statuses": "Меню статуса", "window:StatusAddDialog": "Окно «+ Статус»", "window:EndDialog": "Окно «Когда закончится»",
   "window:ItemCard": "Окно «Карточка предмета»", "window:DurabilityDialog": "Окно «Прочность»", "window:NumberDialog": "Окно «Заряды»",
   "popup:combat": "Меню «Прочее ▾» панели действий", "popup:tabs": "Меню «Ещё ▾» вкладок",
   "window:PageWindow:rest": "Окно «Отдых»", "window:PageWindow:injuries": "Окно «Травмы» (щелчок по ОТ)", "popup:spells": "Всплывающее меню строки заклинания", "question": "Вопросы и сообщения программы", "form": "Формы записей",
@@ -279,8 +284,8 @@
   ["Значок в трее и переключатель режима", "lite", "Этап 6; в коде трея нет"],
   ["Режимы: что открывать при запуске", "settings.modes", "Список уже есть, пункт «Лайт» в нём закрыт до этапа 6"],
   ["Конструктор значков, шкурки колб", "settings.extra", "Этап 5; раздел «Значки и картинки» уже есть, в нём одна строка «Появится позже»"],
-  ["Сохранить лист и заклинания в PDF", "sheet", "Этап 4"],
-  ["Фильтр статусов «В бою / Долгие»", "statuses", "Отдельный проход по статусам: вопрос Q457"]
+  ["Сохранить лист и заклинания в PDF", "sheet", "Этап 4"]
+
  ],
  "questions": ["Q457", "Q467"],
  "texts": {

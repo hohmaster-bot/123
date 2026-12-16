@@ -14,6 +14,7 @@ from wp.core.effects import Effect
 from wp.model import derived_view as dv
 from wp.model import items as itm
 from wp.model import ids
+from wp.model import status_kinds as sk
 
 STATUS = "status"
 INJURY = "injury"
@@ -48,6 +49,7 @@ class Entry:
     rounds_lasted: int = 0
     duration_text: str = ""            # package 58: the original duration text of a spell status
     nominal_rounds: int = 0            # package 58: >0 = until ended by the owner rule (the rounds it would have had)
+    source_kind: str = ""              # package 72: class / race / item / spells / own / basic ... (status_kinds.py)
 
 
 @dataclass(frozen=True)
@@ -56,7 +58,7 @@ class ContainerView:
     favorites: Tuple[str, ...]
 
 
-def _status_entry(s):
+def _status_entry(ch, s):
     return Entry(kind=STATUS, eid=s.sid, name=s.name, source=s.source, active=s.active, duration=s.duration,
                  remaining=s.remaining, full_ticks=s.full_ticks,
                  charges=(s.charges.current, s.charges.max) if s.charges is not None else None,
@@ -64,14 +66,14 @@ def _status_entry(s):
                  effects=s.effects, note=s.note, per_tick_dice=s.per_tick_dice, status_kind=s.kind, escape_dc=s.escape_dc,
                  aftermath=s.aftermath, aftermath_ask=s.aftermath_ask, own_source=s.own_source,
                  aftermath_rule=s.aftermath_rule, aftermath_n=s.aftermath_n, rounds_lasted=s.rounds_lasted,
-                 duration_text=s.duration_text, nominal_rounds=s.nominal_rounds)
+                 duration_text=s.duration_text, nominal_rounds=s.nominal_rounds, source_kind=sk.kind_of(ch, s))
 
 
 def _injury_entries(ch):
     # stable injury ids (package 12, Q70); an injury built by hand without an id gets one here for the view
     return tuple(Entry(kind=INJURY, eid=j.jid, name=j.name or j.severity, source="injury",
                        active=True, charges=(j.charges.current, j.charges.max) if j.charges.max else None,
-                       effects=j.effects)
+                       effects=j.effects, source_kind=sk.INJURY)
                  for j in ids.with_injury_ids(ch.injuries, ch.injury_counter)[0])
 
 
@@ -83,11 +85,11 @@ def _item_entries(ch):
         tab = dv.item_tab(it, dv.picks(ch, it))
         if tab:
             out.append(Entry(kind=ITEM, eid=it.iid, name=it.name, source="item", active=True,
-                             condition_tag=it.condition_tag))
+                             condition_tag=it.condition_tag, source_kind=sk.ITEM))
     return tuple(out)
 
 
 def container_view(ch):
-    statuses = tuple(_status_entry(s) for s in ch.statuses)
+    statuses = tuple(_status_entry(ch, s) for s in ch.statuses)
     return ContainerView(entries=statuses + _injury_entries(ch) + _item_entries(ch),
                          favorites=tuple(e.eid for e in statuses if e.favorite))

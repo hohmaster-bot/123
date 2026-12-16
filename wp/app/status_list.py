@@ -1,0 +1,166 @@
+"""The statuses block without Qt (package 72 A, B; owner 2026-12-17; RULES/buffs.md "Filters and colours").
+
+items(session) -> the boxes of the list in their order: the pain and the state below 0 HP (they stay shown among the
+    statuses), the statuses of the sheet, the injuries, the items whose effects act; every Item has its source kind
+    (wp/model/status_kinds.py), which is its colour and its filter.
+basics(session) -> the basic conditions of the catalog that are not on the sheet yet (the tab "Bazovye" offers them).
+filters(items) -> "all", the source kinds that have statuses right now, then the two tabs "own" and "basic".
+split(items, flt) -> (shown, off): the running ones of the filter, then the switched off (or hidden) ones.
+tip(tr, session, item) -> the hover: the kind and the record the status came from, how it ends, the effects in words
+    with their source, the escape DC, the aftermath, the note.
+"""
+from typing import Any, NamedTuple, Optional, Tuple
+
+from wp.app import effect_text as et
+from wp.app import status_end as se
+from wp.app import status_window as sw
+from wp.model import container_view as cv
+from wp.model import status_kinds as sk
+
+ALL, OWN, BASIC = "all", sk.OWN, sk.BASIC
+STATUS, INJURY, ITEM = cv.STATUS, cv.INJURY, cv.ITEM
+PAIN, STATE, ENTRY = "pain", "state", "entry"      # Item.what beside the kinds of the container entries
+NL = "\n"
+
+
+class Item(NamedTuple):
+    key: str                           # the status sid / the injury id / the item iid / "pain" / "state" / "catalog:<id>"
+    name: str
+    kind: str                          # the source kind: the colour and the filter
+    what: str
+    active: bool = True
+    info: Tuple[str, tuple] = ("", ())     # the short end text beside the name: (i18n key, values); "" = nothing
+    charges: Optional[Tuple[int, int]] = None
+    favorite: bool = False
+    hidden: bool = False
+    data: Any = None                   # the container entry / the catalog entry
+
+
+def _item(e):
+    info = se.entry_text(e) if e.kind == STATUS else ("", ())
+    if info[0] == se.HAND_TEXT:          # until ended by hand: the hover says it, the box stays short
+        info = ("", ())
+    return Item(e.eid, e.name or e.eid, e.source_kind, e.kind, e.active, info, e.charges, e.favorite, e.hidden, e)
+
+
+def items(session):
+    ch = session.character
+    if ch is None:
+        return ()
+    out = []
+    pain = session.view("resources")["pain"]
+    if pain:
+        out.append(Item(PAIN, PAIN, sk.INJURY, PAIN, info=("statuses.pain", (pain,))))
+    state = sw.state_row(ch)
+    if state is not None:
+        out.append(Item(STATE, state.name, sk.INJURY, STATE, data=state))
+    return tuple(out) + tuple(_item(e) for e in session.view("statuses")["container"].entries)
+
+
+def basics(session):
+    ch = session.character
+    if ch is None:
+        return ()
+    from wp.catalog import store as cs
+    have = {s.source for s in ch.statuses}
+    return tuple(Item("catalog:" + e["id"], e["name"], BASIC, ENTRY, False, data=e)
+                 for e, _layer in cs.merged(session.catalog(sw.KIND))
+                 if sk.entry_kind(e) == BASIC and "catalog:" + str(e["id"]) not in have)
+
+
+def filters(rows):
+    return (ALL,) + sk.present(r.kind for r in rows) + sk.TABS
+
+
+def split(rows, flt):
+    mine = [r for r in rows if flt == ALL or r.kind == flt]
+    on = tuple(r for r in mine if r.active and not r.hidden)
+    return on, tuple(r for r in mine if not r.active or r.hidden)
+
+
+def title(tr, it):
+    if it.what == PAIN:
+        return tr("number.pain")
+    return tr("defense_row.state." + it.name) if it.what == STATE else it.name
+
+
+def info(tr, it):
+    key, values = it.info
+    parts = [tr(key, values=values)] if key else []
+    if it.charges:
+        parts.append("%d/%d" % tuple(it.charges))
+    return ", ".join(parts)
+
+
+def picture(session, it):
+    """The file of the own picture of a status / an item (image_for "status:<sid>", "item:<iid>"), or None."""
+    if it.what not in (STATUS, ITEM):
+        return None
+    from wp.settings import images
+    path, _why = images.image_of(session.app, it.what, it.key, session.user_dir)
+    return None if path == images.PLACEHOLDER else path
+
+
+def origin(ch, ref):
+    """The record a source ref names ("feat:x" -> the feat's title); "" when the record has no name of its own."""
+    from wp.model import source_names as sn
+    head, sep, rid = str(ref or "").partition(":")
+    if not sep:
+        return ""
+    if head == "spell":
+        return next((s.name for s in ch.spells if s.spid == rid), "")
+    if head == "class" and ch.class_info is not None:
+        return ch.class_info.name or ""
+    if head == "race":
+        return getattr(ch, "race_name", "") or ""
+    return sn.name_of(ch, rid if head in ("feat", "item", "quirk", "template") else ref)
+
+
+def effect_lines(tr, ch, effects, source):
+    """Every effect in words with its source; a conditional or situational one says when it counts."""
+    out = []
+    for e in effects:
+        when = e.situational or (e.condition.partition(":")[2] if e.condition.startswith("manual:") else e.condition)
+        out.append("%s%s \u2014 %s" % (et.effect(tr, ch, e), " [%s]" % when if when else "", source))
+    return out
+
+
+def tip(tr, session, it):
+    ch = session.character
+    kind = tr("status_kind." + it.kind)
+    if it.what == PAIN:
+        return NL.join([tr("statuses.tip.source", src=tr("status_window.source.state")), tr("statuses.pain_tip")])
+    if it.what == STATE:
+        return NL.join([tr("statuses.tip.source", src=tr("status_window.source.state")),
+                        tr("defense_row.tip_state." + it.name), tr("defense_row.tip_negative")])
+    if it.what == ENTRY:
+        e = it.data
+        return NL.join(x for x in (tr("statuses.tip.source", src=kind), tr("statuses.tip.press"),
+                                   str(e.get("text") or e.get("description") or "")) if x)
+    e = it.data
+    from_ = origin(ch, e.source)
+    lines = [tr("statuses.tip.source", src=kind + (": " + from_ if from_ else ""))]
+    if it.what == STATUS:
+        key, values = se.entry_text(e)
+        lines.append(tr("statuses.tip.end", end=tr(key, values=values)))
+        if e.per_tick_dice:
+            lines.append(tr("statuses.dice", values=(e.per_tick_dice,)))         # package 44 P3
+        lines.append(se.nominal_tip(tr, e))                                      # package 58
+    if e.effects:
+        lines += [tr("statuses.tip.effects")] + effect_lines(tr, ch, e.effects, it.name)
+    if it.what == ITEM:
+        thing = next((x for x in ch.items if x.iid == it.key), None)
+        words = et.acting(tr, ch, thing) if thing is not None else []
+        lines += [tr("statuses.tip.effects")] + ["%s \u2014 %s" % (w, it.name) for w in words] if words else []
+    if e.escape_dc:
+        lines.append(tr("status_window.tip.escape", dc=e.escape_dc))
+    if e.aftermath:
+        st = next((s for s in ch.statuses if s.sid == it.key), None)
+        from wp.model import aftermath
+        after = aftermath.text_of(ch, st) if st is not None else None
+        if after:
+            lines.append(tr("status_window.tip.aftermath_ask" if after[1] else "status_window.tip.aftermath",
+                            name=after[0]))
+    if e.note:
+        lines.append(e.note)
+    return NL.join(x for x in lines if x)

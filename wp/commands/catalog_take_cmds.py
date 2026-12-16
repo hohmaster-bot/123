@@ -37,6 +37,7 @@ from wp.model import ids
 from wp.model import races
 from wp.model import trainings as trn
 from wp.model.character import Feat
+from wp.model.spell_blocks import from_entry as status_block
 from wp.model.training_taken import TrainingTaken
 
 CATALOG = "catalog:"
@@ -209,24 +210,6 @@ def _damage(entry):
     """Package 54: the damage components of a catalog spell (a list of dicts) as SpellDamage records."""
     from wp.commands.spell_cmds import damage_component
     return tuple(damage_component(d) for d in entry.get("damage", ()) or ())
-
-
-def status_block(entry):
-    """Package 56: the status block of a catalog spell (a list of dicts) as SpellStatus records (unknown keys
-    dropped: no migrations)."""
-    from wp.model.class_types import SpellStatus
-    keys = set(SpellStatus.__dataclass_fields__)
-    return tuple(SpellStatus(**{k: _block_value(k, v) for k, v in dict(d).items() if k in keys})
-                 for d in entry.get("status_block", ()) or ())
-
-
-BLOCK_FLAGS = ("keep_on_long_rest",)  # package 63: the yes / no fields of a status block row (the rest are texts)
-
-
-def _block_value(key, v):
-    if key in BLOCK_FLAGS:
-        return v is True or str(v).strip().lower() in ("true", "1", "yes")
-    return str(v)
 
 
 def _mana(entry):

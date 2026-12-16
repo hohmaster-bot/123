@@ -50,17 +50,14 @@ def _filters():
     s, w = started("filters")
     b = w.blocks["statuses"]
     out = [b.shown()]
-    b.set_mode("active")
-    out.append(b.shown())
-    b.set_mode("all")
-    b.rows["bless"]["star"].click()                 # a favourite through set_status_favorite
-    b.set_mode("favorites")
-    out.append(b.shown())
+    out.append(b.off())
+    b.rows["bless"]["box"].menu().acts["star"].trigger()       # a favourite through set_status_favorite
     return out, b.rows["bless"]["info"].text(), w.blocks["favorites"].chips
 
 
-S.case("c-filters", "UI_WISHES 8: All = rage, bless; Active = rage; the star makes bless a favourite -> Favorites = "
-       "bless and the favourites row shows it", ([["rage", "bless"], ["rage"], ["bless"]], "off", ["Bless"]))(_filters)
+S.case("c-filters", "package 72 A: the list shows the pain and the running rage, the switched off bless stands under its own line; the "
+       "star of the menu makes bless a favourite and the favourites row shows it", ([["pain", "rage"], ["bless"]], "off",
+                                                                                   ["Bless"]))(_filters)
 
 
 def _toggle():
@@ -78,12 +75,12 @@ S.case("c-toggle", "buffs.md: On activates bless (rage stays active); End ends r
 
 def _effects():
     s, w = started("effects")
-    w.blocks["statuses"].rows["rage"]["name"].click()
+    w.blocks["statuses"].rows["rage"]["box"].menu().acts["effects"].trigger()
     d = w.sources
     return d.number, d.total.text(), [(r["name"], r["value"]) for r in d.view["rows"]], d.add_button.isVisible()
 
 
-S.case("c-effects", "UI_WISHES 8: a click on a buff opens its effects in the Sources dialog (read-only)",
+S.case("c-effects", "UI_WISHES 8: the menu of a buff opens its effects in the Sources dialog (read-only)",
        ("status:rage", "Effects", [("attack", 2)], False))(_effects)
 
 

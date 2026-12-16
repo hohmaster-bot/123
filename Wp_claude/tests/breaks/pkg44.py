@@ -55,8 +55,8 @@ ENTRIES = [
          new='{"name": "per_tick_dice", "type": "str"}', suites=M3, rule="decision 4: the statuses catalog checks the dice text"),
     dict(id="p44-dice-view", file="wp/model/container_view.py", old="note=s.note, per_tick_dice=s.per_tick_dice, status_kind",
          new="note=s.note, status_kind", suites=M3, rule="decision 4: the status view gives the dice text (hover)"),
-    dict(id="p44-dice-hover", file="wp/ui/status_blocks.py",
-         old='base = tr("statuses.dice", values=(e.per_tick_dice,)) if e.per_tick_dice else ""', new='base = ""',
+    dict(id="p44-dice-hover", file="wp/app/status_list.py",
+         old="        if e.per_tick_dice:", new="        if False:",
          suites=("ui/test_p44c.py",), rule="decision 4: the status hover shows the dice text"),
     # ------------------------------------------------------------ P4 decision 5: the skill family sub-skill
     dict(id="p44-sub-ask", file="wp/ui/tab_catalogs.py",

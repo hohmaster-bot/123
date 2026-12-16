@@ -215,7 +215,7 @@ def generated(e, words, conds_map=None):
     entry = None
     if effects or one_shot:
         entry = {"id": ENTRY_PREFIX + e["id"], "name": name, "name_en": e["name"], "module": "classic", "made": AUTO,
-                 "kind": kind, "duration": "ticks", "effects": effects,
+                 "kind": kind, "source_kind": "spell", "duration": "ticks", "effects": effects,
                  "text": words["entry_text"].format(spell=e["name"])}
         if one_shot:
             entry["one_shot"] = one_shot

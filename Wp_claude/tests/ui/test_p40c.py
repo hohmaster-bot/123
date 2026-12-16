@@ -51,7 +51,7 @@ def visible(w):
         w.blocks["tabs"].select(t)
         QAPP.processEvents()
         out.append(w.blocks["tabs"].pages[t].buttons["remove_taken"].isVisible())
-    out.append("remove" in next(iter(w.blocks["statuses"].rows.values())))
+    out.append("remove" in next(iter(w.blocks["statuses"].rows.values()))["box"].menu().acts)
     return out
 
 

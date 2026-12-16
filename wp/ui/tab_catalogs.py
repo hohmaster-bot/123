@@ -17,6 +17,7 @@ from wp.i18n import i18n
 from wp.ui.tab_pages import Page
 
 NEWLINE = "\n"
+SPELLS = "spells"
 ENTRIES, PACKS = 0, 1                  # the two tabs
 EDITING = ("edit_entry", "new_entry", "duplicate", "delete", "reset", "export_file", "import_file")
 
@@ -24,7 +25,7 @@ EDITING = ("edit_entry", "new_entry", "duplicate", "delete", "reset", "export_fi
 class CatalogsPage(Page):
     TAB = "catalogs"
     COLS = ("id", "name", "type", "source", "layer")
-    ACTIONS = ("buy", "add", "effects", "copy_code", "paste_code", "new_file", "class_card") + EDITING   # Buy / Add (39), a new user file (40),
+    ACTIONS = ("buy", "add", "to_self", "effects", "copy_code", "paste_code", "new_file", "class_card") + EDITING   # Buy / Add (39), a new user file (40),
     # editing (41), the class card of the character's class (package 51, Q380: editor mode)
     EDITOR_ACTIONS = EDITING + ("class_card",)   # package 41 P3: only in the editor mode (owner decision 2)
     NEEDS_ROW = False
@@ -259,6 +260,7 @@ class CatalogsPage(Page):
             refusal = offer.get(key, True) if row is not None else True
             self.buttons[key].setEnabled(refusal is None)
             self.buttons[key].setToolTip(i18n.text_for(refusal, lang) if refusal not in (None, True) else "")
+        self.buttons["to_self"].setVisible(row is not None and row.kind == SPELLS and self.session.character is not None)
         cost = gear_data.money_price(row.kind, row.entry) if row is not None else None
         if cost is not None and offer.get("buy") is None and self.session.character is not None:    # package 69
             self.buttons["buy"].setToolTip(self._tr("gear.money_price", price=cost,
@@ -371,6 +373,9 @@ class CatalogsPage(Page):
             return self.copy_code(row) if row is not None else None
         if row is None:
             return None
+        if key == "to_self":               # package 72: an enemy's spell on the character too
+            from wp.ui.status_add import to_self
+            return to_self(self.block.win, row.entry, self.run) if row.kind == SPELLS else None
         if key in ("buy", "add"):
             p = ui_data.take_params(self.session, row.kind, row.id)
             if p is None:

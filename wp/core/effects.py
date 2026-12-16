@@ -32,6 +32,8 @@ TICKS = "ticks"
 END_OF_COMBAT = "end_of_combat"
 INFINITE = "infinite"
 INSTANT = "instant"
+SHORT_REST, LONG_REST = "short_rest", "long_rest"    # package 72: until that rest button is pressed
+PICKED_ENDS = (INFINITE, END_OF_COMBAT, SHORT_REST, LONG_REST)   # package 72: the ends picked by a word (by hand first)
 
 TEMP_HP = "temp_hp"
 
@@ -180,6 +182,7 @@ class Status:
     # package 63 (owner 2026-12-14, Q444 changed): a status counted in rounds ends at the long rest unless this is on
     # ("Ne snimaetsya dlinnym otdykhom"); an until-ended status is never touched by the long rest
     keep_on_long_rest: bool = False
+    source_kind: str = ""              # package 72: the source kind of a catalog status (wp/model/status_kinds.py)
 
     def __post_init__(self):
         freeze_fields(self, ("per_tick_restore",))     # read-only (package 16 A7)
@@ -269,6 +272,12 @@ def ends_on_long_rest(status):
     return status.active and status.duration == TICKS and not status.keep_on_long_rest
 
 
+def end_at(statuses, duration):
+    """Package 72 (owner 2026-12-17): the button of `duration` (end of combat, short rest, long rest) was pressed: the
+    active statuses that last until it become inactive (entries stay), no other kind is touched."""
+    return tuple(deactivate(s) if s.duration == duration and s.active else s for s in statuses)
+
+
 def set_active(status, on):
     return replace(status, active=True) if on else deactivate(status)
 
@@ -344,14 +353,14 @@ def tick_all(statuses):
 
 def end_combat(statuses):
     """'Until end of combat' statuses become inactive (entries stay)."""
-    return tuple(deactivate(s) if s.duration == END_OF_COMBAT and s.active else s for s in statuses)
+    return end_at(statuses, END_OF_COMBAT)
 
 
 def holds_temp_hp(status):
     """Temp HP from a status with a duration (ticks / until end of combat / infinite) lives with
     the status and goes when it ends (resources.md, package 8 R1); an instant status keeps nothing,
     its temp HP go to the "by button" pool (until the short rest)."""
-    return status.duration in (TICKS, END_OF_COMBAT, INFINITE)
+    return status.duration == TICKS or status.duration in PICKED_ENDS
 
 
 def drop_instant(statuses):

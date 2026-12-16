@@ -10,10 +10,12 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBox
                                QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
 
 from wp.app import forms
+from wp.app import status_end as se
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.dialog_size import SizedDialog
+from wp.ui.end_field import EndField
 from wp.ui.form_table import TableField
 
 
@@ -30,6 +32,9 @@ def label_of(tr, key):
     return key
 
 
+END, ROUNDS = "duration", "full_ticks"   # the two stored fields of the one field "when it ends"
+
+
 class FormDialog(SizedDialog, QDialog):
     def __init__(self, win, form, oid="", title="", path="", texts=None):
         super().__init__(win)
@@ -44,10 +49,14 @@ class FormDialog(SizedDialog, QDialog):
         lay = QVBoxLayout(self)
         box = QWidget()
         grid = QFormLayout(box)
+        have = {f.key: f.value for f in self.fields}
+        self.one_end = END in have and ROUNDS in have      # package 72 D: how a status ends is ONE field
         for f in self.fields:
-            w = self._widget(f)
+            if self.one_end and f.key == ROUNDS:
+                continue
+            w = EndField(tr, f.value or "", have[ROUNDS] or 0) if self.one_end and f.key == END else self._widget(f)
             self.widgets[f.key] = w
-            grid.addRow(label_of(tr, f.key), w)
+            grid.addRow(tr("status_end.label") if isinstance(w, EndField) else label_of(tr, f.key), w)
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setWidget(box)
@@ -97,7 +106,12 @@ class FormDialog(SizedDialog, QDialog):
         """{key: the typed text (a bool for a check box)} of every field."""
         out = {}
         for key, w in self.widgets.items():
-            if isinstance(w, TableField):
+            if isinstance(w, EndField):
+                try:
+                    out.update({k: str(v) for k, v in w.stored().items()})
+                except se.EndError as e:
+                    raise forms.FormError("status_end.bad_field", (key, e.raw))
+            elif isinstance(w, TableField):
                 out[key] = w.rows()
             elif isinstance(w, QCheckBox):
                 out[key] = w.isChecked()
@@ -112,7 +126,9 @@ class FormDialog(SizedDialog, QDialog):
     def set_text(self, key, value):
         """Tests: type a value into a field."""
         w = self.widgets[key]
-        if isinstance(w, QCheckBox):
+        if isinstance(w, EndField):
+            w.set_value(value)
+        elif isinstance(w, QCheckBox):
             w.setChecked(bool(value))
         elif isinstance(w, QComboBox):
             w.setCurrentIndex(w.findData(value))
