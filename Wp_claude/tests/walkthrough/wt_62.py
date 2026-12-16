@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "characters"))
 
 import wt_kit as k  # noqa: E402
 from wt_kit import pump  # noqa: E402
+from wp.app import gear_data as gd  # noqa: E402
 
 PASS, FAIL = "PASS", "FAIL"
 MINUS = chr(0x2212)
@@ -134,6 +135,13 @@ def part_a(kit, st):
         inv = kit.tab("inventory")
         out = [("weapon added", [x.name for x in new])]
         if new:
+            doll = kit.tab("doll")             # package 70: her own stick is in the hand; a staff needs both hands
+            for hand in [e for e, iid in doll.held.items() if iid and e in gd.HAND_ENTRIES]:
+                doll.click(hand)
+                name = doll.item_of(doll.held[hand]).name
+                doll.choices[kit.win.tr("gear.menu.take_off", name=name)].trigger()
+                pump()
+            inv = kit.tab("inventory")
             i = next(j for j, r in enumerate(inv.rows) if r[0] == new[0].iid)
             inv.select(i)
             pump()

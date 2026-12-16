@@ -86,7 +86,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `combat` and on the commands that refresh every panel
 - returns: map
-- window: ui/combat_tab.py, ui/layout_facts.py
+- window: ui/combat_tab.py, ui/layout_facts.py, ui/state_line.py
 - fields no window reads: `morale_active`, `morale_bonus`
 - `action_squares`: tuple[tuple[bool|int]]
 - `actions`: map
@@ -312,7 +312,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `items` and on the commands that refresh every panel
 - returns: map
-- window: ui/item_dialogs.py, ui/layout_facts.py, ui/screen_blocks.py, ui/sheet_page.py, ui/tab_base.py, ui/tab_class.py, ui/tab_doll.py, ui/tab_gear.py, ui/tab_pouch.py, ui/tab_training.py
+- window: ui/item_dialogs.py, ui/layout_facts.py, ui/screen_blocks.py, ui/sheet_page.py, ui/state_line.py, ui/tab_base.py, ui/tab_class.py, ui/tab_doll.py, ui/tab_gear.py, ui/tab_pouch.py, ui/tab_training.py
 - `base`: tuple[bool|int]
 - `doll`: map
   - `armor`: str
@@ -626,7 +626,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `resources` and on the commands that refresh every panel
 - returns: map
-- window: ui/layout_facts.py, ui/pool_rows.py, ui/resources_block.py, ui/sheet_page.py, ui/tab_pages.py
+- window: ui/layout_facts.py, ui/pool_rows.py, ui/resources_block.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
 - `account`: map
   - `attention`: int
   - `training`: int
@@ -808,7 +808,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: no
 - refreshes on its topic `sheet` and on the commands that refresh every panel
 - returns: map
-- window: ui/blocks.py, ui/layout_facts.py, ui/rest_dialog.py, ui/screen_blocks.py, ui/sheet_page.py, ui/sheet_window.py, ui/tab_abilities.py, ui/tab_pages2.py
+- window: ui/header_block.py, ui/layout_facts.py, ui/rest_dialog.py, ui/screen_blocks.py, ui/sheet_page.py, ui/sheet_window.py, ui/tab_abilities.py, ui/tab_pages2.py
 - fields no window reads: `bab_override`, `save_override`
 - `abilities`: map
   - `cha`: tuple[int]
@@ -970,7 +970,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `statuses` and on the commands that refresh every panel
 - returns: map
-- window: ui/combat_tab.py, ui/layout_facts.py, ui/status_blocks.py
+- window: ui/layout_facts.py, ui/status_blocks.py
 - `active`: ActiveList
   - `attacks`: tuple[ActiveAttack]
   - `activated_items`: tuple[]
@@ -1046,7 +1046,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic; described in the docs: yes
 - refreshes on its topic `training` and on the commands that refresh every panel
 - returns: map
-- window: ui/blocks.py, ui/dialogs.py, ui/layout_facts.py, ui/sheet_page.py, ui/tab_pages.py, ui/tab_pages2.py, ui/tab_training.py
+- window: ui/dialogs.py, ui/header_block.py, ui/layout_facts.py, ui/sheet_page.py, ui/tab_pages.py, ui/tab_pages2.py, ui/tab_training.py
 - `attention`: int
 - `base_slots`: int
 - `comfort`: map

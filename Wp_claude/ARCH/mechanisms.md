@@ -619,14 +619,14 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   i18n warning.<id>, shown in the message line of the tabs). Item requirements: free text + the player's checkbox + a
   named qualification (a catalog training with the field qualification; owned = a training or an ability of that
   name). The tower line: the base slots of the items tagged tower of the class number tower_slots. Own records: a
-  hand-made item (source own; kind base = a base buff at the base) and an own ability (permanent / toggle = a feat +
+  hand-made item (source own; kind base = an immaterial item) and an own ability (permanent / toggle = a feat +
   its status / active = a ClassActive with charges and a hover number).
 - Data: `Item.pouch`, `Item.text`, `Item.requirements`, `Item.requirements_met`, `Item.needs_qualification`, the item
   tag tower, catalog trainings field `qualification` (wp/catalog/data/trainings/qualifications.json), constant
   `items.pouch_capacity_l`, effect target `pouch_capacity`, forms items_own / items_base / feats_own (forms.json,
   field collection).
 - Commands: `move_item`, `add_own_item`, `set_requirements_met`, `add_own_ability`; `equip_to_slot` (a wrong slot
-  warns), `equip_item` / `equip_hands` (from the base: carried again; requirement warnings; a base item refused:
+  warns), `equip_item` / `equip_hands` (from the base: carried again; requirement warnings; an immaterial item or one without a slot refused:
   [Item places](#item-places)), `use_consumable`,
   `activate_item`, `buy_training` (an empty price refused: no_price).
 - Views: `items` ("gear": places, marks, pouch, base, tower), `trainings` (an empty price shown empty).
@@ -639,21 +639,27 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Limits: Q384 (the unload), Q385 (the qualification price), Q386 (the tower counter), Q387, Q388.
 
 ## Item places
-- What: (package 69) where an item lives follows from its SLOT, derived on read: the typed slot, else hands / armor /
-  unload by the kind of the card (items.slot_of); no slot = a BASE ITEM (items.base_item): always at the base, its bonuses
-  act from there, it cannot be worn or moved. Weight counts everywhere except the base, base slots only at the base.
-  Charges are one number for a consumable (usage charges, or the quantity of a thing counted by pieces). Money and food
-  are fields of the character.
-- Data: `Item.worn_slot` (worn in another slot; the own slot stays), `Item.delete_when_empty` (off), `Character.money`
-  (silver), `Character.food_count`, `Character.food_weight_l`; catalog `price_sp` / `price` (money.price_of).
-- Commands: `change_item_charges`, `set_item_charges`, `set_delete_when_empty`, `set_money`, `set_food`, `copy_unarmed`;
-  `move_item` (refuses base_item_stays, unarmed_stays); `catalog_buy` takes the price (no price: no_money_price).
-  After EVERY command `item_tab_cmds.delete_empty` removes the ticked items at 0, inside the same undo step.
+- What: (package 69, corrected in 70) where an item lives, derived on read from the card: worn -> the doll / the hands;
+  `Item.base_buff` (the checkbox «Нематериальный», items.immaterial) -> ALWAYS the base, weight 0, the only items whose
+  bonuses act from there; everything else bag / unload / base as the player put it. The slot of a card: the typed one, else
+  hands / armor / unload by its kind (items.slot_of); no slot = an ordinary item that cannot be worn. Weight counts
+  everywhere except the base, base slots only at the base.
+- Quantity and charges are two things: a QUANTITY (consumable or ammunition: items.expendable) goes down by Use and by hand,
+  at 0 the item is grey, weighs and gives nothing; CHARGES (Item.usage) come back at their `recharge` moment and never
+  delete anything. A consumable with charges in its form counts its quantity.
+- Data: `Item.base_buff`, `Item.consumable`, `Item.quantity`, `Item.worn_slot` (worn in another slot; the own slot stays),
+  `Item.delete_when_empty` (off; only with a quantity), `Character.coins` (one plain number), `Character.food_count`,
+  `Character.food_weight_l`; catalog `price_sp` / `price` (money.price_of: the number as written).
+- Old files: `wp/storage/read_compat.py` (a file without the field `coins` is older than package 70), on reading only.
+- Commands: `change_item_charges`, `set_item_charges` (the quantity or the charges of the item), `set_delete_when_empty`
+  (refused without a quantity), `set_money`, `set_food`, `copy_unarmed`; `move_item` (refuses an immaterial item and unarmed
+  combat); `catalog_buy` takes the price (no price: no_money_price). After EVERY command `item_tab_cmds.delete_empty`
+  removes the ticked items at 0, inside the same undo step. The end of a cycle restores the charges "cycle_end".
 - Views: `items` ("gear": places, slots, charges; "load": the food inside carried_l; "money", "food").
-- Numbers: constant items.silver_per_gold (10).
-- Code: `wp/model/items.py`, `gear_view.py`, `load_view.py`, `money.py`, `wp/commands/item_tab_cmds.py`; window:
+- Numbers: on the cards (weight, base slots, price); no constant.
+- Code: `wp/model/items.py`, `gear_view.py`, `load_view.py`, `money.py`, `usage.py`, `wp/commands/item_tab_cmds.py`; window:
   `wp/ui/tab_gear.py`, `tab_pouch.py`, `tab_doll.py`, `tab_base.py`, `item_dialogs.py`, `slot_icons.py`,
   `wp/app/effect_text.py` (effects in words), `wp/app/favorite_names.py`.
 - Rules: RULES/items_tabs.md.
-- Tests: model/test_pkg69a, ui/test_p69; breaks/pkg69.py.
-- Limits: prices of most items (Q489); Q475 (drag an item).
+- Tests: model/test_pkg69a, test_pkg70a, ui/test_p69, test_p70a; breaks/pkg69.py, pkg70.py.
+- Limits: unclear old charges (Q493); one price scale (Q495); Q475 (drag an item).

@@ -211,10 +211,10 @@ def section6(kit):
     kit.rec("6.4", "combat tab", "End combat (Ranniag: the energy does not come back)", YES, "-", "-", "",
             "energy max after the combat %s; comfort %s" % (res.rows["balance"].data["max"],
                                                           res.rows["comfort"].data["current"]))
-    mission = cb.buttons["mission"]
-    shown = not mission.isHidden()
+    mission = cb.open_rare().get("mission")              # package 70: the rare things are under one button
+    shown = mission is not None
     if shown:
-        mission.click()
+        mission.trigger()
         pump()
     kit.rec("6.5", "combat tab", "End of mission", YES if shown else NO, "-", "-", "",
             "the button is %s" % ("shown" if shown else "hidden"))

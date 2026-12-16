@@ -149,3 +149,28 @@ language (RU / EN, D4) and theme.
   items), «База» (tab_base.py: the counter opens the purchase dialog); the dialogs in item_dialogs.py. The comfort tube
   draws the part above its maximum like temporary HP (tube_logic.above_max, resources.json overflow_strip).
   Tests: ui/test_p69.py (shots tab_inventory / tab_pouch / tab_doll / tab_base, dark and light).
+
+## The main window since package 70 (design stage 4; replaces the regions, tabs and adaptation described above)
+- `wp/ui/window.py` holds a Board (`board.py`) in a scroll area. Board = the header + the body + the hint line + the bottom strip.
+  Where the blocks stand: `data/layout_spec.json` (breakpoints 1024 / 1366 / 1920 / 2560 by the width WITHOUT the program
+  scale); the arithmetic: `layout_spec.Plan`; the sizes: `board.LivePlan` asks the real widgets (Block.least_width,
+  least_height, want_height). Nothing is measured by estimates any more (layout_need / layout_facts serve the wireframe tool).
+- Order of giving way: the blocks stand 16 px apart from 1920 while it fits (step "air"), 8 px below; then smaller gaps; then
+  the secondary things fold (attacks, filters; favourites, reminders, «Учёт»); then the next narrower scheme when the WIDTH
+  does not fit; only then the window scrolls. Texts, buttons and flasks never shrink.
+- Schemes: 1024: resources | КД or Параметры (switch), statuses, favourites, reminders, actions | tabs, quick access;
+  1366: resources | КД + Параметры, statuses, quick access, favourites + reminders | tabs, actions; from 1920 the actions
+  stand in the middle column and the tabs take the whole right column.
+- `header_block.py`: portrait, name, `state_line.py` (ОТ, Боль, Мораль, Вес), the abilities (six / 3 + 3 / numbers), the
+  experience, the button of the sheet. No room for the state line -> `bottom_strip.py` shows it, never both. A click:
+  `state_line.press` (ОТ -> «Травмы», morale in combat -> typed, else the sources), the right button = the sources;
+  `number_click.open_number` for every other place that shows ОТ (sheet, strip, resources).
+- `work_tabs.py`: one row of tabs by `tab_order`, the rest under «Ещё» (only on overflow; `layout_need.fit_tabs`), with Каталог
+  and Настройки. The old tabs «Бой» and «Отдых» are gone: the actions panel (`combat_tab.py`) is always there, Отдых is
+  a page window (`page_window.py`) opened from the panel and the menu. Pages: PAGES of work_tabs; `tab_rows` pins rows.
+- `combat_tab.py`: as many squares as the pools of actions and reactions hold; «Прочее» = end of cycle, end of mission, rules.
+- `resources_block.py` + `resource_row.py`: flasks of the size in the settings (no auto-shrink, Q484); in the dark themes a
+  marker of the flask's colour before a bold name and larger numbers (the light theme as before).
+- The layout profile: `layout_profile.py` compares the player's profile with the shipped one and applies only the
+  differences (hidden, column, order, size); an old profile gets the new blocks by itself. The window never writes it.
+- Tests: ui/test_p70e.py, test_p67b.py (sizes), test_p66a.py (the spec); breaks/pkg70.py; pictures ui_shots/main_*.png.

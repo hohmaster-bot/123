@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2366)
+## Лишние ключи (нигде не нужны) (2376)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -353,6 +353,7 @@
 - `combat.mission_hint`
 - `combat.out`
 - `combat.quick`
+- `combat.rare_hint`
 - `combat.reactions`
 - `combat.restore`
 - `combat.restore_hint`
@@ -565,7 +566,6 @@
 - `exp.kind.level_up`
 - `exp.remind.excess`
 - `exp.remind.training`
-- `favorites.empty`
 - `favorites.unnamed.attack`
 - `favorites.unnamed.feat`
 - `favorites.unnamed.item`
@@ -877,6 +877,7 @@
 - `gear.state.ok`
 - `gear.tower_box`
 - `gear.tower_counter`
+- `header.sheet_hint`
 - `hint.ac_block`
 - `hint.cell_block`
 - `hint.custom_buttons`
@@ -1412,6 +1413,8 @@
 - `menu.save`
 - `menu.save_as`
 - `menu.scale`
+- `menu.second_strip`
+- `menu.second_strip_hint`
 - `menu.settings`
 - `menu.sheet_editor`
 - `menu.statuses`
@@ -1647,7 +1650,6 @@
 - `settings_tab.profile_reset_button`
 - `settings_tab.quick_cells`
 - `settings_tab.quick_columns`
-- `settings_tab.resource_autoswitch`
 - `settings_tab.resource_size`
 - `settings_tab.resource_style`
 - `settings_tab.rule_constants`
@@ -1857,6 +1859,14 @@
 - `stat_short.int`
 - `stat_short.str`
 - `stat_short.wis`
+- `state.load`
+- `state.load_of`
+- `state.morale`
+- `state.morale_click`
+- `state.morale_out`
+- `state.ot`
+- `state.overload`
+- `state.pain`
 - `status.aftermath_note`
 - `status_window.ask.apply`
 - `status_window.ask.group`
@@ -1924,9 +1934,6 @@
 - `statuses.star_on`
 - `statuses.summon`
 - `statuses.summon_rounds`
-- `strip.add`
-- `strip.journal`
-- `strip.remove`
 - `tab.abilities`
 - `tab.base`
 - `tab.catalogs`
@@ -1939,7 +1946,6 @@
 - `tab.inventory`
 - `tab.journal`
 - `tab.narrative`
-- `tab.placeholder`
 - `tab.pouch`
 - `tab.race`
 - `tab.rest`
@@ -1950,6 +1956,7 @@
 - `tabs.auto`
 - `tabs.fewer`
 - `tabs.more`
+- `tabs.more_hint`
 - `tabs.pin`
 - `tabs_page.abilities.damage`
 - `tabs_page.abilities.damage_hint`
@@ -2140,6 +2147,8 @@
 - `tabs_page.injuries.heal_hint`
 - `tabs_page.injuries.heal_hint_none`
 - `tabs_page.injuries.heal_hint_permanent`
+- `tabs_page.injuries.ot_hint`
+- `tabs_page.injuries.ot_save`
 - `tabs_page.injuries.summary`
 - `tabs_page.injuries.take`
 - `tabs_page.inventory.activate`
@@ -2296,6 +2305,7 @@
 - `tip.base_tower`
 - `tip.base_used`
 - `tip.click`
+- `tip.click_ot`
 - `tip.current`
 - `tip.head`
 - `tip.load_item`

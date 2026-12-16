@@ -139,9 +139,16 @@ def _name(b):
     return (b.text() or b.toolTip() or b.objectName()).replace("\n", " ")[:40]
 
 
-def sweep_root(kit, area, root, allowed, results, seen):
+def sweep_root(kit, area, root, allowed, results, seen, once=None):
+    """once = the set of the buttons that stand beside the tabs (package 70: the header, the resources, the actions ... are
+    always on the screen): they are pressed on the first tab only, a window they open is already there on the next one."""
+    work = kit.win.blocks["tabs"]
     for b in _buttons(root):
         key = (area, _name(b), type(b.parentWidget()).__name__)
+        if once is not None and shiboken6.isValid(b) and not work.isAncestorOf(b):
+            if key[1:] in once:
+                continue
+            once.add(key[1:])
         if key in seen or not shiboken6.isValid(b) or not b.isVisibleTo(root) or not b.isEnabled():
             continue
         seen.add(key)
@@ -154,6 +161,7 @@ def sweep_root(kit, area, root, allowed, results, seen):
 
 
 def sweep_tabs(kit, results):
+    once = set()
     for tab in list(kit.win.blocks["tabs"].tabs) + ["rest"]:
         klementin(kit)
         allowed = _allowed(kit)
@@ -161,7 +169,7 @@ def sweep_tabs(kit, results):
         if page is not None and getattr(page, "table", None) is not None and page.table.rowCount():
             page.table.selectRow(0)
             pump()
-        sweep_root(kit, "tab %s" % tab, kit.win, allowed, results, set())
+        sweep_root(kit, "tab %s" % tab, kit.win, allowed, results, set(), once)
 
 
 def sweep_menu(kit, results):

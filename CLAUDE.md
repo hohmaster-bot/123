@@ -6,16 +6,17 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 69 (the item tabs: RULES/items_tabs.md, ARCH/mechanisms.md#item-places): «Инвентарь», «Разгрузка», «Кукла»,
-«База»; an item WITHOUT a slot is a base item (never worn, Q482 final); weight everywhere but the base, base slots only at
-the base; charges, money (a catalog purchase takes the price), food; item data never disappears (Q487); «ОВ» = only
-«Очки времени», attention = «Внимание». Before it 68: resources from sources (RULES/resources.md "Resources from sources").
+Last package: 70: the item rule corrected (RULES/items_tabs.md, ARCH/mechanisms.md#item-places): no slot = an ordinary bag
+item, the checkbox «Нематериальный» = a base buff (always at the base, the only bonuses from there); «Количество» (used up)
+and «Заряды» (come back) are two things; money is one plain number; a click on ОТ opens «Травмы»; design STAGE 4: the new
+main window (ARCH/surfaces.md "The main window since package 70": board.py over data/layout_spec.json). Before it 69 (item
+tabs), 68 (resources from sources).
 Classic («Полноэкранный») stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything
 v1.0. The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where they differ,
-`UI/DESIGN_DECISIONS_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 done (package 67); the main window still
-has the OLD layout (layout_spec.py is not wired: stage 4). Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
+`UI/DESIGN_DECISIONS_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 and 4 done; a block is placed by
+layout_spec.json and measures itself. Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
 control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
-tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE69_REPORT.md`. Next: the owner looks, then stage 3
+tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE70_REPORT.md`. Next: the owner looks, then stage 3
 (component gallery; not started on its own); statuses (Q457), L1, L2 = separate packages. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)

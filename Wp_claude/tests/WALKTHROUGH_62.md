@@ -30,7 +30,7 @@ Summary: steps 32; PASS 32; FAIL 0. first run before the fixes: 29 steps, 17 PAS
 | C.1 | Rest tab: Короткий отдых (options), Применить | rest.md: +1 BP, the free heal | BP 1 -> 1; journal short_rest | PASS |
 | C.2 | Rest tab: Долгий отдых | rest.md: HP max, ability damage healed; stats.md: the drain stays; buffs.md: a status of N rounds stays until ticked or ended (the Fatigued aftermath -2 Str / Dex stays: Q444) | HP 4/4, Str 11 (damage 0), Dex 9 (drain 1); active statuses [] | PASS |
 | C.3 | Injuries tab: Взять травму, Травма вылечена, «Правила травм» | injuries.md: an injury for OT; healed; the rule document button | injuries 0 -> 1 -> 0; rule buttons ['Правила травм'] | PASS |
-| C.4 | Injuries tab: Истощение характеристик > Снять истощение 1 | owner 2026-12-14: Dex back to 10, no balance back | rows [('dex', 1, '20261216-173905-951', 'тень')]; Dex 10, drain 0 | PASS |
+| C.4 | Injuries tab: Истощение характеристик > Снять истощение 1 | owner 2026-12-14: Dex back to 10, no balance back | rows [('dex', 1, '20261216-220003-605', 'тень')]; Dex 10, drain 0 | PASS |
 | C.5 | combat tab: Конец цикла | narrative.md: attention +1 + level // 3 (level 1 -> +1) | attention 0 -> 1 | PASS |
 | C.6 | editor: XP; experience strip: Повысить уровень, roll 4 | progression.md: level 2, the HP roll 4 added, training gained | level 2, HP rolls (4, 4), training 200 | PASS |
 | C.6b | Spells tab (level 2): Daze > Metamagic > Extend | spells.md: cantrip +1 circle = 2 mana | level 2; menu ['Продлить заклинание (+1 круг)']; mana 8 -> 6; Круг 1 КС спасброска: 12 Мана -2, баланс -2, перегрузка +2 Баланса хватает: пров | PASS |
@@ -45,13 +45,13 @@ Summary: steps 32; PASS 32; FAIL 0. first run before the fixes: 29 steps, 17 PAS
 
 Every step through menus, buttons, fields and hovers. WORKAROUND marks a step the window cannot reach: the driver then used the Session command to go on.
 
-Summary: steps 82; works 76; partly 3; does not work / not reachable 3 (old sections before the package 62 run: 80 steps, 76 works).
+Summary: steps 80; works 74; partly 3; does not work / not reachable 3 (old sections before the package 62 run: 80 steps, 76 works).
 
 | step | where | how reached | works | hover hint | Russian text | screenshot | problem |
 |---|---|---|---|---|---|---|---|
 | 0.1 | window | run (offscreen), 100 % | yes | - | - | wt_0_1_100.png |  |
 | 0.1b | View > Scale 125 % | menu | yes | - | - | wt_0_1_125.png |  |
-| 0.2 | View > Language | menu RU -> EN -> RU | yes | - | yes | wt_0_2_ru.png | EN shows Russian: Старт; Правила боя |
+| 0.2 | View > Language | menu RU -> EN -> RU | yes | - | yes | wt_0_2_ru.png | EN shows Russian: Старт |
 | 0.3 | View > Theme | menu: each built-in theme | yes | - | - | wt_0_3_<theme>.png | contrast text / surface >= 4.5 in every theme |
 | 0.4 | View > Scale | menu 80 % / 150 % | yes | - | - | wt_0_4_08.png |  |
 | 0.5 | Help > show hints again; Settings window > hints off | Understood button, menu, check box | yes | - | yes |  |  |
@@ -65,7 +65,7 @@ Summary: steps 82; works 76; partly 3; does not work / not reachable 3 (old sect
 | 1.8 | Feats tab | look for the familiar skill choice | yes | - | - |  | the Feats tab button 'Choice...' opens the choice window (the pick is made in 1.11d, after the skill Kulinariya is added) |
 | 1.9 | Character > Class card (editor mode) | type BAB 0, saves 0 / 0 / 2, caster mage, class mana 2 | yes | - | yes | wt_1_9.png | Sources of mana name the class: ['Волшебник'];  |
 | 1.9b | resources block | read the mana max | yes | - | - |  | mana max 8 (owner: 8) |
-| 1.10 | experience strip | Level HP -> level 1 roll 4, OK | yes | yes | - |  | rolls (4,) (class die d4) |
+| 1.10 | Character > Level HP | Level HP -> level 1 roll 4, OK | yes | yes | - |  | rolls (4,) (class die d4) |
 | 1.10b | HP tube editor | type the max into the HP editor | yes | - | - |  | HP 4 / 4 (owner 4 / 4) |
 | 1.11a | Training tab > catalog trainings; Catalog > Feats | look for Gramotnost' | yes | - | - | wt_1_11a.png |  |
 | 1.11b | Catalog editor: New entry (trainings) + Training tab Buy | own entry Gramotnost' price 100, Buy 1 | yes | - | - |  | own entry: True ; paid 100;  |
@@ -83,23 +83,21 @@ Summary: steps 82; works 76; partly 3; does not work / not reachable 3 (old sect
 | 2.2 | Settings: autosave off; window close | change spirit -1, close: Cancel, then Save | yes | - | - |  | asked 2 times (Cancel kept the window: True); spirit after Save 4 (was 5) |
 | 2.3 | after reopening | journal, statuses, charges, choices | yes | - | yes |  | journal lines 62; familiar choice ['craft_3:кулинария'] |
 | 2.4 | tests/characters/clementine.json | compare with the hand-made one | no | - | - |  | feats differ: ['gramotnost']; items differ |
-| 3.1-combat | tab combat | choose the tab | yes | - | yes |  |  |
-| 3.1-journal | tab journal | choose the tab | yes | - | yes |  |  |
 | 3.1-skills | tab skills | choose the tab | yes | - | yes |  |  |
-| 3.1-feats | tab feats | choose the tab | yes | - | yes |  |  |
 | 3.1-spells | tab spells | choose the tab | yes | - | yes |  |  |
-| 3.1-race | tab race | choose the tab | yes | - | yes |  |  |
-| 3.1-class | tab class | choose the tab | yes | - | yes |  |  |
-| 3.1-abilities | tab abilities | choose the tab | yes | - | yes |  |  |
-| 3.1-injuries | tab injuries | choose the tab | yes | - | yes |  |  |
-| 3.1-drives | tab drives | choose the tab | yes | - | yes |  |  |
-| 3.1-narrative | tab narrative | choose the tab | yes | - | yes |  |  |
 | 3.1-inventory | tab inventory | choose the tab | yes | - | yes |  |  |
 | 3.1-pouch | tab pouch | choose the tab | yes | - | yes |  |  |
 | 3.1-doll | tab doll | choose the tab | yes | - | yes |  |  |
 | 3.1-base | tab base | choose the tab | yes | - | yes |  |  |
+| 3.1-feats | tab feats | choose the tab | yes | - | yes |  |  |
+| 3.1-class | tab class | choose the tab | yes | - | yes |  |  |
+| 3.1-race | tab race | choose the tab | yes | - | yes |  |  |
+| 3.1-journal | tab journal | choose the tab | yes | - | yes |  |  |
+| 3.1-abilities | tab abilities | choose the tab | yes | - | yes |  |  |
+| 3.1-injuries | tab injuries | choose the tab | yes | - | yes |  |  |
+| 3.1-drives | tab drives | choose the tab | yes | - | yes |  |  |
+| 3.1-narrative | tab narrative | choose the tab | yes | - | yes |  |  |
 | 3.1-training | tab training | choose the tab | yes | - | yes |  |  |
-| 3.1-rest | tab rest | choose the tab | yes | - | yes |  |  |
 | 3.2 | parameters block | hover each number, click it (Sources) | yes | 9 of 9 | yes | wt_3_2.png | hover hint with the sources on 9 of 9 numbers (the sources open on a click: 9 of 9) |
 | 3.3 | resources block | hover, buttons, the editor; class pools | yes | 7 of 7 | yes | wt_3_3.png | pools shown 2: volsh_mana_grab Захват маны {'current': 1, '; volsh_reservoir Резервуар магии {'current': 0, ' |
 | 4.1 | Training tab > Learn a spell | dialog Shield circle 1: default / discount yes / no | partly | - | - |  | the offer shown: {'default': 'обучение −13', 'yes': 'обучение −13', 'no': 'обучение −13'} (owner: the bond book discount 50 %; Q377: not answered, the price stays, the discount choice changes it) |
@@ -113,15 +111,15 @@ Summary: steps 82; works 76; partly 3; does not work / not reachable 3 (old sect
 | 5.3 | reminders panel: Kontrol' polya button | hover, click, click to 0 | yes | yes | - | wt_5_3.png | hover '«мгновенным действием начать свой первый раунд с четырьмя раундами перегрузки, к'; overload 4; cantrips 4 -> 3; at 0: «мгновенным действием начать свой первый раунд с четырьмя ра |
 | 5.4 | reminders panel | every active: a button with a hover | yes | 2 of 2 | yes |  | actives: drop_mark, field_control |
 | 6.1 | combat tab + resources buttons | Start combat, damage 1 (piercing), balance damage 1 | yes | - | yes |  | before: HP 4, mana 7, balance 3, temp 0, pain 0; after damage: HP 4, mana 6, balance 3, temp 0, pain 0 (message ''); after balance damage: HP 4, mana 6, balance 2, temp 0, pain 0; no 'pressure' control found in the window |
-| 6.2 | Catalog > Statuses Add; status Edit: dice 1d4; On; Zero initiative x3 | bleeding 1d4 ticks | yes | - | yes | wt_6_2.png | dice typed: True; after each zero initiative: HP 4, mana 4, balance 2, temp 0, pain 0 / HP 4, mana 0, balance 2, temp 0, pain 0 / HP 3, mana 0, balance 1, temp 0, pain 0; status bleeding; journal ['', '', ''] |
+| 6.2 | Catalog > Statuses Add; status Edit: dice 1d4; On; Zero initiative x3 | bleeding 1d4 ticks | yes | - | yes | wt_6_2.png | dice typed: True; after each zero initiative: HP 4, mana 5, balance 2, temp 0, pain 0 / HP 4, mana 1, balance 2, temp 0, pain 0 / HP 3, mana 0, balance 1, temp 0, pain 0; status bleeding; journal ['', '', ''] |
 | 6.2b | HP tube editor | temp HP field 3 | yes | - | - |  | HP 3, mana 0, balance 1, temp 3, pain 0 |
-| 6.3 | combat tab | attack, reactions | partly | - | yes | wt_6_3.png | buttons on the combat tab: Закончить бой, Нулевая инициатива, Конец цикла, Конец миссии, Правила боя, −1, +1, Задать…, Безоружный +0, Рукопашный бой +0, 1, 2, 3, вернуть, 1, вернуть |
+| 6.3 | combat tab | attack, reactions | partly | - | yes | wt_6_3.png | buttons on the combat tab: Закончить бой, Нулевая инициатива, Получить урон, Лечить, Отдых, Прочее ▾, −1, +1, Задать…, Безоружный +0, Рукопашный бой +0, 1, 2, 3, вернуть, 1, вернуть |
 | 6.4 | combat tab | End combat (Ranniag: the energy does not come back) | yes | - | - |  | energy max after the combat 3; comfort 0 |
 | 6.5 | combat tab | End of mission | yes | - | - |  | the button is shown |
 | 7.1 | Rest tab + the balance 'restore energy' button | short rest, restore energy (1 BP), long rest | partly | - | yes |  | energy (current, max): start (1, 3), short (1, 3), restore (1, 3) (BP 1 -> 0), long (4, 4) |
 | 7.2 | Sheet editor (XP +1000) + experience strip Level up | XP, Level up, roll 3 | yes | - | - | wt_7_2.png | level 1 -> 2; training 975 -> 1175 (owner +200); message: Распределите новые очки драйвов / Вы получили 200 тренировки |
 | 7.3 | Training tab > Professionalism (2nd) | Buy -> pack 2 (the tower) | yes | - | - |  | paid (300, 'обучение −300'); tower ability True; base slots 8 -> 12 (owner +4); shown in the Training summary |
-| 7.4 | Catalog > Items Add 'Bashnya: Laboratoriya' | the tower bonus at the base takes slots | yes | - | - |  | added True; carried False (False = at the base); base used / max (core) (4, 12, False); shown in the window: True; a base item (no slot) stays at the base, the others move with the buttons of the tabs (package 69) |
+| 7.4 | Catalog > Items Add 'Bashnya: Laboratoriya' | the tower bonus at the base takes slots | yes | - | - |  | added True; carried False (False = at the base); base used / max (core) (1, 12, False); shown in the window: True; a base item (no slot) stays at the base, the others move with the buttons of the tabs (package 69) |
 | 8.1 | Catalog window | search 'man', the class abilities tab, its filters | yes | - | no | wt_8_1.png | search hits 30; filters of the tab ['class', 'level']; rows with a class chosen 27; latin: Pathfinder 1e (OGL); latin: Psionics (SRD 3.5, OGL) |
 | 8.2 | Catalog (editor mode) | new file, new entry, Edit form, Effects, Delete | yes | - | - |  | new entry True ; edited True; effects editor opened True; deleted True |
 | 8.3 | Catalog > Mechanics (editor mode) | Ranniag -> Classic -> Ranniag | yes | - | - |  | warning asked True; brand in the name under Classic True; nothing lost True |
