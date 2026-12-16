@@ -64,7 +64,7 @@ ENTRIES = [
          suites=C, rule="the window path: the sheet editor has the damage and drain fields of every stat"),
     # P4: the rule document links
     dict(id="p61-links-tab", file="wp/ui/tab_pages.py",
-         old="        self.rule_buttons = rlu.add_buttons(top, self.TAB)", new="        self.rule_buttons = []",
+         old="        self.rule_buttons = rlu.add_buttons(side, self.TAB)", new="        self.rule_buttons = []",
          suites=U, rule="the Injuries and Inventory tabs show the owner's rule document buttons"),
     dict(id="p61-links-combat", file="wp/ui/combat_tab.py",
          old="        self.rule_buttons = rlu.add_buttons(top, COMBAT)", new="        self.rule_buttons = []",

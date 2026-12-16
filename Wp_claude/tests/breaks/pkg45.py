@@ -11,8 +11,8 @@ ENTRIES = [
     # ------------------------------------------------------------ P1 Q330: a base buff is not equipment
     dict(id="p45-q330-equip", file="wp/commands/item_cmds.py", old="    if itm.base_item(it):              # package 69", new="    if False:  #",
          suites=M1, rule="Q330: a base buff is never worn or held"),
-    dict(id="p45-q330-base", file="wp/catalog/convert.py", old='        fields["carried"] = False\n',
-         new='        fields["carried"] = True\n', suites=M1, rule="Q330: a base buff taken from a catalog lies at the base"),
+    # p45-q330-base is gone (package 69): two rules keep a base item at the base now (the slot rule and "carried"), one break
+    # cannot show; the slot rule has its own entries: p69-no-slot, p69-base-leaves, p69-laid
     # ------------------------------------------------------------ P1 Q105: professionalism at most <level> times
     dict(id="p45-q105-limit", file=PC, old="    if ch.professionalism + 1 > ch.level:\n",
          new="    if ch.professionalism + 1 > ch.level + 1:\n", suites=M1,

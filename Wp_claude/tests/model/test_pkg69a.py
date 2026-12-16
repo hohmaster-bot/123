@@ -158,6 +158,15 @@ def _():
     return out
 
 
+@S.case("use-cooldown", "gear.md Charges and cooldown: Use of a wand 3 / 3 with a cooldown of 2 rounds: 2 / 3 and 2 rounds to wait; the second "
+        "Use is refused", (2, 2, "cooldown_rounds_left"))
+def _():
+    wand = Item("w", "Wand", consumable=True, usage=Usage(charges_max=3, charges_current=3, recharge="manual", cooldown_rounds=2), pouch=True)
+    ch = run(hero(wand), "use_consumable", iid="w").state
+    u = ch.item("w").usage
+    return u.charges_current, u.cooldown_current, why(ch, "use_consumable", iid="w")
+
+
 def session(ch, tag):
     s = Session(os.path.join(TMP, tag, "c"), os.path.join(TMP, tag, "s"))
     s.new("Hero", ch)

@@ -99,6 +99,6 @@ ENTRIES = [
          new="            self.chips.append(oid)", suites=U, rule="part E: the readable name in the row"),
     dict(id="p69-comfort-strip", file="wp/ui/data/resources.json", old="\"overflow_strip\": [\"comfort\"]", new="\"overflow_strip\": []", suites=U,
          rule="Q485: comfort above its maximum is drawn like temporary HP"),
-    dict(id="p69-attention-word", file="wp/i18n/ru.json", old="\"account.attention_name\": \"\u0412\u043d\u0438\u043c\u0430\u043d\u0438\u0435\"",
-         new="\"account.attention_name\": \"\u041e\u0412\"", suites=U, rule="Q486: attention is not OV"),
+    dict(id="p69-attention-word", file="wp/i18n/ru.json", old="\"account.attention_name\": \"",
+         new="\"account.attention_name\": \"\\u041e\\u0412 ", suites=U, rule="Q486: attention is not OV"),
 ]

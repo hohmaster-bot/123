@@ -29,6 +29,7 @@ from wp.i18n import i18n  # noqa: E402
 from wp.model.character import Character, Feat, Item, Usage  # noqa: E402
 from wp.ui import slot_icons as si  # noqa: E402
 from wp.ui.page_window import open_page  # noqa: E402
+from wp.ui.tab_doll import PIC_PX  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
 
 S = Suite("test_p69")
@@ -234,7 +235,6 @@ def _():
     s, w = started(RING)
     d = page(w, "doll")
     ok = sum(1 for t in d.tiles.values() if not t.picture.pixmap().isNull())
-    plain = d.tiles["fingers"].picture.pixmap().toImage()
     pick(page(w, "inventory"), "ring").press("equip")
     w.answer_path = os.path.join(ROOT, "Wp_claude", "tests", "ui_shots", "dark.png")
     d = page(w, "doll")
@@ -242,8 +242,8 @@ def _():
     d.choices[ru("gear.menu.card")].trigger()
     w.item_dialog.press("picture")
     page(w, "doll")
-    own = si.own_pixmap(s, "ring", 32) is not None
-    return ok, own, d.tiles["fingers"].picture.pixmap().toImage() != plain
+    own = si.own_pixmap(s, "ring", PIC_PX)
+    return ok, own is not None, d.tiles["fingers"].picture.pixmap().toImage() == own.toImage()
 
 
 @S.case("doll-click", "part C: a click on the empty slot lists the ring, a choice puts it on; a click on the filled slot takes it off",
@@ -347,13 +347,12 @@ def _():
 
 # ---------------------------------------------------------------- E, Q485, Q486
 @S.case("favourites", "part E: the favourites show the names of the records, a nameless one the name of the catalog entry; never an id",
-        ["Iron Will", "Arrow Trick", True])
+        ["Iron Will", "Arrow Trick", "\u041f\u044b\u043b\u0430\u044e\u0449\u0438\u0439 \u0432\u0437\u0433\u043b\u044f\u0434"])
 def _():
     burning = Feat(fid="burning_gaze")
     s, w = started(feats=(Feat(fid="iron_will", title="Iron Will"), Feat(fid="x_1", title="Arrow Trick"), burning),
                    favorites=("feat:iron_will", "feat:x_1", "feat:burning_gaze"))
-    chips = w.blocks["favorites"].chips
-    return chips[:2] + [bool(chips[2]) and "_" not in chips[2] and "burning" not in chips[2].lower()]
+    return list(w.blocks["favorites"].chips)
 
 
 @S.case("comfort-over", "Q485: comfort 13 of 10: the strip of the temporary HP shows 3; 10 of 10: none; HP keeps its own temporary 4",
