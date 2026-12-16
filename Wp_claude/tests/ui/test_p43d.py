@@ -30,7 +30,7 @@ from wp.ui.window import MainWindow  # noqa: E402
 S = Suite("test_p43d")
 QAPP = QApplication.instance() or QApplication([])
 TMP = tempfile.mkdtemp(prefix="wp_p43d_")
-SWORD = Item("sw", "sword", in_hands=True, qualification_abilities=(
+SWORD = Item("sw", "sword", kind="weapon", hands=1, in_hands=True, hand="right", qualification_abilities=(
     QualificationAbility("focus", "Focus", (Effect("attack", 1),), 1),
     QualificationAbility("dmg", "Damage +2", (Effect("damage", 2),), 2)))
 
@@ -52,10 +52,10 @@ def _hover():
     train = w.blocks["combat"].pages["training"]
     train.select(0)
     r = train.act("qualify")
-    w.blocks["tabs"].select("inventory")
+    w.blocks["tabs"].select("doll")           # package 69: a thing in the hands is a tile of the Doll tab
     QAPP.processEvents()
-    inv = w.blocks["combat"].pages["inventory"]
-    tip = inv.table.item(0, 0).toolTip()
+    doll = w.blocks["combat"].pages["doll"]
+    tip = doll.tiles[next(e for e, iid in doll.rows if iid == "sw")].toolTip()
     return (r.ok, s.character.training, "Qualification 1: Focus" in tip, "needs qualification 2" in tip,
             "Qualification 2: Damage +2" in tip, "<span" in tip)
 

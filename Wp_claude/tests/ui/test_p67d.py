@@ -129,10 +129,14 @@ def _():
             all(i.slot == "" and i.hands == 1 for r, i in items if r.kind == ac.SHIELD))
 
 
-@S.case("unseen", "the check itself: an item worn without a slot is named", ("chainmail",))
+@S.case("unseen", "the check itself: of two mails in one slot the hidden one is named; package 69 (owner Q482): an item "
+        "without a slot is a base item and cannot be worn, so it is not named", ("chainmail", ()))
 def _():
     ch = CASES["warrior"]()
-    return dl.unseen(replace(ch, items=tuple(replace(i, slot="") if i.iid == "chainmail" else i for i in ch.items)))
+    mail = ch.item("chainmail")
+    hidden = dl.unseen(replace(ch, items=ch.items + (replace(mail, iid="second"),)))
+    loose = replace(mail, iid="loose", slot="", armor=0, kind="gear")
+    return hidden[0] if len(hidden) == 1 else hidden, dl.unseen(replace(ch, items=ch.items + (loose,)))
 
 
 # ---------------------------------------------------------------- 3: the rest

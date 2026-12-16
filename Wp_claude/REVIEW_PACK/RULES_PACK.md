@@ -3318,6 +3318,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | items.masterwork_attack | 1 | to-hit | masterwork weapon attack bonus |
 | items.masterwork_penalty_relief | 1 | skill | masterwork armor: skill penalty smaller by |
 | items.pouch_capacity_l | 10 | L | the unload (belt pouch) capacity in L (RULES/gear.md Belt (unload): Base 10 L); effects pouch_capacity add to it; over it is a warning |
+| items.silver_per_gold | 10 | silver | 1 gold = this many silver (the line Den'gi is stored in silver, shown in gold; RULES/items_tabs.md) |
 | items.broken_at_fraction | 2 |  | broken at max HP / this and below |
 | items.broken_skill_mult | 2 |  | a broken armor's skill penalty is multiplied by |
 | items.hardness_per_enchant | 2 | hardness | hardness + this * enchantment N |

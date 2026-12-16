@@ -98,7 +98,7 @@ def _inventory():
     ch = hero()
     s, w, p = started("inventory", "inventory")
     s.set_editor_mode(True)
-    s.dispatch("add_entry", collection="items", record=Item("cloak", "cloak", weight_l=20))
+    s.dispatch("add_entry", collection="items", record=Item("cloak", "cloak", slot="back", weight_l=20))
     s.set_editor_mode(False)
     rows = cells(p)
     p.select(0)
@@ -108,15 +108,15 @@ def _inventory():
     hidden = not w.blocks["resources"].isVisibleTo(w), w.expanded
     p.toggle_expand()
     _ = ch
-    return rows[0][:3], p.summary.text(), s.character.items[0].equipped, hidden, w.expanded, \
+    return (rows[0][0], rows[0][2]), p.summary.text(), s.character.items[0].equipped, hidden, w.expanded, \
         before == json.dumps(s.profile("classic"), sort_keys=True), w.blocks["resources"].isVisibleTo(w), \
         shot(w, "inventory")
 
 
 # load: Str 14 -> light up to 86, max 129 (gear.md table as in package 34); the cloak 20 L -> "20 of 129 light"
-S.case("t-inventory", "gear.md: the cloak (package 52: column Where = Bag) 20 L; load 20 of 129 (light); Equip -> worn; Expand hides the other "
+S.case("t-inventory", "gear.md: the cloak (package 69: the bag only, no column Where) 20 L; load 20 of 129 (light); Equip -> worn; Expand hides the other "
        "blocks and Collapse brings them back; the profile is never rewritten",
-       (["cloak", "Bag", "20"], "Load 20 of 129 (light); Unload: 0 of 10 L; Base: 0 of 5 used", True, (True, "combat"), None, True, True, True))(_inventory)
+       (("cloak", "20"), "Load 20 of 129 (light)", True, (True, "combat"), None, True, True, True))(_inventory)
 
 
 def _training():

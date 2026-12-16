@@ -55,7 +55,6 @@ BLESSING = "\u0411\u043b\u0430\u0433\u043e\u0441\u043b\u043e\u0432\u0435\u043d\u
     "\u043b\u044e\u0434\u0435\u0439"
 STAFF = "\u041f\u043e\u0441\u043e\u0445"                              # "Posokh"
 POTION = "\u0417\u0435\u043b\u044c\u0435"                             # "Zel'e"
-USED = "\u0417\u0430\u043d\u044f\u0442\u043e 0 \u0438\u0437 8"        # "Zanyato 0 iz 8"
 RANNIAG = "\u0420\u0430\u043d\u043d\u0438\u0430\u0433"                # "Ranniag"
 STONE = "\u041a\u0430\u043c\u0435\u043d\u043d\u0430\u044f \u043a\u043e\u0436\u0430"   # "Kamennaya kozha"
 DR5 = "\u0421\u0423 5"                                                # "SU 5"
@@ -146,7 +145,7 @@ S.case("resources", "7 of 7 rows have a hover (package 65: the staff bond has 1 
 # ------------------------------------------------------------------ P2 load
 def _load():
     s, w = klementin("load")
-    r1 = s.dispatch("add_own_item", name=STAFF, weight_l=15)
+    r1 = s.dispatch("add_own_item", name=STAFF, weight_l=15, slot="back")
     r2 = s.dispatch("add_own_item", name=POTION, weight_l=2, quantity=3, place="pouch")
     QAPP.processEvents()
     dlg = w.blocks["parameters"].open_sources("load")
@@ -207,12 +206,13 @@ def _base():
     names = [r[0] for r in _cells(dlg)]
     total = dlg.total.text()
     bp = tabs.tab_page("base")
-    tip = bp.summary.toolTip()
+    tip = bp.slots_button.toolTip()
+    count = bp.buy_slots.text()            # package 69: the counter is the button that buys a slot
     w.close()
-    return "8" in total, RANNIAG in names, USED in tip, not raw(tip)
+    return "8" in total, RANNIAG in names, "3 / 8" in count and bool(tip), not raw(tip)
 
 
-S.case("base", "the Training tab button: base slots 8 (Ranniag named); the Baza hover 'Zanyato 0 iz 8'",
+S.case("base", "the Training tab button: base slots 8 (Ranniag named); the Baza counter '3 / 8' (package 69, Q482: the stick, the book and the components have no slot = base items, 1 slot each), its Sources in the hover",
        (True, True, True, True))(_base)
 
 

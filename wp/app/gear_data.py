@@ -4,16 +4,61 @@ numbers (with the character's rule overrides)."""
 from wp.commands import container_cmds as cc
 from wp.model import doll_layout as dl
 from wp.model import gear_view as gv
+from wp.model import money
 
 BAG, POUCH, BASE, DOLL, HANDS = gv.BAG, gv.POUCH, gv.BASE, gv.DOLL, gv.HANDS
 OWN, BASE_KIND, MODES, RECHARGES = cc.OWN, cc.BASE_KIND, cc.MODES, cc.RECHARGES
 ENTRY_IDS, HAND_ENTRIES = dl.ENTRY_IDS, dl.HAND_ENTRIES
+READY, POUCH_SLOT, HANDS_SLOT = gv.READY, gv.itm.POUCH_SLOT, gv.itm.HANDS_SLOT
+UNARMED, slot_of = gv.itm.UNARMED, gv.itm.slot_of
+PICTURE = "item"                       # the image_for target kind of an item picture (package 69)
+money_text, money_parse = money.text, money.parse
+
+
+def silver_per_gold():
+    return int(money.PER_GOLD)
 
 
 def slot_ids(session):
     """Package 58: the doll slot ids an own item may name (the catalog doll_slots; "" = none)."""
     from wp.app import forms
     return tuple(x for x in (forms.choices(session, "slot") or ()) if x)
+
+
+def picture(session, iid):
+    """Package 69: the file of the item's own picture, or None (none chosen, the file is gone)."""
+    from wp.settings import images
+    path, _why = images.image_of(session.app, PICTURE, iid, session.user_dir)
+    return None if path == images.PLACEHOLDER else path
+
+
+def icon_kind(it, gear):
+    """Which line picture stands for the item: unarmed, its slot type, consumable or base."""
+    if gear["places"][it.iid] == READY:
+        return "unarmed"
+    if it.iid in gear["base_items"]:
+        return "base"
+    slot = gear["slots"][it.iid]
+    return "consumable" if it.iid in gear["expendable"] and slot == POUCH_SLOT else slot
+
+
+def durability(session, iid):
+    """(current HP, max HP, hardness, state) of an item, for the durability window; None = not tracked."""
+    from wp.model import derived_view as dv
+    from wp.model import items as itm
+    from wp.rules_data import rules as rd
+    ch = session.character
+    with rd.using(ch):
+        it = ch.item(iid)
+        p = dv.picks(ch, it)
+        return (itm.hp_current(it, p), itm.hp_max(it, p), itm.durability(it, p), itm.state(it, p),
+                itm.tracked(it) or it.destroyed)
+
+
+def money_price(kind, entry):
+    """Package 69: the money price of a catalog entry in silver, or None."""
+    from wp.commands import catalog_take_cmds as ct
+    return ct.money_price(kind, entry)
 
 
 def usable(it):

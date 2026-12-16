@@ -22,6 +22,7 @@ from wp.app.session import Session  # noqa: E402
 from wp.core.effects import Effect  # noqa: E402
 from wp.core.rerolls import Reroll  # noqa: E402
 from wp.core.resource_types import PoolAction, ResourcePool  # noqa: E402
+from wp.model.character import Item, Usage  # noqa: E402
 from wp.storage import character_io as cio  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
 
@@ -72,6 +73,12 @@ class Sweep(object):
         ch = dispatch(ch, "add_counter", name="days", value=3, max=9).state
         pour = PoolAction("pour", kind="transfer", source="mana", target="self", both_ways=True)
         ch = replace(ch, pools=ch.pools + (ResourcePool("scan_class", "class", 1, 0, where="class_tab", actions=(pour,)),))
+        # package 69: a thing with durability (bag), a consumable with charges (unload), a ring on the doll
+        ch = replace(ch, items=ch.items + (
+            Item("scan_axe", "Axe", kind="weapon", hands=1, hp=5, durability=10, source="own"),
+            Item("scan_arrows", "Arrows", usage=Usage(charges_max=20, charges_current=3, recharge="manual"), pouch=True,
+                 source="own"),
+            Item("scan_ring", "Ring", slot="fingers", equipped=True), Item("scan_ring2", "Ring", slot="fingers")))
         # shown only with such data: a reroll charge and a manual condition box (read by the sweep, never saved)
         st = ch.statuses[0]
         cond = Effect(target="ac", value=1, condition="manual:" + st.name)
@@ -264,6 +271,26 @@ class Sweep(object):
             pump(1)
             self.opened(before, "window:extra", DEPTH)
         self.win.answer = False
+        self.items()
+
+    def items(self):
+        """Package 69: the durability and charges windows, the menus of a filled slot and of an own unarmed version."""
+        pages = self.win.blocks["combat"]
+        for tab in ("inventory", "doll"):
+            self.win.blocks["tabs"].select(tab)
+            pump()
+        bag, doll = pages.pages["inventory"], pages.pages["doll"]
+        for key, iid in (("durability", "scan_axe"), ("set_charges", "scan_arrows"), ("card", "scan_axe")):
+            before = set(tops())
+            bag.item_act(key, bag.item_of(iid))
+            pump(1)
+            self.opened(before, "tab:inventory", DEPTH)
+        self.scan_menu(doll.click("fingers"), "popup:doll")
+        before = set(tops())
+        doll.copy_ready()
+        pump(1)
+        self.opened(before, "tab:doll", DEPTH)
+        self.scan_menu(doll.click_ready(next(i for i in doll.ready_tiles if i != "unarmed")), "popup:doll")
 
     def boxes(self):
         """The question boxes with named answers (package 51 / 64): built, never shown."""

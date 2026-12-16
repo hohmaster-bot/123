@@ -130,7 +130,7 @@ S.case("u-editor", "owner 1A: outside the editor mode refused; in it Will 0 + 2 
 
 def _overload():
     s, w = started("overload")
-    item(s, Item("rock", "rock", weight_l=130))
+    item(s, Item("rock", "rock", slot="back", weight_l=130))
     c = w.blocks["parameters"].cells["load"]
     return c.value.text(), c.note.text(), c.value.objectName()
 

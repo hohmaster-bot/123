@@ -91,25 +91,30 @@ def _inventory():
     inv.press("new_item")                  # package 58 (GP22): the short form "Dobavit' predmet"
     form = type(w.item_dialog).__name__ if getattr(w, "item_dialog", None) is not None else ""
     w.item_dialog.name.setText("Fonar'")
+    w.item_dialog.slot.setCurrentIndex(w.item_dialog.slot.findData("belt"))     # package 69: no slot = a base item
     w.item_dialog.accept()
     own = s.character.items[-1]
     inv.refresh(s)
     inv.select(row_of(inv, "healing_potion"))
     inv.press("to_pouch")
-    pouch = (gv.place(s.character.item("healing_potion")), inv.summary.text().count(ru("gear.pouch_counter", used=3,
-                                                                                      max=10)))
+    unload = page(w, "pouch")              # package 69: the unload is a tab of its own
+    pouch = (gv.place(s.character.item("healing_potion")), unload.summary.text().count(ru("gear.pouch_counter", used=3,
+                                                                                         max=10)))
+    inv = page(w, "inventory")
     inv.select(row_of(inv, own.iid))
     inv.press("to_base")
-    base = (gv.place(s.character.item(own.iid)), ru("gear.base_counter", used=1, max=5) in inv.summary.text())
-    tip = inv.table.item(row_of(inv, own.iid), 0).toolTip()
+    at_base = page(w, "base")
+    base = (gv.place(s.character.item(own.iid)), ru("gear.base_slots", used=1, max=5) in at_base.buy_slots.text())
+    tip = at_base.table.item(row_of(at_base, own.iid), 0).toolTip()
     hover = (ru("gear.hover.source", source=ru("gear.source.own")) in tip,
              ru("gear.hover.place", place=ru("gear.place.base")) in tip)
+    at_base.select(row_of(at_base, own.iid))
+    at_base.press("take")
+    back = gv.place(s.character.item(own.iid))
+    inv = page(w, "inventory")
     inv.select(row_of(inv, "bint"))
     inv.press("use")
     used = s.character.item("bint").quantity
-    inv.select(row_of(inv, own.iid))
-    inv.press("to_bag")
-    back = gv.place(s.character.item(own.iid))
     w.answer = True
     inv.select(row_of(inv, own.iid))
     inv.press("drop")
@@ -121,15 +126,25 @@ S.case("inventory", "catalog Add, New item + form, To unload, To base, hover, Us
 
 
 def _requirements():
-    it = Item("staff", "Posoh", hands=2, requirements="Int 13", qualification_n=1)
+    it = Item("staff", "Posoh", kind="weapon", hands=2, requirements="Int 13", qualification_n=1)
     s, w = started("req", Character(training=2000, items=(it,)))
     inv = page(w, "inventory")
     inv.select(0)
-    mark0 = inv.table.item(0, 4).text().endswith(chr(0x26a0))
+    inv.press("to_base")                   # the checkbox works wherever the thing lies: the base tab, then the bag
+    ticks = page(w, "base")
+    ticks.select(0)
+    shown = ticks.meets.isVisibleTo(ticks)
+    ticks.press("take")
+    inv = page(w, "inventory")
+    inv.select(0)
+    mark0 = inv.table.item(0, inv.COLS.index("state")).text().endswith(chr(0x26a0)) and shown
     tip = inv.table.item(0, 0).toolTip()
     inv.press("hands")
     msg = w.blocks["combat"].message.text()
     held = s.character.item("staff").in_hands
+    s.dispatch("unequip_hands", iid="staff")
+    w.character_changed()
+    inv = page(w, "inventory")
     inv.select(0)
     inv.meets.setChecked(True)
     ticked = s.character.item("staff").requirements_met
@@ -149,23 +164,22 @@ def _doll():
     catalog_add(w, "items", "ring_of_guard")
     d = page(w, "doll")
     entries = [r[0] for r in d.rows]
-    d.select(entries.index("fingers"))
-    d.choice.setCurrentIndex(d.choice.findData("ring_of_guard"))
-    d.press("put")
-    ring = gv.place(s.character.item("ring_of_guard")), s.character.item("ring_of_guard").slot
-    d.select(entries.index("neck"))
-    d.choice.setCurrentIndex(d.choice.findData("hat"))
-    d.press("put")
+    name = s.character.item("ring_of_guard").name
+    d.click("fingers")                     # package 69: a click on an empty slot lists what fits it from the bag
+    d.choices[name].trigger()
+    ring = gv.place(s.character.item("ring_of_guard")), s.character.item("ring_of_guard").worn_slot or "fingers"
+    d.click("neck")                        # the hat does not fit: it stands under "an item of another slot"
+    d.choices["Shlyapa"].trigger()
     warn = w.blocks["combat"].message.text().endswith(ru("warning.wrong_slot"))
-    hat_at = s.character.item("hat").slot, s.character.item("hat").equipped
-    d.select(entries.index("fingers"))
-    d.press("take_off")
+    hat_at = s.character.item("hat").worn_slot, s.character.item("hat").slot, s.character.item("hat").equipped
+    d.click("fingers")
+    d.choices[ru("gear.menu.take_off", name=name)].trigger()
     return len(entries), ring, warn, hat_at, gv.place(s.character.item("ring_of_guard"))
 
 
 # 21 single slots + 2 hands = 23 rows; the ring in the fingers; the hat on the neck: warned, worn; taken off -> bag
 S.case("doll", "the doll: slots, put, wrong slot warns, take off",
-       (23, ("doll", "fingers"), True, ("neck", True), "bag"))(_doll)
+       (23, ("doll", "fingers"), True, ("neck", "head", True), "bag"))(_doll)
 
 
 def _base_tower():
@@ -178,20 +192,20 @@ def _base_tower():
     b.press("new_base_item")
     it = s.character.items[-1]
     b.refresh(s)
-    text = b.summary.text()
+    text = b.summary.text() + b.buy_slots.text()
     c = page(w, "class")
     class_text = c.summary.text()
     b = page(w, "base")
     b.select(0)
-    b.press("take")
-    return (it.kind, it.base_buff, it.tags, ru("gear.base_counter", used=1, max=9) in text,
+    b.press("take")                        # package 69 (owner Q482): a base item never leaves the base, no such button
+    return (it.kind, b.buttons["take"].isVisibleTo(b), it.tags, ru("gear.base_slots", used=1, max=9) in text,
             ru("gear.tower_counter", used=1, max=4) in text, ru("gear.tower_counter", used=1, max=4) in class_text,
             gv.place(s.character.item(it.iid)))
 
 
 # base 5 + tower 4 = 9 slots; the new tower item takes 1: "1 of 9", the tower "1 of 4" on Base and Class; taken away
-S.case("base-tower", "a base item by hand into the tower slots; X of Y on Base and Class; Take to bag",
-       ("base", True, ("tower",), True, True, True, "bag"))(_base_tower)
+S.case("base-tower", "a base item by hand into the tower slots; X of Y on Base and Class; it stays there",
+       ("base", False, ("tower",), True, True, True, "base"))(_base_tower)
 
 
 def _training_search():
@@ -263,7 +277,7 @@ def _shots():
     w.choose_theme("dark")
     out = []
     os.makedirs(SHOTS, exist_ok=True)
-    for tab in ("inventory", "doll", "base", "class"):
+    for tab in ("class",):                 # package 69: the item tabs are in test_p69
         page(w, tab)
         path = os.path.join(SHOTS, "tab_%s_dark.png" % tab)
         out.append(bool(w.blocks["combat"].grab().save(path, "PNG")) and os.path.getsize(path) > 0)
@@ -271,7 +285,7 @@ def _shots():
     return out
 
 
-S.case("shots", "the dark screenshots of Inventory, Doll, Base, Class", [True, True, True, True])(_shots)
+S.case("shots", "the dark screenshot of Class", [True])(_shots)
 
 if __name__ == "__main__":
     sys.exit(S.run())

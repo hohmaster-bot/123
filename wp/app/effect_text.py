@@ -1,0 +1,50 @@
+"""An effect in words (package 69 A: the item tabs show readable names, never "stat:str +2"): "<target> <value>
+(<type>)". The target: effect_target.<id> of the locale, else number.<id> / stat.<id>; a prefix target
+("stat:str", "skill:climb", "resist:fire", "save:fort", "pool_max:ki", "const:<id>") by the name of its tail: the
+ability, the skill, the damage type, the resource of the character, the rule label."""
+TAIL = {"stat": ("stat.",), "check": ("stat.",), "skill": ("skill.",), "resist": ("damage.",), "absorber": ("damage.",),
+        "percent": ("damage.",), "save": ("number.",), "const": ("rules.",), "move": ("settings.move.", "param.")}
+WHOLE = ("effect_target.", "number.", "number.sheet:", "param.", "resource.")
+
+
+def _first(tr, keys):
+    for k in keys:
+        text = tr(k)
+        if text != k:
+            return text
+    return None
+
+
+def target(tr, ch, name):
+    """The target in words; an unknown one stays as written (a player's own formula target)."""
+    name = str(name)
+    head, sep, tail = name.partition(":")
+    if not sep:
+        return _first(tr, [p + name for p in WHOLE]) or name
+    if head == "pool_max" and ch is not None:
+        shown = next((p.name for p in ch.pools if p.pid == tail), None)
+    elif head == "skill" and ch is not None:
+        shown = next((_first(tr, ["skill." + s.name]) or s.name for s in ch.skills if s.name == tail), None)
+    else:
+        shown = None
+    shown = shown or _first(tr, [p + tail for p in TAIL.get(head, ())]) or tail
+    if head in ("stat", "const", "skill") or head == "save" and shown != tail:
+        return shown
+    return "%s: %s" % (_first(tr, ["effect_target." + head]) or head, shown)
+
+
+def value(v):
+    v = str(v)
+    return v.replace("-", "\u2212", 1) if v.startswith("-") else v if v.startswith("+") else "+" + v
+
+
+def effect(tr, ch, e):
+    kind = _first(tr, ["btype." + e.btype]) if e.btype not in ("", "flat") else None
+    num = value(e.value) if not e.stat_mod else "+" + tr("effect_target.stat_mod", stat=tr("stat." + e.stat_mod))
+    tail = [x for x in (kind, e.dice, e.note) if x]
+    return "%s %s%s" % (target(tr, ch, e.target), num, " (%s)" % ", ".join(tail) if tail else "")
+
+
+def acting(tr, ch, it):
+    """The effects of the acting tab of an item, in words."""
+    return [effect(tr, ch, e) for e in (it.effects_on if it.activated else it.effects_off)]

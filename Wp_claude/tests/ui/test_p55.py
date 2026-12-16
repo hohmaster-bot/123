@@ -91,7 +91,7 @@ S.case("training-catalog", "search finds '+1 \u0440\u0435\u0430\u043a\u0446\u043
 
 def _qualify():
     s, w, p = klementin("qualify", "inventory")
-    s.dispatch("add_entry", collection="items", record=Item(iid="", name="Kol'co", qualification_n=2))
+    s.dispatch("add_entry", collection="items", record=Item(iid="", name="Kol'co", slot="fingers", qualification_n=2))
     QAPP.processEvents()
     iid = s.character.items[-1].iid
     r = [x[0] for x in p.rows].index(iid)

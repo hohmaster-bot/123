@@ -12,7 +12,7 @@ wp/catalog/data/catalog_filters.json; a choice or a from / to range); the module
 """
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QTabBar
 
-from wp.app import ui_data
+from wp.app import gear_data, ui_data
 from wp.i18n import i18n
 from wp.ui.tab_pages import Page
 
@@ -259,6 +259,10 @@ class CatalogsPage(Page):
             refusal = offer.get(key, True) if row is not None else True
             self.buttons[key].setEnabled(refusal is None)
             self.buttons[key].setToolTip(i18n.text_for(refusal, lang) if refusal not in (None, True) else "")
+        silver = gear_data.money_price(row.kind, row.entry) if row is not None else None
+        if silver is not None and offer.get("buy") is None and self.session.character is not None:    # package 69
+            self.buttons["buy"].setToolTip(self._tr("gear.money_price", price=gear_data.money_text(silver),
+                                                    have=gear_data.money_text(self.session.character.money)))
 
     def new_file(self):
         """Package 40 P5 (decision 6): a new user catalog file of the chosen type; its source label is asked."""

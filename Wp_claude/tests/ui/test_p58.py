@@ -185,7 +185,7 @@ def _add_item():
     dlg.accept()
     it = s.character.items[-1]
     rope = (it.name, it.weight_l, it.quantity, it.slot, it.carried, it.pouch, it.source)
-    in_rows = ROPE in [r[1] for r in page.rows]
+    in_rows = ROPE in page.table.item([r[0] for r in page.rows].index(it.iid), 0).text()
     page.buttons["new_item"].click()
     dlg = w.item_dialog
     dlg.name.setText(FLASK)

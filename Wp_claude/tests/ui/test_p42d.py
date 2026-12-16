@@ -51,7 +51,7 @@ def pick(p, kind, eid):
 def _take():
     p = page("take")
     club = pick(p, "weapons", "club")
-    tip = p.buttons["buy"].toolTip()
+    tip = p.buttons["buy"].toolTip()               # the price and what the character has
     r1 = p.act("add")
     armor = pick(p, "armor_shields", "leather_armor")
     r2 = p.act("add")
@@ -60,13 +60,13 @@ def _take():
     ch = p.session.character
     groups = pick(p, "weapon_groups", "contact")
     classes = pick(p, "classes", "sample_fighter")
-    return (club, "no price" in tip, r1.ok, armor, r2.ok, light, r3.ok, [i.source for i in ch.items[-2:]],
+    return (club, "you have 0" in tip, r1.ok, armor, r2.ok, light, r3.ok, [i.source for i in ch.items[-2:]],
             [s.name for s in ch.spells], ch.training, groups, classes)
 
 
-S.case("take", "Q304: a weapon Add on / Buy greyed (no price); leather armor Add; Light Buy 20 -> 1980; the items "
+S.case("take", "package 69: a weapon with a money price (the club 1 gold) is bought for money, here Added; leather armor Add; Light Buy 20 -> 1980; the items "
        "and the spell on the sheet; weapon groups greyed; package 45: a class Add on / Buy greyed (no price)",
-       ((False, True), True, True, (False, True), True, (True, True), True,
+       ((True, True), True, True, (False, True), True, (True, True), True,
         ["catalog:club", "catalog:leather_armor"], ["Light"], 1980, (False, False), (False, True)))(_take)
 
 if __name__ == "__main__":

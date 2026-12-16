@@ -219,7 +219,7 @@
   {
    "id": "block:favorites/FavoritesBlock.button[*]",
    "area": "block:favorites",
-   "label": "burning_gaze ★",
+   "label": "Пылающий взгляд ★",
    "kind": "button",
    "owner": "FavoritesBlock",
    "file": "wp/ui/status_blocks.py",
@@ -1117,6 +1117,18 @@
    "note": "6.1: кнопка «Отдых» в панели действий"
   },
   {
+   "id": "block:tabs/TabFlow.tab[Разгрузка]",
+   "area": "block:tabs",
+   "label": "Разгрузка",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "10.10: остальное в «Ещё»"
+  },
+  {
    "id": "block:tabs/TabFlow.tab[Раса]",
    "area": "block:tabs",
    "label": "Раса",
@@ -1312,6 +1324,18 @@
    "id": "form/items_own",
    "area": "form",
    "label": "items_own",
+   "kind": "form",
+   "owner": "FormDialog",
+   "file": "wp/app/data/forms.json",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Короткая форма своей записи"
+  },
+  {
+   "id": "form/items_unarmed",
+   "area": "form",
+   "label": "items_unarmed",
    "kind": "form",
    "owner": "FormDialog",
    "file": "wp/app/data/forms.json",
@@ -1729,6 +1753,114 @@
    "note": ""
   },
   {
+   "id": "popup:doll/*",
+   "area": "popup:doll",
+   "label": "Снять: Axe",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
+  },
+  {
+   "id": "popup:doll/В вещмешке нет подходящих предметов",
+   "area": "popup:doll",
+   "label": "В вещмешке нет подходящих предметов",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
+  },
+  {
+   "id": "popup:doll/В другую руку",
+   "area": "popup:doll",
+   "label": "В другую руку",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
+  },
+  {
+   "id": "popup:doll/Изменить",
+   "area": "popup:doll",
+   "label": "Изменить",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
+  },
+  {
+   "id": "popup:doll/Изменить (сделать свою версию)",
+   "area": "popup:doll",
+   "label": "Изменить (сделать свою версию)",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
+  },
+  {
+   "id": "popup:doll/Карточка предмета",
+   "area": "popup:doll",
+   "label": "Карточка предмета",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
+  },
+  {
+   "id": "popup:doll/Предмет другого слота",
+   "area": "popup:doll",
+   "label": "Предмет другого слота",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
+  },
+  {
+   "id": "popup:doll/Удалить эту версию",
+   "area": "popup:doll",
+   "label": "Удалить эту версию",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
+  },
+  {
+   "id": "popup:doll/Эффекты",
+   "area": "popup:doll",
+   "label": "Эффекты",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
+  },
+  {
    "id": "popup:resources/Выше",
    "area": "popup:resources",
    "label": "Выше",
@@ -1897,6 +2029,18 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/item_dialogs.py:press:ask_path",
+   "area": "question",
+   "label": "Своя картинка...",
+   "kind": "ask_path",
+   "owner": "press",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/note_marks.py:open_text:info",
    "area": "question",
    "label": "Заметки «!»",
@@ -1965,6 +2109,18 @@
    "file": "wp/ui/status_window.py",
    "frequency": "rare",
    "target": "statuses",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/tab_base.py:page_act:ask_text",
+   "area": "question",
+   "label": "Название предмета",
+   "kind": "ask_text",
+   "owner": "page_act",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "rare",
+   "target": "tabs",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -2065,18 +2221,6 @@
    "note": "Вопрос программы"
   },
   {
-   "id": "question/wp/ui/tab_gear.py:act:ask",
-   "area": "question",
-   "label": "Выбросить «{name}»? Отменить можно в Журнале.",
-   "kind": "ask",
-   "owner": "act",
-   "file": "wp/ui/tab_gear.py",
-   "frequency": "rare",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Вопрос программы"
-  },
-  {
    "id": "question/wp/ui/tab_gear.py:activate:ask",
    "area": "question",
    "label": "Активировать «{name}» на день? (Нет = на декаду)",
@@ -2089,11 +2233,11 @@
    "note": "Вопрос программы"
   },
   {
-   "id": "question/wp/ui/tab_gear.py:new_item:ask_text",
+   "id": "question/wp/ui/tab_gear.py:item_act:ask",
    "area": "question",
-   "label": "Название предмета",
-   "kind": "ask_text",
-   "owner": "new_item",
+   "label": "Выбросить «{name}»? Отменить можно в Журнале.",
+   "kind": "ask",
+   "owner": "item_act",
    "file": "wp/ui/tab_gear.py",
    "frequency": "rare",
    "target": "tabs",
@@ -2197,15 +2341,87 @@
    "note": ""
   },
   {
+   "id": "tab:base/BasePage.buttons.activate",
+   "area": "tab:base",
+   "label": "Активировать",
+   "kind": "button",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:base/BasePage.buttons.card",
+   "area": "tab:base",
+   "label": "Карточка",
+   "kind": "button",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:base/BasePage.buttons.drop",
+   "area": "tab:base",
+   "label": "Выбросить",
+   "kind": "button",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:base/BasePage.buttons.durability",
+   "area": "tab:base",
+   "label": "Прочность",
+   "kind": "button",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:base/BasePage.buttons.edit_record",
+   "area": "tab:base",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "edit_record",
+   "note": "На своей вкладке"
+  },
+  {
    "id": "tab:base/BasePage.buttons.effects",
    "area": "tab:base",
    "label": "Эффекты",
    "kind": "button",
    "owner": "BasePage",
-   "file": "wp/ui/tab_gear.py",
+   "file": "wp/ui/tab_base.py",
    "frequency": "setup",
    "target": "more",
    "duplicate": "effects",
+   "note": ""
+  },
+  {
+   "id": "tab:base/BasePage.buttons.minus",
+   "area": "tab:base",
+   "label": "−1",
+   "kind": "button",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
    "note": ""
   },
   {
@@ -2214,7 +2430,7 @@
    "label": "Новый предмет базы",
    "kind": "button",
    "owner": "BasePage",
-   "file": "wp/ui/tab_gear.py",
+   "file": "wp/ui/tab_base.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
@@ -2226,10 +2442,46 @@
    "label": "Изменить",
    "kind": "button",
    "owner": "BasePage",
-   "file": "wp/ui/tab_gear.py",
+   "file": "wp/ui/tab_base.py",
    "frequency": "setup",
    "target": "more",
    "duplicate": "edit_record",
+   "note": ""
+  },
+  {
+   "id": "tab:base/BasePage.buttons.plus",
+   "area": "tab:base",
+   "label": "+1",
+   "kind": "button",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:base/BasePage.buttons.remove_taken",
+   "area": "tab:base",
+   "label": "Удалить",
+   "kind": "button",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "remove_record",
+   "note": "На своей вкладке"
+  },
+  {
+   "id": "tab:base/BasePage.buttons.set_charges",
+   "area": "tab:base",
+   "label": "Задать заряды",
+   "kind": "button",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
    "note": ""
   },
   {
@@ -2238,7 +2490,7 @@
    "label": "Забрать в вещмешок",
    "kind": "button",
    "owner": "BasePage",
-   "file": "wp/ui/tab_gear.py",
+   "file": "wp/ui/tab_base.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
@@ -2250,7 +2502,31 @@
    "label": "Использовать",
    "kind": "button",
    "owner": "BasePage",
-   "file": "wp/ui/tab_gear.py",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:base/BasePage.buy_slots",
+   "area": "tab:base",
+   "label": "Слоты базы: N / N",
+   "kind": "button",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:base/BasePage.expand_button",
+   "area": "tab:base",
+   "label": "Развернуть",
+   "kind": "button",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
@@ -2262,7 +2538,7 @@
    "label": "Источники слотов базы",
    "kind": "button",
    "owner": "BasePage",
-   "file": "wp/ui/tab_gear.py",
+   "file": "wp/ui/tab_base.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "base_slots",
@@ -2271,10 +2547,10 @@
   {
    "id": "tab:base/BasePage.table",
    "area": "tab:base",
-   "label": "Имя, Слоты базы, Бонус базы",
+   "label": "Имя, Слоты базы, Бонус базы, Эффекты, Заряды, Состояние",
    "kind": "table",
    "owner": "BasePage",
-   "file": "wp/ui/tab_gear.py",
+   "file": "wp/ui/tab_base.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
@@ -2605,48 +2881,300 @@
    "note": "Щелчок по морали в шапке"
   },
   {
-   "id": "tab:doll/DollPage.buttons.put",
+   "id": "tab:doll/DollPage.expand_button",
    "area": "tab:doll",
-   "label": "Надеть в слот",
+   "label": "Свернуть",
    "kind": "button",
    "owner": "DollPage",
-   "file": "wp/ui/tab_gear.py",
+   "file": "wp/ui/tab_doll.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
    "note": ""
   },
   {
-   "id": "tab:doll/DollPage.buttons.take_off",
+   "id": "tab:doll/DollPage.ready_tiles.unarmed",
    "area": "tab:doll",
-   "label": "Снять",
+   "label": "Источник: не указанГде: Всегда наготове",
    "kind": "button",
    "owner": "DollPage",
-   "file": "wp/ui/tab_gear.py",
+   "file": "wp/ui/tab_doll.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
    "note": ""
   },
   {
-   "id": "tab:doll/DollPage.choice",
+   "id": "tab:doll/DollPage.tiles.armor",
    "area": "tab:doll",
-   "label": "Палка / Книга мага / Магические компоненты",
-   "kind": "list",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
    "owner": "DollPage",
-   "file": "wp/ui/tab_gear.py",
+   "file": "wp/ui/tab_doll.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
    "note": ""
   },
   {
-   "id": "tab:doll/DollPage.table",
+   "id": "tab:doll/DollPage.tiles.back",
    "area": "tab:doll",
-   "label": "Слот, Предмет",
-   "kind": "table",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
    "owner": "DollPage",
-   "file": "wp/ui/tab_gear.py",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.belt",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.belt_pouch",
+   "area": "tab:doll",
+   "label": "Занято / всего литров. Щелчок — вкладка «Разгрузка»",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.body",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.camp_tools",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.chest",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.companion",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.craft_tools",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.eyes",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.feet",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.fingers",
+   "area": "tab:doll",
+   "label": "Источник: не указанГде: Кукла: Пальцы",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.gloves",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.head",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.left_hand",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.legs",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.magic_components",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.modifier",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.neck",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.pet",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.right_hand",
+   "area": "tab:doll",
+   "label": "Источник: свой предметГде: В руках",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.shoulders",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:doll/DollPage.tiles.worship_item",
+   "area": "tab:doll",
+   "label": "Щелчок — что надеть сюда из вещмешка",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
@@ -2943,7 +3471,7 @@
   {
    "id": "tab:inventory/InventoryPage.buttons.activate",
    "area": "tab:inventory",
-   "label": "Активация",
+   "label": "Активировать",
    "kind": "button",
    "owner": "InventoryPage",
    "file": "wp/ui/tab_gear.py",
@@ -2953,9 +3481,45 @@
    "note": "Расходник и оружие; можно положить в ячейку"
   },
   {
+   "id": "tab:inventory/InventoryPage.buttons.card",
+   "area": "tab:inventory",
+   "label": "Карточка",
+   "kind": "button",
+   "owner": "InventoryPage",
+   "file": "wp/ui/tab_gear.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:inventory/InventoryPage.buttons.drop",
    "area": "tab:inventory",
    "label": "Выбросить",
+   "kind": "button",
+   "owner": "InventoryPage",
+   "file": "wp/ui/tab_gear.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:inventory/InventoryPage.buttons.drop_bag",
+   "area": "tab:inventory",
+   "label": "Сбросить сумку",
+   "kind": "button",
+   "owner": "InventoryPage",
+   "file": "wp/ui/tab_gear.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:inventory/InventoryPage.buttons.durability",
+   "area": "tab:inventory",
+   "label": "Прочность",
    "kind": "button",
    "owner": "InventoryPage",
    "file": "wp/ui/tab_gear.py",
@@ -3013,6 +3577,18 @@
    "note": "Расходник и оружие; можно положить в ячейку"
   },
   {
+   "id": "tab:inventory/InventoryPage.buttons.minus",
+   "area": "tab:inventory",
+   "label": "−1",
+   "kind": "button",
+   "owner": "InventoryPage",
+   "file": "wp/ui/tab_gear.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:inventory/InventoryPage.buttons.new_item",
    "area": "tab:inventory",
    "label": "Добавить предмет",
@@ -3034,6 +3610,18 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "edit_record",
+   "note": ""
+  },
+  {
+   "id": "tab:inventory/InventoryPage.buttons.plus",
+   "area": "tab:inventory",
+   "label": "+1",
+   "kind": "button",
+   "owner": "InventoryPage",
+   "file": "wp/ui/tab_gear.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
    "note": ""
   },
   {
@@ -3061,9 +3649,9 @@
    "note": "На своей вкладке"
   },
   {
-   "id": "tab:inventory/InventoryPage.buttons.to_bag",
+   "id": "tab:inventory/InventoryPage.buttons.set_charges",
    "area": "tab:inventory",
-   "label": "В вещмешок",
+   "label": "Задать заряды",
    "kind": "button",
    "owner": "InventoryPage",
    "file": "wp/ui/tab_gear.py",
@@ -3097,18 +3685,6 @@
    "note": ""
   },
   {
-   "id": "tab:inventory/InventoryPage.buttons.unequip",
-   "area": "tab:inventory",
-   "label": "Снять",
-   "kind": "button",
-   "owner": "InventoryPage",
-   "file": "wp/ui/tab_gear.py",
-   "frequency": "rare",
-   "target": "tabs",
-   "duplicate": "",
-   "note": ""
-  },
-  {
    "id": "tab:inventory/InventoryPage.buttons.use",
    "area": "tab:inventory",
    "label": "Использовать",
@@ -3133,18 +3709,6 @@
    "note": ""
   },
   {
-   "id": "tab:inventory/InventoryPage.meets",
-   "area": "tab:inventory",
-   "label": "Я подхожу под условия",
-   "kind": "check",
-   "owner": "InventoryPage",
-   "file": "wp/ui/tab_gear.py",
-   "frequency": "rare",
-   "target": "tabs",
-   "duplicate": "",
-   "note": ""
-  },
-  {
    "id": "tab:inventory/InventoryPage.rule_buttons.*",
    "area": "tab:inventory",
    "label": "Правила предметов",
@@ -3159,7 +3723,7 @@
   {
    "id": "tab:inventory/InventoryPage.table",
    "area": "tab:inventory",
-   "label": "Имя, Где, Вес L, Кол-во, Состояние",
+   "label": "Имя, Эффекты, Вес L, Заряды, Прочность, Состояние",
    "kind": "table",
    "owner": "InventoryPage",
    "file": "wp/ui/tab_gear.py",
@@ -3167,6 +3731,42 @@
    "target": "tabs",
    "duplicate": "",
    "note": ""
+  },
+  {
+   "id": "tab:inventory/MoneyFood.count",
+   "area": "tab:inventory",
+   "label": "Сколько штук и вес ОДНОЙ штуки в литрах; всё вместе прибавля",
+   "kind": "number",
+   "owner": "MoneyFood",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строки «Деньги» и «Еда» (пакет 69)"
+  },
+  {
+   "id": "tab:inventory/MoneyFood.money",
+   "area": "tab:inventory",
+   "label": "Золото: впишите любое число, можно с долями. N золотой = N с",
+   "kind": "text",
+   "owner": "MoneyFood",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строки «Деньги» и «Еда» (пакет 69)"
+  },
+  {
+   "id": "tab:inventory/MoneyFood.weight",
+   "area": "tab:inventory",
+   "label": "Сколько штук и вес ОДНОЙ штуки в литрах; всё вместе прибавля",
+   "kind": "number",
+   "owner": "MoneyFood",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строки «Деньги» и «Еда» (пакет 69)"
   },
   {
    "id": "tab:journal/JournalPage.kind",
@@ -3383,6 +3983,174 @@
    "target": "more",
    "duplicate": "",
    "note": ""
+  },
+  {
+   "id": "tab:pouch/PouchPage.buttons.card",
+   "area": "tab:pouch",
+   "label": "Карточка",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
+  },
+  {
+   "id": "tab:pouch/PouchPage.buttons.drop",
+   "area": "tab:pouch",
+   "label": "Выбросить",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:pouch/PouchPage.buttons.edit_record",
+   "area": "tab:pouch",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "edit_record",
+   "note": "На своей вкладке"
+  },
+  {
+   "id": "tab:pouch/PouchPage.buttons.effects",
+   "area": "tab:pouch",
+   "label": "Эффекты",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
+  },
+  {
+   "id": "tab:pouch/PouchPage.buttons.minus",
+   "area": "tab:pouch",
+   "label": "−1",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
+  },
+  {
+   "id": "tab:pouch/PouchPage.buttons.new_item",
+   "area": "tab:pouch",
+   "label": "Добавить расходник",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
+  },
+  {
+   "id": "tab:pouch/PouchPage.buttons.own_edit",
+   "area": "tab:pouch",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "edit_record",
+   "note": ""
+  },
+  {
+   "id": "tab:pouch/PouchPage.buttons.plus",
+   "area": "tab:pouch",
+   "label": "+1",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
+  },
+  {
+   "id": "tab:pouch/PouchPage.buttons.remove_taken",
+   "area": "tab:pouch",
+   "label": "Удалить",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "remove_record",
+   "note": "На своей вкладке"
+  },
+  {
+   "id": "tab:pouch/PouchPage.buttons.set_charges",
+   "area": "tab:pouch",
+   "label": "Задать заряды",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
+  },
+  {
+   "id": "tab:pouch/PouchPage.buttons.to_bag",
+   "area": "tab:pouch",
+   "label": "В вещмешок",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
+  },
+  {
+   "id": "tab:pouch/PouchPage.buttons.use",
+   "area": "tab:pouch",
+   "label": "Использовать",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
+  },
+  {
+   "id": "tab:pouch/PouchPage.expand_button",
+   "area": "tab:pouch",
+   "label": "Развернуть",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
+  },
+  {
+   "id": "tab:pouch/PouchPage.table",
+   "area": "tab:pouch",
+   "label": "Имя, Заряды, Удалять, когда закончится, Вес L, Эффекты",
+   "kind": "table",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
   },
   {
    "id": "tab:race/RacePage.buttons.choice",
@@ -3867,7 +4635,7 @@
   {
    "id": "tab:training/StructuredBar.buttons.convert_attention",
    "area": "tab:training",
-   "label": "Внимание в ОВ",
+   "label": "Внимание в очки времени (ОВ)",
    "kind": "button",
    "owner": "StructuredBar",
    "file": "wp/ui/purchase_dialog.py",
@@ -3987,7 +4755,7 @@
   {
    "id": "tab:training/TrainingPage.expand_button",
    "area": "tab:training",
-   "label": "Развернуть",
+   "label": "Свернуть",
    "kind": "button",
    "owner": "TrainingPage",
    "file": "wp/ui/tab_training.py",
@@ -4319,6 +5087,78 @@
    "target": "resources",
    "duplicate": "",
    "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "window:DurabilityDialog/DurabilityDialog.button[ОК]",
+   "area": "window:DurabilityDialog",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "DurabilityDialog",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:DurabilityDialog/DurabilityDialog.button[Отмена]",
+   "area": "window:DurabilityDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "DurabilityDialog",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:DurabilityDialog/DurabilityDialog.damage",
+   "area": "window:DurabilityDialog",
+   "label": "Урон",
+   "kind": "number",
+   "owner": "DurabilityDialog",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:DurabilityDialog/DurabilityDialog.harm",
+   "area": "window:DurabilityDialog",
+   "label": "Снять прочность",
+   "kind": "button",
+   "owner": "DurabilityDialog",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:DurabilityDialog/DurabilityDialog.hit",
+   "area": "window:DurabilityDialog",
+   "label": "Удар по предмету",
+   "kind": "button",
+   "owner": "DurabilityDialog",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:DurabilityDialog/DurabilityDialog.value",
+   "area": "window:DurabilityDialog",
+   "label": "Прочность сейчас",
+   "kind": "number",
+   "owner": "DurabilityDialog",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
   },
   {
    "id": "window:EditPopup/EditPopup.button[ОК]",
@@ -4765,18 +5605,6 @@
    "note": "Форма записи"
   },
   {
-   "id": "window:FormDialog:items/TableField.list[*]",
-   "area": "window:FormDialog:items",
-   "label": "- / contact / basic_simple",
-   "kind": "list",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
    "id": "window:FormDialog:items/TableField.remove_button",
    "area": "window:FormDialog:items",
    "label": "- строка",
@@ -4795,6 +5623,42 @@
    "kind": "table",
    "owner": "TableField",
    "file": "wp/ui/form_table.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:items_unarmed/FormDialog.cancel_button",
+   "area": "window:FormDialog:items_unarmed",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "FormDialog",
+   "file": "wp/ui/form_dialog.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:items_unarmed/FormDialog.save_button",
+   "area": "window:FormDialog:items_unarmed",
+   "label": "Сохранить",
+   "kind": "button",
+   "owner": "FormDialog",
+   "file": "wp/ui/form_dialog.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:items_unarmed/FormDialog.widgets.*",
+   "area": "window:FormDialog:items_unarmed",
+   "label": "Название",
+   "kind": "text",
+   "owner": "FormDialog",
+   "file": "wp/ui/form_dialog.py",
    "frequency": "editor",
    "target": "editor",
    "duplicate": "",
@@ -5075,6 +5939,90 @@
    "target": "header",
    "duplicate": "",
    "note": "Открывается от полоски опыта"
+  },
+  {
+   "id": "window:ItemCard/ItemCard.buttons.drop",
+   "area": "window:ItemCard",
+   "label": "Выбросить",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:ItemCard/ItemCard.buttons.durability",
+   "area": "window:ItemCard",
+   "label": "Прочность",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:ItemCard/ItemCard.buttons.effects",
+   "area": "window:ItemCard",
+   "label": "Эффекты",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:ItemCard/ItemCard.buttons.no_picture",
+   "area": "window:ItemCard",
+   "label": "Убрать картинку",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:ItemCard/ItemCard.buttons.own_edit",
+   "area": "window:ItemCard",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:ItemCard/ItemCard.buttons.picture",
+   "area": "window:ItemCard",
+   "label": "Своя картинка...",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:ItemCard/ItemCard.close_button",
+   "area": "window:ItemCard",
+   "label": "Закрыть",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
   },
   {
    "id": "window:LayoutEditor/LayoutEditor.buttons.down",
@@ -5375,6 +6323,42 @@
    "target": "menu",
    "duplicate": "notes",
    "note": ""
+  },
+  {
+   "id": "window:NumberDialog/NumberDialog.button[ОК]",
+   "area": "window:NumberDialog",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "NumberDialog",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:NumberDialog/NumberDialog.button[Отмена]",
+   "area": "window:NumberDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "NumberDialog",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:NumberDialog/NumberDialog.number",
+   "area": "window:NumberDialog",
+   "label": "Сейчас",
+   "kind": "number",
+   "owner": "NumberDialog",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.button[*]",
@@ -6469,6 +7453,30 @@
    "note": "Вкладка «Тренировка»"
   },
   {
+   "id": "window:PurchaseDialog:purchase:catalog:tr_base_point/PurchaseDialog.cancel_button",
+   "area": "window:PurchaseDialog:purchase:catalog:tr_base_point",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "PurchaseDialog",
+   "file": "wp/ui/purchase_dialog.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Вкладка «Тренировка»"
+  },
+  {
+   "id": "window:PurchaseDialog:purchase:catalog:tr_base_point/PurchaseDialog.save_button",
+   "area": "window:PurchaseDialog:purchase:catalog:tr_base_point",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "PurchaseDialog",
+   "file": "wp/ui/purchase_dialog.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Вкладка «Тренировка»"
+  },
+  {
    "id": "window:PurchaseDialog:purchase:convert_attention/PurchaseDialog.cancel_button",
    "area": "window:PurchaseDialog:purchase:convert_attention",
    "label": "Отмена",
@@ -6682,7 +7690,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Инвентарь»"
+   "note": "Вкладки «Инвентарь» и «Разгрузка»"
   },
   {
    "id": "window:QuickItemDialog/QuickItemDialog.button[Отмена]",
@@ -6694,7 +7702,19 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Инвентарь»"
+   "note": "Вкладки «Инвентарь» и «Разгрузка»"
+  },
+  {
+   "id": "window:QuickItemDialog/QuickItemDialog.charges",
+   "area": "window:QuickItemDialog",
+   "label": "Заряды",
+   "kind": "number",
+   "owner": "QuickItemDialog",
+   "file": "wp/ui/quick_item.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладки «Инвентарь» и «Разгрузка»"
   },
   {
    "id": "window:QuickItemDialog/QuickItemDialog.name",
@@ -6706,7 +7726,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Инвентарь»"
+   "note": "Вкладки «Инвентарь» и «Разгрузка»"
   },
   {
    "id": "window:QuickItemDialog/QuickItemDialog.place",
@@ -6718,7 +7738,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Инвентарь»"
+   "note": "Вкладки «Инвентарь» и «Разгрузка»"
   },
   {
    "id": "window:QuickItemDialog/QuickItemDialog.quantity",
@@ -6730,7 +7750,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Инвентарь»"
+   "note": "Вкладки «Инвентарь» и «Разгрузка»"
   },
   {
    "id": "window:QuickItemDialog/QuickItemDialog.slot",
@@ -6742,7 +7762,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Инвентарь»"
+   "note": "Вкладки «Инвентарь» и «Разгрузка»"
   },
   {
    "id": "window:QuickItemDialog/QuickItemDialog.weight",
@@ -6754,7 +7774,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Инвентарь»"
+   "note": "Вкладки «Инвентарь» и «Разгрузка»"
   },
   {
    "id": "window:RecordsDialog/RecordsDialog.buttons.add",
@@ -7255,7 +8275,7 @@
    "id": "add_own_item",
    "files": [
     "wp/ui/quick_item.py",
-    "wp/ui/tab_gear.py"
+    "wp/ui/tab_base.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -7547,6 +8567,15 @@
    "note": "Свои счётчики игрока, группа «Учёт» (Q464)"
   },
   {
+   "id": "change_item_charges",
+   "files": [
+    "wp/ui/tab_gear.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": "Заряды расходника (пакет 69)"
+  },
+  {
    "id": "change_lens",
    "files": [],
    "frequency": "rare",
@@ -7561,6 +8590,15 @@
    "frequency": "rare",
    "target": "more",
    "note": "Тренировка и внимание"
+  },
+  {
+   "id": "copy_unarmed",
+   "files": [
+    "wp/ui/tab_doll.py"
+   ],
+   "frequency": "rare",
+   "target": "tabs",
+   "note": "Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69)"
   },
   {
    "id": "create_creature",
@@ -7592,7 +8630,9 @@
   },
   {
    "id": "damage_item",
-   "files": [],
+   "files": [
+    "wp/ui/item_dialogs.py"
+   ],
    "frequency": "rare",
    "target": "tabs",
    "note": "Инвентарь и кукла"
@@ -7816,7 +8856,7 @@
   {
    "id": "equip_to_slot",
    "files": [
-    "wp/ui/tab_gear.py"
+    "wp/ui/tab_doll.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -7856,7 +8896,9 @@
   },
   {
    "id": "hit_item",
-   "files": [],
+   "files": [
+    "wp/ui/item_dialogs.py"
+   ],
    "frequency": "rare",
    "target": "tabs",
    "note": "Инвентарь и кукла"
@@ -8341,7 +9383,12 @@
   },
   {
    "id": "set_charges",
-   "files": [],
+   "files": [
+    "wp/ui/gear_logic.py",
+    "wp/ui/tab_base.py",
+    "wp/ui/tab_gear.py",
+    "wp/ui/tab_pouch.py"
+   ],
    "frequency": "editor",
    "target": "editor",
    "note": "Пулы, атаки, приёмы"
@@ -8389,6 +9436,15 @@
    "note": "Окна призыва в программе нет (пакет призыва отложен)"
   },
   {
+   "id": "set_delete_when_empty",
+   "files": [
+    "wp/ui/tab_pouch.py"
+   ],
+   "frequency": "rare",
+   "target": "tabs",
+   "note": "Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69)"
+  },
+  {
    "id": "set_drive_level",
    "files": [],
    "frequency": "rare",
@@ -8427,6 +9483,15 @@
    "note": ""
   },
   {
+   "id": "set_food",
+   "files": [
+    "wp/ui/item_dialogs.py"
+   ],
+   "frequency": "rare",
+   "target": "tabs",
+   "note": "Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69)"
+  },
+  {
    "id": "set_held_by",
    "files": [
     "wp/ui/tab_pages2.py"
@@ -8453,14 +9518,27 @@
   },
   {
    "id": "set_ignore_bag_weight",
-   "files": [],
+   "files": [
+    "wp/ui/tab_gear.py"
+   ],
    "frequency": "rare",
    "target": "tabs",
    "note": "Инвентарь и кукла"
   },
   {
+   "id": "set_item_charges",
+   "files": [
+    "wp/ui/item_dialogs.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": "Заряды расходника (пакет 69)"
+  },
+  {
    "id": "set_item_hp",
-   "files": [],
+   "files": [
+    "wp/ui/item_dialogs.py"
+   ],
    "frequency": "rare",
    "target": "tabs",
    "note": "Инвентарь и кукла"
@@ -8495,6 +9573,15 @@
    "frequency": "combat",
    "target": "statuses",
    "note": ""
+  },
+  {
+   "id": "set_money",
+   "files": [
+    "wp/ui/item_dialogs.py"
+   ],
+   "frequency": "rare",
+   "target": "tabs",
+   "note": "Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69)"
   },
   {
    "id": "set_morale",
@@ -8806,7 +9893,9 @@
   },
   {
    "id": "swap_slots",
-   "files": [],
+   "files": [
+    "wp/ui/tab_doll.py"
+   ],
    "frequency": "rare",
    "target": "tabs",
    "note": "Инвентарь и кукла"
@@ -8858,7 +9947,7 @@
   {
    "id": "unequip_slot",
    "files": [
-    "wp/ui/tab_gear.py"
+    "wp/ui/tab_doll.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -8899,6 +9988,7 @@
   "window:CircleDialog",
   "window:ClassMagicDialog",
   "window:CounterDialog",
+  "window:DurabilityDialog",
   "window:EditPopup",
   "window:EffectDialog",
   "window:FormDialog:catalog:*",
@@ -8906,13 +9996,16 @@
   "window:FormDialog:drives",
   "window:FormDialog:feats",
   "window:FormDialog:items",
+  "window:FormDialog:items_unarmed",
   "window:FormDialog:pools",
   "window:FormDialog:sheet",
   "window:FormDialog:skills",
   "window:FormDialog:statuses",
   "window:HpRollsDialog",
+  "window:ItemCard",
   "window:LayoutEditor",
   "window:NotesDialog",
+  "window:NumberDialog",
   "window:OwnAbilityDialog",
   "window:PageWindow:catalogs",
   "window:PageWindow:settings",
@@ -8922,6 +10015,7 @@
   "window:PurchaseDialog:purchase:buy_maneuver",
   "window:PurchaseDialog:purchase:buy_professionalism",
   "window:PurchaseDialog:purchase:buy_spell_upgrade",
+  "window:PurchaseDialog:purchase:catalog:tr_base_point",
   "window:PurchaseDialog:purchase:convert_attention",
   "window:PurchaseDialog:purchase:exchange_comfort",
   "window:PurchaseDialog:purchase:learn_spell",

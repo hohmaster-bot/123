@@ -38,7 +38,8 @@ def gather(session):
     gear, ld = v["gear"], v["load"]
     f = layout_facts.facts(s)
     f["tr"] = dw.tr
-    return {"facts": f, "gear": gear, "load": ld, "items": ch.items, "doll": gl.doll_rows(v),
+    return {"facts": f, "gear": gear, "load": ld, "items": tuple(it for it in ch.items if gear["places"][it.iid] != gd.READY),   # unarmed is no bag item (69)
+            "doll": gl.doll_rows(v),
             "cat": pl.load_category(ld["carried_l"], ld["light_max_l"], ld["heavy_max_l"]),
             "base": gl.base_rows(ch.items, gear)}
 
