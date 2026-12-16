@@ -30,7 +30,7 @@ def heavy():
             items.append(Item("a%d" % i, "armor %d" % i, armor=2 + i % 3, equipped=i == 20, hp=20, durability=8,
                               effects_off=(effect(i),)))
         else:
-            items.append(Item("m%d" % i, "misc %d" % i, equipped=i % 4 == 0, weight_l=i % 7, effects_off=(effect(i),)))
+            items.append(Item("m%d" % i, "misc %d" % i, slot="neck", equipped=i % 4 == 0, weight_l=i % 7, effects_off=(effect(i),)))
     attacks = tuple(AttackRecord("r%d" % i, "w%d" % i, groups[i % 20]) for i in range(20))
     maneuvers = tuple(Maneuver("m%d" % i, "maneuver %d" % i, required_tags=(groups[i % 20],), to_hit=1) for i in range(20))
     statuses = tuple(Status("status %d" % i, sid="s%d" % i, effects=(effect(i), effect(i + 3)), active=True,

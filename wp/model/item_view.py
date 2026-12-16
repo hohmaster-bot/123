@@ -23,7 +23,8 @@ def picks(ch, it):
 
 
 def works(ch, it):
-    return itm.works(it, picks(ch, it))
+    """Not at HP 0, not destroyed. An item without HP needs no picks (package 69: many base items, the same answer)."""
+    return itm.works(it, picks(ch, it) if itm.tracked(it) else ())
 
 
 def _equipped(ch):

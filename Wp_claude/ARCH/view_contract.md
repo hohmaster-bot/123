@@ -182,14 +182,14 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `8`: str
   - `9`: str
 - `cell_lines`: map
-  - `1`: tuple[tuple[int|str]]
-  - `2`: tuple[tuple[int|str]]
-  - `3`: tuple[tuple[int|str]]
-  - `4`: tuple[tuple[int|str]]
-  - `6`: tuple[tuple[int|str]]
-  - `7`: tuple[tuple[int|str]]
+  - `1`: tuple[tuple[Ref|str]|tuple[int|str]]
+  - `2`: tuple[tuple[Ref|str]|tuple[int|str]]
+  - `3`: tuple[tuple[Ref|str]|tuple[int|str]]
+  - `4`: tuple[tuple[Ref|str]|tuple[int|str]]
+  - `6`: tuple[tuple[Ref|str]|tuple[int|str]]
+  - `7`: tuple[tuple[Ref|str]|tuple[int|str]]
   - `8`: tuple[tuple[int|str]]
-  - `9`: tuple[tuple[int|str]]
+  - `9`: tuple[tuple[Ref|str]|tuple[int|str]]
 - `cells`: map
   - `1`: map
   - `2`: map
