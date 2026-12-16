@@ -96,7 +96,7 @@ class Item:
     condition_tag: str = "none"        # display only: none / combat_only / out_of_combat_only
     weight_l: int = 0
     quantity: int = 1                  # how many (weight = unit weight * quantity; gear.md "Consumables", pkg 13 D)
-    consumable: bool = False           # used up by use_consumable; at quantity 0 "spent" (grey, weight 0)
+    consumable: bool = False           # used up by use_consumable; at 0 "spent" (grey, weight 0; items.expendable)
     on_use_status: str = ""            # status id activated when the consumable is used
     aftermath: str = ""                # package 56: a status id applied after the use (when on_use_status ends, or at once)
     aftermath_ask: bool = False        # package 56: False = applied automatically, True = a reminder with a button
@@ -156,6 +156,8 @@ class Item:
     text: str = ""                     # package 52: the description (a base item "by agreement with the master" too)
     requirements: str = ""             # package 52 (owner): the requirements, free text (hover, form); never blocks
     requirements_met: bool = False     # package 52: "the character meets the conditions", ticked by the player
+    worn_slot: str = ""                # package 69: the doll slot it is worn in when that is not its own (slot stays)
+    delete_when_empty: bool = False    # package 69: removed by itself when its charges are used up (default: stays, grey)
 
 
 @dataclass(frozen=True)
@@ -441,6 +443,9 @@ class Character:
     save_stats: Dict[str, str] = field(default_factory=lambda: {"fort": "con", "ref": "dex", "will": "wis"})
     active_stance: Optional[str] = None   # feat id of the active stance (combat.md "Stances", Q74)
     ignore_bag_weight: bool = False    # bag weight not counted (gear.md "drop bag" button, package 8 E)
+    money: int = 0                     # package 69: the line "Den'gi", in silver (model/money.py; may be below 0)
+    food_count: int = 0                # package 69: pieces of food in the bag
+    food_weight_l: int = 0             # package 69: the weight of ONE piece (L); load += count * this
     log: Tuple[LogEntry, ...] = ()
     log_seq: int = 0                   # last journal order number (package 14 H)
     combat_round: int = 0              # 1 at start_combat, +1 per tick in combat, 0 out of combat

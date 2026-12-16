@@ -29,12 +29,12 @@ def works(ch, it):
 def _equipped(ch):
     """Worn on the doll (armor, rings...). An item at HP 0 or destroyed counts as taken off:
     no AC bonus, no armor skill penalty, no Dex cap, no tab (gear.md [OWNER pkg 7])."""
-    return [it for it in ch.items if it.equipped and works(ch, it)]
+    return [it for it in ch.items if itm.on_doll(it) and works(ch, it)]
 
 
 def _in_hands(ch):
     """Held in the hands slot (weapon, shield, special item)."""
-    return [it for it in ch.items if it.in_hands]
+    return [it for it in ch.items if itm.in_hand(it)]
 
 
 def hands_used(ch):
@@ -96,7 +96,7 @@ def item_view(ch, iid):
                     spell_failure_pct=it.spell_failure_pct, condition_tag=it.condition_tag, quantity=it.quantity, spent=itm.spent(it),
                     qualification=itm.qualification_view(it), qualification_level=itm.qualification_level(it),
                     qualification_top=itm.top_level(it),
-                    equipped=it.equipped, in_hands=it.in_hands, title=rs.item_name(ch, it),
+                    equipped=itm.on_doll(it), in_hands=itm.in_hand(it), title=rs.item_name(ch, it),
                     brand=it.brand if rs.brand_line(ch) else "")
 
 
@@ -183,7 +183,7 @@ def non_proficient_penalties(ch):
     """((iid, penalty), ...) of worn armor and held shields the character is not proficient in:
     their skill penalty goes ALSO to every attack roll (package 9 B)."""
     worn = [it for it in _equipped(ch) if is_armor(it) or rec.is_shield(it)]
-    held = [it for it in _in_hands(ch) if not it.equipped and rec.is_shield(it) and works(ch, it)]
+    held = [it for it in _in_hands(ch) if not itm.on_doll(it) and rec.is_shield(it) and works(ch, it)]
     return tuple((it.iid, itm.skill_penalty(it, picks(ch, it))) for it in worn + held if not proficient(ch, it))
 
 
@@ -201,7 +201,7 @@ def item_effects(ch, ctx=None):
     out = []
     from wp.model import derived_view as dv     # lazy: derived_view imports this module
     ctx = dv.context(ch) if ctx is None else ctx
-    for it in _equipped(ch) + [i for i in _in_hands(ch) if not i.equipped] + dv.base_buffs(ch):
+    for it in _equipped(ch) + [i for i in _in_hands(ch) if not itm.on_doll(i)] + dv.base_buffs(ch):
         for e in item_tab(it, picks(ch, it)):
             b = e.as_bonus(it.name, ctx)
             if rec.attack_groups(it) and b.target in (bo.ATTACK, bo.DAMAGE):

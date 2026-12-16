@@ -3,7 +3,7 @@ holds, swap two entries. Entries = the single doll slots and the two hands (mode
 
 - equip_to_slot(iid, slot, swap): a hand entry = equip_hands with that side (hands rules, refusal hands full /
   hand taken); a single slot = equip_item; package 52 (warn, never block): an item of another slot goes in with the
-  warning wrong_slot (Item.slot becomes the chosen slot); swap=True takes the old item off (it stays in the bag).
+  warning wrong_slot (package 69: the card keeps its own slot, Item.worn_slot = the chosen one); swap=True takes the old item off (it stays in the bag).
 - unequip_slot(slot): takes the item off (refusal slot_empty).
 - swap_slots(a, b): two hands = move_hand_item with swap; two single slots: each item must fit the other slot
   (refusal item_not_fit_slot); an empty side just moves.
@@ -13,6 +13,7 @@ from dataclasses import replace
 from wp.commands import attack_cmds, item_cmds
 from wp.commands.base import CommandError, command, commit
 from wp.model import doll
+from wp.model import items as itm
 from wp.model import doll_layout as dl
 from wp.model import hands as hd
 
@@ -23,7 +24,7 @@ def _check_entry(slot):
 
 
 def _fits(it, slot):
-    if it.slot != slot:
+    if itm.slot_of(it) != slot:
         raise CommandError("%s does not fit the slot %s" % (it.name, slot), "item_not_fit_slot", values=(it.name, slot))
 
 
@@ -34,12 +35,11 @@ def equip_to_slot(ch, iid="", slot="", swap=False):
         r = attack_cmds.equip_hands(ch, iid=iid, side=dl.HAND_ENTRIES[slot])
         return commit(r.state, "equip_to_slot", "%s in %s" % (iid, slot))
     it = ch.item(iid)
-    warn = []
-    if it.slot != slot:                # package 52: warn, never block: the item now sits in the chosen slot
-        if it.slot:
-            warn.append("wrong_slot")
-        ch = replace(ch, items=tuple(replace(x, slot=slot, equipped=False) if x.iid == iid else x for x in ch.items))
-    r = item_cmds.equip_item(ch, iid=iid, swap=swap)
+    item_cmds.check_wearable(ch, it)
+    warn = ["wrong_slot"] if itm.slot_of(it) != slot else []   # package 52: warn, never block
+    ch = replace(ch, items=tuple(replace(x, equipped=False, worn_slot="", in_hands=False, hand="") if x.iid == iid
+                                 else x for x in ch.items))
+    r = item_cmds.equip_item(ch, iid=iid, swap=swap, slot=slot)
     from wp.commands import container_cmds as cc
     warn += cc.use_warnings(r.state, r.state.item(iid))
     return commit(r.state, "equip_to_slot", "%s in %s" % (iid, slot), {"warnings": warn})

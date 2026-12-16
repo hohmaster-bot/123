@@ -73,7 +73,7 @@ def _sword():
 S.case("sword-base", "decision 3: a longsword with +1 attack at the base -> attack 0 (unchanged); held -> +1",
        (0, 0, 1))(_sword)
 
-AMULET = dict(iid="am", name="Amulet", activation_day=1, effects_off=(Effect("stat:str", 1),),
+AMULET = dict(iid="am", name="Amulet", slot="neck", activation_day=1, effects_off=(Effect("stat:str", 1),),
               effects_on=(Effect("stat:str", 3),))
 
 

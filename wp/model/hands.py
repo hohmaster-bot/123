@@ -6,6 +6,7 @@ side keeps it (first come first served); a held item without a stored side (an o
 gets one by the order of the held list: a shield the default shield side (hands.default_shield_side), any other
 item the first free hand of hands.default_weapon_sides; a two-handed item both. Nothing is written back.
 """
+from wp.model import items as itm
 from wp.model import records as rec
 from wp.rules_data import rules as rd
 
@@ -21,7 +22,7 @@ def other(side):
 
 
 def held(ch):
-    return [it for it in ch.items if it.in_hands]
+    return [it for it in ch.items if itm.in_hand(it)]
 
 
 def two_handed(item):

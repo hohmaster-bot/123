@@ -17,6 +17,7 @@ from wp.core import bonuses as bo
 from wp.core import effects as ef
 from wp.model import ability_choice as ach
 from wp.model import derived_view as dv
+from wp.model import items as itm
 from wp.model import stance_view as stv
 from wp.model.cache import cached
 
@@ -36,7 +37,7 @@ def active_effects(ch):
         if stv.feat_applies(ch, f):
             out += [(f.fid, e) for e in ach.effects(f)]
     for it in ch.items:
-        if it.equipped or it.in_hands:
+        if itm.worn(it):
             out += [(it.iid, e) for e in dv.item_tab(it, dv.picks(ch, it))]
     for it in dv.base_buffs(ch):           # base buffs give their effects at the base (gear.md "Base", package 44 Q117)
         out += [(it.iid, e) for e in dv.item_tab(it, dv.picks(ch, it))]

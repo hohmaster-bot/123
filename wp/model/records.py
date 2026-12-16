@@ -11,6 +11,7 @@
 from wp.catalog.weapons_catalog import BASIC, CONTACT, UNARMED_COMBAT
 from wp.core import bonuses as bo
 from wp.core import weapons as wpn
+from wp.model import items as itm
 from wp.model.character import SHIELD, AttackRecord
 from wp.rules_data import rules as rd
 
@@ -44,21 +45,26 @@ def attack_groups(item):
 
 
 def in_hands_ids(ch):
-    return {it.iid for it in ch.items if it.in_hands}
+    return {it.iid for it in ch.items if itm.in_hand(it)}
 
 
 def held_ids(ch):
     """Items in the hands, in list order (data for the UI: "in hands: sword A, shield A")."""
-    return tuple(it.iid for it in ch.items if it.in_hands)
+    return tuple(it.iid for it in ch.items if itm.in_hand(it))
+
+
+def is_unarmed(ch, iid):
+    """The unarmed attack or a copy of its card (package 69 C): needs nothing in the hands."""
+    return iid == UNARMED or any(it.iid == iid and itm.unarmed(it) for it in ch.items)
 
 
 def required_items(ch, record):
     """Items an attack record needs in the hands: its weapon (a double weapon is one item), plus
     the off-hand weapon of a two-weapon record. Unarmed needs no item."""
-    need = [record.item] if record.item != UNARMED else []
+    need = [] if is_unarmed(ch, record.item) else [record.item]
     if record.twf and record.twf_off:
         off = next((r for r in ch.attacks if r.rid == record.twf_off), None)
-        if off is not None and off.item != UNARMED and off.item not in need:
+        if off is not None and not is_unarmed(ch, off.item) and off.item not in need:
             need.append(off.item)
     return tuple(need)
 
@@ -67,7 +73,7 @@ def _unarmed_off(ch, record):
     if not (record.twf and record.twf_off):
         return False
     off = next((r for r in ch.attacks if r.rid == record.twf_off), None)
-    return off is not None and off.item == UNARMED
+    return off is not None and is_unarmed(ch, off.item)
 
 
 def attack_available(ch, record):
@@ -78,7 +84,7 @@ def attack_available(ch, record):
     held = held_ids(ch)
     need = required_items(ch, record)
     missing = tuple(i for i in need if i not in held)
-    used = sum(it.hands for it in ch.items if it.in_hands)
+    used = sum(it.hands for it in ch.items if itm.in_hand(it))
     free = used <= 1 if _unarmed_off(ch, record) else True
     ok = not missing and free
     return ok, {"required": need, "in_hands": held, "missing": missing, "free_hand": free}
@@ -88,19 +94,29 @@ def default_unarmed():
     return AttackRecord(rid=UNARMED, item=UNARMED, group=UNARMED_COMBAT)
 
 
+def copies(ch):
+    """The records of the edited copies of unarmed combat (package 69 C): always there, like the base one."""
+    out = []
+    for it in ch.items:
+        if itm.unarmed(it) and it.iid != UNARMED:
+            out += [r for r in ch.attacks if r.item == it.iid] or [
+                AttackRecord(rid=it.iid, item=it.iid, group=UNARMED_COMBAT)]
+    return out
+
+
 def visible(ch):
-    """Records of weapons in the hands, plus the unarmed record (explicit or default)."""
-    held = in_hands_ids(ch) - {UNARMED}
-    out = [r for r in ch.attacks if r.item != UNARMED and r.item in held]
+    """Records of weapons in the hands, plus the unarmed record (explicit or default) and its copies."""
+    held = {i for i in in_hands_ids(ch) if not is_unarmed(ch, i)}
+    out = [r for r in ch.attacks if r.item in held]
     unarmed = [r for r in ch.attacks if r.item == UNARMED]
     out += unarmed or [default_unarmed()]
-    return tuple(out)
+    return tuple(out + copies(ch))
 
 
 def primary(ch):
     """Primary records among visible weapon records: the marked ones (max 2), or the
     single visible weapon record automatically."""
-    weapon_recs = [r for r in visible(ch) if r.item != UNARMED]
+    weapon_recs = [r for r in visible(ch) if not is_unarmed(ch, r.item)]
     marked = [r for r in weapon_recs if r.primary][:MAX_PRIMARY]
     if marked:
         return tuple(marked)

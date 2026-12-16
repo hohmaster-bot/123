@@ -91,13 +91,13 @@ SKILLS = (Skill("athletics", "str", armor_penalty_applies=True), Skill("acrobati
 
 def loaded(load_l=80, **kw):
     """Str 10: light max 59 L (gear.md), 80 L = the heavy load."""
-    return Character(items=(Item("rock", "rock", weight_l=load_l),), skills=SKILLS, **kw)
+    return Character(items=(Item("rock", "rock", slot="back", weight_l=load_l),), skills=SKILLS, **kw)
 
 
 S.case("p2-str-dex-wis", "Q441 changed: 80 L -> athletics (Str) -2, acrobatics (Dex) -2, perception (Wis) 0",
        (-2, -2, 0))(lambda: tuple(dv.skill_bonus(loaded(), n) for n in ("athletics", "acrobatics", "perception")))
 S.case("p2-wis-armor-flag", "Q441: a Wis skill that takes the armor penalty: no load -2 (only the items part)", 0)(
-    lambda: dv.skill_bonus(Character(items=(Item("rock", "rock", weight_l=80),),
+    lambda: dv.skill_bonus(Character(items=(Item("rock", "rock", slot="back", weight_l=80),),
                                      skills=(Skill("perception", "wis", armor_penalty_applies=True),)), "perception"))
 S.case("p2-light", "59 L (light): athletics 0", 0)(lambda: dv.skill_bonus(loaded(59), "athletics"))
 S.case("p2-sources", "Sources: athletics has the heavy load row -2, perception none",

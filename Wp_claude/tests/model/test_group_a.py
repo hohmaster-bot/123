@@ -132,8 +132,8 @@ S.case("m5-current-bp", "rest.md: model balance max from CURRENT BP (2 of 5)", (
 # M17/M46: several worn items: armor and natural armor take the MAXIMUM, not the sum.
 S.case("m17-m46-max-not-sum", "defense.md: same type -> highest (armor 4 and 2 -> 4; natural 2 and 3 -> 3)", (4, 3, 17))(
     lambda: (lambda c: (dv.armor_bonus(c), dv.ac_input(c).natural, dv.ac(c)))(
-        Character(items=(Item("a", "mail", equipped=True, armor=4), Item("b", "vest", equipped=True, armor=2),
-                         Item("c", "hide", equipped=True, natural=2), Item("d", "bark", equipped=True, natural=3)))))
+        Character(items=(Item("a", "mail", equipped=True, armor=4), Item("b", "vest", slot="chest", equipped=True, armor=2),
+                         Item("c", "hide", slot="body", equipped=True, natural=2), Item("d", "bark", slot="back", equipped=True, natural=3)))))
 # M21: promote counts specialized skills as "other advanced": 40 + 20 * 1 = 60.
 S.case("m21-specialized-counts", "skills.md: specialized counts as another advanced skill", 60)(
     lambda: sk.promote_cost([sk.Skill("a", "int", sk.SPECIALIZED), sk.Skill("b", "int")], "b"))

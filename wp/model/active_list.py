@@ -59,11 +59,11 @@ class ActiveList:
 
 def active_list(ch):
     attacks = tuple(ActiveAttack(a.record, a.weapon, a.to_hit, a.damage) for a in av.all_attacks(ch) if a.available)
-    activated = tuple(it.iid for it in ch.items if (it.equipped or it.in_hands) and dv.item_active(it))
+    activated = tuple(it.iid for it in ch.items if itm.worn(it) and dv.item_active(it))
     charges = tuple(ActiveCharge(it.iid, it.name, it.usage.charges_current, it.usage.charges_max) for it in ch.items
-                    if (it.equipped or it.in_hands) and it.usage is not None and it.usage.charges_max > 0)
+                    if itm.worn(it) and it.usage is not None and it.usage.charges_max > 0)
     statuses = tuple(ActiveStatus(s.sid, s.name, s.remaining,
                                   (s.charges.current, s.charges.max) if s.charges is not None else None, s.hidden)
                      for s in ch.statuses if s.active)
-    consumables = tuple(ActiveConsumable(it.iid, it.name, it.quantity, itm.spent(it)) for it in ch.items if it.consumable)
+    consumables = tuple(ActiveConsumable(it.iid, it.name, it.quantity, itm.spent(it)) for it in ch.items if itm.expendable(it))
     return ActiveList(attacks, activated, charges, statuses, consumables)

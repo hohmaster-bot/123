@@ -45,7 +45,7 @@ def ref(fn):
 
 # ---------------------------------------------------------------- load (gear.md)
 def _load(kg):
-    v = view("items", hero(items=(Item("b", "bag", weight_l=kg),)), "load")
+    v = view("items", hero(items=(Item("b", "bag", slot="back", weight_l=kg),)), "load")
     return v["category"], v["light_max_l"], v["heavy_max_l"], v["text"]
 
 

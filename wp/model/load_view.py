@@ -9,17 +9,23 @@ from wp.model import items as itm
 
 def in_bag(it):
     """Bag = carried, not worn, not in the hands, not a weapon (gear.md "Bag")."""
-    return it.carried and not it.equipped and not it.in_hands and it.kind != "weapon" and not it.pouch   # pkg 52: the unload is worn
+    return not itm.at_base(it) and not itm.worn(it) and it.kind != "weapon" and not it.pouch   # pkg 52: the unload is worn
 
 
 def bag_weight_l(ch):
-    return sum(itm.weight_l(it) for it in ch.items if in_bag(it))
+    return sum(itm.weight_l(it) for it in ch.items if in_bag(it)) + food_weight_l(ch)
+
+
+def food_weight_l(ch):
+    """Package 69: the food of the line "Eda": pieces x the weight of one piece; it lies in the bag."""
+    return max(0, ch.food_count) * max(0, ch.food_weight_l)
 
 
 def carried_weight_l(ch):
     """Carried weight; the bag counts unless ignore_bag_weight is on (package 8 E)."""
     return sum(itm.weight_l(it) for it in ch.items
-               if it.carried and not (ch.ignore_bag_weight and in_bag(it)))
+               if not itm.at_base(it) and not (ch.ignore_bag_weight and in_bag(it))) + (
+        0 if ch.ignore_bag_weight else food_weight_l(ch))
 
 
 @dataclass(frozen=True)

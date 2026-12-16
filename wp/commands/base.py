@@ -187,6 +187,8 @@ def dispatch(ch, cmd, listeners=(), /, **params):
     result = _fire_events(ch, result, cmd)   # package 36 (decision 6): event triggers become reminder notes
     result = _aftermath(ch, result)          # package 56: the aftermath of every status this command ended
     result = _negative_default(result)       # package 64 (Q453): HP below 0 -> dying, the player is asked
+    from wp.commands import item_tab_cmds
+    result = item_tab_cmds.delete_empty(result)      # package 69: "delete when it runs out", the same undo step
     result = _sync_pools(ch, result)         # package 68: the pools of items, feats and statuses follow their carrier
     result = _track_morale(result)           # package 38: the largest |morale| of the combat (comfort per fight)
     if CHANGED in result.events and result.state == ch:

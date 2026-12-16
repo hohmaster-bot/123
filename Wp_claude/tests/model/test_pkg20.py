@@ -90,7 +90,7 @@ S.case("g-weapons", "weapons.md: grade cost (30 + 5X) * 1 * 1 = 30 with X 0; bas
     lambda: tuple(view(c, lambda: wpn.grade_cost({"g": Weapon("g")}, "g")) for c in (hero(), with_k(hero(), {"weapons.grade_cost_base": 40}))))
 S.case("g-derived", "gear.md load: 65 L heavy with light max 59; light max 69 -> light", ("heavy", "light"))(
     lambda: tuple(view(c, lambda c=c: dv.load_status(c)) for c in (
-        hero(items=(Item("bag", "sack", weight_l=65),)), with_k(hero(items=(Item("bag", "sack", weight_l=65),)), {"load.light_max_l": 69}))))
+        hero(items=(Item("bag", "sack", slot="back", weight_l=65),)), with_k(hero(items=(Item("bag", "sack", slot="back", weight_l=65),)), {"load.light_max_l": 69}))))
 S.case("g-defense", "defense.md: AC base 10 -> 12 with ac.base 12", (10, 12))(
     lambda: tuple(view(c, lambda c=c: dv.ac(c)) for c in (hero(), with_k(hero(), {"ac.base": 12}))))
 S.case("g-injuries", "injuries.md: 1 comfort removes 3 OT (10 -> 7); comfort_ot 4 -> 6", (7, 6))(

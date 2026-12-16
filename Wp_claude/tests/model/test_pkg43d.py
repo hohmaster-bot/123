@@ -35,7 +35,7 @@ S = Suite("test_pkg43d")
 TMP = tempfile.mkdtemp(prefix="wp_p43d_")
 FEAT = QualificationAbility("feat", "Feat bonuses with this sword +1", (Effect("attack", 1),), 1)
 DMG = QualificationAbility("dmg", "Damage +2", (Effect("damage", 2),), 2)
-SWORD = Item("sw", "sword", in_hands=True, qualification_abilities=(FEAT, DMG))
+SWORD = Item("sw", "sword", hands=1, in_hands=True, qualification_abilities=(FEAT, DMG))
 
 
 def run(ch, *steps):
@@ -96,7 +96,7 @@ S.case("q-lines", "the text always shown; why inactive: not in a slot (level 1 b
        ["qualification.ability:1 (qualification.not_worn)",
         "qualification.ability:2 (qualification.need:2)"])(_lines)
 
-RING = Item("rg", "ring", equipped=True, activation_day=1, effects_on=(Effect("ac", 1, "deflection"),),
+RING = Item("rg", "ring", slot="fingers", equipped=True, activation_day=1, effects_on=(Effect("ac", 1, "deflection"),),
             qualification_abilities=(QualificationAbility("focus", "Focus", (Effect("attack", 1),), 1),))
 
 
@@ -140,7 +140,7 @@ S.case("q-rest-at-once", "level 1 bought, then the rest at once (to_level 0 = th
 
 OLD = {"format": "wipefinder.character", "version": 1, "character": {
     "_t": "Character", "training": 1000, "items": [{
-        "_t": "Item", "iid": "rg", "name": "ring", "equipped": True, "qualification_n": 2, "qualified": True,
+        "_t": "Item", "iid": "rg", "name": "ring", "slot": "fingers", "equipped": True, "qualification_n": 2, "qualified": True,
         "hidden_properties": [
             {"_t": "HiddenProperty", "hid": "glow", "text": "glow", "effects": [], "min_qualification": 1, "tab": "base"},
             {"_t": "HiddenProperty", "hid": "ward", "text": "ward", "min_qualification": 2, "tab": "activated",

@@ -20,6 +20,7 @@ from dataclasses import dataclass
 
 from wp.core import magic as mg
 from wp.model import derived_view as dv
+from wp.model import items as itm
 from wp.model import records as rec
 
 TARGET_MANA = "spell_penalty_mana"
@@ -42,8 +43,8 @@ class SpellView:
 
 
 def _sources(ch):
-    worn = [it for it in ch.items if it.equipped and dv.works(ch, it)]
-    held = [it for it in ch.items if it.in_hands and not it.equipped and rec.is_shield(it) and dv.works(ch, it)]
+    worn = [it for it in ch.items if itm.on_doll(it) and dv.works(ch, it)]
+    held = [it for it in ch.items if itm.in_hand(it) and not itm.on_doll(it) and rec.is_shield(it) and dv.works(ch, it)]
     return worn + held
 
 

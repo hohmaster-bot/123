@@ -17,6 +17,7 @@ from wp.core import pain as pn
 from wp.model import attack_view as av
 from wp.model import classes as klass
 from wp.model import derived_view as dv
+from wp.model import items as itm
 from wp.model import hands as hd
 from wp.model import load_view as lv
 from wp.model import pool_view as pv
@@ -76,7 +77,7 @@ def squares(current, maximum):
 def shield_side(ch):
     from wp.model import records as rec
     sides = hd.sides(ch)
-    held = [sides.get(it.iid, "") for it in ch.items if it.in_hands and (rec.is_shield(it) or it.shield)]
+    held = [sides.get(it.iid, "") for it in ch.items if itm.in_hand(it) and (rec.is_shield(it) or it.shield)]
     if not held:
         return ""
     return held[0] if len(set(held)) == 1 else hd.BOTH

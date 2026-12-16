@@ -19,12 +19,19 @@
 - Order of item numbers (package 9 F): own base, then enchantment N (only while activated), then
   the mastery picks. Hardness = (base + 2N) * (100 + mastery percent) / 100, rounded down;
   "+30%" and "+70%" add up (both = +100%, x2). Max HP = base + N + "HP +1" picks.
+- Where an item belongs (package 69, the owner's final rule Q482; RULES/items_tabs.md): slot_of(it) = its own doll slot:
+  the typed one, else the hands (a weapon, a shield, anything that needs hands), the armor slot (an armor bonus) or the
+  unload (expendable things). base_item(it) = NO slot (or marked as a base buff): it lies at the base, is never worn or
+  carried, whatever an older file says. on_doll / in_hand / worn / at_base read the place through this rule.
+- expendable(it) = used up: the flag, ammunition, or a thing of no other slot with charges that never come back by
+  themselves; charges_of(it) = (current, max or None): its charges, else its quantity; spent(it) = at 0.
 - Notches (package 9 G): 1 notch = 1 item HP; notches = floor(damage / final hardness); a durable
   item (default: armor and shields) loses at most 1 per attack; hardness 0 = no automatic notches.
 """
 from dataclasses import replace
 
 from wp.core import weapons as wpn
+from wp.model.character import AMMO, SHIELD, WEAPON
 from wp.rules_data import rules as rd
 
 # rule numbers that were inline literals (package 20: data, wp/rules_data/constants.json)
@@ -45,9 +52,84 @@ MW_NOT_WORKING = "not_working"
 MW_ENCHANT_ACTIVE = "enchant_active"
 
 
+HANDS_SLOT, ARMOR_SLOT, POUCH_SLOT = "hands", "armor", "belt_pouch"   # ids of wp/catalog/data/doll_slots.json
+BASE_KIND = "base"                     # Item.kind of a base item "by agreement with the master"
+UNARMED, UNARMED_KIND = "unarmed", "unarmed_combat"   # the start card and its catalog card (copies share the card)
+USED_UP = "manual"                     # charges that do not come back by themselves
+
+
+def unarmed(it):
+    """The unarmed combat card or a copy of it: always ready, never in the bag (package 69 C)."""
+    return it.iid == UNARMED or it.wkind == UNARMED_KIND
+
+
+def _typed_slot(it):
+    if it.slot:
+        return it.slot
+    if it.hands > 0 or it.kind in (WEAPON, SHIELD) or it.shield > 0 or it.shield_type:
+        return HANDS_SLOT
+    return ARMOR_SLOT if it.armor > 0 else ""
+
+
+def charged(it):
+    return it.usage is not None and it.usage.charges_max > 0
+
+
+def expendable(it):
+    """A consumable (package 69 B: "a scroll 1 or 3, arrows 20"): see the module text."""
+    if it.consumable or it.kind == AMMO:
+        return True
+    return (charged(it) and it.usage.recharge == USED_UP and _typed_slot(it) in ("", POUCH_SLOT)
+            and not it.base_buff and it.kind != BASE_KIND)
+
+
+def slot_of(it):
+    """The doll slot the item belongs to; "" = none (a base item)."""
+    return _typed_slot(it) or (POUCH_SLOT if expendable(it) else "")
+
+
+def base_item(it):
+    """No slot = a base item (Q482, final): it lies at the base, gives its bonuses there and is never worn."""
+    return not unarmed(it) and (it.base_buff or it.kind == BASE_KIND or not slot_of(it))
+
+
+def on_doll(it):
+    return it.equipped and not base_item(it)
+
+
+def in_hand(it):
+    return it.in_hands and not base_item(it)
+
+
+def worn_in(it):
+    """The doll slot it is worn in: its own, or the other one the player chose."""
+    return it.worn_slot or slot_of(it)
+
+
+def at_base(it):
+    """Lies at the base: base slots count there, the weight does not."""
+    return not worn(it) and (base_item(it) or not it.carried)
+
+
+def charges_of(it):
+    """(current, max) of the charges; (quantity, None) of a consumable counted by pieces; None = nothing to count."""
+    if charged(it):
+        return it.usage.charges_current, it.usage.charges_max
+    return (it.quantity, None) if expendable(it) else None
+
+
+def with_charges(it, n):
+    """The item with its charges (or its pieces) set to n."""
+    if charged(it):
+        return replace(it, usage=replace(it.usage, charges_current=int(n)))
+    return replace(it, quantity=int(n))
+
+
 def spent(it):
-    """A consumable at quantity 0: stays in the list, greyed, weighs 0 (gear.md, package 13 D)."""
-    return it.consumable and it.quantity <= 0
+    """A consumable at 0: stays in the list, greyed, weighs 0 (gear.md, package 13 D; package 69: charges too)."""
+    if not expendable(it):
+        return False
+    return it.quantity <= 0 or (charged(it) and it.usage.recharge == USED_UP and it.usage.charges_current <= 0)
 
 
 def weight_l(it):
@@ -146,7 +228,7 @@ def tab(it, picks=()):
 
 def worn(it):
     """In a slot: worn on the doll or held in the hands (an item at the base or in the bag is not)."""
-    return bool(it.equipped or it.in_hands)
+    return bool(on_doll(it) or in_hand(it))
 
 
 def qualification_level(it):

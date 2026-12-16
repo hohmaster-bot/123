@@ -24,7 +24,7 @@ from wp.rules_data import rules as rd  # noqa: E402
 
 S = Suite("test_pkg40d")
 TMP = tempfile.mkdtemp(prefix="wp_p40d_")
-AMULET = {"id": "amulet", "name": "Amulet", "kind": "misc", "effects_off": [{"target": "hp_max", "value": 5}]}
+AMULET = {"id": "amulet", "name": "Amulet", "kind": "misc", "slot": "neck", "effects_off": [{"target": "hp_max", "value": 5}]}
 
 
 def hero(**kw):

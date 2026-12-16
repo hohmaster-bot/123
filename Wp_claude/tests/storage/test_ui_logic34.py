@@ -50,7 +50,7 @@ S.case("p-borders", "gear.md: light up to 79, load (heavy) 80..129, overload fro
 
 
 def _load(w):
-    return cell(hero(items=(Item("b", "bag", weight_l=w),)), "load")
+    return cell(hero(items=(Item("b", "bag", slot="back", weight_l=w),)), "load")
 
 
 S.case("p-load-text", "gear.md: 40 -> ('load.of', (40, 129), 'load.light'); 130 -> overload style (red)",

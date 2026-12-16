@@ -193,7 +193,7 @@ S.case("rn-base", "base slots Classic 5, Ranniag 5 + 3 = 8, back to Classic 5", 
 
 
 def _gear():
-    return (Item("armor", "Armor", equipped=True, hp=10), Item("sword", "Sword", in_hands=True, hp=6, hp_current=0),
+    return (Item("armor", "Armor", slot="armor", equipped=True, hp=10), Item("sword", "Sword", in_hands=True, hp=6, hp_current=0),
             Item("rope", "Rope"), Item("chest", "Chest", carried=False, hp=10),
             Item("wand", "Wand", hp=5, usage=Usage(charges_max=3, charges_current=3)),
             Item("potion", "Potion", consumable=True, quantity=3))

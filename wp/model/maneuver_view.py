@@ -18,6 +18,7 @@ from typing import Tuple
 from wp.core import bonuses as bo
 from wp.model import attack_view as av
 from wp.model import derived_view as dv
+from wp.model import items as itm
 from wp.model import records as rec
 
 UNARMED_TAG = "unarmed"
@@ -62,12 +63,12 @@ def matches(m, tags):
 
 
 def _held_weapons(ch):
-    return [it for it in ch.items if it.in_hands and rec.attack_groups(it)]
+    return [it for it in ch.items if itm.in_hand(it) and rec.attack_groups(it)]
 
 
 def unarmed_possible(ch):
     """No weapon (an item with weapon groups) in the hands."""
-    return not any(it.groups for it in ch.items if it.in_hands)
+    return not any(it.groups for it in ch.items if itm.in_hand(it))
 
 
 def _extra(ch, m):

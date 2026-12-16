@@ -283,7 +283,7 @@ def skill(ch, name):
 def item_skill_penalty(ch):
     """Penalty to Str/Dex skills (gear.md 'Armor'): worn items + shields held in a hand (a shield
     counts as armor, package 8 R4); masterwork -1 smaller, broken doubled (items.skill_penalty)."""
-    held = [it for it in _in_hands(ch) if not it.equipped and rec.is_shield(it)]
+    held = [it for it in _in_hands(ch) if not itm.on_doll(it) and rec.is_shield(it)]
     pen = sum(itm.skill_penalty(it, picks(ch, it)) for it in _equipped(ch) + held)
     return min(0, pen + stg.value(ch, "armor_skill_penalty")) if pen < 0 else pen
 

@@ -189,6 +189,8 @@ def _tails(entry, lang):
     if entry.command != "set_negative_state" and res.get("negative_state"):
         out += i18n.t("journal.tail.negative", lang, state=i18n.t("defense_row.negative_short." +
                                                                    str(res["negative_state"]), lang))
+    if res.get("deleted"):             # package 69: "delete when it runs out"
+        out += i18n.t("journal.tail.deleted", lang, names=", ".join(str(x) for x in res["deleted"]))
     return out
 
 

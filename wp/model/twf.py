@@ -17,6 +17,7 @@ from wp.catalog.feats_catalog import has_flag
 from wp.catalog.weapons_catalog import is_light
 from wp.core import effects as ef
 from wp.model import attack_view as av
+from wp.model import items as itm
 from wp.model import derived_view as dv
 from wp.model.character import AttackRecord
 from wp.rules_data import rules as rd
@@ -110,6 +111,6 @@ def available(ch, record, off_rid=""):
         off = next((r for r in ch.attacks if r.rid == off_rid), None)
         if off is not None and off.item == av.UNARMED:
             return dv.hands_used(ch) <= 1
-    held = [it for it in ch.items if it.in_hands and it.groups]
+    held = [it for it in ch.items if itm.in_hand(it) and it.groups]
     return len(held) >= TWF_WEAPONS
 

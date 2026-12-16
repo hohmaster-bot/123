@@ -144,7 +144,7 @@ def start_items(catalog):
 
 def is_light(item):
     """Light and finesse are ONE flag (column "F."); an unarmed strike is always light (owner)."""
-    if item is None or item.iid == UNARMED_ITEM:
+    if item is None or item.iid == UNARMED_ITEM or item.wkind == UNARMED_COMBAT:
         return True
     return bool(item.finesse)
 

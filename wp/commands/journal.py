@@ -12,7 +12,9 @@ from wp.model.character import LogEntry
 
 KIND = {
     "item": ("equip_item", "unequip_item", "equip_hands", "unequip_hands", "remove_item", "activate_item",
-             "deactivate_item", "use_consumable", "set_item_masterwork", "set_ignore_bag_weight", "set_condition_tag"),
+             "deactivate_item", "use_consumable", "set_item_masterwork", "set_ignore_bag_weight", "set_condition_tag",
+             "change_item_charges", "set_item_charges", "set_delete_when_empty", "set_money", "set_food",
+             "copy_unarmed"),
     "item_damage": ("damage_item", "set_item_hp", "hit_item"),
     "spell": ("cast_spell", "resolve_spell_failure"),
     "damage": ("take_damage", "damage_to_balance", "pay_hp_cost", "spend_balance"),

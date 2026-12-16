@@ -86,7 +86,7 @@ S.case("a1-change-logged", "resources.md: a real change is logged once", 1)(
 
 
 def ring(cur=1):
-    return Item("ring", "ring", equipped=True, usage=Usage(charges_max=3, charges_current=cur))
+    return Item("ring", "ring", slot="fingers", equipped=True, usage=Usage(charges_max=3, charges_current=cur))
 
 
 S.case("a1-set-charges-above-max", "gear.md set_charges: 0..max; 4 of max 3 refused, 3 allowed",
@@ -151,7 +151,7 @@ S.case("a2-armor-penalty", "pkg 16 A2: armor skill penalty -3 + 2 = -1; + 5 -> 0
                                                    items=(Item("mail", "mail", equipped=True, armor=4, skill_penalty=-3),)))
                   for n in (2, 5)))
 S.case("a2-load", "gear.md: 65 L with Str mod 0 -> heavy (light up to 59); load_mod +1 -> light (up to 69)", ("heavy", "light"))(
-    lambda: tuple(dv.load_status(hero(items=(Item("bag", "sack", weight_l=65),), statuses=st)) for st in
+    lambda: tuple(dv.load_status(hero(items=(Item("bag", "sack", slot="back", weight_l=65),), statuses=st)) for st in
                   ((), (buff(Effect("load_mod", 1)),))))
 
 

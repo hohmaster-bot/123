@@ -9,6 +9,7 @@ check(entries) returns warnings (never refusals): a missing entry, a rectangle o
 that overlap.
 """
 from wp.model import doll
+from wp.model import items as itm
 from wp.model import hands as hd
 
 LEFT_HAND = "left_hand"
@@ -87,4 +88,4 @@ def unseen(ch):
     """Package 67 (Q477): the ids of the worn items that no entry of the doll shows (no slot, or two in one slot). Must be
     empty: an item without a slot is a bonus of the base, it is not worn."""
     shown = set(contents(ch)[0].values())
-    return tuple(it.iid for it in ch.items if it.equipped and it.iid not in shown)
+    return tuple(it.iid for it in ch.items if itm.on_doll(it) and it.iid not in shown)

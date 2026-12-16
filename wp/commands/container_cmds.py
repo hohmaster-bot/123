@@ -3,7 +3,8 @@ really work"). Warn, never block (DESIGN.md 4): every warning id goes to Result.
 
 - move_item(iid, place): bag / pouch (the unload) / base. The item leaves the doll and the hands. base = not carried
   (no weight; base slots, a base buff gives its bonus there, RULES/gear.md "Base contents"); pouch = carried in the
-  unload (RULES/gear.md "Belt (unload)": consumables, base 10 L). Warnings: base_over (more base slots than the base
+  unload (RULES/gear.md "Belt (unload)": consumables, base 10 L). A base item (no slot, package 69, the owner's final
+  Q482) never leaves the base: refused, base_item_stays; unarmed combat is in no bag. Warnings: base_over (more base slots than the base
   has), pouch_over (over the unload capacity), pouch_not_consumable (the unload is for consumables).
 - add_own_item(name, place, kind): an item made by hand (source "own"); kind "base" = an item placed on the base "by
   agreement with the master" (owner): base buff, lies at the base, the tag tower when tower=True.
@@ -19,16 +20,17 @@ from wp.commands.base import CommandError, command, commit
 from wp.core.effects import Status
 from wp.model import gear_view as gv
 from wp.model import ids
+from wp.model import items as itm
 from wp.model import sheet_numbers as sn
 from wp.model.character import Feat, Item, Usage
 from wp.model.class_types import ClassActive, ClassNumber
 
 OWN = "own"                            # the source of a record the player made by hand
-BASE_KIND = "base"                     # Item.kind of a base item "by agreement with the master"
+BASE_KIND = itm.BASE_KIND              # Item.kind of a base item "by agreement with the master"
 MODES = ("permanent", "toggle", "active")
 RECHARGES = ("manual", "short_rest", "long_rest", "combat_start", "combat_end")
 WARNINGS = ("base_over", "pouch_over", "pouch_not_consumable", "wrong_slot", "requirements_unmet",
-            "qualification_missing")
+            "qualification_missing", "base_item_at_base", "money_negative")
 
 
 def _item(ch, iid):
@@ -52,7 +54,7 @@ def place_warnings(ch, it):
     if p == gv.POUCH:
         if pouch_over:
             out.append("pouch_over")
-        if not it.consumable:
+        if not itm.expendable(it):
             out.append("pouch_not_consumable")
     return out
 
@@ -62,16 +64,23 @@ def move_item(ch, iid="", place=gv.BAG):
     if place not in gv.PLACES:
         raise CommandError("unknown place %r" % (place,), "unknown_place", values=(place,))
     it = _item(ch, iid)
+    if itm.unarmed(it):
+        raise CommandError("%s is always ready" % it.name, "unarmed_stays", values=(it.name,))
+    if place != gv.BASE and itm.base_item(it):
+        raise CommandError("%s has no slot: it stays at the base" % it.name, "base_item_stays", values=(it.name,))
     if gv.place(it) == place:
         raise CommandError("%s is already there" % it.name, "already_there", values=(it.name,))
-    new_it = replace(it, equipped=False, in_hands=False, hand="", carried=place != gv.BASE, pouch=place == gv.POUCH)
+    new_it = replace(it, equipped=False, worn_slot="", in_hands=False, hand="", carried=place != gv.BASE, pouch=place == gv.POUCH)
     new = _put(ch, new_it)
     return commit(new, "move_item", "%s -> %s" % (it.name, place), {"warnings": place_warnings(new, new_it)})
 
 
 @command
-def add_own_item(ch, name="", place=gv.BAG, kind="", tower=False, weight_l=0, quantity=1, slot=""):
-    """Package 58 (GP22): the short form of the Inventory tab also gives the weight (L), the quantity and the slot."""
+def add_own_item(ch, name="", place=gv.BAG, kind="", tower=False, weight_l=0, quantity=1, slot="",
+                 charges=0, base_slot_cost=1):
+    """Package 58 (GP22): the short form of the Inventory tab also gives the weight (L), the quantity and the slot.
+    Package 69: charges > 0 = a thing with charges that are used up (arrows 20, a scroll 1 or 3); made for the unload
+    without a slot = a consumable; without any slot = a base item: it goes to the base (warning base_item_at_base)."""
     name = str(name).strip()
     if not name:
         raise CommandError("an item needs a name", "name_required")
@@ -80,6 +89,9 @@ def add_own_item(ch, name="", place=gv.BAG, kind="", tower=False, weight_l=0, qu
         raise CommandError("the weight cannot be negative", "out_of_range", values=(weight_l, 0, None), min=0)
     if quantity < 1:
         raise CommandError("the quantity is at least 1", "out_of_range", values=(quantity, 1, None), min=1)
+    charges, base_slot_cost = int(charges or 0), int(base_slot_cost or 0)
+    if min(charges, base_slot_cost) < 0:
+        raise CommandError("a number below 0", "out_of_range", values=(min(charges, base_slot_cost), 0, None), min=0)
     if place not in gv.PLACES:
         raise CommandError("unknown place %r" % (place,), "unknown_place", values=(place,))
     base = kind == BASE_KIND
@@ -88,9 +100,20 @@ def add_own_item(ch, name="", place=gv.BAG, kind="", tower=False, weight_l=0, qu
     iid = ids.make_id(name, [it.iid for it in ch.items])
     it = Item(iid=iid, name=name, kind=kind, source=OWN, base_buff=base, carried=place != gv.BASE,
               pouch=place == gv.POUCH, tags=(gv.TOWER_TAG,) if base and tower else (), weight_l=weight_l,
-              quantity=quantity, slot=slot)
+              quantity=quantity, slot=slot, base_slot_cost=base_slot_cost,
+              consumable=place == gv.POUCH and not slot,
+              usage=Usage(charges, charges, itm.USED_UP) if charges else None)
+    it, warn = laid(it)
     new = replace(ch, items=ch.items + (it,))
-    return commit(new, "add_own_item", "%s added" % name, {"iid": iid, "warnings": place_warnings(new, it)})
+    return commit(new, "add_own_item", "%s added" % name,
+                  {"iid": iid, "warnings": ([] if place == gv.BASE else warn) + place_warnings(new, it)})
+
+
+def laid(it):
+    """(the new item in its place, warnings): a thing without a slot goes to the base at once (package 69, Q482)."""
+    if not itm.base_item(it):
+        return it, []
+    return replace(it, carried=False, pouch=False), ["base_item_at_base"]
 
 
 @command
@@ -108,9 +131,9 @@ def use_warnings(ch, it):
 
 def item_usable(it):
     """What "Use" does for an item: "consumable" (use_consumable), "charge" (spend_charge) or "" (nothing)."""
-    if it.consumable:
+    if itm.expendable(it):
         return "consumable"
-    return "charge" if it.usage is not None and it.usage.charges_max > 0 else ""
+    return "charge" if itm.charged(it) else ""
 
 
 @command

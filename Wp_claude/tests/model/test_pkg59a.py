@@ -105,8 +105,8 @@ S.case("base-rows", "20 tenths: the stored row 5 and the base points row 2", [("
 
 
 # ------------------------------------------------------------------ GP41: load
-GEAR = (Item("bag", "Bag", weight_l=30), Item("sw", "Sword", kind="weapon", in_hands=True, weight_l=20),
-        Item("ar", "Armor", equipped=True, weight_l=50), Item("ax", "Axe", kind="weapon", weight_l=15))
+GEAR = (Item("bag", "Bag", slot="back", weight_l=30), Item("sw", "Sword", kind="weapon", in_hands=True, weight_l=20),
+        Item("ar", "Armor", slot="armor", equipped=True, weight_l=50), Item("ax", "Axe", kind="weapon", weight_l=15))
 
 
 def load(ch):

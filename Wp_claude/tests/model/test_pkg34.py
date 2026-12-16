@@ -168,7 +168,7 @@ S.case("a-source", "combat.md: melee from Dex + BAB -> 7; a manual row +1 on mel
 # ---------------------------------------------------------------- 1B load borders (gear.md: Str 14 -> 79 / 129 L)
 def _cat(weight):
     with rd.using(hero()):
-        return vw.VIEWS["items"](hero(items=(Item("b", "bag", weight_l=weight),)))["load"]["category"]
+        return vw.VIEWS["items"](hero(items=(Item("b", "bag", slot="back", weight_l=weight),)))["load"]["category"]
 
 
 S.case("l-borders", "gear.md: 79 light, 80 load (heavy), 129 load, 130 overload", ("light", "heavy", "heavy",

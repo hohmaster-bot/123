@@ -372,6 +372,24 @@
   "add_own_item": [
    "all"
   ],
+  "change_item_charges": [
+   "all"
+  ],
+  "set_item_charges": [
+   "all"
+  ],
+  "set_delete_when_empty": [
+   "all"
+  ],
+  "set_money": [
+   "all"
+  ],
+  "set_food": [
+   "all"
+  ],
+  "copy_unarmed": [
+   "all"
+  ],
   "move_item": [
    "all"
   ],

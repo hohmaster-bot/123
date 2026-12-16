@@ -13,6 +13,7 @@ from wp.core import ac as acm
 from wp.core import ac_zones as acz
 from wp.core import bonuses as bo
 from wp.model import blocks as blk
+from wp.model import items as itm
 from wp.model import derived_view as dv
 from wp.model import hands as hd
 from wp.model import records as rec
@@ -51,7 +52,7 @@ def rules(ch):
 
 
 def shield_type(ch):
-    return next((it.shield_type for it in ch.items if it.in_hands and rec.is_shield(it)), "")
+    return next((it.shield_type for it in ch.items if itm.in_hand(it) and rec.is_shield(it)), "")
 
 
 def shields(ch, hand=None):
@@ -59,7 +60,7 @@ def shields(ch, hand=None):
     sides = hd.sides(ch)
     out = []
     for it in ch.items:
-        if it.in_hands and (rec.is_shield(it) or it.shield):
+        if itm.in_hand(it) and (rec.is_shield(it) or it.shield):
             out.append((it.shield_type, hand or sides.get(it.iid) or hd.LEFT, dv.shield_value(it, dv.picks(ch, it))))
     return tuple(out)
 

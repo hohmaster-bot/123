@@ -106,8 +106,8 @@ def _own_item():
             reason(ck.hero(), "add_own_item", name="x", quantity=0))
 
 
-S.case("own-item", "add_own_item: rope 3 L x 2, slot belt, carried, own; a 12 L flask in the unload (10 L, consumables) warns twice; "
-       "weight -1 / quantity 0 refused", ((3, 2, "belt", True, "own"), ("pouch_over", "pouch_not_consumable"), "out_of_range",
+S.case("own-item", "add_own_item: rope 3 L x 2, slot belt, carried, own; a 12 L flask made for the unload (10 L) is a consumable (package 69): one warning; "
+       "weight -1 / quantity 0 refused", ((3, 2, "belt", True, "own"), ("pouch_over",), "out_of_range",
                                           "out_of_range"))(_own_item)
 
 

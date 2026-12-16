@@ -63,7 +63,7 @@ def _penalty():
 
 # gear.md Weight: Str +2 -> light to 7.9 B (79 L).
 S.case("load", "gear.md Weight Example: Str +2 -> 79 L light, 80 L heavy", ("light", "heavy"))(
-    lambda: tuple(dv.load_status(Character(abilities=ab(str=14), items=(Item("b", "bag", weight_l=w),)))
+    lambda: tuple(dv.load_status(Character(abilities=ab(str=14), items=(Item("b", "bag", slot="back", weight_l=w),)))
                   for w in (79, 80)))
 
 # Pain penalty on all rolls except lucky; morale only in combat.

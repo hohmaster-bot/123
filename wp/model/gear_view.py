@@ -1,7 +1,8 @@
 """Package 52: where an item is, the unload (Razgruzka), the tower part of the base, the item requirements.
 Computed on read (D6); nothing here is stored.
 
-- place(it): hands / doll / pouch / base / bag (one of PLACES). An item at the base is not carried (Item.carried
+- place(it): hands / doll / pouch / base / bag, or ready = unarmed combat (package 69); an item without a slot is
+  always at the base (items.base_item). An item at the base is not carried (Item.carried
   False); the unload is carried (Item.pouch, it weighs like the bag: RULES/gear.md "Belt (unload)", Q384).
 - pouch_view(ch): (used L, capacity L, over): capacity = the constant items.pouch_capacity_l ("Base 10 L") + the
   effects "pouch_capacity" (gear.md: "buffs or injuries can add bonus belt slots"); over is a warning, never a block.
@@ -18,6 +19,8 @@ from wp.model import sheet_targets as stg
 from wp.rules_data import rules as rd
 
 HANDS, DOLL, POUCH, BASE, BAG = "hands", "doll", "pouch", "base", "bag"
+READY = "ready"                        # package 69: the unarmed combat card and its copies: always ready, in no bag
+FOOD = "food"                          # the load detail line of the food (it lies in the bag)
 PLACES = (BAG, POUCH, BASE)            # the places move_item puts an item into (the doll / hands: equip commands)
 TOWER_TAG = "tower"                    # the tag of a tower base item (shipped tower items, the base item form)
 TOWER_SLOTS = "tower_slots"            # the class number of the tower slots (class ability data)
@@ -25,11 +28,13 @@ POUCH_TARGET = "pouch_capacity"        # effect target: more unload capacity (L)
 
 
 def place(it):
-    if it.in_hands:
+    if itm.unarmed(it):
+        return READY
+    if itm.in_hand(it):
         return HANDS
-    if it.equipped:
+    if itm.on_doll(it):
         return DOLL
-    if not it.carried:
+    if itm.at_base(it):
         return BASE
     return POUCH if it.pouch else BAG
 
@@ -75,6 +80,14 @@ def view(ch):
     """{"places": {iid: place}, "marks": {iid: (unticked, missing)}, "met": {iid: ticked}, "pouch": (used, cap, over),
     "base": (used, max, over), "tower": (used, max, over)}."""
     return {"places": {it.iid: place(it) for it in ch.items},
+            "base_items": frozenset(it.iid for it in ch.items if itm.base_item(it)),
+            "charges": {it.iid: itm.charges_of(it) for it in ch.items},
+            "weights": {it.iid: itm.weight_l(it) for it in ch.items},
+            "spent": frozenset(it.iid for it in ch.items if itm.spent(it)),
+            "slots": {it.iid: itm.slot_of(it) for it in ch.items},
+            "expendable": frozenset(it.iid for it in ch.items if itm.expendable(it)),
+            "money": ch.money, "food": (ch.food_count, ch.food_weight_l),
+            "bag_dropped": bool(ch.ignore_bag_weight),
             "marks": {it.iid: requirement_marks(ch, it) for it in ch.items},
             "met": {it.iid: it.requirements_met for it in ch.items},     # the checkbox (set_requirements_met)
             "pouch": pouch_view(ch), "base": sn.base_view(ch), "tower": tower_view(ch)}

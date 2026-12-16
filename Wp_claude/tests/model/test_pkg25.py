@@ -252,7 +252,7 @@ S.case("n-attention", "narrative.md: attention income unchanged: level 7, drives
 
 # ---------------------------------------------------------------- D. hidden properties -> qualification abilities
 # (package 43 P4, owner decision 3: the text is always shown, the tab is gone; the expectations below follow it)
-RING = Item("rg", "ring", equipped=True, qualification_n=2)
+RING = Item("rg", "ring", slot="fingers", equipped=True, qualification_n=2)
 
 
 def _hidden(qualified):
@@ -277,7 +277,7 @@ S.case("q-unlocked", "Q109: qualification 2 bought (100): levels 1 and 2 act (wa
 
 
 def _activated_tab():
-    it = Item("st", "staff", equipped=True, qualification_n=1, qualified=True, activation_day=1)
+    it = Item("st", "staff", slot="back", equipped=True, qualification_n=1, qualified=True, activation_day=1)
     c = run(Character(items=(it,), spirit_current=1), ("add_qualification_ability", {
         "iid": "st", "text": "x", "effects": (Effect("ac", 2, "luck"),)}))
     with rd.using(c):

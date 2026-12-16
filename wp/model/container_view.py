@@ -12,6 +12,7 @@ from typing import Optional, Tuple
 
 from wp.core.effects import Effect
 from wp.model import derived_view as dv
+from wp.model import items as itm
 from wp.model import ids
 
 STATUS = "status"
@@ -77,7 +78,7 @@ def _injury_entries(ch):
 def _item_entries(ch):
     out = []
     for it in ch.items:
-        if not (it.equipped or it.in_hands):
+        if not itm.worn(it):
             continue
         tab = dv.item_tab(it, dv.picks(ch, it))
         if tab:

@@ -4,6 +4,8 @@
 catalog_buy(kind, entry, grants, sub, units): pays the price of the entry in training points and checks its
     conditions (needs, limits, unlock); refused with the reason when the entry has no price (the kind has no price
     field in catalog_schemas.json "take", or the entry has none) or a condition fails.
+    Package 69: a kind with a money price (the "money" field of "take": weapons, armor and shields) is paid from the
+    line "Den'gi" (model/money.py): it may go below 0 (the warning money_negative), no training is spent.
 catalog_add(kind, entry, grants, sub): free, no conditions (the journal result says added=free); only what makes the
     record impossible is refused (the same id already taken, a skill family without a sub-skill name). Package 40:
     the kind races is retired (packs are taken by pack_buy / pack_add).
@@ -62,6 +64,12 @@ def price(kind, entry, ch=None):
         return fcat.from_entries([entry]).templates[0].cost
     v = entry.get(field)
     return v if v not in (None, "", 0) else None
+
+
+def money_price(kind, entry):
+    """Package 69: the price in silver (the line "Den'gi"), or None: no money price known."""
+    from wp.model import money
+    return money.price_of(entry, schema.TAKE.get(kind, {}).get("money"))
 
 
 def _feat(ch, entry, cost):
@@ -137,7 +145,13 @@ def _id_name(entry):
 
 def _item(ch, entry):
     item = convert.item_from_entry(entry, ids.make_id(_id_name(entry), (i.iid for i in ch.items)))
-    return replace(ch, items=ch.items + (item,))
+    return _laid(ch, item)
+
+
+def _laid(ch, item):
+    """A new item in its place: without a slot = at the base (package 69, Q482)."""
+    from wp.commands import container_cmds as cc
+    return replace(ch, items=ch.items + (cc.laid(item)[0],))
 
 
 def _new_iid(ch, entry):
@@ -150,8 +164,7 @@ def _weapon(ch, entry, levels):
         cat = wcat.from_entries((), [entry], dict(levels) if levels else _levels())
     except (KeyError, ValueError) as e:
         raise CommandError("bad weapon entry %s: %s" % (entry["id"], e), "bad_entry", values=(entry["id"],))
-    return replace(ch, items=ch.items + (replace(wcat.make_item(cat, entry["id"], _new_iid(ch, entry)),
-                                                  source=CATALOG + entry["id"]),))
+    return _laid(ch, replace(wcat.make_item(cat, entry["id"], _new_iid(ch, entry)), source=CATALOG + entry["id"]))
 
 
 def _levels():
@@ -166,7 +179,7 @@ def _armor(ch, entry):
         row = acat._row(entry)
     except (KeyError, ValueError) as e:
         raise CommandError("bad armor entry %s: %s" % (entry["id"], e), "bad_entry", values=(entry["id"],))
-    return replace(ch, items=ch.items + (replace(acat.make_item(row, _new_iid(ch, entry)), source=CATALOG + entry["id"]),))
+    return _laid(ch, replace(acat.make_item(row, _new_iid(ch, entry)), source=CATALOG + entry["id"]))
 
 
 def _circle(entry):
@@ -303,6 +316,8 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=
     e = _with_circle(kind, _entry(kind, entry), circle)
     if purchase_of(kind, e):
         return run_purchase(ch, e, params)
+    if schema.TAKE[kind].get("money"):
+        return _buy_for_money(ch, kind, e, levels)
     cost = price(kind, e, ch)
     if cost is None:
         raise CommandError("%s has no price in training" % e["id"], "no_price",
@@ -313,6 +328,18 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=
     left = pay_training(ch.training, int(cost), tr.TRAINING)
     return commit(replace(new, training=left), "catalog_buy", "%s %s for %d" % (kind, e["id"], int(cost)),
                   dict({"kind": kind, "id": e["id"], "cost": int(cost)}, **_warned(new, kind, ch)))
+
+
+def _buy_for_money(ch, kind, e, levels):
+    from wp.model import money
+    silver = money_price(kind, e)
+    if silver is None:
+        raise CommandError("%s has no price in money" % e["id"], "no_money_price", values=(e.get("name") or e["id"],))
+    new = taken(ch, kind, e, check=True, levels=levels)
+    new = replace(new, money=ch.money - silver)
+    warn = list(_warned(new, kind, ch).get("warnings", ())) + (["money_negative"] if new.money < 0 else [])
+    return commit(new, "catalog_buy", "%s %s for %d silver" % (kind, e["id"], silver),
+                  dict({"kind": kind, "id": e["id"], "silver": silver, "gold": money.text(silver)}, **({"warnings": warn} if warn else {})))
 
 
 @command
@@ -335,6 +362,9 @@ def _warned(ch, kind, before=None):
         from wp.commands.spell_cmds import circle_warnings
         w = circle_warnings(ch, ch.spells[-1].circle) if ch.spells else ()
         return {"warnings": w} if w else {}
+    if kind in ("items", "weapons", "armor_shields"):
+        from wp.model import items as itm
+        return {"warnings": ["base_item_at_base"]} if itm.base_item(ch.items[-1]) else {}
     if kind not in ("class_abilities", "classes"):
         return {}
     from wp.model import class_view

@@ -84,7 +84,7 @@ S.case("a2-reduction", "gear.md: reduction 3 -> slowdown 2 (18); reduction 10 ->
 S.case("a2-all", "gear.md: reduction \"all\" ignores the slowdown completely (armor 10 ft -> 20)", 20)(
     lambda: dv.speed(hero(items=(armor(speed_penalty_ft=10),), feats=(red(ef.ALL),))))
 S.case("a2-overload", "gear.md: overload -10 ft stacks with the armor slowdown -5 ft (20 -> 5)", (True, 5))(
-    lambda: (lambda c: (dv.overloaded(c), dv.speed(c)))(hero(items=(armor(), Item("rock", "rock", weight_l=300)))))
+    lambda: (lambda c: (dv.overloaded(c), dv.speed(c)))(hero(items=(armor(), Item("rock", "rock", slot="back", weight_l=300)))))
 S.case("a2-status-source", "gear.md: an active status may reduce it too (reduction 5 -> 20)", 20)(
     lambda: dv.speed(hero(items=(armor(),), statuses=(Status("s", sid="s", effects=(Effect(bo.SLOWDOWN_REDUCTION, 5),)),))))
 

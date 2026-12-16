@@ -328,7 +328,7 @@ S.case("d3-cmd", "pkg 8 D3: set_item_masterwork on/off", (True, False))(
 
 # ===================================================================== E. bag weight
 def _bag(ignore=False):
-    items = (Item("bp", "rope", weight_l=30), Item("sw", "sword", kind="weapon", hands=1, in_hands=True, weight_l=20),
+    items = (Item("bp", "rope", slot="belt", weight_l=30), Item("sw", "sword", kind="weapon", hands=1, in_hands=True, weight_l=20),
              Item("ar", "mail", equipped=True, armor=4, weight_l=50), Item("ax", "axe", kind="weapon", weight_l=15),
              Item("hm", "anvil", weight_l=99, carried=False))
     return hero(items=items, ignore_bag_weight=ignore)
@@ -340,9 +340,9 @@ S.case("e-bag-ignored", "gear.md [OWNER pkg 8 E]: flag on -> 85 L, view shows th
     lambda: (lambda w: (w.carried_l, w.bag_l, w.ignore_bag_weight))(
         dv.weight_view(run(_bag(), ("set_ignore_bag_weight", {"value": True})))))
 S.case("e-load-changes", "gear.md: 115 L heavy -> 85 L heavy; 70 L -> light when the bag is ignored", ("heavy", "light"))(
-    lambda: (dv.load_status(hero(items=(Item("b", "b", weight_l=40), Item("a", "a", equipped=True, weight_l=30)))),
+    lambda: (dv.load_status(hero(items=(Item("b", "b", slot="back", weight_l=40), Item("a", "a", slot="body", equipped=True, weight_l=30)))),
              dv.load_status(hero(ignore_bag_weight=True,
-                                 items=(Item("b", "b", weight_l=40), Item("a", "a", equipped=True, weight_l=30))))))
+                                 items=(Item("b", "b", slot="back", weight_l=40), Item("a", "a", slot="body", equipped=True, weight_l=30))))))
 
 
 # ===================================================================== F. skill pricing

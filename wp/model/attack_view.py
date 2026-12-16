@@ -136,7 +136,7 @@ def _item_bonuses(ch, item):
     out = []
     ctx = dv.context(ch)
     for it in ch.items:
-        if not (it.equipped or it.in_hands):
+        if not itm.worn(it):
             continue
         for e in dv.item_tab(it, dv.picks(ch, it)):
             b = e.as_bonus(it.name, ctx)
@@ -350,8 +350,8 @@ def all_attacks(ch):
 def all_records(ch):
     """EVERY attack record (also of weapons not in the hands) + unarmed, each with `available`
     and `missing`, so the UI can grey out what cannot be used now (package 8 B)."""
-    recs = [r for r in ch.attacks if r.item != UNARMED]
-    recs += [r for r in rec.visible(ch) if r.item == UNARMED]
+    recs = [r for r in ch.attacks if not rec.is_unarmed(ch, r.item)]
+    recs += [r for r in rec.visible(ch) if rec.is_unarmed(ch, r.item)]
     return tuple(attack(ch, r) for r in recs)
 
 

@@ -3,7 +3,7 @@
 - equip_item / unequip_item: wear an item on the doll (armor, rings...). Armor or a shield at
   item HP 0 (or destroyed) cannot be put on.
 - remove_item: the player removes an item from the list by hand; works for destroyed items too.
-  Items are never removed automatically. Attack records of the item go with it.
+  Items are removed automatically only with the mark "delete when it runs out" (package 69, item_tab_cmds). Attack records of the item go with it.
 - set_item_masterwork: the masterwork flag (package 8 D3), independent of activation.
 - set_ignore_bag_weight: the "drop bag" button (gear.md "Bag", package 8 E).
 """
@@ -22,7 +22,9 @@ def _put(ch, item):
 def check_wearable(ch, it):
     """Armor or a shield at item HP 0 / destroyed cannot be put on (gear.md [OWNER pkg 7]). A base buff is not an
     equipment item (package 45, owner Q330): it is never worn or held, it takes base slots only."""
-    if it.base_buff:
+    if itm.unarmed(it):
+        raise CommandError("%s is always ready" % it.name, "unarmed_stays", values=(it.name,))
+    if itm.base_item(it):              # package 69 (Q482, final): no slot = a base item, never worn
         raise CommandError("%s is a base buff: it lies at the base, never worn or held" % it.name,
                            "base_buff_not_equipment", values=(it.name,))
     if itm.defensive(it) and not dv.works(ch, it):
@@ -32,36 +34,38 @@ def check_wearable(ch, it):
 
 
 @command
-def equip_item(ch, iid="", swap=False):
-    """Wear an item. With a doll slot (Item.slot, doll.md): one item per slot; an occupied slot is refused (reason
+def equip_item(ch, iid="", swap=False, slot=""):
+    """Wear an item in its doll slot (items.slot_of, doll.md) or in another one (slot, package 69: the card keeps its
+    own slot, Item.worn_slot remembers the chosen one): one item per slot; an occupied slot is refused (reason
     slot_occupied) unless swap=True, which takes the other item off (it stays in the bag). The hands slot is
     equip_hands (package 16 E)."""
     it = ch.item(iid)
-    if it.equipped:
+    if itm.on_doll(it):
         raise CommandError("%s is already worn" % it.name, "already_worn", values=(it.name,))
     check_wearable(ch, it)
-    if it.slot:
-        if it.slot not in doll.SLOT_IDS:
-            raise CommandError("unknown doll slot %r" % (it.slot,), "unknown_slot", values=(it.slot,))
-        if it.slot == doll.HANDS:
-            raise CommandError("%s goes into the hands: use equip_hands" % it.name, "use_hands", values=(it.name,))
-        other = doll.occupant(ch, it.slot, iid)
-        if other is not None and not swap:
-            raise CommandError("slot %s is taken by %s" % (it.slot, other.name), "slot_occupied",
-                               values=(it.slot, other.name), slot=it.slot, item=other.iid)
-        if other is not None:
-            ch = _put(ch, replace(other, equipped=False))
+    slot = slot or itm.slot_of(it)
+    if slot not in doll.SLOT_IDS:
+        raise CommandError("unknown doll slot %r" % (slot,), "unknown_slot", values=(slot,))
+    if slot == doll.HANDS:
+        raise CommandError("%s goes into the hands: use equip_hands" % it.name, "use_hands", values=(it.name,))
+    other = doll.occupant(ch, slot, iid)
+    if other is not None and not swap:
+        raise CommandError("slot %s is taken by %s" % (slot, other.name), "slot_occupied",
+                           values=(slot, other.name), slot=slot, item=other.iid)
+    if other is not None:
+        ch = _put(ch, replace(other, equipped=False, worn_slot=""))
     from wp.commands import container_cmds as cc  # package 52: requirements warn, never block
-    return commit(_put(ch, replace(it, equipped=True, carried=True, pouch=False)), "equip_item", "%s worn" % it.name,
+    return commit(_put(ch, replace(it, equipped=True, carried=True, pouch=False,
+                                        worn_slot="" if slot == itm.slot_of(it) else slot)), "equip_item", "%s worn" % it.name,
                   {"warnings": cc.use_warnings(ch, it)})
 
 
 @command
 def unequip_item(ch, iid=""):
     it = ch.item(iid)
-    if not it.equipped:
+    if not itm.on_doll(it):
         raise CommandError("%s is not worn" % it.name, "not_worn", values=(it.name,))
-    return commit(_put(ch, replace(it, equipped=False)), "unequip_item", "%s taken off" % it.name)
+    return commit(_put(ch, replace(it, equipped=False, worn_slot="")), "unequip_item", "%s taken off" % it.name)
 
 
 @command
@@ -99,29 +103,41 @@ def set_ignore_bag_weight(ch, value=True):
 
 @command
 def remove_item(ch, iid=""):
-    """Remove an item from the list (only by hand; destroyed items too)."""
+    """Remove an item from the list (by hand; destroyed items too). The base unarmed combat card always stays."""
     it = ch.item(iid)
+    if iid == itm.UNARMED:
+        raise CommandError("%s is always ready" % it.name, "unarmed_stays", values=(it.name,))
+    return commit(without_item(ch, iid), "remove_item", "%s removed" % it.name)
+
+
+def without_item(ch, iid):
     gone = {r.rid for r in ch.attacks if r.item == iid}
     # a two-weapon record whose off-hand record goes with the item loses the combination (review 4, F6)
     left = tuple(replace(r, twf=False, twf_off="") if r.twf_off in gone else r for r in ch.attacks if r.rid not in gone)
-    new = replace(ch, items=tuple(i for i in ch.items if i.iid != iid), attacks=left)
-    return commit(new, "remove_item", "%s removed" % it.name)
+    return replace(ch, items=tuple(i for i in ch.items if i.iid != iid), attacks=left)
 
 
 @command
 def use_consumable(ch, iid="", n=1):
-    """Use n of a consumable (gear.md "Consumables", package 13 D): quantity -n, refused below 0. At 0 the
+    """Use n of a consumable (gear.md "Consumables", package 13 D): quantity -n, refused below 0; package 69: a
+    consumable with charges (a scroll 1 or 3, arrows 20) spends its charges (spend_charge: the cooldown counts). At 0 the
     item stays (spent, grey, weight 0); only remove_item deletes it. on_use_status: that status is
     activated; if it cannot be activated, the whole use is refused (assumption Q87)."""
     it = ch.item(iid)
     n = int(n)
-    if not it.consumable:
+    if not itm.expendable(it):
         raise CommandError("%s is not a consumable" % it.name, "not_consumable", values=(it.name,))
     if n < 1:
         raise CommandError("use at least 1", "use_least_1")
-    if it.quantity - n < 0:
-        raise CommandError("not enough %s: have %d, use %d" % (it.name, it.quantity, n), "not_enough_have_use", values=(it.name, it.quantity, n))
-    new = _put(ch, replace(it, quantity=it.quantity - n))
+    have = itm.charges_of(it)[0]
+    if have - n < 0:
+        raise CommandError("not enough %s: have %d, use %d" % (it.name, have, n), "not_enough_have_use",
+                           values=(it.name, have, n))
+    if itm.charged(it):
+        from wp.commands import usage_cmds
+        new = usage_cmds.spend_charge(ch, "item", iid, n).state
+    else:
+        new = _put(ch, itm.with_charges(it, have - n))
     if it.on_use_status:
         from wp.commands import combat_cmds as cc
         st = next((s for s in new.statuses if s.sid == it.on_use_status), None)
@@ -139,7 +155,7 @@ def use_consumable(ch, iid="", n=1):
                                     it.aftermath_n)
         after = ((it.name,) + done,)
     from wp.commands import container_cmds as cc  # package 52: requirements warn, never block
-    return commit(new, "use_consumable", "%s -%d (%d left)" % (it.name, n, it.quantity - n),
+    return commit(new, "use_consumable", "%s -%d (%d left)" % (it.name, n, have - n),
                   dict({"warnings": cc.use_warnings(ch, it)}, **({"aftermath": after} if after else {})))
 
 

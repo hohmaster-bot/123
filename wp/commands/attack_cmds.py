@@ -12,6 +12,7 @@ from wp.commands.item_cmds import check_wearable
 from wp.model import derived_view as dv
 from wp.model import hands as hd
 from wp.model import ids
+from wp.model import items as itm
 from wp.model import iterative as itv
 from wp.model import records as rec
 from wp.model.character import AttackRecord
@@ -41,11 +42,11 @@ def equip_hands(ch, iid="", side=""):
     right; "" = the default: a shield the default shield side, another item the first free hand; two-handed = both)."""
     _check_side(side)
     it = ch.item(iid)
-    if it.in_hands:
+    if itm.in_hand(it):
         raise CommandError("%s is already in the hands" % it.name, "already_hands", values=(it.name,))
+    check_wearable(ch, it)             # a shield at HP 0 cannot be taken up; a weapon at HP 0 can
     if it.hands <= 0:
         raise CommandError("%s needs no hands" % it.name, "needs_no_hands", values=(it.name,))
-    check_wearable(ch, it)             # a shield at HP 0 cannot be taken up; a weapon at HP 0 can
     if dv.hands_used(ch) + it.hands > MAX_HANDS:
         raise CommandError("not enough free hands for %s (%d of %d used)" % (it.name, dv.hands_used(ch), int(MAX_HANDS)), "not_enough_free_hands", values=(it.name, dv.hands_used(ch), int(MAX_HANDS)))
     free = hd.free_sides(ch)
@@ -63,7 +64,7 @@ def equip_hands(ch, iid="", side=""):
 @command
 def unequip_hands(ch, iid=""):
     it = ch.item(iid)
-    if not it.in_hands:
+    if not itm.in_hand(it):
         raise CommandError("%s is not in the hands" % it.name, "not_hands", values=(it.name,))
     return commit(_set_item(ch, iid, in_hands=False, hand=""), "unequip_hands", "%s out of hands" % it.name)
 
@@ -76,7 +77,7 @@ def move_hand_item(ch, iid="", side="", swap=False):
     if not side:
         raise CommandError("hand must be left or right", "bad_hand_side", values=(side,))
     it = ch.item(iid)
-    if not it.in_hands:
+    if not itm.in_hand(it):
         raise CommandError("%s is not in the hands" % it.name, "not_hands", values=(it.name,))
     if hd.two_handed(it):
         raise CommandError("%s holds both hands" % it.name, "two_handed_both_hands", values=(it.name,))
@@ -111,10 +112,10 @@ def add_attack(ch, iid="", group="", grip="one", stat="", rid=""):
     maneuvers live in the character's maneuver list (maneuver_cmds)."""
     if grip not in GRIPS:
         raise CommandError("grip must be one, off or two", "grip_must_one_off")
-    if iid == rec.UNARMED:
+    if rec.is_unarmed(ch, iid):
         if group not in UNARMED_GROUPS:
             raise CommandError("unarmed attacks use Unarmed combat or Contact", "unarmed_attacks_use_unarmed")
-        card = next((i for i in ch.items if i.iid == rec.UNARMED), None)
+        card = next((i for i in ch.items if i.iid == iid), None)
         if card is not None and card.finesse and grip == "two":
             raise CommandError("a finesse weapon is held in one hand or the off-hand only (owner)", "finesse_weapon_held_one")
     else:

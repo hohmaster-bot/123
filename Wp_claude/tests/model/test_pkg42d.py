@@ -1,6 +1,6 @@
 """Package 42 P4 (Q304): weapons, armor, shields and spells are taken from the catalog (catalog_add / catalog_buy):
 weapons / armor / shields into the inventory as items with their stored fields (no weapon group mechanics; no
-training price: Buy refused no_price, Add only), spells into the spell list (Spell: name, circle, classes, text,
+training price; package 69: Buy takes the money price, no_money_price without one), spells into the spell list (Spell: name, circle, classes, text,
 source; Buy pays the new spell price). Weapon groups stay not taken (classes: package 45).
 Hand numbers: a test Longsword (a user entry: 1d6 / 1d8, crit 19, 40 L); AC 10 + leather armor 2 = 12 (defense.md;
 Dex 10 -> 0), max Dex 6, penalty -1; a light wooden shield +1 in the hands -> 13; training.md: a new spell
@@ -50,8 +50,8 @@ def _longsword():
 
 
 S.case("longsword", "Add a Longsword -> an inventory item: weapon, 40 L, 1d6 / 1d8 (text), crit 19, its group as a "
-       "stored field, source catalog:<id>, load +40 L; Buy refused (no training price); undo -> gone",
-       ((True, "Longsword", "weapon", 40, "1d6", "1d8", 19, ("basic_simple",), "catalog:longsword", 40), "no_price",
+       "stored field, source catalog:<id>, load +40 L; Buy refused (no price in money: package 69); undo -> gone",
+       ((True, "Longsword", "weapon", 40, "1d6", "1d8", 19, ("basic_simple",), "catalog:longsword", 40), "no_money_price",
         []))(_longsword)
 
 

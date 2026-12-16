@@ -71,7 +71,7 @@ def _worn(ch, it, hp, n):
         it = itm.with_hp(it, max(0, itm.hp_current(it, dv.picks(ch, it)) - hp))
     if it.usage is not None and it.usage.charges_max > 0:
         return replace(it, usage=replace(it.usage, charges_current=max(0, it.usage.charges_current - n)))
-    if it.consumable:
+    if itm.expendable(it):
         return replace(it, quantity=max(0, it.quantity - n))
     return it
 
@@ -82,7 +82,7 @@ def end_mission(ch):
         raise CommandError("the rule set %s has no gear wear" % ch.mechanics.mid, "no_gear_wear",
                            values=(ch.mechanics.name or ch.mechanics.mid,))
     hp, n = int(rd.const("mechanics.wear_hp", ch)), int(rd.const("mechanics.wear_charges", ch))
-    worn = [it.iid for it in ch.items if it.carried and not it.destroyed]
+    worn = [it.iid for it in ch.items if not itm.at_base(it) and not it.destroyed]
     items = tuple(_worn(ch, it, hp, n) if it.iid in worn else it for it in ch.items)
     return commit(replace(ch, items=items), "end_mission", "gear wear: %d items" % len(worn), {"items": tuple(worn)})
 

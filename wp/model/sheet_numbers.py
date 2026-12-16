@@ -49,20 +49,19 @@ def comfort_rate_bonus(ch):
 def at_base(ch):
     """Items left at the base (not carried, not worn, not held) that still work: their acting tab gives its effects
     ("Strong" +2 Str, gear.md)."""
-    return [it for it in ch.items if not it.carried and not it.equipped and not it.in_hands and works(ch, it)
-            and not itm.spent(it)]
+    return [it for it in ch.items if itm.at_base(it) and works(ch, it) and not itm.spent(it)]
 
 
 def base_buffs(ch):
-    """Items at the base that give their bonuses there (package 44, Q117, owner decision 3): only a "base buff" item
-    (Item.base_buff); weapons, armor, activated and slot items give nothing at the base."""
-    return [it for it in at_base(ch) if it.base_buff]
+    """Items at the base that give their bonuses there (package 44, Q117; package 69, Q482 final): a base item = an
+    item without a slot (items.base_item); every other item is only stored at the base and gives nothing."""
+    return [it for it in at_base(ch) if itm.base_item(it)]
 
 
 def base_used(ch):
     """Base slots taken: Item.base_slot_cost of every item at the base; grey items (spent, destroyed) take 0."""
     return sum(max(0, it.base_slot_cost) for it in ch.items
-               if not it.carried and not it.equipped and not it.in_hands and not itm.spent(it) and not it.destroyed)
+               if itm.at_base(it) and not itm.spent(it) and not it.destroyed)
 
 
 def base_view(ch):

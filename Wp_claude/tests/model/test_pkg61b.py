@@ -32,7 +32,7 @@ def hero(load_l=0, dex=10, armor_pen=0, **kw):
     ab["dex"] = Ability(base=dex)
     items = ()
     if load_l:
-        items += (Item("rock", "rock", weight_l=load_l),)
+        items += (Item("rock", "rock", slot="back", weight_l=load_l),)
     if armor_pen:
         items += (Item("ar", "ar", equipped=True, armor=2, skill_penalty=armor_pen),)
     return Character(abilities=ab, items=items, skills=(CLIMB, LORE), base_speed=20, **kw)

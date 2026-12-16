@@ -56,7 +56,7 @@ S.case("charges", "decision 1: charges max 3 -> 5 (current stays 3); spend -> 2;
 
 
 def _weight():
-    s = session("weight", items=(Item(iid="rope", name="Rope", weight_l=10),))
+    s = session("weight", items=(Item(iid="rope", name="Rope", slot="belt", weight_l=10),))
     before = s.view("items")["load"]["carried_l"]
     forms.apply(s, "items", {"weight_l": "30", "quantity": "2"}, "rope")
     after = s.view("items")["load"]["carried_l"]
@@ -112,7 +112,7 @@ def _untouched():
 
 
 def _item_untouched():
-    s = session("item_untouched", items=(Item(iid="rope", name="Rope", weight_l=10),))
+    s = session("item_untouched", items=(Item(iid="rope", name="Rope", slot="belt", weight_l=10),))
     raws = {f.key: forms.text(f) for f in forms.fields(s, "items", "rope")}
     kinds = {f.key: f.kind for f in forms.fields(s, "items", "rope")}
     plan = forms.plan(s, "items", raws, "rope")

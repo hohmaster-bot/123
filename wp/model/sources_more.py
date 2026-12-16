@@ -31,7 +31,7 @@ def base_detail(ch):
     from wp.model import sheet_numbers as sn
     used, mx, over = sn.base_view(ch)
     items = tuple((it.name or it.iid, max(0, it.base_slot_cost), gv.TOWER_TAG in it.tags) for it in ch.items
-                  if not it.carried and not it.equipped and not it.in_hands and not itm.spent(it) and not it.destroyed)
+                  if itm.at_base(it) and not itm.spent(it) and not it.destroyed)
     return {"used": used, "max": mx, "over": over, "items": items, "tower": gv.tower_view(ch),
             "professionalism": int(ch.professionalism)}
 
@@ -54,13 +54,16 @@ def load_detail(ch):
     ld = scr.load(ch)
     out = []
     for it in ch.items:
-        if not it.carried:
+        if itm.at_base(it):
             continue
         place = gv.place(it)
         dropped = ch.ignore_bag_weight and lv.in_bag(it)
         w = itm.weight_l(it)
         if w:
             out.append((it.name or it.iid, int(w), "dropped" if dropped else place))
+    food = lv.food_weight_l(ch)
+    if food:                           # package 69: the food lies in the bag; "" = the window names it
+        out.append(("", food, "dropped" if ch.ignore_bag_weight else gv.FOOD))
     return {"carried": ld["carried_l"], "light": ld["light_max_l"], "heavy": ld["heavy_max_l"],
             "category": ld["category"], "items": tuple(out), "pouch": gv.pouch_view(ch),
             "bag_dropped": bool(ch.ignore_bag_weight), "base_light": rd.const("load.light_max_l", ch),

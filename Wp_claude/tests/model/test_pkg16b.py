@@ -86,7 +86,7 @@ S.case("d-view", "pkg 16 D: the defense view lists DR 3 with its bypass text (na
 S.case("d-sources", "pkg 16 D: a feat DR 2 counts always; a worn item DR 1 (stacks) only while worn: 2 + 1 = 3, then 2", (3, 2))(
     lambda: (lambda ch: (dfv.dr(ch), dfv.dr(run(ch, ("unequip_item", {"iid": "belt"})))))(
         hero(feats=(Feat("tough", effects=(Effect("dr", 2),)),),
-             items=(Item("belt", "belt", equipped=True, effects_off=(Effect("dr", 1, stacks=True),)),))))
+             items=(Item("belt", "belt", slot="belt", equipped=True, effects_off=(Effect("dr", 1, stacks=True),)),))))
 S.case("d-types", "pkg 16 D: 12 damage types from data (cold added, water removed by the owner, Q130)", 12)(lambda: len(dfv.TYPES))
 
 
@@ -105,9 +105,9 @@ S.case("e-hands", "pkg 16 E: the hands slot is equip_hands", "use_hands")(
     lambda: reason(hero(items=(Item("st", "staff", slot="hands"),)), "equip_item", iid="st"))
 S.case("e-unknown", "pkg 16 E: an unknown slot is refused", "unknown_slot")(
     lambda: reason(hero(items=(Item("t", "tail ring", slot="tail"),)), "equip_item", iid="t"))
-S.case("e-no-slot-old", "pkg 16 E: items without a slot behave as before (two rings worn)", (True, True))(
-    lambda: tuple(i.equipped for i in run(hero(items=(Item("r1", "ring"), Item("r2", "ring"))),
-                                          ("equip_item", {"iid": "r1"}), ("equip_item", {"iid": "r2"})).items))
+S.case("e-no-slot", "package 69 (Q482, final): an item without a slot is a base item, never worn",
+       "base_buff_not_equipment")(
+    lambda: reason(hero(items=(Item("r1", "ring"),)), "equip_item", iid="r1"))
 S.case("e-slots", "doll.md: 22 slots; the view shows the worn armor", (22, "a2"))(
     lambda: (len(doll.SLOT_IDS), doll.doll_view(run(hero(items=armors()), ("equip_item", {"iid": "a2"})))["armor"]))
 
@@ -164,7 +164,7 @@ S.case("g7-base-grey", "gear.md: a grey (spent) item takes 0 slots; normal items
                               Item("p", "potion", carried=False, consumable=True, quantity=0))))
 S.case("g7-carried-not-base", "gear.md: a carried item is not in the base and gives no base effect", (10, 0))(
     lambda: (lambda c: (dv.ability_current(c, "str"), dv.base_view(c)[0]))(
-        base(Item("strong", "Strong", carried=True, effects_off=(Effect("stat:str", 2),)))))
+        base(Item("strong", "Strong", slot="neck", carried=True, effects_off=(Effect("stat:str", 2),)))))
 
 
 # ================================================================ G1 hit dice

@@ -27,9 +27,8 @@ def _without(ch, collection, oid):
     key = (TAKEN if collection in TAKEN else BROUGHT)[collection]
     new = replace(ch, **{collection: tuple(r for r in getattr(ch, collection) if getattr(r, key) != oid)})
     if collection == "items":          # the item's attack records go with it (as remove_item)
-        gone = {r.rid for r in ch.attacks if r.item == oid}
-        new = replace(new, attacks=tuple(replace(r, twf=False, twf_off="") if r.twf_off in gone else r
-                                         for r in ch.attacks if r.rid not in gone))
+        from wp.commands.item_cmds import without_item
+        new = without_item(ch, oid)
     if collection == "feats" and ch.active_stance == oid:
         new = replace(new, active_stance=None)
     return new

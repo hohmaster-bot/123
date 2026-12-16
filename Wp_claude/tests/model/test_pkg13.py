@@ -265,7 +265,7 @@ S.case("d-spent", "gear.md: at quantity 0 the item stays, spent (grey) and weigh
 S.case("d-refuse", "gear.md: using more than there is -> refused", "refused: not enough potion: have 3, use 4")(
     lambda: refused(hero(items=(POTION,), statuses=(HEAL,)), "use_consumable", iid="pot", n=4))
 S.case("d-refuse-not-consumable", "gear.md: a non-consumable cannot be used", "refused: ring is not a consumable")(
-    lambda: refused(hero(items=(Item("ring", "ring"),)), "use_consumable", iid="ring"))
+    lambda: refused(hero(items=(Item("ring", "ring", slot="fingers"),)), "use_consumable", iid="ring"))
 S.case("d-on-use-status", "gear.md: using the potion activates its status (heal, 3 ticks)", (True, 3))(
     lambda: (lambda s: (s.active, s.remaining))(run(hero(items=(POTION,), statuses=(HEAL,)),
                                                    ("use_consumable", {"iid": "pot"})).statuses[0]))
@@ -276,7 +276,7 @@ S.case("d-remove-item", "gear.md: only remove_item deletes a spent consumable", 
 # ---- E: active list ----
 def _mixed():
     sword = Item("sw", "sword", kind="weapon", hands=1, in_hands=True, groups=("blades",))
-    ring = Item("ring", "ring", equipped=True, activated=True, activation_day=1, effects_on=(Effect(bo.ATTACK, 1),),
+    ring = Item("ring", "ring", slot="fingers", equipped=True, activated=True, activation_day=1, effects_on=(Effect(bo.ATTACK, 1),),
                 usage=Usage(charges_max=5, charges_current=2))    # pkg 14 B: charges on the item (was by name)
     axe = Item("ax", "axe", kind="weapon", hands=1, groups=("axes",))          # in the bag: its record is not available
     return hero(items=(sword, ring, POTION, axe), attacks=(AttackRecord("r", "sw", "blades"), AttackRecord("a", "ax", "axes")),

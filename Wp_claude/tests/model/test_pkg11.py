@@ -130,7 +130,7 @@ S.case("a-container-kinds", "buffs.md: the container lists statuses, injuries an
        (("status", "rage", True), ("injury", "cut_1", False), ("item", "ring", False)))(   # pkg 12 Q70: stable injury id
     lambda: tuple((e.kind, e.eid, e.manageable) for e in cv.container_view(hero(
         statuses=(rage(),), injuries=(Injury("cut", "light", 2),),
-        items=(Item("ring", "ring", equipped=True, effects_off=ATK2),))).entries))
+        items=(Item("ring", "ring", slot="fingers", equipped=True, effects_off=ATK2),))).entries))
 S.case("a-temp-hp-ends", "resources.md: temp HP of a status go when it ends early (5 -> 0, stored 0)", (5, 0, 0))(
     lambda: (lambda c: (dv.temp_hp_total(c), dv.temp_hp_total(run(c, ("remove_status", {"sid": "aid"}))),
                         st(run(c, ("remove_status", {"sid": "aid"})), "aid").temp_hp_left))(
@@ -220,12 +220,12 @@ S.case("c-size-in-attack", "combat.md: the unarmed attack of a small character g
 S.case("c-base-speed", "combat.md: base speed default 20 ft; a race with 30", (20, 30))(
     lambda: (dv.speed(hero()), dv.speed(hero(base_speed=30))))
 S.case("c-speed-item", "combat.md: +10 ft from a worn item (target speed)", 30)(
-    lambda: dv.speed(hero(items=(Item("b", "boots", equipped=True, effects_off=(Effect(bo.SPEED, 10, "enhancement"),)),))))
+    lambda: dv.speed(hero(items=(Item("b", "boots", slot="feet", equipped=True, effects_off=(Effect(bo.SPEED, 10, "enhancement"),)),))))
 S.case("c-speed-status", "combat.md: a status -5 ft (slowed), only while active", (15, 20))(
     lambda: (dv.speed(hero(statuses=(Status("slow", sid="s", effects=(Effect(bo.SPEED, -5),)),))),
              dv.speed(hero(statuses=(Status("slow", sid="s", effects=(Effect(bo.SPEED, -5),), active=False),)))))
 S.case("c-speed-overload", "gear.md: overload -10 ft (20 -> 10)", (True, 10))(
-    lambda: (lambda c: (dv.overloaded(c), dv.speed(c)))(hero(items=(Item("rock", "rock", weight_l=300),))))
+    lambda: (lambda c: (dv.overloaded(c), dv.speed(c)))(hero(items=(Item("rock", "rock", slot="back", weight_l=300),))))
 S.case("c-speed-no-morale", "combat.md: speed is not a roll: morale and pain do not change it", 20)(
     lambda: dv.speed(hero(in_combat=True, morale_scale=6)))
 S.case("c-set-size-refused", "combat.md: size is small / medium / large only", "refused: size must be one of small, medium, large")(

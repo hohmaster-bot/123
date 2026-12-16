@@ -46,7 +46,14 @@ def hero(*items):
 
 SWORD = Item("sword", "\u041c\u0435\u0447", kind="weapon", weight_l=20, hands=1)
 POTION = Item("potion", "\u0417\u0435\u043b\u044c\u0435", weight_l=2, quantity=3, consumable=True)
-ROPE = Item("rope", "\u0412\u0435\u0440\u0451\u0432\u043a\u0430", weight_l=5)
+ROPE = Item("rope", "\u0412\u0435\u0440\u0451\u0432\u043a\u0430", weight_l=5, slot="belt")
+
+
+def refusal(ch, cmd, **kw):
+    try:
+        dispatch(ch, cmd, **kw)
+    except CommandError as e:
+        return e.reason
 
 
 def run(ch, cmd, **kw):
@@ -69,7 +76,7 @@ S.case("move-base", "the base is not carried and takes 1 slot; back to the bag",
 
 
 def _base_over():
-    ch = hero(*[Item("b%d" % i, "B%d" % i) for i in range(6)])
+    ch = hero(*[Item("b%d" % i, "B%d" % i, slot="neck") for i in range(6)])
     warn = ()
     for i in range(6):
         ch, warn = run(ch, "move_item", iid="b%d" % i, place="base")
@@ -110,29 +117,29 @@ def _base_buff():
     ch = dispatch(ch, "edit_entry", collection="items", oid=iid, effects_off=(Effect("stat:str", 2),),
                   base_slot_cost=10).state
     at_base = dv.ability_current(ch, "str")
-    moved, _ = run(ch, "move_item", iid=iid, place="bag")
+    stays = refusal(ch, "move_item", iid=iid, place="bag")
     gone = dispatch(ch, "remove_item", iid=iid).state
     it = ch.items[0]
-    return (it.base_buff, it.carried, it.source, at_base, sn.base_view(ch), dv.ability_current(moved, "str"),
+    return (it.base_buff, it.carried, it.source, at_base, sn.base_view(ch), stays,
             dv.ability_current(gone, "str"))
 
 
-# owner "Strong": 10 slots, +2 Str while at the base (12, 10 of 5 over); taken away or removed -> 10
+# owner "Strong": 10 slots, +2 Str while at the base (12, 10 of 5 over); package 69 (Q482): it never leaves the base; removed -> 10
 S.case("base-buff", "a base item by hand: base buff, +2 Str at the base only",
-       (True, False, "own", 12, (10, 5, True), 10, 10))(_base_buff)
+       (True, False, "own", 12, (10, 5, True), "base_item_stays", 10))(_base_buff)
 
 
 def _wrong_slot():
     ring = Item("ring", "\u041a\u043e\u043b\u044c\u0446\u043e", slot="fingers", effects_off=(Effect("stat:dex", 2),))
     ch, warn = run(hero(ring), "equip_to_slot", iid="ring", slot="neck")
     off = dispatch(ch, "unequip_slot", slot="neck").state
-    return warn, ch.item("ring").slot, ch.item("ring").equipped, dv.ability_current(ch, "dex"), \
+    return warn, (ch.item("ring").slot, ch.item("ring").worn_slot), ch.item("ring").equipped, dv.ability_current(ch, "dex"), \
         dv.ability_current(off, "dex")
 
 
 # a ring put on the neck: allowed with the warning; worn: Dex 12; taken off: 10 (the bonus goes with the item)
 S.case("doll-wrong-slot", "a wrong slot warns, never blocks; unequip removes the bonus",
-       (("wrong_slot",), "neck", True, 12, 10))(_wrong_slot)
+       (("wrong_slot",), ("fingers", "neck"), True, 12, 10))(_wrong_slot)
 
 
 def _one_per_slot():
@@ -228,7 +235,7 @@ S.case("own-abilities", "own abilities: permanent / on-off status / active with 
 
 
 def _save_reload():
-    it = Item("x", "X", text="\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435", requirements="\u0421\u0438\u043b\u0430 13", requirements_met=True, qualification_n=2,
+    it = Item("x", "X", slot="belt", text="\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435", requirements="\u0421\u0438\u043b\u0430 13", requirements_met=True, qualification_n=2,
               pouch=True, tags=("tower",))
     ch = hero(it, replace(SWORD, carried=False))
     ch = dispatch(ch, "add_own_ability", title="\u0423\u0434\u0430\u0440", mode="active", charges_max=1, number_formula="level").state

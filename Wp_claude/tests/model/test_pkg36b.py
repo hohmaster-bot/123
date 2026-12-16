@@ -78,7 +78,7 @@ TROPHIES = Character(items=(Item("t1", "claw", carried=False, base_slot_cost=2, 
                             Item("t2", "horn", carried=False, base_slot_cost=3, tags=("trophy",)),
                             Item("t3", "eye", carried=False, base_slot_cost=2, tags=("trophy", "rare")),
                             Item("x", "chest", carried=False, base_slot_cost=4),
-                            Item("t4", "fang", carried=True, base_slot_cost=5, tags=("trophy",))),
+                            Item("t4", "fang", slot="neck", carried=True, base_slot_cost=5, tags=("trophy",))),
                      feats=(feat("trophy_saves", Effect("save", "tagged_base_slots:trophy / 2", "racial")),))
 S.case("f-trophy", "decision 13: trophies at the base 2 + 3 + 2 = 7 slots (the carried fang and the untagged chest "
        "do not count); saves + 7 / 2 = 3", (7, 3))(
