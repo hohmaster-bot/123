@@ -10,7 +10,7 @@ ENTRIES = [
          new="    missing = False", suites=M,
          rule="Q385: the item field is the qualification LEVEL it needs; fewer levels bought warns"),
     dict(id="p55-qual-button", file="wp/ui/tab_gear.py",
-         old='            return self.run("buy_item_qualification", iid=it.iid, to_level=o["level"] + 1)',
+         old='            return self.run("buy_item_qualification", iid=iid, to_level=o["level"] + 1)',
          new='            return None', suites=U,
          rule="Q385: the next qualification level is bought from the Inventory row"),
     dict(id="p55-qual-hover", file="wp/ui/gear_logic.py",

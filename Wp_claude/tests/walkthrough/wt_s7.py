@@ -60,12 +60,12 @@ def section7(kit):
     lab = next((i for i in ch().items if "volsh_tower_lab" in (i.iid or "") or i.base_buff), None)
     from wp.model import sheet_numbers as sn
     used = sn.base_view(ch())
-    inv = kit.tab("inventory")
+    inv = kit.tab("base")                # package 69: the base items stand on the Base tab
     shown = any(str(used[0]) in t and str(used[1]) in t for t in widget_texts(inv))
     kit.rec("7.4", "Catalog > Items Add 'Bashnya: Laboratoriya'", "the tower bonus at the base takes slots",
             YES if added and lab is not None and not lab.carried and shown else NO, "-", "-", "",
-            "added %s; carried %s (False = at the base); base used / max (core) %s; shown in the window: %s; no "
-            "window control moves an item to / from the base (Item.carried has no field or button)" % (
+            "added %s; carried %s (False = at the base); base used / max (core) %s; shown in the window: %s; a "
+            "base item (no slot) stays at the base, the others move with the buttons of the tabs (package 69)" % (
                 added, lab.carried if lab else None, used, shown))
 
 
@@ -132,8 +132,10 @@ def section8(kit):
     kit.cat_select(cat, "mechanics", "classic")
     kit.press(cat, "add")
     warned = len(kit.win.messages) > nmsg
-    inv = kit.tab("inventory")
-    names = [inv.table.item(r, 0).text() for r in range(inv.table.rowCount())]
+    names = []
+    for tid in ("inventory", "base"):
+        inv = kit.tab(tid)
+        names += [inv.table.item(r, 0).text() for r in range(inv.table.rowCount())]
     in_name = any("[" + U["brand"] + "]" in t for t in names)
     kit.cat_select(cat, "mechanics", "ranniag")
     kit.press(cat, "add")

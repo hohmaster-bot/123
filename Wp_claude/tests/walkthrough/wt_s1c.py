@@ -24,8 +24,8 @@ def section1c(kit):
             pump()
             added, _tip = kit.press(cat, "add")
         made.append((name, ok, bool(added), msg))
-    inv = kit.tab("inventory")
-    row = next((i for i, r in enumerate(inv.rows) if r[1] == U["book"]), None)
+    inv = kit.tab("base")                # package 69: an own item without a slot is a base item
+    row = next((i for i, r in enumerate(inv.rows) if inv.item_of(r[0]).name == U["book"]), None)
     brand = None
     if row is not None:
         inv.select(row)

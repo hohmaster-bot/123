@@ -3,8 +3,8 @@ that adds an own item at once (the command add_own_item), without the catalog ed
 row button "Izmenit' svoj" and the catalog). Place: the bag, the unload ("Razgruzka": consumables, 10 L by default,
 RULES/gear.md "Belt (unload)"; over it the command warns) or the base. Slot: a doll slot (the item can be put on there
 later); "" = none: a base item (package 69, RULES/items_tabs.md: it goes to the base at once; made for the unload it is
-a consumable). Charges: arrows 20, a scroll 1 or 3 (0 = counted by pieces). Non-blocking like wp/ui/dialogs.py: in tests (window.quiet) the dialog is built, not shown; the
-test fills the fields and calls accept().
+a consumable). Charges: arrows 20, a scroll 1 or 3 (0 = counted by pieces). Non-blocking like wp/ui/dialogs.py:
+in tests (window.quiet) the dialog is built, not shown; the test fills the fields and calls accept().
 """
 from PySide6.QtWidgets import QComboBox, QLabel, QLineEdit, QSpinBox
 

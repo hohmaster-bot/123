@@ -82,7 +82,7 @@ ENTRIES = [
     dict(id="p67-armor-slot", file="wp/catalog/armor_catalog.py", old="    return Item(slot=ARMOR_SLOT, armor=row.ac_bonus,",
          new="    return Item(armor=row.ac_bonus,", suites=D, rule="package 67 D2: the armor has its slot on the doll"),
     dict(id="p67-unseen", file="wp/model/doll_layout.py",
-         old="    return tuple(it.iid for it in ch.items if it.equipped and it.iid not in shown)", new="    return ()",
+         old="    return tuple(it.iid for it in ch.items if itm.on_doll(it) and it.iid not in shown)", new="    return ()",
          suites=D, rule="package 67 D2: a worn item the doll does not show is found"),
     dict(id="p67-rest-label", file="wp/app/views.py", old="    return {\"free_heal\": restores.short_rest_heal(ch)[1], \"options\"",
          new="    return {\"free_heal\": session_state.free_heal, \"options\"", suites=D,

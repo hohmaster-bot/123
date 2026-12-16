@@ -99,7 +99,8 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
   already REAL (package 66, menu View, F2; its PDF is not). Stage 2 (tokens, themes, states, settings): DONE in package 67
   (UI/DESIGN_ADDENDUM_1.md). Next: stage 3 (component gallery), after the owner looks at the pictures ds_look_*.
 - Separate packages the owner named (2026-12-15): the design of the statuses (Q457). DONE in package 68: "any source can
-  add a resource and its actions to the column", the staff button (Q467), the player's own counters (Q464), L3, L5.
+  add a resource and its actions to the column", the staff button (Q467), the player's own counters (Q464), L3, L5. DONE
+  in package 69: the item tabs, money, food (RULES/items_tabs.md); later: the prices of the items (Q489), dragging (Q475).
 - 3 component gallery (the owner looks) -> 4 the Fullscreen mode from
   wp/ui/layout_spec.py, the character sheet and its PDF -> 5 damage window, quick access, icons, rings -> 6 Lite.
 - Section 13 (rules, separate packages): L1 mixed damage, L2, L3 done (68), L4 done (65).

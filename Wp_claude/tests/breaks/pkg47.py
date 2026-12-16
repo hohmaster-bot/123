@@ -47,7 +47,7 @@ ENTRIES = [
     dict(id="p47-rn-mission-hp", file=MC, old="        it = itm.with_hp(it, max(0, itm.hp_current(it, dv.picks(ch, it)) - hp))\n",
          new="        it = itm.with_hp(it, itm.hp_current(it, dv.picks(ch, it)) - hp)\n", suites=M1,
          rule="end of mission: 1 HP lost, min 0"),
-    dict(id="p47-rn-mission-base", file=MC, old="    worn = [it.iid for it in ch.items if it.carried and not it.destroyed]\n",
+    dict(id="p47-rn-mission-base", file=MC, old="    worn = [it.iid for it in ch.items if not itm.at_base(it) and not it.destroyed]\n",
          new="    worn = [it.iid for it in ch.items if not it.destroyed]\n", suites=M1,
          rule="end of mission: only what is ON the character (not at the base)"),
     dict(id="p47-rn-mission-charges", file=MC,

@@ -97,7 +97,7 @@ ENTRIES += [
          rule="decision 5: Buy of a training checks its unlock"),
     dict(id="p39-feat-source", file=TK, old="source=CATALOG + t.fid, cost=cost,", new='source="x", cost=cost,',
          suites=M3, rule="decision 5: the source of a taken feat is catalog:<id>"),
-    dict(id="p39-item-add", file=TK, old="    return replace(ch, items=ch.items + (item,))",
+    dict(id="p39-item-add", file=TK, old="    return replace(ch, items=ch.items + (cc.laid(item)[0],))",
          new="    return ch", suites=M3, rule="decision 5: Add an item puts it in the inventory"),
     dict(id="p39-take-kinds", file="wp/catalog/data/catalog_schemas.json",
          old='  "items": {}, "statuses": {}, "skills": {}, "packs": {}',

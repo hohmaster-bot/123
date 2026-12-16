@@ -6,15 +6,16 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 68 (resources from sources: RULES/resources.md "Resources from sources", ARCH/resources_model_68.md): any
-source (class / race ability, item, feat, status) adds a resource with its place (column / "Uchyot" / Class tab / reminder)
-and actions (pool_action: spend, restore, transfer); own counters (Q464); the rerolls are a resource row; the staff
-exchange has buttons. Classic («Полноэкранный») stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything
+Last package: 69 (the item tabs: RULES/items_tabs.md, ARCH/mechanisms.md#item-places): «Инвентарь», «Разгрузка», «Кукла»,
+«База»; an item WITHOUT a slot is a base item (never worn, Q482 final); weight everywhere but the base, base slots only at
+the base; charges, money (a catalog purchase takes the price), food; item data never disappears (Q487); «ОВ» = only
+«Очки времени», attention = «Внимание». Before it 68: resources from sources (RULES/resources.md "Resources from sources").
+Classic («Полноэкранный») stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything
 v1.0. The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where they differ,
 `UI/DESIGN_DECISIONS_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 done (package 67); the main window still
 has the OLD layout (layout_spec.py is not wired: stage 4). Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
 control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
-tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE68_REPORT.md`. Next: the owner looks, then stage 3
+tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE69_REPORT.md`. Next: the owner looks, then stage 3
 (component gallery; not started on its own); statuses (Q457), L1, L2 = separate packages. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
@@ -47,7 +48,7 @@ tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE68_REPOR
 | Task | Read |
 |---|---|
 | any engine mechanism | `Wp_claude/ARCH/mechanisms.md#<section>` first, then the RULES file it links |
-| game rules | `Wp_claude/RULES/index.md` (Sections block) + one domain file (buffs, defense, combat, resources, rest, injuries, classes_magic, classes, gear, progression, training, skills, weapons, spells, stats, narrative, catalog, modules, summons) |
+| game rules | `Wp_claude/RULES/index.md` (Sections block) + one domain file (buffs, defense, combat, resources, rest, injuries, classes_magic, classes, gear, progression, training, skills, weapons, spells, stats, narrative, catalog, modules, summons, items_tabs) |
 | adding a class | `Wp_claude/ARCH/class_playbook.md`, `Wp_claude/tools/class_check.py` |
 | UI | `Wp_claude/UI/DESIGN_SYSTEM.md` (by section) + `UI_WISHES.md` + `Wp_claude/ARCH/surfaces.md`; views: `ARCH/view_contract.md` (generated, by view) |
 | architecture | `Wp_claude/ARCH/decisions.md` (D1-D44) + topic file (app_layer, settings, constants, i18n, panels, themes, classes, doll_hands) |

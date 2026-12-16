@@ -10,7 +10,7 @@ UI4 = ("ui/test_p44d.py",)
 
 ENTRIES = [
     # ------------------------------------------------------------ P2 decision 3: base buffs (Q117)
-    dict(id="p44-base-all", file="wp/model/sheet_numbers.py", old="    return [it for it in at_base(ch) if it.base_buff]\n",
+    dict(id="p44-base-all", file="wp/model/sheet_numbers.py", old="    return [it for it in at_base(ch) if itm.base_item(it)]\n",
          new="    return at_base(ch)\n", suites=M2,
          rule="decision 3: only a base buff gives its bonuses at the base (a longsword at the base gives nothing)"),
     dict(id="p44-base-none", file="wp/model/item_view.py", old="+ dv.base_buffs(ch):", new="+ []:", suites=M2,

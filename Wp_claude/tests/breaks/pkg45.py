@@ -9,7 +9,7 @@ AB = "wp/catalog/data/class_abilities/core.json"
 
 ENTRIES = [
     # ------------------------------------------------------------ P1 Q330: a base buff is not equipment
-    dict(id="p45-q330-equip", file="wp/commands/item_cmds.py", old="    if it.base_buff:\n", new="    if False:\n",
+    dict(id="p45-q330-equip", file="wp/commands/item_cmds.py", old="    if itm.base_item(it):              # package 69", new="    if False:  #",
          suites=M1, rule="Q330: a base buff is never worn or held"),
     dict(id="p45-q330-base", file="wp/catalog/convert.py", old='        fields["carried"] = False\n',
          new='        fields["carried"] = True\n', suites=M1, rule="Q330: a base buff taken from a catalog lies at the base"),

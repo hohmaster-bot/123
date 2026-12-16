@@ -23,7 +23,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 [Comfort per fight](#comfort-per-fight) | [Generic form engine](#generic-form-engine) | [Rest](#rest) |
 [Injuries and pain](#injuries-and-pain) | [Notes](#notes) | [Layout and themes data](#layout-and-themes-data) |
 [Class catalog](#class-catalog) | [Rule sets](#rule-sets) | [Summons](#summons) |
-[Containers and requirements](#containers-and-requirements)
+[Containers and requirements](#containers-and-requirements) | [Item places](#item-places)
 
 ## AC ladder
 - What: which AC layer an attack roll landed in. base = 10 + every negative part; then the layers in a fixed order
@@ -626,12 +626,34 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   `items.pouch_capacity_l`, effect target `pouch_capacity`, forms items_own / items_base / feats_own (forms.json,
   field collection).
 - Commands: `move_item`, `add_own_item`, `set_requirements_met`, `add_own_ability`; `equip_to_slot` (a wrong slot
-  warns), `equip_item` / `equip_hands` (from the base: carried again; requirement warnings), `use_consumable`,
+  warns), `equip_item` / `equip_hands` (from the base: carried again; requirement warnings; a base item refused:
+  [Item places](#item-places)), `use_consumable`,
   `activate_item`, `buy_training` (an empty price refused: no_price).
 - Views: `items` ("gear": places, marks, pouch, base, tower), `trainings` (an empty price shown empty).
 - Numbers: constant items.pouch_capacity_l (10 L); the tower number of the class data.
-- Code: `wp/model/gear_view.py`, `wp/commands/container_cmds.py`, `wp/ui/tab_gear.py` (Inventory, Кукла, База),
+- Code: `wp/model/gear_view.py`, `wp/commands/container_cmds.py`, `wp/ui/tab_gear.py` (Inventory), `tab_pouch.py`,
+  `tab_doll.py`, `tab_base.py`,
   `wp/ui/gear_logic.py`, `wp/ui/tab_class.py` (Класс), `wp/ui/tab_training.py` (name search).
 - Rules: RULES/gear.md "Containers, requirements", "Base contents", "Belt (unload)"; RULES/classes.md Q339.
 - Tests: model/test_pkg52a, ui/test_p52; breaks/pkg52.py.
 - Limits: Q384 (the unload), Q385 (the qualification price), Q386 (the tower counter), Q387, Q388.
+
+## Item places
+- What: (package 69) where an item lives follows from its SLOT, derived on read: the typed slot, else hands / armor /
+  unload by the kind of the card (items.slot_of); no slot = a BASE ITEM (items.base_item): always at the base, its bonuses
+  act from there, it cannot be worn or moved. Weight counts everywhere except the base, base slots only at the base.
+  Charges are one number for a consumable (usage charges, or the quantity of a thing counted by pieces). Money and food
+  are fields of the character.
+- Data: `Item.worn_slot` (worn in another slot; the own slot stays), `Item.delete_when_empty` (off), `Character.money`
+  (silver), `Character.food_count`, `Character.food_weight_l`; catalog `price_sp` / `price` (money.price_of).
+- Commands: `change_item_charges`, `set_item_charges`, `set_delete_when_empty`, `set_money`, `set_food`, `copy_unarmed`;
+  `move_item` (refuses base_item_stays, unarmed_stays); `catalog_buy` takes the price (no price: no_money_price).
+  After EVERY command `item_tab_cmds.delete_empty` removes the ticked items at 0, inside the same undo step.
+- Views: `items` ("gear": places, slots, charges; "load": the food inside carried_l; "money", "food").
+- Numbers: constant items.silver_per_gold (10).
+- Code: `wp/model/items.py`, `gear_view.py`, `load_view.py`, `money.py`, `wp/commands/item_tab_cmds.py`; window:
+  `wp/ui/tab_gear.py`, `tab_pouch.py`, `tab_doll.py`, `tab_base.py`, `item_dialogs.py`, `slot_icons.py`,
+  `wp/app/effect_text.py` (effects in words), `wp/app/favorite_names.py`.
+- Rules: RULES/items_tabs.md.
+- Tests: model/test_pkg69a, ui/test_p69; breaks/pkg69.py.
+- Limits: prices of most items (Q489); Q475 (drag an item).

@@ -42,14 +42,19 @@ class Page(QWidget):
         self.summary = QLabel()
         self.summary.setWordWrap(True)
         top.addWidget(self.summary, 1)
-        self.rule_buttons = rlu.add_buttons(top, self.TAB)    # package 61: the owner's rule documents of the tab
+        side = top
+        if self.TAB in tl.HEAVY and rlu.rl.links_for(self.TAB):   # package 69: two buttons beside the summary cut a word
+            side = FlowLayout()
+        self.rule_buttons = rlu.add_buttons(side, self.TAB)   # package 61: the owner's rule documents of the tab
         self.expand_button = None
         if self.TAB in tl.HEAVY:
             self.expand_button = QPushButton()
             self.expand_button.setObjectName("small")
             self.expand_button.clicked.connect(self.toggle_expand)
-            top.addWidget(self.expand_button)
+            side.addWidget(self.expand_button)
         lay.addLayout(top)
+        if side is not top:
+            lay.addLayout(side)
         self.extra = QHBoxLayout()
         lay.addLayout(self.extra)
         self.table = QTableWidget(0, len(self.COLS))

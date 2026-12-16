@@ -98,8 +98,8 @@ ENTRIES = [
          new="    if False:", suites=M4, rule="P4: a spell taken from the same entry twice is refused"),
     dict(id="p42-take-spell-price", file=CT, old="        return new_spell_price(ch, _circle(entry))",
          new="        return 1", suites=M4 + UI4, rule="P4: Buy of a spell pays the new spell price"),
-    dict(id="p42-take-source", file=CT, old="                                                  source=CATALOG + entry[\"id\"]),))",
-         new="                                                  source=\"\"),))", suites=M4 + UI4,
+    dict(id="p42-take-source", file=CT, old="replace(wcat.make_item(cat, entry[\"id\"], _new_iid(ch, entry)), source=CATALOG + entry[\"id\"])",
+         new="replace(wcat.make_item(cat, entry[\"id\"], _new_iid(ch, entry)), source=\"\")", suites=M4 + UI4,
          rule="P4: a taken weapon records its source catalog:<id>"),
     # ------------------------------------------------------------ P5 the Spells tab, the catalog field filters
     dict(id="p42-filter-match", file=CX,   # package 46: the match goes through catalog_filters.keeps

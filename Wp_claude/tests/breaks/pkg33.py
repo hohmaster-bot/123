@@ -60,7 +60,7 @@ ENTRIES = [
     dict(id="p33-pools-large", file="wp/ui/tube_logic.py", old="        big = ordered[:count]",
          new="        big = ordered", suites=L, rule="UI_WISHES 6: the first three pools large, the rest compact"),
     dict(id="p33-temp-strip", file="wp/ui/resources_block.py",
-         old="            temp = v.get(\"temp_hp\", 0) if rid == HP else 0", new="            temp = 0", suites=UI,
+         old="            temp = v.get(\"temp_hp\", 0) if rid == HP else", new="            temp = 0 if rid == HP else", suites=UI,
          rule="UI_WISHES 5: the temp HP strip on the HP tube"),
     dict(id="p33-damage-dialog", file="wp/ui/resources_block.py",
          old='            return self.run("take_damage", amount=amount, dtype=dtype)',

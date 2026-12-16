@@ -143,3 +143,9 @@ language (RU / EN, D4) and theme.
   (background_box.py). Every block measures itself with its border (blocks.fit_content, fresh) at every step of a small
   window; a window too low scrolls down at the first step whose WIDTH fits. Numbers: wp/i18n/numbers.py (the minus sign).
   Tests: storage/test_p67a.py, ui/test_p67b.py, ui/test_p67d.py.
+- Package 69 (the item tabs): «Инвентарь» (tab_gear.py: the money and food lines, only the buttons that fit the row),
+  «Разгрузка» (tab_pouch.py: −1 / +1 / set, the checkbox of the row), «Кукла» (tab_doll.py: slot tiles with line pictures
+  from data/slot_icons.json, the figure on a wide tab, the grid on a narrow one, a click opens the list of fitting
+  items), «База» (tab_base.py: the counter opens the purchase dialog); the dialogs in item_dialogs.py. The comfort tube
+  draws the part above its maximum like temporary HP (tube_logic.above_max, resources.json overflow_strip).
+  Tests: ui/test_p69.py (shots tab_inventory / tab_pouch / tab_doll / tab_base, dark and light).
