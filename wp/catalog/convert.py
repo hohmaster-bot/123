@@ -5,6 +5,7 @@ from wp.core import resource_types as rt
 from wp.core.damage import Pool
 from wp.core.effects import Effect, OneShot, Status
 from wp.model.character import Item
+from wp.model.items import BASE_KIND
 
 ITEM_FIELDS = ("kind", "hands", "slot", "weight_l", "quantity", "consumable", "activation_day", "activation_decade",
                "on_use_status", "qualification_n", "base_slot_cost", "hp", "durability", "ilvl", "base_buff",
@@ -19,6 +20,8 @@ def effect(d):
 
 def item_from_entry(entry, iid):
     fields = {k: entry[k] for k in ITEM_FIELDS if k in entry}
+    if fields.get("kind") == BASE_KIND:            # package 70: the old kind of a base buff = immaterial
+        fields.update(kind="", base_buff=True)
     if fields.get("base_buff"):        # package 45 (owner Q330): a base buff is taken straight to the base
         fields["carried"] = False
     if entry.get("tags"):              # package 52: the tag tower of the tower base items (tagged_base_slots)

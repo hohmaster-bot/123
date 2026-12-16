@@ -9,10 +9,10 @@ AB = "wp/catalog/data/class_abilities/core.json"
 
 ENTRIES = [
     # ------------------------------------------------------------ P1 Q330: a base buff is not equipment
-    dict(id="p45-q330-equip", file="wp/commands/item_cmds.py", old="    if itm.base_item(it):              # package 69", new="    if False:  #",
+    dict(id="p45-q330-equip", file="wp/commands/item_cmds.py", old="    if itm.immaterial(it):             # package 70 A", new="    if False:  #",
          suites=M1, rule="Q330: a base buff is never worn or held"),
     # p45-q330-base is gone (package 69): two rules keep a base item at the base now (the slot rule and "carried"), one break
-    # cannot show; the slot rule has its own entries: p69-no-slot, p69-base-leaves, p69-laid
+    # cannot show; package 70 has its own entries: p70-immaterial-place, p69-base-leaves
     # ------------------------------------------------------------ P1 Q105: professionalism at most <level> times
     dict(id="p45-q105-limit", file=PC, old="    if ch.professionalism + 1 > ch.level:\n",
          new="    if ch.professionalism + 1 > ch.level + 1:\n", suites=M1,

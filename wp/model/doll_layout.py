@@ -86,6 +86,6 @@ def view(ch, profile=None, which="body", background=None):
 
 def unseen(ch):
     """Package 67 (Q477): the ids of the worn items that no entry of the doll shows (no slot, or two in one slot). Must be
-    empty: an item without a slot is a bonus of the base, it is not worn."""
+    empty: an item without a slot is not worn."""
     shown = set(contents(ch)[0].values())
     return tuple(it.iid for it in ch.items if itm.on_doll(it) and it.iid not in shown)

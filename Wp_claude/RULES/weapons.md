@@ -53,7 +53,7 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
   bonuses work only on the unarmed attack [OWNER, Q18].
 - Group "Basic/simple" is special: no qualification, no maneuvers or special abilities, it cannot be trained; attacks
   with these weapons take no -4/-2 qualification penalty.
-- Weapon card fields (owner's table): name, price (gp/sp), damage small and medium (dice), crit (range and multiplier),
+- Weapon card fields (owner's table): name, price (a plain number, package 70), damage small and medium (dice), crit (range and multiplier),
   range, weight (stored in L), type (P/S/B), qualification (e.g. "Skilled", "Specialist 2"), finesse, hands (1H/2H),
   hardness (HD), item HP, list of groups. A value "Vary." is allowed: the field stays empty and is marked variable.
   Ammunition (bolts) are separate items with a piece counter.

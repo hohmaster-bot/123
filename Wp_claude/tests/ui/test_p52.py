@@ -91,13 +91,11 @@ def _inventory():
     inv.press("new_item")                  # package 58 (GP22): the short form "Dobavit' predmet"
     form = type(w.item_dialog).__name__ if getattr(w, "item_dialog", None) is not None else ""
     w.item_dialog.name.setText("Fonar'")
-    w.item_dialog.slot.setCurrentIndex(w.item_dialog.slot.findData("belt"))     # package 69: no slot = a base item
+    w.item_dialog.slot.setCurrentIndex(w.item_dialog.slot.findData("belt"))     # it can be worn there
     w.item_dialog.accept()
     own = s.character.items[-1]
     inv.refresh(s)
-    inv.select(row_of(inv, "healing_potion"))
-    inv.press("to_pouch")
-    unload = page(w, "pouch")              # package 69: the unload is a tab of its own
+    unload = page(w, "pouch")              # package 70: a thing with a quantity goes into the unload by itself
     pouch = (gv.place(s.character.item("healing_potion")), unload.summary.text().count(ru("gear.pouch_counter", used=3,
                                                                                          max=10)))
     inv = page(w, "inventory")
@@ -197,15 +195,15 @@ def _base_tower():
     class_text = c.summary.text()
     b = page(w, "base")
     b.select(0)
-    b.press("take")                        # package 69 (owner Q482): a base item never leaves the base, no such button
-    return (it.kind, b.buttons["take"].isVisibleTo(b), it.tags, ru("gear.base_slots", used=1, max=9) in text,
+    b.press("take")                        # package 70: an immaterial item never leaves the base, no such button
+    return (it.base_buff, b.buttons["take"].isVisibleTo(b), it.tags, ru("gear.base_slots", used=1, max=9) in text,
             ru("gear.tower_counter", used=1, max=4) in text, ru("gear.tower_counter", used=1, max=4) in class_text,
             gv.place(s.character.item(it.iid)))
 
 
 # base 5 + tower 4 = 9 slots; the new tower item takes 1: "1 of 9", the tower "1 of 4" on Base and Class; taken away
 S.case("base-tower", "a base item by hand into the tower slots; X of Y on Base and Class; it stays there",
-       ("base", False, ("tower",), True, True, True, "base"))(_base_tower)
+       (True, False, ("tower",), True, True, True, "base"))(_base_tower)
 
 
 def _training_search():
@@ -270,7 +268,7 @@ def _shots():
     items = (Item("sword", "Mech", kind="weapon", hands=1, weight_l=20, in_hands=True, hand="right"),
              Item("ring", "Kolco", slot="fingers", equipped=True, requirements="Int 13"),
              Item("potion", "Zelye", consumable=True, quantity=3, weight_l=1, pouch=True),
-             Item("lab", "Laboratoriya (1)", kind="base", base_buff=True, carried=False, tags=("tower",)))
+             Item("lab", "Laboratoriya (1)", base_buff=True, carried=False, tags=("tower",)))
     s, w = started("shots", Character(**dict(ch.__dict__, items=items)))
     w.resize(1280, 800)
     w.show()

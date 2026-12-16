@@ -74,11 +74,13 @@ class Sweep(object):
         pour = PoolAction("pour", kind="transfer", source="mana", target="self", both_ways=True)
         ch = replace(ch, pools=ch.pools + (ResourcePool("scan_class", "class", 1, 0, where="class_tab", actions=(pour,)),))
         # package 69: a thing with durability (bag), a consumable with charges (unload), a ring on the doll
-        ch = replace(ch, items=ch.items + (
+        self.sample = (
             Item("scan_axe", "Axe", kind="weapon", hands=1, hp=5, durability=10, source="own"),
-            Item("scan_arrows", "Arrows", usage=Usage(charges_max=20, charges_current=3, recharge="manual"), pouch=True,
-                 source="own"),
-            Item("scan_ring", "Ring", slot="fingers", equipped=True), Item("scan_ring2", "Ring", slot="fingers")))
+            Item("scan_arrows", "Arrows", consumable=True, quantity=3, pouch=True, source="own"),
+            Item("scan_lamp", "Laboratory", base_buff=True, carried=False, consumable=True, quantity=2, source="own"),
+            Item("scan_wand", "Wand", usage=Usage(charges_max=5, charges_current=3, recharge="long_rest"), source="own"),
+            Item("scan_ring", "Ring", slot="fingers", equipped=True), Item("scan_ring2", "Ring", slot="fingers"))
+        ch = replace(ch, items=ch.items + self.sample)
         # shown only with such data: a reroll charge and a manual condition box (read by the sweep, never saved)
         st = ch.statuses[0]
         cond = Effect(target="ac", value=1, condition="manual:" + st.name)
@@ -274,13 +276,18 @@ class Sweep(object):
         self.items()
 
     def items(self):
-        """Package 69: the durability and charges windows, the menus of a filled slot and of an own unarmed version."""
+        """Package 69: the durability and charges windows, the menus of a filled slot and of an own unarmed version. The
+        buttons pressed before may have removed the sample items: they are put back."""
+        ch = self.session.character
+        have = {i.iid for i in ch.items}
+        self.session.character = replace(ch, items=ch.items + tuple(i for i in self.sample if i.iid not in have))
+        self.win.character_changed()
         pages = self.win.blocks["combat"]
         for tab in ("inventory", "doll"):
             self.win.blocks["tabs"].select(tab)
             pump()
         bag, doll = pages.pages["inventory"], pages.pages["doll"]
-        for key, iid in (("durability", "scan_axe"), ("set_charges", "scan_arrows"), ("card", "scan_axe")):
+        for key, iid in (("durability", "scan_axe"), ("set_charges", "scan_arrows"), ("set_charges", "scan_wand"), ("card", "scan_axe")):
             before = set(tops())
             bag.item_act(key, bag.item_of(iid))
             pump(1)

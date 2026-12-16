@@ -69,11 +69,8 @@ def set_slots(ch, circle=0, value=0):
 def _worn(ch, it, hp, n):
     if itm.tracked(it):
         it = itm.with_hp(it, max(0, itm.hp_current(it, dv.picks(ch, it)) - hp))
-    if it.usage is not None and it.usage.charges_max > 0:
-        return replace(it, usage=replace(it.usage, charges_current=max(0, it.usage.charges_current - n)))
-    if itm.expendable(it):
-        return replace(it, quantity=max(0, it.quantity - n))
-    return it
+    c = itm.counter_of(it)
+    return it if c is None else itm.with_counter(it, max(0, c[0] - n))
 
 
 @command

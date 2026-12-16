@@ -1,6 +1,7 @@
-"""Break registry: package 69 (the item tabs, RULES/items_tabs.md): no slot = a base item, weight or base slots, charges and
+"""Break registry: package 69 (the item tabs, RULES/items_tabs.md): weight or base slots, the number of a thing and
 the delete-at-0 checkbox, money, food, the doll, unarmed versions, favourites, comfort above the maximum, kept data."""
 M, U = ("model/test_pkg69a.py",), ("ui/test_p69.py",)
+M70, U70 = ("model/test_pkg70a.py",), ("ui/test_p70a.py",)
 ITM, GV, LOAD = "wp/model/items.py", "wp/model/gear_view.py", "wp/model/load_view.py"
 TAB, CC, IC = "wp/commands/item_tab_cmds.py", "wp/commands/container_cmds.py", "wp/commands/item_cmds.py"
 TAKE, MONEY, NUM = "wp/commands/catalog_take_cmds.py", "wp/model/money.py", "wp/model/sheet_numbers.py"
@@ -8,27 +9,19 @@ GEAR, POUCH, DOLL, BASE = "wp/ui/tab_gear.py", "wp/ui/tab_pouch.py", "wp/ui/tab_
 GL, DLG, FAV = "wp/ui/gear_logic.py", "wp/ui/item_dialogs.py", "wp/app/favorite_names.py"
 
 ENTRIES = [
-    # ------------------------------------------------------------ Q482: no slot = a base item
-    dict(id="p69-no-slot", file=ITM, old="it.kind == BASE_KIND or not slot_of(it))", new="it.kind == BASE_KIND)", suites=M + U,
-         rule="Q482: an item without a slot is a base item"),
-    dict(id="p69-worn-old-file", file=ITM, old="    return it.equipped and not base_item(it)", new="    return it.equipped", suites=M,
-         rule="Q482: a base item is never worn, whatever an old file says"),
-    dict(id="p69-base-wear", file=IC, old="    if itm.base_item(it):              # package 69", new="    if False:  #", suites=M,
-         rule="Q482: no Equip for a base item"),
-    dict(id="p69-base-leaves", file=CC, old="    if place != gv.BASE and itm.base_item(it):", new="    if False:", suites=M,
-         rule="part D: a base item cannot be moved out of the base"),
-    dict(id="p69-base-buffs", file=NUM, old="    return [it for it in at_base(ch) if itm.base_item(it)]", new="    return []", suites=M + U,
-         rule="part D: the base items give their bonuses (bafy bazy)"),
-    dict(id="p69-stored-bonus", file=NUM, old="    return [it for it in at_base(ch) if itm.base_item(it)]", new="    return at_base(ch)",
+    # ------------------------------------------------------------ the base buffs, the slots (package 70: breaks/pkg70.py)
+    dict(id="p69-base-wear", file=IC, old="    if itm.immaterial(it):             # package 70 A", new="    if False:  #", suites=M70,
+         rule="no Equip for an immaterial item"),
+    dict(id="p69-base-leaves", file=CC, old="    if place != gv.BASE and itm.immaterial(it):", new="    if False:", suites=M70,
+         rule="package 70 A: an immaterial item cannot be moved out of the base"),
+    dict(id="p69-stored-bonus", file=NUM, old="    return [it for it in at_base(ch) if itm.immaterial(it)]", new="    return at_base(ch)",
          suites=M, rule="part D: any other item at the base gives nothing"),
-    dict(id="p69-laid", file=CC, old="    return replace(it, carried=False, pouch=False), [\"base_item_at_base\"]", new="    return it, []",
-         suites=M, rule="Q482: the player is told that the new thing went to the base"),
     dict(id="p69-slot-hands", file=ITM, old="        return HANDS_SLOT\n", new="        return \"\"\n", suites=M + U,
          rule="items_tabs.md: a weapon belongs to the hands"),
     dict(id="p69-slot-armor", file=ITM, old="    return ARMOR_SLOT if it.armor > 0 else \"\"", new="    return \"\"", suites=M,
          rule="items_tabs.md: an armor belongs to the armor slot"),
-    dict(id="p69-no-take", file=GL, old="    if not base:\n        out |= {\"to_base\"}", new="    if True:\n        out |= {\"to_base\"}", suites=U,
-         rule="Q482: no Take to bag for a base item"),
+    dict(id="p69-no-take", file=GL, old="    if not fixed:\n        out |= {\"to_base\"}", new="    if True:\n        out |= {\"to_base\"}", suites=U + U70,
+         rule="package 70 A: no Take for an immaterial item"),
     # ------------------------------------------------------------ D: weight or base slots
     dict(id="p69-base-weight", file=LOAD, old="               if not itm.at_base(it) and not (", new="               if not (", suites=M + U,
          rule="part D: at the base the weight does not count"),
@@ -44,14 +37,12 @@ ENTRIES = [
     dict(id="p69-charges-below", file=TAB, old="    if cur + int(delta) < 0:", new="    if False:", suites=M, rule="part B: not below 0"),
     dict(id="p69-auto-delete", file="wp/commands/base.py", old="    result = item_tab_cmds.delete_empty(result) ", new="    pass ", suites=M + U,
          rule="part B: with the checkbox the item is deleted at 0"),
-    dict(id="p69-no-auto-delete", file=TAB, old="    return it.delete_when_empty and c is not None and c[0] <= 0",
-         new="    return c is not None and c[0] <= 0", suites=M + U, rule="part B: without the checkbox it stays at 0"),
+    dict(id="p69-no-auto-delete", file=TAB, old="    return it.delete_when_empty and itm.spent(it)",
+         new="    return itm.spent(it)", suites=M + U, rule="part B: without the checkbox it stays at 0"),
     dict(id="p69-default-off", file="wp/model/character.py", old="    delete_when_empty: bool = False", new="    delete_when_empty: bool = True",
          suites=M + U, rule="part B: the checkbox is off by default"),
-    dict(id="p69-spent-charges", file=ITM, old="it.usage.recharge == USED_UP and it.usage.charges_current <= 0)", new="False)", suites=M + U,
-         rule="part B: arrows at 0 charges are spent (grey, weight 0)"),
-    dict(id="p69-use-charges", file=IC, old="    if itm.charged(it):\n        from wp.commands import usage_cmds",
-         new="    if False:\n        from wp.commands import usage_cmds", suites=M, rule="part B: Use takes a charge, not a piece"),
+    dict(id="p69-use-cooldown", file=IC, old="        if cool > 0:\n            raise CommandError(\"%s is on cooldown", new="        if False:\n            raise CommandError(\"%s is on cooldown",
+         suites=M, rule="gear.md Charges and cooldown: no use while the cooldown of the thing runs"),
     dict(id="p69-grey", file=GEAR, old="                    self.table.item(r, c).setForeground(QColor(colors[\"muted\"]))", new="                    pass",
          suites=U, rule="part B: the empty item is grey"),
     dict(id="p69-tick", file=POUCH, old="iid=self.rows[cell.row()][0], on=cell.checkState() == Qt.Checked)", new="iid=self.rows[cell.row()][0], on=False)",
@@ -59,14 +50,14 @@ ENTRIES = [
     dict(id="p69-plus", file=GEAR, old="\"plus\": (\"change_item_charges\", {\"delta\": 1})", new="\"plus\": (\"change_item_charges\", {\"delta\": -1})",
          suites=U, rule="part B: the button +1"),
     # ------------------------------------------------------------ A: money, food, durability
-    dict(id="p69-buy-price", file=TAKE, old="    new = replace(new, money=ch.money - silver)", new="    new = replace(new, money=ch.money)", suites=M + U,
+    dict(id="p69-buy-price", file=TAKE, old="    new = replace(new, coins=ch.coins - cost)", new="    new = replace(new, coins=ch.coins)", suites=M + U,
          rule="part A: a purchase takes the price of the card"),
-    dict(id="p69-no-price", file=TAKE, old="    if silver is None:", new="    if False:", suites=M, rule="part A: no price = no purchase for money"),
-    dict(id="p69-money-negative", file=TAKE, old="[\"money_negative\"] if new.money < 0 else []", new="[]", suites=M,
+    dict(id="p69-no-price", file=TAKE, old="    if cost is None:\n        raise CommandError(\"%s has no price in money",
+         new="    if False:\n        raise CommandError(\"%s has no price in money", suites=M, rule="part A: no price = no purchase for money"),
+    dict(id="p69-money-negative", file=TAKE, old="[\"money_negative\"] if new.coins < 0 else []", new="[]", suites=M,
          rule="part A: negative money warns"),
     dict(id="p69-money-typed", file=TAB, old="{\"warnings\": [\"money_negative\"]} if value < 0 else {}", new="{}", suites=M + U,
          rule="part A: typed negative money warns, never blocks"),
-    dict(id="p69-gold", file=MONEY, old="if m.group(\"unit\").lower() == \"gp\" else 1)", new="if False else 1)", suites=M, rule="1 gold = 10 silver"),
     dict(id="p69-food-load", file=LOAD, old="    return max(0, ch.food_count) * max(0, ch.food_weight_l)", new="    return max(0, ch.food_weight_l)",
          suites=M + U, rule="part A: load += count x the weight of one piece"),
     dict(id="p69-food-bag", file=LOAD, old="        0 if ch.ignore_bag_weight else food_weight_l(ch))", new="        food_weight_l(ch))", suites=M + U,

@@ -53,9 +53,9 @@ def at_base(ch):
 
 
 def base_buffs(ch):
-    """Items at the base that give their bonuses there (package 44, Q117; package 69, Q482 final): a base item = an
-    item without a slot (items.base_item); every other item is only stored at the base and gives nothing."""
-    return [it for it in at_base(ch) if itm.base_item(it)]
+    """Items at the base that give their bonuses there (package 44, Q117; package 70 A): only the immaterial ones
+    (items.immaterial), while their quantity lasts; every other item is only stored at the base and gives nothing."""
+    return [it for it in at_base(ch) if itm.immaterial(it)]
 
 
 def base_used(ch):

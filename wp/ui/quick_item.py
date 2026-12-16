@@ -2,11 +2,11 @@
 that adds an own item at once (the command add_own_item), without the catalog editor; the full item form stays (the
 row button "Izmenit' svoj" and the catalog). Place: the bag, the unload ("Razgruzka": consumables, 10 L by default,
 RULES/gear.md "Belt (unload)"; over it the command warns) or the base. Slot: a doll slot (the item can be put on there
-later); "" = none: a base item (package 69, RULES/items_tabs.md: it goes to the base at once; made for the unload it is
-a consumable). Charges: arrows 20, a scroll 1 or 3 (0 = counted by pieces). Non-blocking like wp/ui/dialogs.py:
-in tests (window.quiet) the dialog is built, not shown; the test fills the fields and calls accept().
+later); "" = none: an ordinary thing of the bag. Package 70: "Raskhoduetsya" = the quantity is used up (the thing goes into
+the unload); charges with the moment they come back at; "Nematerial'nyj" = a base buff: no weight, no slot, at the
+base. Non-blocking like wp/ui/dialogs.py: in tests (window.quiet) the dialog is built, not shown; the test fills the fields and calls accept().
 """
-from PySide6.QtWidgets import QComboBox, QLabel, QLineEdit, QSpinBox
+from PySide6.QtWidgets import QCheckBox, QComboBox, QLabel, QLineEdit, QSpinBox
 
 from wp.app import gear_data as gd
 from wp.ui.dialogs import _Base
@@ -27,10 +27,21 @@ class QuickItemDialog(_Base):
         self.quantity = QSpinBox()
         self.quantity.setRange(1, WEIGHT_MAX)
         self.form.addRow(tr("gear.quick.quantity"), self.quantity)
+        self.consumable, self.immaterial = QCheckBox(tr("gear.quick.consumable")), QCheckBox(tr("gear.quick.immaterial"))
+        self.consumable.setToolTip(tr("gear.quick.consumable_hint"))
+        self.immaterial.setToolTip(tr("gear.quick.immaterial_hint"))
+        self.consumable.setChecked(place == gd.POUCH)
+        self.form.addRow("", self.consumable)
+        self.form.addRow("", self.immaterial)
         self.charges = QSpinBox()
         self.charges.setRange(0, WEIGHT_MAX)
         self.charges.setToolTip(tr("gear.quick.charges_hint"))
         self.form.addRow(tr("gear.quick.charges"), self.charges)
+        self.recharge = QComboBox()
+        for r in gd.RECHARGES:
+            self.recharge.addItem(tr("choice.usage.recharge." + r), r)
+        self.recharge.setCurrentIndex(self.recharge.findData(gd.BY_HAND))
+        self.form.addRow(tr("gear.quick.recharge"), self.recharge)
         self.place = QComboBox()
         for p in PLACES:
             self.place.addItem(tr("gear.place." + p), p)
@@ -42,7 +53,7 @@ class QuickItemDialog(_Base):
             if sid:
                 self.slot.addItem(tr("slot." + sid), sid)
         self.form.addRow(tr("gear.quick.slot"), self.slot)
-        self.where = QLabel()              # where the thing will lie: no slot = the base
+        self.where = QLabel()              # where the thing will lie
         self.where.setObjectName("muted")
         self.where.setWordWrap(True)
         self.form.addRow(self.where)
@@ -50,18 +61,26 @@ class QuickItemDialog(_Base):
         for box in (self.place, self.slot):
             box.currentIndexChanged.connect(lambda _=0: self.hint())
         self.charges.valueChanged.connect(lambda _=0: self.hint())
+        for box in (self.consumable, self.immaterial):
+            box.toggled.connect(lambda _=False: self.hint())
         self.hint()
         self.setup_size(parent, "quick_item")
 
     def hint(self):
-        loose = not self.slot.currentData() and self.place.currentData() == gd.BAG
-        key = "consumable" if loose and self.charges.value() else "base" if loose else ""
+        base = self.immaterial.isChecked()
+        for w in (self.weight, self.place, self.slot):
+            w.setEnabled(not base)
+        self.recharge.setEnabled(self.charges.value() > 0)
+        used_up = self.consumable.isChecked() and self.place.currentData() == gd.BAG
+        key = "base" if base else "consumable" if used_up else ""
         self.where.setText(self.tr_("gear.quick.goes_" + key) if key else "")
 
     def values(self):
         return {"name": self.name.text().strip(), "weight_l": int(self.weight.value()),
                 "quantity": int(self.quantity.value()), "place": self.place.currentData(),
-                "slot": self.slot.currentData() or "", "charges": int(self.charges.value())}
+                "slot": self.slot.currentData() or "", "charges": int(self.charges.value()),
+                "recharge": self.recharge.currentData(), "consumable": self.consumable.isChecked(),
+                "immaterial": self.immaterial.isChecked()}
 
 
 def open_quick_item(page, place=gd.BAG):

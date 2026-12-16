@@ -1755,7 +1755,7 @@
   {
    "id": "popup:doll/*",
    "area": "popup:doll",
-   "label": "Снять: Axe",
+   "label": "Снять: Палка",
    "kind": "menu",
    "owner": "QMenu",
    "file": "",
@@ -1780,6 +1780,18 @@
    "id": "popup:doll/В другую руку",
    "area": "popup:doll",
    "label": "В другую руку",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
+  },
+  {
+   "id": "popup:doll/Заменить на",
+   "area": "popup:doll",
+   "label": "Заменить на",
    "kind": "menu",
    "owner": "QMenu",
    "file": "",
@@ -2427,7 +2439,7 @@
   {
    "id": "tab:base/BasePage.buttons.new_base_item",
    "area": "tab:base",
-   "label": "Новый предмет базы",
+   "label": "Новый нематериальный",
    "kind": "button",
    "owner": "BasePage",
    "file": "wp/ui/tab_base.py",
@@ -2475,7 +2487,7 @@
   {
    "id": "tab:base/BasePage.buttons.set_charges",
    "area": "tab:base",
-   "label": "Задать заряды",
+   "label": "Задать",
    "kind": "button",
    "owner": "BasePage",
    "file": "wp/ui/tab_base.py",
@@ -2487,7 +2499,7 @@
   {
    "id": "tab:base/BasePage.buttons.take",
    "area": "tab:base",
-   "label": "Забрать в вещмешок",
+   "label": "Забрать с базы",
    "kind": "button",
    "owner": "BasePage",
    "file": "wp/ui/tab_base.py",
@@ -2547,7 +2559,7 @@
   {
    "id": "tab:base/BasePage.table",
    "area": "tab:base",
-   "label": "Имя, Слоты базы, Бонус базы, Эффекты, Заряды, Состояние",
+   "label": "Имя, Слоты базы, Бонус базы, Эффекты, Кол-во / заряды, Состо",
    "kind": "table",
    "owner": "BasePage",
    "file": "wp/ui/tab_base.py",
@@ -2643,7 +2655,7 @@
   {
    "id": "tab:class/ClassPage.table",
    "area": "tab:class",
-   "label": "Имя, Вид, Заряды",
+   "label": "Имя, Вид, Кол-во / заряды",
    "kind": "table",
    "owner": "ClassPage",
    "file": "wp/ui/tab_class.py",
@@ -3147,7 +3159,7 @@
   {
    "id": "tab:doll/DollPage.tiles.right_hand",
    "area": "tab:doll",
-   "label": "Источник: свой предметГде: В руках",
+   "label": "Источник: не указанГде: В руках",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -3363,7 +3375,7 @@
   {
    "id": "tab:feats/FeatsPage.table",
    "area": "tab:feats",
-   "label": "Имя, Заряды, Перезарядка",
+   "label": "Имя, Кол-во / заряды, Перезарядка",
    "kind": "table",
    "owner": "FeatsPage",
    "file": "wp/ui/tab_pages2.py",
@@ -3459,7 +3471,7 @@
   {
    "id": "tab:injuries/InjuriesPage.table",
    "area": "tab:injuries",
-   "label": "Имя, Тяжесть, Порог лечения, Навсегда, Заряды",
+   "label": "Имя, Тяжесть, Порог лечения, Навсегда, Кол-во / заряды",
    "kind": "table",
    "owner": "InjuriesPage",
    "file": "wp/ui/tab_pages.py",
@@ -3651,7 +3663,7 @@
   {
    "id": "tab:inventory/InventoryPage.buttons.set_charges",
    "area": "tab:inventory",
-   "label": "Задать заряды",
+   "label": "Задать",
    "kind": "button",
    "owner": "InventoryPage",
    "file": "wp/ui/tab_gear.py",
@@ -3723,7 +3735,7 @@
   {
    "id": "tab:inventory/InventoryPage.table",
    "area": "tab:inventory",
-   "label": "Имя, Эффекты, Вес L, Заряды, Прочность, Состояние",
+   "label": "Имя, Эффекты, Вес L, Кол-во / заряды, Прочность, Состояние",
    "kind": "table",
    "owner": "InventoryPage",
    "file": "wp/ui/tab_gear.py",
@@ -3747,7 +3759,7 @@
   {
    "id": "tab:inventory/MoneyFood.money",
    "area": "tab:inventory",
-   "label": "Золото: впишите любое число, можно с долями. N золотой = N с",
+   "label": "Деньги одним числом, без монет разных видов. Впишите любое ц",
    "kind": "text",
    "owner": "MoneyFood",
    "file": "wp/ui/item_dialogs.py",
@@ -4095,7 +4107,7 @@
   {
    "id": "tab:pouch/PouchPage.buttons.set_charges",
    "area": "tab:pouch",
-   "label": "Задать заряды",
+   "label": "Задать",
    "kind": "button",
    "owner": "PouchPage",
    "file": "wp/ui/tab_pouch.py",
@@ -4143,7 +4155,7 @@
   {
    "id": "tab:pouch/PouchPage.table",
    "area": "tab:pouch",
-   "label": "Имя, Заряды, Удалять, когда закончится, Вес L, Эффекты",
+   "label": "Имя, Кол-во / заряды, Удалять, когда закончится, Вес L, Эффе",
    "kind": "table",
    "owner": "PouchPage",
    "file": "wp/ui/tab_pouch.py",
@@ -5605,6 +5617,18 @@
    "note": "Форма записи"
   },
   {
+   "id": "window:FormDialog:items/TableField.list[*]",
+   "area": "window:FormDialog:items",
+   "label": "short_rest / long_rest / combat_start",
+   "kind": "list",
+   "owner": "TableField",
+   "file": "wp/ui/form_table.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
    "id": "window:FormDialog:items/TableField.remove_button",
    "area": "window:FormDialog:items",
    "label": "- строка",
@@ -5977,6 +6001,18 @@
    "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
   },
   {
+   "id": "window:ItemCard/ItemCard.buttons.hands",
+   "area": "window:ItemCard",
+   "label": "В руки",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
    "id": "window:ItemCard/ItemCard.buttons.no_picture",
    "area": "window:ItemCard",
    "label": "Убрать картинку",
@@ -6004,6 +6040,18 @@
    "id": "window:ItemCard/ItemCard.buttons.picture",
    "area": "window:ItemCard",
    "label": "Своя картинка...",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
+   "id": "window:ItemCard/ItemCard.buttons.to_base",
+   "area": "window:ItemCard",
+   "label": "На базу",
    "kind": "button",
    "owner": "ItemCard",
    "file": "wp/ui/item_dialogs.py",
@@ -7717,6 +7765,30 @@
    "note": "Вкладки «Инвентарь» и «Разгрузка»"
   },
   {
+   "id": "window:QuickItemDialog/QuickItemDialog.consumable",
+   "area": "window:QuickItemDialog",
+   "label": "Расходуется",
+   "kind": "check",
+   "owner": "QuickItemDialog",
+   "file": "wp/ui/quick_item.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладки «Инвентарь» и «Разгрузка»"
+  },
+  {
+   "id": "window:QuickItemDialog/QuickItemDialog.immaterial",
+   "area": "window:QuickItemDialog",
+   "label": "Нематериальный",
+   "kind": "check",
+   "owner": "QuickItemDialog",
+   "file": "wp/ui/quick_item.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладки «Инвентарь» и «Разгрузка»"
+  },
+  {
    "id": "window:QuickItemDialog/QuickItemDialog.name",
    "area": "window:QuickItemDialog",
    "label": "Название",
@@ -7745,6 +7817,18 @@
    "area": "window:QuickItemDialog",
    "label": "Количество",
    "kind": "number",
+   "owner": "QuickItemDialog",
+   "file": "wp/ui/quick_item.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладки «Инвентарь» и «Разгрузка»"
+  },
+  {
+   "id": "window:QuickItemDialog/QuickItemDialog.recharge",
+   "area": "window:QuickItemDialog",
+   "label": "Заряды возвращает",
+   "kind": "list",
    "owner": "QuickItemDialog",
    "file": "wp/ui/quick_item.py",
    "frequency": "rare",
@@ -9438,6 +9522,7 @@
   {
    "id": "set_delete_when_empty",
    "files": [
+    "wp/ui/tab_gear.py",
     "wp/ui/tab_pouch.py"
    ],
    "frequency": "rare",

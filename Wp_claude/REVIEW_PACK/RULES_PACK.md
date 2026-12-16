@@ -122,7 +122,7 @@ Each file: rules, then numeric examples (use them as tests).
 | classes_magic.md | class editor tabs, mana/slots restore |
 | classes.md | the classes catalog: class entries, class abilities, level packs, choice groups (package 45; sources classes_src/) |
 | resources.md | HP, temp HP, balance, pain, trauma points, spirit, mana, overload, comfort, class resources, zero initiative, buffs |
-| items_tabs.md | the tabs Inventory, Unload, Doll, Base: the slot rule (no slot = base item), charges, money, food (package 69) |
+| items_tabs.md | the tabs Inventory, Unload, Doll, Base: where an item lives (the bag, «Нематериальный» at the base), quantity or charges, money, food (packages 69, 70) |
 | gear.md | doll, hands, belt, bag, weight/load, base, armor, qualification, item codes |
 | progression.md | level up, training, weapon mastery, spell mastery |
 | skills.md | skill categories and costs |
@@ -938,7 +938,7 @@ Terms: BP (БП) = pain threshold, a resource shown "cur of max" (e.g. 4/4). Bal
 | Mana | "restore mana by regen" (free once, then 1 BP) | all | - | - | per_tick_restore of statuses | - | restore_mana |
 | Spirit | "restore all spirit" (2 BP) | all | - | - | per_tick_restore of statuses | - | restore, set_value |
 | Pools | restore "short_rest" | restore "long_rest" and "short_rest" | restore "combat_start" | - | per-round payments, per_tick_restore | - | restore_pool, edit_pool |
-| Usage charges | recharge "short_rest" | "long_rest" and "short_rest" | "combat_start" | "combat_end" (master picks) | cooldowns -1 | - | restore_charges, set_charges |
+| Usage charges | recharge "short_rest" | "long_rest" and "short_rest" | "combat_start" | "combat_end" (master picks) | cooldowns -1 | "cycle_end" (package 70) | restore_charges, set_charges |
 | Status charges | follow the source; option "restore charges" (2 BP) | follow the source (Q108) | follow the source | follow the source | per-round payment | - | set_charges, restore_charges |
 | Reactions | - | - | - | to max | to max | - | restore_reactions |
 | Stats (damage) | "restore 1 stat" (1 BP) | all (not permanent damage) | - | - | - | - | edit |
@@ -1633,21 +1633,23 @@ Mechanism: ARCH/mechanisms.md#rule-switches.
 
 ## File: items_tabs.md
 
-### Item tabs: Inventory, Unload, Doll, Base; money and food [OWNER, package 69]
+### Item tabs: Inventory, Unload, Doll, Base; money and food [OWNER, packages 69, 70]
 
 Mechanism: ARCH/mechanisms.md#item-places. Weight, item HP, activation: gear.md; the list of slots: doll.md.
 Window: UI/TABS_INVENTORY.md.
 
-#### The slot decides where an item lives [OWNER, package 69, Q482 final]
-- Owner: "An item WITHOUT a slot IS A BASE ITEM. It lives in «База», gives its bonuses as base buffs («бафы с базы»),
-  takes base slots and can never be worn." No «Надеть» for it, no place on the doll, it never leaves the base.
+#### Where an item lives [OWNER, package 70: the correction, replaces Q482 of package 69]
+- An item WITHOUT a slot is an ORDINARY item: it lives in the bag («Инвентарь»); it may be put on «База» and taken back. It
+  cannot be worn: there is no place for it on the doll.
+- The checkbox «Нематериальный» on the item = a base buff: weight 0, it MUST be on «База», cannot be moved out, cannot be
+  worn. ONLY these items give bonuses from the base; any other item on the base is only stored and gives nothing.
+- «База» is just a second bag from which some things (the «Нематериальный» ones) cannot be taken.
 - The slot is read from the card (derived, nothing is rewritten in a file): the typed slot; else the hands (a weapon, a
-  shield, anything that needs hands), the armor slot (an armor bonus), the unload (a consumable). Nothing of this = no slot.
+  shield, anything that needs hands), the armor slot (an armor bonus), the unload (a thing with a quantity). Nothing = no slot.
 - Every item has a place: bag, unload, doll, hands or base. Unarmed combat is in none of them (below).
-- An old file: an item without a slot stands at the base, whatever the file says about wearing it; give it a slot in its
-  form and it can be worn again.
-- Tests: a ring without a slot: place base, refused to wear and to move to the bag, +1 AC counts from the base; the same
-  ring with the slot "fingers": in the bag it gives nothing, worn +1.
+- Tests: a ring without a slot: place bag, refused to wear, moves bag <-> base, +1 AC counts nowhere; the same ring
+  «Нематериальный»: place base, weight 0, refused to wear and to move, +1 AC counts; a ring with the slot "fingers": in the
+  bag it gives nothing, worn +1.
 
 #### Bag («Инвентарь»)
 - Everything that is not worn. Shown: picture, readable name, effects in words, weight, charges, durability, state; only
@@ -1661,15 +1663,27 @@ Window: UI/TABS_INVENTORY.md.
 - Worn in another slot than its own: the card keeps its own slot (Item.worn_slot remembers the chosen one).
 - Tests: a wand with 3 of 5 charges, 4 of 6 HP, a resource 1 of 2: worn, taken off, to the base, back: the same card.
 
+#### «Количество» or «Заряды» [OWNER, package 70; replaces "a consumable = charges" of package 69, closes Q491]
+- «Количество»: what is used up: arrows, potions, scrolls, bought things (the checkbox «Расходуется», Item.consumable, and
+  ammunition). It changes only by hand (-1 / +1 / «Задать»: bought more arrows, no maximum, not below 0) and by «Использовать» (-1).
+- At 0 the row turns grey and stays (weight 0). The checkbox «Удалять, когда закончится» (per item, off by default) exists
+  ONLY for things with a quantity: at 0 the item is deleted by itself, in the SAME undo step (undo brings it back).
+- «Заряды»: abilities and items like a wand: now / maximum. Each has a moment when they come back, chosen in its form: «Конец боя»,
+  «Короткий отдых», «Длинный отдых», «Конец цикла», «Только вручную» (and «Начало боя», which the core already had:
+  rest.md "What is restored when"). Charges at 0 never delete anything.
+- A «Нематериальный» item may ALSO have a quantity (a base bonus with a finite supply): it stays on «База», never goes to
+  «Разгрузка», gives its bonus while the quantity is above 0; -1 / +1 / «Задать» / «Использовать» work there; at 0 it is grey and
+  gives nothing (or is deleted, with the checkbox).
+- A thing with both the mark «Расходуется» and charges in its form counts its quantity.
+- Tests: arrows 20 -> Use -> 19; 1 -> 0: still there, grey, weight 0; with the checkbox 1 -> 0: gone, one undo -> 1; a wand 1 of 3
+  -> 0: still there, the checkbox refused; its charges come back at each chosen moment and at no other; a base item +1 AC with a
+  quantity 1: 11; after Use 10, still on the base.
+
 #### Unload («Разгрузка»)
-- A consumable = an item with CHARGES that are used up (a scroll 1 or 3, arrows 20: "arrows are just an item with 20
-  charges"); a thing counted by pieces (3 potions) is the same with its quantity as the charges.
-- −1 / +1 / a typed number change only the charges: below 0 and above the maximum of the item are refused. «Использовать»
-  also starts the status of the use (gear.md "Consumables").
-- At 0 the item is grey, weighs 0 and stays until it is deleted by hand. The checkbox «Удалять, когда закончится» (per
-  item, off by default): at 0 it is deleted by itself, in the SAME undo step (undo brings the charge and the item back).
+- The material things with a quantity live here: a bought or new one goes here by itself; it may be moved to the bag or to
+  the base by hand (there it is only stored).
+- «Использовать» also starts the status of the use (gear.md "Consumables").
 - Capacity in litres: over it a warning (gear.md "Belt (unload)").
-- Tests: arrows 20 -> use -> 19; 1 -> 0: still there, spent, weight 0; with the checkbox 1 -> 0: gone, one undo -> 1.
 
 #### Doll («Кукла»)
 - Every slot has a picture of its TYPE; a worn item with a picture of its own shows that one. The pictures are simple
@@ -1686,24 +1700,31 @@ Window: UI/TABS_INVENTORY.md.
   counter opens the purchase of a base slot, the same window as on «Тренировка».
 - ANY item has the number «Слоты базы» (Item.base_slot_cost, 1 unless typed). It matters only while the item lies at the
   base: there only the slots count (no weight, no load); in the bag, on the doll and in the unload only the weight.
-- Only the base items (no slot) give bonuses at the base, and they cannot be moved to the bag. Any other item can be moved
-  there and back; there it is only stored and gives no bonuses.
+- Only the «Нематериальный» items give bonuses at the base, and they cannot be taken from it. Any other item can be moved there
+  and back; there it is only stored and gives no bonuses.
 - Tests: a chest 100 L with 2 base slots: bag -> load +100, base 0; at the base -> load +0, base 2. A sword with +1 attack at
-  the base: attack unchanged. A laboratory without a slot, skill +2: the skill has +2.
+  the base: attack unchanged. A «Нематериальный» laboratory, skill +2: the skill has +2.
 
-#### Money («Деньги») [OWNER, package 69; replaces "money is narrative", packages 17 and 42]
-- One number the player types and changes freely, in gold, parts allowed (stored in silver: 1 gold = 10 silver, constant
-  items.silver_per_gold, the number of the weapon cards "price in silver (1 gp = 10 sp)").
-- A catalog purchase takes the price of the card, if the card has one; without a price nothing can be bought for money
-  («Добавить» takes it for free). Below 0: a warning, never a block.
-- What the catalog has: weapons `price_sp` (silver), armor and shields `price` ("3 gp", "5 sp"). The first armor set writes
-  its prices as "15 pr.": which money it is, is not known (Q489): not bought, only added. Other items have no price field.
-- Tests: 25 gold, a dagger for 1 gold (10 silver) -> 24; 0 gold -> -1 and the warning; undo gives the money back and takes the item away.
+#### Money («Деньги») [OWNER, packages 69, 70; replaces "money is narrative", packages 17 and 42]
+- One plain whole number the player types and changes freely (Character.coins). No silver, no gold, nothing is converted.
+- [OWNER, package 70, closes Q489] "Prices are plain conditional units: "15" = 15, "15 пр." = 15." The number of the card is the
+  price, the word after it is not read ("3 gp" = 3, `price_sp` 10 = 10).
+- A catalog purchase takes the price of the card. Items without a price are loot: they can only be added for free
+  («Добавить»). Below 0: a warning, never a block.
+- Tests: 25, a dagger for 10 -> 15; 0 -> -10 and the warning; undo gives the money back and takes the item away.
 
 #### Food («Еда») [OWNER, package 69]
 - The number of pieces and the weight of ONE piece; load += pieces x weight. "Nothing more complex." The food lies in the
   bag: a dropped bag takes its weight away too.
-- Tests: 6 pieces of 2 L -> load +12; the bag dropped -> +0.
+- Tests: 6 pieces of 2 L -> load +12; the bag dropped -> +0. [OWNER, package 70, closes Q492: yes]
+
+#### Old files [OWNER, package 70: read, never rewritten on the disk by themselves]
+Code: wp/storage/read_compat.py. A file without the field `coins` is older than package 70. On reading:
+- an item that was a base buff before package 69 (the flag base_buff, the kind "base") = «Нематериальный»; an item without a slot
+  that was not one = an ordinary item of the bag;
+- a consumable with charges that do not come back (the flag, ammunition, "delete at 0", or in the unload) -> «Количество» = the
+  uses that are left; charges that came back on a rest stay «Заряды» with that moment; unclear cases: Q493;
+- the money: the number the window showed (12.5 -> 12).
 
 ## File: gear.md
 
@@ -1949,7 +1970,7 @@ Mechanism: ARCH/mechanisms.md#item-activation-tabs.
 - Item fields quantity (default 1) and consumable (bool). Weight counts unit weight * quantity (for every item).
 - Command use_consumable(item_id, n=1): quantity -n, refused below 0 (and for a non-consumable). At quantity 0 the item
   stays in the list, greyed (derived flag spent) and weighs 0; only remove_item deletes it. Items are never removed
-  automatically, except with the checkbox «Удалять, когда закончится» [OWNER, package 69] (items_tabs.md "Unload").
+  automatically, except with the checkbox «Удалять, когда закончится» [OWNER, packages 69, 70] (items_tabs.md "«Количество»").
 - Optional field on_use_status (a status id in the container): using the consumable activates that status; if the
   status cannot be activated (already active, no charge...) the whole use is refused (assumption Q87).
 - [OWNER, Q86] The older field count is removed; only quantity remains (old files: count is dropped on load; the
@@ -1961,7 +1982,7 @@ Mechanism: ARCH/mechanisms.md#item-activation-tabs.
 Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
 - Anything usable may have charges and a cooldown: an item (and its abilities), a status entry, a feat, an attack
   record, a maneuver. Optional fields (Usage): charges_max, charges_current, recharge ("short_rest" | "long_rest" |
-  "combat_start" | "combat_end" (package 17) | "manual"), cooldown_rounds, cooldown_current. A status keeps its existing charges (rest rules as
+  "combat_start" | "combat_end" (package 17) | "cycle_end" (package 70) | "manual"), cooldown_rounds, cooldown_current. A status keeps its existing charges (rest rules as
   before, Q97) and gets cooldown_rounds / cooldown_current.
 - Commands: spend_charge(owner_kind, owner_id, n=1) (refused below 0 or while cooldown_current > 0; with
   cooldown_rounds > 0 the spending starts the cooldown), set_charges, restore_charges.
@@ -1980,7 +2001,7 @@ Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
   slots and give permanent bonuses while they lie at the base (flag Item.base_buff, editable in the item form; the
   owner example "Strong" is one; package 45: not a shipped catalog item). Ordinary weapons, armor, activated items and slot items give NOTHING at the base;
   their bonuses act only while worn / held. An item gives either its normal bonuses or, when activated, its activated
-  bonuses. [OWNER, package 69, Q482 final] A base item = an item WITHOUT a slot (items_tabs.md); the flag alone also marks one. Tests: Strong at the base -> Str 12; a longsword
+  bonuses. [OWNER, package 70] The flag is the checkbox «Нематериальный» of the item (items_tabs.md): the only mark of a base buff. Tests: Strong at the base -> Str 12; a longsword
   with +1 attack at the base -> attack unchanged, held -> +1.
 
 #### Load display (package 30) [OWNER; closes Q197; the numbers do not change]
@@ -1998,11 +2019,11 @@ Mechanism: ARCH/mechanisms.md#containers-and-requirements.
   pouch_capacity add); over it or a non-consumable = a warning, never a block; its items are carried (they weigh).
   Tests: potions 3 x 2 L = 6 of 10; + a rope 5 L = 11 of 10, two warnings; a worn belt pouch_capacity +5 -> 15.
 - [OWNER, package 67] "Every item has a slot; no slot = a base bonus." Every armor of the catalog goes into the slot "armor"
-  («Броня»), a shield into the hands; every worn item is visible on the doll (check: doll_layout.unseen). Own items (Q482, package 69): the same rule.
+  («Броня»), a shield into the hands; every worn item is visible on the doll (check: doll_layout.unseen). [OWNER, package 70] CHANGED for own items: no slot = an ordinary thing of the bag (items_tabs.md).
 - Кукла: one item per slot (swap takes the old one off); an item put into ANOTHER slot goes in with the warning
   "обычно носят в другом слоте" (warn, never block); the bonuses of a worn item count while it is worn (D-SRC2).
 - База: "занято X из Y" on the База tab (and the tower line "Башня: занято X из Y" on the База and Класс tabs,
-  Q339 / Q386); a base item "by agreement with the master" is made by hand (kind base: name, description, slots,
+  Q339 / Q386); a base item "by agreement with the master" is made by hand («Нематериальный»: name, description, slots,
   bonus in the effect editor, a button = charges); over the slots = a warning. Tests: 6 items of 1 slot on 5 slots ->
   6 of 5 with the warning; "Strong" made by hand: 10 slots, +2 Str at the base only.
 - Requirements (owner: "requirements of an item can be ANYTHING, so they are written in the item DESCRIPTION"): the
@@ -2176,7 +2197,7 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
   bonuses work only on the unarmed attack [OWNER, Q18].
 - Group "Basic/simple" is special: no qualification, no maneuvers or special abilities, it cannot be trained; attacks
   with these weapons take no -4/-2 qualification penalty.
-- Weapon card fields (owner's table): name, price (gp/sp), damage small and medium (dice), crit (range and multiplier),
+- Weapon card fields (owner's table): name, price (a plain number, package 70), damage small and medium (dice), crit (range and multiplier),
   range, weight (stored in L), type (P/S/B), qualification (e.g. "Skilled", "Specialist 2"), finesse, hands (1H/2H),
   hardness (HD), item HP, list of groups. A value "Vary." is allowed: the field stays empty and is marked variable.
   Ammunition (bolts) are separate items with a piece counter.
@@ -2481,7 +2502,7 @@ Mechanism: ARCH/mechanisms.md#generic-form-engine.
 - Weapons, armor and shields are taken from the catalog into the inventory as items with the stored fields of their
   card (weight, damage dice as TEXT, crit, hands, weapon groups as a stored field, armor / shield bonus, max Dex,
   penalties, hardness, HP). No weapon group mechanics; no training price. [OWNER, package 69] Buy takes
-  the MONEY price of the card (items_tabs.md "Money"); a card without a price: Add only, Buy is greyed.
+  the MONEY price of the card, its number as written (items_tabs.md "Money"); a card without a price: Add only, Buy is greyed.
 - Spells are taken into the spell list of the character (name, circle, classes, text, source catalog:<id>). Buy pays
   the new spell price of the training rules (20 + 10 * circle^2, half with a book); Add is free. A spell already
   taken from the same entry is refused.
@@ -2963,8 +2984,8 @@ Each slot holds ONE item that gives a bonus; items can be swapped for the situat
   eyes, gloves, head, neck, fingers, back, shoulders, legs, feet, belt_pouch, companion, pet, modifier, craft_tools,
   camp_tools, magic_components, worship_item). Item.slot names its slot. equip_item into an occupied slot is refused
   (reason slot_occupied); equip_item(swap=True) takes the other item off (it stays in the bag). The hands slot is
-  equip_hands (2 hands). [OWNER, package 69, Q482] An item without a slot is a base item and
-  is never worn (items_tabs.md). Bonuses count only while
+  equip_hands (2 hands). [OWNER, package 70] An item without a slot is an ordinary
+  thing of the bag and cannot be worn (items_tabs.md). Bonuses count only while
   worn / held.
 - [OWNER, package 24 A, C] The two hands are two positions, left and right. equip_hands takes an optional side
   (default: a shield goes to the left hand, another item to the first free hand: right, then left); a two-handed
@@ -3402,7 +3423,6 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | items.masterwork_attack | 1 | to-hit | masterwork weapon attack bonus |
 | items.masterwork_penalty_relief | 1 | skill | masterwork armor: skill penalty smaller by |
 | items.pouch_capacity_l | 10 | L | the unload (belt pouch) capacity in L (RULES/gear.md Belt (unload): Base 10 L); effects pouch_capacity add to it; over it is a warning |
-| items.silver_per_gold | 10 | silver | 1 gold = this many silver (the line Den'gi is stored in silver, shown in gold; RULES/items_tabs.md) |
 | items.broken_at_fraction | 2 |  | broken at max HP / this and below |
 | items.broken_skill_mult | 2 |  | a broken armor's skill penalty is multiplied by |
 | items.hardness_per_enchant | 2 | hardness | hardness + this * enchantment N |

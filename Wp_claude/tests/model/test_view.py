@@ -85,10 +85,10 @@ S.case("ac", "defense.md: front 10+2(max dex)+4+2, flat-footed no Dex/shield, to
 # gear.md D17: two tabs, exactly one acts.
 @S.case("item-tabs", "gear.md [OWNER]: +5 sword inactive +1, active +5 (only one tab)", (1, 5))
 def _tabs():
-    it = Item("sw", "sword", equipped=True, effects_off=(Effect(bo.ATTACK, 1),),
+    it = Item("sw", "sword", slot="neck", equipped=True, effects_off=(Effect(bo.ATTACK, 1),),
               effects_on=(Effect(bo.ATTACK, 5, bo.ENHANCEMENT),))
     # activatable item (Q30: an item without an activation price is always off)
-    on = Item("sw", "sword", equipped=True, effects_off=it.effects_off, effects_on=it.effects_on, activated=True,
+    on = Item("sw", "sword", slot="neck", equipped=True, effects_off=it.effects_off, effects_on=it.effects_on, activated=True,
               activation_day=1)
     return (dv.total(Character(items=(it,)), bo.ATTACK), dv.total(Character(items=(on,)), bo.ATTACK))
 

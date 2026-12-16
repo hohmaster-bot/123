@@ -1,6 +1,6 @@
 """Doll slots (RULES/doll.md, package 16 E). The slot list is data: wp/catalog/data/doll_slots.json.
 
-Item.slot names the slot (items.slot_of; "" = no slot: a base item, never worn: package 69). Every slot except the
+Item.slot names the slot (items.slot_of; "" = no slot: a thing of the bag, it has nowhere to be worn: package 70). Every slot except the
 shared hands slot holds ONE worn item; the hands slot is the two-hand rule of equip_hands. Bonuses of an item count
 only while it is worn (or held), as before; an item that is not worn stays in the bag.
 """

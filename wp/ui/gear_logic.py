@@ -7,7 +7,7 @@ hover lines from the views (no game number is computed here; D25: the pages chan
 - hover_lines(it, gear, tr): the hover of one item: description, requirements and the warnings (unticked, missing
   qualification), the source, the place, base slots / base buff, the effects of the acting tab.
 - doll_rows(items_view): (entry id, item iid or "") for the 22 single slots and the two hands; fits(): what goes there.
-- base_rows(items, gear): the items lying at the base, the base items first.
+- base_rows(items, gear): the items lying at the base, the immaterial ones first.
 - usable(it): what "Use" runs ("consumable" / "charge" / "").
 """
 from wp.app import effect_text as et
@@ -17,8 +17,8 @@ WARN_MARK = "\u26a0"                   # the yellow mark of an item with unmet r
 
 
 def own_form(it):
-    """The short form of an own item (play mode): the base item form for a base item."""
-    return "items_base" if it.kind == gd.BASE_KIND else "items_own"
+    """The short form of an own item (play mode): the base form for an immaterial one."""
+    return "items_base" if it.base_buff else "items_own"
 
 
 def in_place(items, gear, place):
@@ -44,14 +44,13 @@ def state_text(tr, it, view, marked):
 
 
 def name_text(it, name=""):
-    """"Rope \u00d73": the pieces of a pile stand in the name; a consumable shows them as its charges."""
+    """"Rope \u00d73": the pieces of a pile stand in the name; a thing that is used up has them in its own column."""
     name = name or it.name
     return "%s \u00d7%d" % (name, it.quantity) if it.quantity > 1 else name
 
 
 def cells(tr, ch, it, view, gear):
-    counted = it.iid in gear["expendable"] and (gear["charges"][it.iid] or (0, 0))[1] is None
-    return {"name": (view.title or it.name) if counted else name_text(it, view.title), "effects": "; ".join(et.acting(tr, ch, it)),
+    return {"name": (view.title or it.name) if it.iid in gear["expendable"] else name_text(it, view.title), "effects": "; ".join(et.acting(tr, ch, it)),
             "weight": gear["weights"][it.iid], "charges": charges_text(gear, it.iid), "durability": durability_text(view),
             "state": state_text(tr, it, view, any(gear["marks"].get(it.iid, (False, False)))),
             "base_slots": it.base_slot_cost}
@@ -59,14 +58,13 @@ def cells(tr, ch, it, view, gear):
 
 def applicable(it, gear, view):
     """The buttons that do something for this item where it lies now."""
-    place, slot, base = gear["places"][it.iid], gear["slots"][it.iid], it.iid in gear["base_items"]
-    pouch = it.iid in gear["expendable"] and slot == gd.POUCH_SLOT
+    place, slot, fixed = gear["places"][it.iid], gear["slots"][it.iid], it.iid in gear["immaterial"]
     out = {"card", "effects", "drop"}
-    if not base and not pouch and place in (gd.BAG, gd.POUCH, gd.BASE):
+    if not fixed and slot not in ("", gd.POUCH_SLOT) and place in (gd.BAG, gd.POUCH, gd.BASE):
         out.add("hands" if slot == gd.HANDS_SLOT else "equip")
-    if it.iid in gear["expendable"] and place in (gd.BAG, gd.BASE):
+    if not fixed and it.iid in gear["expendable"] and place in (gd.BAG, gd.BASE):
         out.add("to_pouch")
-    if not base:
+    if not fixed:
         out |= {"to_base"} if place in (gd.BAG, gd.POUCH) else set()
         out |= {"to_bag", "take"} if place in (gd.POUCH, gd.BASE) else set()
     if usable(it):
@@ -118,7 +116,7 @@ def hover_lines(it, gear, tr, warn_color, qual=None, ch=None):
         out.append((WARN_MARK + " " + tr("warning.qualification_missing"), warn_color))
     out.append((tr("gear.hover.source", source=source_text(tr, it.source)), ""))
     out.append((tr("gear.hover.place", place=place_text(tr, it, gear["places"][it.iid])), ""))
-    base = it.iid in gear["base_items"]
+    base = it.iid in gear["immaterial"]
     if base or gear["places"][it.iid] == gd.BASE:
         out.append((tr("gear.hover.base_slots", n=it.base_slot_cost), ""))
     if base:
@@ -128,8 +126,11 @@ def hover_lines(it, gear, tr, warn_color, qual=None, ch=None):
     eff = et.acting(tr, ch, it)
     if eff:
         out.append((tr("gear.hover.effects", list=", ".join(eff)), ""))
-    if it.usage is not None and it.usage.charges_max:
-        out.append((tr("gear.hover.charges", cur=it.usage.charges_current, max=it.usage.charges_max), ""))
+    if it.iid in gear["expendable"]:
+        out.append((tr("gear.hover.quantity", n=it.quantity), ""))
+    elif it.usage is not None and it.usage.charges_max:
+        out.append((tr("gear.hover.charges", cur=it.usage.charges_current, max=it.usage.charges_max,
+                       when=tr("class_tab.recharge." + it.usage.recharge)), ""))
     return out
 
 
@@ -147,9 +148,16 @@ def doll_rows(items_view):
 
 
 def base_rows(items, gear):
-    """The items of the base: the base items (they give their bonuses) first, then the stored ones."""
+    """The items of the base: the immaterial ones (they give their bonuses) first, then the stored ones."""
     rows = in_place(items, gear, gd.BASE)
-    return [it for it in rows if it.iid in gear["base_items"]] + [it for it in rows if it.iid not in gear["base_items"]]
+    return [it for it in rows if it.iid in gear["immaterial"]] + [it for it in rows if it.iid not in gear["immaterial"]]
+
+
+def base_word(it, gear):
+    """The i18n key of the column "Bonus bazy": gives a bonus / ran out / is only stored."""
+    if it.iid not in gear["immaterial"]:
+        return "gear.base_stored"
+    return "gear.base_spent" if it.iid in gear["spent"] else "gear.base_bonus"
 
 
 def fits(items, gear, entry):

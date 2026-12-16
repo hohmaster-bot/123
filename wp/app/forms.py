@@ -69,7 +69,7 @@ def _code_enum(name):
     from wp.core import rerolls, resource_types, skills, triggers
     from wp.model.character import ABILITIES
     from wp.model import pool_actions, usage
-    return {"sizes": derived.SIZES, "recharges": usage.RECHARGES, "restores": pool_cmds.RESTORES,
+    return {"sizes": derived.SIZES, "recharges": usage.SHOWN, "restores": pool_cmds.RESTORES,
             "pool_places": resource_types.WHERE, "pool_action_kinds": resource_types.ACTION_KINDS,
             "pool_action_sides": ("", resource_types.SELF) + tuple(pool_actions.SHEET),
             "durations": (effects.INFINITE, effects.TICKS, effects.END_OF_COMBAT),

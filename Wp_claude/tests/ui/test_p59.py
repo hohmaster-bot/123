@@ -209,10 +209,10 @@ def _base():
     tip = bp.slots_button.toolTip()
     count = bp.buy_slots.text()            # package 69: the counter is the button that buys a slot
     w.close()
-    return "8" in total, RANNIAG in names, "3 / 8" in count and bool(tip), not raw(tip)
+    return "8" in total, RANNIAG in names, "0 / 8" in count and bool(tip), not raw(tip)
 
 
-S.case("base", "the Training tab button: base slots 8 (Ranniag named); the Baza counter '3 / 8' (package 69, Q482: the stick, the book and the components have no slot = base items, 1 slot each), its Sources in the hover",
+S.case("base", "the Training tab button: base slots 8 (Ranniag named); the Baza counter '0 / 8' (package 70: the stick is in the hands, the book and the components lie in the bag), its Sources in the hover",
        (True, True, True, True))(_base)
 
 

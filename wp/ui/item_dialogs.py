@@ -2,9 +2,10 @@
 
 ItemCard: the picture, the hover lines of the item (description, effects, charges, place ...), buttons: choose a picture
 of its own (image registry: image_add + image_set_for "item:<iid>"), remove it, then the item actions of the page.
+open_charges: the typed number: the quantity (no maximum) or the charges.
 DurabilityDialog: the current HP of the item (set_item_hp) and the damage buttons: hits of an attack (hit_item: notches by
 the hardness) or plain damage (damage_item).
-MoneyFood: the two lines of the Inventory tab (set_money in gold, set_food: pieces x the weight of one piece).
+MoneyFood: the two lines of the Inventory tab (set_money: one plain number, set_food: pieces x the weight of one piece).
 Non-blocking like wp/ui/dialogs.py: in tests (window.quiet) a dialog is built, not shown.
 """
 from PySide6.QtCore import Qt
@@ -52,7 +53,7 @@ class NumberDialog(_Base):
 def open_charges(page, it, gear):
     win, tr = page.block.win, page._tr
     cur, mx = gear["charges"][it.iid]
-    dlg = NumberDialog(win, tr, tr("gear.charges.title", name=it.name), tr("gear.charges.now"), cur, mx,
+    dlg = NumberDialog(win, tr, tr("gear.charges.title" if mx is not None else "gear.quantity.title", name=it.name), tr("gear.charges.now"), cur, mx,
                        tr("gear.charges.max", n=mx) if mx is not None else tr("gear.charges.pieces"))
     dlg.accepted.connect(lambda: page.run("set_item_charges", iid=it.iid, value=int(dlg.number.value())))
     return show(win, dlg)
@@ -175,14 +176,14 @@ class ItemCard(SizedDialog, QDialog):
 
 
 class MoneyFood(QWidget):
-    """Two lines: "Den'gi [ ] zol." and "Eda [ ] sht. po [ ] l = N l"."""
+    """Two lines: "Den'gi [ ]" and "Eda [ ] sht. po [ ] l = N l"."""
 
     def __init__(self, page):
         super().__init__()
         self.page, self._filling = page, False
         lines = QVBoxLayout(self)
         lines.setContentsMargins(0, 0, 0, 0)
-        self.money_name, self.money_unit = QLabel(), QLabel()
+        self.money_name = QLabel()
         self.money = QLineEdit()
         self.money.setMaximumWidth(self.money.fontMetrics().horizontalAdvance("0" * MONEY_CHARS))
         self.money.editingFinished.connect(self._money)
@@ -193,7 +194,7 @@ class MoneyFood(QWidget):
             b.setKeyboardTracking(False)
             b.setFixedWidth(SPIN_PX)
             b.valueChanged.connect(self._food)
-        for part in ((self.money_name, self.money, self.money_unit),
+        for part in ((self.money_name, self.money),
                      (self.food_name, self.count, self.food_by, self.weight, self.food_total)):
             line = QWidget()               # a line wraps in the narrow column, nothing overlaps
             flow = FlowLayout(line)
@@ -205,10 +206,9 @@ class MoneyFood(QWidget):
     def show_data(self, tr, gear):
         self._filling = True
         self.money_name.setText(tr("gear.money"))
-        self.money_unit.setText(tr("gear.money_unit"))
-        self.money.setText(gd.money_text(gear["money"]))
+        self.money.setText(str(gear["money"]))
         for w in (self.money_name, self.money):
-            w.setToolTip(tr("gear.money_hint", n=gd.silver_per_gold()))
+            w.setToolTip(tr("gear.money_hint"))
         cp.state(self.money, cp.WARNING if gear["money"] < 0 else "")
         count, weight = gear["food"]
         self.food_name.setText(tr("gear.food"))
@@ -229,7 +229,7 @@ class MoneyFood(QWidget):
         if value is None:                  # not a number: the old value comes back, with the reason
             self.page.refresh(s)
             return self.page.say(self.page._tr("gear.money_bad"))
-        return self.page.run("set_money", value=value) if value != s.character.money else None
+        return self.page.run("set_money", value=value) if value != s.character.coins else None
 
     def _food(self, _=0):
         if self._filling or self.page.session is None:

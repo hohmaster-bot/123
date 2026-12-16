@@ -1,13 +1,14 @@
 """Package 52 (owner: "the base and the inventory must REALLY work"), package 69: the Inventory tab (the bag) and the
 common parts of the four item tabs. Every button runs a Session command (D25: journal, undo); a warning of a command is
-shown in the message line, never a block. Items without a slot lie at the base (Q482), consumables go into the unload.
+shown in the message line, never a block. Immaterial items lie at the base, things with a quantity go into the unload.
 
 GearPage: the table of items (a picture + the name, the effects in words, the weight ...), the hover, the buttons that fit
 the selected item (the others are hidden: gear_logic.applicable) and what each of them runs (item_act): Equip
 (equip_item), To hands (equip_hands), To unload / To base / To bag (move_item), Use (use_consumable / spend_charge),
 -1 / +1 / Set (change_item_charges, set_item_charges), Activate (activate_item / deactivate_item), Qualification +1,
 Durability, Card, Edit (own items in play, every item in the editor mode), Effects, Drop (remove_item); the checkbox "I
-meet the conditions" (set_requirements_met).
+meet the conditions" (set_requirements_met); EMPTY_BOX: the checkbox "delete when it runs out" of a thing with a
+quantity (set_delete_when_empty; the Unload tab has it in a column).
 InventoryPage: what is not worn (RULES/items_tabs.md "Bag"), the lines "Den'gi" and "Eda", Drop the bag / Pick it up
 (set_ignore_bag_weight), New item (the short form). Unload: tab_pouch.py, doll: tab_doll.py, base: tab_base.py.
 """
@@ -34,6 +35,7 @@ class GearPage(Page):
     """Common parts: the theme colours, the rows, the item hover, the item commands."""
     NEEDS_ROW = True
     MEETS = True
+    EMPTY_BOX = False
 
     def __init__(self, block):
         super().__init__(block)
@@ -43,6 +45,10 @@ class GearPage(Page):
         self.meets.toggled.connect(self._meets)
         self.meets.setVisible(False)
         self.extra.addWidget(self.meets)
+        self.empty_box = QCheckBox()       # package 70 B: "delete when it runs out"
+        self.empty_box.toggled.connect(self._delete_empty)
+        self.empty_box.setVisible(False)
+        self.extra.addWidget(self.empty_box)
         self.extra.addStretch(1)
         self.table.itemSelectionChanged.connect(self._selected)
 
@@ -129,7 +135,18 @@ class GearPage(Page):
         self.meets.setText(self._tr("gear.meets"))
         self.meets.setVisible(self.MEETS and it is not None and bool(it.requirements.strip()))
         self.meets.setChecked(bool(it is not None and it.requirements_met))
+        self.empty_box.setText(self._tr("gear.delete_empty"))
+        self.empty_box.setToolTip(self._tr("gear.delete_empty_hint"))
+        self.empty_box.setVisible(self.EMPTY_BOX and it is not None and "minus" in fit and
+                                  it.iid in self.session.view("items")["gear"]["expendable"])
+        self.empty_box.setChecked(bool(it is not None and it.delete_when_empty))
         self._filling = False
+
+    def _delete_empty(self, on):
+        row = self.selected()
+        if self._filling or row is None:
+            return None
+        return self.run("set_delete_when_empty", iid=row[0], on=bool(on))
 
     def _meets(self, on):
         row = self.selected()
@@ -161,7 +178,8 @@ class GearPage(Page):
         """One action of one item: the buttons of the tabs, of the item card and of the doll menu."""
         iid, gear = it.iid, self.session.view("items")["gear"]
         if key in PLACES:
-            return self.run("move_item", iid=iid, place=PLACES[key])
+            supply = key == "take" and iid in gear["expendable"]      # things with a quantity live in the unload
+            return self.run("move_item", iid=iid, place=gd.POUCH if supply else PLACES[key])
         simple = {"equip": ("equip_item", {"swap": True}), "hands": ("equip_hands", {}),
                   "minus": ("change_item_charges", {"delta": -1}), "plus": ("change_item_charges", {"delta": 1})}
         if key in simple:
@@ -244,6 +262,7 @@ def gl_view(s, iid):
 
 class InventoryPage(GearPage):
     TAB = "inventory"
+    EMPTY_BOX = True
     COLS = ("name", "effects", "weight", "charges", "durability", "state")
     ACTIONS = ("equip", "hands", "to_pouch", "to_base", "use", "minus", "plus", "set_charges", "activate", "qualify",
                "durability", "card", "own_edit", "effects", "drop", "new_item", "drop_bag")

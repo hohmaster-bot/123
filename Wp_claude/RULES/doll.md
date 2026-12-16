@@ -20,8 +20,8 @@ Each slot holds ONE item that gives a bonus; items can be swapped for the situat
   eyes, gloves, head, neck, fingers, back, shoulders, legs, feet, belt_pouch, companion, pet, modifier, craft_tools,
   camp_tools, magic_components, worship_item). Item.slot names its slot. equip_item into an occupied slot is refused
   (reason slot_occupied); equip_item(swap=True) takes the other item off (it stays in the bag). The hands slot is
-  equip_hands (2 hands). [OWNER, package 69, Q482] An item without a slot is a base item and
-  is never worn (items_tabs.md). Bonuses count only while
+  equip_hands (2 hands). [OWNER, package 70] An item without a slot is an ordinary
+  thing of the bag and cannot be worn (items_tabs.md). Bonuses count only while
   worn / held.
 - [OWNER, package 24 A, C] The two hands are two positions, left and right. equip_hands takes an optional side
   (default: a shield goes to the left hand, another item to the first free hand: right, then left); a two-handed

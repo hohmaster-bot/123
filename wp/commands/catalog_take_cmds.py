@@ -67,7 +67,7 @@ def price(kind, entry, ch=None):
 
 
 def money_price(kind, entry):
-    """Package 69: the price in silver (the line "Den'gi"), or None: no money price known."""
+    """The price in money (the line "Den'gi", a plain number), or None: the entry has no price."""
     from wp.model import money
     return money.price_of(entry, schema.TAKE.get(kind, {}).get("money"))
 
@@ -149,9 +149,9 @@ def _item(ch, entry):
 
 
 def _laid(ch, item):
-    """A new item in its place: without a slot = at the base (package 69, Q482)."""
+    """A new item in its place (container_cmds.laid, package 70)."""
     from wp.commands import container_cmds as cc
-    return replace(ch, items=ch.items + (cc.laid(item)[0],))
+    return replace(ch, items=ch.items + (cc.laid(item),))
 
 
 def _new_iid(ch, entry):
@@ -331,15 +331,14 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=
 
 
 def _buy_for_money(ch, kind, e, levels):
-    from wp.model import money
-    silver = money_price(kind, e)
-    if silver is None:
+    cost = money_price(kind, e)
+    if cost is None:
         raise CommandError("%s has no price in money" % e["id"], "no_money_price", values=(e.get("name") or e["id"],))
     new = taken(ch, kind, e, check=True, levels=levels)
-    new = replace(new, money=ch.money - silver)
-    warn = list(_warned(new, kind, ch).get("warnings", ())) + (["money_negative"] if new.money < 0 else [])
-    return commit(new, "catalog_buy", "%s %s for %d silver" % (kind, e["id"], silver),
-                  dict({"kind": kind, "id": e["id"], "silver": silver, "gold": money.text(silver)}, **({"warnings": warn} if warn else {})))
+    new = replace(new, coins=ch.coins - cost)
+    warn = list(_warned(new, kind, ch).get("warnings", ())) + (["money_negative"] if new.coins < 0 else [])
+    return commit(new, "catalog_buy", "%s %s for %d money" % (kind, e["id"], cost),
+                  dict({"kind": kind, "id": e["id"], "money": cost}, **({"warnings": warn} if warn else {})))
 
 
 @command
@@ -362,9 +361,6 @@ def _warned(ch, kind, before=None):
         from wp.commands.spell_cmds import circle_warnings
         w = circle_warnings(ch, ch.spells[-1].circle) if ch.spells else ()
         return {"warnings": w} if w else {}
-    if kind in ("items", "weapons", "armor_shields"):
-        from wp.model import items as itm
-        return {"warnings": ["base_item_at_base"]} if itm.base_item(ch.items[-1]) else {}
     if kind not in ("class_abilities", "classes"):
         return {}
     from wp.model import class_view

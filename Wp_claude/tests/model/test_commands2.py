@@ -131,7 +131,7 @@ S.case("languages-int3", "training.md Test: Int +3, natives 2 -> 50", 50)(
 
 # gear.md [OWNER]: two activation kinds, each with its own spirit price on the card:
 # "day" (until the end of the short rest) and "decade" (until the end of the long rest).
-_SWORD = Item("sw", "sword", equipped=True, activation_day=1, effects_off=(Effect("attack", 1),),
+_SWORD = Item("sw", "sword", slot="neck", equipped=True, activation_day=1, effects_off=(Effect("attack", 1),),
               effects_on=(Effect("attack", 5, "enhancement"),))
 _CLOAK = Item("cl", "cloak", equipped=True, activation_decade=5)
 _BOTH = Item("bt", "staff", equipped=True, activation_day=1, activation_decade=5)

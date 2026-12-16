@@ -19,12 +19,14 @@
 - Order of item numbers (package 9 F): own base, then enchantment N (only while activated), then
   the mastery picks. Hardness = (base + 2N) * (100 + mastery percent) / 100, rounded down;
   "+30%" and "+70%" add up (both = +100%, x2). Max HP = base + N + "HP +1" picks.
-- Where an item belongs (package 69, the owner's final rule Q482; RULES/items_tabs.md): slot_of(it) = its own doll slot:
-  the typed one, else the hands (a weapon, a shield, anything that needs hands), the armor slot (an armor bonus) or the
-  unload (expendable things). base_item(it) = NO slot (or marked as a base buff): it lies at the base, is never worn or
-  carried, whatever an older file says. on_doll / in_hand / worn / at_base read the place through this rule.
-- expendable(it) = used up: the flag, ammunition, or a thing of no other slot with charges that never come back by
-  themselves; charges_of(it) = (current, max or None): its charges, else its quantity; spent(it) = at 0.
+- Where an item belongs (package 70, the owner's correction of Q482; RULES/items_tabs.md): slot_of(it) = its own doll
+  slot: the typed one, else the hands (a weapon, a shield, anything that needs hands), the armor slot (an armor bonus) or
+  the unload (expendable things). An item without a slot is an ordinary thing of the bag (the base may store it); it has
+  nowhere to be worn. immaterial(it) = the checkbox "Nematerial'nyj" (Item.base_buff): weight 0, always at the base, never
+  worn or carried, whatever the file says; ONLY such an item gives its bonuses from the base.
+- expendable(it) = a thing with a QUANTITY that is used up ("Kolichestvo": the flag or ammunition); charged(it) = a thing
+  with CHARGES that come back at their moment ("Zaryady", Usage.recharge). counter_of(it) = (current, max or None) of the
+  one the item has; spent(it) = the quantity is 0 (charges at 0 never make a thing spent).
 - Notches (package 9 G): 1 notch = 1 item HP; notches = floor(damage / final hardness); a durable
   item (default: armor and shields) loses at most 1 per attack; hardness 0 = no automatic notches.
 """
@@ -53,9 +55,8 @@ MW_ENCHANT_ACTIVE = "enchant_active"
 
 
 HANDS_SLOT, ARMOR_SLOT, POUCH_SLOT = "hands", "armor", "belt_pouch"   # ids of wp/catalog/data/doll_slots.json
-BASE_KIND = "base"                     # Item.kind of a base item "by agreement with the master"
+BASE_KIND = "base"                     # read only: a catalog entry / an old file of this kind = immaterial
 UNARMED, UNARMED_KIND = "unarmed", "unarmed_combat"   # the start card and its catalog card (copies share the card)
-USED_UP = "manual"                     # charges that do not come back by themselves
 
 
 def unarmed(it):
@@ -76,29 +77,31 @@ def charged(it):
 
 
 def expendable(it):
-    """A consumable (package 69 B: "a scroll 1 or 3, arrows 20"): see the module text."""
-    if it.consumable or it.kind == AMMO:
-        return True
-    return (charged(it) and it.usage.recharge == USED_UP and _typed_slot(it) in ("", POUCH_SLOT)
-            and not it.base_buff and it.kind != BASE_KIND)
+    """A thing with a quantity that is used up (package 70 B: arrows, potions, scrolls): see the module text."""
+    return it.consumable or it.kind == AMMO
 
 
 def slot_of(it):
-    """The doll slot the item belongs to; "" = none (a base item)."""
+    """The doll slot the item belongs to; "" = none (an ordinary thing of the bag)."""
     return _typed_slot(it) or (POUCH_SLOT if expendable(it) else "")
 
 
-def base_item(it):
-    """No slot = a base item (Q482, final): it lies at the base, gives its bonuses there and is never worn."""
-    return not unarmed(it) and (it.base_buff or it.kind == BASE_KIND or not slot_of(it))
+def immaterial(it):
+    """The checkbox "Nematerial'nyj" (package 70 A): a buff of the base, it never leaves the base."""
+    return it.base_buff and not unarmed(it)
+
+
+def wearable(it):
+    """It has a place on the doll or in the hands."""
+    return not immaterial(it) and bool(slot_of(it))
 
 
 def on_doll(it):
-    return it.equipped and not base_item(it)
+    return it.equipped and wearable(it)
 
 
 def in_hand(it):
-    return it.in_hands and not base_item(it)
+    return it.in_hands and wearable(it)
 
 
 def worn_in(it):
@@ -108,33 +111,32 @@ def worn_in(it):
 
 def at_base(it):
     """Lies at the base: base slots count there, the weight does not."""
-    return not worn(it) and (base_item(it) or not it.carried)
+    return immaterial(it) or (not worn(it) and not it.carried)
 
 
-def charges_of(it):
-    """(current, max) of the charges; (quantity, None) of a consumable counted by pieces; None = nothing to count."""
-    if charged(it):
-        return it.usage.charges_current, it.usage.charges_max
-    return (it.quantity, None) if expendable(it) else None
+def counter_of(it):
+    """(quantity, None) of a thing that is used up, (current, max) of the charges, None = nothing to count. A thing with
+    a quantity counts its quantity, also when its form has charges (package 70 B)."""
+    if expendable(it):
+        return it.quantity, None
+    return (it.usage.charges_current, it.usage.charges_max) if charged(it) else None
 
 
-def with_charges(it, n):
-    """The item with its charges (or its pieces) set to n."""
-    if charged(it):
-        return replace(it, usage=replace(it.usage, charges_current=int(n)))
-    return replace(it, quantity=int(n))
+def with_counter(it, n):
+    """The item with its quantity (or its charges) set to n."""
+    if expendable(it):
+        return replace(it, quantity=int(n))
+    return replace(it, usage=replace(it.usage, charges_current=int(n)))
 
 
 def spent(it):
-    """A consumable at 0: stays in the list, greyed, weighs 0 (gear.md, package 13 D; package 69: charges too)."""
-    if not expendable(it):
-        return False
-    return it.quantity <= 0 or (charged(it) and it.usage.recharge == USED_UP and it.usage.charges_current <= 0)
+    """A quantity at 0: the thing stays in the list, grey, weighs 0 and gives nothing (gear.md, package 13 D)."""
+    return expendable(it) and it.quantity <= 0
 
 
 def weight_l(it):
-    """Weight of the item stack = unit weight * quantity (0 when spent)."""
-    return 0 if spent(it) else it.weight_l * max(0, it.quantity)
+    """Weight of the item stack = unit weight * quantity (0 when spent or immaterial)."""
+    return 0 if spent(it) or immaterial(it) else it.weight_l * max(0, it.quantity)
 
 
 def item_active(it):

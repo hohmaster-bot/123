@@ -160,10 +160,11 @@ def loads(text):
         raise StorageError("broken character data: %s" % e)
     if not isinstance(ch, Character):
         raise StorageError("file does not contain a character")
-    from wp.storage import typecheck
+    from wp.storage import read_compat, typecheck
     bad = typecheck.character_problem(ch)
     if bad:                            # review 5 F9: every value fits its field type, ids are unique
         raise StorageError("broken character data: %s" % bad)
+    ch = read_compat.character(ch, data["character"])      # package 70: quantity / charges, immaterial, money
     from wp.settings import schema as sch
     for key, value in ch.rules_settings.constants.items():
         wrong = sch.check_key(key, value) if key in sch.KEYS else None

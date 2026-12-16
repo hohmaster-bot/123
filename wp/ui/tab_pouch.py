@@ -1,5 +1,5 @@
-"""The Unload tab (package 69 B; RULES/items_tabs.md "Unload"): the consumables: things with charges that are used up (a
-scroll 1 or 3, arrows 20) and things counted by pieces (potions).
+"""The Unload tab (packages 69, 70 B; RULES/items_tabs.md "Unload"): the things with a quantity that is used up: arrows,
+potions, scrolls, bought supplies.
 
 -1 / +1 / Set change the number only; Use also starts the status and the aftermath of the use. At 0 the row is grey and
 stays until it is deleted by hand; with the checkbox "delete when it runs out" (set_delete_when_empty, off by default) it
@@ -31,7 +31,7 @@ class PouchPage(GearPage):
         self._filling = True
         col = self.COLS.index("delete_empty")
         for r, (iid,) in enumerate(self.rows):
-            if gear["charges"][iid] is None:
+            if iid not in gear["expendable"]:
                 continue
             cell = self.table.item(r, col)
             cell.setFlags(cell.flags() | Qt.ItemIsUserCheckable)

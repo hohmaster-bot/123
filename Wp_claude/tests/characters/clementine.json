@@ -757,17 +757,19 @@
     "pouch": false,
     "text": "",
     "requirements": "",
-    "requirements_met": false
+    "requirements_met": false,
+    "worn_slot": "",
+    "delete_when_empty": false
    },
    {
     "_t": "Item",
     "iid": "palka",
     "name": "\u041f\u0430\u043b\u043a\u0430",
-    "kind": "",
+    "kind": "weapon",
     "equipped": false,
-    "in_hands": false,
-    "hands": 0,
-    "hand": "",
+    "in_hands": true,
+    "hands": 1,
+    "hand": "right",
     "carried": true,
     "armor": 0,
     "shield": 0,
@@ -814,8 +816,8 @@
     "keen": false,
     "range_ft": 0,
     "dmg_type": "",
-    "durability": 0,
-    "hp": 0,
+    "durability": 5,
+    "hp": 2,
     "masterwork": false,
     "enchant": 0,
     "hp_current": null,
@@ -827,7 +829,7 @@
     "damage_text": "",
     "variable": [],
     "attack_kind": "melee",
-    "slot": "",
+    "slot": "hands",
     "ilvl": null,
     "base_slot_cost": 1,
     "base_buff": false,
@@ -840,7 +842,9 @@
     "pouch": false,
     "text": "",
     "requirements": "",
-    "requirements_met": false
+    "requirements_met": false,
+    "worn_slot": "",
+    "delete_when_empty": false
    },
    {
     "_t": "Item",
@@ -923,7 +927,9 @@
     "pouch": false,
     "text": "",
     "requirements": "",
-    "requirements_met": false
+    "requirements_met": false,
+    "worn_slot": "",
+    "delete_when_empty": false
    },
    {
     "_t": "Item",
@@ -1006,7 +1012,9 @@
     "pouch": false,
     "text": "",
     "requirements": "",
-    "requirements_met": false
+    "requirements_met": false,
+    "worn_slot": "",
+    "delete_when_empty": false
    }
   ],
   "weapons": [
@@ -3256,6 +3264,9 @@
   },
   "active_stance": null,
   "ignore_bag_weight": false,
+  "coins": 0,
+  "food_count": 0,
+  "food_weight_l": 0,
   "log": [
    {
     "_t": "LogEntry",
@@ -5935,6 +5946,38 @@
    {
     "_t": "LogEntry",
     "seq": 56,
+    "command": "equip_hands",
+    "kind": "item",
+    "params": {
+     "_dict": [
+      [
+       "iid",
+       "palka"
+      ]
+     ]
+    },
+    "result": {
+     "_dict": [
+      [
+       "warnings",
+       []
+      ]
+     ]
+    },
+    "round": 0,
+    "at": "",
+    "names": {
+     "_dict": [
+      [
+       "iid",
+       "\u041f\u0430\u043b\u043a\u0430"
+      ]
+     ]
+    }
+   },
+   {
+    "_t": "LogEntry",
+    "seq": 57,
     "command": "edit_sheet",
     "kind": "edit",
     "params": {
@@ -5956,7 +5999,7 @@
    },
    {
     "_t": "LogEntry",
-    "seq": 57,
+    "seq": 58,
     "command": "long_rest",
     "kind": "rest",
     "params": {
@@ -5972,7 +6015,7 @@
     }
    }
   ],
-  "log_seq": 57,
+  "log_seq": 58,
   "combat_round": 0,
   "iterative_count": 0,
   "class_id": "volshebnik",

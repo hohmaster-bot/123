@@ -134,7 +134,7 @@ def _sources(c, a):
 
 def _rows_add():
     c = hit(hit(hero(), ah.DAMAGE, 1).state, ah.DRAIN, 1).state
-    c = replace(c, items=(Item("crown", "Crown", equipped=True, effects_off=(Effect("stat:str", 4, "enhancement"),)),))
+    c = replace(c, items=(Item("crown", "Crown", slot="head", equipped=True, effects_off=(Effect("stat:str", 4, "enhancement"),)),))
     return _sources(c, "str"), asrc.table(c)["str"]["bonuses"], asrc.mark(c, "str")
 
 
@@ -145,7 +145,7 @@ S.case("rows-add-up", "Str 16 + item 4 - damage 1 - drain 1 = 18: the rows add u
 def _int_item():
     ab = dict(Character().abilities)
     ab["int"] = Ability(base=14)
-    c = Character(abilities=ab, items=(Item("crown", "Venets", equipped=True,
+    c = Character(abilities=ab, items=(Item("crown", "Venets", slot="head", equipped=True,
                                             effects_off=(Effect("stat:int", 4, "enhancement"),)),))
     t = asrc.table(c)["int"]
     return t["current"], t["bonuses"], t["mark"], ah.stats_line(tr, asrc.table(c))[3][1:]

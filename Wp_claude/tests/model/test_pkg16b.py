@@ -105,8 +105,8 @@ S.case("e-hands", "pkg 16 E: the hands slot is equip_hands", "use_hands")(
     lambda: reason(hero(items=(Item("st", "staff", slot="hands"),)), "equip_item", iid="st"))
 S.case("e-unknown", "pkg 16 E: an unknown slot is refused", "unknown_slot")(
     lambda: reason(hero(items=(Item("t", "tail ring", slot="tail"),)), "equip_item", iid="t"))
-S.case("e-no-slot", "package 69 (Q482, final): an item without a slot is a base item, never worn",
-       "base_buff_not_equipment")(
+S.case("e-no-slot", "package 70: an item without a slot is an ordinary thing of the bag: there is nowhere to wear it",
+       "item_without_slot")(
     lambda: reason(hero(items=(Item("r1", "ring"),)), "equip_item", iid="r1"))
 S.case("e-slots", "doll.md: 22 slots; the view shows the worn armor", (22, "a2"))(
     lambda: (len(doll.SLOT_IDS), doll.doll_view(run(hero(items=armors()), ("equip_item", {"iid": "a2"})))["armor"]))

@@ -56,8 +56,8 @@ ENTRIES = [
          suites=B + U, rule="injuries.md: a permanent injury is narrative only: warned"),
     # P3: add an item (the short form)
     dict(id="p58-item-fields", file="wp/commands/container_cmds.py",
-         old="tags=(gv.TOWER_TAG,) if base and tower else (), weight_l=weight_l,\n              quantity=quantity, slot=slot,",
-         new="tags=(gv.TOWER_TAG,) if base and tower else (),",
+         old="tags=(gv.TOWER_TAG,) if immaterial and tower else (), weight_l=weight_l,\n              quantity=quantity, slot=slot,",
+         new="tags=(gv.TOWER_TAG,) if immaterial and tower else (),",
          suites=B + U, rule="GP22: the short form gives the weight, the quantity and the slot"),
     dict(id="p58-item-weight", file="wp/commands/container_cmds.py",
          old="    if weight_l < 0:\n", new="    if False:\n",

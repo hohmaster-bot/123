@@ -45,7 +45,7 @@ def ru(key, **p):
 
 
 def arrows(n=20, **kw):
-    return Item("arrows", "Arrows", usage=Usage(charges_max=20, charges_current=n, recharge="manual"), weight_l=3, pouch=True, **kw)
+    return Item("arrows", "Arrows", consumable=True, quantity=n, weight_l=1, pouch=True, **kw)
 
 
 AXE = Item("axe", "Axe", kind="weapon", hands=1, weight_l=10, hp=8, durability=10, source="own")
@@ -91,10 +91,10 @@ def shown(p):
 
 # ---------------------------------------------------------------- A: the bag
 @S.case("bag-rows", "part A: the bag shows what is not worn: not the ring on the finger, not the arrows of the unload, not the base "
-        "item, not unarmed combat; the effects in Russian words, no ids", (["axe", "cloak"], True, True))
+        "buff, not unarmed combat; the effects in Russian words, no ids", (["axe", "cloak"], True, True))
 def _():
     cloak = Item("cloak", "Cloak", slot="back", effects_off=(Effect("save", 1, "resistance"),))
-    _s, w = started(UNARMED, AXE, cloak, Item("ring", "Ring", slot="fingers", equipped=True), arrows(), Item("lab", "Lab"))
+    _s, w = started(UNARMED, AXE, cloak, Item("ring", "Ring", slot="fingers", equipped=True), arrows(), Item("lab", "Lab", base_buff=True))
     p = page(w, "inventory")
     text = cell(p, "cloak", "effects")
     return ids(p), not p.table.item(0, 0).icon().isNull(), "+1" in text and "save" not in text and "resistance" not in text
@@ -118,8 +118,8 @@ def _():
     return ids(page(w, "inventory")), s.view("defense")["modes"]["front"]
 
 
-@S.case("money-line", "part A: typed 12,5 -> 125 silver; typed -3: a warning, not a block; 'abc' is not a number: the old value stays",
-        (125, -30, True, (-30, "-3", True)))
+@S.case("money-line", "part A: typed 12 -> 12; typed -3: a warning, not a block; 'abc' is not a number: the old value stays",
+        (12, -3, True, (-3, "-3", True)))
 def _():
     s, w = started()
     line = page(w, "inventory").wealth
@@ -127,22 +127,22 @@ def _():
     def typed(text):
         line.money.setText(text)
         line.money.editingFinished.emit()
-        return s.character.money
-    a, b = typed("12,5"), typed("-3")
+        return s.character.coins
+    a, b = typed("12"), typed("-3")
     warned = ru("warning.money_negative") in w.blocks["combat"].message.text()
     c = typed("abc")
     return a, b, warned, (c, line.money.text(), w.blocks["combat"].message.text() == ru("gear.money_bad"))
 
 
-@S.case("money-catalog", "part A: 25 gold; the catalog, a dagger, Buy -> 24 gold on the line", ("24", 240))
+@S.case("money-catalog", "part A: 25; the catalog, a dagger for 10, Buy -> 15 on the line", ("15", 15))
 def _():
-    s, w = started(money=250)
+    s, w = started(coins=25)
     cp = open_page(w, "catalogs").page
     cp.kind.setCurrentIndex(cp.kind.findData("weapons"))
     QAPP.processEvents()
     cp.select([r.id for r in cp.rows].index("dagger"))
     cp.buttons["buy"].click()
-    return page(w, "inventory").wealth.money.text(), s.character.money
+    return page(w, "inventory").wealth.money.text(), s.character.coins
 
 
 @S.case("food-line", "part A: 6 pieces of 2 L: the line says 12, the load 12; Drop the bag -> 0 and the button says Pick up", (True, 12, 0, True))
@@ -176,7 +176,7 @@ def _():
 
 
 # ---------------------------------------------------------------- B: the unload
-@S.case("charges", "part B: arrows 20: -1 -> 19; +1 -> 20; Set 5 -> 5", ("19 / 20", "20 / 20", "5 / 20"))
+@S.case("charges", "part B: arrows 20: -1 -> 19; +1 -> 20; Set 5 -> 5", ("19", "20", "5"))
 def _():
     _s, w = started(arrows())
     p, out = page(w, "pouch"), []
@@ -202,8 +202,8 @@ def _():
 
 
 @S.case("zero-gone", "part B: the checkbox ticked in the row: at 0 the item is gone, one click on undo of the "
-        "Journal tab brings it back with its charge",
-        (False, True, [], ["arrows"], "1 / 20"))
+        "Journal tab brings it back with its piece",
+        (False, True, [], ["arrows"], "1"))
 def _():
     s, w = started(arrows(1))
     p = page(w, "pouch")
@@ -259,9 +259,9 @@ def _():
     return on, d.held["fingers"], s.view("items")["gear"]["places"]["ring"]
 
 
-@S.case("doll-no-base-item", "Q482: an item without a slot is not offered for any slot of the doll", [])
+@S.case("doll-no-base-item", "an immaterial item (the base) and a slotless thing (the bag) are not offered for any slot of the doll", [])
 def _():
-    _s, w = started(Item("lab", "Lab"))
+    _s, w = started(Item("lab", "Lab", base_buff=True), Item("book", "Lab book"))
     d = page(w, "doll")
     out = []
     for e in d.tiles:
@@ -309,10 +309,10 @@ def _():
 
 
 # ---------------------------------------------------------------- D: the base
-@S.case("base-item", "Q482: a ring without a slot is on the Base tab with 'gives a bonus'; no Equip, no Take to bag; AC 11",
+@S.case("base-item", "an immaterial ring is on the Base tab with 'gives a bonus'; no Equip, no Take to bag; AC 11",
         (["r"], True, set(), 11))
 def _():
-    s, w = started(Item("r", "Ring", effects_off=AC1))
+    s, w = started(Item("r", "Ring", base_buff=True, effects_off=AC1))
     p = pick(page(w, "base"), "r")
     return ids(p), cell(p, "r", "base_buff") == ru("gear.base_bonus"), shown(p) & {"equip", "hands", "take"}, s.view("defense")["modes"]["front"]
 
@@ -389,7 +389,7 @@ def _():
 
 # ---------------------------------------------------------------- the pictures of the tabs
 def sample():
-    tower = Item("lab", ru("gear.new_base_title"), effects_off=(Effect("skill:magic_art", 2, "circumstance"),), base_slot_cost=2)
+    tower = Item("lab", ru("gear.new_base_title"), base_buff=True, effects_off=(Effect("skill:magic_art", 2, "circumstance"),), base_slot_cost=2)
     return (UNARMED, Item("sword", "Longsword", kind="weapon", hands=1, weight_l=20, in_hands=True, hand="right", hp=10, hp_current=7,
                           durability=10),
             Item("helm", "Helm of focus", slot="head", equipped=True, weight_l=5, effects_off=(Effect("skill:perception", 2, "competence"),)),
@@ -397,14 +397,14 @@ def sample():
             Item("ring", "Ring of guard", slot="fingers", activation_day=2, effects_off=AC1),
             Item("cloak", "Cloak", slot="back", weight_l=5, effects_off=(Effect("save", 1, "resistance"),), requirements="Int 13"),
             Item("axe", "Axe", kind="weapon", hands=1, weight_l=10, hp=8, hp_current=3, durability=10, source="own"), arrows(14),
-            Item("scroll", "Scroll of Burning Gaze", usage=Usage(charges_max=3, charges_current=0, recharge="manual"), pouch=True),
+            Item("scroll", "Scroll of Burning Gaze", consumable=True, quantity=0, pouch=True),
             Item("potion", "Potion", consumable=True, quantity=3, weight_l=1, pouch=True, delete_when_empty=True), tower,
             Item("chest", "Chest", slot="back", carried=False, weight_l=100))
 
 
 @S.case("shots", "the screenshots of the four tabs, dark and light, normal and expanded doll", 10)
 def _():
-    _s, w = started(*sample(), money=125, food_count=6, food_weight_l=2)
+    _s, w = started(*sample(), coins=125, food_count=6, food_weight_l=2)
     w.resize(1920, 1080)
     ok = 0
     for theme in ("dark", "light"):

@@ -160,10 +160,13 @@ def end_combat_state(ch):
 @command
 def end_cycle(ch):
     """End of cycle (narrative.md [OWNER]): adds Attention (1 + levels 3, 6, 9... + drives 4+)
-    and burns unspent OV, drops BP above max. Nothing else: it does not run a long rest (separate button)."""
+    and burns unspent OV, drops BP above max; charges "cycle_end" go back to max (package 70 B). Nothing else: it does
+    not run a long rest (separate button)."""
     gain = dv.attention_per_cycle(ch)
     bp = min(ch.bp_current, dv.bp_max(ch))          # BP above max is dropped (package 8 C)
-    return commit(replace(ch, attention=ch.attention + gain, ov=0, bp_current=bp), "end_cycle",
+    new = replace(ch, attention=ch.attention + gain, ov=0, bp_current=bp)
+    new = us.status_recharge(new, us.recharge(new, us.CYCLE_END), (us.CYCLE_END,))
+    return commit(new, "end_cycle",
                   "attention +%d, OV %d burned" % (gain, ch.ov), {"gain": gain, "burned": ch.ov,
                                                                   "reminders": _open_quests(ch)})
 

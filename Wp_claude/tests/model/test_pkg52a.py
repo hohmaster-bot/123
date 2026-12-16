@@ -112,7 +112,7 @@ S.case("pouch-capacity", "effects pouch_capacity add to the 10 L", (10, 15))(_po
 
 
 def _base_buff():
-    ch, _ = run(hero(), "add_own_item", name="\u0421\u0438\u043b\u044c\u043d\u044b\u0439", kind="base")
+    ch, _ = run(hero(), "add_own_item", name="\u0421\u0438\u043b\u044c\u043d\u044b\u0439", immaterial=True)
     iid = ch.items[0].iid
     ch = dispatch(ch, "edit_entry", collection="items", oid=iid, effects_off=(Effect("stat:str", 2),),
                   base_slot_cost=10).state
@@ -124,8 +124,8 @@ def _base_buff():
             dv.ability_current(gone, "str"))
 
 
-# owner "Strong": 10 slots, +2 Str while at the base (12, 10 of 5 over); package 69 (Q482): it never leaves the base; removed -> 10
-S.case("base-buff", "a base item by hand: base buff, +2 Str at the base only",
+# owner "Strong": 10 slots, +2 Str while at the base (12, 10 of 5 over); package 70: immaterial, it never leaves the base; removed -> 10
+S.case("base-buff", "an immaterial item by hand: base buff, +2 Str at the base only",
        (True, False, "own", 12, (10, 5, True), "base_item_stays", 10))(_base_buff)
 
 
@@ -200,7 +200,7 @@ def _tower():
     ch = ck.at(ck.pack(ck.hero(stats={"int": 16}), "volshebnik_1").state, professionalism=2)
     ch = ck.taken(ch, "volsh_tower")
     lab = dispatch(ch, "catalog_add", kind="items", entry=ITEMS["volsh_tower_lab"]).state
-    own, _ = run(lab, "add_own_item", name="\u0421\u0435\u043a\u0440\u0435\u0442", kind="base", tower=True)
+    own, _ = run(lab, "add_own_item", name="\u0421\u0435\u043a\u0440\u0435\u0442", immaterial=True, tower=True)
     own = dispatch(own, "edit_entry", collection="items", oid=own.items[-1].iid, base_slot_cost=4).state
     return gv.tower_view(ch), gv.tower_view(lab), gv.tower_view(own), lab.items[-1].tags
 

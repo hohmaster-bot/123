@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2351)
+## Лишние ключи (нигде не нужны) (2366)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -271,6 +271,12 @@
 - `choice.tier.normal`
 - `choice.tier.simple`
 - `choice.tier.specialized`
+- `choice.usage.recharge.combat_end`
+- `choice.usage.recharge.combat_start`
+- `choice.usage.recharge.cycle_end`
+- `choice.usage.recharge.long_rest`
+- `choice.usage.recharge.manual`
+- `choice.usage.recharge.short_rest`
 - `choice.where.account`
 - `choice.where.class_tab`
 - `choice.where.reminder`
@@ -325,6 +331,7 @@
 - `class_tab.prog.own`
 - `class_tab.recharge.combat_end`
 - `class_tab.recharge.combat_start`
+- `class_tab.recharge.cycle_end`
 - `class_tab.recharge.long_rest`
 - `class_tab.recharge.manual`
 - `class_tab.recharge.short_rest`
@@ -764,6 +771,7 @@
 - `gear.base_note`
 - `gear.base_slots`
 - `gear.base_slots_hint`
+- `gear.base_spent`
 - `gear.base_stored`
 - `gear.card.close`
 - `gear.card.no_picture`
@@ -775,6 +783,7 @@
 - `gear.charges.title`
 - `gear.copy_name`
 - `gear.deactivate`
+- `gear.delete_empty`
 - `gear.delete_empty_hint`
 - `gear.doll_summary`
 - `gear.drop_ask`
@@ -800,6 +809,7 @@
 - `gear.hover.qualification`
 - `gear.hover.qualification_need`
 - `gear.hover.qualification_next`
+- `gear.hover.quantity`
 - `gear.hover.requirements`
 - `gear.hover.source`
 - `gear.hover.stored`
@@ -819,7 +829,6 @@
 - `gear.money_bad`
 - `gear.money_hint`
 - `gear.money_price`
-- `gear.money_unit`
 - `gear.new_base_title`
 - `gear.new_item_label`
 - `gear.new_item_title`
@@ -834,16 +843,22 @@
 - `gear.place.ready`
 - `gear.pouch_counter`
 - `gear.pouch_hint`
+- `gear.quantity.title`
 - `gear.quick.charges`
 - `gear.quick.charges_hint`
+- `gear.quick.consumable`
+- `gear.quick.consumable_hint`
 - `gear.quick.goes_base`
 - `gear.quick.goes_consumable`
+- `gear.quick.immaterial`
+- `gear.quick.immaterial_hint`
 - `gear.quick.litres`
 - `gear.quick.name`
 - `gear.quick.no_slot`
 - `gear.quick.place`
 - `gear.quick.place_hint`
 - `gear.quick.quantity`
+- `gear.quick.recharge`
 - `gear.quick.slot`
 - `gear.quick.title`
 - `gear.quick.weight`

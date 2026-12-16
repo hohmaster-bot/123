@@ -130,7 +130,6 @@
   {"id": "items.masterwork_attack", "value": 1, "type": "int", "group": "items", "unit": "to-hit", "description": "masterwork weapon attack bonus", "label": "rules.items.masterwork_attack", "min": 0, "max": 1000000},
   {"id": "items.masterwork_penalty_relief", "value": 1, "type": "int", "group": "items", "unit": "skill", "description": "masterwork armor: skill penalty smaller by", "label": "rules.items.masterwork_penalty_relief", "min": 0, "max": 1000000},
   {"id": "items.pouch_capacity_l", "value": 10, "type": "int", "group": "items", "unit": "L", "description": "the unload (belt pouch) capacity in L (RULES/gear.md Belt (unload): Base 10 L); effects pouch_capacity add to it; over it is a warning", "label": "rules.items.pouch_capacity_l", "min": 0, "max": 1000000},
-  {"id": "items.silver_per_gold", "value": 10, "type": "int", "group": "items", "unit": "silver", "description": "1 gold = this many silver (the line Den'gi is stored in silver, shown in gold; RULES/items_tabs.md)", "label": "rules.items.silver_per_gold", "min": 1, "max": 1000000},
   {"id": "items.broken_at_fraction", "value": 2, "type": "int", "group": "items", "unit": "", "description": "broken at max HP / this and below", "label": "rules.items.broken_at_fraction", "min": 0, "max": 1000000},
   {"id": "items.broken_skill_mult", "value": 2, "type": "int", "group": "items", "unit": "", "description": "a broken armor's skill penalty is multiplied by", "label": "rules.items.broken_skill_mult", "min": 0, "max": 1000000},
   {"id": "items.hardness_per_enchant", "value": 2, "type": "int", "group": "items", "unit": "hardness", "description": "hardness + this * enchantment N", "label": "rules.items.hardness_per_enchant", "min": 0, "max": 1000000},
@@ -207,6 +206,9 @@
     },
     "wp/storage/character_io.py": {
       "VERSION": "character file format version"
+    },
+    "wp/storage/read_compat.py": {
+      "SILVER_PER_GOLD": "how package 69 stored the money it showed (a file format, not a rule; package 70)"
     },
     "wp/core/effects.py": {
       "ALL_VALUE": "value 'all' = more than any real number"

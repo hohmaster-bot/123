@@ -2,8 +2,9 @@
 litres. The button above the table shows "Sloty bazy: zanyato / vsego" (over it: a warning, never a block); a click opens
 the purchase window of the base slots, the same one as on the Training tab.
 
-First stand the base items (no slot): they give their bonuses here and never leave the base. Any other item is only
-stored: no bonus, no weight; "Take to bag" takes it back. The tower line and its checkbox: package 52."""
+First stand the immaterial items (the checkbox "Nematerial'nyj", package 70): only they give their bonuses here, while
+their quantity lasts, and they never leave the base. Any other item is only stored: no bonus, no weight; "Take from the
+base" takes it back (a thing with a quantity into the unload). The tower line and its checkbox: package 52."""
 from PySide6.QtWidgets import QCheckBox, QPushButton
 
 from wp.app import gear_data as gd
@@ -19,6 +20,7 @@ BUY_SLOT = "tr_base_point"             # the catalog training "Ochko bazy" (buy_
 class BasePage(GearPage):
     TAB = "base"
     COLS = ("name", "base_slots", "base_buff", "effects", "charges", "state")
+    EMPTY_BOX = True
     ACTIONS = ("take", "use", "minus", "plus", "set_charges", "activate", "durability", "card", "own_edit", "effects",
                "drop", "new_base_item")
     REMOVABLE = True
@@ -54,12 +56,12 @@ class BasePage(GearPage):
         self.slots_button.setText(tr("tabs_page.base.slots_button"))
         self.slots_button.setToolTip(nt.tip(tr, s, "base_slots"))      # package 59 (GP31): every part of the maximum
         self.put_rows(tr, s, gl.base_rows(s.character.items, gear), lambda it: {
-            "base_buff": tr("gear.base_bonus" if it.iid in gear["base_items"] else "gear.base_stored")})
+            "base_buff": tr(gl.base_word(it, gear))})
         self.tower.setText(tr("gear.tower_box"))
         self.tower.setVisible(bool(gear["tower"][1]))
 
     def page_act(self, key):
-        """New base item: the name, then its form (package 52)."""
+        """New immaterial item: the name, then its form (packages 52, 70)."""
         win = self.block.win
         if win is None:
             return None
@@ -67,7 +69,7 @@ class BasePage(GearPage):
         name = win.ask_text(title, self._tr("gear.new_item_label"))
         if not (name or "").strip():
             return None
-        r = self.run("add_own_item", name=name.strip(), kind=gd.BASE_KIND, tower=self.tower.isChecked())
+        r = self.run("add_own_item", name=name.strip(), immaterial=True, tower=self.tower.isChecked())
         if r is not None and r.ok:
             from wp.ui.form_dialog import open_form
             open_form(win, "items_base", (r.info or {}).get("iid", ""), title=title)

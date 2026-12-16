@@ -13,6 +13,7 @@ from wp.commands.base import CommandError, command, commit
 from wp.model import derived_view as dv
 from wp.model import doll
 from wp.model import items as itm
+from wp.model import usage as us
 
 
 def _put(ch, item):
@@ -24,9 +25,11 @@ def check_wearable(ch, it):
     equipment item (package 45, owner Q330): it is never worn or held, it takes base slots only."""
     if itm.unarmed(it):
         raise CommandError("%s is always ready" % it.name, "unarmed_stays", values=(it.name,))
-    if itm.base_item(it):              # package 69 (Q482, final): no slot = a base item, never worn
-        raise CommandError("%s is a base buff: it lies at the base, never worn or held" % it.name,
+    if itm.immaterial(it):             # package 70 A: it lies at the base
+        raise CommandError("%s is immaterial: it lies at the base, never worn or held" % it.name,
                            "base_buff_not_equipment", values=(it.name,))
+    if not itm.slot_of(it):            # package 70 A: an ordinary thing of the bag
+        raise CommandError("%s has no slot" % it.name, "item_without_slot", values=(it.name,))
     if itm.defensive(it) and not dv.works(ch, it):
         raise CommandError("%s cannot be put on: item HP %d (%s)" % (
             it.name, itm.hp_current(it), "destroyed" if it.destroyed else "repair it first"), "cannot_put_item_hp", values=(
@@ -119,25 +122,29 @@ def without_item(ch, iid):
 
 @command
 def use_consumable(ch, iid="", n=1):
-    """Use n of a consumable (gear.md "Consumables", package 13 D): quantity -n, refused below 0; package 69: a
-    consumable with charges (a scroll 1 or 3, arrows 20) spends its charges (spend_charge: the cooldown counts). At 0 the
-    item stays (spent, grey, weight 0); only remove_item deletes it. on_use_status: that status is
-    activated; if it cannot be activated, the whole use is refused (assumption Q87)."""
+    """Use n of a consumable (gear.md "Consumables", package 13 D): quantity -n, refused below 0 and while its cooldown
+    runs; package 70: a thing with charges (a wand) spends a charge the same way (spend_charge). At quantity 0 the
+    thing stays (spent, grey, weight 0) unless it is marked to be deleted. on_use_status: that status is activated; if it cannot be activated, the whole use is refused (assumption Q87)."""
     it = ch.item(iid)
     n = int(n)
-    if not itm.expendable(it):
+    if itm.counter_of(it) is None:
         raise CommandError("%s is not a consumable" % it.name, "not_consumable", values=(it.name,))
     if n < 1:
         raise CommandError("use at least 1", "use_least_1")
-    have = itm.charges_of(it)[0]
+    have = itm.counter_of(it)[0]
     if have - n < 0:
         raise CommandError("not enough %s: have %d, use %d" % (it.name, have, n), "not_enough_have_use",
                            values=(it.name, have, n))
-    if itm.charged(it):
+    if not itm.expendable(it):
         from wp.commands import usage_cmds
         new = usage_cmds.spend_charge(ch, "item", iid, n).state
     else:
-        new = _put(ch, itm.with_charges(it, have - n))
+        cool, rounds = us.cooldown("item", it)
+        if cool > 0:
+            raise CommandError("%s is on cooldown (%d rounds left)" % (it.name, cool), "cooldown_rounds_left",
+                               values=("item", iid, cool))
+        left = itm.with_counter(it, have - n)
+        new = _put(ch, us.with_values("item", left, cool=rounds) if rounds > 0 else left)
     if it.on_use_status:
         from wp.commands import combat_cmds as cc
         st = next((s for s in new.statuses if s.sid == it.on_use_status), None)

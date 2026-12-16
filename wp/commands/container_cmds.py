@@ -3,11 +3,11 @@ really work"). Warn, never block (DESIGN.md 4): every warning id goes to Result.
 
 - move_item(iid, place): bag / pouch (the unload) / base. The item leaves the doll and the hands. base = not carried
   (no weight; base slots, a base buff gives its bonus there, RULES/gear.md "Base contents"); pouch = carried in the
-  unload (RULES/gear.md "Belt (unload)": consumables, base 10 L). A base item (no slot, package 69, the owner's final
-  Q482) never leaves the base: refused, base_item_stays; unarmed combat is in no bag. Warnings: base_over (more base slots than the base
+  unload (RULES/gear.md "Belt (unload)": things with a quantity, base 10 L). An immaterial item (package 70, the owner's
+  correction of Q482) never leaves the base: refused, base_item_stays; unarmed combat is in no bag. Warnings: base_over (more base slots than the base
   has), pouch_over (over the unload capacity), pouch_not_consumable (the unload is for consumables).
-- add_own_item(name, place, kind): an item made by hand (source "own"); kind "base" = an item placed on the base "by
-  agreement with the master" (owner): base buff, lies at the base, the tag tower when tower=True.
+- add_own_item(name, place, immaterial): an item made by hand (source "own"); immaterial = a buff of the base "by
+  agreement with the master" (owner): weight 0, lies at the base, the tag tower when tower=True.
 - set_requirements_met(iid, on): the checkbox "I meet the conditions" (owner, package 52 Part 2).
 - add_own_ability(title, text, mode, charges_max, recharge, number_name, number_formula): the player's own ability
   (owner: "Class abilities are NOT built by us: the player creates his own"): mode permanent (a feat: its effects
@@ -22,15 +22,15 @@ from wp.model import gear_view as gv
 from wp.model import ids
 from wp.model import items as itm
 from wp.model import sheet_numbers as sn
+from wp.model import usage as us
 from wp.model.character import Feat, Item, Usage
 from wp.model.class_types import ClassActive, ClassNumber
 
 OWN = "own"                            # the source of a record the player made by hand
-BASE_KIND = itm.BASE_KIND              # Item.kind of a base item "by agreement with the master"
 MODES = ("permanent", "toggle", "active")
-RECHARGES = ("manual", "short_rest", "long_rest", "combat_start", "combat_end")
+RECHARGES = us.SHOWN                   # the restore moments of charges in the order of the forms (package 70 B)
 WARNINGS = ("base_over", "pouch_over", "pouch_not_consumable", "wrong_slot", "requirements_unmet",
-            "qualification_missing", "base_item_at_base", "money_negative")
+            "qualification_missing", "money_negative")
 
 
 def _item(ch, iid):
@@ -66,8 +66,8 @@ def move_item(ch, iid="", place=gv.BAG):
     it = _item(ch, iid)
     if itm.unarmed(it):
         raise CommandError("%s is always ready" % it.name, "unarmed_stays", values=(it.name,))
-    if place != gv.BASE and itm.base_item(it):
-        raise CommandError("%s has no slot: it stays at the base" % it.name, "base_item_stays", values=(it.name,))
+    if place != gv.BASE and itm.immaterial(it):
+        raise CommandError("%s is immaterial: it stays at the base" % it.name, "base_item_stays", values=(it.name,))
     if gv.place(it) == place:
         raise CommandError("%s is already there" % it.name, "already_there", values=(it.name,))
     new_it = replace(it, equipped=False, worn_slot="", in_hands=False, hand="", carried=place != gv.BASE, pouch=place == gv.POUCH)
@@ -76,11 +76,11 @@ def move_item(ch, iid="", place=gv.BAG):
 
 
 @command
-def add_own_item(ch, name="", place=gv.BAG, kind="", tower=False, weight_l=0, quantity=1, slot="",
-                 charges=0, base_slot_cost=1):
+def add_own_item(ch, name="", place=gv.BAG, immaterial=False, tower=False, weight_l=0, quantity=1, slot="",
+                 charges=0, recharge=us.MANUAL, base_slot_cost=1, consumable=False):
     """Package 58 (GP22): the short form of the Inventory tab also gives the weight (L), the quantity and the slot.
-    Package 69: charges > 0 = a thing with charges that are used up (arrows 20, a scroll 1 or 3); made for the unload
-    without a slot = a consumable; without any slot = a base item: it goes to the base (warning base_item_at_base)."""
+    Package 70: consumable = the quantity is used up (made for the unload without a slot it always is; it goes to the
+    unload); charges > 0 come back at the moment `recharge`; immaterial = it lies at the base, weight 0."""
     name = str(name).strip()
     if not name:
         raise CommandError("an item needs a name", "name_required")
@@ -94,26 +94,27 @@ def add_own_item(ch, name="", place=gv.BAG, kind="", tower=False, weight_l=0, qu
         raise CommandError("a number below 0", "out_of_range", values=(min(charges, base_slot_cost), 0, None), min=0)
     if place not in gv.PLACES:
         raise CommandError("unknown place %r" % (place,), "unknown_place", values=(place,))
-    base = kind == BASE_KIND
-    if base:
-        place = gv.BASE
+    if recharge not in us.RECHARGES:
+        raise CommandError("unknown recharge %r" % (recharge,), "unknown_recharge", values=(recharge,))
+    if immaterial:
+        place, weight_l, slot = gv.BASE, 0, ""
+    elif consumable and place == gv.BAG:
+        place = gv.POUCH
     iid = ids.make_id(name, [it.iid for it in ch.items])
-    it = Item(iid=iid, name=name, kind=kind, source=OWN, base_buff=base, carried=place != gv.BASE,
-              pouch=place == gv.POUCH, tags=(gv.TOWER_TAG,) if base and tower else (), weight_l=weight_l,
+    it = Item(iid=iid, name=name, source=OWN, base_buff=bool(immaterial), carried=place != gv.BASE,
+              pouch=place == gv.POUCH, tags=(gv.TOWER_TAG,) if immaterial and tower else (), weight_l=weight_l,
               quantity=quantity, slot=slot, base_slot_cost=base_slot_cost,
-              consumable=place == gv.POUCH and not slot,
-              usage=Usage(charges, charges, itm.USED_UP) if charges else None)
-    it, warn = laid(it)
+              consumable=bool(consumable) or (place == gv.POUCH and not slot and not charges),
+              usage=Usage(charges, charges, recharge) if charges else None)
     new = replace(ch, items=ch.items + (it,))
-    return commit(new, "add_own_item", "%s added" % name,
-                  {"iid": iid, "warnings": ([] if place == gv.BASE else warn) + place_warnings(new, it)})
+    return commit(new, "add_own_item", "%s added" % name, {"iid": iid, "warnings": place_warnings(new, it)})
 
 
 def laid(it):
-    """(the new item in its place, warnings): a thing without a slot goes to the base at once (package 69, Q482)."""
-    if not itm.base_item(it):
-        return it, []
-    return replace(it, carried=False, pouch=False), ["base_item_at_base"]
+    """A new item in its place (package 70): immaterial = at the base, a thing with a quantity = in the unload."""
+    if itm.immaterial(it):
+        return replace(it, carried=False, pouch=False)
+    return replace(it, pouch=True) if itm.slot_of(it) == itm.POUCH_SLOT and itm.expendable(it) else it
 
 
 @command
@@ -130,8 +131,9 @@ def use_warnings(ch, it):
 
 
 def item_usable(it):
-    """What "Use" does for an item: "consumable" (use_consumable), "charge" (spend_charge) or "" (nothing)."""
-    if itm.expendable(it):
+    """What "Use" does for an item: "consumable" (use_consumable: quantity -1, or a charge -1 with the status of the
+    use), "charge" (spend_charge) or "" (nothing)."""
+    if itm.expendable(it) or (itm.charged(it) and (it.on_use_status or it.aftermath)):
         return "consumable"
     return "charge" if itm.charged(it) else ""
 

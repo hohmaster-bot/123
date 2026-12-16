@@ -259,10 +259,10 @@ class CatalogsPage(Page):
             refusal = offer.get(key, True) if row is not None else True
             self.buttons[key].setEnabled(refusal is None)
             self.buttons[key].setToolTip(i18n.text_for(refusal, lang) if refusal not in (None, True) else "")
-        silver = gear_data.money_price(row.kind, row.entry) if row is not None else None
-        if silver is not None and offer.get("buy") is None and self.session.character is not None:    # package 69
-            self.buttons["buy"].setToolTip(self._tr("gear.money_price", price=gear_data.money_text(silver),
-                                                    have=gear_data.money_text(self.session.character.money)))
+        cost = gear_data.money_price(row.kind, row.entry) if row is not None else None
+        if cost is not None and offer.get("buy") is None and self.session.character is not None:    # package 69
+            self.buttons["buy"].setToolTip(self._tr("gear.money_price", price=cost,
+                                                    have=self.session.character.coins))
 
     def new_file(self):
         """Package 40 P5 (decision 6): a new user catalog file of the chosen type; its source label is asked."""

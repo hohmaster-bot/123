@@ -1,9 +1,8 @@
 """Package 52: where an item is, the unload (Razgruzka), the tower part of the base, the item requirements.
 Computed on read (D6); nothing here is stored.
 
-- place(it): hands / doll / pouch / base / bag, or ready = unarmed combat (package 69); an item without a slot is
-  always at the base (items.base_item). An item at the base is not carried (Item.carried
-  False); the unload is carried (Item.pouch, it weighs like the bag: RULES/gear.md "Belt (unload)", Q384).
+- place(it): hands / doll / pouch / base / bag, or ready = unarmed combat (package 69); an immaterial item is always at
+  the base (items.immaterial, package 70). An item at the base is not carried (Item.carried False); the unload is carried (Item.pouch, it weighs like the bag: RULES/gear.md "Belt (unload)", Q384).
 - pouch_view(ch): (used L, capacity L, over): capacity = the constant items.pouch_capacity_l ("Base 10 L") + the
   effects "pouch_capacity" (gear.md: "buffs or injuries can add bonus belt slots"); over is a warning, never a block.
 - tower_view(ch): (used, max): the base slots of the items tagged "tower" lying at the base (tagged_base_slots) of the
@@ -80,14 +79,14 @@ def view(ch):
     """{"places": {iid: place}, "marks": {iid: (unticked, missing)}, "met": {iid: ticked}, "pouch": (used, cap, over),
     "base": (used, max, over), "tower": (used, max, over)}."""
     return {"places": {it.iid: place(it) for it in ch.items},
-            "base_items": frozenset(it.iid for it in ch.items if itm.base_item(it)),
-            "charges": {it.iid: itm.charges_of(it) for it in ch.items},
+            "immaterial": frozenset(it.iid for it in ch.items if itm.immaterial(it)),
+            "charges": {it.iid: itm.counter_of(it) for it in ch.items},
             "auto_delete": frozenset(it.iid for it in ch.items if it.delete_when_empty),
             "weights": {it.iid: itm.weight_l(it) for it in ch.items},
             "spent": frozenset(it.iid for it in ch.items if itm.spent(it)),
             "slots": {it.iid: itm.slot_of(it) for it in ch.items},
             "expendable": frozenset(it.iid for it in ch.items if itm.expendable(it)),
-            "money": ch.money, "food": (ch.food_count, ch.food_weight_l),
+            "money": ch.coins, "food": (ch.food_count, ch.food_weight_l),
             "bag_dropped": bool(ch.ignore_bag_weight),
             "marks": {it.iid: requirement_marks(ch, it) for it in ch.items},
             "met": {it.iid: it.requirements_met for it in ch.items},     # the checkbox (set_requirements_met)

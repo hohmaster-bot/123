@@ -18,7 +18,9 @@ tests (model/test_pkg47b.py) compare them with the owner's prices. Readings (OPE
   spell Expeditious Retreat is learned free (package 51, owner Q377: source professionalism, "Ono nichego ne stoilo");
 - package 65 (owner 2026-12-15, DESIGN_SYSTEM L4): the bond item is the STAFF (volsh_bond_staff), the bond creature the
   familiar; no book bond (the spellbook is the standard one every Volshebnik has: volsh_spellcasting);
-- the stick, the mage's book and the magic components are items with the owner's names only.
+- package 70 (owner): the stick is a WEAPON (a magic artifact), slot hands, held in one hand, hardness and item HP of the
+  catalog club (no damage dice, weight or weapon group given: left empty, Q494); the mage's book and the magic components
+  are ordinary things of the bag (no slot).
 Run: python Wp_claude/tests/characters/make_clementine.py  (writes clementine.json next to this file)"""
 import os
 import sys
@@ -126,8 +128,11 @@ def build():
     for name in (wood, magic, art):
         b.run("buy_skill_rank", name=name)
     b.steps.append(("\u041d\u0430\u0432\u044b\u043a\u0438", "\u0420\u0430\u043d\u0433\u0438 I (\u043f\u0440\u043e\u0434) x3", before - b.ch.training))
+    club = next(e for e in cs.load_shipped("weapons").entries if e["id"] == "club")
     for title in ITEMS:
-        b.run("add_entry", collection="items", record=Item(iid="", name=title))
+        stick = {"kind": "weapon", "slot": "hands", "hands": 1, "durability": club["durability"], "hp": club["hp"]}
+        b.run("add_entry", collection="items", record=Item(iid="", name=title, **(stick if title == ITEMS[0] else {})))
+    b.run("equip_hands", iid=next(i.iid for i in b.ch.items if i.name == ITEMS[0]))
     b.run("edit_sheet", hp_current=dv.hp_max(b.ch))   # the player fixes the current HP to the new max by hand
     b.run("long_rest")                  # a new character starts with every resource at its max
     return b.ch, b.steps

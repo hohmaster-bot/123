@@ -16,7 +16,7 @@ Each file: rules, then numeric examples (use them as tests).
 | classes_magic.md | class editor tabs, mana/slots restore |
 | classes.md | the classes catalog: class entries, class abilities, level packs, choice groups (package 45; sources classes_src/) |
 | resources.md | HP, temp HP, balance, pain, trauma points, spirit, mana, overload, comfort, class resources, zero initiative, buffs |
-| items_tabs.md | the tabs Inventory, Unload, Doll, Base: the slot rule (no slot = base item), charges, money, food (package 69) |
+| items_tabs.md | the tabs Inventory, Unload, Doll, Base: where an item lives (the bag, «Нематериальный» at the base), quantity or charges, money, food (packages 69, 70) |
 | gear.md | doll, hands, belt, bag, weight/load, base, armor, qualification, item codes |
 | progression.md | level up, training, weapon mastery, spell mastery |
 | skills.md | skill categories and costs |
@@ -64,8 +64,8 @@ Search a file by its heading (`grep -n "^## "`), then read only that section.
   sections: Doll [OWNER] (5) | Qualification (17) | Belt (unload) [OWNER] (38) | Bag (46) | Weight [OWNER] (52) | Base (resource for strengthening) [OWNER] (84) | Armor [OWNER] (97) | Masterwork [OWNER, package 8; package 9 closes Q39, Q40] (134) | Enchantment [OWNER, package 5] (149) | Item HP [OWNER, package 6, closes Q31] (173) | Item codes / sharing [OWNER] (218) | Enabled / disabled (activation) [OWNER] (223) | Consumables [OWNER, package 13 D] (239) | Charges and cooldown [OWNER, package 14 B; closes Q94] (251) | Base contents [OWNER text above; built in package 16 G7] (265) | Load display (package 30) [OWNER; closes Q197; the numbers do not change] (277) | Containers, requirements [OWNER package 52; built in package 52] (283)
 - `injuries.md` (55 lines): trauma points, injuries
   sections: Trauma points (OT) [OWNER] (4) | Injury [OWNER] (28) | Healing rating (RL) [OWNER] (46)
-- `items_tabs.md` (71 lines): the tabs Inventory, Unload, Doll, Base: the slot rule (no slot = base item), charges, money, food (package 69)
-  sections: The slot decides where an item lives [OWNER, package 69, Q482 final] (6) | Bag («Инвентарь») (17) | Item data never disappears [OWNER, package 69, Q487] (23) | Unload («Разгрузка») (29) | Doll («Кукла») (39) | Base («База») (49) | Money («Деньги») [OWNER, package 69; replaces "money is narrative", packages 17 and 42] (59) | Food («Еда») [OWNER, package 69] (68)
+- `items_tabs.md` (92 lines): the tabs Inventory, Unload, Doll, Base: where an item lives (the bag, «Нематериальный» at the base), quantity or charges, money, food (packages 69, 70)
+  sections: Where an item lives [OWNER, package 70: the correction, replaces Q482 of package 69] (6) | Bag («Инвентарь») (19) | Item data never disappears [OWNER, package 69, Q487] (25) | «Количество» or «Заряды» [OWNER, package 70; replaces "a consumable = charges" of package 69, closes Q491] (31) | Unload («Разгрузка») (47) | Doll («Кукла») (53) | Base («База») (63) | Money («Деньги») [OWNER, packages 69, 70; replaces "money is narrative", packages 17 and 42] (73) | Food («Еда») [OWNER, package 69] (81) | Old files [OWNER, package 70: read, never rewritten on the disk by themselves] (86)
 - `modules.md` (47 lines): the rule sets Классик / Годбаунд / Ранниаг (catalog tab "Механики", package 47)
   sections: The tab and the choice [OWNER] (4) | Классик [OWNER] (17) | Годбаунд [OWNER] (21) | Ранниаг [OWNER] (32)
 - `narrative.md` (93 lines): quirks, stories, courts, quests, drives, attention

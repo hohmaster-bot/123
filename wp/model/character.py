@@ -96,7 +96,7 @@ class Item:
     condition_tag: str = "none"        # display only: none / combat_only / out_of_combat_only
     weight_l: int = 0
     quantity: int = 1                  # how many (weight = unit weight * quantity; gear.md "Consumables", pkg 13 D)
-    consumable: bool = False           # used up by use_consumable; at 0 "spent" (grey, weight 0; items.expendable)
+    consumable: bool = False           # its QUANTITY is used up; at 0 "spent" (grey, weight 0; items.expendable)
     on_use_status: str = ""            # status id activated when the consumable is used
     aftermath: str = ""                # package 56: a status id applied after the use (when on_use_status ends, or at once)
     aftermath_ask: bool = False        # package 56: False = applied automatically, True = a reminder with a button
@@ -119,7 +119,7 @@ class Item:
     qualification_bought: int = 0      # package 43 P4: the qualification level bought for THIS item (one level a step)
     qualification_abilities: Tuple[QualificationAbility, ...] = ()   # by level (package 43 P4, owner decision 3)
     finesse: bool = False              # column "F." of the table: finesse AND light (one flag, owner)
-    price_sp: int = 0                  # price in silver (1 gp = 10 sp)
+    price_sp: int = 0                  # the price, a plain number (package 70; the old name stays in the files)
     damage_small: str = ""             # dice, small size
     damage_medium: str = ""            # dice, medium size
     crit_range: int = 20               # lowest d20 that threatens
@@ -145,7 +145,7 @@ class Item:
     slot: str = ""                     # doll slot id (wp/catalog/data/doll_slots.json); "" = no slot (package 16 E)
     ilvl: Optional[int] = None         # item level ILVL (doll.md); None = not given (package 21, Q133)
     base_slot_cost: int = 1            # base slots taken while left at the base (gear.md "Base"; grey items 0)
-    base_buff: bool = False            # package 44 (Q117, owner decision 3): gives its bonuses while it lies at the base
+    base_buff: bool = False            # the checkbox "Nematerial'nyj" (package 70 A; package 44): a buff of the base
     source: str = ""                   # where it came from (loot, shop, template:<id>...), a label
     tags: Tuple[str, ...] = ()         # free tags ("trophy"; package 36, decision 13): tagged_base_slots:<tag>
     triggers: Tuple[Trigger, ...] = ()   # reminders on events or by hand (package 36, decision 6)
@@ -157,7 +157,7 @@ class Item:
     requirements: str = ""             # package 52 (owner): the requirements, free text (hover, form); never blocks
     requirements_met: bool = False     # package 52: "the character meets the conditions", ticked by the player
     worn_slot: str = ""                # package 69: the doll slot it is worn in when that is not its own (slot stays)
-    delete_when_empty: bool = False    # package 69: removed by itself when its charges are used up (default: stays, grey)
+    delete_when_empty: bool = False    # package 69: removed by itself at quantity 0 (default: stays, grey)
 
 
 @dataclass(frozen=True)
@@ -443,7 +443,7 @@ class Character:
     save_stats: Dict[str, str] = field(default_factory=lambda: {"fort": "con", "ref": "dex", "will": "wis"})
     active_stance: Optional[str] = None   # feat id of the active stance (combat.md "Stances", Q74)
     ignore_bag_weight: bool = False    # bag weight not counted (gear.md "drop bag" button, package 8 E)
-    money: int = 0                     # package 69: the line "Den'gi", in silver (model/money.py; may be below 0)
+    coins: int = 0                     # the line "Den'gi", one plain number (package 70, model/money.py; may be below 0)
     food_count: int = 0                # package 69: pieces of food in the bag
     food_weight_l: int = 0             # package 69: the weight of ONE piece (L); load += count * this
     log: Tuple[LogEntry, ...] = ()

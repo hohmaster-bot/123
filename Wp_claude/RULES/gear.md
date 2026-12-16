@@ -240,7 +240,7 @@ Mechanism: ARCH/mechanisms.md#item-activation-tabs.
 - Item fields quantity (default 1) and consumable (bool). Weight counts unit weight * quantity (for every item).
 - Command use_consumable(item_id, n=1): quantity -n, refused below 0 (and for a non-consumable). At quantity 0 the item
   stays in the list, greyed (derived flag spent) and weighs 0; only remove_item deletes it. Items are never removed
-  automatically, except with the checkbox «Удалять, когда закончится» [OWNER, package 69] (items_tabs.md "Unload").
+  automatically, except with the checkbox «Удалять, когда закончится» [OWNER, packages 69, 70] (items_tabs.md "«Количество»").
 - Optional field on_use_status (a status id in the container): using the consumable activates that status; if the
   status cannot be activated (already active, no charge...) the whole use is refused (assumption Q87).
 - [OWNER, Q86] The older field count is removed; only quantity remains (old files: count is dropped on load; the
@@ -252,7 +252,7 @@ Mechanism: ARCH/mechanisms.md#item-activation-tabs.
 Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
 - Anything usable may have charges and a cooldown: an item (and its abilities), a status entry, a feat, an attack
   record, a maneuver. Optional fields (Usage): charges_max, charges_current, recharge ("short_rest" | "long_rest" |
-  "combat_start" | "combat_end" (package 17) | "manual"), cooldown_rounds, cooldown_current. A status keeps its existing charges (rest rules as
+  "combat_start" | "combat_end" (package 17) | "cycle_end" (package 70) | "manual"), cooldown_rounds, cooldown_current. A status keeps its existing charges (rest rules as
   before, Q97) and gets cooldown_rounds / cooldown_current.
 - Commands: spend_charge(owner_kind, owner_id, n=1) (refused below 0 or while cooldown_current > 0; with
   cooldown_rounds > 0 the spending starts the cooldown), set_charges, restore_charges.
@@ -271,7 +271,7 @@ Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
   slots and give permanent bonuses while they lie at the base (flag Item.base_buff, editable in the item form; the
   owner example "Strong" is one; package 45: not a shipped catalog item). Ordinary weapons, armor, activated items and slot items give NOTHING at the base;
   their bonuses act only while worn / held. An item gives either its normal bonuses or, when activated, its activated
-  bonuses. [OWNER, package 69, Q482 final] A base item = an item WITHOUT a slot (items_tabs.md); the flag alone also marks one. Tests: Strong at the base -> Str 12; a longsword
+  bonuses. [OWNER, package 70] The flag is the checkbox «Нематериальный» of the item (items_tabs.md): the only mark of a base buff. Tests: Strong at the base -> Str 12; a longsword
   with +1 attack at the base -> attack unchanged, held -> +1.
 
 ## Load display (package 30) [OWNER; closes Q197; the numbers do not change]
@@ -289,11 +289,11 @@ Mechanism: ARCH/mechanisms.md#containers-and-requirements.
   pouch_capacity add); over it or a non-consumable = a warning, never a block; its items are carried (they weigh).
   Tests: potions 3 x 2 L = 6 of 10; + a rope 5 L = 11 of 10, two warnings; a worn belt pouch_capacity +5 -> 15.
 - [OWNER, package 67] "Every item has a slot; no slot = a base bonus." Every armor of the catalog goes into the slot "armor"
-  («Броня»), a shield into the hands; every worn item is visible on the doll (check: doll_layout.unseen). Own items (Q482, package 69): the same rule.
+  («Броня»), a shield into the hands; every worn item is visible on the doll (check: doll_layout.unseen). [OWNER, package 70] CHANGED for own items: no slot = an ordinary thing of the bag (items_tabs.md).
 - Кукла: one item per slot (swap takes the old one off); an item put into ANOTHER slot goes in with the warning
   "обычно носят в другом слоте" (warn, never block); the bonuses of a worn item count while it is worn (D-SRC2).
 - База: "занято X из Y" on the База tab (and the tower line "Башня: занято X из Y" on the База and Класс tabs,
-  Q339 / Q386); a base item "by agreement with the master" is made by hand (kind base: name, description, slots,
+  Q339 / Q386); a base item "by agreement with the master" is made by hand («Нематериальный»: name, description, slots,
   bonus in the effect editor, a button = charges); over the slots = a warning. Tests: 6 items of 1 slot on 5 slots ->
   6 of 5 with the warning; "Strong" made by hand: 10 slots, +2 Str at the base only.
 - Requirements (owner: "requirements of an item can be ANYTHING, so they are written in the item DESCRIPTION"): the

@@ -341,10 +341,10 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `auto_delete`: frozenset
   - `bag_dropped`: bool
   - `base`: tuple[bool|int]
-  - `base_items`: frozenset
   - `charges`: map
   - `expendable`: frozenset
   - `food`: tuple[int]
+  - `immaterial`: frozenset
   - `marks`: map
   - `met`: map
   - `money`: int

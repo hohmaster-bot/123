@@ -1,7 +1,7 @@
 """The rerolls of the character (package 38, owner decision 7; wp/core/rerolls.py).
 
-The carriers: feats (race abilities are feats), items (anywhere on the character), active statuses, quirks that are
-not burned, injuries, trainings. A reroll is addressed by ref "<kind>:<carrier id>:<reroll id>".
+The carriers: feats (race abilities are feats), items (anywhere on the character; from the base only an immaterial item
+whose quantity lasts: package 70 A), active statuses, quirks that are not burned, injuries, trainings. A reroll is addressed by ref "<kind>:<carrier id>:<reroll id>".
 rows(ch) -> ((ref, source ref, source name, reroll name, left, max, recharge), ...) in carrier order.
 find(ch, ref) -> (collection, key, carrier, reroll) or None; put(ch, ref, reroll) -> the character with it.
 refill(ch, rules) -> every reroll whose recharge rule is in rules back to max (rests, combat start / end).
@@ -10,6 +10,7 @@ from dataclasses import replace
 
 from wp.core import rerolls as rr
 from wp.core.effects import is_effective
+from wp.model import items as itm
 
 CARRIERS = (("feat", "feats", "fid"), ("item", "items", "iid"), ("status", "statuses", "sid"),
             ("quirk", "quirks", "kid"), ("injury", "injuries", "jid"), ("training", "trainings", "tid"))
@@ -24,6 +25,8 @@ def _shown(kind, x):
         return is_effective(x)
     if kind == "quirk":
         return not x.burned
+    if kind == "item":
+        return not itm.at_base(x) or (itm.immaterial(x) and not itm.spent(x))
     return True
 
 

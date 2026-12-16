@@ -5,7 +5,8 @@ Owners: item, status, feat, attack (record), maneuver.
     cooldown_rounds, cooldown_current);
   - status: its existing charges (Pool; rests restore them as before) + cooldown_rounds / cooldown_current.
 spend: refused below 0 or while cooldown_current > 0; with cooldown_rounds > 0 it starts the cooldown.
-The tick lowers every cooldown by 1. Rests and start_combat restore Usage charges by their recharge rule
+The tick lowers every cooldown by 1. Rests, the start and the end of a combat and the end of a cycle (package 70 B)
+restore Usage charges by their recharge rule
 (a long rest also restores "short_rest" ones, like pools, assumption Q96).
 """
 from dataclasses import replace
@@ -18,8 +19,10 @@ SHORT_REST = "short_rest"
 LONG_REST = "long_rest"
 COMBAT_START = "combat_start"
 COMBAT_END = "combat_end"          # package 17: master counters
+CYCLE_END = "cycle_end"            # package 70 (owner): the end of the cycle (end_cycle)
 MANUAL = "manual"
-RECHARGES = (SHORT_REST, LONG_REST, COMBAT_START, COMBAT_END, MANUAL)
+RECHARGES = (SHORT_REST, LONG_REST, COMBAT_START, COMBAT_END, CYCLE_END, MANUAL)
+SHOWN = (COMBAT_END, SHORT_REST, LONG_REST, CYCLE_END, MANUAL, COMBAT_START)   # the owner's five, then the old one
 _FIELD = {"item": ("items", "iid"), "status": ("statuses", "sid"), "feat": ("feats", "fid"),
           "attack": ("attacks", "rid"), "maneuver": ("maneuvers", "mid")}
 

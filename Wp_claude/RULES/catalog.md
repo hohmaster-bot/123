@@ -154,7 +154,7 @@ Mechanism: ARCH/mechanisms.md#generic-form-engine.
 - Weapons, armor and shields are taken from the catalog into the inventory as items with the stored fields of their
   card (weight, damage dice as TEXT, crit, hands, weapon groups as a stored field, armor / shield bonus, max Dex,
   penalties, hardness, HP). No weapon group mechanics; no training price. [OWNER, package 69] Buy takes
-  the MONEY price of the card (items_tabs.md "Money"); a card without a price: Add only, Buy is greyed.
+  the MONEY price of the card, its number as written (items_tabs.md "Money"); a card without a price: Add only, Buy is greyed.
 - Spells are taken into the spell list of the character (name, circle, classes, text, source catalog:<id>). Buy pays
   the new spell price of the training rules (20 + 10 * circle^2, half with a book); Add is free. A spell already
   taken from the same entry is refused.

@@ -1,9 +1,9 @@
 """Package 69 (owner 2026-12-16): the item tabs, money, food. EXPECTED by hand from RULES/items_tabs.md:
-- Q482 (final): an item without a slot is a base item: it lies at the base, gives its bonuses there, is never worn or
-  moved to the bag; any other item at the base is only stored;
+- the owner's correction of package 70: an item without a slot is an ordinary thing of the bag (test_pkg70a); an
+  immaterial item (Item.base_buff) lies at the base and gives its bonuses there; anything else there is only stored;
 - at the base only the base slots count, elsewhere only the weight; the food adds pieces x the weight of one piece;
-- charges -1 / +1 / set; at 0 the item stays unless "delete when it runs out" is on (one undo step);
-- a catalog purchase takes the money price; below 0 = a warning; Q487: the data of an item never disappears.
+- the quantity -1 / +1 / set; at 0 the item stays unless "delete when it runs out" is on (one undo step);
+- a catalog purchase takes the price of the card; below 0 = a warning; Q487: the data of an item never disappears.
 Run: python Wp_claude/tests/model/test_pkg69a.py"""
 import io
 import json
@@ -38,8 +38,7 @@ AC1 = (Effect("ac", 1, "deflection"),)
 
 
 def arrows(n=20, **kw):
-    return Item("arrows", "Arrows", usage=Usage(charges_max=20, charges_current=n, recharge="manual"), weight_l=3,
-                pouch=True, **kw)
+    return Item("arrows", "Arrows", consumable=True, quantity=n, weight_l=1, pouch=True, **kw)
 
 
 def hero(*items, **kw):
@@ -62,31 +61,14 @@ def shipped(kind, eid):
     return next(e for e in cs.load_shipped(kind).entries if e["id"] == eid)
 
 
-# ---------------------------------------------------------------- Q482: the slot decides
+# ---------------------------------------------------------------- the slot decides
 def ac(ch):
     s = Session(os.path.join(TMP, "v"), os.path.join(TMP, "vs"))
     s.character = ch
     return s.view("defense")["modes"]["front"]
 
 
-@S.case("no-slot-base", "Q482: a ring without a slot lies at the base and gives +1 AC there; refused to wear, to the hands, "
-        "onto the doll, into the bag and the unload",
-        ("base", 11, ["base_buff_not_equipment"] * 3, ["base_item_stays"] * 2))
-def _():
-    ch = hero(Item("r", "Ring", effects_off=AC1))
-    return (gv.place(ch.item("r")), ac(ch),
-            [why(ch, "equip_item", iid="r"), why(ch, "equip_hands", iid="r"), why(ch, "equip_to_slot", iid="r", slot="fingers")],
-            [why(ch, "move_item", iid="r", place=p) for p in ("bag", "pouch")])
-
-
-@S.case("no-slot-old-file", "Q482: an old file says the ring without a slot is worn: it is at the base all the same, the doll "
-        "does not show it", ("base", False))
-def _():
-    it = Item("r", "Ring", equipped=True, effects_off=AC1)
-    return gv.place(it), itm.on_doll(it)
-
-
-@S.case("slot-ring", "Q482: the same ring with the slot fingers: the bag gives nothing (10), worn +1 (11), at the base nothing",
+@S.case("slot-ring", "a ring with the slot fingers: the bag gives nothing (10), worn +1 (11), at the base nothing",
         (("bag", 10), ("doll", 11), ("base", 10)))
 def _():
     ch = hero(Item("r", "Ring", slot="fingers", effects_off=AC1))
@@ -102,17 +84,6 @@ def _():
                                      arrows(), Item("e", "e", consumable=True), Item("f", "f"))]
 
 
-@S.case("new-items-at-base", "Q482: the short form without a slot puts the thing at the base with a warning; with a slot into the "
-        "bag; made for the unload it is a consumable",
-        (("base", ["base_item_at_base"]), ("bag", []), ("pouch", [])))
-def _():
-    out = []
-    for kw in ({}, {"slot": "belt"}, {"place": "pouch", "charges": 3}):
-        r = run(hero(), "add_own_item", name="X", **kw)
-        out.append((gv.place(r.state.items[-1]), list(r.info["warnings"])))
-    return tuple(out)
-
-
 # ---------------------------------------------------------------- D: weight or base slots
 @S.case("weight-or-slots", "part D: a chest 100 L with 2 base slots: in the bag load 100 and base 0; at the base load 0 and base 2; "
         "back again", ((100, 0), (0, 2), (100, 0)))
@@ -123,10 +94,10 @@ def _():
     return tuple((dv.carried_weight_l(c), gv.view(c)["base"][0]) for c in (ch, there, back))
 
 
-@S.case("stored-gives-nothing", "part D: an axe with the effect AC +1 at the base gives nothing, a base item beside it does; both take "
+@S.case("stored-gives-nothing", "part D: an axe with the effect AC +1 at the base gives nothing, an immaterial item beside it does; both take "
         "a slot", (11, 2))
 def _():
-    ch = hero(Item("axe", "Axe", kind="weapon", hands=1, carried=False, effects_off=AC1), Item("lab", "Lab", effects_off=AC1))
+    ch = hero(Item("axe", "Axe", kind="weapon", hands=1, carried=False, effects_off=AC1), Item("lab", "Lab", base_buff=True, effects_off=AC1))
     return ac(ch), gv.view(ch)["base"][0]
 
 
@@ -137,15 +108,18 @@ def _():
     return "base_over" in r.info["warnings"], used, over
 
 
-# ---------------------------------------------------------------- B: charges
-@S.case("charges", "part B: arrows 20: -1 -> 19, set 5, +1 -> 6; 21 and below 0 refused", (19, 5, 6, "charges_must_0", "not_enough_charges_have"))
+# ---------------------------------------------------------------- B: the number of a thing
+@S.case("charges", "arrows 20: -1 -> 19, set 5, +1 -> 6, set 25 (bought more: no maximum); below 0 refused; a wand of 5: 6 refused",
+        (19, 5, 6, 25, "not_enough_charges_have", "charges_must_0"))
 def _():
     ch = hero(arrows())
     a = run(ch, "change_item_charges", iid="arrows", delta=-1).state
     b = run(a, "set_item_charges", iid="arrows", value=5).state
     c = run(b, "change_item_charges", iid="arrows", delta=1).state
-    return tuple(itm.charges_of(x.item("arrows"))[0] for x in (a, b, c)) + (
-        why(ch, "change_item_charges", iid="arrows", delta=1), why(hero(arrows(0)), "change_item_charges", iid="arrows", delta=-1))
+    d = run(c, "set_item_charges", iid="arrows", value=25).state
+    wand = hero(Item("w", "Wand", usage=Usage(charges_max=5, charges_current=5, recharge="manual")))
+    return tuple(itm.counter_of(x.item("arrows"))[0] for x in (a, b, c, d)) + (
+        why(hero(arrows(0)), "change_item_charges", iid="arrows", delta=-1), why(wand, "change_item_charges", iid="w", delta=1))
 
 
 @S.case("zero-stays", "part B: the last arrow: the item stays, spent, weighs 0 (both by -1 and by Use)", [(True, 0, 0)] * 2)
@@ -154,17 +128,17 @@ def _():
     for cmd in ("change_item_charges", "use_consumable"):
         ch = run(hero(arrows(1)), cmd, iid="arrows").state
         it = ch.item("arrows")
-        out.append((itm.spent(it), itm.weight_l(it), itm.charges_of(it)[0]))
+        out.append((itm.spent(it), itm.weight_l(it), itm.counter_of(it)[0]))
     return out
 
 
-@S.case("use-cooldown", "gear.md Charges and cooldown: Use of a wand 3 / 3 with a cooldown of 2 rounds: 2 / 3 and 2 rounds to wait; the second "
+@S.case("use-cooldown", "gear.md Charges and cooldown: Use of 3 potions with a cooldown of 2 rounds: 2 left and 2 rounds to wait; the second "
         "Use is refused", (2, 2, "cooldown_rounds_left"))
 def _():
-    wand = Item("w", "Wand", consumable=True, usage=Usage(charges_max=3, charges_current=3, recharge="manual", cooldown_rounds=2), pouch=True)
+    wand = Item("w", "Potion", consumable=True, quantity=3, usage=Usage(recharge="manual", cooldown_rounds=2), pouch=True)
     ch = run(hero(wand), "use_consumable", iid="w").state
     u = ch.item("w").usage
-    return u.charges_current, u.cooldown_current, why(ch, "use_consumable", iid="w")
+    return ch.item("w").quantity, u.cooldown_current, why(ch, "use_consumable", iid="w")
 
 
 def session(ch, tag):
@@ -174,7 +148,7 @@ def session(ch, tag):
 
 
 @S.case("zero-deletes", "part B: with the checkbox the item is gone at 0, its name is in the result; ONE undo brings back the item with "
-        "its charge; a pile of potions the same way",
+        "its piece; a pile of potions the same way",
         ((), ("Arrows",), [("arrows", 1)], ()))
 def _():
     s = session(hero(arrows(1)), "del")
@@ -182,7 +156,7 @@ def _():
     r = s.dispatch("change_item_charges", iid="arrows", delta=-1)
     gone = s.character.items
     s.undo()
-    back = [(i.iid, itm.charges_of(i)[0]) for i in s.character.items]
+    back = [(i.iid, itm.counter_of(i)[0]) for i in s.character.items]
     one = hero(Item("p", "Potion", consumable=True, quantity=1, pouch=True, delete_when_empty=True))
     return gone, r.info["deleted"], back, run(one, "use_consumable", iid="p").state.items
 
@@ -192,7 +166,7 @@ def _():
     return Item("x", "x").delete_when_empty
 
 
-@S.case("no-charges", "part B: a thing without charges has nothing to count", ("item_no_charges", "item_no_charges"))
+@S.case("no-charges", "part B: an axe has nothing to count and nothing to run out", ("item_no_charges", "item_no_quantity"))
 def _():
     ch = hero(Item("axe", "Axe", kind="weapon", hands=1))
     return why(ch, "change_item_charges", iid="axe", delta=1), why(ch, "set_delete_when_empty", iid="axe", on=True)
@@ -207,34 +181,34 @@ def _():
     return dv.carried_weight_l(ch), dv.carried_weight_l(fed), dv.carried_weight_l(down), why(ch, "set_food", count=-1)
 
 
-@S.case("money-typed", "items_tabs.md Money: 12,5 gold = 125 silver, shown 12.5; -3 gold is stored with a warning",
-        (125, "12.5", None, (-30, ["money_negative"])))
+@S.case("money-typed", "items_tabs.md Money: one plain number; 12,5 and abc are not a whole number; -3 is stored with a warning",
+        (1200, None, None, (-3, ["money_negative"])))
 def _():
     r = run(hero(), "set_money", value=money.parse("-3"))
-    return money.parse("12,5"), money.text(125), money.parse("abc"), (r.state.money, r.info["warnings"])
+    return money.parse("1 200"), money.parse("12,5"), money.parse("abc"), (r.state.coins, r.info["warnings"])
 
 
-@S.case("money-purchase", "part A: 25 gold, a dagger for 10 silver = 1 gold -> 24 (240 silver), no training spent; with 0 gold -> "
-        "-1 gold and the warning; Add takes it for free",
-        ((240, 50, "dagger"), (-10, ["money_negative"]), 250))
+@S.case("money-purchase", "part A: 25, a dagger for 10 -> 15, no training spent; with 0 -> -10 and the warning; Add takes it for free",
+        ((15, 50, "dagger"), (-10, ["money_negative"]), 25))
 def _():
     e = shipped("weapons", "dagger")
-    rich = hero(money=250, training=50)
+    rich = hero(coins=25, training=50)
     r = run(rich, "catalog_buy", kind="weapons", entry=e)
     poor = run(hero(), "catalog_buy", kind="weapons", entry=e)
     free = run(rich, "catalog_add", kind="weapons", entry=e).state
-    return ((r.state.money, r.state.training, r.state.items[-1].wkind), (poor.state.money, poor.info["warnings"]), free.money)
+    return ((r.state.coins, r.state.training, r.state.items[-1].wkind), (poor.state.coins, poor.info["warnings"]), free.coins)
 
 
 @S.case("money-no-price", "part A: an improvised weapon has no price: Buy is refused, Add works", ("no_money_price", 1))
 def _():
     e = shipped("weapons", "improvised")
-    return why(hero(money=99), "catalog_buy", kind="weapons", entry=e), len(run(hero(), "catalog_add", kind="weapons", entry=e).state.items)
+    return why(hero(coins=99), "catalog_buy", kind="weapons", entry=e), len(run(hero(), "catalog_add", kind="weapons", entry=e).state.items)
 
 
-@S.case("money-prices", "items_tabs.md Money: 3 gp = 30 silver, 5 sp = 5; '15 pr.' is an unknown money (Q489)", [30, 5, None, 7, None])
+@S.case("money-prices", "package 70 (closes Q489): the number of the card is the price: 15 = 15, '15 pr.' = 15, '3 gp' = 3, no price = None",
+        [15, 15, 3, None, None])
 def _():
-    return [money.price_of({"p": v}, "p") for v in ("3 gp", "5 sp", "15 pr.", 7, "")]
+    return [money.price_of({"p": v}, "p") for v in (15, "15 \u043f\u0440.", "3 gp", "", "-")]
 
 
 # ---------------------------------------------------------------- Q487: nothing is lost
@@ -290,13 +264,14 @@ def opened(name):
 
 
 @S.case("old-saves", "the old and the current save of Clementine open, keep every item and every field after a save, the file on disk is "
-        "untouched; money 0, no food; the things without a slot (the stick, the book, the components) are base items",
-        [(4, True, True, (0, 0, 0), ["ready", "base", "base", "base"])] * 2)
+        "untouched; money 0, no food; package 70: the book and the components lie in the bag, the stick of the current file is "
+        "in the hands",
+        [(4, True, True, (0, 0, 0), ["ready", "bag", "bag", "bag"]), (4, True, True, (0, 0, 0), ["ready", "hands", "bag", "bag"])])
 def _():
     out = []
     for name in ("clementine_before_68.json", "clementine.json"):
         ch, again, same = opened(name)
-        out.append((len(ch.items), again.items == ch.items, same, (ch.money, ch.food_count, ch.food_weight_l),
+        out.append((len(ch.items), again.items == ch.items, same, (ch.coins, ch.food_count, ch.food_weight_l),
                     [gv.place(i) for i in ch.items]))
     return out
 
@@ -304,13 +279,13 @@ def _():
 @S.case("new-fields-saved", "the new numbers live in the file: money, food, the checkbox, the chosen slot",
         (-5, 6, 2, True, "neck"))
 def _():
-    ch = hero(arrows(delete_when_empty=True), Item("hat", "Hat", slot="head", equipped=True, worn_slot="neck"), money=-5,
+    ch = hero(arrows(delete_when_empty=True), Item("hat", "Hat", slot="head", equipped=True, worn_slot="neck"), coins=-5,
               food_count=6, food_weight_l=2)
     path = os.path.join(TMP, "x.json")
     cio.save(ch, path)
     json.loads(io.open(path, encoding="utf-8").read())
     c = cio.load(path)
-    return c.money, c.food_count, c.food_weight_l, c.item("arrows").delete_when_empty, c.item("hat").worn_slot
+    return c.coins, c.food_count, c.food_weight_l, c.item("arrows").delete_when_empty, c.item("hat").worn_slot
 
 
 if __name__ == "__main__":

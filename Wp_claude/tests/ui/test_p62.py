@@ -107,7 +107,7 @@ if QT:
 
     def _green():
         s, w = klementin("green")
-        crown = Item("venets", u"\u0412\u0435\u043d\u0435\u0446", equipped=True, effects_off=(Effect("stat:int", 4, "enhancement"),))
+        crown = Item("venets", u"\u0412\u0435\u043d\u0435\u0446", slot="head", equipped=True, effects_off=(Effect("stat:int", 4, "enhancement"),))
         r = s.dispatch("add_entry", collection="items", record=crown)
         pump()
         txt, names = line(w)

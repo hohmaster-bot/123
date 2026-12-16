@@ -5,18 +5,15 @@ from wp.commands import container_cmds as cc
 from wp.model import doll_layout as dl
 from wp.model import gear_view as gv
 from wp.model import money
+from wp.model import usage as us
 
 BAG, POUCH, BASE, DOLL, HANDS = gv.BAG, gv.POUCH, gv.BASE, gv.DOLL, gv.HANDS
-OWN, BASE_KIND, MODES, RECHARGES = cc.OWN, cc.BASE_KIND, cc.MODES, cc.RECHARGES
+OWN, MODES, RECHARGES, BY_HAND = cc.OWN, cc.MODES, cc.RECHARGES, us.MANUAL
 ENTRY_IDS, HAND_ENTRIES = dl.ENTRY_IDS, dl.HAND_ENTRIES
 READY, POUCH_SLOT, HANDS_SLOT = gv.READY, gv.itm.POUCH_SLOT, gv.itm.HANDS_SLOT
 UNARMED, slot_of = gv.itm.UNARMED, gv.itm.slot_of
 PICTURE = "item"                       # the image_for target kind of an item picture (package 69)
-money_text, money_parse = money.text, money.parse
-
-
-def silver_per_gold():
-    return int(money.PER_GOLD)
+money_parse = money.parse
 
 
 def slot_ids(session):
@@ -32,14 +29,17 @@ def picture(session, iid):
     return None if path == images.PLACEHOLDER else path
 
 
+THING = "thing"                        # the picture of an item without a slot
+
+
 def icon_kind(it, gear):
-    """Which line picture stands for the item: unarmed, its slot type, consumable or base."""
+    """Which line picture stands for the item: unarmed, its slot type, consumable, base or a plain thing (no slot)."""
     if gear["places"][it.iid] == READY:
         return "unarmed"
-    if it.iid in gear["base_items"]:
+    if it.iid in gear["immaterial"]:
         return "base"
     slot = gear["slots"][it.iid]
-    return "consumable" if it.iid in gear["expendable"] and slot == POUCH_SLOT else slot
+    return "consumable" if it.iid in gear["expendable"] and slot == POUCH_SLOT else slot or THING
 
 
 def durability(session, iid):
@@ -56,7 +56,7 @@ def durability(session, iid):
 
 
 def money_price(kind, entry):
-    """Package 69: the money price of a catalog entry in silver, or None."""
+    """The money price of a catalog entry (a plain number), or None."""
     from wp.commands import catalog_take_cmds as ct
     return ct.money_price(kind, entry)
 
