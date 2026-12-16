@@ -20,6 +20,7 @@ KIND = {
     "status": ("add_status", "activate_status", "remove_status", "delete_status", "set_status_duration",
                "set_status_hidden", "set_status_favorite", "set_negative_state"),
     "charges": ("spend_charge", "set_charges", "restore_charges", "spend_pool", "restore_pool", "add_pool",
+                "pool_action", "add_counter", "edit_counter", "change_counter", "move_counter", "remove_counter",
                 "edit_pool", "remove_pool", "spend_bp", "restore_all_balance", "spend_reaction", "restore_reactions",
                 "spend_reroll", "restore_reroll"),
     "rest": ("short_rest", "long_rest", "long_rest_end_combat"),

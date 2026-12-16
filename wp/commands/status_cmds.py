@@ -49,7 +49,7 @@ def _built(entry, ticks, timer, source):
         st = replace(st, duration=ef.TICKS, full_ticks=ticks, remaining=0)
     if timer:
         st = replace(st, kind=ef.TIMER, effects=(), one_shot=(), per_tick_hp=0, per_tick_dice="", per_tick_restore={},
-                     triggers=(), rerolls=(), charges=None, charge_per_round=0, aftermath="")
+                     triggers=(), rerolls=(), pools=(), charges=None, charge_per_round=0, aftermath="")
     return st
 
 

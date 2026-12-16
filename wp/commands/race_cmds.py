@@ -29,7 +29,7 @@ def _granted(ch, a, entries, rid=None):
         t = fcat.from_entries([e]).templates[0]
         out.append(Feat(fid=fid, title=t.name, flags=t.flags, source=races.source_of(rid or ch.race_id), cost=0,
                         effects=t.effects, granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance,
-                        rerolls=t.rerolls,
+                        rerolls=t.rerolls, pools=t.pools,
                         held_by="feat:" + a["id"]))
     return tuple(out)
 

@@ -16,6 +16,7 @@ from dataclasses import replace
 
 from wp.catalog import convert
 from wp.core import rerolls as rr
+from wp.core import resource_types as rt
 from wp.core.damage import Pool
 from wp.core.effects import OneShot, Status
 from wp.core.triggers import Trigger
@@ -99,12 +100,15 @@ def _status(rid, d, source=None):
                   source=source or source_of(rid),
                   duration=d.get("duration", "infinite"), note=d.get("text", ""), triggers=_triggers(d),
                   charges=Pool(int(charges), int(charges)) if charges else None,
-                  rerolls=rr.from_data(d.get("rerolls")), tags=tuple(str(t) for t in d.get("tags", ())), **extra)
+                  rerolls=rr.from_data(d.get("rerolls")), pools=rt.grants_from_data(d.get("pools")),
+                  tags=tuple(str(t) for t in d.get("tags", ())), **extra)
 
 
 def _pool(rid, p, source=None):
     return ResourcePool(p["id"], p.get("name", p["id"]), p.get("max", 0), int(p.get("current", 0)),
-                        p.get("restore", "manual"), source or source_of(rid))
+                        p.get("restore", "manual"), source or source_of(rid), where=rt.where_of(p.get("where")),
+                        order=int(p.get("order", 0)), icon=str(p.get("icon", "")), remind=bool(p.get("remind", False)),
+                        actions=rt.actions_from_data(p.get("actions")))   # package 68
 
 
 def _quirk(rid, q, source=None):
@@ -134,7 +138,16 @@ def take_ability(ch, rid, a, cost=None, source=None):
         brought.append("base_speed:%d" % int(ch.base_speed))
         fields["base_speed"] = int(a["speed"])
     feat = replace(feat, brought=tuple(brought))
-    return replace(ch, feats=ch.feats + (feat,), **fields)
+    return _started(replace(ch, feats=ch.feats + (feat,), **fields), a, brought)
+
+
+def _started(ch, a, brought):
+    """Package 68: a new pool whose data names a start value (a number or a formula) starts with it."""
+    from wp.model import formulas as fx
+    starts = {p["id"]: p["start"] for p in a.get("pools", ()) if str(p.get("start", "")).strip()
+              and "pools:" + p["id"] in brought}
+    return ch if not starts else replace(ch, pools=tuple(
+        replace(p, current=max(0, fx.safe_value(starts[p.pid], ch))) if p.pid in starts else p for p in ch.pools))
 
 
 def race_name(ch):

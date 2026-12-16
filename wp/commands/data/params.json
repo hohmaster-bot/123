@@ -23,6 +23,8 @@
   "add_drive": {"level_notes": "map?"},
   "add_entry": {"record": "record?"},
   "add_pool": {"max": "intstr", "current": "int?"},
+  "add_counter": {"max": "int?"},
+  "edit_counter": {"name": "str?", "value": "int?", "max": "int?"},
   "gain_pool": {"amount": "intstr"},
   "add_status": {"status": "record:Status?", "ticks": "int?"},
   "add_template": {"template": "record:Template?"},

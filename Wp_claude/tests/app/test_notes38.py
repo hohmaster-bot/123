@@ -50,7 +50,7 @@ S.case("add", "decision 8: two notes, on a block and on a tab; ids made by the p
 S.case("edit-move-delete", "decision 8: edit the text, move to the bottom strip, delete the first",
        [("note_2", "bottom_strip", "Second")])(
     lambda: notes(run(app(), ("note_add", {"target": "combat", "text": "First"}),
-                      ("note_add", {"target": "rerolls", "text": "2"}),
+                      ("note_add", {"target": "favorites", "text": "2"}),
                       ("note_edit", {"nid": "note_2", "text": "Second"}),
                       ("note_move", {"nid": "note_2", "target": "bottom_strip"}),
                       ("note_remove", {"nid": "note_1"}))))

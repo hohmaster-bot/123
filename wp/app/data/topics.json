@@ -21,6 +21,29 @@
    "maneuvers",
    "log"
   ],
+  "pool_action": [
+   "all"
+  ],
+  "add_counter": [
+   "resources",
+   "log"
+  ],
+  "edit_counter": [
+   "resources",
+   "log"
+  ],
+  "change_counter": [
+   "resources",
+   "log"
+  ],
+  "move_counter": [
+   "resources",
+   "log"
+  ],
+  "remove_counter": [
+   "resources",
+   "log"
+  ],
   "add_drive": [
    "notebook",
    "statuses",
@@ -100,12 +123,14 @@
    "log"
   ],
   "attention_to_base_points": [
+   "resources",
    "items",
    "notebook",
    "training",
    "log"
   ],
   "attention_to_training": [
+   "resources",
    "notebook",
    "training",
    "log"
@@ -121,23 +146,27 @@
    "all"
   ],
   "buy_armor_grade": [
+   "resources",
    "defense",
    "training",
    "trainings",
    "log"
   ],
   "buy_attention_course": [
+   "resources",
    "training",
    "trainings",
    "log"
   ],
   "buy_base_slot": [
+   "resources",
    "items",
    "training",
    "trainings",
    "log"
   ],
   "buy_combat_basics": [
+   "resources",
    "attacks",
    "defense",
    "training",
@@ -152,17 +181,20 @@
    "log"
   ],
   "buy_item_qualification": [
+   "resources",
    "items",
    "training",
    "trainings",
    "log"
   ],
   "buy_language": [
+   "resources",
    "training",
    "trainings",
    "log"
   ],
   "buy_maneuver": [
+   "resources",
    "maneuvers",
    "training",
    "trainings",
@@ -179,6 +211,7 @@
    "log"
   ],
   "buy_seed": [
+   "resources",
    "notebook",
    "training",
    "trainings",
@@ -192,12 +225,14 @@
    "log"
   ],
   "buy_skill_rank": [
+   "resources",
    "skills",
    "training",
    "trainings",
    "log"
   ],
   "buy_spell_upgrade": [
+   "resources",
    "spells",
    "training",
    "trainings",
@@ -207,6 +242,7 @@
    "all"
   ],
   "buy_weapon_grade": [
+   "resources",
    "attacks",
    "defense",
    "training",
@@ -225,6 +261,7 @@
    "log"
   ],
   "convert_attention": [
+   "resources",
    "notebook",
    "training",
    "log"
@@ -371,6 +408,7 @@
    "log"
   ],
   "learn_spell": [
+   "resources",
    "spells",
    "training",
    "trainings",
@@ -386,6 +424,7 @@
    "all"
   ],
   "make_language_native": [
+   "resources",
    "training",
    "trainings",
    "log"
@@ -409,6 +448,7 @@
    "log"
   ],
   "promote_skill": [
+   "resources",
    "skills",
    "training",
    "trainings",
@@ -826,6 +866,7 @@
    "log"
   ],
   "sprout_seed": [
+   "resources",
    "notebook",
    "training",
    "trainings",
@@ -882,10 +923,12 @@
   ],
   "spend_reroll": [
    "rerolls",
+   "resources",
    "log"
   ],
   "restore_reroll": [
    "rerolls",
+   "resources",
    "log"
   ],
   "effect_add": [

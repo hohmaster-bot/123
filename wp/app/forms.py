@@ -23,6 +23,7 @@ import typing
 from collections import namedtuple
 
 from wp.core import formula as cf
+from wp.model import pool_view
 from wp.storage import typecheck
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "forms.json")
@@ -65,10 +66,12 @@ DEF = load()
 def _code_enum(name):
     from wp.commands import pool_cmds
     from wp.core import derived, effects
-    from wp.core import rerolls, skills, triggers
+    from wp.core import rerolls, resource_types, skills, triggers
     from wp.model.character import ABILITIES
-    from wp.model import usage
+    from wp.model import pool_actions, usage
     return {"sizes": derived.SIZES, "recharges": usage.RECHARGES, "restores": pool_cmds.RESTORES,
+            "pool_places": resource_types.WHERE, "pool_action_kinds": resource_types.ACTION_KINDS,
+            "pool_action_sides": ("", resource_types.SELF) + tuple(pool_actions.SHEET),
             "durations": (effects.INFINITE, effects.TICKS, effects.END_OF_COMBAT),
             "trigger_events": triggers.EVENTS + (triggers.MANUAL,), "trigger_actions": ("",) + triggers.ACTIONS,
             "reroll_recharges": rerolls.RECHARGES, "skill_tiers": skills.TIERS, "abilities": ABILITIES,
@@ -92,7 +95,8 @@ def choices(session, key, form=""):
     if isinstance(src, list):
         return tuple(src)
     if src.startswith(CODE):
-        return tuple(_code_enum(src[len(CODE):]))
+        own = tuple("pool:" + p.pid for p in session.character.pools) if src == CODE + "pool_action_sides" else ()
+        return tuple(_code_enum(src[len(CODE):])) + own
     from wp.catalog import store as cs
     return ("",) + tuple(e["id"] for e, _layer in cs.merged(session.catalog(src[len(CATALOG):])))
 
@@ -205,6 +209,8 @@ def character_name(session):
 def record(session, collection, oid):
     from wp.commands import edit_cmds
     key, rec = edit_cmds._find(session.character, collection, oid)
+    if collection == "pools" and rec.actions is None:      # package 68: the actions its class entry gives are shown
+        rec = dataclasses.replace(rec, actions=pool_view.actions(rec))
     return rec
 
 

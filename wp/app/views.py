@@ -23,6 +23,7 @@ from wp.model import iterative as itv
 from wp.model import load_view as lv
 from wp.model import maneuver_view as mv
 from wp.model import pick_flags
+from wp.model import pool_actions
 from wp.model import pool_view as pv
 from wp.model import rule_set
 from wp.model import spell_view as sv
@@ -52,7 +53,10 @@ def resources(ch, session=None):
             "bp": _pool(dv.bp_pool(ch)), "spirit": _pool(dv.spirit_pool(ch)), "mana": _pool(dv.mana_pool(ch)),
             "comfort": _pool(dv.comfort_pool(ch)), "pain": dv.pain_total(ch), "ot": ch.trauma,
             "overload": ch.overload, "reactions": _pool(reaction_cmds.reactions_pool(ch)),
-            "pools": tuple((p.pid, p.name, _pool_row(ch, p)) for p in ch.pools),
+            "pools": tuple((p.pid, p.name, _pool_row(ch, p)) for p in pv.ordered(ch)),
+            "pool_info": pool_actions.info(ch),                  # package 68: the place, the source, the actions
+            "account": {"training": ch.training, "attention": ch.attention},
+            "counters": tuple((c.cid, c.name, c.value, c.max) for c in ch.counters),
             "actions": action_cmds.actions_view(ch),
             "flasks": flask.view(ch, session.app if session is not None else None),
             "damage_types": tuple(dfv.TYPES), "buttons": _resource_buttons(session), "mechanics": rule_set.view(ch)}

@@ -708,13 +708,17 @@
      "id": "volsh_research_spell",
      "name": "Исследование заклинаний: бесплатное заклинание (в месяц)",
      "max": "1",
-     "restore": "manual"
+     "restore": "manual",
+     "where": "class_tab",
+     "remind": true
     },
     {
      "id": "volsh_research_upgrade",
      "name": "Исследование заклинаний: улучшение до трех заклинаний (раз в месяц)",
      "max": "1",
-     "restore": "manual"
+     "restore": "manual",
+     "where": "class_tab",
+     "remind": true
     }
    ]
   },
@@ -860,7 +864,20 @@
      "id": "volsh_reservoir",
      "name": "Резервуар магии",
      "max": "level",
-     "restore": "manual"
+     "restore": "manual",
+     "actions": [
+      {
+       "id": "mana",
+       "kind": "transfer",
+       "name": "Влить ману",
+       "back_name": "Вернуть ману",
+       "from": "mana",
+       "to": "self",
+       "ratio": 1,
+       "both_ways": true,
+       "cost_actions": 1
+      }
+     ]
     }
    ]
   },
@@ -1089,7 +1106,9 @@
      "id": "volsh_muse_mana",
      "name": "Вдохновение музы: мана в месяц (не больше удвоенного уровня)",
      "max": "2 * level",
-     "restore": "manual"
+     "restore": "manual",
+     "where": "class_tab",
+     "remind": true
     }
    ]
   },
@@ -1107,6 +1126,16 @@
      "id": "muse_comfort",
      "name": "Обожание музы: комфорта в месяц (не товарищ)",
      "formula": "level / 2"
+    }
+   ],
+   "pools": [
+    {
+     "id": "volsh_muse_adoration",
+     "name": "Обожание музы: зерно музе или комфорт (раз в месяц)",
+     "max": "1",
+     "restore": "manual",
+     "where": "class_tab",
+     "remind": true
     }
    ]
   },
@@ -2082,7 +2111,20 @@
      "id": "unstable",
      "name": "Нестабильная энергия",
      "max": "level + int_mod",
-     "restore": "manual"
+     "restore": "manual",
+     "actions": [
+      {
+       "id": "mana",
+       "kind": "transfer",
+       "name": "Влить ману",
+       "back_name": "Вернуть ману",
+       "from": "mana",
+       "to": "self",
+       "ratio": 1,
+       "both_ways": true,
+       "cost_actions": 1
+      }
+     ]
     }
    ],
    "effects": [

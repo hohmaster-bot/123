@@ -7,6 +7,7 @@ from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
 from wp.core import formula as fm
+from wp.core import resource_types as rt
 from wp.model import formulas as fx
 from wp.model import blocks as blk
 from wp.model import ids
@@ -31,6 +32,8 @@ def _check(p):
             fx.validate(p.max)         # a number or a formula (package 14 C)
     except fm.FormulaError as e:
         raise CommandError("bad pool max formula %r: %s" % (p.max, e), "bad_pool_max_formula", values=(p.max, e))
+    if p.where not in rt.WHERE:        # package 68
+        raise CommandError("where must be one of %s" % ", ".join(rt.WHERE), "not_allowed", values=(p.where,), allowed=rt.WHERE)
     if (not isinstance(p.max, str) and p.max < 0) or p.current < 0:
         raise CommandError("pool values cannot be negative", "pool_values_cannot_negative")
     return p
@@ -54,11 +57,11 @@ def restore_by(ch, rule):
 
 
 @command
-def add_pool(ch, name="", max=0, current=None, restore=MANUAL):
+def add_pool(ch, name="", max=0, current=None, restore=MANUAL, where=rt.RESOURCES):
     """max: a number or a formula (buffs.md "Formulas"); current defaults to the max on the current sheet."""
     m = max if isinstance(max, str) else int(max)
     p = _check(ResourcePool(pid=ids.make_id(name or "pool", (x.pid for x in ch.pools)), name=name, max=m,
-                            current=0 if current is None else int(current), restore=restore))
+                            current=0 if current is None else int(current), restore=restore, where=where, actions=()))
     if current is None:
         p = replace(p, current=pv.max_of(ch, p))
     return commit(replace(ch, pools=ch.pools + (p,)), "add_pool", "pool %s %d/%d" % (p.name, p.current, pv.max_of(ch, p)),
@@ -77,6 +80,8 @@ def edit_pool(ch, pid="", **fields):
 @command
 def remove_pool(ch, pid=""):
     p = _find(ch, pid)
+    if pv.carrier_ref(p):              # package 68: it would come back at once: it lives in its source (D-SRC)
+        raise CommandError("%s comes from its source" % p.name, "pool_from_source", values=(p.name, pv.origin(ch, p)[0]))
     return commit(replace(ch, pools=tuple(x for x in ch.pools if x.pid != pid)), "remove_pool", "pool %s removed" % p.name)
 
 

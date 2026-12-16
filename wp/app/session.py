@@ -345,22 +345,15 @@ class Session(object):
         if command not in NON_UNDOABLE and int(self.setting("undo_depth")) > 0:
             self._undo = (self._undo + [(self.character, command)])[-int(self.setting("undo_depth")):]
             self._redo = []
+        topics = topics_of(command)
+        if [p.source for p in self.character.pools] != [p.source for p in result.state.pools]:
+            topics = (ALL,)            # package 68: a resource came or went with its carrier: every block reads again
         self.character = result.state
-        return self._changed(topics_of(command), self._ask_negative(dict(result.info)))
+        return self._changed(topics, self._ask_negative(dict(result.info)))
 
     def _ask_negative(self, info):
         from wp.app import negative_ask        # package 64 (Q453): HP dropped below 0 -> the question at once
         return negative_ask.ask(self, info)
-        choice = self.ask_negative_state()
-        if choice not in (nst.DYING, nst.RESTING):
-            return info
-        info["warnings"] = tuple(w for w in info.get("warnings", ()) if not (isinstance(w, tuple) and w and
-                                                                           w[0] == NEGATIVE_DEFAULT))
-        if choice != nst.DYING:
-            with journal.stamped(files.stamp(self.clock())):
-                self.character = character_dispatch(self.character, "set_negative_state", state=choice).state
-        info["negative_state"] = choice
-        return info
 
     def _changed(self, topics, info):
         new = tuple((k, tuple(v)) for k, v in info.get("reminders", ()))

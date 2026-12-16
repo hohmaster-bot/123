@@ -39,11 +39,12 @@ def row_class(tdef):
     if not name:
         return None
     from wp.core.rerolls import Reroll
+    from wp.core.resource_types import PoolAction, PoolGrant
     from wp.core.triggers import Trigger
     from wp.core.effects import OneShot
     from wp.model.class_types import QualificationAbility, SpellDamage, SpellStatus
     return {"trigger": Trigger, "reroll": Reroll, "qualification_ability": QualificationAbility,
-            "spell_damage": SpellDamage, "spell_status": SpellStatus, "one_shot": OneShot}[name]
+            "pool_grant": PoolGrant, "pool_action": PoolAction, "spell_damage": SpellDamage, "spell_status": SpellStatus, "one_shot": OneShot}[name]
 
 
 def _scalar(tdef):
@@ -68,7 +69,7 @@ def columns(session, tdef, key):
                 kind = fm.REF if str(src).startswith(fm.CATALOG) else fm.ENUM
             low, high = fm._limits(sub, name)
             f = fm.Field(name, kind, None, ch, low, high, True)      # a dict row may leave a key out
-        out.append(f._replace(empty=f.empty or f.kind in (fm.TEXT, fm.LONG)))
+        out.append(f._replace(empty=f.empty or f.kind in (fm.TEXT, fm.LONG) or name in tdef.get("empty", ())))
     return tuple(out)
 
 
@@ -146,7 +147,8 @@ def _cells(field, raw, i):
             v = fm.parse(c, cell)
         except fm.FormError:
             raise fm.FormError("form.bad_row", (field.key, i, c.key, cell))
-        out[c.key] = "" if v is None and c.kind in (fm.TEXT, fm.LONG) else v
+        blank = c.kind in (fm.TEXT, fm.LONG) or c.key in field.table.get("empty", ())    # package 68: stored as ""
+        out[c.key] = "" if v is None and blank else v
     return out
 
 

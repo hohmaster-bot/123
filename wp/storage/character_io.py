@@ -24,6 +24,7 @@ from wp.core.injuries import Injury
 from wp.core.pain import PainEntry, PainProfile
 from wp.core.rest import Charge
 from wp.core.rerolls import Reroll
+from wp.core.resource_types import OwnCounter, PoolAction, PoolGrant
 from wp.core.skills import Skill
 from wp.core.statuses import NegativeTraits
 from wp.core.weapons import Pick, Weapon
@@ -70,7 +71,7 @@ def _skipped(name, v):
 _TYPES = {cls.__name__: cls for cls in (
     Pool, Effect, OneShot, Status, Injury, PainEntry, PainProfile, Charge, Skill,
     NegativeTraits, Pick, Weapon, Ability, AttackRecord, Character, Feat, Item, Language, LogEntry, Maneuver,
-    ResourcePool, RulesSettings, Seed, Spell, SpellUpgrade, Usage, WeaponEntry,
+    ResourcePool, PoolAction, PoolGrant, OwnCounter, RulesSettings, Seed, Spell, SpellUpgrade, Usage, WeaponEntry,
     Court, Drive, Lens, Quest, Quirk, Story, Template, ClassInfo, QualificationAbility, SpellDamage, XpEntry, LevelRecord, SourceRow,
     SpellStatus,
     Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber, ClassActive, Metamagic, Mechanics,

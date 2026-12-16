@@ -9,6 +9,7 @@ from typing import Any, Dict, Optional, Tuple
 
 from wp.core.damage import Pool
 from wp.core.rerolls import Reroll
+from wp.core.resource_types import OwnCounter, PoolGrant, ResourcePool
 from wp.core.triggers import Trigger, TriggerNote
 from wp.core.effects import Effect, Status
 from wp.core.frozen import freeze_fields
@@ -149,6 +150,7 @@ class Item:
     tags: Tuple[str, ...] = ()         # free tags ("trophy"; package 36, decision 13): tagged_base_slots:<tag>
     triggers: Tuple[Trigger, ...] = ()   # reminders on events or by hand (package 36, decision 6)
     rerolls: Tuple[Reroll, ...] = ()   # package 38 (decision 7): reroll charges this carrier grants
+    pools: Tuple[PoolGrant, ...] = ()  # package 68: the resources this carrier brings (model/pool_sources.py)
     brand: str = ""                    # package 47 (Ranniag): the item brand; elsewhere shown "<name> [<brand>]"
     pouch: bool = False                # package 52: in the unload (RULES/gear.md "Belt (unload)"); carried, weighs
     text: str = ""                     # package 52: the description (a base item "by agreement with the master" too)
@@ -232,17 +234,6 @@ class RulesSettings:
 
 
 @dataclass(frozen=True)
-class ResourcePool:
-    """Character-level resource pool (Ki-like; resources.md "Resource pools", package 13 C)."""
-    pid: str                           # stable id (made from the name)
-    name: str
-    max: Any = 0                       # a number or a formula string (buffs.md "Formulas", package 14 C)
-    current: int = 0                   # stored and shown as is (above the max allowed, package 16 A6)
-    restore: str = "manual"            # short_rest / long_rest / combat_start / manual: restores to max
-    source: str = ""                   # "template:<id>" when a template added it (package 16 G6)
-
-
-@dataclass(frozen=True)
 class WeaponEntry:
     """Weapon proficiency node. weapon.name is the STABLE ID (parents use ids)."""
     weapon: Weapon
@@ -313,6 +304,7 @@ class Feat:
     effects: Tuple[Effect, ...] = ()   # permanent while the feat is owned (same structure as statuses)
     triggers: Tuple[Trigger, ...] = ()   # package 36 (decision 6)
     rerolls: Tuple[Reroll, ...] = ()   # package 38 (decision 7): reroll charges this carrier grants
+    pools: Tuple[PoolGrant, ...] = ()  # package 68: the resources this carrier brings (model/pool_sources.py)
     held_by: str = ""                  # package 36 (decision 14): feat:<id> / item:<id> / quirk:<id> / status:<id> /
                                        # text:<what>; "" = nothing holds it
     held_kept: bool = True             # a text holder: kept (the manual checkbox)
@@ -426,6 +418,7 @@ class Character:
     attacks: Tuple[AttackRecord, ...] = ()
     maneuvers: Tuple[Maneuver, ...] = ()
     pools: Tuple[ResourcePool, ...] = ()   # resource pools (package 13 C)
+    counters: Tuple[OwnCounter, ...] = ()  # package 68: the player's own counters, in his order
     rules_settings: RulesSettings = RulesSettings()   # rule switches as data (package 14 G)
     char_settings: Dict[str, Any] = field(default_factory=dict)   # character-bound settings (package 19, D13)
     balance_cap_hits: int = 0          # hits this combat that lowered the balance cap (homerule)

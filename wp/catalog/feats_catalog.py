@@ -14,6 +14,7 @@ from typing import Optional, Tuple
 
 from wp.catalog import store as cs
 from wp.core import rerolls as rr
+from wp.core import resource_types as rt
 from wp.core.effects import Effect
 from wp.core.rerolls import Reroll
 from wp.core.formula import validate as validate_formula
@@ -38,6 +39,7 @@ class FeatTemplate:
     granted_maneuvers: Tuple[str, ...] = ()
     is_stance: bool = False
     rerolls: Tuple[Reroll, ...] = ()   # package 38: reroll charges the feat grants
+    pools: Tuple[rt.PoolGrant, ...] = ()   # package 68: the resources the feat brings
     metamagic: Optional[Metamagic] = None   # package 54: a metamagic feat (copied to the sheet feat)
 
 
@@ -94,7 +96,7 @@ def from_entries(entries):
                              effects=tuple(_effect(e) for e in f.get("effects", ())),
                              granted_maneuvers=tuple(f.get("granted_maneuvers", ())),
                              is_stance=bool(f.get("is_stance", False)),
-                             rerolls=rr.from_data(f.get("rerolls")),
+                             rerolls=rr.from_data(f.get("rerolls")), pools=rt.grants_from_data(f.get("pools")),
                              metamagic=metamagic(f.get("metamagic"))) for f in entries)
     ids = [t.fid for t in out]
     if len(ids) != len(set(ids)):

@@ -19,6 +19,7 @@ from wp.model import classes as klass
 from wp.model import derived_view as dv
 from wp.model import hands as hd
 from wp.model import load_view as lv
+from wp.model import pool_view as pv
 
 MELEE = "melee"
 RANGED = "ranged"
@@ -105,7 +106,8 @@ def reminders(ch):
     from wp.model import effect_reminders as er
     from wp.model import links
     return (drive_cmds.reminders(ch) + drive_cmds.open_quests(ch) + links.reminders(ch)   # + not backed (pkg 36)
-            + er.reminders(ch))                                     # + reminder:<key> effects (package 38)
+            + er.reminders(ch)                                      # + reminder:<key> effects (package 38)
+            + pv.reminders(ch))                                     # + the resources that ask for a line (pkg 68)
 
 
 def favorites(ch):
