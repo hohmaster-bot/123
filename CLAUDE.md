@@ -6,15 +6,16 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 67 (the owner's design system, `Wp_claude/UI/DESIGN_SYSTEM.md` = the source of truth for the look; where they
-differ, `UI/DESIGN_DECISIONS_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 done; Classic («Полноэкранный»)
-stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything v1.0): tokens, contrast with the named element,
-colour-vision signs, density, text size, a Windows contrast theme, component states (wp/theme, wp/ui/components.py), the
-settings window by sections; the main window still has the OLD layout (layout_spec.py is not wired: stage 4). Sizes:
-`tools/ds_look_shots.py --check` (no text < 12 px, no control < 24, no cut word). A NEW button / window / command needs a row
-in `UI/inventory_rules.json` + tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE67_REPORT.md`. Next:
-the owner looks, then stage 3 (component gallery; not started on its own); statuses (Q457), sources that add resources
-(Q467), own counters (Q464), L1-L3 = separate packages. Update this block every package.
+Last package: 68 (resources from sources: RULES/resources.md "Resources from sources", ARCH/resources_model_68.md): any
+source (class / race ability, item, feat, status) adds a resource with its place (column / "Uchyot" / Class tab / reminder)
+and actions (pool_action: spend, restore, transfer); own counters (Q464); the rerolls are a resource row; the staff
+exchange has buttons. Classic («Полноэкранный») stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything
+v1.0. The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where they differ,
+`UI/DESIGN_DECISIONS_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 done (package 67); the main window still
+has the OLD layout (layout_spec.py is not wired: stage 4). Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
+control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
+tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE68_REPORT.md`. Next: the owner looks, then stage 3
+(component gallery; not started on its own); statuses (Q457), L1, L2 = separate packages. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

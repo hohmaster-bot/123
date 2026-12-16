@@ -2,7 +2,7 @@
 
 The UI talks only to `wp.app.session.Session` (D25): `session.view(panel id, **params)` gives the data of a panel, `session.dispatch(command, **params)` changes the character and returns the topics (panel ids) to refresh. Fields below are read from a sample character (tests/perf/heavy.py).
 
-Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `apply_status`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `catalog_add`, `catalog_buy`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `move_hand_item`, `move_item`, `pack_add`, `pack_buy`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_held_by`, `set_manual_condition`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_combat`, `swap_slots`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
+Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `apply_status`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `catalog_add`, `catalog_buy`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `move_hand_item`, `move_item`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_held_by`, `set_manual_condition`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_combat`, `swap_slots`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
 
 ## attacks
 
@@ -227,7 +227,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - `shield_side`: str
 - commands:
   - `activate_status(sid='', ticks=None)`
-  - `add_pool(name='', max=0, current=None, restore='manual')`
+  - `add_pool(name='', max=0, current=None, restore='manual', where='resources')`
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
   - `buy_armor_grade(source='training')`
@@ -241,7 +241,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `pay_hp_cost(amount=0)`
-  - `remove_pool(pid='')`
+  - `remove_pool(pid='')` reasons: pool_from_source
   - `remove_status(sid='')` reasons: status_not_active
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `restore_pool(pid='')` reasons: restoring_blocked
@@ -400,11 +400,12 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - commands:
   - `activate_status(sid='', ticks=None)`
   - `add_attack(iid='', group='', grip='one', stat='', rid='')` reasons: attack_record_already_exists, finesse_weapon_held_one, grip_must_one_off, not_group, not_weapon, two_handed, two_handed_weapon_cannot, unarmed_attacks_use_unarmed
+  - `add_counter(name='', value=0, max=None)`
   - `add_drive(name='', level=0, principle='', level_notes=None, text='', dtype='')` reasons: note_needs_name
   - `add_experience(amount=0, note='', at='')`
   - `add_maneuver(name='', **fields)`
   - `add_note(kind='', name='', **fields)` reasons: note_needs_name
-  - `add_pool(name='', max=0, current=None, restore='manual')`
+  - `add_pool(name='', max=0, current=None, restore='manual', where='resources')`
   - `add_skill(catalog=None, tid='', sub='')` reasons: no_skill_catalog_given, skill_already_sheet
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
@@ -426,6 +427,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `buy_spell_upgrade(spid='', name='', metamagic=0, source='training')` reasons: metamagic_circles_cannot_negative, no_spell, not_enough_slots_uses, upgrade_needs_name
   - `buy_weapon_grade(wid='', source='training')` reasons: group_basic_simple_cannot, no_weapon, weapon_already_level_12
   - `cast_spell(circle=1, cast_actions=Ref('actions.standard'=2), mana_cost=None, from_item=False, overload=None, penalty_balance=0, spid='', metamagic='', metamagic_up=None)` reasons: casting_blocked, character_not_caster, circle_out_of_range, no_spell, over_mana_level, penalty_paid_balance_must
+  - `change_counter(cid='', delta=0)`
   - `change_lens(lid='', delta=0)`
   - `convert_attention()` reasons: no_attention
   - `create_creature(fields=None)`
@@ -438,6 +440,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `delete_trigger_note(nid='')`
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
+  - `edit_counter(cid='', **fields)` reasons: unknown_fields
   - `edit_creature(cid='', fields=None)` reasons: creature_needs_name
   - `edit_drive(did='', **fields)` reasons: unknown_field
   - `edit_experience_entry(xid='', amount=None, note=None)`
@@ -453,10 +456,12 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `journal_note(text='')` reasons: note_needs_text
   - `learn_spell(name='', circle=1, discount=None, source='training')` reasons: circle_must_0_9, spell_needs_name
   - `make_language_native(lid='', source='training')` reasons: already_native, no_language
+  - `move_counter(cid='', by=0)`
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
   - `raise_heal_rating(injury_id='')` reasons: no_attention, no_injury_id
   - `remove_attack(rid='')` reasons: no_attack_record
+  - `remove_counter(cid='')`
   - `remove_creature(cid='')`
   - `remove_drive(did='')`
   - `remove_experience_entry(xid='')`
@@ -464,7 +469,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `remove_maneuver(mid='')`
   - `remove_ot_attention(n=1)` reasons: no_ot_remove, not_enough_attention_have, spend_least_1_attention
   - `remove_ot_comfort(n=1)` reasons: no_ot_remove, not_enough_comfort_have, spend_least_1_comfort
-  - `remove_pool(pid='')`
+  - `remove_pool(pid='')` reasons: pool_from_source
   - `remove_status(sid='')` reasons: status_not_active
   - `reset_char_setting(key='')`
   - `resolve_spell_failure(failed=False)`
@@ -611,7 +616,10 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `resources` and on the commands that refresh every panel
 - returns: map
-- window: ui/layout_facts.py, ui/resources_block.py, ui/sheet_page.py, ui/tab_pages.py
+- window: ui/layout_facts.py, ui/pool_rows.py, ui/resources_block.py, ui/sheet_page.py, ui/tab_pages.py
+- `account`: map
+  - `attention`: int
+  - `training`: int
 - `actions`: map
   - `current`: int
   - `max`: int
@@ -629,6 +637,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `current`: int
   - `max`: int
   - `over_max`: bool
+- `counters`: tuple[]
 - `damage_types`: tuple[str]
 - `flasks`: map
 - `hp`: map
@@ -653,6 +662,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - `ot`: int
 - `overload`: int
 - `pain`: int
+- `pool_info`: map
 - `pools`: tuple[tuple[map|str]]
 - `reactions`: map
   - `current`: int
@@ -665,27 +675,49 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - `temp_hp`: int
 - commands:
   - `activate_status(sid='', ticks=None)`
-  - `add_pool(name='', max=0, current=None, restore='manual')`
+  - `add_counter(name='', value=0, max=None)`
+  - `add_pool(name='', max=0, current=None, restore='manual', where='resources')`
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
+  - `attention_to_base_points(n=1)`
+  - `attention_to_training(n=1)`
+  - `buy_armor_grade(source='training')`
+  - `buy_attention_course(source='training')`
+  - `buy_base_slot(source='training')` reasons: base_at_max
+  - `buy_combat_basics(wid='', source='training')` reasons: already_has_combat_basics, group_basic_simple_cannot, no_weapon
   - `buy_hp(source='training')` reasons: hit_die_hp_already
+  - `buy_item_qualification(iid='', to_level=0, source='training')` reasons: already_qualified, needs_no_qualification, qualification_above_top
+  - `buy_language(lid='', title='', native=False, projects=1, source='training')` reasons: language_already_known, language_needs_name, rule_refused
+  - `buy_maneuver(name='', source='training', **fields)`
   - `buy_reaction(source='training')`
+  - `buy_seed(name='', source='training')` reasons: seed_needs_name
   - `buy_shield_grade(source='training')`
+  - `buy_skill_rank(name='', target=None, source='training')` reasons: already_has_rank, no_skill
+  - `buy_spell_upgrade(spid='', name='', metamagic=0, source='training')` reasons: metamagic_circles_cannot_negative, no_spell, not_enough_slots_uses, upgrade_needs_name
+  - `buy_weapon_grade(wid='', source='training')` reasons: group_basic_simple_cannot, no_weapon, weapon_already_level_12
   - `cast_spell(circle=1, cast_actions=Ref('actions.standard'=2), mana_cost=None, from_item=False, overload=None, penalty_balance=0, spid='', metamagic='', metamagic_up=None)` reasons: casting_blocked, character_not_caster, circle_out_of_range, no_spell, over_mana_level, penalty_paid_balance_must
+  - `change_counter(cid='', delta=0)`
+  - `convert_attention()` reasons: no_attention
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
+  - `edit_counter(cid='', **fields)` reasons: unknown_fields
   - `edit_pool(pid='', **fields)` reasons: unknown_pool_fields
   - `end_cycle()`
   - `exchange_comfort(n=1)` reasons: exchange_least_1_comfort, not_enough_comfort_have
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
+  - `learn_spell(name='', circle=1, discount=None, source='training')` reasons: circle_must_0_9, spell_needs_name
+  - `make_language_native(lid='', source='training')` reasons: already_native, no_language
+  - `move_counter(cid='', by=0)`
   - `pay_hp_cost(amount=0)`
+  - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
+  - `remove_counter(cid='')`
   - `remove_ot_attention(n=1)` reasons: no_ot_remove, not_enough_attention_have, spend_least_1_attention
   - `remove_ot_comfort(n=1)` reasons: no_ot_remove, not_enough_comfort_have, spend_least_1_comfort
-  - `remove_pool(pid='')`
+  - `remove_pool(pid='')` reasons: pool_from_source
   - `remove_status(sid='')` reasons: status_not_active
   - `resolve_spell_failure(failed=False)`
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
@@ -695,6 +727,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `restore_mana(amount=0)` reasons: amount_must_0, restoring_blocked
   - `restore_pool(pid='')` reasons: restoring_blocked
   - `restore_reactions()`
+  - `restore_reroll(ref='')`
   - `return_action(n=1)`
   - `return_reaction(n=1)` reasons: nothing_spent
   - `set_hp_roll(level=1, value=1)` reasons: hit_die_hp_must, no_hit_die_roll
@@ -709,6 +742,8 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `spend_bp(n=1, restore_only='')` reasons: not_allowed, not_enough_bp
   - `spend_pool(pid='', n=1)` reasons: cannot_spend_negative_amount, not_enough_need_have
   - `spend_reaction(n=1)`
+  - `spend_reroll(ref='')` reasons: no_reroll_left
+  - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())` reasons: damage_must_0
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
@@ -823,7 +858,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - commands:
   - `activate_status(sid='', ticks=None)`
   - `add_experience(amount=0, note='', at='')`
-  - `add_pool(name='', max=0, current=None, restore='manual')`
+  - `add_pool(name='', max=0, current=None, restore='manual', where='resources')`
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
   - `damage_to_balance(amount=0)`
@@ -835,7 +870,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `pay_hp_cost(amount=0)`
   - `remove_experience_entry(xid='')`
   - `remove_level_history(lid='')`
-  - `remove_pool(pid='')`
+  - `remove_pool(pid='')` reasons: pool_from_source
   - `remove_status(sid='')` reasons: status_not_active
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `restore_charges(owner_kind='item', owner_id='')`
@@ -967,7 +1002,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `remove_attack(rid='')` reasons: no_attack_record
   - `remove_creature(cid='')`
   - `remove_drive(did='')`
-  - `remove_pool(pid='')`
+  - `remove_pool(pid='')` reasons: pool_from_source
   - `remove_status(sid='')` reasons: status_not_active
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `restore_charges(owner_kind='item', owner_id='')`

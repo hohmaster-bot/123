@@ -98,11 +98,11 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
   UI/DESIGN_DECISIONS_2026-12-15.md, the item tabs in UI/TABS_INVENTORY.md); the read-only character sheet of stage 4 is
   already REAL (package 66, menu View, F2; its PDF is not). Stage 2 (tokens, themes, states, settings): DONE in package 67
   (UI/DESIGN_ADDENDUM_1.md). Next: stage 3 (component gallery), after the owner looks at the pictures ds_look_*.
-- Separate packages the owner named (2026-12-15): the design of the statuses (Q457); "any source can add a resource and
-  its actions to the column", the staff button (Q467); the player's own counters of the group "Account" (Q464).
+- Separate packages the owner named (2026-12-15): the design of the statuses (Q457). DONE in package 68: "any source can
+  add a resource and its actions to the column", the staff button (Q467), the player's own counters (Q464), L3, L5.
 - 3 component gallery (the owner looks) -> 4 the Fullscreen mode from
   wp/ui/layout_spec.py, the character sheet and its PDF -> 5 damage window, quick access, icons, rings -> 6 Lite.
-- Section 13 (rules, separate packages): L1 mixed damage, L2, L3 only combat pools in the resource column. L4 done (65).
+- Section 13 (rules, separate packages): L1 mixed damage, L2, L3 done (68), L4 done (65).
 
 ## После выпуска (after the release; not in the release candidate)
 - Shared catalog from spreadsheets (Claude design): one stable ID per catalog entry, read-only links, a dated JSON

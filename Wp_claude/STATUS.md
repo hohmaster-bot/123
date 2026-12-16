@@ -2,21 +2,21 @@
 
 Branch: `Rework`. Phase: 5 (UI). Classic: RELEASE CANDIDATE (package 62), waiting for the owner's decision
 (the owner declares v1.0; nothing is called v1.0 before that). Lite not started.
-Last finished package: 67 (the design system, stage 2, UI/DESIGN_ADDENDUM_1.md: tokens, three themes with checked
-contrast, density, text size, component states, the settings window by sections; the layout of the main window is still
-the old one). Report: `Wp_claude/tests/PACKAGE67_REPORT.md`.
+Last finished package: 68 (resources from sources: places, actions, resources of items / feats / statuses, the group
+«Учёт» with own counters, the rerolls as a resource row, the buttons mana <-> «Резервуар магии»; the layout of the main
+window is still the old one, stage 4). Report: `Wp_claude/tests/PACKAGE68_REPORT.md`.
 Walkthrough: `Wp_claude/tests/WALKTHROUGH_62.md`; buttons: `BUTTON_SWEEP_62.md`; owner questions: `QUESTIONS_RC.md`.
 
-## Tests (last run in package 67)
-- See PACKAGE67_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 67).
+## Tests (last run in package 68)
+- See PACKAGE68_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 68).
   The journal of the full window walkthrough: Wp_claude/tests/walkthrough/journal_check.py (not in run_all).
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
-- Open: 65 (Q370-Q484); each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (the group
-  "нужно ответить до игры" is empty). Closed in package 67: Q468-Q470, Q477, Q481. New: Q482-Q484.
+- Open: 69 (Q370-Q488); each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (the group
+  "нужно ответить до игры" is empty). Package 68: the staff part of Q467 closed. New: Q485-Q488.
   Russian texts: TRANSLATION_TODO.md (0 missing keys; spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)
-1. The owner looks at the pictures ui_shots/ds_look_*, the settings window, Q471-Q484; then design stage 3 (gallery).
+1. The owner looks at the pictures ui_shots/ds_look_*, the settings window, Q471-Q488; then design stage 3 (gallery).
 2. A trial session with Klementin, the decision on v1.0. 3. After the release: the list «После выпуска» in ROADMAP.md.
 
 ## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, the P51 rows closed)

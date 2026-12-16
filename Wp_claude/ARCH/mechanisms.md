@@ -19,7 +19,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 [Statuses and ticks](#statuses-and-ticks) | [Triggers and reminders](#triggers-and-reminders) | [Actives](#actives) |
 [Held by](#held-by) |
 [Catalog kinds sources Buy Add packs](#catalog-kinds-sources-buy-add-packs) |
-[Training purchases](#training-purchases) | [Pools](#pools) | [Rerolls](#rerolls) |
+[Training purchases](#training-purchases) | [Pools](#pools) | [Resources from sources](#resources-from-sources) | [Rerolls](#rerolls) |
 [Comfort per fight](#comfort-per-fight) | [Generic form engine](#generic-form-engine) | [Rest](#rest) |
 [Injuries and pain](#injuries-and-pain) | [Notes](#notes) | [Layout and themes data](#layout-and-themes-data) |
 [Class catalog](#class-catalog) | [Rule sets](#rule-sets) | [Summons](#summons) |
@@ -368,7 +368,28 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Code: `wp/model/pool_view.py`, `wp/commands/pool_cmds.py`.
 - Rules: RULES/resources.md "Resource pools", "Over max", "Class resources".
 - Tests: model/test_pkg13, test_pkg14, test_pkg16a, test_pkg33, test_pkg41b, ui/test_resources, test_pkg45b, test_pkg45e.
-- Limits: transfer_pool_mana has no UI button yet (the command and its reminder exist).
+- Limits: transfer_pool_mana stays for triggers; the window uses the actions of the resource (the next section).
+
+## Resources from sources
+- What: a resource knows its place (`where`: resources / account / class_tab / reminder), its order, an icon id (a
+  placeholder), `remind` (a line in the reminders beside another place) and its `actions` (spend / restore / transfer as
+  data). Class / race abilities bring pools by take_ability; an item, a feat and a status list `pools` (PoolGrant) and
+  the live pool is kept equal to that list after every command. The player's own counters are `Character.counters`.
+- Data: `ResourcePool`, `PoolAction`, `PoolGrant`, `OwnCounter` (`wp/core/resource_types.py`). Catalog: "pools": [{"id",
+  "name", "max", "start", "restore", "where", "order", "remind", "actions": [{"id", "kind", "from", "to", "ratio",
+  "both_ways", "amount", "cost_actions"}]}] of a class / race ability, an item, a feat, a status.
+- Old saves: no `where` = resources; `actions` None = the shipped class entry says (nothing is written into the file).
+- Commands: `pool_action` (pid, action, n, back), `add_counter`, `edit_counter`, `change_counter`, `move_counter`,
+  `remove_counter`; `add_pool` / `edit_pool` take `where`; `remove_pool` refuses a pool of a carrier (pool_from_source).
+- Views: `resources`: pools (ordered), pool_info (where, origin, feat, restore, actions with `possible`), account,
+  counters; the standing reminders (reminder.pool).
+- Numbers: in the data of the source (max, start, amount: a number or a formula; ratio).
+- Code: `wp/model/pool_sources.py` (sync in commands/base.dispatch), `wp/model/pool_actions.py`, `wp/model/pool_view.py`,
+  `wp/commands/pool_action_cmds.py`, `wp/commands/counter_cmds.py`, `wp/app/pool_texts.py` (the words),
+  `wp/ui/account_block.py` (reroll rows, the group, counters), `wp/ui/pool_rows.py` (Class tab, the menu of the Feats tab).
+- Rules: RULES/resources.md "Resources from sources". The model note: ARCH/resources_model_68.md.
+- Tests: model/test_pkg68a, ui/test_p68, breaks/pkg68.
+- Limits: an own ability (the short form) lists its resources in the form field "pools"; quirks and injuries bring none.
 
 ## Rerolls
 - What: any carrier (feat / race ability, item, status, quirk, injury, training) may grant reroll charges with a
@@ -378,7 +399,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Commands: `spend_reroll`, `restore_reroll`; rows via `edit_entry` (form table).
 - Views: `rerolls` (ref "<kind>:<carrier id>:<reroll id>").
 - Numbers: in the carrier data.
-- Code: `wp/core/rerolls.py`, `wp/model/reroll_view.py`, `wp/commands/reroll_cmds.py`, `wp/ui/reroll_block.py`.
+- Code: `wp/core/rerolls.py`, `wp/model/reroll_view.py`, `wp/commands/reroll_cmds.py`, `wp/ui/account_block.py` (package 68: a resource row).
 - Rules: RULES/buffs.md "Rerolls".
 - Tests: model/test_pkg38b, test_pkg42a, ui/test_p38a.
 - Limits: none known.

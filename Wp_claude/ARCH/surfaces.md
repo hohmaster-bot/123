@@ -79,6 +79,13 @@ language (RU / EN, D4) and theme.
   dialog with minimum 1, level_up, the reminders in a message box). Fonts: app settings font_family,
   font_family_numbers, font_size (qss.fonts; ui_scale on top). Tests: tests/ui/test_resources.py (shots
   tests/ui_shots/resources_<theme>.png), storage/test_ui_logic33.py (no Qt).
+- Package 68 (RULES/resources.md "Resources from sources"; the final layout is stage 4): the resources block shows only the
+  resources whose place is "resources"; under the pools stand the reroll rows (only when there are some: the block
+  "rerolls" of package 38 is gone; an old saved layout that names it opens without it) and the group «Учёт»
+  (wp/ui/account_block.py: comfort, the resources of the place "account", training, attention, own counters; a click on a
+  counter types a number, «Ещё» edits / moves / deletes). A pool row has one button per action of its source (a transfer
+  of more than one point asks how many). The Class tab lists the resources of its place (wp/ui/pool_rows.py), the Feats
+  tab has «Ресурс...» (the actions of the resource the selected ability gives). Tests: ui/test_p68 (shot account_dark).
 - Package 34 part 1 (D34): the SOURCES dialog (wp/ui/sources_dialog.py) fed by session.view("sources", number=...):
   total, rows (name, kind + rule file, value, on; "does not stack" for a bonus that loses), read-only outside the
   editor mode (View > Editor mode = Session.set_editor_mode, topic "editor"); in it a manual row's value / on can be

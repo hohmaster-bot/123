@@ -91,7 +91,7 @@ Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
   without a source is NOT refilled by rests. The short rest option "restore charges" (2 BP) stays a choice of the
   player (Q121). Item usage charges follow the item's recharge rule (gear.md "Charges and cooldown").
 
-## Rerolls [OWNER, package 38, decisions 6, 7]
+## Rerolls [OWNER, package 38, decisions 6, 7; shown as a resource row, package 68: resources.md "Resources from sources"]
 Mechanism: ARCH/mechanisms.md#rerolls.
 - Rerolls are a resource-like list: any source (race ability, feat, item, status, quirk, injury, training; classes
   later) may grant reroll charges with a recharge rule of the existing list (short_rest, long_rest, combat_start,

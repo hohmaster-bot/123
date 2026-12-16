@@ -618,7 +618,7 @@ Mechanism: ARCH/mechanisms.md#charges-usage-and-recharge.
   without a source is NOT refilled by rests. The short rest option "restore charges" (2 BP) stays a choice of the
   player (Q121). Item usage charges follow the item's recharge rule (gear.md "Charges and cooldown").
 
-#### Rerolls [OWNER, package 38, decisions 6, 7]
+#### Rerolls [OWNER, package 38, decisions 6, 7; shown as a resource row, package 68: resources.md "Resources from sources"]
 Mechanism: ARCH/mechanisms.md#rerolls.
 - Rerolls are a resource-like list: any source (race ability, feat, item, status, quirk, injury, training; classes
   later) may grant reroll charges with a recharge rule of the existing list (short_rest, long_rest, combat_start,
@@ -1557,6 +1557,30 @@ Mechanism: ARCH/mechanisms.md#pools.
   "long_rest" pools (a long rest includes a short one) [OWNER, Q88]; start_combat restores "combat_start" pools;
   "manual" pools never restore by themselves. Default restore of a new pool: "manual" [OWNER, Q90 accepted].
 - Statuses may pay their per-round cost from a pool (buffs.md "Per-round cost").
+
+#### Resources from sources [OWNER, package 68; L3, L5, Q461, Q464, Q467]
+Mechanism: ARCH/mechanisms.md#resources-from-sources.
+- Any source (a class or race ability, an item, a feat, a status) may ADD a resource, say WHERE it is shown and give
+  ACTIONS on it. The hover of the resource names its source.
+- Places: "resources" = the combat column (HP, balance / energy, spirit, mana, mana grab, reservoir, rerolls, class pools);
+  "account" = the group «Учёт» under it (comfort, training, attention, the player's own counters); "class_tab" = the Class
+  tab only; "reminder" = a reminder line only. The default place is in the data of the source.
+- Narrative and monthly abilities are NOT combat resources (L3, owner: "это нарративное, а значит максимум напоминалка"):
+  a resource that comes back per month, per operation, per cycle, or is narrative stands on the Class tab + a
+  reminder line (Research of spells, Inspiration and Adoration of the muse); the rest in the column.
+- Actions: spend n, restore n (never above the max), transfer between two resources with a ratio, one way or both
+  ways. The cost in actions is shown only (a record), nothing is spent by itself. A transfer is refused when the giving
+  side has too little or the getting side would go above its max (Q335). One action = one journal line, one undo step.
+- The resource of an item lives as long as the character has the item; of a status while the status is active; it starts
+  full unless the source names a start; an edit of the source keeps the current value. It is removed at its source.
+- Rerolls (buffs.md "Rerolls") are an ordinary resource row of the column, shown only when the character has some; no
+  block of their own. The mechanics and the numbers are unchanged.
+- Own counters of the player (Q464): «Название (число)», an optional maximum; add, rename, change, reorder, delete; below
+  0 refused, above the maximum kept and shown as over max (assumption Q485). No game rule touches them.
+- «Резервуар магии» (staff; "Обмен магической энергией производится одним действием"): mana <-> reservoir
+  1:1 both ways, max = the wizard level.
+- Tests: Clementine (level 1): mana 8, reservoir 0/1 -> 7 and 1/1 -> back 8 and 0/1; a second point in is refused;
+  ratio 2:1: mana 7, gem 0/5 -> at most 3 gems (mana 1); level 3: the reservoir holds 3.
 
 #### Rule switches [OWNER, package 14 G]
 Mechanism: ARCH/mechanisms.md#rule-switches.
