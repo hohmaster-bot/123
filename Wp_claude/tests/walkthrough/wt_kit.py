@@ -131,10 +131,18 @@ class Kit(object):
         pump()
 
     def tab(self, tid):
+        """The page of a tab; package 70: the combat panel is always on the screen, the rest is a window."""
+        if tid == "combat":
+            return None
+        if tid == "rest":
+            from wp.ui.page_window import open_page
+            page = open_page(self.win, tid).page
+            pump()
+            return page
         tabs = self.win.blocks["tabs"]
         tabs.select(tid)
         pump()
-        return self.win.blocks["combat"].pages.get(tid)
+        return self.win.blocks["tabs"].pages.get(tid)
 
     def catalog(self):
         self.act("top.catalog")

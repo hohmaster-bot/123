@@ -42,7 +42,7 @@ SIZES = ((1024, 700), (1280, 720), (1366, 768), (1920, 1080), (2560, 1440))
 WIDTHS = tuple(range(1024, 2701, 7)) + (1365, 1366, 1919, 1920, 2559, 2560)
 OLD_BLOCK, OLD_WORK = (434, 442), (426, 410)     # the old tab block and its working area at 1366 x 768 (package 66 A6)
 SCROLL = i18n.t("layout.scroll", "ru", n="#", all="").split("#")[0]   # "shown ..." of a list that scrolls
-FULL = 14                                        # the tabs of the program
+FULL = 15                                        # the tabs of the program
 
 
 def tr(key, **params):
@@ -96,14 +96,11 @@ def _():
     return out
 
 
-@S.case("every-tab-from-1920", "package 66 A1: at 1920 and 2560 every tab shows (14; the fighter without spells 13)",
-        {("clementine", 1920): FULL, ("warrior", 1920): FULL - 1, ("clementine", 2560): FULL, ("heavy", 1920): FULL})
+@S.case("every-tab-at-2560", "package 66 A1, package 70 (15 tabs since the Unload; at 1920 the tabs that fit: the case above): at "
+        "2560 every tab shows", FULL)
 def _():
-    out = {}
-    for cid, w, h, got in SOME:
-        if (cid, w) in (("clementine", 1920), ("warrior", 1920), ("clementine", 2560), ("heavy", 1920)):
-            out[cid, w] = len([it for it in items("tabs", got) if it["kind"] == "tab"])
-    return out
+    got = next(g for cid, w, h, g in SOME if (cid, w) == ("clementine", 2560))
+    return len([it for it in items("tabs", got) if it["kind"] == "tab"])
 
 
 @S.case("abilities-after-the-name", "package 66 A2: the abilities begin right after the name block (one gap), and the "

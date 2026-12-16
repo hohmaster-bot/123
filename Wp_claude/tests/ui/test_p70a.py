@@ -56,7 +56,7 @@ def started(*items, **kw):
 def page(w, tab):
     w.blocks["tabs"].select(tab)
     QAPP.processEvents()
-    return w.blocks["combat"].pages[tab]
+    return w.blocks["tabs"].pages[tab]
 
 
 def ids(p):
@@ -165,7 +165,7 @@ def _():
     first, box = cell(p, "w", "charges"), p.empty_box.isVisibleTo(p)
     p.press("use")
     zero, dull = cell(p, "w", "charges"), grey(w, p, "w")
-    page(w, "rest").press("long")
+    __import__("wp.ui.page_window", fromlist=["x"]).open_page(w, "rest").page.press("long")
     return first, box, zero, dull, cell(page(w, "inventory"), "w", "charges")
 
 
@@ -181,7 +181,7 @@ def _():
             "\u0422\u043e\u043b\u044c\u043a\u043e \u0432\u0440\u0443\u0447\u043d\u0443\u044e"}
     box.setCurrentIndex(box.findData("cycle_end"))
     w.form_dialog.save()
-    page(w, "rest").press("long")
+    __import__("wp.ui.page_window", fromlist=["x"]).open_page(w, "rest").page.press("long")
     u = s.character.item("w").usage
     return want <= words, u.recharge, u.charges_current
 

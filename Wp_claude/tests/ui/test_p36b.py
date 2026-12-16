@@ -76,7 +76,7 @@ S.case("c-situational", "decision 8: Fort stays +3 (the demo), a star on the cap
 
 def _speed_and_condition():
     s, w = started("speed")
-    speed = w.blocks["bottom_strip"].cells[(0, "speed")].toolTip()
+    speed = w.blocks["parameters"].cells["speed"].toolTip()
     melee = w.blocks["parameters"].cells["attack_melee"]
     before = melee.value.text()
     box = w.blocks["statuses"].rows["mounted"]["conditions"]["on a horse"]
@@ -102,7 +102,7 @@ def _triggers():
     r.trigger_rows[nid]["action"].click()
     gone = nid not in r.trigger_rows, s.character.comfort_current - comfort
     w.blocks["tabs"].select("feats")
-    page = w.blocks["combat"].pages["feats"]
+    page = w.blocks["tabs"].pages["feats"]
     page.select([f.fid for f in s.character.feats].index("shadow"))
     page.act("fire")
     manual = [x["text"].text() for x in r.trigger_rows.values()]

@@ -110,16 +110,15 @@ def _parameters():
     ok = [nid for nid, t in tips.items() if good_tip(t)]
     will = tips["will"]
     opened = par.open_sources("cmd")
-    shot = hover_shot(w, tips["load"] + "\n\n" + tips["will"], "parameters_hover_dark.png")
-    strip = w.blocks.get("bottom_strip") or w.blocks.get("strip")
-    strip_tips = [c.toolTip() for c in strip.cells.values() if c.isVisibleTo(strip)] if strip is not None else []
+    shot = hover_shot(w, tips["speed"] + "\n\n" + tips["will"], "parameters_hover_dark.png")
+    strip_tips = [c.toolTip().replace(w.tr("tip.click_ot"), CLICK) for c in w.blocks["identity"].state.cells.values()]
     w.close()
     return (len(ok), len(tips), (SOURCE + VOLSH + " (" + CLASS + ")") in will, opened is not None and
             opened.table.rowCount() > 0, all(good_tip(t) for t in strip_tips), shot)
 
 
 S.case("params", "9 of 9 numbers have a hover of 3-7 lines without raw keys; Will: 'istochnik: Volshebnik (klass)'; "
-       "the click opens the Sources; the bottom strip numbers too; screenshot",
+       "the click opens the Sources; the state line of the header too (package 70); screenshot",
        (9, 9, True, True, True, True))(_parameters)
 
 
@@ -148,17 +147,17 @@ def _load():
     r1 = s.dispatch("add_own_item", name=STAFF, weight_l=15, slot="back")
     r2 = s.dispatch("add_own_item", name=POTION, weight_l=2, quantity=3, place="pouch")
     QAPP.processEvents()
-    dlg = w.blocks["parameters"].open_sources("load")
+    dlg = w.blocks["identity"].state.open("load")         # package 70: the weight stands in the header
     text = dlg.total.text() + "\n" + dlg.extra.text()
-    tip = w.blocks["parameters"].cells["load"].toolTip()
+    tip = w.blocks["identity"].state.cells["load"].toolTip()
     shot = dialog_shot(dlg, "sources_load_dark.png")
     w.close()
     return (r1.ok, r2.ok, (STAFF + ": 15 L") in text, (POTION + ": 6 L") in text, "6 \u0438\u0437 10 L" in text,
-            "109 L" in text, STAFF in tip and "21 \u0438\u0437" in tip, not raw(text), shot)
+            "109 L" in text, STAFF in tip and "21 / 139" in tip, not raw(text), shot)
 
 
 S.case("load", "Posokh 15 L, Zel'e 3 x 2 L in the unload: the dialog names both with L and place, the unload 6 of 10, "
-       "the formula (109 L); the hover names the staff, 21 of ...; screenshot",
+       "the formula (109 L); the hover names the staff, 21 / 139 (the shift +3 B of the blessing: 109 + 30); screenshot",
        (True, True, True, True, True, True, True, True, True))(_load)
 
 
@@ -200,7 +199,7 @@ S.case("race", "Fort: 'Blagoslovenie bogini lyudej' | race ability | +2; no Sour
 # ------------------------------------------------------------------ P5 base slots
 def _base():
     s, w = klementin("base")
-    tabs = w.blocks["combat"]
+    tabs = w.blocks["tabs"]
     tp = tabs.tab_page("training")
     dlg = tp.open_slot_sources()
     names = [r[0] for r in _cells(dlg)]
@@ -220,7 +219,6 @@ S.case("base", "the Training tab button: base slots 8 (Ranniag named); the Baza 
 def _defense():
     s, w = klementin("defense")
     b = w.blocks["combat"]
-    b.show_tab("combat")
     QAPP.processEvents()
     hidden = not b.defense_row.isVisibleTo(b)
     r = s.dispatch("apply_status", entry={"name": STONE, "effects": [{"target": "dr", "value": 5},

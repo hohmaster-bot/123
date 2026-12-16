@@ -13,7 +13,7 @@ from wp.app import ui_data
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import REMOVE, Page
-from wp.ui.flow_layout import FlowLayout, fit_columns
+from wp.ui.flow_layout import FlowLayout, fill_width, fit_columns
 
 CAT_COLS = ("name", "module", "price", "units", "limit", "state")
 NL = "\n"
@@ -114,6 +114,7 @@ class TrainingPage(Page):
                                               NL.join(x for x in (state, texts_of.get(tid, "")) if x)))
                 self.catalog.setItem(i, c, it)
         fit_columns(self.catalog)
+        fill_width(self.catalog)
         self.buy_button.setEnabled(bool(cat))
         if REMOVE in self.buttons:      # package 50: Remove acts on the catalog list, not on the qualification rows
             self.buttons[REMOVE].setEnabled(bool(cat))

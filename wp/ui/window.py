@@ -1,9 +1,8 @@
 """The Classic main window shell (package 32, D32; UI_WISHES "Classic screen v2").
 
-Regions from the classic layout profile (session.profile("classic")): each visible panel item goes to the region of
-its dock (top = the experience strip, left / center / right = the three columns, bottom = the bottom strip); inside
-a region the items are ordered by position y, then x; items of the center with the same y share a row. Blocks keep
-their saved sizes (sizeHint) and their registry minimum. The whole area scrolls when the window is too small.
+Package 70 (stage 4): the blocks stand on the board (wp/ui/board.py): the layout of wp/ui/data/layout_spec.json for the
+width of the window, changed by what the player set in the classic layout profile. Blocks scroll inside; the whole area
+scrolls only when even the tightest layout does not fit (a very small window, a big scale).
 
 Rules (D25): the window reads only session.view(...) / settings / theme and changes the character only through
 session.dispatch (here: nothing yet besides the files); app settings through session.settings(...). It subscribes to
@@ -11,31 +10,23 @@ the Session: a command result refreshes the blocks whose views are in its topics
 "settings" re-applies the theme, the language and the scale LIVE. The window geometry is the app setting
 window_classic (saved on close, restored on open). The first-run hint shows until "Understood!" (hint_dismiss).
 """
-import json
-
 from PySide6.QtCore import QEvent, Qt, QTimer
-from PySide6.QtGui import QColor, QPainter, QPixmap
-from PySide6.QtWidgets import (QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QScrollArea,
-                               QStyle, QStyleOption, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QScrollArea
 
 from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
-from wp.panels import registry
 from wp.i18n import i18n
 from wp.i18n import numbers as num
 from wp.app import ui_data
-from wp.ui import blocks, look, menus, note_marks
+from wp.ui import look, menus, note_marks
 from wp.ui import components as cp
 from wp.ui import theme_logic as thl
+from wp.ui.board import GAP, Board
 from wp.ui.files_ui import Files
 from wp.ui.shell_data import SHELL
 
 ALL = "all"
-ADAPT_STEPS = ("normal", "gaps", "captions", "details")   # then the scroll (UI_WISHES point 12)
-GAP_DIVISOR = 2                        # the small window halves the gaps (UI, not a rule)
-BLOCK_GAP, INNER_GAP = "space_4", "space_2"     # between blocks / inside a block (package 67, addendum 1 item 6)
-EXPAND_GAPS = 4                        # gaps kept around an expanded tab (UI, not a rule)
+STATUS_MS = 6000                       # ms: how long a line of the status bar stays (the bar is hidden without one)
 ASK_INT_MAX = 1000                     # the number prompt range (an input limit, not a rule)
-TABS = "tabs"
 
 
 class HintBar(QFrame):
@@ -56,35 +47,6 @@ class HintBar(QFrame):
         self.button.setText(tr("hint.understood"))
 
 
-class Backdrop(QWidget):
-    """The central area: the theme background, or the own background picture (package 35 P3) scaled to cover, with a
-    black dimming of alpha dim_alpha(background_dim). No picture by default."""
-
-    def __init__(self):
-        super().__init__()
-        self.setObjectName("central")
-        self.pixmap, self.alpha, self.path = None, 0, ""
-
-    def set_picture(self, path, alpha):
-        if path != self.path:
-            pm = QPixmap(path) if path else None
-            self.pixmap = pm if pm is not None and not pm.isNull() else None
-            self.path = path
-        self.alpha = int(alpha)
-        self.update()
-
-    def paintEvent(self, event):
-        p = QPainter(self)
-        opt = QStyleOption()
-        opt.initFrom(self)
-        self.style().drawPrimitive(QStyle.PE_Widget, opt, p, self)
-        if self.pixmap is not None:
-            scaled = self.pixmap.scaled(self.size(), Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation)
-            p.drawPixmap(0, 0, scaled)
-            p.fillRect(self.rect(), QColor(0, 0, 0, self.alpha))
-        p.end()
-
-
 class MainWindow(QMainWindow):
     def __init__(self, session, quiet=False, system_dark=None):
         super().__init__()
@@ -96,13 +58,17 @@ class MainWindow(QMainWindow):
         self._system_dark = system_dark    # tests set it; None = ask Qt
         self._system_contrast = None       # the same: {} = off, the five system colours = a Windows contrast theme
         self.files = Files(self)
-        self.blocks = {}
-        self.expanded = None               # a tab expanded to the full screen (package 35 P4)
+        self.expanded = None               # a block expanded to the whole body (package 35 P4)
+        self.adapting = False              # an adapt() is waiting for the next event
         self.page_windows = {}             # the own windows of the top menus Settings / Catalog (package 36 P1.3)
         self.hint = HintBar(self, SHELL["hint"])
-        self._build_regions()
+        self.scroll = QScrollArea()
+        self.scroll.setFrameShape(QFrame.NoFrame)
+        self.setCentralWidget(self.scroll)
+        self._build()
         menus.build(self)
-        self.statusBar()
+        self.statusBar().messageChanged.connect(lambda text: self.statusBar().setVisible(bool(text)))
+        self.statusBar().hide()
         session.subscribe(self.on_topics)
         session.ask_negative_state = self.ask_negative_state     # package 64 (Q453): HP below 0 -> the question
         cp.tabular_app()                  # digits of one width in every window (package 67)
@@ -110,82 +76,37 @@ class MainWindow(QMainWindow):
         self.restore_geometry()
         self.apply_settings()
         self.refresh_all()
+        self.adapt()
         note_marks.apply(self)             # package 38: the "!" notes of the layout
 
     # ------------------------------------------------------------ layout from the profile
-    def panels_signature(self):
-        return json.dumps([dict(i) for i in self.session.profile("classic").get("panels", ())], sort_keys=True)
+    def _build(self):
+        self.built = Board.signature(self.session)
+        self.board = Board(self, self.hint)
+        self.blocks = self.board.blocks
+        self.scroll.setWidget(self.board)      # the old board is deleted by the scroll area
+        self.board.show()
+
+    def board_blocks(self):
+        """The ids of the blocks of this layout (a hidden one is not among them)."""
+        board = getattr(self, "board", None)
+        return tuple(board.blocks) if board is not None else ()
 
     def rebuild(self):
-        """The layout editor changed the profile panels (package 35 P5): the regions are built again from it."""
+        """The layout editor changed the profile panels (package 35 P5): the board is built again from it."""
         self.expanded = None
-        self.blocks = {}
-        old = self.takeCentralWidget()     # deleted later: no widget dies inside the signal that rebuilt it
-        self._build_regions()
+        note_marks.clear(self)
+        old = self.scroll.takeWidget()     # deleted later: no widget dies inside the signal that rebuilt it
+        self.hint.setParent(None)
+        self._build()
         if old is not None:
             old.hide()
             old.deleteLater()
         self.apply_settings()
         self.refresh_all()
         self.retranslate()
+        self.adapt()
         note_marks.apply(self)
-
-    def _build_regions(self):
-        reg = SHELL["regions"]
-        self.built = self.panels_signature()
-        items = [i for i in self.session.profile("classic").get("panels", ()) if i.get("visible", True)
-                 and registry.known(i.get("panel", ""))]   # a saved layout may name a block that is gone (package 68)
-        by_dock = {}
-        for it in sorted(items, key=lambda i: (tuple(i.get("position") or (0, 0))[::-1], i.get("tab_order", 0))):
-            by_dock.setdefault(it.get("dock", reg["center"]), []).append(it)
-        self.central = Backdrop()
-        self.outer = QVBoxLayout(self.central)
-        self.outer.addWidget(self.hint)
-        self.layouts = [self.outer]
-        self.regions, self.region_of, self.rows = {}, {}, {}
-        self.regions[reg["top"]] = self._strip(by_dock.get(reg["top"], ()))
-        middle = QHBoxLayout()
-        self.layouts.append(middle)
-        for dock in (reg["left"], reg["center"], reg["right"]):
-            col = QVBoxLayout()
-            self.layouts.append(col)
-            self.regions[dock] = col
-            rows = {}
-            for it in by_dock.get(dock, ()):
-                y = (tuple(it.get("position") or (0, 0)) + (0, 0))[1] if dock == reg["center"] else len(rows)
-                rows.setdefault(y, []).append(it)
-            self.rows[dock] = [[i.get("id", i.get("panel")) for i in rows[y]] for y in sorted(rows)]
-            for y in sorted(rows):
-                row = QHBoxLayout()
-                self.layouts.append(row)
-                for it in rows[y]:
-                    row.addWidget(self._block(it))
-                row.addStretch(1)
-                col.addLayout(row)
-            col.addStretch(1)
-            middle.addLayout(col, 1 if dock == reg["center"] else 0)
-        self.outer.addLayout(middle, 1)
-        self.regions[reg["bottom"]] = self._strip(by_dock.get(reg["bottom"], ()))
-        scroll = self.scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.NoFrame)
-        scroll.setWidget(self.central)
-        self.setCentralWidget(scroll)
-
-    def _strip(self, items):
-        row = QHBoxLayout()
-        self.layouts.append(row)
-        for it in items:
-            row.addWidget(self._block(it))
-        self.outer.addLayout(row)
-        return row
-
-    def _block(self, item):
-        b = blocks.make(item.get("panel", ""), item, SHELL)
-        b.attach(self)
-        self.blocks[item.get("id", item.get("panel"))] = b
-        self.region_of[item.get("id", item.get("panel"))] = item.get("dock", SHELL["regions"]["center"])
-        return b
 
     # ------------------------------------------------------------ settings: theme, language, scale (live)
     def tr(self, key, **params):
@@ -211,95 +132,65 @@ class MainWindow(QMainWindow):
         self.qss = look.style(self, theme) + self.background(theme)
         self.setStyleSheet(self.qss)
         self.tokens = colors = look.tokens(self, theme)
-        self.gap, self.inner_gap = int(colors[BLOCK_GAP]), int(colors[INNER_GAP])
+        self.board.set_look(int(colors[GAP]), scale)
         for b in self.blocks.values():
+            b.scale = scale
             b.apply_look(colors, scale, self.session)
         self.retranslate()
-        self.fit_blocks()
-        self.adapt()
+        self.refit()
         QTimer.singleShot(0, self.refit)       # the new style sheet is polished on the next event: measure again
 
     def refit(self):
-        self.fit_blocks()
+        """Every block measures itself again (package 36 P1.5: a new font, scale or theme)."""
+        for b in self.blocks.values():
+            b.fit_content()
         self.adapt()
 
     def showEvent(self, event):
         super().showEvent(event)
         QTimer.singleShot(0, self.refit)
 
-    def fit_blocks(self):
-        """Package 36 P1.5: every block recomputes its size for the new font / scale and the layouts follow."""
-        for b in self.blocks.values():
-            b.fit_content()
-        for lay in self.layouts:
-            lay.invalidate()
-        self.central.updateGeometry()
-        self.central.adjustSize()
-
     def background(self, theme):
         """The own background picture (app settings background_image / background_dim / background_readable; package
-        35 P3): painted by the central Backdrop; the readable overlay = extra QSS behind the blocks. "" = none."""
+        35 P3): painted by the board; the readable overlay = extra QSS behind the blocks. "" = none."""
         s = self.session
         path = ui_data.background_path(s)
         shown = bool(path)
-        self.central.set_picture(path, thl.dim_alpha(s.setting("background_dim")))
+        self.board.set_picture(path, thl.dim_alpha(s.setting("background_dim")))
         self.background_shown = shown
         return thl.background_qss(theme, bool(s.setting("background_readable"))) if shown else ""
 
-    # ------------------------------------------------------------ small window (UI_WISHES point 12, package 34)
-    def _apply_level(self, level):
-        """0 = normal; 1 = smaller gaps; 2 = + no block captions; 3 = + no details (small notes); then scroll.
-        Never written to the layout profile (D31)."""
-        lv_gaps, lv_captions, lv_details = (ADAPT_STEPS.index(k) for k in ADAPT_STEPS[1:])
-        cut = 1 if level < lv_gaps else GAP_DIVISOR
-        gap, inner = max(1, self.gap // cut), max(1, self.inner_gap // cut)
-        for lay in self.layouts:
-            lay.setSpacing(gap)
-        self.outer.setContentsMargins(gap, gap, gap, gap)
-        for b in self.blocks.values():
-            b.set_gap(inner)
-            b.set_compact(level >= lv_captions, level >= lv_details)
-            b.fit_content()                    # package 67: measured with the gaps of this step
-        self.adapt_level = level
+    # ------------------------------------------------------------ the size of the window (package 70: wp/ui/board.py)
+    def adapt(self, keep=False):
+        """Place the blocks for the size of now; a board higher than the window gets a scroll bar beside it."""
+        self.adapting = False
+        have = self.scroll.contentsRect().size()
+        got = self.board.arrange(have.width(), have.height(), keep)
+        if self.board.height() > have.height():
+            got = self.board.arrange(have.width() - self.scroll.verticalScrollBar().sizeHint().width(), have.height(), keep)
+        return got
 
-    def adapt(self):
-        """The first step where everything fits; a window too low for every step scrolls down at the first step whose
-        WIDTH fits (package 67: a scroll does not take the captions away); too narrow: the last step."""
-        have, wide = self.scroll.viewport().size(), None
-        for level in range(len(ADAPT_STEPS)):
-            self._apply_level(level)
-            need = self.central.minimumSizeHint()
-            if need.width() <= have.width():
-                if need.height() <= have.height():
-                    return level
-                wide = level if wide is None else wide
-        if wide is not None:
-            self._apply_level(wide)
-        return self.adapt_level
+    def adapt_soon(self):
+        """After the events of now: the content of a block changed its height."""
+        if not self.adapting:
+            self.adapting = True
+            QTimer.singleShot(0, self._adapt_now)
+
+    def _adapt_now(self):
+        if self.adapting:
+            self.adapt(keep=True)
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
-        if hasattr(self, "gap"):
-            QTimer.singleShot(0, self.adapt)       # after the scroll area took its new size
-        QTimer.singleShot(0, lambda: note_marks.place_all(self))
+        self.adapt()
 
-    # ------------------------------------------------------------ expand a tab to the full screen (UI_WISHES 9, pkg 35)
     def expand_block(self, bid):
-        """bid = a block id: every other block except the tab bar is hidden for a while and the block takes the
-        visible area; None = back to the layout. Never written to the profile (D31)."""
-        prev = self.expanded
-        if prev is not None and prev in self.blocks:
-            self.blocks[prev].setFixedSize(self.blocks[prev].saved)
-        for k, b in self.blocks.items():
-            b.setVisible(bid is None or k in (bid, TABS))
-        if bid is not None and bid in self.blocks:
-            have = self.scroll.viewport().size()
-            tabs = self.blocks[TABS].height() if TABS in self.blocks else 0
-            b = self.blocks[bid]
-            b.setFixedSize(max(b.saved.width(), have.width() - EXPAND_GAPS * self.gap),
-                           max(b.saved.height(), have.height() - tabs - EXPAND_GAPS * self.gap))
-        self.expanded = bid
-        return bid
+        """bid = a block id: it takes the whole body under the header (UI_WISHES 9, package 35); None = back to the
+        layout. Never written to the profile (D31)."""
+        self.expanded = bid if bid in self.blocks else None
+        self.board.expand(self.expanded)
+        self.adapt()
+        return self.expanded
 
     def retranslate(self):
         tr = self.tr
@@ -339,7 +230,7 @@ class MainWindow(QMainWindow):
 
     def on_topics(self, topics):
         if tuple(topics) == SETTINGS_TOPICS:
-            if self.panels_signature() != self.built:     # the layout editor / a profile reset (package 35 P5)
+            if Board.signature(self.session) != self.built:     # the layout editor / a profile reset (package 35 P5)
                 self.rebuild()
             else:
                 self.apply_settings()
@@ -348,12 +239,14 @@ class MainWindow(QMainWindow):
         if tuple(topics) == EDITOR_TOPICS:     # the editor mode switched (package 34)
             self.refresh_all()
             self.retranslate()
+            self.adapt()
             return
         for b in self.blocks.values():
             if ALL in topics or set(b.reads) & set(topics):
                 b.refresh(self.session)
         if ALL in topics:
             self.update_title()
+        self.adapt(keep=True)
         if topics and getattr(self, "sources", None) is not None:     # ANY_TOPIC_VIEWS (package 34)
             self.sources.reload()
         for pw in self.page_windows.values():
@@ -373,6 +266,7 @@ class MainWindow(QMainWindow):
     def character_changed(self):
         self.refresh_all()
         self.retranslate()
+        self.adapt()
 
     # ------------------------------------------------------------ messages (never a traceback)
     def message(self, text):
@@ -464,7 +358,7 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self, title, text)
 
     def status(self, text):
-        self.statusBar().showMessage(text)
+        self.statusBar().showMessage(text, STATUS_MS)
 
     def event(self, event):
         if event.type() == QEvent.ApplicationPaletteChange and hasattr(self, "contrast_shown"):

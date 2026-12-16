@@ -68,7 +68,6 @@ if QT:
     # ------------------------------------------------------------------ P1: the question at the drop
     def _asked():
         s, w = klementin("ask")
-        w.blocks["tabs"].select("combat")
         pump()
         w.answer_choice = "resting"
         n = len(w.messages)
@@ -119,7 +118,7 @@ if QT:
             s.dispatch(cmd, **params)
         w.blocks["tabs"].select("journal")
         pump()
-        j = w.blocks["combat"].tab_page("journal")
+        j = w.blocks["tabs"].tab_page("journal")
         rows = [j.list.item(i).text() for i in range(j.list.count())]
         spells = set(x for sp in s.character.spells for x in LATIN.findall(sp.name))
         latin = [r for r in rows if [x for x in LATIN.findall(r) if x not in spells and not ROMAN.match(x)]]

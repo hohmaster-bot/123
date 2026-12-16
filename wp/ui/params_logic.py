@@ -36,6 +36,8 @@ def number_of(sheet, items, nid):
     if nid in STATS:
         total = sheet["stats"][nid].total
         return (signed(total) if nid in SIGNED else str(total)), ""
+    if nid == "speed":                 # package 70 (the owner): in the place of the load, which is in the header
+        return str(int(sheet["speed"])), ""
     if nid == "load":
         ld = items["load"]
         cat = load_category(ld["carried_l"], ld["light_max_l"], ld["heavy_max_l"])

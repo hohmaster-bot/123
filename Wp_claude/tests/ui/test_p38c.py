@@ -47,7 +47,7 @@ def started(tag):
 
 def dialog(w):
     w.blocks["tabs"].select("feats")
-    p = w.blocks["combat"].pages["feats"]
+    p = w.blocks["tabs"].pages["feats"]
     p.select(0)
     return p.act("effects")
 

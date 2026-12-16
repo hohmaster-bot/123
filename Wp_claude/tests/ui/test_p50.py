@@ -71,7 +71,7 @@ def _drive():
     s, w = started("drive", editor=True)
     w.blocks["tabs"].select("drives")
     QAPP.processEvents()
-    page = w.blocks["combat"].pages["drives"]
+    page = w.blocks["tabs"].pages["drives"]
     on = page.buttons["add_drive"].isEnabled()
     page.buttons["add_drive"].click()
     QAPP.processEvents()
@@ -87,7 +87,7 @@ def _training():
     s.dispatch("catalog_add", **ui_data.take_params(s, "trainings", "ragmal_mana"))   # locked: needs magic_body
     w.blocks["tabs"].select("training")
     QAPP.processEvents()
-    page = w.blocks["combat"].pages["training"]
+    page = w.blocks["tabs"].pages["training"]
     ids = [r[0] for r in page.cat_rows]
     page.catalog.setCurrentCell(ids.index("ragmal_mana") if "ragmal_mana" in ids else 0, 0)
     b = page.buttons["remove_taken"]

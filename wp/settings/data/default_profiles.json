@@ -29,7 +29,7 @@
      "id": "identity",
      "panel": "identity",
      "visible": true,
-     "dock": "left",
+     "dock": "top",
      "position": [
       0,
       0
@@ -99,6 +99,21 @@
       110
      ],
      "tab_order": 5
+    },
+    {
+     "id": "quick_access",
+     "panel": "quick_access",
+     "visible": true,
+     "dock": "center",
+     "position": [
+      0,
+      425
+     ],
+     "size": [
+      670,
+      120
+     ],
+     "tab_order": 6
     },
     {
      "id": "favorites",

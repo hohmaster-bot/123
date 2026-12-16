@@ -45,9 +45,12 @@ def started(tag, tab, ch=None):
     w.set_setting("language", "en")
     s.new("Hero", ch or hero())
     w.character_changed()
+    if tab == "rest":                        # package 70: its own window (the button "Rest" of the actions)
+        w.blocks["combat"].buttons["rest"].click()
+        return s, w, w.page_windows["rest"].page
     w.blocks["tabs"].select(tab)
     QAPP.processEvents()
-    return s, w, w.blocks["combat"].pages[tab]
+    return s, w, w.blocks["tabs"].pages[tab]
 
 
 def cells(page):
@@ -62,7 +65,7 @@ def shot(w, name):
     QAPP.processEvents()
     os.makedirs(SHOTS, exist_ok=True)
     path = os.path.join(SHOTS, "tab_%s_dark.png" % name)
-    ok = bool(w.blocks["combat"].grab().save(path, "PNG")) and os.path.getsize(path) > 0
+    ok = bool(w.blocks["tabs"].grab().save(path, "PNG")) and os.path.getsize(path) > 0
     w.close()
     return ok
 
@@ -116,7 +119,7 @@ def _inventory():
 # load: Str 14 -> light up to 86, max 129 (gear.md table as in package 34); the cloak 20 L -> "20 of 129 light"
 S.case("t-inventory", "gear.md: the cloak (package 69: the bag only, no column Where) 20 L; load 20 of 129 (light); Equip -> worn; Expand hides the other "
        "blocks and Collapse brings them back; the profile is never rewritten",
-       (("cloak", "20"), "Load 20 of 129 (light)", True, (True, "combat"), None, True, True, True))(_inventory)
+       (("cloak", "20"), "Load 20 of 129 (light)", True, (True, "tabs"), None, True, True, True))(_inventory)
 
 
 def _training():

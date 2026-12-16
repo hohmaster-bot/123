@@ -144,6 +144,22 @@ def tab_row(ids, w, p):
     return tuple(ids[:n]), tuple(ids[n:])
 
 
+def fit_tabs(widths, room, gap, more, current=-1):
+    """Package 70 (the real tab bar): (the tabs in the row, the tabs under "More") by their places. Every tab when they
+    fit; else as many as fit beside the button "More" (its width), and the open tab is always one of them."""
+    every = tuple(range(len(widths)))
+    if sum(widths) + gap * max(0, len(widths) - 1) <= room:
+        return every, ()
+    room -= more
+    n = scroll([w + gap for w in widths], room)
+    row = list(every[:n])
+    if 0 <= current < len(widths) and current not in row:
+        while row and sum(widths[i] + gap for i in row) + widths[current] + gap > room:
+            row.pop()
+        row.append(current)
+    return tuple(row), tuple(i for i in every if i not in row)
+
+
 # ------------------------------------------------------------------ rows of the resource column
 def resource_rows(facts, spec):
     """The resource rows this character has: no mana -> no mana row (principle 10)."""

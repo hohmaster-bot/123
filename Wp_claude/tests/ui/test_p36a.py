@@ -62,7 +62,7 @@ S.case("m-menus", "owner P1.3: Settings and Catalog are top menus next to View a
 def _narrative():
     s, w = started("narrative")
     w.blocks["tabs"].select("narrative")
-    p = w.blocks["combat"].pages["narrative"]
+    p = w.blocks["tabs"].pages["narrative"]
     p.kind.setCurrentIndex(p.kind.findData("court"))
     p.name_edit.setText("Court of Ash")
     p.act("add")
@@ -90,7 +90,7 @@ def _drive_quest():
     did = s.character.drives[0].did
     s.dispatch("set_drive_quest", did=did, quest="Plant the grove", state="taken")
     w.blocks["tabs"].select("drives")
-    p = w.blocks["combat"].pages["drives"]
+    p = w.blocks["tabs"].pages["drives"]
     col = p.COLS.index("quest")
     p.cell_clicked(0, col)
     return p.table.item(0, col).toolTip(), w.messages[-1]
@@ -104,7 +104,7 @@ def _rects(w):
     out = {}
     for k, b in w.blocks.items():
         if b.isVisible():
-            out[k] = QRect(b.mapTo(w.central, QPoint(0, 0)), b.size())
+            out[k] = QRect(b.mapTo(w.board, QPoint(0, 0)), b.size())
     return out
 
 
@@ -112,7 +112,7 @@ def _problems(w):
     r = _rects(w)
     keys = sorted(r)
     bad = [(a, b) for i, a in enumerate(keys) for b in keys[i + 1:] if r[a].intersects(r[b])]
-    bad += [(k, "outside") for k, q in r.items() if not w.central.rect().contains(q)]
+    bad += [(k, "outside") for k, q in r.items() if not w.board.rect().contains(q)]
     for k, b in w.blocks.items():
         need = b.layout().minimumSize()
         if b.isVisible() and (need.width() > b.width() or need.height() > b.height()):
@@ -160,7 +160,7 @@ def _shots():
         w.blocks["tabs"].select("narrative")
         QAPP.processEvents()
         path = os.path.join(SHOTS, "narrative_%s.png" % tid)
-        out.append(bool(w.blocks["combat"].grab().save(path, "PNG")))
+        out.append(bool(w.blocks["tabs"].grab().save(path, "PNG")))
     w.close()
     return out
 

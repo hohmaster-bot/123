@@ -56,11 +56,6 @@ S.case("t-ticks", "pkg 33: ticks every 10 of 16 -> 10/16 = 0.625; every 5 of 20 
        ((0.625,), (0.25, 0.5, 0.75), ()))(lambda: (tl.ticks(16, 10), tl.ticks(20, 5), tl.ticks(20, 0)))
 S.case("t-temp", "UI_WISHES 5: temp HP 4 of max 16 -> 0.25 of the tube; 20 of 16 -> the whole tube", (0.25, 1.0))(
     lambda: (tl.temp_fill(4, 16), tl.temp_fill(20, 16)))
-MODES = {"big": 18, "medium": 10}
-S.case("t-mode", "UI_WISHES 3: auto-switch 20 -> big, 12 -> medium, 6 -> thin; auto-switch off -> big",
-       ("big", "medium", "thin", "big"))(
-    lambda: (tl.pick_mode(20, True, MODES), tl.pick_mode(12, True, MODES), tl.pick_mode(6, True, MODES),
-             tl.pick_mode(6, False, MODES)))
 POOLS = (("ki", "Ki", {}), ("rage", "Rage", {}), ("luck", "Luck", {}), ("grit", "Grit", {}))
 S.case("t-pools", "UI_WISHES 6: first three large, the 4th compact; pool_order grit first; pools_large (luck)",
        ((("ki", "rage", "luck"), ("grit",)), (("grit", "ki", "rage"), ("luck",)), (("luck",), ("ki", "rage", "grit"))))(

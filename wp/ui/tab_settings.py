@@ -38,7 +38,7 @@ SECTIONS = (
     ("lite", ()), ("quick", ()), ("icons", ()),
     ("language", ("language",)),
     ("extra", ("theme_editor", "layout_editor", "profile_reset", "font_family", "font_family_numbers", "font_size",
-               "resource_style", "resource_autoswitch", "resource_size", "hints_off", "hints_reset", "backups_count", "backups_folder",
+               "resource_style", "resource_size", "hints_off", "hints_reset", "backups_count", "backups_folder",
                "autosave", "journal_mode", "quick_cells", "quick_columns", "editor_mode", "rule_constants")),
 )
 BUTTONS = ("hints_reset", "theme_editor", "layout_editor", "rule_constants", "profile_reset")
@@ -91,7 +91,6 @@ class SettingsPage(QWidget):
         w["font_family_numbers"] = self._combo(fams, lambda v: self.set("font_family_numbers", v))
         w["font_size"] = self._spin(_int_range("font_size"), lambda v: self.set("font_size", v))
         w["resource_style"] = self._combo(STYLES, lambda v: self.set("resource_style", v))
-        w["resource_autoswitch"] = self._check(lambda on: self.set("resource_autoswitch", on))    # off: the exact sizes
         w["resource_size"] = self._flasks()
         w["hints_off"] = self._check(lambda on: self.set("hints_off", on))
         w["hints_reset"] = self._button(lambda: self.run("hints_reset"))
@@ -319,7 +318,7 @@ class SettingsPage(QWidget):
                         "default_mode"):
                 self._pick(w[key], s.setting(key))
             self._pick(w["ui_scale"], str(float(s.setting("ui_scale"))))
-            for key in ("hints_off", "autosave", "resource_autoswitch"):
+            for key in ("hints_off", "autosave"):
                 w[key].setChecked(bool(s.setting(key)))
             for key in ("font_size", "backups_count"):
                 w[key].setValue(int(s.setting(key)))

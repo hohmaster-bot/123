@@ -114,7 +114,7 @@ def _class_toggle():
     s.dispatch("add_own_ability", title=SHIELD, mode="toggle")
     w.blocks["tabs"].select("class")
     QAPP.processEvents()
-    cp = w.blocks["combat"].pages["class"]
+    cp = w.blocks["tabs"].pages["class"]
     cp.select([r[0] for r in cp.rows].index(s.character.feats[-1].fid))
     cp.act("toggle")
     QAPP.processEvents()
@@ -178,7 +178,7 @@ def _spells():
         s.dispatch("catalog_add", kind="spells", entry=SPELLS[sid])
     w.blocks["tabs"].select("spells")
     QAPP.processEvents()
-    p = w.blocks["combat"].pages["spells"]
+    p = w.blocks["tabs"].pages["spells"]
     haste = next(x for x in s.character.spells if x.name == "Haste").spid
     ent = next(x for x in s.character.spells if x.name == "Entangle").spid
     rows = [r[0] for r in p.rows]

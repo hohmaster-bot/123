@@ -68,7 +68,7 @@ def started(tag, ch=None):
 def page(w, tab):
     w.blocks["tabs"].select(tab)
     QAPP.processEvents()
-    return w.blocks["combat"].pages[tab]
+    return w.blocks["tabs"].pages[tab]
 
 
 def row_of(p, iid):
@@ -138,7 +138,7 @@ def _requirements():
     mark0 = inv.table.item(0, inv.COLS.index("state")).text().endswith(chr(0x26a0)) and shown
     tip = inv.table.item(0, 0).toolTip()
     inv.press("hands")
-    msg = w.blocks["combat"].message.text()
+    msg = w.blocks["tabs"].message.text()
     held = s.character.item("staff").in_hands
     s.dispatch("unequip_hands", iid="staff")
     w.character_changed()
@@ -168,7 +168,7 @@ def _doll():
     ring = gv.place(s.character.item("ring_of_guard")), s.character.item("ring_of_guard").worn_slot or "fingers"
     d.click("neck")                        # the hat does not fit: it stands under "an item of another slot"
     d.choices["Shlyapa"].trigger()
-    warn = w.blocks["combat"].message.text().endswith(ru("warning.wrong_slot"))
+    warn = w.blocks["tabs"].message.text().endswith(ru("warning.wrong_slot"))
     hat_at = s.character.item("hat").worn_slot, s.character.item("hat").slot, s.character.item("hat").equipped
     d.click("fingers")
     d.choices[ru("gear.menu.take_off", name=name)].trigger()
@@ -278,7 +278,7 @@ def _shots():
     for tab in ("class",):                 # package 69: the item tabs are in test_p69
         page(w, tab)
         path = os.path.join(SHOTS, "tab_%s_dark.png" % tab)
-        out.append(bool(w.blocks["combat"].grab().save(path, "PNG")) and os.path.getsize(path) > 0)
+        out.append(bool(w.blocks["tabs"].grab().save(path, "PNG")) and os.path.getsize(path) > 0)
     w.close()
     return out
 

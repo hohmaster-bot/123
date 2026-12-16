@@ -111,7 +111,8 @@ def _parameters(r):
     cells = r.defense["mode_cells"]
     out = [r.pool("hp", "hp_max")]
     out += [r.pool(k, k + "_max") for k in ("spirit", "mana") if r.res[k]["max"]]
-    out += [r.pool("bp", SHEET + "bp_max"), r.pool("balance", "balance_max"), r.own("balance_regen")]
+    out += [r.pool("bp", SHEET + "bp_max"), r.pool("balance", "balance_max"), r.own("balance_regen"),
+            r.row(r.tr("number.ot"), r.res["ot"], "ot")]           # package 70: a click on it opens the Injuries
     modes = r.defense["modes"]
     return out + [r.row(r.t("ac"), modes["front"], "ac:" + cells["front"]), r.own("touch"),
                   r.row(r.t("flat_footed"), modes["flat_footed"], "ac:" + cells["flat_footed"])]

@@ -45,7 +45,8 @@ QUESTIONS = ("ask", "ask_text", "ask_int", "ask_path", "ask_choice", "info")
 FIELDS = "\u043f\u043e\u043b\u044f \u0444\u043e\u0440\u043c\u044b"   # the fields of a data form: one entry
 CALLING_DATA = ("wp/app/data/forms.json", "wp/app/data/purchases.json", "wp/ui/data/demo.json")   # name commands to run
 LIST_ITEMS = 3                         # a list without a label is named by its first items
-CLICK_CLASSES = ("ClickLabel", "Tube", "Cell", "Note")     # clickable numbers / marks that are not Qt buttons
+NUMBERS = ("Cell", "StripCell", "StateText", "StatCell")   # a number with its name: the click shows its sources
+CLICK_CLASSES = ("ClickLabel", "Tube", "Note") + NUMBERS    # clickable numbers / marks that are not Qt buttons
 DIGITS = re.compile(r"[+\-\u2212]?\d+")
 STEP = re.compile(r"^[+\-\u2212]\d+$")    # "-1" / "+1" is the whole label of a step button: kept
 DATA_ROWS = ("rows", "trigger_rows", "custom", "conditions", "combos", "widgets")     # dicts keyed by character data
@@ -145,8 +146,8 @@ def _label(w, owner, path=""):
     kind = _kind(w)
     if kind in ("button", "check"):
         return clean(w.text() or w.toolTip() or w.objectName())
-    if type(w).__name__ == "Cell":
-        return clean(w.caption.text()) or w.nid
+    if type(w).__name__ in NUMBERS:
+        return clean(w.caption.text() if hasattr(w, "caption") else w.text()) or w.nid
     if type(w).__name__ == "ClickLabel":
         return clean(w.text())
     if type(w).__name__ == "Tube":
@@ -204,8 +205,8 @@ def record(w, area):
     mod = type(owner).__module__ if owner is not None else ""
     label, ctx = _label(w, owner, path), _context(w)
     kind = "fields" if label == FIELDS else _kind(w)
-    if type(w).__name__ == "Cell":
-        path = "cells." + w.nid
+    if type(w).__name__ in NUMBERS:
+        path = "cells." + getattr(w, "nid", "*")
     if cls == "TabFlow":
         path = "tab[%s]" % label
     name = path or "%s[%s]" % (kind, label if label in known_texts() else "*")

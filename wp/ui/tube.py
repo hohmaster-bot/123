@@ -8,7 +8,7 @@ resource_segments; dark on the liquid, the outline colour on the empty part), th
 block) and, for HP, the temporary HP strip (token temp_hp) along the bottom third, segmented by 5 points, that may be
 longer than the HP fill.
 Style "flat" paints the same geometry without gradient and highlight (size, value and logic unchanged).
-Mode "thin" (auto-switch) paints a thin bar; its number stands BESIDE the bar on an opaque plate, never over the fill.
+Mode "thin" (a one-line row) paints a thin bar; its number stands BESIDE the bar on an opaque plate, never over the fill.
 The widget is at least `hit` px high (the smallest hit area): a lower tube is drawn in its middle.
 A click emits `clicked` (the value editor). Numbers come from tube_logic; colours from the theme tokens of the window.
 """

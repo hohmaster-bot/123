@@ -72,6 +72,7 @@ def _():
 @S.case("rules-buttons", "package 66 D: the old rule buttons of the tabs stay", True)
 def _():
     urls = {x["url"] for x in DATA}
+    WIN.blocks["tabs"].select("injuries")
     return sum(1 for b in WIN.findChildren(QAbstractButton) if b.property(rlu.URL) in urls) > 0
 
 

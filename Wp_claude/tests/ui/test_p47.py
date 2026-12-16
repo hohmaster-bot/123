@@ -58,14 +58,14 @@ def _ui():
     mech_tab(p)
     tab = p.types.tabText(p.types.currentIndex())
     ids = sorted(r.id for r in p.rows if r is not None)
-    mission_before = w.blocks["combat"].buttons["mission"].isHidden()
+    mission_before = "mission" not in w.blocks["combat"].open_rare()
     pick(p, "ranniag")
     first = p.act("add").ok
     w.character_changed()
     QAPP.processEvents()
     row = w.blocks["resources"].rows["balance"]
     shown = (row.label.text(), not row.button_widgets["restore_energy"].isHidden(),
-             not w.blocks["combat"].buttons["mission"].isHidden())
+             "mission" in w.blocks["combat"].open_rare())
     pick(p, "classic")
     out = p.act("add")
     refused = (out.ok, out.reason)

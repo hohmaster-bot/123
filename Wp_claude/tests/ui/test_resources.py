@@ -185,23 +185,27 @@ def _style():
     return before, (t.bar_height, t.height(), t.maximumWidth(), t.current, t.style_name)
 
 
-S.case("r-style", "UI_WISHES 3: glass -> flat keeps the size and the value (HP tube 21 px high: package 68, the comfort left the large rows; before 20 in a hit "
-       "area of 24 (package 67: the auto-switch stops 4 px below the hit area); width 240)",
-       ((21, 24, 240, 11, "glass"), (21, 24, 240, 11, "flat")))(_style)
+S.case("r-style", "UI_WISHES 3: glass -> flat keeps the size and the value (package 70: the flask 20 px high, design 12.3, in a "
+       "hit area of 24; at most 280 wide = the widest column)",
+       ((20, 24, 280, 11, "glass"), (20, 24, 280, 11, "flat")))(_style)
 
 
-def _autoswitch():
-    s, w, b = started("auto")
+def _fixed():
+    s, w, b = started("fixed")
     size = dict(s.setting("resource_size"))
-    size["mana"] = [240, 6]
+    first = {rid: b.rows[rid].tube.bar_height for rid in ("hp", "balance", "mana", "spirit")}
+    size["mana"] = [240, 30]
     w.set_setting("resource_size", size)
-    thin = (b.rows["mana"].tube.mode, b.rows["mana"].tube.bar_height, b.rows["mana"].tube.height(), b.rows["mana"].value.isHidden())
-    w.set_setting("resource_autoswitch", False)
-    return thin, b.rows["mana"].tube.mode, b.rows["hp"].tube.height()
+    w.resize(1024, 700)
+    QAPP.processEvents()
+    low = b.rows["mana"].tube.mode, b.rows["mana"].tube.bar_height, b.rows["mana"].value.isHidden()
+    from wp.settings import schema
+    return first, low, "resource_autoswitch" in schema.keys_of("app")
 
 
-S.case("r-autoswitch", "UI_WISHES 3: mana height 6 < medium 10 -> the thin bar (12 px minimum, 24 px of hit "
-       "area, the number beside it: package 67; the value text hidden); auto-switch off -> big, HP back to its 26", (("thin", 12, 24, True), "big", 26))(_autoswitch)
+S.case("r-fixed", "package 70 (Q484): the flasks have the sizes of design 12.3 (big 20, middle 14, thin 8) and never shrink by "
+       "themselves: mana set to 30 stays 30 in a small window; the option is gone",
+       ({"hp": 20, "balance": 14, "mana": 14, "spirit": 8}, ("big", 30, False), False))(_fixed)
 
 
 def _pools():
@@ -211,7 +215,7 @@ def _pools():
     QAPP.processEvents()
     rows = [r for r in b.rows if r.startswith("pool:")]
     return sorted(rows), [r for r in rows if not b.rows[r].compact], [r for r in rows if b.rows[r].compact], \
-        b.compact_scroll.isHidden()
+        b.compact_box.isHidden()
 
 
 S.case("r-pools", "UI_WISHES 6: four pools: the first three large (Ki, Rage, Luck), the 4th (Grit) compact in its "

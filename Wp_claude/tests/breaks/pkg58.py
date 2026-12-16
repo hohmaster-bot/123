@@ -105,8 +105,9 @@ ENTRIES = [
          old="        if not value and not (label in FIXED or \":\" in label):", new="        if not value:",
          suites=U, rule="the hover names BAB and the ability even when 0"),
     # P7: the Training tab (GP12b refresh, GP69 names, GP60 own reason)
-    dict(id="p58-train-topic", file="wp/ui/combat_tab.py",
-         old='"defense",\n               "catalogs")', new='"defense")',
+    dict(id="p58-train-topic", file="wp/ui/work_tabs.py",
+         old="               \"catalogs\")     # pages;",
+         new="               )     # pages;",
          suites=U, rule="GP12b: a catalog change refreshes the Training tab list"),
     dict(id="p58-train-lock", file="wp/app/ui_data.py",
          old="        vals[0] = _feat_name(session, vals[0])\n    elif", new="        pass\n    elif",

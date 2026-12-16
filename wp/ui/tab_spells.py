@@ -22,7 +22,7 @@ from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import Page
-from wp.ui.flow_layout import fit_columns
+from wp.ui.flow_layout import fill_width, fit_columns
 
 NEWLINE = "\n"
 TAKEN_MARK = " " + chr(0x2713)       # a catalog spell the character already has
@@ -176,6 +176,7 @@ class SpellsPage(Page):
                 lay.addWidget(b)
             self.table.setCellWidget(r, ACTIONS_COL, box)
         fit_columns(self.table)
+        fill_width(self.table)
 
     def row_press(self, index, key):
         self.select(index)

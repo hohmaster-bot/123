@@ -134,12 +134,12 @@ def _quick():
     s, w = started("quick", statuses=False)
     w.session_settings("quick_add", button={"label": "Drink", "action": {"command": "adjust_value",
                                                                           "params": {"resource": "mana", "delta": 1}}})
-    c = w.blocks["combat"]
-    n8 = len(c.quick_cells)
-    c.quick_cells[0].click()
+    c = w.blocks["quick_access"]                   # package 70: a block of its own
+    n8 = len(c.cells)
+    c.cells[0].click()
     mana = s.view("resources")["mana"]["current"]
     w.session_settings("profile_set", mode="classic", pid="default", quick_cells=12)
-    return n8, c.quick_cells[0].text(), mana, len(c.quick_cells), c.grid.columnCount()
+    return n8, c.cells[0].text(), mana, len(c.cells), c.columns
 
 
 S.case("c-quick", "UI_WISHES 9: 8 cells by default (4 columns); Drink runs (mana 5 + 1 = 6); quick_cells 12 -> 12",
@@ -148,16 +148,18 @@ S.case("c-quick", "UI_WISHES 9: 8 cells by default (4 columns); Drink runs (mana
 
 def _tabs():
     s, w = started("tabs", statuses=False)
-    t, c = w.blocks["tabs"], w.blocks["combat"]
+    t = w.blocks["tabs"]
     names = [t.bar.tabText(i) for i in range(t.bar.count())]
-    t.bar.setCurrentIndex(t.tabs.index("class"))         # pkg 36: Race has content now; Class stays a placeholder
-    other = c.stack.currentWidget() is c.placeholder, c.placeholder.text()
+    t.bar.setCurrentIndex(t.tabs.index("class"))
+    other = t.stack.currentWidget() is t.areas["class"]
     t.bar.setCurrentIndex(0)
-    return len(names), names[0], other, c.stack.currentWidget() is c.page
+    return len(names), names[:6], other, t.stack.currentWidget() is t.areas["skills"], \
+        [x for x in ("combat", "rest") if x in t.tabs]
 
 
-S.case("c-tabs", "UI_WISHES 9: 13 tabs (pkg 36: Settings / Catalog are menus, Narrative added; pkg 42 P5: Spells); Class shows only its placeholder (no fake content); back to Combat. Package 52: 15 tabs (+ Doll, Base); the Class tab has content (no placeholder). Package 62: 16 tabs (+ Abilities). Package 69: 17 (+ Unload)",
-       (17, "Combat", (False, ""), True))(_tabs)   # pkg 42: 13 tabs
+S.case("c-tabs", "package 70 E: 15 tabs, Skills, Spells, Inventory, Unload, Doll, Base first; every one has its page; the "
+       "combat is always on the screen and the rest has its window, they are not tabs any more",
+       (15, ["Skills", "Spells", "Inventory", "Unload", "Doll", "Base"], True, True, []))(_tabs)
 
 
 def _shots():

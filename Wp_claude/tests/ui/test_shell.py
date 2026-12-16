@@ -69,29 +69,41 @@ S.case("s-opens", "pkg 32: the first start builds and opens the demo character, 
 
 def _regions():
     s, w = started("regions")
-    by = {}
-    for bid, dock in w.region_of.items():
-        by.setdefault(dock, []).append(bid)
-    return {k: sorted(v) for k, v in by.items()}, w.rows["center"][0], sorted(w.rows)
+    out = []
+    for size in ((1024, 768), (1366, 768), (1920, 1080)):
+        w.resize(*size)
+        w.show()
+        QAPP.processEvents()
+        out.append(w.board.columns())
+    inside = sorted(b for b in ("identity", "experience_strip") if w.board.header.isAncestorOf(w.blocks[b]))
+    w.close()
+    return inside, out
 
 
-S.case("s-regions", "Classic v2: experience strip on top, left = identity + resources, middle = AC and parameters on one "
-       "row then statuses / favourites / reminders, right = tabs + combat (the rerolls went into the resources, package 68), bottom strip",
-       ({"top": ["experience_strip"], "left": ["identity", "resources"],
-         "center": ["ac_block", "favorites", "parameters", "reminders", "statuses"],
-         "right": ["combat", "tabs"],
-         "bottom": ["bottom_strip"]}, ["ac_block", "parameters"], ["center", "left", "right"]))(_regions)
+S.case("s-columns", "package 70 E (UI/WIREFRAMES.md): the header holds the character and the experience; the resources on the left, "
+       "the tabs on top of the right column, the AC (and the parameters) between them; the actions: under the tabs at 1366, in "
+       "the middle at 1024 and 1920; the AC and the parameters share one place at 1024; the demo has nothing to remind and no favourites: no such blocks",
+       (["experience_strip", "identity"],
+        [(("resources",), ("ac", "statuses", "actions"), ("tabs", "quick")),
+         (("resources",), ("ac", "params", "statuses", "quick"), ("tabs", "actions")),
+         (("resources",), ("ac", "params", "statuses", "quick", "actions"), ("tabs",))]))(_regions)
 
 
 def _sizes():
     s, w = started("sizes")
-    b = w.blocks
-    return ((b["ac_block"].sizeHint().width(), b["ac_block"].sizeHint().height()), b["ac_block"].width(),
-            b["experience_strip"].height(), b["identity"].height())
+    s.settings("profile_set", mode="classic", pid="default",
+               panels=[dict(i, size=[420, 320]) if i["id"] == "ac_block" else dict(i) for i in s.profile("classic")["panels"]])
+    w.rebuild()
+    w.resize(1366, 768)
+    w.show()
+    QAPP.processEvents()
+    b = w.blocks["ac_block"]
+    out = b.width() >= 420, b.height() >= 320
+    w.close()
+    return out
 
 
-S.case("s-sizes", "pkg 32: blocks keep the saved sizes of the default profile (AC 330 x 300, strip height 56, identity "
-       "height 170)", ((330, 300), 330, 56, 170))(_sizes)
+S.case("s-sizes", "pkg 32: a block that the player made 420 x 320 is at least so large", (True, True))(_sizes)
 
 
 # ---------------------------------------------------------------- real data: experience strip, identity
@@ -128,9 +140,9 @@ def _command():
 
 
 S.case("s-command", "D25: level_up through the Session -> Level 3 (topics all: every block re-reads); "
-       "add_experience 50 (topics training, sheet, log) refreshes only the blocks reading them (pkg 34: the combat tab reads sheet too); 1450 - 1000 + 50 = "
+       "add_experience 50 (topics training, sheet, log) refreshes only the blocks reading them (pkg 34: the combat block reads sheet too; package 70: the tabs block holds the pages); 1450 - 1000 + 50 = "
        "500 of 1000 = 50 %",
-       (True, "Level 3", True, ["bottom_strip", "combat", "experience_strip", "identity", "parameters"], 50))(_command)
+       (True, "Level 3", True, ["bottom_strip", "combat", "experience_strip", "identity", "parameters", "tabs"], 50))(_command)
 
 
 # ---------------------------------------------------------------- theme, language, scale (live)

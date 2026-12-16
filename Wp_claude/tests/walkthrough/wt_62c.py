@@ -72,7 +72,7 @@ def part_c(kit, st):
     def cycle():
         kit.tab("combat")
         a0 = kit.char().attention if hasattr(kit.char(), "attention") else None
-        kit.win.blocks["combat"].buttons["cycle"].click()
+        kit.win.blocks["combat"].open_rare()["cycle"].trigger()
         pump()
         a1 = kit.char().attention if hasattr(kit.char(), "attention") else None
         return "attention %s -> %s" % (a0, a1), a1 is not None and a1 >= (a0 or 0) + 1

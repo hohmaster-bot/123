@@ -6,7 +6,8 @@ problems(win) -> {"text", "hit", "cut", "sideways": px}: the visible texts below
 smaller than the least click area (wp/theme/data/qss_template.json "min_target"), the cut words, how far the page scrolls sideways.
 python Wp_claude/tools/ds_look_shots.py          -> Wp_claude/tests/ui_shots/ds_look_<case>_<theme>_<density>_<width>.png,
                                                     ds_settings_<section>_<theme>.png
-python Wp_claude/tools/ds_look_shots.py --check  -> only the table"""
+python Wp_claude/tools/ds_look_shots.py --check  -> only the table
+python Wp_claude/tools/ds_look_shots.py --main   -> main_<case>_<theme>_<width>x<height>.png (package 70: the new main window)"""
 import os
 import sys
 import tempfile
@@ -20,7 +21,7 @@ from PySide6.QtWidgets import (QAbstractButton, QAbstractSpinBox, QComboBox, QLa
 import demo_characters
 from wp.app.session import Session
 from wp.theme import qss
-from wp.ui.resources_block import ClickLabel
+from wp.ui.resource_row import ClickLabel
 from wp.ui.window import MainWindow
 
 CASES = ("clementine", "warrior", "heavy")
@@ -28,6 +29,7 @@ THEMES = ("dark", "light", "grey_blue")
 DENSITIES = ("compact", "normal", "roomy")
 SIZES = ((1366, 768), (1920, 1080))
 NARROW = (1024, 768)
+MAIN = ("clementine", "heavy"), ("dark", "light"), (NARROW,) + SIZES         # package 70, part F
 TEXTS = (QLabel, QAbstractButton, QLineEdit, QAbstractSpinBox, QComboBox, QTabBar)
 CONTROLS = (QAbstractButton, QAbstractSpinBox, QComboBox, QSlider, QTabBar, ClickLabel)
 AIR = 2                          # px of empty air over the capital letters: the words are not cut
@@ -146,7 +148,8 @@ def separation(win):
     at = block.mapTo(win, QPoint(0, 0))
     y = at.y() + EDGE_Y
     inside, edge, outside = (img.pixelColor(at.x() + dx, y) for dx in (3, 0, -3))
-    rects = [QRect(b.mapTo(win, QPoint(0, 0)), b.size()) for b in win.blocks.values() if b.isVisible()]
+    parts = [win.board.header] + [b for b in win.board.parts.values()]
+    rects = [QRect(b.mapTo(win, QPoint(0, 0)), b.size()) for b in parts if b.isVisible()]
     gaps = []
     for a in rects:
         for b in rects:
@@ -174,6 +177,20 @@ def settings_shots(folder):
     win.hide()
 
 
+def main_shots():
+    """The new main window for the report of package 70, the normal density."""
+    cases, themes, sizes = MAIN
+    with tempfile.TemporaryDirectory() as folder:
+        for cid in cases:
+            win = window(cid, folder)
+            for theme in themes:
+                for size in sizes:
+                    look(win, theme, "normal", size)
+                    dw.save(win.grab(), "main_%s_%s_%dx%d.png" % ((cid, theme) + size))
+            win.hide()
+    return 0
+
+
 def main(shots=True):
     bad = 0
     with tempfile.TemporaryDirectory() as folder:
@@ -184,12 +201,11 @@ def main(shots=True):
                     for size in SIZES + (NARROW,):
                         look(win, theme, density, size)
                         p = problems(win)
-                        need = win.central.minimumSizeHint()
                         sep = separation(win)
                         down = win.scroll.verticalScrollBar().maximum()
                         print(cid, theme, density, "%dx%d" % size, "text<12:", len(p["text"]), "hit<24:", len(p["hit"]), "cut:", len(p["cut"]),
-                              "sideways:", p["sideways"], "down:", down, "level:", win.adapt_level,
-                              "needs %dx%d" % (need.width(), need.height()), "separation:", *sep)
+                              "sideways:", p["sideways"], "down:", down, "plan:", win.board.done["breakpoint"], win.board.done["squeeze"],
+                              "board %dx%d" % (win.board.width(), win.board.height()), "separation:", *sep)
                         for row in (p["text"] + p["hit"] + p["cut"]):
                             print("    ", row)
                         bad += len(p["text"]) + len(p["hit"]) + len(p["cut"])
@@ -203,4 +219,4 @@ def main(shots=True):
 
 
 if __name__ == "__main__":
-    sys.exit(main("--check" not in sys.argv))
+    sys.exit(main_shots() if "--main" in sys.argv else main("--check" not in sys.argv))

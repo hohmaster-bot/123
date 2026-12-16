@@ -8,18 +8,23 @@ FavoritesBlock: the favourite statuses and abilities (statuses view "favorites")
 it (set_favorite on=False). RemindersBlock: the standing reminders of the character and the one-shot reminders of
 this Session (Session.reminders_view; a one-shot one has a dismiss button: Session.dismiss_note).
 Every change is a Session command; the blocks read only views (D25).
+Package 70 (stage 4): no favourites / no reminders = the block is not there; the reminders are one line "Reminders (n)"
+that opens by itself where there is room and by a click where there is none.
 """
-from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QPushButton, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import favorite_names as fn
 from wp.i18n import i18n
 from wp.ui import combat_logic as cl
 from wp.ui import components as cp
 from wp.ui.blocks import Block
+from wp.ui.flow_layout import FlowLayout
 from wp.ui.sources_dialog import open_sources
 
 STATUS = "status"
-
+ROWS_LEAST = 60                        # px at 100 %: the part of a list that is always there (two rows)
+ONE_ROW = 30                           # px at 100 %: one row of favourites / the first reminder
+OPEN, FOLDED = " \u25be", " \u25b8"     # the arrows of the reminders line
 
 MANUAL = "manual:"
 
@@ -49,26 +54,16 @@ def _clear(lay):
 class _Scroll(Block):
     """A block with a scrolling list area under the title (rows rebuilt on refresh)."""
 
-    def __init__(self, pid, item, shell, vertical=True, inline=False):
+    def __init__(self, pid, item, shell, vertical=True, least=ROWS_LEAST):
         super().__init__(pid, item, shell)
-        self.area = QScrollArea()
-        self.area.setWidgetResizable(True)
-        self.area.setObjectName("list_area")
-        self.inner = QWidget()
-        self.inner.setObjectName("list_inner")
-        self.list = QVBoxLayout(self.inner) if vertical else QHBoxLayout(self.inner)
+        inner = QWidget()
+        inner.setObjectName("list_inner")
+        self.list = QVBoxLayout(inner) if vertical else FlowLayout(inner)
         self.list.setContentsMargins(0, 0, 0, 0)
-        self.area.setWidget(self.inner)
-        if inline:                     # a low block: the title and the list on one line (package 34)
-            self.box.removeWidget(self.title)
-            line = QHBoxLayout()
-            line.addWidget(self.title)
-            line.addWidget(self.area, 1)
-            self.box.addLayout(line, 1)
-        else:
-            self.box.addWidget(self.area, 1)
+        self.box.addWidget(self.scrolling(inner, least), 1)
         self.message = QLabel()
         self.message.setObjectName("message")
+        self.message.setWordWrap(True)
         self.message.hide()
         self.box.addWidget(self.message)
         self._tr, self.session = None, None
@@ -100,6 +95,7 @@ class _Scroll(Block):
         else:
             cp.say(self.message, "")
         self.message.setVisible(bool(self.message.text()))
+        self.changed()
         return r
 
 
@@ -108,7 +104,7 @@ class StatusesBlock(_Scroll):
         super().__init__(pid, item, shell)
         self.mode = cl.ALL
         self.box.removeWidget(self.title)
-        bar = QHBoxLayout()
+        bar = FlowLayout()
         bar.addWidget(self.title)
         self.filters = {}
         for m in cl.MODES:
@@ -118,16 +114,24 @@ class StatusesBlock(_Scroll):
             b.clicked.connect(self._filter_clicked)    # a bound method, no lambda: no cycle kept past a rebuild
             self.filters[m] = b
             bar.addWidget(b)
-        bar.addStretch(1)
+        self.add = cp.by_key(QPushButton(), "status_add")
+        self.add.clicked.connect(self.open_window)
+        bar.addWidget(self.add)
         self.box.insertLayout(0, bar)
         self.entries, self.rows, self.summons, self.summon_rows = (), {}, (), {}
 
     def _filter_clicked(self):
         return self.set_mode(self.sender().property("mode"))
 
+    def open_window(self):
+        """Every status of the catalog and the own ones: the status window (package 56)."""
+        from wp.ui.page_window import open_page
+        return None if self.win is None or self.session.character is None else open_page(self.win, "statuses")
+
     def set_mode(self, mode):
         self.mode = mode
         self._show()
+        self.changed()
 
     def _read(self):
         if self.session.character is not None:
@@ -142,13 +146,18 @@ class StatusesBlock(_Scroll):
         if self._tr is None:
             return
         tr = self._tr
+        self.add.setText(tr("layout.status.add"))
         for m, b in self.filters.items():
             b.setText(tr("statuses.filter." + m))
             b.setChecked(m == self.mode)
         _clear(self.list)
         self.rows = {}
+        if not self.entries and not any(s[3] for s in self.summons):      # one line invites (design 10.1)
+            empty = QLabel(tr("layout.status.empty"))
+            empty.setObjectName("muted")
+            self.list.addWidget(empty)
         for e in cl.filter_entries(self.entries, self.mode):
-            row = QHBoxLayout()
+            row = FlowLayout()
             name = QPushButton(e.name or e.eid)
             name.setObjectName("link")
             name.clicked.connect(lambda _=False, sid=e.eid: self.open_effects(sid))
@@ -156,7 +165,7 @@ class StatusesBlock(_Scroll):
             info = QLabel(tr(key, values=values) + (" %d/%d" % tuple(e.charges) if e.charges else ""))
             info.setObjectName("muted")
             row.addWidget(name)
-            row.addWidget(info, 1)
+            row.addWidget(info)
             widgets = {"name": name, "info": info}
             if e.kind == STATUS:
                 on = QPushButton(tr("statuses.on") if not e.active else tr("statuses.end"))
@@ -236,8 +245,11 @@ class StatusesBlock(_Scroll):
 
 class FavoritesBlock(_Scroll):
     def __init__(self, pid, item, shell):
-        super().__init__(pid, item, shell, vertical=False, inline=True)
-        self.favs = {"statuses": (), "abilities": ()}
+        super().__init__(pid, item, shell, vertical=False, least=ONE_ROW)
+        self.favs, self.chips = {"statuses": (), "abilities": ()}, []
+
+    def here(self):
+        return bool(self.favs.get("statuses") or self.favs.get("abilities"))
 
     def _read(self):
         if self.session.character is not None:
@@ -260,11 +272,6 @@ class FavoritesBlock(_Scroll):
             b.clicked.connect(lambda _=False, k=kind, o=oid: self.run("set_favorite", kind=k, oid=o, on=False))
             self.list.addWidget(b)
             self.chips.append(fn.name(self.session, self._tr, kind, oid))
-        if not self.chips:
-            empty = QLabel(self._tr("favorites.empty"))
-            empty.setObjectName("muted")
-            self.list.addWidget(empty)
-        self.list.addStretch(1)
 
 
 def action_label(tr, action, target, amount):
@@ -299,7 +306,14 @@ def ask_label(tr, hover):
 
 class RemindersBlock(_Scroll):
     def __init__(self, pid, item, shell):
-        super().__init__(pid, item, shell, inline=True)
+        super().__init__(pid, item, shell, least=ONE_ROW)
+        self.box.removeWidget(self.title)
+        self.title.hide()
+        self.head = QPushButton()              # "Reminders (3)" with an arrow: the whole block folded (design 10.11)
+        self.head.setObjectName("link")
+        self.head.clicked.connect(self.toggle)
+        self.box.insertWidget(0, self.head)
+        self.opened = None                     # None = by the room; True / False = the player's click
         self.reads = tuple(self.reads) + ("reminders", "statuses")
         self.data = {"standing": (), "notes": (), "triggers": (), "actives": ()}
         self.trigger_rows = {}
@@ -308,6 +322,46 @@ class RemindersBlock(_Scroll):
     def _read(self):
         if self.session.character is not None:
             self.data = self.session.reminders_view()
+
+    # ------------------------------------------------------------ the folded line
+    def count(self):
+        return sum(len(self.data.get(k) or ()) for k in ("standing", "notes", "triggers", "actives"))
+
+    def here(self):
+        return bool(self.count() or self.message.text())
+
+    def toggle(self):
+        self.opened = self.area.isHidden()
+        self.changed()
+
+    def _head_height(self, width):
+        words = 0
+        if self.message.text():
+            words = self.message.heightForWidth(self.room(width)) + self.box.spacing()
+        return self.frame_height() + self.head.sizeHint().height() + words
+
+    def least_height(self, width):
+        self.measure()
+        more = self.least_content(self.room(width)) + self.box.spacing() if self.opened else 0
+        return self._head_height(width) + more
+
+    def want_height(self, width):
+        if self.opened is False:
+            return self._head_height(width)
+        return self._head_height(width) + self.box.spacing() + self.content_height(self.room(width))
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._fold()
+
+    def _fold(self):
+        """The list is there when it was opened, or when the block got the room for at least its first line."""
+        free = self.height() - self._head_height(self.width()) - self.box.spacing()
+        shown = self.opened if self.opened is not None else free >= self.least_content(self.room(self.width()))
+        self.area.setMinimumHeight(1)
+        self.area.setVisible(bool(shown))
+        if self._tr is not None:
+            self.head.setText(self._tr("layout.block.reminders") + " (%d)" % self.count() + (OPEN if shown else FOLDED))
 
     def _status_name(self, sid):
         """Package 56: the name of a status of the sheet (the aftermath reminder names both statuses)."""
@@ -374,6 +428,7 @@ class RemindersBlock(_Scroll):
             lab.setObjectName("muted")
             self.list.addWidget(lab)
         self.list.addStretch(1)
+        self._fold()
 
     def press_active(self, fid, aid, hover, name):
         """Package 55 (owner, Dozhd' magii): an active that depends on an enemy-side number asks it first (a number,
@@ -395,6 +450,7 @@ class RemindersBlock(_Scroll):
             cp.say(self.message, text, cp.ERROR)
             self.message.setVisible(True)
             self.win.messages.append(text)
+            self.changed()
         return r
 
     def _actives(self, tr):

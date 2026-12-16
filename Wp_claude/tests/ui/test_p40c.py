@@ -50,7 +50,7 @@ def visible(w):
     for t in TABS:
         w.blocks["tabs"].select(t)
         QAPP.processEvents()
-        out.append(w.blocks["combat"].pages[t].buttons["remove_taken"].isVisible())
+        out.append(w.blocks["tabs"].pages[t].buttons["remove_taken"].isVisible())
     out.append("remove" in next(iter(w.blocks["statuses"].rows.values())))
     return out
 
@@ -75,12 +75,12 @@ def _remove():
     w.actions["editor"].trigger()
     w.blocks["tabs"].select("feats")
     QAPP.processEvents()
-    p = w.blocks["combat"].pages["feats"]
+    p = w.blocks["tabs"].pages["feats"]
     p.select([r[0] for r in p.rows].index("wall_of_bones"))
     r = p.press("remove_taken")
     feats = [f.fid for f in s.character.feats]
     w.blocks["tabs"].select("inventory")
-    q = w.blocks["combat"].pages["inventory"]
+    q = w.blocks["tabs"].pages["inventory"]
     QAPP.processEvents()
     q.select(0)
     q.press("remove_taken")

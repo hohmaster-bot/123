@@ -17,6 +17,7 @@ from wp.commands import journal
 from wp.settings import images
 from wp.settings import schema as sch
 from wp.settings import screen_settings as ss
+from wp.settings import store as st
 
 
 def journal_kinds():
@@ -252,6 +253,11 @@ def setting_range(key):
 def profile_field_range(mode, field):
     f = sch.FIELDS[mode][field]
     return int(f["min"]), int(f["max"])
+
+
+def shipped_panels(mode):
+    """The blocks of the layout profile that comes with the program (package 70: the board compares the player's own with it)."""
+    return [dict(i) for i in st._shipped_profiles()[mode][0]["panels"]]
 
 
 def layout_warnings(session, mode="classic"):

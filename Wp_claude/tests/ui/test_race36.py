@@ -63,7 +63,7 @@ def started(tag):
     w.character_changed()
     w.blocks["tabs"].select("race")
     QAPP.processEvents()
-    return s, w, w.blocks["combat"].pages["race"]
+    return s, w, w.blocks["tabs"].pages["race"]
 
 
 def take(s, w):
@@ -98,15 +98,14 @@ S.case("r-flow", "decision 4 (package 40): no race abilities -> the empty state;
         ("Hill folk", 6, "Hill folk"), "Testling", 400))(_flow)
 
 
-def _class_placeholder():
+def _class_tab():
     s, w, p = started("class")
     w.blocks["tabs"].select("class")
-    c = w.blocks["combat"]
-    return c.stack.currentWidget() is c.placeholder, c.placeholder.text()
+    t = w.blocks["tabs"]
+    return t.stack.currentWidget() is t.areas["class"], t.pages["class"] is not p
 
 
-S.case("r-class", "pkg 36: the Class tab stayed a placeholder; package 52: it has content (no placeholder)", (False, ""))(
-    _class_placeholder)
+S.case("r-class", "package 52: the Class tab has its own page (no placeholder)", (True, True))(_class_tab)
 
 
 def _shots():
@@ -120,7 +119,7 @@ def _shots():
         w.blocks["tabs"].select("race")
         QAPP.processEvents()
         path = os.path.join(SHOTS, "race_%s.png" % tid)
-        out.append(bool(w.blocks["combat"].grab().save(path, "PNG")))
+        out.append(bool(w.blocks["tabs"].grab().save(path, "PNG")))
     w.close()
     return out
 

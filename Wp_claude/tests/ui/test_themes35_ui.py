@@ -77,15 +77,15 @@ S.case("t-editor", "owner 16: a shipped theme is locked (copy first), 66 token r
 
 def _background():
     s, w = started("background")
-    none = s.setting("background_image"), w.central.pixmap is None
+    none = s.setting("background_image"), w.board.pixmap is None
     e = open_page(w, "settings").page.w["background"]        # package 67: the background lives in Settings
     e.add_picture(picture("bg"))
     w.set_setting("background_dim", 50)
-    shown = w.central.pixmap is not None, w.central.alpha, "QFrame#block" in w.qss
+    shown = w.board.pixmap is not None, w.board.alpha, "QFrame#block" in w.qss
     w.set_setting("background_readable", False)
-    plain = "QFrame#block, QFrame#strip" in w.qss
+    plain = "QFrame#block, QFrame#strip {" in w.qss
     w.set_setting("background_image", "")
-    return none, shown, plain, w.central.pixmap is None
+    return none, shown, plain, w.board.pixmap is None
 
 
 S.case("t-background", "owner 16: no picture by default; an own picture with dimming 50 -> alpha 128 and the readable "

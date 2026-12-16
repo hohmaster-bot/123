@@ -32,7 +32,7 @@ from wp.theme import qss, themes  # noqa: E402
 from wp.ui import components as cp  # noqa: E402
 from wp.ui import tab_settings as ts  # noqa: E402
 from wp.ui.page_window import open_page  # noqa: E402
-from wp.ui.resources_block import ClickLabel  # noqa: E402
+from wp.ui.resource_row import ClickLabel  # noqa: E402
 
 S = Suite("test_p67b")
 QAPP = shots.dw.app()
@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as d:
     for scale in (1.0, 1.5):
         w.set_setting("ui_scale", scale)
         shots.settle()
-        lab = w.blocks["identity"].level
+        lab = w.blocks["tabs"].bar.more
         out.append(QFontInfo(lab.font()).pixelSize())
     print("GOT", w.devicePixelRatioF(), out)
     w.hide()
@@ -100,22 +100,22 @@ def _():
 
 
 @S.case("other-step", "package 67: the window made larger (or smaller) without any other change: every block is measured again "
-        "for the new gaps: no cut word (the steps 0 = normal gaps, 1 = smaller gaps)", ([], [], [0, 1]))
+        "for the new gaps: no cut word (package 70: the roomy gap is 10 px, twice as much from 1920 when there is room)", ([], [], [20, 10]))
 def _():
     w = shots.look(win("heavy"), "dark", "roomy", shots.SIZES[0])
     out, levels = [], []
     for size in (shots.SIZES[1], shots.SIZES[0]):
         w.resize(*size)
         shots.settle()
-        levels.append(w.adapt_level)
+        levels.append(w.board.done["sizes"]["gap"])
         out.append([(k, x) for k in ("hit", "cut") for x in shots.problems(w)[k]])
     return out[0], out[1], levels
 
 
-@S.case("sideways", "package 67 B: from 1366 wide the page never scrolls sideways (at 1024 it still does: stage 4)", [])
+@S.case("sideways", "package 67 B: from 1366 wide the page never scrolls sideways and at 1024 neither (package 70)", [])
 def _():
-    return [(cid, d, shots.sideways(win(cid))) for cid in shots.CASES for d in shots.DENSITIES
-            if shots.sideways(shots.look(win(cid), "dark", d, shots.SIZES[0]))]
+    return [(cid, d, size) for cid in shots.CASES for d in shots.DENSITIES for size in (shots.SIZES[0], shots.NARROW)
+            if shots.sideways(shots.look(win(cid), "dark", d, size))]
 
 
 @S.case("separation", "addendum 1 item 10, measured on the picture: the blocks stand 16 px apart (normal density) and their "
@@ -128,12 +128,16 @@ def _():
     return out
 
 
-@S.case("long-name", "package 67: a long name is shown whole on several lines and does not widen the window", (True, True, 0))
+@S.case("long-name", "package 67, 70: a long name is shown whole and does not widen the window, also at 1024", [(True, 0)] * 2)
 def _():
-    w = shots.look(win("heavy"), "dark", "normal", shots.SIZES[0])
-    name = w.blocks["identity"].name
-    line = QFontMetrics(name.font()).height()
-    return name.height() >= 3 * line, name.height() >= name.heightForWidth(name.width()) - shots.AIR, shots.sideways(w)
+    out = []
+    for size in (shots.SIZES[0], shots.NARROW):
+        w = shots.look(win("heavy"), "dark", "normal", size)
+        name = w.blocks["identity"].name
+        need = QFontMetrics(name.font()).horizontalAdvance(name.text())
+        whole = name.width() >= need or name.height() >= name.heightForWidth(name.width()) - shots.AIR
+        out.append((whole and name.text() == w.session.character.name, shots.sideways(w)))
+    return out
 
 
 @S.case("digits", "addendum 1 item 5: the digits are equally wide (the feature tnum is on in the window and in a dialog)",
@@ -187,8 +191,7 @@ def _():
     w = win("clementine")
     rows = w.blocks["resources"].rows
     pools = [r for rid, r in rows.items() if rid.startswith("pool:")]
-    strip = [x.text() for x in w.blocks["bottom_strip"].findChildren(QLabel)] if "bottom_strip" in w.blocks else [
-        x.text() for x in w.findChildren(QLabel)]
+    strip = [w.blocks["identity"].state.cells["pain"].text()[:6]]                # package 70: the state line
     pain = "\u25bc " + w.tr("number.pain")
     return (all(r.mark.isVisible() and r.label.text() for r in pools), pools[0].mark.text(), pain in strip,
             rows["hp"].mark.isVisible())
@@ -358,36 +361,35 @@ def _():
     saved = s.setting("font_size")
     shots.settle()
     from PySide6.QtGui import QFontInfo
-    body = QFontInfo(w.blocks["identity"].level.font()).pixelSize()
+    body = QFontInfo(w.blocks["tabs"].bar.more.font()).pixelSize()
     w.set_setting("font_size", 13)
     return rng, tried, kept, saved, body
 
 
 @S.case("density", "package 67 C: the three densities change the gap between the blocks at once: 12 / 16 / 20", [12, 16, 20])
 def _():
-    w = win("warrior")
+    w = shots.look(win("warrior"), "dark", "normal", shots.SIZES[1])
     page = open_page(w, "settings").page
     box, out = page.w["density"], []
     for i in range(box.count()):
         box.setCurrentIndex(i)
         box.activated.emit(i)
-        out.append(w.gap)
+        shots.settle()
+        out.append(w.board.done["sizes"]["gap"])
     w.set_setting("density", "normal")
     return out
 
 
-@S.case("flask-size", "package 67 C: the exact height of the HP flask is set under 'Extra' and the flask takes it when 'Flasks "
-        "fit the room' is off", (40, 40))
+@S.case("flask-size", "package 67 C: the exact height of the HP flask is set under 'Extra' and the flask takes it (package "
+        "70: always, nothing shrinks it)", (40, 40))
 def _():
     w = shots.look(win("warrior"), "dark", "normal", shots.SIZES[1])
     page = open_page(w, "settings").page
-    page.w["resource_autoswitch"].setChecked(False)
     spin = page.flasks["hp", 1]
     spin.setValue(40)
     spin.editingFinished.emit()
     shots.settle()
     got = dict(w.session.setting("resource_size"))["hp"][1], w.blocks["resources"].rows["hp"].tube.bar_height
-    page.w["resource_autoswitch"].setChecked(True)
     page.set("resource_size", dict(w.session.setting("resource_size"), hp=[240, 26]))
     return got
 

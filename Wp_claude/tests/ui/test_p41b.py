@@ -46,8 +46,8 @@ def visible(w):
     for t in TABS:
         w.blocks["tabs"].select(t)
         QAPP.processEvents()
-        out.append(w.blocks["combat"].pages[t].buttons["edit_record"].isVisible())
-    out.append(w.blocks["combat"].pages["drives"].buttons["add_drive"].isVisible())
+        out.append(w.blocks["tabs"].pages[t].buttons["edit_record"].isVisible())
+    out.append(w.blocks["tabs"].pages["drives"].buttons["add_drive"].isVisible())
     return out
 
 
@@ -69,7 +69,7 @@ def _edit_feat():
     s, w = started("feat")
     w.actions["editor"].trigger()
     w.blocks["tabs"].select("feats")
-    p = w.blocks["combat"].pages["feats"]
+    p = w.blocks["tabs"].pages["feats"]
     QAPP.processEvents()
     p.select(0)
     d = p.press("edit_record")
@@ -77,7 +77,7 @@ def _edit_feat():
     ok = d.save()
     QAPP.processEvents()
     w.blocks["tabs"].select("drives")
-    q = w.blocks["combat"].pages["drives"]
+    q = w.blocks["tabs"].pages["drives"]
     QAPP.processEvents()
     nd = q.press("add_drive")
     nd.set_text("level", "2")

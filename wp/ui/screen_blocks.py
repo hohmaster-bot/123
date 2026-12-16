@@ -2,10 +2,10 @@
 v2" point 7). Both are separate blocks of the layout profile on one row of the middle column (window regions).
 
 Parameters: a 3x3 grid (rows from the layout item's "cells" or data/screen_blocks.json): melee, ranged, initiative /
-CMB, CMD, load / Fort, Ref, Will. Numbers from the sheet view (attack_melee / attack_ranged, stats) and the items
-view (load: "40 of X (light / load / overload)"; overload in the danger colour). AC: the 3x3 zones (cell 5 = you):
+CMB, CMD, speed (package 70: the load is in the header) / Fort, Ref, Will. AC: the 3x3 zones (cell 5 = you):
 the primary variant large, the secondary small, the zone label; a cell where the held shield counts gets the
-shield border (token ac_shield) and the shield mark; the header line shows flat-footed and touch (reference).
+shield border (token ac_shield) and the shield mark; the title line shows flat-footed and touch (reference). In a narrow
+window the two share one place: the title line carries the switch "AC | Parameters" (Board.choose).
 A click on any number opens the Sources dialog (sources_dialog.py): read-only, or editable in the editor mode.
 Reads only session.view(...); never changes the character itself (D25).
 """
@@ -14,14 +14,17 @@ import json
 import os
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QFrame, QGridLayout, QLabel, QVBoxLayout
+from PySide6.QtWidgets import QFrame, QGridLayout, QLabel, QPushButton, QVBoxLayout
 
 from wp.app import number_tips as nt
 from wp.ui import params_logic as pl
+from wp.ui import components as cp
 from wp.ui.blocks import Block
+from wp.ui.flow_layout import FlowLayout
 from wp.ui.sources_dialog import open_sources
 
 CELL_PAD = 2                           # px inside a number cell (UI, not a rule)
+SPEED = "speed"
 STAR = " *"                            # the mark of a cell with situational bonuses (package 36)
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "screen_blocks.json")
 
@@ -62,8 +65,14 @@ class Cell(QFrame):
         self.note.setObjectName("muted")
         self.note.setAlignment(Qt.AlignCenter)
         self.note.setWordWrap(True)
-        for w in (self.caption, self.value, self.note):
-            lay.addWidget(w)
+        lay.addWidget(self.caption)
+        lay.addWidget(self.value, 1)           # the number in the middle of the place that is left (design 10.2)
+        lay.addWidget(self.note)
+
+    def set_note(self, text):
+        """An empty note takes no place."""
+        self.note.setText(text)
+        self.note.setVisible(bool(text))
 
     def mouseReleaseEvent(self, event):
         if event.button() == Qt.LeftButton:
@@ -78,7 +87,48 @@ class Cell(QFrame):
         self.setToolTip("\n".join(([base_tip] if base_tip else []) + lines))
 
 
-class ParametersBlock(Block):
+class GridBlock(Block):
+    """A block of cells: one title line (the title or the switch, a note on the right), then the grid."""
+
+    def __init__(self, pid, item, shell):
+        super().__init__(pid, item, shell)
+        self.box.removeWidget(self.title)
+        self.head = FlowLayout()
+        self.head.addWidget(self.title)
+        self.box.addLayout(self.head)
+        self.modes = QLabel()
+        self.modes.setObjectName("muted")
+        self.modes.hide()
+        self.head.addWidget(self.modes)
+        self.switch, self.switch_names = {}, ()
+
+    def set_gap(self, gap):
+        super().set_gap(gap)
+        self.grid.setSpacing(max(1, gap // 2))
+
+    def set_switch(self, names, pick, choose=None):
+        """names = ((block id, text), ...): the buttons in the place of the title; () = the title again."""
+        if names != self.switch_names:
+            self.switch_names = names
+            for b in self.switch.values():
+                self.head.removeWidget(b)
+                b.hide()
+                b.setParent(None)
+                b.deleteLater()
+            self.switch = {}
+            for i, (bid, text) in enumerate(names):
+                b = self.switch[bid] = cp.kind(QPushButton(text, self), "segment")
+                b.setCheckable(True)
+                b.clicked.connect(lambda _=False, k=bid: choose(k))
+                self.head.insertWidget(i, b)
+                b.show()
+            self.title.setVisible(not names)
+            self.stale = True
+        for bid, b in self.switch.items():
+            b.setChecked(bid == pick)
+
+
+class ParametersBlock(GridBlock):
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
         self.grid = QGridLayout()
@@ -118,23 +168,22 @@ class ParametersBlock(Block):
             if isinstance(text, tuple):            # the load: "40 of X" + the category
                 key, values, cat = text
                 cell.value.setText(tr(key, values=values))
-                cell.note.setText(tr(cat))
+                cell.set_note(tr(cat))
             else:
                 cell.value.setText(text)
                 src = self.sheet[nid].get("weapon") if nid.startswith("attack_") else ""
-                cell.note.setText(src or "")
+                cell.set_note(src or "")
             _repolish(cell.value, "overload" if style == pl.OVER else SB["levels"]["working"])
             _repolish(cell.note, "overload" if style == pl.OVER else "muted")
-            base_tip = nt.tip(tr, self.session, nid, cell.value.text()) if self.session is not None else ""
+            moves = nt.move_lines(tr, self.sheet) if nid == SPEED else ()
+            base_tip = nt.tip(tr, self.session, nid, cell.value.text(), moves) if self.session is not None else ""
             cell.set_situational(dict(getattr(self, "situational", {}) or {}).get(nid, ()), tr, base_tip)
 
 
-class AcBlock(Block):
+class AcBlock(GridBlock):
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
-        self.modes = QLabel()
-        self.modes.setObjectName("muted")
-        self.box.addWidget(self.modes)
+        self.modes.show()
         self.grid = QGridLayout()
         self.box.addLayout(self.grid, 1)
         self.cells = {}
@@ -181,14 +230,14 @@ class AcBlock(Block):
                 cell.value.setText(tr("ac.shield_side." + side) if side else "")
                 cell.value.setWordWrap(True)       # package 67: words, not a number: they never widen the block
                 cell.value.setObjectName("row_label")      # ... and words are not as large as a number
-                cell.note.setText("")
+                cell.set_note("")
                 continue
             primary, secondary, label, shield = info[cid]
             cell.caption.setText(tr(label) + (" " + tr("ac.shield_mark") if shield else ""))
             cell.value.setText(str(primary))
             names = pl.variant_labels(d, cid)    # package 35 (AC audit): the small number names its variant
             sec = names.get(dict(d.get("display", {})).get("secondary"), "")
-            cell.note.setText(tr("ac.variant_value", label=tr(sec), ac=secondary) if secondary != primary else "")
+            cell.set_note(tr("ac.variant_value", label=tr(sec), ac=secondary) if secondary != primary else "")
             cell.set_situational(dict(getattr(self, "situational", {}) or {}).get("ac:" + cid, ()), tr,
                                  ", ".join(tr("ac.variant_value", label=tr(lab), ac=ac)
                                            for lab, ac in pl.variant_list(d, cid)))

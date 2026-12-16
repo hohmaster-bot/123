@@ -62,7 +62,7 @@ def _packs():
     ch = s.character
     w.blocks["tabs"].select("race")
     QAPP.processEvents()
-    race = w.blocks["combat"].pages["race"]
+    race = w.blocks["tabs"].pages["race"]
     return (first, n, info, enabled, r.ok, ch.race_name == MORDON, len(ch.feats), ch.training,
             race.table.item(0, 0).text() == MORDON, race.table.rowCount())
 

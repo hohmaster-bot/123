@@ -50,7 +50,7 @@ def add(ed, target, text):
 
 
 def marks(w):
-    return [(m.parentWidget() is w.blocks.get("combat" if m.tab else m.note["target"]), m.text(), m.toolTip(),
+    return [(m.parentWidget() is w.blocks.get("tabs" if m.tab else m.note["target"]), m.text(), m.toolTip(),
              m.isVisibleTo(m.parentWidget())) for m in w.note_marks]
 
 

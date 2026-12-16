@@ -42,9 +42,10 @@ ENTRIES = [
     dict(id="p34-click-sources", file="wp/ui/screen_blocks.py",
          old="        return open_sources(self.win, nid) if self.win is not None else None", new="        return None",
          suites=UI, rule="owner 1A: a click on a number opens its sources"),
-    dict(id="p34-adapt-captions", file="wp/ui/window.py",
-         old="            b.set_compact(level >= lv_captions, level >= lv_details)", new="            b.set_compact(False, False)",
-         suites=UI, rule="UI_WISHES 12: a small window hides captions, then details"),
+    dict(id="p34-adapt-captions", file="wp/ui/board.py",
+         old="                b.set_fold(frozenset(step[\"fold\"]), bool(step.get(\"one_row\")))",
+         new="                b.set_fold(frozenset(), False)",
+         suites=("ui/test_p70e.py",), rule="UI_WISHES 12, package 70: in a small window the secondary things fold"),
     # ---------------------------------------------------------------- part 2: statuses, reminders, combat tab
     dict(id="p34-filter-active", file="wp/ui/combat_logic.py",
          old="        return tuple(e for e in entries if e.active and not e.hidden)",

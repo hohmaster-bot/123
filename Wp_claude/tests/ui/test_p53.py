@@ -49,7 +49,7 @@ def klementin(tag):
     w.show()
     w.blocks["tabs"].select("spells")
     QAPP.processEvents()
-    return s, w, w.blocks["combat"].pages["spells"]
+    return s, w, w.blocks["tabs"].pages["spells"]
 
 
 def row_of(p, rid):
@@ -195,7 +195,7 @@ def _shot():
     QAPP.processEvents()
     os.makedirs(SHOTS, exist_ok=True)
     path = os.path.join(SHOTS, "tab_spells_list_dark.png")
-    ok = bool(w.blocks["combat"].grab().save(path, "PNG")) and os.path.getsize(path) > 0
+    ok = bool(w.blocks["tabs"].grab().save(path, "PNG")) and os.path.getsize(path) > 0
     w.close()
     return ok
 

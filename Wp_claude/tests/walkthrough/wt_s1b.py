@@ -112,15 +112,14 @@ def section1b(kit):
     kit.rec("1.9b", "resources block", "read the mana max", YES if mana.get("max") == 8 else NO, "-", "-", "",
             "mana max %s (owner: 8)" % mana.get("max"))
     # 1.10 level 1 HP roll (G2)
-    strip = kit.win.blocks["experience_strip"]               # package 51 (G2): the "Level HP" button
-    on = strip.hp_button.isEnabled()
-    strip.hp_button.click()
+    on = kit.win.actions["hp_rolls"].isEnabled()             # package 70: the menu Character (G2)
+    kit.win.actions["hp_rolls"].trigger()
     pump()
     hd = kit.win.hp_dialog
     hd.spins[0].setValue(4)
     hd.accept()
     pump()
-    kit.rec("1.10", "experience strip", "Level HP -> level 1 roll 4, OK", YES if on and kit.char().hp_rolls == (4,)
+    kit.rec("1.10", "Character > Level HP", "Level HP -> level 1 roll 4, OK", YES if on and kit.char().hp_rolls == (4,)
             else NO, kit.ru(hd)[0], "-", "", "rolls %s (class die d%d)" % (kit.char().hp_rolls, hd.spins[0].maximum()))
     hp = kit.session.view("resources")["hp"]
     dlg = sheet_form(kit)

@@ -2,8 +2,9 @@
 in the narrow right column was squeezed until the words were cut; now every button keeps its full text).
 FlowLayout(spacing): addWidget / addStretch (a stretch is ignored: rows are left-aligned); heightForWidth follows the
 rows, so the page grows down instead of cutting the texts.
+fit_columns(table): the columns by their words; fill_width(table): and then by the width of the page (package 70).
 """
-from PySide6.QtCore import QPoint, QRect, QSize, Qt
+from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QSize, Qt
 from PySide6.QtWidgets import QLayout, QSizePolicy, QWidget
 
 from wp.theme import qss
@@ -21,6 +22,12 @@ class FlowLayout(QLayout):
 
     def addItem(self, item):
         self._items.append(item)
+
+    def insertWidget(self, at, widget):
+        """Package 70: a widget in the middle of the row (the squares of the actions)."""
+        self.addWidget(widget)
+        self._items.insert(at, self._items.pop())
+        self.invalidate()
 
     def addStretch(self, _=0):
         """Rows are left-aligned already: kept for the QHBoxLayout API."""
@@ -125,6 +132,59 @@ def _fit_cell_widgets(table):
                 head.resizeSection(c, wide)
             if side.sectionSize(r) < need.height():
                 side.resizeSection(r, need.height())
+
+
+class _Filler(QObject):
+    """Keeps the columns of one table as wide as its page (package 70: no empty gap on the right of a wide window)."""
+
+    def __init__(self, table):
+        super().__init__(table)
+        self.table, self.base, self.busy = table, {}, False
+        table.viewport().installEventFilter(self)
+
+    def eventFilter(self, obj, event):
+        if event.type() == QEvent.Resize:
+            self.apply()
+        return False
+
+    def measure(self):
+        head = self.table.horizontalHeader()
+        self.base = {i: head.sectionSize(i) for i in range(self.table.columnCount()) if not head.isSectionHidden(i)}
+
+    def least_first(self):
+        """The first column without a cut word: its longest word instead of its longest text (the rest wraps)."""
+        t = self.table
+        fm = t.fontMetrics()
+        texts = [it.text() for it in (t.item(r, 0) for r in range(t.rowCount())) if it is not None]
+        full = max([fm.horizontalAdvance(x) for x in texts], default=0)
+        word = max([fm.horizontalAdvance(w) for x in texts for w in x.split()], default=0)
+        return max(self.base[0] - full + word, t.horizontalHeader().sectionSizeHint(0))
+
+    def apply(self):
+        if self.busy or not self.base or set(self.base) != {i for i in range(self.table.columnCount())
+                                                            if not self.table.horizontalHeader().isSectionHidden(i)}:
+            return
+        self.busy = True
+        head, room, total = self.table.horizontalHeader(), self.table.viewport().width(), sum(self.base.values())
+        sizes = dict(self.base)
+        if total < room:                           # every column gets its part of the free width
+            sizes = {i: w + (room - total) * w // total for i, w in self.base.items()}
+        elif 0 in sizes:                           # a little too narrow: the names wrap
+            sizes[0] = max(self.least_first(), sizes[0] - (total - room))
+        for i, w in sizes.items():
+            head.resizeSection(i, w)
+        if sizes.get(0, 0) < self.base.get(0, 0):
+            self.table.resizeRowsToContents()
+            _fit_cell_widgets(self.table)
+        self.busy = False
+
+
+def fill_width(table):
+    """After fit_columns: the columns take the whole width of the page and follow it when the window changes."""
+    if not hasattr(table, "filler"):
+        table.filler = _Filler(table)
+    table.filler.measure()
+    table.filler.apply()
 
 
 def flow_policy(widget):

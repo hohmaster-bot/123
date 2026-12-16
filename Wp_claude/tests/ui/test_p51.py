@@ -134,9 +134,8 @@ def _hp():
     s, w = started("hp", ch=Character(training=2000, hit_die=8, hp_rolls=(8,), hp_current=8))
     s.dispatch("pack_add", **packs.shipped_params("volshebnik_1"))
     w.character_changed()
-    strip = w.blocks["experience_strip"]
-    on = strip.hp_button.isEnabled()
-    strip.hp_button.click()
+    on = w.actions["hp_rolls"].isEnabled()         # package 70: the menu Character (not in the header)
+    w.actions["hp_rolls"].trigger()
     dlg = w.hp_dialog
     dlg.spins[0].setValue(4)
     top = dlg.spins[0].maximum()
@@ -152,13 +151,16 @@ S.case("hp-roll", "G2: the level 1 HP roll from the experience strip (d4 class d
 
 def _hp_later():
     s, w = started("hp2", ch=Character(training=2000, level=2, hp_rolls=(8, 3)))
-    off = w.blocks["experience_strip"].hp_button.isEnabled()
+    w.actions["hp_rolls"].trigger()
+    off = [x.isEnabled() for x in w.hp_dialog.spins]
     w.actions["editor"].trigger()
     QAPP.processEvents()
-    return off, w.blocks["experience_strip"].hp_button.isEnabled()
+    w.actions["hp_rolls"].trigger()
+    return off, [x.isEnabled() for x in w.hp_dialog.spins]
 
 
-S.case("hp-roll-later", "G2: at level 2 the rolls change only in the editor mode", (False, True))(_hp_later)
+S.case("hp-roll-later", "G2: at level 2 the rolls change only in the editor mode (package 70: the menu Character)",
+       ([False, False], [True, True]))(_hp_later)
 
 
 def _choice():
@@ -181,7 +183,7 @@ def _choice():
     QAPP.processEvents()
     feat = next(f for f in s.character.feats if f.fid == "volsh_familiar_2")
     w.blocks["tabs"].select("feats")
-    fp = w.blocks["combat"].pages["feats"]
+    fp = w.blocks["tabs"].pages["feats"]
     fp.select([r[0] for r in fp.rows].index("volsh_familiar_2"))
     fp.buttons["choice"].click()
     return shown, feat.choice == s.character.skills[-1].name, [r[0] for r in w.choices_dialog.rows]
@@ -194,7 +196,7 @@ S.case("choice-window", "G3: the catalog Add of the familiar opens the choice wi
 def _spells():
     s, w = klementin("cast")
     w.blocks["tabs"].select("spells")
-    page = w.blocks["combat"].pages["spells"]
+    page = w.blocks["tabs"].pages["spells"]
     QAPP.processEvents()
     row = [r[0] for r in page.rows].index("expeditious_retreat")
     tip = page.table.item(row, 0).toolTip()
@@ -220,7 +222,7 @@ def _short():
     s, w = klementin("short")
     s.dispatch("set_value", resource="balance", value=0)
     w.blocks["tabs"].select("spells")
-    page = w.blocks["combat"].pages["spells"]
+    page = w.blocks["tabs"].pages["spells"]
     QAPP.processEvents()
     page.select([r[0] for r in page.rows].index("expeditious_retreat"))
     page.buttons["cast"].click()
@@ -252,7 +254,7 @@ S.case("learn-prof", "Q377: the learn-spell dialog, source professionalism: free
 
 def _autosave():
     s, w = started("auto")
-    st = w.blocks["combat"].tab_page("settings")
+    st = open_page(w, "settings").page
     st.w["autosave"].setChecked(False)
     off = s.setting("autosave")
     s.dispatch("set_value", resource="spirit", value=1)

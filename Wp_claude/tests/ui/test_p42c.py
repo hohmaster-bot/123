@@ -44,7 +44,7 @@ def started(tag):
 
 def _buttons():
     s, w = started("buttons")
-    bar = w.blocks["combat"].pages["training"].structured
+    bar = w.blocks["tabs"].pages["training"].structured
     att = bar.buttons["convert_attention"]
     spell = bar.buttons["learn_spell"]
     out = (att.isVisible(), att.isEnabled(), "attention" in att.toolTip().lower(), spell.isEnabled(),
@@ -59,7 +59,7 @@ S.case("buttons", "normal play: the buttons are shown; no attention -> greyed, t
 
 def _dialog():
     s, w = started("dialog")
-    bar = w.blocks["combat"].pages["training"].structured
+    bar = w.blocks["tabs"].pages["training"].structured
     d = bar.press("learn_spell")
     empty = d.save_button.isEnabled()
     d.set_text("name", "Bolt")

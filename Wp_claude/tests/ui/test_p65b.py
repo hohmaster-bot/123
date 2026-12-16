@@ -269,19 +269,13 @@ def _():
     return out
 
 
-@S.case("not-wired", "package 65 C6: no module of the program reads the spec yet (the window is rebuilt in stage "
-        "4)", [])
+@S.case("wired", "package 70 E (instead of 'not wired' of package 65): the window is built by the board, and the board reads "
+        "the spec", (True, True))
 def _():
-    own = {"layout_spec.py", "layout_need.py", "layout_facts.py"}
-    out = []
-    for path in glob.glob(os.path.join(ROOT, "wp", "**", "*.py"), recursive=True):
-        if os.path.basename(path) in own:
-            continue
-        with open(path, encoding="utf-8") as f:
-            text = f.read()
-        if any(m[:-3] in text for m in own):
-            out.append(os.path.relpath(path, ROOT))
-    return out
+    def text(name):
+        with open(os.path.join(ROOT, "wp", "ui", name), encoding="utf-8") as f:
+            return f.read()
+    return "Board(" in text("window.py"), "ls.SPEC" in text("board.py") and "ls.Plan" in text("board.py")
 
 
 if __name__ == "__main__":

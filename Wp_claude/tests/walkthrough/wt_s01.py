@@ -35,7 +35,7 @@ def section0(kit):
             "" if ok else "messages: %s" % w.messages[:2])
     kit.act("scale.1.25")
     s125 = kit.shot("0_1_125")
-    fits = w.centralWidget().widget().minimumSizeHint().width() <= w.width()
+    fits = w.board.done["fits_w"]
     kit.rec("0.1b", "View > Scale 125 %", "menu", YES, "-", "-", s125,
             "" if fits else "the content is wider than the window at 125 %: a horizontal scroll (owner checks the shot)")
     kit.act("scale.1.0")

@@ -96,16 +96,16 @@ def setv(key, value):
     return ref(lambda: settings_dispatch(st.AppSettings(), "settings_set", key=key, value=value))
 
 
-S.case("t-settings", "owner: style glass / flat (neon refused); size w and h separately ([200] refused); auto-switch a "
-       "flag; three large pools at most (4 refused); background dim 0-100",
-       ("allowed", "not_allowed", "allowed", "wrong_type", "wrong_type", "allowed", "out_of_range", "out_of_range"))(
+S.case("t-settings", "owner: style glass / flat (neon refused); size w and h separately ([200] refused); package 70: the "
+       "auto-switch is gone; three large pools at most (4 refused); background dim 0-100",
+       ("allowed", "not_allowed", "allowed", "wrong_type", "unknown_setting", "allowed", "out_of_range", "out_of_range"))(
     lambda: (setv("resource_style", "flat"), setv("resource_style", "neon"),
              setv("resource_size", {"hp": [200, 300]}), setv("resource_size", {"hp": [200]}),
              setv("resource_autoswitch", "no"), setv("pools_large", ["a", "b", "c"]),
              setv("pools_large", ["a", "b", "c", "d"]), setv("background_dim", 101)))
-S.case("t-defaults", "owner: glass, auto-switch on, no background picture, the readable overlay on, theme dark",
-       ("glass", True, "", True, "dark"))(
-    lambda: tuple(st.get(st.AppSettings(), k) for k in ("resource_style", "resource_autoswitch", "background_image",
+S.case("t-defaults", "owner: glass, no background picture, the readable overlay on, theme dark",
+       ("glass", "", True, "dark"))(
+    lambda: tuple(st.get(st.AppSettings(), k) for k in ("resource_style", "background_image",
                                                          "background_readable", "theme")))
 
 

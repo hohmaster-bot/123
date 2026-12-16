@@ -1,15 +1,16 @@
 """The "!" marks of the layout notes in the window (package 38, owner decision 8; wp/settings/notes.py).
 
 apply(win): every note of the active classic profile becomes a small "!" button (object name note_mark: theme
-tokens) in the top right corner of its block; a note on a tab ("tab:<id>") sits on the combat block and shows only
-while that tab is open (sync). The text is the tooltip (hover) and opens in an info box on click. Marks are rebuilt
+tokens) in the top right corner of its block; a note on a tab ("tab:<id>") sits on the work area and shows only while
+that tab is open (sync; a note of the old tabs "combat" and "rest" sits on the combat actions, package 70). The text is the tooltip (hover) and opens in an info box on click. Marks are rebuilt
 after every settings change; they never change the layout.
 """
 from PySide6.QtWidgets import QToolButton
 
 from wp.app import ui_data
 
-COMBAT = "combat"
+COMBAT, TABS = "combat", "tabs"
+GONE = ("tab:combat", "tab:rest")      # the tabs that became parts of the combat actions
 MARK = "!"
 
 
@@ -48,7 +49,9 @@ def apply(win):
     tab = ui_data.NOTE_TAB
     for n in ui_data.notes(win.session):
         target = n.get("target", "")
-        bid = COMBAT if target.startswith(tab) else target
+        if target in GONE:
+            target = COMBAT
+        bid = TABS if target.startswith(tab) else target
         block = win.blocks.get(bid)
         if block is None:
             continue
@@ -62,9 +65,8 @@ def apply(win):
 
 
 def sync(win):
-    """A tab note is visible only while its tab is open in the combat block."""
-    combat = win.blocks.get(COMBAT)
-    now = getattr(combat, "tab", None)
+    """A tab note is visible only while its tab is open."""
+    now = getattr(win.blocks.get(TABS), "tab", None)
     for m in getattr(win, "note_marks", ()):
         m.setVisible(m.tab is None or m.tab == now)
 

@@ -141,8 +141,7 @@ def _():
 
 # ---------------------------------------------------------------- 3: the rest
 def rest_page(w):
-    w.blocks["tabs"].select("rest")
-    return w.blocks["combat"].pages["rest"]
+    return __import__("wp.ui.page_window", fromlist=["x"]).open_page(w, "rest").page
 
 
 def _digits(text):

@@ -62,7 +62,8 @@ def editor(s, rec=None, status=None):
 def _zero():
     s, w = started("zero")
     c = w.blocks["combat"]
-    texts = [b.text() for b in c.buttons.values() if not b.isHidden()]   # pkg 47: End of mission only in Ranniag
+    texts = [c.buttons[k].text() for k in ("combat", "zero")] + [a.text() for k, a in c.open_rare().items()
+                                                                  if k in ("cycle", "mission")]     # pkg 70: in "Other"
     c.buttons["combat"].click()
     s.dispatch("spend_actions", n=2)
     c.buttons["zero"].click()
@@ -155,25 +156,25 @@ def _wrap():
     s, w = started("wrap")
     t = w.blocks["tabs"]
     before = json.dumps(s.profile("classic"), sort_keys=True)
-    wide = rows_at(t, 2000)
-    narrow = rows_at(t, 150)
-    xs = max(b.geometry().right() for b in t.bar.buttons) <= 150 or narrow == len(t.tabs)
+    rows_at(t, 3000)
+    wide = len(t.bar.row_list[0]), len(t.bar.over), t.bar.more.isHidden()
+    rows_at(t, 400)
+    last = [t.bar.buttons[i] for i in t.bar.row_list[0]]
+    narrow = t.rows(), len(last) + len(t.bar.over), not t.bar.more.isHidden(), t.bar.more.geometry().right() <= 400
     s.set_editor_mode(True)
     QAPP.processEvents()
-    t.pin("pin")
-    pinned = s.profile("classic").get("tab_rows")
-    t.pin("fewer")
-    fewer = s.profile("classic").get("tab_rows"), t.rows()
+    t.pin("more")                              # editor mode: 1 + 1 = 2 pinned rows, every tab is there
+    pinned = s.profile("classic").get("tab_rows"), t.rows(), sum(len(r) for r in t.bar.row_list), len(t.bar.over)
     t.pin("pin")
     s.set_editor_mode(False)
-    last = rows_at(t, 2000)
-    return wide, narrow > wide, xs, pinned == narrow, fewer[0] == narrow - 1 and fewer[1] == narrow - 1, \
-        s.profile("classic").get("tab_rows"), before == json.dumps(s.profile("classic"), sort_keys=True), last
+    return wide, narrow, pinned, s.profile("classic").get("tab_rows"), \
+        before == json.dumps(s.profile("classic"), sort_keys=True)
 
 
-S.case("s-wrap", "owner review 5: 13 tabs in one row when wide, more rows when narrow (no clipping); editor pin keeps "
-       "the rows, one fewer works, pin again = automatic (0); resizing never rewrites the profile",
-       (1, True, True, True, True, 0, True, 1))(_wrap)
+S.case("s-wrap", "package 70 E (instead of the wrapping of package 35): all 15 tabs in one row and no 'More' when they fit; "
+       "a narrow area: one row and the rest under 'More', nothing is cut; the editor pin gives 2 rows with every tab, pin "
+       "again = automatic (0); resizing never rewrites the profile",
+       ((15, 0, True), (1, 15, True, True), (2, 2, 15, 0), 0, True))(_wrap)
 
 
 # ---------------------------------------------------------------- 6 the AC consistency audit

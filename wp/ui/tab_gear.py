@@ -23,7 +23,7 @@ from wp.ui import item_dialogs as idl
 from wp.ui import params_logic as pl
 from wp.ui import slot_icons as si
 from wp.ui import tab_logic as tl
-from wp.ui.flow_layout import fit_columns
+from wp.ui.flow_layout import fill_width, fit_columns
 from wp.ui.tab_pages import EDIT, REMOVE, Page
 
 ALWAYS = ("new_item", "new_base_item", "drop_bag")  # buttons that work with no row selected
@@ -82,6 +82,7 @@ class GearPage(Page):
             elif any(gear["marks"][it.iid]):
                 cell.setForeground(QColor(colors["warning"]))
         fit_columns(self.table)            # again: the pictures take their place in the first column
+        fill_width(self.table)
         if keep is not None and keep in self.rows:
             self.table.selectRow(self.rows.index(keep))
         self._filling = False

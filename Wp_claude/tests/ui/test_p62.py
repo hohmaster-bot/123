@@ -66,7 +66,7 @@ if QT:
 
     def line(w):
         idb = w.blocks["identity"]
-        return idb.stats_text(), {a: lab.objectName() for a, lab in idb.stats.items()}
+        return idb.stats_text(), {a: cell.value.objectName() for a, cell in idb.stats.items()}
 
     def _take(w, choice, n, note=""):
         dlg = w.blocks["resources"].press("hp", "take_damage")
@@ -91,7 +91,7 @@ if QT:
                 sum(1 for x in labels if x.startswith((u"\u0423\u0440\u043e\u043d \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0435: ", u"\u0418\u0441\u0442\u043e\u0449\u0435\u043d\u0438\u0435: "))),
                 w.messages[-1].replace(chr(0x2212), "-")]
         w.blocks["identity"].grab().save(os.path.join(SHOTS, "identity_stats_red_dark.png"), "PNG")
-        b = w.blocks["combat"]
+        b = w.blocks["tabs"]
         b.show_tab("journal")
         pump()
         page = b.tab_page("journal")
@@ -122,7 +122,7 @@ if QT:
     def _tab_and_drain():
         s, w = klementin("tab")
         _take(w, "ability_damage:str", 1)
-        b = w.blocks["combat"]
+        b = w.blocks["tabs"]
         b.show_tab("abilities")
         pump()
         page = b.tab_page("abilities")

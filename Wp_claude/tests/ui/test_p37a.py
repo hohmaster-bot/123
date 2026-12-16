@@ -51,7 +51,7 @@ PURCHASE = "tr_"
 def _training():
     s, w = started("training", "ragmal")
     w.blocks["tabs"].select("training")
-    p = w.blocks["combat"].pages["training"]
+    p = w.blocks["tabs"].pages["training"]
     core = PURCHASE                        # package 55: the 23 core purchase trainings (tr_*) are open to everyone
     rows = [p.catalog.item(r, 0).text() for r in range(p.catalog.rowCount()) if not p.cat_rows[r][0].startswith(core)]
     p.select_training("ragmal_mana")
@@ -60,7 +60,7 @@ def _training():
     after = s.character.training, p.catalog.item(mine, 3).text()
     s2, w2 = started("locked")
     w2.blocks["tabs"].select("training")
-    q = w2.blocks["combat"].pages["training"]
+    q = w2.blocks["tabs"].pages["training"]
     hidden = len([r for r in q.cat_rows if not r[0].startswith(core)])
     q.show_locked.setChecked(True)
     return rows, after, hidden, q.catalog.item([r[0] for r in q.cat_rows].index("ragmal_mana"), 5).text()
@@ -77,7 +77,7 @@ def _links():
                           Feat("lost", "Lost", held_by="item:gone")))
     s, w = started("links", ch=ch)
     w.blocks["tabs"].select("feats")
-    p = w.blocks["combat"].pages["feats"]
+    p = w.blocks["tabs"].pages["feats"]
     names = [p.table.item(r, 0).text() for r in range(p.table.rowCount())]
     tips = {p.table.item(r, 0).text().strip(): p.table.item(r, 0).toolTip() for r in range(p.table.rowCount())}
     p.select(names.index("Lost"))
@@ -108,7 +108,7 @@ def _shots():
             win.blocks["tabs"].select(tab)
             QAPP.processEvents()
             path = os.path.join(SHOTS, "%s_%s.png" % (name, tid))
-            out.append(bool(win.blocks["combat"].grab().save(path, "PNG")))
+            out.append(bool(win.blocks["tabs"].grab().save(path, "PNG")))
     w.close()
     w2.close()
     return out

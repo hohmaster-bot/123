@@ -63,6 +63,7 @@ class Sweep(object):
         """The heavy demo character in combat (its rows, squares and lists exist)."""
         from wp.commands import dispatch
         ch = dispatch(demo.heavy(), "start_combat").state
+        ch = dispatch(ch, "add_experience", amount=1000).state            # the button "level up" of the header
         ch = dispatch(ch, "set_value", resource="hp", value=-1).state     # the "below 0" control (package 63)
         for s in ch.statuses[:1]:
             ch = dispatch(ch, "set_status_favorite", sid=s.sid, value=True).state
@@ -90,9 +91,10 @@ class Sweep(object):
     def own_buttons(self):
         """The player's own quick buttons (one in the grid, one under HP) and a "!" note on the resources block."""
         for group in ("", "resource:hp"):
-            self.session.settings("quick_add", button={"label": "quick", "action": {"command": "tick", "params": {}},
+            self.win.session_settings("quick_add", button={"label": "quick", "action": {"command": "tick", "params": {}},
                                                        "group": group})
         self.session.settings("note_add", target="resources", text="!")
+        self.win.actions["second_strip"].trigger()      # the player's own second strip (package 70)
 
     def reload(self):
         self.win.files.open_name("scan")
@@ -181,11 +183,9 @@ class Sweep(object):
 
     # ------------------------------------------------------------ the whole interface
     def blocks(self):
-        """The main window blocks (the combat block holds the tab pages: read by tabs())."""
+        """The main window blocks (the tabs block holds the tab pages: read by tabs())."""
         for bid, b in self.win.blocks.items():
-            if bid == "combat":
-                continue
-            new = self.scan(b, "block:" + bid)
+            new = self.scan(b, "block:" + bid, skip=(b.stack,) if bid == "tabs" else ())
             for cid, w in new:
                 if isinstance(w, QAbstractButton) and bid != "tabs":
                     self.press(cid, w, "block:" + bid, 0)
@@ -199,7 +199,7 @@ class Sweep(object):
             return
         self.pressed.add(type(w).__name__)
         before = set(tops())
-        if type(w).__name__ == "Cell":
+        if hasattr(w, "nid"):
             w.on_click(w.nid)
         elif type(w).__name__ == "Tube":
             w.clicked.emit(getattr(w, "rid", "hp"))
@@ -209,12 +209,14 @@ class Sweep(object):
         self.opened(before, area, 1)
 
     def tabs(self):
-        tabs, stack = self.win.blocks["tabs"], self.win.blocks["combat"]
+        tabs = self.win.blocks["tabs"]
+        tabs.open_more()
+        self.scan_menu(tabs.menu, "popup:tabs")
         for tab in tabs.tabs:
             self.reload()
             tabs.select(tab)
             pump()
-            page = stack.pages.get(tab, stack.page)
+            page = tabs.pages[tab]
             table = getattr(page, "table", None)
             if isinstance(table, QTableView) and table.model().rowCount():
                 table.selectRow(0)
@@ -254,7 +256,7 @@ class Sweep(object):
         page = None
         tabs = self.win.blocks["tabs"]
         tabs.select("spells")
-        page = self.win.blocks["combat"].pages["spells"]
+        page = self.win.blocks["tabs"].pages["spells"]
         page.mode.setCurrentIndex(page.mode.count() - 1)
         pump()
         page.table.selectRow(0)
@@ -282,9 +284,9 @@ class Sweep(object):
         have = {i.iid for i in ch.items}
         self.session.character = replace(ch, items=ch.items + tuple(i for i in self.sample if i.iid not in have))
         self.win.character_changed()
-        pages = self.win.blocks["combat"]
+        pages = self.win.blocks["tabs"]
         for tab in ("inventory", "doll"):
-            self.win.blocks["tabs"].select(tab)
+            pages.select(tab)
             pump()
         bag, doll = pages.pages["inventory"], pages.pages["doll"]
         for key, iid in (("durability", "scan_axe"), ("set_charges", "scan_arrows"), ("set_charges", "scan_wand"), ("card", "scan_axe")):

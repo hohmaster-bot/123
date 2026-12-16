@@ -1,7 +1,7 @@
 """Break registry: package 70 (RULES/items_tabs.md): an ordinary thing without a slot, the immaterial item, quantity and
-charges, the plain money, old files."""
+charges, the plain money, old files; OT by click; the new main window."""
 M, U = ("model/test_pkg70a.py",), ("ui/test_p70a.py",)
-M69 = ("model/test_pkg69a.py",)
+M69, E = ("model/test_pkg69a.py",), ("ui/test_p70e.py",)
 ITM, NUM, CC, IC = "wp/model/items.py", "wp/model/sheet_numbers.py", "wp/commands/container_cmds.py", "wp/commands/item_cmds.py"
 TAB, USE, GEAR = "wp/commands/item_tab_cmds.py", "wp/model/usage.py", "wp/commands/gear_cmds.py"
 RC, MONEY = "wp/storage/read_compat.py", "wp/model/money.py"
@@ -65,4 +65,54 @@ ENTRIES = [
     dict(id="p70-old-charges", file=RC, old="    if not itm.charged(it) or it.usage.recharge != us.MANUAL or itm.immaterial(it):",
          new="    if not itm.charged(it) or itm.immaterial(it):", suites=M, rule="charges that come back stay charges"),
     dict(id="p70-old-money", file=RC, old="int(silver / SILVER_PER_GOLD)", new="int(silver)", suites=M, rule="the shown number of package 69 is kept"),
+    # ------------------------------------------------------------ D: OT by click
+    dict(id="p70-ot-click", file="wp/ui/number_click.py", old="    if number == OT:",
+         new="    if False:", suites=E, rule="a click on OT opens the window Injuries"),
+    dict(id="p70-ot-focus", file="wp/ui/page_window.py", old="    pw.page.edit_ot()\n",
+         new="", suites=E, rule="the OT field is ready for typing"),
+    dict(id="p70-ot-tip", file="wp/app/number_tips.py", old="    lines.append(click or tr(\"tip.click_ot\" if number == OT else \"tip.click\"))",
+         new="    lines.append(tr(\"tip.click\"))", suites=E, rule="the hover of OT says what the click does"),
+    dict(id="p70-ot-floor", file="wp/ui/tab_pages.py", old="trauma=max(0, now + n if kind == tube_logic.ADD else n)",
+         new="trauma=now + n if kind == tube_logic.ADD else n", suites=("ui/test_p70e.py",), rule="OT is never below 0"),
+    # ------------------------------------------------------------ E: the main window (stage 4)
+    dict(id="p70-morale-click", file="wp/ui/state_line.py", old="    if nid != MORALE or not win.session.view(\"combat\")[\"in_combat\"]:",
+         new="    if True:", suites=E, rule="the click on the morale changes it in combat"),
+    dict(id="p70-morale-out", file="wp/ui/state_line.py", old="    if nid != MORALE or not win.session.view(\"combat\")[\"in_combat\"]:",
+         new="    if nid != MORALE:", suites=E, rule="out of combat the morale scale is not used"),
+    dict(id="p70-action-squares", file="wp/ui/combat_tab.py", old="self._squares(\"action\", c[\"action_squares\"],",
+         new="self._squares(\"action\", c[\"action_squares\"][:3],", suites=E, rule="the action squares follow the maximum"),
+    dict(id="p70-reaction-squares", file="wp/ui/combat_tab.py", old="self._squares(\"reaction\", c[\"reaction_squares\"],",
+         new="self._squares(\"reaction\", c[\"reaction_squares\"][:1],", suites=E, rule="the reaction squares follow the maximum"),
+    dict(id="p70-rare-cycle", file="wp/ui/combat_tab.py", old="            acts[key].triggered.connect(lambda _=False, k=key: self.press(k))\n",
+         new="", suites=E, rule="the end of the cycle works from the menu of the rare things"),
+    dict(id="p70-more-always", file="wp/ui/work_tabs.py", old="        self.more.setVisible(bool(self.over))",
+         new="        self.more.setVisible(True)", suites=E, rule="'More' is there only when the tabs do not fit"),
+    dict(id="p70-more-current", file="wp/ui/layout_need.py", old="    if 0 <= current < len(widths) and current not in row:",
+         new="    if False:", suites=E, rule="the open tab always stands in the row"),
+    dict(id="p70-switch", file="wp/ui/board.py", old="        self.pick = bid\n",
+         new="", suites=E, rule="the switch shows the parameters in the place of the AC"),
+    dict(id="p70-speed", file="wp/ui/params_logic.py", old="return str(int(sheet[\"speed\"])), \"\"",
+         new="return \"0\", \"\"", suites=E, rule="the speed of now stands in the Parameters"),
+    dict(id="p70-narrow-sideways", file="wp/ui/data/layout_spec.json", old="\"statuses\", \"favorites\", \"reminders\", \"actions\"]}",
+         new="\"statuses\", {\"row\": [\"favorites\", \"reminders\"]}, \"actions\"]}", suites=("ui/test_p70e.py", "ui/test_p67b.py"), rule="1024 never scrolls sideways (the widest character)"),
+    dict(id="p70-old-profile", file="wp/ui/layout_profile.py", old="        out.append(dict(d, **own.pop(iid, {})))",
+         new="        out += [dict(d, **own.pop(iid))] if iid in own else []", suites=E, rule="a layout saved before package 70 gets the new block"),
+    dict(id="p70-hidden-block", file="wp/ui/board.py", old="                 if i.get(\"visible\", True) and registry",
+         new="                 if registry", suites=("ui/test_p70e.py", "ui/test_layout35.py"), rule="a block hidden by the player stays hidden"),
+    dict(id="p70-flask-fixed", file="wp/ui/resources_block.py", old="max(1.0, float(h) * self.scale)",
+         new="min(20.0, float(h) * self.scale)", suites=("ui/test_resources.py",), rule="a flask has exactly the chosen height"),
+    dict(id="p70-marker-light", file="wp/ui/resources_block.py", old="        loud = self.win is not None and not qss.is_light(self.win.theme())",
+         new="        loud = True", suites=E, rule="the light theme stays as it was"),
+    dict(id="p70-marker-dark", file="wp/ui/resources_block.py", old="        loud = self.win is not None and not qss.is_light(self.win.theme())",
+         new="        loud = False", suites=E, rule="the markers and large numbers of the dark themes"),
+    dict(id="p70-air", file="wp/ui/board.py", old="AIR = {\"id\": \"air\", \"scale\": 2, \"fold\": []}",
+         new="AIR = {\"id\": \"air\", \"scale\": 1, \"fold\": []}", suites=("ui/test_p67b.py",), rule="16 px between the blocks when there is room"),
+    dict(id="p70-strip-never-both", file="wp/ui/board.py", old="            self.board.parts[STRIP].set_main(h.state == \"strip\")",
+         new="            self.board.parts[STRIP].set_main(True)", suites=E, rule="the strip repeats nothing that the header shows"),
+    dict(id="p70-table-wide", file="wp/ui/flow_layout.py", old="sizes = {i: w + (room - total) * w // total for i, w in self.base.items()}", new="pass", suites=E,
+         rule="no empty gap on the right of a table"),
+    dict(id="p70-table-narrow", file="wp/ui/flow_layout.py", old="        elif 0 in sizes:", new="        elif False:", suites=E,
+         rule="a table a little too wide wraps its names"),
+    dict(id="p70-table-follows", file="wp/ui/flow_layout.py", old="        if event.type() == QEvent.Resize:", new="        if False:",
+         suites=E, rule="the columns follow the window"),
 ]

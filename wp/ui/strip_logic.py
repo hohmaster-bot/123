@@ -4,8 +4,7 @@ point 10). Pure functions over the views, tested without PySide6.
 strips(profile, data) -> the cell rows: the main strip (data "bottom_strip") and the profile's own strips (profile
     field "strips": a list of cell lists; empty by default = no second strip).
 cell(nid, res, combat, sheet, items, totals) -> (value text or (key, values), note key or "", style) of one cell: ot,
-    pain, morale (the scale: its sources total, totals["morale"], so it equals the Sources dialog), speed, load ("X of max" + the category and the limits); None when the cell is hidden (morale
-    outside combat).
+    pain, morale (the scale: its sources total, totals["morale"], so it equals the Sources dialog), speed, load ("X of max" + the category and the limits); None for an unknown number.
 number_of(nid) -> the sources number the cell opens (the Sources dialog).
 journal_lines(log, kind, text, words) -> the journal entries newest first, filtered by kind ("" = all) and a text (in the
     command id, the kind, the params / result values or the line in words; case-insensitive).
@@ -31,10 +30,8 @@ def cell(nid, res, combat, sheet, items, totals=None):
         return str(int(res["ot"])), "", ""
     if nid == "pain":
         return str(int(res["pain"])), "", ""
-    if nid == MORALE:
-        if not combat["in_combat"]:
-            return None
-        return pl.signed((totals or {}).get(MORALE, combat["morale_scale"])), "", ""
+    if nid == MORALE:                  # package 70: the final morale, in combat and out of it
+        return pl.signed((totals or {}).get(MORALE, combat["morale"]["scale"])), "", ""
     if nid == "speed":
         return str(int(sheet["speed"])), "", ""
     if nid == "load":

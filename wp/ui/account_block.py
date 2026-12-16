@@ -181,7 +181,7 @@ class AccountBox(QWidget):
             self.own.addWidget(self._counter(tr, cid, name, value, most))
 
     def _counter(self, tr, cid, name, value, most):
-        from wp.ui.resources_block import ClickLabel
+        from wp.ui.resource_row import ClickLabel
         run = self.block.run
         w = QWidget()
         lay = QHBoxLayout(w)

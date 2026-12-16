@@ -5,8 +5,9 @@ The numbers live in wp/ui/data/layout_spec.json: per block the title (an i18n ke
 stretch, the order and the visibility rule; the breakpoints of section 7; the sizes of section 12.3. This module answers
 "which blocks, where, how big" for ANY window size and ANY character (facts of wp/ui/layout_facts.py). No Qt here.
 
-NOT wired into the window: the packages only draw wireframes from it (tools/ds_wireframes.py); the window is rebuilt in
-stage 4, after the owner has seen the pictures.
+Package 70 (stage 4): the main window is built from it. wp/ui/board.py takes Plan with its own measuring: the leaf_*
+methods, head() and there() ask the real widgets there; the wireframe tool (tools/ds_wireframes.py) keeps the estimates
+of wp/ui/layout_need.py.
 
 plan(width, height, facts) -> {"breakpoint", "squeeze", "rects": {block: (x, y, w, h)}, "columns": ((x, w), ...),
 "stats": the form of the abilities, "state": "header" or "strip" (where OT, pain, morale and load stand), "switch":
@@ -102,12 +103,35 @@ def column(room, parts):
     return out
 
 
-class _Plan(object):
+class Plan(object):
     def __init__(self, bp, squeeze, facts, spec, measure):
         self.bp, self.squeeze, self.facts, self.spec, self.measure = bp, squeeze, facts, spec, measure
         self.s = sizes(squeeze, spec)
         self.rects, self.columns, self.switches = {}, [], []
         self.stats = self.state = ""
+        self.top = self.s["menu"]              # the wireframe draws the menu bar too; the window has its own
+
+    # ---------------------------------------------------------------- what a block needs (the window measures widgets)
+    def leaf_min_w(self, bid):
+        return self.bp["left"] if bid == "resources" else max(self.spec["blocks"][bid]["min_w"], need.min_width(bid, self))
+
+    def leaf_height(self, bid, w):
+        return need.height(bid, w, self)
+
+    def leaf_want(self, bid, w):
+        return need.wanted(bid, w, self)
+
+    def head(self, w):
+        """The height of the header at this width; picks the form of the abilities and the place of the state line."""
+        self.stats, self.state = need.header_plan(w, self)
+        return need.height("header", w, self)
+
+    def head_min_w(self):
+        return need.min_width("header", self)
+
+    def strip(self):
+        """Is the bottom strip there? Only when the header has no room for the state line."""
+        return self.state == "strip"
 
     # ---------------------------------------------------------------- the tree
     def kids(self, node):
@@ -131,9 +155,7 @@ class _Plan(object):
     def min_w(self, node):
         way, kids = self.kids(node)
         if not way:
-            if node == "resources":
-                return self.bp["left"]
-            return max(self.spec["blocks"][node]["min_w"], need.min_width(node, self))
+            return self.leaf_min_w(node)
         ws = [self.min_w(k) for k in kids]
         return sum(ws) + self.s["gap"] * (len(ws) - 1) if way == "row" else max(ws)
 
@@ -150,7 +172,7 @@ class _Plan(object):
         """The height a node needs at this width (the minimum: growing nodes take the rest)."""
         way, kids = self.kids(node)
         if not way:
-            return need.height(node, w, self)
+            return self.leaf_height(node, w)
         if way == "row":
             return max(self.height(k, kw) for k, kw in zip(kids, self.widths(kids, w)))
         return sum(self.height(k, w) for k in kids) + self.s["gap"] * (len(kids) - 1)
@@ -158,7 +180,7 @@ class _Plan(object):
     def want(self, node, w):
         """The height at which nothing of the node scrolls (a list block: all its rows)."""
         if isinstance(node, str):
-            return need.wanted(node, w, self)
+            return self.leaf_want(node, w)
         way, kids = self.kids(node)
         if way == "row":
             return max(self.want(k, kw) for k, kw in zip(kids, self.widths(kids, w)))
@@ -191,14 +213,13 @@ class _Plan(object):
     def run(self, width, height):
         s, body = self.s, self.bp["body"]
         x, w = s["outer"], width - 2 * s["outer"]
-        self.stats, self.state = need.header_plan(w, self)
-        head, top = need.height("header", w, self), s["menu"]
+        head, top = self.head(w), self.top
         self.rects["header"] = (x, top, w, head)
         y = top + head + s["gap"]
         low = height - s["outer"]
         for bid in ("strip", "hint"):           # from the bottom up; the strip only when the header has no room
-            if self.state == "strip" if bid == "strip" else self.there(bid):
-                bh = need.height(bid, w, self)
+            if self.strip() if bid == "strip" else self.there(bid):
+                bh = self.leaf_height(bid, w)
                 self.rects[bid] = (x, low - bh, w, bh)
                 low -= bh + s["gap"]
         h = low - y
@@ -208,10 +229,11 @@ class _Plan(object):
             self.columns.append((at, kw))
             at += kw + s["gap"]
         self.put(body, x, y, w, h)
-        fits_w = self.min_w(body) <= w and need.min_width("header", self) <= w
+        fits_w = self.min_w(body) <= w and self.head_min_w() <= w
         return {"breakpoint": self.bp["id"], "squeeze": self.squeeze["id"], "rects": self.rects, "sizes": s,
                 "columns": tuple(self.columns), "width": width, "height": height, "fold": tuple(self.squeeze["fold"]),
-                "stats": self.stats, "state": self.state, "switch": tuple(self.switches), "fits": fits_w and self.height(body, w) <= h,
+                "stats": self.stats, "state": self.state, "switch": tuple(self.switches), "fits_w": fits_w,
+                "fits": fits_w and self.height(body, w) <= h,
                 "min_w": self.min_w(body), "body": (y, h), "ctx": self}
 
 
@@ -219,7 +241,7 @@ def plan(width, height, facts, measure=need.estimate, spec=SPEC):
     """The rectangles of every shown block at a window size for one character."""
     bp, out = breakpoint(width, spec), None
     for squeeze in spec["squeeze"]:
-        out = _Plan(bp, squeeze, facts, spec, measure).run(width, height)
+        out = Plan(bp, squeeze, facts, spec, measure).run(width, height)
         if out["fits"]:
             break
     return out

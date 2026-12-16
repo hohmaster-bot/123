@@ -13,8 +13,8 @@ from wp.ui import strip_logic as sl  # noqa: E402
 S = Suite("test_ui_logic35b")
 DATA = {"bottom_strip": ["ot", "pain", "morale", "speed", "load"], "second_strip": ["temp_hp", "attention"]}
 RES = {"ot": 2, "pain": 1}
-OUT = {"in_combat": False, "morale_scale": 4}
-IN = {"in_combat": True, "morale_scale": 4}
+OUT = {"in_combat": False, "morale": {"scale": 0}}
+IN = {"in_combat": True, "morale": {"scale": 4}}
 SHEET = {"speed": 30}
 ITEMS = {"load": {"carried_l": 40, "light_max_l": 86, "heavy_max_l": 129}}
 HEAVY = {"load": {"carried_l": 100, "light_max_l": 86, "heavy_max_l": 129}}
@@ -23,8 +23,8 @@ OVER = {"load": {"carried_l": 130, "light_max_l": 86, "heavy_max_l": 129}}
 S.case("b-strips", "UI_WISHES 10: the main strip from data; the profile strips add a second one (empty by default)",
        ([["ot", "pain", "morale", "speed", "load"]], [["ot", "pain", "morale", "speed", "load"], ["temp_hp"]]))(
     lambda: (sl.strips({"strips": []}, DATA), sl.strips({"strips": [["temp_hp"], []]}, DATA)))
-S.case("b-cells", "UI_WISHES 10: OT 2, pain 1, morale hidden out of combat and +4 in combat (+6 with a sources total 6), "
-       "speed 30", (("2", "", ""), ("1", "", ""), None, ("+4", "", ""), ("30", "", ""), ("+6", "", "")))(
+S.case("b-cells", "UI_WISHES 10: OT 2, pain 1, package 70: the final morale, 0 out of combat and +4 in combat (+6 with a sources total 6), "
+       "speed 30", (("2", "", ""), ("1", "", ""), ("0", "", ""), ("+4", "", ""), ("30", "", ""), ("+6", "", "")))(
     lambda: (sl.cell("ot", RES, OUT, SHEET, ITEMS), sl.cell("pain", RES, OUT, SHEET, ITEMS),
              sl.cell("morale", RES, OUT, SHEET, ITEMS), sl.cell("morale", RES, IN, SHEET, ITEMS),
              sl.cell("speed", RES, OUT, SHEET, ITEMS), sl.cell("morale", RES, IN, SHEET, ITEMS, {"morale": 6})))

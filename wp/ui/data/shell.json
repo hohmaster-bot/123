@@ -12,6 +12,6 @@
  "settings_folder": "settings",
  "regions": {"top": "top", "left": "left", "center": "center", "right": "right", "bottom": "bottom"},
  "strips": ["top", "bottom"],
- "portrait": [96, 96],
+ "portrait": [40, 40],
  "shot_width": 960
 }

@@ -53,7 +53,7 @@ def klementin(tag, tab):
     w.show()
     w.blocks["tabs"].select(tab)
     QAPP.processEvents()
-    return s, w, w.blocks["combat"].pages[tab]
+    return s, w, w.blocks["tabs"].pages[tab]
 
 
 def _class_tab():
@@ -135,7 +135,7 @@ def _metamagic():
     w.resize(1280, 800)
     w.choose_theme("dark")
     QAPP.processEvents()
-    ok = bool(w.blocks["combat"].grab().save(os.path.join(SHOTS, "tab_spells_metamagic_dark.png"), "PNG"))
+    ok = bool(w.blocks["tabs"].grab().save(os.path.join(SHOTS, "tab_spells_metamagic_dark.png"), "PNG"))
     w.close()
     return before, after, len(acts), "\u041a\u0440\u0443\u0433 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u044f: 3" in tip or "\u043a\u0440\u0443\u0433 3" in tip.lower(), "\u041c\u0430\u043d\u0430 \u22125" in tip, spent, ok
 

@@ -6,6 +6,7 @@ Parameters: melee 2 + 2 - 1 = +3, ranged 2 + 3 - 1 = +4, initiative 3 - 1 = +2, 
 CMD 10 + 2 + 2 + 3 = 17 (not a roll), Fort 3 + 1 - 1 = +3, Ref 0 + 3 - 1 = +2, Will 0 + 1 - 1 = 0, load 0 of 129
 (Str 14: light 79 L, maximum 129 L). AC: 10 + Dex 3 = 13; the back cell 8 loses Dex: 10.
 Run: python Wp_claude/tests/ui/test_screen34.py"""
+import json
 import os
 import shutil
 import sys
@@ -56,12 +57,12 @@ def item(s, rec):
 def _numbers():
     s, w = started("numbers")
     p = w.blocks["parameters"].cells
-    return {k: c.value.text() for k, c in p.items()}, p["load"].note.text()
+    return {k: c.value.text() for k, c in p.items()}
 
 
-S.case("u-params", "UI_WISHES 7: the Parameters cells show the demo numbers (by hand in the header)",
-       ({"attack_melee": "+3", "attack_ranged": "+4", "initiative": "+2", "cmb": "+3", "cmd": "17", "fort": "+3",
-         "ref": "+2", "will": "0", "load": "0 of 129"}, "light"))(_numbers)
+S.case("u-params", "UI_WISHES 7: the Parameters cells show the demo numbers (by hand in the header); package 70: the speed "
+       "20 in the place of the load", ({"attack_melee": "+3", "attack_ranged": "+4", "initiative": "+2", "cmb": "+3", "cmd": "17", "fort": "+3",
+         "ref": "+2", "will": "0", "speed": "20"}))(_numbers)
 
 
 def _ac():
@@ -130,58 +131,50 @@ S.case("u-editor", "owner 1A: outside the editor mode refused; in it Will 0 + 2 
 
 def _overload():
     s, w = started("overload")
+    w.resize(1366, 768)
+    w.show()
+    QAPP.processEvents()
     item(s, Item("rock", "rock", slot="back", weight_l=130))
-    c = w.blocks["parameters"].cells["load"]
-    return c.value.text(), c.note.text(), c.value.objectName()
-
-
-S.case("u-overload", "gear.md: 130 L carried > 129 -> '130 of 129', the overload text, the red style",
-       ("130 of 129", "you are overloaded and can only drag", "overload"))(_overload)
-
-
-def _small():
-    s, w = started("small")
-    before = s.profile("classic")
-    w.resize(1400, 1200)               # package 67: higher buttons and wider gaps ask for about 1100 px
-    w.show()
     QAPP.processEvents()
-    big = w.adapt_level
-    w.resize(640, 480)
+    c, strip = w.blocks["identity"].state.cells["load"], w.blocks["bottom_strip"]
+    in_head = c.text(), c.objectName(), strip.isHidden()
+    strip.set_main(True)                        # what a header without room does: the same numbers stand in the strip
+    cell = strip.cells[(0, "load")]
+    hidden = strip.rows()[0] == ["ot", "pain", "morale", "load"]
+    strip.resize(1350, 40)
+    strip.show()
     QAPP.processEvents()
-    small = w.adapt_level
-    hidden = not w.blocks["parameters"].title.isVisible()
-    w.close()
-    return big, small, hidden, s.profile("classic") == before
-
-
-S.case("u-small", "UI_WISHES 12: a large window keeps level 0; 640 x 480 goes through gaps, captions, details "
-       "(level 3) and scrolls; the saved layout is never rewritten", (0, 3, True, True))(_small)
-
-
-def _shots():
-    s, w = started("shots")
-    w.resize(1280, 800)
-    w.show()
-    os.makedirs(SHOTS, exist_ok=True)
-    out = []
-    w.blocks["parameters"].open_sources("fort")
-    d = w.sources
-    d.resize(520, 360)
-    for tid in themes.shipped_ids():
-        w.choose_theme(tid)
-        QAPP.processEvents()
-        d.setStyleSheet(w.qss)
-        d.show()
-        QAPP.processEvents()
-        for name, widget in (("parameters", w.blocks["parameters"]), ("ac", w.blocks["ac_block"]), ("sources", d)):
-            path = os.path.join(SHOTS, "%s_%s.png" % (name, tid))
-            out.append(bool(widget.grab().save(path, "PNG")) and os.path.getsize(path) > 0)
-    d.close()
+    fits = cell.sizeHint().width() <= 1350 and "dragging" not in cell.note.text()
+    out = in_head, (cell.value.text(), cell.note.text(), cell.value.objectName()), hidden, fits
     w.close()
     return out
 
 
-S.case("u-shots", "pkg 34: parameters_*, ac_*, sources_* screenshots in the three shipped themes", [True] * 9)(_shots)
+S.case("u-overload", "gear.md: 130 L carried > 129 -> '130 / 129: overloaded' in the red style in the header, no strip; the strip (a header "
+       "without room) has the whole phrase on one line of 1366 px",
+       (("Weight 130 / 129: overloaded", "overload", True),
+        ("130 of 129", "you are overloaded and can only drag; light up to 79, heavy up to 129", "overload"), True, True))(_overload)
+
+
+def _small():
+    s, w = started("small")
+    before = json.dumps(s.profile("classic"), sort_keys=True)
+    w.resize(1920, 1200)
+    w.show()
+    QAPP.processEvents()
+    big = w.board.done["breakpoint"], w.board.done["squeeze"], w.board.done["fits"]
+    w.resize(640, 480)
+    QAPP.processEvents()
+    small = w.board.done["breakpoint"], w.board.done["squeeze"], w.board.done["fits"]
+    scrolls = w.board.height() > w.scroll.viewport().height()
+    w.close()
+    return big, small, scrolls, json.dumps(s.profile("classic"), sort_keys=True) == before
+
+
+S.case("u-small", "UI_WISHES 12, package 70: a large window: the wide scheme with the wide gaps; 640 x 480: the narrow scheme with "
+       "everything folded, and the window scrolls; the saved layout is never rewritten",
+       (("wide", "air", True), ("narrow", "last", False), True, True))(_small)
+
 
 if __name__ == "__main__":
     try:

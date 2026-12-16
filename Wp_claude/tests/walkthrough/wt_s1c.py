@@ -24,7 +24,7 @@ def section1c(kit):
             pump()
             added, _tip = kit.press(cat, "add")
         made.append((name, ok, bool(added), msg))
-    inv = kit.tab("base")                # package 69: an own item without a slot is a base item
+    inv = kit.tab("inventory")           # package 70: an own item without a slot is an ordinary bag item
     row = next((i for i, r in enumerate(inv.rows) if inv.item_of(r[0]).name == U["book"]), None)
     brand = None
     if row is not None:
@@ -71,8 +71,7 @@ def compare(kit):
            "bp": rest.summary.text(), "bab": _cell(kit, "parameters", "attack_melee")}
     ac = kit.win.blocks["ac_block"]
     got["ac"] = (sorted({c.value.text() for k, c in ac.cells.items() if k != "5"}), ac.modes.text())
-    bs = kit.win.blocks["bottom_strip"]
-    got["speed"] = next((c.value.text() for k, c in bs.cells.items() if k[1] == "speed"), "")
+    got["speed"] = _cell(kit, "parameters", "speed")             # package 70: in the Parameters
     diffs = []
     for k in ("hp", "spirit", "mana", "energy"):
         if int(got[k]) != OWNER[k]:
@@ -184,17 +183,16 @@ def _file_diff(ch, path):
 
 
 def section3(kit):
-    from wp.ui.combat_tab import PAGES
     tabs = kit.win.blocks["tabs"].tabs
     for t in tabs:
         page = kit.tab(t)
-        cb = kit.win.blocks["combat"]
-        placeholder = cb.stack.currentWidget() is cb.placeholder
+        cb = kit.win.blocks["tabs"]
+        placeholder = page is None
         widget = cb.stack.currentWidget()
         bad = ru_problems(widget_texts(widget))
         kit.rec("3.1-" + t, "tab " + t, "choose the tab", NO if placeholder else YES, "-", YES if not bad else NO,
                 kit.shot("3_" + t, cb) if placeholder or bad else "",
-                ("PLACEHOLDER: " + cb.placeholder.text()[:80]) if placeholder else "; ".join(sorted(set(bad))[:5]))
+                "PLACEHOLDER" if placeholder else "; ".join(sorted(set(bad))[:5]))
     par = kit.win.blocks["parameters"]
     tips, opened = [], []
     for nid, cell in par.cells.items():

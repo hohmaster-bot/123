@@ -13,7 +13,10 @@ from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
 
 PAGES = {"settings": ("wp.ui.tab_settings", "SettingsPage"), "catalogs": ("wp.ui.tab_catalogs", "CatalogsPage"),
-         "statuses": ("wp.ui.status_window", "StatusWindowPage")}     # package 56: the status window
+         "statuses": ("wp.ui.status_window", "StatusWindowPage"),     # package 56: the status window
+         "injuries": ("wp.ui.tab_pages", "InjuriesPage"),             # package 70 D: a click on OT
+         "rest": ("wp.ui.tab_pages", "RestPage")}                     # package 70 E: "Rest" of the combat actions
+TITLES = {"injuries": "tab.injuries", "rest": "tab.rest"}
 NEWLINE = "\n"
 
 
@@ -38,7 +41,7 @@ class PageWindow(SizedDialog, QDialog):
         self.setup_size(win, "page:" + page_id)
 
     def retranslate(self, tr):
-        self.setWindowTitle(tr("menu." + self.page_id))
+        self.setWindowTitle(tr(TITLES.get(self.page_id, "menu." + self.page_id)))
         self.page.retranslate(tr)
 
     def refresh(self, session):
@@ -74,4 +77,13 @@ def open_page(win, page_id):
     if not win.quiet:
         pw.show()
         pw.raise_()
+    return pw
+
+
+def open_injuries(win):
+    """Package 70 D (the owner): a click on OT anywhere = the window "Injuries" with the OT field ready for typing."""
+    pw = open_page(win, "injuries")
+    if not win.quiet:
+        pw.activateWindow()
+    pw.page.edit_ot()
     return pw

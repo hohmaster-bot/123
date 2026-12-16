@@ -8,16 +8,18 @@ window hides the other blocks for a while and NEVER rewrites the saved profile (
 Race and Class stay placeholders (game-module neutrality: no class, race or weapon-group content now).
 """
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QPushButton, QTableWidget, QTableWidgetItem,
+from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
 
 from wp.ui import components as cp
 from wp.ui import rule_links_ui as rlu
 from wp.ui import tab_logic as tl
-from wp.ui.flow_layout import FlowLayout, fit_columns
+from wp.ui import tube_logic
+from wp.ui.flow_layout import FlowLayout, fill_width, fit_columns
 
 SEVERITIES = ("light", "medium", "heavy")
 DRAIN_COLS = ("stat", "points", "when", "drain_source")      # package 62: the drain section of the Injuries tab
+OT_FIELD_W = 90                        # px, the OT field (UI)
 DRAIN_TABLE_H = 140                    # px, the drain table height (UI)
 
 
@@ -130,6 +132,7 @@ class Page(QWidget):
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)
                 self.table.setItem(i, c, it)
         fit_columns(self.table)
+        fill_width(self.table)
         self.empty.setText(self._tr("tabs_page.%s.empty" % self.TAB) if not rows else "")
         self.empty.setVisible(not rows)
         for key, b in self.buttons.items():    # an editor Add works on an empty table too (package 50, GP11)
@@ -196,6 +199,16 @@ class InjuriesPage(Page):
 
     def __init__(self, block):
         super().__init__(block)
+        self.ot_row = QHBoxLayout()        # package 70 D: OT is typed here; a click on OT anywhere comes to this field
+        self.ot_label, self.ot_edit, self.ot_button = QLabel(), QLineEdit(), QPushButton()
+        self.ot_edit.setMaximumWidth(OT_FIELD_W)
+        self.ot_edit.returnPressed.connect(self.save_ot)
+        self.ot_button.setObjectName("small")
+        self.ot_button.clicked.connect(self.save_ot)
+        for w in (self.ot_label, self.ot_edit, self.ot_button):
+            self.ot_row.addWidget(w)
+        self.ot_row.addStretch(1)
+        self.layout().insertLayout(1, self.ot_row)
         self.severity = QComboBox()
         for sv in SEVERITIES:
             self.severity.addItem(sv, sv)
@@ -203,6 +216,25 @@ class InjuriesPage(Page):
         self.extra.addStretch(1)
         self.table.itemSelectionChanged.connect(self.heal_hint)
         self._drain_section()
+
+    def edit_ot(self):
+        """The current number selected: the typed one replaces it."""
+        self.ot_edit.setText(str(self.session.view("injuries")["trauma"]) if self.session is not None
+                             and self.session.character is not None else "")
+        self.ot_edit.selectAll()
+        self.ot_edit.setFocus()
+        return self.ot_edit
+
+    def save_ot(self):
+        """A number, "+N" or "-N" (like a resource); never below 0."""
+        try:
+            kind, n = tube_logic.parse_edit(self.ot_edit.text())
+        except tube_logic.EditError as e:
+            return self.block.win.message(self._tr(e.key, text=e.text))
+        now = self.session.view("injuries")["trauma"]
+        r = self.run("edit_sheet", trauma=max(0, now + n if kind == tube_logic.ADD else n))
+        self.edit_ot()
+        return r
 
     def _drain_section(self):
         """Package 62 (owner 2026-12-14): "Ability drain": one row per drained ability (ability, points, when, the
@@ -271,6 +303,11 @@ class InjuriesPage(Page):
         v = s.view("injuries")
         rows = tl.injury_rows(v)
         self.summary.setText(tr("tabs_page.injuries.summary", ot=v["trauma"], n=len(rows)))
+        self.ot_label.setText(tr("number.ot"))
+        self.ot_button.setText(tr("tabs_page.injuries.ot_save"))
+        self.ot_edit.setToolTip(tr("tabs_page.injuries.ot_hint"))
+        if not self.ot_edit.hasFocus():
+            self.ot_edit.setText(str(v["trauma"]))
         for i, sv in enumerate(SEVERITIES):
             self.severity.setItemText(i, tr("tabs_page.severity." + sv))
         sev_text = {sv: tr("tabs_page.severity." + sv) for sv in SEVERITIES}     # pkg 58: "light" -> its Russian word

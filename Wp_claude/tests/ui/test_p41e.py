@@ -37,7 +37,7 @@ def started(tag, training):
     w.character_changed()
     w.blocks["tabs"].select("training")
     QAPP.processEvents()
-    return s, w, w.blocks["combat"].pages["training"].purchases
+    return s, w, w.blocks["tabs"].pages["training"].purchases
 
 
 def _buy():

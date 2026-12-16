@@ -45,7 +45,7 @@ def started(tag):
 def _skill():
     s, w = started("skill")
     w.blocks["tabs"].select("skills")
-    p = w.blocks["combat"].pages["skills"]
+    p = w.blocks["tabs"].pages["skills"]
     QAPP.processEvents()
     hidden = p.buttons["edit_record"].isVisible()
     w.actions["editor"].trigger()

@@ -39,6 +39,7 @@ if QT:
     from wp.app.session import Session  # noqa: E402
     from wp.core.effects import Effect  # noqa: E402
     from wp.model.character import Item  # noqa: E402
+    from wp.ui.page_window import open_page  # noqa: E402
     from wp.ui.window import MainWindow  # noqa: E402
 
     QAPP = QApplication.instance() or QApplication([])
@@ -66,9 +67,9 @@ if QT:
         s, w = klementin("rest")
         s.dispatch("take_damage", amount=11)          # Ragmal: mana 8 first, then HP 4 - 3 = 1
         s.dispatch("edit_ability", name="str", damage=2)
-        w.blocks["tabs"].select("rest")
+        open_page(w, "rest")
         pump()
-        page = w.blocks["combat"].pages["rest"]
+        page = w.page_windows["rest"].page
         dlg = page.press("short")
         has = sorted(dlg.stats) if dlg is not None and hasattr(dlg, "stats") else None
         if dlg is not None and hasattr(dlg, "stats"):
@@ -78,10 +79,10 @@ if QT:
         ch = s.character
         got = (has, ch.abilities["str"].damage, ch.bp_current, ch.hp_current, ch.log[-1].command)
         s2, w2 = klementin("rest2")
-        w2.blocks["tabs"].select("rest")
+        open_page(w2, "rest")
         pump()
         n = len(w2.messages)
-        w2.blocks["combat"].pages["rest"].press("short")
+        w2.page_windows["rest"].page.press("short")
         pump()
         nothing = w2.tr("rest_dialog.nothing")
         return got + (nothing in w2.messages[n:], w2.statusBar().currentMessage() == nothing)
@@ -92,7 +93,6 @@ if QT:
 
     def _themes():
         s, w = klementin("themes")
-        from wp.ui.page_window import open_page
         open_page(w, "settings")
         pump()
         box = w.page_windows["settings"].page.w["theme"]

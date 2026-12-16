@@ -24,13 +24,9 @@ ENTRIES = [
     dict(id="p36-drive-quest", file="wp/ui/tab_pages.py",
          old='            text = self.quests.get(row[0]) or tr("tabs_page.drives.no_quest")', new='            text = ""',
          suites=UI, rule="owner P1.4: the Drives tab shows the drive quest text"),
-    dict(id="p36-fit-content", file="wp/ui/blocks.py",
-         old="            self.setFixedSize(max(base.width(), need.width()), max(base.height(), need.height()))",
-         new="            self.setFixedSize(base)", suites=UI,
-         rule="owner P1.5: after a font change a block fits its content"),
     dict(id="p36-refit", file="wp/ui/window.py",
          old="        QTimer.singleShot(0, self.refit)       # the new style sheet is polished on the next event: measure again",
-         new="        pass", suites=UI, rule="owner P1.5: the sizes are measured again after the new style is applied"),
+         new="        pass", suites=("ui/test_p70e.py",), rule="owner P1.5: the sizes are measured again after the new style is applied"),
 ]
 
 # ---------------------------------------------------------------- P2: the engine (decisions 6-17)

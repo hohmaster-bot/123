@@ -49,12 +49,12 @@ def _hover():
     s, w = window("hover")
     w.blocks["tabs"].select("training")
     QAPP.processEvents()
-    train = w.blocks["combat"].pages["training"]
+    train = w.blocks["tabs"].pages["training"]
     train.select(0)
     r = train.act("qualify")
     w.blocks["tabs"].select("doll")           # package 69: a thing in the hands is a tile of the Doll tab
     QAPP.processEvents()
-    doll = w.blocks["combat"].pages["doll"]
+    doll = w.blocks["tabs"].pages["doll"]
     tip = doll.tiles[next(e for e, iid in doll.rows if iid == "sw")].toolTip()
     return (r.ok, s.character.training, "Qualification 1: Focus" in tip, "needs qualification 2" in tip,
             "Qualification 2: Damage +2" in tip, "<span" in tip)

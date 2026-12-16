@@ -6,7 +6,8 @@ tip(tr, session, number, value_text=None, extra=()) -> the hover text (3-6 short
   2. the one-line rule of RULES (i18n "tip.rule.<number>"; a pool: "tip.rule.pool"; none when the key is missing),
   3. the breakdown from the SAME data as the Sources dialog (session.view("sources")): one source -> "istochnik:
      <name>"; several -> "<name> 2 + <name> 6 = 8" (the counted rows that are not 0, wrapped to short lines),
-  4. the caller's extra lines (the load items, the overload, the tower part ...), then "shchelchok - vse istochniki".
+  4. the caller's extra lines (the load items, the overload, the tower part ...), then "shchelchok - vse istochniki"
+     (OT: the click opens the Injuries window, package 70).
 row_name(tr, session, row) -> the name of one Sources row in words (never the raw "source." prefix, a raw key or a
   module id: GP43, GP64); record_text(tr, row) -> the kind of record ("rasovaya sposobnost'", "predmet", "pravilo").
 No number is computed here: the totals and rows are the Sources view.
@@ -15,6 +16,7 @@ NL = "\n"
 WRAP = 60                              # characters of one breakdown line before it wraps (UI, not a rule)
 SHOW_ITEMS = 4                         # load items named in the hover before "and N more" (UI)
 POOL = "pool:"
+OT = "ot"                              # package 70: a click on OT opens the Injuries window, not the Sources
 
 
 def _label(tr, key, fallback):
@@ -125,7 +127,7 @@ def rule_line(tr, number):
     return "" if text == key else text
 
 
-def tip(tr, session, number, value_text=None, extra=(), name=""):
+def tip(tr, session, number, value_text=None, extra=(), name="", click=None):
     try:
         view = session.view("sources", number=number)
     except Exception:                  # noqa: BLE001 - a number without a Sources view: no hover
@@ -144,11 +146,16 @@ def tip(tr, session, number, value_text=None, extra=(), name=""):
     lines += [x for x in extra if x]
     if view.get("situational"):
         lines.append(tr("tip.situational", n=len(view["situational"])))
-    lines.append(tr("tip.click"))
+    lines.append(click or tr("tip.click_ot" if number == OT else "tip.click"))
     return NL.join(lines)
 
 
 # ------------------------------------------------------------------ extra lines of some numbers
+def move_lines(tr, sheet):
+    """The speed: fly / swim / climb in feet (package 36, decision 10)."""
+    return tuple(tr("move.line", mode=tr("move." + m), feet=ft, quality=q) for m, ft, q, _src in sheet.get("moves", ()))
+
+
 def load_lines(tr, detail):
     """The items that weigh (the first SHOW_ITEMS by weight) and the unload part (GP41)."""
     items = sorted(detail["items"], key=lambda x: -x[1])

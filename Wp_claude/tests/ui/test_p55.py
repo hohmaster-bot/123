@@ -55,7 +55,7 @@ def klementin(tag, tab, training=1000):
     w.show()
     w.blocks["tabs"].select(tab)
     QAPP.processEvents()
-    return s, w, w.blocks["combat"].pages[tab]
+    return s, w, w.blocks["tabs"].pages[tab]
 
 
 def _training():

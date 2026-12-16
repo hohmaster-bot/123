@@ -59,15 +59,15 @@ def records(kit):
 def numbers(kit):
     """(where, caption, opener) of every number with a Sources dialog."""
     from wp.ui import strip_logic as sl
+    from wp.ui.sources_dialog import open_sources
     w, out = kit.win, []
     for blk in ("parameters", "ac_block"):
         for key, c in w.blocks[blk].cells.items():
             out.append(("%s %s" % (blk, c.nid), c.caption.text(), c.value.text(),
                         lambda b=w.blocks[blk], n=c.nid: b.open_sources(n)))
-    bs = w.blocks["bottom_strip"]
-    for key, c in bs.cells.items():
-        out.append(("bottom strip %s" % sl.number_of(c.nid), c.caption.text(), c.value.text(),
-                    lambda n=c.nid: bs.open_sources(n)))
+    state = w.blocks["identity"].state             # package 70: OT, pain, morale and the weight of the header
+    for nid, c in state.cells.items():
+        out.append(("state line %s" % sl.number_of(nid), nid, c.text(), lambda n=sl.number_of(nid): open_sources(w, n)))
     res = w.blocks["resources"]
     for rid, r in res.rows.items():
         mx = r.data.get("max") if isinstance(r.data, dict) else r.data

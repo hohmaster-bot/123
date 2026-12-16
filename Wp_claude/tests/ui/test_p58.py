@@ -58,7 +58,6 @@ def klementin(tag):
 
 def combat(w):
     b = w.blocks["combat"]
-    w.blocks["tabs"].select("combat") if "tabs" in w.blocks else b.show_tab("combat")
     QAPP.processEvents()
     return b
 
@@ -129,7 +128,7 @@ SCAR = "\u0428\u0440\u0430\u043c"
 
 def _injuries():
     s, w = klementin_hurt("injuries", 7)
-    b = combat(w)
+    b = w.blocks["tabs"]
     page = b.tab_page("injuries")
     b.show_tab("injuries")
     QAPP.processEvents()
@@ -170,7 +169,7 @@ FLASK = "\u0424\u043b\u044f\u0433\u0430"
 
 def _add_item():
     s, w = klementin("item")
-    b = combat(w)
+    b = w.blocks["tabs"]
     page = b.tab_page("inventory")
     b.show_tab("inventory")
     label = page.buttons["new_item"].text()
@@ -207,7 +206,7 @@ S.case("add-item", "GP22: 'Dobavit' predmet' -> the short form: Verevka 3 L x 2,
 # ------------------------------------------------------------------ P4 skills: sources, remove
 def _skills():
     s, w = klementin("skills")
-    b = combat(w)
+    b = w.blocks["tabs"]
     page = b.tab_page("skills")
     b.show_tab("skills")
     i = [r[0] for r in page.rows].index("know_magic")
@@ -356,7 +355,7 @@ def _training_tab():
     s, w = blank("training")
     w.blocks["tabs"].select("training")
     QAPP.processEvents()
-    page = w.blocks["combat"].pages["training"]
+    page = w.blocks["tabs"].pages["training"]
     page.show_locked.setChecked(True)
     QAPP.processEvents()
     ids = [r[0] for r in page.cat_rows]

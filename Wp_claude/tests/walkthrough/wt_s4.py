@@ -83,7 +83,7 @@ def section4(kit):
     kit.rec("4.6", "Spells tab (editor mode)", "select True Strike, Remove", YES if len(ch().spells) == n - 1 else NO,
             "-", "-", "", "")
     kit.act("edit_undo") if False else None
-    kit.win.blocks["combat"].pages["journal"].undo() if "journal" in kit.win.blocks["combat"].pages else None
+    kit.win.blocks["tabs"].pages["journal"].undo() if "journal" in kit.win.blocks["tabs"].pages else None
     pump()
 
 

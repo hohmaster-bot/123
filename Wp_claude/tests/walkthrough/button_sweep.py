@@ -154,10 +154,7 @@ def sweep_root(kit, area, root, allowed, results, seen):
 
 
 def sweep_tabs(kit, results):
-    import json
-    with open(os.path.join(k.ROOT, "wp", "ui", "data", "screen_blocks.json"), encoding="utf-8") as f:
-        tabs = json.load(f)["tabs"]
-    for tab in tabs:
+    for tab in list(kit.win.blocks["tabs"].tabs) + ["rest"]:
         klementin(kit)
         allowed = _allowed(kit)
         page = kit.tab(tab)

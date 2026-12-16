@@ -86,8 +86,9 @@ if QT:
 
     def _window():
         s, w = klementin("window")
-        b = w.blocks["combat"]
-        combat = _buttons(b, b)
+        b, fight = w.blocks["tabs"], w.blocks["combat"]
+        links = [a for a in fight.open_rare().values() if a.property(rlu.URL)]     # package 70: in the menu "Other"
+        combat = [(x.text(), x.property(rlu.URL), x.property(rlu.URL) in x.toolTip()) for x in links]
         out = {"combat": combat}
         for tab in ("injuries", "inventory"):
             page = b.tab_page(tab)
@@ -99,7 +100,7 @@ if QT:
         QAPP.processEvents()
         del OPENED[:]
         page.rule_buttons[0].click()
-        b.rule_buttons[0].click()
+        links[0].trigger()
         b.resize(560, 520)
         QAPP.processEvents()
         os.makedirs(SHOTS, exist_ok=True)

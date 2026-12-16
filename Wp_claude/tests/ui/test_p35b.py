@@ -45,73 +45,68 @@ def cells(w, row=0):
     return {nid: (c.value.text() if not c.isHidden() else None) for (r, nid), c in b.cells.items() if r == row}
 
 
-# ---------------------------------------------------------------- the bottom strip
+# ---------------------------------------------------------------- the state line and the bottom strip (package 70)
+def state(w):
+    return {nid: c.text().split(" ", 1)[1] for nid, c in w.blocks["identity"].state.cells.items()}
+
+
 def _strip():
     s, w = started("strip")
-    out = cells(w)
+    w.resize(1366, 768)
+    w.show()
+    QAPP.processEvents()
+    out = state(w), w.blocks["bottom_strip"].isHidden()
     s.dispatch("start_combat")
     s.set_editor_mode(True)
     s.dispatch("source_add", number="morale", name="Banner", value=3)
     s.set_editor_mode(False)
-    in_combat = cells(w)["morale"]
+    in_combat = state(w)["morale"]
     s.dispatch("end_combat")
-    note = w.blocks["bottom_strip"].cells[(0, "load")].note.text()
-    return out, in_combat, cells(w)["morale"], note
+    return out, in_combat
 
 
-S.case("b-strip", "UI_WISHES 10: OT 1, pain 1, morale hidden out of combat, speed 20 (speed.base_ft, no race), load 0 "
-       "of 129 (gear.md: Str 14 -> light 79, max 129); in combat with a "
-       "manual morale row +3 -> +3; hidden again after combat; the load note names the category and the limits",
-       ({"ot": "1", "pain": "1", "morale": None, "speed": "20", "load": "0 of 129"}, "+3", None,
-        "light; light up to 79, heavy up to 129"))(_strip)
+S.case("b-state", "package 70 E: the header line: OT 1, pain 1 (with its sign), morale 0 also out of combat, weight 0 of 129 "
+       "(gear.md: Str 14: the maximum 129); the strip is not there; in combat with a manual morale row +3 -> +3",
+       (({"ot": "1", "pain": "Pain 1", "morale": "0", "load": "0 / 129"}, True), "+3"))(_strip)
 
 
 def _clicks():
     s, w = started("clicks")
-    b = w.blocks["bottom_strip"]
     out = []
-    for nid in ("ot", "pain", "speed", "load"):
-        b.cells[(0, nid)].on_click(nid)
+    for nid in ("pain", "load", "morale"):
+        w.blocks["identity"].state.open(nid)
         out.append((w.sources.number, w.sources.total.text()))
     return out
 
 
-S.case("b-click", "pkg 35: a strip cell opens the Sources dialog of its number (OT 1, pain 1, speed 20, load = the Str "
-       "mod +2 of the limits)", [("ot", "Total 1"), ("pain", "Total 1"), ("speed", "Total 20"),
-                                   ("load", "Load limits shift: +2 B (20 L)")])(_clicks)   # package 59: the load total is the shift
+S.case("b-click", "pkg 35: a click on a number of the state line opens its Sources (pain 1, load = the Str mod +2 of the "
+       "limits; out of combat the morale too)",
+       [("pain", "Total 1"), ("load", "Load limits shift: +2 B (20 L)"), ("morale", "Total 0")])(_clicks)
 
 
 def _second():
     s, w = started("second")
+    w.resize(1366, 768)
+    w.show()
+    QAPP.processEvents()
     b = w.blocks["bottom_strip"]
-    h1 = b.height()
-    b.toggle_strip()
-    two = len(b.layout_rows), b.height() > h1, cells(w, 1)        # pkg 36: taller (it fits its content)
-    b.toggle_strip()
-    return two, len(b.layout_rows), tuple(s.profile("classic")["strips"])
+    before = b.isHidden(), len(b.layout_rows)
+    w.actions["second_strip"].trigger()
+    two = not b.isHidden(), len(b.layout_rows), w.actions["second_strip"].isChecked(), cells(w)
+    w.actions["second_strip"].trigger()
+    return before, two, b.isHidden(), tuple(s.profile("classic")["strips"])
 
 
-S.case("b-second", "UI_WISHES 10: + strip adds the second strip (temp HP 4, attention 1, initiative +2; taller "
-       "height); - strip removes it (profile strips empty again); package 55: fast healing and regeneration 0 are hidden",
-       ((2, True, {"temp_hp": "4", "attention": "1", "initiative": "2", "fast_healing": None, "regeneration": None}), 1,
-        ()))(_second)
-
-
-def _journal_button():
-    s, w = started("jbutton")
-    w.blocks["bottom_strip"].journal_button.click()
-    c = w.blocks["combat"]
-    return w.blocks["tabs"].tabs[w.blocks["tabs"].bar.currentIndex()], c.stack.currentWidget() is c.pages["journal"]
-
-
-S.case("b-journal", "UI_WISHES 10: the Journal button opens the Journal tab of the right column", ("journal", True))(
-    _journal_button)
+S.case("b-second", "UI_WISHES 10, package 70 (the menu View): the second strip (temp HP 4, attention 1, initiative +2); again "
+       "removes it (profile strips empty); package 55: fast healing and regeneration 0 are hidden",
+       ((True, 0), (True, 1, True, {"temp_hp": "4", "attention": "1", "initiative": "2", "fast_healing": None,
+                                    "regeneration": None}), True, ()))(_second)
 
 
 # ---------------------------------------------------------------- the journal tab
 def _journal():
     s, w = started("journal")
-    j = w.blocks["combat"].tab_page("journal")
+    j = w.blocks["tabs"].tab_page("journal")
     s.dispatch("adjust_value", resource="mana", delta=1)
     s.dispatch("adjust_value", resource="spirit", delta=-1)
     first = [(e.command, e.params.get("resource")) for e in j.lines[:2]]
@@ -138,7 +133,7 @@ S.case("j-tab", "pkg 35: newest first (spirit, then mana); text filter 'spirit' 
 
 def _modes():
     s, w = started("modes")
-    j = w.blocks["combat"].tab_page("journal")
+    j = w.blocks["tabs"].tab_page("journal")
     w.set_setting("journal_archive_at", 10)           # full mode: at 10 lines the old ones go to the archive
     w.set_setting("journal_archive_keep", 0)
     for _ in range(12):
@@ -160,7 +155,7 @@ S.case("j-modes", "D29: the full mode shows the whole journal with the archive; 
 # ---------------------------------------------------------------- the settings tab
 def _settings():
     s, w = started("settings")
-    p = w.blocks["combat"].tab_page("settings")
+    p = __import__("wp.ui.page_window", fromlist=["x"]).open_page(w, "settings").page
     p.set("language", "ru")
     p.choose_theme("light")
     p.set("font_size", 14)
@@ -186,7 +181,7 @@ S.case("s-roundtrip", "pkg 35: every Settings tab control is a settings command;
 
 def _resets():
     s, w = started("resets")
-    p = w.blocks["combat"].tab_page("settings")
+    p = __import__("wp.ui.page_window", fromlist=["x"]).open_page(w, "settings").page
     w.session_settings("hint_dismiss", hint_id="first_run")
     p.w["hints_reset"].click()
     hints = list(s.setting("hints_seen"))
@@ -206,12 +201,16 @@ def _shots():
     w.show()
     os.makedirs(SHOTS, exist_ok=True)
     out = []
-    c = w.blocks["combat"]
+    w.actions["second_strip"].trigger()
     for tid in themes.shipped_ids():
         w.choose_theme(tid)
         QAPP.processEvents()
         for name in ("journal", "settings"):
-            w.blocks["tabs"].select(name)
+            if name == "settings":                 # its own window
+                c = __import__("wp.ui.page_window", fromlist=["x"]).open_page(w, "settings")
+            else:
+                w.blocks["tabs"].select(name)
+                c = w.blocks["tabs"]
             QAPP.processEvents()
             path = os.path.join(SHOTS, "%s_%s.png" % (name, tid))
             out.append(bool(c.grab().save(path, "PNG")) and os.path.getsize(path) > 0)

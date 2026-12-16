@@ -69,6 +69,8 @@ ENTRIES = [
     # ------------------------------------------------------------ C: rerolls
     dict(id="p68-reroll-hidden", file=BOX, old="        self.setVisible(bool(rows))", new="        self.setVisible(True)",
          suites=("ui/test_p38a.py",) + U, rule="Q461: the reroll row shows only when there are rerolls"),
-    dict(id="p68-old-profile", file="wp/ui/window.py", old='and registry.known(i.get("panel", ""))]', new="and True]", suites=U,
-         rule="part C: an old layout that names the rerolls block still opens"),
+    dict(id="p68-old-profile", file="wp/ui/board.py",
+         old="and registry.known(i.get(\"panel\", \"\"))]",
+         new="and True]",
+         suites=U, rule="part C: an old layout that names the rerolls block still opens"),
 ]

@@ -8,8 +8,8 @@ from PySide6.QtWidgets import (QDialog, QFrame, QGridLayout, QHBoxLayout, QLabel
 
 from wp.ui import sheet_page as sp
 from wp.ui.dialog_size import SizedDialog
-from wp.ui.resources_block import ClickLabel
-from wp.ui.sources_dialog import open_sources
+from wp.ui.resource_row import ClickLabel
+from wp.ui.number_click import open_number
 
 PAGE = "character_sheet"
 MIN_W, MAX_W = 760, 900                # the page of section 8 (UI, not a rule)
@@ -151,7 +151,7 @@ class CharacterSheet(SizedDialog, QDialog):
         return frame
 
     def open_number(self, number):
-        return open_sources(self.win, number)
+        return open_number(self.win, number)
 
 
 def open_sheet(win):

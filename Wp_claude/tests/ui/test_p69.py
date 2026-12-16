@@ -69,7 +69,7 @@ def started(*items, **kw):
 def page(w, tab):
     w.blocks["tabs"].select(tab)
     QAPP.processEvents()
-    return w.blocks["combat"].pages[tab]
+    return w.blocks["tabs"].pages[tab]
 
 
 def pick(p, iid):
@@ -129,9 +129,9 @@ def _():
         line.money.editingFinished.emit()
         return s.character.coins
     a, b = typed("12"), typed("-3")
-    warned = ru("warning.money_negative") in w.blocks["combat"].message.text()
+    warned = ru("warning.money_negative") in w.blocks["tabs"].message.text()
     c = typed("abc")
-    return a, b, warned, (c, line.money.text(), w.blocks["combat"].message.text() == ru("gear.money_bad"))
+    return a, b, warned, (c, line.money.text(), w.blocks["tabs"].message.text() == ru("gear.money_bad"))
 
 
 @S.case("money-catalog", "part A: 25; the catalog, a dagger for 10, Buy -> 15 on the line", ("15", 15))
@@ -332,7 +332,7 @@ def _():
 def _():
     _s, w = started(Item("big", "Big", slot="back", base_slot_cost=6))
     pick(page(w, "inventory"), "big").press("to_base")
-    said = w.blocks["combat"].message.text()
+    said = w.blocks["tabs"].message.text()
     return bool(said), chr(0x26a0) in page(w, "base").buy_slots.text()
 
 
@@ -415,11 +415,11 @@ def _():
             QAPP.processEvents()
             QAPP.processEvents()
             path = os.path.join(SHOTS, "tab_%s_%s.png" % (tab, theme))
-            ok += bool(w.blocks["combat"].grab().save(path, "PNG"))
+            ok += bool(w.blocks["tabs"].grab().save(path, "PNG"))
             p.toggle_expand()
             QAPP.processEvents()
         page(w, "doll")
-        ok += bool(w.blocks["combat"].grab().save(os.path.join(SHOTS, "tab_doll_narrow_%s.png" % theme), "PNG"))
+        ok += bool(w.blocks["tabs"].grab().save(os.path.join(SHOTS, "tab_doll_narrow_%s.png" % theme), "PNG"))
     return ok
 
 

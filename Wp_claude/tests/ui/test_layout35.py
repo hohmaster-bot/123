@@ -74,7 +74,7 @@ if HAVE_QT:
         unchanged = before == json.dumps(s.profile("classic"), sort_keys=True)
         e = open_layout_editor(w)
         e.select("resources")
-        e.act("up")                                   # resources above identity
+        e.act("down")                                 # package 70: alone in its column: nothing to swap with
         moved = [i["id"] for i in sorted((dict(i) for i in s.profile("classic")["panels"] if i["dock"] == "left"),
                                          key=lambda i: tuple(i["position"])[::-1])]
         e.select("favorites")
@@ -89,9 +89,9 @@ if HAVE_QT:
         back = json.dumps(s.profile("classic"), sort_keys=True) == before, "favorites" in w.blocks
         return unchanged, moved, hidden, wide, pinned, back
 
-    S.case("l-roundtrip", "UI_WISHES 13: a resize never writes the profile; resources up (above identity); favourites "
+    S.case("l-roundtrip", "UI_WISHES 13: a resize never writes the profile; resources down (alone in its column since package 70: it stays); favourites "
            "hidden (the block leaves the window); tabs 300 + 10 = 310 (snap 10); the tab rows pinned to 2; restore the default profile = as before",
-           (True, ["resources", "identity"], (True, False), 310, (2, 2), (True, True)))(_roundtrip)
+           (True, ["resources"], (True, False), 310, (2, 2), (True, True)))(_roundtrip)
 
     def _warnings():
         s, w = started("warnings")

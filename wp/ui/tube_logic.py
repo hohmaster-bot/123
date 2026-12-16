@@ -5,7 +5,6 @@ edit_command(resource, kind, n, current) -> (command, params) for Session.dispat
     "set" = set_value(resource, n), for a class pool adjust_value(resource, n - current) (set_value has no pools).
 fill(current, maximum) -> 0.0 .. 1.0 (the liquid); over_max(current, maximum); ticks(maximum, step) -> the tick
     positions 0 < x < 1 every `step` points; temp_fill(temp, maximum) -> the temp HP strip 0.0 .. 1.0.
-pick_mode(height, autoswitch, modes) -> "big" | "medium" | "thin" (the auto-switch; without it always "big").
 split_pools(pools, order, large, count) -> (large, compact): pool_order first, then the rest; the large ones are the
     pools_large ids (when set) or the first `count`.
 These are display numbers and text parsing, never game rules (the core checks every value: D25).
@@ -78,18 +77,6 @@ def ticks(maximum, step):
 
 def temp_fill(temp, maximum):
     return fill(temp, maximum)
-
-
-def pick_mode(height, autoswitch, modes):
-    """modes = {"big": min height, "medium": min height} (data); below medium -> the thin bar with the number."""
-    if not autoswitch:
-        return "big"
-    h = float(height)
-    if h >= float(modes["big"]):
-        return "big"
-    if h >= float(modes["medium"]):
-        return "medium"
-    return "thin"
 
 
 def split_pools(pools, order=(), large=(), count=LARGE):

@@ -209,12 +209,12 @@ def _tabs():
     s.dispatch("add_entry", collection="feats", record=f)
     s.dispatch("add_entry", collection="feats", record=Feat(fid="plain", title="Plain"))
     w.character_changed()
-    page = w.blocks["combat"].tab_page("class")
+    page = w.blocks["tabs"].tab_page("class")
     shown = [x["text"].text() for x in page.pools.rows.values()]
     page.pools.rows["study"]["plus"].click()
     QAPP.processEvents()
     after = [x["text"].text() for x in page.pools.rows.values()]
-    feats = w.blocks["combat"].tab_page("feats")
+    feats = w.blocks["tabs"].tab_page("feats")
     feats.select([r[0] for r in feats.rows].index("gem"))
     feats.press("resource")
     acts = feats.menu.actions()

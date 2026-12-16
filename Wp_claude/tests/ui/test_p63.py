@@ -71,9 +71,9 @@ if QT:
         s.dispatch("take_damage", amount=25)          # Ragmal: mana 8 first, then HP 24 - 17 = 7
         s.dispatch("edit_ability", name="str", damage=1)
         s.dispatch("edit_ability", name="dex", damage=1)
-        w.blocks["tabs"].select("rest")
+        __import__("wp.ui.page_window", fromlist=["x"]).open_page(w, "rest")
         pump()
-        page = w.blocks["combat"].pages["rest"]
+        page = w.page_windows["rest"].page
         dlg = page.press("short")
         dlg.show()
         before = dlg.taken()
@@ -98,10 +98,10 @@ if QT:
     def _long():
         s, w = klementin("long")
         s.dispatch("add_status", status=ef.Status("Utomlyon", duration=ef.TICKS, full_ticks=12), ticks=12, active=True)
-        w.blocks["tabs"].select("rest")
+        __import__("wp.ui.page_window", fromlist=["x"]).open_page(w, "rest")
         pump()
         n = len(w.messages)
-        w.blocks["combat"].pages["rest"].press("long")
+        w.page_windows["rest"].page.press("long")
         pump()
         st = next(x for x in s.character.statuses if x.name == "Utomlyon")
         text = w.tr("rest_dialog.long_ended", names="Utomlyon")
@@ -132,7 +132,6 @@ if QT:
     # ------------------------------------------------------------------ P6: the state below 0 HP
     def _negative():
         s, w = klementin("neg")
-        w.blocks["tabs"].select("combat")
         pump()
         row = w.blocks["combat"].defense_row
         hidden_at_full = not row.negative.isVisibleTo(w)
