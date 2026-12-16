@@ -69,6 +69,8 @@ S.case("a-reset-view-save", "pkg 20: the view shows the override as changed; sav
                         cio.loads(cio.dumps(c)).rules_settings.constants["training.ability_step"],
                         rd.const("training.ability_step", dispatch(c, "reset_rule_setting", key="training.ability_step").state)))(
         with_k(hero(), {"training.ability_step": 100})))
+S.case("a-list-save", "pkg 70 (the fuzz, seed 41): a constant that is a list is the same after save / load", True)(
+    lambda: (lambda c: cio.loads(cio.dumps(c)) == c)(with_k(hero(), {"twf.base_penalties": [-4, -8]})))
 
 
 def _reason(ch, name, **kw):

@@ -8,15 +8,22 @@ The runner copies wp/, Wp_claude/tests/, Wp_claude/RULES/, Wp_claude/UI/ and Wp_
 each named suite passes there WITHOUT a break (else the entry proves nothing: "not applied"), applies one break at a time
 THERE (the working tree is never touched), runs only the named suites, and reports caught / missed per entry.
 Exit code 1 if any entry is missed or does not apply.
-Usage: python Wp_claude/tests/break_check.py [id-prefix ...]
+Package 70 C: as many workers as the machine has processors, each with a copy of its own, so two breaks never meet; first
+every named suite runs once on a clean copy, then the entries are shared out. The lines keep the registry order. A suite
+of a broken copy stops at its first FAIL (WP_FAIL_FAST) and the first suite that fails is enough: the answer is the same.
+A missed entry is tried once more, alone, before it counts.
+Usage: python Wp_claude/tests/break_check.py [--serial] [--jobs N] [id-prefix ...]
 """
+import argparse
 import glob
 import importlib.util
 import os
+import queue
 import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -49,26 +56,17 @@ def _copy(tmp):
             shutil.copytree(src, os.path.join(tmp, rel), ignore=ignore)
 
 
-def _passes(suite, tmp):
-    r = subprocess.run([sys.executable, os.path.join(tmp, "Wp_claude", "tests", suite)], capture_output=True, text=True,
-                       cwd=tmp)
+def _passes(suite, tmp, broken=False):
+    env = dict(os.environ, WP_FAIL_FAST="1", PYTHONDONTWRITEBYTECODE="1") if broken else None
+    r = subprocess.run([sys.executable, os.path.join(tmp, "Wp_claude", "tests", suite)], capture_output=True, cwd=tmp,
+                       env=env)
     return r.returncode == 0
-
-
-def _clean_pass(suite, tmp):
-    """Does the suite pass on the clean copy? A failure is run once more alone before it counts (package 29 C: a
-    timing budget may fail once on a loaded machine); the second result is final."""
-    if _passes(suite, tmp):
-        return True
-    again = _passes(suite, tmp)
-    print("%-8s %-40s %s" % ("rerun", suite, "passes on the second run" if again else "fails twice on the clean copy"))
-    return again
 
 
 def check(entry, tmp, clean):
     """'caught', 'missed' or 'not applied (...)' for one entry, run inside the temp copy.
     clean: {suite: passes without any break}; a suite that already fails proves nothing (package 18)."""
-    bad = [s for s in entry["suites"] if not clean.setdefault(s, _clean_pass(s, tmp))]
+    bad = [s for s in entry["suites"] if not clean[s]]
     if bad:
         return "not applied (suite fails without a break: %s)" % ", ".join(bad)
     path = os.path.join(tmp, entry["file"])
@@ -78,33 +76,61 @@ def check(entry, tmp, clean):
     new = entry["new"].encode("ascii").replace(b"\n", nl)
     if raw.count(old) != 1:
         return "not applied (pattern found %d times)" % raw.count(old)
+    stamp = os.stat(path)
     try:
         open(path, "wb").write(raw.replace(old, new))
-        failed = []
-        for s in entry["suites"]:
-            r = subprocess.run([sys.executable, os.path.join(tmp, "Wp_claude", "tests", s)], capture_output=True,
-                               text=True, cwd=tmp)
-            if r.returncode != 0:
-                failed.append(s)
-        return "caught" if failed else "missed"
+        return "missed" if all(_passes(s, tmp, broken=True) for s in entry["suites"]) else "caught"
     finally:
         open(path, "wb").write(raw)
+        os.utime(path, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))      # the compiled clean module is valid again
 
 
-def main(prefixes):
-    entries = [e for e in registry() if not prefixes or any(e["id"].startswith(p) for p in prefixes)]
-    bad = 0
-    tmp = tempfile.mkdtemp(prefix="wp_breaks_")
-    try:
+def _parallel(entries, jobs, base):
+    """[result per entry]: every worker takes a copy of the tree out of a queue, breaks it, mends it, gives it back."""
+    jobs = min(jobs, max(1, len(entries)))
+    copies = queue.Queue()
+
+    def ready(i):
+        tmp = os.path.join(base, str(i))
         _copy(tmp)
-        clean = {}
-        for e in entries:
-            res = check(e, tmp, clean)
-            if res != "caught":
-                bad += 1
-            print("%-8s %-40s %s" % ("ok" if res == "caught" else "MISSED", e["id"], "" if res == "caught" else res))
+        copies.put(tmp)
+
+    def inside(fn, *args):
+        tmp = copies.get()
+        try:
+            return fn(*args, tmp)
+        finally:
+            copies.put(tmp)
+
+    with ThreadPoolExecutor(jobs) as pool:
+        list(pool.map(ready, range(jobs)))
+        suites = sorted({s for e in entries for s in e["suites"]})
+        clean = dict(zip(suites, pool.map(lambda s: inside(_passes, s), suites)))
+        tmp = copies.get()
+        for s in [s for s in suites if not clean[s]]:      # a busy machine is not a failure: once more, alone
+            clean[s] = _passes(s, tmp)
+            print("%-8s %-40s %s" % ("rerun", s, "passes on the second run" if clean[s] else "fails twice on the clean copy"))
+        copies.put(tmp)
+        out = list(pool.map(lambda e: inside(lambda t: check(e, t, clean)), entries))
+    tmp = copies.get()
+    return [check(e, tmp, clean) if res == "missed" else res for e, res in zip(entries, out)]
+
+
+def main(argv=()):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--serial", action="store_true")
+    ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    ap.add_argument("prefixes", nargs="*")
+    args = ap.parse_args(list(argv))
+    entries = [e for e in registry() if not args.prefixes or any(e["id"].startswith(p) for p in args.prefixes)]
+    base = tempfile.mkdtemp(prefix="wp_breaks_")
+    try:
+        results = _parallel(entries, 1 if args.serial else max(1, args.jobs), base)
     finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+        shutil.rmtree(base, ignore_errors=True)
+    bad = len([r for r in results if r != "caught"])
+    for e, res in zip(entries, results):
+        print("%-8s %-40s %s" % ("ok" if res == "caught" else "MISSED", e["id"], "" if res == "caught" else res))
     print("entries %d, caught %d, missed %d" % (len(entries), len(entries) - bad, bad))
     return 1 if bad else 0
 

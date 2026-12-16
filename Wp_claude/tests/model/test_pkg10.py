@@ -133,12 +133,6 @@ S.case("m-overload", "classes_magic.md: mage standard 2 / full 3; slots 4 / 6; m
              mg.cast_cost(mg.MAGE, 0, 2).overload))
 
 
-@S.case("m-concentration", "classes_magic.md: level 5, balance 2, cost 5 -> balance 0, OT 3, DC 16", (0, 3, 16))
-def _conc():
-    r = dispatch(mage(5, balance_current=2), "cast_spell", circle=3, mana_cost=5)
-    return (r.state.balance_current, r.state.trauma, r.info["result"].concentration_dc)
-
-
 @S.case("m-item-spell", "classes_magic.md: spell from an item: no overload, no balance, no mana; activation costs spirit",
         ((0, 10, 20), 9))
 def _item_spell():

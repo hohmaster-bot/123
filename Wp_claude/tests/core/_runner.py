@@ -2,6 +2,7 @@
 
 Each case is a function returning the actual value; it is compared with the
 expected value. Any mismatch or exception -> FAIL, exit code 1.
+With WP_FAIL_FAST=1 in the environment the first FAIL ends the suite (the break check needs one, package 70).
 """
 import os
 import sys
@@ -40,6 +41,8 @@ class Suite(object):
                 failed += 1
             print("| %s | %s | %r | %s | %s |" % (
                 cid, src, expected, got_s, "PASS" if ok else "FAIL"))
+            if failed and os.environ.get("WP_FAIL_FAST"):
+                break
         print()
         print("%s: TOTAL %d, PASS %d, FAIL %d" % (
             self.name, len(self.cases), len(self.cases) - failed, failed))

@@ -1,7 +1,8 @@
 """Package 27 D (review 5 F2, F16): the declared topics of every command cover every panel view that really changed;
 every change of the character is visible in some panel view other than the log.
 Same method as tests/review5/topics_probe.py (kept): random parameters (tests/review5/common.py) on a rich character,
-25 tries per command, seeds 5 and 6; on each success all views are compared before / after.
+25 tries per command, seeds 5 and 6 (package 70: a random row of its own for every command, so the commands run in
+parallel and a new command does not move the others); on each success all views are compared before / after.
 Run: python Wp_claude/tests/app/test_topics.py"""
 import os
 import random
@@ -10,6 +11,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 sys.path.insert(0, os.path.join(HERE, "..", "review5"))
+from _pool import spread  # noqa: E402
 from _runner import Suite  # noqa: E402
 
 from common import REGISTRY, all_views, drop, rand_params, temp_session, sess  # noqa: E402
@@ -19,31 +21,34 @@ TRIES = 25
 _RUNS = {}
 
 
-def probe(seed):
-    if seed in _RUNS:
-        return _RUNS[seed]
-    r = random.Random(seed)
-    missing, blind = {}, {}
-    for cmd in sorted(REGISTRY):
-        if cmd.startswith("p27_test_"):
+def _command(part):
+    """(panels missing in the topics, True = a change only the log shows) of one command and one seed."""
+    seed, cmd = part
+    r = random.Random("%d %s" % (seed, cmd))
+    topics = sess.topics_of(cmd)
+    s = temp_session()
+    missing, blind = set(), []
+    for _ in range(TRIES):
+        before_views, before_ch = all_views(s), s.character
+        res = s.dispatch(cmd, **rand_params(r, cmd, s.character))
+        if not res.ok:
             continue
-        topics = sess.topics_of(cmd)
-        s = temp_session()
-        for _ in range(TRIES):
-            before_views, before_ch = all_views(s), s.character
-            res = s.dispatch(cmd, **rand_params(r, cmd, s.character))
-            if not res.ok:
-                continue
-            after = all_views(s)
-            changed = {k for k in after if after[k] != before_views[k]}
-            if before_ch != s.character:
-                blind.setdefault(cmd, []).append(changed <= {"log"})
-            if "all" not in topics:
-                for p in changed - set(topics) - set(sess.ANY_TOPIC_VIEWS):   # package 34: sources
-                    missing.setdefault(cmd, set()).add(p)
-            s.dispatch("tick")
-        drop(s)
-    _RUNS[seed] = ({c: sorted(p) for c, p in missing.items()}, sorted(c for c, v in blind.items() if v and all(v)))
+        after = all_views(s)
+        changed = {k for k in after if after[k] != before_views[k]}
+        if before_ch != s.character:
+            blind.append(changed <= {"log"})
+        if "all" not in topics:
+            missing |= changed - set(topics) - set(sess.ANY_TOPIC_VIEWS)      # package 34: sources
+        s.dispatch("tick")
+    drop(s)
+    return sorted(missing), bool(blind) and all(blind)
+
+
+def probe(seed):
+    if seed not in _RUNS:
+        cmds = [c for c in sorted(REGISTRY) if not c.startswith("p27_test_")]
+        got = dict(zip(cmds, spread(_command, [(seed, c) for c in cmds])))
+        _RUNS[seed] = ({c: m for c, (m, _) in got.items() if m}, sorted(c for c, (_, b) in got.items() if b))
     return _RUNS[seed]
 
 

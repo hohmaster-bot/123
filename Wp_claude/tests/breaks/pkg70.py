@@ -8,6 +8,9 @@ RC, MONEY = "wp/storage/read_compat.py", "wp/model/money.py"
 GL, TG, BASE, QI = "wp/ui/gear_logic.py", "wp/ui/tab_gear.py", "wp/ui/tab_base.py", "wp/ui/quick_item.py"
 
 ENTRIES = [
+    dict(id="p70-list-constant", file="wp/commands/settings_char_cmds.py",
+         old="dict(rs.constants, **{key: _rule_value(value)})", new="dict(rs.constants, **{key: value})",
+         suites=("model/test_pkg20.py",), rule="a constant that is a list survives save / load"),
     # ------------------------------------------------------------ A: ordinary and immaterial things
     dict(id="p70-slotless-wear", file=IC, old="    if not itm.slot_of(it):            # package 70 A", new="    if False:  #", suites=M,
          rule="a thing without a slot cannot be worn"),

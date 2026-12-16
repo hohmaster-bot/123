@@ -25,7 +25,7 @@ ENTRIES = [
          new="    return ()", suites=P, rule="pkg 23 B: a cached value is keyed by the rule scope"),
     dict(id="p23-cache-clear", file="wp/commands/base.py",
          old="    cache.clear()                      # a read cache never survives a command (package 23 B)",
-         new="    pass", suites=P, rule="pkg 23 B: a command drops the read cache"),
+         new="    pass", suites=("model/test_pkg27_rules.py",), rule="pkg 23 B: a command drops the read cache"),
     dict(id="p23-zone-back-dex", file="wp/core/ac_zones.py", old="    lose = cell in rules.dex_loss_cells",
          new="    lose = False", suites=Z, rule="ac_zones.md: cell 8 (back) has no Dex / dodge"),
     dict(id="p23-zone-shield-cover", file="wp/core/ac_zones.py", old="    return c in cells", new="    return True",

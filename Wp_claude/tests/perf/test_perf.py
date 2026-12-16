@@ -66,19 +66,6 @@ def _property():
 S.case("c-equal", "pkg 23: cached views equal uncached views after random commands", [])(_property)
 
 
-def _cleared():
-    ch = heavy.heavy()
-    with rd.using(ch):
-        vw.VIEWS["attacks"](ch)
-    box = cache._STORE.get(id(ch))
-    dispatch(ch, "take_damage", amount=1)
-    return box is not None, cache._STORE.get(id(ch)) is not box
-
-
-S.case("c-cleared", "pkg 23: a command drops the cache entries made before it (the command may compute new ones)",
-       (True, True))(_cleared)
-
-
 def _override_not_mixed():
     ch = heavy.heavy()
     c2 = dispatch(ch, "set_rule_setting", key="ac.base", value=12).state

@@ -14,6 +14,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 sys.path.insert(0, os.path.join(HERE, "..", "review5"))
+from _pool import spread  # noqa: E402
 from _runner import Suite  # noqa: E402
 
 from common import REGISTRY, all_views, bad_numbers, drop, rand_params, temp_session  # noqa: E402
@@ -32,41 +33,49 @@ class _R(object):
         self.events = (CHANGED,) if changed else ()
 
 
-def _run():
+def _sequence(seed):
+    """{finding: (seed, step)} of one random sequence."""
     found = {}
     cmds = sorted(REGISTRY)
-    for seed in range(1, SEQUENCES + 1):
-        r = random.Random(seed)
-        s = temp_session()
-        for i in range(STEPS):
-            before = s.character
-            cmd = r.choice(cmds)
-            params = rand_params(r, cmd, before)
-            try:
-                res = s.dispatch(cmd, **params)
-            except Exception as e:  # noqa: BLE001
-                found.setdefault("exception %s in %s" % (type(e).__name__, cmd), (seed, i))
-                continue
-            after = s.character
-            with rd.using(after):    # package 54: the character's own rule settings, like the command
-                kinds = f4.invariants(before, after, _R(len(after.log) > len(before.log)), cmd) if res.ok else []
-            if not res.ok and after is not before:
-                kinds.append("state changed on a refusal")
-            for k, x in all_views(s).items():
-                if isinstance(x, tuple) and x and x[0] == "RAISED":
-                    kinds.append("view %s raised %s" % (k, x[1]))
-                elif bad_numbers(x):
-                    kinds.append("view %s has NaN/inf" % k)
-            try:
-                t1 = cio.dumps(after)
-                if t1 != cio.dumps(cio.loads(t1)):
-                    kinds.append("save -> load -> save not stable")
-            except Exception as e:  # noqa: BLE001
-                kinds.append("save raised %s" % type(e).__name__)
-            for k in kinds:
-                if k not in ALLOWED:
-                    found.setdefault("%s (%s)" % (k, cmd), (seed, i))
-        drop(s)
+    r = random.Random(seed)
+    s = temp_session()
+    for i in range(STEPS):
+        before = s.character
+        cmd = r.choice(cmds)
+        params = rand_params(r, cmd, before)
+        try:
+            res = s.dispatch(cmd, **params)
+        except Exception as e:  # noqa: BLE001
+            found.setdefault("exception %s in %s" % (type(e).__name__, cmd), (seed, i))
+            continue
+        after = s.character
+        with rd.using(after):    # package 54: the character's own rule settings, like the command
+            kinds = f4.invariants(before, after, _R(len(after.log) > len(before.log)), cmd) if res.ok else []
+        if not res.ok and after is not before:
+            kinds.append("state changed on a refusal")
+        for k, x in all_views(s).items():
+            if isinstance(x, tuple) and x and x[0] == "RAISED":
+                kinds.append("view %s raised %s" % (k, x[1]))
+            elif bad_numbers(x):
+                kinds.append("view %s has NaN/inf" % k)
+        try:
+            t1 = cio.dumps(after)
+            if t1 != cio.dumps(cio.loads(t1)):
+                kinds.append("save -> load -> save not stable")
+        except Exception as e:  # noqa: BLE001
+            kinds.append("save raised %s" % type(e).__name__)
+        for k in kinds:
+            if k not in ALLOWED:
+                found.setdefault("%s (%s)" % (k, cmd), (seed, i))
+    drop(s)
+    return found
+
+
+def _run():
+    found = {}
+    for part in spread(_sequence, range(1, SEQUENCES + 1)):      # package 70: the sequences are independent
+        for k, where in part.items():
+            found.setdefault(k, where)
     return sorted("%s at seed %d step %d" % (k, a, b) for k, (a, b) in found.items())
 
 

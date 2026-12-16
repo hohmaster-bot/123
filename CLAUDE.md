@@ -59,8 +59,9 @@ tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE69_REPOR
 
 ## Testing
 - Anything with numbers or state gets a test; expected numbers by hand from RULES, never copied from the code output.
-- All suites: `python Wp_claude/tests/run_all.py` (one summary line, exit 1 on a failure).
-- Break check: `python Wp_claude/tests/break_check.py [id-prefix]` (temp copy; the tree is never touched). FULL run only
+- All suites: `python Wp_claude/tests/run_all.py` (parallel, one summary line, exit 1 on a failure; `--serial` for
+  debugging, `--jobs N`, `--times`).
+- Break check: `python Wp_claude/tests/break_check.py [id-prefix ...]` (parallel, `--serial`; temp copies; the tree is never touched). FULL run only
   in a package that adds or changes engine MECHANICS (owner 2026-12-07); otherwise the affected entries (id prefix +
   every changed entry) and run_all; the report says which mode and why. A new rule gets a breaks/*.py entry.
 - Walkthrough through the window (not in run_all): `python Wp_claude/tests/walkthrough/run_walkthrough.py`.

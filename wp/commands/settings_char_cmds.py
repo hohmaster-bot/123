@@ -20,8 +20,9 @@ def _check(key, value, domain):
         raise CommandError("%s: %s" % (reason, key), reason, **dict(params, key=key))
 
 
-def _rule_value(key, value):
-    return tuple(value) if isinstance(value, list) else value
+def _rule_value(value):
+    """A list is kept as a tuple, like the reading of a file gives it back (package 70: the fuzz found the difference)."""
+    return tuple(_rule_value(v) for v in value) if isinstance(value, (list, tuple)) else value
 
 
 def _constant(key):
@@ -34,9 +35,9 @@ def set_rule_setting(ch, key="", value=None):
     _check(key, value, "rules")
     rs = ch.rules_settings
     if _constant(key):
-        rs = replace(rs, constants=FrozenDict(dict(rs.constants, **{key: value})))
+        rs = replace(rs, constants=FrozenDict(dict(rs.constants, **{key: _rule_value(value)})))
     else:
-        rs = replace(rs, **{key: _rule_value(key, value)})
+        rs = replace(rs, **{key: _rule_value(value)})
     return commit(replace(ch, rules_settings=rs), "set_rule_setting", "rule %s" % key, {"key": key})
 
 
@@ -55,7 +56,7 @@ def reset_rule_setting(ch, key=""):
 @command
 def set_char_setting(ch, key="", value=None):
     _check(key, value, "character")
-    return commit(replace(ch, char_settings=FrozenDict(dict(ch.char_settings, **{key: value}))), "set_char_setting",
+    return commit(replace(ch, char_settings=FrozenDict(dict(ch.char_settings, **{key: _rule_value(value)}))), "set_char_setting",
                   "setting %s" % key, {"key": key})
 
 
