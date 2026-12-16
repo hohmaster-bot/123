@@ -71,11 +71,11 @@ def _():
             seen(hero(replace(RING, equipped=True)), "r"))
 
 
-@S.case("immaterial", "an immaterial item: at the base whatever its fields say, weight 0, +1 AC, takes 1 slot; not to the bag, not to "
-        "the unload, not worn", (("base", 11, 0, 1), ["base_item_stays"] * 2, ["base_buff_not_equipment"] * 3))
+@S.case("immaterial", "an immaterial item: at the base whatever its fields say, weight 0 (of the thing and of the load), +1 AC, takes 1 slot; not to the bag, not to "
+        "the unload, not worn", (("base", 11, 0, 0, 1), ["base_item_stays"] * 2, ["base_buff_not_equipment"] * 3))
 def _():
     ch = hero(LAB)
-    return (seen(ch, "lab") + (dv.carried_weight_l(ch), gv.view(ch)["base"][0]),
+    return (seen(ch, "lab") + (itm.weight_l(ch.items[0]), dv.carried_weight_l(ch), gv.view(ch)["base"][0]),
             [why(ch, "move_item", iid="lab", place=p) for p in ("bag", "pouch")],
             [why(ch, "equip_item", iid="lab"), why(ch, "equip_hands", iid="lab"), why(ch, "equip_to_slot", iid="lab", slot="fingers")])
 
