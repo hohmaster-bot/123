@@ -98,7 +98,7 @@ S.case("click", "decision 8: a click on '!' opens the text", ["Portrait later"])
 
 def _restart():
     s, w = started("restart")
-    s.settings("note_add", target="rerolls", text="Coin flip")
+    s.settings("note_add", target="favorites", text="Coin flip")
     s2 = Session(os.path.join(TMP, "restart", "characters"), os.path.join(TMP, "restart", "settings"))
     s2.new("Hero2", Character())
     w2 = MainWindow(s2, quiet=True, system_dark=True)
@@ -106,7 +106,7 @@ def _restart():
     return [(m.note["target"], m.toolTip()) for m in w2.note_marks]
 
 
-S.case("restart", "decision 8: the note is back after a restart", [("rerolls", "Coin flip")])(_restart)
+S.case("restart", "decision 8: the note is back after a restart", [("favorites", "Coin flip")])(_restart)
 
 
 def _shots():

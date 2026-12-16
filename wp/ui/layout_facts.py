@@ -49,7 +49,8 @@ def facts(session):
         "rerolls": (sum(a for a, _m in rerolls), sum(m for _a, m in rerolls)), "rerolls_max": sum(m for _a, m in rerolls),
         "balance_max": res["balance"]["max"], "spirit_max": res["spirit"]["max"], "mana_max": res["mana"]["max"],
         "hint": "hint." + HINT if session.hint_visible(HINT) else "",
-        "pools": tuple((name, p["current"], p["max"]) for _pid, name, p, *_rest in res["pools"]),
+        "pools": tuple((name, p["current"], p["max"]) for pid, name, p, *_rest in res["pools"]
+                       if res["pool_info"][pid]["where"] == "resources"),      # package 68: the place of a resource
         "statuses": tuple((s.name, s.active) for s in sorted(ch.statuses, key=lambda s: not s.active)),   # on first
         "favorites": tuple(names.get(i, i) for i in tuple(favs["statuses"]) + tuple(favs["abilities"])),
         "reminders": len(rem["standing"]) + len(rem["notes"]) + len(rem["triggers"]) + len(rem["actives"]),

@@ -35,6 +35,9 @@ class FormDialog(SizedDialog, QDialog):
         super().__init__(win)
         self.win, self.session, self.form, self.oid, self.path = win, win.session, form, oid, path
         self.texts = texts or {}           # {field: {value: shown text}} of the choices (package 42 P3)
+        if form == "pools" and self.session.character is not None:      # package 68: the resources by their names
+            named = {"pool:" + p.pid: p.name for p in self.session.character.pools}
+            self.texts = dict({"source": named, "target": named}, **self.texts)
         tr = win.tr
         self.fields = forms.fields(self.session, form, oid)
         self.widgets = {}

@@ -1,7 +1,8 @@
 """The RESOURCES block of the Classic window (package 33, Phase 5 step 2; UI_WISHES "Classic screen v2" points 3-6).
 
 Top to bottom: HP, balance, spirit, mana (order: data/resources.json), then the class pools (the first three large,
-the rest compact in their own scroll area; app settings pool_order / pools_large). Each row: the label (mana: the
+the rest compact in their own scroll area; app settings pool_order / pools_large), the rerolls and the group "Uchyot"
+(package 68, wp/ui/account_block.py); a pool stands where its data says (the resources view "pool_info": where). Each row: the label (mana: the
 overload chip), the value "cur / max" (over the max in the warning colour, never clamped), the horizontal tube
 (wp/ui/tube.py) and the buttons under it. A click on a tube opens the value EDITOR (a correction: "+N" / "-N" /
 a number -> adjust_value / set_value; HP: a second field = set_temp_hp). The mechanics are buttons: HP Take damage
@@ -19,9 +20,11 @@ from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 from wp.app import number_tips as nt
+from wp.app import pool_texts as pt
 from wp.i18n import i18n
 from wp.i18n import numbers as num
 from wp.theme import qss
+from wp.ui import account_block as ab
 from wp.ui import components as cp
 from wp.ui import dialogs
 from wp.ui import tube_logic as tl
@@ -119,7 +122,7 @@ class Row(QWidget):
             w.clicked.connect(lambda _=False, b=b: block.press(self.rid, b))
             self.button_widgets[b] = w
             self.buttons.addWidget(w)
-        self.custom = {}
+        self.custom, self.actions, self.action_widgets = {}, (), []
         self.buttons.addStretch(1)
         if compact:
             lay.addLayout(self.buttons)
@@ -154,6 +157,27 @@ class Row(QWidget):
                 self.custom[bid] = w
                 self.buttons.insertWidget(self.buttons.count() - 1, w)
             self.custom[bid].setText(label)
+
+    def set_actions(self, pid, acts):
+        """Package 68: one button per action of the resource (two for a both-ways transfer)."""
+        tr = self.block.tr
+        want = ab.directions(acts)
+        names = [pt.label(tr, a, back) for a, back in want]
+        if [b.text() for b in self.action_widgets] != names:
+            for b in self.action_widgets:
+                b.hide()
+                b.setParent(None)
+                b.deleteLater()
+            self.action_widgets = [ab.small_button(self, n, lambda i=i: self._act(pid, i)) for i, n in enumerate(names)]
+            for b in self.action_widgets:
+                self.buttons.insertWidget(self.buttons.count() - 1, b)
+        self.actions = want
+        for b, (a, back) in zip(self.action_widgets, want):
+            b.setToolTip(pt.action_line(tr, a, back))
+
+    def _act(self, pid, i):
+        act, back = self.actions[i]
+        return ab.press_action(self.block, pid, act, back)
 
     def show_data(self, data, tr, overload=0, temp=0, step=0, temp_step=0):
         self.data = dict(data)
@@ -193,13 +217,21 @@ class ResourcesBlock(Block):
         self.compact_scroll.setWidget(self.compact_box)
         self.compact_scroll.setObjectName("compact_pools")
         self.main.addWidget(self.compact_scroll)
+        self.rerolls = ab.RerollRows(self)         # package 68 (Q461): rerolls are resource rows
+        self.main.addWidget(self.rerolls)
         self.main.addStretch(1)
+        self.account = ab.AccountBox(self)
+        self.main.addWidget(self.account)
+        for rid in RES["account"]:
+            self.rows[rid] = Row(self, rid, rid, compact=True)
+            self.account.rows.addWidget(self.rows[rid])
         self.box.addWidget(self.inner, 1)
         self.message = QLabel()
         self.message.setObjectName("message")
         self.message.setWordWrap(True)
         self.box.addWidget(self.message)
-        self.pool_ids = ((), ())
+        self.pool_ids = ((), (), ())
+        self.reroll_data = ()
         self.dialog = None             # the last dialog opened (tests fill it)
         self.colors, self.scale = {}, 1.0
 
@@ -219,6 +251,7 @@ class ResourcesBlock(Block):
         super().refresh(session)
         self.session = session
         self.view = session.view("resources") if session.character is not None else None
+        self.reroll_data = session.view("rerolls") if session.character is not None else ()
         self._show()
 
     def apply_look(self, colors, scale, session):
@@ -230,10 +263,13 @@ class ResourcesBlock(Block):
 
     # ------------------------------------------------------------ pools and the look
     def _pools(self):
-        pools = tuple(self.view.get("pools", ()))
+        info = self.view["pool_info"]
+        every = tuple(self.view.get("pools", ()))
+        pools = tuple(p for p in every if info[p[0]]["where"] == pt.RESOURCES)
+        account = tuple(p for p in every if info[p[0]]["where"] == pt.ACCOUNT)
         s = self.session
         big, small = tl.split_pools(pools, s.setting("pool_order"), s.setting("pools_large"), RES["large_pools"])
-        ids = (tuple(p[0] for p in big), tuple(p[0] for p in small))
+        ids = (tuple(p[0] for p in big), tuple(p[0] for p in small), tuple(p[0] for p in account))
         if ids != self.pool_ids:
             for rid in [r for r in self.rows if r.startswith(POOL + ":")]:
                 self.rows.pop(rid).deleteLater()
@@ -243,9 +279,17 @@ class ResourcesBlock(Block):
             for pid, name, _ in small:
                 self.rows[POOL + ":" + pid] = Row(self, POOL + ":" + pid, POOL, name, compact=True)
                 self.compact.addWidget(self.rows[POOL + ":" + pid])
+            for pid, name, _ in account:
+                self.rows[POOL + ":" + pid] = Row(self, POOL + ":" + pid, POOL, name, compact=True)
+                self.account.rows.addWidget(self.rows[POOL + ":" + pid])
             self.pool_ids = ids
         self.compact_scroll.setVisible(bool(small))
-        return {POOL + ":" + pid: data for pid, _, data in pools}
+        for pid, name, _ in every:         # a renamed resource and its actions (package 68)
+            row = self.rows.get(POOL + ":" + pid)
+            if row is not None:
+                row.name = name
+                row.set_actions(pid, info[pid]["actions"])
+        return {POOL + ":" + pid: data for pid, _, data in pools + account}
 
     def tube_height(self, kind, n_rows):
         """The tube height in px and the mode: resource_size times the scale, shrunk to fit the block when the
@@ -294,7 +338,16 @@ class ResourcesBlock(Block):
                 row.button_widgets[ENERGY_BUTTON].setVisible(energy)
             self._empty_hint(row, data)
             self._tip(row, data, v)
+        self.rerolls.show_rows(self.reroll_data, tr)
+        self.account.show_data(v, tr)
         self.fit_content()
+
+    def fit_content(self):
+        """Package 68: a long name (a reroll, a counter) wraps: the block is as high as its content at this width."""
+        super().fit_content()
+        need = self.layout().totalHeightForWidth(self.width())
+        if need > self.height():
+            self.setFixedHeight(need)
 
     def _tip(self, row, data, v):
         """Package 59 (GP28): the hover of a row: the name, "cur / max", the rule, the sources of the maximum."""
@@ -302,6 +355,8 @@ class ResourcesBlock(Block):
         extra = []
         if row.rid == MANA and v.get(OVERLOAD):
             extra.append(tr("tip.overload", n=int(v[OVERLOAD])))
+        if row.kind == POOL:               # package 68: the source, when it comes back, the actions
+            extra += pt.hover_lines(tr, v["pool_info"][row.rid[len(POOL) + 1:]])
         text = nt.tip(tr, self.session, MAX_OF.get(row.rid, row.rid),
                       num.of(int(data["current"]), int(data["max"])), extra, name=row.label.text())
         for w in (row, row.label, row.value):

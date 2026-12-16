@@ -1,5 +1,5 @@
-"""Package 38 P2 / P3 in the window (offscreen; without PySide6 the suite is SKIPPED, exit 0): the Rerolls block (default
-in the right column under the combat tab: name, source, left / max, Use spends one) and the comfort-per-fight reminder
+"""Package 38 P2 / P3 in the window (offscreen; without PySide6 the suite is SKIPPED, exit 0): the rerolls (package 68:
+a row of the resource column, not a block of their own: name, left / max, the source on hover, Use spends one) and the comfort-per-fight reminder
 (its own button text "Take +N comfort", the button adds the comfort). Shots rerolls_* in the three themes.
 Run: python Wp_claude/tests/ui/test_p38a.py"""
 import os
@@ -57,21 +57,20 @@ def mordon5(tag):
 
 def _block():
     s, w = mordon5("block")
-    b = w.blocks["rerolls"]
+    b = w.blocks["resources"].rerolls
     row = b.widgets[REF]
-    before = row["text"].text(), row["use"].isEnabled(), b.item.get("dock")
+    before = row["text"].text(), row["value"].text(), row["use"].isEnabled(), SOURCE in row["text"].toolTip()
     row["use"].click()
     QAPP.processEvents()
     after = b.widgets[REF]
-    return before, after["text"].text(), after["use"].isEnabled(), s.character.log[-1].command
+    return before, after["value"].text(), after["use"].isEnabled(), s.character.log[-1].command
 
 
-S.case("block", "decision 7: the Rerolls block (right column) lists the Mordon reroll 1 of 1 (long rest) with its "
-       "source (the history ability); Use spends it: 0 of 1, the button off, a journal line",
-       (("%s (%s): 1 of 1, long rest" % (RNAME, SOURCE), True, "right"), "%s (%s): 0 of 1, long rest" % (RNAME, SOURCE),
-        False, "spend_reroll"))(_block)
-S.case("block-empty", "decision 7: a character without rerolls sees the empty text", "No rerolls")(
-    lambda: started("empty")[1].blocks["rerolls"].list.itemAt(0).widget().text())
+S.case("block", "decision 7, package 68: the resource column lists the Mordon reroll 1 / 1, its source (the history "
+       "ability) on hover; Use spends it: 0 / 1, the button off, a journal line",
+       (("Reroll: " + RNAME, "1 / 1", True, True), "0 / 1", False, "spend_reroll"))(_block)
+S.case("block-empty", "package 68 (Q461): a character without rerolls sees no reroll row", True)(
+    lambda: started("empty")[1].blocks["resources"].rerolls.isHidden())
 
 
 def _comfort():
@@ -107,7 +106,7 @@ def _shots():
     return out
 
 
-S.case("shots", "the window with the Rerolls block in the three themes (the owner looks at them)",
+S.case("shots", "the window with the reroll row in the three themes (the owner looks at them)",
        [True, True, True])(_shots)
 
 if __name__ == "__main__":

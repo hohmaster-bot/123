@@ -66,7 +66,7 @@ class SkillsPage(Page):
 class FeatsPage(Page):
     TAB = "feats"
     COLS = ("name", "charges", "cooldown")
-    ACTIONS = ("favorite", "fire", "link", "effects", "choice")
+    ACTIONS = ("favorite", "fire", "link", "effects", "choice", "resource")
     REMOVABLE = True
     EDITABLE = True
 
@@ -77,7 +77,7 @@ class FeatsPage(Page):
 
     def __init__(self, block):
         super().__init__(block)
-        self.condition_boxes = {}
+        self.condition_boxes, self.menu, self.dialog = {}, None, None
         self.holder = QComboBox()          # package 37 (decision 5): the "held by" chooser of the selected feat
         self.links_box = QHBoxLayout()
         self.links_box.addWidget(self.holder, 1)
@@ -125,6 +125,15 @@ class FeatsPage(Page):
         if key == "choice":                # package 51 (G3): the choice window of the ability (a skill, a stat)
             from wp.ui.dialogs import open_choices
             return None if self.block.win is None else open_choices(self.block.win, row[0])
+        if key == "resource":              # package 68: the actions of the resource the ability gives
+            from wp.ui.pool_rows import actions_menu
+            self.menu = actions_menu(self, row[0])
+            if self.menu is None:
+                self.block.message.setText(self._tr("tabs_page.feats.no_resource"))
+                return self.block.message.setVisible(True)
+            if not self.block.win.quiet:
+                self.menu.popup(self.buttons[key].mapToGlobal(self.buttons[key].rect().bottomLeft()))
+            return self.menu
         if key == "effects":               # package 38 P5: the effect editor of the ability
             return self.open_effects("feats", row[0])
         if key == "link":                  # package 37: link the selected ability to the chosen holder ("" = none)

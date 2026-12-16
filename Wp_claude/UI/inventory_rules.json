@@ -42,6 +42,7 @@
   "edit_record": "Изменить запись: почти каждая вкладка. Форма одна, но в режиме редактора на вкладках «Инвентарь» и «Заклинания» видны две кнопки «Изменить» рядом (своя форма и полная).",
   "remove_record": "Удалить запись: почти каждая вкладка. Команда одна.",
   "favorite": "Избранное: звезда статуса, кнопка вкладки «Черты» и звезда в блоке «Избранное».",
+  "pool_action": "Действие ресурса (перелить ману в резервуар посоха и обратно): кнопка под ресурсом и кнопка «Ресурс...» вкладки «Черты». Команда одна.",
   "adjust": "Изменить ресурс: кнопки −1 / +1 под колбой и окно по щелчку на колбу."
  },
  "rules": [
@@ -53,6 +54,10 @@
   ["^block:resources/.*overload_", "combat", "resources", "", "При мане"],
   ["^block:resources/.*Row\\.value$", "rare", "resources", "", "Щелчок по «сейчас / максимум» открывает источники числа"],
   ["^block:resources/comfort/", "rare", "resources", "adjust", "Группа «Учёт» внизу колонки (ответ Q464)"],
+  ["^block:resources/.*RerollRows", "combat", "resources", "", "Переброс: строка колонки (ответ Q461)"],
+  ["^block:resources/.*(counters|AccountBox)", "rare", "resources", "", "Свой счётчик, группа «Учёт» (ответ Q464)"],
+  ["^block:resources/.*action_widgets", "combat", "resources", "pool_action", "Действие ресурса от его источника: перелить, потратить, восстановить (Q467)"],
+  ["^tab:class/.*PoolRows", "rare", "tabs", "", "Ресурс, место которого вкладка «Класс»"],
   ["^block:resources/.*(minus|plus)$", "combat", "resources", "adjust", ""],
   ["^block:resources/.*custom", "combat", "quick", "", "Своя кнопка игрока под ресурсом; станет действием ячейки (10.4)"],
   ["^block:resources/.*hint", "rare", "resources", "", "Разовая подсказка"],
@@ -150,6 +155,8 @@
   ["^menu:character/", "rare", "menu", "", "Меню «Персонаж»"],
   ["^window:AmountDialog", "combat", "actions", "ability_damage", "Окно урона, лечения, урона характеристике: станет окном 10.3"],
   ["^window:EditPopup", "rare", "resources", "adjust", "Исправление числа щелчком по колбе"],
+  ["^popup:resources/", "rare", "resources", "", "Меню своего счётчика, группа «Учёт» (ответ Q464)"],
+  ["^window:CounterDialog", "rare", "resources", "", "Свой счётчик, группа «Учёт» (ответ Q464)"],
   ["^window:ShortRestDialog", "combat", "actions", "", "Короткий отдых"],
   ["^window:(HpRollsDialog|RollDialog)", "rare", "header", "", "Открывается от полоски опыта"],
   ["^window:SourcesDialog/SourcesDialog\\.(add_button|new_name|new_value)", "editor", "editor", "", "В окне источников"],
@@ -213,6 +220,8 @@
   ["^(end_cycle|end_mission|gain_fight_comfort)$", "rare", "actions", ""],
   ["^(cast_spell|resolve_spell_failure|fire_trigger|use_consumable|spend_charge|equip_hands|unequip_hands|move_hand_item)$", "combat", "tabs", "Можно положить в ячейку"],
   ["^(use_active|run_trigger_action)$", "combat", "reminders", "Можно положить в ячейку"],
+  ["^pool_action$", "combat", "resources", "Действие ресурса от его источника"],
+  ["^(add|edit|change|move|remove)_counter$", "rare", "resources", "Свои счётчики игрока, группа «Учёт» (Q464)"],
   ["^(spend_reroll|restore_reroll)$", "combat", "resources", "Перебросы: ресурс колонки (ответ Q461)"],
   ["^(activate_status|remove_status|add_status|apply_status|spell_status|set_status_duration|set_manual_condition)$", "combat", "statuses", ""],
   ["^(delete_status|set_status_favorite|set_status_group|set_status_hidden|set_condition_tag)$", "rare", "statuses", ""],
@@ -238,7 +247,9 @@
  "areas": {
   "menu:bar": "Верхняя строка меню", "menu:character": "Меню «Персонаж»", "menu:view": "Меню «Вид»", "menu:help": "Меню «Справка»", "menu:rules": "Меню «Правила»", "window:CharacterSheet": "Окно «Лист персонажа» (только чтение)",
   "menu:language": "Меню «Вид» → «Язык»", "menu:scale": "Меню «Вид» → «Масштаб»", "block:hint": "Строка первой подсказки",
+  "popup:resources": "Меню своего счётчика",
   "popup:spells": "Всплывающее меню строки заклинания", "question": "Вопросы и сообщения программы", "form": "Формы записей",
+  "window:CounterDialog": "Окно «Свой счётчик»",
   "window:AmountDialog": "Окно числа (урон, лечение, урон характеристике)", "window:EditPopup": "Окно исправления ресурса",
   "window:HpRollsDialog": "Окно «Хиты по уровням»", "window:RollDialog": "Окно повышения уровня", "window:SourcesDialog": "Окно источников числа",
   "window:ChoicesDialog": "Окно «Выбор способностей»", "window:EffectDialog": "Окно эффектов записи", "window:OwnAbilityDialog": "Окно своей способности класса",
@@ -260,7 +271,6 @@
   ["Сохранить лист и заклинания в PDF", "sheet", "Этап 4"],
   ["Фильтр статусов «В бою / Долгие»", "statuses", "Отдельный проход по статусам: вопрос Q457"],
   ["Переключатель «КД | Параметры» на малом окне", "ac", "Этап 4; ширина 1024–1365"],
-  ["Свои счётчики игрока в группе «Учёт»", "resources", "Отдельный пакет логики; на каркасе только пример"],
   ["Меню «Ещё ▾»", "more", "Этап 4"]
  ],
  "questions": ["Q457", "Q467"],
@@ -288,7 +298,6 @@
   "В «Избранном» черта показана служебным именем: `ragmal_stats` вместо «Рагмал: характеристики» (блок берёт имена только у статусов).",
   "На вкладках «Инвентарь» и «Заклинания» в режиме редактора рядом стоят две кнопки «Изменить» с разным действием; на вкладке «Класс» своя кнопка «Изменить» открывает другую форму.",
   "Быстрые кнопки показываются, но создать их из окна нельзя: команды настроек есть, кнопки «добавить» нет (Q467).",
-  "Перелить ману в «Резервуар магии» посоха (команда `transfer_pool_mana`) из окна нельзя. С посохом это важно для Клементин (Q467).",
   "Окно статусов, блок «Статусы» и вкладка «Класс» включают и заканчивают статус своими кнопками, одного общего вида нет."
  ],
  "titles": {"block": "Главное окно: блок «%s»", "tab": "Вкладка «%s»", "purchase": "Окно покупки «%s»", "form": "Форма записи «%s»"},

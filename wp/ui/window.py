@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (QFrame, QHBoxLayout, QLabel, QMainWindow, QMessag
                                QStyle, QStyleOption, QVBoxLayout, QWidget)
 
 from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
+from wp.panels import registry
 from wp.i18n import i18n
 from wp.i18n import numbers as num
 from wp.app import ui_data
@@ -132,7 +133,8 @@ class MainWindow(QMainWindow):
     def _build_regions(self):
         reg = SHELL["regions"]
         self.built = self.panels_signature()
-        items = [i for i in self.session.profile("classic").get("panels", ()) if i.get("visible", True)]
+        items = [i for i in self.session.profile("classic").get("panels", ()) if i.get("visible", True)
+                 and registry.known(i.get("panel", ""))]   # a saved layout may name a block that is gone (package 68)
         by_dock = {}
         for it in sorted(items, key=lambda i: (tuple(i.get("position") or (0, 0))[::-1], i.get("tab_order", 0))):
             by_dock.setdefault(it.get("dock", reg["center"]), []).append(it)

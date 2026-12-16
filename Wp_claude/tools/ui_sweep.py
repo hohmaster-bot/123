@@ -21,6 +21,7 @@ import demo_characters as demo  # noqa: E402
 from wp.app.session import Session  # noqa: E402
 from wp.core.effects import Effect  # noqa: E402
 from wp.core.rerolls import Reroll  # noqa: E402
+from wp.core.resource_types import PoolAction, ResourcePool  # noqa: E402
 from wp.storage import character_io as cio  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
 
@@ -67,6 +68,10 @@ class Sweep(object):
         for kind, eid in (("spells", "haste"), ("feats", "empower_spell")):     # the spell menus need them
             ch = dispatch(ch, "catalog_add", kind=kind, entry=demo.entry(kind, eid)).state
         ch = dispatch(ch, "set_favorite", kind="feat", oid=ch.feats[0].fid, on=True).state
+        # package 68: an own counter, a resource of the Class tab with an exchange
+        ch = dispatch(ch, "add_counter", name="days", value=3, max=9).state
+        pour = PoolAction("pour", kind="transfer", source="mana", target="self", both_ways=True)
+        ch = replace(ch, pools=ch.pools + (ResourcePool("scan_class", "class", 1, 0, where="class_tab", actions=(pour,)),))
         # shown only with such data: a reroll charge and a manual condition box (read by the sweep, never saved)
         st = ch.statuses[0]
         cond = Effect(target="ac", value=1, condition="manual:" + st.name)

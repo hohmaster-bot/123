@@ -54,14 +54,14 @@ def _reroll():
     t.set_cell(r, "charges_current", "2")
     ok = d.save()
     QAPP.processEvents()
-    b = w.blocks["rerolls"]
-    texts = [x["text"].text() for x in b.widgets.values()]
+    b = w.blocks["resources"].rerolls              # package 68: a row of the resource column
+    texts = [x["text"].text() + " " + x["value"].text() for x in b.widgets.values()]
     w.close()
-    return isinstance(d.widgets["triggers"], TableField), ok, len(texts), "Luck" in texts[0], "2 of 2" in texts[0]
+    return isinstance(d.widgets["triggers"], TableField), ok, len(texts), "Luck" in texts[0], "2 / 2" in texts[0]
 
 
-S.case("reroll", "the Feats form: Triggers and Rerolls are tables; a reroll row Luck 2 / 2 -> one row in the Rerolls "
-       "block", (True, True, 1, True, True))(_reroll)
+S.case("reroll", "the Feats form: Triggers and Rerolls are tables; a reroll row Luck 2 / 2 -> one reroll row of the "
+       "resource column (package 68)", (True, True, 1, True, True))(_reroll)
 
 
 def _bad():

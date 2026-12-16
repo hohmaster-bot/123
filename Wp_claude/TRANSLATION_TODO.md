@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2103)
+## Лишние ключи (нигде не нужны) (2169)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -44,6 +44,28 @@
 - `ac_variant.melee_parry`
 - `ac_variant.ranged`
 - `ac_variant.with_dex`
+- `account.add`
+- `account.add_hint`
+- `account.attention`
+- `account.attention_hint`
+- `account.attention_name`
+- `account.counter`
+- `account.counter_hint`
+- `account.counter_max`
+- `account.counter_name`
+- `account.counter_title`
+- `account.counter_value`
+- `account.delete`
+- `account.down`
+- `account.edit`
+- `account.more`
+- `account.more_hint`
+- `account.no_max`
+- `account.pool`
+- `account.title`
+- `account.training`
+- `account.training_hint`
+- `account.up`
 - `actives.ask.fail_margin`
 - `actives.ask.vuln_bonus`
 - `actives.ask.vulnerabilities`
@@ -202,10 +224,13 @@
 - `choice.kind.buff`
 - `choice.kind.debuff`
 - `choice.kind.misc`
+- `choice.kind.restore`
 - `choice.kind.shield`
 - `choice.kind.skill`
+- `choice.kind.spend`
 - `choice.kind.stat`
 - `choice.kind.timer`
+- `choice.kind.transfer`
 - `choice.kind.weapon`
 - `choice.origin_kind.class`
 - `choice.origin_kind.item`
@@ -216,10 +241,15 @@
 - `choice.pack_kind.class_option`
 - `choice.pack_kind.class_prof`
 - `choice.pack_kind.race`
+- `choice.restore.combat_start`
+- `choice.restore.long_rest`
+- `choice.restore.manual`
+- `choice.restore.short_rest`
 - `choice.size.large`
 - `choice.size.medium`
 - `choice.size.small`
 - `choice.source.professionalism`
+- `choice.source.self`
 - `choice.source.training`
 - `choice.spell_failure_mode.`
 - `choice.spell_failure_mode.cancel`
@@ -230,11 +260,16 @@
 - `choice.stat.int`
 - `choice.stat.str`
 - `choice.stat.wis`
+- `choice.target.self`
 - `choice.tier.advanced`
 - `choice.tier.companion`
 - `choice.tier.normal`
 - `choice.tier.simple`
 - `choice.tier.specialized`
+- `choice.where.account`
+- `choice.where.class_tab`
+- `choice.where.reminder`
+- `choice.where.resources`
 - `choices.kind.skill`
 - `choices.kind.stat`
 - `choices.none`
@@ -459,6 +494,7 @@
 - `form.field.ability_damage`
 - `form.field.ability_permanent`
 - `form.field.action`
+- `form.field.actions`
 - `form.field.aftermath`
 - `form.field.aftermath_ask`
 - `form.field.aftermath_n`
@@ -470,6 +506,7 @@
 - `form.field.armor_type`
 - `form.field.attention`
 - `form.field.bab`
+- `form.field.back_name`
 - `form.field.balance_bonus`
 - `form.field.base`
 - `form.field.base_buff`
@@ -477,6 +514,7 @@
 - `form.field.base_slots`
 - `form.field.base_speed`
 - `form.field.book`
+- `form.field.both_ways`
 - `form.field.bp_bonus`
 - `form.field.brand`
 - `form.field.caster`
@@ -557,6 +595,7 @@
 - `form.field.notes`
 - `form.field.on_use_status`
 - `form.field.one_shot`
+- `form.field.order`
 - `form.field.ov`
 - `form.field.own_source`
 - `form.field.parents`
@@ -564,6 +603,7 @@
 - `form.field.per_tick_dice`
 - `form.field.per_tick_hp`
 - `form.field.permanent`
+- `form.field.pools`
 - `form.field.primary`
 - `form.field.principle`
 - `form.field.projects`
@@ -572,10 +612,12 @@
 - `form.field.quantity`
 - `form.field.range`
 - `form.field.ranks`
+- `form.field.ratio`
 - `form.field.reactions`
 - `form.field.recharge`
 - `form.field.ref`
 - `form.field.refresh_on_reuse`
+- `form.field.remind`
 - `form.field.required_feat`
 - `form.field.required_tags`
 - `form.field.requirements`
@@ -598,6 +640,7 @@
 - `form.field.source`
 - `form.field.spid`
 - `form.field.sr`
+- `form.field.start`
 - `form.field.stat`
 - `form.field.status`
 - `form.field.status_block`
@@ -620,6 +663,7 @@
 - `form.field.usage.cooldown_rounds`
 - `form.field.usage.recharge`
 - `form.field.weight_l`
+- `form.field.where`
 - `form.field.will`
 - `form.field.xp_add`
 - `form.name_needed`
@@ -693,6 +737,7 @@
 - `journal.cmd.activate_item`
 - `journal.cmd.activate_status`
 - `journal.cmd.add_attack`
+- `journal.cmd.add_counter`
 - `journal.cmd.add_drive`
 - `journal.cmd.add_entry`
 - `journal.cmd.add_experience`
@@ -733,6 +778,7 @@
 - `journal.cmd.cast_spell`
 - `journal.cmd.catalog_add`
 - `journal.cmd.catalog_buy`
+- `journal.cmd.change_counter`
 - `journal.cmd.change_lens`
 - `journal.cmd.convert_attention`
 - `journal.cmd.create_creature`
@@ -747,6 +793,7 @@
 - `journal.cmd.drive_buy_down`
 - `journal.cmd.drive_buy_up`
 - `journal.cmd.edit_ability`
+- `journal.cmd.edit_counter`
 - `journal.cmd.edit_creature`
 - `journal.cmd.edit_drive`
 - `journal.cmd.edit_entry`
@@ -776,15 +823,18 @@
 - `journal.cmd.long_rest`
 - `journal.cmd.long_rest_end_combat`
 - `journal.cmd.make_language_native`
+- `journal.cmd.move_counter`
 - `journal.cmd.move_hand_item`
 - `journal.cmd.move_item`
 - `journal.cmd.pack_add`
 - `journal.cmd.pack_buy`
 - `journal.cmd.pay_hp_cost`
+- `journal.cmd.pool_action`
 - `journal.cmd.promote_skill`
 - `journal.cmd.raise_heal_rating`
 - `journal.cmd.redo`
 - `journal.cmd.remove_attack`
+- `journal.cmd.remove_counter`
 - `journal.cmd.remove_creature`
 - `journal.cmd.remove_drive`
 - `journal.cmd.remove_entry`
@@ -1253,6 +1303,18 @@
 - `param.initiative`
 - `param.ref`
 - `param.will`
+- `pool.by_hand`
+- `pool.from`
+- `pool.restore.combat_start`
+- `pool.restore.long_rest`
+- `pool.restore.manual`
+- `pool.restore.short_rest`
+- `pool_action.both`
+- `pool_action.cost`
+- `pool_action.line`
+- `pool_action.restore`
+- `pool_action.spend`
+- `pool_action.transfer`
 - `pressure.ask`
 - `pressure.line`
 - `pressure.minus`
@@ -1329,16 +1391,18 @@
 - `records_dialog.title`
 - `reminder.bleeding_x2`
 - `reminder.not_backed`
+- `reminder.pool`
+- `reminder.pool_count`
 - `reminders.dismiss`
 - `reminders.empty`
-- `rerolls.empty`
+- `rerolls.resource`
 - `rerolls.restore`
-- `rerolls.row`
 - `rerolls.rule.combat_end`
 - `rerolls.rule.combat_start`
 - `rerolls.rule.long_rest`
 - `rerolls.rule.manual`
 - `rerolls.rule.short_rest`
+- `rerolls.tip`
 - `rerolls.use`
 - `resource.energy`
 - `resource.pool`
@@ -1883,6 +1947,8 @@
 - `tabs_page.feats.favorite`
 - `tabs_page.feats.fire`
 - `tabs_page.feats.link`
+- `tabs_page.feats.no_resource`
+- `tabs_page.feats.resource`
 - `tabs_page.feats.summary`
 - `tabs_page.injuries.drain_none`
 - `tabs_page.injuries.drain_remove`

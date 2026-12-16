@@ -457,28 +457,64 @@
    "note": ""
   },
   {
-   "id": "block:rerolls/RerollsBlock.widgets.*.restore",
-   "area": "block:rerolls",
-   "label": "Вернуть",
+   "id": "block:resources/AccountBox.add",
+   "area": "block:resources",
+   "label": "Добавить счётчик",
    "kind": "button",
-   "owner": "RerollsBlock",
-   "file": "wp/ui/reroll_block.py",
-   "frequency": "combat",
+   "owner": "AccountBox",
+   "file": "wp/ui/account_block.py",
+   "frequency": "rare",
    "target": "resources",
    "duplicate": "",
-   "note": "Обычный ресурс колонки, виден, когда перебросы есть (ответ Q461)"
+   "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
   },
   {
-   "id": "block:rerolls/RerollsBlock.widgets.*.use",
-   "area": "block:rerolls",
-   "label": "Использовать",
+   "id": "block:resources/AccountBox.counters.days.minus",
+   "area": "block:resources",
+   "label": "−1",
    "kind": "button",
-   "owner": "RerollsBlock",
-   "file": "wp/ui/reroll_block.py",
-   "frequency": "combat",
+   "owner": "AccountBox",
+   "file": "wp/ui/account_block.py",
+   "frequency": "rare",
    "target": "resources",
    "duplicate": "",
-   "note": "Обычный ресурс колонки, виден, когда перебросы есть (ответ Q461)"
+   "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "block:resources/AccountBox.counters.days.more",
+   "area": "block:resources",
+   "label": "Ещё",
+   "kind": "button",
+   "owner": "AccountBox",
+   "file": "wp/ui/account_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "block:resources/AccountBox.counters.days.plus",
+   "area": "block:resources",
+   "label": "+1",
+   "kind": "button",
+   "owner": "AccountBox",
+   "file": "wp/ui/account_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "block:resources/AccountBox.counters.days.text",
+   "area": "block:resources",
+   "label": "days (N / N)",
+   "kind": "click",
+   "owner": "AccountBox",
+   "file": "wp/ui/account_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
   },
   {
    "id": "block:resources/MainWindow.note_marks.*",
@@ -491,6 +527,30 @@
    "target": "resources",
    "duplicate": "adjust",
    "note": "Исправление числа"
+  },
+  {
+   "id": "block:resources/RerollRows.widgets.*.restore",
+   "area": "block:resources",
+   "label": "Вернуть",
+   "kind": "button",
+   "owner": "RerollRows",
+   "file": "wp/ui/account_block.py",
+   "frequency": "combat",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Переброс: строка колонки (ответ Q461)"
+  },
+  {
+   "id": "block:resources/RerollRows.widgets.*.use",
+   "area": "block:resources",
+   "label": "Использовать",
+   "kind": "button",
+   "owner": "RerollRows",
+   "file": "wp/ui/account_block.py",
+   "frequency": "combat",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Переброс: строка колонки (ответ Q461)"
   },
   {
    "id": "block:resources/balance/Row.button_widgets.damage_to_balance",
@@ -575,18 +635,6 @@
    "target": "resources",
    "duplicate": "adjust",
    "note": "Группа «Учёт» внизу колонки (ответ Q464)"
-  },
-  {
-   "id": "block:resources/comfort/Row.value",
-   "area": "block:resources",
-   "label": "N / N",
-   "kind": "click",
-   "owner": "Row",
-   "file": "wp/ui/resources_block.py",
-   "frequency": "rare",
-   "target": "resources",
-   "duplicate": "",
-   "note": "Щелчок по «сейчас / максимум» открывает источники числа"
   },
   {
    "id": "block:resources/hp/Row.button_widgets.heal",
@@ -719,6 +767,18 @@
    "target": "resources",
    "duplicate": "",
    "note": "Щелчок по «сейчас / максимум» открывает источники числа"
+  },
+  {
+   "id": "block:resources/pool/Row.action_widgets.*",
+   "area": "block:resources",
+   "label": "Влить ману",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resources_block.py",
+   "frequency": "combat",
+   "target": "resources",
+   "duplicate": "pool_action",
+   "note": "Действие ресурса от его источника: перелить, потратить, восстановить (Q467)"
   },
   {
    "id": "block:resources/pool/Row.button_widgets.minus",
@@ -1669,6 +1729,54 @@
    "note": ""
   },
   {
+   "id": "popup:resources/Выше",
+   "area": "popup:resources",
+   "label": "Выше",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Меню своего счётчика, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "popup:resources/Изменить...",
+   "area": "popup:resources",
+   "label": "Изменить...",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Меню своего счётчика, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "popup:resources/Ниже",
+   "area": "popup:resources",
+   "label": "Ниже",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Меню своего счётчика, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "popup:resources/Удалить",
+   "area": "popup:resources",
+   "label": "Удалить",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Меню своего счётчика, группа «Учёт» (ответ Q464)"
+  },
+  {
    "id": "popup:spells/*",
    "area": "popup:spells",
    "label": "Усилить заклинание (N круг)",
@@ -1713,6 +1821,18 @@
    "file": "wp/app/session.py",
    "frequency": "combat",
    "target": "actions",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/app/views.py:resources:info",
+   "area": "question",
+   "label": "",
+   "kind": "info",
+   "owner": "resources",
+   "file": "wp/app/views.py",
+   "frequency": "rare",
+   "target": "tabs",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -2257,6 +2377,54 @@
    "note": ""
   },
   {
+   "id": "tab:class/PoolRows.rows.*.action:0",
+   "area": "tab:class",
+   "label": "Мана → class",
+   "kind": "button",
+   "owner": "PoolRows",
+   "file": "wp/ui/pool_rows.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Ресурс, место которого вкладка «Класс»"
+  },
+  {
+   "id": "tab:class/PoolRows.rows.*.action:1",
+   "area": "tab:class",
+   "label": "class → Мана",
+   "kind": "button",
+   "owner": "PoolRows",
+   "file": "wp/ui/pool_rows.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Ресурс, место которого вкладка «Класс»"
+  },
+  {
+   "id": "tab:class/PoolRows.rows.*.minus",
+   "area": "tab:class",
+   "label": "−1",
+   "kind": "button",
+   "owner": "PoolRows",
+   "file": "wp/ui/pool_rows.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Ресурс, место которого вкладка «Класс»"
+  },
+  {
+   "id": "tab:class/PoolRows.rows.*.plus",
+   "area": "tab:class",
+   "label": "+1",
+   "kind": "button",
+   "owner": "PoolRows",
+   "file": "wp/ui/pool_rows.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Ресурс, место которого вкладка «Класс»"
+  },
+  {
    "id": "tab:combat/AttackList.widgets.*.button",
    "area": "tab:combat",
    "label": "Безоружный N",
@@ -2639,6 +2807,18 @@
    "target": "editor",
    "duplicate": "remove_record",
    "note": "На своей вкладке"
+  },
+  {
+   "id": "tab:feats/FeatsPage.buttons.resource",
+   "area": "tab:feats",
+   "label": "Ресурс...",
+   "kind": "button",
+   "owner": "FeatsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
   },
   {
    "id": "tab:feats/FeatsPage.holder",
@@ -4081,6 +4261,66 @@
    "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
   },
   {
+   "id": "window:CounterDialog/CounterDialog.button[ОК]",
+   "area": "window:CounterDialog",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "CounterDialog",
+   "file": "wp/ui/account_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "window:CounterDialog/CounterDialog.button[Отмена]",
+   "area": "window:CounterDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "CounterDialog",
+   "file": "wp/ui/account_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "window:CounterDialog/CounterDialog.most",
+   "area": "window:CounterDialog",
+   "label": "Максимум",
+   "kind": "text",
+   "owner": "CounterDialog",
+   "file": "wp/ui/account_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "window:CounterDialog/CounterDialog.name",
+   "area": "window:CounterDialog",
+   "label": "Название",
+   "kind": "text",
+   "owner": "CounterDialog",
+   "file": "wp/ui/account_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "window:CounterDialog/CounterDialog.value",
+   "area": "window:CounterDialog",
+   "label": "Число",
+   "kind": "number",
+   "owner": "CounterDialog",
+   "file": "wp/ui/account_block.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "",
+   "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
+  },
+  {
    "id": "window:EditPopup/EditPopup.button[ОК]",
    "area": "window:EditPopup",
    "label": "ОК",
@@ -4597,6 +4837,54 @@
    "note": "Форма записи"
   },
   {
+   "id": "window:FormDialog:pools/TableField.add_button",
+   "area": "window:FormDialog:pools",
+   "label": "+ строка",
+   "kind": "button",
+   "owner": "TableField",
+   "file": "wp/ui/form_table.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:pools/TableField.list[*]",
+   "area": "window:FormDialog:pools",
+   "label": "потратить / восстановить / перелить",
+   "kind": "list",
+   "owner": "TableField",
+   "file": "wp/ui/form_table.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:pools/TableField.remove_button",
+   "area": "window:FormDialog:pools",
+   "label": "- строка",
+   "kind": "button",
+   "owner": "TableField",
+   "file": "wp/ui/form_table.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:pools/TableField.table",
+   "area": "window:FormDialog:pools",
+   "label": "Название, Вид, Число, Источник, Цель, Курс, В обе стороны, О",
+   "kind": "table",
+   "owner": "TableField",
+   "file": "wp/ui/form_table.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
    "id": "window:FormDialog:sheet/FormDialog.cancel_button",
    "area": "window:FormDialog:sheet",
    "label": "Отмена",
@@ -4719,7 +5007,7 @@
   {
    "id": "window:FormDialog:statuses/TableField.list[*]",
    "area": "window:FormDialog:statuses",
-   "label": "temp_hp / hp / mana",
+   "label": "Временные ХП / ХП / Мана",
    "kind": "list",
    "owner": "TableField",
    "file": "wp/ui/form_table.py",
@@ -6884,6 +7172,15 @@
    "note": "Пулы, атаки, приёмы"
   },
   {
+   "id": "add_counter",
+   "files": [
+    "wp/ui/account_block.py"
+   ],
+   "frequency": "rare",
+   "target": "resources",
+   "note": "Свои счётчики игрока, группа «Учёт» (Q464)"
+  },
+  {
    "id": "add_drive",
    "files": [
     "wp/ui/tab_pages.py"
@@ -7007,6 +7304,7 @@
   {
    "id": "adjust_value",
    "files": [
+    "wp/ui/pool_rows.py",
     "wp/ui/resources_block.py",
     "wp/ui/tube_logic.py",
     "wp/ui/data/demo.json"
@@ -7240,6 +7538,15 @@
    "note": "Каталог"
   },
   {
+   "id": "change_counter",
+   "files": [
+    "wp/ui/account_block.py"
+   ],
+   "frequency": "rare",
+   "target": "resources",
+   "note": "Свои счётчики игрока, группа «Учёт» (Q464)"
+  },
+  {
    "id": "change_lens",
    "files": [],
    "frequency": "rare",
@@ -7355,6 +7662,15 @@
    "frequency": "editor",
    "target": "editor",
    "note": "Числа листа"
+  },
+  {
+   "id": "edit_counter",
+   "files": [
+    "wp/ui/account_block.py"
+   ],
+   "frequency": "rare",
+   "target": "resources",
+   "note": "Свои счётчики игрока, группа «Учёт» (Q464)"
   },
   {
    "id": "edit_creature",
@@ -7600,6 +7916,15 @@
    "note": "Тренировка и внимание"
   },
   {
+   "id": "move_counter",
+   "files": [
+    "wp/ui/account_block.py"
+   ],
+   "frequency": "rare",
+   "target": "resources",
+   "note": "Свои счётчики игрока, группа «Учёт» (Q464)"
+  },
+  {
    "id": "move_hand_item",
    "files": [],
    "frequency": "combat",
@@ -7637,6 +7962,17 @@
    "note": "Ресурсы"
   },
   {
+   "id": "pool_action",
+   "files": [
+    "wp/ui/account_block.py",
+    "wp/app/form_tables.py",
+    "wp/app/data/forms.json"
+   ],
+   "frequency": "combat",
+   "target": "resources",
+   "note": "Действие ресурса от его источника"
+  },
+  {
    "id": "promote_skill",
    "files": [
     "wp/app/data/purchases.json"
@@ -7662,6 +7998,15 @@
    "frequency": "editor",
    "target": "editor",
    "note": "Пулы, атаки, приёмы"
+  },
+  {
+   "id": "remove_counter",
+   "files": [
+    "wp/ui/account_block.py"
+   ],
+   "frequency": "rare",
+   "target": "resources",
+   "note": "Свои счётчики игрока, группа «Учёт» (Q464)"
   },
   {
    "id": "remove_creature",
@@ -7834,10 +8179,11 @@
   {
    "id": "restore",
    "files": [
-    "wp/ui/reroll_block.py",
+    "wp/ui/account_block.py",
     "wp/ui/resources_block.py",
     "wp/ui/tab_abilities.py",
     "wp/app/ability_hits.py",
+    "wp/app/pool_texts.py",
     "wp/app/data/forms.json"
    ],
    "frequency": "combat",
@@ -7902,7 +8248,7 @@
   {
    "id": "restore_reroll",
    "files": [
-    "wp/ui/reroll_block.py"
+    "wp/ui/account_block.py"
    ],
    "frequency": "combat",
    "target": "resources",
@@ -8163,8 +8509,7 @@
    "id": "set_negative_state",
    "files": [
     "wp/ui/combat_defense.py",
-    "wp/app/negative_ask.py",
-    "wp/app/session.py"
+    "wp/app/negative_ask.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -8428,7 +8773,7 @@
   {
    "id": "spend_reroll",
    "files": [
-    "wp/ui/reroll_block.py"
+    "wp/ui/account_block.py"
    ],
    "frequency": "combat",
    "target": "resources",
@@ -8553,6 +8898,7 @@
   "window:ChoicesDialog",
   "window:CircleDialog",
   "window:ClassMagicDialog",
+  "window:CounterDialog",
   "window:EditPopup",
   "window:EffectDialog",
   "window:FormDialog:catalog:*",

@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout
 
 from wp.app import gear_data as cc
 from wp.ui import gear_logic as gl
+from wp.ui.pool_rows import PoolRows
 from wp.ui.tab_pages import Page
 
 CHARGES_MAX = 1000                     # the spin box range (an input limit, not a rule)
@@ -179,6 +180,7 @@ class ClassPage(Page):
     TAB = "class"
     COLS = ("name", "mode", "charges")
     ACTIONS = ("add_own", "own_edit", "effects", "class_magic", "own_class", "toggle", "status_edit")
+    pools, dialog = None, None             # package 68: the PoolRows and its last dialog
 
     def show_data(self, tr, s):
         self.summary.setText("\n".join(class_lines(tr, s)))
@@ -191,6 +193,10 @@ class ClassPage(Page):
                          for f in own])
         for r, f in enumerate(own):
             self.table.item(r, 0).setToolTip(f.text)
+        if self.pools is None:                    # package 68: the resources whose place is this tab
+            self.pools = PoolRows(self)
+            self.layout().insertWidget(1, self.pools)
+        self.pools.show_rows(tr, s)
         self.buttons["add_own"].setEnabled(True)
         self.buttons["class_magic"].setEnabled(cc.class_magic(s) is not None)      # package 54
         self.buttons["own_class"].setEnabled(True)

@@ -185,9 +185,9 @@ def _style():
     return before, (t.bar_height, t.height(), t.maximumWidth(), t.current, t.style_name)
 
 
-S.case("r-style", "UI_WISHES 3: glass -> flat keeps the size and the value (HP tube 20 px high in a hit "
+S.case("r-style", "UI_WISHES 3: glass -> flat keeps the size and the value (HP tube 21 px high: package 68, the comfort left the large rows; before 20 in a hit "
        "area of 24 (package 67: the auto-switch stops 4 px below the hit area); width 240)",
-       ((20, 24, 240, 11, "glass"), (20, 24, 240, 11, "flat")))(_style)
+       ((21, 24, 240, 11, "glass"), (21, 24, 240, 11, "flat")))(_style)
 
 
 def _autoswitch():

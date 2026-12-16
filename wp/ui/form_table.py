@@ -11,6 +11,9 @@ from wp.app import form_tables, forms
 from wp.ui import components as cp
 
 
+YES_NO = (("", "journal.no"), ("1", "journal.yes"))     # the stored texts of a yes / no cell (wp/app/forms.py)
+
+
 class TableField(QWidget):
     changed = Signal()                 # a row added / removed or a cell changed (the purchase dialog re-runs its offer)
 
@@ -19,6 +22,7 @@ class TableField(QWidget):
         self.texts = texts or {}           # {column: {value: shown text}} (package 42 P3: skill / spell names)
         self.field = field
         self.ids = []
+        self.tr_text = tr
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         self.table = QTableWidget(0, len(field.columns))
@@ -40,6 +44,13 @@ class TableField(QWidget):
         for row in forms.text(field):
             self.add_row(row)
 
+    def choice(self, key, value):
+        """A choice in words: choice.<column>.<value>, then the name of a resource, else as it is."""
+        for k in ("choice.%s.%s" % (key, value), "resource.%s" % value) if value else ():
+            if self.tr_text(k) != k:
+                return self.tr_text(k)
+        return value
+
     def add_row(self, row=None):
         row = row or form_tables.default_row(self.field)
         r = self.table.rowCount()
@@ -47,10 +58,14 @@ class TableField(QWidget):
         self.ids.append(row.get(form_tables.ID, ""))
         for c, col in enumerate(self.field.columns):
             value = row.get(col.key, "")
-            if col.choices is not None:
+            if col.choices is not None or col.kind == forms.BOOL:
                 w = QComboBox()
-                for ch in col.choices:
-                    w.addItem(self.texts.get(col.key, {}).get(ch, ch) or "-", ch)
+                if col.kind == forms.BOOL:
+                    value = YES_NO[bool(value)][0]
+                for ch, word in YES_NO if col.kind == forms.BOOL else ():      # package 68: a yes / no column is a choice
+                    w.addItem(self.tr_text(word), ch)
+                for ch in col.choices or ():
+                    w.addItem(self.texts.get(col.key, {}).get(ch) or self.choice(col.key, ch) or "-", ch)
                 i = w.findData(value)
                 if i < 0 and value:
                     w.addItem(value, value)
