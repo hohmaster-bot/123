@@ -24,6 +24,7 @@ from wp.model import active_list as al  # noqa: E402
 from wp.model import attack_view as av  # noqa: E402
 from wp.model import container_view as cv  # noqa: E402
 from wp.model import derived_view as dv  # noqa: E402
+from wp.model import items as itm  # noqa: E402
 from wp.model import maneuver_view as mv  # noqa: E402
 from wp.model import pool_view as pv  # noqa: E402
 from wp.model import spell_view as sv  # noqa: E402
@@ -181,9 +182,11 @@ def invariants(before, after, result, cmd):
     # heal-type commands never raise HP above max
     if cmd in ("restore", "tick", "short_rest", "long_rest") and before.hp_current <= dv.hp_max(before):
         need(ch.hp_current <= dv.hp_max(ch), "gameplay restore above max HP")
-    # weight: unit weight * quantity of carried items, the bag skipped while ignored
-    exp = sum(it.weight_l * it.quantity for it in ch.items if it.carried
+    # weight: unit weight * quantity of the items not at the base (a used up one weighs 0), the bag skipped while ignored;
+    # package 69: plus pieces of food * the weight of one, in the bag too
+    exp = sum(it.weight_l * it.quantity for it in ch.items if not itm.at_base(it) and not itm.spent(it)
               and not (ch.ignore_bag_weight and dv.in_bag(it)))
+    exp += 0 if ch.ignore_bag_weight else ch.food_count * ch.food_weight_l
     need(dv.carried_weight_l(ch) == exp, "carried weight != sum of items")
     # save / load
     try:

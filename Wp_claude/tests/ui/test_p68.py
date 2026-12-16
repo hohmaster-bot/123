@@ -116,7 +116,7 @@ def _account():
 
 S.case("account", "part B (Q464): comfort, training, attention and a resource with the place account stand in the group "
        "under the combat resources; no own counter -> nothing more",
-       (["balance", "hp", "mana", "pool:ki", "spirit"], ["comfort", "pool:fame"], ["Training: 70", "Attention (AP): 3"], 0,
+       (["balance", "hp", "mana", "pool:ki", "spirit"], ["comfort", "pool:fame"], ["Training: 70", "Attention: 3"], 0,
         "Account"))(_account)
 
 

@@ -338,6 +338,7 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `shoulders`: str
   - `worship_item`: str
 - `gear`: map
+  - `auto_delete`: frozenset
   - `bag_dropped`: bool
   - `base`: tuple[bool|int]
   - `base_items`: frozenset

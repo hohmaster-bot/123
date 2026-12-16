@@ -82,6 +82,7 @@ def view(ch):
     return {"places": {it.iid: place(it) for it in ch.items},
             "base_items": frozenset(it.iid for it in ch.items if itm.base_item(it)),
             "charges": {it.iid: itm.charges_of(it) for it in ch.items},
+            "auto_delete": frozenset(it.iid for it in ch.items if it.delete_when_empty),
             "weights": {it.iid: itm.weight_l(it) for it in ch.items},
             "spent": frozenset(it.iid for it in ch.items if itm.spent(it)),
             "slots": {it.iid: itm.slot_of(it) for it in ch.items},

@@ -35,7 +35,7 @@ class PouchPage(GearPage):
                 continue
             cell = self.table.item(r, col)
             cell.setFlags(cell.flags() | Qt.ItemIsUserCheckable)
-            cell.setCheckState(Qt.Checked if self.item_of(iid).delete_when_empty else Qt.Unchecked)
+            cell.setCheckState(Qt.Checked if iid in gear["auto_delete"] else Qt.Unchecked)
             cell.setToolTip(tr("gear.delete_empty_hint"))
         self._filling = False
 
