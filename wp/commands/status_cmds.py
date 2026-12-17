@@ -17,6 +17,7 @@ Everything else (on / off, end, change the rounds, delete) is the status contain
 """
 from dataclasses import replace
 
+from wp.commands import changes
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import effects as ef
 from wp.model import spell_blocks
@@ -130,7 +131,8 @@ def apply_status(ch, entry=None, ticks=None, timer=False, source="", end=""):
     if source.startswith(SPELL):           # package 58: the status of a spell (an ally's spell of the catalog)
         st, n = long_rule(st, n if n is not None else (st.full_ticks if st.duration == ef.TICKS else None))
     new, sid = _put_on(ch, st, n, bool(end) or n is not None)
-    return commit(new, "apply_status", "%s on (%s)" % (st.name, "timer" if timer else "status"), {"sid": sid})
+    return commit(new, "apply_status", "%s on (%s)" % (st.name, "timer" if timer else "status"),
+                  dict(changes.info(ch, new, st.one_shot), sid=sid))
 
 
 def block_row(ch, spid, index):

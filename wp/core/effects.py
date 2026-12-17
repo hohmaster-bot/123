@@ -121,8 +121,9 @@ class Effect:
 
 @dataclass(frozen=True)
 class OneShot:
-    resource: str          # e.g. TEMP_HP
-    amount: int
+    resource: str = "hp"   # any target of wp/commands/changes.py (hp, temp_hp, ot, pool:<id>, damage:str ...)
+    amount: int = 0        # up or down (package 73)
+    dice: str = ""         # package 73: "1d8" = the player rolls and types the number (added to amount; "-1d8" = minus)
 
 
 @dataclass(frozen=True)
@@ -291,7 +292,7 @@ def apply_temp_hp(current_temp, amount, stacks):
 def apply_one_shot(status, temp_hp):
     """Apply the one-shot part. Returns new temp HP (other resources: caller)."""
     for o in status.one_shot:
-        if o.resource == TEMP_HP:
+        if o.resource == TEMP_HP and o.amount >= 0 and not o.dice.strip():   # package 73: the rest = commands/changes.py
             temp_hp = apply_temp_hp(temp_hp, o.amount, status.temp_hp_stacks)
     return temp_hp
 

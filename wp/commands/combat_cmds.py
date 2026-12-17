@@ -1,6 +1,7 @@
 """Combat commands: damage_to_balance, cast_spell, add_status, tick (a hit: hit_cmds.py)."""
 from dataclasses import replace
 
+from wp.commands import changes
 from wp.commands.base import CommandError, command, commit
 from wp.core import damage as dm
 from wp.core import effects as ef
@@ -246,7 +247,7 @@ def _start(ch, st, ticks=None):
     started = ef.activate(st, ticks, cost)
     if started.duration == ef.TICKS and started.remaining <= 0:
         raise CommandError("status %s lasts N ticks: give the number of ticks (> 0)" % st.name, "status_lasts_n_ticks", values=(st.name,))
-    ch = rst.one_shot(ch, started)             # one-shot resources at activation (package 14 F)
+    ch = changes.run(ch, started.one_shot, "status:" + started.sid, True)[0]      # the one-time part (packages 14 F, 73)
     if ef.holds_temp_hp(started):
         before = dv.temp_hp_total(ch)
         gained = ef.apply_one_shot(started, before) - before
@@ -262,7 +263,7 @@ def _refresh(ch, st, ticks=None):
     if not ef.can_activate(st):
         raise CommandError("no charges left: %s" % st.name, "no_charges_left", values=(st.name,))
     again = ef.activate(replace(st, active=False), ticks)
-    ch = rst.one_shot(ch, again)
+    ch = changes.run(ch, again.one_shot, "status:" + again.sid, True)[0]
     if ef.holds_temp_hp(again):
         before = dv.temp_hp_total(ch)
         gained = ef.apply_one_shot(replace(again, temp_hp_stacks=False), before) - before
@@ -315,7 +316,8 @@ def activate_status(ch, sid="", ticks=None):
     """Start an inactive status: one charge is spent (if it has charges) and it runs its full duration."""
     st = _find(ch, sid)
     ch2, started = _start(ch, st, ticks)
-    return commit(_put_status(ch2, started), "activate_status", "status %s active" % st.name)
+    return commit(_put_status(ch2, started), "activate_status", "status %s active" % st.name,
+                  changes.info(ch, ch2, st.one_shot))
 
 
 @command

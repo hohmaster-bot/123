@@ -22,7 +22,7 @@ LATIN = re.compile(r"[A-Za-z][A-Za-z0-9_.]*")
 # Latin words a Russian text may hold, with the reason
 ALLOWED_LATIN = {
     "L": "the weight unit of RULES (gear.md)", "N": "a number in a formula text", "X": "a number in a formula text",
-    "d": "dice (d{die})", "d4": "dice", "d6": "dice", "d12": "dice", "d20": "dice", "d100": "dice",
+    "d": "dice (d{die})", "d4": "dice", "d6": "dice", "d8": "dice", "d12": "dice", "d20": "dice", "d100": "dice",
     "x": "a skill family mark", "x2": "crit multiplier", "x3": "crit multiplier",
     "I": "roman number of a skill tier", "II": "roman number", "III": "roman number",
     "A": "a package part id", "A3": "a package part id", "B1": "a package part id", "F": "a package part id",

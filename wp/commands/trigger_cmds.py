@@ -9,6 +9,7 @@ The events fire by themselves in dispatch (commands/base.py: end_cycle -> cycle_
 """
 from dataclasses import replace
 
+from wp.commands import changes
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import effects as ef
 from wp.core import pain as pn
@@ -38,7 +39,23 @@ def _mark(ch, nid, handled):
                                            for n in ch.trigger_notes))
 
 
-def _run(ch, n):
+def _change(ch, n, typed):
+    """change_resource: a resource as before (adjust_value), any other counter by changes.py (package 73, L2);
+    change_typed: the number the player rolled (n.params "dice" = what to roll)."""
+    if n.action == changes.TYPED:
+        if typed is None:
+            raise CommandError("the action needs a typed number", "number_needed")
+        return changes.apply(ch, n.target, changes.typed_total(n.amount, n.params.get("dice", ""), typed), n.source)
+    if n.target in changes.NAMES and n.target not in ADJUSTED or n.target.startswith(
+            (changes.SLOTS, changes.DAMAGE, changes.DRAIN)):
+        return changes.apply(ch, n.target, n.amount, n.source)
+    return REGISTRY["adjust_value"](ch, resource=n.target, delta=int(n.amount)).state
+
+
+ADJUSTED = ("hp", "balance", "bp", "comfort", "spirit", "mana", "overload")     # the resources of adjust_value
+
+
+def _run(ch, n, typed=None):
     a = n.action
     if a == "add_status":              # package 37: an active cumulative status gets one more stack
         st = next((s for s in ch.statuses if s.sid == n.target), None)
@@ -46,12 +63,14 @@ def _run(ch, n):
             return replace(ch, statuses=tuple(replace(s, stacks=max(1, s.stacks) + 1) if s.sid == n.target else s
                                               for s in ch.statuses))
         return REGISTRY["activate_status"](ch, sid=n.target).state
-    if a == "change_resource":
-        return REGISTRY["adjust_value"](ch, resource=n.target, delta=int(n.amount)).state
+    if a in ("change_resource", changes.TYPED):
+        return _change(ch, n, typed)
     if a == "add_reminder":
         return tv._add(ch, [(n.source, tg.Trigger(n.tid + "_reminder", n.event, n.target or n.text))])
     if a == "add_pain":
         return replace(ch, pain=pn.add(ch.pain, int(n.amount), n.source))
+    if a == "add_injury_points":         # package 73 (L2): both ways
+        return changes.apply(ch, "ot", max(0, int(n.amount)), n.source)
     if a == "reduce_injury_points":      # injury points = OT (RULES/injuries.md), never below 0
         return replace(ch, trauma=max(0, ch.trauma - int(n.amount)))
     if a == "run_command":
@@ -62,12 +81,15 @@ def _run(ch, n):
 
 
 @command
-def run_trigger_action(ch, nid=""):
+def run_trigger_action(ch, nid="", typed=None):
+    """typed: the number the player rolled (the action change_typed)."""
     n = _note(ch, nid)
     if n.handled:
         raise CommandError("the note %s is already handled" % nid, "already_handled", values=(nid,))
-    new = _mark(_run(ch, n), nid, True)
-    return commit(new, "run_trigger_action", "%s %s" % (nid, n.action), {"action": n.action})
+    new = _mark(_run(ch, n, typed), nid, True)
+    changed = changes.difference(ch, new, ("ot",) if n.action.endswith("_injury_points") else (n.target,))
+    return commit(new, "run_trigger_action", "%s %s" % (nid, n.action),
+                  dict({"action": n.action}, **({"changes": changed} if changed else {})))
 
 
 @command

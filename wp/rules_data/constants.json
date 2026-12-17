@@ -191,6 +191,10 @@
      "TAG_CHARS": "the width of a tag list in letters (UI, not a rule; package 73)",
      "RESULT_LINES": "lines kept free for the result (UI, not a rule; package 73)"
     },
+    "wp/ui/form_table.py": {
+     "COLUMN_MIN": "px, a column of a form table (UI, not a rule; package 73)",
+     "COLUMN_MAX": "px, a column of a form table (UI, not a rule; package 73)"
+    },
     "wp/app/hit_data.py": {
      "TAGS_IN_ROW": "tags of a row in the damage window (DESIGN_SYSTEM 10.3, UI)"
     },

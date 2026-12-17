@@ -47,7 +47,7 @@ ENTRIES = [
          old='  "skills": {"target": "entry", "fields": ["tier", "ranks", "stat", "armor_penalty_applies"]},',
          new='  "skills": {"target": "entry", "fields": ["tier", "stat", "armor_penalty_applies"]},', suites=M2 + UI2,
          rule="P2: the skill form edits the ranks by hand"),
-    dict(id="p42-skill-tier", file=FM, old='"skill_tiers": skills.TIERS,', new='"skill_tiers": skills.TIERS + ("legendary",),',
+    dict(id="p42-skill-tier", file="wp/app/form_enums.py", old='"skill_tiers": skills.TIERS,', new='"skill_tiers": skills.TIERS + ("legendary",),',
          suites=M2, rule="P2: the tier of a skill is one of the core tiers"),
     dict(id="p42-ui-skill-edit", file="wp/ui/tab_pages2.py",
          old="    EDITABLE = True                    # package 42 P2", new="    EDITABLE = False                   # package 42 P2",

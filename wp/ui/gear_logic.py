@@ -10,6 +10,7 @@ hover lines from the views (no game number is computed here; D25: the pages chan
 - base_rows(items, gear): the items lying at the base, the immaterial ones first.
 - usable(it): what "Use" runs ("consumable" / "charge" / "").
 """
+from wp.app import change_text
 from wp.app import effect_text as et
 from wp.app import gear_data as gd
 
@@ -50,7 +51,8 @@ def name_text(it, name=""):
 
 
 def cells(tr, ch, it, view, gear):
-    return {"name": (view.title or it.name) if it.iid in gear["expendable"] else name_text(it, view.title), "effects": "; ".join(et.acting(tr, ch, it)),
+    return {"name": (view.title or it.name) if it.iid in gear["expendable"] else name_text(it, view.title), 
+            "effects": "; ".join(et.acting(tr, ch, it) + change_text.lines(tr, ch, it.on_use)),
             "weight": gear["weights"][it.iid], "charges": charges_text(gear, it.iid), "durability": durability_text(view),
             "state": state_text(tr, it, view, any(gear["marks"].get(it.iid, (False, False)))),
             "base_slots": it.base_slot_cost}
@@ -126,6 +128,8 @@ def hover_lines(it, gear, tr, warn_color, qual=None, ch=None):
     eff = et.acting(tr, ch, it)
     if eff:
         out.append((tr("gear.hover.effects", list=", ".join(eff)), ""))
+    if it.on_use:                      # package 73: the one-time part of a use
+        out.append((tr("gear.hover.on_use", list=", ".join(change_text.lines(tr, ch, it.on_use))), ""))
     if it.iid in gear["expendable"]:
         out.append((tr("gear.hover.quantity", n=it.quantity), ""))
     elif it.usage is not None and it.usage.charges_max:

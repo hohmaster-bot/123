@@ -95,7 +95,8 @@ def _status(rid, d, source=None):
     charges = d.get("charges")
     extra = {k: d[k] for k in STATUS_FIELDS if k in d}
     if "one_shot" in d:                # e.g. 2 temp HP for one tick (Heavy swing, package 37)
-        extra["one_shot"] = tuple(OneShot(o["resource"], int(o["amount"])) for o in d["one_shot"])
+        extra["one_shot"] = tuple(OneShot(o["resource"], int(o.get("amount", 0)), str(o.get("dice", "")))
+                                  for o in d["one_shot"])
     return Status(name=d.get("name", d["id"]), sid=d["id"], effects=_effects(d), active=False,
                   source=source or source_of(rid),
                   duration=d.get("duration", "infinite"), note=d.get("text", ""), triggers=_triggers(d),

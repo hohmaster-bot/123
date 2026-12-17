@@ -37,7 +37,7 @@ class Trigger:
     text: str = ""                     # the reminder text
     action: str = ""                   # "" (a reminder only) or one of ACTIONS
     target: str = ""                   # add_status: a status id; change_resource: a resource id; run_command: a command
-    amount: int = 0                    # change_resource / add_pain / reduce_injury_points
+    amount: int = 0                    # change_resource / add_pain / add_ or reduce_injury_points; change_typed: added to the number
     params: Dict[str, Any] = field(default_factory=dict)   # run_command parameters
 
     def __post_init__(self):

@@ -183,12 +183,16 @@ def _generic(entry, lang, ch=None):    # "<journal.cmd_other>: <field> = <value>
     return i18n.t(OTHER, lang) + (": " + vals if vals else "")
 
 
-def _tails(entry, lang):
+def _tails(entry, lang, ch=None):
     res = dict(entry.result)
     out = ""
     if entry.command != "set_negative_state" and res.get("negative_state"):
         out += i18n.t("journal.tail.negative", lang, state=i18n.t("defense_row.negative_short." +
                                                                    str(res["negative_state"]), lang))
+    if isinstance(res.get("changes"), dict):      # package 73: what a one-time part really changed
+        from wp.app import change_text
+        out += i18n.t("journal.tail.changes", lang, list=change_text.done(
+            lambda key, **p: i18n.t(key, lang, **p), res, ch))
     if res.get("deleted"):             # package 69: "delete when it runs out"
         out += i18n.t("journal.tail.deleted", lang, names=", ".join(str(x) for x in res["deleted"]))
     return out
@@ -201,12 +205,12 @@ def text(entry, lang=i18n.BASE, ch=None):
     from wp.app import ability_hits as ah
     hit = ah.hit_text(lambda key, **p: i18n.t(key, lang, **p), entry.result)    # package 62: an ability hit
     if hit:
-        return hit + _tails(entry, lang)
+        return hit + _tails(entry, lang, ch)
     if cmd == "take_hit":              # package 73: the parts of the hit in words
         from wp.app import hit_data
-        return hit_data.journal_text(lambda key, **p: i18n.t(key, lang, **p), entry) + _tails(entry, lang)
+        return hit_data.journal_text(lambda key, **p: i18n.t(key, lang, **p), entry) + _tails(entry, lang, ch)
     tpl = i18n.raw(CMD + cmd, lang)
-    return (fill(tpl, entry, lang, ch) if tpl else _generic(entry, lang, ch)) + _tails(entry, lang)
+    return (fill(tpl, entry, lang, ch) if tpl else _generic(entry, lang, ch)) + _tails(entry, lang, ch)
 
 
 def line(entry, lang=i18n.BASE, ch=None):

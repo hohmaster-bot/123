@@ -11,7 +11,7 @@ from wp.core.damage import Pool
 from wp.core.rerolls import Reroll
 from wp.core.resource_types import OwnCounter, PoolGrant, ResourcePool
 from wp.core.triggers import Trigger, TriggerNote
-from wp.core.effects import Effect, Status
+from wp.core.effects import Effect, OneShot, Status
 from wp.core.frozen import freeze_fields
 from wp.core.injuries import Injury
 from wp.core.pain import PainEntry, PainProfile
@@ -98,6 +98,7 @@ class Item:
     quantity: int = 1                  # how many (weight = unit weight * quantity; gear.md "Consumables", pkg 13 D)
     consumable: bool = False           # its QUANTITY is used up; at 0 "spent" (grey, weight 0; items.expendable)
     on_use_status: str = ""            # status id activated when the consumable is used
+    on_use: Tuple[OneShot, ...] = ()   # package 73: the one-time part of a use: any counter, up or down
     aftermath: str = ""                # package 56: a status id applied after the use (when on_use_status ends, or at once)
     aftermath_ask: bool = False        # package 56: False = applied automatically, True = a reminder with a button
     aftermath_rule: str = ""           # package 57: the duration rule of the aftermath (effects.AFTER_RULES)

@@ -16,7 +16,7 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QMainWindow, QMessage
 from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
 from wp.i18n import i18n
 from wp.i18n import numbers as num
-from wp.app import ui_data
+from wp.app import change_text, ui_data
 from wp.ui import look, menus, note_marks
 from wp.ui import components as cp
 from wp.ui import theme_logic as thl
@@ -70,6 +70,7 @@ class MainWindow(QMainWindow):
         self.statusBar().messageChanged.connect(lambda text: self.statusBar().setVisible(bool(text)))
         self.statusBar().hide()
         session.subscribe(self.on_topics)
+        session.ask_typed = self.ask_typed       # package 73: a one-time part with dice: the player types the number
         session.ask_negative_state = self.ask_negative_state     # package 64 (Q453): HP below 0 -> the question
         cp.tabular_app()                  # digits of one width in every window (package 67)
         look.watch(self)
@@ -309,6 +310,14 @@ class MainWindow(QMainWindow):
         from PySide6.QtWidgets import QInputDialog
         n, ok = QInputDialog.getInt(self, title, label, int(default), int(lo), ASK_INT_MAX)   # pkg 58: lo < 0
         return n if ok else None
+
+    def ask_typed(self, note):
+        """Package 73: the number the player rolled for a one-time part; None when closed; tests set answer_typed."""
+        text = change_text.question(self.tr, self.session.character, note)
+        if self.quiet:
+            self.messages.append(text)
+            return getattr(self, "answer_typed", None)
+        return self.ask_int(self.tr("shell.question"), text)
 
     def choice_box(self, text, choices, default=""):
         """The box of ask_choice: one button per (key, label), `default` the default button (package 64)."""

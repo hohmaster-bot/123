@@ -14,6 +14,9 @@ from wp.ui import components as cp
 YES_NO = (("", "journal.no"), ("1", "journal.yes"))     # the stored texts of a yes / no cell (wp/app/forms.py)
 
 
+COLUMN_MIN, COLUMN_MAX = 72, 240        # px
+
+
 class TableField(QWidget):
     changed = Signal()                 # a row added / removed or a cell changed (the purchase dialog re-runs its offer)
 
@@ -41,8 +44,20 @@ class TableField(QWidget):
         lay.addLayout(bar)
         if field.table.get("one"):
             self.add_button.setEnabled(not field.value)
+        for c, col in enumerate(field.columns):      # package 73: what to write in a column, where it is not plain
+            tip = tr("form.tip." + col.key)
+            if tip != "form.tip." + col.key:
+                self.table.horizontalHeaderItem(c).setToolTip(tip)
         for row in forms.text(field):
             self.add_row(row)
+        self.fit()
+
+    def fit(self):
+        """The columns as wide as their words (a long list not wider than COLUMN_MAX), the last one takes the rest."""
+        self.table.resizeColumnsToContents()
+        for c in range(self.table.columnCount()):
+            self.table.setColumnWidth(c, min(max(self.table.columnWidth(c), COLUMN_MIN), COLUMN_MAX))
+        self.table.horizontalHeader().setStretchLastSection(True)
 
     def choice(self, key, value):
         """A choice in words: choice.<column>.<value>, then the name of a resource, else as it is."""
@@ -60,6 +75,7 @@ class TableField(QWidget):
             value = row.get(col.key, "")
             if col.choices is not None or col.kind == forms.BOOL:
                 w = QComboBox()
+                w.setEditable(col.kind == forms.TEXT)      # package 73: an open list takes a typed text too
                 if col.kind == forms.BOOL:
                     value = YES_NO[bool(value)][0]
                 for ch, word in YES_NO if col.kind == forms.BOOL else ():      # package 68: a yes / no column is a choice
@@ -72,11 +88,15 @@ class TableField(QWidget):
                     i = w.count() - 1
                 w.setCurrentIndex(max(i, 0))
                 w.currentIndexChanged.connect(lambda _i: self.changed.emit())
+                if w.isEditable():
+                    w.lineEdit().setCursorPosition(0)
+                    w.editTextChanged.connect(lambda _t: self.changed.emit())
                 self.table.setCellWidget(r, c, w)
             else:
                 self.table.setItem(r, c, QTableWidgetItem(value))
         if self.field.table.get("one"):
             self.add_button.setEnabled(False)
+        self.fit()
         self.changed.emit()
         return r
 
@@ -111,7 +131,8 @@ class TableField(QWidget):
             for c, col in enumerate(self.field.columns):
                 w = self.table.cellWidget(r, c)
                 if isinstance(w, QComboBox):
-                    d[col.key] = w.currentData() if w.currentData() is not None else ""
+                    i = w.findText(w.currentText()) if w.isEditable() else w.currentIndex()
+                    d[col.key] = (w.itemData(i) or "") if i >= 0 else w.currentText().strip()
                 else:
                     item = self.table.item(r, c)
                     d[col.key] = item.text() if item is not None else ""

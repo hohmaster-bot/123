@@ -6,15 +6,7 @@
    "all"
   ],
   "activate_status": [
-   "attacks",
-   "defense",
-   "resources",
-   "sheet",
-   "skills",
-   "statuses",
-   "maneuvers",
-   "rest",
-   "log"
+   "all"
   ],
   "add_attack": [
    "attacks",

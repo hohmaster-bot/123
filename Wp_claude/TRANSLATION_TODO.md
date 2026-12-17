@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2505)
+## Лишние ключи (нигде не нужны) (2540)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -147,6 +147,13 @@
 - `catalog_module.psionics`
 - `catalog_module.ranniag`
 - `catalog_source.user`
+- `change.any_dice`
+- `change.ask`
+- `change.damage`
+- `change.drain`
+- `change.slots`
+- `change.status`
+- `change.typed_note`
 - `char_sheet.ac`
 - `char_sheet.class`
 - `char_sheet.court`
@@ -193,6 +200,14 @@
 - `char_sheet.tag.undead`
 - `char_sheet.title`
 - `char_sheet.type`
+- `choice.action.add_injury_points`
+- `choice.action.add_pain`
+- `choice.action.add_reminder`
+- `choice.action.add_status`
+- `choice.action.change_resource`
+- `choice.action.change_typed`
+- `choice.action.reduce_injury_points`
+- `choice.action.run_command`
 - `choice.aftermath_rule.`
 - `choice.aftermath_rule.lasted`
 - `choice.aftermath_rule.rounds`
@@ -222,6 +237,15 @@
 - `choice.duration.long_rest`
 - `choice.duration.short_rest`
 - `choice.duration.ticks`
+- `choice.event.combat_end`
+- `choice.event.combat_start`
+- `choice.event.cycle_end`
+- `choice.event.hp_below_one`
+- `choice.event.level_up`
+- `choice.event.long_rest`
+- `choice.event.manual`
+- `choice.event.short_rest`
+- `choice.event.zero_initiative`
 - `choice.kind.`
 - `choice.kind.ammo`
 - `choice.kind.armor`
@@ -651,6 +675,7 @@
 - `form.field.damage_type`
 - `form.field.delete_when_empty`
 - `form.field.description`
+- `form.field.dice`
 - `form.field.dice_cap`
 - `form.field.dice_count`
 - `form.field.dice_per`
@@ -699,6 +724,7 @@
 - `form.field.needs`
 - `form.field.note`
 - `form.field.notes`
+- `form.field.on_use`
 - `form.field.on_use_status`
 - `form.field.one_shot`
 - `form.field.order`
@@ -778,6 +804,8 @@
 - `form.row_add`
 - `form.row_remove`
 - `form.save`
+- `form.tip.amount`
+- `form.tip.dice`
 - `form.title`
 - `form.too_long`
 - `gear.activate`
@@ -822,6 +850,7 @@
 - `gear.hover.base_slots`
 - `gear.hover.charges`
 - `gear.hover.effects`
+- `gear.hover.on_use`
 - `gear.hover.place`
 - `gear.hover.qualification`
 - `gear.hover.qualification_need`
@@ -1275,6 +1304,7 @@
 - `journal.no`
 - `journal.note`
 - `journal.redo`
+- `journal.tail.changes`
 - `journal.tail.deleted`
 - `journal.tail.negative`
 - `journal.undo`
@@ -1635,6 +1665,8 @@
 - `rerolls.tip`
 - `rerolls.use`
 - `resource.energy`
+- `resource.experience`
+- `resource.money`
 - `resource.pool`
 - `resources.amount`
 - `resources.bad_edit`
@@ -2058,6 +2090,7 @@
 - `statuses.summon_rounds`
 - `statuses.tip.effects`
 - `statuses.tip.end`
+- `statuses.tip.one_shot`
 - `statuses.tip.press`
 - `statuses.tip.source`
 - `tab.abilities`
@@ -2482,10 +2515,12 @@
 - `training.locked.quirk`
 - `training.locked.race`
 - `training.locked.tag`
+- `trigger.action.add_injury_points`
 - `trigger.action.add_pain`
 - `trigger.action.add_reminder`
 - `trigger.action.add_status`
 - `trigger.action.change_resource`
+- `trigger.action.change_typed`
 - `trigger.action.reduce_injury_points`
 - `trigger.action.run_command`
 - `trigger.command.gain_fight_comfort`

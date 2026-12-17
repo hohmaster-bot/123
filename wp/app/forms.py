@@ -63,30 +63,6 @@ def load(path=DATA):
 DEF = load()
 
 
-def _code_enum(name):
-    from wp.commands import pool_cmds
-    from wp.core import derived, effects
-    from wp.core import rerolls, resource_types, skills, triggers
-    from wp.model.character import ABILITIES
-    from wp.model import pool_actions, usage
-    return {"sizes": derived.SIZES, "recharges": usage.SHOWN, "restores": pool_cmds.RESTORES,
-            "pool_places": resource_types.WHERE, "pool_action_kinds": resource_types.ACTION_KINDS,
-            "pool_action_sides": ("", resource_types.SELF) + tuple(pool_actions.SHEET),
-            "durations": effects.PICKED_ENDS + (effects.TICKS,),
-            "trigger_events": triggers.EVENTS + (triggers.MANUAL,), "trigger_actions": ("",) + triggers.ACTIONS,
-            "reroll_recharges": rerolls.RECHARGES, "skill_tiers": skills.TIERS, "abilities": ABILITIES,
-            "modules": _modules(), "spell_sources": SPELL_SOURCES,
-            "one_shot_resources": (effects.TEMP_HP,) + _restores()}[name]
-
-
-def _restores():
-    from wp.model import restores
-    return restores.BASE                   # package 56: the one-time part of a status (temp HP, hp, mana ...)
-
-
-SPELL_SOURCES = ("training", "professionalism")   # package 51 (owner Q377): the source of a learned spell
-
-
 def choices(session, key, form=""):
     """The allowed values of an enum / reference field, or None."""
     src = DEF["enums"].get("%s.%s" % (form, key), DEF["enums"].get(key))
@@ -95,15 +71,10 @@ def choices(session, key, form=""):
     if isinstance(src, list):
         return tuple(src)
     if src.startswith(CODE):
-        own = tuple("pool:" + p.pid for p in session.character.pools) if src == CODE + "pool_action_sides" else ()
-        return tuple(_code_enum(src[len(CODE):])) + own
+        from wp.app import form_enums
+        return tuple(form_enums.of(session, src[len(CODE):]))
     from wp.catalog import store as cs
     return ("",) + tuple(e["id"] for e, _layer in cs.merged(session.catalog(src[len(CATALOG):])))
-
-
-def _modules():
-    from wp.catalog import catalog_filters as cf
-    return ("",) + cf.MODULES              # package 46 P4: the module list ("" = no module)
 
 
 def _limits(form, key):

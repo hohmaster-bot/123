@@ -7,7 +7,7 @@ Resources: "hp", "mana", "spirit", "balance", "pool:<id>".
   - guard(before, after): every resource covered by a block_restore effect that went UP between before and
     after is set back (rests, start_combat pool restores). Lowering is never blocked.
   - per_tick(ch, acted): the per_tick_restore of the statuses that acted in this tick.
-  - one_shot(ch, status): the one-shot resources of a status at activation (temp HP stays in effects.py).
+  (The one-time part of a status or a consumable: wp/commands/changes.py, package 73.)
   - rest_hp(before, after): rule switch rest_regen_multiplier / rest_regen_bonus on the HP a rest gave.
 """
 import math
@@ -87,13 +87,6 @@ def per_tick(ch, acted):
     for i in acted:
         for res, n in ch.statuses[i].per_tick_restore.items():
             ch = add(ch, res, n)
-    return ch
-
-
-def one_shot(ch, status):
-    for o in status.one_shot:
-        if valid(o.resource):
-            ch = add(ch, o.resource, o.amount)
     return ch
 
 

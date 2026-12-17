@@ -2,7 +2,7 @@
 
 The UI talks only to `wp.app.session.Session` (D25): `session.view(panel id, **params)` gives the data of a panel, `session.dispatch(command, **params)` changes the character and returns the topics (panel ids) to refresh. Fields below are read from a sample character (tests/perf/heavy.py).
 
-Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `apply_status`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `catalog_add`, `catalog_buy`, `change_item_charges`, `copy_unarmed`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `move_hand_item`, `move_item`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_item_charges`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_combat`, `swap_slots`, `take_hit`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
+Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `apply_status`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `catalog_add`, `catalog_buy`, `change_item_charges`, `copy_unarmed`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `move_hand_item`, `move_item`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_item_charges`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_combat`, `swap_slots`, `take_hit`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
 
 ## attacks
 
@@ -42,7 +42,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `primary`: bool
   - `main_hand_set`: str
 - commands:
-  - `activate_status(sid='', ticks=None)`
   - `add_attack(iid='', group='', grip='one', stat='', rid='')` reasons: attack_record_already_exists, finesse_weapon_held_one, grip_must_one_off, not_group, not_weapon, two_handed, two_handed_weapon_cannot, unarmed_attacks_use_unarmed
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
@@ -226,7 +225,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - `settings`: tuple[SettingView]
 - `shield_side`: str
 - commands:
-  - `activate_status(sid='', ticks=None)`
   - `add_pool(name='', max=0, current=None, restore='manual', where='resources')`
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
@@ -408,7 +406,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `at`: str
   - `names`: map
 - commands:
-  - `activate_status(sid='', ticks=None)`
   - `add_attack(iid='', group='', grip='one', stat='', rid='')` reasons: attack_record_already_exists, finesse_weapon_held_one, grip_must_one_off, not_group, not_weapon, two_handed, two_handed_weapon_cannot, unarmed_attacks_use_unarmed
   - `add_counter(name='', value=0, max=None)`
   - `add_drive(name='', level=0, principle='', level_notes=None, text='', dtype='')` reasons: note_needs_name
@@ -555,7 +552,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `condition_tag`: str
   - `granted_by`: tuple[]
 - commands:
-  - `activate_status(sid='', ticks=None)`
   - `add_attack(iid='', group='', grip='one', stat='', rid='')` reasons: attack_record_already_exists, finesse_weapon_held_one, grip_must_one_off, not_group, not_weapon, two_handed, two_handed_weapon_cannot, unarmed_attacks_use_unarmed
   - `add_maneuver(name='', **fields)`
   - `adjust_value(resource='', delta=0)`
@@ -685,7 +681,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `over_max`: bool
 - `temp_hp`: int
 - commands:
-  - `activate_status(sid='', ticks=None)`
   - `add_counter(name='', value=0, max=None)`
   - `add_pool(name='', max=0, current=None, restore='manual', where='resources')`
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
@@ -770,7 +765,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - `free_heal`: int
 - `options`: tuple[tuple[int|str]]
 - commands:
-  - `activate_status(sid='', ticks=None)`
   - `adjust_value(resource='', delta=0)`
   - `buy_hp(source='training')` reasons: hit_die_hp_already
   - `cast_spell(circle=1, cast_actions=Ref('actions.standard'=2), mana_cost=None, from_item=False, overload=None, penalty_balance=0, spid='', metamagic='', metamagic_up=None)` reasons: casting_blocked, character_not_caster, circle_out_of_range, no_spell, over_mana_level, penalty_paid_balance_must
@@ -868,7 +862,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
   - `slots`: str
   - `spell_classes`: str
 - commands:
-  - `activate_status(sid='', ticks=None)`
   - `add_experience(amount=0, note='', at='')`
   - `add_pool(name='', max=0, current=None, restore='manual', where='resources')`
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
@@ -908,7 +901,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - window: ui/layout_facts.py, ui/sheet_page.py, ui/tab_pages2.py
 - (each item: tuple[tuple[int|str]])
 - commands:
-  - `activate_status(sid='', ticks=None)`
   - `add_skill(catalog=None, tid='', sub='')` reasons: no_skill_catalog_given, skill_already_sheet
   - `adjust_value(resource='', delta=0)`
   - `buy_skill_rank(name='', target=None, source='training')` reasons: already_has_rank, no_skill
@@ -991,7 +983,6 @@ Commands that refresh EVERY panel: `activate_item`, `add_entry`, `add_feat`, `ad
 - `summons`: tuple[]
 - `triggers`: tuple[]
 - commands:
-  - `activate_status(sid='', ticks=None)`
   - `add_drive(name='', level=0, principle='', level_notes=None, text='', dtype='')` reasons: note_needs_name
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`

@@ -10,7 +10,9 @@ that opens by itself where there is room and by a click where there is none.
 """
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
+from wp.app import change_text
 from wp.app import favorite_names as fn
+from wp.commands import changes
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui.blocks import Block
@@ -221,6 +223,14 @@ class RemindersBlock(_Scroll):
         st = next((s for s in ch.statuses if s.sid == sid), None) if ch is not None else None
         return st.name if st is not None else sid
 
+    def act(self, nid, action):
+        """The button of a reminder; package 73: a typed change asks for the number first."""
+        if action != changes.TYPED:
+            return self.run("run_trigger_action", nid=nid)
+        note = next((n for n in self.session.character.trigger_notes if n.nid == nid), None)
+        n = self.win.ask_typed(note) if note is not None and self.win is not None else None
+        return None if n is None else self.run("run_trigger_action", nid=nid, typed=n)
+
     def texts(self):
         tr = self._tr
         return [tr(k, values=tuple(v)) for k, v in self.data["standing"] + self.data["notes"]]
@@ -250,14 +260,17 @@ class RemindersBlock(_Scroll):
             hl = QHBoxLayout(row)
             hl.setContentsMargins(0, 0, 0, 0)
             name, ended = self._status_name(target), self._status_name(src.split(":", 1)[-1])   # package 56
-            lab = QLabel(tr(text, amount=amount, target=target, name=name, ended=ended))   # a text key or a plain text
+            what = change_text.name(tr, self.session.character, target) if action == changes.TYPED else target
+            lab = QLabel(tr(text, amount=amount, target=what, name=name, ended=ended))   # a text key or a plain text
             lab.setWordWrap(True)
             hl.addWidget(lab, 1)
             widgets = {"text": lab}
             if action:
-                b = QPushButton(action_label(tr, action, name if action == "add_status" else target, amount))
+                shown = name if action == "add_status" else target if action == "run_command" else change_text.name(
+                    tr, self.session.character, target)
+                b = QPushButton(action_label(tr, action, shown, amount))
                 b.setObjectName("small")
-                b.clicked.connect(lambda _=False, n=nid: self.run("run_trigger_action", nid=n))
+                b.clicked.connect(lambda _=False, n=nid, a=action: self.act(n, a))
                 hl.addWidget(b)
                 widgets["action"] = b
             done = QPushButton(tr("trigger.handled"))

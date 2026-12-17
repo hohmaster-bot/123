@@ -94,6 +94,7 @@ class Session(object):
         self._redo = []
         self.editor_mode = False       # package 34: the editor mode (UI state, not saved); gates EDITOR_ONLY
         self.notes = ()                # package 34: one-shot reminders of command results, until dismissed
+        self.ask_typed = None          # package 73: the window's question "how many on 1d8"
         self.ask_negative_state = None   # package 64 (Q453): the window's question "pri smerti / bez soznaniya"
 
     def reminders_view(self):
@@ -349,12 +350,12 @@ class Session(object):
         topics = topics_of(command)
         if [p.source for p in self.character.pools] != [p.source for p in result.state.pools]:
             topics = (ALL,)            # package 68: a resource came or went with its carrier: every block reads again
-        self.character = result.state
-        return self._changed(topics, self._ask_negative(dict(result.info)))
+        before, self.character = self.character, result.state
+        return self._changed(topics, self._ask(before, dict(result.info)))
 
-    def _ask_negative(self, info):
-        from wp.app import negative_ask        # package 64 (Q453): HP dropped below 0 -> the question at once
-        return negative_ask.ask(self, info)
+    def _ask(self, before, info):              # the questions of a command, in its undo step
+        from wp.app import negative_ask, typed_ask     # packages 73 (a typed number), 64 (Q453: HP below 0)
+        return negative_ask.ask(self, typed_ask.ask(self, before, info))
 
     def _changed(self, topics, info):
         new = tuple((k, tuple(v)) for k, v in info.get("reminders", ()))
@@ -401,8 +402,8 @@ class Session(object):
         if int(self.setting("undo_depth")) > 0:
             self._undo = (self._undo + [(self.character, QUICK)])[-int(self.setting("undo_depth")):]
             self._redo = []
-        self.character = state
-        return self._changed(tuple(topics), self._ask_negative(dict(asked, steps=len(steps))))
+        before, self.character = self.character, state
+        return self._changed(tuple(topics), self._ask(before, dict(asked, steps=len(steps))))
 
     def can_undo(self):
         return bool(self._undo)

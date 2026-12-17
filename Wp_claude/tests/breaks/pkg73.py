@@ -1,6 +1,7 @@
 """Break registry: package 73 (RULES/resources.md "A hit from parts", RULES/buffs.md "One-time changes", RULES/weapons.md
 "Damage parts"): the hit command and its window, the one-time changes of any value, the parts of the weapon damage."""
 A, U = ("model/test_pkg73a.py",), ("ui/test_p73.py",)
+B, V, CH = ("model/test_pkg73b.py",), ("ui/test_p73b.py",), "wp/commands/changes.py"
 HP, HC, DW, HD = "wp/model/hit_parts.py", "wp/commands/hit_cmds.py", "wp/ui/damage_window.py", "wp/app/hit_data.py"
 
 ENTRIES = [
@@ -38,4 +39,45 @@ ENTRIES = [
          rule="a kind needs a stat"),
     dict(id="p73-journal", file="wp/app/journal_text.py", old='    if cmd == "take_hit":', new="    if False:", suites=("model/test_pkg73a.py", "ui/test_p62.py"),
          rule="the journal names the parts of the hit"),
+    # ------------------------------------------------------------ B: one-time changes of any counter
+    dict(id="p73b-use", file="wp/commands/item_cmds.py", old="    for _ in range(n if it.on_use else 0):", new="    for _ in range(0):",
+         suites=B + V, rule="L2: the one-time part of a consumable works at its use"),
+    dict(id="p73b-ot", file=CH, old='"ot": "trauma"}', new='"ot": "overload"}', suites=B + V, rule="L2: OT may be added"),
+    dict(id="p73b-floor", file=CH, old="{PLAIN[target]: max(0, value(ch, target) + n)}", new="{PLAIN[target]: value(ch, target) + n}",
+         suites=B, rule="a lowered counter stops at 0"),
+    dict(id="p73b-hp-below", file=CH, old='now + n if target == "hp" else max(0, now + n)', new="max(0, now + n)", suites=B,
+         rule="HP may go below 0"),
+    dict(id="p73b-temp", file=CH, old="ef.apply_temp_hp(ch.temp_hp, n, False)", new="ef.apply_temp_hp(ch.temp_hp, n, True)", suites=B,
+         rule="temporary HP do not add up: the bigger stays"),
+    dict(id="p73b-ceiling", file="wp/model/restores.py", old="    return put(ch, res, min(mx, current + int(n)))", new="    return put(ch, res, current + int(n))", suites=B, rule="not above the maximum"),
+    dict(id="p73b-blocked", file=CH, old="    if n > 0 and resource and blk.restore_blocked(ch, target):", new="    if False:",
+         suites=B, rule="a blocked resource is not restored"),
+    dict(id="p73b-blocked-ot", file=CH, old="    if n > 0 and resource and blk", new="    if n > 0 and blk", suites=B,
+         rule="OT is no resource: 'no restoring of anything' does not stop it"),
+    dict(id="p73b-minus", file=CH, old="(-n if str(dice).strip().startswith(MINUS) else n)", new="n", suites=B,
+         rule="a minus before the die takes the rolled number away"),
+    dict(id="p73b-typed-fixed", file=CH, old="    return int(amount) + (", new="    return (", suites=B, rule="1d8+2: the fixed part is added"),
+    dict(id="p73b-no-number", file="wp/commands/trigger_cmds.py", old="        if typed is None:", new="        if False:", suites=B,
+         rule="the program rolls nothing: the number is typed"),
+    dict(id="p73b-stat-way", file=CH, old='        return REGISTRY["edit_ability"](ch, name=a, **{STAT_FIELD[pre]: max(0, now + n)}).state',
+         new="        return replace(ch, abilities=dict(ch.abilities, **{a: replace(ch.abilities[a], **{STAT_FIELD[pre]: max(0, now + n)})}))",
+         suites=B, rule="a stat damage of a one-time part goes the way of every stat damage"),
+    dict(id="p73b-status", file="wp/commands/combat_cmds.py", old='    ch = changes.run(ch, started.one_shot, "status:" + started.sid, True)[0]',
+         new='    ch = changes.run(ch, (), "", True)[0]', suites=B + V, rule="the one-time part of a status works when it starts"),
+    dict(id="p73b-trigger-ot", file="wp/commands/trigger_cmds.py", old='        return changes.apply(ch, "ot", max(0, int(n.amount)), n.source)',
+         new="        return ch", suites=B, rule="a trigger may add OT"),
+    dict(id="p73b-trigger-any", file="wp/commands/trigger_cmds.py", old="    if n.target in changes.NAMES and n.target not in ADJUSTED or",
+         new="    if False or", suites=B, rule="change_resource reaches every counter"),
+    dict(id="p73b-ask", file="wp/app/typed_ask.py", old="    if session.ask_typed is None:", new="    if True:", suites=V,
+         rule="the number is asked at once, in the undo step of the use"),
+    dict(id="p73b-button", file="wp/ui/status_blocks.py", old="        if action != changes.TYPED:", new="        if True:", suites=V,
+         rule="the button of the waiting reminder asks for the number"),
+    dict(id="p73b-journal", file="wp/app/journal_text.py", old='    if isinstance(res.get("changes"), dict):', new="    if False:", suites=V,
+         rule="the journal says what a one-time part changed"),
+    dict(id="p73b-own-after", file="wp/app/form_enums.py", old="    here = [(s.sid, s.name) for s in (session.character.statuses if session.character is not None else ())]",
+         new="    here = []", suites=V, rule="a status of the sheet may be the one that starts after another"),
+    dict(id="p73b-names", file="wp/ui/form_dialog.py", old='{"resource": change_text.names(tr, ch), ', new='{"resource": {}, ', suites=V,
+         rule="the lists name the counters in the language of the player"),
+    dict(id="p73b-catalog", file="wp/catalog/convert.py", old='on_use=one_shots(entry.get("on_use")),', new="", suites=B,
+         rule="a consumable of the catalog brings its one-time part"),
 ]

@@ -109,9 +109,9 @@ def _triggers():
     return texts, gone, manual
 
 
-S.case("t-reminders", "decision 6: end of cycle -> the reminder with its button 'comfort +2'; pressed: comfort + 2 and "
+S.case("t-reminders", "decision 6: end of cycle -> the reminder with its button 'Comfort +2'; pressed: comfort + 2 and "
        "the reminder leaves; the Feats tab Trigger button fires the manual one",
-       (("Reliable rear: +2 comfort", "comfort +2"), (True, 2), ["End of session: injury points - 4"]))(_triggers)
+       (("Reliable rear: +2 comfort", "Comfort +2"), (True, 2), ["End of session: injury points - 4"]))(_triggers)
 
 
 def _shots():

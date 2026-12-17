@@ -9,7 +9,7 @@ message is shown under the form and the dialog stays open. Opened only in the ed
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
                                QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
 
-from wp.app import forms
+from wp.app import change_text, form_enums, forms
 from wp.app import status_end as se
 from wp.i18n import i18n
 from wp.ui import components as cp
@@ -44,6 +44,10 @@ class FormDialog(SizedDialog, QDialog):
             named = {"pool:" + p.pid: p.name for p in self.session.character.pools}
             self.texts = dict({"source": named, "target": named}, **self.texts)
         tr = win.tr
+        ch = self.session.character
+        self.texts = dict({"resource": change_text.names(tr, ch),              # package 73: every counter by its name
+                           "aftermath": dict(form_enums.aftermaths(self.session)),
+                           "target": change_text.target_names(tr, ch, win.lang())}, **self.texts)
         self.fields = forms.fields(self.session, form, oid)
         self.widgets = {}
         lay = QVBoxLayout(self)

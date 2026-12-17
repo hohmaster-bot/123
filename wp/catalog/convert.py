@@ -29,6 +29,7 @@ def item_from_entry(entry, iid):
     return Item(iid=iid, name=entry["name"], effects_off=tuple(effect(e) for e in entry.get("effects_off", ())),
                 effects_on=tuple(effect(e) for e in entry.get("effects_on", ())), source="catalog:" + entry["id"],
                 pools=rt.grants_from_data(entry.get("pools")),      # package 68
+                on_use=one_shots(entry.get("on_use")),              # package 73
                 rerolls=rr.from_data(entry.get("rerolls")), **fields)
 
 
@@ -59,7 +60,12 @@ STATUS_EXTRA = ("kind", "escape_dc", "aftermath", "aftermath_ask",    # package 
 
 def one_shots(rows):
     """Package 56: the one-time part of a catalog status ([{"resource": "temp_hp", "amount": 2}]): OneShot records."""
-    return tuple(OneShot(str(o["resource"]), int(o["amount"])) for o in (rows or ()))
+    return tuple(OneShot(str(o["resource"]), int(o.get("amount", 0)), str(o.get("dice", ""))) for o in (rows or ()))
+
+
+def one_shot_rows(records):
+    """The same back: a catalog row keeps `dice` only when there is one (package 73)."""
+    return [dict({"resource": o.resource, "amount": o.amount}, **({"dice": o.dice} if o.dice else {})) for o in records]
 
 
 ENTRY_SKIP = ("sid", "source", "active", "remaining", "rounds_lasted", "temp_hp_left", "stacks", "cooldown_current",
@@ -93,7 +99,7 @@ def entry_from_status(st, own_source=""):
         out["effects"] = [{k: _plain(v) for k, v in e.__dict__.items() if v != getattr(Effect(e.target), k)
                            or k == "target"} for e in st.effects]
     if st.one_shot:
-        out["one_shot"] = [{"resource": o.resource, "amount": o.amount} for o in st.one_shot]
+        out["one_shot"] = one_shot_rows(st.one_shot)
     if st.charges is not None:
         out["charges_max"] = st.charges.max
     if st.pools:                       # package 68

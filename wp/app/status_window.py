@@ -79,11 +79,16 @@ def effect_lines(effects):
     return tuple(out)
 
 
+def one_shot_lines(records):
+    return tuple(" ".join([o.resource] + [str(o.dice)] * bool(o.dice) + ["%+d" % o.amount] * bool(o.amount or not o.dice))
+                 for o in records)
+
+
 def _sheet_row(ch, st):
     from wp.model import aftermath
     return Row(key="sheet:" + st.sid, name=st.name, kind=st.kind, place=SHEET, category=category(ch, st), sid=st.sid,
                active=st.active, remaining=st.remaining, duration=st.duration, escape_dc=st.escape_dc, text=st.note,
-               effects=effect_lines(st.effects) + tuple("%s +%d" % (o.resource, o.amount) for o in st.one_shot),
+               effects=effect_lines(st.effects) + one_shot_lines(st.one_shot),
                aftermath=aftermath.text_of(ch, st), source=st.source, group=st.own_source, full_ticks=st.full_ticks,
                duration_text=st.duration_text, nominal_rounds=st.nominal_rounds,
                favorite=st.favorite, **_rule(st))
@@ -157,8 +162,8 @@ def _entry_row(ch, e, key, place, entry, extra=None):
     on = next((s for s in ch.statuses if s.source in refs), None)
     return Row(key=key, name=st.name, kind=st.kind, place=place, category=CATALOG, sid=on.sid if on else None,
                active=bool(on and on.active), remaining=on.remaining if on else 0, duration=st.duration,
-               escape_dc=st.escape_dc, text=st.note, effects=effect_lines(st.effects)
-               + tuple("%s +%d" % (o.resource, o.amount) for o in st.one_shot), entry=entry,
+               escape_dc=st.escape_dc, text=st.note, effects=effect_lines(st.effects) + one_shot_lines(st.one_shot),
+               entry=entry,
                source=str(e.get("id", "")), full_ticks=st.full_ticks, aftermath=_entry_after(e),
                group=str(e.get("own_source") or ""), duration_text=st.duration_text,
                **dict(_rule(st), **(extra or {})))

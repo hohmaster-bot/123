@@ -134,7 +134,7 @@ def use_warnings(ch, it):
 def item_usable(it):
     """What "Use" does for an item: "consumable" (use_consumable: quantity -1, or a charge -1 with the status of the
     use), "charge" (spend_charge) or "" (nothing)."""
-    if itm.expendable(it) or (itm.charged(it) and (it.on_use_status or it.aftermath)):
+    if itm.expendable(it) or (itm.charged(it) and (it.on_use_status or it.aftermath or it.on_use)):
         return "consumable"
     return "charge" if itm.charged(it) else ""
 

@@ -11,6 +11,7 @@ tip(tr, session, item) -> the hover: the kind and the record the status came fro
 """
 from typing import Any, NamedTuple, Optional, Tuple
 
+from wp.app import change_text
 from wp.app import effect_text as et
 from wp.app import status_end as se
 from wp.app import status_window as sw
@@ -148,6 +149,9 @@ def tip(tr, session, it):
         lines.append(se.nominal_tip(tr, e))                                      # package 58
     if e.effects:
         lines += [tr("statuses.tip.effects")] + effect_lines(tr, ch, e.effects, it.name)
+    rec = next((s for s in ch.statuses if s.sid == it.key), None) if it.what == STATUS else None
+    if rec is not None and rec.one_shot:             # package 73: what it changed when it started
+        lines.append(tr("statuses.tip.one_shot", list=", ".join(change_text.lines(tr, ch, rec.one_shot))))
     if it.what == ITEM:
         thing = next((x for x in ch.items if x.iid == it.key), None)
         words = et.acting(tr, ch, thing) if thing is not None else []

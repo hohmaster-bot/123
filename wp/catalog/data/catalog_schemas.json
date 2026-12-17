@@ -70,6 +70,7 @@
    {"name": "effects_off", "type": "list"},
    {"name": "effects_on", "type": "list"},
    {"name": "on_use_status", "type": "str"},
+   {"name": "on_use", "type": "list"},
    {"name": "ignore_bag_weight", "type": "bool"},
    {"name": "ilvl", "type": "int"},
    {"name": "qualification_n", "type": "int"},

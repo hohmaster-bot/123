@@ -13,7 +13,7 @@ offer(session, pid, raws=None) -> (deltas, refusal): a dry run of the command on
     stored); deltas = ((field, change), ...) of the shown fields (training, attention, comfort, OV, OT, base points)
     that change; refusal = the FormError / CommandError (None when it can be bought).
 """
-from wp.app import forms
+from wp.app import form_enums, forms
 from wp.app import purchases as pu
 
 PREFIX = "purchase:"
@@ -84,7 +84,7 @@ def title(session, pid, tr):
 
 def _choices(session, src):
     if src.startswith(forms.CODE):
-        return tuple(str(x) for x in forms._code_enum(src[len(forms.CODE):]))
+        return tuple(str(x) for x in form_enums.of(session, src[len(forms.CODE):]))
     return tuple(v for v, _t in pu.source_choices(session, src) or ())
 
 

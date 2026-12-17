@@ -9,6 +9,7 @@
 """
 from dataclasses import replace
 
+from wp.commands import changes
 from wp.commands.base import CommandError, command, commit
 from wp.model import derived_view as dv
 from wp.model import doll
@@ -155,6 +156,10 @@ def use_consumable(ch, iid="", n=1):
             started = replace(started, aftermath=it.aftermath, aftermath_ask=it.aftermath_ask,
                               aftermath_rule=it.aftermath_rule, aftermath_n=it.aftermath_n)
         new = cc._put_status(new, started)
+    source, changed = "item:" + it.iid, {}
+    for _ in range(n if it.on_use else 0):      # package 73: the one-time part of the use (wp/commands/changes.py)
+        new, got = changes.run(new, it.on_use, source)
+        changed = {k: changed.get(k, 0) + got.get(k, 0) for k in {**changed, **got}}
     after = ()
     if it.aftermath and not it.on_use_status:   # package 56: no status of the use: the aftermath right after the use
         from wp.model import aftermath
@@ -163,7 +168,8 @@ def use_consumable(ch, iid="", n=1):
         after = ((it.name,) + done,)
     from wp.commands import container_cmds as cc  # package 52: requirements warn, never block
     return commit(new, "use_consumable", "%s -%d (%d left)" % (it.name, n, have - n),
-                  dict({"warnings": cc.use_warnings(ch, it)}, **({"aftermath": after} if after else {})))
+                  dict({"warnings": cc.use_warnings(ch, it)}, **dict({"aftermath": after} if after else {},
+                                                                     **({"changes": changed} if changed else {}))))
 
 
 def _effects(effects):

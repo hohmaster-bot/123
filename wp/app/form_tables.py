@@ -69,6 +69,8 @@ def columns(session, tdef, key):
                 kind = fm.REF if str(src).startswith(fm.CATALOG) else fm.ENUM
             low, high = fm._limits(sub, name)
             f = fm.Field(name, kind, None, ch, low, high, True)      # a dict row may leave a key out
+        if name in tdef.get("open", ()):         # package 73: a list to choose from that also takes a typed text
+            f = f._replace(kind=fm.TEXT)
         out.append(f._replace(empty=f.empty or f.kind in (fm.TEXT, fm.LONG) or name in tdef.get("empty", ())))
     return tuple(out)
 
