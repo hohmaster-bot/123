@@ -57,8 +57,32 @@ def lines_tip(tr, title, total, lines):
 
 def damage_text(tr, r):
     base = (r["dice"] + (signed(r["damage"]) if r["damage"] else "")) if r["dice"] else signed(r["damage"])
-    extra = "".join(" +%s%s" % (d, (" " + n) if n else "") for d, n in r["extra_dice"])
-    return tr("attack.damage", text=base + extra)
+    return tr("attack.damage", text=base + types_text(tr, r["types"]) + parts_text(tr, r["parts"]))
+
+
+def type_name(tr, t):
+    """The damage type as a word after a number: "1d6 ogon'", "1d8 rubyashchee"."""
+    return tl.label(tr, "attack.part." + t, tr("damage_type." + t))
+
+
+def types_text(tr, types):
+    return " " + "/".join(type_name(tr, t) for t in types) if types else ""
+
+
+def part_text(tr, part):
+    """One more part of the damage (package 73): "1d6+1 ogon'"."""
+    dice, flat, dtype, note, _source = part
+    number = dice + (signed(flat) if flat else "") if dice else num.plain(flat)
+    return " ".join(x for x in (number, type_name(tr, dtype) if dtype else "", note) if x)
+
+
+def parts_text(tr, parts):
+    return "".join(" + " + part_text(tr, p) for p in parts)
+
+
+def parts_tip(tr, r):
+    """Where every part comes from."""
+    return [tr("attack.tip.part", part=part_text(tr, p), source=source_text(tr, p[-1])) for p in r["parts"]]
 
 
 def dice_note(tr, r):
@@ -124,7 +148,8 @@ class AttackList(QWidget):
             tip = tr("attack.missing", items=", ".join(r["missing"]) or "?") + NL + tip
         b.setToolTip(tip)
         dmg = QLabel(damage_text(tr, r))
-        dmg.setToolTip(lines_tip(tr, tr("attack.what.damage"), r["damage"], r["damage_lines"]) + NL + dice_note(tr, r))
+        dmg.setToolTip(lines_tip(tr, tr("attack.what.damage"), r["damage"], r["damage_lines"]) + NL + dice_note(tr, r)
+                       + "".join(NL + x for x in parts_tip(tr, r)))
         crit = QLabel(crit_text(tr, r))
         crit.setToolTip(tr("attack.tip.crit", range=r["crit_range"], mult=r["crit_mult"], lucky=r["lucky"],
                            hint=r["crit_hint"]))

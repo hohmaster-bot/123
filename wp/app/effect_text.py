@@ -3,7 +3,7 @@
 ("stat:str", "skill:climb", "resist:fire", "save:fort", "pool_max:ki", "const:<id>") by the name of its tail: the
 ability, the skill, the damage type, the resource of the character, the rule label."""
 TAIL = {"stat": ("stat.",), "check": ("stat.",), "skill": ("skill.",), "resist": ("damage.",), "absorber": ("damage.",),
-        "percent": ("damage.",), "save": ("number.",), "const": ("rules.",), "move": ("settings.move.", "param.")}
+        "percent": ("damage.",), "damage_part": ("damage.",), "save": ("number.",), "const": ("rules.",), "move": ("settings.move.", "param.")}
 WHOLE = ("effect_target.", "number.", "number.sheet:", "param.", "resource.")
 
 
@@ -40,8 +40,9 @@ def value(v):
 
 def effect(tr, ch, e):
     kind = _first(tr, ["btype." + e.btype]) if e.btype not in ("", "flat") else None
-    num = value(e.value) if not e.stat_mod else "+" + tr("effect_target.stat_mod", stat=tr("stat." + e.stat_mod))
-    tail = [x for x in (kind, e.dice, e.note) if x]
+    num = (" ".join([value(e.dice)] + [value(e.value)] * bool(e.value)) if e.dice else   # package 73: "+1d6 +2"
+           value(e.value)) if not e.stat_mod else "+" + tr("effect_target.stat_mod", stat=tr("stat." + e.stat_mod))
+    tail = [x for x in (kind, e.dice, e.note) if x and (x != e.dice or e.stat_mod)]
     return "%s %s%s" % (target(tr, ch, e.target), num, " (%s)" % ", ".join(tail) if tail else "")
 
 

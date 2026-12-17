@@ -7,6 +7,9 @@ done(tr, result) -> "HP +6, OT +3": what a command really changed (the "changes"
 """
 from wp.app import effect_text as et
 from wp.commands import changes
+from wp.model import defense_view as dfv
+
+TYPED = changes.TYPED                  # the action whose number the player types
 
 
 def name(tr, ch, target):
@@ -25,6 +28,10 @@ def name(tr, ch, target):
 def names(tr, ch):
     from wp.model.character import Character
     return {t: name(tr, ch, t) for t in changes.targets(ch if ch is not None else Character())}
+
+
+def damage_types(tr):
+    return {t: tr("damage_type." + t) for t in dfv.TYPES}
 
 
 def target_names(tr, ch, lang):

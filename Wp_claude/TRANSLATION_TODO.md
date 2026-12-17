@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2540)
+## Лишние ключи (нигде не нужны) (2553)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -96,8 +96,14 @@
 - `attack.maneuver_tip`
 - `attack.maneuver_weapon`
 - `attack.missing`
+- `attack.part.bludgeoning`
+- `attack.part.force`
+- `attack.part.piercing`
+- `attack.part.pure`
+- `attack.part.slashing`
 - `attack.tip.crit`
 - `attack.tip.line`
+- `attack.tip.part`
 - `attack.tip.total`
 - `attack.type.melee`
 - `attack.type.ranged`
@@ -527,6 +533,7 @@
 - `effect_target.crit_mult`
 - `effect_target.crit_range`
 - `effect_target.damage`
+- `effect_target.damage_part`
 - `effect_target.damage_per_pain`
 - `effect_target.dex_loss_cells`
 - `effect_target.dex_loss_chance_pct`
@@ -620,6 +627,10 @@
 - `form.bad_number`
 - `form.bad_row`
 - `form.cancel`
+- `form.col.damage_type`
+- `form.col.dice_count`
+- `form.col.die_size`
+- `form.col.flat`
 - `form.field.ability_damage`
 - `form.field.ability_permanent`
 - `form.field.action`
@@ -669,6 +680,7 @@
 - `form.field.damage`
 - `form.field.damage_medium`
 - `form.field.damage_medium2`
+- `form.field.damage_parts`
 - `form.field.damage_small`
 - `form.field.damage_small2`
 - `form.field.damage_text`
@@ -849,6 +861,7 @@
 - `gear.hover.base_buff`
 - `gear.hover.base_slots`
 - `gear.hover.charges`
+- `gear.hover.damage_parts`
 - `gear.hover.effects`
 - `gear.hover.on_use`
 - `gear.hover.place`

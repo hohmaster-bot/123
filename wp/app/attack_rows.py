@@ -5,7 +5,7 @@ character (RULES/combat.md "Maneuvers"). Numbers only: the program rolls no dice
 
 attack(s): {"kind": "attack", "id": record id, "weapon": item iid or "unarmed", "name": the item name ("" = unarmed),
     "type": melee / ranged / thrown, "group", "available", "missing" (names), "to_hit", "damage", "dice" (the dice of
-    the character's size, "" = none), "extra_dice" ((dice, note), ...), "crit_range", "crit_mult", "lucky",
+    the character's size, "" = none), "types" (of these dice), "parts" ((dice, flat, type, note, source name), ...), "crit_range", "crit_mult", "lucky",
     "iterative", "hit_lines" / "damage_lines": ((label, value, (source names ...)), ...)}.
 maneuver(s): {"kind": "maneuver", "id", "name", "available", "reasons" (ids), "cost" (actions, balance, spirit),
     "weapons": ((weapon name, to_hit, damage, cmb), ...)}.
@@ -14,6 +14,7 @@ sources are the records that give them (D-SRC): an item, a status, a feat, a wea
 """
 from wp.model import attack_kind as akd
 from wp.model import attack_view as av
+from wp.model import damage_parts as dp
 from wp.model import maneuver_view as mv
 from wp.model import records as rec
 from wp.model import sources as src
@@ -54,6 +55,15 @@ def _dice(ch, a):
     return (small if ch.size == SMALL else medium) or ""
 
 
+def _part(ch, p):
+    return p.dice, p.flat, p.dtype, p.note, _source(ch, p.source)
+
+
+def card_parts(ch, item):
+    """The extra damage written on the card of a weapon (the hover of the item)."""
+    return tuple(_part(ch, p) for p in dp.of_card(ch, item))
+
+
 def attack_row(ch, a):
     item = next((x for x in ch.items if x.iid == a.weapon), None)
     record = next((r for r in ch.attacks + rec.visible(ch) if r.rid == a.record), None)
@@ -61,7 +71,8 @@ def attack_row(ch, a):
     return {"kind": "attack", "id": a.record, "weapon": a.weapon, "name": _name(ch, a.weapon), "type": kind,
             "group": a.group, "available": bool(a.available), "missing": tuple(_name(ch, m) or m for m in a.missing),
             "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a),
-            "extra_dice": tuple(a.extra_dice), "crit_range": int(a.crit_range), "crit_mult": int(a.crit_mult),
+            "types": tuple(a.types),           # package 73: the types of the own dice and the parts of every source
+            "parts": tuple(_part(ch, p) for p in a.parts), "crit_range": int(a.crit_range), "crit_mult": int(a.crit_mult),
             "lucky": int(a.lucky), "iterative": int(a.iterative), "hit_lines": _lines(ch, a.to_hit_lines),
             "size": ch.size,                   # package 59 (P8, Q421): the damage hover names the dice column
             "damage_lines": _lines(ch, a.damage_lines), "crit_hint": a.crit_hint}

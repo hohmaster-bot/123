@@ -12,7 +12,6 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWi
 
 from wp.app import change_text
 from wp.app import favorite_names as fn
-from wp.commands import changes
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui.blocks import Block
@@ -225,7 +224,7 @@ class RemindersBlock(_Scroll):
 
     def act(self, nid, action):
         """The button of a reminder; package 73: a typed change asks for the number first."""
-        if action != changes.TYPED:
+        if action != change_text.TYPED:
             return self.run("run_trigger_action", nid=nid)
         note = next((n for n in self.session.character.trigger_notes if n.nid == nid), None)
         n = self.win.ask_typed(note) if note is not None and self.win is not None else None
@@ -260,7 +259,7 @@ class RemindersBlock(_Scroll):
             hl = QHBoxLayout(row)
             hl.setContentsMargins(0, 0, 0, 0)
             name, ended = self._status_name(target), self._status_name(src.split(":", 1)[-1])   # package 56
-            what = change_text.name(tr, self.session.character, target) if action == changes.TYPED else target
+            what = change_text.name(tr, self.session.character, target) if action == change_text.TYPED else target
             lab = QLabel(tr(text, amount=amount, target=what, name=name, ended=ended))   # a text key or a plain text
             lab.setWordWrap(True)
             hl.addWidget(lab, 1)

@@ -78,6 +78,9 @@ def from_entries(group_entries, weapon_entries, levels):
             if k in w:
                 v = w[k]
                 fields.append((k, tuple(v) if isinstance(v, list) else v))
+        if w.get("damage_parts"):      # package 73
+            from wp.catalog import convert
+            fields.append(("damage_parts", convert.damage_parts(w["damage_parts"])))
         if "qualification" in w:
             q = w["qualification"]
             if q not in levels:

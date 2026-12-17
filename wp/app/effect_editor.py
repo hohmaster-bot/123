@@ -72,7 +72,7 @@ def catalog_apply(session, kind, eid, op, index=0, form=None, field="effects"):
         elif not 0 <= int(index) < len(have):
             raise ef.EffectFormError("not_found", ("effects", index))
         elif op == "change":
-            have[int(index)] = ef.build(form)
+            have[int(index)] = ef.build(form, have[int(index)])
         else:
             del have[int(index)]
     except ef.EffectFormError as e:

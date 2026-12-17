@@ -26,6 +26,7 @@ import make_clementine as mk  # noqa: E402
 
 from wp.app import journal_text  # noqa: E402
 from wp.app.session import Session  # noqa: E402
+from wp.model.character import Item  # noqa: E402
 from wp.ui.form_dialog import open_form  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
 
@@ -204,9 +205,55 @@ S.case("names", "every choice of the one-time rows and of the triggers has a nam
        ([], [], ("change_resource", "ot", 2)))(_names)
 
 
+def sword(s, w):
+    """A sword with 1d6 of its own on the sheet, in the hands: 1d6 slashing (the card) and its form opened in play."""
+    s.dispatch("add_entry", collection="items", record=Item("blade", "Mech", kind="weapon", hands=1, groups=("one_handed",), damage_small="1d4",
+                                     damage_medium="1d6", dmg_type="S"))
+    s.dispatch("equip_hands", iid="blade")
+    s.dispatch("add_attack", iid="blade", group="one_handed", rid="r_blade")
+    settle()
+
+
+def damage(w):
+    return w.blocks["combat"].attack_list.widgets[("attack", "r_blade")]["damage"]
+
+
+def _blade():
+    """The part by the form of the item, a second one by a status made in "+ Status"."""
+    s, w = hero("blade")
+    sword(s, w)
+    before = damage(w).text()
+    d = open_form(w, "items_own", "blade")
+    rows(d.widgets["damage_parts"], {"dice_count": "1", "die_size": "6", "damage_type": "fire"})
+    saved = d.save()
+    settle()
+    lab = damage(w)
+    one = lab.text(), w.tr("damage_type.fire") + DASH + "Mech" in lab.toolTip()
+    from wp.ui.status_add import StatusAddDialog
+    sd = StatusAddDialog(w, "new")
+    sd.name.setText("Moroz")
+    sd.effect.target.setCurrentIndex(sd.effect.target.findData("damage_part:cold"))
+    sd.effect.value.setText("1d4+1")
+    sd.effect.plus.click()
+    sd.take()
+    settle()
+    lab = damage(w)
+    two = lab.text(), w.tr("damage_type.cold") + DASH + "Moroz" in lab.toolTip()
+    w.close()
+    return before, saved, one, two
+
+
+DASH = u" \u2014 "
+DMG = u"\u0443\u0440\u043e\u043d 1d6 \u0440\u0443\u0431\u044f\u0449\u0435\u0435"
+FIRE, COLD = u" + 1d6 \u043e\u0433\u043e\u043d\u044c", u" + 1d4+1 \u0445\u043e\u043b\u043e\u0434"
+S.case("blade", "the form of the weapon in play: + 1d6 fire; a status made in the window: + 1d4+1 cold; the hover names both sources",
+       (DMG, True, (DMG + FIRE, True), (DMG + FIRE + COLD, True)))(_blade)
+
+
 def _shot():
     s, w = hero("shot")
     _iid, _p, d = potion(s, w)
+    rows(d.widgets["damage_parts"], {"dice_count": "1", "die_size": "6", "damage_type": "fire"})
     d.resize(760, 800)
     d.show()
     settle()
@@ -219,6 +266,30 @@ def _shot():
 
 
 S.case("shot", "the picture of the form", True)(_shot)
+
+def _attack_shots():
+    """attack_parts_<dark|light>.png: the combat block with the sword, its own fire and the cold of a status."""
+    out = []
+    for theme in ("dark", "light"):
+        s, w = hero("parts_" + theme, theme)
+        sword(s, w)
+        d = open_form(w, "items_own", "blade")
+        rows(d.widgets["damage_parts"], {"dice_count": "1", "die_size": "6", "damage_type": "fire"})
+        d.save()
+        s.dispatch("apply_status", entry={"name": w.tr("damage_type.cold"), "kind": "buff", "duration": "infinite", "effects": [
+            {"target": "damage_part:cold", "value": 1, "dice": "1d4"}]}, source="own:cold")
+        settle()
+        lab = damage(w)
+        out.append(lab.width() >= lab.sizeHint().width() or lab.wordWrap())
+        b = w.blocks["combat"]
+        b.resize(620, 640)
+        settle()
+        b.grab().save(os.path.join(SHOTS, "attack_parts_%s.png" % theme), "PNG")
+        w.close()
+    return out
+
+
+S.case("attack-shots", "the whole line of the damage is seen in both themes", [True, True])(_attack_shots)
 
 if __name__ == "__main__":
     code = S.run()

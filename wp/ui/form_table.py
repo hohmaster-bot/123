@@ -14,7 +14,8 @@ from wp.ui import components as cp
 YES_NO = (("", "journal.no"), ("1", "journal.yes"))     # the stored texts of a yes / no cell (wp/app/forms.py)
 
 
-COLUMN_MIN, COLUMN_MAX = 72, 240        # px
+COLUMN_MIN, COLUMN_MAX = 72, 170        # px
+ROWS_SHOWN = 5                         # so many rows are seen without scrolling
 
 
 class TableField(QWidget):
@@ -29,8 +30,10 @@ class TableField(QWidget):
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         self.table = QTableWidget(0, len(field.columns))
-        self.table.setHorizontalHeaderLabels([label(tr, c.key) for c in field.columns])
-        self.table.setMinimumHeight(int(self.fontMetrics().height() * forms.DEF["table_lines"]))
+        short = {c.key: tr("form.col." + c.key) for c in field.columns}     # package 73: a short head, the long name in the hover
+        self.table.setHorizontalHeaderLabels([label(tr, k) if v == "form.col." + k else v for k, v in short.items()])
+        self.least = int(self.fontMetrics().height() * forms.DEF["table_lines"])
+        self.table.setMinimumHeight(self.least)
         self.table.cellChanged.connect(lambda _r, _c: self.changed.emit())
         lay.addWidget(self.table)
         bar = QHBoxLayout()
@@ -46,18 +49,21 @@ class TableField(QWidget):
             self.add_button.setEnabled(not field.value)
         for c, col in enumerate(field.columns):      # package 73: what to write in a column, where it is not plain
             tip = tr("form.tip." + col.key)
-            if tip != "form.tip." + col.key:
-                self.table.horizontalHeaderItem(c).setToolTip(tip)
+            self.table.horizontalHeaderItem(c).setToolTip(label(tr, col.key) if tip == "form.tip." + col.key else tip)
         for row in forms.text(field):
             self.add_row(row)
         self.fit()
 
     def fit(self):
         """The columns as wide as their words (a long list not wider than COLUMN_MAX), the last one takes the rest."""
+        self.table.horizontalHeader().setStretchLastSection(False)
         self.table.resizeColumnsToContents()
         for c in range(self.table.columnCount()):
             self.table.setColumnWidth(c, min(max(self.table.columnWidth(c), COLUMN_MIN), COLUMN_MAX))
         self.table.horizontalHeader().setStretchLastSection(True)
+        rows = sum(self.table.rowHeight(r) for r in range(min(self.table.rowCount(), ROWS_SHOWN)))
+        edges = self.table.frameWidth() + self.table.horizontalScrollBar().sizeHint().height()
+        self.table.setMinimumHeight(max(self.least, self.table.horizontalHeader().sizeHint().height() + rows + edges))
 
     def choice(self, key, value):
         """A choice in words: choice.<column>.<value>, then the name of a resource, else as it is."""

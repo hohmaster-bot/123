@@ -15,7 +15,7 @@ rounded DOWN, negative applied once. Morale and pain never touch the lucky die o
 the crit die. Crit hint (text only): x2 -> +0, x3 -> +4, x4 -> +8.
 """
 from dataclasses import dataclass, replace
-from typing import Tuple
+from typing import Any, Tuple
 
 from wp.catalog.feats_catalog import FINESSE, has_flag
 from wp.core import bonuses as bo
@@ -25,6 +25,7 @@ from wp.core import weapons as wpn
 from wp.model import attack_kind as akd
 from wp.model import blocks as blk
 from wp.model import classes as klass
+from wp.model import damage_parts as dp
 from wp.model import derived_view as dv
 from wp.model import iterative as itv
 from wp.model import items as itm
@@ -72,6 +73,8 @@ class AttackView:
     crit_range: int = 20               # lowest d20 that threatens a crit (base, keen, picks, feats)
     crit_mult: int = 2                 # weapon multiplier + effects "crit_mult" (package 16 A2)
     extra_dice: Tuple[Tuple[str, str], ...] = ()   # (dice, note) from the weapon's effects, e.g. ("1d6", "fire")
+    parts: Tuple[Any, ...] = ()        # package 73: damage_parts.Part of every source, shown after the own damage
+    types: Tuple[str, ...] = ()        # package 73: the damage types of the own dice
     cmb: int = 0                       # CMB with this record: sheet CMB + the record group's mastery attack (Q58)
     available: bool = True             # all weapons it needs are in the hands (records.attack_available)
     missing: Tuple[str, ...] = ()      # item ids that must be taken in hand
@@ -316,7 +319,7 @@ def attack(ch, record, extra=()):
                       lucky=wpn.lucky_threshold(rec.group_picks(ch, record.group), weapon_enchant(ch, item),
                                                 lucky_extra(blk.unblocked(ch, bonuses, bo.LUCKY), ids)),
                       crit_range=crit_range(ch, record, item, blk.unblocked(ch, bonuses, bo.CRIT_RANGE), ids),
-                      extra_dice=extra_dice(ch, item), cmb=record_cmb(ch, record),
+                      extra_dice=extra_dice(ch, item), parts=dp.parts(ch, item, ids), types=dp.own_types(item), cmb=record_cmb(ch, record),
                       available=ok, missing=why["missing"], in_hands=why["in_hands"],
                       drops_shield_ac=item is not None and rec.is_shield(item), iterative=it_pen,
                       abilities=pick_flags.abilities(ch, record.group), primary=record.primary,

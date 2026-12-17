@@ -29,7 +29,7 @@ def item_from_entry(entry, iid):
     return Item(iid=iid, name=entry["name"], effects_off=tuple(effect(e) for e in entry.get("effects_off", ())),
                 effects_on=tuple(effect(e) for e in entry.get("effects_on", ())), source="catalog:" + entry["id"],
                 pools=rt.grants_from_data(entry.get("pools")),      # package 68
-                on_use=one_shots(entry.get("on_use")),              # package 73
+                on_use=one_shots(entry.get("on_use")), damage_parts=damage_parts(entry.get("damage_parts")),    # package 73
                 rerolls=rr.from_data(entry.get("rerolls")), **fields)
 
 
@@ -61,6 +61,13 @@ STATUS_EXTRA = ("kind", "escape_dc", "aftermath", "aftermath_ask",    # package 
 def one_shots(rows):
     """Package 56: the one-time part of a catalog status ([{"resource": "temp_hp", "amount": 2}]): OneShot records."""
     return tuple(OneShot(str(o["resource"]), int(o.get("amount", 0)), str(o.get("dice", ""))) for o in (rows or ()))
+
+
+def damage_parts(rows):
+    """Package 73: the extra parts of the weapon damage ([{"dice_count": "1", "die_size": 6, "damage_type": "fire"}])."""
+    from wp.model.class_types import SpellDamage
+    return tuple(SpellDamage(**{k: str(v) if k in ("dice_count", "flat") else v for k, v in dict(d).items()})
+                 for d in (rows or ()))
 
 
 def one_shot_rows(records):

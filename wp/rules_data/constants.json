@@ -192,6 +192,7 @@
      "RESULT_LINES": "lines kept free for the result (UI, not a rule; package 73)"
     },
     "wp/ui/form_table.py": {
+     "ROWS_SHOWN": "rows of a form table seen without scrolling (UI, not a rule; package 73)",
      "COLUMN_MIN": "px, a column of a form table (UI, not a rule; package 73)",
      "COLUMN_MAX": "px, a column of a form table (UI, not a rule; package 73)"
     },

@@ -128,6 +128,7 @@ class Item:
     keen: bool = False                 # property "keen": doubles the BASE crit range (combat.md)
     range_ft: int = 0
     dmg_type: str = ""                 # P / S / B
+    damage_parts: Tuple[SpellDamage, ...] = ()   # package 73: more damage of this weapon ("+ 1d6 fire"), shown only
     durability: int = 0                # hardness (HD) typed by the author (base)
     hp: int = 0                        # item HP typed by the author (base)
     masterwork: bool = False           # masterwork (any item, activated or not): weapon +1 attack

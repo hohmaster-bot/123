@@ -29,6 +29,8 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `crit_range`: int
   - `crit_mult`: int
   - `extra_dice`: tuple[]
+  - `parts`: tuple[]
+  - `types`: tuple[]
   - `cmb`: int
   - `available`: bool
   - `missing`: tuple[]
@@ -623,7 +625,6 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - refreshes on its topic `resources` and on the commands that refresh every panel
 - returns: map
 - window: app/status_list.py, ui/layout_facts.py, ui/pool_rows.py, ui/resources_block.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
-- fields no window reads: `damage_types`
 - `account`: map
   - `attention`: int
   - `training`: int

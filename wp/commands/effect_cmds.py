@@ -34,9 +34,9 @@ def _owner(ch, collection, oid):
     return key, rec
 
 
-def _effect(form):
+def _effect(form, old=None):
     try:
-        return ef.build(form)
+        return ef.build(form, old)
     except ef.EffectFormError as e:
         raise CommandError("%s %s" % (e.reason, ", ".join(e.values)), e.reason, values=e.values)
 
@@ -69,7 +69,7 @@ def effect_change(ch, collection="", oid="", index=0, form=None, field=""):
     field = _field(collection, field)
     have = list(getattr(rec, field))
     i = _index(have, index)
-    have[i] = _effect(form)
+    have[i] = _effect(form, have[i])
     return commit(_put(ch, collection, key, rec, field, have), "effect_change", "%s %s #%d" % (collection, oid, i))
 
 

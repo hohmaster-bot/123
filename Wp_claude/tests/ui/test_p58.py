@@ -329,10 +329,12 @@ def _attacks():
 
 
 S.case("attack-list", "GP27 / GP62: Klementin (BAB 0, Str 10) with a dagger in the hand and pressure 7 (morale +3): "
-       "'Kinzhal +3', 'uron 1d4+3', 'krit ot 19, x2', blizhnij boj; 'Bezoruzhnyj +3', 'uron 1d3+3'; the hover names "
+       "'Kinzhal +3', 'uron 1d4+3' with its types (package 73), 'krit ot 19, x2', blizhnij boj; 'Bezoruzhnyj +3', 'uron 1d3+3'; the hover names "
        "BBA +0 (package 60: the owner term), Sila +0 and 'shkala morali' (no raw id); the button = use_attack: count 1, next 'Kinzhal -2'",
-       (("\u041a\u0438\u043d\u0436\u0430\u043b +3", "\u0443\u0440\u043e\u043d 1d4+3", "\u043a\u0440\u0438\u0442 \u043e\u0442 19, x2",
-         "\u0431\u043b\u0438\u0436\u043d\u0438\u0439 \u0431\u043e\u0439", "\u0411\u0435\u0437\u043e\u0440\u0443\u0436\u043d\u044b\u0439 +3", "\u0443\u0440\u043e\u043d 1d3+3"),
+       (("\u041a\u0438\u043d\u0436\u0430\u043b +3", "\u0443\u0440\u043e\u043d 1d4+3 "
+         "\u043a\u043e\u043b\u044e\u0449\u0435\u0435/\u0440\u0443\u0431\u044f\u0449\u0435\u0435", "\u043a\u0440\u0438\u0442 \u043e\u0442 19, x2",
+         "\u0431\u043b\u0438\u0436\u043d\u0438\u0439 \u0431\u043e\u0439", "\u0411\u0435\u0437\u043e\u0440\u0443\u0436\u043d\u044b\u0439 +3", "\u0443\u0440\u043e\u043d 1d3+3 "
+         "\u0434\u0440\u043e\u0431\u044f\u0449\u0435\u0435"),
         (True, True, True, True), (1, "\u041a\u0438\u043d\u0436\u0430\u043b \u22122"), True))(_attacks)
 
 

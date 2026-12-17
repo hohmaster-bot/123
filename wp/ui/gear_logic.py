@@ -10,9 +10,11 @@ hover lines from the views (no game number is computed here; D25: the pages chan
 - base_rows(items, gear): the items lying at the base, the immaterial ones first.
 - usable(it): what "Use" runs ("consumable" / "charge" / "").
 """
+from wp.app import attack_rows as ar
 from wp.app import change_text
 from wp.app import effect_text as et
 from wp.app import gear_data as gd
+from wp.ui import attack_list as al
 
 WARN_MARK = "\u26a0"                   # the yellow mark of an item with unmet requirements (shown by the font)
 
@@ -128,6 +130,10 @@ def hover_lines(it, gear, tr, warn_color, qual=None, ch=None):
     eff = et.acting(tr, ch, it)
     if eff:
         out.append((tr("gear.hover.effects", list=", ".join(eff)), ""))
+    if it.damage_parts:                # package 73 C: what the weapon does besides its own dice
+        own = ar.card_parts(ch, it)
+        if own:
+            out.append((tr("gear.hover.damage_parts", list=" + ".join(al.part_text(tr, p) for p in own)), ""))
     if it.on_use:                      # package 73: the one-time part of a use
         out.append((tr("gear.hover.on_use", list=", ".join(change_text.lines(tr, ch, it.on_use))), ""))
     if it.iid in gear["expendable"]:

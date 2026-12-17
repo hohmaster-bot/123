@@ -4,18 +4,22 @@ targets() -> every effect target an editor offers: the roll and defence targets 
     (wp/catalog/data/sheet_targets.json; a prefix target ends with ':' and takes an id) and const:<id> of every
     numeric rule constant (the view effect_targets).
 search(text) -> the targets containing the text (case-insensitive).
-build(form) -> Effect from a form {target, value, mode, condition, scope, situational, btype}, or EffectFormError
+build(form, old) -> Effect from a form {target, value, mode, condition, scope, situational, btype}, or EffectFormError
     (reason, values): a target outside the list, an empty value, a broken formula (the formula checker), "replace" on
     a target that is not a rule constant, an unknown condition kind, a scope where the target has none, an unknown
     bonus type. Invalid input never becomes an effect.
 form_of(effect) -> the form of an existing effect (the editor fills its fields); to_data(effect) -> the catalog form
     of an effect (only the fields that differ from the defaults).
 """
+from dataclasses import replace
+
 from wp.core import bonuses as bo
+from wp.core import dice as dc
 from wp.core import formula as fm
 from wp.core.effects import Effect
 
 CONST = "const:"
+DAMAGE_PART = "damage_part:"           # package 73: one more part of the weapon damage (wp/model/damage_parts.py)
 REPLACE = "replace"
 MODES = ("add", REPLACE)
 SCOPES = ("", "melee", "ranged")
@@ -36,11 +40,13 @@ class EffectFormError(ValueError):
 
 
 def targets():
+    from wp.model import defense_view as dfv
     from wp.model import sheet_targets as stg
     from wp.rules_data import rules as rd
     sheet = tuple(t for t in stg.TARGETS if t != CONST)
     consts = tuple(CONST + cid for cid in sorted(rd.numeric_ids()))
-    return tuple(sorted(set(CORE_TARGETS + sheet))) + consts
+    parts = tuple(DAMAGE_PART + t for t in dfv.TYPES)      # package 73: every damage type by its name
+    return tuple(sorted(set(CORE_TARGETS + sheet + parts))) + consts
 
 
 def search(text):
@@ -88,12 +94,22 @@ def _value(text):
     return v
 
 
-def build(form):
+def _dice(target, text):
+    """Package 73: "1d6" / "1d6+2" as the value of a damage target: (the dice, the flat part), else None."""
+    if not (target == bo.DAMAGE or target.startswith(DAMAGE_PART)) or not dc.valid(text):
+        return None
+    d = dc.parse(text)
+    return "%dd%d" % (d.count, d.size), d.bonus
+
+
+def build(form, old=None):
+    """old: the effect that is changed: what the form does not show (its weapon, its free note, its blocks) stays."""
     f = dict(form or {})
     target = str(f.get("target", "")).strip()
     if not target_ok(target):
         raise EffectFormError("unknown_effect_target", (target,))
-    value = _value(f.get("value"))
+    dice = _dice(target, f.get("value"))
+    value = dice[1] if dice else _value(f.get("value"))
     mode = f.get("mode") or "add"
     if mode not in MODES:
         raise EffectFormError("unknown_effect_mode", (mode,))
@@ -108,12 +124,18 @@ def build(form):
     btype = f.get("btype", "") or bo.FLAT
     if btype not in bo.TYPES:
         raise EffectFormError("unknown_bonus_type", (btype,))
-    return Effect(target, value, btype, note=REPLACE if mode == REPLACE else "", condition=cond,
-                  situational=str(f.get("situational", "") or "").strip(), scope=scope)
+    keep = old is not None and old.target == target
+    base = old if keep else Effect(target)
+    note = REPLACE if mode == REPLACE else base.note if base.note != REPLACE else ""
+    return replace(base, value=value, btype=btype, note=note, condition=cond, dice=dice[0] if dice else "",
+                   situational=str(f.get("situational", "") or "").strip(), scope=scope)
 
 
 def form_of(e):
-    return {"target": e.target, "value": str(e.value), "mode": REPLACE if e.note == REPLACE else "add",
+    value = str(e.value)
+    if e.dice and dc.valid(e.dice):        # package 73: "1d6" and "1d6+2" are written as one value
+        value = e.dice + ("%+d" % e.value if isinstance(e.value, int) and e.value else "")
+    return {"target": e.target, "value": value, "mode": REPLACE if e.note == REPLACE else "add",
             "condition": e.condition, "scope": e.scope, "situational": e.situational, "btype": e.btype}
 
 

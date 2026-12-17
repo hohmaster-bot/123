@@ -2,6 +2,7 @@
 "Damage parts"): the hit command and its window, the one-time changes of any value, the parts of the weapon damage."""
 A, U = ("model/test_pkg73a.py",), ("ui/test_p73.py",)
 B, V, CH = ("model/test_pkg73b.py",), ("ui/test_p73b.py",), "wp/commands/changes.py"
+C, DP = ("model/test_pkg73c.py",), "wp/model/damage_parts.py"
 HP, HC, DW, HD = "wp/model/hit_parts.py", "wp/commands/hit_cmds.py", "wp/ui/damage_window.py", "wp/app/hit_data.py"
 
 ENTRIES = [
@@ -70,7 +71,7 @@ ENTRIES = [
          new="    if False or", suites=B, rule="change_resource reaches every counter"),
     dict(id="p73b-ask", file="wp/app/typed_ask.py", old="    if session.ask_typed is None:", new="    if True:", suites=V,
          rule="the number is asked at once, in the undo step of the use"),
-    dict(id="p73b-button", file="wp/ui/status_blocks.py", old="        if action != changes.TYPED:", new="        if True:", suites=V,
+    dict(id="p73b-button", file="wp/ui/status_blocks.py", old="        if action != change_text.TYPED:", new="        if True:", suites=V,
          rule="the button of the waiting reminder asks for the number"),
     dict(id="p73b-journal", file="wp/app/journal_text.py", old='    if isinstance(res.get("changes"), dict):', new="    if False:", suites=V,
          rule="the journal says what a one-time part changed"),
@@ -80,4 +81,29 @@ ENTRIES = [
          rule="the lists name the counters in the language of the player"),
     dict(id="p73b-catalog", file="wp/catalog/convert.py", old='on_use=one_shots(entry.get("on_use")),', new="", suites=B,
          rule="a consumable of the catalog brings its one-time part"),
+    # ------------------------------------------------------------ C: the parts of the weapon damage
+    dict(id="p73c-card", file=DP, old="    return tuple(of_card(ch, item) + of_effects(ch, item, ids))", new="    return tuple(of_effects(ch, item, ids))",
+         suites=C + V, rule="the card of the weapon has more damage parts"),
+    dict(id="p73c-effects", file=DP, old="    return tuple(of_card(ch, item) + of_effects(ch, item, ids))", new="    return tuple(of_card(ch, item))",
+         suites=C + V, rule="any source may add a part of the damage"),
+    dict(id="p73c-works", file=DP, old="item is not None and dv.works(ch, item) else ()", new="item is not None else ()", suites=C,
+         rule="a destroyed weapon has no damage"),
+    dict(id="p73c-other-weapon", file=DP, old=" or e.weapon is None and _other_weapon(ch, src, item):", new=":", suites=C,
+         rule="the enchantment of a weapon belongs to that weapon"),
+    dict(id="p73c-bound", file=DP, old="        if e.weapon is not None and e.weapon not in ids or", new="        if", suites=C,
+         rule="an effect bound to a weapon counts for it only"),
+    dict(id="p73c-no-double", file=DP, old="        flat = int(e.as_bonus(src, ctx).value) if typed else 0", new="        flat = int(e.as_bonus(src, ctx).value)",
+         suites=C, rule="the number of an effect on 'damage' is in the total already"),
+    dict(id="p73c-types", file=DP, old='"S": "slashing"', new='"S": "piercing"', suites=C + V, rule="P / S / B: piercing, slashing, bludgeoning"),
+    dict(id="p73c-form-dice", file="wp/model/effect_form.py", old="    dice = _dice(target, f.get(\"value\"))", new="    dice = None", suites=C + V,
+         rule="1d6 may be written as the value of a damage part"),
+    dict(id="p73c-form-ac", file="wp/model/effect_form.py", old="    if not (target == bo.DAMAGE or target.startswith(DAMAGE_PART)) or not dc.valid(text):",
+         new="    if not dc.valid(text):", suites=C, rule="dice are for the damage only"),
+    dict(id="p73c-form-keeps", file="wp/model/effect_form.py", old="    keep = old is not None and old.target == target", new="    keep = False",
+         suites=C, rule="a changed effect keeps what the form does not show"),
+    dict(id="p73c-line", file="wp/ui/attack_list.py", old="types_text(tr, r[\"types\"]) + parts_text(tr, r[\"parts\"])", new="types_text(tr, r[\"types\"])",
+         suites=V, rule="the attack shows the whole line of the damage"),
+    dict(id="p73c-hover", file="wp/ui/attack_list.py", old="for x in parts_tip(tr, r)", new="for x in ()", suites=V, rule="the hover names the source of every part"),
+    dict(id="p73c-catalog", file="wp/catalog/convert.py", old='damage_parts=damage_parts(entry.get("damage_parts")),', new="", suites=C,
+         rule="the parts come with a catalog item"),
 ]
