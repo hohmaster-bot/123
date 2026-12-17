@@ -50,16 +50,17 @@ S.case("basic-rows", "weapons.md [OWNER]: group Basic/simple rows",
     lambda: wc.group_weapons(CAT, "basic_simple"))
 
 # Dagger: 1 gp = 10 sp, 1d3/1d4, 19+ (x2), 10 ft, weight L (-> 1 L, Q21), P/S, finesse, 1H, HD 10, HP 1.
+# package 72 E (owner): the prices of the table / 10 (silver -> the scale of the armor): 10 -> 1, 5 -> 0.5, 1 -> 0.1
 S.case("dagger-card", "owner table: Dagger",
-       (10, "1d3", "1d4", 19, 2, 10, 1, "P/S", True, 1, 10, 1))(
+       (1, "1d3", "1d4", 19, 2, 10, 1, "P/S", True, 1, 10, 1))(
     lambda: (lambda c: (c.price_sp, c.damage_small, c.damage_medium, c.crit_range, c.crit_mult, c.range_ft,
                         c.weight_l, c.dmg_type, c.finesse, c.hands, c.durability, c.hp))(card("dagger")))
 # Light crossbow: 1 gp, 1d6/1d8, 19-20 (x2), 80 ft, weight 1 (-> 10 L, Q21), P, 2H, HD 3, HP 2.
-S.case("crossbow-card", "owner table: Light crossbow", (10, "1d6", "1d8", 19, 80, 10, "P", 2, 3, 2))(
+S.case("crossbow-card", "owner table: Light crossbow", (1, "1d6", "1d8", 19, 80, 10, "P", 2, 3, 2))(
     lambda: (lambda c: (c.price_sp, c.damage_small, c.damage_medium, c.crit_range, c.range_ft, c.weight_l,
                         c.dmg_type, c.hands, c.durability, c.hp))(card("light_crossbow")))
 # Stiletto: 5 sp, x3 (crit on 20), HD 10, HP 1, qualification Skilled -> level 4.
-S.case("stiletto-card", "owner table: Stiletto, qualification Skilled = 4", (5, 20, 3, 10, 1, 4, True))(
+S.case("stiletto-card", "owner table: Stiletto, qualification Skilled = 4", (0.5, 20, 3, 10, 1, 4, True))(
     lambda: (lambda c: (c.price_sp, c.crit_range, c.crit_mult, c.durability, c.hp, c.required_level, c.finesse))(
         card("stiletto")))
 S.case("qualification-words", "weapons.md: qualification as words, mapped to levels",
@@ -72,7 +73,7 @@ S.case("quarterstaff-double", "owner (B1, Q21): Quarterstaff is a double weapon,
        (True, ("1d4", "1d6"), ("1d4", "1d6"), 2))(
     lambda: (lambda c: (c.double, (c.damage_small, c.damage_medium), (c.damage_small2, c.damage_medium2), c.hands))(
         card("quarterstaff")))
-S.case("bolts-ammo", "weapons.md: bolts are ammo with a quantity of 10 (pkg 14, Q86: count -> quantity)", ("ammo", 10, 1, 0, 1))(
+S.case("bolts-ammo", "weapons.md: bolts are ammo with a quantity of 10 (pkg 14, Q86: count -> quantity)", ("ammo", 10, 0.1, 0, 1))(
     lambda: (lambda c: (c.kind, c.quantity, c.price_sp, c.durability, c.hp))(card("bolts")))
 
 # ------------------------------------------------------------ unarmed as weapon

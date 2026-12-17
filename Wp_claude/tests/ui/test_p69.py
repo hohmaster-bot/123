@@ -134,7 +134,7 @@ def _():
     return a, b, warned, (c, line.money.text(), w.blocks["tabs"].message.text() == ru("gear.money_bad"))
 
 
-@S.case("money-catalog", "part A: 25; the catalog, a dagger for 10, Buy -> 15 on the line", ("15", 15))
+@S.case("money-catalog", "part A: 25; the catalog, a dagger for 1 (package 72), Buy -> 24 on the line", ("24", 24))
 def _():
     s, w = started(coins=25)
     cp = open_page(w, "catalogs").page

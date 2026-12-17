@@ -138,7 +138,7 @@ class SourcesDialog(SizedDialog, QDialog):
         self.setWindowTitle(tr("sources.title", number=self.number_name(tr)))
         self.total.setText(tr("sources.effects") if v.get("effects_only") else tr("sources.total", total=v["total"]))
         if v.get("load"):                  # package 59 (GP41): the rows shift the load limits (in B)
-            self.total.setText(tr("sources.load.total", total="%+d" % v["total"], l=v["total"] * v["load"]["per_b"]))
+            self.total.setText(tr("sources.load.total", l="%+d" % (v["total"] * v["load"]["per_b"])))
         self.table.setHorizontalHeaderLabels([tr("sources.col." + c) for c in ("name", "kind", "value", "on")] + [""])
         self.show_all.setText(tr("sources.show_all"))
         rows = dl.visible_rows(v["rows"], self.show_all.isChecked())

@@ -32,6 +32,7 @@ from wp.catalog import schema
 from wp.catalog import skills_catalog as sc
 from wp.commands.base import CommandError, command, commit, pay_training
 from wp.commands.race_cmds import _granted
+from wp.core import decimals as dc
 from wp.core import training as tr
 from wp.model import ids
 from wp.model import races
@@ -318,7 +319,7 @@ def _buy_for_money(ch, kind, e, levels):
     if cost is None:
         raise CommandError("%s has no price in money" % e["id"], "no_money_price", values=(e.get("name") or e["id"],))
     new = taken(ch, kind, e, check=True, levels=levels)
-    new = replace(new, coins=ch.coins - cost)
+    new = replace(new, coins=dc.tidy(ch.coins - cost))
     warn = list(_warned(new, kind, ch).get("warnings", ())) + (["money_negative"] if new.coins < 0 else [])
     return commit(new, "catalog_buy", "%s %s for %d money" % (kind, e["id"], cost),
                   dict({"kind": kind, "id": e["id"], "money": cost}, **({"warnings": warn} if warn else {})))

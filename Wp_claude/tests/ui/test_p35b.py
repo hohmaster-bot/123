@@ -81,7 +81,7 @@ def _clicks():
 
 S.case("b-click", "pkg 35: a click on a number of the state line opens its Sources (pain 1, load = the Str mod +2 of the "
        "limits; out of combat the morale too)",
-       [("pain", "Total 1"), ("load", "Load limits shift: +2 B (20 L)"), ("morale", "Total 0")])(_clicks)
+       [("pain", "Total 1"), ("load", "Load limits shift: +20 b"), ("morale", "Total 0")])(_clicks)
 
 
 def _second():

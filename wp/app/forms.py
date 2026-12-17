@@ -41,7 +41,7 @@ NAME_FIELDS = ("name", "title")
 CHAR_NAME = "name"                     # package 42 (decision 3): the character name (set_character_name; the file keeps
                                        # its name, Save as renames it); an old file shows its file name
 _INT = re.compile(r"^\s*[-+]?\d+\s*$")
-_NUM = re.compile(r"^\s*[-+]?\d+(\.\d+)?\s*$")
+_NUM = re.compile(r"^\s*[-+]?\d+([.,]\d+)?\s*$")
 
 Field = namedtuple("Field", "key kind value choices low high empty columns table", defaults=((), None))
 TABLE = "table"                         # a list / table of rows (package 42 P1: wp/app/form_tables.py)
@@ -342,7 +342,7 @@ def parse(field, raw):
     if k == NUMBER:
         if not _NUM.match(raw):
             raise FormError("form.bad_number", (name, raw))
-        v = float(raw)
+        v = float(raw.replace(",", "."))
         return int(v) if v.is_integer() else v
     if k == FORMULA:
         if _INT.match(raw):

@@ -2,6 +2,7 @@
 only wp/app). Names of places, the "Use" kind of an item, the doll entries, the own-ability kinds, the class record
 numbers (with the character's rule overrides)."""
 from wp.commands import container_cmds as cc
+from wp.core import decimals as dc
 from wp.model import doll_layout as dl
 from wp.model import gear_view as gv
 from wp.model import money
@@ -13,7 +14,7 @@ ENTRY_IDS, HAND_ENTRIES = dl.ENTRY_IDS, dl.HAND_ENTRIES
 READY, POUCH_SLOT, HANDS_SLOT = gv.READY, gv.itm.POUCH_SLOT, gv.itm.HANDS_SLOT
 UNARMED, slot_of = gv.itm.UNARMED, gv.itm.slot_of
 PICTURE = "item"                       # the image_for target kind of an item picture (package 69)
-money_parse = money.parse
+money_parse, tidy = money.parse, dc.tidy
 
 
 def slot_ids(session):

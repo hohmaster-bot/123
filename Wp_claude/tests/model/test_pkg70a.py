@@ -172,8 +172,8 @@ def _():
             itm.immaterial(old_file().items[0]))
 
 
-@S.case("old-quantity", "arrows of package 69 (14 of 20 charges, 3 L, in the unload) -> 14 pieces of 0 L (3 L / 20), used up; delete-at-0 is "
-        "kept; 2 scrolls of 3 charges, 1 used -> 5", ((14, True, None, 0, True), 5))
+@S.case("old-quantity", "arrows of package 69 (14 of 20 charges, 3 L, in the unload) -> 14 pieces of 0.15 (3 / 20, package 72), used up; delete-at-0 is "
+        "kept; 2 scrolls of 3 charges, 1 used -> 5", ((14, True, None, 0.15, True), 5))
 def _():
     it = old_file(pouch=True, usage=use(14, 20), weight_l=3, delete_when_empty=True).items[0]
     two = old_file(consumable=True, quantity=2, usage=use(2, 3)).items[0]

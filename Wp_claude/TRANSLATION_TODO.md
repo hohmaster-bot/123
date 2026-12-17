@@ -871,7 +871,6 @@
 - `gear.quick.goes_consumable`
 - `gear.quick.immaterial`
 - `gear.quick.immaterial_hint`
-- `gear.quick.litres`
 - `gear.quick.name`
 - `gear.quick.no_slot`
 - `gear.quick.place`
@@ -880,6 +879,7 @@
 - `gear.quick.recharge`
 - `gear.quick.slot`
 - `gear.quick.title`
+- `gear.quick.unit`
 - `gear.quick.weight`
 - `gear.ready`
 - `gear.ready_always`

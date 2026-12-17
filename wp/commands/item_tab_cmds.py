@@ -13,6 +13,7 @@
 from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
+from wp.core import decimals as dc
 from wp.model import ids
 from wp.model import items as itm
 
@@ -81,19 +82,19 @@ def delete_empty(result):
 
 
 @command
-def set_money(ch, value=0):
-    value = int(value)
-    return commit(replace(ch, coins=value), "set_money", "money %d" % value,
+def set_money(ch, value=0.0):
+    value = dc.tidy(value)
+    return commit(replace(ch, coins=value), "set_money", "money %s" % value,
                   dict({"money": value}, **({"warnings": ["money_negative"]} if value < 0 else {})))
 
 
 @command
-def set_food(ch, count=0, weight_l=0):
-    count, weight_l = int(count), int(weight_l)
+def set_food(ch, count=0, weight_l=0.0):
+    count, weight_l = int(count), dc.number(weight_l)
     for v in (count, weight_l):
         if v < 0:
             raise CommandError("food below 0", "out_of_range", values=(v, 0, None), min=0)
-    return commit(replace(ch, food_count=count, food_weight_l=weight_l), "set_food", "food %d x %d L" % (count, weight_l))
+    return commit(replace(ch, food_count=count, food_weight_l=weight_l), "set_food", "food %d x %s" % (count, weight_l))
 
 
 def _base_unarmed(ch):

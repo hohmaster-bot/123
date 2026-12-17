@@ -17,6 +17,7 @@ from wp.ui import slot_icons as si
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.dialogs import _Base
 from wp.ui.flow_layout import FlowLayout, flow_policy
+from wp.ui.weight_box import WeightBox
 
 PICTURE_PX = 96                        # the picture of the item card (UI)
 IMAGES = "PNG, JPG, WEBP, SVG (*.png *.jpg *.jpeg *.gif *.webp *.svg)"   # the file chooser (image_add checks the content)
@@ -188,9 +189,9 @@ class MoneyFood(QWidget):
         self.money.setMaximumWidth(self.money.fontMetrics().horizontalAdvance("0" * MONEY_CHARS))
         self.money.editingFinished.connect(self._money)
         self.food_name, self.food_by, self.food_total = QLabel(), QLabel(), QLabel()
-        self.count, self.weight = QSpinBox(), QSpinBox()
+        self.count, self.weight = QSpinBox(), WeightBox(SPIN_MAX)
         for b in (self.count, self.weight):
-            b.setRange(0, SPIN_MAX)
+            b.setMaximum(SPIN_MAX)
             b.setKeyboardTracking(False)
             b.setFixedWidth(SPIN_PX)
             b.valueChanged.connect(self._food)
@@ -213,10 +214,10 @@ class MoneyFood(QWidget):
         count, weight = gear["food"]
         self.food_name.setText(tr("gear.food"))
         self.food_by.setText(tr("gear.food_by"))
-        self.weight.setSuffix(" " + tr("gear.quick.litres"))
+        self.weight.setSuffix(" " + tr("gear.quick.unit"))
         self.count.setValue(count)
-        self.weight.setValue(weight)
-        self.food_total.setText(tr("gear.food_total", n=count * weight))
+        self.weight.show_weight(weight)
+        self.food_total.setText(tr("gear.food_total", n=gd.tidy(count * weight)))
         for w in (self.food_name, self.count, self.weight, self.food_total):
             w.setToolTip(tr("gear.food_hint"))
         self._filling = False
@@ -234,4 +235,4 @@ class MoneyFood(QWidget):
     def _food(self, _=0):
         if self._filling or self.page.session is None:
             return None
-        return self.page.run("set_food", count=int(self.count.value()), weight_l=int(self.weight.value()))
+        return self.page.run("set_food", count=int(self.count.value()), weight_l=self.weight.weight())

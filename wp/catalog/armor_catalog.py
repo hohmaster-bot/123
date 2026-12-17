@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from typing import Optional, Tuple
 
 from wp.catalog import store as cs
+from wp.core import decimals as dc
 from wp.model.character import SHIELD, Item
 
 ARMOR_SLOT = "armor"                   # the doll slot of armor (catalog doll_slots, RULES/doll.md)
@@ -27,7 +28,7 @@ class ArmorTemplate:
     name: str
     kind: str
     category: str
-    weight_l: int = 0
+    weight_l: float = 0
     price: str = ""
     access_class: Optional[int] = None
     ac_bonus: int = 0
@@ -63,7 +64,7 @@ def _row(d):
     if d["category"] not in CATEGORIES[kind]:
         raise ValueError("unknown category %r for %s" % (d["category"], d.get("id")))
     return ArmorTemplate(
-        aid=d["id"], name=d["name"], kind=kind, category=d["category"], weight_l=int(d.get("weight", 0)),
+        aid=d["id"], name=d["name"], kind=kind, category=d["category"], weight_l=dc.number(d.get("weight", 0)),
         price=str(d.get("price", "")), access_class=d.get("access_class"), ac_bonus=int(d.get("ac_bonus", 0)),
         touch_bonus=int(d.get("touch_bonus", 0)), max_dex=d.get("max_dex"),
         skill_penalty=int(d.get("skill_penalty", 0)), speed_penalty_ft=int(d.get("speed_penalty_ft", 0)),

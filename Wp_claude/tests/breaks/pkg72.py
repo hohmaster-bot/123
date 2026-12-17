@@ -1,6 +1,6 @@
 """Break registry: package 72 (RULES/buffs.md "Filters and colours", "How a status starts", "When a status ends";
 RULES/gear.md the weight in balks): the kinds of a status, the boxes, the ends, the weight and the price scale."""
-M, U = ("model/test_pkg72a.py",), ("ui/test_p72.py",)
+M, U, E = ("model/test_pkg72a.py",), ("ui/test_p72.py",), ("model/test_pkg72b.py",)
 SK, SL, UL = "wp/model/status_kinds.py", "wp/app/status_list.py", "wp/ui/status_list.py"
 RC, SC, EF = "wp/commands/resource_cmds.py", "wp/commands/status_cmds.py", "wp/core/effects.py"
 
@@ -59,4 +59,21 @@ ENTRIES = [
     dict(id="p72-temp-hp", file=EF, old="    return status.duration == TICKS or status.duration in PICKED_ENDS",
          new="    return status.duration in (TICKS, END_OF_COMBAT, INFINITE)", suites=M,
          rule="D: the temp HP of a status until a rest live with it"),
+    # ------------------------------------------------------------ E: the weight in balks, the prices, the stick
+    dict(id="p72-weight-sum", file="wp/model/load_view.py", old="    return dc.tidy(sum(itm.weight_l(it) for it in ch.items\n                       if not",
+         new="    return int(sum(itm.weight_l(it) for it in ch.items\n                       if not", suites=E + U, rule="E: 0.1 counts in the load"),
+    dict(id="p72-weight-noise", file="wp/core/decimals.py", old="    return number(round(number(v), PLACES))", new="    return number(v)",
+         suites=E, rule="E: 0.1 x 3 = 0.3"),
+    dict(id="p72-weight-stored", file="wp/commands/container_cmds.py", old="dc.number(weight_l or 0)", new="int(weight_l or 0)", suites=E + U,
+         rule="E: the exact weight is stored"),
+    dict(id="p72-arrow", file="wp/storage/read_compat.py", old="max(1, it.quantity) / full)", new="max(1, it.quantity) // full)",
+         suites=("model/test_pkg70a.py",), rule="E: one of 20 arrows of 3 balks = 0.15"),
+    dict(id="p72-comma", file="wp/app/forms.py", old='        v = float(raw.replace(",", "."))', new="        v = float(raw)", suites=U,
+         rule="E: 0,2 typed with a comma"),
+    dict(id="p72-label", file="wp/i18n/ru.json", old='"tabs_page.col.weight": "', new='"tabs_page.col.weight": "L ', suites=E + U,
+         rule="E: the unit is the balk"),
+    dict(id="p72-dagger", file="wp/catalog/data/weapons.json", old='   "price_sp": 1,\n   "damage_small": "1d3"', new='   "price_sp": 10,\n   "damage_small": "1d3"',
+         suites=E, rule="E: the silver prices / 10"),
+    dict(id="p72-money-part", file="wp/model/money.py", old="        return dc.tidy(v) if v >= 0 else None", new="        return int(v) if v >= 0 else None",
+         suites=E, rule="E: a price may be a part of a unit"),
 ]

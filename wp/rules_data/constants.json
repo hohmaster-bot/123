@@ -64,9 +64,9 @@
   {"id": "weapons.durability_expert_pct", "value": 70, "type": "int", "group": "weapons", "unit": "percent", "description": "hardness per expert pick", "label": "rules.weapons.durability_expert_pct", "min": 0, "max": 1000000},
   {"id": "dice.d20_faces", "value": 20, "type": "int", "group": "weapons", "unit": "faces", "description": "the d20 (crit base range 20+)", "label": "rules.dice.d20_faces", "min": 0, "max": 1000000},
   {"id": "weapons.keen_multiplier", "value": 2, "type": "int", "group": "weapons", "unit": "", "description": "keen multiplies the BASE crit range", "label": "rules.weapons.keen_multiplier", "min": 0, "max": 1000000},
-  {"id": "load.light_max_l", "value": 59, "type": "int", "group": "derived", "unit": "L", "description": "light load up to this (5.9 B)", "label": "rules.load.light_max_l", "min": 0, "max": 1000000},
-  {"id": "load.heavy_max_l", "value": 109, "type": "int", "group": "derived", "unit": "L", "description": "heavy load up to this (10.9 B)", "label": "rules.load.heavy_max_l", "min": 0, "max": 1000000},
-  {"id": "load.l_per_b", "value": 10, "type": "int", "group": "derived", "unit": "L", "description": "L in one B; thresholds shift by Str mod * this", "label": "rules.load.l_per_b", "min": 0, "max": 1000000},
+  {"id": "load.light_max_l", "value": 59, "type": "int", "group": "derived", "unit": "balk", "description": "light load up to this", "label": "rules.load.light_max_l", "min": 0, "max": 1000000},
+  {"id": "load.heavy_max_l", "value": 109, "type": "int", "group": "derived", "unit": "balk", "description": "heavy load up to this", "label": "rules.load.heavy_max_l", "min": 0, "max": 1000000},
+  {"id": "load.l_per_b", "value": 10, "type": "int", "group": "derived", "unit": "balk", "description": "the load thresholds shift by Str mod * this", "label": "rules.load.l_per_b", "min": 0, "max": 1000000},
   {"id": "load.heavy_armor_penalty", "value": -2, "type": "int", "group": "derived", "unit": "penalty", "description": "heavy load or above: the armor check penalty of the skills changes by this (owner 2026-12-10, package 61)", "label": "rules.load.heavy_armor_penalty", "min": -1000000, "max": 0},
   {"id": "balance.per_ability_damage", "value": 2, "type": "int", "group": "sheet", "unit": "balance", "description": "1 point of ability damage lowers the current balance by this (owner 2026-12-10, package 61)", "label": "rules.balance.per_ability_damage", "min": 0, "max": 1000000},
   {"id": "balance.per_ability_drain", "value": 3, "type": "int", "group": "sheet", "unit": "balance", "description": "1 point of ability drain (permanent damage) lowers the current balance by this (owner 2026-12-10, package 61)", "label": "rules.balance.per_ability_drain", "min": 0, "max": 1000000},
@@ -129,7 +129,7 @@
   {"id": "items.broken_weapon_penalty", "value": -2, "type": "int", "group": "items", "unit": "to-hit", "description": "a broken weapon: attack and damage", "label": "rules.items.broken_weapon_penalty", "min": -1000000, "max": 1000000},
   {"id": "items.masterwork_attack", "value": 1, "type": "int", "group": "items", "unit": "to-hit", "description": "masterwork weapon attack bonus", "label": "rules.items.masterwork_attack", "min": 0, "max": 1000000},
   {"id": "items.masterwork_penalty_relief", "value": 1, "type": "int", "group": "items", "unit": "skill", "description": "masterwork armor: skill penalty smaller by", "label": "rules.items.masterwork_penalty_relief", "min": 0, "max": 1000000},
-  {"id": "items.pouch_capacity_l", "value": 10, "type": "int", "group": "items", "unit": "L", "description": "the unload (belt pouch) capacity in L (RULES/gear.md Belt (unload): Base 10 L); effects pouch_capacity add to it; over it is a warning", "label": "rules.items.pouch_capacity_l", "min": 0, "max": 1000000},
+  {"id": "items.pouch_capacity_l", "value": 10, "type": "int", "group": "items", "unit": "balk", "description": "the unload (belt pouch) capacity in balks (RULES/gear.md Belt (unload): base 10); effects pouch_capacity add to it; over it is a warning", "label": "rules.items.pouch_capacity_l", "min": 0, "max": 1000000},
   {"id": "items.broken_at_fraction", "value": 2, "type": "int", "group": "items", "unit": "", "description": "broken at max HP / this and below", "label": "rules.items.broken_at_fraction", "min": 0, "max": 1000000},
   {"id": "items.broken_skill_mult", "value": 2, "type": "int", "group": "items", "unit": "", "description": "a broken armor's skill penalty is multiplied by", "label": "rules.items.broken_skill_mult", "min": 0, "max": 1000000},
   {"id": "items.hardness_per_enchant", "value": 2, "type": "int", "group": "items", "unit": "hardness", "description": "hardness + this * enchantment N", "label": "rules.items.hardness_per_enchant", "min": 0, "max": 1000000},
@@ -183,6 +183,13 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/ui/weight_box.py": {
+     "STEP": "the step of the weight field (UI, not a rule; package 72)",
+     "PLACES": "the decimals of the weight field (UI, not a rule; package 72)"
+    },
+    "wp/core/decimals.py": {
+     "PLACES": "the decimals of a shown weight or price (a format, not a rule; package 72)"
+    },
     "wp/ui/status_list.py": {
      "ICON": "px, the picture of a status (UI, not a rule; package 72)",
      "NAME_LEAST": "px, the narrowest name (UI, not a rule; package 72)",

@@ -17,6 +17,7 @@ really work"). Warn, never block (DESIGN.md 4): every warning id goes to Result.
 from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
+from wp.core import decimals as dc
 from wp.core.effects import Status
 from wp.model import gear_view as gv
 from wp.model import ids
@@ -76,7 +77,7 @@ def move_item(ch, iid="", place=gv.BAG):
 
 
 @command
-def add_own_item(ch, name="", place=gv.BAG, immaterial=False, tower=False, weight_l=0, quantity=1, slot="",
+def add_own_item(ch, name="", place=gv.BAG, immaterial=False, tower=False, weight_l=0.0, quantity=1, slot="",
                  charges=0, recharge=us.MANUAL, base_slot_cost=1, consumable=False):
     """Package 58 (GP22): the short form of the Inventory tab also gives the weight (L), the quantity and the slot.
     Package 70: consumable = the quantity is used up (made for the unload without a slot it always is; it goes to the
@@ -84,7 +85,7 @@ def add_own_item(ch, name="", place=gv.BAG, immaterial=False, tower=False, weigh
     name = str(name).strip()
     if not name:
         raise CommandError("an item needs a name", "name_required")
-    weight_l, quantity, slot = int(weight_l or 0), int(quantity if quantity not in (None, "") else 1), str(slot or "")
+    weight_l, quantity, slot = dc.number(weight_l or 0), int(quantity if quantity not in (None, "") else 1), str(slot or "")
     if weight_l < 0:
         raise CommandError("the weight cannot be negative", "out_of_range", values=(weight_l, 0, None), min=0)
     if quantity < 1:

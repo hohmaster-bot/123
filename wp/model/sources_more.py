@@ -47,6 +47,7 @@ def comfort_max(ch):
 
 
 def load_detail(ch):
+    from wp.core import decimals as dc
     from wp.model import gear_view as gv
     from wp.model import items as itm
     from wp.model import load_view as lv
@@ -58,10 +59,10 @@ def load_detail(ch):
             continue
         place = gv.place(it)
         dropped = ch.ignore_bag_weight and lv.in_bag(it)
-        w = itm.weight_l(it)
+        w = dc.tidy(itm.weight_l(it))
         if w:
-            out.append((it.name or it.iid, int(w), "dropped" if dropped else place))
-    food = lv.food_weight_l(ch)
+            out.append((it.name or it.iid, w, "dropped" if dropped else place))
+    food = dc.tidy(lv.food_weight_l(ch))
     if food:                           # package 69: the food lies in the bag; "" = the window names it
         out.append(("", food, "dropped" if ch.ignore_bag_weight else gv.FOOD))
     return {"carried": ld["carried_l"], "light": ld["light_max_l"], "heavy": ld["heavy_max_l"],

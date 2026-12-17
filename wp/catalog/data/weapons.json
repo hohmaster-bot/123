@@ -64,7 +64,7 @@
    "groups": [
     "contact"
    ],
-   "price_sp": 5,
+   "price_sp": 0.5,
    "damage_small": "1d3",
    "damage_medium": "1d4",
    "crit_range": 20,
@@ -85,7 +85,7 @@
    "groups": [
     "contact"
    ],
-   "price_sp": 5,
+   "price_sp": 0.5,
    "damage_small": "1d3",
    "damage_medium": "1d4",
    "crit_range": 20,
@@ -148,7 +148,7 @@
    "groups": [
     "basic_simple"
    ],
-   "price_sp": 10,
+   "price_sp": 1,
    "damage_small": "1d3",
    "damage_medium": "1d4",
    "crit_range": 19,
@@ -188,7 +188,7 @@
    "groups": [
     "basic_simple"
    ],
-   "price_sp": 2,
+   "price_sp": 0.2,
    "crit_range": 20,
    "crit_mult": 2,
    "weight_l": 10,
@@ -210,7 +210,7 @@
    "groups": [
     "basic_simple"
    ],
-   "price_sp": 10,
+   "price_sp": 1,
    "damage_small": "1d6",
    "damage_medium": "1d8",
    "crit_range": 19,
@@ -230,7 +230,7 @@
    "groups": [
     "basic_simple"
    ],
-   "price_sp": 1,
+   "price_sp": 0.1,
    "weight_l": 1,
    "durability": 0,
    "hp": 1,

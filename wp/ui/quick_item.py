@@ -1,6 +1,6 @@
-"""Package 58 (GP22): "Dobavit' predmet" of the Inventory tab: a SHORT form (name, weight L, quantity, place, slot)
+"""Package 58 (GP22): "Dobavit' predmet" of the Inventory tab: a SHORT form (name, weight, quantity, place, slot)
 that adds an own item at once (the command add_own_item), without the catalog editor; the full item form stays (the
-row button "Izmenit' svoj" and the catalog). Place: the bag, the unload ("Razgruzka": consumables, 10 L by default,
+row button "Izmenit' svoj" and the catalog). Place: the bag, the unload ("Razgruzka": consumables, 10 balks by default,
 RULES/gear.md "Belt (unload)"; over it the command warns) or the base. Slot: a doll slot (the item can be put on there
 later); "" = none: an ordinary thing of the bag. Package 70: "Raskhoduetsya" = the quantity is used up (the thing goes into
 the unload); charges with the moment they come back at; "Nematerial'nyj" = a base buff: no weight, no slot, at the
@@ -10,6 +10,7 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QLabel, QLineEdit, QSpinBox
 
 from wp.app import gear_data as gd
 from wp.ui.dialogs import _Base
+from wp.ui.weight_box import WeightBox
 
 PLACES = (gd.BAG, gd.POUCH, gd.BASE)
 WEIGHT_MAX = 100000                    # the spin box range (UI, not a rule)
@@ -20,9 +21,8 @@ class QuickItemDialog(_Base):
         super().__init__(parent, tr("gear.quick.title"), tr)
         self.name = QLineEdit()
         self.form.addRow(tr("gear.quick.name"), self.name)
-        self.weight = QSpinBox()
-        self.weight.setRange(0, WEIGHT_MAX)
-        self.weight.setSuffix(" " + tr("gear.quick.litres"))
+        self.weight = WeightBox(WEIGHT_MAX)
+        self.weight.setSuffix(" " + tr("gear.quick.unit"))
         self.form.addRow(tr("gear.quick.weight"), self.weight)
         self.quantity = QSpinBox()
         self.quantity.setRange(1, WEIGHT_MAX)
@@ -76,7 +76,7 @@ class QuickItemDialog(_Base):
         self.where.setText(self.tr_("gear.quick.goes_" + key) if key else "")
 
     def values(self):
-        return {"name": self.name.text().strip(), "weight_l": int(self.weight.value()),
+        return {"name": self.name.text().strip(), "weight_l": self.weight.weight(),
                 "quantity": int(self.quantity.value()), "place": self.place.currentData(),
                 "slot": self.slot.currentData() or "", "charges": int(self.charges.value()),
                 "recharge": self.recharge.currentData(), "consumable": self.consumable.isChecked(),

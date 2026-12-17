@@ -47,6 +47,8 @@ WOOD = "\u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0430 \u0434\u0435\u044
 COOK = "\u043a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f"
 LITERACY = "gramotnost"             # package 55: the catalog feat Gramotnost' (feats/core.json, cost 100)
 LANGUAGES = (("\u041c\u043e\u0440\u0434\u043e\u043d", True), ("\u041b\u044e\u0442\u0446", False))
+STICK = ("kind", "hands", "durability", "hp", "damage_small", "damage_medium", "crit_range", "crit_mult", "dmg_type",
+         "weight_l")
 ITEMS = ("\u041f\u0430\u043b\u043a\u0430", "\u041a\u043d\u0438\u0433\u0430 \u043c\u0430\u0433\u0430", "\u041c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043a\u043e\u043c\u043f\u043e\u043d\u0435\u043d\u0442\u044b")
 PROF = "professionalism"            # package 51 (Q377): the free spell of a professionalism purchase
 RACE = "race"
@@ -130,7 +132,8 @@ def build():
     b.steps.append(("\u041d\u0430\u0432\u044b\u043a\u0438", "\u0420\u0430\u043d\u0433\u0438 I (\u043f\u0440\u043e\u0434) x3", before - b.ch.training))
     club = next(e for e in cs.load_shipped("weapons").entries if e["id"] == "club")
     for title in ITEMS:
-        stick = {"kind": "weapon", "slot": "hands", "hands": 1, "durability": club["durability"], "hp": club["hp"]}
+        stick = {k: club[k] for k in STICK}        # package 72 (Q494): the damage, the group and the weight of the club
+        stick.update(slot="hands", groups=tuple(club["groups"]))
         b.run("add_entry", collection="items", record=Item(iid="", name=title, **(stick if title == ITEMS[0] else {})))
     b.run("equip_hands", iid=next(i.iid for i in b.ch.items if i.name == ITEMS[0]))
     b.run("edit_sheet", hp_current=dv.hp_max(b.ch))   # the player fixes the current HP to the new max by hand

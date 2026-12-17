@@ -5,12 +5,13 @@ Character.coins; a file without it is an older one:
 - kind "base" = the mark of the old base buff -> immaterial (Item.base_buff; an item with that flag keeps it);
 - charges that were used up (a consumable of package 69: the flag, ammunition, "delete at 0", made for or lying in the
   unload, with charges that do not come back by themselves) -> a quantity: the uses that are left. Several pieces of
-  several charges: all the uses together. The weight of the whole stays as near as whole litres allow (assumption Q493);
+  several charges: all the uses together. The weight of the whole stays: one of them weighs the exact part (package 72: 20 arrows of 3 balks = 0.15 each);
 - every other thing with charges keeps them with its moment (the mark "used up" of one piece goes); the mark "delete at 0" stays only with a quantity;
 - the money of package 69 was stored in silver and shown in gold (10 silver = 1 gold): the shown number is kept, whole.
 """
 from dataclasses import replace
 
+from wp.core import decimals as dc
 from wp.model import items as itm
 from wp.model import usage as us
 
@@ -34,7 +35,7 @@ def _item(it):
         full = max(1, it.quantity) * u.charges_max
         left = max(0, (it.quantity - 1) * u.charges_max + u.charges_current) if it.quantity > 0 else 0
         rest = replace(u, charges_max=0, charges_current=0) if u.cooldown_rounds > 0 else None
-        it = replace(it, consumable=True, quantity=left, usage=rest, weight_l=it.weight_l * max(1, it.quantity) // full)
+        it = replace(it, consumable=True, quantity=left, usage=rest, weight_l=dc.number(it.weight_l * max(1, it.quantity) / full))
     elif it.consumable and itm.charged(it) and it.usage.recharge != us.MANUAL and it.quantity == 1:
         it = replace(it, consumable=False)                 # its charges come back: charges, not a supply
     return it if itm.expendable(it) or not it.delete_when_empty else replace(it, delete_when_empty=False)

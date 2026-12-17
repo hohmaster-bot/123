@@ -94,7 +94,7 @@ class Item:
     speed_penalty_ft: int = 0          # armor slowdown in ft (body_view.armor_slowdown, gear.md)
     durable: Optional[bool] = None     # loses at most 1 HP per attack; None = default (armor/shield yes)
     condition_tag: str = "none"        # display only: none / combat_only / out_of_combat_only
-    weight_l: int = 0
+    weight_l: float = 0                # the weight of one in balks (package 72; the old name stays in the files)
     quantity: int = 1                  # how many (weight = unit weight * quantity; gear.md "Consumables", pkg 13 D)
     consumable: bool = False           # its QUANTITY is used up; at 0 "spent" (grey, weight 0; items.expendable)
     on_use_status: str = ""            # status id activated when the consumable is used
@@ -119,7 +119,7 @@ class Item:
     qualification_bought: int = 0      # package 43 P4: the qualification level bought for THIS item (one level a step)
     qualification_abilities: Tuple[QualificationAbility, ...] = ()   # by level (package 43 P4, owner decision 3)
     finesse: bool = False              # column "F." of the table: finesse AND light (one flag, owner)
-    price_sp: int = 0                  # the price, a plain number (package 70; the old name stays in the files)
+    price_sp: float = 0                  # the price, a plain number (package 70; the old name stays in the files)
     damage_small: str = ""             # dice, small size
     damage_medium: str = ""            # dice, medium size
     crit_range: int = 20               # lowest d20 that threatens
@@ -443,9 +443,9 @@ class Character:
     save_stats: Dict[str, str] = field(default_factory=lambda: {"fort": "con", "ref": "dex", "will": "wis"})
     active_stance: Optional[str] = None   # feat id of the active stance (combat.md "Stances", Q74)
     ignore_bag_weight: bool = False    # bag weight not counted (gear.md "drop bag" button, package 8 E)
-    coins: int = 0                     # the line "Den'gi", one plain number (package 70, model/money.py; may be below 0)
+    coins: float = 0                   # the line "Den'gi", one plain number (package 70, model/money.py; may be below 0)
     food_count: int = 0                # package 69: pieces of food in the bag
-    food_weight_l: int = 0             # package 69: the weight of ONE piece (L); load += count * this
+    food_weight_l: float = 0           # package 69: the weight of ONE piece (balks); load += count * this
     log: Tuple[LogEntry, ...] = ()
     log_seq: int = 0                   # last journal order number (package 14 H)
     combat_round: int = 0              # 1 at start_combat, +1 per tick in combat, 0 out of combat

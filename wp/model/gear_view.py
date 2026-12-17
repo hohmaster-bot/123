@@ -12,6 +12,7 @@ Computed on read (D6); nothing here is stored.
   Q385): the item field "Kvalifikaciya" is the qualification LEVEL this item needs (Item.qualification_n, gear.md /
   training.md: 50 x N, bought per level for THIS item); missing = the level bought is below it (warn, never block).
 """
+from wp.core import decimals as dc
 from wp.model import items as itm
 from wp.model import sheet_numbers as sn
 from wp.model import sheet_targets as stg
@@ -47,7 +48,7 @@ def pouch_capacity(ch):
 
 
 def pouch_view(ch):
-    used = sum(itm.weight_l(it) for it in pouch_items(ch))
+    used = dc.tidy(sum(itm.weight_l(it) for it in pouch_items(ch)))
     cap = pouch_capacity(ch)
     return used, cap, used > cap
 
@@ -82,7 +83,7 @@ def view(ch):
             "immaterial": frozenset(it.iid for it in ch.items if itm.immaterial(it)),
             "charges": {it.iid: itm.counter_of(it) for it in ch.items},
             "auto_delete": frozenset(it.iid for it in ch.items if it.delete_when_empty),
-            "weights": {it.iid: itm.weight_l(it) for it in ch.items},
+            "weights": {it.iid: dc.tidy(itm.weight_l(it)) for it in ch.items},
             "spent": frozenset(it.iid for it in ch.items if itm.spent(it)),
             "slots": {it.iid: itm.slot_of(it) for it in ch.items},
             "expendable": frozenset(it.iid for it in ch.items if itm.expendable(it)),

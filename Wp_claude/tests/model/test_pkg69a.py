@@ -181,15 +181,15 @@ def _():
     return dv.carried_weight_l(ch), dv.carried_weight_l(fed), dv.carried_weight_l(down), why(ch, "set_food", count=-1)
 
 
-@S.case("money-typed", "items_tabs.md Money: one plain number; 12,5 and abc are not a whole number; -3 is stored with a warning",
-        (1200, None, None, (-3, ["money_negative"])))
+@S.case("money-typed", "items_tabs.md Money: one plain number; 12,5 = 12.5 (package 72), abc is none; -3 is stored with a warning",
+        (1200, 12.5, None, (-3, ["money_negative"])))
 def _():
     r = run(hero(), "set_money", value=money.parse("-3"))
     return money.parse("1 200"), money.parse("12,5"), money.parse("abc"), (r.state.coins, r.info["warnings"])
 
 
-@S.case("money-purchase", "part A: 25, a dagger for 10 -> 15, no training spent; with 0 -> -10 and the warning; Add takes it for free",
-        ((15, 50, "dagger"), (-10, ["money_negative"]), 25))
+@S.case("money-purchase", "part A: 25, a dagger for 1 (package 72: 10 / 10) -> 24, no training spent; with 0 -> -1 and the warning; Add takes it for free",
+        ((24, 50, "dagger"), (-1, ["money_negative"]), 25))
 def _():
     e = shipped("weapons", "dagger")
     rich = hero(coins=25, training=50)

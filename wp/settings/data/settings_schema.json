@@ -23,7 +23,6 @@
   {"id": "density", "domain": "app", "type": "enum", "default": "normal", "allowed": ["compact", "normal", "roomy"], "group": "general"},
   {"id": "font_family", "domain": "app", "type": "string", "default": "", "group": "general"},
   {"id": "font_family_numbers", "domain": "app", "type": "string", "default": "", "group": "general"},
-  {"id": "units_weight", "domain": "app", "type": "enum", "default": "B", "allowed": ["B", "L"], "group": "general"},
   {"id": "default_mode", "domain": "app", "type": "enum", "default": "classic", "allowed": ["classic", "lite"], "group": "general"},
   {"id": "last_character", "domain": "app", "type": "string", "default": "", "group": "general"},
   {"id": "ac_cell_primary", "domain": "app", "type": "string", "default": "melee", "group": "defense_display"},

@@ -26,6 +26,7 @@ import make_clementine as mk  # noqa: E402
 
 from wp.app.session import Session  # noqa: E402
 from wp.catalog import store as cs  # noqa: E402
+from wp.ui.form_dialog import open_form  # noqa: E402
 from wp.ui.page_window import open_page  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
 
@@ -372,6 +373,43 @@ def _form():
 
 S.case("d-form", "72 D: the end is ONE field of the status form: 6 = six rounds from now; a word is refused",
        (True, "ticks", 6, 6, False))(_form)
+
+
+# ------------------------------------------------------------------ E: the weight in balks
+def _weight():
+    """Through the window: 20 arrows of 0.15 by the short form (+3), 0,2 typed in the form of the item (+4), food 5 x 0.1."""
+    s, w, _b = hero("weight")
+    w.blocks["tabs"].select("inventory")
+    settle()
+    p = w.blocks["tabs"].pages["inventory"]
+    start = s.view("items")["load"]["carried_l"]
+    p.press("new_item")
+    d = w.item_dialog
+    d.name.setText("arrows")
+    step = d.weight.singleStep(), d.weight.suffix()
+    d.weight.setValue(d.weight.valueFromText("0,15"))
+    d.quantity.setValue(20)
+    d.accept()
+    settle()
+    it = s.character.items[-1]
+    loads = [s.view("items")["load"]["carried_l"] - start]
+    head = p.table.horizontalHeaderItem(p.COLS.index("weight")).text()
+    open_form(w, "items_own", it.iid)
+    w.form_dialog.set_text("weight_l", "0,2")
+    saved = w.form_dialog.save()
+    settle()
+    loads.append(s.view("items")["load"]["carried_l"] - start)
+    p.wealth.count.setValue(5)
+    p.wealth.weight.setValue(0.1)
+    loads.append(round(s.view("items")["load"]["carried_l"] - start, 2))
+    said = p.wealth.food_total.text()
+    w.close()
+    return step, it.weight_l, loads, head, saved, said
+
+
+S.case("e-weight", "72 E: step 0.1, the unit b; 20 x 0.15 = +3; 0,2 typed in the form = +4; food 5 x 0.1 = +0.5; the column says b",
+       ((0.1, " \u0431"), 0.15, [3, 4, 4.5], "\u0412\u0435\u0441, \u0431", True,
+        "= 0.5 \u0431 \u0432 \u043d\u0430\u0433\u0440\u0443\u0437\u043a\u0435"))(_weight)
 
 
 def _shots():

@@ -194,7 +194,8 @@
     "aftermath_n": 0,
     "duration_text": "",
     "nominal_rounds": 0,
-    "keep_on_long_rest": false
+    "keep_on_long_rest": false,
+    "source_kind": ""
    },
    {
     "_t": "Status",
@@ -269,7 +270,8 @@
     "aftermath_n": 0,
     "duration_text": "",
     "nominal_rounds": 0,
-    "keep_on_long_rest": false
+    "keep_on_long_rest": false,
+    "source_kind": ""
    },
    {
     "_t": "Status",
@@ -322,7 +324,8 @@
     "aftermath_n": 0,
     "duration_text": "",
     "nominal_rounds": 0,
-    "keep_on_long_rest": false
+    "keep_on_long_rest": false,
+    "source_kind": ""
    },
    {
     "_t": "Status",
@@ -422,7 +425,8 @@
     "aftermath_n": 0,
     "duration_text": "",
     "nominal_rounds": 0,
-    "keep_on_long_rest": false
+    "keep_on_long_rest": false,
+    "source_kind": ""
    },
    {
     "_t": "Status",
@@ -658,7 +662,8 @@
     "aftermath_n": 0,
     "duration_text": "",
     "nominal_rounds": 0,
-    "keep_on_long_rest": false
+    "keep_on_long_rest": false,
+    "source_kind": ""
    }
   ],
   "injuries": [],
@@ -784,7 +789,7 @@
     "speed_penalty_ft": 0,
     "durable": null,
     "condition_tag": "none",
-    "weight_l": 0,
+    "weight_l": 10,
     "quantity": 1,
     "consumable": false,
     "on_use_status": "",
@@ -799,7 +804,9 @@
     "activation_day": 0,
     "activation_decade": 0,
     "active_until": "",
-    "groups": [],
+    "groups": [
+     "basic_simple"
+    ],
     "wkind": "",
     "required_level": 0,
     "qualification": "",
@@ -809,13 +816,13 @@
     "qualification_abilities": [],
     "finesse": false,
     "price_sp": 0,
-    "damage_small": "",
-    "damage_medium": "",
+    "damage_small": "1d4",
+    "damage_medium": "1d6",
     "crit_range": 20,
     "crit_mult": 2,
     "keen": false,
     "range_ft": 0,
-    "dmg_type": "",
+    "dmg_type": "B",
     "durability": 5,
     "hp": 2,
     "masterwork": false,

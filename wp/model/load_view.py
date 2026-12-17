@@ -2,6 +2,7 @@
 Split out of derived_view (module size); derived_view re-exports these names."""
 from dataclasses import dataclass
 
+from wp.core import decimals as dc
 from wp.core import derived as cdv
 from wp.model import derived_view as dv
 from wp.model import items as itm
@@ -13,7 +14,7 @@ def in_bag(it):
 
 
 def bag_weight_l(ch):
-    return sum(itm.weight_l(it) for it in ch.items if in_bag(it)) + food_weight_l(ch)
+    return dc.tidy(sum(itm.weight_l(it) for it in ch.items if in_bag(it)) + food_weight_l(ch))
 
 
 def food_weight_l(ch):
@@ -23,15 +24,15 @@ def food_weight_l(ch):
 
 def carried_weight_l(ch):
     """Carried weight; the bag counts unless ignore_bag_weight is on (package 8 E)."""
-    return sum(itm.weight_l(it) for it in ch.items
-               if not itm.at_base(it) and not (ch.ignore_bag_weight and in_bag(it))) + (
-        0 if ch.ignore_bag_weight else food_weight_l(ch))
+    return dc.tidy(sum(itm.weight_l(it) for it in ch.items
+                       if not itm.at_base(it) and not (ch.ignore_bag_weight and in_bag(it)))
+                   + (0 if ch.ignore_bag_weight else food_weight_l(ch)))
 
 
 @dataclass(frozen=True)
 class WeightView:
-    carried_l: int
-    bag_l: int
+    carried_l: float
+    bag_l: float
     ignore_bag_weight: bool
     load: str
 

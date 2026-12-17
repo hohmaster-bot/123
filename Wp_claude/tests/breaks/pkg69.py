@@ -50,7 +50,7 @@ ENTRIES = [
     dict(id="p69-plus", file=GEAR, old="\"plus\": (\"change_item_charges\", {\"delta\": 1})", new="\"plus\": (\"change_item_charges\", {\"delta\": -1})",
          suites=U, rule="part B: the button +1"),
     # ------------------------------------------------------------ A: money, food, durability
-    dict(id="p69-buy-price", file=TAKE, old="    new = replace(new, coins=ch.coins - cost)", new="    new = replace(new, coins=ch.coins)", suites=M + U,
+    dict(id="p69-buy-price", file=TAKE, old="    new = replace(new, coins=dc.tidy(ch.coins - cost))", new="    new = replace(new, coins=ch.coins)", suites=M + U,
          rule="part A: a purchase takes the price of the card"),
     dict(id="p69-no-price", file=TAKE, old="    if cost is None:\n        raise CommandError(\"%s has no price in money",
          new="    if False:\n        raise CommandError(\"%s has no price in money", suites=M, rule="part A: no price = no purchase for money"),
@@ -60,7 +60,7 @@ ENTRIES = [
          rule="part A: typed negative money warns, never blocks"),
     dict(id="p69-food-load", file=LOAD, old="    return max(0, ch.food_count) * max(0, ch.food_weight_l)", new="    return max(0, ch.food_weight_l)",
          suites=M + U, rule="part A: load += count x the weight of one piece"),
-    dict(id="p69-food-bag", file=LOAD, old="        0 if ch.ignore_bag_weight else food_weight_l(ch))", new="        food_weight_l(ch))", suites=M + U,
+    dict(id="p69-food-bag", file=LOAD, old="(0 if ch.ignore_bag_weight else food_weight_l(ch))", new="food_weight_l(ch)", suites=M + U,
          rule="items_tabs.md: the food lies in the bag"),
     dict(id="p69-drop-bag", file=GEAR, old="value=not self.session.character.ignore_bag_weight)", new="value=False)", suites=U,
          rule="part A: the button Drop the bag"),

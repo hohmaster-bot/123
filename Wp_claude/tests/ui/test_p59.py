@@ -152,11 +152,11 @@ def _load():
     tip = w.blocks["identity"].state.cells["load"].toolTip()
     shot = dialog_shot(dlg, "sources_load_dark.png")
     w.close()
-    return (r1.ok, r2.ok, (STAFF + ": 15 L") in text, (POTION + ": 6 L") in text, "6 \u0438\u0437 10 L" in text,
-            "109 L" in text, STAFF in tip and "21 / 139" in tip, not raw(text), shot)
+    return (r1.ok, r2.ok, (STAFF + ": 15 \u0431") in text, (POTION + ": 6 \u0431") in text, "6 \u0438\u0437 10 \u0431" in text,
+            "109 \u0431" in text, STAFF in tip and "21 / 139" in tip, not raw(text), shot)
 
 
-S.case("load", "Posokh 15 L, Zel'e 3 x 2 L in the unload: the dialog names both with L and place, the unload 6 of 10, "
+S.case("load", "Posokh 15 L, Zel'e 3 x 2 L in the unload: the dialog names both with the weight in b (package 72) and the place, the unload 6 of 10, "
        "the formula (109 L); the hover names the staff, 21 / 139 (the shift +3 B of the blessing: 109 + 30); screenshot",
        (True, True, True, True, True, True, True, True, True))(_load)
 
