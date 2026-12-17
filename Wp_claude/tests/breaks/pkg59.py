@@ -52,8 +52,8 @@ ENTRIES = [
          suites=U, rule="the comfort row opens its Sources and has a hover"),
     # P2 GP41: load
     dict(id="p59-load-dropped", file="wp/model/sources_more.py",
-         old='out.append((it.name or it.iid, int(w), "dropped" if dropped else place))',
-         new="out.append((it.name or it.iid, int(w), place))",
+         old='out.append((it.name or it.iid, w, "dropped" if dropped else place))',
+         new="out.append((it.name or it.iid, w, place))",
          suites=M, rule="gear.md Bag: the dropped bag does not count; the dialog says so"),
     dict(id="p59-load-detail", file="wp/model/sources.py",
          old='        out["load"] = _more().load_detail(ch)', new="        pass",

@@ -22,7 +22,7 @@ ENTRIES = [
          new="duration=ef.INFINITE, nominal_rounds=0)",
          suites=M, rule="the original duration text is kept for the hover"),
     dict(id="p58-long-again", file="wp/commands/status_cmds.py",
-         old="    if st.nominal_rounds or have.nominal_rounds:", new="    if False:",
+         old="    if st.nominal_rounds or have.nominal_rounds or chosen:", new="    if chosen:",
          suites=M, rule="cast again after ended by hand: until ended again"),
     dict(id="p58-long-const", file="wp/rules_data/constants.json",
          old='{"id": "tick.spell_until_ended_over", "value": 20,', new='{"id": "tick.spell_until_ended_over", "value": 30,',

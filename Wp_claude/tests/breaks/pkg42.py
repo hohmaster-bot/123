@@ -39,8 +39,8 @@ ENTRIES = [
     dict(id="p42-core-trigger", file="wp/commands/edit_cmds.py", old="        why = tg.check(t)\n",
          new="        why = None\n", suites=M1, rule="P1: edit_entry refuses a trigger outside the vocabulary"),
     dict(id="p42-ui-table", file="wp/ui/form_dialog.py",
-         old="            if isinstance(w, TableField):\n                out[key] = w.rows()\n",
-         new="            if isinstance(w, TableField):\n                out[key] = []\n", suites=UI1,
+         old="            elif isinstance(w, TableField):\n                out[key] = w.rows()\n",
+         new="            elif isinstance(w, TableField):\n                out[key] = []\n", suites=UI1,
          rule="P1: the table widget gives its rows back to the form"),
     # ------------------------------------------------------------ P2 the skill form, the character name
     dict(id="p42-skill-form", file="wp/app/data/forms.json",

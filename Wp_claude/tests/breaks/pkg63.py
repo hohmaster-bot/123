@@ -61,8 +61,8 @@ ENTRIES = [
     dict(id="p63-catalog-flag", file="wp/catalog/convert.py",
          old='                "keep_on_long_rest")   # package 63', new='                )   # package 63',
          suites=A, rule="buffs.md: the catalog status keeps the field keep_on_long_rest"),
-    dict(id="p63-spell-block-flag", file="wp/commands/catalog_take_cmds.py",
-         old='BLOCK_FLAGS = ("keep_on_long_rest",)', new="BLOCK_FLAGS = ()",
+    dict(id="p63-spell-block-flag", file="wp/model/spell_blocks.py",
+         old='FLAGS = ("keep_on_long_rest",)', new="FLAGS = ()",
          suites=A, rule="the spell status block keeps the flag as yes / no"),
     # P5: the zero parts
     dict(id="p63-zero-rows", file="wp/ui/dialog_logic.py",
