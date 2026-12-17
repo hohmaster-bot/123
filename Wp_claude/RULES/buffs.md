@@ -21,7 +21,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   the rage aftermath «Утомлён», unless the status has the field «Не снимается длинным отдыхом» (keep_on_long_rest,
   default off; in the status forms, the status catalog schema and the spell status block). Until-ended statuses (and
   until end of combat, instant) are not touched by the long rest. Details and tests: rest.md "Long rest".
-- Until end of combat.
+- Until end of combat; until the short rest; until the long rest [OWNER, package 72]: "When a status ends" below.
 - Narrative infinite: until the GM cancels.
 - Instant/one-shot (applied once, e.g. temp HP).
 - Duration drops by 1 each zero-initiative phase automatically (resources.md).
@@ -278,6 +278,41 @@ sources), plus the STATUS CATALOG, plus the owner's own saved source (for exampl
 - A status has: kind (buff / debuff / timer), escape DC (a text: an ability or a number; shown, never rolled), a
   one-time part applied ONCE at activation (temp HP of a status live with it and go when it ends), a duration in
   rounds or until ended, the aftermath.
+
+## Filters and colours [OWNER 2026-12-17, package 72; closes Q457]
+Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIGN_DECISIONS_2026-12-17.md.
+- There is NO short / long filter. The statuses are filtered BY SOURCE KIND: class, race, items, feats, stances, spells,
+  abilities, quirks, injuries, trainings, templates, rules, other; only the kinds that have statuses right now are shown,
+  plus «Все». «Свои» (made by the player) and «Базовые» (basic conditions, e.g. «Фланкирован») always stand there.
+- The kind comes from the source of the status; a catalog status says its kind itself (field source_kind); a status without
+  any source is the player's own.
+- The colour of the box depends on the kind. With room: picture, name, what is left; without room: the name alone.
+- Hover: the source, the end, the effects with their sources. Click: the status window. Pain stands among the statuses.
+- Tests: Flanked + Haste + a class status + an own one: each filter shows exactly its one; the kinds shown = class, race
+  (off on the sheet), spells, own, basic.
+
+## How a status starts [OWNER 2026-12-17, package 72]
+- By itself, when a spell, a consumable, an item or an ability that has a status is used. A CAST starts the buffs of the
+  spell on the caster (from the Spells tab and from a quick button); a debuff lies on the enemies and starts nothing (Q500).
+  A spell learned by its name alone takes the status block of the catalog spell of that name.
+- «+ Статус»: a ready one (catalog, «Базовые», spells, own) or a new own one: name, picture, effects, the end, what starts
+  after it (Aftermath).
+- «Применить к себе» of a catalog spell (an enemy's spell on the character too): every status of its block with its real
+  effects, a debuff included. A spell without a block gives a plain status with its name and N rounds.
+- Tests: Doom applied to oneself for 5 rounds: attack, saves, skills -2; a cast Mage Armor -> its status is on, a cast Doom
+  -> nothing new.
+
+## When a status ends [OWNER 2026-12-17, package 72]
+- ONE field: a number of ROUNDS, or one of «Вручную», «Конец боя», «Короткий отдых», «Длинный отдых». Nothing chosen =
+  «Вручную».
+- The rounds run out: the status ends by itself. The end of combat / short rest / long rest: ends when that button is
+  pressed; a button ends only its own statuses (the long rest also ends the round ones, package 63; Q502). «Вручную»: by hand only.
+- By hand it ends at once, without a question; undo brings it back.
+- A running status that gets a number of rounds counts them from now.
+- The older kinds stay for what already has them: instant, rounds asked when it starts, "more than 20 rounds = until ended"
+  (package 58), keep_on_long_rest (Q498).
+- Tests: 3 rounds: on after ticks 1 and 2, off after tick 3; five statuses with the five ends: 3 ticks, end of combat, short
+  rest, long rest take one each, «Вручную» stays.
 
 ## Aftermath [OWNER 2026-12-08, package 56]
 Owner words: "On end (manual or automatic) an AFTERMATH debuff can be applied (rage fatigue) ... it is an optional field

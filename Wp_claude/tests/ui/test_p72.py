@@ -310,6 +310,21 @@ S.case("c-cast", "72 C: a cast of Mage Armor (Clementine learned it by name: the
        [(True, 1), (True, 1)])(_cast)
 
 
+def _quick():
+    s, w, b = hero("quick")
+    r = s.run_quick({"id": "q", "action": {"command": "cast_spell", "params": {"spid": "mage_armor", "circle": 1}}})
+    settle()
+    on = len(b.shown())
+    s.undo()
+    settle()
+    out = r.ok, on, len(b.shown())
+    w.close()
+    return out
+
+
+S.case("c-quick", "72 C: the same cast from a quick button starts the status too, in one undo step", (True, 1, 0))(_quick)
+
+
 # ------------------------------------------------------------------ D: how a status ends
 def _ends():
     s, w, b = hero("ends")

@@ -3,6 +3,7 @@
 Mechanism: ARCH/mechanisms.md#item-places. Weight, item HP, activation: gear.md; the list of slots: doll.md.
 Window: UI/TABS_INVENTORY.md.
 
+Weights are in balks, «б» (gear.md "Weight", package 72); "L" in the lines below is the same unit.
 ## Where an item lives [OWNER, package 70: the correction, replaces Q482 of package 69]
 - An item WITHOUT a slot is an ORDINARY item: it lives in the bag («Инвентарь»); it may be put on «База» and taken back. It
   cannot be worn: there is no place for it on the doll.
@@ -71,17 +72,20 @@ Window: UI/TABS_INVENTORY.md.
   the base: attack unchanged. A «Нематериальный» laboratory, skill +2: the skill has +2.
 
 ## Money («Деньги») [OWNER, packages 69, 70; replaces "money is narrative", packages 17 and 42]
-- One plain whole number the player types and changes freely (Character.coins). No silver, no gold, nothing is converted.
+- One plain number the player types and changes freely (Character.coins), a fraction too since package 72 (Q503). No silver, no gold, nothing is converted.
 - [OWNER, package 70, closes Q489] "Prices are plain conditional units: "15" = 15, "15 пр." = 15." The number of the card is the
-  price, the word after it is not read ("3 gp" = 3, `price_sp` 10 = 10).
+  price, the word after it is not read ("3 gp" = 3).
+- [OWNER 2026-12-17, package 72] The weapon prices that were in silver are divided by 10 (the scale of the armor now): a
+  dagger 1, a crossbow 1, a stiletto 0.5, spiked gauntlets 0.5, a staff 0.2, bolts 0.1. Nothing else changed. Q495: one unit
+  later, owner.
 - A catalog purchase takes the price of the card. Items without a price are loot: they can only be added for free
   («Добавить»). Below 0: a warning, never a block.
-- Tests: 25, a dagger for 10 -> 15; 0 -> -10 and the warning; undo gives the money back and takes the item away.
+- Tests: 25, a dagger for 1 -> 24; 0 -> -1 and the warning; 1 - 3 x 0.1 = 0.7; undo gives the money back and takes the item away.
 
 ## Food («Еда») [OWNER, package 69]
 - The number of pieces and the weight of ONE piece; load += pieces x weight. "Nothing more complex." The food lies in the
   bag: a dropped bag takes its weight away too.
-- Tests: 6 pieces of 2 L -> load +12; the bag dropped -> +0. [OWNER, package 70, closes Q492: yes]
+- Tests: 6 pieces of 2 б -> load +12; 5 of 0.1 -> +0.5; the bag dropped -> +0. [OWNER, package 70, closes Q492: yes]
 
 ## Old files [OWNER, package 70: read, never rewritten on the disk by themselves]
 Code: wp/storage/read_compat.py. A file without the field `coins` is older than package 70. On reading:

@@ -182,10 +182,11 @@ def remove(kit, coll, rid):
     if coll == "statuses":
         st = kit.win.blocks["statuses"]
         st.set_mode("all")
-        w = st.rows.get(rid, {}).get("remove")
+        row = st.rows.get(rid)
+        w = row["box"].menu().acts.get("remove") if row else None      # package 72: the menu of the box
         if w is None:
             return False
-        w.click()
+        w.trigger()
         k.pump()
         return _gone(kit, coll, rid)
     for tid in TABS.get(coll, ()):

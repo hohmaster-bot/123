@@ -550,7 +550,7 @@ Several at once or separately. May give penalties (e.g. -2 AC). May give a one-s
   the rage aftermath «Утомлён», unless the status has the field «Не снимается длинным отдыхом» (keep_on_long_rest,
   default off; in the status forms, the status catalog schema and the spell status block). Until-ended statuses (and
   until end of combat, instant) are not touched by the long rest. Details and tests: rest.md "Long rest".
-- Until end of combat.
+- Until end of combat; until the short rest; until the long rest [OWNER, package 72]: "When a status ends" below.
 - Narrative infinite: until the GM cancels.
 - Instant/one-shot (applied once, e.g. temp HP).
 - Duration drops by 1 each zero-initiative phase automatically (resources.md).
@@ -807,6 +807,41 @@ sources), plus the STATUS CATALOG, plus the owner's own saved source (for exampl
 - A status has: kind (buff / debuff / timer), escape DC (a text: an ability or a number; shown, never rolled), a
   one-time part applied ONCE at activation (temp HP of a status live with it and go when it ends), a duration in
   rounds or until ended, the aftermath.
+
+#### Filters and colours [OWNER 2026-12-17, package 72; closes Q457]
+Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIGN_DECISIONS_2026-12-17.md.
+- There is NO short / long filter. The statuses are filtered BY SOURCE KIND: class, race, items, feats, stances, spells,
+  abilities, quirks, injuries, trainings, templates, rules, other; only the kinds that have statuses right now are shown,
+  plus «Все». «Свои» (made by the player) and «Базовые» (basic conditions, e.g. «Фланкирован») always stand there.
+- The kind comes from the source of the status; a catalog status says its kind itself (field source_kind); a status without
+  any source is the player's own.
+- The colour of the box depends on the kind. With room: picture, name, what is left; without room: the name alone.
+- Hover: the source, the end, the effects with their sources. Click: the status window. Pain stands among the statuses.
+- Tests: Flanked + Haste + a class status + an own one: each filter shows exactly its one; the kinds shown = class, race
+  (off on the sheet), spells, own, basic.
+
+#### How a status starts [OWNER 2026-12-17, package 72]
+- By itself, when a spell, a consumable, an item or an ability that has a status is used. A CAST starts the buffs of the
+  spell on the caster (from the Spells tab and from a quick button); a debuff lies on the enemies and starts nothing (Q500).
+  A spell learned by its name alone takes the status block of the catalog spell of that name.
+- «+ Статус»: a ready one (catalog, «Базовые», spells, own) or a new own one: name, picture, effects, the end, what starts
+  after it (Aftermath).
+- «Применить к себе» of a catalog spell (an enemy's spell on the character too): every status of its block with its real
+  effects, a debuff included. A spell without a block gives a plain status with its name and N rounds.
+- Tests: Doom applied to oneself for 5 rounds: attack, saves, skills -2; a cast Mage Armor -> its status is on, a cast Doom
+  -> nothing new.
+
+#### When a status ends [OWNER 2026-12-17, package 72]
+- ONE field: a number of ROUNDS, or one of «Вручную», «Конец боя», «Короткий отдых», «Длинный отдых». Nothing chosen =
+  «Вручную».
+- The rounds run out: the status ends by itself. The end of combat / short rest / long rest: ends when that button is
+  pressed; a button ends only its own statuses (the long rest also ends the round ones, package 63; Q502). «Вручную»: by hand only.
+- By hand it ends at once, without a question; undo brings it back.
+- A running status that gets a number of rounds counts them from now.
+- The older kinds stay for what already has them: instant, rounds asked when it starts, "more than 20 rounds = until ended"
+  (package 58), keep_on_long_rest (Q498).
+- Tests: 3 rounds: on after ticks 1 and 2, off after tick 3; five statuses with the five ends: 3 ticks, end of combat, short
+  rest, long rest take one each, «Вручную» stays.
 
 #### Aftermath [OWNER 2026-12-08, package 56]
 Owner words: "On end (manual or automatic) an AFTERMATH debuff can be applied (rage fatigue) ... it is an optional field
@@ -1638,6 +1673,7 @@ Mechanism: ARCH/mechanisms.md#rule-switches.
 Mechanism: ARCH/mechanisms.md#item-places. Weight, item HP, activation: gear.md; the list of slots: doll.md.
 Window: UI/TABS_INVENTORY.md.
 
+Weights are in balks, «б» (gear.md "Weight", package 72); "L" in the lines below is the same unit.
 #### Where an item lives [OWNER, package 70: the correction, replaces Q482 of package 69]
 - An item WITHOUT a slot is an ORDINARY item: it lives in the bag («Инвентарь»); it may be put on «База» and taken back. It
   cannot be worn: there is no place for it on the doll.
@@ -1706,17 +1742,20 @@ Window: UI/TABS_INVENTORY.md.
   the base: attack unchanged. A «Нематериальный» laboratory, skill +2: the skill has +2.
 
 #### Money («Деньги») [OWNER, packages 69, 70; replaces "money is narrative", packages 17 and 42]
-- One plain whole number the player types and changes freely (Character.coins). No silver, no gold, nothing is converted.
+- One plain number the player types and changes freely (Character.coins), a fraction too since package 72 (Q503). No silver, no gold, nothing is converted.
 - [OWNER, package 70, closes Q489] "Prices are plain conditional units: "15" = 15, "15 пр." = 15." The number of the card is the
-  price, the word after it is not read ("3 gp" = 3, `price_sp` 10 = 10).
+  price, the word after it is not read ("3 gp" = 3).
+- [OWNER 2026-12-17, package 72] The weapon prices that were in silver are divided by 10 (the scale of the armor now): a
+  dagger 1, a crossbow 1, a stiletto 0.5, spiked gauntlets 0.5, a staff 0.2, bolts 0.1. Nothing else changed. Q495: one unit
+  later, owner.
 - A catalog purchase takes the price of the card. Items without a price are loot: they can only be added for free
   («Добавить»). Below 0: a warning, never a block.
-- Tests: 25, a dagger for 10 -> 15; 0 -> -10 and the warning; undo gives the money back and takes the item away.
+- Tests: 25, a dagger for 1 -> 24; 0 -> -1 and the warning; 1 - 3 x 0.1 = 0.7; undo gives the money back and takes the item away.
 
 #### Food («Еда») [OWNER, package 69]
 - The number of pieces and the weight of ONE piece; load += pieces x weight. "Nothing more complex." The food lies in the
   bag: a dropped bag takes its weight away too.
-- Tests: 6 pieces of 2 L -> load +12; the bag dropped -> +0. [OWNER, package 70, closes Q492: yes]
+- Tests: 6 pieces of 2 б -> load +12; 5 of 0.1 -> +0.5; the bag dropped -> +0. [OWNER, package 70, closes Q492: yes]
 
 #### Old files [OWNER, package 70: read, never rewritten on the disk by themselves]
 Code: wp/storage/read_compat.py. A file without the field `coins` is older than package 70. On reading:
@@ -1766,7 +1805,7 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   attack) -> both act independently; undo of the purchase -> 1000, nothing acts.
 
 #### Belt (unload) [OWNER]
-- Consumables slots (potions, scrolls). Base 10 L. Activation usually 1 spirit, can differ.
+- Consumables slots (potions, scrolls). Base 10 L (= 10 б, package 72). Activation usually 1 spirit, can differ.
 - Special slot, buffs or injuries can add bonus belt slots.
 - [OWNER, package 55, closes Q384] "Разгрузка is part of the inventory, L is weight": the Разгрузка is a part of the
   inventory; its capacity "10 L" is a WEIGHT in L (not a count of slots). Built as package 52: the counter "Разгрузка:
@@ -1780,8 +1819,11 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   the weight view shows the flag. Tests: bag 30 + sword 20 + armor 50 + axe 15 = 115 L; flag on -> 85 L.
 
 #### Weight [OWNER]
-- Unit "balk" B: 5.9 B = 59 L. Stored as L.
-- Load thresholds [OWNER confirmed]: base light 0-5.9 B, heavy to 10.9 B, above = encumbrance (weight overload;
+- [OWNER 2026-12-17, package 72] The unit of weight is the BALK, shown «б» («балк»). The stored numbers are the same as before:
+  what was called "L" everywhere in RULES is one balk (59 L = 59 б). The old big unit "B = 10 L" is not shown any more (Q501).
+  A weight takes decimals, step 0.1; the exact value is stored (one arrow of 20 / 3 б = 0.15), one or two decimals are shown.
+  Tests: 14 arrows of 0.15 = 2.1; 3 x 0.1 = 0.3; Str 10: 59 is light, 59.1 heavy.
+- Load thresholds [OWNER confirmed; in the old unit B = 10 balks]: base light 0-5.9 B, heavy to 10.9 B, above = encumbrance (weight overload;
   package 22 B4: not the same thing as the spell overload of casting, resources.md).
   Both thresholds shift by Str MODIFIER (in B). Examples: +2 -> 7.9 / 12.9; -2 -> 3.9 / 8.9; +3 -> 8.9 / 13.9; -1 -> 4.9 / 9.9.
   Above heavy: drag only or drop something (encumbrance icon).
@@ -3357,9 +3399,9 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | weapons.durability_expert_pct | 70 | percent | hardness per expert pick |
 | dice.d20_faces | 20 | faces | the d20 (crit base range 20+) |
 | weapons.keen_multiplier | 2 |  | keen multiplies the BASE crit range |
-| load.light_max_l | 59 | L | light load up to this (5.9 B) |
-| load.heavy_max_l | 109 | L | heavy load up to this (10.9 B) |
-| load.l_per_b | 10 | L | L in one B; thresholds shift by Str mod * this |
+| load.light_max_l | 59 | balk | light load up to this |
+| load.heavy_max_l | 109 | balk | heavy load up to this |
+| load.l_per_b | 10 | balk | the load thresholds shift by Str mod * this |
 | load.heavy_armor_penalty | -2 | penalty | heavy load or above: the armor check penalty of the skills changes by this (owner 2026-12-10, package 61) |
 | balance.per_ability_damage | 2 | balance | 1 point of ability damage lowers the current balance by this (owner 2026-12-10, package 61) |
 | balance.per_ability_drain | 3 | balance | 1 point of ability drain (permanent damage) lowers the current balance by this (owner 2026-12-10, package 61) |
@@ -3422,7 +3464,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | items.broken_weapon_penalty | -2 | to-hit | a broken weapon: attack and damage |
 | items.masterwork_attack | 1 | to-hit | masterwork weapon attack bonus |
 | items.masterwork_penalty_relief | 1 | skill | masterwork armor: skill penalty smaller by |
-| items.pouch_capacity_l | 10 | L | the unload (belt pouch) capacity in L (RULES/gear.md Belt (unload): Base 10 L); effects pouch_capacity add to it; over it is a warning |
+| items.pouch_capacity_l | 10 | balk | the unload (belt pouch) capacity in balks (RULES/gear.md Belt (unload): base 10); effects pouch_capacity add to it; over it is a warning |
 | items.broken_at_fraction | 2 |  | broken at max HP / this and below |
 | items.broken_skill_mult | 2 |  | a broken armor's skill penalty is multiplied by |
 | items.hardness_per_enchant | 2 | hardness | hardness + this * enchantment N |

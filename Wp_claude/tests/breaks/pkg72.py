@@ -33,6 +33,8 @@ ENTRIES = [
          rule="C: the status of a cast spell starts by itself"),
     dict(id="p72-cast-debuff", file="wp/app/spell_self.py", old=" if row.kind != ef.DEBUFF)", new=")", suites=U,
          rule="C: a debuff of the cast spell is not put on the caster"),
+    dict(id="p72-cast-quick", file="wp/app/session.py", old="spell_self.quick_steps(state, step)", new="()", suites=U,
+         rule="C: a cast from a quick button starts the status too"),
     dict(id="p72-block-by-name", file="wp/model/spell_blocks.py", old=' or _shipped().get(sp.name.strip().lower(), ())', new="", suites=U,
          rule="C: a spell learned by name has the block of the catalog"),
     dict(id="p72-plain", file="wp/app/spell_self.py", old="    if not out:\n", new="    if False:\n", suites=M + U,

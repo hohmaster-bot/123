@@ -36,7 +36,7 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   attack) -> both act independently; undo of the purchase -> 1000, nothing acts.
 
 ## Belt (unload) [OWNER]
-- Consumables slots (potions, scrolls). Base 10 L. Activation usually 1 spirit, can differ.
+- Consumables slots (potions, scrolls). Base 10 L (= 10 б, package 72). Activation usually 1 spirit, can differ.
 - Special slot, buffs or injuries can add bonus belt slots.
 - [OWNER, package 55, closes Q384] "Разгрузка is part of the inventory, L is weight": the Разгрузка is a part of the
   inventory; its capacity "10 L" is a WEIGHT in L (not a count of slots). Built as package 52: the counter "Разгрузка:
@@ -50,8 +50,11 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   the weight view shows the flag. Tests: bag 30 + sword 20 + armor 50 + axe 15 = 115 L; flag on -> 85 L.
 
 ## Weight [OWNER]
-- Unit "balk" B: 5.9 B = 59 L. Stored as L.
-- Load thresholds [OWNER confirmed]: base light 0-5.9 B, heavy to 10.9 B, above = encumbrance (weight overload;
+- [OWNER 2026-12-17, package 72] The unit of weight is the BALK, shown «б» («балк»). The stored numbers are the same as before:
+  what was called "L" everywhere in RULES is one balk (59 L = 59 б). The old big unit "B = 10 L" is not shown any more (Q501).
+  A weight takes decimals, step 0.1; the exact value is stored (one arrow of 20 / 3 б = 0.15), one or two decimals are shown.
+  Tests: 14 arrows of 0.15 = 2.1; 3 x 0.1 = 0.3; Str 10: 59 is light, 59.1 heavy.
+- Load thresholds [OWNER confirmed; in the old unit B = 10 balks]: base light 0-5.9 B, heavy to 10.9 B, above = encumbrance (weight overload;
   package 22 B4: not the same thing as the spell overload of casting, resources.md).
   Both thresholds shift by Str MODIFIER (in B). Examples: +2 -> 7.9 / 12.9; -2 -> 3.9 / 8.9; +3 -> 8.9 / 13.9; -1 -> 4.9 / 9.9.
   Above heavy: drag only or drop something (encumbrance icon).

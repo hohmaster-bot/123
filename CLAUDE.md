@@ -6,18 +6,18 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 70: the item rule corrected (RULES/items_tabs.md, ARCH/mechanisms.md#item-places): no slot = an ordinary bag
-item, the checkbox «Нематериальный» = a base buff (always at the base, the only bonuses from there); «Количество» (used up)
-and «Заряды» (come back) are two things; money is one plain number; a click on ОТ opens «Травмы»; design STAGE 4: the new
-main window (ARCH/surfaces.md "The main window since package 70": board.py over data/layout_spec.json). Before it 69 (item
-tabs), 68 (resources from sources).
+Last package: 72 (no package 71 in the repository): statuses: coloured boxes by SOURCE KIND with the filter by kind, «Свои»,
+«Базовые», «+ Статус», «Применить к себе», a cast starts the buffs of the spell, ONE end field (rounds or «Вручную» / «Конец боя» /
+«Короткий отдых» / «Длинный отдых») (RULES/buffs.md "Filters and colours", "How a status starts", "When a status ends"); the
+weight in «балк» (б) with decimals; weapon prices / 10. Before it 70 (the item rule, RULES/items_tabs.md; design STAGE 4: the
+main window, ARCH/surfaces.md "The main window since package 70": board.py over data/layout_spec.json), 69 (item tabs).
 Classic («Полноэкранный») stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything
 v1.0. The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where they differ,
-`UI/DESIGN_DECISIONS_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 and 4 done; a block is placed by
+`UI/DESIGN_DECISIONS_2026-12-17.md`, `_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 and 4 done; a block is placed by
 layout_spec.json and measures itself. Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
 control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
-tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE70_REPORT.md`. Next: the owner looks, then stage 3
-(component gallery; not started on its own); statuses (Q457), L1, L2 = separate packages. Update this block every package.
+tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE72_REPORT.md`. Next: the owner looks, then stage 3
+(component gallery; not started on its own); L1, L2 = separate packages; open: Q495, Q497-Q503. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

@@ -97,7 +97,7 @@ language (RU / EN, D4) and theme.
   shield cells get the border token ac_shield and the mark "[shield]"; flat-footed / touch line. Small window
   (window.adapt): halve the gaps, hide block captions, hide details, then scroll; the saved layout is never touched.
   Tests: model/test_pkg34.py, storage/test_ui_logic34.py, ui/test_screen34.py (shots parameters_*, ac_*, sources_*).
-- Package 34 part 2: STATUSES block (wp/ui/status_blocks.py, combat_logic.py without Qt): filter All / Active /
+- Package 34 part 2: STATUSES block (REPLACED in package 72, see "Statuses" below): filter All / Active /
   Favourites, a row per container entry (name = its effects in the Sources dialog, "status:<sid>", read-only; the
   rounds / until the end of combat / no end / off and charges; On = activate_status, End = remove_status; the star =
   set_status_favorite). FAVOURITES block: favourite statuses (chips) and abilities (a click removes the star:
@@ -171,6 +171,10 @@ language (RU / EN, D4) and theme.
 - `combat_tab.py`: as many squares as the pools of actions and reactions hold; «Прочее» = end of cycle, end of mission, rules.
 - `resources_block.py` + `resource_row.py`: flasks of the size in the settings (no auto-shrink, Q484); in the dark themes a
   marker of the flask's colour before a bold name and larger numbers (the light theme as before).
+- Statuses (package 72, replaces the rows of package 34): `wp/ui/status_list.py`: one box per running status in a flow; the
+  filter by source kind + «Свои» + «Базовые» (a small window: one button with a list), «+ Статус», the switched off ones under one
+  line. All boxes are full (picture, name, what is left, the cross) or all show the name alone: by the height the board
+  gives (`_fit`). The right button = the menu. UI/DESIGN_DECISIONS_2026-12-17.md.
 - The layout profile: `layout_profile.py` compares the player's profile with the shipped one and applies only the
   differences (hidden, column, order, size); an old profile gets the new blocks by itself. The window never writes it.
 - Tests: ui/test_p70e.py, test_p67b.py (sizes), test_p66a.py (the spec); breaks/pkg70.py; pictures ui_shots/main_*.png.

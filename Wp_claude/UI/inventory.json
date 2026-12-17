@@ -2191,10 +2191,10 @@
    "kind": "menu",
    "owner": "QMenu",
    "file": "",
-   "frequency": "rare",
+   "frequency": "editor",
    "target": "statuses",
-   "duplicate": "",
-   "note": "Меню статуса и меню фильтра (пакет 72)"
+   "duplicate": "status_switch",
+   "note": "Меню статуса (пакет 72)"
   },
   {
    "id": "popup:statuses/Класс",
@@ -2275,10 +2275,10 @@
    "kind": "menu",
    "owner": "QMenu",
    "file": "",
-   "frequency": "rare",
+   "frequency": "editor",
    "target": "statuses",
-   "duplicate": "",
-   "note": "Меню статуса и меню фильтра (пакет 72)"
+   "duplicate": "status_switch",
+   "note": "Меню статуса (пакет 72)"
   },
   {
    "id": "popup:statuses/Удалить со всем, что он принёс",
@@ -2287,10 +2287,10 @@
    "kind": "menu",
    "owner": "QMenu",
    "file": "",
-   "frequency": "rare",
+   "frequency": "editor",
    "target": "statuses",
-   "duplicate": "",
-   "note": "Меню статуса и меню фильтра (пакет 72)"
+   "duplicate": "status_switch",
+   "note": "Меню статуса (пакет 72)"
   },
   {
    "id": "popup:tabs/Драйвы",
@@ -3243,7 +3243,7 @@
   {
    "id": "tab:doll/DollPage.tiles.belt_pouch",
    "area": "tab:doll",
-   "label": "Занято / всего литров. Щелчок — вкладка «Разгрузка»",
+   "label": "Занято / всего, в балках. Щелчок — вкладка «Разгрузка»",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -4047,7 +4047,7 @@
   {
    "id": "tab:inventory/InventoryPage.table",
    "area": "tab:inventory",
-   "label": "Имя, Эффекты, Вес L, Кол-во / заряды, Прочность, Состояние",
+   "label": "Имя, Эффекты, Вес, б, Кол-во / заряды, Прочность, Состояние",
    "kind": "table",
    "owner": "InventoryPage",
    "file": "wp/ui/tab_gear.py",
@@ -4059,7 +4059,7 @@
   {
    "id": "tab:inventory/MoneyFood.count",
    "area": "tab:inventory",
-   "label": "Сколько штук и вес ОДНОЙ штуки в литрах; всё вместе прибавля",
+   "label": "Сколько штук и вес ОДНОЙ штуки в балках; всё вместе прибавля",
    "kind": "number",
    "owner": "MoneyFood",
    "file": "wp/ui/item_dialogs.py",
@@ -4071,7 +4071,7 @@
   {
    "id": "tab:inventory/MoneyFood.money",
    "area": "tab:inventory",
-   "label": "Деньги одним числом, без монет разных видов. Впишите любое ц",
+   "label": "Деньги одним числом, без монет разных видов. Впишите любое ч",
    "kind": "text",
    "owner": "MoneyFood",
    "file": "wp/ui/item_dialogs.py",
@@ -4083,7 +4083,7 @@
   {
    "id": "tab:inventory/MoneyFood.weight",
    "area": "tab:inventory",
-   "label": "Сколько штук и вес ОДНОЙ штуки в литрах; всё вместе прибавля",
+   "label": "Сколько штук и вес ОДНОЙ штуки в балках; всё вместе прибавля",
    "kind": "number",
    "owner": "MoneyFood",
    "file": "wp/ui/item_dialogs.py",
@@ -4467,7 +4467,7 @@
   {
    "id": "tab:pouch/PouchPage.table",
    "area": "tab:pouch",
-   "label": "Имя, Кол-во / заряды, Удалять, когда закончится, Вес L, Эффе",
+   "label": "Имя, Кол-во / заряды, Удалять, когда закончится, Вес, б, Эфф",
    "kind": "table",
    "owner": "PouchPage",
    "file": "wp/ui/tab_pouch.py",
@@ -9294,6 +9294,7 @@
    "id": "cast_spell",
    "files": [
     "wp/ui/tab_spells.py",
+    "wp/app/spell_self.py",
     "wp/app/ui_data.py"
    ],
    "frequency": "combat",
@@ -10562,6 +10563,7 @@
     "wp/ui/status_window.py",
     "wp/ui/tab_spells.py",
     "wp/app/form_tables.py",
+    "wp/app/spell_self.py",
     "wp/app/data/forms.json"
    ],
    "frequency": "combat",

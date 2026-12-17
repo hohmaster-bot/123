@@ -25,6 +25,7 @@ from typing import Any, Dict, Tuple
 from wp.app import files
 from wp.app import history
 from wp.app import limits
+from wp.app import spell_self
 from wp.app import views as vw
 from wp.catalog import store as cs
 from wp.commands import CommandError
@@ -386,6 +387,9 @@ class Session(object):
                 try:
                     done = character_dispatch(state, step["command"], **dict(step.get("params", {})))
                     state = done.state
+                    for more in spell_self.quick_steps(state, step):      # package 72 C
+                        state = character_dispatch(state, more["command"], **more["params"]).state
+                        topics += [t for t in topics_of(more["command"]) if t not in topics]
                     asked.update({k: v for k, v in done.info.items() if k in ("warnings", "negative_state_ask")})
                 except (CommandError, KeyError, TypeError) as e:
                     reason = getattr(e, "reason", "invalid_value")
