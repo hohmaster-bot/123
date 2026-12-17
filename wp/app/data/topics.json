@@ -898,6 +898,9 @@
   "swap_slots": [
    "all"
   ],
+  "take_hit": [
+   "all"
+  ],
   "take_damage": [
    "combat",
    "resources",

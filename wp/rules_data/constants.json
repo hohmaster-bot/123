@@ -183,6 +183,17 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/ui/damage_window.py": {
+     "FIRST_ROWS": "the rows of a fresh complex hit (UI, not a rule; package 73)",
+     "MAX_ROWS": "the most rows of a complex hit (UI, not a rule; package 73)",
+     "LINES": "grid lines per row (UI, not a rule; package 73)",
+     "NUMBER_WIDTH": "px of a number field (UI, not a rule; package 73)",
+     "TAG_CHARS": "the width of a tag list in letters (UI, not a rule; package 73)",
+     "RESULT_LINES": "lines kept free for the result (UI, not a rule; package 73)"
+    },
+    "wp/app/hit_data.py": {
+     "TAGS_IN_ROW": "tags of a row in the damage window (DESIGN_SYSTEM 10.3, UI)"
+    },
     "wp/ui/weight_box.py": {
      "STEP": "the step of the weight field (UI, not a rule; package 72)",
      "PLACES": "the decimals of the weight field (UI, not a rule; package 72)"

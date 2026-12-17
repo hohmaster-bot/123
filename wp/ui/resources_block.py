@@ -5,7 +5,7 @@ the rest compact; app settings pool_order / pools_large), the rerolls and the gr
 wp/ui/account_block.py); a pool stands where its data says (the resources view "pool_info": where). The whole column
 scrolls inside the block when it is too high for the window (package 70). The rows: wp/ui/resource_row.py. A click on a tube opens the value EDITOR (a correction: "+N" / "-N" /
 a number -> adjust_value / set_value; HP: a second field = set_temp_hp). The mechanics are buttons: HP Take damage
-(amount + damage type -> take_damage) and Heal (restore), balance Damage to balance (damage_to_balance), spirit /
+(the damage window of package 73, damage_window.py -> take_hit) and Heal (restore), balance Damage to balance (damage_to_balance), spirit /
 mana / pools -1 / +1 (adjust_value), mana overload - / + (adjust_value overload); the player's own buttons = the app
 quick buttons of group "resource:<id>" (Session.run_quick). Refusals, warnings and reminders show as their i18n text
 in the message line under the block (never blocking, no traceback).
@@ -13,6 +13,7 @@ Reads only session.view("resources") and the app settings; changes the character
 """
 from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 
+from wp.app import hit_data as hd
 from wp.app import number_tips as nt
 from wp.app import pool_texts as pt
 from wp.i18n import i18n
@@ -240,37 +241,31 @@ class ResourcesBlock(Block):
             return self.run("restore_energy")
         if button in ("overload_minus", "overload_plus"):
             return self.run("adjust_value", resource=OVERLOAD, delta=STEP if button == "overload_plus" else -STEP)
-        types = tuple(self.view.get("damage_types", ())) if button == "take_damage" else ()
-        if types:                      # package 62 (owner 2026-12-14): + ability damage / drain, as points
-            from wp.app import ability_hits as ah
-            types += tuple(ah.choices(self.tr))
-        dlg = dialogs.AmountDialog(self.win, self.tr, self.tr("resources.button." + button), RES["damage_max"], types,
-                                   with_note=bool(types))
+        if button == "take_damage":                    # package 73 (DESIGN_SYSTEM 10.3): the one damage window
+            return self.open_damage()
+        dlg = dialogs.AmountDialog(self.win, self.tr, self.tr("resources.button." + button), RES["damage_max"])
         dlg.accepted.connect(lambda: self._amount(button, dlg))
         return self._open(dlg)
 
     def _amount(self, button, dlg):
-        amount, dtype = dlg.values()
-        from wp.app import ability_hits as ah
-        hit = ah.parse(dtype) if button == "take_damage" else None
-        if hit is not None:            # package 62: points to the ability (edit_ability), never HP
-            return self.ability_hit(hit[1], amount, hit[0], dlg.note_text())
-        if button == "take_damage":
-            return self.run("take_damage", amount=amount, dtype=dtype)
+        amount, _dtype = dlg.values()
         if button == "heal":
             return self.run("restore", resource=HP, amount=amount)
         return self.run("damage_to_balance", amount=amount)
 
-    def ability_hit(self, ability, points, kind, note=""):
-        """Package 62: ability damage / drain / restore / undrain through edit_ability; the message names it."""
-        from wp.app import ability_hits as ah
-        if self.session is None or self.session.character is None:
+    def open_damage(self, rows=()):
+        from wp.ui.damage_window import open_damage
+        if self.win is None or self.session is None or self.session.character is None:
             return None
-        r = self.session.dispatch("edit_ability", **ah.params(self.session.character, ability, points, kind, note))
-        if not r.ok:
-            return self._result(r)
-        self.say(ah.hit_text(self.tr, r.info))
-        return r
+        self.dialog = open_damage(self.win, RES["damage_max"], self.hit_done, rows)
+        return self.dialog
+
+    def hit_done(self, r, rows):
+        """A hit of the damage window: what it did in words, the warnings after it."""
+        text = hd.hit_text(self.tr, rows, vars(r.info["report"]))
+        self._result(r)
+        warned = self.message.text()
+        self.say("; ".join(x for x in (text, warned) if x), cp.WARNING if r.info.get("warnings") else "")
 
     def open_sources(self, rid):
         """The sources of the resource's maximum (package 34)."""

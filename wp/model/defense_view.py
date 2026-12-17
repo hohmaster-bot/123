@@ -90,6 +90,22 @@ def defense_view(ch):
                        spell_resistance=spell_resistance(ch), sr_entries=stg.entries(ch, SR))
 
 
+GIVEN = "given"                        # the key of a value typed by the caller
+
+
+def best_flat(ch, types, skip=(), given=None):
+    """Package 73 (L1): the ONE flat reduction of a part with several types: (key, value), the biggest of DR (when a
+    physical type is among them), resist:<type> of each of them and the caller's own value; ("", 0) when there is none."""
+    flat = dict((given or dm.Reductions()).flat)
+    found = [(DR, dr(ch))] if DR not in skip and any(t in PHYSICAL for t in types) else []
+    for t in types:
+        if stg.RESIST + t not in skip:
+            found.append((stg.RESIST + t, resist(ch, t)))
+        found.append((GIVEN, int(flat.get(t, 0))))
+    key, value = max(found, key=lambda x: x[1], default=("", 0))
+    return (key, value) if value > 0 else ("", 0)
+
+
 def reductions(ch, types, skip=(), given=None):
     """Reductions for one hit: per damage type the larger of DR (physical) / resist:<type> / the caller's flat value;
     the caller's percent values are kept."""

@@ -26,7 +26,7 @@ ALLOWED_LATIN = {
     "x": "a skill family mark", "x2": "crit multiplier", "x3": "crit multiplier",
     "I": "roman number of a skill tier", "II": "roman number", "III": "roman number",
     "A": "a package part id", "A3": "a package part id", "B1": "a package part id", "F": "a package part id",
-    "Ctrl": "a key name", "Shift": "a key name", "W": "a key name", "RRGGBB": "the colour format",
+    "Ctrl": "a key name", "Enter": "a key name", "Shift": "a key name", "W": "a key name", "RRGGBB": "the colour format",
     "json": "the file type", "WipeFinder": "the program name", "English": "the name of the language in itself",
     "Pathfinder": "the source game name", "SRD": "the psionics source", "OGL": "the psionics licence",
     "Me": "the feat name Me Liquescit (a Latin name)", "Liquescit": "the feat name Me Liquescit",

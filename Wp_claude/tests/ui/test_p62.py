@@ -69,11 +69,12 @@ if QT:
         return idb.stats_text(), {a: cell.value.objectName() for a, cell in idb.stats.items()}
 
     def _take(w, choice, n, note=""):
-        dlg = w.blocks["resources"].press("hp", "take_damage")
-        dlg.choose(choice)
-        dlg.amount.setValue(n)
+        dlg = w.blocks["resources"].press("hp", "take_damage")       # package 73: the damage window, the complex form
+        dlg.set_complex(True)
+        dlg.set_row(0, n, *choice)
         if note:
             dlg.note.setText(note)
+        dlg.apply()
         dlg.accept()
         pump()
         return dlg
@@ -83,26 +84,27 @@ if QT:
         out = [line(w)[0]]
         w.blocks["identity"].grab().save(os.path.join(SHOTS, "identity_stats_dark.png"), "PNG")
         hp = s.character.hp_current
-        dlg = _take(w, "ability_damage:str", 1)
-        labels = [dlg.kind.itemText(i) for i in range(dlg.kind.count())]
+        dlg = _take(w, ("str", "damage"), 1)
+        box = dlg.rows[0][1][0]
+        labels = [box.itemData(i) for i in range(box.count())]
         txt, names = line(w)
         tip = w.blocks["identity"].stats["str"].toolTip()
         out += [txt.split(",")[0], names["str"], u"\u0443\u0440\u043e\u043d 1" in tip, s.character.hp_current == hp,
-                sum(1 for x in labels if x.startswith((u"\u0423\u0440\u043e\u043d \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0435: ", u"\u0418\u0441\u0442\u043e\u0449\u0435\u043d\u0438\u0435: "))),
+                sum(1 for x in labels if x in ("str", "dex", "con", "int", "wis", "cha", "damage", "drain", "other")),
                 w.messages[-1].replace(chr(0x2212), "-")]
         w.blocks["identity"].grab().save(os.path.join(SHOTS, "identity_stats_red_dark.png"), "PNG")
         b = w.blocks["tabs"]
         b.show_tab("journal")
         pump()
         page = b.tab_page("journal")
-        out.append(u"\u0423\u0440\u043e\u043d \u0421\u0438\u043b\u0435 1" in page.list.item(page.list.count() - 1).text()
-                   or u"\u0423\u0440\u043e\u043d \u0421\u0438\u043b\u0435 1" in page.list.item(0).text())
+        out.append(any(u"1 (\u0421\u0438\u043b\u0430, \u0443\u0440\u043e\u043d)" in page.list.item(i).text() for i in (0, page.list.count() - 1)))
         w.close()
         return tuple(out)
 
     S.case("line-damage", "the owner's line; Str damage 1 through 'Poluchit' uron': 'Sil 10' red, hover 'uron 1', HP "
-           "unchanged, 12 ability entries, the message (balance -2), the journal line",
-           (LINE, u"\u0421\u0438\u043b 10", "stat_bad", True, True, 12, u"\u0423\u0440\u043e\u043d \u0421\u0438\u043b\u0435 1: \u0421\u0438\u043b\u0430 10/11, \u0431\u0430\u043b\u0430\u043d\u0441 -2", True))(
+           "unchanged, 6 stats and 3 kinds among the tags (package 73), the message (balance -2), the journal line",
+           (LINE, u"\u0421\u0438\u043b 10", "stat_bad", True, True, 9,
+            u"\u041f\u043e\u043b\u0443\u0447\u0435\u043d \u0443\u0440\u043e\u043d: 1 (\u0421\u0438\u043b\u0430, \u0443\u0440\u043e\u043d); \u0431\u0430\u043b\u0430\u043d\u0441 -2", True))(
         _line_and_damage)
 
     def _green():
@@ -121,7 +123,7 @@ if QT:
 
     def _tab_and_drain():
         s, w = klementin("tab")
-        _take(w, "ability_damage:str", 1)
+        _take(w, ("str", "damage"), 1)
         b = w.blocks["tabs"]
         b.show_tab("abilities")
         pump()

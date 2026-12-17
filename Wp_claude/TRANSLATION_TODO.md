@@ -8,14 +8,12 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2464)
+## Лишние ключи (нигде не нужны) (2505)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
 - `ability_hit.done.restore`
 - `ability_hit.done.undrain`
-- `ability_hit.group.damage`
-- `ability_hit.group.drain`
 - `ability_hit.mark.damage`
 - `ability_hit.mark.drain`
 - `ability_hit.marks`
@@ -907,6 +905,46 @@
 - `hint.quick_access`
 - `hint.tube_editor`
 - `hint.understood`
+- `hit.add_row`
+- `hit.amount`
+- `hit.apply`
+- `hit.close`
+- `hit.complex_hint`
+- `hit.done`
+- `hit.done.balance`
+- `hit.done.hp`
+- `hit.done.ot`
+- `hit.done.pain`
+- `hit.form.complex`
+- `hit.form.simple`
+- `hit.form.tip`
+- `hit.gear`
+- `hit.gear.none`
+- `hit.gear.tip`
+- `hit.kind.damage`
+- `hit.kind.drain`
+- `hit.kind.other`
+- `hit.kind_needs_stat`
+- `hit.note.tip`
+- `hit.reduction.dr`
+- `hit.reduction.percent`
+- `hit.reduction.resist`
+- `hit.row_result`
+- `hit.simple_hint`
+- `hit.tag.none`
+- `hit.tag_unknown`
+- `hit.total`
+- `hit.total.absorbed`
+- `hit.total.balance`
+- `hit.total.empty`
+- `hit.total.hp`
+- `hit.total.none`
+- `hit.total.ot`
+- `hit.total.pain`
+- `hit.total.stat`
+- `hit.total.temp`
+- `hit.two_stats`
+- `hit.typed_hint`
 - `hp_rolls.button`
 - `hp_rolls.hint`
 - `hp_rolls.level`
@@ -1120,6 +1158,7 @@
 - `journal.cmd.summon_from_template`
 - `journal.cmd.swap_slots`
 - `journal.cmd.take_damage`
+- `journal.cmd.take_hit`
 - `journal.cmd.tick`
 - `journal.cmd.transfer_pool_mana`
 - `journal.cmd.undo`
@@ -1557,7 +1596,9 @@
 - `qualification.level`
 - `qualification.need`
 - `qualification.not_worn`
+- `reason.damage_must_0`
 - `reason.effect_value_needed`
+- `reason.hit_two_stats`
 - `reason.not_enough_mana_slots`
 - `reason.note_text_needed`
 - `reason.replace_const_only`

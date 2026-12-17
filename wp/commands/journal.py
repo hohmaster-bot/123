@@ -17,7 +17,7 @@ KIND = {
              "copy_unarmed"),
     "item_damage": ("damage_item", "set_item_hp", "hit_item"),
     "spell": ("cast_spell", "resolve_spell_failure"),
-    "damage": ("take_damage", "damage_to_balance", "pay_hp_cost", "spend_balance"),
+    "damage": ("take_damage", "take_hit", "damage_to_balance", "pay_hp_cost", "spend_balance"),
     "heal": ("restore", "set_value", "set_temp_hp", "restore_mana"),
     "status": ("add_status", "activate_status", "remove_status", "delete_status", "set_status_duration",
                "set_status_hidden", "set_status_favorite", "set_negative_state"),

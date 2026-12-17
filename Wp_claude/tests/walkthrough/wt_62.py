@@ -251,14 +251,16 @@ def part_b(kit, st):
     def ability_damage():
         hp0, bal0 = res(kit, "hp")["current"], res(kit, "balance")["current"]
         dlg = kit.win.blocks["resources"].press("hp", "take_damage")
-        dlg.choose("ability_damage:str")
-        dlg.amount.setValue(1)
+        dlg.set_complex(True)                  # package 73: the damage window
+        dlg.set_row(0, 1, "str", "damage")
+        dlg.apply()
         dlg.accept()
         pump()
         dlg = kit.win.blocks["resources"].press("hp", "take_damage")
-        dlg.choose("ability_drain:dex")
-        dlg.amount.setValue(1)
+        dlg.set_complex(True)
+        dlg.set_row(0, 1, "dex", "drain")
         dlg.note.setText(u"\u0442\u0435\u043d\u044c")
+        dlg.apply()
         dlg.accept()
         pump()
         hp1, bal1 = res(kit, "hp")["current"], res(kit, "balance")["current"]
@@ -312,8 +314,9 @@ def part_b(kit, st):
         hp0, bal0, m0 = res(kit, "hp")["current"], res(kit, "balance")["current"], res(kit, "mana")["current"]
         ot0 = kit.char().trauma
         dlg = kit.win.blocks["resources"].press("hp", "take_damage")
-        dlg.choose("slashing")
-        dlg.amount.setValue(10)
+        dlg.set_complex(True)
+        dlg.set_row(0, 10, "slashing")
+        dlg.apply()
         dlg.accept()
         pump()
         hp1, bal1, ot1 = res(kit, "hp")["current"], res(kit, "balance")["current"], kit.char().trauma

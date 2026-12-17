@@ -148,7 +148,8 @@ def reduce_part(part, reductions):
 
 def _absorb(vitals, amount, typed=None):
     """Steps 3-4: temp HP, then absorbers in order. Returns (vitals, left, temp_loss, absorbed).
-    typed = [[dtype, amount], ...] of the reduced parts (package 36): a typed absorber takes only its types."""
+    typed = [[dtype, amount], ...] of the reduced parts (package 36): a typed absorber takes only its types. A part of
+    a hit from parts (package 73) has a tuple of types: one fitting type is enough."""
     typed = [[t, a] for t, a in (typed or [[None, amount]])]
     temp_loss = min(amount, vitals.temp_hp)
     rest = temp_loss
@@ -162,7 +163,8 @@ def _absorb(vitals, amount, typed=None):
         cap = max(0, ab.current)
         take = 0
         for part in typed:
-            if ab.dtypes and part[0] not in ab.dtypes:
+            types = part[0] if isinstance(part[0], tuple) else (part[0],)
+            if ab.dtypes and not any(t in ab.dtypes for t in types):
                 continue
             t = min(cap - take, part[1])
             part[1] -= t
@@ -179,13 +181,20 @@ def _absorb(vitals, amount, typed=None):
 def take_hit(vitals, parts, reductions=None):
     """Apply one hit (one or more typed parts). Returns (new_vitals, DamageReport)."""
     reductions = reductions or Reductions()
-    typed = [[p.dtype, reduce_part(p, reductions)] for p in parts]
+    return land(vitals, [[p.dtype, reduce_part(p, reductions)] for p in parts])
+
+
+def land(vitals, typed, balance_extra=0):
+    """The reduced parts [[type or types, amount], ...] reach the character (steps 3-5). balance_extra (package 73, L1):
+    the balance the stat rows of the same hit take (2 x damage + 3 x drain); it joins the HP part BEFORE the overflow,
+    so one hit gives one overflow and one pain. Returns (new_vitals, DamageReport)."""
     total = sum(a for _t, a in typed)
     vitals, to_hp, temp_loss, absorbed = _absorb(vitals, total, typed)
 
     bal = max(0, vitals.balance.current)
-    balance_loss = min(to_hp, bal)
-    overflow = to_hp - balance_loss
+    need = to_hp + max(0, int(balance_extra))
+    balance_loss = min(need, bal)
+    overflow = need - balance_loss
     pain_added = 1 if overflow > 0 else 0
 
     vitals = replace(

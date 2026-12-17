@@ -5134,7 +5134,7 @@
    "frequency": "combat",
    "target": "actions",
    "duplicate": "ability_damage",
-   "note": "Окно урона, лечения, урона характеристике: станет окном 10.3"
+   "note": "Лечение, урон по балансу, урон характеристике с вкладки «Характеристики»"
   },
   {
    "id": "window:AmountDialog/AmountDialog.button[ОК]",
@@ -5146,7 +5146,7 @@
    "frequency": "combat",
    "target": "actions",
    "duplicate": "ability_damage",
-   "note": "Окно урона, лечения, урона характеристике: станет окном 10.3"
+   "note": "Лечение, урон по балансу, урон характеристике с вкладки «Характеристики»"
   },
   {
    "id": "window:AmountDialog/AmountDialog.button[Отмена]",
@@ -5158,7 +5158,7 @@
    "frequency": "combat",
    "target": "actions",
    "duplicate": "ability_damage",
-   "note": "Окно урона, лечения, урона характеристике: станет окном 10.3"
+   "note": "Лечение, урон по балансу, урон характеристике с вкладки «Характеристики»"
   },
   {
    "id": "window:AmountDialog/AmountDialog.kind",
@@ -5170,7 +5170,7 @@
    "frequency": "combat",
    "target": "actions",
    "duplicate": "ability_damage",
-   "note": "Окно урона, лечения, урона характеристике: станет окном 10.3"
+   "note": "Лечение, урон по балансу, урон характеристике с вкладки «Характеристики»"
   },
   {
    "id": "window:AmountDialog/AmountDialog.note",
@@ -5182,7 +5182,7 @@
    "frequency": "combat",
    "target": "actions",
    "duplicate": "ability_damage",
-   "note": "Окно урона, лечения, урона характеристике: станет окном 10.3"
+   "note": "Лечение, урон по балансу, урон характеристике с вкладки «Характеристики»"
   },
   {
    "id": "window:CharacterSheet/SheetRow.value",
@@ -5387,6 +5387,126 @@
    "target": "resources",
    "duplicate": "",
    "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.amount",
+   "area": "window:DamageWindow",
+   "label": "N",
+   "kind": "text",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "ability_damage",
+   "note": "Окно урона 10.3 (пакет 73): простой и сложный удар"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.apply_button",
+   "area": "window:DamageWindow",
+   "label": "Применить",
+   "kind": "button",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "ability_damage",
+   "note": "Окно урона 10.3 (пакет 73): простой и сложный удар"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.checks.dr",
+   "area": "window:DamageWindow",
+   "label": "СУ N",
+   "kind": "check",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "ability_damage",
+   "note": "Окно урона 10.3 (пакет 73): простой и сложный удар"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.done_button",
+   "area": "window:DamageWindow",
+   "label": "Готово",
+   "kind": "button",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "ability_damage",
+   "note": "Окно урона 10.3 (пакет 73): простой и сложный удар"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.form_button",
+   "area": "window:DamageWindow",
+   "label": "Сложный",
+   "kind": "button",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "ability_damage",
+   "note": "Окно урона 10.3 (пакет 73): простой и сложный удар"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.gear",
+   "area": "window:DamageWindow",
+   "label": "Снижения",
+   "kind": "button",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "ability_damage",
+   "note": "Окно урона 10.3 (пакет 73): простой и сложный удар"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.list[*]",
+   "area": "window:DamageWindow",
+   "label": "— /  / колющий",
+   "kind": "list",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "ability_damage",
+   "note": "Окно урона 10.3 (пакет 73): простой и сложный удар"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.more",
+   "area": "window:DamageWindow",
+   "label": "Добавить строку",
+   "kind": "button",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "ability_damage",
+   "note": "Окно урона 10.3 (пакет 73): простой и сложный удар"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.note",
+   "area": "window:DamageWindow",
+   "label": "например: тень, яд, проклятие",
+   "kind": "text",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "ability_damage",
+   "note": "Окно урона 10.3 (пакет 73): простой и сложный удар"
+  },
+  {
+   "id": "window:DamageWindow/DamageWindow.text[*]",
+   "area": "window:DamageWindow",
+   "label": "N",
+   "kind": "text",
+   "owner": "DamageWindow",
+   "file": "wp/ui/damage_window.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "ability_damage",
+   "note": "Окно урона 10.3 (пакет 73): простой и сложный удар"
   },
   {
    "id": "window:DurabilityDialog/DurabilityDialog.button[ОК]",
@@ -9453,7 +9573,6 @@
   {
    "id": "edit_ability",
    "files": [
-    "wp/ui/resources_block.py",
     "wp/ui/tab_abilities.py",
     "wp/app/forms.py",
     "wp/ui/data/demo.json"
@@ -10680,6 +10799,15 @@
    "note": "Урон"
   },
   {
+   "id": "take_hit",
+   "files": [
+    "wp/app/hit_data.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Урон"
+  },
+  {
    "id": "tick",
    "files": [
     "wp/ui/combat_tab.py"
@@ -10758,6 +10886,7 @@
   "window:CircleDialog",
   "window:ClassMagicDialog",
   "window:CounterDialog",
+  "window:DamageWindow",
   "window:DurabilityDialog",
   "window:EditPopup",
   "window:EffectDialog",

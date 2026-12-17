@@ -119,20 +119,21 @@ S.case("r-refusal-text", "pkg 33: a refusal shows its i18n text in the message l
 def _damage():
     s, w, b = started("damage")
     dlg = b.press("hp", "take_damage")
-    dlg.amount.setValue(6)
-    dlg.kind.setCurrentIndex(dlg.kind.findData("fire"))
+    dlg.set_complex(True)                                  # package 73: the damage window
+    dlg.set_row(0, 6, "fire")
+    dlg.apply()
     dlg.accept()
     v = res(s)
     e = s.character.log[-1]
-    types = [dlg.kind.itemData(i) for i in range(dlg.kind.count())]     # package 62: + 12 ability entries
-    plain = [t for t in types if not str(t).startswith(("ability_damage:", "ability_drain:"))]
-    return ((len(plain), len(types) - len(plain)), cur(s, "hp"), v["temp_hp"], cur(s, "balance"), v["ot"], v["pain"], e.command,
-            e.params.get("dtype"))
+    box = dlg.rows[0][1][0]
+    tags = [t for t in (box.itemData(i) for i in range(box.count())) if t]
+    return (len(tags), cur(s, "hp"), v["temp_hp"], cur(s, "balance"), v["ot"], v["pain"], e.command,
+            e.params.get("rows"))
 
 
-S.case("r-damage", "resources.md: Take damage 6 fire (12 types + package 62: 6 ability damage + 6 drain): temp 4 absorbs 4, HP 11 - 2 = 9, balance 0 floors, "
+S.case("r-damage", "resources.md: Take damage 6 fire (package 73: 12 types + 6 stats + 3 kinds): temp 4 absorbs 4, HP 11 - 2 = 9, balance 0 floors, "
        "overflow 2 -> OT 1 + 2 = 3, pain 1 + 1 = 2; the journal keeps the type fire",
-       ((12, 12), 9, 0, 0, 3, 2, "take_damage", "fire"))(_damage)
+       (21, 9, 0, 0, 3, 2, "take_hit", ((6, "fire"),)))(_damage)
 
 
 def _balance():

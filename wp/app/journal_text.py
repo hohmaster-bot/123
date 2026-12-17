@@ -202,6 +202,9 @@ def text(entry, lang=i18n.BASE, ch=None):
     hit = ah.hit_text(lambda key, **p: i18n.t(key, lang, **p), entry.result)    # package 62: an ability hit
     if hit:
         return hit + _tails(entry, lang)
+    if cmd == "take_hit":              # package 73: the parts of the hit in words
+        from wp.app import hit_data
+        return hit_data.journal_text(lambda key, **p: i18n.t(key, lang, **p), entry) + _tails(entry, lang)
     tpl = i18n.raw(CMD + cmd, lang)
     return (fill(tpl, entry, lang, ch) if tpl else _generic(entry, lang, ch)) + _tails(entry, lang)
 

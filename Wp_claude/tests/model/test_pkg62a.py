@@ -179,9 +179,6 @@ S.case("klementin", "the owner's line; the race parts Con +2 / Cha -2 are the ra
 
 S.case("when", "the stamp as a date: 20261214-130724-991 -> 14.12.2026 13:07; text kept", ("14.12.2026 13:07", "x"))(
     lambda: (ah.when_text("20261214-130724-991"), ah.when_text("x")))
-S.case("parse", "the combo values of the two groups; a plain damage type is no ability hit",
-       (("damage", "str"), ("drain", "cha"), None, 12))(
-    lambda: (ah.parse("ability_damage:str"), ah.parse("ability_drain:cha"), ah.parse("fire"), len(ah.choices(tr))))
 def _adds():
     """Two hits add up; a restore of more than the damage stops at 0; a drain removed across two entries."""
     c = hit(hit(hero(), ah.DAMAGE, 1).state, ah.DAMAGE, 2).state

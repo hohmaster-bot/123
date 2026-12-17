@@ -43,6 +43,7 @@
   "set_save_override": {"save": "id:saves", "value": "int?"},
   "set_spell_damage": {"damage": "list"},
   "short_rest": {"spends": "list"},
+  "take_hit": {"rows": "list:list", "skip": "list:str"},
   "take_damage": {"dtype": "id:damage_types", "parts": "list?", "skip": "list:str"},
   "equip_hands": {"side": "id:sides_opt"},
   "move_hand_item": {"side": "id:sides_opt"},

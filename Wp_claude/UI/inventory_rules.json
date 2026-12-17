@@ -162,7 +162,8 @@
   ["^menu:character/class_card", "editor", "editor", "class_card", "Меню «Персонаж»"],
   ["^menu:character/(sheet_editor|records_editor)", "editor", "editor", "", "Меню «Персонаж»; «Редактор листа...» переименован в пакете 66"],
   ["^menu:character/", "rare", "menu", "", "Меню «Персонаж»"],
-  ["^window:AmountDialog", "combat", "actions", "ability_damage", "Окно урона, лечения, урона характеристике: станет окном 10.3"],
+  ["^window:DamageWindow", "combat", "actions", "ability_damage", "Окно урона 10.3 (пакет 73): простой и сложный удар"],
+  ["^window:AmountDialog", "combat", "actions", "ability_damage", "Лечение, урон по балансу, урон характеристике с вкладки «Характеристики»"],
   ["^window:EditPopup", "rare", "resources", "adjust", "Исправление числа щелчком по колбе"],
   ["^popup:resources/", "rare", "resources", "", "Меню своего счётчика, группа «Учёт» (ответ Q464)"],
   ["^window:CounterDialog", "rare", "resources", "", "Свой счётчик, группа «Учёт» (ответ Q464)"],
@@ -225,7 +226,7 @@
   ["^question/", "rare", "tabs", "", "Вопрос программы"]
  ],
  "commands": [
-  ["^(take_damage|damage_to_balance|set_negative_state)$", "combat", "actions", "Урон"],
+  ["^(take_damage|take_hit|damage_to_balance|set_negative_state)$", "combat", "actions", "Урон"],
   ["^(restore|restore_energy|restore_all_balance|restore_mana|restore_pool|restore_charges|short_rest|long_rest|long_rest_end_combat)$", "combat", "actions", "Восстановление, лечение, отдых"],
   ["^(adjust_value|set_value|set_temp_hp|spend_balance|spend_bp|spend_ov|spend_pool|gain_pool|transfer_pool_mana|burn_ov|pay_hp_cost)$", "combat", "resources", "Ресурсы"],
   ["^(start_combat|end_combat|tick|spend_actions|return_action|restore_actions|spend_reaction|return_reaction|restore_reactions|use_attack|set_morale|set_active_stance)$", "combat", "actions", "Раунд и атаки"],
@@ -267,7 +268,7 @@
   "popup:combat": "Меню «Прочее ▾» панели действий", "popup:tabs": "Меню «Ещё ▾» вкладок",
   "window:PageWindow:rest": "Окно «Отдых»", "window:PageWindow:injuries": "Окно «Травмы» (щелчок по ОТ)", "popup:spells": "Всплывающее меню строки заклинания", "question": "Вопросы и сообщения программы", "form": "Формы записей",
   "window:CounterDialog": "Окно «Свой счётчик»",
-  "window:AmountDialog": "Окно числа (урон, лечение, урон характеристике)", "window:EditPopup": "Окно исправления ресурса",
+  "window:DamageWindow": "Окно урона", "window:AmountDialog": "Окно числа (лечение, урон по балансу, урон характеристике)", "window:EditPopup": "Окно исправления ресурса",
   "window:HpRollsDialog": "Окно «Хиты по уровням»", "window:RollDialog": "Окно повышения уровня", "window:SourcesDialog": "Окно источников числа",
   "window:ChoicesDialog": "Окно «Выбор способностей»", "window:EffectDialog": "Окно эффектов записи", "window:OwnAbilityDialog": "Окно своей способности класса",
   "window:ClassMagicDialog": "Окно «Магия класса»", "window:QuickItemDialog": "Окно «Добавить предмет»", "window:ShortRestDialog": "Окно короткого отдыха",

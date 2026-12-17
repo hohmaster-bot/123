@@ -156,8 +156,9 @@ def section6(kit):
     pump()
     res = kit.win.blocks["resources"]
     r0 = _res(kit)
-    dlg = res.press("hp", "take_damage")
-    dlg.amount.setValue(1)
+    dlg = res.press("hp", "take_damage")       # package 73: the simple form, one hit of 1 without a type
+    dlg.amount.setText("1")
+    dlg.apply()
     dlg.accept()
     pump()
     r1 = _res(kit)
@@ -167,7 +168,7 @@ def section6(kit):
     dlg.accept()
     pump()
     r2 = _res(kit)
-    kit.rec("6.1", "combat tab + resources buttons", "Start combat, damage 1 (piercing), balance damage 1",
+    kit.rec("6.1", "combat tab + resources buttons", "Start combat, damage 1 (no type), balance damage 1",
             YES if r1 != r0 and r2 != r1 else NO, "-", kit.ru(res)[0], "",
             "before: %s; after damage: %s (message '%s'); after balance damage: %s; no 'pressure' control found in "
             "the window" % (r0, r1, m1, r2))

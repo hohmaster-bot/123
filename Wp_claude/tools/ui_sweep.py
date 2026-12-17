@@ -277,6 +277,24 @@ class Sweep(object):
         self.win.answer = False
         self.items()
         self.statuses()
+        self.damage()
+
+    def damage(self):
+        """Package 73: the complex form of the damage window, with the gear open and a reduction in it."""
+        from wp.core.effects import Effect
+        from wp.model.character import Feat
+        ch = self.session.character
+        self.session.character = replace(ch, feats=ch.feats + (Feat("sweep_dr", "scan", effects=(Effect("dr", 1),)),))
+
+        def complex_form():
+            d = self.win.blocks["resources"].open_damage(((2, "slashing"),))
+            d.gear.setChecked(True)
+        before = set(tops())
+        complex_form()
+        pump(1)
+        self.opened(before, "block:combat", DEPTH)
+        self.session.character = ch
+        self.win.character_changed()
 
     def statuses(self):
         """Package 72: "+ Status" on its page "Make one" with one effect added, the question when a status ends, the menu

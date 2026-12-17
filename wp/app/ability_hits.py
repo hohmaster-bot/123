@@ -1,12 +1,10 @@
 """Package 62 (owner 2026-12-14, Q440 d): ability damage / drain in PLAY, outside the editor mode. No Qt here.
 
-The HP button "Take damage" offers, after the damage types, two groups: "ability damage: <ability>" and "drain:
-<ability>". Choosing one sends the amount as POINTS to that ability through the same command as the sheet editor
+The buttons of the tab Abilities send the amount as POINTS to the ability through the same command as the sheet editor
 (edit_ability: damage += n or permanent += n), so the package 61 balance loss (2 x damage, 3 x drain) happens and
-nothing goes to HP. Restoring: "restore" lowers the damage (the short rest option "1 stat - 1 BP" and the long rest
-do it too); "undrain" lowers the drain (narrative means only: no rest touches the drain, RULES/stats.md).
+nothing goes to HP (the damage window has its own rows for a stat: wp/app/hit_data.py, package 73). Restoring:
+"restore" lowers the damage (the short rest option "1 stat - 1 BP" and the long rest do it too); "undrain" lowers the drain (narrative means only: no rest touches the drain, RULES/stats.md).
 
-choice_id(kind, ability) / parse(choice) -> the combo value "ability_damage:str" and back.
 params(ch, ability, points, kind, note) -> the edit_ability parameters.
 hit_text(tr, info) -> "Uron Sile 2: Sila 14/16, balans -4" from the command info (also the journal line).
 stats_line(tr, table) -> [(ability, "Sil 11", mark)] in the owner order (Sil, Lov, Vyn, Int, Mud, Khar).
@@ -14,25 +12,6 @@ stats_line(tr, table) -> [(ability, "Sil 11", mark)] in the owner order (Sil, Lo
 from wp.model.character import ABILITIES
 
 DAMAGE, DRAIN, RESTORE, UNDRAIN = "damage", "drain", "restore", "undrain"
-PREFIX = {DAMAGE: "ability_damage:", DRAIN: "ability_drain:"}
-
-
-def choice_id(kind, ability):
-    return PREFIX[kind] + ability
-
-
-def choices(tr):
-    """(value, label) of the two ability groups of the damage type list."""
-    return [(choice_id(k, a), tr("ability_hit.group." + k, stat=tr("stat." + a))) for k in (DAMAGE, DRAIN)
-            for a in ABILITIES]
-
-
-def parse(choice):
-    """(kind, ability) of a combo value, or None for a plain damage type."""
-    for kind, pre in PREFIX.items():
-        if str(choice or "").startswith(pre) and choice[len(pre):] in ABILITIES:
-            return kind, choice[len(pre):]
-    return None
 
 
 def params(ch, ability, points, kind, note=""):

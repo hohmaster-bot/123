@@ -1,4 +1,4 @@
-"""Combat commands: take_damage, cast_spell, add_status, tick."""
+"""Combat commands: damage_to_balance, cast_spell, add_status, tick (a hit: hit_cmds.py)."""
 from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
@@ -8,7 +8,6 @@ from wp.core import magic as mg
 from wp.core import tick as tk
 from wp.model import bridge
 from wp.model import sheet_targets as stg
-from wp.model import defense_view as dfv
 from wp.model import derived_view as dv
 from wp.model import ids
 from wp.core import formula as fm
@@ -40,28 +39,6 @@ def _negative_hp(before, after):
     except CommandError:
         return after
     return _put_status(new, started)
-
-
-@command
-def take_damage(ch, amount=0, dtype=dm.PHYSICAL, parts=None, reductions=None, skip=()):
-    """One hit: amount of dtype, or several typed parts [(amount, dtype), ...]. The sheet's DR and resistances
-    (effects "dr", "resist:<type>", package 16 D) apply per part; skip = the reductions the player switched off
-    for this hit ("dr", "resist:fire"...); `reductions` = extra values typed by the caller (the larger one counts)."""
-    if parts is None:
-        parts = [(amount, dtype)]
-    hit = [dm.DamagePart(int(a), t) for a, t in parts]
-    if any(p.amount < 0 for p in hit):
-        raise CommandError("damage must be >= 0", "damage_must_0")
-    red = dfv.reductions(ch, [p.dtype for p in hit], tuple(skip), reductions)
-    v, rep = dm.take_hit(bridge.to_vitals(ch), hit, red)
-    new = bridge.from_vitals(ch, v)
-    if ch.in_combat and rep.hp_loss > 0:
-        # owner homerule: a hit that reached HP/balance lowers the balance cap by 1 this combat
-        new = replace(new, balance_cap_hits=new.balance_cap_hits + 1)
-    new = _negative_hp(ch, new)
-    return commit(new, "take_damage", "hit %d -> hp -%d, balance -%d, OT +%d, pain +%d" % (
-        rep.after_reduction, rep.hp_loss, rep.balance_loss, rep.overflow, rep.pain_added),
-        {"report": rep})
 
 
 @command
