@@ -30,6 +30,22 @@ Rounding [OWNER]: damage is never fractional; round UP (against the player). 10 
 Example (with the defense.md order): 10 fire, a percent reduction 50% -> 5, flat 2 -> 3, temp HP 0 -> HP -3, balance -3.
 Spell Resistance is separate (vs spells, not a damage step).
 
+## A hit from parts [OWNER, package 73; L1, UI/DESIGN_SYSTEM.md 10.3]
+Mechanism: ARCH/mechanisms.md#hits-and-one-time-changes.
+- ONE hit may have several parts. A part = a number and up to three tags: damage types (the 12), or a stat with a kind:
+  "урон" (ability damage), "истощение" (ability drain), "иное". The owner's example: `2 | огонь | дробящее`, `1 | —`,
+  `3 | Сила | истощение` with no reductions: HP -(2 + 1) = -3, balance -(2 + 1 + 3 x 3) = -12, Strength drain 3.
+- Balance, overflow and pain are counted ONCE for the whole hit: balance 5 in the example: -5, overflow 12 - 5 = 7 -> ОТ,
+  pain +1 (one hit = one pain). One journal line, one undo.
+- Every part gets ONE reduction: the biggest of DR (when a physical type is among its tags) and the flat resistance of each of
+  its types (Q119). The player may switch a reduction off for this hit (the gear). A part without a type gets none (Q504).
+- "иное" = ability damage that does not touch the balance (Q505: the rules name no number for it).
+- Stat parts go the same way as every ability damage (x 2) and drain (x 3), "Balance" below. They do not lower the combat
+  maximum of the balance (Q450); the HP parts do, as any hit.
+- Two forms of one window: simple (a number, Enter: every Enter is its own hit with its own pain, no type) and complex.
+  The result is shown before «Применить» by the same command.
+- The old single damage is the case of one part; its numbers did not change.
+
 ## Balance [OWNER]
 - Second bar next to HP, lost together with HP. Usually balance < HP max.
 - Damage that would push balance to -1 or lower: +1 pain (per such hit, even if balance is already 0). Excess goes to trauma points.

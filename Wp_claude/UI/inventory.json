@@ -2377,11 +2377,11 @@
    "note": "Вопрос программы"
   },
   {
-   "id": "question/wp/app/session.py:_ask_negative:ask",
+   "id": "question/wp/app/session.py:_ask:ask",
    "area": "question",
    "label": "",
    "kind": "ask",
-   "owner": "_ask_negative",
+   "owner": "_ask",
    "file": "wp/app/session.py",
    "frequency": "combat",
    "target": "actions",
@@ -2755,6 +2755,18 @@
    "kind": "info",
    "owner": "cast",
    "file": "wp/ui/tab_spells.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/window.py:ask_typed:ask_int",
+   "area": "question",
+   "label": "Вопрос",
+   "kind": "ask_int",
+   "owner": "ask_typed",
+   "file": "wp/ui/window.py",
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
@@ -5775,7 +5787,7 @@
   {
    "id": "window:EffectDialog/EffectDialog.value",
    "area": "window:EffectDialog",
-   "label": "Значение или формула",
+   "label": "Значение, формула или кубик (NdN)",
    "kind": "text",
    "owner": "EffectDialog",
    "file": "wp/ui/effect_dialog.py",
@@ -6063,7 +6075,7 @@
   {
    "id": "window:FormDialog:items/TableField.list[*]",
    "area": "window:FormDialog:items",
-   "label": "short_rest / long_rest / combat_start",
+   "label": "- / колющий / рубящий",
    "kind": "list",
    "owner": "TableField",
    "file": "wp/ui/form_table.py",
@@ -6087,7 +6099,7 @@
   {
    "id": "window:FormDialog:items/TableField.table",
    "area": "window:FormDialog:items",
-   "label": "Группа оружия",
+   "label": "Кубов, Куб d, + число, Тип",
    "kind": "table",
    "owner": "TableField",
    "file": "wp/ui/form_table.py",
@@ -6127,6 +6139,42 @@
    "kind": "text",
    "owner": "FormDialog",
    "file": "wp/ui/form_dialog.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:items_unarmed/TableField.add_button",
+   "area": "window:FormDialog:items_unarmed",
+   "label": "+ строка",
+   "kind": "button",
+   "owner": "TableField",
+   "file": "wp/ui/form_table.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:items_unarmed/TableField.remove_button",
+   "area": "window:FormDialog:items_unarmed",
+   "label": "- строка",
+   "kind": "button",
+   "owner": "TableField",
+   "file": "wp/ui/form_table.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:items_unarmed/TableField.table",
+   "area": "window:FormDialog:items_unarmed",
+   "label": "Кубов, Куб d, + число, Тип",
+   "kind": "table",
+   "owner": "TableField",
+   "file": "wp/ui/form_table.py",
    "frequency": "editor",
    "target": "editor",
    "duplicate": "",
@@ -8691,7 +8739,7 @@
   {
    "id": "window:StatusAddDialog/EffectRow.value",
    "area": "window:StatusAddDialog",
-   "label": "число",
+   "label": "число или NdN",
    "kind": "text",
    "owner": "EffectRow",
    "file": "wp/ui/status_add.py",
@@ -10199,7 +10247,8 @@
   {
    "id": "run_trigger_action",
    "files": [
-    "wp/ui/status_blocks.py"
+    "wp/ui/status_blocks.py",
+    "wp/app/typed_ask.py"
    ],
    "frequency": "combat",
    "target": "reminders",

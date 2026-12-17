@@ -236,6 +236,8 @@ Mechanism: ARCH/mechanisms.md#triggers-and-reminders.
   MANUAL trigger = a button on the ability card (there is no "end of session" button: Q122).
 - Actions (closed list): add_status(id), change_resource(id, n), add_reminder(text), add_pain(n),
   reduce_injury_points(n) (= OT, never below 0), run_command(name, params) from an allowlist (data).
+  [OWNER, package 73] + add_injury_points(n), change_typed(id) (the player types what they rolled), and change_resource
+  reaches every counter of "One-time changes" below, up and down.
 - Test: cycle_end reminder "+2 comfort" with its button; unhandled stays visible.
 
 ## Reminders from effects [OWNER, package 38, decision 4]
@@ -313,6 +315,23 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
   (package 58), keep_on_long_rest (Q498).
 - Tests: 3 rounds: on after ticks 1 and 2, off after tick 3; five statuses with the five ends: 3 ticks, end of combat, short
   rest, long rest take one each, «Вручную» stays.
+
+## One-time changes [OWNER, package 73; L2]
+Owner words: "любой источник может влиять на любой. Снижать хп, давать дебаф (статус) по окончанию с другим статусом".
+Mechanism: ARCH/mechanisms.md#hits-and-one-time-changes.
+- The one-time part of a status (when it starts), of an item or a consumable (at every use) and a trigger action change ANY
+  counter of the sheet up or down: HP, temporary HP, balance, BP, spirit, mana, overload, comfort, attention, training,
+  experience, ОВ, morale (in combat), ОТ, pain, money, a class resource, spell slots of a circle, damage and drain of a stat.
+  A number that is computed (AC, speed, maximums ...) is changed by an effect, not once (Q508).
+- A row = what, how much (minus = take away), and a die if there is one: "1d8" = the program asks what the player rolled and
+  adds it to the number; "-1d8" takes it away. The program rolls nothing. Not answered: a reminder with a button waits.
+- Up: not above the maximum, nothing while the restoring of that resource is blocked. Temporary HP do not add up: the bigger
+  stays. Down: not below 0; HP, morale and money may go below. Permanent pain stays.
+- A one-time loss of HP is a change, not a hit: no reductions, no balance, no pain (Q507). Stat damage and drain go the
+  way of every stat damage (balance, ОТ, pain).
+- Example: a potion "HP 1d8, ОТ +3": the player rolled 6: HP 10 -> 16, ОТ 1 -> 4. Use and number = one undo.
+- A status may start another one when it ends: "Aftermath" below; the other one may have its own one-time part. Example: a
+  debuff of 2 rounds, after it a status with HP -4 once.
 
 ## Aftermath [OWNER 2026-12-08, package 56]
 Owner words: "On end (manual or automatic) an AFTERMATH debuff can be applied (rage fatigue) ... it is an optional field

@@ -176,5 +176,19 @@ def _catalog():
     return it.on_use, entry["one_shot"] == rows, character_io.loads(character_io.dumps(ch)) == ch
 
 
+@S.case("old-saves", "both saved files of Clementine open; their items have no one-time part and no extra damage; a hit of two "
+        "parts and a new consumable work on them", [(True, (0, 0), (True, 3))] * 2)
+def _old():
+    out = []
+    folder = os.path.join(HERE, "..", "characters")
+    for name in ("clementine_before_68.json", "clementine.json"):
+        ch = character_io.load(os.path.join(folder, name))
+        plain = sum(len(i.on_use) for i in ch.items), sum(len(i.damage_parts) for i in ch.items)
+        low = dispatch(ch, "take_hit", rows=((2, "fire"), (1,))).state
+        used = dispatch(dispatch(low, "add_entry", collection="items", record=POTION).state, "use_consumable", iid="potion").state
+        out.append((bool(ch.items), plain, (low != ch, used.trauma - low.trauma)))
+    return out
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

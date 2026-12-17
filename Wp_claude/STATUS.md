@@ -2,21 +2,21 @@
 
 Branch: `Rework`. Phase: 5 (UI). Classic: RELEASE CANDIDATE (package 62), waiting for the owner's decision
 (the owner declares v1.0; nothing is called v1.0 before that). Lite not started.
-Last finished package: 72 (statuses: filter by source kind, coloured boxes, «+ Статус», «Применить к себе», one end field; the
-weight in балк with decimals; weapon prices / 10). There is no package 71 in the repository; before it: 70.
-Report: `Wp_claude/tests/PACKAGE72_REPORT.md`.
+Last finished package: 73 (the damage window and a hit from parts; one-time changes of any counter, + ОТ; the parts of the
+weapon damage). Before it: 72, 70 (there is no package 71 in the repository).
+Report: `Wp_claude/tests/PACKAGE73_REPORT.md`.
 Walkthrough: `Wp_claude/tests/WALKTHROUGH_62.md`; buttons: `BUTTON_SWEEP_62.md`; owner questions: `QUESTIONS_RC.md`.
 
-## Tests (last run in package 72)
-- See PACKAGE72_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 72).
+## Tests (last run in package 73)
+- See PACKAGE73_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 73).
   The journal of the full window walkthrough: Wp_claude/tests/walkthrough/journal_check.py (not in run_all).
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
-- Open: 60; each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (the group
-  "нужно ответить до игры" is empty). Package 72 closed Q457, Q493, Q494, Q496. New: Q497-Q503.
+- Open: 66; each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (the group
+  "нужно ответить до игры" is empty). Package 73: none closed, new Q504-Q509.
   Russian texts: TRANSLATION_TODO.md (0 missing keys; spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)
-1. The owner looks at the statuses (ui_shots/statuses_*), Q497-Q503; then design stage 3 (gallery) or 5.
+1. The owner looks at the damage window (ui_shots/damage_*, attack_parts_*), Q497-Q509; then design stage 3 (gallery) or 5.
 2. A trial session with Klementin, the decision on v1.0. 3. After the release: the list «После выпуска» in ROADMAP.md.
 
 ## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, the P51 rows closed)

@@ -242,6 +242,26 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Package 57 (owner 2026-12-09): Status.rounds_lasted (counted by effects.tick_duration for every active status, reset on activation), aftermath_rule / aftermath_n (own / rounds / until_ended / lasted; constant tick.aftermath_lasted_factor = 2; model/aftermath.rounds_of; 0 rounds -> no aftermath, Q412); own sources in the user catalog of statuses (field own_source; status_window.save_as_source, catalog_groups, missing_notes on session open; convert.entry_from_status); the spell status tool Wp_claude/tools/build_spell_statuses.py (statuses/spells_auto.json, made auto / hand); psionic powers spells/psionic.json (module psionics); ClassActive.ask_formula (actives.asked_total, the variable asked). Tests: model/test_pkg57a, test_pkg57b, test_pkg57c, app/test_p57; breaks/pkg57.py.
 - Package 72 (owner 2026-12-17; RULES/buffs.md "Filters and colours", "How a status starts", "When a status ends"): the KIND of a status: `wp/model/status_kinds.py` kind_of (the source ref, else the catalog word Status.source_kind, else own). The END: effects.PICKED_ENDS (infinite, end_of_combat, short_rest, long_rest) + ticks; effects.end_at(statuses, duration) is called by end_combat and by both rests (resource_cmds); apply_status / spell_status take `end`; edit_entry of duration / full_ticks restarts a running one (edit_cmds._status_end). One field: `wp/app/status_end.py` (text <-> duration + full_ticks), `wp/ui/end_field.py` (EndField, ask_end), used by the forms, the status window, "+ Статус". The START: `wp/app/spell_self.py` (statuses of a catalog spell on the character; on_cast = the buffs; quick_steps for a quick button), `wp/model/spell_blocks.py` (the block of a known spell, else of the catalog spell of its name), tab_spells.start_statuses (its own undo step). The block: `wp/app/status_list.py` (items, filters, hover), `wp/ui/status_list.py` (StatusBox, StatusesBlock), `wp/app/status_add.py` + `wp/ui/status_add.py` (the dialog). Colours: theme tokens status_<kind>, signs in theme_schema marks. Tests: model/test_pkg72a, ui/test_p72; breaks/pkg72.py. Limits: Q497-Q500, Q502.
 
+## Hits and one-time changes
+- What (package 73): a hit made of parts (one balance loss, one overflow, one pain, one journal line, one undo) and a one-time
+  change of any counter of the sheet, up or down, from any source.
+- Data: the rows of a hit are tuples (number, tag, ...), a tag = a damage type or "str:damage|drain|other";
+  `OneShot` (wp/core/effects.py: resource, amount, dice) in `Status.one_shot` and `Item.on_use`; trigger actions
+  change_resource, change_typed, add_injury_points (wp/rules_data/triggers.json); `Item.damage_parts` (`SpellDamage`).
+- Commands: `take_hit(rows, skip, note)`, `take_damage` (its one-row case), `use_consumable`, `activate_status`, `apply_status`,
+  `run_trigger_action(nid, typed)`. Their result carries "changes": {target: the real change} for the journal.
+- The order of a hit: hit_parts.parse -> reduced (one reduction per row, defense_view.best_flat) -> core/damage.land (HP, then
+  balance for HP and stats together, overflow, pain) -> the stat rows. The window runs the same command dry (hit_data.offer).
+- The typed number: a row with dice leaves a TriggerNote (tid one_time, action change_typed); Session asks the window
+  (typed_ask.ask -> session.ask_typed) before the undo step is closed; no answer = the note stays among the reminders.
+- Code: `wp/model/hit_parts.py`, `wp/commands/hit_cmds.py`, `wp/app/hit_data.py`, `wp/ui/damage_window.py`;
+  `wp/commands/changes.py`, `wp/app/change_text.py`, `wp/app/typed_ask.py`, `wp/app/form_enums.py` (the choice lists of the forms);
+  the damage parts of an attack: `wp/model/damage_parts.py` (effect target damage_part:<type>), `wp/app/attack_rows.py`,
+  `wp/ui/attack_list.py`; "1d6+2" as the value of an effect: `wp/model/effect_form.py`.
+- Rules: RULES/resources.md "A hit from parts", RULES/buffs.md "One-time changes", RULES/weapons.md "Damage parts".
+- Tests: model/test_pkg73a, test_pkg73b, test_pkg73c, ui/test_p73, ui/test_p73b; breaks/pkg73.py.
+- Limits: Q504-Q509.
+
 ## Triggers and reminders
 - What: a carrier (feat / race ability, item, active status, quirk not burned, injury) may hold triggers on an event
   (cycle_end, combat_start, combat_end, zero_initiative, level_up, short_rest, long_rest, hp_below_one) or manual (a

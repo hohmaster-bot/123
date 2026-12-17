@@ -79,6 +79,16 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
 - Unarmed combat has no privileges [OWNER, Q20]: its qualification is Skilled (4); until it is trained to level 4
   the unarmed attack takes the -4 "not qualified" penalty.
 
+## Damage parts [OWNER, package 73]
+Owner words: "если мой меч наносит д6 физ и д6 огонь то нужно иметь возможность это записать. Просто что бы видно было."
+- The card of a weapon may have more damage parts: how many dice, the die, a number, the type. The count and the number may be
+  formulas of the level, like the damage of a spell. They belong to this weapon and are shown while it works.
+- Any other source (an enchantment = the "activated" tab, a status, an ability, a ring ...) adds a part by an effect «Ещё урон:
+  <type>» with the value 1d6, 1d6+2 or 2. It stands at every attack; an effect of a weapon or bound to a weapon: only there.
+- The attack shows the whole line: «1d6+3 рубящее + 1d6 огонь»; the hover names the source of every part. The type of the first
+  part comes from the card (P / S / B = колющее / рубящее / дробящее).
+- Shown only: nothing is rolled, added to the damage number or applied by itself.
+
 ## Mastery bonuses in the final numbers [OWNER]
 - Weapon mastery bonuses stack with themselves by their own rules, then are added as FLAT to AC (parry), attack, damage.
 - They change the FINAL durability (hardness) and HP of the item, not the value the author typed into the item.
