@@ -698,14 +698,11 @@
    ],
    "scale": 100,
    "pages": [
-    {"id": "combat", "kind": "combat", "key": "F2"},
-    {"id": "skills", "kind": "skills", "key": "F3"},
-    {"id": "doll", "kind": "doll", "key": "F4"}
+    {"id": "combat", "name": "", "panels": ["life", "fight", "statuses", "attacks", "defense", "quick"]},
+    {"id": "skills", "name": "", "panels": ["skills", "quick"]},
+    {"id": "doll", "name": "", "panels": ["doll", "quick"]}
    ],
-   "plates": {},
-   "show_hotkey": "Ctrl+Alt+H",
-   "click_through_hotkey": "Ctrl+Alt+O",
-   "exit_hotkey": "Ctrl+Alt+Q"
+   "plates": {}
   }
  ]
 }

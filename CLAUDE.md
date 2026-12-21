@@ -6,6 +6,8 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
+Package 76 is STOPPED half way (parts 0, A, B in code; C, D, E not started; some suites fail): read
+`Wp_claude/tests/PACKAGE76_REPORT.md` first, not pushed.
 Last package: 75: design profiles by character (`wp/settings/designs.py`, ARCH/settings.md "Design profiles"); a cast starts the
 status of its spell in the same record, «На себя?», «+ Статус» > «Произнести» / «Только эффект» (RULES/buffs.md "How a status
 starts"; NO macros); bars HP 20, the others 14, by group in the editor mode; LITE part 1 (`wp/ui/lite_*.py`, ARCH/surfaces.md

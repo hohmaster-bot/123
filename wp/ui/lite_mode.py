@@ -5,22 +5,22 @@ of(win) = the one LiteMode of a main window. enter() hides the main window and s
 way; fold(), through() (the mouse goes through the plates), page(id), exit(): the same things from a key, the tray menu, the
 buttons of Lite and the menu "View". While Lite is on the main window sleeps: its blocks are not refreshed, they catch up on
 the way back.
-Global keys (wp/ui/overlay_win.py): switch the modes and exit always; fold and click-through while Lite is on; the pages only
-while it is unfolded, so folded Lite gives F2 back to the browser. A key taken by another program is named in the message
-line and in the settings; the buttons and the tray do the same without it. Each time Lite starts it takes clicks.
+Global keys (wp/ui/overlay_win.py; which ones work now: wp/app/key_table.py wanted): switch the modes and exit always; fold and
+click-through while Lite is on; its pages and the cells of the quick access panel only while it is unfolded, so folded Lite gives
+F2 back to the browser. A key taken by another program is named in the message line and in the settings; the buttons and the tray
+do the same without it. Each time Lite starts it takes clicks.
 Nothing here touches the character."""
 from PySide6.QtCore import QEvent, QObject, Qt, QTimer
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QApplication, QWidget
 
-from wp.app import lite_data as ls
+from wp.app import key_table as kt
 from wp.ui import components as cp
 from wp.ui import overlay_win as ow
 from wp.ui.lite_tray import Tray
 
-TOGGLE = "toggle_mode"
 LITE = "lite"
-STATE = {"fold": ls.FOLD, "through": ls.THROUGH, "exit": ls.EXIT}
+LOOK = 3                               # taken keys named one by one, more of them as a number
 
 
 def of(win):
@@ -129,7 +129,7 @@ class LiteMode(QObject):
 
     def way_back(self):
         """Is there a way to take clicks again: the key or the icon at the clock."""
-        return ls.THROUGH in self.hotkeys.keys or self.tray.icon is not None
+        return kt.THROUGH in self.hotkeys.keys or self.tray.icon is not None
 
     def _mouse(self, passing):
         """Only a real Windows window has the style (the tests draw into memory)."""
@@ -146,19 +146,32 @@ class LiteMode(QObject):
             self.lite.say(self.win.tr("lite.no_way_back"), cp.WARNING)
             return False
         self._mouse(on)
-        self.lite.say(self.win.tr("lite.through_on", hotkey=self.hotkeys.keys.get(ls.THROUGH, "-")) if on else "", cp.WARNING)
+        self.lite.say(self.win.tr("lite.through_on", hotkey=self.hotkeys.keys.get(kt.THROUGH, "-")) if on else "", cp.WARNING)
         self.sync()
         return True
 
     def page(self, pid):
         return self.on and not self.folded and self.lite.show_page(pid)
 
-    def settings(self):
+    def cell(self, action):
+        """The key of a cell of the quick access panel."""
+        if not self.on or self.folded:
+            return None
+        return self.lite.press_cell(kt.index_of(self.win.session, action))
+
+    def settings(self, section=LITE):
         """The section "Lite" of the settings."""
         from wp.ui.page_window import open_page
         shown = open_page(self.win, "settings")
-        shown.page.open_section(LITE)
+        shown.page.open_section(section)
         return shown
+
+    def editor_pages(self):
+        """The editor of the pages (package 76)."""
+        from wp.ui.lite_pages import open_pages
+        return open_pages(self.win, self.lite.page()["id"] if self.lite is not None else "")
+
+    pages = editor_pages                   # a line of the tray menu
 
     def editor(self):
         return self.win.session.set_editor_mode(not self.win.session.editor_mode)
@@ -184,11 +197,7 @@ class LiteMode(QObject):
     # ------------------------------------------------------------ the keys
     def wanted(self):
         """{action: key} that must work now."""
-        out = {TOGGLE: self.win.session.setting("hotkeys").get(TOGGLE, "")}
-        for key, what in ls.own_keys(self.win.session.profile(LITE)):
-            if what == ls.EXIT or self.on and (not what.startswith(ls.PAGE) or not self.folded):
-                out[what] = key
-        return out
+        return kt.wanted(self.win.session, self.on, self.folded)
 
     def pause(self, on):
         """A key is being typed in the settings: the global keys wait."""
@@ -202,7 +211,9 @@ class LiteMode(QObject):
         if taken != self.taken and not self.paused:
             self.taken = taken
             if taken:
-                self.warn(", ".join("%s (%s)" % (wanted[a], self.name_of(a)) for a in taken))
+                names = ["%s (%s)" % (wanted[a], self.name_of(a)) for a in taken[:LOOK]]
+                more = [self.win.tr("keys.more", n=len(taken) - LOOK)] if len(taken) > LOOK else []
+                self.warn(", ".join(names + more))
         self.tray.show_state()
 
     def warn(self, keys):
@@ -211,15 +222,11 @@ class LiteMode(QObject):
         return self.lite.say(text, cp.WARNING) if self.on else self.win.status(text)
 
     def name_of(self, action):
-        tr = self.win.tr
-        if action.startswith(ls.PAGE):
-            p = next((p for p in self.win.session.profile(LITE)["pages"] if ls.PAGE + p["id"] == action), None)
-            return tr("tab." + p["kind"]) if p else action
-        return tr("lite.key." + action)
+        return kt.name(self.win.session, self.win.tr, action)
 
     def key_of(self, act):
         """The key that does the same as a line of the menu; "" = none (or taken by another program)."""
-        return self.hotkeys.keys.get(TOGGLE if act == ("full" if self.on else LITE) else STATE.get(act, ""), "")
+        return self.hotkeys.keys.get(kt.TOGGLE if act == ("full" if self.on else LITE) else act, "")
 
     def name(self, act):
         return self.win.tr("lite.act." + ("unfold" if act == "fold" and self.folded else act))
@@ -230,13 +237,21 @@ class LiteMode(QObject):
         return "%s (%s)" % (self.name(act), key) if key else self.name(act)
 
     def hotkey(self, action):
-        if action.startswith(ls.PAGE):
-            return self.page(action[len(ls.PAGE):])
-        return {TOGGLE: self.toggle, ls.FOLD: self.fold, ls.THROUGH: self.through, ls.EXIT: self.exit}[action]()
+        if action.startswith(kt.PAGE):
+            return self.page(action[len(kt.PAGE):])
+        if action.startswith(kt.CELL):
+            return self.cell(action)
+        return {kt.TOGGLE: self.toggle, kt.FOLD: self.fold, kt.THROUGH: self.through, kt.EXIT: self.exit}[action]()
+
+    def _lift(self, window):
+        """Over the plates and with the keyboard: the key came from another program."""
+        if window.isVisible():
+            ow.lift(window)
+            window.activateWindow()
 
     def eventFilter(self, obj, event):
         """A window opened from Lite stands over its plates."""
         if event.type() == QEvent.Show and isinstance(obj, QWidget) and obj.isWindow() and obj is not self.lite \
                 and obj.windowType() in (Qt.Dialog, Qt.Window) and not self.win.quiet:
-            QTimer.singleShot(0, obj, lambda: ow.lift(obj) if obj.isVisible() else None)
+            QTimer.singleShot(0, obj, lambda: self._lift(obj))
         return False

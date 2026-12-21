@@ -1,36 +1,37 @@
-"""The Lite mode on the screen (package 75 D, UI/DESIGN_SYSTEM.md 9; owner): plates over a VTT or a browser on the main screen.
+"""The Lite mode on the screen (packages 75 D, 76 B, UI/DESIGN_SYSTEM.md 9; owner): plates over a VTT or a browser on the main
+screen.
 
 One frameless window that is always on top, the size of the free area of the main screen, see-through; its mask is exactly
-the plates, so a click anywhere else goes to the program underneath. A plate = a block of wp/ui/lite_blocks.py on a ground
+the plates, so a click anywhere else goes to the program underneath. A plate = a block of wp/ui/lite_panels.py on a ground
 of `opacity` percent (the lite profile; without it overlay_opacity of the theme).
 
-Pages (show_page): "combat" = the plates life, fight, statuses; every other kind = one plate with that tab page. The bar with
-the pages stands on every page, the quick access panel too, at the bottom. Folded: only the pill.
-Places: the lite profile ("plates": x, y, width, height; height 0 = by the content), else layout_spec.json "lite". Only in the
-editor mode a plate has a head to drag it by and a corner to resize it, sticks to the edge of the screen and is written to the
-profile (lite_place): outside it nothing moves."""
+A page (show_page) = the panels the profile gives it (wp/settings/lite.py). plates = {kind: Plate}: one widget of a kind for all
+the pages, since one page is shown at a time. The bar with the pages stands on every page. Folded: only the pill.
+Places: the lite profile ("plates": x, y, width, height; height 0 = by the content), else lite_places.flow over the widths of
+layout_spec.json "lite". Only in the editor mode a plate has a head to drag it by, a cross to take it off the page and a corner to
+resize it, sticks to the edge of the screen and is written to the profile (lite_place): outside it nothing moves."""
 from PySide6.QtCore import QRect, Qt, QTimer, Signal
 from PySide6.QtGui import QGuiApplication, QPainter, QRegion
-from PySide6.QtWidgets import QLabel, QWidget
+from PySide6.QtWidgets import QLabel, QPushButton, QWidget
 
+from wp.app import lite_data as ld
+from wp.app.lite_data import BAR, LIFE, MODE, PILL, QUICK
 from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
-from wp.app.lite_data import COMBAT, MODE
 from wp.theme import qss
 from wp.ui import components as cp
 from wp.ui import lite_blocks as lb
+from wp.ui import lite_panels
 from wp.ui import look
+from wp.ui.lite_places import Plate as Want
+from wp.ui.lite_places import flow
 
 SPEC = lb.LITE
 PERCENT = 100
 ALL = "all"
-LIFE, FIGHT, STATUSES, QUICK, BAR, PILL, PAGE = "life", "fight", "statuses", "quick", "bar", "pill", "page"
-CLASSES = {LIFE: (lb.LifeBlock, lb.RESOURCES), FIGHT: (lb.FightBlock, "combat"), STATUSES: (lb.StatusBlock, "statuses"),
-           QUICK: (lb.QuickLite, lb.QUICK), BAR: (lb.BarBlock, lb.TABS), PILL: (lb.PillBlock, lb.RESOURCES)}
-COLUMN = (LIFE, FIGHT, STATUSES)
-SHRINK = (LIFE, STATUSES)              # what gets lower (and scrolls) when the column is higher than the screen
-FIRST = (BAR, QUICK)                   # placed first: the others keep clear of them
+PAGE = SPEC["page"]
 PLACES = {p["id"]: p for p in SPEC["panels"]}
-CORNER = "\u25e2"
+WIDTHS = dict(SPEC["widths"], **{k: p["w"] for k, p in PLACES.items()})
+CORNER, CROSS = "\u25e2", "\u2715"
 
 
 class Handle(QLabel):
@@ -62,9 +63,9 @@ class Handle(QLabel):
 class Plate(QWidget):
     """A block, over it (the editor mode) the head and the corner."""
 
-    def __init__(self, lite, pid, block):
+    def __init__(self, lite, kind, block):
         super().__init__(lite)
-        self.lite, self.pid, self.block, self.start = lite, pid, block, None
+        self.lite, self.kind, self.block, self.start = lite, kind, block, None
         self.setObjectName("lite_plate")
         block.setParent(self)
         self.head, self.corner = Handle(self, Qt.SizeAllCursor), Handle(self, Qt.SizeFDiagCursor)
@@ -73,6 +74,12 @@ class Plate(QWidget):
         self.corner.setText(CORNER)
         for h in (self.head, self.corner):
             h.dropped.connect(self.drop)
+        self.cross = QPushButton(CROSS, self)              # takes the panel off this page (package 76)
+        self.cross.setObjectName("lite_cross")
+        self.cross.clicked.connect(self.remove)
+
+    def remove(self):
+        return self.lite.set_panels([k for k in self.lite.page()["panels"] if k != self.kind])
 
     def drag(self, dx, dy, dw, dh):
         """The editor mode: the plate follows the mouse; let go = the profile."""
@@ -91,19 +98,22 @@ class Plate(QWidget):
         sized, self.start = self.size() != self.start.size(), None
         x, y, w, h = self.geometry().getRect()
         if not sized:                      # only moved: the height still follows the content
-            _x, _y, _w, h = self.lite.places().get(self.pid, (0, 0, 0, 0))
-        return self.lite.win.session_settings("lite_place", plate=self.pid, rect=[x, y, w, h])
+            _x, _y, _w, h = self.lite.places().get(self.lite.place_id(self.kind), (0, 0, 0, 0))
+        return self.lite.win.session_settings("lite_place", plate=self.lite.place_id(self.kind), rect=[x, y, w, h])
 
     def show_at(self, rect):
         self.setGeometry(rect)
         on, top = self.lite.editing(), self.lite.head()
         self.head.setVisible(on)
         self.corner.setVisible(on)
+        self.cross.setVisible(on and self.kind not in (BAR, PILL))
         self.block.setGeometry(0, top, rect.width(), rect.height() - top)
         if on:
             self.head.setGeometry(0, 0, rect.width(), top)
             self.corner.setGeometry(rect.width() - top, rect.height() - top, top, top)
             self.corner.raise_()
+            self.cross.setGeometry(rect.width() - top, 0, top, top)
+            self.cross.raise_()
 
 
 class LiteWindow(QWidget):
@@ -115,8 +125,6 @@ class LiteWindow(QWidget):
         self.mode, self.win, self.session = mode, mode.win, mode.win.session
         self.fixed = None                  # tests: the free area of the screen
         self.plates, self.placed, self.now, self.waiting, self.colors, self.scale = {}, {}, "", False, {}, 1.0
-        for pid, (cls, panel) in CLASSES.items():
-            self.plates[pid] = Plate(self, pid, lb.make(cls, self, panel))
         self.session.subscribe(self.on_topics)
         app = QGuiApplication.instance()
         app.primaryScreenChanged.connect(lambda _s: self.adapt_soon())
@@ -125,17 +133,24 @@ class LiteWindow(QWidget):
     # ------------------------------------------------------------ what is there
     @property
     def life(self):
-        return self.plates[LIFE].block
+        return self.plate(LIFE).block
 
     @property
     def bar(self):
-        return self.plates[BAR].block
+        return self.plate(BAR).block
+
+    def ready(self, kind):
+        """The block of a kind, up to date also when it is not on the page of now (a key, a cell works through it)."""
+        block = self.plate(kind).block
+        if not block.isVisible():
+            block.refresh(self.session)
+        return block
 
     def profile(self):
         return self.session.profile(MODE)
 
     def pages(self):
-        return tuple(self.profile()["pages"])
+        return ld.pages(self.session)
 
     def places(self):
         return self.profile().get("plates", {})
@@ -153,27 +168,26 @@ class LiteWindow(QWidget):
         return int(SPEC["row"] * self.scale) if self.editing() else 0
 
     def shown(self):
-        """The ids of the plates of now."""
+        """The kinds of the plates of now: the bar and the quick access panel first, the others keep clear of them."""
         if self.mode.folded:
             return (PILL,)
-        p = self.page()
-        return FIRST + (COLUMN if p["kind"] == COMBAT else (PAGE + ":" + p["id"],))
+        panels = self.page()["panels"]
+        return (BAR,) + tuple(k for k in panels if k == QUICK) + tuple(k for k in panels if k != QUICK)
 
-    def plate(self, pid):
-        if pid not in self.plates:
-            kind = next(p["kind"] for p in self.pages() if PAGE + ":" + p["id"] == pid)
-            block = lb.make(lb.PageBlock, self, lb.TABS).build(kind)
-            self.plates[pid] = Plate(self, pid, block)
-            self._dress(block)
-        return self.plates[pid]
+    def plate(self, kind):
+        if kind not in self.plates:
+            block = lite_panels.build(self, kind)
+            self.plates[kind] = Plate(self, kind, block)
+            if self.colors:
+                self._dress(block)
+        return self.plates[kind]
 
-    def _forget_pages(self):
-        """A page removed or showing another kind now: its plate goes."""
-        kinds = {PAGE + ":" + p["id"]: p["kind"] for p in self.pages()}
-        for pid in [k for k, v in self.plates.items() if k.startswith(PAGE) and kinds.get(k) != v.block.kind]:
-            old = self.plates.pop(pid)
-            old.hide()
-            old.deleteLater()
+    def place_id(self, kind):
+        return ld.place(self.page(), kind)
+
+    def set_panels(self, panels):
+        """The editor mode: what the page of now shows, in this order."""
+        return self.win.session_settings("lite_panels", pid=self.page()["id"], panels=list(panels))
 
     # ------------------------------------------------------------ pages
     def show_page(self, pid):
@@ -184,12 +198,24 @@ class LiteWindow(QWidget):
         return True
 
     def show_kind(self, kind):
-        """Something asks for a page of this kind; without such a page the message line says so."""
-        pid = next((p["id"] for p in self.pages() if p["kind"] == kind), None)
-        if pid is None:
-            self.say(self.win.tr("lite.no_page", name=self.win.tr("tab." + kind)), cp.WARNING)
+        """Something asks for a panel of this kind; without a page that has it the message line says so."""
+        page = ld.with_kind(self.session, kind, self.page()["id"])
+        if page is None:
+            self.say(self.win.tr("lite.no_page", name=ld.kind_name(self.win.tr, kind)), cp.WARNING)
             return False
-        return self.show_page(pid)
+        return self.show_page(page["id"])
+
+    def press_cell(self, i):
+        """The key of a cell of the quick access panel: the same press as a click; what only shows a number says it here."""
+        panel = self.ready(QUICK).panel
+        if i is None or i >= len(panel.data["layout"]) or not panel.data["layout"][i]:
+            self.say(self.win.tr("keys.nothing"), cp.WARNING)
+            return None
+        panel.hint_text = ""
+        r = panel.press(i)
+        if panel.hint_text:
+            self.say(panel.hint_text)
+        return r
 
     # ------------------------------------------------------------ show
     def _dress(self, block):
@@ -208,7 +234,6 @@ class LiteWindow(QWidget):
             self.colors, prof.get("opacity") or theme["overlay_opacity"], sizes)
         if style != self.styleSheet():
             self.setStyleSheet(style)
-        self._forget_pages()
         for p in self.plates.values():
             self._dress(p.block)
         self.refresh_all()
@@ -258,46 +283,34 @@ class LiteWindow(QWidget):
         return tuple(int(v * self.scale) for v in numbers)
 
     def high(self, pid, w):
-        return self.plate(pid).block.want_height(w) + self.head()
+        """By the content; a tab page has a height of its own and scrolls."""
+        own = self.px(PAGE["h"])[0] if pid in ld.TABS else self.plate(pid).block.want_height(w)
+        return own + self.head()
 
     def low(self, pid, w):
         return self.plate(pid).block.least_height(w) + self.head()
 
-    def _column(self, wide, tall):
-        """The fight page: the plates one under another; when the screen is too low for that, the fight and the statuses
-        stand beside the life; what is still too high (the life, the statuses) gets lower and scrolls."""
-        want, gap = self.px(PLACES[LIFE]["w"], SPEC["gap"])
-        w = min(wide, max(want, self.plate(LIFE).block.least_width()))
-        hs = {p: self.high(p, w) for p in COLUMN}
-        x, top = self.px(*PLACES[LIFE]["pos"])
-        top = max(top, self.placed[BAR].bottom() + gap)
-        one = top + sum(hs.values()) + gap * len(COLUMN) <= tall or x + w + gap + w > wide
-        out = {}
-        for group in (COLUMN,) if one else (COLUMN[:1], COLUMN[1:]):
-            quick, y = self.placed[QUICK], top
-            room = min(tall, quick.top()) if x + w >= quick.left() else tall
-            over = y + sum(hs[p] + gap for p in group) - room
-            for p in [p for p in SHRINK if p in group]:
-                cut = max(0, min(over, hs[p] - self.low(p, w)))
-                hs[p], over = hs[p] - cut, over - cut
-            for p in group:
-                out[p] = QRect(x, y, w, hs[p])
-                y += hs[p] + gap
-            x += w + gap
-        return out
+    def _flow(self, kinds, wide, tall):
+        """The plates the player has not moved, in the order of the page (wp/ui/lite_places.py)."""
+        if not kinds:                      # the pill alone
+            return {}
+        gap, left, least = self.px(SPEC["gap"], *PAGE["pos"])
+        rows = []
+        for kind in kinds:
+            w = min(wide - left, max(self.px(WIDTHS.get(kind, PAGE["w"]))[0], self.plate(kind).block.least_width()))
+            rows.append(Want(kind, w, self.high(kind, w), self.low(kind, w)))
+        quick = self.placed.get(QUICK)
+        keep = quick and (quick.left(), quick.top(), quick.right())
+        got = flow(rows, wide, tall, left, max(least, self.placed[BAR].bottom() + gap), gap, keep)
+        return {k: QRect(*r) for k, r in got.items()}
 
-    def _default(self, pid, wide, tall):
-        """The place of layout_spec.json; the quick panel at the bottom, a page between the bar and the panel."""
-        block, spec = self.plate(pid).block, PLACES.get(pid) or SPEC[PAGE if pid.startswith(PAGE) else pid]
-        x, y = self.px(*spec["pos"])
-        gap, want = self.px(SPEC["gap"], spec["w"])
-        if pid.startswith(PAGE):
-            w = min(wide - x, max(want, block.least_width()))
-            y = max(y, self.placed[BAR].bottom() + gap)
-            return QRect(x, y, w, min(*self.px(spec["h"]), self.placed[QUICK].top() - gap - y))
-        w = min(wide - gap, max(block.wide(), want))
-        h = self.high(pid, w)
-        return QRect(min(x, wide - w), tall - h - gap if pid == QUICK else y, w, h)
+    def _default(self, kind, wide, tall):
+        """The bar, the pill and the quick access panel: the place of layout_spec.json, the panel at the bottom."""
+        spec = PLACES.get(kind) or SPEC[kind]
+        gap, want, x, y = self.px(SPEC["gap"], spec["w"], *spec["pos"])
+        w = min(wide - gap, max(self.plate(kind).block.wide(), want))
+        h = self.high(kind, w)
+        return QRect(min(x, wide - w), tall - h - gap if kind == QUICK else y, w, h)
 
     def kept(self, r, plate, sized=False):
         """The rectangle inside the screen; while it is dragged it sticks to a near edge."""
@@ -305,7 +318,7 @@ class LiteWindow(QWidget):
         near = int(SPEC["snap"] * self.scale) if plate.start is not None else 0
         x, y = r.x(), r.y()
         w = min(max(r.width(), int(SPEC["least_w"] * self.scale)), wide)
-        h = min(max(r.height(), self.low(plate.pid, w)), tall)
+        h = min(max(r.height(), self.low(plate.kind, w)), tall)
         if sized:
             return QRect(x, y, wide - x if wide - x - w <= near else w, tall - y if tall - y - h <= near else h)
         x, y = max(0, min(x, wide - w)), max(0, min(y, tall - h))
@@ -319,32 +332,31 @@ class LiteWindow(QWidget):
         if self.geometry() != area:
             self.setGeometry(area)
         wide, tall = area.width(), area.height()
-        shown, saved, column, self.placed = self.shown(), self.places(), None, {}
+        shown, saved, moved, self.placed = self.shown(), self.places(), {}, {}
         self.bar.show_pages(self.win.tr, self.pages(), self.page()["id"])
-        for pid in shown:
-            plate = self.plate(pid)
-            if pid in saved:
-                x, y, w, h = saved[pid]
-                r = QRect(x, y, w, h or self.high(pid, w))
-            elif pid in COLUMN:
-                column = column or self._column(wide, tall)
-                r = column[pid]
-            else:
-                r = self._default(pid, wide, tall)
-            plate.head.setText(self.title(pid))
-            self.placed[pid] = self.kept(r, plate)
-            plate.show_at(self.placed[pid])
-            plate.show()
-        for pid, plate in self.plates.items():
-            if pid not in shown:
+        for kind in shown:
+            x, y, w, h = saved.get(self.place_id(kind)) or (0, 0, 0, 0)
+            if w:
+                moved[kind] = QRect(x, y, w, h or self.high(kind, w))
+        for kind in shown:
+            if kind in ld.SHARED:
+                self._stand(kind, moved.get(kind) or self._default(kind, wide, tall))
+        free = self._flow([k for k in shown if k not in moved and k not in ld.SHARED], wide, tall)
+        for kind in shown:
+            if kind not in ld.SHARED:
+                self._stand(kind, moved.get(kind) or free[kind])
+        for kind, plate in self.plates.items():
+            if kind not in shown:
                 plate.hide()
         self.update_mask()
 
-    def title(self, pid):
-        tr = self.win.tr
-        if pid.startswith(PAGE):
-            return tr("tab." + self.plates[pid].block.kind)
-        return tr("lite.bar" if pid == BAR else "layout.lite." + pid)
+    def _stand(self, kind, rect):
+        plate, tr = self.plate(kind), self.win.tr
+        plate.head.setText(ld.kind_name(tr, kind))
+        plate.cross.setToolTip(tr("lite.pages.take_off"))
+        self.placed[kind] = self.kept(rect, plate)
+        plate.show_at(self.placed[kind])
+        plate.show()
 
     def update_mask(self):
         """The window exists only where a plate stands: everything else is the program underneath."""

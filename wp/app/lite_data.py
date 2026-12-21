@@ -1,3 +1,37 @@
-"""What the windows of the Lite mode need of its settings (package 75 D): the words of wp/settings/lite.py, where the commands
-and the checks are. wp/ui reads them through the application layer (D25)."""
-from wp.settings.lite import (COMBAT, EXIT, FOLD, KEYS, KINDS, MODE, PAGE, THROUGH, own_keys)  # noqa: F401
+"""What the windows of the Lite mode need of its settings (packages 75 D, 76 B): the words of wp/settings/lite.py, where the
+commands and the checks are, and the names of the pages and the panels. wp/ui reads them through the application layer (D25)."""
+from wp.settings import lite as _lite
+from wp.settings.lite import (ATTACKS, BAR, BLOCKS, DEFENSE, DOLL, FIGHT, KINDS, LIFE, MODE, PILL, QUICK,  # noqa: F401
+                              RESOURCES, SHARED, SKILLS, STATUSES, TABS, place)
+
+NAMED = {"narrative": "lite.panel.narrative", BAR: "lite.bar", PILL: "layout.lite.pill"}
+
+
+def pages(session):
+    return _lite.pages(session.profile(MODE))
+
+
+def page_name(tr, page):
+    if page.get("name"):
+        return page["name"]
+    key, n = _lite.name_key(page)
+    return tr(key, n=n)
+
+
+def kind_name(tr, kind):
+    """A panel in words: a block of the main window, or the name of its tab."""
+    return tr(NAMED.get(kind) or ("lite.panel." if kind in BLOCKS else "tab.") + kind)
+
+
+def with_kind(session, kind, now=""):
+    """The page to open for a panel: the one shown now if it is there, else the first page with it; None = no page."""
+    got = [p for p in pages(session) if kind in p["panels"]]
+    return next((p for p in got if p["id"] == now), got[0] if got else None)
+
+
+def moved(kinds, kind, step):
+    """The kinds with one of them some places up (below 0) or down."""
+    out = list(kinds)
+    at = out.index(kind)
+    out.insert(max(0, min(len(out) - 1, at + step)), out.pop(at))
+    return out

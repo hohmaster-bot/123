@@ -80,6 +80,7 @@
   "pill": {"title": "layout.lite.pill", "w": 240, "h": 36, "pos": [0, 72]},
   "bar": {"w": 280, "pos": [16, 16]},
   "page": {"w": 460, "h": 560, "least": 160, "pos": [16, 72]},
+  "widths": {"attacks": 340, "defense": 300, "parameters": 300, "resources": 300, "favorites": 280, "reminders": 300},
   "panels": [
    {"id": "life", "title": "layout.lite.life", "w": 280, "pos": [16, 72]},
    {"id": "fight", "title": "layout.lite.fight", "w": 280, "pos": [16, 260]},

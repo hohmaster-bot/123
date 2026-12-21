@@ -4,16 +4,20 @@ sizes and without the parts Lite does not need.
 
 LifeBlock = the name, the abilities, the resources with "Damage" and "Heal"; FightBlock = the round, the squares, Zero
 initiative; StatusBlock = the statuses with their rounds; PageBlock = any tab page (skills, doll ...); QuickLite = the quick
-access panel; BarBlock = the page buttons, "Fold", the menu, the message line; PillBlock = the folded Lite.
+access panel; BarBlock = the page buttons, "Fold", the menu, the message line (the editor mode: "+ Panel", "Pages..."); PillBlock =
+the folded Lite. More of them: lite_panels.py (package 76).
 Every one of them has .lite = the window (wp/ui/lite_window.py)."""
 import importlib
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QMenu, QPushButton, QWidget
 
+from wp.app import key_table as kt
+from wp.app import lite_data as ld
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import header_block as hb
+from wp.ui import page_window
 from wp.ui import work_tabs
 from wp.ui.blocks import Block
 from wp.ui.combat_tab import CombatBlock
@@ -25,8 +29,8 @@ from wp.ui.status_list import StatusesBlock
 
 LITE = SPEC["lite"]
 PAGE = "page"
-DOLL = "doll"
-RESOURCES, TABS, QUICK = "resources", "tabs", "quick_access"
+PAGES = dict(work_tabs.PAGES, rest=page_window.PAGES["rest"])
+RESOURCES = "resources"
 HP, BALANCE, ENERGY = "hp", "balance", "energy"
 NO_SHELL = {"strips": ()}
 HEAL = "heal"
@@ -91,6 +95,12 @@ class LifeBlock(OnPlate, ResourcesBlock):
         """"Heal" of Lite = the click on the HP number: "+5", "-3", a number, the temporary HP."""
         return self.open_editor(HP) if button == HEAL else super().press(rid, button)
 
+    def say(self, text, state=""):
+        """A cell or a key works through this block on a page without it: the words go to the message line of Lite."""
+        super().say(text, state)
+        if text and not self.isVisible():
+            self.lite.say(text, state)
+
     def least_width(self):
         self.stats.show_mode(hb.THREE)
         return super().least_width()
@@ -125,7 +135,7 @@ class StatusBlock(OnPlate, StatusesBlock):
     def open_item(self, it):
         from wp.app import status_list as sl
         if it.what == sl.ITEM and self.lite is not None:
-            return self.lite.show_kind(DOLL)
+            return self.lite.show_kind(ld.DOLL)
         return super().open_item(it)
 
 
@@ -141,7 +151,7 @@ class PageBlock(OnPlate, Block):
         self.message.hide()
 
     def build(self, kind):
-        module, cls = work_tabs.PAGES[kind]
+        module, cls = PAGES[kind]
         self.kind = kind
         self.page = getattr(importlib.import_module(module), cls)(self)
         if getattr(self.page, "expand_button", None) is not None:
@@ -193,7 +203,7 @@ class QuickLite(OnPlate, QuickBlock):
     @property
     def blocks(self):
         """Whose dialogs the commands of a cell open (wp/ui/quick_run.py)."""
-        return {RESOURCES: self.lite.life}
+        return {RESOURCES: self.lite.ready(ld.LIFE)}
 
     def show_result(self, r):
         return self.lite.show_result(r)
@@ -220,6 +230,9 @@ class BarBlock(OnPlate, Block):
         self.fold, self.more = QPushButton(), QPushButton()
         self.fold.clicked.connect(lambda: self.lite.mode.fold())
         self.more.clicked.connect(self.open_menu)
+        self.add, self.edit, self.menu = QPushButton(), QPushButton(), None      # the editor mode only (package 76)
+        self.add.clicked.connect(self.open_kinds)
+        self.edit.clicked.connect(lambda: self.lite.mode.editor_pages())
         self.message = QLabel()
         self.message.setObjectName("message")
         self.message.setWordWrap(True)
@@ -229,10 +242,13 @@ class BarBlock(OnPlate, Block):
     def retranslate(self, tr):
         self.stale = True
 
+    def tail(self):
+        return [self.fold, self.more, self.add, self.edit]
+
     def show_pages(self, tr, pages, now):
         want = tuple(p["id"] for p in pages)
         if tuple(self.pages) != want:
-            for b in list(self.pages.values()) + [self.fold, self.more]:
+            for b in list(self.pages.values()) + self.tail():
                 self.row.removeWidget(b)
             for b in self.pages.values():
                 b.hide()
@@ -242,22 +258,27 @@ class BarBlock(OnPlate, Block):
                 b.setCheckable(True)
                 b.setObjectName("tab")
                 b.clicked.connect(lambda _=False, p=pid: self.lite.show_page(p))
-            for b in list(self.pages.values()) + [self.fold, self.more]:
+            for b in list(self.pages.values()) + self.tail():
                 self.row.addWidget(b)
                 b.show()
         for p in pages:
             b = self.pages[p["id"]]
-            b.setText(" ".join(x for x in (p.get("key", ""), tr("tab." + p["kind"])) if x))
+            b.setText(" ".join(x for x in (kt.key_of(self.lite.session, kt.PAGE + p["id"]), ld.page_name(tr, p)) if x))
             b.setChecked(p["id"] == now)
         self.fold.setText(tr("lite.act.fold"))
         self.fold.setToolTip(self.lite.mode.tip("fold"))
         self.more.setText(tr("lite.menu"))
+        self.add.setText(tr("lite.pages.add_panel"))
+        self.edit.setText(tr("lite.pages.open"))
+        for b in (self.add, self.edit):
+            b.setVisible(self.lite.editing())
         self.stale = True
 
     def wide(self):
         """All the buttons in one row."""
         self.measure()
         items = [self.row.itemAt(i).widget() for i in range(self.row.count())]
+        items = [w for w in items if not w.isHidden()]
         return sum(w.sizeHint().width() for w in items) + (len(items) + 1) * LITE["gap"] + self.frame_height()
 
     def open_menu(self):
@@ -265,6 +286,18 @@ class BarBlock(OnPlate, Block):
         if self.win is not None and not self.win.quiet:
             menu.popup(self.more.mapToGlobal(self.more.rect().bottomLeft()))
         return menu
+
+    def open_kinds(self):
+        """The panels that are not on this page: {kind: action}; a click puts one on it."""
+        self.menu, acts, page = QMenu(self), {}, self.lite.page()
+        self.menu.setAttribute(Qt.WA_DeleteOnClose)
+        for kind in ld.KINDS:
+            if kind not in page["panels"]:
+                acts[kind] = self.menu.addAction(ld.kind_name(self.win.tr, kind))
+                acts[kind].triggered.connect(lambda _=False, k=kind: self.lite.set_panels(list(page["panels"]) + [k]))
+        if self.win is not None and not self.win.quiet:
+            self.menu.popup(self.add.mapToGlobal(self.add.rect().bottomLeft()))
+        return acts
 
 
 class PillBlock(OnPlate, Block):

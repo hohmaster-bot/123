@@ -5,6 +5,7 @@
   {"selector": "QWidget#lite, QWidget#lite_plate", "declarations": [["background-color", "transparent"]]},
   {"selector": "QFrame#block", "declarations": [["background-color", "{plate}"]]},
   {"selector": "QLabel#lite_handle", "declarations": [["background-color", "{accent}"], ["color", "{accent_text}"], ["font-size", "{lite_caption}px"]]},
+  {"selector": "QPushButton#lite_cross", "declarations": [["background-color", "{accent}"], ["color", "{accent_text}"], ["border", "none"], ["padding", "0px"], ["min-width", "0px"], ["min-height", "0px"], ["font-size", "{lite_caption}px"]]},
   {"selector": "QLabel#row_label, QLabel#muted, QPushButton#small", "declarations": [["font-size", "{lite_caption}px"]]},
   {"selector": "QLabel#title, QLabel#value, QLabel#over_max, QLabel#value_loud, QLabel#over_loud, QFrame#block QLabel#chip, StatCell QLabel#value, StatCell QLabel#stat_value, StatCell QLabel#stat_good, StatCell QLabel#stat_bad, QFrame#status_box QLabel#status_info, QTableView", "declarations": [["font-size", "{lite_number}px"]]},
   {"selector": "QLabel#value_main, QLabel#over_main", "declarations": [["font-size", "{lite_hp}px"]]},

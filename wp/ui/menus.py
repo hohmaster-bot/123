@@ -1,18 +1,19 @@
 """The menu bar of the Classic window shell (package 32): Character (New demo character, Open, Save, Save as, Exit),
 View (Theme: the theme list + follow the system; Language RU / EN; Scale; Editor mode, package 34; "!" notes...
-without the editor mode, package 39; package 66: the read-only character sheet, F2), Settings, Rules (package 66: the
+without the editor mode, package 39; package 66: the read-only character sheet, F2 or the key of Settings > Keys), Settings, Rules (package 66: the
 owner's rule documents of wp/app/data/rule_links.json, opened in the browser), Catalog, Help (show hints again).
 Every choice goes through the Session: character files through wp/app/files.py rules (window.files), app settings
 through session.settings(...). build(win) makes the actions once; retranslate(win, tr) renames them and rebuilds the
 theme list (own themes may appear)."""
 from PySide6.QtGui import QAction, QActionGroup
 
+from wp.app import key_table
 from wp.app import rule_links as rl
 from wp.ui import rule_links_ui as rlu
+from wp.ui.key_edit import to_qt
 
 PERCENT = 100                          # the label of a scale: 1.25 -> "125 %"
 LANGS = ("ru", "en")
-SHEET_KEY = "F2"
 RULE = "rule."                         # the actions of the menu Rules: rule.0, rule.1 ... in the file order
 
 
@@ -46,7 +47,6 @@ def build(win):
     _act(win, m, "exit", win.close)
     v = win.menus["view"] = bar.addMenu("")
     a = _act(win, v, "character_sheet", lambda: __import__("wp.ui.sheet_window", fromlist=["x"]).open_sheet(win))
-    a.setShortcut(SHEET_KEY)                                                    # package 66: the read-only sheet
     _act(win, v, "lite", lambda: __import__("wp.ui.lite_mode", fromlist=["x"]).of(win).enter())      # package 75 (D20)
     v.addSeparator()
     win.menus["theme"] = v.addMenu("")
@@ -122,6 +122,7 @@ def _theme_menu(win, tr):
 
 
 def retranslate(win, tr):
+    win.actions["character_sheet"].setShortcut(to_qt(key_table.key_of(win.session, key_table.SHEET)))      # package 76
     for key in ("character", "view", "theme", "language", "scale", "rules", "help"):
         win.menus[key].setTitle(tr("menu." + key))
     rlu.retranslate([a for key, a in win.actions.items() if key.startswith(RULE)], tr)

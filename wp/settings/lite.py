@@ -1,92 +1,144 @@
-"""The Lite mode in the settings (package 75 D, UI/DESIGN_SYSTEM.md 9): everything here is the active lite layout profile,
-so it belongs to the design profile (wp/settings/designs.py).
+"""The Lite mode in the settings (packages 75 D and 76 B, UI/DESIGN_SYSTEM.md 9): everything here is the active lite layout
+profile, so it belongs to the design profile (wp/settings/designs.py). The keys do not: wp/settings/keys.py.
 
-pages = [{"id", "kind", "key"}]: what a page shows (KINDS: the fight page and the tab pages of the main window) and the
-global key that opens it (F2, F3, F4 at first; "" = no key). plates = {plate id: [x, y, width, height]}, px from the corner
-of the free area of the main screen; height 0 = by the content; a plate that is not there stands where layout_spec.json puts
-it. scale = the scale of Lite in percent. opacity = the plate in percent; without it: overlay_opacity of the theme.
-show_hotkey (fold / unfold), click_through_hotkey, exit_hotkey = the other global keys; the key that switches the modes is the
-app setting "hotkeys" (toggle_mode).
+pages = [{"id", "name", "panels"}]: panels = the kinds of KINDS the page shows, in their order. name "" = the name of the program
+(name_key). BLOCKS = blocks of the main window, TABS = its tab pages. A kind stands on a page once.
+plates = {place id: [x, y, width, height]}, px from the corner of the free area of the main screen; height 0 = by the content; a
+place id = "<page id>/<kind>" (place), the quick access panel, the bar and the pill have one place for all pages (SHARED). A plate
+that is not there stands where wp/ui/lite_places.py puts it. scale = the scale of Lite in percent. opacity = the plate in
+percent; without it: overlay_opacity of the theme.
 
-Commands: lite_page_add, lite_page_set, lite_page_remove, lite_place, lite_place_reset. Two actions on one key are refused
-(settings_cmds.check_hotkeys); one page always stays."""
+Commands: lite_page_add, lite_page_rename, lite_page_move, lite_page_remove (one page always stays), lite_panels (what a page
+shows and in what order), lite_place, lite_place_reset."""
+from functools import lru_cache
+
 from wp.commands.base import CommandError
+from wp.settings import keys as ky
 from wp.settings import schema as sch
 from wp.settings import settings_cmds as sc
 from wp.settings import store as st
 
 MODE = "lite"
-COMBAT, SKILLS, DOLL = "combat", "skills", "doll"
-KINDS = (COMBAT, SKILLS, DOLL, "spells", "abilities", "feats", "class", "race", "inventory", "pouch", "base", "training",
-         "injuries", "drives", "narrative", "journal")
-FOLD, THROUGH, EXIT = "show_hotkey", "click_through_hotkey", "exit_hotkey"
-KEYS = (FOLD, THROUGH, EXIT)
-PAGE = "page:"
+LIFE, FIGHT, STATUSES, QUICK, ATTACKS, DEFENSE, RESOURCES = "life", "fight", "statuses", "quick", "attacks", "defense", "resources"
+SKILLS, DOLL = "skills", "doll"
+BLOCKS = (LIFE, FIGHT, STATUSES, QUICK, ATTACKS, DEFENSE, "parameters", RESOURCES, "favorites", "reminders")
+TABS = (SKILLS, DOLL, "inventory", "pouch", "spells", "rest", "narrative", "abilities", "feats", "class", "race", "base",
+        "training", "injuries", "drives", "journal")
+KINDS = BLOCKS + TABS
+BAR, PILL = "bar", "pill"
+SHARED = (QUICK, BAR, PILL)
+NEW = "page_%d"                        # the ids of the pages the player adds
 
 
-def own_keys(prof):
-    """[(key, "what")] of a lite profile: its three keys and the keys of its pages."""
-    return [(prof[k], k) for k in KEYS if prof.get(k)] + [(p["key"], PAGE + p["id"]) for p in prof.get("pages", ())
-                                                          if p.get("key")]
+@lru_cache(maxsize=1)
+def _shipped():
+    return tuple(st._shipped_profiles()[MODE][0]["pages"])
+
+
+def place(page, kind):
+    """The id of the place of a kind on a page."""
+    return kind if kind in SHARED else "%s/%s" % (page["id"], kind)
+
+
+def _good(p):
+    return isinstance(p.get("panels"), (list, tuple)) and bool(p.get("id"))
+
+
+def pages(prof):
+    """The pages of a lite profile; a record without panels is not a page, without any page: the shipped ones."""
+    got = tuple(p for p in prof.get("pages", ()) if _good(p))
+    return got or _shipped()
+
+
+def name_key(page):
+    """(text id, its number) of a page without a name of its own: a shipped page is called after what it shows."""
+    if any(p["id"] == page["id"] for p in _shipped()):
+        return "tab." + page["id"], 0
+    return "lite.page_n", int(page["id"].rsplit("_", 1)[-1])
 
 
 def _save(app, **fields):
     prof = dict(st.profile(app, MODE), **fields)
-    return sc.SettingsResult(sc._checked(sc._with_profile(app, MODE, st.freeze(prof))), {"id": prof["id"]})
+    return sc.SettingsResult(sc._with_profile(app, MODE, st.freeze(prof)), {"id": prof["id"]})
 
 
 def _pages(app):
-    return [dict(p) for p in st.profile(app, MODE).get("pages", ())]
+    return [dict(p) for p in pages(st.profile(app, MODE))]
 
 
-def _check(kind, key):
-    if kind not in KINDS:
-        raise CommandError("no page kind %r" % (kind,), "not_allowed", values=(kind,), allowed=KINDS)
-    bad = sch.check_value({"type": "hotkey"}, key)
-    if bad:
-        sc.refuse(bad)
-
-
-def _page(pages, pid):
-    p = next((x for x in pages if x["id"] == pid), None)
+def _page(rows, pid):
+    p = next((x for x in rows if x["id"] == pid), None)
     if p is None:
         raise CommandError("no page %r" % (pid,), "no_lite_page", values=(pid,))
     return p
 
 
+def _kinds(panels):
+    """Every kind once, in this order."""
+    bad = next((k for k in panels if k not in KINDS), None)
+    if bad is not None:
+        raise CommandError("no panel kind %r" % (bad,), "not_allowed", values=(bad,), allowed=KINDS)
+    return tuple(dict.fromkeys(panels))
+
+
+def _known_elsewhere(app, pid):
+    """Does another design have a page of this id (its key is for that one too)?"""
+    return any(pid in [p["id"] for p in pages((d.get("content") or {}).get(MODE) or {})] for d in app.designs
+               if d["id"] != app.design)
+
+
 @sc.settings_command
-def lite_page_add(app, kind="", key=""):
-    _check(kind, key)
-    pages = _pages(app)
-    have, n, pid = {p["id"] for p in pages}, 1, kind
-    while pid in have:
-        pid, n = "%s_%d" % (kind, n), n + 1
-    r = _save(app, pages=pages + [{"id": pid, "kind": kind, "key": key}])
-    r.info["id"] = pid
+def lite_page_add(app, name="", panels=(QUICK,)):
+    rows, n = _pages(app), 1
+    while NEW % n in [p["id"] for p in rows]:
+        n += 1
+    r = _save(app, pages=rows + [{"id": NEW % n, "name": str(name).strip(), "panels": _kinds(panels)}])
+    r.info["id"] = NEW % n
     return r
 
 
 @sc.settings_command
-def lite_page_set(app, pid="", kind=None, key=None):
-    pages = _pages(app)
-    p = _page(pages, pid)
-    p.update({k: v for k, v in (("kind", kind), ("key", key)) if v is not None})
-    _check(p["kind"], p["key"])
-    return _save(app, pages=pages)
+def lite_page_rename(app, pid="", name=""):
+    """"" = the name of the program again."""
+    rows = _pages(app)
+    _page(rows, pid)["name"] = str(name).strip()
+    return _save(app, pages=rows)
+
+
+@sc.settings_command
+def lite_page_move(app, pid="", step=0):
+    """The page some places to the left (below 0) or to the right."""
+    rows = _pages(app)
+    p = _page(rows, pid)
+    at = rows.index(p)
+    rows.insert(max(0, min(len(rows) - 1, at + int(step))), rows.pop(at))
+    return _save(app, pages=rows)
 
 
 @sc.settings_command
 def lite_page_remove(app, pid=""):
-    pages = _pages(app)
-    _page(pages, pid)
-    if len(pages) == 1:
+    rows = _pages(app)
+    _page(rows, pid)
+    if len(rows) == 1:
         raise CommandError("the last page stays", "last_page", values=(pid,))
-    return _save(app, pages=[p for p in pages if p["id"] != pid])
+    plates = {k: v for k, v in st.profile(app, MODE).get("plates", {}).items() if not k.startswith(pid + "/")}
+    r = _save(app, pages=[p for p in rows if p["id"] != pid], plates=plates)
+    return r if _known_elsewhere(app, pid) else sc.SettingsResult(ky.without(r.state, ky.PAGE + pid), r.info)
+
+
+@sc.settings_command
+def lite_panels(app, pid="", panels=()):
+    """What the page shows, in this order; a panel that is gone leaves no place behind."""
+    rows = _pages(app)
+    p = _page(rows, pid)
+    p["panels"] = _kinds(panels)
+    gone = {place(p, k) for k in KINDS if k not in p["panels"]} - set(SHARED)
+    return _save(app, pages=rows, plates={k: v for k, v in st.profile(app, MODE).get("plates", {}).items() if k not in gone})
 
 
 @sc.settings_command
 def lite_place(app, plate="", rect=()):
-    """A plate dropped in the editor mode."""
+    """A plate dropped (or its numbers typed) in the editor mode."""
     bad = sch.check_value({"type": "rect"}, rect)
     if bad:
         sc.refuse(bad)
@@ -94,5 +146,7 @@ def lite_place(app, plate="", rect=()):
 
 
 @sc.settings_command
-def lite_place_reset(app):
-    return _save(app, plates={})
+def lite_place_reset(app, plate=""):
+    """One plate ("" = all of them) where the program puts it."""
+    plates = {k: v for k, v in st.profile(app, MODE).get("plates", {}).items() if plate and k != plate}
+    return _save(app, plates=plates)

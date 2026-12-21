@@ -2,7 +2,7 @@
 the right, shown in the own window of the top menu "Settings".
 
 Look: the theme (the shipped and own ones, "As in the system"), the density, the text-size slider, the scale, the
-window background, a live preview. Modes: what opens at the start. Lite: lite_settings.py. Quick access, Icons and
+window background, a live preview. Modes: what opens at the start. Lite: lite_settings.py. Keys: keys_box.py. Quick access, Icons and
 pictures: "Will come later". Language. More: the theme editor, the layout editor and "restore the default layout", the
 exact fonts and flask sizes, the one-time hints, the backups, the rule constants (only in the editor mode), autosave,
 the journal mode, the quick grid (until its gear stands on the panel itself), the editor mode.
@@ -22,11 +22,12 @@ from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import tab_logic
 from wp.ui.background_box import BackgroundBox
+from wp.ui.keys_box import KeysBox
 from wp.ui.lite_settings import LiteBox
 from wp.ui.look_preview import LookPreview
 from wp.ui.shell_data import SHELL
 
-CLASSIC, LITE = "classic", "lite"
+CLASSIC, LITE, KEYS = "classic", "lite", "keys"
 COMBO_CHARS = 10                       # a combo box shows about this many characters (it never widens the page)
 JOURNAL_MODES = ("short", "full")
 STYLES = ("glass", "flat")
@@ -39,7 +40,7 @@ PERCENT = 100
 SECTIONS = (
     ("look", ("theme", "density", "text_size", "ui_scale", "background", "designs")),
     ("modes", ("default_mode",)),
-    ("lite", ()), ("quick", ()), ("icons", ()),
+    ("lite", ()), (KEYS, ()), ("quick", ()), ("icons", ()),
     ("language", ("language",)),
     ("extra", ("theme_editor", "layout_editor", "profile_reset", "font_family", "font_family_numbers", "font_size",
                "resource_style", "resource_size", "hints_off", "hints_reset", "backups_count", "backups_folder",
@@ -120,6 +121,9 @@ class SettingsPage(QWidget):
         if sid == LITE:                    # package 75 D
             self.lite = LiteBox(self.block.win)
             lay.addWidget(self.lite)
+        elif sid == KEYS:                  # package 76 A
+            self.keys = KeysBox(self.block.win)
+            lay.addWidget(self.keys)
         elif not keys:
             self.later[sid] = QLabel()
             self.later[sid].setObjectName("muted")
@@ -292,6 +296,7 @@ class SettingsPage(QWidget):
         self.w["background"].retranslate(tr)
         self.preview.retranslate(tr)
         self.lite.retranslate(tr)
+        self.keys.retranslate(tr)
         self._show()
         self.fit_content()
 
@@ -361,5 +366,6 @@ class SettingsPage(QWidget):
             w["background"].refresh(s)
             self.preview.refresh(s)
             self.lite.refresh(s)
+            self.keys.refresh(s)
         finally:
             self._busy = False

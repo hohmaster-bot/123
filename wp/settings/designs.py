@@ -195,7 +195,7 @@ def design_choose(app, did=""):
         return sc.SettingsResult(app, {"id": rec["id"]})
     app = _stow(app)
     app = _owner(app, name, dict(app.owners[name], design=rec["id"]))
-    return sc.SettingsResult(sc._checked(_show(app, name)), {"id": rec["id"]})
+    return sc.SettingsResult(_show(app, name), {"id": rec["id"]})
 
 
 @sc.settings_command
@@ -243,4 +243,4 @@ def design_load(app, did="", character=""):
         app = _show(_owner(app, name, dict(app.owners[name], design=new)), name)
     else:
         app = _show_content(app, data)
-    return sc.SettingsResult(sc._checked(app), {"id": app.design})
+    return sc.SettingsResult(app, {"id": app.design})

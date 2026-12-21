@@ -8,7 +8,7 @@ wp/commands/settings_char_cmds.py) so they are journaled with the character.
   profile_export / profile_import (per mode: classic / lite)
 - layout_add / layout_edit / layout_remove: panels and cells (classic), elements (lite)
 - quick_add / quick_edit / quick_remove: quick buttons (both modes); a macro is a plain list of existing commands
-Hotkeys: two actions on the same key are REFUSED (reason hotkey_conflict; assumption Q139). Deleting the ACTIVE
+The keys: wp/settings/keys.py (a key used twice is warned about, never refused: package 76). Deleting the ACTIVE
 profile (or the last one of a mode) is refused (reason profile_active / last_profile; assumption Q138).
 """
 import json
@@ -39,8 +39,7 @@ def settings_command(fn):
 
 
 def settings_dispatch(app, name, /, **params):
-    from wp.settings import designs, images, lite, note_cmds, screen_settings  # noqa: F401  (register the image / hint /
-    #                                                              profile / note / design commands)
+    from wp.settings import designs, images, keys, lite, note_cmds, screen_settings  # noqa: F401  (they register their commands)
     if name not in REGISTRY:
         raise CommandError("unknown settings command: %r" % (name,), "unknown_command", command=name)
     try:
@@ -56,46 +55,6 @@ def refuse(bad):
     raise CommandError("%s: %s" % (reason, ", ".join(str(v) for v in params.get("values", ()))), reason, **params)
 
 
-# ------------------------------------------------------------------ hotkeys
-
-def hotkey_table(app):
-    """[(key, action)] of every hotkey: app hotkeys, quick buttons, and each lite profile's own hotkeys."""
-    out = [(k, "hotkey:" + a) for a, k in st.get(app, "hotkeys").items() if k]
-    out += [(b["hotkey"], "quick:" + b["id"]) for b in app.quick_buttons if b.get("hotkey")]
-    return out
-
-
-def _conflict(pairs):
-    seen = {}
-    for key, action in pairs:
-        norm = "+".join(sorted(key.split("+")[:-1]) + key.split("+")[-1:])
-        if norm in seen and seen[norm] != action:
-            return "hotkey_conflict", {"values": (key, seen[norm], action), "key": key, "actions": (seen[norm], action)}
-        seen[norm] = action
-    return None
-
-
-def check_hotkeys(app):
-    base = hotkey_table(app)
-    bad = _conflict(base)
-    if bad:
-        return bad
-    for p in app.profiles["lite"]:
-        from wp.settings import lite
-        own = [(key, "lite:%s:%s" % (p["id"], what)) for key, what in lite.own_keys(p)]
-        bad = _conflict(base + own)
-        if bad:
-            return bad
-    return None
-
-
-def _checked(app):
-    bad = check_hotkeys(app)
-    if bad:
-        refuse(bad)
-    return app
-
-
 # ------------------------------------------------------------------ values
 
 @settings_command
@@ -107,7 +66,7 @@ def settings_set(app, key="", value=None):
     if bad:
         refuse(bad)
     new = replace(app, values=FrozenDict(dict(app.values, **{key: st.freeze(value)})))
-    return SettingsResult(_checked(new), {"key": key})
+    return SettingsResult(new, {"key": key})
 
 
 @settings_command
@@ -149,7 +108,7 @@ def settings_import(app, text=""):
             bad = sch.check_key(k, v)
             if bad:
                 refuse(bad)
-    return SettingsResult(_checked(replace(new, path=app.path)), {"imported": True})
+    return SettingsResult(replace(new, path=app.path), {"imported": True})
 
 
 # ------------------------------------------------------------------ ids
@@ -196,7 +155,7 @@ def _add_profile(app, mode, data, name):
     if bad:
         refuse(bad)
     new = _put_profiles(app, mode, list(app.profiles[mode]) + [st.freeze(data)], counter=counter)
-    return SettingsResult(_checked(new), {"id": pid})
+    return SettingsResult(new, {"id": pid})
 
 
 @settings_command
@@ -242,7 +201,7 @@ def profile_set_active(app, mode="", pid=""):
 
 @settings_command
 def profile_set(app, mode="", pid="", **fields):
-    """Profile-wide fields (lite: opacity, scale, its hotkeys...)."""
+    """Profile-wide fields (lite: opacity, scale ...)."""
     if "id" in fields:
         raise CommandError("an id cannot be changed", "id_not_editable", values=("id",))
     p = dict(_profile(app, mode, pid))
@@ -254,7 +213,7 @@ def profile_set(app, mode="", pid="", **fields):
     bad = sch.check_fields(mode, fields)
     if bad:
         refuse(bad)
-    return SettingsResult(_checked(_with_profile(app, mode, st.freeze(p))), {"id": pid})
+    return SettingsResult(_with_profile(app, mode, st.freeze(p)), {"id": pid})
 
 
 @settings_command
@@ -351,7 +310,7 @@ def quick_add(app, button=None):
     bid, counter = _new_id(app, b.get("label") or "button", (x["id"] for x in app.quick_buttons))
     b["id"] = bid
     new = replace(app, quick_buttons=app.quick_buttons + (st.freeze(b),), counter=counter)
-    return SettingsResult(_checked(new), {"id": bid})
+    return SettingsResult(new, {"id": bid})
 
 
 @settings_command
@@ -364,7 +323,7 @@ def quick_edit(app, bid="", **fields):
     b = dict(old, **fields)
     _quick_check(b)
     new = replace(app, quick_buttons=tuple(st.freeze(b) if x["id"] == bid else x for x in app.quick_buttons))
-    return SettingsResult(_checked(new), {"id": bid})
+    return SettingsResult(new, {"id": bid})
 
 
 @settings_command
