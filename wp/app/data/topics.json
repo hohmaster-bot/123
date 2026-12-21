@@ -242,11 +242,7 @@
    "log"
   ],
   "cast_spell": [
-   "combat",
-   "resources",
-   "spells",
-   "rest",
-   "log"
+   "all"
   ],
   "change_lens": [
    "notebook",

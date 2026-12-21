@@ -3,10 +3,14 @@ conditions, the status catalog, the spells and powers, the player's own catalog)
 effects, a text, what starts when it ends (Aftermath, package 56). Both ways end in the one field "when it ends"
 (wp/ui/end_field.py) and in one command, apply_status: one undo step.
 
+Package 75 (owner): a status that comes from a spell has two buttons: "Cast" (the book) pays the cost of the spell and
+starts the effect, one record (run_action.cast); "Effect only" starts it free.
+
 to_self(win, entry): "Apply to myself" of a catalog spell (the Spells tab, the catalog window): asks the end, puts the
 statuses of the spell on the character. set_picture(win, sid, name): the picture of a status (the image registry).
 """
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget,
                                QListWidgetItem, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget)
 
@@ -15,8 +19,12 @@ from wp.app import effect_text as et
 from wp.app import spell_self
 from wp.app import status_add as sa
 from wp.app import status_end as se
+from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import run_action as act
+from wp.ui import slot_icons as si
+from wp.ui import tab_logic as tl
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.end_field import EndField, ask_end, params
 from wp.ui.flow_layout import FlowLayout
@@ -24,7 +32,12 @@ from wp.ui.item_dialogs import IMAGES
 
 PICTURE = "status"                     # image_for "status:<sid>"
 TEXT_LINES = 3
+BOOK_PX = 18
 VALUE_AIR = 24                         # px round the words of the number field
+
+
+def book_icon(color, size):
+    return QIcon(si.pixmap("book", color, size))
 
 
 def store_picture(win, sid, name, path):
@@ -125,8 +138,12 @@ class StatusAddDialog(SizedDialog, QDialog):
         bar.addStretch(1)
         self.ok = cp.by_key(QPushButton(tr("status_end.start")), "apply", small=False)
         self.ok.clicked.connect(self.take)
+        self.cast = cp.by_key(QPushButton(tr("status_add.cast")), "apply", small=False)
+        self.cast.clicked.connect(lambda _=False: self.take_cast())
+        self.spell = None                  # the spell the chosen status comes from (status_add.spell_of)
         self.cancel = QPushButton(tr("form.cancel"))
         self.cancel.clicked.connect(self.reject)
+        bar.addWidget(self.cast)
         bar.addWidget(self.ok)
         bar.addWidget(self.cancel)
         lay.addLayout(bar)
@@ -167,6 +184,25 @@ class StatusAddDialog(SizedDialog, QDialog):
         self.make.setVisible(page in (sa.BASIC, sa.OWN))
         cp.say(self.message, "")
         self._fill()
+        self._two_buttons(None)
+
+    def _two_buttons(self, row):
+        """A status of a spell: "Cast" with the cost of now in its hover, and "Effect only"."""
+        tr = self.tr
+        self.spell = sa.spell_of(self.session, row[0]) if row else None
+        self.cast.setVisible(self.spell is not None)
+        self.ok.setText(tr("status_add.only_effect" if self.spell else "status_end.start"))
+        self.ok.setToolTip(tr("status_add.only_effect_tip") if self.spell else "")
+        if self.spell is not None:
+            theme = self.win.theme() if callable(getattr(self.win, "theme", None)) else {}
+            self.cast.setIcon(book_icon((theme.get("colors") or {}).get("text", "#808080"), BOOK_PX))
+            o = ui_data.cast_offer(self.session, spid=self.spell["spid"], circle=self.spell["circle"])
+            lines = [tr("cast.title", name=self.spell["name"])] + tl.cast_lines(tr, o)
+            if not self.spell["spid"]:
+                lines.append(tr("status_add.not_known"))
+            if o.get("refusal") is not None:
+                lines.append(tr("cast.refused", why=i18n.text_for(o["refusal"], self.win.lang())))
+            self.cast.setToolTip("\n".join(lines))
 
     def _fill(self):
         self.rows = sa.rows(self.session, self.page, self.search.text())
@@ -179,7 +215,8 @@ class StatusAddDialog(SizedDialog, QDialog):
 
     def _describe(self, i):
         row = self.rows[i] if 0 <= i < len(self.rows) else None
-        self.about.setText(row[2] if row else "")
+        self.about.setText(sa.hover(self.tr, self.session, row) if row else "")
+        self._two_buttons(row)
         if self.end.value() == self.own_end:       # the end of the ready one, until the player typed another
             self.own_end = sa.end_of(row[3] if row else {})
             self.end.set_value(self.own_end)
@@ -284,18 +321,47 @@ class StatusAddDialog(SizedDialog, QDialog):
             return None
         return self.rows[i][3], self.rows[i][4]
 
+    def _how(self, known):
+        """The end of the field as parameters, or None with the message shown; the end of an own spell the player did not
+        touch stays with the spell (its own rounds, more than 20 of them = until ended)."""
+        if known and self.end.value() == self.own_end:
+            return {}
+        try:
+            return params(self.end.stored())
+        except se.EndError as e:
+            cp.say(self.message, self.tr("status_end.bad", raw=e.raw), cp.ERROR)
+            return None
+
+    def _run(self, command, **p):
+        r = self.result_ = self.session.dispatch(command, **p)
+        if not r.ok:
+            cp.say(self.message, i18n.text_for(r, self.win.lang()), cp.ERROR)
+        return r
+
+    def take_cast(self):
+        """"Cast": the cost of the spell and its effect in one record."""
+        how = None if self.spell is None else self._how(bool(self.spell["spid"]))
+        if how is None:
+            return False
+        _o, r = act.cast(self.win, self.session, self.tr, self._run, self.spell["spid"], self.spell["circle"],
+                         rows=self.spell["on_self"], how={"self_" + k: v for k, v in how.items()},
+                         name=self.spell["name"])
+        if r is None or not r.ok:
+            return False
+        self.accept()
+        return True
+
     def take(self):
         got = self.chosen()
         if got is None:
             return False
-        try:
-            how = self.end.stored()
-        except se.EndError as e:
-            cp.say(self.message, self.tr("status_end.bad", raw=e.raw), cp.ERROR)
+        key = "" if self.page == sa.NEW else self.rows[self.list.currentRow()][0]
+        how = self._how(key.startswith(sa.KNOWN))
+        if how is None:
             return False
-        r = self.result_ = self.session.dispatch("apply_status", entry=got[0], source=got[1], **params(how))
+        command, p = sa.start(self.session, key, got[0], got[1], how)
+        r = self._run(command, **p)
         if not r.ok:
-            cp.say(self.message, i18n.text_for(r, self.win.lang()), cp.ERROR)
             return False
         if self.page == sa.NEW and self.picture_path:
             store_picture(self.win, r.info["sid"], got[0]["name"], self.picture_path)     # a refusal shows its reason

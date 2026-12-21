@@ -53,6 +53,7 @@ class MainWindow(QMainWindow):
         self.session, self.shell = session, SHELL
         self.quiet = quiet                 # tests: messages are recorded, questions get self.answer
         self.answer = False
+        self.gone = False
         self.messages = []
         self.qss = ""
         self._system_dark = system_dark    # tests set it; None = ask Qt
@@ -71,6 +72,7 @@ class MainWindow(QMainWindow):
         self.statusBar().hide()
         session.subscribe(self.on_topics)
         session.ask_typed = self.ask_typed       # package 73: a one-time part with dice: the player types the number
+        session.ask_on_self = self.ask_on_self   # package 75: a cast of a quick button
         session.ask_negative_state = self.ask_negative_state     # package 64 (Q453): HP below 0 -> the question
         cp.tabular_app()                  # digits of one width in every window (package 67)
         look.watch(self)
@@ -148,6 +150,7 @@ class MainWindow(QMainWindow):
         self.adapt()
 
     def showEvent(self, event):
+        self.gone = False
         super().showEvent(event)
         QTimer.singleShot(0, self.refit)
 
@@ -230,6 +233,8 @@ class MainWindow(QMainWindow):
             self.setWindowTitle(self.tr("shell.title", name=name or "-"))
 
     def on_topics(self, topics):
+        if self.gone:                      # closed: a dialog that closes after it still saves its size
+            return
         if tuple(topics) == SETTINGS_TOPICS:
             if Board.signature(self.session) != self.built:     # the layout editor / a profile reset (package 35 P5)
                 self.rebuild()
@@ -283,6 +288,14 @@ class MainWindow(QMainWindow):
         if self.quiet:
             return self.answer
         return QMessageBox.question(self, self.tr("shell.error"), text) == QMessageBox.Yes
+
+    def ask_on_self(self, name):
+        """Package 75 (owner): the cast spell can go to somebody else; tests set answer_self (else: yes)."""
+        text = self.tr("cast.self_ask", name=name)
+        if self.quiet:
+            self.messages.append(text)
+            return getattr(self, "answer_self", True)
+        return QMessageBox.question(self, self.tr("shell.question"), text) == QMessageBox.Yes
 
     def ask_path(self, title, save=False, kinds="JSON (*.json)"):
         """A file chooser (package 41 P3: catalog files); tests set answer_path."""
@@ -390,4 +403,5 @@ class MainWindow(QMainWindow):
             self.session.close(save=answer if self.session.close_question() else None)   # autosave on: saves
         except Exception as e:             # noqa: BLE001 - a failed save is shown, the window still closes
             self.refusal(e)
+        self.gone = self.session.character is None
         super().closeEvent(event)

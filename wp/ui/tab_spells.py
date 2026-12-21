@@ -172,7 +172,8 @@ class SpellsPage(Page):
                          and (k != "status" or bool(sd.status_rows(s, rec))))
             self.row_keys[rid] = keys
             for key in keys:
-                b = cp.by_key(QPushButton(tr("tabs_page.spells." + key)), key)
+                b = cp.by_key(QPushButton(status_word(tr, s, rec) if key == "status"
+                                          else tr("tabs_page.spells." + key)), key)
                 b.clicked.connect(lambda _=False, k=key, i=r: self.row_press(i, k))
                 lay.addWidget(b)
             self.table.setCellWidget(r, ACTIONS_COL, box)
@@ -225,7 +226,11 @@ class SpellsPage(Page):
     def show_details(self):
         row = self.selected()
         rec = row[REC] if row is not None and row[0] else None
-        self.details.setText(sd.description(rec) if rec is not None else "")
+        text = sd.description(rec) if rec is not None else ""
+        if rec is not None:                # package 75: the statuses of the spell with their effects
+            from wp.ui import spell_status_ui as ssu
+            text = NEWLINE.join(ssu.linked_lines(self._tr, self.session, rec) + ([text] if text else []))
+        self.details.setText(text)
 
     # ------------------------------------------------------------ actions
     def act(self, key):
@@ -340,6 +345,15 @@ class SpellsPage(Page):
         """Cast through the core (run_action.cast: one command, the numbers, the warnings, the buffs of the spell)."""
         self.last, r = act.cast(self.block.win, self.session, self._tr, self.run, spid, circle, metamagic, up)
         return r
+
+
+def status_word(tr, s, rec):
+    """Package 75 (owner): the row button names the buff the cast puts on the caster; "Statuses" = only debuffs."""
+    names = [r[1] for r in sd.status_rows(s, rec) if r[2] != sd.DEBUFF]
+    if not names:
+        return tr("tabs_page.spells.status")
+    more = {"n": len(names) - 1}
+    return tr("tabs_page.spells.status_more" if more["n"] else "tabs_page.spells.status_named", name=names[0], **more)
 
 
 class CircleDialog(QDialog):

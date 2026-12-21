@@ -33,7 +33,7 @@
   "edit_ability": {"name": "id:abilities"},
   "buy_skill_rank": {"target": "int?"},
   "buy_professionalism": {"skills": "list:str"},
-  "cast_spell": {"mana_cost": "int?", "overload": "int?"},
+  "cast_spell": {"mana_cost": "int?", "overload": "int?", "on_self": "list", "self_ticks": "int?"},
   "edit_experience_entry": {"amount": "int?", "note": "str?"},
   "learn_spell": {"discount": "bool?"},
   "level_up": {"hp_roll": "int?"},

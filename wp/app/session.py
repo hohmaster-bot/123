@@ -95,6 +95,7 @@ class Session(Designs):
         self.editor_mode = False       # package 34: the editor mode (UI state, not saved); gates EDITOR_ONLY
         self.notes = ()                # package 34: one-shot reminders of command results, until dismissed
         self.ask_typed = None          # package 73: the window's question "how many on 1d8"
+        self.ask_on_self = None        # package 75: the window's question "On myself?" of a cast
         self.ask_negative_state = None   # package 64 (Q453): the window's question "pri smerti / bez soznaniya"
 
     def reminders_view(self):
@@ -389,11 +390,9 @@ class Session(Designs):
         with journal.stamped(files.stamp(self.clock())):
             for i, step in enumerate(steps):
                 try:
-                    done = character_dispatch(state, step["command"], **dict(step.get("params", {})))
+                    params = spell_self.quick_params(state, step, self.ask_on_self)       # package 72 C, 75
+                    done = character_dispatch(state, step["command"], **params)
                     state = done.state
-                    for more in spell_self.quick_steps(state, step):      # package 72 C
-                        state = character_dispatch(state, more["command"], **more["params"]).state
-                        topics += [t for t in topics_of(more["command"]) if t not in topics]
                     asked.update({k: v for k, v in done.info.items() if k in ("warnings", "negative_state_ask")})
                 except (CommandError, KeyError, TypeError) as e:
                     reason = getattr(e, "reason", "invalid_value")

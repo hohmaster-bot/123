@@ -12,35 +12,41 @@ NEWLINE = "\n"
 
 
 # ------------------------------------------------------------------ spells
-def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None):
+def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=None, how=None, name=""):
     """(the offer, the result) of a cast through the core (one command: journal, undo); the result shows the core numbers
-    and the warnings. Package 54: metamagic = a metamagic feat (the raised circle and cost); not enough mana = refused."""
+    and the warnings. Package 54: metamagic = a metamagic feat (the raised circle and cost); not enough mana = refused.
+    Package 75 (owner): the buffs of the spell start in the same command; a spell that can go to somebody else asks
+    "On myself?" (no = only the cost). rows / how: the statuses and their end chosen already ("+ Status": no question)."""
     o = ui_data.cast_offer(session, spid=spid, circle=circle, metamagic=metamagic, metamagic_up=up)
     params = {"spid": spid} if spid else {"circle": int(circle)}
     if metamagic:
         params.update(metamagic=metamagic, metamagic_up=up)
+    name = name or o["name"] or tr("tabs_page.spells.cantrip_name")
+    failed = False
+    if o.get("refusal") is None:
+        if win is not None and o.get("failure_applies") and o.get("failure_pct"):
+            failed = win.ask(tr("cast.failure_ask", pct=o["failure_pct"]))     # the player's roll, before the record
+        if not failed or o["failure_mode"] == spell_self.ZERO_BALANCE:                    # there the spell works all the same
+            on = buffs(win, session, spid) if rows is None else rows
+            params.update(dict(on_self=on, **(how or {})) if on else {})
     r = run("cast_spell", **params)
     if r is None or not r.ok or win is None:
         return o, r
-    name = o["name"] or tr("tabs_page.spells.cantrip_name")
     lines = tl.cast_lines(tr, o) + [tr("warning." + w) for w in dict(r.info).get("warnings", ()) if isinstance(w, str)]
     win.info(tr("cast.title", name=name), NEWLINE.join(lines))
-    failed = False
-    if o.get("failure_applies") and o.get("failure_pct"):
-        failed = win.ask(tr("cast.failure_ask", pct=o["failure_pct"]))
-        r2 = run("resolve_spell_failure", failed=bool(failed))
-        if r2 is not None and r2.ok and failed:
+    if failed:
+        r2 = run("resolve_spell_failure", failed=True)
+        if r2 is not None and r2.ok:
             win.info(tr("cast.title", name=name), tr("cast.failed." + o["failure_mode"]))
-    if not failed:
-        start_statuses(session, run, spid)
     return o, r
 
 
-def start_statuses(session, run, spid):
-    """Package 72 C (owner): the buffs of the spell start by themselves when it is cast (a debuff is on the enemies: the
-    button "Statuses" of the row)."""
+def buffs(win, session, spid):
+    """The rows of the spell that start on the caster (a debuff is on the enemies: the button "Statuses" of the row)."""
     sp = next((x for x in session.character.spells if x.spid == spid), None)
-    return [run("spell_status", spid=spid, index=i) for i in spell_self.on_cast(sp)]
+    if win is not None and spell_self.asks(sp) and not win.ask_on_self(sp.name):
+        return ()
+    return spell_self.on_cast(sp)
 
 
 # ------------------------------------------------------------------ abilities

@@ -84,7 +84,7 @@ def _():
     return on[0] == [True], on[1], off[0] != [False], off[1]
 
 
-@S.case("spell", "a spell cell casts through the core: cast_spell first, then its buff; mana goes down", ("cast_spell", True, True))
+@S.case("spell", "a spell cell casts through the core: one record cast_spell with its buff (package 75); mana goes down", (["cast_spell"], True, True))
 def _():
     s, w, p = hero("spell")
     mana = s.view("resources")["mana"]["current"]
@@ -92,7 +92,7 @@ def _():
     put(p, 0, "spell", "mage_armor")
     click(p, 0)
     new = [e.command for e in s.character.log[n:]]
-    return new[0], "spell_status" in new, s.view("resources")["mana"]["current"] < mana
+    return new, any(x.active for x in s.character.statuses if x.source == "spell:mage_armor"), s.view("resources")["mana"]["current"] < mana
 
 
 @S.case("item", "a consumable cell: the quantity 2 in the corner; a press uses one: 1; at 0 the cell is dimmed and still pressed "

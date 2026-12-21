@@ -2989,7 +2989,7 @@
  "journal.cmd.buy_spell_upgrade": "Покупка улучшения заклинания: {spid}[ «{name}»] ([, −{cost} тренировки])",
  "journal.cmd.buy_training": "Покупка: {training} ([, −{cost} тренировки])",
  "journal.cmd.buy_weapon_grade": "Покупка владения оружием: {wid} ([, −{cost} тренировки])",
- "journal.cmd.cast_spell": "Произнесено заклинание[: {spid}] ([круг {circle}][, мана −{paid.mana}][, баланс −{paid.balance}][, ячейка круга {paid.slot_circle}][, перегрузка +{paid.overload}][, ОТ +{result.ot_gained}][, боль +{result.pain_gained}])",
+ "journal.cmd.cast_spell": "Произнесено заклинание[: {spid}] ([круг {circle}][, мана −{paid.mana}][, баланс −{paid.balance}][, ячейка круга {paid.slot_circle}][, перегрузка +{paid.overload}][, ОТ +{result.ot_gained}][, боль +{result.pain_gained}][, на себе: {on_self}])",
  "journal.cmd.catalog_add": "Добавлено из каталога: {entry} ([{kind}])",
  "journal.cmd.catalog_buy": "Покупка: {entry} ([{kind}][, −{cost} тренировки][, −{money} денег])",
  "journal.cmd.change_lens": "Линза {lid}: {+delta}",
@@ -3952,5 +3952,13 @@
  "designs.tip.copy": "Сохранить копию под своим названием.",
  "designs.tip.rename": "Другое название профиля.",
  "designs.tip.delete": "Удалить сохранённый профиль. Профиль, которым пользуется персонаж, удалить нельзя.",
- "reason.design_used": "Этим профилем пользуется персонаж: {values[0]}. Сначала выберите ему другой."
+ "reason.design_used": "Этим профилем пользуется персонаж: {values[0]}. Сначала выберите ему другой.",
+ "cast.self_ask": "«{name}»: на себя?\nДа — статус появится на персонаже. Нет — спишется только стоимость.",
+ "warning.spell_status_not_started": "Стоимость списана, но статус заклинания не начался: проверьте его формулу раундов",
+ "status_add.cast": "Произнести",
+ "status_add.only_effect": "Только эффект",
+ "status_add.only_effect_tip": "Начать статус бесплатно: например, заклинание произнёс союзник",
+ "status_add.not_known": "Персонаж не знает это заклинание: стоимость считается по его кругу",
+ "tabs_page.spells.status_named": "Статус: {name}",
+ "tabs_page.spells.status_more": "Статус: {name} и ещё {n}"
 }

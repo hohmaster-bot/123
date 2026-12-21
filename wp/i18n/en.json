@@ -2989,7 +2989,7 @@
  "journal.cmd.buy_spell_upgrade": "Spell upgrade bought: {spid}[ «{name}»] ([, −{cost} training])",
  "journal.cmd.buy_training": "Bought: {training} ([, −{cost} training])",
  "journal.cmd.buy_weapon_grade": "Weapon proficiency bought: {wid} ([, −{cost} training])",
- "journal.cmd.cast_spell": "Spell cast[: {spid}] ([circle {circle}][, mana −{paid.mana}][, balance −{paid.balance}][, slot of circle {paid.slot_circle}][, overload +{paid.overload}][, OT +{result.ot_gained}][, pain +{result.pain_gained}])",
+ "journal.cmd.cast_spell": "Spell cast[: {spid}] ([circle {circle}][, mana −{paid.mana}][, balance −{paid.balance}][, slot of circle {paid.slot_circle}][, overload +{paid.overload}][, OT +{result.ot_gained}][, pain +{result.pain_gained}][, on self: {on_self}])",
  "journal.cmd.catalog_add": "Added from the catalog: {entry} ([{kind}])",
  "journal.cmd.catalog_buy": "Bought: {entry} ([{kind}][, −{cost} training][, −{money} money])",
  "journal.cmd.change_lens": "Lens {lid}: {+delta}",
@@ -3952,5 +3952,13 @@
  "designs.tip.copy": "Save a copy with a name of its own.",
  "designs.tip.rename": "Another name of the profile.",
  "designs.tip.delete": "Delete a saved profile. A profile a character uses cannot be deleted.",
- "reason.design_used": "the profile is used by {values[0]}: choose another one for that character first"
+ "reason.design_used": "the profile is used by {values[0]}: choose another one for that character first",
+ "cast.self_ask": "\"{name}\": on yourself?\nYes: the status starts on the character. No: only the cost is paid.",
+ "warning.spell_status_not_started": "The cost is paid, but the status of the spell did not start: check its rounds formula",
+ "status_add.cast": "Cast",
+ "status_add.only_effect": "Effect only",
+ "status_add.only_effect_tip": "Start the status free: an ally cast it, for example",
+ "status_add.not_known": "The character does not know this spell: the cost is the one of its circle",
+ "tabs_page.spells.status_named": "Status: {name}",
+ "tabs_page.spells.status_more": "Status: {name} and {n} more"
 }

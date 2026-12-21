@@ -19,6 +19,7 @@ Package 54:
 from wp.app import ui_data
 
 CARD = ("school", "levels", "casting_time", "components", "range", "target", "area", "duration", "save", "sr", "book")
+DEBUFF = "debuff"                     # the kind of a status row (SpellStatus.kind)
 KNOWN, ALL = "known", "all"
 NAME = 1                               # the row fields: (id, name, circle, school, record ...)
 CIRCLE = 2
@@ -158,6 +159,16 @@ def until_ended_over(session):
     from wp.rules_data import rules as rd
     with rd.using(session.character):
         return sc.until_ended_over()
+
+
+def status_entries(session, rec):
+    """The ready status entries of a spell (its effects included): a known Spell or a catalog entry."""
+    from wp.commands import status_cmds as sc
+    from wp.model import spell_blocks
+    if isinstance(rec, dict):
+        from wp.app import spell_self
+        return tuple(e for e, _src in spell_self.statuses(rec)) if rec.get("status_block") else ()
+    return tuple(sc.row_entry(rec, row, i) for i, row in enumerate(spell_blocks.of(rec)))
 
 
 def status_rows(session, rec):

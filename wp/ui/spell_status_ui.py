@@ -35,6 +35,17 @@ def tip_lines(tr, rows, limit=None):
     return out
 
 
+def linked_lines(tr, session, rec):
+    """Package 75 (owner): the status of a spell next to it: its name, rounds and effects."""
+    from wp.app import status_add as sa
+    out = []
+    for line, e in zip((tip_lines(tr, (r[:5] + ("", ""),), sd.until_ended_over(session))[0]
+                        for r in sd.status_rows(session, rec)), sd.status_entries(session, rec)):
+        effects = ", ".join(sa.effect_text(tr, session, d) for d in e.get("effects") or ())
+        out.append(line + (": " + effects if effects else ""))
+    return out
+
+
 def status_menu(page, spid):
     win, tr, s = page.block.win, page._tr, page.session
     rec = next((x for x in s.character.spells if x.spid == spid), None)

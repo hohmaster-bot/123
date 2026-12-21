@@ -2,7 +2,7 @@
 from dataclasses import replace
 
 from wp.commands import changes
-from wp.commands.base import CommandError, command, commit
+from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import damage as dm
 from wp.core import effects as ef
 from wp.core import magic as mg
@@ -106,7 +106,8 @@ def _metamagic(ch, fid, up):
 
 @command
 def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, from_item=False,
-               overload=None, penalty_balance=0, spid="", metamagic="", metamagic_up=None):
+               overload=None, penalty_balance=0, spid="", metamagic="", metamagic_up=None, on_self=(),
+               self_ticks=None, self_end=""):
     """Cast: mana/slot, balance, overload (formula or typed value), concentration DC.
     mana_cost None = the circle table (magic.CIRCLE_MANA). Mage, circle 1+: the armor spell penalty
     (spell_view) is added; penalty_balance = the part of it paid with balance (the rest with mana).
@@ -118,7 +119,11 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     Package 54 (owner decision 3): metamagic = a metamagic feat id: the spell is cast metamagic_up (default: the feat's
     circle_up) circles higher, its mana cost + magic.metamagic_mana_per_circle per circle (RULES/spells.md
     "Metamagic"); a slot caster spends a slot of the raised circle; the mana level limit applies to the raised cost.
-    Decision 2: not enough mana / no slot = refused, nothing spent ("Ne hvataet many" with the numbers)."""
+    Decision 2: not enough mana / no slot = refused, nothing spent ("Ne hvataet many" with the numbers).
+    Package 75 (owner): on_self = the statuses that start on the caster in the SAME command (one record, one undo): an
+    index = that row of the spell's status block, {"entry", "source"} = a ready status (a spell of the catalog the
+    character has not learned); self_ticks / self_end = the end the player picked. The cost is paid whatever the
+    status does: a status that cannot start is a warning."""
     if spid:
         sp = next((s for s in ch.spells if s.spid == spid), None)
         if sp is None:
@@ -178,7 +183,34 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
         summary += ", metamagic %s +%d" % (metamagic, up)
     if left is not None:
         info["cantrips_left"] = left
+    new, names, warnings = _on_self(new, spid, on_self, self_ticks, self_end)
+    if names:
+        info["on_self"] = ", ".join(names)
+        summary += ", on self: %s" % info["on_self"]
+    if warnings:
+        info["warnings"] = warnings
     return commit(new, "cast_spell", summary, info)
+
+
+def _on_self(ch, spid, rows, ticks, end):
+    """(the character, the names of the statuses on it now, the warnings) of the statuses a cast starts."""
+    names, warnings = [], ()
+    for row in rows:
+        try:
+            if isinstance(row, dict):
+                r = REGISTRY["apply_status"](ch, entry=row.get("entry"), source=str(row.get("source") or ""),
+                                             ticks=ticks, end=end)
+            else:
+                r = REGISTRY["spell_status"](ch, spid=spid, index=row, ticks=ticks, end=end)
+        except CommandError as e:
+            if e.reason != "status_already_active":      # it runs until ended: nothing to change
+                warnings = ("spell_status_not_started",)
+                continue
+            names.append(str(e.params["values"][0]))
+            continue
+        ch = r.state
+        names.append(next(s.name for s in ch.statuses if s.sid == r.info["sid"]))
+    return ch, names, warnings
 
 
 @command
