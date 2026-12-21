@@ -173,7 +173,7 @@ language (RU / EN, D4) and theme.
   Keys: 1..0 the first row, Ctrl+1..0 the second; not while a text field has the focus.
 - Sizes only in the editor mode (owner, package 74): the edges and the gear of the quick panel, the layout editor, the pinned
   tab rows, the size fields of the settings (quick_cells, quick_columns, resource_size). Tables and dialog windows keep
-  their own mouse sizes. Tests: ui/test_p74a.py; breaks/pkg74.py.
+  their own mouse sizes. Tests: ui/test_p74a.py, test_p74d.py; breaks/pkg74.py.
 - A widget taken out of a layout: hide() BEFORE setParent(None): a queued "show" of the layout would make it a window.
 - `header_block.py`: portrait, name, `state_line.py` (ОТ, Боль, Мораль, Вес), the abilities (six / 3 + 3 / numbers), the
   experience, the button of the sheet. No room for the state line -> `bottom_strip.py` shows it, never both. A click:
