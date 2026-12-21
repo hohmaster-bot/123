@@ -18,7 +18,7 @@ v1.0. The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where th
 layout_spec.json and measures itself. Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
 control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
 tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE74_REPORT.md`. Next: the owner looks, then stage 3
-(component gallery; not started on its own); open: Q495, Q510, Q511. Update this block every package.
+(component gallery; not started on its own); open: Q495, Q510-Q512. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

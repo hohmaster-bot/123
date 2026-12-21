@@ -194,10 +194,16 @@ def kind_of(e, text, effects, found):
 
 
 # ------------------------------------------------------------------ one spell
+# the conditions a generated block may start: the seed of packages 56 and 57. Those of package 74 are not linked by the tool (Q512)
+LINKED = ("flanked", "haste", "entangled", "fatigued", "frightened", "dazed", "invisible", "slowed", "nauseated", "shaken",
+          "sickened", "dazzled", "blinded", "stunned", "mage_armor", "shield_spell")
+
+
 def conditions():
-    """{english condition name: status catalog id} of the shipped OGL condition seed (statuses/classic.json)."""
+    """{english condition name: status catalog id} of the shipped OGL condition seed (statuses/classic.json, LINKED)."""
     path = os.path.join(os.path.dirname(STATUSES), "classic.json")
-    return {str(x.get("name_en", "")).lower(): x["id"] for x in load(path)["entries"] if x.get("name_en")}
+    return {str(x.get("name_en", "")).lower(): x["id"] for x in load(path)["entries"]
+            if x.get("name_en") and x["id"] in LINKED}
 
 
 def generated(e, words, conds_map=None):

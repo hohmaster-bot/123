@@ -92,7 +92,8 @@ def _():
 
 
 @S.case("no-wide-gap", "section 16 point 6: no empty stripe wider than space_6 = 24 px between the columns or at the "
-        "window edges, and the column is filled by its blocks (every width, the four characters)", [])
+        "window edges, and the column is filled by its blocks (every width, the four characters); package 74: only the free height "
+        "above the quick panel, which stands at the bottom, is empty", [])
 def _():
     out = []
     for cid, w, h, got in ALL + SOME:
@@ -100,7 +101,7 @@ def _():
             out.append((cid, w, "columns"))
         y0, bh = got["body"]
         for y in range(y0 + 1, y0 + bh, 40):                  # a line of the window: the empty stripes on it
-            row = sorted((x, x + bw) for x, ry, bw, rh in got["rects"].values()
+            row = sorted((x, x + bw) for x, ry, bw, rh in list(got["rects"].values()) + [got["free"][b] for b in got["free"] if b == "quick"]
                          if ry <= y < ry + rh + got["sizes"]["gap"])
             edges = [0] + [e for pair in row for e in pair] + [w]
             if row and max(edges[i + 1] - edges[i] for i in range(0, len(edges), 2)) > 24:

@@ -70,8 +70,8 @@ def _filters():
 
 S.case("filters", "decisions 2, 3: All + 3 labels; All types first; 464 rows (290 + 3 classes + 134 class abilities + 42 class packs + 3 mechanics + 3 summon templates + 10 tower base buffs, packages 45-49); Ranniag + packs 9 "
        "(package 40 P3: "
-       "the race packs; type Ready packs, source Ranniag); Ranniag + trainings 1; package 53: + the label Pathfinder 1e (OGL) and 2905 classic spells = 3391; package 54: + 9 metamagic feats = 3400; package 55: - the qualification sample + 23 core purchase trainings + the feat Gramotnost = 3423; package 56: + 9 OGL seed statuses + the rage example = 3433",
-       (["All sources", "Core", "Pathfinder 1e (OGL)", "Psionics (SRD 3.5, OGL)", "Godbound", "Ranniag"], "All types", 3760, 9, ["Ready packs", "Ranniag"], 1))(_filters)
+       "the race packs; type Ready packs, source Ranniag); Ranniag + trainings 1; package 53: + the label Pathfinder 1e (OGL) and 2905 classic spells = 3391; package 54: + 9 metamagic feats = 3400; package 55: - the qualification sample + 23 core purchase trainings + the feat Gramotnost = 3423; package 56: + 9 OGL seed statuses + the rage example = 3433; package 74: + 18 PF1e conditions = 3778 with the 327 of package 57",
+       (["All sources", "Core", "Pathfinder 1e (OGL)", "Psionics (SRD 3.5, OGL)", "Godbound", "Ranniag"], "All types", 3778, 9, ["Ready packs", "Ranniag"], 1))(_filters)
 
 def pick(p, eid):
     p.select([r.id for r in p.rows].index(eid))

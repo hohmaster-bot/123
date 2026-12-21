@@ -11,12 +11,12 @@ Walkthrough: `Wp_claude/tests/WALKTHROUGH_62.md`; buttons: `BUTTON_SWEEP_62.md`;
 - See PACKAGE74_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 74).
   The journal of the full window walkthrough: Wp_claude/tests/walkthrough/journal_check.py (not in run_all).
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
-- Open: 55; each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (the group
-  "нужно ответить до игры" is empty). Package 74: Q497-Q509 closed, new Q510, Q511.
+- Open: 56; each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (the group
+  "нужно ответить до игры" is empty). Package 74: Q497-Q509 closed, new Q510-Q512.
   Russian texts: TRANSLATION_TODO.md (0 missing keys; spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)
-1. The owner looks at the quick panel (ui_shots/quick_*), Q510, Q511; then design stage 3 (gallery) or 5.
+1. The owner looks at the quick panel (ui_shots/quick_*), Q510-Q512; then design stage 3 (gallery) or 5.
 2. A trial session with Klementin, the decision on v1.0. 3. After the release: the list «После выпуска» in ROADMAP.md.
 
 ## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, the P51 rows closed)

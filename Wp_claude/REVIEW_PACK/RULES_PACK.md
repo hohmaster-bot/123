@@ -3680,7 +3680,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | damage_per_pain | damage bonus per pain point (race rule) |
 | dex_loss_cells | AC cells losing Dex and dodge: cells added (value >= 0) or removed (value < 0) (package 24 B2) |
 | dex_loss_chance_pct | percent chance that the Dex loss is cancelled in a Dex-loss cell (package 24 B2) |
-| dr | damage reduction vs physical damage; Effect.note = the bypass text (narrative only); Effect.stacks: total = the largest non-stacking entry + all stacking entries |
+| dr | damage reduction vs physical damage; Effect.note = the bypass text: a physical type named in it goes through this entry (package 74), the rest is narrative; Effect.stacks: total = the largest non-stacking entry + all stacking entries |
 | exp_percent | experience received changed by this percent (-25 = a quarter less; package 36, rule switch) |
 | extra_hit_dice | one extra hit die per effect; the value is the HP of that die; it counts max(1, value + current Con mod) like every die |
 | fast_healing | fast healing: HP healed at every zero-initiative tick (package 55, RULES/resources.md Zero initiative phase) |

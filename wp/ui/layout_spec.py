@@ -108,6 +108,7 @@ class Plan(object):
         self.bp, self.squeeze, self.facts, self.spec, self.measure = bp, squeeze, facts, spec, measure
         self.s = sizes(squeeze, spec)
         self.rects, self.columns, self.switches = {}, [], []
+        self.free = {}                       # {block standing low: the empty rect above it}
         self.stats = self.state = ""
         self.top = self.s["menu"]              # the wireframe draws the menu bar too; the window has its own
 
@@ -197,6 +198,7 @@ class Plan(object):
         if not way:
             if self.spec["blocks"][node].get("low"):     # package 74: the free height stays above it
                 own = min(h, self.want(node, w))
+                self.free[node] = (x, y, w, h - own)
                 y, h = y + h - own, own
             self.rects[node] = (x, y, w, h)
             return
@@ -233,7 +235,7 @@ class Plan(object):
             at += kw + s["gap"]
         self.put(body, x, y, w, h)
         fits_w = self.min_w(body) <= w and self.head_min_w() <= w
-        return {"breakpoint": self.bp["id"], "squeeze": self.squeeze["id"], "rects": self.rects, "sizes": s,
+        return {"breakpoint": self.bp["id"], "squeeze": self.squeeze["id"], "rects": self.rects, "free": self.free, "sizes": s,
                 "columns": tuple(self.columns), "width": width, "height": height, "fold": tuple(self.squeeze["fold"]),
                 "stats": self.stats, "state": self.state, "switch": tuple(self.switches), "fits_w": fits_w,
                 "fits": fits_w and self.height(body, w) <= h,

@@ -68,4 +68,6 @@ ENTRIES = [
     # ------------------------------------------------------------ E: the long rest
     dict(id="p74-long-short", file="wp/commands/resource_cmds.py", old="REST_ENDS = (ef.SHORT_REST, ef.LONG_REST)", new="REST_ENDS = (ef.LONG_REST,)",
          suites=E + ("model/test_pkg72a.py",), rule="Q502: the long rest ends the statuses until a short rest"),
+    dict(id="p74-spell-links", file="Wp_claude/tools/build_spell_statuses.py", old=' and x["id"] in LINKED}', new="}",
+         suites=("model/test_pkg57b.py",), rule="D: the spell tool does not link the new conditions by itself (Q512)"),
 ]
