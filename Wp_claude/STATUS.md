@@ -1,22 +1,22 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: 5 (UI). Classic: RELEASE CANDIDATE (package 62), waiting for the owner's decision
-(the owner declares v1.0; nothing is called v1.0 before that). Lite not started.
-Last finished package: 74 (the quick access panel; HP by a click; a DR bypassed by the damage type; the basic conditions of
-PF1e; the answers Q497-Q509). Before it: 73, 72, 70 (there is no package 71 in the repository).
-Report: `Wp_claude/tests/PACKAGE74_REPORT.md`.
+(the owner declares v1.0; nothing is called v1.0 before that). Lite: part 1 done (package 75), part 2 = the page editor, more plates.
+Last finished package: 75 (design profiles by character; a cast and its status in one record; the bars; the time of the tests;
+LITE part 1). Before it: 74 (the quick panel), 73, 72, 70 (there is no package 71 in the repository).
+Report: `Wp_claude/tests/PACKAGE75_REPORT.md`. Lite for the player: `Wp_claude/LITE.md`.
 Walkthrough: `Wp_claude/tests/WALKTHROUGH_62.md`; buttons: `BUTTON_SWEEP_62.md`; owner questions: `QUESTIONS_RC.md`.
 
-## Tests (last run in package 74)
-- See PACKAGE74_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 74).
+## Tests (last run in package 75)
+- See PACKAGE75_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 75).
   The journal of the full window walkthrough: Wp_claude/tests/walkthrough/journal_check.py (not in run_all).
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
-- Open: 56; each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (the group
-  "нужно ответить до игры" is empty). Package 74: Q497-Q509 closed, new Q510-Q512.
+- Open: 57; each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (the group
+  "нужно ответить до игры" is empty). Package 75: Q510-Q512 closed, new Q513-Q516.
   Russian texts: TRANSLATION_TODO.md (0 missing keys; spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)
-1. The owner looks at the quick panel (ui_shots/quick_*), Q510-Q512; then design stage 3 (gallery) or 5.
+1. The owner tries Lite (LITE.md, ui_shots/lite_*), Q513, Q514; then Lite part 2 or design stage 3 (gallery).
 2. A trial session with Klementin, the decision on v1.0. 3. After the release: the list «После выпуска» in ROADMAP.md.
 
 ## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, the P51 rows closed)

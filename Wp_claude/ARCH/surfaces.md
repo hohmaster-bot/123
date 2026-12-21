@@ -18,25 +18,34 @@ Both modes have an edit mode; it works differently in each.
   columns and grid-snapped cells; free placement only in Lite. Adaptation to a small window never rewrites the saved
   layout (D31).
 
-## Lite (the overlay)
-- Frameless always-on-top panels on the desktop. Empty space is click-through.
-- Panels are user-chosen: chip groups, action buttons, log, mini-stats. Each has position, size, opacity.
-- Lock mode (clicks only) vs edit mode (drag/resize/choose panels).
-- Classic and Lite have different interfaces and different editors; no shared editor window.
-
-## Tray
-Switch mode (Classic <-> Lite), toggle Lite (overlay) edit mode, quit.
+## Lite (package 75, part 1; for the player: `Wp_claude/LITE.md`)
+- `wp/ui/lite_mode.py` LiteMode (one per main window, `lite_mode.of(win)`): enter / leave / toggle, fold, through, page, exit,
+  the global keys, the message about a taken key. D20: enter() puts the main window to sleep (`MainWindow.sleep`: hidden, its
+  blocks are not refreshed), leave() wakes it. Start in Lite: the app setting default_mode.
+- `wp/ui/lite_window.py` LiteWindow: ONE frameless, always-on-top, see-through window over the free area of the primary screen;
+  its mask = the union of the plates, so empty space belongs to the program underneath. A Plate = a block + (editor mode only) a
+  head to drag and a corner to resize; it sticks to the edge; dropped = the command lite_place.
+- `wp/ui/lite_blocks.py`: the plates ARE the blocks of the main window (subclasses that hide what Lite does not show): life,
+  fight, statuses, quick, bar, pill, and PageBlock = a tab page of the main window. So every action is the same command.
+- Sizes: `qss.lite_qss` + the "lite" rules of qss_template.json over the usual style; numbers in layout_spec.json "lite".
+- `wp/ui/overlay_win.py`: the Win32 part taken from the spike (tools/overlay_spike.py imports it now): RegisterHotKey, clicks
+  through, lifting a dialog over Lite, the tray picture. A quiet window (tests) registers nothing real (NoKeys).
+- `wp/ui/lite_tray.py` the icon and its menu; `wp/ui/lite_settings.py` Settings > «Лайт»; `wp/app/lite_data.py` the names for the UI.
+- Keys: the switch (Ctrl+Shift+W, an app hotkey) and the exit always; fold and clicks-through while Lite is on; the page keys
+  only while it is unfolded. Where a key is typed in the settings all of them wait.
+- Everything of Lite is in the lite profile, so in the design of the character (ARCH/settings.md "Design profiles").
+- Not yet (part 2): the page editor, more kinds of plates. Tests: ui/test_p75e.py, test_p75f.py; pictures ui_shots/lite_*.png.
 
 ## Panel contract
 - A panel type = id + factory + config schema, registered in a panel registry.
 - Reads state from core, emits commands only (D5). Re-renders on the core `changed` signal.
 - Panel types may be reused by both modes; placement and config are per mode.
 
-## UI profile (per user, not per character)
-Two independent blocks: `classic` and `lite` (Lite = the overlay: panels, positions per monitor, opacity, hotkeys), plus
-language (RU / EN, D4) and theme.
+## UI profile
+Package 75: the look (theme, sizes, `classic` and `lite`) is a design profile and every character has its own
+(ARCH/settings.md "Design profiles"); the language (RU / EN, D4) is one for the program.
 
-## Risks for the spike
+## Limits of the overlay
 - Exclusive-fullscreen games draw above any overlay; borderless/windowed are fine.
 - Multi-monitor and DPI scaling; positions must survive monitor changes.
 - Global hotkey needs Win32 `RegisterHotKey` (Qt has no built-in global hotkey).
@@ -174,6 +183,8 @@ language (RU / EN, D4) and theme.
 - Sizes only in the editor mode (owner, package 74): the edges and the gear of the quick panel, the layout editor, the pinned
   tab rows, the size fields of the settings (quick_cells, quick_columns, resource_size). Tables and dialog windows keep
   their own mouse sizes. Tests: ui/test_p74a.py, test_p74d.py; breaks/pkg74.py.
+- FlowLayout.addWidget shows a new widget at once when its parent is on the screen (package 75): Qt does it one event later, and
+  until then a rebuilt list measured as empty, so its block fell to one line.
 - A widget taken out of a layout: hide() BEFORE setParent(None): a queued "show" of the layout would make it a window.
 - `header_block.py`: portrait, name, `state_line.py` (ОТ, Боль, Мораль, Вес), the abilities (six / 3 + 3 / numbers), the
   experience, the button of the sheet. No room for the state line -> `bottom_strip.py` shows it, never both. A click:
@@ -183,7 +194,8 @@ language (RU / EN, D4) and theme.
   and Настройки. The old tabs «Бой» and «Отдых» are gone: the actions panel (`combat_tab.py`) is always there, Отдых is
   a page window (`page_window.py`) opened from the panel and the menu. Pages: PAGES of work_tabs; `tab_rows` pins rows.
 - `combat_tab.py`: as many squares as the pools of actions and reactions hold; «Прочее» = end of cycle, end of mission, rules.
-- `resources_block.py` + `resource_row.py`: flasks of the size in the settings (no auto-shrink, Q484); in the dark themes a
+- `resources_block.py` + `resource_row.py`: flasks of the size in the settings by group (package 75: HP 20, the others 14;
+  no auto-shrink, Q484); in the dark themes a
   marker of the flask's colour before a bold name and larger numbers (the light theme as before).
 - Statuses (package 72, replaces the rows of package 34): `wp/ui/status_list.py`: one box per running status in a flow; the
   filter by source kind + «Свои» + «Базовые» (a small window: one button with a list), «+ Статус», the switched off ones under one

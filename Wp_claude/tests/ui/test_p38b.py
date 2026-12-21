@@ -100,13 +100,17 @@ def _restart():
     s, w = started("restart")
     s.settings("note_add", target="favorites", text="Coin flip")
     s2 = Session(os.path.join(TMP, "restart", "characters"), os.path.join(TMP, "restart", "settings"))
-    s2.new("Hero2", Character())
+    s2.open("Hero")
     w2 = MainWindow(s2, quiet=True, system_dark=True)
     QAPP.processEvents()
-    return [(m.note["target"], m.toolTip()) for m in w2.note_marks]
+    back = [(m.note["target"], m.toolTip()) for m in w2.note_marks]
+    s2.new("Hero2", Character())
+    QAPP.processEvents()
+    return back, list(s2.profile("classic").get("notes", ()))
 
 
-S.case("restart", "decision 8: the note is back after a restart", [("favorites", "Coin flip")])(_restart)
+S.case("restart", "decision 8: the note is back after a restart; package 75: with its character, another one has its own notes",
+       ([("favorites", "Coin flip")], []))(_restart)
 
 
 def _shots():

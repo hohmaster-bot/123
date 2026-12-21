@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2631)
+## Лишние ключи (нигде не нужны) (2703)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -111,6 +111,9 @@
 - `attack.unarmed`
 - `attack.what.damage`
 - `attack.what.hit`
+- `bars.px`
+- `bars.thickness`
+- `bars.tip`
 - `btype.alchemical`
 - `btype.armor`
 - `btype.circumstance`
@@ -144,6 +147,7 @@
 - `cast.no_concentration`
 - `cast.penalty`
 - `cast.refused`
+- `cast.self_ask`
 - `cast.short`
 - `cast.slot`
 - `cast.spell_dc`
@@ -482,6 +486,27 @@
 - `defense_row.tip_state.resting`
 - `defense_row.tip_state.stabilized`
 - `defense_row.title`
+- `designs.button.choose`
+- `designs.button.copy`
+- `designs.button.delete`
+- `designs.button.load`
+- `designs.button.rename`
+- `designs.load_ask`
+- `designs.loaded`
+- `designs.name_ask`
+- `designs.nobody`
+- `designs.note`
+- `designs.row`
+- `designs.row_live`
+- `designs.saved`
+- `designs.tip.choose`
+- `designs.tip.copy`
+- `designs.tip.delete`
+- `designs.tip.load`
+- `designs.tip.rename`
+- `designs.title`
+- `designs.unused`
+- `designs.used`
 - `dialog.cancel`
 - `dialog.ok`
 - `drive.points`
@@ -1489,6 +1514,41 @@
 - `links.kind.trainings`
 - `links.none`
 - `links.not_backed`
+- `lite.act.editor`
+- `lite.act.exit`
+- `lite.act.fold`
+- `lite.act.full`
+- `lite.act.lite`
+- `lite.act.settings`
+- `lite.act.through`
+- `lite.act.unfold`
+- `lite.bar`
+- `lite.key.click_through_hotkey`
+- `lite.key.exit_hotkey`
+- `lite.key.show_hotkey`
+- `lite.key.toggle_mode`
+- `lite.menu`
+- `lite.no_page`
+- `lite.no_way_back`
+- `lite.set.add`
+- `lite.set.enter`
+- `lite.set.keys`
+- `lite.set.move_note`
+- `lite.set.no_key`
+- `lite.set.opacity`
+- `lite.set.pages`
+- `lite.set.pale`
+- `lite.set.plain`
+- `lite.set.remove`
+- `lite.set.reset`
+- `lite.set.scale`
+- `lite.set.taken`
+- `lite.state.folded`
+- `lite.state.full`
+- `lite.state.shown`
+- `lite.state.through`
+- `lite.taken`
+- `lite.through_on`
 - `load.heavy`
 - `load.light`
 - `load.limits`
@@ -1505,6 +1565,8 @@
 - `menu.character_sheet`
 - `menu.choices`
 - `menu.class_card`
+- `menu.design_load`
+- `menu.designs`
 - `menu.editor`
 - `menu.exit`
 - `menu.help`
@@ -1512,6 +1574,7 @@
 - `menu.hp_rolls`
 - `menu.language`
 - `menu.layout_editor`
+- `menu.lite`
 - `menu.new_character`
 - `menu.new_demo`
 - `menu.notes`
@@ -1801,6 +1864,8 @@
 - `settings_tab.density.compact`
 - `settings_tab.density.normal`
 - `settings_tab.density.roomy`
+- `settings_tab.designs`
+- `settings_tab.designs_button`
 - `settings_tab.dim`
 - `settings_tab.editor_mode`
 - `settings_tab.flask_height`
@@ -2050,13 +2115,17 @@
 - `status_add.after`
 - `status_add.after_ask`
 - `status_add.basic`
+- `status_add.cast`
 - `status_add.effect_add`
 - `status_add.effect_drop`
 - `status_add.effects`
 - `status_add.make`
 - `status_add.name`
 - `status_add.name_needed`
+- `status_add.not_known`
 - `status_add.nothing`
+- `status_add.only_effect`
+- `status_add.only_effect_tip`
 - `status_add.page.basic`
 - `status_add.page.catalog`
 - `status_add.page.new`
@@ -2511,6 +2580,8 @@
 - `tabs_page.spells.search`
 - `tabs_page.spells.source`
 - `tabs_page.spells.status`
+- `tabs_page.spells.status_more`
+- `tabs_page.spells.status_named`
 - `tabs_page.spells.summary`
 - `tabs_page.spells.summary_all`
 - `tabs_page.spells.to_self`
@@ -2636,6 +2707,7 @@
 - `warning.prof_over_level`
 - `warning.prof_spell_none_left`
 - `warning.rules_change`
+- `warning.spell_status_not_started`
 - `warning.stabilize_roll`
 - `xp.goal`
 - `xp.no_goal`

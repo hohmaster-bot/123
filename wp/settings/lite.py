@@ -50,7 +50,7 @@ def _check(kind, key):
 def _page(pages, pid):
     p = next((x for x in pages if x["id"] == pid), None)
     if p is None:
-        raise CommandError("no page %r" % (pid,), "unknown_id", values=(pid,))
+        raise CommandError("no page %r" % (pid,), "no_lite_page", values=(pid,))
     return p
 
 

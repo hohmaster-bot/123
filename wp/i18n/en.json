@@ -4000,5 +4000,6 @@
  "lite.set.taken": "Another program holds this key",
  "lite.set.plain": "This letter or digit cannot be typed in other programs while Lite is unfolded",
  "lite.set.pale": "With this opacity the text may be hard to read over a light or a dark background",
- "lite.set.move_note": "The panels of Lite are moved and resized in the editor mode"
+ "lite.set.move_note": "The panels of Lite are moved and resized in the editor mode",
+ "reason.no_lite_page": "No such Lite page: {values[0]}"
 }

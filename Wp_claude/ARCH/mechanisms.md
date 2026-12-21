@@ -266,7 +266,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   `resources_block.apply_edit(as_hit)`: a loss = take_hit of one untyped row, else adjust_value / set_value.
 - Tests: model/test_pkg73a, test_pkg73b, test_pkg73c, test_pkg74c, ui/test_p73, test_p73b, test_p74b, test_p74c;
   breaks/pkg73.py, pkg74.py.
-- Limits: Q510 (a bypass text with several types).
+- Limits: a bypass text with several types lets each named one through (Q510, closed).
 
 ## Triggers and reminders
 - What: a carrier (feat / race ability, item, active status, quirk not burned, injury) may hold triggers on an event

@@ -30,7 +30,7 @@ Summary: steps 32; PASS 32; FAIL 0. first run before the fixes: 29 steps, 17 PAS
 | C.1 | Rest tab: Короткий отдых (options), Применить | rest.md: +1 BP, the free heal | BP 1 -> 1; journal short_rest | PASS |
 | C.2 | Rest tab: Долгий отдых | rest.md: HP max, ability damage healed; stats.md: the drain stays; buffs.md: a status of N rounds stays until ticked or ended (the Fatigued aftermath -2 Str / Dex stays: Q444) | HP 4/4, Str 11 (damage 0), Dex 9 (drain 1); active statuses [] | PASS |
 | C.3 | Injuries tab: Взять травму, Травма вылечена, «Правила травм» | injuries.md: an injury for OT; healed; the rule document button | injuries 0 -> 1 -> 0; rule buttons ['Правила травм'] | PASS |
-| C.4 | Injuries tab: Истощение характеристик > Снять истощение 1 | owner 2026-12-14: Dex back to 10, no balance back | rows [('dex', 1, '20261221-093626-902', 'тень')]; Dex 10, drain 0 | PASS |
+| C.4 | Injuries tab: Истощение характеристик > Снять истощение 1 | owner 2026-12-14: Dex back to 10, no balance back | rows [('dex', 1, '20261221-180431-822', 'тень')]; Dex 10, drain 0 | PASS |
 | C.5 | combat tab: Конец цикла | narrative.md: attention +1 + level // 3 (level 1 -> +1) | attention 0 -> 1 | PASS |
 | C.6 | editor: XP; experience strip: Повысить уровень, roll 4 | progression.md: level 2, the HP roll 4 added, training gained | level 2, HP rolls (4, 4), training 200 | PASS |
 | C.6b | Spells tab (level 2): Daze > Metamagic > Extend | spells.md: cantrip +1 circle = 2 mana | level 2; menu ['Продлить заклинание (+1 круг)']; mana 8 -> 6; Круг 1 КС спасброска: 12 Мана -2, баланс -2, перегрузка +2 Баланса хватает: пров | PASS |
@@ -111,12 +111,12 @@ Summary: steps 80; works 74; partly 3; does not work / not reachable 3 (old sect
 | 5.3 | reminders panel: Kontrol' polya button | hover, click, click to 0 | yes | yes | - | wt_5_3.png | hover '«мгновенным действием начать свой первый раунд с четырьмя раундами перегрузки, к'; overload 4; cantrips 4 -> 3; at 0: «мгновенным действием начать свой первый раунд с четырьмя ра |
 | 5.4 | reminders panel | every active: a button with a hover | yes | 2 of 2 | yes |  | actives: drop_mark, field_control |
 | 6.1 | combat tab + resources buttons | Start combat, damage 1 (no type), balance damage 1 | yes | - | yes |  | before: HP 4, mana 7, balance 3, temp 0, pain 0; after damage: HP 4, mana 6, balance 3, temp 0, pain 0 (message 'Получен урон: 1'); after balance damage: HP 4, mana 6, balance 2, temp 0, pain 0; no 'pressure' control found in the window |
-| 6.2 | Catalog > Statuses Add; status Edit: dice 1d4; On; Zero initiative x3 | bleeding 1d4 ticks | yes | - | yes | wt_6_2.png | dice typed: True; after each zero initiative: HP 4, mana 5, balance 2, temp 0, pain 0 / HP 4, mana 2, balance 2, temp 0, pain 0 / HP 4, mana 0, balance 2, temp 0, pain 0; status bleeding; journal ['', 'Получен урон: 1', ''] |
-| 6.2b | HP tube editor | temp HP field 3 | yes | - | - |  | HP 4, mana 0, balance 2, temp 3, pain 0 |
-| 6.3 | combat tab | attack, reactions | partly | - | yes | wt_6_3.png | buttons on the combat tab: Закончить бой, Нулевая инициатива, Получить урон, Лечить, Отдых, Прочее ▾, −1, +1, Задать…, Безоружный +0, Рукопашный бой +0, 1, 2, 3, вернуть, 1, вернуть |
+| 6.2 | Catalog > Statuses Add; status Edit: dice 1d4; On; Zero initiative x3 | bleeding 1d4 ticks | yes | - | yes | wt_6_2.png | dice typed: True; after each zero initiative: HP 4, mana 2, balance 2, temp 0, pain 0 / HP 4, mana 0, balance 2, temp 0, pain 0 / HP 1, mana 0, balance 0, temp 0, pain 1; status bleeding; journal ['', 'Получен урон: 1', ''] |
+| 6.2b | HP tube editor | temp HP field 3 | yes | - | - |  | HP 1, mana 0, balance 0, temp 3, pain 1 |
+| 6.3 | combat tab | attack, reactions | partly | - | yes | wt_6_3.png | buttons on the combat tab: Закончить бой, Нулевая инициатива, Получить урон, Лечить, Отдых, Прочее ▾, −1, +1, Задать…, Безоружный −1, Рукопашный бой −1, 1, 2, 3, вернуть, 1, вернуть |
 | 6.4 | combat tab | End combat (Ranniag: the energy does not come back) | yes | - | - |  | energy max after the combat 3; comfort 0 |
 | 6.5 | combat tab | End of mission | yes | - | - |  | the button is shown |
-| 7.1 | Rest tab + the balance 'restore energy' button | short rest, restore energy (1 BP), long rest | partly | - | yes |  | energy (current, max): start (2, 3), short (2, 3), restore (2, 3) (BP 1 -> 0), long (4, 4) |
+| 7.1 | Rest tab + the balance 'restore energy' button | short rest, restore energy (1 BP), long rest | partly | - | yes |  | energy (current, max): start (0, 3), short (0, 3), restore (0, 3) (BP 1 -> 0), long (4, 4) |
 | 7.2 | Sheet editor (XP +1000) + experience strip Level up | XP, Level up, roll 3 | yes | - | - | wt_7_2.png | level 1 -> 2; training 975 -> 1175 (owner +200); message: Распределите новые очки драйвов / Вы получили 200 тренировки |
 | 7.3 | Training tab > Professionalism (2nd) | Buy -> pack 2 (the tower) | yes | - | - |  | paid (300, 'обучение −300'); tower ability True; base slots 8 -> 12 (owner +4); shown in the Training summary |
 | 7.4 | Catalog > Items Add 'Bashnya: Laboratoriya' | the tower bonus at the base takes slots | yes | - | - |  | added True; carried False (False = at the base); base used / max (core) (1, 12, False); shown in the window: True; a base item (no slot) stays at the base, the others move with the buttons of the tabs (package 69) |
@@ -126,7 +126,7 @@ Summary: steps 80; works 74; partly 3; does not work / not reachable 3 (old sect
 | 9.1 | Journal tab | Undo x3, Redo x3; read the lines | yes | - | yes | wt_9_1.png | undo button enabled True, redo enabled False; undo changed the state True; redo brought it back True; lines 103; differs after redo: [];  |
 | 10.1 | Drives tab (editor mode) | Add a drive (form), Up | yes | - | yes |  | drives before 0, after 1; the Add drive button enabled with no drives: True (Page.NEEDS_ROW disables every button of an empty table, the editor Add too) |
 | 10.2 | Narrative tab | add a quest, court, story, quirk | yes | - | yes |  | rows per kind [('quest', 1), ('court', 1), ('story', 1), ('quirk', 1)]; seeds ('zerna') are bought in Training (buy_seed); quirks from the catalog: no quirk kind in the catalog |
-| 10.3 | Injuries tab | Take an injury; heal it | yes | - | yes |  | at OT 0 the window says ['Не хватает ОТ: нужно 2, есть 0']; with OT 6: injuries 1, after the heal 0 |
+| 10.3 | Injuries tab | Take an injury; heal it | yes | - | yes |  | at OT 0 the window says ['Не хватает ОТ: нужно 2, есть 1']; with OT 6: injuries 1, after the heal 0 |
 | 10.4 | View > '!' notes | open the notes | yes | - | - |  | the menu opens the notes dialog (editor mode) |
 | 10.5 | - | summons windows | yes | - | - |  | not built yet (owner: not an error) |
 

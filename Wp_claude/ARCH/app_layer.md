@@ -18,7 +18,7 @@ The future Qt UI talks ONLY to `wp.app.session.Session`. It never imports wp.cor
 - Read cache (`wp/model/cache.py`): hot read functions are memoised by (function, arguments by identity, rule scope).
   The cache lives OUTSIDE the data (never in Character), every command clears it, `cache.disabled()` turns it off.
 - Performance budgets: `wp/app/data/perf_budgets.json`, checked by `tests/perf/test_perf.py` on the heavy character
-  (`tests/perf/heavy.py`); `tools/bench.py [--profile]` prints the timings.
+  (`tests/perf/heavy.py`); cached = not cached is a suite of its own (`tests/app/test_cache_equal.py`, package 75); `tools/bench.py [--profile]` prints the timings.
 - AC zones (`RULES/ac_zones.md` draft as data): `wp/rules_data/ac_zones.json`, `wp/core/ac_zones.py`,
   `wp/model/ac_zones_view.py`; the defense view carries the 8 cells.
 

@@ -18,9 +18,11 @@ max, group, i18n label and description ids). Code never lists setting keys by ha
 ## Layout profiles (per mode: classic, lite; many each, one active)
 - Classic profile: panels (id, visible, size, position / dock, tab order) and cells (id, source, kind number / bar /
   icon / text / button, label, size, grid or position, colour rules, click action, icon, visible).
-- Lite profile (the overlay, D20): elements (id, kind, source or action, position + monitor, size, visible, anchor,
-  snap grid, opacity) and profile-wide opacity, click-through with its own hotkey, always on top, show / hide hotkey,
-  lock layout, snap to grid, per-monitor scale.
+- Lite profile (package 75, `wp/settings/lite.py`): pages [{id, kind, key}] (kind = "combat" or a tab page), plates {plate id:
+  [x, y, w, h]} (h 0 = by the content; not there = layout_spec.json "lite"), scale 80-150, opacity 30-100 (absent = the theme's
+  overlay_opacity), show_hotkey, click_through_hotkey, exit_hotkey; elements stays for part 2. Commands lite_page_add / set /
+  remove (the last page stays), lite_place, lite_place_reset. A stored lite profile without pages is older than the mode and
+  gives way to the shipped one.
 - Commands: profile_create / duplicate / rename / delete / set_active / set / export / import; layout_add / edit /
   remove for panels, cells, elements.
 - A cell source is a reference resolved by the model (`wp/settings/layout.py`): resource:, ability:, status:, pool:,
@@ -30,6 +32,23 @@ max, group, i18n label and description ids). Code never lists setting keys by ha
   (wp/settings/notes.py Qt-free, settings commands note_add / note_edit / note_move / note_remove in
   wp/settings/note_cmds.py; target = a block id of the profile or tab:<tab id>; ids note_<n> made by the program);
   profile_reset keeps the notes; the window draws them (wp/ui/note_marks.py).
+
+## Design profiles (package 75, owner; closes Q511)
+- `wp/settings/designs.py`: a design = the app settings marked `"design": true` in the schema (theme, density, text, flask sizes
+  ...) + both layout profiles (blocks, tabs, strips, the size of the quick panel, all of Lite). Every character has its own;
+  opening a character (`Session` -> `designs.enter`) makes it live. The rule set (Механики) stays in the character file.
+- Stays with the character and is never copied: the cells of the quick panel, the "!" notes, the order of the pools.
+- AppSettings keeps `designs`, `design` (the live one), `owners` {character: {design, own}}, `owner`. The live design is the
+  usual values and profiles, so every reader and command works on them as before; its record has no content (one place only).
+- A character without a record gets a copy of what is live: so the one layout of the versions before became the profile of
+  every existing character, with a copy of the old cells too.
+- Commands: design_choose (share a profile), design_copy (keep one under a name), design_rename, design_delete (refused while a
+  character uses it), design_load (copy into the open character's; a shared one becomes its own first).
+- Window: View > «Профили дизайна...», «Загрузить профиль персонажа...», Settings > Внешний вид (`wp/ui/design_dialog.py`).
+- Not in a design: window and dialog sizes, language, program hotkeys, default_mode, quick buttons, images.
+- Thickness of the bars (B2): resource_size has six groups (`wp/app/bar_sizes.py`: hp, balance, spirit, mana, pool, account);
+  `wp/ui/bar_tools.py` over the resources, the editor mode only.
+- Tests: storage/test_pkg75a.py, ui/test_p75a.py, test_p75d.py; breaks/pkg75.py.
 
 ## Quick buttons
 - id, label, icon, action (a command id + params) or macro (a plain list of existing commands, run in order, all or

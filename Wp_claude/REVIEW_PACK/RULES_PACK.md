@@ -830,8 +830,19 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
   A spell learned by its name alone takes the status block of the catalog spell of that name.
 - «+ Статус»: a ready one (catalog, «Базовые», spells, own) or a new own one: name, picture, effects, the end, what starts
   after it (Aftermath).
+- A cast and its status are ONE record and one undo [OWNER, package 75]. A spell that can go to somebody else asks «На себя?»:
+  yes = the cost and the status, no = only the cost. A spell on oneself only (range "personal" or target "you") asks nothing;
+  range and target unknown = it asks.
+- «+ Статус», a status of a spell: «Произнести» = the cost of the spell and the status; «Только эффект» = the status, free. The
+  statuses of the character's own spells stand first, each with its effects.
+- The Spells tab names the status of a spell and its effects; a click there = «Только эффект». There are no macros [OWNER]: a
+  buff is a spell with its status. The basic conditions are not linked to the spells of the catalog by the program (Q512).
+- Assumptions of package 75: a cast whose status cannot start is still paid, with a warning; a cast while the status runs is
+  paid and gives it its rounds anew (Q515).
 - «Применить к себе» of a catalog spell (an enemy's spell on the character too): every status of its block with its real
   effects, a debuff included. A spell without a block gives a plain status with its name and N rounds.
+- Tests: Shield cast on oneself: mana -1 circle cost, its status is on, one undo takes both back; Mage Armor «не на себя»: only
+  the cost; «Только эффект»: the mana is untouched.
 - Tests: Doom applied to oneself for 5 rounds: attack, saves, skills -2; a cast Mage Armor -> its status is on, a cast Doom
   -> nothing new.
 
@@ -1482,7 +1493,7 @@ Mechanism: ARCH/mechanisms.md#hits-and-one-time-changes.
   piercing, slashing, bludgeoning; a part without a type gets no DR. An entry whose bypass text names one of these types
   ("DR 5/дробящее", also "bludgeoning" / "slashing" / "piercing") does not work on a part of THAT type; the other entries
   still count. Any other bypass text (silver, cold iron, magic, "-") changes nothing. The total on the sheet stays the one
-  nobody bypasses. Several types named: each of them goes through (Q510, assumption); a part with two types goes through
+  nobody bypasses. Several types named: each of them goes through [OWNER, package 75, Q510]; a part with two types goes through
   when one of them is named. The flat resistance to the type still works. The damage window names, before the hit, the DR
   that worked and every ignored one with its reason.
   Tests: DR 5/bludgeoning: 12 bludgeoning -> 12, 12 slashing -> 7, 12 without a type -> 12.

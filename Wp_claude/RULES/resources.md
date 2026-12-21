@@ -82,7 +82,7 @@ Mechanism: ARCH/mechanisms.md#hits-and-one-time-changes.
   piercing, slashing, bludgeoning; a part without a type gets no DR. An entry whose bypass text names one of these types
   ("DR 5/дробящее", also "bludgeoning" / "slashing" / "piercing") does not work on a part of THAT type; the other entries
   still count. Any other bypass text (silver, cold iron, magic, "-") changes nothing. The total on the sheet stays the one
-  nobody bypasses. Several types named: each of them goes through (Q510, assumption); a part with two types goes through
+  nobody bypasses. Several types named: each of them goes through [OWNER, package 75, Q510]; a part with two types goes through
   when one of them is named. The flat resistance to the type still works. The damage window names, before the hit, the DR
   that worked and every ignored one with its reason.
   Tests: DR 5/bludgeoning: 12 bludgeoning -> 12, 12 slashing -> 7, 12 without a type -> 12.
