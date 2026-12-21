@@ -80,6 +80,7 @@ class BottomStrip(Block):
             self.flow.takeAt(0)
         for w in st_old:
             w.hide()
+            w.hide()
             w.setParent(None)
             w.deleteLater()
         self.cells = {}

@@ -134,7 +134,8 @@ class Board(QWidget):
             self.parts[sid] = b
             b.setParent(self)
         found = {spec_id.get(k, k): v for k, v in lp.changes([i for i in items if i["panel"] not in HEAD], shipped).items()}
-        home = {spec_id[i["id"]]: (i.get("dock"), lp._y(i)) for i in shipped if i["id"] in spec_id}
+        home = {spec_id[i["id"]]: (i.get("dock"), self.spec["blocks"][spec_id[i["id"]]].get("home_y", lp._y(i)))
+                for i in shipped if i["id"] in spec_id}
         self.sizes = {k: v["size"] for k, v in found.items() if v.get("size")}
         self.bodies = {bp["id"]: lp.tree(bp["body"], found, home) for bp in self.spec["breakpoints"]}
         self.header.setVisible(any(h in self.blocks for h in HEAD))
@@ -160,6 +161,8 @@ class Board(QWidget):
             if b is not self.hint:
                 b.set_gap(min(gap, self.gap))
                 b.set_fold(frozenset(step["fold"]), bool(step.get("one_row")))
+                if hasattr(b, "set_cell"):     # package 74: the cells of the quick panel, 48 or 40 px
+                    b.set_cell(step["quick"])
 
     def _plans(self, width, height, first):
         """Every plan worth a try, the best first: (level, breakpoint, plan)."""

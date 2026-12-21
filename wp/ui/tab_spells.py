@@ -17,10 +17,10 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QHBoxLayout
                                QPushButton, QVBoxLayout, QWidget)
 
 from wp.app import spell_data as sd
-from wp.app import spell_self
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import run_action as act
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import Page
 from wp.ui.flow_layout import fill_width, fit_columns
@@ -337,35 +337,9 @@ class SpellsPage(Page):
         return menu
 
     def cast(self, spid="", circle=0, metamagic="", up=None):
-        """Cast through the core (one command: journal, undo); the result shows the core numbers and the warnings.
-        Package 54: metamagic = a metamagic feat (the raised circle and cost); not enough mana = refused."""
-        win, tr, s = self.block.win, self._tr, self.session
-        o = self.last = ui_data.cast_offer(s, spid=spid, circle=circle, metamagic=metamagic, metamagic_up=up)
-        params = {"spid": spid} if spid else {"circle": int(circle)}
-        if metamagic:
-            params.update(metamagic=metamagic, metamagic_up=up)
-        r = self.run("cast_spell", **params)
-        if r is None or not r.ok or win is None:
-            return r
-        name = o["name"] or tr("tabs_page.spells.cantrip_name")
-        lines = tl.cast_lines(tr, o) + [tr("warning." + w) for w in dict(r.info).get("warnings", ())
-                                        if isinstance(w, str)]
-        win.info(tr("cast.title", name=name), NEWLINE.join(lines))
-        failed = False
-        if o.get("failure_applies") and o.get("failure_pct"):
-            failed = win.ask(tr("cast.failure_ask", pct=o["failure_pct"]))
-            r2 = self.run("resolve_spell_failure", failed=bool(failed))
-            if r2 is not None and r2.ok and failed:
-                win.info(tr("cast.title", name=name), tr("cast.failed." + o["failure_mode"]))
-        if not failed:
-            self.start_statuses(spid)
+        """Cast through the core (run_action.cast: one command, the numbers, the warnings, the buffs of the spell)."""
+        self.last, r = act.cast(self.block.win, self.session, self._tr, self.run, spid, circle, metamagic, up)
         return r
-
-    def start_statuses(self, spid):
-        """Package 72 C (owner): the buffs of the spell start by themselves when it is cast (a debuff is on the enemies: the
-        button "Statuses" of the row)."""
-        sp = next((x for x in self.session.character.spells if x.spid == spid), None)
-        return [self.run("spell_status", spid=spid, index=i) for i in spell_self.on_cast(sp)]
 
 
 class CircleDialog(QDialog):

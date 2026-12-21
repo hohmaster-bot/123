@@ -285,6 +285,7 @@ class DamageWindow(SizedDialog, QDialog):
         for key in [k for k in self.checks if k not in have]:
             box = self.checks.pop(key)
             box.hide()
+            box.hide()
             box.setParent(None)
             box.deleteLater()
         for key, value in have.items():

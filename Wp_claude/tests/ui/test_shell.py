@@ -82,11 +82,11 @@ def _regions():
 
 S.case("s-columns", "package 70 E (UI/WIREFRAMES.md): the header holds the character and the experience; the resources on the left, "
        "the tabs on top of the right column, the AC (and the parameters) between them; the actions: under the tabs at 1366, in "
-       "the middle at 1024 and 1920; the AC and the parameters share one place at 1024; the demo has nothing to remind and no favourites: no such blocks",
+       "the middle at 1024 and 1920; the AC and the parameters share one place at 1024; package 74: the quick panel is the last one of the centre column; the demo has nothing to remind and no favourites: no such blocks",
        (["experience_strip", "identity"],
         [(("resources",), ("ac", "statuses", "actions"), ("tabs", "quick")),
          (("resources",), ("ac", "params", "statuses", "quick"), ("tabs", "actions")),
-         (("resources",), ("ac", "params", "statuses", "quick", "actions"), ("tabs",))]))(_regions)
+         (("resources",), ("ac", "params", "statuses", "actions", "quick"), ("tabs",))]))(_regions)
 
 
 def _sizes():
@@ -142,7 +142,7 @@ def _command():
 S.case("s-command", "D25: level_up through the Session -> Level 3 (topics all: every block re-reads); "
        "add_experience 50 (topics training, sheet, log) refreshes only the blocks reading them (pkg 34: the combat block reads sheet too; package 70: the tabs block holds the pages); 1450 - 1000 + 50 = "
        "500 of 1000 = 50 %",
-       (True, "Level 3", True, ["bottom_strip", "combat", "experience_strip", "identity", "parameters", "tabs"], 50))(_command)
+       (True, "Level 3", True, ["bottom_strip", "combat", "experience_strip", "identity", "parameters", "quick_access", "tabs"], 50))(_command)
 
 
 # ---------------------------------------------------------------- theme, language, scale (live)

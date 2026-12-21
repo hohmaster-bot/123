@@ -44,7 +44,6 @@ SETTINGS_TOPICS = ("settings",)        # what subscribers get after an app setti
 ANY_TOPIC_VIEWS = ("sources", "links")   # re-read on ANY non-empty topics (sources: package 34; links: 37)
 EDITOR_TOPICS = ("editor",)
 REMINDER_TOPIC = "reminders"           # one-shot reminders added / dismissed (package 34)
-RESOURCE_GROUP = "resource:"           # quick buttons shown under a resource (package 33), not in the grid            # the editor mode switched (package 34)
 EDITOR_NEEDED = "editor_mode_needed"   # refusal of an editor-only command outside the editor mode
 
 
@@ -112,13 +111,9 @@ class Session(object):
             fn((REMINDER_TOPIC,))
 
     def quick_view(self, mode="classic"):
-        """The quick-access grid (package 34): {"cells", "columns", "buttons": ((id, label, cost_actions), ...)} =
-        the profile fields quick_cells / quick_columns and the app quick buttons without a resource group, by order."""
-        prof = self.profile(mode)
-        bs = sorted((b for b in self.app.quick_buttons if not str(b.get("group") or "").startswith(RESOURCE_GROUP)),
-                    key=lambda b: (int(b.get("order") or 0), b["id"]))
-        return {"cells": int(prof.get("quick_cells") or 0), "columns": int(prof.get("quick_columns") or 0),
-                "buttons": tuple((b["id"], b.get("label") or b["id"], int(b.get("cost_actions") or 0)) for b in bs)}
+        """The quick panel (packages 34, 74; wp/app/quick_cells.py): {"cells", "columns", "rows", "layout", "buttons"}."""
+        from wp.app import quick_cells
+        return quick_cells.view(self, mode)
 
     def set_editor_mode(self, on):
         """The editor mode on / off (package 34): the subscribers get the topic "editor"."""

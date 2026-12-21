@@ -151,6 +151,7 @@ class CombatBlock(Block):
             self.top.removeWidget(g)
             _clear(g.row)
             g.hide()
+            g.hide()
             g.setParent(None)
             g.deleteLater()
         out, groups = [], [Group()]

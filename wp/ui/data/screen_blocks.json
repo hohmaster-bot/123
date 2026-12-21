@@ -41,11 +41,6 @@
   "working": "value",
   "reference": "muted"
  },
- "quick": {
-  "default": 8,
-  "lo": 4,
-  "hi": 16
- },
  "bottom_strip": [
   "ot",
   "pain",

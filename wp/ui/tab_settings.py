@@ -15,6 +15,7 @@ from PySide6.QtGui import QFontDatabase
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QLineEdit,
                                QListWidget, QPushButton, QScrollArea, QSlider, QSpinBox, QStackedWidget, QVBoxLayout, QWidget)
 
+from wp.app import quick_cells as qc
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
@@ -31,6 +32,7 @@ DENSITIES = ("compact", "normal", "roomy")
 SYSTEM = "system:follow"               # the theme list entry "As in the system" (not a theme id)
 FLASKS = ("hp", "balance", "spirit", "mana", "pool")
 W, H = range(2)
+SIZES = ("quick_cells", "quick_columns", "resource_size")      # locked outside the editor mode (package 74)
 PERCENT = 100
 SECTIONS = (
     ("look", ("theme", "density", "text_size", "ui_scale", "background")),
@@ -99,8 +101,8 @@ class SettingsPage(QWidget):
         w["backups_folder"].editingFinished.connect(self._folder)
         w["autosave"] = self._check(lambda on: self.set("autosave", on))    # package 51 (owner Q379)
         w["journal_mode"] = self._combo(JOURNAL_MODES, lambda v: self.set("journal_mode", v))
-        w["quick_cells"] = self._spin(_field_range("quick_cells"), lambda v: self.profile(quick_cells=v))
-        w["quick_columns"] = self._spin(_field_range("quick_columns"), lambda v: self.profile(quick_columns=v))
+        w["quick_cells"] = self._spin(_field_range("quick_cells"), lambda v: self._quick(cells=v))
+        w["quick_columns"] = self._spin(_field_range("quick_columns"), lambda v: self._quick(columns=v))
         w["editor_mode"] = self._check(self.editor)
         w["rule_constants"] = self._button(self.open_rules)               # package 41 P4 (editor mode)
 
@@ -222,6 +224,21 @@ class SettingsPage(QWidget):
     def profile(self, **fields):
         return self.run("profile_set", mode=CLASSIC, pid=self.session.profile(CLASSIC).get("id"), **fields)
 
+    def _quick(self, **size):
+        """The size of the quick panel (package 74: the same way as its gear, wp/app/quick_cells.py)."""
+        now = qc.view(self.session)
+        if self._busy or all(now[k] == v for k, v in size.items()):
+            return None
+        got = dict({k: now[k] for k in ("cells", "columns")}, **size)
+        return self.profile(**qc.size_fields(self.session, got["cells"], got["columns"]))
+
+    def _lock_sizes(self, editing):
+        """Package 74 (owner): the size of any part of the window changes only in the editor mode."""
+        tip = "" if editing else self._tr("tip.size_editor")
+        for key in SIZES:
+            self.w[key].setEnabled(editing)
+            self.w[key].setToolTip(tip)
+
     def choose_theme(self, tid):
         if tid == SYSTEM:
             return self.set("theme_follow_system", True)
@@ -327,9 +344,10 @@ class SettingsPage(QWidget):
             self.size_value.setText(str(int(s.setting("font_size"))))
             for (kind, axis), spin in self.flasks.items():
                 spin.setValue(int(dict(s.setting("resource_size"))[kind][axis]))
-            prof = s.profile(CLASSIC)
-            for key in ("quick_cells", "quick_columns"):
-                w[key].setValue(int(prof.get(key) or 0))
+            quick = qc.view(s)
+            for key in ("cells", "columns"):
+                w["quick_" + key].setValue(quick[key])
+            self._lock_sizes(bool(s.editor_mode))
             w["editor_mode"].setChecked(bool(s.editor_mode))
             editing = bool(s.editor_mode) and s.character is not None       # package 41 (owner decision 2)
             w["rule_constants"].setVisible(editing)

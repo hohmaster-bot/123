@@ -1,0 +1,98 @@
+"""What a press on a filled cell of the quick panel does (package 74): press(panel, i, cell) by the kind of the cell. No
+mechanics here: every kind goes the way its page or block goes (run_action.py, the resources block, Session.run_quick)."""
+from wp.app import quick_cells as qc
+from wp.ui import run_action as act
+
+RESOURCES, HP, BALANCE = "resources", "hp", "balance"
+WEAR = ("unequip", "equip", "hands")
+
+
+def press(panel, i, cell):
+    if panel.session.character is None and cell["kind"] != qc.COMMAND:
+        return None
+    return PRESS[cell["kind"]](panel, i, cell)
+
+
+def gone(panel):
+    return panel.host.say(panel.tr("quick.gone"))
+
+
+def _command(panel, _i, cell):
+    c, host, s = qc.COMMANDS.get(cell["id"]), panel.host, panel.session
+    if c is None:
+        return gone(panel)
+    how = c["how"]
+    if how == "session":
+        return host.show_result(getattr(s, c["command"])())
+    if how == "run":
+        return host.run(c["command"], **c.get("params", {}))
+    if s.character is None:
+        return None
+    if how == "combat":
+        return host.run("end_combat" if s.view("combat")["in_combat"] else "start_combat")
+    if how == "page":
+        from wp.ui import page_window, sheet_window
+        return sheet_window.open_sheet(host.win) if c["page"] == "sheet" else page_window.open_page(host.win, c["page"])
+    block = host.win.blocks.get(RESOURCES)     # the damage window and the small dialogs belong to that block
+    if block is None:
+        return host.say(panel.tr("quick.needs_resources"))
+    return block.press(BALANCE if how == BALANCE else HP, cell["id"])
+
+
+def _macro(panel, _i, cell):
+    return panel.host.show_result(panel.session.run_quick(cell["id"]))
+
+
+def _status(panel, _i, cell):
+    host = panel.host
+    st = qc.find_status(panel.session, cell["id"])
+    if st is not None:
+        return act.switch_status(host.win, host.run, st.sid, st.name, st.active, st.duration, st.full_ticks)
+    got = None if cell["id"].startswith(qc.SID) else qc.status_entry(panel.session, cell["id"])
+    return gone(panel) if got is None else act.put_on(host.win, host.run, *got)
+
+
+def _spell(panel, _i, cell):
+    if not qc.knows(panel.session, cell["id"]):
+        return gone(panel)
+    return act.cast(panel.host.win, panel.session, panel.tr, panel.host.run, cell["id"])[1]
+
+
+def _ability(panel, _i, cell):
+    got, host = qc.ability(panel.session, cell["id"]), panel.host
+    if got is None:
+        return gone(panel)
+    f, a, st = got
+    if a is not None:
+        r, text = act.use_active(host.win, host.run, f.fid, a.aid, qc.active_hover(panel.session, f, a), a.name)
+        if text:
+            host.say(text)
+        return r
+    if st is not None:
+        return act.switch_status(host.win, host.run, st.sid, st.name, st.active, st.duration, st.full_ticks)
+    return host.run("spend_charge", owner_kind=qc.FEAT, owner_id=f.fid)
+
+
+def _item(panel, i, cell):
+    """Use it; what is not used: switch it on / off, wear it / take it in the hands or off; a plain thing: its hint."""
+    it, host = qc.item(panel.session, cell["id"]), panel.host
+    if it is None:
+        return gone(panel)
+    fit = act.item_keys(panel.session, it)
+    if "use" in fit:
+        return act.use_item(host.run, it)
+    if "activate" in fit:
+        r, line = act.activate_item(host.win, panel.tr, host.run, it)
+        if line:
+            host.say(line)
+        return r
+    key = next((k for k in WEAR if k in fit), None)
+    return panel.show_hint(i) if key is None else act.wear_item(panel.session, host.run, it, key)
+
+
+def _number(panel, i, _cell):
+    return panel.show_hint(i)
+
+
+PRESS = {qc.COMMAND: _command, qc.MACRO: _macro, qc.STATUS: _status, qc.SPELL: _spell, qc.ABILITY: _ability,
+         qc.ITEM: _item, qc.SKILL: _number, qc.BONUS: _number}

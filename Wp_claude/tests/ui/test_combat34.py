@@ -136,11 +136,11 @@ def _quick():
     c.cells[0].click()
     mana = s.view("resources")["mana"]["current"]
     w.session_settings("profile_set", mode="classic", pid="default", quick_cells=12)
-    return n8, c.cells[0].text(), mana, len(c.cells), c.columns
+    return n8, c.cells[0].state.name, mana, len(c.cells), c.panel.data["columns"]
 
 
-S.case("c-quick", "UI_WISHES 9: 8 cells by default (4 columns); Drink runs (mana 5 + 1 = 6); quick_cells 12 -> 12",
-       (8, "Drink", 6, 12, 4))(_quick)
+S.case("c-quick", "UI_WISHES 9, package 74: 8 cells in one row by default; the old quick button Drink stands in the first cell and runs "
+       "(mana 5 + 1 = 6); quick_cells 12 -> 12", (8, "Drink", 6, 12, 8))(_quick)
 
 
 def _tabs():

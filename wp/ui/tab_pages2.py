@@ -108,6 +108,7 @@ class FeatsPage(Page):
             w = self.extra.takeAt(0).widget()
             if w is not None:
                 w.hide()
+                w.hide()
                 w.setParent(None)
                 w.deleteLater()
         self.condition_boxes = {}

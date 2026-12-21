@@ -164,6 +164,7 @@ class Row(QWidget):
         if [b.text() for b in self.action_widgets] != names:
             for b in self.action_widgets:
                 b.hide()
+                b.hide()
                 b.setParent(None)
                 b.deleteLater()
             self.action_widgets = [ab.small_button(self, n, lambda i=i: self._act(pid, i)) for i, n in enumerate(names)]

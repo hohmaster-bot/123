@@ -278,6 +278,19 @@ class Sweep(object):
         self.items()
         self.statuses()
         self.damage()
+        self.quick()
+
+    def quick(self):
+        """Package 74: the chooser of an empty cell of the quick panel and the menu of a filled one."""
+        panel = self.win.blocks["quick_access"].panel
+        before = set(tops())
+        panel.open_chooser(len(panel.data["layout"]) - 1)
+        pump(1)
+        self.opened(before, "block:quick_access", DEPTH)
+        panel.put(0, {"kind": "command", "id": "rest"})
+        panel.open_menu(0)
+        self.scan_menu(panel.menu, "popup:quick")
+        self.win.character_changed()
 
     def damage(self):
         """Package 73: the complex form of the damage window, with the gear open and a reduction in it."""

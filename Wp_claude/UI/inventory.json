@@ -553,16 +553,28 @@
    "note": "Щелчок открывает источники"
   },
   {
-   "id": "block:quick_access/QuickBlock.cells.*",
+   "id": "block:quick_access/QuickBlock.gear",
    "area": "block:quick_access",
-   "label": "quick",
+   "label": "Размер...",
    "kind": "button",
    "owner": "QuickBlock",
    "file": "wp/ui/quick_block.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Размер панели: только в режиме редактора (пакет 74, 10.4)"
+  },
+  {
+   "id": "block:quick_access/QuickPanel.cells.*",
+   "area": "block:quick_access",
+   "label": "quick (макрос)",
+   "kind": "button",
+   "owner": "QuickPanel",
+   "file": "wp/ui/quick_panel.py",
    "frequency": "combat",
    "target": "quick",
    "duplicate": "",
-   "note": "Клетка игрока; назначает её пока только запись кнопки (этап 5)"
+   "note": "Ячейка игрока: щелчок выполняет, по пустой – выбор (пакет 74, 10.4)"
   },
   {
    "id": "block:reminders/RemindersBlock.head",
@@ -2041,6 +2053,54 @@
    "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
   },
   {
+   "id": "popup:quick/Изменить...",
+   "area": "popup:quick",
+   "label": "Изменить...",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Меню ячейки: изменить, картинка, переместить, очистить (пакет 74)"
+  },
+  {
+   "id": "popup:quick/Картинка...",
+   "area": "popup:quick",
+   "label": "Картинка...",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Меню ячейки: изменить, картинка, переместить, очистить (пакет 74)"
+  },
+  {
+   "id": "popup:quick/Очистить",
+   "area": "popup:quick",
+   "label": "Очистить",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Меню ячейки: изменить, картинка, переместить, очистить (пакет 74)"
+  },
+  {
+   "id": "popup:quick/Переместить",
+   "area": "popup:quick",
+   "label": "Переместить",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Меню ячейки: изменить, картинка, переместить, очистить (пакет 74)"
+  },
+  {
    "id": "popup:resources/Выше",
    "area": "popup:resources",
    "label": "Выше",
@@ -2497,6 +2557,66 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/quick_panel.py:set_picture:ask_path",
+   "area": "question",
+   "label": "Картинка...",
+   "kind": "ask_path",
+   "owner": "set_picture",
+   "file": "wp/ui/quick_panel.py",
+   "frequency": "rare",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
+  },
+  {
+   "id": "question/wp/ui/run_action.py:activate_item:ask",
+   "area": "question",
+   "label": "Активировать «{name}» на день? (Нет = на декаду)",
+   "kind": "ask",
+   "owner": "activate_item",
+   "file": "wp/ui/run_action.py",
+   "frequency": "rare",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
+  },
+  {
+   "id": "question/wp/ui/run_action.py:cast:ask",
+   "area": "question",
+   "label": "Шанс провала {pct} %. Ваш бросок — провал?",
+   "kind": "ask",
+   "owner": "cast",
+   "file": "wp/ui/run_action.py",
+   "frequency": "rare",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
+  },
+  {
+   "id": "question/wp/ui/run_action.py:cast:info",
+   "area": "question",
+   "label": "Произнесено: {name}",
+   "kind": "info",
+   "owner": "cast",
+   "file": "wp/ui/run_action.py",
+   "frequency": "rare",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
+  },
+  {
+   "id": "question/wp/ui/run_action.py:use_active:ask_int",
+   "area": "question",
+   "label": "",
+   "kind": "ask_int",
+   "owner": "use_active",
+   "file": "wp/ui/run_action.py",
+   "frequency": "rare",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
+  },
+  {
    "id": "question/wp/ui/spell_status_ui.py:timer:ask_int",
    "area": "question",
    "label": "Статусы",
@@ -2539,18 +2659,6 @@
    "kind": "ask_path",
    "owner": "set_picture",
    "file": "wp/ui/status_add.py",
-   "frequency": "rare",
-   "target": "statuses",
-   "duplicate": "",
-   "note": "Вопрос программы"
-  },
-  {
-   "id": "question/wp/ui/status_blocks.py:press_active:ask_int",
-   "area": "question",
-   "label": "",
-   "kind": "ask_int",
-   "owner": "press_active",
-   "file": "wp/ui/status_blocks.py",
    "frequency": "rare",
    "target": "statuses",
    "duplicate": "",
@@ -2701,18 +2809,6 @@
    "note": "Вопрос программы"
   },
   {
-   "id": "question/wp/ui/tab_gear.py:activate:ask",
-   "area": "question",
-   "label": "Активировать «{name}» на день? (Нет = на декаду)",
-   "kind": "ask",
-   "owner": "activate",
-   "file": "wp/ui/tab_gear.py",
-   "frequency": "rare",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Вопрос программы"
-  },
-  {
    "id": "question/wp/ui/tab_gear.py:item_act:ask",
    "area": "question",
    "label": "Выбросить «{name}»? Отменить можно в Журнале.",
@@ -2733,30 +2829,6 @@
    "file": "wp/ui/tab_pages.py",
    "frequency": "rare",
    "target": "more",
-   "duplicate": "",
-   "note": "Вопрос программы"
-  },
-  {
-   "id": "question/wp/ui/tab_spells.py:cast:ask",
-   "area": "question",
-   "label": "Шанс провала {pct} %. Ваш бросок — провал?",
-   "kind": "ask",
-   "owner": "cast",
-   "file": "wp/ui/tab_spells.py",
-   "frequency": "rare",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Вопрос программы"
-  },
-  {
-   "id": "question/wp/ui/tab_spells.py:cast:info",
-   "area": "question",
-   "label": "Произнесено: {name}",
-   "kind": "info",
-   "owner": "cast",
-   "file": "wp/ui/tab_spells.py",
-   "frequency": "rare",
-   "target": "tabs",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -5617,6 +5689,18 @@
    "note": "Исправление числа щелчком по колбе"
   },
   {
+   "id": "window:EditPopup/EditPopup.plain",
+   "area": "window:EditPopup",
+   "label": "Не начислять ОТ",
+   "kind": "check",
+   "owner": "EditPopup",
+   "file": "wp/ui/dialogs.py",
+   "frequency": "rare",
+   "target": "resources",
+   "duplicate": "adjust",
+   "note": "Исправление числа щелчком по колбе"
+  },
+  {
    "id": "window:EditPopup/EditPopup.temp",
    "area": "window:EditPopup",
    "label": "Временные ХП",
@@ -8305,6 +8389,150 @@
    "note": "Вкладка «Тренировка»"
   },
   {
+   "id": "window:QuickChooser/QuickChooser.cancel",
+   "area": "window:QuickChooser",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.kinds.ability",
+   "area": "window:QuickChooser",
+   "label": "Способности",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.kinds.bonus",
+   "area": "window:QuickChooser",
+   "label": "Базовые бонусы",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.kinds.command",
+   "area": "window:QuickChooser",
+   "label": "Команды",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.kinds.item",
+   "area": "window:QuickChooser",
+   "label": "Предметы",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.kinds.macro",
+   "area": "window:QuickChooser",
+   "label": "Макросы",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.kinds.skill",
+   "area": "window:QuickChooser",
+   "label": "Навыки",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.kinds.spell",
+   "area": "window:QuickChooser",
+   "label": "Заклинания",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.kinds.status",
+   "area": "window:QuickChooser",
+   "label": "Статусы",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.list",
+   "area": "window:QuickChooser",
+   "label": "",
+   "kind": "table",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.ok",
+   "area": "window:QuickChooser",
+   "label": "В ячейку",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.search",
+   "area": "window:QuickChooser",
+   "label": "Поиск по названию",
+   "kind": "text",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
    "id": "window:QuickItemDialog/QuickItemDialog.button[ОК]",
    "area": "window:QuickItemDialog",
    "label": "ОК",
@@ -8639,6 +8867,54 @@
    "target": "actions",
    "duplicate": "",
    "note": "Короткий отдых"
+  },
+  {
+   "id": "window:SizeDialog/SizeDialog.button[ОК]",
+   "area": "window:SizeDialog",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "SizeDialog",
+   "file": "wp/ui/quick_panel.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Число ячеек и рядов, только в режиме редактора (пакет 74)"
+  },
+  {
+   "id": "window:SizeDialog/SizeDialog.button[Отмена]",
+   "area": "window:SizeDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "SizeDialog",
+   "file": "wp/ui/quick_panel.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Число ячеек и рядов, только в режиме редактора (пакет 74)"
+  },
+  {
+   "id": "window:SizeDialog/SizeDialog.count",
+   "area": "window:SizeDialog",
+   "label": "Ячеек",
+   "kind": "number",
+   "owner": "SizeDialog",
+   "file": "wp/ui/quick_panel.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Число ячеек и рядов, только в режиме редактора (пакет 74)"
+  },
+  {
+   "id": "window:SizeDialog/SizeDialog.number[Рядов]",
+   "area": "window:SizeDialog",
+   "label": "Рядов",
+   "kind": "number",
+   "owner": "SizeDialog",
+   "file": "wp/ui/quick_panel.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Число ячеек и рядов, только в режиме редактора (пакет 74)"
   },
   {
    "id": "window:SourcesDialog/SourcesDialog.add_button",
@@ -9089,7 +9365,7 @@
   {
    "id": "activate_item",
    "files": [
-    "wp/ui/tab_gear.py"
+    "wp/ui/run_action.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -9098,7 +9374,7 @@
   {
    "id": "activate_status",
    "files": [
-    "wp/ui/status_list.py",
+    "wp/ui/run_action.py",
     "wp/ui/status_window.py",
     "wp/ui/tab_class.py"
    ],
@@ -9260,6 +9536,7 @@
   {
    "id": "apply_status",
    "files": [
+    "wp/ui/run_action.py",
     "wp/ui/status_add.py",
     "wp/ui/status_window.py"
    ],
@@ -9461,7 +9738,7 @@
   {
    "id": "cast_spell",
    "files": [
-    "wp/ui/tab_spells.py",
+    "wp/ui/run_action.py",
     "wp/app/spell_self.py",
     "wp/app/ui_data.py"
    ],
@@ -9575,7 +9852,7 @@
   {
    "id": "deactivate_item",
    "files": [
-    "wp/ui/tab_gear.py"
+    "wp/ui/run_action.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -9655,7 +9932,7 @@
   {
    "id": "edit_entry",
    "files": [
-    "wp/ui/status_list.py",
+    "wp/ui/run_action.py",
     "wp/ui/status_window.py",
     "wp/ui/tab_catalogs.py",
     "wp/ui/tab_narrative.py",
@@ -9740,7 +10017,8 @@
   {
    "id": "end_combat",
    "files": [
-    "wp/ui/combat_tab.py"
+    "wp/ui/combat_tab.py",
+    "wp/ui/quick_run.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -9767,7 +10045,7 @@
   {
    "id": "equip_hands",
    "files": [
-    "wp/ui/tab_gear.py"
+    "wp/ui/run_action.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -9776,7 +10054,7 @@
   {
    "id": "equip_item",
    "files": [
-    "wp/ui/tab_gear.py"
+    "wp/ui/run_action.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -10090,7 +10368,7 @@
   {
    "id": "remove_status",
    "files": [
-    "wp/ui/status_list.py",
+    "wp/ui/run_action.py",
     "wp/ui/status_window.py",
     "wp/ui/tab_class.py"
    ],
@@ -10141,7 +10419,7 @@
   {
    "id": "resolve_spell_failure",
    "files": [
-    "wp/ui/tab_spells.py"
+    "wp/ui/run_action.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -10727,9 +11005,9 @@
   {
    "id": "spell_status",
    "files": [
+    "wp/ui/run_action.py",
     "wp/ui/spell_status_ui.py",
     "wp/ui/status_window.py",
-    "wp/ui/tab_spells.py",
     "wp/app/form_tables.py",
     "wp/app/spell_self.py",
     "wp/app/data/forms.json"
@@ -10764,7 +11042,8 @@
   {
    "id": "spend_charge",
    "files": [
-    "wp/ui/tab_gear.py"
+    "wp/ui/quick_run.py",
+    "wp/ui/run_action.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -10814,7 +11093,8 @@
   {
    "id": "start_combat",
    "files": [
-    "wp/ui/combat_tab.py"
+    "wp/ui/combat_tab.py",
+    "wp/ui/quick_run.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -10875,7 +11155,7 @@
   {
    "id": "unequip_hands",
    "files": [
-    "wp/ui/tab_gear.py"
+    "wp/ui/run_action.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -10884,7 +11164,7 @@
   {
    "id": "unequip_item",
    "files": [
-    "wp/ui/tab_gear.py"
+    "wp/ui/run_action.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -10902,7 +11182,8 @@
   {
    "id": "use_active",
    "files": [
-    "wp/ui/status_blocks.py"
+    "wp/ui/run_action.py",
+    "wp/app/quick_cells.py"
    ],
    "frequency": "combat",
    "target": "reminders",
@@ -10921,7 +11202,7 @@
   {
    "id": "use_consumable",
    "files": [
-    "wp/ui/tab_gear.py"
+    "wp/ui/run_action.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -10974,11 +11255,13 @@
   "window:PurchaseDialog:purchase:remove_ot_comfort",
   "window:QFileDialog",
   "window:QInputDialog",
+  "window:QuickChooser",
   "window:QuickItemDialog",
   "window:RecordsDialog",
   "window:RollDialog",
   "window:RulesDialog",
   "window:ShortRestDialog",
+  "window:SizeDialog",
   "window:SourcesDialog",
   "window:StatusAddDialog",
   "window:ThemeEditor"

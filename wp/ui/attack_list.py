@@ -118,9 +118,11 @@ class AttackList(QWidget):
                 while lay.count():
                     w = lay.takeAt(0).widget()
                     if w is not None:
+                        w.hide()
                         w.setParent(None)
                         w.deleteLater()
             elif item.widget() is not None:
+                item.widget().hide()
                 item.widget().setParent(None)
                 item.widget().deleteLater()
 

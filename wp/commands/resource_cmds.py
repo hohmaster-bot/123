@@ -102,6 +102,7 @@ def spend_bp(ch, n=1, restore_only=""):
 
 
 LONG_REST_ONLY = "long_rest"
+REST_ENDS = (ef.SHORT_REST, ef.LONG_REST)      # the long rest ends the "until a short rest" statuses too (Q502, package 74)
 
 
 @command
@@ -178,7 +179,7 @@ def end_round_statuses(before, ch):
     info["aftermath_done"] so the dispatch does not apply them twice (before: the character before the command, so
     the statuses the end of combat ended get their aftermath here too). Returns (character, info: {} when none)."""
     from wp.model import aftermath
-    gone = [s for s in ch.statuses if ef.ends_on_long_rest(s) or (s.active and s.duration == ef.LONG_REST)]   # pkg 72
+    gone = [s for s in ch.statuses if ef.ends_on_long_rest(s) or (s.active and s.duration in REST_ENDS)]   # pkg 72, 74
     ids = {s.sid for s in gone}
     mid = replace(ch, statuses=tuple(ef.deactivate(s) if s.sid in ids else s for s in ch.statuses))
     handled = {s.sid for s in aftermath.ended(before, mid)}

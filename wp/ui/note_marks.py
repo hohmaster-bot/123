@@ -38,6 +38,7 @@ def _place(marks):
 def clear(win):
     for m in getattr(win, "note_marks", ()):
         m.hide()
+        m.hide()
         m.setParent(None)
         m.deleteLater()
     win.note_marks = []

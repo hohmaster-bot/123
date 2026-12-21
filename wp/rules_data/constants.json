@@ -454,7 +454,25 @@
       "WORDS": "px between the words (UI, not a rule; package 70)"
     },
     "wp/ui/quick_block.py": {
-      "ALL": "px, no scroll (UI, not a rule; package 70)"
+      "ALL": "px, no scroll (UI, not a rule; package 70)",
+      "GEAR": "px, the picture of the gear (UI, not a rule; package 74)"
+    },
+    "wp/app/quick_cells.py": {
+      "LIMIT": "rows of the chooser (UI, not a rule; package 74)",
+      "TIP": "letters of the text in a hover (UI, not a rule; package 74)"
+    },
+    "wp/ui/quick_cell.py": {
+      "PAD": "px, the corner texts (UI, not a rule; package 74)",
+      "ICON": "the part of the cell a line picture takes (UI, not a rule; package 74)",
+      "DIM": "the opacity of a dimmed cell (UI, not a rule; package 74)",
+      "BACK": "the alpha of the plate under a corner text (UI, not a rule; package 74)"
+    },
+    "wp/ui/quick_chooser.py": {
+      "LIST": "px, the least list (UI, not a rule; package 74)"
+    },
+    "wp/ui/quick_panel.py": {
+      "HANDLE": "px, an edge to drag (UI, not a rule; package 74)",
+      "SMALL": "px, the cell of a small window (UI, not a rule; package 74)"
     },
     "wp/ui/resource_row.py": {
       "MARKER": "px, the colour marker (UI, not a rule; package 70)",
@@ -605,6 +623,13 @@
     },
     "wp/ui/quick_block.py": {
       "2": "half of a gap (UI, not a rule; package 70)"
+    },
+    "wp/ui/quick_cell.py": {
+      "2": "half: a picture in the middle of the cell (UI, not a rule; package 74)"
+    },
+    "wp/ui/quick_panel.py": {
+      "2": "half: the middle of the edge and of the panel (UI, not a rule; package 74)",
+      "4": "the grip leaves a quarter; the first gap, px (UI, not a rule; package 74)"
     },
     "wp/ui/resource_row.py": {
       "4": "the round corner of the marker (UI, not a rule; package 70)"

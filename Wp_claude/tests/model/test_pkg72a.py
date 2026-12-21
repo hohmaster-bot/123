@@ -4,7 +4,8 @@ Numbers by hand from the package text:
   catalog status says it ("basic" for Flanked); made by the player -> own; only the kinds present are offered.
 - C: "apply to myself": Doom (a debuff row) gives Shaken with its real effects (attack -2, save -2, skill -2); a spell
   without a status block gives a plain status with its name; a cast starts the buffs only.
-- D: 3 rounds -> gone after the 3rd tick; each end button ends only its own statuses; nothing chosen = by hand; by hand
+- D: 3 rounds -> gone after the 3rd tick; each end button ends its own statuses, the long rest also those until a short
+  rest (Q502, package 74); nothing chosen = by hand; by hand
   survives every button; a running status that gets 4 rounds has 4 left; removed by hand -> off, undo -> back.
 Run: python Wp_claude/tests/model/test_pkg72a.py"""
 import os
@@ -111,10 +112,10 @@ def _buttons():
     return on(ch), on(fight), on(short), on(long_)
 
 
-S.case("d-buttons", "72 D: the end of combat, the short rest and the long rest each end only their own (the long rest also the "
-       "round ones, package 63); by hand and nothing chosen survive all", (
+S.case("d-buttons", "72 D: the end of combat, the short rest and the long rest end their own (the long rest also the "
+       "round ones, package 63, and those until a short rest, package 74, Q502); by hand and nothing chosen survive all", (
            ["fight", "hand", "long", "nothing", "rounds", "short"], ["hand", "long", "nothing", "rounds", "short"],
-           ["hand", "long", "nothing", "rounds"], ["hand", "nothing", "short"]))(_buttons)
+           ["hand", "long", "nothing", "rounds"], ["hand", "nothing"]))(_buttons)
 
 
 def _after_long():

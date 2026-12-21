@@ -249,6 +249,7 @@ class StatusAddDialog(SizedDialog, QDialog):
         while self.effect_lines.count():
             w = self.effect_lines.takeAt(0).widget()
             w.hide()
+            w.hide()
             w.setParent(None)
             w.deleteLater()
         for i, d in enumerate(self.effects):

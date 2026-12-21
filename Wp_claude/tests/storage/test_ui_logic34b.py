@@ -35,10 +35,6 @@ S.case("q-smallest", "combat.md (owner): 3 actions; the next spend takes 1, then
        (1, 2, 3, None))(lambda: tuple(cl.next_square(_squares(n)) for n in (0, 1, 2, 3)))
 S.case("q-core-order", "combat.md: after spending 2 the squares 1 and 2 are spent (smallest first), 3 is free",
        ((1, True), (2, True), (3, False)))(lambda: _squares(2))
-S.case("g-grid", "UI_WISHES 9: 8 cells in 4 columns -> 2 rows; 3 -> 4 (minimum); 20 -> 16 (maximum); 0 columns -> 1; "
-       "columns above the cells -> the cells", ((8, 4, 2), (4, 4, 1), (16, 4, 4), (8, 1, 8), (4, 4, 1)))(
-    lambda: (cl.grid_shape(8, 4, 4, 16), cl.grid_shape(3, 4, 4, 16), cl.grid_shape(20, 4, 4, 16),
-             cl.grid_shape(8, 0, 4, 16), cl.grid_shape(4, 9, 4, 16)))
 S.case("g-tabs", "UI_WISHES 9: the layout item's own tabs win; else the data list", (["combat", "rest"], ["a"]))(
     lambda: (cl.tab_list({"tabs": ["combat", "rest"]}, ["a"]), cl.tab_list({}, ["a"])))
 

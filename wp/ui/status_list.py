@@ -16,6 +16,7 @@ from PySide6.QtWidgets import QCheckBox, QFrame, QHBoxLayout, QLabel, QMenu, QPu
 
 from wp.app import status_list as sl
 from wp.ui import components as cp
+from wp.ui import run_action as act
 from wp.ui import tab_logic as tlg
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.sources_dialog import open_sources
@@ -192,6 +193,7 @@ class StatusesBlock(_Scroll):
             for b in list(self.filters.values()) + [self.pick, self.add]:
                 self.bar.removeWidget(b)
             for b in self.filters.values():
+                b.hide()
                 b.hide()
                 b.setParent(None)
                 b.deleteLater()
@@ -371,16 +373,8 @@ class StatusesBlock(_Scroll):
             return None
         if it.what == sl.ENTRY:
             return self.open_add(entry=it.key)
-        if it.active:
-            return self.run("remove_status", sid=it.key)      # at once, no question: undo brings it back
-        if it.data.duration == sl.se.TICKS and not it.data.full_ticks:
-            from wp.ui.end_field import ask_end                # its rounds are asked every time
-            how = ask_end(self.win, it.name)
-            if how is None:
-                return None
-            r = self.run("edit_entry", collection="statuses", oid=it.key, **how)
-            return r if not r.ok else self.run("activate_status", sid=it.key)
-        return self.run("activate_status", sid=it.key)
+        return act.switch_status(self.win, self.run, it.key, it.name, it.active, getattr(it.data, "duration", ""),
+                                 getattr(it.data, "full_ticks", 0))
 
     def condition(self, text, on):
         return self.run("set_manual_condition", text=text, on=bool(on))

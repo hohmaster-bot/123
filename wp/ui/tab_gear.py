@@ -21,6 +21,7 @@ from wp.ui import components as cp
 from wp.ui import gear_logic as gl
 from wp.ui import item_dialogs as idl
 from wp.ui import params_logic as pl
+from wp.ui import run_action as act
 from wp.ui import slot_icons as si
 from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import fill_width, fit_columns
@@ -181,12 +182,10 @@ class GearPage(Page):
         if key in PLACES:
             supply = key == "take" and iid in gear["expendable"]      # things with a quantity live in the unload
             return self.run("move_item", iid=iid, place=gd.POUCH if supply else PLACES[key])
-        simple = {"equip": ("equip_item", {"swap": True}), "hands": ("equip_hands", {}),
-                  "minus": ("change_item_charges", {"delta": -1}), "plus": ("change_item_charges", {"delta": 1})}
-        if key in simple:
-            return self.run(simple[key][0], iid=iid, **simple[key][1])
-        if key == "unequip":
-            return self.run("unequip_hands" if gear["places"][iid] == gd.HANDS else "unequip_item", iid=iid)
+        if key in ("minus", "plus"):
+            return self.run("change_item_charges", iid=iid, delta=1 if key == "plus" else -1)
+        if key in ("equip", "hands", "unequip"):
+            return act.wear_item(self.session, self.run, it, key)
         if key == "use":
             return self.use(it)
         if key == "set_charges":
@@ -222,23 +221,12 @@ class GearPage(Page):
                                                      [k for k in self.CARD_ORDER if k in fit]))
 
     def use(self, it):
-        how = gl.usable(it)
-        if how == "consumable":
-            return self.run("use_consumable", iid=it.iid)
-        if how == "charge":
-            return self.run("spend_charge", owner_kind="item", owner_id=it.iid)
-        return None
+        return act.use_item(self.run, it)
 
     def activate(self, it):
-        if it.activated:
-            return self.run("deactivate_item", iid=it.iid)
-        if it.activation_day > 0 and it.activation_decade > 0:
-            win = self.block.win
-            day = win is None or win.ask(self._tr("gear.activate_day_ask", name=it.name))
-            return self.run("activate_item", iid=it.iid, kind="day" if day else "decade")
-        r = self.run("activate_item", iid=it.iid)
-        if r is not None and r.ok and (r.info or {}).get("refused"):
-            self.say(self._tr("gear.no_activation_price"))
+        r, line = act.activate_item(self.block.win, self._tr, self.run, it)
+        if line:
+            self.say(line)
         return r
 
     def quick_item(self, place):

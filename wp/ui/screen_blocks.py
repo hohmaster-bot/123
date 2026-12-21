@@ -113,6 +113,7 @@ class GridBlock(Block):
             for b in self.switch.values():
                 self.head.removeWidget(b)
                 b.hide()
+                b.hide()
                 b.setParent(None)
                 b.deleteLater()
             self.switch = {}

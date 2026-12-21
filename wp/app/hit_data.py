@@ -110,13 +110,13 @@ def dr_name(tr, value, note):
 
 def _row_text(tr, r):
     """What worked in a row; then every DR of the sheet that did not, and why (package 74, Q504)."""
-    parts, works = [], [f for f in r.dr if f[2] == dfv.WORKS]
+    parts, works = [], [dr_name(tr, v, note) for v, note, fate, _type in r.dr if fate == dfv.WORKS]
     if r.percent:
         parts.append(reduction_text(tr, r.percent_key, r.percent))
     if r.value:
         text = reduction_text(tr, r.key, r.value)
-        if works and (len(works) > 1 or works[0][1]):
-            text = " + ".join(dr_name(tr, v, note) for v, note, _f, _t in works)
+        if works:                              # a DR entry by its own name, with its bypass
+            text = " + ".join(works)
         parts.append(text)
     lines = [tr("hit.row_result", left=r.after, how=", ".join(parts))] if parts else []
     idle = {}

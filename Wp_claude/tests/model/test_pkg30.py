@@ -219,15 +219,15 @@ def _profile():
     from wp.settings.settings_cmds import settings_dispatch
     a = st.AppSettings()
     p = st.profile(a, "classic")
-    bad = ref(lambda: settings_dispatch(a, "profile_set", mode="classic", pid="default", quick_cells=17))
+    bad = ref(lambda: settings_dispatch(a, "profile_set", mode="classic", pid="default", quick_cells=25))
     ok = settings_dispatch(a, "profile_set", mode="classic", pid="default", quick_cells=16, quick_columns=8,
                            strips=[[{"source": "counter:ot"}]]).state
     q = st.profile(ok, "classic")
     return p["quick_cells"], p["quick_columns"], bad, q["quick_cells"], len(q["strips"])
 
 
-S.case("g-grid", "owner: the quick grid default 8 cells (4 columns, Q203); 17 refused (4-16); 16 and a second strip saved",
-       (8, 4, "out_of_range", 16, 1))(_profile)
+S.case("g-grid", "owner: the quick panel: 8 cells by default (package 74: in one row, was 4 columns, Q203); 25 refused (4-24); 16 and a "
+       "second strip saved", (8, 8, "out_of_range", 16, 1))(_profile)
 S.case("k-class", "pkg 30: the sheet gives the class snapshot (None without a class)", None)(
     lambda: view("sheet", Character())["class"])
 

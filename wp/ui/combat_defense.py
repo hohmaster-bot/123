@@ -61,6 +61,7 @@ class DefenseRow(QWidget):
 
     def _clear(self):
         for w in self.labels:
+            w.hide()
             w.setParent(None)
             w.deleteLater()
         self.labels = []

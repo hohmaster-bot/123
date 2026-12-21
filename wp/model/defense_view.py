@@ -94,7 +94,7 @@ def dr_for(ch, types):
     """The DR of one part of a hit: 0 without a physical type, else the total of the entries its types do not bypass."""
     if not any(t in PHYSICAL for t in types):
         return 0
-    return _total([e for e in dr_entries(ch) if not passes(e[2], types)])
+    return _total([(src, v, note, s) for src, v, note, s in dr_entries(ch) if not passes(note, types)])
 
 
 WORKS, BYPASSED, SMALLER, OFF, NO_TYPE, OTHER_TYPE, RESISTED = ("works", "bypassed", "smaller", "off", "no_type",
@@ -103,23 +103,22 @@ WORKS, BYPASSED, SMALLER, OFF, NO_TYPE, OTHER_TYPE, RESISTED = ("works", "bypass
 
 def dr_fates(ch, types, skip=(), key=DR):
     """((value, bypass text, fate, type), ...) of every DR entry for one part; key = the reduction that worked in it."""
-    entries = [e for e in dr_entries(ch) if e[1] > 0]
-    left = [e for e in entries if not passes(e[2], types)]
-    top = next((e for e in left if not e[3] and e[1] == max(x[1] for x in left if not x[3])), None)
+    entries = [(v, note, stacks, passes(note, types)) for _src, v, note, stacks in dr_entries(ch) if v > 0]
+    top = max([v for v, _note, stacks, by in entries if not stacks and not by], default=0)     # one of these works
     out = []
-    for e in entries:
-        by = passes(e[2], types)
+    for v, note, stacks, by in entries:
         if not any(t in PHYSICAL for t in types):
             fate = OTHER_TYPE if types else NO_TYPE
         elif DR in skip:
             fate = OFF
         elif by:
             fate = BYPASSED
-        elif not e[3] and e is not top:
+        elif not stacks and v != top:
             fate = SMALLER
         else:
             fate = WORKS if key == DR else RESISTED
-        out.append((e[1], e[2], fate, by))
+            top = top if stacks else 0
+        out.append((v, note, fate, by))
     return tuple(out)
 
 

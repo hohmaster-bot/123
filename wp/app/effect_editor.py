@@ -13,6 +13,8 @@ from wp.catalog import convert
 from wp.catalog import store as cs
 from wp.model import effect_form as ef
 
+DR, form_of = ef.DR, ef.form_of        # the dialog reads them here (D25)
+
 CHARACTER = (("feats", "fid", ("effects",)), ("items", "iid", ("effects_off", "effects_on")),
              ("statuses", "sid", ("effects",)), ("quirks", "kid", ("effects",)), ("trainings", "tid", ("effects",)),
              ("injuries", "jid", ("effects",)))

@@ -61,6 +61,7 @@ def clear(lay):
         w = lay.takeAt(0).widget()
         if w is not None:
             w.hide()
+            w.hide()
             w.setParent(None)
             w.deleteLater()
 

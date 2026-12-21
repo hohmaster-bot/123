@@ -1,0 +1,127 @@
+"""What a press does with a spell, an ability, an item or a status: one path for the pages and for the cells of the quick
+panel (package 74). win = the main window; run(command, **params) = the caller's way to the Session, which also shows a
+refusal and the warnings (Page.run, Block.run)."""
+from wp.app import gear_data as gd
+from wp.app import spell_self
+from wp.app import status_end as se
+from wp.app import ui_data
+from wp.ui import gear_logic as gl
+from wp.ui import tab_logic as tl
+
+NEWLINE = "\n"
+
+
+# ------------------------------------------------------------------ spells
+def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None):
+    """(the offer, the result) of a cast through the core (one command: journal, undo); the result shows the core numbers
+    and the warnings. Package 54: metamagic = a metamagic feat (the raised circle and cost); not enough mana = refused."""
+    o = ui_data.cast_offer(session, spid=spid, circle=circle, metamagic=metamagic, metamagic_up=up)
+    params = {"spid": spid} if spid else {"circle": int(circle)}
+    if metamagic:
+        params.update(metamagic=metamagic, metamagic_up=up)
+    r = run("cast_spell", **params)
+    if r is None or not r.ok or win is None:
+        return o, r
+    name = o["name"] or tr("tabs_page.spells.cantrip_name")
+    lines = tl.cast_lines(tr, o) + [tr("warning." + w) for w in dict(r.info).get("warnings", ()) if isinstance(w, str)]
+    win.info(tr("cast.title", name=name), NEWLINE.join(lines))
+    failed = False
+    if o.get("failure_applies") and o.get("failure_pct"):
+        failed = win.ask(tr("cast.failure_ask", pct=o["failure_pct"]))
+        r2 = run("resolve_spell_failure", failed=bool(failed))
+        if r2 is not None and r2.ok and failed:
+            win.info(tr("cast.title", name=name), tr("cast.failed." + o["failure_mode"]))
+    if not failed:
+        start_statuses(session, run, spid)
+    return o, r
+
+
+def start_statuses(session, run, spid):
+    """Package 72 C (owner): the buffs of the spell start by themselves when it is cast (a debuff is on the enemies: the
+    button "Statuses" of the row)."""
+    sp = next((x for x in session.character.spells if x.spid == spid), None)
+    return [run("spell_status", spid=spid, index=i) for i in spell_self.on_cast(sp)]
+
+
+# ------------------------------------------------------------------ abilities
+def use_active(win, run, fid, aid, hover, name):
+    """(the result, the line of the asked number or ""): an active that depends on an enemy-side number asks it first
+    (package 55, owner, Dozhd' magii: a number, default 0; closing the prompt cancels: (None, ""))."""
+    from wp.ui.status_blocks import ask_label
+    params = {"fid": fid, "aid": aid}
+    ask = hover.get("ask")
+    if ask:
+        n = None if win is None else win.ask_int(name, ask_label(win.tr, hover), 0)
+        if n is None:
+            return None, ""
+        params["asked"] = n
+    r = run("use_active", **params)
+    info = getattr(r, "info", None) or {}
+    if r.ok and ask and "asked" in info:
+        base, typed, total = info["asked"]
+        return r, win.tr("actives.asked." + ask, base=base, asked=typed, total=total)
+    return r, ""
+
+
+# ------------------------------------------------------------------ items
+def use_item(run, it):
+    how = gl.usable(it)
+    if how == "consumable":
+        return run("use_consumable", iid=it.iid)
+    if how == "charge":
+        return run("spend_charge", owner_kind="item", owner_id=it.iid)
+    return None
+
+
+def activate_item(win, tr, run, it):
+    """(the result, the line to show or "")."""
+    if it.activated:
+        return run("deactivate_item", iid=it.iid), ""
+    if it.activation_day > 0 and it.activation_decade > 0:
+        day = win is None or win.ask(tr("gear.activate_day_ask", name=it.name))
+        return run("activate_item", iid=it.iid, kind="day" if day else "decade"), ""
+    r = run("activate_item", iid=it.iid)
+    refused = r is not None and r.ok and (r.info or {}).get("refused")
+    return r, tr("gear.no_activation_price") if refused else ""
+
+
+def item_keys(session, it):
+    """The actions of the card that fit the item where it lies now, and "unequip" for a worn / held one."""
+    gear = session.view("items")["gear"]
+    view = next(v for v in session.view("items")["items"] if v.iid == it.iid)
+    return gl.applicable(it, gear, view) | ({"unequip"} if gear["places"][it.iid] in (gd.DOLL, gd.HANDS) else set())
+
+
+def wear_item(session, run, it, key):
+    """key: "equip" (the doll), "hands" or "unequip" (from the one or the other)."""
+    if key == "unequip":
+        held = session.view("items")["gear"]["places"][it.iid] == gd.HANDS
+        return run("unequip_hands" if held else "unequip_item", iid=it.iid)
+    return run("equip_item", iid=it.iid, swap=True) if key == "equip" else run("equip_hands", iid=it.iid)
+
+
+# ------------------------------------------------------------------ statuses
+def switch_status(win, run, sid, name, active, duration, full_ticks):
+    """A status of the sheet on / off, at once (undo brings it back); its rounds are asked when it has none of its own."""
+    if active:
+        return run("remove_status", sid=sid)
+    if duration == se.TICKS and not full_ticks:
+        from wp.ui.end_field import ask_end
+        how = ask_end(win, name)
+        if how is None:
+            return None
+        r = run("edit_entry", collection="statuses", oid=sid, **how)
+        return r if not r.ok else run("activate_status", sid=sid)
+    return run("activate_status", sid=sid)
+
+
+def put_on(win, run, entry, source):
+    """A ready status on the character: its own end, or the end asked once when it has no rounds of its own."""
+    from wp.ui.end_field import ask_end, params
+    how = {}
+    if str(entry.get("duration") or "") == se.TICKS and not int(entry.get("full_ticks") or 0):
+        stored = ask_end(win, entry["name"])
+        if stored is None:
+            return None
+        how = params(stored)
+    return run("apply_status", entry=entry, source=source, **how)

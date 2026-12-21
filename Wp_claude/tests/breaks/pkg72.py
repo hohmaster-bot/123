@@ -46,7 +46,7 @@ ENTRIES = [
     # ------------------------------------------------------------ D: how it ends
     dict(id="p72-short-rest", file=RC, old="    new = replace(new, statuses=ef.end_at(new.statuses, ef.SHORT_REST))", new="    pass",
          suites=M + U, rule="D: the short rest ends its statuses"),
-    dict(id="p72-long-rest", file=RC, old=" or (s.active and s.duration == ef.LONG_REST)]", new="]", suites=M + U,
+    dict(id="p72-long-rest", file=RC, old=" or (s.active and s.duration in REST_ENDS)]", new="]", suites=M + U,
          rule="D: the long rest ends its statuses"),
     dict(id="p72-only-own-end", file=EF, old="deactivate(s) if s.duration == duration and s.active else s",
          new="deactivate(s) if s.active else s", suites=M + U, rule="D: a button ends only its own statuses"),

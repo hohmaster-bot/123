@@ -14,6 +14,7 @@ from wp.app import change_text
 from wp.app import favorite_names as fn
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import run_action as act
 from wp.ui.blocks import Block
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.sources_dialog import open_sources
@@ -41,6 +42,7 @@ def _clear(lay):
         it = lay.takeAt(0)
         if it.widget() is not None:          # hidden and unparented first: a removed widget never paints again
             w = it.widget()
+            w.hide()
             w.hide()
             w.setParent(None)
             w.deleteLater()
@@ -295,22 +297,9 @@ class RemindersBlock(_Scroll):
         self._fold()
 
     def press_active(self, fid, aid, hover, name):
-        """Package 55 (owner, Dozhd' magii): an active that depends on an enemy-side number asks it first (a number,
-        default 0; closing the prompt cancels); the result line shows "krug N + uyazvimosti V = X"."""
-        params = {"fid": fid, "aid": aid}
-        ask = hover.get("ask")
-        if ask:
-            if self.win is None:
-                return None
-            n = self.win.ask_int(name, ask_label(self.win.tr, hover), 0)
-            if n is None:
-                return None
-            params["asked"] = n
-        r = self.run("use_active", **params)
-        info = getattr(r, "info", None) or {}
-        if r.ok and ask and "asked" in info:
-            base, typed, total = info["asked"]
-            text = self.win.tr("actives.asked." + ask, base=base, asked=typed, total=total)
+        """Package 55: run_action.use_active; the line "krug N + uyazvimosti V = X" of an asked number."""
+        r, text = act.use_active(self.win, self.run, fid, aid, hover, name)
+        if text:
             cp.say(self.message, text, cp.ERROR)
             self.message.setVisible(True)
             self.win.messages.append(text)

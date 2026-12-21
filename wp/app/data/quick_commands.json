@@ -1,0 +1,23 @@
+{
+ "format": 1,
+ "note": "Package 74 (UI/DESIGN_SYSTEM.md 10.4): the commands a cell of the quick panel can hold. how: hit = the damage window; heal / balance = the small dialog of the resources block; page = an own window (page = its id); combat = start / end of the combat; run = a character command; session = undo / redo of the program. icon = a line picture (24 x 24, drawn for this program; the same way as slot_icons.json); without one the cell shows the short name.",
+ "commands": [
+  {"id": "take_damage", "title": "resources.button.take_damage", "how": "hit", "icon": "M6 18L17 7V4h3v3L9 18zM5 14l5 5M7 17l-3 3"},
+  {"id": "heal", "title": "resources.button.heal", "how": "heal", "icon": "M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"},
+  {"id": "damage_to_balance", "title": "resources.button.damage_to_balance", "how": "balance", "icon": "M12 4v16M8 20h8M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"},
+  {"id": "rest", "title": "tab.rest", "how": "page", "page": "rest", "icon": "M19 15A8 8 0 1 1 10 4a7 7 0 0 0 9 11z"},
+  {"id": "combat", "title": "quick.command.combat", "how": "combat", "icon": "M4 4l13 13M20 4L7 17M14 20l6-6M4 14l6 6M5 21l2-2M19 21l-2-2"},
+  {"id": "zero", "title": "combat.zero", "how": "run", "command": "tick", "icon": "M6 3h12M6 21h12M8 3c0 6 8 6 8 9s-8 3-8 9M16 3c0 6-8 6-8 9s8 3 8 9"},
+  {"id": "spend_action", "title": "quick.command.spend_action", "how": "run", "command": "spend_actions", "params": {"n": 1}, "icon": "M8 5v14l11-7z"},
+  {"id": "spend_reaction", "title": "quick.command.spend_reaction", "how": "run", "command": "spend_reaction", "params": {"n": 1}, "icon": "M13 2L5 14h6l-1 8 8-12h-6z"},
+  {"id": "restore_actions", "title": "quick.command.restore_actions", "how": "run", "command": "restore_actions", "icon": "M20 12a8 8 0 1 1-3-6M20 3v4h-4"},
+  {"id": "restore_reactions", "title": "quick.command.restore_reactions", "how": "run", "command": "restore_reactions"},
+  {"id": "undo", "title": "quick.command.undo", "how": "session", "command": "undo", "icon": "M9 14L4 9l5-5M4 9h10a5 5 0 0 1 0 11h-3"},
+  {"id": "redo", "title": "quick.command.redo", "how": "session", "command": "redo", "icon": "M15 14l5-5-5-5M20 9H10a5 5 0 0 0 0 11h3"},
+  {"id": "sheet", "title": "quick.command.sheet", "how": "page", "page": "sheet", "icon": "M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"},
+  {"id": "statuses", "title": "quick.command.statuses", "how": "page", "page": "statuses"},
+  {"id": "injuries", "title": "quick.command.injuries", "how": "page", "page": "injuries"},
+  {"id": "cycle", "title": "combat.cycle", "how": "run", "command": "end_cycle"}
+ ],
+ "gear": "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"
+}

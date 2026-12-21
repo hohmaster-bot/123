@@ -13,7 +13,6 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBox
 
 from wp.app import effect_editor as ee
 from wp.i18n import i18n
-from wp.model import effect_form as ef
 from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
 
@@ -160,7 +159,7 @@ class EffectDialog(SizedDialog, QDialog):
 
     def _for_target(self, text):
         """What only a DR has: the tick "adds up" and the way to write what goes through it."""
-        dr = str(text).strip() == ef.DR
+        dr = str(text).strip() == ee.DR
         self.stacks.setVisible(dr)
         self.value.setPlaceholderText(self.tr("effects.dr_hint") if dr else "")
 
@@ -169,7 +168,7 @@ class EffectDialog(SizedDialog, QDialog):
             return
         e = self.effects[row]
         self.target.setEditText(e.target)
-        self.value.setText(ef.form_of(e)["value"])
+        self.value.setText(ee.form_of(e)["value"])
         self.stacks.setChecked(e.stacks)
         self.mode.setCurrentIndex(MODES.index("replace" if e.note == "replace" else "add"))
         self.condition.setText(e.condition)

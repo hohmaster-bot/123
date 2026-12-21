@@ -43,7 +43,7 @@
   {"id": "identity", "reads": ["sheet"], "min_size": [160, 120], "defaults": {"classic": {"dock": "top", "position": [0, 0], "size": [260, 170]}}},
   {"id": "ac_block", "reads": ["defense"], "min_size": [200, 200], "defaults": {"classic": {"dock": "center", "position": [0, 0], "size": [330, 300]}}},
   {"id": "parameters", "reads": ["sheet", "items"], "min_size": [200, 200], "defaults": {"classic": {"dock": "center", "position": [340, 0], "size": [330, 300]}}},
-  {"id": "quick_access", "reads": [], "defaults": {"classic": {"dock": "center", "position": [0, 425], "size": [670, 120]}}},
+  {"id": "quick_access", "reads": ["sheet", "items", "statuses", "resources", "combat", "defense", "skills", "attacks", "injuries", "training", "catalogs"], "defaults": {"classic": {"dock": "center", "position": [0, 425], "size": [670, 120]}}},
   {"id": "favorites", "reads": ["statuses"], "defaults": {"classic": {"dock": "center", "position": [0, 430], "size": [670, 60]}}},
   {"id": "reminders", "reads": ["statuses"], "defaults": {"classic": {"dock": "center", "position": [0, 500], "size": [670, 60]}}},
   {"id": "tabs", "reads": [], "defaults": {"classic": {"dock": "right", "position": [0, 0], "size": [300, 90]}}},

@@ -28,13 +28,18 @@ _CACHE = {}
 
 def pixmap(kind, color, size, line="1.5"):
     """The line picture of a slot type (or consumable / base / unarmed / figure) in the colour."""
-    key = (kind, color, size, line)
+    return path_pixmap(DATA["icons"][kind], color, size, line)
+
+
+def path_pixmap(path, color, size, line="1.5"):
+    """The line picture of path data (24 x 24; the commands of the quick panel too, package 74)."""
+    key = (path, color, size, line)
     if key not in _CACHE:
         pm = QPixmap(size, size)
         pm.fill(Qt.transparent)
         p = QPainter(pm)
         p.setRenderHint(QPainter.Antialiasing)
-        QSvgRenderer(QByteArray((SVG % (DATA["icons"][kind], color, line)).encode("ascii"))).render(
+        QSvgRenderer(QByteArray((SVG % (path, color, line)).encode("ascii"))).render(
             p, QRectF(0, 0, size, size))
         p.end()
         _CACHE[key] = pm
