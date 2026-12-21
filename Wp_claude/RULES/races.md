@@ -47,7 +47,7 @@ weapon group or module is written in code: a race is catalog data (since package
   - A charged racial status (Dance with blades, Shadow of Santerra, Eradication of filth) follows its race ability:
     Dance comes back at every combat start, Shadow and Eradication after the long rest. Test: Dance 1 -> 0 -> 1 at
     the next combat; Shadow 2 -> 1, the short rest keeps 1, the long rest -> 2.
-  - Heavy swing (Ragmal): 2 temporary HP; Dragon tail (Rahim): -2 AC (the natural tail attack is parked). [OWNER
+  - Heavy swing (Ragmal): 2 temporary HP; Dragon tail (Rahim): -2 AC (the tail itself: combat.md "Natural attacks"). [OWNER
     package 44, decision 2, closes Q286] Both last "until the start of his next turn": the player removes the status
     by hand (its Off button) at the start of his next turn; if he forgets, it ends by itself after the SECOND zero
     initiative (duration 2 ticks); it does not stack with itself; used again while active, the duration is 2 again

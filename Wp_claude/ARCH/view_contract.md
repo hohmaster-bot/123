@@ -87,7 +87,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `combat` and on the commands that refresh every panel
 - returns: map
-- window: ui/combat_tab.py, ui/layout_facts.py, ui/quick_run.py, ui/state_line.py
+- window: ui/combat_tab.py, ui/layout_facts.py, ui/lite_panels.py, ui/quick_run.py, ui/state_line.py
 - fields no window reads: `morale_active`, `morale_bonus`
 - `action_squares`: tuple[tuple[bool|int]]
 - `actions`: map

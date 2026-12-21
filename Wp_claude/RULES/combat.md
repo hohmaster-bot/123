@@ -131,6 +131,21 @@
 ## Unarmed [OWNER]
 - Unarmed combat is always available: the attack list always has the unarmed attack next to the weapons in hand.
 
+## Natural attacks [OWNER, package 76 D]
+- Claws, a bite, a tail, horns ... are NOT a doll slot. They are attack rows like the unarmed attack, given by a source: an ability
+  or a feat (also a racial one) always, a status (a transformation) while it is on, an item while it is worn.
+- Always ready, take no hands and need nothing in them; shown with the name of the source; never a primary record.
+- The player changes the damage, its type, "Доп. урон" and the attack stat in the editor mode, and makes his own in the form of any
+  source of his (the table «Природные атаки»).
+- Counted like a melee attack: BAB + the attack stat (default Str) to hit, + Str to damage, pain, morale and the iterative penalty as
+  usual. "Доп. урон" is shown beside, not summed. Crit 20 x2 unless the source says otherwise.
+- Assumption (Q518): no weapon group, so no mastery bonuses and no qualification; Str to damage also with another attack stat; no
+  penalty for several natural attacks (Dragon tail says so itself, RACES_SOURCE.md).
+- Dragon tail (Rahim): 1d8, the damage type is not given (Q517). The status of the tail (AC -2) stays a button of its own.
+- Transmutation (classes.md): its "+ overload" to natural attacks stays a situational bonus the player adds.
+- Tests: Str 16, Dragon tail -> +3 to hit, 1d8+3, crit 20 x2, available with a two-handed sword in the hands; used once -> the next
+  one -5. Own claws with Dex 14: +2 to hit, 1d6+3 slashing, 1d4 fire beside, crit 19 x3.
+
 ## Maneuvers
 - CMB / CMD / SR (SR not added yet, trait of race/class/feat).
 - CMD does NOT follow AC rules. CMB gets weapon-group bonuses and others.

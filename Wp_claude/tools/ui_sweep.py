@@ -20,6 +20,7 @@ import shiboken6  # noqa: E402
 import demo_characters as demo  # noqa: E402
 from wp.app.session import Session  # noqa: E402
 from wp.core.effects import Effect  # noqa: E402
+from wp.core.natural import NaturalAttack  # noqa: E402
 from wp.core.rerolls import Reroll  # noqa: E402
 from wp.core.resource_types import PoolAction, ResourcePool  # noqa: E402
 from wp.model.character import Item, Usage  # noqa: E402
@@ -85,7 +86,8 @@ class Sweep(object):
         # shown only with such data: a reroll charge and a manual condition box (read by the sweep, never saved)
         st = ch.statuses[0]
         cond = Effect(target="ac", value=1, condition="manual:" + st.name)
-        return replace(ch, feats=(replace(ch.feats[0], rerolls=(Reroll("r1", "reroll", 1, 1, "manual"),)),)
+        return replace(ch, feats=(replace(ch.feats[0], rerolls=(Reroll("r1", "reroll", 1, 1, "manual"),),
+                                          natural_attacks=(NaturalAttack("tail", "Tail", "1d8"),)),)
                        + ch.feats[1:], statuses=(replace(st, effects=st.effects + (cond,)),) + ch.statuses[1:])
 
     def own_buttons(self):
@@ -284,18 +286,22 @@ class Sweep(object):
         self.lite()
 
     def lite(self):
-        """Package 75: the Lite mode: its plates, the menu of the icon at the clock, the section of the settings."""
-        from wp.ui import lite_mode
+        """Package 75 / 76: the Lite mode: its plates on every page, the menu of the icon at the clock, the sections of the
+        settings, the editor of the pages; the window of a new character."""
+        from wp.ui import lite_mode, new_character
         mode = lite_mode.of(self.win)
         mode.enter()
         for page in [p["id"] for p in self.session.profile("lite")["pages"]]:
             mode.page(page)
             pump(1)
-            if page == "combat":
-                self.scan(mode.lite, "lite:window")
+            self.scan(mode.lite, "lite:window")
         self.scan_menu(mode.tray.menu, "menu:tray")
         self.scan(mode.settings().page.lite, "window:PageWindow:settings")
+        self.scan(mode.settings("keys").page, "window:PageWindow:settings")
         mode.leave()
+        new_character.ask(self.win)
+        for dlg in (mode.editor_pages(), self.win.new_dialog):
+            self.read_window(dlg, DEPTH)
 
     def quick(self):
         """Package 74: the chooser of an empty cell of the quick panel and the menu of a filled one."""
@@ -393,7 +399,7 @@ class Sweep(object):
 def window_name(dlg):
     """The class of a window and what it shows: FormDialog:sheet, PageWindow:settings."""
     name = type(dlg).__name__
-    for attr in ("form", "page_id", "pid"):
+    for attr in ("form", "page_id", "pid") if name != "PagesDialog" else ():     # the editor of the Lite pages is one window
         v = getattr(dlg, attr, None)
         if isinstance(v, str) and v:
             return "%s:%s" % (name, "catalog:*" if v.startswith("catalog:") else v)

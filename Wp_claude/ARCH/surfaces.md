@@ -18,23 +18,28 @@ Both modes have an edit mode; it works differently in each.
   columns and grid-snapped cells; free placement only in Lite. Adaptation to a small window never rewrites the saved
   layout (D31).
 
-## Lite (package 75, part 1; for the player: `Wp_claude/LITE.md`)
+## Lite (packages 75 and 76; for the player: `Wp_claude/LITE.md`)
 - `wp/ui/lite_mode.py` LiteMode (one per main window, `lite_mode.of(win)`): enter / leave / toggle, fold, through, page, exit,
   the global keys, the message about a taken key. D20: enter() puts the main window to sleep (`MainWindow.sleep`: hidden, its
   blocks are not refreshed), leave() wakes it. Start in Lite: the app setting default_mode.
 - `wp/ui/lite_window.py` LiteWindow: ONE frameless, always-on-top, see-through window over the free area of the primary screen;
   its mask = the union of the plates, so empty space belongs to the program underneath. A Plate = a block + (editor mode only) a
   head to drag and a corner to resize; it sticks to the edge; dropped = the command lite_place.
-- `wp/ui/lite_blocks.py`: the plates ARE the blocks of the main window (subclasses that hide what Lite does not show): life,
-  fight, statuses, quick, bar, pill, and PageBlock = a tab page of the main window. So every action is the same command.
+- `wp/ui/lite_blocks.py`, `lite_panels.py`: the plates ARE the blocks of the main window (subclasses that hide what Lite does not
+  show): life, fight, statuses, quick, attacks, defense, parameters, resources, favorites, reminders, bar, pill, and PageBlock = a
+  tab page of the main window. So every action is the same command.
+- Pages (package 76): a page = a list of kinds; `lite_places.flow` puts the plates that were not moved in columns; the quick panel
+  has one place for all pages. Editor mode: the bar shows «+ Панель» and «Страницы...», a plate has a cross (off this page).
+- `wp/ui/lite_pages.py` PagesDialog: the page editor (pages, their keys, panels, order, place and size in numbers); from Lite, the
+  tray menu and Settings > «Лайт»; outside the editor mode it only shows and offers to switch it on.
 - Sizes: `qss.lite_qss` + the "lite" rules of qss_template.json over the usual style; numbers in layout_spec.json "lite".
 - `wp/ui/overlay_win.py`: the Win32 part taken from the spike (tools/overlay_spike.py imports it now): RegisterHotKey, clicks
   through, lifting a dialog over Lite, the tray picture. A quiet window (tests) registers nothing real (NoKeys).
 - `wp/ui/lite_tray.py` the icon and its menu; `wp/ui/lite_settings.py` Settings > «Лайт»; `wp/app/lite_data.py` the names for the UI.
-- Keys: the switch (Ctrl+Shift+W, an app hotkey) and the exit always; fold and clicks-through while Lite is on; the page keys
-  only while it is unfolded. Where a key is typed in the settings all of them wait.
-- Everything of Lite is in the lite profile, so in the design of the character (ARCH/settings.md "Design profiles").
-- Not yet (part 2): the page editor, more kinds of plates. Tests: ui/test_p75e.py, test_p75f.py; pictures ui_shots/lite_*.png.
+- Keys: one table (ARCH/settings.md "Hotkeys"). The switch and the exit always; fold and clicks-through while Lite is on; the pages
+  and the cells of the quick panel only while it is unfolded. Where a key is typed in the settings all of them wait.
+- Everything of Lite but the keys is in the lite profile, so in the design of the character (ARCH/settings.md "Design profiles").
+- Tests: ui/test_p75e.py, test_p75f.py, test_p76a.py, test_p76b.py; pictures ui_shots/lite_*.png, lite2_*.png, keys_*.png.
 
 ## Panel contract
 - A panel type = id + factory + config schema, registered in a panel registry.

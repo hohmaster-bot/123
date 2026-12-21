@@ -422,6 +422,21 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
 #### Unarmed [OWNER]
 - Unarmed combat is always available: the attack list always has the unarmed attack next to the weapons in hand.
 
+#### Natural attacks [OWNER, package 76 D]
+- Claws, a bite, a tail, horns ... are NOT a doll slot. They are attack rows like the unarmed attack, given by a source: an ability
+  or a feat (also a racial one) always, a status (a transformation) while it is on, an item while it is worn.
+- Always ready, take no hands and need nothing in them; shown with the name of the source; never a primary record.
+- The player changes the damage, its type, "Доп. урон" and the attack stat in the editor mode, and makes his own in the form of any
+  source of his (the table «Природные атаки»).
+- Counted like a melee attack: BAB + the attack stat (default Str) to hit, + Str to damage, pain, morale and the iterative penalty as
+  usual. "Доп. урон" is shown beside, not summed. Crit 20 x2 unless the source says otherwise.
+- Assumption (Q518): no weapon group, so no mastery bonuses and no qualification; Str to damage also with another attack stat; no
+  penalty for several natural attacks (Dragon tail says so itself, RACES_SOURCE.md).
+- Dragon tail (Rahim): 1d8, the damage type is not given (Q517). The status of the tail (AC -2) stays a button of its own.
+- Transmutation (classes.md): its "+ overload" to natural attacks stays a situational bonus the player adds.
+- Tests: Str 16, Dragon tail -> +3 to hit, 1d8+3, crit 20 x2, available with a two-handed sword in the hands; used once -> the next
+  one -5. Own claws with Dex 14: +2 to hit, 1d6+3 slashing, 1d4 fire beside, crit 19 x3.
+
 #### Maneuvers
 - CMB / CMD / SR (SR not added yet, trait of race/class/feat).
 - CMD does NOT follow AC rules. CMB gets weapon-group bonuses and others.
@@ -836,8 +851,10 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
   statuses of the character's own spells stand first, each with its effects.
 - The Spells tab names the status of a spell and its effects; a click there = «Только эффект». There are no macros [OWNER]: a
   buff is a spell with its status. The basic conditions are not linked to the spells of the catalog by the program (Q512).
-- Assumptions of package 75: a cast whose status cannot start is still paid, with a warning; a cast while the status runs is
-  paid and gives it its rounds anew (Q515).
+- A spell cast again while its status runs is paid; its rounds are RENEWED, never added: the length by the caster level of this cast
+  (Q515) [OWNER, package 76]. Tests: 1 round per level, level 6: 6 rounds, 4 rounds later 2 are left, cast again: 6, not 8; again at
+  level 9: 9. «Только эффект» does the same.
+- Assumption of package 75: a cast whose status cannot start is still paid, with a warning.
 - «Применить к себе» of a catalog spell (an enemy's spell on the character too): every status of its block with its real
   effects, a debuff included. A spell without a block gives a plain status with its name and N rounds.
 - Tests: Shield cast on oneself: mana -1 circle cost, its status is on, one undo takes both back; Mage Armor «не на себя»: only
@@ -3175,7 +3192,7 @@ weapon group or module is written in code: a race is catalog data (since package
   - A charged racial status (Dance with blades, Shadow of Santerra, Eradication of filth) follows its race ability:
     Dance comes back at every combat start, Shadow and Eradication after the long rest. Test: Dance 1 -> 0 -> 1 at
     the next combat; Shadow 2 -> 1, the short rest keeps 1, the long rest -> 2.
-  - Heavy swing (Ragmal): 2 temporary HP; Dragon tail (Rahim): -2 AC (the natural tail attack is parked). [OWNER
+  - Heavy swing (Ragmal): 2 temporary HP; Dragon tail (Rahim): -2 AC (the tail itself: combat.md "Natural attacks"). [OWNER
     package 44, decision 2, closes Q286] Both last "until the start of his next turn": the player removes the status
     by hand (its Off button) at the start of his next turn; if he forgets, it ends by itself after the SECOND zero
     initiative (duration 2 ticks); it does not stack with itself; used again while active, the duration is 2 again

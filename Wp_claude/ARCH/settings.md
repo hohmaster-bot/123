@@ -18,11 +18,11 @@ max, group, i18n label and description ids). Code never lists setting keys by ha
 ## Layout profiles (per mode: classic, lite; many each, one active)
 - Classic profile: panels (id, visible, size, position / dock, tab order) and cells (id, source, kind number / bar /
   icon / text / button, label, size, grid or position, colour rules, click action, icon, visible).
-- Lite profile (package 75, `wp/settings/lite.py`): pages [{id, kind, key}] (kind = "combat" or a tab page), plates {plate id:
-  [x, y, w, h]} (h 0 = by the content; not there = layout_spec.json "lite"), scale 80-150, opacity 30-100 (absent = the theme's
-  overlay_opacity), show_hotkey, click_through_hotkey, exit_hotkey; elements stays for part 2. Commands lite_page_add / set /
-  remove (the last page stays), lite_place, lite_place_reset. A stored lite profile without pages is older than the mode and
-  gives way to the shipped one.
+- Lite profile (packages 75 / 76, `wp/settings/lite.py`): pages [{id, name, panels}] (panels = kinds of KINDS in their order: blocks
+  of the main window or tab pages; name "" = the name of the program), plates {place id: [x, y, w, h]} (place id "<page>/<kind>";
+  the quick panel, the bar and the pill have one place for all pages; h 0 = by the content; not there = `wp/ui/lite_places.py`),
+  scale 80-150, opacity 30-100 (absent = the theme's overlay_opacity). Commands lite_page_add / rename / move / remove (the last
+  page stays), lite_panels, lite_place, lite_place_reset. No keys here: see "Hotkeys".
 - Commands: profile_create / duplicate / rename / delete / set_active / set / export / import; layout_add / edit /
   remove for panels, cells, elements.
 - A cell source is a reference resolved by the model (`wp/settings/layout.py`): resource:, ability:, status:, pool:,
@@ -40,8 +40,10 @@ max, group, i18n label and description ids). Code never lists setting keys by ha
 - Stays with the character and is never copied: the cells of the quick panel, the "!" notes, the order of the pools.
 - AppSettings keeps `designs`, `design` (the live one), `owners` {character: {design, own}}, `owner`. The live design is the
   usual values and profiles, so every reader and command works on them as before; its record has no content (one place only).
-- A character without a record gets a copy of what is live: so the one layout of the versions before became the profile of
-  every existing character, with a copy of the old cells too.
+- A character without a record starts with the SHIPPED look (package 76, Q516): `adopt` gives an empty content (SHIPPED = nothing
+  changed). Only while nobody owns a design (the first character of the program) it takes the look that is live.
+- A new character: `wp/ui/new_character.py` asks the name and, when there are designs, the look: the shipped one is chosen, the
+  others are the designs there are. `Session.new_player(name, look)` -> `designs.given`: a copy, without cells and notes.
 - Commands: design_choose (share a profile), design_copy (keep one under a name), design_rename, design_delete (refused while a
   character uses it), design_load (copy into the open character's; a shared one becomes its own first).
 - Window: View > «Профили дизайна...», «Загрузить профиль персонажа...», Settings > Внешний вид (`wp/ui/design_dialog.py`).
@@ -60,8 +62,15 @@ max, group, i18n label and description ids). Code never lists setting keys by ha
   image_rename / image_set_for; extensions and the size limit are app settings.
 
 ## Hotkeys
-- Two actions on the same key (modifier order does not matter) are refused: app hotkeys, quick buttons and each
-  Lite profile's own hotkeys are checked together.
+- Package 76 (owner): ONE table for the whole program, the app setting `hotkeys` {action: key}, only what differs from the schema
+  default; "" = no key (`wp/settings/keys.py`; commands key_set, key_reset, keys_reset). Actions: toggle_mode, exit, fold, through,
+  sheet, page:<page id>, cell:<row>:<column>. Defaults: Ctrl+Shift+W, Ctrl+Alt+Q / H / O, F2-F4 the pages, Ctrl+Alt+1..0 the first
+  row of the quick panel; the second row has none.
+- A key used twice is a WARNING, never refused; the first action of the table works. `wp/app/key_table.py`: the rows (groups modes,
+  pages, cells, full), `double`, `wanted` = what must be registered now. A page or a cell that is gone leaves no key behind.
+- Window: Settings > «Клавиши» (`wp/ui/keys_box.py`, `key_edit.py`), the pages also in Settings > «Лайт» and in the page editor.
+  A key held by another program and a plain letter / digit are named under the row.
+- Quick buttons keep their own `hotkey` field. Tests: storage/test_pkg76a.py, ui/test_p76a.py; breaks/pkg76.py.
 
 - [package 26 B] resource_display allows "flask"; resource_segments[resource] = the tick step of a flask (0 = none).
 - [package 27] Type folder_name (backups_folder): one folder name, not "", ".", "..", no separator. Rule constants

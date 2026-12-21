@@ -306,8 +306,10 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
   statuses of the character's own spells stand first, each with its effects.
 - The Spells tab names the status of a spell and its effects; a click there = «Только эффект». There are no macros [OWNER]: a
   buff is a spell with its status. The basic conditions are not linked to the spells of the catalog by the program (Q512).
-- Assumptions of package 75: a cast whose status cannot start is still paid, with a warning; a cast while the status runs is
-  paid and gives it its rounds anew (Q515).
+- A spell cast again while its status runs is paid; its rounds are RENEWED, never added: the length by the caster level of this cast
+  (Q515) [OWNER, package 76]. Tests: 1 round per level, level 6: 6 rounds, 4 rounds later 2 are left, cast again: 6, not 8; again at
+  level 9: 9. «Только эффект» does the same.
+- Assumption of package 75: a cast whose status cannot start is still paid, with a warning.
 - «Применить к себе» of a catalog spell (an enemy's spell on the character too): every status of its block with its real
   effects, a debuff included. A spell without a block gives a plain status with its name and N rounds.
 - Tests: Shield cast on oneself: mana -1 circle cost, its status is on, one undo takes both back; Mage Armor «не на себя»: only
