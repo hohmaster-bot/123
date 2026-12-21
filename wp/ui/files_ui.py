@@ -7,7 +7,7 @@ import os
 from PySide6.QtWidgets import QFileDialog
 
 from wp.app.session import CommandError
-from wp.ui import demo
+from wp.ui import demo, new_character
 
 EXT = ".json"
 
@@ -40,16 +40,16 @@ class Files(object):
 
     # ------------------------------------------------------------ actions
     def new_character(self, name=None):
-        """Package 51 (owner Q376): Character > New character: asks the name, starts from factory.new_character()
-        (Vospriyatie, Poisk, Bezoruzhnyj boj); the name is the file name and the character name."""
-        tr = self.win.tr
+        """Package 51 (owner Q376): Character > New character: asks the name and the look (package 76), starts from
+        factory.new_character() (Vospriyatie, Poisk, Bezoruzhnyj boj); the name is the file name and the character name."""
+        look = None
         if name is None:
-            name = self.win.ask_text(tr("menu.new_character"), tr("shell.new_name"))
+            name, look = new_character.ask(self.win)
         name = (name or "").strip()
         if not name or not self._keep_changes():
             return False
         try:
-            self.session.new_player(name)
+            self.session.new_player(name, look)
             r = self.session.dispatch("set_character_name", name=name)
             if not r.ok:
                 return self._refused(r)

@@ -16,6 +16,7 @@ from wp.core import bonuses as bo
 from wp.model import blocks as blk
 from wp.model import defense_view as dfv
 from wp.model import derived_view as dv
+from wp.model import natural
 from wp.model import records as rec
 from wp.model import spell_damage as sd
 
@@ -74,5 +75,10 @@ def of_effects(ch, item, ids):
     return out
 
 
+def of_natural(ch, item):
+    """The "Dop. uron" of a natural attack (package 76): typed by hand, from its carrier."""
+    return [Part(dice, 0, dtype, "", source) for dice, dtype, source in natural.extra(ch, item.iid if item is not None else "")]
+
+
 def parts(ch, item, ids=()):
-    return tuple(of_card(ch, item) + of_effects(ch, item, ids))
+    return tuple(of_card(ch, item) + of_natural(ch, item) + of_effects(ch, item, ids))

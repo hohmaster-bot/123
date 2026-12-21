@@ -38,13 +38,15 @@ def row_class(tdef):
     name = tdef.get("row", "")
     if not name:
         return None
+    from wp.core.natural import NaturalAttack
     from wp.core.rerolls import Reroll
     from wp.core.resource_types import PoolAction, PoolGrant
     from wp.core.triggers import Trigger
     from wp.core.effects import OneShot
     from wp.model.class_types import QualificationAbility, SpellDamage, SpellStatus
     return {"trigger": Trigger, "reroll": Reroll, "qualification_ability": QualificationAbility,
-            "pool_grant": PoolGrant, "pool_action": PoolAction, "spell_damage": SpellDamage, "spell_status": SpellStatus, "one_shot": OneShot}[name]
+            "pool_grant": PoolGrant, "pool_action": PoolAction, "spell_damage": SpellDamage, "spell_status": SpellStatus, "one_shot": OneShot,
+            "natural_attack": NaturalAttack}[name]
 
 
 def _scalar(tdef):

@@ -30,6 +30,7 @@ def _granted(ch, a, entries, rid=None):
         out.append(Feat(fid=fid, title=t.name, flags=t.flags, source=races.source_of(rid or ch.race_id), cost=0,
                         effects=t.effects, granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance,
                         rerolls=t.rerolls, pools=t.pools,
+                        natural_attacks=t.natural_attacks,
                         held_by="feat:" + a["id"]))
     return tuple(out)
 

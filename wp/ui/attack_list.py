@@ -12,8 +12,10 @@ from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import attack_rows as ar
 from wp.i18n import numbers as num
+from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import FlowLayout
+from wp.ui.form_dialog import open_form
 
 NL = "\n"
 FIXED = {"bab": "attack.line.bab", "size": "attack.line.size", "qualification": "attack.line.qualification",
@@ -132,12 +134,12 @@ class AttackList(QWidget):
         self.widgets = {}
         for r in self.rows:
             line = FlowLayout()            # package 67: a long attack wraps, its button is never cut
+            self.box.addLayout(line)       # before its widgets: they count in the height at once (package 76)
             if r["kind"] == "attack":
                 ws = self._attack(tr, r, line)
             else:
                 ws = self._maneuver(tr, r, line)
             line.addStretch(1)
-            self.box.addLayout(line)
             self.widgets[(r["kind"], r["id"])] = ws
 
     def _attack(self, tr, r, line):
@@ -157,9 +159,18 @@ class AttackList(QWidget):
                            hint=r["crit_hint"]))
         kind = QLabel(tl.label(tr, "attack.type." + r["type"], r["type"]))
         kind.setObjectName("muted")
-        for w in (b, dmg, crit, kind):
+        out = {"button": b, "damage": dmg, "crit": crit, "type": kind}
+        if r["from"]:                      # a natural attack (package 76): who gives it; the editor mode: its numbers there
+            out["from"] = QLabel(tr("attack.from", name=r["from"]))
+            out["from"].setObjectName("muted")
+            out["from"].setToolTip(tr("attack.from_tip"))
+            if self.block.session.editor_mode:
+                out["edit"] = cp.by_key(QPushButton(tr("attack.edit")), "change")
+                out["edit"].setToolTip(tr("attack.edit_tip", name=r["from"]))
+                out["edit"].clicked.connect(lambda _=False, form=r["form"], name=r["from"]: open_form(self.block.win, *form, title=name))
+        for w in out.values():
             line.addWidget(w)
-        return {"button": b, "damage": dmg, "crit": crit, "type": kind}
+        return out
 
     def _maneuver(self, tr, r, line):
         name = QLabel(tr("attack.maneuver", name=r["name"]))

@@ -33,7 +33,8 @@ def add_feat(ch, catalog=None, fid="", source="training"):
     price = t.cost
     left = pay_training(ch.training, price, source)
     feat = Feat(fid=fid, title=t.name, flags=t.flags, source=source, cost=price, effects=t.effects,
-                granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls, pools=t.pools)
+                granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls, pools=t.pools,
+                natural_attacks=t.natural_attacks)
     new = replace(ch, feats=ch.feats + (feat,), training=left)
     return commit(new, "add_feat", "feat %s (%s, %d)" % (fid, source, price), {"cost": price})
 

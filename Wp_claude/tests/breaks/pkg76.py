@@ -1,0 +1,95 @@
+"""Break registry: package 76 (the key table and the keys of the cells, ARCH/settings.md "The keys"; the pages of Lite and their
+editor, ARCH/surfaces.md "Lite"; the look of a new character, ARCH/settings.md "Design profiles"; the natural attacks,
+RULES/combat.md "Natural attacks")."""
+K, P, KU, PU = ("storage/test_pkg76a.py",), ("storage/test_pkg76a.py",), ("ui/test_p76a.py",), ("ui/test_p76b.py",)
+E, F = ("ui/test_p75e.py",), ("ui/test_p75f.py",)
+KS, LS, KT = "wp/settings/keys.py", "wp/settings/lite.py", "wp/app/key_table.py"
+C, CU = ("storage/test_pkg75a.py",), ("ui/test_p76c.py",)
+D, DU, R = ("model/test_pkg76d.py",), ("ui/test_p76d.py",), ("model/test_pkg76b.py",)
+DS, NM = "wp/settings/designs.py", "wp/model/natural.py"
+LW, LM, LP, KE = "wp/ui/lite_window.py", "wp/ui/lite_mode.py", "wp/ui/lite_pages.py", "wp/ui/key_edit.py"
+
+ENTRIES = [
+    # ------------------------------------------------------------ A: the keys
+    dict(id="p76-key-own", file=KS, old="{a: k for a, k in mine.items() if k != default_of(a)}", new="mine", suites=K,
+         rule="A: only what differs from the default is kept"),
+    dict(id="p76-key-none", file=KS, old='    return own(app).get(action, default_of(action))\n',
+         new='    return own(app).get(action) or default_of(action)\n', suites=K + KU, rule="A: Remove = no key at all"),
+    dict(id="p76-key-order", file=KS, old='    return "+".join(sorted(parts[:-1]) + parts[-1:])\n', new='    return str(key)\n',
+         suites=K, rule="A: Alt+Ctrl+H is the same key as Ctrl+Alt+H"),
+    dict(id="p76-key-first", file=KT, old="        if key and ky.norm(key) not in seen:", new="        if key:", suites=K,
+         rule="A: of two actions on one key the first one works"),
+    dict(id="p76-key-sheet", file=KT, old="(a == SHEET) == (b == SHEET)", new="True", suites=K,
+         rule="A: a key of the full window does not disturb one of Lite"),
+    dict(id="p76-key-double", file=KE, old="        if double is not None:", new="        if False:", suites=KU,
+         rule="A: a key used twice is named"),
+    dict(id="p76-key-plain", file=KE, old="            if ow.plain(key):", new="            if False:", suites=KU + E,
+         rule="A: a bare letter or digit warns"),
+    dict(id="p76-key-taken", file=KE, old="            if not self.mode.hotkeys.probe(key):", new="            if False:", suites=E,
+         rule="A: a key of another program is named in the table"),
+    dict(id="p76-key-folded", file=KT, old="(a in MODE_KEYS or not folded)", new="True", suites=E + KU,
+         rule="A: folded Lite holds no page and cell keys"),
+    dict(id="p76-cell-key", file=LM, old="        return self.lite.press_cell(kt.index_of(self.win.session, action))\n",
+         new="        return None\n", suites=KU, rule="A: the key of a cell presses it"),
+    dict(id="p76-cell-empty", file=LW, old='            self.say(self.win.tr("keys.nothing"), cp.WARNING)\n', new="", suites=KU,
+         rule="A: an empty cell says so"),
+    # ------------------------------------------------------------ B: the pages of Lite
+    dict(id="p76-page-key-gone", file=LS, old="sc.SettingsResult(ky.without(r.state, ky.PAGE + pid), r.info)", new="r", suites=P,
+         rule="B: a removed page leaves no key behind"),
+    dict(id="p76-page-key-kept", file=LS, old="    return r if _known_elsewhere(app, pid) else", new="    return", suites=P,
+         rule="B: the key stays while another design has the page"),
+    dict(id="p76-panel-once", file=LS, old="    return tuple(dict.fromkeys(panels))\n", new="    return tuple(panels)\n", suites=P,
+         rule="B: a panel stands on a page once"),
+    dict(id="p76-panel-place", file=LS, old="    gone = {place(p, k) for k in KINDS if k not in p[\"panels\"]} - set(SHARED)\n",
+         new="    gone = set()\n", suites=P, rule="B: a panel taken off forgets its place"),
+    dict(id="p76-panel-shared", file=LS, old='    return kind if kind in SHARED else "%s/%s" % (page["id"], kind)\n',
+         new='    return "%s/%s" % (page["id"], kind)\n', suites=PU + P, rule="B: the quick panel has one place for all pages"),
+    dict(id="p76-editor-lock", file=LP, old="        if not self.session.editor_mode:\n            return None\n        if key in",
+         new="        if key in", suites=PU, rule="B: the pages change in the editor mode only"),
+    dict(id="p76-add-panel", file=LP, old='panels=list(self.page()["panels"]) + [kind]', new='panels=list(self.page()["panels"])',
+         suites=PU, rule="B: the editor puts a panel on the page"),
+    dict(id="p76-cross", file=LW, old='for k in self.lite.page()["panels"] if k != self.kind]', new='for k in self.lite.page()["panels"]]',
+         suites=PU, rule="B: the cross takes the panel off"),
+    dict(id="p76-lite-place", file=LW, old='return self.lite.win.session_settings("lite_place", plate=self.lite.place_id(self.kind), '
+         'rect=[x, y, w, h])', new="return None", suites=F + PU, rule="B: the place of a plate is written to the profile"),
+    dict(id="p76-fight-page", file="wp/settings/data/default_profiles.json", old='"attacks", ', new="", suites=F + PU,
+         rule="B: the attacks stand on the page Boj"),
+    dict(id="p76-attacks-height", file="wp/ui/attack_list.py",
+         old="            self.box.addLayout(line)       # before its widgets: they count in the height at once (package 76)\n", new="",
+         suites=PU, rule="B: the attacks of a rebuilt list keep their height"),
+    dict(id="p76-no-page", file=LW, old='            self.say(self.win.tr("lite.no_page", name=ld.kind_name(self.win.tr, kind)), cp.WARNING)\n',
+         new="", suites=PU, rule="B: a panel without a page is named"),
+    # ------------------------------------------------------------ B: the rounds of a spell cast again (Q515)
+    dict(id="p76-rounds-stack", file="wp/commands/status_cmds.py", old="remaining=ticks or have.full_ticks or 1)",
+         new="remaining=(ticks or have.full_ticks or 1) + have.remaining)", suites=R, rule="Q515: the rounds do not add up"),
+    # ------------------------------------------------------------ C: the look of a new character
+    dict(id="p76-new-look", file=DS, old="SHIPPED if app.owners else live_content(app)", new="live_content(app)", suites=C + CU,
+         rule="C: a new character starts with the look of the program"),
+    dict(id="p76-look-choice", file=DS, old="content(app, _need(app, did)[\"id\"]) if did else SHIPPED", new="SHIPPED", suites=CU,
+         rule="C: the look the player picked"),
+    dict(id="p76-look-things", file=DS, old='{"design": new, "own": FrozenDict()}', new='{"design": new, "own": live_own(app)}', suites=CU,
+         rule="C: the look comes without the things"),
+    dict(id="p76-look-offer", file="wp/ui/new_character.py", old="SHIPPED),) + tuple(rows)", new="SHIPPED),)", suites=CU,
+         rule="C: the looks of the characters are offered"),
+    # ------------------------------------------------------------ D: the natural attacks
+    dict(id="p76-natural-list", file="wp/model/records.py", old="    return tuple(out + copies(ch)) + natural.records(ch)\n",
+         new="    return tuple(out + copies(ch))\n", suites=D + DU, rule="D: the natural attacks stand in the attack list"),
+    dict(id="p76-natural-hands", file="wp/model/records.py", old="iid == UNARMED or natural.is_ref(iid) or", new="iid == UNARMED or",
+         suites=D, rule="D: a natural attack needs nothing in the hands and is never primary"),
+    dict(id="p76-natural-off", file=NM, old='kind != "status" or is_effective(x)', new="True", suites=D,
+         rule="D: a status gives its attacks only while it is on"),
+    dict(id="p76-natural-worn", file=NM, old='itm.worn(x) if kind == "item" else', new="", suites=D,
+         rule="D: an item gives its attacks only while it is worn"),
+    dict(id="p76-natural-stat", file=NM, old="group=GROUP, stat=g.attack.stat)", new="group=GROUP)", suites=D,
+         rule="D: the attack stat of the attack itself"),
+    dict(id="p76-natural-extra", file="wp/model/damage_parts.py", old="of_card(ch, item) + of_natural(ch, item)", new="of_card(ch, item)",
+         suites=D + DU, rule="D: the extra damage is shown"),
+    dict(id="p76-natural-name", file=NM, old="got.attack.name or carrier_name(got.carrier)", new="got.attack.name", suites=D,
+         rule="D: without a name: the name of the source"),
+    dict(id="p76-natural-from", file="wp/ui/attack_list.py", old='        if r["from"]: ', new="        if False: ", suites=DU,
+         rule="D: the row names its source"),
+    dict(id="p76-natural-edit", file="wp/ui/attack_list.py", old="            if self.block.session.editor_mode:", new="            if True:",
+         suites=DU, rule="D: its numbers change in the editor mode"),
+    dict(id="p76-natural-own", file="wp/catalog/convert.py", old='        out["natural_attacks"] = na.to_data(st.natural_attacks)\n',
+         new="        pass\n", suites=D, rule="D: a status kept as an own source keeps its attacks"),
+]

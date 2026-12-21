@@ -6,6 +6,8 @@ character (RULES/combat.md "Maneuvers"). Numbers only: the program rolls no dice
 attack(s): {"kind": "attack", "id": record id, "weapon": item iid or "unarmed", "name": the item name ("" = unarmed),
     "type": melee / ranged / thrown, "group", "available", "missing" (names), "to_hit", "damage", "dice" (the dice of
     the character's size, "" = none), "types" (of these dice), "parts" ((dice, flat, type, note, source name), ...), "crit_range", "crit_mult", "lucky",
+    "from" (a natural attack, package 76: the name of its carrier, "" = a weapon), "form" (the form of its
+    natural attacks and its id),
     "iterative", "hit_lines" / "damage_lines": ((label, value, (source names ...)), ...)}.
 maneuver(s): {"kind": "maneuver", "id", "name", "available", "reasons" (ids), "cost" (actions, balance, spirit),
     "weapons": ((weapon name, to_hit, damage, cmb), ...)}.
@@ -16,6 +18,7 @@ from wp.model import attack_kind as akd
 from wp.model import attack_view as av
 from wp.model import damage_parts as dp
 from wp.model import maneuver_view as mv
+from wp.model import natural
 from wp.model import records as rec
 from wp.model import sources as src
 
@@ -27,6 +30,8 @@ KEY = "source."
 def _name(ch, iid):
     if iid == UNARMED:
         return ""
+    if natural.is_ref(iid):
+        return natural.name(ch, iid)
     it = next((x for x in ch.items if x.iid == iid), None)
     return it.name if it is not None else iid
 
@@ -68,6 +73,7 @@ def attack_row(ch, a):
     item = next((x for x in ch.items if x.iid == a.weapon), None)
     record = next((r for r in ch.attacks + rec.visible(ch) if r.rid == a.record), None)
     kind = akd.kind(record, item) if record is not None else akd.MELEE
+    giver = natural.find(ch, a.weapon)
     return {"kind": "attack", "id": a.record, "weapon": a.weapon, "name": _name(ch, a.weapon), "type": kind,
             "group": a.group, "available": bool(a.available), "missing": tuple(_name(ch, m) or m for m in a.missing),
             "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a),
@@ -75,7 +81,9 @@ def attack_row(ch, a):
             "parts": tuple(_part(ch, p) for p in a.parts), "crit_range": int(a.crit_range), "crit_mult": int(a.crit_mult),
             "lucky": int(a.lucky), "iterative": int(a.iterative), "hit_lines": _lines(ch, a.to_hit_lines),
             "size": ch.size,                   # package 59 (P8, Q421): the damage hover names the dice column
-            "damage_lines": _lines(ch, a.damage_lines), "crit_hint": a.crit_hint}
+            "damage_lines": _lines(ch, a.damage_lines), "crit_hint": a.crit_hint,
+            "from": natural.carrier_name(giver.carrier) if giver else "",
+            "form": (giver.coll + "_natural", giver.cid) if giver else ()}
 
 
 def maneuver_row(ch, m):

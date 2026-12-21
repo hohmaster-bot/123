@@ -29,6 +29,7 @@ from wp.model import damage_parts as dp
 from wp.model import derived_view as dv
 from wp.model import iterative as itv
 from wp.model import items as itm
+from wp.model import natural
 from wp.model import pick_flags
 from wp.model import records as rec
 from wp.model import stats_view as stv
@@ -106,7 +107,9 @@ def crit_hint(mult):
 
 
 def _item(ch, record):
-    """The weapon card of a record. Unarmed: the "unarmed" card if the sheet has one."""
+    """The weapon card of a record. Unarmed: the "unarmed" card if the sheet has one; a natural attack: made of its carrier."""
+    if natural.is_ref(record.item):
+        return natural.card(ch, record.item)
     if record.item == UNARMED:
         return next((it for it in ch.items if it.iid == UNARMED), None)
     return ch.item(record.item)
@@ -330,7 +333,7 @@ def hand_fields(ch, record):
     """Package 24 A3: which hand holds the record's weapon and whether that is its main hand."""
     from wp.model import hands as hd
     main = record.main_hand or rd.const("hands.main_default", ch)
-    side = hd.side_of(ch, record.item) if record.item != rec.UNARMED else ""
+    side = "" if rec.is_unarmed(ch, record.item) else hd.side_of(ch, record.item)
     return {"hand": side, "main_hand": main, "off_hand": side in hd.SIDES and side != main}
 
 

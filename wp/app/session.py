@@ -248,17 +248,20 @@ class Session(Designs):
     def list_characters(self):
         return files.list_characters(self.characters_dir)
 
-    def new(self, name, character=None):
+    def new(self, name, character=None, look=None):
+        """look = the design a new character gets a copy of ("" = the look of the program; package 76, Q516)."""
+        app = self.app if look is None else designs.given(self.app, name, look)
         files.create(self.characters_dir, name, character or Character())
+        self._designs(app)
         if character is not None and character is self.character:      # "Save as": the same cells and the same look
             self._designs(designs.copied(self.app, self.name, name))
         return self.open(name)
 
-    def new_player(self, name):
+    def new_player(self, name, look=None):
         """Package 51 (owner Q376): Character > New character: the start state of factory.new_character()
         (Vospriyatie, Poisk, Bezoruzhnyj boj)."""
         from wp.model import factory
-        return self.new(name, factory.new_character())
+        return self.new(name, factory.new_character(), look)
 
     def open(self, name):
         self.character = files.load(self.characters_dir, name, self._sub())

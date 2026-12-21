@@ -79,7 +79,8 @@ def _feat(ch, entry, cost):
         raise CommandError("feat already on the sheet: %s" % entry["id"], "feat_already_sheet", values=(entry["id"],))
     t = fcat.from_entries([entry]).templates[0]
     feat = Feat(fid=t.fid, title=t.name, flags=t.flags, source=CATALOG + t.fid, cost=cost, effects=t.effects,
-                granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls, pools=t.pools, metamagic=t.metamagic)
+                granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls, pools=t.pools,
+                natural_attacks=t.natural_attacks, metamagic=t.metamagic)
     return replace(ch, feats=ch.feats + (feat,))
 
 

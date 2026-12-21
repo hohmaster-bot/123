@@ -15,6 +15,7 @@ import json
 from dataclasses import replace
 
 from wp.catalog import convert
+from wp.core import natural as na
 from wp.core import rerolls as rr
 from wp.core import resource_types as rt
 from wp.core.damage import Pool
@@ -88,7 +89,8 @@ def ability_feat(rid, a, source=None):
                 group=str(a.get("group", "")), pick=str(a.get("pick", "")), min_level=int(a.get("min_level", 0)),
                 class_level=int(a.get("level", 0)), numbers=_numbers(a), excludes=tuple(a.get("excludes", ())),
                 option=str(a.get("option", "")), choice_kind=str(a.get("choice", "")),
-                choice_tier=str(a.get("choice_tier", "")), actives=_actives(a))
+                choice_tier=str(a.get("choice_tier", "")), actives=_actives(a),
+                natural_attacks=na.from_data(a.get("natural_attacks")))
 
 
 def _status(rid, d, source=None):
@@ -102,6 +104,7 @@ def _status(rid, d, source=None):
                   duration=d.get("duration", "infinite"), note=d.get("text", ""), triggers=_triggers(d),
                   charges=Pool(int(charges), int(charges)) if charges else None,
                   rerolls=rr.from_data(d.get("rerolls")), pools=rt.grants_from_data(d.get("pools")),
+                  natural_attacks=na.from_data(d.get("natural_attacks")),
                   tags=tuple(str(t) for t in d.get("tags", ())), **extra)
 
 

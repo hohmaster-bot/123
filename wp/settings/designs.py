@@ -12,8 +12,8 @@ reader and every command works on them as before; the record of the live design 
 owner no "own": a thing is written in one place only.
 
 enter(app, name, names) = the character `name` is opened: its own part and its design become live. A character of `names`
-without a record gets a copy of what is live now, so the one layout of the versions before becomes the design of each
-existing character. Commands: design_choose, design_copy, design_rename, design_delete, design_load.
+without a record gets the shipped look (owner, package 76, Q516); only while no character has a design yet it gets the look of
+now, which belongs to nobody. given(app, name, did) = the look the player chose for a new character. Commands: design_choose, design_copy, design_rename, design_delete, design_load.
 """
 from dataclasses import replace
 
@@ -26,6 +26,7 @@ from wp.settings import store as st
 OWN_FIELDS = ("quick_layout", "notes")
 OWN_KEYS = ("pool_order", "pools_large")
 NAMES = ("id", "name")
+SHIPPED = FrozenDict()                 # a content with nothing in it = the look of the program
 
 
 def design_keys():
@@ -105,14 +106,20 @@ def _owner(app, name, rec):
 
 
 def adopt(app, names):
-    """Every character without a record gets its own copy of the design shown now. The cells and the notes go with it only
-    while they belong to nobody (the one panel of the versions before)."""
-    data, mine = live_content(app), live_own(app) if not app.owner else st.freeze({})
+    """Every character without a record gets a design of its own: the shipped look, no cells and no notes. The look, the cells
+    and the notes of now go to it only while they belong to nobody."""
+    data, mine = SHIPPED if app.owners else live_content(app), live_own(app) if not app.owner else st.freeze({})
     for name in names:
         if name not in app.owners:
             app, did = _add(app, name, data)
             app = _owner(app, name, {"design": did, "own": mine})
     return app
+
+
+def given(app, name, did=""):
+    """A new character with a look of the player's choice: its own copy of the design `did`, "" = the shipped look."""
+    app, new = _add(app, name, content(app, _need(app, did)["id"]) if did else SHIPPED)
+    return _owner(app, name, {"design": new, "own": FrozenDict()})
 
 
 def _stow(app):

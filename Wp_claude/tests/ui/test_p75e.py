@@ -11,9 +11,8 @@ from _runner import Suite  # noqa: E402
 from _p75_kit import SHOTS, click, hp, lite, press_key, ru, settle, shot  # noqa: E402
 
 from PySide6.QtCore import QPoint, Qt  # noqa: E402
-from PySide6.QtWidgets import QLineEdit  # noqa: E402
 
-from wp.ui import lite_settings  # noqa: E402
+from wp.ui import key_edit  # noqa: E402
 from wp.ui.page_window import open_page  # noqa: E402
 
 S = Suite("test_p75e")
@@ -42,7 +41,7 @@ def _():
 
 
 @S.case("window", "always on top, no frame, does not take the keyboard when it appears; the window exists only on its plates: a "
-        "click between them goes to the program underneath", (True, True, True, [True] * 5, False))
+        "click between them goes to the program underneath", (True, True, True, [True] * 7, False))
 def _():
     s, w, m = lite("window")
     lt = m.lite
@@ -67,8 +66,8 @@ def _():
     return first, ground(lt.grab().toImage())
 
 
-@S.case("keys", "the full window holds only two keys: the switch and the exit; Lite six more; folded Lite gives F2, F3, F4 back",
-        (["Ctrl+Alt+Q", "Ctrl+Shift+W"], 7, ["Ctrl+Alt+H", "Ctrl+Alt+O", "Ctrl+Alt+Q", "Ctrl+Shift+W"], False, "F2"))
+@S.case("keys", "the full window holds only two keys: the switch and the exit; Lite also fold, through, three pages and the eight cells of "
+        "the first row; folded Lite gives F2, F3, F4 back", (["Ctrl+Alt+Q", "Ctrl+Shift+W"], 4 + 3 + 8, ["Ctrl+Alt+H", "Ctrl+Alt+O", "Ctrl+Alt+Q", "Ctrl+Shift+W"], False, "F2"))
 def _():
     s, w, m = lite("keys", enter=False)
     m.sync()
@@ -81,7 +80,7 @@ def _():
 
 
 @S.case("fold", "Ctrl+Alt+H, the button and a click on the pill: one pill at the edge with the name, HP and the balance", (
-    [("pill",), True, "4 / 4"], 0, 5, 5))
+    [("pill",), True, "4 / 4"], 0, 7, 7))
 def _():
     s, w, m = lite("fold")
     lt = m.lite
@@ -115,52 +114,44 @@ def _():
     return on, told, tray, off, reset, m2.passing
 
 
-@S.case("settings", "Settings > Lite: another key for a page, one more page with its key, the opacity; the new key works at once and "
-        "the old one no longer", (True, False, ["combat", "skills", "doll", "spells"], "F6", True, 60))
+@S.case("settings", "Settings > Lite: \"Change\" and another key for a page: the new key works at once and the old one no longer; the "
+        "opacity", (True, False, "F7", 60))
 def _():
     s, w, m = lite("settings")
     box = m.settings().page.lite
-    row = box.pages["skills"]["key"]
-    row.setKeySequence(lite_settings.to_qt("F7"))
-    row.done()
+    row = box.pages["skills"]
+    click(row.buttons["change"])
+    row.edit.setKeySequence(key_edit.to_qt("F7"))
+    row.edit.done()
     press_key(m, "F7")
     new, old = m.lite.now == "skills", press_key(m, "F3")
-    click(box.add)
-    pid = s.profile("lite")["pages"][-1]["id"]
-    key = box.pages[pid]["key"]
-    assert key.findChild(QLineEdit).placeholderText() == ru("lite.set.no_key")
-    key.setKeySequence(lite_settings.to_qt("F6"))
-    key.done()
-    press_key(m, "F6")
     box.opacity.setValue(60)
     box.opacity.editingFinished.emit()
     box.window().resize(900, 900)
     box.window().grab().save(os.path.join(SHOTS, "lite_settings_dark.png"))
-    return (new, old, [p["kind"] for p in s.profile("lite")["pages"]], s.profile("lite")["pages"][-1]["key"],
-            m.lite.shown()[-1] == "page:" + pid, s.profile("lite")["opacity"])
+    return new, old, row.key.text(), s.profile("lite")["opacity"]
 
 
-@S.case("taken", "a key held by another program: Lite says which one, the others work, the settings say it under the key; the same key "
-        "for two things is refused; a bare letter warns", (True, True, True, "hotkey_conflict", True, "last_page"))
+@S.case("taken", "a key held by another program: Lite says which one, the others work, the settings say it under the key; a bare letter "
+        "warns; the last page stays", (True, True, True, True, "last_page"))
 def _():
     s, w, m = lite("taken", held=("F3",))
     told = any("F3" in t and ru("tab.skills") in t for t in w.messages)
     box = m.settings().page.lite
-    under = box.pages["skills"]["note"].text() == ru("lite.set.taken")
+    under = ru("keys.taken") in box.pages["skills"].note.text()
     works = press_key(m, "F4")
-    twice = s.settings("lite_page_set", pid="doll", key="F2").reason
-    s.settings("lite_page_set", pid="doll", key="K")
-    plain = box.pages["doll"]["note"].text() == ru("lite.set.plain")
+    s.settings("key_set", action="page:doll", key="K")
+    plain = ru("keys.plain") in box.pages["doll"].note.text()
     s.settings("lite_page_remove", pid="doll")
     s.settings("lite_page_remove", pid="skills")
-    return told, under, works, twice, plain, s.settings("lite_page_remove", pid="combat").reason
+    return told, under, works, plain, s.settings("lite_page_remove", pid="combat").reason
 
 
-@S.case("typing-a-key", "while a key is chosen in the settings the global keys wait, or F3 would switch the page", (0, 7))
+@S.case("typing-a-key", "while a key is chosen in the settings the global keys wait, or F3 would switch the page", (0, 15))
 def _():
     from PySide6.QtGui import QFocusEvent
     s, w, m = lite("typing")
-    edit = m.settings().page.lite.pages["skills"]["key"]
+    edit = m.settings().page.lite.pages["skills"].edit
     edit.focusInEvent(QFocusEvent(QFocusEvent.FocusIn))
     waiting = len(m.hotkeys.api.now)
     edit.focusOutEvent(QFocusEvent(QFocusEvent.FocusOut))
@@ -181,13 +172,12 @@ def _():
     return stays, m.lite.isVisible(), m.hotkeys.keys
 
 
-@S.case("old-file", "a lite profile from before the Lite mode (no pages) gives way to the shipped one: F2, F3, F4 and 85 %",
-        (["F2", "F3", "F4"], None))
+@S.case("no-pages", "a lite profile whose pages have no panels shows the shipped ones", (["combat", "skills", "doll"], True))
 def _():
-    from wp.settings import store as st
-    data = {"kind": st.KIND, "format": st.FORMAT, "profiles": {"lite": [{"id": "default", "name": "Default", "opacity": 100}]}}
-    prof = st.profile(st.from_data(data), "lite")
-    return [p["key"] for p in prof["pages"]], prof.get("opacity")
+    s, w, m = lite("nopages")
+    s.settings("profile_set", mode="lite", pid="default", pages=[{"id": "x"}])
+    settle()
+    return [p["id"] for p in m.lite.pages()], press_key(m, "F4")
 
 
 sys.exit(S.run())

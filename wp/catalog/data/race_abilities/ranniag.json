@@ -1110,7 +1110,14 @@
    "race": "rahim",
    "name": "Драконий хвост",
    "name_en": "Dragon tail",
-   "text": "With a melee attack: -2 AC until the start of the next turn (the button turns the status on; remove it by hand at the start of the next turn, else it ends after the second zero-initiative tick; used again while active: the duration starts again) and a tail hit: a natural attack 1d8, no extra attack penalty, the iterative penalty applies, no multi-attack penalty (the natural attack itself is parked).",
+   "text": "With a melee attack: -2 AC until the start of the next turn (the button turns the status on; remove it by hand at the start of the next turn, else it ends after the second zero-initiative tick; used again while active: the duration starts again) and a tail hit: a natural attack 1d8, no extra attack penalty, the iterative penalty applies, no multi-attack penalty (its row stands in the attack list).",
+   "natural_attacks": [
+    {
+     "id": "tail",
+     "name": "Хвост",
+     "dice": "1d8"
+    }
+   ],
    "triggers": [
     {
      "tid": "tail",

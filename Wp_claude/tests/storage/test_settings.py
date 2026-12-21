@@ -206,12 +206,11 @@ S.case("p-create-dup-switch-delete", "pkg 19: create Combat, duplicate -> combat
        "refused (Q138); deleting the copy works", (("default", "combat", "combat_1"), "combat", "profile_active", ("default", "combat")))(_profiles)
 S.case("p-last", "pkg 19: the last (and active) profile cannot be deleted", "profile_active")(
     lambda: reason(app(), "profile_delete", mode="lite", pid="default"))
-S.case("p-lite-fields", "pkg 19: lite opacity 150 out of range; 60 with its own click-through hotkey ok",
-       ("out_of_range", (60, "Ctrl+T")))(
+S.case("p-lite-fields", "pkg 19: lite opacity 150 out of range; 60 ok; its keys are not in the profile (package 76)",
+       ("out_of_range", 60, "unknown_fields"))(
     lambda: (reason(app(), "profile_set", mode="lite", pid="default", opacity=150),
-             (lambda p: (p["opacity"], p["click_through_hotkey"]))(st.profile(run(app(), (
-                 "profile_set", {"mode": "lite", "pid": "default", "opacity": 60,
-                                 "click_through_hotkey": "Ctrl+T"})), "lite"))))
+             st.profile(run(app(), ("profile_set", {"mode": "lite", "pid": "default", "opacity": 60})), "lite")["opacity"],
+             reason(app(), "profile_set", mode="lite", pid="default", show_hotkey="Ctrl+T")))
 
 
 def _export():
@@ -231,11 +230,10 @@ S.case("p-cell-kind", "pkg 19: a cell kind 'pie' is not allowed", "not_allowed")
 
 
 # ---------------------------------------------------------------- hotkeys
-S.case("h-conflict", "pkg 19: Shift+Ctrl+W on a quick button = the app's Ctrl+Shift+W -> refused (Q139); lite show hotkey too",
-       ("hotkey_conflict", "hotkey_conflict", "allowed"))(
+S.case("h-conflict", "package 76 (owner; was Q139): a key used twice is a warning, never a block: a quick button and an action of the "
+       "program take the key of another one; a key that is no key is still refused", ("allowed", "allowed", "bad_hotkey"))(
     lambda: (reason(app(), "quick_add", button={"label": "Rest", "hotkey": "Shift+Ctrl+W", "action": {"command": "tick"}}),
-             reason(app(), "profile_set", mode="lite", pid="default", show_hotkey="Ctrl+Shift+W"),
-             reason(app(), "quick_add", button={"label": "Rest", "hotkey": "Ctrl+R", "action": {"command": "tick"}})))
+             reason(app(), "key_set", action="fold", key="Ctrl+Shift+W"), reason(app(), "key_set", action="fold", key="Ctrl+")))
 
 
 # ---------------------------------------------------------------- cells against a character

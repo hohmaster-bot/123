@@ -1,5 +1,6 @@
 """Catalog entry -> sheet record (package 18): items and statuses (weapons, armor, feats, skills have their own modules).
 Fields kept only in the catalog (no sheet field): items ignore_bag_weight (a character flag). ilvl -> Item.ilvl (Q133)."""
+from wp.core import natural as na
 from wp.core import rerolls as rr
 from wp.core import resource_types as rt
 from wp.core.damage import Pool
@@ -29,6 +30,7 @@ def item_from_entry(entry, iid):
     return Item(iid=iid, name=entry["name"], effects_off=tuple(effect(e) for e in entry.get("effects_off", ())),
                 effects_on=tuple(effect(e) for e in entry.get("effects_on", ())), source="catalog:" + entry["id"],
                 pools=rt.grants_from_data(entry.get("pools")),      # package 68
+                natural_attacks=na.from_data(entry.get("natural_attacks")),
                 on_use=one_shots(entry.get("on_use")), damage_parts=damage_parts(entry.get("damage_parts")),    # package 73
                 rerolls=rr.from_data(entry.get("rerolls")), **fields)
 
@@ -46,6 +48,7 @@ def status_from_entry(entry, sid=""):
                   refresh_on_reuse=bool(entry.get("refresh_on_reuse", False)),
                   tags=tuple(str(t) for t in entry.get("tags", ())), rerolls=rr.from_data(entry.get("rerolls")),
                   pools=rt.grants_from_data(entry.get("pools")),
+                  natural_attacks=na.from_data(entry.get("natural_attacks")),
                   source="catalog:" + entry["id"], one_shot=one_shots(entry.get("one_shot")),
                   note=str(entry.get("text") or entry.get("description") or ""),
                   **{k: entry[k] for k in STATUS_EXTRA if k in entry})
@@ -97,7 +100,7 @@ def entry_from_status(st, own_source=""):
     for f in dc_fields(Status):
         k = f.name
         if k in ENTRY_SKIP or k in ("name", "effects", "one_shot", "charges", "note", "triggers", "rerolls",
-                                    "pools", "per_tick_restore", "tags"):
+                                    "pools", "natural_attacks", "per_tick_restore", "tags"):
             continue
         v = getattr(st, k)
         if v != getattr(defaults, k):
@@ -111,6 +114,8 @@ def entry_from_status(st, own_source=""):
         out["charges_max"] = st.charges.max
     if st.pools:                       # package 68
         out["pools"] = rt.grants_to_data(st.pools)
+    if st.natural_attacks:             # package 76
+        out["natural_attacks"] = na.to_data(st.natural_attacks)
     if st.tags:
         out["tags"] = list(st.tags)
     if st.note:

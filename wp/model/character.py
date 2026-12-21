@@ -9,6 +9,7 @@ from typing import Any, Dict, Optional, Tuple
 
 from wp.core.damage import Pool
 from wp.core.rerolls import Reroll
+from wp.core.natural import NaturalAttack
 from wp.core.resource_types import OwnCounter, PoolGrant, ResourcePool
 from wp.core.triggers import Trigger, TriggerNote
 from wp.core.effects import Effect, OneShot, Status
@@ -153,6 +154,7 @@ class Item:
     triggers: Tuple[Trigger, ...] = ()   # reminders on events or by hand (package 36, decision 6)
     rerolls: Tuple[Reroll, ...] = ()   # package 38 (decision 7): reroll charges this carrier grants
     pools: Tuple[PoolGrant, ...] = ()  # package 68: the resources this carrier brings (model/pool_sources.py)
+    natural_attacks: Tuple[NaturalAttack, ...] = ()   # package 76: claws, a tail ... (model/natural.py)
     brand: str = ""                    # package 47 (Ranniag): the item brand; elsewhere shown "<name> [<brand>]"
     pouch: bool = False                # package 52: in the unload (RULES/gear.md "Belt (unload)"); carried, weighs
     text: str = ""                     # package 52: the description (a base item "by agreement with the master" too)
@@ -309,6 +311,7 @@ class Feat:
     triggers: Tuple[Trigger, ...] = ()   # package 36 (decision 6)
     rerolls: Tuple[Reroll, ...] = ()   # package 38 (decision 7): reroll charges this carrier grants
     pools: Tuple[PoolGrant, ...] = ()  # package 68: the resources this carrier brings (model/pool_sources.py)
+    natural_attacks: Tuple[NaturalAttack, ...] = ()   # package 76: claws, a tail ... (model/natural.py)
     held_by: str = ""                  # package 36 (decision 14): feat:<id> / item:<id> / quirk:<id> / status:<id> /
                                        # text:<what>; "" = nothing holds it
     held_kept: bool = True             # a text holder: kept (the manual checkbox)

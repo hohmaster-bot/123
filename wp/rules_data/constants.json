@@ -183,6 +183,16 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/ui/lite_pages.py": {
+      "STEPS": "one place up or down (UI, not a rule; package 76)",
+      "MOST": "px, the end of a number box (UI, not a rule; package 76)"
+    },
+    "wp/ui/lite_mode.py": {
+      "LOOK": "taken keys named one by one (UI, not a rule; package 76)"
+    },
+    "wp/ui/key_edit.py": {
+      "COLUMNS": "columns of a row (UI, not a rule; package 76)"
+    },
     "wp/storage/file_replace.py": {
       "TRIES": "tries of a save (not a rule; package 74)",
       "WAIT": "seconds between the tries (not a rule; package 74)"
@@ -505,6 +515,9 @@
     }
   },
   "inline": {
+    "wp/ui/lite_places.py": {
+      "2": "the right end of a tuple of px (UI, not a rule; package 76)"
+    },
     "wp/ui/status_list.py": {
      "3": "a place in a tuple (the summons) (UI, not a rule; package 72)"
     },

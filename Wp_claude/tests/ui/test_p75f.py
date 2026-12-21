@@ -17,8 +17,8 @@ S = Suite("test_p75f")
 
 
 @S.case("fight-page", "F2: the name, six abilities, HP, balance, mana with the overload, the pools; the round and the squares; the "
-        "statuses; the quick panel; every number is at least 16 px, HP 20, a caption 12, a button 28",
-        (("bar", "quick", "life", "fight", "statuses"), 6, True, [16, 20, 12], 28, []))
+        "statuses; the attacks and the AC (package 76); the quick panel; every number is at least 16 px, HP 20, a caption 12, a button 28",
+        (("bar", "quick", "life", "fight", "statuses", "attacks", "defense"), 6, True, [16, 20, 12], 28, []))
 def _():
     s, w, m = lite("fight")
     lt = m.lite
@@ -33,8 +33,8 @@ def _():
 
 
 @S.case("pages", "F2, F3, F4 anywhere on the computer show Boj, Navyki, Kukla; the quick panel stays at the bottom of each; the bar "
-        "with the pages does the same by a click", ([["fight", "life", "statuses"], ["page:skills"], ["page:doll"],
-                                                     ["page:skills"]], [True] * 4, "SkillsPage"))
+        "with the pages does the same by a click", ([["attacks", "defense", "fight", "life", "statuses"], ["skills"], ["doll"],
+                                                     ["skills"]], [True] * 4, "SkillsPage"))
 def _():
     s, w, m = lite("pages")
     lt, got, low = m.lite, [], []
@@ -50,7 +50,7 @@ def _():
         shot(lt, "lite_%s_dark" % {"F2": "combat", "F3": "skills", "F4": "doll"}[key])
     click(lt.bar.pages["skills"])
     look()
-    return got, low, type(lt.plates["page:skills"].block.page).__name__
+    return got, low, type(lt.plates["skills"].block.page).__name__
 
 
 @S.case("same-commands", "\"Uron\" of Lite is the damage window of the main one, \"Lechenie\" the click on HP: the same commands, the "
@@ -156,11 +156,11 @@ def _():
     settle()
     x, y = plate.x(), plate.y()
     drag(plate.head, 600 - x, 200 - y)
-    at = tuple(lt.places()["fight"][:2])
+    at = tuple(lt.places()["combat/fight"][:2])
     drag(plate.head, 10 - plate.x(), 0)
-    left = lt.places()["fight"][0]
+    left = lt.places()["combat/fight"][0]
     drag(plate.corner, 340 - plate.width(), 0)
-    wide = lt.places()["fight"][2]
+    wide = lt.places()["combat/fight"][2]
     q = lt.plates["quick"]
     drag(q.head, SCREEN[0] - q.x() - q.width() - 9, 0)
     right = lt.places()["quick"][0] + lt.places()["quick"][2]
@@ -168,15 +168,16 @@ def _():
     s.set_editor_mode(False)
     m.leave()
     m.enter()
-    return hidden, locked, at, left, right, wide, plate.geometry().getRect()[:3] == tuple(lt.places()["fight"][:3])
+    return hidden, locked, at, left, right, wide, plate.geometry().getRect()[:3] == tuple(lt.places()["combat/fight"][:3])
 
 
-@S.case("design", "the places, the pages, the keys and the scale of Lite are the design profile: another character has its own, "
+@S.case("design", "the places, the pages and the scale of Lite are the design profile, the keys are the same for everybody: another character has its own, "
         "\"Load the profile of a character\" copies them", (True, {}, 100, True, 120))
 def _():
     s, w, m = lite("design")
-    s.settings("lite_place", plate="life", rect=[500, 90, 300, 0])
-    s.settings("lite_page_set", pid="doll", key="F6")
+    s.settings("lite_place", plate="combat/life", rect=[500, 90, 300, 0])
+    s.settings("lite_page_remove", pid="doll")
+    s.settings("key_set", action="page:skills", key="F6")
     s.settings("profile_set", mode="lite", pid="default", scale=120)
     first = s.name
     live = m.lite.scale == 1.2
@@ -190,7 +191,7 @@ def _():
     clean = (dict(s.profile("lite")["plates"]), s.profile("lite")["scale"])
     w.files.open_name(first)
     kept = s.profile("lite")
-    return (live,) + clean + (tuple(kept["plates"]["life"]) == (500, 90, 300, 0) and kept["pages"][2]["key"] == "F6", kept["scale"])
+    return (live,) + clean + (tuple(kept["plates"]["combat/life"]) == (500, 90, 300, 0) and len(kept["pages"]) == 2, kept["scale"])
 
 
 @S.case("small-and-light", "1366 x 728, the light theme, a fight with statuses: every plate inside the screen, no two over one another",

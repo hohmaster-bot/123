@@ -3,7 +3,8 @@
 - An attack record = weapon + ONE chosen weapon group + grip + attack stat.
   Bonuses come ONLY from the chosen group; never from two groups at once; parent
   groups add no bonuses (levels and basics still follow D16).
-- Attacks are shown only for weapons held in the hands, plus the unarmed attack (always).
+- Attacks are shown only for weapons held in the hands, plus the unarmed attack (always) and the natural attacks
+  (package 76, wp/model/natural.py).
 - Up to two records are marked primary; a single visible weapon record is primary
   automatically. Passive group bonuses (balance regen +1, parry...) come from the
   primary records' groups; "Unarmed combat" bonuses always work, even when armed.
@@ -12,6 +13,7 @@ from wp.catalog.weapons_catalog import BASIC, CONTACT, UNARMED_COMBAT
 from wp.core import bonuses as bo
 from wp.core import weapons as wpn
 from wp.model import items as itm
+from wp.model import natural
 from wp.model.character import SHIELD, AttackRecord
 from wp.rules_data import rules as rd
 
@@ -54,8 +56,8 @@ def held_ids(ch):
 
 
 def is_unarmed(ch, iid):
-    """The unarmed attack or a copy of its card (package 69 C): needs nothing in the hands."""
-    return iid == UNARMED or any(it.iid == iid and itm.unarmed(it) for it in ch.items)
+    """The unarmed attack, a copy of its card (package 69 C) or a natural attack (package 76): needs nothing in the hands."""
+    return iid == UNARMED or natural.is_ref(iid) or any(it.iid == iid and itm.unarmed(it) for it in ch.items)
 
 
 def required_items(ch, record):
@@ -105,12 +107,12 @@ def copies(ch):
 
 
 def visible(ch):
-    """Records of weapons in the hands, plus the unarmed record (explicit or default) and its copies."""
+    """Records of weapons in the hands, the unarmed record (explicit or default) and its copies, the natural attacks."""
     held = {i for i in in_hands_ids(ch) if not is_unarmed(ch, i)}
     out = [r for r in ch.attacks if r.item in held]
     unarmed = [r for r in ch.attacks if r.item == UNARMED]
     out += unarmed or [default_unarmed()]
-    return tuple(out + copies(ch))
+    return tuple(out + copies(ch)) + natural.records(ch)
 
 
 def primary(ch):

@@ -149,12 +149,12 @@ def _files():
     s.open("Z")
     out.append(shown(s))
     s.delete("A2")
-    s.new("N")                                             # a new one: the look of now, no cells of another character
+    s.new("N")                                             # a new one: the shipped look (package 76), no cells
     return tuple(out + [shown(s), tuple(sorted(s.app.owners))])
 
 
-S.case("a-files", "Save as takes the look and the cells, a rename keeps them, a new character starts with the look only",
-       ((22, 5, ("undo",)), (22, 5, ("undo",)), (22, 5, ()), ("N", "Z")))(_files)
+S.case("a-files", "Save as takes the look and the cells, a rename keeps them, a new character starts with the shipped look (Q516)",
+       ((22, 5, ("undo",)), (22, 5, ("undo",)), (13, 8, ()), ("N", "Z")))(_files)
 
 
 def _broken():
