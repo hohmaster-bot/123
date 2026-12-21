@@ -5,8 +5,8 @@ number), "resist:<damage type>" (value), "spell_resistance" (value). Sources: an
 template, feats, worn items, consumable statuses, statuses, injuries), active by the rules of that source.
 Stacking: the normal typed-bonus rules per target (same type -> larger wins; flat adds), bonuses.stack.
 Damage types are data (wp/catalog/data/damage_types.json). DR works on the physical types only.
-reductions(ch, types, skip): the flat reduction per damage type for take_damage: the larger of DR (physical types)
-and resist:<type> (one reduction per part, the rule "overlap is not modelled"; assumption Q119), minus the keys in
+best_flat(ch, types, skip): the flat reduction of one part of a hit (model/hit_parts.py): the larger of DR (physical
+types) and resist:<type> (one reduction per part, the rule "overlap is not modelled"; assumption Q119), minus the keys in
 `skip` (the player's choice before the hit: "dr", "resist:fire"...).
 """
 from dataclasses import dataclass
@@ -104,23 +104,3 @@ def best_flat(ch, types, skip=(), given=None):
         found.append((GIVEN, int(flat.get(t, 0))))
     key, value = max(found, key=lambda x: x[1], default=("", 0))
     return (key, value) if value > 0 else ("", 0)
-
-
-def reductions(ch, types, skip=(), given=None):
-    """Reductions for one hit: per damage type the larger of DR (physical) / resist:<type> / the caller's flat value;
-    the caller's percent values are kept."""
-    given = given or dm.Reductions()
-    flat = dict(given.flat)
-    d = 0 if DR in skip else dr(ch)
-    for t in set(types):
-        own = 0 if (stg.RESIST + t) in skip else resist(ch, t)
-        best = max(own, d if t in PHYSICAL else 0, int(flat.get(t, 0)))
-        if best:
-            flat[t] = best
-    mods = dict(given.modifier)
-    for t in set(types):
-        m = 0 if (PERCENT + t) in skip else modifier(ch, t)
-        if m:
-            mods[t] = m
-    return dm.Reductions(percent=dict(given.percent), flat=flat, modifier=mods,
-                         order=tuple(ch.rules_settings.damage_order))

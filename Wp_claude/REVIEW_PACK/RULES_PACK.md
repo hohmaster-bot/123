@@ -765,6 +765,8 @@ Mechanism: ARCH/mechanisms.md#triggers-and-reminders.
   MANUAL trigger = a button on the ability card (there is no "end of session" button: Q122).
 - Actions (closed list): add_status(id), change_resource(id, n), add_reminder(text), add_pain(n),
   reduce_injury_points(n) (= OT, never below 0), run_command(name, params) from an allowlist (data).
+  [OWNER, package 73] + add_injury_points(n), change_typed(id) (the player types what they rolled), and change_resource
+  reaches every counter of "One-time changes" below, up and down.
 - Test: cycle_end reminder "+2 comfort" with its button; unhandled stays visible.
 
 #### Reminders from effects [OWNER, package 38, decision 4]
@@ -842,6 +844,23 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
   (package 58), keep_on_long_rest (Q498).
 - Tests: 3 rounds: on after ticks 1 and 2, off after tick 3; five statuses with the five ends: 3 ticks, end of combat, short
   rest, long rest take one each, «Вручную» stays.
+
+#### One-time changes [OWNER, package 73; L2]
+Owner words: "любой источник может влиять на любой. Снижать хп, давать дебаф (статус) по окончанию с другим статусом".
+Mechanism: ARCH/mechanisms.md#hits-and-one-time-changes.
+- The one-time part of a status (when it starts), of an item or a consumable (at every use) and a trigger action change ANY
+  counter of the sheet up or down: HP, temporary HP, balance, BP, spirit, mana, overload, comfort, attention, training,
+  experience, ОВ, morale (in combat), ОТ, pain, money, a class resource, spell slots of a circle, damage and drain of a stat.
+  A number that is computed (AC, speed, maximums ...) is changed by an effect, not once (Q508).
+- A row = what, how much (minus = take away), and a die if there is one: "1d8" = the program asks what the player rolled and
+  adds it to the number; "-1d8" takes it away. The program rolls nothing. Not answered: a reminder with a button waits.
+- Up: not above the maximum, nothing while the restoring of that resource is blocked. Temporary HP do not add up: the bigger
+  stays. Down: not below 0; HP, morale and money may go below. Permanent pain stays.
+- A one-time loss of HP is a change, not a hit: no reductions, no balance, no pain (Q507). Stat damage and drain go the
+  way of every stat damage (balance, ОТ, pain).
+- Example: a potion "HP 1d8, ОТ +3": the player rolled 6: HP 10 -> 16, ОТ 1 -> 4. Use and number = one undo.
+- A status may start another one when it ends: "Aftermath" below; the other one may have its own one-time part. Example: a
+  debuff of 2 rounds, after it a status with HP -4 once.
 
 #### Aftermath [OWNER 2026-12-08, package 56]
 Owner words: "On end (manual or automatic) an AFTERMATH debuff can be applied (rage fatigue) ... it is an optional field
@@ -1389,6 +1408,22 @@ What this section adds:
 Rounding [OWNER]: damage is never fractional; round UP (against the player). 10 dmg, 25% -> 7.5 -> 8.
 Example (with the defense.md order): 10 fire, a percent reduction 50% -> 5, flat 2 -> 3, temp HP 0 -> HP -3, balance -3.
 Spell Resistance is separate (vs spells, not a damage step).
+
+#### A hit from parts [OWNER, package 73; L1, UI/DESIGN_SYSTEM.md 10.3]
+Mechanism: ARCH/mechanisms.md#hits-and-one-time-changes.
+- ONE hit may have several parts. A part = a number and up to three tags: damage types (the 12), or a stat with a kind:
+  "урон" (ability damage), "истощение" (ability drain), "иное". The owner's example: `2 | огонь | дробящее`, `1 | —`,
+  `3 | Сила | истощение` with no reductions: HP -(2 + 1) = -3, balance -(2 + 1 + 3 x 3) = -12, Strength drain 3.
+- Balance, overflow and pain are counted ONCE for the whole hit: balance 5 in the example: -5, overflow 12 - 5 = 7 -> ОТ,
+  pain +1 (one hit = one pain). One journal line, one undo.
+- Every part gets ONE reduction: the biggest of DR (when a physical type is among its tags) and the flat resistance of each of
+  its types (Q119). The player may switch a reduction off for this hit (the gear). A part without a type gets none (Q504).
+- "иное" = ability damage that does not touch the balance (Q505: the rules name no number for it).
+- Stat parts go the same way as every ability damage (x 2) and drain (x 3), "Balance" below. They do not lower the combat
+  maximum of the balance (Q450); the HP parts do, as any hit.
+- Two forms of one window: simple (a number, Enter: every Enter is its own hit with its own pain, no type) and complex.
+  The result is shown before «Применить» by the same command.
+- The old single damage is the case of one part; its numbers did not change.
 
 #### Balance [OWNER]
 - Second bar next to HP, lost together with HP. Usually balance < HP max.
@@ -2264,6 +2299,16 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
 - Spiked gauntlets: you cannot parry with them; it is the same as parrying with an empty hand.
 - Unarmed combat has no privileges [OWNER, Q20]: its qualification is Skilled (4); until it is trained to level 4
   the unarmed attack takes the -4 "not qualified" penalty.
+
+#### Damage parts [OWNER, package 73]
+Owner words: "если мой меч наносит д6 физ и д6 огонь то нужно иметь возможность это записать. Просто что бы видно было."
+- The card of a weapon may have more damage parts: how many dice, the die, a number, the type. The count and the number may be
+  formulas of the level, like the damage of a spell. They belong to this weapon and are shown while it works.
+- Any other source (an enchantment = the "activated" tab, a status, an ability, a ring ...) adds a part by an effect «Ещё урон:
+  <type>» with the value 1d6, 1d6+2 or 2. It stands at every attack; an effect of a weapon or bound to a weapon: only there.
+- The attack shows the whole line: «1d6+3 рубящее + 1d6 огонь»; the hover names the source of every part. The type of the first
+  part comes from the card (P / S / B = колющее / рубящее / дробящее).
+- Shown only: nothing is rolled, added to the damage number or applied by itself.
 
 #### Mastery bonuses in the final numbers [OWNER]
 - Weapon mastery bonuses stack with themselves by their own rules, then are added as FLAT to AC (parry), attack, damage.
@@ -3595,6 +3640,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | comfort_rate_bonus | training per comfort point in exchange_comfort |
 | const: | any numeric rule constant (const:<id> of wp/rules_data/constants.json): the value is added, or replaces it with the note 'replace' (package 37, owner decision 1) |
 | crit_mult | crit multiplier (weapon id = that weapon only) |
+| damage_part: | one more part of the damage of every weapon attack (package 73): Effect.dice + the value, of this damage type; shown only |
 | damage_per_pain | damage bonus per pain point (race rule) |
 | dex_loss_cells | AC cells losing Dex and dodge: cells added (value >= 0) or removed (value < 0) (package 24 B2) |
 | dex_loss_chance_pct | percent chance that the Dex loss is cancelled in a Dex-loss cell (package 24 B2) |

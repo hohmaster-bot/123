@@ -243,13 +243,15 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Package 72 (owner 2026-12-17; RULES/buffs.md "Filters and colours", "How a status starts", "When a status ends"): the KIND of a status: `wp/model/status_kinds.py` kind_of (the source ref, else the catalog word Status.source_kind, else own). The END: effects.PICKED_ENDS (infinite, end_of_combat, short_rest, long_rest) + ticks; effects.end_at(statuses, duration) is called by end_combat and by both rests (resource_cmds); apply_status / spell_status take `end`; edit_entry of duration / full_ticks restarts a running one (edit_cmds._status_end). One field: `wp/app/status_end.py` (text <-> duration + full_ticks), `wp/ui/end_field.py` (EndField, ask_end), used by the forms, the status window, "+ Статус". The START: `wp/app/spell_self.py` (statuses of a catalog spell on the character; on_cast = the buffs; quick_steps for a quick button), `wp/model/spell_blocks.py` (the block of a known spell, else of the catalog spell of its name), tab_spells.start_statuses (its own undo step). The block: `wp/app/status_list.py` (items, filters, hover), `wp/ui/status_list.py` (StatusBox, StatusesBlock), `wp/app/status_add.py` + `wp/ui/status_add.py` (the dialog). Colours: theme tokens status_<kind>, signs in theme_schema marks. Tests: model/test_pkg72a, ui/test_p72; breaks/pkg72.py. Limits: Q497-Q500, Q502.
 
 ## Hits and one-time changes
-- What (package 73): a hit made of parts (one balance loss, one overflow, one pain, one journal line, one undo) and a one-time
+- What: (package 73) a hit made of parts (one balance loss, one overflow, one pain, one journal line, one undo) and a one-time
   change of any counter of the sheet, up or down, from any source.
 - Data: the rows of a hit are tuples (number, tag, ...), a tag = a damage type or "str:damage|drain|other";
   `OneShot` (wp/core/effects.py: resource, amount, dice) in `Status.one_shot` and `Item.on_use`; trigger actions
   change_resource, change_typed, add_injury_points (wp/rules_data/triggers.json); `Item.damage_parts` (`SpellDamage`).
 - Commands: `take_hit(rows, skip, note)`, `take_damage` (its one-row case), `use_consumable`, `activate_status`, `apply_status`,
   `run_trigger_action(nid, typed)`. Their result carries "changes": {target: the real change} for the journal.
+- Views: `attacks` (types, parts), `statuses` (triggers: the notes that wait for a number), `effect_targets` (damage_part:<type>).
+- Numbers: balance.per_ability_damage, balance.per_ability_drain (constants.json); the amounts inside the data of the sources.
 - The order of a hit: hit_parts.parse -> reduced (one reduction per row, defense_view.best_flat) -> core/damage.land (HP, then
   balance for HP and stats together, overflow, pain) -> the stat rows. The window runs the same command dry (hit_data.offer).
 - The typed number: a row with dice leaves a TriggerNote (tid one_time, action change_typed); Session asks the window
