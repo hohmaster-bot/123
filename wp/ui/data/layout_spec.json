@@ -76,7 +76,10 @@
  },
  "lite": {
   "number": 16, "hp": 20, "caption": 12, "button": 28, "pad": 8, "gap": 8, "row": 24,
-  "pill": {"title": "layout.lite.pill", "w": 240, "h": 36},
+  "snap": 16, "least_w": 120, "bar_w": 2000,
+  "pill": {"title": "layout.lite.pill", "w": 240, "h": 36, "pos": [0, 72]},
+  "bar": {"w": 280, "pos": [16, 16]},
+  "page": {"w": 460, "h": 560, "least": 160, "pos": [16, 72]},
   "panels": [
    {"id": "life", "title": "layout.lite.life", "w": 280, "pos": [16, 72]},
    {"id": "fight", "title": "layout.lite.fight", "w": 280, "pos": [16, 260]},

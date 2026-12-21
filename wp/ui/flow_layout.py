@@ -23,6 +23,14 @@ class FlowLayout(QLayout):
     def addItem(self, item):
         self._items.append(item)
 
+    def addWidget(self, widget):
+        """Package 75: a new widget counts at once. Qt shows it only on the next event, and a hidden item has no size, so a
+        list rebuilt by a command was measured as empty and its block fell to one line."""
+        super().addWidget(widget)
+        parent = self.parentWidget()
+        if parent is not None and parent.isVisible() and not widget.testAttribute(Qt.WA_WState_ExplicitShowHide):
+            widget.show()
+
     def insertWidget(self, at, widget):
         """Package 70: a widget in the middle of the row (the squares of the actions)."""
         self.addWidget(widget)

@@ -696,15 +696,16 @@
      ]
     }
    ],
-   "opacity": 100,
-   "click_through": false,
-   "click_through_hotkey": "",
-   "always_on_top": true,
-   "show_hotkey": "",
-   "lock_layout": false,
-   "snap_to_grid": false,
-   "grid_size": 8,
-   "monitor_scale": {}
+   "scale": 100,
+   "pages": [
+    {"id": "combat", "kind": "combat", "key": "F2"},
+    {"id": "skills", "kind": "skills", "key": "F3"},
+    {"id": "doll", "kind": "doll", "key": "F4"}
+   ],
+   "plates": {},
+   "show_hotkey": "Ctrl+Alt+H",
+   "click_through_hotkey": "Ctrl+Alt+O",
+   "exit_hotkey": "Ctrl+Alt+Q"
   }
  ]
 }

@@ -47,6 +47,7 @@ def build(win):
     v = win.menus["view"] = bar.addMenu("")
     a = _act(win, v, "character_sheet", lambda: __import__("wp.ui.sheet_window", fromlist=["x"]).open_sheet(win))
     a.setShortcut(SHEET_KEY)                                                    # package 66: the read-only sheet
+    _act(win, v, "lite", lambda: __import__("wp.ui.lite_mode", fromlist=["x"]).of(win).enter())      # package 75 (D20)
     v.addSeparator()
     win.menus["theme"] = v.addMenu("")
     win.theme_group = None
@@ -131,7 +132,7 @@ def retranslate(win, tr):
     win.actions["top.catalog"].setText(tr("menu.catalog"))
     for key in ("new_character", "new_demo", "open", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
                 "layout_editor", "notes", "sheet_editor", "records_editor", "class_card", "hp_rolls", "choices",
-                "statuses", "character_sheet", "second_strip", "designs", "design_load"):
+                "statuses", "character_sheet", "second_strip", "designs", "design_load", "lite"):
         win.actions[key].setText(tr("menu." + key))
     lang = win.session.setting("language")
     for lg in LANGS:
@@ -159,5 +160,6 @@ def update_enabled(win):
     win.actions["statuses"].setEnabled(ch is not None)             # package 56: the status window
     win.actions["character_sheet"].setEnabled(ch is not None)      # package 66
     win.actions["design_load"].setEnabled(ch is not None)          # package 75
+    win.actions["lite"].setEnabled(ch is not None)
     win.actions["save"].setEnabled(win.session.character is not None)
     win.actions["save_as"].setEnabled(win.session.character is not None)

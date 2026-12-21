@@ -215,6 +215,19 @@
      "NAME_LEAST": "px, the narrowest name (UI, not a rule; package 72)",
      "AIR": "px inside a box (UI, not a rule; package 72)"
     },
+    "wp/ui/lite_window.py": {
+     "PERCENT": "percent arithmetic (not a rule)"
+    },
+    "wp/ui/overlay_win.py": {
+     "WM_HOTKEY": "a number of the Windows API (not a rule; package 75)",
+     "MODS": "a number of the Windows API (not a rule; package 75)",
+     "MOD_NOREPEAT": "a number of the Windows API (not a rule; package 75)",
+     "VK_F1": "a number of the Windows API (not a rule; package 75)",
+     "NAMED": "a number of the Windows API (not a rule; package 75)",
+     "HWND_TOPMOST": "a number of the Windows API (not a rule; package 75)",
+     "SWP_STAY": "a number of the Windows API (not a rule; package 75)",
+     "ICON": "px, the picture of the tray icon (UI, not a rule; package 75)"
+    },
     "wp/ui/status_add.py": {
      "TEXT_LINES": "the lines of the text field (UI, not a rule; package 72)",
      "BOOK_PX": "px, the picture on a button (UI, not a rule; package 75)",

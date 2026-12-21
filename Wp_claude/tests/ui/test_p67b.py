@@ -324,8 +324,8 @@ def _():
     return names, shown
 
 
-@S.case("later", "package 67 C: Lite, Quick access and Icons are not built yet: one line says so", (
-    [i18n.t("settings_tab.later", "ru")] * 3, ["icons", "lite", "quick"]))
+@S.case("later", "package 67 C: Quick access and Icons are not built yet: one line says so (package 75: Lite is)", (
+    [i18n.t("settings_tab.later", "ru")] * 2, ["icons", "quick"]))
 def _():
     page = open_page(win("warrior"), "settings").page
     return [x.text() for x in page.later.values()], sorted(page.later)

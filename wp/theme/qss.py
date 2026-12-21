@@ -42,6 +42,7 @@ BODY = "body"
 NORMAL = "normal"                      # the density when none is given
 BRIGHT = 0.18                          # a background over this luminance = a light theme
 SIDES = 2                              # a border stands on both sides
+HEX, RGB_AT, NEWLINE = 16, (1, 3, 5), "\n"      # "#rrggbb"
 
 
 class ThemeError(ValueError):
@@ -226,3 +227,10 @@ def build_qss(theme, scale=1.0, fallback=None, template=None, fonts=None, densit
     shell = load_shell()
     rules = (load_template() + shell["rules"]) if template is None else template
     return _render(rules, scaled(theme, scale, fallback, shell, fonts, density))
+
+
+def lite_qss(toks, opacity, sizes):
+    """The rules of the Lite mode over the same style (package 75): the plate of `opacity` percent, the sizes of section 9."""
+    rgb = ", ".join(str(int(toks["surface"][i:i + SIDES], HEX)) for i in RGB_AT)
+    own = dict(toks, plate="rgba(%s, %d%%)" % (rgb, int(opacity)), **{"lite_" + k: str(v) for k, v in sizes.items()})
+    return NEWLINE + _render(_json(TEMPLATE)["lite"], own)

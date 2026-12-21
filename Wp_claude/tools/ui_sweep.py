@@ -26,7 +26,7 @@ from wp.model.character import Item, Usage  # noqa: E402
 from wp.storage import character_io as cio  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
 
-SKIP_ACTIONS = ("exit",)               # would end the sweep window
+SKIP_ACTIONS = ("exit", "lite")       # would end / hide the sweep window
 CLOSE_MS = 50                          # a modal window left open is read and closed by this timer
 DEPTH = 2                              # a window opened from a window is read too, its buttons are not pressed
 
@@ -142,6 +142,8 @@ class Sweep(object):
         if cid in self.pressed or not shiboken6.isValid(w) or not w.isEnabled():
             return
         self.pressed.add(cid)
+        if cid.endswith("/enter") and "LiteBox" in cid:    # it leaves the full window: lite() reads Lite by itself
+            return
         self.win.answer, self.win.answer_text, self.win.answer_path = False, "", ""
         before = set(tops())
         try:
@@ -279,6 +281,21 @@ class Sweep(object):
         self.statuses()
         self.damage()
         self.quick()
+        self.lite()
+
+    def lite(self):
+        """Package 75: the Lite mode: its plates, the menu of the icon at the clock, the section of the settings."""
+        from wp.ui import lite_mode
+        mode = lite_mode.of(self.win)
+        mode.enter()
+        for page in [p["id"] for p in self.session.profile("lite")["pages"]]:
+            mode.page(page)
+            pump(1)
+            if page == "combat":
+                self.scan(mode.lite, "lite:window")
+        self.scan_menu(mode.tray.menu, "menu:tray")
+        self.scan(mode.settings().page.lite, "window:PageWindow:settings")
+        mode.leave()
 
     def quick(self):
         """Package 74: the chooser of an empty cell of the quick panel and the menu of a filled one."""

@@ -115,6 +115,16 @@ class Stats(QWidget):
         return w
 
 
+def fill_stats(stats, tr, session, table):
+    """The six CURRENT scores coloured by their mark (stat_good / stat_bad); the hover = the breakdown."""
+    from wp.app import ability_hits as ah
+    from wp.ui import tab_abilities as tab
+    for a, text, mark in ah.stats_line(tr, table):
+        c = stats.cell(a)
+        c.set_texts(text.rsplit(" ", 1)[0], str(int(table[a]["current"])), num.signed(int(table[a]["mod"])), tab.mark_name(mark))
+        c.setToolTip(tab.tip(tr, session, a, table[a]))
+
+
 class ExperienceStrip(Block):
     """The experience: the numbers over the glass bar (progress_pct), "Level up" while the level can be taken (asks, then
     the hit-die roll, runs level_up and shows the reminders), the button of the character sheet (F2). The HP of the
@@ -278,18 +288,9 @@ class IdentityBlock(Block):
         self.level.setText(tr("identity.level", level=sh["level"]))
         self.race.setText(self.session.character.race_name)
         self.race.setVisible(bool(self.race.text()))
-        self._show_stats(tr, sh.get("ability_table") or {})
+        fill_stats(self.ability, tr, self.session, sh.get("ability_table") or {})
         self.state.show_data(tr, self.session)
         self.stale = True
-
-    def _show_stats(self, tr, table):
-        """The six CURRENT scores coloured by their mark (stat_good / stat_bad); the hover = the breakdown."""
-        from wp.app import ability_hits as ah
-        from wp.ui import tab_abilities as tab
-        for a, text, mark in ah.stats_line(tr, table):
-            c = self.ability.cell(a)
-            c.set_texts(text.rsplit(" ", 1)[0], str(int(table[a]["current"])), num.signed(int(table[a]["mod"])), tab.mark_name(mark))
-            c.setToolTip(tab.tip(tr, self.session, a, table[a]))
 
     def stats_text(self):
         """The abilities as the player reads them (tests)."""

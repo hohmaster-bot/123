@@ -2,6 +2,8 @@
 thickness of the bars, UI/DESIGN_DECISIONS_2026-12-21b.md; the Lite mode, UI/DESIGN_SYSTEM.md 9, ARCH/surfaces.md)."""
 A, AU, B, R = ("storage/test_pkg75a.py",), ("ui/test_p75a.py",), ("ui/test_p75b.py",), ("ui/test_p75d.py",)
 DS, RA, SA = "wp/settings/designs.py", "wp/ui/run_action.py", "wp/app/status_add.py"
+LM, LW = "wp/ui/lite_mode.py", "wp/ui/lite_window.py"
+E, F = ("ui/test_p75e.py",), ("ui/test_p75f.py",)
 CC, SB = "wp/commands/combat_cmds.py", "wp/model/spell_blocks.py"
 
 ENTRIES = [
@@ -45,6 +47,41 @@ ENTRIES = [
          rule="B2: the thickness changes only in the editor mode"),
     dict(id="p75-bars-group", file="wp/ui/resources_block.py", old="            w, h = self.flask(bs.ACCOUNT if rid in RES[\"account\"] or rid in account else kind)",
          new="            w, h = self.flask(bs.HP)", suites=R, rule="B2: every group has its own thickness"),
+    # ------------------------------------------------------------ D: the Lite mode
+    dict(id="p75-lite-both", file="wp/ui/window.py", old="        self.asleep = True\n",
+         new="", suites=E+F, rule="D: the full window sleeps while Lite is on"),
+    dict(id="p75-lite-hide", file=LM, old="        self.lite.hide()\n        if self.win.gone:",
+         new="        if self.win.gone:", suites=E, rule="D: Lite goes when the full window comes"),
+    dict(id="p75-lite-page-keys", file=LM, old="if what == ls.EXIT or self.on and (not what.startswith(ls.PAGE) or not self.folded):",
+         new="if True:", suites=E, rule="D: the page keys belong to unfolded Lite only"),
+    dict(id="p75-lite-pause", file=LM, old="{} if self.paused else self.wanted()",
+         new="self.wanted()", suites=E, rule="D: the keys wait while one is chosen"),
+    dict(id="p75-lite-warn", file=LM, old="            if taken:\n",
+         new="            if False:\n", suites=E, rule="D: a taken key is named"),
+    dict(id="p75-lite-way-back", file=LM, old="if on and not self.way_back():",
+         new="if False:", suites=E, rule="D: clicks through only with a way back"),
+    dict(id="p75-lite-mask", file=LW, old="        self.setMask(region)\n",
+         new="", suites=E, rule="D: empty space passes the clicks"),
+    dict(id="p75-lite-locked", file=LW, old="        if not self.lite.editing():\n            return None\n",
+         new="", suites=F, rule="D: nothing moves outside the editor mode"),
+    dict(id="p75-lite-place", file=LW, old='        return self.lite.win.session_settings("lite_place", plate=self.pid, rect=[x, y, w, h])',
+         new="        return None", suites=F, rule="D: the places are written to the profile"),
+    dict(id="p75-lite-snap", file=LW, old='near = int(SPEC["snap"] * self.scale) if plate.start is not None else 0',
+         new="near = 0", suites=F, rule="D: a plate sticks to the edge of the screen"),
+    dict(id="p75-lite-quick", file=LW, old="        return FIRST + (COLUMN",
+         new="        return FIRST[:1] + (COLUMN", suites=F, rule="D: the quick panel stands on every page"),
+    dict(id="p75-lite-pages", file="wp/settings/data/default_profiles.json", old='"key": "F3"',
+         new='"key": "F5"', suites=E+F, rule="D: F2, F3, F4 by default"),
+    dict(id="p75-lite-old", file="wp/settings/store.py", old=' if "pages" in p]',
+         new="]", suites=E, rule="D: a lite profile without pages gives way to the shipped one"),
+    dict(id="p75-lite-conflict", file="wp/settings/settings_cmds.py", old="for key, what in lite.own_keys(p)]",
+         new="for key, what in ()]", suites=E, rule="D: one key for two things is refused"),
+    dict(id="p75-lite-last-page", file="wp/settings/lite.py", old="    if len(pages) == 1:",
+         new="    if False:", suites=E, rule="D: one page always stays"),
+    dict(id="p75-lite-heal", file="wp/ui/lite_blocks.py", old="self.open_editor(HP) if button == HEAL else super()",
+         new="super()", suites=F, rule="D: Healing = the click on HP"),
+    dict(id="p75-flow-new", file="wp/ui/flow_layout.py", old="            widget.show()\n",
+         new="            pass\n", suites=F, rule="a list rebuilt by a command keeps its height"),
     # ------------------------------------------------------------ C: the tests
     dict(id="p75-item-bonus", file="wp/model/sheet_targets.py", old="e.target in (wpn.ITEM_HP, wpn.ITEM_HARDNESS)]",
          new="e.target in (wpn.ITEM_HP,)]", suites=("model/test_pkg17.py",), rule="the hardness of an item is changed by statuses"),

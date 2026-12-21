@@ -2,7 +2,7 @@
 the right, shown in the own window of the top menu "Settings".
 
 Look: the theme (the shipped and own ones, "As in the system"), the density, the text-size slider, the scale, the
-window background, a live preview. Modes: what opens at the start (Lite is not built yet). Lite, Quick access, Icons and
+window background, a live preview. Modes: what opens at the start. Lite: lite_settings.py. Quick access, Icons and
 pictures: "Will come later". Language. More: the theme editor, the layout editor and "restore the default layout", the
 exact fonts and flask sizes, the one-time hints, the backups, the rule constants (only in the editor mode), autosave,
 the journal mode, the quick grid (until its gear stands on the panel itself), the editor mode.
@@ -22,6 +22,7 @@ from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import tab_logic
 from wp.ui.background_box import BackgroundBox
+from wp.ui.lite_settings import LiteBox
 from wp.ui.look_preview import LookPreview
 from wp.ui.shell_data import SHELL
 
@@ -116,7 +117,10 @@ class SettingsPage(QWidget):
         area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         inner = QWidget()
         lay = QVBoxLayout(inner)
-        if not keys:
+        if sid == LITE:                    # package 75 D
+            self.lite = LiteBox(self.block.win)
+            lay.addWidget(self.lite)
+        elif not keys:
             self.later[sid] = QLabel()
             self.later[sid].setObjectName("muted")
             lay.addWidget(self.later[sid])
@@ -278,8 +282,6 @@ class SettingsPage(QWidget):
             combo = self.w[key]
             for i in range(combo.count()):
                 combo.setItemText(i, tr(prefix + combo.itemData(i)))
-        mode = self.w["default_mode"]
-        mode.model().item(mode.findData(LITE)).setEnabled(False)       # the Lite mode is not built yet
         for i in range(self.w["ui_scale"].count()):
             self.w["ui_scale"].setItemText(i, tr("settings_tab.percent", n=round(float(self.w["ui_scale"].itemData(i))
                                                                                   * PERCENT)))
@@ -289,6 +291,7 @@ class SettingsPage(QWidget):
             spin.setPrefix(tr("settings_tab.flask_width" if axis == W else "settings_tab.flask_height") + " ")
         self.w["background"].retranslate(tr)
         self.preview.retranslate(tr)
+        self.lite.retranslate(tr)
         self._show()
         self.fit_content()
 
@@ -357,5 +360,6 @@ class SettingsPage(QWidget):
             self.labels["rule_constants"].setVisible(editing)
             w["background"].refresh(s)
             self.preview.refresh(s)
+            self.lite.refresh(s)
         finally:
             self._busy = False

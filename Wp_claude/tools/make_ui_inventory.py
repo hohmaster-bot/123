@@ -124,7 +124,7 @@ def markdown(data, rules, tr, jr):
     for r in rows:
         if r["area"] not in areas:
             areas.append(r["area"])
-    order = {"block": 0, "tab": 1, "popup": 2, "menu": 3, "window": 4, "question": 5, "form": 6}
+    order = {"block": 0, "tab": 1, "popup": 2, "menu": 3, "lite": 4, "window": 5, "question": 6, "form": 7}
     for area in sorted(areas, key=lambda a: (order[a.split(":")[0]], a)):
         out += ["## " + area_title(rules, area, tr), "", t["head"], "|---|---|---|---|---|"]
         for r in rows:

@@ -39,7 +39,7 @@ def settings_command(fn):
 
 
 def settings_dispatch(app, name, /, **params):
-    from wp.settings import designs, images, note_cmds, screen_settings  # noqa: F401  (register the image / hint /
+    from wp.settings import designs, images, lite, note_cmds, screen_settings  # noqa: F401  (register the image / hint /
     #                                                              profile / note / design commands)
     if name not in REGISTRY:
         raise CommandError("unknown settings command: %r" % (name,), "unknown_command", command=name)
@@ -81,7 +81,8 @@ def check_hotkeys(app):
     if bad:
         return bad
     for p in app.profiles["lite"]:
-        own = [(p.get(k, ""), "lite:%s:%s" % (p["id"], k)) for k in ("show_hotkey", "click_through_hotkey") if p.get(k)]
+        from wp.settings import lite
+        own = [(key, "lite:%s:%s" % (p["id"], what)) for key, what in lite.own_keys(p)]
         bad = _conflict(base + own)
         if bad:
             return bad
@@ -241,7 +242,7 @@ def profile_set_active(app, mode="", pid=""):
 
 @settings_command
 def profile_set(app, mode="", pid="", **fields):
-    """Profile-wide fields (lite: opacity, click_through and its hotkey, always_on_top, show_hotkey, lock_layout...)."""
+    """Profile-wide fields (lite: opacity, scale, its hotkeys...)."""
     if "id" in fields:
         raise CommandError("an id cannot be changed", "id_not_editable", values=("id",))
     p = dict(_profile(app, mode, pid))

@@ -1,5 +1,5 @@
 """Overlay spike (package 28 C): a small always-on-top window over a browser / VTT. NOT part of wp, no Session,
-no character files; stub numbers in memory only. Run: python tools\\overlay_spike.py (needs PySide6).
+no character files; the Windows calls stand in wp/ui/overlay_win.py since package 75, the Lite mode uses the same; stub numbers in memory only. Run: python tools\\overlay_spike.py (needs PySide6).
 
 - Frameless, always on top, semi-transparent; drag by the title strip; resize by the corner grip.
 - Opacity slider. Ctrl+Alt+O: click-through on / off (the mouse goes to the window underneath).
@@ -15,57 +15,25 @@ import os
 import sys
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPixmap
+from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import (QApplication, QHBoxLayout, QLabel, QMenu, QPushButton, QSizeGrip, QSlider,
                                QSystemTrayIcon, QVBoxLayout, QWidget)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from wp.ui.overlay_win import GWL_EXSTYLE, WS_EX_LAYERED, WS_EX_TRANSPARENT, tray_pixmap, user32   # noqa: E402
+
 STATE = os.path.join(HERE, "overlay_spike.json")
 WINDOWS = sys.platform == "win32"
 WM_HOTKEY = 0x0312
 MOD_ALT, MOD_CONTROL, MOD_NOREPEAT = 0x1, 0x2, 0x4000
 HOTKEYS = {1: ord("O"), 2: ord("H"), 3: ord("Q")}   # 1 = click-through, 2 = hide / show, 3 = exit
-GWL_EXSTYLE, WS_EX_LAYERED, WS_EX_TRANSPARENT = -20, 0x80000, 0x20
 DEFAULT = {"x": 200, "y": 200, "w": 260, "h": 230, "opacity": 85}
-ICON = 32
-SHOWN, HIDDEN, THROUGH = "#3cb371", "#808080", "#ff9900"   # tray icon colours: shown, hidden, click-through badge
-
-
-def tray_pixmap(visible, click_through):
-    """The tray icon: a green (shown) or grey (hidden) disc; an orange corner square when click-through is on."""
-    pm = QPixmap(ICON, ICON)
-    pm.fill(Qt.transparent)
-    p = QPainter(pm)
-    p.setRenderHint(QPainter.Antialiasing)
-    p.setBrush(QColor(SHOWN if visible else HIDDEN))
-    p.setPen(Qt.NoPen)
-    p.drawEllipse(2, 2, ICON - 4, ICON - 4)
-    if click_through:
-        p.setBrush(QColor(THROUGH))
-        p.drawRect(ICON // 2, ICON // 2, ICON // 2, ICON // 2)
-    p.end()
-    return pm
 
 
 def tray_tooltip(visible, click_through):
     return "WipeFinder overlay: %s, click-through %s" % ("shown" if visible else "hidden",
                                                           "ON" if click_through else "off")
-
-
-def user32():
-    """user32 with typed arguments: a window handle is a pointer (64-bit); untyped ctypes overflows (package 32 fix)."""
-    import ctypes
-    from ctypes import wintypes
-    u = ctypes.windll.user32
-    if not getattr(u, "_wp_typed", False):
-        u.RegisterHotKey.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_uint, ctypes.c_uint]
-        u.UnregisterHotKey.argtypes = [wintypes.HWND, ctypes.c_int]
-        u.GetWindowLongW.argtypes = [wintypes.HWND, ctypes.c_int]
-        u.GetWindowLongW.restype = ctypes.c_long
-        u.SetWindowLongW.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_long]
-        u.SetWindowLongW.restype = ctypes.c_long
-        u._wp_typed = True
-    return u
 
 
 def load_state():

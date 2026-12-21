@@ -229,8 +229,7 @@ class DollPage(GearPage):
         tr, s = self._tr, self.session
         iid = self.held.get(entry, "")
         if entry == gd.POUCH_SLOT and not iid:
-            win = self.block.win
-            return win.blocks["tabs"].select("pouch") if win is not None else None
+            return self.block.select("pouch")
         gear = s.view("items")["gear"]
         fit, other = gl.fits(s.character.items, gear, entry)
         others = [(tr("gear.menu.other"), self._put_rows(entry, other))] if other else []

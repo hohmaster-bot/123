@@ -75,10 +75,10 @@
   ],
   "lite": [
    {"id": "name", "type": "string"}, {"id": "elements", "type": "list"},
-   {"id": "opacity", "type": "int", "min": 0, "max": 100}, {"id": "click_through", "type": "bool"},
-   {"id": "click_through_hotkey", "type": "hotkey"}, {"id": "always_on_top", "type": "bool"},
-   {"id": "show_hotkey", "type": "hotkey"}, {"id": "lock_layout", "type": "bool"}, {"id": "snap_to_grid", "type": "bool"},
-   {"id": "grid_size", "type": "int", "min": 1, "max": 200}, {"id": "monitor_scale", "type": "map", "value": "float"}
+   {"id": "opacity", "type": "int", "min": 30, "max": 100}, {"id": "scale", "type": "int", "min": 80, "max": 150},
+   {"id": "pages", "type": "list"}, {"id": "plates", "type": "map", "value": "rect"},
+   {"id": "show_hotkey", "type": "hotkey"}, {"id": "click_through_hotkey", "type": "hotkey"},
+   {"id": "exit_hotkey", "type": "hotkey"}
   ],
   "panel": [
    {"id": "visible", "type": "bool"}, {"id": "size", "type": "point"}, {"id": "position", "type": "point"},

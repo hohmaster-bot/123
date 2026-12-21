@@ -132,7 +132,8 @@ def from_data(data, path=""):
     profiles = data.get("profiles")
     if profiles is not None:
         shipped = _shipped_profiles()
-        profiles = freeze({m: profiles.get(m) or shipped[m] for m in MODES})
+        lite = [p for p in profiles.get("lite") or () if "pages" in p]       # package 75: else older than the Lite mode
+        profiles = freeze(dict({m: profiles.get(m) or shipped[m] for m in MODES}, lite=lite or shipped["lite"]))
     active = data.get("active")
     app = AppSettings(values=freeze(data.get("values", {})), profiles=profiles,
                       active=freeze(active) if active else None, quick_buttons=freeze(data.get("quick_buttons", [])),

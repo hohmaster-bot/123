@@ -20,6 +20,17 @@ TITLES = {"injuries": "tab.injuries", "rest": "tab.rest"}
 NEWLINE = "\n"
 
 
+def result_text(win, r):
+    """What the message line says after a command: the refusal, or (package 58, P8, GP30) the warnings."""
+    text = "" if r.ok else i18n.text_for(r, win.lang())
+    if r.ok:
+        from wp.app import ui_data
+        text = NEWLINE.join(ui_data.warning_texts(win.session, win.tr, (getattr(r, "info", None) or {}).get("warnings", ())))
+    if text:
+        win.messages.append(text)
+    return text
+
+
 class PageWindow(SizedDialog, QDialog):
     def __init__(self, win, page_id):
         super().__init__(win)
@@ -48,13 +59,7 @@ class PageWindow(SizedDialog, QDialog):
         self.page.refresh(session)
 
     def _result(self, r):
-        text = "" if r.ok else i18n.text_for(r, self.win.lang())
-        if r.ok:                               # package 58 (P8, GP30): the warnings of an Add / Buy (pack choices)
-            from wp.app import ui_data
-            warns = (getattr(r, "info", None) or {}).get("warnings", ())
-            text = NEWLINE.join(ui_data.warning_texts(self.session, self.win.tr, warns))
-        if text:
-            self.win.messages.append(text)
+        text = result_text(self.win, r)
         cp.say(self.message, text, cp.WARNING if r.ok else cp.ERROR)
         self.message.setVisible(bool(text))
         return r

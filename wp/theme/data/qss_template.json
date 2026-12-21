@@ -1,6 +1,16 @@
 {
  "format": 1,
  "note": "QSS template (package 21; package 67: the design tokens and the component states, UI/DESIGN_SYSTEM.md 10.9, 12, UI/DESIGN_ADDENDUM_1.md 5-9): selector -> declarations; {token} = a flat token of wp/theme/qss.py: colours by name, font_*, line_*, space_*, control*, pad*, target*, accent_hover / accent_pressed, icon_*. rules may use only what a theme itself gives (themes.check builds them).",
+ "lite": [
+  {"selector": "QWidget#lite, QWidget#lite_plate", "declarations": [["background-color", "transparent"]]},
+  {"selector": "QFrame#block", "declarations": [["background-color", "{plate}"]]},
+  {"selector": "QLabel#lite_handle", "declarations": [["background-color", "{accent}"], ["color", "{accent_text}"], ["font-size", "{lite_caption}px"]]},
+  {"selector": "QLabel#row_label, QLabel#muted, QPushButton#small", "declarations": [["font-size", "{lite_caption}px"]]},
+  {"selector": "QLabel#title, QLabel#value, QLabel#over_max, QLabel#value_loud, QLabel#over_loud, QFrame#block QLabel#chip, StatCell QLabel#value, StatCell QLabel#stat_value, StatCell QLabel#stat_good, StatCell QLabel#stat_bad, QFrame#status_box QLabel#status_info, QTableView", "declarations": [["font-size", "{lite_number}px"]]},
+  {"selector": "QLabel#value_main, QLabel#over_main", "declarations": [["font-size", "{lite_hp}px"]]},
+  {"selector": "QPushButton#action_square, QPushButton#action_spent, QPushButton#reaction_square, QPushButton#reaction_spent", "declarations": [["min-width", "{lite_button}px"], ["padding", "0px"]]},
+  {"selector": "QPushButton#link", "declarations": [["min-height", "{lite_button}px"]]}
+ ],
  "rules": [
   {"selector": "QWidget", "declarations": [["background-color", "{background}"], ["color", "{text}"], ["font-family", "\"{font_family}\""], ["font-size", "{font_body}px"]]},
   {"selector": "QFrame#panel", "declarations": [["background-color", "{surface}"], ["border", "{border_width}px solid {border}"], ["border-radius", "{radius}px"]]},

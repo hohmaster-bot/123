@@ -33,7 +33,8 @@ def _command(panel, _i, cell):
     if how == "page":
         from wp.ui import page_window, sheet_window
         return sheet_window.open_sheet(host.win) if c["page"] == "sheet" else page_window.open_page(host.win, c["page"])
-    block = host.win.blocks.get(RESOURCES)     # the damage window and the small dialogs belong to that block
+    blocks = getattr(host, "blocks", None) or host.win.blocks          # the Lite plates have their own (package 75)
+    block = blocks.get(RESOURCES)              # the damage window and the small dialogs belong to that block
     if block is None:
         return host.say(panel.tr("quick.needs_resources"))
     return block.press(BALANCE if how == BALANCE else HP, cell["id"])

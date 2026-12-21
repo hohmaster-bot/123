@@ -58,5 +58,7 @@ def main(argv=None):
     win = MainWindow(session)
     sys.excepthook = _hook(win)
     start_character(win)
-    win.show()
+    from wp.ui import lite_mode
+    if not lite_mode.of(win).start():      # package 75: the tray icon, the global keys; the mode of the start
+        win.show()
     return app.exec()

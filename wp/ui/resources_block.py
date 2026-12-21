@@ -37,6 +37,8 @@ LEAST = 240                            # px at 100 %: the combat resources alway
 
 
 class ResourcesBlock(Block):
+    THIN = True                        # the lesser rows are one thin line each (the Lite mode: full rows)
+
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
         self.win = None
@@ -65,7 +67,7 @@ class ResourcesBlock(Block):
         self.main.addWidget(self.account)
         self.main.addStretch(1)
         for rid in RES["account"]:
-            self.rows[rid] = Row(self, rid, rid, compact=True)
+            self.rows[rid] = Row(self, rid, rid, compact=self.THIN)
             self.account.rows.addWidget(self.rows[rid])
         self.box.addWidget(self.scrolling(inner, LEAST), 1)
         self.message = QLabel()
@@ -122,10 +124,10 @@ class ResourcesBlock(Block):
                 self.rows[POOL + ":" + pid] = Row(self, POOL + ":" + pid, POOL, name)
                 self.large.addWidget(self.rows[POOL + ":" + pid])
             for pid, name, _ in small:
-                self.rows[POOL + ":" + pid] = Row(self, POOL + ":" + pid, POOL, name, compact=True)
+                self.rows[POOL + ":" + pid] = Row(self, POOL + ":" + pid, POOL, name, compact=self.THIN)
                 self.compact.addWidget(self.rows[POOL + ":" + pid])
             for pid, name, _ in account:
-                self.rows[POOL + ":" + pid] = Row(self, POOL + ":" + pid, POOL, name, compact=True)
+                self.rows[POOL + ":" + pid] = Row(self, POOL + ":" + pid, POOL, name, compact=self.THIN)
                 self.account.rows.addWidget(self.rows[POOL + ":" + pid])
             self.pool_ids = ids
         self.compact_box.setVisible(bool(small))

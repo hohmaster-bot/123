@@ -72,19 +72,20 @@ def fonts(win, shown, size=None):
                      QFontDatabase.families(), QFontDatabase.systemFont(QFontDatabase.GeneralFont).family())
 
 
-def _args(win, shown, size=None):
+def _args(win, shown, size=None, scale=None):
+    """scale: the one of the setting ui_scale, or the own one of the Lite mode (package 75)."""
     s = win.session
-    return dict(scale=float(s.setting("ui_scale")), fonts=fonts(win, shown, size), density=s.setting("density"))
+    return dict(scale=float(scale or s.setting("ui_scale")), fonts=fonts(win, shown, size), density=s.setting("density"))
 
 
-def tokens(win, shown=None, size=None):
+def tokens(win, shown=None, size=None, scale=None):
     shown = theme(win) if shown is None else shown
-    return qss.scaled(shown, **_args(win, shown, size))
+    return qss.scaled(shown, **_args(win, shown, size, scale))
 
 
-def style(win, shown=None, size=None):
+def style(win, shown=None, size=None, scale=None):
     shown = theme(win) if shown is None else shown
-    return qss.build_qss(shown, **_args(win, shown, size))
+    return qss.build_qss(shown, **_args(win, shown, size, scale))
 
 
 def watch(win):

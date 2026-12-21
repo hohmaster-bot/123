@@ -59,6 +59,7 @@ class MainWindow(QMainWindow):
         self._system_dark = system_dark    # tests set it; None = ask Qt
         self._system_contrast = None       # the same: {} = off, the five system colours = a Windows contrast theme
         self.files = Files(self)
+        self.asleep, self.lite_mode = False, None      # package 75: wp/ui/lite_mode.py
         self.expanded = None               # a block expanded to the whole body (package 35 P4)
         self.adapting = False              # an adapt() is waiting for the next event
         self.page_windows = {}             # the own windows of the top menus Settings / Catalog (package 36 P1.3)
@@ -130,11 +131,7 @@ class MainWindow(QMainWindow):
         return look.fonts(self, theme)
 
     def apply_settings(self):
-        theme, self.contrast_shown = self.theme(), look.system_contrast(self)
-        scale = float(self.session.setting("ui_scale"))
-        self.qss = look.style(self, theme) + self.background(theme)
-        self.setStyleSheet(self.qss)
-        self.tokens = colors = look.tokens(self, theme)
+        colors, scale = self._style(), float(self.session.setting("ui_scale"))
         self.board.set_look(int(colors[GAP]), scale)
         for b in self.blocks.values():
             b.scale = scale
@@ -142,6 +139,13 @@ class MainWindow(QMainWindow):
         self.retranslate()
         self.refit()
         QTimer.singleShot(0, self.refit)       # the new style sheet is polished on the next event: measure again
+
+    def _style(self):
+        theme, self.contrast_shown = self.theme(), look.system_contrast(self)
+        self.qss = look.style(self, theme) + self.background(theme)
+        self.setStyleSheet(self.qss)
+        self.tokens = look.tokens(self, theme)
+        return self.tokens
 
     def refit(self):
         """Every block measures itself again (package 36 P1.5: a new font, scale or theme)."""
@@ -235,6 +239,9 @@ class MainWindow(QMainWindow):
     def on_topics(self, topics):
         if self.gone:                      # closed: a dialog that closes after it still saves its size
             return
+        if self.asleep:
+            self._own_windows(tuple(topics) == SETTINGS_TOPICS)
+            return
         if tuple(topics) == SETTINGS_TOPICS:
             if Board.signature(self.session) != self.built:     # the layout editor / a profile reset (package 35 P5)
                 self.rebuild()
@@ -259,6 +266,31 @@ class MainWindow(QMainWindow):
             pw.refresh(self.session)
         if topics:
             menus.update_enabled(self)             # package 51: e.g. the class card after a class is taken
+
+    # ------------------------------------------------------------ the Lite mode is on (package 75): only the own windows live
+    def sleep(self):
+        self.asleep = True
+        self.hide()
+
+    def wake(self):
+        """Back to the full window: the blocks catch up with everything that happened."""
+        self.asleep = False
+        if Board.signature(self.session) != self.built:
+            self.rebuild()
+        else:
+            self.apply_settings()
+            self.refresh_all()
+            self.adapt()
+
+    def _own_windows(self, settings):
+        if settings:
+            self._style()
+        if getattr(self, "sources", None) is not None:
+            self.sources.reload()
+        for pw in self.page_windows.values():
+            if settings:
+                pw.retranslate(self.tr)
+            pw.refresh(self.session)
 
     def refresh_all(self):
         editing = bool(self.session.editor_mode)

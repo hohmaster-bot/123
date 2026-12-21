@@ -206,11 +206,11 @@ S.case("p-create-dup-switch-delete", "pkg 19: create Combat, duplicate -> combat
        "refused (Q138); deleting the copy works", (("default", "combat", "combat_1"), "combat", "profile_active", ("default", "combat")))(_profiles)
 S.case("p-last", "pkg 19: the last (and active) profile cannot be deleted", "profile_active")(
     lambda: reason(app(), "profile_delete", mode="lite", pid="default"))
-S.case("p-lite-fields", "pkg 19: lite opacity 150 out of range; 60 with click-through and its own hotkey ok",
-       ("out_of_range", (60, True, "Ctrl+T")))(
+S.case("p-lite-fields", "pkg 19: lite opacity 150 out of range; 60 with its own click-through hotkey ok",
+       ("out_of_range", (60, "Ctrl+T")))(
     lambda: (reason(app(), "profile_set", mode="lite", pid="default", opacity=150),
-             (lambda p: (p["opacity"], p["click_through"], p["click_through_hotkey"]))(st.profile(run(app(), (
-                 "profile_set", {"mode": "lite", "pid": "default", "opacity": 60, "click_through": True,
+             (lambda p: (p["opacity"], p["click_through_hotkey"]))(st.profile(run(app(), (
+                 "profile_set", {"mode": "lite", "pid": "default", "opacity": 60,
                                  "click_through_hotkey": "Ctrl+T"})), "lite"))))
 
 
