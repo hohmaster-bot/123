@@ -75,7 +75,7 @@ ENTRIES = [
          suites=B, rule="package 67 C: the theme as in the system"),
     dict(id="p67-drag", file=SET, old="        if self.size.isSliderDown():", new="        if False:", suites=B,
          rule="package 67 C: the text size is tried in the preview while the handle is dragged"),
-    dict(id="p67-flask-size", file=SET, old="        sizes[kind][axis] = value\n", new="", suites=B,
+    dict(id="p67-flask-size", file="wp/app/bar_sizes.py", old="    sizes[group][axis] = int(value)\n", new="", suites=B,
          rule="package 67 C: the exact sizes of the flasks"),
     # ---------------------------------------------------------------- part D
     dict(id="p67-armor-slot", file="wp/catalog/armor_catalog.py", old="    return Item(slot=ARMOR_SLOT, armor=row.ac_bonus,",

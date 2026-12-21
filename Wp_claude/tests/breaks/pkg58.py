@@ -86,7 +86,7 @@ ENTRIES = [
          old="            vals[0] = _group_name(session, vals[0])\n", new="            pass\n",
          suites=B + U, rule="GP69: warnings name groups by the ability names, not ids"),
     dict(id="p58-warn-window", file="wp/ui/page_window.py",
-         old="        if r.ok:                               # package 58", new="        if False:   # package 58",
+         old="    if r.ok:\n        from wp.app import ui_data", new="    if False:\n        from wp.app import ui_data",
          suites=U, rule="GP30: the catalog window shows the warnings of a pack Add"),
     # P6: the attack list (GP27, GP62)
     dict(id="p58-atk-dice", file="wp/app/attack_rows.py",
