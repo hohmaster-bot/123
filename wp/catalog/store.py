@@ -29,6 +29,7 @@ from typing import Any, Optional, Tuple
 
 from wp.core.frozen import FrozenDict
 from wp.model import ids
+from wp.storage import file_replace
 
 FORMAT = 1
 SHIPPED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
@@ -39,7 +40,7 @@ SHIPPED = "shipped"
 USER = "user"
 OVERRIDE = "override"
 CODE_PREFIX = "WFC1:"
-_replace = os.replace            # patched by the atomic-save test
+_replace = file_replace.replace  # patched by the atomic-save test
 
 
 class CatalogError(ValueError):

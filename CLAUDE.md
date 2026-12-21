@@ -6,19 +6,19 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 73: the damage window (simple = every Enter a hit; complex = ONE hit from rows with tags), `take_hit`
-(RULES/resources.md "A hit from parts"); one-time changes of any counter up or down, + ОТ, from a status, an item, a trigger;
-the player types the rolled number (RULES/buffs.md "One-time changes"); the parts of the weapon damage shown, "1d6+3 + 1d6
-fire" (RULES/weapons.md "Damage parts"); mechanism: ARCH/mechanisms.md#hits-and-one-time-changes. Before it 72 (statuses by
-source kind, the weight in «балк»), no package 71, 70 (the item rule; the main window, ARCH/surfaces.md "The main window since
-package 70": board.py over data/layout_spec.json).
+Last package: 74: the quick access panel (DESIGN_SYSTEM 10.4: 8 kinds of cells, keys 1..0 / Ctrl+1..0, sizes only in the
+editor mode; ARCH/surfaces.md "The quick panel"); HP by a click with «Не начислять ОТ»; a DR is bypassed by the damage type
+its text names (RULES/resources.md "DR bypass by type"); the 18 missing PF1e conditions (RULES/buffs.md "Basic conditions");
+the long rest ends the short-rest statuses. Before it 73 (the damage window, `take_hit`, one-time changes, damage parts:
+ARCH/mechanisms.md#hits-and-one-time-changes), 72 (statuses by source kind, «балк»), no package 71, 70 (the main window:
+board.py over data/layout_spec.json).
 Classic («Полноэкранный») stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything
 v1.0. The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where they differ,
-`UI/DESIGN_DECISIONS_2026-12-17b.md`, `_2026-12-17.md`, `_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 and 4 done; a block is placed by
+`UI/DESIGN_DECISIONS_2026-12-21.md`, `_2026-12-17b.md`, `_2026-12-17.md`, `_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 and 4 done; a block is placed by
 layout_spec.json and measures itself. Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
 control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
-tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE73_REPORT.md`. Next: the owner looks, then stage 3
-(component gallery; not started on its own); open: Q495, Q497-Q509. Update this block every package.
+tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE74_REPORT.md`. Next: the owner looks, then stage 3
+(component gallery; not started on its own); open: Q495, Q510, Q511. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

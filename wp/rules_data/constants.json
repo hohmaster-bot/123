@@ -183,6 +183,10 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/storage/file_replace.py": {
+      "TRIES": "tries of a save (not a rule; package 74)",
+      "WAIT": "seconds between the tries (not a rule; package 74)"
+    },
     "wp/ui/damage_window.py": {
      "FIRST_ROWS": "the rows of a fresh complex hit (UI, not a rule; package 73)",
      "MAX_ROWS": "the most rows of a complex hit (UI, not a rule; package 73)",

@@ -195,6 +195,9 @@ class Plan(object):
     def put(self, node, x, y, w, h):
         way, kids = self.kids(node)
         if not way:
+            if self.spec["blocks"][node].get("low"):     # package 74: the free height stays above it
+                own = min(h, self.want(node, w))
+                y, h = y + h - own, own
             self.rects[node] = (x, y, w, h)
             return
         if "switch" in node:

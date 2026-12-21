@@ -62,7 +62,8 @@
 For every part of a hit (each damage type on its own), in this order:
 1. the steps of rules_settings.damage_order (data; default):
    a. percent reduction typed for the hit (25 / 50 / 75 %), rounded up;
-   b. flat reduction: the larger of the total DR (physical types; Q115 stacking) and resist:<type> (Q119);
+   b. flat reduction: the larger of the DR (physical types; Q115 stacking; without the entries this type goes through:
+      resources.md "DR bypass by type", package 74) and resist:<type> (Q119);
    c. the signed percent modifier "percent:<type>" (-100 immunity ... +50 more), rounded up;
 2. the parts are added up; the sum goes to temp HP first;
 3. then to the temp-HP analogs (absorbers, e.g. racial mana), in their order;

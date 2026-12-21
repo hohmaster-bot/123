@@ -261,8 +261,12 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   the damage parts of an attack: `wp/model/damage_parts.py` (effect target damage_part:<type>), `wp/app/attack_rows.py`,
   `wp/ui/attack_list.py`; "1d6+2" as the value of an effect: `wp/model/effect_form.py`.
 - Rules: RULES/resources.md "A hit from parts", RULES/buffs.md "One-time changes", RULES/weapons.md "Damage parts".
-- Tests: model/test_pkg73a, test_pkg73b, test_pkg73c, ui/test_p73, ui/test_p73b; breaks/pkg73.py.
-- Limits: Q504-Q509.
+- DR and its bypass (package 74): `defense_view.dr_for(ch, types)` = the DR of one part without the entries its type goes
+  through (bypass_types(note)); `dr_fates` = what became of every entry, shown by `hit_data`. HP by hand:
+  `resources_block.apply_edit(as_hit)`: a loss = take_hit of one untyped row, else adjust_value / set_value.
+- Tests: model/test_pkg73a, test_pkg73b, test_pkg73c, test_pkg74c, ui/test_p73, test_p73b, test_p74b, test_p74c;
+  breaks/pkg73.py, pkg74.py.
+- Limits: Q510 (a bypass text with several types).
 
 ## Triggers and reminders
 - What: a carrier (feat / race ability, item, active status, quirk not burned, injury) may hold triggers on an event

@@ -265,7 +265,8 @@ The UI is not built yet: only the calculation and the data exist.
 For every part of a hit (each damage type on its own), in this order:
 1. the steps of rules_settings.damage_order (data; default):
    a. percent reduction typed for the hit (25 / 50 / 75 %), rounded up;
-   b. flat reduction: the larger of the total DR (physical types; Q115 stacking) and resist:<type> (Q119);
+   b. flat reduction: the larger of the DR (physical types; Q115 stacking; without the entries this type goes through:
+      resources.md "DR bypass by type", package 74) and resist:<type> (Q119);
    c. the signed percent modifier "percent:<type>" (-100 immunity ... +50 more), rounded up;
 2. the parts are added up; the sum goes to temp HP first;
 3. then to the temp-HP analogs (absorbers, e.g. racial mana), in their order;
@@ -824,7 +825,8 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
 
 #### How a status starts [OWNER 2026-12-17, package 72]
 - By itself, when a spell, a consumable, an item or an ability that has a status is used. A CAST starts the buffs of the
-  spell on the caster (from the Spells tab and from a quick button); a debuff lies on the enemies and starts nothing (Q500).
+  spell on the caster (from the Spells tab and from a quick button); a debuff lies on the enemies and starts nothing
+  (Q500, the owner: yes for one's own cast; a buff from the story or another player is put on by «+ Статус» or «Применить к себе»).
   A spell learned by its name alone takes the status block of the catalog spell of that name.
 - «+ Статус»: a ready one (catalog, «Базовые», spells, own) or a new own one: name, picture, effects, the end, what starts
   after it (Aftermath).
@@ -837,13 +839,32 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
 - ONE field: a number of ROUNDS, or one of «Вручную», «Конец боя», «Короткий отдых», «Длинный отдых». Nothing chosen =
   «Вручную».
 - The rounds run out: the status ends by itself. The end of combat / short rest / long rest: ends when that button is
-  pressed; a button ends only its own statuses (the long rest also ends the round ones, package 63; Q502). «Вручную»: by hand only.
+  pressed; a button ends its own statuses; the long rest also ends the round ones (package 63) and those «до короткого
+  отдыха» (owner, package 74, Q502). «Вручную»: by hand only.
 - By hand it ends at once, without a question; undo brings it back.
 - A running status that gets a number of rounds counts them from now.
 - The older kinds stay for what already has them: instant, rounds asked when it starts, "more than 20 rounds = until ended"
   (package 58), keep_on_long_rest (Q498).
 - Tests: 3 rounds: on after ticks 1 and 2, off after tick 3; five statuses with the five ends: 3 ticks, end of combat, short
-  rest, long rest take one each, «Вручную» stays.
+  rest, long rest take one each, «Вручную» stays; the long rest alone takes the short-rest one too.
+
+#### Basic conditions [OWNER 2026-12-21, package 74, Q497]
+The catalog «Базовые» has the conditions of PF1e, 31 of them (wp/catalog/data/statuses/classic.json); not "Broken" (items) and
+not dying / stable (the state below 0 HP). A number stands as an effect where the sheet has a target; the rest is the text
+of the status. Where RULES differ from PF1e, RULES win:
+- Confused, Fascinated, Incorporeal: text only (Fascinated: -4 to Perception as a reaction is situational).
+- Cowering: AC -2 and no Dex bonus. Flat-Footed: no Dex bonus to the AC and to the CMD. Pinned: AC -4 and no Dex bonus. The
+  loss of the Dex bonus takes the dodge bonuses too, in all 8 cells of the AC; a Dex PENALTY stays.
+- Deafened: initiative -4; the 20 % spell failure only for a slot caster (a mana caster has none, classes_magic.md).
+- Staggered, Disabled: a standard action = 2 of the 3 actions (combat.md), so the maximum of the actions is 1 less.
+- Energy Drained: ONE negative level: -1 to attack, CMB, CMD, saves and skills, HP -5 and HP max -5.
+- Exhausted: Str and Dex -6; it ends in Fatigued (asked). Grappled: Dex -4, attack and CMB -2.
+- Panicked: -2 to saves and skills. Prone: attack -4; the AC +4 against ranged / -4 against melee stands
+  beside the number (situational).
+- Helpless, Petrified, Unconscious: Dex IS 0. Paralyzed: Str and Dex ARE 0.
+- "The stat IS n": an effect on stat:<id> with the mode "replace" sets the score whatever else adds to it; two of them:
+  the lowest. The same mode as for a rule constant.
+- Tests: Str 14, Dex 16: Exhausted -> 8 and 10; Helpless -> Dex 0; Paralyzed -> Str 0, Dex 0.
 
 #### One-time changes [OWNER, package 73; L2]
 Owner words: "любой источник может влиять на любой. Снижать хп, давать дебаф (статус) по окончанию с другим статусом".
@@ -947,7 +968,7 @@ Terms: BP (БП) = pain threshold, a resource shown "cur of max" (e.g. 4/4). Bal
 - [OWNER 2026-12-14, package 63, Q444 changed] Statuses that count in ROUNDS end at the long rest by default (e.g. the
   rage aftermath «Утомлён»). A status field «Не снимается длинным отдыхом» (default off) keeps the exceptions the owner
   wants. Until-ended statuses are not touched (unchanged). The long rest message lists what ended («Закончились
-  статусы в раундах: ...»). A status ended by the long rest gives its aftermath like any end (buffs.md "Aftermath");
+  статусы: ...»). It ends the statuses «до короткого отдыха» too (owner, package 74, Q502). A status ended by the long rest gives its aftermath like any end (buffs.md "Aftermath");
   an aftermath that is itself a round status without the flag ends in the same rest (its rounds pass within the
   rest; assumption Q452). Tests: Утомлён 12 rounds -> gone after the long rest; the same with the flag -> stays;
   an until-ended status -> stays.
@@ -1417,13 +1438,20 @@ Mechanism: ARCH/mechanisms.md#hits-and-one-time-changes.
 - Balance, overflow and pain are counted ONCE for the whole hit: balance 5 in the example: -5, overflow 12 - 5 = 7 -> ОТ,
   pain +1 (one hit = one pain). One journal line, one undo.
 - Every part gets ONE reduction: the biggest of DR (when a physical type is among its tags) and the flat resistance of each of
-  its types (Q119). The player may switch a reduction off for this hit (the gear). A part without a type gets none (Q504).
-- "иное" = ability damage that does not touch the balance (Q505: the rules name no number for it).
+  its types (Q119). The player may switch a reduction off for this hit (the gear). A part without a type gets no DR (Q504).
+- "иное" = ability damage that does not touch the balance (Q505, confirmed by the owner, package 74).
 - Stat parts go the same way as every ability damage (x 2) and drain (x 3), "Balance" below. They do not lower the combat
   maximum of the balance (Q450); the HP parts do, as any hit.
 - Two forms of one window: simple (a number, Enter: every Enter is its own hit with its own pain, no type) and complex.
   The result is shown before «Применить» by the same command.
 - The old single damage is the case of one part; its numbers did not change.
+
+#### HP by hand [OWNER 2026-12-21, package 74, Q507]
+- A click on the HP number or its flask: a number (set) or +N / -N, with the box «Не начислять ОТ» (on by default).
+- On: a plain change: no reductions, no balance, no ОТ, no pain. Off: a LOSS is an ordinary hit of that number without a
+  type (the simple hit of the damage window); a gain stays a plain change. One journal line, one undo.
+- A one-time "HP -N" of a source (a status, a consumable) stays a plain change.
+- Test: HP 20, balance 3, -7: on: HP 13, nothing else; off: HP 13, balance 0, ОТ +4, pain +1.
 
 #### Balance [OWNER]
 - Second bar next to HP, lost together with HP. Usually balance < HP max.
@@ -1442,14 +1470,22 @@ Mechanism: ARCH/mechanisms.md#hits-and-one-time-changes.
   DR/Resistance come from the sheet's effects. [UI wish]
 - [OWNER, package 16 D] Damage types are data (wp/catalog/data/damage_types.json): piercing, slashing, bludgeoning,
   fire, cold, lightning, acid, sound, force, positive, negative, pure (12; "water" does not exist, owner); DR works on the physical ones (piercing,
-  slashing, bludgeoning and the old default "physical"). Effect targets: "dr" (value; Effect.note = bypass text such
-  as cold iron, silver, magic: narrative only, never math), "resist:<type>" (value), "spell_resistance" (value, shown
+  slashing, bludgeoning and the old default "physical"). Effect targets: "dr" (value; Effect.note = bypass text: a
+  physical damage type in it works, "DR bypass by type" below; cold iron, silver, magic stay narrative), "resist:<type>" (value), "spell_resistance" (value, shown
   only). take_damage applies them per part: the larger of DR (physical) and resist:<type> (one reduction per part,
   assumption Q119); skip=("dr", "resist:fire", "percent:fire") = the player's choice for this hit. The defense view
   lists every entry.
 - [OWNER, package 17, Q115] DR: every DR entry has the flag "stacks" (default false). Total DR = the largest
-  NON-stacking entry + the sum of all stacking entries. The bypass text never changes the number. Example: DR 1/-
-  stacking + DR 10/piercing = 11. Resistances to elements (resist:<type>) NEVER stack: the larger wins.
+  NON-stacking entry + the sum of all stacking entries. Example: DR 1/- stacking + DR 10/piercing: a slashing part
+  gets 11, a piercing part only 1 (package 74). Resistances to elements (resist:<type>) NEVER stack: the larger wins.
+- DR bypass by type [OWNER 2026-12-21, package 74, Q504]: "через дробь - способ игнорировать DR". DR works ONLY on
+  piercing, slashing, bludgeoning; a part without a type gets no DR. An entry whose bypass text names one of these types
+  ("DR 5/дробящее", also "bludgeoning" / "slashing" / "piercing") does not work on a part of THAT type; the other entries
+  still count. Any other bypass text (silver, cold iron, magic, "-") changes nothing. The total on the sheet stays the one
+  nobody bypasses. Several types named: each of them goes through (Q510, assumption); a part with two types goes through
+  when one of them is named. The flat resistance to the type still works. The damage window names, before the hit, the DR
+  that worked and every ignored one with its reason.
+  Tests: DR 5/bludgeoning: 12 bludgeoning -> 12, 12 slashing -> 7, 12 without a type -> 12.
 - Percent modifiers per element: see defense.md "Damage order and percent modifiers".
   Tests: DR 3, 10 physical -> HP 8 -> 1; 10 fire -> -2; resist fire 5 -> 3; 8 slashing + 3 fire with DR 3 and resist
   fire 2 -> 6 damage.

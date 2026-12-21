@@ -160,7 +160,21 @@ language (RU / EN, D4) and theme.
   does not fit; only then the window scrolls. Texts, buttons and flasks never shrink.
 - Schemes: 1024: resources | КД or Параметры (switch), statuses, favourites, reminders, actions | tabs, quick access;
   1366: resources | КД + Параметры, statuses, quick access, favourites + reminders | tabs, actions; from 1920 the actions
-  stand in the middle column and the tabs take the whole right column.
+  stand in the middle column and the tabs take the whole right column. Package 74: the quick panel is the LAST block of the
+  middle column (at 1024 of the right one: the middle is too narrow for a row) and stands at its bottom ("low" of the spec).
+- The quick panel (package 74, DESIGN_SYSTEM 10.4; replaces the grid of package 34). `wp/app/quick_cells.py` (Qt-free) = the
+  cells: kinds command, macro (an old quick button), status, spell, ability, item, skill, bonus; view, choices, state (name,
+  picture, corner number, dimmed and why). `wp/ui/quick_panel.py` = the ONE widget (the Lite mode will take it with another
+  host), `quick_cell.py` a painted cell, `quick_run.py` the press by kind, `quick_chooser.py` the chooser, `quick_block.py`
+  the block of the main window (= the host). `wp/ui/run_action.py` = cast / use / switch on, shared with the tabs: no
+  mechanics of its own. Commands offered: `wp/app/data/quick_commands.json`.
+  Saved in the classic profile: quick_cells (4-24), quick_columns, quick_layout ([{kind, id, name}] or {}). No quick_layout
+  yet = the old quick buttons in their order, computed on reading. The number of cells hides the last ones, never drops them.
+  Keys: 1..0 the first row, Ctrl+1..0 the second; not while a text field has the focus.
+- Sizes only in the editor mode (owner, package 74): the edges and the gear of the quick panel, the layout editor, the pinned
+  tab rows, the size fields of the settings (quick_cells, quick_columns, resource_size). Tables and dialog windows keep
+  their own mouse sizes. Tests: ui/test_p74a.py; breaks/pkg74.py.
+- A widget taken out of a layout: hide() BEFORE setParent(None): a queued "show" of the layout would make it a window.
 - `header_block.py`: portrait, name, `state_line.py` (ОТ, Боль, Мораль, Вес), the abilities (six / 3 + 3 / numbers), the
   experience, the button of the sheet. No room for the state line -> `bottom_strip.py` shows it, never both. A click:
   `state_line.press` (ОТ -> «Травмы», morale in combat -> typed, else the sources), the right button = the sources;

@@ -34,7 +34,7 @@
     "attention_per_cycle": "attention at the end of a cycle",
     "crit_mult": "crit multiplier (weapon id = that weapon only)",
     "iterative_penalty": "makes every step of the iterative penalty smaller (a step never goes above 0)",
-    "dr": "damage reduction vs physical damage; Effect.note = the bypass text (narrative only); Effect.stacks: total = the largest non-stacking entry + all stacking entries",
+    "dr": "damage reduction vs physical damage; Effect.note = the bypass text: a physical type named in it goes through this entry (package 74), the rest is narrative; Effect.stacks: total = the largest non-stacking entry + all stacking entries",
     "resist:": "flat resistance to one damage type (resist:fire ...); never stacks, the larger wins",
     "spell_resistance": "spell resistance (shown only, not a damage step)",
     "spell_price_discount": "training subtracted from a new spell's price after the spellbook half; minimum 1",

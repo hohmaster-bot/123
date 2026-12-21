@@ -98,6 +98,39 @@ def _():
         len(s.character.log) - n
 
 
+@S.case("place", "the panel stands at the very bottom of its column and is no higher than its row", ([0, 0, 0], True))
+def _():
+    s, w, p = hero("place")
+    b, off, low = w.blocks["quick_access"], [], True
+    for size in ((1024, 768), (1366, 768), (1920, 1080)):
+        w.resize(*size)
+        settle()
+        off.append(max(x.geometry().bottom() for x in w.blocks.values() if x.isVisible()) - b.geometry().bottom())
+        low = low and b.height() <= 48 + 24
+    return off, low
+
+
+@S.case("save_retry", "a file held by another program for a moment (Windows): the change of the settings is saved, not lost; one "
+        "that stays held is refused and the old one stays", (True, 12, False, 12))
+def _():
+    s, w, p = hero("retry")
+    real, left = os.replace, [2]
+
+    def held(a, b):
+        if left[0] > 0:
+            left[0] -= 1
+            raise PermissionError(5, "held")
+        return real(a, b)
+    os.replace = held
+    try:
+        one = w.session_settings("profile_set", mode="classic", pid="default", quick_cells=12).ok
+        n, left[0] = s.profile("classic")["quick_cells"], 1000
+        two = s.settings("profile_set", mode="classic", pid="default", quick_cells=20).ok
+    finally:
+        os.replace = real
+    return one, n, two, s.profile("classic")["quick_cells"]
+
+
 @S.case("command", "a command cell: Take damage opens the damage window; Rest its window; an action is spent; start of the combat",
         ("DamageWindow", True, 1, True))
 def _():

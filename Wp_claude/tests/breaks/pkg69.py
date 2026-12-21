@@ -47,7 +47,7 @@ ENTRIES = [
          suites=U, rule="part B: the empty item is grey"),
     dict(id="p69-tick", file=POUCH, old="iid=self.rows[cell.row()][0], on=cell.checkState() == Qt.Checked)", new="iid=self.rows[cell.row()][0], on=False)",
          suites=U, rule="part B: the checkbox of the row works"),
-    dict(id="p69-plus", file=GEAR, old="\"plus\": (\"change_item_charges\", {\"delta\": 1})", new="\"plus\": (\"change_item_charges\", {\"delta\": -1})",
+    dict(id="p69-plus", file=GEAR, old="delta=1 if key == \"plus\" else -1", new="delta=-1",
          suites=U, rule="part B: the button +1"),
     # ------------------------------------------------------------ A: money, food, durability
     dict(id="p69-buy-price", file=TAKE, old="    new = replace(new, coins=dc.tidy(ch.coins - cost))", new="    new = replace(new, coins=ch.coins)", suites=M + U,

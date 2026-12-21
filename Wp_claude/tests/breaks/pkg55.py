@@ -46,8 +46,8 @@ ENTRIES = [
          old="        info[\"asked\"] = (value, n, ac.asked_total(ch, a, value, n))",   # package 57: moved
          new="        info[\"asked\"] = (value, 0, value)", suites=M,
          rule="Dozhd' magii: missiles = the max circle + the vulnerabilities the player types"),
-    dict(id="p55-rain-prompt", file="wp/ui/status_blocks.py",
-         old='            params["asked"] = n', new='            pass', suites=U,
+    dict(id="p55-rain-prompt", file="wp/ui/run_action.py",
+         old='        params["asked"] = n', new='        pass', suites=U,
          rule="Dozhd' magii: the button asks the number of vulnerabilities"),
     dict(id="p55-active-numbers", file="wp/model/actives.py",
          old="            out.append((n.name, cv.formula_value(ch, n.formula)))",

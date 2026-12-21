@@ -295,7 +295,8 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
 
 ## How a status starts [OWNER 2026-12-17, package 72]
 - By itself, when a spell, a consumable, an item or an ability that has a status is used. A CAST starts the buffs of the
-  spell on the caster (from the Spells tab and from a quick button); a debuff lies on the enemies and starts nothing (Q500).
+  spell on the caster (from the Spells tab and from a quick button); a debuff lies on the enemies and starts nothing
+  (Q500, the owner: yes for one's own cast; a buff from the story or another player is put on by «+ Статус» or «Применить к себе»).
   A spell learned by its name alone takes the status block of the catalog spell of that name.
 - «+ Статус»: a ready one (catalog, «Базовые», spells, own) or a new own one: name, picture, effects, the end, what starts
   after it (Aftermath).
@@ -308,13 +309,32 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
 - ONE field: a number of ROUNDS, or one of «Вручную», «Конец боя», «Короткий отдых», «Длинный отдых». Nothing chosen =
   «Вручную».
 - The rounds run out: the status ends by itself. The end of combat / short rest / long rest: ends when that button is
-  pressed; a button ends only its own statuses (the long rest also ends the round ones, package 63; Q502). «Вручную»: by hand only.
+  pressed; a button ends its own statuses; the long rest also ends the round ones (package 63) and those «до короткого
+  отдыха» (owner, package 74, Q502). «Вручную»: by hand only.
 - By hand it ends at once, without a question; undo brings it back.
 - A running status that gets a number of rounds counts them from now.
 - The older kinds stay for what already has them: instant, rounds asked when it starts, "more than 20 rounds = until ended"
   (package 58), keep_on_long_rest (Q498).
 - Tests: 3 rounds: on after ticks 1 and 2, off after tick 3; five statuses with the five ends: 3 ticks, end of combat, short
-  rest, long rest take one each, «Вручную» stays.
+  rest, long rest take one each, «Вручную» stays; the long rest alone takes the short-rest one too.
+
+## Basic conditions [OWNER 2026-12-21, package 74, Q497]
+The catalog «Базовые» has the conditions of PF1e, 31 of them (wp/catalog/data/statuses/classic.json); not "Broken" (items) and
+not dying / stable (the state below 0 HP). A number stands as an effect where the sheet has a target; the rest is the text
+of the status. Where RULES differ from PF1e, RULES win:
+- Confused, Fascinated, Incorporeal: text only (Fascinated: -4 to Perception as a reaction is situational).
+- Cowering: AC -2 and no Dex bonus. Flat-Footed: no Dex bonus to the AC and to the CMD. Pinned: AC -4 and no Dex bonus. The
+  loss of the Dex bonus takes the dodge bonuses too, in all 8 cells of the AC; a Dex PENALTY stays.
+- Deafened: initiative -4; the 20 % spell failure only for a slot caster (a mana caster has none, classes_magic.md).
+- Staggered, Disabled: a standard action = 2 of the 3 actions (combat.md), so the maximum of the actions is 1 less.
+- Energy Drained: ONE negative level: -1 to attack, CMB, CMD, saves and skills, HP -5 and HP max -5.
+- Exhausted: Str and Dex -6; it ends in Fatigued (asked). Grappled: Dex -4, attack and CMB -2.
+- Panicked: -2 to saves and skills. Prone: attack -4; the AC +4 against ranged / -4 against melee stands
+  beside the number (situational).
+- Helpless, Petrified, Unconscious: Dex IS 0. Paralyzed: Str and Dex ARE 0.
+- "The stat IS n": an effect on stat:<id> with the mode "replace" sets the score whatever else adds to it; two of them:
+  the lowest. The same mode as for a rule constant.
+- Tests: Str 14, Dex 16: Exhausted -> 8 and 10; Helpless -> Dex 0; Paralyzed -> Str 0, Dex 0.
 
 ## One-time changes [OWNER, package 73; L2]
 Owner words: "любой источник может влиять на любой. Снижать хп, давать дебаф (статус) по окончанию с другим статусом".

@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2566)
+## Лишние ключи (нигде не нужны) (2631)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1648,6 +1648,70 @@
 - `qualification.level`
 - `qualification.need`
 - `qualification.not_worn`
+- `quick.choose_title`
+- `quick.command.combat`
+- `quick.command.injuries`
+- `quick.command.redo`
+- `quick.command.restore_actions`
+- `quick.command.restore_reactions`
+- `quick.command.sheet`
+- `quick.command.spend_action`
+- `quick.command.spend_reaction`
+- `quick.command.statuses`
+- `quick.command.undo`
+- `quick.cooldown`
+- `quick.edge_bottom`
+- `quick.edge_right`
+- `quick.empty`
+- `quick.gear`
+- `quick.gear_tip`
+- `quick.gone`
+- `quick.kind.ability`
+- `quick.kind.bonus`
+- `quick.kind.command`
+- `quick.kind.item`
+- `quick.kind.macro`
+- `quick.kind.skill`
+- `quick.kind.spell`
+- `quick.kind.status`
+- `quick.kinds.ability`
+- `quick.kinds.bonus`
+- `quick.kinds.command`
+- `quick.kinds.item`
+- `quick.kinds.macro`
+- `quick.kinds.skill`
+- `quick.kinds.spell`
+- `quick.kinds.status`
+- `quick.menu.change`
+- `quick.menu.choose`
+- `quick.menu.clear`
+- `quick.menu.move`
+- `quick.menu.picture`
+- `quick.menu.place`
+- `quick.needs_resources`
+- `quick.no_charges`
+- `quick.no_macros`
+- `quick.none`
+- `quick.none_left`
+- `quick.nothing`
+- `quick.pick_note.ability`
+- `quick.pick_note.bonus`
+- `quick.pick_note.command`
+- `quick.pick_note.item`
+- `quick.pick_note.macro`
+- `quick.pick_note.skill`
+- `quick.pick_note.spell`
+- `quick.pick_note.status`
+- `quick.put`
+- `quick.roll`
+- `quick.search`
+- `quick.size_cells`
+- `quick.size_note`
+- `quick.size_rows`
+- `quick.size_title`
+- `quick.tip`
+- `quick.tip_key`
+- `quick.tip_number`
 - `reason.damage_must_0`
 - `reason.effect_value_needed`
 - `reason.hit_two_stats`
@@ -2537,6 +2601,7 @@
 - `tip.rule.will`
 - `tip.single`
 - `tip.situational`
+- `tip.size_editor`
 - `training.locked.feat`
 - `training.locked.quirk`
 - `training.locked.race`

@@ -87,7 +87,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `combat` and on the commands that refresh every panel
 - returns: map
-- window: ui/combat_tab.py, ui/layout_facts.py, ui/state_line.py
+- window: ui/combat_tab.py, ui/layout_facts.py, ui/quick_run.py, ui/state_line.py
 - fields no window reads: `morale_active`, `morale_bonus`
 - `action_squares`: tuple[tuple[bool|int]]
 - `actions`: map
@@ -312,7 +312,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic; described in the docs: yes
 - refreshes on its topic `items` and on the commands that refresh every panel
 - returns: map
-- window: ui/item_dialogs.py, ui/layout_facts.py, ui/screen_blocks.py, ui/sheet_page.py, ui/state_line.py, ui/tab_base.py, ui/tab_class.py, ui/tab_doll.py, ui/tab_gear.py, ui/tab_pouch.py, ui/tab_training.py
+- window: app/quick_cells.py, ui/item_dialogs.py, ui/layout_facts.py, ui/run_action.py, ui/screen_blocks.py, ui/sheet_page.py, ui/state_line.py, ui/tab_base.py, ui/tab_class.py, ui/tab_doll.py, ui/tab_gear.py, ui/tab_pouch.py, ui/tab_training.py
 - `base`: tuple[bool|int]
 - `doll`: map
   - `armor`: str
@@ -899,7 +899,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic; described in the docs: yes
 - refreshes on its topic `skills` and on the commands that refresh every panel
 - returns: tuple[tuple[int|str]]
-- window: ui/layout_facts.py, ui/sheet_page.py, ui/tab_pages2.py
+- window: app/quick_cells.py, ui/layout_facts.py, ui/sheet_page.py, ui/tab_pages2.py
 - (each item: tuple[tuple[int|str]])
 - commands:
   - `add_skill(catalog=None, tid='', sub='')` reasons: no_skill_catalog_given, skill_already_sheet

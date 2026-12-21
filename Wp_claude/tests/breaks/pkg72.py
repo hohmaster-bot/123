@@ -29,7 +29,7 @@ ENTRIES = [
          suites=U, rule="B: the hover says when it ends"),
     dict(id="p72-click", file=UL, old="        page.page.show_status(it.key)\n", new="", suites=U, rule="B: a click opens the window on it"),
     # ------------------------------------------------------------ C: how it starts
-    dict(id="p72-cast", file="wp/ui/tab_spells.py", old="            self.start_statuses(spid)\n", new="            pass\n", suites=U,
+    dict(id="p72-cast", file="wp/ui/run_action.py", old="        start_statuses(session, run, spid)\n", new="        pass\n", suites=U,
          rule="C: the status of a cast spell starts by itself"),
     dict(id="p72-cast-debuff", file="wp/app/spell_self.py", old=" if row.kind != ef.DEBUFF)", new=")", suites=U,
          rule="C: a debuff of the cast spell is not put on the caster"),

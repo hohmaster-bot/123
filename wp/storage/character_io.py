@@ -17,6 +17,7 @@ import os
 import shutil
 
 from wp.model.training_taken import TrainingTaken
+from wp.storage import file_replace
 from wp.core.triggers import Trigger, TriggerNote
 from wp.core.damage import Pool
 from wp.core.effects import Effect, OneShot, Status
@@ -203,7 +204,7 @@ def save(ch, path):
             os.fsync(f.fileno())
         if os.path.exists(path) and _readable(path):
             shutil.copy2(path, path + BAK_SUFFIX)
-        os.replace(tmp, path)
+        file_replace.replace(tmp, path)
     except BaseException:
         if os.path.exists(tmp):
             os.remove(tmp)
