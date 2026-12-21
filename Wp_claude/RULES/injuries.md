@@ -36,8 +36,7 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
   block source (e.g. block_balance_regen). The OT price rules stay. Tests: -2 attack, regen blocked, removing the
   injury removes the effect.
 - Injury id [OWNER, package 12, Q70]: every injury has a stable id made by the program from its name (a number on a
-  collision, the same scheme as other ids), stored on the injury and used by the status container view. Old files
-  load: injuries without an id get one on load. Ids of the other injuries never change when one is removed.
+  collision, the same scheme as other ids), stored on the injury and used by the status container view. Ids of the other injuries never change when one is removed.
   [OWNER, package 13, Q75] Ids are NEVER reused: the character keeps a counter (injury_counter, only grows); an id is
   "<name>_<N>" (cut_1, cut_2, ...). remove_injury(injury_id): manual, editor level, no resource cost; the counter
   stays, so the next injury gets a new number. Tests: remove by id, the others keep their ids, after removing cut_3 a

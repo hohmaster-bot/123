@@ -34,7 +34,6 @@ from wp.storage import character_io as cio  # noqa: E402
 
 S = Suite("test_pkg68a")
 CLEM = os.path.join(HERE, "..", "characters", "clementine.json")
-OLD = os.path.join(HERE, "..", "characters", "clementine_before_68.json")
 TMP = tempfile.mkdtemp(prefix="wp_p68a_")
 RES, GRAB = "volsh_reservoir", "volsh_mana_grab"
 
@@ -239,25 +238,6 @@ def _ratio():
 # 2 mana = 1 gem: 7 mana -> 3 units (6 mana); back 2 gems = 4 mana: 1 + 4 = 5
 S.case("ratio", "part A2: a transfer with the ratio 2:1 both ways; one-way and unknown actions are refused",
        (3, (1, 3), (5, 1), "pool_action_one_way", "no_pool_action"))(_ratio)
-
-
-# ------------------------------------------------------------------ A3: old saves
-def _migration():
-    """A file written before package 68 (a copy kept as it was): no where / order / actions / counters in it."""
-    with io.open(OLD, encoding="utf-8") as f:
-        text = f.read()
-    raw = json.loads(text)
-    body = raw.get("character", raw)
-    ch = cio.load(OLD)
-    path = os.path.join(TMP, "again.json")
-    cio.save(ch, path)
-    return ("\"where\"" in text, "counters" in body, [(p.pid, p.where, p.current, p.actions) for p in ch.pools],
-            ch.counters, bool(pa.info(ch)[RES]["actions"]), cio.load(path) == ch)
-
-
-S.case("old-save", "part A3: an old save loads as it was: its resources stay in the resources with their values, no "
-       "counters; the staff reservoir still gets its exchange (from the class data); save and load keep it",
-       (False, False, [(GRAB, "resources", 1, None), (RES, "resources", 0, None)], (), True, True))(_migration)
 
 
 def _roundtrip():

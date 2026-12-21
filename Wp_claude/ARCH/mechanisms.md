@@ -184,8 +184,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Data: `Item.qualification_abilities` (QualificationAbility: aid, text, effects, level), `Item.qualification_n` (the
   "Qualification N" of the card), `Item.qualification_bought` (the level bought step by step), `Item.qualified`
   (package 15: bought at once = level N). Level = max(bought, N if qualified); top = max(N, the highest ability
-  level). Old files: `HiddenProperty` records and the field `hidden_properties` are READ as qualification abilities
-  (hid -> aid, min_qualification -> level, tab dropped): `character_io.READ_AS / READ_FIELDS`, nothing written back.
+  level).
 - Commands: `buy_item_qualification(iid, to_level)` (0 = the top at once), `add_qualification_ability(iid, text,
   effects, ability_level)`, `remove_qualification_ability(iid, aid)`, the item form table `qualification_abilities`
   (text, level).
@@ -677,7 +676,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Data: `Item.base_buff`, `Item.consumable`, `Item.quantity`, `Item.worn_slot` (worn in another slot; the own slot stays),
   `Item.delete_when_empty` (off; only with a quantity), `Character.coins` (one plain number), `Character.food_count`,
   `Character.food_weight_l`; catalog `price_sp` / `price` (money.price_of: the number as written).
-- Old files: `wp/storage/read_compat.py` (a file without the field `coins` is older than package 70), on reading only.
+- Files of older versions are not read in any special way (owner, package 76; `read_compat.py` is gone).
 - Commands: `change_item_charges`, `set_item_charges` (the quantity or the charges of the item), `set_delete_when_empty`
   (refused without a quantity), `set_money`, `set_food`, `copy_unarmed`; `move_item` (refuses an immaterial item and unarmed
   combat); `catalog_buy` takes the price (no price: no_money_price). After EVERY command `item_tab_cmds.delete_empty`

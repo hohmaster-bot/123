@@ -74,8 +74,7 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks.
   injuries.md and gear.md say (item effects stay tied to item activation, Q2).
 - A STATUS HAS NO COST [OWNER, package 12, Q69]. A status is only the display of things that already exist (abilities
   with charges, spell / potion effects, debuffs, injuries). The ability or spell that creates it pays its own cost.
-  Activation spends one charge (if it has charges) and nothing else. Old files with a status cost load; the cost is
-  dropped.
+  Activation spends one charge (if it has charges) and nothing else.
 - Injuries in the view use their stable id (injuries.md, package 12, Q70).
 - Tests: activation with and without charges; refusals (no charge, already active); no cost (spirit unchanged);
   remove early; a 3-tick status

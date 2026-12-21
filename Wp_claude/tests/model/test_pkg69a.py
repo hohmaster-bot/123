@@ -263,13 +263,13 @@ def opened(name):
     return ch, cio.loads(cio.dumps(ch)), before == io.open(os.path.join(s.characters_dir, "hero.json"), "rb").read()
 
 
-@S.case("old-saves", "the old and the current save of Clementine open, keep every item and every field after a save, the file on disk is "
+@S.case("saves", "the save of Clementine opens, keeps every item and every field after a save, the file on disk is "
         "untouched; money 0, no food; package 70: the book and the components lie in the bag, the stick of the current file is "
         "in the hands",
-        [(4, True, True, (0, 0, 0), ["ready", "bag", "bag", "bag"]), (4, True, True, (0, 0, 0), ["ready", "hands", "bag", "bag"])])
+        [(4, True, True, (0, 0, 0), ["ready", "hands", "bag", "bag"])])
 def _():
     out = []
-    for name in ("clementine_before_68.json", "clementine.json"):
+    for name in ("clementine.json",):
         ch, again, same = opened(name)
         out.append((len(ch.items), again.items == ch.items, same, (ch.coins, ch.food_count, ch.food_weight_l),
                     [gv.place(i) for i in ch.items]))

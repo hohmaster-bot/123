@@ -151,46 +151,5 @@ def _():
     return set(us.SHOWN)
 
 
-# ---------------------------------------------------------------- old files
-def old_file(money=0, **fields):
-    """The item as a file before package 70 stored it: no field coins."""
-    raw = json.loads(cio.dumps(hero(Item("x", "X"))))
-    ch = raw["character"]
-    ch.pop("coins")
-    ch["money"] = money
-    ch["items"][0].update(fields)
-    return cio.loads(json.dumps(raw))
-
-
-def use(n, mx, recharge="manual"):
-    return dict(_t="Usage", charges_max=mx, charges_current=n, recharge=recharge, cooldown_rounds=0, cooldown_current=0)
-
-
-@S.case("old-buff", "before 69 a base buff = the flag or the kind 'base': immaterial; a plain slotless item is not", (True, True, False))
-def _():
-    return (itm.immaterial(old_file(base_buff=True).items[0]), itm.immaterial(old_file(kind="base").items[0]),
-            itm.immaterial(old_file().items[0]))
-
-
-@S.case("old-quantity", "arrows of package 69 (14 of 20 charges, 3 L, in the unload) -> 14 pieces of 0.15 (3 / 20, package 72), used up; delete-at-0 is "
-        "kept; 2 scrolls of 3 charges, 1 used -> 5", ((14, True, None, 0.15, True), 5))
-def _():
-    it = old_file(pouch=True, usage=use(14, 20), weight_l=3, delete_when_empty=True).items[0]
-    two = old_file(consumable=True, quantity=2, usage=use(2, 3)).items[0]
-    return (it.quantity, it.consumable, it.usage, it.weight_l, it.delete_when_empty), two.quantity
-
-
-@S.case("old-charges", "a wand of package 69 in the unload, its charges come back on a long rest -> charges with that moment; the mark delete-at-0 is dropped",
-        (2, 3, "long_rest", False, False))
-def _():
-    it = old_file(consumable=True, pouch=True, usage=use(2, 3, "long_rest"), delete_when_empty=True).items[0]
-    return it.usage.charges_current, it.usage.charges_max, it.usage.recharge, it.delete_when_empty, it.consumable
-
-
-@S.case("old-money", "125 silver was shown as 12.5 -> 12; a new file keeps its number", (12, 125))
-def _():
-    return old_file(money=125).coins, cio.loads(cio.dumps(hero(coins=125))).coins
-
-
 if __name__ == "__main__":
     sys.exit(S.run())

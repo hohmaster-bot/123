@@ -102,14 +102,6 @@ S.case("a3-stable", "injuries.md: removing another injury keeps the ids (cut_2 s
                                      ("add_injury", {"severity": "light", "name": "cut"})).injuries))
 
 
-def _old_injury_save():
-    from wp.core.injuries import Injury
-    d = json.loads(cio.dumps(hero(injuries=(Injury("bruise", "light", 2),))))
-    d["character"]["injuries"][0].pop("jid")
-    return cio.loads(json.dumps(d)).injuries[0].jid
-
-
-S.case("a3-old-file", "injuries.md: an old file without injury ids loads; the program gives the id", "bruise_1")(_old_injury_save)
 S.case("a3-container", "buffs.md: the container view uses the injury id", ("cut_1", "cut_2"))(
     lambda: tuple(e.eid for e in cv.container_view(_two_cuts()).entries if e.kind == cv.INJURY))
 
@@ -240,21 +232,6 @@ S.case("b-save-load", "D11: maneuvers with the extra dict survive save/load", Tr
     lambda: (lambda c: cio.loads(cio.dumps(c)) == c)(
         man(fighter(), "Spark strike", required_tags=("long_swords",), extra={"spark": 2, "steps": (1, 2)},
             effects=(Effect(bo.ATTACK, stat_mod="str"),))))
-
-
-def _old_maneuver_record():
-    d = json.loads(cio.dumps(fighter()))
-    recs = d["character"]["attacks"]
-    first = dict(recs[0])
-    first.update(rid="old_m", kind="maneuver", base_record="r_ls")
-    recs.append(first)
-    recs[0]["kind"] = "main"
-    recs[0]["base_record"] = ""
-    return tuple(r.rid for r in cio.loads(json.dumps(d)).attacks)
-
-
-S.case("b-old-records", "D1: an old item-bound maneuver record is dropped on load; main records stay",
-       ("r_ls", "r_ax"))(_old_maneuver_record)
 
 
 # ---- C: CMB per attack record (Q58) ----

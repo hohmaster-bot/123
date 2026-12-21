@@ -218,9 +218,9 @@ S.case("c-own-twice", "72 C: two own statuses of one name are two statuses, both
        [("Mine", 1, "own", "infinite"), ("Mine", 2, "own", "infinite")])(_own_twice)
 
 
-def _old_saves():
+def _save():
     out = []
-    for name in ("clementine_before_68", "clementine"):
+    for name in ("clementine",):
         d = os.path.join(TMP, name)
         os.makedirs(d)
         shutil.copy(os.path.join(HERE, "..", "characters", name + ".json"), d)
@@ -231,8 +231,8 @@ def _old_saves():
     return out
 
 
-S.case("c-old-saves", "old saves open: the five statuses of Clementine under Race and Class",
-       [["race", "race", "class", "class", "class"]] * 2)(_old_saves)
+S.case("c-save", "the save of Clementine opens: the five statuses of Clementine under Race and Class",
+       [["race", "race", "class", "class", "class"]])(_save)
 
 if __name__ == "__main__":
     sys.exit(S.run())

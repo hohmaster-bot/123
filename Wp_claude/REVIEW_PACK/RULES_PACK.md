@@ -604,8 +604,7 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks.
   injuries.md and gear.md say (item effects stay tied to item activation, Q2).
 - A STATUS HAS NO COST [OWNER, package 12, Q69]. A status is only the display of things that already exist (abilities
   with charges, spell / potion effects, debuffs, injuries). The ability or spell that creates it pays its own cost.
-  Activation spends one charge (if it has charges) and nothing else. Old files with a status cost load; the cost is
-  dropped.
+  Activation spends one charge (if it has charges) and nothing else.
 - Injuries in the view use their stable id (injuries.md, package 12, Q70).
 - Tests: activation with and without charges; refusals (no charge, already active); no cost (spirit unchanged);
   remove early; a 3-tick status
@@ -1075,8 +1074,7 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
   block source (e.g. block_balance_regen). The OT price rules stay. Tests: -2 attack, regen blocked, removing the
   injury removes the effect.
 - Injury id [OWNER, package 12, Q70]: every injury has a stable id made by the program from its name (a number on a
-  collision, the same scheme as other ids), stored on the injury and used by the status container view. Old files
-  load: injuries without an id get one on load. Ids of the other injuries never change when one is removed.
+  collision, the same scheme as other ids), stored on the injury and used by the status container view. Ids of the other injuries never change when one is removed.
   [OWNER, package 13, Q75] Ids are NEVER reused: the character keeps a counter (injury_counter, only grows); an id is
   "<name>_<N>" (cut_1, cut_2, ...). remove_injury(injury_id): manual, editor level, no resource cost; the counter
   stays, so the next injury gets a new number. Tests: remove by id, the others keep their ids, after removing cut_3 a
@@ -1839,13 +1837,10 @@ Weights are in balks, «б» (gear.md "Weight", package 72); "L" in the lines be
   bag: a dropped bag takes its weight away too.
 - Tests: 6 pieces of 2 б -> load +12; 5 of 0.1 -> +0.5; the bag dropped -> +0. [OWNER, package 70, closes Q492: yes]
 
-#### Old files [OWNER, package 70: read, never rewritten on the disk by themselves]
-Code: wp/storage/read_compat.py. A file without the field `coins` is older than package 70. On reading:
-- an item that was a base buff before package 69 (the flag base_buff, the kind "base") = «Нематериальный»; an item without a slot
-  that was not one = an ordinary item of the bag;
-- a consumable with charges that do not come back (the flag, ammunition, "delete at 0", or in the unload) -> «Количество» = the
-  uses that are left; charges that came back on a rest stay «Заряды» with that moment; unclear cases: Q493;
-- the money: the number the window showed (12.5 -> 12).
+#### Old files [OWNER, package 76; replaces the reading of old files of package 70]
+"Нам плевать на старые сохранения и работу над их открытием. Мы приведём всё к общему знаменателю через каталог и связанные с
+ним источники и возможность по образцу создавать свои." No code reads an old file in a special way: unknown fields are dropped,
+the rest of the file is taken as it is.
 
 ## File: gear.md
 
@@ -1879,8 +1874,7 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   bought for THIS item (training, 50 per level, training.md). The text is ALWAYS visible (no "???"); a level not
   reached yet is shown inactive with "нужна квалификация N". It works ONLY while the item is in a slot (worn or held).
   It is like an activated magic item property, and a magic item may ALSO have qualification abilities: the two are
-  independent (the activation tabs never switch them). Old files: a stored hidden property loads as a qualification
-  ability of its level. (The package 25 text: ARCH/rules_archive.md.)
+  independent (the activation tabs never switch them). (The package 25 text: ARCH/rules_archive.md.)
 - Tests (tests/model/test_pkg43d.py): a sword held, level 1 = +1 attack, level 2 = +2 damage, training 1000:
   qualification 0 -> nothing, both texts shown, both inactive; 1 (50 -> 950) -> only +1 attack; 2 (50 more -> 900)
   -> both; put away -> nothing; a magic ring (activated deflection +1: AC 10 -> 11) with a level 1 ability (+1

@@ -135,18 +135,6 @@ S.case("a-temp-hp-ends", "resources.md: temp HP of a status go when it ends earl
             "aid", sid="aid", one_shot=(ef.OneShot(ef.TEMP_HP, 5),), duration=ef.TICKS, full_ticks=3)}))))
 
 
-def _old_save():
-    """A save written before package 11: statuses without the new fields still load."""
-    d = json.loads(cio.dumps(hero(statuses=(haste(),))))
-    for s in d["character"]["statuses"]:
-        for k in ("full_ticks", "hidden", "favorite"):
-            s.pop(k, None)
-    return cio.loads(json.dumps(d)).statuses[0].full_ticks
-
-
-S.case("a-old-save", "D11: an old save without the new status fields loads (defaults)", 0)(_old_save)
-
-
 # ---- B: stat-mod as an effect value (Q65) ----
 def abil(**scores):
     return {a: Ability(base=scores.get(a, 10)) for a in ABILITIES}
@@ -229,18 +217,6 @@ S.case("c-set-size-refused", "combat.md: size is small / medium / large only", "
     lambda: refused(hero(), "set_size", size="huge"))
 S.case("c-set-size", "set_size / set_base_speed commands", ("large", 30))(
     lambda: (lambda c: (c.size, c.base_speed))(run(hero(), ("set_size", {"size": "large"}), ("set_base_speed", {"feet": 30}))))
-
-
-def _old_size_save():
-    d = json.loads(cio.dumps(hero()))
-    d["character"]["size_cmb"] = 1
-    d["character"]["size_mod"] = -1
-    c = cio.loads(json.dumps(d))
-    return (c.size, dv.size_mod(c))
-
-
-S.case("c-old-save", "D1/D11: an old file with size_mod / size_cmb loads; the fields are dropped (size medium)", ("medium", 0))(
-    _old_size_save)
 
 
 # ---- D: feats with effects (Q68) ----

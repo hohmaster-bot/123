@@ -68,8 +68,6 @@ ENTRIES = [
          suites=E, rule="E: 0.1 x 3 = 0.3"),
     dict(id="p72-weight-stored", file="wp/commands/container_cmds.py", old="dc.number(weight_l or 0)", new="int(weight_l or 0)", suites=E + U,
          rule="E: the exact weight is stored"),
-    dict(id="p72-arrow", file="wp/storage/read_compat.py", old="max(1, it.quantity) / full)", new="max(1, it.quantity) // full)",
-         suites=("model/test_pkg70a.py",), rule="E: one of 20 arrows of 3 balks = 0.15"),
     dict(id="p72-comma", file="wp/app/forms.py", old='        v = float(raw.replace(",", "."))', new="        v = float(raw)", suites=U,
          rule="E: 0,2 typed with a comma"),
     dict(id="p72-label", file="wp/i18n/ru.json", old='"tabs_page.col.weight": "', new='"tabs_page.col.weight": "L ', suites=E + U,

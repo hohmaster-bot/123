@@ -28,8 +28,7 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   bought for THIS item (training, 50 per level, training.md). The text is ALWAYS visible (no "???"); a level not
   reached yet is shown inactive with "нужна квалификация N". It works ONLY while the item is in a slot (worn or held).
   It is like an activated magic item property, and a magic item may ALSO have qualification abilities: the two are
-  independent (the activation tabs never switch them). Old files: a stored hidden property loads as a qualification
-  ability of its level. (The package 25 text: ARCH/rules_archive.md.)
+  independent (the activation tabs never switch them). (The package 25 text: ARCH/rules_archive.md.)
 - Tests (tests/model/test_pkg43d.py): a sword held, level 1 = +1 attack, level 2 = +2 damage, training 1000:
   qualification 0 -> nothing, both texts shown, both inactive; 1 (50 -> 950) -> only +1 attack; 2 (50 more -> 900)
   -> both; put away -> nothing; a magic ring (activated deflection +1: AC 10 -> 11) with a level 1 ability (+1

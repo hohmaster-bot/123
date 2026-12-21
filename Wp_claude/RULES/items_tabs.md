@@ -87,10 +87,7 @@ Weights are in balks, «б» (gear.md "Weight", package 72); "L" in the lines be
   bag: a dropped bag takes its weight away too.
 - Tests: 6 pieces of 2 б -> load +12; 5 of 0.1 -> +0.5; the bag dropped -> +0. [OWNER, package 70, closes Q492: yes]
 
-## Old files [OWNER, package 70: read, never rewritten on the disk by themselves]
-Code: wp/storage/read_compat.py. A file without the field `coins` is older than package 70. On reading:
-- an item that was a base buff before package 69 (the flag base_buff, the kind "base") = «Нематериальный»; an item without a slot
-  that was not one = an ordinary item of the bag;
-- a consumable with charges that do not come back (the flag, ammunition, "delete at 0", or in the unload) -> «Количество» = the
-  uses that are left; charges that came back on a rest stay «Заряды» with that moment; unclear cases: Q493;
-- the money: the number the window showed (12.5 -> 12).
+## Old files [OWNER, package 76; replaces the reading of old files of package 70]
+"Нам плевать на старые сохранения и работу над их открытием. Мы приведём всё к общему знаменателю через каталог и связанные с
+ним источники и возможность по образцу создавать свои." No code reads an old file in a special way: unknown fields are dropped,
+the rest of the file is taken as it is.

@@ -138,26 +138,6 @@ S.case("q-rest-at-once", "level 1 bought, then the rest at once (to_level 0 = th
        (900, 2))(lambda: (lambda c: (c.training, c.items[0].qualification_bought))(
            run(hero(), ("buy_item_qualification", {"iid": "sw", "to_level": 1}), ("buy_item_qualification", {"iid": "sw"}))))
 
-OLD = {"format": "wipefinder.character", "version": 1, "character": {
-    "_t": "Character", "training": 1000, "items": [{
-        "_t": "Item", "iid": "rg", "name": "ring", "slot": "fingers", "equipped": True, "qualification_n": 2, "qualified": True,
-        "hidden_properties": [
-            {"_t": "HiddenProperty", "hid": "glow", "text": "glow", "effects": [], "min_qualification": 1, "tab": "base"},
-            {"_t": "HiddenProperty", "hid": "ward", "text": "ward", "min_qualification": 2, "tab": "activated",
-             "effects": [{"_t": "Effect", "target": "ac", "value": 1, "bonus_type": "deflection"}]}]}]}}
-
-
-def _old_file():
-    c = cio.loads(json.dumps(OLD))
-    it = c.items[0]
-    with rd.using(c):
-        ac = acm.ac(dv.ac_input(c))
-    return tuple((a.aid, a.text, a.level) for a in it.qualification_abilities), ac
-
-
-S.case("q-old-file", "an old file with hidden properties (qualified at N 2) loads: two qualification abilities of levels "
-       "1, 2; the ward acts although the ring is not activated (the tab is dropped): AC 10 -> 11",
-       ((("glow", "glow", 1), ("ward", "ward", 2)), 11))(_old_file)
 S.case("q-roundtrip", "a qualification ability survives save / load", True)(
     lambda: (lambda c: cio.loads(cio.dumps(c)) == c)(run(hero(), ("buy_item_qualification", {"iid": "sw", "to_level": 1}))))
 

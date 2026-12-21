@@ -155,18 +155,6 @@ S.case("b-active-list-follows", "pkg 14 B (Q94): item charges in the active list
                   for it in (WAND, Item("wand", "wand", usage=WAND.usage))))
 
 
-def _old_item_charges():
-    from wp.core import rest as rs
-    c = hero(charges=(rs.Charge("rage", rs.ABILITY, Pool(1, 3)),))
-    d = json.loads(cio.dumps(c))
-    item_charge = dict(d["character"]["charges"][0])
-    item_charge.update(name="wand", kind="item")
-    d["character"]["charges"].append(item_charge)
-    return tuple(x.name for x in cio.loads(json.dumps(d)).charges)
-
-
-S.case("b-old-item-charges", "D1: old by-name item charges are dropped on load; ability charges stay", ("rage",))(_old_item_charges)
-
 # ================================================================ C. formulas
 S.case("c-rage-pool", "buffs.md [OWNER pkg 14 C]: rage max = con_mod + 2*(level+1): Con mod 3, level 4 -> 13", 13)(
     lambda: pv.max_of(hero(level=4, abilities=abil(con=16)), pool("rage", "con_mod + 2*(level+1)")))

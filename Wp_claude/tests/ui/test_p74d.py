@@ -146,11 +146,11 @@ def _():
     return qc.short("Magic Missile"), qc.short("Protection From Evil, Communal"), qc.short("Fireball"), qc.short("Cure a Wound")
 
 
-@S.case("old_saves", "the old saves open with the panel and an empty first cell (clementine before package 68, clementine)",
-        [(8, True), (8, True)])
+@S.case("save", "the save of Clementine opens with the panel and an empty first cell",
+        [(8, True)])
 def _():
     out = []
-    for name in ("clementine_before_68.json", "clementine.json"):
+    for name in ("clementine.json",):
         s, w, p = hero("old_" + name, source=os.path.join(CHARS, name))
         out.append((p.data["cells"], s.character is not None and p.cells[0].state is None))
     return out

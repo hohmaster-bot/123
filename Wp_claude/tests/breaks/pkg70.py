@@ -1,10 +1,10 @@
 """Break registry: package 70 (RULES/items_tabs.md): an ordinary thing without a slot, the immaterial item, quantity and
-charges, the plain money, old files; OT by click; the new main window."""
+charges, the plain money; OT by click; the new main window."""
 M, U = ("model/test_pkg70a.py",), ("ui/test_p70a.py",)
 M69, E = ("model/test_pkg69a.py",), ("ui/test_p70e.py",)
 ITM, NUM, CC, IC = "wp/model/items.py", "wp/model/sheet_numbers.py", "wp/commands/container_cmds.py", "wp/commands/item_cmds.py"
 TAB, USE, GEAR = "wp/commands/item_tab_cmds.py", "wp/model/usage.py", "wp/commands/gear_cmds.py"
-RC, MONEY = "wp/storage/read_compat.py", "wp/model/money.py"
+MONEY = "wp/model/money.py"
 GL, TG, BASE, QI = "wp/ui/gear_logic.py", "wp/ui/tab_gear.py", "wp/ui/tab_base.py", "wp/ui/quick_item.py"
 
 ENTRIES = [
@@ -56,15 +56,9 @@ ENTRIES = [
     dict(id="p70-cycle-only", file="wp/commands/resource_cmds.py", old="us.recharge(new, us.LONG_REST, us.SHORT_REST)",
          new="us.recharge(new, us.LONG_REST, us.SHORT_REST, us.CYCLE_END)",
          suites=M + U, rule="they come back at no other moment"),
-    # ------------------------------------------------------------ money, old files
+    # ------------------------------------------------------------ money
     dict(id="p70-price-word", file=MONEY, old="_PRICE = re.compile(r\"^\\s*(\\d+)\")", new="_PRICE = re.compile(r\"^\\s*(\\d+)\\s*$\")", suites=M69,
          rule="'15 pr.' = 15: the word of a price is not read"),
-    dict(id="p70-old-kind", file=RC, old="        it = replace(it, kind=\"\", base_buff=True)", new="        pass", suites=M,
-         rule="the old kind 'base' = immaterial"),
-    dict(id="p70-old-quantity", file=RC, old="    if _used_up(it):", new="    if False:", suites=M, rule="old used-up charges = a quantity"),
-    dict(id="p70-old-charges", file=RC, old="    if not itm.charged(it) or it.usage.recharge != us.MANUAL or itm.immaterial(it):",
-         new="    if not itm.charged(it) or itm.immaterial(it):", suites=M, rule="charges that come back stay charges"),
-    dict(id="p70-old-money", file=RC, old="int(silver / SILVER_PER_GOLD)", new="int(silver)", suites=M, rule="the shown number of package 69 is kept"),
     # ------------------------------------------------------------ D: OT by click
     dict(id="p70-ot-click", file="wp/ui/number_click.py", old="    if number == OT:",
          new="    if False:", suites=E, rule="a click on OT opens the window Injuries"),

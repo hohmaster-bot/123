@@ -121,13 +121,6 @@ def _settings():
 S.case("a-settings", "Settings > Look has the button of the profiles", (True, 1))(_settings)
 
 
-def _old_save():
-    s, w = two("old", os.path.join(kit.CHARS, "clementine_before_68.json"))
-    return s.character is not None, s.app.owner, len(s.app.designs)
-
-
-S.case("a-old", "the old save opens and has its own profile", (True, "clementine", 1))(_old_save)
-
 if __name__ == "__main__":
     code = S.run()
     shutil.rmtree(kit.TMP, ignore_errors=True)
