@@ -67,8 +67,8 @@ ENTRIES = [
     dict(id="p67-windows", file="wp/ui/look.py", old="    if system is None:\n        return own", new="    if True:\n        return own",
          suites=B, rule=ADD + "11: a Windows contrast theme is never overridden"),
     # ---------------------------------------------------------------- part C: the settings window
-    dict(id="p67-section-order", file=SET, old="    (\"lite\", ()), (\"quick\", ()), (\"icons\", ()),",
-         new="    (\"quick\", ()), (\"lite\", ()), (\"icons\", ()),", suites=B, rule="package 67 C: the order of the sections"),
+    dict(id="p67-section-order", file=SET, old="    (\"lite\", ()), (KEYS, ()), (\"quick\", ()), (\"icons\", ()),",
+         new="    (\"quick\", ()), (KEYS, ()), (\"lite\", ()), (\"icons\", ()),", suites=B, rule="package 67 C: the order of the sections"),
     dict(id="p67-setting-lost", file=SET, old="\"autosave\", \"journal_mode\", \"quick_cells\"", new="\"autosave\", \"quick_cells\"",
          suites=B, rule="package 67 C: no setting is lost when the sections are made"),
     dict(id="p67-follow", file=SET, old="            return self.set(\"theme_follow_system\", True)", new="            return None",

@@ -23,7 +23,6 @@ import typing
 from collections import namedtuple
 
 from wp.core import formula as cf
-from wp.model import pool_view
 from wp.storage import typecheck
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "forms.json")
@@ -180,8 +179,6 @@ def character_name(session):
 def record(session, collection, oid):
     from wp.commands import edit_cmds
     key, rec = edit_cmds._find(session.character, collection, oid)
-    if collection == "pools" and rec.actions is None:      # package 68: the actions its class entry gives are shown
-        rec = dataclasses.replace(rec, actions=pool_view.actions(rec))
     return rec
 
 

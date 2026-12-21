@@ -16,7 +16,7 @@ SHEET = {"mana": dv.mana_pool, "spirit": dv.spirit_pool, "balance": dv.balance_p
 
 
 def find(pool, aid):
-    return next((a for a in pv.actions(pool) if a.aid == aid), None)
+    return next((a for a in pool.actions if a.aid == aid), None)
 
 
 def resource_id(pool, rid):
@@ -61,7 +61,7 @@ def possible(ch, pool, act, back=False):
 
 def rows(ch, pool):
     out = []
-    for a in pv.actions(pool):
+    for a in pool.actions:
         sides_known = a.kind == rt.TRANSFER
         _n, _m, gives = (sides_known and read(ch, pool, a.source)) or (0, 0, "")
         _n, _m, gets = (sides_known and read(ch, pool, a.target)) or (0, 0, "")

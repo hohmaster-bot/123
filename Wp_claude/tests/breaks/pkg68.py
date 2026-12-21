@@ -24,8 +24,6 @@ ENTRIES = [
          rule="part A2: a restore stops at the maximum"),
     dict(id="p68-possible", file=ACT, old="    return n if b[1] is None else min(n, max(0, b[1] - b[0]) // plus)",
          new="    return n", suites=M + U, rule="part A2: the window offers only what fits"),
-    dict(id="p68-old-actions", file=VIEW, old="    return _shipped().get((pool.source, pool.pid), ())", new="    return ()",
-         suites=M + U, rule="part A3: an old save gets the exchange of its class resource"),
     dict(id="p68-both-ways", file=ACT, old='"both_ways": sides_known and a.both_ways,', new='"both_ways": False,', suites=U,
          rule="part D: the window shows both ways of the exchange"),
     # ------------------------------------------------------------ A2: carriers

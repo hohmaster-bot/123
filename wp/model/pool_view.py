@@ -5,9 +5,8 @@ current: the stored current as it is, never below 0; above the max it is shown a
 package 16 A6: no clamp).
 Package 45: a COUNTER is a pool whose max is "" (echo points, wave / harvest charges ...): it has no max; its max
 reads as its current (never over max, rests leave it as it is).
-Package 68: ordered (the places), origin (the source of the hover), actions, reminders.
+Package 68: ordered (the places), origin (the source of the hover), reminders.
 """
-import functools
 
 from wp.core import resource_types as rt
 from wp.model import formulas as fx
@@ -66,22 +65,6 @@ def origin(ch, pool):
     if f is not None:
         return f.title or f.fid, sn.feat_kind(f)
     return sn.record(ch, pool.source.partition(":")[-1]) or ("", "")
-
-
-@functools.lru_cache(maxsize=None)
-def _shipped():
-    from wp.catalog import class_catalog as ccat
-    from wp.catalog import store as cs
-    return {(ccat.source_of(e.get("class", "")), p["id"]): rt.actions_from_data(p.get("actions"))
-            for e in cs.load_shipped(ccat.KIND).entries for p in e.get("pools", ())}
-
-
-def actions(pool):
-    """The actions of a pool. A pool saved before package 68 has none stored (None): the shipped entry of its class
-    says (read only, nothing is written into the character)."""
-    if pool.actions is not None:
-        return pool.actions
-    return _shipped().get((pool.source, pool.pid), ())
 
 
 def reminders(ch):

@@ -44,7 +44,7 @@ ENTRIES = [
          new="        for bid in (\"hint\", \"strip\"):", suites=A,
          rule="package 66 (Q462): the first-run line stands over the strip"),
     # ------------------------------------------------ part B: the read-only character sheet
-    dict(id="p66-sheet-key", file="wp/ui/menus.py", old='SHEET_KEY = "F2"', new='SHEET_KEY = "F9"', suites=B,
+    dict(id="p66-sheet-key", file="wp/settings/data/settings_schema.json", old='"sheet": "F2"', new='"sheet": "F9"', suites=B,
          rule="package 66 B: the sheet opens with F2"),
     dict(id="p66-sheet-enabled", file="wp/ui/menus.py",
          old='    win.actions["character_sheet"].setEnabled(ch is not None)', new='    pass', suites=B,

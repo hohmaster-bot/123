@@ -82,9 +82,9 @@ ENTRIES = [
     dict(id="p73b-catalog", file="wp/catalog/convert.py", old='on_use=one_shots(entry.get("on_use")),', new="", suites=B,
          rule="a consumable of the catalog brings its one-time part"),
     # ------------------------------------------------------------ C: the parts of the weapon damage
-    dict(id="p73c-card", file=DP, old="    return tuple(of_card(ch, item) + of_effects(ch, item, ids))", new="    return tuple(of_effects(ch, item, ids))",
+    dict(id="p73c-card", file=DP, old="    return tuple(of_card(ch, item) + of_natural(ch, item) + of_effects(ch, item, ids))", new="    return tuple(of_effects(ch, item, ids))",
          suites=C + V, rule="the card of the weapon has more damage parts"),
-    dict(id="p73c-effects", file=DP, old="    return tuple(of_card(ch, item) + of_effects(ch, item, ids))", new="    return tuple(of_card(ch, item))",
+    dict(id="p73c-effects", file=DP, old="    return tuple(of_card(ch, item) + of_natural(ch, item) + of_effects(ch, item, ids))", new="    return tuple(of_card(ch, item))",
          suites=C + V, rule="any source may add a part of the damage"),
     dict(id="p73c-works", file=DP, old="item is not None and dv.works(ch, item) else ()", new="item is not None else ()", suites=C,
          rule="a destroyed weapon has no damage"),

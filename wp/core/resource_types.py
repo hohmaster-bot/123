@@ -42,12 +42,11 @@ class ResourcePool:
     current: int = 0                   # stored and shown as is (above the max allowed, package 16 A6)
     restore: str = "manual"            # short_rest / long_rest / combat_start / manual: restores to max
     source: str = ""                   # "template:<id>" (package 16 G6), "class:<id>", "item:<iid>:<grant>" (pkg 68)
-    where: str = RESOURCES             # package 68: one of WHERE (a pool saved before: where it was, the column)
+    where: str = RESOURCES             # package 68: one of WHERE
     order: int = 0                     # package 68: the place inside its group (equal = as taken)
     icon: str = ""                     # package 68: an icon id, a placeholder (no pictures yet)
     remind: bool = False               # package 68: also a line in the reminders
-    actions: Optional[Tuple[PoolAction, ...]] = None   # package 68; None = not stored (a pool saved before): the
-                                       # shipped entry of its class source says (pool_view.actions)
+    actions: Tuple[PoolAction, ...] = ()               # package 68
 
 
 @dataclass(frozen=True)
