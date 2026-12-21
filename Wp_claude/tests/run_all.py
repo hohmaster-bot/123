@@ -8,7 +8,7 @@ Prints only failing suites (with their last output lines), then: "suites N, pass
 Exit code 1 on any failure.
 Package 70 C: the suites run in parallel, one process each, as many at once as the machine has processors; the report
 keeps the order and the form of the serial run. The time budgets (perf/) are measured alone, after the others. A suite
-that fails among the others is run once more alone and the second result counts (a timer may be late on a busy
+that fails among the others is run once more among few others and the second result counts (a timer may be late on a busy
 machine); such a suite is named in a line "rerun".
 Usage: python Wp_claude/tests/run_all.py [--serial] [--jobs N] [--times]
   --serial = one after another, for debugging; --times = also the seconds of every suite, the slowest first.
@@ -24,7 +24,8 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 TAIL = 15
-SLOW = ("test_fuzz.py", "test_topics.py")   # minutes long: the pool starts with them
+QUIET = 3                              # the failed ones again: so few at once that the computer is not busy
+SLOW = ("test_fuzz.py", "test_topics.py", "test_cache_equal.py")   # minutes long: the pool starts with them
 
 
 def suites(base=HERE):
@@ -56,7 +57,7 @@ def slow_first(files):
 
 
 def run_many(files, jobs, runner=run):
-    """{path: result} of these suites: `jobs` at once, then the alone ones, then the failed ones again, alone."""
+    """{path: result} of these suites: `jobs` at once, then the alone ones, then the failed ones again, QUIET at once."""
     if jobs <= 1:
         return {f: runner(f) for f in files}, []
     out = {}
@@ -65,8 +66,10 @@ def run_many(files, jobs, runner=run):
         for f, w in waiting.items():
             out[f] = w.result()
     again = [f for f in files if f in out and out[f][0] != 0]
-    for f in [f for f in files if alone(f)] + again:
+    for f in [f for f in files if alone(f)]:
         out[f] = runner(f)
+    with ThreadPoolExecutor(min(jobs, QUIET)) as pool:
+        out.update(zip(again, pool.map(runner, again)))
     return out, again
 
 

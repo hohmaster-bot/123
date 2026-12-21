@@ -119,6 +119,9 @@ def item_bonuses(ch, iid):
     effects += [e for f in ch.feats if stv.feat_applies(ch, f) for e in ach.effects(f)]
     effects += [e for j in ch.injuries for e in j.effects]
     effects += [e for _, es in dv.other_sources(ch) for e in es]
+    effects = [e for e in effects if e.target in (wpn.ITEM_HP, wpn.ITEM_HARDNESS)]
+    if not effects:                    # almost always (package 75 C: no BAB is computed for nothing)
+        return ()
     ctx = {ef.OVERLOAD: ch.overload, "level": ch.level, "bab": klass.bab(ch)}
     out = ()
     for kind in (wpn.ITEM_HP, wpn.ITEM_HARDNESS):

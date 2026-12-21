@@ -1,6 +1,6 @@
 """Break registry: package 23 (session layer, character files, read cache, AC zones)."""
 S = ("app/test_session.py",)
-P = ("perf/test_perf.py",)
+P = ("app/test_cache_equal.py",)
 Z = ("model/test_ac_zones.py",)
 
 ENTRIES = [
