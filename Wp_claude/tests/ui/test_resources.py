@@ -204,9 +204,9 @@ def _fixed():
     return first, low, "resource_autoswitch" in schema.keys_of("app")
 
 
-S.case("r-fixed", "package 70 (Q484): the flasks have the sizes of design 12.3 (big 20, middle 14, thin 8) and never shrink by "
+S.case("r-fixed", "package 70 (Q484): the flasks have the sizes of design 12.3 (big 20, middle 14; package 75: spirit 14 too, one thickness for all but HP) and never shrink by "
        "themselves: mana set to 30 stays 30 in a small window; the option is gone",
-       ({"hp": 20, "balance": 14, "mana": 14, "spirit": 8}, ("big", 30, False), False))(_fixed)
+       ({"hp": 20, "balance": 14, "mana": 14, "spirit": 14}, ("big", 30, False), False))(_fixed)
 
 
 def _pools():

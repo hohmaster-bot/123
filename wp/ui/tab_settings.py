@@ -15,6 +15,7 @@ from PySide6.QtGui import QFontDatabase
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QLineEdit,
                                QListWidget, QPushButton, QScrollArea, QSlider, QSpinBox, QStackedWidget, QVBoxLayout, QWidget)
 
+from wp.app import bar_sizes as bs
 from wp.app import quick_cells as qc
 from wp.app import ui_data
 from wp.i18n import i18n
@@ -30,7 +31,7 @@ JOURNAL_MODES = ("short", "full")
 STYLES = ("glass", "flat")
 DENSITIES = ("compact", "normal", "roomy")
 SYSTEM = "system:follow"               # the theme list entry "As in the system" (not a theme id)
-FLASKS = ("hp", "balance", "spirit", "mana", "pool")
+FLASKS = bs.GROUPS
 W, H = range(2)
 SIZES = ("quick_cells", "quick_columns", "resource_size")      # locked outside the editor mode (package 74)
 PERCENT = 100
@@ -203,11 +204,8 @@ class SettingsPage(QWidget):
         return box
 
     def _flask(self, kind, axis, value):
-        sizes = {k: list(v) for k, v in dict(self.session.setting("resource_size")).items()}
-        if sizes[kind][axis] == value:
-            return None
-        sizes[kind][axis] = value
-        return self.set("resource_size", sizes)
+        sizes = bs.changed(self.session, kind, axis, value)
+        return None if sizes is None else self.set("resource_size", sizes)
 
     def _folder(self):
         name = self.w["backups_folder"].text().strip()
@@ -286,7 +284,7 @@ class SettingsPage(QWidget):
             self.w["ui_scale"].setItemText(i, tr("settings_tab.percent", n=round(float(self.w["ui_scale"].itemData(i))
                                                                                   * PERCENT)))
         for kind, lab in self.flask_names.items():
-            lab.setText(tr("resource." + kind))
+            lab.setText(tr(bs.LABELS[kind]))
         for (_kind, axis), spin in self.flasks.items():
             spin.setPrefix(tr("settings_tab.flask_width" if axis == W else "settings_tab.flask_height") + " ")
         self.w["background"].retranslate(tr)
@@ -348,7 +346,7 @@ class SettingsPage(QWidget):
             self.size.setValue(int(s.setting("font_size")))
             self.size_value.setText(str(int(s.setting("font_size"))))
             for (kind, axis), spin in self.flasks.items():
-                spin.setValue(int(dict(s.setting("resource_size"))[kind][axis]))
+                spin.setValue(int(bs.size(s, kind)[axis]))
             quick = qc.view(s)
             for key in ("cells", "columns"):
                 w["quick_" + key].setValue(quick[key])

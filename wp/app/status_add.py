@@ -55,7 +55,7 @@ def _own_rows(session, text):
 
 def hover(tr, session, row):
     """The line under the list: the spell or the text of the status and what its effects do."""
-    entry, head = row[3], row[2]
+    _key, _name, head, entry, _source = row
     parts = [head, ", ".join(effect_text(tr, session, d) for d in entry.get("effects") or ())]
     text = str(entry.get("text") or "")
     return ". ".join(p.rstrip(".") for p in parts + [text if text and text not in head else ""] if p)

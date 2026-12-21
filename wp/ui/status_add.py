@@ -32,7 +32,7 @@ from wp.ui.item_dialogs import IMAGES
 
 PICTURE = "status"                     # image_for "status:<sid>"
 TEXT_LINES = 3
-BOOK_PX = 18
+BOOK_PX = 18                           # the picture on the button "Cast"
 VALUE_AIR = 24                         # px round the words of the number field
 
 

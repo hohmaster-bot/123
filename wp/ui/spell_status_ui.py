@@ -39,8 +39,9 @@ def linked_lines(tr, session, rec):
     """Package 75 (owner): the status of a spell next to it: its name, rounds and effects."""
     from wp.app import status_add as sa
     out = []
-    for line, e in zip((tip_lines(tr, (r[:5] + ("", ""),), sd.until_ended_over(session))[0]
-                        for r in sd.status_rows(session, rec)), sd.status_entries(session, rec)):
+    limit = sd.until_ended_over(session)
+    for (i, name, kind, n, formula, _dc, _text), e in zip(sd.status_rows(session, rec), sd.status_entries(session, rec)):
+        line = tip_lines(tr, ((i, name, kind, n, formula, 0, ""),), limit)[0]
         effects = ", ".join(sa.effect_text(tr, session, d) for d in e.get("effects") or ())
         out.append(line + (": " + effects if effects else ""))
     return out

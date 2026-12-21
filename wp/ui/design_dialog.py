@@ -95,7 +95,7 @@ class DesignDialog(SizedDialog, QDialog):
             self.list.addItem(it)
         at = next((i for i, r in enumerate(self.rows) if r[0] == now), None)
         if at is None:
-            at = next((i for i, r in enumerate(self.rows) if r[2]), 0)
+            at = next((i for i, (_d, _n, live, _u) in enumerate(self.rows) if live), 0)
         self.list.setCurrentRow(at)
         for key, b in self.buttons.items():
             b.setText(tr("designs.button." + key))
@@ -108,9 +108,9 @@ class DesignDialog(SizedDialog, QDialog):
 
     def _enable(self):
         row = next((r for r in self.rows if r[0] == self.did()), None)
-        opened = self.session.character is not None
-        self.buttons["choose"].setEnabled(row is not None and opened and not row[2])
-        self.buttons["load"].setEnabled(row is not None and opened and not row[2])
+        _did, _name, live, _users = row or ("", "", True, ())
+        for key in ("choose", "load"):
+            self.buttons[key].setEnabled(self.session.character is not None and not live)
         for key in ("copy", "rename", "delete"):
             self.buttons[key].setEnabled(row is not None)
 

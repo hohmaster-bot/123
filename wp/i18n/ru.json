@@ -1244,9 +1244,9 @@
  "settings_tab.mode.classic": "Полноэкранный",
  "settings_tab.mode.lite": "Лайт (появится позже)",
  "settings_tab.percent": "{n} %",
- "settings_tab.resource_size": "Размеры колб",
+ "settings_tab.resource_size": "Размеры полос ресурсов",
  "settings_tab.flask_width": "ширина",
- "settings_tab.flask_height": "высота",
+ "settings_tab.flask_height": "толщина",
  "settings_tab.backups_count": "Резервных копий",
  "settings_tab.backups_folder": "Папка резервных копий",
  "settings_tab.preview.title": "Предпросмотр",
@@ -3960,5 +3960,8 @@
  "status_add.only_effect_tip": "Начать статус бесплатно: например, заклинание произнёс союзник",
  "status_add.not_known": "Персонаж не знает это заклинание: стоимость считается по его кругу",
  "tabs_page.spells.status_named": "Статус: {name}",
- "tabs_page.spells.status_more": "Статус: {name} и ещё {n}"
+ "tabs_page.spells.status_more": "Статус: {name} и ещё {n}",
+ "bars.thickness": "Толщина полос:",
+ "bars.px": " пкс",
+ "bars.tip": "Меняется только в режиме редактора; хранится в профиле дизайна персонажа"
 }

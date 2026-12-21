@@ -93,14 +93,22 @@ def _():
     return sum("?" in t for t in w.messages[n:]), len(on(s)), len(s.character.log) - k
 
 
-@S.case("again", "a cast while the effect runs: paid, the rounds are full again, one status", (2, 1))
+@S.case("again", "a cast while the effect runs: paid, the rounds are full again, one status, no warning", (2, 1, True))
 def _():
     s, w, _p = hero("again")
     p, m = page(w), mana(s)
     p.cast(MAGE)
     p.cast(MAGE)
     settle()
-    return m - mana(s), len(on(s))
+    return m - mana(s), len(on(s)), not any(w.tr("warning.spell_status_not_started") in t for t in w.messages)
+
+
+@S.case("own-only", "a spell learned by its name alone: the card of the catalog says whom it reaches: Shield (you), Mage Armor "
+        "(a touched creature); an unknown one can go to anybody", (True, False, False))
+def _():
+    from wp.model.character import Spell
+    from wp.model.spell_blocks import own_only
+    return tuple(own_only(Spell(spid="x", name=n)) for n in (SPELLS["shield"]["name"], SPELLS[MAGE]["name"], "Nothing"))
 
 
 @S.case("quick", "a cell of the quick panel and an old quick button ask the same question; no = only the cost",

@@ -14,6 +14,7 @@ Reads only session.view("resources") and the app settings; changes the character
 """
 from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 
+from wp.app import bar_sizes as bs
 from wp.app import hit_data as hd
 from wp.app import number_tips as nt
 from wp.app import pool_texts as pt
@@ -24,6 +25,7 @@ from wp.ui import account_block as ab
 from wp.ui import components as cp
 from wp.ui import dialogs
 from wp.ui import tube_logic as tl
+from wp.ui.bar_tools import BarTools
 from wp.ui.blocks import Block
 from wp.ui.resource_row import BALANCE, ENERGY_BUTTON, HP, MANA, OVERLOAD, POOL, RES, Row
 
@@ -46,6 +48,8 @@ class ResourcesBlock(Block):
         inner.setObjectName("list_inner")
         self.main = QVBoxLayout(inner)
         self.main.setContentsMargins(0, 0, 0, 0)
+        self.bars = BarTools(self)         # the thickness of the bars: the editor mode only (package 75)
+        self.main.addWidget(self.bars)
         for rid in RES["order"]:
             self.rows[rid] = Row(self, rid, rid)
             self.main.addWidget(self.rows[rid])
@@ -135,8 +139,7 @@ class ResourcesBlock(Block):
     def flask(self, kind):
         """The size of a flask in px: the setting resource_size times the scale. It never shrinks by itself (package 70,
         the owner's answer to Q484); the width is the most a flask takes in a wide column."""
-        size = dict(self.session.setting("resource_size"))
-        w, h = size.get(kind) or size.get(POOL)
+        w, h = bs.size(self.session, kind)
         return float(w) * self.scale, max(1.0, float(h) * self.scale)
 
     def _show(self):
@@ -144,6 +147,8 @@ class ResourcesBlock(Block):
             return
         v, s, tr = self.view, self.session, self._tr
         pools = self._pools()
+        account = {POOL + ":" + pid for pid in self.pool_ids[-1]}
+        self.bars.show_data(tr, s)
         style = s.setting("resource_style")
         seg = dict(s.setting("resource_segments"))
         buttons = dict(v.get("buttons", {}))
@@ -153,7 +158,7 @@ class ResourcesBlock(Block):
             data = pools.get(rid) if kind == POOL else v[rid]
             if data is None:
                 continue
-            w, h = self.flask(kind)
+            w, h = self.flask(bs.ACCOUNT if rid in RES["account"] or rid in account else kind)
             mode = "thin" if row.compact else "big"
             temp = v.get("temp_hp", 0) if rid == HP else tl.above_max(data["current"], data["max"]) \
                 if rid in RES["overflow_strip"] else 0

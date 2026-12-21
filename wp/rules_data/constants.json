@@ -217,6 +217,7 @@
     },
     "wp/ui/status_add.py": {
      "TEXT_LINES": "the lines of the text field (UI, not a rule; package 72)",
+     "BOOK_PX": "px, the picture on a button (UI, not a rule; package 75)",
      "VALUE_AIR": "px round the words of the number field (UI, not a rule; package 72)"
     },
     "wp/app/status_add.py": {

@@ -349,7 +349,7 @@ class SpellsPage(Page):
 
 def status_word(tr, s, rec):
     """Package 75 (owner): the row button names the buff the cast puts on the caster; "Statuses" = only debuffs."""
-    names = [r[1] for r in sd.status_rows(s, rec) if r[2] != sd.DEBUFF]
+    names = [name for _i, name, kind, _n, _f, _dc, _t in sd.status_rows(s, rec) if kind != sd.DEBUFF]
     if not names:
         return tr("tabs_page.spells.status")
     more = {"n": len(names) - 1}

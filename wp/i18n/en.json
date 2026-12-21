@@ -1442,9 +1442,9 @@
  "settings_tab.mode.classic": "Full screen",
  "settings_tab.mode.lite": "Lite (will come later)",
  "settings_tab.percent": "{n} %",
- "settings_tab.resource_size": "Flask sizes",
+ "settings_tab.resource_size": "Sizes of the resource bars",
  "settings_tab.flask_width": "width",
- "settings_tab.flask_height": "height",
+ "settings_tab.flask_height": "thickness",
  "settings_tab.backups_count": "Backups kept",
  "settings_tab.backups_folder": "Backup folder",
  "settings_tab.preview.title": "Preview",
@@ -3960,5 +3960,8 @@
  "status_add.only_effect_tip": "Start the status free: an ally cast it, for example",
  "status_add.not_known": "The character does not know this spell: the cost is the one of its circle",
  "tabs_page.spells.status_named": "Status: {name}",
- "tabs_page.spells.status_more": "Status: {name} and {n} more"
+ "tabs_page.spells.status_more": "Status: {name} and {n} more",
+ "bars.thickness": "Bar thickness:",
+ "bars.px": " px",
+ "bars.tip": "Changes only in the editor mode; kept in the design profile of the character"
 }
