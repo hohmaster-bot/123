@@ -1,14 +1,17 @@
 """DR, resistances and spell resistance from the sheet's effects (package 16 D; RULES/resources.md "Damage").
 
-Effect targets: "dr" (value; Effect.note = the bypass text such as "cold iron", narrative only: it never changes a
-number), "resist:<damage type>" (value), "spell_resistance" (value). Sources: anything that carries effects (race /
+Effect targets: "dr" (value; Effect.note = the bypass text), "resist:<damage type>" (value), "spell_resistance" (value). Sources: anything that carries effects (race /
 template, feats, worn items, consumable statuses, statuses, injuries), active by the rules of that source.
 Stacking: the normal typed-bonus rules per target (same type -> larger wins; flat adds), bonuses.stack.
 Damage types are data (wp/catalog/data/damage_types.json). DR works on the physical types only.
+Bypass (package 74, owner Q504): a bypass text that names a physical type ("bludgeoning", in any of its words: "bypass"
+of damage_types.json) = a part of THAT type ignores this DR entry; every other text (cold iron, magic) is narrative.
+dr_for(ch, types) = the DR of one part, dr_fates(ch, types, skip) = what became of every DR entry in it and why.
 best_flat(ch, types, skip): the flat reduction of one part of a hit (model/hit_parts.py): the larger of DR (physical
 types) and resist:<type> (one reduction per part, the rule "overlap is not modelled"; assumption Q119), minus the keys in
 `skip` (the player's choice before the hit: "dr", "resist:fire"...).
 """
+import re
 from dataclasses import dataclass
 from typing import Dict, Tuple
 
@@ -28,10 +31,18 @@ def _load():
     cat = cs.load_shipped("damage_types")
     types = tuple(e["id"] for e in cat.entries)
     physical = {e["id"] for e in cat.entries if e.get("physical")} | set(cat.meta.get("also_physical", ()))
-    return types, frozenset(physical)
+    words = {e["id"]: tuple(w.lower() for w in e.get("bypass", ())) for e in cat.entries if e.get("bypass")}
+    return types, frozenset(physical), words
 
 
-TYPES, PHYSICAL = _load()
+TYPES, PHYSICAL, BYPASS = _load()
+WORDS = re.compile(r"[^\W\d_]+")        # the words of a bypass text
+
+
+def bypass_types(note):
+    """The physical damage types a bypass text names: a word that begins with one of their beginnings."""
+    words = WORDS.findall(str(note).lower())
+    return tuple(t for t, starts in BYPASS.items() if any(w.startswith(starts) for w in words))
 
 
 @dataclass(frozen=True)
@@ -63,11 +74,53 @@ def dr_entries(ch):
     return tuple((src, e.resolve(ctx), e.note, e.stacks) for src, e in blk.active_effects(ch) if e.target == DR)
 
 
+def _total(entries):
+    return max(0, max([0] + [v for _, v, _, s in entries if not s]) + sum(v for _, v, _, s in entries if s))
+
+
 def dr(ch):
-    """Total DR = the largest NON-stacking entry + the sum of the stacking entries (package 17, Q115). The bypass
-    text never changes the number."""
-    es = dr_entries(ch)
-    return max(0, max([0] + [v for _, v, _, s in es if not s]) + sum(v for _, v, _, s in es if s))
+    """Total DR = the largest NON-stacking entry + the sum of the stacking entries (package 17, Q115): the number of
+    the sheet, for a part that no entry lets through (dr_for)."""
+    return _total(dr_entries(ch))
+
+
+def passes(note, types):
+    """The type of these that goes through a DR with this bypass text, or ""."""
+    names = bypass_types(note)
+    return next((t for t in types if t in names), "")
+
+
+def dr_for(ch, types):
+    """The DR of one part of a hit: 0 without a physical type, else the total of the entries its types do not bypass."""
+    if not any(t in PHYSICAL for t in types):
+        return 0
+    return _total([e for e in dr_entries(ch) if not passes(e[2], types)])
+
+
+WORKS, BYPASSED, SMALLER, OFF, NO_TYPE, OTHER_TYPE, RESISTED = ("works", "bypassed", "smaller", "off", "no_type",
+                                                                "other_type", "resisted")
+
+
+def dr_fates(ch, types, skip=(), key=DR):
+    """((value, bypass text, fate, type), ...) of every DR entry for one part; key = the reduction that worked in it."""
+    entries = [e for e in dr_entries(ch) if e[1] > 0]
+    left = [e for e in entries if not passes(e[2], types)]
+    top = next((e for e in left if not e[3] and e[1] == max(x[1] for x in left if not x[3])), None)
+    out = []
+    for e in entries:
+        by = passes(e[2], types)
+        if not any(t in PHYSICAL for t in types):
+            fate = OTHER_TYPE if types else NO_TYPE
+        elif DR in skip:
+            fate = OFF
+        elif by:
+            fate = BYPASSED
+        elif not e[3] and e is not top:
+            fate = SMALLER
+        else:
+            fate = WORKS if key == DR else RESISTED
+        out.append((e[1], e[2], fate, by))
+    return tuple(out)
 
 
 def modifier(ch, dtype):
@@ -94,10 +147,10 @@ GIVEN = "given"                        # the key of a value typed by the caller
 
 
 def best_flat(ch, types, skip=(), given=None):
-    """Package 73 (L1): the ONE flat reduction of a part with several types: (key, value), the biggest of DR (when a
-    physical type is among them), resist:<type> of each of them and the caller's own value; ("", 0) when there is none."""
+    """Package 73 (L1): the ONE flat reduction of a part with several types: (key, value), the biggest of DR (dr_for: with a
+    physical type among them), resist:<type> of each of them and the caller's own value; ("", 0) when there is none."""
     flat = dict((given or dm.Reductions()).flat)
-    found = [(DR, dr(ch))] if DR not in skip and any(t in PHYSICAL for t in types) else []
+    found = [(DR, dr_for(ch, types))] if DR not in skip else []
     for t in types:
         if stg.RESIST + t not in skip:
             found.append((stg.RESIST + t, resist(ch, t)))

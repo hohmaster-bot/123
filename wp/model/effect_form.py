@@ -6,7 +6,7 @@ targets() -> every effect target an editor offers: the roll and defence targets 
 search(text) -> the targets containing the text (case-insensitive).
 build(form, old) -> Effect from a form {target, value, mode, condition, scope, situational, btype}, or EffectFormError
     (reason, values): a target outside the list, an empty value, a broken formula (the formula checker), "replace" on
-    a target that is not a rule constant, an unknown condition kind, a scope where the target has none, an unknown
+    a target that is neither a rule constant nor a stat score, an unknown condition kind, a scope where the target has none, an unknown
     bonus type. Invalid input never becomes an effect.
 form_of(effect) -> the form of an existing effect (the editor fills its fields); to_data(effect) -> the catalog form
     of an effect (only the fields that differ from the defaults).
@@ -18,8 +18,9 @@ from wp.core import dice as dc
 from wp.core import formula as fm
 from wp.core.effects import Effect
 
-CONST = "const:"
+CONST, STAT = "const:", "stat:"
 DAMAGE_PART = "damage_part:"           # package 73: one more part of the weapon damage (wp/model/damage_parts.py)
+DR = "dr"                              # package 74: its value may carry the bypass: "5/drobyashchee"
 REPLACE = "replace"
 MODES = ("add", REPLACE)
 SCOPES = ("", "melee", "ranged")
@@ -30,7 +31,7 @@ CORE_TARGETS = (bo.AC, bo.ATTACK, bo.DAMAGE, bo.SAVE, bo.SAVE_PREFIX + "fort", b
 PLAIN_CONDITIONS = ("hp_full", "bp_full", "in_combat")
 NUMBER_CONDITIONS = ("pressure_eq:", "pressure_ge:", "pressure_le:", "pain_ge:")
 ID_CONDITIONS = ("charges_left:", "status_tag:", "manual:")
-FIELDS = ("target", "value", "mode", "condition", "scope", "situational", "btype")
+FIELDS = ("target", "value", "mode", "condition", "scope", "situational", "btype", "stacks")
 
 
 class EffectFormError(ValueError):
@@ -102,18 +103,24 @@ def _dice(target, text):
     return "%dd%d" % (d.count, d.size), d.bonus
 
 
+def _dr(target, text):
+    """Package 74 (Q504): a DR written with what goes through it, "5/drobyashchee": (the number, the bypass text)."""
+    head, sep, tail = str(text or "").partition("/")
+    return (head.strip(), tail.strip()) if target == DR and sep and head.strip().isdigit() else None
+
+
 def build(form, old=None):
     """old: the effect that is changed: what the form does not show (its weapon, its free note, its blocks) stays."""
     f = dict(form or {})
     target = str(f.get("target", "")).strip()
     if not target_ok(target):
         raise EffectFormError("unknown_effect_target", (target,))
-    dice = _dice(target, f.get("value"))
-    value = dice[1] if dice else _value(f.get("value"))
+    dice, dr = _dice(target, f.get("value")), _dr(target, f.get("value"))
+    value = dice[1] if dice else _value(dr[0] if dr else f.get("value"))
     mode = f.get("mode") or "add"
     if mode not in MODES:
         raise EffectFormError("unknown_effect_mode", (mode,))
-    if mode == REPLACE and not target.startswith(CONST):
+    if mode == REPLACE and not target.startswith((CONST, STAT)):     # package 74: a stat score may be set too
         raise EffectFormError("replace_const_only", (target,))
     cond = str(f.get("condition", "") or "").strip()
     if not condition_ok(cond):
@@ -127,16 +134,22 @@ def build(form, old=None):
     keep = old is not None and old.target == target
     base = old if keep else Effect(target)
     note = REPLACE if mode == REPLACE else base.note if base.note != REPLACE else ""
+    if target == DR:
+        note = dr[1] if dr else ""
     return replace(base, value=value, btype=btype, note=note, condition=cond, dice=dice[0] if dice else "",
-                   situational=str(f.get("situational", "") or "").strip(), scope=scope)
+                   situational=str(f.get("situational", "") or "").strip(), scope=scope,
+                   stacks=bool(f.get("stacks", base.stacks)) if target == DR else base.stacks)
 
 
 def form_of(e):
     value = str(e.value)
     if e.dice and dc.valid(e.dice):        # package 73: "1d6" and "1d6+2" are written as one value
         value = e.dice + ("%+d" % e.value if isinstance(e.value, int) and e.value else "")
+    if e.target == DR and e.note and value.isdigit():
+        value += "/" + e.note
     return {"target": e.target, "value": value, "mode": REPLACE if e.note == REPLACE else "add",
-            "condition": e.condition, "scope": e.scope, "situational": e.situational, "btype": e.btype}
+            "condition": e.condition, "scope": e.scope, "situational": e.situational, "btype": e.btype,
+            "stacks": e.stacks}
 
 
 def to_data(e):

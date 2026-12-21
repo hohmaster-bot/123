@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2553)
+## Лишние ключи (нигде не нужны) (2562)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -586,6 +586,7 @@
 - `effect_target.temp_hp`
 - `effects.add`
 - `effects.change`
+- `effects.dr_hint`
 - `effects.field.effects`
 - `effects.field.effects_off`
 - `effects.field.effects_on`
@@ -595,6 +596,8 @@
 - `effects.form.scope`
 - `effects.form.search`
 - `effects.form.situational`
+- `effects.form.stacks`
+- `effects.form.stacks_tip`
 - `effects.form.target`
 - `effects.form.value`
 - `effects.kind.feats`
@@ -957,6 +960,12 @@
 - `hit.done.hp`
 - `hit.done.ot`
 - `hit.done.pain`
+- `hit.dr.bypassed`
+- `hit.dr.no_type`
+- `hit.dr.off`
+- `hit.dr.other_type`
+- `hit.dr.resisted`
+- `hit.dr.smaller`
 - `hit.form.complex`
 - `hit.form.simple`
 - `hit.form.tip`

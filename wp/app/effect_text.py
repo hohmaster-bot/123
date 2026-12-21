@@ -39,6 +39,8 @@ def value(v):
 
 
 def effect(tr, ch, e):
+    if e.note == "replace":            # package 74: the effect says what the number is
+        return "%s = %s" % (target(tr, ch, e.target), e.value)
     kind = _first(tr, ["btype." + e.btype]) if e.btype not in ("", "flat") else None
     num = (" ".join([value(e.dice)] + [value(e.value)] * bool(e.value)) if e.dice else   # package 73: "+1d6 +2"
            value(e.value)) if not e.stat_mod else "+" + tr("effect_target.stat_mod", stat=tr("stat." + e.stat_mod))

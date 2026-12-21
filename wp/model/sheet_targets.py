@@ -79,8 +79,22 @@ def value(ch, target):
     return stack_of(ch, sheet_bonuses(ch, ctx), target)
 
 
+@cached
+def stat_set(ch, name):
+    """(source, score) of the effect that says what the score is (Effect.sets_stat, package 74: "effective Dexterity
+    0"); the lowest of several; None without one."""
+    if not _has(ch, STAT + name):
+        return None
+    ctx = base_context(ch)
+    found = [(e.resolve(ctx), src) for src, e in blk.active_effects(ch)
+             if e.target == STAT + name and e.sets_stat() and e.applies(ctx)]
+    return min(found)[::-1] if found else None
+
+
 def stat_bonus(ch, name):
-    return value(ch, STAT + name)
+    """What the effects add to the stored score; a score that is set stays what it is, whatever else acts."""
+    fixed = stat_set(ch, name)
+    return value(ch, STAT + name) if fixed is None else fixed[1] - ch.ability(name).current
 
 
 def entries(ch, target):

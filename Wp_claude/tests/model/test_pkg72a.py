@@ -55,9 +55,11 @@ S.case("a-basic-own", "72 A: Flanked of the catalog = basic (also without the st
        "or of the player's own catalog = own", ("basic", "basic", "own", "own", "spells"))(
     lambda: (kind("catalog:flanked", source_kind="basic"), kind("catalog:flanked"), kind(""), kind("catalog:mine"),
              kind("catalog:haste")))
-S.case("a-basic-list", "72 A: the basic conditions the catalog has (none added by this package)",
-       ["bleeding", "blinded", "dazed", "dazzled", "entangled", "fatigued", "flanked", "frightened", "invisible",
-        "nauseated", "shaken", "sickened", "stunned"])(
+S.case("a-basic-list", "72 A: the basic conditions the catalog has (package 74 D added the other eighteen of PF1e)",
+       ["bleeding", "blinded", "confused", "cowering", "dazed", "dazzled", "deafened", "disabled", "energy_drained",
+        "entangled", "exhausted", "fascinated", "fatigued", "flanked", "flat_footed", "frightened", "grappled",
+        "helpless", "incorporeal", "invisible", "nauseated", "panicked", "paralyzed", "petrified", "pinned", "prone",
+        "shaken", "sickened", "staggered", "stunned", "unconscious"])(
     lambda: sorted(i for i, e in SHIPPED.items() if sk.entry_kind(e) == "basic"))
 S.case("a-all-say", "72 A: every shipped status says where it comes from", [])(
     lambda: [i for i, e in SHIPPED.items() if sk.entry_kind(e) == "other"])

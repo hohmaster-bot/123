@@ -163,7 +163,7 @@
    {"name": "description", "type": "str"}
   ],
   "damage_types": [
-   {"name": "physical", "type": "bool"}
+   {"name": "physical", "type": "bool"}, {"name": "bypass", "type": "list"}
   ],
   "doll_slots": [
    {"name": "hands", "type": "bool"}

@@ -48,6 +48,7 @@ STAT_MOD = "stat_mod:"     # context key prefix: "stat_mod:str" = the CURRENT St
 ALL = "all"                # value "all": unlimited (e.g. ignore the armor slowdown completely, gear.md)
 ALL_VALUE = 10 ** 6        # what "all" resolves to: more than any real number on the sheet
 COND = "cond:"             # context key prefix of a condition (wp/model/formula_vars.py, package 36)
+REPLACE, STAT_PREFIX = "replace", "stat:"      # Effect.sets_stat (package 74)
 STACKS = "stacks"          # formula variable: the stacks of the status the effect belongs to (package 37)
 
 
@@ -114,8 +115,13 @@ class Effect:
             return int(self.value)
         return int(ctx.get(self.value_source, 0))
 
+    def sets_stat(self):
+        """Package 74 D: a stat effect with the note "replace" says what the score IS ("effective Dexterity 0"), it is
+        no bonus (wp/model/sheet_targets.py stat_set)."""
+        return self.note == REPLACE and self.target.startswith(STAT_PREFIX)
+
     def as_bonus(self, source="", context=None):
-        return bo.Bonus(self.resolve(context), self.btype, self.target, self.weapon, source,
+        return bo.Bonus(0 if self.sets_stat() else self.resolve(context), self.btype, self.target, self.weapon, source,
                         tuple(str(c) for c in self.cells))
 
 

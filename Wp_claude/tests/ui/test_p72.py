@@ -124,8 +124,8 @@ def _basic():
     return ready, seen, page, chosen == STATUSES["flanked"]["name"], on == [chosen], marked, sorted(got) == sorted([chosen, MINE])
 
 
-S.case("a-basic", "72 A: the tab Basic shows the 13 conditions of the catalog ready to put on; a click and Put on: Flanked is "
-       "on; + Add there makes an own basic status", (13, True, "basic", True, True, True, True))(_basic)
+S.case("a-basic", "72 A: the tab Basic shows the 31 conditions of the catalog (13 + the 18 of package 74 D) ready to put on; a click and Put on: Flanked is "
+       "on; + Add there makes an own basic status", (31, True, "basic", True, True, True, True))(_basic)
 
 
 # ------------------------------------------------------------------ B: the look

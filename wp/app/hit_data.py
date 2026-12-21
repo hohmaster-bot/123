@@ -103,13 +103,29 @@ def reduction_tip(session, key):
     return "\n".join("%s: %d" % (nt.record_name(session, e[0]), e[1]) for e in entries)
 
 
+def dr_name(tr, value, note):
+    """One DR entry as the player wrote it: "SU 5/drobyashchee"."""
+    return "%s %d%s" % (tr("hit.reduction.dr"), value, "/" + note if note else "")
+
+
 def _row_text(tr, r):
-    parts = []
+    """What worked in a row; then every DR of the sheet that did not, and why (package 74, Q504)."""
+    parts, works = [], [f for f in r.dr if f[2] == dfv.WORKS]
     if r.percent:
         parts.append(reduction_text(tr, r.percent_key, r.percent))
     if r.value:
-        parts.append(reduction_text(tr, r.key, r.value))
-    return tr("hit.row_result", left=r.after, how=", ".join(parts)) if parts else ""
+        text = reduction_text(tr, r.key, r.value)
+        if works and (len(works) > 1 or works[0][1]):
+            text = " + ".join(dr_name(tr, v, note) for v, note, _f, _t in works)
+        parts.append(text)
+    lines = [tr("hit.row_result", left=r.after, how=", ".join(parts))] if parts else []
+    idle = {}
+    for v, note, fate, dtype in r.dr if not r.row.stat or r.row.types else ():
+        if fate != dfv.WORKS:
+            idle.setdefault((fate, dtype), []).append(dr_name(tr, v, note))
+    for (fate, dtype), names in idle.items():
+        lines.append(tr("hit.dr." + fate, names=", ".join(names), type=tr("damage_type." + dtype) if dtype else ""))
+    return "\n".join(lines)
 
 
 def _totals(tr, before, after, rep, results):

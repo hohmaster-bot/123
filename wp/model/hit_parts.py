@@ -6,7 +6,7 @@ goes to that stat. Rows are plain tuples: the command parameter, the journal and
 
 parse(rows) -> (Row, ...) or HitError.
 reduced(ch, rows, skip, given) -> (RowResult, ...): each row gets ONE flat reduction, the biggest of DR (a physical type
-    among its types) and the resistance to each of its types (defense_view.best_flat), and the signed percent of its
+    among its types; an entry that names the type as its bypass does not count, Q504) and the resistance to each of its types (defense_view.best_flat), and the signed percent of its
     types (the larger absolute value, like several sources of one type). A row without a type has no reduction (Q504).
 relevant(ch, rows) -> the reduction keys that could work for these rows (what the gear button offers).
 balance_extra(rows) -> the balance the stat rows take: 2 x damage, 3 x drain (RULES/stats.md); "other" takes none (Q505).
@@ -50,6 +50,7 @@ class RowResult:
     value: int = 0
     percent_key: str = ""              # "percent:<type>" when a percent modifier worked
     percent: int = 0
+    dr: Tuple = ()                     # package 74: ((value, bypass text, fate, type), ...) of the DR entries (dr_fates)
 
 
 def stat_tag(stat, kind=DAMAGE):
@@ -98,7 +99,8 @@ def reduced(ch, rows, skip=(), given=None):
         pkey, pct = _percent(ch, row.types, skip, given)
         one = dm.Reductions(percent={"": max([0] + [int(given.percent.get(t, 0)) for t in row.types])},
                             flat={"": value}, modifier={"": pct}, order=tuple(ch.rules_settings.damage_order))
-        out.append(RowResult(row, dm.reduce_part(dm.DamagePart(row.amount, ""), one), key, value, pkey, pct))
+        out.append(RowResult(row, dm.reduce_part(dm.DamagePart(row.amount, ""), one), key, value, pkey, pct,
+                             dfv.dr_fates(ch, row.types, skip, key)))
     return tuple(out)
 
 
@@ -108,8 +110,9 @@ def relevant(ch, rows):
     for row in rows:
         types += [t for t in row.types if t not in types]
     out = []
-    if any(t in dfv.PHYSICAL for t in types) and dfv.dr(ch):
-        out.append((dfv.DR, dfv.dr(ch)))
+    best = max([0] + [dfv.dr_for(ch, row.types) for row in rows])
+    if best:
+        out.append((dfv.DR, best))
     out += [(stg.RESIST + t, dfv.resist(ch, t)) for t in types if dfv.resist(ch, t)]
     out += [(dfv.PERCENT + t, dfv.modifier(ch, t)) for t in types if dfv.modifier(ch, t)]
     return tuple(out)

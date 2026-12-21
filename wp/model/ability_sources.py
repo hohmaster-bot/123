@@ -50,7 +50,25 @@ def view(ch, name):
         rows.append(src.stored_row("ability_damage", -ab.damage))
     if ab.permanent:
         rows.append(src.stored_row("ability_drain", -ab.permanent))
+    fixed = stg.stat_set(ch, name)
+    if fixed is not None:                  # package 74: a status that sets the score ("effective Dexterity 0")
+        rows = [r for r in rows if r["value"] or r["id"] not in _setters(ch, name)]
+        rows.append(src._row(fixed[0], src.source_name(ch, fixed[0]), src.EFFECT, _set_change(ch, name),
+                             record=src._record_kind(ch, fixed[0])))
     return dv.ability_current(ch, name), rows
+
+
+def _setters(ch, name):
+    """The sources whose effect sets this score: the ids and the names (a status bonus carries its name)."""
+    from wp.model import sources as src
+    ids = [s for s, e in blk.active_effects(ch) if e.target == stg.STAT + name and e.sets_stat()]
+    return set(ids) | {src.source_name(ch, s) for s in ids}
+
+
+def _set_change(ch, name):
+    """What the setting effect did to the score: the score it says minus the score without it."""
+    fixed = stg.stat_set(ch, name)
+    return 0 if fixed is None else fixed[1] - ch.ability(name).current - stg.value(ch, stg.STAT + name)
 
 
 RACE_RECORD = "race"                   # an effect of a race ability counts as the race part (Q443)
@@ -73,6 +91,8 @@ def _parts(ch, name):
             race += r["value"]
         else:
             other.append(r["value"])
+    if stg.stat_set(ch, name) is not None:
+        other.append(_set_change(ch, name))
     return race, other
 
 

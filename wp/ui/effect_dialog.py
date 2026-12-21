@@ -8,11 +8,12 @@ add or replace, the condition, the scope, the situational note, the bonus type; 
 Character carriers change only through commands (journal, undo); a catalog entry is saved to its user file with its
 module tag. Invalid input is never saved: the refusal text shows instead.
 """
-from PySide6.QtWidgets import (QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget,
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget,
                                QPushButton, QVBoxLayout)
 
 from wp.app import effect_editor as ee
 from wp.i18n import i18n
+from wp.model import effect_form as ef
 from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
 
@@ -54,6 +55,9 @@ class EffectDialog(SizedDialog, QDialog):
             lab = QLabel()
             self.labels[key] = lab
             form.addRow(lab, w)
+        self.stacks = QCheckBox()              # package 74: only a DR adds up with the others (Q115)
+        form.addRow("", self.stacks)
+        self.target.editTextChanged.connect(self._for_target)
         lay.addLayout(form)
         bar = QHBoxLayout()
         self.buttons = {}
@@ -154,12 +158,19 @@ class EffectDialog(SizedDialog, QDialog):
                 self.target.addItem(x, x)
         self.target.setEditText(current if not t else (self.target.itemText(0) if self.target.count() else current))
 
+    def _for_target(self, text):
+        """What only a DR has: the tick "adds up" and the way to write what goes through it."""
+        dr = str(text).strip() == ef.DR
+        self.stacks.setVisible(dr)
+        self.value.setPlaceholderText(self.tr("effects.dr_hint") if dr else "")
+
     def _pick(self, row):
         if not 0 <= row < len(self.effects):
             return
         e = self.effects[row]
         self.target.setEditText(e.target)
-        self.value.setText(str(e.value))
+        self.value.setText(ef.form_of(e)["value"])
+        self.stacks.setChecked(e.stacks)
         self.mode.setCurrentIndex(MODES.index("replace" if e.note == "replace" else "add"))
         self.condition.setText(e.condition)
         self.scope.setCurrentIndex(max(0, self.scope.findData(e.scope)))
@@ -169,12 +180,15 @@ class EffectDialog(SizedDialog, QDialog):
     def form(self):
         return {"target": self.target.currentText().strip(), "value": self.value.text(),
                 "mode": self.mode.currentData(), "condition": self.condition.text(), "scope": self.scope.currentData(),
-                "situational": self.situational.text(), "btype": self.btype.currentData()}
+                "situational": self.situational.text(), "btype": self.btype.currentData(),
+                "stacks": self.stacks.isChecked()}
 
     def set_form(self, **values):
         """Tests and the pages: fill the form fields by name."""
         if "target" in values:
             self.target.setEditText(values["target"])
+        if "stacks" in values:
+            self.stacks.setChecked(bool(values["stacks"]))
         for key, w in (("value", self.value), ("condition", self.condition), ("situational", self.situational)):
             if key in values:
                 w.setText(str(values[key]))
@@ -201,6 +215,9 @@ class EffectDialog(SizedDialog, QDialog):
         self.setWindowTitle(tr("effects.title"))
         for key, lab in self.labels.items():
             lab.setText(tr("effects.form." + key))
+        self.stacks.setText(tr("effects.form.stacks"))
+        self.stacks.setToolTip(tr("effects.form.stacks_tip"))
+        self._for_target(self.target.currentText())
         for op, b in self.buttons.items():
             b.setText(tr("effects." + op))
         for i, m in enumerate(MODES):
