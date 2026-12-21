@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2562)
+## Лишние ключи (нигде не нужны) (2566)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1702,6 +1702,9 @@
 - `resources.button.take_damage`
 - `resources.damage_type`
 - `resources.edit_hint`
+- `resources.edit_hint_hp`
+- `resources.edit_plain`
+- `resources.edit_plain_tip`
 - `resources.edit_temp`
 - `resources.edit_value`
 - `resources.overload`
@@ -2492,6 +2495,7 @@
 - `tip.click_ot`
 - `tip.current`
 - `tip.head`
+- `tip.hp_click`
 - `tip.load_item`
 - `tip.load_items`
 - `tip.load_limits`

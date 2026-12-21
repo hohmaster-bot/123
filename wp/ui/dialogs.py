@@ -3,14 +3,15 @@ the block turns them into Session commands (D25). Every dialog is non-blocking: 
 runs the block's apply function. In tests (window.quiet) the dialog is built but not shown: the test fills the fields
 and calls accept().
 
-EditPopup: the tube value editor ("+N" / "-N" / a number; for HP a second field = temporary HP).
+EditPopup: the tube value editor ("+N" / "-N" / a number; for HP a second field = temporary HP and, package 74, the
+box "no OT for it": ticked = a plain change, not ticked = a loss is an ordinary hit).
 AmountDialog: an amount (and optionally a damage type) for Take damage / Heal / Damage to balance.
 RollDialog: the hit-die roll of a level-up (spin box, minimum 1).
 HpRollsDialog, ChoicesDialog (package 51): the hit-die HP of the levels (G2); the choice of the choice abilities (G3).
 Package 35: every dialog takes the size of its content or the size the owner dragged it to, never larger than the
 screen (dialog_size.SizedDialog; ids edit / amount / level_up).
 """
-from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit, QSpinBox,
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit, QSpinBox,
                                QVBoxLayout)
 
 from wp.ui.dialog_size import SizedDialog
@@ -35,22 +36,30 @@ class _Base(SizedDialog, QDialog):
 class EditPopup(_Base):
     def __init__(self, parent, tr, title, current_text, with_temp=False, temp_text=""):
         super().__init__(parent, title, tr)
-        self.hint = QLabel(tr("resources.edit_hint"))
+        self.hint = QLabel(tr("resources.edit_hint_hp" if with_temp else "resources.edit_hint"))
         self.hint.setObjectName("muted")
         self.hint.setWordWrap(True)
         self.form.addRow(self.hint)
         self.value = QLineEdit()
         self.value.setPlaceholderText(current_text)
         self.form.addRow(tr("resources.edit_value"), self.value)
-        self.temp = None
+        self.temp = self.plain = None
         if with_temp:
             self.temp = QLineEdit()
             self.temp.setPlaceholderText(temp_text)
             self.form.addRow(tr("resources.edit_temp"), self.temp)
+            self.plain = QCheckBox(tr("resources.edit_plain"))
+            self.plain.setChecked(True)
+            self.plain.setToolTip(tr("resources.edit_plain_tip"))
+            self.form.addRow(self.plain)
         self.setup_size(parent, "edit")
 
     def texts(self):
         return self.value.text().strip(), (self.temp.text().strip() if self.temp is not None else "")
+
+    def as_hit(self):
+        """Package 74 (Q507): the box is not ticked: an HP loss is an ordinary hit of that number."""
+        return self.plain is not None and not self.plain.isChecked()
 
 
 class AmountDialog(_Base):

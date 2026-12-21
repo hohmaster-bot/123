@@ -44,6 +44,7 @@ RES = load()
 class ClickLabel(QLabel):
     """A text that is clicked; never smaller than the least click area (package 67, addendum 7)."""
     clicked = Signal()
+    asked = Signal()                   # the right button (package 74)
     LEAST = int(qss.load_shell()["min_target"])
 
     def minimumSizeHint(self):
@@ -55,6 +56,8 @@ class ClickLabel(QLabel):
     def mouseReleaseEvent(self, event):
         if event.button() == Qt.LeftButton:
             self.clicked.emit()
+        elif event.button() == Qt.RightButton:
+            self.asked.emit()
         super().mouseReleaseEvent(event)
 
 
@@ -88,7 +91,8 @@ class Row(QWidget):
         self.chip.setVisible(rid == MANA)
         self.value = ClickLabel(self)
         self.value.setObjectName("value")
-        self.value.clicked.connect(lambda: block.open_sources(self.rid))     # the max: its sources (package 34)
+        self.value.clicked.connect(lambda: block.press_value(self.rid))      # the max: its sources (package 34)
+        self.value.asked.connect(lambda: block.open_sources(self.rid))       # HP: by the right button (package 74)
         self.value.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
         self.mark = QLabel(self)           # package 67: the pools and the pain look alike to a colour-blind eye: a sign
         self.mark.setObjectName("mark")

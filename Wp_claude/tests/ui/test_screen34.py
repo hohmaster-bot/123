@@ -96,14 +96,14 @@ def _click():
     d1 = w.sources
     w.blocks["ac_block"].cells["1"].on_click("ac:1")
     d2 = w.sources
-    w.blocks["resources"].rows["hp"].value.clicked.emit()
+    w.blocks["resources"].rows["hp"].value.asked.emit()
     d3 = w.sources
     return (d1.number, d1.total.text(), d1.add_button.isVisible(), d2.number, d2.total.text(), d3.number,
             d3.total.text())
 
 
 S.case("u-click", "owner 1A: a click opens the Sources dialog: Fort total 3 (read-only: no Add), AC cell 1 total 13, "
-       "the HP max 16", ("fort", "Total 3", False, "ac:1", "Total 13", "hp_max", "Total 16"))(_click)
+       "the HP max 16 (package 74: by the right button, the left one changes HP)", ("fort", "Total 3", False, "ac:1", "Total 13", "hp_max", "Total 16"))(_click)
 
 
 def _editor():

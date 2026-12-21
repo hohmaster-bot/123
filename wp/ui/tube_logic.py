@@ -52,6 +52,11 @@ def edit_command(resource, kind, n, current):
     return "set_value", {"resource": resource, "value": int(n)}
 
 
+def loss(kind, n, current):
+    """How many points the typed change takes away (0 = none, or it adds)."""
+    return max(0, -int(n) if kind == ADD else int(current) - int(n))
+
+
 def fill(current, maximum):
     if maximum is None or int(maximum) <= 0:
         return 0.0

@@ -4,7 +4,8 @@ Top to bottom: HP, balance, spirit, mana (order: data/resources.json), then the 
 the rest compact; app settings pool_order / pools_large), the rerolls and the group "Uchyot" (package 68,
 wp/ui/account_block.py); a pool stands where its data says (the resources view "pool_info": where). The whole column
 scrolls inside the block when it is too high for the window (package 70). The rows: wp/ui/resource_row.py. A click on a tube opens the value EDITOR (a correction: "+N" / "-N" /
-a number -> adjust_value / set_value; HP: a second field = set_temp_hp). The mechanics are buttons: HP Take damage
+a number -> adjust_value / set_value; HP: a second field = set_temp_hp, and the box of package 74 (Q507): not ticked =
+a loss is an ordinary hit, take_hit). A click on the HP number opens it too, its sources by the right button. The mechanics are buttons: HP Take damage
 (the damage window of package 73, damage_window.py -> take_hit) and Heal (restore), balance Damage to balance (damage_to_balance), spirit /
 mana / pools -1 / +1 (adjust_value), mana overload - / + (adjust_value overload); the player's own buttons = the app
 quick buttons of group "resource:<id>" (Session.run_quick). Refusals, warnings and reminders show as their i18n text
@@ -177,6 +178,8 @@ class ResourcesBlock(Block):
         """Package 59 (GP28): the hover of a row: the name, "cur / max", the rule, the sources of the maximum."""
         tr = self._tr
         extra = []
+        if row.rid == HP:
+            extra.append(tr("tip.hp_click"))
         if row.rid == MANA and v.get(OVERLOAD):
             extra.append(tr("tip.overload", n=int(v[OVERLOAD])))
         if row.kind == POOL:               # package 68: the source, when it comes back, the actions
@@ -284,17 +287,32 @@ class ResourcesBlock(Block):
         cur = num.of(int(row.data["current"]), int(row.data["max"]))
         temp = str(self.view.get("temp_hp", 0)) if rid == HP else ""
         dlg = dialogs.EditPopup(self.win, self.tr, row.label.text(), cur, rid == HP, temp)
-        dlg.accepted.connect(lambda: self.apply_edit(rid, *dlg.texts()))
+        dlg.accepted.connect(lambda: self.apply_edit(rid, *dlg.texts(), as_hit=dlg.as_hit()))
         return self._open(dlg)
 
-    def apply_edit(self, rid, text, temp_text=""):
-        """The editor's texts -> commands: the value field (if typed), then the temp HP field (a plain number)."""
+    def press_value(self, rid):
+        """A click on "current / max": HP -> the editor (package 74, Q507), any other -> the sources of the maximum."""
+        return self.open_editor(rid) if rid == HP else self.open_sources(rid)
+
+    def lose_hp(self, n):
+        """A loss of n HP by the ordinary rules = the simple hit of the damage window, without a type."""
+        rows = ((int(n),),)
+        r = self.session.dispatch(hd.COMMAND, rows=rows)
+        if r.ok:
+            self.hit_done(r, rows)
+            return r
+        return self._result(r)
+
+    def apply_edit(self, rid, text, temp_text="", as_hit=False):
+        """The editor's texts -> commands: the value field (if typed), then the temp HP field (a plain number).
+        as_hit (HP, package 74): a loss is an ordinary hit of that number."""
         r = None
         try:
             if text:
                 kind, n = tl.parse_edit(text)
+                lost = tl.loss(kind, n, self.rows[rid].data["current"]) if as_hit and rid == HP else 0
                 command, params = tl.edit_command(rid, kind, n, self.rows[rid].data["current"])
-                r = self.run(command, **params)
+                r = self.lose_hp(lost) if lost else self.run(command, **params)
                 if not r.ok:
                     return r
             if temp_text:
