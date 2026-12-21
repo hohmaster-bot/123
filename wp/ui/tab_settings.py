@@ -35,7 +35,7 @@ W, H = range(2)
 SIZES = ("quick_cells", "quick_columns", "resource_size")      # locked outside the editor mode (package 74)
 PERCENT = 100
 SECTIONS = (
-    ("look", ("theme", "density", "text_size", "ui_scale", "background")),
+    ("look", ("theme", "density", "text_size", "ui_scale", "background", "designs")),
     ("modes", ("default_mode",)),
     ("lite", ()), ("quick", ()), ("icons", ()),
     ("language", ("language",)),
@@ -43,7 +43,7 @@ SECTIONS = (
                "resource_style", "resource_size", "hints_off", "hints_reset", "backups_count", "backups_folder",
                "autosave", "journal_mode", "quick_cells", "quick_columns", "editor_mode", "rule_constants")),
 )
-BUTTONS = ("hints_reset", "theme_editor", "layout_editor", "rule_constants", "profile_reset")
+BUTTONS = ("designs", "hints_reset", "theme_editor", "layout_editor", "rule_constants", "profile_reset")
 
 
 def _int_range(key):
@@ -81,6 +81,7 @@ class SettingsPage(QWidget):
         w["text_size"] = self._text_size()
         w["ui_scale"] = self._combo(tuple(str(x) for x in SHELL["scales"]), lambda v: self.set("ui_scale", float(v)))
         w["background"] = BackgroundBox(self.block.win)
+        w["designs"] = self._button(self.open_designs)                    # package 75 A
         w["default_mode"] = self._combo((CLASSIC, LITE), lambda v: self.set("default_mode", v))
         w["language"] = self._combo(i18n.LANGS, lambda v: self.set("language", v))
         w["theme_editor"] = self._button(self.open_theme_editor)          # package 35 P3
@@ -247,6 +248,10 @@ class SettingsPage(QWidget):
     def open_theme_editor(self):
         from wp.ui.theme_editor import open_editor
         return open_editor(self.block.win)
+
+    def open_designs(self):
+        from wp.ui.design_dialog import open_designs
+        return open_designs(self.block.win)
 
     def open_layout_editor(self):
         from wp.ui.layout_editor import open_layout_editor

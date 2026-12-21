@@ -27,6 +27,7 @@ from wp.app import history
 from wp.app import limits
 from wp.app import spell_self
 from wp.app import views as vw
+from wp.app.designs import SETTINGS_TOPICS, Designs
 from wp.catalog import store as cs
 from wp.commands import CommandError
 from wp.commands import dispatch as character_dispatch
@@ -34,13 +35,13 @@ from wp.commands import journal
 from wp.commands.base import Result
 from wp.model.character import Character, LogEntry
 from wp.rules_data import rules as rd
+from wp.settings import designs
 from wp.settings import store as st
 from wp.theme import themes
 
 TOPICS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "topics.json")
 ALL = "all"
 EVERY_COMMAND = "every_command"
-SETTINGS_TOPICS = ("settings",)        # what subscribers get after an app settings change (package 32)
 ANY_TOPIC_VIEWS = ("sources", "links")   # re-read on ANY non-empty topics (sources: package 34; links: 37)
 EDITOR_TOPICS = ("editor",)
 REMINDER_TOPIC = "reminders"           # one-shot reminders added / dismissed (package 34)
@@ -77,7 +78,7 @@ class DispatchResult:
     params: Dict[str, Any] = field(default_factory=dict)
 
 
-class Session(object):
+class Session(Designs):
     def __init__(self, characters_dir, user_dir, clock=time.time):
         self.characters_dir = characters_dir
         self.user_dir = user_dir
@@ -248,6 +249,8 @@ class Session(object):
 
     def new(self, name, character=None):
         files.create(self.characters_dir, name, character or Character())
+        if character is not None and character is self.character:      # "Save as": the same cells and the same look
+            self._designs(designs.copied(self.app, self.name, name))
         return self.open(name)
 
     def new_player(self, name):
@@ -264,6 +267,7 @@ class Session(object):
         from wp.app import status_window as sw
         self.notes = sw.missing_notes(self, self.character)   # package 57 (Q405): an own source not in the catalog warns
         self._journal()                # an imported long journal goes into the archive at once
+        self._designs(designs.enter(self.app, name, self.list_characters()))      # package 75: its own design
         return self.character
 
     def restore_backup(self, name):
@@ -299,16 +303,20 @@ class Session(object):
 
     def duplicate(self, name, new_name):
         files.duplicate(self.characters_dir, name, new_name, self._sub())
+        self._designs(designs.copied(self.app, name, new_name))
 
     def rename(self, name, new_name):
         files.rename(self.characters_dir, name, new_name, self._sub())
+        self._designs(designs.renamed(self.app, name, new_name))
         if self.name == name:
             self.name = new_name
 
     def delete(self, name):
         if self.name == name:
             raise CommandError("close the character before deleting it", "character_open", values=(name,))
-        return files.delete(self.characters_dir, name, self.clock())
+        out = files.delete(self.characters_dir, name, self.clock())
+        self._designs(designs.removed(self.app, name))
+        return out
 
     def export(self, name, dest):
         return files.export(self.characters_dir, name, dest, self._sub())

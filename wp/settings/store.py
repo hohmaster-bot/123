@@ -4,6 +4,7 @@
 - user: one file <user folder>/app_settings.json with only what the user changed.
 File: {"kind": "app_settings", "format": 1, "values": {key: value}, "profiles": {"classic": [...], "lite": [...]},
 "active": {"classic": id, "lite": id}, "quick_buttons": [...], "images": [...], "image_for": {"kind:id": image id},
+"designs": [...], "design": id, "owners": {character: {...}}, "owner": character (wp/settings/designs.py, package 75),
 "counter": n, "retired": [ids]}. Unknown keys inside "values" (and unknown fields of records) are kept as they are and
 never interpreted; unknown top-level fields are dropped on load; no migrations. Atomic save (catalog store).
 Character-bound settings live in the character file (Character.char_settings); game rule settings in
@@ -57,6 +58,10 @@ class AppSettings:
     quick_buttons: Tuple[Any, ...] = ()
     images: Tuple[Any, ...] = ()
     image_for: Any = FrozenDict()      # "target kind:target id" -> image id
+    designs: Tuple[Any, ...] = ()      # the design profiles (package 75, wp/settings/designs.py)
+    design: str = ""                   # the id of the live one
+    owners: Any = FrozenDict()         # character name -> {"design": id, "own": {...}}
+    owner: str = ""                    # the character whose own part (the quick cells ...) is live
     counter: int = 0                   # ids of profiles, quick buttons, images: number on a collision
     retired: Tuple[str, ...] = ()      # deleted ids, never given again
     path: str = ""
@@ -99,11 +104,26 @@ def _plain(v):
 def to_data(app):
     return {"kind": KIND, "format": FORMAT, "values": _plain(app.values), "profiles": _plain(app.profiles),
             "active": _plain(app.active), "quick_buttons": _plain(app.quick_buttons), "images": _plain(app.images),
-            "image_for": _plain(app.image_for), "counter": app.counter, "retired": list(app.retired)}
+            "image_for": _plain(app.image_for), "designs": _plain(app.designs), "design": app.design,
+            "owners": _plain(app.owners), "owner": app.owner, "counter": app.counter, "retired": list(app.retired)}
 
 
 def dumps(app):
     return json.dumps(to_data(app), ensure_ascii=False, indent=1)
+
+
+def _designs(data):
+    """The design records of a file; a broken one is dropped, a pointer to a missing one too."""
+    recs = [d for d in data.get("designs") or () if isinstance(d, dict) and isinstance(d.get("id"), str)
+            and isinstance(d.get("name"), str) and isinstance(d.get("content", {}), dict)]
+    ids = {d["id"] for d in recs}
+    raw = data.get("owners")
+    owners = {n: o for n, o in (raw.items() if isinstance(raw, dict) else ())
+              if isinstance(o, dict) and o.get("design") in ids}
+    owner, live = data.get("owner"), data.get("design")
+    owner = owner if owner in owners else ""
+    return {"designs": freeze(recs), "owners": freeze(owners), "owner": owner,
+            "design": live if live in ids and owner and owners[owner]["design"] == live else ""}
 
 
 def from_data(data, path=""):
@@ -117,7 +137,8 @@ def from_data(data, path=""):
     app = AppSettings(values=freeze(data.get("values", {})), profiles=profiles,
                       active=freeze(active) if active else None, quick_buttons=freeze(data.get("quick_buttons", [])),
                       images=freeze([i for i in data.get("images", []) or () if image_record_ok(i)]), image_for=freeze(data.get("image_for", {})),
-                      counter=int(data.get("counter", 0)), retired=tuple(data.get("retired", ())), path=path)
+                      counter=int(data.get("counter", 0)), retired=tuple(data.get("retired", ())), path=path,
+                      **_designs(data))
     for m in MODES:                    # an active id that no longer exists falls back to the first profile
         if profile(app, m) is None:
             app = replace(app, active=FrozenDict(dict(app.active, **{m: app.profiles[m][0]["id"]})))
