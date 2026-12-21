@@ -308,11 +308,11 @@ def _():
 
 
 # ---------------------------------------------------------------- part C: the settings window
-SECTIONS = ["settings_tab.section." + x for x in ("look", "modes", "lite", "quick", "icons", "language", "extra")]
+SECTIONS = ["settings_tab.section." + x for x in ("look", "modes", "lite", "keys", "quick", "icons", "language", "extra")]
 
 
-@S.case("sections", "package 67 C: the seven sections on the left in the owner's order, a click opens its page on the right",
-        ([i18n.t(k, "ru") for k in SECTIONS], list(range(7))))
+@S.case("sections", "package 67 C: the sections on the left in the owner's order, the keys after Lite (package 76), a click opens its page on the right",
+        ([i18n.t(k, "ru") for k in SECTIONS], list(range(8))))
 def _():
     page = open_page(win("warrior"), "settings").page
     names = [page.sections.item(i).text() for i in range(page.sections.count())]

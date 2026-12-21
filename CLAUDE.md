@@ -6,21 +6,20 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Package 76 is STOPPED half way (parts 0, A, B in code; C, D, E not started; some suites fail): read
-`Wp_claude/tests/PACKAGE76_REPORT.md` first, not pushed.
-Last package: 75: design profiles by character (`wp/settings/designs.py`, ARCH/settings.md "Design profiles"); a cast starts the
-status of its spell in the same record, «На себя?», «+ Статус» > «Произнести» / «Только эффект» (RULES/buffs.md "How a status
-starts"; NO macros); bars HP 20, the others 14, by group in the editor mode; LITE part 1 (`wp/ui/lite_*.py`, ARCH/surfaces.md
-"Lite", `Wp_claude/LITE.md`; part 2 = the page editor, not started). Before it 74 (the quick panel: ARCH/surfaces.md "The quick
-panel"; HP by a click; DR bypass by type), 73 (the damage window, `take_hit`: ARCH/mechanisms.md#hits-and-one-time-changes), 72
-(statuses by source kind, «балк»), no package 71, 70 (the main window: board.py over data/layout_spec.json).
+Last package: 76: old saves are not read any more; ONE table of keys («Настройки» > «Клавиши», `wp/settings/keys.py`, ARCH/settings.md
+"Hotkeys": a key used twice warns, never refuses); LITE part 2 (pages = lists of panels, the page editor `wp/ui/lite_pages.py`,
+ARCH/surfaces.md "Lite", `Wp_claude/LITE.md`); a new character starts with the shipped look; natural attacks from a source
+(`wp/model/natural.py`, RULES/combat.md "Natural attacks"). Before it 75 (design profiles by character: `wp/settings/designs.py`; a
+cast and its status in one record, NO macros: RULES/buffs.md "How a status starts"), 74 (the quick panel: ARCH/surfaces.md; DR
+bypass by type), 73 (the damage window, `take_hit`: ARCH/mechanisms.md#hits-and-one-time-changes), 72 (statuses by source kind,
+«балк»), no package 71, 70 (the main window: board.py over data/layout_spec.json).
 Classic («Полноэкранный») stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything
 v1.0. The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where they differ,
-`UI/DESIGN_DECISIONS_2026-12-21b.md`, `_2026-12-21.md`, `_2026-12-17b.md`, `_2026-12-17.md`, `_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 and 4 done; a block is placed by
+`UI/DESIGN_DECISIONS_2026-12-22.md`, `_2026-12-21b.md`, `_2026-12-21.md`, `_2026-12-17b.md`, `_2026-12-17.md`, `_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 and 4 done; a block is placed by
 layout_spec.json and measures itself. Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
 control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
-tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE75_REPORT.md`. Next: the owner tries Lite, then Lite part 2 or stage 3
-(component gallery; not started on its own); open: Q495, Q513, Q514. Update this block every package.
+tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE76_REPORT.md`. Next: the owner tries Lite and the keys, then stage 3
+(component gallery; not started on its own); open: Q495, Q517, Q518. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

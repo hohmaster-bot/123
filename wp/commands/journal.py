@@ -8,6 +8,7 @@ import contextvars
 import dataclasses
 from dataclasses import replace
 
+from wp.model import natural
 from wp.model.character import LogEntry
 
 KIND = {
@@ -142,6 +143,7 @@ def names_of(states, params):
     index = {}
     for ch in states:
         _walk(ch, index)
+        index.update((r.rid, natural.name(ch, r.rid)) for r in natural.records(ch))     # no record of their own (package 76)
     return names_in(index, wanted)
 
 

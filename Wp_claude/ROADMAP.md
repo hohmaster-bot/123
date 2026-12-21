@@ -102,7 +102,7 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
   add a resource and its actions to the column", the staff button (Q467), the player's own counters (Q464), L3, L5. DONE
   in package 69: the item tabs, money, food (RULES/items_tabs.md); later: the prices of the items (Q489), dragging (Q475).
 - 3 component gallery (the owner looks) -> 4 the Fullscreen mode from
-  wp/ui/layout_spec.py, the character sheet and its PDF -> 5 damage window (done, 73), quick access (done, 74), icons (rings: dropped, 75) -> 6 Lite (part 1 done, 75; next part 2: the page editor, more plates).
+  wp/ui/layout_spec.py, the character sheet and its PDF -> 5 damage window (done, 73), quick access (done, 74), icons (rings: dropped, 75) -> 6 Lite (part 1 done, 75; part 2 done, 76: the pages and their editor).
 - Section 13 (rules, separate packages): L1 mixed damage done (73), L2 done (73), L3 done (68), L4 done (65).
 
 ## После выпуска (after the release; not in the release candidate)

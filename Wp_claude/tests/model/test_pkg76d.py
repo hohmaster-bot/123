@@ -108,6 +108,13 @@ def _():
     return cio.loads(cio.dumps(ch)) == ch, convert.status_from_entry(entry).natural_attacks == st.natural_attacks
 
 
+@S.case("journal", "the journal names the attack by its name, not by an id", True)
+def _():
+    ch = rahim()
+    r = natural(ch)[0]
+    return dispatch(ch, "use_attack", rid=r["id"]).state.log[-1].names.get("rid") == r["name"] == TAIL["natural_attacks"][0]["name"]
+
+
 @S.case("removed", "the ability gone, the attack gone", 0)
 def _():
     return len(natural(dispatch(rahim(), "remove_feat", fid="dragon_tail").state))
