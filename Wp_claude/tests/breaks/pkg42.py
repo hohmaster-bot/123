@@ -24,7 +24,7 @@ ENTRIES = [
          suites=M1, rule="P1: a trigger row must fit the trigger vocabulary (action / command)"),
     dict(id="p42-table-keepid", file=FT, old='        base = old.get(str(raw.get(ID, "") or "")) if idf else',
          new="        base = None if idf else", suites=M1, rule="P1: an edited row keeps its id and its other fields"),
-    dict(id="p42-table-default", file=FT, old='                elif k in rec or v not in ("", 0, False):',
+    dict(id="p42-table-default", file=FT, old='                elif k in rec or (v != known[k] if k in known else v not in ("", 0, False)):',
          new="                else:", suites=M1,
          rule="P1: a default value is not written into a catalog row key that was absent"),
     dict(id="p42-table-kind", file=FM, old="    tab = _table(session, form, key, value)\n    if tab is not None:\n        return tab\n",

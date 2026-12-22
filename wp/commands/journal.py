@@ -137,11 +137,15 @@ _LAST = [None, None]                       # the character of the last index and
                                            # spell tab asks a dry run of the same character)
 
 
+def _names(ch, out):
+    _walk(ch, out)
+    out.update((r.rid, natural.name(ch, r.rid)) for r in natural.records(ch))    # no record of their own (package 76)
+
+
 def _index(ch):
     if _LAST[0] is not ch:
         out = {}
-        _walk(ch, out)
-        out.update((r.rid, natural.name(ch, r.rid)) for r in natural.records(ch))    # no record of their own (package 76)
+        _names(ch, out)
         _LAST[:] = [ch, out]
     return _LAST[1]
 
@@ -157,8 +161,7 @@ def names_of(states, params):
     if any(v not in index for v in wanted.values()):          # a record this command made
         index = dict(index)
         for ch in states[1:]:
-            _walk(ch, index)
-            index.update((r.rid, natural.name(ch, r.rid)) for r in natural.records(ch))
+            _names(ch, index)
     return names_in(index, wanted)
 
 

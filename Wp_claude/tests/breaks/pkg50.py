@@ -21,7 +21,7 @@ ENTRIES = [
     dict(id="p50-skill-name", file="wp/ui/tab_logic.py", old='    base = label(tr, "skill." + family, family)',
          new="    base = family", suites=U, rule="GP63: a catalog skill by its locale name"),
     dict(id="p50-form-choice", file="wp/ui/form_dialog.py",
-         old='or tl.label(self.win.tr, "choice.%s.%s" % (f.key, c), c)', new="or c", suites=U,
+         old='or self.word(self.form, f.key, c)', new="or c", suites=U,
          rule="GP61: a form choice by its locale text"),
     dict(id="p50-source-prefix", file="wp/app/number_tips.py",       # package 59: moved to number_tips.row_name
          old='    return _label(tr, "attack.line." + rest, rest)', new="    return raw", suites=U, rule="GP64: no raw 'source.' in the Sources rows"),

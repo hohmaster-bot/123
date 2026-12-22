@@ -16,7 +16,7 @@ ENTRIES = [
          new="        new = new", suites=T, rule="pkg 24 A1: swap moves the other item to the freed hand"),
     dict(id="p24-off-hand", file="wp/model/attack_view.py", old="\"off_hand\": side in hd.SIDES and side != main}",
          new="\"off_hand\": False}", suites=T, rule="pkg 24 A3: a weapon in the other hand is the off hand"),
-    dict(id="p24-twf-auto", file="wp/commands/attack_cmds.py", old="        off = _other_hand_record(ch, rec_)", new="        off = off",
+    dict(id="p24-twf-auto", file="wp/commands/attack_cmds.py", old="        off = twf.other_hand(ch, rec_)", new="        off = off",
          suites=T, rule="Q161: set_twf takes the other-hand record"),
     dict(id="p24-mirror", file="wp/core/ac_zones.py", old="    c = str(TABLE[\"mirror\"][cell]) if shield_hand == RIGHT else cell",
          new="    c = cell", suites=T, rule="ac_zones.md: the right hand mirrors the cells"),

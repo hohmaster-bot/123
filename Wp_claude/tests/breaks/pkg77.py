@@ -38,7 +38,7 @@ ENTRIES = [
          rule="B: a two-handed weapon is held with two hands"),
     dict(id="p77-form-words", file="wp/app/form_words.py", old='    for family in ["choice." + key] + forms.DEF["words"].get(key, []):\n',
          new="    for family in []:\n", suites=B + BU, rule="B: no list of a form shows an id"),
-    dict(id="p77-class-group", file=FJ, old='"plain": ["class_abilities.group"]', new='"plain": []', suites=B,
+    dict(id="p77-class-group", file=FJ, old='"plain": ["class_abilities.group", ', new='"plain": [', suites=B,
          rule="B: the choice group of an own class ability is typed"),
     dict(id="p77-effect-carrier", file="wp/ui/effect_dialog.py", old="self.carrier.setCurrentIndex(here[0])", new="pass", suites=BU,
          rule="B: the effect goes to the ability it was opened for"),

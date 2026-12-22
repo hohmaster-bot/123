@@ -86,7 +86,7 @@ ENTRIES = [
          suites=D + DU, rule="D: the extra damage is shown"),
     dict(id="p76-natural-name", file=NM, old="got.attack.name or carrier_name(got.carrier)", new="got.attack.name", suites=D,
          rule="D: without a name: the name of the source"),
-    dict(id="p76-natural-journal", file="wp/commands/journal.py", old="for r in natural.records(ch))", new="for r in ())", suites=D,
+    dict(id="p76-natural-journal", file="wp/commands/journal.py", old="for r in natural.records(ch))    #", new="for r in ())    #", suites=D,
          rule="D: the journal names a natural attack"),
     dict(id="p76-natural-from", file="wp/ui/attack_list.py", old='        if r["from"]: ', new="        if False: ", suites=DU,
          rule="D: the row names its source"),
