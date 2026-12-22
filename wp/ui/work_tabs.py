@@ -39,6 +39,7 @@ ARROW = " \u25be"
 class TabFlow(QWidget):
     """Checkable tab buttons (the API of a tab bar: count, tabText, setCurrentIndex): one row with "More", or pinned rows."""
     currentChanged = Signal(int)
+    picked = Signal(int)          # package 79: the player pressed a tab (the open one too)
 
     def __init__(self, on_height=None, on_more=None):
         super().__init__()
@@ -53,8 +54,13 @@ class TabFlow(QWidget):
         b = QPushButton(text, self)
         b.setObjectName("tab")
         b.setCheckable(True)
-        b.clicked.connect(lambda _=False, i=len(self.buttons): self.setCurrentIndex(i))
+        b.clicked.connect(lambda _=False, i=len(self.buttons): self.click(i))
         self.buttons.append(b)
+
+    def click(self, i):
+        self.setCurrentIndex(i)
+        self.buttons[i].setChecked(True)     # a second press of the open tab does not uncheck it
+        self.picked.emit(i)
 
     def count(self):
         return len(self.buttons)
@@ -142,6 +148,7 @@ class TabsBlock(Block):
         self.tab = self.tabs[0]
         self.bar.setCurrentIndex(0)
         self.bar.currentChanged.connect(self.choose)
+        self.bar.picked.connect(lambda i: self.picked(self.tabs[i]))
         self.box.addWidget(self.bar)
         self.pin_row = QWidget()                 # editor mode only: pin the rows (profile field tab_rows)
         pr = QHBoxLayout(self.pin_row)
@@ -225,7 +232,12 @@ class TabsBlock(Block):
             self.show_tab(tab)
         else:
             self.bar.setCurrentIndex(i)
+        self.picked(tab)
         return True
+
+    def picked(self, tab):
+        if self.win is not None:           # package 79: a big tab takes the whole small window
+            self.win.big.chosen(self, tab)
 
     def choose(self, index):
         self.show_tab(self.tabs[index])

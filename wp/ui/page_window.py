@@ -9,6 +9,7 @@ import importlib
 from PySide6.QtWidgets import QDialog, QLabel, QVBoxLayout
 
 from wp.i18n import i18n
+from wp.ui import big_tabs
 from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.shell_data import SHELL
@@ -91,9 +92,12 @@ def open_page(win, page_id):
         win.page_windows[page_id] = pw
     else:
         pw.refresh(win.session)
+    placed = page_id == "catalogs" and big_tabs.place_window(win, pw)     # package 79: a small main window
     if not win.quiet:
         pw.show()
         pw.raise_()
+        if placed:
+            pw.fitted = (pw.width(), pw.height())    # what the content made of it is not the player's size
     return pw
 
 

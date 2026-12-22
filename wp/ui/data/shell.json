@@ -6,6 +6,7 @@
  "flask_width": [60, 600],
  "flask_height": [12, 60],
  "settings_size": [760, 600],
+ "big_tabs": {"tabs": ["training", "class", "race", "feats", "abilities", "narrative", "drives", "journal", "base"], "width": 1600, "two_columns": 1000, "line_chars": 90},
  "page_window": [720, 520], "lens": {"offer": 10, "most": 10000},
  "hint": "first_run",
  "data_folder": "WipeFinder",

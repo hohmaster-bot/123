@@ -201,7 +201,8 @@ class Board(QWidget):
             b.setVisible(sid in shown)
         for group, pick in got["switch"]:
             self._switch(group, pick)
-        if not got["switch"]:
+        if not got["switch"] and self.expanded not in self.parts:     # package 79: hidden blocks keep their switch,
+                                                                      # or the way back measures them without it
             for b in self.parts.values():
                 if hasattr(b, "set_switch"):
                     b.set_switch((), "")

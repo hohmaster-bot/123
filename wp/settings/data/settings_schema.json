@@ -24,6 +24,7 @@
   {"id": "font_family", "domain": "app", "design": true, "type": "string", "default": "", "group": "general"},
   {"id": "font_family_numbers", "domain": "app", "design": true, "type": "string", "default": "", "group": "general"},
   {"id": "default_mode", "domain": "app", "type": "enum", "default": "classic", "allowed": ["classic", "lite"], "group": "general"},
+  {"id": "big_tabs", "domain": "app", "type": "enum", "default": "small", "allowed": ["small", "always", "never"], "group": "general"},
   {"id": "last_character", "domain": "app", "type": "string", "default": "", "group": "general"},
   {"id": "ac_cell_primary", "domain": "app", "design": true, "type": "string", "default": "melee", "group": "defense_display"},
   {"id": "ac_cell_secondary", "domain": "app", "design": true, "type": "string", "default": "melee_parry", "group": "defense_display"},

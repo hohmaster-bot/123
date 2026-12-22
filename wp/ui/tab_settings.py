@@ -19,6 +19,7 @@ from wp.app import bar_sizes as bs
 from wp.app import quick_cells as qc
 from wp.app import ui_data
 from wp.i18n import i18n
+from wp.ui import big_tabs
 from wp.ui import components as cp
 from wp.ui import tab_logic
 from wp.ui.background_box import BackgroundBox
@@ -39,7 +40,7 @@ SIZES = ("quick_cells", "quick_columns", "resource_size")      # locked outside 
 PERCENT = 100
 SECTIONS = (
     ("look", ("theme", "density", "text_size", "ui_scale", "background", "designs")),
-    ("modes", ("default_mode",)),
+    ("modes", ("default_mode", "big_tabs")),
     ("lite", ()), (KEYS, ()),
     ("language", ("language",)),
     ("extra", ("theme_editor", "layout_editor", "profile_reset", "font_family", "font_family_numbers", "font_size",
@@ -86,6 +87,7 @@ class SettingsPage(QWidget):
         w["background"] = BackgroundBox(self.block.win)
         w["designs"] = self._button(self.open_designs)                    # package 75 A
         w["default_mode"] = self._combo((CLASSIC, LITE), lambda v: self.set("default_mode", v))
+        w["big_tabs"] = self._combo(big_tabs.MODES, lambda v: self.set("big_tabs", v))       # package 79
         w["language"] = self._combo(i18n.LANGS, lambda v: self.set("language", v))
         w["theme_editor"] = self._button(self.open_theme_editor)          # package 35 P3
         w["layout_editor"] = self._button(self.open_layout_editor)        # package 35 P5
@@ -276,6 +278,7 @@ class SettingsPage(QWidget):
         for key in BUTTONS:
             self.w[key].setText(tr("settings_tab.%s_button" % key))
         for key, prefix in (("language", "lang."), ("journal_mode", "journal.mode."), ("default_mode", "settings_tab.mode."),
+                            ("big_tabs", "settings_tab.big."),
                             ("resource_style", "settings_tab.style."), ("density", "settings_tab.density.")):
             combo = self.w[key]
             for i in range(combo.count()):
@@ -337,7 +340,7 @@ class SettingsPage(QWidget):
         try:
             self._show_theme(s)
             for key in ("language", "font_family", "font_family_numbers", "journal_mode", "resource_style", "density",
-                        "default_mode"):
+                        "default_mode", "big_tabs"):
                 self._pick(w[key], s.setting(key))
             self._pick(w["ui_scale"], str(float(s.setting("ui_scale"))))
             for key in ("hints_off", "autosave"):

@@ -13,6 +13,7 @@ from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QListWidget, QP
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import strip_logic as sl
+from wp.ui import tab_pages
 
 MODES = ("short", "full")
 
@@ -33,6 +34,8 @@ class JournalPage(QWidget):
         top.addWidget(self.kind)
         top.addWidget(self.text, 1)
         top.addWidget(self.mode)
+        self.expand_button = tab_pages.expand_button(lambda: tab_pages.toggle(self.block, "journal"))   # package 79
+        top.addWidget(self.expand_button)
         lay.addLayout(top)
         buttons = QHBoxLayout()
         self.undo_button, self.redo_button = QPushButton(), QPushButton()
@@ -70,7 +73,13 @@ class JournalPage(QWidget):
         self.redo_button.setText(tr("journal.redo"))
         self.note.setPlaceholderText(tr("journal.note"))
         self.note_button.setText(tr("journal.add_note"))
+        self.sync_expand()
         self._show()
+
+    def sync_expand(self):
+        if self._tr is not None:
+            self.expand_button.setText(self._tr("tabs_page.collapse" if tab_pages.is_expanded(self.block)
+                                                else "tabs_page.expand"))
 
     def refresh(self, session):
         self.session = session

@@ -17,7 +17,7 @@ from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
 from wp.i18n import i18n
 from wp.i18n import numbers as num
 from wp.app import change_text, ui_data
-from wp.ui import look, menus, note_marks, qt_words
+from wp.ui import big_tabs, look, menus, note_marks, qt_words
 from wp.ui import components as cp
 from wp.ui import theme_logic as thl
 from wp.ui.board import GAP, Board
@@ -61,6 +61,7 @@ class MainWindow(QMainWindow):
         self.files = Files(self)
         self.asleep, self.lite_mode = False, None      # package 75: wp/ui/lite_mode.py
         self.expanded = None               # a block expanded to the whole body (package 35 P4)
+        self.big = big_tabs.BigTabs(self)  # package 79: big tabs take the whole window by themselves
         self.adapting = False              # an adapt() is waiting for the next event
         self.page_windows = {}             # the own windows of the top menus Settings / Catalog (package 36 P1.3)
         self.hint = HintBar(self, SHELL["hint"])
@@ -98,7 +99,7 @@ class MainWindow(QMainWindow):
 
     def rebuild(self):
         """The layout editor changed the profile panels (package 35 P5): the board is built again from it."""
-        self.expanded = None
+        self.expanded, self.big.auto = None, False
         note_marks.clear(self)
         old = self.scroll.takeWidget()     # deleted later: no widget dies inside the signal that rebuilt it
         self.hint.setParent(None)
@@ -190,7 +191,13 @@ class MainWindow(QMainWindow):
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
+        self.big.check()
         self.adapt()
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key_Escape and self.big.escape():       # package 79: Esc folds an expanded tab
+            return
+        super().keyPressEvent(event)
 
     def expand_block(self, bid):
         """bid = a block id: it takes the whole body under the header (UI_WISHES 9, package 35); None = back to the
@@ -198,6 +205,11 @@ class MainWindow(QMainWindow):
         self.expanded = bid if bid in self.blocks else None
         self.board.expand(self.expanded)
         self.adapt()
+        for b in self.blocks.values():     # package 79: the pages see whether they have the whole window
+            for page in getattr(b, "pages", {}).values():
+                sync = getattr(page, "sync_expand", None)
+                if sync is not None:
+                    sync()
         return self.expanded
 
     def retranslate(self):
@@ -243,6 +255,7 @@ class MainWindow(QMainWindow):
         if self.asleep:
             self._own_windows(tuple(topics) == SETTINGS_TOPICS)
             return
+        self.big.check()                   # package 79: a combat that starts, or the setting, folds a self-expanded tab
         if tuple(topics) == SETTINGS_TOPICS:
             if Board.signature(self.session) != self.built:     # the layout editor / a profile reset (package 35 P5)
                 self.rebuild()

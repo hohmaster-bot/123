@@ -7,7 +7,7 @@ with nothing to show gives the empty state. Heavy tabs (Skills, Inventory, Train
 window hides the other blocks for a while and NEVER rewrites the saved profile (window.expand_block).
 Race and Class stay placeholders (game-module neutrality: no class, race or weapon-group content now).
 """
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, QObject, Qt
 from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
 
@@ -16,11 +16,13 @@ from wp.ui import rule_links_ui as rlu
 from wp.ui import tab_logic as tl
 from wp.ui import tube_logic
 from wp.ui.flow_layout import FlowLayout, fill_width, fit_columns
+from wp.ui.shell_data import SHELL
 
 SEVERITIES = ("light", "medium", "heavy")
 DRAIN_COLS = ("stat", "points", "when", "drain_source")      # package 62: the drain section of the Injuries tab
 OT_FIELD_W = 90                        # px, the OT field (UI)
 DRAIN_TABLE_H = 140                    # px, the drain table height (UI)
+LINE_CHARS = SHELL["big_tabs"]["line_chars"]
 
 
 REMOVE = "remove_taken"                # package 40 P4 (decision 5): the editor-mode Remove button
@@ -36,6 +38,57 @@ def fit_height(table, most):
     table.setFixedHeight(height + (table.horizontalScrollBar().sizeHint().height()
                                    if table.horizontalScrollBar().isVisible() else 0))
     return height
+
+
+def expand_button(slot):
+    b = QPushButton()
+    b.setObjectName("small")
+    b.clicked.connect(lambda _=False: slot())
+    return b
+
+
+def is_expanded(block):
+    win = block.win
+    return bool(win is not None and getattr(win, "expanded", None) == block.item.get("id", block.pid))
+
+
+def toggle(block, tab):
+    """"Expand" / "Fold" of a page: the player's own word (package 79: remembered for the tab)."""
+    win = block.win
+    if win is None:
+        return None
+    expanding = not is_expanded(block)
+    win.big.pressed(tab, expanding)
+    return win.expand_block(block.item.get("id", block.pid) if expanding else None)
+
+
+class _ShortLines(QObject):
+    """A wrapped text of a page that has the whole window breaks at about 90 signs (package 79): the rest of its place
+    stays empty on the right (a margin, so the text stays where it is)."""
+
+    def __init__(self, page):
+        super().__init__(page)
+        self.page = page
+
+    def fit(self, label):
+        limit = label.fontMetrics().averageCharWidth() * LINE_CHARS
+        right = max(0, label.width() - limit) if is_expanded(self.page.block) else 0
+        if label.contentsMargins().right() != right:
+            label.setContentsMargins(0, 0, right, 0)
+
+    def eventFilter(self, label, event):
+        if event.type() == QEvent.Resize:
+            self.fit(label)
+        return False
+
+
+def limit_lines(page):
+    if not hasattr(page, "short_lines"):
+        page.short_lines = _ShortLines(page)
+    for label in page.findChildren(QLabel):
+        if label.wordWrap():
+            label.installEventFilter(page.short_lines)
+            page.short_lines.fit(label)
 
 
 class Page(QWidget):
@@ -62,9 +115,7 @@ class Page(QWidget):
         self.rule_buttons = rlu.add_buttons(side, self.TAB)   # package 61: the owner's rule documents of the tab
         self.expand_button = None
         if self.TAB in tl.HEAVY:
-            self.expand_button = QPushButton()
-            self.expand_button.setObjectName("small")
-            self.expand_button.clicked.connect(self.toggle_expand)
+            self.expand_button = expand_button(self.toggle_expand)
             side.addWidget(self.expand_button)
         lay.addLayout(top)
         if side is not top:
@@ -96,9 +147,9 @@ class Page(QWidget):
         self.table.setHorizontalHeaderLabels([tr("tabs_page.col." + c) for c in self.COLS])
         for k, b in self.buttons.items():
             b.setText(tr("tabs_page." + k) if k in (REMOVE, EDIT) else tr("tabs_page.%s.%s" % (self.TAB, k)))
-        if self.expand_button is not None:
-            self.expand_button.setText(tr("tabs_page.collapse") if self.expanded() else tr("tabs_page.expand"))
+        self.sync_expand()
         rlu.retranslate(self.rule_buttons, tr)
+        limit_lines(self)
         self._show()
 
     def refresh(self, session):
@@ -106,18 +157,17 @@ class Page(QWidget):
         self._show()
 
     def expanded(self):
-        win = self.block.win
-        return bool(win is not None and getattr(win, "expanded", None) == self.block.item.get("id", self.block.pid))
+        return is_expanded(self.block)
+
+    def sync_expand(self):
+        """The text of the button after the block was expanded or folded (by the player or by itself)."""
+        if self.expand_button is not None and self._tr is not None:
+            self.expand_button.setText(self._tr("tabs_page.collapse" if self.expanded() else "tabs_page.expand"))
+        if hasattr(self, "short_lines"):
+            limit_lines(self)
 
     def toggle_expand(self):
-        win = self.block.win
-        if win is None:
-            return None
-        bid = self.block.item.get("id", self.block.pid)
-        r = win.expand_block(None if self.expanded() else bid)
-        if self._tr is not None:
-            self.retranslate(self._tr)
-        return r
+        return toggle(self.block, self.TAB)
 
     def selected(self):
         r = self.table.currentRow()

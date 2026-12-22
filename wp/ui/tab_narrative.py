@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QComboBox, QLineEdit, QSpinBox
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.shell_data import SHELL
+from wp.ui.shell_data import SHELL
 from wp.ui.tab_pages import EDIT, REMOVE, Page
 
 KINDS = ("quest", "court", "story", "lens", "quirk")
@@ -38,6 +39,7 @@ class NarrativePage(Page):
 
     def __init__(self, block):
         super().__init__(block)
+        self.table.text_column, self.table.text_signs = 2, SHELL["big_tabs"]["line_chars"]     # package 79
         self.kind = QComboBox()
         for k in KINDS:
             self.kind.addItem(k, k)

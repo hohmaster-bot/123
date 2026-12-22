@@ -4,7 +4,9 @@ No game number is computed here: every number comes from a view (the core); the 
 Game-module neutrality (package 35): no class, race, weapon group or country name is written here; catalogs are
 listed by their data.
 """
-HEAVY = ("skills", "inventory", "pouch", "doll", "base", "training", "catalogs")     # UI_WISHES 9: an "expand to full screen" button
+# UI_WISHES 9: an "expand to full screen" button; package 79: also every tab that takes the whole window by itself
+HEAVY = ("skills", "inventory", "pouch", "doll", "base", "training", "catalogs",
+         "class", "race", "feats", "abilities", "narrative", "drives", "journal")
 
 
 def injury_rows(view):

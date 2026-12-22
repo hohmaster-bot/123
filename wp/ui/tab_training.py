@@ -5,20 +5,22 @@ search box, the qualifications are catalog trainings). Locked trainings are
 hidden until "show locked" is ticked; then they show the reason ("needs the ability Magic body"). A training's hover
 shows its links (held by / holds). Every change is a Session command (D25).
 """
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QLabel, QLineEdit, QPushButton, QSpinBox, QTableWidget,
-                               QTableWidgetItem)
+from PySide6.QtCore import QRect, Qt, QTimer
+from PySide6.QtWidgets import (QBoxLayout, QCheckBox, QHeaderView, QLabel, QLineEdit, QPushButton, QSpinBox,
+                               QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
 
 from wp.app import ui_data
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import REMOVE, Page, fit_height
 from wp.ui.flow_layout import FlowLayout, fill_width, fit_columns
+from wp.ui.shell_data import SHELL
 
 CAT_COLS = ("name", "module", "price", "units", "limit", "state")
 NL = "\n"
 UNITS_MAX = 1000                       # the units spin box range (the limit is checked by the command)
 QUAL_ROWS = 6                          # package 79: the rows of the item qualifications shown before scrolling
+PRICE_AIR, ROOM_DOWN = 3, 10000        # package 79: characters / px of air of a wrapped price (UI)
 
 
 class TrainingPage(Page):
@@ -43,7 +45,23 @@ class TrainingPage(Page):
 
     def __init__(self, block):
         super().__init__(block)
-        lay = self.layout()
+        root = self.layout()
+        actions = root.takeAt(root.count() - 1).layout()       # the button bar of the qualification table
+        actions.setParent(None)
+        root.removeWidget(self.table)
+        root.removeWidget(self.empty)
+        self.columns = QBoxLayout(QBoxLayout.TopToBottom)       # package 79: side by side when the tab is wide
+        root.addLayout(self.columns, 1)
+        self.left, self.right = QWidget(), QWidget()
+        for side in (self.left, self.right):
+            box = QVBoxLayout(side)
+            box.setContentsMargins(0, 0, 0, 0)
+        self.columns.addWidget(self.left)
+        self.columns.addWidget(self.right, 1)
+        lay = self.left.layout()
+        lay.addWidget(self.table)
+        lay.addWidget(self.empty)
+        lay.addLayout(actions)
         from wp.ui.purchase_bar import PurchaseBar
         self.purchases = PurchaseBar(self)                # package 41 P5: every training purchase with a command
         lay.addWidget(self.purchases)
@@ -53,6 +71,8 @@ class TrainingPage(Page):
         from wp.ui.mastery_panel import MasteryPanel
         self.mastery = MasteryPanel(self)                 # package 78: every weapon group, its level and bonuses
         lay.addWidget(self.mastery)
+        lay.addStretch(1)
+        lay = self.right.layout()
         self.cat_title = QLabel()
         self.cat_title.setObjectName("block_title")
         lay.addWidget(self.cat_title)
@@ -81,6 +101,60 @@ class TrainingPage(Page):
         bar.addStretch(1)
         lay.addLayout(bar)
         self.cat_rows = []
+
+    def fit_catalog(self):
+        """Beside the purchases the price column takes what is left and wraps; else the columns as everywhere."""
+        head, side = self.catalog.horizontalHeader(), self.catalog.verticalHeader()
+        if self.wide():
+            for c in range(len(CAT_COLS)):
+                head.setSectionResizeMode(c, QHeaderView.Stretch if CAT_COLS[c] == "price" else
+                                          QHeaderView.ResizeToContents)
+            side.setSectionResizeMode(QHeaderView.Interactive)
+            QTimer.singleShot(0, self.wrap_prices)
+        else:
+            for c in range(len(CAT_COLS)):
+                head.setSectionResizeMode(c, QHeaderView.Interactive)
+            side.setSectionResizeMode(QHeaderView.Interactive)
+            fit_columns(self.catalog)
+            fill_width(self.catalog)
+
+    def wrap_prices(self):
+        """The rows as high as the wrapped prices (Qt cuts a text that is a pixel too long for one line: a little is
+        taken off the width, as in flow_layout)."""
+        if not self.wide():
+            return
+        t, col = self.catalog, CAT_COLS.index("price")
+        t.resizeRowsToContents()
+        fm = t.fontMetrics()
+        room = max(1, t.columnWidth(col) - PRICE_AIR * fm.averageCharWidth())
+        for r in range(t.rowCount()):
+            need = fm.boundingRect(QRect(0, 0, room, ROOM_DOWN), Qt.TextWordWrap, t.item(r, col).text()).height()
+            need += PRICE_AIR
+            if t.rowHeight(r) < need:
+                t.verticalHeader().resizeSection(r, need)
+
+    def wide(self):
+        """Two columns: the tab has the whole window and is wide enough (package 79)."""
+        return self.expanded() and self.width() >= SHELL["big_tabs"]["two_columns"] * self.block.scale
+
+    def arrange_columns(self):
+        way = QBoxLayout.LeftToRight if self.wide() else QBoxLayout.TopToBottom
+        if self.columns.direction() != way:
+            self.columns.setDirection(way)
+            side = way == QBoxLayout.LeftToRight
+            self.columns.setStretch(0, 2 if side else 0)
+            self.columns.setStretch(1, 3 if side else 1)
+            self.fit_catalog()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.arrange_columns()
+        QTimer.singleShot(0, self.wrap_prices)
+
+    def sync_expand(self):
+        super().sync_expand()
+        if hasattr(self, "columns"):
+            self.arrange_columns()
 
     def open_slot_sources(self):
         from wp.ui.sources_dialog import open_sources
@@ -129,8 +203,7 @@ class TrainingPage(Page):
                 it.setToolTip(tl.link_tooltip(links, "training:" + tid, tr, danger,
                                               NL.join(x for x in (state, texts_of.get(tid, "")) if x)))
                 self.catalog.setItem(i, c, it)
-        fit_columns(self.catalog)
-        fill_width(self.catalog)
+        self.fit_catalog()
         self.buy_button.setEnabled(bool(cat))
         if REMOVE in self.buttons:      # package 50: Remove acts on the catalog list, not on the qualification rows
             self.buttons[REMOVE].setEnabled(bool(cat))

@@ -194,6 +194,13 @@ class _Filler(QObject):
             sizes = {i: w + (room - total) * w // total for i, w in self.base.items()}
         elif 0 in sizes:                           # a little too narrow: the names wrap
             sizes[0] = max(self.least_first(), sizes[0] - (total - room))
+        long_ = getattr(self.table, "text_column", None)      # package 79: a long text column, about 90 signs
+        if long_ is not None and long_ in sizes and 0 in sizes:
+            limit = max(self.base[long_] if total >= room else 0,
+                        self.table.fontMetrics().averageCharWidth() * self.table.text_signs)
+            if sizes[long_] > limit:
+                sizes[0] += sizes[long_] - limit
+                sizes[long_] = limit
         for i, w in sizes.items():
             head.resizeSection(i, w)
         if sizes.get(0, 0) < self.base.get(0, 0):
