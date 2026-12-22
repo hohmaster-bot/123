@@ -2,6 +2,8 @@
 section "Look", UI/DESIGN_SYSTEM.md 11): none by default; "Add picture..." copies a file into the image registry
 (image_add kind background), its dimming (background_dim 0..100) and "keep numbers readable" (background_readable).
 Every change is a settings command of the window; the result of a refused one is shown by the window."""
+import os
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox, QComboBox, QFileDialog, QLabel, QPushButton, QSlider, QWidget
 
@@ -70,5 +72,6 @@ class BackgroundBox(QWidget):
     def pick_image(self):
         if self.win.quiet:
             return None
-        path, _ = QFileDialog.getOpenFileName(self, self._tr("theme_editor.add_image"))
+        path, _ = QFileDialog.getOpenFileName(self, self._tr("theme_editor.add_image"),
+                                              os.path.dirname(self.win.session.user_dir))     # package 80
         return self.add_picture(path) if path else None

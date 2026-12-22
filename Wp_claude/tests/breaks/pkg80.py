@@ -4,6 +4,7 @@ PA = ("ui/test_p80a.py",)
 EC, AC = "wp/commands/edit_cmds.py", "wp/commands/attack_cmds.py"
 MV, CC = "wp/model/maneuver_view.py", "wp/commands/combat_cmds.py"
 LD, RD = "wp/app/lite_data.py", "wp/app/radial_data.py"
+PD = ("core/test_p80_data.py",)
 CIO, PC = "wp/storage/character_io.py", ("core/test_p80_compat.py",)
 
 ENTRIES = [
@@ -46,4 +47,15 @@ ENTRIES = [
          new="            eid = None", suites=PC, rule="0b.6: a renamed id finds its new entry"),
     dict(id="p80-only-add", file="wp/storage/character_io.py", old="    SpellStatus,\n", new="", suites=PC,
          rule="0b.1: nothing that was saved by the release disappears"),
+    # ------------------------------------------------------------ A: where the data is, the log
+    dict(id="p80-data-beside", file="wp/app/paths.py", old="        return os.path.join(program_dir(), INSTALLED)",
+         new="        return home_data(name, home)", suites=PD, rule="A: the built program keeps its data beside the exe"),
+    dict(id="p80-old-once", file="wp/app/paths.py", old="    if os.path.exists(os.path.join(base, ANSWER)) or",
+         new="    if", suites=PD, rule="A: the question about the earlier data is asked once"),
+    dict(id="p80-readonly", file="wp/ui/app.py", old="    if not paths.writable(base):", new="    if False:",
+         suites=("ui/test_p80c.py",), rule="A: a folder that cannot be written gives a message, the program stops"),
+    dict(id="p80-log-scrub", file="wp/app/report_log.py", old="    return _PATH.sub(", new="    return out\n    return _PATH.sub(",
+         suites=PD, rule="A: no folder names in the log"),
+    dict(id="p80-log-keep", file="wp/app/report_log.py", old="            for name in old[:-KEEP]:",
+         new="            for name in ():", suites=PD, rule="A: the newest 10 log files stay"),
 ]

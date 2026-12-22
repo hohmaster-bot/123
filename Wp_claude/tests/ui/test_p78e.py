@@ -12,6 +12,7 @@ from _runner import Suite  # noqa: E402
 
 import _p74_kit as kit  # noqa: E402
 
+from wp import version
 from wp.app import about  # noqa: E402
 from wp.app.session import Session  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
@@ -40,7 +41,7 @@ def _():
     kit.settle()
     d = w.about_dialog
     lines = [x.text() for x in d.head]
-    return (w.actions["about"].isEnabled() and lines[0] == "WipeFinder" and "2026-12-22" in lines[1]
+    return (w.actions["about"].isEnabled() and lines[0] == "WipeFinder" and version.VERSION in lines[1]         # package 80: the one place
             and lines[2:4] == [TEAM, THANKS] and "Claude" in lines[4] and len(lines) == 5)
 
 

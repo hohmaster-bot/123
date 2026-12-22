@@ -142,7 +142,7 @@ def _():
     d = open_form(w, "items", "sw")
     for key in ("dmg_type", "enchant", "range_ft"):
         assert key in d.widgets
-    d.widgets["crit_range"].setText("18") if hasattr(d.widgets["crit_range"], "setText") else d.widgets["crit_range"].setValue(18)
+    d.set_text("crit_range", "18")            # package 80: the crit range is chosen from a list
     d.widgets["finesse"].setChecked(True)
     d.widgets["masterwork"].setChecked(True)
     d.save()

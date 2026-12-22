@@ -10,6 +10,8 @@ the Session: a command result refreshes the blocks whose views are in its topics
 "settings" re-applies the theme, the language and the scale LIVE. The window geometry is the app setting
 window_classic (saved on close, restored on open). The first-run hint shows until "Understood!" (hint_dismiss).
 """
+import os
+
 from PySide6.QtCore import QEvent, Qt, QTimer
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QScrollArea
 
@@ -362,7 +364,7 @@ class MainWindow(QMainWindow):
             return getattr(self, "answer_path", "")
         from PySide6.QtWidgets import QFileDialog
         pick = QFileDialog.getSaveFileName if save else QFileDialog.getOpenFileName
-        return pick(self, title, "", kinds)[0]
+        return pick(self, title, os.path.dirname(self.session.user_dir), kinds)[0]     # package 80: the data folder
 
     def ask_text(self, title, label):
         """A one-line text prompt (package 40 P5: the label of a new catalog file); tests set answer_text."""

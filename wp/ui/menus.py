@@ -5,9 +5,12 @@ owner's rule documents of wp/app/data/rule_links.json, opened in the browser), C
 Every choice goes through the Session: character files through wp/app/files.py rules (window.files), app settings
 through session.settings(...). build(win) makes the actions once; retranslate(win, tr) renames them and rebuilds the
 theme list (own themes may appear)."""
-from PySide6.QtGui import QAction, QActionGroup
+import os
 
-from wp.app import key_table
+from PySide6.QtCore import QUrl
+from PySide6.QtGui import QAction, QActionGroup, QDesktopServices
+
+from wp.app import key_table, paths
 from wp.app import rule_links as rl
 from wp.ui import rule_links_ui as rlu
 from wp.ui.key_edit import to_qt
@@ -82,8 +85,19 @@ def build(win):
             _rules_menu(win, bar)
     h = win.menus["help"] = bar.addMenu("")
     _act(win, h, "hints_reset", lambda: win.session_settings("hints_reset"))
+    _act(win, h, "program_folder", lambda: open_program_folder(win))             # package 80: the log is there
     _act(win, h, "about",                                                       # package 78: authors and licenses
          lambda: __import__("wp.ui.about_dialog", fromlist=["x"]).open_about(win))
+
+
+def open_program_folder(win):
+    """Package 80: the folder of the program (the built one: the exe, data/ and the log are in it; from the source: the
+    data folder) in the file manager; tests read win.opened_folder."""
+    folder = paths.program_dir() if paths.installed() else os.path.dirname(win.session.user_dir)
+    win.opened_folder = folder
+    if not win.quiet:
+        QDesktopServices.openUrl(QUrl.fromLocalFile(folder))
+    return folder
 
 
 def _rules_menu(win, bar):
@@ -137,7 +151,7 @@ def retranslate(win, tr):
     win.actions["top.catalog"].setText(tr("menu.catalog"))
     for key in ("new_character", "new_demo", "open", "characters", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
                 "layout_editor", "notes", "sheet_editor", "records_editor", "class_card", "hp_rolls", "choices",
-                "statuses", "character_sheet", "second_strip", "designs", "design_load", "lite", "about"):
+                "statuses", "character_sheet", "second_strip", "designs", "design_load", "lite", "about", "program_folder"):
         win.actions[key].setText(tr("menu." + key))
     lang = win.session.setting("language")
     for lg in LANGS:

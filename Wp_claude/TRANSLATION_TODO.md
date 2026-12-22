@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3253)
+## Лишние ключи (нигде не нужны) (3257)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1999,6 +1999,7 @@
 - `menu.new_demo`
 - `menu.notes`
 - `menu.open`
+- `menu.program_folder`
 - `menu.records_editor`
 - `menu.rules`
 - `menu.save`
@@ -2431,9 +2432,12 @@
 - `share.saved`
 - `shell.error`
 - `shell.file_filter`
+- `shell.folder_readonly`
 - `shell.new_name`
 - `shell.newer_settings`
 - `shell.no_backup`
+- `shell.old_data`
+- `shell.old_data_failed`
 - `shell.old_version_suffix`
 - `shell.open_copy`
 - `shell.placeholder`

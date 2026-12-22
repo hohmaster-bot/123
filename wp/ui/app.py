@@ -1,26 +1,31 @@
-"""Start of the Classic window shell (package 32, D32): python run_wp.py [--data DIR].
+"""Start of the Classic window shell (package 32, D32): python run_wp.py [--data DIR]; the built program:
+WipeFinder.exe.
 
-The data folder (default: <home>/WipeFinder) holds characters/ (the character files, backups, trash) and settings/
+The data folder (package 80, wp/app/paths.py: the built program <its folder>/data, from the source <home>/WipeFinder)
+holds log/, characters/ (the character files, backups, trash) and settings/
 (app settings, own themes, catalogs). On start the last character (app setting last_character) is opened; without
 one (or when it cannot be opened) the demo character is opened or built (wp/ui/demo.py). An unexpected error is
 shown as a short i18n text and printed to the console, never as a traceback in the window."""
 import os
 import sys
+import tempfile
 import traceback
 
-from wp.app import upkeep
+from wp.app import paths, report_log, upkeep
 from wp.app.session import Session
+from wp.i18n import i18n
 from wp.ui import demo
 from wp.ui.shell_data import SHELL
 
-DATA_ARG = "--data"
+SELFTEST_ARG = "--selftest"            # package 80: hidden, for the check of a built program (wp/ui/selftest.py)
 LOCK = "wipefinder.lock"
+MUTEX = "WipeFinderAppMutex"           # the installer asks to close the program while this exists
+LOG = "log"
+LANG = "ru"                            # before the settings are read
 
 
 def data_dirs(argv, home=None):
-    base = os.path.join(home or os.path.expanduser("~"), SHELL["data_folder"])
-    if DATA_ARG in argv[:-1]:
-        base = argv[argv.index(DATA_ARG) + 1]
+    base = paths.data_base(argv, SHELL["data_folder"], home)
     return os.path.join(base, SHELL["characters_folder"]), os.path.join(base, SHELL["settings_folder"])
 
 
@@ -38,9 +43,44 @@ def start_character(win):
     return s.name
 
 
-def _hook(win):
+def _roots(base):
+    """The folders whose names never go into the log."""
+    return ((base, "<data>"), (paths.program_dir(), "<program>"), (tempfile.gettempdir(), "<temp>"),
+            (os.path.expanduser("~"), "<home>"))
+
+
+def facts(app, win):
+    """What the head of the log says."""
+    out = [("installed", "yes" if paths.installed() else "no")]
+    screen = app.primaryScreen()
+    if screen is not None:
+        g = screen.geometry()
+        out.append(("screen", "%d x %d, Windows scale %d %%" % (g.width(), g.height(),
+                                                                round(screen.devicePixelRatio() * 100))))
+    out.append(("program scale", str(win.session.setting("ui_scale"))))
+    ch = win.session.character
+    if ch is not None:
+        out.append(("rule set", " ".join(x for x in (ch.mechanics.mid, ch.mechanics.name) if x) or "standard"))
+    return tuple(out)
+
+
+def write_log(app, win, report, base):
+    """The log of this moment (at closing, and at once at an unexpected error)."""
+    for text in win.messages[getattr(win, "logged", 0):]:
+        report.add("message", text)
+    win.logged = len(win.messages)
+    return report.write(os.path.join(base, LOG), facts(app, win))
+
+
+def _hook(win, report=None, base="", app=None):
     def hook(kind, value, tb):
         traceback.print_exception(kind, value, tb)
+        try:
+            if report is not None:
+                report.error(kind, value, tb)
+                write_log(app, win, report, base)
+        except Exception:              # noqa: BLE001 - the hook itself must never raise
+            pass
         try:
             win.message(win.tr("shell.unexpected"))
         except Exception:              # noqa: BLE001 - the hook itself must never raise
@@ -58,18 +98,65 @@ def second_copy(folder):
     return lock, not free and lock.error() == QLockFile.LockFailedError
 
 
+def hold_mutex():
+    """A named mutex for the installer: it asks to close the program instead of replacing files under it."""
+    if os.name != "nt":
+        return None
+    import ctypes
+    return ctypes.windll.kernel32.CreateMutexW(None, False, MUTEX)
+
+
+def _say(text, question=False):
+    """A message before there is a window."""
+    from PySide6.QtWidgets import QMessageBox
+    title = i18n.t("shell.question" if question else "shell.error", LANG)
+    if question:
+        return QMessageBox.question(None, title, text) == QMessageBox.Yes
+    QMessageBox.critical(None, title, text)
+    return False
+
+
+def prepare(base, say=_say, home=None):
+    """The data folder before anything is read: it can be written; the first start of the built program offers to copy
+    the characters of an earlier version. False = the program cannot start (nothing was written anywhere else)."""
+    if not paths.writable(base):
+        say(i18n.t("shell.folder_readonly", LANG, folder=base))
+        return False
+    parts = (SHELL["characters_folder"], SHELL["settings_folder"])
+    if paths.installed():
+        old = paths.old_data(base, paths.home_data(SHELL["data_folder"], home), parts[0])
+        if old:
+            try:
+                paths.answer_old(base, old, parts, say(i18n.t("shell.old_data", LANG), True))
+            except OSError as e:
+                say(i18n.t("shell.old_data_failed", LANG, error=e))
+    upkeep.before_start(base, parts)
+    return True
+
+
 def main(argv=None):
     argv = list(sys.argv if argv is None else argv)
+    if paths.installed():
+        sys.dont_write_bytecode = True      # nothing is compiled into the program folder
+    if SELFTEST_ARG in argv:
+        from wp.ui import selftest
+        return selftest.run(argv)
     from PySide6.QtWidgets import QApplication
     from wp.ui.window import MainWindow
     app = QApplication(argv)
+    mutex = hold_mutex()                    # held until the process ends
+    base = paths.data_base(argv, SHELL["data_folder"])
+    report = report_log.Report(_roots(base))
+    sys.excepthook = report.error
+    if not prepare(base):
+        return 1
     chars, user = data_dirs(argv)
     for d in (chars, user):
         os.makedirs(d, exist_ok=True)
-    upkeep.before_start(os.path.dirname(chars), (SHELL["characters_folder"], SHELL["settings_folder"]))
     session = Session(chars, user)
+    report.watch(session)
     win = MainWindow(session)
-    sys.excepthook = _hook(win)
+    sys.excepthook = _hook(win, report, base, app)
     lock, other = second_copy(user)        # kept until the end of main
     if other and not win.ask(win.tr("shell.second_copy")):
         return 0
@@ -81,5 +168,10 @@ def main(argv=None):
     if not lite_mode.of(win).start():      # package 75: the tray icon, the global keys; the mode of the start
         win.show()
     code = app.exec()
-    lock.unlock()
+    try:
+        report.note_journal(session.character)
+        write_log(app, win, report, base)
+    finally:
+        lock.unlock()
+    del mutex
     return code
