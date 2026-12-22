@@ -3253,6 +3253,18 @@
    "note": "Меню значка у часов (пакет 75)"
   },
   {
+   "id": "menu:tray/Круговые меню",
+   "area": "menu:tray",
+   "label": "Круговые меню",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "lite",
+   "duplicate": "lite",
+   "note": "Меню значка у часов (пакет 75)"
+  },
+  {
    "id": "menu:tray/Лайт",
    "area": "menu:tray",
    "label": "Лайт",
@@ -4177,6 +4189,54 @@
    "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
   },
   {
+   "id": "question/wp/ui/radial_box.py:add:ask_text",
+   "area": "question",
+   "label": "Новое меню",
+   "kind": "ask_text",
+   "owner": "add",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Имя меню и подтверждения (пакет 79)"
+  },
+  {
+   "id": "question/wp/ui/radial_box.py:delete:ask",
+   "area": "question",
+   "label": "Удалить меню «{name}»?",
+   "kind": "ask",
+   "owner": "delete",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Имя меню и подтверждения (пакет 79)"
+  },
+  {
+   "id": "question/wp/ui/radial_box.py:rename:ask_text",
+   "area": "question",
+   "label": "Переименовать меню",
+   "kind": "ask_text",
+   "owner": "rename",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Имя меню и подтверждения (пакет 79)"
+  },
+  {
+   "id": "question/wp/ui/radial_box.py:reset:ask",
+   "area": "question",
+   "label": "Вернуть стандартные меню и их клавиши? Ваши меню этого персо",
+   "kind": "ask",
+   "owner": "reset",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Имя меню и подтверждения (пакет 79)"
+  },
+  {
    "id": "question/wp/ui/run_action.py:activate_item:ask",
    "area": "question",
    "label": "Активировать «{name}» на день? (Нет = на декаду)",
@@ -4537,6 +4597,18 @@
    "note": ""
   },
   {
+   "id": "tab:abilities/AbilitiesPage.expand_button",
+   "area": "tab:abilities",
+   "label": "Свернуть",
+   "kind": "button",
+   "owner": "AbilitiesPage",
+   "file": "wp/ui/tab_abilities.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Вкладка во всё окно (пакет 79)"
+  },
+  {
    "id": "tab:abilities/AbilitiesPage.table",
    "area": "tab:abilities",
    "label": "Характеристика, Основа, Раса, Бонусы, Урон, Истощение, Мод.,",
@@ -4736,9 +4808,9 @@
    "owner": "BasePage",
    "file": "wp/ui/tab_base.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "tabs",
    "duplicate": "",
-   "note": ""
+   "note": "Вкладка во всё окно (пакет 79)"
   },
   {
    "id": "tab:base/BasePage.slots_button",
@@ -4849,6 +4921,18 @@
    "note": ""
   },
   {
+   "id": "tab:class/ClassPage.expand_button",
+   "area": "tab:class",
+   "label": "Развернуть",
+   "kind": "button",
+   "owner": "ClassPage",
+   "file": "wp/ui/tab_class.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка во всё окно (пакет 79)"
+  },
+  {
    "id": "tab:class/ClassPage.table",
    "area": "tab:class",
    "label": "Имя, Вид, Кол-во / заряды",
@@ -4916,9 +5000,9 @@
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
    "frequency": "rare",
-   "target": "more",
+   "target": "tabs",
    "duplicate": "",
-   "note": ""
+   "note": "Вкладка во всё окно (пакет 79)"
   },
   {
    "id": "tab:doll/DollPage.ready_tiles.unarmed",
@@ -5281,6 +5365,18 @@
    "note": ""
   },
   {
+   "id": "tab:drives/DrivesPage.expand_button",
+   "area": "tab:drives",
+   "label": "Развернуть",
+   "kind": "button",
+   "owner": "DrivesPage",
+   "file": "wp/ui/tab_pages.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Вкладка во всё окно (пакет 79)"
+  },
+  {
    "id": "tab:drives/DrivesPage.table",
    "area": "tab:drives",
    "label": "Имя, Тип, Уровень, Принцип, Квест, Комфорт получен",
@@ -5389,6 +5485,18 @@
    "note": ""
   },
   {
+   "id": "tab:feats/FeatsPage.expand_button",
+   "area": "tab:feats",
+   "label": "Свернуть",
+   "kind": "button",
+   "owner": "FeatsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка во всё окно (пакет 79)"
+  },
+  {
    "id": "tab:feats/FeatsPage.holder",
    "area": "tab:feats",
    "label": "(без держателя) / Благословение богини людей (способность) /",
@@ -5458,18 +5566,6 @@
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:injuries/InjuriesPage.drain_button",
-   "area": "tab:injuries",
-   "label": "Снять истощение…",
-   "kind": "button",
-   "owner": "InjuriesPage",
-   "file": "wp/ui/tab_pages.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "ability_restore",
    "note": ""
   },
   {
@@ -5794,7 +5890,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": ""
+   "note": "Вкладка во всё окно (пакет 79)"
   },
   {
    "id": "tab:inventory/InventoryPage.rule_buttons.*",
@@ -5855,6 +5951,18 @@
    "target": "tabs",
    "duplicate": "",
    "note": "Строки «Деньги» и «Еда» (пакет 69)"
+  },
+  {
+   "id": "tab:journal/JournalPage.expand_button",
+   "area": "tab:journal",
+   "label": "Развернуть",
+   "kind": "button",
+   "owner": "JournalPage",
+   "file": "wp/ui/tab_journal.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Вкладка во всё окно (пакет 79)"
   },
   {
    "id": "tab:journal/JournalPage.kind",
@@ -6061,6 +6169,18 @@
    "note": "На своей вкладке"
   },
   {
+   "id": "tab:narrative/NarrativePage.expand_button",
+   "area": "tab:narrative",
+   "label": "Свернуть",
+   "kind": "button",
+   "owner": "NarrativePage",
+   "file": "wp/ui/tab_narrative.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Вкладка во всё окно (пакет 79)"
+  },
+  {
    "id": "tab:narrative/NarrativePage.kind",
    "area": "tab:narrative",
    "label": "Квесты / Дворы / Истории",
@@ -6259,10 +6379,10 @@
    "kind": "button",
    "owner": "PouchPage",
    "file": "wp/ui/tab_pouch.py",
-   "frequency": "combat",
+   "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
+   "note": "Вкладка во всё окно (пакет 79)"
   },
   {
    "id": "tab:pouch/PouchPage.table",
@@ -6323,6 +6443,18 @@
    "target": "tabs",
    "duplicate": "",
    "note": ""
+  },
+  {
+   "id": "tab:race/RacePage.expand_button",
+   "area": "tab:race",
+   "label": "Свернуть",
+   "kind": "button",
+   "owner": "RacePage",
+   "file": "wp/ui/tab_race.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка во всё окно (пакет 79)"
   },
   {
    "id": "tab:race/RacePage.name",
@@ -6403,10 +6535,10 @@
    "kind": "button",
    "owner": "SkillsPage",
    "file": "wp/ui/tab_pages2.py",
-   "frequency": "combat",
+   "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Навык иногда нужен в бою (раздел 1)"
+   "note": "Вкладка во всё окно (пакет 79)"
   },
   {
    "id": "tab:skills/SkillsPage.table",
@@ -6879,14 +7011,14 @@
   {
    "id": "tab:training/TrainingPage.expand_button",
    "area": "tab:training",
-   "label": "Свернуть",
+   "label": "Развернуть",
    "kind": "button",
    "owner": "TrainingPage",
    "file": "wp/ui/tab_training.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
-   "note": ""
+   "note": "Вкладка во всё окно (пакет 79)"
   },
   {
    "id": "tab:training/TrainingPage.search",
@@ -6925,18 +7057,6 @@
    "note": ""
   },
   {
-   "id": "tab:training/TrainingPage.table",
-   "area": "tab:training",
-   "label": "Имя, Квалификация, Куплено",
-   "kind": "table",
-   "owner": "TrainingPage",
-   "file": "wp/ui/tab_training.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
    "id": "tab:training/TrainingPage.units",
    "area": "tab:training",
    "label": "",
@@ -6961,7 +7081,7 @@
    "note": ""
   },
   {
-   "id": "window:AboutDialog/AboutDialog.texts.ogl",
+   "id": "window:AboutDialog/AboutDialog.texts.data",
    "area": "window:AboutDialog",
    "label": "",
    "kind": "text",
@@ -9637,18 +9757,6 @@
    "note": "Окно «Травмы»: открывается щелчком по ОТ (пакет 70)"
   },
   {
-   "id": "window:PageWindow:injuries/InjuriesPage.drain_button",
-   "area": "window:PageWindow:injuries",
-   "label": "Снять истощение…",
-   "kind": "button",
-   "owner": "InjuriesPage",
-   "file": "wp/ui/tab_pages.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": "Окно «Травмы»: открывается щелчком по ОТ (пакет 70)"
-  },
-  {
    "id": "window:PageWindow:injuries/InjuriesPage.ot_button",
    "area": "window:PageWindow:injuries",
    "label": "Записать",
@@ -9841,6 +9949,18 @@
    "note": "Настройки «Клавиши»: таблица клавиш всей программы (пакет 76)"
   },
   {
+   "id": "window:PageWindow:settings/KeysBox.menus",
+   "area": "window:PageWindow:settings",
+   "label": "Настроить круговые меню...",
+   "kind": "button",
+   "owner": "KeysBox",
+   "file": "wp/ui/keys_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "",
+   "note": "Настройки «Клавиши»: таблица клавиш всей программы (пакет 76)"
+  },
+  {
    "id": "window:PageWindow:settings/LiteBox.all_keys",
    "area": "window:PageWindow:settings",
    "label": "Все клавиши...",
@@ -9997,6 +10117,126 @@
    "note": "Предпросмотр: образцы, ничего не меняют"
   },
   {
+   "id": "window:PageWindow:settings/RadialBox.buttons.add",
+   "area": "window:PageWindow:settings",
+   "label": "Добавить меню",
+   "kind": "button",
+   "owner": "RadialBox",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Быстрый доступ: круговые меню (пакет 79)"
+  },
+  {
+   "id": "window:PageWindow:settings/RadialBox.buttons.delete",
+   "area": "window:PageWindow:settings",
+   "label": "Удалить",
+   "kind": "button",
+   "owner": "RadialBox",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Быстрый доступ: круговые меню (пакет 79)"
+  },
+  {
+   "id": "window:PageWindow:settings/RadialBox.buttons.down",
+   "area": "window:PageWindow:settings",
+   "label": "Ниже",
+   "kind": "button",
+   "owner": "RadialBox",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Быстрый доступ: круговые меню (пакет 79)"
+  },
+  {
+   "id": "window:PageWindow:settings/RadialBox.buttons.item_add",
+   "area": "window:PageWindow:settings",
+   "label": "Добавить...",
+   "kind": "button",
+   "owner": "RadialBox",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Быстрый доступ: круговые меню (пакет 79)"
+  },
+  {
+   "id": "window:PageWindow:settings/RadialBox.buttons.item_down",
+   "area": "window:PageWindow:settings",
+   "label": "Пункт ниже",
+   "kind": "button",
+   "owner": "RadialBox",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Быстрый доступ: круговые меню (пакет 79)"
+  },
+  {
+   "id": "window:PageWindow:settings/RadialBox.buttons.item_remove",
+   "area": "window:PageWindow:settings",
+   "label": "Убрать",
+   "kind": "button",
+   "owner": "RadialBox",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Быстрый доступ: круговые меню (пакет 79)"
+  },
+  {
+   "id": "window:PageWindow:settings/RadialBox.buttons.item_up",
+   "area": "window:PageWindow:settings",
+   "label": "Пункт выше",
+   "kind": "button",
+   "owner": "RadialBox",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Быстрый доступ: круговые меню (пакет 79)"
+  },
+  {
+   "id": "window:PageWindow:settings/RadialBox.buttons.rename",
+   "area": "window:PageWindow:settings",
+   "label": "Переименовать",
+   "kind": "button",
+   "owner": "RadialBox",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Быстрый доступ: круговые меню (пакет 79)"
+  },
+  {
+   "id": "window:PageWindow:settings/RadialBox.buttons.reset",
+   "area": "window:PageWindow:settings",
+   "label": "Вернуть стандартные",
+   "kind": "button",
+   "owner": "RadialBox",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Быстрый доступ: круговые меню (пакет 79)"
+  },
+  {
+   "id": "window:PageWindow:settings/RadialBox.buttons.up",
+   "area": "window:PageWindow:settings",
+   "label": "Выше",
+   "kind": "button",
+   "owner": "RadialBox",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Быстрый доступ: круговые меню (пакет 79)"
+  },
+  {
    "id": "window:PageWindow:settings/SettingsPage.sections",
    "area": "window:PageWindow:settings",
    "label": "",
@@ -10055,6 +10295,18 @@
    "target": "settings.extra",
    "duplicate": "",
    "note": ""
+  },
+  {
+   "id": "window:PageWindow:settings/SettingsPage.w.big_tabs",
+   "area": "window:PageWindow:settings",
+   "label": "Большие вкладки во всё окно",
+   "kind": "list",
+   "owner": "SettingsPage",
+   "file": "wp/ui/tab_settings.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "",
+   "note": "Большие вкладки во всё окно (пакет 79)"
   },
   {
    "id": "window:PageWindow:settings/SettingsPage.w.default_mode",
@@ -11197,6 +11449,18 @@
    "note": "Что будет в ячейке (пакет 74)"
   },
   {
+   "id": "window:QuickChooser/QuickChooser.kinds.attack",
+   "area": "window:QuickChooser",
+   "label": "Атаки",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
    "id": "window:QuickChooser/QuickChooser.kinds.bonus",
    "area": "window:QuickChooser",
    "label": "Базовые бонусы",
@@ -11245,6 +11509,30 @@
    "note": "Что будет в ячейке (пакет 74)"
   },
   {
+   "id": "window:QuickChooser/QuickChooser.kinds.maneuver",
+   "area": "window:QuickChooser",
+   "label": "Манёвры",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.kinds.page",
+   "area": "window:QuickChooser",
+   "label": "Страницы",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
    "id": "window:QuickChooser/QuickChooser.kinds.skill",
    "area": "window:QuickChooser",
    "label": "Навыки",
@@ -11260,6 +11548,18 @@
    "id": "window:QuickChooser/QuickChooser.kinds.spell",
    "area": "window:QuickChooser",
    "label": "Заклинания",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.kinds.stance",
+   "area": "window:QuickChooser",
+   "label": "Стойки",
    "kind": "button",
    "owner": "QuickChooser",
    "file": "wp/ui/quick_chooser.py",
@@ -13344,7 +13644,8 @@
   {
    "id": "set_active_stance",
    "files": [
-    "wp/ui/combat_defense.py"
+    "wp/ui/combat_defense.py",
+    "wp/ui/quick_run.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -13488,6 +13789,7 @@
   {
    "id": "set_favorite",
    "files": [
+    "wp/ui/attack_list.py",
     "wp/ui/status_blocks.py",
     "wp/ui/tab_pages2.py"
    ],
@@ -14027,7 +14329,8 @@
    "id": "use_attack",
    "files": [
     "wp/ui/attack_list.py",
-    "wp/ui/combat_tab.py"
+    "wp/ui/combat_tab.py",
+    "wp/ui/quick_run.py"
    ],
    "frequency": "combat",
    "target": "actions",
