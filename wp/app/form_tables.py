@@ -33,9 +33,10 @@ def table_def(form, key):
     return tables.get("%s.%s" % (form, key)) or tables.get(key)
 
 
-def row_class(tdef):
-    """The record class of a row of a character table (None = a dict row or a single value)."""
-    name = tdef.get("row", "")
+def row_class(tdef, key="row"):
+    """The record class of a row of a character table (None = a dict row or a single value); key "defaults": of the
+    defaults of a catalog row (package 77)."""
+    name = tdef.get(key, "")
     if not name:
         return None
     from wp.core.natural import NaturalAttack
@@ -94,16 +95,21 @@ def _row_id(row, tdef):
     return str(_get(row, idf) or "") if idf else ""
 
 
+def _defaults(tdef):
+    """{field: its default} of the record whose defaults the rows of a table have ({} = none is named)."""
+    cls = row_class(tdef) or row_class(tdef, "defaults")
+    return {f.name: f.default for f in dataclasses.fields(cls) if f.default is not dataclasses.MISSING} if cls else {}
+
+
 def default_row(field):
     """The texts of a new row (the defaults of the row record, else empty / the first choice)."""
     fm = _forms()
-    cls = row_class(field.table)
+    known = _defaults(field.table)
     out = {ID: ""}
     for c in field.columns:
         v = None
-        if cls is not None:
-            f = next(x for x in dataclasses.fields(cls) if x.name == c.key)
-            v = f.default if f.default is not dataclasses.MISSING else None
+        if known:
+            v = known.get(c.key)
         elif c.kind == fm.INT:
             v = 0
         elif c.choices:
@@ -181,11 +187,11 @@ def parse_table(field, raw_rows):
                 base = cls(**({idf: _new_id(name, tdef, taken)} if idf else {}))
             rec = dataclasses.replace(base, **{k: v for k, v in cells.items() if v is not None})
         else:
-            rec = dict(base or {})
+            rec, known = dict(base or {}), _defaults(tdef)
             for k, v in cells.items():
                 if v is None:
                     rec.pop(k, None)
-                elif k in rec or v not in ("", 0, False):
+                elif k in rec or (v != known[k] if k in known else v not in ("", 0, False)):
                     rec[k] = v                # a default value is not written into a key the entry never had
             if idf and not rec.get(idf):
                 rec[idf] = _new_id(name, tdef, taken)

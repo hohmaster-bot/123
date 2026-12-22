@@ -80,7 +80,7 @@ ENTRIES = [
          rule="D: a status gives its attacks only while it is on"),
     dict(id="p76-natural-worn", file=NM, old='itm.worn(x) if kind == "item" else', new="", suites=D,
          rule="D: an item gives its attacks only while it is worn"),
-    dict(id="p76-natural-stat", file=NM, old="group=GROUP, stat=g.attack.stat)", new="group=GROUP)", suites=D,
+    dict(id="p76-natural-stat", file=NM, old="group=GROUP, stat=a.stat, ", new="group=GROUP, ", suites=D,
          rule="D: the attack stat of the attack itself"),
     dict(id="p76-natural-extra", file="wp/model/damage_parts.py", old="of_card(ch, item) + of_natural(ch, item)", new="of_card(ch, item)",
          suites=D + DU, rule="D: the extra damage is shown"),

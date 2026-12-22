@@ -8,6 +8,7 @@ from typing import Any, NamedTuple
 
 from wp.core.effects import is_effective
 from wp.model import items as itm
+from wp.model.attack_kind import MELEE
 from wp.model.character import AttackRecord, Item
 from wp.model.pool_view import CARRIERS
 
@@ -45,8 +46,17 @@ def find(ch, ref):
     return next((g for g in _rows(ch) if g.ref == ref), None)
 
 
+def _record(g):
+    """Package 77: the settings of the attack where a weapon attack has them (AttackRecord); melee without a factor = x1."""
+    a = g.attack
+    kind = a.attack_kind or MELEE
+    mult = 1 if a.damage_mult is None and kind == MELEE else a.damage_mult
+    return AttackRecord(rid=g.ref, item=g.ref, group=GROUP, stat=a.stat, kind=kind, damage_stat=a.damage_stat or None,
+                        damage_mult=mult, iterative_step=a.iterative_step, cost_reactions=a.cost_reactions, cost_actions=a.cost_actions)
+
+
 def records(ch):
-    return tuple(AttackRecord(rid=g.ref, item=g.ref, group=GROUP, stat=g.attack.stat) for g in _rows(ch))
+    return tuple(_record(g) for g in _rows(ch))
 
 
 def carrier_name(x):
@@ -65,7 +75,7 @@ def card(ch, ref):
         return None
     a = got.attack
     return Item(iid=ref, name=name(ch, ref), damage_small=a.dice, damage_medium=a.dice, dmg_type=a.damage_type,
-                crit_range=int(a.crit_range), crit_mult=int(a.crit_mult))
+                crit_range=int(a.crit_range), crit_mult=int(a.crit_mult), keen=a.keen, finesse=a.finesse)
 
 
 def extra(ch, ref):

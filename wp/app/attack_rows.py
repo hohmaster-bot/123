@@ -7,7 +7,7 @@ attack(s): {"kind": "attack", "id": record id, "weapon": item iid or "unarmed", 
     "type": melee / ranged / thrown, "group", "available", "missing" (names), "to_hit", "damage", "dice" (the dice of
     the character's size, "" = none), "types" (of these dice), "parts" ((dice, flat, type, note, source name), ...), "crit_range", "crit_mult", "lucky",
     "from" (a natural attack, package 76: the name of its carrier, "" = a weapon), "form" (the form of its
-    natural attacks and its id),
+    natural attacks and its id), "cost" (actions: shown only, reactions: spent by the attack),
     "iterative", "hit_lines" / "damage_lines": ((label, value, (source names ...)), ...)}.
 maneuver(s): {"kind": "maneuver", "id", "name", "available", "reasons" (ids), "cost" (actions, balance, spirit),
     "weapons": ((weapon name, to_hit, damage, cmb), ...)}.
@@ -83,7 +83,8 @@ def attack_row(ch, a):
             "size": ch.size,                   # package 59 (P8, Q421): the damage hover names the dice column
             "damage_lines": _lines(ch, a.damage_lines), "crit_hint": a.crit_hint,
             "from": natural.carrier_name(giver.carrier) if giver else "",
-            "form": (giver.coll + "_natural", giver.cid) if giver else ()}
+            "form": (giver.coll + "_natural", giver.cid) if giver else (),
+            "cost": (record.cost_actions, record.cost_reactions) if record is not None else (0, 0)}
 
 
 def maneuver_row(ch, m):

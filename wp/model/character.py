@@ -182,7 +182,7 @@ class AttackRecord:
     cost_actions: int = 0              # shown only: the player presses spend_actions (package 26 A)
     kind: str = ""                     # melee / ranged / thrown; "" = the weapon card's attack_kind (package 17)
     damage_stat: Optional[str] = None  # "none" or a stat id; None = the kind's default (stat = the attack stat)
-    damage_mult: Any = None            # multiplier of the damage stat; None = the kind's default / the grip
+    damage_mult: Optional[float] = None   # multiplier of the damage stat; None = the kind's default / the grip
 
 
 @dataclass(frozen=True)

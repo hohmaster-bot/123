@@ -150,6 +150,8 @@ class AttackList(QWidget):
         tip = lines_tip(tr, tr("attack.what.hit"), r["to_hit"], r["hit_lines"])
         if not r["available"]:
             tip = tr("attack.missing", items=", ".join(r["missing"]) or "?") + NL + tip
+        for key, n in zip(("attack.cost_actions", "attack.cost_reactions"), r["cost"]):      # package 77
+            tip += NL + tr(key, n=n) if n else ""
         b.setToolTip(tip)
         dmg = QLabel(damage_text(tr, r))
         dmg.setToolTip(lines_tip(tr, tr("attack.what.damage"), r["damage"], r["damage_lines"]) + NL + dice_note(tr, r)

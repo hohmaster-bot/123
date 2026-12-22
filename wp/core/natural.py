@@ -2,6 +2,7 @@
 gives (Feat / Item / Status.natural_attacks); wp/model/natural.py makes the attack rows of it. Frozen data, no logic."""
 import dataclasses
 from dataclasses import dataclass
+from typing import Optional
 
 
 @dataclass(frozen=True)
@@ -12,9 +13,18 @@ class NaturalAttack:
     damage_type: str = ""              # a damage type id; "" = not said
     extra: str = ""                    # one more part of the damage ("1d6", "2"), shown, never summed
     extra_type: str = ""
-    stat: str = ""                     # the attack stat; "" = the default of a melee attack (Str)
+    stat: str = ""                     # the attack stat; "" = the default of the kind (melee: Str)
     crit_range: int = 20              # like the card of a weapon (Item)
     crit_mult: int = 2
+    # package 77 (owner: "exactly like a weapon attack"): the other settings of an attack record and of a weapon card
+    attack_kind: str = ""              # melee / ranged / thrown; "" = melee
+    damage_stat: str = ""              # the stat to damage: a stat id, "none", "" = the default of the kind (melee: Str)
+    damage_mult: Optional[float] = None   # the factor of that stat (0.5 / 1 / 1.5 ...); None = the default (melee: 1)
+    keen: bool = False                 # doubles crit_range
+    finesse: bool = False              # with the Finesse feat: the better of Str / Dex to hit
+    iterative_step: Optional[int] = None   # its own penalty of a series; None = the rule of the character
+    cost_reactions: int = 0            # spent by use_attack
+    cost_actions: int = 0              # shown only
 
 
 def from_data(rows):

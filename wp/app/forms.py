@@ -311,6 +311,8 @@ def parse(field, raw):
         if not _NUM.match(raw):
             raise FormError("form.bad_number", (name, raw))
         v = float(raw.replace(",", "."))
+        if (field.low is not None and v < field.low) or (field.high is not None and v > field.high):
+            raise FormError("form.out_of_range", (name, raw.strip(), field.low, field.high))
         return int(v) if v.is_integer() else v
     if k == FORMULA:
         if _INT.match(raw):

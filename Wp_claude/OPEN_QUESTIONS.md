@@ -82,4 +82,4 @@ Confirmed in bulk by the owner 2026-12-06 (package 44, 176 entries): ARCH/questi
 
 ## Package 76 (natural attacks)
 - Q517 | Package 76 D (the Dragon tail of the Rahim, "A natural attack 1d8"): the text names no damage type. | bludgeoning, like the tail slap of PF1; the player can set it in the editor mode | open (package 76): the row shows 1d8 without a type
-- Q518 | Package 76 D (natural attacks, RULES/combat.md "Natural attacks"): do they have a weapon group (mastery, qualification)? Is the damage stat always Str, also when the attack stat is another one? Is there a penalty for several natural attacks in one turn beside the iterative one? | no group; Str; no other penalty | assumption (package 76)
+- Q518 | Package 76 D (natural attacks, RULES/combat.md "Natural attacks"): do they have a weapon group (mastery, qualification)? Is there a penalty for several natural attacks in one turn beside the iterative one? (The damage stat: answered by the owner 2026-12-22, any stat and any multiplier: package 77.) | no group; no other penalty | assumption (package 76)
