@@ -581,7 +581,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - refreshes on its topic `notebook` and on the commands that refresh every panel
 - returns: map
 - window: ui/layout_facts.py, ui/sheet_page.py, ui/tab_pages.py
-- fields no window reads: `journal_notes`, `lenses`
+- fields no window reads: `journal_notes`
 - `courts`: tuple[]
 - `drive_summary`: map
   - `distributed`: int

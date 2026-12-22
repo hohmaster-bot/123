@@ -49,6 +49,9 @@ def visible(w):
     out = []
     for t in TABS:
         w.blocks["tabs"].select(t)
+        if t == "narrative":                   # package 77: only a quirk is removed this way, so only there is the button
+            page = w.blocks["tabs"].pages[t]
+            page.kind.setCurrentIndex(page.kind.findData("quirk"))
         QAPP.processEvents()
         out.append(w.blocks["tabs"].pages[t].buttons["remove_taken"].isVisible())
     out.append("remove" in next(iter(w.blocks["statuses"].rows.values()))["box"].menu().acts)

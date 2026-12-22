@@ -61,8 +61,8 @@ def _tubes():
             b.rows["spirit"].value.text(), b.rows["mana"].chip.text(), b.rows["pool:ki"].value.text())
 
 
-S.case("r-tubes", "UI_WISHES 3: HP, balance, spirit, mana, comfort (package 40), the pool Ki; HP 11 / 16 with temp 4; spirit 7 / 15 (level 2 + Cha 1) x 5, package 61; "
-       "the overload chip 1; Ki 3 / 3", (["balance", "comfort", "hp", "mana", "pool:ki", "spirit"], (11, 16, 4), "11 / 16",
+S.case("r-tubes", "UI_WISHES 3: HP, balance, spirit, mana, comfort (package 40), the pool Ki; HP 11 / 18 with temp 4 (10 of the d10 + 6 + Con 1 x 2); spirit 7 / 15 (level 2 + Cha 1) x 5, package 61; "
+       "the overload chip 1; Ki 3 / 3", (["balance", "comfort", "hp", "mana", "pool:ki", "spirit"], (11, 18, 4), "11 / 18",
                                          "7 / 15", "overload 1", "3 / 3"))(_tubes)
 
 
@@ -267,8 +267,8 @@ def _level_up():
 
 
 S.case("r-level-up", "owner: ask -> roll (minimum 1) 6 -> level 3; xp 1450 - 1000 = 450; training 1200 + 300 = "
-       "1500; rolls (8, 6, 6); the two reminders in the message box",
-       (1, 3, 450, 1500, (8, 6, 6), ["Distribute the new drive points", "You got 300 training"], "Level 3"))(_level_up)
+       "1500; rolls (10, 6, 6), level 1 = the d10 of the fighter (package 77); the two reminders in the message box",
+       (1, 3, 450, 1500, (10, 6, 6), ["Distribute the new drive points", "You got 300 training"], "Level 3"))(_level_up)
 
 
 def _level_no():

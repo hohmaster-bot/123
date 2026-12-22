@@ -339,6 +339,9 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
   One weapon may have several records (e.g. "Longsword + Long swords" and "Longsword + Heavy blades").
   Each record shows to hit, damage and parry with sources.
 - Attacks are shown only for weapons held in the hands (doll: two hands, gear.md), plus the unarmed attack always.
+- [package 77, assumption Q520] A weapon in the hands without a record of its own (bought, picked up, made by the player) has an
+  attack at once: its first weapon group, one hand (two hands for a two-handed one), Str. It is computed, never stored;
+  the first record the player makes for it takes its place. A shield gets an attack only by a record.
 - Primary records: the player marks up to two records as primary (e.g. one per hand). A single record is primary
   automatically. Passive group bonuses (balance regen +1 etc.) come from the primary records. Two primary records
   with DIFFERENT weapon groups: their passive bonuses add up; the same group counts once [OWNER, Q16].
@@ -426,16 +429,23 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
 - Claws, a bite, a tail, horns ... are NOT a doll slot. They are attack rows like the unarmed attack, given by a source: an ability
   or a feat (also a racial one) always, a status (a transformation) while it is on, an item while it is worn.
 - Always ready, take no hands and need nothing in them; shown with the name of the source; never a primary record.
-- The player changes the damage, its type, "Доп. урон" and the attack stat in the editor mode, and makes his own in the form of any
-  source of his (the table «Природные атаки»).
-- Counted like a melee attack: BAB + the attack stat (default Str) to hit, + Str to damage, pain, morale and the iterative penalty as
-  usual. "Доп. урон" is shown beside, not summed. Crit 20 x2 unless the source says otherwise.
-- Assumption (Q518): no weapon group, so no mastery bonuses and no qualification; Str to damage also with another attack stat; no
-  penalty for several natural attacks (Dragon tail says so itself, RACES_SOURCE.md).
+- The player changes every setting in the editor mode, and makes his own in the form of any source of his (the table «Природные
+  атаки»).
+- [OWNER 2026-12-22, package 77] Configured exactly like a weapon attack: ANY stat to hit, ANY stat (or none) to damage, ANY
+  multiplier of that stat (0.5 / 1 / 1.5 ...). By the same rule as a weapon attack ("Attack kinds"): a positive modifier is multiplied
+  and rounded down, a negative one counts once. Defaults: Str to hit, Str x1 to damage.
+- The other settings of a weapon attack, given the same way (package 77): the kind (melee / ranged / thrown with their default
+  stats), keen, finesse (with the Finesse feat), its own series penalty, the reactions it spends, the actions (shown only).
+- Otherwise counted like a melee attack: BAB, pain, morale and the iterative penalty as usual. "Доп. урон" is shown beside, not
+  summed. Crit 20 x2 unless the source says otherwise.
+- Assumption (Q518): no weapon group, so no mastery bonuses and no qualification; no penalty for several natural attacks (Dragon
+  tail says so itself, RACES_SOURCE.md).
 - Dragon tail (Rahim): 1d8, the damage type is not given (Q517). The status of the tail (AC -2) stays a button of its own.
 - Transmutation (classes.md): its "+ overload" to natural attacks stays a situational bonus the player adds.
 - Tests: Str 16, Dragon tail -> +3 to hit, 1d8+3, crit 20 x2, available with a two-handed sword in the hands; used once -> the next
   one -5. Own claws with Dex 14: +2 to hit, 1d6+3 slashing, 1d4 fire beside, crit 19 x3.
+- Tests (package 77): Str 16, Dex 14: Dex to hit and to damage +2 / +2; no damage stat +3 / 0; Str x0.5 = 1, x1.5 = 4, x2 = 6; Str 6 x1.5
+  = -2; ranged +2 / 0; thrown +2 / +3; crit 19 keen = 17; own series penalty -3: +3, then 0; 1 reaction: the second use refused.
 
 #### Maneuvers
 - CMB / CMD / SR (SR not added yet, trait of race/class/feat).

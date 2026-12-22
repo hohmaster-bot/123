@@ -103,7 +103,7 @@ def _click():
 
 
 S.case("u-click", "owner 1A: a click opens the Sources dialog: Fort total 3 (read-only: no Add), AC cell 1 total 13, "
-       "the HP max 16 (package 74: by the right button, the left one changes HP)", ("fort", "Total 3", False, "ac:1", "Total 13", "hp_max", "Total 16"))(_click)
+       "the HP max 18 = 10 + 6, Con +1 x 2 (package 77: the d10 of the fighter; package 74: by the right button, the left one changes HP)", ("fort", "Total 3", False, "ac:1", "Total 13", "hp_max", "Total 18"))(_click)
 
 
 def _editor():

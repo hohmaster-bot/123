@@ -204,7 +204,7 @@ def _():
     return w.sources.number, v["editable_target"]
 
 
-@S.case("live", "package 66 B: the open sheet follows the character (a wound: HP 10 -> 7)", ("10 / 10", "7 / 10"))
+@S.case("live", "package 66 B: the open sheet follows the character (a wound: HP 12 -> 9; package 77: level 1 of a fighter = 10, Con +2)", ("12 / 12", "9 / 12"))
 def _():
     s, _w, dlg = open_for("warrior")
     before = shown(dlg)[0]["hp_max"]
