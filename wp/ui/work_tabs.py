@@ -163,6 +163,7 @@ class TabsBlock(Block):
         self.message.hide()
         self.box.addWidget(self.message)
         self.pages, self.areas, self.menu = {}, {}, None
+        self.missed = set()                       # pages nobody sees that missed a change (package 77)
         self.session = self._tr = None
         self.reads = tuple(self.reads) + PAGE_TOPICS
         self.scale = 1.0
@@ -244,6 +245,9 @@ class TabsBlock(Block):
                 page.retranslate(self._tr)
             if self.session is not None:
                 page.refresh(self.session)
+        elif tab in self.missed:
+            self.missed.discard(tab)
+            self.pages[tab].refresh(self.session)
         self.stack.setCurrentWidget(self.areas[tab])
         self.say("")
         if self.win is not None:               # package 38: the notes of a tab show with their tab
@@ -304,8 +308,11 @@ class TabsBlock(Block):
         self.pin_row.setVisible(bool(session.editor_mode))
         self.bar.set_pinned(session.profile("classic").get("tab_rows", 0))
         self.bar.set_hidden(self._hidden())
-        for page in self.pages.values():
-            page.refresh(session)
+        for tab, page in self.pages.items():     # only the page in front: the others catch up when they are opened (package 77:
+            if tab == self.tab or self.win is None or self.win.quiet:      # after a walk over all tabs a click took 0.7 s)
+                page.refresh(session)
+            else:
+                self.missed.add(tab)
 
     def apply_look(self, colors, scale, session):
         self.session, self.scale = session, float(scale)

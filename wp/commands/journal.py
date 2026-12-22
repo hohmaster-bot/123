@@ -133,6 +133,19 @@ def _walk(v, out, depth=0):
                 _walk(x, out, depth + 1)
 
 
+_LAST = [None, None]                       # the character of the last index and the index (package 77: every row of the
+                                           # spell tab asks a dry run of the same character)
+
+
+def _index(ch):
+    if _LAST[0] is not ch:
+        out = {}
+        _walk(ch, out)
+        out.update((r.rid, natural.name(ch, r.rid)) for r in natural.records(ch))    # no record of their own (package 76)
+        _LAST[:] = [ch, out]
+    return _LAST[1]
+
+
 def names_of(states, params):
     """Package 64 (Q448): {param: the record's name} for the id params (looked up in the states before / after)."""
     wanted = {k: (v if isinstance(v, str) else short(v)) for k, v in params.items()
@@ -140,10 +153,12 @@ def names_of(states, params):
     wanted = {k: v for k, v in wanted.items() if isinstance(v, str) and v}
     if not wanted:
         return {}
-    index = {}
-    for ch in states:
-        _walk(ch, index)
-        index.update((r.rid, natural.name(ch, r.rid)) for r in natural.records(ch))     # no record of their own (package 76)
+    index = _index(states[0])
+    if any(v not in index for v in wanted.values()):          # a record this command made
+        index = dict(index)
+        for ch in states[1:]:
+            _walk(ch, index)
+            index.update((r.rid, natural.name(ch, r.rid)) for r in natural.records(ch))
     return names_in(index, wanted)
 
 

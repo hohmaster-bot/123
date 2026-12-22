@@ -19,6 +19,7 @@ from wp.commands.attack_cmds import UNARMED_COMBAT  # noqa: E402
 from wp.model import screen_view  # noqa: E402
 from wp.ui import app as program  # noqa: E402
 from wp.ui.form_dialog import open_form  # noqa: E402
+from wp.ui.page_window import open_page  # noqa: E402
 
 S = Suite("test_p77c")
 
@@ -255,6 +256,36 @@ def _():
     s.dispatch("catalog_add", **ui_data.take_params(s, "mechanics", "classic"))
     settle()
     return first, line in p.open_card(p.item_of("g77")).text.text(), "[77 brand]" in p.table.item(row, 0).text()
+
+
+@S.case("hidden-pages", "the real (not quiet) window: a tab and an own window nobody sees are not drawn again at a change (a click took 0.7 s "
+        "after a walk over the tabs); opened again they show it", (0, 0, True, True))
+def _():
+    s, w, _p = kit.hero("hidden")
+    inv, rest = page(w, "inventory"), open_page(w, "catalogs")
+    page(w, "skills")
+    drawn = {"tab": 0, "window": 0}
+
+    def count(target, key):
+        old = target.refresh
+
+        def new(session):
+            drawn[key] += 1
+            old(session)
+        target.refresh = new
+    count(inv, "tab")
+    count(rest.page, "window")
+    w.quiet = False
+    s.dispatch("add_entry", collection="items", record=Item(iid="g77", name="g77"))
+    settle()
+    before = drawn["tab"], drawn["window"]
+    w.blocks["tabs"].select("inventory")
+    rest.show()
+    settle()
+    w.quiet = True
+    after = drawn["window"] == 1
+    rest.close()
+    return before + (any(r[0] == "g77" for r in inv.rows), after)
 
 
 @S.case("copies", "the program on a data folder where another copy runs: it asks; the same folder free again: it does not", (True, False))

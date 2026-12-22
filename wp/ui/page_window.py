@@ -59,7 +59,16 @@ class PageWindow(SizedDialog, QDialog):
         self.page.retranslate(tr)
 
     def refresh(self, session):
-        self.page.refresh(session)
+        """Only while somebody can see it (package 77): a closed window catches up when it is opened again."""
+        self.stale = not (self.isVisible() or self.win.quiet or self.page.session is None)
+        if not self.stale:
+            self.page.refresh(session)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if self.stale:
+            self.stale = False
+            self.page.refresh(self.session)
 
     def _result(self, r):
         text = result_text(self.win, r)

@@ -17,6 +17,9 @@ from PySide6.QtWidgets import QAbstractButton, QAbstractSpinBox, QComboBox, QLab
 
 SIZES = ((1024, 768), (1366, 768), (1920, 1080), (2560, 1440), (3840, 2160))
 SCALES = (0.8, 1.0, 1.5)
+if os.environ.get("P77_SIZES"):             # the scale of Windows: QT_SCALE_FACTOR=1.5 P77_SIZES=1280x720 = a 1920x1080 screen at 150 %
+    SIZES = tuple(tuple(int(x) for x in s.split("x")) for s in os.environ["P77_SIZES"].split(","))
+    SCALES = (1.0,)
 THEMES = ("dark", "light")
 SEEN = (QAbstractButton, QAbstractSpinBox, QComboBox, QLabel, QLineEdit, QTableWidget)
 SHOTS = os.environ.get("P77_SHOTS")
