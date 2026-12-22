@@ -308,11 +308,11 @@ def _():
 
 
 # ---------------------------------------------------------------- part C: the settings window
-SECTIONS = ["settings_tab.section." + x for x in ("look", "modes", "lite", "keys", "quick", "icons", "language", "extra")]
+SECTIONS = ["settings_tab.section." + x for x in ("look", "modes", "lite", "keys", "language", "extra")]
 
 
 @S.case("sections", "package 67 C: the sections on the left in the owner's order, the keys after Lite (package 76), a click opens its page on the right",
-        ([i18n.t(k, "ru") for k in SECTIONS], list(range(8))))
+        ([i18n.t(k, "ru") for k in SECTIONS], list(range(6))))
 def _():
     page = open_page(win("warrior"), "settings").page
     names = [page.sections.item(i).text() for i in range(page.sections.count())]
@@ -324,11 +324,12 @@ def _():
     return names, shown
 
 
-@S.case("later", "package 67 C: Quick access and Icons are not built yet: one line says so (package 75: Lite is)", (
-    [i18n.t("settings_tab.later", "ru")] * 2, ["icons", "quick"]))
+@S.case("empty", "package 78 F: the empty sections (Quick access, Icons) left the list; every section holds something", (
+    ["extra", "keys", "language", "lite", "look", "modes"], True))
 def _():
     page = open_page(win("warrior"), "settings").page
-    return [x.text() for x in page.later.values()], sorted(page.later)
+    return (sorted(sid for sid, _k in ts.SECTIONS),
+            all(sid in ("lite", "keys") or keys for sid, keys in ts.SECTIONS) and page.stack.count() == len(ts.SECTIONS))
 
 
 @S.case("nothing-lost", "package 67 C: every setting the old tab had is in one of the sections, once", ([], True))

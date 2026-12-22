@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2986)
+## Лишние ключи (нигде не нужны) (2983)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -2126,7 +2126,6 @@
 - `settings_tab.hints_reset_button`
 - `settings_tab.journal_mode`
 - `settings_tab.language`
-- `settings_tab.later`
 - `settings_tab.layout_editor`
 - `settings_tab.layout_editor_button`
 - `settings_tab.mode.classic`
@@ -2147,13 +2146,11 @@
 - `settings_tab.rule_constants`
 - `settings_tab.rule_constants_button`
 - `settings_tab.section.extra`
-- `settings_tab.section.icons`
 - `settings_tab.section.keys`
 - `settings_tab.section.language`
 - `settings_tab.section.lite`
 - `settings_tab.section.look`
 - `settings_tab.section.modes`
-- `settings_tab.section.quick`
 - `settings_tab.style.flat`
 - `settings_tab.style.glass`
 - `settings_tab.text_size`

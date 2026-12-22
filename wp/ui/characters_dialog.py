@@ -15,6 +15,8 @@ ACTIONS = ("open", "rename", "copy", "delete", "backup", "restore")
 
 
 class CharactersDialog(SizedDialog, QDialog):
+    LEAST = (640, 420)
+
     def __init__(self, win):
         super().__init__(win)
         self.win, self.session = win, win.session
@@ -176,6 +178,7 @@ class CharactersDialog(SizedDialog, QDialog):
 
 class BackupsDialog(SizedDialog, QDialog):
     """The backups of one character by date, the newest first."""
+    LEAST = (380, 300)
 
     def __init__(self, parent, name, copies):
         super().__init__(parent)

@@ -1,6 +1,7 @@
 """The walk of the interface sweep (package 65): see ui_scan.py. Every block, tab, menu and window of one offscreen
 window with the heavy demo character; sweep() -> {"controls", "windows", "errors", "missed", "commands"}.
 Run: python Wp_claude/tools/ui_sweep.py  (prints every control)."""
+import hashlib
 import os
 import sys
 import tempfile
@@ -30,6 +31,10 @@ from wp.ui.window import MainWindow  # noqa: E402
 SKIP_ACTIONS = ("exit", "lite")       # would end / hide the sweep window
 CLOSE_MS = 50                          # a modal window left open is read and closed by this timer
 DEPTH = 2                              # a window opened from a window is read too, its buttons are not pressed
+
+
+# package 78: a text that does not pack well, so the code of its item is longer than one chat message
+LONG_TEXT = " ".join(hashlib.sha256(str(i).encode("ascii")).hexdigest() for i in range(60))
 
 
 class Sweep(object):
@@ -81,7 +86,7 @@ class Sweep(object):
             Item("scan_arrows", "Arrows", consumable=True, quantity=3, pouch=True, source="own"),
             Item("scan_lamp", "Laboratory", base_buff=True, carried=False, consumable=True, quantity=2, source="own"),
             Item("scan_wand", "Wand", usage=Usage(charges_max=5, charges_current=3, recharge="long_rest"), source="own"),
-            Item("scan_ring", "Ring", slot="fingers", equipped=True), Item("scan_ring2", "Ring", slot="fingers"))
+            Item("scan_ring", "Ring", slot="fingers", equipped=True, text=LONG_TEXT), Item("scan_ring2", "Ring", slot="fingers"))
         ch = replace(ch, items=ch.items + self.sample)
         # shown only with such data: a reroll charge and a manual condition box (read by the sweep, never saved)
         st = ch.statuses[0]
@@ -280,6 +285,7 @@ class Sweep(object):
             self.opened(before, "window:extra", DEPTH)
         self.win.answer = False
         self.items()
+        self.mastery()
         self.statuses()
         self.damage()
         self.quick()
@@ -365,7 +371,8 @@ class Sweep(object):
             pages.select(tab)
             pump()
         bag, doll = pages.pages["inventory"], pages.pages["doll"]
-        for key, iid in (("durability", "scan_axe"), ("set_charges", "scan_arrows"), ("set_charges", "scan_wand"), ("card", "scan_axe")):
+        for key, iid in (("durability", "scan_axe"), ("set_charges", "scan_arrows"), ("set_charges", "scan_wand"), ("card", "scan_axe"),
+                         ("copy_code", "scan_ring")):      # package 78: a code too long for one message
             before = set(tops())
             bag.item_act(key, bag.item_of(iid))
             pump(1)
@@ -376,6 +383,30 @@ class Sweep(object):
         pump(1)
         self.opened(before, "tab:doll", DEPTH)
         self.scan_menu(doll.click_ready(next(i for i in doll.ready_tiles if i != "unarmed")), "popup:doll")
+
+    def mastery(self):
+        """Package 78: a weapon group at the top level: the bonuses window of the Training tab and the mastery line of
+        the editor "pools, attacks..."."""
+        from wp.app import mastery_data as md
+        from wp.ui.records_dialog import open_records
+        wid = next(iter(md.targets(self.session)))
+        self.session.dispatch("set_mastery", **dict(md.node_params(self.session, wid), grades=12))
+        pages = self.win.blocks["tabs"]
+        pages.select("training")
+        pump()
+        before = set(tops())
+        pages.pages["training"].mastery.open_bonuses(wid)
+        pump(1)
+        self.opened(before, "tab:training", DEPTH)
+        records = open_records(self.win)
+        records.kind.setCurrentIndex(records.kind.findData("weapons"))
+        pump()
+        records.list.setCurrentRow(0)
+        before = set(tops())
+        records.act("edit")
+        pump(1)
+        self.opened(before, "window:RecordsDialog", DEPTH)
+        records.close()
 
     def boxes(self):
         """The question boxes with named answers (package 51 / 64): built, never shown."""

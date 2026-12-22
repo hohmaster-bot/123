@@ -8,6 +8,8 @@ from wp.ui.dialog_size import SizedDialog
 
 
 class AboutDialog(SizedDialog, QDialog):
+    LEAST = (680, 520)
+
     def __init__(self, win):
         super().__init__(win)
         tr = win.tr

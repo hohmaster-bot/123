@@ -1561,6 +1561,18 @@
    "note": "Короткая форма своей записи"
   },
   {
+   "id": "form/items_use",
+   "area": "form",
+   "label": "items_use",
+   "kind": "form",
+   "owner": "FormDialog",
+   "file": "wp/app/data/forms.json",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Полная форма записи"
+  },
+  {
    "id": "form/lenses",
    "area": "form",
    "label": "lenses",
@@ -2187,7 +2199,7 @@
   {
    "id": "lite:window/DollPage.tiles.fingers",
    "area": "lite:window",
-   "label": "Источник: не указанГде: Кукла: Пальцы",
+   "label": "NfecebNffcNfNdNcNdNcNcNdbcNddNeNbNdNaNfbNeN NbNbNffNfceNdNbN",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -3013,6 +3025,18 @@
    "note": "Окно (ответ Q458); ещё путь: «Ещё», когда вкладки не помещаются"
   },
   {
+   "id": "menu:character/characters",
+   "area": "menu:character",
+   "label": "Персонажи...",
+   "kind": "menu",
+   "owner": "menus",
+   "file": "wp/ui/menus.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "menu:character/choices",
    "area": "menu:character",
    "label": "Выбор способностей...",
@@ -3155,6 +3179,18 @@
    "target": "statuses",
    "duplicate": "status_switch",
    "note": "«+ Добавить» в блоке статусов"
+  },
+  {
+   "id": "menu:help/about",
+   "area": "menu:help",
+   "label": "О программе и авторы",
+   "kind": "menu",
+   "owner": "menus",
+   "file": "wp/ui/menus.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
   },
   {
    "id": "menu:help/hints_reset",
@@ -3973,6 +4009,42 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/characters_dialog.py:_copy:ask_text",
+   "area": "question",
+   "label": "Копировать",
+   "kind": "ask_text",
+   "owner": "_copy",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/characters_dialog.py:_delete:ask",
+   "area": "question",
+   "label": "Удалить персонажа «{name}»? Файл переносится в корзину внутр",
+   "kind": "ask",
+   "owner": "_delete",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/characters_dialog.py:_rename:ask_text",
+   "area": "question",
+   "label": "Переименовать",
+   "kind": "ask_text",
+   "owner": "_rename",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/combat_pressure.py:ask:ask_int",
    "area": "question",
    "label": "Давление",
@@ -4153,6 +4225,66 @@
    "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
   },
   {
+   "id": "question/wp/ui/share_ui.py:copy:info",
+   "area": "question",
+   "label": "Каталог",
+   "kind": "info",
+   "owner": "copy",
+   "file": "wp/ui/share_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/share_ui.py:from_file:ask_path",
+   "area": "question",
+   "label": "Из файла...",
+   "kind": "ask_path",
+   "owner": "from_file",
+   "file": "wp/ui/share_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/share_ui.py:paste:ask",
+   "area": "question",
+   "label": "",
+   "kind": "ask",
+   "owner": "paste",
+   "file": "wp/ui/share_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/share_ui.py:paste:info",
+   "area": "question",
+   "label": "Каталог",
+   "kind": "info",
+   "owner": "paste",
+   "file": "wp/ui/share_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/share_ui.py:save:ask_path",
+   "area": "question",
+   "label": "Сохранить в файл...",
+   "kind": "ask_path",
+   "owner": "save",
+   "file": "wp/ui/share_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/spell_status_ui.py:timer:ask_int",
    "area": "question",
    "label": "Статусы",
@@ -4285,18 +4417,6 @@
    "note": "Вопрос программы"
   },
   {
-   "id": "question/wp/ui/tab_catalogs.py:copy_code:info",
-   "area": "question",
-   "label": "Каталог",
-   "kind": "info",
-   "owner": "copy_code",
-   "file": "wp/ui/tab_catalogs.py",
-   "frequency": "rare",
-   "target": "menu",
-   "duplicate": "",
-   "note": "Вопрос программы"
-  },
-  {
    "id": "question/wp/ui/tab_catalogs.py:edit:ask_path",
    "area": "question",
    "label": "Экспорт файла...",
@@ -4314,18 +4434,6 @@
    "label": "Новый файл...",
    "kind": "ask_text",
    "owner": "new_file",
-   "file": "wp/ui/tab_catalogs.py",
-   "frequency": "rare",
-   "target": "menu",
-   "duplicate": "",
-   "note": "Вопрос программы"
-  },
-  {
-   "id": "question/wp/ui/tab_catalogs.py:paste_code:ask_text",
-   "area": "question",
-   "label": "Вставить код...",
-   "kind": "ask_text",
-   "owner": "paste_code",
    "file": "wp/ui/tab_catalogs.py",
    "frequency": "rare",
    "target": "menu",
@@ -4959,7 +5067,7 @@
   {
    "id": "tab:doll/DollPage.tiles.fingers",
    "area": "tab:doll",
-   "label": "Источник: не указанГде: Кукла: Пальцы",
+   "label": "NfecebNffcNfNdNcNdNcNcNdbcNddNeNbNdNaNfbNeN NbNbNffNfceNdNbN",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -5449,6 +5557,18 @@
    "note": ""
   },
   {
+   "id": "tab:inventory/InventoryPage.buttons.copy_code",
+   "area": "tab:inventory",
+   "label": "Копировать код",
+   "kind": "button",
+   "owner": "InventoryPage",
+   "file": "wp/ui/tab_gear.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:inventory/InventoryPage.buttons.drop",
    "area": "tab:inventory",
    "label": "Выбросить",
@@ -5566,6 +5686,18 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "edit_record",
+   "note": ""
+  },
+  {
+   "id": "tab:inventory/InventoryPage.buttons.paste_code",
+   "area": "tab:inventory",
+   "label": "Вставить код...",
+   "kind": "button",
+   "owner": "InventoryPage",
+   "file": "wp/ui/tab_gear.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
    "note": ""
   },
   {
@@ -6517,6 +6649,18 @@
    "note": ""
   },
   {
+   "id": "tab:training/MasteryPanel.table",
+   "area": "tab:training",
+   "label": "Группа или оружие, Уровень, Следующая ступень, Бонусы",
+   "kind": "table",
+   "owner": "MasteryPanel",
+   "file": "wp/ui/mastery_panel.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:training/PurchaseBar.button",
    "area": "tab:training",
    "label": "Купить",
@@ -6805,6 +6949,30 @@
    "note": ""
   },
   {
+   "id": "window:AboutDialog/AboutDialog.close_button",
+   "area": "window:AboutDialog",
+   "label": "Закрыть",
+   "kind": "button",
+   "owner": "AboutDialog",
+   "file": "wp/ui/about_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:AboutDialog/AboutDialog.texts.ogl",
+   "area": "window:AboutDialog",
+   "label": "",
+   "kind": "text",
+   "owner": "AboutDialog",
+   "file": "wp/ui/about_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "window:AmountDialog/AmountDialog.amount",
    "area": "window:AmountDialog",
    "label": "Сколько",
@@ -6865,6 +7033,78 @@
    "note": "Лечение, урон по балансу, урон характеристике с вкладки «Характеристики»"
   },
   {
+   "id": "window:BackupsDialog/BackupsDialog.cancel_button",
+   "area": "window:BackupsDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "BackupsDialog",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:BackupsDialog/BackupsDialog.list",
+   "area": "window:BackupsDialog",
+   "label": "",
+   "kind": "table",
+   "owner": "BackupsDialog",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:BackupsDialog/BackupsDialog.ok_button",
+   "area": "window:BackupsDialog",
+   "label": "Вернуть",
+   "kind": "button",
+   "owner": "BackupsDialog",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:BonusDialog/BonusDialog.button[ОК]",
+   "area": "window:BonusDialog",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "BonusDialog",
+   "file": "wp/ui/mastery_panel.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:BonusDialog/BonusDialog.button[Отмена]",
+   "area": "window:BonusDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "BonusDialog",
+   "file": "wp/ui/mastery_panel.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:BonusDialog/BonusDialog.combos.*",
+   "area": "window:BonusDialog",
+   "label": "Специалист N",
+   "kind": "list",
+   "owner": "BonusDialog",
+   "file": "wp/ui/mastery_panel.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "window:CharacterSheet/SheetRow.value",
    "area": "window:CharacterSheet",
    "label": "N / N (N)",
@@ -6875,6 +7115,102 @@
    "target": "sheet",
    "duplicate": "",
    "note": "Лист персонажа, только чтение: щелчок по числу открывает его источники"
+  },
+  {
+   "id": "window:CharactersDialog/CharactersDialog.buttons.backup",
+   "area": "window:CharactersDialog",
+   "label": "Сделать запасную копию",
+   "kind": "button",
+   "owner": "CharactersDialog",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:CharactersDialog/CharactersDialog.buttons.copy",
+   "area": "window:CharactersDialog",
+   "label": "Копировать",
+   "kind": "button",
+   "owner": "CharactersDialog",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:CharactersDialog/CharactersDialog.buttons.delete",
+   "area": "window:CharactersDialog",
+   "label": "Удалить",
+   "kind": "button",
+   "owner": "CharactersDialog",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:CharactersDialog/CharactersDialog.buttons.open",
+   "area": "window:CharactersDialog",
+   "label": "Открыть",
+   "kind": "button",
+   "owner": "CharactersDialog",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:CharactersDialog/CharactersDialog.buttons.rename",
+   "area": "window:CharactersDialog",
+   "label": "Переименовать",
+   "kind": "button",
+   "owner": "CharactersDialog",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:CharactersDialog/CharactersDialog.buttons.restore",
+   "area": "window:CharactersDialog",
+   "label": "Вернуть из копии...",
+   "kind": "button",
+   "owner": "CharactersDialog",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:CharactersDialog/CharactersDialog.close_button",
+   "area": "window:CharactersDialog",
+   "label": "Закрыть",
+   "kind": "button",
+   "owner": "CharactersDialog",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:CharactersDialog/CharactersDialog.table",
+   "area": "window:CharactersDialog",
+   "label": "Имя, Класс, Уровень, Изменён",
+   "kind": "table",
+   "owner": "CharactersDialog",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
   },
   {
    "id": "window:ChoicesDialog/ChoicesDialog.button[ОК]",
@@ -7657,6 +7993,42 @@
    "note": "Форма записи"
   },
   {
+   "id": "window:FormDialog:catalog:*/TableField.add_button",
+   "area": "window:FormDialog:catalog:*",
+   "label": "+ строка",
+   "kind": "button",
+   "owner": "TableField",
+   "file": "wp/ui/form_table.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:catalog:*/TableField.remove_button",
+   "area": "window:FormDialog:catalog:*",
+   "label": "- строка",
+   "kind": "button",
+   "owner": "TableField",
+   "file": "wp/ui/form_table.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:catalog:*/TableField.table",
+   "area": "window:FormDialog:catalog:*",
+   "label": "Ресурс, Число, Кубик",
+   "kind": "table",
+   "owner": "TableField",
+   "file": "wp/ui/form_table.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
    "id": "window:FormDialog:class/FormDialog.cancel_button",
    "area": "window:FormDialog:class",
    "label": "Отмена",
@@ -8269,6 +8641,18 @@
    "note": "Открывается от полоски опыта"
   },
   {
+   "id": "window:ItemCard/ItemCard.buttons.copy_code",
+   "area": "window:ItemCard",
+   "label": "Копировать код",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+  },
+  {
    "id": "window:ItemCard/ItemCard.buttons.drop",
    "area": "window:ItemCard",
    "label": "Выбросить",
@@ -8591,6 +8975,78 @@
    "target": "settings.extra",
    "duplicate": "notes",
    "note": "Редактор раскладки"
+  },
+  {
+   "id": "window:LongCodeDialog/LongCodeDialog.close_button",
+   "area": "window:LongCodeDialog",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "LongCodeDialog",
+   "file": "wp/ui/share_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:LongCodeDialog/LongCodeDialog.save_button",
+   "area": "window:LongCodeDialog",
+   "label": "Сохранить в файл...",
+   "kind": "button",
+   "owner": "LongCodeDialog",
+   "file": "wp/ui/share_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:MasteryEdit/MasteryEdit.basics",
+   "area": "window:MasteryEdit",
+   "label": "Есть основы боя",
+   "kind": "check",
+   "owner": "MasteryEdit",
+   "file": "wp/ui/records_dialog.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:MasteryEdit/MasteryEdit.button[ОК]",
+   "area": "window:MasteryEdit",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "MasteryEdit",
+   "file": "wp/ui/records_dialog.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:MasteryEdit/MasteryEdit.button[Отмена]",
+   "area": "window:MasteryEdit",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "MasteryEdit",
+   "file": "wp/ui/records_dialog.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:MasteryEdit/MasteryEdit.grades",
+   "area": "window:MasteryEdit",
+   "label": "Купленные ступени",
+   "kind": "number",
+   "owner": "MasteryEdit",
+   "file": "wp/ui/records_dialog.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": ""
   },
   {
    "id": "window:NewCharacter/NewCharacter.button[ОК]",
@@ -10225,6 +10681,54 @@
    "note": "Редактор страниц «Лайта»: страницы, панели, место и размер (пакет 76)"
   },
   {
+   "id": "window:PasteDialog/PasteDialog.cancel_button",
+   "area": "window:PasteDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "PasteDialog",
+   "file": "wp/ui/share_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:PasteDialog/PasteDialog.file_button",
+   "area": "window:PasteDialog",
+   "label": "Из файла...",
+   "kind": "button",
+   "owner": "PasteDialog",
+   "file": "wp/ui/share_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:PasteDialog/PasteDialog.ok_button",
+   "area": "window:PasteDialog",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "PasteDialog",
+   "file": "wp/ui/share_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:PasteDialog/PasteDialog.text",
+   "area": "window:PasteDialog",
+   "label": "",
+   "kind": "text",
+   "owner": "PasteDialog",
+   "file": "wp/ui/share_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "window:PurchaseDialog:purchase:attention_to_base_points/PurchaseDialog.cancel_button",
    "area": "window:PurchaseDialog:purchase:attention_to_base_points",
    "label": "Отмена",
@@ -11788,7 +12292,8 @@
   {
    "id": "add_status",
    "files": [
-    "wp/ui/status_blocks.py"
+    "wp/ui/status_blocks.py",
+    "wp/app/sharing.py"
    ],
    "frequency": "combat",
    "target": "statuses",
@@ -12029,7 +12534,9 @@
   },
   {
    "id": "catalog_add",
-   "files": [],
+   "files": [
+    "wp/ui/share_ui.py"
+   ],
    "frequency": "rare",
    "target": "more",
    "note": "Каталог"
@@ -12615,6 +13122,15 @@
    "note": "Пулы, атаки, приёмы"
   },
   {
+   "id": "remove_mastery",
+   "files": [
+    "wp/ui/records_dialog.py"
+   ],
+   "frequency": "editor",
+   "target": "editor",
+   "note": ""
+  },
+  {
    "id": "remove_ot_attention",
    "files": [
     "wp/app/data/purchases.json"
@@ -12712,6 +13228,7 @@
    "id": "restore",
    "files": [
     "wp/ui/account_block.py",
+    "wp/ui/characters_dialog.py",
     "wp/ui/resources_block.py",
     "wp/ui/tab_abilities.py",
     "wp/app/ability_hits.py",
@@ -12869,6 +13386,7 @@
    "id": "set_character_name",
    "files": [
     "wp/ui/files_ui.py",
+    "wp/app/characters.py",
     "wp/app/data/forms.json"
    ],
    "frequency": "rare",
@@ -13070,6 +13588,24 @@
    "note": ""
   },
   {
+   "id": "set_mastery",
+   "files": [
+    "wp/ui/records_dialog.py"
+   ],
+   "frequency": "editor",
+   "target": "editor",
+   "note": ""
+  },
+  {
+   "id": "set_mastery_pick",
+   "files": [
+    "wp/ui/mastery_panel.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
+  },
+  {
    "id": "set_money",
    "files": [
     "wp/ui/item_dialogs.py"
@@ -13245,6 +13781,15 @@
    "frequency": "combat",
    "target": "resources",
    "note": "Ресурсы"
+  },
+  {
+   "id": "set_weapon_use",
+   "files": [
+    "wp/app/forms.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
   },
   {
    "id": "short_rest",
@@ -13499,8 +14044,12 @@
   }
  ],
  "windows": [
+  "window:AboutDialog",
   "window:AmountDialog",
+  "window:BackupsDialog",
+  "window:BonusDialog",
   "window:CharacterSheet",
+  "window:CharactersDialog",
   "window:ChoicesDialog",
   "window:CircleDialog",
   "window:ClassMagicDialog",
@@ -13525,6 +14074,8 @@
   "window:HpRollsDialog",
   "window:ItemCard",
   "window:LayoutEditor",
+  "window:LongCodeDialog",
+  "window:MasteryEdit",
   "window:NewCharacter",
   "window:NotesDialog",
   "window:NumberDialog",
@@ -13535,6 +14086,7 @@
   "window:PageWindow:settings",
   "window:PageWindow:statuses",
   "window:PagesDialog",
+  "window:PasteDialog",
   "window:PurchaseDialog:purchase:attention_to_base_points",
   "window:PurchaseDialog:purchase:attention_to_training",
   "window:PurchaseDialog:purchase:buy_maneuver",

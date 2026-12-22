@@ -22,6 +22,8 @@ def _label(text):
 class PasteDialog(SizedDialog, QDialog):
     """The code: typed or pasted (a long one too), or read from a file."""
 
+    LEAST = (520, 320)
+
     def __init__(self, win):
         super().__init__(win)
         tr = win.tr

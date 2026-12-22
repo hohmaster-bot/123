@@ -184,6 +184,12 @@
   ["^menu:view/second_strip", "setup", "menu", "", "Вторая полоса внизу (пакет 70)"],
   ["^menu:bar/top.settings", "setup", "menu", "", "Окно (ответ Q458); ещё путь: «Ещё», когда вкладки не помещаются"],
   ["^menu:bar/top.catalog", "rare", "menu", "", "Окно (ответ Q458); ещё путь: «Ещё», когда вкладки не помещаются"],
+  ["^menu:character/characters$", "rare", "menu", "", ""],
+  ["^menu:help/about$", "rare", "menu", "", ""],
+  ["^window:(CharactersDialog|BackupsDialog|AboutDialog)/", "rare", "menu", "", ""],
+  ["^window:(PasteDialog|LongCodeDialog)/", "rare", "tabs", "", ""],
+  ["^window:(BonusDialog)/", "rare", "more", "", ""],
+  ["^window:MasteryEdit/", "editor", "editor", "", ""],
   ["^menu:character/statuses", "rare", "statuses", "status_switch", "«+ Добавить» в блоке статусов"],
   ["^menu:character/hp_rolls", "rare", "menu", "hp_rolls", "Меню «Персонаж» остаётся (ответ Q459)"],
   ["^menu:character/choices", "setup", "menu", "choices", "Меню «Персонаж»"],
@@ -255,6 +261,8 @@
   ["^question/", "rare", "tabs", "", "Вопрос программы"]
  ],
  "commands": [
+  ["^(set_mastery_pick|set_weapon_use)$", "rare", "more", ""],
+  ["^(set_mastery|remove_mastery)$", "editor", "editor", ""],
   ["^(take_damage|take_hit|damage_to_balance|set_negative_state)$", "combat", "actions", "Урон"],
   ["^(restore|restore_energy|restore_all_balance|restore_mana|restore_pool|restore_charges|short_rest|long_rest|long_rest_end_combat)$", "combat", "actions", "Восстановление, лечение, отдых"],
   ["^(adjust_value|set_value|set_temp_hp|spend_balance|spend_bp|spend_ov|spend_pool|gain_pool|transfer_pool_mana|burn_ov|pay_hp_cost)$", "combat", "resources", "Ресурсы"],
@@ -314,7 +322,7 @@
   ["Лайт: таблетка и панели", "lite", "Этап 6"],
   ["Значок в трее и переключатель режима", "lite", "Этап 6; в коде трея нет"],
   ["Режимы: что открывать при запуске", "settings.modes", "Список уже есть, пункт «Лайт» в нём закрыт до этапа 6"],
-  ["Конструктор значков, шкурки колб", "settings.extra", "Этап 5; раздел «Значки и картинки» уже есть, в нём одна строка «Появится позже»"],
+  ["Конструктор значков, шкурки колб", "settings.extra", "Этап 5; раздела «Значки и картинки» в настройках пока нет (пакет 78)"],
   ["Сохранить лист и заклинания в PDF", "sheet", "Этап 4"]
 
  ],

@@ -40,7 +40,7 @@ PERCENT = 100
 SECTIONS = (
     ("look", ("theme", "density", "text_size", "ui_scale", "background", "designs")),
     ("modes", ("default_mode",)),
-    ("lite", ()), (KEYS, ()), ("quick", ()), ("icons", ()),
+    ("lite", ()), (KEYS, ()),
     ("language", ("language",)),
     ("extra", ("theme_editor", "layout_editor", "profile_reset", "font_family", "font_family_numbers", "font_size",
                "resource_style", "resource_size", "hints_off", "hints_reset", "backups_count", "backups_folder",
@@ -61,7 +61,7 @@ class SettingsPage(QWidget):
     def __init__(self, block):
         super().__init__()
         self.block, self.session, self._tr, self._busy = block, None, None, False
-        self.w, self.labels, self.later, self.forms, self.measured = {}, {}, {}, {}, None
+        self.w, self.labels, self.forms, self.measured = {}, {}, {}, None
         self._controls()
         outer = QHBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
@@ -111,7 +111,7 @@ class SettingsPage(QWidget):
         w["rule_constants"] = self._button(self.open_rules)               # package 41 P4 (editor mode)
 
     def _section(self, sid, keys):
-        """One page: a scroll area with a form (a narrow window: the field goes under its name), or "Will come later"."""
+        """One page: a scroll area with a form (a narrow window: the field goes under its name) or a box of its own."""
         area = QScrollArea()
         area.setObjectName("list_area")
         area.setWidgetResizable(True)
@@ -124,10 +124,6 @@ class SettingsPage(QWidget):
         elif sid == KEYS:                  # package 76 A
             self.keys = KeysBox(self.block.win)
             lay.addWidget(self.keys)
-        elif not keys:
-            self.later[sid] = QLabel()
-            self.later[sid].setObjectName("muted")
-            lay.addWidget(self.later[sid])
         else:
             form = self.forms[sid] = QFormLayout()
             form.setRowWrapPolicy(QFormLayout.WrapLongRows)
@@ -275,8 +271,6 @@ class SettingsPage(QWidget):
         self._tr = tr
         for i, (sid, _keys) in enumerate(SECTIONS):
             self.sections.item(i).setText(tr("settings_tab.section." + sid))
-        for lab in self.later.values():
-            lab.setText(tr("settings_tab.later"))
         for key, lab in self.labels.items():
             lab.setText(tr("settings_tab." + key))
         for key in BUTTONS:
