@@ -17,7 +17,7 @@ ENTRIES = [
          new='    return own(app).get(action) or default_of(action)\n', suites=K + KU, rule="A: Remove = no key at all"),
     dict(id="p76-key-order", file=KS, old='    return "+".join(sorted(parts[:-1]) + parts[-1:])\n', new='    return str(key)\n',
          suites=K, rule="A: Alt+Ctrl+H is the same key as Ctrl+Alt+H"),
-    dict(id="p76-key-first", file=KT, old="        if key and ky.norm(key) not in seen:", new="        if key:", suites=K,
+    dict(id="p76-key-first", file=KT, old="        if key and (is_menu(a), ky.norm(key)) not in seen:", new="        if key:", suites=K,
          rule="A: of two actions on one key the first one works"),
     dict(id="p76-key-sheet", file=KT, old="(a == SHEET) == (b == SHEET)", new="True", suites=K,
          rule="A: a key of the full window does not disturb one of Lite"),

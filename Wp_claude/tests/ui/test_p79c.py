@@ -224,4 +224,4 @@ def _():
 
 
 if __name__ == "__main__":
-    S.run()
+    sys.exit(S.run())

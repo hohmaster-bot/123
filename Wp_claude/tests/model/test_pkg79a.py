@@ -90,6 +90,16 @@ def _():
     return held, view(on(run(c, ("deactivate_item", {"iid": "sw"}))))
 
 
+@S.case("activation-small", "the same where the rounding shows it: hp 4, +5: off the hands 9/9, switched off and back 5/5",
+        ((9, 9), (5, 5)))
+def _():
+    c = hero(items=(sword(hp=4, enchant=5, activation_day=1),), weapons=mastery(*PICKS))
+    c = run(c, ("activate_item", {"iid": "sw"}), ("set_item_hp", {"iid": "sw", "value": 10}))
+    c = off(c)
+    held = view(c)
+    return held, view(on(run(c, ("deactivate_item", {"iid": "sw"}))))
+
+
 @S.case("shield", "a shield stays as it was: with a record it gets the Contact picks, held or not", ((12, 12), (12, 12)))
 def _():
     shield = Item("sh", "shield", kind=SHIELD, hands=1, in_hands=True, shield=1, hp=11)
