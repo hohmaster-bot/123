@@ -150,6 +150,8 @@ class ViewDialog(FormDialog):
                 changed[key] = v if v is not None else {} if key in ("usage", "use_cost") else []
         if changed and all(r.ok for r in self.results):
             self.results.append(self.session.catalog_command(self.kind, "catalog_edit_entry", eid=self.oid, **changed))
+        if self.kind == "weapon_groups" and all(r.ok for r in self.results):
+            self.results.extend(cr.refresh_group(self.session, self.oid))
         return next((r for r in self.results if not r.ok), None)
 
 

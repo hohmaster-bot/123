@@ -19,6 +19,7 @@ from wp.core import bonuses as bo
 from wp.model import attack_view as av
 from wp.model import derived_view as dv
 from wp.model import items as itm
+from wp.model import mastery as mst
 from wp.model import records as rec
 
 UNARMED_TAG = "unarmed"
@@ -26,6 +27,7 @@ NO_MATCH = "no_matching_weapon"
 FEAT_MISSING = "feat_missing"
 NO_REACTIONS = "not_enough_reactions"     # package 22 A2
 UNARMED_NOT_POSSIBLE = "unarmed_not_possible"
+GROUP_LEVEL = "group_level_"              # + the level needed (package 79b): a maneuver of a group / style
 NO_RECORD = "no_attack_record"
 
 
@@ -110,7 +112,10 @@ def view_one(ch, m):
         from wp.commands import reaction_cmds
         if reaction_cmds.reactions_current(ch) < m.cost_reactions:
             reasons.append(NO_REACTIONS)
-    ok = bool(entries) and FEAT_MISSING not in reasons and NO_REACTIONS not in reasons
+    low = bool(m.required_group) and mst.level(ch, m.required_group) < m.required_level
+    if low:
+        reasons.append(GROUP_LEVEL + str(m.required_level))
+    ok = bool(entries) and FEAT_MISSING not in reasons and NO_REACTIONS not in reasons and not low
     return ManeuverView(mid=m.mid, name=m.name, available=ok, weapons=tuple(entries), reasons=tuple(reasons),
                         cost=(m.cost_actions, m.cost_balance, m.cost_spirit), favorite=m.favorite,
                         condition_tag=m.condition_tag,

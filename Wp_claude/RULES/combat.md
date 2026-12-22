@@ -114,6 +114,13 @@
   description and plays the rest by hand. The extra dict and the tags are the only stubs. Not built on purpose:
   automatic spending of actions / balance / spirit, stance restrictions, custom counters (like "Spark"), target
   conditions, start-of-round triggers, weapon property overrides.
+- A style or an own weapon group made in the program [OWNER, package 79b: "a style with grades IS a weapon group"]:
+  an entry of weapon_groups, a style only carries the word "style". Trained like any group: the same prices, levels and
+  bonuses, nothing new in the numbers. The entry can carry maneuvers (each with the level from which it works; name,
+  text, to hit, damage, actions, balance, spirit, reactions, effects), stances (as stance feats) and resources (pools).
+  The group on the sheet brings them: a maneuver fits the weapons of the group (and an unarmed strike if so marked),
+  below its level it is unavailable ("needs: <level>"); the group taken off = they go. They are edited in the group,
+  not one by one on the sheet (the favorite mark and notes stay the player's). Costs stay a record, as above.
 - Attack list [OWNER, package 10, closes Q37]: shows what is in the hands plus unarmed combat (all_attacks); the full
   list with unavailable records greyed out stays available (all_records). A "what is worn" tab with item pictures is
   an idea only (ROADMAP).

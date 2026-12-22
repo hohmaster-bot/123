@@ -4,6 +4,7 @@ ways a weapon can be used, the named weapon ("named:<iid>") and the free bonus s
 A node = WeaponEntry. A way of a weapon = one of its groups, or its named node when that is on the sheet.
 """
 from wp.core import weapons as wpn
+from wp.model import group_sources as gs
 from wp.model import items as itm
 from wp.model.character import WeaponEntry
 
@@ -66,12 +67,14 @@ def stored_title(ch, wid):
 
 
 def node_from_entry(entry):
-    """A level 0 node from a catalog entry of a weapon group."""
+    """A level 0 node from a catalog entry of a weapon group, with what it brings (package 79b)."""
+    maneuvers, stances, pools = gs.from_entry(entry)
     return WeaponEntry(wpn.Weapon(name=str(entry["id"]), scale=int(entry.get("scale", 1)),
                                   difficulty=int(entry.get("difficulty", 1)),
                                   parents=tuple(str(p) for p in entry.get("parents", ()) or ()),
                                   basic=bool(entry.get("basic", False))),
-                       title=str(entry.get("name", "")))
+                       title=str(entry.get("name", "")), style=bool(entry.get("style", False)),
+                       maneuvers=maneuvers, stances=stances, pools=pools)
 
 
 def slots(weapon_level):

@@ -6,12 +6,15 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QLabel, QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
 
+from wp.app import create as cr
 from wp.app import mastery_data as md
 from wp.ui import components as cp
 from wp.ui.dialogs import _Base
 from wp.ui.flow_layout import fill_width, fit_columns
+from wp.ui.group_boxes import ManeuverForm
 
-COLS = ("name", "level", "price", "bonuses")
+COLS = ("name", "level", "price", "bonuses", "maneuver")
+BONUSES = COLS.index("bonuses")
 
 
 class MasteryPanel(QWidget):
@@ -36,23 +39,49 @@ class MasteryPanel(QWidget):
         self.setVisible(bool(self.rows))                   # package 79: no weapon group on the sheet = no empty table
         self.table.setHorizontalHeaderLabels([tr("mastery.col." + c) for c in COLS])
         self.table.setRowCount(len(self.rows))
-        self.buttons = {}
+        self.buttons, self.add_buttons = {}, {}
         for i, (wid, name, _level, level_text, price, free, opened) in enumerate(self.rows):
-            for c, text in enumerate((name, level_text, "" if price is None else price, "")):
+            for c, text in enumerate((name, level_text, "" if price is None else price, "", "")):
                 it = QTableWidgetItem(str(text))
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)
                 self.table.setItem(i, c, it)
+            self.table.removeCellWidget(i, BONUSES)
             self.table.removeCellWidget(i, len(COLS) - 1)
+            if md.entry(session, wid) is not None:          # package 79b: a group of the catalog can be given maneuvers
+                add = cp.by_key(QPushButton(tr("mastery.add_maneuver")), "add")
+                add.setToolTip(tr("mastery.add_maneuver_tip"))
+                add.clicked.connect(lambda _=False, w=wid: self.add_maneuver(w))
+                self.table.setCellWidget(i, len(COLS) - 1, add)
+                self.add_buttons[wid] = add
             if opened:
                 b = cp.by_key(QPushButton(tr("mastery.button", n=free)), "choose")
                 b.setToolTip(tr("mastery.button_tip"))
                 b.clicked.connect(lambda _=False, w=wid: self.open_bonuses(w))
-                self.table.setCellWidget(i, len(COLS) - 1, b)
+                self.table.setCellWidget(i, BONUSES, b)
                 self.buttons[wid] = b
         fit_columns(self.table)
         fill_width(self.table)
         height = self.table.horizontalHeader().sizeHint().height() + self.table.frameWidth() + self.table.frameWidth()
         self.table.setFixedHeight(height + sum(self.table.rowHeight(i) for i in range(len(self.rows))))
+
+    def add_maneuver(self, wid):
+        """The small maneuver form; what it gives goes into the group (catalog entry and sheet)."""
+        win = self.page.block.win
+        if win is None:
+            return None
+
+        def done(row):
+            results = cr.add_to_group(win.session, wid, "granted_maneuvers", row)
+            bad = next((r for r in results if not r.ok), None)
+            if bad is not None:
+                win.refusal(bad)
+                return False
+            return True
+        dlg = ManeuverForm(win, {}, done, win.tr("mastery.add_maneuver"))
+        win.group_dialog = dlg
+        if not win.quiet:
+            dlg.open()
+        return dlg
 
     def open_bonuses(self, wid):
         win = self.page.block.win

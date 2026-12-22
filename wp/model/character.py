@@ -24,6 +24,7 @@ from wp.model.class_types import ClassInfo, ClassNumber, Metamagic, Qualificatio
 from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
 from wp.model.training_taken import TrainingTaken
+from wp.model.maneuver_records import GroupStance, Maneuver, Usage, WeaponEntry
 from wp.model.notebook import Court, Drive, Lens, Quest, Quirk, Story
 from wp.model.rule_set import Mechanics
 from wp.model.template import Template
@@ -59,16 +60,6 @@ WEAPON = "weapon"
 SHIELD = "shield"
 MISC = "misc"
 AMMO = "ammo"
-
-
-@dataclass(frozen=True)
-class Usage:
-    """Charges and cooldown of a usable thing (item, feat, attack record, maneuver; gear.md, package 14 B)."""
-    charges_max: int = 0
-    charges_current: int = 0
-    recharge: str = "manual"           # short_rest / long_rest / combat_start / manual
-    cooldown_rounds: int = 0           # spending starts this cooldown
-    cooldown_current: int = 0          # rounds left; the tick lowers it by 1
 
 
 @dataclass(frozen=True)
@@ -188,34 +179,6 @@ class AttackRecord:
 
 
 @dataclass(frozen=True)
-class Maneuver:
-    """Character-level maneuver (combat.md "Maneuver list", package 12 B). Costs are RECORD ONLY:
-    nothing is spent automatically. extra keeps unknown future keys on save/load, never read."""
-    mid: str                           # stable id (made from the name)
-    name: str
-    description: str = ""
-    required_tags: Tuple[str, ...] = ()   # weapon group ids, weapon kind ids, the special tag "unarmed"
-    tag_mode: str = "any"              # "any" (default) / "all"
-    to_hit: int = 0                    # added to the weapon's main attack, this maneuver only
-    damage: int = 0
-    effects: Tuple[Effect, ...] = ()   # typed effects on this maneuver's attack only
-    cost_actions: int = 0
-    cost_balance: int = 0
-    cost_spirit: int = 0
-    cost_reactions: int = 0            # record + availability check (package 22 A2)
-    required_feat: str = ""            # feat id; unavailable unless the feat is owned
-    condition_tag: str = "none"        # display only
-    favorite: bool = False
-    source: str = ""                   # free label: style / class / feat
-    notes: str = ""
-    extra: Dict[str, Any] = field(default_factory=dict)
-    usage: Optional[Usage] = None      # charges and cooldown (package 14 B)
-
-    def __post_init__(self):
-        freeze_fields(self, ("extra",))
-
-
-@dataclass(frozen=True)
 class RulesSettings:
     """Rule switches as DATA (RULES/resources.md "Rule switches", package 14 G). Every NEW rule constant or
     switch goes here instead of code (owner goal: full control over bonuses and rules through settings)."""
@@ -239,14 +202,6 @@ class RulesSettings:
 
     def __post_init__(self):
         freeze_fields(self, ("constants",))
-
-
-@dataclass(frozen=True)
-class WeaponEntry:
-    """Weapon proficiency node. weapon.name is the STABLE ID (parents use ids)."""
-    weapon: Weapon
-    title: str = ""                    # display name
-    picks: Tuple[Pick, ...] = ()
 
 
 @dataclass(frozen=True)

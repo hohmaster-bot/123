@@ -41,7 +41,8 @@ def carrier_ref(pool):
     return (kind, carrier, grant) if sep and kind in CARRIERS else None
 
 
-CARRIERS = {"item": ("items", "iid"), "feat": ("feats", "fid"), "status": ("statuses", "sid")}
+CARRIERS = {"item": ("items", "iid"), "feat": ("feats", "fid"), "status": ("statuses", "sid"),
+            "group": ("weapons", "gid")}                     # package 79b: a weapon group / style
 
 
 def giver(ch, pool):
@@ -58,7 +59,7 @@ def origin(ch, pool):
     from wp.model import source_names as sn
     ref = carrier_ref(pool)
     if ref:
-        return sn.record(ch, ref[1]) or ("", "")
+        return sn.record(ch, sn.GROUP + ":" + ref[1] if ref[0] == sn.GROUP else ref[1]) or ("", "")
     if not pool.source:
         return "", ""
     f = giver(ch, pool)

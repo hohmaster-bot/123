@@ -217,7 +217,7 @@
   ],
   "weapon_groups": [
    {"name": "style", "type": "bool"},
-   {"name": "maneuvers", "type": "list"},
+   {"name": "granted_maneuvers", "type": "list"},
    {"name": "stances", "type": "list"},
    {"name": "pools", "type": "list"},
    {"name": "name_en", "type": "str"},

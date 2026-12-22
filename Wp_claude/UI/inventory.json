@@ -6781,9 +6781,21 @@
    "note": ""
   },
   {
+   "id": "tab:training/MasteryPanel.add_buttons.contact",
+   "area": "tab:training",
+   "label": "Приём к группе...",
+   "kind": "button",
+   "owner": "MasteryPanel",
+   "file": "wp/ui/mastery_panel.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:training/MasteryPanel.table",
    "area": "tab:training",
-   "label": "Группа или оружие, Уровень, Следующая ступень, Бонусы",
+   "label": "Группа или оружие, Уровень, Следующая ступень, Бонусы, Приём",
    "kind": "table",
    "owner": "MasteryPanel",
    "file": "wp/ui/mastery_panel.py",
@@ -9311,6 +9323,162 @@
    "target": "tabs",
    "duplicate": "",
    "note": ""
+  },
+  {
+   "id": "window:ManeuverForm/EffectsBox.button",
+   "area": "window:ManeuverForm",
+   "label": "Настроить эффекты...",
+   "kind": "button",
+   "owner": "EffectsBox",
+   "file": "wp/ui/create_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.button[ОК]",
+   "area": "window:ManeuverForm",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.button[Отмена]",
+   "area": "window:ManeuverForm",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.level",
+   "area": "window:ManeuverForm",
+   "label": "Работает с уровня",
+   "kind": "list",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.name",
+   "area": "window:ManeuverForm",
+   "label": "Название",
+   "kind": "text",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.numbers.cost_actions",
+   "area": "window:ManeuverForm",
+   "label": "Действия",
+   "kind": "number",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.numbers.cost_balance",
+   "area": "window:ManeuverForm",
+   "label": "Баланс",
+   "kind": "number",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.numbers.cost_reactions",
+   "area": "window:ManeuverForm",
+   "label": "Реакции",
+   "kind": "number",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.numbers.cost_spirit",
+   "area": "window:ManeuverForm",
+   "label": "Дух",
+   "kind": "number",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.numbers.damage",
+   "area": "window:ManeuverForm",
+   "label": "К урону",
+   "kind": "number",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.numbers.to_hit",
+   "area": "window:ManeuverForm",
+   "label": "К атаке",
+   "kind": "number",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.text",
+   "area": "window:ManeuverForm",
+   "label": "Описание",
+   "kind": "text",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.unarmed",
+   "area": "window:ManeuverForm",
+   "label": "Годится и для удара без оружия",
+   "kind": "check",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
   },
   {
    "id": "window:MasteryEdit/MasteryEdit.basics",
@@ -12289,6 +12457,66 @@
    "note": "Одно окно для любого числа листа"
   },
   {
+   "id": "window:StanceForm/EffectsBox.button",
+   "area": "window:StanceForm",
+   "label": "Настроить эффекты...",
+   "kind": "button",
+   "owner": "EffectsBox",
+   "file": "wp/ui/create_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:StanceForm/StanceForm.button[ОК]",
+   "area": "window:StanceForm",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "StanceForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:StanceForm/StanceForm.button[Отмена]",
+   "area": "window:StanceForm",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "StanceForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:StanceForm/StanceForm.name",
+   "area": "window:StanceForm",
+   "label": "Название",
+   "kind": "text",
+   "owner": "StanceForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:StanceForm/StanceForm.text",
+   "area": "window:StanceForm",
+   "label": "Описание",
+   "kind": "text",
+   "owner": "StanceForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:StatusAddDialog/EffectRow.btype",
    "area": "window:StatusAddDialog",
    "label": "без типа / алхимический / доспех",
@@ -12637,12 +12865,108 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:ViewDialog:catalog:*/ManeuversBox.add_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Добавить приём",
+   "kind": "button",
+   "owner": "ManeuversBox",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ManeuversBox.change_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "ManeuversBox",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ManeuversBox.list",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "",
+   "kind": "table",
+   "owner": "ManeuversBox",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/ManeuversBox.remove_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Убрать",
+   "kind": "button",
+   "owner": "ManeuversBox",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ViewDialog:catalog:*/Section.button",
    "area": "window:ViewDialog:catalog:*",
    "label": "Главное",
    "kind": "button",
    "owner": "Section",
    "file": "wp/ui/create_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StancesBox.add_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Добавить стойку",
+   "kind": "button",
+   "owner": "StancesBox",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StancesBox.change_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "StancesBox",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StancesBox.list",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "",
+   "kind": "table",
+   "owner": "StancesBox",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StancesBox.remove_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Убрать",
+   "kind": "button",
+   "owner": "StancesBox",
+   "file": "wp/ui/group_boxes.py",
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
@@ -14192,6 +14516,15 @@
    "note": "Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69)"
   },
   {
+   "id": "set_group_grants",
+   "files": [
+    "wp/app/create.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
+  },
+  {
    "id": "set_held_by",
    "files": [
     "wp/ui/tab_pages2.py"
@@ -14763,6 +15096,7 @@
   "window:ItemCard",
   "window:LayoutEditor",
   "window:LongCodeDialog",
+  "window:ManeuverForm",
   "window:MasteryEdit",
   "window:NewCharacter",
   "window:NotesDialog",
@@ -14798,6 +15132,7 @@
   "window:ShortRestDialog",
   "window:SizeDialog",
   "window:SourcesDialog",
+  "window:StanceForm",
   "window:StatusAddDialog",
   "window:ThemeEditor",
   "window:ViewDialog:catalog:*"

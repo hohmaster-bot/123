@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3111)
+## Лишние ключи (нигде не нужны) (3150)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -534,16 +534,37 @@
 - `create.group.status`
 - `create.group.style`
 - `create.group_here`
+- `create.maneuver.add`
+- `create.maneuver.at_once`
+- `create.maneuver.cost_actions`
+- `create.maneuver.cost_balance`
+- `create.maneuver.cost_reactions`
+- `create.maneuver.cost_spirit`
+- `create.maneuver.damage`
+- `create.maneuver.from`
+- `create.maneuver.level`
+- `create.maneuver.title`
+- `create.maneuver.to_hit`
+- `create.maneuver.unarmed`
+- `create.maneuvers`
 - `create.own_name`
 - `create.pattern`
 - `create.pattern_ok`
 - `create.pattern_pick`
+- `create.row.change`
+- `create.row.effects`
+- `create.row.name`
+- `create.row.remove`
+- `create.row.text`
 - `create.save`
 - `create.section.all`
 - `create.section.effects`
 - `create.section.extra`
 - `create.section.main`
 - `create.section.use`
+- `create.stance.add`
+- `create.stance.title`
+- `create.stances`
 - `create.take`
 - `create.title`
 - `create.type.ability`
@@ -1370,6 +1391,7 @@
 - `journal.cmd.set_drive_quest`
 - `journal.cmd.set_favorite`
 - `journal.cmd.set_food`
+- `journal.cmd.set_group_grants`
 - `journal.cmd.set_held_by`
 - `journal.cmd.set_held_kept`
 - `journal.cmd.set_hp_roll`
@@ -1804,10 +1826,24 @@
 - `load.of`
 - `load.overload`
 - `maneuver.reason.feat_missing`
+- `maneuver.reason.group_level_1`
+- `maneuver.reason.group_level_10`
+- `maneuver.reason.group_level_11`
+- `maneuver.reason.group_level_12`
+- `maneuver.reason.group_level_2`
+- `maneuver.reason.group_level_3`
+- `maneuver.reason.group_level_4`
+- `maneuver.reason.group_level_5`
+- `maneuver.reason.group_level_6`
+- `maneuver.reason.group_level_7`
+- `maneuver.reason.group_level_8`
+- `maneuver.reason.group_level_9`
 - `maneuver.reason.no_attack_record`
 - `maneuver.reason.no_matching_weapon`
 - `maneuver.reason.not_enough_reactions`
 - `maneuver.reason.unarmed_not_possible`
+- `mastery.add_maneuver`
+- `mastery.add_maneuver_tip`
 - `mastery.bonus.attack_1`
 - `mastery.bonus.balance_regen_1`
 - `mastery.bonus.crit_1`
@@ -1828,6 +1864,7 @@
 - `mastery.button_tip`
 - `mastery.col.bonuses`
 - `mastery.col.level`
+- `mastery.col.maneuver`
 - `mastery.col.name`
 - `mastery.col.price`
 - `mastery.dialog`
@@ -1859,6 +1896,7 @@
 - `mastery.note.restore_balance`
 - `mastery.remind_pick`
 - `mastery.slot`
+- `mastery.style`
 - `mastery.title`
 - `mastery.unknown_group`
 - `mastery.untrained`
@@ -2428,6 +2466,7 @@
 - `sources.read_only_number`
 - `sources.record.class`
 - `sources.record.feat`
+- `sources.record.group`
 - `sources.record.injury`
 - `sources.record.item`
 - `sources.record.manual`

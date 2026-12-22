@@ -36,7 +36,7 @@ def _rows(ch):
     """Every attack of now (Given) in the order of the sheet."""
     for kind, (coll, key) in CARRIERS.items():
         for x in getattr(ch, coll):
-            if x.natural_attacks and _acts(kind, x):
+            if getattr(x, "natural_attacks", ()) and _acts(kind, x):     # a weapon group gives none
                 for a in x.natural_attacks:
                     yield Given("%s%s:%s:%s" % (PREFIX, kind, getattr(x, key), a.nid), coll, getattr(x, key), x, a)
 

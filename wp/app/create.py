@@ -150,6 +150,23 @@ def take(session, kind, eid, sub=""):
     return session.dispatch(ui_data.take_command(kind, "add"), **p)
 
 
+def refresh_group(session, gid):
+    """Package 79b: a group on the sheet brings what its catalog entry says now; () when it is not on the sheet."""
+    ch = session.character
+    if ch is None or not any(e.gid == gid for e in ch.weapons):
+        return ()
+    return (session.dispatch("set_group_grants", wid=gid, entry=_entry(session, "weapon_groups", gid)),)
+
+
+def add_to_group(session, gid, field, row):
+    """Package 79b, "add a maneuver to the group": the row goes into the catalog entry (the player's own copy of a shipped
+    one) and the sheet follows. The results, the first refused one ends the work."""
+    entry = _entry(session, "weapon_groups", gid) or {}
+    rows = list(entry.get(field, ())) + [row]
+    r = session.catalog_command("weapon_groups", "catalog_edit_entry", eid=gid, **{field: rows})
+    return (r,) + (refresh_group(session, gid) if r.ok else ())
+
+
 def can_take(session, view):
     from wp.catalog import schema
     return session.character is not None and VIEWS[view]["kind"] in schema.TAKE

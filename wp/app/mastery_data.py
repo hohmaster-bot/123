@@ -130,6 +130,8 @@ def rows(session):
         name = group_name(session, wid, lang)
         if mst.is_named(wid):
             name = i18n.t("mastery.named", lang, name=name)
+        elif e.style:                                          # package 79b: only the word shown
+            name = i18n.t("mastery.style", lang, name=name)
         level = mst.level(ch, wid)
         out.append((wid, name, level, level_text(level, lang), next_price(session, wid),
                     len(mst.free_slots(ch, wid)), len(mst.slots(level))))

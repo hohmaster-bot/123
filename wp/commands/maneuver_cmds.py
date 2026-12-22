@@ -15,7 +15,8 @@ from wp.model.character import Maneuver
 TAG_MODES = ("any", "all")
 TAGS = ("none", "combat_only", "out_of_combat_only")
 _TUPLES = ("required_tags", "effects")
-_FIELDS = tuple(f.name for f in dataclasses.fields(Maneuver) if f.name != "mid")
+_FIELDS = tuple(f.name for f in dataclasses.fields(Maneuver)
+                if f.name not in ("mid", "required_group", "required_level"))     # set by the group only
 
 
 def _check(m):
@@ -48,6 +49,14 @@ def _clean(fields):
     return out
 
 
+def _own(ch, m):
+    """Package 79b: a maneuver of a weapon group / style comes and goes with it."""
+    if m.required_group:
+        e = next((x for x in ch.weapons if x.gid == m.required_group), None)
+        name = (e.title if e is not None else "") or m.required_group
+        raise CommandError("%s comes from the group %s" % (m.name, name), "from_group", values=(m.name, name))
+
+
 @command
 def add_maneuver(ch, name="", **fields):
     """New maneuver; the id is made from the name (D7)."""
@@ -65,7 +74,10 @@ def _find(ch, mid):
 
 @command
 def edit_maneuver(ch, mid="", **fields):
-    """Set any field of a maneuver (not its id)."""
+    """Set any field of a maneuver (not its id). Of a maneuver a group brings only what is the player's (favorite,
+    notes, charges): the rest is written in the group."""
+    if set(fields) - {"favorite", "notes", "usage"}:
+        _own(ch, _find(ch, mid))
     m = _check(replace(_find(ch, mid), **_clean(fields)))
     return commit(replace(ch, maneuvers=tuple(m if x.mid == mid else x for x in ch.maneuvers)), "edit_maneuver",
                   "maneuver %s: %s" % (m.name, ", ".join(sorted(fields)) or "no change"))
@@ -74,5 +86,6 @@ def edit_maneuver(ch, mid="", **fields):
 @command
 def remove_maneuver(ch, mid=""):
     m = _find(ch, mid)
+    _own(ch, m)
     return commit(replace(ch, maneuvers=tuple(x for x in ch.maneuvers if x.mid != mid)), "remove_maneuver",
                   "maneuver %s removed" % m.name)

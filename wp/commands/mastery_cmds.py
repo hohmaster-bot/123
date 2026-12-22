@@ -118,6 +118,23 @@ def remove_mastery(ch, wid=""):
 
 
 @command
+def set_group_grants(ch, wid="", entry=None):
+    """Package 79b: the group was edited in the player's catalog ("add a maneuver to the group"): what the node brings,
+    its name and the word "style" are read again; grades, picks and prices stay."""
+    n = mst.node(ch, wid)
+    if n is None or not isinstance(entry, dict) or entry.get("id") != wid:
+        _refuse(wid)
+    try:
+        fresh = mst.node_from_entry(entry)
+    except (TypeError, ValueError, KeyError, OverflowError) as e:
+        raise CommandError("bad entry %s: %s" % (wid, e), "bad_entry", values=(wid,))
+    new = replace(n, title=fresh.title or n.title, style=fresh.style, maneuvers=fresh.maneuvers,
+                  stances=fresh.stances, pools=fresh.pools)
+    return commit(replace(ch, weapons=tuple(new if e.weapon.name == wid else e for e in ch.weapons)),
+                  "set_group_grants", "%s: what it brings" % wid, {"name": new.title or wid})
+
+
+@command
 def set_mastery_pick(ch, wid="", slot=0, bonus=""):
     """The bonus of one open slot (free: the grade was paid); "" clears it."""
     n = mst.node(ch, wid)

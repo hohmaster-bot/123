@@ -75,8 +75,13 @@ def set_base_speed(ch, feet=None):
 @command
 def remove_feat(ch, fid=""):
     """Remove a feat from the sheet; its effects go with it. No training refund (the rules give none)."""
-    if not any(f.fid == fid for f in ch.feats):
+    feat = next((f for f in ch.feats if f.fid == fid), None)
+    if feat is None:
         raise CommandError("no feat %r on the sheet" % (fid,), "no_feat_sheet", values=(fid,))
+    if feat.source.startswith("group:"):                  # package 79b: a stance of a weapon group / style
+        gid = feat.source.partition(":")[-1]
+        name = next((e.title for e in ch.weapons if e.gid == gid), "") or gid
+        raise CommandError("%s comes from the group %s" % (feat.title, name), "from_group", values=(feat.title, name))
     stance = None if ch.active_stance == fid else ch.active_stance       # removing the active stance clears it
     return commit(replace(ch, feats=tuple(f for f in ch.feats if f.fid != fid), active_stance=stance),
                   "remove_feat", "feat %s removed" % fid)

@@ -40,7 +40,7 @@ KIND = {
     "edit": ("edit_sheet", "edit_ability", "edit_rules", "add_entry", "edit_entry", "remove_entry", "effect_add",
              "effect_change", "effect_remove", "catalog_add", "pack_add", "set_race_name", "remove_taken",
              "set_character_name",
-             "set_mastery", "remove_mastery", "set_mastery_pick", "set_weapon_use"),
+             "set_mastery", "remove_mastery", "set_mastery_pick", "set_weapon_use", "set_group_grants"),
     "notebook": ("add_note", "change_lens", "set_drive_level", "burn_quirk"),
     "note": ("journal_note",),
     "template": ("add_template", "remove_template"),

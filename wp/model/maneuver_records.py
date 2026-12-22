@@ -1,0 +1,73 @@
+"""The records of maneuvers and weapon groups on the sheet (parts of wp/model/character.py, which re-exports them)."""
+from dataclasses import dataclass, field
+from typing import Any, Dict, Optional, Tuple
+
+from wp.core.effects import Effect
+from wp.core.frozen import freeze_fields
+from wp.core.resource_types import PoolGrant
+from wp.core.weapons import Pick, Weapon
+
+
+@dataclass(frozen=True)
+class Usage:
+    """Charges and cooldown of a usable thing (item, feat, attack record, maneuver; gear.md, package 14 B)."""
+    charges_max: int = 0
+    charges_current: int = 0
+    recharge: str = "manual"           # short_rest / long_rest / combat_start / manual
+    cooldown_rounds: int = 0           # spending starts this cooldown
+    cooldown_current: int = 0          # rounds left; the tick lowers it by 1
+
+
+@dataclass(frozen=True)
+class Maneuver:
+    """Character-level maneuver (combat.md "Maneuver list", package 12 B). Costs are RECORD ONLY:
+    nothing is spent automatically. extra keeps unknown future keys on save/load, never read."""
+    mid: str                           # stable id (made from the name)
+    name: str
+    description: str = ""
+    required_tags: Tuple[str, ...] = ()   # weapon group ids, weapon kind ids, the special tag "unarmed"
+    tag_mode: str = "any"              # "any" (default) / "all"
+    to_hit: int = 0                    # added to the weapon's main attack, this maneuver only
+    damage: int = 0
+    effects: Tuple[Effect, ...] = ()   # typed effects on this maneuver's attack only
+    cost_actions: int = 0
+    cost_balance: int = 0
+    cost_spirit: int = 0
+    cost_reactions: int = 0            # record + availability check (package 22 A2)
+    required_feat: str = ""            # feat id; unavailable unless the feat is owned
+    condition_tag: str = "none"        # display only
+    favorite: bool = False
+    source: str = ""                   # free label: style / class / feat
+    notes: str = ""
+    extra: Dict[str, Any] = field(default_factory=dict)
+    usage: Optional[Usage] = None      # charges and cooldown (package 14 B)
+    required_group: str = ""           # package 79b: a maneuver a weapon group / style brings (model/group_sources.py)
+    required_level: int = 0            # the level of that group from which it works; 0 = at once
+
+    def __post_init__(self):
+        freeze_fields(self, ("extra",))
+
+
+@dataclass(frozen=True)
+class GroupStance:
+    """A stance a weapon group / style brings (package 79b): on the sheet it is a stance feat."""
+    fid: str
+    title: str = ""
+    text: str = ""
+    effects: Tuple[Effect, ...] = ()
+
+
+@dataclass(frozen=True)
+class WeaponEntry:
+    """Weapon proficiency node. weapon.name is the STABLE ID (parents use ids)."""
+    weapon: Weapon
+    title: str = ""                    # display name
+    picks: Tuple[Pick, ...] = ()
+    style: bool = False                # package 79b: a combat style (only the word shown; RULES/combat.md)
+    maneuvers: Tuple[Maneuver, ...] = ()        # what the group brings (its catalog entry, copied when taken)
+    stances: Tuple[GroupStance, ...] = ()
+    pools: Tuple[PoolGrant, ...] = ()
+
+    @property
+    def gid(self):
+        return self.weapon.name

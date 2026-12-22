@@ -11,7 +11,8 @@ finesse_feats(ch) -> the names of the feats carrying the Finesse flag (GP42: CMB
 No Qt here; nothing is computed, only named.
 """
 RACE, CLASS, FEAT = "race", "class", "feat"
-KINDS = ("status", RACE, CLASS, FEAT, "item", "injury", "quirk", "template", "training", "mechanics", "manual")
+KINDS = ("status", RACE, CLASS, FEAT, "item", "injury", "quirk", "template", "training", "mechanics", "manual", "group")
+GROUP = "group"                            # package 79b: a stance or a resource of a weapon group / style
 TRAINING, MECHANICS, MANUAL = "training:", "mechanics:", "source:"
 
 
@@ -21,6 +22,8 @@ def feat_kind(f):
         return RACE
     if src.startswith(CLASS + ":"):
         return CLASS
+    if src.startswith(GROUP + ":"):
+        return GROUP
     return FEAT
 
 
@@ -37,6 +40,10 @@ def record(ch, src):
         tid = src[len(TRAINING):]
         t = next((x for x in ch.trainings if x.tid == tid), None)
         return ((t.name if t is not None and t.name else tid), "training")
+    if src.startswith(GROUP + ":"):            # the node of a group carries its resources ("group:<gid>:<pool>")
+        gid = src.split(":")[1]
+        e = next((x for x in ch.weapons if x.gid == gid), None)
+        return ((e.title or gid) if e is not None else gid), GROUP
     if src.startswith(MECHANICS):
         return (ch.mechanics.name or src[len(MECHANICS):], "mechanics")
     for s in ch.statuses:
