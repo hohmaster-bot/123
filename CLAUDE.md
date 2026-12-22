@@ -6,11 +6,15 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 79: radial menus («Круговое меню»: hold a key, a wheel of equal sectors round the mouse; data per character,
-`wp/app/radial.py`, `wp/ui/radial_window.py`, `hold_keys.py`, NO keyboard hook; `menu:<id>` in the one key table; ARCH/settings.md),
-four quick cell kinds (page, attack, maneuver, stance), big tabs take a small window by themselves (`wp/ui/big_tabs.py`), owner
-answers Q522-Q524. Before it 78: weapon mastery (-4 or nothing, `wp/model/mastery.py`), items shared by code (RULES/gear.md "Item
-codes"), the characters window, licenses (`wp/legal/`). Never say «кольцо» about the menu.
+Last package: 79b: «Создать...» (a chooser, a form per type: `wp/app/create.py`, `wp/ui/create_dialog.py`), own styles = weapon
+groups (`wp/model/group_sources.py`), the catalog list by kind, small icons (`wp/app/icons.py`; game-icons CC BY 3.0 in
+`wp/legal/`), copying rolls for Roll20 (`wp/app/roll_text.py`, `wp/ui/roll_copy.py`; in combat copying an attack IS the
+attack, out of combat only a copy), iteration +0 / -5 / -10 / -20 and the last stays (`wp/model/iterative.py`), a free
+attack on a reaction square. Before it 79: radial menus («Круговое меню», data per character, `wp/app/radial.py`,
+`wp/ui/radial_window.py`, `hold_keys.py`, NO keyboard hook; `menu:<id>` in the one key table; ARCH/settings.md), big tabs
+take a small window by themselves (`wp/ui/big_tabs.py`). Before it 78: weapon mastery (-4 or nothing,
+`wp/model/mastery.py`), items shared by code (RULES/gear.md "Item codes"), the characters window, licenses (`wp/legal/`).
+Never say «кольцо» about the menu.
 Before it 77: the FINAL CHECK. Every requirement with its state: `Wp_claude/tests/CHECK77_MATRIX.md`; the player who
 uses everything through the window: `CHECK77_PLAY.md` (scripts tests/walkthrough/p77_*.py, live keys tests/live/live_keys.py). A natural
 attack is configured like a weapon attack (RULES/combat.md "Natural attacks"); the keys of the cells are Ctrl+Shift+digit (Ctrl+Alt =
@@ -25,8 +29,8 @@ v1.0. The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where th
 `UI/DESIGN_DECISIONS_2026-12-22b.md`, `_2026-12-22.md`, `_2026-12-21b.md`, `_2026-12-21.md`, `_2026-12-17b.md`, `_2026-12-17.md`, `_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 and 4 done; a block is placed by
 layout_spec.json and measures itself. Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
 control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
-tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE79_REPORT.md`. Next: the owner tries the menus, then the icons (DESIGN_SYSTEM 10.6); stage 3
-(component gallery) is not started on its own; open: Q495, Q525, Q526. Update this block every package.
+tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE79B_REPORT.md`. Next: the owner tries copying into Roll20 and the new forms; stage 3
+(component gallery) is not started on its own; open: Q495, Q525-Q530. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.
