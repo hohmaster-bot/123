@@ -20,6 +20,7 @@ from wp.ui.form_dialog import open_form
 NL = "\n"
 FIXED = {"bab": "attack.line.bab", "size": "attack.line.size", "qualification": "attack.line.qualification",
          "pain": "attack.line.pain", "iterative": "attack.line.iterative",
+         "two-weapon": "attack.line.twf",
          "pain: race bonus": "attack.line.pain_race", "damage stat: none": "attack.line.no_stat"}
 
 
@@ -135,7 +136,7 @@ class AttackList(QWidget):
         for r in self.rows:
             line = FlowLayout()            # package 67: a long attack wraps, its button is never cut
             self.box.addLayout(line)       # before its widgets: they count in the height at once (package 76)
-            if r["kind"] == "attack":
+            if r["kind"] in ("attack", "off"):
                 ws = self._attack(tr, r, line)
             else:
                 ws = self._maneuver(tr, r, line)
@@ -170,6 +171,15 @@ class AttackList(QWidget):
                 out["edit"] = cp.by_key(QPushButton(tr("attack.edit")), "change")
                 out["edit"].setToolTip(tr("attack.edit_tip", name=r["from"]))
                 out["edit"].clicked.connect(lambda _=False, form=r["form"], name=r["from"]: open_form(self.block.win, *form, title=name))
+        if r["kind"] == "off":             # the second attack of the same press (one action, one attack tag)
+            b.setEnabled(False)
+            b.setText(tr("attack.off_hand", name=attack_name(tr, r), hit=signed(r["to_hit"])))
+        if r["twf"] is not None:
+            out["twf"] = cp.kind(QPushButton(tr("attack.twf")), "segment")
+            out["twf"].setCheckable(True)
+            out["twf"].setChecked(r["twf"])
+            out["twf"].setToolTip(tr("attack.twf_tip"))
+            out["twf"].clicked.connect(lambda on, rid=r["id"]: self.block.run("set_twf", rid=rid, on=bool(on)))
         for w in out.values():
             line.addWidget(w)
         return out

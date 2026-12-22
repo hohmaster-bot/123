@@ -22,6 +22,7 @@ from wp.model import maneuver_view as mv
 from wp.model import natural
 from wp.model import records as rec
 from wp.model import sources as src
+from wp.model import twf
 
 UNARMED = rec.UNARMED
 SMALL = "small"
@@ -85,7 +86,21 @@ def attack_row(ch, a):
             "damage_lines": _lines(ch, a.damage_lines), "crit_hint": a.crit_hint,
             "from": natural.carrier_name(giver.carrier) if giver else "",
             "form": (giver.coll + "_natural", giver.cid) if giver else (),
+            "twf": bool(record.twf) if record is not None and twf.offered(ch, record) else None,   # package 77: None = not offered
             "cost": (record.cost_actions, record.cost_reactions) if record is not None else (0, 0)}
+
+
+def attack_rows(ch):
+    """The attacks; two weapons at once (RULES/combat.md "Two-weapon fighting"): the main one with its penalty, then the off hand."""
+    out = []
+    for a in av.all_attacks(ch):
+        row = attack_row(ch, a)
+        if row["twf"] and a.available:
+            pair = twf.combination(ch, a.record)
+            out += [attack_row(ch, pair.main), dict(attack_row(ch, pair.off), kind="off", twf=None)]
+        else:
+            out.append(row)
+    return tuple(out)
 
 
 def maneuver_row(ch, m):
@@ -101,7 +116,7 @@ def rows(session):
         return ()
     from wp.rules_data import rules as rd
     with rd.using(ch):
-        return (tuple(attack_row(ch, a) for a in av.all_attacks(ch))
+        return (attack_rows(ch)
                 + tuple(maneuver_row(ch, m) for m in mv.maneuver_view(ch)))
 
 

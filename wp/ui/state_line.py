@@ -118,4 +118,5 @@ class StateLine(QWidget):
             if c.objectName() != name:
                 c.setObjectName(name)
                 cp.repolish(c)
+            c.setMinimumHeight(max(c.LEAST, c.fontMetrics().height()))       # package 77: a large scale cut the line
             c.setToolTip(tip(tr, session, nid, text))

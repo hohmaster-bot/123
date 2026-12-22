@@ -163,12 +163,12 @@ def _():
             "spells" in ls.tabs(c), len(c["pools"]), len(h["pools"]))
 
 
-def _rows_of(it):
+def _rows_of(it, measure):
     """The lines of a wrapped text, counted here by itself (not by the code under test)."""
     rows = [""]
     for word in it["text"].split(" "):
         joined = (rows[-1] + " " + word).strip()
-        if MEASURE(joined, it["px"]) <= it["w"] or not rows[-1]:
+        if measure(joined, it["px"]) <= it["w"] or not rows[-1]:
             rows[-1] = joined
         else:
             rows.append(word)
@@ -179,14 +179,26 @@ def _rows_of(it):
         "every "
         "item is inside its block, two items of a block never overlap; the heavy names too", [])
 def _():
+    return cut(SOME, MEASURE)
+
+
+@S.case("wide-font", "package 77: the cells of the AC and of the parameters hold their words with a font 12 % wider (DejaVu Sans of Linux)", [])
+def _():
+    def wider(text, px):
+        return int(MEASURE(text, px) * 1.12)
+    out = [(cid, w, h, ls.plan(w, h, f, wider)) for cid, f in FACTS.items() for w, h in SIZES]
+    return cut(out, wider, ("ac", "params"))
+
+
+def cut(cases, measure, only=()):
     out = []
-    for cid, w, h, got in SOME:
+    for cid, w, h, got in cases:
         for bid, (x, y, bw, bh) in got["rects"].items():
-            its = ds_inner.items(bid, got, tr)
+            its = ds_inner.items(bid, got, tr) if not only or bid in only else []
             for it in its:
                 line = {14: 19, 12: 14, 13: 16}.get(it["px"], it["px"])
-                if it["text"] and (_rows_of(it) * line > it["h"] + 4 or max(
-                        MEASURE(t, it["px"]) for t in it["text"].split()) > it["w"] + 1):
+                if it["text"] and (_rows_of(it, measure) * line > it["h"] + 4 or max(
+                        measure(t, it["px"]) for t in it["text"].split()) > it["w"] + 1):
                     out.append((cid, w, bid, "cut", it["text"]))
                 if it["x"] < x or it["y"] < y or it["x"] + it["w"] > x + bw or it["y"] + it["h"] > y + bh:
                     out.append((cid, w, bid, "outside", it["text"] or it["kind"]))

@@ -20,6 +20,7 @@ def window_of(parent):
 
 class SizedDialog:
     """Mix into a QDialog: call setup_size(parent, dialog_id) at the end of __init__."""
+    LEAST = None                       # package 77: (width, height at the scale 1) of the first opening: a table asks for too little
 
     def setup_size(self, parent, dialog_id):
         self._size_win, self.dialog_id, self.fitted = window_of(parent), dialog_id, None
@@ -36,10 +37,16 @@ class SizedDialog:
         hint = self.sizeHint()
         screen = self.screen() or QGuiApplication.primaryScreen()
         avail = screen.availableGeometry()
-        w, h = dl.fit_size((hint.width(), hint.height()), self.saved_size(), (avail.width(), avail.height()))
+        w, h = dl.fit_size(self._least((hint.width(), hint.height())), self.saved_size(), (avail.width(), avail.height()))
         self.resize(w, h)
         self.fitted = (self.width(), self.height())
         return self.fitted
+
+    def _least(self, size):
+        if self.LEAST is None or self._size_win is None:
+            return size
+        scale = float(self._size_win.session.setting("ui_scale"))
+        return tuple(max(a, round(b * scale)) for a, b in zip(size, self.LEAST))
 
     def remember(self):
         win = self._size_win

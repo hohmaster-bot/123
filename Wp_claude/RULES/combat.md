@@ -48,6 +48,9 @@
   One weapon may have several records (e.g. "Longsword + Long swords" and "Longsword + Heavy blades").
   Each record shows to hit, damage and parry with sources.
 - Attacks are shown only for weapons held in the hands (doll: two hands, gear.md), plus the unarmed attack always.
+- [package 77, assumption Q520] A weapon in the hands without a record of its own (bought, picked up, made by the player) has an
+  attack at once: its first weapon group, one hand (two hands for a two-handed one), Str. It is computed, never stored;
+  the first record the player makes for it takes its place. A shield gets an attack only by a record.
 - Primary records: the player marks up to two records as primary (e.g. one per hand). A single record is primary
   automatically. Passive group bonuses (balance regen +1 etc.) come from the primary records. Two primary records
   with DIFFERENT weapon groups: their passive bonuses add up; the same group counts once [OWNER, Q16].

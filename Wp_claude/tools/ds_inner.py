@@ -166,10 +166,13 @@ def pool(b, it, y, h):
 def grid(b, title, note, labels, values):
     s = b.s
     y = (switch(b, note) if any(b.bid in ids for ids, _on in b.got["switch"]) else b.head(title, note)) + s["inner"]
-    cw = (b.right - b.left - 2 * s["inner"]) // 3
+    # package 77: the columns of the window share the width by their words (a wide font moves them, it cuts nothing)
+    room = b.right - b.left - 2 * s["inner"]
+    wide = ls.share(room, [(max(b.width(t, s["caption"]) for t in labels[c::3]) + 2, 1) for c in range(3)])
     for i, (label, value) in enumerate(zip(labels, values)):
         row, col = divmod(i, 3)
-        cx, cy = b.left + col * (cw + s["inner"]), y + row * (s["cell_h"] + s["inner"])
+        cw = wide[col]
+        cx, cy = b.left + sum(wide[:col]) + col * s["inner"], y + row * (s["cell_h"] + s["inner"])
         b.add(cx, cy, cw, s["cell_h"], "cell")
         b.add(cx + 1, cy + 3, cw - 2, 16, "muted", label, s["caption"], "center")
         b.add(cx + 2, cy + 24, cw - 4, 32, "number", value, s["number"], "center")

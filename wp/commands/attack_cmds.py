@@ -148,14 +148,12 @@ def remove_attack(ch, rid=""):
     return commit(replace(ch, attacks=left), "remove_attack", "attack %s removed" % rid)
 
 
-def _other_hand_record(ch, main_rec):
-    """The record whose weapon is held in the hand other than main_rec's main hand ("" = none or more than one)."""
-    from wp.model import attack_view as av
-    main = av.hand_fields(ch, main_rec)["main_hand"]
-    found = [r.rid for r in ch.attacks if r.rid != main_rec.rid and r.item not in (rec.UNARMED, main_rec.item)
-             and hd.side_of(ch, r.item) == hd.other(main)]
-    weapons = {r.item for r in ch.attacks if r.rid in found}
-    return found[0] if len(weapons) == 1 else ""
+def _stored(ch, rid, grip=""):
+    """Package 77: the attack the program gives a weapon without a record becomes a record when the combination needs it."""
+    made = next((r for r in rec.visible(ch) if r.rid == rid and not rec.is_unarmed(ch, r.item)), None)
+    if made is None or any(r.rid == rid for r in ch.attacks):
+        return ch
+    return replace(ch, attacks=ch.attacks + (replace(made, grip=grip or made.grip),))
 
 
 @command
@@ -163,12 +161,14 @@ def set_twf(ch, rid="", off="", on=True):
     """Two-weapon combination on a record (main hand). off = off-hand record id, or "" for the other
     end of a double weapon. Allowed only with two weapons in the hands or a double weapon."""
     from wp.model import twf
+    ch = _stored(ch, rid) if on else ch
     rec_ = next((r for r in ch.attacks if r.rid == rid), None)
     if rec_ is None:
         raise CommandError("no attack record %r" % (rid,), "no_attack_record", values=(rid,))
     if on and not off and not (rec_.item != rec.UNARMED and ch.item(rec_.item).double):
-        off = _other_hand_record(ch, rec_)     # package 24 A3: the record of the weapon in the other hand
+        off = twf.other_hand(ch, rec_)     # package 24 A3: the record of the weapon in the other hand
     if on:
+        ch = _stored(ch, off, "off")           # the off hand: half of the Str bonus (combat.md "Attack records")
         if not twf.available(ch, rec_, off):
             raise CommandError("two-weapon combination needs two weapons in the hands or a double weapon", "two_weapon_combination_needs")
         if off:

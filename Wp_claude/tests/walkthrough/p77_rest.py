@@ -3,6 +3,7 @@ A robot, not a player: it opens an area the way ui_sweep.py found it, chooses a 
 answer, writes the effect down, then puts the character and the settings back. The story (p77_story.py) checks the MEANING
 of the main ones; this file proves that nothing is dead and nothing crashes.
 Run: python Wp_claude/tests/walkthrough/p77_rest.py [part/parts]  -> prints one line per control; --json FILE saves."""
+import atexit
 import faulthandler
 import os
 import sys
@@ -13,10 +14,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-from p77_kit import KNOWN, Player, QAPP, pump, ui_scan, ui_sweep  # noqa: E402
+from p77_kit import KNOWN, Player, export, QAPP, pump, ui_scan, ui_sweep  # noqa: E402
 from PySide6.QtCore import QTimer  # noqa: E402
 from PySide6.QtWidgets import (QAbstractButton, QAbstractItemView, QAbstractSlider, QAbstractSpinBox, QCheckBox,  # noqa: E402
-                               QColorDialog, QComboBox, QDialog, QFileDialog, QLineEdit, QMenu, QMessageBox,
+                               QColorDialog, QComboBox, QDialog, QFileDialog, QLineEdit, QListWidget, QMenu, QMessageBox,
                                QPlainTextEdit, QTableWidget, QTextEdit)
 import shiboken6  # noqa: E402
 from wp.commands import dispatch  # noqa: E402
@@ -68,12 +69,14 @@ class Robot(ui_sweep.Sweep, Player):
         self.tmp_dir.cleanup()
 
     def shut(self):
+        from wp.ui import lite_mode
+        lite_mode.of(self.win).leave()
         for k, (x, _v, _h) in list(self.tops().items()):
             if shiboken6.isValid(x) and isinstance(x, (QDialog, QMenu)):
                 x.close()
                 if isinstance(x, QDialog):
                     x.deleteLater()
-        self.win.form_dialog = None
+        self.win.form_dialog = self.win.sources = None        # the robot took them away, not the program
         self.win.page_windows.clear() if hasattr(self.win, "page_windows") else None
         pump()
 
@@ -97,8 +100,10 @@ def fire_value(p, w):
         return p.slide(w, w.value() + 1 if w.value() < w.maximum() else w.value() - 1)
     if isinstance(w, QAbstractItemView):
         if isinstance(w, QTableWidget) and w.rowCount():
-            return p.row(w, min(1, w.rowCount() - 1))
-        return p.click(w.viewport()) if False else []
+            return p.row(w, 1 if w.currentRow() != 1 and w.rowCount() > 1 else 0)
+        if isinstance(w, QListWidget) and w.count():
+            return p.row(w, (w.currentRow() + 1) % w.count())
+        return []
     return p.click(w)
 
 
@@ -122,7 +127,7 @@ class Walk(object):
         self.todo.append(("block:hint", lambda p: p.win.hint))
         for tid in self.p.win.blocks["tabs"].tabs:
             self.todo.append(("tab:" + tid, lambda p, t=tid: self.show_tab(p, t)))
-        self.todo += [(a, f) for a, f in special(self).items()]
+        self.todo += [(a, f) for a, f in special()]
 
     @staticmethod
     def show_tab(p, tid):
@@ -153,10 +158,17 @@ class Walk(object):
             out.setdefault(ui_scan.record(w, area)["id"], []).append(w)
         return out
 
+    @staticmethod
+    def seen(root):
+        """A window is shown (the quiet mode only builds it): so its end can be seen too."""
+        if isinstance(root, QDialog) and not root.isVisible():
+            root.show()
+        pump()
+        return root
+
     def find(self, open_, area, cid):
         """The control on a fresh area; a grey one is looked for on the other rows of its table."""
-        root = open_(self.p)
-        pump()
+        root = self.seen(open_(self.p))
         if root is None:
             return None
         got = self.widgets(root, area).get(cid, [])
@@ -172,6 +184,14 @@ class Walk(object):
                 continue
             for r in range(min(ROWS_TRIED, table.rowCount())):
                 table.setCurrentCell(r, 0)
+                pump(1)
+                for w in self.widgets(root, area).get(cid, []):
+                    if w.isEnabled() and w.isVisibleTo(w.window()):
+                        return w
+        lists = [t for t in root.findChildren(QListWidget) if t.isVisibleTo(t.window())]
+        for box in lists:
+            for r in range(min(ROWS_TRIED, box.count()) - 1, -1, -1):
+                box.setCurrentRow(r)
                 pump(1)
                 for w in self.widgets(root, area).get(cid, []):
                     if w.isEnabled() and w.isVisibleTo(w.window()):
@@ -200,18 +220,19 @@ class Walk(object):
 
     def area(self, area, open_):
         self.fresh()
-        root = open_(self.p)
-        pump()
+        root = self.seen(open_(self.p))
         if root is None:
             print("NO AREA", area)
             return
+        if area.startswith(ENTRY) and isinstance(root, QDialog):       # the name of the window as the inventory has it
+            area = ENTRY + ui_sweep.window_name(root)
         ids = [i for i in self.widgets(root, area) if i not in self.done]
         for cid in ids:
             if self.only and not self.only(cid):
                 continue
             self.fresh()
             w = self.find(open_, area, cid)
-            if w is None or not w.isEnabled() or not w.isVisibleTo(w.window()):
+            if w is None or not shiboken6.isValid(w) or not w.isEnabled() or not w.isVisibleTo(w.window()):
                 self.grey[cid] = "hidden" if w is None or w.isEnabled() else "grey: " + w.toolTip()[:80]
                 continue
             before = set(self.p.tops())
@@ -336,14 +357,130 @@ class Walk(object):
             print("# %s %.0f s" % (name, time.time() - t), flush=True)
 
 
-def special(walk):
-    """The areas that need a step of their own (the list of ui_sweep.extra)."""
-    return {}
+def opened(p, fn, kind=QDialog):
+    """The window (or menu) that fn opened."""
+    was = set(p.tops())
+    got = fn()
+    pump()
+    new = [t[0] for k, t in p.tops().items() if k not in was and isinstance(t[0], kind)]
+    return new[0] if new else (got if isinstance(got, kind) else None)
+
+
+def settings(sid):
+    def fn(p):
+        from wp.ui.page_window import open_page
+        w = open_page(p.win, "settings")
+        w.page.open_section(sid)
+        return w
+    return fn
+
+
+def lite(page, editor):
+    def fn(p):
+        from wp.ui import lite_mode
+        mode = lite_mode.of(p.win)
+        p.session.set_editor_mode(editor)
+        mode.enter()
+        mode.page(page)
+        pump()
+        return mode.lite
+    return fn
+
+
+def purchase(pid):
+    def fn(p):
+        from wp.ui.purchase_dialog import open_purchase
+        return opened(p, lambda: open_purchase(p.win, pid))
+    return fn
+
+
+def damage(p):
+    from wp.core.effects import Effect
+    from wp.model.character import Feat
+    from dataclasses import replace
+    ch = p.session.character
+    p.session.character = replace(ch, feats=ch.feats + (Feat("sweep_dr", "scan", effects=(Effect("dr", 1),)),))
+    d = p.win.blocks["resources"].open_damage(((2, "slashing"),))
+    d.gear.setChecked(True)
+    return d
+
+
+def status_new(p):
+    from wp.ui.status_add import open_status_add
+    d = open_status_add(p.win, "new")
+    d.name.setText(SAMPLE)
+    d.effect.target.setEditText("ac")
+    d.effect.value.setText("1")
+    d.add_effect()
+    return d
+
+
+def spells_all(p):
+    page = Walk.show_tab(p, "spells")
+    page.mode.setCurrentIndex(page.mode.count() - 1)
+    pump()
+    page.table.selectRow(0)
+    return page
+
+
+def thing(tab, key, iid):
+    def fn(p):
+        page = Walk.show_tab(p, tab)
+        return opened(p, lambda: page.item_act(key, page.item_of(iid)))
+    return fn
+
+
+def form(collection, oid, name=""):
+    def fn(p):
+        from wp.ui.form_dialog import open_form
+        o = oid(p.session.character) if callable(oid) else oid
+        return open_form(p.win, collection, o, title=name or collection)
+    return fn
+
+
+def chooser(p):
+    panel = p.win.blocks["quick_access"].panel
+    return opened(p, lambda: panel.open_chooser(len(panel.data["layout"]) - 1))
+
+
+def level_up(p):
+    return opened(p, lambda: p.win.blocks["experience_strip"].level_up())
+
+
+def circle(p):
+    return opened(p, lambda: spells_all(p).act("add"))
+
+
+def special():
+    """(area, opener) that need a step of their own (the list of ui_sweep.extra)."""
+    from wp.app import purchase_forms as pf
+    from wp.ui import lite_mode
+    from wp.ui.end_field import ask_end
+    from wp.ui.rules_dialog import open_rules
+    from wp.ui.tab_settings import SECTIONS
+    out = [("tab:spells", spells_all), ("window:DamageWindow", damage), ("window:StatusAddDialog", status_new),
+           ("window:QuickChooser", chooser), ("window:RollDialog", level_up), ("window:CircleDialog", circle),
+           ("window:EndDialog", lambda p: opened(p, lambda: ask_end(p.win, SAMPLE))),
+           ("window:RulesDialog", lambda p: opened(p, lambda: open_rules(p.win))),
+           ("window:PagesDialog", lambda p: lite_mode.of(p.win).editor_pages()),
+           ("window:DurabilityDialog", thing("inventory", "durability", "scan_axe")),
+           ("window:CounterDialog", thing("inventory", "set_charges", "scan_arrows")),
+           ("window:ItemCard", thing("inventory", "card", "scan_axe")),
+           ("window:FormDialog:items_unarmed", lambda p: opened(p, lambda: Walk.show_tab(p, "doll").copy_ready())),
+           ("window:FormDialog:catalog:*", form("catalog:items", ""))]
+    out += [("window:PurchaseDialog:purchase:" + x["id"], purchase(x["id"])) for x in pf.items()]
+    out += [("window:PageWindow:settings", settings(sid)) for sid, _keys in SECTIONS]
+    out += [("lite:window", lite(page, editor)) for page in ("combat", "skills", "doll") for editor in (True, False)]
+    return out
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--json" in sys.argv:
+        target = sys.argv[sys.argv.index("--json") + 1]
+        args.remove(target)
+        atexit.register(export, target)
     walk = Walk()
     walk.run(args or None)
     for cid, out in sorted(walk.done.items()):

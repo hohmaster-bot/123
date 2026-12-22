@@ -270,8 +270,10 @@ class CatalogsPage(Page):
         """Package 40 P5 (decision 6): a new user catalog file of the chosen type; its source label is asked."""
         kind = ui_data.PACKS if self.packs_tab() else self.kind.currentData()
         win = self.block.win
-        if not kind or win is None:
+        if win is None:
             return None
+        if not kind:
+            return self.say("tabs_page.catalogs.pick_type")
         label = win.ask_text(self._tr("tabs_page.catalogs.new_file"), self._tr("tabs_page.catalogs.new_file_label"))
         if not label.strip():
             return None
@@ -331,7 +333,7 @@ class CatalogsPage(Page):
         if key == "new_entry":
             kind = self.kind_of_view()
             if not kind:
-                return None
+                return self.say("tabs_page.catalogs.pick_type")
             path = cf.file_of(s, kind, self.source.currentData() or "")
             return open_form(win, "catalog:" + kind, "", title=self._tr("tabs_page.catalogs.new_entry"), path=path)
         if key == "import_file":
@@ -344,7 +346,7 @@ class CatalogsPage(Page):
         if key == "export_file":
             kind, label = self.kind_of_view(), self.source.currentData() or ""
             if not kind or not label:
-                return None
+                return self.say("tabs_page.catalogs.pick_source")
             dest = win.ask_path(self._tr("tabs_page.catalogs.export_file"), save=True)
             return self._done(cf.export_file(s, kind, label, dest) if dest else None)
         if row is None:

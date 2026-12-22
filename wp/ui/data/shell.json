@@ -6,6 +6,7 @@
  "flask_width": [60, 600],
  "flask_height": [12, 60],
  "settings_size": [760, 600],
+ "page_window": [720, 520],
  "hint": "first_run",
  "data_folder": "WipeFinder",
  "characters_folder": "characters",

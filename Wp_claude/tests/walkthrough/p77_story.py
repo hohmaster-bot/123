@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-from p77_kit import Player, number, pump, ui_scan  # noqa: E402
+from p77_kit import Player, export, number, pump, ui_scan  # noqa: E402
 from PySide6.QtWidgets import (QAbstractSpinBox, QCheckBox, QComboBox, QPlainTextEdit, QTableWidget)  # noqa: E402
 
 NAME = "\u041c\u0430\u0440\u0442\u0430"
@@ -439,6 +439,8 @@ def main():
     for e in Player.errors:
         print("ERROR", e)
     print("numbers %d, differ %d; errors %d" % (len(Player.rows), sum(not r[4] for r in Player.rows), len(Player.errors)))
+    if os.environ.get("P77_JSON"):
+        export(os.environ["P77_JSON"])
     if "--look" in sys.argv:
         look(p)
     return p

@@ -14,6 +14,7 @@ from wp.app import number_tips as nt
 from wp.app.ability_hits import ABILITIES
 from wp.i18n import numbers as num
 from wp.ui import dialogs
+from wp.ui.flow_layout import fit_columns
 from wp.ui.tab_pages import Page
 
 MINUS = "\u2212"                       # the minus sign of the damage / drain columns
@@ -121,7 +122,7 @@ class AbilitiesPage(Page):
             b.setToolTip(tr("tabs_page.abilities.sources_hint", stat=tr("stat." + a)))
             b.clicked.connect(lambda _=False, ab=a: open_sources(self.block.win, ab))
             self.table.setCellWidget(i, len(self.COLS) - 1, b)
-        self.table.resizeColumnsToContents()
+        fit_columns(self.table)
         tips = {"damage": "tabs_page.abilities.damage_hint", "drain": "tabs_page.abilities.drain_hint",
                 "restore": "tabs_page.abilities.restore_hint"}
         for k, b in self.buttons.items():

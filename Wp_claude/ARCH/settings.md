@@ -64,8 +64,9 @@ max, group, i18n label and description ids). Code never lists setting keys by ha
 ## Hotkeys
 - Package 76 (owner): ONE table for the whole program, the app setting `hotkeys` {action: key}, only what differs from the schema
   default; "" = no key (`wp/settings/keys.py`; commands key_set, key_reset, keys_reset). Actions: toggle_mode, exit, fold, through,
-  sheet, page:<page id>, cell:<row>:<column>. Defaults: Ctrl+Shift+W, Ctrl+Alt+Q / H / O, F2-F4 the pages, Ctrl+Alt+1..0 the first
-  row of the quick panel; the second row has none.
+  sheet, page:<page id>, cell:<row>:<column>. Defaults: Ctrl+Shift+W, Ctrl+Alt+Q / H / O, F2-F4 the pages, Ctrl+Shift+1..0 the first
+  row of the quick panel; the second row has none. Package 77: not Ctrl+Alt+digit (Ctrl+Alt is AltGr on the European layouts: AltGr+2 = @
+  could not be typed while Lite was unfolded); a Ctrl+Alt key that types a sign on a layout of this Windows warns (`overlay_win.altgr`).
 - A key used twice is a WARNING, never refused; the first action of the table works. `wp/app/key_table.py`: the rows (groups modes,
   pages, cells, full), `double`, `wanted` = what must be registered now. A page or a cell that is gone leaves no key behind.
 - Window: Settings > «Клавиши» (`wp/ui/keys_box.py`, `key_edit.py`), the pages also in Settings > «Лайт» and in the page editor.

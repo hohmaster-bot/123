@@ -82,26 +82,26 @@ def _():
     return row.key.text() == "1", ru("keys.plain") in row.note.text()
 
 
-@S.case("cell-key", "Ctrl+Alt+1 from another program presses the first cell: the damage window of Lite opens, on the page Navyki as well; an "
+@S.case("cell-key", "Ctrl+Shift+1 from another program presses the first cell: the damage window of Lite opens, on the page Navyki as well; an "
         "empty cell says so; folded Lite and the full window hold no cell keys", (True, True, False, False))
 def _():
     s, w, m = lite("cell")
     cells(s, {"at": 0, "kind": qc.COMMAND, "id": "take_damage"})
     press_key(m, "F3")
-    press_key(m, "Ctrl+Alt+1")
+    press_key(m, "Ctrl+Shift+1")
     opened = type(m.lite.life.dialog).__name__ == "DamageWindow"
-    press_key(m, "Ctrl+Alt+2")
+    press_key(m, "Ctrl+Shift+2")
     empty = ru("keys.nothing") in m.lite.bar.message.text()
     m.fold()
-    folded = press_key(m, "Ctrl+Alt+1")
+    folded = press_key(m, "Ctrl+Shift+1")
     m.leave()
-    return opened, empty, folded, press_key(m, "Ctrl+Alt+1")
+    return opened, empty, folded, press_key(m, "Ctrl+Shift+1")
 
 
 @S.case("cell-command", "the key of a cell runs the same command as a click on it, once", ([["start_combat"], ["start_combat"]]))
 def _():
     out = []
-    for tag, way in (("bykey", lambda m: press_key(m, "Ctrl+Alt+1")),
+    for tag, way in (("bykey", lambda m: press_key(m, "Ctrl+Shift+1")),
                      ("byclick", lambda m: click(m.lite.plates["quick"].block.panel.cells[0]))):
         s, w, m = lite(tag)
         cells(s, {"at": 0, "kind": qc.COMMAND, "id": "combat"})

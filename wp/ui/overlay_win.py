@@ -17,6 +17,8 @@ MOD_NOREPEAT = 0x4000
 VK_F1 = 0x70
 NAMED = {"Space": 0x20, "Tab": 0x09, "Esc": 0x1B, "Enter": 0x0D, "Home": 0x24, "End": 0x23, "PageUp": 0x21, "PageDown": 0x22,
          "Insert": 0x2D, "Delete": 0x2E, "Up": 0x26, "Down": 0x28, "Left": 0x25, "Right": 0x27, "Backspace": 0x08}
+ALTGR, VK_SHIFT, KEYS, DOWN = (0x11, 0x12, 0xA2, 0xA5), 0x10, 256, 0x80     # Ctrl, Alt, left Ctrl, right Alt
+ROOM, NO_TRACE = 8, 0x4                # signs of one key; ToUnicodeEx leaves the state of the keyboard alone (Windows 10)
 GWL_EXSTYLE, WS_EX_LAYERED, WS_EX_TRANSPARENT = -20, 0x80000, 0x20
 HWND_TOPMOST = -1
 SWP_STAY = 0x1 | 0x2 | 0x10            # no resize, no move, no activation
@@ -41,6 +43,10 @@ def user32():
         u.SetWindowLongW.restype = ctypes.c_long
         u.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND] + [ctypes.c_int] * len(("x", "y", "w", "h")) + [
             ctypes.c_uint]
+        u.GetKeyboardLayoutList.argtypes = [ctypes.c_int, ctypes.c_void_p]
+        u.MapVirtualKeyExW.argtypes = [ctypes.c_uint, ctypes.c_uint, wintypes.HKL]
+        u.ToUnicodeEx.argtypes = [ctypes.c_uint, ctypes.c_uint, ctypes.c_char_p, wintypes.LPWSTR, ctypes.c_int, ctypes.c_uint,
+                                  wintypes.HKL]
         u._wp_typed = True
     return u
 
@@ -63,6 +69,26 @@ def parse(text):
 def plain(text):
     """A letter or a digit alone: as a global key it could not be typed in any other program."""
     return len(str(text or "")) == 1
+
+
+def altgr(api, text):
+    """The signs the player could not type any more: Ctrl+Alt is the same as AltGr, on the European layouts AltGr+2 is @, AltGr+7 a
+    bracket (package 77). Asked from the keyboard layouts of this Windows; "" = the combination types nothing."""
+    import ctypes
+    got = parse(text)
+    if got is None or got[0] & ~MODS["Shift"] != MODS["Ctrl"] | MODS["Alt"] or not hasattr(api, "ToUnicodeEx"):
+        return ""
+    n = api.GetKeyboardLayoutList(0, None)
+    layouts, down, signs = (ctypes.c_void_p * n)(), bytearray(KEYS), []
+    api.GetKeyboardLayoutList(n, layouts)
+    for vk in ALTGR + (VK_SHIFT,) * bool(got[0] & MODS["Shift"]):
+        down[vk] = DOWN
+    for hkl in layouts:
+        out = ctypes.create_unicode_buffer(ROOM)
+        size = api.ToUnicodeEx(got[1], api.MapVirtualKeyExW(got[1], 0, hkl), bytes(down), out, ROOM, NO_TRACE, hkl)
+        if size and out.value.isprintable() and out.value not in signs:
+            signs.append(out.value)
+    return " ".join(signs)
 
 
 def set_through(widget, on):
@@ -136,6 +162,10 @@ class Hotkeys(QObject):
         if ok:
             self.api.UnregisterHotKey(None, PROBE_ID)
         return ok
+
+    def types(self, text):
+        """The signs this combination types on the keyboard layouts of this Windows ("" = none)."""
+        return altgr(self.api, text)
 
     def fire(self, hid):
         action = next((a for a, i in self.ids.items() if i == hid), None)

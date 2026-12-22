@@ -129,12 +129,13 @@ def _fit_cell_widgets(table):
     for r in range(table.rowCount()):
         for c in range(table.columnCount()):
             w = table.cellWidget(r, c)
-            if w is None or w.layout() is None:
+            if w is None:
                 continue
-            for child in w.findChildren(QWidget):
+            for child in [w] + w.findChildren(QWidget):
                 child.ensurePolished()
-            w.layout().invalidate()
-            need = w.layout().sizeHint()
+            if w.layout() is not None:
+                w.layout().invalidate()
+            need = w.sizeHint() if w.layout() is None else w.layout().sizeHint()     # package 77: a button alone in its cell
             wide = need.width() + table.fontMetrics().height()      # the style keeps a little air round a cell
             if head.sectionSize(c) < wide:
                 head.resizeSection(c, wide)

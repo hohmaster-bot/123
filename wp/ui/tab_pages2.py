@@ -141,7 +141,7 @@ class FeatsPage(Page):
             return self.run("set_held_by", collection="feats", oid=row[0], holder=self.holder.currentData() or "")
         if key == "fire":                  # package 36: the manual triggers of the ability (a button on its card)
             ts = tl.manual_triggers(self.session.character.feats, row[0])
-            r = None
+            r = None if ts else self.say("tabs_page.feats.no_trigger")
             for tid in ts:
                 r = self.run("fire_trigger", source="feat:" + row[0], tid=tid)
             return r

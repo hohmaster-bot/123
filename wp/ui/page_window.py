@@ -11,6 +11,7 @@ from PySide6.QtWidgets import QDialog, QLabel, QVBoxLayout
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
+from wp.ui.shell_data import SHELL
 
 PAGES = {"settings": ("wp.ui.tab_settings", "SettingsPage"), "catalogs": ("wp.ui.tab_catalogs", "CatalogsPage"),
          "statuses": ("wp.ui.status_window", "StatusWindowPage"),     # package 56: the status window
@@ -32,6 +33,8 @@ def result_text(win, r):
 
 
 class PageWindow(SizedDialog, QDialog):
+    LEAST = tuple(SHELL["page_window"])    # package 77: the statuses, the rest, the injuries opened 278 px wide, the buttons were cut
+
     def __init__(self, win, page_id):
         super().__init__(win)
         self.win, self.session, self.page_id = win, win.session, page_id

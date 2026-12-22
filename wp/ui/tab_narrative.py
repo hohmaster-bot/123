@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QComboBox, QLineEdit
 
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
-from wp.ui.tab_pages import Page
+from wp.ui.tab_pages import EDIT, REMOVE, Page
 
 KINDS = ("quest", "court", "story", "quirk")
 COLLECTION = {"quest": "quests", "court": "courts", "story": "stories", "quirk": "quirks"}
@@ -19,6 +19,7 @@ class NarrativePage(Page):
     COLS = ("name", "state", "text")
     ACTIONS = ("add", "edit", "close", "remove")
     NEEDS_ROW = False
+    FREE = ("add",)
     REMOVABLE = True
     EDITABLE = True
 
@@ -26,6 +27,11 @@ class NarrativePage(Page):
         """Package 40 P4: a quirk is removed with remove_taken (editor mode); notes, quests ... keep Remove."""
         row = self.selected()
         return ("quirks", row[0]) if row is not None and self.current_kind() == "quirk" else None
+
+    def _show(self):
+        super()._show()
+        for k in (REMOVE, EDIT):               # package 77: they work for a quirk only, elsewhere they were silent
+            self.buttons[k].setVisible(self.current_kind() == "quirk" and bool(getattr(self.session, "editor_mode", False)))
 
     def __init__(self, block):
         super().__init__(block)
@@ -76,7 +82,11 @@ class NarrativePage(Page):
         row = self.selected()
         if row is None:
             return None
-        oid, _name, state, _text = row
+        oid, _name, state, text = row
+        if key == "edit" and text and not self.text_edit.text().strip():       # package 77: an empty field erased the text
+            self.text_edit.setText(text)
+            self.text_edit.setFocus()
+            return self.say("tabs_page.narrative.edit_hint")
         if key == "edit":
             return self.run("edit_entry", collection=COLLECTION[kind], oid=oid,
                             **{TEXT_FIELD[kind]: self.text_edit.text().strip()})

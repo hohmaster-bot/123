@@ -22,7 +22,7 @@ SHOTS = os.path.join(ROOT, "Wp_claude", "tests", "ui_shots")
 
 import ui_scan  # noqa: E402
 import ui_sweep  # noqa: E402
-from PySide6.QtCore import QPoint, Qt  # noqa: E402
+from PySide6.QtCore import QEvent, QPoint, Qt  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import (QFileDialog, QAbstractButton, QAbstractSlider, QAbstractSpinBox, QApplication, QCheckBox,  # noqa: E402
                                QComboBox, QDialog, QLabel, QLineEdit, QMenu, QPlainTextEdit, QTableWidget, QTextEdit, QWidget)
@@ -44,8 +44,10 @@ KNOWN = {c["id"]: c for c in INVENTORY["controls"]}
 
 
 def pump(n=3):
+    """The events, and the removed widgets really go (processEvents alone keeps them: thousands after a long session)."""
     for _ in range(n):
         QAPP.processEvents()
+    QAPP.sendPostedEvents(None, QEvent.DeferredDelete)
 
 
 def flat(value, path=""):
@@ -139,6 +141,17 @@ class Player(object):
                 self.note(cid, "asked; the answer %r" % (got,))
                 return got
             setattr(self.win, name, asked)
+        old_choice = self.win.ask_choice
+
+        def choice(text, choices, *a, **kw):           # a question with named answers: the one the player pressed
+            got = old_choice(text, choices, *a, **kw)
+            keys = {k for k, _label in choices}
+            for box in ("negative_ask", "unsaved"):
+                cid = "window:choice_box:%s/%s" % (box, got)
+                if cid in KNOWN and got in keys:
+                    self.note(cid, "chosen")
+            return got
+        self.win.ask_choice = choice
         old_dispatch = self.session.dispatch
 
         def dispatch(command, **params):
@@ -332,13 +345,19 @@ class Player(object):
 
     def row(self, table, r):
         """A click on a row of a table or a list."""
+        was = table.currentRow()
+
         def fire():
             if isinstance(table, QTableWidget):
                 table.setCurrentCell(r, 0)
                 table.cellClicked.emit(r, 0)
             else:
                 table.setCurrentRow(r)
-        return self.use(self.cid(table), fire, table.window())
+        out = self.use(self.cid(table), fire, table.window())
+        if not out and shiboken6.isValid(table) and table.currentRow() != was:
+            out = ["row %d picked" % r]
+            self.note(self.cid(table), *out)
+        return out
 
     def key(self, w, key, modifiers=Qt.NoModifier):
         QTest.keyClick(w, key, modifiers)
@@ -405,6 +424,31 @@ class Player(object):
 
     def message(self):
         return self.win.messages[-1] if self.win.messages else ""
+
+
+def _forms():
+    """A saved form counts as a used control "form/<form>"."""
+    from wp.app import forms
+    old = forms.apply
+
+    def apply(session, form, raws, *a, **kw):
+        got = old(session, form, raws, *a, **kw)
+        if got and all(r.ok for r in got):
+            rec = Player.cover.setdefault("form/" + form, {"uses": 0, "effects": ["saved: %d command(s)" % len(got)], "steps": ["form"]})
+            rec["uses"] += 1
+        return got
+    forms.apply = apply
+
+
+_forms()
+
+
+def export(path):
+    """What this run covered: the parts of the walkthrough run one by one, run_p77.py puts them together."""
+    data = {"cover": Player.cover, "commands": Player.commands, "rows": Player.rows, "errors": Player.errors, "unknown": Player.unknown}
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
 
 
 def number(text):

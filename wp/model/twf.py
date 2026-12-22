@@ -17,6 +17,8 @@ from wp.catalog.feats_catalog import has_flag
 from wp.catalog.weapons_catalog import is_light
 from wp.core import effects as ef
 from wp.model import attack_view as av
+from wp.model import hands as hd
+from wp.model import records as rec
 from wp.model import items as itm
 from wp.model import derived_view as dv
 from wp.model.character import AttackRecord
@@ -99,6 +101,25 @@ def combination(ch, rid):
     p_main, p_off = penalties(light, feat, reduction(ch))
     return TwfView(main=_with_penalty(main_view, p_main), off=_with_penalty(off_view, p_off),
                    main_penalty=p_main, off_penalty=p_off, light_off=light, feat=feat)
+
+
+def other_hand(ch, main_rec):
+    """The record of the weapon in the hand other than the main hand of main_rec ("" = none, or more than one weapon); package 77:
+    the attack the program itself gives a weapon without a record counts too."""
+    main = av.hand_fields(ch, main_rec)["main_hand"]
+    found = [r for r in rec.visible(ch) + ch.attacks if r.rid != main_rec.rid and r.item != main_rec.item
+             and not rec.is_unarmed(ch, r.item) and hd.side_of(ch, r.item) == hd.other(main)]
+    return found[0].rid if len({r.item for r in found}) == 1 else ""
+
+
+def offered(ch, record):
+    """Package 77: the toggle "two weapons" of an attack in the window: it is on, or can be put on: a double weapon, or the weapon of
+    the main hand with another one in the other hand."""
+    if rec.is_unarmed(ch, record.item):
+        return False
+    if record.twf or _item(ch, record.item).double:
+        return True
+    return not av.hand_fields(ch, record)["off_hand"] and bool(other_hand(ch, record))
 
 
 def available(ch, record, off_rid=""):

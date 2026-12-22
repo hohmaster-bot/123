@@ -30,8 +30,8 @@ def ids(s):
     return [p["id"] for p in ld.pages(s)]
 
 
-@S.case("defaults", "F2, F3, F4 = the three pages; Ctrl+Alt+1 ... 0 = the first ten cells of row 1, the second row has no keys",
-        (["F2", "F3", "F4"], ["Ctrl+Alt+%d" % (n % 10) for n in range(1, 11)], ""))
+@S.case("defaults", "F2, F3, F4 = the three pages; Ctrl+Shift+1 ... 0 = the first ten cells of row 1, the second row has no keys",
+        (["F2", "F3", "F4"], ["Ctrl+Shift+%d" % (n % 10) for n in range(1, 11)], ""))
 def _():
     s = fresh()
     return ([kt.key_of(s, "page:" + p) for p in ids(s)], [kt.key_of(s, "cell:1:%d" % n) for n in range(1, 11)],

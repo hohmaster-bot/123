@@ -129,6 +129,9 @@ class KeyRow(QObject):
                 out.append(tr("keys.taken"))
             if ow.plain(key):
                 out.append(tr("keys.plain"))
+            signs = self.mode.hotkeys.types(key)
+            if signs:
+                out.append(tr("keys.altgr", signs=signs))
         return SPACE.join(out)
 
     def show_state(self):

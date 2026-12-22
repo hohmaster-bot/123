@@ -77,6 +77,8 @@ class EffectDialog(SizedDialog, QDialog):
         self.offers = etg.offers(self.session, win.tr, consts=True)        # package 77: in words, the families by member
         self.effects = ()
         self._fill_carriers(collection, oid)
+        self._filter("")                   # package 77: the list of targets is full before a search too
+        self.target.setEditText("")
         self.retranslate()
         self.setup_size(win, "effect_editor")
 
@@ -95,9 +97,9 @@ class EffectDialog(SizedDialog, QDialog):
         else:
             for coll, cid, name, _fields in ee.carriers(self.session):
                 self.carrier.addItem("%s: %s" % (self.tr("effects.kind." + coll), name), (coll, cid))
-            i = self.carrier.findData((collection, oid))
-            if i >= 0:
-                self.carrier.setCurrentIndex(i)
+            here = [i for i in range(self.carrier.count()) if tuple(self.carrier.itemData(i)) == (collection, oid)]
+            if here:                       # package 77: findData finds no pair of texts, the first carrier was shown instead
+                self.carrier.setCurrentIndex(here[0])
         self.carrier.blockSignals(False)
         self.reload()
 

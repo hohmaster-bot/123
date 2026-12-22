@@ -13,6 +13,7 @@ from wp.ui import demo
 from wp.ui.shell_data import SHELL
 
 DATA_ARG = "--data"
+LOCK = "wipefinder.lock"
 
 
 def data_dirs(argv, home=None):
@@ -46,6 +47,16 @@ def _hook(win):
     return hook
 
 
+def second_copy(folder):
+    """Package 77: (the lock of this copy, True when another copy works with the same data folder). Two copies would save the same
+    character over each other. The lock of a program that was killed is taken over (Windows knows the process is gone)."""
+    from PySide6.QtCore import QLockFile
+    lock = QLockFile(os.path.join(folder, LOCK))
+    lock.setStaleLockTime(0)
+    free = lock.tryLock(0)
+    return lock, not free and lock.error() == QLockFile.LockFailedError
+
+
 def main(argv=None):
     argv = list(sys.argv if argv is None else argv)
     from PySide6.QtWidgets import QApplication
@@ -57,8 +68,13 @@ def main(argv=None):
     session = Session(chars, user)
     win = MainWindow(session)
     sys.excepthook = _hook(win)
+    lock, other = second_copy(user)        # kept until the end of main
+    if other and not win.ask(win.tr("shell.second_copy")):
+        return 0
     start_character(win)
     from wp.ui import lite_mode
     if not lite_mode.of(win).start():      # package 75: the tray icon, the global keys; the mode of the start
         win.show()
-    return app.exec()
+    code = app.exec()
+    lock.unlock()
+    return code
