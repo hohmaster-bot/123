@@ -18,6 +18,7 @@ from wp.model.character import SHIELD, AttackRecord
 from wp.rules_data import rules as rd
 
 UNARMED = "unarmed"
+TWO_HANDED = rd.ref("hands.two_handed")
 MAX_PRIMARY = rd.ref("attack.max_primary")
 PASSIVE_KEYS = ("parry", "balance_regen", "range_ft")
 
@@ -106,10 +107,22 @@ def copies(ch):
     return out
 
 
+def default_record(ch, it):
+    """The attack of a weapon that has no record of its own yet (package 77): the weapon with its first group, two hands
+    for a two-handed one, else one; None for a thing that is not a weapon (a shield gets a record by hand). Computed,
+    never stored."""
+    groups = tuple(it.groups)
+    if not groups or itm.unarmed(it) or any(r.item == it.iid for r in ch.attacks):
+        return None
+    return AttackRecord(rid="weapon:" + it.iid, item=it.iid, group=groups[0], grip="two" if it.hands == TWO_HANDED else "one")
+
+
 def visible(ch):
-    """Records of weapons in the hands, the unarmed record (explicit or default) and its copies, the natural attacks."""
+    """Records of weapons in the hands (a weapon without one: default_record), the unarmed record (explicit or default)
+    and its copies, the natural attacks."""
     held = {i for i in in_hands_ids(ch) if not is_unarmed(ch, i)}
     out = [r for r in ch.attacks if r.item in held]
+    out += [r for r in (default_record(ch, it) for it in ch.items if it.iid in held) if r is not None]
     unarmed = [r for r in ch.attacks if r.item == UNARMED]
     out += unarmed or [default_unarmed()]
     return tuple(out + copies(ch)) + natural.records(ch)

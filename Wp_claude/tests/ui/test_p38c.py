@@ -73,18 +73,18 @@ def _flow():
 
 S.case("flow", "decision 9: Effects on the feat Brave: add +2 attack (0 -> 2), change to level + 3 (4), a bad formula "
        "refused with a message (still 4), remove (0)",
-       (("feats", "brave"), ("attack 2", 2), 4, False, (4, True), 0, 0))(_flow)
+       (("feats", "brave"), ("Attack +2", 2), 4, False, (4, True), 0, 0))(_flow)
 
 
 def _search():
     s, w = started("search")
     d = dialog(w)
     d.search.setText("fight_")
-    return [d.target.itemText(i) for i in range(d.target.count())]
+    return [d.target.itemData(i) for i in range(d.target.count())]
 
 
 S.case("search", "decision 9: the target search narrows the list (the comfort-per-fight constants)",
-       ["const:comfort.fight_cap", "const:comfort.fight_max", "const:comfort.fight_minus"])(_search)
+       ["const:comfort.fight_cap", "const:comfort.fight_max", "const:comfort.fight_minus"])(lambda: sorted(_search()))
 
 
 def _catalog():

@@ -112,13 +112,13 @@ def _class_ability(ch, entry, cost):
 
 
 def _class(ch, entry):
-    from wp.commands.class_cmds import class_info
+    from wp.commands.class_cmds import class_info, first_die
     if ch.class_id == entry["id"]:
         raise CommandError("the class %s is already taken" % entry["id"], "class_already_taken", values=(entry["id"],))
     if ch.class_id:
         raise CommandError("the character already has the class %s (no multiclass)" % ch.class_id, "class_other",
                            values=(ch.class_id, entry["id"]))
-    return replace(ch, class_id=entry["id"], class_info=class_info(entry))
+    return first_die(ch, replace(ch, class_id=entry["id"], class_info=class_info(entry)))
 
 
 def _training(ch, entry, check):

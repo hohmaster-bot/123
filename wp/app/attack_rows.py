@@ -14,6 +14,7 @@ maneuver(s): {"kind": "maneuver", "id", "name", "available", "reasons" (ids), "c
 Every number comes from the views attacks / maneuvers (wp/model/attack_view.py, maneuver_view.py); the names of the
 sources are the records that give them (D-SRC): an item, a status, a feat, a weapon group (its name), else the id.
 """
+from wp.app import form_words
 from wp.model import attack_kind as akd
 from wp.model import attack_view as av
 from wp.model import damage_parts as dp
@@ -102,3 +103,23 @@ def rows(session):
     with rd.using(ch):
         return (tuple(attack_row(ch, a) for a in av.all_attacks(ch))
                 + tuple(maneuver_row(ch, m) for m in mv.maneuver_view(ch)))
+
+
+# ------------------------------------------------------------ own attack records (the window "Pools, attacks, maneuvers")
+def weapons(session):
+    """((item id, name), ...): the weapons and shields an attack record can be made with (package 77)."""
+    return tuple((it.iid, it.name) for it in session.character.items if rec.attack_groups(it) and it.iid != UNARMED)
+
+
+def new_record(session, iid):
+    """The parameters of add_attack for a new record: the first group of the thing, two hands for a two-handed one."""
+    it = next((x for x in session.character.items if x.iid == iid), None)
+    if it is None:
+        made = rec.default_unarmed()
+        return {"iid": made.item, "group": made.group, "grip": made.grip}
+    return {"iid": iid, "group": rec.attack_groups(it)[0], "grip": "two" if it.hands == rec.TWO_HANDED else "one"}
+
+
+def record_text(session, r, unarmed):
+    """An attack record in words: the thing and its weapon group."""
+    return (_name(session.character, r.item) or unarmed) + " (" + form_words.group_name(session, r.group) + ")"

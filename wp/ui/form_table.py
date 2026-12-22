@@ -21,9 +21,10 @@ ROWS_SHOWN = 5                         # so many rows are seen without scrolling
 class TableField(QWidget):
     changed = Signal()                 # a row added / removed or a cell changed (the purchase dialog re-runs its offer)
 
-    def __init__(self, field, label, tr, texts=None):
+    def __init__(self, field, label, tr, texts=None, word=None):
         super().__init__()
         self.texts = texts or {}           # {column: {value: shown text}} (package 42 P3: skill / spell names)
+        self.word = word or (lambda key, value: value)     # a choice in words (wp/app/form_words.py)
         self.field = field
         self.ids = []
         self.tr_text = tr
@@ -66,11 +67,8 @@ class TableField(QWidget):
         self.table.setMinimumHeight(max(self.least, self.table.horizontalHeader().sizeHint().height() + rows + edges))
 
     def choice(self, key, value):
-        """A choice in words: choice.<column>.<value>, then the name of a resource, else as it is."""
-        for k in ("choice.%s.%s" % (key, value), "resource.%s" % value) if value else ():
-            if self.tr_text(k) != k:
-                return self.tr_text(k)
-        return value
+        """A choice in words; an empty one has no word."""
+        return self.word(key, value) if value else value
 
     def add_row(self, row=None):
         row = row or form_tables.default_row(self.field)

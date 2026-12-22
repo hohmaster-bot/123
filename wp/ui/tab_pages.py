@@ -25,6 +25,7 @@ DRAIN_TABLE_H = 140                    # px, the drain table height (UI)
 
 REMOVE = "remove_taken"                # package 40 P4 (decision 5): the editor-mode Remove button
 EDIT = "edit_record"                   # package 41 P2: the editor-mode Edit button (the generic form, D40)
+FREE = ("new_item", "new_base_item", "drop_bag", "add", "add_own", "own_class", "class_magic", "add_drive")     # need no row
 
 
 class Page(QWidget):
@@ -151,11 +152,16 @@ class Page(QWidget):
     def press(self, key):
         """A button: Remove (package 40 P4) runs remove_taken on what removable() names, the others act(key)."""
         if key == EDIT:
-            return self.edit_selected()
-        if key != REMOVE:
-            return self.act(key)
-        target = self.removable()
-        return None if target is None else self.run(REMOVE, collection=target[0], oid=target[1])
+            r = self.edit_selected()
+        elif key != REMOVE:
+            r = self.act(key)
+        else:
+            target = self.removable()
+            r = None if target is None else self.run(REMOVE, collection=target[0], oid=target[1])
+        if r is None and self.rows and key not in FREE and self.selected() is None:     # package 77: never a silent button
+            self.block.message.setText(self._tr("tabs_page.pick_row"))
+            self.block.message.setVisible(True)
+        return r
 
     def removable(self):
         """(collection, id) of the selected taken record, or None."""

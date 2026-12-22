@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBox
                                QListWidgetItem, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget)
 
 from wp.app import effect_editor as ee
-from wp.app import effect_text as et
+from wp.app import effect_targets as etg
 from wp.app import spell_self
 from wp.app import status_add as sa
 from wp.app import status_end as se
@@ -71,15 +71,15 @@ class EffectRow(QWidget):
 
     def __init__(self, win, take):
         super().__init__()
-        tr, ch = win.tr, win.session.character
+        tr = win.tr
+        self.offers = etg.offers(win.session, tr)      # package 77: every ability, skill, damage type ... by its name
         row = QHBoxLayout(self)
         row.setContentsMargins(0, 0, 0, 0)
         self.target, self.value, self.btype = QComboBox(), QLineEdit(), QComboBox()
         self.target.setEditable(True)
         self.target.setInsertPolicy(QComboBox.NoInsert)
-        for t in win.session.view("effect_targets"):
-            if not t.endswith(":") and not t.startswith("const:"):
-                self.target.addItem(et.target(tr, ch, t), t)
+        for t, words in self.offers:
+            self.target.addItem(words, t)
         self.target.setCurrentIndex(-1)
         self.target.completer().setFilterMode(Qt.MatchContains)
         self.target.lineEdit().setPlaceholderText(tr("status_add.target"))
@@ -93,9 +93,7 @@ class EffectRow(QWidget):
             row.addWidget(w, stretch)
 
     def form(self):
-        text = self.target.currentText().strip()
-        i = self.target.findText(text, Qt.MatchExactly)
-        return {"target": self.target.itemData(i) if i >= 0 else text, "value": self.value.text(),
+        return {"target": etg.id_of(self.offers, self.target.currentText()), "value": self.value.text(),
                 "btype": self.btype.currentData()}
 
     def clear(self):

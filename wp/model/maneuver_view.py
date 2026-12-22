@@ -92,7 +92,7 @@ def view_one(ch, m):
     for it in _held_weapons(ch):
         if not matches(m, weapon_tags(it)):
             continue
-        r = rec.main_record(ch, it.iid)
+        r = rec.main_record(ch, it.iid) or rec.default_record(ch, it)      # package 77: the attack the list shows
         if r is None:
             reasons.append(NO_RECORD)
             continue

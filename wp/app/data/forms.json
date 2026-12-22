@@ -41,6 +41,14 @@
   "natural_attacks.damage_stat": ["", "none", "str", "dex", "con", "int", "wis", "cha"],
   "one_shot.resource": "code:one_shot_resources"
  },
+ "words_note": "Package 77 (wp/app/form_words.py): the locale families that name the values of a list, by the field name; choice.<field>.<value> always comes first, a catalog list then takes the names of its entries.",
+ "words": {
+  "slot": ["slot"], "dtype": ["drive_type"], "grip": ["attack.grip"], "severity": ["tabs_page.severity"],
+  "damage_type": ["damage_type"], "extra_type": ["damage_type"], "recharge": ["rerolls.rule", "choice.usage.recharge"],
+  "usage.recharge": ["rerolls.rule"], "armor_type": ["choice.category"], "shield_type": ["choice.category"],
+  "resource": ["resource"], "source": ["resource"], "target": ["resource"], "stat": ["stat"], "damage_stat": ["stat"],
+  "save": ["param"], "attacks.kind": ["choice.attack_kind"], "module": ["catalog_module"], "catalog.module": ["catalog_module"]
+ },
  "limits": {
   "level": [1, 100],
   "ability:base": [0, 100],

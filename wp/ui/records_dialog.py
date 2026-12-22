@@ -5,6 +5,7 @@ remove_maneuver): every change a command (journal, undo). Stances are feats (the
 """
 from PySide6.QtWidgets import QComboBox, QDialog, QHBoxLayout, QLabel, QListWidget, QPushButton, QVBoxLayout
 
+from wp.app import attack_rows as ar
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
@@ -13,7 +14,7 @@ from wp.ui.form_dialog import open_form
 KINDS = ("pools", "attacks", "maneuvers")
 KEY = {"pools": "pid", "attacks": "rid", "maneuvers": "mid"}
 REMOVE = {"pools": ("remove_pool", "pid"), "attacks": ("remove_attack", "rid"), "maneuvers": ("remove_maneuver", "mid")}
-UNARMED, UNARMED_GROUP = "unarmed", "unarmed_combat"     # the new attack record starts unarmed (then its form)
+UNARMED = ar.UNARMED
 
 
 class RecordsDialog(SizedDialog, QDialog):
@@ -27,6 +28,10 @@ class RecordsDialog(SizedDialog, QDialog):
             self.kind.addItem(tr("records_dialog.kind." + k), k)
         self.kind.currentIndexChanged.connect(lambda _=0: self.reload())
         lay.addWidget(self.kind)
+        self.weapon = QComboBox()                 # package 77: the thing of a new attack record (shown for the attacks)
+        self.weapon.setToolTip(tr("records_dialog.weapon"))
+        self.weapon.setAccessibleName(tr("records_dialog.weapon"))
+        lay.addWidget(self.weapon)
         self.list = QListWidget()
         lay.addWidget(self.list, 1)
         bar = QHBoxLayout()
@@ -54,9 +59,22 @@ class RecordsDialog(SizedDialog, QDialog):
         kind = self.current()
         recs = getattr(self.session.character, kind)
         self.ids = [getattr(r, KEY[kind]) for r in recs]
+        self.fill_weapons(kind)
         self.list.clear()
         for r in recs:
-            self.list.addItem(getattr(r, "name", "") or getattr(r, KEY[kind]))
+            self.list.addItem(getattr(r, "name", "") or (ar.record_text(self.session, r, self.win.tr("attack.unarmed")) if kind == "attacks" else "") or getattr(r, KEY[kind]))
+
+    def fill_weapons(self, kind):
+        """What a new attack can be made with: unarmed and every weapon or shield of the character."""
+        self.weapon.setVisible(kind == "attacks")
+        if kind != "attacks":
+            return
+        now = self.weapon.currentData()
+        self.weapon.clear()
+        self.weapon.addItem(self.win.tr("attack.unarmed"), UNARMED)
+        for iid, name in ar.weapons(self.session):
+            self.weapon.addItem(name, iid)
+        self.weapon.setCurrentIndex(max(0, self.weapon.findData(now)))
 
     def select(self, oid):
         if oid in self.ids:
@@ -78,7 +96,7 @@ class RecordsDialog(SizedDialog, QDialog):
             if kind == "pools":
                 r = self._run("add_pool", name=tr("records_dialog.new_pool"))
             elif kind == "attacks":
-                r = self._run("add_attack", iid=UNARMED, group=UNARMED_GROUP)
+                r = self._run("add_attack", **ar.new_record(self.session, self.weapon.currentData() or UNARMED))
             else:
                 r = self._run("add_maneuver", name=tr("records_dialog.new_maneuver"))
             if not r.ok:

@@ -12,6 +12,9 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBox
                                QPushButton, QVBoxLayout)
 
 from wp.app import effect_editor as ee
+from wp.app import effect_targets as etg
+from wp.app import effect_text as et
+from wp.app import form_words
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui.dialog_size import SizedDialog
@@ -47,7 +50,7 @@ class EffectDialog(SizedDialog, QDialog):
         self.mode, self.scope, self.btype = QComboBox(), QComboBox(), QComboBox()
         for box, items in ((self.mode, MODES), (self.scope, SCOPES), (self.btype, ee.BTYPES)):
             for x in items:
-                box.addItem(x, x)
+                box.addItem(x, x)              # their words: retranslate
         for key, w in (("search", self.search), ("target", self.target), ("value", self.value), ("mode", self.mode),
                        ("condition", self.condition), ("scope", self.scope), ("situational", self.situational),
                        ("btype", self.btype)):
@@ -71,7 +74,7 @@ class EffectDialog(SizedDialog, QDialog):
         self.message.setObjectName("message")
         self.message.setWordWrap(True)
         lay.addWidget(self.message)
-        self.targets = tuple(self.session.view("effect_targets"))
+        self.offers = etg.offers(self.session, win.tr, consts=True)        # package 77: in words, the families by member
         self.effects = ()
         self._fill_carriers(collection, oid)
         self.retranslate()
@@ -86,7 +89,9 @@ class EffectDialog(SizedDialog, QDialog):
         self.carrier.clear()
         if self.catalog is not None:
             kind, eid = self.catalog
-            self.carrier.addItem("%s: %s" % (kind, eid), ("catalog", kind, eid))
+            self.carrier.addItem("%s: %s" % (self.tr("catalog.kind." + kind), form_words.entry_name(self.session, kind, eid,
+                                                                                                    self.win.lang())),
+                                 ("catalog", kind, eid))
         else:
             for coll, cid, name, _fields in ee.carriers(self.session):
                 self.carrier.addItem("%s: %s" % (self.tr("effects.kind." + coll), name), (coll, cid))
@@ -137,13 +142,11 @@ class EffectDialog(SizedDialog, QDialog):
         self.list.blockSignals(False)
 
     def describe(self, e):
-        parts = ["%s %s" % (e.target, e.value)]
-        if e.note == "replace":
-            parts.append(self.tr("effects.replace"))
+        parts = [et.effect(self.tr, self.session.character, e)]
         if e.condition:
             parts.append("[%s]" % e.condition)
         if e.scope:
-            parts.append(e.scope)
+            parts.append(self.tr("effects.scope." + e.scope))
         if e.situational:
             parts.append("(%s)" % e.situational)
         return " ".join(parts)
@@ -152,14 +155,14 @@ class EffectDialog(SizedDialog, QDialog):
         t = str(text or "").strip().lower()
         current = self.target.currentText()
         self.target.clear()
-        for x in self.targets:
-            if t in x.lower():
-                self.target.addItem(x, x)
+        for x, words in self.offers:
+            if t in x.lower() or t in words.lower():
+                self.target.addItem(words, x)
         self.target.setEditText(current if not t else (self.target.itemText(0) if self.target.count() else current))
 
     def _for_target(self, text):
         """What only a DR has: the tick "adds up" and the way to write what goes through it."""
-        dr = str(text).strip() == ee.DR
+        dr = etg.id_of(self.offers, text) == ee.DR
         self.stacks.setVisible(dr)
         self.value.setPlaceholderText(self.tr("effects.dr_hint") if dr else "")
 
@@ -167,7 +170,7 @@ class EffectDialog(SizedDialog, QDialog):
         if not 0 <= row < len(self.effects):
             return
         e = self.effects[row]
-        self.target.setEditText(e.target)
+        self.target.setEditText(etg.words_of(self.offers, e.target))
         self.value.setText(ee.form_of(e)["value"])
         self.stacks.setChecked(e.stacks)
         self.mode.setCurrentIndex(MODES.index("replace" if e.note == "replace" else "add"))
@@ -177,7 +180,7 @@ class EffectDialog(SizedDialog, QDialog):
         self.btype.setCurrentIndex(max(0, self.btype.findData(e.btype)))
 
     def form(self):
-        return {"target": self.target.currentText().strip(), "value": self.value.text(),
+        return {"target": etg.id_of(self.offers, self.target.currentText()), "value": self.value.text(),
                 "mode": self.mode.currentData(), "condition": self.condition.text(), "scope": self.scope.currentData(),
                 "situational": self.situational.text(), "btype": self.btype.currentData(),
                 "stacks": self.stacks.isChecked()}
@@ -214,6 +217,8 @@ class EffectDialog(SizedDialog, QDialog):
         self.setWindowTitle(tr("effects.title"))
         for key, lab in self.labels.items():
             lab.setText(tr("effects.form." + key))
+        self.condition.setPlaceholderText(tr("effects.form.condition_hint"))
+        self.condition.setToolTip(tr("effects.form.condition_tip"))
         self.stacks.setText(tr("effects.form.stacks"))
         self.stacks.setToolTip(tr("effects.form.stacks_tip"))
         self._for_target(self.target.currentText())
@@ -223,6 +228,8 @@ class EffectDialog(SizedDialog, QDialog):
             self.mode.setItemText(i, tr("effects.mode." + m))
         for i, sc in enumerate(SCOPES):
             self.scope.setItemText(i, tr("effects.scope." + (sc or "all")))
+        for i, b in enumerate(ee.BTYPES):
+            self.btype.setItemText(i, tr("btype." + b))
 
 
 def open_effects(win, catalog=None, collection="", oid=""):

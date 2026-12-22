@@ -2,8 +2,8 @@
 (<type>)". The target: effect_target.<id> of the locale, else number.<id> / stat.<id>; a prefix target
 ("stat:str", "skill:climb", "resist:fire", "save:fort", "pool_max:ki", "const:<id>") by the name of its tail: the
 ability, the skill, the damage type, the resource of the character, the rule label."""
-TAIL = {"stat": ("stat.",), "check": ("stat.",), "skill": ("skill.",), "resist": ("damage.",), "absorber": ("damage.",),
-        "percent": ("damage.",), "damage_part": ("damage.",), "save": ("number.",), "const": ("rules.",), "move": ("settings.move.", "param.")}
+TAIL = {"stat": ("stat.",), "check": ("stat.",), "skill": ("skill.",), "resist": ("damage.",), "absorber": ("resource.",),
+        "percent": ("damage.",), "damage_part": ("damage.",), "save": ("number.",), "const": ("rules.",), "move": ("move.", "settings.move.", "param.")}
 WHOLE = ("effect_target.", "number.", "number.sheet:", "param.", "resource.")
 
 
@@ -21,8 +21,8 @@ def target(tr, ch, name):
     head, sep, tail = name.partition(":")
     if not sep:
         return _first(tr, [p + name for p in WHOLE]) or name
-    if head == "pool_max" and ch is not None:
-        shown = next((p.name for p in ch.pools if p.pid == tail), None)
+    if head in ("pool_max", "absorber") and ch is not None:
+        shown = next((p.name for p in ch.pools if p.pid == tail.rpartition(":")[2]), None)
     elif head == "skill" and ch is not None:
         shown = next((_first(tr, ["skill." + s.name]) or s.name for s in ch.skills if s.name == tail), None)
     else:

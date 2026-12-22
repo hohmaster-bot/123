@@ -9,7 +9,7 @@ message is shown under the form and the dialog stays open. Opened only in the ed
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
                                QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
 
-from wp.app import change_text, form_enums, forms
+from wp.app import change_text, form_enums, form_words, forms
 from wp.app import status_end as se
 from wp.i18n import i18n
 from wp.ui import components as cp
@@ -85,7 +85,8 @@ class FormDialog(SizedDialog, QDialog):
 
     def _widget(self, f):
         if f.kind == forms.TABLE:
-            return TableField(f, label_of, self.win.tr, self.texts)
+            sub = f.table.get("enums", f.key)
+            return TableField(f, label_of, self.win.tr, self.texts, lambda key, value: self.word(sub, key, value))
         text = forms.text(f)
         if f.kind == forms.BOOL:
             w = QCheckBox()
@@ -93,7 +94,7 @@ class FormDialog(SizedDialog, QDialog):
         elif f.kind in (forms.ENUM, forms.REF, forms.BOOL3):
             w = QComboBox()
             for c in f.choices or ():
-                shown = self.texts.get(f.key, {}).get(c) or tl.label(self.win.tr, "choice.%s.%s" % (f.key, c), c)
+                shown = self.texts.get(f.key, {}).get(c) or self.word(self.form, f.key, c)
                 w.addItem(shown or "-", c)       # package 50 (GP61): a choice by its locale text when it has one
             i = w.findData(text)
             if i < 0 and text:
@@ -106,6 +107,10 @@ class FormDialog(SizedDialog, QDialog):
         else:
             w = QLineEdit(text)
         return w
+
+    def word(self, form, key, value):
+        """A choice in words, never an id of the program (package 77)."""
+        return form_words.word(self.session, self.win.tr, form, key, value, self.win.lang())
 
     def raws(self):
         """{key: the typed text (a bool for a check box)} of every field."""

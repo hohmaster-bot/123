@@ -11,6 +11,8 @@ from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
 from wp.core.frozen import FrozenDict
+from wp.model import classes as klass
+from wp.model import derived_view as dv
 from wp.model.class_types import GOOD, MEDIUM, POOR, SAVES, ClassInfo
 
 GROWTHS = (GOOD, MEDIUM, POOR)
@@ -58,6 +60,18 @@ MAGIC = ("progression", "progression_name", "progression_table", "progression_ma
 CASTERS = ("", "mana", "slots")             # "" / magic.MAGE / magic.SLOTS
 
 
+def first_die(ch, new):
+    """Package 77: level 1 = the maximum of the die (progression.md "Max HP"), so an untouched first roll follows the die of
+    the class (d8 of a new character -> d4 of a wizard); a character at full HP stays at full HP. Rolls typed by hand stay."""
+    old, die = klass.hit_die(ch), klass.hit_die(new)
+    if old == die or not ch.hp_rolls or ch.hp_rolls[0] != old:
+        return new
+    full = ch.hp_current == dv.hp_max(ch)
+    new = replace(new, hp_rolls=(die,) + tuple(ch.hp_rolls[1:]))
+    top = dv.hp_max(new)
+    return replace(new, hp_current=top if full else min(ch.hp_current, max(top, 0)) if ch.hp_current > 0 else ch.hp_current)
+
+
 @command
 def set_class(ch, class_id="", catalog=None):
     if not class_id:
@@ -68,7 +82,7 @@ def set_class(ch, class_id="", catalog=None):
     ci = class_info(entries[class_id])
     if ch.class_info is not None and ch.class_info.cid == class_id:      # package 51: the typed numbers are kept
         ci = replace(ci, **{k: getattr(ch.class_info, k) for k in TYPED + MAGIC})
-    return commit(replace(ch, class_id=class_id, class_info=ci), "set_class", "class %s" % class_id)
+    return commit(first_die(ch, replace(ch, class_id=class_id, class_info=ci)), "set_class", "class %s" % class_id)
 
 
 @command
