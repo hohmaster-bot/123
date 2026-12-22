@@ -3,6 +3,8 @@ package 73). of(session, name) -> the allowed values. Qt-free."""
 
 SPELL_SOURCES = ("training", "professionalism")   # package 51 (owner Q377): the source of a learned spell
 
+PACK_KINDS = ("race_abilities", "class_abilities", "feats", "classes")
+
 
 def _modules():
     from wp.catalog import catalog_filters as cf
@@ -32,6 +34,13 @@ def aftermaths(session):
     return tuple(here + [(e["id"], e["name"]) for e, _l in cs.merged(session.catalog("statuses")) if e["id"] not in have])
 
 
+def pack_entries(session):
+    """What a ready pack may hold (package 77): the abilities of races and classes, the feats, the classes; another entry can be
+    typed as <kind>:<id>."""
+    from wp.catalog import store as cs
+    return tuple("%s:%s" % (k, e["id"]) for k in PACK_KINDS for e, _l in cs.merged(session.catalog(k)))
+
+
 def of(session, name):
     from wp.commands import pool_cmds
     from wp.core import derived, effects
@@ -42,6 +51,8 @@ def of(session, name):
         return _change_targets(session)
     if name == "aftermaths":
         return ("",) + tuple(i for i, _n in aftermaths(session))
+    if name == "pack_entries":
+        return ("",) + pack_entries(session)
     if name == "trigger_targets":
         return _trigger_targets(session)
     own = tuple("pool:" + p.pid for p in session.character.pools) if name == "pool_action_sides" else ()

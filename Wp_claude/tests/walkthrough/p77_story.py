@@ -409,6 +409,7 @@ def s6(p):
 def main():
     import p77_story2  # noqa: F401 - the second part of the steps
     import p77_story3  # noqa: F401 - the third part
+    import p77_own  # noqa: F401 - the own entries of the player
     sys.stdout.reconfigure(encoding="utf-8")
     faulthandler.dump_traceback_later(int(os.environ.get("P77_HANGS", HANGS)), exit=True)
     last = sys.argv[1] if len(sys.argv) > 1 else ""

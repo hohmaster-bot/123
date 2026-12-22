@@ -6,9 +6,11 @@ list is a catalog (forms.json enums "catalog:<kind>"); the value as it is.
 """
 from wp.app import forms
 from wp.catalog import catalog_view as cv
+from wp.catalog import schema
 from wp.catalog import store as cs
 
 LANG = "ru"
+ENTRY = "entry"
 
 
 def catalog_of(form, key):
@@ -18,6 +20,8 @@ def catalog_of(form, key):
 
 
 def entry_name(session, kind, eid, lang=LANG):
+    if kind not in schema.KINDS:
+        return eid
     for e, _layer in cs.merged(session.catalog(kind)):
         if e["id"] == eid:
             return cv.display_name(e, lang)
@@ -29,6 +33,9 @@ def word(session, tr, form, key, value, lang=LANG):
         text = tr("%s.%s" % (family, value))
         if text != "%s.%s" % (family, value):
             return text
+    if key == ENTRY and ":" in value:      # an entry of a ready pack: its name and its kind
+        kind, _c, eid = value.partition(":")
+        return "%s (%s)" % (entry_name(session, kind, eid, lang), tr("catalog.kind." + kind))
     kind = catalog_of(form, key)
     return entry_name(session, kind, value, lang) if kind and value else value
 

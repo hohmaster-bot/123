@@ -223,6 +223,8 @@ def _catalog_fields(session, kind, eid):
         if f.get("type") == "list" and all(isinstance(x, str) for x in entry.get(name, ())):
             kind_ = LIST
         ch = tuple(str(x) for x in f["allowed"]) if f.get("allowed") else choices(session, name, "catalog")
+        if "%s.%s" % (kind, name) in DEF["plain"]:
+            ch = None
         if ch is not None:
             kind_ = REF if str(DEF["enums"].get(name, "")).startswith(CATALOG) else ENUM
         low, high = _limits("catalog", name)

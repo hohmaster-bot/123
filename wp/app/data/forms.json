@@ -24,7 +24,7 @@
   "items.kind": ["", "weapon", "shield", "misc", "ammo"],
   "grip": ["one", "off", "two"],
   "slot": "catalog:doll_slots",
-  "group": "catalog:weapon_groups",
+  "group": "catalog:weapon_groups", "entry": "code:pack_entries",
   "severity": ["light", "medium", "heavy"],
   "dtype": "catalog:drive_types",
   "triggers.event": "code:trigger_events",
@@ -49,6 +49,8 @@
   "resource": ["resource"], "source": ["resource"], "target": ["resource"], "stat": ["stat"], "damage_stat": ["stat"],
   "save": ["param"], "attacks.kind": ["choice.attack_kind"], "module": ["catalog_module"], "catalog.module": ["catalog_module"]
  },
+ "plain_note": "Package 77: catalog fields that are a plain text though another form has a list under the same name.",
+ "plain": ["class_abilities.group"],
  "limits": {
   "level": [1, 100],
   "ability:base": [0, 100],
@@ -100,7 +102,7 @@
   "catalog.pools": {"id": "id", "enums": "pools", "columns": [["name", "str"], ["max", "str"], ["start", "str"], ["restore", "str"], ["where", "str"]]},
   "catalog.natural_attacks": {"id": "id", "enums": "natural_attacks", "defaults": "natural_attack", "columns": [["name", "str"], ["dice", "str"], ["damage_type", "str"], ["extra", "str"], ["extra_type", "str"], ["attack_kind", "str"], ["stat", "str"], ["damage_stat", "str"], ["damage_mult", "number"], ["crit_range", "int"], ["crit_mult", "int"], ["keen", "bool"], ["finesse", "bool"], ["iterative_step", "int"], ["cost_reactions", "int"], ["cost_actions", "int"]]},
   "catalog.usage": {"one": true, "enums": "usage", "columns": [["charges", "int"], ["recharge", "str"]]},
-  "catalog.entries": {"columns": [["entry", "str"]]},
+  "catalog.entries": {"open": ["entry"], "columns": [["entry", "str"]]},
   "catalog.groups": {"columns": [["group", "str"]]},
   "catalog.parents": {"enums": "groups", "columns": [["group", "str"]]},
   "catalog.damage_parts": {"enums": "damage", "dict_rows": true, "columns": [["dice_count", "str"], ["die_size", "int"], ["flat", "str"], ["damage_type", "str"]]},
