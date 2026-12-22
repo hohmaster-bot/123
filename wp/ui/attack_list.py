@@ -11,38 +11,20 @@ dice (DESIGN.md 2). An attack that is not available (its weapon not in the hands
 from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import attack_rows as ar
+from wp.app.attack_words import FIXED, line_label
 from wp.app import icons as ic
 from wp.app import quick_more as qm
 from wp.i18n import numbers as num
 from wp.ui import components as cp
+from wp.ui import icons as ui_icons
+from wp.ui import roll_copy as rc
 from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.form_dialog import open_form
-from wp.ui import icons as ui_icons
 
 NL = "\n"
-FIXED = {"bab": "attack.line.bab", "size": "attack.line.size", "qualification": "attack.line.qualification",
-         "pain": "attack.line.pain", "iterative": "attack.line.iterative",
-         "two-weapon": "attack.line.twf",
-         "pain: race bonus": "attack.line.pain_race", "damage stat: none": "attack.line.no_stat"}
-
-
 def signed(n):
     return num.signed(int(n))
-
-
-def line_label(tr, label):
-    """A line label of attack_view as Russian words: "stat:str" -> Sila, "str:one" -> Sila (odna ruka), a bonus type
-    -> its name."""
-    if label in FIXED:
-        return tr(FIXED[label])
-    head, sep, tail = label.partition(":")
-    if sep and head == "stat":
-        return tr("stat." + tail)
-    if sep:
-        grip = tl.label(tr, "attack.grip." + tail, tail)
-        return tr("attack.line.stat_part", stat=tr("stat." + head), how=grip)
-    return tl.label(tr, "btype." + label, label)
 
 
 def source_text(tr, s):
@@ -167,13 +149,13 @@ class AttackList(QWidget):
     def _attack(self, tr, r, line):
         b = QPushButton(tr("attack.button", name=attack_name(tr, r), hit=signed(r["to_hit"])))
         b.setObjectName("small")
-        b.clicked.connect(lambda _=False, rid=r["id"]: self.block.run("use_attack", rid=rid))
+        b.clicked.connect(lambda _=False, rid=r["id"]: rc.press_attack(self.block.win, self.block.run, rid))
+        b.setEnabled(r["available"])
+        b.setToolTip(hit_tip(tr, r))
         session = self.block.session                      # package 79b D: the picture of the weapon
         toks, side = ui_icons.tokens(self.block.win, session)
         b.setIcon(ui_icons.icon(ic.attack(session, r), toks, side))
         b.setIconSize(ui_icons.size(side))
-        b.setEnabled(r["available"])
-        b.setToolTip(hit_tip(tr, r))
         dmg = QLabel(damage_text(tr, r))
         dmg.setToolTip(damage_tip(tr, r))
         crit = QLabel(crit_text(tr, r))
@@ -199,6 +181,11 @@ class AttackList(QWidget):
             out["twf"].setChecked(r["twf"])
             out["twf"].setToolTip(tr("attack.twf_tip"))
             out["twf"].clicked.connect(lambda on, rid=r["id"]: self.block.run("set_twf", rid=rid, on=bool(on)))
+        if r["kind"] == "attack":          # package 79b E: the copy sign and the right mouse button
+            win, rid = self.block.win, r["id"]
+            out["copy"] = rc.button(win, lambda: rc.copy_attack(win, self.block.run, rid))
+            out["copy"].setEnabled(r["available"])
+            rc.context(win, b, (("roll.copy", lambda: rc.copy_attack(win, self.block.run, rid)),))
         for w in out.values():
             line.addWidget(w)
         return out
@@ -224,4 +211,11 @@ class AttackList(QWidget):
         star.clicked.connect(lambda state, mid=r["id"]: self.block.run("set_favorite", kind="maneuver", oid=mid,
                                                                         on=bool(state)))
         line.addWidget(star)
-        return {"name": name, "numbers": nums, "cost": cost, "star": star}
+        win, mid = self.block.win, r["id"]
+        copy = rc.button(win, lambda: rc.copy_maneuver(win, mid))
+        copy.setEnabled(bool(r["rows"]))
+        line.addWidget(copy)
+        for w in (name, nums):
+            rc.context(win, w, (("roll.copy", lambda: rc.copy_maneuver(win, mid)),
+                                ("roll.copy_cmb", lambda: rc.copy_maneuver(win, mid, cmb=True))))
+        return {"name": name, "numbers": nums, "cost": cost, "star": star, "copy": copy}

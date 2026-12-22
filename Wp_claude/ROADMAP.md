@@ -120,5 +120,8 @@ Steps in order (each a package); next = Lite (Phase 5, after the owner's look at
 - From the package 62 check: the item professionalism requirement (Q374), the rule_refused detail (Q438). (The zero
   parts in Sources (Q449) and the state below 0 HP (Q426): done in package 63; the Russian journal (Q448): package 64.)
 
+- 1.2: github.com/Sirs0ri/deck20, a browser extension with a local server that writes into the chat
+  (the owner, package 79b: sending a roll straight into Roll20; not built).
+
 ## Phase 6 - release v1.0
 Archive old docs, final cleanup.

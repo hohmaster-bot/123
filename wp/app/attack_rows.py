@@ -14,6 +14,8 @@ maneuver(s): {"kind": "maneuver", "id", "name", "available", "reasons" (ids), "c
 Every number comes from the views attacks / maneuvers (wp/model/attack_view.py, maneuver_view.py); the names of the
 sources are the records that give them (D-SRC): an item, a status, a feat, a weapon group (its name), else the id.
 """
+from dataclasses import replace
+
 from wp.app import form_words
 from wp.model import attack_kind as akd
 from wp.model import attack_view as av
@@ -114,7 +116,8 @@ def attack_rows(ch):
 def maneuver_row(ch, m):
     return {"kind": "maneuver", "id": m.mid, "name": m.name, "available": bool(m.available),
             "reasons": tuple(m.reasons), "cost": tuple(m.cost),
-            "weapons": tuple((_name(ch, w.item), int(w.to_hit), int(w.damage), int(w.cmb)) for w in m.weapons)}
+            "weapons": tuple((_name(ch, w.item), int(w.to_hit), int(w.damage), int(w.cmb)) for w in m.weapons),
+            "rows": tuple(attack_row(ch, w.view) for w in m.weapons if w.view is not None)}    # the copied roll
 
 
 def rows(session):

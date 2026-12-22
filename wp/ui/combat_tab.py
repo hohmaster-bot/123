@@ -15,6 +15,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QMenu, QPushButton, QVBoxLayo
 from wp.app import rule_links as rl
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import roll_copy as rc
 from wp.ui import rule_links_ui as rlu
 from wp.ui.attack_list import AttackList
 from wp.ui.blocks import Block
@@ -247,17 +248,20 @@ class CombatBlock(Block):
         return acts
 
     def open_attacks(self):
-        """The folded attacks of a small window: {record id: action}, a click = use_attack."""
+        """The folded attacks of a small window: {record id: action}, a click = the attack button (use_attack, the roll copied)."""
         if self._tr is None:
             return {}
         menu, acts = self._menu(), {}
         for (kind, rid), w in self.attack_list.widgets.items():
-            texts = [x.text() for x in w.values()]
+            texts = [x.text() for k, x in w.items() if k != "copy"]
             a = menu.addAction("  ".join(texts))
             a.setToolTip(next(iter(w.values())).toolTip())
             if kind == "attack":
                 acts[rid] = a
                 a.setEnabled(w["button"].isEnabled())
-                a.triggered.connect(lambda _=False, r=rid: self.run("use_attack", rid=r))
+                a.triggered.connect(lambda _=False, r=rid: rc.press_attack(self.win, self.run, r))
+            else:                                  # package 79b E: a maneuver is copied
+                a.setEnabled(w["copy"].isEnabled())
+                a.triggered.connect(lambda _=False, m=rid: rc.copy_maneuver(self.win, m))
         self._popup(menu, self.buttons[FOLD])
         return acts

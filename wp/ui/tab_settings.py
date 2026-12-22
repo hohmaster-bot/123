@@ -27,6 +27,7 @@ from wp.ui.keys_box import KeysBox
 from wp.ui.lite_settings import LiteBox
 from wp.ui.look_preview import LookPreview
 from wp.ui.radial_box import RadialBox
+from wp.ui.roll_box import RollBox
 from wp.ui.shell_data import SHELL
 
 CLASSIC, LITE, KEYS, QUICK = "classic", "lite", "keys", "quick"
@@ -126,6 +127,8 @@ class SettingsPage(QWidget):
             self.lite = LiteBox(self.block.win)
             lay.addWidget(self.lite)
         elif sid == QUICK:                 # package 79 D
+            self.rolls = RollBox(self.block.win)     # package 79b E: on top, the menus below are long
+            lay.addWidget(self.rolls)
             self.radial = RadialBox(self.block.win)
             lay.addWidget(self.radial)
         elif sid == KEYS:                  # package 76 A
@@ -300,6 +303,7 @@ class SettingsPage(QWidget):
         self.lite.retranslate(tr)
         self.keys.retranslate(tr)
         self.radial.retranslate(tr)
+        self.rolls.retranslate(tr)
         self._show()
         self.fit_content()
 
@@ -371,5 +375,6 @@ class SettingsPage(QWidget):
             self.lite.refresh(s)
             self.keys.refresh(s)
             self.radial.refresh(s)
+            self.rolls.refresh(s)
         finally:
             self._busy = False

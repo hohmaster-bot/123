@@ -6,11 +6,14 @@ character's feats with charges and cooldown; a star makes one a favourite (set_f
 (package 40).
 """
 from PySide6.QtWidgets import QCheckBox, QComboBox, QHBoxLayout
+from shiboken6 import isValid
 
 from wp.app import ui_data
 from wp.ui import components as cp
 from wp.ui import params_logic as pl
+from wp.ui import roll_copy as rc
 from wp.ui import tab_logic as tl
+from wp.ui.flow_layout import fill_width, fit_columns
 from wp.ui.tab_pages import Page
 
 NEWLINE = "\n"
@@ -22,7 +25,7 @@ from wp.ui.tab_gear import InventoryPage  # noqa: E402,F401
 
 class SkillsPage(Page):
     TAB = "skills"
-    COLS = ("name", "tier", "ranks", "bonus")
+    COLS = ("name", "tier", "ranks", "bonus", "copy")
     ACTIONS = ("rank_up", "sources")
     EDITABLE = True                    # package 42 P2: the skill form (tier, ranks by hand, flags; editor mode)
     REMOVABLE = True                   # package 58 (GP24): Remove a skill (editor mode, remove_taken)
@@ -38,12 +41,44 @@ class SkillsPage(Page):
     def show_data(self, tr, s):
         rows = tl.skill_rows(s.view("skills"))
         self.summary.setText(tr("tabs_page.skills.summary", tp=s.view("training")["training"], n=len(rows)))
-        self.fill(rows, [(tl.skill_name(tr, name), tl.label(tr, "tier." + tier, tier), ranks, pl.signed(bonus))
+        self._drop_copies()
+        self.fill(rows, [(tl.skill_name(tr, name), tl.label(tr, "tier." + tier, tier), ranks, pl.signed(bonus), "")
                          for name, tier, ranks, bonus in rows])
+        self._copies(tr, [name for name, *_rest in rows])
         for r, (name, _tier, _ranks, _bonus) in enumerate(rows):     # package 58 (GP24): the sources on hover
             self.table.item(r, self.BONUS_COL).setToolTip(self.sources_tip(tr, s, name))
         if "sources" in self.buttons:
             self.buttons["sources"].setToolTip(tr("tabs_page.skills.sources_hint"))
+
+    def _drop_copies(self):
+        """The buttons of the rows before are gone from sight at once, not only when Qt deletes them."""
+        for b in getattr(self, "copy_buttons", {}).values():
+            if isValid(b):
+                b.hide()
+        for r in range(self.table.rowCount()):
+            self.table.removeCellWidget(r, self.COLS.index("copy"))
+        self.copy_buttons = {}
+
+    def _copies(self, tr, names):
+        """Package 79b E: every skill row has the copy sign and the right mouse button."""
+        win = self.block.win
+        if win is None:
+            return
+        self.copy_buttons = {}
+        for r, name in enumerate(names):
+            def do(sid=name):
+                return rc.copy_check(win, "skill:" + sid, tl.skill_name(win.tr, sid))
+            self.copy_buttons[name] = rc.button(win, do)
+            self.table.setCellWidget(r, self.COLS.index("copy"), self.copy_buttons[name])
+        fit_columns(self.table)
+        fill_width(self.table)
+        rc.context(win, self.table.viewport(), (("roll.copy", self.copy_selected),))
+
+    def copy_selected(self):
+        row = self.selected()
+        if row is None:
+            return None
+        return rc.copy_check(self.block.win, "skill:" + row[0], tl.skill_name(self.block.win.tr, row[0]))
 
     def sources_tip(self, tr, s, name):
         """"Ranks +1, Intelligence +2, advanced +3, <record> +1": every part of the bonus with its source."""

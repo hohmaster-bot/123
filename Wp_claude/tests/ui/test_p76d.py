@@ -38,6 +38,8 @@ def row(w, rid=RID):
         "mode", (True, True, 1, False))
 def _():
     s, w = tailed("row")
+    assert s.dispatch("start_combat").ok        # package 79b: out of combat the button only copies the roll
+    kit.settle()
     r = row(w)
     seen = r["from"].text() == ru("attack.from", name=TAIL["name"]), "1d8" in r["damage"].text()
     r["button"].click()

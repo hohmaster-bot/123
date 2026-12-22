@@ -2,7 +2,9 @@
 mechanics here: every kind goes the way its page or block goes (run_action.py, the resources block, Session.run_quick)."""
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
+from wp.ui import roll_copy as rc
 from wp.ui import run_action as act
+from wp.ui.screen_blocks import SAVES
 
 RESOURCES, HP, BALANCE = "resources", "hp", "balance"
 WEAR = ("unequip", "equip", "hands")
@@ -93,8 +95,13 @@ def _item(panel, i, cell):
     return panel.show_hint(i) if key is None else act.wear_item(panel.session, host.run, it, key)
 
 
-def _number(panel, i, _cell):
-    return panel.show_hint(i)
+def _number(panel, i, cell):
+    """The bonus and its parts; a skill or a save also copies its roll (package 79b; initiative is not copied)."""
+    hint = panel.show_hint(i)
+    if cell["kind"] == qc.SKILL or cell["id"] in SAVES:
+        name = qc.state(panel.session, panel.tr, panel.session.setting("language"), cell).name
+        rc.copy_check(panel.host.win, qc.number(cell), name)
+    return hint
 
 
 def _page(panel, _i, cell):
@@ -114,16 +121,18 @@ def _page(panel, _i, cell):
 
 
 def _attack(panel, _i, cell):
-    """The button of the attack row: the series and the reactions count there, a refusal is said."""
+    """The button of the attack row: the series and the reactions count there, a refusal is said, the roll is copied."""
     if not any(r["id"] == cell["id"] for r in qm.attacks(panel.session)):
         return gone(panel)
-    return panel.host.run("use_attack", rid=cell["id"])
+    return rc.press_attack(panel.host.win, panel.host.run, cell["id"])
 
 
 def _maneuver(panel, i, cell):
     if not any(r["id"] == cell["id"] for r in qm.maneuvers(panel.session)):
         return gone(panel)
-    return panel.show_hint(i)
+    hint = panel.show_hint(i)
+    rc.copy_maneuver(panel.host.win, cell["id"])
+    return hint
 
 
 def _stance(panel, _i, cell):

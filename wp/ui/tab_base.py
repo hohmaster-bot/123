@@ -23,7 +23,7 @@ class BasePage(GearPage):
     COLS = ("name", "base_slots", "base_buff", "effects", "charges", "state")
     EMPTY_BOX = True
     ACTIONS = ("take", "use", "minus", "plus", "set_charges", "activate", "durability", "card", "own_edit", "effects",
-               "drop", "new_base_item")
+               "copy_code", "drop", "new_base_item")
     REMOVABLE = True
     EDITABLE = True
 

@@ -113,6 +113,7 @@ def _():
 @S.case("press-attack", "an attack cell and the button of the attack row write the same journal line", True)
 def _():
     s, w = window("press_attack")
+    assert s.dispatch("start_combat").ok        # package 79b: out of combat the button only copies the roll
     rid = next(r["id"] for r in qm.attacks(s) if r["available"])
     block = w.blocks["combat"]
     block.refresh(s)

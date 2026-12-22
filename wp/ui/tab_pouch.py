@@ -15,7 +15,7 @@ from wp.ui.tab_gear import GearPage
 class PouchPage(GearPage):
     TAB = "pouch"
     COLS = ("name", "charges", "delete_empty", "weight", "effects")
-    ACTIONS = ("use", "minus", "plus", "set_charges", "to_bag", "card", "own_edit", "effects", "drop", "new_item")
+    ACTIONS = ("use", "minus", "plus", "set_charges", "to_bag", "card", "own_edit", "effects", "copy_code", "drop", "new_item")
     REMOVABLE = True
     EDITABLE = True
 

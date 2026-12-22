@@ -12,8 +12,8 @@
 - required_feat not owned -> unavailable ("feat_missing"). Losing a weapon never deletes a maneuver:
   it is only unavailable. Costs are shown, never spent. Reasons are ids for the UI.
 """
-from dataclasses import dataclass
-from typing import Tuple
+from dataclasses import dataclass, field
+from typing import Any, Tuple
 
 from wp.core import bonuses as bo
 from wp.model import attack_view as av
@@ -38,6 +38,7 @@ class ManeuverWeapon:
     to_hit: int = 0
     damage: int = 0
     cmb: int = 0
+    view: Any = field(default=None, compare=False)   # the attack these numbers are of (the copied roll, package 79b)
 
 
 @dataclass(frozen=True)
@@ -81,7 +82,7 @@ def _extra(ch, m):
 
 def _numbers(ch, m, item_id, record):
     a = av.attack(ch, record, _extra(ch, m))
-    return ManeuverWeapon(item=item_id, record=record.rid, to_hit=a.to_hit, damage=a.damage, cmb=a.cmb)
+    return ManeuverWeapon(item=item_id, record=record.rid, to_hit=a.to_hit, damage=a.damage, cmb=a.cmb, view=a)
 
 
 def _unarmed_record(ch):

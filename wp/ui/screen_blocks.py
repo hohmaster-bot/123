@@ -21,6 +21,7 @@ from wp.ui import params_logic as pl
 from wp.ui import components as cp
 from wp.ui.blocks import Block
 from wp.ui.flow_layout import FlowLayout
+from wp.ui import roll_copy as rc
 from wp.ui.sources_dialog import open_sources
 
 CELL_PAD = 2                           # px inside a number cell (UI, not a rule)
@@ -35,6 +36,7 @@ def load(path=DATA):
 
 
 SB = load()
+SAVES = ("fort", "ref", "will")          # the numbers that are a roll of the player
 
 
 def _repolish(w, name):
@@ -144,6 +146,12 @@ class ParametersBlock(GridBlock):
 
     def open_sources(self, nid):
         return open_sources(self.win, nid) if self.win is not None else None
+
+    def attach(self, win):
+        super().attach(win)
+        for nid, cell in self.cells.items():
+            if nid in SAVES:               # package 79b E: the right mouse button copies the roll of a save
+                rc.context(win, cell, (("roll.copy", lambda n=nid: rc.copy_check(win, n, win.tr("number." + n))),))
 
     def retranslate(self, tr):
         super().retranslate(tr)
