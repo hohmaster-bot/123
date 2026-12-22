@@ -414,6 +414,10 @@
       "ROW_CIRCLE": "the index of the circle in a page row (UI, not a rule)",
       "REC": "the index of the record in a page row (UI, not a rule)"
     },
+    "wp/ui/create_boxes.py": {
+      "MANY": "the range of the number fields of the creation window (UI, not a rule; package 79b)",
+      "TOP_CIRCLE": "the spin box range of a circle, circles 0-9 (UI, not a rule)"
+    },
     "wp/ui/tab_class.py": {
       "CHARGES_MAX": "the charges spin box range of the own ability form (UI, not a rule)",
       "MANA_MAX": "the spin box range of the typed class mana (UI, not a rule)",

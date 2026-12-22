@@ -40,13 +40,16 @@ def window(tag):
     return s, w
 
 
+VIEW_OF = {"weapons": "weapon", "weapon_groups": "group", "armor_shields": "armor", "items": "thing", "statuses": "buff"}
+
+
 def new_entry(s, w, kind, texts, rows=()):
     """The player's own catalog entry: the catalog page of the kind, "new entry" (editor mode), the fields, Save."""
     s.set_editor_mode(True)
     page = open_page(w, "catalogs").page
     page.types.setCurrentIndex(1 + list(ui_data.catalog_kinds()).index(kind))
     kit.settle()
-    d = page.act("new_entry")
+    d = page.act("new_entry").pick(VIEW_OF[kind])
     for key, value in texts.items():
         d.set_text(key, value)
     for key, values in rows:

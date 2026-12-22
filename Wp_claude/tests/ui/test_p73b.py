@@ -77,7 +77,7 @@ def rows(table, *cells):
 def potion(s, w):
     """The consumable made by hand: the short form, then the button "Change" of its row; the editor mode is off."""
     p = page(w, "inventory")
-    p.press("new_item")
+    p.quick_item("bag")
     d = w.item_dialog
     d.name.setText("Zelje")
     d.consumable.setChecked(True)

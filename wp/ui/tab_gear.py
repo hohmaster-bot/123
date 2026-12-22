@@ -290,4 +290,9 @@ class InventoryPage(GearPage):
             from wp.ui import share_ui
             win = self.block.win
             return share_ui.paste(win, self.session, self.run) if win is not None else None
-        return self.quick_item(gd.BAG)     # package 58 (GP22): the short form, the item appears at once
+        return self.create()               # package 79b: what to make first, then only its fields
+
+    def create(self):
+        from wp.ui.create_dialog import open_chooser
+        win = self.block.win
+        return open_chooser(win, take=True) if win is not None else None

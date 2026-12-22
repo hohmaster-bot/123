@@ -43,8 +43,7 @@ class Ability:
     bonuses: Tuple[Tuple[str, int], ...] = ()   # (source, value): items, quirks...
     damage: int = 0
     permanent: int = 0
-    # package 62 (owner 2026-12-14): the drain (permanent) entries for the Injuries tab: (when, points, the text the
-    # player typed); the sum is `permanent`, a lowered permanent drops the oldest points first
+    # package 62: the drain (permanent) entries of the Injuries tab (when, points, text); their sum is `permanent`
     drain_notes: Tuple[Tuple[str, int, str], ...] = ()
 
     @property
@@ -159,9 +158,12 @@ class Item:
     pouch: bool = False                # package 52: in the unload (RULES/gear.md "Belt (unload)"); carried, weighs
     text: str = ""                     # package 52: the description (a base item "by agreement with the master" too)
     requirements: str = ""             # package 52 (owner): the requirements, free text (hover, form); never blocks
-    requirements_met: bool = False     # package 52: "the character meets the conditions", ticked by the player
+    requirements_met: bool = False     # package 52: the player's tick "the character meets the conditions"
     worn_slot: str = ""                # package 69: the doll slot it is worn in when that is not its own (slot stays)
     delete_when_empty: bool = False    # package 69: removed by itself at quantity 0 (default: stays, grey)
+    attack_stat: str = ""              # package 79b: the stat to hit of the weapon; "" = the rule of its kind
+    damage_stat: Optional[str] = None  # package 79b: of its damage ("none" or a stat id) and the multiplier;
+    damage_mult: Optional[float] = None   # None = the rule of the kind / by the grip
 
 
 @dataclass(frozen=True)

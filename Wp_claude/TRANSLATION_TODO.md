@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3050)
+## Лишние ключи (нигде не нужны) (3111)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -509,6 +509,67 @@
 - `counter.overload`
 - `counter.pain`
 - `counter.speed`
+- `create.chooser`
+- `create.cost.charges`
+- `create.cost.grant`
+- `create.cost.mana`
+- `create.cost.name_hint`
+- `create.cost.none`
+- `create.cost.pool`
+- `create.cost.row_amount`
+- `create.cost.row_charges`
+- `create.cost.row_circle`
+- `create.cost.row_max`
+- `create.cost.row_name`
+- `create.cost.row_recharge`
+- `create.cost.slots`
+- `create.cost.spirit`
+- `create.cost.title`
+- `create.cost.what`
+- `create.effects_edit`
+- `create.effects_none`
+- `create.group.item`
+- `create.group.other`
+- `create.group.power`
+- `create.group.status`
+- `create.group.style`
+- `create.group_here`
+- `create.own_name`
+- `create.pattern`
+- `create.pattern_ok`
+- `create.pattern_pick`
+- `create.save`
+- `create.section.all`
+- `create.section.effects`
+- `create.section.extra`
+- `create.section.main`
+- `create.section.use`
+- `create.take`
+- `create.title`
+- `create.type.ability`
+- `create.type.armor`
+- `create.type.base_buff`
+- `create.type.buff`
+- `create.type.class`
+- `create.type.class_ability`
+- `create.type.consumable`
+- `create.type.debuff`
+- `create.type.feat`
+- `create.type.group`
+- `create.type.poison`
+- `create.type.race_ability`
+- `create.type.shield`
+- `create.type.skill`
+- `create.type.spell`
+- `create.type.style`
+- `create.type.summon`
+- `create.type.thing`
+- `create.type.training`
+- `create.type.weapon`
+- `create.type.worn`
+- `create.usage`
+- `create.usage_back`
+- `create.use_button`
 - `damage_type.acid`
 - `damage_type.bludgeoning`
 - `damage_type.cold`

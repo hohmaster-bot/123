@@ -210,12 +210,12 @@ SCHEMA_KIND = {"str": TEXT, "int": INT, "number": NUMBER, "bool": BOOL, "list": 
                "int_or_null": INT, "str_or_null": TEXT, "dice": TEXT, "bool_or_null": BOOL3}
 
 
-def _catalog_fields(session, kind, eid):
+def _catalog_fields(session, kind, eid, seed=None):
     """The fields of a catalog entry of a kind (catalog_schemas.json: name first, then the kind's fields; effects
     stay in the effect editor, D37)."""
     from wp.catalog import schema
     from wp.catalog import store as cs
-    entry = next((e for e, _l in cs.merged(session.catalog(kind)) if e["id"] == eid), {}) if eid else {}
+    entry = next((e for e, _l in cs.merged(session.catalog(kind)) if e["id"] == eid), {}) if eid else dict(seed or {})
     out = []
     for f in schema.SCHEMAS[kind]:            # the common fields (name, short name ...) first
         name = f["name"]
@@ -235,7 +235,7 @@ def _catalog_fields(session, kind, eid):
             ch = None
         if ch is not None:
             kind_ = REF if str(DEF["enums"].get(name, "")).startswith(CATALOG) else ENUM
-            if eid and entry.get(name) is None and not f.get("required") and "" not in ch:
+            if (eid or seed) and entry.get(name) is None and not f.get("required") and "" not in ch:
                 ch = ("",) + ch                    # package 77: nothing chosen is shown as nothing, not as the first choice
         low, high = _limits("catalog", name)
         value = entry.get(name)
@@ -264,7 +264,7 @@ def _class_fields(session):
             if ci.typed_numbers or key not in TYPED_ONLY]
 
 
-def fields(session, form, oid=""):
+def fields(session, form, oid="", seed=None):
     if form.startswith(PURCHASE):                  # package 42 P3: a structured training purchase
         from wp.app import purchase_forms
         return purchase_forms.fields(session, form[len(PURCHASE):])
@@ -273,7 +273,7 @@ def fields(session, form, oid=""):
     if form == CLASS:
         return _class_fields(session)
     if form.startswith(CATALOG):
-        return _catalog_fields(session, form[len(CATALOG):], oid)
+        return _catalog_fields(session, form[len(CATALOG):], oid, seed)
     out = _entry_fields(session, form, oid)
     if form == ITEMS and session.character is not None:   # package 47: the brand line only where the rule set has it
         from wp.model import rule_set

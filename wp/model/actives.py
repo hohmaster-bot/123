@@ -39,13 +39,26 @@ def spend_ref(a):
     return ref if kind == "feat" else ""
 
 
-def spend_pool(a):
-    """(pool id, n) the active spends ("pool:<id>:<n>"), or ("", 0)."""
+def spend_pool(a, ch=None, fid=""):
+    """(pool id, n) the active spends ("pool:<id>:<n>"; "grant:<id>:<n>" = the resource its ability fid brings, package
+    79b: the pool that carries it on the sheet), or ("", 0)."""
     kind, _, rest = a.spend.partition(":")
-    if kind != "pool":
+    if kind not in ("pool", "grant"):
         return "", 0
     pid, _, n = rest.partition(":")
+    if kind == "grant" and ch is not None:
+        ref = "feat:%s:%s" % (fid, pid)
+        pid = next((p.pid for p in ch.pools if p.source == ref), pid)
     return pid, int(n or 1)
+
+
+def spend_res(a):
+    """(counter, n) of "res:<mana / spirit>:<n>" or "res:slots:<circle>:<n>" (package 79b), else ("", 0)."""
+    kind, _, rest = a.spend.partition(":")
+    if kind != "res":
+        return "", 0
+    target, _, n = rest.rpartition(":")
+    return target, int(n or 1)
 
 
 def _numbers(ch, f, a):
@@ -61,8 +74,8 @@ def _numbers(ch, f, a):
     return tuple(out)
 
 
-def _charges(ch, a):
-    pid, _ = spend_pool(a)
+def _charges(ch, f, a):
+    pid, _ = spend_pool(a, ch, f.fid)
     if pid:
         from wp.model import pool_view as pv
         p = next((x for x in ch.pools if x.pid == pid), None)
@@ -82,7 +95,7 @@ def hover(ch, f, a):
         REGISTRY["use_active"](ch, fid=f.fid, aid=a.aid)
     except CommandError as err:
         refused, values = err.reason, tuple(err.params.get("values", ()))
-    return {"numbers": _numbers(ch, f, a), "charges": _charges(ch, a), "refused": refused, "values": values,
+    return {"numbers": _numbers(ch, f, a), "charges": _charges(ch, f, a), "refused": refused, "values": values,
             "ask": getattr(a, "ask", ""), "ask_number": asked_base(ch, a)}
 
 

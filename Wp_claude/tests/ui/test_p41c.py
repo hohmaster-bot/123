@@ -57,7 +57,7 @@ def _visible():
     return off, [p.buttons[k].isVisible() for k in KEYS]
 
 
-S.case("editor-only", "decision 2: the seven editing buttons only in the editor mode", ([False] * 7, [True] * 7))(
+S.case("editor-only", "decision 2: the editing buttons only in the editor mode; package 79b: \"Create...\" and \"Create from this\" in play too", ([False, True, True, False, False, False, False], [True] * 7))(
     _visible)
 
 

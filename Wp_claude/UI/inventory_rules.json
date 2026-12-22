@@ -250,6 +250,7 @@
   ["^window:RulesDialog", "editor", "settings.extra", "", "Числа правил (ответ Q460)"],
   ["^window:CharacterSheet", "rare", "sheet", "", "Лист персонажа, только чтение: щелчок по числу открывает его источники"],
   ["^window:RecordsDialog", "editor", "editor", "", "Пулы, атаки, приёмы"],
+  ["^window:(ChooserDialog|PatternDialog|ViewDialog)", "setup", "tabs", "", "Создание своей вещи (пакет 79b)"],
   ["^window:FormDialog", "editor", "editor", "", "Форма записи"],
   ["^window:choice_box:negative_ask", "combat", "actions", "", "Вопрос при ХП ниже 0"],
   ["^window:choice_box:unsaved", "rare", "menu", "", "Вопрос при закрытии"],
@@ -318,7 +319,7 @@
   "window:LayoutEditor": "Окно «Редактор раскладки»", "window:NotesDialog": "Окно «Заметки «!»»", "window:RecordsDialog": "Окно «Пулы, атаки, приёмы»",
   "window:ThemeEditor": "Окно «Редактор тем»", "window:RulesDialog": "Окно «Константы правил»", "window:CircleDialog": "Окно выбора круга",
   "window:PageWindow:statuses": "Окно статусов", "window:PageWindow:catalogs": "Окно «Каталог»", "window:PageWindow:settings": "Окно «Настройки»",
-  "window:choice_box:negative_ask": "Вопрос «ХП ниже 0»", "window:choice_box:unsaved": "Вопрос о сохранении", "window:FormDialog:catalog:*": "Форма записи каталога"
+  "window:choice_box:negative_ask": "Вопрос «ХП ниже 0»", "window:choice_box:unsaved": "Вопрос о сохранении", "window:FormDialog:catalog:*": "Форма записи каталога", "window:ChooserDialog": "Окно «Создать»: что именно", "window:PatternDialog": "Окно выбора образца", "window:ViewDialog:catalog:*": "Форма своей вещи по её виду"
  },
  "absent": [
   ["Настоящий портрет в шапке", "header", "Сейчас в блоке «Персонаж» пустая рамка"],

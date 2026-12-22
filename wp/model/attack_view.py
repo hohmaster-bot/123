@@ -122,9 +122,11 @@ def scope_ids(record):
 
 
 def attack_stat(ch, item, record):
-    """Record's stat > best of Str/Dex (finesse weapon + Finesse feat) > Str."""
+    """Record's stat > the stat of the weapon card (package 79b) > best of Str/Dex (finesse weapon + Finesse feat) > Str."""
     if record.stat:
         return record.stat
+    if item is not None and item.attack_stat:
+        return item.attack_stat
     by_kind = akd.default_attack_stat(ch, akd.kind(record, item))   # ranged / thrown: Dex by default (pkg 17)
     if by_kind:
         return by_kind

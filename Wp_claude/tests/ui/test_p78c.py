@@ -49,7 +49,7 @@ def make_saw(tag):
               [("one_shot", [{"resource": "temp_hp", "amount": "5"}])])
     s.set_editor_mode(True)
     page = inventory(w)
-    d = page.page_act("new_item")
+    d = page.quick_item("bag")
     d.name.setText(SWORD)
     d.accept()
     kit.settle()
@@ -103,7 +103,7 @@ def _():
 def _():
     s, w = window("card")
     page = inventory(w)
-    d = page.page_act("new_item")
+    d = page.quick_item("bag")
     d.name.setText("Rope")
     d.accept()
     kit.settle()

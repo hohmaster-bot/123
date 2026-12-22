@@ -27,7 +27,8 @@ class CatalogsPage(Page):
     COLS = ("id", "name", "type", "source", "layer")
     ACTIONS = ("buy", "add", "to_self", "effects", "copy_code", "paste_code", "new_file", "class_card") + EDITING   # Buy / Add (39), a new user file (40),
     # editing (41), the class card of the character's class (package 51, Q380: editor mode)
-    EDITOR_ACTIONS = EDITING + ("class_card",)   # package 41 P3: only in the editor mode (owner decision 2)
+    # package 79b: "Create..." and "Create from this" work in play too
+    EDITOR_ACTIONS = ("edit_entry", "delete", "reset", "export_file", "import_file", "class_card")   # the rest: editor mode
     NEEDS_ROW = False
 
     def __init__(self, block):
@@ -260,6 +261,7 @@ class CatalogsPage(Page):
             refusal = offer.get(key, True) if row is not None else True
             self.buttons[key].setEnabled(refusal is None)
             self.buttons[key].setToolTip(i18n.text_for(refusal, lang) if refusal not in (None, True) else "")
+        self.buttons["duplicate"].setEnabled(row is not None)
         self.buttons["to_self"].setVisible(row is not None and row.kind == SPELLS and self.session.character is not None)
         cost = gear_data.money_price(row.kind, row.entry) if row is not None else None
         if cost is not None and offer.get("buy") is None and self.session.character is not None:    # package 69
@@ -322,12 +324,11 @@ class CatalogsPage(Page):
         win, s, row = self.block.win, self.session, self.selected()
         if win is None:
             return None
-        if key == "new_entry":
-            kind = self.kind_of_view()
-            if not kind:
-                return self.say("tabs_page.catalogs.pick_type")
-            path = cf.file_of(s, kind, self.source.currentData() or "")
-            return open_form(win, "catalog:" + kind, "", title=self._tr("tabs_page.catalogs.new_entry"), path=path)
+        if key == "new_entry":             # package 79b: the chooser; the entry goes into the file of the source
+            from wp.ui.create_dialog import open_chooser
+            label = self.source.currentData() or ""
+            return open_chooser(win, "" if self.packs_tab() else self.kind.currentData() or "",
+                                path_of=lambda k: cf.file_of(s, k, label))
         if key == "import_file":
             src = win.ask_path(self._tr("tabs_page.catalogs.import_file"))
             if not src:
@@ -343,6 +344,12 @@ class CatalogsPage(Page):
             return self._done(cf.export_file(s, kind, label, dest) if dest else None)
         if row is None:
             return None
+        if key == "duplicate":             # package 79b: the form of its type filled from the entry
+            from wp.app import create as cr
+            from wp.ui.create_dialog import open_view
+            view = cr.view_of(row.kind, row.entry)
+            if view:
+                return open_view(win, view, pattern=row.id, path=s.catalog(row.kind).user.entry_files.get(row.id, ""))
         if key == "edit_entry":
             return open_form(win, "catalog:" + row.kind, row.id, title=self._tr("tabs_page.catalogs.edit_entry"))
         cmd = {"duplicate": ("catalog_duplicate_entry", {}), "delete": ("catalog_remove_entry", {"user_only": True}),

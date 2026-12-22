@@ -172,9 +172,9 @@ def _add_item():
     b = w.blocks["tabs"]
     page = b.tab_page("inventory")
     b.show_tab("inventory")
-    label = page.buttons["new_item"].text()
+    label = page.buttons["new_item"].text()                     # package 79b: "Create..."
     n0 = len(s.character.items)
-    page.buttons["new_item"].click()
+    page.quick_item("bag")
     dlg = w.item_dialog
     dlg.name.setText(ROPE)
     dlg.weight.setValue(3)
@@ -185,21 +185,21 @@ def _add_item():
     it = s.character.items[-1]
     rope = (it.name, it.weight_l, it.quantity, it.slot, it.carried, it.pouch, it.source)
     in_rows = ROPE in page.table.item([r[0] for r in page.rows].index(it.iid), 0).text()
-    page.buttons["new_item"].click()
+    page.quick_item("bag")
     dlg = w.item_dialog
     dlg.name.setText(FLASK)
     dlg.weight.setValue(12)
     dlg.place.setCurrentIndex(dlg.place.findData("pouch"))
     dlg.accept()
     warned = bool(b.message.text())
-    page.buttons["new_item"].click()
+    page.quick_item("bag")
     w.item_dialog.accept()                     # no name: nothing added
     return label, len(s.character.items) - n0, rope, in_rows, s.character.items[-1].pouch, warned
 
 
 S.case("add-item", "GP22: 'Dobavit' predmet' -> the short form: Verevka 3 L x 2, bag, slot belt: in the inventory at "
        "once (own); Flyaga 12 L to the unload (10 L): added with a warning; no name: nothing",
-       ("\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u043f\u0440\u0435\u0434\u043c\u0435\u0442", 2,
+       ("\u0421\u043e\u0437\u0434\u0430\u0442\u044c...", 2,
         (ROPE, 3, 2, "belt", True, False, "own"), True, True, True))(_add_item)
 
 

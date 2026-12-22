@@ -25,8 +25,9 @@ OPS = ("add", "change", "remove")
 
 
 class EffectDialog(SizedDialog, QDialog):
-    def __init__(self, win, catalog=None, collection="", oid=""):
-        super().__init__(win)
+    def __init__(self, win, catalog=None, collection="", oid="", draft=None):
+        super().__init__(draft if draft is not None else win)
+        self.draft = draft                     # package 79b: a list not saved yet (.rows, .field, .title)
         self.win, self.session, self.catalog = win, win.session, catalog       # catalog = (kind, eid) or None
         lay = QVBoxLayout(self)
         top = QHBoxLayout()
@@ -89,7 +90,10 @@ class EffectDialog(SizedDialog, QDialog):
     def _fill_carriers(self, collection, oid):
         self.carrier.blockSignals(True)
         self.carrier.clear()
-        if self.catalog is not None:
+        if self.draft is not None:
+            self.carrier.addItem(self.draft.title, ("draft",))
+            self.carrier.setVisible(False)
+        elif self.catalog is not None:
             kind, eid = self.catalog
             self.carrier.addItem("%s: %s" % (self.tr("catalog.kind." + kind), form_words.entry_name(self.session, kind, eid,
                                                                                                     self.win.lang())),
@@ -110,6 +114,8 @@ class EffectDialog(SizedDialog, QDialog):
         s = self.source()
         if s is None:
             return ()
+        if s[0] == "draft":
+            return (self.draft.field,)
         if s[0] == "catalog":
             return ee.CATALOG_KINDS.get(s[1], ("effects",))
         return next((f for c, _k, f in ee.CHARACTER if c == s[0]), ("effects",))
@@ -130,6 +136,8 @@ class EffectDialog(SizedDialog, QDialog):
         s, field = self.source(), self.field.currentData() or "effects"
         if s is None:
             self.effects = ()
+        elif s[0] == "draft":
+            self.effects = ee.draft_effects(self.draft.rows)
         elif s[0] == "catalog":
             _c, kind, eid = s
             self.effects = ee.catalog_effects(self.session, kind, eid, field)
@@ -205,7 +213,10 @@ class EffectDialog(SizedDialog, QDialog):
         s, field, row = self.source(), self.field.currentData() or "effects", self.list.currentRow()
         if s is None or (op != "add" and row < 0):
             return None
-        if s[0] == "catalog":
+        if s[0] == "draft":
+            r, rows = ee.draft_apply(self.draft.rows, op, row, self.form())
+            self.draft.set_rows(rows)
+        elif s[0] == "catalog":
             _c, kind, eid = s
             r = ee.catalog_apply(self.session, kind, eid, op, row, self.form(), field)
         else:

@@ -1,0 +1,266 @@
+"""Package 79b part A: "Create..." - first the chooser (five groups of types), then the form of that type only (data:
+forms.json "views"): the main section is open, the others folded, every field the view does not name is in "All fields".
+A new entry may start from a pattern of the catalog; it is saved to the player's own catalog and, with the tick, taken
+at once. The same form edits an existing entry. Works in play and in the editor mode."""
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPushButton,
+                               QVBoxLayout, QWidget)
+
+from wp.app import create as cr
+from wp.app import forms
+from wp.app import gear_data as gd
+from wp.i18n import i18n
+from wp.ui import components as cp
+from wp.ui import create_boxes as cb
+from wp.ui.dialog_size import SizedDialog
+from wp.ui.flow_layout import FlowLayout
+from wp.ui.form_dialog import FormDialog, label_of
+
+WORN = "worn"
+
+
+class ViewDialog(FormDialog):
+    def __init__(self, win, view, oid="", title="", path="", take=False, preset=None, pattern=""):
+        self.view, self.preset, self.kind = view, dict(preset or {}), cr.kind_of(view)
+        self.entry = cr._entry(win.session, self.kind, oid) if oid else {}
+        self.start = {} if oid else self.seeded(win, pattern)
+        super().__init__(win, forms.CATALOG + self.kind, oid,
+                         title or win.tr("create.title", what=win.tr("create.type." + view)), path)
+        tr = win.tr
+        self.pattern_button = None
+        if not oid and cr.patterns(self.session, view):
+            row = QHBoxLayout()
+            row.addWidget(QLabel(tr("create.pattern")))
+            self.pattern_button = QPushButton(tr("create.pattern_pick"))
+            self.pattern_button.clicked.connect(lambda _=False: self.pick_pattern())
+            row.addWidget(self.pattern_button)
+            row.addStretch(1)
+            self.head.addLayout(row)
+        self.take = QCheckBox(tr("create.take"))
+        self.take.setChecked(bool(take))
+        self.take.setVisible(not oid and cr.can_take(self.session, view))
+        self.foot.addWidget(self.take)
+        if not oid:
+            self.save_button.setText(tr("create.save"))
+
+    # ------------------------------------------------------------ the form
+    def seeded(self, win, pattern):
+        return cr.seed(win.session, self.view, pattern, lambda n: win.tr("create.own_name", name=n), self.preset)
+
+    def load_fields(self):
+        return cr.fields(self.session, self.view, self.start, self.oid)
+
+    def make_body(self):
+        tr = self.win.tr
+        values = self.entry if self.oid else self.start
+        by_key = {f.key: f for f in self.fields}
+        box = QWidget()
+        lay = QVBoxLayout(box)
+        self.sections, self.boxes, self.widgets = {}, {}, {}
+        for name, keys in cr.layout(self.view, self.fields):
+            if not keys:
+                continue
+            said = any(cr.filled(self.view, k, values.get(k)) for k in keys) or any(
+                values.get(cr.EFFECTS.get(k, "")) for k in keys)
+            sec = cb.Section(tr("create.section." + name), name == "main" or said)
+            self.sections[name] = sec
+            lay.addWidget(sec)
+            for key in keys:
+                if key in by_key:
+                    self.add_rows(sec.form, (by_key[key],))
+                elif key.startswith(cr.SPECIAL):
+                    self.add_box(sec.form, key, values)
+        lay.addStretch(1)
+        return box
+
+    def add_box(self, grid, key, values):
+        tr = self.win.tr
+        if key in cr.EFFECTS:
+            field = cr.EFFECTS[key]
+            w = cb.EffectsBox(self.win, field, values.get(field, ()), tr("effects.field." + field))
+            grid.addRow(tr("effects.field." + field), w)
+        elif key == cr.USAGE:
+            w = cb.UsageBox(tr, values.get("usage"), cr.VIEWS[self.view].get("recharge_first", ""))
+            grid.addRow(tr("create.usage"), w)
+        elif key == cr.COST:
+            w = cb.CostBox(self.win, values)
+            grid.addRow(tr("create.cost.title"), w)
+        else:
+            from wp.ui import group_boxes
+            w = group_boxes.box(self.win, key, values)
+            grid.addRow(tr("create." + key[1:]), w)
+        self.boxes[key] = w
+
+    # ------------------------------------------------------------ the pattern
+    def pick_pattern(self):
+        dlg = PatternDialog(self, cr.patterns(self.session, self.view))
+        self.pattern_dialog = dlg
+        if not self.win.quiet:
+            dlg.open()
+        return dlg
+
+    def use_pattern(self, eid):
+        """The fields filled from a catalog entry; the new entry has its own id and the name "<name> (own)"."""
+        self.start = self.seeded(self.win, eid)
+        self.fields = self.load_fields()
+        self.scroll.setWidget(self.make_body())
+
+    # ------------------------------------------------------------ saving
+    def drafts(self):
+        out = {}
+        for box in self.boxes.values():
+            out.update(box.value())
+        return out
+
+    def save(self):
+        lang = self.win.lang()
+        try:
+            r = self.save_old() if self.oid else self.save_new()
+        except forms.FormError as e:
+            cp.say(self.message, self.error_text(e), cp.ERROR)
+            return False
+        if r is not None and not r.ok:
+            cp.say(self.message, i18n.text_for(r, lang), cp.ERROR)
+            return False
+        cp.say(self.message, "")
+        self.accept()
+        return True
+
+    def save_new(self):
+        raws = self.raws()
+        values = forms._schema_types(self.kind, forms.parse_all(self.fields, raws))
+        entry = cr.compose(self.view, self.start, values, self.drafts())
+        if not str(entry.get("name", "")).strip():
+            raise forms.FormError("form.name_needed", ("name",))
+        r = self.session.catalog_command(self.kind, "catalog_add_entry", fields=entry, path=self.path)
+        self.results = [r]
+        if r.ok:
+            self.new_id = r.info["id"]
+            if self.take.isVisibleTo(self) and self.take.isChecked():
+                self.taken = cr.take(self.session, self.kind, self.new_id)
+                if self.taken is not None and not self.taken.ok:
+                    self.win.refusal(self.taken)
+        return r
+
+    def save_old(self):
+        self.results = list(forms.apply(self.session, self.form, self.raws(), self.oid))
+        changed = {}
+        for key, v in self.drafts().items():
+            old = self.entry.get(key)
+            if (v or None) != (old or None):
+                changed[key] = v if v is not None else {} if key in ("usage", "use_cost") else []
+        if changed and all(r.ok for r in self.results):
+            self.results.append(self.session.catalog_command(self.kind, "catalog_edit_entry", eid=self.oid, **changed))
+        return next((r for r in self.results if not r.ok), None)
+
+
+class PatternDialog(SizedDialog, QDialog):
+    def __init__(self, form, rows):
+        super().__init__(form)
+        self.form_window, self.rows = form, rows
+        tr = form.win.tr
+        self.setWindowTitle(tr("create.pattern_pick"))
+        lay = QVBoxLayout(self)
+        self.search = QLineEdit()
+        self.search.setPlaceholderText(tr("tabs_page.catalogs.search"))
+        self.search.textChanged.connect(lambda _="": self.fill())
+        lay.addWidget(self.search)
+        self.list = QListWidget()
+        self.list.itemDoubleClicked.connect(lambda _=None: self.choose())
+        lay.addWidget(self.list, 1)
+        bar = QHBoxLayout()
+        bar.addStretch(1)
+        self.ok = QPushButton(tr("create.pattern_ok"))
+        self.ok.clicked.connect(lambda _=False: self.choose())
+        bar.addWidget(self.ok)
+        lay.addLayout(bar)
+        self.shown = ()
+        self.fill()
+        self.setup_size(form.win, "create_pattern")
+
+    def fill(self):
+        text = self.search.text().strip().casefold()
+        self.shown = tuple(r for r in self.rows if text in r[1].casefold())
+        self.list.clear()
+        for _eid, name in self.shown:
+            self.list.addItem(name)
+
+    def choose(self):
+        i = self.list.currentRow()
+        if i < 0:
+            return
+        self.form_window.use_pattern(self.shown[i][0])
+        self.accept()
+
+
+class ChooserDialog(SizedDialog, QDialog):
+    """The five groups of "Create..."; the one that fits the catalog tab has the focus."""
+
+    def __init__(self, win, kind="", take=False, path_of=None):
+        super().__init__(win)
+        self.win, self.take, self.path_of = win, take, path_of or (lambda _k: "")
+        tr = win.tr
+        self.setWindowTitle(tr("create.chooser"))
+        lay = QVBoxLayout(self)
+        self.buttons, self.titles = {}, {}
+        here = cr.group_of(kind) if kind else ""
+        self.group = here
+        self.slot = QComboBox()
+        for sid in gd.slot_ids(win.session):
+            if sid:
+                self.slot.addItem(tr("slot." + sid), sid)
+        for group, types in cr.CHOOSER:
+            title = QLabel(tr("create.group." + group))
+            title.setObjectName("block_title")
+            self.titles[group] = title
+            lay.addWidget(title)
+            line = QWidget()
+            flow = FlowLayout(line)
+            for t in types:
+                b = QPushButton(tr("create.type." + t))
+                b.clicked.connect(lambda _=False, v=t: self.pick(v))
+                b.setAutoDefault(True)
+                self.buttons[t] = b
+                flow.addWidget(b)
+                if t == WORN:
+                    flow.addWidget(self.slot)
+            lay.addWidget(line)
+        lay.addStretch(1)
+        if here:
+            first = next(t for t in dict(cr.CHOOSER)[here] if cr.kind_of(t) == kind)
+            self.buttons[first].setDefault(True)
+            self.buttons[first].setFocus()
+            self.titles[here].setText(tr("create.group_here", name=tr("create.group." + here)))
+        self.setup_size(win, "create_chooser")
+
+    def pick(self, view):
+        preset = {"slot": self.slot.currentData()} if view == WORN and self.slot.count() else {}
+        self.accept()
+        return open_view(self.win, view, take=self.take, path=self.path_of(cr.kind_of(view)), preset=preset)
+
+
+def show(win, dlg):
+    win.form_dialog = dlg
+    if not win.quiet:
+        dlg.open()
+    return dlg
+
+
+def open_view(win, view, oid="", title="", path="", take=False, preset=None, pattern=""):
+    return show(win, ViewDialog(win, view, oid, title, path, take, preset, pattern))
+
+
+def edit_dialog(win, kind, oid, title=""):
+    """The form of the type of this entry, or None (a kind without a view keeps the plain form)."""
+    if not getattr(win.session, "editor_mode", False):
+        return None
+    entry = cr._entry(win.session, kind, oid)
+    view = cr.view_of(kind, entry) if entry else ""
+    return open_view(win, view, oid, title) if view else None
+
+
+def open_chooser(win, kind="", take=False, path_of=None):
+    dlg = ChooserDialog(win, kind, take, path_of)
+    win.create_chooser = dlg
+    if not win.quiet:
+        dlg.open()
+    return dlg

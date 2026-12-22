@@ -14,6 +14,7 @@ stay the player's (the GM polices it; the hover shows the numbers).
 """
 from dataclasses import replace
 
+from wp.commands import changes
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import effects as ef
 from wp.model import actives as ac
@@ -54,9 +55,15 @@ def use_active(ch, fid="", aid="", asked=None):
     if ref:
         r = REGISTRY["spend_charge"](new, owner_kind="feat", owner_id=ref)
         new, info["left"] = r.state, r.info.get("left")
-    pid, n = ac.spend_pool(a)
+    pid, n = ac.spend_pool(a, new, fid)
     if pid:
         new = REGISTRY["spend_pool"](new, pid=pid, n=n).state
+    target, n = ac.spend_res(a)
+    if target:                                 # package 79b: mana, spirit, slots; refused when short, like a pool
+        have = changes.value(new, target)
+        if have is None or have < n:
+            raise CommandError("not enough %s: %s of %d" % (target, have, n), "not_enough_resource", values=(n, have or 0))
+        new = changes.apply(new, target, -n, a.name)
     if a.drop_status:
         new = replace(new, statuses=tuple(ef.deactivate(s) if s.active and _dropped(s, a.drop_status) else s
                                           for s in new.statuses))

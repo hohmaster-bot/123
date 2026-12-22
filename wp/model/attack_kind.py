@@ -38,14 +38,19 @@ def damage_part(ch, record, item, ability_mod, grip_damage):
     """(label, value) of the stat part of the damage. grip_damage(mod, grip) = the melee grip rule."""
     k = kind(record, item)
     rs = ch.rules_settings
-    if k == MELEE and record.damage_stat is None and record.damage_mult is None:
+    own_stat, own_mult = record.damage_stat, record.damage_mult    # package 79b: else what the weapon card says
+    if own_stat is None and item is not None:
+        own_stat = item.damage_stat or None
+    if own_mult is None and item is not None:
+        own_mult = item.damage_mult
+    if k == MELEE and own_stat is None and own_mult is None:
         return "str:" + record.grip, grip_damage(ability_mod(ch, "str"), record.grip)
-    stat = record.damage_stat
+    stat = own_stat
     if stat is None:
         stat = {RANGED: rs.ranged_damage_stat, THROWN: rs.thrown_damage_stat}.get(k, "str")
     if stat == NONE:
         return "damage stat: none", 0
-    mult = record.damage_mult
+    mult = own_mult
     if mult is None:
         if k == MELEE:
             return "%s:%s" % (stat, record.grip), grip_damage(ability_mod(ch, stat), record.grip)

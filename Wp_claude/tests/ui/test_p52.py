@@ -88,7 +88,7 @@ def _inventory():
                                                                 weight_l=1),)))
     catalog_add(w, "items", "healing_potion")
     inv = page(w, "inventory")
-    inv.press("new_item")                  # package 58 (GP22): the short form "Dobavit' predmet"
+    inv.quick_item("bag")                  # package 58 (GP22): the short form "Dobavit' predmet"
     form = type(w.item_dialog).__name__ if getattr(w, "item_dialog", None) is not None else ""
     w.item_dialog.name.setText("Fonar'")
     w.item_dialog.slot.setCurrentIndex(w.item_dialog.slot.findData("belt"))     # it can be worn there

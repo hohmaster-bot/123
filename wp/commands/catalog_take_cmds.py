@@ -27,6 +27,7 @@ from dataclasses import replace
 from wp.catalog import class_catalog as ccat
 from wp.catalog import convert
 from wp.catalog import feats_catalog as fcat
+from wp.catalog import item_fields as itf
 from wp.catalog import race_catalog as rcat
 from wp.catalog import schema
 from wp.catalog import skills_catalog as sc
@@ -38,6 +39,7 @@ from wp.model import ids
 from wp.model import races
 from wp.model import trainings as trn
 from wp.model.character import Feat
+from wp.model.class_types import ClassActive
 from wp.model.spell_blocks import from_entry as status_block
 from wp.model.training_taken import TrainingTaken
 
@@ -78,10 +80,35 @@ def _feat(ch, entry, cost):
     if any(f.fid == entry["id"] for f in ch.feats):
         raise CommandError("feat already on the sheet: %s" % entry["id"], "feat_already_sheet", values=(entry["id"],))
     t = fcat.from_entries([entry]).templates[0]
+    try:
+        usage, actives = use_of(entry, t.fid, t.name)
+    except (KeyError, ValueError, TypeError, AttributeError) as e:
+        raise CommandError("bad entry %s: %s" % (entry["id"], e), "bad_entry", values=(entry["id"],))
     feat = Feat(fid=t.fid, title=t.name, flags=t.flags, source=CATALOG + t.fid, cost=cost, effects=t.effects,
                 granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls, pools=t.pools,
-                natural_attacks=t.natural_attacks, metamagic=t.metamagic)
+                natural_attacks=t.natural_attacks, metamagic=t.metamagic, usage=usage, actives=actives, text=t.desc)
     return replace(ch, feats=ch.feats + (feat,))
+
+
+def use_of(entry, fid, name):
+    """Package 79b (RULES/resources.md "Cost of a use"): the charges and the "use" button of an own ability from its
+    entry ("usage", "use_cost"): the button is an ordinary active, so it spends exactly what the entry says."""
+    usage = itf.decode("usage", entry.get("usage"))
+    cost = entry.get("use_cost") or {}
+    what, n = str(cost.get("resource", "")), int(cost.get("amount", 1))
+    if not what:
+        return usage, ()
+    if what == "charges":
+        spend = "feat:" + fid
+    elif what in ("mana", "spirit"):
+        spend = "res:%s:%d" % (what, n)
+    elif what == "slots":
+        spend = "res:slots:%d:%d" % (int(cost.get("circle", 0)), n)
+    elif what in ("pool", "grant"):                  # a resource of the sheet / the one this ability brings
+        spend = "%s:%s:%d" % (what, cost.get("pool", ""), n)
+    else:
+        raise ValueError("unknown cost %r" % what)
+    return usage, (ClassActive("use", name, "", spend),)
 
 
 def _race_ability(ch, entry, grants, cost, check):

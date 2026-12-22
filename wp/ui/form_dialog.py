@@ -53,23 +53,17 @@ class FormDialog(SizedDialog, QDialog):
                            "aftermath": dict(form_enums.aftermaths(self.session)),
                            "on_use_status": dict(form_enums.aftermaths(self.session)),
                            "target": change_text.target_names(tr, ch, win.lang())}, **self.texts)
-        self.fields = forms.fields(self.session, form, oid)
+        self.fields = self.load_fields()
         self.widgets = {}
         lay = QVBoxLayout(self)
-        box = QWidget()
-        grid = QFormLayout(box)
-        have = {f.key: f.value for f in self.fields}
-        self.one_end = END in have and ROUNDS in have      # package 72 D: how a status ends is ONE field
-        for f in self.fields:
-            if self.one_end and f.key == ROUNDS:
-                continue
-            w = EndField(tr, f.value or "", have[ROUNDS] or 0) if self.one_end and f.key == END else self._widget(f)
-            self.widgets[f.key] = w
-            grid.addRow(tr("status_end.label") if isinstance(w, EndField) else label_of(tr, f.key, form), w)
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setWidget(box)
-        lay.addWidget(scroll, 1)
+        self.head = QVBoxLayout()
+        lay.addLayout(self.head)
+        self.scroll = QScrollArea()
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setWidget(self.make_body())
+        lay.addWidget(self.scroll, 1)
+        self.foot = QVBoxLayout()
+        lay.addLayout(self.foot)
         self.message = QLabel()
         self.message.setObjectName("message")
         self.message.setWordWrap(True)
@@ -86,6 +80,27 @@ class FormDialog(SizedDialog, QDialog):
         self.results = []
         self.setWindowTitle(title or tr("form.title"))
         self.setup_size(win, "form:" + form.split(":")[0])
+
+    def load_fields(self):
+        return forms.fields(self.session, self.form, self.oid)
+
+    def make_body(self):
+        box = QWidget()
+        grid = QFormLayout(box)
+        self.add_rows(grid, self.fields)
+        return box
+
+    def add_rows(self, grid, fields):
+        """The rows of these fields into a form layout."""
+        tr = self.win.tr
+        have = {f.key: f.value for f in self.fields}
+        self.one_end = END in have and ROUNDS in have      # package 72 D: how a status ends is ONE field
+        for f in fields:
+            if self.one_end and f.key == ROUNDS:
+                continue
+            w = EndField(tr, f.value or "", have[ROUNDS] or 0) if self.one_end and f.key == END else self._widget(f)
+            self.widgets[f.key] = w
+            grid.addRow(tr("status_end.label") if isinstance(w, EndField) else label_of(tr, f.key, self.form), w)
 
     def _widget(self, f):
         if f.kind == forms.TABLE:
@@ -184,12 +199,18 @@ PLAY_FORMS = ("items_own", "items_base", "items_use", "items_unarmed", "feats_ow
 
 def open_form(win, form, oid="", title="", path=""):
     """Open the form of the sheet / a record / a catalog entry (only in the editor mode, owner decision 2; package
-    52: the short forms of the player's own items and abilities also in play)."""
+    52: the short forms of the player's own items and abilities also in play; package 79b: an entry with a view of its
+    type is edited by it, wp/ui/create_dialog.py)."""
     if form in PLAY_FORMS and win.session.character is not None:
         pass
     elif not getattr(win.session, "editor_mode", False) or win.session.character is None and not form.startswith(
             forms.CATALOG):
         return None
+    if form.startswith(forms.CATALOG) and oid:
+        from wp.ui.create_dialog import edit_dialog
+        dlg = edit_dialog(win, form[len(forms.CATALOG):], oid, title)
+        if dlg is not None:
+            return dlg
     dlg = FormDialog(win, form, oid, title, path)
     win.form_dialog = dlg
     if not win.quiet:

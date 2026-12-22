@@ -398,7 +398,7 @@ def _weight():
     settle()
     p = w.blocks["tabs"].pages["inventory"]
     start = s.view("items")["load"]["carried_l"]
-    p.press("new_item")
+    p.quick_item("bag")
     d = w.item_dialog
     d.name.setText("arrows")
     step = d.weight.singleStep(), d.weight.suffix()

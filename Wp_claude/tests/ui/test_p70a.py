@@ -120,7 +120,7 @@ def _():
     s, w = started()
     out = []
     for box in (None, "consumable", "immaterial"):
-        page(w, "inventory").press("new_item")
+        page(w, "inventory").quick_item("bag")
         d = w.item_dialog
         d.name.setText("Thing %s" % box)
         if box:

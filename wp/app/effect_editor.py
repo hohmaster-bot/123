@@ -66,17 +66,37 @@ def _refused(err):
     return DispatchResult(False, reason=err.reason, params={"values": err.values}, info={"text": str(err)})
 
 
-def catalog_apply(session, kind, eid, op, index=0, form=None, field="effects"):
-    have = list(catalog_effects(session, kind, eid, field))
+def _changed(have, op, index, form):
+    """The effects after add / change / remove; an EffectFormError: nothing is changed."""
+    have = list(have)
+    if op == "add":
+        have.append(ef.build(form))
+    elif not 0 <= int(index) < len(have):
+        raise ef.EffectFormError("not_found", ("effects", index))
+    elif op == "change":
+        have[int(index)] = ef.build(form, have[int(index)])
+    else:
+        del have[int(index)]
+    return have
+
+
+def draft_effects(rows):
+    """The Effect records of a list that is not saved yet (the creation window, package 79b)."""
+    return tuple(convert.effect(cs._plain(d)) for d in rows)
+
+
+def draft_apply(rows, op, index=0, form=None):
+    """(a result, the new rows) of add / change / remove on a list of the catalog form of effects."""
     try:
-        if op == "add":
-            have.append(ef.build(form))
-        elif not 0 <= int(index) < len(have):
-            raise ef.EffectFormError("not_found", ("effects", index))
-        elif op == "change":
-            have[int(index)] = ef.build(form, have[int(index)])
-        else:
-            del have[int(index)]
+        have = _changed(draft_effects(rows), op, index, form)
+    except ef.EffectFormError as e:
+        return _refused(e), list(rows)
+    return DispatchResult(True), [ef.to_data(x) for x in have]
+
+
+def catalog_apply(session, kind, eid, op, index=0, form=None, field="effects"):
+    try:
+        have = _changed(catalog_effects(session, kind, eid, field), op, index, form)
     except ef.EffectFormError as e:
         return _refused(e)
     return session.catalog_command(kind, "catalog_edit_entry", eid=eid, **{field: [ef.to_data(x) for x in have]})
