@@ -134,7 +134,13 @@ def narrative_rows(ch, kind):
         return [(x.stid, x.name, "", x.text) for x in ch.stories]
     if kind == "quirk":
         return [(k.kid, k.name, "burned" if k.burned else "active", k.text) for k in ch.quirks]
+    if kind == "lens":                     # package 77: "New World 11/15", red at 0, green at the max (narrative.md "Lens")
+        return [(x.lid, "%s %d/%d" % (x.name, x.value, x.max), lens_state(x), x.text) for x in ch.lenses]
     return []
+
+
+def lens_state(lens):
+    return "lens_red" if lens.value <= 0 else "lens_green" if lens.value >= lens.max else ""
 
 
 MANUAL = "manual:"

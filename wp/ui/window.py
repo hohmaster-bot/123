@@ -17,7 +17,7 @@ from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
 from wp.i18n import i18n
 from wp.i18n import numbers as num
 from wp.app import change_text, ui_data
-from wp.ui import look, menus, note_marks
+from wp.ui import look, menus, note_marks, qt_words
 from wp.ui import components as cp
 from wp.ui import theme_logic as thl
 from wp.ui.board import GAP, Board
@@ -201,6 +201,7 @@ class MainWindow(QMainWindow):
         return self.expanded
 
     def retranslate(self):
+        qt_words.install(self.lang())
         tr = self.tr
         self.update_title()
         menus.retranslate(self, tr)
@@ -319,7 +320,7 @@ class MainWindow(QMainWindow):
         self.messages.append(text)
         if self.quiet:
             return self.answer
-        return QMessageBox.question(self, self.tr("shell.error"), text) == QMessageBox.Yes
+        return QMessageBox.question(self, self.tr("shell.question"), text) == QMessageBox.Yes
 
     def ask_on_self(self, name):
         """Package 75 (owner): the cast spell can go to somebody else; tests set answer_self (else: yes)."""

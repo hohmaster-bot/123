@@ -452,6 +452,6 @@ def export(path):
 
 
 def number(text):
-    """The first number of a shown text ("+3", "−2", "12 / 14")."""
+    """The first number of a shown text ("+3", "-2", "12 / 14")."""
     m = re.search(r"[-\u2212+]?\d+", text or "")
     return int(m.group(0).replace(u"\u2212", "-")) if m else None

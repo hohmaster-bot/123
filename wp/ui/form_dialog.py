@@ -19,14 +19,14 @@ from wp.ui.end_field import EndField
 from wp.ui.form_table import TableField
 
 
-def label_of(tr, key):
+def label_of(tr, key, form=""):
     """form.field.<key> (a stat field: the stat name and form.field.ability_<field>, else form.field.<field>), else
     catalog.field.<key>, else the key."""
     if key.startswith(forms.ABILITY):
         _, a, f = key.split(":")
         own = "form.field.ability_" + f        # package 61: the damage / drain words of a stat
         return "%s (%s)" % (tr("stat." + a), tr(own) if tr(own) != own else tr("form.field." + f))
-    for k in ("form.field." + key, "catalog.field." + key):
+    for k in ("form.field.%s.%s" % (form, key), "form.field." + key, "catalog.field." + key):
         if tr(k) != k:
             return tr(k)
     return key
@@ -61,7 +61,7 @@ class FormDialog(SizedDialog, QDialog):
                 continue
             w = EndField(tr, f.value or "", have[ROUNDS] or 0) if self.one_end and f.key == END else self._widget(f)
             self.widgets[f.key] = w
-            grid.addRow(tr("status_end.label") if isinstance(w, EndField) else label_of(tr, f.key), w)
+            grid.addRow(tr("status_end.label") if isinstance(w, EndField) else label_of(tr, f.key, form), w)
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setWidget(box)
@@ -174,7 +174,8 @@ class FormDialog(SizedDialog, QDialog):
         return True
 
 
-PLAY_FORMS = ("items_own", "items_base", "items_unarmed", "feats_own", "spells_own", "statuses_own")   # pkg 52 / 53 / 56: also in play
+PLAY_FORMS = ("items_own", "items_base", "items_unarmed", "feats_own", "spells_own", "statuses_own", "drives_quest",
+              "quests", "courts", "stories", "lenses")   # pkg 52 / 53 / 56: also in play
 
 
 def open_form(win, form, oid="", title="", path=""):

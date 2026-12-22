@@ -147,7 +147,7 @@
   {
    "id": "block:combat/AttackList.widgets.*.button",
    "area": "block:combat",
-   "label": "Безоружный N",
+   "label": "Палка N",
    "kind": "button",
    "owner": "AttackList",
    "file": "wp/ui/attack_list.py",
@@ -1417,9 +1417,33 @@
    "note": "Полная форма записи"
   },
   {
+   "id": "form/courts",
+   "area": "form",
+   "label": "courts",
+   "kind": "form",
+   "owner": "FormDialog",
+   "file": "wp/app/data/forms.json",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Полная форма записи"
+  },
+  {
    "id": "form/drives",
    "area": "form",
    "label": "drives",
+   "kind": "form",
+   "owner": "FormDialog",
+   "file": "wp/app/data/forms.json",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Полная форма записи"
+  },
+  {
+   "id": "form/drives_quest",
+   "area": "form",
+   "label": "drives_quest",
    "kind": "form",
    "owner": "FormDialog",
    "file": "wp/app/data/forms.json",
@@ -1537,6 +1561,18 @@
    "note": "Короткая форма своей записи"
   },
   {
+   "id": "form/lenses",
+   "area": "form",
+   "label": "lenses",
+   "kind": "form",
+   "owner": "FormDialog",
+   "file": "wp/app/data/forms.json",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Полная форма записи"
+  },
+  {
    "id": "form/maneuvers",
    "area": "form",
    "label": "maneuvers",
@@ -1552,6 +1588,18 @@
    "id": "form/pools",
    "area": "form",
    "label": "pools",
+   "kind": "form",
+   "owner": "FormDialog",
+   "file": "wp/app/data/forms.json",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Полная форма записи"
+  },
+  {
+   "id": "form/quests",
+   "area": "form",
+   "label": "quests",
    "kind": "form",
    "owner": "FormDialog",
    "file": "wp/app/data/forms.json",
@@ -1657,9 +1705,21 @@
    "note": "Короткая форма своей записи"
   },
   {
+   "id": "form/stories",
+   "area": "form",
+   "label": "stories",
+   "kind": "form",
+   "owner": "FormDialog",
+   "file": "wp/app/data/forms.json",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Полная форма записи"
+  },
+  {
    "id": "lite:window/AttackList.widgets.*.button",
    "area": "lite:window",
-   "label": "Безоружный N",
+   "label": "Палка N",
    "kind": "button",
    "owner": "AttackList",
    "file": "wp/ui/attack_list.py",
@@ -3745,6 +3805,18 @@
    "note": "Меню статуса и меню фильтра (пакет 72)"
   },
   {
+   "id": "popup:statuses/Спрятать (действует дальше)",
+   "area": "popup:statuses",
+   "label": "Спрятать (действует дальше)",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
    "id": "popup:statuses/Убрать из избранного",
    "area": "popup:statuses",
    "label": "Убрать из избранного",
@@ -3883,6 +3955,18 @@
    "kind": "info",
    "owner": "resources",
    "file": "wp/app/views.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/app.py:main:ask",
+   "area": "question",
+   "label": "Программа уже запущена. Если изменять одного персонажа в дву",
+   "kind": "ask",
+   "owner": "main",
+   "file": "wp/ui/app.py",
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
@@ -5053,6 +5137,18 @@
    "note": "На своей вкладке"
   },
   {
+   "id": "tab:drives/DrivesPage.buttons.quest",
+   "area": "tab:drives",
+   "label": "Квест…",
+   "kind": "button",
+   "owner": "DrivesPage",
+   "file": "wp/ui/tab_pages.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:drives/DrivesPage.buttons.remove_taken",
    "area": "tab:drives",
    "label": "Удалить",
@@ -5737,6 +5833,18 @@
    "note": ""
   },
   {
+   "id": "tab:narrative/NarrativePage.buttons.card",
+   "area": "tab:narrative",
+   "label": "Изменить…",
+   "kind": "button",
+   "owner": "NarrativePage",
+   "file": "wp/ui/tab_narrative.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:narrative/NarrativePage.buttons.close",
    "area": "tab:narrative",
    "label": "Закрыть / открыть",
@@ -5771,6 +5879,30 @@
    "target": "editor",
    "duplicate": "edit_record",
    "note": "На своей вкладке"
+  },
+  {
+   "id": "tab:narrative/NarrativePage.buttons.minus",
+   "area": "tab:narrative",
+   "label": "−1",
+   "kind": "button",
+   "owner": "NarrativePage",
+   "file": "wp/ui/tab_narrative.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:narrative/NarrativePage.buttons.plus",
+   "area": "tab:narrative",
+   "label": "+1",
+   "kind": "button",
+   "owner": "NarrativePage",
+   "file": "wp/ui/tab_narrative.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
   },
   {
    "id": "tab:narrative/NarrativePage.buttons.remove",
@@ -7333,6 +7465,18 @@
    "note": "Редактор эффектов записи"
   },
   {
+   "id": "window:EffectDialog/EffectDialog.field",
+   "area": "window:EffectDialog",
+   "label": "не активирован / активирован",
+   "kind": "list",
+   "owner": "EffectDialog",
+   "file": "wp/ui/effect_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Редактор эффектов записи"
+  },
+  {
    "id": "window:EffectDialog/EffectDialog.list",
    "area": "window:EffectDialog",
    "label": "",
@@ -7561,6 +7705,42 @@
    "note": "Форма записи"
   },
   {
+   "id": "window:FormDialog:drives_quest/FormDialog.cancel_button",
+   "area": "window:FormDialog:drives_quest",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "FormDialog",
+   "file": "wp/ui/form_dialog.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:drives_quest/FormDialog.save_button",
+   "area": "window:FormDialog:drives_quest",
+   "label": "Сохранить",
+   "kind": "button",
+   "owner": "FormDialog",
+   "file": "wp/ui/form_dialog.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
+   "id": "window:FormDialog:drives_quest/FormDialog.widgets.*",
+   "area": "window:FormDialog:drives_quest",
+   "label": "Квест драйва",
+   "kind": "text",
+   "owner": "FormDialog",
+   "file": "wp/ui/form_dialog.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
    "id": "window:FormDialog:feats/FormDialog.cancel_button",
    "area": "window:FormDialog:feats",
    "label": "Отмена",
@@ -7611,7 +7791,7 @@
   {
    "id": "window:FormDialog:feats/TableField.list[*]",
    "area": "window:FormDialog:feats",
-   "label": "short_rest / long_rest / combat_start",
+   "label": "короткий отдых / длинный отдых / начало боя",
    "kind": "list",
    "owner": "TableField",
    "file": "wp/ui/form_table.py",
@@ -7707,7 +7887,7 @@
   {
    "id": "window:FormDialog:feats_natural/TableField.table",
    "area": "window:FormDialog:feats_natural",
-   "label": "Название, Кубик, Тип, Доп. урон, Тип доп. урона, Характерист",
+   "label": "Название, Кубик, Тип, Доп. урон, Тип доп. урона, Вид атаки, ",
    "kind": "table",
    "owner": "TableField",
    "file": "wp/ui/form_table.py",
@@ -11067,7 +11247,7 @@
   {
    "id": "window:StatusAddDialog/EffectRow.target",
    "area": "window:StatusAddDialog",
-   "label": "КД / Действий / Штраф доспеха к навыкам",
+   "label": "Сила / Ловкость / Выносливость",
    "kind": "list",
    "owner": "EffectRow",
    "file": "wp/ui/status_add.py",
@@ -11845,7 +12025,9 @@
   },
   {
    "id": "change_lens",
-   "files": [],
+   "files": [
+    "wp/ui/tab_narrative.py"
+   ],
    "frequency": "rare",
    "target": "more",
    "note": "Тренировка и внимание"
@@ -12981,7 +13163,9 @@
   },
   {
    "id": "set_status_hidden",
-   "files": [],
+   "files": [
+    "wp/ui/status_list.py"
+   ],
    "frequency": "rare",
    "target": "statuses",
    "note": ""
@@ -13007,7 +13191,9 @@
   },
   {
    "id": "set_twf",
-   "files": [],
+   "files": [
+    "wp/ui/attack_list.py"
+   ],
    "frequency": "editor",
    "target": "editor",
    "note": "Пулы, атаки, приёмы"
@@ -13290,6 +13476,7 @@
   "window:FormDialog:catalog:*",
   "window:FormDialog:class",
   "window:FormDialog:drives",
+  "window:FormDialog:drives_quest",
   "window:FormDialog:feats",
   "window:FormDialog:feats_natural",
   "window:FormDialog:items",

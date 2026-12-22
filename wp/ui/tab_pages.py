@@ -359,10 +359,13 @@ class DrivesPage(Page):
                 did = self.session.character.drives[-1].did
                 return open_form(self.block.win, "drives", did, title=self._tr("tabs_page.edit_record"))
             return r
+        if key == "quest" and self.target() is not None and self.block.win is not None:      # package 77: taken, closed, its text
+            from wp.ui.form_dialog import open_form
+            return open_form(self.block.win, "drives_quest", self.target()[1], title=self._tr("tabs_page.drives.quest_title"))
         return super().press(key)
 
     COLS = ("name", "type", "level", "principle", "quest", "comfort_received")
-    ACTIONS = ("up", "down", "add_drive")
+    ACTIONS = ("quest", "up", "down", "add_drive")
     EDITOR_ACTIONS = ("add_drive",)
 
     def __init__(self, block):
@@ -378,7 +381,7 @@ class DrivesPage(Page):
         lines = [tr("tabs_page.drives.summary", dist=dist, start=start, comfort=comfort["current"])]
         lines += [tr(k, values=tuple(vals)) for k, vals in rem]
         self.summary.setText("\n".join(lines))
-        self.fill(rows, [(name + (" !" if remind else ""), dtype, level, principle, quest, yes(tr, got))
+        self.fill(rows, [(name + (" !" if remind else ""), dtype, level, principle, tr("choice.quest_state." + quest), yes(tr, got))
                          for _did, name, dtype, level, principle, quest, got, remind in rows])
         self.quests = {d["did"]: d["quest"] for d in s.view("notebook")["drives"]}
         for r, row in enumerate(rows):
@@ -396,7 +399,7 @@ class DrivesPage(Page):
 
     def act(self, key):
         row = self.selected()
-        if row is None:
+        if row is None or key not in ("up", "down"):
             return None
         return self.run("drive_buy_up" if key == "up" else "drive_buy_down", did=row[0])
 

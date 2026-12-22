@@ -3,21 +3,24 @@ courts, stories and quirks of the notebook. A kind switch, a table (name, state,
 the actions through existing commands: Add (add_note), Edit text (edit_entry), Close / reopen a quest (edit_entry
 done), Burn / restore a quirk (burn_quirk), Remove (remove_entry). Read-only otherwise (D25).
 """
-from PySide6.QtWidgets import QComboBox, QLineEdit
+from PySide6.QtGui import QColor
+from PySide6.QtWidgets import QComboBox, QLineEdit, QSpinBox
 
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
+from wp.ui.shell_data import SHELL
 from wp.ui.tab_pages import EDIT, REMOVE, Page
 
-KINDS = ("quest", "court", "story", "quirk")
-COLLECTION = {"quest": "quests", "court": "courts", "story": "stories", "quirk": "quirks"}
-TEXT_FIELD = {"quest": "text", "court": "note", "story": "text", "quirk": "text"}
+KINDS = ("quest", "court", "story", "lens", "quirk")
+COLLECTION = {"quest": "quests", "court": "courts", "story": "stories", "lens": "lenses", "quirk": "quirks"}
+TEXT_FIELD = {"quest": "text", "court": "note", "story": "text", "lens": "text", "quirk": "text"}
+LENS = ("minus", "plus")
 
 
 class NarrativePage(Page):
     TAB = "narrative"
     COLS = ("name", "state", "text")
-    ACTIONS = ("add", "edit", "close", "remove")
+    ACTIONS = ("add", "card", "edit", "minus", "plus", "close", "remove")
     NEEDS_ROW = False
     FREE = ("add",)
     REMOVABLE = True
@@ -43,6 +46,10 @@ class NarrativePage(Page):
         self.extra.addWidget(self.kind)
         self.extra.addWidget(self.name_edit)
         self.extra.addWidget(self.text_edit, 1)
+        self.max = QSpinBox()                  # package 77: a lens is 1 of this number (narrative.md "Lens")
+        self.max.setRange(1, SHELL["lens"]["most"])
+        self.max.setValue(SHELL["lens"]["offer"])
+        self.extra.addWidget(self.max)
 
     def current_kind(self):
         return self.kind.currentData() or KINDS[0]
@@ -53,6 +60,9 @@ class NarrativePage(Page):
         self.name_edit.setPlaceholderText(tr("tabs_page.narrative.name"))
         self.text_edit.setPlaceholderText(tr("tabs_page.narrative.text"))
         kind = self.current_kind()
+        self.max.setPrefix(tr("tabs_page.narrative.lens_of"))
+        self.max.setToolTip(tr("tabs_page.narrative.lens_max"))
+        self.max.setVisible(kind == "lens")
         rows = tl.narrative_rows(s.character, kind)
         self.summary.setText(tr("tabs_page.narrative.summary", n=len(rows)))
         texts = [(name, tr("tabs_page.narrative.state." + state) if state else "", text)
@@ -60,20 +70,28 @@ class NarrativePage(Page):
         self.fill(rows, texts)
         links = s.view("links")                  # package 37: the quirk links both ways on hover
         danger = cp.danger_color(s, self.block.win)
-        for r, (oid, _name, _state, text) in enumerate(rows):
+        for r, (oid, _name, state, text) in enumerate(rows):
             tip = tl.link_tooltip(links, "quirk:" + oid, tr, danger, text) if kind == "quirk" else text
+            if kind == "lens" and state:       # the end states: red at 0, green at the max, and whom to ask
+                self.table.item(r, 0).setForeground(QColor(danger if state == "lens_red" else cp.good_color(s, self.block.win)))
+                tip = tr("tabs_page.narrative.tip." + state)
             for c in range(self.table.columnCount()):
                 self.table.item(r, c).setToolTip(tip)
         self.buttons["close"].setText(tr("tabs_page.narrative.close." + kind))
-        self.buttons["close"].setEnabled(bool(rows) and kind in ("quest", "quirk"))
-        for key in ("edit", "remove"):
+        self.buttons["close"].setEnabled(bool(rows))
+        self.buttons["close"].setVisible(kind in ("quest", "quirk"))
+        self.buttons["card"].setVisible(kind != "quirk")
+        for key in LENS:
+            self.buttons[key].setVisible(kind == "lens")
+        for key in ("edit", "card", "remove") + tuple(LENS):
             self.buttons[key].setEnabled(bool(rows))
         self.buttons["remove"].setVisible(kind != "quirk")   # package 40 P4: a quirk only in the editor mode
 
     def act(self, key):
         kind = self.current_kind()
         if key == "add":
-            r = self.run("add_note", kind=kind, name=self.name_edit.text().strip(),
+            more = {"max": self.max.value()} if kind == "lens" else {}
+            r = self.run("add_note", kind=kind, name=self.name_edit.text().strip(), **more,
                          **{TEXT_FIELD[kind]: self.text_edit.text().strip()})
             if r.ok:
                 self.name_edit.clear()
@@ -90,6 +108,11 @@ class NarrativePage(Page):
         if key == "edit":
             return self.run("edit_entry", collection=COLLECTION[kind], oid=oid,
                             **{TEXT_FIELD[kind]: self.text_edit.text().strip()})
+        if key in LENS:
+            return self.run("change_lens", lid=oid, delta=1 if key == "plus" else -1)
+        if key == "card" and self.block.win is not None:         # package 77: the name, the level of a court, the max of a lens
+            from wp.ui.form_dialog import open_form
+            return open_form(self.block.win, COLLECTION[kind], oid, title=self._tr("tabs_page.narrative.kind." + kind))
         if key == "remove":
             return self.run("remove_entry", collection=COLLECTION[kind], oid=oid)
         if kind == "quest":

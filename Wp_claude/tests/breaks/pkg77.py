@@ -2,6 +2,7 @@
 attacks"), then the bugs found by the check."""
 N, NU = ("model/test_pkg77a.py",), ("ui/test_p77a.py",)
 B, BU = ("model/test_pkg77b.py",), ("ui/test_p77b.py",)
+CU = ("ui/test_p77c.py",)
 NM, FT, FJ = "wp/model/natural.py", "wp/app/form_tables.py", "wp/app/data/forms.json"
 
 ENTRIES = [
@@ -43,12 +44,33 @@ ENTRIES = [
          rule="B: the effect goes to the ability it was opened for"),
     dict(id="p77-effect-targets", file="wp/ui/effect_dialog.py", old='        self._filter("")                   #', new="        #", suites=BU,
          rule="B: the targets are in the list before a search"),
-    dict(id="p77-pick-row", file="wp/ui/tab_pages.py", old='self.block.message.setText(self._tr("tabs_page.pick_row"))', new="pass", suites=BU,
+    dict(id="p77-pick-row", file="wp/ui/tab_pages.py", old='self.say("tabs_page.pick_row")', new="pass", suites=BU,
          rule="B: a button without a picked row says so"),
     dict(id="p77-altgr", file="wp/ui/overlay_win.py", old='    return " ".join(signs)\n', new='    return ""\n', suites=B,
          rule="C: Ctrl+Alt is AltGr: the signs it takes away"),
     dict(id="p77-altgr-warn", file="wp/ui/key_edit.py", old="            if signs:\n", new="            if False:\n", suites=BU,
          rule="C: the warning of the table of the keys"),
+    dict(id="p77-twf-list", file="wp/app/attack_rows.py", old='        if row["twf"] and a.available:\n', new="        if False:\n", suites=CU,
+         rule="D: both attacks of two weapons with their penalties"),
+    dict(id="p77-twf-off-grip", file="wp/commands/attack_cmds.py", old='        ch = _stored(ch, off, "off") ', new="        ch = _stored(ch, off) ", suites=CU,
+         rule="D: the off hand gets half of the Str bonus"),
+    dict(id="p77-lens", file="wp/ui/tab_narrative.py", old='delta=1 if key == "plus" else -1)', new="delta=1)", suites=CU, rule="D: a lens goes both ways"),
+    dict(id="p77-lens-state", file="wp/ui/tab_logic.py", old='"lens_red" if lens.value <= 0', new='"" if lens.value <= 0', suites=CU,
+         rule="D: a lens at zero is an end state"),
+    dict(id="p77-court-card", file=FJ, old='"fields": ["name", "level", "tier", "note"]', new='"fields": ["name", "note"]', suites=CU,
+         rule="D: the level and tier of a court"),
+    dict(id="p77-drive-quest", file="wp/ui/form_dialog.py", old=' "drives_quest",\n', new="\n", suites=CU, rule="D: the quest of a drive in play"),
+    dict(id="p77-item-fields", file=FJ, old='"crit_range", "crit_mult", "keen", "range_ft",', new='"crit_mult", "keen", "range_ft",', suites=CU,
+         rule="D: the weapon numbers in the form of a thing on the sheet"),
+    dict(id="p77-keep-text", file="wp/ui/tab_narrative.py", old='if key == "edit" and text and not', new='if key == "edit" and False and not', suites=CU,
+         rule="D: an empty field does not erase the text"),
+    dict(id="p77-window-least", file="wp/ui/dialog_size.py", old="        if self.LEAST is None or", new="        if True or", suites=CU,
+         rule="D: a page window is never tiny"),
+    dict(id="p77-two-copies", file="wp/ui/app.py", old="    return lock, not free and", new="    return lock, False and", suites=CU,
+         rule="D: two copies on one folder"),
+    dict(id="p77-qt-words", file="wp/ui/qt_words.py", old="        app.installTranslator(t)\n", new="        pass\n", suites=CU,
+         rule="D: Yes / No / OK / Cancel in the language of the program"),
+    dict(id="p77-hide", file="wp/ui/status_list.py", old="value=not it.hidden)", new="value=False)", suites=CU, rule="D: a status can be hidden"),
     dict(id="p77-wide-font", file="Wp_claude/tools/ds_inner.py", old="        cw = wide[col]\n", new="        cw = room // 3\n",
          suites=("ui/test_p65b.py",), rule="C: the words of the AC cells do not depend on the font"),
 ]

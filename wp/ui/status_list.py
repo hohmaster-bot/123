@@ -122,6 +122,8 @@ class StatusBox(QFrame):
                 lambda: b.favorite(it.key, not it.favorite))
             add("effects", tr("statuses.menu.effects"), lambda: b.open_effects(it.key))
             add("form", tr("statuses.menu.form"), lambda: b.edit(it.key))
+            add("hide", tr("statuses.menu.show" if it.hidden else "statuses.menu.hide"),
+                lambda: b.run("set_status_hidden", sid=it.key, value=not it.hidden))      # package 77
             add("picture", tr("statuses.menu.picture"), lambda: b.picture(it))
             add("delete", tr("statuses.menu.delete"), lambda: b.run("delete_status", sid=it.key))
             if getattr(b.session, "editor_mode", False):     # package 40 P4 (decision 5): editor mode only

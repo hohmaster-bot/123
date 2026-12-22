@@ -87,6 +87,12 @@ def danger_color(session, win):
     return qss.all_colors(theme, qss.fallback_of(theme))["button_danger_text"]
 
 
+def good_color(session, win):
+    """The colour of a good number of the active theme (a table cell)."""
+    theme = win.theme() if win is not None else session.theme()
+    return qss.all_colors(theme, qss.fallback_of(theme))["stat_good"]
+
+
 def tabular(font):
     out = QFont(font)
     out.setFeature(QFont.Tag(TNUM), 1)
