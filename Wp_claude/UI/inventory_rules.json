@@ -190,6 +190,7 @@
   ["^menu:bar/top.catalog", "rare", "menu", "", "Окно (ответ Q458); ещё путь: «Ещё», когда вкладки не помещаются"],
   ["^menu:character/characters$", "rare", "menu", "", ""],
   ["^menu:help/about$", "rare", "menu", "", ""],
+  ["^menu:help/program_folder$", "rare", "menu", "", ""],
   ["^window:(CharactersDialog|BackupsDialog|AboutDialog)/", "rare", "menu", "", ""],
   ["^window:(PasteDialog|LongCodeDialog)/", "rare", "tabs", "", ""],
   ["^window:(BonusDialog)/", "rare", "more", "", ""],

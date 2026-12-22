@@ -22,6 +22,7 @@ LOCK = "wipefinder.lock"
 MUTEX = "WipeFinderAppMutex"           # the installer asks to close the program while this exists
 LOG = "log"
 LANG = "ru"                            # before the settings are read
+EXAMPLE = "E:\\Games\\WipeFinder"       # a place a program can always write to
 
 
 def data_dirs(argv, home=None):
@@ -120,7 +121,7 @@ def prepare(base, say=_say, home=None):
     """The data folder before anything is read: it can be written; the first start of the built program offers to copy
     the characters of an earlier version. False = the program cannot start (nothing was written anywhere else)."""
     if not paths.writable(base):
-        say(i18n.t("shell.folder_readonly", LANG, folder=base))
+        say(i18n.t("shell.folder_readonly", LANG, folder=base, example=EXAMPLE))
         return False
     parts = (SHELL["characters_folder"], SHELL["settings_folder"])
     if paths.installed():

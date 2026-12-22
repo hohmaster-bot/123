@@ -1,0 +1,5 @@
+# WipeFinder (package 80): the pinned versions the build uses (Wp_claude/tools/build_exe.py). Only QtCore, QtGui,
+# QtWidgets and QtSvg are imported, so PySide6-Essentials is enough.
+PySide6-Essentials==6.12.0
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.9

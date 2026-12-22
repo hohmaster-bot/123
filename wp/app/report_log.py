@@ -74,7 +74,6 @@ class Report:
         def opened(who):
             got = real_open(who)
             self.seen = max((e.seq for e in got.log), default=0)
-            self.add("open", "character opened")
             return got
 
         session.open = opened
@@ -92,7 +91,7 @@ class Report:
         return call
 
     def _head(self, facts):
-        lines = ["WipeFinder %s" % version.VERSION, "Windows %s" % platform.platform(),
+        lines = ["WipeFinder %s" % version.VERSION, "Windows %s (%s)" % (platform.release(), platform.version()),
                  "written %s" % time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(self.clock()))]
         return lines + ["%s: %s" % (k, scrub(v, self.roots)) for k, v in facts]
 

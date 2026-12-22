@@ -58,4 +58,8 @@ ENTRIES = [
          suites=PD, rule="A: no folder names in the log"),
     dict(id="p80-log-keep", file="wp/app/report_log.py", old="            for name in old[:-KEEP]:",
          new="            for name in ():", suites=PD, rule="A: the newest 10 log files stay"),
+    # ------------------------------------------------------------ D: the program checks itself
+    dict(id="p80-selftest-count", file="wp/catalog/store.py", old="                data[\"entries\"] += [_plain(e) for e in part.entries]",
+         new="                data[\"entries\"] += [_plain(e) for e in part.entries][1:]", suites=("ui/test_p80d.py",),
+         rule="D: the selftest counts every shipped catalog against its files"),
 ]

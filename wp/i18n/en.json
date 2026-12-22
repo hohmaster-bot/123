@@ -834,7 +834,7 @@
  "resources.damage_type": "Damage type",
  "resources.edit_plain": "No OT for it",
  "resources.edit_plain_tip": "Ticked: the number simply changes, without damage reduction, balance, OT or pain. Not ticked: a loss of HP follows the ordinary rules, like a simple hit of that number without a type.",
- "shell.folder_readonly": "WipeFinder cannot write to the folder:\n{folder}\n\nInstall the program elsewhere (for example E:\\Games\\WipeFinder) or remove the write protection of the folder.",
+ "shell.folder_readonly": "WipeFinder cannot write to the folder:\n{folder}\n\nInstall the program elsewhere (for example {example}) or remove the write protection of the folder.",
  "shell.newer_settings": "The settings or the own catalog were made by a newer version of WipeFinder ({name}): the program keeps a copy before changing them",
  "shell.old_data": "Characters of an earlier version were found. Copy them here?",
  "shell.old_data_failed": "The characters of the earlier version could not be copied: {error}",
