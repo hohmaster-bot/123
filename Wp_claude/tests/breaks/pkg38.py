@@ -152,7 +152,7 @@ ENTRIES = [
          new="    allowed = (\"effects_off\",) if collection == \"items\" else (\"effects\",)", suites=M5,
          rule="D17: an item effect goes to the chosen tab"),
     dict(id="p38-eff-catalog-check", file="wp/app/effect_editor.py",
-         old="            have.append(ef.build(form))", new="            have.append(ef.Effect(str(dict(form)[\"target\"]), dict(form)[\"value\"]))",
+         old="        have.append(ef.build(form))", new="        have.append(ef.Effect(str(dict(form)[\"target\"]), dict(form)[\"value\"]))",
          suites=M5, rule="decision 9: an invalid catalog effect is never saved"),
     dict(id="p38-eff-catalog-save", file="wp/app/session.py",
          old="            result = catalog_dispatch(self.catalog(kind), command, **params)\n            cs.save(result.state.user)",

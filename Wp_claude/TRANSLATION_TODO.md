@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3209)
+## Лишние ключи (нигде не нужны) (3242)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -95,6 +95,8 @@
 - `attack.edit`
 - `attack.edit_tip`
 - `attack.favorite_tip`
+- `attack.free`
+- `attack.free_unqualified`
 - `attack.from`
 - `attack.from_tip`
 - `attack.grip.off`
@@ -116,11 +118,14 @@
 - `attack.maneuver_weapon`
 - `attack.missing`
 - `attack.off_hand`
+- `attack.ordinary`
 - `attack.part.bludgeoning`
 - `attack.part.force`
 - `attack.part.piercing`
 - `attack.part.pure`
 - `attack.part.slashing`
+- `attack.series`
+- `attack.series_tip`
 - `attack.tip.crit`
 - `attack.tip.line`
 - `attack.tip.part`
@@ -529,6 +534,9 @@
 - `combat.out`
 - `combat.quick`
 - `combat.rare_hint`
+- `combat.react.free`
+- `combat.react.free_tip`
+- `combat.react.spend`
 - `combat.reactions`
 - `combat.restore`
 - `combat.restore_hint`
@@ -1376,6 +1384,7 @@
 - `journal.cmd.equip_to_slot`
 - `journal.cmd.exchange_comfort`
 - `journal.cmd.fire_trigger`
+- `journal.cmd.free_attack`
 - `journal.cmd.gain_fight_comfort`
 - `journal.cmd.gain_pool`
 - `journal.cmd.hit_item`
@@ -2313,6 +2322,27 @@
 - `rest_dialog.option`
 - `rest_dialog.stat`
 - `rest_dialog.taken`
+- `roll.attack`
+- `roll.box`
+- `roll.button_copies`
+- `roll.cmb`
+- `roll.copied`
+- `roll.copy`
+- `roll.copy_cmb`
+- `roll.copy_mark`
+- `roll.damage`
+- `roll.damage_types`
+- `roll.format`
+- `roll.format.labels`
+- `roll.format.rolls`
+- `roll.lucky`
+- `roll.nothing`
+- `roll.tick.attack`
+- `roll.tick.damage`
+- `roll.tick.lucky`
+- `roll.word.attack`
+- `roll.word.damage`
+- `roll.word.lucky`
 - `rule_links.tip`
 - `rules_dialog.col.changed`
 - `rules_dialog.col.default`
@@ -2774,6 +2804,7 @@
 - `tabs_page.abilities.summary`
 - `tabs_page.base.activate`
 - `tabs_page.base.card`
+- `tabs_page.base.copy_code`
 - `tabs_page.base.drop`
 - `tabs_page.base.durability`
 - `tabs_page.base.effects`
@@ -2871,6 +2902,7 @@
 - `tabs_page.col.classes`
 - `tabs_page.col.comfort_received`
 - `tabs_page.col.cooldown`
+- `tabs_page.col.copy`
 - `tabs_page.col.cost`
 - `tabs_page.col.damage`
 - `tabs_page.col.delete_empty`
@@ -3019,6 +3051,7 @@
 - `tabs_page.narrative.tip.lens_red`
 - `tabs_page.pick_row`
 - `tabs_page.pouch.card`
+- `tabs_page.pouch.copy_code`
 - `tabs_page.pouch.drop`
 - `tabs_page.pouch.effects`
 - `tabs_page.pouch.empty`

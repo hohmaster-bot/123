@@ -14,6 +14,8 @@ from wp.app import attack_rows as ar
 from wp.app.attack_words import FIXED, line_label
 from wp.app import icons as ic
 from wp.app import quick_more as qm
+from wp.model import iterative as itv
+from wp.rules_data import rules as rd
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
@@ -114,6 +116,11 @@ class AttackList(QWidget):
         self.block = block
         self.box = QVBoxLayout(self)
         self.box.setContentsMargins(0, 0, 0, 0)
+        self.side = QWidget()              # package 79b F: the number of the next attack; the block puts it beside
+        self.series = QVBoxLayout(self.side)     # the list, outside its scroll: all of it is always seen
+        self.series.setContentsMargins(0, 0, 0, 0)
+        self.series.setSpacing(1)
+        self.series_buttons = []
         self.rows, self.widgets = (), {}
 
     def _clear(self):
@@ -145,6 +152,33 @@ class AttackList(QWidget):
                 ws = self._maneuver(tr, r, line)
             line.addStretch(1)
             self.widgets[(r["kind"], r["id"])] = ws
+        self._show_series(tr, session)
+
+    def _show_series(self, tr, session):
+        """A button a penalty of the rule, the present one lit; a press sets the series by hand (undo, journal)."""
+        while self.series.count():
+            w = self.series.takeAt(0).widget()
+            if w is not None:
+                w.hide()
+                w.setParent(None)
+                w.deleteLater()
+        self.series_buttons = []
+        if not self.rows or session is None or session.character is None:
+            return
+        ch = session.character
+        with rd.using(ch):
+            values = itv.choices(ch)
+        now = min(ch.iterative_count, len(values) - 1)
+        for i, value in enumerate(values):
+            b = cp.kind(QPushButton(signed(value) if value else "+0"), "segment")
+            b.setCheckable(True)
+            b.setChecked(i == now)
+            b.setToolTip(tr("attack.series_tip"))
+            b.clicked.connect(lambda _=False, n=i: self.block.run("set_iterative_count", n=n))
+            self.series.addWidget(b)
+            b.show()                       # counted in the height at once, not after the event loop
+            self.series_buttons.append(b)
+        self.series.addStretch(1)
 
     def _attack(self, tr, r, line):
         b = QPushButton(tr("attack.button", name=attack_name(tr, r), hit=signed(r["to_hit"])))
@@ -183,9 +217,10 @@ class AttackList(QWidget):
             out["twf"].clicked.connect(lambda on, rid=r["id"]: self.block.run("set_twf", rid=rid, on=bool(on)))
         if r["kind"] == "attack":          # package 79b E: the copy sign and the right mouse button
             win, rid = self.block.win, r["id"]
-            out["copy"] = rc.button(win, lambda: rc.copy_attack(win, self.block.run, rid))
-            out["copy"].setEnabled(r["available"])
+            copy = rc.button(win, lambda: rc.copy_attack(win, self.block.run, rid))
+            copy.setEnabled(r["available"])
             rc.context(win, b, (("roll.copy", lambda: rc.copy_attack(win, self.block.run, rid)),))
+            out = dict([("button", b), ("copy", copy)] + [(k, w) for k, w in out.items() if k != "button"])
         for w in out.values():
             line.addWidget(w)
         return out

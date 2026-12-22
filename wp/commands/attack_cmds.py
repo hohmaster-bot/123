@@ -9,6 +9,7 @@ from dataclasses import replace
 from wp.catalog.weapons_catalog import CONTACT, UNARMED_COMBAT
 from wp.commands.base import CommandError, command, commit
 from wp.commands.item_cmds import check_wearable
+from wp.model import attack_view as av
 from wp.model import derived_view as dv
 from wp.model import hands as hd
 from wp.model import ids
@@ -212,6 +213,27 @@ def use_attack(ch, rid=""):
         ch = reaction_cmds.spend(ch, record.cost_reactions)
     return commit(replace(ch, iterative_count=ch.iterative_count + 1), "use_attack",
                   "attack %s, iterative %d" % (rid, pen), {"iterative": pen, "count": ch.iterative_count + 1})
+
+
+@command
+def free_attack(ch, rid=""):
+    """A free attack (package 79b F, the owner: chosen on a reaction, no iterative penalty): one reaction is spent, the
+    series does not count it. Refused: unknown, not available, not qualified (weapons.md "no free attacks"), no
+    reaction left."""
+    record = next((x for x in ch.attacks + rec.visible(ch) if x.rid == rid), None)
+    if record is None:
+        raise CommandError("no attack record %r" % (rid,), "no_attack_record", values=(rid,))
+    ok, why = rec.attack_available(ch, record)
+    if not ok:
+        raise CommandError("attack %s is not available: take %s in hand" % (rid, ", ".join(why["missing"]) or "?"),
+                           "attack_not_available", values=(rid,), missing=tuple(why["missing"]))
+    item = next((x for x in ch.items if x.iid == record.item), None)
+    if av.qualification(ch, record, item):
+        raise CommandError("not qualified with the weapon of %s: no free attacks" % rid, "free_attack_unqualified",
+                           values=(rid,))
+    from wp.commands import reaction_cmds
+    new = reaction_cmds.spend(ch, 1)
+    return commit(new, "free_attack", "free attack %s" % rid, {"left": reaction_cmds.reactions_current(new)})
 
 
 @command

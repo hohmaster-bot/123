@@ -273,7 +273,7 @@
   ["^(take_damage|take_hit|damage_to_balance|set_negative_state)$", "combat", "actions", "Урон"],
   ["^(restore|restore_energy|restore_all_balance|restore_mana|restore_pool|restore_charges|short_rest|long_rest|long_rest_end_combat)$", "combat", "actions", "Восстановление, лечение, отдых"],
   ["^(adjust_value|set_value|set_temp_hp|spend_balance|spend_bp|spend_ov|spend_pool|gain_pool|transfer_pool_mana|burn_ov|pay_hp_cost)$", "combat", "resources", "Ресурсы"],
-  ["^(start_combat|end_combat|tick|spend_actions|return_action|restore_actions|spend_reaction|return_reaction|restore_reactions|use_attack|set_morale|set_active_stance)$", "combat", "actions", "Раунд и атаки"],
+  ["^(start_combat|end_combat|tick|spend_actions|return_action|restore_actions|spend_reaction|return_reaction|restore_reactions|use_attack|free_attack|set_morale|set_active_stance)$", "combat", "actions", "Раунд и атаки"],
   ["^(end_cycle|end_mission|gain_fight_comfort)$", "rare", "actions", ""],
   ["^(cast_spell|resolve_spell_failure|fire_trigger|use_consumable|spend_charge|equip_hands|unequip_hands|move_hand_item)$", "combat", "tabs", "Можно положить в ячейку"],
   ["^(use_active|run_trigger_action)$", "combat", "reminders", "Можно положить в ячейку"],

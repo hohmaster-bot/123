@@ -6,10 +6,12 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QMenu, QPushButton
 
 from wp.app import attack_rows as ar
+from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import roll_text as rt
 from wp.ui import components as cp
 
+SAVES = ("fort", "ref", "will")          # the numbers that are a roll of the player
 MARK = "\u29c9"                            # the small "copy" sign of a row
 
 
@@ -84,6 +86,35 @@ def press_attack(win, run, rid):
     return copy_attack(win, run, rid)
 
 
+def free_choices(tr, session):
+    """((record id, name, may be made, why not in words), ...): every attack possible now, for the reaction's menu."""
+    out = []
+    for r in ar.rows(session):
+        if r["kind"] == "attack" and r["available"]:
+            why = tr("attack.free_unqualified") if r["unqualified"] else ""
+            out.append((r["id"], qm.attack_name(tr, r), not why, why))
+    return tuple(out)
+
+
+def free_attack(win, run, rid):
+    """A free attack: one reaction, the roll without the iterative penalty, the series does not count it."""
+    tr, session = win.tr, win.session
+    row = ar.free_row(session, rid)
+    if row is None:
+        return None
+    named = dict(row, name=qm.attack_name(tr, dict(row, way=way_of(session, row))))
+    text = rt.attack(tr, [named], fmt(session), parts(session))
+    result = run("free_attack", rid=rid)
+    if result.ok and text:
+        put(win, text, short(named["name"], named["to_hit"]))
+    return result
+
+
+def way_of(session, row):
+    from wp.app import mastery_data
+    return mastery_data.group_name(session, row["way"]) if row.get("way") else ""
+
+
 def maneuver_of(session, mid):
     return next((r for r in ar.rows(session) if r["kind"] == "maneuver" and r["id"] == mid), None)
 
@@ -109,6 +140,26 @@ def copy_check(win, number, name):
     """A skill or a save."""
     tr, session = win.tr, win.session
     put(win, rt.check(tr, session, number, name, fmt(session)), short(name, int(session.view("sources", number=number)["total"])))
+
+
+def cell_extras(win, run, cell):
+    """The other ways of a quick cell, for its small menu: ((key, text, action, may be done), ...). An attack: its copy
+    and the free attack; a maneuver: its copy and the roll of the combat maneuver; a skill or a save: its copy."""
+    tr, session = win.tr, win.session
+    kind, oid = cell["kind"], cell["id"]
+    out = []
+    if kind == qc.ATTACK:
+        free = {rid: qualified for rid, _name, qualified, _why in free_choices(tr, session)}
+        may = free.get(oid, False) and bool(session.view("combat")["reactions"]["current"])
+        out.append(("copy", tr("roll.copy"), lambda: copy_attack(win, run, oid), oid in free))
+        out.append(("free", tr("attack.free"), lambda: free_attack(win, run, oid), may))
+    elif kind == qc.MANEUVER:
+        out.append(("copy", tr("roll.copy"), lambda: copy_maneuver(win, oid), True))
+        out.append(("cmb", tr("roll.copy_cmb"), lambda: copy_maneuver(win, oid, cmb=True), True))
+    elif kind == qc.SKILL or kind == qc.BONUS and oid in SAVES:
+        name = qc.state(session, tr, session.setting("language"), cell).name
+        out.append(("copy", tr("roll.copy"), lambda: copy_check(win, qc.number(cell), name), True))
+    return out
 
 
 def context(win, widget, entries):

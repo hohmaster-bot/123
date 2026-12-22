@@ -104,7 +104,8 @@ def _actions():
     first = [not b.property("spent") for b in c.squares]          # pkg 35: spent squares stay clickable (return)
     c.squares[2].click()
     second = [not b.property("spent") for b in c.squares]
-    c.reaction_squares[0].click()
+    c.reaction_squares[0].click()              # package 79b F: a menu - spend, or a free attack
+    c.reaction_acts["spend"].trigger()
     return first, second, [not b.property("spent") for b in c.reaction_squares],         s.view("combat")["actions"]["current"]
 
 

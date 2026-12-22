@@ -42,7 +42,7 @@ ENTRIES = [
          old="    return max(0, pool.current)", new="    return max(0, min(pool.current, max_of(ch, pool)))",
          suites=A, rule="resources.md Over max / pkg 16 A6: pools are not clamped"),
     dict(id="p16-iterative-step", file="wp/model/iterative.py",
-         old="    return n * step(ch, record)", new="    return n * int(ch.rules_settings.iterative_step)",
+         old="    return factor(n, ch) * step(ch, record)", new="    return factor(n, ch) * int(ch.rules_settings.iterative_step)",
          suites=A, rule="pkg 16 C: record step and iterative_penalty effects"),
     dict(id="p16-iterative-tick", file="wp/commands/combat_cmds.py",
          old="    new = replace(new, iterative_count=0)                      # a new round", new="    new = new  # a new round",

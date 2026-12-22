@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (QAbstractSpinBox, QApplication, QComboBox, QDialo
                                QLineEdit, QMenu, QPlainTextEdit, QSpinBox, QTextEdit, QToolTip, QVBoxLayout, QWidget)
 
 from wp.app import quick_cells as qc
+from wp.ui import roll_copy as rc
 from wp.ui import quick_run
 from wp.ui import slot_icons as si
 from wp.ui.dialog_size import SizedDialog
@@ -253,6 +254,9 @@ class QuickPanel(QWidget):
                     name = tr("quick.menu.place", n=j + 1)
                     add("move:%d" % j, lambda j=j: self.move(i, j), sub, name + (" (%s)" % c["name"] if c else ""))
             add("clear", lambda: self.clear(i))
+            for key, text, slot, may in rc.cell_extras(self.host.win, self.host.run, self.data["layout"][i]):
+                add(key, slot, text=text)
+                acts[key].setEnabled(may)
         self.menu = menu
         if not self.host.win.quiet:
             menu.popup(self.cells[i].mapToGlobal(at))

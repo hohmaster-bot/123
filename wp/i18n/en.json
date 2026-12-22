@@ -4570,5 +4570,17 @@
 "settings.roll_damage": "Copy the damage",
 "settings.roll_damage.desc": "The line with the damage dice",
 "settings.roll_lucky": "Copy the lucky attack",
-"settings.roll_lucky.desc": "A d20 of its own without bonuses"
+"settings.roll_lucky.desc": "A d20 of its own without bonuses",
+"combat.react.spend": "Spend a reaction",
+"combat.react.free": "Free attack: {name}",
+"combat.react.free_tip": "One reaction, no penalty of the earlier attacks; the roll is copied",
+"attack.free_unqualified": "Not qualified: no free attacks",
+"attack.free": "Free attack",
+"attack.ordinary": "Attack",
+"attack.series": "Next attack:",
+"attack.series_tip": "The penalty of the next attack. In combat it moves by itself",
+"journal.cmd.free_attack": "Free attack: {rid}",
+"reason.free_attack_unqualified": "Not qualified with this weapon: no free attacks",
+"rules.attack.iterative_factors": "Factors of the iterative penalty",
+"rules.attack.iterative_factors.desc": "How many steps of the penalty each attack of a round takes; the last number stays for the later ones"
 }

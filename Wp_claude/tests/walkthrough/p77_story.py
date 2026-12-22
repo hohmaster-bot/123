@@ -374,7 +374,9 @@ def s6(p):
     p.check("1 reaction", 1, len(cb.reaction_squares))
     p.click(cb.squares[0])
     p.check("one action spent", 1, sum(bool(b.property("spent")) for b in cb.squares))
-    p.click(cb.reaction_squares[0])
+    p.click(cb.reaction_squares[0])        # package 79b: a menu - spend, or a free attack
+    cb.reaction_acts["spend"].trigger()
+    cb.menu.close()
     p.check("the reaction spent", 1, sum(bool(b.property("spent")) for b in cb.reaction_squares))
     a = attack(p, DAGGER)
     p.check("the dagger: BAB 0 + Str 2 (the program made the attack itself)", True, "+2" in a["button"].text())

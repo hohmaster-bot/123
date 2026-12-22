@@ -4,7 +4,6 @@ from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.ui import roll_copy as rc
 from wp.ui import run_action as act
-from wp.ui.screen_blocks import SAVES
 
 RESOURCES, HP, BALANCE = "resources", "hp", "balance"
 WEAR = ("unequip", "equip", "hands")
@@ -98,7 +97,7 @@ def _item(panel, i, cell):
 def _number(panel, i, cell):
     """The bonus and its parts; a skill or a save also copies its roll (package 79b; initiative is not copied)."""
     hint = panel.show_hint(i)
-    if cell["kind"] == qc.SKILL or cell["id"] in SAVES:
+    if cell["kind"] == qc.SKILL or cell["id"] in rc.SAVES:
         name = qc.state(panel.session, panel.tr, panel.session.setting("language"), cell).name
         rc.copy_check(panel.host.win, qc.number(cell), name)
     return hint

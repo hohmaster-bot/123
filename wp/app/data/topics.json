@@ -972,6 +972,14 @@
    "statuses",
    "log"
   ],
+  "free_attack": [
+   "attacks",
+   "combat",
+   "resources",
+   "maneuvers",
+   "statuses",
+   "log"
+  ],
   "use_consumable": [
    "all"
   ],

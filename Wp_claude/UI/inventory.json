@@ -157,6 +157,18 @@
    "note": "Каждый раунд"
   },
   {
+   "id": "block:combat/AttackList.widgets.*.copy",
+   "area": "block:combat",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "AttackList",
+   "file": "wp/ui/attack_list.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "",
+   "note": "Каждый раунд"
+  },
+  {
    "id": "block:combat/AttackList.widgets.*.edit",
    "area": "block:combat",
    "label": "Изменить",
@@ -167,6 +179,18 @@
    "target": "actions",
    "duplicate": "edit_record",
    "note": "Природная атака: форма её источника, только режим редактора (пакет 76)"
+  },
+  {
+   "id": "block:combat/CombatBlock.button[*]",
+   "area": "block:combat",
+   "label": "+0",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "",
+   "note": "Каждый раунд"
   },
   {
    "id": "block:combat/CombatBlock.buttons.attacks",
@@ -1741,6 +1765,30 @@
    "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
+   "id": "lite:window/AttackList.widgets.*.copy",
+   "area": "lite:window",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "AttackList",
+   "file": "wp/ui/attack_list.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/AttacksLite.button[*]",
+   "area": "lite:window",
+   "label": "+0",
+   "kind": "button",
+   "owner": "AttacksLite",
+   "file": "wp/ui/lite_panels.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
    "id": "lite:window/AttacksLite.buttons.attacks",
    "area": "lite:window",
    "label": "Атаки (N) ▾",
@@ -2341,6 +2389,18 @@
    "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
+   "id": "lite:window/FightBlock.button[*]",
+   "area": "lite:window",
+   "label": "+0",
+   "kind": "button",
+   "owner": "FightBlock",
+   "file": "wp/ui/lite_blocks.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
    "id": "lite:window/FightBlock.buttons.attacks",
    "area": "lite:window",
    "label": "Атаки (N) ▾",
@@ -2581,9 +2641,81 @@
    "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
+   "id": "lite:window/SkillsPage.copy_buttons.concentration",
+   "area": "lite:window",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/SkillsPage.copy_buttons.craft_3:кулинария",
+   "area": "lite:window",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/SkillsPage.copy_buttons.craft_3:обработка дерева",
+   "area": "lite:window",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/SkillsPage.copy_buttons.know_magic",
+   "area": "lite:window",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/SkillsPage.copy_buttons.magic_art",
+   "area": "lite:window",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/SkillsPage.copy_buttons.search",
+   "area": "lite:window",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
    "id": "lite:window/SkillsPage.table",
    "area": "lite:window",
-   "label": "Имя, Ступень, Ранги, Бонус",
+   "label": "Имя, Ступень, Ранги, Бонус, Бросок",
    "kind": "table",
    "owner": "SkillsPage",
    "file": "wp/ui/tab_pages2.py",
@@ -3544,6 +3676,18 @@
    "id": "popup:combat/Конец цикла",
    "area": "popup:combat",
    "label": "Конец цикла",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "actions",
+   "duplicate": "",
+   "note": "Меню «Прочее ▾» (пакет 70)"
+  },
+  {
+   "id": "popup:combat/Потратить реакцию",
+   "area": "popup:combat",
+   "label": "Потратить реакцию",
    "kind": "menu",
    "owner": "QMenu",
    "file": "",
@@ -4732,6 +4876,18 @@
    "id": "tab:base/BasePage.buttons.card",
    "area": "tab:base",
    "label": "Карточка",
+   "kind": "button",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:base/BasePage.buttons.copy_code",
+   "area": "tab:base",
+   "label": "Копировать код",
    "kind": "button",
    "owner": "BasePage",
    "file": "wp/ui/tab_base.py",
@@ -6337,6 +6493,18 @@
    "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
   },
   {
+   "id": "tab:pouch/PouchPage.buttons.copy_code",
+   "area": "tab:pouch",
+   "label": "Копировать код",
+   "kind": "button",
+   "owner": "PouchPage",
+   "file": "wp/ui/tab_pouch.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Разгрузка» (пакет 69): расходники; можно положить в ячейку"
+  },
+  {
    "id": "tab:pouch/PouchPage.buttons.drop",
    "area": "tab:pouch",
    "label": "Выбросить",
@@ -6625,6 +6793,90 @@
    "note": "Навык иногда нужен в бою (раздел 1)"
   },
   {
+   "id": "tab:skills/SkillsPage.copy_buttons.concentration",
+   "area": "tab:skills",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Навык иногда нужен в бою (раздел 1)"
+  },
+  {
+   "id": "tab:skills/SkillsPage.copy_buttons.craft_3:кулинария",
+   "area": "tab:skills",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Навык иногда нужен в бою (раздел 1)"
+  },
+  {
+   "id": "tab:skills/SkillsPage.copy_buttons.craft_3:обработка дерева",
+   "area": "tab:skills",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Навык иногда нужен в бою (раздел 1)"
+  },
+  {
+   "id": "tab:skills/SkillsPage.copy_buttons.know_magic",
+   "area": "tab:skills",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Навык иногда нужен в бою (раздел 1)"
+  },
+  {
+   "id": "tab:skills/SkillsPage.copy_buttons.magic_art",
+   "area": "tab:skills",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Навык иногда нужен в бою (раздел 1)"
+  },
+  {
+   "id": "tab:skills/SkillsPage.copy_buttons.perception",
+   "area": "tab:skills",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Навык иногда нужен в бою (раздел 1)"
+  },
+  {
+   "id": "tab:skills/SkillsPage.copy_buttons.search",
+   "area": "tab:skills",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Навык иногда нужен в бою (раздел 1)"
+  },
+  {
    "id": "tab:skills/SkillsPage.expand_button",
    "area": "tab:skills",
    "label": "Развернуть",
@@ -6639,7 +6891,7 @@
   {
    "id": "tab:skills/SkillsPage.table",
    "area": "tab:skills",
-   "label": "Имя, Ступень, Ранги, Бонус",
+   "label": "Имя, Ступень, Ранги, Бонус, Бросок",
    "kind": "table",
    "owner": "SkillsPage",
    "file": "wp/ui/tab_pages2.py",
@@ -13947,6 +14199,15 @@
    "note": "Можно положить в ячейку"
   },
   {
+   "id": "free_attack",
+   "files": [
+    "wp/ui/roll_copy.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Раунд и атаки"
+  },
+  {
    "id": "gain_fight_comfort",
    "files": [],
    "frequency": "rare",
@@ -14646,7 +14907,9 @@
   },
   {
    "id": "set_iterative_count",
-   "files": [],
+   "files": [
+    "wp/ui/attack_list.py"
+   ],
    "frequency": "editor",
    "target": "editor",
    "note": "Числа листа"
@@ -15107,9 +15370,7 @@
   {
    "id": "use_attack",
    "files": [
-    "wp/ui/attack_list.py",
-    "wp/ui/combat_tab.py",
-    "wp/ui/quick_run.py"
+    "wp/ui/roll_copy.py"
    ],
    "frequency": "combat",
    "target": "actions",

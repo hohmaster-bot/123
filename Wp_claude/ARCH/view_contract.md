@@ -52,6 +52,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
+  - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `pay_hp_cost(amount=0)`
   - `remove_attack(rid='')` reasons: no_attack_record
@@ -91,7 +92,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `combat` and on the commands that refresh every panel
 - returns: map
-- window: ui/combat_tab.py, ui/layout_facts.py, ui/lite_panels.py, ui/quick_run.py, ui/state_line.py
+- window: ui/combat_tab.py, ui/layout_facts.py, ui/lite_panels.py, ui/quick_run.py, ui/roll_copy.py, ui/state_line.py
 - fields no window reads: `morale_active`, `morale_bonus`
 - `action_squares`: tuple[tuple[bool|int]]
 - `actions`: map
@@ -153,6 +154,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `adjust_value(resource='', delta=0)`
   - `buy_reaction(source='training')`
   - `damage_to_balance(amount=0)`
+  - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `pay_hp_cost(amount=0)`
   - `remove_mastery(wid='')`
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
@@ -323,7 +325,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic; described in the docs: yes
 - refreshes on its topic `items` and on the commands that refresh every panel
 - returns: map
-- window: app/quick_cells.py, ui/item_dialogs.py, ui/layout_facts.py, ui/run_action.py, ui/screen_blocks.py, ui/sheet_page.py, ui/state_line.py, ui/tab_base.py, ui/tab_class.py, ui/tab_doll.py, ui/tab_gear.py, ui/tab_pouch.py, ui/tab_training.py
+- window: app/icons.py, app/quick_cells.py, ui/item_dialogs.py, ui/layout_facts.py, ui/run_action.py, ui/screen_blocks.py, ui/sheet_page.py, ui/state_line.py, ui/tab_base.py, ui/tab_class.py, ui/tab_doll.py, ui/tab_gear.py, ui/tab_pouch.py, ui/tab_training.py
 - `base`: tuple[bool|int]
 - `doll`: map
   - `armor`: str
@@ -474,6 +476,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `end_cycle()`
   - `exchange_comfort(n=1)` reasons: exchange_least_1_comfort, not_enough_comfort_have
   - `fire_trigger(source='', tid='')` reasons: not_found
+  - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
@@ -580,6 +583,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `edit_maneuver(mid='', **fields)`
+  - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `pay_hp_cost(amount=0)`
   - `remove_attack(rid='')` reasons: no_attack_record
   - `remove_maneuver(mid='')`
@@ -732,6 +736,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `edit_pool(pid='', **fields)` reasons: unknown_pool_fields
   - `end_cycle()`
   - `exchange_comfort(n=1)` reasons: exchange_least_1_comfort, not_enough_comfort_have
+  - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `learn_spell(name='', circle=1, discount=None, source='training')` reasons: circle_must_0_9, spell_needs_name
@@ -1025,6 +1030,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `edit_drive(did='', **fields)` reasons: unknown_field
   - `end_cycle()`
   - `fire_trigger(source='', tid='')` reasons: not_found
+  - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
   - `pay_hp_cost(amount=0)`
   - `remove_attack(rid='')` reasons: no_attack_record

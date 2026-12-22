@@ -101,7 +101,7 @@ ENTRIES += [
     # ------------------------------------------------------------ P5 the training purchase buttons (decision 1)
     dict(id="p41-buy-price", file=PU, old="    return ch.training - r.state.training, None", new="    return 0, None",
          suites=M5 + UI5, rule="decision 1: the price shown = what the purchase spends"),
-    dict(id="p41-buy-refusal", file=PU, old="    except CommandError as e:\n        return None, e",
+    dict(id="p41-buy-refusal", file=PU, old="    except CommandError as e:\n        return price_of(ch, pid, p), e",
          new="    except CommandError as e:\n        return None, None", suites=M5 + UI5,
          rule="decision 1: a refused purchase is greyed with its reason"),
     dict(id="p41-buy-param", file=PU,

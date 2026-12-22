@@ -9,7 +9,9 @@
 
 ## Attack tag and iteration [OWNER]
 - Options spent in own turn may carry tag "attack" (player sets tags himself, spells needing attack roll too).
-- 2nd tagged option: -5, 3rd: -10. Paired (two-weapon) attacks: penalty applies to both.
+- [OWNER 2026-12-22, package 79b: "-20 is the last"] The attacks of one round take +0, -5, -10, -20 (not -15); the
+  fifth and every later one -20 too. As data: the step times the factor 0, 1, 2, 4 of the attack's number, the last
+  factor stays (constant attack.iterative_factors). Paired (two-weapon) attacks: the penalty applies to both.
 - Abilities without the tag take no iterative penalty.
 - [OWNER, package 22 A5] A paired (two-weapon) combination is ONE action and ONE use: the iterative counter +1 per
   combination (not +2); the TWF table penalties stay. Test: a combination, then a normal attack -> -5, not -10.
@@ -18,9 +20,17 @@
   player: Character.iterative_count = attacks already used in this round's series. use_attack(rid) (the "attack"
   button) adds 1; the zero-initiative tick (new round) and end_combat set it to 0; set_iterative_count(n) sets it by
   hand. Step: rules_settings.iterative_step (default -5, data) or the record's own iterative_step; effects
-  "iterative_penalty" make each step smaller (a step never goes above 0). Penalty of the next attack = count * step.
-  A status with ignores_iterative: no penalty. Effect.when_iterative is stored only (no formula yet).
-  Tests: 3 attacks 0 / -5 / -10; reduction 2 -> 0 / -3 / -6; reset by the tick; manual set 2 -> -10; record step -3.
+  "iterative_penalty" make each step smaller (a step never goes above 0). Penalty of the next attack = step * factor of
+  its number (above). A status with ignores_iterative: no penalty. Effect.when_iterative is stored only (no formula yet).
+  Tests: five attacks 0 / -5 / -10 / -20 / -20; reduction 2 -> 0 / -3 / -6 / -12; record step -3 -> 0 / -3 / -6 / -12;
+  reset by the tick; manual set 2 -> -10.
+- [OWNER, package 79b] The number of the next attack can be set by hand: four buttons beside the attack list (the
+  penalties of the rule, the present one lit). In combat it moves by itself after each attack.
+- [OWNER, package 79b] Copying: in combat copying an attack IS the attack (the text with the penalty of now, then the
+  count goes on); out of combat copying counts nothing. A refused attack copies nothing. The program rolls no dice.
+- [OWNER, package 79b] Free attack ("on a press on a reaction one can choose a free attack, then it takes no iterative
+  penalty"): one reaction is spent, no iterative penalty, the count does not change; one weapon. Not qualified with the
+  weapon = no free attacks (weapons.md). No reaction left = refused.
 
 ## Crit [OWNER]
 - Notation 19+ / 20+ = threat range, x2. "x2/x3/x4" alone = crit on 20.
@@ -233,8 +243,8 @@
 ## Reactions [OWNER, package 22 A2]
 - Reactions are a resource with the fixed id "reactions": max = the bought reactions (start 1; +1 for 200 * the new
   number, training.md) + effects "reactions"; current = what is left this round.
-- spend_reaction(n) (free attacks of opportunity, readied attacks: the player presses; refused at 0, reason
-  not_enough_reactions); restore_reactions (manual, edit level). The zero-initiative tick (a new round) and the end of
+- spend_reaction(n) (readied attacks and others: the player presses; refused at 0, reason not_enough_reactions);
+  free_attack(record) = a free attack on one reaction (above, "Attack tag and iteration"); restore_reactions (manual, edit level). The zero-initiative tick (a new round) and the end of
   combat bring them back to max.
 - Attack records, maneuvers and feats may carry cost_reactions: an attack record spends them in use_attack (refused
   when not enough); a maneuver is shown unavailable (reason not_enough_reactions); a feat keeps it as a record.

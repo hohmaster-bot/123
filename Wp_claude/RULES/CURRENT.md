@@ -26,4 +26,5 @@
 | "The UI is not built yet" (AC ladder) | built |
 | weight in litres or "L" | балк, «б» (gear.md "Weight", package 72); the numbers are the same |
 | making a known language native: no command | the command exists (make_language_native) |
+| [package 16] the iterative penalty is count x step: the fourth attack -15 | +0, -5, -10, -20 and -20 for every later one (owner 2026-12-22; combat.md "Attack tag and iteration") |
 | [package 77] a weapon without a record uses its first weapon group | the way with the highest level; the player chooses it in the item (combat.md "Attack records") |

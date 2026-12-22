@@ -4,6 +4,8 @@ PA = ("ui/test_p79ba.py",)
 PB = ("ui/test_p79bb.py",)
 PC = ("ui/test_p79bc.py",)
 PD = ("ui/test_p79bd.py",)
+PE, PF = ("ui/test_p79be.py",), ("ui/test_p79bf.py",)
+RT, RC, IT = "wp/app/roll_text.py", "wp/ui/roll_copy.py", "wp/model/iterative.py"
 IC, QS = "wp/app/icons.py", "wp/theme/qss.py"
 AV, AKD, CR = "wp/model/attack_view.py", "wp/model/attack_kind.py", "wp/app/create.py"
 TC, AC = "wp/commands/catalog_take_cmds.py", "wp/commands/active_cmds.py"
@@ -54,4 +56,24 @@ ENTRIES = [
          new="float(shell[\"icon_px\"])", suites=PD, rule="D: the picture grows with the text"),
     dict(id="p79b-chooser", file="wp/ui/form_dialog.py", old="                self._pictures(w)", new="                pass",
          suites=PD, rule="D: the forms choose the picture by its look"),
+    # ------------------------------------------------------------ E: copying a roll for Roll20
+    dict(id="p79b-roll-clean", file=RT, old="    return SPACES.sub(\" \", FORBIDDEN.sub(\" \", str(text))).strip()",
+         new="    return str(text)", suites=PE, rule="E2: the signs Roll20 reads never stand in a name"),
+    dict(id="p79b-roll-threat", file=RT, old="    head = \"%scs>%d\" % (die(), row[\"crit_range\"])", new="    head = die()",
+         suites=PE, rule="E1: the present crit range of the weapon"),
+    dict(id="p79b-roll-zero", file=RT, old="    if not value:\n        return \"\"", new="    if value is None:\n        return \"\"",
+         suites=PE, rule="E1: parts of 0 are left out"),
+    dict(id="p79b-roll-combat", file=RC, old="    if session.view(\"combat\")[\"in_combat\"] or not rows[0][\"available\"]:",
+         new="    if True:", suites=PE, rule="E4: out of combat copying counts nothing"),
+    dict(id="p79b-roll-button", file=RC, old="    if not win.session.setting(\"roll_button_copies\"):", new="    if False:",
+         suites=PE, rule="E4: the setting switches the copy of the button off"),
+    # ------------------------------------------------------------ F: the iteration of attacks
+    dict(id="p79b-iter-last", file=IT, old="    return int(steps[min(max(0, int(count)), len(steps) - 1)])",
+         new="    return int(count)", suites=PF, rule="F: +0 / -5 / -10 / -20 and the last one stays"),
+    dict(id="p79b-free-unqualified", file="wp/commands/attack_cmds.py", old="    if av.qualification(ch, record, item):",
+         new="    if False:", suites=PF, rule="F: not qualified = no free attacks"),
+    dict(id="p79b-free-count", file="wp/app/attack_rows.py", old="replace(ch, iterative_count=0, attacks=attacks)",
+         new="replace(ch, attacks=attacks)", suites=PF, rule="F: a free attack takes no iterative penalty"),
+    dict(id="p79b-series-lit", file="wp/ui/attack_list.py", old="            b.setChecked(i == now)",
+         new="            b.setChecked(i == 0)", suites=PF, rule="F: the button of the next attack is lit"),
 ]

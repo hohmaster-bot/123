@@ -79,7 +79,7 @@ ENTRIES = [
     dict(id="p77-hidden-tab-late", file="wp/ui/work_tabs.py", old="            self.pages[tab].refresh(self.session)", new="            pass", suites=CU,
          rule="B: a hidden tab catches up when it is opened"),
     dict(id="p77-hidden-window", file="wp/ui/page_window.py", old="if not self.stale:", new="if True:", suites=CU, rule="B: a closed window is not drawn again"),
-    dict(id="p77-form-first", file="wp/app/forms.py", old="if eid and entry.get(name) is None and not", new="if False and not", suites=("ui/test_p77d.py",),
+    dict(id="p77-form-first", file="wp/app/forms.py", old="if (eid or seed) and entry.get(name) is None and not", new="if False and not", suites=("ui/test_p77d.py",),
          rule="D: a form does not choose the first value itself"),
     dict(id="p77-form-pack", file="wp/ui/form_table.py", old="w.itemText(i) != w.currentText()", new="True", suites=("ui/test_p77d.py",),
          rule="D: two entries of one name in a list"),

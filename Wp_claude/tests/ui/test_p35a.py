@@ -89,7 +89,8 @@ def _squares():
     two = [bool(b.property("spent")) for b in c.squares]
     c.squares[0].click()                       # a SPENT square: return one
     back = [bool(b.property("spent")) for b in c.squares], s.view("combat")["actions"]["current"]
-    c.reaction_squares[0].click()
+    c.reaction_squares[0].click()              # package 79b F: a menu - spend, or a free attack
+    c.reaction_acts["spend"].trigger()
     r1 = s.view("combat")["reactions"]["current"]
     c.reaction_squares[0].click()
     lines = [e.command for e in s.character.log][-4:]

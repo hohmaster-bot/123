@@ -58,8 +58,8 @@ def _poor():
     return price, refusal.reason, r.ok, s.character.training, s.character.abilities["str"].base
 
 
-S.case("poor", "decision 1: 100 < 150 -> refused (the reason on hover), nothing bought", (None, "not_enough_training", False,
-                                                                                         100, 10))(_poor)
+S.case("poor", "decision 1: 100 < 150 -> refused (the reason on hover), nothing bought; the price is still said (package 79b)",
+       (150, "not_enough_training", False, 100, 10))(_poor)
 
 
 def _choose():

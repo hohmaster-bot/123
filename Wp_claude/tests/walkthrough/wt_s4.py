@@ -208,6 +208,8 @@ def section6(kit):
     next(w["button"] for w in cb.attack_list.widgets.values() if "button" in w and w["button"].isEnabled()).click()
     pump()
     cb.reaction_squares[0].click()
+    cb.reaction_acts["spend"].trigger()      # package 79b: the square opens a menu
+    cb.menu.close()
     pump()
     n1, r1 = ch().iterative_count, sum(bool(b.property("spent")) for b in cb.reaction_squares)
     kit.rec("6.3", "combat tab", "attack, reactions", YES if (n1, r1) == (n0 + 1, r0 + 1) else NO, "-", kit.ru(cb)[0], kit.shot("6_3", cb),

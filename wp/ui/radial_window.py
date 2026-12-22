@@ -14,7 +14,7 @@ import re
 from PySide6.QtCore import QEvent, QObject, QPointF, QRect, QRectF, Qt
 from PySide6.QtGui import (QColor, QCursor, QFont, QFontMetrics, QGuiApplication, QPainter, QPainterPath, QPen,
                            QPixmap)
-from PySide6.QtWidgets import QApplication, QDialog, QWidget
+from PySide6.QtWidgets import QApplication, QDialog, QMenu, QWidget
 
 from wp.app import lite_data as ld
 from wp.app import quick_cells as qc
@@ -25,6 +25,7 @@ from wp.ui import attack_list
 from wp.ui import components as cp
 from wp.ui import lite_mode, look, quick_run
 from wp.ui import overlay_win as ow
+from wp.ui import roll_copy as rc
 from wp.ui import icons as ui_icons
 from wp.ui import slot_icons as si
 from wp.ui import tab_logic as tl
@@ -228,6 +229,25 @@ class RadialMenu(QWidget):
         finally:
             QApplication.instance().removeEventFilter(near)
 
+    def ways(self, i):
+        """The small menu of an attack: the attack itself, its copy, the free attack; {key: action}."""
+        cell, win = self.circles[self.page][i], self.win
+        press = Press(self, cell)
+        self.holder.done(self)
+        self._close()
+        menu, acts = QMenu(win), {}
+        menu.setAttribute(Qt.WA_DeleteOnClose)
+        acts["attack"] = menu.addAction(win.tr("attack.ordinary"))
+        acts["attack"].triggered.connect(lambda _=False: quick_run.press(press, 0, cell))
+        for key, text, do, may in rc.cell_extras(win, press.host.run, cell):
+            acts[key] = menu.addAction(text)
+            acts[key].setEnabled(may)
+            acts[key].triggered.connect(lambda _=False, run=do: run())
+        win.radial_ways, win.radial_menu_shown = acts, menu
+        if not win.quiet:
+            menu.popup(QCursor.pos())
+        return acts
+
     def point(self, pos):
         """The mouse is at `pos` (of this window): the item in its direction is lit."""
         if not self.moved and math.hypot(pos.x() - self.start.x(), pos.y() - self.start.y()) < MOVED:
@@ -246,6 +266,9 @@ class RadialMenu(QWidget):
         self.point(event.position())
 
     def mouseReleaseEvent(self, event):
+        if event.button() == Qt.RightButton and self.point(event.position()) is not None \
+                and self.circles[self.page][self.lit_index]["kind"] == qc.ATTACK:
+            return self.ways(self.lit_index)       # package 79b F: the other way of an attack
         if event.button() != Qt.LeftButton:
             return self.cancel_by_user()
         pos = event.position()

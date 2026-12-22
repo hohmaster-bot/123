@@ -120,6 +120,16 @@ def maneuver_row(ch, m):
             "rows": tuple(attack_row(ch, w.view) for w in m.weapons if w.view is not None)}    # the copied roll
 
 
+def free_row(session, rid):
+    """The row of one attack as a free attack makes it (package 79b F): no iterative penalty, one weapon."""
+    ch = session.character
+    from wp.rules_data import rules as rd
+    attacks = tuple(replace(r, twf=False) if r.rid == rid else r for r in ch.attacks)
+    with rd.using(ch):
+        return next((r for r in attack_rows(replace(ch, iterative_count=0, attacks=attacks))
+                     if r["kind"] == "attack" and r["id"] == rid), None)
+
+
 def rows(session):
     """The attack rows then the maneuver rows of the open character (read with its rule constants, GOTCHAS)."""
     ch = session.character

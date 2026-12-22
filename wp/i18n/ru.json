@@ -4570,5 +4570,17 @@
 "settings.roll_damage": "Копировать урон",
 "settings.roll_damage.desc": "Строка с костями урона",
 "settings.roll_lucky": "Копировать счастливую атаку",
-"settings.roll_lucky.desc": "Отдельный d20 без бонусов"
+"settings.roll_lucky.desc": "Отдельный d20 без бонусов",
+"combat.react.spend": "Потратить реакцию",
+"combat.react.free": "Свободная атака: {name}",
+"combat.react.free_tip": "Одна реакция, без штрафа за прошлые атаки; бросок копируется",
+"attack.free_unqualified": "Не владеете: свободных атак нет",
+"attack.free": "Свободная атака",
+"attack.ordinary": "Атака",
+"attack.series": "Следующая атака:",
+"attack.series_tip": "Штраф следующей атаки. В бою переключается сам",
+"journal.cmd.free_attack": "Свободная атака: {rid}",
+"reason.free_attack_unqualified": "Не владеете этим оружием: свободных атак нет",
+"rules.attack.iterative_factors": "Множители штрафа итерации",
+"rules.attack.iterative_factors.desc": "Во сколько шагов штрафа идут атаки раунда по порядку; последнее число остаётся для всех следующих"
 }

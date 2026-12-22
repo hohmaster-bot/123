@@ -80,7 +80,10 @@ class CombatBlock(Block):
         self.attack_list = AttackList(self)    # package 58 (P6, GP27): the attack and maneuver list
         lay.addWidget(self.attack_list)
         lay.addStretch(1)
-        self.box.addWidget(self.scrolling(inner, ATTACKS_LEAST), 1)
+        attacks = QHBoxLayout()
+        attacks.addWidget(self.scrolling(inner, ATTACKS_LEAST), 1)
+        attacks.addWidget(self.attack_list.side, 0, Qt.AlignTop)
+        self.box.addLayout(attacks, 1)
         self.message = QLabel()
         self.message.setObjectName("message")
         self.message.setWordWrap(True)
@@ -95,6 +98,22 @@ class CombatBlock(Block):
         b = self.buttons[key] = cp.by_key(QPushButton(), key)
         b.clicked.connect(lambda _=False, k=key: self.press(k))
         lay.addWidget(b)
+
+    # the four buttons of the series stand beside the scrolling list (package 79b): it has that much less width, and
+    # the block is never lower than the column
+    def _side(self):
+        side = self.attack_list.side
+        return (0, 0) if side.isHidden() else (side.minimumSizeHint().width(), side.minimumSizeHint().height())
+
+    def room(self, width):
+        side = self._side()[0]
+        return max(1, super().room(width) - (side + max(0, self.box.spacing()) if side else 0))
+
+    def want_height(self, width):
+        least = self.least_height(width)
+        if self.area is None or self.area.isHidden():
+            return least
+        return least + max(0, self.content_height(self.room(width)) - max(self.area.minimumHeight(), self._side()[1]))
 
     def set_fold(self, fold, one_row):
         if (FOLD in fold) != self.folded:
@@ -142,6 +161,7 @@ class CombatBlock(Block):
         self.buttons[FOLD].setText(tr("layout.act.attacks", n=n))
         self.attacks_title.setVisible(bool(n) and not self.folded)
         self.area.setVisible(bool(n) and not self.folded)
+        self.attack_list.side.setVisible(bool(n) and not self.folded)
         self.buttons[FOLD].setVisible(bool(n) and self.folded)
         self.stale = True
 
@@ -165,7 +185,10 @@ class CombatBlock(Block):
             b.setObjectName("%s_spent" % kind if spent else "%s_square" % kind)
             b.setProperty("spent", bool(spent))
             b.setToolTip(self._tr("combat.square_return" if spent else "combat.square_spend"))
-            b.clicked.connect(lambda _=False, s=spent: self.run(give_back if s else spend, n=STEP))
+            if kind == "reaction" and not spent:      # package 79b F: spend, or a free attack
+                b.clicked.connect(lambda _=False, at=b: self.open_reaction(at))
+            else:
+                b.clicked.connect(lambda _=False, s=spent: self.run(give_back if s else spend, n=STEP))
             groups[-1].row.addWidget(b)
             out.append(b)
         r = QPushButton(self._tr("combat.restore"))
@@ -179,6 +202,21 @@ class CombatBlock(Block):
             self.top.insertWidget(at + k, g)
             g.show()
         return out
+
+    def open_reaction(self, button):
+        """A free reaction square: {"spend": action, record id: action of a free attack with it}."""
+        tr, menu = self._tr, self._menu()
+        acts = {"spend": menu.addAction(tr("combat.react.spend"))}
+        acts["spend"].triggered.connect(lambda _=False: self.run("spend_reaction", n=STEP))
+        for rid, name, may, why in rc.free_choices(tr, self.session):
+            text = tr("combat.react.free", name=name)
+            a = acts[rid] = menu.addAction(text if may else "%s - %s" % (text, why))
+            a.setEnabled(may)
+            a.setToolTip(why or tr("combat.react.free_tip"))
+            a.triggered.connect(lambda _=False, r=rid: rc.free_attack(self.win, self.run, r))
+        self.reaction_acts = acts
+        self._popup(menu, button)
+        return acts
 
     # ------------------------------------------------------------ commands
     def _result(self, r):
@@ -252,6 +290,7 @@ class CombatBlock(Block):
         if self._tr is None:
             return {}
         menu, acts = self._menu(), {}
+        tr_series = self._tr("attack.series") + " %s"
         for (kind, rid), w in self.attack_list.widgets.items():
             texts = [x.text() for k, x in w.items() if k != "copy"]
             a = menu.addAction("  ".join(texts))
@@ -263,5 +302,10 @@ class CombatBlock(Block):
             else:                                  # package 79b E: a maneuver is copied
                 a.setEnabled(w["copy"].isEnabled())
                 a.triggered.connect(lambda _=False, m=rid: rc.copy_maneuver(self.win, m))
+        for i, b in enumerate(self.attack_list.series_buttons):   # the number of the next attack, folded too
+            a = acts["series:%d" % i] = menu.addAction(tr_series % b.text())
+            a.setCheckable(True)
+            a.setChecked(b.isChecked())
+            a.triggered.connect(lambda _=False, w=b: w.click())
         self._popup(menu, self.buttons[FOLD])
         return acts
