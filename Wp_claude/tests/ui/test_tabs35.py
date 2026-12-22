@@ -191,7 +191,7 @@ def _catalogs():
     s, w, _ = started("catalogs", "journal")
     p = open_page(w, "catalogs").page
     p.kind.setCurrentIndex(p.kind.findData("feats"))
-    rows = [r[0] for r in cells(p)]
+    rows = [r.id for r in p.rows if r is not None]      # package 79b: no id column
     return rows, p.expand_button.isHidden(), shot(w, "catalogs")
 
 

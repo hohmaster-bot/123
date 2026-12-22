@@ -273,7 +273,9 @@ def _purchase_price(session, e, row):
     if pf.spec(session, e["purchase"])["fields"]:
         return row
     deltas, refusal = pf.offer(session, e["purchase"])
-    spent = -dict(deltas or ()).get("training", 0) if refusal is None else 0
+    from wp.app import purchases as pu
+    spent = (-dict(deltas or ()).get("training", 0) if refusal is None          # package 79b: said when short too
+             else pu.price_of(session.character, e["purchase"], {}) or 0)
     return row[:PRICE_COL] + (spent,) + row[PRICE_COL + 1:] if spent > 0 else row
 
 

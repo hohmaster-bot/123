@@ -3421,6 +3421,102 @@
    "note": ""
   },
   {
+   "id": "popup:PageWindow:catalogs/Импорт файла...",
+   "area": "popup:PageWindow:catalogs",
+   "label": "Импорт файла...",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "editor",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Меню «Ещё ▾» каталога (пакет 79b)"
+  },
+  {
+   "id": "popup:PageWindow:catalogs/Новый файл...",
+   "area": "popup:PageWindow:catalogs",
+   "label": "Новый файл...",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "editor",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Меню «Ещё ▾» каталога (пакет 79b)"
+  },
+  {
+   "id": "popup:PageWindow:catalogs/Сбросить",
+   "area": "popup:PageWindow:catalogs",
+   "label": "Сбросить",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "editor",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Меню «Ещё ▾» каталога (пакет 79b)"
+  },
+  {
+   "id": "popup:PageWindow:catalogs/Экспорт файла...",
+   "area": "popup:PageWindow:catalogs",
+   "label": "Экспорт файла...",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "editor",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Меню «Ещё ▾» каталога (пакет 79b)"
+  },
+  {
+   "id": "popup:bar/Импорт файла...",
+   "area": "popup:bar",
+   "label": "Импорт файла...",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "editor",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Меню «Ещё ▾» каталога (пакет 79b)"
+  },
+  {
+   "id": "popup:bar/Новый файл...",
+   "area": "popup:bar",
+   "label": "Новый файл...",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "editor",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Меню «Ещё ▾» каталога (пакет 79b)"
+  },
+  {
+   "id": "popup:bar/Сбросить",
+   "area": "popup:bar",
+   "label": "Сбросить",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "editor",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Меню «Ещё ▾» каталога (пакет 79b)"
+  },
+  {
+   "id": "popup:bar/Экспорт файла...",
+   "area": "popup:bar",
+   "label": "Экспорт файла...",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "editor",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Меню «Ещё ▾» каталога (пакет 79b)"
+  },
+  {
    "id": "popup:combat/*",
    "area": "popup:combat",
    "label": "Правила боя",
@@ -9937,30 +10033,6 @@
    "note": "Каталог"
   },
   {
-   "id": "window:PageWindow:catalogs/CatalogsPage.buttons.export_file",
-   "area": "window:PageWindow:catalogs",
-   "label": "Экспорт файла...",
-   "kind": "button",
-   "owner": "CatalogsPage",
-   "file": "wp/ui/tab_catalogs.py",
-   "frequency": "editor",
-   "target": "menu",
-   "duplicate": "",
-   "note": "Каталог"
-  },
-  {
-   "id": "window:PageWindow:catalogs/CatalogsPage.buttons.import_file",
-   "area": "window:PageWindow:catalogs",
-   "label": "Импорт файла...",
-   "kind": "button",
-   "owner": "CatalogsPage",
-   "file": "wp/ui/tab_catalogs.py",
-   "frequency": "editor",
-   "target": "menu",
-   "duplicate": "",
-   "note": "Каталог"
-  },
-  {
    "id": "window:PageWindow:catalogs/CatalogsPage.buttons.new_entry",
    "area": "window:PageWindow:catalogs",
    "label": "Создать...",
@@ -9973,33 +10045,9 @@
    "note": "Каталог"
   },
   {
-   "id": "window:PageWindow:catalogs/CatalogsPage.buttons.new_file",
-   "area": "window:PageWindow:catalogs",
-   "label": "Новый файл...",
-   "kind": "button",
-   "owner": "CatalogsPage",
-   "file": "wp/ui/tab_catalogs.py",
-   "frequency": "editor",
-   "target": "menu",
-   "duplicate": "",
-   "note": "Каталог"
-  },
-  {
    "id": "window:PageWindow:catalogs/CatalogsPage.buttons.paste_code",
    "area": "window:PageWindow:catalogs",
    "label": "Вставить код...",
-   "kind": "button",
-   "owner": "CatalogsPage",
-   "file": "wp/ui/tab_catalogs.py",
-   "frequency": "editor",
-   "target": "menu",
-   "duplicate": "",
-   "note": "Каталог"
-  },
-  {
-   "id": "window:PageWindow:catalogs/CatalogsPage.buttons.reset",
-   "area": "window:PageWindow:catalogs",
-   "label": "Сбросить",
    "kind": "button",
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
@@ -10033,6 +10081,18 @@
    "note": "Каталог"
   },
   {
+   "id": "window:PageWindow:catalogs/CatalogsPage.more",
+   "area": "window:PageWindow:catalogs",
+   "label": "Ещё ▾",
+   "kind": "button",
+   "owner": "CatalogsPage",
+   "file": "wp/ui/tab_catalogs.py",
+   "frequency": "editor",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Каталог: редкие кнопки под «Ещё ▾»"
+  },
+  {
    "id": "window:PageWindow:catalogs/CatalogsPage.search",
    "area": "window:PageWindow:catalogs",
    "label": "Поиск по названию",
@@ -10059,7 +10119,7 @@
   {
    "id": "window:PageWindow:catalogs/CatalogsPage.table",
    "area": "window:PageWindow:catalogs",
-   "label": "Идентификатор, Имя, Тип, Источник, Слой",
+   "label": "Название, Тип, Цена, Источник",
    "kind": "table",
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",
@@ -13523,6 +13583,7 @@
   {
    "id": "buy_weapon_grade",
    "files": [
+    "wp/app/mastery_data.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",

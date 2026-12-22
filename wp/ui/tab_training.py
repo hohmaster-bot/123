@@ -6,6 +6,7 @@ hidden until "show locked" is ticked; then they show the reason ("needs the abil
 shows its links (held by / holds). Every change is a Session command (D25).
 """
 from PySide6.QtCore import QRect, Qt, QTimer
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (QBoxLayout, QCheckBox, QHeaderView, QLabel, QLineEdit, QPushButton, QSpinBox,
                                QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget)
 
@@ -186,6 +187,7 @@ class TrainingPage(Page):
         self.catalog.setHorizontalHeaderLabels([tr("tabs_page.col." + c) for c in CAT_COLS])
         links = s.view("links")
         danger = cp.danger_color(s, self.block.win)
+        warn = cp.warning_color(s, self.block.win)
         show = self.show_locked.isChecked()
         cat = [(tid, name, module, price, units, limit, ok, why)
                for tid, name, module, price, units, limit, ok, why in s.view("trainings")
@@ -196,12 +198,17 @@ class TrainingPage(Page):
         self.catalog.setRowCount(len(cat))
         for i, (tid, name, module, price, units, limit, ok, why) in enumerate(cat):
             state = tr("tabs_page.training.open") if ok else ui_data.lock_text(s, tr, why)    # names (GP69)
-            texts = (name, ui_data.module_name(module) if module else "", price, units, "" if limit is None else limit, state)
+            texts = (name, ui_data.module_name(module) if module not in ("", None, "core") else "", price, units,
+                     "" if limit is None else limit, state)
             for c, t in enumerate(texts):
                 it = QTableWidgetItem(str(t))
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)
+                short = price - s.character.training if CAT_COLS[c] == "price" and isinstance(price, int) else 0
+                missing = tr("catalog_col.missing", n=short) if short > 0 else ""    # package 79b
+                if missing:
+                    it.setForeground(QColor(warn))
                 it.setToolTip(tl.link_tooltip(links, "training:" + tid, tr, danger,
-                                              NL.join(x for x in (state, texts_of.get(tid, "")) if x)))
+                                              NL.join(x for x in (missing, state, texts_of.get(tid, "")) if x)))
                 self.catalog.setItem(i, c, it)
         self.fit_catalog()
         self.buy_button.setEnabled(bool(cat))

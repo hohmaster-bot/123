@@ -140,6 +140,7 @@ class Page(QWidget):
             bar.addWidget(b)
         bar.addStretch(1)
         lay.addLayout(bar)
+        self.bar = bar
 
     # ------------------------------------------------------------ common
     def retranslate(self, tr):
@@ -193,6 +194,7 @@ class Page(QWidget):
                 it = QTableWidgetItem(str(v))
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)
                 self.table.setItem(i, c, it)
+        self.decorate()                  # before the widths: one measuring of a long list (package 79b)
         fit_columns(self.table)
         fill_width(self.table)
         self.empty.setText(self._tr("tabs_page.%s.empty" % self.TAB) if not rows else "")
@@ -201,6 +203,9 @@ class Page(QWidget):
             b.setEnabled(bool(rows) or not self.NEEDS_ROW or key in self.EDITOR_ACTIONS)
 
     NEEDS_ROW = True
+
+    def decorate(self):
+        """What a page adds to the cells it has just filled (the catalog: hovers, colours, header rows)."""
 
     def _show(self):
         if self._tr is None or self.session is None or self.session.character is None:

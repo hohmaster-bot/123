@@ -6,6 +6,9 @@ disagrees with its file label is a warning under the summary; Buy / Add / Effect
 owner decision 3: the packs in sections by pack kind, each with its number of entries and the sum of their prices;
 Add = every entry free, Buy = pays that sum and checks every entry's conditions; a race pack sets the race name).
 Buy / Add are greyed with the reason on hover by a dry run (ui_data.catalog_offer).
+Package 79b part C: the columns of each kind (wp/app/catalog_columns.py), sorting by a click on a header (kept while the
+window is open), the weapons under folding headers of their groups, a price that cannot be paid in the warning colour,
+the rare buttons under "More". An entry's id is only in the hover, in the editor mode.
 Package 46: a search box (P2: by the Russian / English name, live, with every filter, in both tabs); the types are
 TABS (P3: All + one per kind; the type chooser stays hidden as the state), each tab with ITS filters (data:
 wp/catalog/data/catalog_filters.json; a choice or a from / to range); the module filter (P4: the module list).
@@ -14,17 +17,18 @@ from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QTabBar
 
 from wp.app import gear_data, ui_data
 from wp.i18n import i18n
+from wp.ui.catalog_list import CatalogList
 from wp.ui.tab_pages import Page
 
-NEWLINE = "\n"
 SPELLS = "spells"
+CLASSES = "classes"
 ENTRIES, PACKS = 0, 1                  # the two tabs
 EDITING = ("edit_entry", "new_entry", "duplicate", "delete", "reset", "export_file", "import_file")
 
 
-class CatalogsPage(Page):
+class CatalogsPage(CatalogList, Page):
     TAB = "catalogs"
-    COLS = ("id", "name", "type", "source", "layer")
+    COLS = ("name",)                       # the real columns follow the tab (catalog_columns)
     ACTIONS = ("buy", "add", "to_self", "effects", "copy_code", "paste_code", "new_file", "class_card") + EDITING   # Buy / Add (39), a new user file (40),
     # editing (41), the class card of the character's class (package 51, Q380: editor mode)
     # package 79b: "Create..." and "Create from this" work in play too
@@ -70,7 +74,13 @@ class CatalogsPage(Page):
         self.field_kind = None
         self.filter_row.addStretch(1)
         self.labels = {}
+        self.sort, self.folded, self.cols = {}, set(), ()     # both kept while the window is open
+        head = self.table.horizontalHeader()
+        head.setSectionsClickable(True)
+        head.sectionClicked.connect(self.sort_by)
+        self.table.cellClicked.connect(self.row_clicked)
         self.table.itemSelectionChanged.connect(self.update_take)
+        self._more_menu()
 
     def _type_changed(self, i):
         if self.kind.currentIndex() != i:
@@ -207,50 +217,16 @@ class CatalogsPage(Page):
         source, text = self.source.currentData() or ui_data.ALL, self.search.text()
         return ui_data.catalog_index(s, source, kind, text=text, fields=self.field_choice())
 
-    def _entries(self, tr, s):
-        kind = self.kind.currentData() or ui_data.ALL
-        if kind != self.field_kind:
-            self._field_filters(tr, s, ui_data.catalog_index(s, ui_data.ALL, kind))
-        ix = self._index(s, kind)
-        self._field_filters(tr, s, ix)
-        ix = self._index(s, kind)
-        rows = sorted(ix["rows"], key=lambda r: (r.kind, r.id))
-        text = tr("tabs_page.catalogs.summary", n=len(rows))
-        if ix["warnings"]:
-            text += NEWLINE + tr("tabs_page.catalogs.warnings", n=len(ix["warnings"]),
-                               list=", ".join("%s (%s / %s)" % (eid, mod, lab) for _k, eid, mod, lab in ix["warnings"]))
-        self.summary.setText(text)
-        races = ui_data.race_labels(s)
-        self.fill(rows, [(r.id, self.row_name(tr, r, races), tr("tabs_page.catalog_kind." + r.kind),
-                          self.labels.get(r.source, r.source), tr("tabs_page.layer." + r.layer)) for r in rows])
+    def retranslate(self, tr):
+        super().retranslate(tr)
+        self.more.setText(tr("catalog_col.more"))
 
-    def _packs(self, tr, s):
-        """Sections by pack kind: a title row, then the packs (id, name, entries and price, source, layer); the
-        search and the packs tab filters (package 46: module) work here too."""
-        if self.field_kind != ui_data.PACKS:
-            self._field_filters(tr, s, ui_data.catalog_index(s, ui_data.ALL, ui_data.PACKS))
-        ix = self._index(s, ui_data.PACKS)
-        self._field_filters(tr, s, ix)
-        ix = self._index(s, ui_data.PACKS)
-        packs = sorted(ix["rows"], key=lambda r: (str(r.entry.get("pack_kind", "")), r.name, r.id))
-        rows, texts, kind = [], [], None
-        for r in packs:
-            pk = str(r.entry.get("pack_kind", ""))
-            if pk != kind:
-                kind = pk
-                rows.append(None)
-                texts.append(("", tr("tabs_page.catalogs.pack_kind." + pk), "", "", ""))
-            n, price = ui_data.pack_info(s, r.id)
-            rows.append(r)
-            texts.append((r.id, r.name, tr("tabs_page.catalogs.pack_entries", n=n, price=price),
-                          self.labels.get(r.source, r.source), tr("tabs_page.layer." + r.layer)))
-        self.summary.setText(tr("tabs_page.catalogs.pack_summary", n=len(packs)))
-        self.fill(rows, texts)
-
-    def row_name(self, tr, r, races):
-        """A race ability shows its race (decision 4: the field race names it)."""
-        race = r.entry.get("race") if r.kind == "race_abilities" else None
-        return tr("tabs_page.catalogs.of_race", name=r.name, race=races.get(race, race)) if race else r.name
+    def _show(self):
+        super()._show()
+        if self._tr is not None and self.session is not None and self.session.character is not None:
+            card = self.buttons["class_card"]                 # only on the classes tab
+            card.setVisible(bool(self.session.editor_mode) and not self.packs_tab()
+                            and self.kind.currentData() == CLASSES)
 
     def update_take(self):
         """Buy / Add are greyed with the reason on hover when the selected entry cannot be taken (a dry run)."""

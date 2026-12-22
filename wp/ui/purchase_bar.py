@@ -76,6 +76,9 @@ class PurchaseBar(QWidget):
         price, refusal = pu.offer(s, self.pid(), self.value())
         lang = self.page.block.win.lang() if self.page.block.win is not None else i18n.BASE
         self.price.setText(self._tr("purchase.price", n=price) if price is not None else "")
+        short = 0 if price is None else price - s.character.training
+        cp.state(self.price, cp.WARNING if short > 0 else "")          # package 79b: the price is always said
+        self.price.setToolTip(self._tr("catalog_col.missing", n=short) if short > 0 else "")
         self.button.setEnabled(refusal is None)
         self.button.setToolTip(i18n.text_for(refusal, lang) if refusal is not None else "")
         return price, refusal

@@ -2,10 +2,12 @@
 iteration of attacks."""
 PA = ("ui/test_p79ba.py",)
 PB = ("ui/test_p79bb.py",)
+PC = ("ui/test_p79bc.py",)
 AV, AKD, CR = "wp/model/attack_view.py", "wp/model/attack_kind.py", "wp/app/create.py"
 TC, AC = "wp/commands/catalog_take_cmds.py", "wp/commands/active_cmds.py"
 GS, MV = "wp/model/group_sources.py", "wp/model/maneuver_view.py"
 MA, BA = "wp/commands/maneuver_cmds.py", "wp/commands/base.py"
+CC, PU = "wp/app/catalog_columns.py", "wp/app/purchases.py"
 
 ENTRIES = [
     # ------------------------------------------------------------ A: making an own thing
@@ -28,4 +30,15 @@ ENTRIES = [
          rule="B: what the group brings is edited and removed in the group"),
     dict(id="p79b-group-gone", file=GS, old="        elif k in want:", new="        else:\n            out.append(x)\n        if False:",
          suites=PB, rule="B: the group taken off = its maneuvers go"),
+    # ------------------------------------------------------------ C: the list of the catalog
+    dict(id="p79b-empty-col", file=CC, old="if c == \"name\" or any(x[i].text for x in cells.values())]", new="]",
+         suites=PC, rule="C: a column only when a row has something for it"),
+    dict(id="p79b-order", file=CC, old="    if kind == \"armor_shields\":                    # first", new="    if False:  # first",
+         suites=PC, rule="C: armor from light to heavy, then shields"),
+    dict(id="p79b-twice", file=CC, old="            out.setdefault(g, []).append(r)", new="            out.setdefault(g, []).append(r)\n            break",
+         suites=PC, rule="C: a weapon of two groups stands under both"),
+    dict(id="p79b-missing", file=CC, old="return 0 if have is None or cost <= have else cost - have", new="return 0",
+         suites=PC, rule="C: not enough = the warning colour and how much"),
+    dict(id="p79b-price-short", file=PU, old="        return price_of(ch, pid, p), e", new="        return None, e",
+         suites=PC, rule="C: the price is said when there is not enough training"),
 ]

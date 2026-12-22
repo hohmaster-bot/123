@@ -45,7 +45,7 @@ def page(tag):
 
 
 def pick(p, eid):
-    p.select([r.id for r in p.rows].index(eid))
+    p.select([getattr(r, "id", None) for r in p.rows].index(eid))
     QAPP.processEvents()
 
 

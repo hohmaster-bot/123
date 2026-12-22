@@ -3,6 +3,7 @@ name, level in words, the price of the next grade, the button of the mastery bon
 bonus of each open slot. Every change is a command of the session (journal, undo).
 """
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QLabel, QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
 
@@ -45,6 +46,11 @@ class MasteryPanel(QWidget):
                 it = QTableWidgetItem(str(text))
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)
                 self.table.setItem(i, c, it)
+            short = 0 if price is None else price - session.character.training
+            if short > 0:                                  # package 79b: not enough training = the warning colour
+                cell = self.table.item(i, COLS.index("price"))
+                cell.setForeground(QColor(cp.warning_color(session, self.page.block.win)))
+                cell.setToolTip(tr("catalog_col.missing", n=short))
             self.table.removeCellWidget(i, BONUSES)
             self.table.removeCellWidget(i, len(COLS) - 1)
             if md.entry(session, wid) is not None:          # package 79b: a group of the catalog can be given maneuvers

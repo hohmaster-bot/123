@@ -31,7 +31,7 @@ def hero(tag, **changes):
     w = MainWindow(s, quiet=True, system_dark=True)
     w.set_setting("language", "ru")
     w.set_setting("hints_off", True)
-    ch = replace(factory.new_character(), training=500, **changes)
+    ch = replace(factory.new_character(), **dict({"training": 500}, **changes))
     dex = replace(ch.abilities["dex"], base=14)         # Str 10 (+0), Dex 14 (+2)
     s.new("Hero", replace(ch, abilities=dict(ch.abilities, dex=dex)))
     w.character_changed()

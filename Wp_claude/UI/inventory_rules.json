@@ -221,6 +221,8 @@
   ["^window:PageWindow:statuses/.*(edit|delete|end|on)$", "rare", "statuses", "status_switch", "Окно статусов"],
   ["^window:PageWindow:statuses", "rare", "statuses", "", "Окно статусов: то, что откроет «+ Добавить»"],
   ["^window:PageWindow:catalogs/.*buttons\\.(add|delete|reset|duplicate|edit_entry|new_entry|new_file|import_file|export_file|paste_code|copy_code|effects)$", "editor", "menu", "", "Каталог"],
+  ["^popup:(PageWindow:catalogs|bar)/(Импорт файла\\.\\.\\.|Новый файл\\.\\.\\.|Сбросить|Экспорт файла\\.\\.\\.)$", "editor", "menu", "", "Меню «Ещё ▾» каталога (пакет 79b)"],
+  ["^window:PageWindow:catalogs/.*\\.more$", "editor", "menu", "", "Каталог: редкие кнопки под «Ещё ▾»"],
   ["^window:PageWindow:catalogs/.*class_card$", "editor", "menu", "class_card", "Каталог"],
   ["^window:PageWindow:catalogs/.*buy$", "rare", "menu", "spell_buy", "Каталог"],
   ["^window:PageWindow:catalogs", "rare", "menu", "", "Каталог"],

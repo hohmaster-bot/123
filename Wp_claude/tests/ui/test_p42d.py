@@ -43,7 +43,7 @@ def page(tag):
 def pick(p, kind, eid):
     p.kind.setCurrentIndex(p.kind.findData(kind))
     QAPP.processEvents()
-    p.select([r.id for r in p.rows].index(eid))
+    p.select([getattr(r, "id", None) for r in p.rows].index(eid))
     QAPP.processEvents()
     return p.buttons["buy"].isEnabled(), p.buttons["add"].isEnabled()
 

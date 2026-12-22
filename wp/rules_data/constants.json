@@ -420,6 +420,12 @@
       "LIST_ROWS": "the rows a list shows before it scrolls (UI, not a rule)",
       "FIRST_LEVEL": "the level a new maneuver form starts with (UI default, not a rule)"
     },
+    "wp/app/purchases.py": {
+      "PLENTY": "the training of the copy a price is asked on (not a rule; package 79b)"
+    },
+    "wp/app/catalog_columns.py": {
+      "SHORT": "the length of a short text in a cell (UI, not a rule; package 79b)"
+    },
     "wp/ui/create_boxes.py": {
       "MANY": "the range of the number fields of the creation window (UI, not a rule; package 79b)",
       "TOP_CIRCLE": "the spin box range of a circle, circles 0-9 (UI, not a rule)"

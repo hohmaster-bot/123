@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3150)
+## Лишние ключи (нигде не нужны) (3179)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -175,6 +175,35 @@
 - `cast.slot`
 - `cast.spell_dc`
 - `cast.title`
+- `catalog_col.ac`
+- `catalog_col.category`
+- `catalog_col.circle`
+- `catalog_col.classes`
+- `catalog_col.crit`
+- `catalog_col.damage`
+- `catalog_col.difficulty`
+- `catalog_col.effects`
+- `catalog_col.entries`
+- `catalog_col.hands`
+- `catalog_col.level`
+- `catalog_col.mana`
+- `catalog_col.max_dex`
+- `catalog_col.missing`
+- `catalog_col.money`
+- `catalog_col.more`
+- `catalog_col.name`
+- `catalog_col.no_group`
+- `catalog_col.penalty`
+- `catalog_col.price`
+- `catalog_col.scale`
+- `catalog_col.skill`
+- `catalog_col.slot`
+- `catalog_col.source`
+- `catalog_col.text`
+- `catalog_col.time`
+- `catalog_col.training`
+- `catalog_col.type`
+- `catalog_col.weight`
 - `catalog_module.classic`
 - `catalog_module.godbound`
 - `catalog_module.psionics`

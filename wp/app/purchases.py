@@ -4,7 +4,8 @@ items() -> the purchases (id, param, choices source).
 choices(session, pid) -> ((value, text), ...) for its parameter (stats, skills, weapons, languages, seeds), () for a
     purchase without one, None for a typed text.
 offer(session, pid, value) -> (price or None, refusal or None): a dry run of the command on the open character (a
-    pure function: nothing is stored); the price = the training it spends (the rule lives only in the command).
+    pure function: nothing is stored); the price = the training it spends (the rule lives only in the command). Too
+    little training: the price is still said (package 79b), the same command on a copy that has enough.
 buy(session, pid, value) -> the Session result (journal, undo).
 """
 import io
@@ -13,6 +14,7 @@ import os
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "purchases.json")
 TEXT = "text"
+PLENTY = 10 ** 9                      # the training of the copy that only asks a price (not a rule)
 
 
 def _load():
@@ -90,11 +92,25 @@ def offer(session, pid, value=""):
         return None, CommandError("no character", "no_character")
     if item(pid).get("param") and not value:
         return None, CommandError("choose first", "choose_first", values=(pid,))
+    p = params(pid, value, session)
     try:
-        r = dispatch(ch, pid, **params(pid, value, session))
+        r = dispatch(ch, pid, **p)
     except CommandError as e:
-        return None, e
+        return price_of(ch, pid, p), e
     return ch.training - r.state.training, None
+
+
+def price_of(ch, command, p):
+    """The training a command takes, asked on a copy with enough of it; None when something else refuses it."""
+    from dataclasses import replace
+
+    from wp.commands import CommandError, dispatch
+    rich = replace(ch, training=PLENTY)
+    try:
+        r = dispatch(rich, command, **p)
+    except CommandError:
+        return None
+    return PLENTY - r.state.training
 
 
 def buy(session, pid, value=""):

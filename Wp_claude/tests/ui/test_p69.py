@@ -140,7 +140,7 @@ def _():
     cp = open_page(w, "catalogs").page
     cp.kind.setCurrentIndex(cp.kind.findData("weapons"))
     QAPP.processEvents()
-    cp.select([r.id for r in cp.rows].index("dagger"))
+    cp.select([getattr(r, "id", None) for r in cp.rows].index("dagger"))
     cp.buttons["buy"].click()
     return page(w, "inventory").wealth.money.text(), s.character.coins
 

@@ -73,7 +73,7 @@ def _edit():
     QAPP.processEvents()
     pick(p, "toughness")
     p.act("delete")
-    return ok, p.table.item(p.table.currentRow(), 4).text(), w.messages[-1]
+    return ok, w.tr("tabs_page.layer." + p.selected().layer), w.messages[-1]     # package 79b: no layer column
 
 
 S.case("edit", "decision 1: Edit -> the form; cost 250 saved -> the entry is an override (layer 'changed'); Delete of a shipped "

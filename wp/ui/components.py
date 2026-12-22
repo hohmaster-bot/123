@@ -87,6 +87,12 @@ def danger_color(session, win):
     return qss.all_colors(theme, qss.fallback_of(theme))["button_danger_text"]
 
 
+def warning_color(session, win):
+    """The colour of a warning in a table cell (a price that cannot be paid)."""
+    theme = win.theme() if win is not None else session.theme()
+    return qss.all_colors(theme, qss.fallback_of(theme))["warning"]
+
+
 def good_color(session, win):
     """The colour of a good number of the active theme (a table cell)."""
     theme = win.theme() if win is not None else session.theme()

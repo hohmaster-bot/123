@@ -1,0 +1,153 @@
+"""The table of the catalog page (package 79b part C; a part of wp/ui/tab_catalogs.CatalogsPage): the columns of the
+shown tab, the warning colour of a price that cannot be paid, sorting by a header, the folding groups of the weapons, the
+menu "More" of the rare buttons. What a cell says: wp/app/catalog_columns.py."""
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QAction, QColor
+from PySide6.QtWidgets import QMenu, QPushButton
+
+from wp.app import catalog_columns as cc
+from wp.app import ui_data
+from wp.ui import components as cp
+
+NEWLINE = "\n"
+RARE = ("new_file", "export_file", "import_file", "reset")       # under "More"
+FOLDED, SHUT = "\u25be", "\u25b8"         # the marks of an open and a folded group
+
+
+class CatalogList:
+    def _more_menu(self):
+        """The rare buttons become the lines of one menu (a QAction answers setText / setEnabled like a button)."""
+        self.more = cp.by_key(QPushButton(), "more")
+        self.menu = QMenu(self.more)
+        self.menu.setToolTipsVisible(True)
+        for key in RARE:
+            old = self.buttons[key]
+            action = QAction(self)
+            action.triggered.connect(lambda _=False, k=key: self.press(k))
+            self.menu.addAction(action)
+            self.buttons[key] = action
+            old.hide()
+            old.setParent(None)
+            old.deleteLater()
+        self.more.setMenu(self.menu)
+        self.bar.addWidget(self.more)
+
+    def _entries(self, tr, s):
+        kind = self.kind.currentData() or ui_data.ALL
+        if kind != self.field_kind:
+            self._field_filters(tr, s, ui_data.catalog_index(s, ui_data.ALL, kind))
+        ix = self._index(s, kind)
+        self._field_filters(tr, s, ix)
+        ix = self._index(s, kind)
+        rows = ix["rows"]
+        text = tr("tabs_page.catalogs.summary", n=len(rows))
+        if ix["warnings"]:
+            text += NEWLINE + tr("tabs_page.catalogs.warnings", n=len(ix["warnings"]),
+                               list=", ".join("%s (%s / %s)" % (eid, mod, lab) for _k, eid, mod, lab in ix["warnings"]))
+        self.summary.setText(text)
+        kind = self.kind.currentData() or ""
+        ctx = cc.Context(s, tr, self.lang())
+        cols, cells = cc.table(ctx, kind, rows, self.labels)
+        folded = () if self.search.text().strip() else self.folded      # the search opens the groups
+        shown = cc.arranged(ctx, kind, rows, cells, cols, self.sort.get(kind), folded)
+        lines = []
+        for r, group in shown:
+            if r is None:
+                _gid, name, n, shut = group
+                lines.append(["%s %s (%d)" % (SHUT if shut else FOLDED, name, n)] + [""] * (len(cols) - 1))
+            else:
+                lines.append([c.text for c in cells[id(r)]])
+        self.groups = [g for _r, g in shown]
+        self._columns(tr, cols)
+        self.marks = [None if r is None else cells[id(r)] for r, _g in shown]
+        self.fill([r for r, _g in shown], lines)
+        self._sort_mark(kind)
+
+    def lang(self):
+        return self.block.win.lang() if self.block.win is not None else "ru"
+
+    def _columns(self, tr, cols):
+        self.cols = tuple(cols)
+        self.table.clearSpans()
+        self.table.setColumnCount(len(cols))
+        self.table.setHorizontalHeaderLabels([tr("catalog_col." + c) for c in cols])
+
+    def decorate(self):
+        """Hovers (the full text; the id in the editor mode), the warning colour of a price that cannot be paid, the
+        header rows over the whole width."""
+        lines, self.marks = getattr(self, "marks", None), None
+        if lines is None:                       # the packs tab has its own rows
+            return
+        tr, s = self._tr, self.session
+        warn = QColor(cp.warning_color(s, self.block.win))
+        editor = bool(s.editor_mode)
+        for i, line in enumerate(lines):
+            if line is None:
+                self.table.item(i, 0).setFlags(Qt.ItemIsEnabled)
+                if len(self.cols) > 1:
+                    self.table.setSpan(i, 0, 1, len(self.cols))
+                continue
+            for c, cell in enumerate(line):
+                tip = cell.full
+                if cell.missing:
+                    self.table.item(i, c).setForeground(warn)
+                    tip = tr("catalog_col.missing", n=cell.missing)
+                if editor and c == 0 and self.rows[i] is not None:
+                    tip = self.rows[i].id
+                if tip:
+                    self.table.item(i, c).setToolTip(tip)
+
+    def _sort_mark(self, kind):
+        head, sort = self.table.horizontalHeader(), self.sort.get(kind)
+        on = bool(sort) and sort[0] in self.cols
+        head.setSortIndicatorShown(on)
+        if on:
+            head.setSortIndicator(self.cols.index(sort[0]), Qt.DescendingOrder if sort[1] else Qt.AscendingOrder)
+
+    def sort_by(self, i):
+        """A click on a header: by that column, again = the other way."""
+        if self.packs_tab() or not 0 <= i < len(self.cols):
+            return
+        kind, col = self.kind.currentData() or "", self.cols[i]
+        old = self.sort.get(kind)
+        self.sort[kind] = (col, not old[1] if old and old[0] == col else False)
+        self._show()
+
+    def row_clicked(self, row, _col=0):
+        """A click on a group header folds it or opens it."""
+        groups = getattr(self, "groups", ())
+        if not 0 <= row < len(groups) or groups[row] is None or self.packs_tab():
+            return
+        self.folded ^= {groups[row][0]}
+        self._show()
+
+    def _packs(self, tr, s):
+        """Sections by pack kind: a title row, then the packs (id, name, entries and price, source, layer); the
+        search and the packs tab filters (package 46: module) work here too."""
+        if self.field_kind != ui_data.PACKS:
+            self._field_filters(tr, s, ui_data.catalog_index(s, ui_data.ALL, ui_data.PACKS))
+        ix = self._index(s, ui_data.PACKS)
+        self._field_filters(tr, s, ix)
+        ix = self._index(s, ui_data.PACKS)
+        packs = sorted(ix["rows"], key=lambda r: (str(r.entry.get("pack_kind", "")), r.name, r.id))
+        rows, texts, kind = [], [], None
+        differ = len({r.source for r in packs}) > 1
+        cols = ["name", "entries"] + (["source"] if differ else [])
+        for r in packs:
+            pk = str(r.entry.get("pack_kind", ""))
+            if pk != kind:
+                kind = pk
+                rows.append(None)
+                texts.append([tr("tabs_page.catalogs.pack_kind." + pk)] + [""] * (len(cols) - 1))
+            n, price = ui_data.pack_info(s, r.id)
+            rows.append(r)
+            texts.append([r.name, tr("tabs_page.catalogs.pack_entries", n=n, price=price)]
+                         + ([self.labels.get(r.source, r.source)] if differ else []))
+        self.summary.setText(tr("tabs_page.catalogs.pack_summary", n=len(packs)))
+        self.groups = []
+        self._columns(tr, cols)
+        self.fill(rows, texts)
+        if s.editor_mode:
+            for i, r in enumerate(rows):
+                if r is not None:
+                    self.table.item(i, 0).setToolTip(r.id)

@@ -9,7 +9,6 @@ rows(session) - the lines of the Training tab.
 """
 from wp.catalog import catalog_view as cv
 from wp.catalog import store as cs
-from wp.commands.base import CommandError
 from wp.i18n import i18n
 from wp.model import mastery as mst
 from wp.model import records as rec
@@ -110,13 +109,9 @@ def level_text(level, lang):
 
 
 def next_price(session, wid):
-    """The training price of the next grade, or None (maximum, Basic/simple)."""
-    from wp.commands import training_cmds
-    try:
-        r = training_cmds.buy_weapon_grade(session.character, **node_params(session, wid))
-    except CommandError:
-        return None
-    return r.info["cost"]
+    """The training price of the next grade, or None (maximum, Basic/simple): said also when there is not enough."""
+    from wp.app import purchases as pu
+    return pu.price_of(session.character, "buy_weapon_grade", node_params(session, wid))
 
 
 def rows(session):
