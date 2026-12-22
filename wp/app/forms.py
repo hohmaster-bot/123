@@ -210,6 +210,13 @@ SCHEMA_KIND = {"str": TEXT, "int": INT, "number": NUMBER, "bool": BOOL, "list": 
                "int_or_null": INT, "str_or_null": TEXT, "dice": TEXT, "bool_or_null": BOOL3}
 
 
+def _word_level(session, word):
+    """The mastery level of a card's qualification word (weapons catalog meta, Q135), or None."""
+    from wp.catalog import weapons_catalog as wcat
+    level = wcat.qualification_levels(session.catalog("weapons")).get(word)
+    return None if level is None else int(level)
+
+
 def _catalog_fields(session, kind, eid):
     """The fields of a catalog entry of a kind (catalog_schemas.json: name first, then the kind's fields; effects
     stay in the effect editor, D37)."""
@@ -219,7 +226,7 @@ def _catalog_fields(session, kind, eid):
     out = []
     for f in schema.SCHEMAS[kind]:            # the common fields (name, short name ...) first
         name = f["name"]
-        if name in ("id", "effects", "sample"):
+        if name in ("id", "effects", "sample") or name in DEF["catalog_hidden"].get(kind, ()):
             continue
         tab = _table(session, "catalog:" + kind, name, entry.get(name))
         if tab is not None:
@@ -238,11 +245,15 @@ def _catalog_fields(session, kind, eid):
             if eid and entry.get(name) is None and not f.get("required") and "" not in ch:
                 ch = ("",) + ch                    # package 77: nothing chosen is shown as nothing, not as the first choice
         low, high = _limits("catalog", name)
-        out.append(Field(name, kind_, entry.get(name), ch, low, high, not f.get("required")))
+        value = entry.get(name)
+        if name == REQUIRED_LEVEL and value is None and entry.get("qualification"):    # package 79: the card says a word
+            value = _word_level(session, entry["qualification"])
+        out.append(Field(name, kind_, value, ch, low, high, not f.get("required")))
     return out
 
 
 ITEMS, BRAND = "items", "brand"
+REQUIRED_LEVEL = "required_level"
 USE_FORMS = ("items", "items_own", "items_use")
 USE_WAY = "use_way"
 TYPED_ONLY = ("bab", "fort", "ref", "will")    # the class card: BAB / saves only for a class with typed numbers
@@ -343,7 +354,7 @@ def parse(field, raw):
     if k in (ENUM, REF):
         if raw not in (field.choices or ()) and raw != text(field):     # the current value is always kept
             raise FormError("form.not_allowed", (name, raw))
-        return raw
+        return int(raw) if name in DEF["int_enums"] else raw
     if k == LIST:
         return tuple(x.strip() for x in raw.split(",") if x.strip())
     if k == ANY:

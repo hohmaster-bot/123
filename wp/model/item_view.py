@@ -85,12 +85,11 @@ class ItemView:
 def item_view(ch, iid):
     it = ch.item(iid)
     p = picks(ch, it)
-    r = rec.item_record(ch, iid)
     mw = itm.masterwork_state(it, p)
     return ItemView(iid=iid, state=itm.state(it, p), hp_current=itm.hp_current(it, p),
                     hp_max=itm.hp_max(it, p), durability=itm.durability(it, p),
                     enchant=itm.enchant(it, p), masterwork=it.masterwork,
-                    skill_penalty=itm.skill_penalty(it, p), group=r.group if r is not None else "",
+                    skill_penalty=itm.skill_penalty(it, p), group=rec.pick_group(ch, it),
                     shield_proficient=proficient(ch, it),
                     masterwork_active=mw[0], masterwork_reason=mw[1], touch_bonus=touch_value(it, p),
                     durable=itm.is_durable(it), spell_penalty_mana=it.spell_penalty_mana,

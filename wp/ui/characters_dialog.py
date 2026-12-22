@@ -70,10 +70,21 @@ class CharactersDialog(SizedDialog, QDialog):
             cells = (shown, row.klass, str(row.level) if row.level else "", row.changed)
             for c, text in enumerate(cells):
                 self.table.setItem(r, c, QTableWidgetItem(text))
+        self.pick(keep)
+
+    def pick(self, keep=""):
+        """Select the row of the name, else the open character, else the first row (package 79: the window never shows a
+        row that only looks selected while every button is grey)."""
         names = [row.name for row in self.rows]
-        if keep in names:
-            self.table.selectRow(names.index(keep))
+        if names:
+            opened = next((i for i, row in enumerate(self.rows) if row.open), 0)
+            self.table.selectRow(names.index(keep) if keep in names else opened)
         self._selected()
+
+    def showEvent(self, e):
+        super().showEvent(e)
+        if not self.name():
+            self.pick()
 
     def name(self):
         picked = self.table.selectionModel().selectedRows() if getattr(self, "rows", None) else []

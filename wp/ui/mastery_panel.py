@@ -33,6 +33,7 @@ class MasteryPanel(QWidget):
     def show_data(self, tr, session):
         self.title.setText(tr("mastery.title"))
         self.rows = md.rows(session)
+        self.setVisible(bool(self.rows))                   # package 79: no weapon group on the sheet = no empty table
         self.table.setHorizontalHeaderLabels([tr("mastery.col." + c) for c in COLS])
         self.table.setRowCount(len(self.rows))
         self.buttons = {}

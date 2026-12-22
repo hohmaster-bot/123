@@ -10,5 +10,7 @@
   PFS S3-09, Sword of Air.
 - `LGPL-3.0.txt`, `GPL-3.0.txt`: https://www.gnu.org/licenses/ (lgpl-3.0.txt, gpl-3.0.txt).
 - `PSF.txt`: LICENSE.txt of the installed Python 3.12.7.
+- `DATA.txt`: our own text (package 79, owner Q522): where the data and spells come from and that nothing is sold. Not
+  part of the license; the first tab of the window.
 - `authors.json`: the owner edits it (each line is shown as it is). `build.json`: name and build date of the program,
   changed by hand at a release (there is no build step yet).

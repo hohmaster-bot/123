@@ -4,7 +4,10 @@
  "long_text_lines": 4,
  "table_lines": 6,
  "long_text": ["text", "note", "notes", "description", "principle", "story", "level_notes", "quest"],
+ "int_enums": ["required_level"],
+ "catalog_hidden": {"weapons": ["qualification"]},
  "enums": {
+  "required_level": "code:mastery_levels",
   "catalog.module": "code:modules",
   "class.caster": ["", "mana", "slots"],
   "size": "code:sizes",
@@ -44,7 +47,7 @@
  "words_note": "Package 77 (wp/app/form_words.py): the locale families that name the values of a list, by the field name; choice.<field>.<value> always comes first, a catalog list then takes the names of its entries.",
  "words": {
   "slot": ["slot"], "dtype": ["drive_type"], "grip": ["attack.grip"], "severity": ["tabs_page.severity"],
-  "damage_type": ["damage_type"], "extra_type": ["damage_type"], "recharge": ["rerolls.rule", "choice.usage.recharge"],
+  "damage_type": ["damage_type"], "extra_type": ["damage_type"], "recharge": ["rerolls.rule", "choice.usage.recharge"], "required_level": ["mastery.level"],
   "usage.recharge": ["rerolls.rule"], "armor_type": ["choice.category"], "shield_type": ["choice.category"],
   "resource": ["resource"], "source": ["resource"], "target": ["resource"], "stat": ["stat"], "melee_source": ["stat"], "ranged_source": ["stat"], "damage_stat": ["stat"],
   "save": ["param"], "attacks.kind": ["choice.attack_kind"], "module": ["catalog_module"], "catalog.module": ["catalog_module"]
@@ -131,7 +134,7 @@
   "feats": {"target": "entry", "fields": ["title", "text", "cost", "flags", "condition_tag", "needs", "is_stance",
                                            "cost_reactions", "usage.charges_max", "usage.recharge",
                                            "usage.cooldown_rounds", "triggers", "rerolls", "pools", "natural_attacks"]},
-  "items": {"target": "entry", "fields": ["name", "brand", "kind", "weight_l", "quantity", "slot", "hands", "hp", "durability",
+  "items": {"target": "entry", "fields": ["name", "brand", "kind", "required_level", "weight_l", "quantity", "slot", "hands", "hp", "durability",
                                            "durable", "armor", "shield", "shield_type", "max_dex", "skill_penalty",
                                            "armor_type", "consumable", "delete_when_empty", "ilvl", "base_slot_cost", "base_buff", "tags",
                                            "usage.charges_max", "usage.recharge", "damage_small", "damage_medium",
@@ -141,7 +144,7 @@
                                            "spell_failure_pct", "qualification_abilities", "triggers", "rerolls", "pools", "natural_attacks", "text", "requirements",
                                            "requirements_met", "qualification_n", "on_use", "on_use_status", "aftermath",
                                            "aftermath_ask", "aftermath_rule", "aftermath_n"]},
-  "items_own": {"target": "entry", "collection": "items", "fields": ["name", "text", "kind", "weight_l", "quantity",
+  "items_own": {"target": "entry", "collection": "items", "fields": ["name", "text", "kind", "required_level", "weight_l", "quantity",
                                            "consumable", "delete_when_empty", "usage.charges_max", "usage.recharge",
                                            "slot", "hands", "base_buff", "base_slot_cost", "requirements", "qualification_n",
                                            "hp", "durability", "damage_parts", "on_use", "on_use_status", "aftermath", "aftermath_ask", "aftermath_rule", "aftermath_n", "pools", "natural_attacks"]},

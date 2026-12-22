@@ -120,8 +120,10 @@ S.case("r3-durability", "weapons.md: hardness 10 with +30% and +70% -> 20; +30% 
     lambda: (dv.item_view(hero(items=(sword(),), attacks=(SW_REC,), weapons=mastery("durability_30")), "sw").durability,
              dv.item_view(hero(items=(sword(),), attacks=(SW_REC,),
                                weapons=mastery("durability_30", "attack_1", "crit_1", "durability_70")), "sw").durability))
-S.case("r3-no-record", "pkg 8 R3: an item without an attack record gets no picks", 10)(
-    lambda: dv.item_view(hero(items=(sword(),), weapons=mastery("durability_30")), "sw").durability)
+S.case("r3-no-record", "package 79 (owner Q524): no attack record: the picks of the automatic way in the hands, none out of them",
+       (13, 10))(
+    lambda: (dv.item_view(hero(items=(sword(),), weapons=mastery("durability_30")), "sw").durability,
+             dv.item_view(hero(items=(sword(in_hands=False),), weapons=mastery("durability_30")), "sw").durability))
 S.case("r3-damage-uses-pick", "gear.md: damage_item on 12/12 (with pick) by 1 -> 11", 11)(
     lambda: run(hero(items=(sword(hp=11),), attacks=(SW_REC,), weapons=mastery("parry_1", "attack_1", "crit_1", "hp_1")),
                 ("damage_item", {"iid": "sw", "amount": 1})).item("sw").hp_current)

@@ -167,12 +167,24 @@ def item_record(ch, iid):
     return main_record(ch, iid)
 
 
+def pick_group(ch, item):
+    """The group whose picks reach the item, "" = none. A weapon (package 79, owner Q524): only while it is in the
+    hands, and then the way it is used with now, chosen (its record) or automatic (mastery.auto_way), a record or not.
+    A shield, and a thing that is no weapon: the group of its main record, as before (package 8)."""
+    r = item_record(ch, item.iid)
+    if is_shield(item) or not item.groups or itm.unarmed(item):
+        return r.group if r is not None else ""
+    if not itm.in_hand(item):
+        return ""
+    return r.group if r is not None else mst.auto_way(ch, item)
+
+
 def item_picks(ch, item):
     """Mastery picks that change the item's HP and hardness (weapons.md "weapon HP +1",
-    "durability +30% / +70%"): the picks of the group of item_record. A shield attacks through
-    group Contact by default, so Contact picks reach a shield the same way (package 8, D2)."""
-    r = item_record(ch, item.iid)
-    return group_picks(ch, r.group) if r is not None else ()
+    "durability +30% / +70%"): the picks of pick_group. A shield attacks through group Contact by default, so Contact
+    picks reach a shield the same way (package 8, D2)."""
+    gid = pick_group(ch, item)
+    return group_picks(ch, gid) if gid else ()
 
 
 def passive_groups(ch):

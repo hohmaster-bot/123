@@ -1,0 +1,35 @@
+ИСТОЧНИКИ ДАННЫХ
+
+Программа бесплатная и не продаётся. Она сделана для ознакомления и для игры в кругу друзей. Все игровые данные и тексты
+заклинаний взяты для ознакомления и не в целях продажи.
+
+Тексты заклинаний взяты из таблицы сообщества «Spells DB» (pathfindercommunity.net) через открытый репозиторий
+github.com/SoongJr/spellcards-latex:
+https://raw.githubusercontent.com/SoongJr/spellcards-latex/main/spell_card_generator/spell_full.tsv
+
+Псионические силы взяты из System Reference Document 3.5 (Wizards of the Coast):
+https://ics.upjs.sk/~novotnyr/adnd/srd/ (страницы psionicPowersAtoC.html, psionicPowersDtoF.html,
+psionicPowersGtoP.html, psionicPowersQtoW.html); тот же текст: https://www.d20srd.org/srd/psionic/
+
+Подробности о каждом файле: wp/catalog/data/spells/SOURCE.md.
+
+Права на тексты принадлежат их владельцам: Paizo, Wizards of the Coast и авторам книг.
+
+Для этих книг строка об авторском праве не найдена (в списке Paizo/aonprd): Advanced Race Guide, Inner Sea Magic,
+Pathfinder Society Field Guide, Inner Sea World Guide, Rival Guide, Paizo Blog, Armor Masters Handbook,
+Humans Of Golarion, Goblins Of Golarion, Rappan Athuk, Dungeons Of Golarion, AP 64, Faiths Of Purity, PFS S3-09,
+Sword of Air.
+
+Программа не создана и не одобрена компаниями Paizo или Wizards of the Coast.
+
+----------------------------------------------------------------------------------------------------------------------
+
+SOURCES OF THE DATA
+
+The program is free and is not for sale. It was made for acquaintance and for play among friends. All game data and the
+spell texts were taken for acquaintance, not to be sold.
+
+Spell texts: the community table "Spells DB" (pathfindercommunity.net), through github.com/SoongJr/spellcards-latex.
+Psionic powers: the System Reference Document 3.5. The addresses are in wp/catalog/data/spells/SOURCE.md.
+The rights belong to their owners (Paizo, Wizards of the Coast and the authors of the books). For 15 books no notice
+line was found (the names are listed above). The program is not made or approved by Paizo or Wizards of the Coast.

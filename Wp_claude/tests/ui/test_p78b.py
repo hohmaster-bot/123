@@ -105,7 +105,7 @@ def _():
     new_entry(s, w, "weapon_groups", {"name": SAWS, "scale": "2", "difficulty": "1"})
     new_entry(s, w, "weapon_groups", {"name": AXES, "scale": "2", "difficulty": "1"})
     saws, axes = group_id(s, SAWS), group_id(s, AXES)
-    new_entry(s, w, "weapons", {"name": SAW, "qualification": SKILLED, "damage_medium": "1d8", "hands": "1"},
+    new_entry(s, w, "weapons", {"name": SAW, "required_level": "4", "damage_medium": "1d8", "hands": "1"},
               [("groups", [{"group": saws}, {"group": axes}])])
     add(w, s, "weapons", SAW)
     iid = s.character.items[-1].iid

@@ -45,10 +45,13 @@ def of(session, name):
     from wp.commands import pool_cmds
     from wp.core import derived, effects
     from wp.core import rerolls, resource_types, skills, triggers
+    from wp.core import weapons as wpn
     from wp.model.character import ABILITIES
     from wp.model import pool_actions, screen_view, usage
     if name == "one_shot_resources":
         return _change_targets(session)
+    if name == "mastery_levels":            # package 79 (Q523): 0 = not needed, then the names of the levels
+        return tuple(str(n) for n in range(int(wpn.MAX_LEVEL) + 1))
     if name == "aftermaths":
         return ("",) + tuple(i for i, _n in aftermaths(session))
     if name == "pack_entries":

@@ -29,6 +29,15 @@ FREE = ("new_item", "new_base_item", "drop_bag", "add_own", "own_class", "class_
         "export_file", "import_file", "paste_code", "class_card", "set_name")     # need no row
 
 
+def fit_height(table, most):
+    """The table as tall as its rows, at most `most` of them (then it scrolls): package 79, part 0.6."""
+    height = table.horizontalHeader().sizeHint().height() + table.frameWidth() + table.frameWidth()
+    height += sum(table.rowHeight(i) for i in range(min(most, table.rowCount())))
+    table.setFixedHeight(height + (table.horizontalScrollBar().sizeHint().height()
+                                   if table.horizontalScrollBar().isVisible() else 0))
+    return height
+
+
 class Page(QWidget):
     TAB = ""
     COLS = ()
@@ -283,7 +292,8 @@ class InjuriesPage(Page):
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)
                 self.drains.setItem(i, c, it)
         fit_columns(self.drains)
-        self.drains.setVisible(bool(self.drain_rows))
+        for part in (self.drain_title, self.drains, self.drain_button):     # package 79: nothing drained = no section
+            part.setVisible(bool(self.drain_rows))
         self.drain_button.setText(tr("tabs_page.injuries.drain_remove"))
         self.drain_button.setToolTip(tr("tabs_page.injuries.drain_remove_hint"))
         self.drain_button.setEnabled(bool(self.drain_rows))

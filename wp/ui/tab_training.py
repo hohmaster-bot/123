@@ -12,12 +12,13 @@ from PySide6.QtWidgets import (QCheckBox, QLabel, QLineEdit, QPushButton, QSpinB
 from wp.app import ui_data
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
-from wp.ui.tab_pages import REMOVE, Page
+from wp.ui.tab_pages import REMOVE, Page, fit_height
 from wp.ui.flow_layout import FlowLayout, fill_width, fit_columns
 
 CAT_COLS = ("name", "module", "price", "units", "limit", "state")
 NL = "\n"
 UNITS_MAX = 1000                       # the units spin box range (the limit is checked by the command)
+QUAL_ROWS = 6                          # package 79: the rows of the item qualifications shown before scrolling
 
 
 class TrainingPage(Page):
@@ -96,6 +97,11 @@ class TrainingPage(Page):
                                 comfort=comfort, attention=attention))
         rows = tl.qualification_rows(s.character.items, s.view("items")["items"])
         self.fill(rows, [(name, top, tr("qualification.level", level=level, top=top)) for _iid, name, top, level in rows])
+        self.table.setVisible(bool(rows))                  # package 79: nothing to qualify = no table, line or button
+        self.empty.setVisible(False)
+        self.buttons["qualify"].setVisible(bool(rows))
+        if rows:
+            fit_height(self.table, QUAL_ROWS)
         self.purchases.show_data(tr)
         self.structured.show_data(tr)
         self.mastery.show_data(tr, s)

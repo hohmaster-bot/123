@@ -156,7 +156,9 @@ def hp_max(it, picks=(), active=None):
 
 
 def hp_current(it, picks=()):
-    return hp_max(it, picks) if it.hp_current is None else it.hp_current
+    """The present HP: the stored number, never shown above the maximum (package 79: a bonus that does not count now,
+    a pick of a weapon taken off, neither damages nor heals; the stored number stays)."""
+    return hp_max(it, picks) if it.hp_current is None else min(it.hp_current, hp_max(it, picks))
 
 
 def tracked(it):
@@ -296,8 +298,9 @@ def switch(it, on, picks=()):
         return new
     if on:
         return replace(new, hp_current=it.hp_current + it.enchant)
-    return replace(new, hp_current=scale_off(it.hp_current, hp_max(it, picks, active=True),
-                                             hp_max(it, picks, active=False)))
+    old = hp_max(it, picks, active=True)
+    over = max(0, it.hp_current - old)           # stored above a maximum that does not count now: kept (package 79)
+    return replace(new, hp_current=over + scale_off(it.hp_current - over, old, hp_max(it, picks, active=False)))
 
 
 def with_hp(it, value):
