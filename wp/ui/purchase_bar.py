@@ -81,7 +81,7 @@ class PurchaseBar(QWidget):
         return price, refusal
 
     def buy(self):
-        r = self.page.run(self.pid(), **pu.params(self.pid(), self.value()))
+        r = self.page.run(self.pid(), **pu.params(self.pid(), self.value(), self.session()))
         self.fill_choices()
         return r
 

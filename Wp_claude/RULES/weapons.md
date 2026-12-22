@@ -91,6 +91,32 @@ Owner words: "если мой меч наносит д6 физ и д6 огонь
   part comes from the card (P / S / B = колющее / рубящее / дробящее).
 - Shown only: nothing is rolled, added to the damage number or applied by itself.
 
+## Training any group [OWNER, package 78]
+- Any character trains any weapon group, also a non-standard one of his own catalog. The shipped base groups stay as
+  they are. Buying a grade or combat basics of a group that is not on the sheet puts it there at level 0 in the same
+  command (its parent groups come too, at level 0); prices and refusals: "Cost of +1 grade", "Combat basics".
+- The catalog «Группы оружия»: «Добавить» puts the group on the sheet at level 0 (free: level 0 gives nothing), in
+  play too. Basic/simple cannot be added.
+- The sheet editor (editor mode) sets the bought grades and the basics of a group for free and takes a group off.
+- The named weapon (scale 1): every weapon item with groups may be trained. Node "named:<item>": scale 1, parents = the
+  groups of the item, difficulty = the lowest difficulty of its groups, title = the name of the item (after the item is
+  gone: the stored title; the node stays, it was paid with training). Made by the first purchase.
+  Test: basics of the sword 50, of its variety 100, of its group 150 -> the named sword stays at level 4, not 12.
+
+## Ways of use [OWNER, package 78]
+Owner words: a saw-sword is an axe and a sword; we know both, so there are maneuvers of both groups; the player chooses
+how he uses it by editing the item («Не думаю что нужна стрелка. Ведь можно просто отредактировать предмет»).
+- The ways of a weapon = its groups + its named weapon when that is on the sheet.
+- The item field «Использовать как»: Автоматически / a group / «Именное: <name>», shown for a weapon with two or more
+  ways. Kept in the attack record of the item. No arrow or combination on the attack row, no question on equip.
+- Automatic = the way with the highest level, a tie = the first one (assumption of the architect).
+- Bonuses come from the chosen way only; every group of the weapon keeps opening its maneuvers.
+
+## Choosing the bonuses [OWNER, package 78]
+- A free slot is chosen by the player in play (the grade was paid); a chosen one is changed or cleared only in the
+  editor mode. Test: level 7, picks attack +1, crit +1, parry +1 -> attack +1, crit range one wider, parry +1; an expert
+  pick before three specialist ones is refused; the same specialist bonus twice is refused below level 8.
+
 ## Mastery bonuses in the final numbers [OWNER]
 - Weapon mastery bonuses stack with themselves by their own rules, then are added as FLAT to AC (parry), attack, damage.
 - They change the FINAL durability (hardness) and HP of the item, not the value the author typed into the item.

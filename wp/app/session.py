@@ -337,8 +337,10 @@ class Session(Designs):
             return DispatchResult(False, reason="no_character", params={})
         from wp.commands import remove_cmds, source_cmds, summon_cmds
         from wp.commands import mechanics_cmds    # package 47: switching a chosen rule set is editor-only
+        from wp.commands import mastery_cmds      # package 78: a filled bonus slot changes in the editor mode only
         if not self.editor_mode and (command in source_cmds.EDITOR_ONLY + remove_cmds.EDITOR_ONLY
-                                     + summon_cmds.EDITOR_ONLY
+                                     + summon_cmds.EDITOR_ONLY + mastery_cmds.EDITOR_ONLY
+                                     or mastery_cmds.needs_editor(self.character, command, params)
                                      or mechanics_cmds.needs_editor(self.character, command, params)):
             return DispatchResult(False, reason=EDITOR_NEEDED, params={"values": (command,)})
         at = files.stamp(self.clock())

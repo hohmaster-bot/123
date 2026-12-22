@@ -102,7 +102,8 @@ def crit_text(tr, r):
 
 
 def attack_name(tr, r):
-    return r["name"] or tr("attack.unarmed")
+    name = r["name"] or tr("attack.unarmed")
+    return tr("attack.way", name=name, way=r["way"]) if r.get("way") else name     # package 78: the way of use
 
 
 class AttackList(QWidget):
@@ -149,6 +150,8 @@ class AttackList(QWidget):
         b.clicked.connect(lambda _=False, rid=r["id"]: self.block.run("use_attack", rid=rid))
         b.setEnabled(r["available"])
         tip = lines_tip(tr, tr("attack.what.hit"), r["to_hit"], r["hit_lines"])
+        if r.get("unqualified"):           # package 78
+            tip = tr("attack.tip.unqualified") + NL + tip
         if not r["available"]:
             tip = tr("attack.missing", items=", ".join(r["missing"]) or "?") + NL + tip
         for key, n in zip(("attack.cost_actions", "attack.cost_reactions"), r["cost"]):      # package 77

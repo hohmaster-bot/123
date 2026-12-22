@@ -14,6 +14,7 @@ from wp.model import hands as hd
 from wp.model import ids
 from wp.model import items as itm
 from wp.model import iterative as itv
+from wp.model import mastery as mst
 from wp.model import records as rec
 from wp.model.character import AttackRecord
 from wp.rules_data import rules as rd
@@ -120,7 +121,7 @@ def add_attack(ch, iid="", group="", grip="one", stat="", rid=""):
             raise CommandError("a finesse weapon is held in one hand or the off-hand only (owner)", "finesse_weapon_held_one")
     else:
         it = ch.item(iid)
-        groups = rec.attack_groups(it)     # a shield attacks as an improvised weapon (Contact) by default
+        groups = mst.ways(ch, it) if it.groups else rec.attack_groups(it)     # a shield without groups: Contact
         if not groups:
             raise CommandError("%s is not a weapon" % it.name, "not_weapon", values=(it.name,))
         group = group or groups[0]

@@ -29,6 +29,7 @@ from wp.model import damage_parts as dp
 from wp.model import derived_view as dv
 from wp.model import iterative as itv
 from wp.model import items as itm
+from wp.model import mastery as mst
 from wp.model import natural
 from wp.model import pick_flags
 from wp.model import records as rec
@@ -221,12 +222,12 @@ def _typed_lines(bonuses, target, ids):
 
 
 def qualification(ch, record, item):
-    """-2 one level below, -4 further below (weapons.md). Basic/simple: none. No card: none."""
+    """-4 below the required mastery level (weapons.md). Basic/simple: none (a named basic weapon too). No card: none."""
     if item is None or rec.is_basic(ch, record.group):
         return 0
-    n = rec.node(ch, record.group)
-    lvl = wpn.level(ch.weapon_catalog(), record.group) if n is not None else 0
-    return wpn.qualification_penalty(lvl, item.required_level)
+    if mst.is_named(record.group) and any(rec.is_basic(ch, g) for g in item.groups):
+        return 0
+    return wpn.qualification_penalty(mst.level(ch, record.group), item.required_level)
 
 
 # --------------------------------------------------------------------- view

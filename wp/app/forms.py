@@ -198,6 +198,11 @@ def _entry_fields(session, form, oid):
     for key in DEF["forms"][form]["fields"]:
         value, t, nested_opt = _resolve(rec, key)
         out.append(_field(session, collection, key, value, t, nested_opt=nested_opt))
+    if form in USE_FORMS:                  # package 78: "use as", only for a weapon with two or more ways
+        from wp.app import mastery_data
+        state = mastery_data.use_state(session, oid)
+        if state is not None:
+            out.append(Field(mastery_data.USE_FIELD, ENUM, state[0], ("",) + tuple(state[1]), None, None, True))
     return out
 
 
@@ -238,6 +243,8 @@ def _catalog_fields(session, kind, eid):
 
 
 ITEMS, BRAND = "items", "brand"
+USE_FORMS = ("items", "items_own", "items_use")
+USE_WAY = "use_way"
 TYPED_ONLY = ("bab", "fort", "ref", "will")    # the class card: BAB / saves only for a class with typed numbers
 
 
@@ -454,13 +461,17 @@ def plan(session, form, raws, oid="", path=""):
         return [("catalog:" + kind, ("catalog_edit_entry", dict(changed, eid=oid)))] if changed else []
     if not changed:
         return []
+    changed.pop(USE_WAY, None)             # not a field of Item: its own command
     rec = record(session, collection_of(form), oid)
     top = {}
     for key, v in changed.items():
         head = key.split(".")[0]
         base = dataclasses.replace(rec, **top) if top else rec
         top[head] = _nested(base, key, v)
-    return [("edit_entry", dict(top, collection=collection_of(form), oid=oid))]
+    out = [("edit_entry", dict(top, collection=collection_of(form), oid=oid))] if top else []
+    if USE_WAY in values and values[USE_WAY] != before.get(USE_WAY):
+        out.append(("set_weapon_use", {"iid": oid, "way": values[USE_WAY] or ""}))
+    return out
 
 
 def apply(session, form, raws, oid="", path=""):

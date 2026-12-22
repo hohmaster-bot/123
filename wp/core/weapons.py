@@ -49,7 +49,6 @@ BONUS_TIER = {
 }
 
 QUALIFIED = rd.ref("weapons.qualified_penalty")
-ONE_BELOW_PENALTY = rd.ref("weapons.one_below_penalty")
 NOT_QUALIFIED_PENALTY = rd.ref("weapons.not_qualified_penalty")
 LUCKY_BASE = rd.ref("weapons.lucky_base")
 LUCKY_MASTERY_MAX = rd.ref("weapons.lucky_mastery_max")
@@ -126,13 +125,8 @@ def grade_cost(catalog, name):
 
 
 def qualification_penalty(weapon_level, required_level):
-    """0 if qualified, -2 one level below, -4 further below (no free attacks)."""
-    gap = int(required_level) - int(weapon_level)
-    if gap <= 0:
-        return QUALIFIED
-    if gap == 1:
-        return ONE_BELOW_PENALTY
-    return NOT_QUALIFIED_PENALTY
+    """0 if qualified, else -4 (and no free attacks). Nothing in between (owner, package 78)."""
+    return QUALIFIED if int(weapon_level) >= int(required_level) else NOT_QUALIFIED_PENALTY
 
 
 # ------------------------------------------------------------------ picks
@@ -162,25 +156,33 @@ def _repeat_ok(tier, ordinal, slot):
     return False
 
 
+class PickError(ValueError):
+    """A broken pick rule: reason (an id) and values, for the words the player reads."""
+
+    def __init__(self, text, reason, values=()):
+        super().__init__(text)
+        self.reason, self.values = reason, tuple(values)
+
+
 def validate_picks(weapon_level, picks):
-    """Raise ValueError if the picks break weapons.md rules."""
+    """Raise PickError (a ValueError) if the picks break weapons.md rules."""
     used = set()
     counts = {}
     for p in sorted(picks, key=lambda q: q.slot):
         if p.slot in used:
-            raise ValueError("slot %d already used" % p.slot)
+            raise PickError("slot %d already used" % p.slot, "pick_slot_used", (p.slot,))
         if p.slot > weapon_level:
-            raise ValueError("slot %d needs weapon level %d" % (p.slot, p.slot))
+            raise PickError("slot %d needs weapon level %d" % (p.slot, p.slot), "pick_slot_level", (p.slot,))
         if p.bonus not in BONUS_TIER:
-            raise ValueError("unknown bonus: %r" % (p.bonus,))
+            raise PickError("unknown bonus: %r" % (p.bonus,), "pick_unknown", (p.bonus,))
         st, bt = slot_tier(p.slot), BONUS_TIER[p.bonus]
         if bt not in _ALLOWED_LISTS[st]:
-            raise ValueError("%s bonus cannot go to a %s slot" % (bt, st))
+            raise PickError("%s bonus cannot go to a %s slot" % (bt, st), "pick_wrong_tier", (p.slot,))
         if st != SPEC and not all(s in used for s in SPEC_SLOTS):
-            raise ValueError("expert/master picks need 3 specialist picks first")
+            raise PickError("expert/master picks need 3 specialist picks first", "pick_specialist_first")
         counts[p.bonus] = counts.get(p.bonus, 0) + 1
         if not _repeat_ok(bt, counts[p.bonus], p.slot):
-            raise ValueError("%s picked too often for slot %d" % (p.bonus, p.slot))
+            raise PickError("%s picked too often for slot %d" % (p.bonus, p.slot), "pick_repeat", (p.slot,))
         used.add(p.slot)
     return True
 

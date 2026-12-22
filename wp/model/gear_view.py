@@ -14,6 +14,7 @@ Computed on read (D6); nothing here is stored.
 """
 from wp.core import decimals as dc
 from wp.model import items as itm
+from wp.model import mastery as mst
 from wp.model import sheet_numbers as sn
 from wp.model import sheet_targets as stg
 from wp.rules_data import rules as rd
@@ -91,4 +92,5 @@ def view(ch):
             "bag_dropped": bool(ch.ignore_bag_weight),
             "marks": {it.iid: requirement_marks(ch, it) for it in ch.items},
             "met": {it.iid: it.requirements_met for it in ch.items},     # the checkbox (set_requirements_met)
+            "use": frozenset(it.iid for it in ch.items if mst.can_be_named(it) and len(mst.ways(ch, it)) > 1),   # package 78
             "pouch": pouch_view(ch), "base": sn.base_view(ch), "tower": tower_view(ch)}

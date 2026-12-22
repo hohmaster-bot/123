@@ -1,0 +1,161 @@
+"""Weapon mastery commands (package 78; RULES/weapons.md "Training any group", "Ways of use", "Bonuses by tier").
+
+ensure_node - a group (or a named weapon) that is not on the sheet comes there at level 0, its parents too. The caller
+    passes the catalog entries: commands do not read catalogs.
+set_mastery / remove_mastery - the sheet editor: the level of a group for free, a group taken off (editor mode only).
+set_mastery_pick - the bonus of one slot ("" = clear); wpn.validate_picks is the only rule. Changing or clearing a
+    filled slot is editor only (needs_editor, the Session asks it).
+set_weapon_use - which way a weapon is used; kept in its main attack record.
+"""
+from dataclasses import replace
+
+from wp.commands.base import CommandError, command, commit
+from wp.core import weapons as wpn
+from wp.model import items as itm
+from wp.model import mastery as mst
+from wp.model import records as rec
+from wp.model.character import AttackRecord, WeaponEntry
+
+EDITOR_ONLY = ("set_mastery", "remove_mastery")
+REMIND_PICK = "mastery.remind_pick"
+AUTO = ""
+
+
+def needs_editor(ch, command_name, params):
+    """A filled slot is changed or cleared only in the editor mode."""
+    if command_name != "set_mastery_pick" or ch is None:
+        return False
+    n = mst.node(ch, str(params.get("wid", "")))
+    return n is not None and any(p.slot == int(params.get("slot", 0)) for p in n.picks)
+
+
+def _refuse(wid):
+    raise CommandError("no weapon %r" % (wid,), "no_weapon", values=(wid,))
+
+
+def _add_parents(ch, parents):
+    have = {e.weapon.name for e in ch.weapons}
+    new = []
+    for entry in parents or ():
+        if entry.get("id") and entry["id"] not in have:
+            have.add(entry["id"])
+            new.append(mst.node_from_entry(entry))
+    return replace(ch, weapons=ch.weapons + tuple(new)) if new else ch
+
+
+def ensure_node(ch, wid, entry=None, parents=()):
+    """The character with the node on the sheet (level 0 when it is new)."""
+    if mst.node(ch, wid) is not None:
+        return _add_parents(ch, parents)
+    if mst.is_named(wid):
+        it = next((x for x in ch.items if x.iid == mst.named_iid(wid)), None)
+        if it is None or not mst.can_be_named(it):
+            _refuse(wid)
+        ch = _add_parents(ch, parents)
+        nodes = [mst.node(ch, g) for g in it.groups]
+        difficulty = min([n.weapon.difficulty for n in nodes if n is not None] or [1])
+        node = WeaponEntry(wpn.Weapon(name=wid, scale=1, difficulty=difficulty, parents=tuple(it.groups)), title=it.name)
+    else:
+        if not entry or entry.get("id") != wid:
+            _refuse(wid)
+        ch = _add_parents(ch, parents)
+        node = mst.node_from_entry(entry)
+        if mst.node(ch, wid) is not None:
+            return ch
+    return replace(ch, weapons=ch.weapons + (node,))
+
+
+def _set_node(ch, node):
+    return replace(ch, weapons=tuple(node if e.weapon.name == node.weapon.name else e for e in ch.weapons))
+
+
+def _kept(picks, level):
+    """The picks that still stand at this level (the lowest slots first, each checked by the rule)."""
+    out = []
+    for p in sorted(picks, key=lambda q: q.slot):
+        try:
+            wpn.validate_picks(level, out + [p])
+        except wpn.PickError:
+            continue
+        out.append(p)
+    return tuple(out)
+
+
+@command
+def set_mastery(ch, wid="", grades=None, basics=None, entry=None, parents=()):
+    """The sheet editor: add a node and / or set its bought grades and combat basics, nothing is paid."""
+    ch2 = ensure_node(ch, wid, entry, parents)
+    n = mst.node(ch2, wid)
+    g = n.weapon.grades if grades is None else int(grades)
+    if not 0 <= g <= wpn.MAX_LEVEL:
+        raise CommandError("grades 0..%d" % wpn.MAX_LEVEL, "mastery_grades_range", values=(wpn.MAX_LEVEL,))
+    b = n.weapon.basics if basics is None else bool(basics)
+    new = _set_node(ch2, replace(n, weapon=replace(n.weapon, grades=g, basics=b)))
+    level = mst.level(new, wid)
+    for e in new.weapons:                    # basics of a parent move the level of its children too
+        new = _set_node(new, replace(mst.node(new, e.weapon.name), picks=_kept(e.picks, mst.level(new, e.weapon.name))))
+    return commit(new, "set_mastery", "%s set to level %d" % (wid, level), {"name": mst.stored_title(new, wid)})
+
+
+@command
+def remove_mastery(ch, wid=""):
+    """The sheet editor: take a node off."""
+    if mst.node(ch, wid) is None:
+        _refuse(wid)
+    name = mst.stored_title(ch, wid)
+    new = replace(ch, weapons=tuple(e for e in ch.weapons if e.weapon.name != wid))
+    return commit(new, "remove_mastery", "%s removed" % wid, {"name": name})
+
+
+@command
+def set_mastery_pick(ch, wid="", slot=0, bonus=""):
+    """The bonus of one open slot (free: the grade was paid); "" clears it."""
+    n = mst.node(ch, wid)
+    if n is None:
+        _refuse(wid)
+    slot = int(slot)
+    others = [p for p in n.picks if p.slot != slot]
+    old = next((p for p in n.picks if p.slot == slot), None)
+    if bonus:
+        if slot not in mst.slots(wpn.MAX_LEVEL):
+            raise CommandError("no bonus slot at level %d" % slot, "pick_no_slot", values=(slot,))
+        used = old.used if old is not None and old.bonus == bonus else 0
+        others.append(wpn.Pick(slot, bonus, used))
+    elif old is None:
+        raise CommandError("slot %d is empty" % slot, "pick_empty", values=(slot,))
+    try:
+        wpn.validate_picks(mst.level(ch, wid), others)
+    except wpn.PickError as e:
+        raise CommandError(str(e), e.reason, values=e.values)
+    new = _set_node(ch, replace(n, picks=tuple(sorted(others, key=lambda p: p.slot))))
+    return commit(new, "set_mastery_pick", "%s slot %d: %s" % (wid, slot, bonus or "-"),
+                  {"name": mst.stored_title(ch, wid), "bonus": bonus})
+
+
+def _plain_record(r, it):
+    """A record that holds nothing but the way (all other fields are the defaults)."""
+    grip = "two" if it.hands == rec.TWO_HANDED else "one"
+    return r == AttackRecord(rid=r.rid, item=r.item, group=r.group, grip=grip)
+
+
+@command
+def set_weapon_use(ch, iid="", way=AUTO):
+    """way "" = automatic. Kept in the main attack record of the item (no new field of Item)."""
+    it = ch.item(iid)
+    if itm.unarmed(it) or not it.groups:
+        raise CommandError("%s is not a weapon" % it.name, "not_weapon", values=(it.name,))
+    if way and way not in mst.ways(ch, it):
+        raise CommandError("%s cannot be used so" % it.name, "not_way", values=(it.name,))
+    record = rec.main_record(ch, iid)
+    if record is None:
+        if not way:
+            return commit(ch, "set_weapon_use", "%s automatic" % iid, {"name": it.name})
+        rid = "weapon:" + iid
+        grip = "two" if it.hands == rec.TWO_HANDED else "one"
+        new = replace(ch, attacks=ch.attacks + (AttackRecord(rid=rid, item=iid, group=way, grip=grip),))
+    elif not way and _plain_record(record, it):
+        new = replace(ch, attacks=tuple(r for r in ch.attacks if r.rid != record.rid))
+    else:
+        changed = replace(record, group=way or mst.auto_way(ch, it))
+        new = replace(ch, attacks=tuple(changed if r.rid == record.rid else r for r in ch.attacks))
+    return commit(new, "set_weapon_use", "%s used as %s" % (iid, way or "automatic"), {"name": it.name})

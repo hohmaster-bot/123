@@ -40,6 +40,9 @@ class FormDialog(SizedDialog, QDialog):
         super().__init__(win)
         self.win, self.session, self.form, self.oid, self.path = win, win.session, form, oid, path
         self.texts = texts or {}           # {field: {value: shown text}} of the choices (package 42 P3)
+        if form in forms.USE_FORMS:        # package 78: "use as" by the names of the groups
+            from wp.app import mastery_data
+            self.texts = dict({forms.USE_WAY: mastery_data.use_texts(win.session, oid)}, **self.texts)
         if form == "pools" and self.session.character is not None:      # package 68: the resources by their names
             named = {"pool:" + p.pid: p.name for p in self.session.character.pools}
             self.texts = dict({"source": named, "target": named}, **self.texts)
@@ -174,7 +177,7 @@ class FormDialog(SizedDialog, QDialog):
         return True
 
 
-PLAY_FORMS = ("items_own", "items_base", "items_unarmed", "feats_own", "spells_own", "statuses_own", "drives_quest",
+PLAY_FORMS = ("items_own", "items_base", "items_use", "items_unarmed", "feats_own", "spells_own", "statuses_own", "drives_quest",
               "quests", "courts", "stories", "lenses")   # pkg 52 / 53 / 56: also in play
 
 

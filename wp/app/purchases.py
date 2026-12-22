@@ -48,8 +48,9 @@ def source_choices(session, src):
         return tuple((a, a) for a in ABILITIES)
     if src == "skills":
         return tuple((s.name, s.name) for s in ch.skills)
-    if src == "weapons":
-        return tuple((e.weapon.name, e.title or e.weapon.name) for e in ch.weapons)
+    if src == "weapons":                          # package 78: every node that can be trained, never an id
+        from wp.app import mastery_data
+        return mastery_data.choices(session)
     if src == "languages":
         return tuple((lg.lid, lg.name) for lg in ch.languages)
     if src == "seeds":
@@ -64,9 +65,22 @@ def source_choices(session, src):
     return ()
 
 
-def params(pid, value):
+def with_nodes(session, pid, out):
+    """A weapon training gets the catalog entries of a group that is not on the sheet yet (package 78)."""
+    if item_choices(pid) == "weapons" and out.get("wid"):
+        from wp.app import mastery_data
+        out.update(mastery_data.node_params(session, out["wid"]))
+    return out
+
+
+def item_choices(pid):
+    return next((x.get("choices") for x in ITEMS if x["id"] == pid), None)
+
+
+def params(pid, value, session=None):
     p = item(pid).get("param")
-    return {p: value} if p else {}
+    out = {p: value} if p else {}
+    return with_nodes(session, pid, out) if session is not None else out
 
 
 def offer(session, pid, value=""):
@@ -77,11 +91,11 @@ def offer(session, pid, value=""):
     if item(pid).get("param") and not value:
         return None, CommandError("choose first", "choose_first", values=(pid,))
     try:
-        r = dispatch(ch, pid, **params(pid, value))
+        r = dispatch(ch, pid, **params(pid, value, session))
     except CommandError as e:
         return None, e
     return ch.training - r.state.training, None
 
 
 def buy(session, pid, value=""):
-    return session.dispatch(pid, **params(pid, value))
+    return session.dispatch(pid, **params(pid, value, session))

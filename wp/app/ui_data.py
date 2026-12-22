@@ -166,6 +166,9 @@ def take_params(session, kind, eid):
     if kind == "weapons":                  # package 42 P4: the qualification levels of the weapons catalog (meta)
         from wp.catalog import weapons_catalog as wcat
         out["levels"] = wcat.qualification_levels(session.catalog("weapons"))
+    if kind == "weapon_groups":            # package 78: the parents come to the sheet with the group
+        from wp.app import mastery_data
+        out["parents"] = mastery_data.item_group_entries(session, entry.get("parents", ()))
     return out
 
 

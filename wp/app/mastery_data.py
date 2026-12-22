@@ -1,0 +1,194 @@
+"""Weapon mastery for the window (package 78; RULES/weapons.md "Training any group", "Ways of use"). Qt-free.
+
+group_name(session, wid) - the name of a node, never an id: the item of a named weapon, else the catalog entry, else
+    the stored title, else "Unknown group".
+node_params(session, wid) - the parameters of a training command: {"wid", "entry", "parents"} (the catalog entry of a
+    group that may not be on the sheet yet and of its ancestors: commands do not read catalogs).
+targets(session) - every node that can be trained, in this order: the sheet, the other catalog groups, the weapons.
+rows(session) - the lines of the Training tab.
+"""
+from wp.catalog import catalog_view as cv
+from wp.catalog import store as cs
+from wp.commands.base import CommandError
+from wp.i18n import i18n
+from wp.model import mastery as mst
+from wp.model import records as rec
+
+GROUPS = "weapon_groups"
+NL = "\n"
+
+
+def lang_of(session):
+    return session.setting("language") if session is not None else i18n.BASE
+
+
+def entry(session, gid):
+    """The catalog entry of a weapon group as a plain dict, or None."""
+    for e, _layer in cs.merged(session.catalog(GROUPS)):
+        if e["id"] == gid:
+            return dict(e, parents=list(e.get("parents", ())))
+    return None
+
+
+def _card_node(session, gid):
+    """The own node of a weapon card (the unarmed combat branch is not in the group list)."""
+    for e, _layer in cs.merged(session.catalog("weapons")):
+        n = e.get("node")
+        if n and n.get("id") == gid:
+            return n
+    return None
+
+
+def group_name(session, wid, lang=""):
+    lang = lang or lang_of(session)
+    ch = session.character
+    if mst.is_named(wid):
+        name = mst.stored_title(ch, wid) if ch is not None else ""
+    else:
+        e = entry(session, wid) or _card_node(session, wid)
+        name = cv.display_name(e, lang) if e else (mst.stored_title(ch, wid) if ch is not None else "")
+    return name or i18n.t("mastery.unknown_group", lang)
+
+
+def item_group_entries(session, gids):
+    """The catalog entries of the groups and of all their ancestors (the missing ones are skipped)."""
+    seen, todo, out = set(), list(gids), []
+    while todo:
+        gid = todo.pop(0)
+        if gid in seen:
+            continue
+        seen.add(gid)
+        e = entry(session, gid)
+        if e is not None:
+            out.append(e)
+            todo.extend(e.get("parents", ()))
+    return out
+
+
+def node_params(session, wid):
+    ch = session.character
+    out = {"wid": wid, "entry": None, "parents": []}
+    if ch is None or not wid:
+        return out
+    if mst.is_named(wid):
+        it = mst.item_of(ch, wid)
+        out["parents"] = item_group_entries(session, it.groups) if it is not None else []
+        return out
+    e = entry(session, wid)
+    if e is not None:
+        out["entry"] = e
+        out["parents"] = item_group_entries(session, e.get("parents", ()))
+    return out
+
+
+def targets(session):
+    ch = session.character
+    on_sheet = [e.weapon.name for e in ch.weapons]
+    catalog = [e["id"] for e, _l in cs.merged(session.catalog(GROUPS)) if not e.get("basic")]
+    named = [mst.named_id(it.iid) for it in ch.items if mst.can_be_named(it)]
+    out = list(on_sheet)
+    for wid in catalog + named:
+        if wid not in out:
+            out.append(wid)
+    return tuple(out)
+
+
+def label(session, wid, lang=""):
+    lang = lang or lang_of(session)
+    name = group_name(session, wid, lang)
+    if mst.is_named(wid):
+        name = i18n.t("mastery.named", lang, name=name)
+    return name if mst.level(session.character, wid) else i18n.t("mastery.untrained", lang, name=name)
+
+
+def choices(session):
+    return tuple((wid, label(session, wid)) for wid in targets(session))
+
+
+def level_text(level, lang):
+    return i18n.t("mastery.level.%d" % level, lang)
+
+
+def next_price(session, wid):
+    """The training price of the next grade, or None (maximum, Basic/simple)."""
+    from wp.commands import training_cmds
+    try:
+        r = training_cmds.buy_weapon_grade(session.character, **node_params(session, wid))
+    except CommandError:
+        return None
+    return r.info["cost"]
+
+
+def rows(session):
+    """((wid, name, level, level text, next price or None, free slots, open slots), ...) of the nodes on the sheet."""
+    ch, lang = session.character, lang_of(session)
+    if ch is None:
+        return ()
+    out = []
+    for e in ch.weapons:
+        wid = e.weapon.name
+        name = group_name(session, wid, lang)
+        if mst.is_named(wid):
+            name = i18n.t("mastery.named", lang, name=name)
+        level = mst.level(ch, wid)
+        out.append((wid, name, level, level_text(level, lang), next_price(session, wid),
+                    len(mst.free_slots(ch, wid)), len(mst.slots(level))))
+    return tuple(out)
+
+
+def bonus_text(bonus, lang):
+    return i18n.t("mastery.bonus." + bonus, lang)
+
+
+def bonus_note(bonus, lang):
+    """The hover of a bonus that changes no number (only a text or a charge), "" for the others."""
+    key = "mastery.note." + bonus
+    text = i18n.t(key, lang)
+    return "" if text == key else text
+
+
+def pick_rows(session, wid):
+    """One line per open slot: (slot, the chosen bonus or "", the bonuses allowed there)."""
+    ch = session.character
+    n = mst.node(ch, wid)
+    if n is None:
+        return ()
+    level = mst.level(ch, wid)
+    chosen = {p.slot: p.bonus for p in n.picks}
+    return tuple((s, chosen.get(s, ""), mst.allowed_bonuses(level, n.picks, s)) for s in mst.slots(level))
+
+
+def node_state(session, wid):
+    """(bought grades, combat basics, the highest level) of a node on the sheet (the sheet editor)."""
+    from wp.core import weapons as wpn
+    n = mst.node(session.character, wid)
+    return n.weapon.grades, n.weapon.basics, wpn.MAX_LEVEL
+
+
+USE_FIELD = "use_way"                  # the form field "use as" (not a field of Item: set_weapon_use)
+
+
+def use_state(session, iid):
+    """(the way kept in the record or "", the ways) of a weapon with two or more ways, else None."""
+    ch = session.character
+    it = next((x for x in ch.items if x.iid == iid), None) if ch is not None else None
+    if it is None or not mst.can_be_named(it):
+        return None
+    ways = mst.ways(ch, it)
+    if len(ways) < 2:
+        return None
+    record = rec.main_record(ch, iid)
+    return (record.group if record is not None and record.group in ways else ""), ways
+
+
+def use_texts(session, iid):
+    """{value: shown text} of the choices of "use as"."""
+    state = use_state(session, iid)
+    if state is None:
+        return {}
+    lang = lang_of(session)
+    out = {"": i18n.t("mastery.use_auto", lang)}
+    for w in state[1]:
+        name = group_name(session, w, lang)
+        out[w] = i18n.t("mastery.named", lang, name=name) if mst.is_named(w) else name
+    return out

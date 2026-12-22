@@ -117,7 +117,7 @@ def plan(session, pid, raws):
     values = forms.parse_all(fields(session, pid), raws)
     params = dict(sp.get("fixed") or {})
     params.update({k: (list(v) if isinstance(v, tuple) else v) for k, v in values.items() if v is not None})
-    return [(sp["id"], params)]
+    return [(sp["id"], pu.with_nodes(session, sp["id"], params))]
 
 
 def offer(session, pid, raws=None):

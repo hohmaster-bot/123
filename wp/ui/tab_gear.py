@@ -242,6 +242,9 @@ class GearPage(Page):
             return open_form(win, "items", it.iid, title=self._tr("tabs_page.edit_record"))
         if it.source == gd.OWN:
             return open_form(win, gl.own_form(it), it.iid, title=self._tr("tabs_page.edit_record"))
+        from wp.app import mastery_data      # package 78: a bought weapon: only how it is used
+        if mastery_data.use_state(self.session, it.iid) is not None:
+            return open_form(win, "items_use", it.iid, title=self._tr("tabs_page.edit_record"))
         return None
 
 

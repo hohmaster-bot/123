@@ -3,6 +3,7 @@ shield and armor grades, languages.
 Only source = training spends training points."""
 from dataclasses import replace
 
+from wp.commands import mastery_cmds as mc
 from wp.commands.base import CommandError, command, commit, pay_training
 from wp.model import classes as klass
 from wp.core import skills as sk
@@ -10,6 +11,7 @@ from wp.core import training as tr
 from wp.core import weapons as wpn
 from wp.model import derived_view as dv
 from wp.model import ids
+from wp.model import mastery as mst
 from wp.model.character import Language
 
 
@@ -76,10 +78,11 @@ def set_hp_roll(ch, level=1, value=1):
 
 
 @command
-def buy_weapon_grade(ch, wid="", source=tr.TRAINING):
+def buy_weapon_grade(ch, wid="", source=tr.TRAINING, entry=None, parents=()):
+    """+1 grade; a node not on the sheet comes there at level 0 in the same command (package 78, weapons.md
+    "Training any group"): the caller passes its catalog entry and the entries of its parents."""
+    ch = mc.ensure_node(ch, wid, entry, parents)
     catalog = ch.weapon_catalog()
-    if wid not in catalog:
-        raise CommandError("no weapon %r" % (wid,), "no_weapon", values=(wid,))
     if catalog[wid].basic:
         raise CommandError("group Basic/simple cannot be trained", "group_basic_simple_cannot")
     if wpn.level(catalog, wid) >= wpn.MAX_LEVEL:
@@ -88,7 +91,11 @@ def buy_weapon_grade(ch, wid="", source=tr.TRAINING):
     entries = tuple(replace(e, weapon=replace(e.weapon, grades=e.weapon.grades + 1))
                     if e.weapon.name == wid else e for e in ch.weapons)
     new = replace(ch, weapons=entries, training=_pay(ch, cost, source))
-    return commit(new, "buy_weapon_grade", "%s +1 grade for %d" % (wid, cost), {"cost": cost})
+    name = mst.stored_title(new, wid)
+    info = {"cost": cost, "name": name}
+    if len(mst.slots(mst.level(new, wid))) > len(mst.slots(mst.level(ch, wid))):     # a bonus slot opened
+        info["reminders"] = ((mc.REMIND_PICK, (name,)),)
+    return commit(new, "buy_weapon_grade", "%s +1 grade for %d" % (wid, cost), info)
 
 
 @command
@@ -145,13 +152,12 @@ def buy_language(ch, lid="", title="", native=False, projects=1, source=tr.TRAIN
 
 
 @command
-def buy_combat_basics(ch, wid="", source=tr.TRAINING):
+def buy_combat_basics(ch, wid="", source=tr.TRAINING, entry=None, parents=()):
     """Combat basics (weapons.md): 50 / 100 / 150 for scale 1 / 2 / 3, once per weapon node; raises it by
     5 - difficulty grades (the effect is the existing basics bump; never stacks over ancestors)."""
-    catalog = ch.weapon_catalog()
-    if wid not in catalog:
-        raise CommandError("no weapon %r" % (wid,), "no_weapon", values=(wid,))
-    w = catalog[wid]
+    before = ch
+    ch = mc.ensure_node(ch, wid, entry, parents)
+    w = ch.weapon_catalog()[wid]
     if w.basic:
         raise CommandError("group Basic/simple cannot be trained", "group_basic_simple_cannot")
     if w.basics:
@@ -159,7 +165,11 @@ def buy_combat_basics(ch, wid="", source=tr.TRAINING):
     cost = wpn.basics_cost(w.scale)
     entries = tuple(replace(e, weapon=replace(e.weapon, basics=True)) if e.weapon.name == wid else e for e in ch.weapons)
     new = replace(ch, weapons=entries, training=_pay(ch, cost, source))
-    return commit(new, "buy_combat_basics", "%s basics for %d" % (wid, cost), {"cost": cost})
+    name = mst.stored_title(new, wid)
+    info = {"cost": cost, "name": name}
+    if len(mst.slots(mst.level(new, wid))) > len(mst.slots(mst.level(before, wid))):
+        info["reminders"] = ((mc.REMIND_PICK, (name,)),)
+    return commit(new, "buy_combat_basics", "%s basics for %d" % (wid, cost), info)
 
 
 @command

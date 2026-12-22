@@ -146,6 +146,7 @@
                                            "hp", "durability", "damage_parts", "on_use", "on_use_status", "aftermath", "aftermath_ask", "aftermath_rule", "aftermath_n", "pools", "natural_attacks"]},
   "items_base": {"target": "entry", "collection": "items", "fields": ["name", "text", "base_buff", "base_slot_cost",
                                             "consumable", "quantity", "delete_when_empty", "tags", "usage.charges_max", "usage.recharge", "requirements"]},
+  "items_use": {"target": "entry", "collection": "items", "note": "package 78: a bought weapon, outside the editor mode: only how it is used", "fields": []},
   "items_unarmed": {"target": "entry", "collection": "items", "fields": ["name", "text", "damage_small", "damage_medium",
                                             "dmg_type", "damage_parts", "crit_range", "crit_mult", "finesse", "enchant"]},
   "feats_own": {"target": "entry", "collection": "feats", "fields": ["title", "text", "usage.charges_max",

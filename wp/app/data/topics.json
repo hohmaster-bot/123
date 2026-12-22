@@ -801,6 +801,54 @@
    "statuses",
    "log"
   ],
+  "remove_mastery": [
+   "resources",
+   "sheet",
+   "attacks",
+   "defense",
+   "combat",
+   "training",
+   "trainings",
+   "items",
+   "doll",
+   "log"
+  ],
+  "set_mastery": [
+   "resources",
+   "sheet",
+   "attacks",
+   "defense",
+   "combat",
+   "training",
+   "trainings",
+   "items",
+   "doll",
+   "log"
+  ],
+  "set_mastery_pick": [
+   "resources",
+   "sheet",
+   "attacks",
+   "defense",
+   "combat",
+   "training",
+   "trainings",
+   "items",
+   "doll",
+   "log"
+  ],
+  "set_weapon_use": [
+   "resources",
+   "sheet",
+   "attacks",
+   "defense",
+   "combat",
+   "training",
+   "trainings",
+   "items",
+   "doll",
+   "log"
+  ],
   "set_twf": [
    "attacks",
    "log"

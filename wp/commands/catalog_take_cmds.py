@@ -234,8 +234,22 @@ def _skill(ch, entry, sub):
     return replace(ch, skills=ch.skills + (skill,))
 
 
-def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None):
+def _weapon_group(ch, entry, parents):
+    """Package 78 (weapons.md "Training any group"): the group on the sheet at level 0; level 0 gives nothing."""
+    from wp.commands import mastery_cmds as mc
+    from wp.model import mastery as mst
+    name = entry.get("name", entry["id"])
+    if entry.get("basic"):
+        raise CommandError("group Basic/simple cannot be trained", "group_basic_simple_cannot")
+    if mst.node(ch, entry["id"]) is not None:
+        raise CommandError("group already on the sheet: %s" % entry["id"], "group_already_sheet", values=(name,))
+    return mc.ensure_node(ch, entry["id"], entry, parents)
+
+
+def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None, parents=()):
     """The character with the entry added (no payment)."""
+    if kind == "weapon_groups":
+        return _weapon_group(ch, entry, parents)
     if kind == "weapons":
         return _weapon(ch, entry, levels)
     if kind == "armor_shields":
@@ -297,7 +311,7 @@ def run_purchase(ch, e, params=None):
 
 
 @command
-def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, params=None):
+def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, params=None, parents=()):
     e = _with_circle(kind, _entry(kind, entry), circle)
     if purchase_of(kind, e):
         return run_purchase(ch, e, params)
@@ -327,11 +341,11 @@ def _buy_for_money(ch, kind, e, levels):
 
 
 @command
-def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None):
+def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, parents=()):
     e = _with_circle(kind, _entry(kind, entry), circle)
     if purchase_of(kind, e):            # package 55: a purchase is bought (Buy); a free change is the sheet editor
         raise CommandError("%s is a purchase: Buy runs it" % e["id"], "purchase_entry", values=(e.get("name", e["id"]),))
-    new = taken(ch, kind, e, grants, sub, levels=levels)
+    new = taken(ch, kind, e, grants, sub, levels=levels, parents=parents)
     return commit(new, "catalog_add", "%s %s added free" % (kind, e["id"]),
                   dict({"kind": kind, "id": e["id"], "added": FREE}, **_warned(new, kind, ch)))
 

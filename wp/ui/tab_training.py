@@ -49,6 +49,9 @@ class TrainingPage(Page):
         from wp.ui.purchase_dialog import StructuredBar
         self.structured = StructuredBar(self)             # package 42 P3: the purchases with a structured input
         lay.addWidget(self.structured)
+        from wp.ui.mastery_panel import MasteryPanel
+        self.mastery = MasteryPanel(self)                 # package 78: every weapon group, its level and bonuses
+        lay.addWidget(self.mastery)
         self.cat_title = QLabel()
         self.cat_title.setObjectName("block_title")
         lay.addWidget(self.cat_title)
@@ -95,6 +98,7 @@ class TrainingPage(Page):
         self.fill(rows, [(name, top, tr("qualification.level", level=level, top=top)) for _iid, name, top, level in rows])
         self.purchases.show_data(tr)
         self.structured.show_data(tr)
+        self.mastery.show_data(tr, s)
         self.cat_title.setText(tr("tabs_page.training.catalog"))
         self.show_locked.setText(tr("tabs_page.training.show_locked"))
         self.search.setPlaceholderText(tr("tabs_page.training.search"))

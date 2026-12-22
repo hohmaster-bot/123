@@ -19,6 +19,7 @@ from wp.model import attack_kind as akd
 from wp.model import attack_view as av
 from wp.model import damage_parts as dp
 from wp.model import maneuver_view as mv
+from wp.model import mastery as mst
 from wp.model import natural
 from wp.model import records as rec
 from wp.model import sources as src
@@ -46,9 +47,8 @@ def _source(ch, s):
         return name
     if any(it.name == s for it in ch.items):        # an item bonus names the item by its name
         return s
-    entry = next((w for w in ch.weapons if w.weapon.name == s), None)
-    if entry is not None:                           # a weapon group (proficiency): its title, else its id
-        return entry.title or s
+    if mst.node(ch, s) is not None:                 # a weapon group (proficiency): its title, else its id
+        return mst.stored_title(ch, s) or s
     return KEY + s.replace(" ", "_")
 
 
@@ -71,13 +71,21 @@ def card_parts(ch, item):
     return tuple(_part(ch, p) for p in dp.of_card(ch, item))
 
 
+def _way(ch, item, group):
+    """The way of use, only for a weapon that has two or more (package 78): "" otherwise; rows() gives its name."""
+    if item is None or len(mst.ways(ch, item)) < 2:
+        return ""
+    return group
+
+
 def attack_row(ch, a):
     item = next((x for x in ch.items if x.iid == a.weapon), None)
     record = next((r for r in ch.attacks + rec.visible(ch) if r.rid == a.record), None)
     kind = akd.kind(record, item) if record is not None else akd.MELEE
     giver = natural.find(ch, a.weapon)
     return {"kind": "attack", "id": a.record, "weapon": a.weapon, "name": _name(ch, a.weapon), "type": kind,
-            "group": a.group, "available": bool(a.available), "missing": tuple(_name(ch, m) or m for m in a.missing),
+            "group": a.group, "unqualified": bool(av.qualification(ch, record, item)) if record is not None else False,
+            "way": _way(ch, item, a.group), "available": bool(a.available), "missing": tuple(_name(ch, m) or m for m in a.missing),
             "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a),
             "types": tuple(a.types),           # package 73: the types of the own dice and the parts of every source
             "parts": tuple(_part(ch, p) for p in a.parts), "crit_range": int(a.crit_range), "crit_mult": int(a.crit_mult),
@@ -115,9 +123,10 @@ def rows(session):
     if ch is None:
         return ()
     from wp.rules_data import rules as rd
+    from wp.app import mastery_data
     with rd.using(ch):
-        return (attack_rows(ch)
-                + tuple(maneuver_row(ch, m) for m in mv.maneuver_view(ch)))
+        attacks = tuple(dict(r, way=mastery_data.group_name(session, r["way"])) if r["way"] else r for r in attack_rows(ch))
+        return attacks + tuple(maneuver_row(ch, m) for m in mv.maneuver_view(ch))
 
 
 # ------------------------------------------------------------ own attack records (the window "Pools, attacks, maneuvers")

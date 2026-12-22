@@ -60,7 +60,7 @@ S.case("basics-plus-grades", "weapons.md: bought grades + basics bump, cap 12", 
              w.level({"s": Weapon("s", grades=10, basics=True)}, "s")))
 
 # Qualification.
-S.case("qualification", "weapons.md: -4 not qualified, -2 one level below, 0 qualified", (0, -2, -4))(
+S.case("qualification", "weapons.md: -4 below the required level, 0 qualified; nothing in between", (0, -4, -4))(
     lambda: (w.qualification_penalty(5, 5), w.qualification_penalty(4, 5), w.qualification_penalty(2, 5)))
 
 

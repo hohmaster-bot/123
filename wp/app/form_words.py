@@ -29,6 +29,8 @@ def entry_name(session, kind, eid, lang=LANG):
 
 
 def word(session, tr, form, key, value, lang=LANG):
+    if str(value).startswith("named:"):        # package 78: a named weapon by the name of the item
+        return group_name(session, value, lang)
     for family in ["choice." + key] + forms.DEF["words"].get(key, []):
         text = tr("%s.%s" % (family, value))
         if text != "%s.%s" % (family, value):
@@ -44,6 +46,7 @@ def word(session, tr, form, key, value, lang=LANG):
     return entry_name(session, kind, value, lang) if kind and value else value
 
 
-def group_name(session, gid, lang=LANG):
-    name = entry_name(session, "weapon_groups", gid, lang)
-    return name if name != gid else entry_name(session, "weapons", gid, lang)     # the unarmed branch is a weapon card
+def group_name(session, gid, lang=""):
+    """The name of a weapon group or of a named weapon, never an id (package 78)."""
+    from wp.app import mastery_data
+    return mastery_data.group_name(session, gid, lang)

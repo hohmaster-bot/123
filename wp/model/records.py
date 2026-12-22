@@ -13,6 +13,7 @@ from wp.catalog.weapons_catalog import BASIC, CONTACT, UNARMED_COMBAT
 from wp.core import bonuses as bo
 from wp.core import weapons as wpn
 from wp.model import items as itm
+from wp.model import mastery as mst
 from wp.model import natural
 from wp.model.character import SHIELD, AttackRecord
 from wp.rules_data import rules as rd
@@ -108,13 +109,13 @@ def copies(ch):
 
 
 def default_record(ch, it):
-    """The attack of a weapon that has no record of its own yet (package 77): the weapon with its first group, two hands
-    for a two-handed one, else one; None for a thing that is not a weapon (a shield gets a record by hand). Computed,
-    never stored."""
-    groups = tuple(it.groups)
-    if not groups or itm.unarmed(it) or any(r.item == it.iid for r in ch.attacks):
+    """The attack of a weapon that has no record of its own yet (package 77): the weapon used the way with the highest
+    mastery level (package 78, mastery.auto_way), two hands for a two-handed one, else one; None for a thing that is not
+    a weapon (a shield gets a record by hand). Computed, never stored."""
+    if not it.groups or itm.unarmed(it) or any(r.item == it.iid for r in ch.attacks):
         return None
-    return AttackRecord(rid="weapon:" + it.iid, item=it.iid, group=groups[0], grip="two" if it.hands == TWO_HANDED else "one")
+    return AttackRecord(rid="weapon:" + it.iid, item=it.iid, group=mst.auto_way(ch, it),
+                        grip="two" if it.hands == TWO_HANDED else "one")
 
 
 def visible(ch):
@@ -170,7 +171,7 @@ def item_picks(ch, item):
     """Mastery picks that change the item's HP and hardness (weapons.md "weapon HP +1",
     "durability +30% / +70%"): the picks of the group of item_record. A shield attacks through
     group Contact by default, so Contact picks reach a shield the same way (package 8, D2)."""
-    r = item_record(ch, item.iid)
+    r = item_record(ch, item.iid) or default_record(ch, item)     # package 78: the way it is used by itself
     return group_picks(ch, r.group) if r is not None else ()
 
 

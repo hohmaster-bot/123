@@ -79,7 +79,7 @@ def applicable(it, gear, view):
         out.add("activate")
     if view.hp_max > 0 or view.state != "ok":
         out.add("durability")
-    if it.source == gd.OWN:
+    if it.source == gd.OWN or it.iid in gear.get("use", ()):       # package 78: a bought weapon with two ways
         out.add("own_edit")
     return out
 
