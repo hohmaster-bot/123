@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2976)
+## Лишние ключи (нигде не нужны) (2986)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -24,6 +24,15 @@
 - `ability_hit.title.drain`
 - `ability_hit.title.restore`
 - `ability_hit.title.undrain`
+- `about.build`
+- `about.made_with`
+- `about.no_text`
+- `about.tab.gpl`
+- `about.tab.lgpl`
+- `about.tab.ogl`
+- `about.tab.psf`
+- `about.tab.third_party`
+- `about.title`
 - `ac.modes`
 - `ac.shield_mark`
 - `ac.shield_side.left`
@@ -1786,6 +1795,7 @@
 - `mastery.unknown_group`
 - `mastery.untrained`
 - `mastery.use_auto`
+- `menu.about`
 - `menu.catalog`
 - `menu.catalogs`
 - `menu.character`

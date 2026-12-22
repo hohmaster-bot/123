@@ -81,3 +81,7 @@ Confirmed in bulk by the owner 2026-12-06 (package 44, 176 entries): ARCH/questi
 - Q495 | Package 70 (Q489, "prices are plain conditional units"): the numbers of the cards are taken as they are written. The weapon cards hold what used to be silver (a dagger 10), the armor cards what used to be gold ("3 gp" = 3), so a dagger costs more than a light armor. Should one of the two lists be multiplied or divided? | the owner names one scale; until then as written | open; owner, package 72 (2026-12-17): the weapon prices are divided by 10; ONE unit later, owner
 
 ## Package 77 (the final check)
+
+## Package 78 (rules current, mastery, sharing, characters, licenses)
+- Q522 | Package 78 E (section 15 of the Open Game License): 15 rule books named by 187 shipped spells have no copyright notice on the official list used (aonprd.com/Licenses.aspx): Advanced Race Guide, Inner Sea Magic, Pathfinder Society Field Guide, Inner Sea World Guide, Rival Guide, Paizo Blog, Armor Masters Handbook, Humans Of Golarion, Goblins Of Golarion, Rappan Athuk, Dungeons Of Golarion, AP 64, Faiths Of Purity, PFS S3-09, Sword of Air. Give the exact notice lines (from the title page of a book), or remove those spells before the program is shared with others? | the spells stay; their books have no line in wp/legal/OGL.txt | open (package 78)
+- Q523 | Package 78 B/C: the item forms of «Инвентарь» have no field for the mastery level an item requires (required_level); it comes only with catalog items and codes. Add the field to the item form? | no field | open (package 78)

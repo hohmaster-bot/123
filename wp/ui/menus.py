@@ -82,6 +82,8 @@ def build(win):
             _rules_menu(win, bar)
     h = win.menus["help"] = bar.addMenu("")
     _act(win, h, "hints_reset", lambda: win.session_settings("hints_reset"))
+    _act(win, h, "about",                                                       # package 78: authors and licenses
+         lambda: __import__("wp.ui.about_dialog", fromlist=["x"]).open_about(win))
 
 
 def _rules_menu(win, bar):
@@ -135,7 +137,7 @@ def retranslate(win, tr):
     win.actions["top.catalog"].setText(tr("menu.catalog"))
     for key in ("new_character", "new_demo", "open", "characters", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
                 "layout_editor", "notes", "sheet_editor", "records_editor", "class_card", "hp_rolls", "choices",
-                "statuses", "character_sheet", "second_strip", "designs", "design_load", "lite"):
+                "statuses", "character_sheet", "second_strip", "designs", "design_load", "lite", "about"):
         win.actions[key].setText(tr("menu." + key))
     lang = win.session.setting("language")
     for lg in LANGS:

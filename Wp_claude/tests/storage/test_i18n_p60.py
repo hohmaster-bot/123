@@ -27,6 +27,7 @@ ALLOWED_LATIN = {
     "I": "roman number of a skill tier", "II": "roman number", "III": "roman number",
     "A": "a package part id", "A3": "a package part id", "B1": "a package part id", "F": "a package part id",
     "Discord": "the name of a chat program (package 78)",
+    "Claude": "a product name (About, package 78)", "Python": "a product name", "GPL": "a license name", "LGPL": "a license name",
     "Alt": "a key name", "AltGr": "a key name", "bp_full": "a condition word", "hp_full": "a condition word", "in_combat": "a condition word",
     "manual": "a condition word", "pain_ge": "a condition word", "pressure_eq": "a condition word", "pressure_ge": "a condition word",
     "pressure_le": "a condition word", "rage": "a condition word", "status_tag": "a condition word",
