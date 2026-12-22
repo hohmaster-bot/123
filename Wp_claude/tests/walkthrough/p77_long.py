@@ -140,7 +140,7 @@ def main():
     left = [k for k in set(start) | set(back) if start.get(k) != back.get(k)]
     print("undo steps", undo, "differs from the start in", left[:8])
     p.check("undo to the start: the character is as it was", 0, len(left))
-    while p.session.can_redo():
+    for _ in range(undo):                 # not further: a random click can leave its own undone step after the end
         p.session.redo()
     p.check("redo to the end", True, p.state() == end)
     p.session.save()
