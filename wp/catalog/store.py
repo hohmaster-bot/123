@@ -319,30 +319,70 @@ def new_id(layers, name):
 
 # ------------------------------------------------------------------ entry codes
 
-def export_entry(kind, entry):
-    """One entry as a text code for the clipboard (gear.md "Item codes / sharing")."""
-    raw = json.dumps({"kind": kind, "entry": _plain(entry)}, ensure_ascii=False, sort_keys=True).encode("utf-8")
+def export_entry(kind, entry, linked=()):
+    """One entry as a text code for the clipboard (gear.md "Item codes / sharing"). linked (package 78): the own
+    entries it names, [{"kind", "entry"}, ...]; a code without them has no "with" key."""
+    data = {"kind": kind, "entry": _plain(entry)}
+    if linked:
+        data["with"] = [{"kind": x["kind"], "entry": _plain(x["entry"])} for x in linked]
+    raw = json.dumps(data, ensure_ascii=False, sort_keys=True).encode("utf-8")
     return CODE_PREFIX + base64.urlsafe_b64encode(zlib.compress(raw)).decode("ascii")
 
 
-def import_code(code):
-    """(kind, entry dict) from a code made by export_entry. Review 5 F11: the code length and the unpacked size are
-    limited (wp/app/data/limits.json code_max_chars / code_max_unpacked, a bounded decompress); the data must be
-    {"kind": text, "entry": {...}}; every problem is a CatalogError (the command gives catalog_error)."""
-    from wp.app import limits
-    if not isinstance(code, str) or not code.startswith(CODE_PREFIX):
+B64 = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
+# what a chat program puts around and inside a long text: spaces, line breaks, ``` and quotes (package 78)
+NOISE = frozenset(" \t\r\n`>\"'\u00ab\u00bb\u201c\u201d\u201e\u2018\u2019\u00a0\u200b")
+
+
+def find_code(text, cap):
+    """The body of the code inside any text (without the prefix); cap: the longest body."""
+    at = text.find(CODE_PREFIX) if isinstance(text, str) else -1
+    if at < 0:
         raise CatalogError("not a WipeFinder entry code")
-    if len(code) > limits.get("code_max_chars"):
-        raise CatalogError("the entry code is too long")
+    out, padded = [], False
+    for c in text[at + len(CODE_PREFIX):]:
+        if c in B64 and not padded or c == "=":
+            padded = padded or c == "="
+            out.append(c)
+            if len(out) > cap:
+                raise CatalogError("the entry code is too long")
+        elif c not in NOISE:
+            break
+    body = "".join(out)
+    return body[:len(body) - len(body) % 4]     # a word typed after the code: the stream ends before it
+
+
+def import_bundle(text):
+    """(kind, entry dict, linked list) from a text that holds a code made by export_entry. Review 5 F11: the code
+    length and the unpacked size are limited (wp/app/data/limits.json code_max_chars / code_max_unpacked /
+    code_max_linked, a bounded decompress); the data must be {"kind": text, "entry": {...}, "with": [the same]};
+    every problem is a CatalogError (the command gives catalog_error)."""
+    from wp.app import limits
+    body = find_code(text, limits.get("code_max_chars"))
     cap = limits.get("code_max_unpacked")
     try:
         z = zlib.decompressobj()
-        raw = z.decompress(base64.urlsafe_b64decode(code[len(CODE_PREFIX):].encode("ascii")), cap + 1)
+        raw = z.decompress(base64.urlsafe_b64decode(body.encode("ascii")), cap + 1)
         if len(raw) > cap or z.unconsumed_tail:
             raise CatalogError("the entry code unpacks to more than %d bytes" % cap)
+        if not z.eof:
+            raise CatalogError("the entry code is cut")
         data = json.loads(raw.decode("utf-8"))
     except (ValueError, zlib.error, RecursionError, UnicodeError) as e:
         raise CatalogError("broken entry code: %s" % e)
-    if not isinstance(data, dict) or not isinstance(data.get("kind"), str) or not isinstance(data.get("entry"), dict):
-        raise CatalogError("broken entry code: not {kind, entry}")
-    return data["kind"], dict(data["entry"])
+
+    def pair(d):
+        if not isinstance(d, dict) or not isinstance(d.get("kind"), str) or not isinstance(d.get("entry"), dict):
+            raise CatalogError("broken entry code: not {kind, entry}")
+        return {"kind": d["kind"], "entry": dict(d["entry"])}
+
+    first = pair(data)
+    linked = data.get("with", [])
+    if not isinstance(linked, list) or len(linked) > limits.get("code_max_linked"):
+        raise CatalogError("broken entry code: the linked entries")
+    return first["kind"], first["entry"], [pair(x) for x in linked]
+
+
+def import_code(code):
+    """(kind, entry dict) of a code: the main entry (import_bundle gives the linked ones too)."""
+    return import_bundle(code)[:2]

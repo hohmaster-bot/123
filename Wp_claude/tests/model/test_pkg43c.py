@@ -13,7 +13,7 @@ from _runner import Suite  # noqa: E402
 
 from wp.catalog import store as cs  # noqa: E402
 from wp.catalog import weapons_catalog as wcat  # noqa: E402
-from wp.commands import catalog_take_cmds as ct  # noqa: E402
+from wp.catalog import convert  # noqa: E402
 
 S = Suite("test_pkg43c")
 MASTER = "\u041c\u0430\u0441\u0442\u0435\u0440"   # the owner word of level 12 (Master)
@@ -36,7 +36,7 @@ def _user_on_top():
 
 
 def _no_user_layer():
-    return wcat.qualification_levels(cs.Layers(shipped(), None)) == ct._levels()
+    return wcat.qualification_levels(cs.Layers(shipped(), None)) == convert.default_levels()
 
 
 S.case("q-shipped", "Q135: the shipped table, 12 words, Master = 12", (12, 12, 12))(_shipped_only)

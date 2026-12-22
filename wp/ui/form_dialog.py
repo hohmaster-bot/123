@@ -51,6 +51,7 @@ class FormDialog(SizedDialog, QDialog):
         self.texts = dict({"resource": change_text.names(tr, ch),              # package 73: every counter by its name
                            "damage_type": change_text.damage_types(tr), "extra_type": change_text.damage_types(tr),
                            "aftermath": dict(form_enums.aftermaths(self.session)),
+                           "on_use_status": dict(form_enums.aftermaths(self.session)),
                            "target": change_text.target_names(tr, ch, win.lang())}, **self.texts)
         self.fields = forms.fields(self.session, form, oid)
         self.widgets = {}

@@ -14,10 +14,17 @@ def _load(path=PATH):
     with io.open(path, encoding="utf-8") as f:
         d = json.load(f)
     common = tuple(d["common"])
+    out = {}
     # package 46 P4: module is a common field; a kind that lists a common field itself (trainings: module required)
     # keeps its own line instead
-    return {k: tuple(c for c in common if c["name"] not in {f["name"] for f in v}) + tuple(v)
-            for k, v in d["kinds"].items()}
+    for kind, own in d["kinds"].items():
+        fields = tuple(c for c in common if c["name"] not in {f["name"] for f in own}) + tuple(own)
+        skip = d.get("item_kinds", {}).get(kind)
+        if skip is not None:          # package 78: an entry that becomes an item holds every field of one
+            have = {f["name"] for f in fields} | set(skip)
+            fields += tuple(f for f in d["item_fields"] if f["name"] not in have)
+        out[kind] = fields
+    return out
 
 
 SCHEMAS = _load()

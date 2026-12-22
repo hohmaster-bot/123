@@ -301,26 +301,18 @@ class CatalogsPage(Page):
     def copy_code(self, row):
         """Package 62 (gear.md "Item codes / sharing"): the code of the selected entry to the clipboard (and shown)."""
         from wp.app import catalog_files as cf
-        win, tr = self.block.win, self._tr
-        code = cf.entry_code(self.session, row.kind, row.id)
-        if not code or win is None:
-            return None
-        from PySide6.QtGui import QGuiApplication
-        QGuiApplication.clipboard().setText(code)
-        win.info(tr("menu.catalog"), tr("tabs_page.catalogs.code_copied", name=row.name) + "\n" + code)
-        return code
+        from wp.ui import share_ui
+        return share_ui.copy(self.block.win, cf.entry_code(self.session, row.kind, row.id), row.name)
 
     def paste_code(self):
-        from wp.app import catalog_files as cf
-        win, tr = self.block.win, self._tr
+        from wp.ui import share_ui
+        win = self.block.win
         if win is None:
             return None
-        code = win.ask_text(tr("tabs_page.catalogs.paste_code"), tr("tabs_page.catalogs.paste_label"))
-        if not code or not code.strip():
-            return None
-        r = cf.import_code(self.session, code)
-        return self._done(r, "tabs_page.catalogs.code_imported", name=r.info.get("name", ""),
-                          kind=tr("catalog.kind." + str(r.info.get("kind", ""))))
+        r = share_ui.paste(win, self.session, lambda command, **params: self._done(self.session.dispatch(command, **params)))
+        if r is not None and r.ok:
+            self._show()
+        return r
 
     def edit(self, key):
         """Package 41 P3 (decision 1): the catalog entry editing of the editor mode; every change goes to the user

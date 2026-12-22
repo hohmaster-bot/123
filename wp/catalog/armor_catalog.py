@@ -8,9 +8,10 @@ written), access_class (or null), ac_bonus, touch_bonus, max_dex (or null), skil
 number meaning a penalty), speed_penalty_ft, spell_penalty_mana, spell_failure_pct, special, hardness,
 hp, durable. Weight in the source: "L" = 1 L, a number N = N * 10 L (already converted in the files).
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Optional, Tuple
 
+from wp.catalog import item_fields as itf
 from wp.catalog import store as cs
 from wp.core import decimals as dc
 from wp.model.character import SHIELD, Item
@@ -42,6 +43,10 @@ class ArmorTemplate:
     hardness: int = 0
     hp: int = 0
     durable: bool = True
+    extra: Tuple[Tuple[str, object], ...] = ()   # package 78: item fields the entry says itself
+
+
+CARD_OWN = ("kind", "skill_penalty")   # the card says these in its own way (skill_penalty is positive there)
 
 
 @dataclass(frozen=True)
@@ -70,7 +75,8 @@ def _row(d):
         skill_penalty=int(d.get("skill_penalty", 0)), speed_penalty_ft=int(d.get("speed_penalty_ft", 0)),
         spell_penalty_mana=int(d.get("spell_penalty_mana", 0)), spell_failure_pct=int(d.get("spell_failure_pct", 0)),
         special=bool(d.get("special", False)), hardness=int(d.get("hardness", 0)), hp=int(d.get("hp", 0)),
-        durable=bool(d.get("durable", True)))
+        durable=bool(d.get("durable", True)),
+        extra=tuple((k, itf.decode(k, d[k])) for k in itf.CARRIED if k in d and k not in CARD_OWN))
 
 
 def sets_from(entries):
@@ -97,5 +103,7 @@ def make_item(row, iid):
                   spell_failure_pct=row.spell_failure_pct, speed_penalty_ft=row.speed_penalty_ft,
                   durability=row.hardness, hp=row.hp, durable=row.durable)
     if row.kind == SHIELD:
-        return Item(kind=SHIELD, hands=1, shield=row.ac_bonus, shield_type=row.category, **common)
-    return Item(slot=ARMOR_SLOT, armor=row.ac_bonus, armor_type=row.category, touch_bonus=row.touch_bonus, **common)
+        it = Item(kind=SHIELD, hands=1, shield=row.ac_bonus, shield_type=row.category, **common)
+    else:
+        it = Item(slot=ARMOR_SLOT, armor=row.ac_bonus, armor_type=row.category, touch_bonus=row.touch_bonus, **common)
+    return replace(it, **dict(row.extra))

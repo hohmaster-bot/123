@@ -105,11 +105,11 @@ S.case("spell-price", "Buy Fire dart (circle 2): 20 + 10 * 4 = 60: 2000 -> 1940,
 def _greyed():
     s = session("grey")
     offer = ui_data.catalog_offer(s, "classes", "sample_fighter")
-    return [offer["add"], offer["buy"].reason, ui_data.catalog_offer(s, "weapon_groups", "contact")["add"].reason]
+    return [offer["add"], offer["buy"].reason, ui_data.catalog_offer(s, "weapon_groups", "contact")["add"]]
 
 
-S.case("greyed", "weapon groups stay not taken; package 45: a class is taken by Add (free), Buy has no price",
-       [None, "no_price", "kind_not_taken"])(_greyed)
+S.case("greyed", "package 78: a weapon group is taken by Add; package 45: a class is taken by Add (free), Buy has no price",
+       [None, "no_price", None])(_greyed)
 
 if __name__ == "__main__":
     sys.exit(S.run())

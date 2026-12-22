@@ -353,7 +353,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   weapons / armor / spells), RULES/races.md.
 - Tests: storage/test_catalogs, model/test_pkg39b, test_pkg39c, test_pkg40b .. test_pkg40e, test_pkg42d, test_pkg42e,
   test_pkg46b, test_pkg47a, ui/test_p40c, ui/test_p46, ui/test_p47.
-- Weapon groups (package 78): Add puts the group on the sheet at level 0; the training is wp/commands/mastery_cmds.py +
+- Limits: weapon groups (package 78): Add puts the group on the sheet at level 0; the training is wp/commands/mastery_cmds.py +
   training_cmds (RULES/weapons.md "Training any group"). Classes: see [Class catalog](#class-catalog). A skill family needs
   a sub-skill name (Q304).
 

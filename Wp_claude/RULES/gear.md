@@ -220,6 +220,22 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
 ## Item codes / sharing [OWNER]
 - Any item/ability/etc -> code copied to clipboard. Code -> import as item. [package 18] Built for catalog entries:
   store.export_entry / catalog_import_entry (catalog.md "Catalog files").
+- [OWNER, package 78] "Paste a text into the catalog and it makes, in the user folder, an ability or an item. The item
+  matters, abilities do not." Every item of the sheet has "Copy the code" (card, Inventory), also outside the editor
+  mode; "Paste a code..." stands in the catalogs and in Inventory (there: "added to your catalog, put it into the bag?").
+- An item becomes an entry of weapons (has groups or is a weapon), armor_shields (armor or a shield), else items, with
+  every field except the state of one character: current charges, rerolls left and HP, worn / held / place, activated,
+  bought qualification, "conditions met", the source label, the id and the picture.
+- The code carries the OWN entries the entry names (wp/app/data/share_links.json: weapon groups and their parents,
+  statuses and what they end into ...), followed to the end, loops safe; shipped entries do not travel. Import: a linked
+  entry identical to an own one is reused, else it gets a new id and the links are rewritten; all or nothing.
+- A status of use or aftermath of an item is chosen by name; a status from the catalog comes to the sheet (inactive)
+  when the item is taken or the field is saved, so "Use" finds it.
+- A code is found inside any text (chat quotes, ```, line breaks). Longer than 1900 characters: the copy window warns
+  that one Discord message may not hold it and offers a file; "Paste a code..." also reads such a file.
+- A code is data of a stranger: the limits of limits.json, the schema of every entry, the formula check; nothing is run.
+- Tests: model/test_pkg78c, ui/test_p78c (every item shape -> code -> take gives the same item; broken codes write
+  nothing).
 - Whole character copy, PDF export. UI must not block copy.
 
 ## Enabled / disabled (activation) [OWNER]

@@ -99,7 +99,7 @@ def _():
             cols = f.columns or () if f.kind == forms.TABLE else (f,)
             sub = f.table.get("enums", f.key) if f.kind == forms.TABLE else form
             for c in cols:
-                if c.key in ("entry", "resource", "aftermath", "target"):      # named by the window itself: ui/test_p77b
+                if c.key in ("entry", "resource", "aftermath", "on_use_status", "target"):      # named by the window itself: ui/test_p77b
                     continue
                 for v in c.choices or ():
                     word = form_words.word(s, tr, sub, c.key, v) if v else ""

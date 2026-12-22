@@ -63,7 +63,7 @@ def cells(tr, ch, it, view, gear):
 def applicable(it, gear, view):
     """The buttons that do something for this item where it lies now."""
     place, slot, fixed = gear["places"][it.iid], gear["slots"][it.iid], it.iid in gear["immaterial"]
-    out = {"card", "effects", "drop"}
+    out = {"card", "effects", "drop", "copy_code"}       # package 78: every item can be shared
     if not fixed and slot not in ("", gd.POUCH_SLOT) and place in (gd.BAG, gd.POUCH, gd.BASE):
         out.add("hands" if slot == gd.HANDS_SLOT else "equip")
     if not fixed and it.iid in gear["expendable"] and place in (gd.BAG, gd.BASE):

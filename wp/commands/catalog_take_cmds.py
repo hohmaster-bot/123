@@ -146,11 +146,6 @@ def _id_name(entry):
     return entry.get("name_en") or entry["name"]
 
 
-def _item(ch, entry):
-    item = convert.item_from_entry(entry, ids.make_id(_id_name(entry), (i.iid for i in ch.items)))
-    return _laid(ch, item)
-
-
 def _laid(ch, item):
     """A new item in its place (container_cmds.laid, package 70)."""
     from wp.commands import container_cmds as cc
@@ -162,27 +157,15 @@ def _new_iid(ch, entry):
 
 
 def _weapon(ch, entry, levels):
-    from wp.catalog import weapons_catalog as wcat
+    return _built(ch, "weapons", entry, levels)
+
+
+def _built(ch, kind, entry, levels=None):
     try:
-        cat = wcat.from_entries((), [entry], dict(levels) if levels else _levels())
-    except (KeyError, ValueError) as e:
-        raise CommandError("bad weapon entry %s: %s" % (entry["id"], e), "bad_entry", values=(entry["id"],))
-    return _laid(ch, replace(wcat.make_item(cat, entry["id"], _new_iid(ch, entry)), source=CATALOG + entry["id"]))
-
-
-def _levels():
-    from wp.catalog import store as cs
-    from wp.catalog import weapons_catalog as wcat
-    return wcat.qualification_levels(cs.Layers(cs.load_shipped("weapons"), None))
-
-
-def _armor(ch, entry):
-    from wp.catalog import armor_catalog as acat
-    try:
-        row = acat._row(entry)
-    except (KeyError, ValueError) as e:
-        raise CommandError("bad armor entry %s: %s" % (entry["id"], e), "bad_entry", values=(entry["id"],))
-    return _laid(ch, replace(acat.make_item(row, _new_iid(ch, entry)), source=CATALOG + entry["id"]))
+        item = convert.entry_to_item(kind, entry, _new_iid(ch, entry), levels)
+    except (KeyError, ValueError, TypeError, AttributeError) as e:
+        raise CommandError("bad entry %s: %s" % (entry["id"], e), "bad_entry", values=(entry["id"],))
+    return _laid(ch, item)
 
 
 def _circle(entry):
@@ -246,14 +229,36 @@ def _weapon_group(ch, entry, parents):
     return mc.ensure_node(ch, entry["id"], entry, parents)
 
 
-def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None, parents=()):
+def _brought(ch, statuses):
+    """Package 78 (gear.md "Item codes / sharing"): the item taken last brings the statuses it names. Each goes to the
+    sheet, inactive, unless it is there already; the item then names the record that is on the sheet."""
+    ids_ = {}
+    for e in statuses or ():
+        ref = str(e.get("id") or "")
+        have = next((s for s in ch.statuses if s.sid == ref), None) or next(
+            (s for s in ch.statuses if s.source == CATALOG + ref), None)
+        if have is None:
+            try:
+                have = convert.status_from_entry(e, ref)
+            except (KeyError, ValueError, TypeError, AttributeError) as err:
+                raise CommandError("bad entry %s: %s" % (ref, err), "bad_entry", values=(ref,))
+            ch = replace(ch, statuses=ch.statuses + (have,))
+        ids_[ref] = have.sid
+    it = ch.items[-1]
+    triggers = tuple(replace(t, target=ids_.get(t.target, t.target)) if t.action == "add_status" else t
+                     for t in it.triggers)
+    new = replace(it, on_use_status=ids_.get(it.on_use_status, it.on_use_status),
+                  aftermath=ids_.get(it.aftermath, it.aftermath), triggers=triggers)
+    return replace(ch, items=ch.items[:-1] + (new,))
+
+
+def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None, parents=(), statuses=()):
     """The character with the entry added (no payment)."""
+    if kind in convert.ITEM_KINDS:
+        new = _weapon(ch, entry, levels) if kind == "weapons" else _built(ch, kind, entry)
+        return _brought(new, statuses)
     if kind == "weapon_groups":
         return _weapon_group(ch, entry, parents)
-    if kind == "weapons":
-        return _weapon(ch, entry, levels)
-    if kind == "armor_shields":
-        return _armor(ch, entry)
     if kind == "spells":
         return _spell(ch, entry, cost)
     if kind == "feats":
@@ -272,8 +277,6 @@ def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None, 
         return summon_cmds.taken(ch, entry)
     if kind == "trainings":
         return _training(ch, entry, check)
-    if kind == "items":
-        return _item(ch, entry)
     if kind == "statuses":
         return _status(ch, entry)
     if kind == "skills":
@@ -311,12 +314,13 @@ def run_purchase(ch, e, params=None):
 
 
 @command
-def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, params=None, parents=()):
+def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, params=None, parents=(),
+                statuses=()):
     e = _with_circle(kind, _entry(kind, entry), circle)
     if purchase_of(kind, e):
         return run_purchase(ch, e, params)
     if schema.TAKE[kind].get("money"):
-        return _buy_for_money(ch, kind, e, levels)
+        return _buy_for_money(ch, kind, e, levels, statuses)
     cost = price(kind, e, ch)
     if cost is None:
         raise CommandError("%s has no price in training" % e["id"], "no_price",
@@ -329,11 +333,11 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=
                   dict({"kind": kind, "id": e["id"], "cost": int(cost)}, **_warned(new, kind, ch)))
 
 
-def _buy_for_money(ch, kind, e, levels):
+def _buy_for_money(ch, kind, e, levels, statuses=()):
     cost = money_price(kind, e)
     if cost is None:
         raise CommandError("%s has no price in money" % e["id"], "no_money_price", values=(e.get("name") or e["id"],))
-    new = taken(ch, kind, e, check=True, levels=levels)
+    new = taken(ch, kind, e, check=True, levels=levels, statuses=statuses)
     new = replace(new, coins=dc.tidy(ch.coins - cost))
     warn = list(_warned(new, kind, ch).get("warnings", ())) + (["money_negative"] if new.coins < 0 else [])
     return commit(new, "catalog_buy", "%s %s for %d money" % (kind, e["id"], cost),
@@ -341,11 +345,11 @@ def _buy_for_money(ch, kind, e, levels):
 
 
 @command
-def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, parents=()):
+def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, parents=(), statuses=()):
     e = _with_circle(kind, _entry(kind, entry), circle)
     if purchase_of(kind, e):            # package 55: a purchase is bought (Buy); a free change is the sheet editor
         raise CommandError("%s is a purchase: Buy runs it" % e["id"], "purchase_entry", values=(e.get("name", e["id"]),))
-    new = taken(ch, kind, e, grants, sub, levels=levels, parents=parents)
+    new = taken(ch, kind, e, grants, sub, levels=levels, parents=parents, statuses=statuses)
     return commit(new, "catalog_add", "%s %s added free" % (kind, e["id"]),
                   dict({"kind": kind, "id": e["id"], "added": FREE}, **_warned(new, kind, ch)))
 

@@ -11,6 +11,7 @@ Qualification is written with the owner's words; the data file maps them to leve
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
+from wp.catalog import item_fields as itf
 from wp.catalog import store as cs
 from wp.core.weapons import Weapon
 from wp.model.character import Item, WeaponEntry
@@ -21,12 +22,6 @@ CONTACT = "contact"
 UNARMED_COMBAT = "unarmed_combat"
 UNARMED_ITEM = "unarmed"
 BASIC = "basic_simple"
-
-ITEM_FIELDS = ("attack_kind", "kind", "groups", "required_level", "finesse", "price_sp", "damage_small",
-               "damage_medium", "crit_range", "crit_mult", "range_ft", "dmg_type", "hands",
-               "weight_l", "durability", "hp", "quantity", "armor", "shield", "max_dex", "skill_penalty",
-               "damage_text", "variable", "damage_small2", "damage_medium2", "double", "no_parry")
-
 
 @dataclass(frozen=True)
 class GroupTemplate:
@@ -73,26 +68,20 @@ def from_entries(group_entries, weapon_entries, levels):
                    for g in group_entries)
     weapons = []
     for w in weapon_entries:
-        fields = []
-        for k in ITEM_FIELDS:
-            if k in w:
-                v = w[k]
-                fields.append((k, tuple(v) if isinstance(v, list) else v))
-        if w.get("damage_parts"):      # package 73
-            from wp.catalog import convert
-            fields.append(("damage_parts", convert.damage_parts(w["damage_parts"])))
+        fields = {k: itf.decode(k, w[k]) for k in itf.CARRIED if k in w and k != "qualification"}
         if "qualification" in w:
             q = w["qualification"]
             if q not in levels:
                 raise ValueError("unknown qualification %r for %s" % (q, w["id"]))
-            fields += [("qualification", q), ("required_level", int(levels[q]))]
+            fields["qualification"] = q
+            fields.setdefault("required_level", int(levels[q]))     # an entry of its own says the level itself
         node = None
         if "node" in w:
             n = w["node"]
             node = GroupTemplate(gid=w["id"], name=w["name"], name_en=w.get("name_en", ""),
                                  scale=int(n.get("scale", 1)), difficulty=int(n.get("difficulty", 1)),
                                  parents=tuple(n.get("parents", ())))
-        weapons.append(WeaponTemplate(wid=w["id"], name=w["name"], fields=tuple(fields), node=node))
+        weapons.append(WeaponTemplate(wid=w["id"], name=w["name"], fields=tuple(fields.items()), node=node))
     return WeaponCatalog(groups, tuple(weapons))
 
 
@@ -155,4 +144,4 @@ def is_light(item):
 def make_item(catalog, wid, iid):
     """An Item from a weapon card."""
     w = catalog.weapon(wid)
-    return Item(iid=iid, name=w.name, wkind=wid, **dict(w.fields))
+    return Item(**dict({"iid": iid, "name": w.name, "wkind": wid}, **dict(w.fields)))

@@ -133,8 +133,8 @@ S.case("basic-untrainable", "owner: Basic/simple cannot be trained", "rejected")
                                       "buy_weapon_grade", wid="basic_simple")))
 
 
-# Qualification in a normal group: long_swords level 6; sword needs 7 -> -2: 10 - 2 = 8.
-S.case("qualification", "weapons.md: -2 one level below", 8)(
+# Qualification in a normal group: long_swords level 6; sword needs 7 -> -4 (package 78: -4 or nothing): 10 - 4 = 6.
+S.case("qualification", "weapons.md: -4 below the required level, also one level below", 6)(
     lambda: view(hero(items=(replace(SWORD, required_level=7),)), "ls").to_hit)
 
 

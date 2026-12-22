@@ -261,8 +261,9 @@ class DollPage(GearPage):
     def open_ready_card(self, it):
         from wp.ui import item_dialogs as idl
         s = self.session
-        keys = () if it.iid == gd.UNARMED else tuple(k for k in ("own_edit", "effects", "drop") if k in gl.applicable(
-            it, s.view("items")["gear"], gl_view(s, it.iid)))
+        keys = ("copy_code",) if it.iid == gd.UNARMED else tuple(
+            k for k in ("own_edit", "effects", "copy_code", "drop")
+            if k in gl.applicable(it, s.view("items")["gear"], gl_view(s, it.iid)))
         return idl.show(self.block.win, idl.ItemCard(self, it, self.hover_html(s, it, s.view("items")["gear"]), keys))
 
     def copy_ready(self):

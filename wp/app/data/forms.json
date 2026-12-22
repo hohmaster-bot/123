@@ -32,7 +32,7 @@
   "rerolls.recharge": "code:reroll_recharges",
   "skills.tier": "code:skill_tiers",
   "skills.stat": "code:abilities", "damage.damage_type": "catalog:damage_types", "damage.save": ["none", "fort", "ref", "will"],
-  "statuses.kind": ["", "buff", "debuff", "timer"], "aftermath": "code:aftermaths",
+  "statuses.kind": ["", "buff", "debuff", "timer"], "aftermath": "code:aftermaths", "on_use_status": "code:aftermaths",
   "aftermath_rule": ["", "rounds", "until_ended", "lasted"],
   "status_block.kind": ["buff", "debuff"], "status_block.status": "catalog:statuses",
   "natural_attacks.damage_type": "catalog:damage_types", "natural_attacks.extra_type": "catalog:damage_types",
@@ -109,7 +109,8 @@
   "catalog.damage": {"enums": "damage", "dict_rows": true, "columns": [["dice_count", "str"], ["die_size", "int"], ["dice_per", "int"], ["per_levels", "int"], ["dice_cap", "int"], ["flat", "str"], ["damage_type", "str"], ["save", "str"]]},
   "catalog.status_block": {"enums": "status_block", "dict_rows": true, "columns": [["name", "str"], ["kind", "str"], ["rounds", "str"], ["escape_dc", "str"], ["status", "str"], ["text", "str"], ["made", "str"], ["keep_on_long_rest", "bool"]]},
   "catalog.one_shot": {"enums": "one_shot", "dict_rows": true, "columns": [["resource", "str"], ["amount", "int"], ["dice", "str"]]},
-  "catalog.on_use": {"enums": "one_shot", "dict_rows": true, "columns": [["resource", "str"], ["amount", "int"], ["dice", "str"]]}
+  "catalog.on_use": {"enums": "one_shot", "dict_rows": true, "columns": [["resource", "str"], ["amount", "int"], ["dice", "str"]]},
+  "catalog.qualification_abilities": {"id": "aid", "defaults": "qualification_ability", "columns": [["text", "str"], ["level", "int"]]}
  },
  "forms": {
   "class": {"target": "class", "fields": ["bab", "fort", "ref", "will", "caster", "mana"], "note": "package 51 (owner Q380): the class card, the numbers of the class record (set_class_numbers); BAB and saves only for a class with typed numbers"},

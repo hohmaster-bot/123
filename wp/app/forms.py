@@ -207,7 +207,7 @@ def _entry_fields(session, form, oid):
 
 
 SCHEMA_KIND = {"str": TEXT, "int": INT, "number": NUMBER, "bool": BOOL, "list": ANY, "dict": ANY, "any": ANY,
-               "int_or_null": INT, "str_or_null": TEXT, "dice": TEXT}
+               "int_or_null": INT, "str_or_null": TEXT, "dice": TEXT, "bool_or_null": BOOL3}
 
 
 def _catalog_fields(session, kind, eid):
@@ -469,6 +469,9 @@ def plan(session, form, raws, oid="", path=""):
         base = dataclasses.replace(rec, **top) if top else rec
         top[head] = _nested(base, key, v)
     out = [("edit_entry", dict(top, collection=collection_of(form), oid=oid))] if top else []
+    if collection_of(form) == ITEMS:       # package 78: a status chosen from the catalog comes to the sheet
+        from wp.app import sharing
+        out = sharing.status_commands(session, changed) + out
     if USE_WAY in values and values[USE_WAY] != before.get(USE_WAY):
         out.append(("set_weapon_use", {"iid": oid, "way": values[USE_WAY] or ""}))
     return out

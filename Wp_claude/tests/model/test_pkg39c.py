@@ -159,8 +159,8 @@ S.case("race-add", "package 40: the kind races is retired and a pack is not take
     lambda: (ref(lambda: run(hero(), "catalog_add", kind="races", entry={"id": "mordon", "name": "M"})),
              ref(lambda: run(hero(), "catalog_add", kind="packs", entry=PACK)),
              ref(lambda: run(hero(), "catalog_buy", kind="packs", entry=PACK))))
-S.case("not-taken", "a kind a character does not hold (weapon groups) is refused", "kind_not_taken")(
-    lambda: ref(lambda: run(hero(), "catalog_add", kind="weapon_groups", entry={"id": "x", "name": "x"})))
+S.case("not-taken", "a kind a character does not hold (damage types) is refused", "kind_not_taken")(
+    lambda: ref(lambda: run(hero(), "catalog_add", kind="damage_types", entry={"id": "x", "name": "x"})))
 
 
 # ---------------------------------------------------------------- undo and the journal (Session)

@@ -27,7 +27,7 @@ from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import fill_width, fit_columns
 from wp.ui.tab_pages import EDIT, REMOVE, Page
 
-ALWAYS = ("new_item", "new_base_item", "drop_bag")  # buttons that work with no row selected
+ALWAYS = ("new_item", "new_base_item", "drop_bag", "paste_code")  # buttons that work with no row selected
 ICON_PX = 24                           # the picture in a table row (UI)
 PLACES = {"to_pouch": gd.POUCH, "to_base": gd.BASE, "to_bag": gd.BAG, "take": gd.BAG}
 
@@ -203,6 +203,9 @@ class GearPage(Page):
             return self.edit_item(it)
         if key == "effects":
             return self.open_effects("items", iid)
+        if key == "copy_code":              # package 78: the code of the item, with its own group and status
+            from wp.ui import share_ui
+            return share_ui.copy_item(self.block.win, self.session, it)
         if key == "drop":
             win = self.block.win
             if win is not None and not win.ask(self._tr("gear.drop_ask", name=it.name)):
@@ -211,7 +214,7 @@ class GearPage(Page):
         return None
 
     CARD_ORDER = ("unequip", "equip", "hands", "to_pouch", "to_bag", "to_base", "use", "minus", "plus", "set_charges",
-                  "activate", "durability", "own_edit", "effects", "drop")
+                  "activate", "durability", "own_edit", "effects", "copy_code", "drop")
 
     def open_card(self, it, extra=()):
         s = self.session
@@ -257,7 +260,7 @@ class InventoryPage(GearPage):
     EMPTY_BOX = True
     COLS = ("name", "effects", "weight", "charges", "durability", "state")
     ACTIONS = ("equip", "hands", "to_pouch", "to_base", "use", "minus", "plus", "set_charges", "activate", "qualify",
-               "durability", "card", "own_edit", "effects", "drop", "new_item", "drop_bag")
+               "durability", "card", "own_edit", "effects", "copy_code", "drop", "new_item", "paste_code", "drop_bag")
     REMOVABLE = True
     EDITABLE = True
 
@@ -283,4 +286,8 @@ class InventoryPage(GearPage):
     def page_act(self, key):
         if key == "drop_bag":
             return self.run("set_ignore_bag_weight", value=not self.session.character.ignore_bag_weight)
+        if key == "paste_code":            # package 78: the entry goes to the own catalog, then "put it in the bag?"
+            from wp.ui import share_ui
+            win = self.block.win
+            return share_ui.paste(win, self.session, self.run) if win is not None else None
         return self.quick_item(gd.BAG)     # package 58 (GP22): the short form, the item appears at once

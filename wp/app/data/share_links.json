@@ -1,0 +1,53 @@
+{
+ "format": 1,
+ "note": "Package 78 (sharing by code): which fields of a catalog entry name another entry. kind -> rows: field = the path inside the entry (lists are passed through), to = the kind of the named entry ('*' = written as <kind>:<id>), when = the row only counts with these values, prefix = the text before the id. Only entries that are not shipped travel inside a code.",
+ "kinds": {
+  "items": [
+   {"field": "groups", "to": "weapon_groups"},
+   {"field": "on_use_status", "to": "statuses"},
+   {"field": "aftermath", "to": "statuses"},
+   {"field": "triggers.target", "to": "statuses", "when": {"action": "add_status"}}
+  ],
+  "weapons": [
+   {"field": "groups", "to": "weapon_groups"},
+   {"field": "node.parents", "to": "weapon_groups"},
+   {"field": "on_use_status", "to": "statuses"},
+   {"field": "aftermath", "to": "statuses"},
+   {"field": "triggers.target", "to": "statuses", "when": {"action": "add_status"}}
+  ],
+  "armor_shields": [
+   {"field": "groups", "to": "weapon_groups"},
+   {"field": "on_use_status", "to": "statuses"},
+   {"field": "aftermath", "to": "statuses"},
+   {"field": "triggers.target", "to": "statuses", "when": {"action": "add_status"}}
+  ],
+  "statuses": [
+   {"field": "aftermath", "to": "statuses"}
+  ],
+  "weapon_groups": [
+   {"field": "parents", "to": "weapon_groups"}
+  ],
+  "spells": [
+   {"field": "status_block.status", "to": "statuses"}
+  ],
+  "race_abilities": [
+   {"field": "needs", "to": "race_abilities"},
+   {"field": "grants_feats", "to": "feats"},
+   {"field": "triggers.target", "to": "statuses", "when": {"action": "add_status"}},
+   {"field": "statuses.aftermath", "to": "statuses"}
+  ],
+  "class_abilities": [
+   {"field": "class", "to": "classes"},
+   {"field": "needs", "to": "class_abilities"},
+   {"field": "grants_feats", "to": "feats"},
+   {"field": "triggers.target", "to": "statuses", "when": {"action": "add_status"}},
+   {"field": "statuses.aftermath", "to": "statuses"}
+  ],
+  "trainings": [
+   {"field": "unlock", "to": "feats", "prefix": "feat:"}
+  ],
+  "packs": [
+   {"field": "entries", "to": "*"}
+  ]
+ }
+}

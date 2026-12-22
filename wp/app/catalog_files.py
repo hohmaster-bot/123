@@ -93,24 +93,13 @@ def import_file(session, src):
 
 
 def entry_code(session, kind, eid):
-    """Package 62 (gear.md "Item codes / sharing"): the text code of one catalog entry (store.export_entry), "" when
-    the entry is missing. The other player pastes it (import_code)."""
-    from wp.app import ui_data
-    entry = ui_data.catalog_entry(session, kind, eid)
-    return cs.export_entry(kind, entry) if entry is not None else ""
+    """Package 62 (gear.md "Item codes / sharing"): the text code of one catalog entry with the own entries it names
+    (package 78, wp/app/sharing.py), "" when the entry is missing. The other player pastes it (import_code)."""
+    from wp.app import sharing
+    return sharing.entry_code(session, kind, eid)
 
 
 def import_code(session, code):
-    """Package 62: a pasted entry code -> a NEW user entry of the kind the code names (catalog_import_entry; the
-    shipped files are never written). A broken code is the refusal catalog_error (never a raise)."""
-    code = str(code or "").strip()
-    try:
-        kind, entry = cs.import_code(code)
-    except cs.CatalogError as e:
-        from wp.app.session import DispatchResult
-        return DispatchResult(False, reason="catalog_error", params={"values": (str(e),)}, info={"text": str(e)})
-    r = session.catalog_command(kind, "catalog_import_entry", code=code)
-    if r.ok:
-        r.info.update(kind=kind, name=str(entry.get("name", "")))
-    return r
-
+    """A pasted code -> new user entries (wp/app/sharing.py); a broken code is a refusal (never a raise)."""
+    from wp.app import sharing
+    return sharing.import_code(session, code)

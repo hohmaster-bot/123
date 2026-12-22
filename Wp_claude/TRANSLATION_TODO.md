@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2865)
+## Лишние ключи (нигде не нужны) (2949)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -113,12 +113,14 @@
 - `attack.tip.line`
 - `attack.tip.part`
 - `attack.tip.total`
+- `attack.tip.unqualified`
 - `attack.twf`
 - `attack.twf_tip`
 - `attack.type.melee`
 - `attack.type.ranged`
 - `attack.type.thrown`
 - `attack.unarmed`
+- `attack.way`
 - `attack.what.damage`
 - `attack.what.hit`
 - `bars.px`
@@ -899,6 +901,7 @@
 - `form.field.usage.charges_max`
 - `form.field.usage.cooldown_rounds`
 - `form.field.usage.recharge`
+- `form.field.use_way`
 - `form.field.weight_l`
 - `form.field.where`
 - `form.field.will`
@@ -1224,6 +1227,7 @@
 - `journal.cmd.remove_item`
 - `journal.cmd.remove_level_history`
 - `journal.cmd.remove_maneuver`
+- `journal.cmd.remove_mastery`
 - `journal.cmd.remove_ot_attention`
 - `journal.cmd.remove_ot_comfort`
 - `journal.cmd.remove_pool`
@@ -1277,6 +1281,8 @@
 - `journal.cmd.set_iterative_count`
 - `journal.cmd.set_main_hand`
 - `journal.cmd.set_manual_condition`
+- `journal.cmd.set_mastery`
+- `journal.cmd.set_mastery_pick`
 - `journal.cmd.set_money`
 - `journal.cmd.set_morale`
 - `journal.cmd.set_negative_state`
@@ -1297,6 +1303,7 @@
 - `journal.cmd.set_trigger_handled`
 - `journal.cmd.set_twf`
 - `journal.cmd.set_value`
+- `journal.cmd.set_weapon_use`
 - `journal.cmd.short_rest`
 - `journal.cmd.source_add`
 - `journal.cmd.source_edit`
@@ -1698,6 +1705,61 @@
 - `maneuver.reason.no_matching_weapon`
 - `maneuver.reason.not_enough_reactions`
 - `maneuver.reason.unarmed_not_possible`
+- `mastery.bonus.attack_1`
+- `mastery.bonus.balance_regen_1`
+- `mastery.bonus.crit_1`
+- `mastery.bonus.damage_3`
+- `mastery.bonus.durability_30`
+- `mastery.bonus.durability_70`
+- `mastery.bonus.hp_1`
+- `mastery.bonus.ignore_cover_20`
+- `mastery.bonus.ignore_vulnerability`
+- `mastery.bonus.lucky_1`
+- `mastery.bonus.no_attack_tag`
+- `mastery.bonus.parry_1`
+- `mastery.bonus.parry_ranged`
+- `mastery.bonus.range_10`
+- `mastery.bonus.reroll_d20`
+- `mastery.bonus.restore_balance`
+- `mastery.button`
+- `mastery.button_tip`
+- `mastery.col.bonuses`
+- `mastery.col.level`
+- `mastery.col.name`
+- `mastery.col.price`
+- `mastery.dialog`
+- `mastery.edit`
+- `mastery.edit_basics`
+- `mastery.edit_grades`
+- `mastery.level.0`
+- `mastery.level.1`
+- `mastery.level.10`
+- `mastery.level.11`
+- `mastery.level.12`
+- `mastery.level.2`
+- `mastery.level.3`
+- `mastery.level.4`
+- `mastery.level.5`
+- `mastery.level.6`
+- `mastery.level.7`
+- `mastery.level.8`
+- `mastery.level.9`
+- `mastery.locked`
+- `mastery.named`
+- `mastery.no_slots`
+- `mastery.none`
+- `mastery.note.ignore_cover_20`
+- `mastery.note.ignore_vulnerability`
+- `mastery.note.no_attack_tag`
+- `mastery.note.parry_ranged`
+- `mastery.note.reroll_d20`
+- `mastery.note.restore_balance`
+- `mastery.remind_pick`
+- `mastery.slot`
+- `mastery.title`
+- `mastery.unknown_group`
+- `mastery.untrained`
+- `mastery.use_auto`
 - `menu.catalog`
 - `menu.catalogs`
 - `menu.character`
@@ -1919,6 +1981,12 @@
 - `reason.hit_two_stats`
 - `reason.not_enough_mana_slots`
 - `reason.note_text_needed`
+- `reason.pick_repeat`
+- `reason.pick_slot_level`
+- `reason.pick_slot_used`
+- `reason.pick_specialist_first`
+- `reason.pick_unknown`
+- `reason.pick_wrong_tier`
 - `reason.replace_const_only`
 - `reason.scope_not_allowed`
 - `reason.unknown_action`
@@ -1933,6 +2001,9 @@
 - `records_dialog.kind.attacks`
 - `records_dialog.kind.maneuvers`
 - `records_dialog.kind.pools`
+- `records_dialog.kind.weapons`
+- `records_dialog.mastery_add`
+- `records_dialog.mastery_row`
 - `records_dialog.new_maneuver`
 - `records_dialog.new_pool`
 - `records_dialog.remove`
@@ -2053,6 +2124,17 @@
 - `settings_tab.theme_editor`
 - `settings_tab.theme_editor_button`
 - `settings_tab.ui_scale`
+- `share.along`
+- `share.file_unreadable`
+- `share.from_file`
+- `share.kind.other`
+- `share.kind.statuses`
+- `share.kind.weapon_groups`
+- `share.long`
+- `share.not_saved`
+- `share.put_ask`
+- `share.save_file`
+- `share.saved`
 - `shell.error`
 - `shell.file_filter`
 - `shell.new_name`
@@ -2620,6 +2702,7 @@
 - `tabs_page.inventory.activate`
 - `tabs_page.inventory.brand`
 - `tabs_page.inventory.card`
+- `tabs_page.inventory.copy_code`
 - `tabs_page.inventory.drop`
 - `tabs_page.inventory.drop_bag`
 - `tabs_page.inventory.durability`
@@ -2630,6 +2713,7 @@
 - `tabs_page.inventory.minus`
 - `tabs_page.inventory.new_item`
 - `tabs_page.inventory.own_edit`
+- `tabs_page.inventory.paste_code`
 - `tabs_page.inventory.plus`
 - `tabs_page.inventory.qualify`
 - `tabs_page.inventory.set_charges`

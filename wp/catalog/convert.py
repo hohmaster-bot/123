@@ -1,38 +1,91 @@
-"""Catalog entry -> sheet record (package 18): items and statuses (weapons, armor, feats, skills have their own modules).
-Fields kept only in the catalog (no sheet field): items ignore_bag_weight (a character flag). ilvl -> Item.ilvl (Q133)."""
+"""Catalog entry <-> sheet record (package 18): items and statuses (feats, skills have their own modules).
+Fields kept only in the catalog (no sheet field): items ignore_bag_weight (a character flag). ilvl -> Item.ilvl (Q133).
+An item is an entry of one of three kinds (package 78): weapons, armor_shields, items; entry_to_item is what "take"
+does, entry_from_item is its mirror (every field of the item except the state, wp/catalog/item_fields.py)."""
+from dataclasses import replace
+
+from wp.catalog import item_fields as itf
+from wp.catalog.item_fields import damage_parts, effect, one_shot_rows, one_shots  # noqa: F401 (their home moved)
 from wp.core import natural as na
 from wp.core import rerolls as rr
 from wp.core import resource_types as rt
 from wp.core.damage import Pool
-from wp.core.effects import Effect, OneShot, Status
-from wp.model.character import Item
+from wp.core.effects import Effect, Status
+from wp.model.character import SHIELD, WEAPON, Item
 from wp.model.items import BASE_KIND
 
-ITEM_FIELDS = ("kind", "hands", "slot", "weight_l", "quantity", "consumable", "activation_day", "activation_decade",
-               "on_use_status", "qualification_n", "base_slot_cost", "hp", "durability", "ilvl", "base_buff",
-               "text", "requirements",      # package 52: the description and requirements
-               "aftermath", "aftermath_ask",  # package 56: the status applied after the use / the end
-               "aftermath_rule", "aftermath_n")   # package 57: its duration rule
-
-
-def effect(d):
-    return Effect(**{k: tuple(v) if isinstance(v, (list, tuple)) else v for k, v in dict(d).items()})
+ITEM_KINDS = ("items", "weapons", "armor_shields")    # the catalog kinds that become an item
 
 
 def item_from_entry(entry, iid):
-    fields = {k: entry[k] for k in ITEM_FIELDS if k in entry}
+    fields = {k: itf.decode(k, entry[k]) for k in itf.CARRIED if k in entry}
     if fields.get("kind") == BASE_KIND:            # package 70: the old kind of a base buff = immaterial
         fields.update(kind="", base_buff=True)
     if fields.get("base_buff"):        # package 45 (owner Q330): a base buff is taken straight to the base
         fields["carried"] = False
-    if entry.get("tags"):              # package 52: the tag tower of the tower base items (tagged_base_slots)
-        fields["tags"] = tuple(str(t) for t in entry["tags"])
-    return Item(iid=iid, name=entry["name"], effects_off=tuple(effect(e) for e in entry.get("effects_off", ())),
-                effects_on=tuple(effect(e) for e in entry.get("effects_on", ())), source="catalog:" + entry["id"],
-                pools=rt.grants_from_data(entry.get("pools")),      # package 68
-                natural_attacks=na.from_data(entry.get("natural_attacks")),
-                on_use=one_shots(entry.get("on_use")), damage_parts=damage_parts(entry.get("damage_parts")),    # package 73
-                rerolls=rr.from_data(entry.get("rerolls")), **fields)
+    return Item(iid=iid, name=entry["name"], source="catalog:" + entry["id"], **fields)
+
+
+def default_levels():
+    """{word: level} of the shipped weapons catalog."""
+    from wp.catalog import store as cs
+    from wp.catalog import weapons_catalog as wcat
+    return wcat.qualification_levels(cs.Layers(cs.load_shipped("weapons"), None))
+
+
+def entry_to_item(kind, entry, iid, levels=None):
+    """The item an entry of one of ITEM_KINDS gives; KeyError / ValueError / TypeError on a broken entry."""
+    if kind == "weapons":
+        from wp.catalog import weapons_catalog as wcat
+        cat = wcat.from_entries((), [entry], dict(levels) if levels else default_levels())
+        return replace(wcat.make_item(cat, entry["id"], iid), source="catalog:" + entry["id"])
+    if kind == "armor_shields":
+        from wp.catalog import armor_catalog as acat
+        return replace(acat.make_item(acat._row(entry), iid), source="catalog:" + entry["id"])
+    return item_from_entry(entry, iid)
+
+
+def item_entry_kind(item):
+    """weapons (has groups, or is a weapon), armor_shields (what the card of armor can say), else items."""
+    from wp.catalog import armor_catalog as acat
+    if item.groups or item.kind == WEAPON:
+        return "weapons"
+    if item.skill_penalty > 0:
+        return "items"
+    if item.kind == SHIELD and item.shield_type in acat.CATEGORIES[acat.SHIELD]:
+        return "items" if item.armor or item.armor_type or item.touch_bonus else acat.KIND
+    if not item.kind and item.armor_type in acat.CATEGORIES[acat.ARMOR]:
+        return "items" if item.shield or item.shield_type else acat.KIND
+    return "items"
+
+
+def _armor_card(it):
+    shield = it.kind == SHIELD
+    card = {"kind": "shield" if shield else "armor", "category": it.shield_type if shield else it.armor_type,
+            "ac_bonus": it.shield if shield else it.armor, "max_dex": it.max_dex, "skill_penalty": -it.skill_penalty,
+            "speed_penalty_ft": it.speed_penalty_ft, "spell_penalty_mana": it.spell_penalty_mana,
+            "spell_failure_pct": it.spell_failure_pct, "hardness": it.durability, "hp": it.hp, "weight": it.weight_l}
+    if it.durable is not None:
+        card["durable"] = it.durable
+    if not shield:
+        card["touch_bonus"] = it.touch_bonus
+    return card
+
+
+def entry_from_item(item, levels=None):
+    """(catalog kind, entry without an id) of a sheet item: the card of its kind, then every field in which the
+    item a "take" of that card gives still differs. levels: {qualification word: level} of the weapons catalog."""
+    levels = dict(levels) if levels else default_levels()
+    kind = item_entry_kind(item)
+    entry = {"name": item.name}
+    if kind == "armor_shields":
+        entry.update(_armor_card(item))
+    elif kind == "weapons" and item.qualification in levels:
+        entry["qualification"] = item.qualification
+    base = entry_to_item(kind, dict(entry, id="x"), "x", levels)
+    for k in itf.same(base, item):
+        entry[k] = itf.encode(k, getattr(item, k))
+    return kind, entry
 
 
 def status_from_entry(entry, sid=""):
@@ -59,23 +112,6 @@ STATUS_EXTRA = ("kind", "escape_dc", "aftermath", "aftermath_ask",    # package 
                 "duration_text", "nominal_rounds",   # package 58: the spell duration text, until ended by the rule
                 "source_kind",         # package 72: the source kind (class, basic, spell ...)
                 "keep_on_long_rest")   # package 63 (Q444 changed): a round status that stays through the long rest
-
-
-def one_shots(rows):
-    """Package 56: the one-time part of a catalog status ([{"resource": "temp_hp", "amount": 2}]): OneShot records."""
-    return tuple(OneShot(str(o["resource"]), int(o.get("amount", 0)), str(o.get("dice", ""))) for o in (rows or ()))
-
-
-def damage_parts(rows):
-    """Package 73: the extra parts of the weapon damage ([{"dice_count": "1", "die_size": 6, "damage_type": "fire"}])."""
-    from wp.model.class_types import SpellDamage
-    return tuple(SpellDamage(**{k: str(v) if k in ("dice_count", "flat") else v for k, v in dict(d).items()})
-                 for d in (rows or ()))
-
-
-def one_shot_rows(records):
-    """The same back: a catalog row keeps `dice` only when there is one (package 73)."""
-    return [dict({"resource": o.resource, "amount": o.amount}, **({"dice": o.dice} if o.dice else {})) for o in records]
 
 
 ENTRY_SKIP = ("sid", "source", "active", "remaining", "rounds_lasted", "temp_hp_left", "stacks", "cooldown_current",
