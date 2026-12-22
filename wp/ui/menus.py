@@ -33,6 +33,8 @@ def build(win):
     _act(win, m, "new_character", lambda: win.files.new_character())          # package 51 (Q376)
     _act(win, m, "new_demo", lambda: win.files.new_demo())
     _act(win, m, "open", lambda: win.files.open_dialog())
+    _act(win, m, "characters",                                                  # package 78: the list of characters
+         lambda: __import__("wp.ui.characters_dialog", fromlist=["x"]).open_characters(win))
     _act(win, m, "save", lambda: win.files.save())
     _act(win, m, "save_as", lambda: win.files.save_as_dialog())
     _act(win, m, "sheet_editor", lambda: __import__("wp.ui.form_dialog", fromlist=["x"]).open_form(
@@ -131,7 +133,7 @@ def retranslate(win, tr):
     win.actions["editor"].setChecked(bool(getattr(win.session, "editor_mode", False)))
     win.actions["top.settings"].setText(tr("menu.settings"))
     win.actions["top.catalog"].setText(tr("menu.catalog"))
-    for key in ("new_character", "new_demo", "open", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
+    for key in ("new_character", "new_demo", "open", "characters", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
                 "layout_editor", "notes", "sheet_editor", "records_editor", "class_card", "hp_rolls", "choices",
                 "statuses", "character_sheet", "second_strip", "designs", "design_load", "lite"):
         win.actions[key].setText(tr("menu." + key))

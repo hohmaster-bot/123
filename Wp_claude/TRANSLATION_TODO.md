@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2949)
+## Лишние ключи (нигде не нужны) (2976)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -222,6 +222,32 @@
 - `char_sheet.tag.undead`
 - `char_sheet.title`
 - `char_sheet.type`
+- `characters.backup`
+- `characters.backup_done`
+- `characters.broken`
+- `characters.col.changed`
+- `characters.col.klass`
+- `characters.col.level`
+- `characters.col.name`
+- `characters.copied`
+- `characters.copy`
+- `characters.delete`
+- `characters.delete_ask`
+- `characters.deleted`
+- `characters.failed`
+- `characters.is_open`
+- `characters.named`
+- `characters.new_name`
+- `characters.no_backups`
+- `characters.open`
+- `characters.rename`
+- `characters.renamed`
+- `characters.restore`
+- `characters.restore_do`
+- `characters.restore_hint`
+- `characters.restore_title`
+- `characters.restored`
+- `characters.title`
 - `choice.action.add_injury_points`
 - `choice.action.add_pain`
 - `choice.action.add_reminder`
@@ -1764,6 +1790,7 @@
 - `menu.catalogs`
 - `menu.character`
 - `menu.character_sheet`
+- `menu.characters`
 - `menu.choices`
 - `menu.class_card`
 - `menu.design_load`
