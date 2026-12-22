@@ -1,6 +1,7 @@
 """Package 80 part B: the program as one folder, from a clean clone with one command:
 
   python Wp_claude/tools/build_exe.py                  -> dist/WipeFinder/WipeFinder.exe
+  python Wp_claude/tools/build_exe.py --installer      -> also dist/WipeFinder-Setup-<date>.exe and -Update- (and .zip)
   python Wp_claude/tools/build_exe.py --version 2026.12.24 --dist dist_test   (a test build with another version)
 
 It makes build/venv with the pinned versions of requirements.txt and runs PyInstaller: ONE FOLDER, windowed, no UPX,
@@ -17,6 +18,7 @@ import os
 import shutil
 import subprocess
 import sys
+import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -26,8 +28,10 @@ REQUIREMENTS = os.path.join(ROOT, "requirements.txt")
 NAME = "WipeFinder"
 COMPANY = "WipeFinder Team"
 README_AS = "\u0418\u043d\u0441\u0442\u0440\u0443\u043a\u0446\u0438\u044f.txt"   # the same text as README.md
-# not needed by the widgets: the software OpenGL of Qt and the translations of other languages
-DROP_FILES = ("opengl32sw.dll",)
+# not needed by the widgets: the software OpenGL of Qt, its network part and the translations of other languages
+DROP_FILES = ("opengl32sw.dll", "qdirect2d.dll", "qtuiotouchplugin.dll", "Qt6Network.dll", "QtNetwork.pyd",
+              "libcrypto-3-x64.dll", "libssl-3-x64.dll")
+DROP_DIRS = ("tls", "networkinformation")
 KEEP_WORDS = ("qtbase_ru.qm", "qtbase_en.qm")
 BOOT = '''import os
 import sys
@@ -39,7 +43,7 @@ from wp.ui.app import main
 
 sys.exit(main())
 '''
-EXCLUDED = ("wp", "tkinter", "unittest", "pydoc", "doctest", "pdb", "lib2to3", "setuptools", "pip")
+EXCLUDED = ("wp", "PySide6.QtNetwork", "tkinter", "unittest", "pydoc", "doctest", "pdb", "lib2to3", "setuptools", "pip")
 
 
 def run(args, **kw):
@@ -157,7 +161,10 @@ def runtime_id(python, hidden):
 
 
 def slim(internal):
-    for folder, _dirs, files in os.walk(internal):
+    for folder, dirs, files in os.walk(internal):
+        for name in [d for d in dirs if d in DROP_DIRS]:
+            shutil.rmtree(os.path.join(folder, name))
+            dirs.remove(name)
         for name in files:
             translation = name.endswith(".qm") and os.path.basename(folder) == "translations" and name not in KEEP_WORDS
             if name in DROP_FILES or translation:
@@ -166,6 +173,38 @@ def slim(internal):
 
 def size_of(folder):
     return sum(os.path.getsize(os.path.join(d, f)) for d, _x, files in os.walk(folder) for f in files)
+
+
+def iscc():
+    """The compiler of Inno Setup 6."""
+    for base in (os.environ.get("LOCALAPPDATA", ""), os.environ.get("ProgramFiles(x86)", ""),
+                 os.environ.get("ProgramFiles", "")):
+        for sub in ("Programs\\Inno Setup 6", "Inno Setup 6"):
+            path = os.path.join(base, sub, "ISCC.exe")
+            if base and os.path.exists(path):
+                return path
+    found = shutil.which("ISCC.exe")
+    if found:
+        return found
+    raise SystemExit("Inno Setup 6 is not installed: winget install --id JRSoftware.InnoSetup --scope user")
+
+
+def installers(out, dist, version):
+    """WipeFinder-Setup-<version>.exe and WipeFinder-Update-<version>.exe in dist, each also in a .zip."""
+    with io.open(os.path.join(out, "_internal", "runtime.id"), encoding="ascii") as f:
+        rid = f.read().strip()
+    full = size_of(out) - size_of(os.path.join(out, "data"))
+    script = os.path.join(HERE, "installer", "wipefinder.iss")
+    made = []
+    for name, extra in (("Setup", []), ("Update", ["/DUpdate"])):
+        run([iscc(), "/Qp", "/DSource=" + out, "/DVersion=" + version, "/DRuntimeId=" + rid, "/DFullSize=%d" % full,
+             "/DIcon=" + os.path.join(BUILD, "wipefinder.ico"), "/DOutput=" + dist] + extra + [script])
+        path = os.path.join(dist, "%s-%s-%s.exe" % (NAME, name, version))
+        with zipfile.ZipFile(path[:-4] + ".zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            z.write(path, os.path.basename(path))
+        made.append(path)
+        print("%s: %.1f MB" % (os.path.basename(path), os.path.getsize(path) / 1e6))
+    return made
 
 
 def build(version="", dist=os.path.join(ROOT, "dist"), venv=True):
@@ -200,16 +239,20 @@ def build(version="", dist=os.path.join(ROOT, "dist"), venv=True):
             f.write(read(readme))
     print("built %s %s: %.1f MB, our part %.1f MB" % (NAME, version, size_of(out) / 1e6,
                                                      size_of(os.path.join(out, "app")) / 1e6))
-    return out
+    return out, version
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", default="", help="the version of this build (default: wp/version.py)")
     ap.add_argument("--dist", default=os.path.join(ROOT, "dist"))
+    ap.add_argument("--installer", action="store_true", help="also the installer and the update (needs Inno Setup 6)")
     ap.add_argument("--no-venv", action="store_true", help="use this Python and its packages (for debugging)")
     args = ap.parse_args(argv)
-    build(args.version, os.path.abspath(args.dist), not args.no_venv)
+    dist = os.path.abspath(args.dist)
+    out, version = build(args.version, dist, not args.no_venv)
+    if args.installer:
+        installers(out, dist, version)
     return 0
 
 

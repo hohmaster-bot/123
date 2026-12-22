@@ -82,6 +82,21 @@ def _():
             paths.old_data(old, old, "characters"), answer)
 
 
+@S.case("long", "a data folder near the 260 signs of Windows is used in the long form; files deep inside can be written",
+        (True, True, True, "x"))
+def _():
+    short = os.path.join(TMP, "short")
+    deep = os.path.join(TMP, "a" * 90, "b" * 90)
+    base = paths.long_form(deep)
+    target = os.path.join(base, "characters", "backups", "c" * 40 + ".json")
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with open(target, "w") as f:
+        f.write("x")
+    with open(target) as f:
+        read = f.read()
+    return paths.long_form(short) == short, base.startswith(paths.PREFIX), len(target) > 260, read
+
+
 def report(tag):
     home = os.path.join(TMP, "Users", "Somebody")
     return report_log.Report(((home, "<home>"),), clock=lambda: 1766000000.0), home, os.path.join(TMP, tag)
@@ -123,5 +138,6 @@ def _():
 
 if __name__ == "__main__":
     code = S.run()
-    shutil.rmtree(TMP, ignore_errors=True)
+    shutil.rmtree(paths.long_form(TMP) if len(TMP) > paths.LONG else TMP, ignore_errors=True)
+    shutil.rmtree(paths.PREFIX + TMP, ignore_errors=True)        # the deep folders of the case "long"
     sys.exit(code)

@@ -62,4 +62,10 @@ ENTRIES = [
     dict(id="p80-selftest-count", file="wp/catalog/store.py", old="                data[\"entries\"] += [_plain(e) for e in part.entries]",
          new="                data[\"entries\"] += [_plain(e) for e in part.entries][1:]", suites=("ui/test_p80d.py",),
          rule="D: the selftest counts every shipped catalog against its files"),
+    # ------------------------------------------------------------ C: the installer
+    dict(id="p80-iss-own-catalog", file="Wp_claude/tools/installer/wipefinder.iss",
+         old="  if not KeepCat then\n    DelTree(S + '\\catalogs', True, True, True);", new="",
+         suites=("storage/test_p80_installer.py",), rule="C: the own catalog is removed only when not kept"),
+    dict(id="p80-iss-mutex", file="wp/ui/app.py", old='MUTEX = "WipeFinderAppMutex"', new='MUTEX = "WipeFinderMutex"',
+         suites=("storage/test_p80_installer.py",), rule="C: the installer and the program name the same mutex"),
 ]

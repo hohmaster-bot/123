@@ -10,6 +10,10 @@ DATA_ARG = "--data"
 INSTALLED = "data"                     # beside the exe
 ANSWER = "old_data.txt"                # the question about the data of an earlier version was answered
 SKIP = ("*.lock", "*.tmp")
+# a data folder longer than this is used in the "\\?\" form: a file in it (a backup of a backup) would pass the old limit of
+# 260 signs of Windows, which is still on by default
+LONG = 150
+PREFIX = "\\\\?\\"                     # \\?\
 
 
 def installed():
@@ -28,12 +32,22 @@ def home_data(name, home=None):
     return os.path.join(home or os.path.expanduser("~"), name)
 
 
+def long_form(path):
+    """The path as Windows takes it when it is long (else as it is)."""
+    if os.name != "nt" or path.startswith(PREFIX):
+        return path
+    full = os.path.abspath(path)
+    if len(full) <= LONG:
+        return path
+    return PREFIX + ("UNC" + full[1:] if full.startswith("\\\\") else full)
+
+
 def data_base(argv, name, home=None):
     """The data folder of this start; name = the folder under the home folder of a start from the source."""
     if DATA_ARG in argv[:-1]:
-        return argv[argv.index(DATA_ARG) + 1]
+        return long_form(argv[argv.index(DATA_ARG) + 1])
     if installed():
-        return os.path.join(program_dir(), INSTALLED)
+        return long_form(os.path.join(program_dir(), INSTALLED))
     return home_data(name, home)
 
 
