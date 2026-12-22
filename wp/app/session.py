@@ -83,7 +83,7 @@ class Session(Designs):
         self.characters_dir = characters_dir
         self.user_dir = user_dir
         self.clock = clock
-        self.app = st.load(user_dir)
+        self.app = st.load_or_default(user_dir)
         self.themes = themes.load_layers(user_dir)
         self.character = None
         self.name = ""

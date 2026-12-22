@@ -14,7 +14,9 @@ def pages(session):
     """The pages of now; the shipped page of the spells stays away from a character without any (the editor mode shows it)."""
     ch = session.character
     none = not (ch is not None and ch.spells) and not session.editor_mode
-    return tuple(p for p in _lite.pages(session.profile(MODE)) if not (none and p["id"] == SPELL_PAGE))
+    every = _lite.pages(session.profile(MODE))
+    shown = tuple(p for p in every if not (none and p["id"] == SPELL_PAGE))
+    return shown or tuple(every)        # never no page at all (the others removed, no spell yet)
 
 
 def page_name(tr, page):

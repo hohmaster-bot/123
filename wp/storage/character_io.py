@@ -1,8 +1,9 @@
 """Save / load a Character as JSON (D11). Only base values exist in the model, so
-only base values are written (D6). No migrations, ever (D1): an unknown format
-version is a clear error; nothing here is for files of older versions (owner, package 76).
+only base values are written (D6). Every file made by a released version opens in every later one (D1, package 80,
+ARCH/compat.md): fields are only added, an older format goes through wp/storage/upgrades.py, and a file of a NEWER
+version is never written over (NewerFile). Files made before the release are not looked after.
 
-File layout: {"format": "wipefinder.character", "version": 1, "character": {...}}
+File layout: {"format": "wipefinder.character", "version": 1, "app": "2026.12.23", "character": {...}}
 Dataclasses are written as {"_t": "ClassName", field: value...}; dicts as
 {"_dict": [[key, value], ...]} (keeps int keys); tuples as lists.
 
@@ -15,8 +16,9 @@ import json
 import os
 import shutil
 
+from wp import version as app_version
 from wp.model.training_taken import TrainingTaken
-from wp.storage import file_replace
+from wp.storage import file_replace, upgrades
 from wp.core.triggers import Trigger, TriggerNote
 from wp.core.damage import Pool
 from wp.core.effects import Effect, OneShot, Status
@@ -61,6 +63,18 @@ class StorageError(Exception):
     """A character file could not be read or written."""
 
 
+class NewerFile(StorageError):
+    """A character file of a newer version (package 80): it is never written over. `character` = what this version can
+    read of it (None = nothing, only the message)."""
+
+    def __init__(self, text, character=None):
+        super().__init__(text)
+        self.character = character
+
+
+_GONE = object()                       # what this version cannot read of a newer file
+
+
 # ------------------------------------------------------------------ encode
 
 def _encode(v):
@@ -81,26 +95,42 @@ def _encode(v):
     raise StorageError("cannot save value of type %s" % type(v).__name__)
 
 
-def _decode(v):
+def _decode(v, lost=None):
+    """lost None: an unknown record type is an error, unknown fields are dropped (package 16 A8). A list (a file that
+    says its version): what this version does not know is left out and noted there."""
     if isinstance(v, list):
-        return tuple(_decode(x) for x in v)
+        return tuple(x for x in (_decode(y, lost) for y in v) if x is not _GONE)
     if isinstance(v, dict):
         if "_dict" in v:
-            return {_decode(k): _decode(x) for k, x in v["_dict"]}
+            pairs = ((_decode(k, lost), _decode(x, lost)) for k, x in v["_dict"])
+            return {k: x for k, x in pairs if k is not _GONE and x is not _GONE}
         name = v.get("_t")
         if name not in _TYPES:
-            raise StorageError("unknown record type in file: %r" % (name,))
+            if lost is None:
+                raise StorageError("unknown record type in file: %r" % (name,))
+            lost.append(str(name))
+            return _GONE
         cls = _TYPES[name]
         fields = {f.name for f in dataclasses.fields(cls)}
-        # unknown fields are dropped on load (no migrations; CLAUDE.md, package 16 A8)
-        return cls(**{k: _decode(x) for k, x in v.items() if k != "_t" and k in fields})
+        kept = {}
+        for k, x in v.items():
+            if k == "_t":
+                continue
+            if k not in fields:
+                if lost is not None:
+                    lost.append("%s.%s" % (name, k))
+                continue
+            got = _decode(x, lost)
+            if got is not _GONE:
+                kept[k] = got
+        return cls(**kept)
     return v
 
 
 def dumps(ch):
     """The file text; NaN / inf are never written (review 5 F13: allow_nan=False -> StorageError)."""
     try:
-        return json.dumps({"format": FORMAT, "version": VERSION, "character": _encode(ch)},
+        return json.dumps({"format": FORMAT, "version": VERSION, "app": app_version.VERSION, "character": _encode(ch)},
                           ensure_ascii=True, indent=1, sort_keys=False, allow_nan=False)
     except ValueError as e:
         raise StorageError("cannot save a value that is not a finite number: %s" % e)
@@ -113,11 +143,28 @@ def loads(text):
         raise StorageError("file is not valid JSON: %s" % e)
     if not isinstance(data, dict) or data.get("format") != FORMAT:
         raise StorageError("not a WipeFinder character file")
-    if data.get("version") != VERSION:
-        raise StorageError("unsupported character file version %r; this app reads version %d "
-                           "(old files are not converted)" % (data.get("version"), VERSION))
+    data = upgrades.run("character", data)
+    app, got = data.get("app"), data.get("version")
+    later = isinstance(got, int) and got > VERSION
+    if not later and got != VERSION:
+        raise StorageError("unsupported character file version %r; this app reads version %d" % (got, VERSION))
+    newer = later or app_version.newer(app)
+    lost = [] if app or later else None            # a file made before the release loses silently what was dropped
     try:
-        ch = _decode(data.get("character"))
+        ch = _checked(data, lost)
+    except StorageError as e:
+        if newer or lost:
+            raise NewerFile("made by a newer version and not readable: %s" % e)
+        raise
+    if newer or lost:
+        raise NewerFile("made by a newer version (%s)" % ("format %d" % got if later else app), ch)
+    return ch
+
+
+def _checked(data, lost):
+    """The character of the data of a file, every value checked."""
+    try:
+        ch = _decode(data.get("character"), lost)
     except (TypeError, ValueError, KeyError, AttributeError, RecursionError) as e:
         raise StorageError("broken character data: %s" % e)
     if not isinstance(ch, Character):
@@ -141,12 +188,15 @@ def _write_text(f, text):
     f.write(text)
 
 
-def _readable(path):
+def _keep_good(path):
+    """The file on the disk goes to <path>.bak when it reads correctly; a file of a newer version is not written over."""
     try:
         load(path)
-        return True
+    except NewerFile:
+        raise StorageError("the file on the disk is of a newer version: it is not written over")
     except StorageError:
-        return False
+        return
+    shutil.copy2(path, path + BAK_SUFFIX)
 
 
 def save(ch, path):
@@ -160,8 +210,8 @@ def save(ch, path):
             _write_text(f, text)
             f.flush()
             os.fsync(f.fileno())
-        if os.path.exists(path) and _readable(path):
-            shutil.copy2(path, path + BAK_SUFFIX)
+        if os.path.exists(path):
+            _keep_good(path)
         file_replace.replace(tmp, path)
     except BaseException:
         if os.path.exists(tmp):
@@ -175,10 +225,12 @@ def load(path):
     try:
         with open(path, "r", encoding="utf-8") as f:
             text = f.read()
-    except OSError as e:
+    except (OSError, UnicodeDecodeError) as e:
         raise StorageError("cannot read %s: %s" % (path, e))
     try:
         return loads(text)
+    except NewerFile:
+        raise
     except StorageError as e:
         hint = " (a backup exists: %s)" % (path + BAK_SUFFIX) if os.path.exists(path + BAK_SUFFIX) else ""
         raise StorageError("%s: %s%s" % (os.path.basename(path), e, hint))
@@ -188,6 +240,8 @@ def load_with_backup(path):
     """Load the file, or the last good copy if the file is broken. Returns (character, source)."""
     try:
         return load(path), "file"
+    except NewerFile:
+        raise
     except StorageError:
         bak = path + BAK_SUFFIX
         if not os.path.exists(bak):

@@ -57,7 +57,8 @@ RU, EN = _file("ru"), _file("en")
 
 
 def latin_words(text):
-    return sorted({w for w in LATIN.findall(PH.sub("", text)) if w not in ALLOWED_LATIN and not Q_ID.match(w)})
+    words = (w.rstrip(".") for w in LATIN.findall(PH.sub("", text)))     # a full stop is no part of a word
+    return sorted({w for w in words if w not in ALLOWED_LATIN and not Q_ID.match(w)})
 
 
 # ---------------------------------------------------------------- P3 reasons

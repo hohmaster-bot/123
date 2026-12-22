@@ -21,6 +21,7 @@ from wp.storage import character_io as cio  # noqa: E402
 S = Suite("test_pkg27_load")
 TMP = tempfile.mkdtemp(prefix="wp_p27c_")
 BASE = json.loads(cio.dumps(Character(level=3, hp_rolls=(8,), hp_current=8, items=(Item("sw", "Sword"),))))
+BASE.pop("app")          # package 80: a file made before the release; with "app" an unknown field = a newer version
 
 
 def edited(mut=None, raw=None):

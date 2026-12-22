@@ -59,7 +59,7 @@ details live there, not here. If a change breaks a principle, it is a bug or an 
 - The UI never changes the character directly: Session.dispatch -> command -> journal, undo (D5, D25).
 - Only base values are stored; every derived number (AC, saves, mana max, pain ...) is computed on read and never
   written back (D6, D18).
-- No migrations: on load unknown fields are dropped (D1).
+- Files of a released version open in every later one: only add; upgrades in one place (D1, ARCH/compat.md).
 
 ## 9. Texts in i18n, Russian first
 - Code is ASCII only; every text the player sees is a key of wp/i18n/ru.json and en.json (D4, D24). Russian is the

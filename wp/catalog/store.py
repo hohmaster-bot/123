@@ -4,7 +4,7 @@ One catalog = ONE self-contained JSON file:
     {"kind": "<kind>", "format": 1, "title": "...", "counter": 0, "retired": [ids], "meta": {...},
      "entries": [{"id": ..., "name": ..., "sample": false, <fields of the kind>, <unknown fields kept>}, ...]}
 Known top-level fields: kind, format, title, counter, retired, meta, entries; any other top-level field is dropped on
-load (no migrations). Unknown fields of an ENTRY are kept on edit and save, never interpreted.
+load. Unknown fields of an ENTRY are kept on edit and save, never interpreted. Files of later versions: ARCH/compat.md.
 A tombstone entry {"id": x, "deleted": true} lives only in a user file: it hides a shipped entry.
 
 Two layers: SHIPPED catalogs (read-only, wp/catalog/data/<kind>.json) and USER catalogs (a folder next to the
@@ -23,23 +23,26 @@ import base64
 import io
 import json
 import os
+import re
 import zlib
 from dataclasses import dataclass, replace
 from typing import Any, Optional, Tuple
 
 from wp.core.frozen import FrozenDict
 from wp.model import ids
-from wp.storage import file_replace
+from wp import version as app_version
+from wp.storage import file_replace, newer, upgrades
 
 FORMAT = 1
 SHIPPED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
-TOP = ("kind", "format", "title", "counter", "retired", "meta", "source", "entries")
+TOP = ("kind", "format", "app", "title", "counter", "retired", "meta", "source", "entries")
 USER_LABEL = "user"                    # the label of a user file that has none (package 39)
 DELETED = "deleted"
 SHIPPED = "shipped"
 USER = "user"
 OVERRIDE = "override"
 CODE_PREFIX = "WFC1:"
+LATER_CODE = re.compile(r"WFC(?:[2-9]|[1-9][0-9]+):")      # a code of a later format (package 80)
 _replace = file_replace.replace  # patched by the atomic-save test
 
 
@@ -75,7 +78,15 @@ class Catalog:
         return tuple(e["id"] for e in self.entries)
 
     def find(self, eid):
-        return next((e for e in self.entries if e["id"] == eid), None)
+        """The entry of an id; an id that was renamed (meta "moved": {old: new}, package 80) finds its new entry."""
+        seen = set()
+        while eid is not None and eid not in seen:
+            seen.add(eid)
+            got = next((e for e in self.entries if e["id"] == eid), None)
+            if got is not None:
+                return got
+            eid = self.meta.get("moved", {}).get(eid) if self.meta else None
+        return None
 
 
 @dataclass(frozen=True)
@@ -101,6 +112,9 @@ def freeze(v):
 
 
 def from_data(data, path=""):
+    data = upgrades.run("catalog", data)
+    if newer.is_newer(data, FORMAT, TOP):          # package 80: what can be read of it; kept aside before a write
+        data = dict(data, format=FORMAT)
     if not isinstance(data, dict) or data.get("format") != FORMAT or not data.get("kind"):
         raise CatalogError("not a WipeFinder catalog file (kind + format 1 needed): %s" % (path or "<text>"))
     entries = []
@@ -127,7 +141,7 @@ def _plain(v):
 
 
 def to_data(cat):
-    out = {"kind": cat.kind, "format": FORMAT, "title": cat.title, "counter": cat.counter,
+    out = {"kind": cat.kind, "format": FORMAT, "app": app_version.VERSION, "title": cat.title, "counter": cat.counter,
            "retired": list(cat.retired), "meta": _plain(cat.meta)}
     if cat.source:
         out["source"] = _plain(cat.source)
@@ -162,10 +176,13 @@ def load_shipped(kind):
     folder = os.path.join(SHIPPED_DIR, kind)
     if os.path.isdir(folder):
         data = {"kind": kind, "format": FORMAT, "title": kind, "counter": 0, "retired": [], "meta": {}, "entries": []}
-        sources, labels = {}, []
+        sources, labels, moved = {}, [], {}
         for name in sorted(os.listdir(folder)):
             if name.endswith(".json"):
                 part = load(os.path.join(folder, name))
+                data["retired"] += list(part.retired)          # package 80: removed / renamed ids of the module files
+                moved.update(part.meta.get("moved", {}))
+                data["meta"] = {"moved": moved} if moved else {}
                 data["entries"] += [_plain(e) for e in part.entries]
                 labels.append(part.source)
                 sources.update((e["id"], part.label_id()) for e in part.entries)
@@ -201,8 +218,8 @@ def load_user(folder, kind):
     is left out), Catalog.entry_sources keeps the label of each entry, entry_files the file of each entry of the
     other files (save() writes every entry back into its own file), labels every label (file order)."""
     p = user_path(folder, kind)
-    main = _labelled(load(p) if os.path.exists(p) else Catalog(kind=kind, path=p))
-    extras = tuple(_labelled(load(x)) for x in extra_paths(folder, kind))
+    main = _labelled(_load_own(p, kind))
+    extras = tuple(_labelled(_load_own(x, kind)) for x in extra_paths(folder, kind))
     if not extras:
         return main
     entries, sources, files = list(main.entries), {e["id"]: main.label_id() for e in main.entries}, {}
@@ -216,6 +233,17 @@ def load_user(folder, kind):
     labels = ((main.source,) if (main.entries or os.path.exists(p)) else ()) + tuple(x.source for x in extras)
     return replace(main, entries=tuple(entries), entry_sources=FrozenDict(sources), labels=labels,
                    entry_files=FrozenDict(files), parts=tuple(replace(x, entries=()) for x in extras))
+
+
+def _load_own(path, kind):
+    """A user file; one that cannot be read gives an empty layer, never a crash (package 80: it is copied aside before
+    anything is written over it)."""
+    if os.path.exists(path):
+        try:
+            return load(path)
+        except (OSError, ValueError, TypeError, AttributeError, KeyError, RecursionError):
+            pass
+    return Catalog(kind=kind, path=path)
 
 
 def load_layers(kind, user_folder):
@@ -242,7 +270,9 @@ def save(cat, path=None):
     if in_shipped_folder(path):
         raise CatalogError("shipped catalogs are read-only: %s" % path)
     if not cat.parts:
-        atomic_write(path, dumps(cat))        # the text is built before anything is written
+        text = dumps(cat)                     # the text is built before anything is written
+        newer.keep_aside(path, FORMAT, TOP)
+        atomic_write(path, text)
         return replace(cat, path=path)
     texts = []
     for part in cat.parts:
@@ -254,6 +284,7 @@ def save(cat, path=None):
     if main or os.path.exists(path):
         texts.append((path, dumps(_single(cat, main))))
     for p, text in texts:
+        newer.keep_aside(p, FORMAT, TOP)
         atomic_write(p, text)
     return replace(cat, path=path)
 
@@ -322,7 +353,7 @@ def new_id(layers, name):
 def export_entry(kind, entry, linked=()):
     """One entry as a text code for the clipboard (gear.md "Item codes / sharing"). linked (package 78): the own
     entries it names, [{"kind", "entry"}, ...]; a code without them has no "with" key."""
-    data = {"kind": kind, "entry": _plain(entry)}
+    data = {"kind": kind, "entry": _plain(entry), "app": app_version.VERSION}
     if linked:
         data["with"] = [{"kind": x["kind"], "entry": _plain(x["entry"])} for x in linked]
     raw = json.dumps(data, ensure_ascii=False, sort_keys=True).encode("utf-8")
@@ -337,6 +368,8 @@ NOISE = frozenset(" \t\r\n`>\"'\u00ab\u00bb\u201c\u201d\u201e\u2018\u2019\u00a0\
 def find_code(text, cap):
     """The body of the code inside any text (without the prefix); cap: the longest body."""
     at = text.find(CODE_PREFIX) if isinstance(text, str) else -1
+    if at < 0 and isinstance(text, str) and LATER_CODE.search(text):
+        raise CatalogError("the entry code is of a newer version of WipeFinder: update the program")
     if at < 0:
         raise CatalogError("not a WipeFinder entry code")
     out, padded = [], False
@@ -367,7 +400,7 @@ def import_bundle(text):
             raise CatalogError("the entry code unpacks to more than %d bytes" % cap)
         if not z.eof:
             raise CatalogError("the entry code is cut")
-        data = json.loads(raw.decode("utf-8"))
+        data = upgrades.run("code", json.loads(raw.decode("utf-8")))
     except (ValueError, zlib.error, RecursionError, UnicodeError) as e:
         raise CatalogError("broken entry code: %s" % e)
 

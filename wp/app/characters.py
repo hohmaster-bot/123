@@ -9,7 +9,9 @@ import time
 from collections import namedtuple
 
 from wp.app import files
+from wp.app import history
 from wp.commands.base import CommandError
+from wp.settings import designs
 from wp.storage import character_io as cio
 
 Row = namedtuple("Row", "name title klass level changed open broken")
@@ -32,6 +34,10 @@ def row(session, name):
     opened = session.character is not None and session.name == name
     try:
         ch = session.character if opened else cio.load(path)
+    except cio.NewerFile as e:              # package 80: listed with what can be read; opening it asks
+        ch = e.character
+        if ch is None:
+            return Row(name, "", "", 0, changed, opened, True)
     except (cio.StorageError, OSError):
         return Row(name, "", "", 0, changed, opened, True)
     klass = (ch.class_info.name or ch.class_info.cid) if ch.class_info is not None else ""
@@ -65,6 +71,17 @@ def _follow_name(session, old, new):
     if ch.name == old:
         from dataclasses import replace
         cio.save(replace(ch, name=new), path)
+
+
+def open_copy(session, src, suffix):
+    """Package 80: a copy of what can be read of a file of a newer version (its name ends in `suffix`), then opened;
+    returns the new name. The newer file is only read."""
+    old, new = files.copy_newer(session.characters_dir, src, suffix)
+    if os.path.normcase(os.path.dirname(os.path.abspath(src))) == os.path.normcase(os.path.abspath(session.characters_dir)):
+        history.copy(session.characters_dir, old, new)
+        session._designs(designs.copied(session.app, old, new))
+    session.open(new)
+    return new
 
 
 def rename(session, name, new_name):
@@ -138,6 +155,9 @@ def restore(session, name, path):
     """The file becomes the chosen backup; the present state is backed up first. The open one is opened again."""
     try:
         ch = cio.load(path)                    # read before the rotation can drop it
+    except cio.NewerFile as e:
+        raise CommandError("the backup is of a newer version: %s" % e, "newer_file", values=(name,), path=path,
+                           readable=False)
     except (cio.StorageError, OSError) as e:
         raise CommandError("the backup is damaged: %s" % e, "file_corrupt", values=(name,), path=path, backup=None)
     opened = _is_open(session, name)

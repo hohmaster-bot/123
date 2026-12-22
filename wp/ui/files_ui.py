@@ -6,6 +6,7 @@ import os
 
 from PySide6.QtWidgets import QFileDialog
 
+from wp.app import characters
 from wp.app.session import CommandError
 from wp.ui import demo, new_character
 
@@ -75,6 +76,8 @@ class Files(object):
                 return False
             self.session.open(name)
         except CommandError as e:
+            if e.reason == "newer_file":
+                return self._newer(e)
             backup = e.params.get("backup") if e.reason == "file_corrupt" else None
             if e.reason == "file_corrupt" and backup and self.win.ask(
                     self.win.tr("reason.file_corrupt", values=e.params.get("values", (name,))) + "\n\n" +
@@ -94,8 +97,26 @@ class Files(object):
             try:
                 self.session.import_file(path, name)
             except CommandError as e:
+                if e.reason == "newer_file":
+                    return self._keep_changes() and self._newer(e)
                 return self._refused(e)
         return self.open_name(name)
+
+    def _newer(self, err):
+        """Package 80: a file of a newer version is never written over: the message and, when something of it can be
+        read, a copy under another name."""
+        text = self.win.tr("reason.newer_file", values=err.params.get("values"))
+        if not err.params.get("readable"):
+            self.win.message(text)
+            return False
+        if not self.win.ask_copy(text):
+            return False
+        try:
+            name = characters.open_copy(self.session, err.params["path"], self.win.tr("shell.old_version_suffix"))
+        except CommandError as e:
+            return self._refused(e)
+        self._done(name)
+        return True
 
     def save(self):
         try:

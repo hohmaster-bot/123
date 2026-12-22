@@ -81,7 +81,7 @@ def _():
     s.settings("lite_page_move", pid=pid, step=-9)
     order, name = ids(s), ld.pages(s)[0]["name"]
     s.settings("key_set", action="page:" + pid, key="F5")
-    for p in order[:3]:
+    for p in order[:3] + ["spells"]:          # package 80: the shipped page of the spells is the fourth one
         s.settings("lite_page_remove", pid=p)
     return pid, order, name, dict(s.app.values.get("hotkeys", {})), s.settings("lite_page_remove", pid="doll").reason
 

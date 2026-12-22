@@ -33,7 +33,9 @@ tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE79B_REPO
 (component gallery) is not started on its own; open: Q495, Q525-Q530. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
-- No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.
+- Every file of a released version opens in every later one (D1, package 80): ONLY ADD fields, ids, keys; a format
+  change = a step in `wp/storage/upgrades.py` and nowhere else; no code for files made before the release.
+  Read `Wp_claude/ARCH/compat.md` before changing anything that is saved.
 - Code files ASCII only (tests and tools too: test_ascii_code). Every UI text in `wp/i18n/ru.json` + `en.json` (D4).
 - UI changes the character only through commands (D5, D25). Store base values; derived values computed on read (D6).
 - Every rule number in `wp/rules_data/constants.json`, read via rd.ref / rd.const (D23); no literals (test_rule_literals).

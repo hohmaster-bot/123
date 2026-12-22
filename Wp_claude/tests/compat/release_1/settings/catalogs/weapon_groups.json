@@ -1,0 +1,19 @@
+{
+ "kind": "weapon_groups",
+ "format": 1,
+ "app": "2026.12.23",
+ "title": "",
+ "counter": 0,
+ "retired": [],
+ "meta": {},
+ "source": {
+  "id": "user"
+ },
+ "entries": [
+  {
+   "name": "Own blades",
+   "id": "own_blades",
+   "sample": false
+  }
+ ]
+}

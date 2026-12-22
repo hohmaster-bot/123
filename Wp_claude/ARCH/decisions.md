@@ -3,7 +3,7 @@ Status: A = accepted by owner, P = proposed (needs owner OK), X = superseded.
 
 | id | status | decision | why |
 |---|---|---|---|
-| D1 | A | No save migrations, ever. New format may break old saves. Old characters are not carried over; create new ones. Package 16 (owner): on load unknown fields are dropped; anything not working is unfinished work or a bug. | Owner, 2026-11-17. Simplicity. |
+| D1 | A | REPLACED by package 80 (owner 2026-12-22): files of a released version open in every later one (ARCH/compat.md). Old text: No save migrations, ever. New format may break old saves. Old characters are not carried over; create new ones. Package 16 (owner): on load unknown fields are dropped; anything not working is unfinished work or a bug. | Owner, 2026-11-17. Simplicity. |
 | D2 | A | UI toolkit: PySide6. | LGPL; overlay prototypes already on PySide6; Qt has tray, frameless, opacity built in. |
 | D3 | X | Superseded by D20 (Classic and Lite); the text moved word for word to ARCH/rules_archive.md (package 43). | Owner, 2026-11-17. |
 | D4 | A | i18n: every UI string in locale files; code is ASCII only. Note 2026-11-20 (owner): the UI language switches RU / EN; texts come from `wp/i18n/ru.json` and `wp/i18n/en.json` (one table per language; the reason ids of refusals are the keys). For now the game stays single-language (Russian); the files and the switch come with Phase 3 or later. | Owner. RU/EN switch; PowerShell can no longer corrupt code. |

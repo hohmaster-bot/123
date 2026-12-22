@@ -14,6 +14,7 @@ import io
 import json
 import os
 
+from wp import version as app_version
 from wp.storage import character_io as cio
 
 SUFFIX = ".history.jsonl"
@@ -51,14 +52,15 @@ def _write_index(folder, name, idx):
     p = index_path(folder, name)
     tmp = p + cio.TMP_SUFFIX
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        f.write(json.dumps(idx))
+        f.write(json.dumps(dict(idx, app=app_version.VERSION)))
         f.flush()
         os.fsync(f.fileno())
     os.replace(tmp, p)
 
 
 def _line(entry):
-    return json.dumps(cio._encode(entry), ensure_ascii=True, allow_nan=False, separators=(",", ":")) + "\n"
+    record = dict(cio._encode(entry), app=app_version.VERSION)
+    return json.dumps(record, ensure_ascii=True, allow_nan=False, separators=(",", ":")) + "\n"
 
 
 def _write_bytes(f, data):

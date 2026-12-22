@@ -97,7 +97,7 @@ class FormDialog(SizedDialog, QDialog):
 
     def _when(self, grid):
         """Package 80: the fields of a weapon are there while the kind says weapon."""
-        spec = forms.when(self.form)
+        spec = form_picks.when(self.form)
         if not spec:
             return
         box = self.widgets[spec["field"]]

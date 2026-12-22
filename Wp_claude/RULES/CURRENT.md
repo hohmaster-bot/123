@@ -19,6 +19,7 @@
 ## Cancelled -> now
 | old | now |
 |---|---|
+| D1 "no migrations, ever" | files of a released version open in every later one: only add, upgrades in one place (ARCH/compat.md) |
 | one level below the required mastery: -2 | not qualified = -4 and no free attacks; nothing in between (weapons.md) |
 | catalog: weapon groups are not taken (greyed), "no weapon group mechanics" | weapon groups can be added and trained (weapons.md "Training any group"); classes: classes.md |
 | a free hand gives +1 parry (owner_docs/combat_inventory.txt) | no bonus; parrying with a hand or anything = «Урон в баланс» (combat.md "Empty-hand parry") |

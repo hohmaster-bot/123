@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3242)
+## Лишние ключи (нигде не нужны) (3253)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -580,6 +580,7 @@
 - `create.cost.charges`
 - `create.cost.grant`
 - `create.cost.mana`
+- `create.cost.mana_default`
 - `create.cost.name_hint`
 - `create.cost.none`
 - `create.cost.pool`
@@ -607,6 +608,7 @@
 - `create.maneuver.cost_balance`
 - `create.maneuver.cost_reactions`
 - `create.maneuver.cost_spirit`
+- `create.maneuver.counts_attack`
 - `create.maneuver.damage`
 - `create.maneuver.from`
 - `create.maneuver.level`
@@ -940,6 +942,7 @@
 - `form.field.cost_balance`
 - `form.field.cost_reactions`
 - `form.field.cost_spirit`
+- `form.field.counts_attack`
 - `form.field.court`
 - `form.field.courts.level`
 - `form.field.courts.tier`
@@ -1094,6 +1097,7 @@
 - `form.field.will`
 - `form.field.xp_add`
 - `form.name_needed`
+- `form.no_group`
 - `form.not_allowed`
 - `form.out_of_range`
 - `form.record_gone`
@@ -1522,6 +1526,7 @@
 - `journal.cmd.use_active`
 - `journal.cmd.use_attack`
 - `journal.cmd.use_consumable`
+- `journal.cmd.use_maneuver`
 - `journal.cmd_other`
 - `journal.field.absorbers`
 - `journal.field.actions_current`
@@ -2427,7 +2432,10 @@
 - `shell.error`
 - `shell.file_filter`
 - `shell.new_name`
+- `shell.newer_settings`
 - `shell.no_backup`
+- `shell.old_version_suffix`
+- `shell.open_copy`
 - `shell.placeholder`
 - `shell.question`
 - `shell.reads`
@@ -3018,6 +3026,7 @@
 - `tabs_page.layer.override`
 - `tabs_page.layer.shipped`
 - `tabs_page.layer.user`
+- `tabs_page.module.core`
 - `tabs_page.narrative.add`
 - `tabs_page.narrative.card`
 - `tabs_page.narrative.close.court`
@@ -3102,7 +3111,9 @@
 - `tabs_page.spells.circle_info`
 - `tabs_page.spells.circle_title`
 - `tabs_page.spells.copy`
+- `tabs_page.spells.cost_charges`
 - `tabs_page.spells.cost_mana`
+- `tabs_page.spells.cost_pool`
 - `tabs_page.spells.cost_refused`
 - `tabs_page.spells.cost_slot`
 - `tabs_page.spells.damage_line`

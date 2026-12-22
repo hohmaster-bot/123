@@ -86,6 +86,7 @@ S.case("a-own-instead", "buffs.md [Q91]: source own, 3 per round, charges 3: act
 
 def _old_count():
     d = json.loads(cio.dumps(hero(items=(Item("b", "bolts", quantity=10),))))
+    d.pop("app")             # package 80: a file made before the release
     d["character"]["items"][0]["count"] = 10
     return cio.loads(json.dumps(d)).items[0].quantity
 

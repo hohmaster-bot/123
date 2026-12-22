@@ -337,6 +337,17 @@ class MainWindow(QMainWindow):
             return self.answer
         return QMessageBox.question(self, self.tr("shell.question"), text) == QMessageBox.Yes
 
+    def ask_copy(self, text):
+        """Package 80 (a file of a newer version): the buttons "open a copy" / "cancel"."""
+        self.messages.append(text)
+        if self.quiet:
+            return self.answer
+        box = QMessageBox(QMessageBox.Question, self.tr("shell.question"), text, QMessageBox.NoButton, self)
+        yes = box.addButton(self.tr("shell.open_copy"), QMessageBox.AcceptRole)
+        box.addButton(self.tr("dialog.cancel"), QMessageBox.RejectRole)
+        box.exec()
+        return box.clickedButton() is yes
+
     def ask_on_self(self, name):
         """Package 75 (owner): the cast spell can go to somebody else; tests set answer_self (else: yes)."""
         text = self.tr("cast.self_ask", name=name)

@@ -22,6 +22,7 @@ import re
 import typing
 from collections import namedtuple
 
+from wp.app import form_picks
 from wp.commands.base import CommandError
 from wp.core import formula as cf
 from wp.storage import typecheck
@@ -185,11 +186,6 @@ def record(session, collection, oid):
     return rec
 
 
-def when(form):
-    """Package 80: the fields of a form that are shown only for one value of another field, or None."""
-    return DEF["forms"].get(form, {}).get("when")
-
-
 def collection_of(form):
     """Package 52: a short form of a collection ("items_own", "items_base", "feats_own") names its collection."""
     spec = DEF["forms"].get(form, {})
@@ -203,16 +199,7 @@ def _entry_fields(session, form, oid):
     for key in DEF["forms"][form]["fields"]:
         value, t, nested_opt = _resolve(rec, key)
         out.append(_field(session, collection, key, value, t, nested_opt=nested_opt))
-    if collection == "maneuvers":          # package 80: the tick shows what holds now, untouched = not said
-        from wp.model import maneuver_view as mv
-        out = [f._replace(kind=BOOL, choices=None, value=mv.counts_attack(rec)) if f.key == "counts_attack" else f
-               for f in out]
-    if form in USE_FORMS:                  # package 78: "use as", only for a weapon with two or more ways
-        from wp.app import mastery_data
-        state = mastery_data.use_state(session, oid)
-        if state is not None:
-            out.append(Field(mastery_data.USE_FIELD, ENUM, state[0], ("",) + tuple(state[1]), None, None, True))
-    return out
+    return form_picks.added(session, form, collection, rec, oid, out)
 
 
 SCHEMA_KIND = {"str": TEXT, "int": INT, "number": NUMBER, "bool": BOOL, "list": ANY, "dict": ANY, "any": ANY,

@@ -1,0 +1,2696 @@
+{
+ "format": "wipefinder.character",
+ "version": 1,
+ "app": "2026.12.23",
+ "character": {
+  "_t": "Character",
+  "level": 5,
+  "bab": 3,
+  "abilities": {
+   "_dict": [
+    [
+     "str",
+     {
+      "_t": "Ability",
+      "base": 14,
+      "race": 0,
+      "bonuses": [],
+      "damage": 0,
+      "permanent": 0,
+      "drain_notes": []
+     }
+    ],
+    [
+     "dex",
+     {
+      "_t": "Ability",
+      "base": 14,
+      "race": 0,
+      "bonuses": [],
+      "damage": 0,
+      "permanent": 0,
+      "drain_notes": []
+     }
+    ],
+    [
+     "con",
+     {
+      "_t": "Ability",
+      "base": 12,
+      "race": 0,
+      "bonuses": [],
+      "damage": 0,
+      "permanent": 0,
+      "drain_notes": []
+     }
+    ],
+    [
+     "int",
+     {
+      "_t": "Ability",
+      "base": 16,
+      "race": 0,
+      "bonuses": [],
+      "damage": 0,
+      "permanent": 0,
+      "drain_notes": []
+     }
+    ],
+    [
+     "wis",
+     {
+      "_t": "Ability",
+      "base": 10,
+      "race": 0,
+      "bonuses": [],
+      "damage": 0,
+      "permanent": 0,
+      "drain_notes": []
+     }
+    ],
+    [
+     "cha",
+     {
+      "_t": "Ability",
+      "base": 10,
+      "race": 0,
+      "bonuses": [],
+      "damage": 0,
+      "permanent": 0,
+      "drain_notes": []
+     }
+    ]
+   ]
+  },
+  "hp_rolls": [
+   8,
+   6,
+   5,
+   4,
+   3
+  ],
+  "hit_die": 8,
+  "hp_race": 0,
+  "hp_bonus": 0,
+  "hp_current": 20,
+  "temp_hp": 0,
+  "temp_hp_spent": 0,
+  "journal_notes": 0,
+  "balance_current": 4,
+  "balance_bonus": 0,
+  "balance_regen_bonus": 0,
+  "bp_current": 0,
+  "bp_bonus": 0,
+  "spirit_current": 0,
+  "spirit_bonuses": [],
+  "mana": {
+   "_t": "Pool",
+   "current": 12,
+   "max": 14
+  },
+  "mana_enabled": true,
+  "caster": "mage",
+  "divine_slots": false,
+  "spell_failure_mode": "",
+  "slots": {
+   "_dict": [
+    [
+     1,
+     {
+      "_t": "Pool",
+      "current": 2,
+      "max": 3
+     }
+    ]
+   ]
+  },
+  "resources": {
+   "_dict": [
+    [
+     "ki",
+     {
+      "_t": "Pool",
+      "current": 1,
+      "max": 2
+     }
+    ]
+   ]
+  },
+  "charges": [
+   {
+    "_t": "Charge",
+    "name": "Wand",
+    "kind": "item",
+    "pool": {
+     "_t": "Pool",
+     "current": 2,
+     "max": 3
+    },
+    "restore_on_long_rest": true
+   }
+  ],
+  "comfort_current": 0,
+  "comfort_bonus": 0,
+  "attention": 0,
+  "attention_course": 0,
+  "drives": [
+   {
+    "_t": "Drive",
+    "did": "d1",
+    "name": "Drive",
+    "level": 1,
+    "text": "text",
+    "level_notes": {
+     "_dict": []
+    },
+    "principle": "honour",
+    "dtype": "",
+    "quest": "",
+    "quest_state": "",
+    "comfort_received": false
+   }
+  ],
+  "quests": [
+   {
+    "_t": "Quest",
+    "qid": "q1",
+    "name": "Quest",
+    "text": "text",
+    "giver": "somebody",
+    "done": false
+   }
+  ],
+  "stories": [
+   {
+    "_t": "Story",
+    "stid": "st1",
+    "name": "Story",
+    "text": "text"
+   }
+  ],
+  "courts": [
+   {
+    "_t": "Court",
+    "cid": "c1",
+    "name": "Court",
+    "level": 1,
+    "tier": 1,
+    "note": ""
+   }
+  ],
+  "quirks": [
+   {
+    "_t": "Quirk",
+    "kid": "k1",
+    "name": "Quirk",
+    "seedling": "seed",
+    "court": "",
+    "focus": "",
+    "story": "",
+    "text": "text",
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "ac",
+      "value": 1,
+      "btype": "deflection",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "burned": false,
+    "triggers": [
+     {
+      "_t": "Trigger",
+      "tid": "t1",
+      "event": "round_start",
+      "text": "a note",
+      "action": "remind",
+      "target": "",
+      "amount": 0,
+      "params": {
+       "_dict": []
+      }
+     }
+    ],
+    "rerolls": [
+     {
+      "_t": "Reroll",
+      "rrid": "rr1",
+      "name": "Luck",
+      "charges_max": 1,
+      "charges_current": 1,
+      "recharge": "long_rest"
+     }
+    ],
+    "held_by": "",
+    "held_kept": true,
+    "source": ""
+   }
+  ],
+  "lenses": [
+   {
+    "_t": "Lens",
+    "lid": "l1",
+    "name": "Lens",
+    "value": 1,
+    "max": 3,
+    "text": "text"
+   }
+  ],
+  "templates": [
+   {
+    "_t": "Template",
+    "tid": "tp1",
+    "name": "Big",
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "ac",
+      "value": 1,
+      "btype": "deflection",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "hit_dice": [
+     8
+    ],
+    "feats": [],
+    "pools": [],
+    "statuses": [],
+    "text": "text"
+   }
+  ],
+  "base_points_tenths": 0,
+  "pain": [
+   {
+    "_t": "PainEntry",
+    "amount": 1,
+    "source": "fall",
+    "permanent": false
+   }
+  ],
+  "pain_profile": {
+   "_t": "PainProfile",
+   "cap": 6,
+   "ignores_pain": false,
+   "no_penalty": false,
+   "damage_per_pain": 5,
+   "penalty_per_pain": 1
+  },
+  "trauma": 0,
+  "overload": 0,
+  "absorbers": [],
+  "statuses": [
+   {
+    "_t": "Status",
+    "name": "Haste",
+    "sid": "haste",
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "ac",
+      "value": 1,
+      "btype": "deflection",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "one_shot": [
+     {
+      "_t": "OneShot",
+      "resource": "hp",
+      "amount": 1,
+      "dice": ""
+     }
+    ],
+    "per_tick_hp": 0,
+    "per_tick_dice": "",
+    "dot_type": "untyped",
+    "duration": "rounds",
+    "remaining": 3,
+    "charges": {
+     "_t": "Pool",
+     "current": 1,
+     "max": 2
+    },
+    "temp_hp_stacks": false,
+    "ignores_iterative": false,
+    "lowers_balance_cap": false,
+    "temp_hp_left": 0,
+    "active": true,
+    "source": "",
+    "condition_tag": "none",
+    "source_ref": "",
+    "full_ticks": 0,
+    "charge_source": "own",
+    "charge_per_round": 0,
+    "per_tick_restore": {
+     "_dict": []
+    },
+    "cooldown_rounds": 0,
+    "cooldown_current": 0,
+    "hidden": false,
+    "favorite": false,
+    "note": "",
+    "stacks": 0,
+    "triggers": [
+     {
+      "_t": "Trigger",
+      "tid": "t1",
+      "event": "round_start",
+      "text": "a note",
+      "action": "remind",
+      "target": "",
+      "amount": 0,
+      "params": {
+       "_dict": []
+      }
+     }
+    ],
+    "rerolls": [
+     {
+      "_t": "Reroll",
+      "rrid": "rr1",
+      "name": "Luck",
+      "charges_max": 1,
+      "charges_current": 1,
+      "recharge": "long_rest"
+     }
+    ],
+    "pools": [
+     {
+      "_t": "PoolGrant",
+      "pid": "g1",
+      "name": "Grace",
+      "max": 3,
+      "start": 3,
+      "restore": "long_rest",
+      "where": "",
+      "order": 0,
+      "icon": "",
+      "remind": false,
+      "actions": [
+       {
+        "_t": "PoolAction",
+        "aid": "a1",
+        "name": "Turn",
+        "back_name": "Back",
+        "kind": "convert",
+        "amount": 1,
+        "source": "",
+        "target": "mana",
+        "ratio": 1,
+        "both_ways": false,
+        "cost_actions": 0
+       }
+      ]
+     }
+    ],
+    "natural_attacks": [
+     {
+      "_t": "NaturalAttack",
+      "nid": "n1",
+      "name": "Claw",
+      "dice": "1d4",
+      "damage_type": "slashing",
+      "extra": "",
+      "extra_type": "",
+      "stat": "",
+      "crit_range": 20,
+      "crit_mult": 2,
+      "attack_kind": "",
+      "damage_stat": "",
+      "damage_mult": null,
+      "keen": false,
+      "finesse": false,
+      "iterative_step": null,
+      "cost_reactions": 0,
+      "cost_actions": 0
+     }
+    ],
+    "held_by": "",
+    "held_kept": true,
+    "tags": [],
+    "refresh_on_reuse": false,
+    "kind": "",
+    "escape_dc": "",
+    "aftermath": "",
+    "aftermath_ask": false,
+    "own_source": "",
+    "rounds_lasted": 1,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
+    "duration_text": "",
+    "nominal_rounds": 0,
+    "keep_on_long_rest": false,
+    "source_kind": ""
+   }
+  ],
+  "injuries": [
+   {
+    "_t": "Injury",
+    "name": "Arm",
+    "severity": "light",
+    "heal_rating": 1,
+    "permanent": false,
+    "charges": {
+     "_t": "Pool",
+     "current": 1,
+     "max": 1
+    },
+    "jid": "j1",
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "ac",
+      "value": 1,
+      "btype": "deflection",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "triggers": [
+     {
+      "_t": "Trigger",
+      "tid": "t1",
+      "event": "round_start",
+      "text": "a note",
+      "action": "remind",
+      "target": "",
+      "amount": 0,
+      "params": {
+       "_dict": []
+      }
+     }
+    ],
+    "rerolls": [
+     {
+      "_t": "Reroll",
+      "rrid": "rr1",
+      "name": "Luck",
+      "charges_max": 1,
+      "charges_current": 1,
+      "recharge": "long_rest"
+     }
+    ]
+   }
+  ],
+  "injury_counter": 1,
+  "negative_state": null,
+  "traits": {
+   "_t": "NegativeTraits",
+   "diehard": true,
+   "diehard_hp_loss": 1,
+   "auto_stabilize": false
+  },
+  "in_combat": true,
+  "morale_scale": 0,
+  "combat_morale_peak": 0,
+  "items": [
+   {
+    "_t": "Item",
+    "iid": "unarmed",
+    "name": "\u0420\u0443\u043a\u043e\u043f\u0430\u0448\u043d\u044b\u0439 \u0431\u043e\u0439",
+    "kind": "weapon",
+    "equipped": false,
+    "in_hands": false,
+    "hands": 1,
+    "hand": "",
+    "carried": true,
+    "armor": 0,
+    "shield": 0,
+    "shield_type": "",
+    "natural": 0,
+    "max_dex": null,
+    "skill_penalty": 0,
+    "armor_type": "",
+    "touch_bonus": 0,
+    "spell_penalty_mana": 0,
+    "spell_failure_pct": 0,
+    "speed_penalty_ft": 0,
+    "durable": null,
+    "condition_tag": "none",
+    "weight_l": 0,
+    "quantity": 1,
+    "consumable": false,
+    "on_use_status": "",
+    "on_use": [],
+    "aftermath": "",
+    "aftermath_ask": false,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
+    "usage": null,
+    "effects_off": [],
+    "effects_on": [],
+    "activated": false,
+    "activation_day": 0,
+    "activation_decade": 0,
+    "active_until": "",
+    "groups": [
+     "contact"
+    ],
+    "wkind": "unarmed_combat",
+    "icon": "fist",
+    "required_level": 4,
+    "qualification": "\u041e\u043f\u044b\u0442\u043d\u044b\u0439",
+    "qualification_n": 0,
+    "qualified": false,
+    "qualification_bought": 0,
+    "qualification_abilities": [],
+    "finesse": true,
+    "price_sp": 0,
+    "damage_small": "1d2",
+    "damage_medium": "1d3",
+    "crit_range": 20,
+    "crit_mult": 2,
+    "keen": false,
+    "range_ft": 0,
+    "dmg_type": "B",
+    "damage_parts": [],
+    "durability": 0,
+    "hp": 0,
+    "masterwork": false,
+    "enchant": 0,
+    "hp_current": null,
+    "destroyed": false,
+    "damage_small2": "",
+    "damage_medium2": "",
+    "double": false,
+    "no_parry": false,
+    "damage_text": "",
+    "variable": [],
+    "attack_kind": "melee",
+    "slot": "",
+    "ilvl": null,
+    "base_slot_cost": 1,
+    "base_buff": false,
+    "source": "",
+    "tags": [],
+    "triggers": [],
+    "rerolls": [],
+    "pools": [],
+    "natural_attacks": [],
+    "brand": "",
+    "pouch": false,
+    "text": "",
+    "requirements": "",
+    "requirements_met": false,
+    "worn_slot": "",
+    "delete_when_empty": false,
+    "attack_stat": "",
+    "damage_stat": null,
+    "damage_mult": null
+   },
+   {
+    "_t": "Item",
+    "iid": "sword",
+    "name": "Sword",
+    "kind": "weapon",
+    "equipped": true,
+    "in_hands": true,
+    "hands": 1,
+    "hand": "right",
+    "carried": true,
+    "armor": 0,
+    "shield": 0,
+    "shield_type": "",
+    "natural": 0,
+    "max_dex": null,
+    "skill_penalty": 0,
+    "armor_type": "",
+    "touch_bonus": 0,
+    "spell_penalty_mana": 0,
+    "spell_failure_pct": 0,
+    "speed_penalty_ft": 0,
+    "durable": null,
+    "condition_tag": "none",
+    "weight_l": 1.0,
+    "quantity": 1,
+    "consumable": false,
+    "on_use_status": "",
+    "on_use": [
+     {
+      "_t": "OneShot",
+      "resource": "hp",
+      "amount": 1,
+      "dice": ""
+     }
+    ],
+    "aftermath": "",
+    "aftermath_ask": false,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
+    "usage": {
+     "_t": "Usage",
+     "charges_max": 3,
+     "charges_current": 3,
+     "recharge": "long_rest",
+     "cooldown_rounds": 0,
+     "cooldown_current": 0
+    },
+    "effects_off": [],
+    "effects_on": [
+     {
+      "_t": "Effect",
+      "target": "ac",
+      "value": 1,
+      "btype": "deflection",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "activated": false,
+    "activation_day": 0,
+    "activation_decade": 0,
+    "active_until": "",
+    "groups": [
+     "basic_simple"
+    ],
+    "wkind": "",
+    "icon": "",
+    "required_level": 0,
+    "qualification": "",
+    "qualification_n": 0,
+    "qualified": false,
+    "qualification_bought": 0,
+    "qualification_abilities": [
+     {
+      "_t": "QualificationAbility",
+      "aid": "qa1",
+      "text": "text",
+      "effects": [
+       {
+        "_t": "Effect",
+        "target": "ac",
+        "value": 1,
+        "btype": "deflection",
+        "weapon": null,
+        "value_source": null,
+        "dice": "",
+        "note": "",
+        "stat_mod": null,
+        "multiplier": 1,
+        "block_type": "",
+        "block_scope": [],
+        "block_stats": [],
+        "block_actions": [],
+        "block_resources": [],
+        "when_iterative": "",
+        "stacks": false,
+        "cells": [],
+        "condition": "",
+        "situational": "",
+        "scope": ""
+       }
+      ],
+      "level": 1
+     }
+    ],
+    "finesse": false,
+    "price_sp": 0,
+    "damage_small": "1d6",
+    "damage_medium": "1d8",
+    "crit_range": 19,
+    "crit_mult": 2,
+    "keen": false,
+    "range_ft": 0,
+    "dmg_type": "S",
+    "damage_parts": [
+     {
+      "_t": "SpellDamage",
+      "dice_count": "1",
+      "die_size": 6,
+      "flat": "0",
+      "damage_type": "fire",
+      "area": "single",
+      "range": "",
+      "save": "none",
+      "save_effect": "",
+      "dice_per": 0,
+      "per_levels": 1,
+      "dice_cap": 0
+     }
+    ],
+    "durability": 0,
+    "hp": 0,
+    "masterwork": false,
+    "enchant": 0,
+    "hp_current": null,
+    "destroyed": false,
+    "damage_small2": "",
+    "damage_medium2": "",
+    "double": false,
+    "no_parry": false,
+    "damage_text": "",
+    "variable": [],
+    "attack_kind": "melee",
+    "slot": "",
+    "ilvl": null,
+    "base_slot_cost": 1,
+    "base_buff": false,
+    "source": "",
+    "tags": [],
+    "triggers": [
+     {
+      "_t": "Trigger",
+      "tid": "t1",
+      "event": "round_start",
+      "text": "a note",
+      "action": "remind",
+      "target": "",
+      "amount": 0,
+      "params": {
+       "_dict": []
+      }
+     }
+    ],
+    "rerolls": [
+     {
+      "_t": "Reroll",
+      "rrid": "rr1",
+      "name": "Luck",
+      "charges_max": 1,
+      "charges_current": 1,
+      "recharge": "long_rest"
+     }
+    ],
+    "pools": [
+     {
+      "_t": "PoolGrant",
+      "pid": "g1",
+      "name": "Grace",
+      "max": 3,
+      "start": 3,
+      "restore": "long_rest",
+      "where": "",
+      "order": 0,
+      "icon": "",
+      "remind": false,
+      "actions": [
+       {
+        "_t": "PoolAction",
+        "aid": "a1",
+        "name": "Turn",
+        "back_name": "Back",
+        "kind": "convert",
+        "amount": 1,
+        "source": "",
+        "target": "mana",
+        "ratio": 1,
+        "both_ways": false,
+        "cost_actions": 0
+       }
+      ]
+     }
+    ],
+    "natural_attacks": [
+     {
+      "_t": "NaturalAttack",
+      "nid": "n1",
+      "name": "Claw",
+      "dice": "1d4",
+      "damage_type": "slashing",
+      "extra": "",
+      "extra_type": "",
+      "stat": "",
+      "crit_range": 20,
+      "crit_mult": 2,
+      "attack_kind": "",
+      "damage_stat": "",
+      "damage_mult": null,
+      "keen": false,
+      "finesse": false,
+      "iterative_step": null,
+      "cost_reactions": 0,
+      "cost_actions": 0
+     }
+    ],
+    "brand": "",
+    "pouch": false,
+    "text": "",
+    "requirements": "",
+    "requirements_met": false,
+    "worn_slot": "",
+    "delete_when_empty": false,
+    "attack_stat": "",
+    "damage_stat": null,
+    "damage_mult": null
+   },
+   {
+    "_t": "Item",
+    "iid": "armor",
+    "name": "Chain shirt",
+    "kind": "armor",
+    "equipped": true,
+    "in_hands": false,
+    "hands": 0,
+    "hand": "",
+    "carried": true,
+    "armor": 4,
+    "shield": 0,
+    "shield_type": "",
+    "natural": 0,
+    "max_dex": 4,
+    "skill_penalty": 0,
+    "armor_type": "",
+    "touch_bonus": 0,
+    "spell_penalty_mana": 0,
+    "spell_failure_pct": 0,
+    "speed_penalty_ft": 0,
+    "durable": null,
+    "condition_tag": "none",
+    "weight_l": 5.0,
+    "quantity": 1,
+    "consumable": false,
+    "on_use_status": "",
+    "on_use": [],
+    "aftermath": "",
+    "aftermath_ask": false,
+    "aftermath_rule": "",
+    "aftermath_n": 0,
+    "usage": null,
+    "effects_off": [],
+    "effects_on": [],
+    "activated": false,
+    "activation_day": 0,
+    "activation_decade": 0,
+    "active_until": "",
+    "groups": [],
+    "wkind": "",
+    "icon": "",
+    "required_level": 0,
+    "qualification": "",
+    "qualification_n": 0,
+    "qualified": false,
+    "qualification_bought": 0,
+    "qualification_abilities": [],
+    "finesse": false,
+    "price_sp": 0,
+    "damage_small": "",
+    "damage_medium": "",
+    "crit_range": 20,
+    "crit_mult": 2,
+    "keen": false,
+    "range_ft": 0,
+    "dmg_type": "",
+    "damage_parts": [],
+    "durability": 0,
+    "hp": 0,
+    "masterwork": false,
+    "enchant": 0,
+    "hp_current": null,
+    "destroyed": false,
+    "damage_small2": "",
+    "damage_medium2": "",
+    "double": false,
+    "no_parry": false,
+    "damage_text": "",
+    "variable": [],
+    "attack_kind": "melee",
+    "slot": "",
+    "ilvl": null,
+    "base_slot_cost": 1,
+    "base_buff": false,
+    "source": "",
+    "tags": [],
+    "triggers": [],
+    "rerolls": [],
+    "pools": [],
+    "natural_attacks": [],
+    "brand": "",
+    "pouch": false,
+    "text": "",
+    "requirements": "",
+    "requirements_met": false,
+    "worn_slot": "",
+    "delete_when_empty": false,
+    "attack_stat": "",
+    "damage_stat": null,
+    "damage_mult": null
+   }
+  ],
+  "weapons": [
+   {
+    "_t": "WeaponEntry",
+    "weapon": {
+     "_t": "Weapon",
+     "name": "own_style",
+     "scale": 1,
+     "difficulty": 1,
+     "grades": 0,
+     "basics": false,
+     "parents": [],
+     "required_level": 0,
+     "basic": false
+    },
+    "title": "Own style",
+    "picks": [
+     {
+      "_t": "Pick",
+      "slot": 1,
+      "bonus": "hit",
+      "used": 0
+     }
+    ],
+    "style": true,
+    "maneuvers": [
+     {
+      "_t": "Maneuver",
+      "mid": "wm1",
+      "name": "Sweep",
+      "description": "",
+      "required_tags": [
+       "basic_simple"
+      ],
+      "tag_mode": "any",
+      "to_hit": 0,
+      "damage": 0,
+      "effects": [],
+      "cost_actions": 0,
+      "cost_balance": 0,
+      "cost_spirit": 0,
+      "cost_reactions": 0,
+      "required_feat": "",
+      "condition_tag": "none",
+      "favorite": false,
+      "source": "",
+      "notes": "",
+      "extra": {
+       "_dict": []
+      },
+      "usage": null,
+      "required_group": "",
+      "required_level": 0,
+      "counts_attack": null
+     }
+    ],
+    "stances": [
+     {
+      "_t": "GroupStance",
+      "fid": "gs1",
+      "title": "Guard",
+      "text": "text",
+      "effects": [
+       {
+        "_t": "Effect",
+        "target": "ac",
+        "value": 1,
+        "btype": "deflection",
+        "weapon": null,
+        "value_source": null,
+        "dice": "",
+        "note": "",
+        "stat_mod": null,
+        "multiplier": 1,
+        "block_type": "",
+        "block_scope": [],
+        "block_stats": [],
+        "block_actions": [],
+        "block_resources": [],
+        "when_iterative": "",
+        "stacks": false,
+        "cells": [],
+        "condition": "",
+        "situational": "",
+        "scope": ""
+       }
+      ]
+     }
+    ],
+    "pools": [
+     {
+      "_t": "PoolGrant",
+      "pid": "g1",
+      "name": "Grace",
+      "max": 3,
+      "start": 3,
+      "restore": "long_rest",
+      "where": "",
+      "order": 0,
+      "icon": "",
+      "remind": false,
+      "actions": [
+       {
+        "_t": "PoolAction",
+        "aid": "a1",
+        "name": "Turn",
+        "back_name": "Back",
+        "kind": "convert",
+        "amount": 1,
+        "source": "",
+        "target": "mana",
+        "ratio": 1,
+        "both_ways": false,
+        "cost_actions": 0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "skills": [
+   {
+    "_t": "Skill",
+    "name": "perception",
+    "stat": "wis",
+    "tier": "normal",
+    "ranks": 0,
+    "armor_penalty_applies": false,
+    "template": "perception",
+    "sub": ""
+   },
+   {
+    "_t": "Skill",
+    "name": "search",
+    "stat": "int",
+    "tier": "normal",
+    "ranks": 0,
+    "armor_penalty_applies": false,
+    "template": "search",
+    "sub": ""
+   },
+   {
+    "_t": "Skill",
+    "name": "Lore",
+    "stat": "int",
+    "tier": "advanced",
+    "ranks": 2,
+    "armor_penalty_applies": false,
+    "template": "",
+    "sub": ""
+   }
+  ],
+  "feats": [
+   {
+    "_t": "Feat",
+    "fid": "f1",
+    "title": "Toughness",
+    "flags": [],
+    "source": "training",
+    "cost": 10,
+    "condition_tag": "none",
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "ac",
+      "value": 1,
+      "btype": "deflection",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "triggers": [
+     {
+      "_t": "Trigger",
+      "tid": "t1",
+      "event": "round_start",
+      "text": "a note",
+      "action": "remind",
+      "target": "",
+      "amount": 0,
+      "params": {
+       "_dict": []
+      }
+     }
+    ],
+    "rerolls": [
+     {
+      "_t": "Reroll",
+      "rrid": "rr1",
+      "name": "Luck",
+      "charges_max": 1,
+      "charges_current": 1,
+      "recharge": "long_rest"
+     }
+    ],
+    "pools": [
+     {
+      "_t": "PoolGrant",
+      "pid": "g1",
+      "name": "Grace",
+      "max": 3,
+      "start": 3,
+      "restore": "long_rest",
+      "where": "",
+      "order": 0,
+      "icon": "",
+      "remind": false,
+      "actions": [
+       {
+        "_t": "PoolAction",
+        "aid": "a1",
+        "name": "Turn",
+        "back_name": "Back",
+        "kind": "convert",
+        "amount": 1,
+        "source": "",
+        "target": "mana",
+        "ratio": 1,
+        "both_ways": false,
+        "cost_actions": 0
+       }
+      ]
+     }
+    ],
+    "natural_attacks": [
+     {
+      "_t": "NaturalAttack",
+      "nid": "n1",
+      "name": "Claw",
+      "dice": "1d4",
+      "damage_type": "slashing",
+      "extra": "",
+      "extra_type": "",
+      "stat": "",
+      "crit_range": 20,
+      "crit_mult": 2,
+      "attack_kind": "",
+      "damage_stat": "",
+      "damage_mult": null,
+      "keen": false,
+      "finesse": false,
+      "iterative_step": null,
+      "cost_reactions": 0,
+      "cost_actions": 0
+     }
+    ],
+    "held_by": "",
+    "held_kept": true,
+    "text": "",
+    "needs": "",
+    "usage": {
+     "_t": "Usage",
+     "charges_max": 3,
+     "charges_current": 3,
+     "recharge": "long_rest",
+     "cooldown_rounds": 0,
+     "cooldown_current": 0
+    },
+    "granted_maneuvers": [],
+    "is_stance": false,
+    "cost_reactions": 0,
+    "brought": [],
+    "type_tags": [],
+    "group": "",
+    "pick": "",
+    "min_level": 0,
+    "class_level": 0,
+    "numbers": [
+     {
+      "_t": "ClassNumber",
+      "nid": "cn1",
+      "name": "Number",
+      "formula": "level",
+      "note": ""
+     }
+    ],
+    "excludes": [],
+    "option": "",
+    "choice_kind": "",
+    "choice": "",
+    "choice_tier": "",
+    "actives": [
+     {
+      "_t": "ClassActive",
+      "aid": "act1",
+      "name": "Rage",
+      "text": "text",
+      "spend": "",
+      "drop_status": "",
+      "set_overload": -1,
+      "add_status": "",
+      "hover": [],
+      "min_overload": "",
+      "ask": "",
+      "ask_adds": "",
+      "ask_formula": ""
+     }
+    ],
+    "metamagic": {
+     "_t": "Metamagic",
+     "name": "Empower",
+     "circle_up": 2,
+     "circle_up_max": 0,
+     "effect": "damage",
+     "damage_percent": 150,
+     "damage_max": false
+    }
+   },
+   {
+    "_t": "Feat",
+    "fid": "own_style.gs1",
+    "title": "Guard",
+    "flags": [],
+    "source": "group:own_style",
+    "cost": 0,
+    "condition_tag": "none",
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "ac",
+      "value": 1,
+      "btype": "deflection",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "triggers": [],
+    "rerolls": [],
+    "pools": [],
+    "natural_attacks": [],
+    "held_by": "",
+    "held_kept": true,
+    "text": "text",
+    "needs": "",
+    "usage": null,
+    "granted_maneuvers": [],
+    "is_stance": true,
+    "cost_reactions": 0,
+    "brought": [],
+    "type_tags": [],
+    "group": "",
+    "pick": "",
+    "min_level": 0,
+    "class_level": 0,
+    "numbers": [],
+    "excludes": [],
+    "option": "",
+    "choice_kind": "",
+    "choice": "",
+    "choice_tier": "",
+    "actives": [],
+    "metamagic": null
+   }
+  ],
+  "attacks": [
+   {
+    "_t": "AttackRecord",
+    "rid": "a1",
+    "item": "sword",
+    "group": "basic_simple",
+    "grip": "one",
+    "stat": "str",
+    "primary": true,
+    "twf": false,
+    "twf_off": "",
+    "main_hand": "",
+    "usage": {
+     "_t": "Usage",
+     "charges_max": 3,
+     "charges_current": 3,
+     "recharge": "long_rest",
+     "cooldown_rounds": 0,
+     "cooldown_current": 0
+    },
+    "iterative_step": null,
+    "cost_reactions": 0,
+    "cost_actions": 0,
+    "kind": "melee",
+    "damage_stat": null,
+    "damage_mult": null
+   }
+  ],
+  "maneuvers": [
+   {
+    "_t": "Maneuver",
+    "mid": "m1",
+    "name": "Trip",
+    "description": "",
+    "required_tags": [],
+    "tag_mode": "any",
+    "to_hit": 1,
+    "damage": 0,
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "ac",
+      "value": 1,
+      "btype": "deflection",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "cost_actions": 0,
+    "cost_balance": 0,
+    "cost_spirit": 0,
+    "cost_reactions": 0,
+    "required_feat": "",
+    "condition_tag": "none",
+    "favorite": false,
+    "source": "",
+    "notes": "",
+    "extra": {
+     "_dict": []
+    },
+    "usage": {
+     "_t": "Usage",
+     "charges_max": 3,
+     "charges_current": 3,
+     "recharge": "long_rest",
+     "cooldown_rounds": 0,
+     "cooldown_current": 0
+    },
+    "required_group": "",
+    "required_level": 0,
+    "counts_attack": true
+   },
+   {
+    "_t": "Maneuver",
+    "mid": "own_style.wm1",
+    "name": "Sweep",
+    "description": "",
+    "required_tags": [
+     "own_style",
+     "basic_simple"
+    ],
+    "tag_mode": "any",
+    "to_hit": 0,
+    "damage": 0,
+    "effects": [],
+    "cost_actions": 0,
+    "cost_balance": 0,
+    "cost_spirit": 0,
+    "cost_reactions": 0,
+    "required_feat": "",
+    "condition_tag": "none",
+    "favorite": false,
+    "source": "group:own_style",
+    "notes": "",
+    "extra": {
+     "_dict": []
+    },
+    "usage": null,
+    "required_group": "own_style",
+    "required_level": 0,
+    "counts_attack": null
+   }
+  ],
+  "pools": [
+   {
+    "_t": "ResourcePool",
+    "pid": "own",
+    "name": "Own",
+    "max": 3,
+    "current": 2,
+    "restore": "long_rest",
+    "source": "",
+    "where": "resources",
+    "order": 0,
+    "icon": "",
+    "remind": false,
+    "actions": [
+     {
+      "_t": "PoolAction",
+      "aid": "a1",
+      "name": "Turn",
+      "back_name": "Back",
+      "kind": "convert",
+      "amount": 1,
+      "source": "",
+      "target": "mana",
+      "ratio": 1,
+      "both_ways": false,
+      "cost_actions": 0
+     }
+    ]
+   },
+   {
+    "_t": "ResourcePool",
+    "pid": "g1",
+    "name": "Grace",
+    "max": 3,
+    "current": 3,
+    "restore": "long_rest",
+    "source": "item:sword:g1",
+    "where": "",
+    "order": 0,
+    "icon": "",
+    "remind": false,
+    "actions": [
+     {
+      "_t": "PoolAction",
+      "aid": "a1",
+      "name": "Turn",
+      "back_name": "Back",
+      "kind": "convert",
+      "amount": 1,
+      "source": "",
+      "target": "mana",
+      "ratio": 1,
+      "both_ways": false,
+      "cost_actions": 0
+     }
+    ]
+   },
+   {
+    "_t": "ResourcePool",
+    "pid": "g1_2",
+    "name": "Grace",
+    "max": 3,
+    "current": 3,
+    "restore": "long_rest",
+    "source": "feat:f1:g1",
+    "where": "",
+    "order": 0,
+    "icon": "",
+    "remind": false,
+    "actions": [
+     {
+      "_t": "PoolAction",
+      "aid": "a1",
+      "name": "Turn",
+      "back_name": "Back",
+      "kind": "convert",
+      "amount": 1,
+      "source": "",
+      "target": "mana",
+      "ratio": 1,
+      "both_ways": false,
+      "cost_actions": 0
+     }
+    ]
+   },
+   {
+    "_t": "ResourcePool",
+    "pid": "g1_3",
+    "name": "Grace",
+    "max": 3,
+    "current": 3,
+    "restore": "long_rest",
+    "source": "status:haste:g1",
+    "where": "",
+    "order": 0,
+    "icon": "",
+    "remind": false,
+    "actions": [
+     {
+      "_t": "PoolAction",
+      "aid": "a1",
+      "name": "Turn",
+      "back_name": "Back",
+      "kind": "convert",
+      "amount": 1,
+      "source": "",
+      "target": "mana",
+      "ratio": 1,
+      "both_ways": false,
+      "cost_actions": 0
+     }
+    ]
+   },
+   {
+    "_t": "ResourcePool",
+    "pid": "g1_4",
+    "name": "Grace",
+    "max": 3,
+    "current": 3,
+    "restore": "long_rest",
+    "source": "group:own_style:g1",
+    "where": "",
+    "order": 0,
+    "icon": "",
+    "remind": false,
+    "actions": [
+     {
+      "_t": "PoolAction",
+      "aid": "a1",
+      "name": "Turn",
+      "back_name": "Back",
+      "kind": "convert",
+      "amount": 1,
+      "source": "",
+      "target": "mana",
+      "ratio": 1,
+      "both_ways": false,
+      "cost_actions": 0
+     }
+    ]
+   },
+   {
+    "_t": "ResourcePool",
+    "pid": "g1_5",
+    "name": "Grace",
+    "max": 3,
+    "current": 3,
+    "restore": "long_rest",
+    "source": "spell:sp1:g1",
+    "where": "",
+    "order": 0,
+    "icon": "",
+    "remind": false,
+    "actions": [
+     {
+      "_t": "PoolAction",
+      "aid": "a1",
+      "name": "Turn",
+      "back_name": "Back",
+      "kind": "convert",
+      "amount": 1,
+      "source": "",
+      "target": "mana",
+      "ratio": 1,
+      "both_ways": false,
+      "cost_actions": 0
+     }
+    ]
+   }
+  ],
+  "counters": [
+   {
+    "_t": "OwnCounter",
+    "cid": "o1",
+    "name": "Arrows",
+    "value": 5,
+    "max": 20
+   }
+  ],
+  "rules_settings": {
+   "_t": "RulesSettings",
+   "ignore_pain": false,
+   "ignore_negative_morale": false,
+   "speed_multiplier": 1,
+   "rest_regen_multiplier": 1,
+   "rest_regen_bonus": 0,
+   "hp_regen_per_tick": 0,
+   "overload_enabled": true,
+   "log_limit": 0,
+   "iterative_step": -5,
+   "ranged_attack_stat": "dex",
+   "ranged_damage_stat": "none",
+   "ranged_damage_mult": 1,
+   "thrown_attack_stat": "dex",
+   "thrown_damage_stat": "str",
+   "thrown_damage_mult": 1,
+   "damage_order": [
+    "percent",
+    "flat",
+    "modifier"
+   ],
+   "constants": {
+    "_dict": []
+   }
+  },
+  "char_settings": {
+   "_dict": []
+  },
+  "balance_cap_hits": 0,
+  "balance_cap_start": 4,
+  "ov": 0,
+  "languages": [
+   {
+    "_t": "Language",
+    "lid": "lang1",
+    "name": "Common",
+    "native": true
+   }
+  ],
+  "reactions": 1,
+  "reactions_current": null,
+  "actions_current": null,
+  "seeds": [
+   {
+    "_t": "Seed",
+    "sid": "s1",
+    "name": "Seed",
+    "sprouted": false
+   }
+  ],
+  "spells": [
+   {
+    "_t": "Spell",
+    "spid": "sp1",
+    "name": "Ray",
+    "circle": 1,
+    "source": "training",
+    "cost": 0,
+    "upgrades": [
+     {
+      "_t": "SpellUpgrade",
+      "name": "up",
+      "slots": 1,
+      "metamagic": 0
+     }
+    ],
+    "damage": [
+     {
+      "_t": "SpellDamage",
+      "dice_count": "1",
+      "die_size": 6,
+      "flat": "0",
+      "damage_type": "fire",
+      "area": "single",
+      "range": "",
+      "save": "none",
+      "save_effect": "",
+      "dice_per": 0,
+      "per_levels": 1,
+      "dice_cap": 0
+     }
+    ],
+    "cost_actions": 0,
+    "classes": [],
+    "text": "",
+    "school": "",
+    "casting_time": "",
+    "components": "",
+    "range": "",
+    "target": "",
+    "area": "",
+    "duration": "",
+    "save": "",
+    "sr": "",
+    "book": "",
+    "levels": "",
+    "mana_cost": null,
+    "status_block": [
+     {
+      "_t": "SpellStatus",
+      "name": "Glow",
+      "text": "text",
+      "kind": "buff",
+      "rounds": "1",
+      "escape_dc": "",
+      "status": "",
+      "keep_on_long_rest": false
+     }
+    ],
+    "use_cost": "charges",
+    "usage": {
+     "_t": "Usage",
+     "charges_max": 3,
+     "charges_current": 3,
+     "recharge": "long_rest",
+     "cooldown_rounds": 0,
+     "cooldown_current": 0
+    },
+    "pools": [
+     {
+      "_t": "PoolGrant",
+      "pid": "g1",
+      "name": "Grace",
+      "max": 3,
+      "start": 3,
+      "restore": "long_rest",
+      "where": "",
+      "order": 0,
+      "icon": "",
+      "remind": false,
+      "actions": [
+       {
+        "_t": "PoolAction",
+        "aid": "a1",
+        "name": "Turn",
+        "back_name": "Back",
+        "kind": "convert",
+        "amount": 1,
+        "source": "",
+        "target": "mana",
+        "ratio": 1,
+        "both_ways": false,
+        "cost_actions": 0
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "professionalism": 1,
+  "shield_grade": "none",
+  "armor_grade": "none",
+  "training": 2,
+  "base_slots": 3,
+  "size": "medium",
+  "base_speed": 20,
+  "save_base": {
+   "_dict": [
+    [
+     "fort",
+     0
+    ],
+    [
+     "ref",
+     0
+    ],
+    [
+     "will",
+     0
+    ]
+   ]
+  },
+  "save_stats": {
+   "_dict": [
+    [
+     "fort",
+     "con"
+    ],
+    [
+     "ref",
+     "dex"
+    ],
+    [
+     "will",
+     "wis"
+    ]
+   ]
+  },
+  "active_stance": null,
+  "ignore_bag_weight": false,
+  "coins": 12.5,
+  "food_count": 2,
+  "food_weight_l": 0,
+  "log": [
+   {
+    "_t": "LogEntry",
+    "seq": 1,
+    "command": "start_combat",
+    "kind": "combat",
+    "params": {
+     "_dict": []
+    },
+    "result": {
+     "_dict": []
+    },
+    "round": 1,
+    "at": "20251217-193320-000",
+    "names": {
+     "_dict": []
+    }
+   },
+   {
+    "_t": "LogEntry",
+    "seq": 2,
+    "command": "use_attack",
+    "kind": "combat",
+    "params": {
+     "_dict": [
+      [
+       "rid",
+       "a1"
+      ]
+     ]
+    },
+    "result": {
+     "_dict": [
+      [
+       "iterative",
+       0
+      ],
+      [
+       "count",
+       1
+      ]
+     ]
+    },
+    "round": 1,
+    "at": "20251217-193320-000",
+    "names": {
+     "_dict": [
+      [
+       "rid",
+       "Turn"
+      ]
+     ]
+    }
+   },
+   {
+    "_t": "LogEntry",
+    "seq": 3,
+    "command": "tick",
+    "kind": "combat",
+    "params": {
+     "_dict": []
+    },
+    "result": {
+     "_dict": [
+      [
+       "report",
+       {
+        "_dict": [
+         [
+          "steps",
+          3
+         ],
+         [
+          "expired",
+          0
+         ],
+         [
+          "balance_gained",
+          4
+         ],
+         [
+          "regen_blocked",
+          false
+         ],
+         [
+          "dot_damage",
+          0
+         ],
+         [
+          "healed",
+          0
+         ],
+         [
+          "cap_hits",
+          0
+         ],
+         [
+          "acted",
+          1
+         ],
+         [
+          "rolls",
+          0
+         ],
+         [
+          "heal_first",
+          false
+         ]
+        ]
+       }
+      ],
+      [
+       "dice",
+       []
+      ],
+      [
+       "summons_ended",
+       []
+      ]
+     ]
+    },
+    "round": 2,
+    "at": "20251217-193320-000",
+    "names": {
+     "_dict": []
+    }
+   }
+  ],
+  "log_seq": 3,
+  "combat_round": 2,
+  "iterative_count": 0,
+  "class_id": "",
+  "class_info": {
+   "_t": "ClassInfo",
+   "cid": "wizard",
+   "name": "Wizard",
+   "hit_die": 6,
+   "bab_growth": "half",
+   "saves": {
+    "_dict": [
+     [
+      "fort",
+      "poor"
+     ],
+     [
+      "ref",
+      "poor"
+     ],
+     [
+      "will",
+      "good"
+     ]
+    ]
+   },
+   "spellbook": false,
+   "divine": false,
+   "spell_failure_mode": "",
+   "own_professionalism": false,
+   "notes": "",
+   "typed_numbers": false,
+   "professionalism_text": "",
+   "module": "",
+   "spells_known": {
+    "_dict": []
+   },
+   "bab": 0,
+   "fort": 0,
+   "ref": 0,
+   "will": 0,
+   "caster": "",
+   "mana": 0,
+   "cantrip_charge": "",
+   "circle_table": [],
+   "mana_table": [],
+   "progression": "",
+   "progression_name": "",
+   "progression_table": [],
+   "progression_mana": [],
+   "mana_mode": "",
+   "mana_progression": "",
+   "mana_progression_name": ""
+  },
+  "bab_override": null,
+  "save_override": {
+   "_dict": []
+  },
+  "attack_sources": {
+   "_dict": []
+  },
+  "favorites": [],
+  "xp_log": [
+   {
+    "_t": "XpEntry",
+    "xid": "x1",
+    "amount": 100,
+    "note": "quest",
+    "at": "",
+    "entered": null,
+    "kind": "award"
+   }
+  ],
+  "xp_counter": 1,
+  "level_history": [
+   {
+    "_t": "LevelRecord",
+    "lid": "lv1",
+    "level": 1,
+    "experience_total": 0,
+    "hp_roll": 8,
+    "note": "",
+    "at": ""
+   }
+  ],
+  "source_rows": [
+   {
+    "_t": "SourceRow",
+    "sid": "sr1",
+    "number": "ac",
+    "name": "Blessing",
+    "value": 1,
+    "on": true
+   }
+  ],
+  "manual_conditions": [],
+  "trigger_notes": [
+   {
+    "_t": "TriggerNote",
+    "nid": "tn1",
+    "source": "status:haste",
+    "tid": "t1",
+    "event": "round_start",
+    "text": "a note",
+    "action": "remind",
+    "target": "",
+    "amount": 0,
+    "params": {
+     "_dict": []
+    },
+    "handled": false
+   }
+  ],
+  "trigger_counter": 1,
+  "race_id": "",
+  "race_info": "",
+  "race_name": "",
+  "name": "rich",
+  "bp_long_rest_only": 0,
+  "trainings": [
+   {
+    "_t": "TrainingTaken",
+    "tid": "tr1",
+    "name": "Run",
+    "units": 1,
+    "effects": [
+     {
+      "_t": "Effect",
+      "target": "ac",
+      "value": 1,
+      "btype": "deflection",
+      "weapon": null,
+      "value_source": null,
+      "dice": "",
+      "note": "",
+      "stat_mod": null,
+      "multiplier": 1,
+      "block_type": "",
+      "block_scope": [],
+      "block_stats": [],
+      "block_actions": [],
+      "block_resources": [],
+      "when_iterative": "",
+      "stacks": false,
+      "cells": [],
+      "condition": "",
+      "situational": "",
+      "scope": ""
+     }
+    ],
+    "module": "core",
+    "held_by": "",
+    "held_kept": true,
+    "rerolls": []
+   }
+  ],
+  "mechanics": {
+   "_t": "Mechanics",
+   "mid": "",
+   "name": "",
+   "effects": [
+    {
+     "_t": "Effect",
+     "target": "ac",
+     "value": 1,
+     "btype": "deflection",
+     "weapon": null,
+     "value_source": null,
+     "dice": "",
+     "note": "",
+     "stat_mod": null,
+     "multiplier": 1,
+     "block_type": "",
+     "block_scope": [],
+     "block_stats": [],
+     "block_actions": [],
+     "block_resources": [],
+     "when_iterative": "",
+     "stacks": false,
+     "cells": [],
+     "condition": "",
+     "situational": "",
+     "scope": ""
+    }
+   ],
+   "chosen": false
+  },
+  "energy_lost": 0,
+  "creatures": [
+   {
+    "_t": "Creature",
+    "cid": "cr1",
+    "name": "Wolf",
+    "picture": "",
+    "tier": "simple",
+    "origin_kind": "own",
+    "origin": "",
+    "template": "",
+    "module": "",
+    "hp_max": "13",
+    "hp_current": 13,
+    "ac": "14",
+    "ac_cells": {
+     "_dict": []
+    },
+    "touch": "",
+    "flat_footed": "",
+    "saves": {
+     "_dict": []
+    },
+    "cmd": "",
+    "cmb": "",
+    "speeds": {
+     "_dict": []
+    },
+    "attacks": [
+     {
+      "_t": "CreatureAttack",
+      "name": "Bite",
+      "text": "",
+      "kind": "melee",
+      "bonus": "2",
+      "damage": "1d6+1",
+      "from_bab": false
+     }
+    ],
+    "skills": [
+     {
+      "_t": "CreatureSkill",
+      "name": "Perception",
+      "bonus": "5"
+     }
+    ],
+    "defences": [
+     {
+      "_t": "CreatureLine",
+      "name": "DR",
+      "value": "0"
+     }
+    ],
+    "offences": [
+     {
+      "_t": "CreatureLine",
+      "name": "Trip",
+      "value": "3"
+     }
+    ],
+    "feats": [
+     {
+      "_t": "Feat",
+      "fid": "f1",
+      "title": "Toughness",
+      "flags": [],
+      "source": "training",
+      "cost": 10,
+      "condition_tag": "none",
+      "effects": [
+       {
+        "_t": "Effect",
+        "target": "ac",
+        "value": 1,
+        "btype": "deflection",
+        "weapon": null,
+        "value_source": null,
+        "dice": "",
+        "note": "",
+        "stat_mod": null,
+        "multiplier": 1,
+        "block_type": "",
+        "block_scope": [],
+        "block_stats": [],
+        "block_actions": [],
+        "block_resources": [],
+        "when_iterative": "",
+        "stacks": false,
+        "cells": [],
+        "condition": "",
+        "situational": "",
+        "scope": ""
+       }
+      ],
+      "triggers": [
+       {
+        "_t": "Trigger",
+        "tid": "t1",
+        "event": "round_start",
+        "text": "a note",
+        "action": "remind",
+        "target": "",
+        "amount": 0,
+        "params": {
+         "_dict": []
+        }
+       }
+      ],
+      "rerolls": [
+       {
+        "_t": "Reroll",
+        "rrid": "rr1",
+        "name": "Luck",
+        "charges_max": 1,
+        "charges_current": 1,
+        "recharge": "long_rest"
+       }
+      ],
+      "pools": [
+       {
+        "_t": "PoolGrant",
+        "pid": "g1",
+        "name": "Grace",
+        "max": 3,
+        "start": 3,
+        "restore": "long_rest",
+        "where": "",
+        "order": 0,
+        "icon": "",
+        "remind": false,
+        "actions": [
+         {
+          "_t": "PoolAction",
+          "aid": "a1",
+          "name": "Turn",
+          "back_name": "Back",
+          "kind": "convert",
+          "amount": 1,
+          "source": "",
+          "target": "mana",
+          "ratio": 1,
+          "both_ways": false,
+          "cost_actions": 0
+         }
+        ]
+       }
+      ],
+      "natural_attacks": [
+       {
+        "_t": "NaturalAttack",
+        "nid": "n1",
+        "name": "Claw",
+        "dice": "1d4",
+        "damage_type": "slashing",
+        "extra": "",
+        "extra_type": "",
+        "stat": "",
+        "crit_range": 20,
+        "crit_mult": 2,
+        "attack_kind": "",
+        "damage_stat": "",
+        "damage_mult": null,
+        "keen": false,
+        "finesse": false,
+        "iterative_step": null,
+        "cost_reactions": 0,
+        "cost_actions": 0
+       }
+      ],
+      "held_by": "",
+      "held_kept": true,
+      "text": "",
+      "needs": "",
+      "usage": {
+       "_t": "Usage",
+       "charges_max": 3,
+       "charges_current": 3,
+       "recharge": "long_rest",
+       "cooldown_rounds": 0,
+       "cooldown_current": 0
+      },
+      "granted_maneuvers": [],
+      "is_stance": false,
+      "cost_reactions": 0,
+      "brought": [],
+      "type_tags": [],
+      "group": "",
+      "pick": "",
+      "min_level": 0,
+      "class_level": 0,
+      "numbers": [
+       {
+        "_t": "ClassNumber",
+        "nid": "cn1",
+        "name": "Number",
+        "formula": "level",
+        "note": ""
+       }
+      ],
+      "excludes": [],
+      "option": "",
+      "choice_kind": "",
+      "choice": "",
+      "choice_tier": "",
+      "actives": [
+       {
+        "_t": "ClassActive",
+        "aid": "act1",
+        "name": "Rage",
+        "text": "text",
+        "spend": "",
+        "drop_status": "",
+        "set_overload": -1,
+        "add_status": "",
+        "hover": [],
+        "min_overload": "",
+        "ask": "",
+        "ask_adds": "",
+        "ask_formula": ""
+       }
+      ],
+      "metamagic": {
+       "_t": "Metamagic",
+       "name": "Empower",
+       "circle_up": 2,
+       "circle_up_max": 0,
+       "effect": "damage",
+       "damage_percent": 150,
+       "damage_max": false
+      }
+     }
+    ],
+    "statuses": [
+     {
+      "_t": "Status",
+      "name": "Haste",
+      "sid": "haste",
+      "effects": [
+       {
+        "_t": "Effect",
+        "target": "ac",
+        "value": 1,
+        "btype": "deflection",
+        "weapon": null,
+        "value_source": null,
+        "dice": "",
+        "note": "",
+        "stat_mod": null,
+        "multiplier": 1,
+        "block_type": "",
+        "block_scope": [],
+        "block_stats": [],
+        "block_actions": [],
+        "block_resources": [],
+        "when_iterative": "",
+        "stacks": false,
+        "cells": [],
+        "condition": "",
+        "situational": "",
+        "scope": ""
+       }
+      ],
+      "one_shot": [
+       {
+        "_t": "OneShot",
+        "resource": "hp",
+        "amount": 1,
+        "dice": ""
+       }
+      ],
+      "per_tick_hp": 0,
+      "per_tick_dice": "",
+      "dot_type": "untyped",
+      "duration": "rounds",
+      "remaining": 3,
+      "charges": {
+       "_t": "Pool",
+       "current": 1,
+       "max": 2
+      },
+      "temp_hp_stacks": false,
+      "ignores_iterative": false,
+      "lowers_balance_cap": false,
+      "temp_hp_left": 0,
+      "active": true,
+      "source": "",
+      "condition_tag": "none",
+      "source_ref": "",
+      "full_ticks": 0,
+      "charge_source": "own",
+      "charge_per_round": 0,
+      "per_tick_restore": {
+       "_dict": []
+      },
+      "cooldown_rounds": 0,
+      "cooldown_current": 0,
+      "hidden": false,
+      "favorite": false,
+      "note": "",
+      "stacks": 0,
+      "triggers": [
+       {
+        "_t": "Trigger",
+        "tid": "t1",
+        "event": "round_start",
+        "text": "a note",
+        "action": "remind",
+        "target": "",
+        "amount": 0,
+        "params": {
+         "_dict": []
+        }
+       }
+      ],
+      "rerolls": [
+       {
+        "_t": "Reroll",
+        "rrid": "rr1",
+        "name": "Luck",
+        "charges_max": 1,
+        "charges_current": 1,
+        "recharge": "long_rest"
+       }
+      ],
+      "pools": [
+       {
+        "_t": "PoolGrant",
+        "pid": "g1",
+        "name": "Grace",
+        "max": 3,
+        "start": 3,
+        "restore": "long_rest",
+        "where": "",
+        "order": 0,
+        "icon": "",
+        "remind": false,
+        "actions": [
+         {
+          "_t": "PoolAction",
+          "aid": "a1",
+          "name": "Turn",
+          "back_name": "Back",
+          "kind": "convert",
+          "amount": 1,
+          "source": "",
+          "target": "mana",
+          "ratio": 1,
+          "both_ways": false,
+          "cost_actions": 0
+         }
+        ]
+       }
+      ],
+      "natural_attacks": [
+       {
+        "_t": "NaturalAttack",
+        "nid": "n1",
+        "name": "Claw",
+        "dice": "1d4",
+        "damage_type": "slashing",
+        "extra": "",
+        "extra_type": "",
+        "stat": "",
+        "crit_range": 20,
+        "crit_mult": 2,
+        "attack_kind": "",
+        "damage_stat": "",
+        "damage_mult": null,
+        "keen": false,
+        "finesse": false,
+        "iterative_step": null,
+        "cost_reactions": 0,
+        "cost_actions": 0
+       }
+      ],
+      "held_by": "",
+      "held_kept": true,
+      "tags": [],
+      "refresh_on_reuse": false,
+      "kind": "",
+      "escape_dc": "",
+      "aftermath": "",
+      "aftermath_ask": false,
+      "own_source": "",
+      "rounds_lasted": 0,
+      "aftermath_rule": "",
+      "aftermath_n": 0,
+      "duration_text": "",
+      "nominal_rounds": 0,
+      "keep_on_long_rest": false,
+      "source_kind": ""
+     }
+    ],
+    "rounds": 0,
+    "rounds_left": 0,
+    "active": true,
+    "bab": "",
+    "inventory": [
+     {
+      "_t": "Item",
+      "iid": "collar",
+      "name": "Collar",
+      "kind": "",
+      "equipped": false,
+      "in_hands": false,
+      "hands": 0,
+      "hand": "",
+      "carried": true,
+      "armor": 0,
+      "shield": 0,
+      "shield_type": "",
+      "natural": 0,
+      "max_dex": null,
+      "skill_penalty": 0,
+      "armor_type": "",
+      "touch_bonus": 0,
+      "spell_penalty_mana": 0,
+      "spell_failure_pct": 0,
+      "speed_penalty_ft": 0,
+      "durable": null,
+      "condition_tag": "none",
+      "weight_l": 0,
+      "quantity": 1,
+      "consumable": false,
+      "on_use_status": "",
+      "on_use": [],
+      "aftermath": "",
+      "aftermath_ask": false,
+      "aftermath_rule": "",
+      "aftermath_n": 0,
+      "usage": null,
+      "effects_off": [],
+      "effects_on": [],
+      "activated": false,
+      "activation_day": 0,
+      "activation_decade": 0,
+      "active_until": "",
+      "groups": [],
+      "wkind": "",
+      "icon": "",
+      "required_level": 0,
+      "qualification": "",
+      "qualification_n": 0,
+      "qualified": false,
+      "qualification_bought": 0,
+      "qualification_abilities": [],
+      "finesse": false,
+      "price_sp": 0,
+      "damage_small": "",
+      "damage_medium": "",
+      "crit_range": 20,
+      "crit_mult": 2,
+      "keen": false,
+      "range_ft": 0,
+      "dmg_type": "",
+      "damage_parts": [],
+      "durability": 0,
+      "hp": 0,
+      "masterwork": false,
+      "enchant": 0,
+      "hp_current": null,
+      "destroyed": false,
+      "damage_small2": "",
+      "damage_medium2": "",
+      "double": false,
+      "no_parry": false,
+      "damage_text": "",
+      "variable": [],
+      "attack_kind": "melee",
+      "slot": "",
+      "ilvl": null,
+      "base_slot_cost": 1,
+      "base_buff": false,
+      "source": "",
+      "tags": [],
+      "triggers": [],
+      "rerolls": [],
+      "pools": [],
+      "natural_attacks": [],
+      "brand": "",
+      "pouch": false,
+      "text": "",
+      "requirements": "",
+      "requirements_met": false,
+      "worn_slot": "",
+      "delete_when_empty": false,
+      "attack_stat": "",
+      "damage_stat": null,
+      "damage_mult": null
+     }
+    ],
+    "gear": false,
+    "proficiency": "",
+    "notes": ""
+   }
+  ],
+  "creature_counter": 1
+ }
+}

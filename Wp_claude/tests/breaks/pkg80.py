@@ -4,6 +4,7 @@ PA = ("ui/test_p80a.py",)
 EC, AC = "wp/commands/edit_cmds.py", "wp/commands/attack_cmds.py"
 MV, CC = "wp/model/maneuver_view.py", "wp/commands/combat_cmds.py"
 LD, RD = "wp/app/lite_data.py", "wp/app/radial_data.py"
+CIO, PC = "wp/storage/character_io.py", ("core/test_p80_compat.py",)
 
 ENTRIES = [
     dict(id="p80-simple-group", file=EC, old="groups=(BASIC,)) if it.kind == WEAPON and not it.groups else it",
@@ -28,4 +29,21 @@ ENTRIES = [
     dict(id="p80-attacks-place", file="wp/ui/attacks_part.py", old="        if not self.taken():\n            c = self.combat",
          new="        if False:\n            c = self.combat", suites=PA,
          rule="0.5: below 1920 the attacks stand under the statuses"),
+    # ------------------------------------------------------------ 0b: files that later versions can open
+    dict(id="p80-newer-fields", file=CIO, old="    lost = [] if app or later else None", new="    lost = None", suites=PC,
+         rule="0b.3: an unknown field of a file that says its version = a newer version, not dropped"),
+    dict(id="p80-newer-written", file=CIO, old="        raise StorageError(\"the file on the disk is of a newer version: it is not written over\")",
+         new="        return", suites=PC, rule="0b.3: a file of a newer version is never written over"),
+    dict(id="p80-app", file=CIO, old="\"app\": app_version.VERSION, \"character\"", new="\"character\"", suites=PC,
+         rule="0b.3: every file says the version that made it"),
+    dict(id="p80-keep-aside", file="wp/storage/newer.py", old="    shutil.copy2(path, out)\n", new="    pass\n", suites=PC,
+         rule="0b.3: newer settings and catalogs are copied aside before the first write"),
+    dict(id="p80-steps", file="wp/storage/upgrades.py", old="    while isinstance(at, int) and at not in done and at in STEPS[kind]:",
+         new="    while False:", suites=PC, rule="0b.4: the steps of upgrades.py run before the decoding"),
+    dict(id="p80-backup", file="wp/app/upkeep.py", old="            _copy(base, parts, made)\n", new="            os.makedirs(made)\n",
+         suites=PC, rule="0b.5: the data is copied before the first start of another version"),
+    dict(id="p80-moved", file="wp/catalog/store.py", old="            eid = self.meta.get(\"moved\", {}).get(eid) if self.meta else None",
+         new="            eid = None", suites=PC, rule="0b.6: a renamed id finds its new entry"),
+    dict(id="p80-only-add", file="wp/storage/character_io.py", old="    SpellStatus,\n", new="", suites=PC,
+         rule="0b.1: nothing that was saved by the release disappears"),
 ]

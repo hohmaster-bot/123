@@ -111,6 +111,7 @@ S.case("q49-slots-no-limit", "pkg 10 Q49: the level limit is for mana casters; a
 def _old_file():
     import json
     data = json.loads(cio.dumps(hero()))
+    data.pop("app")          # package 80: a file made before the release
     data["character"]["mana_level"] = 7
     ok = type(cio.loads(json.dumps(data))).__name__ == "Character" and "loaded"
     data["character"]["mana_levels"] = 7

@@ -1,0 +1,30 @@
+# Files that later versions can open (D1, package 80; owner 2026-12-22)
+
+Every file a RELEASED version wrote opens in every later version. Files made before the release are not looked after.
+
+## Rules for every later package
+1. ONLY ADD. A saved record, field, catalog id, setting, command name, cell kind or key action is never removed,
+   renamed or retyped. A new record field has a default. Frozen list: `tests/compat/schema_1.json`; its test
+   `core/test_p80_compat.py`.
+2. A catalog entry that goes away: its id to "retired" of the catalog file, a new id (if any) to `meta.moved`
+   ({old: new}). Taken things are copies on the sheet, so a sheet never depends on the entry.
+3. A format really has to change: a step in `wp/storage/upgrades.py` ({kind: {from version: function}}), then raise
+   the number (character `VERSION`, catalog / settings `FORMAT`). NO other place converts anything.
+4. The version of the program = the date, `wp/version.py` (the build writes its own). A release raises it.
+
+## Files of a newer version (an older program meets them)
+- Every written file has "app". A character file with a newer "app" / "version", or unknown fields or record types,
+  is never written over: message, "open a copy" -> `<name> (old version)` (`character_io.NewerFile`).
+  No "app" (made before the release) = unknown fields dropped silently.
+- Settings and own catalogs: read as far as possible; copied to `<file>.newer-<date>` before the first write
+  (`wp/storage/newer.py`); the same for a file that cannot be read at all.
+- A code `WFC2:` and later: "update the program".
+
+## The data folder
+`version.txt` holds the last version that ran. Another one -> characters and settings are copied to
+`backup-before-<version>/` before anything is read; the last 3 stay (`wp/app/upkeep.py`).
+
+## The day of a release
+    python Wp_claude/tools/make_compat.py --release
+makes the frozen list and the samples `tests/compat/release_1/` anew; run the tests, commit. A later release adds
+`release_2/` and `schema_2.json` beside them (the older ones keep being tested): copy the test's cases for them.

@@ -160,6 +160,7 @@ def _old_flag():
     import json
     from wp.storage import character_io as cio
     data = json.loads(cio.dumps(replace(hero(), professionalism=2)))
+    data.pop("app")          # package 80: a file made before the release
     data["character"].pop("professionalism", None)
     data["character"]["professionalism_bought"] = True        # a file saved before package 45
     return cio.loads(json.dumps(data)).professionalism, cio.loads(cio.dumps(replace(hero(), professionalism=2))).professionalism

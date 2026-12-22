@@ -13,7 +13,8 @@ max, group, i18n label and description ids). Code never lists setting keys by ha
 ## Layers (like catalogs, D21)
 - Shipped: schema defaults and `default_profiles.json` (read-only, install folder).
 - User: `app_settings.json` keeps only what the user changed, plus profiles, quick buttons, images. Unknown keys and
-  record fields are kept, unknown top-level fields dropped, no migrations. Atomic save (temp file + replace).
+  record fields are kept, unknown top-level fields dropped. Atomic save (temp file + replace). Files of later
+  versions: ARCH/compat.md.
 
 ## Layout profiles (per mode: classic, lite; many each, one active)
 - Classic profile: panels (id, visible, size, position / dock, tab order) and cells (id, source, kind number / bar /

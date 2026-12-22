@@ -7,16 +7,41 @@ split(text) -> (the damage type ids a stored text names, the words that name non
 """
 import re
 
-from wp.app import forms
-
 TYPES_KEY = "dmg_type"
 LETTERS = {"piercing": "P", "slashing": "S", "bludgeoning": "B"}
 _WORDS = re.compile(r"[A-Za-z]+")
 
 
+def _def():
+    from wp.app import forms         # forms.py imports this module
+    return forms
+
+
+def when(form):
+    """The fields of a form that are shown only for one value of another field, or None."""
+    return _def().DEF["forms"].get(form, {}).get("when")
+
+
+def added(session, form, collection, rec, oid, fields):
+    """The fields of a record form as they are shown: a maneuver's tick holds what is true now (untouched = still not
+    said, package 80); "use as" for a weapon with two or more ways (package 78)."""
+    forms = _def()
+    if collection == "maneuvers":
+        from wp.model import maneuver_view as mv
+        fields = [f._replace(kind=forms.BOOL, choices=None, value=mv.counts_attack(rec)) if f.key == "counts_attack"
+                  else f for f in fields]
+    if form in forms.USE_FORMS:
+        from wp.app import mastery_data
+        state = mastery_data.use_state(session, oid)
+        if state is not None:
+            fields.append(forms.Field(mastery_data.USE_FIELD, forms.ENUM, state[0], ("",) + tuple(state[1]), None, None,
+                                      True))
+    return fields
+
+
 def picks(key):
     """The crit range is stored as the lowest d20 that threatens and shown as a range; the multiplier as "x2"."""
-    spec = forms.DEF["picks"].get(key)
+    spec = _def().DEF["picks"].get(key)
     if spec is None:
         return None
     top = spec.get("top")
@@ -25,7 +50,7 @@ def picks(key):
 
 def hint(key):
     """The example written in an empty line, "" = none."""
-    return forms.DEF["hints"].get(key, "")
+    return _def().DEF["hints"].get(key, "")
 
 
 def split(text, known):

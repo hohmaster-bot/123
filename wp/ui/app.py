@@ -8,6 +8,7 @@ import os
 import sys
 import traceback
 
+from wp.app import upkeep
 from wp.app.session import Session
 from wp.ui import demo
 from wp.ui.shell_data import SHELL
@@ -65,6 +66,7 @@ def main(argv=None):
     chars, user = data_dirs(argv)
     for d in (chars, user):
         os.makedirs(d, exist_ok=True)
+    upkeep.before_start(os.path.dirname(chars), (SHELL["characters_folder"], SHELL["settings_folder"]))
     session = Session(chars, user)
     win = MainWindow(session)
     sys.excepthook = _hook(win)
@@ -72,6 +74,9 @@ def main(argv=None):
     if other and not win.ask(win.tr("shell.second_copy")):
         return 0
     start_character(win)
+    later = upkeep.newer_files(user)       # package 80: settings / catalogs of a newer version
+    if later:
+        win.status(win.tr("shell.newer_settings", name=", ".join(later)))
     from wp.ui import lite_mode
     if not lite_mode.of(win).start():      # package 75: the tray icon, the global keys; the mode of the start
         win.show()

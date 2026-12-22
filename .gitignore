@@ -4,3 +4,8 @@ catalogs/
 app_settings.json
 images/
 tools/overlay_spike.json
+# package 80: build results are never committed; the sample files of a release are
+build/
+dist/
+*.exe
+!Wp_claude/tests/compat/**

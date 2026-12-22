@@ -1,0 +1,21 @@
+{
+ "kind": "items",
+ "format": 1,
+ "app": "2026.12.23",
+ "title": "",
+ "counter": 0,
+ "retired": [],
+ "meta": {},
+ "source": {
+  "id": "user"
+ },
+ "entries": [
+  {
+   "name": "Own rope",
+   "kind": "misc",
+   "weight_l": 2,
+   "id": "own_rope",
+   "sample": false
+  }
+ ]
+}

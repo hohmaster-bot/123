@@ -1,0 +1,236 @@
+{
+ "characters": {
+  "klementin": {
+   "ac": {
+    "1": {
+     "full": 10,
+     "melee": 10,
+     "melee_parry": 10,
+     "parry": 10,
+     "ranged": 10
+    },
+    "2": {
+     "full": 10,
+     "melee": 10,
+     "melee_parry": 10,
+     "parry": 10,
+     "ranged": 10
+    },
+    "3": {
+     "full": 10,
+     "melee": 10,
+     "melee_parry": 10,
+     "parry": 10,
+     "ranged": 10
+    },
+    "4": {
+     "full": 10,
+     "melee": 10,
+     "parry": null,
+     "ranged": 10
+    },
+    "6": {
+     "full": 10,
+     "melee": 10,
+     "parry": null,
+     "ranged": 10
+    },
+    "7": {
+     "full": 10,
+     "melee": 10,
+     "parry": null,
+     "ranged": 10
+    },
+    "8": {
+     "full": 10,
+     "melee": 10,
+     "parry": null,
+     "ranged": 10
+    },
+    "9": {
+     "full": 10,
+     "melee": 10,
+     "parry": null,
+     "ranged": 10
+    }
+   },
+   "attacks": [
+    [
+     "weapon:palka",
+     0,
+     0,
+     "1d6",
+     20,
+     2
+    ],
+    [
+     "unarmed",
+     0,
+     0,
+     "1d3",
+     20,
+     2
+    ]
+   ],
+   "balance": [
+    4,
+    4
+   ],
+   "bp": [
+    1,
+    1
+   ],
+   "hp": [
+    4,
+    4
+   ],
+   "load": [
+    10,
+    "light"
+   ],
+   "mana": [
+    8,
+    8
+   ],
+   "spirit": [
+    5,
+    5
+   ]
+  },
+  "rich": {
+   "ac": {
+    "1": {
+     "full": 17,
+     "melee": 17,
+     "melee_parry": 17,
+     "parry": 17,
+     "ranged": 17
+    },
+    "2": {
+     "full": 17,
+     "melee": 17,
+     "melee_parry": 17,
+     "parry": 17,
+     "ranged": 17
+    },
+    "3": {
+     "full": 17,
+     "melee": 17,
+     "melee_parry": 17,
+     "parry": 17,
+     "ranged": 17
+    },
+    "4": {
+     "full": 17,
+     "melee": 17,
+     "parry": null,
+     "ranged": 17
+    },
+    "6": {
+     "full": 17,
+     "melee": 17,
+     "parry": null,
+     "ranged": 17
+    },
+    "7": {
+     "full": 17,
+     "melee": 17,
+     "parry": null,
+     "ranged": 17
+    },
+    "8": {
+     "full": 15,
+     "melee": 15,
+     "parry": null,
+     "ranged": 15
+    },
+    "9": {
+     "full": 17,
+     "melee": 17,
+     "parry": null,
+     "ranged": 17
+    }
+   },
+   "attacks": [
+    [
+     "a1",
+     4,
+     6,
+     "1d8",
+     19,
+     2
+    ],
+    [
+     "unarmed",
+     0,
+     6,
+     "1d3",
+     20,
+     2
+    ],
+    [
+     "natural:item:sword:n1",
+     4,
+     6,
+     "1d4",
+     20,
+     2
+    ],
+    [
+     "natural:feat:f1:n1",
+     4,
+     6,
+     "1d4",
+     20,
+     2
+    ],
+    [
+     "natural:status:haste:n1",
+     4,
+     6,
+     "1d4",
+     20,
+     2
+    ]
+   ],
+   "balance": [
+    4,
+    4
+   ],
+   "bp": [
+    0,
+    10
+   ],
+   "hp": [
+    20,
+    40
+   ],
+   "load": [
+    6,
+    "light"
+   ],
+   "mana": [
+    12,
+    14
+   ],
+   "spirit": [
+    0,
+    25
+   ]
+  }
+ },
+ "codes": [
+  [
+   "weapons",
+   "Sword"
+  ],
+  [
+   "items",
+   "Chain shirt"
+  ],
+  [
+   "statuses",
+   "Own blessing"
+  ]
+ ]
+}

@@ -131,7 +131,7 @@ def _interrupt():
         shutil.rmtree(d)
 
 
-@S.case("unknown-version", "D1/D11: unknown format version -> clear error", "unsupported character file version 2")
+@S.case("unknown-version", "D1 (package 80): a later format version -> the newer-version refusal", "made by a newer version (format 2)")
 def _unknown():
     text = cio.dumps(Character()).replace('"version": 1', '"version": 2')
     try:
@@ -153,6 +153,7 @@ def _other():
 @S.case("unknown-field", "CLAUDE.md [OWNER, package 16 A8]: an unknown field is dropped on load (no migration)", True)
 def _field():
     data = json.loads(cio.dumps(Character()))
+    data.pop("app")          # package 80: only a file made before the release (no "app") loses a field silently
     data["character"]["hp_max"] = 99
     return cio.loads(json.dumps(data)) == Character()
 

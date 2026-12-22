@@ -6,7 +6,8 @@ File: {"kind": "app_settings", "format": 1, "values": {key: value}, "profiles": 
 "active": {"classic": id, "lite": id}, "quick_buttons": [...], "images": [...], "image_for": {"kind:id": image id},
 "designs": [...], "design": id, "owners": {character: {...}}, "owner": character (wp/settings/designs.py, package 75),
 "counter": n, "retired": [ids]}. Unknown keys inside "values" (and unknown fields of records) are kept as they are and
-never interpreted; unknown top-level fields are dropped on load; no migrations. Atomic save (catalog store).
+never interpreted; unknown top-level fields are dropped on load. Atomic save (catalog store). Files of later versions:
+ARCH/compat.md.
 Character-bound settings live in the character file (Character.char_settings); game rule settings in
 Character.rules_settings.
 """
@@ -19,11 +20,15 @@ from typing import Any, Tuple
 
 from wp.catalog import store as cs
 from wp.core.frozen import FrozenDict
+from wp import version as app_version
 from wp.settings import schema as sch
+from wp.storage import newer, upgrades
 
 KIND = "app_settings"
 FORMAT = 1
 FILE = "app_settings.json"
+TOP = ("kind", "format", "app", "values", "profiles", "active", "quick_buttons", "images", "image_for", "designs",
+       "design", "owners", "owner", "counter", "retired")
 MODES = ("classic", "lite")
 DEFAULT_PROFILES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "default_profiles.json")
 freeze = cs.freeze
@@ -102,7 +107,7 @@ def _plain(v):
 
 
 def to_data(app):
-    return {"kind": KIND, "format": FORMAT, "values": _plain(app.values), "profiles": _plain(app.profiles),
+    return {"kind": KIND, "format": FORMAT, "app": app_version.VERSION, "values": _plain(app.values), "profiles": _plain(app.profiles),
             "active": _plain(app.active), "quick_buttons": _plain(app.quick_buttons), "images": _plain(app.images),
             "image_for": _plain(app.image_for), "designs": _plain(app.designs), "design": app.design,
             "owners": _plain(app.owners), "owner": app.owner, "counter": app.counter, "retired": list(app.retired)}
@@ -127,6 +132,11 @@ def _designs(data):
 
 
 def from_data(data, path=""):
+    data = upgrades.run("settings", data)
+    if newer.is_newer(data, FORMAT, TOP):          # package 80: what can be read; known values keep their limits
+        values = data.get("values")
+        data = dict(data, format=FORMAT, values={k: v for k, v in values.items() if k not in sch.KEYS
+                    or not sch.check_key(k, v)} if isinstance(values, dict) else {})
     if not isinstance(data, dict) or data.get("kind") != KIND or data.get("format") != FORMAT:
         raise SettingsError("not a WipeFinder settings file: %s" % (path or "<text>"))
     profiles = data.get("profiles")
@@ -162,6 +172,15 @@ def load(user_folder):
         return loads(f.read(), path)
 
 
+def load_or_default(user_folder):
+    """The settings of a user folder; a file that cannot be read gives the defaults, never a crash (package 80: it is
+    copied aside before anything is written over it)."""
+    try:
+        return load(user_folder)
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, RecursionError):
+        return AppSettings(path=os.path.join(user_folder, FILE))
+
+
 def save(app, path=None):
     path = path or app.path
     if not path:
@@ -170,6 +189,7 @@ def save(app, path=None):
             os.path.normcase(os.path.dirname(DEFAULT_PROFILES))):
         raise SettingsError("the shipped settings are read-only: %s" % path)
     try:
+        newer.keep_aside(path, FORMAT, TOP)
         cs.atomic_write(path, dumps(app))
     except cs.CatalogError as e:
         raise SettingsError(str(e))

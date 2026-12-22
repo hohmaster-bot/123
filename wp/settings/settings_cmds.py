@@ -219,7 +219,7 @@ def profile_set(app, mode="", pid="", **fields):
 @settings_command
 def profile_export(app, mode="", pid=""):
     p = _profile(app, mode, pid)
-    return SettingsResult(app, {"text": json.dumps({"kind": "layout_profile", "mode": mode, "profile": st._plain(p)},
+    return SettingsResult(app, {"text": json.dumps({"kind": "layout_profile", "app": st.app_version.VERSION, "mode": mode, "profile": st._plain(p)},
                                                    ensure_ascii=False)})
 
 

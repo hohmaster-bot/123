@@ -1,0 +1,8732 @@
+{
+ "catalog_fields": {
+  "armor_shields": {
+   "ac_bonus": "int",
+   "access_class": "int_or_null",
+   "activation_day": "int",
+   "activation_decade": "int",
+   "aftermath": "str",
+   "aftermath_ask": "bool",
+   "aftermath_n": "int",
+   "aftermath_rule": "str",
+   "attack_kind": "str",
+   "attack_stat": "str",
+   "base_buff": "bool",
+   "base_slot_cost": "int",
+   "brand": "str",
+   "category": "str",
+   "condition_tag": "str",
+   "consumable": "bool",
+   "crit_mult": "int",
+   "crit_range": "int",
+   "damage_medium": "str",
+   "damage_medium2": "str",
+   "damage_mult": "any",
+   "damage_parts": "list",
+   "damage_small": "str",
+   "damage_small2": "str",
+   "damage_stat": "str_or_null",
+   "damage_text": "str",
+   "delete_when_empty": "bool",
+   "dmg_type": "str",
+   "double": "bool",
+   "durability": "int",
+   "durable": "bool_or_null",
+   "effects_off": "list",
+   "effects_on": "list",
+   "enchant": "int",
+   "finesse": "bool",
+   "groups": "list",
+   "hands": "int",
+   "hardness": "int",
+   "hp": "int",
+   "icon": "str",
+   "id": "str",
+   "ilvl": "int_or_null",
+   "keen": "bool",
+   "kind": "str",
+   "masterwork": "bool",
+   "max_dex": "int_or_null",
+   "module": "str",
+   "name": "str",
+   "name_i18n": "dict",
+   "natural": "int",
+   "natural_attacks": "list",
+   "no_parry": "bool",
+   "on_use": "list",
+   "on_use_status": "str",
+   "pools": "list",
+   "price": "str",
+   "price_sp": "number",
+   "qualification": "str",
+   "qualification_abilities": "list",
+   "qualification_n": "int",
+   "quantity": "int",
+   "range_ft": "int",
+   "required_level": "int",
+   "requirements": "str",
+   "rerolls": "list",
+   "sample": "bool",
+   "set": "str",
+   "set_title": "str",
+   "short_name": "str",
+   "skill_penalty": "int",
+   "slot": "str",
+   "source": "str",
+   "special": "bool",
+   "speed_penalty_ft": "int",
+   "spell_failure_pct": "int",
+   "spell_penalty_mana": "int",
+   "tags": "list",
+   "text": "str",
+   "touch_bonus": "int",
+   "triggers": "list",
+   "usage": "dict",
+   "variable": "list",
+   "weight": "number",
+   "wkind": "str"
+  },
+  "class_abilities": {
+   "actives": "list",
+   "choice": "str",
+   "choice_tier": "str",
+   "class": "str",
+   "effects": "list",
+   "excludes": "list",
+   "grants_feats": "list",
+   "group": "str",
+   "held_by": "str",
+   "id": "str",
+   "level": "int",
+   "min_level": "int",
+   "module": "str",
+   "name": "str",
+   "name_en": "str",
+   "name_i18n": "dict",
+   "natural_attacks": "list",
+   "needs": "str",
+   "numbers": "list",
+   "option": "str",
+   "pick": "str",
+   "pools": "list",
+   "price": "int",
+   "quirks": "list",
+   "repeatable": "bool",
+   "rerolls": "list",
+   "sample": "bool",
+   "short_name": "str",
+   "source": "str",
+   "statuses": "list",
+   "text": "str",
+   "triggers": "list",
+   "usage": "dict"
+  },
+  "classes": {
+   "bab": "int",
+   "bab_growth": "str",
+   "cantrip_charge": "str",
+   "caster": "str",
+   "circle_table": "list",
+   "divine": "bool",
+   "fort": "int",
+   "hit_die": "int",
+   "id": "str",
+   "mana": "int",
+   "mana_table": "list",
+   "module": "str",
+   "name": "str",
+   "name_en": "str",
+   "name_i18n": "dict",
+   "notes": "str",
+   "own_professionalism": "bool",
+   "professionalism_text": "str",
+   "ref": "int",
+   "sample": "bool",
+   "saves": "dict",
+   "short_name": "str",
+   "source": "str",
+   "spell_failure_mode": "str",
+   "spellbook": "bool",
+   "spells_known": "dict",
+   "tables_note": "str",
+   "text": "str",
+   "typed_numbers": "bool",
+   "will": "int"
+  },
+  "damage_types": {
+   "bypass": "list",
+   "id": "str",
+   "module": "str",
+   "name": "str",
+   "name_i18n": "dict",
+   "physical": "bool",
+   "sample": "bool",
+   "short_name": "str",
+   "source": "str"
+  },
+  "doll_slots": {
+   "hands": "bool",
+   "id": "str",
+   "module": "str",
+   "name": "str",
+   "name_i18n": "dict",
+   "sample": "bool",
+   "short_name": "str",
+   "source": "str"
+  },
+  "drive_types": {
+   "description": "str",
+   "id": "str",
+   "module": "str",
+   "name": "str",
+   "name_i18n": "dict",
+   "sample": "bool",
+   "short_name": "str",
+   "source": "str"
+  },
+  "feats": {
+   "cost": "int",
+   "desc": "str",
+   "effects": "list",
+   "flags": "list",
+   "granted_maneuvers": "list",
+   "id": "str",
+   "is_stance": "bool",
+   "metamagic": "dict",
+   "module": "str",
+   "name": "str",
+   "name_en": "str",
+   "name_i18n": "dict",
+   "natural_attacks": "list",
+   "pools": "list",
+   "rerolls": "list",
+   "sample": "bool",
+   "short_name": "str",
+   "source": "str",
+   "usage": "dict",
+   "use_cost": "dict"
+  },
+  "items": {
+   "activation_day": "int",
+   "activation_decade": "int",
+   "aftermath": "str",
+   "aftermath_ask": "bool",
+   "aftermath_n": "int",
+   "aftermath_rule": "str",
+   "armor": "int",
+   "armor_type": "str",
+   "attack_kind": "str",
+   "attack_stat": "str",
+   "base_buff": "bool",
+   "base_slot_cost": "int",
+   "brand": "str",
+   "condition_tag": "str",
+   "consumable": "bool",
+   "crit_mult": "int",
+   "crit_range": "int",
+   "damage_medium": "str",
+   "damage_medium2": "str",
+   "damage_mult": "any",
+   "damage_parts": "list",
+   "damage_small": "str",
+   "damage_small2": "str",
+   "damage_stat": "str_or_null",
+   "damage_text": "str",
+   "delete_when_empty": "bool",
+   "dmg_type": "str",
+   "double": "bool",
+   "durability": "int",
+   "durable": "bool_or_null",
+   "effects_off": "list",
+   "effects_on": "list",
+   "enchant": "int",
+   "finesse": "bool",
+   "groups": "list",
+   "hands": "int",
+   "hp": "int",
+   "icon": "str",
+   "id": "str",
+   "ignore_bag_weight": "bool",
+   "ilvl": "int_or_null",
+   "keen": "bool",
+   "kind": "str",
+   "masterwork": "bool",
+   "max_dex": "int_or_null",
+   "module": "str",
+   "name": "str",
+   "name_i18n": "dict",
+   "natural": "int",
+   "natural_attacks": "list",
+   "no_parry": "bool",
+   "on_use": "list",
+   "on_use_status": "str",
+   "pools": "list",
+   "price_sp": "number",
+   "qualification": "str",
+   "qualification_abilities": "list",
+   "qualification_n": "int",
+   "quantity": "int",
+   "range_ft": "int",
+   "required_level": "int",
+   "requirements": "str",
+   "rerolls": "list",
+   "sample": "bool",
+   "shield": "int",
+   "shield_type": "str",
+   "short_name": "str",
+   "skill_penalty": "int",
+   "slot": "str",
+   "source": "str",
+   "speed_penalty_ft": "int",
+   "spell_failure_pct": "int",
+   "spell_penalty_mana": "int",
+   "tags": "list",
+   "text": "str",
+   "touch_bonus": "int",
+   "triggers": "list",
+   "usage": "dict",
+   "variable": "list",
+   "weight_l": "number",
+   "wkind": "str"
+  },
+  "mechanics": {
+   "default": "bool",
+   "effects": "list",
+   "id": "str",
+   "module": "str",
+   "name": "str",
+   "name_en": "str",
+   "name_i18n": "dict",
+   "sample": "bool",
+   "short_name": "str",
+   "source": "str",
+   "text": "str"
+  },
+  "packs": {
+   "class": "str",
+   "entries": "list",
+   "id": "str",
+   "module": "str",
+   "name": "str",
+   "name_en": "str",
+   "name_i18n": "dict",
+   "number": "int",
+   "pack_kind": "str",
+   "reminder": "str",
+   "sample": "bool",
+   "short_name": "str",
+   "source": "str"
+  },
+  "race_abilities": {
+   "ability_id": "str",
+   "auto": "bool",
+   "choice": "str",
+   "effects": "list",
+   "grants_feats": "list",
+   "held_by": "str",
+   "id": "str",
+   "languages": "list",
+   "module": "str",
+   "name": "str",
+   "name_en": "str",
+   "name_i18n": "dict",
+   "natural_attacks": "list",
+   "needs": "str",
+   "pools": "list",
+   "price": "int",
+   "quirks": "list",
+   "race": "str",
+   "rerolls": "list",
+   "sample": "bool",
+   "short_name": "str",
+   "source": "str",
+   "speed": "int",
+   "statuses": "list",
+   "text": "str",
+   "triggers": "list",
+   "type_tags": "list",
+   "usage": "dict"
+  },
+  "skills": {
+   "desc": "str",
+   "id": "str",
+   "module": "str",
+   "name": "str",
+   "name_en": "str",
+   "name_i18n": "dict",
+   "needs_flight": "bool",
+   "param": "bool",
+   "sample": "bool",
+   "short_name": "str",
+   "source": "str",
+   "stat": "str"
+  },
+  "spells": {
+   "area": "str",
+   "book": "str",
+   "casting_time": "str",
+   "circle": "int",
+   "classes": "list",
+   "components": "str",
+   "damage": "list",
+   "description": "str",
+   "duration": "str",
+   "id": "str",
+   "levels": "str",
+   "mana_cost": "int_or_null",
+   "module": "str",
+   "name": "str",
+   "name_i18n": "dict",
+   "pools": "list",
+   "range": "str",
+   "sample": "bool",
+   "save": "str",
+   "school": "str",
+   "short_name": "str",
+   "source": "str",
+   "sr": "str",
+   "status_block": "list",
+   "target": "str",
+   "usage": "dict",
+   "use_cost": "dict"
+  },
+  "statuses": {
+   "aftermath": "str",
+   "aftermath_ask": "bool",
+   "aftermath_n": "int",
+   "aftermath_rule": "str",
+   "charge_per_round": "int",
+   "charge_source": "str",
+   "charges_max": "int",
+   "cooldown_rounds": "int",
+   "description": "str",
+   "duration": "str",
+   "effects": "list",
+   "escape_dc": "str",
+   "full_ticks": "int",
+   "id": "str",
+   "ignores_iterative": "bool",
+   "keep_on_long_rest": "bool",
+   "kind": "str",
+   "module": "str",
+   "name": "str",
+   "name_i18n": "dict",
+   "natural_attacks": "list",
+   "one_shot": "list",
+   "own_source": "str",
+   "per_tick_dice": "dice",
+   "per_tick_hp": "int",
+   "pools": "list",
+   "refresh_on_reuse": "bool",
+   "rerolls": "list",
+   "sample": "bool",
+   "short_name": "str",
+   "source": "str",
+   "source_kind": "str",
+   "tags": "list",
+   "temp_hp_stacks": "bool",
+   "text": "str"
+  },
+  "summon_templates": {
+   "abilities": "list",
+   "ac": "any",
+   "ac_cells": "dict",
+   "attacks": "list",
+   "bab": "any",
+   "cmb": "any",
+   "cmd": "any",
+   "defences": "list",
+   "flat_footed": "any",
+   "gear": "bool",
+   "hp_max": "any",
+   "id": "str",
+   "inventory": "list",
+   "module": "str",
+   "name": "str",
+   "name_en": "str",
+   "name_i18n": "dict",
+   "notes": "str",
+   "offences": "list",
+   "origin": "str",
+   "origin_kind": "str",
+   "picture": "str",
+   "proficiency": "str",
+   "rounds": "int",
+   "sample": "bool",
+   "saves": "dict",
+   "short_name": "str",
+   "skills": "list",
+   "source": "str",
+   "speeds": "dict",
+   "statuses": "list",
+   "text": "str",
+   "tier": "str",
+   "touch": "any"
+  },
+  "trainings": {
+   "effects": "list",
+   "fields": "list",
+   "id": "str",
+   "limit": "any",
+   "module": "str",
+   "name": "str",
+   "name_en": "str",
+   "name_i18n": "dict",
+   "params": "dict",
+   "price": "any",
+   "price_text": "str",
+   "purchase": "str",
+   "qualification": "bool",
+   "repeatable": "bool",
+   "sample": "bool",
+   "short_name": "str",
+   "source": "str",
+   "text": "str",
+   "unlock": "str"
+  },
+  "weapon_groups": {
+   "basic": "bool",
+   "difficulty": "int",
+   "granted_maneuvers": "list",
+   "icon": "str",
+   "id": "str",
+   "module": "str",
+   "name": "str",
+   "name_en": "str",
+   "name_i18n": "dict",
+   "parents": "list",
+   "pools": "list",
+   "sample": "bool",
+   "scale": "int",
+   "short_name": "str",
+   "source": "str",
+   "stances": "list",
+   "style": "bool"
+  },
+  "weapons": {
+   "activation_day": "int",
+   "activation_decade": "int",
+   "aftermath": "str",
+   "aftermath_ask": "bool",
+   "aftermath_n": "int",
+   "aftermath_rule": "str",
+   "armor": "int",
+   "armor_type": "str",
+   "attack_kind": "str",
+   "attack_stat": "str",
+   "base_buff": "bool",
+   "base_slot_cost": "int",
+   "brand": "str",
+   "condition_tag": "str",
+   "consumable": "bool",
+   "crit_mult": "int",
+   "crit_range": "int",
+   "damage_medium": "str",
+   "damage_medium2": "str",
+   "damage_mult": "any",
+   "damage_parts": "list",
+   "damage_small": "str",
+   "damage_small2": "str",
+   "damage_stat": "str_or_null",
+   "damage_text": "str",
+   "delete_when_empty": "bool",
+   "dmg_type": "str",
+   "double": "bool",
+   "durability": "int",
+   "durable": "bool_or_null",
+   "effects_off": "list",
+   "effects_on": "list",
+   "enchant": "int",
+   "finesse": "bool",
+   "groups": "list",
+   "hands": "int",
+   "hp": "int",
+   "icon": "str",
+   "id": "str",
+   "ilvl": "int_or_null",
+   "keen": "bool",
+   "kind": "str",
+   "masterwork": "bool",
+   "max_dex": "int_or_null",
+   "module": "str",
+   "name": "str",
+   "name_en": "str",
+   "name_i18n": "dict",
+   "natural": "int",
+   "natural_attacks": "list",
+   "no_parry": "bool",
+   "node": "dict",
+   "on_use": "list",
+   "on_use_status": "str",
+   "pools": "list",
+   "price_sp": "number",
+   "qualification": "str",
+   "qualification_abilities": "list",
+   "qualification_n": "int",
+   "quantity": "int",
+   "range_ft": "int",
+   "required_level": "int",
+   "requirements": "str",
+   "rerolls": "list",
+   "sample": "bool",
+   "shield": "int",
+   "shield_type": "str",
+   "short_name": "str",
+   "skill_penalty": "int",
+   "slot": "str",
+   "source": "str",
+   "speed_penalty_ft": "int",
+   "spell_failure_pct": "int",
+   "spell_penalty_mana": "int",
+   "tags": "list",
+   "text": "str",
+   "touch_bonus": "int",
+   "triggers": "list",
+   "usage": "dict",
+   "variable": "list",
+   "weight_l": "number",
+   "wkind": "str"
+  }
+ },
+ "catalog_file": [
+  "app",
+  "counter",
+  "entries",
+  "format",
+  "kind",
+  "meta",
+  "retired",
+  "source",
+  "title"
+ ],
+ "catalog_ids": {
+  "armor_shields": [
+   "breastplate",
+   "buckler",
+   "chain_shirt",
+   "chainmail",
+   "cobweb_chainmail",
+   "ethereal_vest",
+   "full_plate",
+   "griffin_scale",
+   "half_plate",
+   "heavy_steel_shield",
+   "heavy_wooden_shield",
+   "hide",
+   "lamellar_armor",
+   "lamellar_scale",
+   "leather",
+   "leather_armor",
+   "light_wooden_shield",
+   "moss_garment",
+   "padded_reinforced_clothing",
+   "sail_cloak",
+   "savanna_studded_leather",
+   "studded_leather",
+   "tower_shield"
+  ],
+  "class_abilities": [
+   "koldun_cerano_cloud",
+   "koldun_cerano_front",
+   "koldun_direct_contact",
+   "koldun_discard_materials",
+   "koldun_eastern_blood",
+   "koldun_eastern_dispel",
+   "koldun_eastern_no_contact",
+   "koldun_eastern_regen",
+   "koldun_eastern_storm",
+   "koldun_eldri_beast",
+   "koldun_eldri_hate",
+   "koldun_exo_charge",
+   "koldun_exo_echo",
+   "koldun_geo_armor",
+   "koldun_geo_sand",
+   "koldun_hydro_fountain",
+   "koldun_hydro_waves",
+   "koldun_mana_regen",
+   "koldun_pyro_passion",
+   "koldun_pyro_spark",
+   "koldun_sacro_sacrifice",
+   "koldun_sacro_tears",
+   "koldun_spellcasting",
+   "koldun_tauma_barrier",
+   "koldun_tauma_shield",
+   "koldun_thanato_harvest",
+   "koldun_thanato_idol",
+   "otst_acid_line",
+   "otst_arc",
+   "otst_assault",
+   "otst_barrier",
+   "otst_bile",
+   "otst_calm",
+   "otst_chaotic",
+   "otst_charm",
+   "otst_collision",
+   "otst_concentration",
+   "otst_contact",
+   "otst_crushing",
+   "otst_destab",
+   "otst_discord",
+   "otst_entangle_attack",
+   "otst_fake",
+   "otst_familiar",
+   "otst_filter",
+   "otst_first_aid",
+   "otst_force",
+   "otst_hybrid_shield",
+   "otst_ice_cone",
+   "otst_ignite",
+   "otst_improvisation",
+   "otst_intercept",
+   "otst_learn_magic",
+   "otst_learn_magic_adv",
+   "otst_negation",
+   "otst_precision",
+   "otst_purity",
+   "otst_school_ward",
+   "otst_shield",
+   "otst_silent",
+   "otst_simplify",
+   "otst_simplify_adv",
+   "otst_sonic",
+   "otst_spellcasting",
+   "otst_steal",
+   "otst_torn_nerves",
+   "otst_unstable",
+   "otst_unstable_strike",
+   "otst_veil",
+   "otst_zone",
+   "volsh_avatar",
+   "volsh_avatar_1",
+   "volsh_avatar_2",
+   "volsh_avatar_3",
+   "volsh_bond_armor",
+   "volsh_bond_armor_1",
+   "volsh_bond_armor_2",
+   "volsh_bond_armor_3",
+   "volsh_bond_book",
+   "volsh_bond_book_1",
+   "volsh_bond_book_2",
+   "volsh_bond_book_3",
+   "volsh_bond_jewelry",
+   "volsh_bond_jewelry_1",
+   "volsh_bond_jewelry_2",
+   "volsh_bond_jewelry_3",
+   "volsh_bond_staff",
+   "volsh_bond_staff_1",
+   "volsh_bond_staff_2",
+   "volsh_bond_staff_3",
+   "volsh_bond_weapon",
+   "volsh_bond_weapon_1",
+   "volsh_bond_weapon_2",
+   "volsh_bond_weapon_3",
+   "volsh_familiar",
+   "volsh_familiar_1",
+   "volsh_familiar_2",
+   "volsh_familiar_3",
+   "volsh_language",
+   "volsh_muse",
+   "volsh_muse_1",
+   "volsh_muse_2",
+   "volsh_muse_3",
+   "volsh_prof_field_control",
+   "volsh_prof_science",
+   "volsh_prof_spells",
+   "volsh_school_abjuration",
+   "volsh_school_abjuration_1",
+   "volsh_school_abjuration_2",
+   "volsh_school_conjuration",
+   "volsh_school_conjuration_1",
+   "volsh_school_conjuration_2",
+   "volsh_school_conjuration_3",
+   "volsh_school_divination",
+   "volsh_school_divination_1",
+   "volsh_school_divination_2",
+   "volsh_school_enchantment",
+   "volsh_school_enchantment_1",
+   "volsh_school_enchantment_2",
+   "volsh_school_evocation",
+   "volsh_school_evocation_1",
+   "volsh_school_evocation_2",
+   "volsh_school_illusion",
+   "volsh_school_illusion_1",
+   "volsh_school_illusion_2",
+   "volsh_school_necromancy",
+   "volsh_school_necromancy_1",
+   "volsh_school_necromancy_2",
+   "volsh_school_necromancy_3",
+   "volsh_school_transmutation",
+   "volsh_school_transmutation_1",
+   "volsh_school_transmutation_2",
+   "volsh_spellcasting",
+   "volsh_tower"
+  ],
+  "classes": [
+   "koldun",
+   "otstupnik",
+   "sample_cleric",
+   "sample_fighter",
+   "sample_mage",
+   "volshebnik"
+  ],
+  "damage_types": [
+   "acid",
+   "bludgeoning",
+   "cold",
+   "fire",
+   "force",
+   "lightning",
+   "negative",
+   "piercing",
+   "positive",
+   "pure",
+   "slashing",
+   "sound"
+  ],
+  "doll_slots": [
+   "armor",
+   "back",
+   "belt",
+   "belt_pouch",
+   "body",
+   "camp_tools",
+   "chest",
+   "companion",
+   "craft_tools",
+   "eyes",
+   "feet",
+   "fingers",
+   "gloves",
+   "hands",
+   "head",
+   "legs",
+   "magic_components",
+   "modifier",
+   "neck",
+   "pet",
+   "shoulders",
+   "worship_item"
+  ],
+  "drive_types": [
+   "autonomy",
+   "decadence",
+   "growth",
+   "idealism",
+   "knowledge",
+   "material",
+   "pleasure",
+   "society",
+   "success",
+   "triumph"
+  ],
+  "feats": [
+   "empower_spell",
+   "endurance",
+   "enlarge_spell",
+   "extend_spell",
+   "finesse_training",
+   "gramotnost",
+   "heighten_spell",
+   "maximize_spell",
+   "me_liquescit",
+   "quicken_spell",
+   "silent_spell",
+   "still_spell",
+   "toughness",
+   "two_weapon_fighting",
+   "widen_spell"
+  ],
+  "items": [
+   "healing_potion",
+   "ring_of_guard",
+   "rope",
+   "volsh_tower_battle",
+   "volsh_tower_bronze",
+   "volsh_tower_field",
+   "volsh_tower_gold",
+   "volsh_tower_lab",
+   "volsh_tower_library",
+   "volsh_tower_maze",
+   "volsh_tower_secret",
+   "volsh_tower_silver",
+   "volsh_tower_source"
+  ],
+  "mechanics": [
+   "classic",
+   "godbound",
+   "ranniag"
+  ],
+  "packs": [
+   "ankalian_survivor",
+   "azana",
+   "koldun_1",
+   "koldun_2",
+   "koldun_cerano",
+   "koldun_eastern",
+   "koldun_eldri",
+   "koldun_exo",
+   "koldun_geo",
+   "koldun_hydro",
+   "koldun_prof_1",
+   "koldun_prof_2",
+   "koldun_prof_3",
+   "koldun_prof_4",
+   "koldun_prof_5",
+   "koldun_prof_6",
+   "koldun_pyro",
+   "koldun_sacro",
+   "koldun_tauma",
+   "koldun_thanato",
+   "lomit_renegade",
+   "moon_elf",
+   "mordon",
+   "otstupnik_1",
+   "ragmal",
+   "rahim",
+   "reflected",
+   "silver_elf",
+   "skerde",
+   "ulstanger_fugitive",
+   "volsh_avatar",
+   "volsh_bond_armor",
+   "volsh_bond_book",
+   "volsh_bond_jewelry",
+   "volsh_bond_staff",
+   "volsh_bond_weapon",
+   "volsh_familiar",
+   "volsh_muse",
+   "volsh_prof_1",
+   "volsh_prof_2",
+   "volsh_prof_3",
+   "volsh_prof_4",
+   "volsh_prof_5",
+   "volsh_prof_6",
+   "volsh_school_abjuration",
+   "volsh_school_conjuration",
+   "volsh_school_divination",
+   "volsh_school_enchantment",
+   "volsh_school_evocation",
+   "volsh_school_illusion",
+   "volsh_school_necromancy",
+   "volsh_school_transmutation",
+   "volshebnik_1",
+   "white_maiden"
+  ],
+  "race_abilities": [
+   "adaptation",
+   "adrenaline",
+   "ankalian_survivor_hp",
+   "ankalian_survivor_languages",
+   "ankalian_survivor_speed",
+   "ankalian_survivor_stats",
+   "ankalian_survivor_type",
+   "any_stat",
+   "azana_hp",
+   "azana_languages",
+   "azana_speed",
+   "azana_stats",
+   "azana_type",
+   "banner_of_blood",
+   "banner_of_blood_buyout",
+   "blessing_of_people",
+   "blessing_of_zero",
+   "blood_cleansing",
+   "bottomless_belly",
+   "burning_gaze",
+   "chameleon",
+   "copying",
+   "dance_with_blades_moon",
+   "dance_with_blades_silver",
+   "dragon_flight",
+   "dragon_good_flight",
+   "dragon_scales",
+   "dragon_sight",
+   "dragon_tail",
+   "dragon_wings",
+   "dynamo",
+   "end_of_session",
+   "eradication_of_filth",
+   "fallen_of_dantalian",
+   "fallen_of_dantalian_buyout",
+   "feast_of_ravens",
+   "feast_of_ravens_buyout",
+   "flexible_mind",
+   "four_legged_run",
+   "goddess_of_humanity",
+   "goddess_of_humanity_buyout",
+   "golden_grandeur",
+   "heavy_swing",
+   "hold_breath",
+   "hungry_monster",
+   "hunt_for_incarnations",
+   "integrity",
+   "intent_in_word",
+   "life_among_horrors",
+   "lomit_renegade_hp",
+   "lomit_renegade_languages",
+   "lomit_renegade_speed",
+   "lomit_renegade_stats",
+   "lomit_renegade_type",
+   "magic_body",
+   "meditation",
+   "midnight_instinct",
+   "moon_elf_hp",
+   "moon_elf_languages",
+   "moon_elf_speed",
+   "moon_elf_stats",
+   "moon_elf_type",
+   "mordon_hp",
+   "mordon_languages",
+   "mordon_speed",
+   "mordon_stats",
+   "mordon_type",
+   "necromancy_poisoning",
+   "northerner",
+   "possession",
+   "power_of_rationality",
+   "primal_sight",
+   "primal_sight_silver",
+   "principledness",
+   "prophecy",
+   "puppet",
+   "pure_mind",
+   "rage",
+   "ragmal_languages",
+   "ragmal_mana",
+   "ragmal_speed",
+   "ragmal_stats",
+   "ragmal_type",
+   "rahim_hp",
+   "rahim_languages",
+   "rahim_speed",
+   "rahim_stats",
+   "rahim_type",
+   "rebirth",
+   "red_sun_sight_azana",
+   "red_sun_sight_mordon",
+   "red_sun_sight_reflected",
+   "reflected_hp",
+   "reflected_languages",
+   "reflected_speed",
+   "reflected_stats",
+   "reflected_type",
+   "return_to_zero",
+   "return_to_zero_buyout",
+   "sea_dweller",
+   "sea_predator",
+   "sense_of_the_swell",
+   "shadow_of_santerra",
+   "shadow_of_the_crown",
+   "sight_of_the_dead",
+   "silver_elf_hp",
+   "silver_elf_languages",
+   "silver_elf_speed",
+   "silver_elf_stats",
+   "silver_elf_type",
+   "skerde_hp",
+   "skerde_languages",
+   "skerde_speed",
+   "skerde_stats",
+   "skerde_type",
+   "state_keeping",
+   "survival_history",
+   "thorough_expedition",
+   "trophy_collection",
+   "ulstanger_fugitive_hp",
+   "ulstanger_fugitive_languages",
+   "ulstanger_fugitive_speed",
+   "ulstanger_fugitive_stats",
+   "ulstanger_fugitive_type",
+   "universality",
+   "universality_lomit_renegade",
+   "universality_ulstanger_fugitive",
+   "unkillable_monster",
+   "vanguard",
+   "vanguard_silver_elf",
+   "wall_of_bones",
+   "wall_of_bones_buyout",
+   "white_maiden_languages",
+   "white_maiden_speed",
+   "white_maiden_stats",
+   "white_maiden_type"
+  ],
+  "skills": [
+   "acrobatics",
+   "acting",
+   "animal_handling",
+   "appraisal",
+   "athletics",
+   "bluff",
+   "concentration",
+   "craft_1",
+   "craft_2",
+   "craft_3",
+   "decipher",
+   "diplomacy",
+   "disguise",
+   "driving",
+   "empathy",
+   "first_aid",
+   "flight",
+   "forgery",
+   "intimidate",
+   "know_culture",
+   "know_engineering",
+   "know_geo_econ",
+   "know_history",
+   "know_it",
+   "know_magic",
+   "know_monsters",
+   "know_nature",
+   "know_planes",
+   "know_politics",
+   "know_religion",
+   "know_war",
+   "linguistics",
+   "magic_art",
+   "magic_devices",
+   "mechanics",
+   "medicine",
+   "perception",
+   "piloting",
+   "search",
+   "self_hypnosis",
+   "siege_operation",
+   "sleight",
+   "stealth",
+   "survival",
+   "weapon_tricks"
+  ],
+  "spells": [
+   "abadar_s_truthtelling",
+   "abeyance",
+   "ablative_barrier",
+   "ablative_sphere",
+   "aboleth_s_lung",
+   "absolution",
+   "absorb_rune_i",
+   "absorb_rune_ii",
+   "absorb_rune_iii",
+   "absorb_toxicity",
+   "absorbing_inhalation",
+   "absorbing_touch",
+   "abstemiousness",
+   "absurdity",
+   "abundant_ammunition",
+   "abyssal_vermin",
+   "accelerate_poison",
+   "accept_affliction",
+   "accursed_glare",
+   "acid_arrow",
+   "acid_fog",
+   "acid_maw",
+   "acid_pit",
+   "acid_splash",
+   "acidic_spray",
+   "acute_senses",
+   "adhesive_blood",
+   "adhesive_spittle",
+   "adjuring_step",
+   "adjustable_disguise",
+   "adjustable_polymorph",
+   "adoration",
+   "adroit_retrieval",
+   "advanced_scurvy",
+   "aerial_tracks",
+   "age_resistance",
+   "age_resistance_greater",
+   "age_resistance_lesser",
+   "aggravate_affliction",
+   "aggressive_thundercloud",
+   "aggressive_thundercloud_greater",
+   "agonize",
+   "agonizing_rebuke",
+   "aid",
+   "air_breathing",
+   "air_bubble",
+   "air_geyser",
+   "air_of_authority",
+   "air_step",
+   "air_walk",
+   "air_walk_communal",
+   "akashic_communion",
+   "akashic_form",
+   "alarm",
+   "alaznist_s_jinx",
+   "alchemical_allocation",
+   "alchemical_tinkering",
+   "aldori_alacrity",
+   "align_weapon",
+   "align_weapon_communal",
+   "allegro",
+   "alleviate_addiction",
+   "alleviate_corruption",
+   "allfood",
+   "allied_cloak",
+   "alluring_light",
+   "alluring_spores",
+   "ally_across_time",
+   "alpha_instinct",
+   "alter_musical_instrument",
+   "alter_river",
+   "alter_self",
+   "alter_summoned_monster",
+   "alter_winds",
+   "amnesia",
+   "amplify_elixir",
+   "amplify_stench",
+   "analyze_aura",
+   "analyze_dweomer",
+   "ancestral_communion",
+   "ancestral_gift",
+   "ancestral_memory",
+   "ancestral_regression",
+   "anchored_step",
+   "angelic_aspect",
+   "angelic_aspect_greater",
+   "angelic_aspect_lesser",
+   "animal_ambassador",
+   "animal_aspect",
+   "animal_aspect_greater",
+   "animal_growth",
+   "animal_messenger",
+   "animal_purpose_training",
+   "animal_shapes",
+   "animal_trance",
+   "animate_dead",
+   "animate_dead_lesser",
+   "animate_objects",
+   "animate_plants",
+   "animate_rope",
+   "animus_mine",
+   "animus_mine_greater",
+   "anonymous_interaction",
+   "ant_haul",
+   "ant_haul_communal",
+   "anthropomorphic_animal",
+   "anti_incorporeal_shell",
+   "anti_summoning_shield",
+   "anticipate_peril",
+   "anticipate_thoughts",
+   "antilife_shell",
+   "antimagic_field",
+   "antipathy",
+   "antiplant_shell",
+   "antitech_field",
+   "antithetical_constraint",
+   "anywhere_but_here",
+   "apathy",
+   "ape_walk",
+   "aphasia",
+   "apparent_treachery",
+   "appearance_of_life",
+   "appearance_of_life_greater",
+   "apport_animal",
+   "apport_object",
+   "apsu_s_shining_scales",
+   "aquatic_cavalry",
+   "aquatic_trail",
+   "aqueous_orb",
+   "aram_zey_s_focus",
+   "aram_zey_s_trap_ward",
+   "arbitrament",
+   "arboreal_hammer",
+   "arcana_theft",
+   "arcane_cannon",
+   "arcane_concordance",
+   "arcane_disruption",
+   "arcane_eye",
+   "arcane_lock",
+   "arcane_mark",
+   "arcane_pocket",
+   "arcane_reinforcement",
+   "arcane_sight",
+   "arcane_sight_greater",
+   "archon_s_aura",
+   "archon_s_trumpet",
+   "ardor_s_onslaught",
+   "army_across_time",
+   "aroden_s_magic_army",
+   "aroden_s_spellbane",
+   "aroden_s_spellsword",
+   "arrow_eruption",
+   "arrow_of_law",
+   "artificer_s_curse",
+   "ascension",
+   "ash_storm",
+   "aspect_of_the_bear",
+   "aspect_of_the_falcon",
+   "aspect_of_the_nightingale",
+   "aspect_of_the_stag",
+   "aspect_of_the_wolf",
+   "assume_appearance",
+   "assume_appearance_greater",
+   "assumed_likeness",
+   "astral_projection",
+   "astral_projection_lesser",
+   "atavism",
+   "atavism_mass",
+   "atonement",
+   "audiovisual_hallucination",
+   "auditory_hallucination",
+   "augmenting_wall",
+   "augury",
+   "aura_alteration",
+   "aura_of_cannibalism",
+   "aura_of_distraction",
+   "aura_of_doom",
+   "aura_of_greater_courage",
+   "aura_of_inviolate_ownership",
+   "aura_of_the_unremarkable",
+   "aura_sight",
+   "authenticating_gaze",
+   "aversion",
+   "awaken",
+   "awaken_construct",
+   "awaken_the_devoured",
+   "babble",
+   "badger_s_ferocity",
+   "balance_of_suffering",
+   "baleful_polymorph",
+   "baleful_shadow_transmutation",
+   "ball_lightning",
+   "ban_corruption",
+   "bane",
+   "banish_seeming",
+   "banishing_blade",
+   "banishment",
+   "banshee_blast",
+   "baphomet_s_blessing",
+   "barbed_chains",
+   "bard_s_escape",
+   "barghest_feast",
+   "barkskin",
+   "barrow_haze",
+   "batrachian_surge",
+   "battering_blast",
+   "battle_trance",
+   "battlemind_link",
+   "beacon_of_guilt",
+   "beacon_of_luck",
+   "beanstalk",
+   "bear_s_endurance",
+   "bear_s_endurance_mass",
+   "beast_shape_i",
+   "beast_shape_ii",
+   "beast_shape_iii",
+   "beast_shape_iv",
+   "beastspeak",
+   "bed_of_iron",
+   "befuddled_combatant",
+   "beguiling_gift",
+   "beloved_of_the_forge",
+   "bereave",
+   "besmara_s_grasping_depths",
+   "bestow_auras",
+   "bestow_curse",
+   "bestow_curse_greater",
+   "bestow_grace",
+   "bestow_grace_of_the_champion",
+   "bestow_insight",
+   "bestow_planar_infusion_i",
+   "bestow_planar_infusion_ii",
+   "bestow_planar_infusion_iii",
+   "bestow_weapon_proficiency",
+   "betraying_sting",
+   "billowing_skirt",
+   "bilocation",
+   "bind_sage",
+   "binding",
+   "binding_earth",
+   "binding_earth_mass",
+   "bit_of_luck",
+   "bite_the_hand",
+   "bite_the_hand_mass",
+   "biting_words",
+   "black_mark",
+   "black_spot",
+   "black_sword_of_war",
+   "black_tentacles",
+   "blade_barrier",
+   "blade_lash",
+   "blade_of_bright_victory",
+   "blade_of_dark_triumph",
+   "blade_of_light",
+   "blade_snare",
+   "blade_tutor_s_spirit",
+   "bladed_dash",
+   "bladed_dash_greater",
+   "blasphemy",
+   "blast_barrier",
+   "blaze_of_glory",
+   "blazing_rainbow",
+   "bleaching_resistance",
+   "bleed",
+   "bleed_for_your_master",
+   "bleed_glory",
+   "bleeding_strike",
+   "blend",
+   "blend_with_surroundings",
+   "bless",
+   "bless_army",
+   "bless_water",
+   "bless_weapon",
+   "blessed_fist",
+   "blessing_of_courage_and_life",
+   "blessing_of_fervor",
+   "blessing_of_liberty",
+   "blessing_of_luck_and_resolve",
+   "blessing_of_luck_and_resolve_mass",
+   "blessing_of_the_mole",
+   "blessing_of_the_salamander",
+   "blessing_of_the_watch",
+   "blight",
+   "blightburn_weapon",
+   "blinding_ray",
+   "blindness_deafness",
+   "blink",
+   "blistering_invective",
+   "bloatbomb",
+   "blood_armor",
+   "blood_biography",
+   "blood_blaze",
+   "blood_boil",
+   "blood_crow_strike",
+   "blood_in_the_water",
+   "blood_mist",
+   "blood_money",
+   "blood_of_the_martyr",
+   "blood_rage",
+   "blood_salvation",
+   "blood_scent",
+   "blood_sentinel",
+   "blood_song",
+   "blood_tentacles",
+   "blood_ties",
+   "blood_transcription",
+   "bloodbath",
+   "bloodhound",
+   "bloodstone_mirror",
+   "bloody_arrows",
+   "bloody_claws",
+   "bloody_tears_and_jagged_smile",
+   "blot",
+   "blur",
+   "blurred_movement",
+   "body_capacitance",
+   "body_double",
+   "boiling_blood",
+   "bomber_s_eye",
+   "bone_fists",
+   "bone_flense",
+   "boneshaker",
+   "boneshatter",
+   "book_ward",
+   "borrow_corruption",
+   "borrow_fortune",
+   "borrow_skill",
+   "borrowed_time",
+   "bouncing_bomb_admixture",
+   "bouncy_body",
+   "bountiful_banquet",
+   "bow_spirit",
+   "bowstaff",
+   "brand",
+   "brand_greater",
+   "brand_of_conformity",
+   "brand_of_hobbling",
+   "brand_of_tracking",
+   "break",
+   "break_enchantment",
+   "break_greater",
+   "breath_of_life",
+   "breeze",
+   "brightest_light",
+   "brilliant_inspiration",
+   "bristle",
+   "brittle_portal",
+   "brow_gasher",
+   "build_trust",
+   "bull_s_strength",
+   "bull_s_strength_mass",
+   "bullet_shield",
+   "bullet_ward",
+   "bungle",
+   "buoyancy",
+   "burdened_thoughts",
+   "burn_corruption",
+   "burning_arc",
+   "burning_disarm",
+   "burning_entanglement",
+   "burning_gaze",
+   "burning_hands",
+   "burning_sands",
+   "burrow",
+   "burst_bonds",
+   "burst_of_adrenaline",
+   "burst_of_force",
+   "burst_of_glory",
+   "burst_of_insight",
+   "burst_of_nettles",
+   "burst_of_radiance",
+   "burst_of_speed",
+   "burst_with_light",
+   "business_booms",
+   "cackling_skull",
+   "cacophonous_call",
+   "cacophonous_call_mass",
+   "caging_bomb_admixture",
+   "calcific_touch",
+   "calculated_luck",
+   "calistria_s_guardian_wasps",
+   "call_animal",
+   "call_construct",
+   "call_lightning",
+   "call_lightning_storm",
+   "call_spirit",
+   "call_the_void",
+   "call_weapon",
+   "callback",
+   "callback_greater",
+   "calm_air",
+   "calm_animals",
+   "calm_emotions",
+   "calm_spirit",
+   "campfire_wall",
+   "canopic_conversion",
+   "cape_of_wasps",
+   "carrion_compass",
+   "carry_companion",
+   "cast_out",
+   "castigate",
+   "castigate_mass",
+   "cat_s_grace",
+   "cat_s_grace_mass",
+   "catatonia",
+   "cause_fear",
+   "caustic_blood",
+   "caustic_eruption",
+   "caustic_safeguard",
+   "cauterizing_weapon",
+   "cave_fangs",
+   "celestial_companion",
+   "celestial_healing",
+   "celestial_healing_greater",
+   "ceremony",
+   "certain_grip",
+   "chain_lightning",
+   "chain_of_perdition",
+   "chains_of_fire",
+   "chains_of_light",
+   "challenge_evil",
+   "chameleon_scales",
+   "chameleon_stride",
+   "chameleon_stride_greater",
+   "champion_s_bout",
+   "changestaff",
+   "channel_the_gift",
+   "channel_vigor",
+   "chant",
+   "chaos_hammer",
+   "charge_object",
+   "charitable_impulse",
+   "charm_animal",
+   "charm_fey",
+   "charm_monster",
+   "charm_monster_mass",
+   "charm_person",
+   "charm_person_mass",
+   "charnel_house",
+   "charon_s_dispensation",
+   "chastise",
+   "cheetah_s_sprint",
+   "chill_metal",
+   "chill_touch",
+   "chord_of_shards",
+   "circle_of_clarity",
+   "circle_of_death",
+   "claim_identity",
+   "claim_identity_greater",
+   "clairaudience_clairvoyance",
+   "clarion_call",
+   "clashing_rocks",
+   "cleanse",
+   "cleansing_fire",
+   "clear_grove",
+   "clenched_fist",
+   "cleromancy",
+   "climbing_beanstalk",
+   "cloak_of_chaos",
+   "cloak_of_dreams",
+   "cloak_of_secrets",
+   "cloak_of_shade",
+   "cloak_of_shadows",
+   "cloak_of_winds",
+   "clone",
+   "cloud_of_seasickness",
+   "cloud_shape",
+   "cloudkill",
+   "codespeak",
+   "cognitive_block",
+   "coin_shot",
+   "cold_ice_strike",
+   "cold_iron_fetters",
+   "collaborative_thaumaturgy",
+   "color_spray",
+   "command",
+   "command_greater",
+   "command_plants",
+   "command_undead",
+   "commune",
+   "commune_with_birds",
+   "commune_with_nature",
+   "commune_with_plane",
+   "commune_with_texts",
+   "companion_life_link",
+   "companion_mind_link",
+   "companion_transposition",
+   "compassionate_ally",
+   "compel_hostility",
+   "compel_tongue",
+   "compel_tongue_mass",
+   "compelling_rant",
+   "complex_hallucination",
+   "comprehend_languages",
+   "compulsive_liar",
+   "concealed_breath",
+   "condensed_ether",
+   "conditional_curse",
+   "conditional_favor",
+   "cone_of_cold",
+   "cone_of_slime",
+   "confess",
+   "confusion",
+   "confusion_lesser",
+   "conjuration_foil",
+   "conjure_black_pudding",
+   "conjure_carriage",
+   "conjure_deadfall",
+   "consecrate",
+   "constricting_coils",
+   "contact_entity_i",
+   "contact_entity_ii",
+   "contact_entity_iii",
+   "contact_entity_iv",
+   "contact_high",
+   "contact_nalfeshnee",
+   "contact_other_plane",
+   "contagion",
+   "contagion_greater",
+   "contagious_flame",
+   "contagious_suggestion",
+   "contagious_zeal",
+   "contest_of_skill",
+   "contingency",
+   "contingent_action",
+   "contingent_scroll",
+   "contingent_venom",
+   "continual_flame",
+   "control_construct",
+   "control_plants",
+   "control_summoned_creature",
+   "control_undead",
+   "control_vermin",
+   "control_water",
+   "control_weather",
+   "control_winds",
+   "controlled_fireball",
+   "conversing_wind",
+   "coordinated_effort",
+   "corpse_hammer",
+   "corpse_lanterns",
+   "corrosive_consumption",
+   "corrosive_touch",
+   "corruption_resistance",
+   "cosmic_ray",
+   "counterbalancing_aura",
+   "countless_eyes",
+   "covetous_aura",
+   "covetous_urge",
+   "coward_s_cowl",
+   "coward_s_lament",
+   "crafter_s_curse",
+   "crafter_s_fortune",
+   "crafter_s_nightmare",
+   "create_armaments",
+   "create_demiplane",
+   "create_demiplane_greater",
+   "create_demiplane_lesser",
+   "create_drug",
+   "create_food_and_water",
+   "create_greater_undead",
+   "create_holds",
+   "create_mindscape",
+   "create_mindscape_greater",
+   "create_pit",
+   "create_soul_gem",
+   "create_treasure_map",
+   "create_undead",
+   "create_variant_mummy",
+   "create_water",
+   "creeping_doom",
+   "creeping_ice",
+   "crime_of_opportunity",
+   "crime_wave",
+   "crimson_breath",
+   "crimson_confession",
+   "cruel_jaunt",
+   "crusader_s_edge",
+   "crushing_despair",
+   "crushing_hand",
+   "cultural_adaptation",
+   "cup_of_dust",
+   "curative_distillation",
+   "cure_critical_wounds",
+   "cure_critical_wounds_mass",
+   "cure_light_wounds",
+   "cure_light_wounds_mass",
+   "cure_moderate_wounds",
+   "cure_moderate_wounds_mass",
+   "cure_serious_wounds",
+   "cure_serious_wounds_mass",
+   "curse_item",
+   "curse_major",
+   "curse_of_befouled_fortune",
+   "curse_of_burning_sleep",
+   "curse_of_disgust",
+   "curse_of_fell_seasons",
+   "curse_of_keeping",
+   "curse_of_magic_negation",
+   "curse_of_night",
+   "curse_of_the_outcast",
+   "curse_of_unexpected_death",
+   "curse_terrain",
+   "curse_terrain_greater",
+   "curse_terrain_lesser",
+   "curse_terrain_supreme",
+   "curse_water",
+   "cursed_earth",
+   "cursed_treasure",
+   "cushioning_bands",
+   "cyclic_reincarnation",
+   "daemon_ward",
+   "daggermark_s_exchange",
+   "dahak_s_release",
+   "damnation",
+   "damnation_of_memory",
+   "damnation_stride",
+   "damp_powder",
+   "dance_of_a_hundred_cuts",
+   "dance_of_a_thousand_cuts",
+   "dancing_darkness",
+   "dancing_lantern",
+   "dancing_lights",
+   "dark_light",
+   "dark_whispers",
+   "darkness",
+   "darkvault",
+   "darkvision",
+   "darkvision_communal",
+   "darkvision_greater",
+   "darting_duplicate",
+   "daybreak_arrow",
+   "daylight",
+   "daywalker",
+   "daze",
+   "daze_mass",
+   "daze_monster",
+   "dazzling_blade",
+   "dazzling_blade_mass",
+   "dead_eye_s_arrow",
+   "deadeye_s_lore",
+   "deadly_finale",
+   "deadly_juggernaut",
+   "deadman_s_contingency",
+   "deafening_song_bolt",
+   "death_candle",
+   "death_clutch",
+   "death_from_below",
+   "death_knell",
+   "death_knell_aura",
+   "death_knell_aura_greater",
+   "death_pact",
+   "death_ward",
+   "deathless",
+   "deathwatch",
+   "deathwine",
+   "debilitating_pain",
+   "debilitating_pain_mass",
+   "debilitating_portent",
+   "decapitate",
+   "deceitful_veneer",
+   "deceptive_redundancy",
+   "decollate",
+   "decompose_corpse",
+   "decrepit_disguise",
+   "deep_slumber",
+   "deeper_darkness",
+   "defending_bone",
+   "defensive_shock",
+   "defile_armor",
+   "deflect_blame",
+   "deflection",
+   "defoliate",
+   "deft_digits",
+   "deivon_s_parry",
+   "deja_vu",
+   "delay_disease",
+   "delay_pain",
+   "delay_poison",
+   "delay_poison_communal",
+   "delayed_blast_fireball",
+   "delayed_consumption",
+   "delusional_pride",
+   "demand",
+   "demand_offering",
+   "demanding_message",
+   "demanding_message_mass",
+   "denounce",
+   "depilate",
+   "desecrate",
+   "desperate_weapon",
+   "destabilize_powder",
+   "destroy_robot",
+   "destruction",
+   "detect_aberration",
+   "detect_animals_or_plants",
+   "detect_anxieties",
+   "detect_chaos",
+   "detect_charm",
+   "detect_demon",
+   "detect_desires",
+   "detect_evil",
+   "detect_fiendish_presence",
+   "detect_good",
+   "detect_law",
+   "detect_magic",
+   "detect_magic_greater",
+   "detect_metal",
+   "detect_mindscape",
+   "detect_poison",
+   "detect_psychic_significance",
+   "detect_radiation",
+   "detect_relations",
+   "detect_scrying",
+   "detect_secret_doors",
+   "detect_snares_and_pits",
+   "detect_the_faithful",
+   "detect_thoughts",
+   "detect_undead",
+   "determine_depth",
+   "detonate",
+   "detoxify",
+   "devil_snare",
+   "devolution",
+   "diagnose_disease",
+   "dictum",
+   "die_for_your_master",
+   "dimension_door",
+   "dimensional_anchor",
+   "dimensional_blade",
+   "dimensional_bounce",
+   "dimensional_lock",
+   "diminish_plants",
+   "diminish_resistance",
+   "diminished_detection",
+   "dirge_of_the_victorious_knights",
+   "disable_construct",
+   "discern_lies",
+   "discern_location",
+   "discern_next_of_kin",
+   "discern_value",
+   "discharge",
+   "discharge_greater",
+   "discordant_blast",
+   "discovery_torch",
+   "disfiguring_touch",
+   "disguise_other",
+   "disguise_self",
+   "disguise_weapon",
+   "disintegrate",
+   "dismissal",
+   "dispel_balance",
+   "dispel_chaos",
+   "dispel_evil",
+   "dispel_good",
+   "dispel_law",
+   "dispel_magic",
+   "dispel_magic_greater",
+   "displacement",
+   "display_aversion",
+   "disrupt_link",
+   "disrupt_silence",
+   "disrupt_undead",
+   "disrupting_weapon",
+   "dissolution",
+   "distracting_cacophony",
+   "distressing_tone",
+   "divide_mind",
+   "divination",
+   "divine_arrow",
+   "divine_favor",
+   "divine_power",
+   "divine_pursuit",
+   "divine_transfer",
+   "divine_vessel",
+   "dominate_animal",
+   "dominate_monster",
+   "dominate_person",
+   "domination_link",
+   "dongun_shaper_s_touch",
+   "doom",
+   "dousing_rain",
+   "draconic_ally",
+   "draconic_malice",
+   "draconic_reservoir",
+   "draconic_suppression",
+   "dragon_s_breath",
+   "dragon_turtle_shell",
+   "dragonvoice",
+   "drain_poison",
+   "dread_bolt",
+   "dreadscape",
+   "dream",
+   "dream_council",
+   "dream_dalliance",
+   "dream_feast",
+   "dream_reality",
+   "dream_scan",
+   "dream_shield",
+   "dream_travel",
+   "dream_voyage",
+   "drench",
+   "dress_corpse",
+   "dungeonsight",
+   "duplicate_familiar",
+   "dust_form",
+   "dust_of_twilight",
+   "dust_ward",
+   "dweomer_retaliation",
+   "eagle_aerie",
+   "eagle_eye",
+   "eagle_s_splendor",
+   "eagle_s_splendor_mass",
+   "eaglesoul",
+   "ear_piercing_scream",
+   "early_judgment",
+   "ears_of_the_city",
+   "earsend",
+   "earth_glide",
+   "earth_tremor",
+   "earthquake",
+   "echean_s_excellent_enclosure",
+   "echo",
+   "echolocation",
+   "ectoplasmic_eruption",
+   "ectoplasmic_hand",
+   "ectoplasmic_snare",
+   "effortless_armor",
+   "ego_whip_i",
+   "ego_whip_ii",
+   "ego_whip_iii",
+   "ego_whip_iv",
+   "ego_whip_v",
+   "egorian_diplomacy",
+   "eldritch_conduit",
+   "eldritch_conduit_greater",
+   "eldritch_fever",
+   "elemental_assessor",
+   "elemental_aura",
+   "elemental_body_i",
+   "elemental_body_ii",
+   "elemental_body_iii",
+   "elemental_body_iv",
+   "elemental_bombardment",
+   "elemental_mastery",
+   "elemental_speech",
+   "elemental_swarm",
+   "elemental_touch",
+   "elude_time",
+   "emblazon_crest",
+   "emblem_of_greed",
+   "embrace_destiny",
+   "emergency_force_sphere",
+   "emotive_block",
+   "empathy_conduit",
+   "empower_holy_water",
+   "enchantment_foil",
+   "enchantment_sight",
+   "endothermic_touch",
+   "endure_elements",
+   "endure_elements_communal",
+   "enemy_hammer",
+   "enemy_insight",
+   "enemy_s_heart",
+   "energy_drain",
+   "energy_hack",
+   "energy_siege_shot",
+   "energy_siege_shot_greater",
+   "enervation",
+   "enhance_water",
+   "enlarge_person",
+   "enlarge_person_mass",
+   "enlarge_tail",
+   "enlightened_step",
+   "enshroud_thoughts",
+   "entangle",
+   "enter_image",
+   "enthrall",
+   "entice_fey",
+   "entice_fey_greater",
+   "entice_fey_lesser",
+   "enticing_adulation",
+   "entomb",
+   "entrap_spirit",
+   "entropic_shield",
+   "envious_urge",
+   "epidemic",
+   "erase",
+   "erase_impressions",
+   "erode_defenses",
+   "eroding_ray",
+   "eruptive_pustules",
+   "escape_alarm",
+   "escaping_ward",
+   "ether_step",
+   "ethereal_envelope",
+   "ethereal_envelopment",
+   "ethereal_fists",
+   "ethereal_jaunt",
+   "etherealness",
+   "etheric_shards",
+   "euphoric_cloud",
+   "euphoric_tranquility",
+   "evaluator_s_lens",
+   "evolution_surge",
+   "evolution_surge_greater",
+   "evolution_surge_lesser",
+   "excruciating_deformation",
+   "expeditious_construction",
+   "expeditious_excavation",
+   "expeditious_retreat",
+   "expend",
+   "explode_head",
+   "explosion_of_rot",
+   "explosive_runes",
+   "exquisite_accompaniment",
+   "extreme_buoyancy",
+   "extreme_flexibility",
+   "eyebite",
+   "eyes_of_the_void",
+   "fable_tapestry",
+   "fabricate",
+   "fabricate_bullets",
+   "fabricate_disguise",
+   "face_of_the_devourer",
+   "faerie_fire",
+   "fairness",
+   "fairy_ring_retreat",
+   "fallback_strategy",
+   "false_alibi",
+   "false_belief",
+   "false_face",
+   "false_future",
+   "false_life",
+   "false_life_greater",
+   "false_resurrection",
+   "false_resurrection_greater",
+   "false_vision",
+   "false_vision_greater",
+   "familiar_double",
+   "familiar_figment",
+   "familiar_melding",
+   "fear",
+   "fear_the_sun",
+   "fearsome_duplicate",
+   "feast_of_ashes",
+   "feast_on_fear",
+   "feather_fall",
+   "feather_step",
+   "feather_step_mass",
+   "feeblemind",
+   "ferment",
+   "fester",
+   "fester_mass",
+   "fey_form_i",
+   "fey_form_ii",
+   "fey_form_iii",
+   "fey_form_iv",
+   "fey_gate",
+   "fickle_winds",
+   "fiendish_wrath",
+   "fiery_body",
+   "fiery_runes",
+   "fiery_shuriken",
+   "film_of_filth",
+   "final_sacrifice",
+   "find_fault",
+   "find_quarry",
+   "find_the_path",
+   "find_traps",
+   "finger_of_death",
+   "fins_to_feet",
+   "fire_breath",
+   "fire_dart",
+   "fire_of_entanglement",
+   "fire_of_judgment",
+   "fire_of_vengeance",
+   "fire_s_friend",
+   "fire_seeds",
+   "fire_shield",
+   "fire_snake",
+   "fire_sneeze",
+   "fire_storm",
+   "fire_trail",
+   "fire_trap",
+   "fireball",
+   "firebelly",
+   "firebrand",
+   "firefall",
+   "firestream",
+   "firewalker_s_meditation",
+   "first_world_revisions",
+   "flame_arrow",
+   "flame_blade",
+   "flame_strike",
+   "flames_of_the_faithful",
+   "flaming_aura",
+   "flaming_sphere",
+   "flaming_sphere_greater",
+   "flare",
+   "flare_burst",
+   "flash_fire",
+   "flash_forward",
+   "flashfire",
+   "fleeting_defect",
+   "fleeting_memory",
+   "fleeting_memory_mass",
+   "flesh_puppet",
+   "flesh_puppet_horde",
+   "flesh_to_stone",
+   "flesh_wall",
+   "fleshcurdle",
+   "fleshwarping_swarm",
+   "fleshworm_infestation",
+   "fleshy_facade",
+   "flexible_fury",
+   "flexile_curse",
+   "flickering_lights",
+   "floating_disk",
+   "fluid_form",
+   "flurry_of_snowballs",
+   "fly",
+   "fly_mass",
+   "focused_scrutiny",
+   "foe_to_friend",
+   "fog_cloud",
+   "follow_aura",
+   "font_of_spirit_magic",
+   "fool_s_forbiddance",
+   "fool_s_gold",
+   "fool_s_teleport",
+   "forbid_action",
+   "forbid_action_greater",
+   "forbiddance",
+   "force_anchor",
+   "force_hook_charge",
+   "force_punch",
+   "force_sword",
+   "forcecage",
+   "forced_quiet",
+   "forced_repentance",
+   "forceful_hand",
+   "forceful_strike",
+   "foresight",
+   "forest_friend",
+   "forest_s_sense",
+   "foretell_failure",
+   "forgetful_slumber",
+   "form_of_the_alien_dragon_i",
+   "form_of_the_alien_dragon_ii",
+   "form_of_the_alien_dragon_iii",
+   "form_of_the_dragon_i",
+   "form_of_the_dragon_ii",
+   "form_of_the_dragon_iii",
+   "form_of_the_exotic_dragon_i",
+   "form_of_the_exotic_dragon_ii",
+   "form_of_the_exotic_dragon_iii",
+   "foster_hatred",
+   "fox_s_cunning",
+   "fox_s_cunning_mass",
+   "fractions_of_heal_and_harm",
+   "free_spirit",
+   "free_swim",
+   "freedom",
+   "freedom_of_movement",
+   "freedom_s_toast",
+   "freezing_sphere",
+   "frightful_aspect",
+   "frigid_souls",
+   "frigid_touch",
+   "frost_fall",
+   "frost_mammoth",
+   "frostbite",
+   "frosthammer",
+   "frosty_aura",
+   "frozen_note",
+   "full_pouch",
+   "fumblestep",
+   "fumbletongue",
+   "funereal_weapon",
+   "fungal_blisters",
+   "fungal_infestation",
+   "furious_fire_barrage",
+   "fury_of_the_sun",
+   "gallant_inspiration",
+   "garden_of_peril",
+   "garrulous_grin",
+   "gaseous_form",
+   "gate",
+   "geas_lesser",
+   "geas_quest",
+   "geb_s_hammer",
+   "geniekind",
+   "genius_avaricious",
+   "gentle_breeze",
+   "gentle_repose",
+   "geomessage",
+   "getaway",
+   "geyser",
+   "ghost_brand",
+   "ghost_sound",
+   "ghost_whip",
+   "ghost_wolf",
+   "ghostbane_dirge",
+   "ghostbane_dirge_mass",
+   "ghostly_disguise",
+   "ghoul_hunger",
+   "ghoul_touch",
+   "giant_form_i",
+   "giant_form_ii",
+   "giant_vermin",
+   "gift_of_the_deep",
+   "gilded_whispers",
+   "gird_ally",
+   "glibness",
+   "glide",
+   "glimpse_of_the_akashic",
+   "glimpse_of_truth",
+   "glitterdust",
+   "globe_of_invulnerability",
+   "globe_of_invulnerability_lesser",
+   "globe_of_tranquil_water",
+   "gloomblind_bolts",
+   "glue_seal",
+   "glyph_of_warding",
+   "glyph_of_warding_greater",
+   "golden_guise",
+   "good_hope",
+   "goodberry",
+   "gorum_s_armor",
+   "gozreh_s_trident",
+   "grace",
+   "grand_curse",
+   "grand_destiny",
+   "grappling_scarf",
+   "grasp",
+   "grasping_corpse",
+   "grasping_hand",
+   "grasping_tentacles",
+   "grave_words",
+   "gravel_vortex",
+   "gravity_bow",
+   "gravity_sphere",
+   "gravity_well",
+   "grease",
+   "grease_greater",
+   "greater_reversion",
+   "green_caress",
+   "greensight",
+   "grim_stalker",
+   "groundswell",
+   "grove_of_respite",
+   "guardian_armor",
+   "guardian_monument_greater",
+   "guardian_monument_lesser",
+   "guardian_of_faith",
+   "guarding_knowledge",
+   "guards_and_wards",
+   "guidance",
+   "guiding_star",
+   "gullibility",
+   "gust_of_wind",
+   "gusting_sphere",
+   "hairline_fractures",
+   "half_blood_extraction",
+   "halfling_vengeance",
+   "halfling_vengeance_mass",
+   "hallow",
+   "hallucinatory_terrain",
+   "hallucinogenic_smoke",
+   "halt_undead",
+   "hammer_of_mending",
+   "handy_grapnel",
+   "hanspur_s_flotsam_vessel",
+   "harm",
+   "harmless_form",
+   "harrowing",
+   "harrowing_greater",
+   "harvest_knowledge",
+   "harvest_season",
+   "haste",
+   "hasten_judgment",
+   "haunted_fey_aspect",
+   "haunting_choir",
+   "haunting_mists",
+   "haunting_reminder",
+   "haze_of_dreams",
+   "heal",
+   "heal_mass",
+   "heal_mount",
+   "healing_flames",
+   "healing_leak",
+   "healing_thief",
+   "healing_token",
+   "healing_warmth",
+   "heart_of_the_mammoth",
+   "heart_of_the_metal",
+   "heat_metal",
+   "heatstroke",
+   "heavy_water",
+   "heckle",
+   "hedging_weapons",
+   "heightened_awareness",
+   "heightened_reflexes",
+   "hellfire_ray",
+   "hellmouth_lash",
+   "helping_hand",
+   "heretic_s_tongue",
+   "hermean_potential",
+   "hero_s_defiance",
+   "heroes_feast",
+   "heroic_finale",
+   "heroic_fortune",
+   "heroic_fortune_mass",
+   "heroic_invocation",
+   "heroism",
+   "heroism_greater",
+   "hex_glyph",
+   "hex_glyph_greater",
+   "hex_vulnerability",
+   "hex_ward",
+   "hibernate",
+   "hidden_blades",
+   "hidden_knowledge",
+   "hidden_presence",
+   "hidden_speech",
+   "hidden_spring",
+   "hide_bruises",
+   "hide_campsite",
+   "hide_from_animals",
+   "hide_from_undead",
+   "hide_weapon",
+   "hideous_laughter",
+   "hobble",
+   "hobbling_bomb_admixture",
+   "hold_animal",
+   "hold_fey",
+   "hold_monster",
+   "hold_monster_mass",
+   "hold_person",
+   "hold_person_mass",
+   "hold_portal",
+   "hollow_blades",
+   "hollow_heroism",
+   "hollow_heroism_greater",
+   "holy_aura",
+   "holy_ice",
+   "holy_ice_weapon",
+   "holy_javelin",
+   "holy_shield",
+   "holy_smite",
+   "holy_sword",
+   "holy_whisper",
+   "holy_word",
+   "homeward_bound",
+   "honeyed_tongue",
+   "hoodwink",
+   "horn_of_pursuit",
+   "horrid_wilting",
+   "horrific_doubles",
+   "horrifying_visage",
+   "hostile_juxtaposition",
+   "hostile_juxtaposition_greater",
+   "hostile_levitation",
+   "howling_agony",
+   "human_potential",
+   "human_potential_mass",
+   "hunger_for_flesh",
+   "hunger_for_flesh_mass",
+   "hungry_darkness",
+   "hungry_earth",
+   "hungry_pit",
+   "hunter_s_blessing",
+   "hunter_s_eye",
+   "hunter_s_friend",
+   "hunter_s_howl",
+   "hunter_s_lore",
+   "huntmaster_s_spear",
+   "hydraulic_push",
+   "hydraulic_torrent",
+   "hydrophobia",
+   "hymn_of_mercy",
+   "hymn_of_peace",
+   "hypercognition",
+   "hypnotic_pattern",
+   "hypnotism",
+   "hypnotism_greater",
+   "ice_armor",
+   "ice_body",
+   "ice_crystal_teleport",
+   "ice_slick",
+   "ice_spears",
+   "ice_storm",
+   "icicle_dagger",
+   "icy_prison",
+   "icy_prison_mass",
+   "id_insinuation_i",
+   "id_insinuation_ii",
+   "id_insinuation_iii",
+   "id_insinuation_iv",
+   "identify",
+   "ignoble_form",
+   "ill_omen",
+   "illusion_of_calm",
+   "illusion_of_treachery",
+   "illusion_of_treachery_greater",
+   "illusory_crowd",
+   "illusory_hoard",
+   "illusory_maze",
+   "illusory_poison",
+   "illusory_script",
+   "illusory_wall",
+   "imbue_army_special_ability",
+   "imbue_hex",
+   "imbue_with_addiction",
+   "imbue_with_aura",
+   "imbue_with_elemental_might",
+   "imbue_with_flight",
+   "imbue_with_spell_ability",
+   "impart_mind",
+   "impenetrable_veil",
+   "implant_false_reading",
+   "implant_urge",
+   "implanted_projection",
+   "implosion",
+   "impossible_angles",
+   "imprisonment",
+   "improve_trap",
+   "incendiary_cloud",
+   "incendiary_runes",
+   "incessant_buzzing",
+   "incorporeal_chains",
+   "infernal_challenger",
+   "infernal_healing",
+   "infernal_healing_greater",
+   "inflict_critical_wounds",
+   "inflict_critical_wounds_mass",
+   "inflict_light_wounds",
+   "inflict_light_wounds_mass",
+   "inflict_moderate_wounds",
+   "inflict_moderate_wounds_mass",
+   "inflict_pain",
+   "inflict_pain_mass",
+   "inflict_serious_wounds",
+   "inflict_serious_wounds_mass",
+   "infuse_decay",
+   "infuse_robot",
+   "infuse_self",
+   "inheritor_s_smite",
+   "inhibiting_patterns",
+   "inner_focus",
+   "innocence",
+   "innocuous_shape",
+   "insanity",
+   "insect_plague",
+   "insect_scouts",
+   "insect_spies",
+   "insect_spies_greater",
+   "inspiring_recovery",
+   "instant_armor",
+   "instant_enemy",
+   "instant_fake",
+   "instant_portrait",
+   "instant_restoration",
+   "instant_summons",
+   "instant_summons_greater",
+   "instant_weapon",
+   "instigate_psychic_duel",
+   "instrument_of_agony",
+   "intellect_fortress_i",
+   "intellect_fortress_ii",
+   "intellect_fortress_iii",
+   "intensify_psyche",
+   "interplanetary_teleport",
+   "interposing_hand",
+   "interrogation",
+   "interrogation_greater",
+   "inveigle_monster",
+   "inveigle_person",
+   "investigative_mind",
+   "invigorate",
+   "invigorate_mass",
+   "invigorating_poison",
+   "invisibility",
+   "invisibility_alarm",
+   "invisibility_bubble",
+   "invisibility_bubble_giant",
+   "invisibility_bubble_mass",
+   "invisibility_greater",
+   "invisibility_mass",
+   "invisibility_purge",
+   "invisibility_sphere",
+   "invoke_deity",
+   "invoke_primal_power",
+   "iron_body",
+   "iron_spine",
+   "iron_stake",
+   "ironbeard",
+   "ironbloom_sprouts",
+   "ironskin",
+   "ironwood",
+   "irradiate",
+   "irregular_size",
+   "irresistible_dance",
+   "irriseni_mirror_sight",
+   "isolate",
+   "itching_curse",
+   "ja_noi_aspect",
+   "janni_s_jaunt",
+   "jatembe_s_ire",
+   "jealous_rage",
+   "jester_s_jaunt",
+   "jitterbugs",
+   "jolt",
+   "jolting_portent",
+   "joyful_rapture",
+   "judgment_light",
+   "judgment_undone",
+   "jump",
+   "jungle_mind",
+   "jury_rig",
+   "kalistocrat_s_nightmare",
+   "karmic_blessing",
+   "keen_edge",
+   "keen_senses",
+   "keep_watch",
+   "keyhole",
+   "khain_s_army",
+   "ki_arrow",
+   "ki_leech",
+   "ki_shout",
+   "kinetic_reverberation",
+   "king_s_castle",
+   "kiss_of_the_first_world",
+   "knight_s_calling",
+   "knock",
+   "knock_mass",
+   "know_direction",
+   "know_peerage",
+   "know_the_enemy",
+   "kreighton_s_perusal",
+   "lament_of_summer_s_last_breath",
+   "languid_bomb_admixture",
+   "languid_venom",
+   "lash_of_the_astradaemon",
+   "last_azlanti_s_defending_sword",
+   "last_azlanti_s_defending_sword_mass",
+   "lay_of_the_land",
+   "lead_anchor",
+   "lead_blades",
+   "lead_plating",
+   "leashed_shackles",
+   "legend_lore",
+   "legendary_proportions",
+   "lend_judgment",
+   "lend_judgment_greater",
+   "lend_path",
+   "levitate",
+   "liberating_command",
+   "life_blast",
+   "life_bubble",
+   "life_channel",
+   "life_conduit",
+   "life_conduit_greater",
+   "life_conduit_improved",
+   "life_current",
+   "life_of_crime",
+   "life_pact",
+   "life_shield",
+   "light",
+   "light_2",
+   "light_lance",
+   "light_of_iomedae",
+   "light_prison",
+   "lighten_object",
+   "lighten_object_mass",
+   "lightfingers",
+   "lightning_arc",
+   "lightning_bolt",
+   "lightning_lash",
+   "lightning_lash_bomb_admixture",
+   "lily_pad_stride",
+   "limited_wish",
+   "limp_lash",
+   "line_in_the_sand",
+   "linebreaker",
+   "linked_legacy",
+   "lipstitch",
+   "liquefy",
+   "lissalan_snake_sigil",
+   "litany_of_defense",
+   "litany_of_eloquence",
+   "litany_of_entanglement",
+   "litany_of_escape",
+   "litany_of_madness",
+   "litany_of_righteousness",
+   "litany_of_sight",
+   "litany_of_sloth",
+   "litany_of_the_red_crusader",
+   "litany_of_thunder",
+   "litany_of_truth",
+   "litany_of_vengeance",
+   "litany_of_warding",
+   "litany_of_weakness",
+   "liveoak",
+   "loathsome_veil",
+   "locate_creature",
+   "locate_gate",
+   "locate_object",
+   "locate_portal",
+   "locate_weakness",
+   "lock_gaze",
+   "lockjaw",
+   "locksight",
+   "long_arm",
+   "longshot",
+   "longstrider",
+   "longstrider_greater",
+   "lose_the_trail",
+   "lost_legacy",
+   "lost_locale",
+   "lost_passage",
+   "lover_s_vengeance",
+   "lucky_number",
+   "lullaby",
+   "lunar_veil",
+   "mad_hallucination",
+   "mad_monkeys",
+   "mad_sultan_s_melody",
+   "maddening_oubliette",
+   "mage_armor",
+   "mage_hand",
+   "mage_s_crawl_space",
+   "mage_s_decree",
+   "mage_s_disjunction",
+   "mage_s_evasion",
+   "mage_s_faithful_hound",
+   "mage_s_lucubration",
+   "mage_s_magnificent_mansion",
+   "mage_s_private_sanctum",
+   "mage_s_sword",
+   "magic_aura",
+   "magic_aura_greater",
+   "magic_boulder",
+   "magic_circle_against_chaos",
+   "magic_circle_against_evil",
+   "magic_circle_against_good",
+   "magic_circle_against_law",
+   "magic_circle_against_technology",
+   "magic_fang",
+   "magic_fang_greater",
+   "magic_jar",
+   "magic_missile",
+   "magic_mouth",
+   "magic_siege_engine",
+   "magic_siege_engine_greater",
+   "magic_stone",
+   "magic_vestment",
+   "magic_weapon",
+   "magic_weapon_greater",
+   "magical_beast_shape",
+   "magnetic_field",
+   "magnifying_chime",
+   "majestic_image",
+   "major_creation",
+   "major_image",
+   "major_phantom_object",
+   "make_lost",
+   "make_whole",
+   "make_whole_greater",
+   "malediction",
+   "malfunction",
+   "malicious_spite",
+   "mantle_of_calm",
+   "mantle_of_doubt",
+   "mantle_of_the_magic_warriors",
+   "marching_chant",
+   "marid_s_mastery",
+   "marionette_possession",
+   "mark_of_blood",
+   "mark_of_justice",
+   "mark_of_obvious_ethics",
+   "mark_of_the_reptile_god",
+   "marks_of_forbiddance",
+   "martial_marionette",
+   "martial_telekinesis",
+   "martyr_s_bargain",
+   "martyr_s_last_blessing",
+   "mask_dweomer",
+   "mask_dweomer_communal",
+   "mask_from_divination",
+   "masochistic_shadow",
+   "massacre",
+   "master_s_escape",
+   "master_s_mutation",
+   "masterwork_transformation",
+   "matchmaker",
+   "mathematical_curse",
+   "maw_of_chaos",
+   "maze",
+   "maze_of_madness_and_suffering",
+   "medusa_s_bane",
+   "meld_into_stone",
+   "memorize_page",
+   "memory_lapse",
+   "memory_of_function",
+   "mending",
+   "mental_barrier_i",
+   "mental_barrier_ii",
+   "mental_barrier_iii",
+   "mental_barrier_iv",
+   "mental_barrier_v",
+   "mental_block",
+   "merge_with_familiar",
+   "message",
+   "metabolic_molting",
+   "meteor_swarm",
+   "meticulous_match",
+   "miasmal_dread",
+   "miasmatic_form",
+   "microcosm",
+   "mighty_fist_of_the_earth",
+   "mind_blank",
+   "mind_blank_communal",
+   "mind_fog",
+   "mind_maze",
+   "mind_over_matter",
+   "mind_probe",
+   "mind_swap",
+   "mind_swap_major",
+   "mind_thrust_i",
+   "mind_thrust_ii",
+   "mind_thrust_iii",
+   "mind_thrust_iv",
+   "mind_thrust_v",
+   "mind_thrust_vi",
+   "mindlink",
+   "mindlocked_messenger",
+   "mindscape_door",
+   "mindshock",
+   "mindwipe",
+   "minor_creation",
+   "minor_dream",
+   "minor_image",
+   "minor_phantom_object",
+   "minor_reversion",
+   "minor_reversion_mass",
+   "miracle",
+   "mirage",
+   "mirage_arcana",
+   "mirror_hideaway",
+   "mirror_image",
+   "mirror_mantis",
+   "mirror_polish",
+   "mirror_strike",
+   "mirror_transport",
+   "mischievous_shadow",
+   "misdirection",
+   "miserable_pity",
+   "mislead",
+   "mnemonic_enhancer",
+   "modify_memory",
+   "molten_orb",
+   "moment_of_greatness",
+   "moment_of_prescience",
+   "monkey_fish",
+   "monstrous_extremities",
+   "monstrous_physique_i",
+   "monstrous_physique_ii",
+   "monstrous_physique_iii",
+   "monstrous_physique_iv",
+   "moonrise_arrow",
+   "moonstruck",
+   "morning_sun",
+   "mortal_terror",
+   "motes_of_dusk_and_dawn",
+   "mount",
+   "mount_communal",
+   "move_earth",
+   "mud_buddy",
+   "mudball",
+   "muffle_sound",
+   "murderous_command",
+   "murderous_crow",
+   "music_of_the_spheres",
+   "mutagenic_touch",
+   "mydriatic_spontaneity",
+   "mydriatic_spontaneity_mass",
+   "mythic_severance",
+   "naga_shape_i",
+   "naga_shape_ii",
+   "naga_shape_iii",
+   "named_bullet",
+   "named_bullet_greater",
+   "nap_stack",
+   "natural_rhythm",
+   "nature_s_exile",
+   "nature_s_paths",
+   "nature_s_ravages",
+   "nature_s_ravages_greater",
+   "nauseating_dart",
+   "nauseating_trail",
+   "necromantic_burden",
+   "necrostasis",
+   "negate_aroma",
+   "negative_reaction",
+   "nereid_s_grace",
+   "neutral_buoyancy",
+   "neutralize_poison",
+   "neutralize_poison_greater",
+   "nex_s_secret_workshop",
+   "night_blindness",
+   "night_of_blades",
+   "night_terrors",
+   "nightmare",
+   "nine_lives",
+   "nixie_s_lure",
+   "node_of_blasting",
+   "nondetection",
+   "nondetection_communal",
+   "nondetection_lesser",
+   "numerological_evocation",
+   "numerological_resistance",
+   "oasis",
+   "oath_of_anonymity",
+   "oath_of_justice",
+   "oath_of_peace",
+   "object_possession",
+   "object_possession_greater",
+   "object_possession_lesser",
+   "object_reading",
+   "obscure_object",
+   "obscure_poison",
+   "obscured_script",
+   "obscuring_mist",
+   "obsidian_flow",
+   "old_salt_s_curse",
+   "oneiric_horror",
+   "oneiric_horror_greater",
+   "ooze_form_i",
+   "ooze_form_ii",
+   "ooze_form_iii",
+   "open_and_shut",
+   "open_arms",
+   "open_book",
+   "open_close",
+   "open_the_dead_roads",
+   "opportunistic_loyalty",
+   "oppressive_boredom",
+   "oracle_s_burden",
+   "oracle_s_vessel",
+   "orb_of_the_void",
+   "orchid_s_drop",
+   "order_s_wrath",
+   "out_of_sight",
+   "outbreak",
+   "overland_flight",
+   "overlook",
+   "overstimulate",
+   "overwhelming_grief",
+   "overwhelming_poison",
+   "overwhelming_presence",
+   "owl_s_wisdom",
+   "owl_s_wisdom_mass",
+   "pack_empathy",
+   "page_bound_epiphany",
+   "pain_strike",
+   "pain_strike_mass",
+   "painful_revelation",
+   "paladin_s_sacrifice",
+   "pale_flame",
+   "paragon_surge",
+   "paranoia",
+   "parasitic_soul",
+   "parchment_swarm",
+   "particulate_form",
+   "pass_without_trace",
+   "passing_fancy",
+   "passing_fancy_mass",
+   "passwall",
+   "path_of_glory",
+   "path_of_glory_greater",
+   "path_of_the_winds",
+   "peace_bond",
+   "peacebond",
+   "peacebond_greater",
+   "peasant_armaments",
+   "peerless_integrity",
+   "pellet_blast",
+   "penumbra",
+   "penumbral_disguise",
+   "perceive_betrayal",
+   "perceive_cues",
+   "perfect_placement",
+   "permanency",
+   "permanent_hallucination",
+   "permanent_image",
+   "pernicious_poison",
+   "persistent_image",
+   "persistent_vigor",
+   "persuasive_goad",
+   "pesh_vigor",
+   "pessimism",
+   "petulengro_s_validation",
+   "phantasmal_affliction",
+   "phantasmal_asphyxiation",
+   "phantasmal_killer",
+   "phantasmal_putrefaction",
+   "phantasmal_reminder",
+   "phantasmal_revenge",
+   "phantasmal_web",
+   "phantom_blood",
+   "phantom_chariot",
+   "phantom_driver",
+   "phantom_hunt",
+   "phantom_limb",
+   "phantom_steed",
+   "phantom_steed_communal",
+   "phantom_trap",
+   "phase_door",
+   "phasic_challenge",
+   "phobia",
+   "pick_your_poison",
+   "pied_piping",
+   "pierce_disguise",
+   "pierce_facade",
+   "piercing_shriek",
+   "pilfering_hand",
+   "pillar_of_life",
+   "pillow_talk",
+   "placebo_effect",
+   "plague_bearer",
+   "plague_carrier",
+   "plague_storm",
+   "planar_adaptation",
+   "planar_adaptation_mass",
+   "planar_aegis",
+   "planar_ally",
+   "planar_ally_greater",
+   "planar_ally_lesser",
+   "planar_binding",
+   "planar_binding_greater",
+   "planar_binding_lesser",
+   "planar_inquiry",
+   "planar_orientation",
+   "planar_refuge",
+   "plane_shift",
+   "planeslayer_s_call",
+   "planetarium",
+   "planetary_adaptation",
+   "planetary_adaptation_mass",
+   "plant_growth",
+   "plant_shape_i",
+   "plant_shape_ii",
+   "plant_shape_iii",
+   "plant_voice",
+   "play_instrument",
+   "plundered_power",
+   "pocketful_of_vipers",
+   "poison",
+   "poison_breath",
+   "poisoned_egg",
+   "poisonous_balm",
+   "polar_midnight",
+   "polar_ray",
+   "polymorph",
+   "polymorph_any_object",
+   "polymorph_familiar",
+   "polymorph_greater",
+   "polypurpose_panacea",
+   "positive_pulse",
+   "positive_pulse_greater",
+   "possess_object",
+   "possession",
+   "possession_greater",
+   "possession_trap",
+   "pouncing_fury",
+   "power_word_blind",
+   "power_word_kill",
+   "power_word_stun",
+   "pox_of_rumors",
+   "pox_pustules",
+   "prayer",
+   "prediction_of_failure",
+   "prehensile_pilfer",
+   "preserve",
+   "preserve_grace",
+   "pressure_adaptation",
+   "prestidigitation",
+   "primal_regression",
+   "primal_scream",
+   "prismatic_sphere",
+   "prismatic_spray",
+   "prismatic_wall",
+   "probe_history",
+   "produce_flame",
+   "profane_nimbus",
+   "prognostication",
+   "programmed_image",
+   "project_image",
+   "project_weakness",
+   "prosperous_room",
+   "protection_from_arrows",
+   "protection_from_arrows_communal",
+   "protection_from_chaos",
+   "protection_from_chaos_communal",
+   "protection_from_energy",
+   "protection_from_energy_communal",
+   "protection_from_evil",
+   "protection_from_evil_communal",
+   "protection_from_good",
+   "protection_from_good_communal",
+   "protection_from_law",
+   "protection_from_law_communal",
+   "protection_from_natural_attacks",
+   "protection_from_outsiders",
+   "protection_from_spells",
+   "protection_from_spores",
+   "protection_from_technology",
+   "protective_penumbra",
+   "protective_spirit",
+   "prying_eyes",
+   "prying_eyes_greater",
+   "psi_adapt_body",
+   "psi_affinity_field",
+   "psi_anchored_navigation",
+   "psi_animal_affinity",
+   "psi_apopsi",
+   "psi_assimilate",
+   "psi_astral_caravan",
+   "psi_astral_construct",
+   "psi_astral_seed",
+   "psi_astral_traveler",
+   "psi_attraction",
+   "psi_aura_alteration",
+   "psi_aura_sight",
+   "psi_aversion",
+   "psi_baleful_teleport",
+   "psi_banishment_psionic",
+   "psi_bend_reality",
+   "psi_bestow_power",
+   "psi_biofeedback",
+   "psi_bite_of_the_wolf",
+   "psi_body_adjustment",
+   "psi_body_equilibrium",
+   "psi_body_purification",
+   "psi_bolt",
+   "psi_brain_lock",
+   "psi_breath_of_the_black_dragon",
+   "psi_burst",
+   "psi_call_to_mind",
+   "psi_call_weaponry",
+   "psi_catapsi",
+   "psi_catfall",
+   "psi_chameleon",
+   "psi_charm_psionic",
+   "psi_clairtangent_hand",
+   "psi_clairvoyant_sense",
+   "psi_claw_of_energy",
+   "psi_claws_of_the_beast",
+   "psi_claws_of_the_vampire",
+   "psi_cloud_mind",
+   "psi_cloud_mind_mass",
+   "psi_co_opt_concentration",
+   "psi_compression",
+   "psi_conceal_thoughts",
+   "psi_concealing_amorpha",
+   "psi_concealing_amorpha_greater",
+   "psi_concussion_blast",
+   "psi_contingency_psionic",
+   "psi_control_air",
+   "psi_control_body",
+   "psi_control_flames",
+   "psi_control_light",
+   "psi_control_object",
+   "psi_control_sound",
+   "psi_correspond",
+   "psi_create_sound",
+   "psi_crisis_of_breath",
+   "psi_crisis_of_life",
+   "psi_crystal_shard",
+   "psi_crystallize",
+   "psi_d_j_vu",
+   "psi_danger_sense",
+   "psi_darkvision_psionic",
+   "psi_daze_psionic",
+   "psi_death_urge",
+   "psi_deceleration",
+   "psi_decerebrate",
+   "psi_demoralize",
+   "psi_destiny_dissonance",
+   "psi_detect_hostile_intent",
+   "psi_detect_psionics",
+   "psi_detect_remote_viewing",
+   "psi_detect_teleportation",
+   "psi_dimension_door_psionic",
+   "psi_dimension_slide",
+   "psi_dimension_swap",
+   "psi_dimensional_anchor_psionic",
+   "psi_disable",
+   "psi_disintegrate_psionic",
+   "psi_dismiss_ectoplasm",
+   "psi_dismissal_psionic",
+   "psi_dispel_psionics",
+   "psi_dispelling_buffer",
+   "psi_dissipating_touch",
+   "psi_dissolving_touch",
+   "psi_dissolving_weapon",
+   "psi_distract",
+   "psi_divert_teleport",
+   "psi_divination_psionic",
+   "psi_dominate_psionic",
+   "psi_dream_travel",
+   "psi_duodimensional_claw",
+   "psi_ecto_protection",
+   "psi_ectoplasmic_cocoon",
+   "psi_ectoplasmic_cocoon_mass",
+   "psi_ectoplasmic_form",
+   "psi_ectoplasmic_shambler",
+   "psi_ego_whip",
+   "psi_elfsight",
+   "psi_empathic_feedback",
+   "psi_empathic_transfer",
+   "psi_empathic_transfer_hostile",
+   "psi_empathy",
+   "psi_empty_mind",
+   "psi_energy_adaptation",
+   "psi_energy_adaptation_specified",
+   "psi_energy_ball",
+   "psi_energy_bolt",
+   "psi_energy_burst",
+   "psi_energy_cone",
+   "psi_energy_conversion",
+   "psi_energy_current",
+   "psi_energy_missile",
+   "psi_energy_push",
+   "psi_energy_ray",
+   "psi_energy_retort",
+   "psi_energy_stun",
+   "psi_energy_wall",
+   "psi_energy_wave",
+   "psi_entangling_ectoplasm",
+   "psi_eradicate_invisibility",
+   "psi_escape_detection",
+   "psi_ethereal_jaunt_psionic",
+   "psi_etherealness_psionic",
+   "psi_evade_burst",
+   "psi_exhalation_of_the_black_dragon",
+   "psi_expansion",
+   "psi_fabricate_greater_psionic",
+   "psi_fabricate_psionic",
+   "psi_false_sensory_input",
+   "psi_far_hand",
+   "psi_fate_link",
+   "psi_fate_of_one",
+   "psi_feat_leech",
+   "psi_fiery_discorporation",
+   "psi_fission",
+   "psi_float",
+   "psi_fly_psionic",
+   "psi_force_screen",
+   "psi_form_of_doom",
+   "psi_freedom_of_movement_psionic",
+   "psi_fuse_flesh",
+   "psi_fusion",
+   "psi_genesis",
+   "psi_graft_weapon",
+   "psi_grease_psionic",
+   "psi_grip_of_iron",
+   "psi_hail_of_crystals",
+   "psi_hammer",
+   "psi_hustle",
+   "psi_hypercognition",
+   "psi_id_insinuation",
+   "psi_identify_psionic",
+   "psi_immovability",
+   "psi_incarnate",
+   "psi_inertial_armor",
+   "psi_inertial_barrier",
+   "psi_inflict_pain",
+   "psi_insanity",
+   "psi_intellect_fortress",
+   "psi_iron_body_psionic",
+   "psi_keen_edge_psionic",
+   "psi_knock_psionic",
+   "psi_know_direction_and_location",
+   "psi_leech_field",
+   "psi_levitate_psionic",
+   "psi_major_creation_psionic",
+   "psi_matter_agitation",
+   "psi_matter_manipulation",
+   "psi_mental_barrier",
+   "psi_mental_disruption",
+   "psi_metaconcert",
+   "psi_metafaculty",
+   "psi_metamorphosis",
+   "psi_metamorphosis_greater",
+   "psi_metaphysical_claw",
+   "psi_metaphysical_weapon",
+   "psi_microcosm",
+   "psi_mind_blank_personal",
+   "psi_mind_blank_psionic",
+   "psi_mind_probe",
+   "psi_mind_seed",
+   "psi_mind_switch",
+   "psi_mind_switch_true",
+   "psi_mind_thrust",
+   "psi_mind_trap",
+   "psi_mindlink",
+   "psi_mindlink_thieving",
+   "psi_mindwipe",
+   "psi_minor_creation_psionic",
+   "psi_missive",
+   "psi_missive_mass",
+   "psi_modify_memory_psionic",
+   "psi_moment_of_prescience_psionic",
+   "psi_my_light",
+   "psi_null_psionics_field",
+   "psi_oak_body",
+   "psi_object_reading",
+   "psi_overland_flight_psionic",
+   "psi_painful_strike",
+   "psi_personality_parasite",
+   "psi_phase_door_psionic",
+   "psi_plane_shift_psionic",
+   "psi_power_leech",
+   "psi_power_resistance",
+   "psi_precognition",
+   "psi_precognition_defensive",
+   "psi_precognition_greater",
+   "psi_precognition_offensive",
+   "psi_prescience_offensive",
+   "psi_prevenom",
+   "psi_prevenom_weapon",
+   "psi_prowess",
+   "psi_psionic_blast",
+   "psi_psionic_lion_s_charge",
+   "psi_psionic_lock",
+   "psi_psionic_repair_damage",
+   "psi_psionic_revivify",
+   "psi_psionic_scent",
+   "psi_psychic_chirurgery",
+   "psi_psychic_crush",
+   "psi_psychic_reformation",
+   "psi_psychic_vampire",
+   "psi_psychofeedback",
+   "psi_quintessence",
+   "psi_read_thoughts",
+   "psi_reality_revision",
+   "psi_recall_agony",
+   "psi_recall_death",
+   "psi_reddopsi",
+   "psi_remote_view_trap",
+   "psi_remote_viewing",
+   "psi_restoration_psionic",
+   "psi_restore_extremity",
+   "psi_retrieve",
+   "psi_schism",
+   "psi_second_chance",
+   "psi_sense_link",
+   "psi_sense_link_forced",
+   "psi_sensitivity_to_psychic_impressions",
+   "psi_sequester_psionic",
+   "psi_shadow_body",
+   "psi_share_pain",
+   "psi_share_pain_forced",
+   "psi_shatter_mind_blank",
+   "psi_skate",
+   "psi_solicit_psicrystal",
+   "psi_steadfast_perception",
+   "psi_stomp",
+   "psi_strength_of_my_enemy",
+   "psi_suggestion_psionic",
+   "psi_suspend_life",
+   "psi_sustenance",
+   "psi_swarm_of_crystals",
+   "psi_synesthete",
+   "psi_telekinetic_force",
+   "psi_telekinetic_maneuver",
+   "psi_telekinetic_sphere_psionic",
+   "psi_telekinetic_thrust",
+   "psi_telempathic_projection",
+   "psi_teleport_psionic",
+   "psi_teleport_psionic_greater",
+   "psi_teleport_trigger",
+   "psi_teleportation_circle_psionic",
+   "psi_temporal_acceleration",
+   "psi_thicken_skin",
+   "psi_thought_shield",
+   "psi_time_hop",
+   "psi_time_hop_mass",
+   "psi_time_regression",
+   "psi_timeless_body",
+   "psi_tongues_psionic",
+   "psi_tornado_blast",
+   "psi_touchsight",
+   "psi_tower_of_iron_will",
+   "psi_trace_teleport",
+   "psi_true_creation",
+   "psi_true_metabolism",
+   "psi_true_seeing_psionic",
+   "psi_truevenom",
+   "psi_truevenom_weapon",
+   "psi_ubiquitous_vision",
+   "psi_ultrablast",
+   "psi_vampiric_blade",
+   "psi_vigor",
+   "psi_wall_of_ectoplasm",
+   "psi_wall_walker",
+   "psi_weapon_of_energy",
+   "psychic_asylum",
+   "psychic_crush_i",
+   "psychic_crush_ii",
+   "psychic_crush_iii",
+   "psychic_crush_iv",
+   "psychic_crush_v",
+   "psychic_image",
+   "psychic_leech",
+   "psychic_reading",
+   "psychic_surgery",
+   "psychonaut_manifestation",
+   "pugwampi_s_grace",
+   "punishing_armor",
+   "pup_shape",
+   "purge_spirit",
+   "purging_finale",
+   "purified_calling",
+   "purify_body",
+   "purify_food_and_drink",
+   "putrefy_food_and_drink",
+   "puzzle_box",
+   "pyrotechnic_eruption",
+   "pyrotechnics",
+   "qlippoth_appearance",
+   "qualm",
+   "quell_energy",
+   "quench",
+   "questing_stone",
+   "quick_change",
+   "quick_throwing",
+   "quieting_weapons",
+   "quintessence",
+   "quintessence_mastery",
+   "radiation_ward",
+   "rage",
+   "raging_rubble",
+   "rags_to_riches",
+   "rain_of_arrows",
+   "rain_of_frogs",
+   "rainbow_pattern",
+   "raise_animal_companion",
+   "raise_dead",
+   "rally_point",
+   "rampart",
+   "rapid_repair",
+   "raven_s_flight",
+   "ray_of_enfeeblement",
+   "ray_of_exhaustion",
+   "ray_of_frost",
+   "ray_of_sickening",
+   "read_magic",
+   "read_weather",
+   "reaper_s_coterie",
+   "reboot",
+   "rebuke",
+   "rebuke_technology",
+   "recentering_drone",
+   "recharge",
+   "recharge_innate_magic",
+   "reckless_infatuation",
+   "recoil_fire",
+   "recorporeal_incarnation",
+   "red_hand_of_the_killer",
+   "reduce_animal",
+   "reduce_person",
+   "reduce_person_mass",
+   "refine_improvised_weapon",
+   "reflexive_barrier",
+   "refuge",
+   "regenerate",
+   "reincarnate",
+   "reincarnate_spy",
+   "reinforce_armaments",
+   "reinforce_armaments_communal",
+   "reinvigorating_wind",
+   "rejuvenate_eidolon",
+   "rejuvenate_eidolon_greater",
+   "rejuvenate_eidolon_lesser",
+   "release_the_hounds",
+   "reloading_hands",
+   "remarkable_legerdemain",
+   "remote_viewing",
+   "remove_blindness_deafness",
+   "remove_curse",
+   "remove_disease",
+   "remove_fear",
+   "remove_paralysis",
+   "remove_radioactivity",
+   "remove_radioactivity_greater",
+   "remove_sickness",
+   "rend_body_i",
+   "rend_body_ii",
+   "rend_body_iii",
+   "rend_body_iv",
+   "renovation",
+   "repair_undead",
+   "repair_undead_mass",
+   "repel_metal_or_stone",
+   "repel_vermin",
+   "repel_wood",
+   "replay_tracks",
+   "replenish_ki",
+   "repress_memory",
+   "reprobation",
+   "repugnant_taste",
+   "repulsion",
+   "residual_tracking",
+   "resilient_reservoir",
+   "resilient_sphere",
+   "resinous_skin",
+   "resist_energy",
+   "resist_energy_communal",
+   "resist_starvation",
+   "resistance",
+   "resonating_word",
+   "resounding_blow",
+   "resounding_clang",
+   "respectful_quiet",
+   "resplendent_mansion",
+   "rest_eternal",
+   "restful_cloak",
+   "restful_sleep",
+   "restoration",
+   "restoration_greater",
+   "restoration_lesser",
+   "restore_corpse",
+   "restore_eidolon",
+   "restore_eidolon_lesser",
+   "restore_mythic_power",
+   "resurgent_transformation",
+   "resurrection",
+   "retribution",
+   "retributive_reparations",
+   "retrieve_item",
+   "retrocognition",
+   "returning_weapon",
+   "returning_weapon_communal",
+   "reveal_emotions",
+   "reveal_mirage",
+   "reveal_secrets",
+   "revelation",
+   "revenant_armor",
+   "reverse_gravity",
+   "reviving_finale",
+   "ricochet_shot",
+   "ride_the_lightning",
+   "ride_the_waves",
+   "riding_possession",
+   "rift_of_ruin",
+   "righteous_blood",
+   "righteous_condemnation",
+   "righteous_might",
+   "righteous_vigor",
+   "rigor_mortis",
+   "rite_of_bodily_purity",
+   "rite_of_centered_mind",
+   "river_of_wind",
+   "river_whip",
+   "riversight",
+   "roaming_pit",
+   "rock_whip",
+   "root",
+   "rope_trick",
+   "ropeweave",
+   "rotgut",
+   "rotting_alliance",
+   "rovagug_s_fury",
+   "rubberskin",
+   "rumormonger",
+   "rune_of_durability",
+   "rune_of_jandelay",
+   "rune_of_ruin",
+   "rune_of_rule",
+   "rune_of_warding",
+   "rune_trace",
+   "runic_overload",
+   "rusting_grasp",
+   "sabotage_construct",
+   "sacramental_seal",
+   "sacred_bond",
+   "sacred_nimbus",
+   "sacred_space",
+   "sacrifice",
+   "sacrificial_oath",
+   "saddle_surge",
+   "sadomasochism",
+   "salvage",
+   "sanctify_armor",
+   "sanctify_corpse",
+   "sanctify_weapons",
+   "sanctuary",
+   "sand_table",
+   "sands_of_time",
+   "sarzari_shadow_memory",
+   "savage_maw",
+   "saving_finale",
+   "sawtooth_terrain",
+   "scale_spikes",
+   "scale_spikes_greater",
+   "scales_of_deflection",
+   "scamper",
+   "scare",
+   "scarify",
+   "scent_trail",
+   "scintillating_pattern",
+   "scintillating_wall",
+   "scoop",
+   "scorching_ash_form",
+   "scorching_ray",
+   "scourge_of_the_horsemen",
+   "scouring_winds",
+   "screaming_flames",
+   "screech",
+   "screen",
+   "scribe_s_binding",
+   "scripted_hallucination",
+   "scrivener_s_chant",
+   "scrying",
+   "scrying_greater",
+   "sculpt_corpse",
+   "sculpt_simulacrum",
+   "sculpt_sound",
+   "sculpted_cape",
+   "sea_of_dust",
+   "sea_stallion",
+   "sea_steed",
+   "sealed_life",
+   "sealed_life_greater",
+   "sealed_sending",
+   "seamantle",
+   "searching_shadows",
+   "searing_light",
+   "sebaceous_twin",
+   "secluded_grimoire",
+   "secret_chest",
+   "secret_coffer",
+   "secret_page",
+   "secret_sign",
+   "secret_speech",
+   "secret_vault",
+   "secure_shelter",
+   "seducer_s_eyes",
+   "see_alignment",
+   "see_beyond",
+   "see_invisibility",
+   "see_through_stone",
+   "seeds_of_influence",
+   "seeds_of_influence_greater",
+   "seek_shelter",
+   "seek_thoughts",
+   "seeming",
+   "seer_s_bane",
+   "selective_alarm",
+   "selective_invisibility",
+   "semblance_of_flesh",
+   "sending",
+   "sense_fear",
+   "sense_madness",
+   "sense_spirit_magic",
+   "sense_vitals",
+   "sensory_amplifier",
+   "sensory_overload",
+   "sentry_skull",
+   "sepia_snake_sigil",
+   "sequester",
+   "sequester_thoughts",
+   "serenity",
+   "serren_s_armor_lock",
+   "serren_s_swift_girding",
+   "sessile_spirit",
+   "severed_fate",
+   "shackle",
+   "shades",
+   "shadow_anchor",
+   "shadow_barbs",
+   "shadow_body",
+   "shadow_bomb_admixture",
+   "shadow_claws",
+   "shadow_conjuration",
+   "shadow_conjuration_greater",
+   "shadow_dragon_aspect",
+   "shadow_enchantment",
+   "shadow_enchantment_greater",
+   "shadow_endurance",
+   "shadow_evocation",
+   "shadow_evocation_greater",
+   "shadow_invasion",
+   "shadow_jaunt",
+   "shadow_of_doubt",
+   "shadow_projection",
+   "shadow_step",
+   "shadow_transmutation",
+   "shadow_transmutation_greater",
+   "shadow_trap",
+   "shadow_walk",
+   "shadow_weapon",
+   "shadowbard",
+   "shadowfade",
+   "shadowform",
+   "shadowmind",
+   "shadowy_haven",
+   "shambler",
+   "shamefully_overdressed",
+   "shapechange",
+   "shapechanger_s_gift",
+   "shapechanger_s_gift_greater",
+   "shard_of_chaos",
+   "share_glory",
+   "share_language",
+   "share_language_communal",
+   "share_memory",
+   "share_senses",
+   "share_shape",
+   "share_skin",
+   "share_skin_greater",
+   "shared_sacrifice",
+   "shared_suffering",
+   "shared_wrath",
+   "sharesister",
+   "shatter",
+   "sheet_lightning",
+   "shield",
+   "shield_companion",
+   "shield_of_darkness",
+   "shield_of_faith",
+   "shield_of_fortification",
+   "shield_of_fortification_greater",
+   "shield_of_law",
+   "shield_of_shards",
+   "shield_of_the_dawnflower",
+   "shield_of_the_dawnflower_greater",
+   "shield_of_wings",
+   "shield_other",
+   "shield_the_banner",
+   "shifted_steps",
+   "shifting_sand",
+   "shifting_shadows",
+   "shillelagh",
+   "shining_cord",
+   "shock_shield",
+   "shocking_grasp",
+   "shocking_image",
+   "shout",
+   "shout_greater",
+   "shrink_item",
+   "shroud_of_darkness",
+   "shroud_of_innocuity",
+   "sickening_entanglement",
+   "sickening_strikes",
+   "siege_of_trees",
+   "siege_of_trees_greater",
+   "siege_scatter",
+   "sift",
+   "sign_of_wrath",
+   "signifer_s_rally",
+   "signs_of_the_land",
+   "silence",
+   "silent_image",
+   "silent_table",
+   "silk_to_steel",
+   "silver_darts",
+   "simulacrum",
+   "simulacrum_lesser",
+   "siphon_magic",
+   "siphon_might",
+   "sirocco",
+   "skeleton_crew",
+   "skin_tag",
+   "skinsend",
+   "sky_steed",
+   "sky_swim",
+   "skyshroud",
+   "slave_to_sin",
+   "slay_living",
+   "sleep",
+   "sleepwalk",
+   "sleepwalking_suggestion",
+   "sleet_storm",
+   "slipstream",
+   "slough",
+   "slow",
+   "slowing_mud",
+   "smite_abomination",
+   "smug_narcissism",
+   "snake_staff",
+   "snapdragon_fireworks",
+   "snare",
+   "snow_shape",
+   "snowball",
+   "soften_earth_and_stone",
+   "solid_fog",
+   "solid_note",
+   "song_of_discord",
+   "song_of_kyonin",
+   "songbird",
+   "sonic_form",
+   "sonic_scream",
+   "sonic_thrust",
+   "soothe_construct",
+   "soothing_mud",
+   "soothing_word",
+   "sotto_voce",
+   "soul_bind",
+   "soul_transfer",
+   "soul_vault",
+   "soulreaver",
+   "soulseeker",
+   "soulswitch",
+   "sound_burst",
+   "source_severance",
+   "sow_thought",
+   "spark",
+   "spawn_calling",
+   "spawn_ward",
+   "speak_local_language",
+   "speak_with_animals",
+   "speak_with_dead",
+   "speak_with_haunt",
+   "speak_with_plane",
+   "speak_with_plants",
+   "speak_with_soul",
+   "spear_of_purity",
+   "spectral_hand",
+   "spectral_saluqi",
+   "spectral_scout",
+   "speechreader_s_sight",
+   "spell_absorption",
+   "spell_absorption_greater",
+   "spell_gauge",
+   "spell_immunity",
+   "spell_immunity_communal",
+   "spell_immunity_greater",
+   "spell_immunity_greater_communal",
+   "spell_resistance",
+   "spell_scourge",
+   "spell_turning",
+   "spellcasting_contract",
+   "spellcasting_contract_greater",
+   "spellcasting_contract_lesser",
+   "spellcrash",
+   "spellcrash_greater",
+   "spellcrash_lesser",
+   "spellcurse",
+   "spellscar",
+   "spellstaff",
+   "spellsteal",
+   "sphere_of_warding",
+   "spherescry",
+   "spider_climb",
+   "spider_climb_communal",
+   "spike_growth",
+   "spike_stones",
+   "spiked_pit",
+   "spiral_ascent",
+   "spiral_descent",
+   "spirit_bonds",
+   "spirit_bound_blade",
+   "spirit_call",
+   "spirit_share",
+   "spiritual_ally",
+   "spiritual_squire",
+   "spiritual_weapon",
+   "spit_venom",
+   "spite",
+   "splinter_spell_resistance",
+   "spontaneous_immolation",
+   "spore_burst",
+   "spotlight",
+   "squeeze",
+   "stabilize",
+   "stabilize_powder",
+   "stabilize_pressure",
+   "stage_fright",
+   "staggering_fall",
+   "stalwart_resolve",
+   "starsight",
+   "statue",
+   "status",
+   "stave_off_corruption",
+   "stay_the_hand",
+   "steady_saddle",
+   "steal_book",
+   "steal_breath",
+   "steal_power",
+   "steal_size",
+   "steal_voice",
+   "steal_years",
+   "steal_years_greater",
+   "steam_ray_fusillade",
+   "stench_of_prey",
+   "stinking_cloud",
+   "stoke_the_inner_fire",
+   "stolen_light",
+   "stone_call",
+   "stone_discus",
+   "stone_fist",
+   "stone_shape",
+   "stone_shield",
+   "stone_tell",
+   "stone_throwing",
+   "stone_to_flesh",
+   "stoneskin",
+   "stoneskin_communal",
+   "storm_of_blades",
+   "storm_of_vengeance",
+   "storm_sight",
+   "storm_step",
+   "stormbolts",
+   "straitjacket",
+   "strand_of_the_tangled_knot",
+   "strangling_hair",
+   "stricken_heart",
+   "strip_scales",
+   "strong_jaw",
+   "strong_wings",
+   "stumble_gap",
+   "stunning_barrier",
+   "stunning_barrier_greater",
+   "stunning_finale",
+   "sturdy_tree_fort",
+   "subjective_reality",
+   "submerge_ship",
+   "substitute_trail",
+   "suffocation",
+   "suffocation_mass",
+   "suggestion",
+   "suggestion_mass",
+   "summon_accuser",
+   "summon_ancestral_guardian",
+   "summon_cacodaemon",
+   "summon_cacodaemon_greater",
+   "summon_ceustodaemon",
+   "summon_derghodaemon",
+   "summon_eidolon",
+   "summon_elder_worm",
+   "summon_elemental_steed",
+   "summon_erodaemon",
+   "summon_flight_of_eagles",
+   "summon_froghemoth",
+   "summon_genie",
+   "summon_genie_greater",
+   "summon_genie_lesser",
+   "summon_giant_ally_i",
+   "summon_giant_ally_ii",
+   "summon_giant_ally_iii",
+   "summon_greater_demon",
+   "summon_infernal_host",
+   "summon_instrument",
+   "summon_kami",
+   "summon_laborers",
+   "summon_lesser_demon",
+   "summon_lesser_psychopomp",
+   "summon_meladaemon",
+   "summon_minor_ally",
+   "summon_minor_monster",
+   "summon_monster_i",
+   "summon_monster_ii",
+   "summon_monster_iii",
+   "summon_monster_iv",
+   "summon_monster_ix",
+   "summon_monster_v",
+   "summon_monster_vi",
+   "summon_monster_vii",
+   "summon_monster_viii",
+   "summon_nature_s_ally_i",
+   "summon_nature_s_ally_ii",
+   "summon_nature_s_ally_iii",
+   "summon_nature_s_ally_iv",
+   "summon_nature_s_ally_ix",
+   "summon_nature_s_ally_v",
+   "summon_nature_s_ally_vi",
+   "summon_nature_s_ally_vii",
+   "summon_nature_s_ally_viii",
+   "summon_stampede",
+   "summon_swarm",
+   "summon_thanadaemon",
+   "summon_totem_creature",
+   "summon_vanth",
+   "summoner_conduit",
+   "sun_metal",
+   "sun_s_disdain",
+   "sun_s_disdain_mass",
+   "sunbeam",
+   "sunburst",
+   "sunder_breaker",
+   "sundered_serpent_coil",
+   "sundering_shards",
+   "sunstalker",
+   "suppress_charms_and_compulsions",
+   "suppress_primal_magic",
+   "suppressing_stone",
+   "sure_casting",
+   "surefoot_boots",
+   "surface_excursion",
+   "surmount_affliction",
+   "sustaining_legend",
+   "swallow_poison",
+   "swallow_your_fear",
+   "swarm_of_fangs",
+   "swarm_skin",
+   "sweat_poison",
+   "swipe",
+   "sword_to_snake",
+   "sylvan_hideaway",
+   "symbol_of_death",
+   "symbol_of_debauchery",
+   "symbol_of_dispelling",
+   "symbol_of_distraction",
+   "symbol_of_exsanguination",
+   "symbol_of_fear",
+   "symbol_of_healing",
+   "symbol_of_insanity",
+   "symbol_of_laughter",
+   "symbol_of_mirroring",
+   "symbol_of_pain",
+   "symbol_of_persuasion",
+   "symbol_of_revelation",
+   "symbol_of_scrying",
+   "symbol_of_sealing",
+   "symbol_of_sleep",
+   "symbol_of_slowing",
+   "symbol_of_strife",
+   "symbol_of_striking",
+   "symbol_of_stunning",
+   "symbol_of_vulnerability",
+   "symbol_of_weakness",
+   "sympathetic_aura",
+   "sympathetic_vibration",
+   "sympathy",
+   "synapse_overload",
+   "synaptic_pulse",
+   "synaptic_pulse_greater",
+   "synaptic_scramble",
+   "synesthesia",
+   "synesthesia_mass",
+   "tactical_acumen",
+   "tactical_adaptation",
+   "tactical_formation",
+   "tactical_insight",
+   "tactical_miscalculation",
+   "tail_current",
+   "tail_strike",
+   "tailwind",
+   "talisman_of_reprieve",
+   "talismanic_implement",
+   "tamer_s_lash",
+   "tap_inner_beauty",
+   "tar_ball",
+   "tar_pool",
+   "targeted_bomb_admixture",
+   "tattoo_potion",
+   "tears_to_wine",
+   "technomancy",
+   "tectonic_communion",
+   "telekinesis",
+   "telekinetic_assembly",
+   "telekinetic_charge",
+   "telekinetic_maneuver",
+   "telekinetic_projectile",
+   "telekinetic_sphere",
+   "telekinetic_storm",
+   "telekinetic_strikes",
+   "telekinetic_volley",
+   "telempathic_projection",
+   "telepathic_bond",
+   "telepathic_censure",
+   "telepathy",
+   "teleport",
+   "teleport_greater",
+   "teleport_object",
+   "teleport_structure",
+   "teleport_trap",
+   "teleportation_circle",
+   "temporal_divergence",
+   "temporal_regression",
+   "temporal_stasis",
+   "temporary_graft",
+   "temporary_resurrection",
+   "terraform",
+   "terrain_bond",
+   "terrible_remorse",
+   "thanatotic_fury",
+   "thaumaturgic_circle",
+   "theft_ward",
+   "they_know",
+   "thirsting_entanglement",
+   "thorn_body",
+   "thorn_javelin",
+   "thorny_entanglement",
+   "thought_echo",
+   "thought_shield_i",
+   "thought_shield_ii",
+   "thought_shield_iii",
+   "thought_shield_iv",
+   "thought_shield_v",
+   "thought_worm_i",
+   "thought_worm_ii",
+   "thought_worm_iii",
+   "thought_worm_iv",
+   "thoughtsense",
+   "threefold_aspect",
+   "threefold_face",
+   "threefold_form",
+   "threefold_sight",
+   "thunder_fire",
+   "thundering_drums",
+   "thunderous_footfalls",
+   "thunderstomp",
+   "thunderstomp_greater",
+   "tidal_surge",
+   "tieldlara_s_feint",
+   "time_shudder",
+   "time_stop",
+   "timely_inspiration",
+   "tiny_hut",
+   "tireless_pursuers",
+   "tireless_pursuit",
+   "titanic_anchoring",
+   "toilsome_chant",
+   "tomb_legion",
+   "tongues",
+   "tongues_communal",
+   "torpid_reanimation",
+   "touch_injection",
+   "touch_of_blindness",
+   "touch_of_bloodletting",
+   "touch_of_combustion",
+   "touch_of_fatigue",
+   "touch_of_gracelessness",
+   "touch_of_idiocy",
+   "touch_of_mercy",
+   "touch_of_slime",
+   "touch_of_slumber",
+   "touch_of_the_sea",
+   "tough_crowd",
+   "tower_of_iron_will_i",
+   "tower_of_iron_will_ii",
+   "tower_of_iron_will_iii",
+   "tower_of_iron_will_iv",
+   "tower_of_iron_will_v",
+   "toxic_gift",
+   "toxic_rupture",
+   "trace_teleport",
+   "track_ship",
+   "tracking_mark",
+   "trade_items",
+   "trail_of_the_rose",
+   "transfer_familiar",
+   "transfer_regeneration",
+   "transfer_tattoo",
+   "transfiguring_touch",
+   "transformation",
+   "transmogrify",
+   "transmute_blood_to_acid",
+   "transmute_golem",
+   "transmute_metal_to_wood",
+   "transmute_mud_to_rock",
+   "transmute_potion_to_poison",
+   "transmute_rock_to_mud",
+   "transmute_wine_to_blood",
+   "transplant_visage",
+   "transport_via_plants",
+   "trap_the_soul",
+   "treacherous_teleport",
+   "treasure_stitching",
+   "tree_shape",
+   "tree_stride",
+   "trial_by_fire",
+   "trial_of_fire_and_acid",
+   "triggered_hallucination",
+   "triggered_suggestion",
+   "tripvine",
+   "true_appraisal",
+   "true_form",
+   "true_prognostication",
+   "true_resurrection",
+   "true_seeing",
+   "true_skill",
+   "true_strike",
+   "truespeak",
+   "tsunami",
+   "twilight_haze",
+   "twilight_knife",
+   "twin_form",
+   "twine_double",
+   "twisted_futures",
+   "twisted_innards",
+   "twisted_space",
+   "umbral_infusion",
+   "umbral_infusion_mass",
+   "umbral_strike",
+   "umbral_weapon",
+   "unadulterated_loathing",
+   "unbearable_brightness",
+   "unbreakable_construct",
+   "unbreakable_heart",
+   "unconscious_agenda",
+   "undead_anatomy_i",
+   "undead_anatomy_ii",
+   "undead_anatomy_iii",
+   "undead_anatomy_iv",
+   "undeath_inversion",
+   "undeath_to_death",
+   "undeath_ward",
+   "underbrush_decoy",
+   "undetectable_alignment",
+   "undetectable_trap",
+   "undine_s_curse",
+   "unerring_tracker",
+   "unerring_weapon",
+   "unfetter",
+   "unhallow",
+   "unholy_aura",
+   "unholy_blight",
+   "unholy_ice",
+   "unholy_ice_weapon",
+   "unholy_sword",
+   "unholy_ward",
+   "universal_formula",
+   "unleash_pandemonium",
+   "unlife_current",
+   "unliving_rage",
+   "unlock_flesh",
+   "unnatural_lust",
+   "unprepared_combatant",
+   "unravel_destiny",
+   "unseen_crew",
+   "unseen_engineers",
+   "unseen_servant",
+   "unsettling_presence",
+   "unshakable_chill",
+   "unshakable_zeal",
+   "unspoken_name",
+   "unwelcome_halo",
+   "unwilling_shield",
+   "unwitting_ally",
+   "urban_grace",
+   "urban_step",
+   "urgathoa_s_beacon",
+   "utter_contempt",
+   "vacuous_vessel",
+   "vampiric_hunger",
+   "vampiric_shadow_shield",
+   "vampiric_touch",
+   "vanish",
+   "veil",
+   "veil_of_heaven",
+   "veil_of_positive_energy",
+   "vengeful_comets",
+   "vengeful_outrage",
+   "vengeful_stinger",
+   "venomous_bite",
+   "venomous_bolt",
+   "venomous_promise",
+   "ventriloquism",
+   "vermicious_assumption",
+   "vermin_shape_i",
+   "vermin_shape_ii",
+   "verminous_transformation",
+   "versatile_weapon",
+   "vestment_of_the_champion",
+   "vex_giant",
+   "vexing_miscalculation",
+   "vicarious_view",
+   "vigilant_rest",
+   "vigor",
+   "vile_dog_transformation",
+   "village_veil",
+   "vine_strike",
+   "vinetrap",
+   "violent_accident",
+   "viper_bomb_admixture",
+   "virtue",
+   "virtuoso_performance",
+   "virulence",
+   "virulent_miasma",
+   "vision",
+   "vision_of_hell",
+   "vision_of_lamashtu",
+   "visualization_of_the_body",
+   "visualization_of_the_mind",
+   "vitriolic_mist",
+   "vocal_alteration",
+   "volcanic_storm",
+   "voluminous_vocabulary",
+   "vomit_swarm",
+   "vomit_twin",
+   "vortex",
+   "wail_of_the_banshee",
+   "wake_of_light",
+   "walk_the_plank",
+   "walk_through_space",
+   "wall_of_blindness_deafness",
+   "wall_of_bone",
+   "wall_of_brine",
+   "wall_of_clockwork",
+   "wall_of_ectoplasm",
+   "wall_of_fire",
+   "wall_of_force",
+   "wall_of_ice",
+   "wall_of_iron",
+   "wall_of_lava",
+   "wall_of_light",
+   "wall_of_nausea",
+   "wall_of_silver",
+   "wall_of_sound",
+   "wall_of_split_illumination",
+   "wall_of_stone",
+   "wall_of_suppression",
+   "wall_of_thorns",
+   "wandering_star_motes",
+   "wandering_trail",
+   "wandering_weather",
+   "ward_of_the_season",
+   "ward_shield",
+   "ward_the_faithful",
+   "warding_weapon",
+   "warp_metal",
+   "warp_wood",
+   "wartrain_mount",
+   "watchful_animal",
+   "water_breathing",
+   "water_walk",
+   "water_walk_communal",
+   "waters_of_lamashtu",
+   "wave_form",
+   "wave_shield",
+   "waves_of_blood",
+   "waves_of_ecstasy",
+   "waves_of_exhaustion",
+   "waves_of_fatigue",
+   "weaken_powder",
+   "weapon_of_awe",
+   "weapons_against_evil",
+   "weaponwand",
+   "web",
+   "web_bolt",
+   "web_cloud",
+   "web_shelter",
+   "weird",
+   "what_grows_within",
+   "whip_of_ants",
+   "whip_of_centipedes",
+   "whip_of_spiders",
+   "whirlwind",
+   "whispering_lore",
+   "whispering_wind",
+   "wicker_horse",
+   "widen_auras",
+   "wild_instinct",
+   "wilderness_soldiers",
+   "wind_blades",
+   "wind_walk",
+   "wind_wall",
+   "winds_of_vengeance",
+   "windy_escape",
+   "winged_sword",
+   "winter_feathers",
+   "winter_grasp",
+   "winter_s_grasp",
+   "wish",
+   "with_the_wind",
+   "withdraw_affliction",
+   "wither_limb",
+   "witness",
+   "wizened_appearance",
+   "wood_shape",
+   "wooden_phalanx",
+   "word_of_beckoning",
+   "word_of_chaos",
+   "word_of_recall",
+   "word_of_resolve",
+   "world_wave",
+   "wracking_ray",
+   "wrath",
+   "wrathful_mantle",
+   "wrathful_weapon",
+   "wreath_of_blades",
+   "yellow_sign",
+   "youthful_appearance",
+   "zephyr_s_fleetness",
+   "zone_of_foul_flames",
+   "zone_of_silence",
+   "zone_of_truth"
+  ],
+  "statuses": [
+   "bleeding",
+   "blinded",
+   "confused",
+   "cowering",
+   "cursed_darkness",
+   "dazed",
+   "dazzled",
+   "deafened",
+   "disabled",
+   "energy_drained",
+   "entangled",
+   "exhausted",
+   "fascinated",
+   "fatigued",
+   "flanked",
+   "flat_footed",
+   "frightened",
+   "grappled",
+   "haste",
+   "helpless",
+   "incorporeal",
+   "invisible",
+   "ki_aura",
+   "mage_armor",
+   "nauseated",
+   "panicked",
+   "paralyzed",
+   "petrified",
+   "pinned",
+   "prone",
+   "rage",
+   "rage_example",
+   "shaken",
+   "shield_spell",
+   "sickened",
+   "slowed",
+   "spellauto_ablative_barrier",
+   "spellauto_allied_cloak",
+   "spellauto_bear_s_endurance",
+   "spellauto_blood_armor",
+   "spellauto_bull_s_strength",
+   "spellauto_cat_s_grace",
+   "spellauto_celestial_companion",
+   "spellauto_delusional_pride",
+   "spellauto_desecrate",
+   "spellauto_eagle_s_splendor",
+   "spellauto_enlarge_person",
+   "spellauto_ferment",
+   "spellauto_fox_s_cunning",
+   "spellauto_haunting_choir",
+   "spellauto_heckle",
+   "spellauto_heroism",
+   "spellauto_inflict_pain",
+   "spellauto_ironbeard",
+   "spellauto_mental_barrier_i",
+   "spellauto_orchid_s_drop",
+   "spellauto_owl_s_wisdom",
+   "spellauto_perfect_placement",
+   "spellauto_pesh_vigor",
+   "spellauto_pup_shape",
+   "spellauto_rage",
+   "spellauto_reduce_person",
+   "spellauto_resistance",
+   "spellauto_retribution",
+   "spellauto_shield_companion",
+   "spellauto_shield_other",
+   "spellauto_stunning_barrier",
+   "spellauto_unliving_rage",
+   "spellauto_unprepared_combatant",
+   "staggered",
+   "stunned",
+   "unconscious"
+  ],
+  "summon_templates": [
+   "sample_companion",
+   "sample_elemental",
+   "sample_wolf"
+  ],
+  "trainings": [
+   "ragmal_mana",
+   "tr_ability",
+   "tr_armor_grade",
+   "tr_attention_course",
+   "tr_base_point",
+   "tr_combat_basics",
+   "tr_comfort",
+   "tr_hp",
+   "tr_item_qualification",
+   "tr_language",
+   "tr_language_native",
+   "tr_make_native",
+   "tr_maneuver",
+   "tr_professionalism",
+   "tr_reaction",
+   "tr_seed",
+   "tr_shield_grade",
+   "tr_skill_advanced",
+   "tr_skill_rank",
+   "tr_skill_specialized",
+   "tr_spell",
+   "tr_spell_upgrade",
+   "tr_sprout",
+   "tr_weapon_grade"
+  ],
+  "weapon_groups": [
+   "basic_simple",
+   "contact"
+  ],
+  "weapons": [
+   "bolts",
+   "club",
+   "dagger",
+   "hidden_thief",
+   "improvised",
+   "light_crossbow",
+   "quarterstaff",
+   "spiked_gauntlet",
+   "stiletto",
+   "unarmed_combat"
+  ]
+ },
+ "commands": {
+  "activate_item": [
+   "iid",
+   "kind"
+  ],
+  "activate_status": [
+   "sid",
+   "ticks"
+  ],
+  "add_attack": [
+   "grip",
+   "group",
+   "iid",
+   "rid",
+   "stat"
+  ],
+  "add_counter": [
+   "max",
+   "name",
+   "value"
+  ],
+  "add_drive": [
+   "dtype",
+   "level",
+   "level_notes",
+   "name",
+   "principle",
+   "text"
+  ],
+  "add_entry": [
+   "collection",
+   "record"
+  ],
+  "add_experience": [
+   "amount",
+   "at",
+   "note"
+  ],
+  "add_feat": [
+   "catalog",
+   "fid",
+   "source"
+  ],
+  "add_injury": [
+   "name",
+   "severity"
+  ],
+  "add_maneuver": [
+   "fields",
+   "name"
+  ],
+  "add_note": [
+   "fields",
+   "kind",
+   "name"
+  ],
+  "add_own_ability": [
+   "charges_max",
+   "metamagic_circles",
+   "metamagic_damage_percent",
+   "metamagic_effect",
+   "mode",
+   "number_formula",
+   "number_name",
+   "recharge",
+   "text",
+   "title"
+  ],
+  "add_own_item": [
+   "base_slot_cost",
+   "charges",
+   "consumable",
+   "immaterial",
+   "name",
+   "place",
+   "quantity",
+   "recharge",
+   "slot",
+   "tower",
+   "weight_l"
+  ],
+  "add_pool": [
+   "current",
+   "max",
+   "name",
+   "restore",
+   "where"
+  ],
+  "add_qualification_ability": [
+   "ability_level",
+   "effects",
+   "iid",
+   "text"
+  ],
+  "add_skill": [
+   "catalog",
+   "sub",
+   "tid"
+  ],
+  "add_status": [
+   "active",
+   "status",
+   "ticks"
+  ],
+  "add_template": [
+   "template"
+  ],
+  "adjust_value": [
+   "delta",
+   "resource"
+  ],
+  "apply_status": [
+   "end",
+   "entry",
+   "source",
+   "ticks",
+   "timer"
+  ],
+  "attention_to_base_points": [
+   "n"
+  ],
+  "attention_to_training": [
+   "n"
+  ],
+  "burn_ov": [],
+  "burn_quirk": [
+   "burned",
+   "kid"
+  ],
+  "buy_ability": [
+   "name",
+   "source"
+  ],
+  "buy_armor_grade": [
+   "source"
+  ],
+  "buy_attention_course": [
+   "source"
+  ],
+  "buy_base_slot": [
+   "source"
+  ],
+  "buy_combat_basics": [
+   "entry",
+   "parents",
+   "source",
+   "wid"
+  ],
+  "buy_hp": [
+   "source"
+  ],
+  "buy_item_qualification": [
+   "iid",
+   "source",
+   "to_level"
+  ],
+  "buy_language": [
+   "lid",
+   "native",
+   "projects",
+   "source",
+   "title"
+  ],
+  "buy_maneuver": [
+   "fields",
+   "name",
+   "source"
+  ],
+  "buy_professionalism": [
+   "class_skill_points",
+   "entries",
+   "grants",
+   "pack",
+   "skills",
+   "source"
+  ],
+  "buy_reaction": [
+   "source"
+  ],
+  "buy_seed": [
+   "name",
+   "source"
+  ],
+  "buy_shield_grade": [
+   "source"
+  ],
+  "buy_skill_rank": [
+   "name",
+   "source",
+   "target"
+  ],
+  "buy_spell_upgrade": [
+   "metamagic",
+   "name",
+   "source",
+   "spid"
+  ],
+  "buy_training": [
+   "params",
+   "training",
+   "units"
+  ],
+  "buy_weapon_grade": [
+   "entry",
+   "parents",
+   "source",
+   "wid"
+  ],
+  "cast_spell": [
+   "cast_actions",
+   "circle",
+   "from_item",
+   "mana_cost",
+   "metamagic",
+   "metamagic_up",
+   "on_self",
+   "overload",
+   "penalty_balance",
+   "self_end",
+   "self_ticks",
+   "spid"
+  ],
+  "catalog_add": [
+   "circle",
+   "entry",
+   "grants",
+   "kind",
+   "levels",
+   "parents",
+   "statuses",
+   "sub"
+  ],
+  "catalog_buy": [
+   "circle",
+   "entry",
+   "grants",
+   "kind",
+   "levels",
+   "params",
+   "parents",
+   "statuses",
+   "sub"
+  ],
+  "change_counter": [
+   "cid",
+   "delta"
+  ],
+  "change_item_charges": [
+   "delta",
+   "iid"
+  ],
+  "change_lens": [
+   "delta",
+   "lid"
+  ],
+  "convert_attention": [],
+  "copy_unarmed": [
+   "name"
+  ],
+  "create_creature": [
+   "fields"
+  ],
+  "creature_damage": [
+   "amount",
+   "cid"
+  ],
+  "creature_heal": [
+   "amount",
+   "cid"
+  ],
+  "creature_toggle_active": [
+   "active",
+   "cid"
+  ],
+  "damage_item": [
+   "amount",
+   "iid"
+  ],
+  "damage_to_balance": [
+   "amount"
+  ],
+  "deactivate_item": [
+   "iid"
+  ],
+  "delete_status": [
+   "sid"
+  ],
+  "delete_trigger_note": [
+   "nid"
+  ],
+  "drive_buy_down": [
+   "did"
+  ],
+  "drive_buy_up": [
+   "did"
+  ],
+  "edit_ability": [
+   "fields",
+   "name",
+   "note"
+  ],
+  "edit_counter": [
+   "cid",
+   "fields"
+  ],
+  "edit_creature": [
+   "cid",
+   "fields"
+  ],
+  "edit_drive": [
+   "did",
+   "fields"
+  ],
+  "edit_entry": [
+   "collection",
+   "fields",
+   "oid"
+  ],
+  "edit_experience_entry": [
+   "amount",
+   "note",
+   "xid"
+  ],
+  "edit_level_history": [
+   "fields",
+   "lid"
+  ],
+  "edit_maneuver": [
+   "fields",
+   "mid"
+  ],
+  "edit_pool": [
+   "fields",
+   "pid"
+  ],
+  "edit_rules": [
+   "fields"
+  ],
+  "edit_sheet": [
+   "fields"
+  ],
+  "effect_add": [
+   "collection",
+   "field",
+   "form",
+   "oid"
+  ],
+  "effect_change": [
+   "collection",
+   "field",
+   "form",
+   "index",
+   "oid"
+  ],
+  "effect_remove": [
+   "collection",
+   "field",
+   "index",
+   "oid"
+  ],
+  "end_combat": [],
+  "end_cycle": [],
+  "end_mission": [],
+  "equip_hands": [
+   "iid",
+   "side"
+  ],
+  "equip_item": [
+   "iid",
+   "slot",
+   "swap"
+  ],
+  "equip_to_slot": [
+   "iid",
+   "slot",
+   "swap"
+  ],
+  "exchange_comfort": [
+   "n"
+  ],
+  "fire_trigger": [
+   "source",
+   "tid"
+  ],
+  "free_attack": [
+   "rid"
+  ],
+  "gain_fight_comfort": [],
+  "gain_pool": [
+   "amount",
+   "pid"
+  ],
+  "hit_item": [
+   "damage",
+   "iid"
+  ],
+  "journal_note": [
+   "text"
+  ],
+  "learn_spell": [
+   "circle",
+   "discount",
+   "name",
+   "source"
+  ],
+  "level_up": [
+   "at",
+   "hp_roll",
+   "note"
+  ],
+  "long_rest": [],
+  "long_rest_end_combat": [],
+  "make_language_native": [
+   "lid",
+   "source"
+  ],
+  "move_counter": [
+   "by",
+   "cid"
+  ],
+  "move_hand_item": [
+   "iid",
+   "side",
+   "swap"
+  ],
+  "move_item": [
+   "iid",
+   "place"
+  ],
+  "pack_add": [
+   "entries",
+   "grants",
+   "pack"
+  ],
+  "pack_buy": [
+   "entries",
+   "grants",
+   "pack"
+  ],
+  "pay_hp_cost": [
+   "amount"
+  ],
+  "pool_action": [
+   "action",
+   "back",
+   "n",
+   "pid"
+  ],
+  "promote_skill": [
+   "name",
+   "source",
+   "to_tier"
+  ],
+  "raise_heal_rating": [
+   "injury_id"
+  ],
+  "remove_attack": [
+   "rid"
+  ],
+  "remove_counter": [
+   "cid"
+  ],
+  "remove_creature": [
+   "cid"
+  ],
+  "remove_drive": [
+   "did"
+  ],
+  "remove_entry": [
+   "collection",
+   "oid"
+  ],
+  "remove_experience_entry": [
+   "xid"
+  ],
+  "remove_feat": [
+   "fid"
+  ],
+  "remove_injury": [
+   "injury_id"
+  ],
+  "remove_item": [
+   "iid"
+  ],
+  "remove_level_history": [
+   "lid"
+  ],
+  "remove_maneuver": [
+   "mid"
+  ],
+  "remove_mastery": [
+   "wid"
+  ],
+  "remove_ot_attention": [
+   "n"
+  ],
+  "remove_ot_comfort": [
+   "n"
+  ],
+  "remove_pool": [
+   "pid"
+  ],
+  "remove_qualification_ability": [
+   "aid",
+   "iid"
+  ],
+  "remove_status": [
+   "sid"
+  ],
+  "remove_taken": [
+   "collection",
+   "oid"
+  ],
+  "remove_template": [
+   "tid"
+  ],
+  "reset_char_setting": [
+   "key"
+  ],
+  "reset_rule_setting": [
+   "key"
+  ],
+  "reset_settings_group": [
+   "group"
+  ],
+  "resolve_spell_failure": [
+   "failed"
+  ],
+  "restore": [
+   "amount",
+   "resource"
+  ],
+  "restore_actions": [],
+  "restore_all_balance": [
+   "pick_id"
+  ],
+  "restore_charges": [
+   "owner_id",
+   "owner_kind"
+  ],
+  "restore_energy": [],
+  "restore_mana": [
+   "amount"
+  ],
+  "restore_pool": [
+   "pid"
+  ],
+  "restore_reactions": [],
+  "restore_reroll": [
+   "ref"
+  ],
+  "return_action": [
+   "n"
+  ],
+  "return_reaction": [
+   "n"
+  ],
+  "run_trigger_action": [
+   "nid",
+   "typed"
+  ],
+  "set_ability_choice": [
+   "fid",
+   "value"
+  ],
+  "set_active_stance": [
+   "fid"
+  ],
+  "set_attack_source": [
+   "kind",
+   "source"
+  ],
+  "set_bab_override": [
+   "value"
+  ],
+  "set_base_speed": [
+   "feet"
+  ],
+  "set_char_setting": [
+   "key",
+   "value"
+  ],
+  "set_character_name": [
+   "name"
+  ],
+  "set_charges": [
+   "owner_id",
+   "owner_kind",
+   "value"
+  ],
+  "set_class": [
+   "catalog",
+   "class_id"
+  ],
+  "set_class_magic": [
+   "catalog",
+   "circle_table",
+   "mana",
+   "mana_mode",
+   "mana_progression",
+   "progression"
+  ],
+  "set_class_numbers": [
+   "bab",
+   "caster",
+   "fort",
+   "mana",
+   "ref",
+   "will"
+  ],
+  "set_condition_tag": [
+   "oid",
+   "tag",
+   "target"
+  ],
+  "set_creature_hp": [
+   "cid",
+   "value"
+  ],
+  "set_delete_when_empty": [
+   "iid",
+   "on"
+  ],
+  "set_drive_level": [
+   "did",
+   "level"
+  ],
+  "set_drive_level_note": [
+   "did",
+   "level",
+   "text"
+  ],
+  "set_drive_principle": [
+   "did",
+   "text"
+  ],
+  "set_drive_quest": [
+   "comfort_received",
+   "did",
+   "quest",
+   "state"
+  ],
+  "set_favorite": [
+   "kind",
+   "oid",
+   "on"
+  ],
+  "set_food": [
+   "count",
+   "weight_l"
+  ],
+  "set_group_grants": [
+   "entry",
+   "wid"
+  ],
+  "set_held_by": [
+   "collection",
+   "holder",
+   "oid"
+  ],
+  "set_held_kept": [
+   "collection",
+   "kept",
+   "oid"
+  ],
+  "set_hp_roll": [
+   "level",
+   "value"
+  ],
+  "set_ignore_bag_weight": [
+   "value"
+  ],
+  "set_item_charges": [
+   "iid",
+   "value"
+  ],
+  "set_item_hp": [
+   "iid",
+   "value"
+  ],
+  "set_item_masterwork": [
+   "iid",
+   "value"
+  ],
+  "set_iterative_count": [
+   "n"
+  ],
+  "set_main_hand": [
+   "rid",
+   "side"
+  ],
+  "set_manual_condition": [
+   "on",
+   "text"
+  ],
+  "set_mastery": [
+   "basics",
+   "entry",
+   "grades",
+   "parents",
+   "wid"
+  ],
+  "set_mastery_pick": [
+   "bonus",
+   "slot",
+   "wid"
+  ],
+  "set_money": [
+   "value"
+  ],
+  "set_morale": [
+   "delta",
+   "value"
+  ],
+  "set_negative_state": [
+   "state"
+  ],
+  "set_own_class": [
+   "name"
+  ],
+  "set_primary_attack": [
+   "on",
+   "rid"
+  ],
+  "set_race_name": [
+   "name"
+  ],
+  "set_requirements_met": [
+   "iid",
+   "on"
+  ],
+  "set_rule_setting": [
+   "key",
+   "value"
+  ],
+  "set_save_override": [
+   "save",
+   "value"
+  ],
+  "set_size": [
+   "size"
+  ],
+  "set_slots": [
+   "circle",
+   "value"
+  ],
+  "set_spell_damage": [
+   "damage",
+   "spid"
+  ],
+  "set_status_duration": [
+   "remaining",
+   "sid"
+  ],
+  "set_status_favorite": [
+   "sid",
+   "value"
+  ],
+  "set_status_group": [
+   "entry",
+   "group",
+   "sid"
+  ],
+  "set_status_hidden": [
+   "sid",
+   "value"
+  ],
+  "set_temp_hp": [
+   "value"
+  ],
+  "set_trigger_handled": [
+   "handled",
+   "nid"
+  ],
+  "set_twf": [
+   "off",
+   "on",
+   "rid"
+  ],
+  "set_value": [
+   "resource",
+   "value"
+  ],
+  "set_weapon_use": [
+   "iid",
+   "way"
+  ],
+  "short_rest": [
+   "extra_bp",
+   "keep_overcap",
+   "other_heal",
+   "spends"
+  ],
+  "source_add": [
+   "name",
+   "number",
+   "value"
+  ],
+  "source_edit": [
+   "name",
+   "sid",
+   "value"
+  ],
+  "source_remove": [
+   "sid"
+  ],
+  "source_toggle": [
+   "on",
+   "sid"
+  ],
+  "spell_status": [
+   "end",
+   "index",
+   "spid",
+   "ticks",
+   "timer"
+  ],
+  "spend_actions": [
+   "n"
+  ],
+  "spend_balance": [
+   "n"
+  ],
+  "spend_bp": [
+   "n",
+   "restore_only"
+  ],
+  "spend_charge": [
+   "n",
+   "owner_id",
+   "owner_kind"
+  ],
+  "spend_ov": [
+   "n"
+  ],
+  "spend_pool": [
+   "n",
+   "pid"
+  ],
+  "spend_reaction": [
+   "n"
+  ],
+  "spend_reroll": [
+   "ref"
+  ],
+  "sprout_seed": [
+   "seed_id",
+   "source"
+  ],
+  "start_combat": [],
+  "summon_from_template": [
+   "entry"
+  ],
+  "swap_slots": [
+   "a",
+   "b"
+  ],
+  "take_damage": [
+   "amount",
+   "dtype",
+   "parts",
+   "reductions",
+   "skip"
+  ],
+  "take_hit": [
+   "note",
+   "rows",
+   "skip"
+  ],
+  "tick": [
+   "reductions"
+  ],
+  "transfer_pool_mana": [
+   "amount",
+   "pid"
+  ],
+  "unequip_hands": [
+   "iid"
+  ],
+  "unequip_item": [
+   "iid"
+  ],
+  "unequip_slot": [
+   "slot"
+  ],
+  "use_active": [
+   "aid",
+   "asked",
+   "fid"
+  ],
+  "use_attack": [
+   "rid"
+  ],
+  "use_consumable": [
+   "iid",
+   "n"
+  ],
+  "use_maneuver": [
+   "mid"
+  ]
+ },
+ "formats": {
+  "catalog": 1,
+  "character": 1,
+  "code": "WFC1:",
+  "settings": 1
+ },
+ "key_actions": [
+  "cell:",
+  "exit",
+  "fold",
+  "menu:",
+  "page:",
+  "sheet",
+  "through",
+  "toggle_mode"
+ ],
+ "lite_panels": [
+  "abilities",
+  "attacks",
+  "base",
+  "class",
+  "defense",
+  "doll",
+  "drives",
+  "favorites",
+  "feats",
+  "fight",
+  "injuries",
+  "inventory",
+  "journal",
+  "life",
+  "narrative",
+  "parameters",
+  "pouch",
+  "quick",
+  "race",
+  "reminders",
+  "resources",
+  "rest",
+  "skills",
+  "spells",
+  "statuses",
+  "training"
+ ],
+ "quick_commands": [
+  "combat",
+  "cycle",
+  "damage_to_balance",
+  "heal",
+  "injuries",
+  "redo",
+  "rest",
+  "restore_actions",
+  "restore_reactions",
+  "sheet",
+  "spend_action",
+  "spend_reaction",
+  "statuses",
+  "take_damage",
+  "undo",
+  "zero"
+ ],
+ "quick_kinds": [
+  "ability",
+  "attack",
+  "bonus",
+  "command",
+  "item",
+  "macro",
+  "maneuver",
+  "page",
+  "skill",
+  "spell",
+  "stance",
+  "status"
+ ],
+ "radial_sources": [
+  "attacks",
+  "list",
+  "maneuvers",
+  "pages"
+ ],
+ "records": {
+  "Ability": {
+   "base": {
+    "default": true,
+    "type": "int"
+   },
+   "bonuses": {
+    "default": true,
+    "type": "Tuple[Tuple[str, int], ...]"
+   },
+   "damage": {
+    "default": true,
+    "type": "int"
+   },
+   "drain_notes": {
+    "default": true,
+    "type": "Tuple[Tuple[str, int, str], ...]"
+   },
+   "permanent": {
+    "default": true,
+    "type": "int"
+   },
+   "race": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "AttackRecord": {
+   "cost_actions": {
+    "default": true,
+    "type": "int"
+   },
+   "cost_reactions": {
+    "default": true,
+    "type": "int"
+   },
+   "damage_mult": {
+    "default": true,
+    "type": "Optional[float]"
+   },
+   "damage_stat": {
+    "default": true,
+    "type": "Optional[str]"
+   },
+   "grip": {
+    "default": true,
+    "type": "str"
+   },
+   "group": {
+    "default": false,
+    "type": "str"
+   },
+   "item": {
+    "default": false,
+    "type": "str"
+   },
+   "iterative_step": {
+    "default": true,
+    "type": "Optional[int]"
+   },
+   "kind": {
+    "default": true,
+    "type": "str"
+   },
+   "main_hand": {
+    "default": true,
+    "type": "str"
+   },
+   "primary": {
+    "default": true,
+    "type": "bool"
+   },
+   "rid": {
+    "default": false,
+    "type": "str"
+   },
+   "stat": {
+    "default": true,
+    "type": "str"
+   },
+   "twf": {
+    "default": true,
+    "type": "bool"
+   },
+   "twf_off": {
+    "default": true,
+    "type": "str"
+   },
+   "usage": {
+    "default": true,
+    "type": "Optional[Usage]"
+   }
+  },
+  "Character": {
+   "abilities": {
+    "default": true,
+    "type": "Dict[str, Ability]"
+   },
+   "absorbers": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "actions_current": {
+    "default": true,
+    "type": "Optional[int]"
+   },
+   "active_stance": {
+    "default": true,
+    "type": "Optional[str]"
+   },
+   "armor_grade": {
+    "default": true,
+    "type": "str"
+   },
+   "attack_sources": {
+    "default": true,
+    "type": "Dict[str, str]"
+   },
+   "attacks": {
+    "default": true,
+    "type": "Tuple[AttackRecord, ...]"
+   },
+   "attention": {
+    "default": true,
+    "type": "int"
+   },
+   "attention_course": {
+    "default": true,
+    "type": "int"
+   },
+   "bab": {
+    "default": true,
+    "type": "int"
+   },
+   "bab_override": {
+    "default": true,
+    "type": "Optional[int]"
+   },
+   "balance_bonus": {
+    "default": true,
+    "type": "int"
+   },
+   "balance_cap_hits": {
+    "default": true,
+    "type": "int"
+   },
+   "balance_cap_start": {
+    "default": true,
+    "type": "Optional[int]"
+   },
+   "balance_current": {
+    "default": true,
+    "type": "int"
+   },
+   "balance_regen_bonus": {
+    "default": true,
+    "type": "int"
+   },
+   "base_points_tenths": {
+    "default": true,
+    "type": "int"
+   },
+   "base_slots": {
+    "default": true,
+    "type": "int"
+   },
+   "base_speed": {
+    "default": true,
+    "type": "int"
+   },
+   "bp_bonus": {
+    "default": true,
+    "type": "int"
+   },
+   "bp_current": {
+    "default": true,
+    "type": "int"
+   },
+   "bp_long_rest_only": {
+    "default": true,
+    "type": "int"
+   },
+   "caster": {
+    "default": true,
+    "type": "Optional[str]"
+   },
+   "char_settings": {
+    "default": true,
+    "type": "Dict[str, Any]"
+   },
+   "charges": {
+    "default": true,
+    "type": "Tuple[Charge, ...]"
+   },
+   "class_id": {
+    "default": true,
+    "type": "str"
+   },
+   "class_info": {
+    "default": true,
+    "type": "Optional[ClassInfo]"
+   },
+   "coins": {
+    "default": true,
+    "type": "float"
+   },
+   "combat_morale_peak": {
+    "default": true,
+    "type": "int"
+   },
+   "combat_round": {
+    "default": true,
+    "type": "int"
+   },
+   "comfort_bonus": {
+    "default": true,
+    "type": "int"
+   },
+   "comfort_current": {
+    "default": true,
+    "type": "int"
+   },
+   "counters": {
+    "default": true,
+    "type": "Tuple[OwnCounter, ...]"
+   },
+   "courts": {
+    "default": true,
+    "type": "Tuple[Court, ...]"
+   },
+   "creature_counter": {
+    "default": true,
+    "type": "int"
+   },
+   "creatures": {
+    "default": true,
+    "type": "Tuple[Any, ...]"
+   },
+   "divine_slots": {
+    "default": true,
+    "type": "bool"
+   },
+   "drives": {
+    "default": true,
+    "type": "Tuple[Drive, ...]"
+   },
+   "energy_lost": {
+    "default": true,
+    "type": "int"
+   },
+   "favorites": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "feats": {
+    "default": true,
+    "type": "Tuple[Feat, ...]"
+   },
+   "food_count": {
+    "default": true,
+    "type": "int"
+   },
+   "food_weight_l": {
+    "default": true,
+    "type": "float"
+   },
+   "hit_die": {
+    "default": true,
+    "type": "int"
+   },
+   "hp_bonus": {
+    "default": true,
+    "type": "int"
+   },
+   "hp_current": {
+    "default": true,
+    "type": "int"
+   },
+   "hp_race": {
+    "default": true,
+    "type": "int"
+   },
+   "hp_rolls": {
+    "default": true,
+    "type": "Tuple[int, ...]"
+   },
+   "ignore_bag_weight": {
+    "default": true,
+    "type": "bool"
+   },
+   "in_combat": {
+    "default": true,
+    "type": "bool"
+   },
+   "injuries": {
+    "default": true,
+    "type": "Tuple[Injury, ...]"
+   },
+   "injury_counter": {
+    "default": true,
+    "type": "int"
+   },
+   "items": {
+    "default": true,
+    "type": "Tuple[Item, ...]"
+   },
+   "iterative_count": {
+    "default": true,
+    "type": "int"
+   },
+   "journal_notes": {
+    "default": true,
+    "type": "int"
+   },
+   "languages": {
+    "default": true,
+    "type": "Tuple[Language, ...]"
+   },
+   "lenses": {
+    "default": true,
+    "type": "Tuple[Lens, ...]"
+   },
+   "level": {
+    "default": true,
+    "type": "int"
+   },
+   "level_history": {
+    "default": true,
+    "type": "Tuple[LevelRecord, ...]"
+   },
+   "log": {
+    "default": true,
+    "type": "Tuple[LogEntry, ...]"
+   },
+   "log_seq": {
+    "default": true,
+    "type": "int"
+   },
+   "mana": {
+    "default": true,
+    "type": "Pool"
+   },
+   "mana_enabled": {
+    "default": true,
+    "type": "bool"
+   },
+   "maneuvers": {
+    "default": true,
+    "type": "Tuple[Maneuver, ...]"
+   },
+   "manual_conditions": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "mechanics": {
+    "default": true,
+    "type": "Mechanics"
+   },
+   "morale_scale": {
+    "default": true,
+    "type": "int"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "negative_state": {
+    "default": true,
+    "type": "Optional[str]"
+   },
+   "ov": {
+    "default": true,
+    "type": "int"
+   },
+   "overload": {
+    "default": true,
+    "type": "int"
+   },
+   "pain": {
+    "default": true,
+    "type": "Tuple[PainEntry, ...]"
+   },
+   "pain_profile": {
+    "default": true,
+    "type": "PainProfile"
+   },
+   "pools": {
+    "default": true,
+    "type": "Tuple[ResourcePool, ...]"
+   },
+   "professionalism": {
+    "default": true,
+    "type": "int"
+   },
+   "quests": {
+    "default": true,
+    "type": "Tuple[Quest, ...]"
+   },
+   "quirks": {
+    "default": true,
+    "type": "Tuple[Quirk, ...]"
+   },
+   "race_id": {
+    "default": true,
+    "type": "str"
+   },
+   "race_info": {
+    "default": true,
+    "type": "str"
+   },
+   "race_name": {
+    "default": true,
+    "type": "str"
+   },
+   "reactions": {
+    "default": true,
+    "type": "int"
+   },
+   "reactions_current": {
+    "default": true,
+    "type": "Optional[int]"
+   },
+   "resources": {
+    "default": true,
+    "type": "Dict[str, Pool]"
+   },
+   "rules_settings": {
+    "default": true,
+    "type": "RulesSettings"
+   },
+   "save_base": {
+    "default": true,
+    "type": "Dict[str, int]"
+   },
+   "save_override": {
+    "default": true,
+    "type": "Dict[str, int]"
+   },
+   "save_stats": {
+    "default": true,
+    "type": "Dict[str, str]"
+   },
+   "seeds": {
+    "default": true,
+    "type": "Tuple[Seed, ...]"
+   },
+   "shield_grade": {
+    "default": true,
+    "type": "str"
+   },
+   "size": {
+    "default": true,
+    "type": "str"
+   },
+   "skills": {
+    "default": true,
+    "type": "Tuple[Skill, ...]"
+   },
+   "slots": {
+    "default": true,
+    "type": "Dict[int, Pool]"
+   },
+   "source_rows": {
+    "default": true,
+    "type": "Tuple[SourceRow, ...]"
+   },
+   "spell_failure_mode": {
+    "default": true,
+    "type": "str"
+   },
+   "spells": {
+    "default": true,
+    "type": "Tuple[Spell, ...]"
+   },
+   "spirit_bonuses": {
+    "default": true,
+    "type": "Tuple[Tuple[str, int], ...]"
+   },
+   "spirit_current": {
+    "default": true,
+    "type": "int"
+   },
+   "statuses": {
+    "default": true,
+    "type": "Tuple[Status, ...]"
+   },
+   "stories": {
+    "default": true,
+    "type": "Tuple[Story, ...]"
+   },
+   "temp_hp": {
+    "default": true,
+    "type": "int"
+   },
+   "temp_hp_spent": {
+    "default": true,
+    "type": "int"
+   },
+   "templates": {
+    "default": true,
+    "type": "Tuple[Template, ...]"
+   },
+   "training": {
+    "default": true,
+    "type": "int"
+   },
+   "trainings": {
+    "default": true,
+    "type": "Tuple[TrainingTaken, ...]"
+   },
+   "traits": {
+    "default": true,
+    "type": "NegativeTraits"
+   },
+   "trauma": {
+    "default": true,
+    "type": "int"
+   },
+   "trigger_counter": {
+    "default": true,
+    "type": "int"
+   },
+   "trigger_notes": {
+    "default": true,
+    "type": "Tuple[TriggerNote, ...]"
+   },
+   "weapons": {
+    "default": true,
+    "type": "Tuple[WeaponEntry, ...]"
+   },
+   "xp_counter": {
+    "default": true,
+    "type": "int"
+   },
+   "xp_log": {
+    "default": true,
+    "type": "Tuple[XpEntry, ...]"
+   }
+  },
+  "Charge": {
+   "kind": {
+    "default": false,
+    "type": "str"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "pool": {
+    "default": false,
+    "type": "Pool"
+   },
+   "restore_on_long_rest": {
+    "default": true,
+    "type": "bool"
+   }
+  },
+  "ClassActive": {
+   "add_status": {
+    "default": true,
+    "type": "str"
+   },
+   "aid": {
+    "default": false,
+    "type": "str"
+   },
+   "ask": {
+    "default": true,
+    "type": "str"
+   },
+   "ask_adds": {
+    "default": true,
+    "type": "str"
+   },
+   "ask_formula": {
+    "default": true,
+    "type": "str"
+   },
+   "drop_status": {
+    "default": true,
+    "type": "str"
+   },
+   "hover": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "min_overload": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "set_overload": {
+    "default": true,
+    "type": "int"
+   },
+   "spend": {
+    "default": true,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "ClassInfo": {
+   "bab": {
+    "default": true,
+    "type": "int"
+   },
+   "bab_growth": {
+    "default": true,
+    "type": "str"
+   },
+   "cantrip_charge": {
+    "default": true,
+    "type": "str"
+   },
+   "caster": {
+    "default": true,
+    "type": "str"
+   },
+   "cid": {
+    "default": false,
+    "type": "str"
+   },
+   "circle_table": {
+    "default": true,
+    "type": "Tuple[int, ...]"
+   },
+   "divine": {
+    "default": true,
+    "type": "bool"
+   },
+   "fort": {
+    "default": true,
+    "type": "int"
+   },
+   "hit_die": {
+    "default": true,
+    "type": "int"
+   },
+   "mana": {
+    "default": true,
+    "type": "int"
+   },
+   "mana_mode": {
+    "default": true,
+    "type": "str"
+   },
+   "mana_progression": {
+    "default": true,
+    "type": "str"
+   },
+   "mana_progression_name": {
+    "default": true,
+    "type": "str"
+   },
+   "mana_table": {
+    "default": true,
+    "type": "Tuple[int, ...]"
+   },
+   "module": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "notes": {
+    "default": true,
+    "type": "str"
+   },
+   "own_professionalism": {
+    "default": true,
+    "type": "bool"
+   },
+   "professionalism_text": {
+    "default": true,
+    "type": "str"
+   },
+   "progression": {
+    "default": true,
+    "type": "str"
+   },
+   "progression_mana": {
+    "default": true,
+    "type": "Tuple[int, ...]"
+   },
+   "progression_name": {
+    "default": true,
+    "type": "str"
+   },
+   "progression_table": {
+    "default": true,
+    "type": "Tuple[int, ...]"
+   },
+   "ref": {
+    "default": true,
+    "type": "int"
+   },
+   "saves": {
+    "default": true,
+    "type": "Dict[str, str]"
+   },
+   "spell_failure_mode": {
+    "default": true,
+    "type": "str"
+   },
+   "spellbook": {
+    "default": true,
+    "type": "bool"
+   },
+   "spells_known": {
+    "default": true,
+    "type": "Dict[str, Tuple[int, ...]]"
+   },
+   "typed_numbers": {
+    "default": true,
+    "type": "bool"
+   },
+   "will": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "ClassNumber": {
+   "formula": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "nid": {
+    "default": false,
+    "type": "str"
+   },
+   "note": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "Court": {
+   "cid": {
+    "default": false,
+    "type": "str"
+   },
+   "level": {
+    "default": true,
+    "type": "int"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "note": {
+    "default": true,
+    "type": "str"
+   },
+   "tier": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "Creature": {
+   "ac": {
+    "default": true,
+    "type": "str"
+   },
+   "ac_cells": {
+    "default": true,
+    "type": "Dict[str, str]"
+   },
+   "active": {
+    "default": true,
+    "type": "bool"
+   },
+   "attacks": {
+    "default": true,
+    "type": "Tuple[CreatureAttack, ...]"
+   },
+   "bab": {
+    "default": true,
+    "type": "str"
+   },
+   "cid": {
+    "default": true,
+    "type": "str"
+   },
+   "cmb": {
+    "default": true,
+    "type": "str"
+   },
+   "cmd": {
+    "default": true,
+    "type": "str"
+   },
+   "defences": {
+    "default": true,
+    "type": "Tuple[CreatureLine, ...]"
+   },
+   "feats": {
+    "default": true,
+    "type": "Tuple[Feat, ...]"
+   },
+   "flat_footed": {
+    "default": true,
+    "type": "str"
+   },
+   "gear": {
+    "default": true,
+    "type": "bool"
+   },
+   "hp_current": {
+    "default": true,
+    "type": "int"
+   },
+   "hp_max": {
+    "default": true,
+    "type": "str"
+   },
+   "inventory": {
+    "default": true,
+    "type": "Tuple[Item, ...]"
+   },
+   "module": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "notes": {
+    "default": true,
+    "type": "str"
+   },
+   "offences": {
+    "default": true,
+    "type": "Tuple[CreatureLine, ...]"
+   },
+   "origin": {
+    "default": true,
+    "type": "str"
+   },
+   "origin_kind": {
+    "default": true,
+    "type": "str"
+   },
+   "picture": {
+    "default": true,
+    "type": "str"
+   },
+   "proficiency": {
+    "default": true,
+    "type": "str"
+   },
+   "rounds": {
+    "default": true,
+    "type": "int"
+   },
+   "rounds_left": {
+    "default": true,
+    "type": "int"
+   },
+   "saves": {
+    "default": true,
+    "type": "Dict[str, str]"
+   },
+   "skills": {
+    "default": true,
+    "type": "Tuple[CreatureSkill, ...]"
+   },
+   "speeds": {
+    "default": true,
+    "type": "Dict[str, str]"
+   },
+   "statuses": {
+    "default": true,
+    "type": "Tuple[Status, ...]"
+   },
+   "template": {
+    "default": true,
+    "type": "str"
+   },
+   "tier": {
+    "default": true,
+    "type": "str"
+   },
+   "touch": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "CreatureAttack": {
+   "bonus": {
+    "default": true,
+    "type": "str"
+   },
+   "damage": {
+    "default": true,
+    "type": "str"
+   },
+   "from_bab": {
+    "default": true,
+    "type": "bool"
+   },
+   "kind": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "CreatureLine": {
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "value": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "CreatureSkill": {
+   "bonus": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "Drive": {
+   "comfort_received": {
+    "default": true,
+    "type": "bool"
+   },
+   "did": {
+    "default": false,
+    "type": "str"
+   },
+   "dtype": {
+    "default": true,
+    "type": "str"
+   },
+   "level": {
+    "default": true,
+    "type": "int"
+   },
+   "level_notes": {
+    "default": true,
+    "type": "Dict[str, str]"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "principle": {
+    "default": true,
+    "type": "str"
+   },
+   "quest": {
+    "default": true,
+    "type": "str"
+   },
+   "quest_state": {
+    "default": true,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "Effect": {
+   "block_actions": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "block_resources": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "block_scope": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "block_stats": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "block_type": {
+    "default": true,
+    "type": "str"
+   },
+   "btype": {
+    "default": true,
+    "type": "str"
+   },
+   "cells": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "condition": {
+    "default": true,
+    "type": "str"
+   },
+   "dice": {
+    "default": true,
+    "type": "str"
+   },
+   "multiplier": {
+    "default": true,
+    "type": "float"
+   },
+   "note": {
+    "default": true,
+    "type": "str"
+   },
+   "scope": {
+    "default": true,
+    "type": "str"
+   },
+   "situational": {
+    "default": true,
+    "type": "str"
+   },
+   "stacks": {
+    "default": true,
+    "type": "bool"
+   },
+   "stat_mod": {
+    "default": true,
+    "type": "Optional[str]"
+   },
+   "target": {
+    "default": false,
+    "type": "str"
+   },
+   "value": {
+    "default": true,
+    "type": "Union[int, str]"
+   },
+   "value_source": {
+    "default": true,
+    "type": "Optional[str]"
+   },
+   "weapon": {
+    "default": true,
+    "type": "Optional[str]"
+   },
+   "when_iterative": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "Feat": {
+   "actives": {
+    "default": true,
+    "type": "Tuple[Any, ...]"
+   },
+   "brought": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "choice": {
+    "default": true,
+    "type": "str"
+   },
+   "choice_kind": {
+    "default": true,
+    "type": "str"
+   },
+   "choice_tier": {
+    "default": true,
+    "type": "str"
+   },
+   "class_level": {
+    "default": true,
+    "type": "int"
+   },
+   "condition_tag": {
+    "default": true,
+    "type": "str"
+   },
+   "cost": {
+    "default": true,
+    "type": "int"
+   },
+   "cost_reactions": {
+    "default": true,
+    "type": "int"
+   },
+   "effects": {
+    "default": true,
+    "type": "Tuple[Effect, ...]"
+   },
+   "excludes": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "fid": {
+    "default": false,
+    "type": "str"
+   },
+   "flags": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "granted_maneuvers": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "group": {
+    "default": true,
+    "type": "str"
+   },
+   "held_by": {
+    "default": true,
+    "type": "str"
+   },
+   "held_kept": {
+    "default": true,
+    "type": "bool"
+   },
+   "is_stance": {
+    "default": true,
+    "type": "bool"
+   },
+   "metamagic": {
+    "default": true,
+    "type": "Optional[Metamagic]"
+   },
+   "min_level": {
+    "default": true,
+    "type": "int"
+   },
+   "natural_attacks": {
+    "default": true,
+    "type": "Tuple[NaturalAttack, ...]"
+   },
+   "needs": {
+    "default": true,
+    "type": "str"
+   },
+   "numbers": {
+    "default": true,
+    "type": "Tuple[ClassNumber, ...]"
+   },
+   "option": {
+    "default": true,
+    "type": "str"
+   },
+   "pick": {
+    "default": true,
+    "type": "str"
+   },
+   "pools": {
+    "default": true,
+    "type": "Tuple[PoolGrant, ...]"
+   },
+   "rerolls": {
+    "default": true,
+    "type": "Tuple[Reroll, ...]"
+   },
+   "source": {
+    "default": true,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   },
+   "title": {
+    "default": true,
+    "type": "str"
+   },
+   "triggers": {
+    "default": true,
+    "type": "Tuple[Trigger, ...]"
+   },
+   "type_tags": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "usage": {
+    "default": true,
+    "type": "Optional[Usage]"
+   }
+  },
+  "GroupStance": {
+   "effects": {
+    "default": true,
+    "type": "Tuple[Effect, ...]"
+   },
+   "fid": {
+    "default": false,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   },
+   "title": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "Injury": {
+   "charges": {
+    "default": true,
+    "type": "Pool"
+   },
+   "effects": {
+    "default": true,
+    "type": "Tuple[Effect, ...]"
+   },
+   "heal_rating": {
+    "default": false,
+    "type": "int"
+   },
+   "jid": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "permanent": {
+    "default": true,
+    "type": "bool"
+   },
+   "rerolls": {
+    "default": true,
+    "type": "Tuple[Reroll, ...]"
+   },
+   "severity": {
+    "default": false,
+    "type": "str"
+   },
+   "triggers": {
+    "default": true,
+    "type": "Tuple[Trigger, ...]"
+   }
+  },
+  "Item": {
+   "activated": {
+    "default": true,
+    "type": "bool"
+   },
+   "activation_day": {
+    "default": true,
+    "type": "int"
+   },
+   "activation_decade": {
+    "default": true,
+    "type": "int"
+   },
+   "active_until": {
+    "default": true,
+    "type": "str"
+   },
+   "aftermath": {
+    "default": true,
+    "type": "str"
+   },
+   "aftermath_ask": {
+    "default": true,
+    "type": "bool"
+   },
+   "aftermath_n": {
+    "default": true,
+    "type": "int"
+   },
+   "aftermath_rule": {
+    "default": true,
+    "type": "str"
+   },
+   "armor": {
+    "default": true,
+    "type": "int"
+   },
+   "armor_type": {
+    "default": true,
+    "type": "str"
+   },
+   "attack_kind": {
+    "default": true,
+    "type": "str"
+   },
+   "attack_stat": {
+    "default": true,
+    "type": "str"
+   },
+   "base_buff": {
+    "default": true,
+    "type": "bool"
+   },
+   "base_slot_cost": {
+    "default": true,
+    "type": "int"
+   },
+   "brand": {
+    "default": true,
+    "type": "str"
+   },
+   "carried": {
+    "default": true,
+    "type": "bool"
+   },
+   "condition_tag": {
+    "default": true,
+    "type": "str"
+   },
+   "consumable": {
+    "default": true,
+    "type": "bool"
+   },
+   "crit_mult": {
+    "default": true,
+    "type": "int"
+   },
+   "crit_range": {
+    "default": true,
+    "type": "int"
+   },
+   "damage_medium": {
+    "default": true,
+    "type": "str"
+   },
+   "damage_medium2": {
+    "default": true,
+    "type": "str"
+   },
+   "damage_mult": {
+    "default": true,
+    "type": "Optional[float]"
+   },
+   "damage_parts": {
+    "default": true,
+    "type": "Tuple[SpellDamage, ...]"
+   },
+   "damage_small": {
+    "default": true,
+    "type": "str"
+   },
+   "damage_small2": {
+    "default": true,
+    "type": "str"
+   },
+   "damage_stat": {
+    "default": true,
+    "type": "Optional[str]"
+   },
+   "damage_text": {
+    "default": true,
+    "type": "str"
+   },
+   "delete_when_empty": {
+    "default": true,
+    "type": "bool"
+   },
+   "destroyed": {
+    "default": true,
+    "type": "bool"
+   },
+   "dmg_type": {
+    "default": true,
+    "type": "str"
+   },
+   "double": {
+    "default": true,
+    "type": "bool"
+   },
+   "durability": {
+    "default": true,
+    "type": "int"
+   },
+   "durable": {
+    "default": true,
+    "type": "Optional[bool]"
+   },
+   "effects_off": {
+    "default": true,
+    "type": "Tuple[Effect, ...]"
+   },
+   "effects_on": {
+    "default": true,
+    "type": "Tuple[Effect, ...]"
+   },
+   "enchant": {
+    "default": true,
+    "type": "int"
+   },
+   "equipped": {
+    "default": true,
+    "type": "bool"
+   },
+   "finesse": {
+    "default": true,
+    "type": "bool"
+   },
+   "groups": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "hand": {
+    "default": true,
+    "type": "str"
+   },
+   "hands": {
+    "default": true,
+    "type": "int"
+   },
+   "hp": {
+    "default": true,
+    "type": "int"
+   },
+   "hp_current": {
+    "default": true,
+    "type": "Optional[int]"
+   },
+   "icon": {
+    "default": true,
+    "type": "str"
+   },
+   "iid": {
+    "default": false,
+    "type": "str"
+   },
+   "ilvl": {
+    "default": true,
+    "type": "Optional[int]"
+   },
+   "in_hands": {
+    "default": true,
+    "type": "bool"
+   },
+   "keen": {
+    "default": true,
+    "type": "bool"
+   },
+   "kind": {
+    "default": true,
+    "type": "str"
+   },
+   "masterwork": {
+    "default": true,
+    "type": "bool"
+   },
+   "max_dex": {
+    "default": true,
+    "type": "Optional[int]"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "natural": {
+    "default": true,
+    "type": "int"
+   },
+   "natural_attacks": {
+    "default": true,
+    "type": "Tuple[NaturalAttack, ...]"
+   },
+   "no_parry": {
+    "default": true,
+    "type": "bool"
+   },
+   "on_use": {
+    "default": true,
+    "type": "Tuple[OneShot, ...]"
+   },
+   "on_use_status": {
+    "default": true,
+    "type": "str"
+   },
+   "pools": {
+    "default": true,
+    "type": "Tuple[PoolGrant, ...]"
+   },
+   "pouch": {
+    "default": true,
+    "type": "bool"
+   },
+   "price_sp": {
+    "default": true,
+    "type": "float"
+   },
+   "qualification": {
+    "default": true,
+    "type": "str"
+   },
+   "qualification_abilities": {
+    "default": true,
+    "type": "Tuple[QualificationAbility, ...]"
+   },
+   "qualification_bought": {
+    "default": true,
+    "type": "int"
+   },
+   "qualification_n": {
+    "default": true,
+    "type": "int"
+   },
+   "qualified": {
+    "default": true,
+    "type": "bool"
+   },
+   "quantity": {
+    "default": true,
+    "type": "int"
+   },
+   "range_ft": {
+    "default": true,
+    "type": "int"
+   },
+   "required_level": {
+    "default": true,
+    "type": "int"
+   },
+   "requirements": {
+    "default": true,
+    "type": "str"
+   },
+   "requirements_met": {
+    "default": true,
+    "type": "bool"
+   },
+   "rerolls": {
+    "default": true,
+    "type": "Tuple[Reroll, ...]"
+   },
+   "shield": {
+    "default": true,
+    "type": "int"
+   },
+   "shield_type": {
+    "default": true,
+    "type": "str"
+   },
+   "skill_penalty": {
+    "default": true,
+    "type": "int"
+   },
+   "slot": {
+    "default": true,
+    "type": "str"
+   },
+   "source": {
+    "default": true,
+    "type": "str"
+   },
+   "speed_penalty_ft": {
+    "default": true,
+    "type": "int"
+   },
+   "spell_failure_pct": {
+    "default": true,
+    "type": "int"
+   },
+   "spell_penalty_mana": {
+    "default": true,
+    "type": "int"
+   },
+   "tags": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   },
+   "touch_bonus": {
+    "default": true,
+    "type": "int"
+   },
+   "triggers": {
+    "default": true,
+    "type": "Tuple[Trigger, ...]"
+   },
+   "usage": {
+    "default": true,
+    "type": "Optional[Usage]"
+   },
+   "variable": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "weight_l": {
+    "default": true,
+    "type": "float"
+   },
+   "wkind": {
+    "default": true,
+    "type": "str"
+   },
+   "worn_slot": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "Language": {
+   "lid": {
+    "default": false,
+    "type": "str"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "native": {
+    "default": true,
+    "type": "bool"
+   }
+  },
+  "Lens": {
+   "lid": {
+    "default": false,
+    "type": "str"
+   },
+   "max": {
+    "default": true,
+    "type": "int"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   },
+   "value": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "LevelRecord": {
+   "at": {
+    "default": true,
+    "type": "str"
+   },
+   "experience_total": {
+    "default": true,
+    "type": "int"
+   },
+   "hp_roll": {
+    "default": true,
+    "type": "int"
+   },
+   "level": {
+    "default": true,
+    "type": "int"
+   },
+   "lid": {
+    "default": false,
+    "type": "str"
+   },
+   "note": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "LogEntry": {
+   "at": {
+    "default": true,
+    "type": "str"
+   },
+   "command": {
+    "default": true,
+    "type": "str"
+   },
+   "kind": {
+    "default": true,
+    "type": "str"
+   },
+   "names": {
+    "default": true,
+    "type": "Dict[str, Any]"
+   },
+   "params": {
+    "default": true,
+    "type": "Dict[str, Any]"
+   },
+   "result": {
+    "default": true,
+    "type": "Dict[str, Any]"
+   },
+   "round": {
+    "default": true,
+    "type": "int"
+   },
+   "seq": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "Maneuver": {
+   "condition_tag": {
+    "default": true,
+    "type": "str"
+   },
+   "cost_actions": {
+    "default": true,
+    "type": "int"
+   },
+   "cost_balance": {
+    "default": true,
+    "type": "int"
+   },
+   "cost_reactions": {
+    "default": true,
+    "type": "int"
+   },
+   "cost_spirit": {
+    "default": true,
+    "type": "int"
+   },
+   "counts_attack": {
+    "default": true,
+    "type": "Optional[bool]"
+   },
+   "damage": {
+    "default": true,
+    "type": "int"
+   },
+   "description": {
+    "default": true,
+    "type": "str"
+   },
+   "effects": {
+    "default": true,
+    "type": "Tuple[Effect, ...]"
+   },
+   "extra": {
+    "default": true,
+    "type": "Dict[str, Any]"
+   },
+   "favorite": {
+    "default": true,
+    "type": "bool"
+   },
+   "mid": {
+    "default": false,
+    "type": "str"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "notes": {
+    "default": true,
+    "type": "str"
+   },
+   "required_feat": {
+    "default": true,
+    "type": "str"
+   },
+   "required_group": {
+    "default": true,
+    "type": "str"
+   },
+   "required_level": {
+    "default": true,
+    "type": "int"
+   },
+   "required_tags": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "source": {
+    "default": true,
+    "type": "str"
+   },
+   "tag_mode": {
+    "default": true,
+    "type": "str"
+   },
+   "to_hit": {
+    "default": true,
+    "type": "int"
+   },
+   "usage": {
+    "default": true,
+    "type": "Optional[Usage]"
+   }
+  },
+  "Mechanics": {
+   "chosen": {
+    "default": true,
+    "type": "bool"
+   },
+   "effects": {
+    "default": true,
+    "type": "Tuple[Effect, ...]"
+   },
+   "mid": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "Metamagic": {
+   "circle_up": {
+    "default": true,
+    "type": "int"
+   },
+   "circle_up_max": {
+    "default": true,
+    "type": "int"
+   },
+   "damage_max": {
+    "default": true,
+    "type": "bool"
+   },
+   "damage_percent": {
+    "default": true,
+    "type": "int"
+   },
+   "effect": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "NaturalAttack": {
+   "attack_kind": {
+    "default": true,
+    "type": "str"
+   },
+   "cost_actions": {
+    "default": true,
+    "type": "int"
+   },
+   "cost_reactions": {
+    "default": true,
+    "type": "int"
+   },
+   "crit_mult": {
+    "default": true,
+    "type": "int"
+   },
+   "crit_range": {
+    "default": true,
+    "type": "int"
+   },
+   "damage_mult": {
+    "default": true,
+    "type": "Optional[float]"
+   },
+   "damage_stat": {
+    "default": true,
+    "type": "str"
+   },
+   "damage_type": {
+    "default": true,
+    "type": "str"
+   },
+   "dice": {
+    "default": true,
+    "type": "str"
+   },
+   "extra": {
+    "default": true,
+    "type": "str"
+   },
+   "extra_type": {
+    "default": true,
+    "type": "str"
+   },
+   "finesse": {
+    "default": true,
+    "type": "bool"
+   },
+   "iterative_step": {
+    "default": true,
+    "type": "Optional[int]"
+   },
+   "keen": {
+    "default": true,
+    "type": "bool"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "nid": {
+    "default": false,
+    "type": "str"
+   },
+   "stat": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "NegativeTraits": {
+   "auto_stabilize": {
+    "default": true,
+    "type": "bool"
+   },
+   "diehard": {
+    "default": true,
+    "type": "bool"
+   },
+   "diehard_hp_loss": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "OneShot": {
+   "amount": {
+    "default": true,
+    "type": "int"
+   },
+   "dice": {
+    "default": true,
+    "type": "str"
+   },
+   "resource": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "OwnCounter": {
+   "cid": {
+    "default": false,
+    "type": "str"
+   },
+   "max": {
+    "default": true,
+    "type": "Optional[int]"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "value": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "PainEntry": {
+   "amount": {
+    "default": false,
+    "type": "int"
+   },
+   "permanent": {
+    "default": true,
+    "type": "bool"
+   },
+   "source": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "PainProfile": {
+   "cap": {
+    "default": true,
+    "type": "int"
+   },
+   "damage_per_pain": {
+    "default": true,
+    "type": "int"
+   },
+   "ignores_pain": {
+    "default": true,
+    "type": "bool"
+   },
+   "no_penalty": {
+    "default": true,
+    "type": "bool"
+   },
+   "penalty_per_pain": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "Pick": {
+   "bonus": {
+    "default": false,
+    "type": "str"
+   },
+   "slot": {
+    "default": false,
+    "type": "int"
+   },
+   "used": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "Pool": {
+   "current": {
+    "default": false,
+    "type": "int"
+   },
+   "max": {
+    "default": false,
+    "type": "int"
+   }
+  },
+  "PoolAction": {
+   "aid": {
+    "default": false,
+    "type": "str"
+   },
+   "amount": {
+    "default": true,
+    "type": "Any"
+   },
+   "back_name": {
+    "default": true,
+    "type": "str"
+   },
+   "both_ways": {
+    "default": true,
+    "type": "bool"
+   },
+   "cost_actions": {
+    "default": true,
+    "type": "int"
+   },
+   "kind": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "ratio": {
+    "default": true,
+    "type": "int"
+   },
+   "source": {
+    "default": true,
+    "type": "str"
+   },
+   "target": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "PoolGrant": {
+   "actions": {
+    "default": true,
+    "type": "Tuple[PoolAction, ...]"
+   },
+   "icon": {
+    "default": true,
+    "type": "str"
+   },
+   "max": {
+    "default": true,
+    "type": "Any"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "order": {
+    "default": true,
+    "type": "int"
+   },
+   "pid": {
+    "default": false,
+    "type": "str"
+   },
+   "remind": {
+    "default": true,
+    "type": "bool"
+   },
+   "restore": {
+    "default": true,
+    "type": "str"
+   },
+   "start": {
+    "default": true,
+    "type": "Any"
+   },
+   "where": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "QualificationAbility": {
+   "aid": {
+    "default": false,
+    "type": "str"
+   },
+   "effects": {
+    "default": true,
+    "type": "Tuple[Effect, ...]"
+   },
+   "level": {
+    "default": true,
+    "type": "int"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "Quest": {
+   "done": {
+    "default": true,
+    "type": "bool"
+   },
+   "giver": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "qid": {
+    "default": false,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "Quirk": {
+   "burned": {
+    "default": true,
+    "type": "bool"
+   },
+   "court": {
+    "default": true,
+    "type": "str"
+   },
+   "effects": {
+    "default": true,
+    "type": "Tuple[Effect, ...]"
+   },
+   "focus": {
+    "default": true,
+    "type": "str"
+   },
+   "held_by": {
+    "default": true,
+    "type": "str"
+   },
+   "held_kept": {
+    "default": true,
+    "type": "bool"
+   },
+   "kid": {
+    "default": false,
+    "type": "str"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "rerolls": {
+    "default": true,
+    "type": "Tuple[Reroll, ...]"
+   },
+   "seedling": {
+    "default": true,
+    "type": "str"
+   },
+   "source": {
+    "default": true,
+    "type": "str"
+   },
+   "story": {
+    "default": true,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   },
+   "triggers": {
+    "default": true,
+    "type": "Tuple[Trigger, ...]"
+   }
+  },
+  "Reroll": {
+   "charges_current": {
+    "default": true,
+    "type": "int"
+   },
+   "charges_max": {
+    "default": true,
+    "type": "int"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "recharge": {
+    "default": true,
+    "type": "str"
+   },
+   "rrid": {
+    "default": false,
+    "type": "str"
+   }
+  },
+  "ResourcePool": {
+   "actions": {
+    "default": true,
+    "type": "Tuple[PoolAction, ...]"
+   },
+   "current": {
+    "default": true,
+    "type": "int"
+   },
+   "icon": {
+    "default": true,
+    "type": "str"
+   },
+   "max": {
+    "default": true,
+    "type": "Any"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "order": {
+    "default": true,
+    "type": "int"
+   },
+   "pid": {
+    "default": false,
+    "type": "str"
+   },
+   "remind": {
+    "default": true,
+    "type": "bool"
+   },
+   "restore": {
+    "default": true,
+    "type": "str"
+   },
+   "source": {
+    "default": true,
+    "type": "str"
+   },
+   "where": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "RulesSettings": {
+   "constants": {
+    "default": true,
+    "type": "Dict[str, Any]"
+   },
+   "damage_order": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "hp_regen_per_tick": {
+    "default": true,
+    "type": "int"
+   },
+   "ignore_negative_morale": {
+    "default": true,
+    "type": "bool"
+   },
+   "ignore_pain": {
+    "default": true,
+    "type": "bool"
+   },
+   "iterative_step": {
+    "default": true,
+    "type": "int"
+   },
+   "log_limit": {
+    "default": true,
+    "type": "int"
+   },
+   "overload_enabled": {
+    "default": true,
+    "type": "bool"
+   },
+   "ranged_attack_stat": {
+    "default": true,
+    "type": "str"
+   },
+   "ranged_damage_mult": {
+    "default": true,
+    "type": "Any"
+   },
+   "ranged_damage_stat": {
+    "default": true,
+    "type": "str"
+   },
+   "rest_regen_bonus": {
+    "default": true,
+    "type": "int"
+   },
+   "rest_regen_multiplier": {
+    "default": true,
+    "type": "Any"
+   },
+   "speed_multiplier": {
+    "default": true,
+    "type": "Any"
+   },
+   "thrown_attack_stat": {
+    "default": true,
+    "type": "str"
+   },
+   "thrown_damage_mult": {
+    "default": true,
+    "type": "Any"
+   },
+   "thrown_damage_stat": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "Seed": {
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "sid": {
+    "default": false,
+    "type": "str"
+   },
+   "sprouted": {
+    "default": true,
+    "type": "bool"
+   }
+  },
+  "Skill": {
+   "armor_penalty_applies": {
+    "default": true,
+    "type": "bool"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "ranks": {
+    "default": true,
+    "type": "int"
+   },
+   "stat": {
+    "default": false,
+    "type": "str"
+   },
+   "sub": {
+    "default": true,
+    "type": "str"
+   },
+   "template": {
+    "default": true,
+    "type": "str"
+   },
+   "tier": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "SourceRow": {
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "number": {
+    "default": false,
+    "type": "str"
+   },
+   "on": {
+    "default": true,
+    "type": "bool"
+   },
+   "sid": {
+    "default": false,
+    "type": "str"
+   },
+   "value": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "Spell": {
+   "area": {
+    "default": true,
+    "type": "str"
+   },
+   "book": {
+    "default": true,
+    "type": "str"
+   },
+   "casting_time": {
+    "default": true,
+    "type": "str"
+   },
+   "circle": {
+    "default": true,
+    "type": "int"
+   },
+   "classes": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "components": {
+    "default": true,
+    "type": "str"
+   },
+   "cost": {
+    "default": true,
+    "type": "int"
+   },
+   "cost_actions": {
+    "default": true,
+    "type": "int"
+   },
+   "damage": {
+    "default": true,
+    "type": "Tuple[SpellDamage, ...]"
+   },
+   "duration": {
+    "default": true,
+    "type": "str"
+   },
+   "levels": {
+    "default": true,
+    "type": "str"
+   },
+   "mana_cost": {
+    "default": true,
+    "type": "Optional[int]"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "pools": {
+    "default": true,
+    "type": "Tuple[PoolGrant, ...]"
+   },
+   "range": {
+    "default": true,
+    "type": "str"
+   },
+   "save": {
+    "default": true,
+    "type": "str"
+   },
+   "school": {
+    "default": true,
+    "type": "str"
+   },
+   "source": {
+    "default": true,
+    "type": "str"
+   },
+   "spid": {
+    "default": false,
+    "type": "str"
+   },
+   "sr": {
+    "default": true,
+    "type": "str"
+   },
+   "status_block": {
+    "default": true,
+    "type": "Tuple[SpellStatus, ...]"
+   },
+   "target": {
+    "default": true,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   },
+   "upgrades": {
+    "default": true,
+    "type": "Tuple[SpellUpgrade, ...]"
+   },
+   "usage": {
+    "default": true,
+    "type": "Optional[Usage]"
+   },
+   "use_cost": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "SpellDamage": {
+   "area": {
+    "default": true,
+    "type": "str"
+   },
+   "damage_type": {
+    "default": true,
+    "type": "str"
+   },
+   "dice_cap": {
+    "default": true,
+    "type": "int"
+   },
+   "dice_count": {
+    "default": true,
+    "type": "str"
+   },
+   "dice_per": {
+    "default": true,
+    "type": "int"
+   },
+   "die_size": {
+    "default": true,
+    "type": "int"
+   },
+   "flat": {
+    "default": true,
+    "type": "str"
+   },
+   "per_levels": {
+    "default": true,
+    "type": "int"
+   },
+   "range": {
+    "default": true,
+    "type": "str"
+   },
+   "save": {
+    "default": true,
+    "type": "str"
+   },
+   "save_effect": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "SpellStatus": {
+   "escape_dc": {
+    "default": true,
+    "type": "str"
+   },
+   "keep_on_long_rest": {
+    "default": true,
+    "type": "bool"
+   },
+   "kind": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "rounds": {
+    "default": true,
+    "type": "str"
+   },
+   "status": {
+    "default": true,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "SpellUpgrade": {
+   "metamagic": {
+    "default": true,
+    "type": "int"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "slots": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "Status": {
+   "active": {
+    "default": true,
+    "type": "bool"
+   },
+   "aftermath": {
+    "default": true,
+    "type": "str"
+   },
+   "aftermath_ask": {
+    "default": true,
+    "type": "bool"
+   },
+   "aftermath_n": {
+    "default": true,
+    "type": "int"
+   },
+   "aftermath_rule": {
+    "default": true,
+    "type": "str"
+   },
+   "charge_per_round": {
+    "default": true,
+    "type": "int"
+   },
+   "charge_source": {
+    "default": true,
+    "type": "str"
+   },
+   "charges": {
+    "default": true,
+    "type": "Optional[Pool]"
+   },
+   "condition_tag": {
+    "default": true,
+    "type": "str"
+   },
+   "cooldown_current": {
+    "default": true,
+    "type": "int"
+   },
+   "cooldown_rounds": {
+    "default": true,
+    "type": "int"
+   },
+   "dot_type": {
+    "default": true,
+    "type": "str"
+   },
+   "duration": {
+    "default": true,
+    "type": "str"
+   },
+   "duration_text": {
+    "default": true,
+    "type": "str"
+   },
+   "effects": {
+    "default": true,
+    "type": "Tuple[Effect, ...]"
+   },
+   "escape_dc": {
+    "default": true,
+    "type": "str"
+   },
+   "favorite": {
+    "default": true,
+    "type": "bool"
+   },
+   "full_ticks": {
+    "default": true,
+    "type": "int"
+   },
+   "held_by": {
+    "default": true,
+    "type": "str"
+   },
+   "held_kept": {
+    "default": true,
+    "type": "bool"
+   },
+   "hidden": {
+    "default": true,
+    "type": "bool"
+   },
+   "ignores_iterative": {
+    "default": true,
+    "type": "bool"
+   },
+   "keep_on_long_rest": {
+    "default": true,
+    "type": "bool"
+   },
+   "kind": {
+    "default": true,
+    "type": "str"
+   },
+   "lowers_balance_cap": {
+    "default": true,
+    "type": "bool"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "natural_attacks": {
+    "default": true,
+    "type": "Tuple[NaturalAttack, ...]"
+   },
+   "nominal_rounds": {
+    "default": true,
+    "type": "int"
+   },
+   "note": {
+    "default": true,
+    "type": "str"
+   },
+   "one_shot": {
+    "default": true,
+    "type": "Tuple[OneShot, ...]"
+   },
+   "own_source": {
+    "default": true,
+    "type": "str"
+   },
+   "per_tick_dice": {
+    "default": true,
+    "type": "str"
+   },
+   "per_tick_hp": {
+    "default": true,
+    "type": "int"
+   },
+   "per_tick_restore": {
+    "default": true,
+    "type": "Dict[str, int]"
+   },
+   "pools": {
+    "default": true,
+    "type": "Tuple[PoolGrant, ...]"
+   },
+   "refresh_on_reuse": {
+    "default": true,
+    "type": "bool"
+   },
+   "remaining": {
+    "default": true,
+    "type": "int"
+   },
+   "rerolls": {
+    "default": true,
+    "type": "Tuple[Reroll, ...]"
+   },
+   "rounds_lasted": {
+    "default": true,
+    "type": "int"
+   },
+   "sid": {
+    "default": true,
+    "type": "str"
+   },
+   "source": {
+    "default": true,
+    "type": "str"
+   },
+   "source_kind": {
+    "default": true,
+    "type": "str"
+   },
+   "source_ref": {
+    "default": true,
+    "type": "str"
+   },
+   "stacks": {
+    "default": true,
+    "type": "int"
+   },
+   "tags": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "temp_hp_left": {
+    "default": true,
+    "type": "int"
+   },
+   "temp_hp_stacks": {
+    "default": true,
+    "type": "bool"
+   },
+   "triggers": {
+    "default": true,
+    "type": "Tuple[Trigger, ...]"
+   }
+  },
+  "Story": {
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "stid": {
+    "default": false,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "Template": {
+   "effects": {
+    "default": true,
+    "type": "Tuple[Effect, ...]"
+   },
+   "feats": {
+    "default": true,
+    "type": "Tuple"
+   },
+   "hit_dice": {
+    "default": true,
+    "type": "Tuple[int, ...]"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "pools": {
+    "default": true,
+    "type": "Tuple"
+   },
+   "statuses": {
+    "default": true,
+    "type": "Tuple"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   },
+   "tid": {
+    "default": false,
+    "type": "str"
+   }
+  },
+  "TrainingTaken": {
+   "effects": {
+    "default": true,
+    "type": "Tuple[Effect, ...]"
+   },
+   "held_by": {
+    "default": true,
+    "type": "str"
+   },
+   "held_kept": {
+    "default": true,
+    "type": "bool"
+   },
+   "module": {
+    "default": true,
+    "type": "str"
+   },
+   "name": {
+    "default": true,
+    "type": "str"
+   },
+   "rerolls": {
+    "default": true,
+    "type": "Tuple[Reroll, ...]"
+   },
+   "tid": {
+    "default": false,
+    "type": "str"
+   },
+   "units": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "Trigger": {
+   "action": {
+    "default": true,
+    "type": "str"
+   },
+   "amount": {
+    "default": true,
+    "type": "int"
+   },
+   "event": {
+    "default": true,
+    "type": "str"
+   },
+   "params": {
+    "default": true,
+    "type": "Dict[str, Any]"
+   },
+   "target": {
+    "default": true,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   },
+   "tid": {
+    "default": false,
+    "type": "str"
+   }
+  },
+  "TriggerNote": {
+   "action": {
+    "default": true,
+    "type": "str"
+   },
+   "amount": {
+    "default": true,
+    "type": "int"
+   },
+   "event": {
+    "default": false,
+    "type": "str"
+   },
+   "handled": {
+    "default": true,
+    "type": "bool"
+   },
+   "nid": {
+    "default": false,
+    "type": "str"
+   },
+   "params": {
+    "default": true,
+    "type": "Dict[str, Any]"
+   },
+   "source": {
+    "default": false,
+    "type": "str"
+   },
+   "target": {
+    "default": true,
+    "type": "str"
+   },
+   "text": {
+    "default": true,
+    "type": "str"
+   },
+   "tid": {
+    "default": false,
+    "type": "str"
+   }
+  },
+  "Usage": {
+   "charges_current": {
+    "default": true,
+    "type": "int"
+   },
+   "charges_max": {
+    "default": true,
+    "type": "int"
+   },
+   "cooldown_current": {
+    "default": true,
+    "type": "int"
+   },
+   "cooldown_rounds": {
+    "default": true,
+    "type": "int"
+   },
+   "recharge": {
+    "default": true,
+    "type": "str"
+   }
+  },
+  "Weapon": {
+   "basic": {
+    "default": true,
+    "type": "bool"
+   },
+   "basics": {
+    "default": true,
+    "type": "bool"
+   },
+   "difficulty": {
+    "default": true,
+    "type": "int"
+   },
+   "grades": {
+    "default": true,
+    "type": "int"
+   },
+   "name": {
+    "default": false,
+    "type": "str"
+   },
+   "parents": {
+    "default": true,
+    "type": "Tuple[str, ...]"
+   },
+   "required_level": {
+    "default": true,
+    "type": "int"
+   },
+   "scale": {
+    "default": true,
+    "type": "int"
+   }
+  },
+  "WeaponEntry": {
+   "maneuvers": {
+    "default": true,
+    "type": "Tuple[Maneuver, ...]"
+   },
+   "picks": {
+    "default": true,
+    "type": "Tuple[Pick, ...]"
+   },
+   "pools": {
+    "default": true,
+    "type": "Tuple[PoolGrant, ...]"
+   },
+   "stances": {
+    "default": true,
+    "type": "Tuple[GroupStance, ...]"
+   },
+   "style": {
+    "default": true,
+    "type": "bool"
+   },
+   "title": {
+    "default": true,
+    "type": "str"
+   },
+   "weapon": {
+    "default": false,
+    "type": "Weapon"
+   }
+  },
+  "XpEntry": {
+   "amount": {
+    "default": true,
+    "type": "int"
+   },
+   "at": {
+    "default": true,
+    "type": "str"
+   },
+   "entered": {
+    "default": true,
+    "type": "Optional[int]"
+   },
+   "kind": {
+    "default": true,
+    "type": "str"
+   },
+   "note": {
+    "default": true,
+    "type": "str"
+   },
+   "xid": {
+    "default": false,
+    "type": "str"
+   }
+  }
+ },
+ "settings_file": [
+  "active",
+  "app",
+  "counter",
+  "design",
+  "designs",
+  "format",
+  "image_for",
+  "images",
+  "kind",
+  "owner",
+  "owners",
+  "profiles",
+  "quick_buttons",
+  "retired",
+  "values"
+ ],
+ "settings_keys": {
+  "ability.mod_base": "int",
+  "ability.mod_divisor": "int",
+  "ac.armor_grade_parry": "map",
+  "ac.base": "int",
+  "ac.encumbrance_dodge_cap": "int",
+  "ac.odd_level_step": "int",
+  "ac.tower_grade_parry": "int",
+  "ac_cell_primary": "string",
+  "ac_cell_secondary": "string",
+  "ac_cell_slash": "list",
+  "ac_zones.dex_loss_cells": "list",
+  "ac_zones.dex_loss_chance_pct": "int",
+  "ac_zones.parry_cells": "list",
+  "ac_zones.ranged_ignores_parry": "int",
+  "ac_zones.ranged_keeps_shield": "int",
+  "ac_zones.shield_cells": "map",
+  "actions.base": "int",
+  "actions.cost_presets": "map",
+  "actions.standard": "int",
+  "attack.crit_hint": "map",
+  "attack.default_crit_mult": "int",
+  "attack.grip_factor": "map",
+  "attack.iterative_factors": "list",
+  "attack.max_primary": "int",
+  "attention.drive_level": "int",
+  "attention.level_offset": "int",
+  "attention.level_step": "int",
+  "attention.ov_min": "int",
+  "autosave": "bool",
+  "autosave_interval_s": "int",
+  "autosave_mode": "enum",
+  "background_dim": "int",
+  "background_image": "string",
+  "background_readable": "bool",
+  "backups_count": "int",
+  "backups_folder": "folder_name",
+  "balance.per_ability_damage": "int",
+  "balance.per_ability_drain": "int",
+  "big_tabs": "enum",
+  "bp.cap_divisor": "int",
+  "char_portrait": "string",
+  "class.bab_factor": "map",
+  "class.over_limit_spell_factor": "int",
+  "class.save_good_base": "int",
+  "class.save_good_divisor": "int",
+  "class.save_poor_divisor": "int",
+  "cmd.base": "int",
+  "comfort.fight_cap": "int",
+  "comfort.fight_max": "int",
+  "comfort.fight_minus": "int",
+  "confirmations": "map",
+  "damage_order": "list",
+  "default_mode": "enum",
+  "density": "enum",
+  "dialog_sizes": "map",
+  "dice.d20_faces": "int",
+  "drives.buy_down_cost": "int",
+  "drives.buy_up_cost": "int",
+  "drives.quest_allowed_level": "int",
+  "drives.quest_mandatory_level": "int",
+  "drives.spirit_bonus": "map",
+  "drives.start_points": "int",
+  "dying.action_slots": "int",
+  "dying.clean_actions": "int",
+  "dying.concentration_dc": "int",
+  "dying.diehard_clean_actions": "int",
+  "dying.hp_loss": "map",
+  "dying.pain_per_painful_action": "int",
+  "exp.level_cost": "int",
+  "exp.max_banked": "int",
+  "font_family": "string",
+  "font_family_numbers": "string",
+  "font_size": "int",
+  "hands.default_shield_side": "string",
+  "hands.default_weapon_sides": "list",
+  "hands.main_default": "string",
+  "hands.max": "int",
+  "hands.two_handed": "int",
+  "hints_off": "bool",
+  "hints_seen": "list",
+  "hotkeys": "map",
+  "hp_regen_per_tick": "int",
+  "ignore_negative_morale": "bool",
+  "ignore_pain": "bool",
+  "image_extensions": "list",
+  "image_max_kb": "int",
+  "injuries.attention_min": "int",
+  "injuries.comfort_ot": "int",
+  "injuries.severity": "map",
+  "items.broken_at_fraction": "int",
+  "items.broken_defense_divisor": "int",
+  "items.broken_skill_mult": "int",
+  "items.broken_weapon_penalty": "int",
+  "items.hardness_per_enchant": "int",
+  "items.masterwork_attack": "int",
+  "items.masterwork_penalty_relief": "int",
+  "items.pouch_capacity_l": "int",
+  "iterative_step": "int",
+  "journal_archive_at": "int",
+  "journal_archive_keep": "int",
+  "journal_mode": "enum",
+  "journal_short_max": "int",
+  "language": "enum",
+  "last_character": "string",
+  "load.heavy_armor_penalty": "int",
+  "load.heavy_max_l": "int",
+  "load.l_per_b": "int",
+  "load.light_max_l": "int",
+  "log_kinds": "list",
+  "log_limit": "int",
+  "magic.circle_mana": "list",
+  "magic.concentration_base": "int",
+  "magic.concentration_per_ot": "int",
+  "magic.metamagic_mana_per_circle": "int",
+  "magic.slot_overload_mult": "int",
+  "mechanics.energy_bp_cost": "int",
+  "mechanics.energy_short_rest": "int",
+  "mechanics.wear_charges": "int",
+  "mechanics.wear_hp": "int",
+  "morale.divisor": "int",
+  "morale.losing_at": "int",
+  "morale.scale_max": "int",
+  "morale.scale_min": "int",
+  "morale.winning_at": "int",
+  "narrative.drive_max": "int",
+  "narrative.lens_start": "int",
+  "narrative.principle_min_level": "int",
+  "new.hit_die": "int",
+  "new.reactions": "int",
+  "notifications": "map",
+  "overload_enabled": "bool",
+  "pain.death_cap": "int",
+  "pain.hp_step": "int",
+  "pool_order": "list",
+  "pools_large": "list",
+  "proficiency.armor_need": "map",
+  "proficiency.armor_rank": "map",
+  "proficiency.shield_need": "map",
+  "proficiency.shield_rank": "map",
+  "progression.hit_die_default": "int",
+  "progression.hit_die_min": "int",
+  "ranged_attack_stat": "enum",
+  "ranged_damage_mult": "float",
+  "ranged_damage_stat": "enum",
+  "resource_display": "map",
+  "resource_segments": "map",
+  "resource_size": "map",
+  "resource_style": "enum",
+  "rest.free_heal_base": "int",
+  "rest.short_rest_costs": "map",
+  "rest_regen_bonus": "int",
+  "rest_regen_multiplier": "float",
+  "roll_attack": "bool",
+  "roll_button_copies": "bool",
+  "roll_damage": "bool",
+  "roll_format": "enum",
+  "roll_lucky": "bool",
+  "size.attack_ac": "map",
+  "size.cmb_cmd": "map",
+  "skills.advanced_roll_bonus": "int",
+  "skills.promote_base": "int",
+  "skills.promote_per_other": "int",
+  "skills.rank_price": "map",
+  "skills.specialize_base": "int",
+  "skills.specialize_per_other": "int",
+  "sources_show_all": "bool",
+  "speed.base_ft": "int",
+  "speed.encumbrance_ft": "int",
+  "speed_multiplier": "float",
+  "spells.areas": "list",
+  "spirit.multiplier": "int",
+  "theme": "string",
+  "theme_dark": "string",
+  "theme_follow_system": "bool",
+  "theme_light": "string",
+  "thrown_attack_stat": "enum",
+  "thrown_damage_mult": "float",
+  "thrown_damage_stat": "enum",
+  "tick.aftermath_lasted_factor": "int",
+  "tick.max_order_items": "int",
+  "tick.spell_until_ended_over": "int",
+  "training.ability_step": "int",
+  "training.armor_grade_cost": "int",
+  "training.attention_comfort_divisor": "float",
+  "training.attention_comfort_min": "float",
+  "training.attention_course_cost": "int",
+  "training.base_max_per_level": "int",
+  "training.base_point_tenths_min": "int",
+  "training.base_point_tenths_per_int": "int",
+  "training.base_slot_cost": "int",
+  "training.base_start": "int",
+  "training.comfort_exchange_level_offset": "int",
+  "training.comfort_max": "int",
+  "training.comfort_rate_base": "int",
+  "training.comfort_rate_per_level": "int",
+  "training.feat_default_cost": "int",
+  "training.hp_point_cost": "int",
+  "training.language_native_cheap": "int",
+  "training.language_native_expensive": "int",
+  "training.language_non_native": "int",
+  "training.level_up_per_level": "int",
+  "training.maneuver_cost": "int",
+  "training.mastery_base": "int",
+  "training.mastery_slots": "int",
+  "training.professionalism_cost": "int",
+  "training.professionalism_skills": "list",
+  "training.qualification_step": "int",
+  "training.reaction_step": "int",
+  "training.seed_cost": "int",
+  "training.shield_grade_cost": "int",
+  "training.spell_base": "int",
+  "training.spell_discount_divisor": "int",
+  "training.spell_min_price": "int",
+  "training.spell_per_circle_sq": "int",
+  "training.sprout_cost": "int",
+  "training.start": "int",
+  "training.tenths_per_point": "int",
+  "twf.base_penalties": "list",
+  "twf.feat_relief": "list",
+  "twf.light_relief": "int",
+  "twf.weapons_needed": "int",
+  "ui_scale": "float",
+  "undo_depth": "int",
+  "weapons.basics_cost": "list",
+  "weapons.basics_raise_base": "int",
+  "weapons.damage_pick": "int",
+  "weapons.durability_expert_pct": "int",
+  "weapons.durability_specialist_pct": "int",
+  "weapons.expert_level": "int",
+  "weapons.expert_slots": "list",
+  "weapons.grade_cost_base": "int",
+  "weapons.grade_cost_per_expert": "int",
+  "weapons.keen_multiplier": "int",
+  "weapons.lucky_base": "int",
+  "weapons.lucky_mastery_max": "int",
+  "weapons.master_slot": "int",
+  "weapons.max_level": "int",
+  "weapons.min_threshold": "int",
+  "weapons.not_qualified_penalty": "int",
+  "weapons.qualified_penalty": "int",
+  "weapons.range_pick_ft": "int",
+  "weapons.repeat_second": "int",
+  "weapons.repeat_third": "int",
+  "weapons.specialist_slots": "list",
+  "window_classic": "rect",
+  "window_lite": "rect"
+ }
+}

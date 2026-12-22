@@ -10,6 +10,7 @@ import os
 import re
 import shutil
 import time
+from dataclasses import replace
 
 from wp.app import history
 from wp.app import limits
@@ -105,13 +106,52 @@ def newest_valid_backup(folder, name, sub):
     return None
 
 
+def _newer(name, path, e):
+    """Package 80: the refusal of a file made by a newer version (params: path, readable = a copy can be opened)."""
+    return CommandError("the file of %r is of a newer version" % (name,), "newer_file", values=(name,), path=path,
+                        readable=e.character is not None)
+
+
+def free_name(folder, base, suffix):
+    """base + suffix, then base + suffix + " 2" ...: a name no character has, inside the limit of a name."""
+    for n in range(1, 1000):
+        tail = suffix + ("" if n == 1 else " %d" % n)
+        name = base[:max(1, limits.get("name_max") - len(tail))].rstrip() + tail
+        if not os.path.exists(path_of(folder, name)):
+            return name
+    raise CommandError("no free name for %r" % (base,), "name_taken", values=(base,))
+
+
+def copy_newer(folder, src, suffix):
+    """What this version can read of a newer file, as a NEW character file (its name ends in `suffix`); the file of the
+    newer version is only read. Returns (the old name, the new name)."""
+    name = os.path.splitext(os.path.basename(src))[0]
+    try:
+        ch = cio.load(src)
+    except cio.NewerFile as e:
+        ch = e.character
+        if ch is None:
+            raise _newer(name, src, e)
+    except cio.StorageError as e:
+        raise CommandError("the file of %r is damaged: %s" % (name, e), "file_corrupt", values=(name,), path=src,
+                           backup=None)
+    new = free_name(folder, name, suffix)
+    if ch.name == name:
+        ch = replace(ch, name=new)
+    cio.save(ch, path_of(folder, new))
+    return name, new
+
+
 def load(folder, name, sub):
-    """The character, or CommandError file_corrupt (params: path, backup = the newest valid backup or None)."""
+    """The character, or CommandError file_corrupt (params: path, backup = the newest valid backup or None) or
+    newer_file."""
     p = path_of(folder, name)
     if not os.path.exists(p):
         raise CommandError("no character %r" % (name,), "not_found", values=("characters", name))
     try:
         return cio.load(p)
+    except cio.NewerFile as e:
+        raise _newer(name, p, e)
     except cio.StorageError as e:
         raise CommandError("the file of %r is damaged: %s" % (name, e), "file_corrupt", values=(name,), path=p,
                            backup=newest_valid_backup(folder, name, sub))
@@ -183,7 +223,6 @@ def delete(folder, name, now):
 def export(folder, name, dest, sub):
     """The exported file holds the WHOLE journal (archive + file): it travels with the character (package 27 E);
     opening it again moves the old lines back into an archive."""
-    from dataclasses import replace
     ch = load(folder, name, sub)
     cio.save(replace(ch, log=history.full_log(folder, name, ch.log)), dest)
     return dest
@@ -192,6 +231,8 @@ def export(folder, name, dest, sub):
 def import_file(folder, src, name):
     try:
         ch = cio.load(src)
+    except cio.NewerFile as e:
+        raise _newer(os.path.splitext(os.path.basename(src))[0], src, e)
     except cio.StorageError as e:
         raise CommandError("not a character file: %s" % e, "file_corrupt", values=(src,), path=src, backup=None)
     create(folder, name, ch)
