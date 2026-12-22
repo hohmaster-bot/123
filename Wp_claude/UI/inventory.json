@@ -3577,6 +3577,18 @@
    "note": ""
   },
   {
+   "id": "menu:help/program_folder",
+   "area": "menu:help",
+   "label": "Открыть папку программы",
+   "kind": "menu",
+   "owner": "menus",
+   "file": "wp/ui/menus.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "menu:language/lang",
    "area": "menu:language",
    "label": "English",
@@ -14200,6 +14212,7 @@
   {
    "id": "add_entry",
    "files": [
+    "wp/ui/selftest.py",
     "wp/app/forms.py"
    ],
    "frequency": "editor",
@@ -15402,6 +15415,7 @@
    "id": "set_character_name",
    "files": [
     "wp/ui/files_ui.py",
+    "wp/ui/selftest.py",
     "wp/app/characters.py",
     "wp/app/data/forms.json"
    ],
