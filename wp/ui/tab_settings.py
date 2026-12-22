@@ -26,9 +26,10 @@ from wp.ui.background_box import BackgroundBox
 from wp.ui.keys_box import KeysBox
 from wp.ui.lite_settings import LiteBox
 from wp.ui.look_preview import LookPreview
+from wp.ui.radial_box import RadialBox
 from wp.ui.shell_data import SHELL
 
-CLASSIC, LITE, KEYS = "classic", "lite", "keys"
+CLASSIC, LITE, KEYS, QUICK = "classic", "lite", "keys", "quick"
 COMBO_CHARS = 10                       # a combo box shows about this many characters (it never widens the page)
 JOURNAL_MODES = ("short", "full")
 STYLES = ("glass", "flat")
@@ -41,6 +42,7 @@ PERCENT = 100
 SECTIONS = (
     ("look", ("theme", "density", "text_size", "ui_scale", "background", "designs")),
     ("modes", ("default_mode", "big_tabs")),
+    (QUICK, ()),                       # package 79: the radial menus
     ("lite", ()), (KEYS, ()),
     ("language", ("language",)),
     ("extra", ("theme_editor", "layout_editor", "profile_reset", "font_family", "font_family_numbers", "font_size",
@@ -123,6 +125,9 @@ class SettingsPage(QWidget):
         if sid == LITE:                    # package 75 D
             self.lite = LiteBox(self.block.win)
             lay.addWidget(self.lite)
+        elif sid == QUICK:                 # package 79 D
+            self.radial = RadialBox(self.block.win)
+            lay.addWidget(self.radial)
         elif sid == KEYS:                  # package 76 A
             self.keys = KeysBox(self.block.win)
             lay.addWidget(self.keys)
@@ -294,6 +299,7 @@ class SettingsPage(QWidget):
         self.preview.retranslate(tr)
         self.lite.retranslate(tr)
         self.keys.retranslate(tr)
+        self.radial.retranslate(tr)
         self._show()
         self.fit_content()
 
@@ -364,5 +370,6 @@ class SettingsPage(QWidget):
             self.preview.refresh(s)
             self.lite.refresh(s)
             self.keys.refresh(s)
+            self.radial.refresh(s)
         finally:
             self._busy = False

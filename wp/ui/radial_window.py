@@ -7,8 +7,9 @@ open_menu(win, mid) -> the menu, or None (no such menu, nothing in it, a questio
 over the whole screen of the cursor, invisible round the plates: the direction of the mouse chooses, a click beyond the menu
 and the right button cancel, the wheel turns to the next circle. Esc is asked of Windows while the menu is open."""
 import math
+import re
 
-from PySide6.QtCore import QEvent, QObject, QPoint, QPointF, QRectF, Qt
+from PySide6.QtCore import QEvent, QObject, QPointF, QRect, QRectF, Qt
 from PySide6.QtGui import QColor, QCursor, QFont, QFontMetrics, QGuiApplication, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QApplication, QDialog, QWidget
 
@@ -94,6 +95,28 @@ def open_menu(win, mid, at=None):
     menu = RadialMenu(win, m, items)
     menu.open_at(QCursor.pos() if at is None else at)
     return menu
+
+
+def letters(name):
+    """The first letters of the first two words."""
+    return "".join(w[0] for w in re.findall(r"\w+", str(name))[:2]).upper()
+
+
+def preview(win, m, width):
+    """The picture of the circle of a menu as it would be now, at most `width` px (Settings > quick access)."""
+    items = rm.items(win.session, win.tr, m, lite=True)
+    menu = RadialMenu(win, m, items)
+    half = geo.layout(len(menu.circles[0]), menu.scale).half
+    menu.area = QRect(0, 0, int(2 * (half[0] + PAD)), int(2 * (half[1] + PAD)))
+    menu.resize(menu.area.size())
+    menu.start = QPointF(menu.area.center())
+    menu._turn(0)
+    shot = menu.picture()
+    menu.deleteLater()
+    dpr = shot.devicePixelRatio()
+    shot = shot.scaledToWidth(min(shot.width(), int(width * dpr)), Qt.SmoothTransformation)
+    shot.setDevicePixelRatio(dpr)
+    return shot
 
 
 class RadialMenu(QWidget):
@@ -286,9 +309,11 @@ class RadialMenu(QWidget):
             return p.drawPixmap(box.topLeft().toPoint(), si.path_pixmap(st.icon, ink.name(), side))
         if st.slot:
             return p.drawPixmap(box.topLeft().toPoint(), si.pixmap(st.slot, ink.name(), side))
-        p.setFont(self._font("label", True))
-        p.setPen(ink)
-        return p.drawText(box, Qt.AlignCenter, qc.short(st.name))
+        p.setPen(QPen(ink, 1))           # no picture: one or two letters in a circle (DESIGN_SYSTEM 10.6)
+        p.setBrush(Qt.NoBrush)
+        p.drawEllipse(box.adjusted(1, 1, -1, -1))
+        p.setFont(self._font("body", True))
+        return p.drawText(box, Qt.AlignCenter, letters(st.name))
 
     def _line(self, p, rect, text, font, color):
         p.setFont(font)

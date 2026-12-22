@@ -35,6 +35,10 @@ class KeysBox(QWidget):
             lay.addWidget(self.titles[group])
             self.grids[group] = QGridLayout()
             lay.addLayout(self.grids[group])
+        self.menus = QPushButton()     # package 79: the menus themselves are in "Quick access"
+        self.menus.setObjectName("small")
+        self.menus.clicked.connect(lambda _=False: self.win.lite_mode.settings("quick"))
+        lay.addWidget(self.menus)
         self.all = QPushButton()
         self.all.setObjectName("small")
         self.all.clicked.connect(lambda _=False: self.win.session_settings("keys_reset"))
@@ -63,6 +67,7 @@ class KeysBox(QWidget):
         self.note.setText(self._tr("keys.note"))
         for group, lab in self.titles.items():
             lab.setText(self._tr("keys.group." + group))
+        self.menus.setText(self._tr("keys.menus_button"))
         self.all.setText(self._tr("keys.reset_all"))
         self._build(kt.actions(self.win.session))
         for r in self.rows.values():

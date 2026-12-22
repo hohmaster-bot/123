@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QMenu, QSystemTrayIcon
 
 from wp.ui.overlay_win import tray_pixmap
 
-ACTIONS = ("full", "lite", None, "fold", "through", "editor", "pages", "settings", None, "exit")
+ACTIONS = ("full", "lite", None, "fold", "through", "editor", "pages", "menus", "settings", None, "exit")
 CHECKED = ("full", "lite", "through", "editor")
 LINES, TAB = "\n", "\t"
 

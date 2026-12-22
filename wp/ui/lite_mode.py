@@ -177,6 +177,10 @@ class LiteMode(QObject):
 
     pages = editor_pages                   # a line of the tray menu
 
+    def menus(self):
+        """The radial menus in the settings (package 79)."""
+        return self.settings("quick")
+
     def editor(self):
         return self.win.session.set_editor_mode(not self.win.session.editor_mode)
 
