@@ -39,7 +39,7 @@ def settings_command(fn):
 
 
 def settings_dispatch(app, name, /, **params):
-    from wp.settings import designs, images, keys, lite, note_cmds, screen_settings  # noqa: F401  (they register their commands)
+    from wp.settings import designs, images, keys, lite, note_cmds, radial_menus, screen_settings  # noqa: F401  (register)
     if name not in REGISTRY:
         raise CommandError("unknown settings command: %r" % (name,), "unknown_command", command=name)
     try:

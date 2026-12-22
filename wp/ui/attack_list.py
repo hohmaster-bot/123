@@ -11,6 +11,7 @@ dice (DESIGN.md 2). An attack that is not available (its weapon not in the hands
 from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import attack_rows as ar
+from wp.app import quick_more as qm
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
@@ -200,4 +201,12 @@ class AttackList(QWidget):
             w.setToolTip(tip)
             w.setEnabled(r["available"])
             line.addWidget(w)
-        return {"name": name, "numbers": nums, "cost": cost}
+        on = qm.is_favorite(self.block.session, r["id"])      # package 79: the menu "Maneuvers" shows the marked ones
+        star = cp.kind(QPushButton("\u2605" if on else "\u2606"), "segment")
+        star.setCheckable(True)
+        star.setChecked(on)
+        star.setToolTip(tr("attack.favorite_tip"))
+        star.clicked.connect(lambda state, mid=r["id"]: self.block.run("set_favorite", kind="maneuver", oid=mid,
+                                                                        on=bool(state)))
+        line.addWidget(star)
+        return {"name": name, "numbers": nums, "cost": cost, "star": star}

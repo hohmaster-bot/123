@@ -1,0 +1,123 @@
+"""The kinds of a cell that package 79 added: a page, an attack, a maneuver, a stance (the radial menus and the quick panel
+share them: one kind, one press). Qt-free; what a press does: wp/ui/quick_run.py.
+
+page = a page of Lite (in the full window: its tab); attack = a row of the attack list (id = the attack record); maneuver =
+a maneuver of the sheet (the program has no "use" for one: a press shows its numbers, nothing is spent); stance = a feat that
+is a stance (a press chooses it, one more press drops it)."""
+from wp.app import attack_rows as ar
+from wp.app import lite_data as ld
+from wp.app import quick_cells as qc
+from wp.i18n import numbers as num
+from wp.model.stance_view import stance_view
+
+NL = "\n"
+ATTACK_ROW, MANEUVER_ROW = "attack", "maneuver"
+FAVORITE = "maneuver:"                 # Character.favorites of a maneuver
+
+
+def tabs_of(page):
+    """The tabs of the full window that a Lite page shows, in its order."""
+    return tuple(k for k in page["panels"] if k in ld.TABS)
+
+
+def page_of(session, pid):
+    return next((p for p in ld.pages(session) if p["id"] == pid), None)
+
+
+def attacks(session):
+    """The attack rows of now (the off hand of a pair is the second attack of the same press: not a thing of its own)."""
+    return tuple(r for r in ar.rows(session) if r["kind"] == ATTACK_ROW)
+
+
+def maneuvers(session):
+    return tuple(r for r in ar.rows(session) if r["kind"] == MANEUVER_ROW)
+
+
+def is_favorite(session, mid):
+    ch = session.character
+    return FAVORITE + mid in ch.favorites or any(m.mid == mid and m.favorite for m in ch.maneuvers)
+
+
+def favorite_maneuvers(session):
+    """The marked maneuvers; none marked = all the available ones."""
+    if session.character is None:
+        return ()
+    rows = maneuvers(session)
+    marked = tuple(r for r in rows if is_favorite(session, r["id"]))
+    return marked or tuple(r for r in rows if r["available"])
+
+
+def attack_name(tr, r):
+    name = r["name"] or tr("attack.unarmed")
+    return tr("attack.way", name=name, way=r["way"]) if r.get("way") else name
+
+
+def stances(session):
+    return stance_view(session.character).stances if session.character is not None else ()
+
+
+def rows(session, tr, kind):
+    """((id, name, hover), ...) of the chooser."""
+    if kind == qc.PAGE:
+        return [(p["id"], ld.page_name(tr, p), "") for p in ld.pages(session)]
+    if session.character is None:
+        return []
+    if kind == qc.ATTACK:
+        return [(r["id"], attack_name(tr, r), "") for r in attacks(session)]
+    if kind == qc.MANEUVER:
+        return [(r["id"], r["name"], "") for r in maneuvers(session)]
+    return [(s.fid, s.title, "") for s in stances(session)]
+
+
+def _damage(r):
+    if r["dice"]:
+        return r["dice"] + (num.signed(r["damage"]) if r["damage"] else "")
+    return num.signed(r["damage"])
+
+
+def _page(session, tr, cell):
+    p = page_of(session, cell["id"])
+    return None if p is None else qc.State(ld.page_name(tr, p))
+
+
+def _attack(session, tr, cell):
+    r = next((r for r in attacks(session) if r["id"] == cell["id"]), None)
+    if r is None:
+        return None
+    why = "" if r["available"] else tr("attack.missing", items=", ".join(r["missing"]) or "?")
+    hit = num.signed(r["to_hit"])
+    return qc.State(attack_name(tr, r), hit, bool(why), why=why, text=tr("quick.attack_line", hit=hit, damage=_damage(r)))
+
+
+def maneuver_lines(tr, r):
+    """The numbers of a maneuver with every weapon, and its price."""
+    out = [tr("attack.maneuver_weapon", name=n or tr("attack.unarmed"), hit=num.signed(h), dmg=num.signed(d),
+              cmb=num.signed(c)) for n, h, d, c in r["weapons"]] or [tr("attack.maneuver_none")]
+    acts, balance, spirit, *_rest = tuple(r["cost"]) + (0, 0, 0)
+    return out + [tr("attack.maneuver_cost", actions=acts, balance=balance, spirit=spirit)]
+
+
+def _maneuver(session, tr, cell):
+    r = next((r for r in maneuvers(session) if r["id"] == cell["id"]), None)
+    if r is None:
+        return None
+    why = "" if r["available"] else "; ".join(tr("maneuver.reason." + x) for x in r["reasons"])
+    return qc.State(r["name"], "", bool(why), why=why, text=NL.join(maneuver_lines(tr, r)))
+
+
+def _stance(session, tr, cell):
+    s = next((s for s in stances(session) if s.fid == cell["id"]), None)
+    if s is None:
+        return None
+    f = next(f for f in session.character.feats if f.fid == s.fid)
+    return qc.State(s.title, active=s.active, text=f.text)
+
+
+_SHOW = {qc.PAGE: _page, qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANCE: _stance}
+
+
+def state(session, tr, cell):
+    """What the cell shows now; None = the character has no such thing."""
+    if session.character is None and cell["kind"] != qc.PAGE:
+        return None
+    return _SHOW[cell["kind"]](session, tr, cell)

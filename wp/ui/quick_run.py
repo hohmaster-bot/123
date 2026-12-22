@@ -1,14 +1,16 @@
 """What a press on a filled cell of the quick panel does (package 74): press(panel, i, cell) by the kind of the cell. No
 mechanics here: every kind goes the way its page or block goes (run_action.py, the resources block, Session.run_quick)."""
 from wp.app import quick_cells as qc
+from wp.app import quick_more as qm
 from wp.ui import run_action as act
 
 RESOURCES, HP, BALANCE = "resources", "hp", "balance"
 WEAR = ("unequip", "equip", "hands")
+TABS = "tabs"
 
 
 def press(panel, i, cell):
-    if panel.session.character is None and cell["kind"] != qc.COMMAND:
+    if panel.session.character is None and cell["kind"] not in (qc.COMMAND, qc.PAGE):
         return None
     return PRESS[cell["kind"]](panel, i, cell)
 
@@ -95,5 +97,42 @@ def _number(panel, i, _cell):
     return panel.show_hint(i)
 
 
+def _page(panel, _i, cell):
+    """Lite: that page, the one before goes; the full window: the tab of the page."""
+    from wp.ui import lite_mode
+    host, page = panel.host, qm.page_of(panel.session, cell["id"])
+    if page is None:
+        return gone(panel)
+    lite = lite_mode.of(host.win)
+    if lite.on:
+        return lite.page(page["id"])
+    tabs = host.win.blocks.get(TABS)
+    for tab in qm.tabs_of(page):
+        if tabs is not None and tab in tabs.open_tabs():
+            return tabs.select(tab)
+    return host.say(panel.tr("quick.no_tab"))
+
+
+def _attack(panel, _i, cell):
+    """The button of the attack row: the series and the reactions count there, a refusal is said."""
+    if not any(r["id"] == cell["id"] for r in qm.attacks(panel.session)):
+        return gone(panel)
+    return panel.host.run("use_attack", rid=cell["id"])
+
+
+def _maneuver(panel, i, cell):
+    if not any(r["id"] == cell["id"] for r in qm.maneuvers(panel.session)):
+        return gone(panel)
+    return panel.show_hint(i)
+
+
+def _stance(panel, _i, cell):
+    s = next((s for s in qm.stances(panel.session) if s.fid == cell["id"]), None)
+    if s is None:
+        return gone(panel)
+    return panel.host.run("set_active_stance", fid=None if s.active else s.fid)
+
+
 PRESS = {qc.COMMAND: _command, qc.MACRO: _macro, qc.STATUS: _status, qc.SPELL: _spell, qc.ABILITY: _ability,
-         qc.ITEM: _item, qc.SKILL: _number, qc.BONUS: _number}
+         qc.ITEM: _item, qc.SKILL: _number, qc.BONUS: _number, qc.PAGE: _page, qc.ATTACK: _attack,
+         qc.MANEUVER: _maneuver, qc.STANCE: _stance}

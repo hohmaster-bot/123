@@ -3,7 +3,8 @@ has its own design, panel and rules; never the things, only the design").
 
 A design = how the program looks: the app settings marked "design" in the schema (theme, density, text, flask sizes ...)
 and the two layout profiles, classic (blocks, tabs, strips, the size of the quick panel) and lite (package 75 D). What
-points to the things of ONE character stays with the character and is never copied: the cells of the quick panel, the "!"
+points to the things of ONE character stays with the character and is never copied: the cells of the quick panel, the radial
+menus (package 79), the "!"
 notes, the order of its pools (OWN_FIELDS, OWN_KEYS). Game data is not here at all; the rule set is in the character.
 
 AppSettings keeps: designs = ({"id", "name", "content"}, ...); design = the id of the live one; owners = {character name:
@@ -23,7 +24,7 @@ from wp.settings import schema as sch
 from wp.settings import settings_cmds as sc
 from wp.settings import store as st
 
-OWN_FIELDS = ("quick_layout", "notes")
+OWN_FIELDS = ("quick_layout", "radial_menus", "notes")
 OWN_KEYS = ("pool_order", "pools_large")
 NAMES = ("id", "name")
 SHIPPED = FrozenDict()                 # a content with nothing in it = the look of the program

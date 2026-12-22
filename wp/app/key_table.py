@@ -2,19 +2,28 @@
 Qt-free; the commands: wp/settings/keys.py; the keys of the computer: wp/ui/overlay_win.py.
 
 actions(session) -> the actions of now in the order of the table: the modes, the pages of Lite, the cells of the quick access
-panel, the full window. wanted(session, on, folded) -> {action: key} the keys that must work now; of two actions on one key the
-first one of the table works. double(session, action) -> (the other action, does that one win), or None."""
+panel, the radial menus, the full window. wanted(session, on, folded) -> {action: key} the keys that must work now; of two
+actions on one key the first one of the table works. A menu (held) and a short action on one key are not a conflict (package
+79). double(session, action) -> (the other action, does that one win), or None."""
 from wp.app import lite_data as ld
 from wp.app import quick_cells as qc
+from wp.app import radial_data as rm
 from wp.settings import keys as ky
-from wp.settings.keys import CELL, EXIT, FOLD, PAGE, SHEET, THROUGH, TOGGLE  # noqa: F401
+from wp.settings.keys import CELL, EXIT, FOLD, MENU, PAGE, SHEET, THROUGH, TOGGLE  # noqa: F401
 
-MODES, PAGES, CELLS, FULL = GROUPS = ("modes", "pages", "cells", "full")
+MODES, PAGES, CELLS, MENUS, FULL = GROUPS = ("modes", "pages", "cells", "menus", "full")
 ALWAYS = (TOGGLE, EXIT)
 MODE_KEYS = (TOGGLE, FOLD, THROUGH, EXIT)
 
 
+def is_menu(action):
+    """A menu opens when its key is HELD, so it shares a key with a short action without a conflict (package 79)."""
+    return action.startswith(MENU)
+
+
 def group_of(action):
+    if is_menu(action):
+        return MENUS
     return PAGES if action.startswith(PAGE) else CELLS if action.startswith(CELL) else FULL if action == SHEET else MODES
 
 
@@ -25,7 +34,8 @@ def cells(session):
 
 
 def actions(session):
-    return (MODE_KEYS + tuple(PAGE + p["id"] for p in ld.pages(session)) + tuple(a for a, _i in cells(session)) + (SHEET,))
+    return (MODE_KEYS + tuple(PAGE + p["id"] for p in ld.pages(session)) + tuple(a for a, _i in cells(session))
+            + tuple(MENU + m["id"] for m in rm.menus(session)) + (SHEET,))
 
 
 def key_of(session, action):
@@ -46,6 +56,9 @@ def index_of(session, action):
 
 
 def name(session, tr, action):
+    if is_menu(action):
+        m = rm.menu(session, action[len(MENU):])
+        return tr("keys.menu", name=rm.menu_name(tr, m)) if m else action
     if action.startswith(PAGE):
         p = next((p for p in ld.pages(session) if PAGE + p["id"] == action), None)
         return tr("keys.page", name=ld.page_name(tr, p)) if p else action
@@ -64,12 +77,12 @@ def _together(a, b):
 
 
 def _first(session, among):
-    """{action: key} without the ones whose key an earlier action has."""
+    """{action: key} without the ones whose key an earlier action of the same sort (short press / held menu) has."""
     out, seen = {}, set()
     for a in among:
         key = key_of(session, a)
-        if key and ky.norm(key) not in seen:
-            seen.add(ky.norm(key))
+        if key and (is_menu(a), ky.norm(key)) not in seen:
+            seen.add((is_menu(a), ky.norm(key)))
             out[a] = key
     return out
 
@@ -85,6 +98,6 @@ def double(session, action):
     key, table = key_of(session, action), actions(session)
     if not key or action not in table:
         return None
-    other = next((a for a in table if a != action and _together(a, action)
+    other = next((a for a in table if a != action and _together(a, action) and is_menu(a) == is_menu(action)
                   and ky.norm(key_of(session, a) or "-") == ky.norm(key)), None)
     return None if other is None else (other, table.index(other) < table.index(action))

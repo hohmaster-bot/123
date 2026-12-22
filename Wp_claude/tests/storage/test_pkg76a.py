@@ -56,7 +56,7 @@ def _():
 
 @S.case("double", "the doll on F2 as well: allowed; both rows name the other one, the page Boj (above in the table) works; Alt+Ctrl+H is "
         "the same key as Ctrl+Alt+H; F2 of the full window is no conflict", (True, ("page:combat", True), ("page:doll", False),
-                                                                              ("fold", True), None, ["page:combat"]))
+                                                                              ("fold", True), None, ["page:combat", "menu:attacks"]))
 def _():
     s = fresh()
     ok = s.settings("key_set", action="page:doll", key="F2").ok

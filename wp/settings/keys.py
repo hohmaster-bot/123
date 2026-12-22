@@ -3,7 +3,8 @@ changes them to his own"). One table for all characters: the app setting "hotkey
 an action that is not in it has the key of the schema default, "" = no key.
 
 Actions: toggle_mode, exit (work while the program runs), fold, through (while Lite is on), page:<page id>, cell:<row>:<column>
-(while Lite is unfolded; both from 1; the quick access panel), sheet (a key of the full window only). wp/app/key_table.py makes
+(while Lite is unfolded; both from 1; the quick access panel), menu:<menu id> (a radial menu, package 79: held = the menu),
+sheet (a key of the full window only). wp/app/key_table.py makes
 the list for the window.
 A key used twice is NOT refused (owner: a warning, never a block): the table names the other action, the first one works.
 Commands: key_set, key_reset (back to the default), keys_reset."""
@@ -18,8 +19,8 @@ from wp.settings import store as st
 
 SETTING = "hotkeys"
 TOGGLE, EXIT, FOLD, THROUGH, SHEET = PLAIN = ("toggle_mode", "exit", "fold", "through", "sheet")
-PAGE, CELL = "page:", "cell:"
-_ACTION = re.compile(r"^(page:[A-Za-z0-9_]+|cell:\d+:\d+)$")
+PAGE, CELL, MENU = "page:", "cell:", "menu:"
+_ACTION = re.compile(r"^(page:[A-Za-z0-9_]+|menu:[A-Za-z0-9_]+|cell:\d+:\d+)$")
 
 
 def cell(row, column):

@@ -2,7 +2,7 @@
 
 The layout profile keeps quick_cells (how many), quick_columns (how many in a row) and quick_layout: a list of cells
 {"kind", "id", "name"} ({} = an empty one). KINDS: command (data/quick_commands.json), macro (a quick button of the
-player), status, spell, ability, item, skill, bonus (a number of the sheet). A profile without quick_layout is read with
+player), status, spell, ability, item, skill, bonus (a number of the sheet), page, attack, maneuver, stance (quick_more.py). A profile without quick_layout is read with
 the old quick buttons in its first cells, one after another, and with as many cells as they need: nothing is lost; the
 first change of the panel saves it. The cells above the number are kept and come back with a larger one.
 
@@ -27,8 +27,9 @@ from wp.i18n import i18n
 from wp.i18n import numbers as num
 
 CLASSIC, LAYOUT = "classic", "quick_layout"
-COMMAND, MACRO, STATUS, SPELL, ABILITY, ITEM, SKILL, BONUS = KINDS = (
-    "command", "macro", "status", "spell", "ability", "item", "skill", "bonus")
+COMMAND, MACRO, STATUS, SPELL, ABILITY, ITEM, SKILL, BONUS, PAGE, ATTACK, MANEUVER, STANCE = KINDS = (
+    "command", "macro", "status", "spell", "ability", "item", "skill", "bonus", "page", "attack", "maneuver", "stance")
+MORE = (PAGE, ATTACK, MANEUVER, STANCE)        # package 79: wp/app/quick_more.py
 RESOURCE_GROUP = "resource:"           # a quick button under a resource (package 33) stays there
 KEYS = "1234567890"                    # the keys of a row, in the order of the keyboard
 SECOND = "Ctrl+"                       # the modifier of the second row
@@ -216,6 +217,9 @@ def choices(session, tr, kind, text="", skill_name=None):
         rows = [(c["id"], tr(c["title"]), "") for c in DATA["commands"]]
     elif kind == MACRO:
         rows = [(b["id"], b.get("label") or b["id"], "") for b in session.app.quick_buttons]
+    elif kind in MORE:
+        from wp.app import quick_more
+        rows = quick_more.rows(session, tr, kind)
     elif ch is None:
         rows = []
     elif kind == STATUS:
@@ -400,7 +404,10 @@ def state(session, tr, lang, cell):
     if not cell:
         return None
     got = None
-    if session.character is not None or cell["kind"] in (COMMAND, MACRO):
+    if cell["kind"] in MORE:
+        from wp.app import quick_more
+        got = quick_more.state(session, tr, cell)
+    elif session.character is not None or cell["kind"] in (COMMAND, MACRO):
         got = _SHOW[cell["kind"]](session, tr, lang, cell)
     if got is None:
         return State(cell["name"] or cell["id"], dim=True, why=tr("quick.gone"), gone=True)

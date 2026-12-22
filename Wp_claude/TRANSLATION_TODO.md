@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (2983)
+## Лишние ключи (нигде не нужны) (3010)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -27,6 +27,7 @@
 - `about.build`
 - `about.made_with`
 - `about.no_text`
+- `about.tab.data`
 - `about.tab.gpl`
 - `about.tab.lgpl`
 - `about.tab.ogl`
@@ -92,6 +93,7 @@
 - `attack.dice_note`
 - `attack.edit`
 - `attack.edit_tip`
+- `attack.favorite_tip`
 - `attack.from`
 - `attack.from_tip`
 - `attack.grip.off`
@@ -343,6 +345,7 @@
 - `choice.quest_state.closed`
 - `choice.quest_state.none`
 - `choice.quest_state.taken`
+- `choice.required_level.0`
 - `choice.restore.combat_start`
 - `choice.restore.long_rest`
 - `choice.restore.manual`
@@ -1522,8 +1525,10 @@
 - `keys.fold`
 - `keys.group.cells`
 - `keys.group.full`
+- `keys.group.menus`
 - `keys.group.modes`
 - `keys.group.pages`
+- `keys.menu`
 - `keys.more`
 - `keys.none`
 - `keys.note`
@@ -1813,6 +1818,9 @@
 - `menu.language`
 - `menu.layout_editor`
 - `menu.lite`
+- `menu.name.actions`
+- `menu.name.attacks`
+- `menu.name.pages`
 - `menu.new_character`
 - `menu.new_demo`
 - `menu.notes`
@@ -1830,6 +1838,7 @@
 - `menu.theme`
 - `menu.theme_editor`
 - `menu.theme_follow_system`
+- `menu.unnamed`
 - `menu.view`
 - `move.burrow`
 - `move.climb`
@@ -1949,6 +1958,7 @@
 - `qualification.level`
 - `qualification.need`
 - `qualification.not_worn`
+- `quick.attack_line`
 - `quick.choose_title`
 - `quick.command.combat`
 - `quick.command.injuries`
@@ -1968,20 +1978,28 @@
 - `quick.gear_tip`
 - `quick.gone`
 - `quick.kind.ability`
+- `quick.kind.attack`
 - `quick.kind.bonus`
 - `quick.kind.command`
 - `quick.kind.item`
 - `quick.kind.macro`
+- `quick.kind.maneuver`
+- `quick.kind.page`
 - `quick.kind.skill`
 - `quick.kind.spell`
+- `quick.kind.stance`
 - `quick.kind.status`
 - `quick.kinds.ability`
+- `quick.kinds.attack`
 - `quick.kinds.bonus`
 - `quick.kinds.command`
 - `quick.kinds.item`
 - `quick.kinds.macro`
+- `quick.kinds.maneuver`
+- `quick.kinds.page`
 - `quick.kinds.skill`
 - `quick.kinds.spell`
+- `quick.kinds.stance`
 - `quick.kinds.status`
 - `quick.menu.change`
 - `quick.menu.choose`
@@ -1992,16 +2010,21 @@
 - `quick.needs_resources`
 - `quick.no_charges`
 - `quick.no_macros`
+- `quick.no_tab`
 - `quick.none`
 - `quick.none_left`
 - `quick.nothing`
 - `quick.pick_note.ability`
+- `quick.pick_note.attack`
 - `quick.pick_note.bonus`
 - `quick.pick_note.command`
 - `quick.pick_note.item`
 - `quick.pick_note.macro`
+- `quick.pick_note.maneuver`
+- `quick.pick_note.page`
 - `quick.pick_note.skill`
 - `quick.pick_note.spell`
+- `quick.pick_note.stance`
 - `quick.pick_note.status`
 - `quick.put`
 - `quick.roll`
@@ -2107,6 +2130,10 @@
 - `settings_tab.background`
 - `settings_tab.backups_count`
 - `settings_tab.backups_folder`
+- `settings_tab.big.always`
+- `settings_tab.big.never`
+- `settings_tab.big.small`
+- `settings_tab.big_tabs`
 - `settings_tab.default_mode`
 - `settings_tab.density`
 - `settings_tab.density.compact`

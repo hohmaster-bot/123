@@ -1,0 +1,136 @@
+"""The radial menus in the settings (package 79 A; the word of the program is "menu", never "ring"). Qt-free.
+
+A menu = {"id", "name", "source", "items"}: source = one of data/radial_menus.json "sources"; items = the cells of a `list`
+menu ({"kind", "id", "name"}, the kinds of wp/app/quick_cells.py), empty for the other sources. The list of the menus is the
+field radial_menus of the classic layout profile and stays with the CHARACTER, like the cells of the quick panel
+(wp/settings/designs.py OWN_FIELDS); without the field the shipped menus. The keys are in the one key table of the program:
+action "menu:<id>" (wp/settings/keys.py).
+
+Commands: menu_add, menu_rename, menu_source, menu_move, menu_items, menu_delete (its key goes too), menus_reset (the shipped
+menus and their keys again)."""
+import io
+import json
+import os
+from dataclasses import replace
+
+from wp.commands.base import CommandError
+from wp.settings import keys as ky
+from wp.settings import settings_cmds as sc
+from wp.settings import store as st
+
+FIELD, MODE = "radial_menus", "classic"
+NEW = "menu_%d"
+
+
+def load(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "radial_menus.json")):
+    with io.open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+DATA = load()
+TIMES = DATA["times"]
+PAGE_ITEMS = DATA["page_items"]
+SOURCES = tuple(DATA["sources"])
+LIST = SOURCES[0]
+SHIPPED = tuple(DATA["menus"])
+SHIPPED_IDS = tuple(m["id"] for m in SHIPPED)
+
+
+def _item(raw):
+    c = dict(raw) if hasattr(raw, "keys") else {}
+    return {k: str(c.get(k) or "") for k in ("kind", "id", "name")} if c.get("kind") and c.get("id") else None
+
+
+def _menu(raw):
+    """A menu as the program reads it; None for a record that is not one."""
+    m = dict(raw) if hasattr(raw, "keys") else {}
+    if not m.get("id") or m.get("source") not in SOURCES:
+        return None
+    items = [x for x in map(_item, m.get("items") or ()) if x]
+    return {"id": str(m["id"]), "name": str(m.get("name") or ""), "source": m["source"], "items": items}
+
+
+def kept(profile):
+    """The menus of a classic layout profile; without the field: the shipped ones."""
+    saved = (profile or {}).get(FIELD)
+    return [x for x in map(_menu, SHIPPED if saved is None else saved) if x]
+
+
+def _now(app):
+    return kept(st.profile(app, MODE))
+
+
+def _find(rows, mid):
+    m = next((m for m in rows if m["id"] == mid), None)
+    if m is None:
+        raise CommandError("no menu %r" % (mid,), "not_found", values=("menus", mid))
+    return m
+
+
+def _save(app, rows, **info):
+    prof = dict(st.profile(app, MODE), **{FIELD: rows})
+    return sc.SettingsResult(sc._with_profile(app, MODE, st.freeze(prof)), info)
+
+
+def _source(source):
+    if source not in SOURCES:
+        raise CommandError("no menu source %r" % (source,), "not_allowed", values=(source,), allowed=SOURCES)
+    return source
+
+
+@sc.settings_command
+def menu_add(app, name="", source=LIST):
+    """A new empty menu. Its id comes from a counter of the program: the key of a menu belongs to one menu only."""
+    rows, n = _now(app), app.counter + 1
+    mid = NEW % n
+    rows.append({"id": mid, "name": str(name).strip(), "source": _source(source), "items": []})
+    return _save(replace(app, counter=n), rows, id=mid)
+
+
+@sc.settings_command
+def menu_rename(app, mid="", name=""):
+    """"" = the name of the program again (a shipped menu)."""
+    rows = _now(app)
+    _find(rows, mid)["name"] = str(name).strip()
+    return _save(app, rows, id=mid)
+
+
+@sc.settings_command
+def menu_source(app, mid="", source=LIST):
+    rows = _now(app)
+    _find(rows, mid)["source"] = _source(source)
+    return _save(app, rows, id=mid)
+
+
+@sc.settings_command
+def menu_move(app, mid="", step=0):
+    """Some places up (below 0) or down."""
+    rows = _now(app)
+    m = _find(rows, mid)
+    at = rows.index(m)
+    rows.insert(max(0, min(len(rows) - 1, at + int(step))), rows.pop(at))
+    return _save(app, rows, id=mid)
+
+
+@sc.settings_command
+def menu_items(app, mid="", items=()):
+    """The cells of a list menu, in their order."""
+    rows = _now(app)
+    _find(rows, mid)["items"] = [x for x in map(_item, items) if x]
+    return _save(app, rows, id=mid)
+
+
+@sc.settings_command
+def menu_delete(app, mid=""):
+    rows = _now(app)
+    rows.remove(_find(rows, mid))
+    return _save(ky.without(app, ky.MENU + mid), rows, id=mid)
+
+
+@sc.settings_command
+def menus_reset(app):
+    """The shipped menus, their keys as shipped, the keys of the own menus of this character gone."""
+    for m in _now(app) + list(SHIPPED):
+        app = ky.without(app, ky.MENU + m["id"])
+    prof = {k: v for k, v in st.profile(app, MODE).items() if k != FIELD}
+    return sc.SettingsResult(sc._with_profile(app, MODE, st.freeze(prof)), {})
