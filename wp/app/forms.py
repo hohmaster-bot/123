@@ -163,6 +163,8 @@ def _sheet_fields(session):
             out.append(_field(session, SHEET, key, tuple(lg.name for lg in ch.languages), None, sp))
         elif key == CHAR_NAME:
             out.append(_field(session, SHEET, key, character_name(session), None, sp))
+        elif sp and sp.get("of"):              # package 77: what the general attack number is counted from (combat.md)
+            out.append(_field(session, SHEET, key, getattr(ch, sp["of"]).get(sp["with"]["kind"], ""), None, sp))
         elif sp and sp.get("kind") and key not in typecheck.hints(Character):
             out.append(_field(session, SHEET, key, None, None, sp))
         else:
@@ -416,7 +418,7 @@ def _sheet_plan(session, fs, values):
                     out.append(("add_entry", {"collection": "languages", "record": Language(lid, n)}))
         elif sp:
             if v is not None and v != 0:
-                out.append((sp["command"], {sp["param"]: v}))
+                out.append((sp["command"], dict(sp.get("with", {}), **{sp["param"]: v})))
         else:
             sheet[key] = v
     if sheet:

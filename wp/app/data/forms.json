@@ -17,7 +17,7 @@
   "condition_tag": ["none", "combat_only", "out_of_combat_only"],
   "armor_type": ["", "light", "medium", "heavy"],
   "shield_type": ["", "light", "heavy", "tower"],
-  "quest_state": ["none", "taken", "closed"], "attack_kind": ["melee", "ranged", "thrown"],
+  "melee_source": "code:attack_sources", "ranged_source": "code:attack_sources", "quest_state": ["none", "taken", "closed"], "attack_kind": ["melee", "ranged", "thrown"],
   "attacks.kind": ["", "melee", "ranged", "thrown"],
   "attacks.stat": ["", "str", "dex", "con", "int", "wis", "cha"],
   "attacks.damage_stat": ["", "none", "str", "dex", "con", "int", "wis", "cha"],
@@ -46,7 +46,7 @@
   "slot": ["slot"], "dtype": ["drive_type"], "grip": ["attack.grip"], "severity": ["tabs_page.severity"],
   "damage_type": ["damage_type"], "extra_type": ["damage_type"], "recharge": ["rerolls.rule", "choice.usage.recharge"],
   "usage.recharge": ["rerolls.rule"], "armor_type": ["choice.category"], "shield_type": ["choice.category"],
-  "resource": ["resource"], "source": ["resource"], "target": ["resource"], "stat": ["stat"], "damage_stat": ["stat"],
+  "resource": ["resource"], "source": ["resource"], "target": ["resource"], "stat": ["stat"], "melee_source": ["stat"], "ranged_source": ["stat"], "damage_stat": ["stat"],
   "save": ["param"], "attacks.kind": ["choice.attack_kind"], "module": ["catalog_module"], "catalog.module": ["catalog_module"]
  },
  "plain_note": "Package 77: catalog fields that are a plain text though another form has a list under the same name.",
@@ -116,11 +116,13 @@
   "sheet": {
    "target": "sheet",
    "fields": ["name", "ability:base", "ability:damage", "ability:permanent", "level", "size", "base_speed", "training", "trauma", "attention", "comfort_bonus",
-              "base_slots", "hit_die", "hp_bonus", "balance_bonus", "bp_bonus", "reactions", "ov", "xp_add", "languages"],
+              "base_slots", "hit_die", "hp_bonus", "balance_bonus", "bp_bonus", "reactions", "ov", "melee_source", "ranged_source", "xp_add", "languages"],
    "special": {
     "name": {"command": "set_character_name", "param": "name", "kind": "text"},
     "size": {"command": "set_size", "param": "size"},
     "base_speed": {"command": "set_base_speed", "param": "feet"},
+    "melee_source": {"command": "set_attack_source", "param": "source", "with": {"kind": "melee"}, "of": "attack_sources", "kind": "enum"},
+    "ranged_source": {"command": "set_attack_source", "param": "source", "with": {"kind": "ranged"}, "of": "attack_sources", "kind": "enum"},
     "xp_add": {"command": "add_experience", "param": "amount", "kind": "int", "empty": true},
     "languages": {"command": "languages", "kind": "list"}
    }

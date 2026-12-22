@@ -84,7 +84,7 @@
     {
      "target": "speed",
      "value": 10,
-     "condition": "manual:running on all fours"
+     "condition": "manual:на четырёх лапах"
     }
    ],
    "module": "ranniag"
@@ -672,7 +672,7 @@
     {
      "target": "dr",
      "value": 2,
-     "condition": "manual:mounted",
+     "condition": "manual:верхом",
      "note": "-"
     },
     {

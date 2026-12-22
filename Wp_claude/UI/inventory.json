@@ -6937,9 +6937,33 @@
    "note": "Круг заклинания при покупке из каталога. Кнопки OK / Cancel английские"
   },
   {
+   "id": "window:CircleDialog/CircleDialog.button[Отмена]",
+   "area": "window:CircleDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "CircleDialog",
+   "file": "wp/ui/tab_spells.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Круг заклинания при покупке из каталога. Кнопки OK / Cancel английские"
+  },
+  {
    "id": "window:ClassMagicDialog/ClassMagicDialog.button[*]",
    "area": "window:ClassMagicDialog",
    "label": "OK",
+   "kind": "button",
+   "owner": "ClassMagicDialog",
+   "file": "wp/ui/tab_class.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+  },
+  {
+   "id": "window:ClassMagicDialog/ClassMagicDialog.button[Отмена]",
+   "area": "window:ClassMagicDialog",
+   "label": "Отмена",
    "kind": "button",
    "owner": "ClassMagicDialog",
    "file": "wp/ui/tab_class.py",
@@ -8740,6 +8764,18 @@
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.button[*]",
    "area": "window:OwnAbilityDialog",
    "label": "OK",
+   "kind": "button",
+   "owner": "OwnAbilityDialog",
+   "file": "wp/ui/tab_class.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+  },
+  {
+   "id": "window:OwnAbilityDialog/OwnAbilityDialog.button[Отмена]",
+   "area": "window:OwnAbilityDialog",
+   "label": "Отмена",
    "kind": "button",
    "owner": "OwnAbilityDialog",
    "file": "wp/ui/tab_class.py",
@@ -12799,7 +12835,9 @@
   },
   {
    "id": "set_attack_source",
-   "files": [],
+   "files": [
+    "wp/app/data/forms.json"
+   ],
    "frequency": "editor",
    "target": "editor",
    "note": "Пулы, атаки, приёмы"

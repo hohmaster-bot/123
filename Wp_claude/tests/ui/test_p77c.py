@@ -15,6 +15,8 @@ from _p75_kit import ru, settle  # noqa: E402
 
 from wp.app import status_list as sl  # noqa: E402
 from wp.model.character import Drive, Item, Status  # noqa: E402
+from wp.commands.attack_cmds import UNARMED_COMBAT  # noqa: E402
+from wp.model import screen_view  # noqa: E402
 from wp.ui import app as program  # noqa: E402
 from wp.ui.form_dialog import open_form  # noqa: E402
 
@@ -197,6 +199,33 @@ def _():
             bad.append((name, d.width(), d.height()))
         d.close()
     return bad
+
+
+@S.case("attack-source", "combat.md General attack numbers: BAB 0, Str 10, Dex 18: melee 0 from Str; the sheet editor offers the abilities and the "
+        "attacks of the character in Russian; Dex is chosen: melee +4; ranged from Str: 0; '-' again: melee 0, ranged 4",
+        (True, True, (0, 4), (4, 0), (0, 4), {}))
+def _():
+    s, w, _p = kit.hero("source")
+    s.set_editor_mode(True)
+    s.dispatch("add_attack", iid="unarmed", group=UNARMED_COMBAT)
+    for a, n in (("str", 10), ("dex", 18)):
+        s.dispatch("edit_ability", name=a, base=n, damage=0, permanent=0)
+
+    def numbers():
+        return tuple(screen_view.attack_number(s.character, k)["total"] for k in ("melee", "ranged"))
+    out = [numbers()]
+    d = open_form(w, "sheet", "")
+    box = d.widgets["melee_source"]
+    names = [box.itemText(i) for i in range(box.count())]
+    known = [box.itemData(i) for i in range(box.count())]
+    for melee, ranged in (("dex", "str"), ("", "")):
+        d = open_form(w, "sheet", "")
+        for key, v in (("melee_source", melee), ("ranged_source", ranged)):
+            d.widgets[key].setCurrentIndex(d.widgets[key].findData(v))
+        d.save()
+        out.append(numbers())
+    return (not any("a" <= c <= "z" for n in names for c in n), any(k == "record:" + s.character.attacks[-1].rid for k in known)) + tuple(out) + (
+        {k: v for k, v in s.character.attack_sources.items() if v},)
 
 
 @S.case("copies", "the program on a data folder where another copy runs: it asks; the same folder free again: it does not", (True, False))

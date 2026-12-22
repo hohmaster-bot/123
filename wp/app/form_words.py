@@ -36,9 +36,14 @@ def word(session, tr, form, key, value, lang=LANG):
     if key == ENTRY and ":" in value:      # an entry of a ready pack: its name and its kind
         kind, _c, eid = value.partition(":")
         return "%s (%s)" % (entry_name(session, kind, eid, lang), tr("catalog.kind." + kind))
+    if value.startswith("record:"):        # an attack of the character
+        from wp.app import attack_rows
+        r = next((r for r in session.character.attacks if r.rid == value[len("record:"):]), None)
+        return attack_rows.record_text(session, r, tr("attack.unarmed")) if r is not None else value
     kind = catalog_of(form, key)
     return entry_name(session, kind, value, lang) if kind and value else value
 
 
 def group_name(session, gid, lang=LANG):
-    return entry_name(session, "weapon_groups", gid, lang)
+    name = entry_name(session, "weapon_groups", gid, lang)
+    return name if name != gid else entry_name(session, "weapons", gid, lang)     # the unarmed branch is a weapon card

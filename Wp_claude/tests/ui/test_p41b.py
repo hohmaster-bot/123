@@ -46,7 +46,10 @@ def visible(w):
     for t in TABS:
         w.blocks["tabs"].select(t)
         QAPP.processEvents()
-        out.append(w.blocks["tabs"].pages[t].buttons["edit_record"].isVisible())
+        page = w.blocks["tabs"].pages[t]
+        if t == "narrative":           # package 77: there the button works for the quirks only (the others have "card")
+            page.kind.setCurrentIndex(page.kind.findData("quirk"))
+        out.append(page.buttons["edit_record"].isVisible())
     out.append(w.blocks["tabs"].pages["drives"].buttons["add_drive"].isVisible())
     return out
 

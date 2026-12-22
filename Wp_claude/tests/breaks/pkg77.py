@@ -71,6 +71,8 @@ ENTRIES = [
     dict(id="p77-qt-words", file="wp/ui/qt_words.py", old="        app.installTranslator(t)\n", new="        pass\n", suites=CU,
          rule="D: Yes / No / OK / Cancel in the language of the program"),
     dict(id="p77-hide", file="wp/ui/status_list.py", old="value=not it.hidden)", new="value=False)", suites=CU, rule="D: a status can be hidden"),
+    dict(id="p77-attack-source", file="wp/app/forms.py", old='dict(sp.get("with", {}), **{sp["param"]: v})', new='{sp["param"]: v}', suites=CU,
+         rule="D: the player chooses what the general attack number is counted from"),
     dict(id="p77-wide-font", file="Wp_claude/tools/ds_inner.py", old="        cw = wide[col]\n", new="        cw = room // 3\n",
          suites=("ui/test_p65b.py",), rule="C: the words of the AC cells do not depend on the font"),
 ]

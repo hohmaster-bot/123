@@ -46,7 +46,7 @@ def of(session, name):
     from wp.core import derived, effects
     from wp.core import rerolls, resource_types, skills, triggers
     from wp.model.character import ABILITIES
-    from wp.model import pool_actions, usage
+    from wp.model import pool_actions, screen_view, usage
     if name == "one_shot_resources":
         return _change_targets(session)
     if name == "aftermaths":
@@ -62,4 +62,4 @@ def of(session, name):
             "durations": effects.PICKED_ENDS + (effects.TICKS,),
             "trigger_events": triggers.EVENTS + (triggers.MANUAL,), "trigger_actions": ("",) + triggers.ACTIONS,
             "reroll_recharges": rerolls.RECHARGES, "skill_tiers": skills.TIERS, "abilities": ABILITIES,
-            "modules": _modules(), "spell_sources": SPELL_SOURCES}[name] + own
+            "modules": _modules(), "attack_sources": ("",) + ABILITIES + tuple(screen_view.RECORD + r.rid for r in session.character.attacks), "spell_sources": SPELL_SOURCES}[name] + own

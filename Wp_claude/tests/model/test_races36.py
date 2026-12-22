@@ -112,7 +112,7 @@ def _azana():
     on = run(hit, ("run_trigger_action", {"nid": regen.nid}))
     sess = run(c, ("fire_trigger", {"source": "feat:end_of_session", "tid": "session"}))
     sess = run(sess, ("run_trigger_action", {"nid": sess.trigger_notes[-1].nid}))
-    fours = run(c, ("set_manual_condition", {"text": "running on all fours", "on": True}))
+    fours = run(c, ("set_manual_condition", {"text": "\u043d\u0430 \u0447\u0435\u0442\u044b\u0440\u0451\u0445 \u043b\u0430\u043f\u0430\u0445", "on": True}))
     st = {s.sid: s.active for s in on.statuses}
     return (basics(c), (zap.pools[0].current, zap.hp_current), (hit.hp_current, st["confused"], hit.negative_state),
             st["static_regeneration"], sess.trauma, dv.speed(fours))

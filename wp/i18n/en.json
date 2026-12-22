@@ -1168,6 +1168,8 @@
  "choice.quest_state.closed": "closed",
  "form.field.quest": "Drive quest",
  "form.field.masterwork": "Masterwork",
+ "form.field.melee_source": "The melee attack number comes from (- = Str)",
+ "form.field.ranged_source": "The ranged attack number comes from (- = Dex)",
  "form.field.quest_state": "Quest state",
  "form.field.comfort_received": "Comfort for the quest received",
  "tabs_page.drives.no_quest": "No quest text yet",
