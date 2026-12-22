@@ -48,9 +48,10 @@
   One weapon may have several records (e.g. "Longsword + Long swords" and "Longsword + Heavy blades").
   Each record shows to hit, damage and parry with sources.
 - Attacks are shown only for weapons held in the hands (doll: two hands, gear.md), plus the unarmed attack always.
-- [package 77, assumption Q520] A weapon in the hands without a record of its own (bought, picked up, made by the player) has an
-  attack at once: its first weapon group, one hand (two hands for a two-handed one), Str. It is computed, never stored;
-  the first record the player makes for it takes its place. A shield gets an attack only by a record.
+- [package 78, assumption of the architect] A weapon in the hands without a record of its own (bought, picked up, made by the
+  player) has an attack at once: the way of use with the highest mastery level (a tie: the first one; weapons.md "Ways of
+  use"), one hand (two hands for a two-handed one), Str. It is computed, never stored; the first record the player makes
+  for it takes its place. A shield gets an attack only by a record.
 - Primary records: the player marks up to two records as primary (e.g. one per hand). A single record is primary
   automatically. Passive group bonuses (balance regen +1 etc.) come from the primary records. Two primary records
   with DIFFERENT weapon groups: their passive bonuses add up; the same group counts once [OWNER, Q16].
@@ -130,6 +131,7 @@
   not applied (the player types the number). If the balance would go below 0, the overflow goes to OT and gives
   +1 pain (like an ordinary overflow). In combat the balance cap drops by 1 if the balance really lost points.
   Examples: balance 6, damage 4 -> 2, HP unchanged; balance 2, damage 5 -> 0, OT +3, pain +1, HP unchanged.
+- [OWNER, package 78] A free hand gives no parry bonus. Parrying with a hand or with anything else = «Урон в баланс».
 
 ## Unarmed [OWNER]
 - Unarmed combat is always available: the attack list always has the unarmed attack next to the weapons in hand.
@@ -147,7 +149,8 @@
   stats), keen, finesse (with the Finesse feat), its own series penalty, the reactions it spends, the actions (shown only).
 - Otherwise counted like a melee attack: BAB, pain, morale and the iterative penalty as usual. "Доп. урон" is shown beside, not
   summed. Crit 20 x2 unless the source says otherwise.
-- Assumption (Q518): no weapon group, so no mastery bonuses and no qualification; no penalty for several natural attacks (Dragon
+- [OWNER, package 78; closes Q517, Q518] A natural attack does what the player sets in its editor; nothing is preset. So:
+  no weapon group (no mastery, no qualification) and no penalty for several natural attacks (Dragon
   tail says so itself, RACES_SOURCE.md).
 - Dragon tail (Rahim): 1d8, the damage type is not given (Q517). The status of the tail (AC -2) stays a button of its own.
 - Transmutation (classes.md): its "+ overload" to natural attacks stays a situational bonus the player adds.

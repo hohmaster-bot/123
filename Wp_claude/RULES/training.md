@@ -68,7 +68,7 @@ Old beta had no real edit or training mode: just an "add X" button. The new app 
 - Non-native language (verbatim): "Выучить язык - 30*число проектов от ближайшего родного."
   Test: 1 project -> 30, 3 projects -> 90. The number of projects is entered at the purchase (no language map yet).
 - Native (verbatim): "Сделать язык родным - 50 (если родных меньше Инт). Сверх этого числа - 100." ("Инт" = Int
-  MODIFIER, owner confirmed earlier.) Making an already known language native: rule only, no command yet.
+  MODIFIER, owner confirmed earlier.) Making an already known language native: the command make_language_native (in «Тренировка»).
 - Old code compared with the Int SCORE (not the modifier): bug.
 - Tests: Int mod 2, natives 1 -> next native 50; natives 2 -> 100. Int mod 3, natives 2 -> 50; natives 3 -> 100. Int mod 1, natives 1 -> 100.
 

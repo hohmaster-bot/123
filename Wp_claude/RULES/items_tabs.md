@@ -49,7 +49,7 @@ Weights are in balks, «б» (gear.md "Weight", package 72); "L" in the lines be
 - The material things with a quantity live here: a bought or new one goes here by itself; it may be moved to the bag or to
   the base by hand (there it is only stored).
 - «Использовать» also starts the status of the use (gear.md "Consumables").
-- Capacity in litres: over it a warning (gear.md "Belt (unload)").
+- Capacity in balks («б»): over it a warning (gear.md "Belt (unload)").
 
 ## Doll («Кукла»)
 - Every slot has a picture of its TYPE; a worn item with a picture of its own shows that one. The pictures are simple

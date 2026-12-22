@@ -35,11 +35,11 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   attack) -> both act independently; undo of the purchase -> 1000, nothing acts.
 
 ## Belt (unload) [OWNER]
-- Consumables slots (potions, scrolls). Base 10 L (= 10 б, package 72). Activation usually 1 spirit, can differ.
+- Consumables slots (potions, scrolls). Base 10 б (balks, package 72). Activation usually 1 spirit, can differ.
 - Special slot, buffs or injuries can add bonus belt slots.
 - [OWNER, package 55, closes Q384] "Разгрузка is part of the inventory, L is weight": the Разгрузка is a part of the
-  inventory; its capacity "10 L" is a WEIGHT in L (not a count of slots). Built as package 52: the counter "Разгрузка:
-  X из 10 L" sums the weight of the items in it; over the capacity = a warning, never a block; the items count in the
+  inventory; its capacity 10 б is a WEIGHT in balks (not a count of slots). Built as package 52: the counter "Разгрузка:
+  X из 10 б" sums the weight of the items in it; over the capacity = a warning, never a block; the items count in the
   load like the rest of the inventory.
 
 ## Bag

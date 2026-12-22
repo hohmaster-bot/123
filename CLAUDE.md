@@ -53,6 +53,7 @@ rings, DESIGN_SYSTEM 10.5); stage 3 (component gallery) is not started on its ow
 | Task | Read |
 |---|---|
 | any engine mechanism | `Wp_claude/ARCH/mechanisms.md#<section>` first, then the RULES file it links |
+| which rule is in force | `Wp_claude/RULES/CURRENT.md` |
 | game rules | `Wp_claude/RULES/index.md` (Sections block) + one domain file (buffs, defense, combat, resources, rest, injuries, classes_magic, classes, gear, progression, training, skills, weapons, spells, stats, narrative, catalog, modules, summons, items_tabs) |
 | adding a class | `Wp_claude/ARCH/class_playbook.md`, `Wp_claude/tools/class_check.py` |
 | UI | `Wp_claude/UI/DESIGN_SYSTEM.md` (by section) + `UI_WISHES.md` + `Wp_claude/ARCH/surfaces.md`; views: `ARCH/view_contract.md` (generated, by view) |

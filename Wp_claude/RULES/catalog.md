@@ -10,8 +10,8 @@
 - Sort/filter axes: weapons, armor and shields, source (tag = player name or module), magic items, spells, feats, "other".
 - Users create their own catalogs and entries; players share files. Anything a player creates can be put into a catalog.
 - Enabled catalogs: one list for the user (global), not per character.
-- Weight in catalog rows [OWNER]: "L" = 1 L; a plain number N = N * 10 L (1 = 10 L = 1 B). The unit "B" is not
-  written in the rows.
+- Weight in catalog rows [OWNER; unit: package 72]: "L" = 1 б (балк); a plain number N = N * 10 б (1 = 10 б). The old
+  big unit "B" is not written in the rows.
 - Skills: the default skill catalog ships with the app as data (skills_list.md, 45 templates); see skills.md "Skill catalog".
 - Armor and shields [OWNER, package 9]: two example data sets ship as data (since package 18 both live in the
   catalog file armor_shields.json, field "set": set_1 "Country 1", 8 rows; set_2 "Country 2", 15 rows). They are tables from a game, rules may differ per game: plain
@@ -153,12 +153,14 @@ Mechanism: ARCH/mechanisms.md#generic-form-engine.
 ## Taking weapons, armor, shields and spells [OWNER, package 42 P4; Q304]
 - Weapons, armor and shields are taken from the catalog into the inventory as items with the stored fields of their
   card (weight, damage dice as TEXT, crit, hands, weapon groups as a stored field, armor / shield bonus, max Dex,
-  penalties, hardness, HP). No weapon group mechanics; no training price. [OWNER, package 69] Buy takes
+  penalties, hardness, HP). The groups of the item decide its mastery (weapons.md "Training any group"); no training
+  price for the item. [OWNER, package 69] Buy takes
   the MONEY price of the card, its number as written (items_tabs.md "Money"); a card without a price: Add only, Buy is greyed.
 - Spells are taken into the spell list of the character (name, circle, classes, text, source catalog:<id>). Buy pays
   the new spell price of the training rules (20 + 10 * circle^2, half with a book); Add is free. A spell already
   taken from the same entry is refused.
-- Classes and weapon groups are not taken (greyed).
+- Classes: classes.md. Weapon groups [OWNER, package 78]: «Добавить» puts the group on the sheet at level 0 (weapons.md
+  "Training any group"); Buy is not offered.
 - Tests: Add a longsword -> an item with its weight and damage text; wear leather armor -> AC 10 -> 12; Add a spell
   -> the spell list; Buy a circle 0 spell -> 20 training; undo.
 

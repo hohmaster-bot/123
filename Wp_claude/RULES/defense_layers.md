@@ -51,4 +51,4 @@ Example, +1 of every type: 1-9 position, 10 size, 11 dodge, 12 insight, 13 moral
 - впритык: "атака попала, но обстоятельства не дали полноценный урон, можно как приём без вреда для атакующего"
 - попал: "атака попала"
 
-The UI is not built yet: only the calculation and the data exist.
+The UI is built: the defense view shows the layer of a roll.

@@ -2,6 +2,7 @@
 
 Six older rule documents of the owner (Google Docs, public text export, downloaded in package 60, 2026-12-10).
 They are OLDER than the files of `Wp_claude/RULES/`: they decide WORDS of the interface only, never numbers or rules.
+A rule found ONLY in these documents is NOT in force (RULES/CURRENT.md): ask.
 Where a number here differs from RULES, RULES wins (the differences found are listed in
 `Wp_claude/tests/PACKAGE60_REPORT.md`). Do not edit these files; download them again if the owner updates them.
 

@@ -3,7 +3,9 @@
 ## Levels 0-12
 0 none, 1 Novice, 2 Apprentice, 3 Amateur, 4 Skilled, 5-7 Specialist I-III, 8-11 Expert I-IV, 12 Master.
 Level is per weapon "target" (see scale). Weapon stores required level (qualification level) and difficulty.
-- Not qualified (level < required): -4 to hit, no free attacks. One level below required: penalty -2 [owner, first message].
+- Not qualified (level < required): -4 to hit, no free attacks. There is nothing in between [OWNER, package 78]: «Если Вы не
+  квалифицированы на оружии, то Вы получаете -4 к попаданию и не можете делать им свободные атаки. А, других видов штрафа за
+  невладение нет. Либо владеешь либо нет.» (The gap of armor / shield proficiency, training.md, is another rule.)
 - Qualified: may use maneuvers of the weapon group; some weapons unlock extra bonuses at higher levels.
 
 ## Difficulty and scale
@@ -52,9 +54,9 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
   weapon in the hands. Its passive bonuses (parry, balance regen) work always, even when armed; its attack and damage
   bonuses work only on the unarmed attack [OWNER, Q18].
 - Group "Basic/simple" is special: no qualification, no maneuvers or special abilities, it cannot be trained; attacks
-  with these weapons take no -4/-2 qualification penalty.
+  with these weapons take no -4 qualification penalty.
 - Weapon card fields (owner's table): name, price (a plain number, package 70), damage small and medium (dice), crit (range and multiplier),
-  range, weight (stored in L), type (P/S/B), qualification (e.g. "Skilled", "Specialist 2"), finesse, hands (1H/2H),
+  range, weight (stored in balks, «б»), type (P/S/B), qualification (e.g. "Skilled", "Specialist 2"), finesse, hands (1H/2H),
   hardness (HD), item HP, list of groups. A value "Vary." is allowed: the field stays empty and is marked variable.
   Ammunition (bolts) are separate items with a piece counter.
 - Catalog rows (owner's table, more later):

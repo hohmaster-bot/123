@@ -1,0 +1,29 @@
+# Which rules are in force [OWNER, package 78]
+
+## Where rules live
+| Place | What it is |
+|---|---|
+| `RULES/*.md` | the rules in force |
+| `RULES/classes_src/` | class texts of the owner |
+| `RULES/owner_docs/` | OLD documents of the owner: words of the interface only |
+| `ARCH/questions_archive.md`, `ARCH/decision_log.md` | history: questions and answers |
+| `OPEN_QUESTIONS.md` | not decided yet |
+
+## When two places differ
+1. The newest dated [OWNER] line.
+2. Then `RULES/*.md`.
+3. Then `RULES/classes_src/`.
+4. `RULES/owner_docs/` is never a source of a rule by itself. A rule found ONLY there is NOT in force: ask (a Q line in
+   `OPEN_QUESTIONS.md`).
+
+## Cancelled -> now
+| old | now |
+|---|---|
+| one level below the required mastery: -2 | not qualified = -4 and no free attacks; nothing in between (weapons.md) |
+| catalog: weapon groups are not taken (greyed), "no weapon group mechanics" | weapon groups can be added and trained (weapons.md "Training any group"); classes: classes.md |
+| a free hand gives +1 parry (owner_docs/combat_inventory.txt) | no bonus; parrying with a hand or anything = «Урон в баланс» (combat.md "Empty-hand parry") |
+| quick rings are not built (a record of package 76) | a mistake of the record: the radial menu IS wanted, package 79 |
+| "The UI is not built yet" (AC ladder) | built |
+| weight in litres or "L" | балк, «б» (gear.md "Weight", package 72); the numbers are the same |
+| making a known language native: no command | the command exists (make_language_native) |
+| [package 77] a weapon without a record uses its first weapon group | the way with the highest level; the player chooses it in the item (combat.md "Attack records") |
