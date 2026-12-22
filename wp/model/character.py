@@ -104,6 +104,7 @@ class Item:
     # weapon card (owner's table)
     groups: Tuple[str, ...] = ()       # weapon groups this weapon belongs to (any number)
     wkind: str = ""                    # weapon kind id = the catalog card id (a maneuver tag, package 12 B)
+    icon: str = ""                     # weapon picture (package 79b); "" = the one of its weapon group
     required_level: int = 0            # qualification level (weapons.md), from the card's qualification
     qualification: str = ""            # qualification as written in the owner's table
     qualification_n: int = 0           # item qualification "Qualification N" (gear.md); 0 = none needed

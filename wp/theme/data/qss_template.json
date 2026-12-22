@@ -28,12 +28,12 @@
   {"selector": "QLabel#stat_bad", "declarations": [["color", "{stat_bad}"]]}
  ],
  "shell": {
-  "note": "The window shell. min_font_px = the smallest text AFTER the scale; scaled = the tokens multiplied by the scale; spaces = the gaps in px at 100 percent (4 inside a compact element, 8 between related elements, 12 a label and its content, 16 between independent groups, 24 between big blocks, 32 between main areas), also multiplied by the density; controls = the visible height of a button / of the main button (the scale only: the density never makes a control smaller), min_target = the smallest hit area; focus_px = the focus ring; line_heights = [font px, line px] of the type scale; family_better = fonts used in the place of a family when installed; accent_shift = how far the accent moves from its text under the mouse / pressed. Buttons: no kind = secondary, kind primary / danger / segment (wp/ui/components.py).",
+  "note": "The window shell. min_font_px = the smallest text AFTER the scale; scaled = the tokens multiplied by the scale; spaces = the gaps in px at 100 percent (4 inside a compact element, 8 between related elements, 12 a label and its content, 16 between independent groups, 24 between big blocks, 32 between main areas), also multiplied by the density; controls = the visible height of a button / of the main button (the scale only: the density never makes a control smaller), min_target = the smallest hit area; focus_px = the focus ring; icon_px = the small picture beside a name, next to a text of icon_text_px (package 79b: it grows with the text); line_heights = [font px, line px] of the type scale; family_better = fonts used in the place of a family when installed; accent_shift = how far the accent moves from its text under the mouse / pressed. Buttons: no kind = secondary, kind primary / danger / segment (wp/ui/components.py).",
   "min_font_px": 12,
   "scaled": ["font_caption", "font_body", "font_label", "font_number", "font_number_big", "font_number_hero"],
   "spaces": {"space_1": 4, "space_2": 8, "space_3": 12, "space_4": 16, "space_6": 24, "space_8": 32},
   "density": {"compact": 0.75, "normal": 1.0, "roomy": 1.25},
-  "controls": {"control": 28, "control_main": 32},
+  "controls": {"control": 28, "control_main": 32}, "icon_px": 16, "icon_text_px": 13,
   "min_target": 24,
   "focus_px": 2,
   "tab_line_px": 3,

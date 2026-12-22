@@ -7,6 +7,7 @@ their quantity lasts, and they never leave the base. Any other item is only stor
 base" takes it back (a thing with a quantity into the unload). The tower line and its checkbox: package 52."""
 from PySide6.QtWidgets import QCheckBox, QPushButton
 
+from wp.app import icons as ic
 from wp.app import gear_data as gd
 from wp.app import number_tips as nt
 from wp.app import purchase_forms as pf
@@ -57,8 +58,18 @@ class BasePage(GearPage):
         self.slots_button.setToolTip(nt.tip(tr, s, "base_slots"))      # package 59 (GP31): every part of the maximum
         self.put_rows(tr, s, gl.base_rows(s.character.items, gear), lambda it: {
             "base_buff": tr(gl.base_word(it, gear))})
+        self._uses(s)
         self.tower.setText(tr("gear.tower_box"))
         self.tower.setVisible(bool(gear["tower"][1]))
+
+    def _uses(self, s):
+        """Package 79b: a base buff that is used says its uses beside the name ("1/2")."""
+        for r, row in enumerate(self.rows):
+            it = self.item_of(row[0])
+            left = ic.uses(it) if it is not None else ""
+            if left:
+                cell = self.table.item(r, 0)
+                cell.setText("%s  %s" % (cell.text(), left))
 
     def page_act(self, key):
         """New immaterial item: the name, then its form (packages 52, 70)."""

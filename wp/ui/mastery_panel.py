@@ -7,9 +7,11 @@ from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QLabel, QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
 
+from wp.app import icons as ic
 from wp.app import create as cr
 from wp.app import mastery_data as md
 from wp.ui import components as cp
+from wp.ui import icons as ui_icons
 from wp.ui.dialogs import _Base
 from wp.ui.flow_layout import fill_width, fit_columns
 from wp.ui.group_boxes import ManeuverForm
@@ -41,11 +43,14 @@ class MasteryPanel(QWidget):
         self.table.setHorizontalHeaderLabels([tr("mastery.col." + c) for c in COLS])
         self.table.setRowCount(len(self.rows))
         self.buttons, self.add_buttons = {}, {}
+        toks, side = ui_icons.tokens(self.page.block.win, session)
+        self.table.setIconSize(ui_icons.size(side))
         for i, (wid, name, _level, level_text, price, free, opened) in enumerate(self.rows):
             for c, text in enumerate((name, level_text, "" if price is None else price, "", "")):
                 it = QTableWidgetItem(str(text))
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)
                 self.table.setItem(i, c, it)
+            self.table.item(i, 0).setIcon(ui_icons.icon(ic.weapon(session, "", (wid,)), toks, side))   # package 79b D
             short = 0 if price is None else price - session.character.training
             if short > 0:                                  # package 79b: not enough training = the warning colour
                 cell = self.table.item(i, COLS.index("price"))

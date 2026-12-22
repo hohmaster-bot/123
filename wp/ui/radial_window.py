@@ -25,6 +25,7 @@ from wp.ui import attack_list
 from wp.ui import components as cp
 from wp.ui import lite_mode, look, quick_run
 from wp.ui import overlay_win as ow
+from wp.ui import icons as ui_icons
 from wp.ui import slot_icons as si
 from wp.ui import tab_logic as tl
 from wp.ui.quick_block import QuickBlock
@@ -338,6 +339,8 @@ class RadialMenu(QWidget):
                 return p.drawPixmap(box.topLeft().toPoint(), pm)
         if st.icon:
             return p.drawPixmap(box.topLeft().toPoint(), si.path_pixmap(st.icon, ink.name(), side))
+        if st.mark:
+            return p.drawPixmap(box.topLeft().toPoint(), ui_icons.pixmap(st.mark, self.colors, side, ink.name()))
         if st.slot:
             return p.drawPixmap(box.topLeft().toPoint(), si.pixmap(st.slot, ink.name(), side))
         p.setPen(QPen(ink, 1))           # no picture: one or two letters in a circle (DESIGN_SYSTEM 10.6)

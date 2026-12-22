@@ -17,3 +17,15 @@ Python 3.12.7
   License text: PSF.txt beside this file.
 
 Game texts: Open Game License 1.0a, see OGL.txt.
+
+Weapon icons: game-icons.net (27 icons)
+  License: Creative Commons Attribution 3.0 Unported (CC BY 3.0).
+  Link: https://game-icons.net  -  source: https://github.com/game-icons/icons
+  License link: https://creativecommons.org/licenses/by/3.0/
+  License text: CC-BY-3.0.txt beside this file.
+  Changes: only the background square of each picture is left out; it is painted in a colour of the theme.
+  Icons made by Carl Olsen: crossbow.
+  Icons made by Delapouite: bow-arrow, claws, flail, flanged-mace, sling, two-handed-sword, warhammer, wood-club.
+  Icons made by John Colburn: pistol-gun.
+  Icons made by Lorc: arrow-cluster, barbed-spear, battle-axe, bestial-fangs, broadhead-arrow, broadsword, crossed-swords, fist, halberd, plain-dagger, scythe, spiked-tail, thrown-daggers, whip, wizard-staff, wood-axe.
+  Icons made by Skoll: musket.

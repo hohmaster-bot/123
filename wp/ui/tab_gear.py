@@ -12,23 +12,22 @@ quantity (set_delete_when_empty; the Unload tab has it in a column).
 InventoryPage: what is not worn (RULES/items_tabs.md "Bag"), the lines "Den'gi" and "Eda", Drop the bag / Pick it up
 (set_ignore_bag_weight), New item (the short form). Unload: tab_pouch.py, doll: tab_doll.py, base: tab_base.py.
 """
-from PySide6.QtCore import QSize
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QCheckBox
 
+from wp.app import icons as ic
 from wp.app import gear_data as gd
 from wp.ui import components as cp
 from wp.ui import gear_logic as gl
+from wp.ui import icons as ui_icons
 from wp.ui import item_dialogs as idl
 from wp.ui import params_logic as pl
 from wp.ui import run_action as act
-from wp.ui import slot_icons as si
 from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import fill_width, fit_columns
 from wp.ui.tab_pages import EDIT, REMOVE, Page
 
 ALWAYS = ("new_item", "new_base_item", "drop_bag", "paste_code")  # buttons that work with no row selected
-ICON_PX = 24                           # the picture in a table row (UI)
 PLACES = {"to_pouch": gd.POUCH, "to_base": gd.BASE, "to_bag": gd.BAG, "take": gd.BAG}
 
 
@@ -40,7 +39,6 @@ class GearPage(Page):
 
     def __init__(self, block):
         super().__init__(block)
-        self.table.setIconSize(QSize(ICON_PX, ICON_PX))
         self._filling = False
         self.meets = QCheckBox()           # package 52 (owner): "I meet the conditions", ticked by hand
         self.meets.toggled.connect(self._meets)
@@ -71,11 +69,13 @@ class GearPage(Page):
         self._filling = True
         self.fill([(it.iid,) for it in items], shown)
         colors = self.colors(s)
+        toks, side = ui_icons.tokens(self.block.win, s)
+        self.table.setIconSize(ui_icons.size(side))
         for r, it in enumerate(items):
             spent = it.iid in gear["spent"]
             cell = self.table.item(r, 0)
-            cell.setIcon(si.item_icon(s, it, gear, colors["muted" if spent else "text"], ICON_PX,
-                                         colors.get("accent_text", colors["text"])))
+            cell.setIcon(ui_icons.item_icon(s, it, gear, toks, side, colors["muted" if spent else "text"],
+                                            colors.get("accent_text", colors["text"])))
             cell.setToolTip(self.hover(s, it, gear))
             if spent:                      # a thing that ran out: grey, it stays until it is deleted by hand
                 for c in range(len(self.COLS)):
@@ -93,8 +93,10 @@ class GearPage(Page):
         theme = self.colors(s)
         view = gl_view(s, it.iid)
         q = tl.qualification_lines(view.qualification, view.qualification_level, self._tr)
+        word = ic.word(self._tr, ic.item(s, it, gear))          # package 79b: the square of armor in words
         return gl.html(gl.hover_lines(it, gear, self._tr, theme["warning"], gd.qualification_offer(s, it.iid),
-                                      s.character, view.brand) + [(t, "" if on else theme["muted"]) for t, on in q])
+                                      s.character, view.brand) + [(t, "" if on else theme["muted"]) for t, on in q]
+                       + ([(word, "")] if word else []))
 
     def hover(self, s, it, gear):
         return tl.link_tooltip(s.view("links"), "item:" + it.iid, self._tr, cp.danger_color(s, self.block.win),

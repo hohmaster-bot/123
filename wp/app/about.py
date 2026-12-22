@@ -6,7 +6,7 @@ import os
 
 FOLDER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "legal")
 # (tab id, file): the texts in the order of the tabs
-TEXTS = (("data", "DATA.txt"), ("ogl", "OGL.txt"), ("third_party", "THIRD_PARTY.txt"), ("lgpl", "LGPL-3.0.txt"), ("gpl", "GPL-3.0.txt"),
+TEXTS = (("data", "DATA.txt"), ("ogl", "OGL.txt"), ("third_party", "THIRD_PARTY.txt"), ("cc_by", "CC-BY-3.0.txt"), ("lgpl", "LGPL-3.0.txt"), ("gpl", "GPL-3.0.txt"),
          ("psf", "PSF.txt"))
 
 

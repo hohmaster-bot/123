@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QPushButton
 
 from wp.app import quick_cells as qc
 from wp.ui import components as cp
+from wp.ui import icons as ui_icons
 from wp.ui import slot_icons as si
 
 CORNER, NAME = 12, 14                  # px at 100 %: the corners, the short name (UI sizes, not rules)
@@ -47,7 +48,7 @@ class QuickCell(QPushButton):
     def shown_name(self):
         """The short name, or "" when a picture stands in the cell."""
         st = self.state
-        return "" if st is None or st.picture or st.icon or st.slot else qc.short(st.name)
+        return "" if st is None or st.picture or st.icon or st.slot or st.mark else qc.short(st.name)
 
     def _color(self, token):
         return QColor(self.colors.get(token, "#808080"))
@@ -65,6 +66,8 @@ class QuickCell(QPushButton):
         at = (self.width() - size) // 2, (self.height() - size) // 2
         if st.icon:
             p.drawPixmap(*at, si.path_pixmap(st.icon, ink, size))
+        elif st.mark:
+            p.drawPixmap(*at, ui_icons.pixmap(st.mark, self.colors, size, ink))
         elif st.slot:
             p.drawPixmap(*at, si.pixmap(st.slot, ink, size))
         else:

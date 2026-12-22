@@ -171,6 +171,8 @@ def _sizes(toks, shell, scale, density):
             out["line_" + name] = _px(float(toks["font_" + name]) * line / ref)
     for name, v in shell["spaces"].items():
         out[name] = _px(max(1.0, v * step))
+    if "font_body" in toks:                     # the small picture beside a name grows with the text
+        out["icon"] = _px(float(toks["font_body"]) * shell["icon_px"] / shell["icon_text_px"])
     border, ring = float(toks.get("border_width", 1)), shell["focus_px"]
     for name, v in shell["controls"].items():
         h = max(float(shell["min_target"]), v * scale)        # the density never makes a control smaller

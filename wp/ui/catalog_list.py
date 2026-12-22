@@ -6,8 +6,10 @@ from PySide6.QtGui import QAction, QColor
 from PySide6.QtWidgets import QMenu, QPushButton
 
 from wp.app import catalog_columns as cc
+from wp.app import icons as ic
 from wp.app import ui_data
 from wp.ui import components as cp
+from wp.ui import icons as ui_icons
 
 NEWLINE = "\n"
 RARE = ("new_file", "export_file", "import_file", "reset")       # under "More"
@@ -96,6 +98,23 @@ class CatalogList:
                     tip = self.rows[i].id
                 if tip:
                     self.table.item(i, c).setToolTip(tip)
+        self._pictures(tr, s, lines)
+
+    def _pictures(self, tr, s, lines):
+        """Package 79b D: the small picture before a name; a name without one keeps the same place."""
+        codes = {i: ic.entry(s, self.rows[i].kind, self.rows[i].entry) for i, line in enumerate(lines) if line is not None}
+        if not any(codes.values()):
+            return
+        toks, side = ui_icons.tokens(self.block.win, s)
+        self.table.setIconSize(ui_icons.size(side))
+        made = {}
+        for i, code in codes.items():
+            if code not in made:
+                made[code] = ui_icons.icon(code, toks, side) if code else ui_icons.blank(side)
+            cell, word = self.table.item(i, 0), ic.word(tr, code)
+            cell.setIcon(made[code])
+            if word:
+                cell.setToolTip(NEWLINE.join(x for x in (cell.toolTip(), word) if x))
 
     def _sort_mark(self, kind):
         head, sort = self.table.horizontalHeader(), self.sort.get(kind)

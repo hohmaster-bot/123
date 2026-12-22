@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (QGridLayout, QHBoxLayout, QLabel, QMenu, QPushBut
 from wp.app import gear_data as gd
 from wp.ui import components as cp
 from wp.ui import gear_logic as gl
+from wp.ui import icons as ui_icons
 from wp.ui import slot_icons as si
 from wp.ui.tab_gear import GearPage, gl_view
 
@@ -200,16 +201,19 @@ class DollPage(GearPage):
 
     # ------------------------------------------------------------ menus
     def _menu(self, rows):
-        """rows: (text, action or None = a caption, or (text, rows) = a submenu); kept for the tests (self.menu)."""
+        """rows: (text, action or None = a caption, or (text, rows) = a submenu[, a picture]); kept for the tests
+        (self.menu)."""
         menu = QMenu(self)
         self.choices = {}
 
         def fill(m, part):
-            for text, do in part:
+            for text, do, *picture in part:
                 if isinstance(do, (list, tuple)):
                     fill(m.addMenu(text), do)
                     continue
                 a = m.addAction(text)
+                if picture:
+                    a.setIcon(picture[0])
                 a.setEnabled(do is not None)
                 if do is not None:
                     a.triggered.connect(lambda _=False, run=do: run())
@@ -222,8 +226,11 @@ class DollPage(GearPage):
         return menu
 
     def _put_rows(self, entry, items):
-        return [(gl.name_text(it), lambda iid=it.iid: self.run("equip_to_slot", iid=iid, slot=entry, swap=True))
-                for it in items]
+        s = self.session
+        gear, colors = s.view("items")["gear"], self.colors(s)
+        toks, side = ui_icons.tokens(self.block.win, s)
+        return [(gl.name_text(it), lambda iid=it.iid: self.run("equip_to_slot", iid=iid, slot=entry, swap=True),
+                 ui_icons.item_icon(s, it, gear, toks, side, colors["text"])) for it in items]
 
     def click(self, entry):
         tr, s = self._tr, self.session

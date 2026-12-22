@@ -3,6 +3,8 @@ iteration of attacks."""
 PA = ("ui/test_p79ba.py",)
 PB = ("ui/test_p79bb.py",)
 PC = ("ui/test_p79bc.py",)
+PD = ("ui/test_p79bd.py",)
+IC, QS = "wp/app/icons.py", "wp/theme/qss.py"
 AV, AKD, CR = "wp/model/attack_view.py", "wp/model/attack_kind.py", "wp/app/create.py"
 TC, AC = "wp/commands/catalog_take_cmds.py", "wp/commands/active_cmds.py"
 GS, MV = "wp/model/group_sources.py", "wp/model/maneuver_view.py"
@@ -41,4 +43,15 @@ ENTRIES = [
          suites=PC, rule="C: not enough = the warning colour and how much"),
     dict(id="p79b-price-short", file=PU, old="        return price_of(ch, pid, p), e", new="        return None, e",
          suites=PC, rule="C: the price is said when there is not enough training"),
+    # ------------------------------------------------------------ D: the small pictures
+    dict(id="p79b-group-icon", file=IC, old="if found and found.get(\"icon\"):", new="if False:",
+         suites=PD, rule="D: without an own picture the one of the weapon group"),
+    dict(id="p79b-squares", file=IC, old="\"heavy\": \"medium\", \"tower\": \"heavy\"", new="\"heavy\": \"light\", \"tower\": \"heavy\"",
+         suites=PD, rule="D: a heavy shield is yellow"),
+    dict(id="p79b-uses", file=IC, old="return \"%d/%d\" % (u.charges_current, u.charges_max) if u and u.charges_max else \"\"",
+         new="return \"\"", suites=PD, rule="D: a base buff that is used says its uses"),
+    dict(id="p79b-icon-size", file=QS, old="float(toks[\"font_body\"]) * shell[\"icon_px\"] / shell[\"icon_text_px\"]",
+         new="float(shell[\"icon_px\"])", suites=PD, rule="D: the picture grows with the text"),
+    dict(id="p79b-chooser", file="wp/ui/form_dialog.py", old="                self._pictures(w)", new="                pass",
+         suites=PD, rule="D: the forms choose the picture by its look"),
 ]

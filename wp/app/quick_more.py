@@ -4,6 +4,7 @@ share them: one kind, one press). Qt-free; what a press does: wp/ui/quick_run.py
 page = a page of Lite (in the full window: its tab); attack = a row of the attack list (id = the attack record); maneuver =
 a maneuver of the sheet (the program has no "use" for one: a press shows its numbers, nothing is spent); stance = a feat that
 is a stance (a press chooses it, one more press drops it)."""
+from wp.app import icons as ic
 from wp.app import attack_rows as ar
 from wp.app import lite_data as ld
 from wp.app import quick_cells as qc
@@ -87,7 +88,8 @@ def _attack(session, tr, cell):
         return None
     why = "" if r["available"] else tr("attack.missing", items=", ".join(r["missing"]) or "?")
     hit = num.signed(r["to_hit"])
-    return qc.State(attack_name(tr, r), hit, bool(why), why=why, text=tr("quick.attack_line", hit=hit, damage=damage_short(r)))
+    return qc.State(attack_name(tr, r), hit, bool(why), why=why, text=tr("quick.attack_line", hit=hit, damage=damage_short(r)),
+                    mark=ic.attack(session, r))
 
 
 def maneuver_lines(tr, r):

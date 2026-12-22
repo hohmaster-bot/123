@@ -13,6 +13,7 @@
  "item_fields_note": "package 78 (sharing items): every field of an item that is not the state of one character; added to the kinds of item_kinds that do not list it themselves, except the names they skip (the card of armor says the same under its own names)",
  "item_fields": [
   {"name": "attack_stat", "type": "str"},
+  {"name": "icon", "type": "str"},
   {"name": "damage_stat", "type": "str_or_null"},
   {"name": "damage_mult", "type": "any"},
   {"name": "hands", "type": "int", "allowed": [0, 1, 2]},
@@ -216,6 +217,7 @@
    {"name": "needs_flight", "type": "bool"}
   ],
   "weapon_groups": [
+  {"name": "icon", "type": "str"},
    {"name": "style", "type": "bool"},
    {"name": "granted_maneuvers", "type": "list"},
    {"name": "stances", "type": "list"},

@@ -16,6 +16,7 @@ import os
 import re
 from typing import NamedTuple, Optional
 
+from wp.app import icons as ic
 from wp.app import number_tips as nt
 from wp.app import spell_data as sd
 from wp.app import spell_self
@@ -249,6 +250,7 @@ class State(NamedTuple):
     icon: str = ""                     # a line picture: the path data
     slot: str = ""                     # an item: the line picture of its slot type
     gone: bool = False                 # the open character has no such thing
+    mark: str = ""                     # package 79b: a small picture code (wp/app/icons.py), before `slot`
 
 
 def short(name):
@@ -383,7 +385,8 @@ def _item(session, tr, lang, cell):
         if it.quantity <= 0:
             dim, why = True, tr("quick.none_left")
     on = bool(it.activated or it.equipped or it.in_hands)
-    return State(it.name, count, dim, on, why, it.text, gd.picture(session, it.iid), slot=gd.icon_kind(it, gear))
+    return State(it.name, count, dim, on, why, it.text, gd.picture(session, it.iid), slot=gd.icon_kind(it, gear),
+                 mark=ic.item(session, it, gear))
 
 
 def _number(session, tr, lang, cell):

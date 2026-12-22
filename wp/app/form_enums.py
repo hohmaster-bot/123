@@ -59,6 +59,9 @@ def of(session, name):
         return _change_targets(session)
     if name == "mastery_levels":            # package 79 (Q523): 0 = not needed, then the names of the levels
         return tuple(str(n) for n in range(int(wpn.MAX_LEVEL) + 1))
+    if name == "weapon_icons":              # package 79b: "" = the picture of the weapon group
+        from wp.app import icons as ic
+        return ("",) + ic.names()
     if name == "aftermaths":
         return ("",) + tuple(i for i, _n in aftermaths(session))
     if name == "pack_entries":

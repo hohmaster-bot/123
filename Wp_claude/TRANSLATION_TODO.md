@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3179)
+## Лишние ключи (нигде не нужны) (3209)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -27,6 +27,7 @@
 - `about.build`
 - `about.made_with`
 - `about.no_text`
+- `about.tab.cc_by`
 - `about.tab.data`
 - `about.tab.gpl`
 - `about.tab.lgpl`
@@ -344,6 +345,34 @@
 - `choice.event.manual`
 - `choice.event.short_rest`
 - `choice.event.zero_initiative`
+- `choice.icon.arrows`
+- `choice.icon.axe`
+- `choice.icon.battleaxe`
+- `choice.icon.bolts`
+- `choice.icon.bow`
+- `choice.icon.claws`
+- `choice.icon.club`
+- `choice.icon.crossbow`
+- `choice.icon.dagger`
+- `choice.icon.fangs`
+- `choice.icon.fist`
+- `choice.icon.flail`
+- `choice.icon.greatsword`
+- `choice.icon.hammer`
+- `choice.icon.mace`
+- `choice.icon.none`
+- `choice.icon.pistol`
+- `choice.icon.polearm`
+- `choice.icon.rifle`
+- `choice.icon.scythe`
+- `choice.icon.sling`
+- `choice.icon.spear`
+- `choice.icon.staff`
+- `choice.icon.sword`
+- `choice.icon.tail`
+- `choice.icon.thrown`
+- `choice.icon.weapon`
+- `choice.icon.whip`
 - `choice.kind.`
 - `choice.kind.ammo`
 - `choice.kind.armor`
@@ -530,6 +559,7 @@
 - `contrast.tier`
 - `contrast.tube`
 - `contrast.warning_text`
+- `contrast.weight_mark`
 - `counter.attention`
 - `counter.load`
 - `counter.morale`

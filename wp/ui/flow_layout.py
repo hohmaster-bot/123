@@ -179,6 +179,9 @@ class _Filler(QObject):
         fm, side = self.table.fontMetrics(), self.table.verticalHeader()
         room = width - (self.base[0] - max([fm.horizontalAdvance(x) for _r, x in self.texts()], default=0))
         for r, x in self.texts():
+            if self.table.columnSpan(r, 0) > 1:      # package 79b: a header row over the whole width has one line
+                side.resizeSection(r, fm.height() + ROW_AIR)
+                continue
             need = fm.boundingRect(QRect(0, 0, room, room), Qt.TextWordWrap, x).height() + ROW_AIR
             if side.sectionSize(r) < need:
                 side.resizeSection(r, need)
@@ -207,6 +210,11 @@ class _Filler(QObject):
             self.table.resizeRowsToContents()
             self.wrap_first(sizes[0])
             _fit_cell_widgets(self.table)
+            self.table.wrapped = True
+        elif getattr(self.table, "wrapped", False):   # package 79b: widened again: the rows fall back to their height
+            self.table.resizeRowsToContents()
+            _fit_cell_widgets(self.table)
+            self.table.wrapped = False
         self.busy = False
 
 

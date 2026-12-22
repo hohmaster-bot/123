@@ -6,12 +6,14 @@ line checked by the form model (int with limits, formula, list of texts, data).
 Save runs the commands of the changed fields (forms.apply: journal, undo); an invalid field is never saved: its
 message is shown under the form and the dialog stays open. Opened only in the editor mode (owner decision 2).
 """
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
                                QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
 
 from wp.app import change_text, form_enums, form_words, forms
 from wp.app import status_end as se
 from wp.i18n import i18n
+from wp.ui import icons as ui_icons
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.dialog_size import SizedDialog
@@ -115,6 +117,8 @@ class FormDialog(SizedDialog, QDialog):
             for c in f.choices or ():
                 shown = self.texts.get(f.key, {}).get(c) or self.word(self.form, f.key, c)
                 w.addItem(shown or "-", c)       # package 50 (GP61): a choice by its locale text when it has one
+            if f.key == "icon":
+                self._pictures(w)
             i = w.findData(text)
             if i < 0 and text:
                 w.addItem(text, text)
@@ -126,6 +130,17 @@ class FormDialog(SizedDialog, QDialog):
         else:
             w = QLineEdit(text)
         return w
+
+    def _pictures(self, box):
+        """Package 79b: the weapon picture is chosen by its look."""
+        toks, side = ui_icons.tokens(self.win)
+        box.setIconSize(ui_icons.size(side))
+        for i in range(box.count()):
+            name = box.itemData(i)
+            if name:
+                box.setItemIcon(i, QIcon(ui_icons.weapon_pixmap(name, toks["text"], side)))
+            else:
+                box.setItemText(i, self.win.tr("choice.icon.none"))
 
     def word(self, form, key, value):
         """A choice in words, never an id of the program (package 77)."""

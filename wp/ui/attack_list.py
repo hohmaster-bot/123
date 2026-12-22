@@ -11,12 +11,14 @@ dice (DESIGN.md 2). An attack that is not available (its weapon not in the hands
 from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import attack_rows as ar
+from wp.app import icons as ic
 from wp.app import quick_more as qm
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.form_dialog import open_form
+from wp.ui import icons as ui_icons
 
 NL = "\n"
 FIXED = {"bab": "attack.line.bab", "size": "attack.line.size", "qualification": "attack.line.qualification",
@@ -166,6 +168,10 @@ class AttackList(QWidget):
         b = QPushButton(tr("attack.button", name=attack_name(tr, r), hit=signed(r["to_hit"])))
         b.setObjectName("small")
         b.clicked.connect(lambda _=False, rid=r["id"]: self.block.run("use_attack", rid=rid))
+        session = self.block.session                      # package 79b D: the picture of the weapon
+        toks, side = ui_icons.tokens(self.block.win, session)
+        b.setIcon(ui_icons.icon(ic.attack(session, r), toks, side))
+        b.setIconSize(ui_icons.size(side))
         b.setEnabled(r["available"])
         b.setToolTip(hit_tip(tr, r))
         dmg = QLabel(damage_text(tr, r))

@@ -94,8 +94,8 @@ S.case("t-dim", "owner 16: background_dim 0 -> alpha 0; 50 -> 127.5 rounds half 
 S.case("t-readable", "owner 16: 'keep numbers readable' puts the token background_overlay behind the blocks; off = none",
        (True, ""))(lambda: ("QFrame#block" in tl.background_qss(themes.shipped().find("dark"), True),
                             tl.background_qss(themes.shipped().find("dark"), False)))
-S.case("t-tokens", "owner 16: every colour of the screen is a token: the editor lists all 81 schema colours (package 67: + 8, package 72: + 15 status kinds); the "
-       "shipped themes are not editable", (81, False, True))(
+S.case("t-tokens", "owner 16: every colour of the screen is a token: the editor lists all 84 schema colours (package 67: + 8, package 72: + 15 status kinds, package 79b: + 3 weight squares); the "
+       "shipped themes are not editable", (84, False, True))(
     lambda: (len(tl.color_tokens()), tl.editable("dark", themes.shipped_ids()), tl.editable("my", themes.shipped_ids())))
 
 if __name__ == "__main__":
