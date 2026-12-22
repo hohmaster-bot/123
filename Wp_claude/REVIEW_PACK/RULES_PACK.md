@@ -302,7 +302,9 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
 
 #### Attack tag and iteration [OWNER]
 - Options spent in own turn may carry tag "attack" (player sets tags himself, spells needing attack roll too).
-- 2nd tagged option: -5, 3rd: -10. Paired (two-weapon) attacks: penalty applies to both.
+- [OWNER 2026-12-22, package 79b: "-20 is the last"] The attacks of one round take +0, -5, -10, -20 (not -15); the
+  fifth and every later one -20 too. As data: the step times the factor 0, 1, 2, 4 of the attack's number, the last
+  factor stays (constant attack.iterative_factors). Paired (two-weapon) attacks: the penalty applies to both.
 - Abilities without the tag take no iterative penalty.
 - [OWNER, package 22 A5] A paired (two-weapon) combination is ONE action and ONE use: the iterative counter +1 per
   combination (not +2); the TWF table penalties stay. Test: a combination, then a normal attack -> -5, not -10.
@@ -311,9 +313,17 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
   player: Character.iterative_count = attacks already used in this round's series. use_attack(rid) (the "attack"
   button) adds 1; the zero-initiative tick (new round) and end_combat set it to 0; set_iterative_count(n) sets it by
   hand. Step: rules_settings.iterative_step (default -5, data) or the record's own iterative_step; effects
-  "iterative_penalty" make each step smaller (a step never goes above 0). Penalty of the next attack = count * step.
-  A status with ignores_iterative: no penalty. Effect.when_iterative is stored only (no formula yet).
-  Tests: 3 attacks 0 / -5 / -10; reduction 2 -> 0 / -3 / -6; reset by the tick; manual set 2 -> -10; record step -3.
+  "iterative_penalty" make each step smaller (a step never goes above 0). Penalty of the next attack = step * factor of
+  its number (above). A status with ignores_iterative: no penalty. Effect.when_iterative is stored only (no formula yet).
+  Tests: five attacks 0 / -5 / -10 / -20 / -20; reduction 2 -> 0 / -3 / -6 / -12; record step -3 -> 0 / -3 / -6 / -12;
+  reset by the tick; manual set 2 -> -10.
+- [OWNER, package 79b] The number of the next attack can be set by hand: four buttons beside the attack list (the
+  penalties of the rule, the present one lit). In combat it moves by itself after each attack.
+- [OWNER, package 79b] Copying: in combat copying an attack IS the attack (the text with the penalty of now, then the
+  count goes on); out of combat copying counts nothing. A refused attack copies nothing. The program rolls no dice.
+- [OWNER, package 79b] Free attack ("on a press on a reaction one can choose a free attack, then it takes no iterative
+  penalty"): one reaction is spent, no iterative penalty, the count does not change; one weapon. Not qualified with the
+  weapon = no free attacks (weapons.md). No reaction left = refused.
 
 #### Crit [OWNER]
 - Notation 19+ / 20+ = threat range, x2. "x2/x3/x4" alone = crit on 20.
@@ -407,6 +417,13 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
   description and plays the rest by hand. The extra dict and the tags are the only stubs. Not built on purpose:
   automatic spending of actions / balance / spirit, stance restrictions, custom counters (like "Spark"), target
   conditions, start-of-round triggers, weapon property overrides.
+- A style or an own weapon group made in the program [OWNER, package 79b: "a style with grades IS a weapon group"]:
+  an entry of weapon_groups, a style only carries the word "style". Trained like any group: the same prices, levels and
+  bonuses, nothing new in the numbers. The entry can carry maneuvers (each with the level from which it works; name,
+  text, to hit, damage, actions, balance, spirit, reactions, effects), stances (as stance feats) and resources (pools).
+  The group on the sheet brings them: a maneuver fits the weapons of the group (and an unarmed strike if so marked),
+  below its level it is unavailable ("needs: <level>"); the group taken off = they go. They are edited in the group,
+  not one by one on the sheet (the favorite mark and notes stay the player's). Costs stay a record, as above.
 - Attack list [OWNER, package 10, closes Q37]: shows what is in the hands plus unarmed combat (all_attacks); the full
   list with unavailable records greyed out stays available (all_records). A "what is worn" tab with item pictures is
   an idea only (ROADMAP).
@@ -519,8 +536,8 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
 #### Reactions [OWNER, package 22 A2]
 - Reactions are a resource with the fixed id "reactions": max = the bought reactions (start 1; +1 for 200 * the new
   number, training.md) + effects "reactions"; current = what is left this round.
-- spend_reaction(n) (free attacks of opportunity, readied attacks: the player presses; refused at 0, reason
-  not_enough_reactions); restore_reactions (manual, edit level). The zero-initiative tick (a new round) and the end of
+- spend_reaction(n) (readied attacks and others: the player presses; refused at 0, reason not_enough_reactions);
+  free_attack(record) = a free attack on one reaction (above, "Attack tag and iteration"); restore_reactions (manual, edit level). The zero-initiative tick (a new round) and the end of
   combat bring them back to max.
 - Attack records, maneuvers and feats may carry cost_reactions: an attack record spends them in use_attack (refused
   when not enough); a maneuver is shown unavailable (reason not_enough_reactions); a feat keeps it as a record.
@@ -3453,6 +3470,7 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 | "The UI is not built yet" (AC ladder) | built |
 | weight in litres or "L" | балк, «б» (gear.md "Weight", package 72); the numbers are the same |
 | making a known language native: no command | the command exists (make_language_native) |
+| [package 16] the iterative penalty is count x step: the fourth attack -15 | +0, -5, -10, -20 and -20 for every later one (owner 2026-12-22; combat.md "Attack tag and iteration") |
 | [package 77] a weapon without a record uses its first weapon group | the way with the highest level; the player chooses it in the item (combat.md "Attack records") |
 
 ## Appendix: ac_zones.md (DRAFT, not built; review optional)
@@ -3677,6 +3695,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | attack.default_crit_mult | 2 |  | crit multiplier without a weapon card |
 | attack.grip_factor | {"one": [1, 1], "off": [1, 2], "two": [3, 2]} | fraction | Str to damage by grip (numerator, denominator) |
 | attack.crit_hint | {"2": "+0", "3": "+4", "4": "+8"} | text | house-rule crit confirmation hint by multiplier (tooltip only) |
+| attack.iterative_factors | [0, 1, 2, 4] | steps | the iterative penalty of the attacks of a round in steps: the last one stays for every later attack (owner 2026-12-22) |
 | attack.max_primary | 2 | records | primary attack records at most |
 | cmd.base | 10 | CMD | CMD = base + BAB + Str + Dex + size |
 | narrative.drive_max | 5 | level | highest drive level |

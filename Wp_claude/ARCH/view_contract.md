@@ -61,6 +61,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `restore_charges(owner_kind='item', owner_id='')`
   - `set_charges(owner_kind='item', owner_id='', value=0)` reasons: charges_must_0
+  - `set_group_grants(wid='', entry=None)` reasons: bad_entry
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
@@ -163,6 +164,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `restore_reactions()`
   - `return_action(n=1)`
   - `return_reaction(n=1)` reasons: nothing_spent
+  - `set_group_grants(wid='', entry=None)` reasons: bad_entry
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
@@ -255,6 +257,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `remove_status(sid='')` reasons: status_not_active
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `restore_pool(pid='')` reasons: restoring_blocked
+  - `set_group_grants(wid='', entry=None)` reasons: bad_entry
   - `set_ignore_bag_weight(value=True)`
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
@@ -401,6 +404,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `restore_charges(owner_kind='item', owner_id='')`
   - `set_charges(owner_kind='item', owner_id='', value=0)` reasons: charges_must_0
   - `set_condition_tag(target='item', oid='', tag='none')` reasons: not_found, tag_must_one, target_must_item_status
+  - `set_group_grants(wid='', entry=None)` reasons: bad_entry
   - `set_ignore_bag_weight(value=True)`
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
@@ -523,6 +527,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_drive_principle(did='', text='')`
   - `set_drive_quest(did='', quest=None, state=None, comfort_received=None)`
   - `set_favorite(kind='', oid='', on=True)` reasons: not_allowed
+  - `set_group_grants(wid='', entry=None)` reasons: bad_entry
   - `set_held_kept(collection='', oid='', kept=True)` reasons: not_found, unknown_collection
   - `set_hp_roll(level=1, value=1)` reasons: hit_die_hp_must, no_hit_die_roll
   - `set_ignore_bag_weight(value=True)`
@@ -762,6 +767,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `restore_reroll(ref='')`
   - `return_action(n=1)`
   - `return_reaction(n=1)` reasons: nothing_spent
+  - `set_group_grants(wid='', entry=None)` reasons: bad_entry
   - `set_hp_roll(level=1, value=1)` reasons: hit_die_hp_must, no_hit_die_roll
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
@@ -911,6 +917,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_attack_source(kind='', source='')` reasons: no_attack_record, not_allowed
   - `set_base_speed(feet=None)` reasons: speed_cannot_negative
   - `set_charges(owner_kind='item', owner_id='', value=0)` reasons: charges_must_0
+  - `set_group_grants(wid='', entry=None)` reasons: bad_entry
   - `set_hp_roll(level=1, value=1)` reasons: hit_die_hp_must, no_hit_die_roll
   - `set_ignore_bag_weight(value=True)`
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
@@ -1131,6 +1138,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `remove_ot_comfort(n=1)` reasons: no_ot_remove, not_enough_comfort_have, spend_least_1_comfort
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `set_drive_level(did='', level=0)`
+  - `set_group_grants(wid='', entry=None)` reasons: bad_entry
   - `set_hp_roll(level=1, value=1)` reasons: hit_die_hp_must, no_hit_die_roll
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot

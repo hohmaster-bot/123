@@ -849,6 +849,18 @@
    "doll",
    "log"
   ],
+  "set_group_grants": [
+   "resources",
+   "sheet",
+   "attacks",
+   "defense",
+   "combat",
+   "training",
+   "trainings",
+   "items",
+   "doll",
+   "log"
+  ],
   "set_twf": [
    "attacks",
    "log"

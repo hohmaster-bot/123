@@ -20,6 +20,7 @@ from wp.app import form_words
 from wp.model import attack_kind as akd
 from wp.model import attack_view as av
 from wp.model import damage_parts as dp
+from wp.model import iterative as itv
 from wp.model import maneuver_view as mv
 from wp.model import mastery as mst
 from wp.model import natural
@@ -118,6 +119,15 @@ def maneuver_row(ch, m):
             "reasons": tuple(m.reasons), "cost": tuple(m.cost),
             "weapons": tuple((_name(ch, w.item), int(w.to_hit), int(w.damage), int(w.cmb)) for w in m.weapons),
             "rows": tuple(attack_row(ch, w.view) for w in m.weapons if w.view is not None)}    # the copied roll
+
+
+def series(session):
+    """The numbers of the four buttons beside the attacks and which one the next attack takes: ((0, -5, ..), 1)."""
+    ch = session.character
+    from wp.rules_data import rules as rd
+    with rd.using(ch):
+        values = itv.choices(ch)
+    return values, min(ch.iterative_count, len(values) - 1)
 
 
 def free_row(session, rid):

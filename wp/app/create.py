@@ -6,6 +6,8 @@ typed; "take" adds it to the sheet at once with the ordinary command (catalog_ad
 """
 from wp.app import forms, ui_data
 from wp.catalog import store as cs
+from wp.core import weapons as wpn
+from wp.model import ids
 
 VIEWS, CHOOSER = forms.DEF["views"], forms.DEF["chooser"]
 SPECIAL = "@"                              # a field "@name" is a widget of its own (wp/ui/create_boxes.py)
@@ -18,6 +20,8 @@ ANY_OF_KIND = ("ability", "feat", "buff", "debuff", "poison")     # every entry 
 BY_KIND = {"race_abilities": "race_ability", "class_abilities": "class_ability", "classes": "class", "skills": "skill",
            "trainings": "training", "summon_templates": "summon", "weapons": "weapon", "spells": "spell"}
 BASE_KIND_OF_ITEMS = "base"
+GROUP_LEVELS = wpn.MAX_LEVEL               # the levels a weapon group or a style is trained in
+pool_slug = ids.slug                       # the id of an own resource made in a form
 
 
 def view_of(kind, entry):

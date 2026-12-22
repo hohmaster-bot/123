@@ -56,7 +56,8 @@
 | В вещмешок | `to_bag` | переложить |
 | Добавить расходник | `new_item` | та же короткая форма, место уже «Разгрузка» |
 
-Общие кнопки: `use` `minus` `plus` `set_charges` `card` `own_edit` `effects` `drop` `edit_record` `remove_taken`.
+Общие кнопки: `use` `minus` `plus` `set_charges` `card` `own_edit` `effects` `copy_code` `drop` `edit_record`
+`remove_taken`.
 
 ## Вкладка «Кукла»
 
@@ -82,7 +83,7 @@
 | Забрать в вещмешок | `take` | только у того, что просто лежит |
 | Новый предмет базы | `new_base_item` | спрашивает название, потом форма |
 
-Общие кнопки: `use` `minus` `plus` `set_charges` `activate` `durability` `card` `own_edit` `effects` `drop`
+Общие кнопки: `use` `minus` `plus` `set_charges` `activate` `durability` `card` `own_edit` `effects` `copy_code` `drop`
 `edit_record` `remove_taken`.
 
 ## Что умеет программа, но кнопки нет

@@ -4,9 +4,9 @@ ordinary table "pools". Every box gives value() -> {catalog entry field: rows}."
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPlainTextEdit,
                                QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
+from wp.app import create as cr
 from wp.app import effect_editor as ee
 from wp.app import effect_text as et
-from wp.core import weapons as wpn
 from wp.ui import components as cp
 from wp.ui import create_boxes as cb
 from wp.ui.dialogs import _Base
@@ -72,7 +72,7 @@ class ManeuverForm(StanceForm):
     def more(self, tr):
         self.level = QComboBox()
         self.level.addItem(tr("create.maneuver.at_once"), 0)
-        for n in range(1, wpn.MAX_LEVEL + 1):
+        for n in range(1, cr.GROUP_LEVELS + 1):
             self.level.addItem(tr("mastery.level.%d" % n), n)
         self.level.setCurrentIndex(max(0, self.level.findData(int(self.row.get("level", FIRST_LEVEL)))))
         self.form.addRow(tr("create.maneuver.level"), self.level)

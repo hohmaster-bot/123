@@ -14,8 +14,6 @@ from wp.app import attack_rows as ar
 from wp.app.attack_words import FIXED, line_label
 from wp.app import icons as ic
 from wp.app import quick_more as qm
-from wp.model import iterative as itv
-from wp.rules_data import rules as rd
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
@@ -165,10 +163,7 @@ class AttackList(QWidget):
         self.series_buttons = []
         if not self.rows or session is None or session.character is None:
             return
-        ch = session.character
-        with rd.using(ch):
-            values = itv.choices(ch)
-        now = min(ch.iterative_count, len(values) - 1)
+        values, now = ar.series(session)
         for i, value in enumerate(values):
             b = cp.kind(QPushButton(signed(value) if value else "+0"), "segment")
             b.setCheckable(True)

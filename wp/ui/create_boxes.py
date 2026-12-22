@@ -5,10 +5,10 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QComboBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QPushButton, QSpinBox,
                                QToolButton, QVBoxLayout, QWidget)
 
+from wp.app import create as cr
 from wp.app import effect_editor as ee
 from wp.app import effect_text as et
 from wp.app import gear_data as gd
-from wp.model import ids
 from wp.ui import components as cp
 from wp.ui.flow_layout import FlowLayout
 
@@ -201,7 +201,7 @@ class CostBox(QWidget):
             if not name:
                 cost = None
             else:
-                slug = self.old.get("pool") if had == NEW else ids.slug(name)
+                slug = self.old.get("pool") if had == NEW else cr.pool_slug(name)
                 cost["pool"] = slug
                 text = self.maximum.text().strip()
                 kept.append({"id": slug, "name": name, "max": int(text) if text.isdigit() else text or 0,
