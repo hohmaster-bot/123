@@ -79,7 +79,9 @@ ENTRIES = [
          new="    here = []", suites=V, rule="a status of the sheet may be the one that starts after another"),
     dict(id="p73b-names", file="wp/ui/form_dialog.py", old='{"resource": change_text.names(tr, ch), ', new='{"resource": {}, ', suites=V,
          rule="the lists name the counters in the language of the player"),
-    dict(id="p73b-catalog", file="wp/catalog/convert.py", old='on_use=one_shots(entry.get("on_use")),', new="", suites=B,
+    dict(id="p73b-catalog", file='wp/catalog/item_fields.py',
+         old='"on_use": one_shots, ',
+         new='"on_use": lambda v: (), ', suites=B,
          rule="a consumable of the catalog brings its one-time part"),
     # ------------------------------------------------------------ C: the parts of the weapon damage
     dict(id="p73c-card", file=DP, old="    return tuple(of_card(ch, item) + of_natural(ch, item) + of_effects(ch, item, ids))", new="    return tuple(of_effects(ch, item, ids))",
@@ -104,6 +106,8 @@ ENTRIES = [
     dict(id="p73c-line", file="wp/ui/attack_list.py", old="types_text(tr, r[\"types\"]) + parts_text(tr, r[\"parts\"])", new="types_text(tr, r[\"types\"])",
          suites=V, rule="the attack shows the whole line of the damage"),
     dict(id="p73c-hover", file="wp/ui/attack_list.py", old="for x in parts_tip(tr, r)", new="for x in ()", suites=V, rule="the hover names the source of every part"),
-    dict(id="p73c-catalog", file="wp/catalog/convert.py", old='damage_parts=damage_parts(entry.get("damage_parts")),', new="", suites=C,
+    dict(id="p73c-catalog", file='wp/catalog/item_fields.py',
+         old='"damage_parts": damage_parts,',
+         new='"damage_parts": lambda v: (),', suites=C,
          rule="the parts come with a catalog item"),
 ]

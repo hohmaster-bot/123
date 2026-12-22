@@ -86,10 +86,8 @@ ENTRIES += [
     dict(id="p39-buy-needs", file=TK, old="    if check and need and not any(f.fid == need for f in ch.feats):",
          new="    if False:", suites=M3, rule="decision 5: Buy checks the conditions (needs)"),
     dict(id="p39-add-free", file=TK,
-         old="    new = taken(ch, kind, e, grants, sub, levels=levels)\n    return commit(new, \"catalog_add\"",
-         new="    new = taken(ch, kind, e, grants, sub, check=True, levels=levels)\n"
-             "    new = replace(new, training=new.training - 1)\n"
-             "    return commit(new, \"catalog_add\"", suites=M3, rule="decision 5: Add is free, no conditions"),
+         old='    new = taken(ch, kind, e, grants, sub, levels=levels, parents=parents, statuses=statuses)\n    return commit(new, "catalog_add"',
+         new='    new = taken(ch, kind, e, grants, sub, check=True, levels=levels, parents=parents, statuses=statuses)\n    new = replace(new, training=new.training - 1)\n    return commit(new, "catalog_add"', suites=M3, rule="decision 5: Add is free, no conditions"),
     dict(id="p39-add-journal", file=TK, old='{"kind": kind, "id": e["id"], "added": FREE}, **_warned',
          new='{"kind": kind, "id": e["id"]}, **_warned', suites=M3, rule="decision 5: the journal says added free"),
     dict(id="p39-train-lock", file=TK, old="        if not ok:\n            raise CommandError(\"the training",

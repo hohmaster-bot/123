@@ -18,9 +18,9 @@ ENTRIES = [
     dict(id="p43-levels-user", file=WC,
          old='    levels.update(dict(layers.user.meta if layers.user is not None else {}).get("qualification_levels", {}))\n',
          new="", suites=M3, rule="Q135: the user file's qualification levels count on top of the shipped table"),
-    dict(id="p43-levels-take", file="wp/commands/catalog_take_cmds.py",
+    dict(id="p43-levels-take", file='wp/catalog/convert.py',
          old='    return wcat.qualification_levels(cs.Layers(cs.load_shipped("weapons"), None))\n',
-         new="    return {}\n", suites=M3, rule="catalog_add reads the same qualification table"),
+         new='    return {}\n', suites=M3, rule="catalog_add reads the same qualification table"),
     # ------------------------------------------------------------ P4 qualification abilities (owner decision 3)
     dict(id="p43-qual-worn", file=IT, old="    return worn(it) and qualification_level(it) >= a.level\n",
          new="    return qualification_level(it) >= a.level\n", suites=M4,

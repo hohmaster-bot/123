@@ -244,6 +244,45 @@ def _():
     return counts, sum(1 for x in two.character.statuses if x.name == "Saw rage")
 
 
+@S.case("renumbered", "package 78 C2: the player already has another group with the same id: the incoming one gets "
+        "a new id and the item points at it", (True, 2))
+def _():
+    one, group, _p = maker()
+    two = session()
+    taken = add(two, "weapon_groups", name="Saws", scale=1, difficulty=3)
+    assert taken == group, "the same id on both sides"
+    _s, got = pasted(sharing.item_code(one, "saw"), two)
+    assert got.ok, (got.reason, got.params)
+    new = next(e for e in own(two, "weapons"))["groups"]
+    return new != (taken,) and new[0] in [e["id"] for e in own(two, "weapon_groups")], sum(
+        1 for e in own(two, "weapon_groups") if e["name"] == "Saws")
+
+
+@S.case("renumbered-reuse", "package 78 C2: the parent got a new id on the first paste; pasted again, the group is still "
+        "recognised (its links compare after the renumbering)", (True, 1, 2))
+def _():
+    one, _g, parent = maker()
+    name = next(e for e in own(one, "weapon_groups") if e["id"] == parent)["name"]
+    two = session()
+    assert add(two, "weapon_groups", name=name, scale=1, difficulty=3) == parent, "the same id on both sides"
+    code = sharing.item_code(one, "saw")
+    _s, first = pasted(code, two)
+    _s, second = pasted(code, two)
+    assert first.ok and second.ok, (first.reason, second.reason)
+    names = [e["name"] for e in own(two, "weapon_groups")]
+    return first.ok, names.count("Saws"), names.count(name)
+
+
+@S.case("tail-cut", "package 78 C5: a code without its last signs is refused although its data reads in full",
+        ("catalog_error", True))
+def _():
+    s = session()
+    s.new("taker")
+    good = cs.export_entry("items", {"name": "Rope", "text": "long " * 40})
+    r = cf.import_code(s, good[:-4])
+    return r.reason, nothing_written(s)
+
+
 @S.case("loop", "package 78 C2: two statuses that end into each other travel once each and point at each other", (True, 2))
 def _():
     one = session()

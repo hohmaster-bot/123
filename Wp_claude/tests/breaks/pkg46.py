@@ -69,7 +69,7 @@ ENTRIES += [
          new="", suites=M2, rule="P4: the module list Classic, Godbound, Ranniag (data)"),
     dict(id="p46-form-module", file="wp/app/data/forms.json", old='  "catalog.module": "code:modules",\n', new="",
          suites=M2, rule="P4: the entry forms choose the module from the list"),
-    dict(id="p46-schema-common", file="wp/catalog/schema.py",
-         old='    return {k: tuple(c for c in common if c["name"] not in {f["name"] for f in v}) + tuple(v)\n',
-         new="    return {k: common + tuple(v)\n", suites=M2, rule="P4: module is a common field, once per form"),
+    dict(id="p46-schema-common", file='wp/catalog/schema.py',
+         old='        fields = tuple(c for c in common if c["name"] not in {f["name"] for f in own}) + tuple(own)\n',
+         new='        fields = common + tuple(own)\n', suites=M2, rule="P4: module is a common field, once per form"),
 ]

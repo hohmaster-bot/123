@@ -181,6 +181,30 @@ def _():
     return has("items", "saw"), has("items", "one"), has("items_use", "saw"), has("items_use", "one")
 
 
+@S.case("auto-second", "the second way is used when its level is higher: a group, then the named weapon",
+        ("axes", "named:saw", (0, 0)))
+def _():
+    ch = dispatch(with_saws(hero(saw())), "set_mastery", wid="axes", grades=6).state
+    first = mst.auto_way(ch, ch.item("saw"))
+    hits = [av.qualification(ch, rec.default_record(ch, ch.item("saw")), ch.item("saw"))]
+    ch = dispatch(ch, "set_mastery", wid="named:saw", grades=8, parents=[dict(SAWS), dict(GROUP3)]).state
+    hits.append(av.qualification(ch, rec.default_record(ch, ch.item("saw")), ch.item("saw")))
+    return first, mst.auto_way(ch, ch.item("saw")), tuple(hits)
+
+
+@S.case("parents-kept", "a new group brings its parent to the sheet; a level lowered drops the bonus picks it does not open",
+        (True, (5, 6), ()))
+def _():
+    ch = buy(hero(), SAWS, (GROUP3,)).state
+    came = mst.node(ch, "blades") is not None
+    ch = with_saws(hero(saw()), grades=7)
+    for slot, bonus in ((5, "attack_1"), (6, "crit_1")):
+        ch = dispatch(ch, "set_mastery_pick", wid="saws", slot=slot, bonus=bonus).state
+    had = tuple(p.slot for p in mst.node(ch, "saws").picks)
+    ch = dispatch(ch, "set_mastery", wid="saws", grades=0).state
+    return came, had, mst.node(ch, "saws").picks
+
+
 @S.case("picks", "level 7, attack +1, crit +1, parry +1: the attack of the group +1, crit one wider, parry +1", ((1, 1, 1), ""))
 def _():
     ch = with_saws(hero(saw(crit_range=19)), grades=7)

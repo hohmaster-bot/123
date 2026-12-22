@@ -81,8 +81,7 @@ ENTRIES = [
          old='else _skill_label(tr, label), value)',
          new='else label, value)',
          suites=("ui/test_p62b.py",), rule="D4: the skill choice by names, not ids"),
-    dict(id="p62-entry-code-import", file="wp/app/catalog_files.py",
-         old='    r = session.catalog_command(kind, "catalog_import_entry", code=code)',
-         new='    r = session.catalog_command(kind, "catalog_import_entry", code="")',
-         suites=("ui/test_p62b.py",), rule="gear.md item codes: the pasted code arrives as a user entry"),
+    dict(id="p62-entry-code-import", file='wp/app/sharing.py',
+         old='        kind, entry, linked = cs.import_bundle(str(text or ""))',
+         new='        kind, entry, linked = cs.import_bundle("")', suites=("ui/test_p62b.py",), rule="gear.md item codes: the pasted code arrives as a user entry"),
 ]

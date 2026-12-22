@@ -67,8 +67,9 @@ ENTRIES = [
     dict(id="p67-windows", file="wp/ui/look.py", old="    if system is None:\n        return own", new="    if True:\n        return own",
          suites=B, rule=ADD + "11: a Windows contrast theme is never overridden"),
     # ---------------------------------------------------------------- part C: the settings window
-    dict(id="p67-section-order", file=SET, old="    (\"lite\", ()), (KEYS, ()), (\"quick\", ()), (\"icons\", ()),",
-         new="    (\"quick\", ()), (KEYS, ()), (\"lite\", ()), (\"icons\", ()),", suites=B, rule="package 67 C: the order of the sections"),
+    dict(id="p67-section-order", file=SET,
+         old='    ("lite", ()), (KEYS, ()),\n',
+         new='    (KEYS, ()), ("lite", ()),\n', suites=B, rule="package 67 C: the order of the sections"),
     dict(id="p67-setting-lost", file=SET, old="\"autosave\", \"journal_mode\", \"quick_cells\"", new="\"autosave\", \"quick_cells\"",
          suites=B, rule="package 67 C: no setting is lost when the sections are made"),
     dict(id="p67-follow", file=SET, old="            return self.set(\"theme_follow_system\", True)", new="            return None",
@@ -78,8 +79,9 @@ ENTRIES = [
     dict(id="p67-flask-size", file="wp/app/bar_sizes.py", old="    sizes[group][axis] = int(value)\n", new="", suites=B,
          rule="package 67 C: the exact sizes of the flasks"),
     # ---------------------------------------------------------------- part D
-    dict(id="p67-armor-slot", file="wp/catalog/armor_catalog.py", old="    return Item(slot=ARMOR_SLOT, armor=row.ac_bonus,",
-         new="    return Item(armor=row.ac_bonus,", suites=D, rule="package 67 D2: the armor has its slot on the doll"),
+    dict(id="p67-armor-slot", file='wp/catalog/armor_catalog.py',
+         old='        it = Item(slot=ARMOR_SLOT, armor=row.ac_bonus,',
+         new='        it = Item(armor=row.ac_bonus,', suites=D, rule="package 67 D2: the armor has its slot on the doll"),
     dict(id="p67-unseen", file="wp/model/doll_layout.py",
          old="    return tuple(it.iid for it in ch.items if itm.on_doll(it) and it.iid not in shown)", new="    return ()",
          suites=D, rule="package 67 D2: a worn item the doll does not show is found"),

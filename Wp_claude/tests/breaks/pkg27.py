@@ -29,9 +29,9 @@ ENTRIES = [
          new="    if False:", suites=A, rule="F25: the image content must match its extension"),
     dict(id="p27-code-size", file="wp/catalog/store.py", old="cap + 1)\n        if len(raw) > cap or z.unconsumed_tail:",
          new="cap * 9)\n        if False:", suites=A, rule="F11: the unpacked size of a code is limited"),
-    dict(id="p27-code-shape", file="wp/catalog/store.py",
-         old="    if not isinstance(data, dict) or not isinstance(data.get(\"kind\"), str) or not isinstance(data.get(\"entry\"), dict):",
-         new="    if not isinstance(data, dict):", suites=A, rule="F11: a code holds {kind, entry}"),
+    dict(id="p27-code-shape", file='wp/catalog/store.py',
+         old='        if not isinstance(d, dict) or not isinstance(d.get("kind"), str) or not isinstance(d.get("entry"), dict):',
+         new='        if not isinstance(d, dict):', suites=A, rule="F11: a code holds {kind, entry}"),
     dict(id="p27-entry-name", file="wp/catalog/catalog_cmds.py", old="    if len(name) > limits.get(\"name_max\"):",
          new="    if False:", suites=A, rule="F11: an entry name is at most name_max"),
 ]
