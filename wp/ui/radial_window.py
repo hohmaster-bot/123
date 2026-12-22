@@ -1,16 +1,19 @@
-"""The radial menu on the screen (package 79 C; UI/DESIGN_SYSTEM.md 10.5, the owner's "круговое меню"): plates in a circle
-round the mouse, one line of live numbers on each, the lit one in full in the middle. It takes no keyboard: the program under
-it keeps typing. Where the plates stand: wp/app/radial.py; what they hold: wp/app/radial_data.py; a choice goes the way a cell
-of the quick panel goes (wp/ui/quick_run.py): one press for both. Opening, pointing and cancelling change nothing.
+"""The radial menu on the screen (package 79 C; UI/DESIGN_SYSTEM.md 10.5) round the mouse. The owner's drawing: a wheel cut
+into equal sectors like a cake, one sector = one item (picture, name, one line of live numbers), the lit one filled with the
+accent colour, the others half-transparent; the grey middle = cancel; the lit item in full on a small plate beside the wheel.
+It takes no keyboard: the program under it keeps typing. The geometry: wp/app/radial.py; what the sectors hold:
+wp/app/radial_data.py; a choice goes the way a cell of the quick panel goes (wp/ui/quick_run.py): one press for both.
+Opening, pointing and cancelling change nothing.
 
 open_menu(win, mid) -> the menu, or None (no such menu, nothing in it, a question of the program is open). The menu is a window
-over the whole screen of the cursor, invisible round the plates: the direction of the mouse chooses, a click beyond the menu
+over the whole screen of the cursor, invisible round the wheel: the direction of the mouse chooses, a click beyond the menu
 and the right button cancel, the wheel turns to the next circle. Esc is asked of Windows while the menu is open."""
 import math
 import re
 
 from PySide6.QtCore import QEvent, QObject, QPointF, QRect, QRectF, Qt
-from PySide6.QtGui import QColor, QCursor, QFont, QFontMetrics, QGuiApplication, QPainter, QPen, QPixmap
+from PySide6.QtGui import (QColor, QCursor, QFont, QFontMetrics, QGuiApplication, QPainter, QPainterPath, QPen,
+                           QPixmap)
 from PySide6.QtWidgets import QApplication, QDialog, QWidget
 
 from wp.app import lite_data as ld
@@ -28,8 +31,13 @@ from wp.ui.quick_block import QuickBlock
 
 NL = "\n"
 MOVED = 4                              # px of the mouse before a direction counts (a menu moved off an edge lights nothing)
-PIC = 36                               # px at 100 %: the picture of a plate
-PAD, DOT, SEEN = 6, 7, 1               # the air inside a plate, a page dot, the alpha of the screen round the plates
+PIC = 32                               # px at 100 %: the picture of a sector
+SIDE_W = 300                           # px at 100 %: the plate with the details beside the wheel
+HALF_AIR = 0.75                        # a sector that is not lit has this much of the overlay opacity: half-transparent
+LINE, CROSS = 2, 9                     # px: the lines of the wheel, half the cross of the middle
+PAD, DOT, SEEN = 6, 7, 1               # the air inside a plate, a page dot, the alpha of the screen round the wheel
+QUARTER = 90.0
+ROOM = 100000                          # px: "as high as the text is"
 PCT, WHITE = 100.0, 255
 TEXT_MAX = 600                         # letters of a description in the middle
 
@@ -106,7 +114,7 @@ def preview(win, m, width):
     """The picture of the circle of a menu as it would be now, at most `width` px (Settings > quick access)."""
     items = rm.items(win.session, win.tr, m, lite=True)
     menu = RadialMenu(win, m, items)
-    half = geo.layout(len(menu.circles[0]), menu.scale).half
+    half = geo.wheel(len(menu.circles[0]), menu.scale).half
     menu.area = QRect(0, 0, int(2 * (half[0] + PAD)), int(2 * (half[1] + PAD)))
     menu.resize(menu.area.size())
     menu.start = QPointF(menu.area.center())
@@ -153,20 +161,20 @@ class RadialMenu(QWidget):
             ow.lift(self)
 
     def _turn(self, page):
-        """The circle `page`: its plates, their numbers, where they stand (again on the screen of the cursor)."""
+        """The wheel `page`: its sectors, their numbers, where it stands (again on the screen of the cursor)."""
         session, tr = self.win.session, self.win.tr
         lang = session.setting("language")
         self.page = page % len(self.circles)
         cells = self.circles[self.page]
         self.states = tuple(qc.state(session, tr, lang, c) for c in cells)
         self.lives = tuple(rm.live(session, tr, c, st) for c, st in zip(cells, self.states))
-        ring = geo.layout(len(cells), self.scale)
-        fit = min(1.0, self.area.width() / (2 * ring.half[0]), self.area.height() / (2 * ring.half[1]))
+        ring = geo.wheel(len(cells), self.scale)
+        fit = min(1.0, min(self.area.width(), self.area.height()) / (2 * (ring.outer + PAD)))
         if fit < 1.0:                  # a large interface scale on a small screen
-            ring = geo.layout(len(cells), self.scale * fit)
+            ring = geo.wheel(len(cells), self.scale * fit)
         self.ring = ring
         if not self.moved:
-            x, y = geo.place((self.start.x(), self.start.y()), ring.half,
+            x, y = geo.place((self.start.x(), self.start.y()), (ring.outer + PAD, ring.outer + PAD),
                              (0, 0, self.area.width(), self.area.height()))
             self.centre = QPointF(x, y)
         self.lit_index = None
@@ -256,29 +264,58 @@ class RadialMenu(QWidget):
 
     # ------------------------------------------------------------ what is shown
     def plate(self, i):
-        """The plate of the item i (of this window)."""
-        w, h = self.ring.plate
+        """The place of the content of the sector i (of this window)."""
+        w, h = self.ring.content
         x, y = self.ring.centres[i]
         return QRectF(self.centre.x() + x - w / 2, self.centre.y() + y - h / 2, w, h)
 
-    def middle(self):
-        w, h = self.ring.middle
-        return QRectF(self.centre.x() - w / 2, self.centre.y() - h / 2, w, h)
+    def _circle(self, radius):
+        return QRectF(self.centre.x() - radius, self.centre.y() - radius, 2 * radius, 2 * radius)
+
+    def sector(self, i):
+        """The slice of the wheel of the item i."""
+        path = QPainterPath()
+        outer, inner = self._circle(self.ring.outer), self._circle(self.ring.inner)
+        if self.ring.count == 1:       # the whole ring
+            path.addEllipse(outer)
+            path.addEllipse(inner)
+            return path
+        step = self.ring.step
+        start = QUARTER - (i * step - step / 2)          # Qt counts from "right", against the clock
+        path.arcMoveTo(outer, start)
+        path.arcTo(outer, start, -step)
+        path.arcTo(inner, start - step, step)
+        path.closeSubpath()
+        return path
 
     def detail(self):
-        """(title, column, second column) of the middle: the lit item in full, or what to do."""
+        """(title, text) of the plate beside the wheel: the lit item in full; None while nothing is lit."""
         tr, i = self.win.tr, self.lit_index
         if i is None:
-            return rm.menu_name(tr, self.menu_record), tr("radial.hint"), ""
+            return None
         cell, st = self.circles[self.page][i], self.states[i]
-        kind = tr("quick.kind." + cell["kind"])
         if cell["kind"] == qc.ATTACK:
             r = next((r for r in qm.attacks(self.win.session) if r["id"] == cell["id"]), None)
             if r is not None:
-                return (st.name, attack_list.hit_tip(tr, r) + NL + attack_list.crit_text(tr, r),
-                        attack_list.damage_text(tr, r) + NL + attack_list.damage_tip(tr, r))
-        lines = [kind, self.lives[i], st.why if st.why != self.lives[i] else "", st.text[:TEXT_MAX]]
-        return st.name, NL.join(x for x in lines if x), ""
+                return st.name, NL.join((attack_list.hit_tip(tr, r), attack_list.crit_text(tr, r), "",
+                                         attack_list.damage_text(tr, r), attack_list.damage_tip(tr, r)))
+        lines = [tr("quick.kind." + cell["kind"]), self.lives[i], st.why if st.why != self.lives[i] else "",
+                 st.text[:TEXT_MAX]]
+        return st.name, NL.join(x for x in lines if x)
+
+    def side(self):
+        """Where the plate with the details stands (beside the wheel, on the screen); None while there is none."""
+        got = self.detail()
+        if got is None:
+            return None
+        width = int(SIDE_W * self.scale)
+        head = QFontMetrics(self._font("label", True)).height()
+        body = QFontMetrics(self._font("caption")).boundingRect(
+            QRect(0, 0, width - 2 * PAD, ROOM), Qt.TextWordWrap, got[1]).height()
+        height = min(self.area.height(), head + body + 3 * PAD)
+        x, y = geo.beside((self.centre.x(), self.centre.y()), self.ring, (width, height),
+                          (0, 0, self.area.width(), self.area.height()))
+        return QRectF(x, y, width, height)
 
     def _color(self, token, alpha=None):
         c = QColor(self.colors.get(token, "#808080"))
@@ -291,12 +328,6 @@ class RadialMenu(QWidget):
         f.setPixelSize(int(float(self.colors.get("font_" + size, 13))))
         f.setBold(bold)
         return f
-
-    def _box(self, p, rect, fill, edge):
-        radius = float(self.colors.get("radius", 4))
-        p.setBrush(self._color(fill, self.alpha))
-        p.setPen(QPen(self._color(edge), 1))
-        p.drawRoundedRect(rect, radius, radius)
 
     def _picture(self, p, box, st, ink):
         side = int(box.width())
@@ -315,64 +346,84 @@ class RadialMenu(QWidget):
         p.setFont(self._font("body", True))
         return p.drawText(box, Qt.AlignCenter, letters(st.name))
 
-    def _line(self, p, rect, text, font, color):
+    def _text(self, p, rect, text, font, color, lines=1):
+        """Centred text of at most `lines` lines; what does not fit is cut with dots. Returns the height used."""
         p.setFont(font)
         p.setPen(color)
-        p.drawText(rect, Qt.AlignLeft | Qt.AlignVCenter,
-                   QFontMetrics(font).elidedText(text, Qt.ElideRight, int(rect.width())))
+        m = QFontMetrics(font)
+        need = m.boundingRect(QRect(0, 0, int(rect.width()), ROOM), Qt.TextWordWrap, text)
+        if need.height() > lines * m.height() or need.width() > rect.width():
+            text = m.elidedText(text, Qt.ElideRight, int(rect.width()))
+            height = m.height()
+        else:
+            height = need.height()
+        p.drawText(QRectF(rect.x(), rect.y(), rect.width(), height), Qt.AlignHCenter | Qt.AlignTop | Qt.TextWordWrap, text)
+        return height
 
-    def _plate(self, p, i):
-        st, rect, lit = self.states[i], self.plate(i), i == self.lit_index
-        self._box(p, rect, "accent" if lit else "surface", "accent" if lit else "border")
+    def _sector(self, p, i):
+        st, lit = self.states[i], i == self.lit_index
+        p.setBrush(self._color("accent", self.alpha) if lit else self._color("surface", int(self.alpha * HALF_AIR)))
+        p.setPen(QPen(self._color("control_outline"), LINE))
+        p.drawPath(self.sector(i))
+        box = self.plate(i)
         ink = self._color("accent_text" if lit else "muted" if st.dim else "text")
-        side, pad = PIC * self.ring.plate[0] / geo.PLATE_W, PAD
-        box = QRectF(rect.x() + pad, rect.center().y() - side / 2, side, side)
-        self._picture(p, box, st, ink)
-        x = box.right() + pad
-        width, half = rect.right() - pad - x, rect.height() / 2
-        if not self.lives[i]:          # no live line: a long name takes two lines
-            p.setFont(self._font("body", True))
-            p.setPen(ink)
-            return p.drawText(QRectF(x, rect.y(), width, rect.height()), Qt.AlignLeft | Qt.AlignVCenter | Qt.TextWordWrap,
-                              st.name)
-        self._line(p, QRectF(x, rect.y() + 2, width, half), st.name, self._font("body", True), ink)
-        quiet = self._color("accent_text" if lit else "warning" if st.dim else "muted")
-        self._line(p, QRectF(x, rect.y() + half - 2, width, half), self.lives[i], self._font("caption"), quiet)
+        side = PIC * self.ring.content[0] / geo.CONTENT_W
+        self._picture(p, QRectF(box.center().x() - side / 2, box.y(), side, side), st, ink)
+        rest = QRectF(box.x(), box.y() + side + 2, box.width(), box.height() - side - 2)
+        used = self._text(p, rest, st.name, self._font("body", True), ink, lines=1 if self.lives[i] else 2)
+        if self.lives[i]:
+            quiet = self._color("accent_text" if lit else "warning" if st.dim else "muted")
+            self._text(p, rest.adjusted(0, used, 0, 0), self.lives[i], self._font("caption"), quiet)
 
     def _middle(self, p):
-        title, left, right = self.detail()
-        rect = self.middle()
-        self._box(p, rect, "surface", "border")
-        inner = rect.adjusted(PAD, PAD, -PAD, -PAD)
-        head = QFontMetrics(self._font("label", True)).height()
-        self._line(p, QRectF(inner.x(), inner.y(), inner.width(), head), title, self._font("label", True),
-                   self._color("text"))
-        body = inner.adjusted(0, head + PAD, 0, 0)
-        p.setFont(self._font("caption"))
-        p.setPen(self._color("text" if self.lit_index is not None else "muted"))
-        flags = Qt.AlignLeft | Qt.AlignTop | Qt.TextWordWrap
-        if right:
-            half = (body.width() - PAD) / 2
-            p.drawText(QRectF(body.x(), body.y(), half, body.height()), flags, left)
-            p.drawText(QRectF(body.x() + half + PAD, body.y(), half, body.height()), flags, right)
-        else:
-            p.drawText(body, flags, left)
+        """The grey centre with a cross: a release or a click here cancels."""
+        p.setBrush(self._color("muted", self.alpha))
+        p.setPen(QPen(self._color("control_outline"), LINE))
+        p.drawEllipse(self._circle(self.ring.inner - LINE))
+        arm, c = CROSS * self.scale, self.centre
+        p.setPen(QPen(self._color("background"), LINE + 1, Qt.SolidLine, Qt.RoundCap))
+        p.drawLine(QPointF(c.x() - arm, c.y() - arm), QPointF(c.x() + arm, c.y() + arm))
+        p.drawLine(QPointF(c.x() - arm, c.y() + arm), QPointF(c.x() + arm, c.y() - arm))
+
+    def _dots(self, p):
         for n in range(len(self.circles) if len(self.circles) > 1 else 0):
-            x = rect.center().x() + (n - (len(self.circles) - 1) / 2) * (DOT * 2)
+            x = self.centre.x() + (n - (len(self.circles) - 1) / 2) * (DOT * 2)
             p.setPen(Qt.NoPen)
-            p.setBrush(self._color("accent" if n == self.page else "border"))
-            p.drawEllipse(QPointF(x, rect.bottom() - PAD), DOT / 2, DOT / 2)
+            p.setBrush(self._color("accent" if n == self.page else "control_outline"))
+            p.drawEllipse(QPointF(x, self.centre.y() + self.ring.inner / 2 + DOT), DOT / 2, DOT / 2)
+
+    def _side(self, p):
+        rect = self.side()
+        if rect is None:
+            return
+        title, text = self.detail()
+        radius = float(self.colors.get("radius", 4))
+        p.setBrush(self._color("surface", self.alpha))
+        p.setPen(QPen(self._color("control_outline"), 1))
+        p.drawRoundedRect(rect, radius, radius)
+        inner = rect.adjusted(PAD, PAD, -PAD, -PAD)
+        head = QFontMetrics(self._font("label", True))
+        p.setFont(self._font("label", True))
+        p.setPen(self._color("text"))
+        p.drawText(QRectF(inner.x(), inner.y(), inner.width(), head.height()), Qt.AlignLeft | Qt.AlignVCenter,
+                   head.elidedText(title, Qt.ElideRight, int(inner.width())))
+        p.setFont(self._font("caption"))
+        p.drawText(inner.adjusted(0, head.height() + PAD, 0, 0), Qt.AlignLeft | Qt.AlignTop | Qt.TextWordWrap, text)
 
     def paintEvent(self, _event):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         p.fillRect(self.rect(), QColor(0, 0, 0, SEEN))    # nearly nothing: a click there still comes here
         for i in range(len(self.states)):
-            self._plate(p, i)
+            self._sector(p, i)
         self._middle(p)
+        self._dots(p)
+        self._side(p)
 
     def picture(self):
-        """The menu without the empty screen round it (the pictures of the report, the preview of the settings)."""
-        w, h = self.ring.half
-        rect = QRectF(self.centre.x() - w - PAD, self.centre.y() - h - PAD, 2 * (w + PAD), 2 * (h + PAD)).toRect()
-        return self.grab(rect)
+        """The wheel (and the plate beside it) without the empty screen round them (the report, the preview)."""
+        rect = self._circle(self.ring.outer + PAD)
+        side = self.side()
+        if side is not None:
+            rect = rect.united(side)
+        return self.grab(rect.toAlignedRect())

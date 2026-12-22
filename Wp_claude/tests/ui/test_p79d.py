@@ -1,5 +1,6 @@
 """Package 79 B and C: a key held or pressed (a fake GetAsyncKeyState and a fake clock), the menu on the screen: the choice by
 direction and by a click, cancel, Esc, nothing spent. Run: python Wp_claude/tests/ui/test_p79d.py"""
+import math
 import os
 import sys
 
@@ -84,7 +85,8 @@ def page(m):
 def aim(menu, i):
     """The mouse goes towards the item i (not as far as it)."""
     x, y = menu.ring.centres[i]
-    menu.point(QPointF(menu.centre.x() + x * 0.4, menu.centre.y() + y * 0.4))
+    part = (menu.ring.inner + 4) / math.hypot(x, y)          # just out of the grey middle
+    menu.point(QPointF(menu.centre.x() + x * part, menu.centre.y() + y * part))
 
 
 def index(menu, kind, oid):
@@ -241,18 +243,20 @@ def _():
     return s.character is before
 
 
-@S.case("centre-attack", "the middle of a lit attack names every bonus of to hit and damage, as the hover of the row does",
+@S.case("side-attack", "the plate beside the wheel of a lit attack names every bonus of to hit and damage, as the hover of the row does",
         True)
 def _():
     s, w, m, keys, clock = rig("centre")
     menu = radial_window.open_menu(w, "attacks")
     aim(menu, 0)
-    title, left, right = menu.detail()
+    title, text = menu.detail()
+    beside = menu.side()
     w.blocks["combat"].refresh(s)
     row = next(r for r in w.blocks["combat"].attack_list.rows if r["id"] == menu.circles[0][0]["id"])
     widgets = w.blocks["combat"].attack_list.widgets[("attack", row["id"])]
     menu.cancel()
-    return widgets["button"].toolTip() in left and widgets["damage"].toolTip() in right
+    wheel = menu._circle(menu.ring.outer)
+    return widgets["button"].toolTip() in text and widgets["damage"].toolTip() in text and not beside.intersects(wheel)
 
 
 @S.case("wheel", "13 items = two circles; the wheel turns them", (2, 12, 1, 0))

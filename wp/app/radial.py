@@ -1,57 +1,41 @@
-"""The geometry of a radial menu (package 79 C), Qt-free. All numbers in px of the screen at 100 % of Windows (Qt's logical
-px; a 150 % monitor draws them larger by itself); scale = the scale of the program's interface.
+"""The geometry of a radial menu (package 79 C; the owner's drawing: a wheel cut into equal sectors like a cake), Qt-free.
+All numbers in px of the screen at 100 % of Windows (Qt's logical px; a 150 % monitor draws them larger by itself); scale =
+the scale of the program's interface.
 
-layout(n, scale) -> Ring: where the n plates stand (from the centre, 0 = the first one on top, then clockwise), on an ellipse
-wide enough that no two plates touch and the centre holds the text of an item.
-pick(dx, dy, ring) -> the number of the item in the direction of (dx, dy) from the centre; None inside the dead circle.
-outside(dx, dy, ring) = beyond the menu (a click there cancels). place(cursor, size, screen) -> the centre of a window of
-`size` round the cursor, moved inwards on the screen. pages(items, per) -> the items by circles."""
+wheel(n, scale) -> Ring: a true circle of n equal sectors, the first one centred at the top, then clockwise; a round middle
+(a press or a release there cancels). The wheel is as large as the content of a sector (picture, name, live line) needs.
+pick(dx, dy, ring) -> the number of the sector in the direction of (dx, dy) from the centre; None inside the middle.
+outside(dx, dy, ring) = beyond the wheel (a click there cancels). place(cursor, half, screen) -> the centre of a window
+round the cursor, moved inwards on the screen. beside(...) -> where the small plate with the details of the lit item stands.
+pages(items, per) -> the items by wheels."""
 import math
 from typing import NamedTuple, Tuple
 
-PLATE_W, PLATE_H = 188, 58             # a plate of an item
-GAP = 6                                # least air between two plates
-RX, RY = 300, 205                      # the least half axes
-MIDDLE_W, MIDDLE_H = 390, 270          # the place of the text in the middle: no plate comes into it
-GROW_X, GROW_Y = 10, 6                 # the step when two plates touch
-DEAD = 56                              # the radius of the middle: nothing is chosen there
+CONTENT_W, CONTENT_H = 108, 86         # the content of a sector: picture, name (two lines), live line
+OUTER = 190                            # the least radius of the wheel
+INNER = 52                             # the radius of the grey middle
+STEP, FINE = 5, 2                      # the steps of the search for the radius / for the place of the content
+AIR = 3                                # between the content and the lines of its sector
+PLATE_GAP = 8                          # between the wheel and the plate beside it
 FULL = 360.0
 
 
 class Ring(NamedTuple):
-    centres: Tuple[Tuple[float, float], ...]    # of the plates, from the middle of the menu
-    rx: float
-    ry: float
-    plate: Tuple[float, float]
-    dead: float
-    middle: Tuple[float, float]                  # (width, height) of the free place between the plates
+    outer: float
+    inner: float
+    count: int
+    centres: Tuple[Tuple[float, float], ...]    # of the content of every sector, from the centre of the wheel
+    content: Tuple[float, float]                # (width, height) of that content
 
     @property
     def half(self):
-        """(half the width, half the height) of the whole menu."""
-        return self.rx + self.plate[0] / 2, self.ry + self.plate[1] / 2
+        """(half the width, half the height) of the whole wheel."""
+        return self.outer, self.outer
 
-
-def _at(n, rx, ry):
-    return tuple((rx * math.sin(math.radians(i * FULL / n)), -ry * math.cos(math.radians(i * FULL / n)))
-                 for i in range(n))
-
-
-def _touch(centres, w, h, gap, middle):
-    """Two plates, or a plate and the middle, closer than `gap`."""
-    return any(abs(a[0] - b[0]) < w + gap and abs(a[1] - b[1]) < h + gap
-               for i, a in enumerate(centres) for b in centres[i + 1:]) or any(
-        abs(x) < (w + middle[0]) / 2 + gap and abs(y) < (h + middle[1]) / 2 + gap for x, y in centres)
-
-
-def layout(n, scale=1.0):
-    w, h, gap = PLATE_W * scale, PLATE_H * scale, GAP * scale
-    rx, ry, middle = RX * scale, RY * scale, (MIDDLE_W * scale, MIDDLE_H * scale)
-    centres = _at(n, rx, ry) if n else ()
-    while _touch(centres, w, h, gap, middle):
-        rx, ry = rx + GROW_X * scale, ry + GROW_Y * scale
-        centres = _at(n, rx, ry)
-    return Ring(centres, rx, ry, (w, h), DEAD * scale, middle)
+    @property
+    def step(self):
+        """Degrees of one sector."""
+        return FULL / max(1, self.count)
 
 
 def angle(dx, dy):
@@ -59,22 +43,65 @@ def angle(dx, dy):
     return math.degrees(math.atan2(dx, -dy)) % FULL
 
 
+def sector(dx, dy, count):
+    """The number of the sector that holds this direction: the first one is centred at the top."""
+    step = FULL / count
+    return int((angle(dx, dy) + step / 2) // step) % count
+
+
+def _centres(n, far):
+    return tuple((far * math.sin(math.radians(i * FULL / n)), -far * math.cos(math.radians(i * FULL / n)))
+                 for i in range(n))
+
+
+def inside(x, y, i, ring, air=0.0):
+    """Is the point at least `air` inside the sector i (its two straight lines, the middle, the outer line)?"""
+    far = math.hypot(x, y)
+    if not ring.inner + air <= far <= ring.outer - air:
+        return False
+    if ring.count == 1:
+        return True
+    off = abs((angle(x, y) - i * ring.step + FULL / 2) % FULL - FULL / 2)
+    return off < ring.step / 2 and far * math.sin(math.radians(ring.step / 2 - off)) >= air
+
+
+def _fits(ring, air):
+    w, h = ring.content
+    return all(inside(x + sx * w / 2, y + sy * h / 2, i, ring, air)
+               for i, (x, y) in enumerate(ring.centres) for sx in (-1, 0, 1) for sy in (-1, 0, 1))
+
+
+def wheel(n, scale=1.0):
+    """The smallest wheel (from OUTER up) whose sectors hold their content; the content as near the middle of the ring
+    between the two circles as it fits."""
+    outer, inner, content = OUTER * scale, INNER * scale, (CONTENT_W * scale, CONTENT_H * scale)
+    if not n:
+        return Ring(outer, inner, 0, (), content)
+    while True:
+        middle = (outer + inner) / 2
+        for far in sorted(_radii(inner, outer, FINE * scale), key=lambda r: (abs(r - middle), r)):
+            ring = Ring(outer, inner, n, _centres(n, far), content)
+            if _fits(ring, AIR * scale):
+                return ring
+        outer += STEP * scale
+
+
+def _radii(inner, outer, step):
+    r = inner
+    while r <= outer:
+        yield r
+        r += step
+
+
 def pick(dx, dy, ring):
-    """The nearest item by angle: the mouse need not reach it."""
-    if not ring.centres or math.hypot(dx, dy) < ring.dead:
+    """The sector in the direction of the mouse: it need not reach it."""
+    if not ring.count or math.hypot(dx, dy) < ring.inner:
         return None
-    here = angle(dx, dy)
-
-    def off(i):
-        d = abs(angle(*ring.centres[i]) - here) % FULL
-        return min(d, FULL - d)
-
-    return min(range(len(ring.centres)), key=lambda i: (round(off(i), 6), i))
+    return sector(dx, dy, ring.count)
 
 
 def outside(dx, dy, ring):
-    w, h = ring.half
-    return abs(dx) > w or abs(dy) > h
+    return math.hypot(dx, dy) > ring.outer
 
 
 def place(cursor, half, screen):
@@ -86,6 +113,21 @@ def place(cursor, half, screen):
     return tuple(out)
 
 
+def beside(centre, ring, size, screen):
+    """(x, y) of the corner of the plate (size = width, height) with the details: right of the wheel, else left of it,
+    else at the side of the screen with more room; level with the centre, inside the screen."""
+    (cx, cy), (w, h), (sx, sy, sw, sh) = centre, size, screen
+    gap = PLATE_GAP
+    right, left = cx + ring.outer + gap, cx - ring.outer - gap - w
+    if right + w <= sx + sw:
+        x = right
+    elif left >= sx:
+        x = left
+    else:
+        x = sx + sw - w if sx + sw - cx >= cx - sx else sx
+    return x, max(sy, min(cy - h / 2, sy + sh - h))
+
+
 def pages(items, per):
-    """The items by circles of at most `per`; no items = one empty circle."""
+    """The items by wheels of at most `per`; no items = one empty wheel."""
     return tuple(tuple(items[i:i + per]) for i in range(0, len(items), per)) or ((),)
