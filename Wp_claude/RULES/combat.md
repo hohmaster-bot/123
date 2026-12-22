@@ -186,6 +186,12 @@
 - Size (small/medium/large) affects attack, CMB, CMD.
   [package 10, R9] The attack roll gets the size modifier (the same number as the AC size layer).
 
+## A maneuver that is an attack [OWNER, package 80, Q529]
+A maneuver with an attack roll counts as an attack of the round: copying it in combat uses the present penalty (in the
+number too) and moves the iteration, like a weapon attack; its actions, balance and spirit are still only shown. Tick
+"counts as an attack": on by default with weapon tags or a to-hit number, else off; the combat maneuver roll follows the
+same tick. A free attack by a maneuver is not built.
+
 ## Size and speed [OWNER, package 11 C; closes Q57, Q66]
 - The race (the character's race fields) holds the size: small | medium | large only, and the base speed in feet
   (default 20). The hand-typed size CMB field is removed (old files: dropped on read).

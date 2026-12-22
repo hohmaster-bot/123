@@ -100,7 +100,9 @@ def _():
 
 
 @S.case("other-step", "package 67: the window made larger (or smaller) without any other change: every block is measured again "
-        "for the new gaps: no cut word (package 70: the roomy gap is 10 px, twice as much from 1920 when there is room)", ([], [], [20, 10]))
+        "for the new gaps: no cut word (package 70: the roomy gap is 10 px, twice as much from 1920 when there is room; package "
+        "80: at 1366 the attacks stand under the statuses, the heavy character's gaps take the first squeeze step, 10 -> 7)",
+        ([], [], [20, 7]))
 def _():
     w = shots.look(win("heavy"), "dark", "roomy", shots.SIZES[0])
     out, levels = [], []

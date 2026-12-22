@@ -44,7 +44,7 @@ class LiteMode(QObject):
     def __init__(self, win):
         super().__init__(win)
         self.win, self.on, self.folded, self.passing, self.lite, self.taken = win, False, False, False, None, ()
-        self.paused = False
+        self.paused, self.asked = False, {}
         self.hotkeys = ow.Hotkeys(NoKeys() if win.quiet else None)
         self.hotkeys.pressed.connect(self.hotkey)
         self.holder = hold_keys.Holder(lambda: self.hotkeys.api)      # package 79: a held key = its menu
@@ -66,8 +66,9 @@ class LiteMode(QObject):
         self.tray.stop()
 
     def on_topics(self, _topics):
-        """The keys, the language or the editor mode changed while the full window is on (Lite tells itself)."""
-        if not self.on and not self.win.gone:
+        """The keys, the language or the editor mode changed while the full window is on (Lite tells itself); in Lite only
+        a change of the keys that must work (package 80: the page of the spells comes with the first spell)."""
+        if not self.win.gone and (not self.on or not self.paused and self.wanted() != self.asked):
             self.sync()
 
     # ------------------------------------------------------------ the two modes
@@ -214,7 +215,7 @@ class LiteMode(QObject):
 
     def sync(self):
         """The keys and the icon of the state of now; a key that another program holds is named once."""
-        wanted = {} if self.paused else self.wanted()
+        wanted = self.asked = {} if self.paused else self.wanted()
         taken = self.hotkeys.set(wanted)
         if taken != self.taken and not self.paused:
             self.taken = taken

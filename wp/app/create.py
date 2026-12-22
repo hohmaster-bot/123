@@ -117,7 +117,7 @@ def layout(view, fs):
     used.update([EFFECTS[k] for k in used if k in EFFECTS])   # the widget stands for the stored field
     used.update([k[1:] for k in used if k.startswith(SPECIAL)])
     if COST in [k for _n, keys in out for k in keys]:
-        used.update(("use_cost", "usage", "pools"))
+        used.update(("use_cost", "usage", "pools"))           # for a spell too (package 80)
     out.append(("all", tuple(k for k in have if k not in used)))
     return tuple(out)
 

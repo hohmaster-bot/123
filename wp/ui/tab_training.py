@@ -18,6 +18,7 @@ from wp.ui.flow_layout import FlowLayout, fill_width, fit_columns
 from wp.ui.shell_data import SHELL
 
 CAT_COLS = ("name", "module", "price", "units", "limit", "state")
+NO_MODULE = ("", None, "core")          # the trainings of the base rules
 NL = "\n"
 UNITS_MAX = 1000                       # the units spin box range (the limit is checked by the command)
 QUAL_ROWS = 6                          # package 79: the rows of the item qualifications shown before scrolling
@@ -198,7 +199,7 @@ class TrainingPage(Page):
         self.catalog.setRowCount(len(cat))
         for i, (tid, name, module, price, units, limit, ok, why) in enumerate(cat):
             state = tr("tabs_page.training.open") if ok else ui_data.lock_text(s, tr, why)    # names (GP69)
-            texts = (name, ui_data.module_name(module) if module not in ("", None, "core") else "", price, units,
+            texts = (name, ui_data.module_name(module) if module not in NO_MODULE else tr("tabs_page.module.core"), price, units,
                      "" if limit is None else limit, state)
             for c, t in enumerate(texts):
                 it = QTableWidgetItem(str(t))
@@ -210,6 +211,7 @@ class TrainingPage(Page):
                 it.setToolTip(tl.link_tooltip(links, "training:" + tid, tr, danger,
                                               NL.join(x for x in (missing, state, texts_of.get(tid, "")) if x)))
                 self.catalog.setItem(i, c, it)
+        self.catalog.setColumnHidden(CAT_COLS.index("module"), len({r[2] or "core" for r in cat}) < 2)   # package 80
         self.fit_catalog()
         self.buy_button.setEnabled(bool(cat))
         if REMOVE in self.buttons:      # package 50: Remove acts on the catalog list, not on the qualification rows

@@ -70,12 +70,12 @@ def _():
     return got + (actions, names == [w.tr("menu.name." + i) for i in ("pages", "attacks", "actions")])
 
 
-@S.case("pages-source", "Lite: the pages of Lite; the full window: only the pages that have a tab there",
-        (["combat", "skills", "doll"], ["skills", "doll"]))
+@S.case("pages-source", "Lite: the pages of Lite (the fourth one for a character with spells); the full window: its tabs "
+        "in their order (package 80)", (["combat", "skills", "doll", "spells"], ["tab:skills", "tab:doll"]))
 def _():
     s, w = window("pages")
     m = rm.menu(s, "pages")
-    return ids(rm.items(s, w.tr, m, lite=True)), ids(rm.items(s, w.tr, m, lite=False))
+    return ids(rm.items(s, w.tr, m, lite=True)), ids(rm.items(s, w.tr, m, lite=False, tabs=("skills", "doll")))
 
 
 @S.case("attacks-source", "the attacks menu = every attack row of the attack list (not the maneuvers, not the off hand)", True)
@@ -168,7 +168,7 @@ def _():
     pages = [r[0] for r in qc.choices(s, w.tr, qc.PAGE)]
     attacks = [r[0] for r in qc.choices(s, w.tr, qc.ATTACK)]
     moves = [r[0] for r in qc.choices(s, w.tr, qc.MANEUVER)]
-    return pages == ["combat", "skills", "doll"], bool(attacks), "trip_x" in moves
+    return pages == ["combat", "skills", "doll", "spells"], bool(attacks), "trip_x" in moves
 
 
 @S.case("keys-pair", "F2 = the combat page and the attacks menu: no warning, both wanted; two menus on one key warn and the "

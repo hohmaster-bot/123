@@ -137,6 +137,12 @@ class AttackList(QWidget):
                 item.widget().setParent(None)
                 item.widget().deleteLater()
 
+    def height_of(self, n, width):
+        """The height of the first n rows at this width (package 80)."""
+        lines = [self.box.itemAt(i).layout() for i in range(min(n, self.box.count()))]
+        high = sum(x.heightForWidth(width) if x.hasHeightForWidth() else x.sizeHint().height() for x in lines if x)
+        return high + max(0, self.box.spacing()) * max(0, len(lines) - 1)
+
     def show_rows(self, tr, session):
         self._clear()
         self.rows = ar.rows(session) if session is not None else ()

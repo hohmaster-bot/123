@@ -4,11 +4,12 @@ a text cell for the others; "+" adds a row with the defaults of the row record, 
 typed texts go back to the form model, which checks every cell (a bad cell: nothing is saved).
 """
 from PySide6.QtCore import Signal
-from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout,
+from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout,
                                QWidget)
 
-from wp.app import form_tables, forms
+from wp.app import form_picks, form_tables, forms
 from wp.ui import components as cp
+from wp.ui.form_picks import number_box
 
 
 YES_NO = (("", "journal.no"), ("1", "journal.yes"))     # the stored texts of a yes / no cell (wp/app/forms.py)
@@ -55,6 +56,13 @@ class TableField(QWidget):
             self.add_row(row)
         self.fit()
 
+    def say(self, text):
+        """One line under the table (package 80): what an empty table means."""
+        note = QLabel(text)
+        note.setObjectName("muted")
+        note.setWordWrap(True)
+        self.layout().addWidget(note)
+
     def fit(self):
         """The columns as wide as their words (a long list not wider than COLUMN_MAX), the last one takes the rest."""
         self.table.horizontalHeader().setStretchLastSection(False)
@@ -77,7 +85,12 @@ class TableField(QWidget):
         self.ids.append(row.get(form_tables.ID, ""))
         for c, col in enumerate(self.field.columns):
             value = row.get(col.key, "")
-            if col.choices is not None or col.kind == forms.BOOL:
+            rows = form_picks.picks(col.key)
+            if rows is not None:
+                w = number_box(rows, value, col.empty or value == "")
+                w.currentIndexChanged.connect(lambda _i: self.changed.emit())
+                self.table.setCellWidget(r, c, w)
+            elif col.choices is not None or col.kind == forms.BOOL:
                 w = QComboBox()
                 w.setEditable(col.kind == forms.TEXT)      # package 73: an open list takes a typed text too
                 if col.kind == forms.BOOL:

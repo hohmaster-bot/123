@@ -10,7 +10,7 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
                                QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
 
-from wp.app import change_text, form_enums, form_words, forms
+from wp.app import change_text, form_enums, form_picks, form_words, forms
 from wp.app import status_end as se
 from wp.i18n import i18n
 from wp.ui import icons as ui_icons
@@ -18,6 +18,7 @@ from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.end_field import EndField
+from wp.ui.form_picks import TypeTicks, number_box
 from wp.ui.form_table import TableField
 
 
@@ -35,6 +36,7 @@ def label_of(tr, key, form=""):
 
 
 END, ROUNDS = "duration", "full_ticks"   # the two stored fields of the one field "when it ends"
+GROUPS = "groups"                       # the weapon groups of a weapon: the table says what an empty one means
 
 
 class FormDialog(SizedDialog, QDialog):
@@ -90,7 +92,21 @@ class FormDialog(SizedDialog, QDialog):
         box = QWidget()
         grid = QFormLayout(box)
         self.add_rows(grid, self.fields)
+        self._when(grid)
         return box
+
+    def _when(self, grid):
+        """Package 80: the fields of a weapon are there while the kind says weapon."""
+        spec = forms.when(self.form)
+        if not spec:
+            return
+        box = self.widgets[spec["field"]]
+
+        def show():
+            for key in spec["fields"]:
+                grid.setRowVisible(self.widgets[key], box.currentData() == spec["is"])
+        box.currentIndexChanged.connect(lambda _=0: show())
+        show()
 
     def add_rows(self, grid, fields):
         """The rows of these fields into a form layout."""
@@ -107,8 +123,16 @@ class FormDialog(SizedDialog, QDialog):
     def _widget(self, f):
         if f.kind == forms.TABLE:
             sub = f.table.get("enums", f.key)
-            return TableField(f, label_of, self.win.tr, self.texts, lambda key, value: self.word(sub, key, value))
+            table = TableField(f, label_of, self.win.tr, self.texts, lambda key, value: self.word(sub, key, value))
+            if f.key == GROUPS and self._is_weapon():
+                table.say(self.win.tr("form.no_group"))
+            return table
         text = forms.text(f)
+        if f.key == form_picks.TYPES_KEY:
+            return TypeTicks(self.win.tr, f.value)
+        rows = form_picks.picks(f.key)
+        if rows is not None:
+            return number_box(rows, f.value, f.empty)
         if f.kind == forms.BOOL:
             w = QCheckBox()
             w.setChecked(bool(f.value))
@@ -129,7 +153,11 @@ class FormDialog(SizedDialog, QDialog):
             w.setFixedHeight(int(w.fontMetrics().height() * forms.DEF["long_text_lines"]))
         else:
             w = QLineEdit(text)
+            w.setPlaceholderText(form_picks.hint(f.key))
         return w
+
+    def _is_weapon(self):
+        return self.form in ("catalog:weapons", "items_own") or any(x.key == "kind" and x.value == "weapon" for x in self.fields)
 
     def _pictures(self, box):
         """Package 79b: the weapon picture is chosen by its look."""
@@ -157,6 +185,8 @@ class FormDialog(SizedDialog, QDialog):
                     raise forms.FormError("status_end.bad_field", (key, e.raw))
             elif isinstance(w, TableField):
                 out[key] = w.rows()
+            elif isinstance(w, TypeTicks):
+                out[key] = w.value()
             elif isinstance(w, QCheckBox):
                 out[key] = w.isChecked()
             elif isinstance(w, QComboBox):
@@ -178,6 +208,8 @@ class FormDialog(SizedDialog, QDialog):
             w.setCurrentIndex(w.findData(value))
         elif isinstance(w, QPlainTextEdit):
             w.setPlainText(value)
+        elif isinstance(w, TypeTicks):
+            w.set_value(value)
         else:
             w.setText(value)
 

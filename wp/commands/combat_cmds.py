@@ -124,11 +124,13 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     index = that row of the spell's status block, {"entry", "source"} = a ready status (a spell of the catalog the
     character has not learned); self_ticks / self_end = the end the player picked. The cost is paid whatever the
     status does: a status that cannot start is a warning."""
+    other = ""                                 # package 80: what a cast spends instead of mana
     if spid:
         sp = next((s for s in ch.spells if s.spid == spid), None)
         if sp is None:
             raise CommandError("no spell %r" % (spid,), "no_spell", values=(spid,))
         circle = sp.circle
+        other = sp.use_cost
         if mana_cost is None and sp.mana_cost is not None:     # package 53: the own cost of the spell (Edit)
             mana_cost = sp.mana_cost
     if not mg.valid_circle(circle):
@@ -152,8 +154,10 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     mana_cost = mg.circle_mana(circle) if mana_cost is None else int(mana_cost)
     if int(circle) > 0:
         mana_cost = max(0, mana_cost + stg.value(ch, "spell_cost"))   # effect target spell_cost (package 17)
+    if other:                                  # RULES/spells.md "Another cost": only the metamagic surcharge stays mana
+        mana_cost, caster = up * int(rd.const("magic.metamagic_mana_per_circle", ch)), mg.MAGE
     extra = 0
-    if caster == mg.MAGE and not from_item:
+    if caster == mg.MAGE and not from_item and (not other or mana_cost):
         if int(circle) > 0 and stg.value(ch, ARMOR_FREE) <= 0:   # package 53 (Q383): the focus armor adds nothing
             extra = sv.mana_penalty(ch)
         why = sv.over_limit(ch, mana_cost, extra)
@@ -168,7 +172,7 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
                         extra_mana=extra - pb, extra_balance=pb)
     cost = replace(cost, overload=max(0, cost.overload + stg.value(ch, "spell_overload")))   # package 17
     _refuse_short(bridge.to_caster(ch), cost)           # package 54 (owner decision 2): refused, nothing spent
-    paid, left = _cantrip_charge(ch, circle, from_item)
+    paid, left = (ch, None) if other else _cantrip_charge(ch, circle, from_item)
     state, res = mg.cast(bridge.to_caster(paid), cost)
     new = bridge.from_caster(paid, state)
     if not ch.rules_settings.overload_enabled:     # rule switch: the overload counter is not applied (pkg 14 G)
@@ -178,6 +182,10 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     if res.concentration_dc:
         summary += ", concentration DC %d" % res.concentration_dc
     info = {"cost": cost, "paid": cost, "result": res, "penalty": extra, "circle": circle}
+    if other:
+        new, spent = _pay_other(new, spid, other)
+        info["other"] = spent            # ("charges" / "pool", the name of the resource, how many)
+        summary += ", %s -%d" % (spent[1] or spent[0], spent[2])
     if metamagic:
         info["metamagic"] = {"fid": metamagic, "up": up}
         summary += ", metamagic %s +%d" % (metamagic, up)
@@ -190,6 +198,19 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     if warnings:
         info["warnings"] = warnings
     return commit(new, "cast_spell", summary, info)
+
+
+def _pay_other(ch, spid, spend):
+    """Package 80: (the character, what was spent) of a spell with its own cost: its charges or a resource; short = the
+    whole cast is refused."""
+    from wp.commands import REGISTRY
+    if spend == "charges":
+        return REGISTRY["spend_charge"](ch, owner_kind="spell", owner_id=spid).state, ("charges", "", 1)
+    kind, pid, n = spend.split(":")
+    if kind == "grant":
+        pid = next((p.pid for p in ch.pools if p.source == "spell:%s:%s" % (spid, pid)), pid)
+    name = next((p.name for p in ch.pools if p.pid == pid), pid)
+    return REGISTRY["spend_pool"](ch, pid=pid, n=int(n)).state, ("pool", name, int(n))
 
 
 def _on_self(ch, spid, rows, ticks, end):

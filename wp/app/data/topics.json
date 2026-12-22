@@ -984,6 +984,14 @@
    "statuses",
    "log"
   ],
+  "use_maneuver": [
+   "attacks",
+   "combat",
+   "resources",
+   "maneuvers",
+   "statuses",
+   "log"
+  ],
   "free_attack": [
    "attacks",
    "combat",

@@ -32,6 +32,9 @@ Both modes have an edit mode; it works differently in each.
   has one place for all pages. Editor mode: the bar shows «+ Панель» and «Страницы...», a plate has a cross (off this page).
 - `wp/ui/lite_pages.py` PagesDialog: the page editor (pages, their keys, panels, order, place and size in numbers); from Lite, the
   tray menu and Settings > «Лайт»; outside the editor mode it only shows and offers to switch it on.
+- Package 80: the shipped fourth page «Заклинания» (F5, `lite_data.SPELL_PAGE`) is shown only to a character who has
+  spells (the editor mode shows it). The radial menu source «Страницы» offers the pages in Lite and the visible tabs
+  in the full window (`radial_data.items(lite=False, tabs=...)`, cell id `tab:<id>`).
 - Sizes: `qss.lite_qss` + the "lite" rules of qss_template.json over the usual style; numbers in layout_spec.json "lite".
 - `wp/ui/overlay_win.py`: the Win32 part taken from the spike (tools/overlay_spike.py imports it now): RegisterHotKey, clicks
   through, lifting a dialog over Lite, the tray picture. A quiet window (tests) registers nothing real (NoKeys).
@@ -176,6 +179,9 @@ Package 75: the look (theme, sizes, `classic` and `lite`) is a design profile an
   1366: resources | КД + Параметры, statuses, quick access, favourites + reminders | tabs, actions; from 1920 the actions
   stand in the middle column and the tabs take the whole right column. Package 74: the quick panel is the LAST block of the
   middle column (at 1024 of the right one: the middle is too narrow for a row) and stands at its bottom ("low" of the spec).
+- Package 80: below 1920 the list of attacks (title, list, the four buttons) is a part of the board of its own under the
+  statuses (`wp/ui/attacks_part.py`, spec key `attacks_part`); from 1920 it stays in the actions while five attacks fit.
+  Not done for a screen the player arranged by hand.
 - The quick panel (package 74, DESIGN_SYSTEM 10.4; replaces the grid of package 34). `wp/app/quick_cells.py` (Qt-free) = the
   cells: kinds command, macro (an old quick button), status, spell, ability, item, skill, bonus; view, choices, state (name,
   picture, corner number, dimmed and why). `wp/ui/quick_panel.py` = the ONE widget (the Lite mode will take it with another

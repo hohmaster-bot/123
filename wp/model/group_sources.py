@@ -41,7 +41,7 @@ def from_entry(entry):
     maneuvers = tuple(
         Maneuver(mid=key, name=str(d.get("name", "")) or key, description=str(d.get("description", "")),
                  effects=_effects(d.get("effects")), required_level=int(d.get("level", 0)),
-                 required_tags=(UNARMED,) if d.get("unarmed") else (),
+                 required_tags=(UNARMED,) if d.get("unarmed") else (), counts_attack=d.get("counts_attack"),
                  **{n: int(d.get(n, 0)) for n in NUMBERS})
         for key, d in _ids(entry.get("granted_maneuvers"), "maneuver"))
     stances = tuple(

@@ -106,6 +106,11 @@ def _number(panel, i, cell):
 def _page(panel, _i, cell):
     """Lite: that page, the one before goes; the full window: the tab of the page."""
     from wp.ui import lite_mode
+    if cell["id"].startswith(qm.TAB):          # package 80: a tab of the full window
+        tabs = panel.host.win.blocks.get(TABS)
+        if tabs is not None and tabs.select(cell["id"][len(qm.TAB):]):
+            return True
+        return panel.host.say(panel.tr("quick.no_tab"))
     host, page = panel.host, qm.page_of(panel.session, cell["id"])
     if page is None:
         return gone(panel)

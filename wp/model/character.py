@@ -255,6 +255,11 @@ class Spell:
     levels: str = ""                   # the class levels of the catalog spell, text ("sorcerer/wizard 2, magus 2")
     mana_cost: Optional[int] = None    # None = the circle table (classes_magic.md "Spell cost"); a typed own cost
     status_block: Tuple[SpellStatus, ...] = ()   # package 56: the statuses the spell gives (its own card)
+    # package 80 (RULES/spells.md "Another cost"): "" = mana; "charges" (its own, usage) or "pool:<id>:<n>" /
+    # "grant:<id>:<n>" (a resource of the sheet / the one the spell brings, pools)
+    use_cost: str = ""
+    usage: Optional[Usage] = None
+    pools: Tuple[PoolGrant, ...] = ()
 
 
 @dataclass(frozen=True)

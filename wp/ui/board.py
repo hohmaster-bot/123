@@ -20,6 +20,7 @@ from wp.panels import registry
 from wp.ui import blocks, note_marks
 from wp.ui import layout_profile as lp
 from wp.ui import layout_spec as ls
+from wp.ui.attacks_part import PART, AttacksPart
 from wp.ui.header_block import Header
 
 CLASSIC = "classic"
@@ -133,12 +134,43 @@ class Board(QWidget):
             self.spec["blocks"].setdefault(sid, dict(EXTRA, title="panel." + it["panel"]))
             self.parts[sid] = b
             b.setParent(self)
+        self.attacks = self._attacks_part()
         found = {spec_id.get(k, k): v for k, v in lp.changes([i for i in items if i["panel"] not in HEAD], shipped).items()}
         home = {spec_id[i["id"]]: (i.get("dock"), self.spec["blocks"][spec_id[i["id"]]].get("home_y", lp._y(i)))
                 for i in shipped if i["id"] in spec_id}
         self.sizes = {k: v["size"] for k, v in found.items() if v.get("size")}
+        rule = self.spec["attacks_part"]
+        moved = any("dock" in v or "y" in v for v in found.values()) or any(b in found for b in (rule["after"], rule["of"]))
+        if moved:                              # package 80: a screen the player arranged stays as he left it
+            self.attacks = None
+            self.parts.pop(PART, None)
         self.bodies = {bp["id"]: lp.tree(bp["body"], found, home) for bp in self.spec["breakpoints"]}
         self.header.setVisible(any(h in self.blocks for h in HEAD))
+
+    def _attacks_part(self):
+        """Package 80: the part the list of attacks goes into (nothing without the block of actions)."""
+        rule = self.spec["attacks_part"]
+        combat = self.parts.get(rule["of"])
+        if combat is None or not hasattr(combat, "holder"):
+            return None
+        self.spec["blocks"][PART] = dict(rule["block"])
+        part = self.parts[PART] = AttacksPart(combat, rule)
+        part.setParent(self)
+        return part
+
+    def _body(self, bp, split):
+        """The body of a breakpoint; split = the attacks stand under the statuses."""
+        body = self.bodies[bp["id"]]
+        if not split or self.attacks is None:
+            return body
+        after = self.spec["attacks_part"]["after"]
+        out = {"row": []}
+        for col in body["row"]:
+            nodes = list(col["col"])
+            if after in nodes:
+                nodes.insert(nodes.index(after) + 1, PART)
+            out["row"].append(dict(col, col=nodes))
+        return out
 
     def set_look(self, gap, scale):
         self.gap, self.scale, self.squeezed = gap, scale, None
@@ -178,10 +210,7 @@ class Board(QWidget):
         last = None
         for level, bp in self._plans(width, height, self.level if keep else 0):
             self._squeeze(level)
-            body = self.expanded if self.expanded in self.parts else self.bodies[bp["id"]]
-            if isinstance(body, str):
-                body = {"row": [{"id": "one", "stretch": 1, "col": [body]}]}
-            got = LivePlan(self, bp, self.spec["squeeze"][level], self.spec, body).run(width, height)
+            got = self._try(width, height, level, bp)
             if got["fits"]:
                 return got
             if got["fits_w"] or last is None or not last[2]["fits_w"]:
@@ -190,7 +219,28 @@ class Board(QWidget):
             if got["fits_w"] and level == len(self.spec["squeeze"]) - 1:
                 break                          # the width fits: a narrower scheme is only higher
         self._squeeze(last[0])
-        return last[2]
+        return self._try(width, height, last[0], last[1])
+
+    def _try(self, width, height, level, bp):
+        """One plan of one step of one breakpoint. The attacks leave the block of actions below the width of the rule,
+        and above it when five of them would not fit there."""
+        rule, part = self.spec["attacks_part"], self.attacks
+        squeeze = self.spec["squeeze"][level]
+        if self.expanded in self.parts:
+            if part is not None:
+                part.give_back()
+            body = {"row": [{"id": "one", "stretch": 1, "col": [self.expanded]}]}
+            return LivePlan(self, bp, squeeze, self.spec, body).run(width, height)
+        inside = part is None or bp["from"] >= rule["inside_from"]
+        if part is not None:
+            part.give_back() if inside else part.take()
+        got = LivePlan(self, bp, squeeze, self.spec, self._body(bp, not inside)).run(width, height)
+        if part is not None and inside:
+            rect = got["rects"].get(rule["of"])
+            if rect is not None and not part.fits(rect[2], rect[3], rule["rows"]):
+                part.take()
+                got = LivePlan(self, bp, squeeze, self.spec, self._body(bp, True)).run(width, height)
+        return got
 
     def arrange(self, width, height, keep=False):
         """Place everything; returns the plan. The board is as large as the window, or as its content needs."""

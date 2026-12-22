@@ -97,7 +97,8 @@ def open_menu(win, mid, at=None):
         return None
     if getattr(win, "radial", None) is not None:
         win.radial.cancel()
-    items = rm.items(session, tr, m, lite=mode.on)
+    block = win.blocks.get("tabs")
+    items = rm.items(session, tr, m, lite=mode.on, tabs=block.open_tabs() if block is not None else ())
     if not items:
         text = tr("radial.empty", name=rm.menu_name(tr, m))
         (mode.lite if mode.on else WinHost(win)).say(text)

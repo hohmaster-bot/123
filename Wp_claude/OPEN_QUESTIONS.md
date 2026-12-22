@@ -85,11 +85,8 @@ Confirmed in bulk by the owner 2026-12-06 (package 44, 176 entries): ARCH/questi
 ## Package 78 (rules current, mastery, sharing, characters, licenses)
 
 ## Package 79 (owner answers 2026-12-22, big tabs, the radial menu)
-- Q525 | Package 79 part 0.3 (the check of Q523): the short form of an own item ("Change own" of "Inventory") has no weapon groups and no damage dice, so an own weapon gets its attack only through the full form (the editor mode). Should the short form of an own item get "weapon groups" and the damage dice for a weapon? | yes, for the kind weapon | open (package 79)
-- Q526 | Package 79 part C: in the full window the menu «Страницы» shows only the Lite pages that have a tab of their own («Навыки», «Кукла»); «Бой» is the main window itself. Should it offer all the tabs of the window there instead? | no: a list of one's own can hold more | open (package 79)
 
 ## Package 79b (the catalog, icons, copying rolls, the iteration of attacks)
-- Q527 | Package 79b part A: the form of a new spell asks the circle and the mana cost; spirit, own charges and an own resource (ki) are asked for abilities only. Does a spell need them too? | no: a spell spends mana (or its slot by the class)
-- Q528 | Package 79b part A: the chooser «Создать...» has no «Квирк»: a quirk has no catalog entry to make. Should a quirk be made from the chooser too? | no: quirks stay in their own window
-- Q529 | Package 79b part E: a maneuver is copied but is not counted as an attack of the series, even in combat (the count moves only by the attack rows). Should a maneuver move the iteration too? | no: the player presses the four buttons by hand
-- Q530 | Package 79b part F: in a radial menu the right button cancels; over an attack it now opens a small menu (attack, copy, free attack). Is that right? | yes: Esc, the centre and a click past the wheel still cancel
+
+## Package 80 (files for later versions, the installer)
+- Q531 | Package 80 part 0.6 (Q527): a spell with another cost (own charges, a resource) and a metamagic surcharge: in what is the surcharge paid? | in mana, as for every spell | open (package 80)

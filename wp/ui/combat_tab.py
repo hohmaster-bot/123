@@ -70,9 +70,13 @@ class CombatBlock(Block):
         self.box.addWidget(self.pressure)
         self.defense_row = DefenseRow(self)    # package 59 (P6): DR, resistances, SR, iterative, stance
         self.box.addWidget(self.defense_row)
+        self.holder = QWidget()                # package 80: the list of attacks, may leave for the middle column
+        self.holder.setObjectName("list_inner")
+        place = QVBoxLayout(self.holder)
+        place.setContentsMargins(0, 0, 0, 0)
         self.attacks_title = QLabel()
         self.attacks_title.setObjectName("block_title")
-        self.box.addWidget(self.attacks_title)
+        place.addWidget(self.attacks_title)
         inner = QWidget()
         inner.setObjectName("list_inner")
         lay = QVBoxLayout(inner)
@@ -81,9 +85,11 @@ class CombatBlock(Block):
         lay.addWidget(self.attack_list)
         lay.addStretch(1)
         attacks = QHBoxLayout()
-        attacks.addWidget(self.scrolling(inner, ATTACKS_LEAST), 1)
+        self.scroll_area = self.scrolling(inner, ATTACKS_LEAST)
+        attacks.addWidget(self.scroll_area, 1)
         attacks.addWidget(self.attack_list.side, 0, Qt.AlignTop)
-        self.box.addLayout(attacks, 1)
+        place.addLayout(attacks, 1)
+        self.box.addWidget(self.holder, 1)
         self.message = QLabel()
         self.message.setObjectName("message")
         self.message.setWordWrap(True)
@@ -105,8 +111,14 @@ class CombatBlock(Block):
         side = self.attack_list.side
         return (0, 0) if side.isHidden() else (side.minimumSizeHint().width(), side.minimumSizeHint().height())
 
+    def side_width(self):
+        return self._side()[0]
+
+    def side_height(self):
+        return self._side()[1]
+
     def room(self, width):
-        side = self._side()[0]
+        side = 0 if self.area is None else self._side()[0]     # package 80: the list may be elsewhere
         return max(1, super().room(width) - (side + max(0, self.box.spacing()) if side else 0))
 
     def want_height(self, width):
@@ -160,7 +172,8 @@ class CombatBlock(Block):
         self.attacks_title.setText(tr("combat.attacks"))
         self.buttons[FOLD].setText(tr("layout.act.attacks", n=n))
         self.attacks_title.setVisible(bool(n) and not self.folded)
-        self.area.setVisible(bool(n) and not self.folded)
+        self.holder.setVisible(bool(n) and not self.folded)
+        self.scroll_area.setVisible(bool(n) and not self.folded)
         self.attack_list.side.setVisible(bool(n) and not self.folded)
         self.buttons[FOLD].setVisible(bool(n) and self.folded)
         self.stale = True

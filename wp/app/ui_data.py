@@ -325,5 +325,5 @@ def cast_offer(session, spid="", circle=0, metamagic="", metamagic_up=None):
     out["circle"] = r.info.get("circle", c)
     out.update(mana=cost.mana, balance=cost.balance, overload=cost.overload, slot=cost.slot_circle,
                ot=res.ot_gained, pain=res.pain_gained, concentration_dc=res.concentration_dc,
-               mana_penalty=r.info.get("penalty", 0))
+               mana_penalty=r.info.get("penalty", 0), other=r.info.get("other"))
     return out

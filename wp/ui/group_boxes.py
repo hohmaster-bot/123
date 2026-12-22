@@ -83,6 +83,9 @@ class ManeuverForm(StanceForm):
             box.setValue(int(self.row.get(key, 0)))
             self.form.addRow(tr("create.maneuver." + key), box)
             self.numbers[key] = box
+        self.attack = QCheckBox(tr("create.maneuver.counts_attack"))     # package 80: a group's maneuver has tags
+        self.attack.setChecked(self.row.get("counts_attack") is not False)
+        self.form.addRow(self.attack)
         self.unarmed = QCheckBox(tr("create.maneuver.unarmed"))
         self.unarmed.setChecked(bool(self.row.get("unarmed", False)))
         self.form.addRow(self.unarmed)
@@ -92,6 +95,10 @@ class ManeuverForm(StanceForm):
         out.update({k: int(b.value()) for k, b in self.numbers.items()})
         out["level"] = self.level.currentData()
         out["unarmed"] = self.unarmed.isChecked()
+        if not self.attack.isChecked():
+            out["counts_attack"] = False
+        else:
+            out.pop("counts_attack", None)
         return out
 
 

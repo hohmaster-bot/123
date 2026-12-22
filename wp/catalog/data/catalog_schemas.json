@@ -178,7 +178,8 @@
    {"name": "sr", "type": "str"},
    {"name": "book", "type": "str"},
    {"name": "levels", "type": "str"},
-   {"name": "status_block", "type": "list"}
+   {"name": "status_block", "type": "list"},
+   {"name": "use_cost", "type": "dict"}, {"name": "usage", "type": "dict"}, {"name": "pools", "type": "list"}
   ],
   "statuses": [
    {"name": "duration", "type": "str", "allowed": ["ticks", "end_of_combat", "infinite", "instant", "short_rest", "long_rest"]},

@@ -7,8 +7,14 @@ from wp.settings.lite import (ATTACKS, BAR, BLOCKS, DEFENSE, DOLL, FIGHT, KINDS,
 NAMED = {"narrative": "lite.panel.narrative", BAR: "lite.bar", PILL: "layout.lite.pill"}
 
 
+SPELL_PAGE = "spells"                  # package 80: the shipped fourth page, there for a character who has spells
+
+
 def pages(session):
-    return _lite.pages(session.profile(MODE))
+    """The pages of now; the shipped page of the spells stays away from a character without any (the editor mode shows it)."""
+    ch = session.character
+    none = not (ch is not None and ch.spells) and not session.editor_mode
+    return tuple(p for p in _lite.pages(session.profile(MODE)) if not (none and p["id"] == SPELL_PAGE))
 
 
 def page_name(tr, page):

@@ -191,7 +191,7 @@ def _():
     clean = (dict(s.profile("lite")["plates"]), s.profile("lite")["scale"])
     w.files.open_name(first)
     kept = s.profile("lite")
-    return (live,) + clean + (tuple(kept["plates"]["combat/life"]) == (500, 90, 300, 0) and len(kept["pages"]) == 2, kept["scale"])
+    return (live,) + clean + (tuple(kept["plates"]["combat/life"]) == (500, 90, 300, 0) and len(kept["pages"]) == 3, kept["scale"])
 
 
 @S.case("small-and-light", "1366 x 728, the light theme, a fight with statuses: every plate inside the screen, no two over one another",

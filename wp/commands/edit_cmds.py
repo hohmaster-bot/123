@@ -233,6 +233,13 @@ def _status_end(st):
     return replace(st, remaining=st.full_ticks, nominal_rounds=0) if st.active and st.full_ticks > 0 else st
 
 
+def with_group(it):
+    """Package 80: a weapon without a group is a simple one (RULES/weapons.md): it gets the group, else no attack."""
+    from wp.catalog.weapons_catalog import BASIC
+    from wp.model.character import WEAPON
+    return replace(it, groups=(BASIC,)) if it.kind == WEAPON and not it.groups else it
+
+
 @command
 def edit_entry(ch, collection="", oid="", **fields):
     key, rec = _find(ch, collection, oid)
@@ -240,6 +247,8 @@ def edit_entry(ch, collection="", oid="", **fields):
     if key == "weapon.name" and new_rec.weapon.name != oid:
         raise CommandError("ids cannot be changed: weapon.name", "id_not_editable", values=("weapon.name",))
     _check_effects(new_rec)
+    if collection == "items" and ("groups" in fields or "kind" in fields):
+        new_rec = with_group(new_rec)
     if collection == "statuses" and ("duration" in fields or "full_ticks" in fields):
         new_rec = _status_end(new_rec)
     rows = tuple(new_rec if _oid(r, key) == oid else r for r in getattr(ch, collection))

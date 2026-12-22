@@ -70,8 +70,8 @@ def _():
 
 
 @S.case("order", "Up, Down, \"Take off\", the numbers of the place, \"By itself\"; the page to the left, renamed, removed", (
-    ["fight", "life", "statuses", "attacks", "defense", "quick"], [500, 100, 320, 0], True, ["skills", "combat", "doll"], "Boj!",
-    ["skills", "doll"]))
+    ["fight", "life", "statuses", "attacks", "defense", "quick"], [500, 100, 320, 0], True, ["skills", "combat", "doll", "spells"], "Boj!",
+    ["skills", "doll", "spells"]))
 def _():
     s, w, m = lite("order")
     dlg = editor(s, m)

@@ -42,7 +42,8 @@ def carrier_ref(pool):
 
 
 CARRIERS = {"item": ("items", "iid"), "feat": ("feats", "fid"), "status": ("statuses", "sid"),
-            "group": ("weapons", "gid")}                     # package 79b: a weapon group / style
+            "group": ("weapons", "gid"),                     # package 79b: a weapon group / style
+            "spell": ("spells", "spid")}                     # package 80: a spell with its own resource
 
 
 def giver(ch, pool):

@@ -13,7 +13,7 @@ from dataclasses import replace
 
 from wp.model.character import Usage
 
-KINDS = ("item", "status", "feat", "attack", "maneuver", "pick")
+KINDS = ("item", "status", "feat", "attack", "maneuver", "pick", "spell")
 PICK = "pick"                      # a once-per-combat mastery pick; id "<weapon node id>:<slot>" (package 17)
 SHORT_REST = "short_rest"
 LONG_REST = "long_rest"
@@ -24,7 +24,7 @@ MANUAL = "manual"
 RECHARGES = (SHORT_REST, LONG_REST, COMBAT_START, COMBAT_END, CYCLE_END, MANUAL)
 SHOWN = (COMBAT_END, SHORT_REST, LONG_REST, CYCLE_END, MANUAL, COMBAT_START)   # the owner's five, then the old one
 _FIELD = {"item": ("items", "iid"), "status": ("statuses", "sid"), "feat": ("feats", "fid"),
-          "attack": ("attacks", "rid"), "maneuver": ("maneuvers", "mid")}
+          "attack": ("attacks", "rid"), "maneuver": ("maneuvers", "mid"), "spell": ("spells", "spid")}
 
 
 def pick_id(entry, pick):

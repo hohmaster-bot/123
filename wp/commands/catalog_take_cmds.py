@@ -192,7 +192,8 @@ def _built(ch, kind, entry, levels=None):
         item = convert.entry_to_item(kind, entry, _new_iid(ch, entry), levels)
     except (KeyError, ValueError, TypeError, AttributeError) as e:
         raise CommandError("bad entry %s: %s" % (entry["id"], e), "bad_entry", values=(entry["id"],))
-    return _laid(ch, item)
+    from wp.commands.edit_cmds import with_group
+    return _laid(ch, with_group(item))
 
 
 def _circle(entry):
@@ -206,12 +207,28 @@ def _spell(ch, entry, cost):
     from wp.model.character import Spell
     if any(s.source == CATALOG + entry["id"] for s in ch.spells):
         raise CommandError("spell already in the list: %s" % entry["id"], "spell_already_taken", values=(entry["id"],))
+    usage, spend = spell_cost_of(entry)
     sp = Spell(ids.make_id(entry["name"], (s.spid for s in ch.spells)), entry["name"], _circle(entry),
                CATALOG + entry["id"], int(cost), classes=tuple(str(c) for c in entry.get("classes", ())),
                text=str(entry.get("description", "")), mana_cost=_mana(entry), damage=_damage(entry),
-               status_block=status_block(entry),
+               status_block=status_block(entry), use_cost=spend, usage=usage,
+               pools=itf.decode("pools", entry.get("pools") or ()),
                **{k: str(entry.get(k, "") or "") for k in SPELL_CARD})
     return replace(ch, spells=ch.spells + (sp,))
+
+
+def spell_cost_of(entry):
+    """Package 80: (the charges, what a cast spends instead of mana) of a spell entry; (None, "") = mana."""
+    usage = itf.decode("usage", entry.get("usage"))
+    cost = entry.get("use_cost") or {}
+    what, n = str(cost.get("resource", "")), int(cost.get("amount", 1))
+    if not what:
+        return None, ""
+    if what == "charges":
+        return usage, "charges"
+    if what in ("pool", "grant"):
+        return usage, "%s:%s:%d" % (what, cost.get("pool", ""), n)
+    raise CommandError("bad entry %s: unknown cost %r" % (entry["id"], what), "bad_entry", values=(entry["id"],))
 
 
 SPELL_CARD = ("school", "casting_time", "components", "range", "target", "area", "duration", "save", "sr", "book",

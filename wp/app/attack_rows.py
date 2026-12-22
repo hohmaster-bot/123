@@ -115,7 +115,9 @@ def attack_rows(ch):
 
 
 def maneuver_row(ch, m):
+    record = next((x for x in ch.maneuvers if x.mid == m.mid), None)
     return {"kind": "maneuver", "id": m.mid, "name": m.name, "available": bool(m.available),
+            "counts": record is not None and mv.counts_attack(record),     # package 80: copying it is an attack
             "reasons": tuple(m.reasons), "cost": tuple(m.cost),
             "weapons": tuple((_name(ch, w.item), int(w.to_hit), int(w.damage), int(w.cmb)) for w in m.weapons),
             "rows": tuple(attack_row(ch, w.view) for w in m.weapons if w.view is not None)}    # the copied roll

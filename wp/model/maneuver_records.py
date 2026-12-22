@@ -43,6 +43,7 @@ class Maneuver:
     usage: Optional[Usage] = None      # charges and cooldown (package 14 B)
     required_group: str = ""           # package 79b: a maneuver a weapon group / style brings (model/group_sources.py)
     required_level: int = 0            # the level of that group from which it works; 0 = at once
+    counts_attack: Optional[bool] = None   # package 80: an attack of the round; None = yes with weapon tags or a to-hit
 
     def __post_init__(self):
         freeze_fields(self, ("extra",))

@@ -185,6 +185,11 @@ def record(session, collection, oid):
     return rec
 
 
+def when(form):
+    """Package 80: the fields of a form that are shown only for one value of another field, or None."""
+    return DEF["forms"].get(form, {}).get("when")
+
+
 def collection_of(form):
     """Package 52: a short form of a collection ("items_own", "items_base", "feats_own") names its collection."""
     spec = DEF["forms"].get(form, {})
@@ -198,6 +203,10 @@ def _entry_fields(session, form, oid):
     for key in DEF["forms"][form]["fields"]:
         value, t, nested_opt = _resolve(rec, key)
         out.append(_field(session, collection, key, value, t, nested_opt=nested_opt))
+    if collection == "maneuvers":          # package 80: the tick shows what holds now, untouched = not said
+        from wp.model import maneuver_view as mv
+        out = [f._replace(kind=BOOL, choices=None, value=mv.counts_attack(rec)) if f.key == "counts_attack" else f
+               for f in out]
     if form in USE_FORMS:                  # package 78: "use as", only for a weapon with two or more ways
         from wp.app import mastery_data
         state = mastery_data.use_state(session, oid)

@@ -54,6 +54,12 @@ class ManeuverView:
     granted_by: Tuple[str, ...] = ()   # feats whose granted_maneuvers list this maneuver
 
 
+def counts_attack(m):
+    """RULES/combat.md "A maneuver that is an attack" (package 80): the tick of the record; not said = on when it names
+    weapon tags or has a to-hit number of its own."""
+    return bool(m.required_tags or m.to_hit) if m.counts_attack is None else bool(m.counts_attack)
+
+
 def weapon_tags(item):
     return set(rec.attack_groups(item)) | ({item.wkind} if item.wkind else set())
 
@@ -71,7 +77,7 @@ def _held_weapons(ch):
 
 def unarmed_possible(ch):
     """No weapon (an item with weapon groups) in the hands."""
-    return not any(it.groups for it in ch.items if itm.in_hand(it))
+    return not any(it.groups or it.kind == "weapon" for it in ch.items if itm.in_hand(it))
 
 
 def _extra(ch, m):

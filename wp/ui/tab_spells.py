@@ -145,6 +145,9 @@ class SpellsPage(Page):
     def cost_text(self, tr, o):
         if o.get("refusal") is not None:
             return tr("tabs_page.spells.cost_refused")
+        if o.get("other"):                     # package 80: its own charges or a resource instead of mana
+            kind, name, n = o["other"]
+            return tr("tabs_page.spells.cost_" + kind, name=name, n=n, mana=o["mana"], balance=o["balance"])
         if o.get("slot") is not None:
             return tr("tabs_page.spells.cost_slot", n=o["slot"], overload=o["overload"])
         return tr("tabs_page.spells.cost_mana", mana=o["mana"], balance=o["balance"], overload=o["overload"])

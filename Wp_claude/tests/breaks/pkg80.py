@@ -1,0 +1,31 @@
+"""Break registry: package 80 part 0: own weapons without a group, another cost of a spell, a maneuver that is an attack,
+the pages of the radial menu and of Lite, the place of the attack list."""
+PA = ("ui/test_p80a.py",)
+EC, AC = "wp/commands/edit_cmds.py", "wp/commands/attack_cmds.py"
+MV, CC = "wp/model/maneuver_view.py", "wp/commands/combat_cmds.py"
+LD, RD = "wp/app/lite_data.py", "wp/app/radial_data.py"
+
+ENTRIES = [
+    dict(id="p80-simple-group", file=EC, old="groups=(BASIC,)) if it.kind == WEAPON and not it.groups else it",
+         new="groups=()) if it.kind == WEAPON and not it.groups else it", suites=PA,
+         rule="0.1: a weapon saved without a group is a simple one and keeps its attack"),
+    dict(id="p80-maneuver-default", file=MV,
+         old="return bool(m.required_tags or m.to_hit) if m.counts_attack is None else bool(m.counts_attack)",
+         new="return False if m.counts_attack is None else bool(m.counts_attack)", suites=PA,
+         rule="0.8: weapon tags or a to-hit number: the tick is on by default"),
+    dict(id="p80-maneuver-moves", file=AC,
+         old="return commit(replace(ch, iterative_count=ch.iterative_count + 1), \"use_maneuver\",",
+         new="return commit(ch, \"use_maneuver\",", suites=PA, rule="0.8: a maneuver that is an attack moves the series"),
+    dict(id="p80-other-mana", file=CC,
+         old="mana_cost, caster = up * int(rd.const(\"magic.metamagic_mana_per_circle\", ch)), mg.MAGE",
+         new="caster = mg.MAGE", suites=PA, rule="0.6: a spell with another cost spends no mana"),
+    dict(id="p80-other-pay", file=CC, old="        new, spent = _pay_other(new, spid, other)\n",
+         new="        spent = (\"charges\", \"\", 1)\n", suites=PA, rule="0.6: the other cost is spent by the cast"),
+    dict(id="p80-spell-page", file=LD, old="if not (none and p[\"id\"] == SPELL_PAGE))", new=")", suites=PA,
+         rule="0.2: Lite shows the page of the spells only to a character who has spells"),
+    dict(id="p80-menu-tabs", file=RD, old="    if m[\"source\"] == \"pages\" and not lite:", new="    if False:",
+         suites=PA, rule="0.2: in the full window the menu of the pages holds its tabs"),
+    dict(id="p80-attacks-place", file="wp/ui/attacks_part.py", old="        if not self.taken():\n            c = self.combat",
+         new="        if False:\n            c = self.combat", suites=PA,
+         rule="0.5: below 1920 the attacks stand under the statuses"),
+]

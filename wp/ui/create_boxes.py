@@ -128,7 +128,7 @@ class CostBox(QWidget):
     """What using an ability costs: nothing, mana, spirit, slots of a circle, its own charges, a resource the character
     has, or a new own resource (made with the ability: a name and a maximum)."""
 
-    def __init__(self, win, entry):
+    def __init__(self, win, entry, spell=False):
         super().__init__()
         tr = win.tr
         self.old = dict(entry.get("use_cost") or {})
@@ -136,8 +136,8 @@ class CostBox(QWidget):
         lay = QFormLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         self.kind = QComboBox()
-        for k in (NONE,) + RESOURCES + (CHARGES,):
-            self.kind.addItem(tr("create.cost." + (k or "none")), (k, ""))
+        for k in (NONE,) + (() if spell else RESOURCES) + (CHARGES,):     # package 80: a spell costs mana by default
+            self.kind.addItem(tr("create.cost." + (k or ("mana_default" if spell else "none"))), (k, ""))
         ch = win.session.character
         for p in (ch.pools if ch is not None else ()):
             self.kind.addItem(tr("create.cost.pool", name=p.name), (POOL, p.pid))

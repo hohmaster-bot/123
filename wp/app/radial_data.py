@@ -26,12 +26,15 @@ def _cell(kind, oid, name):
     return {"kind": kind, "id": oid, "name": name}
 
 
-def items(session, tr, m, lite=True):
-    """The cells of the menu `m` of this moment; lite = False: the full window, where a page is its tab."""
+def items(session, tr, m, lite=True, tabs=()):
+    """The cells of the menu `m` of this moment; lite = False: the full window, where the pages are its tabs (package 80:
+    `tabs` = the visible ones in their order)."""
     if m["source"] == LIST:
         return tuple(x for x in m["items"] if x["kind"] in qc.KINDS)
+    if m["source"] == "pages" and not lite:
+        return tuple(_cell(qc.PAGE, qm.TAB + t, tr("tab." + t)) for t in tabs)
     if m["source"] == "pages":
-        return tuple(_cell(qc.PAGE, p["id"], ld.page_name(tr, p)) for p in ld.pages(session) if lite or qm.tabs_of(p))
+        return tuple(_cell(qc.PAGE, p["id"], ld.page_name(tr, p)) for p in ld.pages(session))
     if m["source"] == "attacks":
         return tuple(_cell(qc.ATTACK, r["id"], qm.attack_name(tr, r)) for r in qm.attacks(session))
     return tuple(_cell(qc.MANEUVER, r["id"], r["name"]) for r in qm.favorite_maneuvers(session))

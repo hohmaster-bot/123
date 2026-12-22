@@ -721,3 +721,16 @@ Where the answer lives: ARCH/decision_log.md. Add new moved entries at the END; 
   Closed (owner, package 79): yes ("Dobavj"): the item forms and the catalog form of a weapon have the list of level names, stored as required_level.
 - Q524 | Package 78 B (RULES/gear.md "Mastery in item numbers", [OWNER] package 8 R3: "no record -> no picks"): since package 77 a weapon in the hands has an attack without a record, and since package 78 that attack uses the way with the highest level. Should the picks "weapon HP +1" / "durability +30% / +70%" of that way also raise the HP and hardness of a weapon that has no record of its own? | no: the written rule stays | open (package 78)
   Closed (owner, package 79): the bonuses "weapon HP" and "durability" work when the weapon is worn and the right weapon group type is chosen (RULES/gear.md "Mastery in item numbers").
+
+- Q525 | Package 79 part 0.3 (the check of Q523): the short form of an own item ("Change own" of "Inventory") has no weapon groups and no damage dice, so an own weapon gets its attack only through the full form (the editor mode). Should the short form of an own item get "weapon groups" and the damage dice for a weapon? | yes, for the kind weapon | open (package 79)
+  Closed (owner, package 80): yes: the short form of an own weapon asks groups, dice (medium / small), damage type, crit.
+- Q526 | Package 79 part C: in the full window the menu «Страницы» shows only the Lite pages that have a tab of their own («Навыки», «Кукла»); «Бой» is the main window itself. Should it offer all the tabs of the window there instead? | no: a list of one's own can hold more | open (package 79)
+  Closed (owner, package 80): yes: in the full window the source "Pages" offers the visible tabs; in Lite its pages.
+- Q527 | Package 79b part A: the form of a new spell asks the circle and the mana cost; spirit, own charges and an own resource (ki) are asked for abilities only. Does a spell need them too? | no: a spell spends mana (or its slot by the class)
+  Closed (owner, package 80): a spell may also cost own charges or an own resource; mana stays the default.
+- Q528 | Package 79b part A: the chooser «Создать...» has no «Квирк»: a quirk has no catalog entry to make. Should a quirk be made from the chooser too? | no: quirks stay in their own window
+  Closed (owner, package 80): no quirk in the chooser.
+- Q529 | Package 79b part E: a maneuver is copied but is not counted as an attack of the series, even in combat (the count moves only by the attack rows). Should a maneuver move the iteration too? | no: the player presses the four buttons by hand
+  Closed (owner, package 80): a maneuver with an attack roll counts as an attack of the round.
+- Q530 | Package 79b part F: in a radial menu the right button cancels; over an attack it now opens a small menu (attack, copy, free attack). Is that right? | yes: Esc, the centre and a click past the wheel still cancel
+  Closed (owner, package 80): yes, as built.

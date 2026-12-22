@@ -700,7 +700,8 @@
    "pages": [
     {"id": "combat", "name": "", "panels": ["life", "fight", "statuses", "attacks", "defense", "quick"]},
     {"id": "skills", "name": "", "panels": ["skills", "quick"]},
-    {"id": "doll", "name": "", "panels": ["doll", "quick"]}
+    {"id": "doll", "name": "", "panels": ["doll", "quick"]},
+    {"id": "spells", "name": "", "panels": ["spells", "quick"]}
    ],
    "plates": {}
   }

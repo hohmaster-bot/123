@@ -59,6 +59,11 @@ A spell is: name + damage (if any) + range or AoE (if any) + optional effect (bo
   circle); the price (training.md) and the cast cost follow the chosen circle, stored on the character's spell; never
   refused by class. Tested: Fireball as circle 3 = price 110, cast 5 mana; as circle 4 = 180, 7 mana.
 
+## Another cost [OWNER, package 80, Q527]
+A spell costs mana unless it says otherwise: its own charges, or a resource (one of the sheet or one it brings). The
+cast then spends that instead of mana: no mana, no armor surcharge, no slot; balance and concentration as usual; a
+metamagic surcharge stays in mana (assumption, open question). Not enough = refused, nothing spent.
+
 ## Spell damage [OWNER, package 54, decision 6]
 - "Урон у заклинаний как правило несколько кубов на уровень или +куб каждые 2 уровня. Надо просто иметь возможность
   добавить это в уроне."

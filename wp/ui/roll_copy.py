@@ -119,7 +119,8 @@ def maneuver_of(session, mid):
     return next((r for r in ar.rows(session) if r["kind"] == "maneuver" and r["id"] == mid), None)
 
 
-def copy_maneuver(win, mid, cmb=False):
+def copy_maneuver(win, mid, cmb=False, run=None):
+    """In combat a maneuver that counts as an attack IS one (package 80): the text of now, then the series goes on."""
     tr, session = win.tr, win.session
     row = maneuver_of(session, mid)
     if row is None or not row["rows"]:
@@ -132,8 +133,25 @@ def copy_maneuver(win, mid, cmb=False):
         rows = [dict(r, name=qm.attack_name(tr, r)) for r in row["rows"]]
         text = rt.maneuver(tr, row["name"], rows, fmt(session), parts(session))
         total = to_hit
+    if row["counts"] and session.view("combat")["in_combat"]:
+        result = (run or _run(win))("use_maneuver", mid=mid)
+        if not result.ok:
+            return None
     put(win, text, short(row["name"], total))
     return text
+
+
+def _run(win):
+    """The run of the combat block (journal line, the refusal said, the window refreshed)."""
+    combat = win.blocks.get("combat")
+    if combat is not None:
+        return combat.run
+
+    def run(command, **params):
+        r = win.session.dispatch(command, **params)
+        win.character_changed()
+        return r
+    return run
 
 
 def copy_check(win, number, name):

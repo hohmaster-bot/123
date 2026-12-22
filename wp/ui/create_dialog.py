@@ -82,7 +82,7 @@ class ViewDialog(FormDialog):
             w = cb.UsageBox(tr, values.get("usage"), cr.VIEWS[self.view].get("recharge_first", ""))
             grid.addRow(tr("create.usage"), w)
         elif key == cr.COST:
-            w = cb.CostBox(self.win, values)
+            w = cb.CostBox(self.win, values, spell=self.kind == "spells")
             grid.addRow(tr("create.cost.title"), w)
         else:
             from wp.ui import group_boxes

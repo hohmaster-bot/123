@@ -66,8 +66,8 @@ def _():
     return first, ground(lt.grab().toImage())
 
 
-@S.case("keys", "the full window holds only two keys: the switch and the exit; Lite also fold, through, three pages and the eight cells of "
-        "the first row, the menus on F1 and F2; folded Lite gives F1-F4 back", (["Ctrl+Alt+Q", "Ctrl+Shift+W"], 4 + 3 + 8 + 2, ["Ctrl+Alt+H", "Ctrl+Alt+O", "Ctrl+Alt+Q", "Ctrl+Shift+W"], False, "F2"))
+@S.case("keys", "the full window holds only two keys: the switch and the exit; Lite also fold, through, four pages (the fourth: a character with spells, package 80) and the eight cells of "
+        "the first row, the menus on F1 and F2; folded Lite gives F1-F5 back", (["Ctrl+Alt+Q", "Ctrl+Shift+W"], 4 + 4 + 8 + 2, ["Ctrl+Alt+H", "Ctrl+Alt+O", "Ctrl+Alt+Q", "Ctrl+Shift+W"], False, "F2"))
 def _():
     s, w, m = lite("keys", enter=False)
     m.sync()
@@ -144,10 +144,11 @@ def _():
     plain = ru("keys.plain") in box.pages["doll"].note.text()
     s.settings("lite_page_remove", pid="doll")
     s.settings("lite_page_remove", pid="skills")
+    s.settings("lite_page_remove", pid="spells")
     return told, under, works, plain, s.settings("lite_page_remove", pid="combat").reason
 
 
-@S.case("typing-a-key", "while a key is chosen in the settings the global keys wait, or F3 would switch the page", (0, 4 + 3 + 8 + 1))
+@S.case("typing-a-key", "while a key is chosen in the settings the global keys wait, or F3 would switch the page", (0, 4 + 4 + 8 + 1))
 def _():
     from PySide6.QtGui import QFocusEvent
     s, w, m = lite("typing")
@@ -172,7 +173,7 @@ def _():
     return stays, m.lite.isVisible(), m.hotkeys.keys
 
 
-@S.case("no-pages", "a lite profile whose pages have no panels shows the shipped ones", (["combat", "skills", "doll"], True))
+@S.case("no-pages", "a lite profile whose pages have no panels shows the shipped ones", (["combat", "skills", "doll", "spells"], True))
 def _():
     s, w, m = lite("nopages")
     s.settings("profile_set", mode="lite", pid="default", pages=[{"id": "x"}])

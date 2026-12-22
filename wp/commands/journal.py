@@ -29,7 +29,7 @@ KIND = {
     "rest": ("short_rest", "long_rest", "long_rest_end_combat"),
     "injury": ("add_injury", "remove_injury"),
     "stance": ("set_active_stance",),
-    "combat": ("start_combat", "end_combat", "tick", "use_attack", "free_attack", "set_iterative_count"),
+    "combat": ("start_combat", "end_combat", "tick", "use_attack", "use_maneuver", "free_attack", "set_iterative_count"),
     "purchase": ("buy_ability", "buy_skill_rank", "buy_hp", "buy_weapon_grade", "buy_base_slot", "buy_shield_grade",
                  "buy_armor_grade", "buy_language", "buy_combat_basics", "buy_maneuver", "buy_item_qualification",
                  "buy_attention_course", "buy_reaction", "buy_seed", "sprout_seed", "make_language_native",

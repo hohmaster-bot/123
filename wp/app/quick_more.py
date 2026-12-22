@@ -14,6 +14,7 @@ from wp.model.stance_view import stance_view
 NL = "\n"
 ATTACK_ROW, MANEUVER_ROW = "attack", "maneuver"
 FAVORITE = "maneuver:"                 # Character.favorites of a maneuver
+TAB = "tab:"                           # package 80: a PAGE cell that is one tab of the full window (radial menu)
 
 
 def tabs_of(page):
@@ -78,6 +79,8 @@ def damage_short(r):
 
 
 def _page(session, tr, cell):
+    if cell["id"].startswith(TAB):
+        return qc.State(tr("tab." + cell["id"][len(TAB):]))
     p = page_of(session, cell["id"])
     return None if p is None else qc.State(ld.page_name(tr, p))
 
