@@ -44,7 +44,7 @@ def _():
             and lines[2:4] == [TEAM, THANKS] and "Claude" in lines[4] and len(lines) == 5)
 
 
-@S.case("tabs", "a tab for every license text, none empty", (5, True))
+@S.case("tabs", "a tab for every license text and the data sources, none empty", (6, True))
 def _():
     w = window("tabs")
     w.actions["about"].trigger()

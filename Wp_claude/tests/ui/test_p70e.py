@@ -193,6 +193,8 @@ def _squares():
     bar.choose("buy_reaction")
     bar.buy()
     pump()
+    w.blocks["tabs"].select("skills")         # package 79: the training tab may take the whole window
+    pump()
     bought = len(c.reaction_squares) - first[1]
     s.set_editor_mode(True)
     s.dispatch("add_entry", collection="items", record=Item("ring", "Ring", slot="fingers", equipped=True, effects_off=(

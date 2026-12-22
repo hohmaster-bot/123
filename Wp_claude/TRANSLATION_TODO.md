@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3010)
+## Лишние ключи (нигде не нужны) (3050)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1529,6 +1529,7 @@
 - `keys.group.modes`
 - `keys.group.pages`
 - `keys.menu`
+- `keys.menus_button`
 - `keys.more`
 - `keys.none`
 - `keys.note`
@@ -1675,6 +1676,7 @@
 - `lite.act.fold`
 - `lite.act.full`
 - `lite.act.lite`
+- `lite.act.menus`
 - `lite.act.pages`
 - `lite.act.settings`
 - `lite.act.through`
@@ -1840,6 +1842,37 @@
 - `menu.theme_follow_system`
 - `menu.unnamed`
 - `menu.view`
+- `menus.add`
+- `menus.button.add`
+- `menus.button.delete`
+- `menus.button.down`
+- `menus.button.item_add`
+- `menus.button.item_down`
+- `menus.button.item_remove`
+- `menus.button.item_up`
+- `menus.button.rename`
+- `menus.button.reset`
+- `menus.button.up`
+- `menus.delete_ask`
+- `menus.hint`
+- `menus.items`
+- `menus.items_auto.attacks`
+- `menus.items_auto.maneuvers`
+- `menus.items_auto.pages`
+- `menus.items_empty`
+- `menus.items_many`
+- `menus.name`
+- `menus.new`
+- `menus.none`
+- `menus.preview`
+- `menus.rename`
+- `menus.reset_ask`
+- `menus.source`
+- `menus.source.attacks`
+- `menus.source.list`
+- `menus.source.maneuvers`
+- `menus.source.pages`
+- `menus.title`
 - `move.burrow`
 - `move.climb`
 - `move.fly`
@@ -2036,6 +2069,12 @@
 - `quick.tip`
 - `quick.tip_key`
 - `quick.tip_number`
+- `radial.charges`
+- `radial.empty`
+- `radial.hint`
+- `radial.mana`
+- `radial.rounds`
+- `radial.stance_on`
 - `reason.damage_must_0`
 - `reason.effect_value_needed`
 - `reason.hit_two_stats`
@@ -2178,6 +2217,7 @@
 - `settings_tab.section.lite`
 - `settings_tab.section.look`
 - `settings_tab.section.modes`
+- `settings_tab.section.quick`
 - `settings_tab.style.flat`
 - `settings_tab.style.glass`
 - `settings_tab.text_size`

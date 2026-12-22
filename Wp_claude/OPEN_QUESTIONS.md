@@ -86,3 +86,4 @@ Confirmed in bulk by the owner 2026-12-06 (package 44, 176 entries): ARCH/questi
 
 ## Package 79 (owner answers 2026-12-22, big tabs, the radial menu)
 - Q525 | Package 79 part 0.3 (the check of Q523): the short form of an own item ("Change own" of "Inventory") has no weapon groups and no damage dice, so an own weapon gets its attack only through the full form (the editor mode). Should the short form of an own item get "weapon groups" and the damage dice for a weapon? | yes, for the kind weapon | open (package 79)
+- Q526 | Package 79 part C: in the full window the menu «Страницы» shows only the Lite pages that have a tab of their own («Навыки», «Кукла»); «Бой» is the main window itself. Should it offer all the tabs of the window there instead? | no: a list of one's own can hold more | open (package 79)

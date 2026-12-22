@@ -38,7 +38,8 @@ S.case("r-empty", "pkg 35: a hero without skills / feats / drives gives empty ro
     lambda: (tl.skill_rows(vw.VIEWS["skills"](HERO)), tl.feat_rows(vw.VIEWS["sheet"](HERO)),
              tl.drive_rows(vw.VIEWS["notebook"](HERO))))
 S.case("r-heavy", "UI_WISHES 9: the heavy tabs get the expand button",
-       ("skills", "inventory", "pouch", "doll", "base", "training", "catalogs"))(      # package 69: the item tabs
+       ("skills", "inventory", "pouch", "doll", "base", "training", "catalogs",       # package 69: the item tabs
+        "class", "race", "feats", "abilities", "narrative", "drives", "journal"))(      # package 79: the big tabs
     lambda: tl.HEAVY)
 
 

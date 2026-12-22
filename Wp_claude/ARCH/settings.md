@@ -64,11 +64,11 @@ max, group, i18n label and description ids). Code never lists setting keys by ha
 ## Hotkeys
 - Package 76 (owner): ONE table for the whole program, the app setting `hotkeys` {action: key}, only what differs from the schema
   default; "" = no key (`wp/settings/keys.py`; commands key_set, key_reset, keys_reset). Actions: toggle_mode, exit, fold, through,
-  sheet, page:<page id>, cell:<row>:<column>. Defaults: Ctrl+Shift+W, Ctrl+Alt+Q / H / O, F2-F4 the pages, Ctrl+Shift+1..0 the first
+  sheet, page:<page id>, cell:<row>:<column>, menu:<id> (package 79). Defaults: Ctrl+Shift+W, Ctrl+Alt+Q / H / O, F2-F4 the pages, Ctrl+Shift+1..0 the first
   row of the quick panel; the second row has none. Package 77: not Ctrl+Alt+digit (Ctrl+Alt is AltGr on the European layouts: AltGr+2 = @
   could not be typed while Lite was unfolded); a Ctrl+Alt key that types a sign on a layout of this Windows warns (`overlay_win.altgr`).
 - A key used twice is a WARNING, never refused; the first action of the table works. `wp/app/key_table.py`: the rows (groups modes,
-  pages, cells, full), `double`, `wanted` = what must be registered now. A page or a cell that is gone leaves no key behind.
+  pages, cells, menus, full), `double`, `wanted` = what must be registered now. A page or a cell that is gone leaves no key behind.
 - Window: Settings > «Клавиши» (`wp/ui/keys_box.py`, `key_edit.py`), the pages also in Settings > «Лайт» and in the page editor.
   A key held by another program and a plain letter / digit are named under the row.
 - Quick buttons keep their own `hotkey` field. Tests: storage/test_pkg76a.py, ui/test_p76a.py; breaks/pkg76.py.
@@ -93,6 +93,21 @@ max, group, i18n label and description ids). Code never lists setting keys by ha
 
 - [package 70] resource_autoswitch is gone (Q484): a flask has the size of resource_size; the width is the most it takes in a
   wide column. An old settings file that names it opens, the field is dropped.
+
+## Radial menus and big tabs (package 79)
+- Radial menus: the classic profile field `radial_menus` = [{id, name, source, items}], source list | pages | attacks |
+  maneuvers; absent = the shipped ones (`wp/settings/data/radial_menus.json`, with the times and the items per wheel). It stays
+  with the CHARACTER, like the cells (`designs.OWN_FIELDS`). Commands menu_add / rename / source / move / items / delete,
+  menus_reset (`wp/settings/radial_menus.py`). Items of a list = cells of the quick panel (`quick_cells.KINDS`, new: page,
+  attack, maneuver, stance): one press for both (`wp/ui/quick_run.py`).
+- Key of a menu = action `menu:<id>` of the ONE key table (group "menus"; F1 pages, F2 attacks). A short action and a menu on
+  one key are a normal pair; two menus on one key warn, the first works.
+- Holding: `wp/ui/hold_keys.py` (no keyboard hook: RegisterHotKey, then GetAsyncKeyState of that key while it is held; in the
+  full window the key events of Qt, not while a text field has the focus). Window `wp/ui/radial_window.py` (a wheel of equal
+  sectors), geometry Qt-free `wp/app/radial.py`, settings `wp/ui/radial_box.py` (Settings > quick access).
+- App setting `big_tabs` (small default / always / never; not part of a design): the tabs of `shell.json` "big_tabs" take the
+  whole window by themselves below its width in units of ui_scale (`wp/ui/big_tabs.py`); never saved, never in combat.
+- Tests: model/test_pkg79*, ui/test_p79a-e; live: tests/live/live_keys.py; breaks/pkg79.py.
 
 ## Autosave and closing (package 51, owner Q379)
 - `autosave` (app, bool, default on; Settings window check box). On: closing the window or the character saves the

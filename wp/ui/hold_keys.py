@@ -18,7 +18,6 @@ from PySide6.QtWidgets import (QAbstractSpinBox, QApplication, QComboBox, QKeySe
 
 from wp.app import key_table as kt
 from wp.app import radial_data as rm
-from wp.settings.keys import norm
 
 DOWN = 0x8000                          # GetAsyncKeyState: the key is down now
 MS = 1000.0
@@ -134,7 +133,7 @@ class FullKeys(QObject):
         text = key_text(event)
         if not text:
             return None
-        same = [a for a in kt.actions(session) if norm(kt.key_of(session, a) or "-") == norm(text)]
+        same = [a for a in kt.actions(session) if kt.norm(kt.key_of(session, a) or "-") == kt.norm(text)]
         mid = next((a[len(kt.MENU):] for a in same if kt.is_menu(a)), None)
         if mid is None:
             return None

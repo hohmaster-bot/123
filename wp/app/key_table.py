@@ -9,7 +9,7 @@ from wp.app import lite_data as ld
 from wp.app import quick_cells as qc
 from wp.app import radial_data as rm
 from wp.settings import keys as ky
-from wp.settings.keys import CELL, EXIT, FOLD, MENU, PAGE, SHEET, THROUGH, TOGGLE  # noqa: F401
+from wp.settings.keys import CELL, EXIT, FOLD, MENU, PAGE, SHEET, THROUGH, TOGGLE, norm  # noqa: F401
 
 MODES, PAGES, CELLS, MENUS, FULL = GROUPS = ("modes", "pages", "cells", "menus", "full")
 ALWAYS = (TOGGLE, EXIT)
