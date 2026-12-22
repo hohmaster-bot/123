@@ -2064,11 +2064,18 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   R2] This includes an ACTIVATED item: +N attack/damage/lucky, armor/shield +N, hardness +2N and extra effects are all
   gone. Test: +3 sword activated at HP 8/13: +3/+3, lucky 17, hardness 16; at HP 0: 0/0, lucky 20, hardness 10.
 - Mastery in item numbers [OWNER, package 8 R3]: the weapon mastery picks "weapon HP +1" and "durability +30% / +70%"
-  of the item's group change its max HP and hardness (weapons.md). The group is the one of the item's main attack
-  record (package 12: every record is a main record; with several, the primary one, else the first, Q76; no record ->
-  no picks). A shield attacks
-  through group Contact, so Contact picks reach a shield the same way. Tests: base 11 + HP pick -> 12 (6 of 12 is
-  broken, 6 of 11 is not); hardness 10 with +30% -> 13, with +30% and +70% -> 20.
+  of the item's group change its max HP and hardness (weapons.md).
+  - A WEAPON [OWNER, package 79, Q524: "Эти бонусы действуют, если оружие надето и выбран правильный тип оружейной
+    группы (который дает прочность и хп, например)"]: the picks of the way the weapon is used with now (chosen: its
+    main attack record; else automatic, the way with the highest level) work while it is in the hands, with or without
+    an attack record. Another way, or not in the hands = no such bonus. The stored HP stays when the weapon is taken
+    off: the present HP is only shown limited by the maximum, so taking it off neither damages nor heals. Tests: base
+    11 + HP pick, in hands the right way 12, another way 11, off 11, on again 12 and the notches unchanged.
+  - A SHIELD (and a thing that is no weapon): the group of its main attack record (package 12: every record is a main
+    record; with several, the primary one, else the first, Q76; no record -> no picks). A shield attacks through
+    group Contact, so Contact picks reach a shield the same way.
+  - Tests: base 11 + HP pick -> 12 (6 of 12 is broken, 6 of 11 is not); hardness 10 with +30% -> 13, with +30% and
+    +70% -> 20.
 - Item HP below 0: destroyed for good (state "destroyed": cannot be activated, cannot be healed; stays in the list,
   grey, removed only by hand).
 - Commands: damage_item(iid, amount), set_item_hp(iid, value) (manual, edit mode).

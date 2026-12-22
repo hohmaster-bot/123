@@ -34,6 +34,13 @@ def aftermaths(session):
     return tuple(here + [(e["id"], e["name"]) for e, _l in cs.merged(session.catalog("statuses")) if e["id"] not in have])
 
 
+def word_level(session, word):
+    """The mastery level of a card's qualification word (weapons catalog meta, Q135), or None."""
+    from wp.catalog import weapons_catalog as wcat
+    level = wcat.qualification_levels(session.catalog("weapons")).get(word)
+    return None if level is None else int(level)
+
+
 def pack_entries(session):
     """What a ready pack may hold (package 77): the abilities of races and classes, the feats, the classes; another entry can be
     typed as <kind>:<id>."""

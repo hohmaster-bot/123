@@ -210,13 +210,6 @@ SCHEMA_KIND = {"str": TEXT, "int": INT, "number": NUMBER, "bool": BOOL, "list": 
                "int_or_null": INT, "str_or_null": TEXT, "dice": TEXT, "bool_or_null": BOOL3}
 
 
-def _word_level(session, word):
-    """The mastery level of a card's qualification word (weapons catalog meta, Q135), or None."""
-    from wp.catalog import weapons_catalog as wcat
-    level = wcat.qualification_levels(session.catalog("weapons")).get(word)
-    return None if level is None else int(level)
-
-
 def _catalog_fields(session, kind, eid):
     """The fields of a catalog entry of a kind (catalog_schemas.json: name first, then the kind's fields; effects
     stay in the effect editor, D37)."""
@@ -247,7 +240,8 @@ def _catalog_fields(session, kind, eid):
         low, high = _limits("catalog", name)
         value = entry.get(name)
         if name == REQUIRED_LEVEL and value is None and entry.get("qualification"):    # package 79: the card says a word
-            value = _word_level(session, entry["qualification"])
+            from wp.app import form_enums
+            value = form_enums.word_level(session, entry["qualification"])
         out.append(Field(name, kind_, value, ch, low, high, not f.get("required")))
     return out
 

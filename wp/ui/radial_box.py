@@ -1,4 +1,4 @@
-"""Settings > «Быстрый доступ» (package 79 D): the radial menus. The list of the menus (add, rename, delete, order, the
+"""Settings > quick access (package 79 D): the radial menus. The list of the menus (add, rename, delete, order, the
 shipped ones again), the key of the chosen one (the row of the key table), where its items come from, the items of an own
 list (the chooser of the quick panel; order; remove) and a picture of its circle. Settings commands only
 (wp/settings/radial_menus.py); nothing here touches the character."""

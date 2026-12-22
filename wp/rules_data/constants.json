@@ -182,6 +182,36 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/ui/radial_window.py": {
+      "MOVED": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "PIC": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "SIDE_W": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "HALF_AIR": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "QUARTER": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "ROOM": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "TEXT_MAX": "px, lines and opacity of the wheel (UI, not a rule; package 79)"
+    },
+    "wp/ui/radial_box.py": {
+      "LIST_ROWS": "rows and px of the settings section (UI, not a rule; package 79)",
+      "PREVIEW": "rows and px of the settings section (UI, not a rule; package 79)"
+    },
+    "wp/ui/hold_keys.py": {
+      "DOWN": "Windows: the bit of a key that is down; ms in a second (UI, not a rule; package 79)",
+      "MS": "Windows: the bit of a key that is down; ms in a second (UI, not a rule; package 79)"
+    },
+    "wp/ui/big_tabs.py": {
+      "TITLE_BAR": "px of a title bar (UI, not a rule; package 79)"
+    },
+    "wp/settings/radial_menus.py": {
+      "LIST": "the first of the sources of a menu (UI, not a rule; package 79)"
+    },
+    "wp/app/radial.py": {
+      "OUTER": "px and degrees of the wheel on the screen (UI, not a rule; package 79)",
+      "INNER": "px and degrees of the wheel on the screen (UI, not a rule; package 79)",
+      "AIR": "px and degrees of the wheel on the screen (UI, not a rule; package 79)",
+      "PLATE_GAP": "px and degrees of the wheel on the screen (UI, not a rule; package 79)",
+      "FULL": "px and degrees of the wheel on the screen (UI, not a rule; package 79)"
+    },
     "wp/ui/lite_pages.py": {
       "STEPS": "one place up or down (UI, not a rule; package 76)",
       "MOST": "px, the end of a number box (UI, not a rule; package 76)"
@@ -370,6 +400,7 @@
       "PCT": "a percent of the rule switches heal_percent / exp_percent / natural_regen_percent (not a rule)"
     },
     "wp/ui/tab_training.py": {
+      "QUAL_ROWS": "an index or a size of the screen (UI, not a rule; package 79)",
       "UNITS_MAX": "the units spin box range of the Training tab (UI, not a rule)"
     },
     "wp/app/spell_data.py": {
@@ -514,6 +545,28 @@
     }
   },
   "inline": {
+    "wp/ui/tab_training.py": {
+      "2": "an index or a size of the screen (UI, not a rule; package 79)",
+      "3": "an index or a size of the screen (UI, not a rule; package 79)"
+    },
+    "wp/ui/tab_narrative.py": {
+      "2": "an index or a size of the screen (UI, not a rule; package 79)"
+    },
+    "wp/ui/radial_window.py": {
+      "2": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "3": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "13": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "4": "px, lines and opacity of the wheel (UI, not a rule; package 79)"
+    },
+    "wp/ui/radial_box.py": {
+      "2": "rows and px of the settings section (UI, not a rule; package 79)"
+    },
+    "wp/app/radial_data.py": {
+      "3": "a slice of a row of a maneuver (UI, not a rule; package 79)"
+    },
+    "wp/app/radial.py": {
+      "2": "px and degrees of the wheel on the screen (UI, not a rule; package 79)"
+    },
       "wp/catalog/store.py": {"4": "base64 writes 3 bytes as 4 signs: the tail of a code is cut to whole groups (file format; package 78)"},
     "wp/ui/lite_places.py": {
       "2": "the right end of a tuple of px (UI, not a rule; package 76)"
