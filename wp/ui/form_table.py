@@ -86,6 +86,8 @@ class TableField(QWidget):
                     w.addItem(self.tr_text(word), ch)
                 for ch in col.choices or ():
                     w.addItem(self.texts.get(col.key, {}).get(ch) or self.choice(col.key, ch) or "-", ch)
+                if not value and col.empty and col.choices and w.findData("") < 0:
+                    w.insertItem(0, "-", "")         # package 77: a key the row does not have is shown as nothing, not as the first choice
                 i = w.findData(value)
                 if i < 0 and value:
                     w.addItem(value, value)
@@ -135,7 +137,9 @@ class TableField(QWidget):
             for c, col in enumerate(self.field.columns):
                 w = self.table.cellWidget(r, c)
                 if isinstance(w, QComboBox):
-                    i = w.findText(w.currentText()) if w.isEditable() else w.currentIndex()
+                    i = w.currentIndex()
+                    if w.isEditable() and w.itemText(i) != w.currentText():      # package 77: two entries may have one name
+                        i = w.findText(w.currentText())
                     d[col.key] = (w.itemData(i) or "") if i >= 0 else w.currentText().strip()
                 else:
                     item = self.table.item(r, c)

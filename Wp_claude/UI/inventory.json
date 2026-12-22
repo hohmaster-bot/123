@@ -58,7 +58,7 @@
    "frequency": "rare",
    "target": "ac",
    "duplicate": "",
-   "note": "Щелчок открывает источники"
+   "note": "Клетка «вы» в середине: щелчок ничего не делает"
   },
   {
    "id": "block:ac_block/AcBlock.cells.ac:6",
@@ -6922,7 +6922,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Круг заклинания при покупке из каталога. Кнопки OK / Cancel английские"
+   "note": "Круг заклинания при покупке из каталога"
   },
   {
    "id": "window:CircleDialog/CircleDialog.button[*]",
@@ -6934,7 +6934,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Круг заклинания при покупке из каталога. Кнопки OK / Cancel английские"
+   "note": "Круг заклинания при покупке из каталога"
   },
   {
    "id": "window:CircleDialog/CircleDialog.button[Отмена]",
@@ -6946,7 +6946,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Круг заклинания при покупке из каталога. Кнопки OK / Cancel английские"
+   "note": "Круг заклинания при покупке из каталога"
   },
   {
    "id": "window:ClassMagicDialog/ClassMagicDialog.button[*]",
@@ -6958,7 +6958,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:ClassMagicDialog/ClassMagicDialog.button[Отмена]",
@@ -6970,7 +6970,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:ClassMagicDialog/ClassMagicDialog.levels.*",
@@ -6982,7 +6982,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:ClassMagicDialog/ClassMagicDialog.mana",
@@ -6994,7 +6994,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:ClassMagicDialog/ClassMagicDialog.mana_class",
@@ -7006,7 +7006,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:ClassMagicDialog/ClassMagicDialog.mana_mode",
@@ -7018,7 +7018,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:ClassMagicDialog/ClassMagicDialog.progression",
@@ -7030,7 +7030,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:CounterDialog/CounterDialog.button[ОК]",
@@ -8770,7 +8770,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.button[Отмена]",
@@ -8782,7 +8782,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.charges",
@@ -8794,7 +8794,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.meta_circles",
@@ -8806,7 +8806,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.meta_effect",
@@ -8818,7 +8818,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.meta_pct",
@@ -8830,7 +8830,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.mode",
@@ -8842,7 +8842,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.number_formula",
@@ -8854,7 +8854,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.number_name",
@@ -8866,7 +8866,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.recharge",
@@ -8878,7 +8878,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.text",
@@ -8890,7 +8890,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.title",
@@ -8902,7 +8902,7 @@
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
-   "note": "Вкладка «Класс». Кнопки OK / Cancel английские"
+   "note": "Вкладка «Класс»"
   },
   {
    "id": "window:PageWindow:catalogs/CatalogsPage.buttons.add",

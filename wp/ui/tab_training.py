@@ -34,6 +34,12 @@ class TrainingPage(Page):
         tid = self.cat_rows[r][0]
         return ("trainings", tid) if any(t.tid == tid for t in self.session.character.trainings) else None
 
+    def press(self, key):
+        if key == REMOVE and self.removable() is None:
+            self.say("tabs_page.training.not_taken")             # package 77: a silent button
+            return None
+        return super().press(key)
+
     def __init__(self, block):
         super().__init__(block)
         lay = self.layout()
@@ -126,6 +132,7 @@ class TrainingPage(Page):
     def buy(self, units=None):
         r = self.catalog.currentRow()
         if not 0 <= r < len(self.cat_rows):
+            self.say("tabs_page.pick_row")
             return None
         entry = ui_data.catalog_entry(self.session, "trainings", self.cat_rows[r][0])
         if entry and entry.get("purchase"):     # package 55: the purchase window of the SAME command (DESIGN.md 7)

@@ -135,7 +135,7 @@ def _field(session, form, key, value, t, special=None, nested_opt=False):
     opt = opt or nested_opt
     if special and special.get("kind"):
         kind = special["kind"]
-    ch = BOOL3_CHOICES if kind == BOOL3 else choices(session, key, form)
+    ch = BOOL3_CHOICES if kind == BOOL3 else None if "%s.%s" % (form, key) in DEF["plain"] else choices(session, key, form)
     if ch is not None and kind != BOOL3:
         src = DEF["enums"].get("%s.%s" % (form, key), DEF["enums"].get(key))
         kind = REF if str(src).startswith(CATALOG) else ENUM
@@ -230,6 +230,8 @@ def _catalog_fields(session, kind, eid):
             ch = None
         if ch is not None:
             kind_ = REF if str(DEF["enums"].get(name, "")).startswith(CATALOG) else ENUM
+            if eid and entry.get(name) is None and not f.get("required") and "" not in ch:
+                ch = ("",) + ch                    # package 77: nothing chosen is shown as nothing, not as the first choice
         low, high = _limits("catalog", name)
         out.append(Field(name, kind_, entry.get(name), ch, low, high, not f.get("required")))
     return out
@@ -443,7 +445,7 @@ def plan(session, form, raws, oid="", path=""):
     if form.startswith(CATALOG):
         values = _schema_types(form[len(CATALOG):], values)
     changed = {k: v for k, v in values.items() if _plain(v) != _plain(before.get(k))
-               and not (form.startswith(CATALOG) and _blank(v) and _blank(before.get(k)))}
+               and not (form.startswith(CATALOG) and (_blank(v) or k == "full_ticks" and not v) and _blank(before.get(k)))}
     if form.startswith(CATALOG):
         kind = form[len(CATALOG):]
         if not oid:

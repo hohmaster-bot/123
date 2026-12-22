@@ -2,6 +2,7 @@
 robot p77_rest do the others): the menus of a status, of a doll slot, of a cell, of the tray; the windows of the effects, of the sources, of
 a counter, of the class magic; the prices paid with attention; the questions with a "No". Every use is measured like everywhere.
 Run: python Wp_claude/tests/walkthrough/p77_more.py [part ...] [--json FILE]"""
+import json
 import os
 import sys
 import traceback
@@ -34,7 +35,7 @@ class More(pr.Walk):
     def go(self, area, open_):
         self.done = {}
         self.todo = [(area, open_)]
-        self.run()
+        self.run(("window:", "tab:", "block:", "popup:", "lite:"))       # not the menus again for every window
 
     def menu_all(self, area, menu, texts=()):
         """Every entry of a menu, each on a fresh character. menu(p) opens it."""
@@ -227,7 +228,8 @@ def forms(m):
              "pools": lambda c: c.pools[-1].pid, "spells": lambda c: c.spells[0].spid
              if hasattr(c.spells[0], "spid") else c.spells[0].sid, "statuses": lambda c: c.statuses[0].sid,
              "injuries": lambda c: c.injuries[0].iid if hasattr(c.injuries[0], "iid") else c.injuries[0].jid,
-             "quirks": lambda c: c.quirks[0].kid, "drives": lambda c: c.drives[0].did}
+             "quirks": lambda c: c.quirks[0].kid, "drives": lambda c: c.drives[0].did,
+             "attacks": lambda c: c.attacks[0].rid, "maneuvers": lambda c: c.maneuvers[0].mid}
     for form in ("feats", "feats_natural", "items", "items_natural", "items_own", "items_base", "items_unarmed", "skills", "pools",
                  "spells", "spells_own", "statuses", "statuses_own", "statuses_natural", "injuries", "quirks", "drives", "attacks", "maneuvers"):
         base = form.split("_")[0]
@@ -330,7 +332,15 @@ def main():
     if "--json" in sys.argv:
         target = sys.argv[sys.argv.index("--json") + 1]
         args.remove(target)
-    m = More()
+    seen = set()
+    if "--seen" in sys.argv:                          # what the other parts used already (their files)
+        folder = sys.argv[sys.argv.index("--seen") + 1]
+        args.remove(folder)
+        for f in os.listdir(folder):
+            if f.endswith(".json"):
+                with open(os.path.join(folder, f), encoding="utf-8") as h:
+                    seen |= {c for c, rec in json.load(h)["cover"].items() if set(rec["effects"]) - {"nothing"}}
+    m = More(seen)
     for fn in PARTS:
         if args and fn.__name__ not in args:
             continue

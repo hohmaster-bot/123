@@ -1256,6 +1256,7 @@
  "tabs_page.spells.empty": "No spells yet: take them in the catalog or learn them in the Training tab",
  "tabs_page.spells.summary": "Spells: {n} (by circle)",
  "tabs_page.training.buy": "Buy units",
+ "tabs_page.training.not_taken": "Pick a training you have in the list: there is nothing to remove from the others",
  "tabs_page.training.catalog": "Trainings of the catalog",
  "tabs_page.training.empty": "No item needs a qualification",
  "tabs_page.training.open": "available",

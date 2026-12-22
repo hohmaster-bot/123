@@ -49,10 +49,10 @@
   "resource": ["resource"], "source": ["resource"], "target": ["resource"], "stat": ["stat"], "melee_source": ["stat"], "ranged_source": ["stat"], "damage_stat": ["stat"],
   "save": ["param"], "attacks.kind": ["choice.attack_kind"], "module": ["catalog_module"], "catalog.module": ["catalog_module"]
  },
- "plain_note": "Package 77: catalog fields that are a plain text though another form has a list under the same name.",
- "plain": ["class_abilities.group"],
+ "plain_note": "Package 77: fields that are a plain text though another form has a list under the same name (a catalog kind or a collection of the sheet).",
+ "plain": ["class_abilities.group", "spells.duration"],
  "limits": {
-  "level": [1, 100],
+  "level": [1, 100], "catalog.level": [0, 100],
   "ability:base": [0, 100],
   "ability:damage": [0, 100],
   "ability:permanent": [0, 100],

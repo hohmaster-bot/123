@@ -98,7 +98,7 @@ class FeatsPage(Page):
             self.table.item(r, 0).setToolTip(tl.link_tooltip(links, "feat:" + fid, tr, danger, texts.get(fid, "")))
         self.holder.clear()
         self.holder.addItem(tr("links.none"), "")
-        for ref, v in sorted(links.items()):
+        for ref, v in sorted((r, x) for r, x in links.items() if x["present"]):
             self.holder.addItem("%s (%s)" % (v["name"], tr("links.kind." + v["collection"])), ref)
         self._conditions(tr, s)
 

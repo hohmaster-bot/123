@@ -300,7 +300,7 @@ class RemindersBlock(_Scroll):
         """Package 55: run_action.use_active; the line "krug N + uyazvimosti V = X" of an asked number."""
         r, text = act.use_active(self.win, self.run, fid, aid, hover, name)
         if text:
-            cp.say(self.message, text, cp.ERROR)
+            cp.say(self.message, text, cp.SUCCESS)               # package 77: a counted number had the sign of an error
             self.message.setVisible(True)
             self.win.messages.append(text)
             self.changed()

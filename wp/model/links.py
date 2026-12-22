@@ -54,7 +54,7 @@ def holds(ch, ref):
 
 
 def view(ch):
-    """{carrier ref: {"name", "held_by", "backed", "holds"}} for every feat, status, quirk, training and item (package
+    """{carrier ref: {"name", "held_by", "backed", "present", "holds"}} for every feat, status, quirk, training and item (package
     37, owner decision 5: the link shown both ways)."""
     out = {}
     carriers = [("feats", f.fid, f.title or f.fid, f.held_by, f.held_kept) for f in ch.feats]
@@ -66,5 +66,6 @@ def view(ch):
         ref = REF[coll] + oid
         out[ref] = {"name": name, "collection": coll, "held_by": holder,
                     "backed": (backed(ch, holder, kept) if holder else True),
+                    "present": holder_present(ch, ref),      # package 77: only such a one can be chosen as a holder
                     "holds": tuple((c, o, n) for c, o, n in holds(ch, ref))}
     return out
