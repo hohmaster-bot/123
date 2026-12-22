@@ -67,7 +67,7 @@ def _():
 
 
 @S.case("keys", "the full window holds only two keys: the switch and the exit; Lite also fold, through, three pages and the eight cells of "
-        "the first row; folded Lite gives F2, F3, F4 back", (["Ctrl+Alt+Q", "Ctrl+Shift+W"], 4 + 3 + 8, ["Ctrl+Alt+H", "Ctrl+Alt+O", "Ctrl+Alt+Q", "Ctrl+Shift+W"], False, "F2"))
+        "the first row, the menus on F1 and F2; folded Lite gives F1-F4 back", (["Ctrl+Alt+Q", "Ctrl+Shift+W"], 4 + 3 + 8 + 2, ["Ctrl+Alt+H", "Ctrl+Alt+O", "Ctrl+Alt+Q", "Ctrl+Shift+W"], False, "F2"))
 def _():
     s, w, m = lite("keys", enter=False)
     m.sync()
@@ -147,7 +147,7 @@ def _():
     return told, under, works, plain, s.settings("lite_page_remove", pid="combat").reason
 
 
-@S.case("typing-a-key", "while a key is chosen in the settings the global keys wait, or F3 would switch the page", (0, 15))
+@S.case("typing-a-key", "while a key is chosen in the settings the global keys wait, or F3 would switch the page", (0, 4 + 3 + 8 + 1))
 def _():
     from PySide6.QtGui import QFocusEvent
     s, w, m = lite("typing")

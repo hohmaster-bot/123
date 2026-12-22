@@ -98,6 +98,23 @@ def dice_note(tr, r):
     return tr("attack.dice_note", size=tl.label(tr, "choice.size." + size, size))
 
 
+def hit_tip(tr, r):
+    """To hit with every bonus and penalty by name (the hover of the button; the radial menu shows it too)."""
+    tip = lines_tip(tr, tr("attack.what.hit"), r["to_hit"], r["hit_lines"])
+    if r.get("unqualified"):           # package 78
+        tip = tr("attack.tip.unqualified") + NL + tip
+    if not r["available"]:
+        tip = tr("attack.missing", items=", ".join(r["missing"]) or "?") + NL + tip
+    for key, n in zip(("attack.cost_actions", "attack.cost_reactions"), r["cost"]):      # package 77
+        tip += NL + tr(key, n=n) if n else ""
+    return tip
+
+
+def damage_tip(tr, r):
+    return (lines_tip(tr, tr("attack.what.damage"), r["damage"], r["damage_lines"]) + NL + dice_note(tr, r)
+            + "".join(NL + x for x in parts_tip(tr, r)))
+
+
 def crit_text(tr, r):
     return tr("attack.crit", range=r["crit_range"], mult=r["crit_mult"])
 
@@ -150,17 +167,9 @@ class AttackList(QWidget):
         b.setObjectName("small")
         b.clicked.connect(lambda _=False, rid=r["id"]: self.block.run("use_attack", rid=rid))
         b.setEnabled(r["available"])
-        tip = lines_tip(tr, tr("attack.what.hit"), r["to_hit"], r["hit_lines"])
-        if r.get("unqualified"):           # package 78
-            tip = tr("attack.tip.unqualified") + NL + tip
-        if not r["available"]:
-            tip = tr("attack.missing", items=", ".join(r["missing"]) or "?") + NL + tip
-        for key, n in zip(("attack.cost_actions", "attack.cost_reactions"), r["cost"]):      # package 77
-            tip += NL + tr(key, n=n) if n else ""
-        b.setToolTip(tip)
+        b.setToolTip(hit_tip(tr, r))
         dmg = QLabel(damage_text(tr, r))
-        dmg.setToolTip(lines_tip(tr, tr("attack.what.damage"), r["damage"], r["damage_lines"]) + NL + dice_note(tr, r)
-                       + "".join(NL + x for x in parts_tip(tr, r)))
+        dmg.setToolTip(damage_tip(tr, r))
         crit = QLabel(crit_text(tr, r))
         crit.setToolTip(tr("attack.tip.crit", range=r["crit_range"], mult=r["crit_mult"], lucky=r["lucky"],
                            hint=r["crit_hint"]))

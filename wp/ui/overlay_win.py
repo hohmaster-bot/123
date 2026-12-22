@@ -4,11 +4,14 @@ the tray icon. Everything is skipped quietly where there is no Windows: the butt
 
 Hotkeys(api).set({action: "Ctrl+Alt+H"}) registers exactly these keys and returns the actions whose key is taken by another
 program; .pressed(action) is a Qt signal. The keys belong to the thread, not to a window, so a rebuilt window keeps them.
-probe(text) = could this key be registered now?"""
+Two actions of one key (a short action and a radial menu, package 79) are one key of the computer: pressed says the first
+(the short one), sharing(action) all of them. probe(text) = could this key be registered now?"""
 import sys
 
 from PySide6.QtCore import QAbstractNativeEventFilter, QCoreApplication, QObject, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPixmap
+
+from wp.app.key_table import is_menu
 
 WINDOWS = sys.platform == "win32"
 WM_HOTKEY = 0x0312
@@ -23,6 +26,7 @@ GWL_EXSTYLE, WS_EX_LAYERED, WS_EX_TRANSPARENT = -20, 0x80000, 0x20
 HWND_TOPMOST = -1
 SWP_STAY = 0x1 | 0x2 | 0x10            # no resize, no move, no activation
 FIRST_ID, PROBE_ID = 0x100, 0xBF00     # the ids of the hotkeys of this program
+ESC_ID, VK_ESCAPE = 0xBF01, 0x1B       # Esc while a radial menu is open (it has no keyboard of its own)
 MESSAGES = (b"windows_generic_MSG", b"windows_dispatcher_MSG")
 ICON = 32                              # px, the picture of the tray icon
 AIR, HALF = 2, 2
@@ -44,6 +48,8 @@ def user32():
         u.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND] + [ctypes.c_int] * len(("x", "y", "w", "h")) + [
             ctypes.c_uint]
         u.GetKeyboardLayoutList.argtypes = [ctypes.c_int, ctypes.c_void_p]
+        u.GetAsyncKeyState.argtypes = [ctypes.c_int]         # a key held for a radial menu (wp/ui/hold_keys.py)
+        u.GetAsyncKeyState.restype = ctypes.c_short
         u.MapVirtualKeyExW.argtypes = [ctypes.c_uint, ctypes.c_uint, wintypes.HKL]
         u.ToUnicodeEx.argtypes = [ctypes.c_uint, ctypes.c_uint, ctypes.c_char_p, wintypes.LPWSTR, ctypes.c_int, ctypes.c_uint,
                                   wintypes.HKL]
@@ -123,11 +129,12 @@ class _Filter(QAbstractNativeEventFilter):
 
 class Hotkeys(QObject):
     pressed = Signal(str)
+    escape = Signal()
 
     def __init__(self, api=None):
         super().__init__()
         self.api = api if api is not None or not WINDOWS else user32()
-        self.ids, self.keys, self.last, self.filter = {}, {}, FIRST_ID, None
+        self.ids, self.keys, self.last, self.filter = {}, {}, FIRST_ID, None    # ids: {(mods, vk): hotkey id}
 
     def _register(self, hid, text):
         got = parse(text)
@@ -137,19 +144,21 @@ class Hotkeys(QObject):
     def set(self, wanted):
         """Exactly these keys from now on; returns the actions whose key could not be taken."""
         wanted = {a: k for a, k in wanted.items() if k}
-        if self.filter is None and self.api is not None and QCoreApplication.instance() is not None:
-            self.filter = _Filter(self)
-            QCoreApplication.instance().installNativeEventFilter(self.filter)
-        for action in [a for a, k in self.keys.items() if wanted.get(a) != k]:
-            self.api.UnregisterHotKey(None, self.ids.pop(action))
-            self.keys.pop(action)
-        taken = []
+        self._listen()
+        needed = {parse(k) for k in wanted.values()}
+        for got in [g for g in self.ids if g not in needed]:
+            self.api.UnregisterHotKey(None, self.ids.pop(got))
+        self.keys, taken, failed = {}, [], set()
         for action, key in wanted.items():
-            if action in self.keys:
-                continue
-            self.last += 1
-            if self._register(self.last, key):
-                self.ids[action], self.keys[action] = self.last, key
+            got = parse(key)
+            if got not in self.ids and got not in failed:
+                self.last += 1
+                if self._register(self.last, key):
+                    self.ids[got] = self.last
+                else:
+                    failed.add(got)
+            if got in self.ids:
+                self.keys[action] = key
             else:
                 taken.append(action)
         return tuple(taken)
@@ -167,11 +176,35 @@ class Hotkeys(QObject):
         """The signs this combination types on the keyboard layouts of this Windows ("" = none)."""
         return altgr(self.api, text)
 
+    def sharing(self, action):
+        """Every registered action of the key of this one, the short ones first."""
+        got = parse(self.keys.get(action))
+        return tuple(sorted((a for a, k in self.keys.items() if parse(k) == got), key=is_menu)) if got else ()
+
+    def watch_escape(self, on):
+        """Esc of any program belongs to the open radial menu; given back when it closes."""
+        if self.api is None:
+            return
+        if on:
+            self._listen()
+            self.api.RegisterHotKey(None, ESC_ID, MOD_NOREPEAT, VK_ESCAPE)
+        else:
+            self.api.UnregisterHotKey(None, ESC_ID)
+
+    def _listen(self):
+        if self.filter is None and self.api is not None and QCoreApplication.instance() is not None:
+            self.filter = _Filter(self)
+            QCoreApplication.instance().installNativeEventFilter(self.filter)
+
     def fire(self, hid):
-        action = next((a for a, i in self.ids.items() if i == hid), None)
-        if action is None:
+        if hid == ESC_ID:
+            self.escape.emit()
+            return True
+        got = next((g for g, i in self.ids.items() if i == hid), None)
+        acts = sorted((a for a, k in self.keys.items() if parse(k) == got), key=is_menu) if got else []
+        if not acts:
             return False
-        self.pressed.emit(action)
+        self.pressed.emit(acts[0])
         return True
 
     def clear(self):

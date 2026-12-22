@@ -16,6 +16,7 @@ from PySide6.QtWidgets import QApplication, QWidget
 
 from wp.app import key_table as kt
 from wp.ui import components as cp
+from wp.ui import hold_keys
 from wp.ui import overlay_win as ow
 from wp.ui.lite_tray import Tray
 
@@ -46,6 +47,7 @@ class LiteMode(QObject):
         self.paused = False
         self.hotkeys = ow.Hotkeys(NoKeys() if win.quiet else None)
         self.hotkeys.pressed.connect(self.hotkey)
+        self.holder = hold_keys.Holder(lambda: self.hotkeys.api)      # package 79: a held key = its menu
         self.tray = Tray(self)
 
     # ------------------------------------------------------------ start and stop
@@ -94,6 +96,7 @@ class LiteMode(QObject):
         """The full window instead of Lite."""
         if not self.on:
             return False
+        self.holder.drop()
         self._mouse(False)
         self.on = False
         QApplication.instance().removeEventFilter(self)
@@ -123,6 +126,7 @@ class LiteMode(QObject):
         if not self.on:
             return False
         self.folded = not self.folded if on is None else bool(on)
+        self.holder.drop()
         self.lite.refresh_all()
         self.sync()
         return True
@@ -237,6 +241,24 @@ class LiteMode(QObject):
         return "%s (%s)" % (self.name(act), key) if key else self.name(act)
 
     def hotkey(self, action):
+        """A key of the computer: its action at once; a key with a radial menu is watched while held."""
+        acts = self.hotkeys.sharing(action) or (action,)
+        mid = next((a[len(kt.MENU):] for a in acts if kt.is_menu(a)), None)
+        short = None if kt.is_menu(acts[0]) else acts[0]
+        if mid is None:
+            return self.do(action)
+        got = ow.parse(self.hotkeys.keys.get(action))
+        return self.holder.press(got[-1] if got else 0, None if short is None else lambda: self.do(short),
+                                 lambda: self.menu(mid))
+
+    def menu(self, mid):
+        """The radial menu round the mouse; None when there is nothing to open."""
+        from wp.ui import radial_window
+        if self.on and self.folded:
+            return None
+        return radial_window.open_menu(self.win, mid)
+
+    def do(self, action):
         if action.startswith(kt.PAGE):
             return self.page(action[len(kt.PAGE):])
         if action.startswith(kt.CELL):

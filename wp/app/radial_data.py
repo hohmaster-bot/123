@@ -35,3 +35,48 @@ def items(session, tr, m, lite=True):
     if m["source"] == "attacks":
         return tuple(_cell(qc.ATTACK, r["id"], qm.attack_name(tr, r)) for r in qm.attacks(session))
     return tuple(_cell(qc.MANEUVER, r["id"], r["name"]) for r in qm.favorite_maneuvers(session))
+
+
+def _charges(session, cell):
+    """"2/3" for a thing with charges, else ""."""
+    from wp.model import usage as us
+    ch = session.character
+    if cell["kind"] == qc.ITEM:
+        owner = qc.item(session, cell["id"])
+        kind = "item"
+    elif cell["kind"] == qc.STATUS:
+        owner, kind = qc.find_status(session, cell["id"]), "status"
+    elif cell["kind"] == qc.ABILITY:
+        owner = next((f for f in ch.feats if f.fid == cell["id"].partition(qc.ACTIVE)[0]), None)
+        kind = qc.FEAT
+    else:
+        return ""
+    got = None if owner is None else us.charges(kind, owner)
+    return "" if got is None else "%s/%s" % got
+
+
+def live(session, tr, cell, st):
+    """The one live line of a plate: why it is unavailable, or its numbers of now."""
+    kind = cell["kind"]
+    if st.dim and st.why:
+        return st.why
+    if kind == qc.ATTACK:
+        r = next((r for r in qm.attacks(session) if r["id"] == cell["id"]), None)
+        return "" if r is None else "%s / %s" % (st.count, qm.damage_short(r))
+    if kind == qc.MANEUVER:
+        r = next((r for r in qm.maneuvers(session) if r["id"] == cell["id"]), None)
+        return "" if r is None or not r["weapons"] else "%+d / %+d" % r["weapons"][0][1:3]
+    if kind == qc.STANCE:
+        return tr("radial.stance_on") if st.active else ""
+    if kind == qc.SPELL:
+        from wp.app import ui_data
+        o = ui_data.cast_offer(session, spid=cell["id"])
+        if o["refusal"] is None and o["circle"]:
+            return tr("radial.mana", n=o["mana"])
+        return st.count
+    if kind == qc.STATUS:
+        found = qc.find_status(session, cell["id"])
+        if found is not None and found.active and st.count and found.duration == "ticks":
+            return tr("radial.rounds", n=st.count)
+    left = _charges(session, cell)
+    return tr("radial.charges", n=left) if left else st.count

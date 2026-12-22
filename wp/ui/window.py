@@ -17,7 +17,7 @@ from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
 from wp.i18n import i18n
 from wp.i18n import numbers as num
 from wp.app import change_text, ui_data
-from wp.ui import big_tabs, look, menus, note_marks, qt_words
+from wp.ui import big_tabs, hold_keys, look, menus, note_marks, qt_words
 from wp.ui import components as cp
 from wp.ui import theme_logic as thl
 from wp.ui.board import GAP, Board
@@ -60,8 +60,10 @@ class MainWindow(QMainWindow):
         self._system_contrast = None       # the same: {} = off, the five system colours = a Windows contrast theme
         self.files = Files(self)
         self.asleep, self.lite_mode = False, None      # package 75: wp/ui/lite_mode.py
+        self.radial = None                             # package 79: the open radial menu (wp/ui/radial_window.py)
         self.expanded = None               # a block expanded to the whole body (package 35 P4)
         self.big = big_tabs.BigTabs(self)  # package 79: big tabs take the whole window by themselves
+        self.full_keys = hold_keys.FullKeys(self)   # package 79: the keys of the radial menus in this window
         self.adapting = False              # an adapt() is waiting for the next event
         self.page_windows = {}             # the own windows of the top menus Settings / Catalog (package 36 P1.3)
         self.hint = HintBar(self, SHELL["hint"])

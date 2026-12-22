@@ -69,7 +69,8 @@ def rows(session, tr, kind):
     return [(s.fid, s.title, "") for s in stances(session)]
 
 
-def _damage(r):
+def damage_short(r):
+    """The damage of an attack row without the types: "1d8+3"."""
     if r["dice"]:
         return r["dice"] + (num.signed(r["damage"]) if r["damage"] else "")
     return num.signed(r["damage"])
@@ -86,7 +87,7 @@ def _attack(session, tr, cell):
         return None
     why = "" if r["available"] else tr("attack.missing", items=", ".join(r["missing"]) or "?")
     hit = num.signed(r["to_hit"])
-    return qc.State(attack_name(tr, r), hit, bool(why), why=why, text=tr("quick.attack_line", hit=hit, damage=_damage(r)))
+    return qc.State(attack_name(tr, r), hit, bool(why), why=why, text=tr("quick.attack_line", hit=hit, damage=damage_short(r)))
 
 
 def maneuver_lines(tr, r):
