@@ -94,7 +94,7 @@ class GearPage(Page):
         view = gl_view(s, it.iid)
         q = tl.qualification_lines(view.qualification, view.qualification_level, self._tr)
         return gl.html(gl.hover_lines(it, gear, self._tr, theme["warning"], gd.qualification_offer(s, it.iid),
-                                      s.character) + [(t, "" if on else theme["muted"]) for t, on in q])
+                                      s.character, view.brand) + [(t, "" if on else theme["muted"]) for t, on in q])
 
     def hover(self, s, it, gear):
         return tl.link_tooltip(s.view("links"), "item:" + it.iid, self._tr, cp.danger_color(s, self.block.win),

@@ -22,6 +22,7 @@ import re
 import typing
 from collections import namedtuple
 
+from wp.commands.base import CommandError
 from wp.core import formula as cf
 from wp.storage import typecheck
 
@@ -464,7 +465,11 @@ def apply(session, form, raws, oid="", path=""):
     """Run the commands of the changed fields; [] when nothing changed; raises FormError before running anything.
     path: the user file a NEW catalog entry goes into (package 41 P3)."""
     out = []
-    for cmd, params in plan(session, form, raws, oid, path):
+    try:
+        todo = plan(session, form, raws, oid, path)
+    except CommandError as e:              # package 77: the record left the sheet (undo, delete) while its form was open
+        raise FormError("form.record_gone" if e.reason == "not_found" else "reason." + e.reason, tuple(e.params.get("values", ())))
+    for cmd, params in todo:
         if cmd.startswith(CATALOG):
             out.append(session.catalog_command(cmd[len(CATALOG):], params[0], **params[1]))
         else:

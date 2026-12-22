@@ -156,6 +156,8 @@ class ItemCard(SizedDialog, QDialog):
 
     def press(self, key):
         win, s = self.page.block.win, self.page.session
+        if self.page.item_of(self.iid) is None:        # package 77: the item left the sheet while its card was open
+            return self.reject()
         if key == "picture":
             path = win.ask_path(self.page._tr("gear.card.picture"), kinds=IMAGES)
             if not path:

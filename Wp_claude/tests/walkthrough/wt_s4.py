@@ -19,7 +19,7 @@ def section4(kit):
     dlg.save()
     page = kit.tab("training")
     prices = {}
-    for disc in ("", "yes", "no"):
+    for disc in ("", "true", "false"):
         page.structured.buttons["learn_spell"].click()
         pump()
         dlg = kit.win.form_dialog
@@ -95,7 +95,7 @@ def section5(kit):
     kit.rec("5.1", "Class tab", "all abilities, choices, professionalism by number, the tower line",
             YES if cls.summary.text().strip() else NO, "-", kit.ru(cls)[0], kit.shot("5_1", cls),
             "" if cls.summary.text().strip() else "the Class tab shows no class lines")
-    mark = next((sid for sid in st.rows if "field_mark" in sid), None)
+    mark = next((sid for sid in st.rows if sid == "volsh_field_mark"), None)      # package 77: not the mark with the bonus
     res = kit.win.blocks["resources"]
     before = kit.session.view("sheet")["attack_melee"]
     res.press("mana", "overload_plus")
@@ -110,14 +110,14 @@ def section5(kit):
     kit.tab("combat")
     cb.buttons["combat"].click()
     pump()
-    for _ in range(3):
+    for _ in range(ch().overload):                  # package 77: as many ticks as there is overload
         cb.buttons["zero"].click()
         pump()
     off = next((s.active for s in ch().statuses if s.sid == mark), None)
     kit.rec("5.2", "statuses block + mana overload buttons + combat Zero initiative",
             "overload +2, mark On, ticks to overload 0", YES if on and not off else NO, "-", kit.ru(st)[0],
-            kit.shot("5_2", st), "mark %s: on %s, after the ticks %s; melee %s -> %s" % (
-                mark, on, off, before.get("total") if isinstance(before, dict) else before,
+            kit.shot("5_2", st), "mark %s: on %s, after the ticks %s (overload %s); melee %s -> %s" % (
+                mark, on, off, ch().overload, before.get("total") if isinstance(before, dict) else before,
                 during.get("total") if isinstance(during, dict) else during))
     key = ("volsh_prof_field_control", "field_control")
     b = rem.active_buttons.get(key)
@@ -204,8 +204,14 @@ def section6(kit):
             "-", "-", "", _res(kit))
     atk = [b.text() for b in cb.findChildren(__import__("PySide6.QtWidgets", fromlist=["x"]).QPushButton)
            if b.isVisibleTo(cb) and b.text()]
-    kit.rec("6.3", "combat tab", "attack, reactions", PART, "-", kit.ru(cb)[0], kit.shot("6_3", cb),
-            "buttons on the combat tab: %s" % ", ".join(atk)[:240])
+    n0, r0 = ch().iterative_count, sum(bool(b.property("spent")) for b in cb.reaction_squares)       # package 77: pressed, not only seen
+    next(w["button"] for w in cb.attack_list.widgets.values() if "button" in w and w["button"].isEnabled()).click()
+    pump()
+    cb.reaction_squares[0].click()
+    pump()
+    n1, r1 = ch().iterative_count, sum(bool(b.property("spent")) for b in cb.reaction_squares)
+    kit.rec("6.3", "combat tab", "attack, reactions", YES if (n1, r1) == (n0 + 1, r0 + 1) else NO, "-", kit.ru(cb)[0], kit.shot("6_3", cb),
+            "attacks of the round %s -> %s, reactions spent %s -> %s; buttons: %s" % (n0, n1, r0, r1, ", ".join(atk)[:200]))
     bal_max = res.rows["balance"].data["max"]
     cb.buttons["combat"].click()
     pump()

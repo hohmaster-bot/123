@@ -99,12 +99,14 @@ def source_text(tr, source):
     return tr("gear.source.catalog", id=tail) if head == "catalog" and tail else source
 
 
-def hover_lines(it, gear, tr, warn_color, qual=None, ch=None):
+def hover_lines(it, gear, tr, warn_color, qual=None, ch=None, brand=""):
     """(text, colour or "") lines of the item hover; qual = gear_data.qualification_offer (package 55: the levels of
-    THIS item and the price of the next one, the button "Kvalifikaciya +1")."""
+    THIS item and the price of the next one, the button "Kvalifikaciya +1"); brand = its own line (Ranniag, modules.md)."""
     out = []
     if it.text.strip():
         out.append((it.text.strip(), ""))
+    if brand:
+        out.append((tr("gear.hover.brand", name=brand), ""))
     unticked, missing = gear["marks"].get(it.iid, (False, False))
     if it.requirements.strip():
         out.append((tr("gear.hover.requirements", text=it.requirements.strip()), ""))

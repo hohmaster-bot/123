@@ -13,21 +13,25 @@ def section7(kit):
     ch = kit.char
     res = kit.win.blocks["resources"]
     rest = kit.tab("rest")
-    b0 = _bal(kit)
+    b0, lost0 = _bal(kit), ch().energy_lost
     rest.buttons["short"].click()
     pump()
-    b1 = _bal(kit)
+    if getattr(rest, "dialog", None) is not None:        # package 62: the short rest asks first what is bought
+        rest.dialog.accept()
+        pump()
+    b1, lost1 = _bal(kit), ch().energy_lost
     bp0 = kit.session.view("resources")["bp"]["current"]
     res.press("balance", "restore_energy")
     pump()
-    b2 = _bal(kit)
+    b2, lost2 = _bal(kit), ch().energy_lost
     bp1 = kit.session.view("resources")["bp"]["current"]
     rest.buttons["long"].click()
     pump()
     b3 = _bal(kit)
     kit.rec("7.1", "Rest tab + the balance 'restore energy' button", "short rest, restore energy (1 BP), long rest",
-            YES if b1 != b0 or b2 != b1 else PART, "-", kit.ru(rest)[0], "",
-            "energy (current, max): start %s, short %s, restore %s (BP %s -> %s), long %s" % (b0, b1, b2, bp0, bp1, b3))
+            YES if lost1 == max(0, lost0 - 1) and lost2 == 0 else PART, "-", kit.ru(rest)[0], "",
+            "energy (current, max): start %s, short %s, restore %s (BP %s -> %s; a spent BP is a part of the max: "
+            "modules.md), long %s; lost: %s, %s, %s" % (b0, b1, b2, bp0, bp1, b3, lost0, lost1, lost2))
     dlg = sheet_form(kit)
     dlg.set_text("xp_add", "1000")
     dlg.save()

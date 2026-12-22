@@ -35,12 +35,16 @@ def section1c(kit):
         dlg = kit.win.form_dialog
         dlg.set_text("brand", U["brand"])
         dlg.save()
-        tip = inv.table.item(row, 0).toolTip()
-        brand = U["brand"] in tip
+        pump()
+        row = next(i for i, r in enumerate(inv.rows) if inv.item_of(r[0]).name == U["book"])
+        inv.select(row)
+        card = inv.press("card")                    # package 77: the brand is a line of the card (and of the hover)
+        brand = U["brand"] in card.text.text() or U["brand"] in inv.table.item(row, 0).toolTip()
+        card.close()
     kit.rec("1.12", "Catalog editor New entry (items) + Add; Inventory Edit (brand)",
             "3 own items, the brand on the book", YES if all(a for _n, _o, a, _m in made) and brand else NO,
             "yes" if brand else "no", kit.ru(inv)[0], kit.shot("1_12", inv),
-            "no 'add an item' in the Inventory tab: an own item needs the catalog editor (editor mode); items: %s" % (
+            "an own item can also be made in the Items tab (package 68); items: %s" % (
                 [(n[:6], o, a) for n, o, a, _m in made]))
     rest = kit.tab("rest")
     rest.buttons["long"].click()

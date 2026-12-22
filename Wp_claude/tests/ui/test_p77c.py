@@ -13,7 +13,7 @@ from _runner import Suite  # noqa: E402
 import _p74_kit as kit  # noqa: E402
 from _p75_kit import ru, settle  # noqa: E402
 
-from wp.app import status_list as sl  # noqa: E402
+from wp.app import status_list as sl, ui_data  # noqa: E402
 from wp.model.character import Drive, Item, Status  # noqa: E402
 from wp.commands.attack_cmds import UNARMED_COMBAT  # noqa: E402
 from wp.model import screen_view  # noqa: E402
@@ -226,6 +226,35 @@ def _():
         out.append(numbers())
     return (not any("a" <= c <= "z" for n in names for c in n), any(k == "record:" + s.character.attacks[-1].rid for k in known)) + tuple(out) + (
         {k: v for k, v in s.character.attack_sources.items() if v},)
+
+
+@S.case("form-gone", "a form is open and its record is taken away (undo of the purchase, delete): Save says so in words, nothing breaks, nothing "
+        "changes", (False, ru("form.record_gone"), True))
+def _():
+    s, w, _p = kit.hero("gone")
+    s.dispatch("add_entry", collection="items", record=Item(iid="g77", name="g77"))
+    d = open_form(w, "items_own", "g77")
+    d.set_text("name", "g78")
+    p = page(w, "inventory")
+    card = p.open_card(p.item_of("g77"))
+    s.undo()
+    before = s.character
+    card.press("no_picture")
+    return d.save(), d.message.text().lstrip("\u2716 "), s.character == before
+
+
+@S.case("brand", "modules.md Ranniag: the brand is its own line of the item card; Classic: it stands after the name [77 brand]", (True, False, True))
+def _():
+    s, w, _p = kit.hero("brand")
+    s.dispatch("add_entry", collection="items", record=Item(iid="g77", name="g77", brand="77 brand"))
+    p = page(w, "inventory")
+    row = next(i for i, r in enumerate(p.rows) if r[0] == "g77")
+    line = ru("gear.hover.brand", name="77 brand")
+    first = line in p.open_card(p.item_of("g77")).text.text()
+    s.set_editor_mode(True)
+    s.dispatch("catalog_add", **ui_data.take_params(s, "mechanics", "classic"))
+    settle()
+    return first, line in p.open_card(p.item_of("g77")).text.text(), "[77 brand]" in p.table.item(row, 0).text()
 
 
 @S.case("copies", "the program on a data folder where another copy runs: it asks; the same folder free again: it does not", (True, False))

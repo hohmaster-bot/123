@@ -117,7 +117,7 @@ def main():
     import demo_characters as demo
     p = Player("long", tempfile.mkdtemp(prefix="wp_p77_long_"))
     p.step = "long"
-    p.session.settings("app_set", key="undo_depth", value=1000)            # as shipped: 50 steps back
+    p.session.settings("settings_set", key="undo_depth", value=1000)       # as shipped: 50 steps back
     p.session.new("heavy", character=demo.heavy())
     p.win.files._done("heavy")
     pump()

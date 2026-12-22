@@ -16,7 +16,7 @@ Summary: steps 32; PASS 32; FAIL 0. first run before the fixes: 29 steps, 17 PAS
 | A.5 | Character > Save; the program closed and started again; Character > Open | the items, the hands and the language are kept (save file) | items kept True; languages ['Мордон', 'Лютц', 'Эльфийский'] | PASS |
 | B.1 | combat tab: Начать бой; the initiative number | combat.md: initiative = Лов mod (10 -> 0) + bonuses | in combat True, round 1, initiative 0 | PASS |
 | B.2 | combat tab: давление (morale) Задать... 2 | defense.md: the morale scale 2 is stored | morale {'stored': 2, 'effects': 0, 'scale': 2, 'bonus': 1, 'min': -10, 'max': 10, 'active': True, 'mood': '', 'divisor': 2} | PASS |
-| B.3 | combat tab: the attack list, press an attack | combat.md: the attack is used (journal use_attack) |  to hit 1; actions ((1, False), (2, False), (3, False)) -> ((1, False), (2, False), (3, False)); journal use_attack | PASS |
+| B.3 | combat tab: the attack list, press an attack | combat.md: the attack is used (journal use_attack) | Палка to hit 1; actions ((1, False), (2, False), (3, False)) -> ((1, False), (2, False), (3, False)); journal use_attack | PASS |
 | B.4 | Spells tab: Magic Shield (circle 1), Колдовать | spells.md: mana -1 (circle 1), overload up | mana 8 -> 7, overload 0 -> 2 | PASS |
 | B.5 | Catalog: feat Extend Spell (Add); Spells tab: Daze > Metamagic > Extend | spells.md: a cantrip with +1 circle costs 2 mana: available from level 2; at level 1 refused with the reason, mana unchanged | feat added True; menu ['Продлить заклинание (+1 круг)']; mana 7 -> 7; Заклинание выше уровня маны | PASS |
 | B.6 | HP: Получить урон > Урон характеристике: Сила 1; Истощение: Ловкость 1 «тень» | stats.md: Str 10, Dex 9, HP unchanged, balance -2 then -3 (floor 0) | HP 4 -> 4, balance 3 -> 0; Сил 10, Лов 9, Вын 11, Инт 14, Муд 10, Хар 11; Получен урон: 1 (Ловкость, истощение); баланс -1; ОТ +2; боль +1 | PASS |
@@ -30,7 +30,7 @@ Summary: steps 32; PASS 32; FAIL 0. first run before the fixes: 29 steps, 17 PAS
 | C.1 | Rest tab: Короткий отдых (options), Применить | rest.md: +1 BP, the free heal | BP 1 -> 1; journal short_rest | PASS |
 | C.2 | Rest tab: Долгий отдых | rest.md: HP max, ability damage healed; stats.md: the drain stays; buffs.md: a status of N rounds stays until ticked or ended (the Fatigued aftermath -2 Str / Dex stays: Q444) | HP 4/4, Str 11 (damage 0), Dex 9 (drain 1); active statuses [] | PASS |
 | C.3 | Injuries tab: Взять травму, Травма вылечена, «Правила травм» | injuries.md: an injury for OT; healed; the rule document button | injuries 0 -> 1 -> 0; rule buttons ['Правила травм'] | PASS |
-| C.4 | Injuries tab: Истощение характеристик > Снять истощение 1 | owner 2026-12-14: Dex back to 10, no balance back | rows [('dex', 1, '20261221-224234-278', 'тень')]; Dex 10, drain 0 | PASS |
+| C.4 | Injuries tab: Истощение характеристик > Снять истощение 1 | owner 2026-12-14: Dex back to 10, no balance back | rows [('dex', 1, '20261222-022540-428', 'тень')]; Dex 10, drain 0 | PASS |
 | C.5 | combat tab: Конец цикла | narrative.md: attention +1 + level // 3 (level 1 -> +1) | attention 0 -> 1 | PASS |
 | C.6 | editor: XP; experience strip: Повысить уровень, roll 4 | progression.md: level 2, the HP roll 4 added, training gained | level 2, HP rolls (4, 4), training 200 | PASS |
 | C.6b | Spells tab (level 2): Daze > Metamagic > Extend | spells.md: cantrip +1 circle = 2 mana | level 2; menu ['Продлить заклинание (+1 круг)']; mana 8 -> 6; Круг 1 КС спасброска: 12 Мана -2, баланс -2, перегрузка +2 Баланса хватает: пров | PASS |
@@ -45,7 +45,7 @@ Summary: steps 32; PASS 32; FAIL 0. first run before the fixes: 29 steps, 17 PAS
 
 Every step through menus, buttons, fields and hovers. WORKAROUND marks a step the window cannot reach: the driver then used the Session command to go on.
 
-Summary: steps 80; works 74; partly 3; does not work / not reachable 3 (old sections before the package 62 run: 80 steps, 76 works).
+Summary: steps 80; works 79; partly 0; does not work / not reachable 1 (old sections before the package 62 run: 80 steps, 76 works).
 
 | step | where | how reached | works | hover hint | Russian text | screenshot | problem |
 |---|---|---|---|---|---|---|---|
@@ -76,12 +76,12 @@ Summary: steps 80; works 74; partly 3; does not work / not reachable 3 (old sect
 | 1.11f | Training tab > Learn a spell | Expeditious Retreat, source professionalism (free) | yes | - | - |  |  |
 | 1.11g | Catalog > Weapons Add unarmed; Training tab purchases row | Combat basics: unarmed | yes | - | - |  | paid 50;  |
 | 1.11h | Training tab purchases row | Skill rank x3 | yes | - | - |  | paid [15, 15, 15]; left 0 (owner 0);  |
-| 1.12 | Catalog editor New entry (items) + Add; Inventory Edit (brand) | 3 own items, the brand on the book | no | no | yes | wt_1_12.png | no 'add an item' in the Inventory tab: an own item needs the catalog editor (editor mode); items: [('Палка', True, True), ('Книга ', True, True), ('Магиче', True, True)] |
+| 1.12 | Catalog editor New entry (items) + Add; Inventory Edit (brand) | 3 own items, the brand on the book | yes | yes | yes | wt_1_12.png | an own item can also be made in the Items tab (package 68); items: [('Палка', True, True), ('Книга ', True, True), ('Магиче', True, True)] |
 | 1.13 | Rest tab | Long rest | yes | - | yes |  |  |
 | 1.14 | resources, parameters, AC, bottom strip, Rest tab, Skills tab | read every owner number | yes | - | - | wt_1_14.png | all equal; AC cells / modes: (['10'], 'врасплох 10, касание 10'); BAB itself is not a number of the window (attack melee 0) |
 | 2.1 | Character > Save as / Open | save as (the path the file dialog returns), new window, open | yes | - | - |  | the native file dialog itself is not driven (save_as_path / open_name); identical |
 | 2.2 | Settings: autosave off; window close | change spirit -1, close: Cancel, then Save | yes | - | - |  | asked 2 times (Cancel kept the window: True); spirit after Save 4 (was 5) |
-| 2.3 | after reopening | journal, statuses, charges, choices | yes | - | yes |  | journal lines 62; familiar choice ['craft_3:кулинария'] |
+| 2.3 | after reopening | journal, statuses, charges, choices | yes | - | yes |  | journal lines 60; familiar choice ['craft_3:кулинария'] |
 | 2.4 | tests/characters/clementine.json | compare with the hand-made one | no | - | - |  | feats differ: ['gramotnost']; items differ |
 | 3.1-skills | tab skills | choose the tab | yes | - | yes |  |  |
 | 3.1-spells | tab spells | choose the tab | yes | - | yes |  |  |
@@ -100,32 +100,32 @@ Summary: steps 80; works 74; partly 3; does not work / not reachable 3 (old sect
 | 3.1-training | tab training | choose the tab | yes | - | yes |  |  |
 | 3.2 | parameters block | hover each number, click it (Sources) | yes | 9 of 9 | yes | wt_3_2.png | hover hint with the sources on 9 of 9 numbers (the sources open on a click: 9 of 9) |
 | 3.3 | resources block | hover, buttons, the editor; class pools | yes | 7 of 7 | yes | wt_3_3.png | pools shown 2: volsh_mana_grab Захват маны {'current': 1, '; volsh_reservoir Резервуар магии {'current': 0, ' |
-| 4.1 | Training tab > Learn a spell | dialog Shield circle 1: default / discount yes / no | partly | - | - |  | the offer shown: {'default': 'обучение −13', 'yes': 'обучение −13', 'no': 'обучение −13'} (owner: the bond book discount 50 %; Q377: not answered, the price stays, the discount choice changes it) |
+| 4.1 | Training tab > Learn a spell | dialog Shield circle 1: default / discount yes / no | yes | - | - |  | the offer shown: {'default': 'обучение −13', 'true': 'обучение −13', 'false': 'обучение −28'} (owner: the bond book discount 50 %; Q377: not answered, the price stays, the discount choice changes it) |
 | 4.2 | Spells tab | hover a spell | yes | yes | yes | wt_4_2.png | the hover names: circle, DC, mana, overload (package 51, GP29) |
 | 4.3 | Training tab > Spell upgrade | dialog: spell, name, Buy | yes | - | - |  | paid (25, 'обучение −25') ; metamagic is a check box of the same dialog |
 | 4.4 | Spells tab | select a circle 1 spell, Cast | yes | - | yes | wt_4_4.png | mana 8 -> 7, balance 4 -> 3, overload 0 -> 2; the result: Круг 1 / КС спасброска: 13 / Мана −1, баланс −1, перегрузка +2 / Баланса хватает: проверки концентрации нет |
 | 4.5 | Spells tab | Cantrip: charge, overload x2 | yes | - | - |  | button Заговор (5/5) -> Заговор (4/5); overload 2 -> 6 (2 x 2) |
 | 4.6 | Spells tab (editor mode) | select True Strike, Remove | yes | - | - |  |  |
 | 5.1 | Class tab | all abilities, choices, professionalism by number, the tower line | yes | - | yes | wt_5_1.png |  |
-| 5.2 | statuses block + mana overload buttons + combat Zero initiative | overload +2, mark On, ticks to overload 0 | no | - | yes | wt_5_2.png | mark volsh_field_mark: on True, after the ticks True; melee 0 -> 0 |
+| 5.2 | statuses block + mana overload buttons + combat Zero initiative | overload +2, mark On, ticks to overload 0 | yes | - | yes | wt_5_2.png | mark volsh_field_mark: on True, after the ticks False (overload 0); melee 0 -> 0 |
 | 5.3 | reminders panel: Kontrol' polya button | hover, click, click to 0 | yes | yes | - | wt_5_3.png | hover '«мгновенным действием начать свой первый раунд с четырьмя раундами перегрузки, к'; overload 4; cantrips 4 -> 3; at 0: «мгновенным действием начать свой первый раунд с четырьмя ра |
 | 5.4 | reminders panel | every active: a button with a hover | yes | 2 of 2 | yes |  | actives: drop_mark, field_control |
 | 6.1 | combat tab + resources buttons | Start combat, damage 1 (no type), balance damage 1 | yes | - | yes |  | before: HP 4, mana 7, balance 3, temp 0, pain 0; after damage: HP 4, mana 6, balance 3, temp 0, pain 0 (message 'Получен урон: 1'); after balance damage: HP 4, mana 6, balance 2, temp 0, pain 0; no 'pressure' control found in the window |
-| 6.2 | Catalog > Statuses Add; status Edit: dice 1d4; On; Zero initiative x3 | bleeding 1d4 ticks | yes | - | yes | wt_6_2.png | dice typed: True; after each zero initiative: HP 4, mana 5, balance 2, temp 0, pain 0 / HP 4, mana 2, balance 2, temp 0, pain 0 / HP 4, mana 0, balance 2, temp 0, pain 0; status bleeding; journal ['', 'Получен урон: 1', ''] |
-| 6.2b | HP tube editor | temp HP field 3 | yes | - | - |  | HP 4, mana 0, balance 2, temp 3, pain 0 |
-| 6.3 | combat tab | attack, reactions | partly | - | yes | wt_6_3.png | buttons on the combat tab: Закончить бой, Нулевая инициатива, Получить урон, Лечить, Отдых, Прочее ▾, −1, +1, Задать…, Безоружный +0, Рукопашный бой +0, 1, 2, 3, вернуть, 1, вернуть |
+| 6.2 | Catalog > Statuses Add; status Edit: dice 1d4; On; Zero initiative x3 | bleeding 1d4 ticks | yes | - | yes | wt_6_2.png | dice typed: True; after each zero initiative: HP 4, mana 3, balance 2, temp 0, pain 0 / HP 4, mana 0, balance 2, temp 0, pain 0 / HP 3, mana 0, balance 1, temp 0, pain 0; status bleeding; journal ['', 'Получен урон: 1', ''] |
+| 6.2b | HP tube editor | temp HP field 3 | yes | - | - |  | HP 3, mana 0, balance 1, temp 3, pain 0 |
+| 6.3 | combat tab | attack, reactions | yes | - | yes | wt_6_3.png | attacks of the round 0 -> 1, reactions spent 0 -> 1; buttons: Закончить бой, Нулевая инициатива, Получить урон, Лечить, Отдых, Прочее ▾, −1, +1, Задать…, Безоружный +0, Рукопашный бой +0, 1, 2, 3, вернуть, 1, вернуть |
 | 6.4 | combat tab | End combat (Ranniag: the energy does not come back) | yes | - | - |  | energy max after the combat 3; comfort 0 |
 | 6.5 | combat tab | End of mission | yes | - | - |  | the button is shown |
-| 7.1 | Rest tab + the balance 'restore energy' button | short rest, restore energy (1 BP), long rest | partly | - | yes |  | energy (current, max): start (2, 3), short (2, 3), restore (2, 3) (BP 1 -> 0), long (4, 4) |
+| 7.1 | Rest tab + the balance 'restore energy' button | short rest, restore energy (1 BP), long rest | yes | - | yes |  | energy (current, max): start (1, 3), short (1, 4), restore (1, 4) (BP 1 -> 1; a spent BP is a part of the max: modules.md), long (4, 4); lost: 1, 0, 0 |
 | 7.2 | Sheet editor (XP +1000) + experience strip Level up | XP, Level up, roll 3 | yes | - | - | wt_7_2.png | level 1 -> 2; training 975 -> 1175 (owner +200); message: Распределите новые очки драйвов / Вы получили 200 тренировки |
 | 7.3 | Training tab > Professionalism (2nd) | Buy -> pack 2 (the tower) | yes | - | - |  | paid (300, 'обучение −300'); tower ability True; base slots 8 -> 12 (owner +4); shown in the Training summary |
 | 7.4 | Catalog > Items Add 'Bashnya: Laboratoriya' | the tower bonus at the base takes slots | yes | - | - |  | added True; carried False (False = at the base); base used / max (core) (1, 12, False); shown in the window: True; a base item (no slot) stays at the base, the others move with the buttons of the tabs (package 69) |
 | 8.1 | Catalog window | search 'man', the class abilities tab, its filters | yes | - | no | wt_8_1.png | search hits 30; filters of the tab ['class', 'level']; rows with a class chosen 27; latin: Pathfinder 1e (OGL); latin: Psionics (SRD 3.5, OGL) |
 | 8.2 | Catalog (editor mode) | new file, new entry, Edit form, Effects, Delete | yes | - | - |  | new entry True ; edited True; effects editor opened True; deleted True |
 | 8.3 | Catalog > Mechanics (editor mode) | Ranniag -> Classic -> Ranniag | yes | - | - |  | warning asked True; brand in the name under Classic True; nothing lost True |
-| 9.1 | Journal tab | Undo x3, Redo x3; read the lines | yes | - | yes | wt_9_1.png | undo button enabled True, redo enabled False; undo changed the state True; redo brought it back True; lines 103; differs after redo: [];  |
+| 9.1 | Journal tab | Undo x3, Redo x3; read the lines | yes | - | yes | wt_9_1.png | undo button enabled True, redo enabled False; undo changed the state True; redo brought it back True; lines 108; differs after redo: [];  |
 | 10.1 | Drives tab (editor mode) | Add a drive (form), Up | yes | - | yes |  | drives before 0, after 1; the Add drive button enabled with no drives: True (Page.NEEDS_ROW disables every button of an empty table, the editor Add too) |
-| 10.2 | Narrative tab | add a quest, court, story, quirk | yes | - | yes |  | rows per kind [('quest', 1), ('court', 1), ('story', 1), ('quirk', 1)]; seeds ('zerna') are bought in Training (buy_seed); quirks from the catalog: no quirk kind in the catalog |
+| 10.2 | Narrative tab | add a quest, court, story, quirk | yes | - | yes |  | rows per kind [('quest', 1), ('court', 1), ('story', 1), ('lens', 1), ('quirk', 1)]; seeds ('zerna') are bought in Training (buy_seed); quirks from the catalog: no quirk kind in the catalog |
 | 10.3 | Injuries tab | Take an injury; heal it | yes | - | yes |  | at OT 0 the window says ['Не хватает ОТ: нужно 2, есть 0']; with OT 6: injuries 1, after the heal 0 |
 | 10.4 | View > '!' notes | open the notes | yes | - | - |  | the menu opens the notes dialog (editor mode) |
 | 10.5 | - | summons windows | yes | - | - |  | not built yet (owner: not an error) |
