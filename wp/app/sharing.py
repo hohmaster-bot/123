@@ -92,7 +92,7 @@ def _sheet_status(session, ref):
     if st is None:
         return None
     entry = convert.entry_from_status(st)
-    source = st.source.partition(":")[2] if st.source.startswith("catalog:") else ""
+    source = st.source.partition(":")[-1] if st.source.startswith("catalog:") else ""
     shipped, layer = _found(session, STATUSES, source) if source else (None, "")
     if shipped is not None and layer == cs.SHIPPED:
         taken = convert.entry_from_status(convert.status_from_entry(shipped, st.sid))
@@ -275,7 +275,7 @@ def import_code(session, text):
 def read_code_file(path):
     """The text of a saved code ("" when it cannot be read or is far too long)."""
     from wp.app import limits
-    cap = limits.get("code_max_chars") * 2
+    cap = limits.get("code_file_chars")
     try:
         with io.open(path, encoding="utf-8", errors="replace") as f:
             text = f.read(cap + 1)

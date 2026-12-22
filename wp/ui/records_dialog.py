@@ -80,8 +80,8 @@ class RecordsDialog(SizedDialog, QDialog):
             if wid not in self.ids:
                 self.weapon.addItem(md.label(self.session, wid), wid)
         self.list.clear()
-        for r in rows:
-            self.list.addItem(self.win.tr("records_dialog.mastery_row", name=r[1], level=r[3]))
+        for _wid, name, _level, level_text, _price, _free, _opened in rows:
+            self.list.addItem(self.win.tr("records_dialog.mastery_row", name=name, level=level_text))
         return None
 
     def act_mastery(self, key):

@@ -50,7 +50,7 @@ class MasteryPanel(QWidget):
                 self.buttons[wid] = b
         fit_columns(self.table)
         fill_width(self.table)
-        height = self.table.horizontalHeader().sizeHint().height() + 2 * self.table.frameWidth()
+        height = self.table.horizontalHeader().sizeHint().height() + self.table.frameWidth() + self.table.frameWidth()
         self.table.setFixedHeight(height + sum(self.table.rowHeight(i) for i in range(len(self.rows))))
 
     def open_bonuses(self, wid):

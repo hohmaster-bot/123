@@ -514,6 +514,7 @@
     }
   },
   "inline": {
+      "wp/catalog/store.py": {"4": "base64 writes 3 bytes as 4 signs: the tail of a code is cut to whole groups (file format; package 78)"},
     "wp/ui/lite_places.py": {
       "2": "the right end of a tuple of px (UI, not a rule; package 76)"
     },

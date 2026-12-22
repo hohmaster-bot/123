@@ -26,7 +26,14 @@ def needs_editor(ch, command_name, params):
     if command_name != "set_mastery_pick" or ch is None:
         return False
     n = mst.node(ch, str(params.get("wid", "")))
-    return n is not None and any(p.slot == int(params.get("slot", 0)) for p in n.picks)
+    return n is not None and any(str(p.slot) == str(params.get("slot", 0)) for p in n.picks)
+
+
+def _whole(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError, OverflowError):
+        raise CommandError("a whole number expected: %r" % (v,), "bad_amount", values=(str(v),))
 
 
 def _refuse(wid):
@@ -37,7 +44,7 @@ def _add_parents(ch, parents):
     have = {e.weapon.name for e in ch.weapons}
     new = []
     for entry in parents or ():
-        if entry.get("id") and entry["id"] not in have:
+        if isinstance(entry, dict) and entry.get("id") and entry["id"] not in have:
             have.add(entry["id"])
             new.append(mst.node_from_entry(entry))
     return replace(ch, weapons=ch.weapons + tuple(new)) if new else ch
@@ -56,10 +63,13 @@ def ensure_node(ch, wid, entry=None, parents=()):
         difficulty = min([n.weapon.difficulty for n in nodes if n is not None] or [1])
         node = WeaponEntry(wpn.Weapon(name=wid, scale=1, difficulty=difficulty, parents=tuple(it.groups)), title=it.name)
     else:
-        if not entry or entry.get("id") != wid:
+        if not isinstance(entry, dict) or entry.get("id") != wid:
             _refuse(wid)
         ch = _add_parents(ch, parents)
-        node = mst.node_from_entry(entry)
+        try:
+            node = mst.node_from_entry(entry)
+        except (TypeError, ValueError, KeyError, OverflowError):
+            _refuse(wid)
         if mst.node(ch, wid) is not None:
             return ch
     return replace(ch, weapons=ch.weapons + (node,))
@@ -86,7 +96,7 @@ def set_mastery(ch, wid="", grades=None, basics=None, entry=None, parents=()):
     """The sheet editor: add a node and / or set its bought grades and combat basics, nothing is paid."""
     ch2 = ensure_node(ch, wid, entry, parents)
     n = mst.node(ch2, wid)
-    g = n.weapon.grades if grades is None else int(grades)
+    g = n.weapon.grades if grades is None else _whole(grades)
     if not 0 <= g <= wpn.MAX_LEVEL:
         raise CommandError("grades 0..%d" % wpn.MAX_LEVEL, "mastery_grades_range", values=(wpn.MAX_LEVEL,))
     b = n.weapon.basics if basics is None else bool(basics)
@@ -113,7 +123,7 @@ def set_mastery_pick(ch, wid="", slot=0, bonus=""):
     n = mst.node(ch, wid)
     if n is None:
         _refuse(wid)
-    slot = int(slot)
+    slot, bonus = _whole(slot), str(bonus or "")
     others = [p for p in n.picks if p.slot != slot]
     old = next((p for p in n.picks if p.slot == slot), None)
     if bonus:

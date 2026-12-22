@@ -66,6 +66,7 @@ then the domain ratings and the top-10 list.
 - races.md
 - modules.md
 - summons.md
+- CURRENT.md
 - Appendix (drafts, not built): ac_zones.md
 - Data tables
 
@@ -107,6 +108,7 @@ then the domain ratings and the top-10 list.
 ### RULES index
 
 WipeFinder = Pathfinder 1e + many house rules. Owner's rules are the truth; code and audit are not.
+Which rules are in force, and the old ones that are cancelled: [CURRENT.md](CURRENT.md).
 Status tags: [OWNER] stated by owner; [?] unclear, see OPEN_QUESTIONS; [BETA] owner says unfinished.
 Each file: rules, then numeric examples (use them as tests).
 
@@ -197,7 +199,7 @@ Example, +1 of every type: 1-9 position, 10 size, 11 dodge, 12 insight, 13 moral
 - впритык: "атака попала, но обстоятельства не дали полноценный урон, можно как приём без вреда для атакующего"
 - попал: "атака попала"
 
-The UI is not built yet: only the calculation and the data exist.
+The UI is built: the defense view shows the layer of a roll.
 
 ## File: defense.md
 
@@ -339,9 +341,10 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
   One weapon may have several records (e.g. "Longsword + Long swords" and "Longsword + Heavy blades").
   Each record shows to hit, damage and parry with sources.
 - Attacks are shown only for weapons held in the hands (doll: two hands, gear.md), plus the unarmed attack always.
-- [package 77, assumption Q520] A weapon in the hands without a record of its own (bought, picked up, made by the player) has an
-  attack at once: its first weapon group, one hand (two hands for a two-handed one), Str. It is computed, never stored;
-  the first record the player makes for it takes its place. A shield gets an attack only by a record.
+- [package 78, assumption of the architect] A weapon in the hands without a record of its own (bought, picked up, made by the
+  player) has an attack at once: the way of use with the highest mastery level (a tie: the first one; weapons.md "Ways of
+  use"), one hand (two hands for a two-handed one), Str. It is computed, never stored; the first record the player makes
+  for it takes its place. A shield gets an attack only by a record.
 - Primary records: the player marks up to two records as primary (e.g. one per hand). A single record is primary
   automatically. Passive group bonuses (balance regen +1 etc.) come from the primary records. Two primary records
   with DIFFERENT weapon groups: their passive bonuses add up; the same group counts once [OWNER, Q16].
@@ -421,6 +424,7 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
   not applied (the player types the number). If the balance would go below 0, the overflow goes to OT and gives
   +1 pain (like an ordinary overflow). In combat the balance cap drops by 1 if the balance really lost points.
   Examples: balance 6, damage 4 -> 2, HP unchanged; balance 2, damage 5 -> 0, OT +3, pain +1, HP unchanged.
+- [OWNER, package 78] A free hand gives no parry bonus. Parrying with a hand or with anything else = «Урон в баланс».
 
 #### Unarmed [OWNER]
 - Unarmed combat is always available: the attack list always has the unarmed attack next to the weapons in hand.
@@ -438,7 +442,8 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
   stats), keen, finesse (with the Finesse feat), its own series penalty, the reactions it spends, the actions (shown only).
 - Otherwise counted like a melee attack: BAB, pain, morale and the iterative penalty as usual. "Доп. урон" is shown beside, not
   summed. Crit 20 x2 unless the source says otherwise.
-- Assumption (Q518): no weapon group, so no mastery bonuses and no qualification; no penalty for several natural attacks (Dragon
+- [OWNER, package 78; closes Q517, Q518] A natural attack does what the player sets in its editor; nothing is preset. So:
+  no weapon group (no mastery, no qualification) and no penalty for several natural attacks (Dragon
   tail says so itself, RACES_SOURCE.md).
 - Dragon tail (Rahim): 1d8, the damage type is not given (Q517). The status of the tail (AC -2) stays a button of its own.
 - Transmutation (classes.md): its "+ overload" to natural attacks stays a situational bonus the player adds.
@@ -1826,7 +1831,7 @@ Weights are in balks, «б» (gear.md "Weight", package 72); "L" in the lines be
 - The material things with a quantity live here: a bought or new one goes here by itself; it may be moved to the bag or to
   the base by hand (there it is only stored).
 - «Использовать» also starts the status of the use (gear.md "Consumables").
-- Capacity in litres: over it a warning (gear.md "Belt (unload)").
+- Capacity in balks («б»): over it a warning (gear.md "Belt (unload)").
 
 #### Doll («Кукла»)
 - Every slot has a picture of its TYPE; a worn item with a picture of its own shows that one. The pictures are simple
@@ -1908,11 +1913,11 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
   attack) -> both act independently; undo of the purchase -> 1000, nothing acts.
 
 #### Belt (unload) [OWNER]
-- Consumables slots (potions, scrolls). Base 10 L (= 10 б, package 72). Activation usually 1 spirit, can differ.
+- Consumables slots (potions, scrolls). Base 10 б (balks, package 72). Activation usually 1 spirit, can differ.
 - Special slot, buffs or injuries can add bonus belt slots.
 - [OWNER, package 55, closes Q384] "Разгрузка is part of the inventory, L is weight": the Разгрузка is a part of the
-  inventory; its capacity "10 L" is a WEIGHT in L (not a count of slots). Built as package 52: the counter "Разгрузка:
-  X из 10 L" sums the weight of the items in it; over the capacity = a warning, never a block; the items count in the
+  inventory; its capacity 10 б is a WEIGHT in balks (not a count of slots). Built as package 52: the counter "Разгрузка:
+  X из 10 б" sums the weight of the items in it; over the capacity = a warning, never a block; the items count in the
   load like the rest of the inventory.
 
 #### Bag
@@ -2093,6 +2098,22 @@ Mechanism: ARCH/mechanisms.md#qualification-abilities.
 #### Item codes / sharing [OWNER]
 - Any item/ability/etc -> code copied to clipboard. Code -> import as item. [package 18] Built for catalog entries:
   store.export_entry / catalog_import_entry (catalog.md "Catalog files").
+- [OWNER, package 78] "Paste a text into the catalog and it makes, in the user folder, an ability or an item. The item
+  matters, abilities do not." Every item of the sheet has "Copy the code" (card, Inventory), also outside the editor
+  mode; "Paste a code..." stands in the catalogs and in Inventory (there: "added to your catalog, put it into the bag?").
+- An item becomes an entry of weapons (has groups or is a weapon), armor_shields (armor or a shield), else items, with
+  every field except the state of one character: current charges, rerolls left and HP, worn / held / place, activated,
+  bought qualification, "conditions met", the source label, the id and the picture.
+- The code carries the OWN entries the entry names (wp/app/data/share_links.json: weapon groups and their parents,
+  statuses and what they end into ...), followed to the end, loops safe; shipped entries do not travel. Import: a linked
+  entry identical to an own one is reused, else it gets a new id and the links are rewritten; all or nothing.
+- A status of use or aftermath of an item is chosen by name; a status from the catalog comes to the sheet (inactive)
+  when the item is taken or the field is saved, so "Use" finds it.
+- A code is found inside any text (chat quotes, ```, line breaks). Longer than 1900 characters: the copy window warns
+  that one Discord message may not hold it and offers a file; "Paste a code..." also reads such a file.
+- A code is data of a stranger: the limits of limits.json, the schema of every entry, the formula check; nothing is run.
+- Tests: model/test_pkg78c, ui/test_p78c (every item shape -> code -> take gives the same item; broken codes write
+  nothing).
 - Whole character copy, PDF export. UI must not block copy.
 
 #### Enabled / disabled (activation) [OWNER]
@@ -2292,7 +2313,9 @@ skill = ranks + key stat mod + bonuses (race/class/items...) + armor penalty (if
 #### Levels 0-12
 0 none, 1 Novice, 2 Apprentice, 3 Amateur, 4 Skilled, 5-7 Specialist I-III, 8-11 Expert I-IV, 12 Master.
 Level is per weapon "target" (see scale). Weapon stores required level (qualification level) and difficulty.
-- Not qualified (level < required): -4 to hit, no free attacks. One level below required: penalty -2 [owner, first message].
+- Not qualified (level < required): -4 to hit, no free attacks. There is nothing in between [OWNER, package 78]: «Если Вы не
+  квалифицированы на оружии, то Вы получаете -4 к попаданию и не можете делать им свободные атаки. А, других видов штрафа за
+  невладение нет. Либо владеешь либо нет.» (The gap of armor / shield proficiency, training.md, is another rule.)
 - Qualified: may use maneuvers of the weapon group; some weapons unlock extra bonuses at higher levels.
 
 #### Difficulty and scale
@@ -2341,9 +2364,9 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
   weapon in the hands. Its passive bonuses (parry, balance regen) work always, even when armed; its attack and damage
   bonuses work only on the unarmed attack [OWNER, Q18].
 - Group "Basic/simple" is special: no qualification, no maneuvers or special abilities, it cannot be trained; attacks
-  with these weapons take no -4/-2 qualification penalty.
+  with these weapons take no -4 qualification penalty.
 - Weapon card fields (owner's table): name, price (a plain number, package 70), damage small and medium (dice), crit (range and multiplier),
-  range, weight (stored in L), type (P/S/B), qualification (e.g. "Skilled", "Specialist 2"), finesse, hands (1H/2H),
+  range, weight (stored in balks, «б»), type (P/S/B), qualification (e.g. "Skilled", "Specialist 2"), finesse, hands (1H/2H),
   hardness (HD), item HP, list of groups. A value "Vary." is allowed: the field stays empty and is marked variable.
   Ammunition (bolts) are separate items with a piece counter.
 - Catalog rows (owner's table, more later):
@@ -2377,6 +2400,32 @@ Owner words: "если мой меч наносит д6 физ и д6 огонь
 - The attack shows the whole line: «1d6+3 рубящее + 1d6 огонь»; the hover names the source of every part. The type of the first
   part comes from the card (P / S / B = колющее / рубящее / дробящее).
 - Shown only: nothing is rolled, added to the damage number or applied by itself.
+
+#### Training any group [OWNER, package 78]
+- Any character trains any weapon group, also a non-standard one of his own catalog. The shipped base groups stay as
+  they are. Buying a grade or combat basics of a group that is not on the sheet puts it there at level 0 in the same
+  command (its parent groups come too, at level 0); prices and refusals: "Cost of +1 grade", "Combat basics".
+- The catalog «Группы оружия»: «Добавить» puts the group on the sheet at level 0 (free: level 0 gives nothing), in
+  play too. Basic/simple cannot be added.
+- The sheet editor (editor mode) sets the bought grades and the basics of a group for free and takes a group off.
+- The named weapon (scale 1): every weapon item with groups may be trained. Node "named:<item>": scale 1, parents = the
+  groups of the item, difficulty = the lowest difficulty of its groups, title = the name of the item (after the item is
+  gone: the stored title; the node stays, it was paid with training). Made by the first purchase.
+  Test: basics of the sword 50, of its variety 100, of its group 150 -> the named sword stays at level 4, not 12.
+
+#### Ways of use [OWNER, package 78]
+Owner words: a saw-sword is an axe and a sword; we know both, so there are maneuvers of both groups; the player chooses
+how he uses it by editing the item («Не думаю что нужна стрелка. Ведь можно просто отредактировать предмет»).
+- The ways of a weapon = its groups + its named weapon when that is on the sheet.
+- The item field «Использовать как»: Автоматически / a group / «Именное: <name>», shown for a weapon with two or more
+  ways. Kept in the attack record of the item. No arrow or combination on the attack row, no question on equip.
+- Automatic = the way with the highest level, a tie = the first one (assumption of the architect).
+- Bonuses come from the chosen way only; every group of the weapon keeps opening its maneuvers.
+
+#### Choosing the bonuses [OWNER, package 78]
+- A free slot is chosen by the player in play (the grade was paid); a chosen one is changed or cleared only in the
+  editor mode. Test: level 7, picks attack +1, crit +1, parry +1 -> attack +1, crit range one wider, parry +1; an expert
+  pick before three specialist ones is refused; the same specialist bonus twice is refused below level 8.
 
 #### Mastery bonuses in the final numbers [OWNER]
 - Weapon mastery bonuses stack with themselves by their own rules, then are added as FLAT to AC (parry), attack, damage.
@@ -2513,8 +2562,8 @@ Owner words: "если мой меч наносит д6 физ и д6 огонь
 - Sort/filter axes: weapons, armor and shields, source (tag = player name or module), magic items, spells, feats, "other".
 - Users create their own catalogs and entries; players share files. Anything a player creates can be put into a catalog.
 - Enabled catalogs: one list for the user (global), not per character.
-- Weight in catalog rows [OWNER]: "L" = 1 L; a plain number N = N * 10 L (1 = 10 L = 1 B). The unit "B" is not
-  written in the rows.
+- Weight in catalog rows [OWNER; unit: package 72]: "L" = 1 б (балк); a plain number N = N * 10 б (1 = 10 б). The old
+  big unit "B" is not written in the rows.
 - Skills: the default skill catalog ships with the app as data (skills_list.md, 45 templates); see skills.md "Skill catalog".
 - Armor and shields [OWNER, package 9]: two example data sets ship as data (since package 18 both live in the
   catalog file armor_shields.json, field "set": set_1 "Country 1", 8 rows; set_2 "Country 2", 15 rows). They are tables from a game, rules may differ per game: plain
@@ -2656,12 +2705,14 @@ Mechanism: ARCH/mechanisms.md#generic-form-engine.
 #### Taking weapons, armor, shields and spells [OWNER, package 42 P4; Q304]
 - Weapons, armor and shields are taken from the catalog into the inventory as items with the stored fields of their
   card (weight, damage dice as TEXT, crit, hands, weapon groups as a stored field, armor / shield bonus, max Dex,
-  penalties, hardness, HP). No weapon group mechanics; no training price. [OWNER, package 69] Buy takes
+  penalties, hardness, HP). The groups of the item decide its mastery (weapons.md "Training any group"); no training
+  price for the item. [OWNER, package 69] Buy takes
   the MONEY price of the card, its number as written (items_tabs.md "Money"); a card without a price: Add only, Buy is greyed.
 - Spells are taken into the spell list of the character (name, circle, classes, text, source catalog:<id>). Buy pays
   the new spell price of the training rules (20 + 10 * circle^2, half with a book); Add is free. A spell already
   taken from the same entry is refused.
-- Classes and weapon groups are not taken (greyed).
+- Classes: classes.md. Weapon groups [OWNER, package 78]: «Добавить» puts the group on the sheet at level 0 (weapons.md
+  "Training any group"); Buy is not offered.
 - Tests: Add a longsword -> an item with its weight and damage text; wear leather armor -> AC 10 -> 12; Add a spell
   -> the spell list; Buy a circle 0 spell -> 20 training; undo.
 
@@ -2940,7 +2991,7 @@ Old beta had no real edit or training mode: just an "add X" button. The new app 
 - Non-native language (verbatim): "Выучить язык - 30*число проектов от ближайшего родного."
   Test: 1 project -> 30, 3 projects -> 90. The number of projects is entered at the purchase (no language map yet).
 - Native (verbatim): "Сделать язык родным - 50 (если родных меньше Инт). Сверх этого числа - 100." ("Инт" = Int
-  MODIFIER, owner confirmed earlier.) Making an already known language native: rule only, no command yet.
+  MODIFIER, owner confirmed earlier.) Making an already known language native: the command make_language_native (in «Тренировка»).
 - Old code compared with the Int SCORE (not the modifier): bug.
 - Tests: Int mod 2, natives 1 -> next native 50; natives 2 -> 100. Int mod 3, natives 2 -> 50; natives 3 -> 100. Int mod 1, natives 1 -> 100.
 
@@ -3365,6 +3416,38 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 - Companion: HP "6 + 2 * level": owner level 1 -> 8, level 4 -> 14; AC 13 + barding armor 2 = 15; bite 1 + BAB
   (= level) -> 2 / 5.
 
+## File: CURRENT.md
+
+### Which rules are in force [OWNER, package 78]
+
+#### Where rules live
+| Place | What it is |
+|---|---|
+| `RULES/*.md` | the rules in force |
+| `RULES/classes_src/` | class texts of the owner |
+| `RULES/owner_docs/` | OLD documents of the owner: words of the interface only |
+| `ARCH/questions_archive.md`, `ARCH/decision_log.md` | history: questions and answers |
+| `OPEN_QUESTIONS.md` | not decided yet |
+
+#### When two places differ
+1. The newest dated [OWNER] line.
+2. Then `RULES/*.md`.
+3. Then `RULES/classes_src/`.
+4. `RULES/owner_docs/` is never a source of a rule by itself. A rule found ONLY there is NOT in force: ask (a Q line in
+   `OPEN_QUESTIONS.md`).
+
+#### Cancelled -> now
+| old | now |
+|---|---|
+| one level below the required mastery: -2 | not qualified = -4 and no free attacks; nothing in between (weapons.md) |
+| catalog: weapon groups are not taken (greyed), "no weapon group mechanics" | weapon groups can be added and trained (weapons.md "Training any group"); classes: classes.md |
+| a free hand gives +1 parry (owner_docs/combat_inventory.txt) | no bonus; parrying with a hand or anything = «Урон в баланс» (combat.md "Empty-hand parry") |
+| quick rings are not built (a record of package 76) | a mistake of the record: the radial menu IS wanted, package 79 |
+| "The UI is not built yet" (AC ladder) | built |
+| weight in litres or "L" | балк, «б» (gear.md "Weight", package 72); the numbers are the same |
+| making a known language native: no command | the command exists (make_language_native) |
+| [package 77] a weapon without a record uses its first weapon group | the way with the highest level; the player chooses it in the item (combat.md "Attack records") |
+
 ## Appendix: ac_zones.md (DRAFT, not built; review optional)
 
 ### AC zones (AC by direction) [OWNER, package 13 H] - DRAFT, NOT IMPLEMENTED
@@ -3495,8 +3578,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | weapons.expert_slots | [8, 9, 10, 11] | grades | grades that open an expert pick |
 | weapons.master_slot | 12 | grade | grade that opens the master pick |
 | weapons.qualified_penalty | 0 | to-hit | penalty when qualified |
-| weapons.one_below_penalty | -2 | to-hit | one grade below the qualification |
-| weapons.not_qualified_penalty | -4 | to-hit | further below the qualification |
+| weapons.not_qualified_penalty | -4 | to-hit | below the qualification level (no free attacks) |
 | weapons.lucky_base | 20 | d20 | lucky attack threshold |
 | weapons.lucky_mastery_max | 3 | picks | mastery picks that lower the lucky threshold |
 | weapons.min_threshold | 2 | d20 | crit / lucky threshold never below |

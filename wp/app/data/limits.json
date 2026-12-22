@@ -1,8 +1,9 @@
 {
  "format": 1,
- "note": "Input limits of the app layer (package 27 A, review 5 F10 F11): not game rules, so not in the constants table (a player cannot change them). name_max: characters in a character / catalog entry name; code_max_chars: length of a catalog entry code; code_max_unpacked: bytes after unpacking a code (a bounded decompress); code_max_linked: entries a code may carry beside its own; code_chat_chars: a longer code may not fit into one chat message (Discord), the window offers a file; flask_segments_max: a flask bar with more ticks than this is drawn as one segment (a huge maximum never builds a huge list); counter_max: the largest number typed into the dialog of an own counter; history_page: journal lines per page of the history view.",
+ "note": "Input limits of the app layer (package 27 A, review 5 F10 F11): not game rules, so not in the constants table (a player cannot change them). name_max: characters in a character / catalog entry name; code_max_chars: length of a catalog entry code; code_file_chars: how much of a saved code file is read; code_max_unpacked: bytes after unpacking a code (a bounded decompress); code_max_linked: entries a code may carry beside its own; code_chat_chars: a longer code may not fit into one chat message (Discord), the window offers a file; flask_segments_max: a flask bar with more ticks than this is drawn as one segment (a huge maximum never builds a huge list); counter_max: the largest number typed into the dialog of an own counter; history_page: journal lines per page of the history view.",
  "name_max": 100,
  "code_max_chars": 200000,
+"code_file_chars": 400000,
  "code_max_unpacked": 1000000,
  "code_max_linked": 100,
  "code_chat_chars": 1900,

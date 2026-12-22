@@ -73,7 +73,7 @@ def card_parts(ch, item):
 
 def _way(ch, item, group):
     """The way of use, only for a weapon that has two or more (package 78): "" otherwise; rows() gives its name."""
-    if item is None or len(mst.ways(ch, item)) < 2:
+    if item is None or len(mst.ways(ch, item)) <= 1:
         return ""
     return group
 

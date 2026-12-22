@@ -171,7 +171,7 @@ def item_picks(ch, item):
     """Mastery picks that change the item's HP and hardness (weapons.md "weapon HP +1",
     "durability +30% / +70%"): the picks of the group of item_record. A shield attacks through
     group Contact by default, so Contact picks reach a shield the same way (package 8, D2)."""
-    r = item_record(ch, item.iid) or default_record(ch, item)     # package 78: the way it is used by itself
+    r = item_record(ch, item.iid)
     return group_picks(ch, r.group) if r is not None else ()
 
 

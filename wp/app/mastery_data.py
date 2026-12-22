@@ -175,7 +175,7 @@ def use_state(session, iid):
     if it is None or not mst.can_be_named(it):
         return None
     ways = mst.ways(ch, it)
-    if len(ways) < 2:
+    if len(ways) <= 1:
         return None
     record = rec.main_record(ch, iid)
     return (record.group if record is not None and record.group in ways else ""), ways

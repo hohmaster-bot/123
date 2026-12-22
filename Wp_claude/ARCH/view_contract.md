@@ -47,14 +47,15 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `add_attack(iid='', group='', grip='one', stat='', rid='')` reasons: attack_record_already_exists, finesse_weapon_held_one, grip_must_one_off, not_group, not_weapon, two_handed, two_handed_weapon_cannot, unarmed_attacks_use_unarmed
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
-  - `buy_combat_basics(wid='', source='training')` reasons: already_has_combat_basics, group_basic_simple_cannot, no_weapon
-  - `buy_weapon_grade(wid='', source='training')` reasons: group_basic_simple_cannot, no_weapon, weapon_already_level_12
+  - `buy_combat_basics(wid='', source='training', entry=None, parents=())` reasons: already_has_combat_basics, group_basic_simple_cannot
+  - `buy_weapon_grade(wid='', source='training', entry=None, parents=())` reasons: group_basic_simple_cannot, weapon_already_level_12
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `pay_hp_cost(amount=0)`
   - `remove_attack(rid='')` reasons: no_attack_record
+  - `remove_mastery(wid='')`
   - `remove_status(sid='')` reasons: status_not_active
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `restore_charges(owner_kind='item', owner_id='')`
@@ -63,10 +64,13 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_item_masterwork(iid='', value=True)`
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
   - `set_main_hand(rid='', side='')` reasons: no_attack_record
+  - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
+  - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_twf(rid='', off='', on=True)` reasons: no_attack_record, off_hand_record_must, two_weapon_combination_needs, without_off_hand_record
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
@@ -150,6 +154,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_reaction(source='training')`
   - `damage_to_balance(amount=0)`
   - `pay_hp_cost(amount=0)`
+  - `remove_mastery(wid='')`
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `restore_actions()`
   - `restore_all_balance(pick_id='')` reasons: not_enough_charges_have, restoring_blocked, wrong_pick
@@ -157,7 +162,10 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `return_action(n=1)`
   - `return_reaction(n=1)` reasons: nothing_spent
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
+  - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
+  - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
   - `spend_reaction(n=1)`
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
@@ -230,9 +238,9 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
   - `buy_armor_grade(source='training')`
-  - `buy_combat_basics(wid='', source='training')` reasons: already_has_combat_basics, group_basic_simple_cannot, no_weapon
+  - `buy_combat_basics(wid='', source='training', entry=None, parents=())` reasons: already_has_combat_basics, group_basic_simple_cannot
   - `buy_shield_grade(source='training')`
-  - `buy_weapon_grade(wid='', source='training')` reasons: group_basic_simple_cannot, no_weapon, weapon_already_level_12
+  - `buy_weapon_grade(wid='', source='training', entry=None, parents=())` reasons: group_basic_simple_cannot, weapon_already_level_12
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
@@ -240,6 +248,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `pay_hp_cost(amount=0)`
+  - `remove_mastery(wid='')`
   - `remove_pool(pid='')` reasons: pool_from_source
   - `remove_status(sid='')` reasons: status_not_active
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
@@ -247,9 +256,12 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_ignore_bag_weight(value=True)`
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
+  - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
+  - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `spend_pool(pid='', n=1)` reasons: cannot_spend_negative_amount, not_enough_need_have
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
@@ -352,6 +364,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `slots`: map
   - `spent`: frozenset
   - `tower`: tuple[bool|int]
+  - `use`: frozenset
   - `weights`: map
 - `hands`: map
   - `both`: bool
@@ -382,12 +395,16 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `remove_attack(rid='')` reasons: no_attack_record
+  - `remove_mastery(wid='')`
   - `restore_charges(owner_kind='item', owner_id='')`
   - `set_charges(owner_kind='item', owner_id='', value=0)` reasons: charges_must_0
   - `set_condition_tag(target='item', oid='', tag='none')` reasons: not_found, tag_must_one, target_must_item_status
   - `set_ignore_bag_weight(value=True)`
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
+  - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
+  - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
+  - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
 
 ## log
@@ -423,7 +440,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_armor_grade(source='training')`
   - `buy_attention_course(source='training')`
   - `buy_base_slot(source='training')` reasons: base_at_max
-  - `buy_combat_basics(wid='', source='training')` reasons: already_has_combat_basics, group_basic_simple_cannot, no_weapon
+  - `buy_combat_basics(wid='', source='training', entry=None, parents=())` reasons: already_has_combat_basics, group_basic_simple_cannot
   - `buy_hp(source='training')` reasons: hit_die_hp_already
   - `buy_item_qualification(iid='', to_level=0, source='training')` reasons: already_qualified, needs_no_qualification, qualification_above_top
   - `buy_language(lid='', title='', native=False, projects=1, source='training')` reasons: language_already_known, language_needs_name, rule_refused
@@ -433,7 +450,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_shield_grade(source='training')`
   - `buy_skill_rank(name='', target=None, source='training')` reasons: already_has_rank, no_skill
   - `buy_spell_upgrade(spid='', name='', metamagic=0, source='training')` reasons: metamagic_circles_cannot_negative, no_spell, not_enough_slots_uses, upgrade_needs_name
-  - `buy_weapon_grade(wid='', source='training')` reasons: group_basic_simple_cannot, no_weapon, weapon_already_level_12
+  - `buy_weapon_grade(wid='', source='training', entry=None, parents=())` reasons: group_basic_simple_cannot, weapon_already_level_12
   - `change_counter(cid='', delta=0)`
   - `change_lens(lid='', delta=0)`
   - `convert_attention()` reasons: no_attention
@@ -474,6 +491,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `remove_experience_entry(xid='')`
   - `remove_level_history(lid='')`
   - `remove_maneuver(mid='')`
+  - `remove_mastery(wid='')`
   - `remove_ot_attention(n=1)` reasons: no_ot_remove, not_enough_attention_have, spend_least_1_attention
   - `remove_ot_comfort(n=1)` reasons: no_ot_remove, not_enough_comfort_have, spend_least_1_comfort
   - `remove_pool(pid='')` reasons: pool_from_source
@@ -509,6 +527,8 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_item_masterwork(iid='', value=True)`
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
   - `set_main_hand(rid='', side='')` reasons: no_attack_record
+  - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
+  - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
   - `set_spell_damage(spid='', damage=())` reasons: not_found
@@ -520,6 +540,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_trigger_handled(nid='', handled=True)`
   - `set_twf(rid='', off='', on=True)` reasons: no_attack_record, off_hand_record_must, two_weapon_combination_needs, without_off_hand_record
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
   - `spend_balance(n=0)` reasons: not_enough_balance_need
   - `spend_bp(n=1, restore_only='')` reasons: not_allowed, not_enough_bp
@@ -689,7 +710,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_armor_grade(source='training')`
   - `buy_attention_course(source='training')`
   - `buy_base_slot(source='training')` reasons: base_at_max
-  - `buy_combat_basics(wid='', source='training')` reasons: already_has_combat_basics, group_basic_simple_cannot, no_weapon
+  - `buy_combat_basics(wid='', source='training', entry=None, parents=())` reasons: already_has_combat_basics, group_basic_simple_cannot
   - `buy_hp(source='training')` reasons: hit_die_hp_already
   - `buy_item_qualification(iid='', to_level=0, source='training')` reasons: already_qualified, needs_no_qualification, qualification_above_top
   - `buy_language(lid='', title='', native=False, projects=1, source='training')` reasons: language_already_known, language_needs_name, rule_refused
@@ -699,7 +720,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_shield_grade(source='training')`
   - `buy_skill_rank(name='', target=None, source='training')` reasons: already_has_rank, no_skill
   - `buy_spell_upgrade(spid='', name='', metamagic=0, source='training')` reasons: metamagic_circles_cannot_negative, no_spell, not_enough_slots_uses, upgrade_needs_name
-  - `buy_weapon_grade(wid='', source='training')` reasons: group_basic_simple_cannot, no_weapon, weapon_already_level_12
+  - `buy_weapon_grade(wid='', source='training', entry=None, parents=())` reasons: group_basic_simple_cannot, weapon_already_level_12
   - `change_counter(cid='', delta=0)`
   - `convert_attention()` reasons: no_attention
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
@@ -720,6 +741,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
   - `raise_heal_rating(injury_id='')` reasons: no_attention, no_injury_id
   - `remove_counter(cid='')`
+  - `remove_mastery(wid='')`
   - `remove_ot_attention(n=1)` reasons: no_ot_remove, not_enough_attention_have, spend_least_1_attention
   - `remove_ot_comfort(n=1)` reasons: no_ot_remove, not_enough_comfort_have, spend_least_1_comfort
   - `remove_pool(pid='')` reasons: pool_from_source
@@ -737,11 +759,14 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `return_reaction(n=1)` reasons: nothing_spent
   - `set_hp_roll(level=1, value=1)` reasons: hit_die_hp_must, no_hit_die_roll
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
+  - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
+  - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_temp_hp(value=0)` reasons: temp_hp_cannot_negative
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
   - `spend_balance(n=0)` reasons: not_enough_balance_need
   - `spend_bp(n=1, restore_only='')` reasons: not_allowed, not_enough_bp
@@ -872,6 +897,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `pay_hp_cost(amount=0)`
   - `remove_experience_entry(xid='')`
   - `remove_level_history(lid='')`
+  - `remove_mastery(wid='')`
   - `remove_pool(pid='')` reasons: pool_from_source
   - `remove_status(sid='')` reasons: status_not_active
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
@@ -882,8 +908,11 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_charges(owner_kind='item', owner_id='', value=0)` reasons: charges_must_0
   - `set_hp_roll(level=1, value=1)` reasons: hit_die_hp_must, no_hit_die_roll
   - `set_ignore_bag_weight(value=True)`
+  - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
+  - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `spend_pool(pid='', n=1)` reasons: cannot_spend_negative_amount, not_enough_need_have
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
@@ -1065,7 +1094,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_armor_grade(source='training')`
   - `buy_attention_course(source='training')`
   - `buy_base_slot(source='training')` reasons: base_at_max
-  - `buy_combat_basics(wid='', source='training')` reasons: already_has_combat_basics, group_basic_simple_cannot, no_weapon
+  - `buy_combat_basics(wid='', source='training', entry=None, parents=())` reasons: already_has_combat_basics, group_basic_simple_cannot
   - `buy_hp(source='training')` reasons: hit_die_hp_already
   - `buy_item_qualification(iid='', to_level=0, source='training')` reasons: already_qualified, needs_no_qualification, qualification_above_top
   - `buy_language(lid='', title='', native=False, projects=1, source='training')` reasons: language_already_known, language_needs_name, rule_refused
@@ -1075,7 +1104,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_shield_grade(source='training')`
   - `buy_skill_rank(name='', target=None, source='training')` reasons: already_has_rank, no_skill
   - `buy_spell_upgrade(spid='', name='', metamagic=0, source='training')` reasons: metamagic_circles_cannot_negative, no_spell, not_enough_slots_uses, upgrade_needs_name
-  - `buy_weapon_grade(wid='', source='training')` reasons: group_basic_simple_cannot, no_weapon, weapon_already_level_12
+  - `buy_weapon_grade(wid='', source='training', entry=None, parents=())` reasons: group_basic_simple_cannot, weapon_already_level_12
   - `convert_attention()` reasons: no_attention
   - `damage_to_balance(amount=0)`
   - `drive_buy_down(did='')`
@@ -1091,12 +1120,16 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `raise_heal_rating(injury_id='')` reasons: no_attention, no_injury_id
   - `remove_experience_entry(xid='')`
   - `remove_level_history(lid='')`
+  - `remove_mastery(wid='')`
   - `remove_ot_attention(n=1)` reasons: no_ot_remove, not_enough_attention_have, spend_least_1_attention
   - `remove_ot_comfort(n=1)` reasons: no_ot_remove, not_enough_comfort_have, spend_least_1_comfort
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `set_drive_level(did='', level=0)`
   - `set_hp_roll(level=1, value=1)` reasons: hit_die_hp_must, no_hit_die_roll
+  - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
+  - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
 

@@ -6,12 +6,15 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 77: the FINAL CHECK. Every requirement with its state: `Wp_claude/tests/CHECK77_MATRIX.md`; the player who uses everything
-through the window: `CHECK77_PLAY.md` (scripts tests/walkthrough/p77_*.py, live keys tests/live/live_keys.py). A natural attack is
-configured like a weapon attack (RULES/combat.md "Natural attacks"); the keys of the cells are Ctrl+Shift+digit (Ctrl+Alt = AltGr); a form
-never changes what it did not touch. Before it 76 (old saves are not read; ONE table of keys: `wp/settings/keys.py`, ARCH/settings.md
-"Hotkeys"; LITE pages: `wp/ui/lite_pages.py`, ARCH/surfaces.md "Lite", `Wp_claude/LITE.md`; natural attacks: `wp/model/natural.py`),
-75 (design profiles by character: `wp/settings/designs.py`; a
+Last package: 78: rules made current, weapon mastery (-4 or nothing; any group trained; named weapons; bonuses:
+`wp/model/mastery.py`, `wp/commands/mastery_cmds.py`), items shared by code (`wp/app/sharing.py`, `share_links.json`, RULES/gear.md
+"Item codes"), the characters window (`wp/app/characters.py`), licenses and authors (`wp/legal/`, Q522: 15 books without a
+copyright line). Before it 77: the FINAL CHECK. Every requirement with its state: `Wp_claude/tests/CHECK77_MATRIX.md`; the player who
+uses everything through the window: `CHECK77_PLAY.md` (scripts tests/walkthrough/p77_*.py, live keys tests/live/live_keys.py). A natural
+attack is configured like a weapon attack (RULES/combat.md "Natural attacks"); the keys of the cells are Ctrl+Shift+digit (Ctrl+Alt =
+AltGr); a form never changes what it did not touch. Before it 76 (old saves are not read; ONE table of keys: `wp/settings/keys.py`,
+ARCH/settings.md "Hotkeys"; LITE pages: `wp/ui/lite_pages.py`, ARCH/surfaces.md "Lite", `Wp_claude/LITE.md`; natural attacks:
+`wp/model/natural.py`), 75 (design profiles by character: `wp/settings/designs.py`; a
 cast and its status in one record, NO macros: RULES/buffs.md "How a status starts"), 74 (the quick panel: ARCH/surfaces.md; DR
 bypass by type), 73 (the damage window, `take_hit`: ARCH/mechanisms.md#hits-and-one-time-changes), 72 (statuses by source kind,
 «балк»), no package 71, 70 (the main window: board.py over data/layout_spec.json).
@@ -20,8 +23,9 @@ v1.0. The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where th
 `UI/DESIGN_DECISIONS_2026-12-22.md`, `_2026-12-21b.md`, `_2026-12-21.md`, `_2026-12-17b.md`, `_2026-12-17.md`, `_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 and 4 done; a block is placed by
 layout_spec.json and measures itself. Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
 control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
-tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE77_REPORT.md`. Next: the owner's list (section 5 of the report), then package 78 (quick
-rings, DESIGN_SYSTEM 10.5); stage 3 (component gallery) is not started on its own; open: Q495, Q517-Q521. Update this block every package.
+tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE78_REPORT.md`. Next: the owner's answers (Q522), then the
+quick rings (DESIGN_SYSTEM 10.5) and the icons (package 79); stage 3 (component gallery) is not started on its own; open: Q495,
+Q522-Q524. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - No migrations, ever (D1): on load unknown fields are dropped. No legacy-conversion code.

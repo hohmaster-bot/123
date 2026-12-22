@@ -2,30 +2,31 @@
 
 Branch: `Rework`. Phase: 5 (UI). Classic: RELEASE CANDIDATE (package 62), waiting for the owner's decision
 (the owner declares v1.0; nothing is called v1.0 before that). Lite: parts 1 and 2 done (packages 75, 76).
-Last finished package: 77 (the final check: every requirement in `tests/CHECK77_MATRIX.md`, a player who uses everything in
-`tests/CHECK77_PLAY.md`, bugs fixed; natural attacks are configured like weapon attacks). Before it: 76 (keys, Lite pages, natural
-attacks), 75 (design profiles, Lite part 1), 74, 73, 72, 70 (there is no package 71 in the repository).
-Report: `Wp_claude/tests/PACKAGE77_REPORT.md`. Lite for the player: `Wp_claude/LITE.md`.
+Last finished package: 78 (rules made current; weapon mastery: -4 or nothing, any group trained, named weapons, bonuses of
+levels 5-12; items shared by code with their own groups and statuses; the characters window; licenses and authors).
+Before it: 77 (the final check: `tests/CHECK77_MATRIX.md`, `tests/CHECK77_PLAY.md`), 76, 75, 74, 73, 72, 70 (no package 71).
+Report: `Wp_claude/tests/PACKAGE78_REPORT.md`. Lite for the player: `Wp_claude/LITE.md`.
 Walkthrough: `Wp_claude/tests/WALKTHROUGH_62.md`; buttons: `BUTTON_SWEEP_62.md`; owner questions: `QUESTIONS_RC.md`.
 
-## Tests (last run in package 77)
-- See PACKAGE77_REPORT.md "Tests and breaks" (run_all and the FULL break_check run once at the end of package 77).
+## Tests (last run in package 78)
+- See PACKAGE78_REPORT.md "Tests" (run_all and the FULL break_check run once at the end of package 78).
   The player of package 77: Wp_claude/tests/walkthrough/p77_*.py (not in run_all), the live keys: tests/live/live_keys.py.
   The journal of the full window walkthrough: Wp_claude/tests/walkthrough/journal_check.py (not in run_all).
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
-- Open: 58; each in one Russian line with a recommendation: Wp_claude/tests/QUESTIONS_RC.md (the group
-  "нужно ответить до игры" is empty). Package 77: new Q519, Q520, Q521.
+- Open: 56 (OPEN_QUESTIONS.md); the older ones in one Russian line each with a recommendation:
+  Wp_claude/tests/QUESTIONS_RC.md. Package 78 closed Q517-Q521, new Q522 (copyright lines of 15 books), Q523, Q524.
   Russian texts: TRANSLATION_TODO.md (0 missing keys; spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)
-1. The owner goes through the list of PACKAGE77_REPORT.md section 5 and answers Q521; package 78: the quick rings (DESIGN_SYSTEM 10.5).
-   Before the program is given to other people: the license texts (OGL, SRD) and an install note.
+1. The owner answers Q522 and looks at PACKAGE78_REPORT.md "Not checked"; then the quick rings (DESIGN_SYSTEM 10.5) and
+   the icons (package 79 per the owner). Before the program is given to other people: Q522 and an install note.
 2. A trial session with Klementin, the decision on v1.0. 3. After the release: the list «После выпуска» in ROADMAP.md.
 
 ## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, the P51 rows closed)
 - The race "+2 to a stat"
   entries (Q382); no combat tab spell list (casting is on the Spells tab).
 - Not built (sizes: PACKAGE77_REPORT.md section 3): summons
+  windows, recipes, quick rings, icons, an installer, PDF export, a whole character as a code; no multiclass; on purpose: session start / end; XP is a log.
   windows, recipes, quick rings, icons, license texts, an installer, PDF export; no multiclass; on purpose: session start / end; XP is a log.
 
 ## Where things are

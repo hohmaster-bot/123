@@ -385,4 +385,5 @@ def import_bundle(text):
 
 def import_code(code):
     """(kind, entry dict) of a code: the main entry (import_bundle gives the linked ones too)."""
-    return import_bundle(code)[:2]
+    kind, entry, _linked = import_bundle(code)
+    return kind, entry
