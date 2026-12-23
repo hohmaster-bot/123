@@ -360,6 +360,12 @@ def made_by(built):
     return {k: r.made for k, r in built.results.items() if r.made}
 
 
+def finished(ch, race, cls, at):
+    """The character as "Create" gives it: full resources, no training left, one journal line with the time `at`."""
+    with journal.stamped(at):
+        return character_dispatch(full(ch), "mark_created", race=race, cls=cls).state
+
+
 def full(ch):
     """A ready character: every resource full (the long rest of the rules: balance, BP, mana, slots, charges) and
     HP at its maximum."""

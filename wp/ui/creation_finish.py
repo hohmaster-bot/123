@@ -6,8 +6,6 @@ from wp.app import creation_rows as rows
 from wp.app import creation_view as cv
 from wp.app import files
 from wp.app.session import CommandError
-from wp.commands import dispatch
-from wp.commands import journal
 
 
 def name_refusal(win):
@@ -33,9 +31,8 @@ def confirmed(win):
 def character(win):
     """The finished character: full resources, no training left, one journal line."""
     tr, draft, session = win.tr, win.draft, win.session
-    with journal.stamped(files.stamp(win.main.session.clock())):
-        return dispatch(cr.full(session.character), "mark_created", race=rows.race_name(tr, session, draft),
-                        cls=rows.class_name(tr, session, draft)).state
+    return cr.finished(session.character, rows.race_name(tr, session, draft), rows.class_name(tr, session, draft),
+                       files.stamp(win.main.session.clock()))
 
 
 def create(win):

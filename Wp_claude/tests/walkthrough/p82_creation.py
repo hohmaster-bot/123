@@ -245,7 +245,11 @@ def keyboard_story(p):
         QTest.keyClick(widget, Qt.Key_Enter)
         settle()
     assert "Keys" not in p.session.list_characters() and win.isVisible(), "Enter created the character"
+    import time
+    start = time.time()
     p.click(win.preview_button)
+    spent = time.time() - start
+    assert spent < 1.0, "the preview took %.2f s" % spent
     inside = QAPP.focusWidget()
     QTest.keyClick(inside or win.preview, Qt.Key_Escape)
     settle()

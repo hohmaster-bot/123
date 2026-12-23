@@ -7,7 +7,6 @@ from PySide6.QtWidgets import (QApplication, QComboBox, QDoubleSpinBox, QGridLay
 
 from wp.app import creation as cr
 from wp.app import creation_view as cv
-from wp.model.character import ABILITIES
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui.new_character import looks
@@ -201,7 +200,7 @@ class BasicsPage(cw.Page):
         grid = QGridLayout()
         for col, key in enumerate(("creation.col_stat", "creation.col_typed", "creation.col_race", "creation.col_mod")):
             grid.addWidget(cw.label(tr(key), "muted"), 0, col)
-        for row, a in enumerate(ABILITIES, 1):
+        for row, a in enumerate(cv.ABILITIES, 1):
             head = (Slot(tr("stat." + a), lambda i, x=a: self.give(x, i)) if rolled and per.get("rolls")
                     else cw.label(tr("stat." + a)))
             spin = self.number(QSpinBox(), 0, lambda v, x=a: self.set_score(x, v), "score_" + a)

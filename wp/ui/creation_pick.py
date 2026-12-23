@@ -9,7 +9,6 @@ from wp.app import creation_rows as rows
 from wp.app import creation_view as cv
 from wp.app import ui_data
 from wp.i18n import i18n
-from wp.model.character import ABILITIES
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui.flow_layout import FlowLayout
@@ -163,7 +162,7 @@ class RacePage(PickPage):
     def summary(self):
         tr, sheet = self.tr, self.session.view("sheet")
         table = sheet["ability_table"]
-        parts = ["%s %+d" % (tr("stat." + a), table[a]["race"]) for a in ABILITIES if table[a]["race"]]
+        parts = ["%s %+d" % (tr("stat." + a), table[a]["race"]) for a in cv.ABILITIES if table[a]["race"]]
         stats = ", ".join(parts) or tr("creation.no_stat_change")
         speed = tr("creation.speed", n=sheet["speed"])
         hp = cv.race_hp(self.session)

@@ -186,6 +186,17 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/app/creation_drafts.py": {"VERSION": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
+    "wp/app/creation_view.py": {"HINTS": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
+    "wp/ui/creation_add.py": {"CIRCLE_MAX": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_bar.py": {"PAD": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_basics.py": {"NOTES_ROWS": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_drafts_view.py": {"COLUMNS": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_pick.py": {"CARD_WIDTH": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "DIE_SIZES": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "LIST_WIDTH": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "NUMBER_MAX": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_things.py": {"FOOD_MAX": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "SHOWN": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_training.py": {"RECEIPT_FROM": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "RECEIPT_WIDTH": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "TILES_MOST": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "TILE_WIDTH": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_widgets.py": {"SIGNS": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_window.py": {"COLUMN": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "LEAST": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/app/paths.py": {
       "LONG": "signs: a longer folder path gets the long form of Windows (files, not a rule; package 80)"
     },
@@ -578,6 +589,17 @@
     }
   },
   "inline": {
+    "wp/app/creation.py": {"2": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules", "3": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
+    "wp/app/creation_drafts.py": {"32": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
+    "wp/app/creation_offers.py": {"2": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules", "60": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
+    "wp/app/creation_rows.py": {"2": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules", "90": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
+    "wp/app/creation_view.py": {"2": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules", "4": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
+    "wp/ui/creation_bar.py": {"125": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "16": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "2": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "200": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "28": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "3": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "5": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "7": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "80": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "9": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_basics.py": {"2": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "3": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "4": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_pick.py": {"2": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "4": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_things.py": {"3": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_training.py": {"2": "package 82, the creation window: layout in px, grid cells, field limits; not rules", "3": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
+    "wp/ui/creation_window.py": {"2": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/app/selftest_data.py": {
       "5": "a count of the self check of the build (files, not a rule; package 80)",
       "8": "a count of the self check of the build (files, not a rule; package 80)"

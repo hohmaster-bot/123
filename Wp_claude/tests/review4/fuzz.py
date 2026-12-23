@@ -194,7 +194,9 @@ def invariants(before, after, result, cmd):
     except Exception as e:  # noqa: BLE001
         out.append("save/load raised %s" % type(e).__name__)
     # journal
-    if CHANGED in result.events:
+    if cmd == "mark_created":          # package 82: the journal begins anew (RULES/creation.md)
+        pass
+    elif CHANGED in result.events:
         need(len(ch.log) == len(before.log) + 1, "journal did not grow by 1 on a change")
         if _no_log(ch) == _no_log(before):
             out.append("journal entry for a command that changed nothing: %s" % cmd)

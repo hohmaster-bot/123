@@ -1061,6 +1061,9 @@
   "set_race_name": [
    "all"
   ],
+  "mark_created": [
+   "all"
+  ],
   "set_character_name": [
    "all"
   ],

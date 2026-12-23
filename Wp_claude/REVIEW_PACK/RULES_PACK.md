@@ -65,6 +65,7 @@ then the domain ratings and the top-10 list.
 - doll.md
 - races.md
 - modules.md
+- creation.md
 - summons.md
 - CURRENT.md
 - Appendix (drafts, not built): ac_zones.md
@@ -139,6 +140,7 @@ Each file: rules, then numeric examples (use them as tests).
 | doll.md | 22 doll slots |
 | races.md | races: what a race stores, taking / changing a race, paid traits, languages, movement (package 36) |
 | modules.md | the rule sets Классик / Годбаунд / Ранниаг (catalog tab "Механики", package 47) |
+| creation.md | the window of a new character: the start per rule set, drafts, what «Создать» does (package 82) |
 | summons.md | summons: creature cards, templates, lifetime, companions (owner decisions, package 48) |
 
 Cross-cutting: ANY part of the sheet (item, feat, race, class, injury, quirk, buff) can change ANY base parameter
@@ -3036,6 +3038,7 @@ Old beta had no real edit or training mode: just an "add X" button. The new app 
 - Cost of +1 = 150 * max(1, new modifier).
 - Example: base 13 + race 2 = 15. 15->16 = 150*3 = 450; 16->17 = 450; 17->18 = 150*4 = 600.
   If a race bonus is lost narratively, the price follows the new score.
+- The race bonus = the stored race field AND what the race abilities add (package 82: the price now counts both).
 
 #### Comfort for training [OWNER]
 - 1 comfort = 5 + 5 * level training (10, 15, 20 at levels 1, 2, 3). Item and class bonuses change it.
@@ -3447,6 +3450,40 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   Example: max 4 (BP 1 + bonus 3), two hits -> 2 after combat (Классик: 4 again); short rest -> 3; 1 BP -> lost 0,
   max 0 + 0 + 3 = 3 (the spent BP is part of the max, rest.md).
 - Not built: the pursuit counter. Narrative only: level-up ritual, loot identification, merchants, clan help.
+
+## File: creation.md
+
+### Creation of a character [OWNER 2026-12-23, package 82]
+
+The window «Создание персонажа»: trying races, classes and purchases is its point ("Что бы поиграться и выбрать
+нужное"). Mechanics: ARCH/creation.md. Numbers per rule set: `wp/rules_data/creation.json`.
+
+#### Start per rule set [OWNER]
+| Rule set | Training | Money | Scores | Letters |
+|---|---|---|---|---|
+| Ранниаг | 1000 | 20 МЗ | 6 rolls of d6+8, placed in any order (or typed) | illiterate until bought |
+| Классик | 1000 | 0 | typed | reads |
+| Годбаунд | 1000 | 0 | typed | reads |
+
+- Level 1 by default. Above 1: the HP rolls are typed by the player; the training of the level-ups (100 x level) is
+  offered to be added. The program never rolls dice.
+- Legacy points: the player changes money, training, level or a characteristic by hand and writes the rest into the notes.
+
+#### Choices [OWNER]
+- A draft is a list of choices. Any of them can be changed at any time; a purchase taken away frees its training.
+- Another race or class builds the character again. A choice that no longer works stays in the list, is marked
+  «не вышло» with the reason, gives nothing and costs nothing.
+- Paid race traits and paid class abilities can be bought at once on the step of the race or the class (the same purse).
+- All training is one purse and is spent in one step.
+
+#### «Создать» [OWNER]
+- The training that is left burns, under every rule set; the window warns first. Money stays with the character.
+- Only an empty name or a name that exists stops it; everything else is a warning.
+- The new character has full HP and resources, an empty undo and one journal line «Создан: раса, класс, уровень N».
+
+#### Preview and drafts [OWNER]
+- The preview is the real program with a copy of the character: what is done there is not kept.
+- A closed window keeps the draft; drafts can be continued, copied, deleted and compared. A draft is not a character.
 
 ## File: summons.md
 
