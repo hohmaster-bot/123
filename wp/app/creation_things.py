@@ -1,7 +1,6 @@
 """The step of the things of the creation window (package 82 B4, step 6), without Qt: the catalog with what the
 character can use first, the things it has and where they are, the shares of the money."""
 from dataclasses import dataclass
-from types import SimpleNamespace
 
 from wp.app import creation as cr
 from wp.app import creation_rows as rows
@@ -20,6 +19,12 @@ BAG, POUCH, BASE = "bag", "pouch", "base"
 
 
 @dataclass
+class Way:
+    """What attack_view.qualification reads of an attack record."""
+    group: str
+
+
+@dataclass
 class Thing:
     kind: str
     eid: str
@@ -34,7 +39,7 @@ def warning(tr, ch, item):
     with rd.using(ch):
         if item.kind == "weapon" and item.groups:
             way = mst.auto_way(ch, item)
-            if way and attack_view.qualification(ch, SimpleNamespace(group=way), item):
+            if way and attack_view.qualification(ch, Way(way), item):
                 return tr("creation.not_trained", n=cv.mastery_penalty())
         elif not item_view.proficient(ch, item):
             return tr("creation.not_proficient", n=-itm.skill_penalty(item))
