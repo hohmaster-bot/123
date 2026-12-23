@@ -201,6 +201,8 @@ Mechanism: ARCH/mechanisms.md#rerolls.
   spell_resistance, spell_price_discount. Older ones: ac, attack, damage, save, save:<id>, skill, skill:<id>,
   initiative, cmb, cmd, speed, crit_range, lucky, touch_armor, armor_slowdown_reduction, spell_penalty_mana,
   spell_failure_pct, twf_reduction, block_*.
+- [OWNER 2026-12-23, package 83] Also: no_iterative (above 0: no iteration penalty), no_dodge (no dodge bonus to AC),
+  cannot_be_flanked, maneuver:<id> (one of the ten maneuvers everybody has; combat.md "Standard attacks and maneuvers").
 - Sources and stacking: ARCH/mechanisms.md#effects-and-targets (the package 16 text: ARCH/rules_archive.md).
 - Ability scores: score = stored score + stat:<id> effects; the modifier and everything built on it follow. A stat
   effect whose value comes from a stat modifier or a formula reads the STORED scores (no loops, assumption Q118).
@@ -327,6 +329,9 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
   отдыха» (owner, package 74, Q502). «Вручную»: by hand only.
 - By hand it ends at once, without a question; undo brings it back.
 - A running status that gets a number of rounds counts them from now.
+- [OWNER 2026-12-23, package 83 D] One more end: "after N attacks". In combat every press of an attack (a free one too)
+  counts; the status goes after the N-th. The special attack that gives the status does not count itself. Test: 2
+  attacks: on after the first, off after the second.
 - The older kinds stay for what already has them: instant, rounds asked when it starts, "more than 20 rounds = until ended"
   (package 58), keep_on_long_rest (Q498).
 - Tests: 3 rounds: on after ticks 1 and 2, off after tick 3; five statuses with the five ends: 3 ticks, end of combat, short

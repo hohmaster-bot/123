@@ -1,18 +1,19 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: release. The owner named it «1.0 Демо» (package 81); the inner version stays the date.
-Last finished package: 82 (the window «Создание персонажа»: draft, six steps, preview, drafts, «Создать»;
-RULES/creation.md, ARCH/creation.md). Before it: 81 (rule corrections, stacks, wheels, the release build), 80, 79b.
-Report: `Wp_claude/tests/PACKAGE82_REPORT.md`. How it is built: `Wp_claude/ARCH/build.md`. For the player: `README.md`.
+Last finished package: 83 (special attacks, styles with level lines and a stance, actions spent by the press, the
+aimed / aggressive attack and ten maneuvers for everybody, the outer circle of the wheels, corrections after 81).
+Before it: 82 (the window «Создание персонажа»), 81, 80, 79b.
+Report: `Wp_claude/tests/PACKAGE83_REPORT.md`. How it is built: `Wp_claude/ARCH/build.md`. For the player: `README.md`.
 Walkthrough: `Wp_claude/tests/walkthrough/p77_*.py`, `p81_lite.py`; live steps: `tests/live/installed_story.ps1`.
 
-## Tests (last run in package 82)
-- run_all once; only the new breaks (pkg82). The FULL break_check and the real mouse / keys are put off to the end
-  of package 84 (owner).
+## Tests (last run in package 83)
+- run_all once; only the new and the repaired break entries. The FULL break_check and the real mouse / keys are put off
+  to the end of package 84 (owner).
   Not in run_all: the player of package 77 and the Lite walk of 81 (tests/walkthrough), live keys (tests/live).
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Open: OPEN_QUESTIONS.md; the older ones in one Russian line each with a recommendation:
-  Wp_claude/tests/QUESTIONS_RC.md. Open from 81: Q532-Q537; from 82: Q538-Q543.
+  Wp_claude/tests/QUESTIONS_RC.md. Q532-Q543 closed; open from 83: Q544-Q550.
   Russian texts: TRANSLATION_TODO.md (spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)

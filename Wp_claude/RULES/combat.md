@@ -4,8 +4,12 @@
 - Shift 1, Move 1, Standard 2, Full-round 3, Complete round 4 actions.
 - [OWNER, package 26 A] Actions are a resource: 3 per turn (data constant), effects "actions_max" add more (spells,
   abilities, items, statuses; typed stacking). They come back on the zero-initiative tick and at the end of combat.
-  Attack records, maneuvers, quick buttons and spells may show a cost in actions (the costs above are presets);
-  nothing is spent automatically: the player presses spend.
+  Attack records, maneuvers, quick buttons and spells show a cost in actions (the costs above are presets).
+- [OWNER 2026-12-23, package 83 B; replaces "nothing is spent automatically"] In combat a press spends its actions by
+  itself, one undo: an attack 1 (a two-weapon pair is one press), a special attack what it says, a standard maneuver 1
+  or 2, a spell its casting time, a free attack 0. The number of a record can be changed. Not enough: the actions stop
+  at 0 and it is said ("needed 2, had 1"); never refused. Out of combat nothing is spent. "Spend / give back an action"
+  stay.
 
 ## Attack tag and iteration [OWNER]
 - Options spent in own turn may carry tag "attack" (player sets tags himself, spells needing attack roll too).
@@ -100,8 +104,8 @@
 - Maneuver fields [OWNER, package 12 B]: id (made by the program), name, description, required_tags (weapon group ids,
   weapon kind ids = the catalog card id of the weapon, and the special tag "unarmed"), tag_mode ("any" default |
   "all"), modifiers (to_hit and damage numbers, untyped, plus an optional effects list in the usual effect structure,
-  applied to this maneuver's attack only with the usual stacking), cost_actions, cost_balance, cost_spirit (RECORD
-  ONLY: nothing is spent automatically), required_feat (optional feat id: unavailable unless the feat is owned; a
+  applied to this maneuver's attack only with the usual stacking), cost_actions, cost_balance, cost_spirit (package 83:
+  the press pays them, see "Special attacks"), required_feat (optional feat id: unavailable unless the feat is owned; a
   feat's granted_maneuvers ids are shown on the maneuver as "granted by"), condition_tag, favorite, source (free
   label: style / class / feat), notes, extra (unknown future keys, kept on save/load, never interpreted).
   Commands: add_maneuver, edit_maneuver (any field), remove_maneuver.
@@ -188,7 +192,7 @@
 
 ## A maneuver that is an attack [OWNER, package 80, Q529]
 A maneuver with an attack roll counts as an attack of the round: copying it in combat uses the present penalty (in the
-number too) and moves the iteration, like a weapon attack; its actions, balance and spirit are still only shown. Tick
+number too) and moves the iteration, like a weapon attack; its price is paid by the press (package 83). Tick
 "counts as an attack": on by default with weapon tags or a to-hit number, else off; the combat maneuver roll follows the
 same tick. A free attack by a maneuver is not built.
 
@@ -217,6 +221,50 @@ same tick. A free attack by a maneuver is not built.
 - Standard PF, but dice damage is affected by morale and pain. Editor unfinished [BETA]:
   level-scaled damage, damage types, areas, range.
 
+## Special attacks [OWNER 2026-12-23, package 83 C]
+- A maneuver record with its own way of pressing. Fields: the roll ("attack" / "CMB maneuver" / "no roll"); with what
+  (weapon tags / unarmed / natural / anything, and only some weapon kinds); the stance it needs; the damage (of the
+  weapon / plus dice / own dice only / none), dice steps, Str on own dice, the type; wider critical; strikes, fewer or
+  more with a penalty, "once per natural attack"; extra strikes "if it hit" with an own number (added to the penalty,
+  never instead of it); no iteration penalty / does not move the iteration; price: actions, balance (or all of it),
+  spirit, mana, reactions, a resource (or all of it), charges; it gives: a resource, balance, a status on oneself; the
+  enemy's save with a DC (a formula); text "if it hit"; "offer at the start of combat".
+- A press: the text of the roll is copied, the price is paid, what it gives is given, in combat the actions are spent and
+  the iteration moves. One undo. A special attack that cannot be paid is refused (the one exception to "warn, never
+  block"); it is grey with the reason in words.
+- Seen under its weapon in the attack list (folding "Special: N"), in the outer circle of the wheels, on the quick panel;
+  a record with the roll "CMB" or "no roll" stands with the maneuvers.
+
+## Standard attacks and maneuvers [OWNER 2026-12-23, package 83 E]
+- Shipped as data, not copied onto the sheet, nothing to buy or delete; every rule set.
+- For every weapon: "aimed attack" (1 action): -N to hit, +N to the lucky attack (its number goes down by N); N = 1,
+  from level 4: 2, from 8: 3, every 4 levels (constants way.aimed.*). "Aggressive attack" (1 action): an ordinary attack;
+  you get a status -2 AC for 1 round (used again: renewed, not added); text "two raises on this attack: a chance of a
+  critical". No "all natural attacks".
+- Ten maneuvers against CMD, all with the tag attack (they move the iteration): trip 1, disarm 1, bull rush 1, feint 1,
+  overrun 1, sunder 1, grapple 2, dirty trick 2, drag 2, reposition 2 actions (wp/rules_data/maneuvers.json).
+- The number without a weapon = the general CMB (all statuses) + effects "maneuver:<id>" (typed stacking, one pile with
+  "cmb") + the iteration. With an armed thing: the same + the mastery attack bonus of the group it is used with + effects
+  limited to this weapon; a weapon one is not qualified with: -4. An effect limited to a weapon counts only with it.
+  Test: BAB 2, Str +2, medium: CMB 4; trip 4, with a sword (mastery +1) 5, a fist (qualified) 4, an axe without the
+  qualification 0; +2 to CMB: 6 / 7 / 6 / 2; +2 to trip on the sword: sword 7, others unchanged; second attack -5.
+
+## Styles: level lines and the stance of a style [OWNER 2026-12-23, package 83 D]
+- A style / weapon group has level lines: level, weapon kinds (optional), "only in the stance", effects, text, a trigger
+  (optional). From its level a line works by itself while a weapon of the style (or of the kinds) is in use: its effects
+  have the source "Style: <name>".
+- A style may say "works only in the stance": without the active stance its special attacks and lines are off (single
+  ones can be excluded).
+- The resource of a style is an ordinary resource; it changes only by hand and where a special attack says.
+
+## Start of combat [OWNER 2026-12-23, package 83 D]
+- At the start of a combat a quiet strip (not a window) stands at the top of "Reminders" (opened by itself even when
+  folded; in Lite the panel "Reminders", or the panel "Fight" on a page without it): "A fight begins: use, if you can".
+  Buttons: stances (style stances first, with the price), class abilities and special attacks with the tick "show at the
+  start of combat", the reminders of the event combat_start. A pressed button is marked. It goes away by itself with the
+  first attack / maneuver / spell, the first zero initiative, the end of combat, or its cross. Nothing to offer = no
+  strip.
+
 ## Stances
 - Special feats with checkbox. ONE active stance per character [OWNER, package 13, Q81]: classic (class) stances are
   ordinary stance feats.
@@ -233,6 +281,8 @@ same tick. A free attack by a maneuver is not built.
   (buffs.md "Block effects"): block_bonus {type dodge, scope ac} + cannot_be_flanked on the stance feat. Test: Dex 14,
   dodge +1, shield 2: stance off -> front 15, flank 10 [OWNER 2026-12-23: flanked loses the dodge]; stance on ->
   front 12, flank 12.
+- [OWNER 2026-12-23, package 83 D] A stance can have a price, also a choice ("10 spirit / 1 BP / 4 mana": a small
+  question which); it is paid when the stance is taken. Changing the stance in combat costs no action, no warning.
 - Tests: the stance effect applies only while active; switching stances; refusals (not owned, not a stance); removing
   the feat clears active_stance; end_combat keeps it; the view; not in the container.
 

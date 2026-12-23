@@ -5,7 +5,7 @@ ENTRIES = [
     dict(id="p26-actions-effect", file="wp/commands/action_cmds.py",
          old="    return max(0, int(rd.const(\"actions.base\", ch)) + stg.value(ch, TARGET))",
          new="    return max(0, int(rd.const(\"actions.base\", ch)))", suites=T, rule="pkg 26 A: effects add actions"),
-    dict(id="p26-actions-refused", file="wp/commands/action_cmds.py", old="    if have < n:\n", new="    if False:\n",
+    dict(id="p26-actions-refused", file="wp/commands/action_cmds.py", old="    if have < n:\n        raise", new="    if False:\n        raise",
          suites=T, rule="pkg 26 A: not enough actions -> refused"),
     dict(id="p26-actions-tick", file="wp/commands/combat_cmds.py",
          old="    new = replace(new, actions_current=None)                   # and the actions (package 26 A)",

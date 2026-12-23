@@ -738,3 +738,29 @@ Where the answer lives: ARCH/decision_log.md. Add new moved entries at the END; 
 ## Package 81 (closed)
 - Q531 | Package 80 part 0.6 (Q527): a spell with another cost (own charges, a resource) and a metamagic surcharge: in what is the surcharge paid? | in mana, as for every spell | open (package 80)
   Closed (owner, package 81): yes, in mana: an arcane spell of 3 mana with "+1 circle" costs 5 mana and needs level 5.
+
+## Package 83 (closed)
+- Q532 | 81 B «roll <= AC - 10: уязвимость у врага»: with an AC of 10 or less no roll of 1 or more is that low; should a line stand then? | no line | open (package 81)
+  Closed (owner, package 83): changed: the line is ALWAYS shown (AC minus 10, also 0 and below).
+- Q533 | 81 A3 «A flanked character LOSES his dodge»: the side cells of the 3x3 picture (6 and 4) are directions; should they lose the dodge all the time, or only while «Фланкирован» is on? | only while the status is on; the hidden FLANK number of the view loses it | open (package 81)
+  Closed (owner, package 83): as built.
+- Q534 | 81 C «Damage by rounds counts N times too»: a status that heals or brings back a resource by rounds, with stacks: does that count N times as well? | yes, every amount of the effects | open (package 81)
+  Closed (owner, package 83): as built.
+- Q535 | 81 C «damage taken +N, once per hit, before DR»: a hit that only takes abilities or the balance gets nothing; a percent of damage (resistance, vulnerability to a type) comes before the +N or after it? | the percents first, then +N to the largest part, then DR | open (package 81)
+  Closed (owner, package 83): changed: damage taken goes before the resistances and DR, once per hit to the first damage row, and on damage by rounds.
+- Q536 | 81 C: in the pictures of an old file a status with its own counter («накопления», formula stacks) starts at 0, and the 1-9 row of the menu sets that counter: there is no 0 in the row. Is that right? | yes, to start again the status is ended | open (package 81)
+  Closed (owner, package 83): as built.
+- Q537 | 81 D «A wheel that is empty for this character does not take its key»: a key the player gave to the wheel himself: is it freed too? | yes, any key of an empty wheel | open (package 81)
+  Closed (owner, package 83): as built.
+- Q538 | 82 A: the price of a bought +1 now counts what the race abilities add to the score (Ragmal Con 15 + 2: 600, before 450), as «base + RACE bonus» says. Right? | yes | open (package 82)
+  Closed (owner, package 83): yes: native scores, then the race, then training; the price counts the race.
+- Q539 | 82 B «только там, где стартуют неграмотными»: which rule sets? | only Ранниаг; Классик and Годбаунд read from the start | open (package 82)
+  Closed (owner, package 83): yes.
+- Q540 | 82 B «поле «Заметки» (goes to the notes of the character)»: the sheet has no single notes field | a story note «Заметки создания» | open (package 82)
+  Closed (owner, package 83): as built.
+- Q541 | 82 B step 3: a catalog class carries no attack bonus and saves; where do they come from at creation? | the player types them on the class card (0 by default) | open (package 82)
+  Closed (owner, package 83): as built.
+- Q542 | 82 B1 the very first start: the creation window is closed without a character. What then? | the demo opens, as before | open (package 82)
+  Closed (owner, package 83): as built.
+- Q543 | 82 C «Off in the preview: file menu»: the «Персонаж» menu also holds statuses, choices, the sheet. | only its file entries (and Lite) are off; Settings and Catalog work on a copy and nothing is kept | open (package 82)
+  Closed (owner, package 83): as built.

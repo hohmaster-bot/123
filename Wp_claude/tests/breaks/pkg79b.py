@@ -29,7 +29,7 @@ ENTRIES = [
          rule="B: the group on the sheet brings its maneuvers and stances"),
     dict(id="p79b-group-level", file=MV, old="mst.level(ch, m.required_group) < m.required_level", new="False", suites=PB,
          rule="B: a maneuver below its level is unavailable"),
-    dict(id="p79b-group-own", file=MA, old="    if m.required_group:", new="    if False:", suites=PB,
+    dict(id="p79b-group-own", file=MA, old="    if m.required_group and m.source.startswith(\"group:\"):", new="    if False:", suites=PB,
          rule="B: what the group brings is edited and removed in the group"),
     dict(id="p79b-group-gone", file=GS, old="        elif k in want:", new="        else:\n            out.append(x)\n        if False:",
          suites=PB, rule="B: the group taken off = its maneuvers go"),

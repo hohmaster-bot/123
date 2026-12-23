@@ -55,7 +55,7 @@ ENTRIES = [
     dict(id="p76-fight-page", file="wp/settings/data/default_profiles.json", old='"attacks", ', new="", suites=F + PU,
          rule="B: the attacks stand on the page Boj"),
     dict(id="p76-attacks-height", file="wp/ui/attack_list.py",
-         old="            self.box.addLayout(line)       # before its widgets: they count in the height at once (package 76)\n", new="",
+         old="        self.box.addLayout(line)           # before its widgets: they count in the height at once (package 76)\n", new="",
          suites=PU, rule="B: the attacks of a rebuilt list keep their height"),
     dict(id="p76-no-page", file=LW, old='            self.say(self.win.tr("lite.no_page", name=ld.kind_name(self.win.tr, kind)), cp.WARNING)\n',
          new="", suites=PU, rule="B: a panel without a page is named"),

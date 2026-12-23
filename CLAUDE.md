@@ -6,10 +6,14 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 82: the window «Создание персонажа» (RULES/creation.md, ARCH/creation.md: a draft = a list of choices
+Last package: 83: special attacks (`wp/model/special.py`, `wp/commands/special_cmds.py`), style level lines + stance
+price + the start-of-combat strip, actions spent by the press, the aimed / aggressive attack and ten maneuvers for
+everybody (`wp/model/standard.py`), the outer circle of the wheels (never «кольцо»; `wp/app/radial_ways.py`,
+`wp/ui/radial_ring.py`; ARCH/mechanisms.md "Ways of a wheel item"). The FULL break_check and the real mouse / keys:
+end of package 84. Report `Wp_claude/tests/PACKAGE83_REPORT.md`; open Q495, Q544-Q550.
+Before it 82: the window «Создание персонажа» (RULES/creation.md, ARCH/creation.md: a draft = a list of choices
 built by the program's own commands `wp/app/creation.py`; `wp/ui/creation_*.py`; preview on a copy; drafts in
-`characters/drafts/`; «Создать» burns the training left). The owner put the FULL break_check and the real mouse /
-keys off to the end of package 84. Before it 81: small rule corrections, the AC hover (`wp/app/ladder_text.py`),
+`characters/drafts/`; «Создать» burns the training left). Before it 81: small rule corrections, the AC hover (`wp/app/ladder_text.py`),
 stacks of a status and «Уязвимость», six wheels F1-F6, the name «1.0 Демо» (`wp/legal/build.json`, never call anything
 else v1.0), the two setups. Before it 80: installable program (`Wp_claude/tools/build_exe.py --installer`,
 ARCH/build.md), data beside the exe (`wp/app/paths.py`), log, `--selftest`, files of a released version open later
@@ -37,8 +41,7 @@ The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where they dif
 `UI/DESIGN_DECISIONS_2026-12-22b.md`, `_2026-12-22.md`, `_2026-12-21b.md`, `_2026-12-21.md`, `_2026-12-17b.md`, `_2026-12-17.md`, `_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 and 4 done; a block is placed by
 layout_spec.json and measures itself. Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
 control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
-tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE82_REPORT.md`. Next: the owner installs it and makes a character; open: Q495,
-Q532-Q543; stage 3 (component gallery) is not started on its own. Update this block every package.
+tools/make_ui_inventory.py (test_p65a). Next: the owner installs it, makes a style and fights; stage 3 (component gallery) is not started on its own. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - Every file of a released version opens in every later one (D1, package 80): ONLY ADD fields, ids, keys; a format

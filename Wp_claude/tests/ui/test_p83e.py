@@ -68,6 +68,25 @@ def _():
     return "Peak (" in w.clipboard.text, actions_current(s.character), s.character.iterative_count
 
 
+@S.case("extra", "an extra strike -5 as the second attack of the round: +3 - 5 (iteration) - 5 (its own) = -7", (
+        True, True))
+def _():
+    s, w, it, dlg, _rid = made("extra")
+    dlg.fields.extra_strikes.setValue(1)
+    dlg.fields.extra_to_hit.setValue(-5)
+    dlg.accept()
+    kit.settle()
+    assert s.dispatch("start_combat").ok
+    w.character_changed()
+    kit.settle()
+    shown(w, peak(s).mid)["name"].click()
+    kit.settle()
+    first = "1d20cs>20-2 " in w.clipboard.text
+    shown(w, peak(s).mid)["name"].click()
+    kit.settle()
+    return first, "1d20cs>20-7 " in w.clipboard.text
+
+
 @S.case("short", "no balance for it: grey, the reason in words", (False, True))
 def _():
     s, w, it, dlg, _rid = made("short")

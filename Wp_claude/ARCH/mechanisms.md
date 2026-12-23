@@ -693,3 +693,28 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Package 72: weights and money are numbers with a fraction (`wp/core/decimals.py`: number = exact, stored; tidy = 2 decimals,
   summed and shown; parse takes a comma); the field `wp/ui/weight_box.py` (step 0.1). Tests: model/test_pkg72b.
 - Limits: one price scale (Q495, Q503); Q475 (drag an item).
+
+## Special attacks and the maneuvers everybody has
+- What: (package 83 B-E) a maneuver record with its own way of pressing; the ten standard maneuvers and the aimed /
+  aggressive attack shipped as data; actions spent by the press.
+- Data: `Maneuver.special` (maneuver_records.Special; None = an old record, an attack with the weapon as before);
+  `StyleLine`, `WeaponEntry.lines` / `stance_only`; `GroupStance.price`, `Feat.stance_price`; `Status.attacks`;
+  `Character.start_strip`, `start_used`; wp/rules_data/maneuvers.json; constants way.*, actions.*.
+- Code: wp/model/special.py (prices, numbers of a press), wp/commands/special_cmds.py (one press: price, actions,
+  iteration, statuses, what it gives), wp/model/standard.py + wp/commands/standard_cmds.py (the ten; `armed()` is the
+  one order of what one is armed with), wp/commands/action_cmds.pay_press (actions of every press),
+  wp/model/style_lines.py, stance_price.py, start_strip.py; words: wp/app/special_rows.py, standard_rows.py,
+  roll_text.py; window: wp/ui/special_dialog.py, attack_list.py, start_strip.py, stance_pick.py.
+- Rules: RULES/combat.md "Special attacks", "Standard attacks and maneuvers", "Styles", "Start of combat", "Actions";
+  buffs.md "When a status ends" (after N attacks).
+- Tests: model/test_p83c, d, g; ui/test_p83e, f (the acceptance style), h; breaks/pkg83.py.
+
+## Ways of a wheel item (the outer circle)
+- What: (package 83 F) an item of a radial menu may have "ways": the cells of an outer circle. Only attacks and
+  maneuvers have them, in any menu (own ones too). The word "ring" is only ours; on screen: "outer circle".
+- Code: wp/app/radial_ways.py (of(session, tr, cell) -> Way(..., do) - a new kind of item gets ways by one function
+  there and one branch in radial_ring.press); wp/app/radial.py (reach, per_page, row, cell_at, move: Qt-free, numbers);
+  wp/ui/radial_ring.py (drawing, the press), radial_window.py (hold, pages, menus), radial_paint.py (sectors, plate).
+- Behaviour: the sector is held while the mouse is in the band; further out than the margin only the direction counts
+  and the INNER item is lit; a grey cell does nothing and says why.
+- Tests: model/test_p83i (geometry), ui/test_p83j; breaks/pkg83.py.
