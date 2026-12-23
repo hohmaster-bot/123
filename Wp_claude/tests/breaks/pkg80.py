@@ -76,4 +76,6 @@ ENTRIES = [
          suites=("ui/test_p80a.py",), rule="0: a race and the other kinds without a type can still be made from the window"),
     dict(id="p80-amount-focus", file="wp/ui/dialogs.py", old="                w.setFocus()", new="                pass",
          suites=("ui/test_p80a.py",), rule="E: Heal opens with the cursor in the number"),
+    dict(id="p80-indented-name", file="wp/ui/flow_layout.py", old="for w in _words(x)]", new="for w in x.split()]",
+         suites=("ui/test_p80a.py",), rule="E: a spell name in a narrow table is not cut"),
 ]

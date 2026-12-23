@@ -143,6 +143,12 @@ def _fit_cell_widgets(table):
                 side.resizeSection(r, need.height())
 
 
+def _words(text):
+    """The words of a cell; the first one keeps the indent before it (a spell under its circle), or it does not fit."""
+    words = text.split()
+    return [text[:len(text) - len(text.lstrip())] + words[0]] + words[1:] if words else []
+
+
 class _Filler(QObject):
     """Keeps the columns of one table as wide as its page (package 70: no empty gap on the right of a wide window)."""
 
@@ -166,7 +172,7 @@ class _Filler(QObject):
         fm = t.fontMetrics()
         texts = [x for _r, x in self.texts()]
         full = max([fm.horizontalAdvance(x) for x in texts], default=0)
-        word = max([fm.horizontalAdvance(w) for x in texts for w in x.split()], default=0)
+        word = max([fm.horizontalAdvance(w) for x in texts for w in _words(x)], default=0)
         return max(self.base[0] - full + word, t.horizontalHeader().sectionSizeHint(0))
 
     def texts(self):

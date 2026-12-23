@@ -326,5 +326,20 @@ def _():
     return focus, s.character.hp_current
 
 
+@S.case("indented-name", "a narrow table: an indented name (a spell under its circle) keeps room for the indent and its "
+        "first word", True)
+def _():
+    from PySide6.QtWidgets import QTableWidget, QTableWidgetItem
+
+    from wp.ui.flow_layout import fill_width, fit_columns
+    text = "    Mage Hand"
+    t = QTableWidget(1, 2)
+    t.setItem(0, 0, QTableWidgetItem(text))
+    fit_columns(t)
+    fill_width(t)
+    fm = t.fontMetrics()
+    return t.filler.least_first() >= t.filler.base[0] - fm.horizontalAdvance(text) + fm.horizontalAdvance("    Mage")
+
+
 if __name__ == "__main__":
     sys.exit(S.run())
