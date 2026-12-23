@@ -30,7 +30,7 @@ def items(session, tr, m, lite=True, tabs=()):
     """The cells of the menu `m` of this moment; lite = False: the full window, where the pages are its tabs (package 80:
     `tabs` = the visible ones in their order)."""
     if m["source"] == LIST:
-        return tuple(x for x in m["items"] if x["kind"] in qc.KINDS)
+        return tuple(m["items"])          # an unknown kind is shown and not pressable (A7)
     if m["source"] == "pages" and not lite:
         return tuple(_cell(qc.PAGE, qm.TAB + t, tr("tab." + t)) for t in tabs)
     if m["source"] == "pages":
@@ -41,6 +41,8 @@ def items(session, tr, m, lite=True, tabs=()):
         return tuple(_cell(qc.SPELL, s.spid, s.name) for s in known_spells(session))
     if m["source"] == "stances":
         return tuple(_cell(qc.STANCE, s.fid, s.title) for s in qm.stances(session))
+    if m["source"] not in SOURCES:            # a source of a newer version: nothing is offered (A7)
+        return ()
     return tuple(_cell(qc.MANEUVER, r["id"], r["name"]) for r in qm.favorite_maneuvers(session))
 
 

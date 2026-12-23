@@ -17,6 +17,7 @@ import re
 from typing import NamedTuple, Optional
 
 from wp.app import icons as ic
+from wp.app import lite_data as ld
 from wp.app import number_tips as nt
 from wp.app import spell_data as sd
 from wp.app import spell_self
@@ -66,8 +67,23 @@ def grid_buttons(session):
 
 
 def _cell(raw):
+    """A cell as it is kept; a kind of a newer version and its extra fields stay (package 83 A7)."""
     c = dict(raw) if hasattr(raw, "keys") else {}
-    return {k: str(c.get(k) or "") for k in ("kind", "id", "name")} if c.get("kind") in KINDS and c.get("id") else {}
+    if not c.get("kind") or not c.get("id"):
+        return {}
+    return dict(c, **{k: str(c.get(k) or "") for k in ("kind", "id", "name")})
+
+
+def known(cell):
+    """Does this version understand the cell? Unknown kinds and program ids are shown, never pressed (A7)."""
+    kind, oid = cell.get("kind"), cell.get("id", "")
+    if kind not in KINDS:
+        return False
+    if kind == COMMAND:
+        return oid in COMMANDS
+    if kind == BONUS:
+        return oid in NUMBERS
+    return not (kind == PAGE and oid.startswith("tab:")) or oid[4:] in ld.TABS
 
 
 def full(session, mode=CLASSIC):
@@ -251,6 +267,7 @@ class State(NamedTuple):
     icon: str = ""                     # a line picture: the path data
     slot: str = ""                     # an item: the line picture of its slot type
     gone: bool = False                 # the open character has no such thing
+    unknown: bool = False              # a kind or an id of a newer version (A7)
     mark: str = ""                     # package 79b: a small picture code (wp/app/icons.py), before `slot`
 
 
@@ -407,6 +424,9 @@ def state(session, tr, lang, cell):
     """What the cell shows now; None for an empty cell. A thing the open character has not is dimmed, never lost."""
     if not cell:
         return None
+    if not known(cell):
+        text = tr("quick.unknown")
+        return State(text, dim=True, why=text, gone=True, unknown=True)
     got = None
     if cell["kind"] in MORE:
         from wp.app import quick_more
@@ -421,6 +441,8 @@ def state(session, tr, lang, cell):
 
 def hover(tr, cell, st, key=""):
     """The hover of a filled cell: the name, what it holds, the key, the text, why it is dimmed."""
+    if st.unknown:
+        return st.name
     head = tr("quick.tip", name=st.name, kind=tr("quick.kind." + cell["kind"]))
     if st.count and cell["kind"] in (SKILL, BONUS):
         head = tr("quick.tip_number", name=st.name, value=st.count)

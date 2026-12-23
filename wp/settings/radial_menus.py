@@ -38,17 +38,21 @@ SHIPPED_IDS = tuple(m["id"] for m in SHIPPED)
 
 
 def _item(raw):
+    """A cell; what a newer version added to it stays (package 83 A7)."""
     c = dict(raw) if hasattr(raw, "keys") else {}
-    return {k: str(c.get(k) or "") for k in ("kind", "id", "name")} if c.get("kind") and c.get("id") else None
+    if not c.get("kind") or not c.get("id"):
+        return None
+    return dict(c, **{k: str(c.get(k) or "") for k in ("kind", "id", "name")})
 
 
 def _menu(raw):
-    """A menu as the program reads it; None for a record that is not one."""
+    """A menu as the program reads it; None for a record that is not one. A source of a newer version and extra fields are
+    kept (package 83 A7: shown as unknown, never lost)."""
     m = dict(raw) if hasattr(raw, "keys") else {}
-    if not m.get("id") or m.get("source") not in SOURCES:
+    if not m.get("id") or not m.get("source"):
         return None
     items = [x for x in map(_item, m.get("items") or ()) if x]
-    return {"id": str(m["id"]), "name": str(m.get("name") or ""), "source": m["source"], "items": items}
+    return dict(m, id=str(m["id"]), name=str(m.get("name") or ""), source=str(m["source"]), items=items)
 
 
 def kept(profile):

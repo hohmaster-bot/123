@@ -49,6 +49,12 @@ def taken_by(session, action):
                  and ky.norm(mine.get(MENU + m["id"]) or "-") == ky.norm(key)), None)
 
 
+def unknown(session):
+    """((action, key), ...) of a newer version (package 83 A7)."""
+    mine = ky.own(session.app)
+    return tuple((a, mine[a]) for a in ky.unknown(session.app))
+
+
 def key_of(session, action):
     return "" if taken_by(session, action) else ky.key_of(session.app, action)
 

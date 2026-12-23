@@ -624,6 +624,8 @@
  "resources.edit_hint_hp": "+5 прибавит, -3 отнимет, 30 заменит",
  "resources.edit_hint": "+5 прибавит, -3 отнимет, 30 заменит (правка, без правил игры)",
  "resources.edit_temp": "Временные ХП",
+ "quick.unknown": "Неизвестно (новая версия?)",
+ "keys.unknown_remove": "Неизвестно (новая версия?): {action} — {shortcut}. Убрать",
  "quick.empty": "Пустая ячейка: щёлкните и выберите, что в ней будет",
  "quick.tip": "{name} ({kind})",
  "quick.tip_number": "{name}: {value}",

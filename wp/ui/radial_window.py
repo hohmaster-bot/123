@@ -324,7 +324,7 @@ class RadialMenu(QWidget):
             if r is not None:
                 return st.name, NL.join((attack_list.hit_tip(tr, r), attack_list.crit_text(tr, r), "",
                                          attack_list.damage_text(tr, r), attack_list.damage_tip(tr, r)))
-        lines = [tr("quick.kind." + cell["kind"]), self.lives[i], st.why if st.why != self.lives[i] else "",
+        lines = [tr("quick.kind." + cell["kind"]) if not st.unknown else "", self.lives[i], st.why if st.why != self.lives[i] else "",
                  st.text[:TEXT_MAX]]
         return st.name, NL.join(x for x in lines if x)
 

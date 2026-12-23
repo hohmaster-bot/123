@@ -80,9 +80,15 @@ def key_set(app, action="", key=""):
     return sc.SettingsResult(_save(app, {a: k for a, k in mine.items() if k != default_of(a)}), {"action": action})
 
 
+def unknown(app):
+    """The actions of a newer version the file holds: they can only be removed (package 83 A7)."""
+    return tuple(a for a in own(app) if a not in PLAIN and not _ACTION.match(a))
+
+
 @sc.settings_command
 def key_reset(app, action=""):
-    _known(action)
+    if action not in unknown(app):
+        _known(action)
     return sc.SettingsResult(without(app, action), {"action": action})
 
 

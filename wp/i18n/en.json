@@ -875,6 +875,8 @@
  "resources.edit_hint_hp": "+5 adds, -3 takes away, 30 replaces",
  "resources.edit_hint": "+5 adds, -3 subtracts, 30 replaces (a correction, no game rules)",
  "resources.edit_temp": "Temp HP",
+ "quick.unknown": "Unknown (newer version?)",
+ "keys.unknown_remove": "Unknown (newer version?): {action} - {shortcut}. Remove",
  "quick.empty": "An empty cell: click to choose what it holds",
  "quick.tip": "{name} ({kind})",
  "quick.tip_number": "{name}: {value}",

@@ -228,7 +228,7 @@ class RadialBox(QWidget):
             self.source_name.setText(tr("menus.source"))
             for i in range(self.source.count()):
                 self.source.setItemText(i, tr("menus.source." + self.source.itemData(i)))
-            self.source.setCurrentIndex(rm.SOURCES.index(m["source"]))
+            self.source.setCurrentIndex(rm.SOURCES.index(m["source"]) if m["source"] in rm.SOURCES else -1)
             self.items_title.setText(tr("menus.items"))
             self._show_items(m)
             self.preview_title.setText(tr("menus.preview"))
@@ -259,6 +259,8 @@ class RadialBox(QWidget):
             text = tr("menus.items_empty") if not names else ""
             if len(names) > rm.PAGE_ITEMS:
                 text = tr("menus.items_many", n=rm.PAGE_ITEMS)
+        elif m["source"] not in rm.SOURCES:
+            names, text = [], tr("quick.unknown")
         else:
             names = [c["name"] for c in rm.items(s, tr, m)]
             text = tr("menus.items_auto." + m["source"])

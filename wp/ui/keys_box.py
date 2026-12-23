@@ -35,6 +35,8 @@ class KeysBox(QWidget):
             lay.addWidget(self.titles[group])
             self.grids[group] = QGridLayout()
             lay.addLayout(self.grids[group])
+        self.newer = QVBoxLayout()     # package 83 A7: keys of a newer version, only removable
+        lay.addLayout(self.newer)
         self.menus = QPushButton()     # package 79: the menus themselves are in "Quick access"
         self.menus.setObjectName("small")
         self.menus.clicked.connect(lambda _=False: self.win.lite_mode.settings("quick"))
@@ -72,3 +74,18 @@ class KeysBox(QWidget):
         self._build(kt.actions(self.win.session))
         for r in self.rows.values():
             r.show_state()
+        self._show_newer()
+
+    def _show_newer(self):
+        while self.newer.count():
+            w = self.newer.takeAt(0).widget()
+            if w is not None:
+                w.hide()
+                w.deleteLater()
+        self.unknown = {}
+        for action, key in kt.unknown(self.win.session):
+            b = QPushButton(self._tr("keys.unknown_remove", action=action, shortcut=key or self._tr("keys.none")))
+            b.setObjectName("small")
+            b.clicked.connect(lambda _=False, a=action: self.win.session_settings("key_reset", action=a))
+            self.newer.addWidget(b)
+            self.unknown[action] = b

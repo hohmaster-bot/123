@@ -11,6 +11,8 @@ TABS = "tabs"
 
 
 def press(panel, i, cell):
+    if not qc.known(cell):                     # package 83 A7: of a newer version, never pressed
+        return panel.host.say(panel.tr("quick.unknown"))
     if panel.session.character is None and cell["kind"] not in (qc.COMMAND, qc.PAGE):
         return None
     return PRESS[cell["kind"]](panel, i, cell)

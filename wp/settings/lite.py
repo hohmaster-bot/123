@@ -73,9 +73,9 @@ def _page(rows, pid):
     return p
 
 
-def _kinds(panels):
-    """Every kind once, in this order."""
-    bad = next((k for k in panels if k not in KINDS), None)
+def _kinds(panels, kept=()):
+    """Every kind once, in this order; `kept` = the ones the page has already, of a newer version too (A7)."""
+    bad = next((k for k in panels if k not in KINDS and k not in kept), None)
     if bad is not None:
         raise CommandError("no panel kind %r" % (bad,), "not_allowed", values=(bad,), allowed=KINDS)
     return tuple(dict.fromkeys(panels))
@@ -131,7 +131,7 @@ def lite_panels(app, pid="", panels=()):
     """What the page shows, in this order; a panel that is gone leaves no place behind."""
     rows = _pages(app)
     p = _page(rows, pid)
-    p["panels"] = _kinds(panels)
+    p["panels"] = _kinds(panels, p["panels"])
     gone = {place(p, k) for k in KINDS if k not in p["panels"]} - set(SHARED)
     return _save(app, pages=rows, plates={k: v for k, v in st.profile(app, MODE).get("plates", {}).items() if k not in gone})
 

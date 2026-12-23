@@ -28,6 +28,8 @@ def page_name(tr, page):
 
 def kind_name(tr, kind):
     """A panel in words: a block of the main window, or the name of its tab."""
+    if kind not in KINDS and kind not in NAMED:
+        return tr("quick.unknown")
     return tr(NAMED.get(kind) or ("lite.panel." if kind in BLOCKS else "tab.") + kind)
 
 

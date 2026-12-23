@@ -173,7 +173,7 @@ class LiteWindow(QWidget):
         """The kinds of the plates of now: the bar and the quick access panel first, the others keep clear of them."""
         if self.mode.folded:
             return (PILL,)
-        panels = self.page()["panels"]
+        panels = [k for k in self.page()["panels"] if k in ld.KINDS]      # a newer version's panel is left out (A7)
         return (BAR,) + tuple(k for k in panels if k == QUICK) + tuple(k for k in panels if k != QUICK)
 
     def plate(self, kind):
