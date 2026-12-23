@@ -4,6 +4,7 @@ share them: one kind, one press). Qt-free; what a press does: wp/ui/quick_run.py
 page = a page of Lite (in the full window: its tab); attack = a row of the attack list (id = the attack record); maneuver =
 a maneuver of the sheet (the program has no "use" for one: a press shows its numbers, nothing is spent); stance = a feat that
 is a stance (a press chooses it, one more press drops it)."""
+from wp.app import special_rows as sr
 from wp.app import icons as ic
 from wp.app import attack_rows as ar
 from wp.app import lite_data as ld
@@ -96,18 +97,17 @@ def _attack(session, tr, cell):
 
 
 def maneuver_lines(tr, r):
-    """The numbers of a maneuver with every weapon, and its price."""
+    """The numbers of a maneuver with every weapon, its price, save and texts."""
     out = [tr("attack.maneuver_weapon", name=n or tr("attack.unarmed"), hit=num.signed(h), dmg=num.signed(d),
               cmb=num.signed(c)) for n, h, d, c in r["weapons"]] or [tr("attack.maneuver_none")]
-    acts, balance, spirit, *_rest = tuple(r["cost"]) + (0, 0, 0)
-    return out + [tr("attack.maneuver_cost", actions=acts, balance=balance, spirit=spirit)]
+    return out + [x for x in (sr.price_text(tr, r), sr.save_text(tr, r), r["text"], r["text_hit"]) if x]
 
 
 def _maneuver(session, tr, cell):
     r = next((r for r in maneuvers(session) if r["id"] == cell["id"]), None)
     if r is None:
         return None
-    why = "" if r["available"] else "; ".join(tr("maneuver.reason." + x) for x in r["reasons"])
+    why = "" if r["available"] else sr.reason_text(tr, r).replace(NL, "; ")
     return qc.State(r["name"], "", bool(why), why=why, text=NL.join(maneuver_lines(tr, r)))
 
 

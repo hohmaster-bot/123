@@ -14,6 +14,7 @@ from wp.app import attack_rows as ar
 from wp.app.attack_words import FIXED, line_label
 from wp.app import icons as ic
 from wp.app import quick_more as qm
+from wp.app import special_rows as sr
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
@@ -23,6 +24,17 @@ from wp.ui.flow_layout import FlowLayout
 from wp.ui.form_dialog import open_form
 
 NL = "\n"
+AT = "@"                                  # the key of a second place of a special attack: id@record
+INDENT = 20                               # px before a special attack under its weapon (UI, not a rule)
+ARROWS = ("\u25be", "\u25b8")             # open, folded
+
+
+def split_key(key):
+    """(maneuver id, record id or "") of the key of a row of the list."""
+    mid, _at, rid = key.partition(AT)
+    return mid, rid
+
+
 def signed(n):
     return num.signed(int(n))
 
@@ -108,6 +120,19 @@ def attack_name(tr, r):
     return tr("attack.way", name=name, way=r["way"]) if r.get("way") else name     # package 78: the way of use
 
 
+def special_numbers(tr, r, i):
+    """"+2, 1d8+2 x2, if it hit: +1d20-3" of a special attack with its i-th weapon."""
+    e = r["rows"][i]
+    out = [signed(e["to_hit"])]
+    if r["damage_mode"] != "none":
+        out.append(damage_text(tr, e))
+    if r["strikes"][i] > 1:
+        out.append(tr("attack.strikes", n=r["strikes"][i]))
+    if r["extra"]:
+        out.append(tr("attack.extra_strike", hit=signed(e["to_hit"] + r["extra_hit"])))
+    return ", ".join(out)
+
+
 class AttackList(QWidget):
     def __init__(self, block):
         super().__init__()
@@ -147,16 +172,90 @@ class AttackList(QWidget):
         self._clear()
         self.rows = ar.rows(session) if session is not None else ()
         self.widgets = {}
+        specials = [r for r in self.rows if r["kind"] == "maneuver" and r["roll"] == "" and r["rows"]]
+        folded = tuple(session.setting("special_folded")) if session is not None else ()
+        placed = set()                     # package 83 C3: shown under its weapon, not again below
         for r in self.rows:
-            line = FlowLayout()            # package 67: a long attack wraps, its button is never cut
-            self.box.addLayout(line)       # before its widgets: they count in the height at once (package 76)
+            if r["kind"] == "maneuver" and r["id"] in placed:
+                continue
+            line = self._line()
             if r["kind"] in ("attack", "off"):
                 ws = self._attack(tr, r, line)
             else:
                 ws = self._maneuver(tr, r, line)
-            line.addStretch(1)
             self.widgets[(r["kind"], r["id"])] = ws
+            mine = [m for m in specials if r["kind"] == "attack" and r["id"] in m["records"]]
+            if mine:
+                rid = r["id"]
+                shut = rid in folded
+                fold = cp.kind(QPushButton(tr("attack.specials", n=len(mine), arrow=ARROWS[shut])), "segment")
+                fold.clicked.connect(lambda _=False, x=rid: self._fold(x))
+                line.addWidget(fold)
+                ws["fold"] = fold
+                for m in mine:
+                    key = ("maneuver", m["id"])
+                    if m["id"] in placed:
+                        key = ("maneuver", m["id"] + AT + rid)
+                    placed.add(m["id"])
+                    if not shut:
+                        self.widgets[key] = self._special(tr, m, rid)
+            line.addStretch(1)
         self._show_series(tr, session)
+
+    def _line(self):
+        line = FlowLayout()                # package 67: a long attack wraps, its button is never cut
+        self.box.addLayout(line)           # before its widgets: they count in the height at once (package 76)
+        return line
+
+    def _fold(self, rid):
+        folded = list(self.block.session.setting("special_folded"))
+        folded = [x for x in folded if x != rid] if rid in folded else folded + [rid]
+        self.block.win.set_setting("special_folded", folded)
+        self.block.win.character_changed()
+
+    def _special(self, tr, r, rid):
+        """A special attack under the weapon of record rid: name (a press), numbers with that weapon, price, reason."""
+        line = self._line()
+        gap = QWidget()
+        gap.setFixedWidth(INDENT)
+        line.addWidget(gap)
+        i = r["records"].index(rid)
+        win, mid = self.block.win, r["id"]
+        press = lambda: rc.copy_maneuver(win, mid, record=rid)
+        name = QPushButton(r["name"])
+        name.setObjectName("small")
+        name.clicked.connect(lambda _=False: press())
+        name.setEnabled(r["available"])
+        nums = QLabel(special_numbers(tr, r, i))
+        cost = QLabel(sr.price_text(tr, r))
+        cost.setObjectName("muted")
+        out = {"name": name, "numbers": nums, "cost": cost}
+        if not r["available"]:             # grey with the reason in words, not by colour alone
+            out["reason"] = QLabel(sr.reason_text(tr, r).replace(NL, ", "))
+            out["reason"].setObjectName("muted")
+        entry = r["rows"][i]
+        tip = NL.join(x for x in (hit_tip(tr, entry), damage_tip(tr, entry), sr.save_text(tr, r), r["text"],
+                                  r["text_hit"], sr.reason_text(tr, r)) if x)
+        for w in out.values():
+            w.setToolTip(tip)
+        rc.context(win, name, (("roll.copy", press),
+                               ("roll.copy_cmb", lambda: rc.copy_maneuver(win, mid, cmb=True, record=rid))))
+        out["star"] = self._star(tr, mid)
+        out["copy"] = rc.button(win, press)
+        out["copy"].setEnabled(r["available"])
+        for w in out.values():
+            line.addWidget(w)
+        line.addStretch(1)
+        return out
+
+    def _star(self, tr, mid):
+        on = qm.is_favorite(self.block.session, mid)      # package 79: the menu "Maneuvers" shows the marked ones
+        star = cp.kind(QPushButton("\u2605" if on else "\u2606"), "segment")
+        star.setCheckable(True)
+        star.setChecked(on)
+        star.setToolTip(tr("attack.favorite_tip"))
+        star.clicked.connect(lambda state, x=mid: self.block.run("set_favorite", kind="maneuver", oid=x, on=bool(state)))
+        return star
 
     def _show_series(self, tr, session):
         """A button a penalty of the rule, the present one lit; a press sets the series by hand (undo, journal)."""
@@ -228,24 +327,30 @@ class AttackList(QWidget):
 
     def _maneuver(self, tr, r, line):
         name = QLabel(tr("attack.maneuver", name=r["name"]))
-        parts = [tr("attack.maneuver_weapon", name=n or tr("attack.unarmed"), hit=signed(h), dmg=signed(d),
-                    cmb=signed(c)) for n, h, d, c in r["weapons"]]
-        nums = QLabel("; ".join(parts) or tr("attack.maneuver_none"))
-        acts, bal, spirit, *_rest = tuple(r["cost"]) + (0, 0, 0)
-        cost = QLabel(tr("attack.maneuver_cost", actions=acts, balance=bal, spirit=spirit))
+        parts = []
+        for (n, h, d, c), entry in zip(r["weapons"], r["rows"]):
+            what = n or tr("attack.unarmed")
+            if r["roll"] == "cmb":
+                parts.append(tr("attack.maneuver_cmb", name=what, cmb=signed(c)))
+            elif r["roll"] == "none":
+                if r["damage_mode"] != "none":
+                    parts.append("%s: %s" % (what, damage_text(tr, entry)))
+            else:
+                parts.append(tr("attack.maneuver_weapon", name=what, hit=signed(h), dmg=signed(d), cmb=signed(c)))
+        nums = QLabel("; ".join(parts) or ("" if r["rows"] else tr("attack.maneuver_none")))
+        cost = QLabel(sr.price_text(tr, r))
         cost.setObjectName("muted")
-        tip = NL.join([tr("attack.maneuver_tip")] + [tr("maneuver.reason." + x) for x in r["reasons"]])
+        tip = NL.join(x for x in (tr("attack.maneuver_tip"), sr.save_text(tr, r), r["text"], r["text_hit"],
+                                  sr.reason_text(tr, r)) if x)
         for w in (name, nums, cost):
             w.setToolTip(tip)
             w.setEnabled(r["available"])
             line.addWidget(w)
-        on = qm.is_favorite(self.block.session, r["id"])      # package 79: the menu "Maneuvers" shows the marked ones
-        star = cp.kind(QPushButton("\u2605" if on else "\u2606"), "segment")
-        star.setCheckable(True)
-        star.setChecked(on)
-        star.setToolTip(tr("attack.favorite_tip"))
-        star.clicked.connect(lambda state, mid=r["id"]: self.block.run("set_favorite", kind="maneuver", oid=mid,
-                                                                        on=bool(state)))
+        if not r["available"]:
+            why = QLabel(sr.reason_text(tr, r).replace(NL, ", "))
+            why.setObjectName("muted")
+            line.addWidget(why)
+        star = self._star(tr, r["id"])
         line.addWidget(star)
         win, mid = self.block.win, r["id"]
         copy = rc.button(win, lambda: rc.copy_maneuver(win, mid))

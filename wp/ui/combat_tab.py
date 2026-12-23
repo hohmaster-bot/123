@@ -17,7 +17,7 @@ from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import roll_copy as rc
 from wp.ui import rule_links_ui as rlu
-from wp.ui.attack_list import AttackList
+from wp.ui.attack_list import AttackList, split_key
 from wp.ui.blocks import Block
 from wp.ui.combat_defense import DefenseRow
 from wp.ui.combat_pressure import PressureRow
@@ -314,7 +314,8 @@ class CombatBlock(Block):
                 a.triggered.connect(lambda _=False, r=rid: rc.press_attack(self.win, self.run, r))
             else:                                  # package 79b E: a maneuver is copied
                 a.setEnabled(w["copy"].isEnabled())
-                a.triggered.connect(lambda _=False, m=rid: rc.copy_maneuver(self.win, m))
+                mid, record = split_key(rid)
+                a.triggered.connect(lambda _=False, m=mid, r=record: rc.copy_maneuver(self.win, m, record=r))
         for i, b in enumerate(self.attack_list.series_buttons):   # the number of the next attack, folded too
             a = acts["series:%d" % i] = menu.addAction(tr_series % b.text())
             a.setCheckable(True)

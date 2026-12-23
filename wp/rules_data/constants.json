@@ -298,6 +298,9 @@
      "SWP_STAY": "a number of the Windows API (not a rule; package 75)",
      "ICON": "px, the picture of the tray icon (UI, not a rule; package 75)"
     },
+    "wp/ui/attack_list.py": {
+     "INDENT": "px before a special attack under its weapon (UI, not a rule; package 83)"
+    },
     "wp/ui/status_add.py": {
      "TEXT_LINES": "the lines of the text field (UI, not a rule; package 72)",
      "BOOK_PX": "px, the picture on a button (UI, not a rule; package 75)",

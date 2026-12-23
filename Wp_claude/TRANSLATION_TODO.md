@@ -4,11 +4,19 @@
 
 Заклинания и псионические силы: заклинания не переводятся, решение владельца (пакет 60).
 
-## Нет в ru.json (0)
+## Нет в ru.json (2)
 
-## Нет в en.json (0)
+### settings (2)
+- `settings.special_folded`
+- `settings.special_folded.desc`
 
-## Лишние ключи (нигде не нужны) (3670)
+## Нет в en.json (2)
+
+### settings (2)
+- `settings.special_folded`
+- `settings.special_folded.desc`
+
+## Лишние ключи (нигде не нужны) (3673)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -94,6 +102,7 @@
 - `attack.dice_note`
 - `attack.edit`
 - `attack.edit_tip`
+- `attack.extra_strike`
 - `attack.favorite_tip`
 - `attack.free`
 - `attack.free_unqualified`
@@ -114,7 +123,7 @@
 - `attack.line.stat_part`
 - `attack.line.twf`
 - `attack.maneuver`
-- `attack.maneuver_cost`
+- `attack.maneuver_cmb`
 - `attack.maneuver_none`
 - `attack.maneuver_tip`
 - `attack.maneuver_weapon`
@@ -128,6 +137,8 @@
 - `attack.part.slashing`
 - `attack.series`
 - `attack.series_tip`
+- `attack.specials`
+- `attack.strikes`
 - `attack.tip.crit`
 - `attack.tip.line`
 - `attack.tip.part`
