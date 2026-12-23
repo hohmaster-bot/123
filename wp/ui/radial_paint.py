@@ -93,7 +93,18 @@ class Shown:
         height = min(self.area.height(), head + body + 3 * PAD)
         x, y = geo.beside((self.centre.x(), self.centre.y()), self.ring, (width, height),
                           (0, 0, self.area.width(), self.area.height()), self.far())
+        if self.ringed and abs(x + width / 2 - self.centre.x()) < self.far() + width / 2:
+            x = self._away(width)      # no room beside (package 83): the edge away from what is lit
         return QRectF(x, y, width, height)
+
+    def _away(self, width):
+        """x of a plate that must lie over the wheel: at the edge of the screen on the other side of the lit item."""
+        i = self.lit_index
+        if self.lit_way is not None:
+            dx = geo.cell_centre(self.ring, self.cells_of(i)[self.lit_way])[0]
+        else:
+            dx = self.ring.centres[i][0]
+        return 0 if dx > 0 else self.area.width() - width
 
     def _color(self, token, alpha=None):
         c = QColor(self.colors.get(token, "#808080"))
@@ -130,8 +141,12 @@ class Shown:
         """Centred text of at most `lines` lines; what does not fit is cut with dots. Returns the height used."""
         m = QFontMetrics(font)
         word = max(str(text).split() or [""], key=len)
-        while m.horizontalAdvance(word) > rect.width() and font.pixelSize() > ring_ui.LEAST:
+        whole = str(text) if lines == 1 else word
+        while m.horizontalAdvance(whole) > rect.width() and font.pixelSize() > ring_ui.LEAST:
             font.setPixelSize(font.pixelSize() - 1)        # package 83: a long word is written smaller, not cut
+            m = QFontMetrics(font)
+        if m.horizontalAdvance(whole) > rect.width() and font.bold():
+            font.setBold(False)
             m = QFontMetrics(font)
         p.setFont(font)
         p.setPen(color)
