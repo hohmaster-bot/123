@@ -35,6 +35,9 @@ Both modes have an edit mode; it works differently in each.
 - Package 80: the shipped fourth page «Заклинания» (F5, `lite_data.SPELL_PAGE`) is shown only to a character who has
   spells (the editor mode shows it). The radial menu source «Страницы» offers the pages in Lite and the visible tabs
   in the full window (`radial_data.items(lite=False, tabs=...)`, cell id `tab:<id>`).
+- Package 81: the hover of a side of the AC (sheet and Lite) is the list of the enemy's roll ranges
+  (`wp/app/ladder_text.py`, `ac_layers.hover_ranges`). The menu of a status has the row 1-9 of its stacks and, in
+  combat, "take one off" for a status tagged `shed_by_action`; from 2 the box says "name xN" everywhere.
 - Sizes: `qss.lite_qss` + the "lite" rules of qss_template.json over the usual style; numbers in layout_spec.json "lite".
 - `wp/ui/overlay_win.py`: the Win32 part taken from the spike (tools/overlay_spike.py imports it now): RegisterHotKey, clicks
   through, lifting a dialog over Lite, the tray picture. A quiet window (tests) registers nothing real (NoKeys).

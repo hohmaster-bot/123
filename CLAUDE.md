@@ -6,9 +6,12 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 80: installable program (`Wp_claude/tools/build_exe.py --installer`, ARCH/build.md), data beside the exe
-(`wp/app/paths.py`), log, `--selftest`, files of a released version open later (ARCH/compat.md), race packs made from
-the window again. Before it 79b: «Создать...» (a chooser, a form per type: `wp/app/create.py`, `wp/ui/create_dialog.py`), own styles = weapon
+Last package: 81: small rule corrections, the hover of a side of the AC (`wp/app/ladder_text.py`), stacks 1-9 of a status
+(right click) and the status «Уязвимость» (RULES/buffs.md "Stacks of a status"), six shipped wheels on F1-F6, the name
+«1.0 Демо» (`wp/legal/build.json`, never call anything else v1.0), the release samples and the two setups. Before it 80:
+installable program (`Wp_claude/tools/build_exe.py --installer`, ARCH/build.md), data beside the exe (`wp/app/paths.py`),
+log, `--selftest`, files of a released version open later (ARCH/compat.md).
+Before it 79b: «Создать...» (a chooser, a form per type: `wp/app/create.py`, `wp/ui/create_dialog.py`), own styles = weapon
 groups (`wp/model/group_sources.py`), the catalog list by kind, small icons (`wp/app/icons.py`; game-icons CC BY 3.0 in
 `wp/legal/`), copying rolls for Roll20 (`wp/app/roll_text.py`, `wp/ui/roll_copy.py`; in combat copying an attack IS the
 attack, out of combat only a copy), iteration +0 / -5 / -10 / -20 and the last stays (`wp/model/iterative.py`), a free
@@ -26,14 +29,13 @@ ARCH/settings.md "Hotkeys"; LITE pages: `wp/ui/lite_pages.py`, ARCH/surfaces.md 
 cast and its status in one record, NO macros: RULES/buffs.md "How a status starts"), 74 (the quick panel: ARCH/surfaces.md; DR
 bypass by type), 73 (the damage window, `take_hit`: ARCH/mechanisms.md#hits-and-one-time-changes), 72 (statuses by source kind,
 «балк»), no package 71, 70 (the main window: board.py over data/layout_spec.json).
-Classic («Полноэкранный») stays a RELEASE CANDIDATE: the owner declares v1.0, never call anything
-v1.0. The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where they differ,
+The owner declared the name of the release: «1.0 Демо» (package 81); no other version name.
+The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where they differ,
 `UI/DESIGN_DECISIONS_2026-12-22b.md`, `_2026-12-22.md`, `_2026-12-21b.md`, `_2026-12-21.md`, `_2026-12-17b.md`, `_2026-12-17.md`, `_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 and 4 done; a block is placed by
 layout_spec.json and measures itself. Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
 control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
-tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE80_REPORT.md`. Next: the owner installs it, tries copying into Roll20; before friends get it,
-`python Wp_claude/tools/make_compat.py --release`; stage 3 (component gallery) is not started on its own; open: Q495,
-Q531. Update this block every package.
+tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE81_REPORT.md`. Next: the owner installs it and gives it to friends; open: Q495,
+Q532-Q537; stage 3 (component gallery) is not started on its own. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - Every file of a released version opens in every later one (D1, package 80): ONLY ADD fields, ids, keys; a format

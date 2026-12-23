@@ -734,3 +734,7 @@ Where the answer lives: ARCH/decision_log.md. Add new moved entries at the END; 
   Closed (owner, package 80): a maneuver with an attack roll counts as an attack of the round.
 - Q530 | Package 79b part F: in a radial menu the right button cancels; over an attack it now opens a small menu (attack, copy, free attack). Is that right? | yes: Esc, the centre and a click past the wheel still cancel
   Closed (owner, package 80): yes, as built.
+
+## Package 81 (closed)
+- Q531 | Package 80 part 0.6 (Q527): a spell with another cost (own charges, a resource) and a metamagic surcharge: in what is the surcharge paid? | in mana, as for every spell | open (package 80)
+  Closed (owner, package 81): yes, in mana: an arcane spell of 3 mana with "+1 circle" costs 5 mana and needs level 5.

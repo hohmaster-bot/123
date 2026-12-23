@@ -89,9 +89,11 @@ Confirmed in bulk by the owner 2026-12-06 (package 44, 176 entries): ARCH/questi
 ## Package 79b (the catalog, icons, copying rolls, the iteration of attacks)
 
 ## Package 80 (files for later versions, the installer)
-- Q531 | Package 80 part 0.6 (Q527): a spell with another cost (own charges, a resource) and a metamagic surcharge: in what is the surcharge paid? | in mana, as for every spell | open (package 80)
 
 ## Package 81 (small rule corrections, the AC hover, stacks, the shipped wheels, «1.0 Демо»)
 - Q532 | 81 B «roll <= AC - 10: уязвимость у врага»: with an AC of 10 or less no roll of 1 or more is that low; should a line stand then? | no line | open (package 81)
 - Q533 | 81 A3 «A flanked character LOSES his dodge»: the side cells of the 3x3 picture (6 and 4) are directions; should they lose the dodge all the time, or only while «Фланкирован» is on? | only while the status is on; the hidden FLANK number of the view loses it | open (package 81)
-
+- Q534 | 81 C «Damage by rounds counts N times too»: a status that heals or brings back a resource by rounds, with stacks: does that count N times as well? | yes, every amount of the effects | open (package 81)
+- Q535 | 81 C «damage taken +N, once per hit, before DR»: a hit that only takes abilities or the balance gets nothing; a percent of damage (resistance, vulnerability to a type) comes before the +N or after it? | the percents first, then +N to the largest part, then DR | open (package 81)
+- Q536 | 81 C: in the pictures of an old file a status with its own counter («накопления», formula stacks) starts at 0, and the 1-9 row of the menu sets that counter: there is no 0 in the row. Is that right? | yes, to start again the status is ended | open (package 81)
+- Q537 | 81 D «A wheel that is empty for this character does not take its key»: a key the player gave to the wheel himself: is it freed too? | yes, any key of an empty wheel | open (package 81)
