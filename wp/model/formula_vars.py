@@ -7,7 +7,7 @@ the stat modifiers given by the caller) it computes on first use:
   trophies of 2 + 3 + 2 slots = 7);
 - the stat modifiers when the caller left them lazy (stat_mod:<s> / <s>_mod);
 - the conditions "cond:<id>" (decision 7): hp_full, bp_full, in_combat, pressure_eq:N, pressure_ge:N, pressure_le:N,
-  pain_ge:N, charges_left:<kind>:<id>, status_tag:<tag> (automatic) and manual:<text> (a checkbox:
+  pain_ge:N, charges_left:<kind>:<id>, status_tag:<tag>, can_be_flanked (automatic) and manual:<text> (a checkbox:
   Character.manual_conditions).
 Cycles are NOT blocked (decision 12): a value that is being computed reads 0 while it is computed again (one pass, no
 infinite loop); cycles(ch) finds the effect targets on a cycle so the Sources dialog can warn "cycle in formulas".
@@ -90,6 +90,9 @@ def condition(ch, cid):
         return p.current >= p.max
     if cid == "in_combat":
         return bool(ch.in_combat)
+    if cid == CAN_BE_FLANKED:          # package 81 A3: false with cannot_be_flanked (a class, a race, a stance)
+        from wp.model import blocks as blk
+        return not blk.cannot_be_flanked(ch)
     for prefix, test in (("pressure_eq:", lambda a, b: a == b), ("pressure_ge:", lambda a, b: a >= b),
                          ("pressure_le:", lambda a, b: a <= b)):
         if cid.startswith(prefix):
@@ -107,6 +110,7 @@ def condition(ch, cid):
 
 
 CHARGES_LEFT = "charges_left:"
+CAN_BE_FLANKED = "can_be_flanked"
 STATUS_TAG = "status_tag:"
 
 

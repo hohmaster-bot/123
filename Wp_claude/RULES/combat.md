@@ -231,7 +231,8 @@ same tick. A free attack by a maneuver is not built.
   stances and the active one (the UI gives stances their own visual element).
 - [package 13, Q82] Style "Me Liquescit" (no dodge bonus to AC, cannot be flanked) is expressed with block effects
   (buffs.md "Block effects"): block_bonus {type dodge, scope ac} + cannot_be_flanked on the stance feat. Test: Dex 14,
-  dodge +1, shield 2: stance off -> front 15, flank 13; stance on -> front 12, flank 12.
+  dodge +1, shield 2: stance off -> front 15, flank 10 [OWNER 2026-12-23: flanked loses the dodge]; stance on ->
+  front 12, flank 12.
 - Tests: the stance effect applies only while active; switching stances; refusals (not owned, not a stance); removing
   the feat clears active_stance; end_combat keeps it; the view; not in the container.
 

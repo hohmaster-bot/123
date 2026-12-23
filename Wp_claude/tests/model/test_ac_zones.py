@@ -41,12 +41,12 @@ def _presets(c):
     inp = dv.ac_input(c)
     cells = zv.cells(c)
     return (cells["2"]["full"] == acm.ac(inp, acm.FRONT), cells["2"]["parry"] == acm.ac(inp, acm.PARRY),
-            cells["6"]["full"] == acm.ac(inp, acm.FLANK), cells["8"]["full"] == acm.ac(inp, acm.FLAT_FOOTED))
+            cells["6"]["full"] - acm.ac(inp, acm.FLANK), cells["8"]["full"] == acm.ac(inp, acm.FLAT_FOOTED))
 
 
-S.case("z-presets", "pkg 23: cell 2 = front and parry, cell 6 = flank, cell 8 = flat-footed (the old modes unchanged)",
-       (True, True, True, True))(lambda: _presets(hero()))
-S.case("z-presets-parry", "pkg 23: the same with parry 6 > armor 0 (heavy armor proficiency)", (True, True, True, True))(
+S.case("z-presets", "pkg 23: cell 2 = front and parry, cell 8 = flat-footed; flank = cell 6 without Dex 2 (package 81 A3)",
+       (True, True, 2, True))(lambda: _presets(hero()))
+S.case("z-presets-parry", "pkg 23: the same with parry 6 > armor 0 (heavy armor proficiency)", (True, True, 2, True))(
     lambda: _presets(hero(armor=0, grade="heavy")))
 S.case("z-parry-high", "defense.md: parry 6, no armor, Dex +2, shield 2: full 14, parry 20 in cell 2", (14, 20))(
     lambda: (lambda c: (c["2"]["full"], c["2"]["parry"]))(zv.cells(hero(armor=0, grade="heavy"))))

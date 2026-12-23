@@ -25,6 +25,7 @@ from wp.catalog import store as cs  # noqa: E402
 from wp.commands import CommandError, dispatch  # noqa: E402
 from wp.core.damage import Pool  # noqa: E402
 from wp.model import derived_view as dv  # noqa: E402
+from wp.model import items as itm  # noqa: E402
 from wp.model import sheet_numbers as sn  # noqa: E402
 from wp.model import switches  # noqa: E402
 from wp.model.character import Character, Item, Usage  # noqa: E402
@@ -204,15 +205,15 @@ def _rn_mission():
     new = dispatch(ch, "end_mission").state
     by = {it.iid: it for it in new.items}
     return (by["armor"].hp_current, by["sword"].hp_current, by["rope"] == ch.items[2], by["chest"] == ch.items[3],
-            by["wand"].hp_current, by["wand"].usage.charges_current, by["potion"].quantity,
+            itm.hp_current(by["wand"]), by["wand"].usage.charges_current, by["potion"].quantity,
             refused(Character(items=_gear()), "end_mission"))
 
 
-# owner: "Everything that was ON the character (worn / held / carried, not at the base) loses 1 HP (min 0);
-# charged / consumable items lose 1 charge": armor 10 -> 9, sword 0 stays 0, rope (no HP) unchanged, the chest at the
-# base unchanged, wand HP 5 -> 4 and charges 3 -> 2, potions 3 -> 2; Classic refuses (no_gear_wear)
-S.case("rn-mission", "end of mission: armor 9, sword 0, rope same, chest same, wand 4 HP 2 charges, potions 2; "
-       "Classic refused", (9, 0, True, True, 4, 2, 2, "no_gear_wear"))(_rn_mission)
+# owner (package 81 A1): a thing with charges / a quantity loses 1 of them INSTEAD of HP, every other thing 1 HP:
+# armor 10 -> 9, sword 0 stays 0, rope (no HP) unchanged, the chest at the base unchanged, wand HP stays 5 and charges
+# 3 -> 2, potions 3 -> 2; Classic refuses (no_gear_wear)
+S.case("rn-mission", "end of mission: armor 9, sword 0, rope same, chest same, wand 5 HP 2 charges, potions 2; "
+       "Classic refused", (9, 0, True, True, 5, 2, 2, "no_gear_wear"))(_rn_mission)
 
 
 def tired():

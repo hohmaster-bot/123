@@ -73,3 +73,5 @@ Mechanism: ARCH/mechanisms.md#ac-cells-and-variants.
   flat-footed are the melee numbers of their cells, parry the parry number of cell 2 (touch keeps its own ladder).
 - Example: heavy shield 2, deflection +3 only in cell 6. Shield left: cell 6 = 13, flank 13. Shield right: cell 6 =
   10 + 2 + 3 = 15, cell 4 = 10, flank = 10.
+- [OWNER 2026-12-23] A cell is a direction; being flanked is a state (defense.md): the flank NUMBER is the number of
+  the flank cell without the dodge (the cell pictures of the sides keep it until the status «Фланкирован» is on).

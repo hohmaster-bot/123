@@ -216,7 +216,7 @@
   ["^window:CircleDialog", "rare", "tabs", "", "Круг заклинания при покупке из каталога"],
   ["^window:(ClassMagicDialog|OwnAbilityDialog)", "setup", "tabs", "", "Вкладка «Класс»"],
   ["^window:QuickItemDialog", "rare", "tabs", "", "Вкладки «Инвентарь» и «Разгрузка»"],
-  ["^window:(ItemCard|DurabilityDialog|NumberDialog)", "rare", "tabs", "", "Окна предмета: карточка, прочность, заряды (пакет 69)"],
+  ["^window:(ItemCard|DurabilityDialog|NumberDialog)", "rare", "tabs", "", "Окна предмета: карточка, ХП, заряды (пакет 69)"],
   ["^window:PurchaseDialog", "rare", "more", "", "Вкладка «Тренировка»"],
   ["^window:EffectDialog", "setup", "tabs", "", "Редактор эффектов записи"],
   ["^window:PageWindow:statuses/.*(edit|delete|end|on)$", "rare", "statuses", "status_switch", "Окно статусов"],

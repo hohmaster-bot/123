@@ -242,7 +242,8 @@ Mechanism: ARCH/mechanisms.md#comfort-per-fight.
   (comfort.fight_cap / fight_minus / fight_max), so they are const: targets.
 - The comfort is never added silently: the combat end leaves a reminder with a button "take +N comfort"; the
   button is a command (journal, undo); the next combat start forgets an unaccepted gain.
-- Mordon Wall of Bones: 1 more off and at most 3 (2 -> 0, 5 -> 3); the buy-out brings the normal rule back.
+- [OWNER 2026-12-23] Mordon Banner of Blood (not Wall of Bones): 1 more off and at most 3 (2 -> 0, 5 -> 3); the buy-out
+  brings the normal rule back.
 
 ## Over max [OWNER, confirmed]
 - ANY resource (HP, mana, spirit, comfort, ...) may exceed max: usually consumable effects, sometimes narrative (rare).

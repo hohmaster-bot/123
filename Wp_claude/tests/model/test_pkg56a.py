@@ -63,7 +63,7 @@ SEED = ("flanked", "haste", "entangled", "fatigued", "frightened", "dazed", "inv
 def _seed():
     es = [STATUSES[i] for i in SEED]
     return (len(es), all(e.get("module") == "classic" for e in es), all(e["text"].startswith("\u0421\u0435\u043c\u044f, \u0430\u0432\u0442\u043e\u0440 \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u0442")
-                                                                       for e in es),
+                                                                       for e in es if e["id"] != "flanked"),
             [e["name"] for e in es], STATUSES["rage_example"]["name"])
 
 

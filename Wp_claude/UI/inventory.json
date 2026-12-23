@@ -5163,7 +5163,7 @@
   {
    "id": "tab:base/BasePage.buttons.durability",
    "area": "tab:base",
-   "label": "Прочность",
+   "label": "ХП",
    "kind": "button",
    "owner": "BasePage",
    "file": "wp/ui/tab_base.py",
@@ -6195,7 +6195,7 @@
   {
    "id": "tab:inventory/InventoryPage.buttons.durability",
    "area": "tab:inventory",
-   "label": "Прочность",
+   "label": "ХП",
    "kind": "button",
    "owner": "InventoryPage",
    "file": "wp/ui/tab_gear.py",
@@ -6411,7 +6411,7 @@
   {
    "id": "tab:inventory/InventoryPage.table",
    "area": "tab:inventory",
-   "label": "Имя, Эффекты, Вес, б, Кол-во / заряды, Прочность, Состояние",
+   "label": "Имя, Эффекты, Вес, б, Кол-во / заряды, ХП, Состояние",
    "kind": "table",
    "owner": "InventoryPage",
    "file": "wp/ui/tab_gear.py",
@@ -8626,7 +8626,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:DurabilityDialog/DurabilityDialog.button[Отмена]",
@@ -8638,7 +8638,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:DurabilityDialog/DurabilityDialog.damage",
@@ -8650,19 +8650,19 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:DurabilityDialog/DurabilityDialog.harm",
    "area": "window:DurabilityDialog",
-   "label": "Снять прочность",
+   "label": "Снять ХП",
    "kind": "button",
    "owner": "DurabilityDialog",
    "file": "wp/ui/item_dialogs.py",
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:DurabilityDialog/DurabilityDialog.hit",
@@ -8674,19 +8674,19 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:DurabilityDialog/DurabilityDialog.value",
    "area": "window:DurabilityDialog",
-   "label": "Прочность сейчас",
+   "label": "ХП сейчас",
    "kind": "number",
    "owner": "DurabilityDialog",
    "file": "wp/ui/item_dialogs.py",
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:EditPopup/EditPopup.button[ОК]",
@@ -9862,7 +9862,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:ItemCard/ItemCard.buttons.drop",
@@ -9874,19 +9874,19 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:ItemCard/ItemCard.buttons.durability",
    "area": "window:ItemCard",
-   "label": "Прочность",
+   "label": "ХП",
    "kind": "button",
    "owner": "ItemCard",
    "file": "wp/ui/item_dialogs.py",
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:ItemCard/ItemCard.buttons.effects",
@@ -9898,7 +9898,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:ItemCard/ItemCard.buttons.hands",
@@ -9910,7 +9910,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:ItemCard/ItemCard.buttons.no_picture",
@@ -9922,7 +9922,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:ItemCard/ItemCard.buttons.own_edit",
@@ -9934,7 +9934,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:ItemCard/ItemCard.buttons.picture",
@@ -9946,7 +9946,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:ItemCard/ItemCard.buttons.to_base",
@@ -9958,7 +9958,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:ItemCard/ItemCard.close_button",
@@ -9970,7 +9970,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:LayoutEditor/LayoutEditor.buttons.down",
@@ -10570,7 +10570,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:NumberDialog/NumberDialog.button[Отмена]",
@@ -10582,7 +10582,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:NumberDialog/NumberDialog.number",
@@ -10594,7 +10594,7 @@
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
-   "note": "Окна предмета: карточка, прочность, заряды (пакет 69)"
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.button[*]",

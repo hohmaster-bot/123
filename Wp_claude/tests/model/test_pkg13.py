@@ -169,7 +169,8 @@ def _liquescit(active):
 
 
 S.case("b-me-liquescit", "combat.md stance \"Me Liquescit\" (no dodge bonus to AC, cannot be flanked): Dex 14 + dodge 1 + "
-       "shield 2: off -> front 15, flank 13; on -> front 12, flank 12", ((15, 13), (12, 12)))(
+       "shield 2: off -> front 15, flank 10 (package 81 A3); "
+       "on -> front 12, flank 12", ((15, 10), (12, 12)))(
     lambda: tuple((dv.ac(c), dv.ac(c, acm.FLANK)) for c in (_liquescit(False), _liquescit(True))))
 
 

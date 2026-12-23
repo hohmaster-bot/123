@@ -128,7 +128,9 @@ Mechanism: ARCH/mechanisms.md#rerolls.
   when type size (or "any") is blocked on AC.
 - block_stat_bonus {block_stats: stat names or "all"}: a positive modifier of those stats counts as 0 everywhere derived
   numbers use it (Dex in AC and Reflex, Str in attack and damage, carrying capacity...); a negative modifier stays.
-- cannot_be_flanked (flag): the flank AC option behaves exactly like a front attack (no shield loss).
+- cannot_be_flanked (flag): the flank AC option behaves exactly like a front attack (no shield loss, no dodge loss).
+  [OWNER 2026-12-23] The automatic condition can_be_flanked holds while the character has no such flag: the status
+  «Фланкирован» takes the dodge in all AC cells only while it holds (defense.md "Positioning").
 - Tests: regen blocked / overload + block / inactive source; no morale at all (attack and save); no sacred to attacks
   only (AC keeps it); no luck; no dodge to AC (Dex 14 + dodge 1: 13 -> 10; Dex 8: 10 -> 9); skill scope; two sources;
   penalties stay; Dex / Str / "all" stat blocks; cannot_be_flanked; the "Me Liquescit" stance.

@@ -3,6 +3,11 @@
 ## Positioning [OWNER]
 - Front attack: full AC.
 - Flank (shield side): attacker may ignore shield bonus (incl. spell shields, e.g. weapon-side).
+  [OWNER 2026-12-23] A flanked character LOSES its dodge: the Dex BONUS and every dodge bonus to AC (a Dex penalty
+  stays), unless something lets it ignore that (effect cannot_be_flanked: a class, a race, a stance). This holds for
+  the FLANK mode and for the status «Фланкирован» (all AC cells; it lasts until taken off by hand or the combat ends).
+  With cannot_be_flanked the status stays, changes no number and its hover says why. The +2 of the enemies is a text.
+  Examples: Dex 14, dodge +1, armor 4: all cells 17 -> 14; Dex 8, armor 4: 13 -> 13; cannot_be_flanked: 17 -> 17.
   [OWNER, package 8] The AC calculation has a checkbox "flank drops shield" (default on). Test: shield 2, flank: 10;
   checkbox off: 12.
 - [OWNER, package 8] An attack made with a shield cancels the shield bonus to AC until the next turn (the attack view

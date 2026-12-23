@@ -34,10 +34,13 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   случае перехода в другие механики бренд пишется после имени [название бренда]": in other rule sets the item shows as
   "<name> [<brand>]". The brand is kept, never lost. Example: Меч, brand Бренд -> Классик "Меч [Бренд]".
 - "Базовая база растет на 3": +3 base points at the start (effect base_slots +3: base 5 -> 8).
-- Gear wear: an "end of mission" action. Everything that was ON the character (worn / held / carried, not at the base)
-  loses 1 HP (min 0); charged / consumable items lose 1 charge (constants mechanics.wear_hp, mechanics.wear_charges).
-  Example: armor 10 -> 9, a sword at 0 stays 0, an item at the base unchanged, a wand 5 HP 3 charges -> 4 HP 2
-  charges, potions 3 -> 2; an item without HP is not tracked (Q352).
+- Gear wear [OWNER 2026-12-23]: an "end of mission" action for everything ON the character (worn / held / carried, not
+  at the base). A thing with charges or a quantity loses 1 charge / 1 piece INSTEAD of HP; every other thing loses 1 HP
+  (min 0; constants mechanics.wear_hp, mechanics.wear_charges). A counter already at 0 stays 0 and the HP stay too.
+  «Удалять, когда закончится» works as after «Использовать». One undo brings everything back.
+  Example: armor 10 -> 9, a sword 5 HP -> 4 HP, a sword at 0 stays 0, an item at the base unchanged, a wand 5 HP 3
+  charges -> 5 HP 2 charges, potions 3 -> 2 (HP unchanged), a wand with 0 charges unchanged; an item without HP is not
+  tracked (Q352).
 - Exhaustion: the balance max is shown as "энергия". It does NOT regenerate after combat; a short rest gives +1 (not
   above the natural max); 1 BP restores it to max (constants mechanics.energy_short_rest, mechanics.energy_bp_cost).
   Built reading (Q351): the combat hits that lower the balance max (the homerule cap) stay lost after the combat.

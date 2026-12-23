@@ -220,11 +220,12 @@ def _presets():
     with rd.using(ch):
         inp = dv.ac_input(ch)
         m = acm.all_modes(inp)
-    return var(ch, 2)["melee"] == m["front"], var(ch, 2)["melee_parry"] == m["parry"], var(ch, 6)["melee"] == m["flank"], \
+    return var(ch, 2)["melee"] == m["front"], var(ch, 2)["melee_parry"] == m["parry"], var(ch, 6)["melee"] - m["flank"], \
         var(ch, 8)["melee"] == m["flat_footed"]
 
 
-S.case("b-presets", "pkg 24 B4: cells 2 / 6 / 8 still give front, parry, flank, flat-footed", (True, True, True, True))(_presets)
+S.case("b-presets", "pkg 24 B4: cells 2 / 8 give front, parry, flat-footed; flank = cell 6 without Dex 2 and dodge 1 (81 A3)",
+       (True, True, 3, True))(_presets)
 
 
 def _settings_view():

@@ -1,7 +1,8 @@
 """Armor class by attack direction (RULES/defense.md "Positioning", gear.md overload).
 
   FRONT        full AC.
-  FLANK        shield side: the shield bonus is ignored (option flank_drops_shield, default on).
+  FLANK        no Dex bonus and no dodge (package 81 A3: a flanked character loses its dodge; a low-Dex penalty
+               stays); shield side: the shield bonus is ignored (option flank_drops_shield, default on).
   FLAT_FOOTED  no Dex bonus and no dodge (a low-Dex penalty stays); shield only from the shield side.
   PARRY        front only: armor slot uses max(armor, parry).
   TOUCH        ignores natural armor, shield, parry and armor; only the armor's touch bonus counts.
@@ -95,7 +96,7 @@ def parts(inp, mode=FRONT, from_shield_side=False):
         use_shield = False
     if mode == FLAT_FOOTED and not from_shield_side:
         use_shield = False
-    return layer_parts(inp, use_parry=mode == PARRY, use_shield=use_shield, lose_dex=mode == FLAT_FOOTED,
+    return layer_parts(inp, use_parry=mode == PARRY, use_shield=use_shield, lose_dex=mode in (FLAT_FOOTED, FLANK),
                        touch=mode == TOUCH, cell=MODE_CELL.get(mode))
 
 

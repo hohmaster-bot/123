@@ -7,9 +7,9 @@ catalog_add / catalog_buy of kind mechanics -> taken(ch, entry): the rule set of
     energy stay stored.
 set_slots(circle, value): take class spell slots of a circle (the slot max of the class table, typed by hand; a new
     circle starts full, a lower max cuts the current). Refused while the rule set forbids slots (Godbound).
-end_mission(): Ranniag gear wear: every item ON the character (worn / held / carried, not at the base) loses
-    mechanics.wear_hp item HP (min 0; items without HP are not tracked); a charged item loses mechanics.wear_charges
-    charges, a consumable without charges as many units (min 0). Refused outside a rule set with gear wear.
+end_mission(): Ranniag gear wear: every item ON the character (worn / held / carried, not at the base): a thing with
+    charges or a quantity loses mechanics.wear_charges of them (min 0) and NO item HP; every other thing loses
+    mechanics.wear_hp item HP (min 0; items without HP are not tracked). Refused outside a rule set with gear wear.
 restore_energy(): Ranniag exhaustion: the energy (balance max) back to the max for mechanics.energy_bp_cost BP.
 """
 from dataclasses import replace
@@ -67,10 +67,14 @@ def set_slots(ch, circle=0, value=0):
 
 
 def _worn(ch, it, hp, n):
-    if itm.tracked(it):
-        it = itm.with_hp(it, max(0, itm.hp_current(it, dv.picks(ch, it)) - hp))
+    """One thing after a mission (package 81 A1): a thing with charges / a quantity loses them INSTEAD of item HP (at 0
+    nothing changes); every other thing loses item HP."""
     c = itm.counter_of(it)
-    return it if c is None else itm.with_counter(it, max(0, c[0] - n))
+    if c is not None:
+        return itm.with_counter(it, max(0, c[0] - n))
+    if itm.tracked(it):
+        return itm.with_hp(it, max(0, itm.hp_current(it, dv.picks(ch, it)) - hp))
+    return it
 
 
 @command

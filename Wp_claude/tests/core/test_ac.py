@@ -23,7 +23,7 @@ def sample(**kw):
 
 
 S.case("front", "defense.md Front: full AC (10+3+4+2+2+1)", 22)(lambda: a.ac(sample(), a.FRONT))
-S.case("flank", "defense.md Flank: shield ignored", 20)(lambda: a.ac(sample(), a.FLANK))
+S.case("flank", "defense.md Flank: shield ignored, no Dex (package 81 A3: 22 - shield 2 - Dex 3)", 17)(lambda: a.ac(sample(), a.FLANK))
 S.case("flat-footed", "defense.md Flat-footed: no Dex, no shield", 17)(
     lambda: a.ac(sample(), a.FLAT_FOOTED))
 S.case("flat-footed-shield-side", "defense.md Flat-footed: shield only from shield side", 19)(

@@ -66,15 +66,16 @@ weapon group or module is written in code: a race is catalog data (since package
 - Mordon type 2 Wall of Bones: "no wound penalty" = no penalty from pain (pain and OT still accrue). It gets the feat
   Toughness for free, held by the ability. Drawbacks, bought out for 300 training: -4 CMD; bleeding hits x2 (NOT
   computed: the player sets the bleeding; the program shows the reminder "bleeding x2" while a bleeding status is
-  active); comfort per fight 1 less and at most 3 (resources.md "Comfort per fight").
+  active). [OWNER 2026-12-23] Wall of Bones does NOT change the comfort per fight (that drawback is only Banner of
+  Blood). Tests: |morale| 5 -> comfort 4.
 - Ulstanger Northerner: takes the real feats Endurance and Toughness (catalog.md "Feats") and links them (held by).
 - Mordon type 5: the reroll once per long rest is its own charge (1, refilled by the long rest), separate from the
   -4 counter of 5 charges (buffs.md "Rerolls").
 
 ## Package 39 [OWNER, decision 7]
-- Mordon type 3 Banner of Blood: comfort per fight 1 less and at most 3, exactly like Wall of Bones (the same two
-  const effects); its buy-out (400 training) gives the normal comfort per fight back. Tests: |morale| 2 -> 0, 5 -> 3;
-  bought out 2 -> 1, 5 -> 4.
+- [OWNER 2026-12-23] ONLY Mordon type 3 Banner of Blood: comfort per fight 1 less and at most 3 (two const effects);
+  its buy-out (400 training) gives the normal comfort per fight back. Tests: |morale| 2 -> 0, 5 -> 3; bought out
+  2 -> 1, 5 -> 4.
 
 ## Package 39 [OWNER, decision 4]
 - Every race ability is its own catalog entry (type "race abilities", file race_abilities/<module>.json of the same

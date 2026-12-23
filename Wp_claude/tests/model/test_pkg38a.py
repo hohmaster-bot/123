@@ -153,8 +153,8 @@ def _gains(ch):
 S.case("comfort-rule", "decision 5: |morale| 1 -> 0, 2 -> 1, 5 -> 4, 8 -> 4 (cap 5, minus 1, at most 4)",
        (0, 1, 4, 4))(lambda: _gains(hero()))
 # Mordon: minus 2, at most 3: 1 -> 0, 2 -> 0, 5 -> 3, 8 -> 3; bought out: back to 0, 1, 4, 4
-S.case("comfort-mordon", "decision 5: Wall of Bones 1 more and at most 3: 2 -> 0, 5 -> 3; bought out: the normal rule",
-       ((0, 0, 3, 3), (0, 1, 4, 4)))(
+S.case("comfort-mordon", "package 81 A2: Wall of Bones keeps the normal rule (2 -> 1, 5 -> 4), bought out or not",
+       ((0, 1, 4, 4), (0, 1, 4, 4)))(
     lambda: (_gains(mordon_wall()), _gains(run(mordon_wall(), rp.buy("wall_of_bones_buyout")))))
 S.case("comfort-const", "decision 5: the numbers are rule data: a character override of the cap to 3 -> |morale| 5 "
        "gives 3 - 1 = 2", 2)(lambda: fc.gain(run(hero(), ("edit_rules", {"constants": {"comfort.fight_cap": 3}})), 5))

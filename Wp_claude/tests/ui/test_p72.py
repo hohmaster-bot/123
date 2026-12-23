@@ -350,7 +350,7 @@ def _by_hand():
     s, w, b = hero("byhand")
     b.add.click()
     d = w.status_add
-    d.choose("catalog:flanked")
+    d.choose("catalog:entangled")
     default = d.end.currentText()
     d.ok.click()
     settle()

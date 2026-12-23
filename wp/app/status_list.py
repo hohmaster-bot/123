@@ -16,12 +16,14 @@ from wp.app import effect_text as et
 from wp.app import status_end as se
 from wp.app import status_window as sw
 from wp.model import container_view as cv
+from wp.model import formula_vars as fv
 from wp.model import status_kinds as sk
 
 ALL, OWN, BASIC = "all", sk.OWN, sk.BASIC
 STATUS, INJURY, ITEM = cv.STATUS, cv.INJURY, cv.ITEM
 PAIN, STATE, ENTRY = "pain", "state", "entry"      # Item.what beside the kinds of the container entries
 NL = "\n"
+CAN_BE_FLANKED = "can_be_flanked"
 
 
 class Item(NamedTuple):
@@ -122,6 +124,8 @@ def effect_lines(tr, ch, effects, source):
     out = []
     for e in effects:
         when = e.situational or (e.condition.partition(":")[2] if e.condition.startswith("manual:") else e.condition)
+        if e.condition == CAN_BE_FLANKED:            # package 81 A3: said in words, and only when it does not hold
+            when = "" if fv.condition(ch, e.condition) else tr("statuses.tip.cannot_be_flanked")
         out.append("%s%s \u2014 %s" % (et.effect(tr, ch, e), " [%s]" % when if when else "", source))
     return out
 

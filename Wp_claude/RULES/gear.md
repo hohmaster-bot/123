@@ -2,6 +2,8 @@
 
 The tabs of the items, the place of an item, charges, money and food: items_tabs.md [OWNER, package 69].
 
+[OWNER 2026-12-23] Words on screen (the glossary of package 60): item HP = «ХП» (en HP), hardness = «Прочность» (en hardness). Ids and field names in files keep their old English names (`durability` = hardness, `hp`).
+
 ## Doll [OWNER]
 - Doll = worn or ready items. Two hands: items in hands needing > 2 hands total cannot be equipped. Rest of doll is worn.
 - Hands [OWNER]: there is no separate shield slot. The two hands are one shared slot for everything that needs hands:

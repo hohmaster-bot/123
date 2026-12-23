@@ -9,6 +9,8 @@ shields(ch): every held shield with its hand (model/hands.py) and its shield val
 parry_by_cell(ch): the parry layer per cell = the unscoped parry + parry effects scoped to that cell (typed stacking).
 cells(ch): {cell: variants...}; display(app): the display hints (app settings: primary, secondary, slash list).
 """
+from dataclasses import replace
+
 from wp.core import ac as acm
 from wp.core import ac_zones as acz
 from wp.core import bonuses as bo
@@ -31,7 +33,7 @@ def _changes(ch, target):
     add, remove = set(), set()
     ctx = dv.context(ch)
     for _, e in blk.active_effects(ch):
-        if e.target == target and e.cells:
+        if e.target == target and e.cells and e.applies(ctx):     # package 81 A3: a condition switches the cells
             (remove if e.resolve(ctx) < 0 else add).update(str(c) for c in e.cells)
     return add, remove
 
@@ -117,8 +119,35 @@ def modes(ch, the_cells=None):
     mc = mode_cells(ch)
     for mode in (acm.FRONT, acm.FLANK, acm.FLAT_FOOTED):
         out[mode] = the_cells[mc[mode]]["full"]
+    # package 81 A3: flanked = the dodge is lost (the side cell itself keeps it: a cell is a direction, not a state)
+    if blk.cannot_be_flanked(ch):
+        out[acm.FLANK] = out[acm.FRONT]
+    else:
+        out[acm.FLANK] = _flanked(ch, mc[acm.FLANK])
     if the_cells[mc[acm.PARRY]]["parry"] is not None:
         out[acm.PARRY] = the_cells[mc[acm.PARRY]]["parry"]
+    return out
+
+
+def _flanked(ch, cell):
+    inp = dv.ac_input(ch)
+    r = rules(ch)
+    r = replace(r, dex_loss_cells=r.dex_loss_cells | {cell})
+    return acz.cell_variants(inp, cell, shields(ch), r, parry_by_cell(ch, inp.parry))["full"]
+
+
+def ladders(ch):
+    """{cell: (parts of the melee number, parts with parry or None)} for the hover of the sides (package 81 B): the same
+    flags as the cell variants (ac_zones.cell_variants), parry per cell."""
+    inp = dv.ac_input(ch)
+    r, held = rules(ch), shields(ch)
+    parry = parry_by_cell(ch, inp.parry) or {}
+    out = {}
+    for c in acz.CELLS:
+        cinp = replace(inp, shield=acz.shield_value(c, held, r), parry=parry.get(c, inp.parry))
+        kw = dict(use_shield=acz._shield_on(cinp, c, held, r), lose_dex=c in r.dex_loss_cells, cell=c)
+        out[c] = (acm.layer_parts(cinp, **kw),
+                  acm.layer_parts(cinp, use_parry=True, **kw) if c in r.parry_cells else None)
     return out
 
 
