@@ -65,11 +65,10 @@ def ladder(ac_parts):
 def hover_ranges(ac_parts):
     """The ladder as the hover of a side shows it (package 81 B): first the rolls of the vulnerability (<= AC - 10),
     then the ladder. The miss range starts above them; once they reach the layers (a high AC) every other range keeps its
-    full length and only overlaps. No vulnerability line where no roll of 1 or more is that low."""
+    full length and only overlaps. The vulnerability line is always there, also at 0 and below (package 83 A1: an enemy
+    with a fourth attack rolls low totals)."""
     top = ac_total(ac_parts) - MARGIN
     out = list(ladder(ac_parts))
-    if top < 1:
-        return tuple(out)
     miss = out[0]
     if top < miss.hi:
         out[0] = Range(miss.layer, top + 1, miss.hi)

@@ -63,7 +63,8 @@ def block(*rows):
 AC15 = block((UPTO % 5, VUL), ("6\u20139", MISS), ("10\u201312", DODGE), ("13\u201314", SHLD), ("15", EXACT),
              (FROM % 16, HIT))
 AC13 = block((UPTO % 3, VUL), ("4\u20139", MISS), ("10\u201312", DODGE), ("13", EXACT), (FROM % 14, HIT))
-AC10 = block((UPTO % 9, MISS), ("10", EXACT), (FROM % 11, HIT))
+# package 83 A1: the vulnerability line is there at 0 and below too
+AC10 = block((UPTO % 0, VUL), ("1\u20139", MISS), ("10", EXACT), (FROM % 11, HIT))
 
 
 # ---------------------------------------------------------------- the lines themselves (core)
@@ -71,6 +72,12 @@ def parts(**kw):
     return acm.parts(acm.AcInput(**kw), acm.FRONT)
 
 
+S.case("ac-8", "package 83 A1: AC 8, the vulnerability line below 0",
+       block(("\u0434\u043e \u22122", VUL), ("\u22121\u20137", MISS), ("8", EXACT), (FROM % 9, HIT)))(
+    lambda: lt.side(tr, parts(dex_mod=-2)))
+S.case("ac-5", "package 83 A1: AC 5",
+       block(("\u0434\u043e \u22125", VUL), ("\u22124\u20134", MISS), ("5", EXACT), (FROM % 6, HIT)))(
+    lambda: lt.side(tr, parts(dex_mod=-5)))
 S.case("example", "package 81 B: AC 15 with dodge 3 and shield 2", AC15)(
     lambda: lt.side(tr, parts(dex_mod=3, shield=2)))
 S.case("ac-24", "AC 24 (dodge 3, shield 2, armor 9): the vulnerability line overlaps, every other range keeps its length",

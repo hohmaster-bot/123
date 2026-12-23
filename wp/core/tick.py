@@ -45,6 +45,7 @@ class TickState:
     overload_enabled: bool = True      # rule switch: False -> the overload never blocks regen (package 14 G)
     fast_healing: int = 0              # package 55: effect target fast_healing (HP per tick)
     regeneration: int = 0              # package 55: effect target regeneration (HP per tick)
+    damage_taken: int = 0              # package 83 A4: joins every status that deals damage, once each
 
 
 @dataclass(frozen=True)
@@ -81,8 +82,8 @@ def zero_initiative(state, reductions=None):
     rolled = {i: dc.roll(ef.tick_dice(s)) for i, s in enumerate(acting) if s.per_tick_dice}
     for i, s in enumerate(acting):
         amount = max(0, -ef.tick_hp(s)) + (rolled[i].total if i in rolled else 0)
-        if amount > 0:
-            items.append(("dot", amount, s))
+        if amount > 0:                     # "damage taken": once per status, before resistance and DR (not the loss)
+            items.append(("dot", amount + max(0, state.damage_taken), s))
     loss = hp_loss_per_tick(state.negative_state, state.traits)
     heal = heal_total(acting, state)
     after = _heals_after(v0, items, loss, heal, reductions)

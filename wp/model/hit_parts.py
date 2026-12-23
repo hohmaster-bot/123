@@ -8,7 +8,8 @@ parse(rows) -> (Row, ...) or HitError.
 reduced(ch, rows, skip, given) -> (RowResult, ...): each row gets ONE flat reduction, the biggest of DR (a physical type
     among its types; an entry that names the type as its bypass does not count, Q504) and the resistance to each of its types (defense_view.best_flat), and the signed percent of its
     types (the larger absolute value, like several sources of one type). A row without a type has no reduction (Q504).
-    Package 81: the effect "damage_taken" joins the largest HP row of the hit, once, before the flat reduction.
+    The effect "damage_taken" (packages 81, 83 A4) joins the amount of ONE row before every reduction: the first row
+    with damage that goes to HP, or the first stat row when the hit has no such row.
 relevant(ch, rows) -> the reduction keys that could work for these rows (what the gear button offers).
 balance_extra(rows) -> the balance the stat rows take: 2 x damage, 3 x drain (RULES/stats.md); "other" takes none (Q505).
 """
@@ -52,7 +53,7 @@ class RowResult:
     percent_key: str = ""              # "percent:<type>" when a percent modifier worked
     percent: int = 0
     dr: Tuple = ()                     # package 74: ((value, bypass text, fate, type), ...) of the DR entries (dr_fates)
-    added: int = 0                     # package 81: "damage taken" joined this row (before the flat reduction)
+    added: int = 0                     # package 81: "damage taken" joined this row (before every reduction, pkg 83)
 
 
 def stat_tag(stat, kind=DAMAGE):
@@ -97,27 +98,27 @@ def _plain(row, given):
     return max([0] + [int(given.percent.get(t, 0)) for t in row.types])
 
 
-def _added(ch, rows, given):
-    """(index of the row, number) of the "damage taken" of this hit: the largest part that goes to HP (after its
-    percent reduction; the first of equals); no HP part with damage = nothing."""
+def _added(ch, rows):
+    """(index of the row, number) of the "damage taken" of this hit: the first row with damage that goes to HP; a hit
+    on stats only: the first stat row with damage; else nothing."""
     number = max(0, stg.value(ch, stg.DAMAGE_TAKEN))
-    hp_rows = [(dm.apply_percent(r.amount, _plain(r, given)), -i) for i, r in enumerate(rows) if not r.stat and r.amount]
-    if not number or not hp_rows:
+    main = [i for i, r in enumerate(rows) if not r.stat and r.amount] or [i for i, r in enumerate(rows) if r.amount]
+    if not number or not main:
         return -1, 0
-    return -max(hp_rows)[1], number
+    return main[0], number
 
 
 def reduced(ch, rows, skip=(), given=None):
     given = given or dm.Reductions()
     out = []
-    at, number = _added(ch, rows, given)
+    at, number = _added(ch, rows)
     for i, row in enumerate(rows):
         extra = number if i == at else 0
         key, value = dfv.best_flat(ch, row.types, skip, given)
         pkey, pct = _percent(ch, row.types, skip, given)
         one = dm.Reductions(percent={"": _plain(row, given)},
                             flat={"": value}, modifier={"": pct}, order=tuple(ch.rules_settings.damage_order))
-        out.append(RowResult(row, dm.reduce_part(dm.DamagePart(row.amount, ""), one, extra), key, value, pkey, pct,
+        out.append(RowResult(row, dm.reduce_part(dm.DamagePart(row.amount + extra, ""), one), key, value, pkey, pct,
                              dfv.dr_fates(ch, row.types, skip, key), extra))
     return tuple(out)
 

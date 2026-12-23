@@ -16,6 +16,7 @@
   {"selector": "QWidget", "declarations": [["background-color", "{background}"], ["color", "{text}"], ["font-family", "\"{font_family}\""], ["font-size", "{font_body}px"]]},
   {"selector": "QFrame#panel", "declarations": [["background-color", "{surface}"], ["border", "{border_width}px solid {border}"], ["border-radius", "{radius}px"]]},
   {"selector": "QLabel#muted", "declarations": [["color", "{muted}"], ["font-size", "{font_caption}px"]]},
+  {"selector": "QLabel#ac_modes", "declarations": [["color", "{muted}"], ["font-size", "{font_label}px"], ["font-weight", "600"]]},
   {"selector": "QLabel#title", "declarations": [["font-size", "{font_number}px"], ["font-weight", "600"]]},
   {"selector": "QProgressBar#hp::chunk", "declarations": [["background-color", "{hp}"]]},
   {"selector": "QProgressBar#balance::chunk", "declarations": [["background-color", "{balance}"]]},

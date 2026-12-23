@@ -363,7 +363,8 @@ of the status. Where RULES differ from PF1e, RULES win:
 - A status whose formulas read "stacks" (cumulative, package 37) takes the same number from the row, and nothing is
   multiplied a second time. A spell cast again still only renews the rounds.
 - Base status «Уязвимость» (module classic, «Базовые», debuff; until the combat ends, never by rounds): per stack
-  damage taken +2 (defense.md) and the MAXIMUM of reactions -1 (never below 0). In combat its menu has «Снять одну
+  damage taken +2 (defense.md: every hit and every status that deals damage by rounds, package 83) and the MAXIMUM of
+  reactions -1 (never below 0). In combat its menu has «Снять одну
   (1 действие)»: 1 action (constant effect.status_shed_actions) takes one stack off, at one the status ends.
 - Tests: two stacks, a hit of 1 -> 5 HP and 5 balance; DR 3: 1 + 4 = 5 -> 2; +1 x3 = +3; morale +1 x3 and +2 x1 -> 3;
   "1d4" x3, all fours -> 12; stacks 10 refused.

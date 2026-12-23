@@ -77,12 +77,18 @@ For every part of a hit (each damage type on its own), in this order:
 (The owner's list in package 22 named "percent modifier -> flat -> absorbers -> temp HP"; the code does a, b, c as
 above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, closed in package 24, ARCH/decision_log.md.)
 
-## Damage taken [OWNER 2026-12-23, package 81]
-- Effect target damage_taken («Урон по вам +»): a flat number, never negative (less damage is DR). Once per HIT («Получить
-  урон»), not per part; not for damage by rounds; not for damage to the balance alone.
-- It joins the LARGEST part of the hit that goes to HP (after its percent; the first of equals), right before the flat
-  reduction (step b), so DR takes from the sum; the signed percent of step c applies to it too (immune stays immune).
-  A hit with no HP part (stat damage only) gets nothing. The damage window shows its own line «уязвимость +N».
+## Damage taken [OWNER 2026-12-23, packages 81 and 83 (Q535 CHANGED)]
+- Effect target damage_taken («Урон по вам +»): a flat number, never negative (less damage is DR). It goes BEFORE the
+  resistances (percent) and BEFORE DR: it joins the number of the row before every step.
+- Once per HIT («Получить урон»), to the MAIN damage = the first row of the hit that takes HP and has damage. A hit
+  whose only damage is damage / drain of a characteristic: once to the first such row. Damage to the balance alone:
+  nothing. The damage window shows its own line «уязвимость +N».
+- Damage by rounds of a status (bleeding, burning, poison ...): once for each status that deals damage in this tick,
+  before resistance and DR where they apply; not multiplied by the stacks of that status. The HP loss of «при смерти» /
+  «без сознания» is no damage: nothing is added. Healing: nothing.
+- Tests: +6 (three vulnerabilities), hit 5 slashing, DR 3 -> 8. Hit 4 slashing + 9 fire, +6: the slashing row takes it.
+  Bleeding 2 -> 8; bleeding 2 x3 stacks -> 12; two statuses 2 and 1 -> 8 + 7. Dying -2 -> 2. A hit of 2 damage to Str
+  with +2 -> 4.
 
 ## Damage order and percent modifiers [OWNER, package 17]
 - Effect target "percent:<damage type>": a SIGNED percent: -100 = immunity, -50 = half, +50 = takes 50% more. One value

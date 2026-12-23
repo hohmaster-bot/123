@@ -101,7 +101,7 @@ class GridBlock(Block):
         self.head.addWidget(self.title)
         self.box.addLayout(self.head)
         self.modes = QLabel()
-        self.modes.setObjectName("muted")
+        self.modes.setObjectName("ac_modes")      # package 83 A2: larger than a note, the same row
         self.modes.hide()
         self.head.addWidget(self.modes)
         self.switch, self.switch_names = {}, ()

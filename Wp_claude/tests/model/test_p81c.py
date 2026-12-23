@@ -2,7 +2,8 @@
 reactions counted by the spent ones. Numbers by hand from the package and RULES (buffs.md "Stacks", defense.md,
 combat.md "Reactions").
   C1 a status hangs 1-9 times: every amount counts N times inside its own source; bonuses of one type still do not add.
-  C2 "damage taken": once per hit, to the largest part, before DR; not for damage by rounds.
+  C2 "damage taken" (package 83 A4): once per hit, to the first HP row with damage, before every reduction; once for
+     every status that deals damage by rounds.
   C3 Vulnerability: +2 damage taken and -1 reaction per stack; in combat 1 action takes one off.
 Run: python Wp_claude/tests/model/test_p81c.py"""
 import os
@@ -21,13 +22,16 @@ from wp.catalog import store as cs  # noqa: E402
 from wp.commands import CommandError, dispatch  # noqa: E402
 from wp.commands import reaction_cmds as rc  # noqa: E402
 from wp.core import dice as dc  # noqa: E402
+from wp.core.damage import Reductions  # noqa: E402
 from wp.core import effects as ef  # noqa: E402
 from wp.core.effects import Effect, Status  # noqa: E402
 from wp.i18n import i18n  # noqa: E402
 from wp.model import derived_view as dv  # noqa: E402
 from wp.model import effect_form  # noqa: E402
+from wp.model import hit_parts as hp  # noqa: E402
 from wp.model.character import Character  # noqa: E402
 from wp.storage import character_io  # noqa: E402
+from dataclasses import replace  # noqa: E402
 
 S = Suite("test_p81c")
 TMP = tempfile.mkdtemp(prefix="wp_p81c_")
@@ -56,7 +60,6 @@ def hero(**kw):
 
 
 def full(ch):
-    from dataclasses import replace
     return replace(ch, hp_current=dv.hp_max(ch))
 
 
@@ -228,7 +231,56 @@ def _bleed():
     return ch.hp_current - dispatch(ch, "tick").state.hp_current
 
 
-S.case("hit-bleed", "C2: damage by rounds gets nothing", 2)(_bleed)
+S.case("hit-bleed", "package 83 A4: bleeding 2 and three vulnerabilities (+6): 8", 8)(_bleed)
+
+
+def _bleeds(stacks_of, plus=3):
+    ch = hero(balance_current=40)
+    for i, (hp, n) in enumerate(stacks_of):
+        ch, _ = put(ch, Status("Bleed%d" % i, per_tick_hp=-hp, duration=ef.END_OF_COMBAT), n)
+    ch, _ = put(ch, vul(), plus)
+    ch = full(ch)
+    return ch.hp_current - dispatch(ch, "tick").state.hp_current
+
+
+S.case("bleed-stacks", "package 83 A4: bleeding 2 with 3 stacks and +6: 6 + 6 = 12", 12)(lambda: _bleeds(((2, 3),)))
+S.case("bleed-two", "package 83 A4: two statuses 2 and 1 and +6: 8 + 7", 15)(lambda: _bleeds(((2, 0), (1, 0))))
+
+
+def _dying():
+    ch, _ = put(hero(balance_current=40), vul(), 3)
+    ch = replace(ch, hp_current=-1, negative_state="dying")
+    return ch.hp_current - dispatch(ch, "tick").state.hp_current
+
+
+S.case("dying-nothing", "package 83 A4: the HP loss of dying is no damage: 2", 2)(_dying)
+
+
+def _first_row():
+    ch, _ = put(hero(), vul(), 3)
+    got = hp.reduced(ch, hp.parse(((4, "slashing"), (9, "fire"))))
+    return got[0].added, got[1].added, got[0].after, got[1].after
+
+
+S.case("first-row", "package 83 A4: 4 slashing + 9 fire, +6: the slashing row takes it", (6, 0, 10, 9))(_first_row)
+
+
+def _percent_after():
+    ch, _ = put(hero(), vul(), 3)
+    r = dispatch(full(ch), "take_damage", amount=5, dtype="fire", reductions=Reductions(percent={"fire": 50}))
+    return r.info["report"].after_reduction
+
+
+S.case("before-percent", "package 83 A4: (5 + 6) halved = 6, rounded up", 6)(_percent_after)
+
+
+def _stat():
+    ch, _ = put(hero(balance_current=40), vul())
+    r = dispatch(full(ch), "take_hit", rows=((2, "str:damage"),))
+    return r.state.abilities["str"].damage, r.info["report"].balance_loss
+
+
+S.case("stat-only", "package 83 A4: 2 damage to Str with +2: 4 (balance 2 x 4)", (4, 8))(_stat)
 
 
 def _balance_only():

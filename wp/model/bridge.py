@@ -155,7 +155,8 @@ def to_tick(ch):
                      pools={p.pid: pv.current(ch, p) for p in ch.pools},
                      heal_blocked=blk.restore_blocked(ch, "hp"), hp_regen=ch.rules_settings.hp_regen_per_tick,
                      overload_enabled=ch.rules_settings.overload_enabled,
-                     fast_healing=stg.value(ch, "fast_healing"), regeneration=stg.value(ch, "regeneration"))
+                     fast_healing=stg.value(ch, "fast_healing"), regeneration=stg.value(ch, "regeneration"),
+                     damage_taken=stg.value(ch, stg.DAMAGE_TAKEN))
 
 
 def from_tick(ch, t):

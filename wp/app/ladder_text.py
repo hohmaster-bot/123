@@ -3,6 +3,7 @@ roll total against this side, one line each, low to high, short names only. Qt-f
 """
 from wp.core import ac as acm
 from wp.core import ac_layers as acl
+from wp.i18n import numbers as num
 
 NL = "\n"
 ARMOR, PARRY = "armor", "parry"
@@ -14,10 +15,10 @@ def _layer(parts, name):
 
 def _range(tr, lo, hi):
     if lo is None:
-        return tr("ladder.upto", n=hi)
+        return tr("ladder.upto", n=num.plain(hi))
     if hi is None:
-        return tr("ladder.from", n=lo)
-    return str(lo) if lo == hi else "%d\u2013%d" % (lo, hi)
+        return tr("ladder.from", n=num.plain(lo))
+    return num.plain(lo) if lo == hi else "%s\u2013%s" % (num.plain(lo), num.plain(hi))
 
 
 def lines(tr, parts, parried=False):

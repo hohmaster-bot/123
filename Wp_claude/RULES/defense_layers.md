@@ -59,7 +59,9 @@ hover lines, the ranges of the ENEMY's attack roll total against THIS side, one 
 - every layer that is not zero, by its short name (уклонение, щит, доспех, парирование, природная броня, удача ...);
 - roll == AC: «ровно: решает ведущий»; above: «попал».
 AC above 20: the vulnerability line overlaps the first layers; it stays its own first line and every other range keeps
-its full length. No roll of 1 or more that low (AC 10 or less): no vulnerability line (Q532).
+its full length. The line is ALWAYS there, also at 0 and below [OWNER 2026-12-23, package 83, Q532: an enemy with a
+fourth attack rolls low totals]: AC 10 «до 0 уязвимость у врага / 1–9 мимо / 10 ровно / 11 и больше попал», AC 8
+«до −2 ...», AC 5 «до −5 ...».
 A side with a second number (parry instead of armor) shows that list too, under a thin line «парирование».
 The flat-footed and touch numbers of the title line have their lists on its hover.
 Examples: AC 15 (dodge 3, shield 2): «до 5 уязвимость у врага / 6–9 мимо / 10–12 уклонение / 13–14 щит / 15 ровно /
