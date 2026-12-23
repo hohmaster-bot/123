@@ -48,7 +48,7 @@ ENTRIES = [
     dict(id="p80-only-add", file="wp/storage/character_io.py", old="    SpellStatus,\n", new="", suites=PC,
          rule="0b.1: nothing that was saved by the release disappears"),
     # ------------------------------------------------------------ A: where the data is, the log
-    dict(id="p80-data-beside", file="wp/app/paths.py", old="        return os.path.join(program_dir(), INSTALLED)",
+    dict(id="p80-data-beside", file="wp/app/paths.py", old="        return long_form(os.path.join(program_dir(), INSTALLED))",
          new="        return home_data(name, home)", suites=PD, rule="A: the built program keeps its data beside the exe"),
     dict(id="p80-old-once", file="wp/app/paths.py", old="    if os.path.exists(os.path.join(base, ANSWER)) or",
          new="    if", suites=PD, rule="A: the question about the earlier data is asked once"),

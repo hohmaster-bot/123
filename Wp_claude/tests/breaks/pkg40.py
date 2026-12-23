@@ -102,7 +102,7 @@ M5 = ("model/test_pkg40e.py",)
 ST = "wp/catalog/store.py"
 ENTRIES += [
     # ------------------------------------------------------------ P5 player catalog files (decision 6)
-    dict(id="p40-files-load", file=ST, old="    extras = tuple(_labelled(load(x)) for x in extra_paths(folder, kind))",
+    dict(id="p40-files-load", file=ST, old="    extras = tuple(_labelled(_load_own(x, kind)) for x in extra_paths(folder, kind))",
          new="    extras = ()", suites=M5 + UI3, rule="decision 6: every user file of a kind is loaded"),
     dict(id="p40-files-label", file=ST, old="            sources[e[\"id\"]] = part.label_id()",
          new="            sources[e[\"id\"]] = main.label_id()", suites=M5,

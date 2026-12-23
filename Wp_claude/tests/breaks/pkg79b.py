@@ -19,8 +19,7 @@ ENTRIES = [
          rule="A2: the stat to hit on the weapon card"),
     dict(id="p79b-card-damage", file=AKD, old="        own_stat = item.damage_stat or None\n", new="        pass\n",
          suites=PA, rule="A2: the damage stat on the weapon card"),
-    dict(id="p79b-default-group", file=CR, old="    for k, v in VIEWS[view].get(\"default\", {}).items():",
-         new="    for k, v in ():", suites=PA, rule="A4: an own weapon without a group still has its attack"),
+    # p79b-default-group: package 80 gives the group at "take" and at saving too (p80-simple-group guards it)
     dict(id="p79b-use-button", file=TC, old="    return usage, (ClassActive(\"use\", name, \"\", spend),)",
          new="    return usage, ()", suites=PA, rule="A1: an own ability spends what its form says"),
     dict(id="p79b-short", file=AC, old="        if have is None or have < n:", new="        if have is None:",

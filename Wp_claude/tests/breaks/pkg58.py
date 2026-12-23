@@ -113,7 +113,7 @@ ENTRIES = [
          old="        vals[0] = _feat_name(session, vals[0])\n    elif", new="        pass\n    elif",
          suites=U, rule="GP69: the locked reason names the ability, not its id"),
     dict(id="p58-train-module", file="wp/ui/tab_training.py",
-         old='ui_data.module_name(module) if module not in ("", None, "core") else ""', new="module",
+         old='ui_data.module_name(module) if module not in NO_MODULE else tr("tabs_page.module.core")', new="module",
          suites=U, rule="GP69: the module column shows the module name"),
     dict(id="p58-train-name", file="wp/commands/catalog_training_cmds.py",
          old='values=(e.get("name") or e["id"],))', new='values=(e["id"],))',
