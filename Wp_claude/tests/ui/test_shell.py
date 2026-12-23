@@ -82,10 +82,10 @@ def _regions():
 
 S.case("s-columns", "package 70 E (UI/WIREFRAMES.md): the header holds the character and the experience; the resources on the left, "
        "the tabs on top of the right column, the AC (and the parameters) between them; the actions: under the tabs at 1366, in "
-       "the middle at 1024 and 1920; the AC and the parameters share one place at 1024; package 74: the quick panel is the last one of the centre column; the demo has nothing to remind and no favourites: no such blocks",
+       "the middle at 1024 and 1920; the AC and the parameters share one place at 1024; package 74: the quick panel is the last one of the centre column; package 80: below 1920 the attacks are under the statuses; the demo has nothing to remind and no favourites: no such blocks",
        (["experience_strip", "identity"],
         [(("resources",), ("ac", "statuses", "actions"), ("tabs", "quick")),
-         (("resources",), ("ac", "params", "statuses", "quick"), ("tabs", "actions")),
+         (("resources",), ("ac", "params", "statuses", "attacks", "quick"), ("tabs", "actions")),
          (("resources",), ("ac", "params", "statuses", "actions", "quick"), ("tabs",))]))(_regions)
 
 

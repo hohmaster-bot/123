@@ -35,8 +35,8 @@ def cells(s, *held):
     s.settings("profile_set", mode="classic", pid=s.profile("classic")["id"], quick_layout=list(held))
 
 
-@S.case("table", "one table: four actions of the modes, the three pages, the eight cells of the panel, the three shipped menus, the "
-        "full window; each has a key or \"none\" and the three buttons", (4 + 3 + 8 + 3 + 1, "Ctrl+Alt+H", 3, True))
+@S.case("table", "one table: four actions of the modes, the four pages, the eight cells of the panel, the three shipped menus, the "
+        "full window; each has a key or \"none\" and the three buttons", (4 + 4 + 8 + 3 + 1, "Ctrl+Alt+H", 3, True))
 def _():
     s, w, m = lite("table")
     box = table(m)

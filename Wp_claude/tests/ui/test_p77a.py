@@ -1,6 +1,7 @@
 """Package 77, part 0: a natural attack is set up like a weapon attack through the window: the stat and the factor of the damage in
 the form of its source; the same fields of a weapon attack in the records dialog (RULES/combat.md "Natural attacks", "Attack kinds")."""
 import os
+import re
 import shutil
 import sys
 
@@ -42,7 +43,7 @@ def _():
     words = [t.table.horizontalHeaderItem(c).text() for c in range(t.table.columnCount())]
     words += [t.table.cellWidget(0, c).itemText(i) for c in range(t.table.columnCount()) if t.table.cellWidget(0, c)
               for i in range(t.table.cellWidget(0, c).count())]
-    latin = [x for x in words if x.isascii() and x.strip(" -")]
+    latin = [x for x in words if x.isascii() and x.strip(" -") and not re.fullmatch(r"x?\d+(-\d+)?", x)]
     ok = d.save()
     kit.settle()
     lst = w.blocks["combat"].attack_list

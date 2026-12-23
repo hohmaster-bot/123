@@ -83,4 +83,6 @@ ENTRIES = [
          suites=("ui/test_p80a.py",), rule="E: a new thing: the cursor is in the name"),
     dict(id="p80-delete-open", file="wp/ui/header_block.py", old="self.session is None or self.session.character is None:\n            return", new="self.session is None:\n            return",
          suites=("ui/test_p80a.py",), rule="E: deleting the open character does not break the window"),
+    dict(id="p80-kept-cell", file="wp/app/form_tables.py", old="if c.kind in (fm.ENUM, fm.REF) and cell in stored[c.key]:",
+         new="if False:", suites=("ui/test_p73b.py",), rule="0.1: an own weapon with a group out of the list is still saved"),
 ]

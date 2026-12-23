@@ -183,6 +183,19 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/app/paths.py": {
+      "LONG": "signs: a longer folder path gets the long form of Windows (files, not a rule; package 80)"
+    },
+    "wp/app/report_log.py": {
+      "KEEP": "newest log files kept (files, not a rule; package 80)",
+      "LINES": "journal lines in the log (files, not a rule; package 80)"
+    },
+    "wp/app/upkeep.py": {
+      "KEEP": "backup folders kept (files, not a rule; package 80)"
+    },
+    "wp/ui/form_picks.py": {
+      "COLUMNS": "damage types in one row of ticks (UI, not a rule; package 80)"
+    },
     "wp/ui/radial_window.py": {
       "MOVED": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
       "PIC": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
@@ -562,6 +575,33 @@
     }
   },
   "inline": {
+    "wp/app/selftest_data.py": {
+      "5": "a count of the self check of the build (files, not a rule; package 80)",
+      "8": "a count of the self check of the build (files, not a rule; package 80)"
+    },
+    "wp/app/report_log.py": {
+      "3": "a shorter name is not looked for in the text (files, not a rule; package 80)",
+      "60": "the width of the line between two sessions (files, not a rule; package 80)"
+    },
+    "wp/commands/combat_cmds.py": {
+      "2": "the third of what a cast spent (an index, not a rule; package 80)"
+    },
+    "wp/ui/app.py": {
+      "100": "percent of the screen scale (files, not a rule; package 80)"
+    },
+    "wp/ui/selftest.py": {
+      "3": "a size or a count of the self check of the build (UI, not a rule; package 80)",
+      "5": "a size or a count of the self check of the build (UI, not a rule; package 80)",
+      "8": "a size or a count of the self check of the build (UI, not a rule; package 80)",
+      "10": "a size or a count of the self check of the build (UI, not a rule; package 80)",
+      "20": "a size or a count of the self check of the build (UI, not a rule; package 80)",
+      "50": "a size or a count of the self check of the build (UI, not a rule; package 80)",
+      "200": "a size or a count of the self check of the build (UI, not a rule; package 80)",
+      "400": "a size or a count of the self check of the build (UI, not a rule; package 80)",
+      "600": "a size or a count of the self check of the build (UI, not a rule; package 80)",
+      "768": "a size or a count of the self check of the build (UI, not a rule; package 80)",
+      "1366": "a size or a count of the self check of the build (UI, not a rule; package 80)"
+    },
     "wp/ui/tab_training.py": {
       "2": "an index or a size of the screen (UI, not a rule; package 79)",
       "3": "an index or a size of the screen (UI, not a rule; package 79)"

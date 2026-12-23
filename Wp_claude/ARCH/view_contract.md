@@ -76,6 +76,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
+  - `use_maneuver(mid='')` reasons: maneuver_no_attack, no_maneuver
 
 ## catalogs
 
@@ -174,6 +175,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_reaction(n=1)`
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
+  - `use_maneuver(mid='')` reasons: maneuver_no_attack, no_maneuver
 
 ## defense
 
@@ -562,6 +564,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
+  - `use_maneuver(mid='')` reasons: maneuver_no_attack, no_maneuver
 
 ## maneuvers
 
@@ -603,6 +606,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
+  - `use_maneuver(mid='')` reasons: maneuver_no_attack, no_maneuver
 
 ## notebook
 
@@ -788,6 +792,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
+  - `use_maneuver(mid='')` reasons: maneuver_no_attack, no_maneuver
 
 ## rest
 
@@ -1069,6 +1074,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `summon_from_template(entry=None)` reasons: no_entry_given
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
+  - `use_maneuver(mid='')` reasons: maneuver_no_attack, no_maneuver
 
 ## training
 

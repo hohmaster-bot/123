@@ -116,7 +116,8 @@ def differences(item):
     return itf.same(item, other)
 
 
-@S.case("shapes", "package 78 C1: every shape of item comes back the same except the state", {})
+@S.case("shapes", "package 78 C1: every shape of item comes back the same except the state (package 80: a weapon without "
+        "a group comes back as a simple one, which is what it is)", {"weapon_no_group": ("groups",)})
 def _():
     out = {}
     for name, item in shapes().items():

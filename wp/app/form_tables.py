@@ -148,11 +148,20 @@ def _new_id(rec_name, tdef, taken):
     return rid
 
 
-def _cells(field, raw, i):
+def _stored(field):
+    """{column: the texts of the stored rows}: a choice that is there already may stay, even out of the list."""
+    fm, rows = _forms(), _rows(field.value, field.table)
+    return {c.key: tuple(fm.text(c._replace(value=r if _scalar(field.table) else _get(r, c.key))) for r in rows)
+            for c in field.columns}
+
+
+def _cells(field, raw, i, stored):
     fm = _forms()
     out = {}
     for c in field.columns:
         cell = raw.get(c.key, "")
+        if c.kind in (fm.ENUM, fm.REF) and cell in stored[c.key]:
+            c = c._replace(choices=tuple(c.choices or ()) + (cell,))
         try:
             v = fm.parse(c, cell)
         except fm.FormError:
@@ -172,9 +181,9 @@ def parse_table(field, raw_rows):
     old = {_row_id(r, tdef): r for r in _rows(field.value, tdef)} if idf else {}
     by_place = _rows(field.value, tdef) if not idf else []     # package 54: rows without an id keep their place
     taken = [k for k in old if k]
-    out = []
+    out, stored = [], _stored(field)
     for i, raw in enumerate(raw_rows, 1):
-        cells = _cells(field, raw, i)
+        cells = _cells(field, raw, i, stored)
         if _scalar(tdef):
             v = cells[field.columns[0].key]
             if v not in (None, ""):

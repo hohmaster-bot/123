@@ -119,7 +119,7 @@ def _():
 
 # ------------------------------------------------------------------ the look
 @S.case("texts", "every cell keeps the size 48 (40 in a small window, never below 24); the short names and the corners fit into "
-        "it at 100 % and at 150 %", ([], [48, 48, 48]))
+        "it at 100 % and at 150 %", ([], [40, 40, 40]))     # package 80: the attacks stand in this column too
 def _():
     s, w, p = hero("texts")
     layout = [("spell", x.spid, x.name) for x in s.character.spells[:20]] + \

@@ -479,6 +479,12 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
 - Size (small/medium/large) affects attack, CMB, CMD.
   [package 10, R9] The attack roll gets the size modifier (the same number as the AC size layer).
 
+#### A maneuver that is an attack [OWNER, package 80, Q529]
+A maneuver with an attack roll counts as an attack of the round: copying it in combat uses the present penalty (in the
+number too) and moves the iteration, like a weapon attack; its actions, balance and spirit are still only shown. Tick
+"counts as an attack": on by default with weapon tags or a to-hit number, else off; the combat maneuver roll follows the
+same tick. A free attack by a maneuver is not built.
+
 #### Size and speed [OWNER, package 11 C; closes Q57, Q66]
 - The race (the character's race fields) holds the size: small | medium | large only, and the base speed in feet
   (default 20). The hand-typed size CMB field is removed (old files: dropped on read).
@@ -2389,6 +2395,7 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
   bonuses work only on the unarmed attack [OWNER, Q18].
 - Group "Basic/simple" is special: no qualification, no maneuvers or special abilities, it cannot be trained; attacks
   with these weapons take no -4 qualification penalty.
+- A weapon without any group is such a simple weapon (package 80): saved without a group, it gets Basic/simple.
 - Weapon card fields (owner's table): name, price (a plain number, package 70), damage small and medium (dice), crit (range and multiplier),
   range, weight (stored in balks, «б»), type (P/S/B), qualification (e.g. "Skilled", "Specialist 2"), finesse, hands (1H/2H),
   hardness (HD), item HP, list of groups. A value "Vary." is allowed: the field stays empty and is marked variable.
@@ -2819,6 +2826,11 @@ A spell is: name + damage (if any) + range or AoE (if any) + optional effect (bo
   занести." The class levels are kept (card "Круги по классам"); Buy / Add asks the circle (default = the catalog
   circle); the price (training.md) and the cast cost follow the chosen circle, stored on the character's spell; never
   refused by class. Tested: Fireball as circle 3 = price 110, cast 5 mana; as circle 4 = 180, 7 mana.
+
+#### Another cost [OWNER, package 80, Q527]
+A spell costs mana unless it says otherwise: its own charges, or a resource (one of the sheet or one it brings). The
+cast then spends that instead of mana: no mana, no armor surcharge, no slot; balance and concentration as usual; a
+metamagic surcharge stays in mana (assumption, open question). Not enough = refused, nothing spent.
 
 #### Spell damage [OWNER, package 54, decision 6]
 - "Урон у заклинаний как правило несколько кубов на уровень или +куб каждые 2 уровня. Надо просто иметь возможность
@@ -3463,6 +3475,7 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 #### Cancelled -> now
 | old | now |
 |---|---|
+| D1 "no migrations, ever" | files of a released version open in every later one: only add, upgrades in one place (ARCH/compat.md) |
 | one level below the required mastery: -2 | not qualified = -4 and no free attacks; nothing in between (weapons.md) |
 | catalog: weapon groups are not taken (greyed), "no weapon group mechanics" | weapon groups can be added and trained (weapons.md "Training any group"); classes: classes.md |
 | a free hand gives +1 parry (owner_docs/combat_inventory.txt) | no bonus; parrying with a hand or anything = «Урон в баланс» (combat.md "Empty-hand parry") |

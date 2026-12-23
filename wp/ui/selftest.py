@@ -15,7 +15,7 @@ import sys
 import traceback
 
 from wp import version
-from wp.app import paths
+from wp.app import paths, selftest_data
 from wp.ui.shell_data import SHELL
 
 WP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -89,27 +89,7 @@ def data_files(run):
 @check
 def catalogs(run):
     """every shipped catalog holds as many entries as its files"""
-    from wp.catalog import store as cs
-    counts, names = {}, sorted(os.listdir(cs.SHIPPED_DIR))
-    for name in names:
-        path = os.path.join(cs.SHIPPED_DIR, name)
-        parts = [path] if os.path.isfile(path) else [os.path.join(path, x) for x in sorted(os.listdir(path))]
-        raw, kind = 0, name[:-5] if name.endswith(".json") else name
-        for part in parts:
-            if not part.endswith(".json"):
-                continue
-            with io.open(part, encoding="utf-8") as f:
-                data = json.load(f)
-            if not isinstance(data, dict) or data.get("kind") != kind:
-                raw = None                     # not a catalog (a table of the engine)
-                break
-            raw += len(data.get("entries", ()))
-        if raw is None:
-            continue
-        loaded = len(cs.load_shipped(kind).entries)
-        assert loaded == raw, "%s: %d loaded, %d in the files" % (kind, loaded, raw)
-        counts[kind] = loaded
-    assert len(counts) >= 8, "only %s" % sorted(counts)
+    counts = selftest_data.catalog_counts()
     return " ".join("%s=%d" % x for x in sorted(counts.items()))
 
 
@@ -157,10 +137,8 @@ def _sword(session):
 @check
 def change_save_load_undo(run):
     """a character is changed, saved, loaded; undo works"""
-    from wp.model.character import Item
     s = run.session
-    sword = Item("st_sword", "Selftest sword", kind="weapon", hands=1, groups=("basic_simple",), in_hands=True,
-                 hand="right", damage_medium="1d6")
+    sword = selftest_data.sword()
     r = s.dispatch("add_entry", collection="items", record=sword)
     assert r.ok, r.reason
     r = s.dispatch("set_character_name", name="Selftest hero")

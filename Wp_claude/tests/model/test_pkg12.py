@@ -56,6 +56,7 @@ def _old_cost_save():
     d = json.loads(cio.dumps(hero(statuses=(Status("Haste", sid="haste", duration=ef.TICKS, full_ticks=3, active=False),))))
     d["character"]["statuses"][0]["cost_resource"] = "spirit"
     d["character"]["statuses"][0]["cost_amount"] = 2
+    del d["app"]        # package 80: a file made before the release says no program version
     c = cio.loads(json.dumps(d))
     return (c.statuses[0].sid, run(c, ("activate_status", {"sid": "haste"})).spirit_current)
 
