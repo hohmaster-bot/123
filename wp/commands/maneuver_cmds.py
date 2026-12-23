@@ -16,7 +16,7 @@ TAG_MODES = ("any", "all")
 TAGS = ("none", "combat_only", "out_of_combat_only")
 _TUPLES = ("required_tags", "effects")
 _FIELDS = tuple(f.name for f in dataclasses.fields(Maneuver)
-                if f.name not in ("mid", "required_group", "required_level"))     # set by the group only
+                if f.name != "mid")     # package 83 C4: an own special attack of a style has its group and level
 
 
 def _check(m):
@@ -30,7 +30,7 @@ def _check(m):
         fx.validate_effects(m.effects)      # formula values are checked when added / edited (package 14 C)
     except fm.FormulaError as e:
         raise CommandError("bad effect formula in %s: %s" % (m.name, e), "bad_effect_formula", values=(m.name, e))
-    for n in ("to_hit", "damage", "cost_actions", "cost_balance", "cost_spirit"):
+    for n in ("to_hit", "damage", "cost_actions", "cost_balance", "cost_spirit", "required_level"):
         if not isinstance(getattr(m, n), int) or isinstance(getattr(m, n), bool):
             raise CommandError("%s must be a whole number" % n, "must_whole_number", values=(n,))
     return m
@@ -65,7 +65,7 @@ def _clean(fields):
 
 def _own(ch, m):
     """Package 79b: a maneuver of a weapon group / style comes and goes with it."""
-    if m.required_group:
+    if m.required_group and m.source.startswith("group:"):     # package 83 C4: the player's own one is edited
         e = next((x for x in ch.weapons if x.gid == m.required_group), None)
         name = (e.title if e is not None else "") or m.required_group
         raise CommandError("%s comes from the group %s" % (m.name, name), "from_group", values=(m.name, name))

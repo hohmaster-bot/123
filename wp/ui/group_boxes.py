@@ -1,19 +1,20 @@
 """Package 79b part B: what a weapon group / combat style brings, in the creation window (RULES/combat.md "What a combat
 STYLE can give"): the list of maneuvers with a small form for one maneuver, the list of stances. Resources are the
 ordinary table "pools". Every box gives value() -> {catalog entry field: rows}."""
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QHBoxLayout, QLabel, QLineEdit, QListWidget, QPlainTextEdit,
-                               QPushButton, QSpinBox, QVBoxLayout, QWidget)
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
+                               QListWidget, QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
 
 from wp.app import create as cr
 from wp.app import effect_editor as ee
 from wp.app import effect_text as et
+from wp.app import special_form as sf
 from wp.ui import components as cp
 from wp.ui import create_boxes as cb
+from wp.ui.dialog_size import SizedDialog
 from wp.ui.dialogs import _Base
+from wp.ui.special_fields import SpecialFields
 
-NUMBERS = ("to_hit", "damage", "cost_actions", "cost_balance", "cost_spirit", "cost_reactions")
-SIGNED = ("to_hit", "damage")
-MANY = 100000                           # the spin box range (UI, not a rule)
 TEXT_ROWS = 4                           # the height of a text field in lines (UI, not a rule)
 LIST_ROWS = 6                           # how many rows a list shows before it scrolls (UI, not a rule)
 FIRST_LEVEL = 1
@@ -65,41 +66,62 @@ class StanceForm(_Base):
         super().accept()
 
 
-class ManeuverForm(StanceForm):
-    title_key = "create.maneuver.title"
-    text_key = "description"
+class ManeuverForm(SizedDialog, QDialog):
+    """One special attack or maneuver of a style (package 83 C4): the level and the fields of a special attack. OK hands
+    the row of the catalog entry back."""
 
-    def more(self, tr):
+    def __init__(self, win, row, done, title="", group=""):
+        super().__init__(win)
+        tr = self.tr_ = win.tr
+        self.win, self.row, self.done_row = win, dict(row or {}), done
+        self.setWindowTitle(title or tr("create.maneuver.title"))
+        outer = QVBoxLayout(self)
+        area, page = QScrollArea(), QWidget()
+        area.setWidgetResizable(True)
+        area.setFrameShape(QScrollArea.NoFrame)
+        area.setWidget(page)
+        outer.addWidget(area, 1)
+        lay = QVBoxLayout(page)
+        form = QFormLayout()
+        lay.addLayout(form)
+        self.name = QLineEdit(str(self.row.get("name", "")))
+        form.addRow(tr("create.row.name"), self.name)
         self.level = QComboBox()
         self.level.addItem(tr("create.maneuver.at_once"), 0)
         for n in range(1, cr.GROUP_LEVELS + 1):
             self.level.addItem(tr("mastery.level.%d" % n), n)
         self.level.setCurrentIndex(max(0, self.level.findData(int(self.row.get("level", FIRST_LEVEL)))))
-        self.form.addRow(tr("create.maneuver.level"), self.level)
-        self.numbers = {}
-        for key in NUMBERS:
-            box = QSpinBox()
-            box.setRange(-MANY if key in SIGNED else 0, MANY)
-            box.setValue(int(self.row.get(key, 0)))
-            self.form.addRow(tr("create.maneuver." + key), box)
-            self.numbers[key] = box
-        self.attack = QCheckBox(tr("create.maneuver.counts_attack"))     # package 80: a group's maneuver has tags
-        self.attack.setChecked(self.row.get("counts_attack") is not False)
-        self.form.addRow(self.attack)
-        self.unarmed = QCheckBox(tr("create.maneuver.unarmed"))
-        self.unarmed.setChecked(bool(self.row.get("unarmed", False)))
-        self.form.addRow(self.unarmed)
+        form.addRow(tr("create.maneuver.level"), self.level)
+        data = dict(self.row)
+        data["with"] = dict(self.row.get("special") or {}).get("with_what") or ("unarmed" if self.row.get("unarmed") else "")
+        self.fields = SpecialFields(win, form, data, sf.row_choices(win.session, tr, group, self.row))
+        lay.addWidget(self.fields.more)
+        lay.addStretch(1)
+        self.message = QLabel()
+        self.message.setObjectName("message")
+        outer.addWidget(self.message)
+        box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        box.button(QDialogButtonBox.Ok).setText(tr("dialog.ok"))
+        box.button(QDialogButtonBox.Cancel).setText(tr("dialog.cancel"))
+        box.accepted.connect(self.accept)
+        box.rejected.connect(self.reject)
+        outer.addWidget(box)
+        area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        gap = lay.contentsMargins().left() + lay.contentsMargins().right()
+        area.setMinimumWidth(max(page.sizeHint().width(), self.fields.more.body.sizeHint().width() + gap)
+                             + area.verticalScrollBar().sizeHint().width())
+        self.setup_size(win, "group_row")
 
     def values(self):
-        out = super().values()
-        out.update({k: int(b.value()) for k, b in self.numbers.items()})
-        out["level"] = self.level.currentData()
-        out["unarmed"] = self.unarmed.isChecked()
-        if not self.attack.isChecked():
-            out["counts_attack"] = False
-        else:
-            out.pop("counts_attack", None)
-        return out
+        return sf.row_of(self.row, self.name.text().strip(), self.level.currentData(), self.fields.value())
+
+    def accept(self):
+        if not self.name.text().strip():
+            cp.say(self.message, self.tr_("special.form.name_needed"), cp.ERROR)
+            return
+        if self.done_row(self.values()) is False:
+            return
+        super().accept()
 
 
 class RowsBox(QWidget):
@@ -181,6 +203,7 @@ class RowsBox(QWidget):
 
 class ManeuversBox(RowsBox):
     field, form_class, add_key = "granted_maneuvers", ManeuverForm, "create.maneuver.add"
+    group = ""                             # the id of the style when it is saved already
 
     def line(self, row):
         tr = self.win.tr
@@ -188,11 +211,13 @@ class ManeuversBox(RowsBox):
         level = int(row.get("level", 0))
         if level:
             out.insert(1, tr("create.maneuver.from", level=tr("mastery.level.%d" % level)))
-        for key in NUMBERS:
-            n = int(row.get(key, 0))
-            if n:
-                out.append("%s %s" % (tr("create.maneuver." + key), "%+d" % n if key in SIGNED else n))
-        return out
+        return out + list(sf.row_words(tr, row))
+
+    def _open(self, row, done):
+        self.dialog = ManeuverForm(self.win, row, done, group=self.group)
+        if not self.win.quiet:
+            self.dialog.open()
+        return self.dialog
 
 
 class StancesBox(RowsBox):

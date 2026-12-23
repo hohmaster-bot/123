@@ -88,7 +88,7 @@ class MasteryPanel(QWidget):
                 win.refusal(bad)
                 return False
             return True
-        dlg = ManeuverForm(win, {}, done, win.tr("mastery.add_maneuver"))
+        dlg = ManeuverForm(win, {}, done, win.tr("mastery.add_maneuver"), group=wid)
         win.group_dialog = dlg
         if not win.quiet:
             dlg.open()

@@ -28,7 +28,7 @@ def style(w, name="Own style", level=5, take=True):
         form = d.boxes["@maneuvers"].add()
         form.name.setText("Lunge")
         form.level.setCurrentIndex(form.level.findData(level))
-        form.numbers["to_hit"].setValue(2)
+        form.fields.to_hit.setValue(2)
         form.accept()
         stance = d.boxes["@stances"].add()
         stance.name.setText("Guard")

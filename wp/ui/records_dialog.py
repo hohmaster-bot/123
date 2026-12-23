@@ -10,6 +10,7 @@ from wp.app import attack_rows as ar
 from wp.app import mastery_data as md
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui.special_dialog import open_special
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.dialogs import _Base
 from wp.ui.form_dialog import open_form
@@ -134,6 +135,10 @@ class RecordsDialog(SizedDialog, QDialog):
         self.reload()
         return r
 
+    def _of_group(self, mid):
+        """A maneuver a weapon group brings is changed in the group; here only the player's own parts."""
+        return any(m.mid == mid and m.source.startswith("group:") for m in self.session.character.maneuvers)
+
     def act(self, key):
         kind, tr = self.current(), self.win.tr
         if kind == "weapons":
@@ -143,8 +148,8 @@ class RecordsDialog(SizedDialog, QDialog):
                 r = self._run("add_pool", name=tr("records_dialog.new_pool"))
             elif kind == "attacks":
                 r = self._run("add_attack", **ar.new_record(self.session, self.weapon.currentData() or UNARMED))
-            else:
-                r = self._run("add_maneuver", name=tr("records_dialog.new_maneuver"))
+            else:                          # package 83 C4: the window of a special attack
+                return open_special(self.win, done=self.reload)
             if not r.ok:
                 return r
             oid = self.ids[-1]
@@ -154,6 +159,8 @@ class RecordsDialog(SizedDialog, QDialog):
         if oid is None:
             return None
         if key == "edit":
+            if kind == "maneuvers" and not self._of_group(oid):
+                return open_special(self.win, oid, done=self.reload)
             return open_form(self.win, kind, oid, title=tr("tabs_page.edit_record"))
         cmd, param = REMOVE[kind]
         return self._run(cmd, **{param: oid})

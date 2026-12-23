@@ -22,6 +22,7 @@ from wp.ui import roll_copy as rc
 from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.form_dialog import open_form
+from wp.ui.special_dialog import from_attack
 
 NL = "\n"
 AT = "@"                                  # the key of a second place of a special attack: id@record
@@ -319,7 +320,8 @@ class AttackList(QWidget):
             win, rid = self.block.win, r["id"]
             copy = rc.button(win, lambda: rc.copy_attack(win, self.block.run, rid))
             copy.setEnabled(r["available"])
-            rc.context(win, b, (("roll.copy", lambda: rc.copy_attack(win, self.block.run, rid)),))
+            rc.context(win, b, (("roll.copy", lambda: rc.copy_attack(win, self.block.run, rid)),
+                                ("special.form.new", lambda: from_attack(win, rid))))
             out = dict([("button", b), ("copy", copy)] + [(k, w) for k, w in out.items() if k != "button"])
         for w in out.values():
             line.addWidget(w)

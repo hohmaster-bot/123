@@ -449,8 +449,15 @@
       "ROW_CIRCLE": "the index of the circle in a page row (UI, not a rule)",
       "REC": "the index of the record in a page row (UI, not a rule)"
     },
+    "wp/app/special_preview.py": {
+      "SHOWN": "lines of the live preview at most (UI, not a rule; package 83)"
+    },
+    "wp/ui/special_fields.py": {
+      "MANY": "the spin box range (UI, not a rule; package 83)",
+      "TEXT_ROWS": "the height of a text box in lines (UI, not a rule; package 83)",
+      "USUAL": "the spin box value of 'as usual' (UI, not a rule; package 83)"
+    },
     "wp/ui/group_boxes.py": {
-      "MANY": "the range of the number fields of a maneuver (UI, not a rule; package 79b)",
       "TEXT_ROWS": "the height of a text field in lines (UI, not a rule)",
       "LIST_ROWS": "the rows a list shows before it scrolls (UI, not a rule)",
       "FIRST_LEVEL": "the level a new maneuver form starts with (UI default, not a rule)"

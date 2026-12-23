@@ -5,13 +5,13 @@ from which it works), stances, resources. sync(before, after) runs after every c
 model/pool_sources.py, and keeps the sheet equal to them: a maneuver "<group>.<id>" and a stance feat "<group>.<id>" with
 the source "group:<group>"; the node gone = they go. The resources are pools with the carrier "group" (pool_sources).
 """
-from dataclasses import replace
+from dataclasses import fields, replace
 
 from wp.core import resource_types as rt
 from wp.core.effects import Effect
 from wp.model import formulas as fx
 from wp.model import ids
-from wp.model.maneuver_records import GroupStance, Maneuver
+from wp.model.maneuver_records import GroupStance, Maneuver, Special
 
 SOURCE = "group:"
 UNARMED = "unarmed"                    # the maneuver tag of an unarmed attack (model/maneuver_view.py)
@@ -36,12 +36,24 @@ def _ids(rows, stem):
     return out
 
 
+def _special(data):
+    """The special part of a row of a group (package 83 C); unknown keys of a newer entry are left out."""
+    if not data:
+        return None
+    names = {f.name for f in fields(Special)}
+    out = {k: v for k, v in dict(data).items() if k in names}
+    if "only_kinds" in out:
+        out["only_kinds"] = tuple(out["only_kinds"])
+    return Special(**out)
+
+
 def from_entry(entry):
     """(maneuvers, stances, pools) of a catalog entry of a weapon group. ValueError / TypeError on broken data."""
     maneuvers = tuple(
         Maneuver(mid=key, name=str(d.get("name", "")) or key, description=str(d.get("description", "")),
                  effects=_effects(d.get("effects")), required_level=int(d.get("level", 0)),
                  required_tags=(UNARMED,) if d.get("unarmed") else (), counts_attack=d.get("counts_attack"),
+                 actions=None if d.get("actions") is None else int(d["actions"]), special=_special(d.get("special")),
                  **{n: int(d.get(n, 0)) for n in NUMBERS})
         for key, d in _ids(entry.get("granted_maneuvers"), "maneuver"))
     stances = tuple(
@@ -58,7 +70,10 @@ def _wanted(ch):
         gid = e.gid
         for m in e.maneuvers:
             key = "%s.%s" % (gid, m.mid)
-            maneuvers[key] = replace(m, mid=key, source=SOURCE + gid, required_group=gid,
+            special = m.special
+            if special is not None and special.stance:             # a stance of the same group, by its id in the sheet
+                special = replace(special, stance="%s.%s" % (gid, special.stance))
+            maneuvers[key] = replace(m, mid=key, source=SOURCE + gid, required_group=gid, special=special,
                                      required_tags=(gid,) + m.required_tags)     # its weapons (and unarmed if so)
         for s in e.stances:
             key = "%s.%s" % (gid, s.fid)
