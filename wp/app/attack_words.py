@@ -3,6 +3,7 @@ the same words), without Qt."""
 FIXED = {"bab": "attack.line.bab", "size": "attack.line.size", "qualification": "attack.line.qualification",
          "pain": "attack.line.pain", "iterative": "attack.line.iterative",
          "two-weapon": "attack.line.twf",
+         "special": "attack.line.special", "special_extra": "attack.line.special_extra",
          "pain: race bonus": "attack.line.pain_race", "damage stat: none": "attack.line.no_stat"}
 
 

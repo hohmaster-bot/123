@@ -152,3 +152,52 @@ def check(tr, session, number, name, fmt=ROLLS):
         return _roll(die() + _term(total), clean(name), "")
     parts = [(nt.row_name(tr, session, r), r["value"]) for r in view["rows"] if r["counted"] and r["value"]]
     return "%s: [[%s%s]]" % (clean(name), die(), _labelled(total, parts))
+
+
+def _strike(tr, row, name, fmt, parts, with_damage, extra_hit=0):
+    """One strike of a special attack: the roll to hit and the damage; extra_hit = the own number of an extra strike."""
+    shown = dict(row, name=name)
+    if extra_hit:
+        shown["to_hit"] = row["to_hit"] + extra_hit
+        shown["hit_lines"] = tuple(row["hit_lines"]) + (("special_extra", extra_hit, ()),)
+    wanted = tuple(p for p in parts if p == ATTACK or p == DAMAGE and with_damage)
+    return attack(tr, [shown], fmt, wanted)
+
+
+def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE)):
+    """The whole text of one press of a special attack or a maneuver (package 83 C2): the strikes, the extra strikes
+    "if it hit", the save and the texts. row: a maneuver row with its names in words ("weapon_names" per entry);
+    index = the entry (the weapon) pressed."""
+    from wp.app import special_rows as sr
+    name = clean(row["name"])
+    out = []
+    entries = row["rows"]
+    every = range(len(entries)) if row["per_natural"] else (index,)
+    for i in every:
+        entry = entries[i]
+        weapon = "%s (%s)" % (name, clean(row["weapon_names"][i]))
+        damage = row["damage_mode"] != "none"
+        if row["roll"] == "none":
+            if damage:
+                out.append(_roll(damage_formula(tr, entry), weapon, tr("roll.damage")))
+            continue
+        n = row["strikes"][i]
+        for k in range(n):
+            label = "%s %d/%d" % (weapon, k + 1, n) if n > 1 else weapon
+            if row["roll"] == "cmb":
+                _name, _hit, _damage, check = row["weapons"][i]
+                out.append(_roll(die() + _term(check), label, tr("roll.cmb")))
+            else:
+                out.append(_strike(tr, entry, label, fmt, parts, damage))
+        for k in range(row["extra"]):
+            label = tr("special.roll.extra", name=weapon)
+            if row["extra"] > 1:
+                label = "%s %d/%d" % (label, k + 1, row["extra"])
+            out.append(_strike(tr, entry, label, fmt, parts, damage, row["extra_hit"]))
+    if row["save"]:
+        out.append("%s: %s" % (name, clean(sr.save_text(tr, row))))
+    if row["text"]:
+        out.append("%s: %s" % (name, clean(row["text"])))
+    if row["text_hit"]:
+        out.append("%s: %s: %s" % (name, tr("special.roll.if_hit"), clean(row["text_hit"])))
+    return NL.join(x for x in out if x)

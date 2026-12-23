@@ -24,7 +24,7 @@ from wp.model.class_types import ClassInfo, ClassNumber, Metamagic, Qualificatio
 from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
 from wp.model.training_taken import TrainingTaken
-from wp.model.maneuver_records import GroupStance, Maneuver, Usage, WeaponEntry
+from wp.model.maneuver_records import GroupStance, Maneuver, Special, Usage, WeaponEntry
 from wp.model.notebook import Court, Drive, Lens, Quest, Quirk, Story
 from wp.model.rule_set import Mechanics
 from wp.model.template import Template

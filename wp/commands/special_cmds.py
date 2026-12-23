@@ -1,0 +1,144 @@
+"""The press of a special attack or a maneuver of the list (package 80 Q529; package 83 C, RULES/combat.md "Special
+attacks"): one command, one undo. 1) the price is checked: something missing = nothing happens; 2) paid; 3) in combat
+the actions and the iteration; 4) what it gives. The rolls are written by the window (app/roll_text.py) from the sheet
+as it was before the press."""
+from dataclasses import replace
+
+from wp.commands import reaction_cmds, status_cmds
+from wp.commands.action_cmds import pay_press
+from wp.commands.base import CommandError, command, commit
+from wp.core import effects as ef
+from wp.model import blocks as blk
+from wp.model import maneuver_view as mv
+from wp.model import pool_view as pv
+from wp.model import press
+from wp.model import restores as rst
+from wp.model import special as spc
+from wp.model import usage as us
+
+SOURCE = "special:"
+COUNTERS = ("balance", "spirit", "mana")
+RESTORE_BLOCKED = "special_restore_blocked"
+
+
+def _find(ch, mid):
+    m = next((x for x in ch.maneuvers if x.mid == mid), None)
+    if m is None:
+        raise CommandError("no maneuver %r" % (mid,), "no_maneuver", values=(mid,))
+    return m
+
+
+def moves_iteration(m):
+    sp = spc.of(m)
+    if sp.no_advance or sp.roll == spc.NO_ROLL:
+        return False
+    return sp.roll == spc.CMB or mv.counts_attack(m)
+
+
+def _stance_names(ch, ids):
+    titles = {f.fid: f.title or f.fid for f in ch.feats}
+    return ", ".join(titles.get(i, i) for i in ids)
+
+
+def check(ch, m, view):
+    """Refuse what cannot be done now: no weapon for it, its level, its stance, its price."""
+    if not view.weapons:
+        raise CommandError("maneuver %s is not an attack that can be made now" % m.name, "maneuver_no_attack",
+                           values=(m.name,))
+    if any(r.startswith(mv.GROUP_LEVEL) for r in view.reasons):
+        raise CommandError("%s needs level %d" % (m.name, m.required_level), "special_level",
+                           values=(m.name, m.required_level))
+    if spc.NEEDS_STANCE in view.reasons:
+        names = _stance_names(ch, spc.stance_needed(ch, m))
+        raise CommandError("%s needs the stance %s" % (m.name, names), "special_stance", values=(m.name, names))
+    for p in spc.prices(ch, m):
+        if p.have < p.need:
+            args = (p.name, p.need, p.have) if p.kind == "pool" else (p.need, p.have)
+            raise CommandError("not enough %s: need %d, have %d" % (p.name or p.kind, p.need, p.have),
+                               spc.SHORT + p.kind, values=args)
+    if spc.COOLDOWN in view.reasons:
+        raise CommandError("%s is on cooldown" % m.name, "special_cooldown", values=(m.name, m.usage.cooldown_current))
+
+
+def pay(ch, m):
+    """(character, info) with the price taken; the actions are not here."""
+    info = {}
+    for p in spc.prices(ch, m):
+        info["paid_" + p.kind] = p.need
+        if p.kind in COUNTERS:
+            ch = rst.put(ch, p.kind, p.have - p.need)
+        elif p.kind == "reactions":
+            ch = reaction_cmds.spend(ch, p.need)
+        elif p.kind == "pool":
+            ch = rst.put(ch, rst.POOL + p.ref, p.have - p.need)
+            info["paid_name"] = p.name
+        else:
+            usage = m.usage
+            done = replace(m, usage=replace(usage, charges_current=usage.charges_current - p.need,
+                                            cooldown_current=usage.cooldown_rounds or usage.cooldown_current))
+            ch = replace(ch, maneuvers=tuple(done if x.mid == m.mid else x for x in ch.maneuvers))
+    return ch, info
+
+
+def _give_pool(ch, m, info):
+    sp = spc.of(m)
+    pool = spc.find_pool(ch, m, sp.give_pool)
+    if pool is None or sp.give_amount <= 0:
+        return ch
+    if blk.restore_blocked(ch, rst.POOL + pool.pid):
+        info["warnings"] = tuple(info.get("warnings", ())) + ((RESTORE_BLOCKED, pool.name),)
+        return ch
+    have = pv.current(ch, pool)
+    new = have + sp.give_amount if pv.counter(pool) else max(have, min(pv.max_of(ch, pool), have + sp.give_amount))
+    info["gave_name"], info["gave_pool"] = pool.name, new - have
+    return rst.put(ch, rst.POOL + pool.pid, new)
+
+
+def _give_status(ch, m, info):
+    """The status on oneself: a new entry, or the same one again (renewed, never twice)."""
+    entry = dict(spc.of(m).give_status)
+    if not entry.get("name"):
+        return ch
+    st = status_cmds._built(entry, None, False, SOURCE + m.mid)
+    have = status_cmds._same(ch, st)
+    info["gave_status"] = st.name
+    if have is None or not have.active:
+        ticks = st.full_ticks if st.duration == ef.TICKS else None
+        return status_cmds._put_on(ch, st, ticks)[0]
+    again = replace(st, sid=have.sid, active=True, remaining=st.full_ticks if st.duration == ef.TICKS else 0,
+                    temp_hp_left=have.temp_hp_left, stacks=have.stacks)
+    return replace(ch, statuses=tuple(again if s.sid == have.sid else s for s in ch.statuses))
+
+
+def give(ch, m, info):
+    sp = spc.of(m)
+    ch = _give_pool(ch, m, info)
+    if sp.give_balance > 0:
+        before = ch.balance_current
+        ch = rst.add(ch, "balance", sp.give_balance)
+        info["gave_balance"] = ch.balance_current - before
+    return _give_status(ch, m, info)
+
+
+@command
+def use_maneuver(ch, mid="", record=""):
+    """Press a special attack (or a maneuver of the list). record = the attack of the weapon it is made with; "" = the
+    first that fits."""
+    m = _find(ch, mid)
+    view = mv.view_one(ch, m)
+    check(ch, m, view)
+    entry = next((w for w in view.weapons if not record or w.record == record), view.weapons[0])
+    used = next((r for r in ch.attacks if r.rid == entry.record), None)
+    pen = spc.penalty(ch, m, used) if moves_iteration(m) or spc.of(m).roll != spc.NO_ROLL else 0
+    spent = spc.spent(ch, m)
+    new, info = pay(ch, m)
+    count = ch.iterative_count
+    new, info = pay_press(new, press.of(m, press.attack(ch)), info)
+    if ch.in_combat and moves_iteration(m):
+        count += 1
+        new = replace(new, iterative_count=count)
+    info.update(iterative=pen, count=count, spent=spent)
+    new = give(new, m, info)
+    if mv.FEAT_MISSING in view.reasons:
+        info["warnings"] = tuple(info.get("warnings", ())) + (("special_feat", m.name),)
+    return commit(new, "use_maneuver", "maneuver %s, iterative %d" % (m.name, pen), info)

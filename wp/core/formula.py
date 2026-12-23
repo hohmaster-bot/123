@@ -10,7 +10,8 @@ Variables (VARIABLES): level (also lvl), str_mod, dex_mod, con_mod, int_mod, wis
 spirit_max, bp_max, comfort_max) and tagged_base_slots:<tag> (the base slots taken by the items with that tag lying at
 the base). Package 45 (class abilities): overload (the current overload), professionalism (the purchases count) and
 pool:<id> (the CURRENT value of a character pool, e.g. pool:unstable). Package 54: max_circle (the max spell circle of
-the class progression, 0 without one; Q366) and armor_ac (the worn armor AC bonus; Q367). The values come from the caller
+the class progression, 0 without one; Q366) and armor_ac (the worn armor AC bonus; Q367). Package 83 C: style (the level
+of the style / group of a special attack) and spent (what its price has just taken). The values come from the caller
 (wp/model/formula_vars.py reads them from the real derived numbers).
 validate(expr) raises FormulaError with a clear reason; evaluate(expr, values) returns an int.
 """
@@ -20,7 +21,8 @@ from fractions import Fraction
 SHEET_VARIABLES = ("hp_max", "mana_max", "base_slots", "pain", "morale", "balance_max", "spirit_max", "bp_max",
                    "comfort_max")
 VARIABLES = ("level", "lvl", "str_mod", "dex_mod", "con_mod", "int_mod", "wis_mod", "cha_mod", "bab", "stacks",
-             "overload", "professionalism") + SHEET_VARIABLES + ("max_circle", "armor_ac")   # package 54 (Q366, Q367)
+             "overload", "professionalism") + SHEET_VARIABLES + ("max_circle", "armor_ac",   # package 54 (Q366, Q367)
+                                                                       "style", "spent")   # package 83 C
 TAGGED = "tagged_base_slots"           # "tagged_base_slots:trophy" (package 36, decision 13)
 POOL = "pool"                          # "pool:unstable": the current of a character pool (package 45)
 PREFIXED = (TAGGED, POOL)

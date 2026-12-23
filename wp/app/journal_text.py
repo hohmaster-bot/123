@@ -197,6 +197,16 @@ def _tails(entry, lang, ch=None):
         out += i18n.t("journal.tail.actions", lang, n=res["actions"])
         if "actions_had" in res:
             out += i18n.t("journal.tail.actions_short", lang, need=res["actions"], had=res["actions_had"])
+    paid = [i18n.t("special.price." + k, lang, n=res["paid_" + k], name=res.get("paid_name", ""))
+            for k in ("balance", "spirit", "mana", "reactions", "pool", "charges") if res.get("paid_" + k)]
+    if paid:                           # package 83 C: the price a special attack took and what it gave
+        out += i18n.t("journal.tail.paid", lang, list=", ".join(paid))
+    got = [i18n.t("special.gives." + k, lang, n=res.get("gave_" + k), name=res.get("gave_name", ""))
+           for k in ("pool", "balance") if res.get("gave_" + k)]
+    if res.get("gave_status"):
+        got.append(i18n.t("special.gives.status", lang, name=res["gave_status"]))
+    if got:
+        out += i18n.t("journal.tail.gave", lang, list=", ".join(got))
     if res.get("deleted"):             # package 69: "delete when it runs out"
         out += i18n.t("journal.tail.deleted", lang, names=", ".join(str(x) for x in res["deleted"]))
     return out

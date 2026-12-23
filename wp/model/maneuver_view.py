@@ -11,6 +11,8 @@
   numbers (reason "no_attack_record", assumption Q78).
 - required_feat not owned -> unavailable ("feat_missing"). Losing a weapon never deletes a maneuver:
   it is only unavailable. Costs are shown, never spent. Reasons are ids for the UI.
+- Package 83 C: a special attack (Maneuver.special) may say what it is made with, need a stance and have a price that
+  cannot be paid now; its numbers come from model/special.py.
 """
 from dataclasses import dataclass, field
 from typing import Any, Tuple
@@ -21,6 +23,7 @@ from wp.model import derived_view as dv
 from wp.model import items as itm
 from wp.model import mastery as mst
 from wp.model import records as rec
+from wp.model import special as spc
 
 UNARMED_TAG = "unarmed"
 NO_MATCH = "no_matching_weapon"
@@ -57,7 +60,11 @@ class ManeuverView:
 def counts_attack(m):
     """RULES/combat.md "A maneuver that is an attack" (package 80): the tick of the record; not said = on when it names
     weapon tags or has a to-hit number of its own."""
-    return bool(m.required_tags or m.to_hit) if m.counts_attack is None else bool(m.counts_attack)
+    if m.counts_attack is not None:
+        return bool(m.counts_attack)
+    if m.special is not None:                          # package 83 C: a special attack with a roll is an attack
+        return m.special.roll != spc.NO_ROLL
+    return bool(m.required_tags or m.to_hit)
 
 
 def weapon_tags(item):
@@ -87,7 +94,7 @@ def _extra(ch, m):
 
 
 def _numbers(ch, m, item_id, record):
-    a = av.attack(ch, record, _extra(ch, m))
+    a = spc.view(ch, m, record, _extra(ch, m))
     return ManeuverWeapon(item=item_id, record=record.rid, to_hit=a.to_hit, damage=a.damage, cmb=a.cmb, view=a)
 
 
@@ -98,18 +105,24 @@ def _unarmed_record(ch):
 def view_one(ch, m):
     reasons = []
     entries = []
-    for it in _held_weapons(ch):
-        if not matches(m, weapon_tags(it)):
+    what = spc.of(m).with_what
+    natural_only = spc.with_natural(m)
+    if natural_only:
+        entries += [_numbers(ch, m, r.item, r) for r in spc.natural_records(ch)]
+    for it in () if natural_only or what == spc.UNARMED else _held_weapons(ch):
+        if what != spc.ANY and not matches(m, weapon_tags(it)) or not spc.kind_fits(m, it.wkind):
             continue
         r = rec.main_record(ch, it.iid) or rec.default_record(ch, it)      # package 77: the attack the list shows
         if r is None:
             reasons.append(NO_RECORD)
             continue
         entries.append(_numbers(ch, m, it.iid, r))
-    if matches(m, {UNARMED_TAG}) and (UNARMED_TAG in m.required_tags or not m.required_tags):
+    named = what == spc.UNARMED or what == spc.BY_TAGS and UNARMED_TAG in m.required_tags
+    bare = what == spc.ANY or what == spc.BY_TAGS and not m.required_tags
+    if not natural_only and (named or bare and spc.kind_fits(m, rec.UNARMED)):
         if unarmed_possible(ch):
             entries.append(_numbers(ch, m, rec.UNARMED, _unarmed_record(ch)))
-        elif UNARMED_TAG in m.required_tags and not entries:
+        elif named and not entries:
             reasons.append(UNARMED_NOT_POSSIBLE)
     if not entries and NO_RECORD not in reasons and UNARMED_NOT_POSSIBLE not in reasons:
         reasons.append(NO_MATCH)
@@ -122,7 +135,9 @@ def view_one(ch, m):
     low = bool(m.required_group) and mst.level(ch, m.required_group) < m.required_level
     if low:
         reasons.append(GROUP_LEVEL + str(m.required_level))
-    ok = bool(entries) and FEAT_MISSING not in reasons and NO_REACTIONS not in reasons and not low
+    stops = tuple(x for x in spc.blocked(ch, m) if x != spc.SHORT + "reactions")
+    reasons += stops
+    ok = bool(entries) and FEAT_MISSING not in reasons and NO_REACTIONS not in reasons and not low and not stops
     return ManeuverView(mid=m.mid, name=m.name, available=ok, weapons=tuple(entries), reasons=tuple(reasons),
                         cost=(m.cost_actions, m.cost_balance, m.cost_spirit), favorite=m.favorite,
                         condition_tag=m.condition_tag,

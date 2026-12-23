@@ -17,6 +17,8 @@ sources are the records that give them (D-SRC): an item, a status, a feat, a wea
 from dataclasses import replace
 
 from wp.app import form_words
+from wp.app import special_rows as sr
+from wp.model import special as spc
 from wp.model import attack_kind as akd
 from wp.model import attack_view as av
 from wp.model import damage_parts as dp
@@ -117,6 +119,8 @@ def attack_rows(ch):
 def maneuver_row(ch, m):
     record = next((x for x in ch.maneuvers if x.mid == m.mid), None)
     return {"kind": "maneuver", "id": m.mid, "name": m.name, "available": bool(m.available),
+            **sr.facts(ch, record, m), "per_natural": spc.of(record).per_natural,
+            "weapon_names": tuple(_name(ch, w.item) for w in m.weapons),
             "counts": record is not None and mv.counts_attack(record),     # package 80: copying it is an attack
             "reasons": tuple(m.reasons), "cost": tuple(m.cost),
             "weapons": tuple((_name(ch, w.item), int(w.to_hit), int(w.damage), int(w.cmb)) for w in m.weapons),

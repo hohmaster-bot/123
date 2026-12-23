@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3632)
+## Лишние ключи (нигде не нужны) (3670)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -109,6 +109,8 @@
 - `attack.line.pain_race`
 - `attack.line.qualification`
 - `attack.line.size`
+- `attack.line.special`
+- `attack.line.special_extra`
 - `attack.line.stat_part`
 - `attack.line.twf`
 - `attack.maneuver`
@@ -1965,7 +1967,9 @@
 - `journal.tail.actions_short`
 - `journal.tail.changes`
 - `journal.tail.deleted`
+- `journal.tail.gave`
 - `journal.tail.negative`
+- `journal.tail.paid`
 - `journal.undo`
 - `journal.value.activate.day`
 - `journal.value.activate.decade`
@@ -2268,6 +2272,7 @@
 - `maneuver.reason.no_attack_record`
 - `maneuver.reason.no_matching_weapon`
 - `maneuver.reason.not_enough_reactions`
+- `maneuver.reason.on_cooldown`
 - `maneuver.reason.unarmed_not_possible`
 - `mastery.add_maneuver`
 - `mastery.add_maneuver_tip`
@@ -2632,6 +2637,12 @@
 - `reason.pick_wrong_tier`
 - `reason.replace_const_only`
 - `reason.scope_not_allowed`
+- `reason.short_balance`
+- `reason.short_charges`
+- `reason.short_mana`
+- `reason.short_pool`
+- `reason.short_reactions`
+- `reason.short_spirit`
 - `reason.unknown_action`
 - `reason.unknown_bonus_type`
 - `reason.unknown_condition`
@@ -2957,6 +2968,28 @@
 - `sources.unknown_constant`
 - `sources.via`
 - `sources.zero_formula`
+- `special.gives.balance`
+- `special.gives.pool`
+- `special.gives.status`
+- `special.price.actions`
+- `special.price.balance`
+- `special.price.balance_all`
+- `special.price.charges`
+- `special.price.mana`
+- `special.price.pool`
+- `special.price.pool_all`
+- `special.price.reactions`
+- `special.price.spirit`
+- `special.reason.short_balance`
+- `special.reason.short_charges`
+- `special.reason.short_mana`
+- `special.reason.short_pool`
+- `special.reason.short_reactions`
+- `special.reason.short_spirit`
+- `special.reason.stance`
+- `special.roll.extra`
+- `special.roll.if_hit`
+- `special.save`
 - `spell_card.area`
 - `spell_card.book`
 - `spell_card.casting_time`
@@ -3009,6 +3042,7 @@
 - `state.overload`
 - `state.pain`
 - `status.aftermath_note`
+- `status_add.actions`
 - `status_add.after`
 - `status_add.after_ask`
 - `status_add.basic`
@@ -3485,6 +3519,8 @@
 - `tabs_page.spells.cantrip_left`
 - `tabs_page.spells.cantrip_name`
 - `tabs_page.spells.cast`
+- `tabs_page.spells.cast_as`
+- `tabs_page.spells.cast_as_ask`
 - `tabs_page.spells.circle`
 - `tabs_page.spells.circle_info`
 - `tabs_page.spells.circle_title`
@@ -3636,6 +3672,8 @@
 - `warning.prof_over_level`
 - `warning.prof_spell_none_left`
 - `warning.rules_change`
+- `warning.special_feat`
+- `warning.special_restore_blocked`
 - `warning.spell_status_not_started`
 - `warning.stabilize_roll`
 - `xp.goal`

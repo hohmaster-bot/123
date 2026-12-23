@@ -220,23 +220,6 @@ def use_attack(ch, rid=""):
 
 
 @command
-def use_maneuver(ch, mid=""):
-    """Package 80 (Q529, RULES/combat.md "A maneuver that is an attack"): a maneuver that counts as an attack of the
-    round moves the iterative series, like a weapon attack; its actions, balance and spirit are only shown. Refused:
-    unknown, not such an attack, no weapon that fits it in the hands."""
-    from wp.model import maneuver_view as mv
-    m = next((x for x in ch.maneuvers if x.mid == mid), None)
-    if m is None:
-        raise CommandError("no maneuver %r" % (mid,), "no_maneuver", values=(mid,))
-    if not mv.counts_attack(m) or not mv.view_one(ch, m).weapons:
-        raise CommandError("maneuver %s is not an attack that can be made now" % mid, "maneuver_no_attack", values=(m.name,))
-    pen = itv.penalty(ch)
-    ch, info = pay_press(ch, press.of(m, press.attack(ch)), {"iterative": pen, "count": ch.iterative_count + 1})
-    return commit(replace(ch, iterative_count=ch.iterative_count + 1), "use_maneuver",
-                  "maneuver %s, iterative %d" % (m.name, pen), info)
-
-
-@command
 def free_attack(ch, rid=""):
     """A free attack (package 79b F, the owner: chosen on a reaction, no iterative penalty): one reaction is spent, the
     series does not count it. Refused: unknown, not available, not qualified (weapons.md "no free attacks"), no

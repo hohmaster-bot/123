@@ -10,7 +10,7 @@ from wp.commands.base import CommandError, command, commit
 from wp.core import formula as fm
 from wp.model import formulas as fx
 from wp.model import ids
-from wp.model.character import Maneuver
+from wp.model.character import Maneuver, Special
 
 TAG_MODES = ("any", "all")
 TAGS = ("none", "combat_only", "out_of_combat_only")
@@ -36,6 +36,18 @@ def _check(m):
     return m
 
 
+def _special(data):
+    names = {f.name for f in dataclasses.fields(Special)}
+    unknown = set(data) - names
+    if unknown:
+        raise CommandError("unknown maneuver fields: %s (put future keys into extra)" % ", ".join(sorted(unknown)),
+                           "unknown_maneuver_fields_put", values=", ".join(sorted(unknown)))
+    out = dict(data)
+    if "only_kinds" in out:
+        out["only_kinds"] = tuple(out["only_kinds"])
+    return Special(**out)
+
+
 def _clean(fields):
     unknown = set(fields) - set(_FIELDS)
     if unknown:
@@ -46,6 +58,8 @@ def _clean(fields):
             out[n] = tuple(out[n])
     if "extra" in out:
         out["extra"] = dict(out["extra"])
+    if isinstance(out.get("special"), dict):      # package 83 C: the form hands the special part as plain data
+        out["special"] = _special(out["special"])
     return out
 
 

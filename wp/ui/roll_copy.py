@@ -9,6 +9,7 @@ from wp.app import attack_rows as ar
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import roll_text as rt
+from wp.app import special_rows as sr
 from wp.ui import components as cp
 
 SAVES = ("fort", "ref", "will")          # the numbers that are a roll of the player
@@ -119,25 +120,36 @@ def maneuver_of(session, mid):
     return next((r for r in ar.rows(session) if r["kind"] == "maneuver" and r["id"] == mid), None)
 
 
-def copy_maneuver(win, mid, cmb=False, run=None):
-    """In combat a maneuver that counts as an attack IS one (package 80): the text of now, then the series goes on."""
+def copy_maneuver(win, mid, cmb=False, run=None, record=""):
+    """A press of a special attack or a maneuver (packages 80, 83 C): the text of now, then the command pays the price
+    and, in combat, spends the actions and moves the iteration. record = the attack of the weapon pressed. A press that
+    is refused copies nothing; out of combat a free one only copies."""
     tr, session = win.tr, win.session
     row = maneuver_of(session, mid)
-    if row is None or not row["rows"]:
+    if row is None:
         return None
-    _name, to_hit, _damage, check = row["weapons"][0]     # the message names the first weapon
+    if not row["rows"]:
+        (run or _run(win))("use_maneuver", mid=mid)       # it says why
+        return None
+    i = row["records"].index(record) if record in row["records"] else 0
+    _name, to_hit, _damage, check = row["weapons"][i]     # the message names that weapon
     if cmb:
         text = rt.combat_maneuver(tr, row["name"], [(n or tr("attack.unarmed"), c) for n, _h, _d, c in row["weapons"]])
         total = check
     else:
-        rows = [dict(r, name=qm.attack_name(tr, r)) for r in row["rows"]]
-        text = rt.maneuver(tr, row["name"], rows, fmt(session), parts(session))
-        total = to_hit
-    if row["counts"] and session.view("combat")["in_combat"]:
-        result = (run or _run(win))("use_maneuver", mid=mid)
+        entries = [dict(r, name=qm.attack_name(tr, r)) for r in row["rows"]]
+        named = dict(row, rows=entries, weapon_names=tuple(r["name"] for r in entries))
+        text = rt.special(tr, named, i, fmt(session), parts(session))
+        total = check if row["roll"] == "cmb" else to_hit
+    combat = session.view("combat")["in_combat"]
+    if sr.pays(row) or not row["available"] or combat and (row["counts"] or row["actions"]):
+        result = (run or _run(win))("use_maneuver", mid=mid, record=row["records"][i])
         if not result.ok:
             return None
-    put(win, text, short(row["name"], total))
+    if text:
+        put(win, text, short(row["name"], total) if row["roll"] != "none" else row["name"])
+    else:
+        say(win, tr("roll.nothing"))
     return text
 
 

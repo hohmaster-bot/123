@@ -1,0 +1,206 @@
+"""Special attacks (package 83 C; RULES/combat.md "Special attacks"). A maneuver record with `special` (Special). Pure
+functions on the character, computed on read (D6): what it is made with, the numbers of one weapon, the price and why
+it cannot be paid. The press is wp/commands/special_cmds.py, the roll text wp/app/roll_text.py.
+
+Damage modes: "" the weapon's; "plus" the weapon's and more dice; "own" only the own dice + the number of the record +
+the general damage bonuses of statuses and feats (no Str - a tick adds it -, no enchantment, no mastery, no morale, no
+pain: assumption); "none". die_steps makes the weapon dice N steps higher (constant special.die_next)."""
+from dataclasses import replace
+from typing import NamedTuple
+
+from wp.core import bonuses as bo
+from wp.core import formula as cf
+from wp.model import attack_view as av
+from wp.model import damage_parts as dp
+from wp.model import derived_view as dv
+from wp.model import formulas as fx
+from wp.model import mastery as mst
+from wp.model import natural
+from wp.model import pool_view as pv
+from wp.model import records as rec
+from wp.model.maneuver_records import Special
+from wp.rules_data import rules as rd
+
+ATTACK, CMB, NO_ROLL = "", "cmb", "none"
+WEAPON, PLUS, OWN, NONE = "", "plus", "own", "none"
+BY_TAGS, UNARMED, NATURAL, ANY = "", "unarmed", "natural", "any"
+PLAIN = Special()
+NEEDS_STANCE = "needs_stance"
+SHORT = "short_"                       # + what: balance / spirit / mana / reactions / pool / charges
+COOLDOWN = "on_cooldown"
+CHARGES_NAME = "charges"
+
+
+class Price(NamedTuple):
+    kind: str                          # balance / spirit / mana / reactions / pool / charges
+    need: int
+    have: int
+    name: str = ""                     # the name of the resource
+    ref: str = ""                      # the pid of the pool
+
+
+def of(m):
+    return m.special if m.special is not None else PLAIN
+
+
+def style_level(ch, m):
+    return mst.level(ch, m.required_group) if m.required_group else 0
+
+
+def find_pool(ch, m, ref):
+    """A pool of the character by its id, by the grant id of the record's style, by the grant id of any carrier, by name."""
+    if not ref:
+        return None
+    own = "group:%s:%s" % (m.required_group, ref)
+    for test in (lambda p: p.source == own, lambda p: p.pid == ref,
+                 lambda p: pv.carrier_ref(p) is not None and p.source.endswith(":" + ref), lambda p: p.name == ref):
+        got = next((p for p in ch.pools if test(p)), None)
+        if got is not None:
+            return got
+    return None
+
+
+def prices(ch, m):
+    """The whole price but the actions: a tuple of Price; a part of 0 is left out ("all" needs at least 1)."""
+    from wp.commands import reaction_cmds
+    sp, out = of(m), []
+
+    def part(kind, need, have, name="", ref=""):
+        if need > 0:
+            out.append(Price(kind, int(need), int(have), name, ref))
+
+    part("balance", max(1, ch.balance_current) if sp.balance_all else m.cost_balance, ch.balance_current)
+    part("spirit", m.cost_spirit, ch.spirit_current)
+    part("mana", sp.cost_mana, ch.mana.current)
+    part("reactions", m.cost_reactions, reaction_cmds.reactions_current(ch))
+    if sp.cost_pool and (sp.pool_all or sp.cost_pool_amount):
+        pool = find_pool(ch, m, sp.cost_pool)
+        have = pv.current(ch, pool) if pool is not None else 0
+        part("pool", max(1, have) if sp.pool_all else sp.cost_pool_amount, have,
+             pool.name if pool is not None else sp.cost_pool, pool.pid if pool is not None else "")
+    if m.usage is not None and m.usage.charges_max > 0:
+        part("charges", 1, m.usage.charges_current)
+    return tuple(out)
+
+
+def spent(ch, m):
+    """What "spent" means in a formula: what the resource of the price takes; without one, the balance it takes."""
+    got = {p.kind: min(p.need, p.have) for p in prices(ch, m)}
+    return got.get("pool", got.get("balance", 0))
+
+
+def stance_needed(ch, m):
+    """The stances one of which must be active: its own, else (a style that works only in a stance) any of the style's."""
+    sp = of(m)
+    if sp.stance:
+        return (sp.stance,)
+    if sp.stance_free or not m.required_group:
+        return ()
+    e = next((x for x in ch.weapons if x.gid == m.required_group), None)
+    if e is None or not getattr(e, "stance_only", False):
+        return ()
+    return tuple("%s.%s" % (e.gid, s.fid) for s in e.stances)
+
+
+def blocked(ch, m):
+    """Why it cannot be used now besides the weapon and the level: (stance reasons..., price reasons...)."""
+    out = []
+    need = stance_needed(ch, m)
+    if need and ch.active_stance not in need:
+        out.append(NEEDS_STANCE)
+    for p in prices(ch, m):
+        if p.have < p.need:
+            out.append(SHORT + p.kind)
+    if m.usage is not None and m.usage.cooldown_current > 0:
+        out.append(COOLDOWN)
+    return tuple(out)
+
+
+def natural_records(ch):
+    return tuple(natural.records(ch))
+
+
+def with_natural(m):
+    return of(m).with_what == NATURAL or of(m).per_natural
+
+
+def kind_fits(m, wkind):
+    only = of(m).only_kinds
+    return not only or wkind in only
+
+
+# ------------------------------------------------------------------ numbers of one weapon
+def formula(ch, m, text, pay=None):
+    """A number of a special attack: a formula over the sheet with "style" and "spent"; None when it is no formula."""
+    values = dict(fx.variables(ch), style=style_level(ch, m), spent=spent(ch, m) if pay is None else pay)
+    try:
+        return cf.evaluate(text, values)
+    except (cf.FormulaError, TypeError, ValueError):
+        return None
+
+
+def step_die(die, steps, ch=None):
+    ladder = rd.const("special.die_next", ch)
+    for _n in range(max(0, int(steps))):
+        die = ladder.get(die, die)
+    return die
+
+
+def penalty(ch, m, record):
+    """The iterative penalty of this press: the same for every strike."""
+    from wp.model import iterative as itv
+    return 0 if of(m).no_iterative else itv.penalty(ch, record)
+
+
+def strikes(ch, m, record):
+    sp = of(m)
+    n = sp.strikes_penalized if sp.strikes_penalized and penalty(ch, m, record) else sp.strikes
+    return max(1, min(int(n), int(rd.const("special.max_strikes", ch))))
+
+
+def extras(ch, m):
+    return max(0, min(int(of(m).extra_strikes), int(rd.const("special.max_strikes", ch))))
+
+
+def view(ch, m, record, extra):
+    """The AttackView of the record as this special attack makes it: `extra` = the number and effects of the record."""
+    sp = of(m)
+    base = replace(ch, iterative_count=0) if sp.no_iterative else ch
+    a = av.attack(base, record, extra)
+    item = next((x for x in ch.items if x.iid == record.item), None)
+    if item is None:
+        item = av._item(ch, record)
+    top = int(rd.const("dice.d20_faces", ch))
+    if sp.crit_own:
+        a = replace(a, crit_range=max(1, min(top, sp.crit_own)))
+    elif sp.crit_wider:
+        a = replace(a, crit_range=max(1, a.crit_range - sp.crit_wider))
+    if sp.die_steps and sp.damage_mode in (WEAPON, PLUS):
+        a = replace(a, dice=tuple(step_die(d, sp.die_steps, ch) for d in a.dice))
+    if sp.damage_mode == NONE:
+        return replace(a, damage=0, damage_lines=(), dice=("", ""), extra_dice=(), parts=(), types=())
+    if sp.damage_mode == WEAPON:
+        return a
+    number = formula(ch, m, sp.extra_dice)
+    dice, flat = (sp.extra_dice.strip(), 0) if number is None else ("", number)
+    if sp.damage_mode == PLUS:
+        if dice or flat:
+            a = replace(a, parts=a.parts + (dp.Part(dice, flat, sp.damage_type, "", m.mid),))
+        return a
+    general = [b for b in list(dv.effect_bonuses(ch)) + list(extra) if b.weapon is None]
+    lines = [av.Line(btype, value) for btype, value in sorted(bo.by_type(general, bo.DAMAGE).items()) if value]
+    if flat:
+        lines.append(av.Line("special", flat))
+    if sp.add_str:
+        lines.append(av.Line("stat:str", av.str_damage(dv.ability_mod(ch, "str"), record.grip)))
+    return replace(a, damage=sum(x.value for x in lines), damage_lines=tuple(lines), dice=(dice, dice), extra_dice=(),
+                   parts=tuple(dp.of_effects(ch, None, ())), types=(sp.damage_type,) if sp.damage_type else ())
+
+
+def save_dc(ch, m):
+    """(save kind, DC) or None; a broken formula -> DC 0."""
+    sp = of(m)
+    if not sp.save_kind:
+        return None
+    n = formula(ch, m, sp.save_dc)
+    return sp.save_kind, 0 if n is None else n

@@ -19,6 +19,47 @@ class Usage:
 
 
 @dataclass(frozen=True)
+class Special:
+    """Package 83 C (RULES/combat.md "Special attacks"): what a special attack is beyond the old maneuver. Every default
+    changes nothing: a record without it is an attack with the weapon, as before."""
+    roll: str = ""                     # "" an attack / "cmb" a combat maneuver / "none" no roll
+    with_what: str = ""                # "" by the weapon tags / "unarmed" / "natural" / "any"
+    only_kinds: Tuple[str, ...] = ()   # of those, only these weapon kinds
+    stance: str = ""                   # the fid of the stance it needs
+    stance_free: bool = False          # not bound by "the style works only in a stance"
+    damage_mode: str = ""              # "" of the weapon / "plus" more dice / "own" own dice only / "none"
+    extra_dice: str = ""               # "1d6" (plus, own); a formula is read too ("spent")
+    damage_type: str = ""              # the type of those dice
+    die_steps: int = 0                 # the weapon dice N steps higher
+    add_str: bool = False              # own dice: add the Str damage
+    crit_wider: int = 0
+    crit_own: int = 0                  # "14+": the threat starts here; 0 = the weapon's
+    strikes: int = 1
+    strikes_penalized: int = 0         # strikes when the press had an iterative penalty; 0 = the same
+    per_natural: bool = False          # every natural attack once
+    no_iterative: bool = False         # no iterative penalty
+    no_advance: bool = False           # does not move the iteration
+    extra_strikes: int = 0             # "if it hit"
+    extra_to_hit: int = 0
+    cost_mana: int = 0
+    balance_all: bool = False          # the whole balance
+    cost_pool: str = ""                # a resource of the character: its id, grant id or name
+    cost_pool_amount: int = 0
+    pool_all: bool = False
+    give_pool: str = ""
+    give_amount: int = 0
+    give_balance: int = 0
+    give_status: Dict[str, Any] = field(default_factory=dict)   # a status entry put on oneself
+    save_kind: str = ""                # the enemy's save: fort / ref / will
+    save_dc: str = ""                  # a number or a formula ("13 + style")
+    text_hit: str = ""                 # said "if it hit"
+    at_start: bool = False             # offered in the strip when a combat starts
+
+    def __post_init__(self):
+        freeze_fields(self, ("give_status",))
+
+
+@dataclass(frozen=True)
 class Maneuver:
     """Character-level maneuver (combat.md "Maneuver list", package 12 B). Costs are RECORD ONLY:
     nothing is spent automatically. extra keeps unknown future keys on save/load, never read."""
@@ -45,6 +86,7 @@ class Maneuver:
     required_group: str = ""           # package 79b: a maneuver a weapon group / style brings (model/group_sources.py)
     required_level: int = 0            # the level of that group from which it works; 0 = at once
     counts_attack: Optional[bool] = None   # package 80: an attack of the round; None = yes with weapon tags or a to-hit
+    special: Optional[Special] = None  # package 83 C
 
     def __post_init__(self):
         freeze_fields(self, ("extra",))
