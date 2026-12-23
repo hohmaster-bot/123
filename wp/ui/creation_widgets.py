@@ -39,7 +39,7 @@ def button(text, on=None, key="", kind="", small=True, tip="", enabled=True, foc
     if focus:
         b.setProperty(FOCUS, focus)
     if on is not None:
-        b.clicked.connect(lambda _=False: QTimer.singleShot(0, on))
+        b.clicked.connect(lambda _=False: QTimer.singleShot(0, b, on))
     return b
 
 
@@ -109,7 +109,7 @@ class Page(QWidget):
         self.build_top(self.top)
         self.build(self.lay)
         self.body.setUpdatesEnabled(True)
-        QTimer.singleShot(0, lambda: self._back(at, key))
+        QTimer.singleShot(0, self, lambda: self._back(at, key))
 
     def _back(self, at, key):
         self.scroll.verticalScrollBar().setValue(at)

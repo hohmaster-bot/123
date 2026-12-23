@@ -37,7 +37,7 @@ class TrainingPage(cw.Page):
 
     def resized(self):
         if self.shape is not None and self.layout_now() != self.shape:
-            QTimer.singleShot(0, self.refresh)
+            QTimer.singleShot(0, self, self.refresh)
 
     def build(self, lay):
         columns, wide = self.shape = self.layout_now()
@@ -89,7 +89,7 @@ class TrainingPage(cw.Page):
         shares = [(tile, tr("creation.tile." + tile), amount) for tile, amount in rows.spent(tr, self.session).items()]
         bar = PurseBar(self.win, shares, total, tr("creation.not_spent", n=max(0, left)),
                        tr("creation.purse_over", n=-left) if left < 0 else "")
-        bar.picked.connect(lambda tile: QTimer.singleShot(0, lambda: self.show_tile(tile)))
+        bar.picked.connect(lambda tile: QTimer.singleShot(0, self, lambda: self.show_tile(tile)))
         lay.addWidget(bar)
         return box
 
@@ -103,7 +103,7 @@ class TrainingPage(cw.Page):
             self.refresh()
         box = self.boxes.get(tile)
         if box is not None:
-            QTimer.singleShot(0, lambda: self.scroll.ensureWidgetVisible(box))
+            QTimer.singleShot(0, self, lambda: self.scroll.ensureWidgetVisible(box))
 
     def open_add(self, tile):
         self.adding = tile
@@ -196,9 +196,9 @@ class TrainingPage(cw.Page):
         for text, command, params in row.menu:
             action = menu.addAction(text)
             if command == "remove":
-                action.triggered.connect(lambda _=False, k=params: QTimer.singleShot(0, lambda: self.session.remove(k)))
+                action.triggered.connect(lambda _=False, k=params: QTimer.singleShot(0, self, lambda: self.session.remove(k)))
             else:
-                action.triggered.connect(lambda _=False, c=(command, params): QTimer.singleShot(0, lambda: self.run(c)))
+                action.triggered.connect(lambda _=False, c=(command, params): QTimer.singleShot(0, self, lambda: self.run(c)))
         b.setMenu(menu)
         return b
 

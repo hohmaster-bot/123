@@ -96,7 +96,7 @@ class ThingsPage(cw.Page):
         spin.setKeyboardTracking(False)
         spin.setValue(int(draft["food"].get("count", 0)))
         spin.setProperty(cw.FOCUS, "food")
-        spin.valueChanged.connect(lambda v: QTimer.singleShot(0, lambda: self.session.change(
+        spin.valueChanged.connect(lambda v: QTimer.singleShot(0, self, lambda: self.session.change(
             food={"count": v, "weight_l": draft["food"].get("weight_l", 0.0)})))
         return cw.flow(cw.label(tr("creation.food"), "", False), spin)
 
@@ -122,7 +122,7 @@ class ThingsPage(cw.Page):
 
     def _kind(self, kind):
         self.kind = kind
-        QTimer.singleShot(0, self.refresh)
+        QTimer.singleShot(0, self, self.refresh)
 
     def _searched(self, text):
         self.text = text

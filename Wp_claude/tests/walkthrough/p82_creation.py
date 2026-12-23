@@ -17,7 +17,7 @@ FONTS = os.path.join(os.environ.get("WINDIR", "C:\\Windows"), "Fonts")
 if os.path.isdir(FONTS):
     os.environ.setdefault("QT_QPA_FONTDIR", FONTS)
 
-from PySide6.QtCore import Qt  # noqa: E402
+from PySide6.QtCore import QEvent, Qt  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import QAbstractButton, QApplication, QLabel, QScrollArea  # noqa: E402
 
@@ -27,6 +27,7 @@ from wp.app import creation_view as cv  # noqa: E402
 from wp.app.session import Session  # noqa: E402
 from wp.ui import creation_start  # noqa: E402
 from wp.ui import creation_widgets as cw  # noqa: E402
+from wp.ui.shell_data import SHELL  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
 
 QAPP = QApplication.instance() or QApplication([])
@@ -54,6 +55,11 @@ def settle(n=5):
 
 class Player:
     def __init__(self, theme="dark", size=(1366, 728), scale=1.0, shots=False):
+        for old in QAPP.topLevelWidgets():         # one program at a time: the windows of before (and their filters) go
+            old.hide()
+            old.deleteLater()
+        QAPP.sendPostedEvents(None, QEvent.DeferredDelete)
+        settle()
         self.tag = "%s_%d" % (theme, size[0])
         self.shots = shots
         base = tempfile.mkdtemp(prefix="wp_p82_")
@@ -283,7 +289,7 @@ def main(argv):
         keyboard_story(Player("dark", (1366, 728)))
     except Exception as e:             # noqa: BLE001
         FINDINGS.append(("keyboard", "stopped", [repr(e)]))
-    for scale in (s for s in Player().main.shell["scales"] if float(s) != 1.0):
+    for scale in (s for s in SHELL["scales"] if float(s) != 1.0):
         for size in ((1024, 728), (1920, 1040)):
             p = Player("dark", size, scale=float(scale))
             p.tag = "scale%s_%d" % (scale, size[0])

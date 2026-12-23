@@ -53,7 +53,7 @@ class Slot(QPushButton):
         self.setObjectName("small")
         self.setAutoDefault(False)
         self.setAcceptDrops(True)
-        self.clicked.connect(lambda _=False: QTimer.singleShot(0, lambda: on(None)))
+        self.clicked.connect(lambda _=False: QTimer.singleShot(0, self, lambda: on(None)))
 
     def dragEnterEvent(self, event):
         if event.mimeData().hasFormat(MIME):
@@ -62,7 +62,7 @@ class Slot(QPushButton):
     def dropEvent(self, event):
         index = int(bytes(event.mimeData().data(MIME)).decode("ascii"))
         event.acceptProposedAction()
-        QTimer.singleShot(0, lambda: self.on(index))
+        QTimer.singleShot(0, self, lambda: self.on(index))
 
 
 def rolled_numbers(text):
@@ -79,7 +79,7 @@ class BasicsPage(cw.Page):
         """A field was left: the draft takes it on the next event, when it really changed."""
         draft = self.win.draft
         if any(draft.get(k) != v for k, v in values.items()):
-            QTimer.singleShot(0, lambda: self.session.change(**values))
+            QTimer.singleShot(0, self, lambda: self.session.change(**values))
 
     def number(self, spin, value, on, focus):
         spin.setValue(value)
@@ -219,7 +219,7 @@ class BasicsPage(cw.Page):
 
     def _pick(self, index):
         self.picked = None if self.picked == index else index
-        QTimer.singleShot(0, self.refresh)
+        QTimer.singleShot(0, self, self.refresh)
 
     def _spin(self, low, high, value, on, focus):
         spin = QSpinBox()

@@ -212,7 +212,7 @@ class CreationWindow(SizedDialog, QDialog):
         self.remember()
         self.main.creation = None
         super().done(result)
-        QTimer.singleShot(0, self.deleteLater)
+        QTimer.singleShot(0, self, self.deleteLater)
 
 
 def open_creation(main, draft=None):

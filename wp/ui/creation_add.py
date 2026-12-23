@@ -127,7 +127,7 @@ class AddView(QWidget):
                 params["native"] = native.isChecked()
             self.run(command, params)
 
-        field.returnPressed.connect(lambda: QTimer.singleShot(0, go))
+        field.returnPressed.connect(lambda: QTimer.singleShot(0, self, go))
         return cw.flow(field, *extra, cw.button(tr(button), go, focus="named_go_" + command))
 
     def own(self, kind):

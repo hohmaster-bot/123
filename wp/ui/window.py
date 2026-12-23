@@ -147,7 +147,7 @@ class MainWindow(QMainWindow):
             b.apply_look(colors, scale, self.session)
         self.retranslate()
         self.refit()
-        QTimer.singleShot(0, self.refit)       # the new style sheet is polished on the next event: measure again
+        QTimer.singleShot(0, self, self.refit)       # the new style sheet is polished on the next event: measure again
 
     def _style(self):
         theme, self.contrast_shown = self.theme(), look.system_contrast(self)
@@ -165,7 +165,7 @@ class MainWindow(QMainWindow):
     def showEvent(self, event):
         self.gone = False
         super().showEvent(event)
-        QTimer.singleShot(0, self.refit)
+        QTimer.singleShot(0, self, self.refit)
 
     def background(self, theme):
         """The own background picture (app settings background_image / background_dim / background_readable; package
@@ -193,7 +193,7 @@ class MainWindow(QMainWindow):
         """After the events of now: the content of a block changed its height."""
         if not self.adapting:
             self.adapting = True
-            QTimer.singleShot(0, self._adapt_now)
+            QTimer.singleShot(0, self, self._adapt_now)
 
     def _adapt_now(self):
         if self.adapting:

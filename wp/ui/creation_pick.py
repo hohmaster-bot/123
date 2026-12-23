@@ -33,7 +33,7 @@ class PickPage(cw.Page):
 
     def resized(self):
         if self.shape is not None and self.narrow() != self.shape:
-            QTimer.singleShot(0, self.refresh)
+            QTimer.singleShot(0, self, self.refresh)
 
     def build(self, lay):
         self.shape = self.narrow()
@@ -288,7 +288,7 @@ class ClassPage(PickPage):
             spin.setKeyboardTracking(False)
             spin.setValue(int(own.get(key) or 0))
             spin.setProperty(cw.FOCUS, "num_" + key)
-            spin.valueChanged.connect(lambda v, k=key: QTimer.singleShot(0, lambda: self.set_own(k, v)))
+            spin.valueChanged.connect(lambda v, k=key: QTimer.singleShot(0, self, lambda: self.set_own(k, v)))
             parts += [cw.label(tr("creation.num." + key), "", False), spin]
         lay.addWidget(cw.flow(*parts))
 
@@ -308,7 +308,7 @@ class ClassPage(PickPage):
             die.addItem("d%d" % n, n)
         die.setCurrentIndex(max(0, die.findData(own.get("hit_die"))))
         die.setProperty(cw.FOCUS, "own_class_die")
-        die.activated.connect(lambda _=0: QTimer.singleShot(0, lambda: self.set_own("hit_die", die.currentData())))
+        die.activated.connect(lambda _=0: QTimer.singleShot(0, self, lambda: self.set_own("hit_die", die.currentData())))
         lay.addWidget(cw.flow(cw.label(tr("creation.name"), "", False), field, cw.label(tr("creation.die"), "", False),
                               die))
         lay.addWidget(cw.label(tr("creation.own_class_hint"), "muted"))

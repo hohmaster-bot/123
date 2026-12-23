@@ -14,7 +14,7 @@ def type_name(entry, lang):
 
 class HistoryPage(cw.Page):
     def change(self, key, value):
-        QTimer.singleShot(0, lambda: self.session.change(**{key: value}))
+        QTimer.singleShot(0, self, lambda: self.session.change(**{key: value}))
 
     def set_drive(self, at, **values):
         drives = [dict(d) for d in self.win.draft["drives"]]
