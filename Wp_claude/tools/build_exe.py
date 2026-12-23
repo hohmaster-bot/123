@@ -216,6 +216,7 @@ def build(version="", dist=os.path.join(ROOT, "dist"), venv=True):
     compile_code(python, app_folder)
     icon = os.path.join(BUILD, "wipefinder.ico")
     run([python, os.path.join(HERE, "make_icon.py"), icon])
+    shutil.copy(icon, os.path.join(app_folder, "wp", "ui", "data", "wipefinder.ico"))     # the icon of the windows
     pyi = os.path.join(BUILD, "pyinstaller")
     args = [python, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--noupx", "--name", NAME,
             "--icon", icon, "--version-file", version_file(version), "--distpath", os.path.join(pyi, "dist"),

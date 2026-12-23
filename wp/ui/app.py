@@ -22,6 +22,7 @@ LOCK = "wipefinder.lock"
 MUTEX = "WipeFinderAppMutex"           # the installer asks to close the program while this exists
 LOG = "log"
 LANG = "ru"                            # before the settings are read
+ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "wipefinder.ico")
 EXAMPLE = "E:\\Games\\WipeFinder"       # a place a program can always write to
 
 
@@ -99,6 +100,13 @@ def second_copy(folder):
     return lock, not free and lock.error() == QLockFile.LockFailedError
 
 
+def set_icon(app):
+    """The flask of the built program on its windows (tools/build_exe.py puts the file there; none from the source)."""
+    from PySide6.QtGui import QIcon
+    if os.path.isfile(ICON):
+        app.setWindowIcon(QIcon(ICON))
+
+
 def hold_mutex():
     """A named mutex for the installer: it asks to close the program instead of replacing files under it."""
     if os.name != "nt":
@@ -110,6 +118,9 @@ def hold_mutex():
 def _say(text, question=False):
     """A message before there is a window."""
     from PySide6.QtWidgets import QMessageBox
+
+    from wp.ui import qt_words
+    qt_words.install(LANG)                  # the buttons Yes / No in Russian too
     title = i18n.t("shell.question" if question else "shell.error", LANG)
     if question:
         return QMessageBox.question(None, title, text) == QMessageBox.Yes
@@ -145,6 +156,7 @@ def main(argv=None):
     from PySide6.QtWidgets import QApplication
     from wp.ui.window import MainWindow
     app = QApplication(argv)
+    set_icon(app)
     mutex = hold_mutex()                    # held until the process ends
     base = paths.data_base(argv, SHELL["data_folder"])
     report = report_log.Report(_roots(base))

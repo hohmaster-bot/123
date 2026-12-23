@@ -70,4 +70,6 @@ ENTRIES = [
          suites=("storage/test_p80_installer.py",), rule="C: the installer and the program name the same mutex"),
     dict(id="p80-newer-once", file="wp/ui/app.py", old="    if base != last and base in names and", new="    if base in names and",
          suites=("ui/test_p80b.py",), rule="0b: a newer last character is asked about once at the start"),
+    dict(id="p80-qt-words-early", file="wp/ui/app.py", old="    qt_words.install(LANG)                  # the buttons",
+         new="    pass  # the buttons", suites=("ui/test_p80c.py",), rule="A: a question before the window speaks Russian"),
 ]

@@ -27,6 +27,21 @@ def said(answer=True):
     return seen, say
 
 
+@S.case("words-before-window", "a question before there is a window has the Russian words of Qt on its buttons",
+        ("&\u0414\u0430", True))
+def _():
+    from PySide6.QtCore import QCoreApplication
+    from PySide6.QtWidgets import QMessageBox
+    was = QMessageBox.question
+    asked = []
+    QMessageBox.question = lambda *a: asked.append(a[2]) or QMessageBox.Yes
+    try:
+        yes = program._say("x", True)
+    finally:
+        QMessageBox.question = was
+    return QCoreApplication.translate("QPlatformTheme", "&Yes"), yes and asked == ["x"]
+
+
 @S.case("start-old-data", "the first start of the built program offers the characters of an earlier version; yes = a "
         "copy; the next start asks nothing", (True, [True], True, []))
 def _():
