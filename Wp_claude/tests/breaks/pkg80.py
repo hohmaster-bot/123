@@ -74,4 +74,6 @@ ENTRIES = [
          new="    pass  # the buttons", suites=("ui/test_p80c.py",), rule="A: a question before the window speaks Russian"),
     dict(id="p80-new-untyped", file="wp/ui/tab_catalogs.py", old="            if kind and not cr.group_of(kind):", new="            if False:",
          suites=("ui/test_p80a.py",), rule="0: a race and the other kinds without a type can still be made from the window"),
+    dict(id="p80-amount-focus", file="wp/ui/dialogs.py", old="                w.setFocus()", new="                pass",
+         suites=("ui/test_p80a.py",), rule="E: Heal opens with the cursor in the number"),
 ]

@@ -14,6 +14,9 @@ from _runner import Suite  # noqa: E402
 
 import _p74_kit as kit  # noqa: E402
 
+from PySide6.QtCore import Qt  # noqa: E402
+from PySide6.QtTest import QTest  # noqa: E402
+
 from wp.app import lite_data as ld  # noqa: E402
 from wp.app import quick_cells as qc  # noqa: E402
 from wp.app import radial_data as rm  # noqa: E402
@@ -304,6 +307,23 @@ def _():
     page.kind.setCurrentIndex(page.kind.findData("items"))
     page.act("new_entry")
     return packs, types, w.create_chooser is not None
+
+
+@S.case("amount-focus", "the window of Heal opens with the cursor in the number: 2 and Enter heal at once (HP 5 -> 7 of 8)",
+        (True, 7))
+def _():
+    s, w = hero("amountfocus")
+    assert s.dispatch("set_value", resource="hp", value=5).ok
+    w.quiet = False
+    block = w.blocks["resources"]
+    dlg = block.press("hp", "heal")
+    kit.settle()
+    focus = dlg.focusWidget() is dlg.amount
+    QTest.keyClicks(dlg.focusWidget(), "2")
+    QTest.keyClick(dlg.focusWidget(), Qt.Key_Return)
+    kit.settle()
+    w.quiet = True
+    return focus, s.character.hp_current
 
 
 if __name__ == "__main__":

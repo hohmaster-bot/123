@@ -11,8 +11,8 @@ HpRollsDialog, ChoicesDialog (package 51): the hit-die HP of the levels (G2); th
 Package 35: every dialog takes the size of its content or the size the owner dragged it to, never larger than the
 screen (dialog_size.SizedDialog; ids edit / amount / level_up).
 """
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit, QSpinBox,
-                               QVBoxLayout)
+from PySide6.QtWidgets import (QAbstractSpinBox, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel,
+                               QLineEdit, QSpinBox, QVBoxLayout)
 
 from wp.ui.dialog_size import SizedDialog
 
@@ -31,6 +31,17 @@ class _Base(SizedDialog, QDialog):
         self.buttons.accepted.connect(self.accept)
         self.buttons.rejected.connect(self.reject)
         lay.addWidget(self.buttons)
+
+    def showEvent(self, e):
+        """Package 80: the window opens with the cursor in its first field, its number marked: type and press Enter.
+        (Without this the focus was on "OK": the typed number was lost.)"""
+        super().showEvent(e)
+        for i in range(self.form.count()):
+            w = self.form.itemAt(i).widget()
+            if isinstance(w, (QAbstractSpinBox, QLineEdit)) and w.isEnabled() and not w.isHidden():
+                w.setFocus()
+                w.selectAll()
+                return
 
 
 class EditPopup(_Base):
