@@ -1,18 +1,18 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: release. The owner named it «1.0 Демо» (package 81); the inner version stays the date.
-Last finished package: 81 (rule corrections; the AC hover with the enemy's roll ranges; stacks of a status and
-«Уязвимость»; six wheels F1-F6; Lite walked by the robot; the release build). Before it: 80 (installer, files of a
-released version open in every later one, ARCH/compat.md), 79b, 79, 78.
-Report: `Wp_claude/tests/PACKAGE81_REPORT.md`. How it is built: `Wp_claude/ARCH/build.md`. For the player: `README.md`.
+Last finished package: 82 (the window «Создание персонажа»: draft, six steps, preview, drafts, «Создать»;
+RULES/creation.md, ARCH/creation.md). Before it: 81 (rule corrections, stacks, wheels, the release build), 80, 79b.
+Report: `Wp_claude/tests/PACKAGE82_REPORT.md`. How it is built: `Wp_claude/ARCH/build.md`. For the player: `README.md`.
 Walkthrough: `Wp_claude/tests/walkthrough/p77_*.py`, `p81_lite.py`; live steps: `tests/live/installed_story.ps1`.
 
-## Tests (last run in package 81)
-- run_all and the FULL break_check once at the end of part H (numbers: the report).
+## Tests (last run in package 82)
+- run_all once; only the new breaks (pkg82). The FULL break_check and the real mouse / keys are put off to the end
+  of package 84 (owner).
   Not in run_all: the player of package 77 and the Lite walk of 81 (tests/walkthrough), live keys (tests/live).
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Open: OPEN_QUESTIONS.md; the older ones in one Russian line each with a recommendation:
-  Wp_claude/tests/QUESTIONS_RC.md. Open from 81: Q532-Q537.
+  Wp_claude/tests/QUESTIONS_RC.md. Open from 81: Q532-Q537; from 82: Q538-Q543.
   Russian texts: TRANSLATION_TODO.md (spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)

@@ -166,6 +166,9 @@ class RacePage(PickPage):
         parts = ["%s %+d" % (tr("stat." + a), table[a]["race"]) for a in ABILITIES if table[a]["race"]]
         stats = ", ".join(parts) or tr("creation.no_stat_change")
         speed = tr("creation.speed", n=sheet["speed"])
+        hp = cv.race_hp(self.session)
+        if hp:
+            speed = tr("creation.pair", name=tr("creation.num.hp"), value="%+d" % hp) + ", " + speed
         languages = ", ".join(x.name for x in self.session.character.languages)
         return "\n".join(x for x in (stats, speed, tr("creation.languages", list=languages) if languages else "") if x)
 

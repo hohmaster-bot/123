@@ -106,6 +106,14 @@ def ability_choices(session, head):
     return tuple(out)
 
 
+def race_hp(session):
+    """The max HP the race gives: its race field and what its abilities add to "hp_max"."""
+    ch = session.character
+    feats = sum(int(e.value) for f in ch.feats if str(f.source).startswith("race:") for e in f.effects
+                if e.target == "hp_max" and isinstance(e.value, (int, float)))
+    return ch.hp_race + feats
+
+
 def race_data(session, key):
     """The extra choices of the chosen race of a kind ("one_of" / "copy") from creation.json."""
     rid = session.draft["race"].get("id", "")

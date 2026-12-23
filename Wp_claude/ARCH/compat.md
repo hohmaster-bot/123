@@ -28,3 +28,8 @@ Every file a RELEASED version wrote opens in every later version. Files made bef
     python Wp_claude/tools/make_compat.py --release
 makes the frozen list and the samples `tests/compat/release_1/` anew; run the tests, commit. A later release adds
 `release_2/` and `schema_2.json` beside them (the older ones keep being tested): copy the test's cases for them.
+
+## Drafts of new characters (package 82)
+A file kind of its own: `<characters>/drafts/<name>.json`, "format": "wipefinder.draft", "version", "app". The same
+rules: only add fields and step fields (frozen list: "draft_fields", "draft_step_fields"), a missing field gets its
+default (`creation_drafts.read`), a draft of a newer version is never written over.

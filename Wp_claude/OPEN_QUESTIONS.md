@@ -97,3 +97,11 @@ Confirmed in bulk by the owner 2026-12-06 (package 44, 176 entries): ARCH/questi
 - Q535 | 81 C «damage taken +N, once per hit, before DR»: a hit that only takes abilities or the balance gets nothing; a percent of damage (resistance, vulnerability to a type) comes before the +N or after it? | the percents first, then +N to the largest part, then DR | open (package 81)
 - Q536 | 81 C: in the pictures of an old file a status with its own counter («накопления», formula stacks) starts at 0, and the 1-9 row of the menu sets that counter: there is no 0 in the row. Is that right? | yes, to start again the status is ended | open (package 81)
 - Q537 | 81 D «A wheel that is empty for this character does not take its key»: a key the player gave to the wheel himself: is it freed too? | yes, any key of an empty wheel | open (package 81)
+
+## Package 82 (the window of a new character: RULES/creation.md)
+- Q538 | 82 A: the price of a bought +1 now counts what the race abilities add to the score (Ragmal Con 15 + 2: 600, before 450), as «base + RACE bonus» says. Right? | yes | open (package 82)
+- Q539 | 82 B «только там, где стартуют неграмотными»: which rule sets? | only Ранниаг; Классик and Годбаунд read from the start | open (package 82)
+- Q540 | 82 B «поле «Заметки» (goes to the notes of the character)»: the sheet has no single notes field | a story note «Заметки создания» | open (package 82)
+- Q541 | 82 B step 3: a catalog class carries no attack bonus and saves; where do they come from at creation? | the player types them on the class card (0 by default) | open (package 82)
+- Q542 | 82 B1 the very first start: the creation window is closed without a character. What then? | the demo opens, as before | open (package 82)
+- Q543 | 82 C «Off in the preview: file menu»: the «Персонаж» menu also holds statuses, choices, the sheet. | only its file entries (and Lite) are off; Settings and Catalog work on a copy and nothing is kept | open (package 82)

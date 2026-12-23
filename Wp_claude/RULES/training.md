@@ -26,6 +26,7 @@ Old beta had no real edit or training mode: just an "add X" button. The new app 
 - Cost of +1 = 150 * max(1, new modifier).
 - Example: base 13 + race 2 = 15. 15->16 = 150*3 = 450; 16->17 = 450; 17->18 = 150*4 = 600.
   If a race bonus is lost narratively, the price follows the new score.
+- The race bonus = the stored race field AND what the race abilities add (package 82: the price now counts both).
 
 ## Comfort for training [OWNER]
 - 1 comfort = 5 + 5 * level training (10, 15, 20 at levels 1, 2, 3). Item and class bonuses change it.

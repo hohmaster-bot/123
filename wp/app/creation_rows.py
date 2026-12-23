@@ -306,7 +306,8 @@ def _body(tr, s):
     for a in ABILITIES:
         price = _price(s, "buy_ability", {"name": a})
         bought = len(_steps(s, "buy_ability", name=a))
-        out.append(Row(tr("stat." + a), value=str(view[a][0]), price=price, plus=("buy_ability", {"name": a}),
+        shown = str(view[a][0]) if not bought else "%d \u2192 %d" % (view[a][0] - bought, view[a][0])
+        out.append(Row(tr("stat." + a), value=shown, price=price, plus=("buy_ability", {"name": a}),
                        state=tr("creation.bought_plus", n=bought) if bought else "",
                        minus=_last_key(s, "buy_ability", name=a)))
     res = s.view("resources")

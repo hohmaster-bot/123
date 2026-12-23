@@ -218,3 +218,7 @@ Package 75: the look (theme, sizes, `classic` and `lite`) is a design profile an
 - The layout profile: `layout_profile.py` compares the player's profile with the shipped one and applies only the
   differences (hidden, column, order, size); an old profile gets the new blocks by itself. The window never writes it.
 - Tests: ui/test_p70e.py, test_p67b.py (sizes), test_p66a.py (the spec); breaks/pkg70.py; pictures ui_shots/main_*.png.
+
+## The creation window (package 82)
+One separate window beside the main one (`wp/ui/creation_window.py`); its preview is a `MainWindow(preview=True)`.
+The whole description: ARCH/creation.md.
