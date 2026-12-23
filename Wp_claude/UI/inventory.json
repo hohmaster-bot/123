@@ -3817,6 +3817,18 @@
    "note": ""
   },
   {
+   "id": "popup:ManeuverForm/*",
+   "area": "popup:ManeuverForm",
+   "label": "Рукопашный бой",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Виды оружия особой атаки (пакет 83)"
+  },
+  {
    "id": "popup:PageWindow:catalogs/Импорт файла...",
    "area": "popup:PageWindow:catalogs",
    "label": "Импорт файла...",
@@ -3863,6 +3875,30 @@
    "target": "menu",
    "duplicate": "",
    "note": "Меню «Ещё ▾» каталога (пакет 79b)"
+  },
+  {
+   "id": "popup:SpecialDialog/*",
+   "area": "popup:SpecialDialog",
+   "label": "Рукопашный бой",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Виды оружия особой атаки (пакет 83)"
+  },
+  {
+   "id": "popup:ViewDialog:catalog:*/*",
+   "area": "popup:ViewDialog:catalog:*",
+   "label": "Рукопашный бой",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Виды оружия особой атаки (пакет 83)"
   },
   {
    "id": "popup:bar/Импорт файла...",
@@ -4463,6 +4499,18 @@
    "target": "more",
    "duplicate": "",
    "note": "Вкладки, которым не хватило места"
+  },
+  {
+   "id": "popup:training/*",
+   "area": "popup:training",
+   "label": "Импровизированное оружие",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Виды оружия особой атаки (пакет 83)"
   },
   {
    "id": "question/wp/app/creation_rows.py:is_caster:info",
@@ -7467,7 +7515,7 @@
   {
    "id": "tab:training/MasteryPanel.add_buttons.contact",
    "area": "tab:training",
-   "label": "Приём к группе...",
+   "label": "+ Особая атака",
    "kind": "button",
    "owner": "MasteryPanel",
    "file": "wp/ui/mastery_panel.py",
@@ -11617,22 +11665,10 @@
    "note": ""
   },
   {
-   "id": "window:ManeuverForm/EffectsBox.button",
+   "id": "window:ManeuverForm/ManeuverForm.button[*]",
    "area": "window:ManeuverForm",
-   "label": "Настроить эффекты...",
+   "label": "Виды: все",
    "kind": "button",
-   "owner": "EffectsBox",
-   "file": "wp/ui/create_boxes.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Создание своей вещи (пакет 79b)"
-  },
-  {
-   "id": "window:ManeuverForm/ManeuverForm.attack",
-   "area": "window:ManeuverForm",
-   "label": "Считается атакой",
-   "kind": "check",
    "owner": "ManeuverForm",
    "file": "wp/ui/group_boxes.py",
    "frequency": "setup",
@@ -11665,9 +11701,45 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:ManeuverForm/ManeuverForm.check[весь]",
+   "area": "window:ManeuverForm",
+   "label": "весь",
+   "kind": "check",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ManeuverForm/ManeuverForm.level",
    "area": "window:ManeuverForm",
    "label": "Работает с уровня",
+   "kind": "list",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.list[*]",
+   "area": "window:ManeuverForm",
+   "label": "оружием стиля / любым оружием / без оружия",
+   "kind": "list",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.list[нет]",
+   "area": "window:ManeuverForm",
+   "label": "нет",
    "kind": "list",
    "owner": "ManeuverForm",
    "file": "wp/ui/group_boxes.py",
@@ -11689,9 +11761,9 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
-   "id": "window:ManeuverForm/ManeuverForm.numbers.cost_actions",
+   "id": "window:ManeuverForm/ManeuverForm.number[*]",
    "area": "window:ManeuverForm",
-   "label": "Действия",
+   "label": "",
    "kind": "number",
    "owner": "ManeuverForm",
    "file": "wp/ui/group_boxes.py",
@@ -11701,9 +11773,9 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
-   "id": "window:ManeuverForm/ManeuverForm.numbers.cost_balance",
+   "id": "window:ManeuverForm/ManeuverForm.number[Действий за нажатие]",
    "area": "window:ManeuverForm",
-   "label": "Баланс",
+   "label": "Действий за нажатие",
    "kind": "number",
    "owner": "ManeuverForm",
    "file": "wp/ui/group_boxes.py",
@@ -11713,57 +11785,9 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
-   "id": "window:ManeuverForm/ManeuverForm.numbers.cost_reactions",
+   "id": "window:ManeuverForm/ManeuverForm.text[Текст]",
    "area": "window:ManeuverForm",
-   "label": "Реакции",
-   "kind": "number",
-   "owner": "ManeuverForm",
-   "file": "wp/ui/group_boxes.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Создание своей вещи (пакет 79b)"
-  },
-  {
-   "id": "window:ManeuverForm/ManeuverForm.numbers.cost_spirit",
-   "area": "window:ManeuverForm",
-   "label": "Дух",
-   "kind": "number",
-   "owner": "ManeuverForm",
-   "file": "wp/ui/group_boxes.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Создание своей вещи (пакет 79b)"
-  },
-  {
-   "id": "window:ManeuverForm/ManeuverForm.numbers.damage",
-   "area": "window:ManeuverForm",
-   "label": "К урону",
-   "kind": "number",
-   "owner": "ManeuverForm",
-   "file": "wp/ui/group_boxes.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Создание своей вещи (пакет 79b)"
-  },
-  {
-   "id": "window:ManeuverForm/ManeuverForm.numbers.to_hit",
-   "area": "window:ManeuverForm",
-   "label": "К атаке",
-   "kind": "number",
-   "owner": "ManeuverForm",
-   "file": "wp/ui/group_boxes.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Создание своей вещи (пакет 79b)"
-  },
-  {
-   "id": "window:ManeuverForm/ManeuverForm.text",
-   "area": "window:ManeuverForm",
-   "label": "Описание",
+   "label": "Текст",
    "kind": "text",
    "owner": "ManeuverForm",
    "file": "wp/ui/group_boxes.py",
@@ -11773,12 +11797,24 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
-   "id": "window:ManeuverForm/ManeuverForm.unarmed",
+   "id": "window:ManeuverForm/ManeuverForm.text[кости: NdN, NdN или «потрачено»]",
    "area": "window:ManeuverForm",
-   "label": "Годится и для удара без оружия",
-   "kind": "check",
+   "label": "кости: NdN, NdN или «потрачено»",
+   "kind": "text",
    "owner": "ManeuverForm",
    "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/Section.button",
+   "area": "window:ManeuverForm",
+   "label": "Ещё",
+   "kind": "button",
+   "owner": "Section",
+   "file": "wp/ui/create_boxes.py",
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
@@ -14665,6 +14701,162 @@
    "note": "Одно окно для любого числа листа"
   },
   {
+   "id": "window:SpecialDialog/Section.button",
+   "area": "window:SpecialDialog",
+   "label": "Ещё",
+   "kind": "button",
+   "owner": "Section",
+   "file": "wp/ui/create_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.button[*]",
+   "area": "window:SpecialDialog",
+   "label": "Виды: все",
+   "kind": "button",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.button[ОК]",
+   "area": "window:SpecialDialog",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.button[Отмена]",
+   "area": "window:SpecialDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.check[весь]",
+   "area": "window:SpecialDialog",
+   "label": "весь",
+   "kind": "check",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.group",
+   "area": "window:SpecialDialog",
+   "label": "Стиль или группа",
+   "kind": "list",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.level",
+   "area": "window:SpecialDialog",
+   "label": "Работает с уровня",
+   "kind": "list",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.list[*]",
+   "area": "window:SpecialDialog",
+   "label": "любым оружием / без оружия / природной атакой",
+   "kind": "list",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.name",
+   "area": "window:SpecialDialog",
+   "label": "Название",
+   "kind": "text",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.number[*]",
+   "area": "window:SpecialDialog",
+   "label": "",
+   "kind": "number",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.number[Действий за нажатие]",
+   "area": "window:SpecialDialog",
+   "label": "Действий за нажатие",
+   "kind": "number",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.text[Текст]",
+   "area": "window:SpecialDialog",
+   "label": "Текст",
+   "kind": "text",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.text[кости: NdN, NdN или «потрачено»]",
+   "area": "window:SpecialDialog",
+   "label": "кости: NdN, NdN или «потрачено»",
+   "kind": "text",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
    "id": "window:StanceForm/EffectsBox.button",
    "area": "window:StanceForm",
    "label": "Настроить эффекты...",
@@ -15135,7 +15327,7 @@
   {
    "id": "window:ViewDialog:catalog:*/ManeuversBox.add_button",
    "area": "window:ViewDialog:catalog:*",
-   "label": "Добавить приём",
+   "label": "Добавить особую атаку",
    "kind": "button",
    "owner": "ManeuversBox",
    "file": "wp/ui/group_boxes.py",
@@ -15678,7 +15870,9 @@
   {
    "id": "add_maneuver",
    "files": [
-    "wp/ui/records_dialog.py"
+    "wp/ui/creation_specials.py",
+    "wp/ui/special_dialog.py",
+    "wp/app/special_preview.py"
    ],
    "frequency": "editor",
    "target": "editor",
@@ -16244,7 +16438,10 @@
   },
   {
    "id": "edit_maneuver",
-   "files": [],
+   "files": [
+    "wp/ui/special_dialog.py",
+    "wp/app/special_preview.py"
+   ],
    "frequency": "editor",
    "target": "editor",
    "note": "Пулы, атаки, приёмы"
@@ -17710,6 +17907,7 @@
   "window:ShortRestDialog",
   "window:SizeDialog",
   "window:SourcesDialog",
+  "window:SpecialDialog",
   "window:StanceForm",
   "window:StartDialog",
   "window:StatusAddDialog",

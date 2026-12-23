@@ -16,7 +16,7 @@
 - `settings.special_folded`
 - `settings.special_folded.desc`
 
-## Лишние ключи (нигде не нужны) (3731)
+## Лишние ключи (нигде не нужны) (3733)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -868,6 +868,7 @@
 - `creation.own_entry`
 - `creation.own_race`
 - `creation.own_race_hint`
+- `creation.own_special`
 - `creation.paid_traits`
 - `creation.pair`
 - `creation.pick_class`
@@ -920,6 +921,7 @@
 - `creation.speed`
 - `creation.spent`
 - `creation.stance`
+- `creation.step.add_maneuver`
 - `creation.step.add_own_ability`
 - `creation.step.add_own_item`
 - `creation.step.buy_ability`

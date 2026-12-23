@@ -409,6 +409,12 @@ class Sweep(object):
         self.opened(before, "window:RecordsDialog", DEPTH)
         records.close()
 
+    def special(self):
+        """Package 83 C: the window of a special attack."""
+        from wp.ui import special_dialog
+        self.reload()
+        self.read_window(special_dialog.open_special(self.win), DEPTH)
+
     def creation(self):
         """Package 82: the creation window step by step (a race, a class, a purchase, a thing), the list of a tile, the
         button of the preview (the window inside it is the main window, read above) and the question about drafts."""
@@ -428,6 +434,9 @@ class Sweep(object):
             pump()
             self.scan(win, area)
         win.go(3)
+        win.pages[3].open_add("feats")           # package 83 C: the button of an own special attack
+        pump()
+        self.scan(win, area)
         win.pages[3].open_add("weapons")
         pump()
         self.scan(win, area)
@@ -462,6 +471,7 @@ class Sweep(object):
         self.menus()
         self.extra()
         self.boxes()
+        self.special()
         return self.found
 
 

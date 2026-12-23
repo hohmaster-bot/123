@@ -4796,6 +4796,8 @@
 "creation.notes_name": "Заметки создания",
 "creation.step_title": "Шаг {n}. {name}",
  "creation.step.add_own_ability": "Своя способность: {name}",
+ "creation.own_special": "+ Своя особая атака",
+ "creation.step.add_maneuver": "Особая атака: {name}",
 "creation.steps.basics": "Основа",
 "creation.steps.race": "Раса",
 "creation.steps.class": "Класс",

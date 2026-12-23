@@ -7,6 +7,7 @@ from wp.app import creation_offers as co
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import creation_abilities
+from wp.ui import creation_specials
 from wp.ui import creation_widgets as cw
 
 SEARCH_FROM, SHOWN = 15, 60            # a search from so many rows; the rows shown at once (UI)
@@ -32,6 +33,8 @@ class AddView(QWidget):
         if tile == "abilities":        # package 83 A8: an ability of the class written by hand
             inner.addWidget(cw.flow(cw.button(tr("creation.own_entry"), lambda: creation_abilities.open_form(win),
                                               focus="own_entry")))
+        if tile == "feats":            # package 83 C: an own special attack
+            creation_specials.block(win, inner)
         if tile in co.OWN_KINDS:
             inner.addWidget(cw.flow(cw.button(tr("creation.own_entry"), lambda: self.own(co.OWN_KINDS[tile]),
                                               focus="own_entry")))

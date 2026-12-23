@@ -4796,6 +4796,8 @@
 "creation.notes_name": "Creation notes",
 "creation.step_title": "Step {n}. {name}",
  "creation.step.add_own_ability": "Own ability: {name}",
+ "creation.own_special": "+ Own special attack",
+ "creation.step.add_maneuver": "Special attack: {name}",
 "creation.steps.basics": "Basics",
 "creation.steps.race": "Race",
 "creation.steps.class": "Class",

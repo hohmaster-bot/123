@@ -14,11 +14,12 @@ from wp.ui.special_fields import SpecialFields
 
 
 class SpecialDialog(SizedDialog, QDialog):
-    def __init__(self, win, session, mid="", preset=None, done=None):
-        """mid = the record to change ("" = a new one); preset = plain data of a new one; done() after OK."""
+    def __init__(self, win, session, mid="", preset=None, done=None, save=None):
+        """mid = the record to change ("" = a new one); preset = plain data of a new one; done() after OK; save(params) =
+        another way to keep them (a choice of the creation window changed in place)."""
         super().__init__(win)
         tr = self.tr_ = win.tr
-        self.win, self.session, self.mid, self.done_ = win, session, mid, done
+        self.win, self.session, self.mid, self.done_, self.save_ = win, session, mid, done, save
         m = next((x for x in session.character.maneuvers if x.mid == mid), None)
         data = sf.data_of(m) if m is not None else dict(preset or {})
         self.data = data
@@ -124,7 +125,9 @@ class SpecialDialog(SizedDialog, QDialog):
             cp.say(self.message, self.tr_("special.form.name_needed"), cp.ERROR)
             return
         params = self.params()
-        if self.mid:
+        if self.save_ is not None:
+            r = self.save_(params) if params else None
+        elif self.mid:
             r = self.session.dispatch("edit_maneuver", mid=self.mid, **params) if params else None
         else:
             r = self.session.dispatch("add_maneuver", **params)
@@ -138,9 +141,9 @@ class SpecialDialog(SizedDialog, QDialog):
             self.win.character_changed()
 
 
-def open_special(win, mid="", preset=None, session=None, done=None):
+def open_special(win, mid="", preset=None, session=None, done=None, save=None):
     """The window of one record; kept on win.special_dialog (the tests drive it without a screen)."""
-    dlg = SpecialDialog(win, session or win.session, mid, preset, done)
+    dlg = SpecialDialog(win, session or win.session, mid, preset, done, save)
     win.special_dialog = dlg
     if not win.quiet:
         dlg.open()
