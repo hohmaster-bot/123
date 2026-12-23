@@ -40,8 +40,13 @@ PACKS = "packs"                        # package 40: the ready packs (their own 
 def catalog_index(session, source="", kind="", text="", fields=None):
     """Package 39 (D38): the two filters of the catalog window (wp/catalog/catalog_index.py); works without a
     character. Package 42 P5: fields = the field filters of the kind ({field: value})."""
+    from wp.app import creation as cr
     from wp.catalog import catalog_index as cix
-    return cix.index({k: session.catalog(k) for k in csch.KINDS}, source, kind, text, fields)
+    out = cix.index({k: session.catalog(k) for k in csch.KINDS}, source, kind, text, fields)
+    ch = session.character
+    if ch is not None:                     # package 83 A11
+        out["rows"] = tuple(r for r in out["rows"] if cr.offered(ch, r.kind, r.id))
+    return out
 
 
 def module_name(mid):

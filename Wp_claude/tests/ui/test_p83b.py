@@ -231,5 +231,36 @@ def _():
     return first, len(win.session.steps("add_own_ability"))
 
 
+@S.case("literacy", "A11: Literacy is offered in Ranniag only (catalog list, step 4); who has it keeps it",
+        ((True, True), (True, False), (False, False)))
+def _():
+    from wp.app import creation_rows as rows
+    from wp.app import ui_data
+    from wp.i18n import i18n
+
+    def offered(win):
+        listed = any(r.id == "gramotnost" for r in ui_data.catalog_index(win.session, kind="feats")["rows"])
+        row = any(r.name == i18n.t("creation.literacy", "ru") for r in rows.rows(win.tr, win.session, "languages"))
+        return listed, row
+
+    def begin(rules):
+        s, w = program("letters_" + rules)
+        win = creation_start.new_character(w)
+        win.show()
+        settle()
+        win.session.change(name="L", rules=rules)
+        settle()
+        return win
+
+    win = begin("ranniag")
+    there = offered(win)
+    assert win.session.dispatch("catalog_add", **ui_data.take_params(win.session, "feats", "gramotnost")).ok
+    win.session.change(rules="classic")
+    settle()
+    has = any(f.fid == "gramotnost" for f in win.session.character.feats)
+    kept = (has, offered(win)[0])
+    return there, kept, offered(begin("classic"))
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

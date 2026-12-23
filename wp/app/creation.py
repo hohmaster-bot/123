@@ -52,6 +52,12 @@ def rule_data(rules):
     return data()["rules"].get(rules) or data()["rules"]["classic"]
 
 
+def offered(ch, kind, eid):
+    """Package 83 A11: letters are a rule of Ranniag only. Where everybody reads, the training "Literacy" is offered
+    nowhere; a character who has it keeps it."""
+    return not (kind == "feats" and eid == data()["literacy_feat"] and rule_data(ch.mechanics.mid)["literate"])
+
+
 def new_draft(rules="", name=""):
     rules = rules or data()["default_rules"]
     per = rule_data(rules)
