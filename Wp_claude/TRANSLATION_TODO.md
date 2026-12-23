@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3621)
+## Лишние ключи (нигде не нужны) (3629)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -834,6 +834,14 @@
 - `creation.num.spirit`
 - `creation.num.training`
 - `creation.num.will`
+- `creation.numbers.ac`
+- `creation.numbers.crit`
+- `creation.numbers.damage`
+- `creation.numbers.hands`
+- `creation.numbers.max_dex`
+- `creation.numbers.skill`
+- `creation.numbers.speed`
+- `creation.numbers.weight`
 - `creation.open.class_choice`
 - `creation.open.drives`
 - `creation.open.money`

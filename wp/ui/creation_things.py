@@ -77,6 +77,8 @@ class ThingsPage(cw.Page):
             lay.addWidget(cw.label(tr("creation.nothing"), "muted"))
         for n, thing in enumerate(found):
             parts = [cw.label(thing.name, "row_label", False), cw.label(thing.place, "muted", False)]
+            if thing.numbers:
+                parts.append(cw.label(thing.numbers, "muted", False))
             for key, command, params in thing.moves:
                 parts.append(cw.button(tr("creation.move." + key), lambda c=command, p=params: self.run(c, **p),
                                        focus="%s%d" % (key, n)))
@@ -144,6 +146,8 @@ class ThingsPage(cw.Page):
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
         parts = [cw.label(thing.name, "row_label", False)]
+        if thing.numbers:
+            parts.append(cw.label(thing.numbers, "muted", False))
         if thing.price is not None:
             parts.append(cw.button(tr("creation.buy_for", n=self.money(thing.price)),
                                    lambda: self.take("catalog_buy", thing), focus="buy%d" % n))
