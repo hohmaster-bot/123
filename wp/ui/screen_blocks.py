@@ -16,6 +16,7 @@ import os
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QGridLayout, QLabel, QPushButton, QVBoxLayout
 
+from wp.app import ladder_text as lt
 from wp.app import number_tips as nt
 from wp.ui import params_logic as pl
 from wp.ui import components as cp
@@ -81,12 +82,13 @@ class Cell(QFrame):
             self.on_click(self.nid)
         super().mouseReleaseEvent(event)
 
-    def set_situational(self, rows, tr, base_tip=""):
-        """Package 36 (decision 8): a star on the caption and the situational bonuses on hover (never in the total)."""
+    def set_situational(self, rows, tr, base_tip="", tail=""):
+        """Package 36 (decision 8): a star on the caption and the situational bonuses on hover (never in the total).
+        tail: more lines under them (package 81 B: the ladder of the enemy's rolls against a side of the AC)."""
         lines = [tr("situational.line", value=pl.signed(v), text=t) for v, t, _src in rows]
         if rows and not self.caption.text().endswith(STAR):
             self.caption.setText(self.caption.text() + STAR)
-        self.setToolTip("\n".join(([base_tip] if base_tip else []) + lines))
+        self.setToolTip("\n".join(([base_tip] if base_tip else []) + lines + ([tail] if tail else [])))
 
 
 class GridBlock(Block):
@@ -232,6 +234,11 @@ class AcBlock(GridBlock):
         info = pl.ac_cells(d, SB["ac_grid"], SB["ac_you"])
         modes = dict(d.get("modes", {}))
         self.modes.setText(tr("ac.modes", flat=modes.get("flat_footed", ""), touch=modes.get("touch", "")))
+        ladders = dict(d.get("ladders", {}))
+        flat = ladders.get(dict(d.get("mode_cells", {})).get("flat_footed"))
+        if flat is not None:               # package 81 B: the flat-footed and the touch have their own numbers
+            self.modes.setToolTip(lt.titled(tr, ((tr("ladder.name.flat_footed"), flat[0]),
+                                                 (tr("ladder.name.touch"), d["touch_parts"]))))
         for cid, cell in self.cells.items():
             if cid == SB["ac_you"]:
                 cell.caption.setText(tr("ac_cell." + cid))
@@ -245,9 +252,13 @@ class AcBlock(GridBlock):
             cell.caption.setText(tr(label) + (" " + tr("ac.shield_mark") if shield else ""))
             cell.value.setText(str(primary))
             names = pl.variant_labels(d, cid)    # package 35 (AC audit): the small number names its variant
+            variants = pl.variant_list(d, cid)
             sec = names.get(dict(d.get("display", {})).get("secondary"), "")
             cell.set_note(tr("ac.variant_value", label=tr(sec), ac=secondary) if secondary != primary else "")
-            cell.set_situational(dict(getattr(self, "situational", {}) or {}).get("ac:" + cid, ()), tr,
-                                 ", ".join(tr("ac.variant_value", label=tr(lab), ac=ac)
-                                           for lab, ac in pl.variant_list(d, cid)))
+            # package 81 B: the variants only when they say more than the number, then the ranges of the enemy's roll
+            said = "" if {ac for _, ac in variants} <= {primary} else ", ".join(
+                tr("ac.variant_value", label=tr(lab), ac=ac) for lab, ac in variants)
+            sides = dict(d.get("ladders", {}))
+            cell.set_situational(dict(getattr(self, "situational", {}) or {}).get("ac:" + cid, ()), tr, said,
+                                 lt.side(tr, *sides[cid]) if cid in sides else "")
             _repolish(cell, "shield_cell" if shield else "cell")

@@ -8,6 +8,7 @@ import json
 from wp.catalog import schema as cat
 from wp.commands.base import CommandError
 from wp.commands import action_cmds, edit_cmds, notebook_cmds, reaction_cmds
+from wp.core import ac as acm
 from wp.core import rest as rs
 from wp.model import active_list as al
 from wp.model import attack_view as av
@@ -130,6 +131,8 @@ def defense(ch, session=None):
     the_cells = ac_zones_view.cells(ch)
     return {"modes": ac_zones_view.modes(ch, the_cells), "cells": the_cells, "shield_side": scr.shield_side(ch),
             "cell_lines": scr.cell_lines(ch), "mode_cells": ac_zones_view.mode_cells(ch),
+            "ladders": ac_zones_view.ladders(ch),                                  # package 81 B: the hover of a side
+            "touch_parts": acm.parts(dv.ac_input(ch), acm.TOUCH),
             "cell_labels": {c: "ac_cell." + c for c in the_cells},
             "display": ac_zones_view.display(app), "defense": dfv.defense_view(ch),
             "abilities": pick_flags.abilities(ch),

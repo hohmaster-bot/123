@@ -51,4 +51,17 @@ Example, +1 of every type: 1-9 position, 10 size, 11 dodge, 12 insight, 13 moral
 - впритык: "атака попала, но обстоятельства не дали полноценный урон, можно как приём без вреда для атакующего"
 - попал: "атака попала"
 
-The UI is built: the defense view shows the layer of a roll.
+## The hover [OWNER 2026-12-23]
+No field and no click. The mouse over a side in «Класс доспеха» (the sheet window and Lite) shows, after the other
+hover lines, the ranges of the ENEMY's attack roll total against THIS side, one line each, low to high, short names only:
+- roll <= AC - 10 (constant ac.vulnerability_margin): «уязвимость у врага»;
+- above it, up to base - 1: «мимо»;
+- every layer that is not zero, by its short name (уклонение, щит, доспех, парирование, природная броня, удача ...);
+- roll == AC: «ровно: решает ведущий»; above: «попал».
+AC above 20: the vulnerability line overlaps the first layers; it stays its own first line and every other range keeps
+its full length. No roll of 1 or more that low (AC 10 or less): no vulnerability line (Q532).
+A side with a second number (parry instead of armor) shows that list too, under a thin line «парирование».
+The flat-footed and touch numbers of the title line have their lists on its hover.
+Examples: AC 15 (dodge 3, shield 2): «до 5 уязвимость у врага / 6–9 мимо / 10–12 уклонение / 13–14 щит / 15 ровно /
+16 и больше попал». Dex 8, armor 4 (AC 13): «до 3 уязвимость / 4–8 мимо / 9–12 доспех / 13 ровно / 14+ попал».
+The program only shows: it never takes a roll and never puts the status on by itself.

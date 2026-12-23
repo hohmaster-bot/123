@@ -191,7 +191,9 @@ def _places(s, w):
         tip = cell.toolTip()
         if cell.value.text() != str(primary) or dlg.total.text() != "Total %d" % primary:
             bad.append((cid, "primary", cell.value.text(), dlg.total.text()))
-        if ("melee %d" % primary) not in tip or ("melee %d" % primary) not in dlg.extra.text():
+        # package 81 B: the tooltip names the variants only when they differ, else its list says "N exactly"
+        said = ("melee %d" % primary) in tip or ("%d exactly: the GM decides" % primary) in tip.split("\n")
+        if not said or ("melee %d" % primary) not in dlg.extra.text():
             bad.append((cid, "tooltip", tip, dlg.extra.text()))
         if secondary != primary:
             want = "with parry %d" % secondary

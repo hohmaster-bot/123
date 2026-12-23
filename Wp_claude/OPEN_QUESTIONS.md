@@ -90,3 +90,8 @@ Confirmed in bulk by the owner 2026-12-06 (package 44, 176 entries): ARCH/questi
 
 ## Package 80 (files for later versions, the installer)
 - Q531 | Package 80 part 0.6 (Q527): a spell with another cost (own charges, a resource) and a metamagic surcharge: in what is the surcharge paid? | in mana, as for every spell | open (package 80)
+
+## Package 81 (small rule corrections, the AC hover, stacks, the shipped wheels, «1.0 Демо»)
+- Q532 | 81 B «roll <= AC - 10: уязвимость у врага»: with an AC of 10 or less no roll of 1 or more is that low; should a line stand then? | no line | open (package 81)
+- Q533 | 81 A3 «A flanked character LOSES his dodge»: the side cells of the 3x3 picture (6 and 4) are directions; should they lose the dodge all the time, or only while «Фланкирован» is on? | only while the status is on; the hidden FLANK number of the view loses it | open (package 81)
+

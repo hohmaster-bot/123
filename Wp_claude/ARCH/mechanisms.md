@@ -32,8 +32,9 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   "position", roll == AC = "exact", roll > AC = "hit". The layer TYPE carries the owner text.
 - Data: `wp/catalog/data/defense_layers.json` (owner texts per layer type); layer parts from the typed bonuses.
 - Commands: none (read only).
-- Views: `defense` (layers per mode / cell), `sources` number `ac:<cell>`.
-- Numbers: constants group `ac`; layer order in `wp/core/ac_layers.py`.
+- Views: `defense` (`ladders` per cell: the parts of the melee and of the parry number, `touch_parts`; package 81),
+  `sources` number `ac:<cell>`. The window: the hover of a side (`wp/app/ladder_text.py`, `ac_layers.hover_ranges`).
+- Numbers: constants group `ac` and `ac.vulnerability_margin`; layer order in `wp/core/ac_layers.py`.
 - Code: `wp/core/ac_layers.py`, `wp/core/ac.py` (`layer_parts`), `wp/model/defense_view.py`.
 - Rules: RULES/defense_layers.md (texts, examples), RULES/defense.md "Typed bonus pools".
 - Tests: core/test_ac_layers, core/test_ac, model/test_pkg4, test_pkg5, test_pkg24.

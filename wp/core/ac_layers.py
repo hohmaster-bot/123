@@ -18,6 +18,8 @@ from wp.rules_data import rules as rd
 
 
 BASE = rd.ref("ac.base")                 # the ladder starts at the AC base (data, package 20)
+VULNERABLE = "vulnerable"            # package 81 B: a roll this far below the AC: the enemy gets "Vulnerability"
+MARGIN = rd.ref("ac.vulnerability_margin")
 POSITION = "position"
 EXACT = "exact"
 HIT = "hit"
@@ -58,6 +60,22 @@ def ladder(ac_parts):
     out.append(Range(EXACT, start, start))
     out.append(Range(HIT, start + 1, None))
     return tuple(out)
+
+
+def hover_ranges(ac_parts):
+    """The ladder as the hover of a side shows it (package 81 B): first the rolls of the vulnerability (<= AC - 10),
+    then the ladder. The miss range starts above them; once they reach the layers (a high AC) every other range keeps its
+    full length and only overlaps. No vulnerability line where no roll of 1 or more is that low."""
+    top = ac_total(ac_parts) - MARGIN
+    out = list(ladder(ac_parts))
+    if top < 1:
+        return tuple(out)
+    miss = out[0]
+    if top < miss.hi:
+        out[0] = Range(miss.layer, top + 1, miss.hi)
+    elif top == miss.hi:
+        del out[0]
+    return (Range(VULNERABLE, None, top),) + tuple(out)
 
 
 def layer_for_roll(ac_parts, roll):

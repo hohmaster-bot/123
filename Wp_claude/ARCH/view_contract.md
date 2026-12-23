@@ -225,6 +225,15 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `primary`: str
   - `secondary`: str
   - `slash`: tuple[str]
+- `ladders`: map
+  - `1`: tuple[tuple[tuple[Ref|str]|tuple[int|str]]]
+  - `2`: tuple[tuple[tuple[Ref|str]|tuple[int|str]]]
+  - `3`: tuple[tuple[tuple[Ref|str]|tuple[int|str]]]
+  - `4`: tuple[NoneType|tuple[tuple[Ref|str]|tuple[int|str]]]
+  - `6`: tuple[NoneType|tuple[tuple[Ref|str]|tuple[int|str]]]
+  - `7`: tuple[NoneType|tuple[tuple[Ref|str]|tuple[int|str]]]
+  - `8`: tuple[NoneType|tuple[tuple[int|str]]]
+  - `9`: tuple[NoneType|tuple[tuple[Ref|str]|tuple[int|str]]]
 - `mode_cells`: map
   - `flank`: str
   - `flat_footed`: str
@@ -239,6 +248,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `touch`: int
 - `settings`: tuple[SettingView]
 - `shield_side`: str
+- `touch_parts`: tuple[tuple[Ref|str]|tuple[int|str]]
 - commands:
   - `add_pool(name='', max=0, current=None, restore='manual', where='resources')`
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
