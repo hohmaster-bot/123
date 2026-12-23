@@ -57,9 +57,9 @@ ENTRIES = [
     dict(id="p38-data-wall-grant", file=RAN_AB, old='"grants_feats": [\n    "toughness"\n   ]', new='"grants_feats": []', suites=M,
          rule="decision 1: Wall of Bones grants Toughness"),
     dict(id="p38-data-wall-minus", file=RAN_AB,          # package 39 P1: unique again (Banner of Blood has it too)
-         old='"status_tag:bleeding"\n    },\n    {\n     "target": "const:comfort.fight_minus",\n     "value": 1',
-         new='"status_tag:bleeding"\n    },\n    {\n     "target": "const:comfort.fight_minus",\n     "value": 0', suites=M,
-         rule="decision 5: Mordon comfort per fight 1 less"),
+         old='"target": "const:comfort.fight_minus",\n     "value": 1',
+         new='"target": "const:comfort.fight_minus",\n     "value": 0', suites=("model/test_pkg39a.py",),
+         rule="package 81 A2: only Banner of Blood cuts the comfort per fight"),
     dict(id="p38-data-cap", file=CONST, old='{"id": "comfort.fight_cap", "value": 5,',
          new='{"id": "comfort.fight_cap", "value": 4,', suites=M, rule="decision 5: the cap 5 is rule data"),
     # ------------------------------------------------------------ P3 rerolls

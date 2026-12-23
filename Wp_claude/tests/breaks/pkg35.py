@@ -11,7 +11,7 @@ ENTRIES = [
          new="    new = replace(ch, actions_current=None)", suites=M + UI,
          rule="owner review 2: a click on a spent square returns exactly one (Restore stays restore-all)"),
     dict(id="p35-return-reaction", file="wp/commands/reaction_cmds.py",
-         old="    new = replace(ch, reactions_current=None if have + n == mx else have + n)",
+         old="    new = replace(ch, reactions_current=None if have + n == mx else have + n + dv.reaction_penalty(ch))",
          new="    new = ch", suites=M + UI, rule="owner review 2: a spent reaction square returns one"),
     dict(id="p35-square-click", file="wp/ui/combat_tab.py",
          old="            b.clicked.connect(lambda _=False, s=spent: self.run(give_back if s else spend, n=STEP))",
