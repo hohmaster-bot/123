@@ -131,6 +131,9 @@ def _row_text(tr, r):
 def _totals(tr, before, after, rep, results):
     """The lines of the result before the hit: only what changes."""
     out = []
+    added = sum(r.added for r in results)
+    if added:                                   # package 81: what the "damage taken" effects joined to this hit
+        out.append(("added", tr("hit.total.added", n=added)))
     if rep.hp_loss:
         out.append(("hp", tr("hit.total.hp", n=rep.hp_loss, was=before.hp_current, now=after.hp_current)))
     need = rep.balance_loss + rep.overflow

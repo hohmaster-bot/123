@@ -5,6 +5,7 @@ attack / maneuver / spell). The order: the name of the record on the sheet, then
 the plain words "Ability without a name" of that kind. Spell and power names stay as the catalog has them (they are
 not translated). No Qt."""
 from wp.app import ui_data
+from wp.core import effects as ef
 
 SHEET = {"status": ("statuses", "sid", "name"), "feat": ("feats", "fid", "title"), "item": ("items", "iid", "name"),
          "attack": ("attacks", "rid", "name"), "maneuver": ("maneuvers", "mid", "name"),
@@ -36,4 +37,5 @@ def name(session, tr, kind, oid):
         text = it.name if it is not None else ""
     if not text or text == oid:
         text = _catalog_name(session, kind, oid) or (text if kind == "status" else "")
-    return text or tr("favorites.unnamed." + (kind if kind in SHEET else "feat"))
+    text = text or tr("favorites.unnamed." + (kind if kind in SHEET else "feat"))
+    return text + ef.mark(rec.stacks) if kind == "status" and rec is not None else text

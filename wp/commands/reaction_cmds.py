@@ -1,7 +1,8 @@
 """Reactions as a resource and the manual mana restore (package 22 A1, A2; RULES/combat.md, classes_magic.md).
 
 Reactions: a resource with the fixed id "reactions": max = the bought reactions (+ effects "reactions"),
-current = Character.reactions_current (None = full). spend_reaction(n) (free attacks of opportunity, readied
+current = max - SPENT, never below 0 (package 81). Character.reactions_current (None = full) stores what is left of
+the maximum WITHOUT the penalties of statuses (Vulnerability), so a spent reaction stays spent while they hang. spend_reaction(n) (free attacks of opportunity, readied
 attacks: the player presses), restore_reactions (manual, edit level). The zero-initiative tick (a new round) and
 the end of combat bring them back to max. An attack record with cost_reactions spends them in use_attack.
 restore_mana(amount): a manual mana restore (a GM narrative effect or an ability): up to the max (an over-max value
@@ -24,7 +25,9 @@ def reactions_max(ch):
 
 def reactions_current(ch):
     mx = reactions_max(ch)
-    return mx if ch.reactions_current is None else max(0, ch.reactions_current)
+    if ch.reactions_current is None:
+        return mx
+    return max(0, min(mx, ch.reactions_current - dv.reaction_penalty(ch)))
 
 
 def reactions_pool(ch):
@@ -39,7 +42,7 @@ def spend(ch, n):
         raise CommandError("cannot spend a negative number of reactions", "cannot_spend_negative_amount")
     if have < n:
         raise CommandError("not enough reactions: need %d, have %d" % (n, have), NOT_ENOUGH, values=(n, have))
-    return replace(ch, reactions_current=have - n)
+    return replace(ch, reactions_current=have - n + dv.reaction_penalty(ch))
 
 
 def refill(ch):
@@ -64,7 +67,7 @@ def return_reaction(ch, n=1):
     have, mx = reactions_current(ch), reactions_max(ch)
     if have + n > mx:
         raise CommandError("only %d reactions are spent" % (mx - have), "nothing_spent", values=(n, mx - have))
-    new = replace(ch, reactions_current=None if have + n == mx else have + n)
+    new = replace(ch, reactions_current=None if have + n == mx else have + n + dv.reaction_penalty(ch))
     return commit(new, "return_reaction", "reactions +%d" % n, {"left": have + n})
 
 

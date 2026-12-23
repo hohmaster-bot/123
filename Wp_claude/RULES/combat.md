@@ -249,7 +249,9 @@ same tick. A free attack by a maneuver is not built.
 
 ## Reactions [OWNER, package 22 A2]
 - Reactions are a resource with the fixed id "reactions": max = the bought reactions (start 1; +1 for 200 * the new
-  number, training.md) + effects "reactions"; current = what is left this round.
+  number, training.md) + effects "reactions"; what counts is the number of SPENT ones [OWNER 2026-12-23, package 81]:
+  present = max(0, maximum - spent). A penalty of a status (Уязвимость) lowers the maximum only: 1 of 1 -> 0 of 0 -> gone:
+  1 of 1; spent, then the penalty, then gone -> 0 of 1 (it does not come back by it); 2 of 2 -> one: 1 of 1, two: 0 of 0.
 - spend_reaction(n) (readied attacks and others: the player presses; refused at 0, reason not_enough_reactions);
   free_attack(record) = a free attack on one reaction (above, "Attack tag and iteration"); restore_reactions (manual, edit level). The zero-initiative tick (a new round) and the end of
   combat bring them back to max.

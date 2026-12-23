@@ -24,6 +24,7 @@ from wp.app import status_add as sa
 from wp.app import status_end as se
 from wp.app import status_list as sl
 from wp.app import ui_data
+from wp.core import effects as ef
 from wp.i18n import i18n
 from wp.i18n import numbers as num
 
@@ -337,8 +338,8 @@ def _status(session, tr, lang, cell):
         return State(entry["name"], text=str(entry.get("text") or entry.get("description") or ""))
     left, dim, why = _used(session, tr, STATUS, st)
     count = str(st.remaining) if st.active and st.duration == se.TICKS else left
-    text = NL.join(sl.effect_lines(tr, session.character, st.effects, st.name))
-    return State(st.name, count, dim and not st.active, st.active, why if not st.active else "", text,
+    text = NL.join(sl.effect_lines(tr, session.character, ef.effects_of(st), st.name))
+    return State(ef.shown_name(st), count, dim and not st.active, st.active, why if not st.active else "", text,
                  _picture(session, STATUS, st.sid))
 
 

@@ -45,6 +45,15 @@ def parse(text):
     return Dice(count, size, bonus)
 
 
+def times(text, n):
+    """The dice of a text taken n times ("1d4+1", 3 -> "3d4+3"); a text that is no dice stays as it is."""
+    if n == 1 or not valid(text):
+        return text
+    d = parse(text)
+    bonus = d.bonus * n
+    return "%dd%d" % (d.count * n, d.size) + ("%+d" % bonus if bonus else "")
+
+
 def valid(text):
     try:
         parse(text)

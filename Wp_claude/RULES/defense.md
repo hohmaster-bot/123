@@ -77,6 +77,13 @@ For every part of a hit (each damage type on its own), in this order:
 (The owner's list in package 22 named "percent modifier -> flat -> absorbers -> temp HP"; the code does a, b, c as
 above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, closed in package 24, ARCH/decision_log.md.)
 
+## Damage taken [OWNER 2026-12-23, package 81]
+- Effect target damage_taken («Урон по вам +»): a flat number, never negative (less damage is DR). Once per HIT («Получить
+  урон»), not per part; not for damage by rounds; not for damage to the balance alone.
+- It joins the LARGEST part of the hit that goes to HP (after its percent; the first of equals), right before the flat
+  reduction (step b), so DR takes from the sum; the signed percent of step c applies to it too (immune stays immune).
+  A hit with no HP part (stat damage only) gets nothing. The damage window shows its own line «уязвимость +N».
+
 ## Damage order and percent modifiers [OWNER, package 17]
 - Effect target "percent:<damage type>": a SIGNED percent: -100 = immunity, -50 = half, +50 = takes 50% more. One value
   per type on a character: with several sources the larger absolute value wins (equal + and - -> 0, like typed

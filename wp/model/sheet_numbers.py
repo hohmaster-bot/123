@@ -1,5 +1,6 @@
 """Sheet numbers with effect targets (package 16 A2) and the base contents (gear.md "Base", package 16 G7).
 Split out of derived_view (module size); derived_view re-exports these names."""
+from wp.core import effects as ef
 from wp.core.damage import Pool
 from wp.model import items as itm
 from wp.model import sheet_targets as stg
@@ -33,6 +34,16 @@ def slot_pools(ch):
 
 def reactions(ch):
     return max(0, ch.reactions + stg.value(ch, "reactions"))
+
+
+def reaction_penalty(ch):
+    """The reactions the statuses take away now (package 81 C3). A SPENT reaction is counted against the maximum
+    without them: it stays spent while they hang and after they go."""
+    from wp.model.derived_view import context
+    ctx = context(ch)
+    own = -sum(min(0, e.resolve(ctx)) for s in ch.statuses if ef.is_effective(s) and s.kind != ef.TIMER
+               for e in ef.effects_of(s) if e.target == "reactions")
+    return max(0, ch.reactions + stg.value(ch, "reactions") + own) - reactions(ch)
 
 
 def base_slots(ch):

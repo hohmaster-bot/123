@@ -16,7 +16,7 @@ _BUSY = []
 def _value(e, level):
     if isinstance(e.value, str):
         try:
-            return fm.evaluate(e.value, {"level": level})
+            return fm.evaluate(e.value, {"level": level}) * getattr(e, "times", 1)   # stacks (package 81)
         except fm.FormulaError:
             return 0
     return e.value if rd.numeric(e.value) else 0

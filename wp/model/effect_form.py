@@ -34,6 +34,9 @@ ID_CONDITIONS = ("charges_left:", "status_tag:", "manual:")
 FIELDS = ("target", "value", "mode", "condition", "scope", "situational", "btype", "stacks")
 
 
+DAMAGE_TAKEN = "damage_taken"
+
+
 class EffectFormError(ValueError):
     def __init__(self, reason, values=()):
         super().__init__(reason)
@@ -117,6 +120,8 @@ def build(form, old=None):
         raise EffectFormError("unknown_effect_target", (target,))
     dice, dr = _dice(target, f.get("value")), _dr(target, f.get("value"))
     value = dice[1] if dice else _value(dr[0] if dr else f.get("value"))
+    if target == DAMAGE_TAKEN and isinstance(value, int) and value < 0:     # package 81: less damage is DR
+        raise EffectFormError("damage_taken_positive")
     mode = f.get("mode") or "add"
     if mode not in MODES:
         raise EffectFormError("unknown_effect_mode", (mode,))

@@ -322,4 +322,4 @@ def weapon_level(ch, wid):
 
 
 from wp.model.sheet_numbers import (at_base, base_buffs, base_slots, base_used, base_view, comfort_rate_bonus,  # noqa: E402,F401
-                                    mana_max, mana_pool, reactions, slot_pool, slot_pools)
+                                    mana_max, mana_pool, reaction_penalty, reactions, slot_pool, slot_pools)

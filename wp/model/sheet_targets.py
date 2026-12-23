@@ -24,6 +24,7 @@ STAT = "stat:"
 SLOTS = "slots:"
 POOL_MAX = "pool_max:"
 RESIST = "resist:"
+DAMAGE_TAKEN = "damage_taken"          # package 81 C2: added to every hit on the character (RULES/defense.md)
 EXTRA_DICE = "extra_hit_dice"
 
 
@@ -114,7 +115,7 @@ def item_bonuses(ch, iid):
     assumption Q127); normal typed stacking per target; block effects are not applied here."""
     from wp.core import weapons as wpn
     from wp.model import stance_view as stv
-    effects = [e for s in ch.statuses if ef.is_effective(s) for e in s.effects]
+    effects = [e for s in ch.statuses if ef.is_effective(s) for e in ef.effects_of(s)]
     from wp.model import ability_choice as ach
     effects += [e for f in ch.feats if stv.feat_applies(ch, f) for e in ach.effects(f)]
     effects += [e for j in ch.injuries for e in j.effects]

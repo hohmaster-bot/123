@@ -78,9 +78,9 @@ def zero_initiative(state, reductions=None):
     blocked = (state.overload_enabled and balance_regen_blocked(state.overload)) or state.regen_blocked
     overload = max(0, state.overload - 1)
     items = [("regen", state.balance_regen, None)] if not blocked else []
-    rolled = {i: dc.roll(s.per_tick_dice) for i, s in enumerate(acting) if s.per_tick_dice}
+    rolled = {i: dc.roll(ef.tick_dice(s)) for i, s in enumerate(acting) if s.per_tick_dice}
     for i, s in enumerate(acting):
-        amount = max(0, -s.per_tick_hp) + (rolled[i].total if i in rolled else 0)
+        amount = max(0, -ef.tick_hp(s)) + (rolled[i].total if i in rolled else 0)
         if amount > 0:
             items.append(("dot", amount, s))
     loss = hp_loss_per_tick(state.negative_state, state.traits)
@@ -104,7 +104,7 @@ def heal_total(acting, state):
     and regeneration (package 55); 0 under block_restore hp."""
     if state.heal_blocked:
         return 0
-    return (sum(s.per_tick_hp for s in acting if s.per_tick_hp > 0) + max(0, state.hp_regen)
+    return (sum(ef.tick_hp(s) for s in acting if s.per_tick_hp > 0) + max(0, state.hp_regen)
             + max(0, state.fast_healing) + max(0, state.regeneration))
 
 

@@ -17,6 +17,31 @@
  },
  "entries": [
   {
+   "id": "vulnerability",
+   "name": "Уязвимость",
+   "name_en": "Vulnerability",
+   "sample": false,
+   "module": "classic",
+   "made": "hand",
+   "kind": "debuff",
+   "source_kind": "basic",
+   "duration": "end_of_combat",
+   "effects": [
+    {
+     "target": "damage_taken",
+     "value": 2
+    },
+    {
+     "target": "reactions",
+     "value": -1
+    }
+   ],
+   "tags": [
+    "shed_by_action"
+   ],
+   "text": "Ваш бросок атаки был ниже КД на 10 или больше. +2 к каждому полученному удару, −1 к максимуму реакций. Складывается. В бою 1 действие снимает одну"
+  },
+  {
    "id": "flanked",
    "name": "Фланкирован",
    "name_en": "Flanked",

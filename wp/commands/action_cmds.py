@@ -10,12 +10,14 @@ from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
 from wp.core import damage as dm
+from wp.core import effects as ef
 from wp.model import sheet_targets as stg
 from wp.rules_data import rules as rd
 
 TARGET = "actions_max"
 NOT_ENOUGH = "not_enough_actions"
 NOTHING_SPENT = "nothing_spent"
+SHED_TAG = "shed_by_action"
 
 
 def actions_max(ch):
@@ -60,6 +62,23 @@ def spend_actions(ch, n=1):
         raise CommandError("not enough actions: need %d, have %d" % (n, have), NOT_ENOUGH, values=(n, have))
     new = replace(ch, actions_current=have - n)
     return commit(new, "spend_actions", "actions -%d" % n, {"left": have - n})
+
+
+@command
+def shed_status(ch, sid=""):
+    """A status shaken off by the character (package 81 C3, the tag "shed_by_action": Vulnerability): the constant
+    effect.status_shed_actions actions take one stack off; at one the status ends."""
+    st = next((s for s in ch.statuses if s.sid == sid), None)
+    if st is None:
+        raise CommandError("no status with id %r" % (sid,), "no_status_id", values=(sid,))
+    if not st.active:
+        raise CommandError("status %s is not active" % st.name, "status_not_active", values=(st.name,))
+    if SHED_TAG not in st.tags:
+        raise CommandError("status %s is not shaken off by actions" % st.name, "status_not_shed", values=(st.name,))
+    new = spend_actions(ch, int(rd.const("effect.status_shed_actions", ch))).state
+    left = replace(st, stacks=st.stacks - 1) if st.stacks > 1 else ef.deactivate(st)
+    new = replace(new, statuses=tuple(left if s.sid == sid else s for s in new.statuses))
+    return commit(new, "shed_status", "status %s: one off" % st.name)
 
 
 @command

@@ -10,6 +10,8 @@ show it in words: sources.record.<kind>):
 finesse_feats(ch) -> the names of the feats carrying the Finesse flag (GP42: CMB with Dex names the feat).
 No Qt here; nothing is computed, only named.
 """
+from wp.core import effects as ef
+
 RACE, CLASS, FEAT = "race", "class", "feat"
 KINDS = ("status", RACE, CLASS, FEAT, "item", "injury", "quirk", "template", "training", "mechanics", "manual", "group")
 GROUP = "group"                            # package 79b: a stance or a resource of a weapon group / style
@@ -48,7 +50,7 @@ def record(ch, src):
         return (ch.mechanics.name or src[len(MECHANICS):], "mechanics")
     for s in ch.statuses:
         if src in (s.sid, s.name):
-            return s.name or s.sid, "status"
+            return ef.shown_name(s) if s.name else s.sid, "status"
     for f in ch.feats:
         if src in (f.fid, f.title):
             return f.title or f.fid, feat_kind(f)

@@ -70,9 +70,11 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
+  - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_twf(rid='', off='', on=True)` reasons: no_attack_record, off_hand_record_must, two_weapon_combination_needs, without_off_hand_record
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
+  - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `use_attack(rid='')` reasons: attack_not_available, no_attack_record
@@ -171,6 +173,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
+  - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
   - `spend_reaction(n=1)`
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
@@ -277,8 +280,10 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
+  - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
+  - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_pool(pid='', n=1)` reasons: cannot_spend_negative_amount, not_enough_need_have
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
@@ -556,11 +561,13 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_status_favorite(sid='', value=True)`
   - `set_status_group(sid='', group='', entry=None)` reasons: name_required, no_status_id
   - `set_status_hidden(sid='', value=True)`
+  - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_temp_hp(value=0)` reasons: temp_hp_cannot_negative
   - `set_trigger_handled(nid='', handled=True)`
   - `set_twf(rid='', off='', on=True)` reasons: no_attack_record, off_hand_record_must, two_weapon_combination_needs, without_off_hand_record
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
+  - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
   - `spend_balance(n=0)` reasons: not_enough_balance_need
   - `spend_bp(n=1, restore_only='')` reasons: not_allowed, not_enough_bp
@@ -789,9 +796,11 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
+  - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_temp_hp(value=0)` reasons: temp_hp_cannot_negative
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
+  - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
   - `spend_balance(n=0)` reasons: not_enough_balance_need
   - `spend_bp(n=1, restore_only='')` reasons: not_allowed, not_enough_bp
@@ -938,8 +947,10 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
+  - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
+  - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `spend_pool(pid='', n=1)` reasons: cannot_spend_negative_amount, not_enough_need_have
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
@@ -967,7 +978,9 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
+  - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
 
 ## spells
@@ -1078,8 +1091,10 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_status_favorite(sid='', value=True)`
   - `set_status_group(sid='', group='', entry=None)` reasons: name_required, no_status_id
   - `set_status_hidden(sid='', value=True)`
+  - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_trigger_handled(nid='', handled=True)`
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `summon_from_template(entry=None)` reasons: no_entry_given
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`

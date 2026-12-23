@@ -60,7 +60,7 @@ S.case("a-basic-list", "72 A: the basic conditions the catalog has (package 74 D
        ["bleeding", "blinded", "confused", "cowering", "dazed", "dazzled", "deafened", "disabled", "energy_drained",
         "entangled", "exhausted", "fascinated", "fatigued", "flanked", "flat_footed", "frightened", "grappled",
         "helpless", "incorporeal", "invisible", "nauseated", "panicked", "paralyzed", "petrified", "pinned", "prone",
-        "shaken", "sickened", "staggered", "stunned", "unconscious"])(
+        "shaken", "sickened", "staggered", "stunned", "unconscious", "vulnerability"])(
     lambda: sorted(i for i, e in SHIPPED.items() if sk.entry_kind(e) == "basic"))
 S.case("a-all-say", "72 A: every shipped status says where it comes from", [])(
     lambda: [i for i, e in SHIPPED.items() if sk.entry_kind(e) == "other"])

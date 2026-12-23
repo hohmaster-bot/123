@@ -86,9 +86,9 @@ def one_shot_lines(records):
 
 def _sheet_row(ch, st):
     from wp.model import aftermath
-    return Row(key="sheet:" + st.sid, name=st.name, kind=st.kind, place=SHEET, category=category(ch, st), sid=st.sid,
+    return Row(key="sheet:" + st.sid, name=ef.shown_name(st), kind=st.kind, place=SHEET, category=category(ch, st), sid=st.sid,
                active=st.active, remaining=st.remaining, duration=st.duration, escape_dc=st.escape_dc, text=st.note,
-               effects=effect_lines(st.effects) + one_shot_lines(st.one_shot),
+               effects=effect_lines(ef.effects_of(st)) + one_shot_lines(st.one_shot),
                aftermath=aftermath.text_of(ch, st), source=st.source, group=st.own_source, full_ticks=st.full_ticks,
                duration_text=st.duration_text, nominal_rounds=st.nominal_rounds,
                favorite=st.favorite, **_rule(st))
@@ -252,7 +252,8 @@ def _rows(session, ch, source):
     if source.startswith(GROUP):
         g = source[len(GROUP):]
         mine = [r for r in sheet if r.group == g]          # the sheet record is shown, not its catalog copy
-        names, refs = {r.name for r in mine}, {r.source for r in mine}
+        sids = {r.sid for r in mine}                  # the plain names: a row may show "... x3" (package 81)
+        names, refs = {s.name for s in ch.statuses if s.sid in sids}, {r.source for r in mine}
         entries = [e for e, _l in cs.merged(session.catalog(KIND)) if e.get(OWN_FIELD) == g
                    and e.get("name") not in names and "catalog:" + str(e["id"]) not in refs]
         return tuple([_entry_row(ch, e, "catalog:" + e["id"], ENTRY, e) for e in entries] + mine)

@@ -333,7 +333,7 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
   rest, long rest take one each, «Вручную» stays; the long rest alone takes the short-rest one too.
 
 ## Basic conditions [OWNER 2026-12-21, package 74, Q497]
-The catalog «Базовые» has the conditions of PF1e, 31 of them (wp/catalog/data/statuses/classic.json); not "Broken" (items) and
+The catalog «Базовые» has the conditions of PF1e, 31 of them (and «Уязвимость» of the owner, "Stacks of a status") (wp/catalog/data/statuses/classic.json); not "Broken" (items) and
 not dying / stable (the state below 0 HP). A number stands as an effect where the sheet has a target; the rest is the text
 of the status. Where RULES differ from PF1e, RULES win:
 - Confused, Fascinated, Incorporeal: text only (Fascinated: -4 to Perception as a reaction is situational).
@@ -349,6 +349,24 @@ of the status. Where RULES differ from PF1e, RULES win:
 - "The stat IS n": an effect on stat:<id> with the mode "replace" sets the score whatever else adds to it; two of them:
   the lowest. The same mode as for a rule constant.
 - Tests: Str 14, Dex 16: Exhausted -> 8 and 10; Helpless -> Dex 0; Paralyzed -> Str 0, Dex 0.
+
+## Stacks of a status [OWNER 2026-12-23, package 81]
+- ONE number per status (Status.stacks; 0 = 1). The player hangs any status 1-9 times (constant
+  effect.status_stacks_max): the FIRST ROW of its right-click menu is 1 2 3 ... 9, the present number lit; one click
+  sets it and closes the menu. No digit keys (they belong to the quick panel). From 2 the number stands beside the name
+  everywhere ("Уязвимость ×2"). A command: journal and undo.
+- Every AMOUNT of the status counts N times, multiplied INSIDE its own source; the rules between sources stay (two
+  statuses of one typed bonus do not add, the larger wins). Damage and healing by rounds (numbers, dice "1d4" x3 = 3d4,
+  restores) count N times too. One duration for all stacks; ending the status forgets the number.
+- NOT multiplied: what is no amount (cells lost, flags, blocks, "all", a "replace"), one-time changes at the start,
+  temporary HP they give, resources and attacks the status brings.
+- A status whose formulas read "stacks" (cumulative, package 37) takes the same number from the row, and nothing is
+  multiplied a second time. A spell cast again still only renews the rounds.
+- Base status «Уязвимость» (module classic, «Базовые», debuff; until the combat ends, never by rounds): per stack
+  damage taken +2 (defense.md) and the MAXIMUM of reactions -1 (never below 0). In combat its menu has «Снять одну
+  (1 действие)»: 1 action (constant effect.status_shed_actions) takes one stack off, at one the status ends.
+- Tests: two stacks, a hit of 1 -> 5 HP and 5 balance; DR 3: 1 + 4 = 5 -> 2; +1 x3 = +3; morale +1 x3 and +2 x1 -> 3;
+  "1d4" x3, all fours -> 12; stacks 10 refused.
 
 ## One-time changes [OWNER, package 73; L2]
 Owner words: "любой источник может влиять на любой. Снижать хп, давать дебаф (статус) по окончанию с другим статусом".

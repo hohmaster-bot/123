@@ -12,7 +12,7 @@ Qt only: what is shown comes from wp/app/status_list.py, every change is a Sessi
 """
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QCheckBox, QFrame, QHBoxLayout, QLabel, QMenu, QPushButton
+from PySide6.QtWidgets import QCheckBox, QFrame, QHBoxLayout, QLabel, QMenu, QPushButton, QWidget, QWidgetAction
 
 from wp.app import status_list as sl
 from wp.ui import components as cp
@@ -25,6 +25,7 @@ from wp.ui.status_blocks import FOLDED, OPEN, _clear, _Scroll, manual_conditions
 ICON = 16                              # px at 100 %: the picture of a status
 NAME_LEAST = 120                       # px at 100 %: a longer name may be shortened to the width of the block
 AIR = 4                                # px inside a box
+STACK_BUTTON = 28                      # px at 100 %: one number of the stack row (never below 24)
 CROSS = "\u2715"
 DOWN = " \u25be"
 FILTERS_FOLD = "filters"               # the squeeze step of layout_spec.json that folds the filter row
@@ -106,11 +107,44 @@ class StatusBox(QFrame):
             self.name.setText(self.name.fontMetrics().elidedText(self.words, Qt.ElideRight, max(1, room - extra)))
         self.updateGeometry()
 
+    def stack_row(self, m):
+        """Package 81: the numbers 1 ... 9 side by side as the first row of the menu, the present one lit; one click
+        sets it and closes the menu. No digit keys (they belong to the quick panel)."""
+        holder = QWidget(m)
+        holder.setObjectName("stack_row")
+        lay = QHBoxLayout(holder)
+        lay.setContentsMargins(AIR, AIR, AIR, AIR)
+        lay.setSpacing(AIR // 2)
+        side = max(STACK_BUTTON - AIR, int(STACK_BUTTON * self.block.scale))
+        now = max(1, self.it.data.stacks)
+        m.stacks = []
+        for n in sl.stack_numbers():
+            b = QPushButton(str(n), holder)
+            b.setObjectName("tab")
+            b.setCheckable(True)
+            b.setChecked(n == now)
+            b.setFixedSize(side, side)
+            b.setToolTip(self.block._tr("statuses.menu.stacks_tip", n=n))
+            b.clicked.connect(lambda _=False, v=n, menu=m: self.set_stacks(menu, v))
+            lay.addWidget(b)
+            m.stacks.append(b)
+        a = QWidgetAction(m)
+        a.setDefaultWidget(holder)
+        m.addAction(a)
+        m.addSeparator()
+
+    def set_stacks(self, menu, n):
+        block, sid = self.block, self.it.key
+        menu.close()
+        return block.run("set_status_stacks", sid=sid, stacks=n)
+
     def menu(self):
         """The rest of what can be done with the status (the right button)."""
         tr, b, it = self.block._tr, self.block, self.it
         m = QMenu(self)
         acts = {}
+        if it.what == sl.STATUS:
+            self.stack_row(m)
 
         def add(key, text, fn):
             acts[key] = m.addAction(text)
@@ -118,6 +152,8 @@ class StatusBox(QFrame):
         add("open", tr("statuses.menu.open"), self.open)
         if it.what == sl.STATUS:
             add("switch", tr("statuses.end" if it.active else "statuses.on"), self.switch)
+            if sl.can_shed(b.session, it):               # package 81: Vulnerability, one action per stack
+                add("shed", tr("statuses.menu.shed"), lambda: b.run("shed_status", sid=it.key))
             add("star", tr("statuses.menu.unstar" if it.favorite else "statuses.menu.star"),
                 lambda: b.favorite(it.key, not it.favorite))
             add("effects", tr("statuses.menu.effects"), lambda: b.open_effects(it.key))

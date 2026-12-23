@@ -32,7 +32,7 @@ def active_effects(ch):
     out = []
     for s in ch.statuses:
         if ef.is_effective(s):
-            out += [(s.sid, e) for e in s.effects]
+            out += [(s.sid, e) for e in ef.effects_of(s)]
     for f in ch.feats:
         if stv.feat_applies(ch, f):
             out += [(f.fid, e) for e in ach.effects(f)]

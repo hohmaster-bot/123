@@ -17,10 +17,11 @@ not tick. hidden / favorite are display only.
 Pure functions, frozen data.
 """
 import math
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 from typing import Dict, Optional, Tuple, Union
 
 from wp.core import bonuses as bo
+from wp.core import dice as dc
 from wp.core import formula as fm
 from wp.core.frozen import freeze_fields
 from wp.core.damage import Pool
@@ -204,6 +205,70 @@ def uses_stacks(status):
     return any(isinstance(e.value, str) and STACKS in fm.variables(e.value) for e in status.effects)
 
 
+# ------------------------------------------------------------- stacks (package 81, RULES/buffs.md "Stacks")
+# One number per status, Status.stacks (0 = 1). Every AMOUNT of the status counts that many times inside its own
+# source; a status whose formulas read "stacks" already does that and is not multiplied a second time.
+FLAGS = (bo.NO_FLANK, bo.BLOCK_RESTORE, bo.BLOCK_REGEN, bo.BLOCK_ACTION, bo.BLOCK_STAT, bo.BLOCK_BONUS,
+         "parry_cells", "shield_cells", "dex_loss_cells", "spell_armor_penalty_free")
+FLAG_PREFIXES = ("switch:", "reminder:", "absorber:")
+
+
+@dataclass(frozen=True)
+class Times(Effect):
+    """An effect whose number is not stored (a formula, a stat modifier, a value source) of a status hung N times.
+    Made on read only, never saved."""
+    times: int = 1
+
+    def nominal(self, context=None):
+        return super().nominal(context) * self.times
+
+
+def times_of(status):
+    """How many times the numbers of this status count."""
+    n = status.stacks
+    return 1 if n <= 1 or uses_stacks(status) else n
+
+
+def counted(e, n):
+    """The effect counted n times; a flag, "all" and a "replace" are no amounts and stay."""
+    if n == 1 or e.value == ALL or e.note == REPLACE or e.target in FLAGS or e.target.startswith(FLAG_PREFIXES):
+        return e
+    dice = dc.times(e.dice, n)
+    if isinstance(e.value, int) and e.stat_mod is None and e.value_source is None:
+        return replace(e, value=e.value * n, dice=dice)
+    own = {f.name: getattr(e, f.name) for f in fields(Effect)}
+    own["dice"] = dice
+    return Times(times=n, **own)
+
+
+def effects_of(status):
+    """The effects of a status as they count now: what every reader of the sheet takes."""
+    n = times_of(status)
+    return status.effects if n == 1 else tuple(counted(e, n) for e in status.effects)
+
+
+def tick_hp(status):
+    return status.per_tick_hp * times_of(status)
+
+
+def tick_dice(status):
+    return dc.times(status.per_tick_dice, times_of(status))
+
+
+def tick_restore(status):
+    n = times_of(status)
+    return {k: v * n for k, v in status.per_tick_restore.items()}
+
+
+def shown_name(status):
+    """The name of a status as every list shows it: with its number from two stacks on ("... x2")."""
+    return status.name + mark(status.stacks)
+
+
+def mark(stacks):
+    return " \u00d7%d" % stacks if stacks > 1 else ""
+
+
 def is_effective(status):
     """Active and not expired."""
     if not status.active:
@@ -220,7 +285,7 @@ def bonuses_from(statuses, context=None):
     for s in statuses:
         if is_effective(s) and s.kind != TIMER:
             ctx = _Stacks(context, max(1, s.stacks))
-            out.extend(e.as_bonus(s.name, ctx) for e in s.effects)
+            out.extend(e.as_bonus(s.name, ctx) for e in effects_of(s))
     return tuple(out)
 
 

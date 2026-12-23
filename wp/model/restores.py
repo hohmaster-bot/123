@@ -14,6 +14,7 @@ import math
 from dataclasses import replace
 from fractions import Fraction
 
+from wp.core import effects as ef
 from wp.model import blocks as blk
 from wp.model import derived_view as dv
 from wp.model import pool_view as pv
@@ -85,7 +86,7 @@ def guard(before, after):
 
 def per_tick(ch, acted):
     for i in acted:
-        for res, n in ch.statuses[i].per_tick_restore.items():
+        for res, n in ef.tick_restore(ch.statuses[i]).items():
             ch = add(ch, res, n)
     return ch
 

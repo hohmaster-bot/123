@@ -388,6 +388,17 @@ def set_status_duration(ch, sid="", remaining=0):
 
 
 @command
+def set_status_stacks(ch, sid="", stacks=1):
+    """How many times the status hangs (package 81, RULES/buffs.md "Stacks"): 1 ... effect.status_stacks_max, the row
+    of numbers of its right-click menu. Ending the status forgets the number."""
+    st = _find(ch, sid)
+    n, most = int(stacks), int(rd.const("effect.status_stacks_max"))
+    if not 1 <= n <= most:
+        raise CommandError("stacks must be 1..%d" % most, "status_stacks_range", values=(most,))
+    return commit(_put_status(ch, replace(st, stacks=n)), "set_status_stacks", "status %s x%d" % (st.name, n))
+
+
+@command
 def remove_status(ch, sid=""):
     """End an active status now (narrative reasons): inactive, time cleared; the entry stays."""
     st = _find(ch, sid)

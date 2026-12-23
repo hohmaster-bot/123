@@ -14,6 +14,7 @@ effects on the number's effect target (source_row.TARGETS); a derived row is nev
 with a manual row. Numbers: NUMBERS + "pool:<id>" + "ac:<cell>". No Qt here.
 """
 from wp.core import bonuses as bo
+from wp.core import effects as ef
 from wp.model import blocks as blk
 from wp.model import derived_view as dv
 from wp.model import source_row as sr
@@ -377,7 +378,7 @@ def _status(ch, sid):
     st = next(s for s in ch.statuses if s.sid == sid)
     ctx = dv.context(ch)
     rows = []
-    for i, e in enumerate(st.effects):
+    for i, e in enumerate(ef.effects_of(st)):
         try:
             v = int(e.resolve(ctx))
         except Exception:              # noqa: BLE001 - a broken formula counts as 0 in a view (GOTCHAS)

@@ -12,12 +12,15 @@ tip(tr, session, item) -> the hover: the kind and the record the status came fro
 from typing import Any, NamedTuple, Optional, Tuple
 
 from wp.app import change_text
+from wp.commands import action_cmds
 from wp.app import effect_text as et
 from wp.app import status_end as se
 from wp.app import status_window as sw
+from wp.core import effects as ef
 from wp.model import container_view as cv
 from wp.model import formula_vars as fv
 from wp.model import status_kinds as sk
+from wp.rules_data import rules as rd
 
 ALL, OWN, BASIC = "all", sk.OWN, sk.BASIC
 STATUS, INJURY, ITEM = cv.STATUS, cv.INJURY, cv.ITEM
@@ -81,10 +84,26 @@ def split(rows, flt):
     return on, tuple(r for r in mine if not r.active or r.hidden)
 
 
+def stack_numbers():
+    """The numbers of the stack row of a status's menu (package 81)."""
+    return range(1, int(rd.const("effect.status_stacks_max")) + 1)
+
+
+def can_shed(session, it):
+    """Is "take one off (1 action)" offered for this box: in combat, a running status with the tag (package 81)."""
+    ch = session.character
+    if ch is None or not ch.in_combat or it.what != STATUS or not it.active:
+        return False
+    st = next((s for s in ch.statuses if s.sid == it.key), None)
+    return st is not None and action_cmds.SHED_TAG in st.tags
+
+
 def title(tr, it):
     if it.what == PAIN:
         return tr("number.pain")
-    return tr("defense_row.state." + it.name) if it.what == STATE else it.name
+    if it.what == STATE:
+        return tr("defense_row.state." + it.name)
+    return it.name + ef.mark(it.data.stacks) if it.what == STATUS else it.name
 
 
 def info(tr, it):

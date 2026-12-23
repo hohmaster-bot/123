@@ -772,6 +772,15 @@
    "spells",
    "log"
   ],
+  "set_status_stacks": [
+   "attacks",
+   "defense",
+   "resources",
+   "sheet",
+   "skills",
+   "statuses",
+   "log"
+  ],
   "set_status_duration": [
    "attacks",
    "defense",
@@ -894,6 +903,16 @@
   ],
   "source_toggle": [
    "all"
+  ],
+  "shed_status": [
+   "attacks",
+   "combat",
+   "defense",
+   "resources",
+   "sheet",
+   "skills",
+   "statuses",
+   "log"
   ],
   "spend_actions": [
    "combat",
