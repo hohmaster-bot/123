@@ -18,22 +18,27 @@
   ],
   "add_counter": [
    "resources",
+   "maneuvers",
    "log"
   ],
   "edit_counter": [
    "resources",
+   "maneuvers",
    "log"
   ],
   "change_counter": [
    "resources",
+   "maneuvers",
    "log"
   ],
   "move_counter": [
    "resources",
+   "maneuvers",
    "log"
   ],
   "remove_counter": [
    "resources",
+   "maneuvers",
    "log"
   ],
   "add_drive": [
@@ -68,6 +73,7 @@
   ],
   "add_pool": [
    "resources",
+   "maneuvers",
    "class",
    "sheet",
    "defense",
@@ -81,6 +87,7 @@
    "attacks",
    "defense",
    "resources",
+   "maneuvers",
    "sheet",
    "statuses",
    "log"
@@ -116,6 +123,7 @@
   ],
   "attention_to_base_points": [
    "resources",
+   "maneuvers",
    "items",
    "notebook",
    "training",
@@ -123,6 +131,7 @@
   ],
   "attention_to_training": [
    "resources",
+   "maneuvers",
    "notebook",
    "training",
    "log"
@@ -139,6 +148,7 @@
   ],
   "buy_armor_grade": [
    "resources",
+   "maneuvers",
    "defense",
    "training",
    "trainings",
@@ -146,12 +156,14 @@
   ],
   "buy_attention_course": [
    "resources",
+   "maneuvers",
    "training",
    "trainings",
    "log"
   ],
   "buy_base_slot": [
    "resources",
+   "maneuvers",
    "items",
    "training",
    "trainings",
@@ -159,6 +171,7 @@
   ],
   "buy_combat_basics": [
    "resources",
+   "maneuvers",
    "attacks",
    "defense",
    "training",
@@ -167,6 +180,7 @@
   ],
   "buy_hp": [
    "resources",
+   "maneuvers",
    "training",
    "rest",
    "trainings",
@@ -174,6 +188,7 @@
   ],
   "buy_item_qualification": [
    "resources",
+   "maneuvers",
    "items",
    "training",
    "trainings",
@@ -181,6 +196,7 @@
   ],
   "buy_language": [
    "resources",
+   "maneuvers",
    "training",
    "trainings",
    "log"
@@ -198,12 +214,14 @@
   "buy_reaction": [
    "combat",
    "resources",
+   "maneuvers",
    "training",
    "trainings",
    "log"
   ],
   "buy_seed": [
    "resources",
+   "maneuvers",
    "notebook",
    "training",
    "trainings",
@@ -212,12 +230,14 @@
   "buy_shield_grade": [
    "defense",
    "resources",
+   "maneuvers",
    "training",
    "trainings",
    "log"
   ],
   "buy_skill_rank": [
    "resources",
+   "maneuvers",
    "skills",
    "training",
    "trainings",
@@ -225,6 +245,7 @@
   ],
   "buy_spell_upgrade": [
    "resources",
+   "maneuvers",
    "spells",
    "training",
    "trainings",
@@ -235,6 +256,7 @@
   ],
   "buy_weapon_grade": [
    "resources",
+   "maneuvers",
    "attacks",
    "defense",
    "training",
@@ -250,6 +272,7 @@
   ],
   "convert_attention": [
    "resources",
+   "maneuvers",
    "notebook",
    "training",
    "log"
@@ -287,6 +310,7 @@
    "attacks",
    "defense",
    "resources",
+   "maneuvers",
    "sheet",
    "skills",
    "statuses",
@@ -295,6 +319,7 @@
   "drive_buy_down": [
    "notebook",
    "resources",
+   "maneuvers",
    "training",
    "statuses",
    "log"
@@ -302,6 +327,7 @@
   "drive_buy_up": [
    "notebook",
    "resources",
+   "maneuvers",
    "training",
    "statuses",
    "log"
@@ -333,6 +359,7 @@
   ],
   "edit_pool": [
    "resources",
+   "maneuvers",
    "class",
    "sheet",
    "defense",
@@ -350,6 +377,7 @@
   "end_cycle": [
    "notebook",
    "resources",
+   "maneuvers",
    "statuses",
    "training",
    "log"
@@ -395,6 +423,7 @@
   ],
   "exchange_comfort": [
    "resources",
+   "maneuvers",
    "training",
    "trainings",
    "log"
@@ -415,6 +444,7 @@
   ],
   "learn_spell": [
    "resources",
+   "maneuvers",
    "spells",
    "training",
    "trainings",
@@ -431,6 +461,7 @@
   ],
   "make_language_native": [
    "resources",
+   "maneuvers",
    "training",
    "trainings",
    "log"
@@ -455,6 +486,7 @@
   ],
   "promote_skill": [
    "resources",
+   "maneuvers",
    "skills",
    "training",
    "trainings",
@@ -462,6 +494,7 @@
   ],
   "raise_heal_rating": [
    "resources",
+   "maneuvers",
    "training",
    "injuries",
    "log"
@@ -513,17 +546,20 @@
   "remove_ot_attention": [
    "injuries",
    "resources",
+   "maneuvers",
    "training",
    "log"
   ],
   "remove_ot_comfort": [
    "injuries",
    "resources",
+   "maneuvers",
    "training",
    "log"
   ],
   "remove_pool": [
    "resources",
+   "maneuvers",
    "statuses",
    "class",
    "sheet",
@@ -534,6 +570,7 @@
    "attacks",
    "defense",
    "resources",
+   "maneuvers",
    "sheet",
    "skills",
    "statuses",
@@ -554,6 +591,7 @@
   ],
   "resolve_spell_failure": [
    "resources",
+   "maneuvers",
    "spells",
    "log"
   ],
@@ -575,11 +613,13 @@
   "restore_actions": [
    "combat",
    "resources",
+   "maneuvers",
    "log"
   ],
   "restore_all_balance": [
    "combat",
    "resources",
+   "maneuvers",
    "log"
   ],
   "restore_charges": [
@@ -592,11 +632,13 @@
   ],
   "restore_mana": [
    "resources",
+   "maneuvers",
    "spells",
    "log"
   ],
   "restore_pool": [
    "resources",
+   "maneuvers",
    "class",
    "sheet",
    "defense",
@@ -605,16 +647,19 @@
   "restore_reactions": [
    "combat",
    "resources",
+   "maneuvers",
    "log"
   ],
   "return_action": [
    "combat",
    "resources",
+   "maneuvers",
    "log"
   ],
   "return_reaction": [
    "combat",
    "resources",
+   "maneuvers",
    "log"
   ],
   "run_trigger_action": [
@@ -712,6 +757,7 @@
   ],
   "set_hp_roll": [
    "resources",
+   "maneuvers",
    "sheet",
    "training",
    "log"
@@ -783,6 +829,7 @@
    "attacks",
    "defense",
    "resources",
+   "maneuvers",
    "sheet",
    "skills",
    "statuses",
@@ -792,6 +839,7 @@
    "attacks",
    "defense",
    "resources",
+   "maneuvers",
    "sheet",
    "skills",
    "statuses",
@@ -807,6 +855,7 @@
   ],
   "set_temp_hp": [
    "resources",
+   "maneuvers",
    "log"
   ],
   "set_trigger_handled": [
@@ -819,6 +868,7 @@
   ],
   "remove_mastery": [
    "resources",
+   "maneuvers",
    "sheet",
    "attacks",
    "defense",
@@ -831,6 +881,7 @@
   ],
   "set_mastery": [
    "resources",
+   "maneuvers",
    "sheet",
    "attacks",
    "defense",
@@ -843,6 +894,7 @@
   ],
   "set_mastery_pick": [
    "resources",
+   "maneuvers",
    "sheet",
    "attacks",
    "defense",
@@ -855,6 +907,7 @@
   ],
   "set_weapon_use": [
    "resources",
+   "maneuvers",
    "sheet",
    "attacks",
    "defense",
@@ -867,6 +920,7 @@
   ],
   "set_group_grants": [
    "resources",
+   "maneuvers",
    "sheet",
    "attacks",
    "defense",
@@ -916,6 +970,7 @@
    "combat",
    "defense",
    "resources",
+   "maneuvers",
    "sheet",
    "skills",
    "statuses",
@@ -924,14 +979,17 @@
   "spend_actions": [
    "combat",
    "resources",
+   "maneuvers",
    "log"
   ],
   "spend_balance": [
    "resources",
+   "maneuvers",
    "log"
   ],
   "spend_bp": [
    "resources",
+   "maneuvers",
    "log"
   ],
   "spend_charge": [
@@ -949,6 +1007,7 @@
   ],
   "spend_pool": [
    "resources",
+   "maneuvers",
    "class",
    "sheet",
    "defense",
@@ -957,10 +1016,12 @@
   "spend_reaction": [
    "combat",
    "resources",
+   "maneuvers",
    "log"
   ],
   "sprout_seed": [
    "resources",
+   "maneuvers",
    "notebook",
    "training",
    "trainings",
@@ -1031,17 +1092,20 @@
   ],
   "gain_fight_comfort": [
    "resources",
+   "maneuvers",
    "statuses",
    "log"
   ],
   "spend_reroll": [
    "rerolls",
    "resources",
+   "maneuvers",
    "log"
   ],
   "restore_reroll": [
    "rerolls",
    "resources",
+   "maneuvers",
    "log"
   ],
   "effect_add": [
@@ -1079,6 +1143,7 @@
   ],
   "gain_pool": [
    "resources",
+   "maneuvers",
    "class",
    "sheet",
    "defense",
@@ -1086,6 +1151,7 @@
   ],
   "transfer_pool_mana": [
    "resources",
+   "maneuvers",
    "class",
    "sheet",
    "defense",
@@ -1097,10 +1163,12 @@
   ],
   "restore_energy": [
    "resources",
+   "maneuvers",
    "log"
   ],
   "set_slots": [
    "resources",
+   "maneuvers",
    "spells",
    "log"
   ],

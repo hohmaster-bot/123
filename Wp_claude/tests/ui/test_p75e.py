@@ -67,7 +67,7 @@ def _():
 
 
 @S.case("keys", "the full window holds only two keys: the switch and the exit; Lite also fold, through, four pages (the fourth: a character with spells, package 80) and the eight cells of "
-        "the first row, the menus on F1, F2, F3 and F5 (package 81; the empty ones take no key); folded Lite gives F1-F5 back", (["Ctrl+Alt+Q", "Ctrl+Shift+W"], 4 + 4 + 8 + 4, ["Ctrl+Alt+H", "Ctrl+Alt+O", "Ctrl+Alt+Q", "Ctrl+Shift+W"], False, "F2"))
+        "the first row, the menus on F1-F5 (package 81: an empty one takes no key; package 83 E: everybody has ten maneuvers, so F4 is never empty); folded Lite gives F1-F5 back", (["Ctrl+Alt+Q", "Ctrl+Shift+W"], 4 + 4 + 8 + 5, ["Ctrl+Alt+H", "Ctrl+Alt+O", "Ctrl+Alt+Q", "Ctrl+Shift+W"], False, "F2"))
 def _():
     s, w, m = lite("keys", enter=False)
     m.sync()

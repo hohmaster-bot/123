@@ -699,22 +699,30 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   aggressive attack shipped as data; actions spent by the press.
 - Data: `Maneuver.special` (maneuver_records.Special; None = an old record, an attack with the weapon as before);
   `StyleLine`, `WeaponEntry.lines` / `stance_only`; `GroupStance.price`, `Feat.stance_price`; `Status.attacks`;
-  `Character.start_strip`, `start_used`; wp/rules_data/maneuvers.json; constants way.*, actions.*.
-- Code: wp/model/special.py (prices, numbers of a press), wp/commands/special_cmds.py (one press: price, actions,
-  iteration, statuses, what it gives), wp/model/standard.py + wp/commands/standard_cmds.py (the ten; `armed()` is the
-  one order of what one is armed with), wp/commands/action_cmds.pay_press (actions of every press),
-  wp/model/style_lines.py, stance_price.py, start_strip.py; words: wp/app/special_rows.py, standard_rows.py,
-  roll_text.py; window: wp/ui/special_dialog.py, attack_list.py, start_strip.py, stance_pick.py.
+  `Character.start_strip`, `start_used`; wp/rules_data/maneuvers.json. Code: wp/model/special.py, standard.py,
+  style_lines.py, stance_price.py, start_strip.py; wp/app/special_rows.py, standard_rows.py, press_data.py, roll_text.py;
+  wp/ui/special_dialog.py, attack_list.py, start_strip.py, stance_pick.py.
+- Commands: special_cmds (one press: price, actions, iteration, statuses, what it gives), standard_cmds.use_standard,
+  start_cmds (mark_start, close_start_strip), action_cmds.pay_press (actions of every press).
+- Views: "maneuvers" (rows, grey with the reason), "statuses" (start_strip), "attacks".
+- Numbers: constants way.*, actions.*; standard.number() (CMB + maneuver:<id> + the armed thing).
 - Rules: RULES/combat.md "Special attacks", "Standard attacks and maneuvers", "Styles", "Start of combat", "Actions";
   buffs.md "When a status ends" (after N attacks).
 - Tests: model/test_p83c, d, g; ui/test_p83e, f (the acceptance style), h; breaks/pkg83.py.
+- Limits: an unarmed special attack needs empty weapon hands; a special attack that cannot be paid is refused (the one
+  exception to "warn, never block").
 
 ## Ways of a wheel item (the outer circle)
 - What: (package 83 F) an item of a radial menu may have "ways": the cells of an outer circle. Only attacks and
   maneuvers have them, in any menu (own ones too). The word "ring" is only ours; on screen: "outer circle".
-- Code: wp/app/radial_ways.py (of(session, tr, cell) -> Way(..., do) - a new kind of item gets ways by one function
-  there and one branch in radial_ring.press); wp/app/radial.py (reach, per_page, row, cell_at, move: Qt-free, numbers);
-  wp/ui/radial_ring.py (drawing, the press), radial_window.py (hold, pages, menus), radial_paint.py (sectors, plate).
-- Behaviour: the sector is held while the mouse is in the band; further out than the margin only the direction counts
-  and the INNER item is lit; a grey cell does nothing and says why.
+- Data: none saved: wp/app/radial_ways.py builds Way(..., do) from the character; numbers of the circle in
+  wp/app/radial.py (reach, per_page, row, cell_at, move: Qt-free). Code: radial_ways.of(session, tr, cell) - a new kind of
+  item gets ways by one function there and one branch in radial_ring.press; wp/ui/radial_ring.py (drawing, the press),
+  radial_window.py (hold, pages, menus), radial_paint.py (sectors, plate).
+- Commands: none of its own (the press calls the same commands as the list of attacks).
+- Views: the radial menu only.
+- Numbers: BAND 90, BEYOND 24, BACK 6, a cell 96 px with a name, 56 px with a picture, at most 12 on a page.
+- Rules: RULES/combat.md "Special attacks"; UI/DESIGN_DECISIONS_2026-12-23.md.
 - Tests: model/test_p83i (geometry), ui/test_p83j; breaks/pkg83.py.
+- Limits: the sector is held while the mouse is in the band; further out than the margin only the direction counts and
+  the INNER item is lit; a grey cell does nothing and says why.

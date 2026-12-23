@@ -4,9 +4,8 @@ reminders of the start of combat; a pressed button stays marked. No window; it g
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import attack_rows as ar
+from wp.app import press_data as pd
 from wp.app import special_rows as sr
-from wp.model import stance_price as stp
-from wp.model import start_strip as sst
 from wp.theme import qss
 from wp.ui import components as cp
 from wp.ui import roll_copy as rc
@@ -71,7 +70,7 @@ class StartStrip(QFrame):
         """Built anew from the character of now; True while there is something to show."""
         ch = session.character
         self._clear()
-        if not sst.offered(ch):
+        if not pd.offered(ch):
             self.hide()
             return False
         self.title.setText(tr("start_strip.title"))
@@ -84,8 +83,8 @@ class StartStrip(QFrame):
         return True
 
     def _stances(self, tr, ch):
-        for f in sst.stances(ch):
-            price = stance_pick.price_words(tr, stp.options(ch, f))
+        for f in pd.stances(ch):
+            price = stance_pick.price_words(tr, pd.stance_options(ch, f))
             text = (f.title or f.fid) + (" (%s)" % price if price else "")
             fid = None if f.fid == ch.active_stance else f.fid
             self._button("stance:" + f.fid, text, lambda v=fid: stance_pick.take(self.block.win, self.block.run, v),
@@ -95,7 +94,7 @@ class StartStrip(QFrame):
         actives = {}
         for fid, aid, name, text, hover in session.reminders_view().get("actives", ()):
             actives.setdefault(fid, []).append((aid, name, text, hover))
-        for f in sst.abilities(ch):
+        for f in pd.abilities(ch):
             title = f.title or f.fid
             for aid, name, text, hover in actives.get(f.fid, ()):
                 key = "active:%s:%s" % (f.fid, aid)
@@ -117,7 +116,7 @@ class StartStrip(QFrame):
         return r
 
     def _specials(self, tr, ch):
-        for m, view in sst.specials(ch):
+        for m, view in pd.specials(ch):
             row = ar.maneuver_row(ch, view)
             price = sr.price_text(tr, row)
             tip = "\n".join(x for x in (m.description, sr.reason_text(tr, row)) if x)
@@ -125,7 +124,7 @@ class StartStrip(QFrame):
                          lambda k=m.mid: rc.copy_maneuver(self.block.win, k), tip=tip, on=row["available"])
 
     def _notes(self, tr, session, ch):
-        for n in sst.notes(ch):
+        for n in pd.notes(ch):
             row = QWidget()
             line = QHBoxLayout(row)
             line.setContentsMargins(0, 0, 0, 0)

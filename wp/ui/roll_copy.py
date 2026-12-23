@@ -6,12 +6,12 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QMenu, QPushButton
 
 from wp.app import attack_rows as ar
+from wp.app import press_data as pd
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import roll_text as rt
 from wp.app import special_rows as sr
 from wp.app import standard_rows as sdr
-from wp.model import standard as std
 from wp.ui import components as cp
 
 SAVES = ("fort", "ref", "will")          # the numbers that are a roll of the player
@@ -63,7 +63,7 @@ def attack_of(tr, session, rid):
 
 def _aimed(tr, win, rows):
     """Package 83 E1: -N to hit and +N to the lucky attack (its number gets lower by N)."""
-    n = std.aimed(win.session.character)
+    n = pd.aimed_number(win.session.character)
     return [dict(r, to_hit=r["to_hit"] - n, lucky=r["lucky"] - n, name="%s, %s" % (r["name"], tr("way.aimed")),
                  hit_lines=tuple(r["hit_lines"]) + (("way_aimed", -n, ()),)) for r in rows]
 
@@ -75,11 +75,11 @@ def copy_attack(win, run, rid, way=""):
     if not rows:
         return None
     chosen = parts(session)
-    if way == std.AIMED:
+    if way == pd.AIMED:
         rows = _aimed(tr, win, rows)
         chosen = chosen if not chosen or "lucky" in chosen else chosen + ("lucky",)
     text = rt.attack(tr, rows, fmt(session), chosen)       # the text BEFORE the count goes on
-    if way == std.AGGRESSIVE and text:
+    if way == pd.AGGRESSIVE and text:
         text += rt.NL + "%s: %s" % (rt.clean(tr("way.aggressive")), rt.clean(tr("way.aggressive.text")))
     what = ", ".join(short(r["name"], r["to_hit"]) for r in rows)
     result = None
@@ -132,8 +132,8 @@ def way_of(session, row):
 
 def attack_ways(win, run, rid):
     """The two ways of pressing an attack of a weapon (package 83 E1) as menu entries: (text key, action)."""
-    return (("way.aimed", lambda: copy_attack(win, run, rid, std.AIMED)),
-            ("way.aggressive", lambda: copy_attack(win, run, rid, std.AGGRESSIVE)))
+    return (("way.aimed", lambda: copy_attack(win, run, rid, pd.AIMED)),
+            ("way.aggressive", lambda: copy_attack(win, run, rid, pd.AGGRESSIVE)))
 
 
 def copy_standard(win, mid, record="", run=None):

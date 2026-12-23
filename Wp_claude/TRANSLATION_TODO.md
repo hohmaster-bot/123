@@ -4,23 +4,11 @@
 
 Заклинания и псионические силы: заклинания не переводятся, решение владельца (пакет 60).
 
-## Нет в ru.json (4)
+## Нет в ru.json (0)
 
-### settings (4)
-- `settings.special_folded`
-- `settings.special_folded.desc`
-- `settings.standard_open`
-- `settings.standard_open.desc`
+## Нет в en.json (0)
 
-## Нет в en.json (4)
-
-### settings (4)
-- `settings.special_folded`
-- `settings.special_folded.desc`
-- `settings.standard_open`
-- `settings.standard_open.desc`
-
-## Лишние ключи (нигде не нужны) (3805)
+## Лишние ключи (нигде не нужны) (3806)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1885,6 +1873,7 @@
 - `journal.cmd.use_attack`
 - `journal.cmd.use_consumable`
 - `journal.cmd.use_maneuver`
+- `journal.cmd.use_standard`
 - `journal.cmd_other`
 - `journal.field.absorbers`
 - `journal.field.actions_current`

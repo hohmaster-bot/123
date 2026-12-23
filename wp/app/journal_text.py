@@ -22,7 +22,7 @@ CMD = "journal.cmd."
 OTHER = "journal.cmd_other"
 UNDO = ("undo", "redo")
 VALUE_PREFIXES = ("journal.value.",) + tuple(i18n.SHOWN_PREFIXES) + ("skill.", "damage_type.", "drive_type.", "btype.",
-                                                                     "rules.", "tier.", "settings.")
+                                                                     "rules.", "tier.", "settings.", "std.maneuver.")
 FIELD_PREFIXES = ("journal.field.", "form.field.", "catalog.field.", "rules.", "settings.")
 _OPT = re.compile(r"\[([^\[\]]*)\]")
 _PH = re.compile(r"\{([?!+]?)([a-z_0-9.]+)(?:@([a-z_]+))?\}")

@@ -9,8 +9,8 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, 
 from wp.app import create as cr
 from wp.app import effect_editor as ee
 from wp.app import effect_text as et
+from wp.app import press_data as pd
 from wp.app import special_form as sf
-from wp.core import triggers as tg
 from wp.ui import components as cp
 from wp.ui import create_boxes as cb
 from wp.ui.dialog_size import SizedDialog
@@ -190,7 +190,7 @@ class LineForm(SizedDialog, QDialog):
         first = (tuple(self.row.get("triggers") or ()) or ({},))[0]
         self.event = QComboBox()
         self.event.addItem(tr("create.line.no_event"), "")
-        for event in tg.TABLE["events"] + ["manual"]:
+        for event in pd.trigger_events():
             self.event.addItem(tr("choice.event." + event), event)
         self.event.setCurrentIndex(max(0, self.event.findData(first.get("event", ""))))
         form.addRow(tr("create.line.event"), self.event)

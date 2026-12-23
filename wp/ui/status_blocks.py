@@ -12,8 +12,8 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWi
 
 from wp.app import change_text
 from wp.app import favorite_names as fn
+from wp.app import press_data as pd
 from wp.i18n import i18n
-from wp.model import start_strip as sst
 from wp.ui import components as cp
 from wp.ui import run_action as act
 from wp.ui.blocks import Block
@@ -191,7 +191,7 @@ class RemindersBlock(_Scroll):
 
     def striking(self):
         ch = self.session.character if self.session is not None else None
-        return sst.offered(ch)
+        return pd.offered(ch)
 
     def toggle(self):
         self.opened = self.opened is False if self.striking() else self.area.isHidden()
@@ -281,7 +281,7 @@ class RemindersBlock(_Scroll):
             row.addWidget(x)
             self.list.addLayout(row)
         self.trigger_rows = {}
-        moved = {n.nid for n in sst.notes(self.session.character)} if striking else set()
+        moved = {n.nid for n in pd.notes(self.session.character)} if striking else set()
         for nid, src, text, action, target, amount, _handled in self.data.get("triggers", ()):
             if nid in moved:                   # it stands in the strip
                 continue

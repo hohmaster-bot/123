@@ -174,6 +174,7 @@ def statuses(ch, session=None):
     from wp.model import trigger_view as tv
     return {"container": cv.container_view(ch), "active": al.active_list(ch), "favorites": scr.favorites(ch),
             "reminders": scr.reminders(ch), "triggers": tv.notes_view(ch), "manual_conditions": ch.manual_conditions,
+            "start_strip": (ch.start_strip, ch.start_used),     # package 83 D3
             "not_backed": links.not_backed(ch), "summons": summons_rows(ch), "actives": _actives(ch)}
 
 

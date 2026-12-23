@@ -1,0 +1,33 @@
+"""Package 83: what the window asks the model about the new presses and the start of a combat (D25: wp/ui sees only
+wp/app)."""
+from wp.core import triggers as tg
+from wp.model import records as rec
+from wp.model import stance_price as stp
+from wp.model import standard as std
+from wp.model import start_strip as sst
+
+AIMED, AGGRESSIVE = std.AIMED, std.AGGRESSIVE
+aimed_number = std.aimed
+stance_options = stp.options
+offered, stances, abilities = sst.offered, sst.stances, sst.abilities
+specials, notes = sst.specials, sst.notes
+
+
+def trigger_events():
+    """The events a trigger of a style line may wait for, and "by hand"."""
+    return tuple(tg.TABLE["events"]) + ("manual",)
+
+
+def special_preset(ch, rid):
+    """What a new special attack made from the attack rid starts with: its weapon and group."""
+    record = next((r for r in tuple(ch.attacks) + tuple(rec.visible(ch)) if r.rid == rid), None)
+    if record is None:
+        return {}
+    if rec.is_unarmed(ch, record.item):
+        way = "natural" if record.item != rec.UNARMED else "unarmed"
+        return {"with": way, "required_tags": ("unarmed",) if record.item == rec.UNARMED else (),
+                "special": {"with_what": way}}
+    if any(e.gid == record.group for e in ch.weapons):
+        return {"required_group": record.group, "required_tags": (record.group,)}
+    item = next((x for x in ch.items if x.iid == record.item), None)
+    return {"required_tags": ((item.wkind or record.group) if item is not None else record.group,)}

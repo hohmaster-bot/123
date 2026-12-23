@@ -209,7 +209,9 @@ hover lines, the ranges of the ENEMY's attack roll total against THIS side, one 
 - every layer that is not zero, by its short name (уклонение, щит, доспех, парирование, природная броня, удача ...);
 - roll == AC: «ровно: решает ведущий»; above: «попал».
 AC above 20: the vulnerability line overlaps the first layers; it stays its own first line and every other range keeps
-its full length. No roll of 1 or more that low (AC 10 or less): no vulnerability line (Q532).
+its full length. The line is ALWAYS there, also at 0 and below [OWNER 2026-12-23, package 83, Q532: an enemy with a
+fourth attack rolls low totals]: AC 10 «до 0 уязвимость у врага / 1–9 мимо / 10 ровно / 11 и больше попал», AC 8
+«до −2 ...», AC 5 «до −5 ...».
 A side with a second number (parry instead of armor) shows that list too, under a thin line «парирование».
 The flat-footed and touch numbers of the title line have their lists on its hover.
 Examples: AC 15 (dodge 3, shield 2): «до 5 уязвимость у врага / 6–9 мимо / 10–12 уклонение / 13–14 щит / 15 ровно /
@@ -297,12 +299,18 @@ For every part of a hit (each damage type on its own), in this order:
 (The owner's list in package 22 named "percent modifier -> flat -> absorbers -> temp HP"; the code does a, b, c as
 above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, closed in package 24, ARCH/decision_log.md.)
 
-#### Damage taken [OWNER 2026-12-23, package 81]
-- Effect target damage_taken («Урон по вам +»): a flat number, never negative (less damage is DR). Once per HIT («Получить
-  урон»), not per part; not for damage by rounds; not for damage to the balance alone.
-- It joins the LARGEST part of the hit that goes to HP (after its percent; the first of equals), right before the flat
-  reduction (step b), so DR takes from the sum; the signed percent of step c applies to it too (immune stays immune).
-  A hit with no HP part (stat damage only) gets nothing. The damage window shows its own line «уязвимость +N».
+#### Damage taken [OWNER 2026-12-23, packages 81 and 83 (Q535 CHANGED)]
+- Effect target damage_taken («Урон по вам +»): a flat number, never negative (less damage is DR). It goes BEFORE the
+  resistances (percent) and BEFORE DR: it joins the number of the row before every step.
+- Once per HIT («Получить урон»), to the MAIN damage = the first row of the hit that takes HP and has damage. A hit
+  whose only damage is damage / drain of a characteristic: once to the first such row. Damage to the balance alone:
+  nothing. The damage window shows its own line «уязвимость +N».
+- Damage by rounds of a status (bleeding, burning, poison ...): once for each status that deals damage in this tick,
+  before resistance and DR where they apply; not multiplied by the stacks of that status. The HP loss of «при смерти» /
+  «без сознания» is no damage: nothing is added. Healing: nothing.
+- Tests: +6 (three vulnerabilities), hit 5 slashing, DR 3 -> 8. Hit 4 slashing + 9 fire, +6: the slashing row takes it.
+  Bleeding 2 -> 8; bleeding 2 x3 stacks -> 12; two statuses 2 and 1 -> 8 + 7. Dying -2 -> 2. A hit of 2 damage to Str
+  with +2 -> 4.
 
 #### Damage order and percent modifiers [OWNER, package 17]
 - Effect target "percent:<damage type>": a SIGNED percent: -100 = immunity, -50 = half, +50 = takes 50% more. One value
@@ -324,8 +332,12 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
 - Shift 1, Move 1, Standard 2, Full-round 3, Complete round 4 actions.
 - [OWNER, package 26 A] Actions are a resource: 3 per turn (data constant), effects "actions_max" add more (spells,
   abilities, items, statuses; typed stacking). They come back on the zero-initiative tick and at the end of combat.
-  Attack records, maneuvers, quick buttons and spells may show a cost in actions (the costs above are presets);
-  nothing is spent automatically: the player presses spend.
+  Attack records, maneuvers, quick buttons and spells show a cost in actions (the costs above are presets).
+- [OWNER 2026-12-23, package 83 B; replaces "nothing is spent automatically"] In combat a press spends its actions by
+  itself, one undo: an attack 1 (a two-weapon pair is one press), a special attack what it says, a standard maneuver 1
+  or 2, a spell its casting time, a free attack 0. The number of a record can be changed. Not enough: the actions stop
+  at 0 and it is said ("needed 2, had 1"); never refused. Out of combat nothing is spent. "Spend / give back an action"
+  stay.
 
 #### Attack tag and iteration [OWNER]
 - Options spent in own turn may carry tag "attack" (player sets tags himself, spells needing attack roll too).
@@ -420,8 +432,8 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
 - Maneuver fields [OWNER, package 12 B]: id (made by the program), name, description, required_tags (weapon group ids,
   weapon kind ids = the catalog card id of the weapon, and the special tag "unarmed"), tag_mode ("any" default |
   "all"), modifiers (to_hit and damage numbers, untyped, plus an optional effects list in the usual effect structure,
-  applied to this maneuver's attack only with the usual stacking), cost_actions, cost_balance, cost_spirit (RECORD
-  ONLY: nothing is spent automatically), required_feat (optional feat id: unavailable unless the feat is owned; a
+  applied to this maneuver's attack only with the usual stacking), cost_actions, cost_balance, cost_spirit (package 83:
+  the press pays them, see "Special attacks"), required_feat (optional feat id: unavailable unless the feat is owned; a
   feat's granted_maneuvers ids are shown on the maneuver as "granted by"), condition_tag, favorite, source (free
   label: style / class / feat), notes, extra (unknown future keys, kept on save/load, never interpreted).
   Commands: add_maneuver, edit_maneuver (any field), remove_maneuver.
@@ -508,7 +520,7 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
 
 #### A maneuver that is an attack [OWNER, package 80, Q529]
 A maneuver with an attack roll counts as an attack of the round: copying it in combat uses the present penalty (in the
-number too) and moves the iteration, like a weapon attack; its actions, balance and spirit are still only shown. Tick
+number too) and moves the iteration, like a weapon attack; its price is paid by the press (package 83). Tick
 "counts as an attack": on by default with weapon tags or a to-hit number, else off; the combat maneuver roll follows the
 same tick. A free attack by a maneuver is not built.
 
@@ -537,6 +549,50 @@ same tick. A free attack by a maneuver is not built.
 - Standard PF, but dice damage is affected by morale and pain. Editor unfinished [BETA]:
   level-scaled damage, damage types, areas, range.
 
+#### Special attacks [OWNER 2026-12-23, package 83 C]
+- A maneuver record with its own way of pressing. Fields: the roll ("attack" / "CMB maneuver" / "no roll"); with what
+  (weapon tags / unarmed / natural / anything, and only some weapon kinds); the stance it needs; the damage (of the
+  weapon / plus dice / own dice only / none), dice steps, Str on own dice, the type; wider critical; strikes, fewer or
+  more with a penalty, "once per natural attack"; extra strikes "if it hit" with an own number (added to the penalty,
+  never instead of it); no iteration penalty / does not move the iteration; price: actions, balance (or all of it),
+  spirit, mana, reactions, a resource (or all of it), charges; it gives: a resource, balance, a status on oneself; the
+  enemy's save with a DC (a formula); text "if it hit"; "offer at the start of combat".
+- A press: the text of the roll is copied, the price is paid, what it gives is given, in combat the actions are spent and
+  the iteration moves. One undo. A special attack that cannot be paid is refused (the one exception to "warn, never
+  block"); it is grey with the reason in words.
+- Seen under its weapon in the attack list (folding "Special: N"), in the outer circle of the wheels, on the quick panel;
+  a record with the roll "CMB" or "no roll" stands with the maneuvers.
+
+#### Standard attacks and maneuvers [OWNER 2026-12-23, package 83 E]
+- Shipped as data, not copied onto the sheet, nothing to buy or delete; every rule set.
+- For every weapon: "aimed attack" (1 action): -N to hit, +N to the lucky attack (its number goes down by N); N = 1,
+  from level 4: 2, from 8: 3, every 4 levels (constants way.aimed.*). "Aggressive attack" (1 action): an ordinary attack;
+  you get a status -2 AC for 1 round (used again: renewed, not added); text "two raises on this attack: a chance of a
+  critical". No "all natural attacks".
+- Ten maneuvers against CMD, all with the tag attack (they move the iteration): trip 1, disarm 1, bull rush 1, feint 1,
+  overrun 1, sunder 1, grapple 2, dirty trick 2, drag 2, reposition 2 actions (wp/rules_data/maneuvers.json).
+- The number without a weapon = the general CMB (all statuses) + effects "maneuver:<id>" (typed stacking, one pile with
+  "cmb") + the iteration. With an armed thing: the same + the mastery attack bonus of the group it is used with + effects
+  limited to this weapon; a weapon one is not qualified with: -4. An effect limited to a weapon counts only with it.
+  Test: BAB 2, Str +2, medium: CMB 4; trip 4, with a sword (mastery +1) 5, a fist (qualified) 4, an axe without the
+  qualification 0; +2 to CMB: 6 / 7 / 6 / 2; +2 to trip on the sword: sword 7, others unchanged; second attack -5.
+
+#### Styles: level lines and the stance of a style [OWNER 2026-12-23, package 83 D]
+- A style / weapon group has level lines: level, weapon kinds (optional), "only in the stance", effects, text, a trigger
+  (optional). From its level a line works by itself while a weapon of the style (or of the kinds) is in use: its effects
+  have the source "Style: <name>".
+- A style may say "works only in the stance": without the active stance its special attacks and lines are off (single
+  ones can be excluded).
+- The resource of a style is an ordinary resource; it changes only by hand and where a special attack says.
+
+#### Start of combat [OWNER 2026-12-23, package 83 D]
+- At the start of a combat a quiet strip (not a window) stands at the top of "Reminders" (opened by itself even when
+  folded; in Lite the panel "Reminders", or the panel "Fight" on a page without it): "A fight begins: use, if you can".
+  Buttons: stances (style stances first, with the price), class abilities and special attacks with the tick "show at the
+  start of combat", the reminders of the event combat_start. A pressed button is marked. It goes away by itself with the
+  first attack / maneuver / spell, the first zero initiative, the end of combat, or its cross. Nothing to offer = no
+  strip.
+
 #### Stances
 - Special feats with checkbox. ONE active stance per character [OWNER, package 13, Q81]: classic (class) stances are
   ordinary stance feats.
@@ -553,6 +609,8 @@ same tick. A free attack by a maneuver is not built.
   (buffs.md "Block effects"): block_bonus {type dodge, scope ac} + cannot_be_flanked on the stance feat. Test: Dex 14,
   dodge +1, shield 2: stance off -> front 15, flank 10 [OWNER 2026-12-23: flanked loses the dodge]; stance on ->
   front 12, flank 12.
+- [OWNER 2026-12-23, package 83 D] A stance can have a price, also a choice ("10 spirit / 1 BP / 4 mana": a small
+  question which); it is paid when the stance is taken. Changing the stance in combat costs no action, no warning.
 - Tests: the stance effect applies only while active; switching stances; refusals (not owned, not a stance); removing
   the feat clears active_stance; end_combat keeps it; the view; not in the container.
 
@@ -814,6 +872,8 @@ Mechanism: ARCH/mechanisms.md#rerolls.
   spell_resistance, spell_price_discount. Older ones: ac, attack, damage, save, save:<id>, skill, skill:<id>,
   initiative, cmb, cmd, speed, crit_range, lucky, touch_armor, armor_slowdown_reduction, spell_penalty_mana,
   spell_failure_pct, twf_reduction, block_*.
+- [OWNER 2026-12-23, package 83] Also: no_iterative (above 0: no iteration penalty), no_dodge (no dodge bonus to AC),
+  cannot_be_flanked, maneuver:<id> (one of the ten maneuvers everybody has; combat.md "Standard attacks and maneuvers").
 - Sources and stacking: ARCH/mechanisms.md#effects-and-targets (the package 16 text: ARCH/rules_archive.md).
 - Ability scores: score = stored score + stat:<id> effects; the modifier and everything built on it follow. A stat
   effect whose value comes from a stat modifier or a formula reads the STORED scores (no loops, assumption Q118).
@@ -940,6 +1000,9 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
   отдыха» (owner, package 74, Q502). «Вручную»: by hand only.
 - By hand it ends at once, without a question; undo brings it back.
 - A running status that gets a number of rounds counts them from now.
+- [OWNER 2026-12-23, package 83 D] One more end: "after N attacks". In combat every press of an attack (a free one too)
+  counts; the status goes after the N-th. The special attack that gives the status does not count itself. Test: 2
+  attacks: on after the first, off after the second.
 - The older kinds stay for what already has them: instant, rounds asked when it starts, "more than 20 rounds = until ended"
   (package 58), keep_on_long_rest (Q498).
 - Tests: 3 rounds: on after ticks 1 and 2, off after tick 3; five statuses with the five ends: 3 ticks, end of combat, short
@@ -976,7 +1039,8 @@ of the status. Where RULES differ from PF1e, RULES win:
 - A status whose formulas read "stacks" (cumulative, package 37) takes the same number from the row, and nothing is
   multiplied a second time. A spell cast again still only renews the rounds.
 - Base status «Уязвимость» (module classic, «Базовые», debuff; until the combat ends, never by rounds): per stack
-  damage taken +2 (defense.md) and the MAXIMUM of reactions -1 (never below 0). In combat its menu has «Снять одну
+  damage taken +2 (defense.md: every hit and every status that deals damage by rounds, package 83) and the MAXIMUM of
+  reactions -1 (never below 0). In combat its menu has «Снять одну
   (1 действие)»: 1 action (constant effect.status_shed_actions) takes one stack off, at one the status ends.
 - Tests: two stacks, a hit of 1 -> 5 HP and 5 balance; DR 3: 1 + 4 = 5 -> 2; +1 x3 = +3; morale +1 x3 and +2 x1 -> 3;
   "1d4" x3, all fours -> 12; stacks 10 refused.
@@ -3757,6 +3821,13 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | magic.circle_mana | [0, 1, 3, 5, 7, 9, 11, 13, 15, 17] | mana | mana cost by circle 0..9 |
 | magic.concentration_base | 10 | DC | concentration DC = base + per_ot * OT |
 | magic.concentration_per_ot | 2 | DC | concentration DC per OT gained |
+| special.die_next | {"1": "1d2", "1d2": "1d3", "1d3": "1d4", "1d4": "1d6", "1d6": "1d8", "1d8": "2d6", "2d6": "3d6", "3d6": "4d6", "4d6": "6d6", "1d10": "2d8", "2d8": "3d8", "1d12": "3d6", "2d4": "2d6"} | dice | the next weapon die one step higher (special attacks, owner 2026-12-23) |
+| special.max_strikes | 5 | strikes | strikes of one special attack at most |
+| way.aimed.base | 1 | points | aimed attack: -N to hit and +N to the lucky attack (package 83 E) |
+| way.aimed.per_levels | 4 | levels | aimed attack: N grows by one at every so many levels |
+| way.aggressive.ac | -2 | AC | aggressive attack: the AC penalty of its status |
+| way.aggressive.rounds | 1 | rounds | aggressive attack: how long its status lasts |
+| actions.attack | 1 | actions | an attack of the round: the actions a press spends (package 83 B) |
 | actions.standard | 2 | actions | a standard action (shift 1, move 1, full-round 3) |
 | magic.metamagic_mana_per_circle | 2 | mana | metamagic: each +1 circle raises the spell mana cost by this (RULES/spells.md Metamagic, package 54) |
 | magic.slot_overload_mult | 2 |  | slot casters and cantrips: overload = this * actions |
@@ -3921,6 +3992,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | balance_regen | balance regen per tick |
 | base_slots | base slots |
 | bp_max | max BP |
+| cannot_be_flanked | you cannot be flanked; the value is not used, write 1 |
 | check: | an ability check (check:con): situational texts only, the sheet has no check number (package 38, Endurance) |
 | comfort_max | max comfort |
 | comfort_rate_bonus | training per comfort point in exchange_comfort |
@@ -3928,7 +4000,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | crit_mult | crit multiplier (weapon id = that weapon only) |
 | damage_part: | one more part of the damage of every weapon attack (package 73): Effect.dice + the value, of this damage type; shown only |
 | damage_per_pain | damage bonus per pain point (race rule) |
-| damage_taken | added once to every HIT on the character, to the largest part, before the damage reduction (package 81); never below 0; not for damage by rounds |
+| damage_taken | added once to every HIT on the character (the first HP row with damage) and once to every status that deals damage by rounds, before resistances and damage reduction (packages 81, 83); never below 0 |
 | dex_loss_cells | AC cells losing Dex and dodge: cells added (value >= 0) or removed (value < 0) (package 24 B2) |
 | dex_loss_chance_pct | percent chance that the Dex loss is cancelled in a Dex-loss cell (package 24 B2) |
 | dr | damage reduction vs physical damage; Effect.note = the bypass text: a physical type named in it goes through this entry (package 74), the rest is narrative; Effect.stacks: total = the largest non-stacking entry + all stacking entries |
@@ -3943,10 +4015,13 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | load_mod | added to the Str modifier used for the load thresholds |
 | mana_level | the most one spell may cost in mana (level + this) |
 | mana_max | max mana |
+| maneuver: | one of the maneuvers everybody has (package 83 E): maneuver:trip ...; typed like cmb; a weapon limit of the effect counts only with that weapon |
 | max_dex | Dex cap of the worn armor (only when a cap exists) |
 | morale_scale | count the morale scale X higher (defense.md; the scale stays -10..10) |
 | move: | a movement mode (move:fly, move:swim, move:climb): value in feet, note = the quality text (package 36) |
 | natural_regen_percent | the HP a rest gives changed by this percent (100 = double; package 36, rule switch) |
+| no_dodge | no dodge bonus counts (package 83); the value is not used, write 1 |
+| no_iterative | attacks without the penalty of the round (package 83); the value is not used, write 1 |
 | pain_cap | pain count at which the character dies (default 8) |
 | pain_penalty_per_pain | roll penalty per pain point (default 1; -1 makes 0, never below 0) |
 | pain_reduction | the effective pain lowered by N, never below 0 (package 36, rule switch) |

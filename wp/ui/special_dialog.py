@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout
                                QVBoxLayout, QWidget)
 
 from wp.app import create as cr
+from wp.app import press_data as pd
 from wp.app import special_form as sf
 from wp.app import special_preview as sp_view
 from wp.i18n import i18n
@@ -153,20 +154,5 @@ def open_special(win, mid="", preset=None, session=None, done=None, save=None):
 def from_attack(win, rid):
     """"A new special attack with this weapon": the weapon and its group filled."""
     session = win.session
-    ch = session.character
-    from wp.model import records as rec
-    record = next((r for r in tuple(ch.attacks) + tuple(rec.visible(ch)) if r.rid == rid), None)
-    preset = {}
-    if record is not None:
-        group = record.group if any(e.gid == record.group for e in ch.weapons) else ""
-        if rec.is_unarmed(ch, record.item):
-            preset = {"special": {}, "with": "natural" if record.item != rec.UNARMED else "unarmed"}
-            preset["required_tags"] = ("unarmed",) if record.item == rec.UNARMED else ()
-            preset["special"] = {"with_what": preset["with"]}
-        elif group:
-            preset = {"required_group": group, "required_tags": (group,)}
-        else:
-            item = next((x for x in ch.items if x.iid == record.item), None)
-            tag = (item.wkind or record.group) if item is not None else record.group
-            preset = {"required_tags": (tag,)}
+    preset = pd.special_preset(session.character, rid)
     return open_special(win, "", preset)
