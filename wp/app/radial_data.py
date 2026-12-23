@@ -5,7 +5,7 @@ from wp.app import lite_data as ld
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.settings import radial_menus as _menus
-from wp.settings.radial_menus import LIST, PAGE_ITEMS, SHIPPED_IDS, SOURCES, TIMES  # noqa: F401
+from wp.settings.radial_menus import LATE_KEYS, LIST, PAGE_ITEMS, SHIPPED_IDS, SOURCES, TIMES  # noqa: F401
 
 
 def menus(session):
@@ -37,7 +37,32 @@ def items(session, tr, m, lite=True, tabs=()):
         return tuple(_cell(qc.PAGE, p["id"], ld.page_name(tr, p)) for p in ld.pages(session))
     if m["source"] == "attacks":
         return tuple(_cell(qc.ATTACK, r["id"], qm.attack_name(tr, r)) for r in qm.attacks(session))
+    if m["source"] == "spells":
+        return tuple(_cell(qc.SPELL, s.spid, s.name) for s in known_spells(session))
+    if m["source"] == "stances":
+        return tuple(_cell(qc.STANCE, s.fid, s.title) for s in qm.stances(session))
     return tuple(_cell(qc.MANEUVER, r["id"], r["name"]) for r in qm.favorite_maneuvers(session))
+
+
+def known_spells(session):
+    """The spells the character knows, as their menu shows them (package 81): the favourites first, then the last cast,
+    then by circle."""
+    ch = session.character
+    if ch is None:
+        return ()
+    cast = {}
+    for e in reversed(ch.log):
+        if e.command == "cast_spell":
+            cast.setdefault(dict(e.params).get("spid", ""), len(cast))
+    return tuple(sorted(ch.spells, key=lambda s: ("spell:" + s.spid not in ch.favorites, cast.get(s.spid, len(ch.log)),
+                                                  int(s.circle), s.name)))
+
+
+def has_items(session, m):
+    """Is there anything in the menu for this character? An empty one takes no key (package 81)."""
+    if m["source"] == "pages":
+        return True
+    return bool(items(session, lambda k, **_kw: k, m))
 
 
 def _charges(session, cell):
@@ -76,7 +101,7 @@ def live(session, tr, cell, st):
         o = ui_data.cast_offer(session, spid=cell["id"])
         if o["refusal"] is None and o["circle"]:
             return tr("radial.mana", n=o["mana"])
-        return st.count
+        return tr("radial.cantrips", n=st.count) if st.count else ""       # a bare number would read as a price
     if kind == qc.STATUS:
         found = qc.find_status(session, cell["id"])
         if found is not None and found.active and st.count and found.duration == "ticks":

@@ -3,6 +3,8 @@ PA = ("model/test_p81a.py",)
 PB = ("ui/test_p81b.py",)
 PC = ("model/test_p81c.py",)
 PW = ("ui/test_p81c.py",)
+PD = ("ui/test_p81d.py",)
+KT, RD = "wp/app/key_table.py", "wp/app/radial_data.py"
 EF, HP, RC = "wp/core/effects.py", "wp/model/hit_parts.py", "wp/commands/reaction_cmds.py"
 AL, LT = "wp/core/ac_layers.py", "wp/app/ladder_text.py"
 MC, AC = "wp/commands/mechanics_cmds.py", "wp/core/ac.py"
@@ -68,4 +70,19 @@ ENTRIES = [
          new="    left = ef.deactivate(st)\n", suites=PC, rule="C3: one action takes one stack off"),
     dict(id="p81-vul-menu", file="wp/app/status_list.py", old="    if ch is None or not ch.in_combat or it.what != STATUS",
          new="    if ch is None or it.what != STATUS", suites=PW, rule="C3: offered in combat only"),
+    # ------------------------------------------------------------ D: the shipped wheels
+    dict(id="p81-wheel-empty-key", file=KT, old=" and not empty_menu(session, a))])", new=")])", suites=PD,
+         rule="D: an empty wheel takes no key"),
+    dict(id="p81-wheel-empty-full", file="wp/ui/hold_keys.py", old="if kt.is_menu(a) and not kt.empty_menu(session, a)), None)",
+         new="if kt.is_menu(a)), None)", suites=PD, rule="D: the full window leaves the key of an empty wheel"),
+    dict(id="p81-wheel-taken", file=KT, old='    return "" if taken_by(session, action) else ky.key_of(session.app, action)\n',
+         new="    return ky.key_of(session.app, action)\n", suites=PD, rule="D: a used key is not taken away"),
+    dict(id="p81-wheel-spell-fav", file=RD, old='"spell:" + s.spid not in ch.favorites, ', new="", suites=PD,
+         rule="D: the favourite spells first"),
+    dict(id="p81-wheel-spell-cast", file=RD, old="cast.get(s.spid, len(ch.log)),\n", new="0,\n", suites=PD,
+         rule="D: then the last cast"),
+    dict(id="p81-wheel-add", file="wp/settings/radial_menus.py", old="    return _save(app, rows + new, ids=",
+         new="    return _save(app, new, ids=", suites=PD, rule="D: the own wheels stay when the standard ones are added"),
+    dict(id="p81-wheel-note", file="wp/ui/radial_box.py", old='            out += " (%s)" % tr("menus.empty")\n',
+         new="            pass\n", suites=PD, rule="D: an empty wheel says so in the settings"),
 ]

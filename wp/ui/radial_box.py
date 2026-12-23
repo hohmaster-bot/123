@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QComboBox, QFormLayout, QGridLayout, QLabel, QLis
 from wp.app import key_table as kt
 from wp.app import quick_cells as qc
 from wp.app import radial_data as rm
+from wp.settings import radial_menus as menus_of
 from wp.ui import components as cp
 from wp.ui import radial_window
 from wp.ui.flow_layout import FlowLayout
@@ -18,7 +19,7 @@ from wp.ui.quick_chooser import QuickChooser
 
 LIST_ROWS = 6                          # rows a list shows before it scrolls
 PREVIEW = 960                          # px at 100 %: the widest picture of the circle (more is scaled down)
-MENU_BUTTONS = ("add", "rename", "delete", "up", "down", "reset")
+MENU_BUTTONS = ("add", "rename", "delete", "up", "down", "add_shipped", "reset")
 ITEM_BUTTONS = ("item_add", "item_remove", "item_up", "item_down")
 
 
@@ -112,6 +113,9 @@ class RadialBox(QWidget):
 
     def down(self):
         return self.run("menu_move", mid=self.mid, step=1)
+
+    def add_shipped(self):
+        return self.run("menus_add_shipped")
 
     def reset(self):
         return self.run("menus_reset") if self.win.ask(self._tr("menus.reset_ask")) else None
@@ -212,8 +216,7 @@ class RadialBox(QWidget):
             self.title.setText(tr("menus.title"))
             for key, b in self.buttons.items():
                 b.setText(tr("menus.button." + key))
-            names = [rm.menu_name(tr, m) + " \u2013 " + (kt.key_of(s, kt.MENU + m["id"]) or tr("keys.none"))
-                     for m in self.rows]
+            names = [self._line(m) for m in self.rows]
             ids = [m["id"] for m in self.rows]
             self._fill(self.menus, names, ids.index(self.mid) if self.mid in ids else -1)
             m = self.chosen()
@@ -235,6 +238,18 @@ class RadialBox(QWidget):
         finally:
             self._busy = False
         self._enable()
+
+    def _line(self, m):
+        """One menu of the list: its name and key; "empty" when this character has nothing for it (it takes no key then);
+        a standard key that another menu has is named (package 81)."""
+        tr, s, action = self._tr, self.session, kt.MENU + m["id"]
+        out = rm.menu_name(tr, m) + " \u2013 " + (kt.key_of(s, action) or tr("keys.none"))
+        if not rm.has_items(s, m):
+            out += " (%s)" % tr("menus.empty")
+        other = kt.taken_by(s, action)
+        if other:
+            out += " (%s)" % tr("menus.key_taken", taken=kt.default_of(action), name=kt.name(s, tr, other))
+        return out
 
     def _show_items(self, m):
         tr, s = self._tr, self.session
@@ -260,7 +275,8 @@ class RadialBox(QWidget):
         i, n = self.items.currentRow(), self.items.count()
         for key, on in (("rename", m is not None), ("delete", m is not None), ("up", at > 0),
                         ("down", 0 <= at < len(ids) - 1), ("item_add", own), ("item_remove", own and 0 <= i < n),
-                        ("item_up", own and i > 0), ("item_down", own and 0 <= i < n - 1)):
+                        ("item_up", own and i > 0), ("item_down", own and 0 <= i < n - 1),
+                        ("add_shipped", bool(menus_of.missing(list(self.rows))))):
             self.buttons[key].setEnabled(on)
         for key in ITEM_BUTTONS:
             self.buttons[key].setVisible(own)

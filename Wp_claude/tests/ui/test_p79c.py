@@ -59,15 +59,16 @@ def add_maneuvers(s, w, favorite=""):
     kit.settle()
 
 
-@S.case("shipped", "three menus: Pages on F1, Attacks on F2, Actions without a key with its five commands",
-        (("pages", "F1", "pages"), ("attacks", "F2", "attacks"), ("actions", "", "list"),
+@S.case("shipped", "six menus (package 81): Pages F1, Attacks F2, Actions F3 with its five commands, ... Stances F6",
+        (("pages", "F1", "pages"), ("attacks", "F2", "attacks"), ("actions", "F3", "list"), ("maneuvers", "F4", "maneuvers"),
+         ("spells", "F5", "spells"), ("stances", "F6", "stances"),
          ["take_damage", "heal", "rest", "combat", "zero"], True))
 def _():
     s, w = window("shipped")
     got = tuple((m["id"], kt.key_of(s, "menu:" + m["id"]), m["source"]) for m in rm.menus(s))
     actions = ids(rm.items(s, w.tr, rm.menu(s, "actions")))
     names = [rm.menu_name(w.tr, m) for m in rm.menus(s)]
-    return got + (actions, names == [w.tr("menu.name." + i) for i in ("pages", "attacks", "actions")])
+    return got + (actions, names == [w.tr("menu.name." + i) for i in ("pages", "attacks", "actions", "maneuvers", "spells", "stances")])
 
 
 @S.case("pages-source", "Lite: the pages of Lite (the fourth one for a character with spells); the full window: its tabs "
@@ -191,7 +192,7 @@ def _():
 
 
 @S.case("commands", "add, rename, source, items, move, delete and reset; the ids are never shared; a deleted menu loses its key",
-        ("menu_", "Spells", "list", ["command"], 0, "", 3, "F1"))
+        ("menu_", "Spells", "list", ["command"], 0, "", 6, "F1"))
 def _():
     s, w = window("commands")
     r = w.session_settings("menu_add", name="Spells")
@@ -211,7 +212,7 @@ def _():
 
 
 @S.case("per-character", "the menus stay with the character, like the cells of the quick panel: a new one has the shipped",
-        (4, 3, 4))
+        (7, 6, 7))
 def _():
     s, w = window("per")
     w.session_settings("menu_add", name="Mine")

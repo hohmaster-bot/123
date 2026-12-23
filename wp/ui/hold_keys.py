@@ -134,7 +134,7 @@ class FullKeys(QObject):
         if not text:
             return None
         same = [a for a in kt.actions(session) if kt.norm(kt.key_of(session, a) or "-") == kt.norm(text)]
-        mid = next((a[len(kt.MENU):] for a in same if kt.is_menu(a)), None)
+        mid = next((a[len(kt.MENU):] for a in same if kt.is_menu(a) and not kt.empty_menu(session, a)), None)
         if mid is None:
             return None
         return (self.sheet if kt.SHEET in same else None), mid

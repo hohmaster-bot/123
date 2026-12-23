@@ -97,6 +97,8 @@ def index(menu, kind, oid):
         ("skills", "combat", None, False))
 def _():
     s, w, m, keys, clock = rig("short")
+    w.session_settings("key_set", action="menu:actions", key="")     # package 81: F3 has the Actions menu as shipped
+    settle()
     down(m, keys, "F3")
     at_once = page(m)
     up(m, keys, clock, "F3")

@@ -4,7 +4,7 @@ Qt-free; the commands: wp/settings/keys.py; the keys of the computer: wp/ui/over
 actions(session) -> the actions of now in the order of the table: the modes, the pages of Lite, the cells of the quick access
 panel, the radial menus, the full window. wanted(session, on, folded) -> {action: key} the keys that must work now; of two
 actions on one key the first one of the table works. A menu (held) and a short action on one key are not a conflict (package
-79). double(session, action) -> (the other action, does that one win), or None."""
+79); a menu that is empty for the character takes none (package 81). double(session, action) -> (the other action, does that one win), or None."""
 from wp.app import lite_data as ld
 from wp.app import quick_cells as qc
 from wp.app import radial_data as rm
@@ -38,8 +38,25 @@ def actions(session):
             + tuple(MENU + m["id"] for m in rm.menus(session)) + (SHEET,))
 
 
+def taken_by(session, action):
+    """The menu that keeps the standard key of the menu `action`: the player gave that key to it, so the standard one stays
+    without a key (package 81, "a key already used is not taken away"); None = the key is free."""
+    mine = ky.own(session.app)
+    if not is_menu(action) or action in mine or action[len(MENU):] not in rm.LATE_KEYS:
+        return None
+    key = ky.default_of(action)
+    return next((MENU + m["id"] for m in rm.menus(session) if key and MENU + m["id"] != action
+                 and ky.norm(mine.get(MENU + m["id"]) or "-") == ky.norm(key)), None)
+
+
 def key_of(session, action):
-    return ky.key_of(session.app, action)
+    return "" if taken_by(session, action) else ky.key_of(session.app, action)
+
+
+def empty_menu(session, action):
+    """A menu with nothing for this character: it takes no key."""
+    m = rm.menu(session, action[len(MENU):]) if is_menu(action) else None
+    return m is not None and not rm.has_items(session, m)
 
 
 def default_of(action):
@@ -91,7 +108,7 @@ def wanted(session, on, folded):
     """The keys of the computer: the modes and the exit always, the rest while Lite is on, its pages and cells only while it
     is unfolded, so folded Lite gives F2 back to the browser."""
     return _first(session, [a for a in actions(session) if a in ALWAYS or (
-        on and a != SHEET and (a in MODE_KEYS or not folded))])
+        on and a != SHEET and (a in MODE_KEYS or not folded) and not empty_menu(session, a))])
 
 
 def double(session, action):

@@ -97,18 +97,22 @@ max, group, i18n label and description ids). Code never lists setting keys by ha
 
 ## Radial menus and big tabs (package 79)
 - Radial menus: the classic profile field `radial_menus` = [{id, name, source, items}], source list | pages | attacks |
-  maneuvers; absent = the shipped ones (`wp/settings/data/radial_menus.json`, with the times and the items per wheel). It stays
+  maneuvers | spells | stances; absent = the shipped ones (`wp/settings/data/radial_menus.json`, with the times and the items per wheel). It stays
   with the CHARACTER, like the cells (`designs.OWN_FIELDS`). Commands menu_add / rename / source / move / items / delete,
-  menus_reset (`wp/settings/radial_menus.py`). Items of a list = cells of the quick panel (`quick_cells.KINDS`, new: page,
+  menus_reset, menus_add_shipped (`wp/settings/radial_menus.py`). Items of a list = cells of the quick panel (`quick_cells.KINDS`, new: page,
   attack, maneuver, stance): one press for both (`wp/ui/quick_run.py`).
-- Key of a menu = action `menu:<id>` of the ONE key table (group "menus"; F1 pages, F2 attacks). A short action and a menu on
+- Six shipped wheels (package 81): pages F1, attacks F2, actions F3, maneuvers F4, spells F5 (favourites, the last cast from
+  the journal, by circle), stances F6. An EMPTY wheel takes no key (the key goes to other programs; Settings says «пусто»).
+  The keys that came in package 81 (`late_keys`) are not taken from a menu the player gave them to: the wheel stands without a
+  key, with a note.
+- Key of a menu = action `menu:<id>` of the ONE key table (group "menus"). A short action and a menu on
   one key are a normal pair; two menus on one key warn, the first works.
 - Holding: `wp/ui/hold_keys.py` (no keyboard hook: RegisterHotKey, then GetAsyncKeyState of that key while it is held; in the
   full window the key events of Qt, not while a text field has the focus). Window `wp/ui/radial_window.py` (a wheel of equal
   sectors), geometry Qt-free `wp/app/radial.py`, settings `wp/ui/radial_box.py` (Settings > quick access).
 - App setting `big_tabs` (small default / always / never; not part of a design): the tabs of `shell.json` "big_tabs" take the
   whole window by themselves below its width in units of ui_scale (`wp/ui/big_tabs.py`); never saved, never in combat.
-- Tests: model/test_pkg79*, ui/test_p79a-e; live: tests/live/live_keys.py; breaks/pkg79.py.
+- Tests: model/test_pkg79*, ui/test_p79a-e, ui/test_p81d; live: tests/live/live_keys.py; breaks/pkg79.py.
 
 ## Autosave and closing (package 51, owner Q379)
 - `autosave` (app, bool, default on; Settings window check box). On: closing the window or the character saves the

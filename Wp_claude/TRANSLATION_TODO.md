@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3257)
+## Лишние ключи (нигде не нужны) (3300)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -781,6 +781,7 @@
 - `effect_target.damage`
 - `effect_target.damage_part`
 - `effect_target.damage_per_pain`
+- `effect_target.damage_taken`
 - `effect_target.dex_loss_cells`
 - `effect_target.dex_loss_chance_pct`
 - `effect_target.dr`
@@ -1287,6 +1288,7 @@
 - `hit.tag_unknown`
 - `hit.total`
 - `hit.total.absorbed`
+- `hit.total.added`
 - `hit.total.balance`
 - `hit.total.empty`
 - `hit.total.hp`
@@ -1492,11 +1494,13 @@
 - `journal.cmd.set_status_favorite`
 - `journal.cmd.set_status_group`
 - `journal.cmd.set_status_hidden`
+- `journal.cmd.set_status_stacks`
 - `journal.cmd.set_temp_hp`
 - `journal.cmd.set_trigger_handled`
 - `journal.cmd.set_twf`
 - `journal.cmd.set_value`
 - `journal.cmd.set_weapon_use`
+- `journal.cmd.shed_status`
 - `journal.cmd.short_rest`
 - `journal.cmd.source_add`
 - `journal.cmd.source_edit`
@@ -1698,6 +1702,30 @@
 - `keys.taken`
 - `keys.through`
 - `keys.toggle_mode`
+- `ladder.from`
+- `ladder.layer.armor`
+- `ladder.layer.circumstance`
+- `ladder.layer.competence`
+- `ladder.layer.deflection`
+- `ladder.layer.dodge`
+- `ladder.layer.exact`
+- `ladder.layer.flat`
+- `ladder.layer.hit`
+- `ladder.layer.insight`
+- `ladder.layer.luck`
+- `ladder.layer.morale`
+- `ladder.layer.natural`
+- `ladder.layer.parry`
+- `ladder.layer.position`
+- `ladder.layer.shield`
+- `ladder.layer.size`
+- `ladder.layer.vulnerable`
+- `ladder.line`
+- `ladder.name.flat_footed`
+- `ladder.name.touch`
+- `ladder.parry_title`
+- `ladder.title`
+- `ladder.upto`
 - `lang.en`
 - `lang.ru`
 - `layer.armor`
@@ -1994,7 +2022,10 @@
 - `menu.lite`
 - `menu.name.actions`
 - `menu.name.attacks`
+- `menu.name.maneuvers`
 - `menu.name.pages`
+- `menu.name.spells`
+- `menu.name.stances`
 - `menu.new_character`
 - `menu.new_demo`
 - `menu.notes`
@@ -2017,6 +2048,7 @@
 - `menu.view`
 - `menus.add`
 - `menus.button.add`
+- `menus.button.add_shipped`
 - `menus.button.delete`
 - `menus.button.down`
 - `menus.button.item_add`
@@ -2027,13 +2059,17 @@
 - `menus.button.reset`
 - `menus.button.up`
 - `menus.delete_ask`
+- `menus.empty`
 - `menus.hint`
 - `menus.items`
 - `menus.items_auto.attacks`
 - `menus.items_auto.maneuvers`
 - `menus.items_auto.pages`
+- `menus.items_auto.spells`
+- `menus.items_auto.stances`
 - `menus.items_empty`
 - `menus.items_many`
+- `menus.key_taken`
 - `menus.name`
 - `menus.new`
 - `menus.none`
@@ -2045,6 +2081,8 @@
 - `menus.source.list`
 - `menus.source.maneuvers`
 - `menus.source.pages`
+- `menus.source.spells`
+- `menus.source.stances`
 - `menus.title`
 - `move.burrow`
 - `move.climb`
@@ -2242,6 +2280,7 @@
 - `quick.tip`
 - `quick.tip_key`
 - `quick.tip_number`
+- `radial.cantrips`
 - `radial.charges`
 - `radial.empty`
 - `radial.hint`
@@ -2249,6 +2288,7 @@
 - `radial.rounds`
 - `radial.stance_on`
 - `reason.damage_must_0`
+- `reason.damage_taken_positive`
 - `reason.effect_value_needed`
 - `reason.hit_two_stats`
 - `reason.not_enough_mana_slots`
@@ -2758,7 +2798,9 @@
 - `statuses.menu.open`
 - `statuses.menu.picture`
 - `statuses.menu.remove`
+- `statuses.menu.shed`
 - `statuses.menu.show`
+- `statuses.menu.stacks_tip`
 - `statuses.menu.star`
 - `statuses.menu.unstar`
 - `statuses.nominal`
@@ -2774,6 +2816,7 @@
 - `statuses.star_on`
 - `statuses.summon`
 - `statuses.summon_rounds`
+- `statuses.tip.cannot_be_flanked`
 - `statuses.tip.effects`
 - `statuses.tip.end`
 - `statuses.tip.one_shot`

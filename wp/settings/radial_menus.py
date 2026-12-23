@@ -7,7 +7,7 @@ field radial_menus of the classic layout profile and stays with the CHARACTER, l
 action "menu:<id>" (wp/settings/keys.py).
 
 Commands: menu_add, menu_rename, menu_source, menu_move, menu_items, menu_delete (its key goes too), menus_reset (the shipped
-menus and their keys again)."""
+menus and their keys again), menus_add_shipped (only the missing shipped ones)."""
 import io
 import json
 import os
@@ -30,6 +30,7 @@ def load(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "
 DATA = load()
 TIMES = DATA["times"]
 PAGE_ITEMS = DATA["page_items"]
+LATE_KEYS = tuple(DATA["late_keys"])     # package 81: a standard key that came later never takes a used one
 SOURCES = tuple(DATA["sources"])
 LIST = SOURCES[0]
 SHIPPED = tuple(DATA["menus"])
@@ -125,6 +126,23 @@ def menu_delete(app, mid=""):
     rows = _now(app)
     rows.remove(_find(rows, mid))
     return _save(ky.without(app, ky.MENU + mid), rows, id=mid)
+
+
+def missing(rows):
+    """The shipped menus the list has not (package 81)."""
+    have = {m["id"] for m in rows}
+    return [x for x in map(_menu, SHIPPED) if x["id"] not in have]
+
+
+@sc.settings_command
+def menus_add_shipped(app):
+    """The shipped menus this character has not, added after its own; nothing else changes (package 81). A key another
+    menu has stays with that menu (wp/app/key_table.py key_of)."""
+    rows = _now(app)
+    new = missing(rows)
+    if not new:
+        raise CommandError("every standard menu is there already", "menus_all_there")
+    return _save(app, rows + new, ids=tuple(m["id"] for m in new))
 
 
 @sc.settings_command

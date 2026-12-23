@@ -1,9 +1,10 @@
 {
  "format": 1,
- "note": "Package 79: the radial menus. menus = the shipped ones; a character without the profile field radial_menus has them. source: list (items of the player) | pages (the pages of Lite) | attacks | maneuvers. name \"\" = the name of the program (i18n menu.name.<id>). times: a key held hold_ms opens the menu (released earlier: the short action); a key with only a menu opens it at once and the menu stays for clicks when the key is up within stay_ms; poll_ms = how often the held key is asked. page_items = items of one circle; the rest go to further pages (the wheel).",
+ "note": "Package 79: the radial menus. menus = the shipped ones; a character without the profile field radial_menus has them. source: list (items of the player) | pages (the pages of Lite) | attacks | maneuvers | spells (known: favourites, the last cast, by circle) | stances (package 81). A menu that is empty for the character takes no key. name \"\" = the name of the program (i18n menu.name.<id>). times: a key held hold_ms opens the menu (released earlier: the short action); a key with only a menu opens it at once and the menu stays for clicks when the key is up within stay_ms; poll_ms = how often the held key is asked. page_items = items of one circle; the rest go to further pages (the wheel).",
  "times": {"hold_ms": 200, "stay_ms": 250, "poll_ms": 15},
  "page_items": 12,
- "sources": ["list", "pages", "attacks", "maneuvers"],
+ "late_keys": ["actions", "maneuvers", "spells", "stances"],
+ "sources": ["list", "pages", "attacks", "maneuvers", "spells", "stances"],
  "menus": [
   {"id": "pages", "name": "", "source": "pages", "items": []},
   {"id": "attacks", "name": "", "source": "attacks", "items": []},
@@ -13,6 +14,9 @@
    {"kind": "command", "id": "rest", "name": ""},
    {"kind": "command", "id": "combat", "name": ""},
    {"kind": "command", "id": "zero", "name": ""}
-  ]}
+  ]},
+  {"id": "maneuvers", "name": "", "source": "maneuvers", "items": []},
+  {"id": "spells", "name": "", "source": "spells", "items": []},
+  {"id": "stances", "name": "", "source": "stances", "items": []}
  ]
 }
