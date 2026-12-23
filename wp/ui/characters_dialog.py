@@ -43,6 +43,9 @@ class CharactersDialog(SizedDialog, QDialog):
             b.clicked.connect(lambda _=False, k=key: self.act(k))
             self.buttons[key] = b
             flow.addWidget(b)
+        self.new_button = QPushButton(tr("characters.new"))
+        self.new_button.clicked.connect(lambda _=False: self.create_new())
+        flow.addWidget(self.new_button)
         lay.addWidget(bar)
         self.note = QLabel()
         self.note.setObjectName("muted")
@@ -98,6 +101,12 @@ class CharactersDialog(SizedDialog, QDialog):
             b.setEnabled(bool(self.name()))
 
     # ------------------------------------------------------------ actions
+    def create_new(self):
+        """Package 82: the creation window in place of this one."""
+        from wp.ui.creation_start import new_character
+        self.reject()
+        return new_character(self.win)
+
     def act(self, key):
         name = self.name()
         if not name:

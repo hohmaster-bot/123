@@ -17,6 +17,9 @@ from wp.ui.key_edit import to_qt
 
 PERCENT = 100                          # the label of a scale: 1.25 -> "125 %"
 LANGS = ("ru", "en")
+# package 82: what the preview of a new character cannot do (files, Lite, the program folder)
+NOT_IN_PREVIEW = ("new_character", "new_demo", "open", "characters", "save", "save_as", "exit", "lite",
+                  "program_folder")
 RULE = "rule."                         # the actions of the menu Rules: rule.0, rule.1 ... in the file order
 
 
@@ -33,7 +36,8 @@ def build(win):
     bar = win.menuBar()
     win.actions, win.menus = {}, {}
     m = win.menus["character"] = bar.addMenu("")
-    _act(win, m, "new_character", lambda: win.files.new_character())          # package 51 (Q376)
+    _act(win, m, "new_character",                                               # package 82: the creation window
+         lambda: __import__("wp.ui.creation_start", fromlist=["x"]).new_character(win))
     _act(win, m, "new_demo", lambda: win.files.new_demo())
     _act(win, m, "open", lambda: win.files.open_dialog())
     _act(win, m, "characters",                                                  # package 78: the list of characters
@@ -182,3 +186,6 @@ def update_enabled(win):
     win.actions["lite"].setEnabled(ch is not None)
     win.actions["save"].setEnabled(win.session.character is not None)
     win.actions["save_as"].setEnabled(win.session.character is not None)
+    if getattr(win, "preview", False):                             # package 82: the trial of a new character
+        for key in NOT_IN_PREVIEW:
+            win.actions[key].setEnabled(False)

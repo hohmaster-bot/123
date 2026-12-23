@@ -51,8 +51,10 @@ class HintBar(QFrame):
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, session, quiet=False, system_dark=None):
+    def __init__(self, session, quiet=False, system_dark=None, preview=False):
         super().__init__()
+        self.preview = preview             # package 82: a trial inside the creation window: no keys, nothing kept
+        self.creation = None               # the open creation window (wp/ui/creation_window.py)
         self.session, self.shell = session, SHELL
         self.quiet = quiet                 # tests: messages are recorded, questions get self.answer
         self.answer = False
@@ -66,7 +68,7 @@ class MainWindow(QMainWindow):
         self.radial = None                             # package 79: the open radial menu (wp/ui/radial_window.py)
         self.expanded = None               # a block expanded to the whole body (package 35 P4)
         self.big = big_tabs.BigTabs(self)  # package 79: big tabs take the whole window by themselves
-        self.full_keys = hold_keys.FullKeys(self)   # package 79: the keys of the radial menus in this window
+        self.full_keys = None if preview else hold_keys.FullKeys(self)   # package 79: the radial menu keys
         self.adapting = False              # an adapt() is waiting for the next event
         self.page_windows = {}             # the own windows of the top menus Settings / Catalog (package 36 P1.3)
         self.hint = HintBar(self, SHELL["hint"])
@@ -82,8 +84,9 @@ class MainWindow(QMainWindow):
         session.ask_on_self = self.ask_on_self   # package 75: a cast of a quick button
         session.ask_negative_state = self.ask_negative_state     # package 64 (Q453): HP below 0 -> the question
         cp.tabular_app()                  # digits of one width in every window (package 67)
-        look.watch(self)
-        self.restore_geometry()
+        if not preview:                    # package 82: a preview leaves nothing behind when it goes
+            look.watch(self)
+            self.restore_geometry()
         self.apply_settings()
         self.refresh_all()
         self.adapt()

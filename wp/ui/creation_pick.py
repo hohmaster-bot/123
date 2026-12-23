@@ -1,0 +1,336 @@
+"""Steps 2 and 3 of the creation window (package 82 B4): the list of races / classes on the left, the card of the
+chosen one on the right. One click takes it, another click on another one changes it; the choices it asks stand on the
+card."""
+from PySide6.QtCore import QTimer
+from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QRadioButton, QSpinBox, QVBoxLayout, QWidget
+
+from wp.app import creation as cr
+from wp.app import creation_rows as rows
+from wp.app import creation_view as cv
+from wp.app import ui_data
+from wp.i18n import i18n
+from wp.model.character import ABILITIES
+from wp.ui import components as cp
+from wp.ui import creation_widgets as cw
+
+LIST_WIDTH = 210                       # px of the list at scale 1 (UI)
+NUMBER_MAX = 99                        # input limit of a typed class number (UI)
+DIE_SIZES = (4, 6, 8, 10, 12)          # the dice offered for an own class (UI; typed into hit_die)
+
+
+class PickPage(cw.Page):
+    """The frame of both steps: the list and the card."""
+
+    def build(self, lay):
+        row = QHBoxLayout()
+        side = QWidget()
+        left = QVBoxLayout(side)
+        left.setContentsMargins(0, 0, 0, 0)
+        self.fill_list(left)
+        left.addStretch(1)
+        side.setFixedWidth(int(LIST_WIDTH * float(self.win.main.session.setting("ui_scale"))))
+        row.addWidget(side)
+        card = QWidget()
+        right = QVBoxLayout(card)
+        right.setContentsMargins(0, 0, 0, 0)
+        self.fill_card(right)
+        right.addStretch(1)
+        row.addWidget(card, 1)
+        lay.addLayout(row)
+
+    def choice(self, text, chosen, on, focus):
+        b = cw.button(text, on, focus=focus)
+        b.setCheckable(True)
+        b.setChecked(chosen)
+        return b
+
+    def run(self, command, **params):
+        r = self.session.dispatch(command, **params)
+        if not r.ok:
+            self.win.message(i18n.text_for(r, self.win.lang()))
+        return r
+
+    def ability_choices(self, lay, head):
+        tr = self.tr
+        of = "%s:%s" % (head, self.win.draft[head].get("id", ""))
+        for fid, title, kind, value, values in cv.ability_choices(self.session, head):
+            combo = QComboBox()
+            combo.addItem(tr("creation.choose"), "")
+            for v, key in values:
+                combo.addItem(tr(key) if kind == "stat" else rows.skill_name(tr, v), v)
+            combo.setCurrentIndex(max(0, combo.findData(value)))
+            combo.setProperty(cw.FOCUS, "choice_" + fid)
+            combo.activated.connect(lambda _=0, c=combo, f=fid: QTimer.singleShot(
+                0, lambda: self.run("set_ability_choice", fid=f, value=c.currentData(), of=of)))
+            lay.addWidget(cw.label(title, "block_title"))
+            if not value:
+                lay.addWidget(cw.label("%s %s" % (cp.KINDS["signs"]["warning"], tr("creation.open_choice")), "warning"))
+            lay.addWidget(combo)
+
+    def ability(self, lay, entry, extra=""):
+        lay.addWidget(cw.label(str(entry.get("name") or entry["id"]) + (" - " + extra if extra else ""), "block_title"))
+        if entry.get("text") or entry.get("description"):
+            lay.addWidget(cw.label(str(entry.get("text") or entry.get("description"))))
+
+    def priced(self, lay, kind, entry, of):
+        """A paid ability: the price and "Buy" right here (the same purse and receipt as step 4)."""
+        tr, price = self.tr, entry.get("price")
+        self.ability(lay, entry, tr("creation.price", n=price))
+        step = next((s for s in self.session.draft["steps"] if s["params"].get("take") == [kind, entry["id"]]
+                     and s["of"] == of and self.session.result(s["key"]).ok), None)
+        if step is not None:
+            lay.addWidget(cw.flow(cw.label("%s %s" % (cp.KINDS["signs"]["success"], tr("creation.bought")), "success",
+                                           False),
+                                  cw.button(tr("creation.take_back"), lambda: self.session.remove(step["key"]),
+                                            focus="back_" + entry["id"])))
+            return
+        got = ui_data.take_params(self.session, kind, entry["id"])
+        refusal = ui_data.catalog_offer(self.session, kind, entry["id"])["buy"]
+        buy = cw.button(tr("creation.buy"), lambda: self.run("catalog_buy", of=of, **got), focus="buy_" + entry["id"],
+                        enabled=refusal is None, kind=cp.PRIMARY)
+        parts = [buy]
+        if refusal is not None:
+            parts.append(cw.label(i18n.text_for(refusal, self.win.lang()), "muted", False))
+        lay.addWidget(cw.flow(*parts))
+
+
+class RacePage(PickPage):
+    def fill_list(self, lay):
+        tr, current = self.tr, self.win.draft["race"]
+        others = False
+        for rid, name, mine in cv.races(self.session):
+            if not mine and not others:
+                others = True
+                lay.addWidget(cw.label(tr("creation.other_sets"), "muted"))
+            lay.addWidget(self.choice(name, current.get("id") == rid, lambda x=rid: self.session.set_race(x),
+                                      "race_" + rid))
+        lay.addWidget(self.choice(tr("creation.own_race"), bool(current.get("own")) and not current.get("id"),
+                                  lambda: self.session.set_race(own=self.tr("creation.own_race")), "race_own"))
+
+    def fill_card(self, lay):
+        tr, current = self.tr, self.win.draft["race"]
+        box, inner = cw.frame()
+        lay.addWidget(box)
+        if current.get("own"):
+            inner.addWidget(cw.label(tr("creation.own_race"), "block_title"))
+            field = QLineEdit(current["own"])
+            field.setProperty(cw.FOCUS, "own_race")
+            field.editingFinished.connect(lambda: field.text() != current["own"] and QTimer.singleShot(
+                0, lambda: self.session.set_race(own=field.text() or tr("creation.own_race"))))
+            inner.addWidget(field)
+            inner.addWidget(cw.label(tr("creation.own_race_hint"), "muted"))
+            return
+        rid = current.get("id", "")
+        if not rid:
+            inner.addWidget(cw.label(tr("creation.pick_race"), "muted"))
+            return
+        free, paid = cv.race_abilities(self.session, rid)
+        inner.addWidget(cw.label(rows.entry_name(self.session, "packs", rid), "title"))
+        inner.addWidget(cw.label(self.summary(), "muted"))
+        self.ability_choices(inner, "race")
+        of = "race:" + rid
+        for choice in cv.race_data(self.session, "one_of"):
+            self.one_of(inner, choice, of)
+        for choice in cv.race_data(self.session, "copy"):
+            self.copy(inner, choice, of)
+        for entry in free:
+            self.ability(inner, entry)
+        if paid:
+            box2, more = cw.frame(tr("creation.paid_traits"))
+            lay.addWidget(box2)
+            for entry in paid:
+                self.priced(more, "race_abilities", entry, of)
+
+    def summary(self):
+        tr, sheet = self.tr, self.session.view("sheet")
+        table = sheet["ability_table"]
+        parts = ["%s %+d" % (tr("stat." + a), table[a]["race"]) for a in ABILITIES if table[a]["race"]]
+        stats = ", ".join(parts) or tr("creation.no_stat_change")
+        speed = tr("creation.speed", n=sheet["speed"])
+        languages = ", ".join(x.name for x in self.session.character.languages)
+        return "\n".join(x for x in (stats, speed, tr("creation.languages", list=languages) if languages else "") if x)
+
+    def one_of(self, lay, choice, of):
+        tr, taken = self.tr, cv.one_of_taken(self.session, choice)
+        lay.addWidget(cw.label(tr("creation.history_roll", die=choice["die"]), "block_title"))
+        if not taken:
+            lay.addWidget(cw.label("%s %s" % (cp.KINDS["signs"]["warning"], tr("creation.open_choice")), "warning"))
+        for option in choice["options"]:
+            kind, eid = option["entry"].split(":", 1)
+            entry = ui_data.catalog_entry(self.session, kind, eid) or {"id": eid}
+            radio = QRadioButton("%d-%d  %s" % (option["from"], option["to"], entry.get("name", eid)))
+            radio.setChecked(taken == option["entry"])
+            radio.setProperty(cw.FOCUS, "history_" + eid)
+            radio.clicked.connect(lambda _=False, c=choice, o=option["entry"]: QTimer.singleShot(
+                0, lambda: self.take_one(c, o, of)))
+            lay.addWidget(radio)
+            if taken == option["entry"]:
+                lay.addWidget(cw.label(str(entry.get("text", ""))))
+
+    def take_one(self, choice, wanted, of):
+        options = [o["entry"].split(":", 1) for o in choice["options"]]
+        for step in list(self.session.draft["steps"]):
+            if step["params"].get("take") in options:
+                cr.remove_step(self.session.draft, step["key"])
+        self.session.rebuild(tell=False)
+        kind, eid = wanted.split(":", 1)
+        self.run("catalog_add", of=of, **ui_data.take_params(self.session, kind, eid))
+
+    def copy(self, lay, choice, of):
+        tr = self.tr
+        holder = ui_data.catalog_entry(self.session, "race_abilities", choice["holder"]) or {}
+        lay.addWidget(cw.label(tr("creation.copy_title", name=holder.get("name", choice["holder"])), "block_title"))
+        for kind, found in cv.copies(self.session, choice).items():
+            for key, name in found:
+                lay.addWidget(cw.flow(cw.label("%s %s" % (cp.KINDS["signs"]["success"], name), "success", False),
+                                      cw.button(tr("creation.take_back"), lambda k=key: self.session.remove(k),
+                                                focus="copy_back_%d" % key)))
+            if found:
+                continue
+            combo = QComboBox()
+            for entry in sorted(cv.entries(self.session, kind), key=lambda e: str(e.get("name", ""))):
+                if kind == "race_abilities" and (entry.get("race") == of.split(":")[1] or entry.get("choice")):
+                    continue
+                combo.addItem(str(entry.get("name") or entry["id"]), entry["id"])
+            combo.setProperty(cw.FOCUS, "copy_" + kind)
+            lay.addWidget(cw.label(tr("creation.copy_" + kind), "muted"))
+            lay.addWidget(cw.flow(combo, cw.button(tr("creation.take"), lambda c=combo, k=kind: self.take_copy(
+                k, c.currentData(), choice["holder"], of), focus="copy_take_" + kind)))
+
+    def take_copy(self, kind, eid, holder, of):
+        if self.run("catalog_add", of=of, **ui_data.take_params(self.session, kind, eid)).ok:
+            self.run("set_held_by", collection="feats", oid=eid, holder="feat:" + holder, of=of)
+
+
+class ClassPage(PickPage):
+    def fill_list(self, lay):
+        tr, current = self.tr, self.win.draft["class"].get("id", "")
+        samples = False
+        for cid, name, sample in cv.classes(self.session):
+            if sample and not samples:
+                samples = True
+                lay.addWidget(cw.label(tr("creation.samples"), "muted"))
+            lay.addWidget(self.choice(name, current == cid, lambda x=cid: self.session.set_class(x), "class_" + cid))
+        lay.addWidget(self.choice(tr("creation.own_class"), current == "own_class", lambda: self.session.set_class(
+            "own_class", {"name": self.tr("creation.own_class"), "hit_die": DIE_SIZES[2]}), "class_own"))
+
+    def fill_card(self, lay):
+        tr, choice = self.tr, self.win.draft["class"]
+        cid = choice.get("id", "")
+        box, inner = cw.frame()
+        lay.addWidget(box)
+        if not cid:
+            inner.addWidget(cw.label(tr("creation.pick_class"), "muted"))
+            return
+        entry = ui_data.catalog_entry(self.session, "classes", cid) or {}
+        ch = self.session.character
+        inner.addWidget(cw.label(ch.class_info.name if ch.class_info else cid, "title"))
+        if cid == "own_class":
+            self.own(inner, choice)
+            return
+        inner.addWidget(cw.label(self.summary(entry), "muted"))
+        if entry.get("typed_numbers"):
+            inner.addWidget(cw.label(tr("creation.typed_numbers"), "muted"))
+            self.numbers(inner, choice, ("bab", "fort", "ref", "will"))
+        if entry.get("professionalism_text"):
+            inner.addWidget(cw.label(entry["professionalism_text"]))
+        self.ability_choices(inner, "class")
+        for group, allowed, options in cv.class_groups(self.session, cid):
+            self.group(lay, cid, group, allowed, options)
+        box2, more = cw.frame(tr("creation.class_abilities"))
+        lay.addWidget(box2)
+        for ability in cv.class_abilities(self.session, cid):
+            level = int(ability.get("level", 1))
+            now = tr("creation.at_once") if level <= ch.level else tr("creation.from_level", level=level)
+            if ability.get("price"):
+                self.priced(more, "class_abilities", ability, "class:" + cid)
+            else:
+                self.ability(more, ability, now)
+
+    def summary(self, entry):
+        tr, ch = self.tr, self.session.character
+        res = self.session.view("resources")
+        parts = [tr("creation.hit_die", n=ch.class_info.hit_die or ch.hit_die)]
+        if res["mana"]["max"]:
+            parts.append(tr("creation.pair", name=tr("creation.num.mana"), value=res["mana"]["max"]))
+        table = entry.get("circle_table") or ()
+        if table:
+            parts.append(tr("creation.max_circle", n=table[min(ch.level, len(table)) - 1]))
+        return "   ".join(parts)
+
+    def numbers(self, lay, choice, keys, die=False):
+        tr, own = self.tr, choice.get("own", {})
+        parts = []
+        for key in keys:
+            spin = QSpinBox()
+            spin.setRange(-NUMBER_MAX, NUMBER_MAX)
+            spin.setKeyboardTracking(False)
+            spin.setValue(int(own.get(key) or 0))
+            spin.setProperty(cw.FOCUS, "num_" + key)
+            spin.valueChanged.connect(lambda v, k=key: QTimer.singleShot(0, lambda: self.set_own(k, v)))
+            parts += [cw.label(tr("creation.num." + key), "", False), spin]
+        lay.addWidget(cw.flow(*parts))
+
+    def set_own(self, key, value):
+        choice = self.win.draft["class"]
+        if choice.get("own", {}).get(key) != value:
+            self.session.set_class(choice["id"], dict(choice.get("own", {}), **{key: value}))
+
+    def own(self, lay, choice):
+        tr, own = self.tr, choice.get("own", {})
+        field = QLineEdit(own.get("name", ""))
+        field.setProperty(cw.FOCUS, "own_class_name")
+        field.editingFinished.connect(lambda: QTimer.singleShot(
+            0, lambda: self.set_own("name", field.text() or tr("creation.own_class"))))
+        die = QComboBox()
+        for n in DIE_SIZES:
+            die.addItem("d%d" % n, n)
+        die.setCurrentIndex(max(0, die.findData(own.get("hit_die"))))
+        die.setProperty(cw.FOCUS, "own_class_die")
+        die.activated.connect(lambda _=0: QTimer.singleShot(0, lambda: self.set_own("hit_die", die.currentData())))
+        lay.addWidget(cw.flow(cw.label(tr("creation.name"), "", False), field, cw.label(tr("creation.die"), "", False),
+                              die))
+        lay.addWidget(cw.label(tr("creation.own_class_hint"), "muted"))
+        self.numbers(lay, choice, ("bab", "fort", "ref", "will"))
+
+    def group(self, lay, cid, group, allowed, options):
+        tr = self.tr
+        taken = sum(1 for o in options if o[4])
+        box, inner = cw.frame(tr("creation.group." + group) if tr("creation.group." + group) != "creation.group." + group
+                              else group)
+        lay.addWidget(box)
+        if allowed is not None:
+            line = tr("creation.pick_n", n=allowed, taken=taken)
+            if taken < allowed:
+                inner.addWidget(cw.label("%s %s" % (cp.KINDS["signs"]["warning"], line), "warning"))
+            else:
+                inner.addWidget(cw.label(line, "muted"))
+        buttons = []
+        for oid, name, level, abilities, chosen in options:
+            tip = "\n\n".join(str(a.get("text", "")) for a in abilities if a.get("text"))
+            text = name if not level else "%s (%s)" % (name, tr("creation.from_level", level=level))
+            b = self.choice(text, chosen, lambda x=oid, on=chosen, one=allowed == 1: self.toggle(cid, group, x, on, one),
+                            "option_" + oid)
+            b.setToolTip(tip)
+            buttons.append(b)
+        inner.addWidget(cw.flow(*buttons))
+        for _oid, _name, _level, abilities, chosen in options:
+            if chosen:
+                for ability in abilities:
+                    self.ability(inner, ability)
+
+    def toggle(self, cid, group, oid, chosen, single):
+        key = cv.option_step(self.session, oid)
+        if chosen:
+            if key is not None:
+                self.session.remove(key)
+            return
+        if single:                         # "choose one": the other one goes
+            for _g, _a, options in [g for g in cv.class_groups(self.session, cid) if g[0] == group]:
+                for other in options:
+                    step = cv.option_step(self.session, other[0]) if other[4] else None
+                    if step is not None:
+                        cr.remove_step(self.session.draft, step)
+            self.session.rebuild(tell=False)
+        command, params = cv.option_command(self.session, oid)
+        self.run(command, of="class:" + cid, **params)

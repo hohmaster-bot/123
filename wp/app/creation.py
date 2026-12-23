@@ -30,7 +30,7 @@ NOTES_KIND = "story"
 THINGS = "things"
 OTHER_RACE, OTHER_CLASS = "creation_other_race", "creation_other_class"
 NOT_IN_CATALOG, NEEDS_STEP = "creation_not_in_catalog", "creation_needs_step"
-TAKE_COMMANDS = ("catalog_buy", "catalog_add", "pack_buy", "pack_add")
+CLASS_NUMBERS = ("bab", "fort", "ref", "will", "caster", "mana")
 MADE = (("items", "iid"), ("spells", "spid"), ("maneuvers", "mid"), ("seeds", "sid"), ("languages", "lid"),
         ("feats", "fid"), ("statuses", "sid"))
 
@@ -249,9 +249,7 @@ def _class(run, draft, session):
         own = choice.get("own", {})
         if run.do("set_own_class", name=own.get("name", "")) is None:
             return
-        numbers = {k: own[k] for k in ("bab", "fort", "ref", "will", "caster", "mana") if own.get(k) not in (None, "")}
-        if numbers:
-            run.do("set_class_numbers", **numbers)
+        _class_numbers(run, own)
         if own.get("hit_die"):
             run.do("edit_sheet", hit_die=int(own["hit_die"]))
             die = klass.hit_die(run.ch)
@@ -262,6 +260,14 @@ def _class(run, draft, session):
             run.failed.append(("set_class", NOT_IN_CATALOG, {"values": (cid,)}))
         else:
             run.do("set_class", class_id=cid, catalog={cid: entry})
+            _class_numbers(run, choice.get("own", {}))
+
+
+def _class_numbers(run, own):
+    """The numbers the player copies from the table of the class (D-C1)."""
+    numbers = {k: own[k] for k in CLASS_NUMBERS if own.get(k) not in (None, "", 0)}
+    if numbers and run.ch.class_id:
+        run.do("set_class_numbers", **numbers)
 
 
 def _level(run, draft):

@@ -173,7 +173,12 @@ def main(argv=None):
     lock, other = second_copy(user)        # kept until the end of main
     if other and not win.ask(win.tr("shell.second_copy")):
         return 0
-    start_character(win)
+    first = not session.list_characters()      # package 82 B1: the very first start: the creation window
+    if first:
+        from wp.ui import creation_start
+        creation_start.first_start(win)
+    else:
+        start_character(win)
     later = upkeep.newer_files(user)       # package 80: settings / catalogs of a newer version
     if later:
         win.status(win.tr("shell.newer_settings", name=", ".join(later)))

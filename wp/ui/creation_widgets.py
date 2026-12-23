@@ -1,0 +1,126 @@
+"""Small parts of the creation window (package 82): texts, buttons, framed blocks of the design system, a page that
+rebuilds itself without losing the focus and the scroll position."""
+from PySide6.QtCore import Qt, QTimer
+from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QScrollArea, QVBoxLayout, QWidget
+
+from wp.theme import qss
+from wp.ui import components as cp
+from wp.ui.flow_layout import FlowLayout
+
+SIGNS = 2                              # a text this short is a sign, not a word (UI)
+FOCUS = "focus_key"                    # the property by which a rebuilt page finds the focused control again
+
+
+def label(text="", name="", wrap=True):
+    w = QLabel(text)
+    if name:
+        w.setObjectName(name)
+    w.setWordWrap(wrap)
+    w.setTextFormat(Qt.PlainText)
+    return w
+
+
+def button(text, on=None, key="", kind="", small=True, tip="", enabled=True, focus=""):
+    """A button of the design system; on = what a click does (run on the next event: it may rebuild the page)."""
+    b = QPushButton(text)
+    if len(text) <= SIGNS:             # a sign button is still not smaller than the least click area
+        b.setMinimumWidth(int(qss.load_shell()["min_target"]))
+    if key:
+        cp.by_key(b, key, small)
+    else:
+        if small:
+            b.setObjectName("small")
+        if kind:
+            cp.kind(b, kind)
+    b.setAutoDefault(False)            # Enter never presses a button by accident
+    if tip:
+        b.setToolTip(tip)
+    b.setEnabled(enabled)
+    if focus:
+        b.setProperty(FOCUS, focus)
+    if on is not None:
+        b.clicked.connect(lambda _=False: QTimer.singleShot(0, on))
+    return b
+
+
+def frame(title=""):
+    """(the framed block, its layout); the title in the style of a block title."""
+    box = QFrame()
+    box.setObjectName("block")
+    lay = QVBoxLayout(box)
+    if title:
+        lay.addWidget(label(title, "block_title"))
+    return box, lay
+
+
+def flow(*widgets):
+    """A row that wraps: a word is never cut."""
+    w = QWidget()
+    lay = FlowLayout(w)
+    for x in widgets:
+        lay.addWidget(x)
+    return w
+
+
+def clear(layout):
+    while layout.count():
+        item = layout.takeAt(0)
+        w, inner = item.widget(), item.layout()
+        if w is not None:
+            w.hide()
+            w.deleteLater()
+        elif inner is not None:
+            clear(inner)
+
+
+class Page(QWidget):
+    """One step of the window: build(layout) fills it anew at every refresh, inside one scroll area."""
+
+    def __init__(self, window):
+        super().__init__()
+        self.win = window
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        self.scroll = QScrollArea()
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setFrameShape(QFrame.NoFrame)
+        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self.body = QWidget()
+        self.lay = QVBoxLayout(self.body)
+        self.scroll.setWidget(self.body)
+        outer.addWidget(self.scroll)
+
+    @property
+    def session(self):
+        return self.win.session
+
+    def tr(self, key, **params):
+        return self.win.tr(key, **params)
+
+    def refresh(self):
+        at = self.scroll.verticalScrollBar().value()
+        held = self.win.focusWidget()
+        key = held.property(FOCUS) if held is not None else None
+        self.body.setUpdatesEnabled(False)
+        clear(self.lay)
+        self.build(self.lay)
+        self.body.setUpdatesEnabled(True)
+        QTimer.singleShot(0, lambda: self._back(at, key))
+
+    def _back(self, at, key):
+        self.scroll.verticalScrollBar().setValue(at)
+        if key:
+            found = next((w for w in self.body.findChildren(QWidget)
+                          if w.property(FOCUS) == key and w.isVisible() and w.isEnabled()), None)
+            if found is not None:
+                found.setFocus()
+
+    def build(self, lay):
+        raise NotImplementedError
+
+    def resized(self):
+        """The width of the page changed (a page with columns arranges them again)."""
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.resized()
