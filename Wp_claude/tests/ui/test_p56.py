@@ -130,7 +130,7 @@ def _class_toggle():
     p.press("end")
     QAPP.processEvents()
     off = next(x for x in s.character.statuses if x.name == SHIELD).active
-    mode = cp.table.item([r[0] for r in cp.rows].index(s.character.feats[-1].fid), 1).text()
+    mode = cp.table.item([r[0] for r in cp.rows].index(s.character.feats[-1].fid), 3).text()
     w.answer_text = ALLIES
     p.select(row_of(p, SHIELD))
     p.press("save")

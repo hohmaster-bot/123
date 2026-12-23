@@ -10,6 +10,7 @@ from wp.app import creation_view as cv
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import creation_abilities
 from wp.ui import creation_widgets as cw
 from wp.ui.flow_layout import FlowLayout
 
@@ -248,6 +249,7 @@ class ClassPage(PickPage):
         inner.addWidget(cw.label(ch.class_info.name if ch.class_info else cid, "title"))
         if cid == "own_class":
             self.own(inner, choice)
+            creation_abilities.block(self, lay, cid)
             return
         inner.addWidget(cw.label(self.summary(entry), "muted"))
         if entry.get("typed_numbers"):
@@ -267,6 +269,7 @@ class ClassPage(PickPage):
                 self.priced(more, "class_abilities", ability, "class:" + cid)
             else:
                 self.ability(more, ability, now)
+        creation_abilities.block(self, lay, cid)
 
     def summary(self, entry):
         tr, ch = self.tr, self.session.character

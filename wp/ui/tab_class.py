@@ -9,19 +9,18 @@ use_active, with the charges and the live number on hover). Every change is a co
 form feats_own, the effect editor): journal, undo, saved with the character.
 """
 from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGridLayout, QLabel, QLineEdit,
-                               QPlainTextEdit, QSpinBox, QVBoxLayout)
+                               QSpinBox, QVBoxLayout)
 
 from wp.app import gear_data as cc
 from wp.ui import gear_logic as gl
+from wp.ui.own_ability_dialog import OwnAbilityDialog
 from wp.ui.pool_rows import PoolRows
 from wp.ui.tab_pages import Page
 
-CHARGES_MAX = 1000                     # the spin box range (an input limit, not a rule)
 MANA_MAX = 100000                      # the spin box range of the typed class mana (an input limit, not a rule)
 LEVELS = 20                            # the rows of the own circle table (levels 1..20, the class tables' length)
 TOP_CIRCLE = 9                         # the spin box range of a circle (circles 0-9, package 16 B)
 TABLE_COLS = 5
-PERCENT = 100                          # the default damage percent of an own metamagic (no change)
 
 
 def class_lines(tr, s):
@@ -135,50 +134,9 @@ class ClassMagicDialog(QDialog):
         return p
 
 
-class OwnAbilityDialog(QDialog):
-    """The form of a new own ability: name, text, kind (permanent / on-off / active), charges and their recharge, a
-    number shown on the hover of the active (a name and a formula)."""
-
-    def __init__(self, win, tr):
-        super().__init__(win)
-        self.setWindowTitle(tr("class_tab.own_title"))
-        lay = QVBoxLayout(self)
-        form = QFormLayout()
-        self.title, self.text = QLineEdit(), QPlainTextEdit()
-        self.mode, self.recharge = QComboBox(), QComboBox()
-        for m in cc.MODES:
-            self.mode.addItem(tr("class_tab.mode." + m), m)
-        for r in cc.RECHARGES:
-            self.recharge.addItem(tr("class_tab.recharge." + r), r)
-        self.charges = QSpinBox()
-        self.charges.setRange(0, CHARGES_MAX)
-        self.number_name, self.number_formula = QLineEdit(), QLineEdit()
-        self.meta_circles, self.meta_effect, self.meta_pct = QSpinBox(), QLineEdit(), QSpinBox()   # package 54
-        self.meta_circles.setRange(0, TOP_CIRCLE)
-        self.meta_pct.setRange(0, CHARGES_MAX)
-        self.meta_pct.setValue(PERCENT)
-        for key, w in (("name", self.title), ("text", self.text), ("mode", self.mode), ("charges", self.charges),
-                       ("recharge", self.recharge), ("number_name", self.number_name),
-                       ("number_formula", self.number_formula), ("meta_circles", self.meta_circles),
-                       ("meta_effect", self.meta_effect), ("meta_pct", self.meta_pct)):
-            form.addRow(tr("class_tab.own." + key), w)
-        lay.addLayout(form)
-        box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        box.accepted.connect(self.accept)
-        box.rejected.connect(self.reject)
-        lay.addWidget(box)
-
-    def params(self):
-        return {"title": self.title.text().strip(), "text": self.text.toPlainText(), "mode": self.mode.currentData(),
-                "charges_max": self.charges.value(), "recharge": self.recharge.currentData(),
-                "number_name": self.number_name.text().strip(), "number_formula": self.number_formula.text().strip(),
-                "metamagic_circles": self.meta_circles.value(), "metamagic_effect": self.meta_effect.text().strip(),
-                "metamagic_damage_percent": self.meta_pct.value()}
-
-
 class ClassPage(Page):
     TAB = "class"
-    COLS = ("name", "mode", "charges")
+    COLS = ("name", "level", "source", "mode", "charges")
     ACTIONS = ("add_own", "own_edit", "effects", "class_magic", "own_class", "toggle", "status_edit")
     pools, dialog = None, None             # package 68: the PoolRows and its last dialog
 
@@ -186,9 +144,15 @@ class ClassPage(Page):
         self.summary.setText("\n".join(class_lines(tr, s)))
         from wp.app import number_tips as nt      # package 59 (GP31): the tower line "zanyato X iz Y" by its parts
         self.summary.setToolTip(nt.tip(tr, s, "base_slots"))
-        own = [f for f in s.character.feats if f.source == cc.OWN]
+        own = sorted((f for f in s.character.feats if f.source == cc.OWN), key=lambda f: max(1, f.class_level))
         rows = [(f.fid,) for f in own]
-        self.fill(rows, [(f.title or f.fid, self.mode_text(tr, f),
+        head = s.view("class")["class"]
+        name = head.get("name") or head.get("id") if head else ""
+        source = tr("class_tab.from_class", name=name) if name else tr("class_tab.src.own")
+        level = s.character.level
+        self.fill(rows, [(f.title or f.fid, str(max(1, f.class_level)) if f.class_level <= level else
+                          tr("class_tab.from_level", level=f.class_level), source,
+                          self.mode_text(tr, f),
                           "" if f.usage is None else "%d/%d" % (f.usage.charges_current, f.usage.charges_max))
                          for f in own])
         for r, f in enumerate(own):

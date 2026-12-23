@@ -31,7 +31,7 @@
   {"id": "skills", "commands": ["buy_skill_rank", "promote_skill"], "kinds": ["skills"], "add": ["skills"]},
   {"id": "languages", "commands": ["buy_language", "make_language_native"], "entries": ["feats:gramotnost"], "add": ["language"]},
   {"id": "feats", "commands": ["buy_maneuver"], "kinds": ["feats"], "add": ["feats"]},
-  {"id": "abilities", "commands": ["buy_professionalism"], "kinds": ["race_abilities", "class_abilities", "packs"], "add": ["race_abilities", "class_abilities"]},
+  {"id": "abilities", "commands": ["buy_professionalism", "add_own_ability"], "kinds": ["race_abilities", "class_abilities", "packs"], "add": ["race_abilities", "class_abilities"]},
   {"id": "magic", "commands": ["learn_spell", "buy_spell_upgrade"], "kinds": ["spells"], "add": ["spells"]},
   {"id": "body", "commands": ["buy_ability", "buy_hp", "buy_reaction"], "trainings": ["ragmal_mana"], "add": ["body"]},
   {"id": "history", "commands": ["buy_seed", "sprout_seed", "buy_base_slot", "buy_attention_course", "buy_item_qualification", "exchange_comfort"], "add": ["history"]}

@@ -22,9 +22,17 @@ class StanceView:
     active: Optional[str]
 
 
+OWN_SOURCE = "own"                     # an ability the player wrote
+
+
+def reached(ch, feat):
+    """Package 83 A8: an own class ability of a higher level is kept on the sheet and does not count yet."""
+    return feat.source != OWN_SOURCE or feat.class_level <= ch.level
+
+
 def feat_applies(ch, feat):
-    """Ordinary feat: always. Stance feat: only while it is the active stance."""
-    return not feat.is_stance or ch.active_stance == feat.fid
+    """Ordinary feat: always. Stance feat: only while it is the active stance. An own ability: from its level."""
+    return reached(ch, feat) and (not feat.is_stance or ch.active_stance == feat.fid)
 
 
 def stance_view(ch):

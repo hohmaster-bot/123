@@ -13,12 +13,17 @@ really work"). Warn, never block (DESIGN.md 4): every warning id goes to Result.
   (owner: "Class abilities are NOT built by us: the player creates his own"): mode permanent (a feat: its effects
   count while owned), toggle (a feat + its own status, off; D-SRC2 "on / off = a conditional buff"), active (a feat
   with a panel button, use_active; the hover shows the charges and the number typed here).
+  Package 83 A8: level (kept and shown; nothing of it works below that level, wp/model/stance_view.reached), effects
+  (of the feat; of its status for toggle), an own resource (name, maximum, when it comes back), the price of the
+  button (its charges, that resource, balance, spirit, mana), at_start (D3), a price in training.
 """
 from dataclasses import replace
 
-from wp.commands.base import CommandError, command, commit
+from wp.catalog import convert
+from wp.commands.base import CommandError, command, commit, pay_training
 from wp.core import decimals as dc
 from wp.core.effects import Status
+from wp.core.resource_types import PoolGrant
 from wp.model import gear_view as gv
 from wp.model import ids
 from wp.model import items as itm
@@ -29,6 +34,9 @@ from wp.model.class_types import ClassActive, ClassNumber
 
 OWN = "own"                            # the source of a record the player made by hand
 MODES = ("permanent", "toggle", "active")
+USES, RESOURCE = "uses", "resource"
+PRICES = ("", USES, RESOURCE, "balance", "spirit", "mana")     # the price of the button of an own ability
+RESOURCE_SUFFIX = "_r"                 # the id of the own resource of an ability: <fid>_r
 RECHARGES = us.SHOWN                   # the restore moments of charges in the order of the forms (package 70 B)
 WARNINGS = ("base_over", "pouch_over", "pouch_not_consumable", "wrong_slot", "requirements_unmet",
             "qualification_missing", "money_negative")
@@ -139,9 +147,20 @@ def item_usable(it):
     return "charge" if itm.charged(it) else ""
 
 
+def _checked_formula(text):
+    from wp.core import formula as fm
+    from wp.model import formulas as fx
+    try:
+        fx.validate(text)
+    except fm.FormulaError as e:
+        raise CommandError("bad formula: %s" % e, "bad_effect_formula", values=(str(e),))
+
+
 @command
 def add_own_ability(ch, title="", text="", mode="permanent", charges_max=0, recharge="manual", number_name="",
-                    number_formula="", metamagic_circles=0, metamagic_effect="", metamagic_damage_percent=100):
+                    number_formula="", metamagic_circles=0, metamagic_effect="", metamagic_damage_percent=100,
+                    level=0, effects=(), resource_name="", resource_max="", resource_restore=us.LONG_REST, price="",
+                    price_amount=1, at_start=False, cost=0):
     title = str(title).strip()
     if not title:
         raise CommandError("an ability needs a name", "name_required")
@@ -149,27 +168,47 @@ def add_own_ability(ch, title="", text="", mode="permanent", charges_max=0, rech
         raise CommandError("unknown mode %r" % (mode,), "unknown_mode", values=(mode,))
     if recharge not in RECHARGES:
         raise CommandError("unknown recharge %r" % (recharge,), "unknown_recharge", values=(recharge,))
-    charges_max = int(charges_max or 0)
-    if charges_max < 0:
-        raise CommandError("charges below 0", "out_of_range", values=(charges_max, 0, None), min=0)
+    charges_max, level, cost = int(charges_max or 0), int(level or 0), int(cost or 0)
+    for n in (charges_max, level, cost):
+        if n < 0:
+            raise CommandError("charges, level and price cannot be below 0", "out_of_range", values=(n, 0, None), min=0)
+    if price not in PRICES:
+        raise CommandError("unknown price %r" % (price,), "unknown_price", values=(price,))
+    resource_name, resource_max = str(resource_name).strip(), str(resource_max).strip()
+    if mode != "active":
+        price = ""                             # only a button has a price
+    if price == RESOURCE and not resource_name:
+        raise CommandError("the price is a resource with no name", "ability_no_resource")
+    if price == USES and not charges_max:
+        raise CommandError("the price is a use and there are none", "ability_no_uses")
+    price_amount = max(1, int(price_amount or 1))
     fid = ids.make_id(title, [f.fid for f in ch.feats] + [s.sid for s in ch.statuses])
     usage = Usage(charges_max, charges_max, recharge) if charges_max else None
     numbers, actives, brought, statuses = (), (), (), ch.statuses
     if str(number_formula).strip():
-        from wp.core import formula as fm
-        from wp.model import formulas as fx
-        try:
-            fx.validate(str(number_formula).strip())
-        except fm.FormulaError as e:
-            raise CommandError("bad formula: %s" % e, "bad_effect_formula", values=(str(e),))
+        _checked_formula(str(number_formula).strip())
         numbers = (ClassNumber(fid + "_n", str(number_name).strip() or title, str(number_formula).strip()),)
+    pools, rid = (), fid + RESOURCE_SUFFIX
+    if resource_name:
+        if not resource_max:
+            raise CommandError("the resource needs a maximum", "ability_resource_max")
+        if not resource_max.isdigit():
+            _checked_formula(resource_max)
+        pools = (PoolGrant(rid, resource_name, max=int(resource_max) if resource_max.isdigit() else resource_max,
+                           restore=resource_restore),)
+    own_effects = tuple(convert.effect(dict(d)) for d in effects)
     if mode == "active":
-        actives = (ClassActive(fid, title, str(text), "feat:" + fid if usage else "",
-                               hover=tuple(n.nid for n in numbers)),)
+        spend = "feat:" + fid if usage and price in ("", USES) else ""
+        if price == RESOURCE:
+            spend = "grant:%s:%d" % (rid, price_amount)
+        elif price in ("balance", "spirit", "mana"):
+            spend = "res:%s:%d" % (price, price_amount)
+        actives = (ClassActive(fid, title, str(text), spend, hover=tuple(n.nid for n in numbers)),)
     if mode == "toggle":
         sid = ids.make_id(title + " on", [s.sid for s in ch.statuses] + [fid])
         statuses = ch.statuses + (Status(name=title, sid=sid, active=False, source="feat:" + fid,
-                                         note=str(text)),)
+                                         note=str(text), effects=own_effects),)
+        own_effects = ()
         brought = ("statuses:" + sid,)
     meta = None
     if int(metamagic_circles or 0) > 0:      # package 54 (owner decision 3): the player's own metamagic feat
@@ -179,6 +218,8 @@ def add_own_ability(ch, title="", text="", mode="permanent", charges_max=0, rech
         meta = Metamagic(name=title, circle_up=int(metamagic_circles), effect=str(metamagic_effect or ""),
                          damage_percent=int(metamagic_damage_percent))
     feat = Feat(fid=fid, title=title, source=OWN, text=str(text), usage=usage, numbers=numbers, actives=actives,
-                brought=brought, metamagic=meta)
-    new = replace(ch, feats=ch.feats + (feat,), statuses=statuses)
+                brought=brought, metamagic=meta, class_level=level, effects=own_effects, pools=pools,
+                at_start=bool(at_start), cost=cost)
+    training = pay_training(ch.training, cost, "own ability %s" % title) if cost else ch.training
+    new = replace(ch, feats=ch.feats + (feat,), statuses=statuses, training=training)
     return commit(new, "add_own_ability", "%s added" % title, {"fid": fid})

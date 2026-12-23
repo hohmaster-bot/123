@@ -83,7 +83,7 @@ def known(cell):
         return oid in COMMANDS
     if kind == BONUS:
         return oid in NUMBERS
-    return not (kind == PAGE and oid.startswith("tab:")) or oid[4:] in ld.TABS
+    return not (kind == PAGE and oid.startswith("tab:")) or oid.split(":", 1)[1] in ld.TABS
 
 
 def full(session, mode=CLASSIC):

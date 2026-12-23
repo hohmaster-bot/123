@@ -102,6 +102,8 @@ def step_label(tr, session, step):
     elif cmd == "buy_item_qualification":
         iid = params.get("iid")
         name = next((x.name for x in ch.items if x.iid == iid), "")
+    elif cmd == "add_own_ability":
+        name = params.get("title", "")
     else:
         name = str(params.get("name", ""))
     return tr("creation.step." + cmd, name=name)
@@ -270,14 +272,16 @@ def short(text, most=90):
 def _abilities(tr, s):
     out, ch = [], s.character
     for f in ch.feats:
-        if not f.source.startswith(("race:", "class:")):
-            continue
         step = made_by(s, "feats", f.fid)
+        written = f.source == "own" and step is not None and step["cmd"] == "add_own_ability"
+        if not written and not f.source.startswith(("race:", "class:")):
+            continue
         cost = s.result(step["key"]).cost if step else 0
-        # a free choice of the race or the class is changed in its own step
-        cross = step["key"] if step and (cost or not step["of"]) else None
-        out.append(Row(f.title or f.fid, detail=short(f.text), cross=cross,
-                       mark="" if cost else source_mark(tr, f.source),
+        # a free choice of the race or the class is changed in its own step; a written one is removed here too
+        cross = step["key"] if step and (cost or written or not step["of"]) else None
+        state = tr("creation.from_level", level=f.class_level) if written and f.class_level > ch.level else ""
+        out.append(Row(f.title or f.fid, detail=short(f.text), cross=cross, state=state,
+                       mark="" if cost or written else source_mark(tr, f.source),
                        group=tr("creation.group_race" if f.source.startswith("race:") else "creation.group_class")))
     out.sort(key=lambda r: r.group != tr("creation.group_race"))
     prof = _last_key(s, "buy_professionalism")

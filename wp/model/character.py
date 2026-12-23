@@ -301,6 +301,7 @@ class Feat:
     choice_tier: str = ""              # package 49 (Q365): the tier the chosen skill counts as ("specialized")
     actives: Tuple[Any, ...] = ()      # package 49 (D-C3): ClassActive panel buttons (wp/model/class_types.py)
     metamagic: Optional[Metamagic] = None   # package 54 (owner decision 3): a metamagic feat (cast with it)
+    at_start: bool = False             # package 83 (D3): offered in the strip when a combat starts
 
 
 @dataclass(frozen=True)

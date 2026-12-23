@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3597)
+## Лишние ключи (нигде не нужны) (3621)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -470,6 +470,8 @@
 - `class_tab.caster.mana`
 - `class_tab.caster.none`
 - `class_tab.caster.slots`
+- `class_tab.from_class`
+- `class_tab.from_level`
 - `class_tab.magic.level`
 - `class_tab.magic.mana`
 - `class_tab.magic.mana_class`
@@ -494,19 +496,34 @@
 - `class_tab.n.will`
 - `class_tab.no_class`
 - `class_tab.number`
+- `class_tab.own.at_start`
 - `class_tab.own.charges`
+- `class_tab.own.cost`
+- `class_tab.own.effects`
+- `class_tab.own.level`
 - `class_tab.own.meta_circles`
 - `class_tab.own.meta_effect`
 - `class_tab.own.meta_pct`
 - `class_tab.own.mode`
+- `class_tab.own.more`
 - `class_tab.own.name`
 - `class_tab.own.number_formula`
 - `class_tab.own.number_name`
+- `class_tab.own.price`
+- `class_tab.own.price_amount`
 - `class_tab.own.recharge`
+- `class_tab.own.resource_max`
+- `class_tab.own.resource_name`
+- `class_tab.own.resource_restore`
 - `class_tab.own.text`
 - `class_tab.own_class_name`
 - `class_tab.own_class_title`
 - `class_tab.own_title`
+- `class_tab.price.balance`
+- `class_tab.price.mana`
+- `class_tab.price.none`
+- `class_tab.price.resource`
+- `class_tab.price.spirit`
 - `class_tab.professionalism`
 - `class_tab.prog.class`
 - `class_tab.prog.own`
@@ -697,6 +714,7 @@
 - `creation.buy`
 - `creation.buy_for`
 - `creation.catalog`
+- `creation.change`
 - `creation.changed`
 - `creation.choose`
 - `creation.choose_bonus`
@@ -829,6 +847,8 @@
 - `creation.open.training`
 - `creation.open_choice`
 - `creation.other_sets`
+- `creation.own_abilities`
+- `creation.own_ability`
 - `creation.own_class`
 - `creation.own_class_hint`
 - `creation.own_drive`
@@ -887,6 +907,7 @@
 - `creation.speed`
 - `creation.spent`
 - `creation.stance`
+- `creation.step.add_own_ability`
 - `creation.step.add_own_item`
 - `creation.step.buy_ability`
 - `creation.step.buy_armor_grade`
@@ -1223,6 +1244,7 @@
 - `form.field.charges_current`
 - `form.field.charges_max`
 - `form.field.circle`
+- `form.field.class_level`
 - `form.field.class_skill_points`
 - `form.field.classes`
 - `form.field.comfort_bonus`
@@ -1995,6 +2017,7 @@
 - `keys.taken`
 - `keys.through`
 - `keys.toggle_mode`
+- `keys.unknown_remove`
 - `ladder.from`
 - `ladder.layer.armor`
 - `ladder.layer.circumstance`
@@ -2573,6 +2596,7 @@
 - `quick.tip`
 - `quick.tip_key`
 - `quick.tip_number`
+- `quick.unknown`
 - `radial.cantrips`
 - `radial.charges`
 - `radial.empty`

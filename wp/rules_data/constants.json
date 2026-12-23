@@ -459,12 +459,17 @@
       "TOP_CIRCLE": "the spin box range of a circle, circles 0-9 (UI, not a rule)"
     },
     "wp/ui/tab_class.py": {
-      "CHARGES_MAX": "the charges spin box range of the own ability form (UI, not a rule)",
       "MANA_MAX": "the spin box range of the typed class mana (UI, not a rule)",
       "LEVELS": "the rows of the own circle table, levels 1..20 like the class tables (UI, not a rule)",
       "TOP_CIRCLE": "the spin box range of a circle, circles 0-9 (UI, not a rule)",
-      "TABLE_COLS": "the columns of the own circle table grid (UI, not a rule)",
-      "PERCENT": "the default damage percent of an own metamagic = no change (percent arithmetic)"
+      "TABLE_COLS": "the columns of the own circle table grid (UI, not a rule)"
+    },
+    "wp/ui/own_ability_dialog.py": {
+      "CHARGES_MAX": "the spin box range of charges and prices of the own ability form (UI, not a rule)",
+      "LEVELS": "the class levels the form offers, the class tables' length (UI, not a rule)",
+      "TOP_CIRCLE": "the spin box range of a metamagic rise (UI, not a rule)",
+      "PERCENT": "the default damage percent of an own metamagic = no change (percent arithmetic)",
+      "TEXT_ROWS": "rows of the text box (UI, not a rule)"
     },
     "wp/ui/tab_settings.py": {
       "COMBO_CHARS": "a settings combo box shows about 10 characters (UI, not a rule)",

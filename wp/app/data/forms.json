@@ -158,7 +158,7 @@
   "items_use": {"target": "entry", "collection": "items", "note": "package 78: a bought weapon, outside the editor mode: only how it is used", "fields": []},
   "items_unarmed": {"target": "entry", "collection": "items", "fields": ["name", "text", "damage_small", "damage_medium",
                                             "dmg_type", "damage_parts", "crit_range", "crit_mult", "finesse", "enchant"]},
-  "feats_own": {"target": "entry", "collection": "feats", "fields": ["title", "text", "usage.charges_max",
+  "feats_own": {"target": "entry", "collection": "feats", "fields": ["title", "text", "class_level", "usage.charges_max",
                                           "usage.recharge", "condition_tag", "pools", "natural_attacks"]},
   "statuses": {"target": "entry", "fields": ["name", "note", "duration", "full_ticks", "refresh_on_reuse",
                                               "per_tick_hp", "per_tick_dice", "charge_per_round", "condition_tag", "tags", "triggers", "rerolls", "pools", "natural_attacks",

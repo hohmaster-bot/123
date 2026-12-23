@@ -17,6 +17,7 @@ Package 54:
 - damage(session, rec, metamagic=None): the damage parts at the caster level (dice, die, flat, type, percent, max).
 """
 from wp.app import ui_data
+from wp.model import stance_view as stv
 
 CARD = ("school", "levels", "casting_time", "components", "range", "target", "area", "duration", "save", "sr", "book")
 DEBUFF = "debuff"                     # the kind of a status row (SpellStatus.kind)
@@ -105,7 +106,8 @@ def upgrade_preview(session, spid, name="", metamagic=0):
 
 
 def metamagic_feats(session):
-    return tuple(f for f in session.character.feats if getattr(f, "metamagic", None) is not None)
+    ch = session.character
+    return tuple(f for f in ch.feats if getattr(f, "metamagic", None) is not None and stv.reached(ch, f))
 
 
 def metamagic_options(session, spid):

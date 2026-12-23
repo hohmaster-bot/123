@@ -18,6 +18,7 @@ from wp.commands import changes
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import effects as ef
 from wp.model import actives as ac
+from wp.model import stance_view as stv
 
 TAG = "tag:"
 
@@ -37,6 +38,9 @@ def use_active(ch, fid="", aid="", asked=None):
     f, a = ac.find(ch, fid, aid)
     if a is None:
         raise CommandError("no active %r of %r" % (aid, fid), "not_found", values=("actives", "%s/%s" % (fid, aid)))
+    if not stv.reached(ch, f):                 # package 83 A8: an own ability of a higher level
+        raise CommandError("%s works from level %d" % (f.title, f.class_level), "ability_level",
+                           values=(f.title, f.class_level))
     new, info = ch, {}
     if getattr(a, "ask", ""):
         n = int(asked or 0)

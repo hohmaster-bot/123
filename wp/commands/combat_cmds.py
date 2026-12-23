@@ -18,6 +18,7 @@ from wp.model import pool_view as pv
 from wp.model import restores as rst
 from wp.model import usage as us
 from wp.model import spell_view as sv
+from wp.model import stance_view as stv
 from wp.model import rule_set
 from wp.rules_data import rules as rd
 
@@ -96,6 +97,9 @@ def _metamagic(ch, fid, up):
     m = getattr(f, "metamagic", None)
     if m is None:
         raise CommandError("no metamagic feat %r" % (fid,), "no_metamagic", values=(fid,))
+    if not stv.reached(ch, f):
+        raise CommandError("%s works from level %d" % (f.title, f.class_level), "ability_level",
+                           values=(f.title, f.class_level))
     top = max(int(m.circle_up), int(m.circle_up_max))
     n = int(m.circle_up) if up is None else int(up)
     if not int(m.circle_up) <= n <= top:
@@ -273,6 +277,11 @@ def _start(ch, st, ticks=None):
     Returns (new character, the started status). The status is NOT yet placed in ch.statuses.
     Package 44 (Q286): an ACTIVE status with refresh_on_reuse is started again: the full duration, a charge if it has
     charges, its one-shot part again (temp HP never stack with its own: they go up to the amount, not over it)."""
+    if st.source.startswith("feat:"):          # package 83 A8: the status of an ability of a higher level
+        f = next((x for x in ch.feats if x.fid == st.source[len("feat:"):]), None)
+        if f is not None and not stv.reached(ch, f):
+            raise CommandError("%s works from level %d" % (f.title, f.class_level), "ability_level",
+                               values=(f.title, f.class_level))
     if st.active and st.refresh_on_reuse:
         return _refresh(ch, st, ticks)
     if st.active:
