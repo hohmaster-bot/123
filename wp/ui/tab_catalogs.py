@@ -301,8 +301,12 @@ class CatalogsPage(CatalogList, Page):
         if win is None:
             return None
         if key == "new_entry":             # package 79b: the chooser; the entry goes into the file of the source
+            from wp.app import create as cr
             from wp.ui.create_dialog import open_chooser
-            label = self.source.currentData() or ""
+            label, kind = self.source.currentData() or "", self.kind_of_view()
+            if kind and not cr.group_of(kind):     # package 80: a kind "Create..." has no type for (packs ...): the form
+                return open_form(win, "catalog:" + kind, "", title=self._tr("tabs_page.catalogs.new_entry"),
+                                 path=cf.file_of(s, kind, label))
             return open_chooser(win, "" if self.packs_tab() else self.kind.currentData() or "",
                                 path_of=lambda k: cf.file_of(s, k, label))
         if key == "import_file":

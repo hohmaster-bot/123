@@ -285,5 +285,26 @@ def _():
         s.character.iterative_count
 
 
+@S.case("new-of-untyped", "catalog > New entry: a kind \"Create...\" has no type for (packs: a race; damage types) opens its "
+        "form, the others the chooser", (True, True, True))
+def _():
+    s, w = hero("newpack")
+    s.set_editor_mode(True)
+    from wp.ui import page_window
+    page = page_window.open_page(w, "catalogs").page
+    page.show_packs(True)
+    w.form_dialog = w.create_chooser = None
+    page.act("new_entry")
+    packs = w.form_dialog is not None and w.create_chooser is None
+    page.show_packs(False)
+    page.kind.setCurrentIndex(page.kind.findData("damage_types"))
+    w.form_dialog = None
+    page.act("new_entry")
+    types = w.form_dialog is not None and w.create_chooser is None
+    page.kind.setCurrentIndex(page.kind.findData("items"))
+    page.act("new_entry")
+    return packs, types, w.create_chooser is not None
+
+
 if __name__ == "__main__":
     sys.exit(S.run())
