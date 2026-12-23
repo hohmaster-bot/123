@@ -1,7 +1,7 @@
 {
  "kind": "app_settings",
  "format": 1,
- "app": "2026.12.23",
+ "app": "2026.12.23.1",
  "values": {
   "hotkeys": {
    "toggle_mode": "Ctrl+Shift+F9"
@@ -711,6 +711,24 @@
         "name": ""
        }
       ]
+     },
+     {
+      "id": "maneuvers",
+      "name": "",
+      "source": "maneuvers",
+      "items": []
+     },
+     {
+      "id": "spells",
+      "name": "",
+      "source": "spells",
+      "items": []
+     },
+     {
+      "id": "stances",
+      "name": "",
+      "source": "stances",
+      "items": []
      },
      {
       "id": "menu_1",

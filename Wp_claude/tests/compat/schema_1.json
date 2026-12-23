@@ -4365,7 +4365,8 @@
    "spellauto_unprepared_combatant",
    "staggered",
    "stunned",
-   "unconscious"
+   "unconscious",
+   "vulnerability"
   ],
   "summon_templates": [
    "sample_companion",
@@ -5182,6 +5183,10 @@
    "sid",
    "value"
   ],
+  "set_status_stacks": [
+   "sid",
+   "stacks"
+  ],
   "set_temp_hp": [
    "value"
   ],
@@ -5201,6 +5206,9 @@
   "set_weapon_use": [
    "iid",
    "way"
+  ],
+  "shed_status": [
+   "sid"
   ],
   "short_rest": [
    "extra_bp",
@@ -5396,7 +5404,9 @@
   "attacks",
   "list",
   "maneuvers",
-  "pages"
+  "pages",
+  "spells",
+  "stances"
  ],
  "records": {
   "Ability": {
@@ -8489,6 +8499,7 @@
   "ac.encumbrance_dodge_cap": "int",
   "ac.odd_level_step": "int",
   "ac.tower_grade_parry": "int",
+  "ac.vulnerability_margin": "int",
   "ac_cell_primary": "string",
   "ac_cell_secondary": "string",
   "ac_cell_slash": "list",
@@ -8550,6 +8561,8 @@
   "dying.diehard_clean_actions": "int",
   "dying.hp_loss": "map",
   "dying.pain_per_painful_action": "int",
+  "effect.status_shed_actions": "int",
+  "effect.status_stacks_max": "int",
   "exp.level_cost": "int",
   "exp.max_banked": "int",
   "font_family": "string",
