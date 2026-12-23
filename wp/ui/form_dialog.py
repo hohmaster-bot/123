@@ -7,7 +7,7 @@ Save runs the commands of the changed fields (forms.apply: journal, undo); an in
 message is shown under the form and the dialog stays open. Opened only in the editor mode (owner decision 2).
 """
 from PySide6.QtGui import QIcon
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
+from PySide6.QtWidgets import (QAbstractSpinBox, QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
                                QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
 
 from wp.app import change_text, form_enums, form_picks, form_words, forms
@@ -84,6 +84,14 @@ class FormDialog(SizedDialog, QDialog):
         self.results = []
         self.setWindowTitle(title or tr("form.title"))
         self.setup_size(win, "form:" + form.split(":")[0])
+
+    def showEvent(self, e):
+        """Package 80: the cursor is in the first field (the name of a new thing), not on "Save": typing lands."""
+        super().showEvent(e)
+        for w in self.widgets.values():
+            if isinstance(w, (QLineEdit, QAbstractSpinBox)) and w.isEnabled() and w.isVisibleTo(self):
+                w.setFocus()
+                return
 
     def load_fields(self):
         return forms.fields(self.session, self.form, self.oid)

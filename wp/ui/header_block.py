@@ -279,8 +279,8 @@ class IdentityBlock(Block):
         self._show()
 
     def _show(self):
-        if self._tr is None or self._sheet is None or self.session is None:
-            return
+        if self._tr is None or self._sheet is None or self.session is None or self.session.character is None:
+            return                         # package 80: the open character is being deleted: no sheet for a moment
         sh, tr = self._sheet, self._tr
         self.name.setText(sh.get("name", ""))
         info = sh.get("class")

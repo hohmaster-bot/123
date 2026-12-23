@@ -341,5 +341,45 @@ def _():
     return t.filler.least_first() >= t.filler.base[0] - fm.horizontalAdvance(text) + fm.horizontalAdvance("    Mage")
 
 
+@S.case("create-focus", "Create... > a thing: the form opens with the cursor in the name, typed words land there",
+        (True, "Rope"))
+def _():
+    from wp.ui.create_dialog import open_view
+    s, w = hero("createfocus")
+    w.quiet = False
+    dlg = open_view(w, "thing", take=True)
+    kit.settle()
+    name = dlg.widgets["name"]
+    got = dlg.focusWidget() is name
+    QTest.keyClicks(dlg.focusWidget(), "Rope")
+    text = name.text()
+    dlg.reject()
+    w.quiet = True
+    return got, text
+
+
+@S.case("delete-open", "Characters...: the open character is deleted (a yes): no error, another one is open",
+        (True, True, False))
+def _():
+    from wp.ui.characters_dialog import open_characters
+    s, w = hero("deleteopen")
+    w.files.new_character("Second")
+    w.files.open_name("Hero")
+    assert w.session_settings("note_add", target="resources", text="!").ok     # its own note: it leaves with it
+    kit.settle()
+    dlg = open_characters(w)
+    w.ask = lambda _text: True
+    errors, hook = [], sys.excepthook
+    sys.excepthook = lambda *a: errors.append(a[1])
+    try:
+        dlg._delete("Hero")
+        kit.settle()
+    except Exception as e:  # noqa: BLE001
+        errors.append(e)
+    finally:
+        sys.excepthook = hook
+    return not errors, s.name == "Second" and s.character is not None, "Hero" in s.list_characters()
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

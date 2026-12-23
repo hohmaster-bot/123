@@ -78,4 +78,9 @@ ENTRIES = [
          suites=("ui/test_p80a.py",), rule="E: Heal opens with the cursor in the number"),
     dict(id="p80-indented-name", file="wp/ui/flow_layout.py", old="for w in _words(x)]", new="for w in x.split()]",
          suites=("ui/test_p80a.py",), rule="E: a spell name in a narrow table is not cut"),
+    dict(id="p80-form-focus", file="wp/ui/form_dialog.py",
+         old="isinstance(w, (QLineEdit, QAbstractSpinBox)) and w.isEnabled() and w.isVisibleTo(self)", new="False",
+         suites=("ui/test_p80a.py",), rule="E: a new thing: the cursor is in the name"),
+    dict(id="p80-delete-open", file="wp/ui/header_block.py", old="self.session is None or self.session.character is None:\n            return", new="self.session is None:\n            return",
+         suites=("ui/test_p80a.py",), rule="E: deleting the open character does not break the window"),
 ]
