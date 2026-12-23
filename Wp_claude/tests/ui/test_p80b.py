@@ -54,5 +54,21 @@ def _():
     return opened, s.name, s.character.level, raw(path) == before
 
 
+@S.case("start-once", "the start of the program: the last character is the demo of a newer version and the player cancels: "
+        "asked once, a new demo is made beside it", (1, True))
+def _():
+    from wp.ui import app as program
+    from wp.ui import demo
+    base = demo.load()["name"]
+    s, w, path, before = with_later("start")
+    newer = os.path.join(s.characters_dir, base + ".json")
+    os.replace(path, newer)
+    w.set_setting("last_character", base)
+    asked = []
+    w.ask_copy = lambda text: asked.append(text) or False
+    program.start_character(w)
+    return len(asked), raw(newer) == before and s.name != base
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

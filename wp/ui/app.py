@@ -38,7 +38,7 @@ def start_character(win):
     if last and last in names and win.files.open_name(last):
         return s.name
     base = demo.load()["name"]
-    if base in names and win.files.open_name(base):
+    if base != last and base in names and win.files.open_name(base):      # package 80: never the same question twice
         return s.name
     win.files.new_demo()
     return s.name

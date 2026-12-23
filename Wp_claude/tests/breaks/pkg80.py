@@ -68,4 +68,6 @@ ENTRIES = [
          suites=("storage/test_p80_installer.py",), rule="C: the own catalog is removed only when not kept"),
     dict(id="p80-iss-mutex", file="wp/ui/app.py", old='MUTEX = "WipeFinderAppMutex"', new='MUTEX = "WipeFinderMutex"',
          suites=("storage/test_p80_installer.py",), rule="C: the installer and the program name the same mutex"),
+    dict(id="p80-newer-once", file="wp/ui/app.py", old="    if base != last and base in names and", new="    if base in names and",
+         suites=("ui/test_p80b.py",), rule="0b: a newer last character is asked about once at the start"),
 ]
