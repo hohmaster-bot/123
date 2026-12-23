@@ -41,7 +41,7 @@ def _():
     kit.settle()
     d = w.about_dialog
     lines = [x.text() for x in d.head]
-    return (w.actions["about"].isEnabled() and lines[0] == "WipeFinder" and version.VERSION in lines[1]         # package 80: the one place
+    return (w.actions["about"].isEnabled() and lines[0] == about.app_name() and version.VERSION in lines[1]         # package 80: the one place
             and lines[2:4] == [TEAM, THANKS] and "Claude" in lines[4] and len(lines) == 5)
 
 

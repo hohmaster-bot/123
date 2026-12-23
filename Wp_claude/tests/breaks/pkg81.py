@@ -4,6 +4,7 @@ PB = ("ui/test_p81b.py",)
 PC = ("model/test_p81c.py",)
 PW = ("ui/test_p81c.py",)
 PD = ("ui/test_p81d.py",)
+PF = ("ui/test_p81f.py",)
 KT, RD = "wp/app/key_table.py", "wp/app/radial_data.py"
 EF, HP, RC = "wp/core/effects.py", "wp/model/hit_parts.py", "wp/commands/reaction_cmds.py"
 AL, LT = "wp/core/ac_layers.py", "wp/app/ladder_text.py"
@@ -85,4 +86,13 @@ ENTRIES = [
          new="    return _save(app, new, ids=", suites=PD, rule="D: the own wheels stay when the standard ones are added"),
     dict(id="p81-wheel-note", file="wp/ui/radial_box.py", old='            out += " (%s)" % tr("menus.empty")\n',
          new="            pass\n", suites=PD, rule="D: an empty wheel says so in the settings"),
+    # ------------------------------------------------------------ F: the name of the release
+    dict(id="p81-name-title", file="wp/ui/window.py", old='self.tr("shell.title", app=app_name(), name=name or "-")',
+         new='self.tr("shell.title", app="WipeFinder", name=name or "-")', suites=PF, rule="F: the name in the title"),
+    dict(id="p81-name-log", file="wp/app/report_log.py", old="(about.app_name(), version.VERSION)",
+         new='("WipeFinder", version.VERSION)', suites=PF, rule="F: the name in the head of the log"),
+    dict(id="p81-name-empty", file="wp/app/about.py", old='return (name, str(build.get("release_file") or "").strip()) if name else ("", "")',
+         new='return name, str(build.get("release_file") or "").strip()', suites=PF, rule="F: an empty release shows only the date"),
+    dict(id="p81-name-list", file="Wp_claude/tools/installer/wipefinder.iss", old="UninstallDisplayName={#FullName}",
+         new="UninstallDisplayName=WipeFinder", suites=PF, rule="F: the list of installed programs shows the name"),
 ]

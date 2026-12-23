@@ -11,6 +11,7 @@ import time
 import traceback
 
 from wp import version
+from wp.app import about
 
 KEEP = 10
 LINES = 300
@@ -91,7 +92,7 @@ class Report:
         return call
 
     def _head(self, facts):
-        lines = ["WipeFinder %s" % version.VERSION, "Windows %s (%s)" % (platform.release(), platform.version()),
+        lines = ["%s (%s)" % (about.app_name(), version.VERSION), "Windows %s (%s)" % (platform.release(), platform.version()),
                  "written %s" % time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(self.clock()))]
         return lines + ["%s: %s" % (k, scrub(v, self.roots)) for k, v in facts]
 

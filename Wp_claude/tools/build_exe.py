@@ -190,16 +190,21 @@ def iscc():
 
 
 def installers(out, dist, version):
-    """WipeFinder-Setup-<version>.exe and WipeFinder-Update-<version>.exe in dist, each also in a .zip."""
+    """WipeFinder-<release>-Setup-<version>.exe and -Update- in dist, each also in a .zip; the release name is read from
+    wp/legal/build.json, an empty one leaves only the date."""
     with io.open(os.path.join(out, "_internal", "runtime.id"), encoding="ascii") as f:
         rid = f.read().strip()
     full = size_of(out) - size_of(os.path.join(out, "data"))
     script = os.path.join(HERE, "installer", "wipefinder.iss")
     made = []
+    with io.open(os.path.join(ROOT, "wp", "legal", "build.json"), encoding="utf-8-sig") as f:
+        legal = json.load(f)
+    release, mark = legal.get("release") or "", legal.get("release_file") or ""
+    named = ["/DRelease=" + release, "/DFileRelease=" + mark] if release else []
     for name, extra in (("Setup", []), ("Update", ["/DUpdate"])):
         run([iscc(), "/Qp", "/DSource=" + out, "/DVersion=" + version, "/DRuntimeId=" + rid, "/DFullSize=%d" % full,
-             "/DIcon=" + os.path.join(BUILD, "wipefinder.ico"), "/DOutput=" + dist] + extra + [script])
-        path = os.path.join(dist, "%s-%s-%s.exe" % (NAME, name, version))
+             "/DIcon=" + os.path.join(BUILD, "wipefinder.ico"), "/DOutput=" + dist] + named + extra + [script])
+        path = os.path.join(dist, "-".join([NAME] + ([mark] if release else []) + [name, version]) + ".exe")
         with zipfile.ZipFile(path[:-4] + ".zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             z.write(path, os.path.basename(path))
         made.append(path)

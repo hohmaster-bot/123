@@ -15,6 +15,7 @@ import os
 from PySide6.QtCore import QEvent, Qt, QTimer
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QScrollArea
 
+from wp.app.about import app_name
 from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
 from wp.i18n import i18n
 from wp.i18n import numbers as num
@@ -249,9 +250,9 @@ class MainWindow(QMainWindow):
         from wp.app.forms import character_name
         name, file_ = character_name(self.session), self.session.name
         if name and file_ and name != file_:
-            self.setWindowTitle(self.tr("shell.title_file", name=name, file=file_))
+            self.setWindowTitle(self.tr("shell.title_file", app=app_name(), name=name, file=file_))
         else:
-            self.setWindowTitle(self.tr("shell.title", name=name or "-"))
+            self.setWindowTitle(self.tr("shell.title", app=app_name(), name=name or "-"))
 
     def on_topics(self, topics):
         if self.gone:                      # closed: a dialog that closes after it still saves its size

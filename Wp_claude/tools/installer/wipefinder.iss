@@ -12,12 +12,20 @@
 #endif
 #define AppGuid "7B0A6E2C-9D3F-4C7E-A4B1-5E0F2D8C9A31"
 #define MaxDir "200"
+; the name of the release (wp/legal/build.json): "WipeFinder <Release> (<date>)"; without it only the date
+#ifdef Release
+  #define FullName "WipeFinder " + Release + " (" + Version + ")"
+  #define FileStem "WipeFinder-" + FileRelease
+#else
+  #define FullName "WipeFinder " + Version
+  #define FileStem "WipeFinder"
+#endif
 
 [Setup]
 AppId={{{#AppGuid}}
 AppName=WipeFinder
 AppVersion={#Version}
-AppVerName=WipeFinder {#Version}
+AppVerName={#FullName}
 AppPublisher=WipeFinder Team
 VersionInfoVersion={#Version}
 DefaultDirName={localappdata}\Programs\WipeFinder
@@ -30,7 +38,7 @@ AppMutex=WipeFinderAppMutex
 CloseApplications=no
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-UninstallDisplayName=WipeFinder
+UninstallDisplayName={#FullName}
 UninstallDisplayIcon={app}\WipeFinder.exe
 UninstallDisplaySize={#FullSize}
 SetupIconFile={#Icon}
@@ -39,11 +47,11 @@ Compression=lzma2/max
 SolidCompression=yes
 OutputDir={#Output}
 #ifdef Update
-OutputBaseFilename=WipeFinder-Update-{#Version}
+OutputBaseFilename={#FileStem}-Update-{#Version}
 DisableDirPage=yes
 DisableReadyPage=no
 #else
-OutputBaseFilename=WipeFinder-Setup-{#Version}
+OutputBaseFilename={#FileStem}-Setup-{#Version}
 DisableDirPage=no
 #endif
 
