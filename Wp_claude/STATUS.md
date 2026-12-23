@@ -2,11 +2,11 @@
 
 Branch: `Rework`. Phase: 5 (UI). Classic: RELEASE CANDIDATE (package 62), waiting for the owner's decision
 (the owner declares v1.0; nothing is called v1.0 before that). Lite: parts 1 and 2 done (packages 75, 76).
-Last finished package: 79b (the chooser «Создать...» and a form per type; own styles and weapon groups; the catalog
-list by kind; small icons; copying rolls for Roll20; the iteration +0 / -5 / -10 / -20 and the free attack).
-Before it: 79 (big tabs, radial menus), 78 (weapon mastery, item codes, characters window), 77 (the final check), 76, 75, 74, 73, 72, 70 (no package 71).
-Report: `Wp_claude/tests/PACKAGE79B_REPORT.md`. Lite for the player: `Wp_claude/LITE.md`.
-Walkthrough: `Wp_claude/tests/WALKTHROUGH_62.md`; buttons: `BUTTON_SWEEP_62.md`; owner questions: `QUESTIONS_RC.md`.
+Last finished package: 80 (the program installs on Windows: build, installer and update, data beside the program, the log
+file, --selftest; files of a released version open in every later one, ARCH/compat.md; small items of package 79's check).
+Before it: 79b (the chooser «Создать...», copying rolls for Roll20), 79 (big tabs, radial menus), 78, 77, 76.
+Report: `Wp_claude/tests/PACKAGE80_REPORT.md`. How it is built: `Wp_claude/ARCH/build.md`. For the player: `README.md`.
+Walkthrough: `Wp_claude/tests/walkthrough/p77_*.py`; live steps in the installed program: `tests/live/installed_story.ps1`.
 
 ## Tests (last run in package 79b)
 - run_all once at the end (271 suites; the 5 that failed were fixed and re-run by themselves); break_check for the new
@@ -16,12 +16,12 @@ Walkthrough: `Wp_claude/tests/WALKTHROUGH_62.md`; buttons: `BUTTON_SWEEP_62.md`;
   The journal of the full window walkthrough: Wp_claude/tests/walkthrough/journal_check.py (not in run_all).
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Open: OPEN_QUESTIONS.md; the older ones in one Russian line each with a recommendation:
-  Wp_claude/tests/QUESTIONS_RC.md. Open from 79 / 79b: Q525-Q530.
+  Wp_claude/tests/QUESTIONS_RC.md. Open from 79b / 80: Q531 (Q525-Q530 closed in package 80).
   Russian texts: TRANSLATION_TODO.md (spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)
-1. The owner tries copying into the real Roll20 chat and the new forms; answers Q525-Q530. Before the program is given to other people: an
-   install note.
+1. The owner installs WipeFinder, tries copying into the real Roll20 chat; before giving it to friends: make the release
+   samples final (`python Wp_claude/tools/make_compat.py --release`, see ARCH/compat.md).
 2. A trial session with Klementin, the decision on v1.0. 3. After the release: the list «После выпуска» in ROADMAP.md.
 
 ## Known gaps (the full list: Wp_claude/tests/GAPS_50.md, the P51 rows closed)

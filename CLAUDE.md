@@ -6,7 +6,9 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 79b: «Создать...» (a chooser, a form per type: `wp/app/create.py`, `wp/ui/create_dialog.py`), own styles = weapon
+Last package: 80: installable program (`Wp_claude/tools/build_exe.py --installer`, ARCH/build.md), data beside the exe
+(`wp/app/paths.py`), log, `--selftest`, files of a released version open later (ARCH/compat.md), race packs made from
+the window again. Before it 79b: «Создать...» (a chooser, a form per type: `wp/app/create.py`, `wp/ui/create_dialog.py`), own styles = weapon
 groups (`wp/model/group_sources.py`), the catalog list by kind, small icons (`wp/app/icons.py`; game-icons CC BY 3.0 in
 `wp/legal/`), copying rolls for Roll20 (`wp/app/roll_text.py`, `wp/ui/roll_copy.py`; in combat copying an attack IS the
 attack, out of combat only a copy), iteration +0 / -5 / -10 / -20 and the last stays (`wp/model/iterative.py`), a free
@@ -29,8 +31,9 @@ v1.0. The look: `Wp_claude/UI/DESIGN_SYSTEM.md` is the source of truth; where th
 `UI/DESIGN_DECISIONS_2026-12-22b.md`, `_2026-12-22.md`, `_2026-12-21b.md`, `_2026-12-21.md`, `_2026-12-17b.md`, `_2026-12-17.md`, `_2026-12-15.md` and `UI/DESIGN_ADDENDUM_1.md` win; stages 0-2 and 4 done; a block is placed by
 layout_spec.json and measures itself. Sizes: `tools/ds_look_shots.py --check` (no text < 12 px, no
 control < 24, no cut word). A NEW button / window / command needs a row in `UI/inventory_rules.json` +
-tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE79B_REPORT.md`. Next: the owner tries copying into Roll20 and the new forms; stage 3
-(component gallery) is not started on its own; open: Q495, Q525-Q530. Update this block every package.
+tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE80_REPORT.md`. Next: the owner installs it, tries copying into Roll20; before friends get it,
+`python Wp_claude/tools/make_compat.py --release`; stage 3 (component gallery) is not started on its own; open: Q495,
+Q531. Update this block every package.
 
 ## Hard rules (principles with sources: `Wp_claude/DESIGN.md`)
 - Every file of a released version opens in every later one (D1, package 80): ONLY ADD fields, ids, keys; a format
@@ -71,6 +74,7 @@ tools/make_ui_inventory.py (test_p65a). Report: `Wp_claude/tests/PACKAGE79B_REPO
 | architecture | `Wp_claude/ARCH/decisions.md` (D1-D44) + topic file (app_layer, settings, constants, i18n, panels, themes, classes, doll_hands) |
 | open / closed questions | `Wp_claude/OPEN_QUESTIONS.md` / `ARCH/decision_log.md` (grep the id) |
 | plan / done packages | `Wp_claude/ROADMAP.md` / `ARCH/history.md` (grep the package) |
+| build, installer, where data is | `Wp_claude/ARCH/build.md`; saved files: `ARCH/compat.md` |
 | player walkthrough, gaps | `Wp_claude/tests/PLAYER_WALKTHROUGH.md`, `WALKTHROUGH_51.md`, `GAPS_50.md` |
 | legacy gaps | `Wp_claude/tests/BASELINE_REPORT.md` |
 
