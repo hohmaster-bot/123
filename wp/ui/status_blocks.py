@@ -13,11 +13,13 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWi
 from wp.app import change_text
 from wp.app import favorite_names as fn
 from wp.i18n import i18n
+from wp.model import start_strip as sst
 from wp.ui import components as cp
 from wp.ui import run_action as act
 from wp.ui.blocks import Block
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.sources_dialog import open_sources
+from wp.ui.start_strip import StartStrip
 
 STATUS = "status"
 ROWS_LEAST = 60                        # px at 100 %: the part of a list that is always there (two rows)
@@ -171,6 +173,8 @@ class RemindersBlock(_Scroll):
         self.opened = None                     # None = by the room; True / False = the player's click
         self.reads = tuple(self.reads) + ("reminders", "statuses")
         self.data = {"standing": (), "notes": (), "triggers": (), "actives": ()}
+        self.strip = None                      # package 83 D3: the strip of the start of a combat, above the list
+        self.reads = tuple(self.reads) + ("combat",)
         self.trigger_rows = {}
         self.active_buttons = {}
 
@@ -183,10 +187,14 @@ class RemindersBlock(_Scroll):
         return sum(len(self.data.get(k) or ()) for k in ("standing", "notes", "triggers", "actives"))
 
     def here(self):
-        return bool(self.count() or self.message.text())
+        return bool(self.count() or self.message.text() or self.striking())
+
+    def striking(self):
+        ch = self.session.character if self.session is not None else None
+        return sst.offered(ch)
 
     def toggle(self):
-        self.opened = self.area.isHidden()
+        self.opened = self.opened is False if self.striking() else self.area.isHidden()
         self.changed()
 
     def _head_height(self, width):
@@ -198,10 +206,12 @@ class RemindersBlock(_Scroll):
     def least_height(self, width):
         self.measure()
         more = self.least_content(self.room(width)) + self.box.spacing() if self.opened else 0
+        if self.striking():                    # the strip is open whole, even with the reminders folded
+            more = self.content_height(self.room(width)) + self.box.spacing()
         return self._head_height(width) + more
 
     def want_height(self, width):
-        if self.opened is False:
+        if self.opened is False and not self.striking():
             return self._head_height(width)
         return self._head_height(width) + self.box.spacing() + self.content_height(self.room(width))
 
@@ -214,7 +224,7 @@ class RemindersBlock(_Scroll):
         free = self.height() - self._head_height(self.width()) - self.box.spacing()
         shown = self.opened if self.opened is not None else free >= self.least_content(self.room(self.width()))
         self.area.setMinimumHeight(1)
-        self.area.setVisible(bool(shown))
+        self.area.setVisible(bool(shown or self.striking()))
         if self._tr is not None:
             self.head.setText(self._tr("layout.block.reminders") + " (%d)" % self.count() + (OPEN if shown else FOLDED))
 
@@ -240,7 +250,22 @@ class RemindersBlock(_Scroll):
         if self._tr is None:
             return
         tr = self._tr
+        if self.strip is not None:
+            self.list.removeWidget(self.strip)
+            self.strip.hide()
+            self.strip.setParent(None)
+            self.strip.deleteLater()
+            self.strip = None
         _clear(self.list)
+        striking = self.striking()
+        if striking:
+            self.strip = StartStrip(self)
+            self.strip.fill(tr, self.session)
+            self.list.addWidget(self.strip)
+        if striking and self.opened is False:  # folded: only the strip
+            self.list.addStretch(1)
+            self._fold()
+            return
         for k, v in self.data["standing"]:
             lab = QLabel(tr(k, values=tuple(v)))
             lab.setWordWrap(True)
@@ -256,7 +281,10 @@ class RemindersBlock(_Scroll):
             row.addWidget(x)
             self.list.addLayout(row)
         self.trigger_rows = {}
+        moved = {n.nid for n in sst.notes(self.session.character)} if striking else set()
         for nid, src, text, action, target, amount, _handled in self.data.get("triggers", ()):
+            if nid in moved:                   # it stands in the strip
+                continue
             row = QWidget()                    # a trigger reminder: text, the optional action button, Handled
             hl = QHBoxLayout(row)
             hl.setContentsMargins(0, 0, 0, 0)

@@ -51,8 +51,11 @@ def last(s):
 
 def add_maneuvers(s, w, favorite=""):
     from dataclasses import replace
+    from wp.model.maneuver_records import Special
     ch = s.character
-    new = (Maneuver(mid="trip_x", name="Trip", required_tags=()), Maneuver(mid="push_x", name="Push", required_tags=()))
+    rolls = Special(roll="cmb")        # package 83 F: only a maneuver that rolls the CMB or nothing is a sector of F4
+    new = (Maneuver(mid="trip_x", name="Trip", required_tags=(), special=rolls),
+           Maneuver(mid="push_x", name="Push", required_tags=(), special=rolls))
     s.character = replace(ch, maneuvers=ch.maneuvers + new)
     if favorite:
         assert s.dispatch("set_favorite", kind="maneuver", oid=favorite, on=True).ok
@@ -88,14 +91,16 @@ def _():
     return bool(got) and got == shown
 
 
-@S.case("maneuvers-source", "none marked = all available ones; one marked = only it", (["trip_x", "push_x"], ["push_x"]))
+@S.case("maneuvers-source", "F4 (package 83 F2): own ones first, the marked before the rest, then the ten", (
+        ["trip_x", "push_x", "trip"], ["push_x", "trip_x", "trip"], 12))
 def _():
     s, w = window("maneuvers")
     add_maneuvers(s, w)
     m = {"id": "m", "name": "", "source": "maneuvers", "items": []}
-    every = [x for x in ids(rm.items(s, w.tr, m)) if x.endswith("_x")]
+    every = ids(rm.items(s, w.tr, m))[:3]
     assert s.dispatch("set_favorite", kind="maneuver", oid="push_x", on=True).ok
-    return every, ids(rm.items(s, w.tr, m))
+    marked = ids(rm.items(s, w.tr, m))
+    return every, marked[:3], len(marked)
 
 
 @S.case("maneuver-star", "the star of a maneuver row marks it for the menu", True)

@@ -4,6 +4,7 @@ from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.ui import roll_copy as rc
 from wp.ui import run_action as act
+from wp.ui import stance_pick
 
 RESOURCES, HP, BALANCE = "resources", "hp", "balance"
 WEAR = ("unequip", "equip", "hands")
@@ -141,13 +142,19 @@ def _maneuver(panel, i, cell):
     return hint
 
 
+def _standard(panel, i, cell):
+    hint = panel.show_hint(i)
+    rc.copy_standard(panel.host.win, cell["id"])
+    return hint
+
+
 def _stance(panel, _i, cell):
     s = next((s for s in qm.stances(panel.session) if s.fid == cell["id"]), None)
     if s is None:
         return gone(panel)
-    return panel.host.run("set_active_stance", fid=None if s.active else s.fid)
+    return stance_pick.take(panel.host.win, panel.host.run, None if s.active else s.fid)
 
 
 PRESS = {qc.COMMAND: _command, qc.MACRO: _macro, qc.STATUS: _status, qc.SPELL: _spell, qc.ABILITY: _ability,
          qc.ITEM: _item, qc.SKILL: _number, qc.BONUS: _number, qc.PAGE: _page, qc.ATTACK: _attack,
-         qc.MANEUVER: _maneuver, qc.STANCE: _stance}
+         qc.MANEUVER: _maneuver, qc.STANCE: _stance, qc.STANDARD: _standard}

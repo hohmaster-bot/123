@@ -4,19 +4,23 @@
 
 Заклинания и псионические силы: заклинания не переводятся, решение владельца (пакет 60).
 
-## Нет в ru.json (2)
+## Нет в ru.json (4)
 
-### settings (2)
+### settings (4)
 - `settings.special_folded`
 - `settings.special_folded.desc`
+- `settings.standard_open`
+- `settings.standard_open.desc`
 
-## Нет в en.json (2)
+## Нет в en.json (4)
 
-### settings (2)
+### settings (4)
 - `settings.special_folded`
 - `settings.special_folded.desc`
+- `settings.standard_open`
+- `settings.standard_open.desc`
 
-## Лишние ключи (нигде не нужны) (3733)
+## Лишние ключи (нигде не нужны) (3805)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -633,6 +637,16 @@
 - `create.group.status`
 - `create.group.style`
 - `create.group_here`
+- `create.line.add`
+- `create.line.event`
+- `create.line.kinds`
+- `create.line.no_event`
+- `create.line.remind`
+- `create.line.remind_hint`
+- `create.line.stance_free`
+- `create.line.stance_only`
+- `create.line.title`
+- `create.lines`
 - `create.maneuver.add`
 - `create.maneuver.at_once`
 - `create.maneuver.from`
@@ -655,6 +669,7 @@
 - `create.section.main`
 - `create.section.use`
 - `create.stance.add`
+- `create.stance.price`
 - `create.stance.title`
 - `create.stances`
 - `create.take`
@@ -1099,6 +1114,7 @@
 - `effect_target.balance_regen`
 - `effect_target.base_slots`
 - `effect_target.bp_max`
+- `effect_target.cannot_be_flanked`
 - `effect_target.check`
 - `effect_target.cmb`
 - `effect_target.cmd`
@@ -1123,13 +1139,17 @@
 - `effect_target.item_hp`
 - `effect_target.iterative_penalty`
 - `effect_target.load_mod`
+- `effect_target.lucky`
 - `effect_target.mana_level`
 - `effect_target.mana_max`
 - `effect_target.maneuver`
+- `effect_target.maneuver_one`
 - `effect_target.max_dex`
 - `effect_target.morale_scale`
 - `effect_target.move`
 - `effect_target.natural_regen_percent`
+- `effect_target.no_dodge`
+- `effect_target.no_iterative`
 - `effect_target.pain_cap`
 - `effect_target.pain_penalty_per_pain`
 - `effect_target.pain_reduction`
@@ -1239,6 +1259,8 @@
 - `form.field.armor`
 - `form.field.armor_penalty_applies`
 - `form.field.armor_type`
+- `form.field.at_start`
+- `form.field.attacks`
 - `form.field.attention`
 - `form.field.bab`
 - `form.field.back_name`
@@ -1684,6 +1706,7 @@
 - `journal.cmd.change_counter`
 - `journal.cmd.change_item_charges`
 - `journal.cmd.change_lens`
+- `journal.cmd.close_start_strip`
 - `journal.cmd.convert_attention`
 - `journal.cmd.copy_unarmed`
 - `journal.cmd.create_creature`
@@ -1730,6 +1753,7 @@
 - `journal.cmd.long_rest_end_combat`
 - `journal.cmd.make_language_native`
 - `journal.cmd.mark_created`
+- `journal.cmd.mark_start`
 - `journal.cmd.move_counter`
 - `journal.cmd.move_hand_item`
 - `journal.cmd.move_item`
@@ -2568,6 +2592,7 @@
 - `quick.kind.skill`
 - `quick.kind.spell`
 - `quick.kind.stance`
+- `quick.kind.standard`
 - `quick.kind.status`
 - `quick.kinds.ability`
 - `quick.kinds.attack`
@@ -2580,6 +2605,7 @@
 - `quick.kinds.skill`
 - `quick.kinds.spell`
 - `quick.kinds.stance`
+- `quick.kinds.standard`
 - `quick.kinds.status`
 - `quick.menu.change`
 - `quick.menu.choose`
@@ -2617,11 +2643,25 @@
 - `quick.tip_key`
 - `quick.tip_number`
 - `quick.unknown`
+- `radial.aggressive_text`
+- `radial.aimed_text`
+- `radial.blocked`
 - `radial.cantrips`
 - `radial.charges`
+- `radial.check`
 - `radial.empty`
 - `radial.hint`
 - `radial.mana`
+- `radial.price.actions`
+- `radial.price.balance`
+- `radial.price.balance_all`
+- `radial.price.bp`
+- `radial.price.charges`
+- `radial.price.mana`
+- `radial.price.pool_all`
+- `radial.price.reactions`
+- `radial.price.spirit`
+- `radial.ring_page`
 - `radial.rounds`
 - `radial.stance_on`
 - `reason.creation_needs_step`
@@ -2648,6 +2688,7 @@
 - `reason.short_pool`
 - `reason.short_reactions`
 - `reason.short_spirit`
+- `reason.stance_short`
 - `reason.unknown_action`
 - `reason.unknown_bonus_type`
 - `reason.unknown_condition`
@@ -2982,8 +3023,10 @@
 - `special.damage.weapon`
 - `special.form.actions`
 - `special.form.add_str`
+- `special.form.after_attacks`
 - `special.form.all`
 - `special.form.all_kinds`
+- `special.form.any_attacks`
 - `special.form.at_start`
 - `special.form.balance`
 - `special.form.crit`
@@ -3086,6 +3129,10 @@
 - `spell_status.self`
 - `spell_status.timer`
 - `spell_status.until_end`
+- `stance.pay_ask`
+- `start_strip.close`
+- `start_strip.do`
+- `start_strip.title`
 - `stat_dat.cha`
 - `stat_dat.con`
 - `stat_dat.dex`
@@ -3220,6 +3267,7 @@
 - `status_window.tip.state`
 - `status_window.tip.timer`
 - `status_window.title`
+- `statuses.attacks_left`
 - `statuses.dice`
 - `statuses.empty_kind`
 - `statuses.end`
@@ -3258,6 +3306,30 @@
 - `statuses.tip.one_shot`
 - `statuses.tip.press`
 - `statuses.tip.source`
+- `std.check`
+- `std.folded`
+- `std.maneuver.bull_rush`
+- `std.maneuver.bull_rush.text`
+- `std.maneuver.dirty_trick`
+- `std.maneuver.dirty_trick.text`
+- `std.maneuver.disarm`
+- `std.maneuver.disarm.text`
+- `std.maneuver.drag`
+- `std.maneuver.drag.text`
+- `std.maneuver.feint`
+- `std.maneuver.feint.text`
+- `std.maneuver.grapple`
+- `std.maneuver.grapple.text`
+- `std.maneuver.overrun`
+- `std.maneuver.overrun.text`
+- `std.maneuver.reposition`
+- `std.maneuver.reposition.text`
+- `std.maneuver.sunder`
+- `std.maneuver.sunder.text`
+- `std.maneuver.trip`
+- `std.maneuver.trip.text`
+- `std.tip`
+- `std.with_weapon`
 - `tab.abilities`
 - `tab.base`
 - `tab.catalogs`
@@ -3747,6 +3819,10 @@
 - `warning.special_restore_blocked`
 - `warning.spell_status_not_started`
 - `warning.stabilize_roll`
+- `warning.stance_short`
+- `way.aggressive`
+- `way.aggressive.text`
+- `way.aimed`
 - `xp.goal`
 - `xp.no_goal`
 - `xp.total`

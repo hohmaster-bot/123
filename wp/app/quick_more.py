@@ -69,6 +69,9 @@ def rows(session, tr, kind):
         return [(r["id"], attack_name(tr, r), "") for r in attacks(session)]
     if kind == qc.MANEUVER:
         return [(r["id"], r["name"], "") for r in maneuvers(session)]
+    if kind == qc.STANDARD:            # package 83 E4: the maneuvers everybody has
+        from wp.app import standard_rows as sdr
+        return [(r["id"], r["name"], r["text"]) for r in sdr.rows(session, tr)]
     return [(s.fid, s.title, "") for s in stances(session)]
 
 
@@ -119,7 +122,15 @@ def _stance(session, tr, cell):
     return qc.State(s.title, active=s.active, text=f.text)
 
 
-_SHOW = {qc.PAGE: _page, qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANCE: _stance}
+def _standard(session, tr, cell):
+    from wp.app import standard_rows as sdr
+    r = sdr.row(session, tr, cell["id"])
+    if r is None:
+        return None
+    return qc.State(r["name"], "%+d" % r["number"], text=r["text"])
+
+
+_SHOW = {qc.PAGE: _page, qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANCE: _stance, qc.STANDARD: _standard}
 
 
 def state(session, tr, cell):

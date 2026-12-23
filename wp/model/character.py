@@ -24,7 +24,7 @@ from wp.model.class_types import ClassInfo, ClassNumber, Metamagic, Qualificatio
 from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
 from wp.model.training_taken import TrainingTaken
-from wp.model.maneuver_records import GroupStance, Maneuver, Special, Usage, WeaponEntry
+from wp.model.maneuver_records import GroupStance, Maneuver, Special, StyleLine, Usage, WeaponEntry
 from wp.model.notebook import Court, Drive, Lens, Quest, Quirk, Story
 from wp.model.rule_set import Mechanics
 from wp.model.template import Template
@@ -304,6 +304,7 @@ class Feat:
     actives: Tuple[Any, ...] = ()      # package 49 (D-C3): ClassActive panel buttons (wp/model/class_types.py)
     metamagic: Optional[Metamagic] = None   # package 54 (owner decision 3): a metamagic feat (cast with it)
     at_start: bool = False             # package 83 (D3): offered in the strip when a combat starts
+    stance_price: Tuple[Tuple[str, int], ...] = ()   # package 83 D2: what taking the stance costs, one of them
 
 
 @dataclass(frozen=True)
@@ -421,6 +422,8 @@ class Character:
     log_seq: int = 0                   # last journal order number (package 14 H)
     combat_round: int = 0              # 1 at start_combat, +1 per tick in combat, 0 out of combat
     iterative_count: int = 0           # attacks used in this round's series (package 16 C); tick / end_combat: 0
+    start_strip: bool = False          # package 83 D3: the strip "a battle starts" is open (model/start_strip.py)
+    start_used: Tuple[str, ...] = ()   # the pressed buttons of that strip
     class_id: str = ""                 # one class (package 25 B); "" = no class: BAB / saves typed by hand as before
     class_info: Optional[ClassInfo] = None   # snapshot of the class catalog entry (set_class)
     bab_override: Optional[int] = None # with a class: a hand-typed BAB wins over the class value

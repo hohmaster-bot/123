@@ -1,0 +1,5 @@
+{
+ "format": "wipefinder.maneuvers",
+ "note": "Package 83 E: the maneuvers everybody has, against CMD, all of them attacks (they move the iteration). Names and short texts: i18n std.maneuver.<id> and std.maneuver.<id>.text. RULES/combat.md \"Standard attacks and maneuvers\".",
+ "maneuvers": [["trip", 1], ["disarm", 1], ["bull_rush", 1], ["feint", 1], ["overrun", 1], ["sunder", 1], ["grapple", 2], ["dirty_trick", 2], ["drag", 2], ["reposition", 2]]
+}

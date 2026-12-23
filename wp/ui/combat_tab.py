@@ -17,6 +17,7 @@ from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import roll_copy as rc
 from wp.ui import rule_links_ui as rlu
+from wp.app import standard_rows as sdr
 from wp.ui.attack_list import AttackList, split_key
 from wp.ui.blocks import Block
 from wp.ui.combat_defense import DefenseRow
@@ -305,6 +306,8 @@ class CombatBlock(Block):
         menu, acts = self._menu(), {}
         tr_series = self._tr("attack.series") + " %s"
         for (kind, rid), w in self.attack_list.widgets.items():
+            if kind == "standard":                 # package 83 E4: a submenu of its own, below
+                continue
             texts = [x.text() for k, x in w.items() if k != "copy"]
             a = menu.addAction("  ".join(texts))
             a.setToolTip(next(iter(w.values())).toolTip())
@@ -316,6 +319,12 @@ class CombatBlock(Block):
                 a.setEnabled(w["copy"].isEnabled())
                 mid, record = split_key(rid)
                 a.triggered.connect(lambda _=False, m=mid, r=record: rc.copy_maneuver(self.win, m, record=r))
+        found = sdr.rows(self.session, self._tr)
+        if found:
+            sub = menu.addMenu(self._tr("std.folded"))
+            for row in found:
+                a = acts["standard:" + row["id"]] = sub.addAction("%s %+d" % (row["name"], row["number"]))
+                a.triggered.connect(lambda _=False, m=row["id"]: rc.copy_standard(self.win, m))
         for i, b in enumerate(self.attack_list.series_buttons):   # the number of the next attack, folded too
             a = acts["series:%d" % i] = menu.addAction(tr_series % b.text())
             a.setCheckable(True)

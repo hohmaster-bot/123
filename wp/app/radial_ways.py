@@ -1,0 +1,133 @@
+"""The ways of an item of a radial menu (package 83 F), without Qt: the cells of the outer ring. An attack: its special
+attacks (own and of the style), then the aimed and the aggressive attack. A maneuver (own or one of the ten): the armed
+things it can be made with. Any other item has none. of() -> (Way, ...); do = what a press of the cell does."""
+from typing import NamedTuple, Tuple
+
+from wp.app import icons as ic
+from wp.app import quick_cells as qc
+from wp.app import quick_more as qm
+from wp.app import special_rows as sr
+from wp.app import standard_rows as sdr
+from wp.i18n import numbers as num
+from wp.model import press
+from wp.model import standard as std
+from wp.rules_data import rules as rd
+
+SPECIAL, AIMED, AGGRESSIVE, MANEUVER, STANDARD = "special", std.AIMED, std.AGGRESSIVE, "maneuver", "standard"
+NL = "\n"
+
+
+class Way(NamedTuple):
+    name: str
+    price: str                         # short, for the cell
+    number: str
+    do: Tuple                          # (kind, ids...)
+    text: str = ""                     # everything, for the plate beside the wheel
+    why: str = ""                      # why it cannot be pressed; "" = it can
+    mark: str = ""                     # the picture of the weapon
+    picture: str = ""                  # the player's own picture first
+
+    @property
+    def dim(self):
+        return bool(self.why)
+
+
+def armed(session):
+    """The attack records one is armed with, in the order of the doll, one a thing."""
+    ch = session.character
+    if ch is None:
+        return ()
+    with rd.using(ch):
+        return std.armed(ch)
+
+
+def armed_attacks(session):
+    """The attack rows of what one is armed with: the main hand, the other one, the shield, natural attacks, the fist."""
+    order = [r.item for r in armed(session)]
+    rows = [r for r in qm.attacks(session) if r["weapon"] in order]
+    return tuple(sorted(rows, key=lambda r: order.index(r["weapon"])))
+
+
+def short_price(tr, row):
+    """"2 act., 6 bal." of a special attack."""
+    out = [tr("radial.price.actions", n=row["actions"])] if row["actions"] != 1 or not row["prices"] else []
+    for kind, need, name, _have in row["prices"]:
+        if kind == "balance" and row["balance_all"]:
+            out.append(tr("radial.price.balance_all"))
+        elif kind == "pool":
+            out.append(tr("radial.price.pool_all", name=name) if row["pool_all"] else "%d %s" % (need, name))
+        else:
+            out.append(tr("radial.price." + kind, n=need))
+    return ", ".join(out)
+
+
+def _attack(session, tr, cell):
+    r = next((r for r in qm.attacks(session) if r["id"] == cell["id"]), None)
+    if r is None:
+        return ()
+    ch, rid, out = session.character, r["id"], []
+    for m in qm.maneuvers(session):
+        if m["roll"] != "" or rid not in m["records"]:
+            continue
+        hit = num.signed(m["rows"][m["records"].index(rid)]["to_hit"])
+        why = "" if m["available"] else sr.reason_text(tr, m).replace(NL, "; ")
+        out.append(Way(m["name"], short_price(tr, m), hit, (SPECIAL, m["id"], rid),
+                       NL.join(qm.maneuver_lines(tr, m)), why))
+    why = "" if r["available"] else tr("attack.missing", items=", ".join(r["missing"]) or "?")
+    with rd.using(ch):
+        n, actions = std.aimed(ch), press.attack(ch)
+    price = tr("radial.price.actions", n=actions)
+    out.append(Way(tr("way.aimed"), price, num.signed(r["to_hit"] - n), (AIMED, rid),
+                   tr("radial.aimed_text", n=n, hit=num.signed(r["to_hit"] - n)), why))
+    out.append(Way(tr("way.aggressive"), price, num.signed(r["to_hit"]), (AGGRESSIVE, rid),
+                   tr("radial.aggressive_text", text=tr("way.aggressive.text")), why))
+    return tuple(out)
+
+
+def _weapon(session, tr, rid, number, do, lines):
+    """The cell of one armed thing: its picture and the number."""
+    r = next((r for r in qm.attacks(session) if r["id"] == rid), None)
+    if r is None:
+        return None
+    st = qc.state(session, tr, session.setting("language"), {"kind": qc.ATTACK, "id": rid, "name": ""})
+    name = qm.attack_name(tr, r)
+    check = [tr("radial.check", n=number)] if number else []
+    return Way(name, "", number, do, NL.join(check + lines), "", ic.attack(session, r), st.picture)
+
+
+def _maneuver(session, tr, cell):
+    m = next((m for m in qm.maneuvers(session) if m["id"] == cell["id"]), None)
+    if m is None:
+        return ()
+    why = "" if m["available"] else sr.reason_text(tr, m).replace(NL, "; ")
+    lines = [x for x in (sr.price_text(tr, m), sr.save_text(tr, m), m["text"], m["text_hit"]) if x]
+    order = [r.rid for r in armed(session)]
+    out = []
+    for rid in sorted((x for x in m["records"] if x in order), key=order.index):
+        _n, hit, _damage, cmb = m["weapons"][m["records"].index(rid)]
+        number = num.signed(cmb if m["roll"] == "cmb" else hit) if m["roll"] != "none" else ""
+        got = _weapon(session, tr, rid, number, (MANEUVER, m["id"], rid), lines)
+        if got is not None:
+            out.append(got._replace(why=why))
+    return tuple(out)
+
+
+def _standard(session, tr, cell):
+    row = sdr.row(session, tr, cell["id"])
+    if row is None:
+        return ()
+    out = []
+    lines = [tr("radial.price.actions", n=row["actions"]), row["text"]]
+    for rid, _name, number in row["with"]:
+        out.append(_weapon(session, tr, rid, num.signed(number), (STANDARD, row["id"], rid), lines))
+    return tuple(x for x in out if x is not None)
+
+
+_WAYS = {qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANDARD: _standard}
+
+
+def of(session, tr, cell):
+    """The ways of the item of a wheel; () = it has none."""
+    if session.character is None or cell.get("kind") not in _WAYS:
+        return ()
+    return _WAYS[cell["kind"]](session, tr, cell)

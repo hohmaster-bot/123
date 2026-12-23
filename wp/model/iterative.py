@@ -6,12 +6,13 @@ A separate NEGATIVE bonus line "iterative", never typed by the player: computed 
   effects "iterative_penalty" make every step smaller: step = min(0, step + value) (value 2: -5 -> -3).
 - penalty of the next attack = step * factor of its number (constants attack.iterative_factors: 0, 1, 2, 4; the last
   one stays for every later attack - the owner, 2026-12-22: "-20 is the last").
-- an effective status with ignores_iterative: no penalty.
+- an effective status with ignores_iterative, or any effect "no_iterative" (package 83 D5): no penalty.
 - use_attack +1 to the counter; the zero-initiative tick (new round) and end_combat reset it; set_iterative_count
   sets it by hand.
 Effect.when_iterative is stored only (no formula is defined for it yet, package 16 C).
 """
 from wp.core import effects as ef
+from wp.model import blocks as blk
 from wp.model import sheet_targets as stg
 from wp.rules_data import rules as rd
 
@@ -38,7 +39,7 @@ def choices(ch):
 
 def penalty(ch, record=None, count=None):
     """Penalty of the NEXT attack with this record (0 for the first attack of the series)."""
-    if ef.ignores_iterative(ch.statuses):
+    if ef.ignores_iterative(ch.statuses) or blk.no_iterative(ch):
         return 0
     n = ch.iterative_count if count is None else int(count)
     return factor(n, ch) * step(ch, record)

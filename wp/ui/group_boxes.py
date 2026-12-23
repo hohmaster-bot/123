@@ -2,13 +2,15 @@
 STYLE can give"): the list of maneuvers with a small form for one maneuver, the list of stances. Resources are the
 ordinary table "pools". Every box gives value() -> {catalog entry field: rows}."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
-                               QListWidget, QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
+                               QLineEdit, QListWidget, QMenu, QPlainTextEdit, QPushButton, QScrollArea, QSpinBox,
+                               QVBoxLayout, QWidget)
 
 from wp.app import create as cr
 from wp.app import effect_editor as ee
 from wp.app import effect_text as et
 from wp.app import special_form as sf
+from wp.core import triggers as tg
 from wp.ui import components as cp
 from wp.ui import create_boxes as cb
 from wp.ui.dialog_size import SizedDialog
@@ -18,6 +20,8 @@ from wp.ui.special_fields import SpecialFields
 TEXT_ROWS = 4                           # the height of a text field in lines (UI, not a rule)
 LIST_ROWS = 6                           # how many rows a list shows before it scrolls (UI, not a rule)
 FIRST_LEVEL = 1
+PRICE = ("spirit", "bp", "mana", "balance")   # what a stance can be paid with
+PRICE_MAX = 9999                        # the widest number of a price field (UI, not a rule)
 
 
 def _text_edit(text):
@@ -49,12 +53,29 @@ class StanceForm(_Base):
         self.setup_size(win, "group_row")
 
     def more(self, tr):
-        pass
+        price = {str(d.get("resource")): int(d.get("amount", 0)) for d in self.row.get("price") or ()}
+        line = QHBoxLayout()
+        self.price = {}
+        for key in PRICE:                  # package 83 D2: what taking the stance costs, one of them
+            spin = self.price[key] = QSpinBox()
+            spin.setMaximum(PRICE_MAX)
+            spin.setValue(price.get(key, 0))
+            line.addWidget(QLabel(tr("resource." + key)))
+            line.addWidget(spin)
+        line.addStretch(1)
+        holder = QWidget()
+        line.setContentsMargins(0, 0, 0, 0)
+        holder.setLayout(line)
+        self.form.addRow(tr("create.stance.price"), holder)
 
     def values(self):
         out = dict(self.row, name=self.name.text().strip())
         out[self.text_key] = self.text.toPlainText().strip()
         out["effects"] = self.effects.value()["effects"]
+        price = [{"resource": k, "amount": s.value()} for k, s in self.price.items() if s.value()]
+        price += [d for d in self.row.get("price") or () if d.get("resource") not in self.price]
+        if price or "price" in out:
+            out["price"] = price
         return out
 
     def accept(self):
@@ -118,6 +139,101 @@ class ManeuverForm(SizedDialog, QDialog):
     def accept(self):
         if not self.name.text().strip():
             cp.say(self.message, self.tr_("special.form.name_needed"), cp.ERROR)
+            return
+        if self.done_row(self.values()) is False:
+            return
+        super().accept()
+
+
+class LineForm(SizedDialog, QDialog):
+    """One line of a level of a style (package 83 D1): it works by itself from its level. OK hands the row back."""
+
+    def __init__(self, win, row, done, group=""):
+        super().__init__(win)
+        tr = self.tr_ = win.tr
+        self.win, self.row, self.done_row = win, dict(row or {}), done
+        self.setWindowTitle(tr("create.line.title"))
+        outer = QVBoxLayout(self)
+        form = QFormLayout()
+        outer.addLayout(form)
+        self.name = QLineEdit(str(self.row.get("name", "")))
+        form.addRow(tr("create.row.name"), self.name)
+        self.level = QComboBox()
+        self.level.addItem(tr("create.maneuver.at_once"), 0)
+        for n in range(1, cr.GROUP_LEVELS + 1):
+            self.level.addItem(tr("mastery.level.%d" % n), n)
+        self.level.setCurrentIndex(max(0, self.level.findData(int(self.row.get("level", FIRST_LEVEL)))))
+        form.addRow(tr("create.maneuver.level"), self.level)
+        self.kinds = QPushButton()
+        menu = QMenu(self.kinds)
+        have = tuple(self.row.get("kinds") or ())
+        self.kind_actions = {}
+        for key, name in sf.kind_choices(win.session, group) or ():
+            act = self.kind_actions[key] = menu.addAction(name)
+            act.setCheckable(True)
+            act.setChecked(key in have)
+            act.toggled.connect(lambda _=False: self.show_kinds())
+        self.kinds.setMenu(menu)
+        self.kinds.setEnabled(bool(self.kind_actions))
+        self.show_kinds()
+        form.addRow(tr("create.line.kinds"), self.kinds)
+        self.stance_only = QCheckBox(tr("create.line.stance_only"))
+        self.stance_only.setChecked(bool(self.row.get("stance_only")))
+        form.addRow("", self.stance_only)
+        self.stance_free = QCheckBox(tr("create.line.stance_free"))
+        self.stance_free.setChecked(bool(self.row.get("stance_free")))
+        form.addRow("", self.stance_free)
+        self.text = _text_edit(self.row.get("text", ""))
+        form.addRow(tr("create.row.text"), self.text)
+        self.effects = cb.EffectsBox(win, "effects", self.row.get("effects", ()), tr("create.row.effects"))
+        form.addRow(tr("create.row.effects"), self.effects)
+        first = (tuple(self.row.get("triggers") or ()) or ({},))[0]
+        self.event = QComboBox()
+        self.event.addItem(tr("create.line.no_event"), "")
+        for event in tg.TABLE["events"] + ["manual"]:
+            self.event.addItem(tr("choice.event." + event), event)
+        self.event.setCurrentIndex(max(0, self.event.findData(first.get("event", ""))))
+        form.addRow(tr("create.line.event"), self.event)
+        self.remind = QLineEdit(str(first.get("text", "")))
+        self.remind.setPlaceholderText(tr("create.line.remind_hint"))
+        form.addRow(tr("create.line.remind"), self.remind)
+        outer.addStretch(1)
+        self.message = QLabel()
+        self.message.setObjectName("message")
+        outer.addWidget(self.message)
+        box = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
+        box.button(QDialogButtonBox.Ok).setText(tr("dialog.ok"))
+        box.button(QDialogButtonBox.Cancel).setText(tr("dialog.cancel"))
+        box.accepted.connect(self.accept)
+        box.rejected.connect(self.reject)
+        outer.addWidget(box)
+        self.setup_size(win, "group_row")
+
+    def show_kinds(self):
+        chosen = [a.text() for a in self.kind_actions.values() if a.isChecked()]
+        self.kinds.setText(", ".join(chosen) or self.tr_("special.form.all_kinds"))
+
+    def values(self):
+        out = dict(self.row, name=self.name.text().strip(), level=self.level.currentData(),
+                   text=self.text.toPlainText().strip(), effects=self.effects.value()["effects"],
+                   stance_only=self.stance_only.isChecked(), stance_free=self.stance_free.isChecked())
+        kinds = [k for k, a in self.kind_actions.items() if a.isChecked()]
+        kinds += [k for k in self.row.get("kinds") or () if k not in self.kind_actions]
+        out["kinds"] = kinds
+        rows = [dict(t) for t in self.row.get("triggers") or ()]
+        event = self.event.currentData()
+        if event:
+            head = dict(rows[0] if rows else {}, tid=(rows[0].get("tid") if rows else "") or "t1", event=event,
+                        text=self.remind.text().strip() or out["text"] or out["name"])
+            rows = [head] + rows[1:]
+        else:
+            rows = rows[1:]
+        out["triggers"] = rows
+        return out
+
+    def accept(self):
+        if not self.name.text().strip():
+            cp.say(self.message, self.tr_("form.name_needed"), cp.ERROR)
             return
         if self.done_row(self.values()) is False:
             return
@@ -223,8 +339,36 @@ class ManeuversBox(RowsBox):
 class StancesBox(RowsBox):
     field, form_class, add_key = "stances", StanceForm, "create.stance.add"
 
+    def line(self, row):
+        tr = self.win.tr
+        out = super().line(row)
+        price = " / ".join("%d %s" % (int(d.get("amount", 0)), tr("resource." + str(d.get("resource"))))
+                           for d in row.get("price") or ())
+        return out + ([tr("create.stance.price") + ": " + price] if price else [])
 
-BOXES = {"@maneuvers": ManeuversBox, "@stances": StancesBox}
+
+class LinesBox(RowsBox):
+    field, form_class, add_key = "lines", LineForm, "create.line.add"
+    group = ""
+
+    def line(self, row):
+        tr = self.win.tr
+        out = super().line(row)
+        level = int(row.get("level", 0))
+        if level:
+            out.insert(1, tr("create.maneuver.from", level=tr("mastery.level.%d" % level)))
+        if row.get("stance_only"):
+            out.append(tr("create.line.stance_only"))
+        return out + ([str(row["text"])] if row.get("text") else [])
+
+    def _open(self, row, done):
+        self.dialog = LineForm(self.win, row, done, group=self.group)
+        if not self.win.quiet:
+            self.dialog.open()
+        return self.dialog
+
+
+BOXES = {"@maneuvers": ManeuversBox, "@stances": StancesBox, "@lines": LinesBox}
 
 
 def box(win, key, values):

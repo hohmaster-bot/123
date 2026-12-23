@@ -5,6 +5,7 @@ from typing import Any, Dict, Optional, Tuple
 from wp.core.effects import Effect
 from wp.core.frozen import freeze_fields
 from wp.core.resource_types import PoolGrant
+from wp.core.triggers import Trigger
 from wp.core.weapons import Pick, Weapon
 
 
@@ -99,6 +100,22 @@ class GroupStance:
     title: str = ""
     text: str = ""
     effects: Tuple[Effect, ...] = ()
+    price: Tuple[Tuple[str, int], ...] = ()     # package 83 D2: what taking it costs, one of: (resource, amount)
+
+
+@dataclass(frozen=True)
+class StyleLine:
+    """Package 83 D1 (RULES/combat.md "Styles"): a line of a level of a style / weapon group. It works by itself from
+    its level while a weapon of the style is in use (model/style_lines.py)."""
+    lid: str
+    name: str = ""
+    level: int = 0                     # the level of the group from which it works; 0 = at once
+    kinds: Tuple[str, ...] = ()        # only with these weapon kinds; () = every weapon of the group
+    stance_only: bool = False          # only in a stance of the style
+    stance_free: bool = False          # not bound by "the style works only in a stance"
+    effects: Tuple[Effect, ...] = ()
+    text: str = ""
+    triggers: Tuple[Trigger, ...] = ()  # reminders on events or by hand, while it works
 
 
 @dataclass(frozen=True)
@@ -111,6 +128,8 @@ class WeaponEntry:
     maneuvers: Tuple[Maneuver, ...] = ()        # what the group brings (its catalog entry, copied when taken)
     stances: Tuple[GroupStance, ...] = ()
     pools: Tuple[PoolGrant, ...] = ()
+    lines: Tuple[StyleLine, ...] = ()           # package 83 D1
+    stance_only: bool = False                   # package 83 D2: the style works only in one of its stances
 
     @property
     def gid(self):

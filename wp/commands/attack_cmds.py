@@ -7,10 +7,14 @@ chosen group + grip + stat; up to 2 primary records.
 from dataclasses import replace
 
 from wp.catalog.weapons_catalog import CONTACT, UNARMED_COMBAT
+from wp.commands import status_cmds
 from wp.commands.action_cmds import pay_press
 from wp.commands.base import CommandError, command, commit
 from wp.commands.item_cmds import check_wearable
+from wp.core import effects as ef
+from wp.core.effects import Effect, Status
 from wp.model import press
+from wp.model import standard as std
 from wp.model import attack_view as av
 from wp.model import derived_view as dv
 from wp.model import hands as hd
@@ -197,9 +201,25 @@ def set_primary_attack(ch, rid="", on=True):
                   "%s primary %s" % (rid, "on" if on else "off"))
 
 
+AGGRESSIVE_SOURCE = "way:aggressive"
+
+
+def _aggressive(ch, name):
+    """Package 83 E1: the status of the aggressive attack; used again it is renewed, never doubled."""
+    effect = Effect("ac", int(rd.const("way.aggressive.ac", ch)))
+    rounds = int(rd.const("way.aggressive.rounds", ch))
+    have = next((s for s in ch.statuses if s.source == AGGRESSIVE_SOURCE), None)
+    if have is None:
+        st = Status(name, source=AGGRESSIVE_SOURCE, effects=(effect,), duration=ef.TICKS, full_ticks=rounds)
+        return status_cmds._put_on(ch, st, rounds)[0]
+    again = replace(have, active=True, remaining=rounds, full_ticks=rounds, effects=(effect,))
+    return replace(ch, statuses=tuple(again if s.sid == have.sid else s for s in ch.statuses))
+
+
 @command
-def use_attack(ch, rid=""):
-    """The "attack" button (package 16 C): one use of an attack record. The iterative counter +1; the view shows the
+def use_attack(ch, rid="", way="", label=""):
+    """way (package 83 E): "" / "aimed" / "aggressive"; the aggressive one puts its AC status, named label.
+    The "attack" button (package 16 C): one use of an attack record. The iterative counter +1; the view shows the
     penalty of the NEXT attack. Refused for an unknown or unavailable record. Package 39 P4 (audit): the default
     unarmed record (always shown, not stored) counts too."""
     record = next((r for r in ch.attacks + rec.visible(ch) if r.rid == rid), None)
@@ -210,11 +230,17 @@ def use_attack(ch, rid=""):
         raise CommandError("attack %s is not available: take %s in hand" % (rid, ", ".join(why["missing"]) or "?"),
                            "attack_not_available", values=(rid,), missing=tuple(why["missing"]))
     pen = itv.penalty(ch, record)
+    if way not in ("",) + std.WAYS:
+        raise CommandError("unknown way of an attack %r" % (way,), "no_attack_record", values=(way,))
     if record.cost_reactions:          # an attack of opportunity / readied attack record (package 22 A2)
         from wp.commands import reaction_cmds
         ch = reaction_cmds.spend(ch, record.cost_reactions)
     ch, info = pay_press(ch, press.of(record, press.attack(ch)),           # package 83 B
                          {"iterative": pen, "count": ch.iterative_count + 1})
+    if ch.in_combat:                   # package 83 D5: a status "after N attacks"
+        ch = status_cmds.after_attack(ch)
+        if way == std.AGGRESSIVE:      # its own status is put after the count: not itself
+            ch = _aggressive(ch, label or way)
     return commit(replace(ch, iterative_count=ch.iterative_count + 1), "use_attack",
                   "attack %s, iterative %d" % (rid, pen), info)
 
@@ -237,6 +263,8 @@ def free_attack(ch, rid=""):
                            values=(rid,))
     from wp.commands import reaction_cmds
     new = reaction_cmds.spend(ch, 1)
+    if new.in_combat:                  # package 83 D5: a free attack is an attack too
+        new = status_cmds.after_attack(new)
     return commit(new, "free_attack", "free attack %s" % rid, {"left": reaction_cmds.reactions_current(new)})
 
 

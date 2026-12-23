@@ -15,6 +15,7 @@ from wp.app.attack_words import FIXED, line_label
 from wp.app import icons as ic
 from wp.app import quick_more as qm
 from wp.app import special_rows as sr
+from wp.app import standard_rows as sdr
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
@@ -201,7 +202,46 @@ class AttackList(QWidget):
                     if not shut:
                         self.widgets[key] = self._special(tr, m, rid)
             line.addStretch(1)
+        self._standard(tr, session)
         self._show_series(tr, session)
+
+    def _standard(self, tr, session):
+        """Package 83 E4: the ten maneuvers everybody has, under a folded heading after the player's own."""
+        found = sdr.rows(session, tr) if session is not None and self.rows else ()
+        if not found:
+            return
+        shut = not session.setting("standard_open")
+        line = self._line()
+        head = cp.kind(QPushButton(tr("std.folded") + " " + ARROWS[shut]), "segment")
+        head.clicked.connect(lambda _=False: self._open_standard(shut))
+        line.addWidget(head)
+        line.addStretch(1)
+        self.widgets[("standard", "")] = {"fold": head}
+        win = self.block.win
+        for r in () if shut else found:
+            line = self._line()
+            mid = r["id"]
+            press = lambda _=False, x=mid: rc.copy_standard(win, x)
+            name = QPushButton(r["name"])
+            name.setObjectName("small")
+            name.clicked.connect(press)
+            number = QLabel(signed(r["number"]) if r["number"] else "+0")
+            tip = tr("std.tip", text=r["text"], n=r["actions"])
+            copy = rc.button(win, press)
+            entries = [("roll.copy", press)]
+            entries += [("with:" + rid, lambda x=mid, y=rid: rc.copy_standard(win, x, y),
+                         tr("std.with_weapon", name=n, number="%+d" % v)) for rid, n, v in r["with"]]
+            rc.context(win, name, tuple(entries))
+            out = {"name": name, "numbers": number, "copy": copy}
+            for w in out.values():
+                w.setToolTip(tip)
+                line.addWidget(w)
+            line.addStretch(1)
+            self.widgets[("standard", mid)] = out
+
+    def _open_standard(self, on):
+        self.block.win.set_setting("standard_open", bool(on))
+        self.block.win.character_changed()
 
     def _line(self):
         line = FlowLayout()                # package 67: a long attack wraps, its button is never cut
@@ -320,8 +360,8 @@ class AttackList(QWidget):
             win, rid = self.block.win, r["id"]
             copy = rc.button(win, lambda: rc.copy_attack(win, self.block.run, rid))
             copy.setEnabled(r["available"])
-            rc.context(win, b, (("roll.copy", lambda: rc.copy_attack(win, self.block.run, rid)),
-                                ("special.form.new", lambda: from_attack(win, rid))))
+            rc.context(win, b, (("roll.copy", lambda: rc.copy_attack(win, self.block.run, rid)),)
+                       + rc.attack_ways(win, self.block.run, rid) + (("special.form.new", lambda: from_attack(win, rid)),))
             out = dict([("button", b), ("copy", copy)] + [(k, w) for k, w in out.items() if k != "button"])
         for w in out.values():
             line.addWidget(w)

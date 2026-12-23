@@ -4,6 +4,7 @@ from dataclasses import replace
 from wp.catalog import skills_catalog as sc
 from wp.commands.base import CommandError, command, commit, pay_training
 from wp.core import derived as dvc
+from wp.model import stance_price as stp
 from wp.model.character import Feat
 from wp.rules_data import rules as rd
 
@@ -88,7 +89,7 @@ def remove_feat(ch, fid=""):
 
 
 @command
-def set_active_stance(ch, fid=None):
+def set_active_stance(ch, fid=None, pay=""):
     """Choose the active stance (a stance feat the character owns), or None for no stance (combat.md, Q74)."""
     if fid is None:
         return commit(replace(ch, active_stance=None), "set_active_stance", "no stance")
@@ -97,4 +98,7 @@ def set_active_stance(ch, fid=None):
         raise CommandError("feat %r is not on the sheet" % (fid,), "feat_not_sheet", values=(fid,))
     if not feat.is_stance:
         raise CommandError("feat %s is not a stance" % (feat.title or fid), "feat_not_stance", values=(feat.title or fid,))
-    return commit(replace(ch, active_stance=fid), "set_active_stance", "stance %s" % (feat.title or fid))
+    new, info = replace(ch, active_stance=fid), {}
+    if fid != ch.active_stance:                  # package 83 D2: a stance can cost, paid when it is taken
+        new, info = stp.pay(new, feat, pay)
+    return commit(new, "set_active_stance", "stance %s" % (feat.title or fid), info)

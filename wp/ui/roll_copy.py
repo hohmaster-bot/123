@@ -10,6 +10,8 @@ from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import roll_text as rt
 from wp.app import special_rows as sr
+from wp.app import standard_rows as sdr
+from wp.model import standard as std
 from wp.ui import components as cp
 
 SAVES = ("fort", "ref", "will")          # the numbers that are a roll of the player
@@ -59,18 +61,30 @@ def attack_of(tr, session, rid):
     return []
 
 
-def copy_attack(win, run, rid):
-    """run(command, **params) = the run of the page the press came from."""
+def _aimed(tr, win, rows):
+    """Package 83 E1: -N to hit and +N to the lucky attack (its number gets lower by N)."""
+    n = std.aimed(win.session.character)
+    return [dict(r, to_hit=r["to_hit"] - n, lucky=r["lucky"] - n, name="%s, %s" % (r["name"], tr("way.aimed")),
+                 hit_lines=tuple(r["hit_lines"]) + (("way_aimed", -n, ()),)) for r in rows]
+
+
+def copy_attack(win, run, rid, way=""):
+    """run(command, **params) = the run of the page the press came from; way (package 83 E): aimed / aggressive."""
     tr, session = win.tr, win.session
     rows = attack_of(tr, session, rid)
     if not rows:
         return None
     chosen = parts(session)
+    if way == std.AIMED:
+        rows = _aimed(tr, win, rows)
+        chosen = chosen if not chosen or "lucky" in chosen else chosen + ("lucky",)
     text = rt.attack(tr, rows, fmt(session), chosen)       # the text BEFORE the count goes on
+    if way == std.AGGRESSIVE and text:
+        text += rt.NL + "%s: %s" % (rt.clean(tr("way.aggressive")), rt.clean(tr("way.aggressive.text")))
     what = ", ".join(short(r["name"], r["to_hit"]) for r in rows)
     result = None
     if session.view("combat")["in_combat"] or not rows[0]["available"]:
-        result = run("use_attack", rid=rid)
+        result = run("use_attack", rid=rid, **({"way": way, "label": tr("way.aggressive")} if way else {}))
         if not result.ok:
             return result
     if text:
@@ -114,6 +128,27 @@ def free_attack(win, run, rid):
 def way_of(session, row):
     from wp.app import mastery_data
     return mastery_data.group_name(session, row["way"]) if row.get("way") else ""
+
+
+def attack_ways(win, run, rid):
+    """The two ways of pressing an attack of a weapon (package 83 E1) as menu entries: (text key, action)."""
+    return (("way.aimed", lambda: copy_attack(win, run, rid, std.AIMED)),
+            ("way.aggressive", lambda: copy_attack(win, run, rid, std.AGGRESSIVE)))
+
+
+def copy_standard(win, mid, record="", run=None):
+    """A press of a maneuver everybody has (package 83 E): the number without a weapon or with the armed thing."""
+    tr, session = win.tr, win.session
+    row = sdr.row(session, tr, mid)
+    if row is None:
+        return None
+    text, total = sdr.text(tr, row, record)
+    if session.view("combat")["in_combat"]:
+        result = (run or _run(win))("use_standard", mid=mid, record=record)
+        if not result.ok:
+            return None
+    put(win, text, short(row["name"], total))
+    return text
 
 
 def maneuver_of(session, mid):
@@ -183,6 +218,12 @@ def cell_extras(win, run, cell):
         may = free.get(oid, False) and bool(session.view("combat")["reactions"]["current"])
         out.append(("copy", tr("roll.copy"), lambda: copy_attack(win, run, oid), oid in free))
         out.append(("free", tr("attack.free"), lambda: free_attack(win, run, oid), may))
+        out += [(key.split(".")[-1], tr(key), do, oid in free) for key, do in attack_ways(win, run, oid)]
+    elif kind == qc.STANDARD:
+        row = sdr.row(session, tr, oid)
+        for rid, name, number in row["with"] if row else ():
+            label = tr("std.with_weapon", name=name, number="%+d" % number)
+            out.append(("with:" + rid, label, lambda r=rid: copy_standard(win, oid, r, run), True))
     elif kind == qc.MANEUVER:
         out.append(("copy", tr("roll.copy"), lambda: copy_maneuver(win, oid), True))
         out.append(("cmb", tr("roll.copy_cmb"), lambda: copy_maneuver(win, oid, cmb=True), True))
@@ -193,11 +234,13 @@ def cell_extras(win, run, cell):
 
 
 def context(win, widget, entries):
-    """The right mouse button: entries = ((text key, action), ...); widget.roll_menu() makes the menu (the tests too)."""
+    """The right mouse button: entries = ((text key, action[, the words]), ...); widget.roll_menu() makes the menu (the
+    tests too)."""
     def make():
         menu = QMenu(widget)
-        widget.roll_actions = {key: menu.addAction(win.tr(key)) for key, _do in entries}
-        for key, do in entries:
+        widget.roll_actions = {}
+        for key, do, *words in entries:
+            widget.roll_actions[key] = menu.addAction(words[0] if words else win.tr(key))
             widget.roll_actions[key].triggered.connect(lambda _=False, run=do: run())
         widget.menu_shown = menu
         return menu

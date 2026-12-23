@@ -257,6 +257,7 @@
   ["^window:RecordsDialog", "editor", "editor", "", "Пулы, атаки, приёмы"],
   ["^window:(ChooserDialog|PatternDialog|ViewDialog|ManeuverForm|StanceForm)", "setup", "tabs", "", "Создание своей вещи (пакет 79b)"],
   ["^popup:(ManeuverForm|ViewDialog|training|SpecialDialog)\\b", "setup", "tabs", "", "Виды оружия особой атаки (пакет 83)"],
+  ["^(window|popup):LineForm", "setup", "tabs", "", "Строка уровня стиля (пакет 83)"],
   ["^window:SpecialDialog", "setup", "tabs", "", "Окно особой атаки (пакет 83)"],
   ["^window:FormDialog", "editor", "editor", "", "Форма записи"],
   ["^window:choice_box:negative_ask", "combat", "actions", "", "Вопрос при ХП ниже 0"],
@@ -278,7 +279,7 @@
   ["^(take_damage|take_hit|damage_to_balance|set_negative_state)$", "combat", "actions", "Урон"],
   ["^(restore|restore_energy|restore_all_balance|restore_mana|restore_pool|restore_charges|short_rest|long_rest|long_rest_end_combat)$", "combat", "actions", "Восстановление, лечение, отдых"],
   ["^(adjust_value|set_value|set_temp_hp|spend_balance|spend_bp|spend_ov|spend_pool|gain_pool|transfer_pool_mana|burn_ov|pay_hp_cost)$", "combat", "resources", "Ресурсы"],
-  ["^(start_combat|end_combat|tick|spend_actions|return_action|restore_actions|spend_reaction|return_reaction|restore_reactions|use_attack|use_maneuver|free_attack|set_morale|set_active_stance)$", "combat", "actions", "Раунд и атаки"],
+  ["^(start_combat|end_combat|tick|spend_actions|return_action|restore_actions|spend_reaction|return_reaction|restore_reactions|use_attack|use_maneuver|free_attack|set_morale|set_active_stance|close_start_strip|mark_start|use_standard)$", "combat", "actions", "Раунд и атаки"],
   ["^(end_cycle|end_mission|gain_fight_comfort)$", "rare", "actions", ""],
   ["^(cast_spell|resolve_spell_failure|fire_trigger|use_consumable|spend_charge|equip_hands|unequip_hands|move_hand_item)$", "combat", "tabs", "Можно положить в ячейку"],
   ["^(use_active|run_trigger_action)$", "combat", "reminders", "Можно положить в ячейку"],
@@ -328,7 +329,7 @@
   "window:LayoutEditor": "Окно «Редактор раскладки»", "window:NotesDialog": "Окно «Заметки «!»»", "window:RecordsDialog": "Окно «Пулы, атаки, приёмы»",
   "window:ThemeEditor": "Окно «Редактор тем»", "window:RulesDialog": "Окно «Константы правил»", "window:CircleDialog": "Окно выбора круга",
   "window:PageWindow:statuses": "Окно статусов", "window:PageWindow:catalogs": "Окно «Каталог»", "window:PageWindow:settings": "Окно «Настройки»",
-  "window:choice_box:negative_ask": "Вопрос «ХП ниже 0»", "window:choice_box:unsaved": "Вопрос о сохранении", "window:FormDialog:catalog:*": "Форма записи каталога", "window:ChooserDialog": "Окно «Создать»: что именно", "window:PatternDialog": "Окно выбора образца", "window:ViewDialog:catalog:*": "Форма своей вещи по её виду", "window:ManeuverForm": "Окно особой атаки группы или стиля", "window:SpecialDialog": "Окно «Особая атака»", "window:StanceForm": "Окно стойки стиля"
+  "window:choice_box:negative_ask": "Вопрос «ХП ниже 0»", "window:choice_box:unsaved": "Вопрос о сохранении", "window:FormDialog:catalog:*": "Форма записи каталога", "window:ChooserDialog": "Окно «Создать»: что именно", "window:PatternDialog": "Окно выбора образца", "window:ViewDialog:catalog:*": "Форма своей вещи по её виду", "window:ManeuverForm": "Окно особой атаки группы или стиля", "window:SpecialDialog": "Окно «Особая атака»", "window:LineForm": "Окно строки уровня стиля", "window:StanceForm": "Окно стойки стиля"
  },
  "absent": [
   ["Настоящий портрет в шапке", "header", "Сейчас в блоке «Персонаж» пустая рамка"],

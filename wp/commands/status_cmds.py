@@ -60,6 +60,18 @@ def _built(entry, ticks, timer, source, end=""):
     return st
 
 
+def after_attack(ch):
+    """Package 83 D5: one attack of the character is counted; a status "after N attacks" ends with its N-th one."""
+    out, changed = [], False
+    for s in ch.statuses:
+        if s.attacks and ef.is_effective(s):
+            used = s.attacks_used + 1
+            s = ef.deactivate(s) if used >= s.attacks else replace(s, attacks_used=used)
+            changed = True
+        out.append(s)
+    return replace(ch, statuses=tuple(out)) if changed else ch
+
+
 def _same(ch, st):
     return next((s for s in ch.statuses if s.source == st.source and s.name == st.name and s.kind == st.kind), None)
 

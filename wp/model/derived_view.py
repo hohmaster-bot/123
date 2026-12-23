@@ -226,9 +226,10 @@ def other_sources(ch):
     from wp.model import source_row          # manual source rows of sheet numbers (package 34)
     from wp.model import training_taken      # catalog trainings, N units = N times (package 37)
     from wp.model import rule_set            # the effects of the rule set (package 47)
+    from wp.model import style_lines         # the working lines of a combat style (package 83 D1)
     return ([(q.kid, q.effects) for q in ch.quirks if not q.burned]
             + [(t.tid, t.effects) for t in ch.templates] + source_row.effects(ch.source_rows)
-            + training_taken.effects(ch.trainings) + rule_set.sources(ch))
+            + training_taken.effects(ch.trainings) + rule_set.sources(ch) + style_lines.sources(ch))
 
 
 @cached

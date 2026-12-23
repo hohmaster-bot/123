@@ -3,7 +3,8 @@
 ("stat:str", "skill:climb", "resist:fire", "save:fort", "pool_max:ki", "const:<id>") by the name of its tail: the
 ability, the skill, the damage type, the resource of the character, the rule label."""
 TAIL = {"stat": ("stat.",), "check": ("stat.",), "skill": ("skill.",), "resist": ("damage.",), "absorber": ("resource.",),
-        "percent": ("damage.",), "damage_part": ("damage.",), "save": ("number.",), "const": ("rules.",), "move": ("move.", "settings.move.", "param.")}
+        "percent": ("damage.",), "damage_part": ("damage.",), "save": ("number.",), "const": ("rules.",), "move": ("move.", "settings.move.", "param."),
+        "maneuver": ("std.maneuver.",)}
 WHOLE = ("effect_target.", "number.", "number.sheet:", "param.", "resource.")
 
 

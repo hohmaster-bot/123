@@ -148,6 +148,8 @@ class Status:
     charges: Optional[Pool] = None     # None = no charges
     temp_hp_stacks: bool = False
     ignores_iterative: bool = False
+    attacks: int = 0                   # package 83 D5: ends after so many attacks (0 = no such end)
+    attacks_used: int = 0              # the attacks counted since it was switched on
     lowers_balance_cap: bool = False   # DoT flag: its hits lower the balance cap in combat
     temp_hp_left: int = 0              # temp HP given by this status, lasting as long as the status
     active: bool = True
@@ -209,7 +211,7 @@ def uses_stacks(status):
 # One number per status, Status.stacks (0 = 1). Every AMOUNT of the status counts that many times inside its own
 # source; a status whose formulas read "stacks" already does that and is not multiplied a second time.
 FLAGS = (bo.NO_FLANK, bo.BLOCK_RESTORE, bo.BLOCK_REGEN, bo.BLOCK_ACTION, bo.BLOCK_STAT, bo.BLOCK_BONUS,
-         "parry_cells", "shield_cells", "dex_loss_cells", "spell_armor_penalty_free")
+         "parry_cells", "shield_cells", "dex_loss_cells", "spell_armor_penalty_free", "no_iterative", "no_dodge")
 FLAG_PREFIXES = ("switch:", "reminder:", "absorber:")
 
 
@@ -337,7 +339,7 @@ def activate(status, ticks=None, cost=1):
 
 def deactivate(status):
     """End the status now: inactive, no time left, its temp HP gone; the entry stays."""
-    return replace(status, active=False, remaining=0, temp_hp_left=0, stacks=0)
+    return replace(status, active=False, remaining=0, temp_hp_left=0, stacks=0, attacks_used=0)
 
 
 def ends_on_long_rest(status):

@@ -27,7 +27,7 @@ SCOPES = ("", "melee", "ranged")
 SCOPED_TARGETS = ("damage_per_pain",)          # Effect.scope exists only there (package 37, Q279)
 CORE_TARGETS = (bo.AC, bo.ATTACK, bo.DAMAGE, bo.SAVE, bo.SAVE_PREFIX + "fort", bo.SAVE_PREFIX + "ref",
                 bo.SAVE_PREFIX + "will", bo.SKILL, bo.SKILL_PREFIX, bo.INITIATIVE, bo.CMB, bo.MANEUVER, bo.CMD,
-                bo.ROLLS, bo.SPEED, bo.CRIT_RANGE)
+                bo.ROLLS, bo.SPEED, bo.CRIT_RANGE, bo.LUCKY)
 PLAIN_CONDITIONS = ("hp_full", "bp_full", "in_combat", "can_be_flanked")
 NUMBER_CONDITIONS = ("pressure_eq:", "pressure_ge:", "pressure_le:", "pain_ge:")
 ID_CONDITIONS = ("charges_left:", "status_tag:", "manual:")

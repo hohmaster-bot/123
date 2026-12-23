@@ -145,54 +145,6 @@
    "note": "Вторая полоса игрока (меню «Вид»); ОТ, боль, мораль и вес стоят здесь, только если в шапке нет места"
   },
   {
-   "id": "block:combat/AttackList.widgets.*.button",
-   "area": "block:combat",
-   "label": "Палка N",
-   "kind": "button",
-   "owner": "AttackList",
-   "file": "wp/ui/attack_list.py",
-   "frequency": "combat",
-   "target": "actions",
-   "duplicate": "",
-   "note": "Каждый раунд"
-  },
-  {
-   "id": "block:combat/AttackList.widgets.*.copy",
-   "area": "block:combat",
-   "label": "⧉",
-   "kind": "button",
-   "owner": "AttackList",
-   "file": "wp/ui/attack_list.py",
-   "frequency": "combat",
-   "target": "actions",
-   "duplicate": "",
-   "note": "Каждый раунд"
-  },
-  {
-   "id": "block:combat/AttackList.widgets.*.edit",
-   "area": "block:combat",
-   "label": "Изменить",
-   "kind": "button",
-   "owner": "AttackList",
-   "file": "wp/ui/attack_list.py",
-   "frequency": "editor",
-   "target": "actions",
-   "duplicate": "edit_record",
-   "note": "Природная атака: форма её источника, только режим редактора (пакет 76)"
-  },
-  {
-   "id": "block:combat/CombatBlock.button[*]",
-   "area": "block:combat",
-   "label": "+0",
-   "kind": "button",
-   "owner": "CombatBlock",
-   "file": "wp/ui/combat_tab.py",
-   "frequency": "combat",
-   "target": "actions",
-   "duplicate": "",
-   "note": "Каждый раунд"
-  },
-  {
    "id": "block:combat/CombatBlock.buttons.attacks",
    "area": "block:combat",
    "label": "Атаки (N) ▾",
@@ -1768,6 +1720,18 @@
    "id": "lite:window/AttackList.widgets.*.copy",
    "area": "lite:window",
    "label": "⧉",
+   "kind": "button",
+   "owner": "AttackList",
+   "file": "wp/ui/attack_list.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/AttackList.widgets.*.fold",
+   "area": "lite:window",
+   "label": "Обычные приёмы ▸",
    "kind": "button",
    "owner": "AttackList",
    "file": "wp/ui/attack_list.py",
@@ -3817,6 +3781,18 @@
    "note": ""
   },
   {
+   "id": "popup:LineForm/*",
+   "area": "popup:LineForm",
+   "label": "Рукопашный бой",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
+  },
+  {
    "id": "popup:ManeuverForm/*",
    "area": "popup:ManeuverForm",
    "label": "Рукопашный бой",
@@ -3976,6 +3952,18 @@
    "id": "popup:combat/Конец цикла",
    "area": "popup:combat",
    "label": "Конец цикла",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "actions",
+   "duplicate": "",
+   "note": "Меню «Прочее ▾» (пакет 70)"
+  },
+  {
+   "id": "popup:combat/Обычные приёмы",
+   "area": "popup:combat",
+   "label": "Обычные приёмы",
    "kind": "menu",
    "owner": "QMenu",
    "file": "",
@@ -4951,6 +4939,18 @@
    "kind": "ask_int",
    "owner": "timer",
    "file": "wp/ui/spell_status_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/stance_pick.py:take:ask_choice",
+   "area": "question",
+   "label": "Стойка «{name}»: чем платить?",
+   "kind": "ask_choice",
+   "owner": "take",
+   "file": "wp/ui/stance_pick.py",
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
@@ -8713,6 +8713,18 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
+   "id": "window:CreationWindow/AttackList.widgets.*.fold",
+   "area": "window:CreationWindow",
+   "label": "Обычные приёмы ▸",
+   "kind": "button",
+   "owner": "AttackList",
+   "file": "wp/ui/attack_list.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:CreationWindow/BasicsPage.button[Правила старта]",
    "area": "window:CreationWindow",
    "label": "Правила старта",
@@ -10597,78 +10609,6 @@
    "note": "Форма записи"
   },
   {
-   "id": "window:FormDialog:feats_natural/FormDialog.cancel_button",
-   "area": "window:FormDialog:feats_natural",
-   "label": "Отмена",
-   "kind": "button",
-   "owner": "FormDialog",
-   "file": "wp/ui/form_dialog.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:feats_natural/FormDialog.save_button",
-   "area": "window:FormDialog:feats_natural",
-   "label": "Сохранить",
-   "kind": "button",
-   "owner": "FormDialog",
-   "file": "wp/ui/form_dialog.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:feats_natural/TableField.add_button",
-   "area": "window:FormDialog:feats_natural",
-   "label": "+ строка",
-   "kind": "button",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:feats_natural/TableField.list[*]",
-   "area": "window:FormDialog:feats_natural",
-   "label": "- / колющий / рубящий",
-   "kind": "list",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:feats_natural/TableField.remove_button",
-   "area": "window:FormDialog:feats_natural",
-   "label": "- строка",
-   "kind": "button",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
-   "id": "window:FormDialog:feats_natural/TableField.table",
-   "area": "window:FormDialog:feats_natural",
-   "label": "Название, Кубик, Тип, Доп. урон, Тип доп. урона, Вид атаки, ",
-   "kind": "table",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
    "id": "window:FormDialog:items/FormDialog.cancel_button",
    "area": "window:FormDialog:items",
    "label": "Отмена",
@@ -11639,6 +11579,138 @@
    "target": "settings.extra",
    "duplicate": "notes",
    "note": "Редактор раскладки"
+  },
+  {
+   "id": "window:LineForm/EffectsBox.button",
+   "area": "window:LineForm",
+   "label": "Настроить эффекты...",
+   "kind": "button",
+   "owner": "EffectsBox",
+   "file": "wp/ui/create_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
+  },
+  {
+   "id": "window:LineForm/LineForm.button[ОК]",
+   "area": "window:LineForm",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "LineForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
+  },
+  {
+   "id": "window:LineForm/LineForm.button[Отмена]",
+   "area": "window:LineForm",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "LineForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
+  },
+  {
+   "id": "window:LineForm/LineForm.event",
+   "area": "window:LineForm",
+   "label": "Напоминать",
+   "kind": "list",
+   "owner": "LineForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
+  },
+  {
+   "id": "window:LineForm/LineForm.kinds",
+   "area": "window:LineForm",
+   "label": "все",
+   "kind": "button",
+   "owner": "LineForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
+  },
+  {
+   "id": "window:LineForm/LineForm.level",
+   "area": "window:LineForm",
+   "label": "Работает с уровня",
+   "kind": "list",
+   "owner": "LineForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
+  },
+  {
+   "id": "window:LineForm/LineForm.name",
+   "area": "window:LineForm",
+   "label": "Название",
+   "kind": "text",
+   "owner": "LineForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
+  },
+  {
+   "id": "window:LineForm/LineForm.remind",
+   "area": "window:LineForm",
+   "label": "Текст напоминания",
+   "kind": "text",
+   "owner": "LineForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
+  },
+  {
+   "id": "window:LineForm/LineForm.stance_free",
+   "area": "window:LineForm",
+   "label": "работает и без стойки",
+   "kind": "check",
+   "owner": "LineForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
+  },
+  {
+   "id": "window:LineForm/LineForm.stance_only",
+   "area": "window:LineForm",
+   "label": "только в стойке",
+   "kind": "check",
+   "owner": "LineForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
+  },
+  {
+   "id": "window:LineForm/LineForm.text",
+   "area": "window:LineForm",
+   "label": "Описание",
+   "kind": "text",
+   "owner": "LineForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
   },
   {
    "id": "window:LongCodeDialog/LongCodeDialog.close_button",
@@ -14209,6 +14281,18 @@
    "note": "Что будет в ячейке (пакет 74)"
   },
   {
+   "id": "window:QuickChooser/QuickChooser.kinds.standard",
+   "area": "window:QuickChooser",
+   "label": "Обычные приёмы",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
    "id": "window:QuickChooser/QuickChooser.kinds.status",
    "area": "window:QuickChooser",
    "label": "Статусы",
@@ -14905,6 +14989,54 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:StanceForm/StanceForm.price.balance",
+   "area": "window:StanceForm",
+   "label": "",
+   "kind": "number",
+   "owner": "StanceForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:StanceForm/StanceForm.price.bp",
+   "area": "window:StanceForm",
+   "label": "",
+   "kind": "number",
+   "owner": "StanceForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:StanceForm/StanceForm.price.mana",
+   "area": "window:StanceForm",
+   "label": "",
+   "kind": "number",
+   "owner": "StanceForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:StanceForm/StanceForm.price.spirit",
+   "area": "window:StanceForm",
+   "label": "",
+   "kind": "number",
+   "owner": "StanceForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:StanceForm/StanceForm.text",
    "area": "window:StanceForm",
    "label": "Описание",
@@ -15319,6 +15451,54 @@
    "kind": "button",
    "owner": "EffectsBox",
    "file": "wp/ui/create_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/LinesBox.add_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Добавить строку уровня",
+   "kind": "button",
+   "owner": "LinesBox",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/LinesBox.change_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "LinesBox",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/LinesBox.list",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "",
+   "kind": "table",
+   "owner": "LinesBox",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/LinesBox.remove_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Убрать",
+   "kind": "button",
+   "owner": "LinesBox",
+   "file": "wp/ui/group_boxes.py",
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
@@ -16265,6 +16445,15 @@
    "note": "Тренировка и внимание"
   },
   {
+   "id": "close_start_strip",
+   "files": [
+    "wp/ui/start_strip.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Раунд и атаки"
+  },
+  {
    "id": "convert_attention",
    "files": [
     "wp/app/data/purchases.json"
@@ -16676,6 +16865,15 @@
    "note": "Кнопка «Создать» окна создания персонажа"
   },
   {
+   "id": "mark_start",
+   "files": [
+    "wp/ui/start_strip.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Раунд и атаки"
+  },
+  {
    "id": "move_counter",
    "files": [
     "wp/ui/account_block.py"
@@ -17060,6 +17258,7 @@
   {
    "id": "run_trigger_action",
    "files": [
+    "wp/ui/start_strip.py",
     "wp/ui/status_blocks.py",
     "wp/app/typed_ask.py"
    ],
@@ -17082,7 +17281,7 @@
    "id": "set_active_stance",
    "files": [
     "wp/ui/combat_defense.py",
-    "wp/ui/quick_run.py"
+    "wp/ui/stance_pick.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -17529,6 +17728,7 @@
   {
    "id": "set_trigger_handled",
    "files": [
+    "wp/ui/start_strip.py",
     "wp/ui/status_blocks.py"
    ],
    "frequency": "rare",
@@ -17836,6 +18036,15 @@
    "frequency": "combat",
    "target": "actions",
    "note": "Раунд и атаки"
+  },
+  {
+   "id": "use_standard",
+   "files": [
+    "wp/ui/roll_copy.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Раунд и атаки"
   }
  ],
  "windows": [
@@ -17861,7 +18070,6 @@
   "window:FormDialog:drives",
   "window:FormDialog:drives_quest",
   "window:FormDialog:feats",
-  "window:FormDialog:feats_natural",
   "window:FormDialog:items",
   "window:FormDialog:items_unarmed",
   "window:FormDialog:pools",
@@ -17870,6 +18078,7 @@
   "window:HpRollsDialog",
   "window:ItemCard",
   "window:LayoutEditor",
+  "window:LineForm",
   "window:LongCodeDialog",
   "window:ManeuverForm",
   "window:MasteryEdit",

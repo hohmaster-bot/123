@@ -8,10 +8,11 @@ the source "group:<group>"; the node gone = they go. The resources are pools wit
 from dataclasses import fields, replace
 
 from wp.core import resource_types as rt
+from wp.core import triggers as tg
 from wp.core.effects import Effect
 from wp.model import formulas as fx
 from wp.model import ids
-from wp.model.maneuver_records import GroupStance, Maneuver, Special
+from wp.model.maneuver_records import GroupStance, Maneuver, Special, StyleLine
 
 SOURCE = "group:"
 UNARMED = "unarmed"                    # the maneuver tag of an unarmed attack (model/maneuver_view.py)
@@ -47,6 +48,27 @@ def _special(data):
     return Special(**out)
 
 
+def _price(rows):
+    """[{"resource": "spirit", "amount": 10}, ...] -> ((resource, amount), ...)."""
+    return tuple((str(d["resource"]), int(d["amount"])) for d in rows or () if int(d.get("amount", 0)) > 0)
+
+
+def _triggers(rows):
+    return tuple(tg.Trigger(**{k: (dict(v) if k == "params" else v) for k, v in dict(t).items()}) for t in rows or ())
+
+
+def lines_from(entry):
+    """The lines of the levels of a style (package 83 D1). ValueError / TypeError on broken data."""
+    out = []
+    for key, d in _ids(entry.get("lines"), "line"):
+        out.append(StyleLine(lid=key, name=str(d.get("name", "")), level=int(d.get("level", 0)),
+                             kinds=tuple(str(k) for k in d.get("kinds") or ()),
+                             stance_only=bool(d.get("stance_only")), stance_free=bool(d.get("stance_free")),
+                             effects=_effects(d.get("effects")), text=str(d.get("text", "")),
+                             triggers=_triggers(d.get("triggers"))))
+    return tuple(out)
+
+
 def from_entry(entry):
     """(maneuvers, stances, pools) of a catalog entry of a weapon group. ValueError / TypeError on broken data."""
     maneuvers = tuple(
@@ -58,7 +80,7 @@ def from_entry(entry):
         for key, d in _ids(entry.get("granted_maneuvers"), "maneuver"))
     stances = tuple(
         GroupStance(fid=key, title=str(d.get("name", "")) or key, text=str(d.get("text", "")),
-                    effects=_effects(d.get("effects")))
+                    effects=_effects(d.get("effects")), price=_price(d.get("price")))
         for key, d in _ids(entry.get("stances"), "stance"))
     return maneuvers, stances, rt.grants_from_data(entry.get("pools"))
 
@@ -78,7 +100,7 @@ def _wanted(ch):
         for s in e.stances:
             key = "%s.%s" % (gid, s.fid)
             stances[key] = Feat(fid=key, title=s.title, source=SOURCE + gid, cost=0, effects=s.effects, text=s.text,
-                                is_stance=True)
+                                is_stance=True, stance_price=s.price)
     return maneuvers, stances
 
 

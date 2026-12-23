@@ -74,7 +74,8 @@ def node_from_entry(entry):
                                   parents=tuple(str(p) for p in entry.get("parents", ()) or ()),
                                   basic=bool(entry.get("basic", False))),
                        title=str(entry.get("name", "")), style=bool(entry.get("style", False)),
-                       maneuvers=maneuvers, stances=stances, pools=pools)
+                       maneuvers=maneuvers, stances=stances, pools=pools, lines=gs.lines_from(entry),
+                       stance_only=bool(entry.get("stance_only", False)))
 
 
 def slots(weapon_level):

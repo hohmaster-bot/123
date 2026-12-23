@@ -129,7 +129,7 @@ def set_group_grants(ch, wid="", entry=None):
     except (TypeError, ValueError, KeyError, OverflowError) as e:
         raise CommandError("bad entry %s: %s" % (wid, e), "bad_entry", values=(wid,))
     new = replace(n, title=fresh.title or n.title, style=fresh.style, maneuvers=fresh.maneuvers,
-                  stances=fresh.stances, pools=fresh.pools)
+                  stances=fresh.stances, pools=fresh.pools, lines=fresh.lines, stance_only=fresh.stance_only)
     return commit(replace(ch, weapons=tuple(new if e.weapon.name == wid else e for e in ch.weapons)),
                   "set_group_grants", "%s: what it brings" % wid, {"name": new.title or wid})
 

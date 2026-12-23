@@ -623,6 +623,13 @@
   "set_active_stance": [
    "all"
   ],
+  "close_start_strip": [
+   "all"
+  ],
+  "use_standard": ["attacks", "combat", "resources", "maneuvers", "statuses", "log"],
+  "mark_start": [
+   "all"
+  ],
   "set_negative_state": [
    "all"
   ],

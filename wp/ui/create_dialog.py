@@ -87,6 +87,7 @@ class ViewDialog(FormDialog):
         else:
             from wp.ui import group_boxes
             w = group_boxes.box(self.win, key, values)
+            w.group = self.oid or ""           # package 83 D: the kinds and stances of a saved style
             grid.addRow(tr("create." + key[1:]), w)
         self.boxes[key] = w
 

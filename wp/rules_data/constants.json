@@ -96,6 +96,10 @@
   {"id": "magic.concentration_per_ot", "value": 2, "type": "int", "group": "magic", "unit": "DC", "description": "concentration DC per OT gained", "label": "rules.magic.concentration_per_ot", "min": 0, "max": 1000000},
   {"id": "special.die_next", "value": {"1": "1d2", "1d2": "1d3", "1d3": "1d4", "1d4": "1d6", "1d6": "1d8", "1d8": "2d6", "2d6": "3d6", "3d6": "4d6", "4d6": "6d6", "1d10": "2d8", "2d8": "3d8", "1d12": "3d6", "2d4": "2d6"}, "type": "map", "group": "attack", "unit": "dice", "description": "the next weapon die one step higher (special attacks, owner 2026-12-23)", "label": "rules.special.die_next", "keys": ["1", "1d10", "1d12", "1d2", "1d3", "1d4", "1d6", "1d8", "2d4", "2d6", "2d8", "3d6", "4d6"], "value_type": "string"},
   {"id": "special.max_strikes", "value": 5, "type": "int", "group": "attack", "unit": "strikes", "description": "strikes of one special attack at most", "label": "rules.special.max_strikes", "min": 1, "max": 1000},
+  {"id": "way.aimed.base", "value": 1, "type": "int", "group": "attack", "unit": "points", "description": "aimed attack: -N to hit and +N to the lucky attack (package 83 E)", "label": "rules.way.aimed.base", "min": 0, "max": 1000},
+  {"id": "way.aimed.per_levels", "value": 4, "type": "int", "group": "attack", "unit": "levels", "description": "aimed attack: N grows by one at every so many levels", "label": "rules.way.aimed.per_levels", "min": 1, "max": 1000},
+  {"id": "way.aggressive.ac", "value": -2, "type": "int", "group": "attack", "unit": "AC", "description": "aggressive attack: the AC penalty of its status", "label": "rules.way.aggressive.ac", "min": -1000, "max": 0},
+  {"id": "way.aggressive.rounds", "value": 1, "type": "int", "group": "attack", "unit": "rounds", "description": "aggressive attack: how long its status lasts", "label": "rules.way.aggressive.rounds", "min": 1, "max": 1000},
   {"id": "actions.attack", "value": 1, "type": "int", "group": "magic", "unit": "actions", "description": "an attack of the round: the actions a press spends (package 83 B)", "label": "rules.actions.attack", "min": 0, "max": 1000000},
   {"id": "actions.standard", "value": 2, "type": "int", "group": "magic", "unit": "actions", "description": "a standard action (shift 1, move 1, full-round 3)", "label": "rules.actions.standard", "min": 0, "max": 1000000},
   {"id": "magic.metamagic_mana_per_circle", "value": 2, "type": "int", "group": "magic", "unit": "mana", "description": "metamagic: each +1 circle raises the spell mana cost by this (RULES/spells.md Metamagic, package 54)", "label": "rules.magic.metamagic_mana_per_circle", "min": 0, "max": 1000000},
@@ -214,13 +218,26 @@
       "COLUMNS": "damage types in one row of ticks (UI, not a rule; package 80)"
     },
     "wp/ui/radial_window.py": {
-      "MOVED": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "MOVED": "px, lines and opacity of the wheel (UI, not a rule; package 79)"
+    },
+    "wp/ui/radial_paint.py": {
       "PIC": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
-      "SIDE_W": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "SIDE_MIN": "px of the narrowest plate beside the outer ring (UI, not a rule; package 83)",
+     "SIDE_W": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
       "HALF_AIR": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
       "QUARTER": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
       "ROOM": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
       "TEXT_MAX": "px, lines and opacity of the wheel (UI, not a rule; package 79)"
+    },
+    "wp/ui/radial_ring.py": {
+      "LEAST": "px, the least text size (UI, not a rule; package 83)",
+      "NAME_W": "px of a cell of the outer ring (UI, not a rule)",
+      "NAME_H": "px of a cell of the outer ring (UI, not a rule)",
+      "ICON_W": "px of a cell of the outer ring (UI, not a rule)",
+      "ICON_H": "px of a cell of the outer ring (UI, not a rule)",
+      "ICON": "px of the picture of a cell (UI, not a rule)",
+      "LINE": "px of the lines of a cell (UI, not a rule)",
+      "QUARTER": "degrees: Qt counts from the right (UI, not a rule)"
     },
     "wp/ui/radial_box.py": {
       "LIST_ROWS": "rows and px of the settings section (UI, not a rule; package 79)",
@@ -241,7 +258,13 @@
       "INNER": "px and degrees of the wheel on the screen (UI, not a rule; package 79)",
       "AIR": "px and degrees of the wheel on the screen (UI, not a rule; package 79)",
       "PLATE_GAP": "px and degrees of the wheel on the screen (UI, not a rule; package 79)",
-      "FULL": "px and degrees of the wheel on the screen (UI, not a rule; package 79)"
+      "FULL": "px and degrees of the wheel on the screen (UI, not a rule; package 79)",
+      "BAND": "px of the outer ring (UI geometry, not a rule; package 83)",
+      "BEYOND": "px of the margin beyond the outer ring (UI geometry, not a rule)",
+      "BACK": "px of hysteresis inwards (UI geometry, not a rule)",
+      "ARC_NAME": "px of the least arc of a cell with a name (UI geometry, not a rule)",
+      "ARC_ICON": "px of the least arc of a cell with an icon (UI geometry, not a rule)",
+      "MOST": "cells of one page of the ring (UI geometry, not a rule)"
     },
     "wp/ui/lite_pages.py": {
       "STEPS": "one place up or down (UI, not a rule; package 76)",
@@ -460,7 +483,8 @@
     "wp/ui/group_boxes.py": {
       "TEXT_ROWS": "the height of a text field in lines (UI, not a rule)",
       "LIST_ROWS": "the rows a list shows before it scrolls (UI, not a rule)",
-      "FIRST_LEVEL": "the level a new maneuver form starts with (UI default, not a rule)"
+      "FIRST_LEVEL": "the level a new maneuver form starts with (UI default, not a rule)",
+      "PRICE_MAX": "the widest number of a price field of a stance (UI, not a rule; package 83)"
     },
     "wp/app/purchases.py": {
       "PLENTY": "the training of the copy a price is asked on (not a rule; package 79b)"
@@ -653,6 +677,12 @@
     "wp/ui/tab_narrative.py": {
       "2": "an index or a size of the screen (UI, not a rule; package 79)"
     },
+    "wp/ui/radial_paint.py": {
+      "2": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "3": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "13": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
+      "4": "px, lines and opacity of the wheel (UI, not a rule; package 79)"
+    },
     "wp/ui/radial_window.py": {
       "2": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
       "3": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
@@ -664,6 +694,9 @@
     },
     "wp/app/radial_data.py": {
       "3": "a slice of a row of a maneuver (UI, not a rule; package 79)"
+    },
+    "wp/ui/radial_ring.py": {
+      "2": "a half of a box (UI, not a rule; package 83)"
     },
     "wp/app/radial.py": {
       "2": "px and degrees of the wheel on the screen (UI, not a rule; package 79)"

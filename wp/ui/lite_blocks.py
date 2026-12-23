@@ -16,6 +16,7 @@ from wp.app import key_table as kt
 from wp.app import lite_data as ld
 from wp.i18n import numbers as num
 from wp.ui import components as cp
+from wp.ui.start_strip import StartStrip
 from wp.ui import header_block as hb
 from wp.ui import page_window
 from wp.ui import work_tabs
@@ -118,9 +119,16 @@ class FightBlock(OnPlate, CombatBlock):
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
         self.round.setObjectName("value")
+        self.strip = StartStrip(self)          # package 83 D3: here when the page has no "Reminders" panel
+        self.box.insertWidget(0, self.strip)
 
     def _show(self):
         super()._show()
+        here = self.lite is not None and "reminders" not in self.lite.page()["panels"]
+        if here and self._tr is not None and self.session is not None and self.session.character is not None:
+            self.strip.fill(self._tr, self.session)
+        else:
+            self.strip.hide()
         for key, b in self.buttons.items():
             b.setVisible(key in ("combat", "zero"))
         for w in (self.pressure, self.defense_row, self.attacks_title, self.area):

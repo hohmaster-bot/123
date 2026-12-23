@@ -138,6 +138,8 @@ def use_maneuver(ch, mid="", record=""):
         count += 1
         new = replace(new, iterative_count=count)
     info.update(iterative=pen, count=count, spent=spent)
+    if ch.in_combat and spc.of(m).roll != spc.NO_ROLL:     # counted before what it gives: not itself
+        new = status_cmds.after_attack(new)
     new = give(new, m, info)
     if mv.FEAT_MISSING in view.reasons:
         info["warnings"] = tuple(info.get("warnings", ())) + (("special_feat", m.name),)

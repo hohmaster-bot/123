@@ -53,6 +53,7 @@ def params(raw):
 NL = "\n"                              # the line break of a hover text (package 58)
 HAND_TEXT, NOMINAL_TEXT = "statuses.infinite", "statuses.nominal"
 ROUNDS_TEXT, OFF_TEXT = "statuses.rounds", "statuses.off"
+ATTACKS_TEXT = "statuses.attacks_left"
 END_TEXTS = {ef.END_OF_COMBAT: "statuses.end_of_combat", ef.SHORT_REST: "statuses.short_rest",
              ef.LONG_REST: "statuses.long_rest"}
 
@@ -62,6 +63,8 @@ def entry_text(entry):
     if not entry.active:
         return OFF_TEXT, ()
     kind = getattr(entry, "duration", None)
+    if getattr(entry, "attacks", 0):                 # package 83 D5: "after N attacks"
+        return ATTACKS_TEXT, (entry.attacks - entry.attacks_used,)
     if kind == TICKS and isinstance(rem, int):
         return ROUNDS_TEXT, (rem,)
     if kind in END_TEXTS:

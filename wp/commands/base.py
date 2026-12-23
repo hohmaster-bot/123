@@ -99,6 +99,14 @@ def _aftermath(before, result):
     return replace(result, state=state, info=dict(result.info, aftermath=done))
 
 
+def _start_strip(result, cmd):
+    """Package 83 D3: opened by the start of a combat, closed by the first attack / maneuver / spell, zero initiative,
+    the end of combat; the same undo step."""
+    from wp.model import start_strip
+    state = start_strip.after(cmd, result.state)
+    return result if state is result.state else replace(result, state=state)
+
+
 NEGATIVE_DEFAULT = "negative_state_default"   # package 64: the warning when the question was not shown
 SWITCH_DYING = "dying"                         # the default of the switch at_negative_hp (rules_data/switches.json)
 
@@ -189,6 +197,7 @@ def dispatch(ch, cmd, listeners=(), /, **params):
         raise CommandError("the result of %s does not fit the character: %s" % (cmd, bad), WRONG_TYPE, command=cmd,
                            values=(bad,))
     result = _fire_events(ch, result, cmd)   # package 36 (decision 6): event triggers become reminder notes
+    result = _start_strip(result, cmd)       # package 83 D3: the strip of the start of a combat
     result = _aftermath(ch, result)          # package 56: the aftermath of every status this command ended
     result = _negative_default(result)       # package 64 (Q453): HP below 0 -> dying, the player is asked
     from wp.commands import item_tab_cmds

@@ -4,6 +4,8 @@ wp/app/radial.py; the commands on the menus: wp/settings/radial_menus.py; the ke
 from wp.app import lite_data as ld
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
+from wp.app import radial_ways as rw
+from wp.app import standard_rows as sdr
 from wp.settings import radial_menus as _menus
 from wp.settings.radial_menus import LATE_KEYS, LIST, PAGE_ITEMS, SHIPPED_IDS, SOURCES, TIMES  # noqa: F401
 
@@ -35,15 +37,25 @@ def items(session, tr, m, lite=True, tabs=()):
         return tuple(_cell(qc.PAGE, qm.TAB + t, tr("tab." + t)) for t in tabs)
     if m["source"] == "pages":
         return tuple(_cell(qc.PAGE, p["id"], ld.page_name(tr, p)) for p in ld.pages(session))
-    if m["source"] == "attacks":
-        return tuple(_cell(qc.ATTACK, r["id"], qm.attack_name(tr, r)) for r in qm.attacks(session))
+    if m["source"] == "attacks":          # package 83 F1: what one is armed with; its ways are on the outer ring
+        return tuple(_cell(qc.ATTACK, r["id"], qm.attack_name(tr, r)) for r in rw.armed_attacks(session))
     if m["source"] == "spells":
         return tuple(_cell(qc.SPELL, s.spid, s.name) for s in known_spells(session))
     if m["source"] == "stances":
         return tuple(_cell(qc.STANCE, s.fid, s.title) for s in qm.stances(session))
     if m["source"] not in SOURCES:            # a source of a newer version: nothing is offered (A7)
         return ()
-    return tuple(_cell(qc.MANEUVER, r["id"], r["name"]) for r in qm.favorite_maneuvers(session))
+    return maneuver_items(session, tr)
+
+
+def maneuver_items(session, tr):
+    """Package 83 F2: the own maneuvers that roll the CMB or nothing (the marked ones first), then the ten everybody has;
+    a maneuver that rolls an attack is a way of its weapon."""
+    if session.character is None:
+        return ()
+    own = sorted((r for r in qm.maneuvers(session) if r["roll"] != ""), key=lambda r: not qm.is_favorite(session, r["id"]))
+    return (tuple(_cell(qc.MANEUVER, r["id"], r["name"]) for r in own)
+            + tuple(_cell(qc.STANDARD, r["id"], r["name"]) for r in sdr.rows(session, tr)))
 
 
 def missing(rows):

@@ -11,6 +11,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QWidget
 
 from wp.app import number_tips as nt
+from wp.ui import stance_pick
 from wp.ui import tab_logic as tl
 
 NL = "\n"
@@ -148,4 +149,10 @@ class DefenseRow(QWidget):
 
     def _stance_chosen(self, index):
         fid = self.stance.itemData(index) or None
-        return self.block.run("set_active_stance", fid=fid)
+        win = getattr(self.block, "win", None) or getattr(getattr(self.block, "lite", None), "win", None)
+        if win is None:
+            return self.block.run("set_active_stance", fid=fid)
+        done = stance_pick.take(win, self.block.run, fid)
+        if done is None and fid:           # the question was closed: the list shows what is active
+            win.character_changed()
+        return done

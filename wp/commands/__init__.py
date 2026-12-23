@@ -9,4 +9,5 @@ from wp.commands import (pack_cmds, remove_cmds, attack_cmds, combat_cmds, gear_
                          catalog_training_cmds, comfort_cmds, reroll_cmds,
                          effect_cmds, catalog_take_cmds, mechanics_cmds, summon_cmds, active_cmds,
                          container_cmds, item_tab_cmds, status_cmds, morale_cmds, pool_action_cmds, counter_cmds,
-                         hit_cmds, mastery_cmds, creation_cmds, special_cmds)  # (register)
+                         hit_cmds, mastery_cmds, creation_cmds, special_cmds,
+                         start_cmds, standard_cmds)  # (register)

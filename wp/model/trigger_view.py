@@ -11,6 +11,7 @@ from dataclasses import replace
 
 from wp.core import triggers as tg
 from wp.core.effects import is_effective
+from wp.model import style_lines
 
 EVENT_OF = dict(tg.TABLE["event_of_command"])
 HP_BELOW_ONE = "hp_below_one"
@@ -23,6 +24,7 @@ def carriers(ch):
     out += [("status:" + s.sid, s.triggers) for s in ch.statuses if is_effective(s)]
     out += [("quirk:" + q.kid, q.triggers) for q in ch.quirks if not q.burned]
     out += [("injury:" + j.jid, j.triggers) for j in ch.injuries]
+    out += style_lines.carriers(ch)
     return [(src, tuple(ts)) for src, ts in out if ts]
 
 

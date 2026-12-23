@@ -40,7 +40,7 @@ from wp.model.rule_set import Mechanics
 from wp.model.summon_types import Creature, CreatureAttack, CreatureLine, CreatureSkill
 from wp.model.template import Template
 from wp.model.character import (Ability, AttackRecord, Character, Feat, Item, Language, LogEntry, Maneuver,
-                                ResourcePool, RulesSettings, Seed, Spell, SpellUpgrade, Special, Usage, WeaponEntry)
+                                ResourcePool, RulesSettings, Seed, Spell, SpellUpgrade, Special, StyleLine, Usage, WeaponEntry)
 from wp.model.maneuver_records import GroupStance
 
 FORMAT = "wipefinder.character"
@@ -52,7 +52,7 @@ _TYPES = {cls.__name__: cls for cls in (
     Pool, Effect, OneShot, Status, Injury, PainEntry, PainProfile, Charge, Skill,
     NegativeTraits, Pick, Weapon, Ability, AttackRecord, Character, Feat, Item, Language, LogEntry, Maneuver,
     ResourcePool, PoolAction, PoolGrant, NaturalAttack, OwnCounter, RulesSettings, Seed, Spell, SpellUpgrade, Usage, WeaponEntry,
-    GroupStance, Special,
+    GroupStance, Special, StyleLine,
     Court, Drive, Lens, Quest, Quirk, Story, Template, ClassInfo, QualificationAbility, SpellDamage, XpEntry, LevelRecord, SourceRow,
     SpellStatus,
     Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber, ClassActive, Metamagic, Mechanics,

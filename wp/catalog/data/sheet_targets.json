@@ -2,6 +2,10 @@
   "format": "wipefinder.sheet_targets",
   "note": "Effect targets of sheet numbers added in packages 16 and 17. Older targets (ac, attack, damage, save, save:<id>, skill, skill:<id>, initiative, cmb, cmd, speed, crit_range, lucky, touch_armor, armor_slowdown_reduction, spell_penalty_mana, spell_failure_pct, twf_reduction, block_*) are in RULES/buffs.md. A target with ':' takes an id after it.",
   "targets": {
+    "maneuver:": "one of the maneuvers everybody has (package 83 E): maneuver:trip ...; typed like cmb; a weapon limit of the effect counts only with that weapon",
+    "no_dodge": "no dodge bonus counts (package 83); the value is not used, write 1",
+    "cannot_be_flanked": "you cannot be flanked; the value is not used, write 1",
+    "no_iterative": "attacks without the penalty of the round (package 83); the value is not used, write 1",
     "stat:": "ability score (stat:str ... stat:cha): typed bonuses stack by the normal rules; the modifier and everything built on it follow",
     "hp_max": "max HP",
     "extra_hit_dice": "one extra hit die per effect; the value is the HP of that die; it counts max(1, value + current Con mod) like every die",

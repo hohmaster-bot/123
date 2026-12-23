@@ -93,6 +93,11 @@ def action_block_reasons(ch, action):
     return blocked_actions(ch).get(action, ())
 
 
+def no_iterative(ch):
+    """Package 83 D5: an effect "no_iterative" of anything that works now."""
+    return bool(_of(ch, "no_iterative"))
+
+
 def cannot_be_flanked(ch):
     return bool(_of(ch, bo.NO_FLANK))
 
@@ -109,7 +114,10 @@ def _in_scope(scope, target, sub=None):
 
 def blocked_types(ch, target, sub=None):
     """Bonus types blocked for one query target ("any" = every type). sub: "skill:<id>", "save:fort"..."""
-    return {e.block_type or ANY for _, e in _of(ch, bo.BLOCK_BONUS) if _in_scope(e.block_scope or (ALL,), target, sub)}
+    out = {e.block_type or ANY for _, e in _of(ch, bo.BLOCK_BONUS) if _in_scope(e.block_scope or (ALL,), target, sub)}
+    if _of(ch, "no_dodge"):             # package 83: a stance without dodge (no dodge bonus to anything)
+        out.add(bo.DODGE)
+    return out
 
 
 def drop(bonuses, types):

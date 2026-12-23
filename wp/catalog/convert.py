@@ -111,11 +111,12 @@ STATUS_EXTRA = ("kind", "escape_dc", "aftermath", "aftermath_ask",    # package 
                 "aftermath_rule", "aftermath_n", "own_source",   # package 57: the aftermath duration, own source
                 "duration_text", "nominal_rounds",   # package 58: the spell duration text, until ended by the rule
                 "source_kind",         # package 72: the source kind (class, basic, spell ...)
-                "keep_on_long_rest")   # package 63 (Q444 changed): a round status that stays through the long rest
+                "attacks",             # package 83 D5: ends after so many attacks
+    "keep_on_long_rest")   # package 63 (Q444 changed): a round status that stays through the long rest
 
 
 ENTRY_SKIP = ("sid", "source", "active", "remaining", "rounds_lasted", "temp_hp_left", "stacks", "cooldown_current",
-              "hidden", "favorite", "held_by", "held_kept")    # the state of one character, not of a catalog entry
+              "attacks_used", "hidden", "favorite", "held_by", "held_kept")    # the state of one character, not of a catalog entry
 
 
 def _plain(v):

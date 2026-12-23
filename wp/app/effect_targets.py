@@ -10,6 +10,7 @@ from wp.app import effect_text as et
 from wp.catalog import store as cs
 from wp.core import magic as mg
 from wp.model import defense_view as dfv
+from wp.model import standard as std
 from wp.model.character import ABILITIES
 
 MOVES = ("fly", "swim", "climb", "burrow")  # the ways to move that have a name (locale move.<id>)
@@ -25,6 +26,7 @@ def _family(session, head):
     """The members of a family of targets, or None: not a list the program can make."""
     pools = tuple(p.pid for p in session.character.pools) if session.character is not None else ()
     return {"check:": ABILITIES, "skill:": _skills(session), "resist:": dfv.TYPES, "percent:": dfv.TYPES,
+            "maneuver:": std.IDS,
             "pool_max:": pools, "move:": MOVES, "slots:": tuple(str(c) for c in mg.CIRCLES),
             ABSORBER: ("mana",) + tuple("pool:" + p for p in pools)}.get(head)
 
