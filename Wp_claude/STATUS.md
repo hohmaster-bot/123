@@ -8,7 +8,8 @@ Report: `Wp_claude/tests/PACKAGE83_REPORT.md`. How it is built: `Wp_claude/ARCH/
 Walkthrough: `Wp_claude/tests/walkthrough/p77_*.py`, `p81_lite.py`; live steps: `tests/live/installed_story.ps1`.
 
 ## Tests (last run in package 83)
-- run_all once; only the new and the repaired break entries. The FULL break_check and the real mouse / keys are put off
+- run_all twice (the first list of failures was cut off), the failed suites fixed and rerun alone; only the new and the
+  repaired break entries. The FULL break_check and the real mouse / keys are put off
   to the end of package 84 (owner).
   Not in run_all: the player of package 77 and the Lite walk of 81 (tests/walkthrough), live keys (tests/live).
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
