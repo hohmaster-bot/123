@@ -1,0 +1,47 @@
+{
+ "format": 1,
+ "note": "Package 82: the window of a new character (wp/app/creation.py, RULES/creation.md). Numbers per rule set, the choices a race asks, the tiles of the step of training and the hints for a beginner.",
+ "default_rules": "ranniag",
+ "rules": {
+  "ranniag": {"training": 1000, "money": 20, "money_name": "creation.money.mz", "literate": false,
+              "hint": "creation.hint.ranniag_rolls", "rolls": 6,
+              "link": "https://docs.google.com/document/d/1QorOeKF_ZDdsr3rE2_Bp5tDMGAzlOKcTzsB-yAjSdpY/edit"},
+  "classic": {"training": 1000, "money": 0, "literate": true},
+  "godbound": {"training": 1000, "money": 0, "literate": true}
+ },
+ "start_score": 10,
+ "literacy_feat": "gramotnost",
+ "race_choices": {
+  "mordon": [
+   {"key": "history", "kind": "one_of", "die": 20, "options": [
+     {"from": 1, "to": 5, "entry": "race_abilities:feast_of_ravens"},
+     {"from": 6, "to": 10, "entry": "race_abilities:wall_of_bones"},
+     {"from": 11, "to": 14, "entry": "race_abilities:banner_of_blood"},
+     {"from": 15, "to": 16, "entry": "race_abilities:fallen_of_dantalian"},
+     {"from": 17, "to": 18, "entry": "race_abilities:goddess_of_humanity"},
+     {"from": 19, "to": 20, "entry": "race_abilities:return_to_zero"}]}
+  ],
+  "ankalian_survivor": [{"key": "copy", "kind": "copy", "holder": "universality", "take": ["feats"]}],
+  "lomit_renegade": [{"key": "copy", "kind": "copy", "holder": "universality_lomit_renegade", "take": ["feats"]}],
+  "ulstanger_fugitive": [{"key": "copy", "kind": "copy", "holder": "universality_ulstanger_fugitive", "take": ["feats"]}],
+  "white_maiden": [{"key": "copy", "kind": "copy", "holder": "copying", "take": ["feats", "race_abilities"]}]
+ },
+ "tiles": [
+  {"id": "weapons", "commands": ["buy_weapon_grade", "buy_combat_basics", "buy_shield_grade", "buy_armor_grade", "set_mastery_pick"], "add": ["weapons"]},
+  {"id": "skills", "commands": ["buy_skill_rank", "promote_skill"], "kinds": ["skills"], "add": ["skills"]},
+  {"id": "languages", "commands": ["buy_language", "make_language_native"], "entries": ["feats:gramotnost"], "add": ["language"]},
+  {"id": "feats", "commands": ["buy_maneuver"], "kinds": ["feats"], "add": ["feats"]},
+  {"id": "abilities", "commands": ["buy_professionalism"], "kinds": ["race_abilities", "class_abilities", "packs"], "add": ["race_abilities", "class_abilities"]},
+  {"id": "magic", "commands": ["learn_spell", "buy_spell_upgrade"], "kinds": ["spells"], "add": ["spells"]},
+  {"id": "body", "commands": ["buy_ability", "buy_hp", "buy_reaction"], "trainings": ["ragmal_mana"], "add": ["body"]},
+  {"id": "history", "commands": ["buy_seed", "sprout_seed", "buy_base_slot", "buy_attention_course", "buy_item_qualification", "exchange_comfort"], "add": ["history"]}
+ ],
+ "other_tile": "history",
+ "caster_first": ["magic"],
+ "hints": [
+  {"id": "no_weapon", "when": "no_weapon_mastery"},
+  {"id": "no_spell", "when": "caster_without_spell"},
+  {"id": "illiterate", "when": "illiterate"},
+  {"id": "training_left", "when": "training_left"}
+ ]
+}

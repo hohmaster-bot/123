@@ -96,6 +96,12 @@ def _parts(ch, name):
     return race, other
 
 
+def race_part(ch, name):
+    """The whole race bonus of a score: the stored race field and what the race abilities add (Q443). The price of
+    a bought +1 counts base + this (RULES/training.md "Ability score cost")."""
+    return ch.ability(name).race + _parts(ch, name)[0]
+
+
 def mark(ch, name):
     """bad: damage, drain or a penalty (not of the race); good: only bonuses; "" otherwise (Q443: race = base)."""
     if name not in ch.abilities:

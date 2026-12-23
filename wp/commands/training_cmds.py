@@ -21,8 +21,9 @@ def _pay(ch, cost, source):
 
 @command
 def buy_ability(ch, name="str", source=tr.TRAINING):
+    from wp.model import ability_sources as asrc
     a = ch.ability(name)
-    cost = tr.ability_step_cost(a.base, a.race)
+    cost = tr.ability_step_cost(a.base, asrc.race_part(ch, name))
     abilities = dict(ch.abilities)
     abilities[name] = replace(a, base=a.base + 1)
     new = replace(ch, abilities=abilities, training=_pay(ch, cost, source))
