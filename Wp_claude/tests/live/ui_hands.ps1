@@ -63,8 +63,9 @@ function Ours([int]$x, [int]$y) {
 
 function Front {
     foreach ($w in (Windows-Of)) {
-        $h = [IntPtr]$w.Current.NativeWindowHandle
-        if ($h -ne [IntPtr]::Zero) {
+        $h = $w.Current.NativeWindowHandle                     # nothing for a window that has just closed
+        if ($h) {
+            $h = [IntPtr][int]$h
             [Hands]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)      # Alt lets SetForegroundWindow through
             [void][Hands]::SetForegroundWindow($h)
             [Hands]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)
@@ -90,6 +91,22 @@ function Click-El($el) {
     Click-At ([int]($r.X + $r.Width / 2)) ([int]($r.Y + $r.Height / 2))
 }
 
+function Of-Type([string]$type) {
+    All-Elements | Where-Object { $_.Current.ControlType.ProgrammaticName -eq "ControlType.$type" -and
+        -not $_.Current.IsOffscreen -and $_.Current.BoundingRectangle.Width -gt 0 }
+}
+
+# a list of the program (Qt gives it no name, only the chosen text): the one that shows $shown, and the entry to choose
+function Choose([string]$shown, [string]$entry) {
+    $box = Of-Type 'ComboBox' | Where-Object {
+        $v = $null
+        $_.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$v) -and
+            $v.Current.Value -ceq $shown } | Select-Object -First 1
+    if (-not $box) { throw "no list that shows '$shown'" }
+    Click-El $box
+    Click $entry 'ListItem'
+}
+
 function Click([string]$name, [string]$type = "", [switch]$like) { Click-El (Wait-For $name $type -like:$like) }
 
 function In-Front {
@@ -102,6 +119,14 @@ function Type-Keys([string]$keys) {
     if (-not (In-Front)) { Front }
     if (-not (In-Front)) { throw "the program is not in front" }
     [System.Windows.Forms.SendKeys]::SendWait($keys)
+    Start-Sleep -Milliseconds 500
+}
+
+# keys pressed as keys (virtual codes): a shortcut of the program must work with any keyboard layout
+function Press-Keys([byte[]]$codes) {
+    if (-not (In-Front)) { Front }
+    foreach ($c in $codes) { [Hands]::keybd_event($c, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 40 }
+    for ($i = $codes.Count - 1; $i -ge 0; $i--) { [Hands]::keybd_event($codes[$i], 0, 2, [UIntPtr]::Zero) }
     Start-Sleep -Milliseconds 500
 }
 

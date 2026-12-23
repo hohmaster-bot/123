@@ -220,3 +220,7 @@ still lacks for each block: Wp_claude/archive/ui_gaps.md.
 - Ability icons: charges in a corner, cooldown dimmed, the hotkey as a small digit.
 - [owner, package 27] Temporary HP in the flask: a grey strip at the bottom of the flask that may be longer than the
   HP, or a silver fill right after the red HP; the choice is a setting of the bar.
+
+## Notes of package 80 (seen in the live run, not changed)
+- "New status": Enter after choosing a status does nothing; only the button applies it.
+- After a short rest the keyboard goes back to the main window while the rest window stays on top.

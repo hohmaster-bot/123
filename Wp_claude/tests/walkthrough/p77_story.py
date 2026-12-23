@@ -190,21 +190,23 @@ def ok_of(dlg):
 
 
 def quick(p, tab, button, name, **values):
-    """"+ Thing": the short window of a new thing."""
+    """"Create..." of the tab (package 79b): the type first, then the form of that type only; the thing is taken at once."""
     page = p.tab(tab)
     p.click(page.buttons[button])
-    d = p.win.item_dialog
-    p.type(d.name, name)
-    for key, v in values.items():
-        w = getattr(d, key)
-        if isinstance(w, QCheckBox):
-            if w.isChecked() != v:
-                p.click(w)
-        elif isinstance(w, QComboBox):
-            p.choose(w, value=v)
-        else:
-            p.type(w, str(v))
-    p.click(ok_of(d), force=True)
+    p.click(p.win.create_chooser.buttons["consumable" if values.pop("consumable", False) else "thing"])
+    d = p.win.form_dialog
+    charges, recharge, place = values.pop("charges", 0), values.pop("recharge", ""), values.pop("place", "")
+    for sec in d.sections.values():                   # a folded part is opened by its title, as a player does
+        if not sec.opened():
+            p.click(sec.button)
+    fill(p, d, name=name, **{("weight_l" if k == "weight" else k): v for k, v in values.items()})
+    if charges:
+        box = d.boxes["@usage"]
+        p.type(box.uses, str(charges))
+        p.choose(box.recharge, value=recharge)
+    save(p, d)
+    if place == "pouch" and not item(p, name).consumable:      # package 79b: a consumable is made in the pouch
+        do(p, tab, name, "to_pouch")
 
 
 def item(p, name):

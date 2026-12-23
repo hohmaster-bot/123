@@ -16,6 +16,10 @@ HIDE = "\u0428\u043a\u0443\u0440\u0430"
 RACE, CLASS = "\u0421\u0432\u043e\u044f \u0440\u0430\u0441\u0430", "\u0421\u0432\u043e\u0439 \u043a\u043b\u0430\u0441\u0441"
 
 
+VIEWS = {"weapons": "weapon", "spells": "spell", "feats": "feat", "race_abilities": "race_ability", "classes": "class",
+         "class_abilities": "class_ability"}
+
+
 def own(p, catalog_kind, name, tables=(), **values):
     """A new entry of the own file: the type, "new entry", the form, Save."""
     p.editor(True)
@@ -26,8 +30,18 @@ def own(p, catalog_kind, name, tables=(), **values):
     if not packs:
         cat.kind.setCurrentIndex(cat.kind.findData(kind))
     p.type(cat.search, "")
+    p.win.create_chooser = None
     p.click(cat.buttons["new_entry"], force=True)
+    if p.win.create_chooser is not None:             # package 79b: the type first, then its form
+        view = VIEWS.get(kind) or ("worn" if "slot" in values else "thing")
+        chooser = p.win.create_chooser
+        if "slot" in values:
+            p.choose(chooser.slot, value=values.pop("slot"))
+        p.click(chooser.buttons[view])
     d = p.win.form_dialog
+    for sec in getattr(d, "sections", {}).values():  # a folded part is opened by its title
+        if not sec.opened():
+            p.click(sec.button)
     fill(p, d, name=name, **values)
     for key, rows in tables:
         t = d.widgets[key]
