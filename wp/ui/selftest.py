@@ -180,6 +180,40 @@ def page_windows(run):
 
 
 @check
+def creation_window(run):
+    """a character is made in the creation window"""
+    from wp.app import creation_drafts as dr
+    from wp.app import creation_view as cv
+    from wp.ui import creation_start
+    win = creation_start.new_character(run.win)
+    win.show()
+    win.session.change(name="Selftest new")
+    win.session.set_race(cv.races(win.session)[0][0])
+    win.session.set_class(cv.classes(win.session)[0][0], {})
+    r = win.session.dispatch("buy_ability", name="str")
+    assert r.ok, r.reason
+    for step in range(len(cv.STEPS)):
+        win.go(step)
+        run.settle()
+        win.grab()
+    win.open_preview()
+    run.settle()
+    win.close_preview()
+    win.keep()
+    assert dr.drafts(run.session), "no draft was kept"
+    run.win.answer_choice = win.answer_choice = "create"
+    assert win.create(), win.messages[-1:]
+    run.settle()
+    ch = run.session.character
+    assert run.session.name == "Selftest new" and ch.training == 0 and ch.class_info is not None, run.session.name
+    assert not dr.drafts(run.session), "the draft stayed"
+    run.session.open(run.name)
+    run.win.character_changed()
+    run.settle()
+    return "created, saved, the draft gone"
+
+
+@check
 def menu_dialogs(run):
     """every dialog of the menus opens"""
     opened, names = 0, []

@@ -180,7 +180,7 @@ class CreationWindow(SizedDialog, QDialog):
 
     def create(self):
         from wp.ui.creation_finish import create
-        create(self)
+        return create(self)
 
     def focus_name(self):
         """The cursor into the field of the name (step 1)."""

@@ -189,6 +189,7 @@
   ["^menu:bar/top.settings", "setup", "menu", "", "Окно (ответ Q458); ещё путь: «Ещё», когда вкладки не помещаются"],
   ["^menu:bar/top.catalog", "rare", "menu", "", "Окно (ответ Q458); ещё путь: «Ещё», когда вкладки не помещаются"],
   ["^menu:character/characters$", "rare", "menu", "", ""],
+  ["^window:(CreationWindow|StartDialog|choice_box:creation_create)/", "setup", "menu", "", "Окно «Создание персонажа» (пакет 82)"],
   ["^menu:help/about$", "rare", "menu", "", ""],
   ["^menu:help/program_folder$", "rare", "menu", "", ""],
   ["^window:(CharactersDialog|BackupsDialog|AboutDialog)/", "rare", "menu", "", ""],
@@ -302,6 +303,7 @@
   ["^(add_drive|edit_drive|remove_drive|drive_buy_|set_drive_)", "rare", "more", "Драйвы"],
   ["^(add_injury|remove_injury)$", "rare", "more", "Травмы"],
   ["^(add_note|burn_quirk)$", "rare", "more", "Нарратив"],
+  ["^mark_created$", "setup", "menu", "Кнопка «Создать» окна создания персонажа"],
   ["(creature|summon_from_template)", "rare", "", "Окна призыва в программе нет (пакет призыва отложен)"]
  ],
  "areas": {
@@ -315,6 +317,7 @@
   "popup:combat": "Меню «Прочее ▾» панели действий", "popup:tabs": "Меню «Ещё ▾» вкладок",
   "window:PageWindow:rest": "Окно «Отдых»", "window:PageWindow:injuries": "Окно «Травмы» (щелчок по ОТ)", "popup:spells": "Всплывающее меню строки заклинания", "question": "Вопросы и сообщения программы", "form": "Формы записей",
   "window:CounterDialog": "Окно «Свой счётчик»",
+  "window:CreationWindow": "Окно «Создание персонажа»", "window:StartDialog": "Окно «Черновики»", "window:choice_box:creation_create": "Вопрос перед созданием героя",
   "window:DamageWindow": "Окно урона", "window:AmountDialog": "Окно числа (лечение, урон по балансу, урон характеристике)", "window:EditPopup": "Окно исправления ресурса",
   "window:HpRollsDialog": "Окно «Хиты по уровням»", "window:RollDialog": "Окно повышения уровня", "window:SourcesDialog": "Окно источников числа",
   "window:ChoicesDialog": "Окно «Выбор способностей»", "window:EffectDialog": "Окно эффектов записи", "window:OwnAbilityDialog": "Окно своей способности класса",

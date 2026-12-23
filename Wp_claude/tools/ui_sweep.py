@@ -290,6 +290,7 @@ class Sweep(object):
         self.damage()
         self.quick()
         self.lite()
+        self.creation()
 
     def lite(self):
         """Package 75 / 76: the Lite mode: its plates on every page, the menu of the icon at the clock, the sections of the
@@ -408,10 +409,47 @@ class Sweep(object):
         self.opened(before, "window:RecordsDialog", DEPTH)
         records.close()
 
+    def creation(self):
+        """Package 82: the creation window step by step (a race, a class, a purchase, a thing), the list of a tile, the
+        button of the preview (the window inside it is the main window, read above) and the question about drafts."""
+        from wp.app import creation_drafts as dr
+        from wp.app import creation_view as cv
+        from wp.ui import creation_start
+        self.reload()
+        win = creation_start.open_draft(self.win, None)
+        win.session.change(name="scan new", level=2)
+        win.session.set_race(cv.races(win.session)[0][0])
+        win.session.set_class(cv.classes(win.session)[0][0], {})
+        win.session.dispatch("buy_ability", name="str")
+        area = "window:CreationWindow"
+        self.windows.add(area)
+        for step in range(len(cv.STEPS)):
+            win.go(step)
+            pump()
+            self.scan(win, area)
+        win.go(3)
+        win.pages[3].open_add("weapons")
+        pump()
+        self.scan(win, area)
+        win.open_preview()
+        pump()
+        self.add({"id": area + "/Preview.back", "area": area, "kind": "button",
+                  "label": clean(win.preview.back.text()), "owner": "Preview", "file": "wp/ui/creation_preview.py"})
+        win.close_preview()
+        win.keep()
+        self.read_window(creation_start.ask_dialog(self.win), DEPTH)
+        win.close()
+        for name, _draft, _when in dr.drafts(self.session):
+            dr.delete(self.session, name)
+        pump()
+
     def boxes(self):
         """The question boxes with named answers (package 51 / 64): built, never shown."""
         text, choices = self.win.negative_choices()
         for name, (txt, ch) in (("negative_ask", (text, choices)),
+                                ("creation_create", (self.win.tr("creation.create_ask"), tuple(
+                                    (k, self.win.tr("creation." + w)) for k, w in (("back", "return"),
+                                                                                  ("create", "create"))))),
                                 ("unsaved", (self.win.tr("shell.unsaved", name=""), tuple(
                                     (k, self.win.tr("shell.unsaved_" + k)) for k in ("save", "discard", "cancel"))))):
             for key, label in ch:

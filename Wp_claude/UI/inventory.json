@@ -4453,6 +4453,18 @@
    "note": "Вкладки, которым не хватило места"
   },
   {
+   "id": "question/wp/app/creation_rows.py:is_caster:info",
+   "area": "question",
+   "label": "",
+   "kind": "info",
+   "owner": "is_caster",
+   "file": "wp/app/creation_rows.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/app/gear_data.py:class_magic:info",
    "area": "question",
    "label": "",
@@ -4557,6 +4569,42 @@
    "file": "wp/ui/combat_pressure.py",
    "frequency": "combat",
    "target": "actions",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/creation_add.py:take:ask_text",
+   "area": "question",
+   "label": "Название навыка",
+   "kind": "ask_text",
+   "owner": "take",
+   "file": "wp/ui/creation_add.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/creation_drafts_view.py:delete:ask",
+   "area": "question",
+   "label": "Удалить черновик «{name}»?",
+   "kind": "ask",
+   "owner": "delete",
+   "file": "wp/ui/creation_drafts_view.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/creation_finish.py:confirmed:ask_choice",
+   "area": "question",
+   "label": "",
+   "kind": "ask_choice",
+   "owner": "confirmed",
+   "file": "wp/ui/creation_finish.py",
+   "frequency": "rare",
+   "target": "tabs",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -7933,6 +7981,18 @@
    "note": ""
   },
   {
+   "id": "window:CharactersDialog/CharactersDialog.new_button",
+   "area": "window:CharactersDialog",
+   "label": "Новый персонаж...",
+   "kind": "button",
+   "owner": "CharactersDialog",
+   "file": "wp/ui/characters_dialog.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "window:CharactersDialog/CharactersDialog.table",
    "area": "window:CharactersDialog",
    "label": "Имя, Класс, Уровень, Изменён",
@@ -8423,6 +8483,1314 @@
    "target": "resources",
    "duplicate": "",
    "note": "Свой счётчик, группа «Учёт» (ответ Q464)"
+  },
+  {
+   "id": "window:CreationWindow/AcBlock.cells.ac:1",
+   "area": "window:CreationWindow",
+   "label": "спереди-слева",
+   "kind": "click",
+   "owner": "AcBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/AcBlock.cells.ac:2",
+   "area": "window:CreationWindow",
+   "label": "спереди",
+   "kind": "click",
+   "owner": "AcBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/AcBlock.cells.ac:3",
+   "area": "window:CreationWindow",
+   "label": "спереди-справа",
+   "kind": "click",
+   "owner": "AcBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/AcBlock.cells.ac:4",
+   "area": "window:CreationWindow",
+   "label": "сбоку слева",
+   "kind": "click",
+   "owner": "AcBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/AcBlock.cells.ac:5",
+   "area": "window:CreationWindow",
+   "label": "вы",
+   "kind": "click",
+   "owner": "AcBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/AcBlock.cells.ac:6",
+   "area": "window:CreationWindow",
+   "label": "сбоку справа",
+   "kind": "click",
+   "owner": "AcBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/AcBlock.cells.ac:7",
+   "area": "window:CreationWindow",
+   "label": "сзади-слева",
+   "kind": "click",
+   "owner": "AcBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/AcBlock.cells.ac:8",
+   "area": "window:CreationWindow",
+   "label": "сзади",
+   "kind": "click",
+   "owner": "AcBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/AcBlock.cells.ac:9",
+   "area": "window:CreationWindow",
+   "label": "сзади-справа",
+   "kind": "click",
+   "owner": "AcBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/AccountBox.add",
+   "area": "window:CreationWindow",
+   "label": "Добавить счётчик",
+   "kind": "button",
+   "owner": "AccountBox",
+   "file": "wp/ui/account_block.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/AttackList.widgets.*.button",
+   "area": "window:CreationWindow",
+   "label": "Безоружный N",
+   "kind": "button",
+   "owner": "AttackList",
+   "file": "wp/ui/attack_list.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/AttackList.widgets.*.copy",
+   "area": "window:CreationWindow",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "AttackList",
+   "file": "wp/ui/attack_list.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/BasicsPage.button[Правила старта]",
+   "area": "window:CreationWindow",
+   "label": "Правила старта",
+   "kind": "button",
+   "owner": "BasicsPage",
+   "file": "wp/ui/creation_basics.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/BasicsPage.button[Пустой персонаж]",
+   "area": "window:CreationWindow",
+   "label": "Пустой персонаж",
+   "kind": "button",
+   "owner": "BasicsPage",
+   "file": "wp/ui/creation_basics.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/BasicsPage.list[*]",
+   "area": "window:CreationWindow",
+   "label": "Классик / Годбаунд / Ранниаг",
+   "kind": "list",
+   "owner": "BasicsPage",
+   "file": "wp/ui/creation_basics.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/BasicsPage.name_field",
+   "area": "window:CreationWindow",
+   "label": "Имя нового персонажа:",
+   "kind": "text",
+   "owner": "BasicsPage",
+   "file": "wp/ui/creation_basics.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/BasicsPage.number[*]",
+   "area": "window:CreationWindow",
+   "label": "",
+   "kind": "number",
+   "owner": "BasicsPage",
+   "file": "wp/ui/creation_basics.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/BasicsPage.text[*]",
+   "area": "window:CreationWindow",
+   "label": "",
+   "kind": "text",
+   "owner": "BasicsPage",
+   "file": "wp/ui/creation_basics.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/BasicsPage.text[Шесть чисел, например N N N N N N]",
+   "area": "window:CreationWindow",
+   "label": "Шесть чисел, например N N N N N N",
+   "kind": "text",
+   "owner": "BasicsPage",
+   "file": "wp/ui/creation_basics.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CombatBlock.button[*]",
+   "area": "window:CreationWindow",
+   "label": "+0",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CombatBlock.buttons.attacks",
+   "area": "window:CreationWindow",
+   "label": "Атаки (N) ▾",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CombatBlock.buttons.combat",
+   "area": "window:CreationWindow",
+   "label": "Начать бой",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CombatBlock.buttons.heal",
+   "area": "window:CreationWindow",
+   "label": "Лечить",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CombatBlock.buttons.rare",
+   "area": "window:CreationWindow",
+   "label": "Прочее ▾",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CombatBlock.buttons.rest",
+   "area": "window:CreationWindow",
+   "label": "Отдых",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CombatBlock.buttons.take_damage",
+   "area": "window:CreationWindow",
+   "label": "Получить урон",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CombatBlock.buttons.zero",
+   "area": "window:CreationWindow",
+   "label": "Нулевая инициатива",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CombatBlock.reaction_squares.*",
+   "area": "window:CreationWindow",
+   "label": "N",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CombatBlock.squares.*",
+   "area": "window:CreationWindow",
+   "label": "N",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CreationWindow.buttons.*",
+   "area": "window:CreationWindow",
+   "label": "N. Основа",
+   "kind": "button",
+   "owner": "CreationWindow",
+   "file": "wp/ui/creation_window.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CreationWindow.create_button",
+   "area": "window:CreationWindow",
+   "label": "Создать",
+   "kind": "button",
+   "owner": "CreationWindow",
+   "file": "wp/ui/creation_window.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CreationWindow.preview_button",
+   "area": "window:CreationWindow",
+   "label": "Предпросмотр",
+   "kind": "button",
+   "owner": "CreationWindow",
+   "file": "wp/ui/creation_window.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/DefenseRow.negative",
+   "area": "window:CreationWindow",
+   "label": "не выбрано (ХП не теряются) / при смерти / без сознания",
+   "kind": "list",
+   "owner": "DefenseRow",
+   "file": "wp/ui/combat_defense.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/DefenseRow.stance",
+   "area": "window:CreationWindow",
+   "label": "без стойки",
+   "kind": "list",
+   "owner": "DefenseRow",
+   "file": "wp/ui/combat_defense.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ExperienceStrip.sheet_button",
+   "area": "window:CreationWindow",
+   "label": "Лист персонажа",
+   "kind": "button",
+   "owner": "ExperienceStrip",
+   "file": "wp/ui/header_block.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/Group.button[вернуть]",
+   "area": "window:CreationWindow",
+   "label": "вернуть",
+   "kind": "button",
+   "owner": "Group",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/HintBar.button",
+   "area": "window:CreationWindow",
+   "label": "Понятно!",
+   "kind": "button",
+   "owner": "HintBar",
+   "file": "wp/ui/window.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ParametersBlock.cells.attack_melee",
+   "area": "window:CreationWindow",
+   "label": "Ближний бой",
+   "kind": "click",
+   "owner": "ParametersBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ParametersBlock.cells.attack_ranged",
+   "area": "window:CreationWindow",
+   "label": "Дальний бой",
+   "kind": "click",
+   "owner": "ParametersBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ParametersBlock.cells.cmb",
+   "area": "window:CreationWindow",
+   "label": "ББМ",
+   "kind": "click",
+   "owner": "ParametersBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ParametersBlock.cells.cmd",
+   "area": "window:CreationWindow",
+   "label": "БЗМ",
+   "kind": "click",
+   "owner": "ParametersBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ParametersBlock.cells.fort",
+   "area": "window:CreationWindow",
+   "label": "Стойкость",
+   "kind": "click",
+   "owner": "ParametersBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ParametersBlock.cells.initiative",
+   "area": "window:CreationWindow",
+   "label": "Инициатива",
+   "kind": "click",
+   "owner": "ParametersBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ParametersBlock.cells.ref",
+   "area": "window:CreationWindow",
+   "label": "Рефлекс",
+   "kind": "click",
+   "owner": "ParametersBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ParametersBlock.cells.speed",
+   "area": "window:CreationWindow",
+   "label": "Скорость",
+   "kind": "click",
+   "owner": "ParametersBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ParametersBlock.cells.will",
+   "area": "window:CreationWindow",
+   "label": "Воля",
+   "kind": "click",
+   "owner": "ParametersBlock",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/PressureRow.buttons.minus",
+   "area": "window:CreationWindow",
+   "label": "−1",
+   "kind": "button",
+   "owner": "PressureRow",
+   "file": "wp/ui/combat_pressure.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/PressureRow.buttons.plus",
+   "area": "window:CreationWindow",
+   "label": "+1",
+   "kind": "button",
+   "owner": "PressureRow",
+   "file": "wp/ui/combat_pressure.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/PressureRow.buttons.set",
+   "area": "window:CreationWindow",
+   "label": "Задать…",
+   "kind": "button",
+   "owner": "PressureRow",
+   "file": "wp/ui/combat_pressure.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/Preview.back",
+   "area": "window:CreationWindow",
+   "label": "← Назад к созданию",
+   "kind": "button",
+   "owner": "Preview",
+   "file": "wp/ui/creation_preview.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/QuickPanel.cells.*",
+   "area": "window:CreationWindow",
+   "label": "quick (макрос)",
+   "kind": "button",
+   "owner": "QuickPanel",
+   "file": "wp/ui/quick_panel.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/RemindersBlock.head",
+   "area": "window:CreationWindow",
+   "label": "Напоминания (N) ▾",
+   "kind": "button",
+   "owner": "RemindersBlock",
+   "file": "wp/ui/status_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/SkillsPage.buttons.edit_record",
+   "area": "window:CreationWindow",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/SkillsPage.buttons.rank_up",
+   "area": "window:CreationWindow",
+   "label": "N ранг",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/SkillsPage.buttons.remove_taken",
+   "area": "window:CreationWindow",
+   "label": "Удалить",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/SkillsPage.buttons.sources",
+   "area": "window:CreationWindow",
+   "label": "Источники",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/SkillsPage.copy_buttons.perception",
+   "area": "window:CreationWindow",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/SkillsPage.copy_buttons.search",
+   "area": "window:CreationWindow",
+   "label": "⧉",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/SkillsPage.expand_button",
+   "area": "window:CreationWindow",
+   "label": "Развернуть",
+   "kind": "button",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/SkillsPage.table",
+   "area": "window:CreationWindow",
+   "label": "Имя, Ступень, Ранги, Бонус, Бросок",
+   "kind": "table",
+   "owner": "SkillsPage",
+   "file": "wp/ui/tab_pages2.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/StateLine.cells.load",
+   "area": "window:CreationWindow",
+   "label": "Вес N / N",
+   "kind": "click",
+   "owner": "StateLine",
+   "file": "wp/ui/state_line.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/StateLine.cells.morale",
+   "area": "window:CreationWindow",
+   "label": "Мораль N",
+   "kind": "click",
+   "owner": "StateLine",
+   "file": "wp/ui/state_line.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/StateLine.cells.ot",
+   "area": "window:CreationWindow",
+   "label": "ОТ N",
+   "kind": "click",
+   "owner": "StateLine",
+   "file": "wp/ui/state_line.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/StateLine.cells.pain",
+   "area": "window:CreationWindow",
+   "label": "▼ Боль N",
+   "kind": "click",
+   "owner": "StateLine",
+   "file": "wp/ui/state_line.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/Stats.cells.*",
+   "area": "window:CreationWindow",
+   "label": "Сил",
+   "kind": "click",
+   "owner": "Stats",
+   "file": "wp/ui/header_block.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/StatusesBlock.add",
+   "area": "window:CreationWindow",
+   "label": "+ Статус",
+   "kind": "button",
+   "owner": "StatusesBlock",
+   "file": "wp/ui/status_list.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/StatusesBlock.filters.all",
+   "area": "window:CreationWindow",
+   "label": "Все",
+   "kind": "button",
+   "owner": "StatusesBlock",
+   "file": "wp/ui/status_list.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/StatusesBlock.filters.basic",
+   "area": "window:CreationWindow",
+   "label": "Базовые",
+   "kind": "button",
+   "owner": "StatusesBlock",
+   "file": "wp/ui/status_list.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/StatusesBlock.filters.own",
+   "area": "window:CreationWindow",
+   "label": "Свои",
+   "kind": "button",
+   "owner": "StatusesBlock",
+   "file": "wp/ui/status_list.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[База]",
+   "area": "window:CreationWindow",
+   "label": "База",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Драйвы]",
+   "area": "window:CreationWindow",
+   "label": "Драйвы",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Ещё ▾]",
+   "area": "window:CreationWindow",
+   "label": "Ещё ▾",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Журнал]",
+   "area": "window:CreationWindow",
+   "label": "Журнал",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Заклинания]",
+   "area": "window:CreationWindow",
+   "label": "Заклинания",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Инвентарь]",
+   "area": "window:CreationWindow",
+   "label": "Инвентарь",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Класс]",
+   "area": "window:CreationWindow",
+   "label": "Класс",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Кукла]",
+   "area": "window:CreationWindow",
+   "label": "Кукла",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Навыки]",
+   "area": "window:CreationWindow",
+   "label": "Навыки",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Нарратив]",
+   "area": "window:CreationWindow",
+   "label": "Нарратив",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Разгрузка]",
+   "area": "window:CreationWindow",
+   "label": "Разгрузка",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Раса]",
+   "area": "window:CreationWindow",
+   "label": "Раса",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Травмы]",
+   "area": "window:CreationWindow",
+   "label": "Травмы",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Тренировка]",
+   "area": "window:CreationWindow",
+   "label": "Тренировка",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Характеристики]",
+   "area": "window:CreationWindow",
+   "label": "Характеристики",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/TabFlow.tab[Черты]",
+   "area": "window:CreationWindow",
+   "label": "Черты",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/balance/Row.button_widgets.damage_to_balance",
+   "area": "window:CreationWindow",
+   "label": "Урон по балансу",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/balance/Row.button_widgets.restore_energy",
+   "area": "window:CreationWindow",
+   "label": "Энергия до максимума (БП)",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/balance/Row.tube",
+   "area": "window:CreationWindow",
+   "label": "колба",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/balance/Row.value",
+   "area": "window:CreationWindow",
+   "label": "N / N",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/comfort/Row.button_widgets.minus",
+   "area": "window:CreationWindow",
+   "label": "−1",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/comfort/Row.button_widgets.plus",
+   "area": "window:CreationWindow",
+   "label": "+1",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/comfort/Row.tube",
+   "area": "window:CreationWindow",
+   "label": "колба",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/hp/Row.button_widgets.heal",
+   "area": "window:CreationWindow",
+   "label": "Лечить",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/hp/Row.button_widgets.take_damage",
+   "area": "window:CreationWindow",
+   "label": "Получить урон",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/hp/Row.custom.*",
+   "area": "window:CreationWindow",
+   "label": "quick",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/hp/Row.tube",
+   "area": "window:CreationWindow",
+   "label": "колба",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/hp/Row.value",
+   "area": "window:CreationWindow",
+   "label": "N / N",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/mana/Row.button_widgets.minus",
+   "area": "window:CreationWindow",
+   "label": "−1",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/mana/Row.button_widgets.overload_minus",
+   "area": "window:CreationWindow",
+   "label": "перегрузка −",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/mana/Row.button_widgets.overload_plus",
+   "area": "window:CreationWindow",
+   "label": "перегрузка +",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/mana/Row.button_widgets.plus",
+   "area": "window:CreationWindow",
+   "label": "+1",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/mana/Row.hint_button",
+   "area": "window:CreationWindow",
+   "label": "Понятно!",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/mana/Row.hint_text",
+   "area": "window:CreationWindow",
+   "label": "Нет источников — режим редактора: щёлкните, чтобы добавить",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/mana/Row.tube",
+   "area": "window:CreationWindow",
+   "label": "колба",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/mana/Row.value",
+   "area": "window:CreationWindow",
+   "label": "N / N",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/spirit/Row.button_widgets.minus",
+   "area": "window:CreationWindow",
+   "label": "−1",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/spirit/Row.button_widgets.plus",
+   "area": "window:CreationWindow",
+   "label": "+1",
+   "kind": "button",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/spirit/Row.tube",
+   "area": "window:CreationWindow",
+   "label": "колба",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/spirit/Row.value",
+   "area": "window:CreationWindow",
+   "label": "N / N",
+   "kind": "click",
+   "owner": "Row",
+   "file": "wp/ui/resource_row.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
    "id": "window:DamageWindow/DamageWindow.amount",
@@ -13393,6 +14761,66 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:StartDialog/StartDialog.copy_button",
+   "area": "window:StartDialog",
+   "label": "Копия",
+   "kind": "button",
+   "owner": "StartDialog",
+   "file": "wp/ui/creation_drafts_view.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:StartDialog/StartDialog.delete_button",
+   "area": "window:StartDialog",
+   "label": "Удалить",
+   "kind": "button",
+   "owner": "StartDialog",
+   "file": "wp/ui/creation_drafts_view.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:StartDialog/StartDialog.go_button",
+   "area": "window:StartDialog",
+   "label": "Продолжить",
+   "kind": "button",
+   "owner": "StartDialog",
+   "file": "wp/ui/creation_drafts_view.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:StartDialog/StartDialog.list",
+   "area": "window:StartDialog",
+   "label": "",
+   "kind": "table",
+   "owner": "StartDialog",
+   "file": "wp/ui/creation_drafts_view.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:StartDialog/StartDialog.new_button",
+   "area": "window:StartDialog",
+   "label": "Новый",
+   "kind": "button",
+   "owner": "StartDialog",
+   "file": "wp/ui/creation_drafts_view.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:StatusAddDialog/EffectRow.btype",
    "area": "window:StatusAddDialog",
    "label": "без типа / алхимический / доспех",
@@ -14113,6 +15541,30 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:choice_box:creation_create/back",
+   "area": "window:choice_box:creation_create",
+   "label": "Вернуться",
+   "kind": "button",
+   "owner": "MainWindow",
+   "file": "wp/ui/window.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:choice_box:creation_create/create",
+   "area": "window:choice_box:creation_create",
+   "label": "Создать",
+   "kind": "button",
+   "owner": "MainWindow",
+   "file": "wp/ui/window.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:choice_box:negative_ask/dying",
    "area": "window:choice_box:negative_ask",
    "label": "При смерти",
@@ -14215,7 +15667,9 @@
   {
    "id": "add_drive",
    "files": [
-    "wp/ui/tab_pages.py"
+    "wp/ui/creation_history.py",
+    "wp/ui/tab_pages.py",
+    "wp/app/creation.py"
    ],
    "frequency": "rare",
    "target": "more",
@@ -14269,7 +15723,8 @@
   {
    "id": "add_note",
    "files": [
-    "wp/ui/tab_narrative.py"
+    "wp/ui/tab_narrative.py",
+    "wp/app/creation.py"
    ],
    "frequency": "rare",
    "target": "more",
@@ -14288,7 +15743,8 @@
    "id": "add_own_item",
    "files": [
     "wp/ui/quick_item.py",
-    "wp/ui/tab_base.py"
+    "wp/ui/tab_base.py",
+    "wp/app/creation_session.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -14396,6 +15852,8 @@
   {
    "id": "buy_ability",
    "files": [
+    "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14405,6 +15863,7 @@
   {
    "id": "buy_armor_grade",
    "files": [
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14414,6 +15873,7 @@
   {
    "id": "buy_attention_course",
    "files": [
+    "wp/app/creation_offers.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14423,6 +15883,8 @@
   {
    "id": "buy_base_slot",
    "files": [
+    "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14432,6 +15894,8 @@
   {
    "id": "buy_combat_basics",
    "files": [
+    "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14441,6 +15905,8 @@
   {
    "id": "buy_hp",
    "files": [
+    "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14452,6 +15918,8 @@
    "files": [
     "wp/ui/tab_gear.py",
     "wp/ui/tab_training.py",
+    "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py",
     "wp/app/gear_data.py"
    ],
    "frequency": "rare",
@@ -14461,6 +15929,9 @@
   {
    "id": "buy_language",
    "files": [
+    "wp/ui/creation_add.py",
+    "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14470,6 +15941,7 @@
   {
    "id": "buy_maneuver",
    "files": [
+    "wp/app/creation_offers.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14479,6 +15951,7 @@
   {
    "id": "buy_professionalism",
    "files": [
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14488,6 +15961,8 @@
   {
    "id": "buy_reaction",
    "files": [
+    "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14497,6 +15972,8 @@
   {
    "id": "buy_seed",
    "files": [
+    "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14506,6 +15983,7 @@
   {
    "id": "buy_shield_grade",
    "files": [
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14516,6 +15994,7 @@
    "id": "buy_skill_rank",
    "files": [
     "wp/ui/tab_pages2.py",
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14526,6 +16005,7 @@
    "id": "buy_spell_upgrade",
    "files": [
     "wp/ui/tab_spells.py",
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14544,6 +16024,8 @@
   {
    "id": "buy_weapon_grade",
    "files": [
+    "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py",
     "wp/app/mastery_data.py",
     "wp/app/data/purchases.json"
    ],
@@ -14566,7 +16048,15 @@
   {
    "id": "catalog_add",
    "files": [
-    "wp/ui/share_ui.py"
+    "wp/ui/creation_pick.py",
+    "wp/ui/creation_things.py",
+    "wp/ui/share_ui.py",
+    "wp/app/creation.py",
+    "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py",
+    "wp/app/creation_session.py",
+    "wp/app/creation_things.py",
+    "wp/app/creation_view.py"
    ],
    "frequency": "rare",
    "target": "more",
@@ -14574,7 +16064,14 @@
   },
   {
    "id": "catalog_buy",
-   "files": [],
+   "files": [
+    "wp/ui/creation_pick.py",
+    "wp/ui/creation_things.py",
+    "wp/app/creation.py",
+    "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py",
+    "wp/app/creation_session.py"
+   ],
    "frequency": "rare",
    "target": "more",
    "note": "Каталог"
@@ -14720,6 +16217,7 @@
    "id": "edit_ability",
    "files": [
     "wp/ui/tab_abilities.py",
+    "wp/app/creation.py",
     "wp/app/forms.py",
     "wp/ui/data/demo.json"
    ],
@@ -14802,6 +16300,7 @@
    "id": "edit_sheet",
    "files": [
     "wp/ui/tab_pages.py",
+    "wp/app/creation.py",
     "wp/app/forms.py"
    ],
    "frequency": "editor",
@@ -14866,7 +16365,9 @@
   {
    "id": "equip_hands",
    "files": [
-    "wp/ui/run_action.py"
+    "wp/ui/run_action.py",
+    "wp/app/creation_session.py",
+    "wp/app/creation_things.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -14875,7 +16376,9 @@
   {
    "id": "equip_item",
    "files": [
-    "wp/ui/run_action.py"
+    "wp/ui/run_action.py",
+    "wp/app/creation_session.py",
+    "wp/app/creation_things.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -14952,6 +16455,8 @@
   {
    "id": "learn_spell",
    "files": [
+    "wp/ui/creation_add.py",
+    "wp/app/creation_offers.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -14972,7 +16477,8 @@
   {
    "id": "long_rest",
    "files": [
-    "wp/ui/rest_dialog.py"
+    "wp/ui/rest_dialog.py",
+    "wp/app/creation.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -14988,11 +16494,21 @@
   {
    "id": "make_language_native",
    "files": [
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
    "target": "more",
    "note": "Тренировка и внимание"
+  },
+  {
+   "id": "mark_created",
+   "files": [
+    "wp/ui/creation_finish.py"
+   ],
+   "frequency": "setup",
+   "target": "menu",
+   "note": "Кнопка «Создать» окна создания персонажа"
   },
   {
    "id": "move_counter",
@@ -15005,7 +16521,9 @@
   },
   {
    "id": "move_hand_item",
-   "files": [],
+   "files": [
+    "wp/app/creation_session.py"
+   ],
    "frequency": "combat",
    "target": "tabs",
    "note": "Можно положить в ячейку"
@@ -15013,7 +16531,9 @@
   {
    "id": "move_item",
    "files": [
-    "wp/ui/tab_gear.py"
+    "wp/ui/tab_gear.py",
+    "wp/app/creation_session.py",
+    "wp/app/creation_things.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -15021,14 +16541,22 @@
   },
   {
    "id": "pack_add",
-   "files": [],
+   "files": [
+    "wp/app/creation.py",
+    "wp/app/creation_rows.py",
+    "wp/app/creation_view.py"
+   ],
    "frequency": "rare",
    "target": "more",
    "note": "Каталог"
   },
   {
    "id": "pack_buy",
-   "files": [],
+   "files": [
+    "wp/app/creation.py",
+    "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py"
+   ],
    "frequency": "rare",
    "target": "more",
    "note": "Каталог"
@@ -15054,6 +16582,7 @@
   {
    "id": "promote_skill",
    "files": [
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -15376,7 +16905,9 @@
   {
    "id": "set_ability_choice",
    "files": [
-    "wp/ui/dialogs.py"
+    "wp/ui/creation_pick.py",
+    "wp/ui/dialogs.py",
+    "wp/app/creation_session.py"
    ],
    "frequency": "setup",
    "target": "tabs",
@@ -15430,6 +16961,7 @@
     "wp/ui/files_ui.py",
     "wp/ui/selftest.py",
     "wp/app/characters.py",
+    "wp/app/creation.py",
     "wp/app/data/forms.json"
    ],
    "frequency": "rare",
@@ -15451,6 +16983,7 @@
   {
    "id": "set_class",
    "files": [
+    "wp/app/creation.py",
     "wp/ui/data/demo.json"
    ],
    "frequency": "setup",
@@ -15469,6 +17002,7 @@
   {
    "id": "set_class_numbers",
    "files": [
+    "wp/app/creation.py",
     "wp/app/forms.py",
     "wp/ui/data/demo.json"
    ],
@@ -15542,7 +17076,9 @@
   {
    "id": "set_food",
    "files": [
-    "wp/ui/item_dialogs.py"
+    "wp/ui/item_dialogs.py",
+    "wp/app/creation.py",
+    "wp/app/creation_session.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -15560,7 +17096,9 @@
   {
    "id": "set_held_by",
    "files": [
-    "wp/ui/tab_pages2.py"
+    "wp/ui/creation_pick.py",
+    "wp/ui/tab_pages2.py",
+    "wp/app/creation_session.py"
    ],
    "frequency": "setup",
    "target": "tabs",
@@ -15654,7 +17192,8 @@
   {
    "id": "set_mastery_pick",
    "files": [
-    "wp/ui/mastery_panel.py"
+    "wp/ui/mastery_panel.py",
+    "wp/app/creation_session.py"
    ],
    "frequency": "rare",
    "target": "more",
@@ -15663,7 +17202,9 @@
   {
    "id": "set_money",
    "files": [
-    "wp/ui/item_dialogs.py"
+    "wp/ui/item_dialogs.py",
+    "wp/app/creation.py",
+    "wp/app/creation_session.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -15692,7 +17233,8 @@
   {
    "id": "set_own_class",
    "files": [
-    "wp/ui/tab_class.py"
+    "wp/ui/tab_class.py",
+    "wp/app/creation.py"
    ],
    "frequency": "setup",
    "target": "tabs",
@@ -15708,7 +17250,8 @@
   {
    "id": "set_race_name",
    "files": [
-    "wp/ui/tab_race.py"
+    "wp/ui/tab_race.py",
+    "wp/app/creation.py"
    ],
    "frequency": "setup",
    "target": "tabs",
@@ -15849,6 +17392,7 @@
   {
    "id": "set_weapon_use",
    "files": [
+    "wp/app/creation_session.py",
     "wp/app/forms.py"
    ],
    "frequency": "rare",
@@ -15990,6 +17534,7 @@
   {
    "id": "sprout_seed",
    "files": [
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -16062,7 +17607,9 @@
   {
    "id": "unequip_hands",
    "files": [
-    "wp/ui/run_action.py"
+    "wp/ui/run_action.py",
+    "wp/app/creation_session.py",
+    "wp/app/creation_things.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -16071,7 +17618,9 @@
   {
    "id": "unequip_item",
    "files": [
-    "wp/ui/run_action.py"
+    "wp/ui/run_action.py",
+    "wp/app/creation_session.py",
+    "wp/app/creation_things.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -16136,6 +17685,7 @@
   "window:CircleDialog",
   "window:ClassMagicDialog",
   "window:CounterDialog",
+  "window:CreationWindow",
   "window:DamageWindow",
   "window:DesignDialog",
   "window:DurabilityDialog",
@@ -16193,6 +17743,7 @@
   "window:SizeDialog",
   "window:SourcesDialog",
   "window:StanceForm",
+  "window:StartDialog",
   "window:StatusAddDialog",
   "window:ThemeEditor",
   "window:ViewDialog:catalog:*"
