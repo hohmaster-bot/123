@@ -38,7 +38,7 @@ ACTIONS_COL = 1                        # the row buttons right after the name (a
 class SpellsPage(Page):
     TAB = "spells"
     COLS = ("name", "actions", "circle", "school", "cost", "damage", "upgrades")
-    ACTIONS = ("cast", "cantrip", "edit_spell", "upgrades", "buy", "add", "to_self", "copy")
+    ACTIONS = ("cast", "cast_as", "cantrip", "edit_spell", "upgrades", "buy", "add", "to_self", "copy")
     NEEDS_ROW = False
     REMOVABLE = True
     EDITABLE = True
@@ -241,6 +241,13 @@ class SpellsPage(Page):
         rid = row[0] if row is not None else ""
         if key == "cast":
             return self.cast(rid) if rid else None
+        if key == "cast_as":               # package 83 B2: cast for another number of actions, this once
+            win = self.block.win
+            if not rid or win is None:
+                return None
+            n = win.ask_int(self._tr("tabs_page.spells.cast_as"), self._tr("tabs_page.spells.cast_as_ask"),
+                            sd.cast_actions(self.session, rid))
+            return None if n is None else self.cast(rid, actions=n)
         if key == "cantrip":
             return self.cast(rid if rid and int(row[ROW_CIRCLE]) == 0 else "", circle=0)
         if key == "metamagic":
@@ -344,9 +351,10 @@ class SpellsPage(Page):
             menu.popup(QCursor.pos())
         return menu
 
-    def cast(self, spid="", circle=0, metamagic="", up=None):
+    def cast(self, spid="", circle=0, metamagic="", up=None, actions=None):
         """Cast through the core (run_action.cast: one command, the numbers, the warnings, the buffs of the spell)."""
-        self.last, r = act.cast(self.block.win, self.session, self._tr, self.run, spid, circle, metamagic, up)
+        self.last, r = act.cast(self.block.win, self.session, self._tr, self.run, spid, circle, metamagic, up,
+                              actions=actions)
         return r
 
 

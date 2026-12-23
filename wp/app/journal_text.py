@@ -193,6 +193,10 @@ def _tails(entry, lang, ch=None):
         from wp.app import change_text
         out += i18n.t("journal.tail.changes", lang, list=change_text.done(
             lambda key, **p: i18n.t(key, lang, **p), res, ch))
+    if res.get("actions"):             # package 83 B: the actions the press spent
+        out += i18n.t("journal.tail.actions", lang, n=res["actions"])
+        if "actions_had" in res:
+            out += i18n.t("journal.tail.actions_short", lang, need=res["actions"], had=res["actions_had"])
     if res.get("deleted"):             # package 69: "delete when it runs out"
         out += i18n.t("journal.tail.deleted", lang, names=", ".join(str(x) for x in res["deleted"]))
     return out

@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3629)
+## Лишние ключи (нигде не нужны) (3632)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1961,6 +1961,8 @@
 - `journal.no`
 - `journal.note`
 - `journal.redo`
+- `journal.tail.actions`
+- `journal.tail.actions_short`
 - `journal.tail.changes`
 - `journal.tail.deleted`
 - `journal.tail.negative`
@@ -3616,6 +3618,7 @@
 - `trigger.fight_comfort`
 - `trigger.handled`
 - `trigger.source`
+- `warning.actions_short`
 - `warning.below_level`
 - `warning.block_outside_window`
 - `warning.block_under_minimum`

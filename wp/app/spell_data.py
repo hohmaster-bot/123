@@ -194,3 +194,14 @@ def status_rows(session, rec):
                 n = None
         out.append((i, row.name, row.kind, n, row.rounds, row.escape_dc, row.text))
     return tuple(out)
+
+
+def cast_actions(session, spid):
+    """Package 83 B2: what a cast of this spell spends as it is (its number, else its casting time)."""
+    from wp.core import magic as mg
+    from wp.model import press
+    from wp.rules_data import rules as rd
+    sp = next((x for x in session.character.spells if x.spid == spid), None)
+    with rd.using(session.character):
+        return press.of(sp, int(mg.STANDARD_ACTION))
+

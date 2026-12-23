@@ -11,9 +11,10 @@ statuses of the spell on the character. set_picture(win, sid, name): the picture
 """
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget,
+from PySide6.QtWidgets import (QSpinBox, QCheckBox, QComboBox, QDialog, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QListWidget,
                                QListWidgetItem, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget)
 
+from wp.app import spell_data as sd
 from wp.app import effect_editor as ee
 from wp.app import effect_targets as etg
 from wp.app import spell_self
@@ -34,6 +35,9 @@ PICTURE = "status"                     # image_for "status:<sid>"
 TEXT_LINES = 3
 BOOK_PX = 18                           # the picture on the button "Cast"
 VALUE_AIR = 24                         # px round the words of the number field
+
+
+ACTIONS_MAX = 100                      # the spin box range (UI, not a rule)
 
 
 def book_icon(color, size):
@@ -141,6 +145,11 @@ class StatusAddDialog(SizedDialog, QDialog):
         self.spell = None                  # the spell the chosen status comes from (status_add.spell_of)
         self.cancel = QPushButton(tr("form.cancel"))
         self.cancel.clicked.connect(self.reject)
+        self.actions_label = QLabel(tr("status_add.actions"))     # package 83 B2: once, for this cast
+        self.actions = QSpinBox()
+        self.actions.setRange(0, ACTIONS_MAX)
+        bar.addWidget(self.actions_label)
+        bar.addWidget(self.actions)
         bar.addWidget(self.cast)
         bar.addWidget(self.ok)
         bar.addWidget(self.cancel)
@@ -189,6 +198,10 @@ class StatusAddDialog(SizedDialog, QDialog):
         tr = self.tr
         self.spell = sa.spell_of(self.session, row[0]) if row else None
         self.cast.setVisible(self.spell is not None)
+        for w in (self.actions_label, self.actions):
+            w.setVisible(self.spell is not None)
+        if self.spell is not None:
+            self.actions.setValue(sd.cast_actions(self.session, self.spell["spid"]))
         self.ok.setText(tr("status_add.only_effect" if self.spell else "status_end.start"))
         self.ok.setToolTip(tr("status_add.only_effect_tip") if self.spell else "")
         if self.spell is not None:
@@ -343,7 +356,7 @@ class StatusAddDialog(SizedDialog, QDialog):
             return False
         _o, r = act.cast(self.win, self.session, self.tr, self._run, self.spell["spid"], self.spell["circle"],
                          rows=self.spell["on_self"], how={"self_" + k: v for k, v in how.items()},
-                         name=self.spell["name"])
+                         name=self.spell["name"], actions=self.actions.value())
         if r is None or not r.ok:
             return False
         self.accept()

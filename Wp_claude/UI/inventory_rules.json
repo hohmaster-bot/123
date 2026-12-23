@@ -139,6 +139,7 @@
   ["^tab:feats/.*(link|holder)$", "setup", "tabs", "", ""],
   ["^tab:skills/.*buttons\\.rank_up$", "editor", "editor", "", "Только в режиме редактора; покупка на вкладке «Тренировка»"],
   ["^tab:skills/", "combat", "tabs", "", "Навык иногда нужен в бою (раздел 1)"],
+  ["^tab:spells/.*buttons\\.cast_as$", "rare", "tabs", "", "Произнести за другое число действий (только этот раз)"],
   ["^tab:spells/.*(\\[Произнести\\]|cast|cantrip)$", "combat", "tabs", "cast", "Особая атака; можно положить в ячейку"],
   ["^tab:spells/.*\\[(Метамагия|Статусы)\\]$", "combat", "tabs", "", ""],
   ["^tab:spells/.*buttons\\.buy$", "rare", "tabs", "spell_buy", "Видна при «Все (каталог)»"],

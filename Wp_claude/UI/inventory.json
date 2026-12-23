@@ -2833,6 +2833,18 @@
    "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
+   "id": "lite:window/SpellsPage.buttons.cast_as",
+   "area": "lite:window",
+   "label": "Произнести за…",
+   "kind": "button",
+   "owner": "SpellsPage",
+   "file": "wp/ui/tab_spells.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
    "id": "lite:window/SpellsPage.buttons.copy",
    "area": "lite:window",
    "label": "Копировать описание",
@@ -5077,6 +5089,18 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/tab_spells.py:act:ask_int",
+   "area": "question",
+   "label": "Произнести за…",
+   "kind": "ask_int",
+   "owner": "act",
+   "file": "wp/ui/tab_spells.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/window.py:ask_typed:ask_int",
    "area": "question",
    "label": "Вопрос",
@@ -5487,7 +5511,7 @@
   {
    "id": "tab:class/ClassPage.table",
    "area": "tab:class",
-   "label": "Имя, Вид, Кол-во / заряды",
+   "label": "Имя, Уровень, Источник, Вид, Кол-во / заряды",
    "kind": "table",
    "owner": "ClassPage",
    "file": "wp/ui/tab_class.py",
@@ -7295,6 +7319,18 @@
    "target": "tabs",
    "duplicate": "cast",
    "note": "Особая атака; можно положить в ячейку"
+  },
+  {
+   "id": "tab:spells/SpellsPage.buttons.cast_as",
+   "area": "tab:spells",
+   "label": "Произнести за…",
+   "kind": "button",
+   "owner": "SpellsPage",
+   "file": "wp/ui/tab_spells.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Произнести за другое число действий (только этот раз)"
   },
   {
    "id": "tab:spells/SpellsPage.buttons.copy",
@@ -11970,7 +12006,7 @@
    "label": "OK",
    "kind": "button",
    "owner": "OwnAbilityDialog",
-   "file": "wp/ui/tab_class.py",
+   "file": "wp/ui/own_ability_dialog.py",
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
@@ -11982,103 +12018,19 @@
    "label": "Отмена",
    "kind": "button",
    "owner": "OwnAbilityDialog",
-   "file": "wp/ui/tab_class.py",
+   "file": "wp/ui/own_ability_dialog.py",
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
    "note": "Вкладка «Класс»"
   },
   {
-   "id": "window:OwnAbilityDialog/OwnAbilityDialog.charges",
+   "id": "window:OwnAbilityDialog/OwnAbilityDialog.level",
    "area": "window:OwnAbilityDialog",
-   "label": "Заряды",
+   "label": "С какого уровня",
    "kind": "number",
    "owner": "OwnAbilityDialog",
-   "file": "wp/ui/tab_class.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Вкладка «Класс»"
-  },
-  {
-   "id": "window:OwnAbilityDialog/OwnAbilityDialog.meta_circles",
-   "area": "window:OwnAbilityDialog",
-   "label": "Метамагия: +кругов (N = не метамагия)",
-   "kind": "number",
-   "owner": "OwnAbilityDialog",
-   "file": "wp/ui/tab_class.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Вкладка «Класс»"
-  },
-  {
-   "id": "window:OwnAbilityDialog/OwnAbilityDialog.meta_effect",
-   "area": "window:OwnAbilityDialog",
-   "label": "Метамагия: эффект",
-   "kind": "text",
-   "owner": "OwnAbilityDialog",
-   "file": "wp/ui/tab_class.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Вкладка «Класс»"
-  },
-  {
-   "id": "window:OwnAbilityDialog/OwnAbilityDialog.meta_pct",
-   "area": "window:OwnAbilityDialog",
-   "label": "Метамагия: урон, % (N = без изменения)",
-   "kind": "number",
-   "owner": "OwnAbilityDialog",
-   "file": "wp/ui/tab_class.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Вкладка «Класс»"
-  },
-  {
-   "id": "window:OwnAbilityDialog/OwnAbilityDialog.mode",
-   "area": "window:OwnAbilityDialog",
-   "label": "Вид",
-   "kind": "list",
-   "owner": "OwnAbilityDialog",
-   "file": "wp/ui/tab_class.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Вкладка «Класс»"
-  },
-  {
-   "id": "window:OwnAbilityDialog/OwnAbilityDialog.number_formula",
-   "area": "window:OwnAbilityDialog",
-   "label": "Число в подсказке: формула",
-   "kind": "text",
-   "owner": "OwnAbilityDialog",
-   "file": "wp/ui/tab_class.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Вкладка «Класс»"
-  },
-  {
-   "id": "window:OwnAbilityDialog/OwnAbilityDialog.number_name",
-   "area": "window:OwnAbilityDialog",
-   "label": "Число в подсказке: имя",
-   "kind": "text",
-   "owner": "OwnAbilityDialog",
-   "file": "wp/ui/tab_class.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Вкладка «Класс»"
-  },
-  {
-   "id": "window:OwnAbilityDialog/OwnAbilityDialog.recharge",
-   "area": "window:OwnAbilityDialog",
-   "label": "Восстановление",
-   "kind": "list",
-   "owner": "OwnAbilityDialog",
-   "file": "wp/ui/tab_class.py",
+   "file": "wp/ui/own_ability_dialog.py",
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
@@ -12090,7 +12042,7 @@
    "label": "Описание",
    "kind": "text",
    "owner": "OwnAbilityDialog",
-   "file": "wp/ui/tab_class.py",
+   "file": "wp/ui/own_ability_dialog.py",
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
@@ -12102,7 +12054,19 @@
    "label": "Название",
    "kind": "text",
    "owner": "OwnAbilityDialog",
-   "file": "wp/ui/tab_class.py",
+   "file": "wp/ui/own_ability_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вкладка «Класс»"
+  },
+  {
+   "id": "window:OwnAbilityDialog/Section.button",
+   "area": "window:OwnAbilityDialog",
+   "label": "Ещё",
+   "kind": "button",
+   "owner": "Section",
+   "file": "wp/ui/create_boxes.py",
    "frequency": "setup",
    "target": "tabs",
    "duplicate": "",
@@ -14151,7 +14115,7 @@
   {
    "id": "window:QuickChooser/QuickChooser.kinds.maneuver",
    "area": "window:QuickChooser",
-   "label": "Манёвры",
+   "label": "Приёмы",
    "kind": "button",
    "owner": "QuickChooser",
    "file": "wp/ui/quick_chooser.py",
@@ -15733,7 +15697,9 @@
   {
    "id": "add_own_ability",
    "files": [
-    "wp/ui/tab_class.py"
+    "wp/ui/creation_abilities.py",
+    "wp/ui/tab_class.py",
+    "wp/app/creation_rows.py"
    ],
    "frequency": "setup",
    "target": "tabs",
@@ -15852,6 +15818,7 @@
   {
    "id": "buy_ability",
    "files": [
+    "wp/ui/selftest.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -16477,6 +16444,7 @@
   {
    "id": "long_rest",
    "files": [
+    "wp/ui/own_ability_dialog.py",
     "wp/ui/rest_dialog.py",
     "wp/app/creation.py"
    ],
@@ -16504,7 +16472,7 @@
   {
    "id": "mark_created",
    "files": [
-    "wp/ui/creation_finish.py"
+    "wp/app/creation.py"
    ],
    "frequency": "setup",
    "target": "menu",

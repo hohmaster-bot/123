@@ -31,6 +31,7 @@ class Maneuver:
     damage: int = 0
     effects: Tuple[Effect, ...] = ()   # typed effects on this maneuver's attack only
     cost_actions: int = 0
+    actions: Optional[int] = None      # package 83 B2: the actions of a press; None = usual (model/press.py), 0 = none
     cost_balance: int = 0
     cost_spirit: int = 0
     cost_reactions: int = 0            # record + availability check (package 22 A2)

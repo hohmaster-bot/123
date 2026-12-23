@@ -94,6 +94,7 @@
   {"id": "magic.circle_mana", "value": [0, 1, 3, 5, 7, 9, 11, 13, 15, 17], "type": "list", "group": "magic", "unit": "mana", "description": "mana cost by circle 0..9", "label": "rules.magic.circle_mana", "min": 0, "max": 1000000, "item_type": "int"},
   {"id": "magic.concentration_base", "value": 10, "type": "int", "group": "magic", "unit": "DC", "description": "concentration DC = base + per_ot * OT", "label": "rules.magic.concentration_base", "min": 0, "max": 1000000},
   {"id": "magic.concentration_per_ot", "value": 2, "type": "int", "group": "magic", "unit": "DC", "description": "concentration DC per OT gained", "label": "rules.magic.concentration_per_ot", "min": 0, "max": 1000000},
+  {"id": "actions.attack", "value": 1, "type": "int", "group": "magic", "unit": "actions", "description": "an attack of the round: the actions a press spends (package 83 B)", "label": "rules.actions.attack", "min": 0, "max": 1000000},
   {"id": "actions.standard", "value": 2, "type": "int", "group": "magic", "unit": "actions", "description": "a standard action (shift 1, move 1, full-round 3)", "label": "rules.actions.standard", "min": 0, "max": 1000000},
   {"id": "magic.metamagic_mana_per_circle", "value": 2, "type": "int", "group": "magic", "unit": "mana", "description": "metamagic: each +1 circle raises the spell mana cost by this (RULES/spells.md Metamagic, package 54)", "label": "rules.magic.metamagic_mana_per_circle", "min": 0, "max": 1000000},
   {"id": "magic.slot_overload_mult", "value": 2, "type": "int", "group": "magic", "unit": "", "description": "slot casters and cantrips: overload = this * actions", "label": "rules.magic.slot_overload_mult", "min": 0, "max": 1000000},
@@ -298,7 +299,8 @@
     "wp/ui/status_add.py": {
      "TEXT_LINES": "the lines of the text field (UI, not a rule; package 72)",
      "BOOK_PX": "px, the picture on a button (UI, not a rule; package 75)",
-     "VALUE_AIR": "px round the words of the number field (UI, not a rule; package 72)"
+     "VALUE_AIR": "px round the words of the number field (UI, not a rule; package 72)",
+     "ACTIONS_MAX": "the spin box range of the actions of one cast (UI, not a rule; package 83)"
     },
     "wp/app/status_add.py": {
      "LIMIT": "the rows of one page of the dialog (UI, not a rule; package 72)"

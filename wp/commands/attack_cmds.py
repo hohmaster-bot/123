@@ -7,8 +7,10 @@ chosen group + grip + stat; up to 2 primary records.
 from dataclasses import replace
 
 from wp.catalog.weapons_catalog import CONTACT, UNARMED_COMBAT
+from wp.commands.action_cmds import pay_press
 from wp.commands.base import CommandError, command, commit
 from wp.commands.item_cmds import check_wearable
+from wp.model import press
 from wp.model import attack_view as av
 from wp.model import derived_view as dv
 from wp.model import hands as hd
@@ -211,8 +213,10 @@ def use_attack(ch, rid=""):
     if record.cost_reactions:          # an attack of opportunity / readied attack record (package 22 A2)
         from wp.commands import reaction_cmds
         ch = reaction_cmds.spend(ch, record.cost_reactions)
+    ch, info = pay_press(ch, press.of(record, press.attack(ch)),           # package 83 B
+                         {"iterative": pen, "count": ch.iterative_count + 1})
     return commit(replace(ch, iterative_count=ch.iterative_count + 1), "use_attack",
-                  "attack %s, iterative %d" % (rid, pen), {"iterative": pen, "count": ch.iterative_count + 1})
+                  "attack %s, iterative %d" % (rid, pen), info)
 
 
 @command
@@ -227,8 +231,9 @@ def use_maneuver(ch, mid=""):
     if not mv.counts_attack(m) or not mv.view_one(ch, m).weapons:
         raise CommandError("maneuver %s is not an attack that can be made now" % mid, "maneuver_no_attack", values=(m.name,))
     pen = itv.penalty(ch)
+    ch, info = pay_press(ch, press.of(m, press.attack(ch)), {"iterative": pen, "count": ch.iterative_count + 1})
     return commit(replace(ch, iterative_count=ch.iterative_count + 1), "use_maneuver",
-                  "maneuver %s, iterative %d" % (m.name, pen), {"iterative": pen, "count": ch.iterative_count + 1})
+                  "maneuver %s, iterative %d" % (m.name, pen), info)
 
 
 @command

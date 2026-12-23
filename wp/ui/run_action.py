@@ -12,7 +12,8 @@ NEWLINE = "\n"
 
 
 # ------------------------------------------------------------------ spells
-def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=None, how=None, name=""):
+def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=None, how=None, name="",
+         actions=None):
     """(the offer, the result) of a cast through the core (one command: journal, undo); the result shows the core numbers
     and the warnings. Package 54: metamagic = a metamagic feat (the raised circle and cost); not enough mana = refused.
     Package 75 (owner): the buffs of the spell start in the same command; a spell that can go to somebody else asks
@@ -21,6 +22,8 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
     params = {"spid": spid} if spid else {"circle": int(circle)}
     if metamagic:
         params.update(metamagic=metamagic, metamagic_up=up)
+    if actions is not None:            # package 83 B2: the actions of this one cast, typed by the player
+        params["actions"] = int(actions)
     name = name or o["name"] or tr("tabs_page.spells.cantrip_name")
     failed = False
     if o.get("refusal") is None:

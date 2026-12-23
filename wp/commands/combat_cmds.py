@@ -2,6 +2,7 @@
 from dataclasses import replace
 
 from wp.commands import changes
+from wp.commands.action_cmds import pay_press
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import damage as dm
 from wp.core import effects as ef
@@ -15,6 +16,7 @@ from wp.core import formula as fm
 from wp.model import formulas as fx
 from wp.model import blocks as blk
 from wp.model import pool_view as pv
+from wp.model import press
 from wp.model import restores as rst
 from wp.model import usage as us
 from wp.model import spell_view as sv
@@ -111,7 +113,7 @@ def _metamagic(ch, fid, up):
 @command
 def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, from_item=False,
                overload=None, penalty_balance=0, spid="", metamagic="", metamagic_up=None, on_self=(),
-               self_ticks=None, self_end=""):
+               self_ticks=None, self_end="", actions=None):
     """Cast: mana/slot, balance, overload (formula or typed value), concentration DC.
     mana_cost None = the circle table (magic.CIRCLE_MANA). Mage, circle 1+: the armor spell penalty
     (spell_view) is added; penalty_balance = the part of it paid with balance (the rest with mana).
@@ -127,8 +129,12 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     Package 75 (owner): on_self = the statuses that start on the caster in the SAME command (one record, one undo): an
     index = that row of the spell's status block, {"entry", "source"} = a ready status (a spell of the catalog the
     character has not learned); self_ticks / self_end = the end the player picked. The cost is paid whatever the
-    status does: a status that cannot start is a warning."""
-    other = ""                                 # package 80: what a cast spends instead of mana
+    status does: a status that cannot start is a warning.
+    Package 83 B: in combat the cast spends its actions: actions = typed for this cast only, else the number of the
+    spell, else its casting time (cast_actions)."""
+    if actions is not None and int(actions) < 0:
+        raise CommandError("actions below 0", "out_of_range", values=(actions, 0, None), min=0)
+    other, sp = "", None                       # package 80: what a cast spends instead of mana                                 # package 80: what a cast spends instead of mana
     if spid:
         sp = next((s for s in ch.spells if s.spid == spid), None)
         if sp is None:
@@ -201,6 +207,7 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
         summary += ", on self: %s" % info["on_self"]
     if warnings:
         info["warnings"] = warnings
+    new, info = pay_press(new, press.of(sp, cast_actions) if actions is None else int(actions), info)   # package 83 B
     return commit(new, "cast_spell", summary, info)
 
 

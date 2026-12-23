@@ -173,7 +173,8 @@ class AttackRecord:
     usage: Optional[Usage] = None      # charges and cooldown (package 14 B)
     iterative_step: Optional[int] = None   # own iterative step (e.g. -3); None = rules_settings (package 16 C)
     cost_reactions: int = 0            # reactions spent by use_attack (attack of opportunity...; package 22 A2)
-    cost_actions: int = 0              # shown only: the player presses spend_actions (package 26 A)
+    cost_actions: int = 0              # > 0: what a press spends instead of the usual 1 (package 83 B)
+    actions: Optional[int] = None      # package 83 B2: the actions of a press; None = usual (model/press.py), 0 = none
     kind: str = ""                     # melee / ranged / thrown; "" = the weapon card's attack_kind (package 17)
     damage_stat: Optional[str] = None  # "none" or a stat id; None = the kind's default (stat = the attack stat)
     damage_mult: Optional[float] = None   # multiplier of the damage stat; None = the kind's default / the grip
@@ -238,7 +239,8 @@ class Spell:
     cost: int = 0
     upgrades: Tuple[SpellUpgrade, ...] = ()
     damage: Tuple[SpellDamage, ...] = ()   # damage components (package 25 F)
-    cost_actions: int = 0              # shown only (package 26 A)
+    cost_actions: int = 0              # > 0: what a cast spends instead of its casting time (package 83 B)
+    actions: Optional[int] = None      # package 83 B2: the actions of a cast; None = usual, 0 = none
     classes: Tuple[str, ...] = ()      # package 42 P4: the classes of the catalog entry (text labels, no mechanics)
     text: str = ""                     # package 42 P4: the spell text (the catalog description)
     # package 53: the spell card (copied from the catalog entry, the player may change it: Edit) and an own mana cost

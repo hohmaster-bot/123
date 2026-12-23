@@ -2,9 +2,11 @@
 
 max = the constant actions.base + effects "actions_max" (spells, abilities, items, statuses; typed stacking like
 every sheet target), never below 0; current = Character.actions_current (None = full). The zero-initiative tick and
-the end of combat bring them back to max (like reactions). Nothing is spent automatically: cost_actions on attack
-records, maneuvers, quick buttons and spells is shown, the player presses spend_actions. The combat.md costs
-(shift 1, move 1, standard 2, full round 3, complete round 4) are the presets of the constant actions.cost_presets.
+the end of combat bring them back to max (like reactions). Package 83 B: in combat a press of an attack, a maneuver or
+a spell spends its actions itself (pay_press; how many: wp/model/press.py), one record with the press; short = the
+counter stops at 0 and the press says so, never refused. Out of combat nothing is spent. spend_actions / return_action
+stay for the rest. The combat.md costs (shift 1, move 1, standard 2, full round 3, complete round 4) are the presets
+of the constant actions.cost_presets.
 """
 from dataclasses import replace
 
@@ -50,6 +52,22 @@ def actions_view(ch):
     p = actions_pool(ch)
     return {"current": p.current, "max": p.max,
             "sources": (("base", int(rd.const("actions.base", ch)), ""),) + stg.entries(ch, TARGET)}
+
+
+SHORT = "actions_short"
+
+
+def pay_press(ch, n, info=None):
+    """The actions of a press (package 83 B) -> (character, info with "actions" and, when short, the warning)."""
+    info, n = dict(info or {}), int(n)
+    if n <= 0 or not ch.in_combat:
+        return ch, info
+    have = actions_current(ch)
+    info["actions"] = n
+    if have < n:
+        info["actions_had"] = have         # the journal line keeps flat numbers only
+        info["warnings"] = tuple(info.get("warnings", ())) + ((SHORT, n, have),)
+    return replace(ch, actions_current=max(0, have - n)), info
 
 
 @command
