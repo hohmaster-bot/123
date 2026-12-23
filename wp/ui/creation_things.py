@@ -31,8 +31,10 @@ class ThingsPage(cw.Page):
         text = num.pretty("%g" % value)
         return "%s %s" % (text, unit) if unit else text
 
-    def build(self, lay):
+    def build_top(self, lay):
         lay.addWidget(self.purse())
+
+    def build(self, lay):
         lay.addWidget(self.receipt())
         lay.addWidget(self.have())
         lay.addWidget(self.shop())

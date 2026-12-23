@@ -181,6 +181,8 @@ class MainWindow(QMainWindow):
     def adapt(self, keep=False):
         """Place the blocks for the size of now; a board higher than the window gets a scroll bar beside it."""
         self.adapting = False
+        if self.preview and not self.isVisible():    # package 82: measured once, when it is shown (under 1 s)
+            return None
         have = self.scroll.contentsRect().size()
         got = self.board.arrange(have.width(), have.height(), keep)
         if self.board.height() > have.height():

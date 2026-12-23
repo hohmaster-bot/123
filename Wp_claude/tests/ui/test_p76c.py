@@ -36,7 +36,7 @@ def look(s):
 
 def new(w, name, row=""):
     w.answer_text, w.answer_look = name, row
-    w.actions["new_character"].trigger()
+    w.files.new_character()      # package 82: the short way is the button "Empty character" of the creation window
     kit.settle()
 
 

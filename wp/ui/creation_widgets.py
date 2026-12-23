@@ -81,6 +81,8 @@ class Page(QWidget):
         self.win = window
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
+        self.top = QVBoxLayout()       # what stays in sight while the page scrolls (a purse)
+        outer.addLayout(self.top)
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.scroll.setFrameShape(QFrame.NoFrame)
@@ -103,6 +105,8 @@ class Page(QWidget):
         key = held.property(FOCUS) if held is not None else None
         self.body.setUpdatesEnabled(False)
         clear(self.lay)
+        clear(self.top)
+        self.build_top(self.top)
         self.build(self.lay)
         self.body.setUpdatesEnabled(True)
         QTimer.singleShot(0, lambda: self._back(at, key))
@@ -117,6 +121,9 @@ class Page(QWidget):
 
     def build(self, lay):
         raise NotImplementedError
+
+    def build_top(self, lay):
+        """The fixed head of the page, above its scroll area (nothing for most pages)."""
 
     def resized(self):
         """The width of the page changed (a page with columns arranges them again)."""

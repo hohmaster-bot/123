@@ -372,7 +372,10 @@ class Player(object):
         name = next((owners[ui_scan.key_of(m)] for m in self.win.menus.values() if a in m.actions()), "bar")
         group = key.split(".")[0] if key.split(".")[0] in ("theme", "lang", "scale", "rule") else key
         cid = "menu:%s/%s" % (name, group)
-        return self.use(cid if cid in KNOWN else "menu:bar/" + group, a.trigger)
+        done = self.use(cid if cid in KNOWN else "menu:bar/" + group, a.trigger)
+        if key == "new_character" and self.win.creation is not None:
+            self.win.creation.pages[0].empty_character()     # package 82: the short way of the creation window
+        return done
 
     def popup(self, menu, text=None, act=None, area=None):
         """An entry of a menu that opened (by its text or the entry itself)."""

@@ -217,6 +217,49 @@ def drafts_story(p):
         p.main.creation.close()
 
 
+def keyboard_story(p):
+    """Ctrl+Up / Ctrl+Down walk the steps, Enter never creates, Esc leaves the preview."""
+    win = p.open()
+    win.session.change(name="Keys")
+    settle()
+    field = win.pages[0].name_field
+    field.setFocus()
+    QTest.keyClick(field, Qt.Key_Down, Qt.ControlModifier)
+    settle()
+    assert win.step == 1, "Ctrl+Down: step %d" % win.step
+    QTest.keyClick(QAPP.focusWidget() or win, Qt.Key_Up, Qt.ControlModifier)
+    settle()
+    assert win.step == 0, "Ctrl+Up: step %d" % win.step
+    field = win.pages[0].name_field
+    field.setFocus()
+    seen = []
+    for _ in range(8):
+        QTest.keyClick(QAPP.focusWidget() or win, Qt.Key_Tab)
+        settle(2)
+        seen.append(type(QAPP.focusWidget()).__name__)
+    assert len(set(seen)) > 1, seen
+    p.main.answer_choice = win.answer_choice = "create"
+    for widget in (win.pages[0].name_field, win.create_button, win):
+        widget.setFocus()
+        QTest.keyClick(widget, Qt.Key_Return)
+        QTest.keyClick(widget, Qt.Key_Enter)
+        settle()
+    assert "Keys" not in p.session.list_characters() and win.isVisible(), "Enter created the character"
+    p.click(win.preview_button)
+    inside = QAPP.focusWidget()
+    QTest.keyClick(inside or win.preview, Qt.Key_Escape)
+    settle()
+    assert win.preview is None and win.isVisible(), "Esc did not leave the preview"
+    p.click(win.preview_button)
+    tabs = win.preview.main
+    tabs.setFocus()
+    QTest.keyClick(tabs, Qt.Key_Escape)
+    settle()
+    assert win.preview is None and win.isVisible(), "Esc on the preview window did not leave it"
+    win.session.change(name="")
+    win.close()
+
+
 def main(argv):
     shots = "--shots" in argv
     for theme in THEMES:
@@ -232,6 +275,20 @@ def main(argv):
                 if p.main.creation is not None:
                     p.main.creation.close()
     drafts_story(Player("dark", (1366, 728), shots=shots))
+    try:
+        keyboard_story(Player("dark", (1366, 728)))
+    except Exception as e:             # noqa: BLE001
+        FINDINGS.append(("keyboard", "stopped", [repr(e)]))
+    for scale in (s for s in Player().main.shell["scales"] if float(s) != 1.0):
+        for size in ((1024, 728), (1920, 1040)):
+            p = Player("dark", size, scale=float(scale))
+            p.tag = "scale%s_%d" % (scale, size[0])
+            try:
+                make_hero(p, RULES[0], "Scaled %d" % size[0])
+            except Exception as e:         # noqa: BLE001
+                FINDINGS.append((p.tag, "stopped", [repr(e)]))
+            if p.main.creation is not None:
+                p.main.creation.close()
     for line in FINDINGS:
         print(line)
     print("findings: %d, errors: %d" % (len(FINDINGS), len(ERRORS)))

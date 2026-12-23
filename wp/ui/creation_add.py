@@ -78,10 +78,9 @@ class AddView(QWidget):
         else:
             text = tr("creation.buy") if price is None else tr("creation.buy_for", n=price)
         b = cw.button(text, lambda: self.take(offer), focus="offer%d" % n, enabled=refusal is None)
-        parts = [cw.label(offer.name, "row_label", False), b]
-        if refusal is not None:
-            parts.append(cw.label(i18n.text_for(refusal, self.win.lang()), "muted", False))
-        lay.addWidget(cw.flow(*parts))
+        lay.addWidget(cw.flow(cw.label(offer.name, "row_label", False), b))
+        if refusal is not None:        # its own wrapped line: a long reason never widens the page
+            lay.addWidget(cw.label(i18n.text_for(refusal, self.win.lang()), "muted"))
         if offer.short:
             lay.addWidget(cw.label(offer.short, "muted"))
         return out

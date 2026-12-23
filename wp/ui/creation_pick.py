@@ -12,8 +12,10 @@ from wp.i18n import i18n
 from wp.model.character import ABILITIES
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
+from wp.ui.flow_layout import FlowLayout
 
 LIST_WIDTH = 210                       # px of the list at scale 1 (UI)
+CARD_WIDTH = 440                       # px: the card beside the list is not narrower at scale 1 (UI)
 NUMBER_MAX = 99                        # input limit of a typed class number (UI)
 DIE_SIZES = (4, 6, 8, 10, 12)          # the dice offered for an own class (UI; typed into hit_die)
 
@@ -21,14 +23,32 @@ DIE_SIZES = (4, 6, 8, 10, 12)          # the dice offered for an own class (UI; 
 class PickPage(cw.Page):
     """The frame of both steps: the list and the card."""
 
+    shape = None                       # was the list above the card at the last build
+
+    def scale(self):
+        return float(self.win.main.session.setting("ui_scale"))
+
+    def narrow(self):
+        """No room for the list beside the card (a small window, a large scale): it stands above the card."""
+        return 0 < self.width() < (LIST_WIDTH + CARD_WIDTH) * self.scale()
+
+    def resized(self):
+        if self.shape is not None and self.narrow() != self.shape:
+            QTimer.singleShot(0, self.refresh)
+
     def build(self, lay):
-        row = QHBoxLayout()
+        self.shape = self.narrow()
+        row = QVBoxLayout() if self.shape else QHBoxLayout()
         side = QWidget()
-        left = QVBoxLayout(side)
-        left.setContentsMargins(0, 0, 0, 0)
-        self.fill_list(left)
-        left.addStretch(1)
-        side.setFixedWidth(int(LIST_WIDTH * float(self.win.main.session.setting("ui_scale"))))
+        if self.shape:
+            left = FlowLayout(side)
+            self.fill_list(left)
+        else:
+            left = QVBoxLayout(side)
+            left.setContentsMargins(0, 0, 0, 0)
+            self.fill_list(left)
+            left.addStretch(1)
+            side.setFixedWidth(int(LIST_WIDTH * self.scale()))
         row.addWidget(side)
         card = QWidget()
         right = QVBoxLayout(card)
@@ -88,10 +108,9 @@ class PickPage(cw.Page):
         refusal = ui_data.catalog_offer(self.session, kind, entry["id"])["buy"]
         buy = cw.button(tr("creation.buy"), lambda: self.run("catalog_buy", of=of, **got), focus="buy_" + entry["id"],
                         enabled=refusal is None, kind=cp.PRIMARY)
-        parts = [buy]
+        lay.addWidget(cw.flow(buy))
         if refusal is not None:
-            parts.append(cw.label(i18n.text_for(refusal, self.win.lang()), "muted", False))
-        lay.addWidget(cw.flow(*parts))
+            lay.addWidget(cw.label(i18n.text_for(refusal, self.win.lang()), "muted"))
 
 
 class RacePage(PickPage):

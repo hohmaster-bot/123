@@ -82,7 +82,7 @@ def klementin(tag):
 def _new():
     s, w = window("new")
     w.answer_text = "Klem"
-    w.actions["new_character"].trigger()
+    w.files.new_character()      # package 82: the short way is the button "Empty character" of the creation window
     QAPP.processEvents()
     ch = s.character
     return (s.name, ch.name, sorted(sk.name for sk in ch.skills)[:0] == [], len(ch.skills),
@@ -91,7 +91,7 @@ def _new():
 
 
 # the name asked; the factory start: 3 default skills (Vospriyatie, Poisk + the unarmed weapon record)
-S.case("new-character", "Q376: Character > New character (asks the name) starts from factory.new_character()",
+S.case("new-character", "Q376: the short way of a new character (asks the name) starts from factory.new_character()",
        ("Klem", "Klem", True, 2, True, "\u041d\u043e\u0432\u044b\u0439 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436..."))(_new)
 
 

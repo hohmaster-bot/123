@@ -16,6 +16,9 @@ FOLDER = "drafts"
 FORMAT = "wipefinder.draft"
 VERSION = 1
 EXT = ".json"
+# the fields of a draft file beyond creation.new_draft, and of one of its choices (compat: only add)
+ADDED = ("app", "assigned", "file", "format", "version")
+STEP_FIELDS = ("cmd", "key", "of", "params", "section")
 OWN_KEYS = ("app", "counter", "file", "format", "version", "money", "training", "rules")
 
 

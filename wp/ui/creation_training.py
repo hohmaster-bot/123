@@ -41,7 +41,6 @@ class TrainingPage(cw.Page):
 
     def build(self, lay):
         columns, wide = self.shape = self.layout_now()
-        lay.addWidget(self.purse())
         for _hid, text in cv.hints(self.tr, self.session):
             lay.addWidget(cw.label(text, "muted"))
         receipt = rows.receipt(self.tr, self.session)
@@ -71,6 +70,9 @@ class TrainingPage(cw.Page):
             row.addLayout(column)
         lay.addLayout(row)
         lay.addStretch(1)
+
+    def build_top(self, lay):
+        lay.addWidget(self.purse())
 
     def purse(self):
         tr, ch = self.tr, self.session.character
@@ -157,7 +159,7 @@ class TrainingPage(cw.Page):
         parts = [cw.label(row.name, "row_label", False)]
         if row.value:
             parts.append(cw.label(row.value, "value", False))
-        for text in (row.mark, row.state):
+        for text in ("" if row.menu else row.mark, row.state):
             if text:
                 parts.append(cw.label(text, "muted", False))
         if row.minus is not None:
@@ -188,7 +190,8 @@ class TrainingPage(cw.Page):
         return price is None or price <= self.session.character.training
 
     def menu(self, row, key):
-        b = cw.button("\u25be", focus=key + "m", tip=self.tr("creation.more"))
+        """The mark of the row is the button of its small menu (a tier: one up or back)."""
+        b = cw.button(row.mark or "\u2026", focus=key + "m", tip=self.tr("creation.more"))
         menu = QMenu(b)
         for text, command, params in row.menu:
             action = menu.addAction(text)

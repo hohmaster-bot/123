@@ -5324,10 +5324,41 @@
    "mid"
   ]
  },
+ "draft_fields": [
+  "app",
+  "assigned",
+  "class",
+  "counter",
+  "drives",
+  "file",
+  "food",
+  "format",
+  "hp_rolls",
+  "level",
+  "money",
+  "name",
+  "notes",
+  "quirks",
+  "race",
+  "rolled",
+  "rules",
+  "scores",
+  "steps",
+  "training",
+  "version"
+ ],
+ "draft_step_fields": [
+  "cmd",
+  "key",
+  "of",
+  "params",
+  "section"
+ ],
  "formats": {
   "catalog": 1,
   "character": 1,
   "code": "WFC1:",
+  "draft": 1,
   "settings": 1
  },
  "key_actions": [

@@ -3,13 +3,24 @@ very first start. Kept drafts are offered first: continue one of them or begin a
 from wp.app import creation_drafts as dr
 
 
+def ask_dialog(win):
+    """The question about the kept drafts (tests answer it)."""
+    from wp.ui.creation_drafts_view import StartDialog
+    win.creation_ask = StartDialog(win)
+    return win.creation_ask
+
+
+def open_draft(win, draft):
+    """The window on a kept draft (None = a new one)."""
+    from wp.ui.creation_window import open_creation
+    return open_creation(win, draft)
+
+
 def _draft(win):
     """(go on, the draft to continue or None)."""
     if not dr.drafts(win.session):
         return True, None
-    from wp.ui.creation_drafts_view import StartDialog
-    ask = StartDialog(win)
-    win.creation_ask = ask             # tests answer it
+    ask = ask_dialog(win)
     if win.quiet:
         return True, None
     return (True, ask.draft) if ask.exec() else (False, None)
@@ -17,11 +28,10 @@ def _draft(win):
 
 def new_character(win):
     """The window of creation (one at a time); None when the question about drafts was closed."""
-    from wp.ui.creation_window import open_creation
     if win.creation is not None:
-        return open_creation(win)
+        return open_draft(win, None)
     go, draft = _draft(win)
-    return open_creation(win, draft) if go else None
+    return open_draft(win, draft) if go else None
 
 
 def first_start(win):

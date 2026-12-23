@@ -63,6 +63,8 @@ def _commands():
 
 def schema():
     """Everything a file of the program can hold, read from the code."""
+    from wp.app import creation as cr
+    from wp.app import creation_drafts as dr
     from wp.app import quick_cells
     from wp.catalog import store as cs
     from wp.settings import keys, lite, radial_menus
@@ -79,7 +81,11 @@ def schema():
         "settings_keys": {k: v["type"] for k, v in sorted(sch.KEYS.items())},
         "settings_file": sorted(st.TOP),
         "catalog_file": sorted(cs.TOP),
-        "formats": {"character": cio.VERSION, "catalog": cs.FORMAT, "settings": st.FORMAT, "code": cs.CODE_PREFIX},
+        "formats": {"character": cio.VERSION, "catalog": cs.FORMAT, "settings": st.FORMAT, "code": cs.CODE_PREFIX,
+                    "draft": dr.VERSION},
+        # package 82: a new file kind, the draft of a new character (<characters>/drafts/)
+        "draft_fields": sorted(set(cr.new_draft(cr.data()["default_rules"])) | set(dr.ADDED)),
+        "draft_step_fields": sorted(dr.STEP_FIELDS),
         "commands": _commands(),
         "quick_commands": sorted(quick),
         "quick_kinds": sorted(quick_cells.KINDS),
