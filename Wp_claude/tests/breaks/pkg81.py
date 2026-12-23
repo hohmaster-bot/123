@@ -5,6 +5,7 @@ PC = ("model/test_p81c.py",)
 PW = ("ui/test_p81c.py",)
 PD = ("ui/test_p81d.py",)
 PF = ("ui/test_p81f.py",)
+PE = ("ui/test_p81e.py",)
 KT, RD = "wp/app/key_table.py", "wp/app/radial_data.py"
 EF, HP, RC = "wp/core/effects.py", "wp/model/hit_parts.py", "wp/commands/reaction_cmds.py"
 AL, LT = "wp/core/ac_layers.py", "wp/app/ladder_text.py"
@@ -95,4 +96,9 @@ ENTRIES = [
          new='return name, str(build.get("release_file") or "").strip()', suites=PF, rule="F: an empty release shows only the date"),
     dict(id="p81-name-list", file="Wp_claude/tools/installer/wipefinder.iss", old="UninstallDisplayName={#FullName}",
          new="UninstallDisplayName=WipeFinder", suites=PF, rule="F: the list of installed programs shows the name"),
+    # ------------------------------------------------------------ E: Lite at its smallest scale
+    dict(id="p81-lite-font", file="wp/ui/lite_window.py", old='int(max(shell["min_font_px"], SPEC[k] * self.scale))',
+         new="int(SPEC[k] * self.scale)", suites=PE, rule="E: no text under 12 px at 80 %"),
+    dict(id="p81-lite-head", file="wp/ui/lite_window.py", old='return max(qss.load_shell()["min_target"], int(SPEC["row"] * self.scale))',
+         new='return int(SPEC["row"] * self.scale)', suites=PE, rule="E: the cross of a plate is 24 px at 80 %"),
 ]

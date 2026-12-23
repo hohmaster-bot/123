@@ -11353,6 +11353,18 @@
    "note": "Быстрый доступ: круговые меню (пакет 79)"
   },
   {
+   "id": "window:PageWindow:settings/RadialBox.buttons.add_shipped",
+   "area": "window:PageWindow:settings",
+   "label": "Добавить стандартные колёса",
+   "kind": "button",
+   "owner": "RadialBox",
+   "file": "wp/ui/radial_box.py",
+   "frequency": "setup",
+   "target": "settings.modes",
+   "duplicate": "lite",
+   "note": "Быстрый доступ: круговые меню (пакет 79)"
+  },
+  {
    "id": "window:PageWindow:settings/RadialBox.buttons.delete",
    "area": "window:PageWindow:settings",
    "label": "Удалить",
@@ -14543,6 +14555,7 @@
    "id": "cast_spell",
    "files": [
     "wp/ui/run_action.py",
+    "wp/app/radial_data.py",
     "wp/app/spell_self.py",
     "wp/app/ui_data.py"
    ],
@@ -15787,6 +15800,15 @@
    "note": ""
   },
   {
+   "id": "set_status_stacks",
+   "files": [
+    "wp/ui/status_list.py"
+   ],
+   "frequency": "combat",
+   "target": "statuses",
+   "note": ""
+  },
+  {
    "id": "set_temp_hp",
    "files": [
     "wp/ui/resources_block.py",
@@ -15831,6 +15853,15 @@
    ],
    "frequency": "rare",
    "target": "more",
+   "note": ""
+  },
+  {
+   "id": "shed_status",
+   "files": [
+    "wp/ui/status_list.py"
+   ],
+   "frequency": "combat",
+   "target": "statuses",
    "note": ""
   },
   {

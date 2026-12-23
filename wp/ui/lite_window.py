@@ -165,7 +165,9 @@ class LiteWindow(QWidget):
 
     def head(self):
         """The height of the head of a plate: the editor mode only."""
-        return int(SPEC["row"] * self.scale) if self.editing() else 0
+        if not self.editing():
+            return 0
+        return max(qss.load_shell()["min_target"], int(SPEC["row"] * self.scale))       # the cross stays 24 px at 80 %
 
     def shown(self):
         """The kinds of the plates of now: the bar and the quick access panel first, the others keep clear of them."""
@@ -229,7 +231,9 @@ class LiteWindow(QWidget):
         prof, theme = self.profile(), self.win.theme()
         self.scale = float(prof.get("scale", PERCENT)) / PERCENT
         self.colors = look.tokens(self.win, theme, scale=self.scale)
-        sizes = {k: int(SPEC[k] * self.scale) for k in ("number", "hp", "caption", "button")}
+        shell = qss.load_shell()           # 80 % does not make a 9 px text (package 81)
+        sizes = {k: int(max(shell["min_font_px"], SPEC[k] * self.scale)) for k in ("number", "hp", "caption")}
+        sizes["button"] = int(SPEC["button"] * self.scale)
         style = look.style(self.win, theme, scale=self.scale) + qss.lite_qss(
             self.colors, prof.get("opacity") or theme["overlay_opacity"], sizes)
         if style != self.styleSheet():
