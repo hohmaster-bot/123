@@ -44,6 +44,11 @@ def items(session, tr, m, lite=True, tabs=()):
     return tuple(_cell(qc.MANEUVER, r["id"], r["name"]) for r in qm.favorite_maneuvers(session))
 
 
+def missing(rows):
+    """The shipped menus the list has not (package 81)."""
+    return _menus.missing(rows)
+
+
 def known_spells(session):
     """The spells the character knows, as their menu shows them (package 81): the favourites first, then the last cast,
     then by circle."""

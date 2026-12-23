@@ -10,7 +10,7 @@ sys.path.insert(0, HERE)
 from _runner import Suite  # noqa: E402
 
 from wp import version  # noqa: E402
-from wp.app import paths, report_log  # noqa: E402
+from wp.app import about, paths, report_log  # noqa: E402
 
 S = Suite("test_p80_data")
 TMP = tempfile.mkdtemp(prefix="wp_p80d_")
@@ -116,7 +116,7 @@ def _():
     path = r.write(folder, (("screen", "1366 x 768"),))
     with open(path, encoding="utf-8") as f:
         text = f.read()
-    return (os.path.basename(path).startswith("WipeFinder-2025-12-"), "WipeFinder " + version.VERSION in text,
+    return (os.path.basename(path).startswith("WipeFinder-2025-12-"), "%s (%s)" % (about.app_name(), version.VERSION) in text,
             "Windows " in text and "screen: 1366 x 768" in text, "wp/commands/" in text, "<home>" in text,
             "Somebody" in text, "Secret Folder" in text)
 

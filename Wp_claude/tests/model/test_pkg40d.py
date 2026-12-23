@@ -48,7 +48,7 @@ def wall():
 # Wall: Con 12 (mod +1), HP 8 + 3 (Toughness) + 1 = 12, CMD 10 - 4 = 6, comfort 2 -> 0, 5 -> 3
 # removed: Con 10, HP 8, CMD 10, comfort 2 -> 1, 5 -> 4 (the general rule), Toughness gone, training 2000
 S.case("wall", "decision 5: remove Wall of Bones -> Toughness gone, CMD back to 10, comfort per fight back to the "
-       "general rule; no refund", ((12, 12, 6, (0, 3), ["toughness", "wall_of_bones"], 2000),
+       "general rule; no refund (package 81: Wall of Bones no longer cuts comfort)", ((12, 12, 6, (1, 4), ["toughness", "wall_of_bones"], 2000),
                                    (10, 8, 10, (1, 4), [], 2000)))(
     lambda: (numbers(wall()), numbers(run(wall(), "remove_taken", collection="feats", oid="wall_of_bones"))))
 

@@ -19,13 +19,13 @@ from wp.ui import components as cp
 from wp.ui import run_action as act
 from wp.ui import tab_logic as tlg
 from wp.ui.flow_layout import FlowLayout
+from wp.ui.layout_spec import SPEC
 from wp.ui.sources_dialog import open_sources
 from wp.ui.status_blocks import FOLDED, OPEN, _clear, _Scroll, manual_conditions
 
 ICON = 16                              # px at 100 %: the picture of a status
 NAME_LEAST = 120                       # px at 100 %: a longer name may be shortened to the width of the block
 AIR = 4                                # px inside a box
-STACK_BUTTON = 28                      # px at 100 %: one number of the stack row (never below 24)
 CROSS = "\u2715"
 DOWN = " \u25be"
 FILTERS_FOLD = "filters"               # the squeeze step of layout_spec.json that folds the filter row
@@ -114,8 +114,8 @@ class StatusBox(QFrame):
         holder.setObjectName("stack_row")
         lay = QHBoxLayout(holder)
         lay.setContentsMargins(AIR, AIR, AIR, AIR)
-        lay.setSpacing(AIR // 2)
-        side = max(STACK_BUTTON - AIR, int(STACK_BUTTON * self.block.scale))
+        lay.setSpacing(SPEC["sizes"]["tab_gap"])
+        side = max(SPEC["sizes"]["press"], int(SPEC["sizes"]["button"] * self.block.scale))
         now = max(1, self.it.data.stacks)
         m.stacks = []
         for n in sl.stack_numbers():

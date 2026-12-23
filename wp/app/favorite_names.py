@@ -39,3 +39,8 @@ def name(session, tr, kind, oid):
         text = _catalog_name(session, kind, oid) or (text if kind == "status" else "")
     text = text or tr("favorites.unnamed." + (kind if kind in SHEET else "feat"))
     return text + ef.mark(rec.stacks) if kind == "status" and rec is not None else text
+
+
+def status_name(s):
+    """"name xN" of a status with stacks, for the parts of wp/ui that may not read the core (D25)."""
+    return ef.shown_name(s)

@@ -67,7 +67,7 @@ def _():
 
 
 @S.case("keys", "the full window holds only two keys: the switch and the exit; Lite also fold, through, four pages (the fourth: a character with spells, package 80) and the eight cells of "
-        "the first row, the menus on F1 and F2; folded Lite gives F1-F5 back", (["Ctrl+Alt+Q", "Ctrl+Shift+W"], 4 + 4 + 8 + 2, ["Ctrl+Alt+H", "Ctrl+Alt+O", "Ctrl+Alt+Q", "Ctrl+Shift+W"], False, "F2"))
+        "the first row, the menus on F1, F2, F3 and F5 (package 81; the empty ones take no key); folded Lite gives F1-F5 back", (["Ctrl+Alt+Q", "Ctrl+Shift+W"], 4 + 4 + 8 + 4, ["Ctrl+Alt+H", "Ctrl+Alt+O", "Ctrl+Alt+Q", "Ctrl+Shift+W"], False, "F2"))
 def _():
     s, w, m = lite("keys", enter=False)
     m.sync()
@@ -124,7 +124,10 @@ def _():
     row.edit.setKeySequence(key_edit.to_qt("F7"))
     row.edit.done()
     press_key(m, "F7")
-    new, old = m.lite.now == "skills", press_key(m, "F3")
+    new = m.lite.now == "skills"
+    press_key(m, "F2")                             # the combat page again
+    press_key(m, "F3")                             # package 81: F3 is the key of the wheel "actions" too, so it stays registered
+    old = m.lite.now == "skills"                   # but it opens the skills no longer
     box.opacity.setValue(60)
     box.opacity.editingFinished.emit()
     box.window().resize(900, 900)

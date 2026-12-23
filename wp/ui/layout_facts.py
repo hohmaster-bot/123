@@ -4,7 +4,6 @@ facts(session) -> plain numbers and names read from the same views the window bl
 module is named here: a block is shown because its data is not empty (wp/ui/layout_spec.py, "show"). No Qt. Not wired
 into the window yet (only the spec and the wireframes are built)."""
 from wp.app import attack_rows, favorite_names
-from wp.core import effects as ef
 from wp.ui import params_logic as pl
 
 ABILITIES = ("str", "dex", "con", "int", "wis", "cha")       # the fixed order of the header (section 10.7)
@@ -52,7 +51,7 @@ def facts(session):
         "hint": "hint." + HINT if session.hint_visible(HINT) else "",
         "pools": tuple((name, p["current"], p["max"]) for pid, name, p, *_rest in res["pools"]
                        if res["pool_info"][pid]["where"] == "resources"),      # package 68: the place of a resource
-        "statuses": tuple((ef.shown_name(s), s.active) for s in sorted(ch.statuses, key=lambda s: not s.active)),   # on first
+        "statuses": tuple((favorite_names.status_name(s), s.active) for s in sorted(ch.statuses, key=lambda s: not s.active)),   # on first
         "favorites": tuple(favorite_names.name(session, str, *key) for key in [("status", s) for s in favs["statuses"]]
                            + [a.split(":", 1) for a in favs["abilities"]]),
         "reminders": len(rem["standing"]) + len(rem["notes"]) + len(rem["triggers"]) + len(rem["actives"]),

@@ -9,7 +9,6 @@ from PySide6.QtWidgets import (QComboBox, QFormLayout, QGridLayout, QLabel, QLis
 from wp.app import key_table as kt
 from wp.app import quick_cells as qc
 from wp.app import radial_data as rm
-from wp.settings import radial_menus as menus_of
 from wp.ui import components as cp
 from wp.ui import radial_window
 from wp.ui.flow_layout import FlowLayout
@@ -276,7 +275,7 @@ class RadialBox(QWidget):
         for key, on in (("rename", m is not None), ("delete", m is not None), ("up", at > 0),
                         ("down", 0 <= at < len(ids) - 1), ("item_add", own), ("item_remove", own and 0 <= i < n),
                         ("item_up", own and i > 0), ("item_down", own and 0 <= i < n - 1),
-                        ("add_shipped", bool(menus_of.missing(list(self.rows))))):
+                        ("add_shipped", bool(rm.missing(list(self.rows))))):
             self.buttons[key].setEnabled(on)
         for key in ITEM_BUTTONS:
             self.buttons[key].setVisible(own)

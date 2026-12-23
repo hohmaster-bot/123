@@ -199,7 +199,20 @@ Example, +1 of every type: 1-9 position, 10 size, 11 dodge, 12 insight, 13 moral
 - впритык: "атака попала, но обстоятельства не дали полноценный урон, можно как приём без вреда для атакующего"
 - попал: "атака попала"
 
-The UI is built: the defense view shows the layer of a roll.
+#### The hover [OWNER 2026-12-23]
+No field and no click. The mouse over a side in «Класс доспеха» (the sheet window and Lite) shows, after the other
+hover lines, the ranges of the ENEMY's attack roll total against THIS side, one line each, low to high, short names only:
+- roll <= AC - 10 (constant ac.vulnerability_margin): «уязвимость у врага»;
+- above it, up to base - 1: «мимо»;
+- every layer that is not zero, by its short name (уклонение, щит, доспех, парирование, природная броня, удача ...);
+- roll == AC: «ровно: решает ведущий»; above: «попал».
+AC above 20: the vulnerability line overlaps the first layers; it stays its own first line and every other range keeps
+its full length. No roll of 1 or more that low (AC 10 or less): no vulnerability line (Q532).
+A side with a second number (parry instead of armor) shows that list too, under a thin line «парирование».
+The flat-footed and touch numbers of the title line have their lists on its hover.
+Examples: AC 15 (dodge 3, shield 2): «до 5 уязвимость у врага / 6–9 мимо / 10–12 уклонение / 13–14 щит / 15 ровно /
+16 и больше попал». Dex 8, armor 4 (AC 13): «до 3 уязвимость / 4–8 мимо / 9–12 доспех / 13 ровно / 14+ попал».
+The program only shows: it never takes a roll and never puts the status on by itself.
 
 ## File: defense.md
 
@@ -208,6 +221,11 @@ The UI is built: the defense view shows the layer of a roll.
 #### Positioning [OWNER]
 - Front attack: full AC.
 - Flank (shield side): attacker may ignore shield bonus (incl. spell shields, e.g. weapon-side).
+  [OWNER 2026-12-23] A flanked character LOSES its dodge: the Dex BONUS and every dodge bonus to AC (a Dex penalty
+  stays), unless something lets it ignore that (effect cannot_be_flanked: a class, a race, a stance). This holds for
+  the FLANK mode and for the status «Фланкирован» (all AC cells; it lasts until taken off by hand or the combat ends).
+  With cannot_be_flanked the status stays, changes no number and its hover says why. The +2 of the enemies is a text.
+  Examples: Dex 14, dodge +1, armor 4: all cells 17 -> 14; Dex 8, armor 4: 13 -> 13; cannot_be_flanked: 17 -> 17.
   [OWNER, package 8] The AC calculation has a checkbox "flank drops shield" (default on). Test: shield 2, flank: 10;
   checkbox off: 12.
 - [OWNER, package 8] An attack made with a shield cancels the shield bonus to AC until the next turn (the attack view
@@ -276,6 +294,13 @@ For every part of a hit (each damage type on its own), in this order:
 5. what the balance could not take is the overflow: -> OT, and +1 pain for the hit.
 (The owner's list in package 22 named "percent modifier -> flat -> absorbers -> temp HP"; the code does a, b, c as
 above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, closed in package 24, ARCH/decision_log.md.)
+
+#### Damage taken [OWNER 2026-12-23, package 81]
+- Effect target damage_taken («Урон по вам +»): a flat number, never negative (less damage is DR). Once per HIT («Получить
+  урон»), not per part; not for damage by rounds; not for damage to the balance alone.
+- It joins the LARGEST part of the hit that goes to HP (after its percent; the first of equals), right before the flat
+  reduction (step b), so DR takes from the sum; the signed percent of step c applies to it too (immune stays immune).
+  A hit with no HP part (stat damage only) gets nothing. The damage window shows its own line «уязвимость +N».
 
 #### Damage order and percent modifiers [OWNER, package 17]
 - Effect target "percent:<damage type>": a SIGNED percent: -100 = immunity, -50 = half, +50 = takes 50% more. One value
@@ -524,7 +549,8 @@ same tick. A free attack by a maneuver is not built.
   stances and the active one (the UI gives stances their own visual element).
 - [package 13, Q82] Style "Me Liquescit" (no dodge bonus to AC, cannot be flanked) is expressed with block effects
   (buffs.md "Block effects"): block_bonus {type dodge, scope ac} + cannot_be_flanked on the stance feat. Test: Dex 14,
-  dodge +1, shield 2: stance off -> front 15, flank 13; stance on -> front 12, flank 12.
+  dodge +1, shield 2: stance off -> front 15, flank 10 [OWNER 2026-12-23: flanked loses the dodge]; stance on ->
+  front 12, flank 12.
 - Tests: the stance effect applies only while active; switching stances; refusals (not owned, not a stance); removing
   the feat clears active_stance; end_combat keeps it; the view; not in the container.
 
@@ -541,7 +567,9 @@ same tick. A free attack by a maneuver is not built.
 
 #### Reactions [OWNER, package 22 A2]
 - Reactions are a resource with the fixed id "reactions": max = the bought reactions (start 1; +1 for 200 * the new
-  number, training.md) + effects "reactions"; current = what is left this round.
+  number, training.md) + effects "reactions"; what counts is the number of SPENT ones [OWNER 2026-12-23, package 81]:
+  present = max(0, maximum - spent). A penalty of a status (Уязвимость) lowers the maximum only: 1 of 1 -> 0 of 0 -> gone:
+  1 of 1; spent, then the penalty, then gone -> 0 of 1 (it does not come back by it); 2 of 2 -> one: 1 of 1, two: 0 of 0.
 - spend_reaction(n) (readied attacks and others: the player presses; refused at 0, reason not_enough_reactions);
   free_attack(record) = a free attack on one reaction (above, "Attack tag and iteration"); restore_reactions (manual, edit level). The zero-initiative tick (a new round) and the end of
   combat bring them back to max.
@@ -711,7 +739,9 @@ Mechanism: ARCH/mechanisms.md#rerolls.
   when type size (or "any") is blocked on AC.
 - block_stat_bonus {block_stats: stat names or "all"}: a positive modifier of those stats counts as 0 everywhere derived
   numbers use it (Dex in AC and Reflex, Str in attack and damage, carrying capacity...); a negative modifier stays.
-- cannot_be_flanked (flag): the flank AC option behaves exactly like a front attack (no shield loss).
+- cannot_be_flanked (flag): the flank AC option behaves exactly like a front attack (no shield loss, no dodge loss).
+  [OWNER 2026-12-23] The automatic condition can_be_flanked holds while the character has no such flag: the status
+  «Фланкирован» takes the dodge in all AC cells only while it holds (defense.md "Positioning").
 - Tests: regen blocked / overload + block / inactive source; no morale at all (attack and save); no sacred to attacks
   only (AC keeps it); no luck; no dodge to AC (Dex 14 + dodge 1: 13 -> 10; Dex 8: 10 -> 9); skill scope; two sources;
   penalties stay; Dex / Str / "all" stat blocks; cannot_be_flanked; the "Me Liquescit" stance.
@@ -914,7 +944,7 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
   rest, long rest take one each, «Вручную» stays; the long rest alone takes the short-rest one too.
 
 #### Basic conditions [OWNER 2026-12-21, package 74, Q497]
-The catalog «Базовые» has the conditions of PF1e, 31 of them (wp/catalog/data/statuses/classic.json); not "Broken" (items) and
+The catalog «Базовые» has the conditions of PF1e, 31 of them (and «Уязвимость» of the owner, "Stacks of a status") (wp/catalog/data/statuses/classic.json); not "Broken" (items) and
 not dying / stable (the state below 0 HP). A number stands as an effect where the sheet has a target; the rest is the text
 of the status. Where RULES differ from PF1e, RULES win:
 - Confused, Fascinated, Incorporeal: text only (Fascinated: -4 to Perception as a reaction is situational).
@@ -930,6 +960,24 @@ of the status. Where RULES differ from PF1e, RULES win:
 - "The stat IS n": an effect on stat:<id> with the mode "replace" sets the score whatever else adds to it; two of them:
   the lowest. The same mode as for a rule constant.
 - Tests: Str 14, Dex 16: Exhausted -> 8 and 10; Helpless -> Dex 0; Paralyzed -> Str 0, Dex 0.
+
+#### Stacks of a status [OWNER 2026-12-23, package 81]
+- ONE number per status (Status.stacks; 0 = 1). The player hangs any status 1-9 times (constant
+  effect.status_stacks_max): the FIRST ROW of its right-click menu is 1 2 3 ... 9, the present number lit; one click
+  sets it and closes the menu. No digit keys (they belong to the quick panel). From 2 the number stands beside the name
+  everywhere ("Уязвимость ×2"). A command: journal and undo.
+- Every AMOUNT of the status counts N times, multiplied INSIDE its own source; the rules between sources stay (two
+  statuses of one typed bonus do not add, the larger wins). Damage and healing by rounds (numbers, dice "1d4" x3 = 3d4,
+  restores) count N times too. One duration for all stacks; ending the status forgets the number.
+- NOT multiplied: what is no amount (cells lost, flags, blocks, "all", a "replace"), one-time changes at the start,
+  temporary HP they give, resources and attacks the status brings.
+- A status whose formulas read "stacks" (cumulative, package 37) takes the same number from the row, and nothing is
+  multiplied a second time. A spell cast again still only renews the rounds.
+- Base status «Уязвимость» (module classic, «Базовые», debuff; until the combat ends, never by rounds): per stack
+  damage taken +2 (defense.md) and the MAXIMUM of reactions -1 (never below 0). In combat its menu has «Снять одну
+  (1 действие)»: 1 action (constant effect.status_shed_actions) takes one stack off, at one the status ends.
+- Tests: two stacks, a hit of 1 -> 5 HP and 5 balance; DR 3: 1 + 4 = 5 -> 2; +1 x3 = +3; morale +1 x3 and +2 x1 -> 3;
+  "1d4" x3, all fours -> 12; stacks 10 refused.
 
 #### One-time changes [OWNER, package 73; L2]
 Owner words: "любой источник может влиять на любой. Снижать хп, давать дебаф (статус) по окончанию с другим статусом".
@@ -1706,7 +1754,8 @@ Mechanism: ARCH/mechanisms.md#comfort-per-fight.
   (comfort.fight_cap / fight_minus / fight_max), so they are const: targets.
 - The comfort is never added silently: the combat end leaves a reminder with a button "take +N comfort"; the
   button is a command (journal, undo); the next combat start forgets an unaccepted gain.
-- Mordon Wall of Bones: 1 more off and at most 3 (2 -> 0, 5 -> 3); the buy-out brings the normal rule back.
+- [OWNER 2026-12-23] Mordon Banner of Blood (not Wall of Bones): 1 more off and at most 3 (2 -> 0, 5 -> 3); the buy-out
+  brings the normal rule back.
 
 #### Over max [OWNER, confirmed]
 - ANY resource (HP, mana, spirit, comfort, ...) may exceed max: usually consumable effects, sometimes narrative (rare).
@@ -1902,6 +1951,8 @@ the rest of the file is taken as it is.
 ### Gear
 
 The tabs of the items, the place of an item, charges, money and food: items_tabs.md [OWNER, package 69].
+
+[OWNER 2026-12-23] Words on screen (the glossary of package 60): item HP = «ХП» (en HP), hardness = «Прочность» (en hardness). Ids and field names in files keep their old English names (`durability` = hardness, `hp`).
 
 #### Doll [OWNER]
 - Doll = worn or ready items. Two hands: items in hands needing > 2 hands total cannot be equipped. Rest of doll is worn.
@@ -3308,15 +3359,16 @@ weapon group or module is written in code: a race is catalog data (since package
 - Mordon type 2 Wall of Bones: "no wound penalty" = no penalty from pain (pain and OT still accrue). It gets the feat
   Toughness for free, held by the ability. Drawbacks, bought out for 300 training: -4 CMD; bleeding hits x2 (NOT
   computed: the player sets the bleeding; the program shows the reminder "bleeding x2" while a bleeding status is
-  active); comfort per fight 1 less and at most 3 (resources.md "Comfort per fight").
+  active). [OWNER 2026-12-23] Wall of Bones does NOT change the comfort per fight (that drawback is only Banner of
+  Blood). Tests: |morale| 5 -> comfort 4.
 - Ulstanger Northerner: takes the real feats Endurance and Toughness (catalog.md "Feats") and links them (held by).
 - Mordon type 5: the reroll once per long rest is its own charge (1, refilled by the long rest), separate from the
   -4 counter of 5 charges (buffs.md "Rerolls").
 
 #### Package 39 [OWNER, decision 7]
-- Mordon type 3 Banner of Blood: comfort per fight 1 less and at most 3, exactly like Wall of Bones (the same two
-  const effects); its buy-out (400 training) gives the normal comfort per fight back. Tests: |morale| 2 -> 0, 5 -> 3;
-  bought out 2 -> 1, 5 -> 4.
+- [OWNER 2026-12-23] ONLY Mordon type 3 Banner of Blood: comfort per fight 1 less and at most 3 (two const effects);
+  its buy-out (400 training) gives the normal comfort per fight back. Tests: |morale| 2 -> 0, 5 -> 3; bought out
+  2 -> 1, 5 -> 4.
 
 #### Package 39 [OWNER, decision 4]
 - Every race ability is its own catalog entry (type "race abilities", file race_abilities/<module>.json of the same
@@ -3381,10 +3433,13 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   случае перехода в другие механики бренд пишется после имени [название бренда]": in other rule sets the item shows as
   "<name> [<brand>]". The brand is kept, never lost. Example: Меч, brand Бренд -> Классик "Меч [Бренд]".
 - "Базовая база растет на 3": +3 base points at the start (effect base_slots +3: base 5 -> 8).
-- Gear wear: an "end of mission" action. Everything that was ON the character (worn / held / carried, not at the base)
-  loses 1 HP (min 0); charged / consumable items lose 1 charge (constants mechanics.wear_hp, mechanics.wear_charges).
-  Example: armor 10 -> 9, a sword at 0 stays 0, an item at the base unchanged, a wand 5 HP 3 charges -> 4 HP 2
-  charges, potions 3 -> 2; an item without HP is not tracked (Q352).
+- Gear wear [OWNER 2026-12-23]: an "end of mission" action for everything ON the character (worn / held / carried, not
+  at the base). A thing with charges or a quantity loses 1 charge / 1 piece INSTEAD of HP; every other thing loses 1 HP
+  (min 0; constants mechanics.wear_hp, mechanics.wear_charges). A counter already at 0 stays 0 and the HP stay too.
+  «Удалять, когда закончится» works as after «Использовать». One undo brings everything back.
+  Example: armor 10 -> 9, a sword 5 HP -> 4 HP, a sword at 0 stays 0, an item at the base unchanged, a wand 5 HP 3
+  charges -> 5 HP 2 charges, potions 3 -> 2 (HP unchanged), a wand with 0 charges unchanged; an item without HP is not
+  tracked (Q352).
 - Exhaustion: the balance max is shown as "энергия". It does NOT regenerate after combat; a short rest gives +1 (not
   above the natural max); 1 BP restores it to max (constants mechanics.energy_short_rest, mechanics.energy_bp_cost).
   Built reading (Q351): the combat hits that lower the balance max (the homerule cap) stay lost after the combat.
@@ -3563,6 +3618,8 @@ Mechanism: ARCH/mechanisms.md#ac-cells-and-variants.
   flat-footed are the melee numbers of their cells, parry the parry number of cell 2 (touch keeps its own ladder).
 - Example: heavy shield 2, deflection +3 only in cell 6. Shield left: cell 6 = 13, flank 13. Shield right: cell 6 =
   10 + 2 + 3 = 15, cell 4 = 10, flank = 10.
+- [OWNER 2026-12-23] A cell is a direction; being flanked is a state (defense.md): the flank NUMBER is the number of
+  the flank cell without the dodge (the cell pictures of the sides keep it until the status «Фланкирован» is on).
 
 ## Data tables with rule numbers
 
@@ -3651,6 +3708,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | morale.losing_at | -5 | scale | package 58 (defense.md Morale): at this scale or lower the pressure control says 'We are losing!' |
 | morale.winning_at | 5 | scale | package 58 (defense.md Morale): at this scale or higher the pressure control says 'We are winning!' |
 | morale.divisor | 2 |  | morale bonus = trunc(scale / this) |
+| ac.vulnerability_margin | 10 | AC | package 81: an enemy attack roll at the AC minus this or lower gives the enemy Vulnerability (a hint on hover) |
 | ac.base | 10 | AC | AC base before layers |
 | ac.encumbrance_dodge_cap | 2 | AC | heavy load or above (package 61): Dex + dodge at most |
 | ac.armor_grade_parry | {"none": 0, "light": 2, "medium": 4, "heavy": 6} | map | parry by armor proficiency grade |
@@ -3668,8 +3726,8 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | pain.death_cap | 8 | pain | pain count that kills |
 | rest.short_rest_costs | {"heal": 1, "charges": 2, "spirit": 2, "stat": 1, "pain": 1, "mana": 1, "divine": 1} | BP | short rest option prices |
 | rest.free_heal_base | 2 | HP | free heal of the short rest = this + level |
-| mechanics.wear_hp | 1 | HP | end of mission (Ranniag): every item on the character loses this much item HP (min 0) |
-| mechanics.wear_charges | 1 | charges | end of mission (Ranniag): a charged item loses this many charges, a consumable this many units (min 0) |
+| mechanics.wear_hp | 1 | HP | end of mission (Ranniag): every item on the character without charges or a quantity loses this much item HP (min 0) |
+| mechanics.wear_charges | 1 | charges | end of mission (Ranniag): a charged item loses this many charges, a consumable this many units INSTEAD of item HP (min 0) |
 | mechanics.energy_short_rest | 1 | balance | exhaustion (Ranniag): a short rest gives back this much lost energy (balance max) |
 | mechanics.energy_bp_cost | 1 | BP | exhaustion (Ranniag): restoring the energy (balance max) to the max costs this many BP |
 | skills.advanced_roll_bonus | 3 | roll | bonus of an advanced / specialized skill |
@@ -3723,6 +3781,8 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | new.reactions | 1 | reactions | reactions of a new character |
 | tick.aftermath_lasted_factor | 2 | factor | package 57 (owner Q404): an aftermath of the rule lasted runs this many times the rounds its status ran (rage 6 rounds -> fatigue 12) when the status names no factor |
 | tick.spell_until_ended_over | 20 | rounds | package 58 (owner 2026-12-09): a spell status lasting MORE than this many rounds is applied until ended (practically infinite, no timer); the hover keeps the original duration text |
+| effect.status_stacks_max | 9 | stacks | package 81 (buffs.md Stacks): the largest number the right-click row of a status offers |
+| effect.status_shed_actions | 1 | actions | package 81 (buffs.md Stacks): actions it takes to shake off one stack of such a status (Vulnerability) |
 | tick.max_order_items | 6 | items | all orders of the tick's balance items are tried up to this many (then greedy) |
 | hands.default_shield_side | "left" | hand | a shield taken up without a side goes to this hand (ac_zones.md: shield in the LEFT hand) |
 | hands.default_weapon_sides | ["right", "left"] | hands | an item other than a shield goes to the first free hand of this list (assumption Q160) |
@@ -3831,6 +3891,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | crit_mult | crit multiplier (weapon id = that weapon only) |
 | damage_part: | one more part of the damage of every weapon attack (package 73): Effect.dice + the value, of this damage type; shown only |
 | damage_per_pain | damage bonus per pain point (race rule) |
+| damage_taken | added once to every HIT on the character, to the largest part, before the damage reduction (package 81); never below 0; not for damage by rounds |
 | dex_loss_cells | AC cells losing Dex and dodge: cells added (value >= 0) or removed (value < 0) (package 24 B2) |
 | dex_loss_chance_pct | percent chance that the Dex loss is cancelled in a Dex-loss cell (package 24 B2) |
 | dr | damage reduction vs physical damage; Effect.note = the bypass text: a physical type named in it goes through this entry (package 74), the rest is narrative; Effect.stacks: total = the largest non-stacking entry + all stacking entries |
