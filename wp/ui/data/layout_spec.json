@@ -5,8 +5,8 @@
  "squeeze": [
   {"id": "normal", "scale": 1, "quick": 48, "row": 28, "fold": []},
   {"id": "gaps", "scale": 0.75, "quick": 40, "row": 24, "fold": []},
-  {"id": "more", "scale": 0.75, "quick": 40, "row": 24, "fold": ["attacks", "filters"], "one_row": ["quick"]},
-  {"id": "last", "scale": 0.75, "quick": 40, "row": 24, "fold": ["attacks", "filters", "favorites", "reminders", "account"], "one_row": ["quick"]}
+  {"id": "more", "scale": 0.75, "quick": 40, "row": 24, "fold": ["attacks", "filters", "zero"], "one_row": ["quick"]},
+  {"id": "last", "scale": 0.75, "quick": 40, "row": 24, "fold": ["attacks", "filters", "favorites", "reminders", "account", "zero"], "one_row": ["quick"]}
  ],
  "blocks": {
   "header": {"title": "layout.block.header", "order": 1, "area": "top", "min_w": 800, "pref_w": 1340, "stretch": 1},

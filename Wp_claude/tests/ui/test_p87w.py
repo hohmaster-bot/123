@@ -245,5 +245,12 @@ def _():
     return shape + (min(took) < SPEED,)
 
 
+@S.case("letters", "the names of the wheel are 11-12 px at 100 %, smaller only in a wheel the player made smaller", (11, 9))
+def _():
+    from types import SimpleNamespace
+    from wp.ui import strike_paint
+    return tuple(strike_paint._least(SimpleNamespace(disc=SimpleNamespace(scale=x))) for x in (1.0, 0.7))
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

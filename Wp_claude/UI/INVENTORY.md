@@ -2329,7 +2329,7 @@
 | `make_language_native` | Язык стал родным | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, purchases.json |
 | `mark_created` | Создан:,, уровень | настройка | Меню сверху (как сейчас). Кнопка «Создать» окна создания персонажа | creation.py |
 | `mark_start` | Начало боя: отмечено | в бою | Панель действий боя. Раунд и атаки | start_strip.py |
-| `move` | Движение | редко | НЕТ МЕСТА (вопрос) | combat_tab.py, lite_blocks.py, notes_panel.py, effect_text.py |
+| `move` | Движение | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, lite_blocks.py, notes_panel.py, effect_text.py |
 | `move_counter` | Счётчик перемещён | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py |
 | `move_hand_item` | Предмет в другую руку | в бою | Область вкладок (закреплённые). Можно положить в ячейку | creation_session.py |
 | `move_item` | Предмет перемещён | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_gear.py, creation_session.py, creation_things.py |
@@ -2394,7 +2394,7 @@
 | `set_drive_level_note` | Заметка уровня драйва | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
 | `set_drive_principle` | Принцип драйва | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
 | `set_drive_quest` | Квест драйва | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
-| `set_favorite` | Избранное | редко | Избранное (центр) | attack_list.py, radial_window.py, status_blocks.py, tab_pages2.py |
+| `set_favorite` | Избранное | редко | Избранное (центр) | attack_list.py, radial_window.py, status_blocks.py, strike_wheel.py, tab_pages2.py |
 | `set_food` | Еда: шт. по б | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | item_dialogs.py, creation.py, creation_session.py |
 | `set_group_grants` | Группа «»: обновлено, что она даёт | редко | Вкладки в «Ещё» | create.py |
 | `set_held_by` | Привязка | настройка | Область вкладок (закреплённые). Класс, раса, черты | creation_pick.py, tab_pages2.py, creation_session.py |
@@ -2412,7 +2412,7 @@
 | `set_mastery_pick` | Бонус мастерства,, уровень | редко | Вкладки в «Ещё» | mastery_panel.py, creation_session.py |
 | `set_money` | МЗ | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | item_dialogs.py, creation.py, creation_session.py |
 | `set_morale` | Шкала морали | в бою | Панель действий боя. Раунд и атаки | combat_pressure.py, state_line.py |
-| `set_moves` | Движений в раунде | редко | НЕТ МЕСТА (вопрос) | combat_tab.py |
+| `set_moves` | Движений в раунде | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
 | `set_negative_state` | Состояние ниже 0 ХП | в бою | Панель действий боя. Урон | combat_defense.py, negative_ask.py |
 | `set_own_class` | Свой класс | настройка | Область вкладок (закреплённые). Класс, раса, черты | tab_class.py, creation.py |
 | `set_primary_attack` | Основная атака | редактор | Только режим редактора. Пулы, атаки, приёмы | имя не встречается в коде окна |
@@ -2435,7 +2435,7 @@
 | `set_value` | Задано вручную: = | в бою | Колонка ресурсов. Ресурсы | tube_logic.py, demo.json |
 | `set_weapon_continues` | Оружие: изменено «Продолжает» | редко | Вкладки в «Ещё» | creation_session.py, forms.py |
 | `set_weapon_use` | Оружие: изменено «Использовать как» | редко | Вкладки в «Ещё» | creation_session.py, forms.py |
-| `share_attention_course` | Курс внимания распределён | редко | НЕТ МЕСТА (вопрос) | action_rows.py |
+| `share_attention_course` | Курс внимания распределён | редко | Вкладки в «Ещё». Тренировка и внимание | action_rows.py |
 | `shed_status` | Статус: снята одна за действие | в бою | Статусы (центр) | status_list.py |
 | `short_rest` | Короткий отдых | в бою | Панель действий боя. Восстановление, лечение, отдых | rest_dialog.py |
 | `source_add` | Добавлен источник | редактор | Только режим редактора. Окно источников | sources_dialog.py |
@@ -2458,7 +2458,7 @@
 | `take_damage` | Получен урон | в бою | Панель действий боя. Урон | combat_tab.py, lite_blocks.py, resources_block.py, demo.json |
 | `take_hit` | Получен урон | в бою | Панель действий боя. Урон | hit_data.py |
 | `take_org` | Организация взята | редко | Вкладки в «Ещё» | org_cards.py, creation.py |
-| `throw_damage` | Урон | редко | НЕТ МЕСТА (вопрос) | roll_copy.py |
+| `throw_damage` | Урон | в бою | Панель действий боя. Раунд и атаки | roll_copy.py |
 | `tick` | Тик нулевой инициативы | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, fight_text.py |
 | `tick_org_line` | Отметка условия | редко | Вкладки в «Ещё» | org_cards.py, creation.py |
 | `tower_add` | Башня: добавлен бонус | редко | Вкладки в «Ещё». Башня волшебника | prof_card.py |

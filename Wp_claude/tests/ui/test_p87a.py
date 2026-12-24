@@ -230,6 +230,16 @@ def _():
     return tuple(out)
 
 
+@S.case("smallest", "the smallest window: the zero initiative stands under Other, the movement keeps its button", (True, True, False))
+def _():
+    s, w, it = fighter("smallest")
+    b = w.blocks["combat"]
+    b._popup = lambda menu, at: None
+    plain = "zero" not in b.open_rare()
+    b.set_fold(frozenset(["attacks", "zero"]), True)
+    return plain, "zero" in b.open_rare() and not b.buttons["move"].isHidden(), not b.buttons["zero"].isHidden()
+
+
 @S.case("settings", "Rolls: the damage has its choice; the ticks that show belong to it", ((False, True), (True, False)))
 def _():
     from wp.ui.roll_box import RollBox

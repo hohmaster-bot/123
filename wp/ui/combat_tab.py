@@ -34,6 +34,7 @@ CHUNK = 5                              # squares that stay together when the row
 SPACE = 4                              # px between the squares
 ATTACKS_LEAST = 96                     # px at 100 %: the attacks always shown, the rest scrolls
 FOLD = "attacks"                       # the step of layout_spec.json that folds the attacks
+ZERO = "zero"                          # and the one that puts the zero initiative under "Other" (package 87A)
 HITS = ("take_damage", "heal")
 RARE = (("cycle", "combat.cycle", ""), ("mission", "combat.mission", "combat.mission_hint"))
 COMMANDS = {"cycle": "end_cycle", "mission": "end_mission", "zero": "tick", "move": "move"}
@@ -108,7 +109,7 @@ class CombatBlock(Block):
         self.reads = tuple(self.reads) + ("combat", "defense", "statuses", "attacks", "maneuvers", "sheet", "resources",
                                           "items")
         self._tr = self.session = self.combat = self.menu = None
-        self.squares, self.reaction_squares, self.folded = [], [], False
+        self.squares, self.reaction_squares, self.folded, self.tight = [], [], False, False
 
     def _button(self, key, lay):
         b = self.buttons[key] = cp.by_key(QPushButton(), key)
@@ -138,8 +139,8 @@ class CombatBlock(Block):
         return least + max(0, self.content_height(self.room(width)) - max(self.area.minimumHeight(), self._side()[1]))
 
     def set_fold(self, fold, one_row):
-        if (FOLD in fold) != self.folded:
-            self.folded = FOLD in fold
+        if (FOLD in fold, ZERO in fold) != (self.folded, self.tight):
+            self.folded, self.tight = FOLD in fold, ZERO in fold
             self._show()
 
     # ------------------------------------------------------------ show
@@ -164,7 +165,8 @@ class CombatBlock(Block):
         texts.update({k: tr("resources.button." + k) for k in HITS})
         for key, text in texts.items():
             self.buttons[key].setText(text)
-        self.buttons["zero"].setToolTip(tr("combat.zero_hint"))
+        self.buttons[ZERO].setToolTip(tr("combat.zero_hint"))
+        self.buttons[ZERO].setVisible(not self.tight)
         self.buttons["log"].setText(tr("fight.button"))
         kept = bool(self.session.fight_lines())
         self.buttons["log"].setEnabled(kept or c["in_combat"])
@@ -320,7 +322,7 @@ class CombatBlock(Block):
         if self._tr is None or self.combat is None:
             return {}
         tr, menu, acts = self._tr, self._menu(), {}
-        for key, name, tip in RARE:
+        for key, name, tip in (((ZERO, "combat.zero", "combat.zero_hint"),) if self.tight else ()) + RARE:
             if key == "mission" and not self.combat.get("mechanics", {}).get("wear"):
                 continue
             acts[key] = menu.addAction(tr(name))

@@ -6,9 +6,9 @@ from PySide6.QtGui import QColor, QFontMetrics, QPainter, QPainterPath, QPen
 from wp.app import quick_cells as qc
 from wp.app import strike_wheel as sw
 from wp.ui.radial_paint import CROSS, HALF_AIR, LINE, QUARTER, SEEN
-from wp.ui.radial_ring import two_lines
 
-NAME, SMALLEST = 12, 9                 # px at 100 %; a wheel the player made smaller has smaller letters
+MOST_LINES, FEWEST = 3, 2              # of a kind; letters of a word on each side of a hyphen
+NAME, LEAST, SMALLEST = 12, 11, 9      # px: a name and its least at 100 %; a wheel the player made smaller has smaller letters
 PIC, AIR = 14, 3                       # px at 100 %: the picture of a weapon; between a name and the lines
 WIDEST = 86                            # px at 100 %: the widest name of a kind
 
@@ -33,13 +33,38 @@ def slice_of(menu, inner, outer, span):
     return path
 
 
-def _word(p, box, text, font, color):
-    """One line in the middle of the box: smaller while it does not fit, then cut with dots."""
-    while QFontMetrics(font).horizontalAdvance(text) > box.width() and font.pixelSize() > SMALLEST:
+def _least(menu):
+    return max(SMALLEST, int(round(LEAST * menu.disc.scale)))
+
+
+def _word(menu, p, box, text, font, color):
+    """One line in the middle of the box: a little smaller while it does not fit, then cut with dots (the plate has it whole)."""
+    while QFontMetrics(font).horizontalAdvance(text) > box.width() and font.pixelSize() > _least(menu):
         font.setPixelSize(font.pixelSize() - 1)
     p.setFont(font)
     p.setPen(color)
     p.drawText(box, Qt.AlignCenter, QFontMetrics(font).elidedText(text, Qt.ElideRight, int(box.width())))
+
+
+def broken(text, m, wide):
+    """The lines of the name of a kind: by words; a word too long for its line goes on in the next one after a hyphen."""
+    lines, words = [], str(text).split()
+    while words and len(lines) < MOST_LINES:
+        word = words.pop(0)
+        cut = len(word)
+        while cut > FEWEST and m.horizontalAdvance(word[:cut] + "-" * (cut < len(word))) > wide:
+            cut -= 1
+        if cut < len(word):
+            cut = min(cut, len(word) - FEWEST)
+            words.insert(0, word[cut:])
+            word = word[:cut] + "-"
+        else:
+            while words and m.horizontalAdvance(word + " " + words[0]) <= wide:
+                word += " " + words.pop(0)
+        lines.append(word)
+    if words and lines:
+        lines[-1] += " " + " ".join(words)
+    return [m.elidedText(x, Qt.ElideRight, int(wide)) for x in lines]
 
 
 def _kind(menu, p, i, k):
@@ -54,15 +79,15 @@ def _kind(menu, p, i, k):
     chord = 2 * far * sw.math.sin(sw.math.radians(min(QUARTER, d.step / 2))) - 2 * AIR
     wide = min(WIDEST * d.scale, chord)
     longest = max(k.name.split() or [""], key=len)
-    while m.horizontalAdvance(longest) > wide and font.pixelSize() > SMALLEST:       # smaller before it is cut
+    while m.horizontalAdvance(longest) > wide and font.pixelSize() > _least(menu):       # smaller before it is cut
         font.setPixelSize(font.pixelSize() - 1)
         m = QFontMetrics(font)
-    lines = two_lines(k.name, m, wide)
+    lines = broken(k.name, m, wide)
     x, y = sw.polar(far, i * d.step)
     top = menu.centre.y() + y - len(lines) * m.height() / 2
     ink = menu._color("accent_text" if lit else "muted" if k.dim else "text")
     for n, line in enumerate(lines):
-        _word(p, QRectF(menu.centre.x() + x - wide / 2, top + n * m.height(), wide, m.height()), line, font, ink)
+        _word(menu, p, QRectF(menu.centre.x() + x - wide / 2, top + n * m.height(), wide, m.height()), line, font, ink)
 
 
 def _circle(menu, p, at, text, lit, dim=False, strong=False):
@@ -72,7 +97,7 @@ def _circle(menu, p, at, text, lit, dim=False, strong=False):
                   Qt.DashLine if dim else Qt.SolidLine))
     p.drawEllipse(c, r - 1, r - 1)
     ink = menu._color("accent_text" if lit else "muted" if dim else "text")
-    _word(p, QRectF(c.x() - r + LINE, c.y() - r, 2 * (r - LINE), 2 * r), text, _font(menu, bold=lit), ink)
+    _word(menu, p, QRectF(c.x() - r + LINE, c.y() - r, 2 * (r - LINE), 2 * r), text, _font(menu, bold=lit), ink)
 
 
 def _circles(menu, p, places, w, part, fresh=False):
@@ -95,7 +120,7 @@ def _weapon(menu, p, span, w, lit, part):
     ink, side = menu._color("muted" if w.why else "text"), PIC * d.scale
     left, top = menu.centre.x() + x, menu.centre.y() + y - 1
     _picture(menu, p, QRectF(left, top, side, side), w, ink)
-    _word(p, QRectF(left + side + 1, top, wide - side - 1, sw.NAME_H * d.scale), w.name, _font(menu, bold=lit and not part), ink)
+    _word(menu, p, QRectF(left + side + 1, top, wide - side - 1, sw.NAME_H * d.scale), w.name, _font(menu, bold=lit and not part), ink)
     _circles(menu, p, sw.circles(d, span, w), w, part)
 
 
@@ -115,7 +140,7 @@ def _middle(menu, p):
     _picture(menu, p, QRectF(c.x() - side / 2, c.y() - d.mid + AIR * d.scale, side, side), w, ink)
     wide, high = d.mid * 1.4, sw.NAME_H * d.scale
     name = w.name if kind.key[0] == sw.ORDINARY else kind.name
-    _word(p, QRectF(c.x() - wide / 2, c.y() - d.circle - high, wide, high), name, _font(menu), ink)
+    _word(menu, p, QRectF(c.x() - wide / 2, c.y() - d.circle - high, wide, high), name, _font(menu), ink)
     part = menu.spot.part if menu.spot.zone == sw.MIDDLE else ""
     _circles(menu, p, sw.middle(d, w), w, part, menu.fresh)
 

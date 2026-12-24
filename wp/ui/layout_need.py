@@ -231,12 +231,17 @@ def status_height(name, w, p):
 
 
 # ------------------------------------------------------------------ the combat actions
+ZERO = "combat.zero"
+
+
 def action_items(facts, spec, fold):
     """The rows of the actions panel as ((kind, key or text), ...): the round, then the actions with the attacks."""
     out = []
     for row in spec["action_rows"]:
         items = []
         for kind, what in row:
+            if what == ZERO and "zero" in fold:       # package 87A: under "Other" in the smallest window
+                continue
             items += [("square", "")] * int(facts[what]) if kind == "square" else [(kind, what)]
         out.append(items)
     if facts["attacks"]:

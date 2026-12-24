@@ -749,6 +749,8 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   8. a click there throws the damage with it at once, whether it is on or not (never twice).
   9. `max`, `double` never get a circle: they are ticks, statuses, cells of the quick panel.
   10. The same status put on the quick panel or a key is the same switch: one state everywhere.
+- Views: none of its own (attacks, maneuvers, combat); the wheel is built by app/strike_wheel.kinds.
+- Numbers: the wheel 430 px at 100 %, circles 32 px, names 11-12 px; confirmation +0 / +4 / +8; `targets` 1-10.
 - Limits: a spell has no field "needs a roll to hit", so spells have no two circles (Q589).
 
 ## Organisations and the end of a mission (package 84 A, B)

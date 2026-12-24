@@ -18387,9 +18387,9 @@
     "wp/ui/notes_panel.py",
     "wp/app/effect_text.py"
    ],
-   "frequency": "rare",
-   "target": "",
-   "note": ""
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Раунд и атаки"
   },
   {
    "id": "move_counter",
@@ -18972,6 +18972,7 @@
     "wp/ui/attack_list.py",
     "wp/ui/radial_window.py",
     "wp/ui/status_blocks.py",
+    "wp/ui/strike_wheel.py",
     "wp/ui/tab_pages2.py"
    ],
    "frequency": "rare",
@@ -19142,9 +19143,9 @@
    "files": [
     "wp/ui/combat_tab.py"
    ],
-   "frequency": "rare",
-   "target": "",
-   "note": ""
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Раунд и атаки"
   },
   {
    "id": "set_negative_state",
@@ -19351,8 +19352,8 @@
     "wp/ui/action_rows.py"
    ],
    "frequency": "rare",
-   "target": "",
-   "note": ""
+   "target": "more",
+   "note": "Тренировка и внимание"
   },
   {
    "id": "shed_status",
@@ -19560,9 +19561,9 @@
    "files": [
     "wp/ui/roll_copy.py"
    ],
-   "frequency": "rare",
-   "target": "",
-   "note": ""
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Раунд и атаки"
   },
   {
    "id": "tick",
