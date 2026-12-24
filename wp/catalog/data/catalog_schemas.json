@@ -224,7 +224,7 @@
    {"name": "granted_maneuvers", "type": "list"},
    {"name": "stances", "type": "list"},
    {"name": "lines", "type": "list"},
-   {"name": "stance_only", "type": "bool"},
+   {"name": "stance_only", "type": "bool"}, {"name": "unarmed", "type": "bool"}, {"name": "text", "type": "str"},
    {"name": "pools", "type": "list"},
    {"name": "name_en", "type": "str"},
    {"name": "scale", "type": "int", "allowed": [1, 2, 3]},

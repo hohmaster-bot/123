@@ -166,7 +166,8 @@ def node_from_entry(entry):
                                   basic=bool(entry.get("basic", False))),
                        title=str(entry.get("name", "")), style=bool(entry.get("style", False)),
                        maneuvers=maneuvers, stances=stances, pools=pools, lines=gs.lines_from(entry),
-                       stance_only=bool(entry.get("stance_only", False)))
+                       stance_only=bool(entry.get("stance_only", False)),
+                       module=str(entry.get("module", "")), unarmed=bool(entry.get("unarmed", False)))
 
 
 def slots(weapon_level):

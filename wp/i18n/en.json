@@ -4935,6 +4935,8 @@
  "create.maneuver.for_one": "Only for: {name}",
  "create.maneuver.add": "Add a special attack",
  "create.maneuver.level": "Works from level",
+"create.row.until": "Until level (gone from it)",
+"create.row.until_never": "never",
  "create.maneuver.at_once": "When you hold the weapon",
  "create.maneuver.from": "from level {level}",
  "create.stance.title": "Stance",

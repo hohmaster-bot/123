@@ -4935,6 +4935,8 @@
  "create.maneuver.for_one": "Только для: {name}",
  "create.maneuver.add": "Добавить особую атаку",
  "create.maneuver.level": "Работает с уровня",
+"create.row.until": "До уровня (с него строки нет)",
+"create.row.until_never": "всегда",
  "create.maneuver.at_once": "Когда владеете оружием",
  "create.maneuver.from": "с уровня «{level}»",
  "create.stance.title": "Стойка",

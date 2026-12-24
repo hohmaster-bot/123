@@ -179,6 +179,8 @@ def view(ch, m, record, extra):
         a = replace(a, crit_range=max(1, min(top, sp.crit_own)))
     elif sp.crit_wider:
         a = replace(a, crit_range=max(1, a.crit_range - sp.crit_wider))
+    if sp.die_set and sp.damage_mode in (WEAPON, PLUS):
+        a = replace(a, dice=tuple(sp.die_set for _d in a.dice))
     if sp.die_steps and sp.damage_mode in (WEAPON, PLUS):
         a = replace(a, dice=tuple(step_die(d, sp.die_steps, ch) for d in a.dice))
     if sp.damage_mode == NONE:

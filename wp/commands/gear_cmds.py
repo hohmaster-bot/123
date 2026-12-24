@@ -127,7 +127,7 @@ def start_combat(ch):
     if ch.in_combat:
         raise CommandError("combat already active", "combat_already_active")
     cap = dv.balance_max_base(ch)          # snapshot of the balance cap (package 9 C)
-    ch = rst.guard(ch, pool_cmds.restore_by(ch, pool_cmds.COMBAT_START))   # "combat_start" pools; restore blocks
+    ch = rst.guard(ch, pool_cmds.start_numbers(pool_cmds.restore_by(ch, pool_cmds.COMBAT_START)))   # "combat_start" pools; restore blocks
     ch = us.status_recharge(ch, us.recharge(ch, us.COMBAT_START), (us.COMBAT_START,))   # usage charges, statuses (Q108)
     return commit(replace(ch, in_combat=True, balance_cap_hits=0, balance_cap_start=cap, combat_round=1,
                           combat_morale_peak=0), "start_combat",

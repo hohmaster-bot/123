@@ -11,6 +11,7 @@ from wp.core import resource_types as rt
 from wp.model import formulas as fx
 from wp.model import blocks as blk
 from wp.model import ids
+from wp.model import mastery as mst
 from wp.model import pool_view as pv
 from wp.model.character import ResourcePool
 
@@ -54,6 +55,22 @@ def restore_by(ch, rule):
     """Pools with this restore rule go back to max (called by short_rest, long_rest, start_combat)."""
     return replace(ch, pools=tuple(replace(p, current=max(p.current, pv.max_of(ch, p))) if p.restore == rule else p
                                    for p in ch.pools))   # an over-max value is not lowered ("Over max")
+
+
+def start_numbers(ch):
+    """Package 85: a resource with a number for the start of a combat ("combat_start") is set to it; "style" in the
+    formula = the level of the group that brings it."""
+    return replace(ch, pools=tuple(p if p.combat_start == "" else replace(p, current=max(0, _start_of(ch, p)))
+                                   for p in ch.pools))
+
+
+def _start_of(ch, p):
+    ref = pv.carrier_ref(p)
+    level = mst.level_in_use(ch, ref[1]) if ref and ref[0] == "group" else 0
+    try:
+        return fm.evaluate(str(p.combat_start), dict(fx.variables(ch), style=level))
+    except (fm.FormulaError, TypeError, ValueError):
+        return 0
 
 
 @command

@@ -54,7 +54,7 @@ def equip_hands(ch, iid="", side=""):
     if itm.in_hand(it):
         raise CommandError("%s is already in the hands" % it.name, "already_hands", values=(it.name,))
     check_wearable(ch, it)             # a shield at HP 0 cannot be taken up; a weapon at HP 0 can
-    if it.hands <= 0:
+    if it.hands <= 0 and not itm.beside(it):
         raise CommandError("%s needs no hands" % it.name, "needs_no_hands", values=(it.name,))
     if dv.hands_used(ch) + it.hands > MAX_HANDS:
         raise CommandError("not enough free hands for %s (%d of %d used)" % (it.name, dv.hands_used(ch), int(MAX_HANDS)), "not_enough_free_hands", values=(it.name, dv.hands_used(ch), int(MAX_HANDS)))

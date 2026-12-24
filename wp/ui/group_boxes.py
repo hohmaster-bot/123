@@ -87,6 +87,23 @@ class StanceForm(_Base):
         super().accept()
 
 
+def _until_box(tr, row):
+    """Package 85: from this level the row is offered no more (an improved one replaced it)."""
+    box = QComboBox()
+    box.addItem(tr("create.row.until_never"), 0)
+    for n in range(1, cr.GROUP_LEVELS + 1):
+        box.addItem(tr("mastery.level.%d" % n), n)
+    box.setCurrentIndex(max(0, box.findData(int(row.get("until_level", 0)))))
+    return box
+
+
+def _until_kept(row, until):
+    out = dict(row, until_level=until)
+    if not until:
+        del out["until_level"]
+    return out
+
+
 class ManeuverForm(SizedDialog, QDialog):
     """One special attack or maneuver of a style (package 83 C4): the level and the fields of a special attack. OK hands
     the row of the catalog entry back."""
@@ -113,6 +130,8 @@ class ManeuverForm(SizedDialog, QDialog):
             self.level.addItem(tr("mastery.level.%d" % n), n)
         self.level.setCurrentIndex(max(0, self.level.findData(int(self.row.get("level", 0)))))
         form.addRow(tr("create.maneuver.level"), self.level)
+        self.until = _until_box(tr, self.row)
+        form.addRow(tr("create.row.until"), self.until)
         data = dict(self.row)
         data["with"] = dict(self.row.get("special") or {}).get("with_what") or ("unarmed" if self.row.get("unarmed") else "")
         self.fields = SpecialFields(win, form, data, sf.row_choices(win.session, tr, group, self.row))
@@ -134,7 +153,8 @@ class ManeuverForm(SizedDialog, QDialog):
         self.setup_size(win, "group_row")
 
     def values(self):
-        return sf.row_of(self.row, self.name.text().strip(), self.level.currentData(), self.fields.value())
+        return _until_kept(sf.row_of(self.row, self.name.text().strip(), self.level.currentData(),
+                                     self.fields.value()), self.until.currentData())
 
     def accept(self):
         if not self.name.text().strip():
@@ -164,6 +184,8 @@ class LineForm(SizedDialog, QDialog):
             self.level.addItem(tr("mastery.level.%d" % n), n)
         self.level.setCurrentIndex(max(0, self.level.findData(int(self.row.get("level", FIRST_LEVEL)))))
         form.addRow(tr("create.maneuver.level"), self.level)
+        self.until = _until_box(tr, self.row)
+        form.addRow(tr("create.row.until"), self.until)
         self.kinds = QPushButton()
         menu = QMenu(self.kinds)
         have = tuple(self.row.get("kinds") or ())
@@ -229,7 +251,7 @@ class LineForm(SizedDialog, QDialog):
         else:
             rows = rows[1:]
         out["triggers"] = rows
-        return out
+        return _until_kept(out, self.until.currentData())
 
     def accept(self):
         if not self.name.text().strip():

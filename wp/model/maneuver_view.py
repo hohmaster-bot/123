@@ -85,7 +85,7 @@ def _held_weapons(ch):
 
 def unarmed_possible(ch):
     """No weapon (an item with weapon groups) in the hands."""
-    return not any(it.groups or it.kind == "weapon" for it in ch.items if itm.in_hand(it))
+    return not any(itm.takes_the_fist(it) for it in ch.items if itm.in_hand(it))
 
 
 def _extra(ch, m):
@@ -120,6 +120,12 @@ def _unarmed_record(ch):
     return next((r for r in ch.attacks if r.item == rec.UNARMED), None) or rec.default_unarmed()
 
 
+def _of_fist_style(ch, m):
+    """Package 85: a technique of a style in which the bare hand works."""
+    n = rec.node(ch, m.required_group) if m.required_group else None
+    return n is not None and n.unarmed
+
+
 def view_one(ch, m):
     reasons = []
     entries = []
@@ -136,7 +142,7 @@ def view_one(ch, m):
             continue
         entries.append(_numbers(ch, m, it.iid, r, it))
     named = what == spc.UNARMED or what == spc.BY_TAGS and UNARMED_TAG in m.required_tags
-    bare = what == spc.ANY or what == spc.BY_TAGS and not m.required_tags
+    bare = what == spc.ANY or what == spc.BY_TAGS and (not m.required_tags or _of_fist_style(ch, m))
     if not natural_only and (named or bare and spc.kind_fits(m, rec.UNARMED)):
         if unarmed_possible(ch):
             fist = next((x for x in ch.items if x.iid == rec.UNARMED), None)

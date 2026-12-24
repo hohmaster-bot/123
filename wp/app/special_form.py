@@ -122,6 +122,8 @@ def record_params(data, values, gid, level):
     """The params of add_maneuver / edit_maneuver from the form. values = SpecialFields.value() + "name"."""
     out = dict(values)
     with_what = out.pop("_with", None)
+    if "special" in out:
+        out["special"] = lean(hidden_kept(data.get("special"), out["special"]))
     moved = gid != data.get("required_group", "")
     if with_what is not None or moved:
         now = with_what if with_what is not None else data.get("with", "")
@@ -153,10 +155,20 @@ def row_choices(session, tr, gid, row):
     return got
 
 
+HIDDEN = ("die_set",)                   # package 85: parts of a special attack that the form has no field for
+
+
+def hidden_kept(before, now):
+    before = before or {}
+    return dict(now or {}, **{k: before[k] for k in HIDDEN if before.get(k)})
+
+
 def row_of(row, name, level, values):
     """The row of a catalog entry from the fields: what was touched replaces, the rest stays as written."""
     out = dict(row, name=name, level=level)
     with_what = values.pop("_with", None)
+    if "special" in values:
+        values["special"] = hidden_kept(row.get("special"), values["special"])
     out.update(values)
     special = dict(out.get("special") or {})
     if with_what is not None:

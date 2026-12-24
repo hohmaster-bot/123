@@ -47,6 +47,7 @@ class ResourcePool:
     icon: str = ""                     # package 68: an icon id, a placeholder (no pictures yet)
     remind: bool = False               # package 68: also a line in the reminders
     actions: Tuple[PoolAction, ...] = ()               # package 68
+    combat_start: Any = ""             # package 85: the value a combat starts with (number / formula); "" = kept
 
 
 @dataclass(frozen=True)
@@ -62,6 +63,7 @@ class PoolGrant:
     icon: str = ""
     remind: bool = False
     actions: Tuple[PoolAction, ...] = ()
+    combat_start: Any = ""
 
 
 @dataclass(frozen=True)
@@ -113,7 +115,7 @@ def grants_from_data(rows):
         out.append(PoolGrant(str(d.get("id") or "pool_%d" % (i + 1)), str(d.get("name", "")), d.get("max", 0),
                              d.get("start", ""), str(d.get("restore", "manual")), where_of(d.get("where")),
                              int(d.get("order", 0)), str(d.get("icon", "")), bool(d.get("remind", False)),
-                             actions_from_data(d.get("actions"))))
+                             actions_from_data(d.get("actions")), d.get("combat_start", "")))
     return tuple(out)
 
 

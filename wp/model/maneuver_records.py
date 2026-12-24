@@ -55,6 +55,7 @@ class Special:
     save_dc: str = ""                  # a number or a formula ("13 + style")
     text_hit: str = ""                 # said "if it hit"
     at_start: bool = False             # offered in the strip when a combat starts
+    die_set: str = ""                  # package 85: the weapon die becomes this one ("urona 1d12")
 
     def __post_init__(self):
         freeze_fields(self, ("give_status",))
@@ -88,6 +89,7 @@ class Maneuver:
     required_level: int = 0            # the level of that group from which it works; 0 = at once
     counts_attack: Optional[bool] = None   # package 80: an attack of the round; None = yes with weapon tags or a to-hit
     special: Optional[Special] = None  # package 83 C
+    until_level: int = 0               # package 85: from this level of the group it is offered no more; 0 = never
 
     def __post_init__(self):
         freeze_fields(self, ("extra",))
@@ -116,6 +118,7 @@ class StyleLine:
     effects: Tuple[Effect, ...] = ()
     text: str = ""
     triggers: Tuple[Trigger, ...] = ()  # reminders on events or by hand, while it works
+    until_level: int = 0               # package 85: from this level it works no more; 0 = never
 
 
 @dataclass(frozen=True)
@@ -130,7 +133,13 @@ class WeaponEntry:
     pools: Tuple[PoolGrant, ...] = ()
     lines: Tuple[StyleLine, ...] = ()           # package 83 D1
     stance_only: bool = False                   # package 83 D2: the style works only in one of its stances
+    module: str = ""                            # package 85: works only in this rule set; "" = in every one
+    unarmed: bool = False                       # package 85: the bare hand works in it
 
     @property
     def gid(self):
         return self.weapon.name
+
+    def works_in(self, ch):
+        """False: the group is of another rule set than the character's (RULES/modules.md)."""
+        return not self.module or ch.mechanics.mid == self.module

@@ -17,7 +17,7 @@ from wp.model import ids
 from wp.model import pool_view as pv
 from wp.model import stance_view as stv
 
-SHARED = ("name", "max", "restore", "where", "order", "icon", "remind", "actions")
+SHARED = ("name", "max", "restore", "where", "order", "icon", "remind", "actions", "combat_start")
 
 
 def grants(ch):
@@ -26,7 +26,8 @@ def grants(ch):
     out = {}
     for kind, (coll, key) in pv.CARRIERS.items():
         for x in getattr(ch, coll):
-            if x.pools and (kind != "status" or is_effective(x)) and (kind != "feat" or stv.reached(ch, x)):
+            if x.pools and (kind != "status" or is_effective(x)) and (kind != "feat" or stv.reached(ch, x)) \
+                    and (kind != "group" or x.works_in(ch)):
                 for g in x.pools:
                     out["%s:%s:%s" % (kind, getattr(x, key), g.pid)] = g
     return out

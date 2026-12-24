@@ -123,6 +123,7 @@ def _give_status(ch, m, info):
     scope = entry.pop("attack_scope", "")          # package 84: this group's attacks, or any
     if entry.get("attacks") and scope != ANY_ATTACKS and m.required_group:
         entry["attack_group"] = m.required_group
+    stack = entry.pop("add_stack", False)          # package 85: pressed again = one stack more
     st = status_cmds._built(entry, None, False, SOURCE + m.mid)
     have = status_cmds._same(ch, st)
     info["gave_status"] = st.name
@@ -130,7 +131,7 @@ def _give_status(ch, m, info):
         ticks = st.full_ticks if st.duration == ef.TICKS else None
         return status_cmds._put_on(ch, st, ticks)[0]
     again = replace(st, sid=have.sid, active=True, remaining=st.full_ticks if st.duration == ef.TICKS else 0,
-                    temp_hp_left=have.temp_hp_left, stacks=have.stacks)
+                    temp_hp_left=have.temp_hp_left, stacks=max(1, have.stacks) + 1 if stack else have.stacks)
     return replace(ch, statuses=tuple(again if s.sid == have.sid else s for s in ch.statuses))
 
 

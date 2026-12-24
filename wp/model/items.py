@@ -100,6 +100,18 @@ def on_doll(it):
     return it.equipped and wearable(it)
 
 
+BESIDE_KINDS = ("cqb",)                # package 85: a weapon that takes no hand and leaves the bare hand free
+
+
+def beside(it):
+    return it.hands == 0 and it.wkind in BESIDE_KINDS
+
+
+def takes_the_fist(it):
+    """In the hands, this thing ends the unarmed attack."""
+    return bool(it.groups or it.kind == WEAPON) and not beside(it)
+
+
 def in_hand(it):
     return it.in_hands and wearable(it)
 

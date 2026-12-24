@@ -12,7 +12,7 @@ from wp.core import triggers as tg
 from wp.core.effects import Effect
 from wp.model import formulas as fx
 from wp.model import ids
-from wp.model.maneuver_records import GroupStance, Maneuver, Special, StyleLine
+from wp.model.maneuver_records import GroupStance, Maneuver, Special, StyleLine, Usage
 
 SOURCE = "group:"
 UNARMED = "unarmed"                    # the maneuver tag of an unarmed attack (model/maneuver_view.py)
@@ -48,6 +48,21 @@ def _special(data):
     return Special(**out)
 
 
+def _usage(d):
+    """Package 85: a technique that waits some rounds after a press ("cooldown_rounds" of the row)."""
+    rounds = int(d.get("cooldown_rounds", 0))
+    return Usage(cooldown_rounds=rounds) if rounds > 0 else None
+
+
+def _over(ch, gid, m):
+    """Package 85: an improved technique replaced it ("until_level")."""
+    from wp.model import mastery as mst
+    if not m.until_level:
+        return False
+    kinds = m.special.only_kinds if m.special is not None else ()
+    return mst.level_in_use(ch, gid, kinds) >= m.until_level
+
+
 def _price(rows):
     """[{"resource": "spirit", "amount": 10}, ...] -> ((resource, amount), ...)."""
     return tuple((str(d["resource"]), int(d["amount"])) for d in rows or () if int(d.get("amount", 0)) > 0)
@@ -65,7 +80,7 @@ def lines_from(entry):
                              kinds=tuple(str(k) for k in d.get("kinds") or ()),
                              stance_only=bool(d.get("stance_only")), stance_free=bool(d.get("stance_free")),
                              effects=_effects(d.get("effects")), text=str(d.get("text", "")),
-                             triggers=_triggers(d.get("triggers"))))
+                             triggers=_triggers(d.get("triggers")), until_level=int(d.get("until_level", 0))))
     return tuple(out)
 
 
@@ -76,6 +91,7 @@ def from_entry(entry):
                  effects=_effects(d.get("effects")), required_level=int(d.get("level", 0)),
                  required_tags=(UNARMED,) if d.get("unarmed") else (), counts_attack=d.get("counts_attack"),
                  actions=None if d.get("actions") is None else int(d["actions"]), special=_special(d.get("special")),
+                 until_level=int(d.get("until_level", 0)), usage=_usage(d),
                  **{n: int(d.get(n, 0)) for n in NUMBERS})
         for key, d in _ids(entry.get("granted_maneuvers"), "maneuver"))
     stances = tuple(
@@ -90,7 +106,11 @@ def _wanted(ch):
     maneuvers, stances = {}, {}
     for e in ch.weapons:
         gid = e.gid
+        if not e.works_in(ch):
+            continue
         for m in e.maneuvers:
+            if _over(ch, gid, m):
+                continue
             key = "%s.%s" % (gid, m.mid)
             special = m.special
             if special is not None and special.stance:             # a stance of the same group, by its id in the sheet

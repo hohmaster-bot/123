@@ -12217,6 +12217,18 @@
    "note": "Строка уровня стиля (пакет 83)"
   },
   {
+   "id": "window:LineForm/LineForm.until",
+   "area": "window:LineForm",
+   "label": "До уровня (с него строки нет)",
+   "kind": "list",
+   "owner": "LineForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка уровня стиля (пакет 83)"
+  },
+  {
    "id": "window:LongCodeDialog/LongCodeDialog.close_button",
    "area": "window:LongCodeDialog",
    "label": "ОК",
@@ -12377,6 +12389,18 @@
    "area": "window:ManeuverForm",
    "label": "кости: NdN, NdN или «потрачено»",
    "kind": "text",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ManeuverForm/ManeuverForm.until",
+   "area": "window:ManeuverForm",
+   "label": "До уровня (с него строки нет)",
+   "kind": "list",
    "owner": "ManeuverForm",
    "file": "wp/ui/group_boxes.py",
    "frequency": "setup",
@@ -18391,6 +18415,16 @@
    "frequency": "combat",
    "target": "resources",
    "note": "Ресурсы"
+  },
+  {
+   "id": "set_weapon_continues",
+   "files": [
+    "wp/app/creation_session.py",
+    "wp/app/forms.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
   },
   {
    "id": "set_weapon_use",

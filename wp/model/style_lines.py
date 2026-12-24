@@ -14,16 +14,16 @@ def _held(ch):
 
 def in_use(ch, e, kinds=()):
     """A weapon of the group (of one of the kinds) is in the hands; without one in the hands, the unarmed attack of it."""
-    held = _held(ch)
+    held = [it for it in _held(ch) if not (itm.beside(it) and e.gid not in rec.attack_groups(it))]
     for it in held:
         if e.gid in rec.attack_groups(it) and (not kinds or it.wkind in kinds):
             return True
-    if any(it.groups or it.kind == "weapon" for it in ch.items if itm.in_hand(it)):
+    if any(itm.takes_the_fist(it) for it in ch.items if itm.in_hand(it)):
         return False
     if kinds and rec.UNARMED not in kinds:
         return False
     bare = next((r for r in ch.attacks if r.item == rec.UNARMED), None) or rec.default_unarmed()
-    return bare.group == e.gid or rec.UNARMED in kinds
+    return bare.group == e.gid or rec.UNARMED in kinds or e.unarmed
 
 
 def stance_ids(e):
@@ -35,8 +35,11 @@ def needs_stance(e, line):
 
 
 def why_off(ch, e, line):
-    """"" while the line works, else "level" / "weapon" / "stance"."""
-    if line.level and mst.level_in_use(ch, e.gid, line.kinds) < line.level:      # package 84: THE LEVEL
+    """"" while the line works, else "rules" / "level" / "weapon" / "stance"."""
+    if not e.works_in(ch):
+        return "rules"
+    have = mst.level_in_use(ch, e.gid, line.kinds) if line.level or line.until_level else 0
+    if line.level and have < line.level or line.until_level and have >= line.until_level:   # package 84: THE LEVEL
         return "level"
     if not in_use(ch, e, line.kinds):
         return "weapon"

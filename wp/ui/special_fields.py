@@ -140,6 +140,7 @@ class SpecialFields:
         names = [("", tr("special.form.none"))] + [(k, v["name"]) for k, v in self.statuses.items()]
         self.status = _combo(names + [(sf.OWN_STATUS, tr("special.form.own_status"))], kind)
         own = status if kind == sf.OWN_STATUS else {}
+        self.own_status = dict(own)
         self.status_name = QLineEdit(str(own.get("name", "")))
         self.status_name.setPlaceholderText(tr("special.form.status_name"))
         self.status_rounds = _spin(own.get("full_ticks", 0), 0, special=tr("special.form.until_ended"))
@@ -229,8 +230,11 @@ class SpecialFields:
         if not name:
             return {}
         rounds = self.status_rounds.value()
-        out = {"id": sf.OWN_STATUS, "name": name, "effects": self.status_effects.value()["effects"],
-               "duration": "ticks" if rounds else "infinite"}
+        out = {k: v for k, v in self.own_status.items()      # what the form does not show stays (package 85)
+               if k not in ("full_ticks", "attacks", "attack_scope", "this_round")}
+        ends = out.get("duration", "")
+        out.update(id=sf.OWN_STATUS, name=name, effects=self.status_effects.value()["effects"],
+                   duration="ticks" if rounds else ends if ends not in ("", "ticks") else "infinite")
         if rounds:
             out["full_ticks"] = rounds
         if self.status_attacks.value():
