@@ -2,7 +2,7 @@
 says it in the field "app"; a file of a newer version is never written over (ARCH/compat.md). The build tool
 (Wp_claude/tools/build_exe.py) writes its own date into the copy it builds."""
 
-VERSION = "2026.12.24.2"
+VERSION = "2026.12.24.3"
 
 
 def key(text):

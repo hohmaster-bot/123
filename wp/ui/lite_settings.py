@@ -13,6 +13,7 @@ from wp.theme import themes
 from wp.ui import lite_mode
 from wp.ui.key_edit import KeyRow
 from wp.ui.keys_box import fill
+from wp.ui.lite_window import PERCENT as FULL_SCALE
 
 PERCENT = " %"
 KEYS = "keys"
@@ -116,7 +117,7 @@ class LiteBox(QWidget):
         prof, self._busy = self.profile(), True
         try:
             self.opacity.setValue(self.now_opacity())
-            self.scale.setValue(int(prof["scale"]))
+            self.scale.setValue(int(prof.get("scale", FULL_SCALE)))
             worst, _all = ct.overlay_contrast(dict(self.win.theme(), overlay_opacity=self.now_opacity()))
             self.pale.setVisible(worst < ct.limit_of("caption", themes.SCHEMA))
             self._rows()

@@ -135,6 +135,16 @@ def _():
     return new, old, row.key.text(), s.profile("lite")["opacity"]
 
 
+@S.case("no-scale", "a lite profile of the time before the release has no scale: the settings open and show 100 % (owner 2026-12-24)",
+        (True, 100))
+def _():
+    s, w, m = lite("noscale", enter=False)
+    real = s.profile
+    s.profile = lambda mode: {k: v for k, v in real(mode).items() if k != "scale"}
+    page = open_page(w, "settings").page
+    return "scale" not in s.profile("lite"), page.lite.scale.value()
+
+
 @S.case("taken", "a key held by another program: Lite says which one, the others work, the settings say it under the key; a bare letter "
         "warns; the last page stays", (True, True, True, True, "last_page"))
 def _():
