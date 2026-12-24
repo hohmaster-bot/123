@@ -18,6 +18,7 @@ from wp.ui import components as cp
 from wp.ui import roll_copy as rc
 from wp.ui import rule_links_ui as rlu
 from wp.app import standard_rows as sdr
+from wp.app import strikes as st
 from wp.ui.attack_list import AttackList, split_key
 from wp.ui.blocks import Block
 from wp.ui.combat_defense import DefenseRow
@@ -246,7 +247,7 @@ class CombatBlock(Block):
         r.clicked.connect(lambda _=False: self.run(restore))
         groups[-1].row.addWidget(r)
         self.groups[kind] = groups
-        at = 1 + (len(self.groups["action"]) + 1 if kind == "reaction" else 0)      # after the main button; the movement
+        at = 2 + (len(self.groups["action"]) if kind == "reaction" else 0)      # after the main button and the movement
         for k, g in enumerate(groups):
             self.top.insertWidget(at + k, g)
             g.show()
@@ -345,6 +346,13 @@ class CombatBlock(Block):
             return {}
         menu, acts = self._menu(), {}
         tr_series = self._tr("attack.series") + " %s"
+        moment = self.attack_list.moment           # package 87A: the damage of the last attack is here too
+        if moment is not None:
+            said = "%s: %s" % (moment.name, self._tr("strike.damage", text=st.button_text(self._tr, self.session, moment)))
+            for key, text, crit in (("damage", said, None), ("crit", self._tr("quick.command.last_crit"), True)):
+                acts[key] = menu.addAction(text)
+                acts[key].triggered.connect(lambda _=False, c=crit: rc.last_damage(self.win, self.run, c))
+            menu.addSeparator()
         for (kind, rid), w in self.attack_list.widgets.items():
             if kind in ("standard", "strip"):      # package 83 E4: a submenu of its own, below; 87A: the ticks
                 continue

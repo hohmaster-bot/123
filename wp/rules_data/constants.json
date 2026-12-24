@@ -721,6 +721,9 @@
     }
   },
   "inline": {
+    "wp/ui/combat_tab.py": {
+      "2": "package 87A: the place of the squares in the row: after the main button and the movement (UI)"
+    },
     "wp/ui/strike_wheel.py": {
       "2": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
     },

@@ -230,6 +230,22 @@ def _():
     return tuple(out)
 
 
+@S.case("folded", "a small window: the menu of the folded attacks holds the damage of the last attack and the crit",
+        (False, ["2d6+3"], ["1d20+3", "2d6+3"]))
+def _():
+    s, w, it = fighter("folded")
+    b = w.blocks["combat"]
+    b._popup = lambda menu, at: None
+    before = "damage" in b.open_attacks()
+    widgets(w, it)["button"].click()
+    out = []
+    for key in ("damage", "crit"):
+        w.clipboard.text = ""
+        b.open_attacks()[key].trigger()
+        out.append(rolls(w))
+    return before, out[0], out[1]
+
+
 @S.case("smallest", "the smallest window: the zero initiative stands under Other, the movement keeps its button", (True, True, False))
 def _():
     s, w, it = fighter("smallest")
