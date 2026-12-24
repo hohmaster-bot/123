@@ -9,6 +9,7 @@ from wp.model import items as itm
 from wp.model.character import WeaponEntry
 
 NAMED = "named:"
+UNARMED_NODE = "unarmed_combat"        # the branch of the fist (wp/catalog/weapons_catalog.py)
 
 
 def named_id(iid):
@@ -30,6 +31,30 @@ def node(ch, wid):
 def level(ch, wid):
     """The effective level of a node, 0 when it is not on the sheet."""
     return wpn.level(ch.weapon_catalog(), wid) if node(ch, wid) is not None else 0
+
+
+def level_with(ch, it, gid):
+    """THE LEVEL of a group / style with the weapon it (package 84, RULES/combat.md "Techniques of a group"): the best of
+    the group itself, a variety inside it that the weapon is of, the weapon trained by its own name. Never another group
+    of the thing. it = None: the bare hand."""
+    wids, catalog = [gid], ch.weapon_catalog()
+    if it is None or itm.unarmed(it):
+        wids.append(UNARMED_NODE)
+    if it is not None:
+        wids += [g for g in it.groups if g != gid and g in catalog and gid in wpn.ancestors(catalog, g)]
+        wids.append(named_id(it.iid))
+    return max(level(ch, w) for w in wids)
+
+
+def level_in_use(ch, gid, kinds=()):
+    """THE LEVEL with the weapons of the group (of one of the kinds) in the hands now; none = the level of the group."""
+    from wp.model import records as rec                  # it imports this module
+    held = [it for it in ch.items if itm.in_hand(it) and gid in rec.attack_groups(it) and (not kinds or it.wkind in kinds)]
+    if held:
+        return max(level_with(ch, it, gid) for it in held)
+    if any(it.groups or it.kind == "weapon" for it in ch.items if itm.in_hand(it)):
+        return level(ch, gid)
+    return level_with(ch, next((it for it in ch.items if itm.unarmed(it)), None), gid)
 
 
 def item_of(ch, wid):

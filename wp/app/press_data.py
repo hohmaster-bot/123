@@ -20,7 +20,7 @@ def trigger_events():
 
 def special_preset(ch, rid):
     """What a new special attack made from the attack rid starts with: its weapon and group."""
-    record = next((r for r in tuple(ch.attacks) + tuple(rec.visible(ch)) if r.rid == rid), None)
+    record = next((r for r in rec.records(ch) + tuple(rec.visible(ch)) if r.rid == rid), None)
     if record is None:
         return {}
     if rec.is_unarmed(ch, record.item):

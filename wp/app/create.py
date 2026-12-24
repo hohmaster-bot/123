@@ -13,12 +13,14 @@ VIEWS, CHOOSER = forms.DEF["views"], forms.DEF["chooser"]
 SPECIAL = "@"                              # a field "@name" is a widget of its own (wp/ui/create_boxes.py)
 EFFECTS = {"@effects": "effects", "@effects_off": "effects_off", "@effects_on": "effects_on"}
 USAGE, COST = "@usage", "@cost"
+BOX_FIELDS = {"@orglines": "lines"}       # package 84: a box whose field has another name
 MANEUVERS, STANCES = "@maneuvers", "@stances"       # "@lines" too (package 83 D1)
 SECTIONS = ("main", "effects", "use", "extra", "all")
 NOT_SEEDED = ("id", "sample", "name_en", "name_i18n", "source")     # of a pattern: the new entry is not it
 ANY_OF_KIND = ("ability", "feat", "buff", "debuff", "poison")     # every entry of the kind can be the pattern
 BY_KIND = {"race_abilities": "race_ability", "class_abilities": "class_ability", "classes": "class", "skills": "skill",
-           "trainings": "training", "summon_templates": "summon", "weapons": "weapon", "spells": "spell"}
+           "trainings": "training", "summon_templates": "summon", "weapons": "weapon", "spells": "spell",
+           "organizations": "organization"}
 BASE_KIND_OF_ITEMS = "base"
 GROUP_LEVELS = wpn.MAX_LEVEL               # the levels a weapon group or a style is trained in
 pool_slug = ids.slug                       # the id of an own resource made in a form
@@ -116,6 +118,7 @@ def layout(view, fs):
         out.append((name, keys))
     used.update([EFFECTS[k] for k in used if k in EFFECTS])   # the widget stands for the stored field
     used.update([k[1:] for k in used if k.startswith(SPECIAL)])
+    used.update([BOX_FIELDS[k] for k in used if k in BOX_FIELDS])
     if COST in [k for _n, keys in out for k in keys]:
         used.update(("use_cost", "usage", "pools"))           # for a spell too (package 80)
     out.append(("all", tuple(k for k in have if k not in used)))

@@ -52,6 +52,8 @@ class Entry:
     nominal_rounds: int = 0            # package 58: >0 = until ended by the owner rule (the rounds it would have had)
     source_kind: str = ""              # package 72: class / race / item / spells / own / basic ... (status_kinds.py)
     stacks: int = 0                    # package 81: how many times it hangs (0 = 1)
+    attacks: int = 0                   # package 83 D5: a status for N attacks, and the attacks counted
+    attacks_used: int = 0
 
 
 @dataclass(frozen=True)
@@ -65,7 +67,7 @@ def _status_entry(ch, s):
                  remaining=s.remaining, full_ticks=s.full_ticks,
                  charges=(s.charges.current, s.charges.max) if s.charges is not None else None,
                  hidden=s.hidden, favorite=s.favorite, condition_tag=s.condition_tag, manageable=True,
-                 effects=ef.effects_of(s), note=s.note, per_tick_dice=ef.tick_dice(s), stacks=s.stacks, status_kind=s.kind, escape_dc=s.escape_dc,
+                 effects=ef.effects_of(s), note=s.note, per_tick_dice=ef.tick_dice(s), stacks=s.stacks, attacks=s.attacks, attacks_used=s.attacks_used, status_kind=s.kind, escape_dc=s.escape_dc,
                  aftermath=s.aftermath, aftermath_ask=s.aftermath_ask, own_source=s.own_source,
                  aftermath_rule=s.aftermath_rule, aftermath_n=s.aftermath_n, rounds_lasted=s.rounds_lasted,
                  duration_text=s.duration_text, nominal_rounds=s.nominal_rounds, source_kind=sk.kind_of(ch, s))

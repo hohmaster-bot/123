@@ -1,6 +1,8 @@
 """What the windows show of a special attack (package 83 C3), without Qt: the facts of one record and their words.
 attack_rows.maneuver_row puts facts() into its row; tr writes price, reasons and the save."""
+from wp.model import maneuver_view as mv
 from wp.model import press
+from wp.model import records as rec
 from wp.model import special as spc
 
 SHORT_KINDS = ("balance", "spirit", "mana", "reactions", "pool", "charges")
@@ -9,7 +11,7 @@ SHORT_KINDS = ("balance", "spirit", "mana", "reactions", "pool", "charges")
 def facts(ch, m, view):
     """The keys of a maneuver row beside the numbers. m = the record, view = its maneuver_view."""
     sp = spc.of(m)
-    records = {r.rid: r for r in ch.attacks}
+    records = {r.rid: r for r in rec.records(ch)}
     used = [records.get(w.record) for w in view.weapons]
     pens = tuple(spc.penalty(ch, m, r) for r in used)
     extra = spc.extras(ch, m)
@@ -24,6 +26,7 @@ def facts(ch, m, view):
         gives.append(("status", 0, str(sp.give_status["name"])))
     titles = {f.fid: f.title or f.fid for f in ch.feats}
     return {"roll": sp.roll, "damage_mode": sp.damage_mode, "records": tuple(w.record for w in view.weapons),
+            "needs": tuple(w.need for w in view.weapons),          # package 84: the level each weapon still needs
             "prices": prices, "balance_all": sp.balance_all, "pool_all": sp.pool_all,
             "actions": press.of(m, press.attack(ch)), "gives": tuple(gives),
             "strikes": tuple(spc.strikes(ch, m, r) for r in used), "extra": extra, "extra_hit": sp.extra_to_hit,
@@ -76,6 +79,23 @@ def reason_text(tr, row):
         else:
             out.append(tr("maneuver.reason." + r))
     return "\n".join(out)
+
+
+def need_of(row, record):
+    """The level the weapon of this attack still needs for the row (0 = it works with it)."""
+    return row["needs"][row["records"].index(record)] if record in row["records"] else 0
+
+
+def level_text(tr, need):
+    return tr("maneuver.reason." + mv.GROUP_LEVEL + str(need))
+
+
+def why_with(tr, row, record):
+    """Why the row is grey under the weapon of this attack, "" = it works with it."""
+    need = need_of(row, record)
+    if need:
+        return level_text(tr, need)
+    return "" if row["available"] else reason_text(tr, row)
 
 
 def save_text(tr, row):

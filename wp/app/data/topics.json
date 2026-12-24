@@ -2,6 +2,12 @@
  "format": 1,
  "note": "Command id -> topics (panel ids of the registry) to refresh after the command (package 23 A1). 'all' = every panel. A command missing here refreshes every panel (and a test fails).",
  "commands": {
+  "take_org": ["all"],
+  "edit_org": ["all"],
+  "tick_org_line": ["all"],
+  "remove_org": ["all"],
+  "set_item_org": ["all"],
+  "org_press": ["all"],
   "activate_item": [
    "all"
   ],
@@ -825,6 +831,16 @@
    "spells",
    "log"
   ],
+  "set_status_attacks": [
+   "attacks",
+   "defense",
+   "resources",
+   "maneuvers",
+   "sheet",
+   "skills",
+   "statuses",
+   "log"
+  ],
   "set_status_stacks": [
    "attacks",
    "defense",
@@ -906,6 +922,19 @@
    "log"
   ],
   "set_weapon_use": [
+   "resources",
+   "maneuvers",
+   "sheet",
+   "attacks",
+   "defense",
+   "combat",
+   "training",
+   "trainings",
+   "items",
+   "doll",
+   "log"
+  ],
+  "follow_groups": [
    "resources",
    "maneuvers",
    "sheet",

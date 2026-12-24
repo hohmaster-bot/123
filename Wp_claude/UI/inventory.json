@@ -109,6 +109,30 @@
    "note": "Щелчок открывает источники"
   },
   {
+   "id": "block:ac_block/ModesLine.cells.flat_footed",
+   "area": "block:ac_block",
+   "label": "врасплох N",
+   "kind": "click",
+   "owner": "ModesLine",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "rare",
+   "target": "ac",
+   "duplicate": "",
+   "note": "Щелчок открывает источники"
+  },
+  {
+   "id": "block:ac_block/ModesLine.cells.touch",
+   "area": "block:ac_block",
+   "label": "касание N",
+   "kind": "click",
+   "owner": "ModesLine",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "rare",
+   "target": "ac",
+   "duplicate": "",
+   "note": "Щелчок открывает источники"
+  },
+  {
    "id": "block:bottom_strip/BottomStrip.cells.attention",
    "area": "block:bottom_strip",
    "label": "Внимание за цикл",
@@ -179,6 +203,18 @@
    "target": "actions",
    "duplicate": "ability_damage",
    "note": "То же окно, что в колонке ресурсов"
+  },
+  {
+   "id": "block:combat/CombatBlock.buttons.log",
+   "area": "block:combat",
+   "label": "Лог боя",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "",
+   "note": "Каждый раунд"
   },
   {
    "id": "block:combat/CombatBlock.buttons.rare",
@@ -419,6 +455,18 @@
    "target": "header",
    "duplicate": "",
    "note": "Щелчок открывает источники"
+  },
+  {
+   "id": "block:identity/StateLine.cells.round",
+   "area": "block:identity",
+   "label": "Раунд N",
+   "kind": "click",
+   "owner": "StateLine",
+   "file": "wp/ui/state_line.py",
+   "frequency": "rare",
+   "target": "header",
+   "duplicate": "stats_sources",
+   "note": "Раздел 10.7: шесть клеток в ряд"
   },
   {
    "id": "block:identity/Stats.cells.*",
@@ -1789,6 +1837,18 @@
    "note": "Есть в блоке полного окна, в «Лайте» спрятано (пакет 75)"
   },
   {
+   "id": "lite:window/AttacksLite.buttons.log",
+   "area": "lite:window",
+   "label": "Лог боя",
+   "kind": "button",
+   "owner": "AttacksLite",
+   "file": "wp/ui/lite_panels.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
    "id": "lite:window/AttacksLite.buttons.rare",
    "area": "lite:window",
    "label": "Прочее ▾",
@@ -1924,6 +1984,18 @@
    "id": "lite:window/BarBlock.pages.spells",
    "area": "lite:window",
    "label": "FN Заклинания",
+   "kind": "button",
+   "owner": "BarBlock",
+   "file": "wp/ui/lite_blocks.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "lite",
+   "note": "Полоса «Лайта»: страницы, «Свернуть», «Меню» (пакет 75)"
+  },
+  {
+   "id": "lite:window/BarBlock.undo",
+   "area": "lite:window",
+   "label": "Отменить",
    "kind": "button",
    "owner": "BarBlock",
    "file": "wp/ui/lite_blocks.py",
@@ -2365,18 +2437,6 @@
    "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
-   "id": "lite:window/FightBlock.button[*]",
-   "area": "lite:window",
-   "label": "+0",
-   "kind": "button",
-   "owner": "FightBlock",
-   "file": "wp/ui/lite_blocks.py",
-   "frequency": "combat",
-   "target": "lite",
-   "duplicate": "",
-   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
-  },
-  {
    "id": "lite:window/FightBlock.buttons.attacks",
    "area": "lite:window",
    "label": "Атаки (N) ▾",
@@ -2411,6 +2471,18 @@
    "target": "lite",
    "duplicate": "",
    "note": "Есть в блоке полного окна, в «Лайте» спрятано (пакет 75)"
+  },
+  {
+   "id": "lite:window/FightBlock.buttons.log",
+   "area": "lite:window",
+   "label": "Лог боя",
+   "kind": "button",
+   "owner": "FightBlock",
+   "file": "wp/ui/lite_blocks.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
    "id": "lite:window/FightBlock.buttons.rare",
@@ -2497,6 +2569,30 @@
    "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
+   "id": "lite:window/ModesLine.cells.flat_footed",
+   "area": "lite:window",
+   "label": "врасплох N",
+   "kind": "click",
+   "owner": "ModesLine",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/ModesLine.cells.touch",
+   "area": "lite:window",
+   "label": "касание N",
+   "kind": "click",
+   "owner": "ModesLine",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
    "id": "lite:window/Plate.cross",
    "area": "lite:window",
    "label": "✕",
@@ -2563,6 +2659,42 @@
    "kind": "button",
    "owner": "QuickPanel",
    "file": "wp/ui/quick_panel.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/ScoreLine.cells.morale",
+   "area": "lite:window",
+   "label": "Мораль N",
+   "kind": "click",
+   "owner": "ScoreLine",
+   "file": "wp/ui/state_line.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/ScoreLine.cells.ot",
+   "area": "lite:window",
+   "label": "ОТ N",
+   "kind": "click",
+   "owner": "ScoreLine",
+   "file": "wp/ui/state_line.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/ScoreLine.cells.pain",
+   "area": "lite:window",
+   "label": "▼ Боль N",
+   "kind": "click",
+   "owner": "ScoreLine",
+   "file": "wp/ui/state_line.py",
    "frequency": "combat",
    "target": "lite",
    "duplicate": "",
@@ -4933,6 +5065,18 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/spell_picture.py:choose:ask_path",
+   "area": "question",
+   "label": "Значок...",
+   "kind": "ask_path",
+   "owner": "choose",
+   "file": "wp/ui/spell_picture.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/spell_status_ui.py:timer:ask_int",
    "area": "question",
    "label": "Статусы",
@@ -4998,6 +5142,18 @@
    "label": "",
    "kind": "info",
    "owner": "__init__",
+   "file": "wp/ui/status_list.py",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/status_list.py:ask_attacks:ask_int",
+   "area": "question",
+   "label": "Число атак...",
+   "kind": "ask_int",
+   "owner": "ask_attacks",
    "file": "wp/ui/status_list.py",
    "frequency": "rare",
    "target": "statuses",
@@ -8857,6 +9013,18 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
+   "id": "window:CreationWindow/CombatBlock.buttons.log",
+   "area": "window:CreationWindow",
+   "label": "Лог боя",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:CreationWindow/CombatBlock.buttons.rare",
    "area": "window:CreationWindow",
    "label": "Прочее ▾",
@@ -9019,6 +9187,30 @@
    "kind": "button",
    "owner": "HintBar",
    "file": "wp/ui/window.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ModesLine.cells.flat_footed",
+   "area": "window:CreationWindow",
+   "label": "врасплох N",
+   "kind": "click",
+   "owner": "ModesLine",
+   "file": "wp/ui/screen_blocks.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ModesLine.cells.touch",
+   "area": "window:CreationWindow",
+   "label": "касание N",
+   "kind": "click",
+   "owner": "ModesLine",
+   "file": "wp/ui/screen_blocks.py",
    "frequency": "setup",
    "target": "menu",
    "duplicate": "",
@@ -12371,114 +12563,6 @@
    "target": "menu",
    "duplicate": "",
    "note": "Каталог"
-  },
-  {
-   "id": "window:PageWindow:injuries/InjuriesPage.buttons.edit_record",
-   "area": "window:PageWindow:injuries",
-   "label": "Изменить",
-   "kind": "button",
-   "owner": "InjuriesPage",
-   "file": "wp/ui/tab_pages.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": "Окно «Травмы»: открывается щелчком по ОТ (пакет 70)"
-  },
-  {
-   "id": "window:PageWindow:injuries/InjuriesPage.buttons.effects",
-   "area": "window:PageWindow:injuries",
-   "label": "Эффекты",
-   "kind": "button",
-   "owner": "InjuriesPage",
-   "file": "wp/ui/tab_pages.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": "Окно «Травмы»: открывается щелчком по ОТ (пакет 70)"
-  },
-  {
-   "id": "window:PageWindow:injuries/InjuriesPage.buttons.heal",
-   "area": "window:PageWindow:injuries",
-   "label": "Травма вылечена",
-   "kind": "button",
-   "owner": "InjuriesPage",
-   "file": "wp/ui/tab_pages.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": "Окно «Травмы»: открывается щелчком по ОТ (пакет 70)"
-  },
-  {
-   "id": "window:PageWindow:injuries/InjuriesPage.buttons.take",
-   "area": "window:PageWindow:injuries",
-   "label": "Взять травму",
-   "kind": "button",
-   "owner": "InjuriesPage",
-   "file": "wp/ui/tab_pages.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": "Окно «Травмы»: открывается щелчком по ОТ (пакет 70)"
-  },
-  {
-   "id": "window:PageWindow:injuries/InjuriesPage.ot_button",
-   "area": "window:PageWindow:injuries",
-   "label": "Записать",
-   "kind": "button",
-   "owner": "InjuriesPage",
-   "file": "wp/ui/tab_pages.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": "Окно «Травмы»: открывается щелчком по ОТ (пакет 70)"
-  },
-  {
-   "id": "window:PageWindow:injuries/InjuriesPage.ot_edit",
-   "area": "window:PageWindow:injuries",
-   "label": "Новое число ОТ либо +N или −N",
-   "kind": "text",
-   "owner": "InjuriesPage",
-   "file": "wp/ui/tab_pages.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": "Окно «Травмы»: открывается щелчком по ОТ (пакет 70)"
-  },
-  {
-   "id": "window:PageWindow:injuries/InjuriesPage.rule_buttons.*",
-   "area": "window:PageWindow:injuries",
-   "label": "Правила травм",
-   "kind": "button",
-   "owner": "InjuriesPage",
-   "file": "wp/ui/tab_pages.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": "Окно «Травмы»: открывается щелчком по ОТ (пакет 70)"
-  },
-  {
-   "id": "window:PageWindow:injuries/InjuriesPage.severity",
-   "area": "window:PageWindow:injuries",
-   "label": "лёгкая / средняя / тяжёлая",
-   "kind": "list",
-   "owner": "InjuriesPage",
-   "file": "wp/ui/tab_pages.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": "Окно «Травмы»: открывается щелчком по ОТ (пакет 70)"
-  },
-  {
-   "id": "window:PageWindow:injuries/InjuriesPage.table",
-   "area": "window:PageWindow:injuries",
-   "label": "Имя, Тяжесть, Порог лечения, Навсегда, Кол-во / заряды",
-   "kind": "table",
-   "owner": "InjuriesPage",
-   "file": "wp/ui/tab_pages.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": "Окно «Травмы»: открывается щелчком по ОТ (пакет 70)"
   },
   {
    "id": "window:PageWindow:rest/RestPage.buttons.long",
@@ -16691,7 +16775,8 @@
    "id": "end_combat",
    "files": [
     "wp/ui/combat_tab.py",
-    "wp/ui/quick_run.py"
+    "wp/ui/quick_run.py",
+    "wp/ui/strip_logic.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -16763,6 +16848,15 @@
    "frequency": "combat",
    "target": "tabs",
    "note": "Можно положить в ячейку"
+  },
+  {
+   "id": "follow_groups",
+   "files": [
+    "wp/app/group_follow.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
   },
   {
    "id": "free_attack",
@@ -16840,7 +16934,9 @@
   },
   {
    "id": "long_rest_end_combat",
-   "files": [],
+   "files": [
+    "wp/ui/strip_logic.py"
+   ],
    "frequency": "combat",
    "target": "actions",
    "note": "Восстановление, лечение, отдых"
@@ -17430,6 +17526,7 @@
    "id": "set_favorite",
    "files": [
     "wp/ui/attack_list.py",
+    "wp/ui/radial_window.py",
     "wp/ui/status_blocks.py",
     "wp/ui/tab_pages2.py"
    ],
@@ -17668,6 +17765,15 @@
    "frequency": "editor",
    "target": "editor",
    "note": "Числа листа"
+  },
+  {
+   "id": "set_status_attacks",
+   "files": [
+    "wp/ui/status_list.py"
+   ],
+   "frequency": "combat",
+   "target": "statuses",
+   "note": ""
   },
   {
    "id": "set_status_duration",
@@ -17910,7 +18016,8 @@
    "id": "start_combat",
    "files": [
     "wp/ui/combat_tab.py",
-    "wp/ui/quick_run.py"
+    "wp/ui/quick_run.py",
+    "wp/ui/strip_logic.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -17956,7 +18063,8 @@
   {
    "id": "tick",
    "files": [
-    "wp/ui/combat_tab.py"
+    "wp/ui/combat_tab.py",
+    "wp/app/fight_text.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -18066,6 +18174,7 @@
   "window:EditPopup",
   "window:EffectDialog",
   "window:EndDialog",
+  "window:FightLogWindow",
   "window:FormDialog:class",
   "window:FormDialog:drives",
   "window:FormDialog:drives_quest",
@@ -18087,7 +18196,6 @@
   "window:NumberDialog",
   "window:OwnAbilityDialog",
   "window:PageWindow:catalogs",
-  "window:PageWindow:injuries",
   "window:PageWindow:rest",
   "window:PageWindow:settings",
   "window:PageWindow:statuses",

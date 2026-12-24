@@ -11,6 +11,7 @@ from typing import NamedTuple
 from wp.core import bonuses as bo
 from wp.core import formula as cf
 from wp.model import attack_view as av
+from wp.model import counted
 from wp.model import damage_parts as dp
 from wp.model import derived_view as dv
 from wp.model import formulas as fx
@@ -44,7 +45,7 @@ def of(m):
 
 
 def style_level(ch, m):
-    return mst.level(ch, m.required_group) if m.required_group else 0
+    return mst.level_in_use(ch, m.required_group) if m.required_group else 0
 
 
 def find_pool(ch, m, ref):
@@ -149,6 +150,8 @@ def step_die(die, steps, ch=None):
 def penalty(ch, m, record):
     """The iterative penalty of this press: the same for every strike."""
     from wp.model import iterative as itv
+    if record is not None and m.required_group:
+        record = replace(record, group=m.required_group)       # a technique is an attack of its own group
     return 0 if of(m).no_iterative else itv.penalty(ch, record)
 
 
@@ -166,6 +169,7 @@ def view(ch, m, record, extra):
     """The AttackView of the record as this special attack makes it: `extra` = the number and effects of the record."""
     sp = of(m)
     base = replace(ch, iterative_count=0) if sp.no_iterative else ch
+    base = counted.view(base, record.group)
     a = av.attack(base, record, extra)
     item = next((x for x in ch.items if x.iid == record.item), None)
     if item is None:

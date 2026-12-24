@@ -1,21 +1,26 @@
 """The state of the character (package 70, stage 4): OT, pain, morale and the weight in one line under the name (the header)
 or, when the header has no room for it, in the bottom strip (wp/ui/bottom_strip.py): the same texts and the same clicks.
+Package 84: in combat the numbers are large and the round stands with them; on Lite the same parts are a row of the
+combat page (ScoreLine).
 
 texts(tr, session) -> {id: (text, object name of the label)}; press(win, nid): OT -> the Injuries window (part D), the
 morale in combat -> the typed number (set_morale), every other number -> its sources; the right button = the sources. The morale is the FINAL one: the
 typed scale and the effects on it. Reads only views (D25)."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QWidget
 
 from wp.app import number_tips as nt
-from wp.theme import qss
 from wp.ui import components as cp
 from wp.ui import params_logic as pl
+from wp.ui import score_cell as sc
+from wp.ui.flow_layout import FlowLayout
 from wp.ui.number_click import open_number
 from wp.ui.sources_dialog import open_sources
 
 CELLS = ("ot", "pain", "morale", "load")
 PAIN, MORALE, LOAD = "pain", "morale", "load"
+ROUND = sc.ROUND
+LITE_CELLS = ("round", "pain", "morale", "ot")
 GAP = 8                                # px between the parts of the line
 READS = ("resources", "combat", "sheet", "items")
 
@@ -63,6 +68,8 @@ def texts(tr, session):
 
 def tip(tr, session, nid, text):
     extra, click = (), None
+    if nid == PAIN:                                    # package 84: what the number does now
+        extra = (tr("state.pain_tip", n=session.view("resources")["pain_penalty"]),)
     if nid == LOAD:
         have, _most, cat, _light = load_of(session)
         extra = (tr("load." + cat),)
@@ -81,19 +88,19 @@ def caption(tr, nid):
     return (cp.mark(nid) + " " if nid == PAIN else "") + tr("state." + nid)
 
 
-class StateText(QLabel):
-    """One part of the line, "OT 3": never smaller than the least click area."""
-    LEAST = int(qss.load_shell()["min_target"])
-
-    def __init__(self, nid, on_click):
-        super().__init__()
-        self.nid, self.on_click = nid, on_click
-        self.setCursor(Qt.PointingHandCursor)
-        self.setMinimumSize(self.LEAST, self.LEAST)
-
-    def mouseReleaseEvent(self, event):
-        self.on_click(self.nid, event.button())
-        super().mouseReleaseEvent(event)
+def put(tr, session, cell, texts_now, large, in_combat):
+    """One part filled: the word, the number, its colour, the hover; the round only in combat."""
+    nid = cell.nid
+    if nid == ROUND:
+        cell.setVisible(in_combat)
+        if in_combat:
+            cell.put(tr("state.round"), str(session.view("combat")["round"]), large)
+            cell.setToolTip(tr("combat.round", n=session.view("combat")["round"]))
+        return
+    text, name = texts_now[nid]
+    cell.put(caption(tr, nid), text, large, plain=name)
+    cell.number.setMinimumHeight(cell.number.fontMetrics().height())    # package 77: a large scale cut the line
+    cell.setToolTip(tip(tr, session, nid, text))
 
 
 class StateLine(QWidget):
@@ -103,20 +110,28 @@ class StateLine(QWidget):
         lay = QHBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(GAP)
-        for nid in CELLS:
-            self.cells[nid] = StateText(nid, self.open)
+        for nid in (ROUND,) + CELLS:
+            self.cells[nid] = sc.ScoreCell(nid, self.open)
             lay.addWidget(self.cells[nid])
         lay.addStretch(1)
 
     def open(self, nid, button=Qt.LeftButton):
-        return press(self.block.win, nid, button)
+        return None if nid == ROUND else press(self.block.win, nid, button)
 
     def show_data(self, tr, session):
-        for nid, (text, name) in texts(tr, session).items():
-            c = self.cells[nid]
-            c.setText("%s %s" % (caption(tr, nid), text))
-            if c.objectName() != name:
-                c.setObjectName(name)
-                cp.repolish(c)
-            c.setMinimumHeight(max(c.LEAST, c.fontMetrics().height()))       # package 77: a large scale cut the line
-            c.setToolTip(tip(tr, session, nid, text))
+        now, fighting = texts(tr, session), bool(session.view("combat")["in_combat"])
+        for cell in self.cells.values():
+            put(tr, session, cell, now, fighting, fighting)
+        self.updateGeometry()
+
+
+class ScoreLine(StateLine):
+    """Lite, the top of the combat page: round, pain, morale, OT (package 84; no weight there)."""
+
+    def __init__(self, block):
+        QWidget.__init__(self)
+        self.block, self.reads, self.cells = block, READS, {}
+        lay = FlowLayout(self, spacing=GAP)
+        for nid in LITE_CELLS:
+            self.cells[nid] = sc.ScoreCell(nid, self.open)
+            lay.addWidget(self.cells[nid])

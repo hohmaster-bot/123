@@ -13,6 +13,7 @@ Effect.when_iterative is stored only (no formula is defined for it yet, package 
 """
 from wp.core import effects as ef
 from wp.model import blocks as blk
+from wp.model import counted
 from wp.model import sheet_targets as stg
 from wp.rules_data import rules as rd
 
@@ -39,6 +40,7 @@ def choices(ch):
 
 def penalty(ch, record=None, count=None):
     """Penalty of the NEXT attack with this record (0 for the first attack of the series)."""
+    ch = counted.view(ch, record.group if record is not None else None)      # package 84
     if ef.ignores_iterative(ch.statuses) or blk.no_iterative(ch):
         return 0
     n = ch.iterative_count if count is None else int(count)

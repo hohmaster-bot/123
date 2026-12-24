@@ -25,6 +25,7 @@ from wp.core import weapons as wpn
 from wp.model import attack_kind as akd
 from wp.model import blocks as blk
 from wp.model import classes as klass
+from wp.model import counted
 from wp.model import damage_parts as dp
 from wp.model import derived_view as dv
 from wp.model import iterative as itv
@@ -274,6 +275,8 @@ def record_cmb(ch, record):
 def attack(ch, record, extra=()):
     """Breakdown for one attack record. extra: more typed bonuses for this attack only (a maneuver's
     own modifiers and effects, maneuver_view)."""
+    record = rec.read(ch, record)                # package 84: a way the weapon has no more = the automatic one
+    ch = counted.view(ch, record.group)          # package 84: a status for N attacks of another group gives nothing
     item = _item(ch, record)
     ids = scope_ids(record)
     st = attack_stat(ch, item, record)
@@ -359,7 +362,7 @@ def all_attacks(ch):
 def all_records(ch):
     """EVERY attack record (also of weapons not in the hands) + unarmed, each with `available`
     and `missing`, so the UI can grey out what cannot be used now (package 8 B)."""
-    recs = [r for r in ch.attacks if not rec.is_unarmed(ch, r.item)]
+    recs = [r for r in rec.records(ch) if not rec.is_unarmed(ch, r.item)]
     recs += [r for r in rec.visible(ch) if rec.is_unarmed(ch, r.item)]
     return tuple(attack(ch, r) for r in recs)
 

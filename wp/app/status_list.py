@@ -103,7 +103,7 @@ def title(tr, it):
         return tr("number.pain")
     if it.what == STATE:
         return tr("defense_row.state." + it.name)
-    return it.name + ef.mark(it.data.stacks) if it.what == STATUS else it.name
+    return it.name + ef.mark_of(it.data) if it.what == STATUS else it.name
 
 
 def info(tr, it):

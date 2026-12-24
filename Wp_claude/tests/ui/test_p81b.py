@@ -117,7 +117,8 @@ def _eight():
     s, w, b = hero("eight")
     tips = {c: cell.toolTip() for c, cell in b.cells.items() if c != "5"}
     w.close()
-    return tuple(tips[c] == AC15 for c in "12347"), tips["6"] == AC13 and tips["9"] == AC13, tips["8"] == AC10, \
+    return tuple(tips[c].endswith(AC15) for c in "12347"), tips["6"].endswith(AC13) and tips["9"].endswith(AC13), \
+        tips["8"].endswith(AC10), \
         "" == "".join(cell.toolTip() for c, cell in b.cells.items() if c == "5")
 
 
@@ -167,7 +168,7 @@ def _lite():
     got = {c: d.cells[c].toolTip() for c in "12346789"}
     m.leave()
     w.close()
-    return got == want, got["1"] == AC15
+    return got == want, got["1"].endswith(AC15)
 
 
 S.case("lite", "Lite shows the same list on its sides", (True, True))(_lite)

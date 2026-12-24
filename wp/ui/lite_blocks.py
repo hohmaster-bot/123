@@ -12,11 +12,13 @@ import importlib
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMenu, QPushButton, QWidget
 
+from wp.app import journal_text
 from wp.app import key_table as kt
 from wp.app import lite_data as ld
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui.start_strip import StartStrip
+from wp.ui.state_line import ScoreLine
 from wp.ui import header_block as hb
 from wp.ui import page_window
 from wp.ui import work_tabs
@@ -119,8 +121,10 @@ class FightBlock(OnPlate, CombatBlock):
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
         self.round.setObjectName("value")
+        self.score = ScoreLine(self)           # package 84: round, pain, morale, OT at the top of the page
         self.strip = StartStrip(self)          # package 83 D3: here when the page has no "Reminders" panel
-        self.box.insertWidget(0, self.strip)
+        self.box.insertWidget(0, self.score)
+        self.box.insertWidget(1, self.strip)
 
     def _show(self):
         super()._show()
@@ -130,9 +134,12 @@ class FightBlock(OnPlate, CombatBlock):
         else:
             self.strip.hide()
         for key, b in self.buttons.items():
-            b.setVisible(key in ("combat", "zero"))
-        for w in (self.pressure, self.defense_row, self.attacks_title, self.area):
-            w.hide()
+            b.setVisible(key in ("combat", "zero", "log"))
+        if self._tr is not None and self.session is not None and self.session.character is not None:
+            self.score.show_data(self._tr, self.session)
+            self.round.setVisible(not self.session.view("combat")["in_combat"])
+        for w in (self.pressure, self.defense_row, self.attacks_title, self.area, self.attack_list.side):
+            w.hide()            # package 84: the buttons of the series stand beside the attacks only
 
 
 class StatusBlock(OnPlate, StatusesBlock):
@@ -235,7 +242,8 @@ class BarBlock(OnPlate, Block):
         self.reads, self.pages = (), {}
         self.row = FlowLayout()
         self.box.addLayout(self.row)
-        self.fold, self.more = QPushButton(), QPushButton()
+        self.fold, self.more, self.undo = QPushButton(), QPushButton(), QPushButton()
+        self.undo.clicked.connect(lambda: self.lite.session.undo())     # package 84 L3
         self.fold.clicked.connect(lambda: self.lite.mode.fold())
         self.more.clicked.connect(self.open_menu)
         self.add, self.edit, self.menu = QPushButton(), QPushButton(), None      # the editor mode only (package 76)
@@ -251,7 +259,7 @@ class BarBlock(OnPlate, Block):
         self.stale = True
 
     def tail(self):
-        return [self.fold, self.more, self.add, self.edit]
+        return [self.undo, self.fold, self.more, self.add, self.edit]
 
     def show_pages(self, tr, pages, now):
         want = tuple(p["id"] for p in pages)
@@ -276,11 +284,20 @@ class BarBlock(OnPlate, Block):
         self.fold.setText(tr("lite.act.fold"))
         self.fold.setToolTip(self.lite.mode.tip("fold"))
         self.more.setText(tr("lite.menu"))
+        self.show_undo(tr)
         self.add.setText(tr("lite.pages.add_panel"))
         self.edit.setText(tr("lite.pages.open"))
         for b in (self.add, self.edit):
             b.setVisible(self.lite.editing())
         self.stale = True
+
+    def show_undo(self, tr):
+        """'Undo' with what it takes back in the hover."""
+        s = self.lite.session
+        self.undo.setText(tr("lite.undo"))
+        self.undo.setEnabled(s.can_undo())
+        name = journal_text.command_name(s.undo_command(), s.setting("language")) if s.can_undo() else ""
+        self.undo.setToolTip(tr("lite.undo_tip", name=name) if name else tr("lite.undo_none"))
 
     def wide(self):
         """All the buttons in one row."""

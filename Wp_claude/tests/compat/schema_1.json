@@ -302,6 +302,22 @@
    "source": "str",
    "text": "str"
   },
+  "organizations": {
+   "effects": "list",
+   "id": "str",
+   "lines": "list",
+   "link": "str",
+   "module": "str",
+   "name": "str",
+   "name_en": "str",
+   "name_i18n": "dict",
+   "sample": "bool",
+   "short_name": "str",
+   "source": "str",
+   "stamp_color": "str",
+   "stamp_form": "str",
+   "text": "str"
+  },
   "packs": {
    "class": "str",
    "entries": "list",
@@ -855,6 +871,13 @@
    "classic",
    "godbound",
    "ranniag"
+  ],
+  "organizations": [
+   "gacha",
+   "iron_fist",
+   "kashit",
+   "mordo",
+   "nikola"
   ],
   "packs": [
    "ankalian_survivor",
@@ -4747,6 +4770,10 @@
    "fields",
    "mid"
   ],
+  "edit_org": [
+   "fields",
+   "oid"
+  ],
   "edit_pool": [
    "fields",
    "pid"
@@ -4845,6 +4872,10 @@
    "iid",
    "place"
   ],
+  "org_press": [
+   "lid",
+   "oid"
+  ],
   "pack_add": [
    "entries",
    "grants",
@@ -4908,6 +4939,9 @@
   ],
   "remove_mastery": [
    "wid"
+  ],
+  "remove_org": [
+   "oid"
   ],
   "remove_ot_attention": [
    "n"
@@ -5099,6 +5133,12 @@
   "set_item_masterwork": [
    "iid",
    "value"
+  ],
+  "set_item_org": [
+   "brand",
+   "entry",
+   "iid",
+   "oid"
   ],
   "set_iterative_count": [
    "n"
@@ -5292,8 +5332,16 @@
    "rows",
    "skip"
   ],
+  "take_org": [
+   "entry"
+  ],
   "tick": [
    "reductions"
+  ],
+  "tick_org_line": [
+   "lid",
+   "oid",
+   "on"
   ],
   "transfer_pool_mana": [
    "amount",
@@ -5808,6 +5856,10 @@
    "negative_state": {
     "default": true,
     "type": "Optional[str]"
+   },
+   "organisations": {
+    "default": true,
+    "type": "Tuple[Organisation, ...]"
    },
    "ov": {
     "default": true,
@@ -6928,6 +6980,10 @@
     "type": "Tuple[OneShot, ...]"
    },
    "on_use_status": {
+    "default": true,
+    "type": "str"
+   },
+   "org": {
     "default": true,
     "type": "str"
    },

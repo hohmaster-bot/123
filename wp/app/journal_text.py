@@ -20,7 +20,7 @@ from wp.i18n import i18n
 
 CMD = "journal.cmd."
 OTHER = "journal.cmd_other"
-UNDO = ("undo", "redo")
+UNDO = ("undo", "redo", "fight_cancel", "fight_return", "fight_rollback")
 VALUE_PREFIXES = ("journal.value.",) + tuple(i18n.SHOWN_PREFIXES) + ("skill.", "damage_type.", "drive_type.", "btype.",
                                                                      "rules.", "tier.", "settings.", "std.maneuver.")
 FIELD_PREFIXES = ("journal.field.", "form.field.", "catalog.field.", "rules.", "settings.")

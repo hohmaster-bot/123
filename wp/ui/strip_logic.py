@@ -51,6 +51,29 @@ def _hay(e):
                     ["%s=%s" % kv for kv in sorted(dict(e.result).items())]).lower()
 
 
+def fights(log):
+    """{seq: the number of its fight} for the journal lines of a fight (package 84 L3): from 'start_combat' to
+    'end_combat'; a line of a round after the end (an undo, a line of the combat log) stays with that fight."""
+    out, now, last, n = {}, None, None, 0
+    for e in log:
+        if e.command == "start_combat":
+            n += 1
+            now = n
+        elif now is None and e.round > 0:
+            if last is not None and e.command in ("undo", "redo", "fight_cancel", "fight_return", "fight_rollback"):
+                now = last
+            else:
+                n += 1
+                now = n
+        elif now is not None and e.round <= 0 and e.command not in ("end_combat", "long_rest_end_combat"):
+            now = None
+        if now is not None:
+            out[e.seq] = now
+            if e.command in ("end_combat", "long_rest_end_combat"):
+                last, now = now, None
+    return out
+
+
 def journal_lines(log, kind="", text="", words=None):
     """words(entry) -> the line in the player's language (package 64): the text filter searches it too."""
     t = str(text or "").strip().lower()

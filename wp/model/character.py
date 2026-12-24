@@ -28,6 +28,7 @@ from wp.model.maneuver_records import GroupStance, Maneuver, Special, StyleLine,
 from wp.model.notebook import Court, Drive, Lens, Quest, Quirk, Story
 from wp.model.rule_set import Mechanics
 from wp.model.template import Template
+from wp.model.org_types import Organisation
 from wp.rules_data import rules as rd
 
 ABILITIES = ("str", "dex", "con", "int", "wis", "cha")
@@ -147,6 +148,7 @@ class Item:
     pools: Tuple[PoolGrant, ...] = ()  # package 68: the resources this carrier brings (model/pool_sources.py)
     natural_attacks: Tuple[NaturalAttack, ...] = ()   # package 76: claws, a tail ... (model/natural.py)
     brand: str = ""                    # package 47 (Ranniag): the item brand; elsewhere shown "<name> [<brand>]"
+    org: str = ""                      # package 84 A: the oid of an organisation of the character (the brand)
     pouch: bool = False                # package 52: in the unload (RULES/gear.md "Belt (unload)"); carried, weighs
     text: str = ""                     # package 52: the description (a base item "by agreement with the master" too)
     requirements: str = ""             # package 52 (owner): the requirements, free text (hover, form); never blocks
@@ -368,6 +370,7 @@ class Character:
     quirks: Tuple[Quirk, ...] = ()
     lenses: Tuple[Lens, ...] = ()
     templates: Tuple[Template, ...] = ()   # ability sources with effects, dice, feats, pools, statuses (pkg 16 G6)
+    organisations: Tuple[Organisation, ...] = ()   # package 84 A: the brands taken, with the ticked lines
     base_points_tenths: int = 0        # fractional base points from attention option 4, in tenths (10 = 1 slot)
     # pain, trauma, overload
     pain: Tuple[PainEntry, ...] = ()

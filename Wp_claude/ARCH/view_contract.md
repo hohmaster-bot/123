@@ -2,7 +2,7 @@
 
 The UI talks only to `wp.app.session.Session` (D25): `session.view(panel id, **params)` gives the data of a panel, `session.dispatch(command, **params)` changes the character and returns the topics (panel ids) to refresh. Fields below are read from a sample character (tests/perf/heavy.py).
 
-Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `apply_status`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `cast_spell`, `catalog_add`, `catalog_buy`, `change_item_charges`, `close_start_strip`, `copy_unarmed`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `mark_created`, `mark_start`, `move_hand_item`, `move_item`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_item_charges`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_combat`, `swap_slots`, `take_hit`, `tick`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
+Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `apply_status`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `cast_spell`, `catalog_add`, `catalog_buy`, `change_item_charges`, `close_start_strip`, `copy_unarmed`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_org`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `mark_created`, `mark_start`, `move_hand_item`, `move_item`, `org_press`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_org`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_item_charges`, `set_item_org`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_combat`, `swap_slots`, `take_hit`, `take_org`, `tick`, `tick_org_line`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
 
 ## attacks
 
@@ -52,6 +52,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
+  - `follow_groups(entries=())`
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `pay_hp_cost(amount=0)`
@@ -69,6 +70,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
+  - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_twf(rid='', off='', on=True)` reasons: no_attack_record, off_hand_record_must, two_weapon_combination_needs, without_off_hand_record
@@ -97,8 +99,8 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `combat` and on the commands that refresh every panel
 - returns: map
-- window: ui/combat_tab.py, ui/layout_facts.py, ui/lite_panels.py, ui/quick_run.py, ui/roll_copy.py, ui/state_line.py
-- fields no window reads: `morale_active`, `morale_bonus`
+- window: ui/combat_tab.py, ui/layout_facts.py, ui/lite_blocks.py, ui/lite_panels.py, ui/quick_run.py, ui/roll_copy.py, ui/state_line.py
+- fields no window reads: `morale_active`
 - `action_squares`: tuple[tuple[bool|int]]
 - `actions`: map
   - `current`: int
@@ -159,6 +161,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `adjust_value(resource='', delta=0)`
   - `buy_reaction(source='training')`
   - `damage_to_balance(amount=0)`
+  - `follow_groups(entries=())`
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `pay_hp_cost(amount=0)`
   - `remove_mastery(wid='')`
@@ -266,6 +269,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
   - `edit_pool(pid='', **fields)` reasons: unknown_pool_fields
+  - `follow_groups(entries=())`
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `pay_hp_cost(amount=0)`
@@ -281,6 +285,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
+  - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_value(resource='hp', value=0)` reasons: out_of_range
@@ -417,6 +422,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_base_slot(source='training')` reasons: base_at_max
   - `buy_item_qualification(iid='', to_level=0, source='training')` reasons: already_qualified, needs_no_qualification, qualification_above_top
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
+  - `follow_groups(entries=())`
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `remove_attack(rid='')` reasons: no_attack_record
   - `remove_mastery(wid='')`
@@ -499,6 +505,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `end_cycle()`
   - `exchange_comfort(n=1)` reasons: exchange_least_1_comfort, not_enough_comfort_have
   - `fire_trigger(source='', tid='')` reasons: not_found
+  - `follow_groups(entries=())`
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
@@ -559,6 +566,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
   - `set_spell_damage(spid='', damage=())` reasons: not_found
+  - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_favorite(sid='', value=True)`
   - `set_status_group(sid='', group='', entry=None)` reasons: name_required, no_status_id
@@ -638,6 +646,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `edit_pool(pid='', **fields)` reasons: unknown_pool_fields
   - `end_cycle()`
   - `exchange_comfort(n=1)` reasons: exchange_least_1_comfort, not_enough_comfort_have
+  - `follow_groups(entries=())`
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
@@ -677,6 +686,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
+  - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_temp_hp(value=0)` reasons: temp_hp_cannot_negative
@@ -704,7 +714,6 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - refreshes on its topic `notebook` and on the commands that refresh every panel
 - returns: map
 - window: ui/layout_facts.py, ui/sheet_page.py, ui/tab_pages.py
-- fields no window reads: `journal_notes`
 - `courts`: tuple[]
 - `drive_summary`: map
   - `distributed`: int
@@ -791,6 +800,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - `ot`: int
 - `overload`: int
 - `pain`: int
+- `pain_penalty`: int
 - `pool_info`: map
 - `pools`: tuple[tuple[map|str]]
 - `reactions`: map
@@ -834,6 +844,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `edit_pool(pid='', **fields)` reasons: unknown_pool_fields
   - `end_cycle()`
   - `exchange_comfort(n=1)` reasons: exchange_least_1_comfort, not_enough_comfort_have
+  - `follow_groups(entries=())`
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
@@ -867,6 +878,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
+  - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_temp_hp(value=0)` reasons: temp_hp_cannot_negative
@@ -1001,6 +1013,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `edit_experience_entry(xid='', amount=None, note=None)`
   - `edit_level_history(lid='', **fields)` reasons: unknown_field
   - `edit_pool(pid='', **fields)` reasons: unknown_pool_fields
+  - `follow_groups(entries=())`
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `pay_hp_cost(amount=0)`
   - `remove_experience_entry(xid='')`
@@ -1019,6 +1032,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_ignore_bag_weight(value=True)`
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
+  - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_value(resource='hp', value=0)` reasons: out_of_range
@@ -1050,6 +1064,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
+  - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_value(resource='hp', value=0)` reasons: out_of_range
@@ -1161,6 +1176,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
+  - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_favorite(sid='', value=True)`
   - `set_status_group(sid='', group='', entry=None)` reasons: name_required, no_status_id
@@ -1232,6 +1248,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `edit_level_history(lid='', **fields)` reasons: unknown_field
   - `end_cycle()`
   - `exchange_comfort(n=1)` reasons: exchange_least_1_comfort, not_enough_comfort_have
+  - `follow_groups(entries=())`
   - `learn_spell(name='', circle=1, discount=None, source='training')` reasons: circle_must_0_9, spell_needs_name
   - `make_language_native(lid='', source='training')` reasons: already_native, no_language
   - `pay_hp_cost(amount=0)`

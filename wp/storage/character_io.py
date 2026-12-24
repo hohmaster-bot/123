@@ -39,6 +39,7 @@ from wp.model.notebook import Court, Drive, Lens, Quest, Quirk, Story
 from wp.model.rule_set import Mechanics
 from wp.model.summon_types import Creature, CreatureAttack, CreatureLine, CreatureSkill
 from wp.model.template import Template
+from wp.model.org_types import Organisation, OrgLine
 from wp.model.character import (Ability, AttackRecord, Character, Feat, Item, Language, LogEntry, Maneuver,
                                 ResourcePool, RulesSettings, Seed, Spell, SpellUpgrade, Special, StyleLine, Usage, WeaponEntry)
 from wp.model.maneuver_records import GroupStance
@@ -54,7 +55,7 @@ _TYPES = {cls.__name__: cls for cls in (
     ResourcePool, PoolAction, PoolGrant, NaturalAttack, OwnCounter, RulesSettings, Seed, Spell, SpellUpgrade, Usage, WeaponEntry,
     GroupStance, Special, StyleLine,
     Court, Drive, Lens, Quest, Quirk, Story, Template, ClassInfo, QualificationAbility, SpellDamage, XpEntry, LevelRecord, SourceRow,
-    SpellStatus,
+    SpellStatus, Organisation, OrgLine,
     Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber, ClassActive, Metamagic, Mechanics,
     Creature, CreatureAttack, CreatureLine, CreatureSkill)}
 

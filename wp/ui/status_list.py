@@ -138,18 +138,29 @@ class StatusBox(QFrame):
         menu.close()
         return block.run("set_status_stacks", sid=sid, stacks=n)
 
+    def ask_attacks(self):
+        """Any whole number; 0 takes the status off."""
+        block, st = self.block, self.it.data
+        now = max(0, st.attacks - st.attacks_used) if st.active else st.attacks
+        n = block.win.ask_int(block._tr("statuses.menu.attacks"), block._tr("statuses.attacks_ask"), now)
+        if n is not None:
+            block.run("set_status_attacks", sid=self.it.key, left=n)
+
     def menu(self):
         """The rest of what can be done with the status (the right button)."""
         tr, b, it = self.block._tr, self.block, self.it
         m = QMenu(self)
         acts = {}
-        if it.what == sl.STATUS:
+        counted = it.what == sl.STATUS and bool(it.data.attacks)
+        if it.what == sl.STATUS and not counted:
             self.stack_row(m)
 
         def add(key, text, fn):
             acts[key] = m.addAction(text)
             acts[key].triggered.connect(lambda _=False: fn())
         add("open", tr("statuses.menu.open"), self.open)
+        if counted:                                       # package 84: the number of attacks left, by hand
+            add("attacks", tr("statuses.menu.attacks"), self.ask_attacks)
         if it.what == sl.STATUS:
             add("switch", tr("statuses.end" if it.active else "statuses.on"), self.switch)
             if sl.can_shed(b.session, it):               # package 81: Vulnerability, one action per stack

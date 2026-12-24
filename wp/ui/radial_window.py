@@ -19,6 +19,7 @@ from wp.app import lite_data as ld
 from wp.app import quick_cells as qc
 from wp.app import radial as geo
 from wp.app import radial_data as rm
+from wp.app import quick_more as qm
 from wp.app import radial_ways as rw
 from wp.ui import radial_ring as ring_ui
 from wp.ui.radial_paint import PAD, SIDE_MIN, Shown
@@ -127,6 +128,7 @@ class RadialMenu(Shown, QWidget):
         self.page, self.lit_index, self.staying, self.moved, self.done = 0, None, False, False, False
         self.states, self.lives, self.ring = (), (), None
         self.ways_of, self.held, self.lit_way, self.ring_page = (), None, None, {}   # package 83 F
+        self.scroll = rw.scrolls(win.session)             # package 84: do the pages of the outer circle turn
         self.ringed = False
         theme, mode = win.theme(), self.mode
         self.scale = mode.lite.scale if mode.on else float(win.session.setting("ui_scale"))
@@ -267,10 +269,20 @@ class RadialMenu(Shown, QWidget):
         acts["way"] = menu.addAction(way.name)
         acts["way"].setEnabled(not way.dim)
         acts["way"].triggered.connect(lambda _=False: ring_ui.press(win, press.host.run, way))
-        for key, text, do, may in rc.cell_extras(win, press.host.run, cell):
-            acts[key] = menu.addAction(text)
-            acts[key].setEnabled(may)
-            acts[key].triggered.connect(lambda _=False, run=do: run())
+        if way.do[0] in (rw.SPECIAL, rw.MANEUVER):               # package 84: the star, out of the circle
+            mid = way.do[1]
+            on = qm.is_favorite(win.session, mid)
+            acts["star"] = menu.addAction(win.tr("radial.unstar" if on else "radial.star"))
+            acts["star"].triggered.connect(lambda _=False: press.host.run(
+                "set_favorite", kind="maneuver", oid=mid, on=not on))
+        acts["out"] = menu.addAction(win.tr("radial.take_out"))
+        acts["out"].triggered.connect(lambda _=False: win.session_settings(
+            "menu_outer_off", key=rw.key_of(way), name=way.name))
+        if cell["kind"] == qc.ATTACK:
+            for key, text, do, may in rc.cell_extras(win, press.host.run, cell):
+                acts[key] = menu.addAction(text)
+                acts[key].setEnabled(may)
+                acts[key].triggered.connect(lambda _=False, run=do: run())
         win.radial_ways, win.radial_menu_shown = acts, menu
         if not win.quiet:
             menu.popup(QCursor.pos())
@@ -317,11 +329,11 @@ class RadialMenu(Shown, QWidget):
         self.point(event.position())
 
     def mouseReleaseEvent(self, event):
-        if event.button() == Qt.RightButton and self.point(event.position()) is not None \
-                and self.circles[self.page][self.lit_index]["kind"] == qc.ATTACK:
-            if self.lit_way is not None:
+        if event.button() == Qt.RightButton and self.point(event.position()) is not None:
+            if self.lit_way is not None:           # a cell of the outer circle
                 return self.cell_menu(self.lit_index, self.lit_way)
-            return self.ways(self.lit_index)       # package 79b F: the other way of an attack
+            if self.circles[self.page][self.lit_index]["kind"] == qc.ATTACK:
+                return self.ways(self.lit_index)   # package 79b F: the other way of an attack
         if event.button() != Qt.LeftButton:
             return self.cancel_by_user()
         pos = event.position()

@@ -9,14 +9,17 @@ from wp.commands.action_cmds import pay_press
 from wp.commands.base import CommandError, command, commit
 from wp.core import effects as ef
 from wp.model import blocks as blk
+from wp.model import counted
 from wp.model import maneuver_view as mv
 from wp.model import pool_view as pv
 from wp.model import press
+from wp.model import records as rec
 from wp.model import restores as rst
 from wp.model import special as spc
 from wp.model import usage as us
 
 SOURCE = "special:"
+ANY_ATTACKS = "any"                # give_status["attack_scope"] (package 84)
 COUNTERS = ("balance", "spirit", "mana")
 RESTORE_BLOCKED = "special_restore_blocked"
 
@@ -40,14 +43,24 @@ def _stance_names(ch, ids):
     return ", ".join(titles.get(i, i) for i in ids)
 
 
-def check(ch, m, view):
+def _weapon_of(view, record):
+    """The entry of the weapon pressed; "" = the first one it works with, else the first."""
+    if record:
+        got = next((w for w in view.weapons if w.record == record), None)
+        if got is not None:
+            return got
+    return next((w for w in view.weapons if not w.need), view.weapons[0])
+
+
+def check(ch, m, view, record=""):
     """Refuse what cannot be done now: no weapon for it, its level, its stance, its price."""
     if not view.weapons:
         raise CommandError("maneuver %s is not an attack that can be made now" % m.name, "maneuver_no_attack",
                            values=(m.name,))
-    if any(r.startswith(mv.GROUP_LEVEL) for r in view.reasons):
-        raise CommandError("%s needs level %d" % (m.name, m.required_level), "special_level",
-                           values=(m.name, m.required_level))
+    need = _weapon_of(view, record).need or next((int(r[len(mv.GROUP_LEVEL):]) for r in view.reasons
+                                                  if r.startswith(mv.GROUP_LEVEL)), 0)
+    if need:
+        raise CommandError("%s needs level %d" % (m.name, need), "special_level", values=(m.name, need))
     if spc.NEEDS_STANCE in view.reasons:
         names = _stance_names(ch, spc.stance_needed(ch, m))
         raise CommandError("%s needs the stance %s" % (m.name, names), "special_stance", values=(m.name, names))
@@ -107,6 +120,9 @@ def _give_status(ch, m, info):
     entry = dict(spc.of(m).give_status)
     if not entry.get("name"):
         return ch
+    scope = entry.pop("attack_scope", "")          # package 84: this group's attacks, or any
+    if entry.get("attacks") and scope != ANY_ATTACKS and m.required_group:
+        entry["attack_group"] = m.required_group
     st = status_cmds._built(entry, None, False, SOURCE + m.mid)
     have = status_cmds._same(ch, st)
     info["gave_status"] = st.name
@@ -134,20 +150,21 @@ def use_maneuver(ch, mid="", record=""):
     first that fits."""
     m = _find(ch, mid)
     view = mv.view_one(ch, m)
-    check(ch, m, view)
-    entry = next((w for w in view.weapons if not record or w.record == record), view.weapons[0])
-    used = next((r for r in ch.attacks if r.rid == entry.record), None)
+    check(ch, m, view, record)
+    entry = _weapon_of(view, record)
+    used = next((r for r in rec.records(ch) + rec.visible(ch) if r.rid == entry.record), None)     # the fist too
     pen = spc.penalty(ch, m, used) if moves_iteration(m) or spc.of(m).roll != spc.NO_ROLL else 0
     spent = spc.spent(ch, m)
     new, info = pay(ch, m)
     count = ch.iterative_count
     new, info = pay_press(new, press.of(m, press.attack(ch)), info)
-    if ch.in_combat and moves_iteration(m):
+    gid = m.required_group or (used.group if used is not None else None)
+    if ch.in_combat and moves_iteration(m) and not counted.holds_series(ch, gid):
         count += 1
         new = replace(new, iterative_count=count)
     info.update(iterative=pen, count=count, spent=spent)
     if ch.in_combat and spc.of(m).roll != spc.NO_ROLL:     # counted before what it gives: not itself
-        new = status_cmds.after_attack(new)
+        new = counted.after_attack(new, gid)
     new = give(new, m, info)
     if mv.FEAT_MISSING in view.reasons:
         info["warnings"] = tuple(info.get("warnings", ())) + (("special_feat", m.name),)

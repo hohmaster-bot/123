@@ -1,0 +1,151 @@
+"""The steps of the Session: undo / redo and the combat log (package 84 L; RULES/combat.md "Combat log and undo").
+
+A step = the character before a command (whole, with the answers to its questions). Every step made while a fight runs
+is also a LINE of the combat log: before and after, the journal lines it wrote, the round. The lines are kept for the
+whole fight whatever undo_depth says, until the next fight starts or the character is closed; they are not saved.
+Cancel, put back and "roll back to here" are ordinary undo steps with one journal line each.
+"""
+from dataclasses import dataclass, replace
+from typing import Any, Tuple
+
+from wp.app import files
+from wp.commands import fight_turn
+from wp.commands import journal
+from wp.commands.base import Result
+from wp.model.character import LogEntry
+from wp.rules_data import rules as rd
+
+CANCEL, RETURN, ROLLBACK = "fight_cancel", "fight_return", "fight_rollback"
+OWN_FIELDS = ("log", "log_seq")        # a roll back keeps the journal of now
+
+
+@dataclass(frozen=True)
+class FightLine:
+    lid: int
+    command: str
+    entries: Tuple[Any, ...]           # the journal lines the step wrote: what was done, by names
+    before: Any
+    after: Any
+    cancelled: bool = False
+
+    @property
+    def round(self):
+        """The round the step was made in."""
+        return self.before.combat_round
+
+
+class Steps:
+    """A part of the Session: needs character, setting(), _changed(), _keep_current, _topics()."""
+
+    def _forget_steps(self):
+        self._undo, self._redo = [], []     # [(state before, command, the combat log before)] newest last
+        self._fight, self._fight_next = (), 1
+
+    def _push(self, before, command):
+        """One undo step; the combat log as it is now goes with it."""
+        depth = int(self.setting("undo_depth"))
+        if depth > 0:
+            self._undo = (self._undo + [(before, command, self._fight)])[-depth:]
+            self._redo = []
+
+    def _record(self, before, command):
+        """The line of the step just made (self.character is the state after it)."""
+        after = self.character
+        if not before.in_combat:
+            if after.in_combat:          # a new fight: the log starts empty
+                self._fight = ()
+            return
+        entries = tuple(e for e in after.log if e.seq > before.log_seq)
+        self._fight += (FightLine(self._fight_next, command, entries, before, after),)
+        self._fight_next += 1
+
+    def map_steps(self, read):
+        """Every kept state through `read` (a catalog change that is not undone: wp/app/group_follow.py)."""
+        done = {}
+
+        def lines(rows):
+            out = []
+            for x in rows:
+                if x.lid not in done:
+                    done[x.lid] = (read(x.before), read(x.after))
+                out.append(replace(x, before=done[x.lid][0], after=done[x.lid][1]))
+            return tuple(out)
+        self._fight = lines(self._fight)
+        self._undo = [(read(s), c, lines(f)) for s, c, f in self._undo]
+        self._redo = [(read(s), c, lines(f)) for s, c, f in self._redo]
+
+    # -------------------------------------------------------------- undo / redo
+    def can_undo(self):
+        return bool(self._undo)
+
+    def can_redo(self):
+        return bool(self._redo)
+
+    def undo_command(self):
+        """The command Ctrl+Z takes back now ("" = nothing)."""
+        return self._undo[-1][1] if self._undo else ""
+
+    def _journal_step(self, state, line, params):
+        entry = Result(state=state, entry=LogEntry(command=line))
+        with journal.stamped(files.stamp(self.clock())):
+            return journal.record(self.character, entry, line, params).state
+
+    def _step(self, source, target, line):
+        if self.character is None:
+            return self._refused("no_character")
+        if not source:
+            return self._refused("nothing_to_" + line)
+        state, command, fight = source.pop()
+        target.append((self.character, command, self._fight))
+        state = replace(state, **{f: getattr(self.character, f) for f in self._keep_current})
+        self.character, self._fight = self._journal_step(state, line, {"command": command}), fight
+        return self._changed(self._topics(command), {"command": command})
+
+    def undo(self):
+        """The Character before the last undoable command (nothing is deep-copied); the journal gets a line "undo"."""
+        return self._step(self._undo, self._redo, "undo")
+
+    def redo(self):
+        return self._step(self._redo, self._undo, "redo")
+
+    # -------------------------------------------------------------- the combat log
+    def fight_lines(self):
+        """Oldest first."""
+        return self._fight
+
+    def fight_line(self, lid):
+        return next((x for x in self._fight if x.lid == lid), None)
+
+    def fight_preview(self, lid):
+        """(the state now, the state after "cancel" - or after "put back" for a cancelled line)."""
+        line = self.fight_line(lid)
+        now = self.character
+        if line is None:
+            return now, now
+        back, done = (line.after, line.before) if line.cancelled else (line.before, line.after)
+        with rd.using(now):
+            return now, fight_turn.turn(now, back, done, line.after.combat_round == now.combat_round)
+
+    def _fight_step(self, command, state, rows, what):
+        self._push(self.character, command)
+        state = replace(state, **{f: getattr(self.character, f) for f in self._keep_current})
+        self.character, self._fight = self._journal_step(state, command, {"command": what}), rows
+        return self._changed(("all",), {"command": what})
+
+    def fight_turn_line(self, lid, cancel=True):
+        """"Cancel" (or with cancel=False "put back") one line: its changes turned round on the state of now."""
+        line = self.fight_line(lid)
+        if self.character is None or line is None or line.cancelled == cancel:
+            return self._refused("not_found", values=("fight", lid))
+        _now, state = self.fight_preview(lid)
+        rows = tuple(replace(x, cancelled=cancel) if x.lid == lid else x for x in self._fight)
+        return self._fight_step(CANCEL if cancel else RETURN, state, rows, line.command)
+
+    def fight_rollback(self, lid):
+        """The state before that line; it and everything after it is marked cancelled."""
+        line = self.fight_line(lid)
+        if self.character is None or line is None:
+            return self._refused("not_found", values=("fight", lid))
+        state = replace(line.before, **{f: getattr(self.character, f) for f in OWN_FIELDS})
+        rows = tuple(replace(x, cancelled=True) if x.lid >= lid else x for x in self._fight)
+        return self._fight_step(ROLLBACK, state, rows, line.command)

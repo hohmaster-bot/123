@@ -24,6 +24,7 @@ from wp.ui import lite_panels
 from wp.ui import look
 from wp.ui.lite_places import Plate as Want
 from wp.ui.lite_places import flow
+from wp.ui import undo_keys
 
 SPEC = lb.LITE
 PERCENT = 100
@@ -126,6 +127,7 @@ class LiteWindow(QWidget):
         self.fixed = None                  # tests: the free area of the screen
         self.plates, self.placed, self.now, self.waiting, self.colors, self.scale = {}, {}, "", False, {}, 1.0
         self.session.subscribe(self.on_topics)
+        self.undo_keys = undo_keys.bind(self, self.session)    # package 84 L3
         app = QGuiApplication.instance()
         app.primaryScreenChanged.connect(lambda _s: self.adapt_soon())
         app.primaryScreen().availableGeometryChanged.connect(lambda _g: self.adapt_soon())
@@ -267,6 +269,7 @@ class LiteWindow(QWidget):
             b = self.plate(pid).block
             if ALL in topics or set(b.reads) & set(topics):
                 b.refresh(self.session)
+        self.bar.show_undo(self.win.tr)
         self.place()
 
     # ------------------------------------------------------------ the places

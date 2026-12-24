@@ -166,7 +166,8 @@ def copy_maneuver(win, mid, cmb=False, run=None, record=""):
     if not row["rows"]:
         (run or _run(win))("use_maneuver", mid=mid)       # it says why
         return None
-    i = row["records"].index(record) if record in row["records"] else 0
+    i = row["records"].index(record) if record in row["records"] else next(
+        (n for n, need in enumerate(row["needs"]) if not need), 0)        # the first weapon it works with
     _name, to_hit, _damage, check = row["weapons"][i]     # the message names that weapon
     if cmb:
         text = rt.combat_maneuver(tr, row["name"], [(n or tr("attack.unarmed"), c) for n, _h, _d, c in row["weapons"]])

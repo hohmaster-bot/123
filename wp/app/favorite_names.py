@@ -38,7 +38,7 @@ def name(session, tr, kind, oid):
     if not text or text == oid:
         text = _catalog_name(session, kind, oid) or (text if kind == "status" else "")
     text = text or tr("favorites.unnamed." + (kind if kind in SHEET else "feat"))
-    return text + ef.mark(rec.stacks) if kind == "status" and rec is not None else text
+    return text + ef.mark_of(rec) if kind == "status" and rec is not None else text
 
 
 def status_name(s):

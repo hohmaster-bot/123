@@ -10,6 +10,7 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel
 
 from wp.app import number_tips as nt
 from wp.ui import components as cp
+from wp.ui import score_cell as sc
 from wp.ui import state_line as st
 from wp.ui import strip_logic as sl
 from wp.ui.blocks import Block
@@ -36,7 +37,7 @@ class StripCell(QFrame):
         self.note.setObjectName("muted")
         for w in (self.caption, self.value, self.note):
             lay.addWidget(w)
-        self.setMinimumHeight(st.StateText.LEAST)
+        self.setMinimumHeight(sc.ScoreCell.LEAST)
 
     def mouseReleaseEvent(self, event):
         self.on_click(self.nid, event.button())
@@ -85,6 +86,8 @@ class BottomStrip(Block):
             w.deleteLater()
         self.cells = {}
         for r, row in enumerate(rows):
+            if self.main and r == 0 and any(nid in st.CELLS for nid in row):
+                row = (st.ROUND,) + tuple(row)
             for nid in row:
                 c = self.cells[(r, nid)] = StripCell(nid, self.open_cell)
                 self.flow.addWidget(c)
@@ -122,7 +125,16 @@ class BottomStrip(Block):
         self.stale = True
         if self.data is None:
             return
+        fighting = bool(self.data["combat"]["in_combat"])
         for (_r, nid), c in self.cells.items():
+            if nid == st.ROUND:                 # package 84: the round stands with the large numbers of a fight
+                c.setVisible(fighting)
+                c.caption.setText(tr("state.round"))
+                c.value.setText(str(self.data["combat"]["round"]) if fighting else "")
+                c.value.setObjectName(sc.number_name(nid, "0", True))
+                cp.repolish(c.value)
+                c.note.hide()
+                continue
             state = nid in st.CELLS
             c.caption.setText(st.caption(tr, nid) if state else tr("number." + nid))
             text, note, style = self._cell(tr, nid)
@@ -130,7 +142,8 @@ class BottomStrip(Block):
             c.value.setText(text)
             c.note.setText(note)
             c.note.setVisible(bool(note))
-            name = style or "row_label"
+            big = state and (fighting or sc.tone(nid, text))      # a calm number stays as the strip writes it
+            name = style or (sc.number_name(nid, text, fighting) if big else "row_label")
             if c.value.objectName() != name:
                 c.value.setObjectName(name)
                 cp.repolish(c.value)

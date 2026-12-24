@@ -9,6 +9,7 @@ from wp.core import effects as ef
 from wp.core import magic as mg
 from wp.core import tick as tk
 from wp.model import bridge
+from wp.model import counted
 from wp.model import sheet_targets as stg
 from wp.model import derived_view as dv
 from wp.model import ids
@@ -404,6 +405,17 @@ def set_status_duration(ch, sid="", remaining=0):
 
 
 @command
+def set_status_attacks(ch, sid="", left=0):
+    """The attacks still to come of a status for N attacks, by hand (package 84): any whole number, 0 ends it."""
+    st = _find(ch, sid)
+    n = int(left)
+    if n < 0 or not st.attacks:
+        raise CommandError("no number of attacks: %d" % n, "status_attacks_range")
+    new = ef.deactivate(st) if n == 0 else replace(st, attacks_used=st.attacks - n)
+    return commit(_put_status(ch, new), "set_status_attacks", "status %s: %d attacks left" % (st.name, n))
+
+
+@command
 def set_status_stacks(ch, sid="", stacks=1):
     """How many times the status hangs (package 81, RULES/buffs.md "Stacks"): 1 ... effect.status_stacks_max, the row
     of numbers of its right-click menu. Ending the status forgets the number."""
@@ -455,6 +467,7 @@ def tick(ch, reductions=None):
     new = replace(new, iterative_count=0)                      # a new round: the iterative series starts again (pkg 16 C)
     new = replace(new, reactions_current=None)                 # a new round: reactions back to max (pkg 22 A2)
     new = replace(new, actions_current=None)                   # and the actions (package 26 A)
+    new, gone = counted.new_round(new)                         # 'only in this round' (package 84)
     if ch.in_combat:
         new = replace(new, combat_round=ch.combat_round + 1)   # the next round starts (journal, package 14 H)
     if ch.in_combat and rep.cap_hits:
@@ -464,5 +477,5 @@ def tick(ch, reductions=None):
     from wp.model import actives
     new = actives.drop_marks(new)                              # package 49: the field mark drops at overload 0
     return commit(new, "tick", "balance +%d, dot %d, heal %d, expired %s" % (
-        rep.balance_gained, rep.dot_damage, rep.healed, ",".join(rep.expired + ended) or "-"),
+        rep.balance_gained, rep.dot_damage, rep.healed, ",".join(rep.expired + ended + gone) or "-"),
         {"report": rep, "dice": rep.rolls, "summons_ended": ended})

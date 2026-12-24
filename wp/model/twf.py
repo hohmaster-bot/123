@@ -68,7 +68,7 @@ def _with_penalty(view, pen):
 
 
 def _record(ch, rid):
-    for r in ch.attacks:
+    for r in rec.records(ch):
         if r.rid == rid:
             return r
     raise KeyError("no attack record %r" % (rid,))

@@ -92,7 +92,7 @@ def _():
 
 
 @S.case("edit", "the style edited in its form: the sheet follows (two maneuvers); the reason in words",
-        (2, "\u041d\u0443\u0436\u043d\u043e: \u0421\u043f\u0435\u0446\u0438\u0430\u043b\u0438\u0441\u0442 1"))
+        (2, "\u041d\u0443\u0436\u0435\u043d \u0443\u0440\u043e\u0432\u0435\u043d\u044c: \u0421\u043f\u0435\u0446\u0438\u0430\u043b\u0438\u0441\u0442 1"))
 def _():
     s, w = hero("g-edit")
     gid = style(w)

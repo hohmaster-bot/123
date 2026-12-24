@@ -26,6 +26,7 @@ from wp.ui import theme_logic as thl
 from wp.ui.board import GAP, Board
 from wp.ui.files_ui import Files
 from wp.ui.shell_data import SHELL
+from wp.ui import undo_keys
 
 ALL = "all"
 STATUS_MS = 6000                       # ms: how long a line of the status bar stays (the bar is hidden without one)
@@ -64,6 +65,7 @@ class MainWindow(QMainWindow):
         self._system_dark = system_dark    # tests set it; None = ask Qt
         self._system_contrast = None       # the same: {} = off, the five system colours = a Windows contrast theme
         self.files = Files(self)
+        self.undo_keys = undo_keys.bind(self, session)     # package 84 L3
         self.asleep, self.lite_mode = False, None      # package 75: wp/ui/lite_mode.py
         self.radial = None                             # package 79: the open radial menu (wp/ui/radial_window.py)
         self.expanded = None               # a block expanded to the whole body (package 35 P4)

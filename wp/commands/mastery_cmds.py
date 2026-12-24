@@ -117,6 +117,33 @@ def remove_mastery(ch, wid=""):
     return commit(new, "remove_mastery", "%s removed" % wid, {"name": name})
 
 
+def _read_again(n, entry):
+    """The node with what the entry says now; grades, picks and prices stay."""
+    fresh = mst.node_from_entry(entry)
+    return replace(n, title=fresh.title or n.title, style=fresh.style, maneuvers=fresh.maneuvers,
+                   stances=fresh.stances, pools=fresh.pools, lines=fresh.lines, stance_only=fresh.stance_only)
+
+
+@command
+def follow_groups(ch, entries=()):
+    """Package 84: every group of the sheet with an entry here reads what it brings again, one journal line. An entry
+    that cannot be read leaves its group as it was."""
+    weapons, names = [], []
+    for n in ch.weapons:
+        entry = next((e for e in entries if e.get("id") == n.weapon.name), None)
+        if entry is not None:
+            try:
+                new = _read_again(n, entry)
+            except (TypeError, ValueError, KeyError, OverflowError):
+                new = n
+            if new != n:
+                names.append(new.title or n.weapon.name)
+                n = new
+        weapons.append(n)
+    new = replace(ch, weapons=tuple(weapons)) if names else ch
+    return commit(new, "follow_groups", ", ".join(names), {"name": ", ".join(names)})
+
+
 @command
 def set_group_grants(ch, wid="", entry=None):
     """Package 79b: the group was edited in the player's catalog ("add a maneuver to the group"): what the node brings,
@@ -125,11 +152,9 @@ def set_group_grants(ch, wid="", entry=None):
     if n is None or not isinstance(entry, dict) or entry.get("id") != wid:
         _refuse(wid)
     try:
-        fresh = mst.node_from_entry(entry)
+        new = _read_again(n, entry)
     except (TypeError, ValueError, KeyError, OverflowError) as e:
         raise CommandError("bad entry %s: %s" % (wid, e), "bad_entry", values=(wid,))
-    new = replace(n, title=fresh.title or n.title, style=fresh.style, maneuvers=fresh.maneuvers,
-                  stances=fresh.stances, pools=fresh.pools, lines=fresh.lines, stance_only=fresh.stance_only)
     return commit(replace(ch, weapons=tuple(new if e.weapon.name == wid else e for e in ch.weapons)),
                   "set_group_grants", "%s: what it brings" % wid, {"name": new.title or wid})
 

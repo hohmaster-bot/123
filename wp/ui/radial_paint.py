@@ -8,6 +8,7 @@ from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter, QPainterPath, Q
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import radial as geo
+from wp.app import radial_ways as rw
 from wp.ui import attack_list
 from wp.ui import icons as ui_icons
 from wp.ui import radial_ring as ring_ui
@@ -70,9 +71,11 @@ class Shown:
         cell, st = self.circles[self.page][i], self.states[i]
         if cell["kind"] == qc.ATTACK:
             r = next((r for r in qm.attacks(self.win.session) if r["id"] == cell["id"]), None)
-            if r is not None:
-                return st.name, NL.join((attack_list.hit_tip(tr, r), attack_list.crit_text(tr, r), "",
-                                         attack_list.damage_text(tr, r), attack_list.damage_tip(tr, r)))
+            if r is not None:            # package 84: the inner sector IS the ordinary attack, and says so
+                head = "%s: %s" % (tr("attack.ordinary"), st.name)
+                return head, NL.join((rw.attack_price(self.win.session, tr), attack_list.hit_tip(tr, r),
+                                      attack_list.crit_text(tr, r), "", attack_list.damage_text(tr, r),
+                                      attack_list.damage_tip(tr, r)))
         lines = [tr("quick.kind." + cell["kind"]) if not st.unknown else "", self.lives[i], st.why if st.why != self.lives[i] else "",
                  st.text[:TEXT_MAX]]
         return st.name, NL.join(x for x in lines if x)

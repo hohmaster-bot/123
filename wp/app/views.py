@@ -9,6 +9,7 @@ from wp.catalog import schema as cat
 from wp.commands.base import CommandError
 from wp.commands import action_cmds, edit_cmds, notebook_cmds, reaction_cmds
 from wp.core import ac as acm
+from wp.core import pain as pn
 from wp.core import rest as rs
 from wp.model import active_list as al
 from wp.model import attack_view as av
@@ -53,6 +54,7 @@ def resources(ch, session=None):
     return {"hp": _pool(dv.hp_pool(ch)), "temp_hp": dv.temp_hp_total(ch), "balance": _pool(dv.balance_pool(ch)),
             "bp": _pool(dv.bp_pool(ch)), "spirit": _pool(dv.spirit_pool(ch)), "mana": _pool(dv.mana_pool(ch)),
             "comfort": _pool(dv.comfort_pool(ch)), "pain": dv.pain_total(ch), "ot": ch.trauma,
+            "pain_penalty": pn.penalty(dv.pain_total(ch), dv.pain_profile(ch)),
             "overload": ch.overload, "reactions": _pool(reaction_cmds.reactions_pool(ch)),
             "pools": tuple((p.pid, p.name, _pool_row(ch, p)) for p in pv.ordered(ch)),
             "pool_info": pool_actions.info(ch),                  # package 68: the place, the source, the actions

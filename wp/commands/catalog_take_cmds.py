@@ -321,6 +321,12 @@ def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None, 
         return summon_cmds.taken(ch, entry)
     if kind == "trainings":
         return _training(ch, entry, check)
+    if kind == "organizations":              # package 84 A: a brand card (free)
+        from wp.commands import org_cmds
+        new, org = org_cmds.taken(ch, entry)
+        if new is ch:
+            raise CommandError("%s is already on the sheet" % org.name, "org_taken", values=(org.name,))
+        return new
     if kind == "statuses":
         return _status(ch, entry)
     if kind == "skills":

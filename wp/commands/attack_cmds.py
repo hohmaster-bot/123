@@ -13,6 +13,7 @@ from wp.commands.base import CommandError, command, commit
 from wp.commands.item_cmds import check_wearable
 from wp.core import effects as ef
 from wp.core.effects import Effect, Status
+from wp.model import counted
 from wp.model import press
 from wp.model import standard as std
 from wp.model import attack_view as av
@@ -222,7 +223,7 @@ def use_attack(ch, rid="", way="", label=""):
     The "attack" button (package 16 C): one use of an attack record. The iterative counter +1; the view shows the
     penalty of the NEXT attack. Refused for an unknown or unavailable record. Package 39 P4 (audit): the default
     unarmed record (always shown, not stored) counts too."""
-    record = next((r for r in ch.attacks + rec.visible(ch) if r.rid == rid), None)
+    record = next((r for r in rec.records(ch) + rec.visible(ch) if r.rid == rid), None)
     if record is None:
         raise CommandError("no attack record %r" % (rid,), "no_attack_record", values=(rid,))
     ok, why = rec.attack_available(ch, record)
@@ -230,18 +231,20 @@ def use_attack(ch, rid="", way="", label=""):
         raise CommandError("attack %s is not available: take %s in hand" % (rid, ", ".join(why["missing"]) or "?"),
                            "attack_not_available", values=(rid,), missing=tuple(why["missing"]))
     pen = itv.penalty(ch, record)
+    holds = ch.in_combat and counted.holds_series(ch, record.group)   # package 84: the series stands still
+    step = 0 if holds else 1
     if way not in ("",) + std.WAYS:
         raise CommandError("unknown way of an attack %r" % (way,), "no_attack_record", values=(way,))
     if record.cost_reactions:          # an attack of opportunity / readied attack record (package 22 A2)
         from wp.commands import reaction_cmds
         ch = reaction_cmds.spend(ch, record.cost_reactions)
     ch, info = pay_press(ch, press.of(record, press.attack(ch)),           # package 83 B
-                         {"iterative": pen, "count": ch.iterative_count + 1})
+                         {"iterative": pen, "count": ch.iterative_count + step})
     if ch.in_combat:                   # package 83 D5: a status "after N attacks"
-        ch = status_cmds.after_attack(ch)
+        ch = counted.after_attack(ch, record.group)
         if way == std.AGGRESSIVE:      # its own status is put after the count: not itself
             ch = _aggressive(ch, label or way)
-    return commit(replace(ch, iterative_count=ch.iterative_count + 1), "use_attack",
+    return commit(replace(ch, iterative_count=ch.iterative_count + step), "use_attack",
                   "attack %s, iterative %d" % (rid, pen), info)
 
 
@@ -250,7 +253,7 @@ def free_attack(ch, rid=""):
     """A free attack (package 79b F, the owner: chosen on a reaction, no iterative penalty): one reaction is spent, the
     series does not count it. Refused: unknown, not available, not qualified (weapons.md "no free attacks"), no
     reaction left."""
-    record = next((x for x in ch.attacks + rec.visible(ch) if x.rid == rid), None)
+    record = next((x for x in rec.records(ch) + rec.visible(ch) if x.rid == rid), None)
     if record is None:
         raise CommandError("no attack record %r" % (rid,), "no_attack_record", values=(rid,))
     ok, why = rec.attack_available(ch, record)
@@ -263,8 +266,6 @@ def free_attack(ch, rid=""):
                            values=(rid,))
     from wp.commands import reaction_cmds
     new = reaction_cmds.spend(ch, 1)
-    if new.in_combat:                  # package 83 D5: a free attack is an attack too
-        new = status_cmds.after_attack(new)
     return commit(new, "free_attack", "free attack %s" % rid, {"left": reaction_cmds.reactions_current(new)})
 
 

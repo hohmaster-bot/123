@@ -13,7 +13,8 @@ No Qt here; nothing is computed, only named.
 from wp.core import effects as ef
 
 RACE, CLASS, FEAT = "race", "class", "feat"
-KINDS = ("status", RACE, CLASS, FEAT, "item", "injury", "quirk", "template", "training", "mechanics", "manual", "group")
+KINDS = ("status", RACE, CLASS, FEAT, "item", "injury", "quirk", "template", "training", "mechanics", "manual", "group",
+         "organisation")
 GROUP = "group"                            # package 79b: a stance or a resource of a weapon group / style
 TRAINING, MECHANICS, MANUAL = "training:", "mechanics:", "source:"
 
@@ -66,6 +67,9 @@ def record(ch, src):
     for t in ch.templates:
         if src in (t.tid, t.name):
             return t.name or t.tid, "template"
+    for o in ch.organisations:
+        if src == o.oid:
+            return o.name, "organisation"
     return None
 
 

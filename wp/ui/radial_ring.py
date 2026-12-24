@@ -21,9 +21,13 @@ def arc(menu, i):
 
 
 def pages(menu, i):
-    """The ways of the sector i by ring pages; () = none."""
+    """The ways of the sector i by ring pages; () = none. The pages turn only when the player switched that on
+    (package 84, off by default): else one page, what does not fit is in the attack list."""
     ways = menu.ways_of[i] if i < len(menu.ways_of) else ()
-    return geo.pages(ways, geo.per_page(menu.ring, arc(menu, i))) if ways else ()
+    if not ways:
+        return ()
+    per = geo.per_page(menu.ring, arc(menu, i))
+    return geo.pages(ways if menu.scroll else rw.fitted(ways, per), per)
 
 
 def page_line(menu, i):

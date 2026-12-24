@@ -1,0 +1,261 @@
+{
+ "kind": "organizations",
+ "format": 1,
+ "title": "Organisations of Ranniag (package 84 A)",
+ "counter": 0,
+ "retired": [],
+ "meta": {},
+ "source": {
+  "id": "core",
+  "name": "Базовые",
+  "name_i18n": {
+   "en": "Core"
+  }
+ },
+ "entries": [
+  {
+   "id": "gacha",
+   "name": "Корпус Гача",
+   "name_en": "Gacha Corps",
+   "module": "ranniag",
+   "link": "https://docs.google.com/document/d/1w2n5qFhPIEcv3F6d1dXenZFmdQP4uXJtHcSwVggB3GQ/edit",
+   "stamp_form": "triangle",
+   "stamp_color": "green",
+   "text": "+2 Выживание, +2 Знание (природа). Вас нельзя обнаружить нюхом.",
+   "effects": [
+    {
+     "target": "skill:survival",
+     "value": 2
+    },
+    {
+     "target": "skill:know_nature",
+     "value": 2
+    }
+   ],
+   "lines": [
+    {
+     "lid": "autonomy",
+     "condition": "Автономия 2+",
+     "text": "+3 Поиск, +3 Скрытность",
+     "effects": [
+      {
+       "target": "skill:search",
+       "value": 3
+      },
+      {
+       "target": "skill:stealth",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "lid": "monsters",
+     "condition": "Монстры 1+",
+     "text": "+1 БП (максимум)",
+     "effects": [
+      {
+       "target": "bp_max",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "lid": "dark_path",
+     "condition": "Мрачный Путь 1+",
+     "text": "+2 Воля",
+     "effects": [
+      {
+       "target": "save:will",
+       "value": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iron_fist",
+   "name": "Железный Кулак",
+   "name_en": "Iron Fist",
+   "module": "ranniag",
+   "link": "https://docs.google.com/document/d/1w2n5qFhPIEcv3F6d1dXenZFmdQP4uXJtHcSwVggB3GQ/edit",
+   "stamp_form": "square",
+   "stamp_color": "yellow",
+   "text": "+1 Прочность каждой вещи.",
+   "effects": [
+    {
+     "target": "item_hardness",
+     "value": 1
+    }
+   ],
+   "lines": [
+    {
+     "lid": "materialism",
+     "condition": "Материализм 3+",
+     "text": "70 %: в конце миссии вещь не теряет ХП",
+     "chance": 70
+    }
+   ]
+  },
+  {
+   "id": "mordo",
+   "name": "Архивариусы Мордо",
+   "name_en": "Archivists of Mordo",
+   "module": "ranniag",
+   "link": "https://docs.google.com/document/d/1w2n5qFhPIEcv3F6d1dXenZFmdQP4uXJtHcSwVggB3GQ/edit",
+   "stamp_form": "circle",
+   "stamp_color": "violet",
+   "text": "+2 Знание (история), +2 Знание (религия).",
+   "effects": [
+    {
+     "target": "skill:know_history",
+     "value": 2
+    },
+    {
+     "target": "skill:know_religion",
+     "value": 2
+    }
+   ],
+   "lines": [
+    {
+     "lid": "knowledge2",
+     "condition": "Знания 2+",
+     "text": "Истории деградируют на 1 медленнее"
+    },
+    {
+     "lid": "knowledge3",
+     "condition": "Знания 3+",
+     "text": "Квирки считаются на 1 выше"
+    },
+    {
+     "lid": "materialism",
+     "condition": "Материализм 3+",
+     "text": "Продажа товаров: +10 % маржи"
+    },
+    {
+     "lid": "oath",
+     "condition": "Хранитель клятв 1+",
+     "text": "В конце боя: восстановить 2 ХП, или 1 БП при полных ХП",
+     "button": "oath",
+     "amount": 2,
+     "triggers": [
+      {
+       "tid": "oath",
+       "event": "combat_end",
+       "text": "Архивариусы Мордо: 2 ХП, или 1 БП при полных ХП",
+       "action": "run_command",
+       "target": "org_press",
+       "params": {
+        "lid": "oath"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nikola",
+   "name": "Лавка Николы",
+   "name_en": "Nikola's Shop",
+   "module": "ranniag",
+   "link": "https://docs.google.com/document/d/1QKHn5bdQZAOhs105VNjRuPItUciLcvul2xH7dmkW-oc/edit",
+   "stamp_form": "star",
+   "stamp_color": "blue",
+   "text": "+4 Дипломатия, +1 Харизма.",
+   "effects": [
+    {
+     "target": "skill:diplomacy",
+     "value": 4
+    },
+    {
+     "target": "stat:cha",
+     "value": 1
+    }
+   ],
+   "lines": [
+    {
+     "lid": "dark_path",
+     "condition": "Мрачный Путь 2+",
+     "text": "+1 мана в начале каждого дня, бесплатно",
+     "button": "mana",
+     "amount": 1
+    },
+    {
+     "lid": "success",
+     "condition": "Успех 3+",
+     "text": "Скидка 25 % в этом магазине"
+    },
+    {
+     "lid": "demons",
+     "condition": "Демоны 1+",
+     "text": "+3 Скрытность, +3 Блеф",
+     "effects": [
+      {
+       "target": "skill:stealth",
+       "value": 3
+      },
+      {
+       "target": "skill:bluff",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "lid": "stories",
+     "condition": "Историй 2+",
+     "text": "+50 опыта при первом посещении нового поселения",
+     "button": "xp",
+     "amount": 50
+    }
+   ]
+  },
+  {
+   "id": "kashit",
+   "name": "Врачебный дом Кашит",
+   "name_en": "Kashit Medical House",
+   "module": "ranniag",
+   "link": "https://docs.google.com/document/d/1QKHn5bdQZAOhs105VNjRuPItUciLcvul2xH7dmkW-oc/edit",
+   "stamp_form": "rhombus",
+   "stamp_color": "red",
+   "text": "+4 ХП (максимум).",
+   "effects": [
+    {
+     "target": "hp_max",
+     "value": 4
+    }
+   ],
+   "lines": [
+    {
+     "lid": "materialism",
+     "condition": "Материализм 2+",
+     "text": "+2 Первая помощь, +2 Медицина",
+     "effects": [
+      {
+       "target": "skill:first_aid",
+       "value": 2
+      },
+      {
+       "target": "skill:medicine",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "lid": "abyss",
+     "condition": "Голос Бездны 1+",
+     "text": "+2 Стойкость",
+     "effects": [
+      {
+       "target": "save:fort",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "lid": "soul",
+     "condition": "Вес Души 1+",
+     "text": "Еженедельный доход по членской карте (новичок: 10 МЗ)"
+    }
+   ]
+  }
+ ]
+}

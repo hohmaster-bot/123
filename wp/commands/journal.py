@@ -21,16 +21,17 @@ KIND = {
     "damage": ("take_damage", "take_hit", "damage_to_balance", "pay_hp_cost", "spend_balance"),
     "heal": ("restore", "set_value", "set_temp_hp", "restore_mana"),
     "status": ("add_status", "activate_status", "remove_status", "delete_status", "set_status_duration",
-               "set_status_stacks", "shed_status",
+               "set_status_stacks", "set_status_attacks", "shed_status",
                "set_status_hidden", "set_status_favorite", "set_negative_state"),
     "charges": ("spend_charge", "set_charges", "restore_charges", "spend_pool", "restore_pool", "add_pool",
                 "pool_action", "add_counter", "edit_counter", "change_counter", "move_counter", "remove_counter",
                 "edit_pool", "remove_pool", "spend_bp", "restore_all_balance", "spend_reaction", "restore_reactions",
-                "spend_reroll", "restore_reroll"),
+                "spend_reroll", "restore_reroll", "org_press"),
     "rest": ("short_rest", "long_rest", "long_rest_end_combat"),
     "injury": ("add_injury", "remove_injury"),
     "stance": ("set_active_stance",),
-    "combat": ("start_combat", "end_combat", "tick", "use_attack", "use_maneuver", "free_attack", "set_iterative_count"),
+    "combat": ("start_combat", "end_combat", "tick", "use_attack", "use_maneuver", "free_attack", "set_iterative_count",
+               "fight_cancel", "fight_return", "fight_rollback"),
     "purchase": ("buy_ability", "buy_skill_rank", "buy_hp", "buy_weapon_grade", "buy_base_slot", "buy_shield_grade",
                  "buy_armor_grade", "buy_language", "buy_combat_basics", "buy_maneuver", "buy_item_qualification",
                  "buy_attention_course", "buy_reaction", "buy_seed", "sprout_seed", "make_language_native",
@@ -40,8 +41,9 @@ KIND = {
     "ot": ("remove_ot_comfort", "remove_ot_attention", "raise_heal_rating"),
     "edit": ("edit_sheet", "edit_ability", "edit_rules", "add_entry", "edit_entry", "remove_entry", "effect_add",
              "effect_change", "effect_remove", "catalog_add", "pack_add", "set_race_name", "remove_taken",
-             "set_character_name",
-             "set_mastery", "remove_mastery", "set_mastery_pick", "set_weapon_use", "set_group_grants"),
+             "set_character_name", "take_org", "edit_org", "tick_org_line", "remove_org", "set_item_org",
+             "set_mastery", "remove_mastery", "set_mastery_pick", "set_weapon_use", "set_group_grants",
+               "follow_groups"),
     "notebook": ("add_note", "change_lens", "set_drive_level", "burn_quirk"),
     "note": ("journal_note",),
     "template": ("add_template", "remove_template"),
@@ -51,7 +53,7 @@ KIND = {
 _BY_COMMAND = {c: k for k, cmds in KIND.items() for c in cmds}
 OTHER = "other"
 _PRIMITIVE = (bool, int, float, str, type(None))
-_ID_FIELDS = ("sid", "iid", "fid", "mid", "pid", "rid", "jid", "lid", "name")
+_ID_FIELDS = ("sid", "iid", "fid", "mid", "pid", "rid", "jid", "lid", "oid", "name")
 
 
 def kind_of(command):

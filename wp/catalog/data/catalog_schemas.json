@@ -302,6 +302,12 @@
    {"name": "name_en", "type": "str"}, {"name": "purchase", "type": "str"}, {"name": "params", "type": "dict"},
    {"name": "fields", "type": "list"}, {"name": "price_text", "type": "str"}
   ],
+  "organizations": [
+   {"name": "name_en", "type": "str"}, {"name": "link", "type": "str"}, {"name": "text", "type": "str"},
+   {"name": "effects", "type": "list"}, {"name": "lines", "type": "list"},
+   {"name": "stamp_form", "type": "str", "allowed": ["triangle", "square", "circle", "rhombus", "star"]},
+   {"name": "stamp_color", "type": "str", "allowed": ["yellow", "orange", "red", "pink", "violet", "blue", "turquoise", "green", "white"]}
+  ],
   "mechanics": [
    {"name": "name_en", "type": "str"}, {"name": "text", "type": "str"}, {"name": "effects", "type": "list"},
    {"name": "default", "type": "bool"}
@@ -327,6 +333,7 @@
   "items": {}, "statuses": {}, "skills": {}, "packs": {}, "weapon_groups": {},
   "weapons": {"money": "price_sp"}, "armor_shields": {"money": "price"}, "spells": {"price_rule": "learn_spell"},
   "classes": {}, "class_abilities": {"price": "price"}, "mechanics": {},
+  "organizations": {},
   "summon_templates": {}
  }
 }

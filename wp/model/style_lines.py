@@ -36,7 +36,7 @@ def needs_stance(e, line):
 
 def why_off(ch, e, line):
     """"" while the line works, else "level" / "weapon" / "stance"."""
-    if line.level and mst.level(ch, e.gid) < line.level:
+    if line.level and mst.level_in_use(ch, e.gid, line.kinds) < line.level:      # package 84: THE LEVEL
         return "level"
     if not in_use(ch, e, line.kinds):
         return "weapon"

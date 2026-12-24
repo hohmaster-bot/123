@@ -14,7 +14,7 @@ import json
 import os
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QFrame, QGridLayout, QLabel, QPushButton, QVBoxLayout
+from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import ladder_text as lt
 from wp.app import number_tips as nt
@@ -24,6 +24,7 @@ from wp.ui.blocks import Block
 from wp.ui.flow_layout import FlowLayout
 from wp.ui import roll_copy as rc
 from wp.ui.roll_copy import SAVES
+from wp.ui.score_cell import ScoreCell
 from wp.ui.sources_dialog import open_sources
 
 CELL_PAD = 2                           # px inside a number cell (UI, not a rule)
@@ -191,10 +192,37 @@ class ParametersBlock(GridBlock):
             cell.set_situational(dict(getattr(self, "situational", {}) or {}).get(nid, ()), tr, base_tip)
 
 
+class ModesLine(QWidget):
+    """'flat-footed 10, touch 10' beside the title of the AC (package 84): each with its number as the sides have
+    theirs, its own hover and its sources on a click."""
+    MODES = ("flat_footed", "touch")
+
+    def __init__(self, on_click):
+        super().__init__()
+        lay = QHBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        self.cells = {m: ScoreCell(m, lambda nid, button: on_click(nid)) for m in self.MODES}
+        for cell in self.cells.values():
+            lay.addWidget(cell)
+        self._text = ""
+
+    def show_values(self, tr, values):
+        for mode, cell in self.cells.items():
+            cell.put(tr("ladder.name." + mode), str(values.get(mode, "")), False)
+        self._text = tr("ac.modes", flat=values.get("flat_footed", ""), touch=values.get("touch", ""))
+
+    def text(self):
+        return self._text
+
+
 class AcBlock(GridBlock):
     def __init__(self, pid, item, shell):
         super().__init__(pid, item, shell)
-        self.modes.show()
+        self.head.removeWidget(self.modes)
+        self.modes.hide()
+        self.modes.setParent(None)
+        self.modes = ModesLine(self.open_mode)
+        self.head.addWidget(self.modes)
         self.grid = QGridLayout()
         self.box.addLayout(self.grid, 1)
         self.cells = {}
@@ -205,12 +233,29 @@ class AcBlock(GridBlock):
                     cell.setCursor(Qt.ArrowCursor)
                 self.cells[cid] = cell
                 self.grid.addWidget(cell, r, c)
-        self._tr, self.defense = None, None
+        self._tr, self.defense, self.session = None, None, None
 
     def open_sources(self, nid):
         if nid == "ac:" + SB["ac_you"] or self.win is None:
             return None
         return open_sources(self.win, nid)
+
+    def mode_number(self, mode):
+        """The Sources number behind 'flat-footed' / 'touch'."""
+        if mode == "touch":
+            return "sheet:touch"
+        return "ac:" + dict((self.defense or {}).get("mode_cells", {})).get(mode, "")
+
+    def parts_of(self, number, value, name):
+        """The number's sources as a hover, without the line about the click."""
+        if self.session is None:
+            return ""
+        return "\n".join(nt.tip(self._tr, self.session, number, str(value), name=name).split("\n")[:-1])
+
+    def open_mode(self, mode):
+        if self.win is None or self.defense is None:
+            return None
+        return open_sources(self.win, self.mode_number(mode))
 
     def retranslate(self, tr):
         super().retranslate(tr)
@@ -220,6 +265,7 @@ class AcBlock(GridBlock):
     def refresh(self, session):
         super().refresh(session)
         if session.character is not None:
+            self.session = session
             self.defense = session.view("defense")
             self.situational = session.view("situational")
         self._show()
@@ -233,12 +279,16 @@ class AcBlock(GridBlock):
         tr, d = self._tr, self.defense
         info = pl.ac_cells(d, SB["ac_grid"], SB["ac_you"])
         modes = dict(d.get("modes", {}))
-        self.modes.setText(tr("ac.modes", flat=modes.get("flat_footed", ""), touch=modes.get("touch", "")))
+        self.modes.show_values(tr, modes)
         ladders = dict(d.get("ladders", {}))
         flat = ladders.get(dict(d.get("mode_cells", {})).get("flat_footed"))
         if flat is not None:               # package 81 B: the flat-footed and the touch have their own numbers
             self.modes.setToolTip(lt.titled(tr, ((tr("ladder.name.flat_footed"), flat[0]),
                                                  (tr("ladder.name.touch"), d["touch_parts"]))))
+            for mode, parts in (("flat_footed", flat[0]), ("touch", d["touch_parts"])):
+                title = tr("ladder.name." + mode)
+                head = self.parts_of(self.mode_number(mode), modes.get(mode, ""), title)
+                self.modes.cells[mode].setToolTip("\n".join(x for x in (head, lt.titled(tr, ((title, parts),))) if x))
         for cid, cell in self.cells.items():
             if cid == SB["ac_you"]:
                 cell.caption.setText(tr("ac_cell." + cid))
@@ -259,6 +309,8 @@ class AcBlock(GridBlock):
             said = "" if {ac for _, ac in variants} <= {primary} else ", ".join(
                 tr("ac.variant_value", label=tr(lab), ac=ac) for lab, ac in variants)
             sides = dict(d.get("ladders", {}))
+            made = self.parts_of("ac:" + cid, primary, tr(label))          # package 84: its parts too
+            said = "\n".join(x for x in (made, said) if x)
             cell.set_situational(dict(getattr(self, "situational", {}) or {}).get("ac:" + cid, ()), tr, said,
                                  lt.side(tr, *sides[cid]) if cid in sides else "")
             _repolish(cell, "shield_cell" if shield else "cell")

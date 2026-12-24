@@ -47,7 +47,7 @@ def cells(w, row=0):
 
 # ---------------------------------------------------------------- the state line and the bottom strip (package 70)
 def state(w):
-    return {nid: c.text().split(" ", 1)[1] for nid, c in w.blocks["identity"].state.cells.items()}
+    return {nid: c.text().split(" ", 1)[1] for nid, c in w.blocks["identity"].state.cells.items() if nid != "round"}
 
 
 def _strip():

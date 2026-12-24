@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3806)
+## Лишние ключи (нигде не нужны) (3928)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -376,6 +376,7 @@
 - `choice.icon.polearm`
 - `choice.icon.rifle`
 - `choice.icon.scythe`
+- `choice.icon.shield`
 - `choice.icon.sling`
 - `choice.icon.spear`
 - `choice.icon.staff`
@@ -445,6 +446,20 @@
 - `choice.spell_failure_mode.`
 - `choice.spell_failure_mode.cancel`
 - `choice.spell_failure_mode.zero_balance`
+- `choice.stamp_color.blue`
+- `choice.stamp_color.green`
+- `choice.stamp_color.orange`
+- `choice.stamp_color.pink`
+- `choice.stamp_color.red`
+- `choice.stamp_color.turquoise`
+- `choice.stamp_color.violet`
+- `choice.stamp_color.white`
+- `choice.stamp_color.yellow`
+- `choice.stamp_form.circle`
+- `choice.stamp_form.rhombus`
+- `choice.stamp_form.square`
+- `choice.stamp_form.star`
+- `choice.stamp_form.triangle`
 - `choice.stat.cha`
 - `choice.stat.con`
 - `choice.stat.dex`
@@ -637,10 +652,27 @@
 - `create.lines`
 - `create.maneuver.add`
 - `create.maneuver.at_once`
+- `create.maneuver.for_all`
+- `create.maneuver.for_one`
 - `create.maneuver.from`
+- `create.maneuver.general`
 - `create.maneuver.level`
 - `create.maneuver.title`
 - `create.maneuvers`
+- `create.orgline.add`
+- `create.orgline.amount`
+- `create.orgline.button`
+- `create.orgline.button.mana`
+- `create.orgline.button.none`
+- `create.orgline.button.oath`
+- `create.orgline.button.xp`
+- `create.orgline.chance`
+- `create.orgline.condition`
+- `create.orgline.condition_hint`
+- `create.orgline.condition_needed`
+- `create.orgline.remind`
+- `create.orgline.title`
+- `create.orglines`
 - `create.own_name`
 - `create.pattern`
 - `create.pattern_ok`
@@ -672,6 +704,7 @@
 - `create.type.debuff`
 - `create.type.feat`
 - `create.type.group`
+- `create.type.organization`
 - `create.type.poison`
 - `create.type.race_ability`
 - `create.type.shield`
@@ -1208,6 +1241,59 @@
 - `favorites.unnamed.maneuver`
 - `favorites.unnamed.spell`
 - `favorites.unnamed.status`
+- `fight.back`
+- `fight.back_none`
+- `fight.button`
+- `fight.button_off`
+- `fight.button_tip`
+- `fight.cancel`
+- `fight.cancelled`
+- `fight.change.actions`
+- `fight.change.attention`
+- `fight.change.balance`
+- `fight.change.bp`
+- `fight.change.charges`
+- `fight.change.comfort`
+- `fight.change.count`
+- `fight.change.fight_off`
+- `fight.change.fight_on`
+- `fight.change.food`
+- `fight.change.hp`
+- `fight.change.injury_off`
+- `fight.change.injury_on`
+- `fight.change.mana`
+- `fight.change.money`
+- `fight.change.morale`
+- `fight.change.ot`
+- `fight.change.ov`
+- `fight.change.overload`
+- `fight.change.pain`
+- `fight.change.pool`
+- `fight.change.pressure`
+- `fight.change.reactions`
+- `fight.change.round`
+- `fight.change.series`
+- `fight.change.sheet`
+- `fight.change.slot`
+- `fight.change.spirit`
+- `fight.change.status_count`
+- `fight.change.status_off`
+- `fight.change.status_on`
+- `fight.change.status_rounds`
+- `fight.change.temp_hp`
+- `fight.change.thing`
+- `fight.change.thing_hp`
+- `fight.change.thing_off`
+- `fight.change.thing_on`
+- `fight.empty`
+- `fight.lost.actions`
+- `fight.lost.series`
+- `fight.more`
+- `fight.put_back`
+- `fight.redo`
+- `fight.rollback`
+- `fight.round`
+- `fight.title`
 - `form.bad_bool`
 - `form.bad_data`
 - `form.bad_formula`
@@ -1716,6 +1802,7 @@
 - `journal.cmd.edit_experience_entry`
 - `journal.cmd.edit_level_history`
 - `journal.cmd.edit_maneuver`
+- `journal.cmd.edit_org`
 - `journal.cmd.edit_pool`
 - `journal.cmd.edit_rules`
 - `journal.cmd.edit_sheet`
@@ -1729,7 +1816,11 @@
 - `journal.cmd.equip_item`
 - `journal.cmd.equip_to_slot`
 - `journal.cmd.exchange_comfort`
+- `journal.cmd.fight_cancel`
+- `journal.cmd.fight_return`
+- `journal.cmd.fight_rollback`
 - `journal.cmd.fire_trigger`
+- `journal.cmd.follow_groups`
 - `journal.cmd.free_attack`
 - `journal.cmd.gain_fight_comfort`
 - `journal.cmd.gain_pool`
@@ -1745,6 +1836,7 @@
 - `journal.cmd.move_counter`
 - `journal.cmd.move_hand_item`
 - `journal.cmd.move_item`
+- `journal.cmd.org_press`
 - `journal.cmd.pack_add`
 - `journal.cmd.pack_buy`
 - `journal.cmd.pay_hp_cost`
@@ -1764,6 +1856,7 @@
 - `journal.cmd.remove_level_history`
 - `journal.cmd.remove_maneuver`
 - `journal.cmd.remove_mastery`
+- `journal.cmd.remove_org`
 - `journal.cmd.remove_ot_attention`
 - `journal.cmd.remove_ot_comfort`
 - `journal.cmd.remove_pool`
@@ -1815,6 +1908,7 @@
 - `journal.cmd.set_item_charges`
 - `journal.cmd.set_item_hp`
 - `journal.cmd.set_item_masterwork`
+- `journal.cmd.set_item_org`
 - `journal.cmd.set_iterative_count`
 - `journal.cmd.set_main_hand`
 - `journal.cmd.set_manual_condition`
@@ -1832,6 +1926,7 @@
 - `journal.cmd.set_size`
 - `journal.cmd.set_slots`
 - `journal.cmd.set_spell_damage`
+- `journal.cmd.set_status_attacks`
 - `journal.cmd.set_status_duration`
 - `journal.cmd.set_status_favorite`
 - `journal.cmd.set_status_group`
@@ -1863,7 +1958,9 @@
 - `journal.cmd.swap_slots`
 - `journal.cmd.take_damage`
 - `journal.cmd.take_hit`
+- `journal.cmd.take_org`
 - `journal.cmd.tick`
+- `journal.cmd.tick_org_line`
 - `journal.cmd.transfer_pool_mana`
 - `journal.cmd.undo`
 - `journal.cmd.unequip_hands`
@@ -1954,6 +2051,10 @@
 - `journal.field.weapons`
 - `journal.field.xp_counter`
 - `journal.field.xp_log`
+- `journal.fight.few`
+- `journal.fight.many`
+- `journal.fight.one`
+- `journal.fight.other`
 - `journal.filter`
 - `journal.kind.all`
 - `journal.kind.charges`
@@ -2269,6 +2370,9 @@
 - `lite.state.through`
 - `lite.taken`
 - `lite.through_on`
+- `lite.undo`
+- `lite.undo_none`
+- `lite.undo_tip`
 - `load.heavy`
 - `load.light`
 - `load.limits`
@@ -2422,6 +2526,9 @@
 - `menus.name`
 - `menus.new`
 - `menus.none`
+- `menus.outer_back`
+- `menus.outer_off`
+- `menus.outer_scroll`
 - `menus.preview`
 - `menus.rename`
 - `menus.reset_ask`
@@ -2653,6 +2760,9 @@
 - `radial.ring_page`
 - `radial.rounds`
 - `radial.stance_on`
+- `radial.star`
+- `radial.take_out`
+- `radial.unstar`
 - `reason.creation_needs_step`
 - `reason.creation_not_in_catalog`
 - `reason.creation_other_class`
@@ -2914,6 +3024,7 @@
 - `source.morale_bonus`
 - `source.morale_scale`
 - `source.odd_levels`
+- `source.organisation`
 - `source.ot_stored`
 - `source.pain`
 - `source.pain_ability`
@@ -3046,6 +3157,9 @@
 - `special.form.roll`
 - `special.form.same`
 - `special.form.save`
+- `special.form.scope`
+- `special.form.scope_any`
+- `special.form.scope_group`
 - `special.form.spirit`
 - `special.form.stance`
 - `special.form.stance_free`
@@ -3054,6 +3168,7 @@
 - `special.form.strikes`
 - `special.form.text`
 - `special.form.text_hit`
+- `special.form.this_round`
 - `special.form.title`
 - `special.form.to_hit`
 - `special.form.until_ended`
@@ -3109,6 +3224,8 @@
 - `spell_damage.maxed`
 - `spell_damage.part`
 - `spell_damage.percent`
+- `spell_picture.choose`
+- `spell_picture.drop`
 - `spell_status.ask_rounds`
 - `spell_status.escape`
 - `spell_status.formula`
@@ -3148,6 +3265,8 @@
 - `state.ot`
 - `state.overload`
 - `state.pain`
+- `state.pain_tip`
+- `state.round`
 - `status.aftermath_note`
 - `status_add.actions`
 - `status_add.after`
@@ -3256,6 +3375,7 @@
 - `status_window.tip.state`
 - `status_window.tip.timer`
 - `status_window.title`
+- `statuses.attacks_ask`
 - `statuses.attacks_left`
 - `statuses.dice`
 - `statuses.empty_kind`
@@ -3264,6 +3384,7 @@
 - `statuses.filter.all`
 - `statuses.infinite`
 - `statuses.long_rest`
+- `statuses.menu.attacks`
 - `statuses.menu.delete`
 - `statuses.menu.effects`
 - `statuses.menu.form`
@@ -3378,6 +3499,7 @@
 - `tabs_page.catalog_kind.feats`
 - `tabs_page.catalog_kind.items`
 - `tabs_page.catalog_kind.mechanics`
+- `tabs_page.catalog_kind.organizations`
 - `tabs_page.catalog_kind.packs`
 - `tabs_page.catalog_kind.race_abilities`
 - `tabs_page.catalog_kind.skills`

@@ -150,6 +150,8 @@ class Status:
     ignores_iterative: bool = False
     attacks: int = 0                   # package 83 D5: ends after so many attacks (0 = no such end)
     attacks_used: int = 0              # the attacks counted since it was switched on
+    attack_group: str = ""             # package 84: only attacks of this weapon group count ("" = any)
+    this_round: bool = False           # package 84: goes at the next round
     lowers_balance_cap: bool = False   # DoT flag: its hits lower the balance cap in combat
     temp_hp_left: int = 0              # temp HP given by this status, lasting as long as the status
     active: bool = True
@@ -228,7 +230,9 @@ class Times(Effect):
 def times_of(status):
     """How many times the numbers of this status count."""
     n = status.stacks
-    return 1 if n <= 1 or uses_stacks(status) else n
+    if n <= 1 or status.attacks or uses_stacks(status):  # package 84: a number of attacks multiplies nothing
+        return 1
+    return n
 
 
 def counted(e, n):
@@ -264,7 +268,14 @@ def tick_restore(status):
 
 def shown_name(status):
     """The name of a status as every list shows it: with its number from two stacks on ("... x2")."""
-    return status.name + mark(status.stacks)
+    return status.name + mark_of(status)
+
+
+def mark_of(status):
+    """The mark beside the name: the attacks left of a status for N attacks (from one on), else its stacks."""
+    if status.attacks and status.active:
+        return " \u00d7%d" % max(0, status.attacks - status.attacks_used)
+    return mark(status.stacks)
 
 
 def mark(stacks):

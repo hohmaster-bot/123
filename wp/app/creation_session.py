@@ -27,7 +27,8 @@ class DraftSession(Session):
         self.notes_title = notes_title
         self.characters_dir, self.user_dir, self.clock = real.characters_dir, real.user_dir, real.clock
         self.character, self.name, self.dirty_since = None, "", None
-        self._subscribers, self._undo, self._redo = [], [], []
+        self._subscribers = []
+        self._forget_steps()
         self.editor_mode = False
         self.notes = ()
         self.ask_typed = self.ask_on_self = self.ask_negative_state = None
@@ -154,6 +155,9 @@ class DraftSession(Session):
         if keys:
             self.draft["steps"] = [s for s in self.draft["steps"] if not (
                 s["cmd"] == command and all(s["params"].get(k) == params.get(k) for k in keys))]
+
+    def _record(self, before, command):
+        pass                               # no combat log for a draft
 
     def undo(self):
         return DispatchResult(False, reason="nothing_to_undo")

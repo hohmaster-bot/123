@@ -24,7 +24,7 @@ from wp.settings import schema as sch
 from wp.settings import settings_cmds as sc
 from wp.settings import store as st
 
-OWN_FIELDS = ("quick_layout", "radial_menus", "notes")
+OWN_FIELDS = ("quick_layout", "radial_menus", "radial_outer_off", "radial_outer_scroll", "notes")
 OWN_KEYS = ("pool_order", "pools_large")
 NAMES = ("id", "name")
 SHIPPED = FrozenDict()                 # a content with nothing in it = the look of the program

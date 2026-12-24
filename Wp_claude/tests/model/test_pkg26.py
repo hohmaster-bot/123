@@ -67,7 +67,7 @@ S.case("a-presets", "combat.md: shift 1, move 1, standard 2, full round 3, compl
 S.case("a-sources", "pkg 26 A: the tooltip lists the base 3 and the effect +1", (("base", 3), ("haste", 1)))(
     lambda: tuple((s, v) for s, v, _ in ac.actions_view(Character(statuses=(HASTE,)))["sources"]))
 S.case("a-topics", "pkg 26 A: the topics table names spend_actions / restore_actions",
-       (("combat", "resources", "log"), ("combat", "resources", "log")))(
+       (("combat", "resources", "maneuvers", "log"), ("combat", "resources", "maneuvers", "log")))(
     lambda: (sm.topics_of("spend_actions"), sm.topics_of("restore_actions")))
 
 

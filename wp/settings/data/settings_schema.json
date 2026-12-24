@@ -21,6 +21,7 @@
   {"id": "roll_lucky", "domain": "app", "type": "bool", "default": false, "group": "general"},
   {"id": "sources_show_all", "domain": "app", "type": "bool", "default": false, "group": "display"},
   {"id": "dialog_sizes", "domain": "app", "type": "map", "value": "point", "default": {}, "group": "windows"},
+  {"id": "window_places", "domain": "app", "type": "map", "value": "point", "default": {}, "group": "windows"},
   {"id": "resource_style", "domain": "app", "design": true, "type": "enum", "default": "glass", "allowed": ["glass", "flat"], "group": "display"},
   {"id": "resource_size", "domain": "app", "design": true, "type": "map", "value": "point", "default": {"hp": [280, 20], "balance": [280, 14], "spirit": [280, 14], "mana": [280, 14], "pool": [280, 14], "account": [280, 14]}, "group": "display"},
   {"id": "pool_order", "domain": "app", "type": "list", "item": "string", "default": [], "group": "display"},
@@ -81,6 +82,7 @@
    {"id": "name", "type": "string"}, {"id": "panels", "type": "list"}, {"id": "cells", "type": "list"},
    {"id": "doll", "type": "map"}, {"id": "quick_cells", "type": "int", "min": 4, "max": 24},
    {"id": "quick_columns", "type": "int", "min": 1, "max": 24}, {"id": "quick_layout", "type": "list"}, {"id": "radial_menus", "type": "list"}, {"id": "strips", "type": "list"},
+   {"id": "radial_outer_off", "type": "list"}, {"id": "radial_outer_scroll", "type": "bool"},
    {"id": "tab_rows", "type": "int", "min": 0, "max": 16}, {"id": "notes", "type": "list"}
   ],
   "lite": [

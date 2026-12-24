@@ -8,7 +8,9 @@ Package 64 (owner 2026-12-15, Q448): every line in the player's language (wp/app
 its values by name, never the command id); the text filter searches that line too.
 Read-only otherwise: nothing else changes the character (D25).
 """
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QListWidget, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLineEdit, QListWidget, QListWidgetItem, QPushButton,
+                               QVBoxLayout, QWidget)
 
 from wp.app import ui_data
 from wp.i18n import i18n
@@ -60,7 +62,15 @@ class JournalPage(QWidget):
             self.kind.addItem("")
         for _ in MODES:
             self.mode.addItem("")
-        self.lines = []
+        self.lines, self.open_fights = [], set()
+        self.list.itemClicked.connect(self.toggle_fight)        # package 84 L3: a fight is one line, a press opens it
+        self.list.itemActivated.connect(self.toggle_fight)
+
+    def toggle_fight(self, item):
+        fight = item.data(Qt.UserRole)
+        if fight is not None:
+            self.open_fights ^= {fight}
+            self._show()
 
     def retranslate(self, tr):
         self._tr = tr
@@ -102,13 +112,32 @@ class JournalPage(QWidget):
         self.redo_button.setEnabled(s.can_redo())
         from wp.app import journal_text as jt
         lang = s.setting("language") if s.setting("language") in i18n.LANGS else i18n.BASE
-        self.lines = sl.journal_lines(self.source(), self.kinds[max(0, self.kind.currentIndex())], self.text.text(),
-                                      lambda e: jt.line(e, lang, s.character))
+        log = self.source()
+        kind, text = self.kinds[max(0, self.kind.currentIndex())], self.text.text()
+        self.lines = sl.journal_lines(log, kind, text, lambda e: jt.line(e, lang, s.character))
+        row = self.list.currentRow()
         self.list.clear()
         from wp.app import ability_hits as ah     # package 64: the time as the player reads it (14.12.2026 13:07)
+        fights, seen = sl.fights(log), set()
+        rounds = {}
+        for e in log:
+            if e.seq in fights:
+                rounds[fights[e.seq]] = max(rounds.get(fights[e.seq], 1), e.round)
         for e in self.lines:
-            self.list.addItem("%s  [%s]  %s" % (ah.when_text(e.at) or "-", self._tr("journal.kind." + e.kind),
-                                                 jt.line(e, lang, s.character)))
+            fight = fights.get(e.seq)
+            opened = fight in self.open_fights or bool(kind or text)       # a search looks inside
+            if fight is not None and fight not in seen:
+                seen.add(fight)
+                n = rounds[fight]
+                head = QListWidgetItem("%s  %s %s" % (ah.when_text(e.at) or "-", "\u25be" if opened else "\u25b8",
+                                                      i18n.plural("journal.fight", n, lang)))
+                head.setData(Qt.UserRole, fight)
+                self.list.addItem(head)
+            if fight is None or opened:
+                self.list.addItem("%s%s  [%s]  %s" % ("    " if fight is not None else "", ah.when_text(e.at) or "-",
+                                                     self._tr("journal.kind." + e.kind), jt.line(e, lang, s.character)))
+        if 0 <= row < self.list.count():
+            self.list.setCurrentRow(row)
 
     # ------------------------------------------------------------ actions (Session only)
     def set_mode(self, index):

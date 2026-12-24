@@ -10,6 +10,7 @@ from wp.core import bonuses as bo
 from wp.core import weapons as wpn
 from wp.model import attack_view as av
 from wp.model import blocks as blk
+from wp.model import counted
 from wp.model import derived_view as dv
 from wp.model import iterative as itv
 from wp.model import records as rec
@@ -80,6 +81,7 @@ def _typed(ch, mid, record):
 def number(ch, mid, record=None):
     """The roll of the maneuver mid: without a weapon the general CMB, with one + the mastery attack bonus of the group
     it is used with and -4 below the required level; then the penalty of the round."""
+    ch = counted.view(ch, record.group if record is not None else None)      # package 84
     plain = stv.cmb(ch)
     total = sum(v for label, v in plain.lines if label != "bonuses") + _typed(ch, mid, record)
     if record is not None:

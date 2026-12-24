@@ -2,9 +2,9 @@
 and counts as an attack; the roll is written by the window from the sheet of before the press."""
 from dataclasses import replace
 
-from wp.commands import status_cmds
 from wp.commands.action_cmds import pay_press
 from wp.commands.base import CommandError, command, commit
+from wp.model import counted
 from wp.model import iterative as itv
 from wp.model import standard as std
 
@@ -21,6 +21,8 @@ def use_standard(ch, mid="", record=""):
     info = {"iterative": itv.penalty(ch, used), "count": ch.iterative_count, "number": std.number(ch, mid, used)}
     new, info = pay_press(ch, n, info)
     if ch.in_combat:
-        new = status_cmds.after_attack(replace(new, iterative_count=ch.iterative_count + 1))
-        info["count"] = ch.iterative_count + 1
+        gid = used.group if used is not None else None
+        count = ch.iterative_count + (0 if counted.holds_series(ch, gid) else 1)
+        new = counted.after_attack(replace(new, iterative_count=count), gid)
+        info["count"] = count
     return commit(new, "use_standard", "standard maneuver %s" % mid, info)

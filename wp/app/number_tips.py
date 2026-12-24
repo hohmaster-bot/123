@@ -39,6 +39,8 @@ def row_name(tr, session, row):
     raw = row["name"] if isinstance(row, dict) else str(row)
     via = tuple(row.get("via", ())) if isinstance(row, dict) else ()
     text = _raw_name(tr, session, raw)
+    if isinstance(row, dict) and row.get("record") == "organisation":      # package 84 A2
+        text = tr("source.organisation", name=text)
     return tr("sources.via", name=text, via=", ".join(via)) if via else text
 
 

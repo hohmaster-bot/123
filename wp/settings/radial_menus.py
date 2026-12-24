@@ -19,6 +19,7 @@ from wp.settings import settings_cmds as sc
 from wp.settings import store as st
 
 FIELD, MODE = "radial_menus", "classic"
+OFF, SCROLL = "radial_outer_off", "radial_outer_scroll"       # package 84: the outer circle
 NEW = "menu_%d"
 
 
@@ -130,6 +131,39 @@ def menu_delete(app, mid=""):
     rows = _now(app)
     rows.remove(_find(rows, mid))
     return _save(ky.without(app, ky.MENU + mid), rows, id=mid)
+
+
+def outer_off(profile):
+    """((key, name), ...) of the cells taken out of the outer circles."""
+    return tuple((str(d.get("key")), str(d.get("name") or d.get("key"))) for d in (profile or {}).get(OFF) or ()
+                 if hasattr(d, "get") and d.get("key"))
+
+
+def outer_scroll(profile):
+    return bool((profile or {}).get(SCROLL))
+
+
+def _set_profile(app, **fields):
+    prof = dict(st.profile(app, MODE), **fields)
+    return sc.SettingsResult(sc._with_profile(app, MODE, st.freeze(prof)), {})
+
+
+@sc.settings_command
+def menu_outer_off(app, key="", name=""):
+    """A cell goes from the outer circles (for every weapon)."""
+    rows = [{"key": k, "name": n} for k, n in outer_off(st.profile(app, MODE)) if k != key]
+    return _set_profile(app, **{OFF: rows + [{"key": str(key), "name": str(name)}]})
+
+
+@sc.settings_command
+def menu_outer_back(app, key=""):
+    rows = [{"key": k, "name": n} for k, n in outer_off(st.profile(app, MODE)) if k != key]
+    return _set_profile(app, **{OFF: rows})
+
+
+@sc.settings_command
+def menu_outer_scroll(app, on=False):
+    return _set_profile(app, **{SCROLL: bool(on)})
 
 
 def missing(rows):

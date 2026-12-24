@@ -9,6 +9,8 @@
   automatically. Passive group bonuses (balance regen +1, parry...) come from the
   primary records' groups; "Unarmed combat" bonuses always work, even when armed.
 """
+from dataclasses import replace
+
 from wp.catalog.weapons_catalog import BASIC, CONTACT, UNARMED_COMBAT
 from wp.core import bonuses as bo
 from wp.core import weapons as wpn
@@ -55,6 +57,23 @@ def in_hands_ids(ch):
 def held_ids(ch):
     """Items in the hands, in list order (data for the UI: "in hands: sword A, shield A")."""
     return tuple(it.iid for it in ch.items if itm.in_hand(it))
+
+
+def read(ch, r):
+    """The record in force (package 84): a way the weapon no longer has counts as the automatic one. The stored record
+    is not changed, so the old group back on the thing brings the old choice back."""
+    it = next((x for x in ch.items if x.iid == r.item), None)
+    if it is None or r.item == UNARMED or itm.unarmed(it) or natural.is_ref(r.item):
+        return r
+    allowed = tuple(mst.ways(ch, it)) + attack_groups(it)
+    if not allowed or r.group in allowed:
+        return r
+    return replace(r, group=mst.auto_way(ch, it) or allowed[0])
+
+
+def records(ch):
+    """The stored attack records as they count now (read)."""
+    return tuple(read(ch, r) for r in ch.attacks)
 
 
 def is_unarmed(ch, iid):
@@ -122,7 +141,7 @@ def visible(ch):
     """Records of weapons in the hands (a weapon without one: default_record), the unarmed record (explicit or default)
     and its copies, the natural attacks."""
     held = {i for i in in_hands_ids(ch) if not is_unarmed(ch, i)}
-    out = [r for r in ch.attacks if r.item in held]
+    out = [r for r in records(ch) if r.item in held]
     out += [r for r in (default_record(ch, it) for it in ch.items if it.iid in held) if r is not None]
     unarmed = [r for r in ch.attacks if r.item == UNARMED]
     out += unarmed or [default_unarmed()]
@@ -156,7 +175,7 @@ def group_picks(ch, gid):
 def main_record(ch, iid):
     """The item's main attack record: every record of an item is a main record (package 12 B); with several,
     the primary one, else the first (assumption Q76). None if the item has no record."""
-    recs = [r for r in ch.attacks if r.item == iid]
+    recs = [r for r in records(ch) if r.item == iid]
     marked = [r for r in recs if r.primary]
     return (marked or recs or [None])[0]
 

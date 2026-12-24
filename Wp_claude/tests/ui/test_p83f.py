@@ -211,7 +211,7 @@ def _():
         # Discharge: all 4 Spark, 4 damage of fire
         (0, 4, ("fire", 4)),
         # zero initiative: +1 balance (regen: level + Con, at least 1). Sky: -10, the status; three presses without
-        # penalty, then it is gone and the penalty is back (the fifth attack of the round: -20)
+        # penalty and do not move the series (package 84), then it is gone: the second attack of the series, -5
         (27, True, True), (0, 0, 0), (False, True),
         # Opening: the whole balance, no action, the save 13 + 10
         (0, ("fort", 23)),
@@ -248,7 +248,7 @@ def _():
         pens.append(r.info["iterative"])
     status = next(x for x in s.character.statuses if x.name == "Dragon")
     after = s.dispatch("use_attack", rid=view(s, "Thorn").weapons[0].record)
-    fifth = (status.active, after.info["iterative"] == -20)
+    fifth = (status.active, after.info["iterative"] == -5)
     assert s.dispatch("tick").ok
     before = actions_current(s.character)
     info = press(s, "Opening")

@@ -145,6 +145,10 @@ class SpecialFields:
         self.status_rounds = _spin(own.get("full_ticks", 0), 0, special=tr("special.form.until_ended"))
         self.status_attacks = _spin(own.get("attacks", 0), 0, special=tr("special.form.any_attacks"))
         self.status_attacks.setPrefix(tr("special.form.after_attacks"))
+        self.status_scope = _combo([(v, tr("special.form.scope_" + (v or "group"))) for v in ("", "any")],
+                                   own.get("attack_scope", ""))        # package 84: which attacks count
+        self.status_round = QCheckBox(tr("special.form.this_round"))
+        self.status_round.setChecked(bool(own.get("this_round")))
         self.status_effects = EffectsBox(self.win, "effects", own.get("effects", ()), tr("special.form.status"))
         self.save = _combo([(v, tr("number." + v) if v else tr("special.form.none")) for v in sf.SAVES],
                            sp.get("save_kind", ""))
@@ -172,23 +176,27 @@ class SpecialFields:
         add(tr("special.form.give_pool"), _row(self.give_pool, self.give_amount))
         add(tr("special.form.give_balance"), self.give_balance)
         add(tr("special.form.status"), _row(self.status, self.status_name, self.status_rounds, self.status_attacks))
+        add(tr("special.form.scope"), self.status_scope)
+        add("", self.status_round)
         add("", self.status_effects)
         add(tr("special.form.save"), _row(self.save, self.dc))
         add(tr("special.form.text_hit"), self.text_hit)
         add("", self.at_start)
         for w in (self.crit, self.status, self.save):
             w.currentIndexChanged.connect(lambda _=0: self.sync())
+        self.status_attacks.valueChanged.connect(lambda _=0: self.sync())
 
     def signals(self):
         """Every signal of a change, for the live line."""
         out = [w.currentIndexChanged for w in (self.with_what, self.damage_mode, self.dtype, self.pool, self.roll,
-                                                self.crit, self.stance, self.give_pool, self.status, self.save)]
+                                                self.crit, self.stance, self.give_pool, self.status, self.save,
+                                                self.status_scope)]
         out += [w.valueChanged for w in (self.balance, self.pool_amount, self.actions, self.to_hit, self.damage,
                                          self.die_steps, self.crit_n, self.strikes, self.penalized, self.extra_strikes,
                                          self.extra_to_hit, self.spirit, self.mana, self.reactions, self.give_amount,
                                          self.give_balance, self.status_rounds, self.status_attacks)]
         out += [w.toggled for w in (self.balance_all, self.pool_all, self.add_str, self.per_natural, self.no_iterative,
-                                    self.no_advance, self.stance_free, self.at_start)]
+                                    self.no_advance, self.stance_free, self.at_start, self.status_round)]
         out += [w.textChanged for w in (self.dice, self.dc, self.text, self.text_hit, self.status_name)]
         return out + list(a.toggled for a in self.kind_actions.values())
 
@@ -207,6 +215,8 @@ class SpecialFields:
             own = self.status.currentData() == sf.OWN_STATUS
             for w in (self.status_name, self.status_rounds, self.status_attacks, self.status_effects):
                 w.setVisible(own)
+            self.more.form.setRowVisible(self.status_scope, own and self.status_attacks.value() > 0)
+            self.more.form.setRowVisible(self.status_round, own)
             self.dc.setEnabled(bool(self.save.currentData()))
 
     def _status(self):
@@ -225,6 +235,10 @@ class SpecialFields:
             out["full_ticks"] = rounds
         if self.status_attacks.value():
             out["attacks"] = self.status_attacks.value()
+            if self.status_scope.currentData():
+                out["attack_scope"] = self.status_scope.currentData()
+        if self.status_round.isChecked():
+            out["this_round"] = True
         return out
 
     def read(self):

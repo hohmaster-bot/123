@@ -23,17 +23,18 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Dict, Tuple
 
 from wp.app import files
+from wp.app import group_follow
 from wp.app import history
 from wp.app import limits
 from wp.app import spell_self
 from wp.app import views as vw
 from wp.app.designs import SETTINGS_TOPICS, Designs
+from wp.app.steps import Steps
 from wp.catalog import store as cs
 from wp.commands import CommandError
 from wp.commands import dispatch as character_dispatch
 from wp.commands import journal
-from wp.commands.base import Result
-from wp.model.character import Character, LogEntry
+from wp.model.character import Character
 from wp.rules_data import rules as rd
 from wp.settings import designs
 from wp.settings import store as st
@@ -78,7 +79,10 @@ class DispatchResult:
     params: Dict[str, Any] = field(default_factory=dict)
 
 
-class Session(Designs):
+class Session(Steps, Designs):
+    _keep_current = KEEP_CURRENT
+    _topics = staticmethod(topics_of)
+
     def __init__(self, characters_dir, user_dir, clock=time.time):
         self.characters_dir = characters_dir
         self.user_dir = user_dir
@@ -90,8 +94,7 @@ class Session(Designs):
         self.dirty_since = None
         self._subscribers = []
         self._catalogs = {}
-        self._undo = []                # [(Character before, command)] newest last (package 25 A)
-        self._redo = []
+        self._forget_steps()           # undo / redo and the combat log (wp/app/steps.py)
         self.editor_mode = False       # package 34: the editor mode (UI state, not saved); gates EDITOR_ONLY
         self.notes = ()                # package 34: one-shot reminders of command results, until dismissed
         self.ask_typed = None          # package 73: the window's question "how many on 1d8"
@@ -136,8 +139,7 @@ class Session(Designs):
 
     def catalog_command(self, kind, command, **params):
         """A catalog command (wp/catalog/catalog_cmds.py) on the layers of a kind (package 38 P5): the user layer is
-        saved to the user folder at once (the shipped file is never written); a refusal is a result like dispatch;
-        subscribers get the topic "catalogs"."""
+        saved at once (the shipped file is never written); a refusal is a result; the topic is "catalogs"."""
         from wp.catalog.catalog_cmds import catalog_dispatch
         try:
             result = catalog_dispatch(self.catalog(kind), command, **params)
@@ -146,6 +148,7 @@ class Session(Designs):
             return DispatchResult(False, reason=getattr(e, "reason", "catalog_error"),
                                   params=dict(getattr(e, "params", {})), info={"text": str(e)})
         self._catalogs[kind] = result.state
+        group_follow.follow(self, kind, params.get("eid"))
         for fn in self._subscribers:
             fn(self.CATALOG_TOPICS)
         return DispatchResult(True, topics=self.CATALOG_TOPICS, info=dict(result.info))
@@ -163,6 +166,7 @@ class Session(Designs):
     def reload_catalog(self, kind):
         """Package 41 P3: read every user file of a kind again (after an import); subscribers get "catalogs"."""
         self._catalogs.pop(kind, None)
+        group_follow.follow(self, kind)
         for fn in self._subscribers:
             fn(self.CATALOG_TOPICS)
 
@@ -266,10 +270,11 @@ class Session(Designs):
     def open(self, name):
         self.character = files.load(self.characters_dir, name, self._sub())
         self.name, self.dirty_since = name, None
-        self._undo, self._redo = [], []
+        self._forget_steps()
         self.notes = ()                # one-shot reminders belong to the open character
         from wp.app import status_window as sw
         self.notes = sw.missing_notes(self, self.character)   # package 57 (Q405): an own source not in the catalog warns
+        group_follow.follow(self, opened=True)           # groups changed in the own catalog meanwhile (84)
         self._journal()                # an imported long journal goes into the archive at once
         self._designs(designs.enter(self.app, name, self.list_characters()))      # package 75: its own design
         return self.character
@@ -284,6 +289,7 @@ class Session(Designs):
         if self.dirty_since is not None and (save or (save is None and self.setting("autosave"))):
             self.save()
         self.character, self.name, self.dirty_since = None, "", None
+        self._forget_steps()
 
     def close_question(self):
         """Package 51 (Q379): True when closing would lose changes silently: changes not saved and autosave off."""
@@ -353,14 +359,16 @@ class Session(Designs):
             return DispatchResult(False, reason=e.reason, params=dict(e.params), info={"text": str(e)})
         if result.state == self.character:     # nothing changed (F18): no undo step, no subscribers, not dirty
             return DispatchResult(True, topics=(), info=dict(result.info))
-        if command not in NON_UNDOABLE and int(self.setting("undo_depth")) > 0:
-            self._undo = (self._undo + [(self.character, command)])[-int(self.setting("undo_depth")):]
-            self._redo = []
+        if command not in NON_UNDOABLE:
+            self._push(self.character, command)
         topics = topics_of(command)
         if [p.source for p in self.character.pools] != [p.source for p in result.state.pools]:
             topics = (ALL,)            # package 68: a resource came or went with its carrier: every block reads again
         before, self.character = self.character, result.state
-        return self._changed(topics, self._ask(before, dict(result.info)))
+        info = self._ask(before, dict(result.info))
+        if command not in NON_UNDOABLE:
+            self._record(before, command)
+        return self._changed(topics, info)
 
     def _ask(self, before, info):              # the questions of a command, in its undo step
         from wp.app import negative_ask, typed_ask     # packages 73 (a typed number), 64 (Q453: HP below 0)
@@ -406,44 +414,19 @@ class Session(Designs):
                 topics += [t for t in topics_of(step["command"]) if t not in topics]
         if state == self.character:
             return DispatchResult(True, topics=(), info={"steps": len(steps)})
-        if int(self.setting("undo_depth")) > 0:
-            self._undo = (self._undo + [(self.character, QUICK)])[-int(self.setting("undo_depth")):]
-            self._redo = []
+        self._push(self.character, QUICK)
         before, self.character = self.character, state
-        return self._changed(tuple(topics), self._ask(before, dict(asked, steps=len(steps))))
+        info = self._ask(before, dict(asked, steps=len(steps)))
+        self._record(before, QUICK)
+        return self._changed(tuple(topics), info)
 
-    def can_undo(self):
-        return bool(self._undo)
-
-    def can_redo(self):
-        return bool(self._redo)
-
-    def _step(self, source, target, line):
-        if self.character is None:
-            return DispatchResult(False, reason="no_character", params={})
-        if not source:
-            return DispatchResult(False, reason="nothing_to_" + line, params={})
-        state, command = source.pop()
-        target.append((self.character, command))
-        state = replace(state, **{f: getattr(self.character, f) for f in KEEP_CURRENT})
-        entry = Result(state=state, entry=LogEntry(command=line))
-        with journal.stamped(files.stamp(self.clock())):
-            self.character = journal.record(self.character, entry, line, {"command": command}).state
-        return self._changed(topics_of(command), {"command": command})
-
-    def undo(self):
-        """The Character as it was before the last undoable command (states share their unchanged parts: frozen
-        records, nothing is deep-copied); the journal gets a line "undo"; autosave sees a change."""
-        return self._step(self._undo, self._redo, "undo")
-
-    def redo(self):
-        return self._step(self._redo, self._undo, "redo")
+    def _refused(self, reason, **params):
+        return DispatchResult(False, reason=reason, params=params)
 
     # -------------------------------------------------------------- journal (package 27 E, D29)
     def _journal(self):
-        """journal_mode short: keep the newest journal_short_max lines, older ones are dropped. full: at
-        journal_archive_at lines the oldest go into the archive file (wp/app/history.py), the newest
-        journal_archive_keep stay; a failed append keeps every line in memory."""
+        """journal_mode short: keep the newest journal_short_max lines. full: at journal_archive_at lines the oldest go
+        to the archive file (history.py), journal_archive_keep stay; a failed append keeps every line."""
         ch = self.character
         if ch is None:
             return

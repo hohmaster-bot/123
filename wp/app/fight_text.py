@@ -1,0 +1,123 @@
+"""What a step of the combat log changed, in short words (package 84 L). The same words name what a press did and what
+"cancel" gives back: both are the difference of two characters. Most important first. `tr(key, **params)`."""
+from wp.app import journal_text
+from wp.commands import action_cmds, reaction_cmds
+from wp.core import effects as ef
+from wp.i18n import numbers as num
+from wp.model import derived_view as dv
+from wp.rules_data import rules as rd
+
+SHOWN = 4                             # changes on a row; the rest is in its hover
+POOLS = (("temp_hp", "temp_hp"), ("balance_current", "balance"), ("spirit_current", "spirit"), ("bp_current", "bp"))
+NUMBERS = (("ov", "ov"), ("overload", "overload"), ("trauma", "ot"), ("morale_scale", "pressure"),
+           ("comfort_current", "comfort"), ("attention", "attention"), ("coins", "money"), ("food_count", "food"))
+SILENT = ("log", "log_seq", "combat_morale_peak", "start_strip", "start_used", "trigger_notes", "trigger_counter",
+          "injury_counter", "creature_counter", "xp_counter", "journal_notes")
+
+
+def _delta(tr, out, key, old, new, **params):
+    if old != new:
+        out.append(tr("fight.change." + key, n=num.signed(int(round(new - old))), **params))
+
+
+def _named(old, new, key):
+    was, now = {key(x): x for x in old}, {key(x): x for x in new}
+    return [was[k] for k in was if k not in now], [now[k] for k in now if k not in was], \
+        [(was[k], now[k]) for k in now if k in was and was[k] != now[k]]
+
+
+def _statuses(tr, out, a, b):
+    gone, came, changed = _named(a.statuses, b.statuses, lambda s: s.sid)
+    out += [tr("fight.change.status_off", name=ef.shown_name(s)) for s in gone if s.active]
+    out += [tr("fight.change.status_on", name=ef.shown_name(s)) for s in came if s.active]
+    for old, new in changed:
+        if old.active != new.active:
+            out.append(tr("fight.change.status_on" if new.active else "fight.change.status_off",
+                          name=ef.shown_name(new if new.active else old)))
+        elif ef.mark_of(old) != ef.mark_of(new):
+            out.append(tr("fight.change.status_count", name=old.name, old=ef.mark_of(old).strip() or "\u00d71",
+                          new=ef.mark_of(new).strip() or "\u00d71"))
+        elif old.remaining != new.remaining:
+            out.append(tr("fight.change.status_rounds", name=new.name, old=old.remaining, new=new.remaining))
+
+
+def _things(tr, out, a, b):
+    gone, came, changed = _named(a.items, b.items, lambda i: i.iid)
+    out += [tr("fight.change.thing_off", name=i.name) for i in gone]
+    out += [tr("fight.change.thing_on", name=i.name) for i in came]
+    for old, new in changed:
+        rows = []
+        _delta(tr, rows, "count", old.quantity, new.quantity, name=new.name)
+        if old.usage is not None and new.usage is not None:
+            _delta(tr, rows, "charges", old.usage.charges_current, new.usage.charges_current, name=new.name)
+        if old.hp_current is not None and new.hp_current is not None:
+            _delta(tr, rows, "thing_hp", old.hp_current, new.hp_current, name=new.name)
+        out += rows or [tr("fight.change.thing", name=new.name)]
+    for old, new in _named(a.pools, b.pools, lambda p: p.pid)[2]:
+        _delta(tr, out, "pool", old.current, new.current, name=new.name)
+
+
+def changes(tr, a, b):
+    """The differences from the character a to the character b as short texts."""
+    out = []
+    with rd.using(b):
+        _delta(tr, out, "actions", action_cmds.actions_current(a), action_cmds.actions_current(b))
+        _delta(tr, out, "hp", a.hp_current, b.hp_current)
+        for field, key in POOLS[:2]:
+            _delta(tr, out, key, getattr(a, field), getattr(b, field))
+        _delta(tr, out, "mana", a.mana.current, b.mana.current)
+        _statuses(tr, out, a, b)
+        _delta(tr, out, "reactions", reaction_cmds.reactions_current(a), reaction_cmds.reactions_current(b))
+        for field, key in POOLS[2:]:
+            _delta(tr, out, key, getattr(a, field), getattr(b, field))
+        _delta(tr, out, "pain", dv.pain_total(a), dv.pain_total(b))
+        _delta(tr, out, "morale", dv.morale_bonus(a), dv.morale_bonus(b))
+        gone, came, _changed = _named(a.injuries, b.injuries, lambda j: j.jid)
+        out += [tr("fight.change.injury_off", name=j.name) for j in gone]
+        out += [tr("fight.change.injury_on", name=j.name) for j in came]
+        if a.combat_round != b.combat_round and a.in_combat and b.in_combat:
+            out.append(tr("fight.change.round", old=a.combat_round, new=b.combat_round))
+        if a.in_combat != b.in_combat:
+            out.append(tr("fight.change.fight_on" if b.in_combat else "fight.change.fight_off"))
+        for level, pool in sorted(b.slots.items()):
+            if level in a.slots:
+                _delta(tr, out, "slot", a.slots[level].current, pool.current, name=level)
+        for name, pool in sorted(b.resources.items()):
+            if name in a.resources:
+                _delta(tr, out, "pool", a.resources[name].current, pool.current, name=name)
+        _things(tr, out, a, b)
+        for field, key in NUMBERS:
+            _delta(tr, out, key, getattr(a, field), getattr(b, field))
+        if a.iterative_count != b.iterative_count:
+            out.append(tr("fight.change.series", old=a.iterative_count, new=b.iterative_count))
+        if not out and any(getattr(a, f) != getattr(b, f) for f in a.__dataclass_fields__ if f not in SILENT):
+            out.append(tr("fight.change.sheet"))
+    return tuple(out)
+
+
+def title(tr, line, lang, ch):
+    """What was done, by the player's names: the journal line of the step."""
+    if line.entries:
+        return journal_text.text(line.entries[0], lang, ch)
+    return journal_text.command_name(line.command, lang)
+
+
+def view(session, tr):
+    """The rows of the window, newest first: {"lid", "round", "what", "changes", "short", "cancelled", "back", "lost"}."""
+    lang, ch = session.setting("language"), session.character
+    rows = []
+    for line in reversed(session.fight_lines()):
+        did = changes(tr, line.before, line.after)
+        now, then = session.fight_preview(line.lid)
+        back = changes(tr, now, then)
+        lost = []
+        if not line.cancelled and line.after.combat_round != now.combat_round:
+            if line.before.actions_current != line.after.actions_current \
+                    or line.before.reactions_current != line.after.reactions_current:
+                lost.append(tr("fight.lost.actions"))
+            if line.before.iterative_count != line.after.iterative_count and line.command != "tick":
+                lost.append(tr("fight.lost.series"))
+        short = ", ".join(did[:SHOWN]) + (tr("fight.more", n=len(did) - SHOWN) if len(did) > SHOWN else "")
+        rows.append({"lid": line.lid, "round": line.round, "what": title(tr, line, lang, ch), "changes": did,
+                     "short": short, "cancelled": line.cancelled, "back": back, "lost": tuple(lost)})
+    return tuple(rows)

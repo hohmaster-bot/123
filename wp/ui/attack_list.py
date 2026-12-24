@@ -270,21 +270,22 @@ class AttackList(QWidget):
         i = r["records"].index(rid)
         win, mid = self.block.win, r["id"]
         press = lambda: rc.copy_maneuver(win, mid, record=rid)
+        why = sr.why_with(tr, r, rid)                   # package 84: this weapon may be below its level
         name = QPushButton(r["name"])
         name.setObjectName("small")
         name.clicked.connect(lambda _=False: press())
-        name.setEnabled(r["available"])
+        name.setEnabled(not why)
         nums = QLabel(special_numbers(tr, r, i))
         cost = QLabel(cut(sr.price_text(tr, r)))     # package 84: short here, in full in the hover
         cost.setObjectName("muted")
         out = {"name": name, "copy": rc.button(win, press), "numbers": nums, "cost": cost}
-        out["copy"].setEnabled(r["available"])          # beside the name: never alone on the next line
-        if not r["available"]:             # grey with the reason in words, not by colour alone
-            out["reason"] = QLabel(cut(sr.reason_text(tr, r).replace(NL, ", ")))
+        out["copy"].setEnabled(not why)                 # beside the name: never alone on the next line
+        if why:                            # grey with the reason in words, not by colour alone
+            out["reason"] = QLabel(cut(why.replace(NL, ", ")))
             out["reason"].setObjectName("muted")
         entry = r["rows"][i]
         tip = NL.join(x for x in (sr.price_text(tr, r), hit_tip(tr, entry), damage_tip(tr, entry), sr.save_text(tr, r),
-                                  r["text"], r["text_hit"], sr.reason_text(tr, r)) if x)
+                                  r["text"], r["text_hit"], why) if x)
         for key, w in out.items():
             if key != "copy":
                 w.setToolTip(tip)
@@ -377,8 +378,11 @@ class AttackList(QWidget):
     def _maneuver(self, tr, r, line):
         name = QLabel(tr("attack.maneuver", name=r["name"]))
         parts = []
-        for (n, h, d, c), entry in zip(r["weapons"], r["rows"]):
+        for (n, h, d, c), entry, need in zip(r["weapons"], r["rows"], r["needs"]):
             what = n or tr("attack.unarmed")
+            if need and r["available"]:          # one of two weapons is below its level
+                parts.append("%s: %s" % (what, sr.level_text(tr, need)))
+                continue
             if r["roll"] == "cmb":
                 parts.append(tr("attack.maneuver_cmb", name=what, cmb=signed(c)))
             elif r["roll"] == "none":

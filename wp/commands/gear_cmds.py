@@ -4,6 +4,7 @@ from dataclasses import replace
 from wp.commands import pool_cmds
 from wp.commands.base import CommandError, Result, command, commit
 from wp.core import effects as ef
+from wp.model import counted
 from wp.model import derived_view as dv
 from wp.model import restores as rst
 from wp.model import usage as us
@@ -150,7 +151,7 @@ def end_combat_state(ch):
     from wp.model import fight_comfort as fc
     ch = fc.offer(replace(ch, combat_morale_peak=fc.peak(ch)))
     new = replace(ch, in_combat=False, combat_round=0, overload=0, morale_scale=0, balance_cap_hits=0, balance_cap_start=None,
-                  statuses=ef.end_combat(ch.statuses), iterative_count=0, reactions_current=None,
+                  statuses=counted.end_combat(ef.end_combat(ch.statuses)), iterative_count=0, reactions_current=None,
                   actions_current=None)
     from wp.commands import mechanics_cmds
     new = mechanics_cmds.after_combat(ch, new)      # Ranniag exhaustion: the lost max stays lost (package 47)

@@ -12,6 +12,7 @@ from wp.i18n import numbers as num
 from wp.model import press
 from wp.model import standard as std
 from wp.rules_data import rules as rd
+from wp.settings.radial_menus import outer_off, outer_scroll
 
 SPECIAL, AIMED, AGGRESSIVE, MANEUVER, STANDARD = "special", std.AIMED, std.AGGRESSIVE, "maneuver", "standard"
 NL = "\n"
@@ -66,11 +67,11 @@ def _attack(session, tr, cell):
     if r is None:
         return ()
     ch, rid, out = session.character, r["id"], []
-    for m in qm.maneuvers(session):
-        if m["roll"] != "" or rid not in m["records"]:
+    for m in _marked_first(session, qm.maneuvers(session)):
+        if m["roll"] != "" or rid not in m["records"] or sr.need_of(m, rid):     # below its level: the list has it
             continue
         hit = num.signed(m["rows"][m["records"].index(rid)]["to_hit"])
-        why = "" if m["available"] else sr.reason_text(tr, m).replace(NL, "; ")
+        why = sr.why_with(tr, m, rid).replace(NL, "; ")
         out.append(Way(m["name"], short_price(tr, m), hit, (SPECIAL, m["id"], rid),
                        NL.join(qm.maneuver_lines(tr, m)), why))
     why = "" if r["available"] else tr("attack.missing", items=", ".join(r["missing"]) or "?")
@@ -99,7 +100,6 @@ def _maneuver(session, tr, cell):
     m = next((m for m in qm.maneuvers(session) if m["id"] == cell["id"]), None)
     if m is None:
         return ()
-    why = "" if m["available"] else sr.reason_text(tr, m).replace(NL, "; ")
     lines = [x for x in (sr.price_text(tr, m), sr.save_text(tr, m), m["text"], m["text_hit"]) if x]
     order = [r.rid for r in armed(session)]
     out = []
@@ -108,7 +108,7 @@ def _maneuver(session, tr, cell):
         number = num.signed(cmb if m["roll"] == "cmb" else hit) if m["roll"] != "none" else ""
         got = _weapon(session, tr, rid, number, (MANEUVER, m["id"], rid), lines)
         if got is not None:
-            out.append(got._replace(why=why))
+            out.append(got._replace(why=sr.why_with(tr, m, rid).replace(NL, "; ")))
     return tuple(out)
 
 
@@ -123,11 +123,56 @@ def _standard(session, tr, cell):
     return tuple(x for x in out if x is not None)
 
 
+def _marked_first(session, rows):
+    """The marked maneuvers in the player's order, then the others (package 84: the places of the outer circle)."""
+    favorites = session.character.favorites
+    marked = [f[len(qm.FAVORITE):] for f in favorites if f.startswith(qm.FAVORITE)]
+    order = {mid: n for n, mid in enumerate(marked)}
+    return sorted(rows, key=lambda r: (0, order[r["id"]]) if r["id"] in order
+                  else (0, len(order)) if qm.is_favorite(session, r["id"]) else (1, 0))
+
+
+def key_of(way):
+    """What "take out of the circle" remembers: the technique, aimed, aggressive, or a maneuver with a weapon."""
+    kind, *ids = way.do
+    if kind == SPECIAL:
+        return "%s:%s" % (kind, ids[0])
+    if kind in (MANEUVER, STANDARD):
+        return "%s:%s:%s" % (kind, ids[0], ids[1])
+    return kind
+
+
+def fitted(ways, places):
+    """The one page of the outer circle when it does not turn: aimed and aggressive keep their places, the techniques
+    fill the free ones."""
+    fixed = [w for w in ways if w.do[0] in (AIMED, AGGRESSIVE)]
+    others = [w for w in ways if w.do[0] not in (AIMED, AGGRESSIVE)]
+    return tuple(others[:max(0, places - len(fixed))] + fixed)[:places]
+
+
 _WAYS = {qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANDARD: _standard}
+
+
+def taken_out(session):
+    """((key, name), ...) of the cells the player took out of the outer circles."""
+    return outer_off(session.profile("classic"))
+
+
+def scrolls(session):
+    """Do the pages of the outer circle turn with the wheel of the mouse (off unless the player switched it on)?"""
+    return outer_scroll(session.profile("classic"))
+
+
+def attack_price(session, tr):
+    """"1 act.": what the ordinary attack costs now (the inner sector of an attack)."""
+    ch = session.character
+    with rd.using(ch):
+        return tr("radial.price.actions", n=press.attack(ch))
 
 
 def of(session, tr, cell):
     """The ways of the item of a wheel; () = it has none."""
     if session.character is None or cell.get("kind") not in _WAYS:
         return ()
-    return _WAYS[cell["kind"]](session, tr, cell)
+    gone = {key for key, _name in taken_out(session)}
+    return tuple(w for w in _WAYS[cell["kind"]](session, tr, cell) if key_of(w) not in gone)

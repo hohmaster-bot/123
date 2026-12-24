@@ -3,7 +3,7 @@ STYLE can give"): the list of maneuvers with a small form for one maneuver, the 
 ordinary table "pools". Every box gives value() -> {catalog entry field: rows}."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
-                               QLineEdit, QListWidget, QMenu, QPlainTextEdit, QPushButton, QScrollArea, QSpinBox,
+                               QLineEdit, QListWidget, QListWidgetItem, QMenu, QPlainTextEdit, QPushButton, QScrollArea, QSpinBox,
                                QVBoxLayout, QWidget)
 
 from wp.app import create as cr
@@ -111,7 +111,7 @@ class ManeuverForm(SizedDialog, QDialog):
         self.level.addItem(tr("create.maneuver.at_once"), 0)
         for n in range(1, cr.GROUP_LEVELS + 1):
             self.level.addItem(tr("mastery.level.%d" % n), n)
-        self.level.setCurrentIndex(max(0, self.level.findData(int(self.row.get("level", FIRST_LEVEL)))))
+        self.level.setCurrentIndex(max(0, self.level.findData(int(self.row.get("level", 0)))))
         form.addRow(tr("create.maneuver.level"), self.level)
         data = dict(self.row)
         data["with"] = dict(self.row.get("special") or {}).get("with_what") or ("unarmed" if self.row.get("unarmed") else "")
@@ -318,8 +318,70 @@ class RowsBox(QWidget):
 
 
 class ManeuversBox(RowsBox):
+    """The techniques of a group in parts (package 84): "General", then one part for each weapon that has its own."""
     field, form_class, add_key = "granted_maneuvers", ManeuverForm, "create.maneuver.add"
     group = ""                             # the id of the style when it is saved already
+    add_menu = None
+
+    def kinds(self):
+        """(id, name) of the weapons of the group; a kind a technique names is always there."""
+        got = []                           # a group not saved yet has no weapon
+        if self.group and self.win.session.character is not None:
+            got = list(sf.kind_choices(self.win.session, self.group))
+        known = {k for k, _n in got}
+        for row in self.rows:
+            for kind in only_kinds(row):
+                if kind not in known:
+                    known.add(kind)
+                    got.append((kind, kind))
+        return tuple(got)
+
+    def parts(self):
+        """((head, (row numbers)), ...): the general ones, then each weapon that has some."""
+        out = [(self.win.tr("create.maneuver.general"), tuple(i for i, r in enumerate(self.rows) if not only_kinds(r)))]
+        for kind, name in self.kinds():
+            out.append((name, tuple(i for i, r in enumerate(self.rows) if kind in only_kinds(r))))
+        return tuple((head, rows) for head, rows in out if rows)
+
+    def show_rows(self):
+        self.list.clear()
+        for head, rows in self.parts():
+            title = QListWidgetItem(head)
+            title.setFlags(Qt.ItemIsEnabled)
+            font = title.font()
+            font.setBold(True)
+            title.setFont(font)
+            title.setData(Qt.UserRole, -1)
+            self.list.addItem(title)
+            for i in rows:
+                item = QListWidgetItem("    " + "; ".join(x for x in self.line(self.rows[i]) if x))
+                item.setData(Qt.UserRole, i)
+                self.list.addItem(item)
+        shown = min(max(self.list.count(), 1), LIST_ROWS)
+        self.list.setFixedHeight(self.list.fontMetrics().height() * (shown + 1) + self.list.frameWidth()
+                                 + self.list.frameWidth())
+        self.change_button.setEnabled(bool(self.rows))
+        self.remove_button.setEnabled(bool(self.rows))
+
+    def current(self):
+        item = self.list.currentItem()
+        i = -1 if item is None else item.data(Qt.UserRole)
+        return i if i >= 0 else 0 if self.rows else -1
+
+    def add(self, kind=None):
+        """Asks first: for every weapon of the group, or for which one. kind: "" = every one, an id = that one."""
+        kinds = self.kinds()
+        if kind is None and kinds:
+            menu = self.add_menu = QMenu(self)
+            menu.addAction(self.win.tr("create.maneuver.for_all")).triggered.connect(lambda _=False: self.add(""))
+            for key, name in kinds:
+                menu.addAction(self.win.tr("create.maneuver.for_one", name=name)).triggered.connect(
+                    lambda _=False, k=key: self.add(k))
+            if not self.win.quiet:
+                menu.popup(self.add_button.mapToGlobal(self.add_button.rect().bottomLeft()))
+            return menu
+        row = {"special": {"only_kinds": [kind]}} if kind else {}
+        return self._open(row, self._append)
 
     def line(self, row):
         tr = self.win.tr
@@ -366,6 +428,10 @@ class LinesBox(RowsBox):
         if not self.win.quiet:
             self.dialog.open()
         return self.dialog
+
+
+def only_kinds(row):
+    return tuple(dict(row.get("special") or {}).get("only_kinds") or ())
 
 
 BOXES = {"@maneuvers": ManeuversBox, "@stances": StancesBox, "@lines": LinesBox}

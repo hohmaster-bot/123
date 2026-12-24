@@ -3,12 +3,13 @@ shipped ones again), the key of the chosen one (the row of the key table), where
 list (the chooser of the quick panel; order; remove) and a picture of its circle. Settings commands only
 (wp/settings/radial_menus.py); nothing here touches the character."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QComboBox, QFormLayout, QGridLayout, QLabel, QListWidget, QListWidgetItem, QPushButton,
-                               QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QListWidget,
+                               QListWidgetItem, QPushButton, QVBoxLayout, QWidget)
 
 from wp.app import key_table as kt
 from wp.app import quick_cells as qc
 from wp.app import radial_data as rm
+from wp.app import radial_ways as rw
 from wp.ui import components as cp
 from wp.ui import radial_window
 from wp.ui.flow_layout import FlowLayout
@@ -53,6 +54,13 @@ class RadialBox(QWidget):
         self.items.currentRowChanged.connect(lambda _i: self._enable())
         lay.addWidget(self.items)
         self._bar(lay, ITEM_BUTTONS)
+        self.scroll_box = QCheckBox()                  # package 84: the outer circle
+        self.scroll_box.toggled.connect(lambda on: self.run("menu_outer_scroll", on=on))
+        lay.addWidget(self.scroll_box)
+        self.out_title = self._label(lay, "block_title")
+        self.out_box = QVBoxLayout()
+        lay.addLayout(self.out_box)
+        self.back_buttons = {}
         self.preview_title = self._label(lay, "block_title")
         self.preview = QLabel()
         self.preview.setAlignment(Qt.AlignLeft | Qt.AlignTop)
@@ -229,6 +237,7 @@ class RadialBox(QWidget):
             for i in range(self.source.count()):
                 self.source.setItemText(i, tr("menus.source." + self.source.itemData(i)))
             self.source.setCurrentIndex(rm.SOURCES.index(m["source"]) if m["source"] in rm.SOURCES else -1)
+            self._outer(tr, s)
             self.items_title.setText(tr("menus.items"))
             self._show_items(m)
             self.preview_title.setText(tr("menus.preview"))
@@ -237,6 +246,32 @@ class RadialBox(QWidget):
         finally:
             self._busy = False
         self._enable()
+
+    def _outer(self, tr, s):
+        """The outer circle: do its pages turn, and the cells taken out of it, each with "Return"."""
+        self.scroll_box.setText(tr("menus.outer_scroll"))
+        self.scroll_box.setChecked(rw.scrolls(s))
+        gone = rw.taken_out(s)
+        self.out_title.setText(tr("menus.outer_off"))
+        self.out_title.setVisible(bool(gone))
+        while self.out_box.count():
+            line = self.out_box.takeAt(0).layout()
+            while line is not None and line.count():
+                w = line.takeAt(0).widget()
+                if w is not None:
+                    w.hide()
+                    w.deleteLater()
+        self.back_buttons = {}
+        for key, name in gone:
+            line = QHBoxLayout()
+            label = QLabel(name)
+            back = cp.by_key(QPushButton(tr("menus.outer_back")), "add")
+            back.clicked.connect(lambda _=False, k=key: self.run("menu_outer_back", key=k))
+            line.addWidget(label)
+            line.addWidget(back)
+            line.addStretch(1)
+            self.out_box.addLayout(line)
+            self.back_buttons[key] = back
 
     def _line(self, m):
         """One menu of the list: its name and key; "empty" when this character has nothing for it (it takes no key then);

@@ -21,6 +21,7 @@ from wp.app import special_rows as sr
 from wp.model import special as spc
 from wp.model import attack_kind as akd
 from wp.model import attack_view as av
+from wp.model import counted
 from wp.model import damage_parts as dp
 from wp.model import iterative as itv
 from wp.model import maneuver_view as mv
@@ -85,7 +86,7 @@ def _way(ch, item, group):
 
 def attack_row(ch, a):
     item = next((x for x in ch.items if x.iid == a.weapon), None)
-    record = next((r for r in ch.attacks + rec.visible(ch) if r.rid == a.record), None)
+    record = next((r for r in rec.records(ch) + rec.visible(ch) if r.rid == a.record), None)
     kind = akd.kind(record, item) if record is not None else akd.MELEE
     giver = natural.find(ch, a.weapon)
     return {"kind": "attack", "id": a.record, "weapon": a.weapon, "name": _name(ch, a.weapon), "type": kind,
@@ -142,7 +143,7 @@ def free_row(session, rid):
     from wp.rules_data import rules as rd
     attacks = tuple(replace(r, twf=False) if r.rid == rid else r for r in ch.attacks)
     with rd.using(ch):
-        return next((r for r in attack_rows(replace(ch, iterative_count=0, attacks=attacks))
+        return next((r for r in attack_rows(replace(counted.free(ch), iterative_count=0, attacks=attacks))
                      if r["kind"] == "attack" and r["id"] == rid), None)
 
 
@@ -175,4 +176,5 @@ def new_record(session, iid):
 
 def record_text(session, r, unarmed):
     """An attack record in words: the thing and its weapon group."""
-    return (_name(session.character, r.item) or unarmed) + " (" + form_words.group_name(session, r.group) + ")"
+    group = rec.read(session.character, r).group
+    return (_name(session.character, r.item) or unarmed) + " (" + form_words.group_name(session, group) + ")"

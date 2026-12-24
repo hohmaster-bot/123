@@ -14,7 +14,7 @@
 - Package 83 C: a special attack (Maneuver.special) may say what it is made with, need a stance and have a price that
   cannot be paid now; its numbers come from model/special.py.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Tuple
 
 from wp.core import bonuses as bo
@@ -42,6 +42,7 @@ class ManeuverWeapon:
     damage: int = 0
     cmb: int = 0
     view: Any = field(default=None, compare=False)   # the attack these numbers are of (the copied roll, package 79b)
+    need: int = 0                      # package 84: > 0 = not with this weapon, this level of the group is needed
 
 
 @dataclass(frozen=True)
@@ -93,9 +94,26 @@ def _extra(ch, m):
     return out + [e.as_bonus(m.name, ctx) for e in m.effects]
 
 
-def _numbers(ch, m, item_id, record):
+def needed(ch, m, it):
+    """The level a technique of a group needs with the weapon it: the larger of the level written at it and the one
+    the weapon itself needs (its qualification, what takes away the -4); a group without qualification: the written
+    one alone."""
+    if it is None or rec.is_basic(ch, m.required_group):
+        return m.required_level
+    return max(m.required_level, it.required_level)
+
+
+def _numbers(ch, m, item_id, record, it=None):
+    need = 0
+    if m.required_group:                               # package 84: its own level with every weapon
+        have = mst.level_with(ch, it, m.required_group)
+        want = needed(ch, m, it)
+        need = want if have < want else 0
+        if record.group != m.required_group and not mst.is_named(record.group):
+            record = replace(record, group=m.required_group)      # the way of THIS group, never of another one
     a = spc.view(ch, m, record, _extra(ch, m))
-    return ManeuverWeapon(item=item_id, record=record.rid, to_hit=a.to_hit, damage=a.damage, cmb=a.cmb, view=a)
+    return ManeuverWeapon(item=item_id, record=record.rid, to_hit=a.to_hit, damage=a.damage, cmb=a.cmb, view=a,
+                          need=need)
 
 
 def _unarmed_record(ch):
@@ -116,12 +134,13 @@ def view_one(ch, m):
         if r is None:
             reasons.append(NO_RECORD)
             continue
-        entries.append(_numbers(ch, m, it.iid, r))
+        entries.append(_numbers(ch, m, it.iid, r, it))
     named = what == spc.UNARMED or what == spc.BY_TAGS and UNARMED_TAG in m.required_tags
     bare = what == spc.ANY or what == spc.BY_TAGS and not m.required_tags
     if not natural_only and (named or bare and spc.kind_fits(m, rec.UNARMED)):
         if unarmed_possible(ch):
-            entries.append(_numbers(ch, m, rec.UNARMED, _unarmed_record(ch)))
+            fist = next((x for x in ch.items if x.iid == rec.UNARMED), None)
+            entries.append(_numbers(ch, m, rec.UNARMED, _unarmed_record(ch), fist))
         elif named and not entries:
             reasons.append(UNARMED_NOT_POSSIBLE)
     if not entries and NO_RECORD not in reasons and UNARMED_NOT_POSSIBLE not in reasons:
@@ -132,9 +151,10 @@ def view_one(ch, m):
         from wp.commands import reaction_cmds
         if reaction_cmds.reactions_current(ch) < m.cost_reactions:
             reasons.append(NO_REACTIONS)
-    low = bool(m.required_group) and mst.level(ch, m.required_group) < m.required_level
+    low = bool(m.required_group) and (all(e.need for e in entries) if entries
+                                      else mst.level(ch, m.required_group) < m.required_level)
     if low:
-        reasons.append(GROUP_LEVEL + str(m.required_level))
+        reasons.append(GROUP_LEVEL + str(min((e.need for e in entries), default=m.required_level)))
     stops = tuple(x for x in spc.blocked(ch, m) if x != spc.SHORT + "reactions")
     reasons += stops
     ok = bool(entries) and FEAT_MISSING not in reasons and NO_REACTIONS not in reasons and not low and not stops

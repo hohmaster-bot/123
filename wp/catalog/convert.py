@@ -112,6 +112,7 @@ STATUS_EXTRA = ("kind", "escape_dc", "aftermath", "aftermath_ask",    # package 
                 "duration_text", "nominal_rounds",   # package 58: the spell duration text, until ended by the rule
                 "source_kind",         # package 72: the source kind (class, basic, spell ...)
                 "attacks",             # package 83 D5: ends after so many attacks
+    "attack_group", "this_round",   # package 84
     "keep_on_long_rest")   # package 63 (Q444 changed): a round status that stays through the long rest
 
 

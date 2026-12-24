@@ -23,6 +23,7 @@ from wp.ui.blocks import Block
 from wp.ui.combat_defense import DefenseRow
 from wp.ui.combat_pressure import PressureRow
 from wp.ui.flow_layout import FlowLayout
+from wp.ui import fight_log_window
 from wp.ui.status_blocks import _clear
 
 COMBAT = "combat"
@@ -61,6 +62,7 @@ class CombatBlock(Block):
         self._button("combat", self.top)
         self.groups = {"action": [], "reaction": []}
         self._button("zero", self.top)
+        self._button("log", self.top)          # package 84 L: the combat log
         self.top.addWidget(self.round)
         for key in HITS:
             self._button(key, self.low)
@@ -156,10 +158,15 @@ class CombatBlock(Block):
         for key, text in texts.items():
             self.buttons[key].setText(text)
         self.buttons["zero"].setToolTip(tr("combat.zero_hint"))
+        self.buttons["log"].setText(tr("fight.button"))
+        kept = bool(self.session.fight_lines())
+        self.buttons["log"].setEnabled(kept or c["in_combat"])
+        self.buttons["log"].setToolTip(tr("fight.button_tip" if kept else "fight.button_off"))
         self.buttons["rare"].setToolTip(tr("combat.rare_hint"))
         for key in HITS:                       # they work through the resources block (its dialogs and messages)
             self.buttons[key].setVisible(self.win is None or RESOURCES in self.win.board_blocks())
         self.round.setText(tr("combat.round", n=c["round"]) if c["in_combat"] else tr("combat.out"))
+        self.round.setVisible(not c["in_combat"])      # package 84: in a fight it stands with the large numbers
         self.pressure.show(tr, c)
         self.defense_row.show(tr, c, self.session)
         self.actions_label.setText(tr("combat.actions"))
@@ -263,6 +270,8 @@ class CombatBlock(Block):
             return self.open_attacks()
         if key == "combat":
             return self.run("end_combat" if self.combat["in_combat"] else "start_combat")
+        if key == "log":
+            return None if self.win is None else fight_log_window.open_log(self.win, self.window())
         return self.run(COMMANDS[key])
 
     # ------------------------------------------------------------ the menus
