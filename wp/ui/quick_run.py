@@ -2,6 +2,7 @@
 mechanics here: every kind goes the way its page or block goes (run_action.py, the resources block, Session.run_quick)."""
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
+from wp.ui import moving_menu
 from wp.ui import roll_copy as rc
 from wp.ui import run_action as act
 from wp.ui import stance_pick
@@ -36,6 +37,8 @@ def _command(panel, _i, cell):
         return None
     if how == "damage":                        # package 87A M6
         return rc.last_damage(host.win, host.run, True if c.get("crit") else None)
+    if how == "moving":                        # package 87A2 D1: a way of moving
+        return moving_menu.press(host.run, panel.tr, c["way"])
     if how == "combat":
         return host.run("end_combat" if s.view("combat")["in_combat"] else "start_combat")
     if how == "page":

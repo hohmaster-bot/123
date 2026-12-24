@@ -5293,6 +5293,18 @@
    "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
   },
   {
+   "id": "question/wp/ui/run_action.py:pick:ask_choice",
+   "area": "question",
+   "label": "",
+   "kind": "ask_choice",
+   "owner": "pick",
+   "file": "wp/ui/run_action.py",
+   "frequency": "rare",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
+  },
+  {
    "id": "question/wp/ui/run_action.py:use_active:ask_int",
    "area": "question",
    "label": "",
@@ -17859,6 +17871,7 @@
     "wp/ui/run_action.py",
     "wp/app/radial_data.py",
     "wp/app/spell_self.py",
+    "wp/app/strikes.py",
     "wp/app/ui_data.py"
    ],
    "frequency": "combat",
@@ -19682,7 +19695,8 @@
    "files": [
     "wp/ui/prof_card.py",
     "wp/ui/run_action.py",
-    "wp/app/quick_cells.py"
+    "wp/app/quick_cells.py",
+    "wp/app/strikes.py"
    ],
    "frequency": "combat",
    "target": "reminders",

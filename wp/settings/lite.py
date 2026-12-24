@@ -54,7 +54,8 @@ def name_key(page):
     """(text id, its number) of a page without a name of its own: a shipped page is called after what it shows."""
     if any(p["id"] == page["id"] for p in _shipped()):
         return "tab." + page["id"], 0
-    return "lite.page_n", int(page["id"].rsplit("_", 1)[-1])
+    number = page["id"].rsplit("_", 1)[-1]
+    return "lite.page_n", int(number) if number.isdecimal() else 1
 
 
 def _save(app, **fields):

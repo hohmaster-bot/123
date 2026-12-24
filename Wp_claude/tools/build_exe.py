@@ -95,6 +95,10 @@ def current_version():
     return version.VERSION
 
 
+INSIDE = ("faulthandler",)              # package 87A2: it is in python312.dll itself, nothing is packed for it, so the
+                                       # Python / Qt part (runtime.id) stays the same
+
+
 def imported(wp_folder):
     """Every module outside wp/ that the code of wp/ imports: PyInstaller does not see our plain files, so these are
     given to it by name."""
@@ -110,7 +114,7 @@ def imported(wp_folder):
                 elif isinstance(node, ast.ImportFrom) and not node.level and node.module:
                     out.add(node.module)
                     out.update(node.module + "." + a.name for a in node.names)
-    return sorted(m for m in out if m.split(".")[0] != "wp")
+    return sorted(m for m in out if m.split(".")[0] != "wp" and m not in INSIDE)
 
 
 def modules_of(python, names):

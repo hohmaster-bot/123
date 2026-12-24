@@ -2,14 +2,16 @@
 name, level in words, the price of the next grade, the button of the mastery bonuses) and the dialog that chooses the
 bonus of each open slot. Every change is a command of the session (journal, undo).
 """
-from PySide6.QtCore import QRect, Qt
+from PySide6.QtCore import QRect, Qt, QTimer
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QLabel, QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
 
 from wp.app import icons as ic
 from wp.app import create as cr
+from wp.app import creation_gm as gifts
 from wp.app import mastery_data as md
+from wp.model import mastery as mst
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui.dialogs import _Base
@@ -66,7 +68,7 @@ class MasteryPanel(QWidget):
         self.setVisible(bool(self.rows))                   # package 79: no weapon group on the sheet = no empty table
         self.table.setHorizontalHeaderLabels([tr("mastery.col." + c) for c in COLS])
         self.table.setRowCount(len(self.rows))
-        self.buttons, self.add_buttons = {}, {}
+        self.buttons, self.add_buttons, self.levels = {}, {}, {}
         toks, side = ui_icons.tokens(self.page.block.win, session)
         self.table.setIconSize(ui_icons.size(side))
         for i, (wid, name, _level, level_text, price, free, opened) in enumerate(self.rows):
@@ -100,13 +102,18 @@ class MasteryPanel(QWidget):
                     self.table.setCellWidget(i, BONUSES, b)
                 self.buttons[wid] = b
             both = [x for x in (self.buttons.get(wid), self.add_buttons.get(wid)) if x is not None]
-            if narrow and both:
+            editing = getattr(session, "editor_mode", False)
+            if editing:                                    # package 87A2 B5: the level by hand, nothing is paid
+                both = [self.level_list(tr, session, wid)] + (both if narrow else both[:1] if opened else [])
+            if (narrow or editing) and both:
                 cell = QWidget()
                 lay = QVBoxLayout(cell)
                 lay.setContentsMargins(0, 0, 0, 0)
                 for x in both:
                     lay.addWidget(x)
                 self.table.setCellWidget(i, BONUSES, cell)
+                if not narrow:
+                    self.table.setRowHeight(i, lay.sizeHint().height())
         for c in (LEVEL, PRICE, len(COLS) - 1):
             self.table.setColumnHidden(c, narrow)
         fit_columns(self.table)
@@ -120,6 +127,20 @@ class MasteryPanel(QWidget):
             base = self.table.filler.base
             self.need = sum(base.values()) - base.get(0, 0) + self.table.filler.least_first()
         self._height()
+
+    def level_list(self, tr, session, wid):
+        """"Level from the GM" (editor mode): the bought grades become what gives this level."""
+        combo = self.levels[wid] = QComboBox()
+        combo.setToolTip(tr("creation.gm.level"))
+        for n, name in gifts.levels(tr):
+            combo.addItem(name, n)
+        n = mst.node(session.character, wid)
+        by_itself = mst.own_level(session.character, wid)
+        combo.setCurrentIndex(max(0, combo.findData(by_itself)))
+        below = 0 if n is None else max(0, by_itself - n.weapon.grades)          # the basics of its parents
+        combo.activated.connect(lambda _=0: QTimer.singleShot(0, self, lambda: self.page.run(
+            "set_mastery", grades=max(0, combo.currentData() - below), **md.node_params(session, wid))))
+        return combo
 
     def _narrow_sizes(self):
         """The buttons whole, the name takes what is left and wraps."""

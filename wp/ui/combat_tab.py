@@ -26,6 +26,7 @@ from wp.ui.combat_pressure import PressureRow
 from wp.ui.flow_layout import FlowLayout
 from wp.ui import fight_log_window
 from wp.ui import mission_window
+from wp.ui import moving_menu
 from wp.ui.status_blocks import _clear
 
 COMBAT = "combat"
@@ -68,6 +69,7 @@ class CombatBlock(Block):
         self._button("move", self.moves.row)
         self.move_count = cp.kind(QPushButton(), "segment")
         self.move_count.clicked.connect(lambda _=False: self.correct_moves())
+        self._button("ways", self.moves.row)   # package 87A2 D1: the other ways of moving
         self.moves.row.addWidget(self.move_count)
         self.top.addWidget(self.moves)
         self._button("zero", self.top)
@@ -199,6 +201,8 @@ class CombatBlock(Block):
     def _show_moves(self, tr, fight):
         ch = self.session.character
         self.buttons["move"].setText(tr("move.button"))
+        self.buttons["ways"].setText("\u25be")
+        self.buttons["ways"].setToolTip(tr("moving.list_tip"))
         if ch is None:                         # its character was just deleted
             self.move_count.hide()
             return
@@ -294,6 +298,8 @@ class CombatBlock(Block):
             return None if self.win is None else open_page(self.win, "rest")
         if key == "rare":
             return self.open_rare()
+        if key == "ways":
+            return self.open_moves()
         if key == FOLD:
             return self.open_attacks()
         if key == "combat":
@@ -337,6 +343,15 @@ class CombatBlock(Block):
             a.triggered.connect(lambda _=False, u=link.url: rlu.open_url(u))
         rlu.retranslate([a for a in acts.values() if a.property(rlu.URL)], tr)
         self._popup(menu, self.buttons["rare"])
+        return acts
+
+    def open_moves(self):
+        """The arrow beside "Movement": {id of the way: its action}."""
+        if self._tr is None or self.session is None or self.session.character is None:
+            return {}
+        menu = self._menu()
+        acts = moving_menu.fill(menu, self._tr, self.session, self.run)
+        self._popup(menu, self.buttons["ways"])
         return acts
 
     def open_attacks(self):

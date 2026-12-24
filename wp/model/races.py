@@ -24,6 +24,7 @@ from wp.core.triggers import Trigger
 from wp.model import race_languages as rl
 from wp.model.character import Feat, ResourcePool, Usage
 from wp.model.class_types import ClassNumber
+from wp.model.maneuver_records import Maneuver
 from wp.model.notebook import Quirk
 
 SOURCE = "race:"
@@ -68,6 +69,16 @@ def _numbers(a):
                  for n in a.get("numbers", ()))
 
 
+PRESS_TEXT = ("choose", "status_amount", "needs_status", "free_while", "ends_status", "ask_pool")
+
+
+def _press(x):
+    """Package 87A2: what one press does beyond the old active (class_types.ClassActive)."""
+    out = {k: str(x[k]) for k in PRESS_TEXT if k in x}
+    return dict(out, actions=int(x.get("actions", 0)), tells=bool(x.get("tells", False)), throw=dict(x.get("throw", {})),
+                at_cast=dict(x.get("at_cast", {})), options=tuple((str(k), str(v)) for k, v in x.get("options", ())))
+
+
 def _actives(a):
     """The panel buttons of a class ability (package 49, D-C3): ClassActive records."""
     from wp.model.class_types import ClassActive
@@ -75,7 +86,7 @@ def _actives(a):
                              str(x.get("drop_status", "")), int(x.get("set_overload", -1)),
                              str(x.get("add_status", "")), tuple(x.get("hover", ())),
                              str(x.get("min_overload", "")), str(x.get("ask", "")), str(x.get("ask_adds", "")),
-                             ask_formula=str(x.get("ask_formula", "")), moves=bool(x.get("moves", False)))
+                             ask_formula=str(x.get("ask_formula", "")), moves=bool(x.get("moves", False)), **_press(x))
                  for x in a.get("actives", ()))
 
 
@@ -90,7 +101,17 @@ def ability_feat(rid, a, source=None):
                 class_level=int(a.get("level", 0)), numbers=_numbers(a), excludes=tuple(a.get("excludes", ())),
                 option=str(a.get("option", "")), choice_kind=str(a.get("choice", "")),
                 choice_tier=str(a.get("choice_tier", "")), actives=_actives(a),
-                natural_attacks=na.from_data(a.get("natural_attacks")))
+                natural_attacks=na.from_data(a.get("natural_attacks")),
+                grants=tuple(sorted((str(k), str(v)) for k, v in a.get("grants", {}).items())),
+                does=str(a.get("does", "")), choice_options=tuple(str(x) for x in a.get("choice_options", ())))
+
+
+def _maneuver(rid, d, source=None):
+    """A maneuver an ability brings (package 87A2)."""
+    from wp.model.group_sources import _special
+    return Maneuver(mid=str(d["id"]), name=str(d.get("name", d["id"])), description=str(d.get("text", "")),
+                    to_hit=int(d.get("to_hit", 0)), actions=None if d.get("actions") is None else int(d["actions"]),
+                    special=_special(d.get("special")), source=source or source_of(rid))
 
 
 def _status(rid, d, source=None):
@@ -130,7 +151,8 @@ def take_ability(ch, rid, a, cost=None, source=None):
     if cost is not None:
         feat = replace(feat, cost=cost)
     brought, fields = [], {}
-    for coll, key, make in (("statuses", "sid", _status), ("pools", "pid", _pool), ("quirks", "kid", _quirk)):
+    for coll, key, make in (("statuses", "sid", _status), ("pools", "pid", _pool), ("quirks", "kid", _quirk),
+                            ("maneuvers", "mid", _maneuver)):
         have = {getattr(r, key) for r in getattr(ch, coll)}
         new = tuple(r for r in (make(rid, d, source) for d in a.get(coll, ())) if getattr(r, key) not in have)
         brought += ["%s:%s" % (coll, getattr(r, key)) for r in new]

@@ -9,16 +9,21 @@ in this order, as ONE command (one journal line, one undo step):
 - set_overload N: the overload becomes N (Kontrol' polya: 4; Stabil'naya magiya: 0);
 - the field marks drop when the overload is 0 (the school text);
 - add_status: that status is switched on for its own duration (the one-shot ability's own effect, kind (b)).
+Package 87A2 (commands/press_cmds.py): the press pays its actions, may be for a chosen weapon or word (choice; label = its
+word on the screen), gives or takes a resource by the typed number; a press while its charge is held is one more attack.
 Nothing else is automated: the conditions the text names (the overload at least twice the max circle, "first round")
 stay the player's (the GM polices it; the hover shows the numbers).
 """
 from dataclasses import replace
 
 from wp.commands import changes
+from wp.commands import press_cmds as prc
+from wp.commands.action_cmds import pay_press
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import effects as ef
 from wp.model import actives as ac
 from wp.model import movement
+from wp.model import press
 from wp.model import stance_view as stv
 
 TAG = "tag:"
@@ -33,7 +38,7 @@ OVERLOAD_LOW = "active_overload_low"
 
 
 @command
-def use_active(ch, fid="", aid="", asked=None):
+def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
     """Package 55 (owner, Dozhd' magii): asked = the enemy-side number the player typed for an active with "ask"
     (None = 0); info "asked" = (base number, asked, total) ("krug N + uyazvimosti"). Negative is refused."""
     f, a = ac.find(ch, fid, aid)
@@ -43,6 +48,17 @@ def use_active(ch, fid="", aid="", asked=None):
         raise CommandError("%s works from level %d" % (f.title, f.class_level), "ability_level",
                            values=(f.title, f.class_level))
     new, info = ch, {}
+    if a.at_cast:                              # package 87A2: ticked by the window, paid by the cast itself
+        raise CommandError("%s goes with a cast" % a.name, "active_at_cast", values=(a.name,))
+    if a.needs_status and not ac.running(ch, a.needs_status):
+        name = next((s.name for s in ch.statuses if s.sid == a.needs_status), a.needs_status)
+        raise CommandError("%s is not on" % name, "status_not_active", values=(name,))
+    if ac.again(ch, a):                        # the charge is held: one more attack with it, nothing is paid for it
+        info["again"] = 1
+        new, info = pay_press(new, press.attack(ch), info)
+        return commit(new, "use_active", "%s %s again" % (fid, aid), info)
+    choice, name = prc.picked(ch, a, choice, info)
+    amount = ac.formula_of(ch, a.status_amount, 0) if a.status_amount else 0      # before the price
     if getattr(a, "ask", ""):
         n = int(asked or 0)
         if n < 0:
@@ -54,7 +70,7 @@ def use_active(ch, fid="", aid="", asked=None):
         from wp.model import class_view as cv
         need = cv.formula_value(ch, a.min_overload)
         if int(ch.overload) < need:
-            info["warnings"] = (OVERLOAD_LOW,)
+            info["warnings"] = tuple(info.get("warnings", ())) + (OVERLOAD_LOW,)
             info["overload_needed"] = need
     ref = ac.spend_ref(a)
     if ref:
@@ -77,9 +93,14 @@ def use_active(ch, fid="", aid="", asked=None):
         info["overload"] = new.overload
     new = ac.drop_marks(new)
     if a.add_status:
-        new = REGISTRY["activate_status"](new, sid=a.add_status).state
+        new = prc.put_on(new, a, choice, label or name, amount)
+    if a.ask_pool:
+        new = prc.asked_pool(new, a, int(asked or 0), info)
+    if choice:
+        info["for"] = label or name
     if a.moves or f.moves:                     # package 87A M3; once, also when its status was switched on above
         new = replace(new, moves_round=ch.moves_round)
         new = movement.moved(new)
         info["moved"] = 1
+    new, info = pay_press(new, a.actions, info)
     return commit(new, "use_active", "%s %s" % (fid, aid), info)

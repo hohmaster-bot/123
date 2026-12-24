@@ -51,10 +51,10 @@ def reason_ids():
 
 
 def warning_ids():
-    from wp.commands import active_cmds, combat_cmds, container_cmds, progression_cmds, spell_cmds
+    from wp.commands import active_cmds, combat_cmds, container_cmds, press_cmds, progression_cmds, spell_cmds
     from wp.settings import images, layout
     return set(container_cmds.WARNINGS) | set(combat_cmds.WARNINGS) | set(spell_cmds.WARNINGS) | {
-        active_cmds.OVERLOAD_LOW} | {progression_cmds.HIT_DIE_DEFAULT_USED, progression_cmds.HIT_DIE_MIN_USED, images.MISSING_FILE, images.NO_IMAGE, layout.UNKNOWN_SOURCE}
+        active_cmds.OVERLOAD_LOW, press_cmds.NO_WEAPON} | {progression_cmds.HIT_DIE_DEFAULT_USED, progression_cmds.HIT_DIE_MIN_USED, images.MISSING_FILE, images.NO_IMAGE, layout.UNKNOWN_SOURCE}
 
 
 def required():

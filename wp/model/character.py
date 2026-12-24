@@ -269,6 +269,7 @@ class Spell:
     use_cost: str = ""
     usage: Optional[Usage] = None
     pools: Tuple[PoolGrant, ...] = ()
+    hit: str = ""                      # package 87A2 C: the roll to hit: "" none / ranged_touch / melee_touch / ranged / melee
 
 
 @dataclass(frozen=True)
@@ -313,6 +314,9 @@ class Feat:
     metamagic: Optional[Metamagic] = None   # package 54 (owner decision 3): a metamagic feat (cast with it)
     at_start: bool = False             # package 83 (D3): offered in the strip when a combat starts
     stance_price: Tuple[Tuple[str, int], ...] = ()   # package 83 D2: what taking the stance costs, one of them
+    grants: Tuple[Tuple[str, str], ...] = ()   # package 87A2: a given proficiency grade, ("armor", "light") (model/grades.py)
+    choice_options: Tuple[str, ...] = ()   # package 87A2: what the player chooses from (choice_kind "list")
+    does: str = ""                     # package 87A2: counts / throws / casts / pays / text: what the program does with it
 
 
 @dataclass(frozen=True)

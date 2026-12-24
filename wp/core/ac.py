@@ -41,6 +41,7 @@ class AcInput:
     flank_drops_shield: bool = True    # checkbox: in FLANK mode the shield is dropped (attacker "may")
     touch_armor: int = 0           # worn armor bonus to TOUCH AC only (armor layer in TOUCH mode)
     bonuses: Tuple[bo.Bonus, ...] = field(default_factory=tuple)  # effects on AC
+    touch_shield: bool = False         # package 87A2: the shield bonus counts for the touch AC too
     blocked: frozenset = frozenset()   # bonus types whose POSITIVE values are dropped ("any" = all; package 13 B)
 
 
@@ -116,11 +117,11 @@ def _mode_cells():
 MODE_CELL = _mode_cells()
 
 
-def _counts(b, drop, cell, touch):
+def _counts(b, drop, cell, touch_drop):
     """A cell-scoped bonus (package 24 B2) counts only in its cells (touch AC still drops armor / shield types); an
     unscoped one unless its type is dropped."""
     if b.cells:
-        return cell is not None and str(cell) in b.cells and not (touch and b.btype in TOUCH_DROP)
+        return cell is not None and str(cell) in b.cells and b.btype not in touch_drop
     return b.btype not in drop
 
 
@@ -131,9 +132,10 @@ def layer_parts(inp, use_parry=False, use_shield=True, lose_dex=False, touch=Fal
     """The ladder for explicit flags (the modes above and the AC cells, package 23 D, ac_zones.py). cell: the AC cell
     id for cell-scoped bonuses (package 24 B2); None = only unscoped bonuses."""
     armor_value = max(inp.armor, inp.parry) if use_parry else inp.armor
-    drop = set()
+    drop, touch_drop = set(), frozenset()
     if touch:
-        drop |= TOUCH_DROP
+        touch_drop = TOUCH_DROP - {bo.SHIELD} if inp.touch_shield else TOUCH_DROP
+        drop |= touch_drop
     if not use_shield:
         drop.add(bo.SHIELD)
 
@@ -141,7 +143,7 @@ def layer_parts(inp, use_parry=False, use_shield=True, lose_dex=False, touch=Fal
              bo.Bonus(inp.natural, bo.NATURAL, bo.AC, source="natural"),
              bo.Bonus(inp.shield, bo.SHIELD, bo.AC, source="shield")]
     items += [b for b in inp.bonuses if bo.applies(b, bo.AC)]
-    items = [b for b in items if _counts(b, drop, cell, touch)]
+    items = [b for b in items if _counts(b, drop, cell, touch_drop)]
     blk = inp.blocked
     if blk:                            # block effects: positive values of blocked types go, penalties stay
         items = [b for b in items if not (b.value > 0 and ("any" in blk or b.btype in blk))]

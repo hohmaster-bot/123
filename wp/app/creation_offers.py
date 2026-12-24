@@ -5,6 +5,7 @@ refusal are dry runs of the command."""
 from dataclasses import dataclass
 
 from wp.app import creation as cr
+from wp.app import creation_gm as gifts
 from wp.app import creation_rows as rows
 from wp.app import creation_view as cv
 from wp.app import mastery_data
@@ -29,6 +30,8 @@ class Offer:
 def check(session, command, params):
     """(price or None, the refusal or None) of a command on the draft now."""
     ch = session.character
+    if session.giving:
+        return None, gifts.refusal(ch, command, params)
     try:
         dispatch(ch, command, **params)
         refusal = None
@@ -81,9 +84,11 @@ def _abilities(tr, s):
     race, cid = s.draft["race"].get("id", ""), s.draft["class"].get("id", "")
     for kind, head, owner in (("race_abilities", "race", race), ("class_abilities", "class", cid)):
         for e in cv.listed(s, kind):
-            if owner and e.get(head) == owner and e.get("price") and e["id"] not in have:
-                out.append(Offer(str(e.get("name") or e["id"]), rows.short(e.get("text")), "catalog_buy",
-                                 _take(s, kind, e["id"]), useful=True))
+            mine = bool(owner) and e.get(head) == owner
+            if e["id"] in have or not (s.giving or mine and e.get("price")):   # the GM gives any of them
+                continue
+            out.append(Offer(str(e.get("name") or e["id"]), rows.short(e.get("text")),
+                             "catalog_buy" if e.get("price") else "catalog_add", _take(s, kind, e["id"]), useful=mine))
     for e in cv.listed(s, "packs"):
         if e.get("pack_kind") == "class_prof" and e.get("class") == cid:
             out.append(Offer(str(e.get("name") or e["id"]), tr("creation.short_prof"), "pack_buy",

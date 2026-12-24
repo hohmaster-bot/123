@@ -10,7 +10,7 @@ ClassNumber: a named number a class ability shows (package 45, RULES/classes.md 
 the sheet (level, stat modifiers, overload, professionalism, pool:<id> ...), computed on read, never stored.
 """
 from dataclasses import dataclass, field
-from typing import Dict, Tuple
+from typing import Any, Dict, Tuple
 
 from wp.core.effects import Effect
 from wp.core.frozen import freeze_fields
@@ -156,3 +156,20 @@ class ClassActive:
     moves: bool = False                # package 87A M3: a press is a movement too
     ask_formula: str = ""              # package 57 (Q400): the result as a formula of the typed number "asked"
                                        # ("1 + asked / 5": Khaos bitvy); "" = ask_adds + asked
+    # package 87A2 (RULES/classes.md "One press"): everything below is data of the ability, the defaults change nothing
+    actions: int = 0                   # the actions of the press in combat (pay_press: short = said, never refused)
+    throw: Dict[str, Any] = field(default_factory=dict)     # a roll to hit and / or a damage (model/throws.py)
+    choose: str = ""                   # asked before the press: "weapon" (held in the hands) / "list" (options)
+    options: Tuple[Tuple[str, str], ...] = ()    # (id, the words said for it); an id is a damage type or a word
+    status_amount: str = ""            # a formula: how much the one-time part of add_status gives, read before the price
+    needs_status: str = ""             # works only while this status is on
+    free_while: str = ""               # while this status is on the press is only the throw again (an attack, no price)
+    ends_status: str = ""              # its damage thrown = this status is over
+    ask_pool: str = ""                 # "give:<pool>:<formula of asked>" / "take:<pool>:<formula>": the resource the typed
+                                       # number gives back (up to its max) or takes; nothing left = needs_status is over
+    tells: bool = False                # the press shows the text of the ability
+    at_cast: Dict[str, Any] = field(default_factory=dict)   # a tick of the next cast: {"pool", "amount" ("circle" is
+                                       # known), "dc", "from", "hit", "note"}
+
+    def __post_init__(self):
+        freeze_fields(self, ("throw", "at_cast"))

@@ -1,0 +1,99 @@
+"""What a shipped entry learned after it was taken (package 87A2 A3; ARCH/compat.md "Entries that learned something").
+
+A character keeps a copy of every taken ability. When the entry of the catalog changes, the copy in a file of an OLDER
+version gets the change while the file is read, without taking the ability again. wp/rules_data/entry_changes.json holds,
+per version, every changed entry AS IT WAS SHIPPED BEFORE. Field by field: a field that is still what the old entry gave
+takes the new value; a field the player changed stays his. New statuses, maneuvers ... of the entry come to the sheet;
+what the player removed does not come back. Nothing here names an ability."""
+import dataclasses
+import io
+import json
+import os
+
+from wp import version
+
+PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "entry_changes.json")
+CATALOG = "catalog:"                   # Spell.source of a spell of the catalog
+OWN = ("fid", "source", "cost", "brought", "choice")       # of the character, never of the entry
+
+
+def _changes(app, kind="changes"):
+    """{entry id: the entry as it was} for a file of the version app; the oldest one wins. kind "spells": only the changed
+    fields of a spell."""
+    with io.open(PATH, encoding="utf-8") as f:
+        data = json.load(f)[kind]
+    out = {}
+    for since in sorted(data, key=version.key):
+        if version.key(app) < version.key(since):
+            for eid, old in data[since].items():
+                out.setdefault(eid, old)
+    return out
+
+
+def _merged(rec, old, new, own=()):
+    """rec with every field that is still the shipped old one changed to the new one."""
+    got = {}
+    for f in dataclasses.fields(rec):
+        was, now = getattr(old, f.name), getattr(new, f.name)
+        if f.name not in own and was != now and getattr(rec, f.name) == was:
+            got[f.name] = now
+    return dataclasses.replace(rec, **got) if got else rec
+
+
+def _made(races, feat, entry):
+    """{collection: (the id field, {id: record})} of what the entry brings."""
+    makers = (("statuses", "sid", races._status), ("pools", "pid", races._pool), ("quirks", "kid", races._quirk),
+              ("maneuvers", "mid", races._maneuver))
+    out = {}
+    for coll, key, make in makers:
+        rows = [make("", d, feat.source) for d in entry.get(coll, ())]
+        out[coll] = (key, {getattr(r, key): r for r in rows})
+    return out
+
+
+def _filled(ch, feat, old, new):
+    from wp.model import races
+    before, after = (races.ability_feat("", dict(e, id=feat.fid), feat.source) for e in (old, new))
+    brought, had = list(feat.brought), _made(races, feat, old)
+    for coll, (key, rows) in _made(races, feat, new).items():
+        have = {getattr(r, key) for r in getattr(ch, coll)}
+        fresh = tuple(r for i, r in rows.items() if i not in have and i not in had[coll][1])
+        ch = dataclasses.replace(ch, **{coll: getattr(ch, coll) + fresh}) if fresh else ch
+        brought += ["%s:%s" % (coll, getattr(r, key)) for r in fresh]
+    feat = dataclasses.replace(_merged(feat, before, after, OWN), brought=tuple(brought))
+    return dataclasses.replace(ch, feats=tuple(feat if f.fid == feat.fid else f for f in ch.feats))
+
+
+def _spells(ch, app):
+    """The spells taken from the catalog: a field that is still what the old entry gave."""
+    changed = _changes(app, "spells")
+    from wp.catalog import store
+    shipped, out = None, []
+    for sp in ch.spells:
+        eid = sp.source[len(CATALOG):] if sp.source.startswith(CATALOG) else ""
+        if eid in changed:
+            shipped = shipped or {e["id"]: e for e in store.load_shipped("spells").entries}
+            now = shipped.get(eid, {})
+            sp = dataclasses.replace(sp, **{k: type(old)(now.get(k, type(old)())) for k, old in changed[eid].items()
+                                            if getattr(sp, k) == old})
+        out.append(sp)
+    return dataclasses.replace(ch, spells=tuple(out)) if tuple(out) != tuple(ch.spells) else ch
+
+
+def fill(ch, app):
+    """The character of a file written by the version app with what its abilities learned since."""
+    ch = _spells(ch, app) if app and ch.spells else ch
+    changed = _changes(app) if app else {}
+    if not changed:
+        return ch
+    from wp.catalog import store
+    from wp.catalog.class_catalog import SOURCE
+    from wp.model.class_view import base_id
+    shipped = None
+    for feat in ch.feats:
+        eid = base_id(feat)
+        if eid in changed and feat.source.startswith(SOURCE):
+            shipped = shipped or {e["id"]: e for e in store.load_shipped("class_abilities").entries}
+            if eid in shipped:
+                ch = _filled(ch, feat, changed[eid], shipped[eid])
+    return ch

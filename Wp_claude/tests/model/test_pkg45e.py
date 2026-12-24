@@ -78,11 +78,17 @@ S.case("transfer", "mana -> unstable 3: pool 3, mana 2, SR 13; +1 refused (over 
        "refused (1 left)", (3, 2, 13, "transfer_over_max", 1, 4, "not_enough_need_have"))(_transfer)
 
 
+def armed(*aids):
+    from wp.model.character import Item
+    sword = Item(iid="sword", name="Sword", kind="weapon", groups=("fencing",), in_hands=True, damage_medium="1d6")
+    return ck.at(otst(1, *aids), items=(sword,))
+
+
 def _spend():
-    ch = dispatch(otst(1, "otst_destab", "otst_shield", "otst_precision"), "gain_pool", pid="unstable",
+    ch = dispatch(armed("otst_destab", "otst_shield", "otst_precision"), "gain_pool", pid="unstable",
                   amount="3").state
     d = dispatch(ch, "use_active", fid="otst_destab", aid="pay").state     # package 49 (D-C3): an active button
-    s = ck.press(dispatch(d, "use_active", fid="otst_shield", aid="pay").state, "otst_shield", "on")
+    s = dispatch(d, "use_active", fid="otst_shield", aid="pay").state      # package 87A2: one press = price + status
     return ck.pool(d, "unstable")[0], ck.pool(s, "unstable")[0], dv.ac(ch), dv.ac(s), ck.refused(
         s, "spend_pool", pid="unstable", n=1)
 
@@ -94,9 +100,9 @@ S.case("secrets-spend", "Destabilization -2: 3 -> 1; Magic shield -1: 0, AC 10 -
 
 
 def _precision():
-    ch = otst(1, "otst_precision", "otst_veil")
-    p = ck.press(ch, "otst_precision", "on")
-    v = ck.press(ch, "otst_veil", "on")
+    ch = dispatch(otst(1, "otst_precision", "otst_veil"), "gain_pool", pid="unstable", amount="3").state
+    p = dispatch(ch, "use_active", fid="otst_precision", aid="pay").state
+    v = dispatch(ch, "use_active", fid="otst_veil", aid="pay").state
     return dv.total(ch, "attack"), dv.total(p, "attack"), dv.total(v, "skill", skill="stealth")
 
 

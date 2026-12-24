@@ -18,6 +18,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Tuple
 
 from wp.core import bonuses as bo
+from wp.model import attack_kind as akd
 from wp.model import attack_view as av
 from wp.model import derived_view as dv
 from wp.model import items as itm
@@ -146,9 +147,11 @@ def view_one(ch, m):
         if r is None:
             reasons.append(NO_RECORD)
             continue
+        if spc.of(m).only_way and akd.kind(r, it) != spc.of(m).only_way:
+            continue
         entries.append(_numbers(ch, m, it.iid, r, it))
     named = what == spc.UNARMED or what == spc.BY_TAGS and UNARMED_TAG in m.required_tags
-    bare = what == spc.ANY or what == spc.BY_TAGS and (not m.required_tags or _of_fist_style(ch, m))
+    bare = not spc.of(m).only_way and what == spc.ANY or not spc.of(m).only_way and what == spc.BY_TAGS and (not m.required_tags or _of_fist_style(ch, m))
     if not natural_only and (named or bare and spc.kind_fits(m, rec.UNARMED)):
         if unarmed_possible(ch):
             fist = next((x for x in ch.items if x.iid == rec.UNARMED), None)

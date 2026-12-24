@@ -11,6 +11,7 @@ from wp.core import ac as acm
 from wp.core import derived as core_dv
 from wp.model import classes as klass
 from wp.model import derived_view as dv
+from wp.model import grades
 from wp.model import records as rec
 from wp.model import sheet_targets as stg
 from wp.rules_data import rules as rd
@@ -40,12 +41,12 @@ def _balance_regen(ch, src):
 
 
 def _parry(ch, src):
-    grade = acm.ARMOR_GRADE_PARRY[ch.armor_grade]
+    grade = acm.ARMOR_GRADE_PARRY[grades.armor(ch)]
     odd = acm.odd_level_parry(ch.level)
     rows = [src.rule_row("armor_grade", grade, "training.md")]
     if odd:
         rows.append(src.rule_row("odd_levels", odd, "training.md"))
-    tower = acm.base_parry(ch.armor_grade, ch.level, ch.shield_grade) - grade - odd
+    tower = acm.base_parry(grades.armor(ch), ch.level, grades.shield(ch)) - grade - odd
     if tower:
         rows.append(src.rule_row("tower_grade", tower, "training.md"))
     rows += _passive(ch, src, "parry")

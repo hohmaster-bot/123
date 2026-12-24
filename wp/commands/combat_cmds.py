@@ -1,7 +1,7 @@
 """Combat commands: damage_to_balance, cast_spell, add_status, tick (a hit: hit_cmds.py)."""
 from dataclasses import replace
 
-from wp.commands import changes
+from wp.commands import changes, press_cmds
 from wp.commands.action_cmds import pay_press
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import damage as dm
@@ -76,7 +76,6 @@ def _cantrip_charge(ch, circle, from_item):
     return r.state, r.info.get("left")
 
 
-ARMOR_FREE = "spell_armor_penalty_free"     # package 53 (Q383): Magiya v dospekhah
 WARNINGS = ()                                # package 54: the short cast warning (cast_short) is gone (refused)
 
 
@@ -115,7 +114,7 @@ def _metamagic(ch, fid, up):
 @command
 def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, from_item=False,
                overload=None, penalty_balance=0, spid="", metamagic="", metamagic_up=None, on_self=(),
-               self_ticks=None, self_end="", actions=None):
+               self_ticks=None, self_end="", actions=None, ticks=()):
     """Cast: mana/slot, balance, overload (formula or typed value), concentration DC.
     mana_cost None = the circle table (magic.CIRCLE_MANA). Mage, circle 1+: the armor spell penalty
     (spell_view) is added; penalty_balance = the part of it paid with balance (the rest with mana).
@@ -170,7 +169,7 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
         mana_cost, caster = up * int(rd.const("magic.metamagic_mana_per_circle", ch)), mg.MAGE
     extra = 0
     if caster == mg.MAGE and not from_item and (not other or mana_cost):
-        if int(circle) > 0 and stg.value(ch, ARMOR_FREE) <= 0:   # package 53 (Q383): the focus armor adds nothing
+        if int(circle) > 0 and not sv.all_free(ch):   # package 53 (Q383): the focus armor adds nothing
             extra = sv.mana_penalty(ch)
         why = sv.over_limit(ch, mana_cost, extra)
         if why:
@@ -210,6 +209,7 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     if warnings:
         info["warnings"] = warnings
     new, info = pay_press(new, press.of(sp, cast_actions) if actions is None else int(actions), info)   # package 83 B
+    new = press_cmds.cast_ticks(new, ticks, circle, info)      # package 87A2: "for this spell" of the abilities
     new = movement.pressed(new, sp, info)      # package 87A M3
     return commit(new, "cast_spell", summary, info)
 

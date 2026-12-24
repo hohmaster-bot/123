@@ -15,13 +15,18 @@ from wp.app import attack_rows as ar
 from wp.app import press_data as pd
 from wp.app import quick_more as qm
 from wp.app import roll_text as rt
+from wp.app import throw_rows as tw
 from wp.model import attack_kind as akd
 from wp.model import defense_view as dfv
 from wp.model import strike as stk
+from wp.model.actives import chosen as ac_chosen
 from wp.rules_data import rules as rd
 
 ATTACK, MANEUVER, FREE = "use_attack", "use_maneuver", "free_attack"
-PRESSES = (ATTACK, MANEUVER, FREE)
+ABILITY, SPELL = "use_active", "cast_spell"         # package 87A2: only those that roll to hit (app/throw_rows.py)
+THROWS = (ABILITY, SPELL)
+WEAPONS = (ATTACK, MANEUVER, FREE)                  # the presses of the wheel of the attacks
+PRESSES = WEAPONS + THROWS
 APART, TOGETHER = "apart", "together"
 SETTING = "roll_damage_way"
 KINDS = (akd.MELEE, akd.RANGED, akd.THROWN)
@@ -43,6 +48,7 @@ class Moment:
     hits: Tuple[Hit, ...]
     then: Any
     way: str = ""
+    ends: str = ""                     # the status whose charge this damage uses up (package 87A2)
 
 
 def damage_types():
@@ -122,8 +128,49 @@ def _of_free(tr, session, lid, ch, rid):
     return Moment(lid, "attack", rid, rid, named["name"], (_hit(named),), ch)
 
 
+def ability(tr, ch, fid, aid, choice="", lid=None):
+    """A press of an ability as an attack, with or without a roll to hit; None = it throws nothing."""
+    f, a = tw.active(_Of(ch), fid, aid)
+    if a is None:
+        return None
+    row = tw.of_active(tr, ch, f, a, choice or ac_chosen(ch, a.ends_status))
+    return None if row is None else Moment(lid, "ability", fid + "/" + aid, "", row["name"], (_hit(row),), ch,
+                                           ends=a.ends_status)
+
+
+def spell_now(tr, session, spid):
+    """The throw of a spell: of its last cast while that is the last attack, else as it would be now (package 87A2 C3)."""
+    moment = last(tr, session)
+    if is_row(moment, "spell", spid):
+        return moment
+    with rd.using(session.character):
+        return spell(tr, session.character, spid, tw.ticks_of(session))
+
+
+def spell(tr, ch, spid, ticks=(), metamagic="", lid=None):
+    sp = next((x for x in ch.spells if x.spid == spid), None)
+    row = tw.of_spell(tr, ch, sp, ticks, metamagic) if sp is not None else None
+    return None if row is None else Moment(lid, "spell", spid, "", row["name"], (_hit(row),), ch)
+
+
+class _Of:
+    def __init__(self, ch):
+        self.character = ch
+
+
+def _of_throw(tr, lid, command, p, ch):
+    """The throw of a press; None = no roll to hit: its damage, if any, was thrown by the press itself."""
+    got = ability(tr, ch, p.get("fid", ""), p.get("aid", ""), p.get("choice", ""), lid) if command == ABILITY else spell(
+        tr, ch, p.get("spid", ""), p.get("ticks", ()), p.get("metamagic", ""), lid)
+    row = got.hits[0].row if got is not None else None
+    return got if row and row["hit"] and (row["dice"] or row["damage"] or row["parts"]) else None
+
+
 def _moment(tr, session, lid, command, params, ch):
     p = dict(params or {})
+    if command in THROWS:
+        with rd.using(ch):
+            return _of_throw(tr, lid, command, p, ch)
     with rd.using(ch):
         if command == ATTACK:
             return _of_attack(tr, session, lid, ch, p.get("rid", ""), p.get("way", ""))
@@ -148,8 +195,14 @@ def last(tr, session):
     if not ch.in_combat:
         kept = session.plain_attack
         return _moment(tr, session, PLAIN_LID, *kept) if kept else None
-    line = next((x for x in reversed(session.fight_lines()) if x.command in PRESSES and not x.cancelled), None)
-    return of_line(tr, session, line.lid) if line is not None and line.round == ch.combat_round else None
+    for line in reversed(session.fight_lines()):
+        if line.round != ch.combat_round:
+            return None
+        if line.command in PRESSES and not line.cancelled:
+            found = of_line(tr, session, line.lid)
+            if found is not None or line.command not in THROWS:      # a buff is no attack: the one before stays
+                return found
+    return None
 
 
 def of_row(tr, session, kind, oid, record=""):
@@ -294,7 +347,8 @@ def damage(tr, session, moment, extra=(), crit=None, instead=False):
         with rd.using(moment.then):
             if crit:
                 out.append(rt.confirm(tr, row, fmt))
-            out.append(rt.damage(tr, row, mods_of(chosen), [str(s.strike.get("text") or "") for s in chosen], fmt, instead))
+            texts = [str(s.strike.get("text") or "") for s in chosen] + list(row.get("said", ()))
+            out.append(rt.damage(tr, row, mods_of(chosen), texts, fmt, instead))
     return rt.NL.join(out), tuple(sids)
 
 

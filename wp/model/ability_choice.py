@@ -16,14 +16,18 @@ ranks up to the level, the prices, the skills view).
 from dataclasses import replace
 
 PLACEHOLDER = "@choice"
-SKILL, STAT = "skill", "stat"
-KINDS = (SKILL, STAT)                  # package 51 (G3): a stat choice too ("+2 to a stat of the player's choice":
+SKILL, STAT, LIST, WEAPON = "skill", "stat", "list", "weapon"      # list (package 87A2): the words of the entry (Feat.choice_options)
+NOT_CHOSEN = "?"
+KINDS = (SKILL, STAT, LIST, WEAPON)                  # package 51 (G3): a stat choice too ("+2 to a stat of the player's choice":
                                        # effect target "stat:@choice"), race abilities may ask a choice as well
 
 
 def effects(f):
     out = []
     for e in f.effects:
+        if PLACEHOLDER in e.situational + e.note:      # the chosen word stands in the name of the bonus
+            word = f.choice or NOT_CHOSEN
+            e = replace(e, situational=e.situational.replace(PLACEHOLDER, word), note=e.note.replace(PLACEHOLDER, word))
         if PLACEHOLDER not in e.target:
             out.append(e)
         elif f.choice:
@@ -31,19 +35,24 @@ def effects(f):
     return tuple(out)
 
 
-def options(ch, kind):
+def options(ch, kind, feat=None):
     """((value, label), ...) the player may pick for a choice kind: the character's skills / the six stats."""
     if kind == STAT:
         from wp.model.character import ABILITIES
         return tuple((a, a) for a in ABILITIES)
     if kind == SKILL:
         return tuple((s.name, s.name) for s in ch.skills)
+    if kind == LIST and feat is not None:
+        return tuple((x, x) for x in feat.choice_options)
+    if kind == WEAPON:                                   # package 87A2: one weapon of his ("the focus")
+        from wp.model import mastery as mst
+        return tuple((it.iid, it.name) for it in ch.items if it.kind == "weapon" and mst.can_be_named(it))
     return ()
 
 
 def view(ch):
     """Package 51 (G3): every ability of the character that asks a choice: (fid, title, kind, choice, options)."""
-    return tuple((f.fid, f.title or f.fid, f.choice_kind, f.choice, options(ch, f.choice_kind))
+    return tuple((f.fid, f.title or f.fid, f.choice_kind, f.choice, options(ch, f.choice_kind, f))
                  for f in ch.feats if f.choice_kind)
 
 

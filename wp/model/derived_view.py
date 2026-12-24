@@ -19,6 +19,7 @@ from wp.core.damage import Pool
 from wp.model import blocks as blk
 from wp.model import classes as klass
 from wp.model.cache import cached
+from wp.model import grades
 from wp.model import items as itm
 from wp.model import stance_view as stv
 from wp.model import records as rec
@@ -253,13 +254,13 @@ def ac_input(ch, flank_drops_shield=True, shield_enabled=True):
     eq = _equipped(ch)
     caps = [it.max_dex for it in eq if it.max_dex is not None]
     # parry = armor proficiency + odd levels + tower shield grade (training.md) + weapon mastery picks (weapons.md)
-    parry = acm.base_parry(ch.armor_grade, ch.level, ch.shield_grade) + rec.passive(ch, "parry") + stg.value(ch, "parry")
+    parry = acm.base_parry(grades.armor(ch), ch.level, grades.shield(ch)) + rec.passive(ch, "parry") + stg.value(ch, "parry")
     return acm.AcInput(dex_mod=ability_mod(ch, "dex"), armor=armor_bonus(ch), parry=parry,
                        natural=max([it.natural for it in eq] or [0]),
                        shield=shield_bonus(ch),
                        size_mod=size_mod(ch), max_dex=min(caps) + stg.value(ch, "max_dex") if caps else None,
                        overloaded=heavy_load(ch), shield_enabled=shield_enabled, touch_armor=touch_armor(ch),
-                       flank_drops_shield=flank_drops_shield,
+                       flank_drops_shield=flank_drops_shield, touch_shield=stg.value(ch, "touch_shield") > 0,
                        bonuses=tuple(b for b in all_bonuses(ch) if b.target == bo.AC),
                        blocked=frozenset(blk.blocked_types(ch, bo.AC)))
 

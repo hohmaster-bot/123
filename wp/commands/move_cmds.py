@@ -2,16 +2,26 @@
 from dataclasses import replace
 
 from wp.commands.action_cmds import pay_press, preset_cost
-from wp.commands.base import CommandError, command, commit
+from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.model import movement as mvt
+from wp.model import moving as mv
 
 
 @command
-def move(ch):
-    """One movement: its actions (in combat), the counter, the statuses that end by it. A step of 5 feet is none."""
-    gone = mvt.ending(ch)
-    new, info = pay_press(ch, preset_cost("move", ch), {})
-    new = mvt.moved(new)
+def move(ch, way=mv.PLAIN, name="", note=""):
+    """One way of moving (rules_data/moves.json): its actions (in combat), one movement when it counts as one, whatever its
+    price, and the status it puts on until the next round. name, note = the words of the window for the log and the status."""
+    w = mv.way(way)
+    if w is None:
+        raise CommandError("no way of moving %r" % (way,), "no_way_of_moving", values=(way,))
+    gone = mvt.ending(ch) if w.moves else ()
+    new, info = pay_press(ch, preset_cost(w.cost, ch) if w.cost else 0, {})
+    new = mvt.moved(new) if w.moves else new
+    st = mv.status(w, name, note) if ch.in_combat else None
+    if st is not None:                 # pressed again: the same status anew
+        new = replace(new, statuses=tuple(s for s in new.statuses if s.source != st.source))
+        new = REGISTRY["add_status"](new, status=st, active=True).state
+        info["status"] = st.name
     if gone:
         info["ended"] = ", ".join(gone)
     info["moves"] = new.moves_round

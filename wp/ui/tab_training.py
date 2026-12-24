@@ -8,6 +8,7 @@ purchase has a row are that row; the others (modules, own ones) are rows of the 
 from PySide6.QtWidgets import (QBoxLayout, QCheckBox, QComboBox, QLineEdit, QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
 from wp.app import actions
+from wp.app import grade_words as gw
 from wp.app import module_view
 from wp.app import purchase_forms as pf
 from wp.app import purchases as pu
@@ -265,7 +266,7 @@ class TrainingPage(Page):
         why = reason(tr, win, refusal)
         have = self._have(ch, pid, value)
         have = "" if have is None else have
-        row = Row(PURCHASE + pid, [title, "", said, have, "", ""], choice, lambda p=pid: self.press_purchase(p),
+        row = Row(PURCHASE + pid, [title, "", said, have, "", gw.of_command(tr, ch, pid)], choice, lambda p=pid: self.press_purchase(p),
                   tr("purchase.buy"), why, NL.join(x for x in (
                       tr("catalog_col.missing", n=short) if short > 0 else "", self.rules.get(pid, "")) if x),
                   (2,) if short > 0 else ())

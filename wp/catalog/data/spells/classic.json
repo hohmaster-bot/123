@@ -18,6 +18,7 @@
  "entries": [
   {
    "id": "acid_arrow",
+   "hit": "ranged_touch",
    "name": "Acid Arrow",
    "module": "classic",
    "circle": 2,
@@ -68,6 +69,7 @@
   },
   {
    "id": "acid_splash",
+   "hit": "ranged_touch",
    "name": "Acid Splash",
    "module": "classic",
    "circle": 0,
@@ -2113,6 +2115,7 @@
   },
   {
    "id": "chill_touch",
+   "hit": "melee_touch",
    "name": "Chill Touch",
    "module": "classic",
    "circle": 1,
@@ -4220,6 +4223,7 @@
   },
   {
    "id": "dimensional_anchor",
+   "hit": "ranged_touch",
    "name": "Dimensional Anchor",
    "module": "classic",
    "circle": 4,
@@ -4280,7 +4284,6 @@
   },
   {
    "id": "dimension_door",
-   "moves": true,
    "name": "Dimension Door",
    "module": "classic",
    "circle": 4,
@@ -4427,6 +4430,7 @@
   },
   {
    "id": "disintegrate",
+   "hit": "ranged_touch",
    "name": "Disintegrate",
    "module": "classic",
    "circle": 6,
@@ -4735,6 +4739,7 @@
   },
   {
    "id": "disrupt_undead",
+   "hit": "ranged_touch",
    "name": "Disrupt Undead",
    "module": "classic",
    "circle": 0,
@@ -5260,6 +5265,7 @@
   },
   {
    "id": "energy_drain",
+   "hit": "ranged_touch",
    "name": "Energy Drain",
    "module": "classic",
    "circle": 9,
@@ -5286,6 +5292,7 @@
   },
   {
    "id": "enervation",
+   "hit": "ranged_touch",
    "name": "Enervation",
    "module": "classic",
    "circle": 4,
@@ -6802,6 +6809,7 @@
   },
   {
    "id": "ghoul_touch",
+   "hit": "melee_touch",
    "name": "Ghoul touch",
    "module": "classic",
    "circle": 2,
@@ -11479,6 +11487,7 @@
   },
   {
    "id": "poison",
+   "hit": "melee_touch",
    "name": "Poison",
    "module": "classic",
    "circle": 3,
@@ -11508,6 +11517,7 @@
   },
   {
    "id": "polar_ray",
+   "hit": "ranged_touch",
    "name": "Polar Ray",
    "module": "classic",
    "circle": 8,
@@ -12318,6 +12328,7 @@
   },
   {
    "id": "ray_of_enfeeblement",
+   "hit": "ranged_touch",
    "name": "Ray Of Enfeeblement",
    "module": "classic",
    "circle": 1,
@@ -12355,6 +12366,7 @@
   },
   {
    "id": "ray_of_exhaustion",
+   "hit": "ranged_touch",
    "name": "Ray of Exhaustion",
    "module": "classic",
    "circle": 3,
@@ -12383,6 +12395,7 @@
   },
   {
    "id": "ray_of_frost",
+   "hit": "ranged_touch",
    "name": "Ray of Frost",
    "module": "classic",
    "circle": 0,
@@ -13190,6 +13203,7 @@
   },
   {
    "id": "rusting_grasp",
+   "hit": "melee_touch",
    "name": "Rusting Grasp",
    "module": "classic",
    "circle": 4,
@@ -13305,6 +13319,7 @@
   },
   {
    "id": "scorching_ray",
+   "hit": "ranged_touch",
    "name": "Scorching Ray",
    "module": "classic",
    "circle": 2,
@@ -13442,6 +13457,7 @@
   },
   {
    "id": "searing_light",
+   "hit": "ranged_touch",
    "name": "Searing Light",
    "module": "classic",
    "circle": 3,
@@ -14103,6 +14119,7 @@
   },
   {
    "id": "shocking_grasp",
+   "hit": "melee_touch",
    "name": "Shocking Grasp",
    "module": "classic",
    "circle": 1,
@@ -14277,6 +14294,7 @@
   },
   {
    "id": "slay_living",
+   "hit": "melee_touch",
    "name": "Slay Living",
    "module": "classic",
    "circle": 4,
@@ -16197,7 +16215,6 @@
   },
   {
    "id": "teleport_greater",
-   "moves": true,
    "name": "Teleport, Greater",
    "module": "classic",
    "circle": 7,
@@ -16277,6 +16294,7 @@
   },
   {
    "id": "temporal_stasis",
+   "hit": "melee_touch",
    "name": "Temporal Stasis",
    "module": "classic",
    "circle": 8,
@@ -16396,6 +16414,7 @@
   },
   {
    "id": "touch_of_fatigue",
+   "hit": "melee_touch",
    "name": "Touch of Fatigue",
    "module": "classic",
    "circle": 0,
@@ -16423,6 +16442,7 @@
   },
   {
    "id": "touch_of_idiocy",
+   "hit": "melee_touch",
    "name": "Touch of Idiocy",
    "module": "classic",
    "circle": 2,
@@ -16900,6 +16920,7 @@
   },
   {
    "id": "vampiric_touch",
+   "hit": "melee_touch",
    "name": "Vampiric Touch",
    "module": "classic",
    "circle": 3,
@@ -18635,6 +18656,7 @@
   },
   {
    "id": "defoliate",
+   "hit": "ranged_touch",
    "name": "Defoliate",
    "module": "classic",
    "circle": 2,
@@ -18660,6 +18682,7 @@
   },
   {
    "id": "heatstroke",
+   "hit": "ranged_touch",
    "name": "Heatstroke",
    "module": "classic",
    "circle": 3,
@@ -19257,6 +19280,7 @@
   },
   {
    "id": "banish_seeming",
+   "hit": "melee_touch",
    "name": "Banish Seeming",
    "module": "classic",
    "circle": 3,
@@ -19861,6 +19885,7 @@
   },
   {
    "id": "calcific_touch",
+   "hit": "melee_touch",
    "name": "Calcific Touch",
    "module": "classic",
    "circle": 4,
@@ -19937,6 +19962,7 @@
   },
   {
    "id": "cast_out",
+   "hit": "melee_touch",
    "name": "Cast Out",
    "module": "classic",
    "circle": 2,
@@ -20062,6 +20088,7 @@
   },
   {
    "id": "clashing_rocks",
+   "hit": "ranged_touch",
    "name": "Clashing Rocks",
    "module": "classic",
    "circle": 9,
@@ -20235,6 +20262,7 @@
   },
   {
    "id": "contagious_flame",
+   "hit": "ranged_touch",
    "name": "Contagious Flame",
    "module": "classic",
    "circle": 6,
@@ -20540,6 +20568,7 @@
   },
   {
    "id": "deafening_song_bolt",
+   "hit": "ranged_touch",
    "name": "Deafening Song Bolt",
    "module": "classic",
    "circle": 5,
@@ -26409,6 +26438,7 @@
   },
   {
    "id": "arcana_theft",
+   "hit": "melee_touch",
    "name": "Arcana Theft",
    "module": "classic",
    "circle": 4,
@@ -26466,6 +26496,7 @@
   },
   {
    "id": "arrow_of_law",
+   "hit": "ranged_touch",
    "name": "Arrow of Law",
    "module": "classic",
    "circle": 2,
@@ -27337,6 +27368,7 @@
   },
   {
    "id": "corrosive_touch",
+   "hit": "melee_touch",
    "name": "Corrosive Touch",
    "module": "classic",
    "circle": 1,
@@ -28053,6 +28085,7 @@
   },
   {
    "id": "dread_bolt",
+   "hit": "ranged_touch",
    "name": "Dread Bolt",
    "module": "classic",
    "circle": 2,
@@ -28272,6 +28305,7 @@
   },
   {
    "id": "excruciating_deformation",
+   "hit": "melee_touch",
    "name": "Excruciating Deformation",
    "module": "classic",
    "circle": 3,
@@ -28487,6 +28521,7 @@
   },
   {
    "id": "force_hook_charge",
+   "hit": "ranged_touch",
    "name": "Force Hook Charge",
    "module": "classic",
    "circle": 3,
@@ -28511,6 +28546,7 @@
   },
   {
    "id": "force_punch",
+   "hit": "melee_touch",
    "name": "Force Punch",
    "module": "classic",
    "circle": 3,
@@ -28566,6 +28602,7 @@
   },
   {
    "id": "frigid_touch",
+   "hit": "melee_touch",
    "name": "Frigid Touch",
    "module": "classic",
    "circle": 2,
@@ -28602,6 +28639,7 @@
   },
   {
    "id": "frostbite",
+   "hit": "melee_touch",
    "name": "Frostbite",
    "module": "classic",
    "circle": 1,
@@ -29080,7 +29118,6 @@
   },
   {
    "id": "interplanetary_teleport",
-   "moves": true,
    "name": "Interplanetary Teleport",
    "module": "classic",
    "circle": 9,
@@ -30347,6 +30384,7 @@
   },
   {
    "id": "ray_of_sickening",
+   "hit": "ranged_touch",
    "name": "Ray of Sickening",
    "module": "classic",
    "circle": 1,
@@ -30798,7 +30836,6 @@
   },
   {
    "id": "shadow_step",
-   "moves": true,
    "name": "Shadow Step",
    "module": "classic",
    "circle": 4,
@@ -30853,6 +30890,7 @@
   },
   {
    "id": "shard_of_chaos",
+   "hit": "ranged_touch",
    "name": "Shard of Chaos",
    "module": "classic",
    "circle": 2,
@@ -31058,6 +31096,7 @@
   },
   {
    "id": "spear_of_purity",
+   "hit": "ranged_touch",
    "name": "Spear Of Purity",
    "module": "classic",
    "circle": 2,
@@ -31081,6 +31120,7 @@
   },
   {
    "id": "spit_venom",
+   "hit": "ranged_touch",
    "name": "Spit Venom",
    "module": "classic",
    "circle": 3,
@@ -31596,6 +31636,7 @@
   },
   {
    "id": "touch_of_slime",
+   "hit": "melee_touch",
    "name": "Touch of Slime",
    "module": "classic",
    "circle": 4,
@@ -32602,6 +32643,7 @@
   },
   {
    "id": "jolt",
+   "hit": "ranged_touch",
    "name": "Jolt",
    "module": "classic",
    "circle": 0,
@@ -32953,6 +32995,7 @@
   },
   {
    "id": "battering_blast",
+   "hit": "ranged_touch",
    "name": "Battering Blast",
    "module": "classic",
    "circle": 3,
@@ -33447,6 +33490,7 @@
   },
   {
    "id": "limp_lash",
+   "hit": "ranged_touch",
    "name": "Limp Lash",
    "module": "classic",
    "circle": 2,
@@ -33494,7 +33538,6 @@
   },
   {
    "id": "bladed_dash",
-   "moves": true,
    "name": "Bladed Dash",
    "module": "classic",
    "circle": 2,
@@ -33518,7 +33561,6 @@
   },
   {
    "id": "bladed_dash_greater",
-   "moves": true,
    "name": "Bladed Dash, Greater",
    "module": "classic",
    "circle": 5,
@@ -34132,6 +34174,7 @@
   },
   {
    "id": "shining_cord",
+   "hit": "ranged_touch",
    "name": "Shining Cord",
    "module": "classic",
    "circle": 3,
@@ -35623,6 +35666,7 @@
   },
   {
    "id": "fiery_shuriken",
+   "hit": "ranged_touch",
    "name": "Fiery Shuriken",
    "module": "classic",
    "circle": 2,
@@ -35818,6 +35862,7 @@
   },
   {
    "id": "healing_thief",
+   "hit": "melee_touch",
    "name": "Healing Thief",
    "module": "classic",
    "circle": 3,
@@ -36918,6 +36963,7 @@
   },
   {
    "id": "mutagenic_touch",
+   "hit": "melee_touch",
    "name": "Mutagenic Touch",
    "module": "classic",
    "circle": 4,
@@ -40612,6 +40658,7 @@
   },
   {
    "id": "blinding_ray",
+   "hit": "ranged_touch",
    "name": "Blinding Ray",
    "module": "classic",
    "circle": 2,
@@ -40794,6 +40841,7 @@
   },
   {
    "id": "gloomblind_bolts",
+   "hit": "ranged_touch",
    "name": "Gloomblind Bolts",
    "module": "classic",
    "circle": 3,
@@ -40881,6 +40929,7 @@
   },
   {
    "id": "mudball",
+   "hit": "ranged_touch",
    "name": "Mudball",
    "module": "classic",
    "circle": 1,
@@ -41134,6 +41183,7 @@
   },
   {
    "id": "touch_of_combustion",
+   "hit": "melee_touch",
    "name": "Touch Of Combustion",
    "module": "classic",
    "circle": 1,
@@ -43573,6 +43623,7 @@
   },
   {
    "id": "frosthammer",
+   "hit": "ranged_touch",
    "name": "Frosthammer",
    "module": "classic",
    "circle": 3,
@@ -43918,6 +43969,7 @@
   },
   {
    "id": "elemental_assessor",
+   "hit": "ranged_touch",
    "name": "Elemental Assessor",
    "module": "classic",
    "circle": 6,
@@ -46544,6 +46596,7 @@
   },
   {
    "id": "force_anchor",
+   "hit": "ranged_touch",
    "name": "Force Anchor",
    "module": "classic",
    "circle": 3,
@@ -46974,6 +47027,7 @@
   },
   {
    "id": "dead_eye_s_arrow",
+   "hit": "ranged_touch",
    "name": "Dead Eye's Arrow",
    "module": "classic",
    "circle": 1,
@@ -49072,6 +49126,7 @@
   },
   {
    "id": "destroy_robot",
+   "hit": "ranged_touch",
    "name": "Destroy Robot",
    "module": "classic",
    "circle": 6,
@@ -49476,6 +49531,7 @@
   },
   {
    "id": "cosmic_ray",
+   "hit": "ranged_touch",
    "name": "Cosmic Ray",
    "module": "classic",
    "circle": 6,
@@ -50751,6 +50807,7 @@
   },
   {
    "id": "disable_construct",
+   "hit": "melee_touch",
    "name": "Disable Construct",
    "module": "classic",
    "circle": 3,
@@ -52767,6 +52824,7 @@
   },
   {
    "id": "stricken_heart",
+   "hit": "melee_touch",
    "name": "Stricken Heart",
    "module": "classic",
    "circle": 2,
@@ -53523,6 +53581,7 @@
   },
   {
    "id": "wracking_ray",
+   "hit": "ranged_touch",
    "name": "Wracking Ray",
    "module": "classic",
    "circle": 5,
@@ -54512,6 +54571,7 @@
   },
   {
    "id": "curse_of_unexpected_death",
+   "hit": "melee_touch",
    "name": "Curse Of Unexpected Death",
    "module": "classic",
    "circle": 4,
@@ -54797,6 +54857,7 @@
   },
   {
    "id": "mark_of_the_reptile_god",
+   "hit": "ranged_touch",
    "name": "Mark Of The Reptile God",
    "module": "classic",
    "circle": 4,
@@ -57907,6 +57968,7 @@
   },
   {
    "id": "ectoplasmic_snare",
+   "hit": "ranged_touch",
    "name": "Ectoplasmic Snare",
    "module": "classic",
    "circle": 3,
@@ -60282,6 +60344,7 @@
   },
   {
    "id": "telekinetic_projectile",
+   "hit": "ranged",
    "name": "Telekinetic Projectile",
    "module": "classic",
    "circle": 0,
@@ -64375,6 +64438,7 @@
   },
   {
    "id": "umbral_strike",
+   "hit": "ranged_touch",
    "name": "Umbral Strike",
    "module": "classic",
    "circle": 7,
@@ -64622,6 +64686,7 @@
   },
   {
    "id": "touch_of_blindness",
+   "hit": "melee_touch",
    "name": "Touch Of Blindness",
    "module": "classic",
    "circle": 1,
@@ -67529,7 +67594,6 @@
   },
   {
    "id": "treacherous_teleport",
-   "moves": true,
    "name": "Treacherous Teleport",
    "module": "classic",
    "circle": 6,
@@ -71227,6 +71291,7 @@
   },
   {
    "id": "green_caress",
+   "hit": "melee_touch",
    "name": "Green Caress",
    "module": "classic",
    "circle": 4,
@@ -71278,6 +71343,7 @@
   },
   {
    "id": "holy_javelin",
+   "hit": "ranged_touch",
    "name": "Holy Javelin",
    "module": "classic",
    "circle": 2,
@@ -76730,6 +76796,7 @@
   },
   {
    "id": "iron_spine",
+   "hit": "ranged_touch",
    "name": "Iron Spine",
    "module": "classic",
    "circle": 3,
@@ -78914,6 +78981,7 @@
   },
   {
    "id": "crimson_breath",
+   "hit": "ranged_touch",
    "name": "Crimson Breath",
    "module": "classic",
    "circle": 4,
@@ -79717,6 +79785,7 @@
   },
   {
    "id": "iron_stake",
+   "hit": "ranged_touch",
    "name": "Iron Stake",
    "module": "classic",
    "circle": 3,
@@ -80211,6 +80280,7 @@
   },
   {
    "id": "snowball",
+   "hit": "ranged_touch",
    "name": "Snowball",
    "module": "classic",
    "circle": 1,
@@ -80870,6 +80940,7 @@
   },
   {
    "id": "hellfire_ray",
+   "hit": "ranged_touch",
    "name": "Hellfire Ray",
    "module": "classic",
    "circle": 6,
@@ -81378,7 +81449,6 @@
   },
   {
    "id": "ether_step",
-   "moves": true,
    "name": "Ether Step",
    "module": "classic",
    "circle": 6,
@@ -82264,6 +82334,7 @@
   },
   {
    "id": "eroding_ray",
+   "hit": "ranged_touch",
    "name": "Eroding Ray",
    "module": "classic",
    "circle": 2,
@@ -82290,7 +82361,6 @@
   },
   {
    "id": "teleport",
-   "moves": true,
    "name": "Teleport",
    "module": "classic",
    "circle": 5,

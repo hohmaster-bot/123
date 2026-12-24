@@ -4,6 +4,7 @@ is built again. It never writes a character. Settings and catalogs are the ones 
 from dataclasses import replace
 
 from wp.app import creation as cr
+from wp.app import creation_gm as gifts
 from wp.app.session import TOPICS, ALL, DispatchResult, Session, topics_of
 from wp.commands import CommandError
 from wp.commands import dispatch as character_dispatch
@@ -34,6 +35,8 @@ class DraftSession(Session):
         self.ask_typed = self.ask_on_self = self.ask_negative_state = None
         self.section = ""                  # "things" while the step of the things is open
         self.built = None
+        self.gm = False                    # package 87A2: "free, decided by the GM" is on
+        self.gm_here = False               # the open step of the window has the switch
         self.rebuild(tell=False)
 
     # the settings, the themes and the catalogs are the program's own
@@ -116,25 +119,32 @@ class DraftSession(Session):
                 and (of is None or s["of"] == of)]
 
     # ---------------------------------------------------------- a command of a reused part
+    @property
+    def giving(self):
+        return self.gm and self.gm_here
+
     def dispatch(self, command, **params):
+        gm = self.giving and command not in gifts.NEVER
         of = params.pop("of", None)
         section = params.pop("section", None)
         try:
             with journal.stamped(""):
-                probe = character_dispatch(self.character, command, **params)
+                probe = (gifts.given(self.character, command, params) if gm
+                         else character_dispatch(self.character, command, **params))
         except CommandError as e:
             return DispatchResult(False, reason=e.reason, params=dict(e.params), info={"text": str(e)})
-        if probe.state == self.character:
+        if probe.state == self.character and not gm:
             return DispatchResult(True, topics=(), info=dict(probe.info))
         if of is None:
-            of = cr.owner_of(params)
+            # a gift of the training stays with another race or class: it hangs on none
+            of = "" if gm else cr.owner_of(params)
         if section is None:
             take = command in THING_COMMANDS and (command == "add_own_item" or params.get("kind") in ITEM_KINDS)
             section = cr.THINGS if take or command in PLACING or command in ("set_food", "set_money") else ""
-        stored = cr.to_refs(cr.pack_params(command, params), cr.made_by(self.built))
+        stored = cr.to_refs(cr.pack_params(command, params), cr.made_by(self.built), command)
         before = list(self.draft["steps"])
         self._drop_replaced(command, stored)
-        key = cr.add_step(self.draft, command, stored, of, section)
+        key = cr.add_step(self.draft, command, stored, of, section, gm)
         self.rebuild(tell=False)
         done = self.built.results[key]
         if not done.ok:                    # refused in the order of a build: not kept

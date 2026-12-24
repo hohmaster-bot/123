@@ -30,7 +30,7 @@ CORE_TARGETS = (bo.AC, bo.ATTACK, bo.DAMAGE, bo.SAVE, bo.SAVE_PREFIX + "fort", b
                 bo.ROLLS, bo.SPEED, bo.CRIT_RANGE, bo.LUCKY)
 PLAIN_CONDITIONS = ("hp_full", "bp_full", "in_combat", "can_be_flanked", "still")
 NUMBER_CONDITIONS = ("pressure_eq:", "pressure_ge:", "pressure_le:", "pain_ge:", "moved_ge:")
-ID_CONDITIONS = ("charges_left:", "status_tag:", "manual:", "stance:")
+ID_CONDITIONS = ("charges_left:", "status_tag:", "manual:", "stance:", "wears_le:")
 FIELDS = ("target", "value", "mode", "condition", "scope", "situational", "btype", "stacks")
 
 

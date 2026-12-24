@@ -1,0 +1,18 @@
+{
+ "format": "wipefinder.moves",
+ "note": "Package 87A2 D1, the owner's document of actions: the ways of moving everybody has (wp/model/moving.py). cost = a preset of actions.cost_presets (\"\" = the actions are paid apart); moves = it is a movement: +1 to the movements of the round, whatever it costs; status = what it puts on until the next round. list: \"way\" = a press of the list, \"text\" = only words with the small button \"+1 movement\". Names and texts: i18n moving.<id>, moving.<id>.text, moving.<id>.status. RULES/combat.md \"Movement\".",
+ "moves": [
+  {"id": "move", "list": "way", "cost": "move", "moves": true},
+  {"id": "step", "list": "way", "cost": "move", "moves": false},
+  {"id": "step_out", "list": "way", "cost": "move", "moves": true},
+  {"id": "stand", "list": "way", "cost": "move", "moves": true},
+  {"id": "crawl", "list": "way", "cost": "move", "moves": true},
+  {"id": "mount", "list": "way", "cost": "move", "moves": true},
+  {"id": "charge", "list": "way", "cost": "standard", "moves": true, "status": {"kind": "buff"}},
+  {"id": "run", "list": "way", "cost": "full_round", "moves": true, "status": {"kind": "debuff", "effects": ["no_dodge"]}},
+  {"id": "withdraw", "list": "way", "cost": "full_round", "moves": true},
+  {"id": "tumble", "list": "text", "cost": "", "moves": true},
+  {"id": "vault", "list": "text", "cost": "", "moves": true},
+  {"id": "tumble_reaction", "list": "text", "cost": "", "moves": true}
+ ]
+}

@@ -1385,6 +1385,7 @@
   },
   {
    "id": "psi_crystal_shard",
+   "hit": "ranged_touch",
    "name": "Crystal Shard",
    "module": "psionics",
    "school": "Metacreativity (Creation)",
@@ -1756,7 +1757,7 @@
    "components": ""
   },
   {
-   "id": "psi_dimension_door_psionic", "moves": true,
+   "id": "psi_dimension_door_psionic",
    "name": "Dimension Door, Psionic",
    "module": "psionics",
    "school": "Psychoportation (Teleportation)",
@@ -1781,7 +1782,7 @@
    "components": ""
   },
   {
-   "id": "psi_dimension_slide", "moves": true,
+   "id": "psi_dimension_slide",
    "name": "Dimension Slide",
    "module": "psionics",
    "school": "Psychoportation (Teleportation)",
@@ -1803,7 +1804,7 @@
    "components": ""
   },
   {
-   "id": "psi_dimension_swap", "moves": true,
+   "id": "psi_dimension_swap",
    "name": "Dimension Swap",
    "module": "psionics",
    "school": "Psychoportation (Teleportation)",
@@ -1829,6 +1830,7 @@
   },
   {
    "id": "psi_dimensional_anchor_psionic",
+   "hit": "ranged_touch",
    "name": "Dimensional Anchor, Psionic",
    "module": "psionics",
    "school": "Psychoportation",
@@ -1878,6 +1880,7 @@
   },
   {
    "id": "psi_disintegrate_psionic",
+   "hit": "ranged_touch",
    "name": "Disintegrate, Psionic",
    "module": "psionics",
    "school": "Psychoportation",
@@ -2001,6 +2004,7 @@
   },
   {
    "id": "psi_dissipating_touch",
+   "hit": "melee_touch",
    "name": "Dissipating Touch",
    "module": "psionics",
    "school": "Psychoportation (Teleportation)",
@@ -2027,6 +2031,7 @@
   },
   {
    "id": "psi_dissolving_touch",
+   "hit": "melee_touch",
    "name": "Dissolving Touch",
    "module": "psionics",
    "school": "Psychometabolism [Acid]",
@@ -2434,6 +2439,7 @@
   },
   {
    "id": "psi_empathic_transfer_hostile",
+   "hit": "melee_touch",
    "name": "Empathic Transfer, Hostile",
    "module": "psionics",
    "school": "Telepathy [Mind-Affecting]",
@@ -2722,6 +2728,7 @@
   },
   {
    "id": "psi_energy_push",
+   "hit": "ranged_touch",
    "name": "Energy Push",
    "module": "psionics",
    "school": "Psychokinetic [see text]",
@@ -2747,6 +2754,7 @@
   },
   {
    "id": "psi_energy_ray",
+   "hit": "ranged_touch",
    "name": "Energy Ray",
    "module": "psionics",
    "school": "Psychokinesis [see text]",
@@ -2872,6 +2880,7 @@
   },
   {
    "id": "psi_entangling_ectoplasm",
+   "hit": "ranged_touch",
    "name": "Entangling Ectoplasm",
    "module": "psionics",
    "school": "Metacreativity (Creation)",
@@ -3015,6 +3024,7 @@
   },
   {
    "id": "psi_exhalation_of_the_black_dragon",
+   "hit": "ranged_touch",
    "name": "Exhalation of the Black Dragon",
    "module": "psionics",
    "school": "Psychometabolism [Acid]",
@@ -3198,6 +3208,7 @@
   },
   {
    "id": "psi_feat_leech",
+   "hit": "melee_touch",
    "name": "Feat Leech",
    "module": "psionics",
    "school": "Clairsentience",
@@ -3548,6 +3559,7 @@
   },
   {
    "id": "psi_hammer",
+   "hit": "melee_touch",
    "name": "Hammer",
    "module": "psionics",
    "school": "Psychometabolism",
@@ -5303,6 +5315,7 @@
   },
   {
    "id": "psi_psychic_vampire",
+   "hit": "melee_touch",
    "name": "Psychic Vampire",
    "module": "psionics",
    "school": "Psychometabolism",
@@ -6200,7 +6213,7 @@
    "components": ""
   },
   {
-   "id": "psi_teleport_psionic", "moves": true,
+   "id": "psi_teleport_psionic",
    "name": "Teleport, Psionic",
    "module": "psionics",
    "school": "Psychoportation (Teleportation)",
@@ -6224,7 +6237,7 @@
    "components": ""
   },
   {
-   "id": "psi_teleport_psionic_greater", "moves": true,
+   "id": "psi_teleport_psionic_greater",
    "name": "Teleport, Psionic Greater",
    "module": "psionics",
    "school": "Psychoportation (Teleportation)",

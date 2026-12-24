@@ -137,7 +137,7 @@ def _last_press(session):
     """(kind key, record id or "") of the newest attack that is not cancelled, in this fight or copied out of combat."""
     ch = session.character
     if ch.in_combat:
-        line = next((x for x in reversed(session.fight_lines()) if x.command in st.PRESSES and not x.cancelled), None)
+        line = next((x for x in reversed(session.fight_lines()) if x.command in st.WEAPONS and not x.cancelled), None)
         got = None if line is None else (line.command, line.params)
     else:
         got = session.plain_attack[:2] if session.plain_attack else None

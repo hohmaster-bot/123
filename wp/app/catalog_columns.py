@@ -23,7 +23,7 @@ COLUMNS = {
     "items": ("name", "slot", "does", "weight", "price"),
     "spells": ("name", "circle", "classes", "mana", "time", "price"),
     "feats": ("name", "price", "text"), "race_abilities": ("name", "price", "text"),
-    "class_abilities": ("name", "price", "text"), "trainings": ("name", "price", "text"),
+    "class_abilities": ("name", "price", "mark", "text"), "trainings": ("name", "price", "text"),
     "weapon_groups": ("name", "scale", "difficulty", "does"),
     "": ("name", "type", "price"),
 }
@@ -185,6 +185,8 @@ def cell(ctx, row, col):
         return number(v)
     if col == "time":
         return cell_of(e.get("casting_time", ""))
+    if col == "mark":                  # package 87A2: what the program does with a class ability
+        return cell_of(tr("does." + e["does"]) if e.get("does") else "")
     if col == "text":
         return short(e.get("desc") or e.get("text") or e.get("description") or "")
     if col == "scale":

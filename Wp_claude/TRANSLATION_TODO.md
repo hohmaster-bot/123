@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4193)
+## Лишние ключи (нигде не нужны) (4284)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -75,16 +75,25 @@
 - `account.training`
 - `account.training_hint`
 - `account.up`
+- `actives.ask.damage_taken`
 - `actives.ask.fail_margin`
+- `actives.ask.spell_circle`
 - `actives.ask.vuln_bonus`
 - `actives.ask.vulnerabilities`
+- `actives.asked.damage_taken`
 - `actives.asked.fail_margin`
+- `actives.asked.spell_circle`
 - `actives.asked.vuln_bonus`
 - `actives.asked.vulnerabilities`
+- `actives.back`
 - `actives.charges`
+- `actives.launch.damage_taken`
 - `actives.launch.fail_margin`
+- `actives.launch.spell_circle`
 - `actives.launch.vuln_bonus`
 - `actives.launch.vulnerabilities`
+- `actives.over`
+- `actives.took`
 - `attack.button`
 - `attack.cost_actions`
 - `attack.cost_reactions`
@@ -186,6 +195,11 @@
 - `cast.slot`
 - `cast.spell_dc`
 - `cast.title`
+- `cast_tick.dc`
+- `cast_tick.off`
+- `cast_tick.on`
+- `cast_tick.title`
+- `cast_tick.with`
 - `catalog_col.ac`
 - `catalog_col.category`
 - `catalog_col.circle`
@@ -199,6 +213,7 @@
 - `catalog_col.hands`
 - `catalog_col.level`
 - `catalog_col.mana`
+- `catalog_col.mark`
 - `catalog_col.max_dex`
 - `catalog_col.missing`
 - `catalog_col.money`
@@ -327,8 +342,10 @@
 - `choice.category.medium`
 - `choice.category.tower`
 - `choice.choice.`
+- `choice.choice.list`
 - `choice.choice.skill`
 - `choice.choice.stat`
+- `choice.choice.weapon`
 - `choice.choice_tier.`
 - `choice.choice_tier.advanced`
 - `choice.choice_tier.specialized`
@@ -342,6 +359,11 @@
 - `choice.damage_stat.none`
 - `choice.damage_stat.str`
 - `choice.damage_stat.wis`
+- `choice.does.casts`
+- `choice.does.counts`
+- `choice.does.pays`
+- `choice.does.text`
+- `choice.does.throws`
 - `choice.duration.end_of_combat`
 - `choice.duration.infinite`
 - `choice.duration.instant`
@@ -357,6 +379,7 @@
 - `choice.event.manual`
 - `choice.event.short_rest`
 - `choice.event.zero_initiative`
+- `choice.hit.`
 - `choice.icon.arrows`
 - `choice.icon.axe`
 - `choice.icon.battleaxe`
@@ -483,8 +506,10 @@
 - `choice.where.class_tab`
 - `choice.where.reminder`
 - `choice.where.resources`
+- `choices.kind.list`
 - `choices.kind.skill`
 - `choices.kind.stat`
+- `choices.kind.weapon`
 - `choices.none`
 - `choices.not_chosen`
 - `choices.title`
@@ -796,6 +821,15 @@
 - `creation.free_from_class`
 - `creation.free_from_race`
 - `creation.from_level`
+- `creation.gm.give`
+- `creation.gm.level`
+- `creation.gm.list`
+- `creation.gm.mark`
+- `creation.gm.note`
+- `creation.gm.on`
+- `creation.gm.switch`
+- `creation.gm.times`
+- `creation.gm.tip`
 - `creation.group.koldun_approach`
 - `creation.group.otstupnik_secret`
 - `creation.group.volshebnik_bond_creature`
@@ -996,6 +1030,7 @@
 - `creation.step.set_ability_choice`
 - `creation.step.set_food`
 - `creation.step.set_held_by`
+- `creation.step.set_mastery`
 - `creation.step.set_mastery_pick`
 - `creation.step.set_money`
 - `creation.step.set_weapon_continues`
@@ -1101,7 +1136,13 @@
 - `designs.used`
 - `dialog.cancel`
 - `dialog.ok`
+- `does.casts`
 - `does.charges`
+- `does.counts`
+- `does.line`
+- `does.pays`
+- `does.text`
+- `does.throws`
 - `downtime.course`
 - `downtime.course_short`
 - `downtime.course_tip`
@@ -1246,6 +1287,7 @@
 - `effect_target.stat_mod`
 - `effect_target.switch`
 - `effect_target.temp_hp`
+- `effect_target.touch_shield`
 - `effects.add`
 - `effects.change`
 - `effects.dr_hint`
@@ -1385,6 +1427,7 @@
 - `form.field.amount`
 - `form.field.area`
 - `form.field.armor`
+- `form.field.armor_grade`
 - `form.field.armor_penalty_applies`
 - `form.field.armor_type`
 - `form.field.at_start`
@@ -1470,6 +1513,7 @@
 - `form.field.groups`
 - `form.field.hands`
 - `form.field.heal_rating`
+- `form.field.hit`
 - `form.field.hit_die`
 - `form.field.hp`
 - `form.field.hp_bonus`
@@ -1545,6 +1589,7 @@
 - `form.field.seedling`
 - `form.field.severity`
 - `form.field.shield`
+- `form.field.shield_grade`
 - `form.field.shield_type`
 - `form.field.size`
 - `form.field.skill`
@@ -1727,6 +1772,7 @@
 - `gear.state.ok`
 - `gear.tower_box`
 - `gear.tower_counter`
+- `grade.from`
 - `header.sheet_hint`
 - `hint.ac_block`
 - `hint.cell_block`
@@ -2652,6 +2698,38 @@
 - `move.swim`
 - `move.tip`
 - `moves.mark`
+- `moving.add`
+- `moving.add_tip`
+- `moving.charge`
+- `moving.charge.status`
+- `moving.charge.text`
+- `moving.counts`
+- `moving.counts_not`
+- `moving.crawl`
+- `moving.crawl.text`
+- `moving.line`
+- `moving.list_tip`
+- `moving.mount`
+- `moving.mount.text`
+- `moving.move`
+- `moving.move.text`
+- `moving.run`
+- `moving.run.status`
+- `moving.run.text`
+- `moving.stand`
+- `moving.stand.text`
+- `moving.step`
+- `moving.step.text`
+- `moving.step_out`
+- `moving.step_out.text`
+- `moving.tumble`
+- `moving.tumble.text`
+- `moving.tumble_reaction`
+- `moving.tumble_reaction.text`
+- `moving.vault`
+- `moving.vault.text`
+- `moving.withdraw`
+- `moving.withdraw.text`
 - `negative_ask.dying`
 - `negative_ask.resting`
 - `negative_ask.text`
@@ -2922,6 +3000,8 @@
 - `radial.price.spirit`
 - `radial.ring_page`
 - `radial.rounds`
+- `radial.spell_hit`
+- `radial.spell_hit_text`
 - `radial.stance_on`
 - `radial.star`
 - `radial.take_out`
@@ -2934,6 +3014,7 @@
 - `reason.damage_taken_positive`
 - `reason.effect_value_needed`
 - `reason.hit_two_stats`
+- `reason.no_weapon_in_hands`
 - `reason.not_enough_mana_slots`
 - `reason.note_text_needed`
 - `reason.pick_repeat`
@@ -3151,6 +3232,7 @@
 - `share.put_ask`
 - `share.save_file`
 - `share.saved`
+- `shell.crashed`
 - `shell.error`
 - `shell.file_filter`
 - `shell.folder_readonly`
@@ -4098,6 +4180,15 @@
 - `theme_editor.shipped`
 - `theme_editor.title`
 - `theme_editor.token`
+- `throw.hit.melee`
+- `throw.hit.melee_touch`
+- `throw.hit.ranged`
+- `throw.hit.ranged_touch`
+- `throw.percent`
+- `throw.range`
+- `throw.save.fort`
+- `throw.save.ref`
+- `throw.save.will`
 - `tip.base_tower`
 - `tip.base_used`
 - `tip.click`

@@ -4,7 +4,7 @@ A draft is plain data: a LIST OF CHOICES, never a changed character. build(draft
 nothing by running the SAME commands the program uses, so no price and no number is counted a second time.
 
 A step = {"key": int, "cmd": command id, "params": {...}, "of": "" | "race:<id>" | "class:<id>",
-"section": "" | "things"}. A catalog entry is kept by its id ({"take": [kind, id]}) and read from the catalog at
+"section": "" | "things", "gm": true when the GM gives it (wp/app/creation_gm.py)}. A catalog entry is kept by its id ({"take": [kind, id]}) and read from the catalog at
 every build; a value that names a record an earlier step made (an item, a spell ...) is {"$ref": [key, collection, n]}.
 A refused step stays in the draft, gives nothing and costs nothing (Built.results says why).
 """
@@ -16,13 +16,14 @@ from dataclasses import dataclass, field, replace
 
 from wp import version
 from wp.app import ui_data
+from wp.app.creation_gm import given
 from wp.commands import CommandError
 from wp.commands import dispatch as character_dispatch
 from wp.commands import journal
 from wp.core import training as tr
 from wp.model import classes as klass
 from wp.model import factory
-from wp.model.character import ABILITIES
+from wp.model.character import ABILITIES, NAMED
 from wp.rules_data import rules as rd
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "creation.json")
@@ -134,10 +135,11 @@ def owner_of(params):
     return ""
 
 
-def add_step(draft, command, params, of="", section=""):
+def add_step(draft, command, params, of="", section="", gm=False):
     """Append a choice; returns its key."""
     draft["counter"] = draft.get("counter", 0) + 1
-    draft["steps"].append({"key": draft["counter"], "cmd": command, "params": params, "of": of, "section": section})
+    step = {"key": draft["counter"], "cmd": command, "params": params, "of": of, "section": section}
+    draft["steps"].append(dict(step, gm=True) if gm else step)
     return draft["counter"]
 
 
@@ -171,10 +173,14 @@ def _resolve(value, made):
     return value
 
 
-def to_refs(params, made):
+def to_refs(params, made, command=""):
     """An id a step of this draft made -> {"$ref": ...}, so that it follows the step at the next build."""
     back = {i: {"$ref": [key, coll, n]} for key, colls in made.items() for coll, found in colls.items()
             for n, i in enumerate(found)}
+    if command == "set_ability_choice":              # package 87A2: the chosen weapon is a thing of this draft
+        weapon = back.get(params.get("value"))
+        if weapon is not None and weapon["$ref"][1] == "items":
+            params = dict(params, value=weapon)
 
     def walk(name, v):
         if isinstance(v, dict):
@@ -284,13 +290,17 @@ def _level(run, draft):
 
 
 def _order(draft, step):
-    """0: a choice of the race or the class; 1: training; 2: things; 3: training spent on a thing of this draft."""
-    if step["of"]:
-        return 0
-    if step["section"] == THINGS:
-        return 2
+    """0: a choice of the race or the class; 1: training; 2: things; 3: training spent on a thing of this draft. In each
+    part the gifts of the GM come first (package 87A2 B2), unless a gift stands on something bought."""
     things = {s["key"] for s in draft["steps"] if s["section"] == THINGS}
-    return 3 if things.intersection(_refs(step["params"])) else 1
+    refs = set(_refs(step["params"]))
+    named = str(step["params"].get("wid", "")).startswith(NAMED)
+    if step["section"] != THINGS and (things & refs or named):
+        part = 3
+    else:
+        part = 0 if step["of"] else 2 if step["section"] == THINGS else 1
+    paid = {s["key"] for s in draft["steps"] if not s.get("gm")}
+    return part, 0 if step.get("gm") and not (paid - things) & refs else 1
 
 
 def _apply(run, draft, step, session, made):
@@ -310,7 +320,7 @@ def _apply(run, draft, step, session, made):
     before = run.ch
     ids_before = _ids(before)
     try:
-        done = character_dispatch(run.ch, step["cmd"], **params)
+        done = given(run.ch, step["cmd"], params) if step.get("gm") else character_dispatch(run.ch, step["cmd"], **params)
     except CommandError as e:
         return StepResult(False, e.reason, dict(e.params))
     run.ch = done.state

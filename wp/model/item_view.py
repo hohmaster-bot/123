@@ -5,6 +5,7 @@ Moved out of wp/model/derived_view.py in package 44 P2 (no behaviour change); de
 from dataclasses import dataclass
 
 from wp.core import bonuses as bo
+from wp.model import grades
 from wp.model import items as itm
 from wp.model import records as rec
 from wp.model import rule_set as rs
@@ -150,7 +151,7 @@ BALANCE_SHIELDS = ("heavy", "tower")
 
 
 def shield_rank(ch):
-    return SHIELD_RANK[ch.shield_grade]
+    return SHIELD_RANK[grades.shield(ch)]
 
 
 def shield_proficient(ch, it):
@@ -172,7 +173,7 @@ def is_armor(it):
 def armor_proficient(ch, it):
     if not is_armor(it):
         return True
-    return ARMOR_RANK[ch.armor_grade] >= ARMOR_NEED.get(it.armor_type, 1)
+    return ARMOR_RANK[grades.armor(ch)] >= ARMOR_NEED.get(it.armor_type, 1)
 
 
 def proficient(ch, it):

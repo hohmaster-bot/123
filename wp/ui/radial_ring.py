@@ -8,6 +8,7 @@ from PySide6.QtGui import QFontMetrics, QPainterPath, QPen
 from wp.app import quick_cells as qc
 from wp.app import radial as geo
 from wp.app import radial_ways as rw
+from wp.app import strikes as st
 from wp.ui import roll_copy as rc
 
 LEAST = 12                              # px: no text is smaller
@@ -17,7 +18,7 @@ LINE, QUARTER = 2, 90.0
 
 
 def arc(menu, i):
-    return geo.ARC_NAME if menu.circles[menu.page][i]["kind"] == qc.ATTACK else geo.ARC_ICON
+    return geo.ARC_NAME if menu.circles[menu.page][i]["kind"] in (qc.ATTACK, qc.SPELL) else geo.ARC_ICON
 
 
 def pages(menu, i):
@@ -39,6 +40,11 @@ def page_line(menu, i):
 def press(win, run, way):
     """What a press of the cell does; run = the run of the page that says the journal line."""
     kind, *ids = way.do
+    if kind == rw.CAST:
+        from wp.ui import run_action
+        return run_action.cast(win, win.session, win.tr, run, ids[0])[0]
+    if kind == rw.HURT:
+        return rc.throw_damage(win, run, st.spell_now(win.tr, win.session, ids[0]))
     if kind == rw.STANDARD:
         return rc.copy_standard(win, ids[0], ids[1], run)
     if kind in (rw.SPECIAL, rw.MANEUVER):

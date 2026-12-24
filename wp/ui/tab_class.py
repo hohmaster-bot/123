@@ -48,9 +48,20 @@ def class_lines(tr, s):
     out.append(tr("class_tab.number", label=tr("class_tab.n.caster"),
                   value=tr("class_tab.caster." + (caster or "none")), source=src))
     out.append(tr("class_tab.professionalism", n=v["professionalism"]))
+    out += marked_lines(tr, ch)
     gear = s.view("items")["gear"]
     out.append(gl.counter(tr, "gear.tower_counter", *gear["tower"]))
     return out
+
+
+def marked_lines(tr, ch):
+    """Package 87A2: the taken abilities by what the program does with them: it counts, throws, goes with a cast, only pays,
+    only says."""
+    found = {}
+    for f in ch.feats:
+        if f.does:
+            found.setdefault(f.does, []).append(f.title.split(": ", 1)[-1])
+    return [tr("does.line", what=tr("does." + k), list=", ".join(found[k])) for k in cc.DOES if k in found]
 
 
 def max_circle_line(tr, magic):

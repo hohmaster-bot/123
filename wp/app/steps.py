@@ -42,7 +42,10 @@ class Steps:
         self._undo, self._redo = [], []     # [(state before, command, the combat log before)] newest last
         self._fight, self._fight_next = (), 1
         self.plain_attack = None            # package 87A: the attack copied last out of combat (command, params, character)
+        self.cast_ticks = ()
         self.strike_ticks = {}              # the crit and the strikes that missed, of one attack (app/strikes.py)
+
+    cast_ticks = ()                     # package 87A2: what is ticked for the next cast ((feat id, active id), ...)
 
     def _push(self, before, command):
         """One undo step; the combat log as it is now goes with it."""

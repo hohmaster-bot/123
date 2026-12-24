@@ -10,6 +10,7 @@ from wp.model import usage as us
 
 BAG, POUCH, BASE, DOLL, HANDS = gv.BAG, gv.POUCH, gv.BASE, gv.DOLL, gv.HANDS
 OWN, MODES, RECHARGES, BY_HAND = cc.OWN, cc.MODES, cc.RECHARGES, us.MANUAL
+DOES = ("counts", "throws", "casts", "pays", "text")      # package 87A2: the marks of a class ability (entry field "does")
 ENTRY_IDS, HAND_ENTRIES = dl.ENTRY_IDS, dl.HAND_ENTRIES
 READY, POUCH_SLOT, HANDS_SLOT = gv.READY, gv.itm.POUCH_SLOT, gv.itm.HANDS_SLOT
 UNARMED, slot_of = gv.itm.UNARMED, gv.itm.slot_of

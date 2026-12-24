@@ -11,7 +11,7 @@ import sys
 import tempfile
 import traceback
 
-from wp.app import paths, report_log, upkeep
+from wp.app import crash_trace, paths, report_log, upkeep
 from wp.app.session import Session
 from wp.i18n import i18n
 from wp.ui import demo, roll20_ui
@@ -101,6 +101,13 @@ def second_copy(folder):
     return lock, not free and lock.error() == QLockFile.LockFailedError
 
 
+def after_crash(report, folder):
+    """What the last run left when it was closed by a crash: into the log. Returns the log as the player finds it, or ""."""
+    lines = crash_trace.left(folder)
+    name = report.crashed(lines, folder) if lines else ""
+    return os.path.join(os.path.basename(os.path.dirname(folder)), LOG, name) if name else ""
+
+
 def set_icon(app):
     """The flask of the built program on its windows (tools/build_exe.py puts the file there; none from the source)."""
     from PySide6.QtGui import QIcon
@@ -177,11 +184,16 @@ def main(argv=None):
     chars, user = data_dirs(argv)
     for d in (chars, user):
         os.makedirs(d, exist_ok=True)
+    lock, other = second_copy(user)        # kept until the end of main
+    log = os.path.join(base, LOG)
+    crashed = "" if other else after_crash(report, log)
+    trace = report.trace = None if other else crash_trace.Trace(log)      # the file belongs to the first copy
+    if trace is not None:
+        app.commitDataRequest.connect(lambda _m: trace.closing())
     session = Session(chars, user)
     report.watch(session)
     win = MainWindow(session)
     sys.excepthook = _hook(win, report, base, app)
-    lock, other = second_copy(user)        # kept until the end of main
     if other and not win.ask(win.tr("shell.second_copy")):
         return 0
     first = not session.list_characters()      # package 82 B1: the very first start: the creation window
@@ -193,6 +205,8 @@ def main(argv=None):
     later = upkeep.newer_files(user)       # package 80: settings / catalogs of a newer version
     if later:
         win.status(win.tr("shell.newer_settings", name=", ".join(later)))
+    if crashed:
+        win.status(win.tr("shell.crashed", path=crashed))
     from wp.ui import lite_mode
     if not lite_mode.of(win).start():      # package 75: the tray icon, the global keys; the mode of the start
         win.show()
@@ -202,6 +216,8 @@ def main(argv=None):
         report.note_journal(session.character)
         write_log(app, win, report, base)
     finally:
+        if trace is not None:
+            trace.end()
         lock.unlock()
     del mutex
     return code

@@ -80,7 +80,9 @@ class AddView(QWidget):
         lay = QVBoxLayout(out)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
-        if offer.free:
+        if session.giving:
+            text = tr("creation.gm.give")
+        elif offer.free:
             text = tr("creation.add_free")
         else:
             text = tr("creation.buy") if price is None else tr("creation.buy_for", n=price)

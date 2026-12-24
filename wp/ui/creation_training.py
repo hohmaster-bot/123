@@ -8,6 +8,7 @@ from wp.app import creation_rows as rows
 from wp.app import creation_view as cv
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import creation_gm as gm
 from wp.ui import creation_widgets as cw
 from wp.ui.creation_add import AddView
 from wp.ui.creation_bar import PurseBar
@@ -72,6 +73,7 @@ class TrainingPage(cw.Page):
         lay.addStretch(1)
 
     def build_top(self, lay):
+        gm.switch(self, lay)
         lay.addWidget(self.purse())
 
     def purse(self):
@@ -162,15 +164,17 @@ class TrainingPage(cw.Page):
         for text in ("" if row.menu else row.mark, row.state):
             if text:
                 parts.append(cw.label(text, "muted", False))
+        if row.gm:
+            parts.append(gm.mark(tr))
         if row.minus is not None:
             b = cw.button("\u2212", lambda: self.session.remove(row.minus), focus=key + "-", tip=tr("creation.minus"))
             parts.append(b)
         if row.plus is not None and not row.buy:
-            text = "+" if row.price is None else "+ %d" % row.price
+            text = "+" if row.price is None or self.session.giving else "+ %d" % row.price
             parts.append(cw.button(text, lambda: self.run(row.plus), focus=key + "+", tip=tr("creation.plus"),
                                    enabled=self.affordable(row.price)))
         elif row.plus is not None:
-            text = tr("creation.buy") if row.price is None else tr("creation.buy_for", n=row.price)
+            text = tr("creation.gm.give") if self.session.giving else tr("creation.buy") if row.price is None else tr("creation.buy_for", n=row.price)
             parts.append(cw.button(text, lambda: self.run(row.plus), focus=key + "+",
                                    enabled=self.affordable(row.price)))
         if row.menu:
@@ -182,12 +186,14 @@ class TrainingPage(cw.Page):
             parts.append(cw.button("\u2715", lambda: self.session.remove(row.cross), focus=key + "x",
                                    tip=tr("creation.remove")))
         lay.addWidget(cw.flow(*parts))
+        if row.wid and self.session.giving:
+            lay.addWidget(gm.level_list(self, row.wid, key + "g"))
         if row.detail:
             lay.addWidget(cw.label(row.detail, "muted"))
         return out
 
     def affordable(self, price):
-        return price is None or price <= self.session.character.training
+        return price is None or self.session.giving or price <= self.session.character.training
 
     def menu(self, row, key):
         """The mark of the row is the button of its small menu (a tier: one up or back)."""

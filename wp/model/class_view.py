@@ -90,7 +90,8 @@ def base_id(f):
 
 def numbers(ch):
     """((ability id, number id, name, value, formula, note), ...) of the class abilities, in the order taken."""
-    return tuple((f.fid, n.nid, n.name, _value(ch, n.formula), n.formula, n.note)
+    from wp.model.ability_choice import NOT_CHOSEN, PLACEHOLDER
+    return tuple((f.fid, n.nid, n.name.replace(PLACEHOLDER, f.choice or NOT_CHOSEN), _value(ch, n.formula), n.formula, n.note)
                  for f in class_feats(ch) for n in f.numbers)
 
 

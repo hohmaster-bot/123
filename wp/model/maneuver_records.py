@@ -67,6 +67,7 @@ class Special:
     if_text: str = ""                  # a condition the program cannot know ("po lezhachemu")
     if_to_hit: int = 0                 # its numbers: written beside the roll, never added
     if_damage: int = 0
+    only_way: str = ""                 # package 87A2: only with weapons used this way ("melee")
     die_set: str = ""                  # package 85: the weapon die becomes this one ("urona 1d12")
 
     def __post_init__(self):

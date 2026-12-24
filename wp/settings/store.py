@@ -22,6 +22,7 @@ from typing import Any, Tuple
 from wp.catalog import store as cs
 from wp.core.frozen import FrozenDict
 from wp import version as app_version
+from wp.settings import heal
 from wp.settings import schema as sch
 from wp.storage import newer, upgrades
 
@@ -143,6 +144,7 @@ def _designs(data):
 
 
 def from_data(data, path=""):
+    data = heal.named(data, KIND, FORMAT)
     data = upgrades.run("settings", data)
     if newer.is_newer(data, FORMAT, TOP):          # package 80: what can be read; known values keep their limits
         values = data.get("values")
@@ -150,12 +152,15 @@ def from_data(data, path=""):
                     or not sch.check_key(k, v)} if isinstance(values, dict) else {})
     if not isinstance(data, dict) or data.get("kind") != KIND or data.get("format") != FORMAT:
         raise SettingsError("not a WipeFinder settings file: %s" % (path or "<text>"))
+    data = heal.healed(data, {m: _shipped_profiles()[m][0] for m in MODES})      # package 87A2 E1: what cannot be read = its default
     profiles = data.get("profiles")
     if profiles is not None:
         shipped = _shipped_profiles()
         profiles = freeze({m: [dict(p, id=p.get("id") or shipped[m][0]["id"]) for p in profiles.get(m) or shipped[m]
                                if hasattr(p, "items")] or shipped[m] for m in MODES})
     active = data.get("active")
+    if profiles is not None and active:
+        active = {m: active.get(m) or profiles[m][0]["id"] for m in MODES}
     app = AppSettings(values=freeze(data.get("values", {})), profiles=profiles,
                       active=freeze(active) if active else None, quick_buttons=freeze(data.get("quick_buttons", [])),
                       images=freeze([i for i in data.get("images", []) or () if image_record_ok(i)]), image_for=freeze(data.get("image_for", {})),

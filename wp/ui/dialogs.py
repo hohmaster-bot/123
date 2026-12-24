@@ -189,7 +189,7 @@ class ChoicesDialog(_Base):
             c = QComboBox()
             c.addItem(tr("choices.not_chosen"), "")
             for value, label in options:
-                c.addItem(tr("stat." + label) if kind == "stat" else _skill_label(tr, label), value)   # p62: no ids
+                c.addItem(tr("stat." + label) if kind == "stat" else label if kind in ("list", "weapon") else _skill_label(tr, label), value)   # p62: no ids
             i = c.findData(choice)
             c.setCurrentIndex(max(0, i))
             self.form.addRow("%s (%s)" % (title, tr("choices.kind." + kind)), c)

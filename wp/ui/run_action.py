@@ -4,9 +4,12 @@ refusal and the warnings (Page.run, Block.run)."""
 from wp.app import gear_data as gd
 from wp.app import spell_self
 from wp.app import status_end as se
+from wp.app import strikes as st
+from wp.app import throw_rows as tw
 from wp.app import ui_data
 from wp.ui import gear_logic as gl
 from wp.ui import tab_logic as tl
+from wp.ui import throw_ui
 
 NEWLINE = "\n"
 
@@ -32,16 +35,30 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
         if not failed or o["failure_mode"] == spell_self.ZERO_BALANCE:                    # there the spell works all the same
             on = buffs(win, session, spid) if rows is None else rows
             params.update(dict(on_self=on, **(how or {})) if on else {})
-    r = run("cast_spell", **params)
+    ticks = tw.ticks_of(session)               # package 87A2: "for this spell", then they are off again
+    if ticks:
+        params["ticks"] = ticks
+    moment = st.spell(tr, session.character, spid, ticks, metamagic) if spid else None
+    throws = moment is not None and bool(moment.hits[0].row["hit"])
+    r = throw_ui.press(win, run, "cast_spell", params, moment if throws else None)
+    if r is not None and r.ok and ticks:
+        session.cast_ticks = ()
+        win is None or win.character_changed()
     if r is None or not r.ok or win is None:
         return o, r
-    lines = tl.cast_lines(tr, o) + [tr("warning." + w) for w in dict(r.info).get("warnings", ()) if isinstance(w, str)]
+    lines = tl.cast_lines(tr, o) + tick_lines(tr, session, r, ticks) + [tr("warning." + w) for w in dict(r.info).get("warnings", ()) if isinstance(w, str)]
     win.info(tr("cast.title", name=name), NEWLINE.join(lines))
     if failed:
         r2 = run("resolve_spell_failure", failed=True)
         if r2 is not None and r2.ok:
             win.info(tr("cast.title", name=name), tr("cast.failed." + o["failure_mode"]))
     return o, r
+
+
+def tick_lines(tr, session, r, ticks):
+    more = dict(r.info).get("dc_more", 0)
+    said = [tr("cast_tick.dc", n="%+d" % more)] if more else []
+    return ([tr("cast_tick.with", list=r.info["with"])] if ticks else []) + said + list(tw.notes(session.character, ticks))
 
 
 def buffs(win, session, spid):
@@ -58,18 +75,56 @@ def use_active(win, run, fid, aid, hover, name):
     (package 55, owner, Dozhd' magii: a number, default 0; closing the prompt cancels: (None, ""))."""
     from wp.ui.status_blocks import ask_label
     params = {"fid": fid, "aid": aid}
+    session = win.session if win is not None else None
+    f, a = tw.active(session, fid, aid) if session is not None else (None, None)
+    if a is not None and a.at_cast:            # package 87A2: a tick of the next cast, nothing is paid now
+        on = tw.toggle(session, fid, aid)
+        win.character_changed()
+        return None, win.tr("cast_tick.on" if on else "cast_tick.off", name=a.name)
+    if a is not None and hover.get("choices"):
+        choice = pick(win, a, hover["choices"])
+        if choice is None:
+            return None, ""
+        params.update(choice=choice[0], label=choice[1])
     ask = hover.get("ask")
     if ask:
         n = None if win is None else win.ask_int(name, ask_label(win.tr, hover), 0)
         if n is None:
             return None, ""
         params["asked"] = n
-    r = run("use_active", **params)
+    moment = st.ability(win.tr, session.character, fid, aid, params.get("choice", "")) if a is not None else None
+    r = throw_ui.press(win, run, "use_active", params, moment)
     info = getattr(r, "info", None) or {}
+    if r is not None and r.ok and a is not None and (a.ask_pool or a.tells):
+        return r, told(win.tr, f, a, info)
     if r.ok and ask and "asked" in info:
         base, typed, total = info["asked"]
         return r, win.tr("actives.asked." + ask, base=base, asked=typed, total=total)
     return r, ""
+
+
+def pick(win, a, choices):
+    """(id, its word) of what the press is for: a weapon in the hands, an element ...; None = closed."""
+    tr = win.tr
+    named = [(key, words if a.choose == "weapon" else tr("damage_type." + key) + (": " + words if words else ""))
+             for key, words in choices]
+    if len(named) == 1:
+        got = named[0][0]
+    else:
+        got = win.ask_choice("\n\n".join(x for x in (a.name, a.text) if x), tuple(named))
+    word = next((w for k, w in named if k == got), None)
+    return None if word is None else (got, word if a.choose == "weapon" else tr("damage_type." + got))
+
+
+def told(tr, f, a, info):
+    """What the press says: what came back or went, or the text of the ability (the player and the GM tell the rest)."""
+    if info.get("back"):
+        return tr("actives.back", name=info["back"][0], n=info["back"][1])
+    if info.get("took"):
+        name, took, left = info["took"]
+        text = tr("actives.took", name=name, n=took, left=left)
+        return text + (" " + tr("actives.over", name=info["over"]) if info.get("over") else "")
+    return f.text.split(NEWLINE + NEWLINE, 1)[-1]
 
 
 # ------------------------------------------------------------------ items

@@ -9,6 +9,7 @@ from wp.app import ui_data
 from wp.i18n import i18n
 from wp.i18n import numbers as num
 from wp.ui import components as cp
+from wp.ui import creation_gm as gm
 from wp.ui import creation_widgets as cw
 from wp.ui.brand_field import BrandField
 from wp.ui.brand_strip import BrandStrip
@@ -41,6 +42,7 @@ class ThingsPage(cw.Page):
         return "%s %s" % (text, unit) if unit else text
 
     def build_top(self, lay):
+        gm.switch(self, lay)
         lay.addWidget(self.purse())
 
     def build(self, lay):
@@ -91,6 +93,8 @@ class ThingsPage(cw.Page):
             parts = [cw.label(thing.name, "row_label", False), cw.label(thing.place, "muted", False)]
             if thing.numbers:
                 parts.append(cw.label(thing.numbers, "muted", False))
+            if thing.gm:
+                parts.append(gm.mark(tr))
             for key, command, params in thing.moves:
                 parts.append(cw.button(tr("creation.move." + key), lambda c=command, p=params: self.run(c, **p),
                                        focus="%s%d" % (key, n)))
@@ -166,10 +170,12 @@ class ThingsPage(cw.Page):
         if thing.numbers:
             parts.append(cw.label(thing.numbers, "muted", False))
         if thing.price is not None:
-            parts.append(cw.button(tr("creation.buy_for", n=self.money(thing.price)),
+            parts.append(cw.button(tr("creation.gm.give") if self.session.giving
+                                   else tr("creation.buy_for", n=self.money(thing.price)),
                                    lambda: self.take("catalog_buy", thing), focus="buy%d" % n))
-        parts.append(cw.button(tr("creation.add_gift"), lambda: self.take("catalog_add", thing), focus="add%d" % n,
-                               tip=tr("creation.add_gift_tip")))
+        if thing.price is None or not self.session.giving:
+            parts.append(cw.button(tr("creation.add_gift"), lambda: self.take("catalog_add", thing), focus="add%d" % n,
+                                   tip=tr("creation.add_gift_tip")))
         lay.addWidget(cw.flow(*parts))
         if thing.warning:
             lay.addWidget(cw.flow(cw.label("%s %s" % (cp.KINDS["signs"]["warning"], thing.warning), "warning", False),

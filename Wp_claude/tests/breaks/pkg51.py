@@ -36,7 +36,7 @@ ENTRIES = [
          old='            warnings = ("prof_spell_none_left",)', new="            warnings = ()", suites=M,
          rule="Q377: a professionalism spell with none left warns (never blocks)"),
     dict(id="p51-armor-magic", file="wp/commands/combat_cmds.py",
-         old="        if int(circle) > 0 and stg.value(ch, ARMOR_FREE) <= 0:", new="        if int(circle) > 0:",
+         old="        if int(circle) > 0 and not sv.all_free(ch):", new="        if int(circle) > 0:",
          suites=M + ("model/test_pkg53a.py",),
          rule="Q383 (package 53): Magiya v dospekhah: no armor extra cost in the focus armor"),
     dict(id="p51-cantrip-charge", file="wp/commands/combat_cmds.py",

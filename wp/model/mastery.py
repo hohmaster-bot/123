@@ -29,7 +29,16 @@ def node(ch, wid):
 
 def own_level(ch, wid):
     """The level a node has by itself (with the basics of its parents), 0 when it is not on the sheet."""
-    return wpn.level(ch.weapon_catalog(), wid) if node(ch, wid) is not None else 0
+    if node(ch, wid) is None:
+        return 0
+    got = wpn.level(ch.weapon_catalog(), wid)
+    return max(got, given(ch, wid)) if is_named(wid) else got
+
+
+def given(ch, wid):
+    """Package 87A2: the level an ability gives with this very weapon (Feat.grants "weapon"); never paid, never stored."""
+    from wp.model import grades                          # it reads the levels of the stances of the groups
+    return grades.weapon_level(ch, named_iid(wid))
 
 
 def level(ch, wid):

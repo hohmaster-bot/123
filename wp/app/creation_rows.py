@@ -3,9 +3,12 @@ the purse. Qt-free: texts come through `tr`, every price is a dry run of the com
 from dataclasses import dataclass
 
 from wp.app import creation as cr
+from wp.app import creation_gm as gifts
+from wp.app import grade_words as gw
 from wp.app import mastery_data
 from wp.app import purchases as pu
 from wp.app import ui_data
+from wp.model import grades
 from wp.model.character import ABILITIES
 from wp.rules_data import rules as rd
 
@@ -28,6 +31,8 @@ class Row:
     menu: tuple = ()                  # ((text, command, params) or (text, "remove", key), ...): the tier of a skill
     pick: object = None               # (wid, slot): a weapon mastery bonus to choose
     group: str = ""                   # a sub-title of the tile
+    gm: bool = False                  # the GM gives it (package 87A2)
+    wid: str = ""                     # a weapon group: "the level from the GM" can be chosen here
 
 
 def tiles():
@@ -93,8 +98,10 @@ def step_label(tr, session, step):
         name = skill_name(tr, params.get("name", ""))
         if cmd == "promote_skill":
             name += " (%s)" % tr("tier." + params.get("to_tier", "advanced")).lower()
-    elif cmd in ("buy_weapon_grade", "buy_combat_basics"):
+    elif cmd in ("buy_weapon_grade", "buy_combat_basics", gifts.LEVEL):
         name = mastery_data.group_name(session, params.get("wid", ""))
+        if cmd == gifts.LEVEL:
+            name += ": " + tr("mastery.level.%d" % int(params.get("grades") or 0))
     elif cmd == "buy_language":
         name = params.get("title") or params.get("lid", "")
     elif cmd == "make_language_native":
@@ -135,6 +142,14 @@ def made_by(session, collection, record_id):
     return None
 
 
+def _gm(session, command, **match):
+    return any(s.get("gm") for s in _steps(session, command, **match))
+
+
+def _gift(step):
+    return bool(step and step.get("gm"))
+
+
 def _price(session, command, params):
     return pu.price_of(session.character, command, params)
 
@@ -151,7 +166,8 @@ def source_mark(tr, source):
 def _weapons(tr, s):
     ch, out = s.character, []
     for wid, name, level, text, _next, free_slots, _open in mastery_data.rows(s):
-        if not level and _last_key(s, "buy_weapon_grade", wid=wid) is None:
+        given = gifts.level(s, wid)
+        if not level and not given and _last_key(s, "buy_weapon_grade", wid=wid) is None:
             continue
         params = mastery_data.node_params(s, wid)
         node = next((e for e in ch.weapons if e.weapon.name == wid), None)
@@ -159,14 +175,16 @@ def _weapons(tr, s):
         picks += list(mastery_data.taken_texts(s, wid).values())     # package 85: "... from the style X"
         out.append(Row(name, state=tr("creation.weapon_level", level=level, name=text), detail=", ".join(picks),
                        price=_price(s, "buy_weapon_grade", params), plus=("buy_weapon_grade", params),
-                       minus=_last_key(s, "buy_weapon_grade", wid=wid) or _last_key(s, "buy_combat_basics", wid=wid),
+                       minus=_last_key(s, "buy_weapon_grade", wid=wid) or _last_key(s, "buy_combat_basics", wid=wid)
+                       or _last_key(s, gifts.LEVEL, wid=wid), wid=wid,
+                       gm=bool(given) or _gm(s, "buy_combat_basics", wid=wid),
                        pick=(wid, len(picks)) if free_slots else None))
     for grade, command in (("shield_grade", "buy_shield_grade"), ("armor_grade", "buy_armor_grade")):
-        have = getattr(ch, grade)
+        have = grades.grade(ch, gw.OF_COMMAND[command])      # package 87A2: a given one counts too
         price = _price(s, command, {})
-        out.append(Row(tr("creation." + grade), state=tr("creation.%s.%s" % (grade, have or "none")),
+        out.append(Row(tr("creation." + grade), state=gw.of_command(tr, ch, command),
                        price=price, plus=(command, {}) if price is not None else None, buy=not have or have == "none",
-                       minus=_last_key(s, command)))
+                       minus=_last_key(s, command), gm=_gm(s, command)))
     return out
 
 
@@ -189,7 +207,7 @@ def _tier_menu(tr, s, skill):
     for to in TIERS[at + 1:]:
         price = _price(s, "promote_skill", {"name": skill.name, "to_tier": to})
         if price is not None:
-            out.append((tr("creation.tier_up", tier=tr("tier." + to), price=price), "promote_skill",
+            out.append((tr("creation.tier_up", tier=tr("tier." + to), price=0 if s.giving else price), "promote_skill",
                         {"name": skill.name, "to_tier": to}))
     for step in reversed(_steps(s, "promote_skill", name=skill.name)[-1:]):
         out.append((tr("creation.tier_back", price=s.result(step["key"]).cost), "remove", step["key"]))
@@ -205,7 +223,9 @@ def _skills(tr, s):
         out.append(Row(skill_name(tr, name), mark=tr("tier." + tier).lower(), value="%+d" % bonus,
                        detail=skill_detail(tr, s, skill), price=price,
                        plus=("buy_skill_rank", {"name": name}) if price is not None else None,
-                       minus=_last_key(s, "buy_skill_rank", name=name), menu=_tier_menu(tr, s, skill), cross=taken))
+                       minus=_last_key(s, "buy_skill_rank", name=name), menu=_tier_menu(tr, s, skill), cross=taken,
+                       gm=_gm(s, "buy_skill_rank", name=name) or _gm(s, "promote_skill", name=name)
+                       or taken is not None and _gift(cr.step_of(s.draft, taken))))
     return out
 
 
@@ -233,7 +253,8 @@ def _languages(tr, s):
         native = _price(s, "make_language_native", {"lid": lg.lid}) if not lg.native else None
         out.append(Row(lg.name, state=tr("creation.native") if lg.native else "",
                        mark="" if step else tr("creation.free"), cross=step["key"] if step else None,
-                       menu=((tr("creation.make_native", price=native), "make_language_native", {"lid": lg.lid}),)
+                       gm=_gift(step) or _gm(s, "make_language_native", lid=lg.lid),
+                       menu=((tr("creation.make_native", price=0 if s.giving else native), "make_language_native", {"lid": lg.lid}),)
                        if native is not None else ()))
     if not cr.rule_data(s.draft["rules"])["literate"]:
         fid = cr.data()["literacy_feat"]
@@ -244,7 +265,7 @@ def _languages(tr, s):
                            plus=("catalog_buy", entry) if entry else None))
         else:
             step = made_by(s, "feats", fid)
-            out.append(Row(tr("creation.literacy"), state=tr("creation.literate"),
+            out.append(Row(tr("creation.literacy"), state=tr("creation.literate"), gm=_gift(step),
                            cross=step["key"] if step else None))
     return out
 
@@ -256,11 +277,11 @@ def _feats(tr, s):
             continue
         step = made_by(s, "feats", f.fid)
         out.append(Row(f.title or f.fid, state=tr("creation.stance") if f.is_stance else "", detail=short(f.text),
-                       mark="" if step else source_mark(tr, f.source) or tr("creation.free"),
+                       mark="" if step else source_mark(tr, f.source) or tr("creation.free"), gm=_gift(step),
                        cross=step["key"] if step else None))
     for m in ch.maneuvers:
         step = made_by(s, "maneuvers", m.mid)
-        out.append(Row(m.name, state=tr("creation.maneuver"), cross=step["key"] if step else None,
+        out.append(Row(m.name, state=tr("creation.maneuver"), gm=_gift(step), cross=step["key"] if step else None,
                        mark="" if step else tr("creation.free")))
     return out
 
@@ -279,15 +300,16 @@ def _abilities(tr, s):
             continue
         cost = s.result(step["key"]).cost if step else 0
         # a free choice of the race or the class is changed in its own step; a written one is removed here too
-        cross = step["key"] if step and (cost or written or not step["of"]) else None
+        cross = step["key"] if step and (cost or written or not step["of"] or _gift(step)) else None
         state = tr("creation.from_level", level=f.class_level) if written and f.class_level > ch.level else ""
         out.append(Row(f.title or f.fid, detail=short(f.text), cross=cross, state=state,
-                       mark="" if cost or written else source_mark(tr, f.source),
+                       mark="" if cost or written or _gift(step) else source_mark(tr, f.source), gm=_gift(step),
                        group=tr("creation.group_race" if f.source.startswith("race:") else "creation.group_class")))
     out.sort(key=lambda r: r.group != tr("creation.group_race"))
     prof = _last_key(s, "buy_professionalism")
     if ch.professionalism:
-        out.append(Row(tr("creation.professionalism"), value=str(ch.professionalism), cross=prof))
+        out.append(Row(tr("creation.professionalism"), value=str(ch.professionalism), cross=prof,
+                       gm=_gm(s, "buy_professionalism")))
     return out
 
 
@@ -297,11 +319,11 @@ def _magic(tr, s):
         step = made_by(s, "spells", sp.spid)
         cost = "" if sp.mana_cost is None else tr("creation.mana_cost", n=sp.mana_cost)
         out.append(Row(sp.name, state=", ".join(x for x in (tr("creation.circle", n=sp.circle), cost) if x),
-                       detail=", ".join(u.name for u in sp.upgrades), cross=step["key"] if step else None,
+                       detail=", ".join(u.name for u in sp.upgrades), gm=_gift(step), cross=step["key"] if step else None,
                        mark="" if step else tr("creation.free")))
         for u in _steps(s, "buy_spell_upgrade"):
             if u["params"].get("spid") == sp.spid:
-                out.append(Row("   + " + u["params"].get("name", ""), cross=u["key"]))
+                out.append(Row("   + " + u["params"].get("name", ""), cross=u["key"], gm=_gift(u)))
     return out
 
 
@@ -314,17 +336,17 @@ def _body(tr, s):
         shown = str(view[a][0]) if not bought else "%d \u2192 %d" % (view[a][0] - bought, view[a][0])
         out.append(Row(tr("stat." + a), value=shown, price=price, plus=("buy_ability", {"name": a}),
                        state=tr("creation.bought_plus", n=bought) if bought else "",
-                       minus=_last_key(s, "buy_ability", name=a)))
+                       minus=_last_key(s, "buy_ability", name=a), gm=_gm(s, "buy_ability", name=a)))
     res = s.view("resources")
     for title, command, value in (("creation.hp", "buy_hp", res["hp"]["max"]),
                                   ("creation.reaction", "buy_reaction", res["reactions"]["max"])):
         price = _price(s, command, {})
         out.append(Row(tr(title), value=str(value), price=price, plus=(command, {}) if price is not None else None,
-                       minus=_last_key(s, command)))
+                       minus=_last_key(s, command), gm=_gm(s, command)))
     for step in s.draft["steps"]:
         take = step["params"].get("take")
         if take and take[0] == "trainings" and tile_of_training(s, take[1]) == "body" and s.result(step["key"]).ok:
-            out.append(Row(entry_name(s, *take), cross=step["key"]))
+            out.append(Row(entry_name(s, *take), cross=step["key"], gm=_gift(step)))
     return out
 
 
@@ -335,14 +357,14 @@ def _history(tr, s):
         price = _price(s, "sprout_seed", {"seed_id": seed.sid}) if not seed.sprouted else None
         out.append(Row(seed.name, state=tr("creation.seed_sprouted" if seed.sprouted else "creation.seed"),
                        price=price, plus=("sprout_seed", {"seed_id": seed.sid}) if price is not None else None,
-                       buy=True, cross=step["key"] if step else None))
+                       buy=True, cross=step["key"] if step else None, gm=_gift(step)))
     if ch.base_slots:
         out.append(Row(tr("creation.base_slots"), value=str(ch.base_slots), minus=_last_key(s, "buy_base_slot"),
-                       price=_price(s, "buy_base_slot", {}), plus=("buy_base_slot", {})))
+                       gm=_gm(s, "buy_base_slot"), price=_price(s, "buy_base_slot", {}), plus=("buy_base_slot", {})))
     for step in s.draft["steps"]:
         if step["section"] != cr.THINGS and tile_of(s, step) == "history" and s.result(step["key"]).ok:
             if step["cmd"] not in ("buy_seed", "buy_base_slot", "sprout_seed"):
-                out.append(Row(step_label(tr, s, step), cross=step["key"]))
+                out.append(Row(step_label(tr, s, step), cross=step["key"], gm=_gift(step)))
     return out
 
 

@@ -112,6 +112,7 @@ class Owned:
     moves: tuple                       # ((button key, command, params), ...)
     step: object = None                # the key of the choice that brought it (the cross)
     numbers: str = ""                  # of the catalog entry it came from
+    gm: bool = False                   # package 87A2: the GM gives it
 
 
 def owned(tr, session):
@@ -139,7 +140,7 @@ def owned(tr, session):
         take = step["params"].get("take") if step else None
         entry = ui_data.catalog_entry(session, *take) if take and take[0] in KINDS else None
         out.append(Owned(it.iid, it.name, place, warning(tr, ch, it), tuple(moves), step["key"] if step else None,
-                         numbers(tr, session, take[0], entry) if entry else ""))
+                         numbers(tr, session, take[0], entry) if entry else "", bool(step and step.get("gm"))))
     return out
 
 

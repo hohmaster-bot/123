@@ -25,6 +25,9 @@ from wp.model import records as rec
 
 TARGET_MANA = "spell_penalty_mana"
 TARGET_FAILURE = "spell_failure_pct"
+TARGET_FREE = "spell_armor_penalty_free"
+WEARS = "wears_le:"
+ALL, ARMOR = "all", "armor"
 CANCEL = "cancel"
 ZERO_BALANCE = "zero_balance"
 MODES = (CANCEL, ZERO_BALANCE)
@@ -42,8 +45,26 @@ class SpellView:
     sources: tuple                     # item ids that give a penalty
 
 
+def _freed(ch):
+    """What the effects "spell_armor_penalty_free" take away: "all" (no extra cost at all, package 53), "armor" (an
+    effect bound to the worn armor by its condition wears_le: the armor only, a shield still counts; package 87A2), ""."""
+    from wp.model import blocks as blk
+    ctx, out = dv.context(ch), ""
+    for _src, e in blk.active_effects(ch):
+        if e.target == TARGET_FREE and e.resolve(ctx) > 0:
+            if WEARS not in e.condition:
+                return ALL
+            out = ARMOR
+    return out
+
+
+def all_free(ch):
+    return _freed(ch) == ALL
+
+
 def _sources(ch):
-    worn = [it for it in ch.items if itm.on_doll(it) and dv.works(ch, it)]
+    free = _freed(ch) == ARMOR
+    worn = [it for it in ch.items if itm.on_doll(it) and dv.works(ch, it) and not (free and dv.is_armor(it))]
     held = [it for it in ch.items if itm.in_hand(it) and not itm.on_doll(it) and rec.is_shield(it) and dv.works(ch, it)]
     return worn + held
 

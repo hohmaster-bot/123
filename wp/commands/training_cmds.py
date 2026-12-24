@@ -10,6 +10,7 @@ from wp.core import skills as sk
 from wp.core import training as tr
 from wp.core import weapons as wpn
 from wp.model import derived_view as dv
+from wp.model import grades
 from wp.model import ids
 from wp.model import mastery as mst
 from wp.model.character import Language
@@ -119,8 +120,9 @@ def _next_grade(grades, current):
 @command
 def buy_shield_grade(ch, source=tr.TRAINING):
     """Shield proficiency: 100 per grade (none -> light -> heavy -> tower)."""
-    nxt = _next_grade(tr.SHIELD_GRADES, ch.shield_grade)
-    cost = tr.shield_grade_cost(ch.shield_grade)
+    have = grades.shield(ch)                   # package 87A2: also a given one; the next one is bought on top
+    nxt = _next_grade(tr.SHIELD_GRADES, have)
+    cost = tr.shield_grade_cost(have)
     new = replace(ch, shield_grade=nxt, training=_pay(ch, cost, source))
     return commit(new, "buy_shield_grade", "shield -> %s for %d" % (nxt, cost), {"cost": cost})
 
@@ -128,8 +130,9 @@ def buy_shield_grade(ch, source=tr.TRAINING):
 @command
 def buy_armor_grade(ch, source=tr.TRAINING):
     """Armor proficiency: 250 per grade (none -> light -> medium -> heavy)."""
-    nxt = _next_grade(tr.ARMOR_GRADES, ch.armor_grade)
-    cost = tr.armor_grade_cost(ch.armor_grade)
+    have = grades.armor(ch)
+    nxt = _next_grade(tr.ARMOR_GRADES, have)
+    cost = tr.armor_grade_cost(have)
     new = replace(ch, armor_grade=nxt, training=_pay(ch, cost, source))
     return commit(new, "buy_armor_grade", "armor -> %s for %d" % (nxt, cost), {"cost": cost})
 

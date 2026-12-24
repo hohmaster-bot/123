@@ -2,10 +2,11 @@
 the switches in it and gives what they give; the text is written by the window (app/strike.py) from the attack it is of."""
 from dataclasses import replace
 
-from wp.commands import morale_cmds, status_cmds
+from wp.commands import morale_cmds, press_cmds, status_cmds
 from wp.commands.action_cmds import actions_current, actions_max
 from wp.commands.base import CommandError, command, commit
 from wp.core import effects as ef
+from wp.model import actives
 from wp.model import movement
 from wp.model import restores as rst
 from wp.model import special as spc
@@ -71,8 +72,9 @@ def _give(ch, s, info):
 
 
 @command
-def throw_damage(ch, name="", sids=()):
-    """name = the attack in words (the journal line); sids = the switches in this damage."""
+def throw_damage(ch, name="", sids=(), ends=""):
+    """name = the attack in words (the journal line); sids = the switches in this damage; ends = the status whose charge
+    this damage uses up (package 87A2)."""
     chosen = []
     for sid in sids:
         s = next((x for x in stk.switches(ch) if x.sid == sid), None)
@@ -85,4 +87,7 @@ def throw_damage(ch, name="", sids=()):
     new = _after(_pay(ch, chosen, info), chosen)
     for s in chosen:
         new = _give(new, s, info)
+    if ends:
+        info["ended"] = ", ".join(s.name for s in actives.running(new, ends))
+        new = press_cmds.off(new, ends)
     return commit(movement.used(new, DAMAGE), "throw_damage", "damage of %s" % name, info)

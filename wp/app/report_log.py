@@ -48,6 +48,7 @@ class Report:
         self.journal = collections.deque(maxlen=LINES)     # the journal lines of the session
         self.seen = 0                                      # the last journal seq taken
         self.written = 0                                   # events already in the file
+        self.trace = None                                  # package 87A2 E2: the file of this run (crash_trace.py)
 
     def _now(self):
         return time.strftime("%H:%M:%S", time.localtime(self.clock()))
@@ -64,6 +65,13 @@ class Report:
             if e.seq > self.seen:
                 self.seen = e.seq
                 self.journal.append("%s %s %s %s" % (e.at or self._now(), e.command, dict(e.params), dict(e.result)))
+                if self.trace is not None:
+                    self.trace.line(self.journal[-1])
+
+    def crashed(self, lines, folder):
+        """The last run was closed by a crash: its lines go into the log at once. Returns the name of the log or ""."""
+        self.add("crash", "the last run did not end properly\n    " + "\n    ".join(scrub(x, self.roots) for x in lines))
+        return os.path.basename(self.write(folder))
 
     def watch(self, session):
         """Every command of the session goes through here: refusals and warnings are kept, the journal lines too."""

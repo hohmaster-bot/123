@@ -182,7 +182,7 @@
    {"name": "book", "type": "str"},
    {"name": "levels", "type": "str"},
    {"name": "status_block", "type": "list"},
-   {"name": "moves", "type": "bool"},
+   {"name": "hit", "type": "str", "allowed": ["", "ranged_touch", "melee_touch", "ranged", "melee"]}, {"name": "moves", "type": "bool"},
    {"name": "use_cost", "type": "dict"}, {"name": "usage", "type": "dict"}, {"name": "pools", "type": "list"}
   ],
   "statuses": [
@@ -296,9 +296,10 @@
    {"name": "level", "type": "int"}, {"name": "group", "type": "str"}, {"name": "pick", "type": "str"},
    {"name": "min_level", "type": "int"}, {"name": "numbers", "type": "list"},
    {"name": "excludes", "type": "list"}, {"name": "option", "type": "str"}, {"name": "repeatable", "type": "bool"},
-   {"name": "choice", "type": "str", "allowed": ["", "skill", "stat"]},
+   {"name": "choice", "type": "str", "allowed": ["", "skill", "stat", "list", "weapon"]},
    {"name": "choice_tier", "type": "str", "allowed": ["", "advanced", "specialized"]},
-   {"name": "actives", "type": "list"}
+   {"name": "actives", "type": "list"}, {"name": "grants", "type": "dict"}, {"name": "maneuvers", "type": "list"},
+   {"name": "choice_options", "type": "list"}, {"name": "does", "type": "str", "allowed": ["", "counts", "throws", "casts", "pays", "text"]}
   ],
   "trainings": [
    {"name": "module", "type": "str", "required": true}, {"name": "price", "type": "any", "required": true},

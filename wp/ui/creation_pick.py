@@ -7,10 +7,12 @@ from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QRadioButton, Q
 from wp.app import creation as cr
 from wp.app import creation_rows as rows
 from wp.app import creation_view as cv
+from wp.app import creation_gm as gifts
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import creation_abilities
+from wp.ui import creation_gm as gm
 from wp.ui import creation_widgets as cw
 from wp.ui.flow_layout import FlowLayout
 
@@ -35,6 +37,9 @@ class PickPage(cw.Page):
     def resized(self):
         if self.shape is not None and self.narrow() != self.shape:
             QTimer.singleShot(0, self, self.refresh)
+
+    def build_top(self, lay):
+        gm.switch(self, lay)
 
     def build(self, lay):
         self.shape = self.narrow()
@@ -77,7 +82,7 @@ class PickPage(cw.Page):
             combo = QComboBox()
             combo.addItem(tr("creation.choose"), "")
             for v, key in values:
-                combo.addItem(tr(key) if kind == "stat" else rows.skill_name(tr, v), v)
+                combo.addItem(tr(key) if kind == "stat" else key if kind in ("list", "weapon") else rows.skill_name(tr, v), v)
             combo.setCurrentIndex(max(0, combo.findData(value)))
             combo.setProperty(cw.FOCUS, "choice_" + fid)
             combo.activated.connect(lambda _=0, c=combo, f=fid: QTimer.singleShot(
@@ -100,13 +105,15 @@ class PickPage(cw.Page):
                      and s["of"] == of and self.session.result(s["key"]).ok), None)
         if step is not None:
             lay.addWidget(cw.flow(cw.label("%s %s" % (cp.KINDS["signs"]["success"], tr("creation.bought")), "success",
-                                           False),
+                                           False), *([gm.mark(tr)] if step.get("gm") else []),
                                   cw.button(tr("creation.take_back"), lambda: self.session.remove(step["key"]),
                                             focus="back_" + entry["id"])))
             return
         got = ui_data.take_params(self.session, kind, entry["id"])
-        refusal = ui_data.catalog_offer(self.session, kind, entry["id"])["buy"]
-        buy = cw.button(tr("creation.buy"), lambda: self.run("catalog_buy", of=of, **got), focus="buy_" + entry["id"],
+        giving = self.session.giving
+        refusal = (gifts.refusal(self.session.character, "catalog_buy", got) if giving
+                   else ui_data.catalog_offer(self.session, kind, entry["id"])["buy"])
+        buy = cw.button(tr("creation.gm.give" if giving else "creation.buy"), lambda: self.run("catalog_buy", of=of, **got), focus="buy_" + entry["id"],
                         enabled=refusal is None, kind=cp.PRIMARY)
         lay.addWidget(cw.flow(buy))
         if refusal is not None:
@@ -340,6 +347,8 @@ class ClassPage(PickPage):
         inner.addWidget(cw.flow(*buttons))
         for _oid, _name, _level, abilities, chosen in options:
             if chosen:
+                if (cr.step_of(self.session.draft, cv.option_step(self.session, _oid)) or {}).get("gm"):
+                    inner.addWidget(gm.mark(tr))
                 for ability in abilities:
                     self.ability(inner, ability)
 
@@ -349,7 +358,7 @@ class ClassPage(PickPage):
             if key is not None:
                 self.session.remove(key)
             return
-        if single:                         # "choose one": the other one goes
+        if single and not self.session.giving:       # "choose one": the other one goes
             for _g, _a, options in [g for g in cv.class_groups(self.session, cid) if g[0] == group]:
                 for other in options:
                     step = cv.option_step(self.session, other[0]) if other[4] else None

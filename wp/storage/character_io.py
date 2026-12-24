@@ -18,7 +18,7 @@ import shutil
 
 from wp import version as app_version
 from wp.model.training_taken import TrainingTaken
-from wp.storage import file_replace, upgrades
+from wp.storage import entry_fill, file_replace, upgrades
 from wp.core.triggers import Trigger, TriggerNote
 from wp.core.damage import Pool
 from wp.core.effects import Effect, OneShot, Status
@@ -159,7 +159,7 @@ def loads(text):
         raise
     if newer or lost:
         raise NewerFile("made by a newer version (%s)" % ("format %d" % got if later else app), ch)
-    return ch
+    return entry_fill.fill(ch, app)            # package 87A2 A3: what the taken abilities learned since
 
 
 def _checked(data, lost):

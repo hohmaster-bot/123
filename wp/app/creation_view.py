@@ -5,6 +5,7 @@ from wp.app import creation_rows as rows
 from wp.app import module_view as mv
 from wp.app import ui_data
 from wp.catalog import store as cs
+from wp.model import ability_choice as ach
 from wp.model import class_view
 from wp.model.character import ABILITIES
 from wp.rules_data import rules as rd
@@ -108,6 +109,8 @@ def ability_choices(session, head):
     for f in ch.feats:
         if f.choice_kind and f.source.startswith(head + ":"):
             values = ([(a, "stat." + a) for a in ABILITIES] if f.choice_kind == "stat"
+                      else [(x, x) for x in f.choice_options] if f.choice_kind == "list"
+                      else list(ach.options(session.character, f.choice_kind)) if f.choice_kind == "weapon"
                       else [(s.name, s.name) for s in ch.skills])
             out.append((f.fid, f.title or f.fid, f.choice_kind, f.choice, tuple(values)))
     return tuple(out)

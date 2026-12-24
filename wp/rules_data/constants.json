@@ -303,6 +303,8 @@
       "ROOM": "px, lines and opacity of the wheel (UI, not a rule; package 79)",
       "TEXT_MAX": "px, lines and opacity of the wheel (UI, not a rule; package 79)"
     },
+    "wp/app/crash_trace.py": {"KEEP": "the journal lines that go into the log after a crash (not a rule)"},
+    "wp/ui/moving_menu.py": {"WORDS": "px: the width of a text of the list"},
     "wp/ui/radial_ring.py": {
       "LEAST": "px, the least text size (UI, not a rule; package 83)",
       "NAME_W": "px of a cell of the outer ring (UI, not a rule)",

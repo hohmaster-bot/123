@@ -33,6 +33,28 @@ def find(ch, fid, aid):
     return f, a
 
 
+def running(ch, sid):
+    """The statuses of that id that are on, also its copies for a chosen thing ("<id>:<choice>")."""
+    return tuple(s for s in ch.statuses if sid and s.active and (s.sid == sid or s.sid.startswith(sid + ":")))
+
+
+def weapons(ch):
+    """((iid, name), ...) of the weapons in the hands (package 87A2: an ability for one of them)."""
+    from wp.model import items as itm
+    from wp.model import records as rec
+    return tuple((it.iid, it.name) for it in ch.items if itm.in_hand(it) and it.groups and not rec.is_shield(it))
+
+
+def chosen(ch, sid):
+    """What the running status of an ability was put on for ("fire"), "" = nothing."""
+    return next((t.split(":", 1)[1] for s in running(ch, sid) for t in s.tags if t.startswith("choice:")), "")
+
+
+def again(ch, a):
+    """Is this press only the throw once more (its charge is still there)?"""
+    return bool(a.free_while and running(ch, a.free_while))
+
+
 def spend_ref(a):
     """(feat id) whose usage the active spends, or ""."""
     kind, _, ref = a.spend.partition(":")
@@ -96,7 +118,8 @@ def hover(ch, f, a):
     except CommandError as err:
         refused, values = err.reason, tuple(err.params.get("values", ()))
     return {"numbers": _numbers(ch, f, a), "charges": _charges(ch, f, a), "refused": refused, "values": values,
-            "ask": getattr(a, "ask", ""), "ask_number": asked_base(ch, a)}
+            "ask": getattr(a, "ask", ""), "ask_number": asked_base(ch, a), "again": again(ch, a),
+            "choices": () if again(ch, a) else weapons(ch) if a.choose == "weapon" else a.options}
 
 
 ASKED = "asked"
@@ -108,6 +131,11 @@ def asked_total(ch, a, base, n):
     formula = getattr(a, "ask_formula", "")
     if not formula:
         return base + n
+    return formula_of(ch, formula, n)
+
+
+def formula_of(ch, formula, n):
+    """A formula with the typed number in it."""
     import re
     from wp.model import class_view as cv
     return cv.formula_value(ch, re.sub(r"\b%s\b" % ASKED, "(%d)" % int(n), formula))

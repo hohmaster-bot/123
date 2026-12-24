@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QFrame, QHBoxLayout, QPushBut
                                QWidget)
 
 from wp.app import creation as cr
+from wp.app import creation_gm as gifts
 from wp.app import creation_view as cv
 from wp.app import module_view as mv
 from wp.i18n import names
@@ -120,6 +121,7 @@ class CreationWindow(SizedDialog, QDialog):
     def go(self, step):
         self.step = max(0, min(len(self.pages) - 1, step))
         self.area.setCurrentIndex(self.step)
+        self.session.gm_here = cv.STEPS[self.step] in gifts.STEPS
         self.session.section = cr.THINGS if cv.STEPS[self.step] == "things" else ""
         self.retitle()
         self.pages[self.step].refresh()

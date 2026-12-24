@@ -7,7 +7,7 @@ the stat modifiers given by the caller) it computes on first use:
   trophies of 2 + 3 + 2 slots = 7);
 - the stat modifiers when the caller left them lazy (stat_mod:<s> / <s>_mod);
 - the conditions "cond:<id>" (decision 7): hp_full, bp_full, in_combat, pressure_eq:N, pressure_ge:N, pressure_le:N,
-  pain_ge:N, moved_ge:N, still, charges_left:<kind>:<id>, status_tag:<tag>, can_be_flanked (automatic) and manual:<text> (a checkbox:
+  pain_ge:N, moved_ge:N, still, wears_le:<armor grade>, charges_left:<kind>:<id>, status_tag:<tag>, can_be_flanked (automatic) and manual:<text> (a checkbox:
   Character.manual_conditions).
 Cycles are NOT blocked (decision 12): a value that is being computed reads 0 while it is computed again (one pass, no
 infinite loop); cycles(ch) finds the effect targets on a cycle so the Sources dialog can warn "cycle in formulas".
@@ -103,6 +103,9 @@ def condition(ch, cid):
     if cid.startswith("moved_ge:"):
         n = _number_after(cid, "moved_ge:")
         return n is not None and ch.moves_round >= n
+    if cid.startswith(WEARS):              # package 87A2: "wears_le:light" = light armor or none
+        from wp.model import grades
+        return grades.wears_le(ch, cid[len(WEARS):])
     if cid.startswith("pain_ge:"):
         n = _number_after(cid, "pain_ge:")
         return n is not None and guarded(ch, "pain", _sheet("pain")) >= n
@@ -120,6 +123,7 @@ CHARGES_LEFT = "charges_left:"
 CAN_BE_FLANKED = "can_be_flanked"
 STATUS_TAG = "status_tag:"
 STANCE = "stance:"
+WEARS = "wears_le:"
 
 
 def _charges_left(ch, ref):

@@ -131,8 +131,9 @@ def throw_damage(win, run, moment, extra=(), crit=None):
         say(win, tr("strike.no_hits"))
         return None
     combat = session.view("combat")["in_combat"]
-    if combat or st.pay(session, sids):
-        result = (run or _run(win))("throw_damage", name=moment.name, sids=sids)
+    if combat or st.pay(session, sids) or moment.ends:
+        more = {"ends": moment.ends} if moment.ends else {}
+        result = (run or _run(win))("throw_damage", name=moment.name, sids=sids, **more)
         if not result.ok:
             return None
     what = "%s: %s" % (moment.name, st.button_text(tr, session, moment, extra) if not sids else tr("roll.word.damage"))

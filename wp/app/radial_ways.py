@@ -8,6 +8,7 @@ from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import special_rows as sr
 from wp.app import standard_rows as sdr
+from wp.app import strikes as st
 from wp.i18n import numbers as num
 from wp.model import press
 from wp.model import standard as std
@@ -15,6 +16,7 @@ from wp.rules_data import rules as rd
 from wp.settings.radial_menus import outer_off, outer_scroll
 
 SPECIAL, AIMED, AGGRESSIVE, MANEUVER, STANDARD = "special", std.AIMED, std.AGGRESSIVE, "maneuver", "standard"
+CAST, HURT = "cast", "hurt"             # package 87A2 C3: the two throws of a spell that must hit
 NL = "\n"
 
 
@@ -123,6 +125,22 @@ def _standard(session, tr, cell):
     return tuple(x for x in out if x is not None)
 
 
+def _spell(session, tr, cell):
+    """A spell with a roll to hit: the cast with its roll, the damage as a throw of its own. The others have no ways."""
+    sp = next((x for x in session.character.spells if x.spid == cell["id"]), None)
+    if sp is None or not sp.hit:
+        return ()
+    moment = st.spell_now(tr, session, sp.spid)
+    row = moment.hits[0].row
+    why = qc.state(session, tr, session.setting("language"), cell).why
+    out = [Way(tr("radial.spell_hit"), tr("throw.hit." + row["hit"]), num.signed(row["to_hit"]), (CAST, sp.spid),
+               tr("radial.spell_hit_text", n=num.signed(row["to_hit"])), why)]
+    if row["dice"] or row["damage"] or row["parts"]:
+        text = st.button_text(tr, session, moment)
+        out.append(Way(tr("strike.wheel.hurt"), text, text, (HURT, sp.spid), tr("strike.damage", text=text)))
+    return tuple(out)
+
+
 def marked_first(session, rows):
     """The marked maneuvers in the player's order, then the others (package 84: the places of the outer circle)."""
     favorites = session.character.favorites
@@ -137,6 +155,8 @@ def key_of(way):
     kind, *ids = way.do
     if kind == SPECIAL:
         return "%s:%s" % (kind, ids[0])
+    if kind in (CAST, HURT):
+        return "%s:%s" % (kind, ids[0])
     if kind in (MANEUVER, STANDARD):
         return "%s:%s:%s" % (kind, ids[0], ids[1])
     return kind
@@ -150,7 +170,7 @@ def fitted(ways, places):
     return tuple(others[:max(0, places - len(fixed))] + fixed)[:places]
 
 
-_WAYS = {qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANDARD: _standard}
+_WAYS = {qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANDARD: _standard, qc.SPELL: _spell}
 
 
 def taken_out(session):

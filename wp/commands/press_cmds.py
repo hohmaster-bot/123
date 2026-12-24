@@ -1,0 +1,107 @@
+"""The parts of ONE press of an ability (package 87A2; RULES/classes.md "One press"), used by use_active and cast_spell. All
+of it is data of the ability (class_types.ClassActive): what is chosen, how much its status gives, the resource a typed
+number gives back or takes, the ticks of the next cast. A price that cannot be paid refuses the whole press."""
+from dataclasses import replace
+
+from wp.commands.base import REGISTRY, CommandError
+from wp.core import effects as ef
+from wp.model import actives as ac
+from wp.model import pool_view as pv
+
+WEAPON, LIST = "weapon", "list"
+AT_WEAPON = "@weapon"
+CHOICE_TAG = "choice:"
+CIRCLE = "circle"
+NO_WEAPON = "no_weapon_in_hands"
+
+
+def picked(ch, a, choice, info=None):
+    """(id, name) of what the press is for; nothing said = the first possible one (a dry run of the button). No weapon in the
+    hands: a warning, the press goes on for nothing (warn, never block)."""
+    if a.choose == WEAPON:
+        held = ac.weapons(ch)
+        if not held:
+            if info is not None:
+                info["warnings"] = tuple(info.get("warnings", ())) + (NO_WEAPON,)
+            return "", ""
+        found = held[0] if not choice else next((x for x in held if x[0] == choice), None)
+    elif a.choose == LIST:
+        found = a.options[0] if not choice and a.options else next((x for x in a.options if x[0] == choice), None)
+    else:
+        return "", ""
+    if found is None:
+        raise CommandError("no choice %r" % (choice,), "not_found", values=("choice", choice))
+    return found
+
+
+def _one_of(st, choice, name):
+    """The status of the ability for one weapon / one word: its own record, so two weapons may have it at once."""
+    effects = tuple(replace(e, weapon=choice) if e.weapon == AT_WEAPON else e for e in st.effects)
+    return replace(st, sid="%s:%s" % (st.sid, choice), name="%s: %s" % (st.name, name), effects=effects, active=False,
+                   remaining=0, tags=st.tags + (CHOICE_TAG + choice,))
+
+
+def put_on(ch, a, choice, name, amount):
+    """The status of the press goes on; for a chosen thing its own copy (again = the time starts anew, never twice)."""
+    st = next((s for s in ch.statuses if s.sid == a.add_status), None)
+    if st is None or not (a.choose or a.status_amount):
+        return REGISTRY["activate_status"](ch, sid=a.add_status).state
+    if a.choose and not choice:
+        return ch
+    if a.choose:
+        st = _one_of(st, choice, name)
+        mine = [s for s in ch.statuses if s.sid.startswith(a.add_status + ":")]
+        gone = {s.sid for s in mine if a.choose == LIST or not s.active or s.sid == st.sid}
+        ch = replace(ch, statuses=tuple(s for s in ch.statuses if s.sid not in gone) + (st,))
+    if a.status_amount:
+        shots = tuple(replace(o, amount=max(0, amount)) for o in st.one_shot)
+        if st.active:                          # again: what is left of the old one goes, the new amount comes
+            ch = REGISTRY["remove_status"](ch, sid=st.sid).state
+        ch = replace(ch, statuses=tuple(replace(s, one_shot=shots) if s.sid == st.sid else s for s in ch.statuses))
+    return REGISTRY["activate_status"](ch, sid=st.sid).state
+
+
+def off(ch, sid):
+    """Every running status of that id (also of a chosen thing) is over."""
+    on = {s.sid for s in ac.running(ch, sid)}
+    return replace(ch, statuses=tuple(ef.deactivate(s) if s.sid in on else s for s in ch.statuses)) if on else ch
+
+
+def asked_pool(ch, a, n, info):
+    """The resource the typed number gives back (never above its maximum) or takes (as much as there is)."""
+    way, _sep, rest = a.ask_pool.partition(":")
+    pid, _sep, formula = rest.partition(":")
+    p = next((x for x in ch.pools if x.pid == pid), None)
+    if p is None:
+        raise CommandError("no pool %r" % (pid,), "not_found", values=("pools", pid))
+    amount, have = max(0, ac.formula_of(ch, formula, n)), pv.current(ch, p)
+    if way == "give":
+        after = REGISTRY["gain_pool"](ch, pid=pid, amount=str(amount))
+        info["back"] = (p.name, after.info["gained"])
+        return after.state
+    took = min(have, amount)
+    info["took"] = (p.name, took, have - took)
+    ch = REGISTRY["spend_pool"](ch, pid=pid, n=took).state
+    if have - took <= 0 and a.needs_status:
+        info["over"] = ", ".join(s.name for s in ac.running(ch, a.needs_status))
+        ch = off(ch, a.needs_status)
+    return ch
+
+
+def cast_ticks(ch, ticks, circle, info):
+    """What is ticked for this one cast: ((feat id, active id), ...); its price is paid with the cast."""
+    said = []
+    for fid, aid in ticks or ():
+        f, a = ac.find(ch, fid, aid)
+        if a is None or not a.at_cast:
+            raise CommandError("no tick %r" % (fid,), "not_found", values=("actives", "%s/%s" % (fid, aid)))
+        t = a.at_cast
+        n = ac.formula_of(ch, str(t.get("amount", "0")).replace(CIRCLE, "asked"), int(circle)) if t.get("pool") else 0
+        if n:
+            ch = REGISTRY["spend_pool"](ch, pid=t["pool"], n=n).state
+        if t.get("dc"):
+            info["dc_more"] = info.get("dc_more", 0) + int(t["dc"])
+        said.append(a.name)
+    if said:
+        info["with"] = ", ".join(said)
+    return ch

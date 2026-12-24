@@ -25,6 +25,7 @@ from wp.ui import icons as ui_icons
 from wp.ui import run_action as act
 from wp.ui import spell_picture
 from wp.ui import tab_logic as tl
+from wp.ui.cast_ticks import CastTicks
 from wp.ui.tab_pages import Page
 from wp.ui.flow_layout import fill_width, fit_columns
 
@@ -57,6 +58,8 @@ class SpellsPage(Page):
             self.extra.addWidget(w)
         self.search.textChanged.connect(lambda _t: self._show())
         self.extra.addWidget(self.search, 1)
+        self.ticks = CastTicks(self)       # package 87A2: "for the next spell"
+        self.layout().insertWidget(2, self.ticks)
         self.details = QLabel()
         self.details.setWordWrap(True)
         self.details.setObjectName("muted")
@@ -105,6 +108,7 @@ class SpellsPage(Page):
     def show_data(self, tr, s):
         if self._filling:
             return
+        self.ticks.show_data(tr, s)
         known = self.known()
         source = sd.known_rows(s) if known else sd.catalog_rows(s)
         self._filters(tr, source)
