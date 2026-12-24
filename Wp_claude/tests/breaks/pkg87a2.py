@@ -35,6 +35,6 @@ ENTRIES = [
          new="", suites=T, rule="E2: a crash leaves its lines"),
     dict(id="p87a2-shutdown-crash", file="wp/app/crash_trace.py", old="    if lines and lines[-1] == CLOSING:\n        return ()\n",
          new="", suites=T, rule="E2: closing by Windows is no crash"),
-    dict(id="p87a2-crash-names", file="wp/app/report_log.py", old="scrub(x, self.roots) for x in lines", new="x for x in lines",
+    dict(id="p87a2-crash-names", file="wp/app/report_log.py", old="(self._now(), kind, scrub(text, self.roots))", new="(self._now(), kind, text)",
          suites=T, rule="E2: the log is cleaned of folder names"),
 ]

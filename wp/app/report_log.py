@@ -70,7 +70,7 @@ class Report:
 
     def crashed(self, lines, folder):
         """The last run was closed by a crash: its lines go into the log at once. Returns the name of the log or ""."""
-        self.add("crash", "the last run did not end properly\n    " + "\n    ".join(scrub(x, self.roots) for x in lines))
+        self.add("crash", "the last run did not end properly\n    " + "\n    ".join(lines))
         return os.path.basename(self.write(folder))
 
     def watch(self, session):

@@ -265,6 +265,18 @@
    "note": "То же окно, что в колонке ресурсов"
   },
   {
+   "id": "block:combat/CombatBlock.buttons.ways",
+   "area": "block:combat",
+   "label": "▾",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "",
+   "note": "Каждый раунд"
+  },
+  {
    "id": "block:combat/CombatBlock.buttons.zero",
    "area": "block:combat",
    "label": "Нулевая инициатива",
@@ -1945,6 +1957,18 @@
    "note": "Есть в блоке полного окна, в «Лайте» спрятано (пакет 75)"
   },
   {
+   "id": "lite:window/AttacksLite.buttons.ways",
+   "area": "lite:window",
+   "label": "▾",
+   "kind": "button",
+   "owner": "AttacksLite",
+   "file": "wp/ui/lite_panels.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
    "id": "lite:window/AttacksLite.buttons.zero",
    "area": "lite:window",
    "label": "Нулевая инициатива",
@@ -2591,6 +2615,18 @@
    "target": "lite",
    "duplicate": "",
    "note": "Есть в блоке полного окна, в «Лайте» спрятано (пакет 75)"
+  },
+  {
+   "id": "lite:window/FightBlock.buttons.ways",
+   "area": "lite:window",
+   "label": "▾",
+   "kind": "button",
+   "owner": "FightBlock",
+   "file": "wp/ui/lite_blocks.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
    "id": "lite:window/FightBlock.buttons.zero",
@@ -4155,7 +4191,7 @@
   {
    "id": "popup:combat/*",
    "area": "popup:combat",
-   "label": "Правила боя",
+   "label": "Движение: N действ.",
    "kind": "menu",
    "owner": "QMenu",
    "file": "",
@@ -8737,6 +8773,30 @@
    "note": ""
   },
   {
+   "id": "tab:training/MasteryPanel.levels.contact",
+   "area": "tab:training",
+   "label": "Не изучено / Новичок / Ученик",
+   "kind": "list",
+   "owner": "MasteryPanel",
+   "file": "wp/ui/mastery_panel.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/MasteryPanel.levels.unarmed_combat",
+   "area": "tab:training",
+   "label": "Не изучено / Новичок / Ученик",
+   "kind": "list",
+   "owner": "MasteryPanel",
+   "file": "wp/ui/mastery_panel.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:training/MasteryPanel.table",
    "area": "tab:training",
    "label": "Группа или оружие, Уровень, Следующая ступень, Бонусы, Приём",
@@ -9964,6 +10024,18 @@
    "id": "window:CreationWindow/CombatBlock.buttons.take_damage",
    "area": "window:CreationWindow",
    "label": "Получить урон",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CombatBlock.buttons.ways",
+   "area": "window:CreationWindow",
+   "label": "▾",
    "kind": "button",
    "owner": "CombatBlock",
    "file": "wp/ui/combat_tab.py",
@@ -17526,6 +17598,7 @@
   {
    "id": "add_note",
    "files": [
+    "wp/ui/creation_finish.py",
     "wp/ui/tab_narrative.py",
     "wp/app/creation.py"
    ],
@@ -17681,6 +17754,7 @@
    "files": [
     "wp/ui/tab_training.py",
     "wp/app/creation_rows.py",
+    "wp/app/grade_words.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -17813,6 +17887,7 @@
    "files": [
     "wp/ui/tab_training.py",
     "wp/app/creation_rows.py",
+    "wp/app/grade_words.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -17856,6 +17931,7 @@
    "id": "buy_weapon_grade",
    "files": [
     "wp/ui/tab_training.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/mastery_data.py",
@@ -17885,6 +17961,7 @@
     "wp/ui/creation_things.py",
     "wp/ui/share_ui.py",
     "wp/app/creation.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/creation_session.py",
@@ -17901,6 +17978,7 @@
     "wp/ui/creation_pick.py",
     "wp/ui/creation_things.py",
     "wp/app/creation.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/creation_session.py"
@@ -18223,6 +18301,7 @@
    "id": "equip_hands",
    "files": [
     "wp/ui/run_action.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/creation_things.py"
    ],
@@ -18234,6 +18313,7 @@
    "id": "equip_item",
    "files": [
     "wp/ui/run_action.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/creation_things.py"
    ],
@@ -18397,8 +18477,10 @@
    "files": [
     "wp/ui/combat_tab.py",
     "wp/ui/lite_blocks.py",
+    "wp/ui/moving_menu.py",
     "wp/ui/notes_panel.py",
-    "wp/app/effect_text.py"
+    "wp/app/effect_text.py",
+    "wp/app/moving_rows.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -18416,6 +18498,7 @@
   {
    "id": "move_hand_item",
    "files": [
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py"
    ],
    "frequency": "combat",
@@ -18426,6 +18509,7 @@
    "id": "move_item",
    "files": [
     "wp/ui/tab_gear.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/creation_things.py"
    ],
@@ -18447,6 +18531,7 @@
    "id": "pack_add",
    "files": [
     "wp/app/creation.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_rows.py",
     "wp/app/creation_view.py"
    ],
@@ -18458,6 +18543,7 @@
    "id": "pack_buy",
    "files": [
     "wp/app/creation.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py"
    ],
@@ -18824,6 +18910,8 @@
    "files": [
     "wp/ui/creation_pick.py",
     "wp/ui/dialogs.py",
+    "wp/app/creation.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py"
    ],
    "frequency": "setup",
@@ -18997,6 +19085,7 @@
    "files": [
     "wp/ui/item_dialogs.py",
     "wp/app/creation.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py"
    ],
    "frequency": "rare",
@@ -19017,6 +19106,7 @@
    "files": [
     "wp/ui/creation_pick.py",
     "wp/ui/tab_pages2.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py"
    ],
    "frequency": "setup",
@@ -19078,6 +19168,7 @@
    "files": [
     "wp/ui/creation_things.py",
     "wp/ui/item_dialogs.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/org_data.py"
    ],
@@ -19114,7 +19205,9 @@
   {
    "id": "set_mastery",
    "files": [
-    "wp/ui/records_dialog.py"
+    "wp/ui/mastery_panel.py",
+    "wp/ui/records_dialog.py",
+    "wp/app/creation_gm.py"
    ],
    "frequency": "editor",
    "target": "editor",
@@ -19124,6 +19217,7 @@
    "id": "set_mastery_pick",
    "files": [
     "wp/ui/mastery_panel.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py"
    ],
    "frequency": "rare",
@@ -19135,6 +19229,7 @@
    "files": [
     "wp/ui/item_dialogs.py",
     "wp/app/creation.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py"
    ],
    "frequency": "rare",
@@ -19342,6 +19437,7 @@
   {
    "id": "set_weapon_continues",
    "files": [
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/forms.py"
    ],
@@ -19352,6 +19448,7 @@
   {
    "id": "set_weapon_use",
    "files": [
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/forms.py"
    ],
@@ -19663,6 +19760,7 @@
    "id": "unequip_hands",
    "files": [
     "wp/ui/run_action.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/creation_things.py"
    ],
@@ -19674,6 +19772,7 @@
    "id": "unequip_item",
    "files": [
     "wp/ui/run_action.py",
+    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/creation_things.py"
    ],
