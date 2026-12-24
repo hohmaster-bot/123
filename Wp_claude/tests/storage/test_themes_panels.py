@@ -97,7 +97,7 @@ def _override():
 
 
 S.case("l-override", "pkg 21: editing a shipped theme writes a user override (accent #000000, text kept); shipped file unchanged",
-       ("#000000", "#1e1e1e", "override", True))(_override)
+       ("#000000", "#2b2722", "override", True))(_override)
 S.case("l-duplicate-remove", "pkg 21: duplicate Dark -> dark_1; removing the shipped dark hides it (tombstone)",
        ("dark_1", ["dark_1", "grey_blue", "light"]))(
     lambda: (lambda r: (r[1], sorted(e["id"] for e, _ in cs.merged(themes.theme_remove(r[0], "dark")))))(

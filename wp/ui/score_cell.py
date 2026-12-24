@@ -2,13 +2,14 @@
 in combat the number is as large as the numbers of the AC. The colour says what the word and the sign already say:
 pain above 0 = danger and heavier, a morale bonus = good, a penalty = bad, OT above 0 = warning."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QWidget
+from PySide6.QtWidgets import QBoxLayout, QFrame, QLabel
 
 from wp.theme import qss
 from wp.ui import components as cp
 
 ROUND, PAIN, MORALE, OT = "round", "pain", "morale", "ot"
 GAP = 4                                # px between the word and its number
+BOX = 6                                # px inside the box of a number (package 86 L1)
 
 
 def tone(nid, value):
@@ -32,7 +33,7 @@ def number_name(nid, value, large):
     return ("big" if large else "value") + ("_" + got if got else "")
 
 
-class ScoreCell(QWidget):
+class ScoreCell(QFrame):
     """One part, "word number": never smaller than the least click area."""
     LEAST = int(qss.load_shell()["min_target"])
 
@@ -41,13 +42,23 @@ class ScoreCell(QWidget):
         self.nid, self.on_click = nid, on_click
         self.setCursor(Qt.PointingHandCursor)
         self.setMinimumSize(self.LEAST, self.LEAST)
-        lay = QHBoxLayout(self)
+        lay = self.lay = QBoxLayout(QBoxLayout.LeftToRight, self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(GAP)
         self.word, self.number = QLabel(), QLabel()
         self.word.setObjectName("muted")
         for w in (self.word, self.number):
             lay.addWidget(w)
+
+    def boxed(self):
+        """Its own small box: the word above, the number below (package 86 L1)."""
+        self.setProperty("boxed", True)
+        self.setMinimumSize(self.LEAST, 0)     # the height is what the two lines need
+        self.lay.setDirection(QBoxLayout.TopToBottom)
+        self.lay.setSpacing(0)
+        self.lay.setContentsMargins(BOX, 0, BOX, 0)
+        for w in (self.word, self.number):
+            w.setAlignment(Qt.AlignCenter)
 
     def put(self, word, value, large, plain=""):
         """plain: an object name of its own for the number (an overloaded weight), else by the tone."""

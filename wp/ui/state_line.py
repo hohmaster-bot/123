@@ -117,6 +117,11 @@ class StateLine(QWidget):
             lay.addWidget(self.cells[nid])
         lay.addStretch(1)
 
+    def box_cells(self):
+        """Package 86 L1 (the header): each number in its own small box, the word above it."""
+        for cell in self.cells.values():
+            cell.boxed()
+
     def open(self, nid, button=Qt.LeftButton):
         return None if nid == ROUND else press(self.block.win, nid, button)
 

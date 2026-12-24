@@ -212,7 +212,8 @@
       "BIG": "UI, not a rule; package 84"
     },
     "wp/ui/score_cell.py": {
-      "GAP": "UI, not a rule; package 84"
+      "GAP": "UI, not a rule; package 84",
+      "BOX": "px inside the box of a number (UI, not a rule; package 86)"
     },
     "wp/ui/org_boxes.py": {
       "AMOUNT_MAX": "UI, not a rule; package 84",
@@ -640,6 +641,7 @@
     },
     "wp/ui/header_block.py": {
       "PCT_MAX": "the bar runs 0..100 (UI, not a rule; package 70)",
+      "BOX": "px inside the box of a number (UI, not a rule; package 86)",
       "NEWLINE": "a line break (UI, not a rule; package 70)",
       "SHELL_ROLL_MAX": "the upper end of the roll box, the core checks the die (UI, not a rule; package 70)",
       "HALF": "3 + 3 abilities in two rows (UI, not a rule; package 70)",

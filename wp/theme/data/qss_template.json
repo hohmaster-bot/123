@@ -155,6 +155,8 @@
    {"selector": "QScrollBar::add-line, QScrollBar::sub-line", "declarations": [["width", "0px"], ["height", "0px"]]},
    {"selector": "QScrollBar::add-page, QScrollBar::sub-page", "declarations": [["background-color", "transparent"]]},
    {"selector": "QScrollArea#compact_pools, QWidget#resources_inner", "declarations": [["background-color", "transparent"], ["border", "none"]]},
+   {"selector": "QFrame#strip QFrame#stat, QFrame#strip ScoreCell[boxed=\"true\"]", "declarations": [["background-color", "{surface}"], ["border", "{border_width}px solid {border}"], ["border-radius", "{radius}px"]]},
+   {"selector": "QFrame#strip QFrame#stat:hover, QFrame#strip ScoreCell[boxed=\"true\"]:hover", "declarations": [["border-color", "{text}"]]},
    {"selector": "QFrame#cell, QFrame#shield_cell", "declarations": [["background-color", "transparent"], ["border", "{border_width}px solid {border}"], ["border-radius", "{radius}px"]]},
    {"selector": "QFrame#cell QLabel#value", "declarations": [["font-size", "{font_number}px"], ["min-height", "{line_number}px"]]},
    {"selector": "QFrame#cell:hover", "declarations": [["border-color", "{text}"]]},

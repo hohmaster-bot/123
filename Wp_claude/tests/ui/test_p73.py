@@ -141,14 +141,14 @@ def _complex():
     said = w.messages[-1] if w.messages else ""
     w.close()
     return (dlg.complex, [b - a for a, b in zip(before, after)], lines, undone,
-            [x in seen for x in (u"\u0425\u041f \u22123 (20 \u2192 17)", u"\u0411\u0430\u043b\u0430\u043d\u0441 \u221212 (20 \u2192 8)")],
+            [x in seen for x in (u"\u0425\u041f \u22123 (20 \u2192 17)", u"\u042d\u043d\u0435\u0440\u0433\u0438\u044f \u221212 (20 \u2192 8)")],
             all(not n.text() for n, _t, _h in dlg.rows), said)
 
 
 S.case("complex", "the owner's example typed in the window: HP -3, balance -12, no OT, no pain, Str drain 3; the same numbers "
        "shown before; one line of the journal, one undo takes it all back; the form is empty again",
        (True, [-3, -12, 0, 0, 3], 1, True, [True, True], True,
-        u"\u041f\u043e\u043b\u0443\u0447\u0435\u043d \u0443\u0440\u043e\u043d: 2 (\u043e\u0433\u043e\u043d\u044c, \u0434\u0440\u043e\u0431\u044f\u0449\u0438\u0439) + 1 + 3 (\u0421\u0438\u043b\u0430, \u0438\u0441\u0442\u043e\u0449\u0435\u043d\u0438\u0435); \u0425\u041f \u22123; \u0431\u0430\u043b\u0430\u043d\u0441 \u221212"))(
+        u"\u041f\u043e\u043b\u0443\u0447\u0435\u043d \u0443\u0440\u043e\u043d: 2 (\u043e\u0433\u043e\u043d\u044c, \u0434\u0440\u043e\u0431\u044f\u0449\u0438\u0439) + 1 + 3 (\u0421\u0438\u043b\u0430, \u0438\u0441\u0442\u043e\u0449\u0435\u043d\u0438\u0435); \u0425\u041f \u22123; \u044d\u043d\u0435\u0440\u0433\u0438\u044f \u221212"))(
     _complex)
 
 
@@ -169,7 +169,7 @@ def _dry():
 
 
 S.case("dry-run", "the dry run changes nothing and says what the hit does: HP 20 -> 17, balance -12 (5 -> 0), OT +7, pain +1 once",
-       (True, [-3, -5, 7, 1, 3], u"\u0425\u041f \u22123 (20 \u2192 17)", u"\u0411\u0430\u043b\u0430\u043d\u0441 \u221212 (5 \u2192 0)",
+       (True, [-3, -5, 7, 1, 3], u"\u0425\u041f \u22123 (20 \u2192 17)", u"\u042d\u043d\u0435\u0440\u0433\u0438\u044f \u221212 (5 \u2192 0)",
         u"\u041f\u0435\u0440\u0435\u043b\u0438\u0432 \u0432 \u041e\u0422: +7", u"\u0411\u043e\u043b\u044c +1"))(_dry)
 
 

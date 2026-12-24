@@ -25,10 +25,11 @@ NAME_MIN = 200                         # px at 100 %: the name block is not narr
 XP_MIN = 180                           # px at 100 %: the experience (layout_spec.json xp_w)
 BAR = 10                               # px, the experience bar (the number stands above it, never on it)
 WORDS = 8                              # px between the class, the level and the race
+BOX = 6                                # px inside the small box of a number
 HEADER, STRIP = "header", "strip"      # where the state line stands
 
 
-class StatCell(QWidget):
+class StatCell(QFrame):
     """One ability: "Sil" over "11 (+0)", beside it, or only "11"; the hover and the click = its sources."""
     clicked = Signal()
 
@@ -40,8 +41,14 @@ class StatCell(QWidget):
         self.grid.setContentsMargins(0, 0, 0, 0)
         self.grid.setSpacing(0)
         self.caption, self.value, self.score, self.mod, self.mode = QLabel(), QLabel(), "", "", ""
+        self.boxed = False
         self.caption.setObjectName("muted")
         self.value.setObjectName("value")
+
+    def box(self):
+        """Package 86 L1: its own small box, as the cells of the armour class (the header only)."""
+        self.grid.setContentsMargins(BOX, 0, BOX, 0)
+        self.boxed = True
 
     def show_mode(self, mode):
         if mode == self.mode:
@@ -49,13 +56,13 @@ class StatCell(QWidget):
         self.mode = mode
         for w in (self.caption, self.value):
             self.grid.removeWidget(w)
-        over = mode == SIX
+        over = mode == SIX or self.boxed and mode == NUMBERS      # in a box the word stays above the number
         self.caption.setAlignment(Qt.AlignCenter if over else Qt.AlignLeft | Qt.AlignVCenter)
         self.value.setAlignment(Qt.AlignCenter if over else Qt.AlignLeft | Qt.AlignVCenter)
         self.grid.addWidget(self.caption, 0, 0)
         self.grid.addWidget(self.value, 1 if over else 0, 0 if over else 1)
         self.grid.setHorizontalSpacing(0 if over else WORDS // 2)
-        self.caption.setVisible(mode != NUMBERS)
+        self.caption.setVisible(self.boxed or mode != NUMBERS)
         self._text()
 
     def set_texts(self, caption, score, mod, mark):
@@ -84,6 +91,7 @@ class Stats(QWidget):
     def __init__(self, on_click):
         super().__init__()
         self.cells, self.on_click, self.mode, self.gap = {}, on_click, "", WORDS
+        self.boxed = False
         self.grid = QGridLayout(self)
         self.grid.setContentsMargins(0, 0, 0, 0)
         self.grid.setVerticalSpacing(0)
@@ -91,6 +99,8 @@ class Stats(QWidget):
     def cell(self, a):
         if a not in self.cells:
             self.cells[a] = StatCell()
+            if self.boxed:
+                self.cells[a].box()
             self.cells[a].clicked.connect(lambda ab=a: self.on_click(ab))
             self.mode, mode = "", self.mode or SIX
             self.show_mode(mode)
@@ -155,7 +165,11 @@ class ExperienceStrip(Block):
         col.addLayout(line)
         col.addWidget(self.bar)
         col.addStretch(1)
-        self.box.addLayout(col, 1)
+        self.tile = QFrame()                   # package 86 L1: the experience in its own box
+        self.tile.setObjectName("stat")
+        col.setContentsMargins(BOX, 0, BOX, BOX // 2)
+        self.tile.setLayout(col)
+        self.box.addWidget(self.tile, 1)
         self.box.addWidget(self.level_button)
         self.box.addWidget(self.sheet_button)
         self.dialog = self.session = self._tr = self._xp = None
@@ -248,6 +262,8 @@ class IdentityBlock(Block):
         col.addWidget(self.state)
         col.addStretch(1)
         self.ability = Stats(self.open_ability)
+        self.ability.boxed = True              # package 86 L1
+        self.state.box_cells()
         self.box.addWidget(self.portrait)
         self.box.addWidget(self.who)
         self.box.addWidget(self.ability)

@@ -104,7 +104,7 @@ if QT:
     S.case("line-damage", "the owner's line; Str damage 1 through 'Poluchit' uron': 'Sil 10' red, hover 'uron 1', HP "
            "unchanged, 6 stats and 3 kinds among the tags (package 73), the message (balance -2), the journal line",
            (LINE, u"\u0421\u0438\u043b 10", "stat_bad", True, True, 9,
-            u"\u041f\u043e\u043b\u0443\u0447\u0435\u043d \u0443\u0440\u043e\u043d: 1 (\u0421\u0438\u043b\u0430, \u0443\u0440\u043e\u043d); \u0431\u0430\u043b\u0430\u043d\u0441 -2", True))(
+            u"\u041f\u043e\u043b\u0443\u0447\u0435\u043d \u0443\u0440\u043e\u043d: 1 (\u0421\u0438\u043b\u0430, \u0443\u0440\u043e\u043d); \u044d\u043d\u0435\u0440\u0433\u0438\u044f -2", True))(
         _line_and_damage)
 
     def _green():
