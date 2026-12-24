@@ -95,6 +95,7 @@
   {"id": "magic.concentration_base", "value": 10, "type": "int", "group": "magic", "unit": "DC", "description": "concentration DC = base + per_ot * OT", "label": "rules.magic.concentration_base", "min": 0, "max": 1000000},
   {"id": "magic.concentration_per_ot", "value": 2, "type": "int", "group": "magic", "unit": "DC", "description": "concentration DC per OT gained", "label": "rules.magic.concentration_per_ot", "min": 0, "max": 1000000},
   {"id": "special.die_next", "value": {"1": "1d2", "1d2": "1d3", "1d3": "1d4", "1d4": "1d6", "1d6": "1d8", "1d8": "2d6", "2d6": "3d6", "3d6": "4d6", "4d6": "6d6", "1d10": "2d8", "2d8": "3d8", "1d12": "3d6", "2d4": "2d6"}, "type": "map", "group": "attack", "unit": "dice", "description": "the next weapon die one step higher (special attacks, owner 2026-12-23)", "label": "rules.special.die_next", "keys": ["1", "1d10", "1d12", "1d2", "1d3", "1d4", "1d6", "1d8", "2d4", "2d6", "2d8", "3d6", "4d6"], "value_type": "string"},
+  {"id": "special.max_targets", "value": 10, "type": "int", "group": "attack", "unit": "targets", "description": "package 87A: targets of one press of a technique at most", "label": "rules.special.max_targets", "min": 1, "max": 1000},
   {"id": "special.max_strikes", "value": 5, "type": "int", "group": "attack", "unit": "strikes", "description": "strikes of one special attack at most", "label": "rules.special.max_strikes", "min": 1, "max": 1000},
   {"id": "way.aimed.base", "value": 1, "type": "int", "group": "attack", "unit": "points", "description": "aimed attack: -N to hit and +N to the lucky attack (package 83 E)", "label": "rules.way.aimed.base", "min": 0, "max": 1000},
   {"id": "way.aimed.per_levels", "value": 4, "type": "int", "group": "attack", "unit": "levels", "description": "aimed attack: N grows by one at every so many levels", "label": "rules.way.aimed.per_levels", "min": 1, "max": 1000},
@@ -196,6 +197,26 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/ui/strike_paint.py": {
+      "WIDEST": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
+    },
+    "wp/ui/strike_box.py": {
+      "MANY": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
+    },
+    "wp/app/strikes.py": {
+      "PLAIN_LID": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
+    },
+    "wp/app/strike_wheel.py": {
+      "CIRCLE": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
+      "GAP": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
+      "NAME_H": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
+      "SPAN": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
+      "BEYOND": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
+      "MOST_BOOSTS": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
+    },
+    "wp/app/roll_text.py": {
+      "TWICE": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
+    },
     "wp/ui/roll_box.py": {
       "LEAST_LETTERS": "UI size, not a rule"
     },
@@ -270,6 +291,7 @@
       "COLUMNS": "damage types in one row of ticks (UI, not a rule; package 80)"
     },
     "wp/ui/radial_window.py": {
+      "AGAIN": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
       "MOVED": "px, lines and opacity of the wheel (UI, not a rule; package 79)"
     },
     "wp/ui/radial_paint.py": {
@@ -292,6 +314,7 @@
       "QUARTER": "degrees: Qt counts from the right (UI, not a rule)"
     },
     "wp/ui/radial_box.py": {
+      "SIZES": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
       "LIST_ROWS": "rows and px of the settings section (UI, not a rule; package 79)",
       "PREVIEW": "rows and px of the settings section (UI, not a rule; package 79)"
     },
@@ -698,6 +721,19 @@
     }
   },
   "inline": {
+    "wp/ui/strike_wheel.py": {
+      "2": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
+    },
+    "wp/ui/strike_paint.py": {
+      "2": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
+      "1.4": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
+    },
+    "wp/ui/attack_list.py": {
+      "2": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
+    },
+    "wp/app/strike_wheel.py": {
+      "2": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
+    },
     "wp/ui/roll_box.py": {
       "4": "UI size, not a rule"
     },
@@ -809,6 +845,7 @@
       "4": "px, lines and opacity of the wheel (UI, not a rule; package 79)"
     },
     "wp/ui/radial_box.py": {
+      "10": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
       "2": "rows and px of the settings section (UI, not a rule; package 79)"
     },
     "wp/app/radial_data.py": {

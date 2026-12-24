@@ -1,0 +1,340 @@
+"""The damage as a throw of its own (package 87A M6; RULES/combat.md "Damage as a throw of its own"), without Qt.
+
+A Moment = one attack that was made: the character as it was (`then`: every number of its damage comes from there, never from
+now), its hits (one row a strike, a target, a hand) and what it was made with. last(session) is the newest attack of this
+round in the combat log that is not cancelled, so an undo gives the attack before back; out of combat it is the attack
+copied last (Session.plain_attack). of_row(...) = a row of the list as if it were made now.
+
+ticks(session, moment) = the switches of the damage its owner has for this attack; damage(...) = the text of the throw and
+the ids of the switches in it (the command throw_damage pays them). The crit and "which strikes hit" are ticks of the
+window only (Session.strike_ticks), good for one throw."""
+from dataclasses import dataclass, replace
+from typing import Any, NamedTuple, Tuple
+
+from wp.app import attack_rows as ar
+from wp.app import press_data as pd
+from wp.app import quick_more as qm
+from wp.app import roll_text as rt
+from wp.model import attack_kind as akd
+from wp.model import defense_view as dfv
+from wp.model import strike as stk
+from wp.rules_data import rules as rd
+
+ATTACK, MANEUVER, FREE = "use_attack", "use_maneuver", "free_attack"
+PRESSES = (ATTACK, MANEUVER, FREE)
+APART, TOGETHER = "apart", "together"
+SETTING = "roll_damage_way"
+KINDS = (akd.MELEE, akd.RANGED, akd.THROWN)
+PLAIN_LID = 0                          # the attack out of combat: it has no line
+
+
+class Hit(NamedTuple):
+    row: dict                          # an attack row (attack_rows.py) with "name" in words
+    target: stk.Target
+
+
+@dataclass(frozen=True)
+class Moment:
+    lid: int
+    kind: str                          # attack / maneuver
+    oid: str                           # the attack record, the maneuver
+    record: str                        # the attack record of the weapon
+    name: str
+    hits: Tuple[Hit, ...]
+    then: Any
+    way: str = ""
+
+
+def damage_types():
+    return tuple(dfv.TYPES)
+
+
+def apart(session):
+    return session.setting(SETTING) != TOGETHER
+
+
+# ------------------------------------------------------------------ the rows of one attack
+def _hit(row, maneuver=""):
+    return Hit(row, stk.Target(row["type"], row["group"], row.get("wkind", ""), maneuver))
+
+
+def aimed(tr, session, rows):
+    """Package 83 E1: -N to hit and +N to the lucky attack (its number gets lower by N)."""
+    n = pd.aimed_number(session.character)
+    return [dict(r, to_hit=r["to_hit"] - n, lucky=r["lucky"] - n, name="%s, %s" % (r["name"], tr("way.aimed")),
+                 hit_lines=tuple(r["hit_lines"]) + (("way_aimed", -n, ()),)) for r in rows]
+
+
+def rows_of(tr, session, rid, ch=None, way=""):
+    """The rows of one press of an attack: the attack, and the off hand of two weapons; their names in words."""
+    rows = ar.rows(session, ch)
+    for i, r in enumerate(rows):
+        if r["kind"] == "attack" and r["id"] == rid:
+            off = [x for x in rows[i + 1:][:1] if x["kind"] == "off"]
+            named = [dict(x, name=qm.attack_name(tr, x)) for x in [r] + off]
+            return aimed(tr, session, named) if way == pd.AIMED else named
+    return []
+
+
+def maneuver_named(tr, row):
+    entries = [dict(r, name=qm.attack_name(tr, r)) for r in row["rows"]]
+    return dict(row, rows=entries, weapon_names=tuple(r["name"] for r in entries))
+
+
+def index_of(row, record):
+    """The entry of the weapon pressed; else the first one it works with."""
+    return row["records"].index(record) if record in row["records"] else next(
+        (n for n, need in enumerate(row["needs"]) if not need), 0)
+
+
+def _maneuver_hits(tr, row, i):
+    out, times = [], max(1, row["targets"])
+    for k in range(len(row["rows"])) if row["per_natural"] else (i,):
+        entry = row["rows"][k]
+        name = "%s (%s)" % (row["name"], entry["name"])
+        out += [_hit(dict(entry, name=name), row["id"]) for _n in range(row["strikes"][k] * times)]
+        extra = dict(entry, name=tr("special.roll.extra", name=name), to_hit=entry["to_hit"] + row["extra_hit"])
+        out += [_hit(extra, row["id"]) for _n in range(row["extra"] * times)]
+    return tuple(out)
+
+
+def _of_attack(tr, session, lid, ch, rid, way=""):
+    rows = rows_of(tr, session, rid, ch, way)
+    return Moment(lid, "attack", rid, rid, rows[0]["name"], tuple(_hit(r) for r in rows), ch, way) if rows else None
+
+
+def _of_maneuver(tr, session, lid, ch, mid, record="", targets=None):
+    row = next((r for r in ar.rows(session, ch) if r["kind"] == "maneuver" and r["id"] == mid), None)
+    if row is None or not row["rows"] or row["damage_mode"] == "none" or row["roll"] == "none":
+        return None                    # no roll to hit: its damage was thrown by the press itself
+    row = maneuver_named(tr, dict(row, targets=int(targets)) if targets else row)
+    i = index_of(row, record)
+    return Moment(lid, "maneuver", mid, row["records"][i], row["name"], _maneuver_hits(tr, row, i), ch)
+
+
+def _of_free(tr, session, lid, ch, rid):
+    row = ar.free_row(session, rid, ch)
+    if row is None:
+        return None
+    from wp.app import mastery_data
+    way = mastery_data.group_name(session, row["way"]) if row.get("way") else ""
+    named = dict(row, name=qm.attack_name(tr, dict(row, way=way)))
+    return Moment(lid, "attack", rid, rid, named["name"], (_hit(named),), ch)
+
+
+def _moment(tr, session, lid, command, params, ch):
+    p = dict(params or {})
+    with rd.using(ch):
+        if command == ATTACK:
+            return _of_attack(tr, session, lid, ch, p.get("rid", ""), p.get("way", ""))
+        if command == FREE:
+            return _of_free(tr, session, lid, ch, p.get("rid", ""))
+        return _of_maneuver(tr, session, lid, ch, p.get("mid", ""), p.get("record", ""), p.get("targets"))
+
+
+def of_line(tr, session, lid):
+    """The attack of one line of the combat log; None = that line is no attack with a damage."""
+    line = session.fight_line(lid)
+    if line is None or line.command not in PRESSES:
+        return None
+    return _moment(tr, session, lid, line.command, line.params, line.before)
+
+
+def last(tr, session):
+    """The attack whose damage can be thrown now, or None."""
+    ch = session.character
+    if ch is None:
+        return None
+    if not ch.in_combat:
+        kept = session.plain_attack
+        return _moment(tr, session, PLAIN_LID, *kept) if kept else None
+    line = next((x for x in reversed(session.fight_lines()) if x.command in PRESSES and not x.cancelled), None)
+    return of_line(tr, session, line.lid) if line is not None and line.round == ch.combat_round else None
+
+
+def of_row(tr, session, kind, oid, record=""):
+    """A row of the list as an attack of this moment: its damage thrown without an attack."""
+    ch = session.character
+    with rd.using(ch):
+        if kind == "attack":
+            return _of_attack(tr, session, None, ch, oid)
+        found = _of_maneuver(tr, session, None, ch, oid, record, 1)
+        return found if found is None else replace(found, hits=found.hits[:1])
+
+
+# ------------------------------------------------------------------ the ticks
+def state(session, moment):
+    """{"crit": bool, "missed": the numbers of the strikes that did not hit} of this attack; another attack = afresh."""
+    kept = session.strike_ticks
+    if moment is None or kept.get("lid") != moment.lid or moment.lid is None:
+        return {"lid": None if moment is None else moment.lid, "crit": False, "missed": ()}
+    return kept
+
+
+def tick(session, moment, **what):
+    session.strike_ticks = dict(state(session, moment), **what)
+
+
+def forget(session):
+    session.strike_ticks = {}
+
+
+def _effect_words(tr, s):
+    d, out = s.strike, []
+    if d.get("max"):
+        out.append(tr("strike.word.max"))
+    if d.get("double"):
+        out.append(tr("strike.word.double"))
+    if stk.adds(s):
+        out.append("+" + add_text(s))
+    for key in ("action_back", "morale"):
+        if stk.number(s, key):
+            out.append(tr("strike.gives." + key, n="%+d" % stk.number(s, key)))
+    if (d.get("give_status") or {}).get("name"):
+        out.append(tr("special.gives.status", name=d["give_status"]["name"]))
+    if d.get("give_pool") and stk.number(s, "give_amount"):
+        out.append(tr("special.gives.pool", n=stk.number(s, "give_amount"), name=_pool_name(tr, d["give_pool"])))
+    return out
+
+
+def _pool_name(tr, ref):
+    return tr("special.pool." + ref) if ref in stk.COSTS + ("hp",) else ref
+
+
+def add_text(s):
+    """"1d8" / "1d8+2" / "3" of an add-on."""
+    flat = stk.number(s, "flat")
+    dice = str(s.strike.get("dice") or "")
+    return dice + ("%+d" % flat if flat else "") if dice else str(flat)
+
+
+def price_words(tr, ch, s):
+    out = [tr("special.price." + p.kind, n=p.need, name=p.name) for p in stk.prices(ch, (s,))]
+    if s.charges is not None:
+        out.append(tr("strike.charges", n=s.charges.current, max=s.charges.max))
+    return ", ".join(out)
+
+
+def describe(tr, ch, s):
+    """The hover of a switch: what it does, its price, its own words."""
+    price = price_words(tr, ch, s)
+    return "\n".join(x for x in (", ".join(_effect_words(tr, s)), tr("strike.price", list=price) if price else "",
+                                 str(s.strike.get("text") or "") or s.note) if x)
+
+
+def idle(tr, session, s):
+    """Why this switch would do nothing with the next attack; "" = it works."""
+    ch = session.character
+    with rd.using(ch):
+        why = stk.grey(ch, ch, s)
+    return tr("strike.why." + why) if why else ""
+
+
+def row_formula(tr, session, row, maneuver=""):
+    """The macro of the damage of a row while a switch is on; "" = no switch changes it."""
+    ch = session.character
+    if not stk.on(ch):
+        return ""
+    moment = Moment(None, "", "", "", "", (_hit(row, maneuver),), ch)
+    return button_text(tr, session, moment) if _chosen(session, moment, moment.hits[0]) else ""
+
+
+def ticks(tr, session, moment):
+    """({"sid", "name", "on", "why" ("" = it works), "tip", "adds"}, ...): what fits the first strike of this attack."""
+    ch = session.character
+    if moment is None or not moment.hits:
+        return ()
+    out = []
+    with rd.using(ch):
+        for s in stk.switches(ch):
+            if stk.unfit(moment.then, s, moment.hits[0].target):
+                continue
+            why = stk.grey(ch, moment.then, s)
+            out.append({"sid": s.sid, "name": s.name, "on": s.active, "why": tr("strike.why." + why) if why else "",
+                        "tip": describe(tr, ch, s), "adds": stk.adds(s)})
+    return tuple(out)
+
+
+# ------------------------------------------------------------------ the throw
+def mods_of(chosen):
+    return rt.Mods(any(s.strike.get("max") for s in chosen), any(s.strike.get("double") for s in chosen),
+                   tuple((str(s.strike.get("dice") or ""), stk.number(s, "flat"), str(s.strike.get("type") or ""), s.name)
+                         for s in chosen if stk.adds(s)))
+
+
+def _chosen(session, moment, hit, extra=(), free_only=False):
+    ch = session.character
+    with rd.using(ch):
+        got = stk.chosen(ch, moment.then, hit.target, extra)
+    return tuple(s for s in got if not free_only or not stk.pays(s))
+
+
+def button_text(tr, session, moment, extra=()):
+    """What the damage button throws: "3d6+9", "(3d6+9)*2"."""
+    if moment is None or not moment.hits:
+        return ""
+    hit = moment.hits[0]
+    with rd.using(moment.then):
+        return rt.damage_formula(tr, hit.row, mods=mods_of(_chosen(session, moment, hit, extra)))
+
+
+def damage(tr, session, moment, extra=(), crit=None, instead=False):
+    """(the text, the ids of the switches in it) of the damage of this attack, "" = every strike is unticked."""
+    now, fmt = state(session, moment), session.setting("roll_format")
+    crit = now["crit"] if crit is None else crit
+    out, sids = [], []
+    for n, hit in enumerate(moment.hits):
+        if n in now["missed"]:
+            continue
+        chosen = _chosen(session, moment, hit, extra)
+        sids += [s.sid for s in chosen if s.sid not in sids]
+        row = hit.row
+        if len(moment.hits) > 1:
+            row = dict(row, name="%s %d/%d" % (row["name"], n + 1, len(moment.hits)))
+        with rd.using(moment.then):
+            if crit:
+                out.append(rt.confirm(tr, row, fmt))
+            out.append(rt.damage(tr, row, mods_of(chosen), [str(s.strike.get("text") or "") for s in chosen], fmt, instead))
+    return rt.NL.join(out), tuple(sids)
+
+
+def together_mods(session, moment):
+    """The old way (the damage with the attack): the free switches that are on are in the first damage too."""
+    return mods_of(_chosen(session, moment, moment.hits[0], free_only=True)) if moment is not None else rt.PLAIN
+
+
+def boosts(tr, session, moment):
+    """The add-ons that work with this attack: ((sid, "+1d8", hover), ...), the third circle of the wheel."""
+    ch = session.character
+    return tuple((x["sid"], "+" + add_text(next(s for s in ch.statuses if s.sid == x["sid"])), x["name"] + "\n" + x["tip"])
+                 for x in ticks(tr, session, moment) if x["adds"] and not x["why"])
+
+
+def boosts_now(tr, session, row, maneuver=""):
+    """The same for a row of the list that was not made yet."""
+    ch = session.character
+    if not any(stk.adds(s) for s in stk.switches(ch)):
+        return ()
+    return boosts(tr, session, Moment(None, "", "", "", "", (_hit(row, maneuver),), ch))
+
+
+def shown(tr, session):
+    """The last attack when there is something to say under it, else None: with the damage apart always, with the damage
+    together only for a character that has such switches."""
+    moment = last(tr, session)
+    return moment if moment is not None and (apart(session) or ticks(tr, session, moment)) else None
+
+
+def is_row(moment, kind, oid, record=""):
+    """Is this attack the row of the list (a technique: under that weapon)?"""
+    return moment is not None and (moment.kind, moment.oid) == (kind, oid) and (not record or moment.record == record)
+
+
+def pay(session, sids):
+    """Does the throw take or give something of the sheet?"""
+    return any(stk.pays(s) or stk.gives(s) for s in stk.switches(session.character) if s.sid in sids)
+
+
+def most_targets(session):
+    with rd.using(session.character):
+        return int(rd.const("special.max_targets", session.character))

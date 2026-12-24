@@ -27,7 +27,9 @@ def facts(ch, m, view):
     if sp.give_status.get("name"):
         gives.append(("status", 0, str(sp.give_status["name"])))
     titles = {f.fid: f.title or f.fid for f in ch.feats}
-    return {"roll": sp.roll, "damage_mode": sp.damage_mode, "records": tuple(w.record for w in view.weapons),
+    return {"targets": max(1, ch.target_counts.get(m.mid, 1)) if sp.targets else 0,     # package 87A: the last answer
+            "moves": m.moves, "maxed": sp.max_damage, "if": (sp.if_text, sp.if_to_hit, sp.if_damage),
+            "roll": sp.roll, "damage_mode": sp.damage_mode, "records": tuple(w.record for w in view.weapons),
             "needs": tuple(w.need for w in view.weapons),          # package 84: the level each weapon still needs
             "prices": prices, "balance_all": sp.balance_all, "pool_all": sp.pool_all,
             "actions": press.of(m, press.attack(ch)), "gives": tuple(gives),
@@ -57,6 +59,8 @@ def price_text(tr, row):
     out = []
     if row["actions"] != 1:
         out.append(tr("special.price.actions", n=row["actions"]))
+    if row.get("moves"):
+        out.append(tr("moves.mark"))
     out += [_price_part(tr, kind, need, name, row) for kind, need, name, _have in row["prices"]]
     for kind, n, name in row["gives"]:
         if kind == "status":

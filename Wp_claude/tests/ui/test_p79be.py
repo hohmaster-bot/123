@@ -45,6 +45,7 @@ def strong(tag):
     ch = s.character
     s.new("Strong", replace(ch, abilities=dict(ch.abilities, str=replace(ch.abilities["str"], base=16))))
     w.clipboard = Box()
+    w.set_setting("roll_damage_way", "together")           # these suites test the old way; the damage apart: test_p87ui
     w.character_changed()
     kit.settle()
     return s, w

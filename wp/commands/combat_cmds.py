@@ -13,6 +13,7 @@ from wp.model import counted
 from wp.model import sheet_targets as stg
 from wp.model import derived_view as dv
 from wp.model import ids
+from wp.model import movement
 from wp.core import formula as fm
 from wp.model import formulas as fx
 from wp.model import blocks as blk
@@ -209,6 +210,7 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     if warnings:
         info["warnings"] = warnings
     new, info = pay_press(new, press.of(sp, cast_actions) if actions is None else int(actions), info)   # package 83 B
+    new = movement.pressed(new, sp, info)      # package 87A M3
     return commit(new, "cast_spell", summary, info)
 
 
@@ -294,6 +296,8 @@ def _start(ch, st, ticks=None):
         return _refresh(ch, st, ticks)
     if st.active:
         raise CommandError("status %s is already active" % st.name, "status_already_active", values=(st.name,))
+    if st.strike:                              # package 87A: a switch of the damage pays at the throw
+        return ch, replace(st, active=True)
     if not ef.can_activate(st):
         raise CommandError("no charges left: %s" % st.name, "no_charges_left", values=(st.name,))
     cost = 1
@@ -386,8 +390,9 @@ def activate_status(ch, sid="", ticks=None):
     """Start an inactive status: one charge is spent (if it has charges) and it runs its full duration."""
     st = _find(ch, sid)
     ch2, started = _start(ch, st, ticks)
-    return commit(_put_status(ch2, started), "activate_status", "status %s active" % st.name,
-                  changes.info(ch, ch2, st.one_shot))
+    info = changes.info(ch, ch2, st.one_shot)
+    new = _put_status(movement.pressed(ch2, movement.of_source(ch, st.source), info), started)     # package 87A M3
+    return commit(new, "activate_status", "status %s active" % st.name, info)
 
 
 @command
@@ -467,6 +472,7 @@ def tick(ch, reductions=None):
     new = replace(new, iterative_count=0)                      # a new round: the iterative series starts again (pkg 16 C)
     new = replace(new, reactions_current=None)                 # a new round: reactions back to max (pkg 22 A2)
     new = replace(new, actions_current=None)                   # and the actions (package 26 A)
+    new = movement.new_round(new)                              # and the movements (package 87A)
     new, gone = counted.new_round(new)                         # 'only in this round' (package 84)
     if ch.in_combat:
         new = replace(new, combat_round=ch.combat_round + 1)   # the next round starts (journal, package 14 H)

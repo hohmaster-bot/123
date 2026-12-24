@@ -727,6 +727,30 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Limits: the sector is held while the mouse is in the band; further out than the margin only the direction counts and
   the INNER item is lit; a grey cell does nothing and says why.
 
+## Attack and damage as two throws, movement, the wheel of the attacks (package 87A)
+- What: the damage is a throw of the LAST attack; switches change its macro; movements are counted; an own wheel for F2.
+- Data: `Status.strike` (dict, model/strike.py names its keys), `ends_on_move`, `iterative_limit`; `Character.moves_round`,
+  `moves_last_round`, `round_uses`, `target_counts`; `Maneuver / Feat / Spell / ClassActive.moves`; `Special.iterative_step,
+  first_free, targets, per_use_*, max_damage, if_*`. Settings roll_damage_way, roll_lucky_apart, radial_size; menu "repeat".
+- Commands: move, set_moves (move_cmds), throw_damage (strike_cmds: pays the ticked prices; one line of the log).
+- Code: model/movement.py, model/strike.py, app/strikes.py (Moment = the attack with the character of THAT moment, from the
+  combat log), app/roll_text.py (Mods, damage_formula, confirm), app/strike_wheel.py (kinds, repeat, geometry, Qt-free),
+  ui/strike_strip.py (the ticks), ui/strike_wheel.py + strike_paint.py. Other wheels: radial_window.py (repeat, size).
+- Rules: RULES/combat.md "Damage as a throw of its own", "Movement", "The wheel of the attacks".
+- Tests: model/test_p87m, app/test_p87d, test_p87w, ui/test_p87a, test_p87w; breaks/pkg87.py.
+- FOR THE CLASS PACKAGE (88), an ability that adds dice, in 10 lines:
+  1. The ability brings a status (`give_status` / `brought`) with `strike`; no code. Example «Доп. урон» of a scout:
+  2. {"name": "Доп. урон", "strike": {"dice": "1d8", "condition": "moved_ge:2", "text": "после движения"}}.
+  3. Free = it stays on until switched off; `cost_*` = paid by the throw of the damage, then it goes off.
+  4. `charges` of the status = its uses; `kinds` / `groups` / `weapon_kinds` / `maneuvers` = the attacks it fits.
+  5. The counter: condition `moved_ge:N` or `still`, in `strike.condition` or in any effect; formulas: the same words.
+  6. The numbers are read BEFORE a press: a marked technique (`moves`) sees the movements before it.
+  7. The small circle of the wheel: every switch with `dice` or `flat` whose condition is met has one by itself (3 at most);
+  8. a click there throws the damage with it at once, whether it is on or not (never twice).
+  9. `max`, `double` never get a circle: they are ticks, statuses, cells of the quick panel.
+  10. The same status put on the quick panel or a key is the same switch: one state everywhere.
+- Limits: a spell has no field "needs a roll to hit", so spells have no two circles (Q589).
+
 ## Organisations and the end of a mission (package 84 A, B)
 - What: a thing has an organisation (brand); exactly one among the counted things makes it active and its effects work.
   The end of a mission wears the things, with a chance not to lose item HP rolled thing by thing.

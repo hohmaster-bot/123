@@ -52,6 +52,7 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
   feat +1 -> 18.
 - The crit confirmation roll already includes bonuses and penalties (rolled by the player); the core does not touch it [OWNER].
 - Tooltip only (house-rule note, no calculation) when confirming a crit: x2 -> +0, x3 -> +4, x4 -> +8.
+  [OWNER 2026-12-24, package 87A] The tick «крит» throws this confirmation; see "Damage as a throw of its own".
 
 ## Lucky attack [OWNER]
 - Separate die, no bonuses/penalties. Base 20.
@@ -254,6 +255,12 @@ same tick. A free attack by a maneuver is not built.
   Test: BAB 2, Str +2, medium: CMB 4; trip 4, with a sword (mastery +1) 5, a fist (qualified) 4, an axe without the
   qualification 0; +2 to CMB: 6 / 7 / 6 / 2; +2 to trip on the sword: sword 7, others unchanged; second attack -5.
 
+- [OWNER 2026-12-24, package 87A M7] A technique may have: its own step of the series (-4: 0/-4/-8/-16 for THIS press, the
+  others keep -5); the first press of a round outside the series (no penalty, the count stands), by kind of weapon; "how many
+  targets" (1-10, one press, one price, one attack of the series); a bonus that grows with every use in the round (+2, +4,
+  +6); always the maximum of its dice; a second number «при условии» in words, never added silently. A status may limit the
+  penalty of the next attack ("at most -2").
+
 ## Styles: level lines and the stance of a style [OWNER 2026-12-23, package 83 D]
 - A style / weapon group has level lines: level, weapon kinds (optional), "only in the stance", effects, text, a trigger
   (optional). From its level a line works by itself while a weapon of the style (or of the kinds) is in use: its effects
@@ -326,6 +333,37 @@ same tick. A free attack by a maneuver is not built.
   (formula), damage type (one of the 12), area (single / cone / line / burst / other), range, save, save effect}.
   The spell view gives them for the caster level with the pain penalty and morale of the damage roll; the app
   never rolls dice.
+
+## Damage as a throw of its own [OWNER 2026-12-24, package 87A M6]
+- Setting «Урон»: by its own button (default, the same in every rule set) or together with the attack. Apart: a press on
+  an attack throws the attack and the lucky attack and pays its price; the damage button throws ONE text with everything
+  ticked. A miss = nothing pressed, nothing paid. The numbers of the damage are those of the moment of the attack.
+- A switch of the damage (a status with the field `strike`): every die at its maximum; the whole damage x2; more dice; actions
+  back, morale, a status, a resource; a price, uses, "works only if", which attacks. On = in the next damage, wherever it is
+  thrown from. A switch with a price is paid by the throw and goes off; a free one stays on. First the maximum with all
+  bonuses, then x2; the x2 takes the add-ons too. Tests (3d6+9): `3d6+9`, `(3d6+9)*2`, `18+9`, `(18+9)*2` = 54,
+  `(3d6+9+1d8)*2`.
+- The tick «крит» [OWNER, replaces every multiplying by a crit]: a crit multiplies NO damage. It throws the confirmation (the
+  attack roll once more, +0 for a weapon x2, +4 for x3, +8 for x4) and the damage unchanged. Test: longbow x3, +7, 1d8+3:
+  `1d20+7+4` and `1d8+3`. No sum with the first roll, no degree of an injury, no question about sizes.
+- Several strikes or targets: «Попало: 1 2 3», the damage that many times. A new round takes the last attack away (the
+  combat log still throws its damage again).
+- Together (the old way): the free switches that are on are in the first damage; the ticks throw a new one «вместо прошлого».
+
+## Movement [OWNER 2026-12-24, package 87A M1-M5]
+- Counters of the round and of the last round; a new round: last = this, this = 0; the start and the end of a combat: 0, 0.
+  «Движение» = 1 action, +1. A step of 5 feet is no movement here. Out of combat nothing is counted.
+- The mark «движение» on a technique, an ability with a button or a spell: its press is one movement too (its actions stay
+  its own). The movement INSIDE a technique counts only from the next press on: the numbers are read before the press.
+- A status may end by a movement. Conditions: `moved_ge:N` (this round), `still` (none in this and the last round).
+- Tests: two movements 2 / new round 0 and 2; +4 with moved_ge:1 on a marked technique: first press +0, the second +4.
+
+## The wheel of the attacks [OWNER 2026-12-24, package 87A M6b]
+- From the inside: the middle (the last attack again), the kinds (ordinary, aimed, aggressive, the techniques, marked ones
+  first), the armed weapons of the lit kind with two circles «+5» and «Урон», behind them the add-ons («+1d8»). No crit, no x2,
+  no maximum there. A circle throws only its one thing; beside the circles, or the key let go there = the attack.
+- While the key is held a click does not close the wheel, and after a click letting the key go does nothing more. The middle:
+  only a click on its circles; letting go there does nothing.
 
 ## Dice: who rolls [OWNER, package 42, decision 1]
 - The program never rolls dice, with ONE exception: damage from statuses (e.g. bleeding d4) may be rolled by the

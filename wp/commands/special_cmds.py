@@ -11,6 +11,7 @@ from wp.core import effects as ef
 from wp.model import blocks as blk
 from wp.model import counted
 from wp.model import maneuver_view as mv
+from wp.model import movement
 from wp.model import pool_view as pv
 from wp.model import press
 from wp.model import records as rec
@@ -18,6 +19,7 @@ from wp.model import restores as rst
 from wp.model import rule_set
 from wp.model import special as spc
 from wp.model import usage as us
+from wp.rules_data import rules as rd
 
 SOURCE = "special:"
 ANY_ATTACKS = "any"                # give_status["attack_scope"] (package 84)
@@ -153,9 +155,9 @@ def give(ch, m, info):
 
 
 @command
-def use_maneuver(ch, mid="", record=""):
+def use_maneuver(ch, mid="", record="", targets=None):
     """Press a special attack (or a maneuver of the list). record = the attack of the weapon it is made with; "" = the
-    first that fits."""
+    first that fits. targets (package 87A M7): the number asked for, remembered; one press, one price, one attack."""
     m = _find(ch, mid)
     view = mv.view_one(ch, m)
     check(ch, m, view, record)
@@ -164,15 +166,22 @@ def use_maneuver(ch, mid="", record=""):
     pen = spc.penalty(ch, m, used) if moves_iteration(m) or spc.of(m).roll != spc.NO_ROLL else 0
     spent = spc.spent(ch, m)
     new, info = pay(ch, m)
+    if targets is not None and spc.of(m).targets:
+        n, most = int(targets), int(rd.const("special.max_targets", ch))
+        if not 1 <= n <= most:
+            raise CommandError("targets must be 1..%d" % most, "out_of_range", values=(n, 1, most), min=1, max=most)
+        new = replace(new, target_counts=dict(new.target_counts, **{mid: n}))
+        info["targets"] = n
     count = ch.iterative_count
     new, info = pay_press(new, press.of(m, press.attack(ch)), info)
     gid = m.required_group or (used.group if used is not None else None)
-    if ch.in_combat and moves_iteration(m) and not counted.holds_series(ch, gid):
+    if ch.in_combat and moves_iteration(m) and not counted.holds_series(ch, gid) and not spc.first_free(ch, m, used):
         count += 1
         new = replace(new, iterative_count=count)
     info.update(iterative=pen, count=count, spent=spent)
     if ch.in_combat and spc.of(m).roll != spc.NO_ROLL:     # counted before what it gives: not itself
         new = counted.after_attack(new, gid)
+    new = movement.pressed(movement.used(new, mid), m, info)       # package 87A: after its numbers, before what it gives
     new = give(new, m, info)
     if mv.FEAT_MISSING in view.reasons:
         info["warnings"] = tuple(info.get("warnings", ())) + (("special_feat", m.name),)

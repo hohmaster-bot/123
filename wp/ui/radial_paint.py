@@ -62,6 +62,9 @@ class Shown:
     def detail(self):
         """(title, text) of the plate beside the wheel: the lit item in full; None while nothing is lit."""
         tr, i = self.win.tr, self.lit_index
+        if i is None and self.on_again:
+            cell, way = self.again
+            return tr("strike.wheel.again", name=", ".join(x for x in (cell["name"], way.name if way else "") if x)), ""
         if i is None:
             return None
         if self.lit_way is not None:
@@ -188,10 +191,23 @@ class Shown:
         p.setBrush(self._color("muted", self.alpha))
         p.setPen(QPen(self._color("control_outline"), LINE))
         p.drawEllipse(self._circle(self.ring.inner - LINE))
+        if self.again is not None:         # package 87A: what was pressed last on this menu
+            return self._again(p)
         arm, c = CROSS * self.scale, self.centre
         p.setPen(QPen(self._color("background"), LINE + 1, Qt.SolidLine, Qt.RoundCap))
         p.drawLine(QPointF(c.x() - arm, c.y() - arm), QPointF(c.x() + arm, c.y() + arm))
         p.drawLine(QPointF(c.x() - arm, c.y() + arm), QPointF(c.x() + arm, c.y() - arm))
+
+    def _again(self, p):
+        cell, r, c = self.again[0], self.again_radius(), self.centre
+        tr, session = self.win.tr, self.win.session
+        st = qc.state(session, tr, session.setting("language"), cell)
+        p.setBrush(self._color("accent" if self.on_again else "surface", self.alpha))
+        p.setPen(QPen(self._color("control_outline"), LINE))
+        p.drawEllipse(QPointF(c.x(), c.y()), r, r)
+        side = min(PIC * self.scale, r)
+        self._picture(p, QRectF(c.x() - side / 2, c.y() - side / 2, side, side), st,
+                      self._color("accent_text" if self.on_again else "text"))
 
     def _dots(self, p):
         for n in range(len(self.circles) if len(self.circles) > 1 else 0):

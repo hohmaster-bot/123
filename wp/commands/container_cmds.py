@@ -160,7 +160,7 @@ def _checked_formula(text):
 def add_own_ability(ch, title="", text="", mode="permanent", charges_max=0, recharge="manual", number_name="",
                     number_formula="", metamagic_circles=0, metamagic_effect="", metamagic_damage_percent=100,
                     level=0, effects=(), resource_name="", resource_max="", resource_restore=us.LONG_REST, price="",
-                    price_amount=1, at_start=False, cost=0):
+                    price_amount=1, at_start=False, cost=0, moves=False):
     title = str(title).strip()
     if not title:
         raise CommandError("an ability needs a name", "name_required")
@@ -219,7 +219,7 @@ def add_own_ability(ch, title="", text="", mode="permanent", charges_max=0, rech
                          damage_percent=int(metamagic_damage_percent))
     feat = Feat(fid=fid, title=title, source=OWN, text=str(text), usage=usage, numbers=numbers, actives=actives,
                 brought=brought, metamagic=meta, class_level=level, effects=own_effects, pools=pools,
-                at_start=bool(at_start), cost=cost)
+                at_start=bool(at_start), cost=cost, moves=bool(moves))
     training = pay_training(ch.training, cost, "own ability %s" % title) if cost else ch.training
     new = replace(ch, feats=ch.feats + (feat,), statuses=statuses, training=training)
     return commit(new, "add_own_ability", "%s added" % title, {"fid": fid})

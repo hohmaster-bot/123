@@ -32,13 +32,13 @@ def said(answer=True):
 def _():
     from PySide6.QtCore import QCoreApplication
     from PySide6.QtWidgets import QMessageBox
-    was = QMessageBox.question
+    was = QMessageBox.exec
     asked = []
-    QMessageBox.question = lambda *a: asked.append(a[2]) or QMessageBox.Yes
+    QMessageBox.exec = lambda box: asked.append(box.text()) or QMessageBox.Yes      # package 87A: a box of its own
     try:
         yes = program._say("x", True)
     finally:
-        QMessageBox.question = was
+        QMessageBox.exec = was
     return QCoreApplication.translate("QPlatformTheme", "&Yes"), yes and asked == ["x"]
 
 

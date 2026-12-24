@@ -85,8 +85,8 @@ class ViewDialog(FormDialog):
             w = cb.CostBox(self.win, values, spell=self.kind == "spells")
             grid.addRow(tr("create.cost.title"), w)
         else:
-            from wp.ui import group_boxes, org_boxes
-            boxes = dict(group_boxes.BOXES, **{"@orglines": org_boxes.OrgLinesBox})
+            from wp.ui import group_boxes, org_boxes, strike_box
+            boxes = dict(group_boxes.BOXES, **{"@orglines": org_boxes.OrgLinesBox, "@strike": strike_box.StrikeBox})
             w = boxes[key](self.win, values.get(boxes[key].field, ()))
             w.group = self.oid or ""           # package 83 D: the kinds and stances of a saved style
             grid.addRow(tr("create." + key[1:]), w)
@@ -149,7 +149,7 @@ class ViewDialog(FormDialog):
         for key, v in self.drafts().items():
             old = self.entry.get(key)
             if (v or None) != (old or None):
-                changed[key] = v if v is not None else {} if key in ("usage", "use_cost") else []
+                changed[key] = v if v is not None else {} if key in ("usage", "use_cost", "strike") else []
         if changed and all(r.ok for r in self.results):
             self.results.append(self.session.catalog_command(self.kind, "catalog_edit_entry", eid=self.oid, **changed))
         if self.kind == "weapon_groups" and all(r.ok for r in self.results):

@@ -19,6 +19,7 @@ from wp.i18n import i18n  # noqa: E402
 from wp.model import factory  # noqa: E402
 from wp.ui import radial_window  # noqa: E402
 
+from _p87_kit import Key  # noqa: E402
 from test_p83e import actions_current, made, peak  # noqa: E402
 
 S = Suite("test_p83j")
@@ -70,77 +71,62 @@ def last(s):
     return s.character.log[-1].command if s.character.log else ""
 
 
-@S.case("armed", "F2: what one is armed with; the cells: own special attacks, then aimed and aggressive", (
-        2, True, True))
+def special(s):
+    return "special", peak(s).mid
+
+
+@S.case("armed", "F2: the kinds: ordinary, aimed, aggressive, then the special attack; the armed things behind them", (
+        True, ["Saw", 2]))
 def _():
     s, w, rid = fighter("p83j_a")
-    m = open_wheel(w)
-    i = index(m, "attack", rid)
-    names = [x.name for x in m.ways_of[i]]
-    n = len(m.circles[m.page])
-    m.cancel()
-    return n, names == ["Peak", i18n.t("way.aimed"), i18n.t("way.aggressive")], m.ringed
+    k = Key(w)
+    names = [x.name for x in k.m.kinds]
+    weapons = k.m.kinds[0].weapons
+    k.m.cancel()
+    return names == [i18n.t("attack.ordinary"), i18n.t("way.aimed"), i18n.t("way.aggressive"), "Peak"], [weapons[0].name, len(weapons)]
 
 
-@S.case("cell", "the key up over a cell presses it: the special attack, its action", (True, -1, "use_maneuver"))
+@S.case("cell", "the key up over a weapon presses it: the special attack, its action", (True, -1, "use_maneuver"))
 def _():
     s, w, rid = fighter("p83j_b")
     before = actions_current(s.character)
-    m = open_wheel(w)
-    i = index(m, "attack", rid)
-    on_cell(m, i, "Peak")
-    title = m.detail()[0]
-    m.release()
+    k = Key(w)
+    k.go(*k.place(special(s), "Saw"))
+    title = k.m.detail()[0]
+    k.m.release()
     kit.settle()
-    return "Peak (" in w.clipboard.text and title == "Peak", actions_current(s.character) - before, last(s)
+    return "Peak (" in w.clipboard.text and title == "Peak: Saw", actions_current(s.character) - before, last(s)
 
 
-@S.case("far", "a throw further out than the ring presses the INNER item: never the special attack", (
-        None, "use_attack", True))
-def _():
-    s, w, rid = fighter("p83j_c")
-    m = open_wheel(w)
-    i = index(m, "attack", rid)
-    on_cell(m, i, "Peak")
-    m.point(at(m, m.far() + geo.BEYOND + 40, i * m.ring.step))
-    k = m.lit_way
-    m.release()
-    kit.settle()
-    return k, last(s), "Peak" not in w.clipboard.text
-
-
-@S.case("grey", "no balance for it: the cell is grey, the key up does nothing and says why", (True, "", True))
+@S.case("grey", "no balance for it: the weapon is grey, the key up does nothing and says why", (True, "", True))
 def _():
     s, w, rid = fighter("p83j_d", balance=99)
     log = len(s.character.log)
-    m = open_wheel(w)
-    i = index(m, "attack", rid)
-    k = on_cell(m, i, "Peak")
-    way = m.way(i, k)
-    m.release()
+    k = Key(w)
+    k.go(*k.place(special(s), "Saw"))
+    weapon = k.m.chosen()[1]
+    k.m.release()
     kit.settle()
-    return way.dim and bool(way.why), w.clipboard.text, len(s.character.log) == log
+    return bool(weapon.why), w.clipboard.text, len(s.character.log) == log
 
 
-@S.case("aimed", "the cell of the aimed attack: one less to hit", True)
+@S.case("aimed", "the aimed attack: one less to hit", True)
 def _():
     s, w, rid = fighter("p83j_e")
-    m = open_wheel(w)
-    i = index(m, "attack", rid)
-    on_cell(m, i, i18n.t("way.aimed"))
-    m.release()
+    k = Key(w)
+    k.go(*k.place(("aimed",), "Saw"))
+    k.m.release()
     kit.settle()
     return "1d20cs>20+2 " in w.clipboard.text and i18n.t("way.aimed") in w.clipboard.text
 
 
-@S.case("menu", "the right button on a cell: the cell, the copy, the free attack", (True, True, True))
+@S.case("menu", "the right button on a weapon: the star, out of the wheel, the copy, the free attack", (True, True, True, True))
 def _():
     s, w, rid = fighter("p83j_f")
-    m = open_wheel(w)
-    i = index(m, "attack", rid)
-    k = on_cell(m, i, "Peak")
-    acts = m.cell_menu(i, k)
-    return "way" in acts, "copy" in acts, "free" in acts
+    k = Key(w)
+    k.go(*k.place(special(s), "Saw"))
+    acts = k.m.context(*k.m.chosen()[:2])
+    return tuple(x in acts for x in ("star", "out", "copy", "free"))
 
 
 @S.case("maneuvers", "F4 is never empty: the ten; the cell of the sword presses the maneuver with it", (

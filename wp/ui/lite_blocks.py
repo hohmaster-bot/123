@@ -134,7 +134,7 @@ class FightBlock(OnPlate, CombatBlock):
         else:
             self.strip.hide()
         for key, b in self.buttons.items():
-            b.setVisible(key in ("combat", "zero", "log"))
+            b.setVisible(key in ("combat", "zero", "log", "move"))
         if self._tr is not None and self.session is not None and self.session.character is not None:
             self.score.show_data(self._tr, self.session)
             self.round.setVisible(not self.session.view("combat")["in_combat"])

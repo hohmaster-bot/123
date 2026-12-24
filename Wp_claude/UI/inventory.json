@@ -217,6 +217,18 @@
    "note": "Каждый раунд"
   },
   {
+   "id": "block:combat/CombatBlock.buttons.move",
+   "area": "block:combat",
+   "label": "Движение",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "",
+   "note": "Каждый раунд"
+  },
+  {
    "id": "block:combat/CombatBlock.buttons.rare",
    "area": "block:combat",
    "label": "Прочее ▾",
@@ -256,6 +268,18 @@
    "id": "block:combat/CombatBlock.buttons.zero",
    "area": "block:combat",
    "label": "Нулевая инициатива",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "",
+   "note": "Каждый раунд"
+  },
+  {
+   "id": "block:combat/CombatBlock.move_count",
+   "area": "block:combat",
+   "label": "Движений: N",
    "kind": "button",
    "owner": "CombatBlock",
    "file": "wp/ui/combat_tab.py",
@@ -1789,6 +1813,18 @@
    "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
+   "id": "lite:window/AttackList.widgets.*.damage",
+   "area": "lite:window",
+   "label": "урон NdNN дробящее",
+   "kind": "button",
+   "owner": "AttackList",
+   "file": "wp/ui/attack_list.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
    "id": "lite:window/AttackList.widgets.*.fold",
    "area": "lite:window",
    "label": "Обычные приёмы ▸",
@@ -1852,6 +1888,18 @@
    "id": "lite:window/AttacksLite.buttons.log",
    "area": "lite:window",
    "label": "Лог боя",
+   "kind": "button",
+   "owner": "AttacksLite",
+   "file": "wp/ui/lite_panels.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/AttacksLite.buttons.move",
+   "area": "lite:window",
+   "label": "Движение",
    "kind": "button",
    "owner": "AttacksLite",
    "file": "wp/ui/lite_panels.py",
@@ -2488,6 +2536,18 @@
    "id": "lite:window/FightBlock.buttons.log",
    "area": "lite:window",
    "label": "Лог боя",
+   "kind": "button",
+   "owner": "FightBlock",
+   "file": "wp/ui/lite_blocks.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/FightBlock.buttons.move",
+   "area": "lite:window",
+   "label": "Движение",
    "kind": "button",
    "owner": "FightBlock",
    "file": "wp/ui/lite_blocks.py",
@@ -4957,6 +5017,18 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/combat_tab.py:correct_moves:ask_int",
+   "area": "question",
+   "label": "Движение",
+   "kind": "ask_int",
+   "owner": "correct_moves",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/creation_add.py:take:ask_text",
    "area": "question",
    "label": "Название навыка",
@@ -5167,6 +5239,18 @@
    "kind": "ask_path",
    "owner": "point_at",
    "file": "wp/ui/roll_box.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/roll_copy.py:ask_targets:ask_int",
+   "area": "question",
+   "label": "Сколько целей (N-{most})",
+   "kind": "ask_int",
+   "owner": "ask_targets",
+   "file": "wp/ui/roll_copy.py",
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
@@ -6435,7 +6519,7 @@
   {
    "id": "tab:downtime/ActionRows.buttons.end_cycle",
    "area": "tab:downtime",
-   "label": "Конец цикла: комфорт N",
+   "label": "Конец цикла: внимание N",
    "kind": "button",
    "owner": "ActionRows",
    "file": "wp/ui/action_rows.py",
@@ -9241,6 +9325,18 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:ChooserDialog/ChooserDialog.buttons.strike",
+   "area": "window:ChooserDialog",
+   "label": "Усиление урона",
+   "kind": "button",
+   "owner": "ChooserDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ChooserDialog/ChooserDialog.buttons.style",
    "area": "window:ChooserDialog",
    "label": "Стиль",
@@ -9649,6 +9745,18 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
+   "id": "window:CreationWindow/AttackList.widgets.*.damage",
+   "area": "window:CreationWindow",
+   "label": "урон NdN дробящее",
+   "kind": "button",
+   "owner": "AttackList",
+   "file": "wp/ui/attack_list.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:CreationWindow/AttackList.widgets.*.fold",
    "area": "window:CreationWindow",
    "label": "Обычные приёмы ▸",
@@ -9796,6 +9904,18 @@
    "id": "window:CreationWindow/CombatBlock.buttons.log",
    "area": "window:CreationWindow",
    "label": "Лог боя",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/CombatBlock.buttons.move",
+   "area": "window:CreationWindow",
+   "label": "Движение",
    "kind": "button",
    "owner": "CombatBlock",
    "file": "wp/ui/combat_tab.py",
@@ -16789,6 +16909,162 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.condition",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Работает, только если",
+   "kind": "text",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.dice",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "NdN",
+   "kind": "text",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.kind",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "К каким атакам",
+   "kind": "list",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.numbers.action_back",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Вернуть действий",
+   "kind": "number",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.numbers.cost_balance",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Цена: энергия",
+   "kind": "number",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.numbers.cost_mana",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Цена: мана",
+   "kind": "number",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.numbers.cost_spirit",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Цена: дух",
+   "kind": "number",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.numbers.flat",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "",
+   "kind": "number",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.numbers.morale",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Мораль",
+   "kind": "number",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.text",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Слова рядом с броском",
+   "kind": "text",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.ticks.double",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Весь урон ×N",
+   "kind": "check",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.ticks.max",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Все кости урона на максимуме",
+   "kind": "check",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.type",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "без вида / колющий / рубящий",
+   "kind": "list",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ViewDialog:catalog:*/TableField.add_button",
    "area": "window:ViewDialog:catalog:*",
    "label": "+ строка",
@@ -17152,6 +17428,7 @@
    "files": [
     "wp/ui/run_action.py",
     "wp/ui/status_window.py",
+    "wp/ui/strike_strip.py",
     "wp/ui/tab_class.py"
    ],
    "frequency": "combat",
@@ -17990,7 +18267,8 @@
   {
    "id": "free_attack",
    "files": [
-    "wp/ui/roll_copy.py"
+    "wp/ui/roll_copy.py",
+    "wp/app/strikes.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -18100,6 +18378,18 @@
    "frequency": "combat",
    "target": "actions",
    "note": "Раунд и атаки"
+  },
+  {
+   "id": "move",
+   "files": [
+    "wp/ui/combat_tab.py",
+    "wp/ui/lite_blocks.py",
+    "wp/ui/notes_panel.py",
+    "wp/app/effect_text.py"
+   ],
+   "frequency": "rare",
+   "target": "",
+   "note": ""
   },
   {
    "id": "move_counter",
@@ -18350,6 +18640,7 @@
    "files": [
     "wp/ui/run_action.py",
     "wp/ui/status_window.py",
+    "wp/ui/strike_strip.py",
     "wp/ui/tab_class.py"
    ],
    "frequency": "combat",
@@ -18847,6 +19138,15 @@
    "note": "Раунд и атаки"
   },
   {
+   "id": "set_moves",
+   "files": [
+    "wp/ui/combat_tab.py"
+   ],
+   "frequency": "rare",
+   "target": "",
+   "note": ""
+  },
+  {
    "id": "set_negative_state",
    "files": [
     "wp/ui/combat_defense.py",
@@ -19256,6 +19556,15 @@
    "note": ""
   },
   {
+   "id": "throw_damage",
+   "files": [
+    "wp/ui/roll_copy.py"
+   ],
+   "frequency": "rare",
+   "target": "",
+   "note": ""
+  },
+  {
    "id": "tick",
    "files": [
     "wp/ui/combat_tab.py",
@@ -19381,7 +19690,8 @@
   {
    "id": "use_attack",
    "files": [
-    "wp/ui/roll_copy.py"
+    "wp/ui/roll_copy.py",
+    "wp/app/strikes.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -19399,7 +19709,8 @@
   {
    "id": "use_maneuver",
    "files": [
-    "wp/ui/roll_copy.py"
+    "wp/ui/roll_copy.py",
+    "wp/app/strikes.py"
    ],
    "frequency": "combat",
    "target": "actions",

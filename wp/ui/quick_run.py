@@ -34,6 +34,8 @@ def _command(panel, _i, cell):
         return host.run(c["command"], **c.get("params", {}))
     if s.character is None:
         return None
+    if how == "damage":                        # package 87A M6
+        return rc.last_damage(host.win, host.run, True if c.get("crit") else None)
     if how == "combat":
         return host.run("end_combat" if s.view("combat")["in_combat"] else "start_combat")
     if how == "page":

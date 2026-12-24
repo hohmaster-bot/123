@@ -50,7 +50,7 @@
  "more_extra": ["tab.catalogs", "tab.settings"],
  "status_filters": ["statuses.filter.all", "status_kind.class", "status_kind.race", "status_kind.own", "status_kind.basic", "layout.status.add"],
  "action_rows": [
-  [["main", "combat.start"], ["label", "layout.act.actions"], ["square", "actions"], ["label", "layout.act.reaction"], ["square", "reactions"], ["button", "combat.zero"]],
+  [["main", "combat.start"], ["label", "layout.act.actions"], ["square", "actions"], ["button", "move.button"], ["label", "layout.act.reaction"], ["square", "reactions"], ["button", "combat.zero"]],
   [["main", "resources.button.take_damage"], ["main", "resources.button.heal"], ["button", "tab.rest"], ["button", "layout.act.rare"]]
  ],
  "state_cells": ["number.ot", "number.pain", "number.morale", "number.load"],

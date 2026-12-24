@@ -157,6 +157,21 @@ class SpecialFields:
         self.dc = QLineEdit(sf.words(tr, sp.get("save_dc", "")))
         self.dc.setPlaceholderText(tr("special.form.dc_hint"))
         self.text_hit = _text(sp.get("text_hit", ""))
+        self.moves = QCheckBox(tr("special.form.moves"))                   # package 87A M3, M7
+        self.moves.setChecked(bool(data.get("moves")))
+        self.own_step = _spin(sp.get("iterative_step", 0), -MANY, 0, special="")
+        self.first_free = QCheckBox(tr("special.form.first_free"))
+        self.first_free.setChecked(bool(sp.get("first_free")))
+        self.targets = QCheckBox(tr("special.form.targets"))
+        self.targets.setChecked(bool(sp.get("targets")))
+        self.per_hit, self.per_damage = _spin(sp.get("per_use_hit", 0)), _spin(sp.get("per_use_damage", 0))
+        self.max_damage = QCheckBox(tr("special.form.max_damage"))
+        self.max_damage.setChecked(bool(sp.get("max_damage")))
+        self.if_text = QLineEdit(str(sp.get("if_text", "")))
+        self.if_text.setPlaceholderText(tr("special.form.if_hint"))
+        self.if_hit, self.if_damage = _spin(sp.get("if_to_hit", 0), -MANY), _spin(sp.get("if_damage", 0), -MANY)
+        self.status_moves = QCheckBox(tr("special.form.ends_on_move"))
+        self.status_moves.setChecked(bool(own.get("ends_on_move")))
         self.at_start = QCheckBox(tr("special.form.at_start"))
         self.at_start.setChecked(bool(sp.get("at_start")))
         add(tr("special.form.roll"), self.roll)
@@ -169,6 +184,13 @@ class SpecialFields:
         add(tr("special.form.penalized"), self.penalized)
         add("", self.no_iterative)
         add("", self.no_advance)
+        add(tr("special.form.own_step"), self.own_step)
+        add("", self.first_free)
+        add("", self.targets)
+        add(tr("special.form.per_use"), _row(self.per_hit, self.per_damage))
+        add("", self.max_damage)
+        add(tr("special.form.if"), _row(self.if_text, self.if_hit, self.if_damage))
+        add("", self.moves)
         add(tr("special.form.extra"), _row(self.extra_strikes, self.extra_to_hit))
         add(tr("special.form.spirit"), self.spirit)
         add(tr("special.form.mana"), self.mana)
@@ -181,6 +203,7 @@ class SpecialFields:
         add(tr("special.form.status"), _row(self.status, self.status_name, self.status_rounds, self.status_attacks))
         add(tr("special.form.scope"), self.status_scope)
         add("", self.status_round)
+        add("", self.status_moves)
         add("", self.status_effects)
         add(tr("special.form.save"), _row(self.save, self.dc))
         add(tr("special.form.text_hit"), self.text_hit)
@@ -198,10 +221,12 @@ class SpecialFields:
                                          self.die_steps, self.crit_n, self.strikes, self.penalized, self.extra_strikes,
                                          self.extra_to_hit, self.spirit, self.mana, self.reactions, self.give_amount,
                                          self.give_balance, self.give_balance_max, self.status_rounds,
-                                         self.status_attacks)]
+                                         self.status_attacks, self.own_step, self.per_hit, self.per_damage,
+                                         self.if_hit, self.if_damage)]
         out += [w.toggled for w in (self.balance_all, self.pool_all, self.add_str, self.per_natural, self.no_iterative,
-                                    self.no_advance, self.stance_free, self.at_start, self.status_round)]
-        out += [w.textChanged for w in (self.dice, self.dc, self.text, self.text_hit, self.status_name)]
+                                    self.no_advance, self.stance_free, self.at_start, self.status_round, self.moves,
+                                    self.first_free, self.targets, self.max_damage, self.status_moves)]
+        out += [w.textChanged for w in (self.dice, self.dc, self.text, self.text_hit, self.status_name, self.if_text)]
         return out + list(a.toggled for a in self.kind_actions.values())
 
     def sync(self):
@@ -221,6 +246,7 @@ class SpecialFields:
                 w.setVisible(own)
             self.more.form.setRowVisible(self.status_scope, own and self.status_attacks.value() > 0)
             self.more.form.setRowVisible(self.status_round, own)
+            self.more.form.setRowVisible(self.status_moves, own)
             self.dc.setEnabled(bool(self.save.currentData()))
 
     def _status(self):
@@ -234,7 +260,7 @@ class SpecialFields:
             return {}
         rounds = self.status_rounds.value()
         out = {k: v for k, v in self.own_status.items()      # what the form does not show stays (package 85)
-               if k not in ("full_ticks", "attacks", "attack_scope", "this_round")}
+               if k not in ("full_ticks", "attacks", "attack_scope", "this_round", "ends_on_move")}
         ends = out.get("duration", "")
         out.update(id=sf.OWN_STATUS, name=name, effects=self.status_effects.value()["effects"],
                    duration="ticks" if rounds else ends if ends not in ("", "ticks") else "infinite")
@@ -246,6 +272,8 @@ class SpecialFields:
                 out["attack_scope"] = self.status_scope.currentData()
         if self.status_round.isChecked():
             out["this_round"] = True
+        if self.status_moves.isChecked():
+            out["ends_on_move"] = True
         return out
 
     def read(self):
@@ -268,9 +296,13 @@ class SpecialFields:
             "give_balance_max": self.give_balance_max.value(),
             "give_status": self._status(), "save_kind": self.save.currentData(),
             "save_dc": sf.codes(self.tr, self.dc.text()), "text_hit": self.text_hit.toPlainText().strip(),
-            "at_start": self.at_start.isChecked()}
+            "iterative_step": self.own_step.value(), "first_free": self.first_free.isChecked(),
+            "targets": self.targets.isChecked(), "per_use_hit": self.per_hit.value(),
+            "per_use_damage": self.per_damage.value(), "max_damage": self.max_damage.isChecked(),
+            "if_text": self.if_text.text().strip(), "if_to_hit": self.if_hit.value(),
+            "if_damage": self.if_damage.value(), "at_start": self.at_start.isChecked()}
         actions = self.actions.value()
-        return {"with": self.with_what.currentData(), "special": special, "to_hit": self.to_hit.value(),
+        return {"with": self.with_what.currentData(), "special": special, "moves": self.moves.isChecked(), "to_hit": self.to_hit.value(),
                 "damage": self.damage.value(), "cost_balance": self.balance.value(),
                 "cost_spirit": self.spirit.value(), "cost_reactions": self.reactions.value(),
                 "actions": None if actions == USUAL else actions, "description": self.text.toPlainText().strip()}

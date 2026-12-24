@@ -6,8 +6,10 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtWidgets import QDialog, QFrame, QLabel, QMenu, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 from wp.app import fight_text as ft
+from wp.app import strikes as st
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import roll_copy as rc
 from wp.ui.dialog_size import SizedDialog
 
 PLACE, KEY = "window_places", "fight_log"
@@ -55,6 +57,14 @@ class Row(QFrame):
         cp.kind(self.button, cp.PRIMARY)
         self.button.clicked.connect(lambda _=False: box.turn(self.lid, not data["cancelled"]))
         more.addWidget(self.button, 0, Qt.AlignLeft)
+        self.damage = None                     # package 87A M6a: the damage of this attack once more
+        moment = None if data["cancelled"] else st.of_line(tr, box.session, self.lid)
+        if moment is not None:
+            text = tr("strike.damage", text=st.button_text(tr, box.session, moment))
+            self.damage = cp.by_key(QPushButton(text), "damage")
+            self.damage.setToolTip(tr("strike.damage_tip"))
+            self.damage.clicked.connect(lambda _=False: rc.throw_damage(box.win, None, moment))
+            more.addWidget(self.damage, 0, Qt.AlignLeft)
         self.details.hide()
         lay.addWidget(self.details)
 

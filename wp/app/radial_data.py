@@ -7,7 +7,7 @@ from wp.app import quick_more as qm
 from wp.app import radial_ways as rw
 from wp.app import standard_rows as sdr
 from wp.settings import radial_menus as _menus
-from wp.settings.radial_menus import LATE_KEYS, LIST, PAGE_ITEMS, SHIPPED_IDS, SOURCES, TIMES  # noqa: F401
+from wp.settings.radial_menus import LATE_KEYS, LIST, PAGE_ITEMS, SHIPPED_IDS, SOURCES, TIMES, repeats  # noqa: F401
 
 
 def menus(session):

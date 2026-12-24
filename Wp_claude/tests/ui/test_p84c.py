@@ -15,7 +15,6 @@ import _p74_kit as kit  # noqa: E402
 from wp.app import create as cr  # noqa: E402
 from wp.app import radial_ways as rw  # noqa: E402
 from wp.model.character import Item  # noqa: E402
-from wp.ui import radial_ring  # noqa: E402
 from wp.ui.create_dialog import edit_dialog  # noqa: E402
 
 from test_p79ba import hero  # noqa: E402
@@ -80,11 +79,9 @@ def with_techniques(tag, count):
 
 
 def circle(w):
-    """(names of the cells of the knife, pages of its outer circle)."""
+    """(names of the kinds after the ordinary attack, pages of the wheel; package 87A: the kinds are its inner circle)."""
     m = open_wheel(w)
-    i = next(i for i, c in enumerate(m.circles[m.page]) if m.ways_of[i])
-    found = radial_ring.pages(m, i)
-    out = tuple(x.name for x in found[0]), len(found)
+    out = tuple(x.name for x in m.pages[0][1:]), len(m.pages)
     m.cancel()
     return out
 
@@ -95,11 +92,11 @@ def _():
     s, w = with_techniques("c-circle", 14)
     cells, pages = circle(w)
     aimed, aggressive = w.tr("way.aimed"), w.tr("way.aggressive")
-    one = pages == 1 and cells[-2:] == (aimed, aggressive)
+    one = pages == 1 and cells[:2] == (aimed, aggressive)
     s.dispatch("set_favorite", kind="maneuver", oid=next(m.mid for m in s.character.maneuvers if m.name == "M13"), on=True)
-    first = circle(w)[0][0]
+    first = circle(w)[0][2]
     assert w.session_settings("menu_outer_scroll", on=True).ok
-    return one, len(cells) <= geo_most(), first, circle(w)[1] > 1
+    return one, len(cells) < geo_most(), first, circle(w)[1] > 1
 
 
 def geo_most():

@@ -6,13 +6,16 @@ Roll20: "/r <formula> \\ <free text>"; "[[...]]" is a roll inside a line; "[labe
 "1d20cs>19" shows the die as a critical from 19 up. Two formats: "rolls" (a line a roll) and "labels" (one line, every
 part with its name). Negative numbers are "-2", never "+-2"; parts of 0 are left out."""
 import re
+from typing import NamedTuple
 
 from wp.app import number_tips as nt
 from wp.app.attack_words import line_label
+from wp.core import dice as dc
 from wp.rules_data import rules as rd
 
 ROLLS, LABELS = FORMATS = ("rolls", "labels")
 ATTACK, DAMAGE, LUCKY = PARTS = ("attack", "damage", "lucky")
+TWICE = 2                              # the x2 of an ability: a word of the macro, no number of a rule
 FORBIDDEN = re.compile(r"[\[\]{}|\\@%&#?]")        # Roll20 reads these signs: never inside a label or a name
 SPACES = re.compile(r"\s+")
 NL = "\n"
@@ -79,18 +82,76 @@ def hit_formula(row, lines=None):
     return head + (_term(row["to_hit"]) if lines is None else _labelled(row["to_hit"], lines))
 
 
-def damage_formula(tr, row, lines=None):
-    """The dice of the weapon, the flat bonus, then every extra part (package 73)."""
+class Mods(NamedTuple):
+    """What the switches make of a damage (package 87A M6a): the dice at their maximum, x2, the add-ons (dice, number,
+    type, name)."""
+    maxed: bool = False
+    double: bool = False
+    adds: tuple = ()
+
+
+PLAIN = Mods()
+
+
+def most(dice):
+    """The largest roll of "3d6+1" as text: "19"; what is no dice stays as it is."""
+    if not dc.valid(dice):
+        return dice
+    d = dc.parse(dice)
+    return str(d.count * d.size + d.bonus)
+
+
+def damage_formula(tr, row, lines=None, mods=PLAIN):
+    """The dice of the weapon, the flat bonus, then every extra part (package 73). First the maximum with all the bonuses,
+    then x2 in brackets: "(18+9)*2"."""
     named = lines is not None
-    terms = [_plus(row["dice"])]
+    die_of = most if mods.maxed or row.get("maxed") else (lambda dice: dice)
+    terms = [_plus(die_of(row["dice"]))]
     terms.append(_labelled(row["damage"], lines) if named else _term(row["damage"]))
-    for dice, flat, dtype, note, _source in row["parts"]:
+    adds = tuple((dice, flat, dtype, name, "") for dice, flat, dtype, name in mods.adds)
+    for dice, flat, dtype, note, _source in tuple(row["parts"]) + adds:
+        dice = die_of(dice)
         label = (type_word(tr, dtype) or note) if named else ""
         if dice:
             terms += [_plus(dice, label), _term(flat, label)]
         else:
             terms.append(_term(flat, label))
-    return _join(terms)
+    text = _join(terms)
+    return "(%s)*%d" % (text, TWICE) if mods.double else text
+
+
+def mods_words(tr, mods):
+    """" x2, maksimum": what is in the damage besides the attack itself ("" = nothing)."""
+    out = (" " + tr("strike.word.double")) if mods.double else ""
+    more = ([tr("strike.word.max")] if mods.maxed else []) + ["+" + clean(name) for _d, _f, _t, name in mods.adds if name]
+    return out + "".join(", " + x for x in more)
+
+
+def confirm_bonus(row):
+    """RULES/combat.md "Crit": +0 / +4 / +8 to the confirmation by the multiplier of the weapon."""
+    return int(row["crit_hint"] or 0)
+
+
+def confirm(tr, row, fmt=ROLLS):
+    """The confirmation of a crit: the numbers of the attack once more and the bonus of the weapon. Nothing is multiplied."""
+    formula = die() + _term(row["to_hit"]) + _term(confirm_bonus(row))
+    what = tr("strike.confirm", mult=row["crit_mult"], bonus="%+d" % confirm_bonus(row))
+    if fmt == LABELS:
+        return "%s: %s [[%s]]" % (clean(row["name"]), clean(what), formula)
+    return _roll(formula, clean(row["name"]), what)
+
+
+def damage(tr, row, mods=PLAIN, texts=(), fmt=ROLLS, instead=False):
+    """The damage of one hit as a throw of its own; texts = the words of the switches; instead = "in place of the last"."""
+    name, words = clean(row["name"]), mods_words(tr, mods)
+    said = "".join(" (%s)" % clean(x) for x in texts if x) + ((" - " + tr("strike.instead")) if instead else "")
+    if fmt == LABELS:
+        formula = damage_formula(tr, row, lines_of(tr, row["damage_lines"]), mods)
+        return "%s: %s%s [[%s]]%s" % (name, tr("roll.word.damage"), words, formula, said)
+    types = " + ".join(clean(type_word(tr, t)) for t in _types(dict(row, parts=tuple(row["parts"]) + tuple(
+        (d, f, t, n, "") for d, f, t, n in mods.adds))))
+    return _roll(damage_formula(tr, row, mods=mods), name,
+                 tr("roll.word.damage") + words + (", " + types if types else "") + said)
 
 
 def _roll(formula, name, what):
@@ -102,35 +163,37 @@ def lines_of(tr, rows):
     return [(line_label(tr, label), value) for label, value, _sources in rows]
 
 
-def _rolls(tr, row, parts):
+def _rolls(tr, row, parts, mods=PLAIN):
     name = clean(row["name"])
     out = []
     if ATTACK in parts:
         out.append(_roll(hit_formula(row), name, tr("roll.attack", crit=threat(row["crit_range"]), mult=row["crit_mult"])))
     if DAMAGE in parts:
         types = " + ".join(clean(type_word(tr, t)) for t in _types(row))
-        out.append(_roll(damage_formula(tr, row), name, tr("roll.damage_types", types=types) if types else tr("roll.damage")))
+        out.append(_roll(damage_formula(tr, row, mods=mods), name,
+                         (tr("roll.damage_types", types=types) if types else tr("roll.damage")) + mods_words(tr, mods)))
     if LUCKY in parts:
         out.append(_roll("%scs>%d" % (die(), row["lucky"]), name, tr("roll.lucky", value=row["lucky"])))
     return out
 
 
-def _labels(tr, row, parts):
+def _labels(tr, row, parts, mods=PLAIN):
     out = []
     if ATTACK in parts:
         out.append("%s [[%s]]" % (tr("roll.word.attack"), hit_formula(row, lines_of(tr, row["hit_lines"]))))
     if DAMAGE in parts:
-        out.append("%s [[%s]]" % (tr("roll.word.damage"), damage_formula(tr, row, lines_of(tr, row["damage_lines"]))))
+        out.append("%s%s [[%s]]" % (tr("roll.word.damage"), mods_words(tr, mods),
+                                    damage_formula(tr, row, lines_of(tr, row["damage_lines"]), mods)))
     if LUCKY in parts:
         out.append("%s [[%scs>%d]]" % (tr("roll.word.lucky"), die(), row["lucky"]))
     return ["%s: %s" % (clean(row["name"]), ", ".join(out))] if out else []
 
 
-def attack(tr, rows, fmt=ROLLS, parts=(ATTACK, DAMAGE)):
+def attack(tr, rows, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
     """rows: the attack rows of one press (two weapons = both hands in one text), each with "name" already in words."""
     if fmt == LABELS:
-        return "; ".join(x for row in rows for x in _labels(tr, row, parts))
-    return NL.join(x for row in rows for x in _rolls(tr, row, parts))
+        return "; ".join(x for row in rows for x in _labels(tr, row, parts, mods))
+    return NL.join(x for row in rows for x in _rolls(tr, row, parts, mods))
 
 
 def maneuver(tr, name, rows, fmt=ROLLS, parts=(ATTACK, DAMAGE)):
@@ -154,17 +217,17 @@ def check(tr, session, number, name, fmt=ROLLS):
     return "%s: [[%s%s]]" % (clean(name), die(), _labelled(total, parts))
 
 
-def _strike(tr, row, name, fmt, parts, with_damage, extra_hit=0):
+def _strike(tr, row, name, fmt, parts, with_damage, extra_hit=0, mods=PLAIN):
     """One strike of a special attack: the roll to hit and the damage; extra_hit = the own number of an extra strike."""
     shown = dict(row, name=name)
     if extra_hit:
         shown["to_hit"] = row["to_hit"] + extra_hit
         shown["hit_lines"] = tuple(row["hit_lines"]) + (("special_extra", extra_hit, ()),)
-    wanted = tuple(p for p in parts if p == ATTACK or p == DAMAGE and with_damage)
-    return attack(tr, [shown], fmt, wanted)
+    wanted = tuple(p for p in parts if p == ATTACK or p == DAMAGE and with_damage or p == LUCKY and row.get("with_lucky"))
+    return attack(tr, [shown], fmt, wanted, mods)
 
 
-def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE)):
+def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
     """The whole text of one press of a special attack or a maneuver (package 83 C2): the strikes, the extra strikes
     "if it hit", the save and the texts. row: a maneuver row with its names in words ("weapon_names" per entry);
     index = the entry (the weapon) pressed."""
@@ -179,21 +242,25 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE)):
         damage = row["damage_mode"] != "none"
         if row["roll"] == "none":
             if damage:
-                out.append(_roll(damage_formula(tr, entry), weapon, tr("roll.damage")))
+                out.append(_roll(damage_formula(tr, entry, mods=mods), weapon, tr("roll.damage")))
             continue
-        n = row["strikes"][i]
+        n = row["strikes"][i] * max(1, row.get("targets", 0))         # package 87A: so many targets, one press
         for k in range(n):
             label = "%s %d/%d" % (weapon, k + 1, n) if n > 1 else weapon
             if row["roll"] == "cmb":
                 _name, _hit, _damage, check = row["weapons"][i]
                 out.append(_roll(die() + _term(check), label, tr("roll.cmb")))
             else:
-                out.append(_strike(tr, entry, label, fmt, parts, damage))
-        for k in range(row["extra"]):
+                out.append(_strike(tr, entry, label, fmt, parts, damage, mods=mods))
+        for k in range(row["extra"] * max(1, row.get("targets", 0))):
             label = tr("special.roll.extra", name=weapon)
-            if row["extra"] > 1:
-                label = "%s %d/%d" % (label, k + 1, row["extra"])
-            out.append(_strike(tr, entry, label, fmt, parts, damage, row["extra_hit"]))
+            if row["extra"] * max(1, row.get("targets", 0)) > 1:
+                label = "%s %d/%d" % (label, k + 1, row["extra"] * max(1, row.get("targets", 0)))
+            out.append(_strike(tr, entry, label, fmt, parts, damage, row["extra_hit"], mods))
+    word, hit, more = row.get("if") or ("", 0, 0)
+    if word and (hit or more) and ATTACK in parts:       # package 87A: a condition the program cannot know, said only
+        out.append("%s: %s" % (name, " ".join([clean(word)] + ([tr("strike.if_hit", n="%+d" % hit)] if hit else [])
+                                              + ([tr("strike.if_damage", n="%+d" % more)] if more else []))))
     if row["save"]:
         out.append("%s: %s" % (name, clean(sr.save_text(tr, row))))
     if row["text"]:

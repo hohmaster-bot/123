@@ -4280,6 +4280,7 @@
   },
   {
    "id": "dimension_door",
+   "moves": true,
    "name": "Dimension Door",
    "module": "classic",
    "circle": 4,
@@ -16196,6 +16197,7 @@
   },
   {
    "id": "teleport_greater",
+   "moves": true,
    "name": "Teleport, Greater",
    "module": "classic",
    "circle": 7,
@@ -29078,6 +29080,7 @@
   },
   {
    "id": "interplanetary_teleport",
+   "moves": true,
    "name": "Interplanetary Teleport",
    "module": "classic",
    "circle": 9,
@@ -30795,6 +30798,7 @@
   },
   {
    "id": "shadow_step",
+   "moves": true,
    "name": "Shadow Step",
    "module": "classic",
    "circle": 4,
@@ -33490,6 +33494,7 @@
   },
   {
    "id": "bladed_dash",
+   "moves": true,
    "name": "Bladed Dash",
    "module": "classic",
    "circle": 2,
@@ -33513,6 +33518,7 @@
   },
   {
    "id": "bladed_dash_greater",
+   "moves": true,
    "name": "Bladed Dash, Greater",
    "module": "classic",
    "circle": 5,
@@ -67523,6 +67529,7 @@
   },
   {
    "id": "treacherous_teleport",
+   "moves": true,
    "name": "Treacherous Teleport",
    "module": "classic",
    "circle": 6,
@@ -81371,6 +81378,7 @@
   },
   {
    "id": "ether_step",
+   "moves": true,
    "name": "Ether Step",
    "module": "classic",
    "circle": 6,
@@ -82282,6 +82290,7 @@
   },
   {
    "id": "teleport",
+   "moves": true,
    "name": "Teleport",
    "module": "classic",
    "circle": 5,

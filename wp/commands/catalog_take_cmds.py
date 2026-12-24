@@ -87,7 +87,8 @@ def _feat(ch, entry, cost):
         raise CommandError("bad entry %s: %s" % (entry["id"], e), "bad_entry", values=(entry["id"],))
     feat = Feat(fid=t.fid, title=t.name, flags=t.flags, source=CATALOG + t.fid, cost=cost, effects=t.effects,
                 granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls, pools=t.pools,
-                natural_attacks=t.natural_attacks, metamagic=t.metamagic, usage=usage, actives=actives, text=t.desc)
+                natural_attacks=t.natural_attacks, metamagic=t.metamagic, usage=usage, actives=actives, text=t.desc,
+                moves=bool(entry.get("moves", False)))
     return replace(ch, feats=ch.feats + (feat,))
 
 
@@ -212,7 +213,7 @@ def _spell(ch, entry, cost):
     sp = Spell(ids.make_id(entry["name"], (s.spid for s in ch.spells)), entry["name"], _circle(entry),
                CATALOG + entry["id"], int(cost), classes=tuple(str(c) for c in entry.get("classes", ())),
                text=str(entry.get("description", "")), mana_cost=_mana(entry), damage=_damage(entry),
-               status_block=status_block(entry), use_cost=spend, usage=usage,
+               status_block=status_block(entry), use_cost=spend, usage=usage, moves=bool(entry.get("moves", False)),
                pools=itf.decode("pools", entry.get("pools") or ()),
                **{k: str(entry.get(k, "") or "") for k in SPELL_CARD})
     return replace(ch, spells=ch.spells + (sp,))

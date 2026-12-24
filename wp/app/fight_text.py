@@ -2,6 +2,7 @@
 "cancel" gives back: both are the difference of two characters. Most important first. `tr(key, **params)`."""
 from wp.app import journal_text
 from wp.commands import action_cmds, reaction_cmds
+from wp.commands.strike_cmds import DAMAGE
 from wp.core import effects as ef
 from wp.i18n import numbers as num
 from wp.model import derived_view as dv
@@ -12,7 +13,7 @@ POOLS = (("temp_hp", "temp_hp"), ("balance_current", "balance"), ("spirit_curren
 NUMBERS = (("ov", "ov"), ("overload", "overload"), ("trauma", "ot"), ("morale_scale", "pressure"),
            ("comfort_current", "comfort"), ("attention", "attention"), ("coins", "money"), ("food_count", "food"))
 SILENT = ("log", "log_seq", "combat_morale_peak", "start_strip", "start_used", "trigger_notes", "trigger_counter",
-          "injury_counter", "creature_counter", "xp_counter", "journal_notes")
+          "round_uses", "target_counts", "moves_last_round", "injury_counter", "creature_counter", "xp_counter", "journal_notes")
 
 
 def _delta(tr, out, key, old, new, **params):
@@ -88,8 +89,11 @@ def changes(tr, a, b):
         _things(tr, out, a, b)
         for field, key in NUMBERS:
             _delta(tr, out, key, getattr(a, field), getattr(b, field))
+        _delta(tr, out, "moves", a.moves_round, b.moves_round)
         if a.iterative_count != b.iterative_count:
             out.append(tr("fight.change.series", old=a.iterative_count, new=b.iterative_count))
+        if not out and a.round_uses.get(DAMAGE, 0) != b.round_uses.get(DAMAGE, 0):
+            out.append(tr("fight.change.damage"))         # package 87A: a throw of a damage changes nothing else
         if not out and any(getattr(a, f) != getattr(b, f) for f in a.__dataclass_fields__ if f not in SILENT):
             out.append(tr("fight.change.sheet"))
     return tuple(out)

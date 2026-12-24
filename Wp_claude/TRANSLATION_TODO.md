@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4104)
+## Лишние ключи (нигде не нужны) (4193)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -527,6 +527,7 @@
 - `class_tab.own.meta_pct`
 - `class_tab.own.mode`
 - `class_tab.own.more`
+- `class_tab.own.moves`
 - `class_tab.own.name`
 - `class_tab.own.number_formula`
 - `class_tab.own.number_name`
@@ -695,6 +696,7 @@
 - `create.stance.price`
 - `create.stance.title`
 - `create.stances`
+- `create.strike`
 - `create.take`
 - `create.title`
 - `create.type.ability`
@@ -713,6 +715,7 @@
 - `create.type.shield`
 - `create.type.skill`
 - `create.type.spell`
+- `create.type.strike`
 - `create.type.style`
 - `create.type.summon`
 - `create.type.thing`
@@ -1304,6 +1307,7 @@
 - `fight.change.charges`
 - `fight.change.comfort`
 - `fight.change.count`
+- `fight.change.damage`
 - `fight.change.fight_off`
 - `fight.change.fight_on`
 - `fight.change.food`
@@ -1313,6 +1317,7 @@
 - `fight.change.mana`
 - `fight.change.money`
 - `fight.change.morale`
+- `fight.change.moves`
 - `fight.change.ot`
 - `fight.change.ov`
 - `fight.change.overload`
@@ -1447,6 +1452,7 @@
 - `form.field.durable`
 - `form.field.duration`
 - `form.field.enchant`
+- `form.field.ends_on_move`
 - `form.field.entry`
 - `form.field.escape`
 - `form.field.escape_dc`
@@ -1472,6 +1478,7 @@
 - `form.field.injury_id`
 - `form.field.is_stance`
 - `form.field.item`
+- `form.field.iterative_limit`
 - `form.field.iterative_step`
 - `form.field.keen`
 - `form.field.keep_on_long_rest`
@@ -1488,6 +1495,7 @@
 - `form.field.max_dex`
 - `form.field.melee_source`
 - `form.field.metamagic`
+- `form.field.moves`
 - `form.field.n`
 - `form.field.name`
 - `form.field.natural_attacks`
@@ -1595,6 +1603,7 @@
 - `form.tip.keep_on_long_rest`
 - `form.tip.made`
 - `form.tip.max`
+- `form.tip.moves`
 - `form.tip.rounds`
 - `form.tip.start`
 - `form.tip.status`
@@ -1886,6 +1895,7 @@
 - `journal.cmd.make_language_native`
 - `journal.cmd.mark_created`
 - `journal.cmd.mark_start`
+- `journal.cmd.move`
 - `journal.cmd.move_counter`
 - `journal.cmd.move_hand_item`
 - `journal.cmd.move_item`
@@ -1969,6 +1979,7 @@
 - `journal.cmd.set_mastery_pick`
 - `journal.cmd.set_money`
 - `journal.cmd.set_morale`
+- `journal.cmd.set_moves`
 - `journal.cmd.set_negative_state`
 - `journal.cmd.set_own_class`
 - `journal.cmd.set_primary_attack`
@@ -2014,6 +2025,7 @@
 - `journal.cmd.take_damage`
 - `journal.cmd.take_hit`
 - `journal.cmd.take_org`
+- `journal.cmd.throw_damage`
 - `journal.cmd.tick`
 - `journal.cmd.tick_org_line`
 - `journal.cmd.tower_add`
@@ -2080,6 +2092,8 @@
 - `journal.field.manual_conditions`
 - `journal.field.mechanics`
 - `journal.field.morale_scale`
+- `journal.field.moves_last_round`
+- `journal.field.moves_round`
 - `journal.field.negative_state`
 - `journal.field.overload`
 - `journal.field.pain`
@@ -2091,6 +2105,7 @@
 - `journal.field.race_name`
 - `journal.field.reactions_current`
 - `journal.field.resources`
+- `journal.field.round_uses`
 - `journal.field.rules_settings`
 - `journal.field.save_base`
 - `journal.field.save_override`
@@ -2103,6 +2118,7 @@
 - `journal.field.spirit_bonuses`
 - `journal.field.spirit_current`
 - `journal.field.stories`
+- `journal.field.target_counts`
 - `journal.field.temp_hp`
 - `journal.field.temp_hp_spent`
 - `journal.field.templates`
@@ -2596,7 +2612,10 @@
 - `menus.outer_scroll`
 - `menus.preview`
 - `menus.rename`
+- `menus.repeat`
+- `menus.repeat_tip`
 - `menus.reset_ask`
+- `menus.size`
 - `menus.source`
 - `menus.source.attacks`
 - `menus.source.list`
@@ -2621,11 +2640,18 @@
 - `module_view.all`
 - `module_view.here`
 - `module_view.more`
+- `move.ask`
 - `move.burrow`
+- `move.button`
 - `move.climb`
+- `move.count`
+- `move.count_tip`
 - `move.fly`
 - `move.line`
+- `move.no_combat`
 - `move.swim`
+- `move.tip`
+- `moves.mark`
 - `negative_ask.dying`
 - `negative_ask.resting`
 - `negative_ask.text`
@@ -2797,6 +2823,8 @@
 - `quick.choose_title`
 - `quick.command.combat`
 - `quick.command.injuries`
+- `quick.command.last_crit`
+- `quick.command.last_damage`
 - `quick.command.redo`
 - `quick.command.restore_actions`
 - `quick.command.restore_reactions`
@@ -3000,6 +3028,9 @@
 - `roll.copy_mark`
 - `roll.damage`
 - `roll.damage_types`
+- `roll.damage_way`
+- `roll.damage_way.apart`
+- `roll.damage_way.together`
 - `roll.format`
 - `roll.format.labels`
 - `roll.format.rolls`
@@ -3298,14 +3329,20 @@
 - `special.form.dc_hint`
 - `special.form.dice_hint`
 - `special.form.die_steps`
+- `special.form.ends_on_move`
 - `special.form.extra`
+- `special.form.first_free`
 - `special.form.give_balance`
 - `special.form.give_balance_max`
 - `special.form.give_pool`
 - `special.form.group`
+- `special.form.if`
+- `special.form.if_hint`
 - `special.form.kinds`
 - `special.form.mana`
+- `special.form.max_damage`
 - `special.form.more`
+- `special.form.moves`
 - `special.form.name_needed`
 - `special.form.new`
 - `special.form.no_advance`
@@ -3314,8 +3351,10 @@
 - `special.form.no_type`
 - `special.form.none`
 - `special.form.own_status`
+- `special.form.own_step`
 - `special.form.penalized`
 - `special.form.per_natural`
+- `special.form.per_use`
 - `special.form.pool`
 - `special.form.reactions`
 - `special.form.roll`
@@ -3330,6 +3369,7 @@
 - `special.form.status`
 - `special.form.status_name`
 - `special.form.strikes`
+- `special.form.targets`
 - `special.form.text`
 - `special.form.text_hit`
 - `special.form.this_round`
@@ -3343,6 +3383,10 @@
 - `special.gives.balance_max`
 - `special.gives.pool`
 - `special.gives.status`
+- `special.pool.balance`
+- `special.pool.hp`
+- `special.pool.mana`
+- `special.pool.spirit`
 - `special.price.actions`
 - `special.price.balance`
 - `special.price.balance_all`
@@ -3605,6 +3649,51 @@
 - `std.maneuver.trip.text`
 - `std.tip`
 - `std.with_weapon`
+- `strike.charges`
+- `strike.confirm`
+- `strike.crit`
+- `strike.crit_tip`
+- `strike.damage`
+- `strike.damage_row_tip`
+- `strike.damage_tip`
+- `strike.form.action_back`
+- `strike.form.add`
+- `strike.form.condition`
+- `strike.form.cost_balance`
+- `strike.form.cost_mana`
+- `strike.form.cost_spirit`
+- `strike.form.double`
+- `strike.form.kind.any`
+- `strike.form.kind.melee`
+- `strike.form.kind.ranged`
+- `strike.form.kind.thrown`
+- `strike.form.kinds`
+- `strike.form.max`
+- `strike.form.morale`
+- `strike.form.text`
+- `strike.gives.action_back`
+- `strike.gives.morale`
+- `strike.hits`
+- `strike.hits_tip`
+- `strike.if_damage`
+- `strike.if_hit`
+- `strike.instead`
+- `strike.no_hits`
+- `strike.none`
+- `strike.price`
+- `strike.targets`
+- `strike.title`
+- `strike.wheel.again`
+- `strike.wheel.again_none`
+- `strike.wheel.boost_tip`
+- `strike.wheel.hit_tip`
+- `strike.wheel.hurt`
+- `strike.wheel.no_weapon`
+- `strike.why.charges`
+- `strike.why.condition`
+- `strike.why.short`
+- `strike.word.double`
+- `strike.word.max`
 - `tab.abilities`
 - `tab.base`
 - `tab.catalogs`

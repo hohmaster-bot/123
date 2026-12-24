@@ -114,6 +114,7 @@ STATUS_EXTRA = ("kind", "escape_dc", "aftermath", "aftermath_ask",    # package 
                 "source_kind",         # package 72: the source kind (class, basic, spell ...)
                 "attacks",             # package 83 D5: ends after so many attacks
     "attack_group", "this_round",   # package 84
+    "ends_on_move", "iterative_limit", "strike",   # package 87A
     "keep_on_long_rest")   # package 63 (Q444 changed): a round status that stays through the long rest
 
 

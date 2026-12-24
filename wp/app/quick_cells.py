@@ -363,6 +363,11 @@ def _status(session, tr, lang, cell):
     left, dim, why = _used(session, tr, STATUS, st)
     count = str(st.remaining) if st.active and st.duration == se.TICKS else left
     text = NL.join(sl.effect_lines(tr, session.character, ef.effects_of(st), st.name))
+    if st.strike:                          # package 87A M6c: a switch of the damage says what it does and why it does nothing
+        from wp.app import strikes
+        text = strikes.describe(tr, session.character, st)
+        idle = strikes.idle(tr, session, st)
+        return State(ef.shown_name(st), count, bool(idle), st.active, idle, text, _picture(session, STATUS, st.sid))
     return State(ef.shown_name(st), count, dim and not st.active, st.active, why if not st.active else "", text,
                  _picture(session, STATUS, st.sid))
 

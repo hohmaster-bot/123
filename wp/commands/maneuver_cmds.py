@@ -43,8 +43,9 @@ def _special(data):
         raise CommandError("unknown maneuver fields: %s (put future keys into extra)" % ", ".join(sorted(unknown)),
                            "unknown_maneuver_fields_put", values=", ".join(sorted(unknown)))
     out = dict(data)
-    if "only_kinds" in out:
-        out["only_kinds"] = tuple(out["only_kinds"])
+    for k in ("only_kinds", "first_free_kinds"):
+        if k in out:
+            out[k] = tuple(out[k])
     return Special(**out)
 
 

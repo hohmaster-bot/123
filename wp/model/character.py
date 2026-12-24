@@ -35,7 +35,7 @@ NAMED = "named:"                       # + item id: the node of a weapon trained
 
 ABILITIES = ("str", "dex", "con", "int", "wis", "cha")
 DICT_FIELDS = ("abilities", "slots", "resources", "save_base", "save_stats", "char_settings", "save_override",
-               "attack_sources")
+               "attack_sources", "round_uses", "target_counts")
 
 
 @dataclass(frozen=True)
@@ -245,6 +245,7 @@ class Spell:
     cost: int = 0
     upgrades: Tuple[SpellUpgrade, ...] = ()
     damage: Tuple[SpellDamage, ...] = ()   # damage components (package 25 F)
+    moves: bool = False                # package 87A M3: a press is a movement too
     cost_actions: int = 0              # > 0: what a cast spends instead of its casting time (package 83 B)
     actions: Optional[int] = None      # package 83 B2: the actions of a cast; None = usual, 0 = none
     classes: Tuple[str, ...] = ()      # package 42 P4: the classes of the catalog entry (text labels, no mechanics)
@@ -291,6 +292,7 @@ class Feat:
     usage: Optional[Usage] = None      # charges and cooldown (package 14 B)
     granted_maneuvers: Tuple[str, ...] = ()   # maneuver ids (used from package 12)
     is_stance: bool = False            # a stance: its effects apply only while it is the active stance (Q74)
+    moves: bool = False                # package 87A M3: a press of its button is a movement too
     cost_reactions: int = 0            # reactions the feat's use costs: a record (package 22 A2)
     brought: Tuple[str, ...] = ()      # package 40 (decision 2): what taking this ability added: "<collection>:<id>"
                                        # (statuses, pools, quirks, languages, feats) and "base_speed:<old feet>"
@@ -432,6 +434,10 @@ class Character:
     log_seq: int = 0                   # last journal order number (package 14 H)
     combat_round: int = 0              # 1 at start_combat, +1 per tick in combat, 0 out of combat
     iterative_count: int = 0           # attacks used in this round's series (package 16 C); tick / end_combat: 0
+    moves_round: int = 0               # package 87A M1: the movements of this round (model/movement.py); 0 out of combat
+    moves_last_round: int = 0          # and of the round before
+    round_uses: Dict[str, int] = field(default_factory=dict)      # technique id -> its presses in this round
+    target_counts: Dict[str, int] = field(default_factory=dict)   # technique id -> the last number of targets asked for
     start_strip: bool = False          # package 83 D3: the strip "a battle starts" is open (model/start_strip.py)
     start_used: Tuple[str, ...] = ()   # the pressed buttons of that strip
     class_id: str = ""                 # one class (package 25 B); "" = no class: BAB / saves typed by hand as before

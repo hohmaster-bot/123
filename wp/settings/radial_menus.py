@@ -6,7 +6,7 @@ field radial_menus of the classic layout profile and stays with the CHARACTER, l
 (wp/settings/designs.py OWN_FIELDS); without the field the shipped menus. The keys are in the one key table of the program:
 action "menu:<id>" (wp/settings/keys.py).
 
-Commands: menu_add, menu_rename, menu_source, menu_move, menu_items, menu_delete (its key goes too), menus_reset (the shipped
+Commands: menu_add, menu_rename, menu_source, menu_move, menu_items, menu_delete (its key goes too), menu_repeat (the middle holds what was pressed last), menus_reset (the shipped
 menus and their keys again), menus_add_shipped (only the missing shipped ones)."""
 import io
 import json
@@ -164,6 +164,18 @@ def menu_outer_back(app, key=""):
 @sc.settings_command
 def menu_outer_scroll(app, on=False):
     return _set_profile(app, **{SCROLL: bool(on)})
+
+
+def repeats(m):
+    """Package 87A: does the middle of this menu hold what was pressed last? The attacks: unless switched off."""
+    return bool(m.get("repeat", m["source"] == "attacks"))
+
+
+@sc.settings_command
+def menu_repeat(app, mid="", on=False):
+    rows = _now(app)
+    _find(rows, mid)["repeat"] = bool(on)
+    return _save(app, rows, id=mid)
 
 
 def missing(rows):

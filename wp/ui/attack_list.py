@@ -1,4 +1,5 @@
 """The attack list of the combat tab (package 58, P6: GP27, GP62; UI_WISHES "Classic screen v2" the attack list).
+Package 87A: the damage of a row is a button of its own; the last attack has its damage lit and the ticks under its row.
 
 One row per attack record (wp/app/attack_rows.py): the weapon button "<name> +N" (a click = use_attack: the quick
 weapon button of package 34 stays; the unarmed attack is "Bezoruzhnyj +N"), the damage ("uron 1d8+3"; extra dice of
@@ -16,10 +17,12 @@ from wp.app import icons as ic
 from wp.app import quick_more as qm
 from wp.app import special_rows as sr
 from wp.app import standard_rows as sdr
+from wp.app import strikes as st
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui import roll_copy as rc
+from wp.ui import strike_strip as strip
 from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.form_dialog import open_form
@@ -133,7 +136,7 @@ def special_numbers(tr, r, i):
     """"+2, 1d8+2 x2, if it hit: +1d20-3" of a special attack with its i-th weapon."""
     e = r["rows"][i]
     out = [signed(e["to_hit"])]
-    if r["damage_mode"] != "none":
+    if r["damage_mode"] != "none" and r["roll"] == "none":
         out.append(damage_text(tr, e))
     if r["strikes"][i] > 1:
         out.append(tr("attack.strikes", n=r["strikes"][i]))
@@ -182,10 +185,13 @@ class AttackList(QWidget):
         self._clear()
         self.rows = ar.rows(session) if session is not None else ()
         self.widgets = {}
+        self.moment = st.shown(tr, session) if session is not None else None      # package 87A: the last attack
+        self.strip_at = None
         specials = [r for r in self.rows if r["kind"] == "maneuver" and r["roll"] == "" and r["rows"]]
         folded = tuple(session.setting("special_folded")) if session is not None else ()
         placed = set()                     # package 83 C3: shown under its weapon, not again below
-        for r in self.rows:
+        main = ""                          # the attack an off hand belongs to
+        for n, r in enumerate(self.rows):
             if r["kind"] == "maneuver" and r["id"] in placed:
                 continue
             line = self._line()
@@ -202,6 +208,13 @@ class AttackList(QWidget):
                 fold.clicked.connect(lambda _=False, x=rid: self._fold(x))
                 line.addWidget(fold)
                 ws["fold"] = fold
+            if r["kind"] in ("attack", "off"):             # under both hands of two weapons
+                main = r["id"] if r["kind"] == "attack" else main
+                if not any(x["kind"] == "off" for x in self.rows[n + 1:n + 2]):
+                    self._strip(tr, "attack", main)
+            elif r["roll"] == "cmb" and r["rows"]:
+                self._strip(tr, "maneuver", r["id"])
+            if mine:
                 for m in mine:
                     key = ("maneuver", m["id"])
                     if m["id"] in placed:
@@ -209,9 +222,28 @@ class AttackList(QWidget):
                     placed.add(m["id"])
                     if not shut:
                         self.widgets[key] = self._special(tr, m, rid)
+                        self._strip(tr, "maneuver", m["id"], rid)
             line.addStretch(1)
+        if self.moment is not None and self.strip_at is None:      # its row is folded or not in the list any more
+            self._strip(tr, self.moment.kind, self.moment.oid, self.moment.record, titled=True)
         self._standard(tr, session)
         self._show_series(tr, session)
+
+    def _strip(self, tr, kind, oid, record="", titled=False):
+        """The ticks under the row of the last attack."""
+        if self.strip_at is None and st.is_row(self.moment, kind, oid, record):
+            self.strip_at = (kind, oid)
+            self.widgets[("strip", "")] = strip.fill(self._line(), tr, self.block.win, self.block.session, self.block.run,
+                                                     self.moment, titled)
+
+    def _damage(self, tr, r, kind, oid, record=""):
+        """The damage of a row: a press throws only it; of the last attack it says at once what will be thrown."""
+        lit = st.is_row(self.moment, kind, oid, record)
+        session = self.block.session
+        said = st.button_text(tr, session, self.moment) if lit else st.row_formula(tr, session, r, oid if kind == "maneuver" else "")
+        text = tr("strike.damage", text=said) if said else damage_text(tr, r)
+        win, run = self.block.win, self.block.run
+        return strip.damage_button(win, run, text, lambda: rc.row_damage(win, run, kind, oid, record), lit)
 
     def _standard(self, tr, session):
         """Package 83 E4: the ten maneuvers everybody has, under a folded heading after the player's own."""
@@ -271,6 +303,7 @@ class AttackList(QWidget):
         i = r["records"].index(rid)
         win, mid = self.block.win, r["id"]
         press = lambda: rc.copy_maneuver(win, mid, record=rid)
+        entry = r["rows"][i]
         why = sr.why_with(tr, r, rid)                   # package 84: this weapon may be below its level
         name = QPushButton(r["name"])
         name.setObjectName("small")
@@ -280,15 +313,19 @@ class AttackList(QWidget):
         cost = QLabel(cut(sr.price_text(tr, r)))     # package 84: short here, in full in the hover
         cost.setObjectName("muted")
         out = {"name": name, "copy": rc.button(win, press), "numbers": nums, "cost": cost}
+        if r["damage_mode"] != "none" and r["roll"] != "none":
+            out = {"name": name, "copy": out["copy"], "numbers": nums, "damage": self._damage(tr, entry, "maneuver", mid, rid),
+                   "cost": cost}
         out["copy"].setEnabled(not why)                 # beside the name: never alone on the next line
         if why:                            # grey with the reason in words, not by colour alone
             out["reason"] = QLabel(cut(why.replace(NL, ", ")))
             out["reason"].setObjectName("muted")
-        entry = r["rows"][i]
         tip = NL.join(x for x in (sr.price_text(tr, r), hit_tip(tr, entry), damage_tip(tr, entry), sr.save_text(tr, r),
                                   r["text"], r["text_hit"], why) if x)
         for key, w in out.items():
-            if key != "copy":
+            if key == "damage":
+                w.setToolTip(w.toolTip() + NL + damage_tip(tr, entry))
+            elif key != "copy":
                 w.setToolTip(tip)
         rc.context(win, name, (("roll.copy", press),
                                ("roll.copy_cmb", lambda: rc.copy_maneuver(win, mid, cmb=True, record=rid))))
@@ -340,8 +377,8 @@ class AttackList(QWidget):
         toks, side = ui_icons.tokens(self.block.win, session)
         b.setIcon(ui_icons.icon(ic.attack(session, r), toks, side))
         b.setIconSize(ui_icons.size(side))
-        dmg = QLabel(damage_text(tr, r))
-        dmg.setToolTip(damage_tip(tr, r))
+        dmg = QLabel(damage_text(tr, r)) if r["kind"] == "off" else self._damage(tr, r, "attack", r["id"])
+        dmg.setToolTip((dmg.toolTip() + NL if dmg.toolTip() else "") + damage_tip(tr, r))
         crit = QLabel(crit_text(tr, r))
         crit.setToolTip(tr("attack.tip.crit", range=r["crit_range"], mult=r["crit_mult"], lucky=r["lucky"],
                            hint=r["crit_hint"]))

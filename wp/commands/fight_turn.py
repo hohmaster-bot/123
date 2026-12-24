@@ -21,10 +21,10 @@ from wp.rules_data import rules as rd
 KEEP = ("log", "log_seq", "journal_notes", "injury_counter", "trigger_counter", "creature_counter",
         "xp_counter")                          # counters that never go down and the journal: as now
 PEAK = "combat_morale_peak"                    # a maximum, not a count: back only when it stands as the line left it
-ROUND_BOUND = ("actions_current", "reactions_current", "iterative_count")
+ROUND_BOUND = ("actions_current", "reactions_current", "iterative_count", "moves_round", "moves_last_round", "round_uses")
 KEYS = ("iid", "fid", "rid", "mid", "pid", "spid", "xid", "nid", "did", "qid", "stid", "kid", "jid", "tid", "sid",
         "cid", "lid", "name")
-FLOOR = ("temp_hp", "balance_current", "bp_current", "spirit_current", "iterative_count", "ov", "trauma", "overload")
+FLOOR = ("moves_round", "temp_hp", "balance_current", "bp_current", "spirit_current", "iterative_count", "ov", "trauma", "overload")
 CEILING = (("hp_current", dv.hp_max), ("balance_current", dv.balance_max), ("spirit_current", dv.spirit_max),
            ("bp_current", dv.bp_max))
 

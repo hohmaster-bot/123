@@ -16,6 +16,7 @@ from wp.model import damage_parts as dp
 from wp.model import derived_view as dv
 from wp.model import formulas as fx
 from wp.model import mastery as mst
+from wp.model import movement
 from wp.model import natural
 from wp.model import pool_view as pv
 from wp.model import records as rec
@@ -147,9 +148,29 @@ def step_die(die, steps, ch=None):
     return die
 
 
+def first_free(ch, m, record):
+    """Package 87A M7: this press is the first of the technique in the round and is no attack of the series."""
+    sp = of(m)
+    if not sp.first_free or movement.uses(ch, m.mid):
+        return False
+    if not sp.first_free_kinds:
+        return True
+    iid = record.item if record is not None else rec.UNARMED
+    return next((x.wkind for x in ch.items if x.iid == iid), iid) in sp.first_free_kinds
+
+
+def _stepped(m, record):
+    """The record with the step of the technique's own."""
+    own = of(m).iterative_step
+    return replace(record, iterative_step=own) if own and record is not None else record
+
+
 def penalty(ch, m, record):
     """The iterative penalty of this press: the same for every strike."""
     from wp.model import iterative as itv
+    if first_free(ch, m, record):
+        return 0
+    record = _stepped(m, record)
     if record is not None and m.required_group:
         record = replace(record, group=m.required_group)       # a technique is an attack of its own group
     return 0 if of(m).no_iterative else itv.penalty(ch, record)
@@ -168,7 +189,8 @@ def extras(ch, m):
 def view(ch, m, record, extra):
     """The AttackView of the record as this special attack makes it: `extra` = the number and effects of the record."""
     sp = of(m)
-    base = replace(ch, iterative_count=0) if sp.no_iterative else ch
+    base = replace(ch, iterative_count=0) if sp.no_iterative or first_free(ch, m, record) else ch
+    record = _stepped(m, record)
     base = counted.view(base, record.group)
     a = av.attack(base, record, extra)
     item = next((x for x in ch.items if x.iid == record.item), None)

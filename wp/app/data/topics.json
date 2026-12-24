@@ -1158,6 +1158,9 @@
   "unequip_slot": [
    "all"
   ],
+  "move": ["attacks", "combat", "resources", "maneuvers", "statuses", "defense", "sheet", "skills", "log"],
+  "set_moves": ["attacks", "combat", "resources", "maneuvers", "statuses", "defense", "sheet", "skills", "log"],
+  "throw_damage": ["attacks", "combat", "resources", "maneuvers", "statuses", "log"],
   "use_attack": [
    "attacks",
    "combat",

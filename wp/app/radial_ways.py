@@ -67,7 +67,7 @@ def _attack(session, tr, cell):
     if r is None:
         return ()
     ch, rid, out = session.character, r["id"], []
-    for m in _marked_first(session, qm.maneuvers(session)):
+    for m in marked_first(session, qm.maneuvers(session)):
         if m["roll"] != "" or rid not in m["records"] or sr.need_of(m, rid):     # below its level: the list has it
             continue
         hit = num.signed(m["rows"][m["records"].index(rid)]["to_hit"])
@@ -123,7 +123,7 @@ def _standard(session, tr, cell):
     return tuple(x for x in out if x is not None)
 
 
-def _marked_first(session, rows):
+def marked_first(session, rows):
     """The marked maneuvers in the player's order, then the others (package 84: the places of the outer circle)."""
     favorites = session.character.favorites
     marked = [f[len(qm.FAVORITE):] for f in favorites if f.startswith(qm.FAVORITE)]

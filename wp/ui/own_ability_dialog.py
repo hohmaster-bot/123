@@ -54,7 +54,7 @@ class OwnAbilityDialog(SizedDialog, QDialog):
         lay.addLayout(short)
         used = any(p.get(k) not in (None, "", 0, (), [], default) for k, default in (
             ("mode", "permanent"), ("effects", None), ("charges_max", None), ("resource_name", None),
-            ("at_start", False), ("cost", None), ("number_formula", None), ("metamagic_circles", None)))
+            ("at_start", False), ("moves", False), ("cost", None), ("number_formula", None), ("metamagic_circles", None)))
         self.more = Section(tr("class_tab.own.more"), used)
         lay.addWidget(self.more)
         lay.addStretch(1)
@@ -70,6 +70,8 @@ class OwnAbilityDialog(SizedDialog, QDialog):
         self.price_amount = _spin(p.get("price_amount", 1), 1)
         self.at_start = QCheckBox(tr("class_tab.own.at_start"))
         self.at_start.setChecked(bool(p.get("at_start")))
+        self.moves = QCheckBox(tr("class_tab.own.moves"))        # package 87A M3
+        self.moves.setChecked(bool(p.get("moves")))
         self.cost = _spin(p.get("cost", 0))
         self.number_name = QLineEdit(p.get("number_name", ""))
         self.number_formula = QLineEdit(p.get("number_formula", ""))
@@ -79,7 +81,7 @@ class OwnAbilityDialog(SizedDialog, QDialog):
         for key, w in (("mode", self.mode), ("effects", self.effects), ("charges", self.charges),
                        ("recharge", self.recharge), ("resource_name", self.resource_name),
                        ("resource_max", self.resource_max), ("resource_restore", self.resource_restore),
-                       ("price", self.price), ("price_amount", self.price_amount), ("", self.at_start),
+                       ("price", self.price), ("price_amount", self.price_amount), ("", self.at_start), ("", self.moves),
                        ("cost", self.cost), ("number_name", self.number_name),
                        ("number_formula", self.number_formula), ("meta_circles", self.meta_circles),
                        ("meta_effect", self.meta_effect), ("meta_pct", self.meta_pct)):
@@ -109,7 +111,7 @@ class OwnAbilityDialog(SizedDialog, QDialog):
                 "resource_name": self.resource_name.text().strip(), "resource_max": self.resource_max.text().strip(),
                 "resource_restore": self.resource_restore.currentData(),
                 "price": self.price.currentData() if self.mode.currentData() == "active" else "",
-                "price_amount": self.price_amount.value(), "at_start": self.at_start.isChecked(),
+                "price_amount": self.price_amount.value(), "at_start": self.at_start.isChecked(), "moves": self.moves.isChecked(),
                 "cost": self.cost.value(),
                 "number_name": self.number_name.text().strip(), "number_formula": self.number_formula.text().strip(),
                 "metamagic_circles": self.meta_circles.value(), "metamagic_effect": self.meta_effect.text().strip(),

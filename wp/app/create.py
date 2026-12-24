@@ -17,7 +17,7 @@ BOX_FIELDS = {"@orglines": "lines"}       # package 84: a box whose field has an
 MANEUVERS, STANCES = "@maneuvers", "@stances"       # "@lines" too (package 83 D1)
 SECTIONS = ("main", "effects", "use", "extra", "all")
 NOT_SEEDED = ("id", "sample", "name_en", "name_i18n", "source")     # of a pattern: the new entry is not it
-ANY_OF_KIND = ("ability", "feat", "buff", "debuff", "poison")     # every entry of the kind can be the pattern
+ANY_OF_KIND = ("ability", "feat", "buff", "debuff", "poison", "strike")     # every entry of the kind can be the pattern
 BY_KIND = {"race_abilities": "race_ability", "class_abilities": "class_ability", "classes": "class", "skills": "skill",
            "trainings": "training", "summon_templates": "summon", "weapons": "weapon", "spells": "spell",
            "organizations": "organization"}
@@ -41,6 +41,8 @@ def view_of(kind, entry):
     if kind == "feats":
         return "ability" if entry.get("use_cost") else "feat"
     if kind == "statuses":
+        if entry.get("strike"):                # package 87A: a switch of the damage
+            return "strike"
         if entry.get("per_tick_hp") or entry.get("per_tick_dice"):
             return "poison"
         return "debuff" if entry.get("kind") == "debuff" else "buff"

@@ -167,6 +167,8 @@ def cell(ctx, row, col):
         return cell_of(word(tr, "slot.", e.get("slot", "")))
     if col == "does":                  # items: made from the data; the others: their text
         said = does.of_entry(tr, ctx.ch, e, ctx.statuses()) if row.kind == "items" else does.plain(e)
+        if e.get("moves"):             # package 87A M3
+            said = tr("moves.mark") + (". " + said if said else "")
         return cell_of(said[:CELL], full=said)
     if col == "circle":
         return number(e.get("circle"))

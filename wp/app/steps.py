@@ -27,6 +27,7 @@ class FightLine:
     before: Any
     after: Any
     cancelled: bool = False
+    params: Any = None                 # package 87A: what the command was called with (the damage of an attack)
 
     @property
     def round(self):
@@ -40,6 +41,8 @@ class Steps:
     def _forget_steps(self):
         self._undo, self._redo = [], []     # [(state before, command, the combat log before)] newest last
         self._fight, self._fight_next = (), 1
+        self.plain_attack = None            # package 87A: the attack copied last out of combat (command, params, character)
+        self.strike_ticks = {}              # the crit and the strikes that missed, of one attack (app/strikes.py)
 
     def _push(self, before, command):
         """One undo step; the combat log as it is now goes with it."""
@@ -48,15 +51,16 @@ class Steps:
             self._undo = (self._undo + [(before, command, self._fight)])[-depth:]
             self._redo = []
 
-    def _record(self, before, command):
+    def _record(self, before, command, params=None):
         """The line of the step just made (self.character is the state after it)."""
         after = self.character
         if not before.in_combat:
             if after.in_combat:          # a new fight: the log starts empty
-                self._fight = ()
+                self._fight, self.plain_attack = (), None
             return
         entries = tuple(e for e in after.log if e.seq > before.log_seq)
-        self._fight += (FightLine(self._fight_next, command, entries, before, after),)
+        self._fight += (FightLine(self._fight_next, command, entries, before, after,
+                                 params=dict(params or {})),)
         self._fight_next += 1
 
     def map_steps(self, read):

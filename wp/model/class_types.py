@@ -153,5 +153,6 @@ class ClassActive:
     min_overload: str = ""             # package 54 (Q366): a formula ("2 * max_circle"); below it use_active WARNS
     ask: str = ""                      # package 55: the enemy-side number the player types (prompt id)
     ask_adds: str = ""                 # package 55: the number id the typed number is added to
+    moves: bool = False                # package 87A M3: a press is a movement too
     ask_formula: str = ""              # package 57 (Q400): the result as a formula of the typed number "asked"
                                        # ("1 + asked / 5": Khaos bitvy); "" = ask_adds + asked

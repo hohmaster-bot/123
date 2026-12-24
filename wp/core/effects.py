@@ -18,7 +18,7 @@ Pure functions, frozen data.
 """
 import math
 from dataclasses import dataclass, field, fields, replace
-from typing import Dict, Optional, Tuple, Union
+from typing import Any, Dict, Optional, Tuple, Union
 
 from wp.core import bonuses as bo
 from wp.core import dice as dc
@@ -152,6 +152,9 @@ class Status:
     attacks_used: int = 0              # the attacks counted since it was switched on
     attack_group: str = ""             # package 84: only attacks of this weapon group count ("" = any)
     this_round: bool = False           # package 84: goes at the next round
+    ends_on_move: bool = False         # package 87A M4: goes at a movement (model/movement.py)
+    iterative_limit: int = 0           # package 87A M7: the iterative penalty is at most this many (2 = -2); 0 = no limit
+    strike: Dict[str, Any] = field(default_factory=dict)   # package 87A M6: a switch of the damage (model/strike.py)
     lowers_balance_cap: bool = False   # DoT flag: its hits lower the balance cap in combat
     temp_hp_left: int = 0              # temp HP given by this status, lasting as long as the status
     active: bool = True
@@ -199,7 +202,7 @@ class Status:
     source_kind: str = ""              # package 72: the source kind of a catalog status (wp/model/status_kinds.py)
 
     def __post_init__(self):
-        freeze_fields(self, ("per_tick_restore",))     # read-only (package 16 A7)
+        freeze_fields(self, ("per_tick_restore", "strike"))     # read-only (package 16 A7)
 
 
 # ------------------------------------------------------------- reading

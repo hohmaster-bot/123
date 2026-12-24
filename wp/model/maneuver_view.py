@@ -22,6 +22,7 @@ from wp.model import attack_view as av
 from wp.model import derived_view as dv
 from wp.model import items as itm
 from wp.model import mastery as mst
+from wp.model import movement
 from wp.model import records as rec
 from wp.model import special as spc
 
@@ -91,6 +92,11 @@ def unarmed_possible(ch):
 def _extra(ch, m):
     ctx = dv.context(ch)
     out = [bo.Bonus(m.to_hit, bo.FLAT, bo.ATTACK, source=m.name), bo.Bonus(m.damage, bo.FLAT, bo.DAMAGE, source=m.name)]
+    sp = spc.of(m)
+    if sp.per_use_hit or sp.per_use_damage:            # package 87A M7: grows with every use in the round
+        n = movement.uses(ch, m.mid) + 1
+        out += [bo.Bonus(n * sp.per_use_hit, bo.FLAT, bo.ATTACK, source=m.name),
+                bo.Bonus(n * sp.per_use_damage, bo.FLAT, bo.DAMAGE, source=m.name)]
     return out + [e.as_bonus(m.name, ctx) for e in m.effects]
 
 

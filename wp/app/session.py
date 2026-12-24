@@ -371,7 +371,7 @@ class Session(Steps, Designs):
         before, self.character = self.character, result.state
         info = self._ask(before, dict(result.info))
         if command not in NON_UNDOABLE:
-            self._record(before, command)
+            self._record(before, command, params)
         return self._changed(topics, info)
 
     def _ask(self, before, info):              # the questions of a command, in its undo step

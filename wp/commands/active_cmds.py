@@ -18,6 +18,7 @@ from wp.commands import changes
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import effects as ef
 from wp.model import actives as ac
+from wp.model import movement
 from wp.model import stance_view as stv
 
 TAG = "tag:"
@@ -77,4 +78,8 @@ def use_active(ch, fid="", aid="", asked=None):
     new = ac.drop_marks(new)
     if a.add_status:
         new = REGISTRY["activate_status"](new, sid=a.add_status).state
+    if a.moves or f.moves:                     # package 87A M3; once, also when its status was switched on above
+        new = replace(new, moves_round=ch.moves_round)
+        new = movement.moved(new)
+        info["moved"] = 1
     return commit(new, "use_active", "%s %s" % (fid, aid), info)

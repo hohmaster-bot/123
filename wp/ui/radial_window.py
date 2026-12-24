@@ -29,8 +29,10 @@ from wp.ui import roll_copy as rc
 from wp.ui.quick_block import QuickBlock
 
 NL = "\n"
+AGAIN = 10                             # px at 100 %: round the circle of the repeat the middle still cancels
 MOVED = 4                              # px of the mouse before a direction counts (a menu moved off an edge lights nothing)
 PCT, WHITE = 100.0, 255
+SIZE = "radial_size"
 
 
 class WinHost:
@@ -92,18 +94,24 @@ def open_menu(win, mid, at=None):
         text = tr("radial.empty", name=rm.menu_name(tr, m))
         (mode.lite if mode.on else WinHost(win)).say(text)
         return None
-    menu = RadialMenu(win, m, items)
+    menu = make(win, m, items)
     menu.open_at(QCursor.pos() if at is None else at)
     return menu
+
+
+def make(win, m, items):
+    """The attacks have a wheel of their own (package 87A)."""
+    if m["source"] == "attacks":
+        from wp.ui.strike_wheel import StrikeWheel
+        return StrikeWheel(win, m, items)
+    return RadialMenu(win, m, items)
 
 
 def preview(win, m, width):
     """The picture of the circle of a menu as it would be now, at most `width` px (Settings > quick access)."""
     items = rm.items(win.session, win.tr, m, lite=True)
-    menu = RadialMenu(win, m, items)
-    half = geo.wheel(len(menu.circles[0]), menu.scale).half
-    menu.ways_of = tuple(rw.of(win.session, win.tr, c) for c in menu.circles[0])
-    far = half[0] + geo.BAND * menu.scale if any(menu.ways_of) else half[0]
+    menu = make(win, m, items)
+    far = menu.widest()
     menu.area = QRect(0, 0, int(2 * (far + PAD)), int(2 * (far + PAD)))
     menu.resize(menu.area.size())
     menu.start = QPointF(menu.area.center())
@@ -132,9 +140,30 @@ class RadialMenu(Shown, QWidget):
         self.ringed = False
         theme, mode = win.theme(), self.mode
         self.scale = mode.lite.scale if mode.on else float(win.session.setting("ui_scale"))
+        self.scale *= int(win.session.setting(SIZE)) / PCT           # package 87A: "Size of the wheel"
+        self.again = self._repeated(items) if rm.repeats(m) else None
+        self.on_again = False
         self.colors = look.tokens(win, theme, scale=self.scale)
         opacity = (mode.on and mode.lite.profile().get("opacity")) or theme["overlay_opacity"]
         self.alpha = int(WHITE * float(opacity) / PCT)
+
+    # ------------------------------------------------------------ the repeat in the middle (package 87A)
+    def _repeated(self, items):
+        """(cell, way or None) pressed last on this menu while it is still there."""
+        got = getattr(self.win, "radial_last", {}).get(self.menu_record["id"])
+        return got if got and any((c["kind"], c["id"]) == (got[0]["kind"], got[0]["id"]) for c in items) else None
+
+    def _remember(self, cell, way=None):
+        self.win.radial_last = dict(getattr(self.win, "radial_last", {}), **{self.menu_record["id"]: (cell, way)})
+
+    def again_radius(self):
+        return self.ring.inner - AGAIN * self.scale
+
+    def widest(self):
+        """The radius of the wheel as it opens (the picture in the settings)."""
+        half = geo.wheel(len(self.circles[0]), self.scale).half[0]
+        ways = any(rw.of(self.win.session, self.win.tr, c) for c in self.circles[0])
+        return half + geo.BAND * self.scale if ways else half
 
     # ------------------------------------------------------------ open and close
     def open_at(self, at):
@@ -238,6 +267,7 @@ class RadialMenu(Shown, QWidget):
         self._close()
         if way.dim:
             return press.host.say("%s: %s" % (way.name, way.why))
+        self._remember(cell, way)
         near = NearCursor(at)
         QApplication.instance().installEventFilter(near)
         try:
@@ -247,7 +277,10 @@ class RadialMenu(Shown, QWidget):
 
     def choose(self, i):
         """The same press as a click on a cell of the quick panel; the menu is gone first."""
-        cell = self.circles[self.page][i]
+        return self.press_cell(self.circles[self.page][i])
+
+    def press_cell(self, cell):
+        self._remember(cell)
         win, at = self.win, self.mapToGlobal(self.centre.toPoint())
         self.holder.done(self)
         self._close()
@@ -257,6 +290,17 @@ class RadialMenu(Shown, QWidget):
             return quick_run.press(Press(self, cell), 0, cell)
         finally:
             QApplication.instance().removeEventFilter(near)
+
+    def repeat(self):
+        """A click on the middle: what was pressed last on this menu."""
+        cell, way = self.again
+        if way is None:
+            return self.press_cell(cell)
+        now = next((w for w in rw.of(self.win.session, self.win.tr, cell) if w.do == way.do), way)
+        press = Press(self, cell)
+        self.holder.done(self)
+        self._close()
+        return press.host.say("%s: %s" % (now.name, now.why)) if now.dim else ring_ui.press(self.win, press.host.run, now)
 
     def cell_menu(self, i, k):
         """The right button on a cell of an attack: the cell itself, the copy and the free attack of its weapon."""
@@ -313,6 +357,10 @@ class RadialMenu(Shown, QWidget):
             return None
         self.moved = True
         dx, dy = pos.x() - self.centre.x(), pos.y() - self.centre.y()
+        over = self.again is not None and math.hypot(dx, dy) <= self.again_radius()
+        if over != self.on_again:
+            self.on_again = over
+            self.update()
         if self.ringed:
             self.held, got, way = geo.move(dx, dy, self.ring, self.held, self.cells_of)
         else:
@@ -341,6 +389,8 @@ class RadialMenu(Shown, QWidget):
             return self.cancel_by_user()
         self.moved = True
         self.point(pos)
+        if self.on_again:
+            return self.repeat()
         if self.lit_index is None:
             return self.cancel_by_user()
         if self.lit_way is None:

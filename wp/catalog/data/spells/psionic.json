@@ -1756,7 +1756,7 @@
    "components": ""
   },
   {
-   "id": "psi_dimension_door_psionic",
+   "id": "psi_dimension_door_psionic", "moves": true,
    "name": "Dimension Door, Psionic",
    "module": "psionics",
    "school": "Psychoportation (Teleportation)",
@@ -1781,7 +1781,7 @@
    "components": ""
   },
   {
-   "id": "psi_dimension_slide",
+   "id": "psi_dimension_slide", "moves": true,
    "name": "Dimension Slide",
    "module": "psionics",
    "school": "Psychoportation (Teleportation)",
@@ -1803,7 +1803,7 @@
    "components": ""
   },
   {
-   "id": "psi_dimension_swap",
+   "id": "psi_dimension_swap", "moves": true,
    "name": "Dimension Swap",
    "module": "psionics",
    "school": "Psychoportation (Teleportation)",
@@ -6200,7 +6200,7 @@
    "components": ""
   },
   {
-   "id": "psi_teleport_psionic",
+   "id": "psi_teleport_psionic", "moves": true,
    "name": "Teleport, Psionic",
    "module": "psionics",
    "school": "Psychoportation (Teleportation)",
@@ -6224,7 +6224,7 @@
    "components": ""
   },
   {
-   "id": "psi_teleport_psionic_greater",
+   "id": "psi_teleport_psionic_greater", "moves": true,
    "name": "Teleport, Psionic Greater",
    "module": "psionics",
    "school": "Psychoportation (Teleportation)",

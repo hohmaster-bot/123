@@ -3,6 +3,7 @@ spend_charge, set_charges, restore_charges for owner kinds item / status / feat 
 from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
+from wp.model import movement
 from wp.model import usage as us
 
 
@@ -30,8 +31,11 @@ def spend_charge(ch, owner_kind="item", owner_id="", n=1):
     if cur - n < 0:
         raise CommandError("not enough charges: have %d, spend %d" % (cur, n), "not_enough_charges_have", values=(cur, n))
     owner = us.with_values(owner_kind, owner, current=cur - n, cool=rounds if rounds > 0 else None)
-    return commit(us.put(ch, owner_kind, owner, owner_id), "spend_charge", "%s %s -%d" % (owner_kind, owner_id, n),
-                  {"left": cur - n, "cooldown": rounds})
+    info = {"left": cur - n, "cooldown": rounds}
+    new = us.put(ch, owner_kind, owner, owner_id)
+    if owner_kind == "feat":                   # package 87A M3: the button of an ability with charges
+        new = movement.pressed(new, owner, info)
+    return commit(new, "spend_charge", "%s %s -%d" % (owner_kind, owner_id, n), info)
 
 
 @command

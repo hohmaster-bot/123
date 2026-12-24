@@ -17,7 +17,7 @@ class AttacksLite(OnPlate, CombatBlock):
 
     def _show(self):
         super()._show()
-        for w in list(self.buttons.values()) + [self.round, self.pressure, self.defense_row] + [
+        for w in list(self.buttons.values()) + [self.round, self.pressure, self.defense_row, self.moves] + [
                 g for gs in self.groups.values() for g in gs]:
             w.hide()
 

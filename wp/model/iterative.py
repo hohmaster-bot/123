@@ -38,10 +38,15 @@ def choices(ch):
     return tuple(factor(n, ch) * step(ch) for n in range(len(rd.const("attack.iterative_factors", ch))))
 
 
+def limits(ch):
+    """Package 87A M7: "at most -2" of the statuses that are on ([] = no limit)."""
+    return [-s.iterative_limit for s in ch.statuses if s.iterative_limit > 0 and ef.is_effective(s)]
+
+
 def penalty(ch, record=None, count=None):
     """Penalty of the NEXT attack with this record (0 for the first attack of the series)."""
     ch = counted.view(ch, record.group if record is not None else None)      # package 84
     if ef.ignores_iterative(ch.statuses) or blk.no_iterative(ch):
         return 0
     n = ch.iterative_count if count is None else int(count)
-    return factor(n, ch) * step(ch, record)
+    return max([factor(n, ch) * step(ch, record)] + limits(ch))

@@ -4,7 +4,7 @@ list (the chooser of the quick panel; order; remove) and a picture of its circle
 (wp/settings/radial_menus.py); nothing here touches the character."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QFormLayout, QGridLayout, QHBoxLayout, QLabel, QListWidget,
-                               QListWidgetItem, QPushButton, QVBoxLayout, QWidget)
+                               QListWidgetItem, QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
 from wp.app import key_table as kt
 from wp.app import quick_cells as qc
@@ -17,6 +17,7 @@ from wp.ui.key_edit import COLUMNS, KeyRow
 from wp.ui.keys_box import fill
 from wp.ui.quick_chooser import QuickChooser
 
+SIZES = (70, 150)                      # % of the wheels (settings_schema.json radial_size)
 LIST_ROWS = 6                          # rows a list shows before it scrolls
 PREVIEW = 960                          # px at 100 %: the widest picture of the circle (more is scaled down)
 MENU_BUTTONS = ("add", "rename", "delete", "up", "down", "add_shipped", "reset")
@@ -54,6 +55,17 @@ class RadialBox(QWidget):
         self.items.currentRowChanged.connect(lambda _i: self._enable())
         lay.addWidget(self.items)
         self._bar(lay, ITEM_BUTTONS)
+        self.repeat_box = QCheckBox()                  # package 87A M6b
+        self.repeat_box.toggled.connect(lambda on: self.run("menu_repeat", mid=self.mid, on=on))
+        lay.addWidget(self.repeat_box)
+        self.size_name, self.size = QLabel(), QSpinBox()
+        self.size.setRange(*SIZES)
+        self.size.setSingleStep(10)
+        self.size.setSuffix(" %")
+        self.size.valueChanged.connect(lambda n: self.run("settings_set", key=radial_window.SIZE, value=n))
+        sizes = QFormLayout()
+        sizes.addRow(self.size_name, self.size)
+        lay.addLayout(sizes)
         self.scroll_box = QCheckBox()                  # package 84: the outer circle
         self.scroll_box.toggled.connect(lambda on: self.run("menu_outer_scroll", on=on))
         lay.addWidget(self.scroll_box)
@@ -221,13 +233,15 @@ class RadialBox(QWidget):
                 self.mid = self.rows[0]["id"] if self.rows else ""
             self.note.setText(tr("menus.hint"))
             self.title.setText(tr("menus.title"))
+            self.size_name.setText(tr("menus.size"))
+            self.size.setValue(int(s.setting(radial_window.SIZE)))
             for key, b in self.buttons.items():
                 b.setText(tr("menus.button." + key))
             names = [self._line(m) for m in self.rows]
             ids = [m["id"] for m in self.rows]
             self._fill(self.menus, names, ids.index(self.mid) if self.mid in ids else -1)
             m = self.chosen()
-            for w in (self.source_name, self.source, self.items_title, self.items, self.preview_title, self.preview):
+            for w in (self.repeat_box, self.source_name, self.source, self.items_title, self.items, self.preview_title, self.preview):
                 w.setVisible(m is not None)
             if m is None:
                 self.source_note.setText(tr("menus.none"))
@@ -237,6 +251,9 @@ class RadialBox(QWidget):
             for i in range(self.source.count()):
                 self.source.setItemText(i, tr("menus.source." + self.source.itemData(i)))
             self.source.setCurrentIndex(rm.SOURCES.index(m["source"]) if m["source"] in rm.SOURCES else -1)
+            self.repeat_box.setText(tr("menus.repeat"))
+            self.repeat_box.setToolTip(tr("menus.repeat_tip"))
+            self.repeat_box.setChecked(rm.repeats(m))
             self._outer(tr, s)
             self.items_title.setText(tr("menus.items"))
             self._show_items(m)

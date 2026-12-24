@@ -16,6 +16,7 @@ from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import QDialog, QLineEdit  # noqa: E402
 
 from wp.app import radial_data as rm  # noqa: E402
+from wp.app import strike_wheel as sw  # noqa: E402
 from wp.ui import hold_keys, radial_window  # noqa: E402
 from wp.ui import overlay_win as ow  # noqa: E402
 
@@ -237,8 +238,12 @@ def _():
     before = s.character
     for mid in ("pages", "attacks", "actions"):
         menu = radial_window.open_menu(w, mid)
-        for i in range(len(menu.circles[0])):
-            aim(menu, i)
+        for i in range(len(menu.kinds) if mid == "attacks" else len(menu.circles[0])):
+            if mid == "attacks":           # package 87A: its own circles
+                menu.moved = True
+                menu.point(menu.centre + QPointF(*sw.polar(menu.disc.kinds - 2, i * menu.disc.step)))
+            else:
+                aim(menu, i)
             menu.detail()
         menu.cancel()
         settle()
@@ -250,15 +255,19 @@ def _():
 def _():
     s, w, m, keys, clock = rig("centre")
     menu = radial_window.open_menu(w, "attacks")
-    aim(menu, 0)
+    menu.moved = True
+    span = sw.row(menu.disc, 0, len(menu.kinds[0].weapons))[0]                 # package 87A: the wheel of the attacks
+    x, y, wide, _high = sw.box(menu.disc, span)
+    menu.point(menu.centre + QPointF(x + wide / 2, y + 2))
     title, text = menu.detail()
     beside = menu.side()
     w.blocks["combat"].refresh(s)
-    row = next(r for r in w.blocks["combat"].attack_list.rows if r["id"] == menu.circles[0][0]["id"])
+    row = next(r for r in w.blocks["combat"].attack_list.rows if r["id"] == menu.kinds[0].weapons[0].rid)
     widgets = w.blocks["combat"].attack_list.widgets[("attack", row["id"])]
     menu.cancel()
-    wheel = menu._circle(menu.ring.outer)
-    return widgets["button"].toolTip() in text and widgets["damage"].toolTip() in text and not beside.intersects(wheel)
+    wheel = menu._circle(menu.far())
+    damage = widgets["damage"].toolTip().split("\n", 1)[1]              # its first line says what a press does
+    return widgets["button"].toolTip() in text and damage in text and not beside.intersects(wheel)
 
 
 @S.case("wheel", "13 items = two circles; the wheel turns them", (2, 12, 1, 0))

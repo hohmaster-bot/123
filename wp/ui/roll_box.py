@@ -4,11 +4,15 @@ the browser, "Open Roll20", three steps in words and "Check"."""
 from PySide6.QtWidgets import QCheckBox, QComboBox, QFormLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import roll_text as rt
+from wp.app import strikes as st
 from wp.ui import roll20_ui as r20
 from wp.ui.flow_layout import FlowLayout
 
 TICKS = tuple("roll_" + p for p in rt.PARTS)
-CHECKS = ("roll_button_copies",) + TICKS
+APART = "roll_lucky_apart"                 # the lucky attack when the damage has its own button
+CHECKS = ("roll_button_copies",) + TICKS + (APART,)
+WORDS = {"roll_button_copies": "roll.button_copies", APART: "roll.tick.lucky"}
+BY_WAY = {"roll_lucky": False, "roll_damage": False, APART: True}          # shown when the damage is apart / together
 LEAST_LETTERS = 24                          # of the closed list of the browsers (UI)
 
 
@@ -38,6 +42,11 @@ class RollBox(QWidget):
             self.format.addItem(f, f)
         self.format.activated.connect(lambda i: self.set("roll_format", self.format.itemData(i)))
         more.addRow(self.format_name, self.format)
+        self.way_name, self.way = QLabel(), QComboBox()          # package 87A M6a
+        for w in (st.APART, st.TOGETHER):
+            self.way.addItem(w, w)
+        self.way.activated.connect(lambda i: self.set(st.SETTING, self.way.itemData(i)))
+        more.addRow(self.way_name, self.way)
         self.checks = {}
         for key in CHECKS:
             box = self.checks[key] = QCheckBox()
@@ -104,7 +113,10 @@ class RollBox(QWidget):
         for i in range(self.format.count()):
             self.format.setItemText(i, tr("roll.format." + self.format.itemData(i)))
         for key, box in self.checks.items():
-            box.setText(tr("roll.button_copies" if key == "roll_button_copies" else "roll.tick." + key.split("_")[1]))
+            box.setText(tr(WORDS.get(key) or "roll.tick." + key.split("_")[1]))
+        self.way_name.setText(tr("roll.damage_way"))
+        for i in range(self.way.count()):
+            self.way.setItemText(i, tr("roll.damage_way." + self.way.itemData(i)))
 
     def _show_roll20(self, session):
         thrower = getattr(self.win, "roll20", None)
@@ -132,5 +144,7 @@ class RollBox(QWidget):
             self.format.setCurrentIndex(max(0, self.format.findData(session.setting("roll_format"))))
             for key, box in self.checks.items():
                 box.setChecked(bool(session.setting(key)))
+                box.setVisible(BY_WAY.get(key, st.apart(session)) == st.apart(session))
+            self.way.setCurrentIndex(max(0, self.way.findData(session.setting(st.SETTING))))
         finally:
             self._busy = False

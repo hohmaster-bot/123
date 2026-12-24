@@ -90,7 +90,7 @@ def attack_row(ch, a):
     kind = akd.kind(record, item) if record is not None else akd.MELEE
     giver = natural.find(ch, a.weapon)
     return {"kind": "attack", "id": a.record, "weapon": a.weapon, "name": _name(ch, a.weapon), "type": kind,
-            "group": a.group, "unqualified": bool(av.qualification(ch, record, item)) if record is not None else False,
+            "group": a.group, "wkind": item.wkind if item is not None else a.weapon, "unqualified": bool(av.qualification(ch, record, item)) if record is not None else False,
             "way": _way(ch, item, a.group), "available": bool(a.available), "missing": tuple(_name(ch, m) or m for m in a.missing),
             "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a),
             "types": tuple(a.types),           # package 73: the types of the own dice and the parts of every source
@@ -125,7 +125,8 @@ def maneuver_row(ch, m):
             "counts": record is not None and mv.counts_attack(record),     # package 80: copying it is an attack
             "reasons": tuple(m.reasons), "cost": tuple(m.cost),
             "weapons": tuple((_name(ch, w.item), int(w.to_hit), int(w.damage), int(w.cmb)) for w in m.weapons),
-            "rows": tuple(attack_row(ch, w.view) for w in m.weapons if w.view is not None)}    # the copied roll
+            "rows": tuple(dict(attack_row(ch, w.view), maxed=spc.of(record).max_damage) for w in m.weapons
+                          if w.view is not None)}    # the copied roll
 
 
 def series(session):
@@ -137,9 +138,9 @@ def series(session):
     return values, min(ch.iterative_count, len(values) - 1)
 
 
-def free_row(session, rid):
+def free_row(session, rid, ch=None):
     """The row of one attack as a free attack makes it (package 79b F): no iterative penalty, one weapon."""
-    ch = session.character
+    ch = session.character if ch is None else ch
     from wp.rules_data import rules as rd
     attacks = tuple(replace(r, twf=False) if r.rid == rid else r for r in ch.attacks)
     with rd.using(ch):
@@ -147,9 +148,10 @@ def free_row(session, rid):
                      if r["kind"] == "attack" and r["id"] == rid), None)
 
 
-def rows(session):
-    """The attack rows then the maneuver rows of the open character (read with its rule constants, GOTCHAS)."""
-    ch = session.character
+def rows(session, ch=None):
+    """The attack rows then the maneuver rows of the open character (read with its rule constants, GOTCHAS); ch = another
+    state of it (package 87A: the moment of an attack)."""
+    ch = session.character if ch is None else ch
     if ch is None:
         return ()
     from wp.rules_data import rules as rd

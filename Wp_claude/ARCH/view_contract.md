@@ -55,6 +55,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `follow_groups(entries=())`
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
+  - `move()`
   - `pay_hp_cost(amount=0)`
   - `remove_attack(rid='')` reasons: no_attack_record
   - `remove_mastery(wid='')`
@@ -69,6 +70,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_main_hand(rid='', side='')` reasons: no_attack_record
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
+  - `set_moves(n=0)` reasons: no_combat_active, out_of_range
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
@@ -80,8 +82,9 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
+  - `throw_damage(name='', sids=())` reasons: no_status_id
   - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
-  - `use_maneuver(mid='', record='')`
+  - `use_maneuver(mid='', record='', targets=None)` reasons: out_of_range
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
 
 ## catalogs
@@ -164,6 +167,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `damage_to_balance(amount=0)`
   - `follow_groups(entries=())`
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
+  - `move()`
   - `pay_hp_cost(amount=0)`
   - `remove_mastery(wid='')`
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
@@ -176,6 +180,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
+  - `set_moves(n=0)` reasons: no_combat_active, out_of_range
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
@@ -183,8 +188,9 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
   - `spend_reaction(n=1)`
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
+  - `throw_damage(name='', sids=())` reasons: no_status_id
   - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
-  - `use_maneuver(mid='', record='')`
+  - `use_maneuver(mid='', record='', targets=None)` reasons: out_of_range
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
 
 ## defense
@@ -274,6 +280,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `follow_groups(entries=())`
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
+  - `move()`
   - `pay_hp_cost(amount=0)`
   - `remove_mastery(wid='')`
   - `remove_pool(pid='')` reasons: pool_from_source
@@ -286,6 +293,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_item_masterwork(iid='', value=True)`
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
+  - `set_moves(n=0)` reasons: no_combat_active, out_of_range
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
@@ -525,6 +533,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `journal_note(text='')` reasons: note_needs_text
   - `learn_spell(name='', circle=1, discount=None, source='training')` reasons: circle_must_0_9, spell_needs_name
   - `make_language_native(lid='', source='training')` reasons: already_native, no_language
+  - `move()`
   - `move_counter(cid='', by=0)`
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
@@ -575,6 +584,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_main_hand(rid='', side='')` reasons: no_attack_record
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
+  - `set_moves(n=0)` reasons: no_combat_active, out_of_range
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
   - `set_spell_damage(spid='', damage=())` reasons: not_found
@@ -603,6 +613,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `summon_from_template(entry=None)` reasons: no_entry_given
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
+  - `throw_damage(name='', sids=())` reasons: no_status_id
   - `tower_add(record=None, force=False)` reasons: no_record, tower_no_slots
   - `tower_knowledge(iid='', skills=())` reasons: tower_knowledge_count
   - `tower_pour(iid='', mana=0)` reasons: no_mana_pour
@@ -611,7 +622,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `tower_switch(on=True, name='tower')`
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
-  - `use_maneuver(mid='', record='')`
+  - `use_maneuver(mid='', record='', targets=None)` reasons: out_of_range
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
 
 ## maneuvers
@@ -672,6 +683,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `learn_spell(name='', circle=1, discount=None, source='training')` reasons: circle_must_0_9, spell_needs_name
   - `make_language_native(lid='', source='training')` reasons: already_native, no_language
+  - `move()`
   - `move_counter(cid='', by=0)`
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
@@ -704,6 +716,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
+  - `set_moves(n=0)` reasons: no_combat_active, out_of_range
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
   - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
@@ -723,9 +736,10 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_reroll(ref='')` reasons: no_reroll_left
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
+  - `throw_damage(name='', sids=())` reasons: no_status_id
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
-  - `use_maneuver(mid='', record='')`
+  - `use_maneuver(mid='', record='', targets=None)` reasons: out_of_range
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
 
 ## notebook
@@ -873,6 +887,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
   - `learn_spell(name='', circle=1, discount=None, source='training')` reasons: circle_must_0_9, spell_needs_name
   - `make_language_native(lid='', source='training')` reasons: already_native, no_language
+  - `move()`
   - `move_counter(cid='', by=0)`
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
@@ -899,6 +914,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
+  - `set_moves(n=0)` reasons: no_combat_active, out_of_range
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
   - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
@@ -918,6 +934,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_reroll(ref='')` reasons: no_reroll_left
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
+  - `throw_damage(name='', sids=())` reasons: no_status_id
   - `tower_add(record=None, force=False)` reasons: no_record, tower_no_slots
   - `tower_knowledge(iid='', skills=())` reasons: tower_knowledge_count
   - `tower_pour(iid='', mana=0)` reasons: no_mana_pour
@@ -926,7 +943,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `tower_switch(on=True, name='tower')`
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
-  - `use_maneuver(mid='', record='')`
+  - `use_maneuver(mid='', record='', targets=None)` reasons: out_of_range
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
 
 ## rest
@@ -1046,6 +1063,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `edit_pool(pid='', **fields)` reasons: unknown_pool_fields
   - `follow_groups(entries=())`
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
+  - `move()`
   - `pay_hp_cost(amount=0)`
   - `remove_experience_entry(xid='')`
   - `remove_level_history(lid='')`
@@ -1063,6 +1081,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_ignore_bag_weight(value=True)`
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
+  - `set_moves(n=0)` reasons: no_combat_active, out_of_range
   - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
@@ -1090,12 +1109,14 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
+  - `move()`
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
   - `remove_status(sid='')` reasons: status_not_active
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
+  - `set_moves(n=0)` reasons: no_combat_active, out_of_range
   - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
@@ -1188,6 +1209,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `fire_trigger(source='', tid='')` reasons: not_found
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
+  - `move()`
   - `pay_hp_cost(amount=0)`
   - `remove_attack(rid='')` reasons: no_attack_record
   - `remove_creature(cid='')`
@@ -1208,6 +1230,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_item_hp(iid='', value=0)` reasons: item_destroyed
   - `set_item_masterwork(iid='', value=True)`
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
+  - `set_moves(n=0)` reasons: no_combat_active, out_of_range
   - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_favorite(sid='', value=True)`
@@ -1220,6 +1243,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `summon_from_template(entry=None)` reasons: no_entry_given
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
+  - `throw_damage(name='', sids=())` reasons: no_status_id
   - `tower_add(record=None, force=False)` reasons: no_record, tower_no_slots
   - `tower_knowledge(iid='', skills=())` reasons: tower_knowledge_count
   - `tower_pour(iid='', mana=0)` reasons: no_mana_pour
@@ -1227,7 +1251,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `tower_set(iid='', missing=0)`
   - `tower_switch(on=True, name='tower')`
   - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
-  - `use_maneuver(mid='', record='')`
+  - `use_maneuver(mid='', record='', targets=None)` reasons: out_of_range
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
 
 ## training

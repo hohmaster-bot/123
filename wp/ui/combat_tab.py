@@ -36,7 +36,7 @@ ATTACKS_LEAST = 96                     # px at 100 %: the attacks always shown, 
 FOLD = "attacks"                       # the step of layout_spec.json that folds the attacks
 HITS = ("take_damage", "heal")
 RARE = (("cycle", "combat.cycle", ""), ("mission", "combat.mission", "combat.mission_hint"))
-COMMANDS = {"cycle": "end_cycle", "mission": "end_mission", "zero": "tick"}
+COMMANDS = {"cycle": "end_cycle", "mission": "end_mission", "zero": "tick", "move": "move"}
 
 
 class Group(QWidget):
@@ -62,6 +62,12 @@ class CombatBlock(Block):
         self.actions_label, self.reactions_label = QLabel(), QLabel()
         self._button("combat", self.top)
         self.groups = {"action": [], "reaction": []}
+        self.moves = Group()                   # package 87A M2: the movement stands with the actions
+        self._button("move", self.moves.row)
+        self.move_count = cp.kind(QPushButton(), "segment")
+        self.move_count.clicked.connect(lambda _=False: self.correct_moves())
+        self.moves.row.addWidget(self.move_count)
+        self.top.addWidget(self.moves)
         self._button("zero", self.top)
         self._button("log", self.top)          # package 84 L: the combat log
         self.top.addWidget(self.round)
@@ -170,6 +176,7 @@ class CombatBlock(Block):
         self.round.setVisible(not c["in_combat"])      # package 84: in a fight it stands with the large numbers
         self.pressure.show(tr, c)
         self.defense_row.show(tr, c, self.session)
+        self._show_moves(tr, c["in_combat"])
         self.actions_label.setText(tr("combat.actions"))
         self.reactions_label.setText(tr("combat.reactions"))
         self.squares = self._squares("action", c["action_squares"], self.actions_label, "spend_actions",
@@ -186,6 +193,23 @@ class CombatBlock(Block):
         self.attack_list.side.setVisible(bool(n) and not self.folded)
         self.buttons[FOLD].setVisible(bool(n) and self.folded)
         self.stale = True
+
+    def _show_moves(self, tr, fight):
+        ch = self.session.character
+        self.buttons["move"].setText(tr("move.button"))
+        if ch is None:                         # its character was just deleted
+            self.move_count.hide()
+            return
+        self.buttons["move"].setToolTip(tr("move.tip", n=STEP) + ("" if fight else "\n" + tr("move.no_combat")))
+        self.move_count.setVisible(fight)
+        self.move_count.setText(tr("move.count", n=ch.moves_round))
+        self.move_count.setObjectName("" if ch.moves_round else "muted")
+        self.move_count.setToolTip(tr("move.count_tip", n=ch.moves_round, last=ch.moves_last_round))
+
+    def correct_moves(self):
+        ch = self.session.character
+        n = self.win.ask_int(self._tr("move.button"), self._tr("move.ask"), ch.moves_round, lo=0)
+        return None if n is None else self.run("set_moves", n=n)
 
     def _squares(self, kind, squares, label, spend, give_back, restore):
         """The squares in groups of CHUNK: the caption stays with the first ones, "Restore" with the last ones."""
@@ -220,7 +244,7 @@ class CombatBlock(Block):
         r.clicked.connect(lambda _=False: self.run(restore))
         groups[-1].row.addWidget(r)
         self.groups[kind] = groups
-        at = 1 + (len(self.groups["action"]) if kind == "reaction" else 0)      # after the main button
+        at = 1 + (len(self.groups["action"]) + 1 if kind == "reaction" else 0)      # after the main button; the movement
         for k, g in enumerate(groups):
             self.top.insertWidget(at + k, g)
             g.show()
@@ -320,7 +344,7 @@ class CombatBlock(Block):
         menu, acts = self._menu(), {}
         tr_series = self._tr("attack.series") + " %s"
         for (kind, rid), w in self.attack_list.widgets.items():
-            if kind == "standard":                 # package 83 E4: a submenu of its own, below
+            if kind in ("standard", "strip"):      # package 83 E4: a submenu of its own, below; 87A: the ticks
                 continue
             texts = [x.text() for k, x in w.items() if k != "copy"]
             a = menu.addAction("  ".join(texts))

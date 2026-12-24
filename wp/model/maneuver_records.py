@@ -56,6 +56,17 @@ class Special:
     text_hit: str = ""                 # said "if it hit"
     at_start: bool = False             # offered in the strip when a combat starts
     give_balance_max: int = 0          # package 86 F2: that much of the lost maximum of the balance comes back
+    # package 87A M7
+    iterative_step: int = 0            # the penalty of THIS press is taken with this step (-4); 0 = as usual
+    first_free: bool = False           # its first press of a round is no attack of the series: no penalty, moves nothing
+    first_free_kinds: Tuple[str, ...] = ()   # ... only with these weapon kinds; () = every one
+    targets: bool = False              # the press asks for the number of targets: so many attacks and damages
+    per_use_hit: int = 0               # +N to hit for every use of it in this round, this one too (+2, +4, +6)
+    per_use_damage: int = 0
+    max_damage: bool = False           # every damage die at its maximum
+    if_text: str = ""                  # a condition the program cannot know ("po lezhachemu")
+    if_to_hit: int = 0                 # its numbers: written beside the roll, never added
+    if_damage: int = 0
     die_set: str = ""                  # package 85: the weapon die becomes this one ("urona 1d12")
 
     def __post_init__(self):
@@ -91,6 +102,7 @@ class Maneuver:
     counts_attack: Optional[bool] = None   # package 80: an attack of the round; None = yes with weapon tags or a to-hit
     special: Optional[Special] = None  # package 83 C
     until_level: int = 0               # package 85: from this level of the group it is offered no more; 0 = never
+    moves: bool = False                # package 87A M3: a press is a movement too
 
     def __post_init__(self):
         freeze_fields(self, ("extra",))

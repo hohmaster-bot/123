@@ -12,6 +12,7 @@ from wp.app import quick_more as qm
 from wp.app import roll_text as rt
 from wp.app import special_rows as sr
 from wp.app import standard_rows as sdr
+from wp.app import strikes as st
 from wp.ui import components as cp
 from wp.ui import roll20_ui
 
@@ -54,46 +55,59 @@ def short(name, total):
     return "%s %s%s" % (name, rt.die(), "%+d" % total if total else "")
 
 
+def attack_parts(session, alone=False):
+    """The throws of an attack: with the damage apart the attack and the lucky one, else the ticks of the settings.
+    alone = only those two whatever the setting (the circle "+5" of the wheel)."""
+    if not alone and not st.apart(session):
+        return parts(session)
+    return tuple(p for p, key in ((rt.ATTACK, "roll_attack"), (rt.LUCKY, "roll_lucky_apart")) if session.setting(key))
+
+
 def attack_of(tr, session, rid):
-    """The rows of one press: the attack, and the off hand of two weapons; their names in words."""
-    rows = ar.rows(session)
-    for i, r in enumerate(rows):
-        if r["kind"] == "attack" and r["id"] == rid:
-            off = [x for x in rows[i + 1:][:1] if x["kind"] == "off"]
-            return [dict(x, name=qm.attack_name(tr, x)) for x in [r] + off]
-    return []
+    return st.rows_of(tr, session, rid)
 
 
-def _aimed(tr, win, rows):
-    """Package 83 E1: -N to hit and +N to the lucky attack (its number gets lower by N)."""
-    n = pd.aimed_number(win.session.character)
-    return [dict(r, to_hit=r["to_hit"] - n, lucky=r["lucky"] - n, name="%s, %s" % (r["name"], tr("way.aimed")),
-                 hit_lines=tuple(r["hit_lines"]) + (("way_aimed", -n, ()),)) for r in rows]
+def made(session, command, params, before, in_log):
+    """The attack just made is the one whose damage is thrown next (in combat the combat log says so itself)."""
+    st.forget(session)
+    if not in_log:
+        session.plain_attack = (command, dict(params), before)
 
 
-def copy_attack(win, run, rid, way=""):
+def shown_again(win):
+    """The window draws the last attack anew where no command did it."""
+    win.character_changed()
+
+
+def copy_attack(win, run, rid, way="", alone=False):
     """run(command, **params) = the run of the page the press came from; way (package 83 E): aimed / aggressive."""
     tr, session = win.tr, win.session
-    rows = attack_of(tr, session, rid)
+    rows = st.rows_of(tr, session, rid, way=way)
     if not rows:
         return None
-    chosen = parts(session)
+    chosen, before = attack_parts(session, alone), session.character
     if way == pd.AIMED:
-        rows = _aimed(tr, win, rows)
         chosen = chosen if not chosen or "lucky" in chosen else chosen + ("lucky",)
-    text = rt.attack(tr, rows, fmt(session), chosen)       # the text BEFORE the count goes on
+    mods = st.together_mods(session, st.of_row(tr, session, "attack", rid))
+    text = rt.attack(tr, rows, fmt(session), chosen, mods)       # the text BEFORE the count goes on
     if way == pd.AGGRESSIVE and text:
         text += rt.NL + "%s: %s" % (rt.clean(tr("way.aggressive")), rt.clean(tr("way.aggressive.text")))
     what = ", ".join(short(r["name"], r["to_hit"]) for r in rows)
-    result = None
-    if session.view("combat")["in_combat"] or not rows[0]["available"]:
-        result = run("use_attack", rid=rid, **({"way": way, "label": tr("way.aggressive")} if way else {}))
+    result, combat = None, session.view("combat")["in_combat"]
+    params = dict({"rid": rid}, **({"way": way, "label": tr("way.aggressive")} if way else {}))
+    if not combat:
+        made(session, st.ATTACK, params, before, False)
+    if combat or not rows[0]["available"]:
+        result = run("use_attack", **params)
         if not result.ok:
+            session.plain_attack = None if not combat else session.plain_attack
             return result
     if text:
         put(win, text, what)
     else:
         say(win, tr("roll.nothing"))
+    if not combat:
+        shown_again(win)
     return result
 
 
@@ -102,6 +116,44 @@ def press_attack(win, run, rid):
     if not win.session.setting("roll_button_copies"):
         return run("use_attack", rid=rid)
     return copy_attack(win, run, rid)
+
+
+# ------------------------------------------------------------------ the damage (package 87A M6a)
+def throw_damage(win, run, moment, extra=(), crit=None):
+    """The damage of an attack: one text with everything ticked, one command that pays it. Out of combat a damage without
+    a price only copies."""
+    tr, session = win.tr, win.session
+    if moment is None:
+        say(win, tr("strike.none"))
+        return None
+    text, sids = st.damage(tr, session, moment, extra, crit, instead=not st.apart(session) and moment.lid is not None)
+    if not text:
+        say(win, tr("strike.no_hits"))
+        return None
+    combat = session.view("combat")["in_combat"]
+    if combat or st.pay(session, sids):
+        result = (run or _run(win))("throw_damage", name=moment.name, sids=sids)
+        if not result.ok:
+            return None
+    what = "%s: %s" % (moment.name, st.button_text(tr, session, moment, extra) if not sids else tr("roll.word.damage"))
+    put(win, text, what)
+    st.forget(session)
+    shown_again(win)
+    return text
+
+
+def row_damage(win, run, kind, oid, record="", extra=()):
+    """The damage button of a row: of the last attack when it is that row, else the damage of the row as it is now."""
+    session = win.session
+    moment = st.last(win.tr, session)
+    if not st.is_row(moment, kind, oid, record):
+        moment = st.of_row(win.tr, session, kind, oid, record)
+    return throw_damage(win, run, moment, extra)
+
+
+def last_damage(win, run, crit=None):
+    """A key, a cell and an item of a wheel: "damage of the last attack", also with the crit."""
+    return throw_damage(win, run, st.last(win.tr, win.session), crit=crit)
 
 
 def free_choices(tr, session):
@@ -121,8 +173,10 @@ def free_attack(win, run, rid):
     if row is None:
         return None
     named = dict(row, name=qm.attack_name(tr, dict(row, way=way_of(session, row))))
-    text = rt.attack(tr, [named], fmt(session), parts(session))
+    text, before = rt.attack(tr, [named], fmt(session), attack_parts(session)), session.character
     result = run("free_attack", rid=rid)
+    if result.ok:
+        made(session, st.FREE, {"rid": rid}, before, session.view("combat")["in_combat"])
     if result.ok and text:
         put(win, text, short(named["name"], named["to_hit"]))
     return result
@@ -158,7 +212,7 @@ def maneuver_of(session, mid):
     return next((r for r in ar.rows(session) if r["kind"] == "maneuver" and r["id"] == mid), None)
 
 
-def copy_maneuver(win, mid, cmb=False, run=None, record=""):
+def copy_maneuver(win, mid, cmb=False, run=None, record="", alone=False):
     """A press of a special attack or a maneuver (packages 80, 83 C): the text of now, then the command pays the price
     and, in combat, spends the actions and moves the iteration. record = the attack of the weapon pressed. A press that
     is refused copies nothing; out of combat a free one only copies."""
@@ -169,27 +223,43 @@ def copy_maneuver(win, mid, cmb=False, run=None, record=""):
     if not row["rows"]:
         (run or _run(win))("use_maneuver", mid=mid)       # it says why
         return None
-    i = row["records"].index(record) if record in row["records"] else next(
-        (n for n, need in enumerate(row["needs"]) if not need), 0)        # the first weapon it works with
+    i = st.index_of(row, record)
+    if row["targets"] and not cmb:
+        n = ask_targets(win, row)
+        if n is None:
+            return None
+        row = dict(row, targets=n)
     _name, to_hit, _damage, check = row["weapons"][i]     # the message names that weapon
     if cmb:
         text = rt.combat_maneuver(tr, row["name"], [(n or tr("attack.unarmed"), c) for n, _h, _d, c in row["weapons"]])
         total = check
     else:
-        entries = [dict(r, name=qm.attack_name(tr, r)) for r in row["rows"]]
-        named = dict(row, rows=entries, weapon_names=tuple(r["name"] for r in entries))
-        text = rt.special(tr, named, i, fmt(session), parts(session))
+        named = st.maneuver_named(tr, dict(row, rows=[dict(r, with_lucky=alone or st.apart(session)) for r in row["rows"]]))
+        mods = st.together_mods(session, st.of_row(tr, session, "maneuver", mid, row["records"][i]))
+        text = rt.special(tr, named, i, fmt(session), attack_parts(session, alone), mods)
         total = check if row["roll"] == "cmb" else to_hit
-    combat = session.view("combat")["in_combat"]
-    if sr.pays(row) or not row["available"] or combat and (row["counts"] or row["actions"]):
-        result = (run or _run(win))("use_maneuver", mid=mid, record=row["records"][i])
+    combat, before = session.view("combat")["in_combat"], session.character
+    params = dict({"mid": mid, "record": row["records"][i]}, **({"targets": row["targets"]} if row["targets"] else {}))
+    if sr.pays(row) or row["targets"] or not row["available"] or combat and (row["counts"] or row["actions"] or row["moves"]):
+        result = (run or _run(win))("use_maneuver", **params)
         if not result.ok:
             return None
+    if not cmb:
+        made(session, st.MANEUVER, params, before, combat)
     if text:
         put(win, text, short(row["name"], total) if row["roll"] != "none" else row["name"])
     else:
         say(win, tr("roll.nothing"))
+    if not combat:
+        shown_again(win)
     return text
+
+
+def ask_targets(win, row):
+    """"How many targets": the last answer stands there already; None = closed, nothing happens."""
+    most = st.most_targets(win.session)
+    n = win.ask_int(row["name"], win.tr("strike.targets", most=most), row["targets"], lo=1)
+    return None if n is None else max(1, min(most, int(n)))
 
 
 def _run(win):
