@@ -231,7 +231,7 @@ def status_height(name, w, p):
 
 
 # ------------------------------------------------------------------ the combat actions
-ZERO = "combat.zero"
+HITS = ("resources.button.take_damage", "resources.button.heal")
 
 
 def action_items(facts, spec, fold):
@@ -240,7 +240,7 @@ def action_items(facts, spec, fold):
     for row in spec["action_rows"]:
         items = []
         for kind, what in row:
-            if what == ZERO and "zero" in fold:       # package 87A: under "Other" in the smallest window
+            if what in HITS and "hits" in fold:       # package 87A: the smallest window has them once, under the HP
                 continue
             items += [("square", "")] * int(facts[what]) if kind == "square" else [(kind, what)]
         out.append(items)

@@ -246,14 +246,18 @@ def _():
     return before, out[0], out[1]
 
 
-@S.case("smallest", "the smallest window: the zero initiative stands under Other, the movement keeps its button", (True, True, False))
+@S.case("smallest", "the smallest window: the damage and the healing stand once, under the HP; the new round and the movement stay",
+        ([False, False, False, False], [True, True, False, False], [False, False]))
 def _():
     s, w, it = fighter("smallest")
     b = w.blocks["combat"]
-    b._popup = lambda menu, at: None
-    plain = "zero" not in b.open_rare()
-    b.set_fold(frozenset(["attacks", "zero"]), True)
-    return plain, "zero" in b.open_rare() and not b.buttons["move"].isHidden(), not b.buttons["zero"].isHidden()
+    hidden = lambda: [b.buttons[k].isHidden() for k in ("take_damage", "heal", "zero", "move")]
+    plain = hidden()
+    b.set_fold(frozenset(["attacks", "hits"]), True)
+    from PySide6.QtWidgets import QPushButton
+    twins = [w.tr("resources.button." + k) for k in ("take_damage", "heal")]
+    there = {x.text(): x.isHidden() for x in w.blocks["resources"].findChildren(QPushButton)}
+    return plain, hidden(), [there[t] for t in twins]
 
 
 @S.case("settings", "Rolls: the damage has its choice; the ticks that show belong to it", ((False, True), (True, False)))
