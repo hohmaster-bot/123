@@ -18,6 +18,7 @@ the newest 10 stay. Help > Open the program folder leads there.
   files). PyInstaller does not see app\, so every import of wp/ is given as a hidden import.
 - `_internal\runtime.id` = hash of the Python / Qt part and the hidden imports.
 - A NEW third-party or stdlib import changes runtime.id: the update installer then refuses (full installer needed).
+  Except the names in `INSIDE` of build_exe.py: modules that are in python312.dll itself (`faulthandler`, package 87A2).
 - The Qt network part, extra platform plugins and translations are removed (`slim`).
 
 ## Installer (Wp_claude/tools/installer/wipefinder.iss, Russian texts in wipefinder_ru.isl)

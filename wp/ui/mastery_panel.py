@@ -11,7 +11,6 @@ from wp.app import icons as ic
 from wp.app import create as cr
 from wp.app import creation_gm as gifts
 from wp.app import mastery_data as md
-from wp.model import mastery as mst
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui.dialogs import _Base
@@ -134,10 +133,8 @@ class MasteryPanel(QWidget):
         combo.setToolTip(tr("creation.gm.level"))
         for n, name in gifts.levels(tr):
             combo.addItem(name, n)
-        n = mst.node(session.character, wid)
-        by_itself = mst.own_level(session.character, wid)
+        by_itself, below = gifts.own_level(session, wid)
         combo.setCurrentIndex(max(0, combo.findData(by_itself)))
-        below = 0 if n is None else max(0, by_itself - n.weapon.grades)          # the basics of its parents
         combo.activated.connect(lambda _=0: QTimer.singleShot(0, self, lambda: self.page.run(
             "set_mastery", grades=max(0, combo.currentData() - below), **md.node_params(session, wid))))
         return combo

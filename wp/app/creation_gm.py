@@ -85,3 +85,15 @@ def set_level(session, wid, wanted):
     if wanted:
         cr.add_step(session.draft, LEVEL, cr.plain(dict(params, grades=int(wanted))), gm=True)
     return session.rebuild()
+
+
+def own_level(session, wid):
+    """(the level of a group without gifts of talents, the part of it that comes from the basics of its parents)."""
+    from wp.model import mastery as mst
+    n, level = mst.node(session.character, wid), mst.own_level(session.character, wid)
+    return level, 0 if n is None else max(0, level - n.weapon.grades)
+
+
+def noted(ch, kind, name, given):
+    """The note of the new character: what the GM gave."""
+    return character_dispatch(ch, "add_note", kind=kind, name=name, text="\n".join(given)).state

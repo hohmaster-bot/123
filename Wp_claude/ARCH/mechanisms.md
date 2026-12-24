@@ -774,17 +774,33 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 ## What an ability gives and does by one press (package 87A2)
 - What: grades of armor / shield / weapon as data of the ability (`grants`), the kinds of its choice (skill, stat, list, weapon),
   one press = the price, the throw, the status, the resource that comes back.
-- Data: class_abilities entries `grants`, `choice`, `does`, `actives[...]` (at_cast, choose, throw, ask_pool, status_amount).
-- Code: wp/model/grades.py, throws.py; wp/commands/press_cmds.py (parts of a press); wp/app/throw_rows.py, strikes.py; ui/throw_ui.py.
-- Commands: use_active, cast_spell(ticks), throw_damage(ends). The code never names an ability.
-- Old files: wp/storage/entry_fill.py + rules_data/entry_changes.json (made by the package, never by hand).
-- Rules: RULES/classes.md "One press". Tests: model/test_p87a2a, test_p87a2w, ui/test_p87a2u; breaks/pkg87a2.py.
+- Data: class_abilities entries `grants`, `choice`, `does`, `actives` (at_cast, choose, throw, ask_pool, status_amount). Code:
+  wp/model/grades.py, throws.py; wp/commands/press_cmds.py; wp/app/throw_rows.py, strikes.py; ui/throw_ui.py. Old files learn a
+  new field: wp/storage/entry_fill.py + rules_data/entry_changes.json (made by the package, never by hand).
+- Commands: use_active, cast_spell (ticks), throw_damage (ends).
+- Views: reminders (`actives`), attacks; the marks on the tab Class and in the catalog.
+- Numbers: in the entries only; the code never names an ability.
+- Rules: RULES/classes.md "One press of an ability".
+- Tests: model/test_p87a2a, model/test_p87a2w, ui/test_p87a2u; breaks/pkg87a2.py.
+- Limits: a price that cannot be paid refuses the press; a missing weapon only warns.
 
 ## The ways of moving (package 87A2)
-- What: rules_data/moves.json (id, cost = a preset of actions.cost_presets, moves, status); wp/model/moving.py.
-- Commands: move(way, name, note). Views: the arrow beside "Movement" (ui/moving_menu.py), cells of the panel, wheels and keys
-  (quick_commands.json, how "moving"). Rules: RULES/combat.md "Movement". Tests: ui/test_p87m2.
+- What: the list beside "Movement": each way has its price in actions and says whether it is a movement of the round.
+- Data: rules_data/moves.json (id, cost = a preset of actions.cost_presets, moves, status); wp/model/moving.py.
+- Commands: move (way, name, note).
+- Views: combat; the arrow (ui/moving_menu.py), cells of the panel, wheels and keys (quick_commands.json, how "moving").
+- Numbers: the presets of actions.cost_presets.
+- Rules: RULES/combat.md "The ways of moving".
+- Tests: ui/test_p87m2; breaks/pkg87a2.py.
+- Limits: the status of a way goes on only in combat; "+2 against the chosen enemy" is a text.
 
 ## The trace of a crash (package 87A2)
-- What: <data>/log/running.txt while the program runs (wp/app/crash_trace.py): journal lines + faulthandler; removed at a normal
-  end; the next start writes it into the usual log (report_log.crashed) and says so once. Tests: core/test_p87e_crash.
+- What: <data>/log/running.txt while the program runs: journal lines + faulthandler; removed at a normal end; the next start
+  writes it into the usual log and says so once.
+- Data: the file itself (never saved with a character). Code: wp/app/crash_trace.py, report_log.crashed, ui/app.py.
+- Commands: none.
+- Views: the status line (shell.crashed).
+- Numbers: KEEP = 60 journal lines.
+- Rules: none (not a rule of the game).
+- Tests: core/test_p87e_crash; breaks/pkg87a2.py.
+- Limits: the file belongs to the first copy of the program; a shutdown of Windows is no crash.

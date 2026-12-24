@@ -7,7 +7,6 @@ from wp.app import creation_rows as rows
 from wp.app import creation_view as cv
 from wp.app import files
 from wp.app.session import CommandError
-from wp.commands import dispatch
 
 
 def name_refusal(win):
@@ -39,7 +38,7 @@ def character(win):
     tr, draft, session = win.tr, win.draft, win.session
     ch, given = session.character, gifts.words(tr, session)
     if given:                          # package 87A2 B4: the GM sees it on the sheet
-        ch = dispatch(ch, "add_note", kind=cr.NOTES_KIND, name=tr("creation.gm.note"), text="\n".join(given)).state
+        ch = gifts.noted(ch, cr.NOTES_KIND, tr("creation.gm.note"), given)
     return cr.finished(ch, rows.race_name(tr, session, draft), rows.class_name(tr, session, draft),
                        files.stamp(win.main.session.clock()))
 

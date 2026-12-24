@@ -202,6 +202,7 @@ class CombatBlock(Block):
         ch = self.session.character
         self.buttons["move"].setText(tr("move.button"))
         self.buttons["ways"].setText("\u25be")
+        self.buttons["ways"].setMinimumWidth(self.buttons["ways"].sizeHint().height())     # one sign: a square, not a strip
         self.buttons["ways"].setToolTip(tr("moving.list_tip"))
         if ch is None:                         # its character was just deleted
             self.move_count.hide()
