@@ -18,6 +18,7 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QMainWindow, QMessage
 from wp.app.about import app_name
 from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
 from wp.i18n import i18n
+from wp.i18n import names
 from wp.i18n import numbers as num
 from wp.app import change_text, ui_data
 from wp.ui import big_tabs, hold_keys, look, menus, note_marks, qt_words, roll20_ui
@@ -83,6 +84,8 @@ class MainWindow(QMainWindow):
         self.statusBar().messageChanged.connect(lambda text: self.statusBar().setVisible(bool(text)))
         self.statusBar().hide()
         session.subscribe(self.on_topics)
+        names.follow(session)                      # package 86 N: the words of its rule set
+        self.named = names.mid()
         session.ask_typed = self.ask_typed       # package 73: a one-time part with dice: the player types the number
         session.ask_on_self = self.ask_on_self   # package 75: a cast of a quick button
         session.ask_negative_state = self.ask_negative_state     # package 64 (Q453): HP below 0 -> the question
@@ -270,6 +273,10 @@ class MainWindow(QMainWindow):
         if self.asleep:
             self._own_windows(tuple(topics) == SETTINGS_TOPICS)
             return
+        if names.mid() != self.named:      # package 86 N: another rule set calls things by other words
+            self.named = names.mid()
+            self.refresh_all()
+            self.retranslate()
         self.big.check()                   # package 79: a combat that starts, or the setting, folds a self-expanded tab
         if tuple(topics) == SETTINGS_TOPICS:
             if Board.signature(self.session) != self.built:     # the layout editor / a profile reset (package 35 P5)
@@ -310,6 +317,8 @@ class MainWindow(QMainWindow):
             self.apply_settings()
             self.refresh_all()
             self.adapt()
+        if names.mid() != self.named:
+            self.character_changed()
 
     def _own_windows(self, settings):
         if settings:
@@ -331,6 +340,7 @@ class MainWindow(QMainWindow):
             b.refresh(self.session)
 
     def character_changed(self):
+        self.named = names.mid()
         self.refresh_all()
         self.retranslate()
         self.adapt()

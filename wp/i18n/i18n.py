@@ -4,6 +4,7 @@ t(key, lang, **params): the string of `lang`, else the Russian one, else the key
 text (reason.*) tries lang, then English, then Russian (package 27 F12).
 {name} is replaced by params[name] ({values[0]} works for the "values" of a refusal); an unknown {name} stays as is.
 plural(key, n, lang): picks key.one / key.few / key.many (ru) or key.one / key.other (en) by n.
+A mark {~balance.gen} in a text is the word of the present rule set (wp/i18n/names.py).
 text_for(error, lang): the text of a refusal (CommandError) from "reason.<reason id>" and its params; an id among the
 values is shown by its name (shown(), package 60 P3).
 language(app): the current language from the app settings (setting "language"; switched by settings_set).
@@ -14,6 +15,8 @@ import json
 import os
 import re
 import string
+
+from wp.i18n import names
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 LANGS = ("ru", "en")
@@ -78,7 +81,7 @@ def raw(key, lang=BASE):
     for lg in chain(key, lang):
         v = load(lg).get(key)
         if v:
-            return v
+            return names.fill(v, lg)      # package 86 N: the words of the rule set
     return None
 
 

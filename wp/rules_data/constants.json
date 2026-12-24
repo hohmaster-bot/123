@@ -193,6 +193,9 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+   "wp/ui/catalog_list.py": {
+    "TIP_SIGNS": "UI, not a rule; package 86"
+   },
    "wp/ui/roll20_ui.py": {
     "TICK_MS": "UI, not a rule; package 86",
     "LEAVE_S": "UI, not a rule; package 86"
@@ -442,6 +445,7 @@
       "OT_FIELD_W": "px, the OT field (UI, not a rule; package 70)"
     },
     "wp/ui/flow_layout.py": {
+      "FREE_SIGNS": "UI, not a rule; package 86",
       "GAP": "px between the widgets of a wrapping row (UI, package 60, not a rule)",
       "ROW_AIR": "px above and under a table row text (UI, not a rule; package 67)"
     },
@@ -526,6 +530,7 @@
       "PLENTY": "the training of the copy a price is asked on (not a rule; package 79b)"
     },
     "wp/app/catalog_columns.py": {
+      "CELL": "UI, not a rule; package 86",
       "SHORT": "the length of a short text in a cell (UI, not a rule; package 79b)"
     },
     "wp/ui/create_boxes.py": {
@@ -668,6 +673,9 @@
     }
   },
   "inline": {
+   "wp/i18n/names.py": {
+    "2": "the second group of a mark, not a rule; package 86"
+   },
    "wp/roll20/client.py": {
     "4": "the length of a path prefix, not a rule; package 86"
    },

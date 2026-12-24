@@ -1,0 +1,285 @@
+{
+ "note": "Package 86 N: the base names; a rule set writes only what differs (mechanics.json, names).",
+ "names": {
+  "hp": {
+   "ru": {
+    "nom": "ХП",
+    "gen": "ХП",
+    "dat": "ХП",
+    "acc": "ХП",
+    "ins": "ХП",
+    "prep": "ХП",
+    "short": "ХП"
+   },
+   "en": {
+    "nom": "HP",
+    "gen": "HP",
+    "dat": "HP",
+    "acc": "HP",
+    "ins": "HP",
+    "prep": "HP",
+    "short": "HP"
+   }
+  },
+  "balance": {
+   "ru": {
+    "nom": "баланс",
+    "gen": "баланса",
+    "dat": "балансу",
+    "acc": "баланс",
+    "ins": "балансом",
+    "prep": "балансе",
+    "short": "баланс"
+   },
+   "en": {
+    "nom": "balance",
+    "gen": "balance",
+    "dat": "balance",
+    "acc": "balance",
+    "ins": "balance",
+    "prep": "balance",
+    "short": "balance"
+   }
+  },
+  "spirit": {
+   "ru": {
+    "nom": "дух",
+    "gen": "духа",
+    "dat": "духу",
+    "acc": "дух",
+    "ins": "духом",
+    "prep": "духе",
+    "short": "дух"
+   },
+   "en": {
+    "nom": "spirit",
+    "gen": "spirit",
+    "dat": "spirit",
+    "acc": "spirit",
+    "ins": "spirit",
+    "prep": "spirit",
+    "short": "spirit"
+   }
+  },
+  "mana": {
+   "ru": {
+    "nom": "мана",
+    "gen": "маны",
+    "dat": "мане",
+    "acc": "ману",
+    "ins": "маной",
+    "prep": "мане",
+    "short": "мана"
+   },
+   "en": {
+    "nom": "mana",
+    "gen": "mana",
+    "dat": "mana",
+    "acc": "mana",
+    "ins": "mana",
+    "prep": "mana",
+    "short": "mana"
+   }
+  },
+  "bp": {
+   "ru": {
+    "nom": "БП",
+    "gen": "БП",
+    "dat": "БП",
+    "acc": "БП",
+    "ins": "БП",
+    "prep": "БП",
+    "short": "БП"
+   },
+   "en": {
+    "nom": "BP",
+    "gen": "BP",
+    "dat": "BP",
+    "acc": "BP",
+    "ins": "BP",
+    "prep": "BP",
+    "short": "BP"
+   }
+  },
+  "ot": {
+   "ru": {
+    "nom": "ОТ",
+    "gen": "ОТ",
+    "dat": "ОТ",
+    "acc": "ОТ",
+    "ins": "ОТ",
+    "prep": "ОТ",
+    "short": "ОТ"
+   },
+   "en": {
+    "nom": "OT",
+    "gen": "OT",
+    "dat": "OT",
+    "acc": "OT",
+    "ins": "OT",
+    "prep": "OT",
+    "short": "OT"
+   }
+  },
+  "pain": {
+   "ru": {
+    "nom": "боль",
+    "gen": "боли",
+    "dat": "боли",
+    "acc": "боль",
+    "ins": "болью",
+    "prep": "боли",
+    "short": "боль"
+   },
+   "en": {
+    "nom": "pain",
+    "gen": "pain",
+    "dat": "pain",
+    "acc": "pain",
+    "ins": "pain",
+    "prep": "pain",
+    "short": "pain"
+   }
+  },
+  "morale": {
+   "ru": {
+    "nom": "мораль",
+    "gen": "морали",
+    "dat": "морали",
+    "acc": "мораль",
+    "ins": "моралью",
+    "prep": "морали",
+    "short": "мораль"
+   },
+   "en": {
+    "nom": "morale",
+    "gen": "morale",
+    "dat": "morale",
+    "acc": "morale",
+    "ins": "morale",
+    "prep": "morale",
+    "short": "morale"
+   }
+  },
+  "attention": {
+   "ru": {
+    "nom": "внимание",
+    "gen": "внимания",
+    "dat": "вниманию",
+    "acc": "внимание",
+    "ins": "вниманием",
+    "prep": "внимании",
+    "short": "внимание"
+   },
+   "en": {
+    "nom": "attention",
+    "gen": "attention",
+    "dat": "attention",
+    "acc": "attention",
+    "ins": "attention",
+    "prep": "attention",
+    "short": "attention"
+   }
+  },
+  "ov": {
+   "ru": {
+    "nom": "очки времени",
+    "gen": "очков времени",
+    "dat": "очкам времени",
+    "acc": "очки времени",
+    "ins": "очками времени",
+    "prep": "очках времени",
+    "short": "ОВ"
+   },
+   "en": {
+    "nom": "time points",
+    "gen": "time points",
+    "dat": "time points",
+    "acc": "time points",
+    "ins": "time points",
+    "prep": "time points",
+    "short": "time points"
+   }
+  },
+  "comfort": {
+   "ru": {
+    "nom": "комфорт",
+    "gen": "комфорта",
+    "dat": "комфорту",
+    "acc": "комфорт",
+    "ins": "комфортом",
+    "prep": "комфорте",
+    "short": "комфорт"
+   },
+   "en": {
+    "nom": "comfort",
+    "gen": "comfort",
+    "dat": "comfort",
+    "acc": "comfort",
+    "ins": "comfort",
+    "prep": "comfort",
+    "short": "comfort"
+   }
+  },
+  "training": {
+   "ru": {
+    "nom": "тренировка",
+    "gen": "тренировки",
+    "dat": "тренировке",
+    "acc": "тренировку",
+    "ins": "тренировкой",
+    "prep": "тренировке",
+    "short": "тренировка"
+   },
+   "en": {
+    "nom": "training",
+    "gen": "training",
+    "dat": "training",
+    "acc": "training",
+    "ins": "training",
+    "prep": "training",
+    "short": "training"
+   }
+  },
+  "money": {
+   "ru": {
+    "nom": "деньги",
+    "gen": "денег",
+    "dat": "деньгам",
+    "acc": "деньги",
+    "ins": "деньгами",
+    "prep": "деньгах",
+    "short": "ден."
+   },
+   "en": {
+    "nom": "money",
+    "gen": "money",
+    "dat": "money",
+    "acc": "money",
+    "ins": "money",
+    "prep": "money",
+    "short": "coins"
+   }
+  },
+  "base_slots": {
+   "ru": {
+    "nom": "очки базы",
+    "gen": "очков базы",
+    "dat": "очкам базы",
+    "acc": "очки базы",
+    "ins": "очками базы",
+    "prep": "очках базы",
+    "short": "очки базы"
+   },
+   "en": {
+    "nom": "base slots",
+    "gen": "base slots",
+    "dat": "base slots",
+    "acc": "base slots",
+    "ins": "base slots",
+    "prep": "base slots",
+    "short": "base slots"
+   }
+  }
+ }
+}

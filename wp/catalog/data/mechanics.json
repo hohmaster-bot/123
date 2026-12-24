@@ -69,7 +69,49 @@
      "value": 0,
      "note": "on"
     }
-   ]
+   ],
+   "names": {
+    "balance": {
+     "ru": {
+      "nom": "энергия",
+      "gen": "энергии",
+      "dat": "энергии",
+      "acc": "энергию",
+      "ins": "энергией",
+      "prep": "энергии",
+      "short": "энергия"
+     },
+     "en": {
+      "nom": "energy",
+      "gen": "energy",
+      "dat": "energy",
+      "acc": "energy",
+      "ins": "energy",
+      "prep": "energy",
+      "short": "energy"
+     }
+    },
+    "money": {
+     "ru": {
+      "nom": "МЗ",
+      "gen": "МЗ",
+      "dat": "МЗ",
+      "acc": "МЗ",
+      "ins": "МЗ",
+      "prep": "МЗ",
+      "short": "МЗ"
+     },
+     "en": {
+      "nom": "MZ",
+      "gen": "MZ",
+      "dat": "MZ",
+      "acc": "MZ",
+      "ins": "MZ",
+      "prep": "MZ",
+      "short": "MZ"
+     }
+    }
+   }
   }
  ]
 }

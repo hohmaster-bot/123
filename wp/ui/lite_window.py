@@ -17,6 +17,7 @@ from PySide6.QtWidgets import QLabel, QPushButton, QWidget
 from wp.app import lite_data as ld
 from wp.app.lite_data import BAR, LIFE, MODE, PILL, QUICK
 from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
+from wp.i18n import names
 from wp.theme import qss
 from wp.ui import components as cp
 from wp.ui import lite_blocks as lb
@@ -257,6 +258,10 @@ class LiteWindow(QWidget):
     def on_topics(self, topics):
         if not self.mode.on or self.win.gone:
             return
+        if names.mid() != getattr(self, "named", self.win.named):      # package 86 N: other words for the same
+            self.named = names.mid()
+            self.apply_look()
+            self.refresh_all()
         if tuple(topics) == SETTINGS_TOPICS:
             self.apply_look()
             self.mode.sync()

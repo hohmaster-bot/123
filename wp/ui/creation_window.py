@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QFrame, QHBoxLayout, QPushBut
 from wp.app import creation as cr
 from wp.app import creation_view as cv
 from wp.app import module_view as mv
+from wp.i18n import names
 from wp.app.creation_session import DraftSession, numbers
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
@@ -59,6 +60,8 @@ class CreationWindow(SizedDialog, QDialog):
         outer.addWidget(self.stack)
         self.stack.addWidget(self._editor())
         self.session.subscribe(self._changed)
+        names.follow(self.session)                 # package 86 N: the words of the new character's rules
+        self.named = names.mid()
         for keys, way in (("Ctrl+Up", -1), ("Ctrl+Down", 1)):
             QShortcut(QKeySequence(keys), self, activated=lambda w=way: self.go(self.step + w))
         self.setup_size(main, "creation")
@@ -178,6 +181,9 @@ class CreationWindow(SizedDialog, QDialog):
 
     def _changed(self, _topics):
         """The draft was built again (or a catalog changed): the shown step, the marks and the numbers."""
+        if names.mid() != self.named:
+            self.named = names.mid()
+            self.retitle()
         self.pages[self.step].refresh()
         self.update_column()
         self.update_numbers()
@@ -231,6 +237,7 @@ class CreationWindow(SizedDialog, QDialog):
         self.close_preview()
         self.keep()
         self.remember()
+        names.unfollow(self.session)
         self.main.creation = None
         super().done(result)
         QTimer.singleShot(0, self, self.deleteLater)
