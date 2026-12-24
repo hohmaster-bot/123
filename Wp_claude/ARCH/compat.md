@@ -33,3 +33,9 @@ makes the frozen list and the samples `tests/compat/release_1/` anew; run the te
 A file kind of its own: `<characters>/drafts/<name>.json`, "format": "wipefinder.draft", "version", "app". The same
 rules: only add fields and step fields (frozen list: "draft_fields", "draft_step_fields"), a missing field gets its
 default (`creation_drafts.read`), a draft of a newer version is never written over.
+
+## What the catalog learned since (package 87A2)
+- A thing taken into a character is a copy. When a shipped entry gets a new field, `rules_data/entry_changes.json` holds the entry
+  as it was; `storage/entry_fill.py` gives an older file the new value only where the old one is untouched.
+- A settings file: `wp/settings/heal.py` is the ONE place where a field that is missing, of a wrong type or out of range becomes
+  its default. Samples of every released version: `tests/samples_settings/` (add one with every release).

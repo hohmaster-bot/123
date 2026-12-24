@@ -62,3 +62,11 @@
 
 - [OWNER, package 16 B] Circles 0-9 ONLY: no circle 10 or above anywhere (rules, data, code). cast_spell and
   learn_spell refuse any other circle with a reason.
+
+## Spells with a roll to hit [OWNER 2026-12-24, package 87A2 C]
+- The field «нужен бросок на попадание»: none / ranged touch / melee touch / ordinary ranged / ordinary melee. Touch and
+  ordinary take the same number of the sheet (ranged: Dex + BAB, melee: Str + BAB with everything that changes them); the word
+  says against which AC the GM compares it.
+- The cast pays and throws the hit (with the lucky one); the damage is a throw of its own. Without the field nothing changes.
+- The catalog: marked where the text or the range says it (92 spells and powers); a spell that only gives a weapon, a later
+  attack or an effect with its own touch is not marked. Tests: ui/test_p87c.

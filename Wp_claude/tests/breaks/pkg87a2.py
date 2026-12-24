@@ -4,6 +4,8 @@ U = ("ui/test_p87a2u.py",)
 G = ("core/test_p87b_gm.py",)
 C = ("ui/test_p87c.py",)
 M = ("ui/test_p87m2.py",)
+H = ("core/test_p87e_settings.py",)
+T = ("core/test_p87e_crash.py",)
 
 ENTRIES = [
     dict(id="p87a2-grade-lost", file="wp/model/grades.py", old="    return max(mine, gift, key=GRADES[what].index)",
@@ -27,4 +29,12 @@ ENTRIES = [
     dict(id="p87a2-price-moves", file="wp/commands/move_cmds.py", old="    new = mvt.moved(new) if w.moves else new\n",
          new="    new = mvt.moved(new, info.get(\"actions\", 1)) if w.moves else new\n", suites=M,
          rule="D1: one press = one movement, whatever its price"),
+    dict(id="p87a2-settings-raw", file="wp/settings/heal.py", old="        if v is None or like is not None and not _fits(v, like):\n            continue\n",
+         new="", suites=H, rule="E1: a field that cannot be read = its default"),
+    dict(id="p87a2-crash-silent", file="wp/app/crash_trace.py", old="            faulthandler.enable(file=self.file, all_threads=True)\n",
+         new="", suites=T, rule="E2: a crash leaves its lines"),
+    dict(id="p87a2-shutdown-crash", file="wp/app/crash_trace.py", old="    if lines and lines[-1] == CLOSING:\n        return ()\n",
+         new="", suites=T, rule="E2: closing by Windows is no crash"),
+    dict(id="p87a2-crash-names", file="wp/app/report_log.py", old="scrub(x, self.roots) for x in lines", new="x for x in lines",
+         suites=T, rule="E2: the log is cleaned of folder names"),
 ]

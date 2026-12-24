@@ -29,3 +29,12 @@ The window «Создание персонажа»: trying races, classes and pu
 ## Preview and drafts [OWNER]
 - The preview is the real program with a copy of the character: what is done there is not kept.
 - A closed window keeps the draft; drafts can be continued, copied, deleted and compared. A draft is not a character.
+
+## From the GM [OWNER 2026-12-24, package 87A2 B]
+- The switch «Бесплатно, решение ГМ» stands on the steps race, class, training and things; off at the start. What is taken
+  while it is on costs nothing, has the mark «от ГМ» and can be taken back alone.
+- A gift is the base: it is applied before what is bought in the same part, and the price of what is bought stays as if the
+  gift were not a purchase. The level of a weapon group may be given at once; the level again replaces the given one.
+- While it is on, the limits of a choice (how many talents, "choose one") are not counted. Gifts of the training stay when the
+  race or the class changes. After the creation the GM gives with the editor of the program.
+- Tests: core/test_p87b_gm, ui/test_p87b_ui.

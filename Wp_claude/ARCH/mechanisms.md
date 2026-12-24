@@ -713,8 +713,10 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   exception to "warn, never block").
 
 ## Ways of a wheel item (the outer circle)
-- What: (package 83 F) an item of a radial menu may have "ways": the cells of an outer circle. Only attacks and
-  maneuvers have them, in any menu (own ones too). The word "ring" is only ours; on screen: "outer circle".
+- Mark (package 87A): the menu "attacks" is a wheel of its own now (wp/app/strike_wheel.py, wp/ui/strike_wheel.py; kinds,
+  weapons, small circles); this section is about the items of all the other menus.
+- What: (package 83 F) an item of a radial menu may have "ways": the cells of an outer circle. Attacks, maneuvers and
+  (package 87A2) spells with a roll to hit have them, in any menu (own ones too). The word "ring" is only ours; on screen: "outer circle".
 - Data: none saved: wp/app/radial_ways.py builds Way(..., do) from the character; numbers of the circle in
   wp/app/radial.py (reach, per_page, row, cell_at, move: Qt-free). Code: radial_ways.of(session, tr, cell) - a new kind of
   item gets ways by one function there and one branch in radial_ring.press; wp/ui/radial_ring.py (drawing, the press),
@@ -768,3 +770,21 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Rules: RULES/modules.md "Organisations", RULES/items_tabs.md.
 - Tests: model/test_p84k, test_p84m, ui/test_p84l; breaks/pkg84.py.
 - Limits: other rule sets show and count nothing, the data stay; no message when a bonus comes or goes.
+
+## What an ability gives and does by one press (package 87A2)
+- What: grades of armor / shield / weapon as data of the ability (`grants`), the kinds of its choice (skill, stat, list, weapon),
+  one press = the price, the throw, the status, the resource that comes back.
+- Data: class_abilities entries `grants`, `choice`, `does`, `actives[...]` (at_cast, choose, throw, ask_pool, status_amount).
+- Code: wp/model/grades.py, throws.py; wp/commands/press_cmds.py (parts of a press); wp/app/throw_rows.py, strikes.py; ui/throw_ui.py.
+- Commands: use_active, cast_spell(ticks), throw_damage(ends). The code never names an ability.
+- Old files: wp/storage/entry_fill.py + rules_data/entry_changes.json (made by the package, never by hand).
+- Rules: RULES/classes.md "One press". Tests: model/test_p87a2a, test_p87a2w, ui/test_p87a2u; breaks/pkg87a2.py.
+
+## The ways of moving (package 87A2)
+- What: rules_data/moves.json (id, cost = a preset of actions.cost_presets, moves, status); wp/model/moving.py.
+- Commands: move(way, name, note). Views: the arrow beside "Movement" (ui/moving_menu.py), cells of the panel, wheels and keys
+  (quick_commands.json, how "moving"). Rules: RULES/combat.md "Movement". Tests: ui/test_p87m2.
+
+## The trace of a crash (package 87A2)
+- What: <data>/log/running.txt while the program runs (wp/app/crash_trace.py): journal lines + faulthandler; removed at a normal
+  end; the next start writes it into the usual log (report_log.crashed) and says so once. Tests: core/test_p87e_crash.

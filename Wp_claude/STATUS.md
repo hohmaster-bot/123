@@ -1,7 +1,9 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: release. The owner named it «1.0 Демо» (package 81); the inner version stays the date.
-Last finished package: 87A (the damage as a throw of its own, switches of the damage, movements of the round, the wheel
+Last finished package: 87A2 (the renegade's secrets in one press, gifts of the GM, spells with a roll to hit, the ways of
+moving, broken settings, the trace of a crash; report `Wp_claude/tests/PACKAGE87A2_REPORT.md`).
+Before it: 87A (the damage as a throw of its own, switches of the damage, movements of the round, the wheel
 of the attacks with the repeat, new fields of a technique; repairs of 86; report `Wp_claude/tests/PACKAGE87A_REPORT.md`).
 Before it: 86 (throws into Roll20, names of a rule set, module filter, «Даунтайм», the professionalism card), 85 (named
 weapons, three styles of Ranniag, goods of six shops), 84 (combat log, organisations), 83 (special attacks), 82, 81, 80.
@@ -14,7 +16,7 @@ Walkthrough: `Wp_claude/tests/walkthrough/p77_*.py`, `p81_lite.py`; live steps: 
   check with the real mouse is done (tests/live/p87_live.ps1). NOT done: Setup over an installed program, the real Roll20.
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Open: OPEN_QUESTIONS.md; the older ones in one Russian line each with a recommendation:
-  Wp_claude/tests/QUESTIONS_RC.md. Q532-Q543 closed; open from 85-87A: Q564-Q591 (Q551-Q563 archived).
+  Wp_claude/tests/QUESTIONS_RC.md. Q532-Q543 closed; open from 85-87A: Q564-Q600 (Q582, Q583, Q589, Q591 archived).
   Russian texts: TRANSLATION_TODO.md (spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)

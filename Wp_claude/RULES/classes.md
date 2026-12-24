@@ -255,3 +255,12 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
   over). Making or changing one costs 25 mana, in portions; removing is free. A bonus acts when it is finished AND the
   player is in the tower ("I am in the tower" = a status; a character without that status is in, Q581). Library: the
   player chooses the four knowledge skills. Battle, bronze, source, field, secret, maze: text only (Q579).
+
+## One press of an ability [OWNER 2026-12-24, package 87A2 A]
+- One press = its price, its throw and its status; one undo. A price that cannot be paid refuses the whole press; anything
+  else only warns (no weapon in the hands: the energy is paid, the bonus goes nowhere).
+- With a roll to hit the press throws the hit and the lucky one, the damage is a throw of its own; without one the damage goes
+  with the press. «При заклинании» = a tick for the next cast, paid by the cast, off after it.
+- A talent may give a grade of armor, shield or weapon: the higher of the given and the bought one counts; the talent gone =
+  the grade gone.
+- Tests: model/test_p87a2a, ui/test_p87a2u.

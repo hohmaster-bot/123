@@ -150,3 +150,5 @@ Owner (package 85, 2026-12-24, the text of the package; RULES/weapons.md): Q551,
 Owner (package 86, 2026-12-24, the text of the package; RULES/buffs.md, weapons.md): Q566 closed: replaced: «Цельность» gives 2 of the lost maximum balance back. Q568 closed: replaced: «Концентрация» works on bows only. Q569 closed: as built (both «Пик Дракона» stay).
 
 Owner (package 87A, 2026-12-24, the text of the package; RULES/training.md): Q102 and Q578 closed: replaced: the course of attention is separate for every exchange; the courses bought before count for all of them until shared out.
+
+Owner (package 87A2, 2026-12-24, the text of the package; RULES/combat.md, classes_magic.md): Q582 closed by the list of the ways of moving. Q583 closed: as built. Q589 closed: done. Q591 closed: no, a teleport is no movement.

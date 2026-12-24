@@ -688,6 +688,20 @@ same tick. A free attack by a maneuver is not built.
 - A status may end by a movement. Conditions: `moved_ge:N` (this round), `still` (none in this and the last round).
 - Tests: two movements 2 / new round 0 and 2; +4 with moved_ge:1 on a marked technique: first press +0, the second +4.
 
+##### The ways of moving [OWNER 2026-12-24, package 87A2 D; his document of actions]
+| Way | Actions | A movement | What else |
+|---|---|---|---|
+| Движение | 1 | yes | up to the base speed |
+| Шаг | 1 | no | 5 feet |
+| Шаг из зоны угрозы | 1 | yes | the same step out of a threatened cell |
+| Встать; Ползти; Сесть / слезть | 1 | yes | |
+| Разбег | 2 | yes | until the end of the round «+2 к атакам по выбранному противнику» (words, the player adds it) |
+| Бег | 3 | yes | no dodge bonus until the start of the next round |
+| Ускользание | 3 | yes | double speed |
+- One press = one movement, whatever its price. «Кувырок», «Сальто» and the reaction «Кувырок (движение)» are words with the
+  button «+1 движение» (no actions). A teleport is no movement; the tick in the form of a spell stays for the player.
+- Tests: ui/test_p87m2.
+
 #### The wheel of the attacks [OWNER 2026-12-24, package 87A M6b]
 - From the inside: the middle (the last attack again), the kinds (ordinary, aimed, aggressive, the techniques, marked ones
   first), the armed weapons of the lit kind with two circles «+5» and «Урон», behind them the add-ons («+1d8»). No crit, no x2,
@@ -1406,6 +1420,14 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
 - [OWNER, package 16 B] Circles 0-9 ONLY: no circle 10 or above anywhere (rules, data, code). cast_spell and
   learn_spell refuse any other circle with a reason.
 
+#### Spells with a roll to hit [OWNER 2026-12-24, package 87A2 C]
+- The field «нужен бросок на попадание»: none / ranged touch / melee touch / ordinary ranged / ordinary melee. Touch and
+  ordinary take the same number of the sheet (ranged: Dex + BAB, melee: Str + BAB with everything that changes them); the word
+  says against which AC the GM compares it.
+- The cast pays and throws the hit (with the lucky one); the damage is a throw of its own. Without the field nothing changes.
+- The catalog: marked where the text or the range says it (92 spells and powers); a spell that only gives a weapon, a later
+  attack or an effect with its own touch is not marked. Tests: ui/test_p87c.
+
 ## File: classes.md
 
 ### Classes catalog [OWNER 2026-12-07, package 45]
@@ -1665,6 +1687,15 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
   over). Making or changing one costs 25 mana, in portions; removing is free. A bonus acts when it is finished AND the
   player is in the tower ("I am in the tower" = a status; a character without that status is in, Q581). Library: the
   player chooses the four knowledge skills. Battle, bronze, source, field, secret, maze: text only (Q579).
+
+#### One press of an ability [OWNER 2026-12-24, package 87A2 A]
+- One press = its price, its throw and its status; one undo. A price that cannot be paid refuses the whole press; anything
+  else only warns (no weapon in the hands: the energy is paid, the bonus goes nowhere).
+- With a roll to hit the press throws the hit and the lucky one, the damage is a throw of its own; without one the damage goes
+  with the press. «При заклинании» = a tick for the next cast, paid by the cast, off after it.
+- A talent may give a grade of armor, shield or weapon: the higher of the given and the bought one counts; the talent gone =
+  the grade gone.
+- Tests: model/test_p87a2a, ui/test_p87a2u.
 
 ## File: resources.md
 
@@ -3753,6 +3784,15 @@ The window «Создание персонажа»: trying races, classes and pu
 - The preview is the real program with a copy of the character: what is done there is not kept.
 - A closed window keeps the draft; drafts can be continued, copied, deleted and compared. A draft is not a character.
 
+#### From the GM [OWNER 2026-12-24, package 87A2 B]
+- The switch «Бесплатно, решение ГМ» stands on the steps race, class, training and things; off at the start. What is taken
+  while it is on costs nothing, has the mark «от ГМ» and can be taken back alone.
+- A gift is the base: it is applied before what is bought in the same part, and the price of what is bought stays as if the
+  gift were not a purchase. The level of a weapon group may be given at once; the level again replaces the given one.
+- While it is on, the limits of a choice (how many talents, "choose one") are not counted. Gifts of the training stay when the
+  race or the class changes. After the creation the GM gives with the editor of the program.
+- Tests: core/test_p87b_gm, ui/test_p87b_ui.
+
 ## File: summons.md
 
 ### Summons [OWNER 2026-11-26, 2026-12-07; package 48]
@@ -4256,3 +4296,4 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | stat: | ability score (stat:str ... stat:cha): typed bonuses stack by the normal rules; the modifier and everything built on it follow |
 | switch: | a choice rule switch (switch:at_negative_hp): the effect note is the value (package 36, switches.json) |
 | temp_hp | own temp HP of the character (manual source rows, own feats / items; package 35, owner Q229): added on read, spent by damage after the 'by button' pool and before buff temp HP (counted in temp_hp_spent), cleared by the short rest; temp HP from an external effect is a status (temp_hp_left) |
+| touch_shield | 1 = the shield bonus counts for the touch AC too (package 87A2) |

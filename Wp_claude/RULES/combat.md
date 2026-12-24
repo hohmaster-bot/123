@@ -358,6 +358,20 @@ same tick. A free attack by a maneuver is not built.
 - A status may end by a movement. Conditions: `moved_ge:N` (this round), `still` (none in this and the last round).
 - Tests: two movements 2 / new round 0 and 2; +4 with moved_ge:1 on a marked technique: first press +0, the second +4.
 
+### The ways of moving [OWNER 2026-12-24, package 87A2 D; his document of actions]
+| Way | Actions | A movement | What else |
+|---|---|---|---|
+| Движение | 1 | yes | up to the base speed |
+| Шаг | 1 | no | 5 feet |
+| Шаг из зоны угрозы | 1 | yes | the same step out of a threatened cell |
+| Встать; Ползти; Сесть / слезть | 1 | yes | |
+| Разбег | 2 | yes | until the end of the round «+2 к атакам по выбранному противнику» (words, the player adds it) |
+| Бег | 3 | yes | no dodge bonus until the start of the next round |
+| Ускользание | 3 | yes | double speed |
+- One press = one movement, whatever its price. «Кувырок», «Сальто» and the reaction «Кувырок (движение)» are words with the
+  button «+1 движение» (no actions). A teleport is no movement; the tick in the form of a spell stays for the player.
+- Tests: ui/test_p87m2.
+
 ## The wheel of the attacks [OWNER 2026-12-24, package 87A M6b]
 - From the inside: the middle (the last attack again), the kinds (ordinary, aimed, aggressive, the techniques, marked ones
   first), the armed weapons of the lit kind with two circles «+5» and «Урон», behind them the add-ons («+1d8»). No crit, no x2,

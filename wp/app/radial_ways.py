@@ -133,8 +133,9 @@ def _spell(session, tr, cell):
     moment = st.spell_now(tr, session, sp.spid)
     row = moment.hits[0].row
     why = qc.state(session, tr, session.setting("language"), cell).why
-    out = [Way(tr("radial.spell_hit"), tr("throw.hit." + row["hit"]), num.signed(row["to_hit"]), (CAST, sp.spid),
-               tr("radial.spell_hit_text", n=num.signed(row["to_hit"])), why)]
+    bonus = num.signed(row["to_hit"])
+    out = [Way(tr("radial.spell_hit"), bonus, bonus, (CAST, sp.spid),
+               "%s, %s" % (tr("radial.spell_hit_text", n=bonus), tr("throw.hit." + row["hit"])), why)]
     if row["dice"] or row["damage"] or row["parts"]:
         text = st.button_text(tr, session, moment)
         out.append(Way(tr("strike.wheel.hurt"), text, text, (HURT, sp.spid), tr("strike.damage", text=text)))

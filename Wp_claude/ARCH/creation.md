@@ -30,3 +30,8 @@ files directly in the folder are). A draft of a newer version is not written ove
 ## Tests
 `core/test_p82_creation.py`, `ui/test_p82_ui.py`, breaks `pkg82.py`; the player: `walkthrough/p82_creation.py`
 (1024 / 1366 / 1920, dark and light, every scale). The built program: `--selftest` makes a character in the window.
+
+## Gifts of the GM (package 87A2)
+A step may have `"gm": true` (`wp/app/creation_gm.py`): applied before the paid ones of its part with a full purse that is given
+back (`given`), so prices of the paid steps do not change. The switch is one for the four steps (`DraftSession.giving`). A draft
+of an older version has no mark = everything paid. Window: `wp/ui/creation_gm.py`.

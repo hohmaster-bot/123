@@ -810,3 +810,11 @@ Where the answer lives: ARCH/decision_log.md. Add new moved entries at the END; 
 - Q569 | Пакет 85: «Пик Дракона» А (рукопашный бой), Б (кастеты) и Крушащее сделаны отдельными приёмами; обычный «Пик Дракона» (2 баланса) остаётся доступен и кулаками после 7 уровня. Должны ли А и Б заменять обычный? | остаётся | допущение (пакет 85)
 - Q578 | Пакет 86: «Курс внимания» прибавляется и к квестам дворов по Мудрости: max(1, Мдр) + курс за 1 внимание (как у остальных трат, Q102). Так? | прибавляется | да
   Closed (owner, package 87A): replaced: the course is separate for every exchange (training.md "Attention course").
+- Q582 | Пакет 87A: шаг на 5 футов не считается движением (кнопку для него не делали). Верно? | не считается | да |
+  Closed (owner, package 87A2): the list of the ways of moving answers it: a step of 5 feet is no movement, a step out of a threatened cell is one (combat.md "The ways of moving").
+- Q583 | Пакет 87A: статус «снимается при движении» спадает от кнопки «Движение» и вне боя, хотя счётчик движений там не идёт. Так? | спадает | да |
+  Closed (owner, package 87A2): as built: a status that ends with a movement falls out of combat too.
+- Q589 | Пакет 87A: у заклинаний в данных нет пометки «нужен бросок на попадание», поэтому двух кружков у них нет. Добавить такую галочку заклинанию (и чем бросать: Ловкость + ББА, касание)? | добавить в 88 | да |
+  Closed (owner, package 87A2): done: the field «нужен бросок на попадание» (classes_magic.md "Spells with a roll to hit").
+- Q591 | Пакет 87A: каталожные заклинания, которые переносят самого заклинателя (телепорт, дверь измерений, Bladed Dash и т.п., 14 штук), помечены как движение. Верно? | да | да |
+  Closed (owner, package 87A2): no: a teleport is no movement, the mark is taken off the 14 spells; the tick in the form stays.

@@ -101,7 +101,7 @@ def _():
     radial_ring.press(w, rc._run(w), ways[0])
     first, paid = rolls(w), mana(s) < before
     radial_ring.press(w, rc._run(w), ways[1])
-    return tuple((x.do[0], x.number.split(" ")[0]) for x in ways), first, paid, rolls(w)
+    return tuple((x.do[0], x.price.split(" ")[0]) for x in ways), first, paid, rolls(w)
 
 
 @S.case("no damage", "a spell whose damage the program does not know has only the circle of the roll", ("cast",))

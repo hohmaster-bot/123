@@ -7,8 +7,8 @@ from wp.settings import schema as sch
 LISTS = {"panels": "panel", "cells": "cell", "elements": "element", "radial_menus": "", "notes": "", "pages": "", "strips": None,
          "quick_layout": None}          # the records of a list: the table of their fields; "" = needs an id; None = as it is
 NEEDS = {"pages": {"panels": list}, "radial_menus": {"source": str, "items": list}, "notes": {"target": str, "text": str}}
-TOP = {"values": dict, "profiles": dict, "active": dict, "quick_buttons": list, "images": list, "image_for": dict, "designs": list,
-       "design": str, "owners": dict, "owner": str, "counter": int, "retired": list}
+TOP = {"values": dict, "profiles": dict, "active": dict, "quick_buttons": list, "images": list, "image_for": dict,
+       "designs": list, "design": str, "owners": dict, "owner": str, "counter": int, "retired": list}
 
 
 def _is(value, t):
@@ -142,5 +142,6 @@ def healed(data, shipped):
                            else {k: v for k, v in d.items() if k != "content"} for d in data["designs"] if isinstance(d, dict)]
     if "owners" in data:
         data["owners"] = {n: dict(o, own=_parts(o["own"], shipped)) if isinstance(o.get("own"), dict)
-                          else {k: v for k, v in o.items() if k != "own"} for n, o in data["owners"].items() if isinstance(o, dict) and isinstance(o.get("design"), str)}
+                          else {k: v for k, v in o.items() if k != "own"} for n, o in data["owners"].items()
+                          if isinstance(o, dict) and isinstance(o.get("design"), str)}
     return data
