@@ -39,15 +39,17 @@ def cell_row(w, name):
 
 
 @S.case("weapon-kind", "a weapon shows its own picture, else the one of its group, else the common weapon; kept on the item",
-        ("w:axe", "w:weapon", "w:weapon", "w:dagger", "axe"))       # package 84: never the fist from a group
+        ("w:axe", "w:weapon", "w:weapon", "w:dagger", "axe", "w:club"))  # package 84: never the fist from a group
 def _():
     s, w = hero("d-kind")
     make(w, "weapon", {"name": "Chopper", "damage_medium": "1d8", "hands": "1", "icon": "axe"}, rows=(("groups",
          {"group": "contact"}), ))
     make(w, "weapon", {"name": "Knuckle", "damage_medium": "1d3", "hands": "1"}, rows=(("groups", {"group": "contact"}), ))
     s.dispatch("add_entry", collection="items", record=Item("odd", "Odd", kind="weapon", carried=True))
+    s.dispatch("add_entry", collection="items", record=Item("stick", "Stick", kind="weapon", carried=True,
+                                                            groups=("basic_simple",)))       # its group has a club
     dagger = next(e for e in _shipped() if e["id"] == "dagger")
-    return code(s, "Chopper"), code(s, "Knuckle"), code(s, "Odd"), ic.entry(s, "weapons", dagger), item(s, "Chopper").icon
+    return code(s, "Chopper"), code(s, "Knuckle"), code(s, "Odd"), ic.entry(s, "weapons", dagger), item(s, "Chopper").icon, code(s, "Stick")
 
 
 def _shipped():

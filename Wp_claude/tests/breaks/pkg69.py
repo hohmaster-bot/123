@@ -69,7 +69,7 @@ ENTRIES = [
     dict(id="p69-set-hp", file=DLG, old="            self.page.run(\"set_item_hp\"", new="            0 and self.page.run(\"set_item_hp\"", suites=U,
          rule="part A: the durability is changed by hand"),
     # ------------------------------------------------------------ C: the doll, unarmed
-    dict(id="p69-own-picture", file=DOLL, old="            pic = own or si.pixmap(", new="            pic = si.pixmap(", suites=U,
+    dict(id="p69-own-picture", file=DOLL, old="pic = (ui_icons.thing_pixmap(s, it, gear, toks, PIC_PX, colors[\"text\"]) if it is not None", new="pic = (si.pixmap(entry, colors[\"muted\"], PIC_PX) if it is not None", suites=U,
          rule="part C: the picture of the item replaces the slot picture"),
     dict(id="p69-fits", file=GL, old="    return [it for it in bag if gear[\"slots\"][it.iid] == want],", new="    return [],", suites=U,
          rule="part C: a click on an empty slot lists the fitting items"),

@@ -27,8 +27,8 @@ ENTRIES = [
     dict(id="p79-big-declined", file=BT, old="            self.declined.add(tab)\n", new="            pass\n", suites=PB,
          rule="0b: Fold is remembered for the tab"),
     # ------------------------------------------------------------ A: data and keys
-    dict(id="p79-favorites", file="wp/app/quick_more.py", old="return marked or tuple(r for r in rows if r[\"available\"])",
-         new="return tuple(r for r in rows if r[\"available\"])", suites=PC, rule="A: the marked maneuvers only"),
+    dict(id="p79-favorites", file="wp/app/radial_data.py", old="key=lambda r: not qm.is_favorite(session, r[\"id\"]))",
+         new="key=lambda r: 0)", suites=PC, rule="A: the marked maneuvers only"),
     dict(id="p79-pair", file=KT, old="if a != action and _together(a, action) and is_menu(a) == is_menu(action)",
          new="if a != action and _together(a, action)", suites=PC, rule="A: a key for a page and a menu is no conflict"),
     # ------------------------------------------------------------ B: holding a key

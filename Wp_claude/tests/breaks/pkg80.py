@@ -44,7 +44,7 @@ ENTRIES = [
          suites=PC, rule="0b.5: the data is copied before the first start of another version"),
     dict(id="p80-moved", file="wp/catalog/store.py", old="            eid = self.meta.get(\"moved\", {}).get(eid) if self.meta else None",
          new="            eid = None", suites=PC, rule="0b.6: a renamed id finds its new entry"),
-    dict(id="p80-only-add", file="wp/storage/character_io.py", old="    SpellStatus,\n", new="", suites=PC,
+    dict(id="p80-only-add", file="wp/storage/character_io.py", old="    SpellStatus, Organisation, OrgLine,\n", new="    Organisation, OrgLine,\n", suites=PC,
          rule="0b.1: nothing that was saved by the release disappears"),
     # ------------------------------------------------------------ A: where the data is, the log
     dict(id="p80-data-beside", file="wp/app/paths.py", old="        return long_form(os.path.join(program_dir(), INSTALLED))",

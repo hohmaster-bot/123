@@ -14,8 +14,8 @@ ZV, FV = "wp/model/ac_zones_view.py", "wp/model/formula_vars.py"
 
 ENTRIES = [
     # ------------------------------------------------------------ A: rule corrections
-    dict(id="p81-wear-counter", file=MC, old="        return itm.with_counter(it, max(0, c[0] - n))\n",
-         new="        it = itm.with_counter(it, max(0, c[0] - n))\n", suites=PA,
+    dict(id="p81-wear-counter", file="wp/model/mission.py", old="        elif itm.tracked(it):\n",
+         new="        if itm.tracked(it):\n", suites=PA,
          rule="A1: a thing with charges loses them INSTEAD of HP"),
     dict(id="p81-flank-mode", file=AC, old="lose_dex=mode in (FLAT_FOOTED, FLANK),", new="lose_dex=mode == FLAT_FOOTED,",
          suites=PA, rule="A3: the FLANK mode loses the dodge"),
@@ -39,8 +39,8 @@ ENTRIES = [
     # ------------------------------------------------------------ C: stacks, damage taken, Vulnerability
     dict(id="p81-stack-bonus", file=EF, old="out.extend(e.as_bonus(s.name, ctx) for e in effects_of(s))",
          new="out.extend(e.as_bonus(s.name, ctx) for e in s.effects)", suites=PC, rule="C1: a status x3 counts three times"),
-    dict(id="p81-stack-own", file=EF, old="    return 1 if n <= 1 or uses_stacks(status) else n\n",
-         new="    return 1 if n <= 1 else n\n", suites=PC, rule="C1: a status that reads stacks itself is not multiplied again"),
+    dict(id="p81-stack-own", file=EF, old="    if n <= 1 or status.attacks or uses_stacks(status):",
+         new="    if n <= 1 or status.attacks:", suites=PC, rule="C1: a status that reads stacks itself is not multiplied again"),
     dict(id="p81-stack-flags", file=EF, old="    if n == 1 or e.value == ALL or e.note == REPLACE or",
          new="    if n == 1 or e.note == REPLACE or", suites=PC, rule="C1: 'all' is no amount"),
     dict(id="p81-stack-tick", file="wp/core/tick.py", old="amount = max(0, -ef.tick_hp(s))", new="amount = max(0, -s.per_tick_hp)",

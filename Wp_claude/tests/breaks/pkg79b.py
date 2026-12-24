@@ -45,7 +45,7 @@ ENTRIES = [
     dict(id="p79b-price-short", file=PU, old="        return price_of(ch, pid, p), e", new="        return None, e",
          suites=PC, rule="C: the price is said when there is not enough training"),
     # ------------------------------------------------------------ D: the small pictures
-    dict(id="p79b-group-icon", file=IC, old="if found and found.get(\"icon\"):", new="if False:",
+    dict(id="p79b-group-icon", file=IC, old="if found and found.get(\"icon\") and found[\"icon\"] != FIST:", new="if False:",
          suites=PD, rule="D: without an own picture the one of the weapon group"),
     dict(id="p79b-squares", file=IC, old="\"heavy\": \"medium\", \"tower\": \"heavy\"", new="\"heavy\": \"light\", \"tower\": \"heavy\"",
          suites=PD, rule="D: a heavy shield is yellow"),
@@ -71,8 +71,8 @@ ENTRIES = [
          new="    return int(count)", suites=PF, rule="F: +0 / -5 / -10 / -20 and the last one stays"),
     dict(id="p79b-free-unqualified", file="wp/commands/attack_cmds.py", old="    if av.qualification(ch, record, item):",
          new="    if False:", suites=PF, rule="F: not qualified = no free attacks"),
-    dict(id="p79b-free-count", file="wp/app/attack_rows.py", old="replace(ch, iterative_count=0, attacks=attacks)",
-         new="replace(ch, attacks=attacks)", suites=PF, rule="F: a free attack takes no iterative penalty"),
+    dict(id="p79b-free-count", file="wp/app/attack_rows.py", old="replace(counted.free(ch), iterative_count=0, attacks=attacks)",
+         new="replace(counted.free(ch), attacks=attacks)", suites=PF, rule="F: a free attack takes no iterative penalty"),
     dict(id="p79b-series-lit", file="wp/ui/attack_list.py", old="            b.setChecked(i == now)",
          new="            b.setChecked(i == 0)", suites=PF, rule="F: the button of the next attack is lit"),
 ]

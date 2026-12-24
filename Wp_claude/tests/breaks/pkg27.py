@@ -97,8 +97,8 @@ ENTRIES += [
 D = ("app/test_pkg27_session.py",)
 T = ("app/test_topics.py",)
 ENTRIES += [
-    dict(id="p27-undo-keep", file="wp/app/session.py",
-         old="        state = replace(state, **{f: getattr(self.character, f) for f in KEEP_CURRENT})\n", new="", suites=D,
+    dict(id="p27-undo-keep", file="wp/app/steps.py",
+         old="        state = replace(state, **{f: getattr(self.character, f) for f in self._keep_current})\n        self.character, self._fight = self._journal_step(state, line", new="        self.character, self._fight = self._journal_step(state, line", suites=D,
          rule="F3 F17: undo keeps the current settings and journal"),
     dict(id="p27-noop", file="wp/app/session.py", old="        if result.state == self.character:     # nothing changed (F18)",
          new="        if False:     # nothing changed (F18)", suites=D, rule="F18: a no-op is not an undo step"),
@@ -155,8 +155,8 @@ ENTRIES += [   # review 5 F30: the 15 rules no content suite caught (breaks5.py 
          new="\"roll_modifier\": pain - morale}", suites=R, rule="the spell damage roll gets pain + morale"),
     dict(id="p27-r5-iter-cap", file="wp/model/iterative.py", old="    return min(0, int(base) + stg.value(ch, TARGET))",
          new="    return int(base) + stg.value(ch, TARGET)", suites=R, rule="an iterative step never above 0"),
-    dict(id="p27-r5-open-keeps-undo", file="wp/app/session.py", old="        self._undo, self._redo = [], []",
-         new="        pass", suites=R, rule="open / new clear the undo stacks"),
+    dict(id="p27-r5-open-keeps-undo", file="wp/app/session.py", old="        self._forget_steps()\n        self.notes = ()",
+         new="        self.notes = ()", suites=R, rule="open / new clear the undo stacks"),
     dict(id="p27-r5-backup-oldest", file="wp/app/files.py", old="    for p in backups_of(folder, name, sub):\n        try:",
          new="    for p in reversed(backups_of(folder, name, sub)):\n        try:", suites=R,
          rule="the restore takes the newest valid backup"),
