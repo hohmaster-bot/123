@@ -339,6 +339,11 @@ above and temp HP BEFORE the absorbers; the owner confirmed this order: Q151, cl
   at 0 and it is said ("needed 2, had 1"); never refused. Out of combat nothing is spent. "Spend / give back an action"
   stay.
 
+#### Free attack [OWNER 2026-12-24, package 84]
+A free attack is ALWAYS the ordinary attack with the weapon of the player's choice: no aimed, aggressive or special
+attack through «Свободная атака», by no way (list, wheel, reactions, Lite). A feat that allows more is a special attack
+with the price "0 actions, 1 reaction". A free attack takes nothing from a status for N attacks.
+
 #### Attack tag and iteration [OWNER]
 - Options spent in own turn may carry tag "attack" (player sets tags himself, spells needing attack roll too).
 - [OWNER 2026-12-22, package 79b: "-20 is the last"] The attacks of one round take +0, -5, -10, -20 (not -15); the
@@ -666,6 +671,21 @@ same tick. A free attack by a maneuver is not built.
   has the flag morale_active = in combat).
 - Tests: Str 14 (+2), BAB +2 -> melee +4; Dex 20 (+5), BAB +2 -> ranged +7; with pain 1 (penalty -1) -> +3 / +6;
   morale scale 4 out of combat -> no change, in combat +2.
+
+#### Combat log and undo [OWNER 2026-12-24, package 84 L]
+- While combat runs, every step is kept with the character before and after it, from «Начало боя» until the next combat
+  starts or the character is closed; not saved in the file.
+- One line can be cancelled by itself: ITS changes are turned round and put on the state of NOW; nothing after it is
+  recomputed. A number: now + (before - after), not under the least and not over the maximum of now; what was taken
+  from a layer goes back to that layer; a record the line put is taken away, a record it took away comes back; other
+  fields of a changed record go back only when nobody changed them since.
+- Actions, reactions and iteration belong to a round: they come back only when the line is of the present round.
+  «Нулевая инициатива» is cancelled like any line (what happened by itself is turned round; actions spent in the new
+  round stay spent). «Закончить бой» too. A cancelled line can be put back («Вернуть»). Both are ordinary undo steps.
+- «Откатить всё до этого места»: the state before that line, one undo step.
+- Example: Dragon (action -1, balance -10, x3), attack (action -1, x2), damage 12: cancel ONLY the attack -> actions +1,
+  x3, iteration back, the damage stays. Damage 6 with 4 temporary HP, heal 1, cancel the damage: 4 temporary back, HP +2
+  not over the maximum.
 
 ## File: buffs.md
 
@@ -1044,6 +1064,16 @@ of the status. Where RULES differ from PF1e, RULES win:
   (1 действие)»: 1 action (constant effect.status_shed_actions) takes one stack off, at one the status ends.
 - Tests: two stacks, a hit of 1 -> 5 HP and 5 balance; DR 3: 1 + 4 = 5 -> 2; +1 x3 = +3; morale +1 x3 and +2 x1 -> 3;
   "1d4" x3, all fours -> 12; stacks 10 refused.
+
+#### A status for N attacks [OWNER 2026-12-24, package 84]
+- A status without an end in time, shown «×N» (the mark of stacks): N attacks left, the numbers are NOT multiplied.
+  Every counted attack takes 1; at 0 it goes; it stays over rounds; the end of the combat removes it. One press = one
+  attack. «только в этом раунде» (off by default).
+- Which attacks: «этого стиля / группы» (default for a technique that belongs to one) or «любые». An attack not counted
+  takes nothing and gets nothing. A free attack takes nothing.
+- While it takes away the iterative penalty, counted attacks do not move the iteration either.
+- The player sets the number by hand in the status menu, any whole number; 0 removes.
+- Test: attack (0), dragon (x3), attack 0 (x2), new round (x2), attack 0 (x1), attack 0 (gone), attack 0, attack -5.
 
 #### One-time changes [OWNER, package 73; L2]
 Owner words: "любой источник может влиять на любой. Снижать хп, давать дебаф (статус) по окончанию с другим статусом".
@@ -2012,6 +2042,13 @@ Weights are in balks, «б» (gear.md "Weight", package 72); "L" in the lines be
 ним источники и возможность по образцу создавать свои." No code reads an old file in a special way: unknown fields are dropped,
 the rest of the file is taken as it is.
 
+#### Brand of a thing [OWNER 2026-12-23, package 84]
+The line «Бренд» of a thing is a list: «Без бренда», the organisations of the character, those of the catalog (choosing
+one also gives the character its card), «Свой текст...» (the old plain word). An organisation removed while things have
+it: the things keep its name as plain text. «Копировать код» carries an own-made organisation. The stamp stands in the
+lower right corner of the thing's picture (lower left in a cell of the quick panel), beside the name in lists with small
+icons; the strip of stamps at the top of «Инвентарь», «Кукла», «Разгрузка», «База». Count and bonuses: modules.md.
+
 ## File: gear.md
 
 ### Gear
@@ -2525,6 +2562,13 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
   Basic/simple: Dagger (1 gp, 1d3/1d4, 19+, 10 ft, weight L, P/S, finesse, 1H, HD 10, HP 1); Club (-, 1d4/1d6, 20+,
   weight 1, B, 1H, HD 5, HP 2); Quarterstaff (2 sp, 1d4/1d4 and 1d6/1d6, 20+, weight 1, B, 2H, HD 5, HP 2);
   Light crossbow (1 gp, 1d6/1d8, 19-20, 80 ft, weight 1, P, 2H, HD 3, HP 2); Bolts x10 (1 sp, weight L, HD 0, HP 1, ammo).
+
+#### A group and what follows it [OWNER 2026-12-24, package 84]
+Changing a group never makes the player set attacks up again or take a weapon off and on: groups, techniques, stances,
+resources, doll, attacks and wheels follow. A record whose group is not among the thing's groups counts as the automatic
+way (nothing in the file is lost). A group changed in the catalog reaches the character through ONE place; a character
+that was closed is refreshed on opening from the player's OWN catalog (one journal line). A technique removed from the
+group goes without an error and comes back when it is back; a changed name is seen everywhere.
 
 #### Weapon card details [OWNER]
 - Shield as a weapon [OWNER, package 5]: a shield can be used as a weapon, improvised (group "Contact") or as a
@@ -3515,6 +3559,39 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   max 0 + 0 + 3 = 3 (the spent BP is part of the max, rest.md).
 - Not built: the pursuit counter. Narrative only: level-up ritual, loot identification, merchants, clan help.
 
+#### Организации (бренды), только Ранниаг [OWNER 2026-12-23, package 84 A]
+- An organisation: name, link to its shop, text, a base bonus (effects and text), lines ("condition as text" with
+  effects and / or text, optionally one trigger or one button, optionally a chance for the end of a mission), a stamp
+  (5 forms, 9 colours). The catalog ships five (wp/catalog/data/organizations.json); the player makes his own under
+  «Создать...» -> «другое». On the character: a copy with the ticks of its lines. Taking costs nothing.
+- A thing has its organisation beside the old text «Бренд» (a plain word of the player, no organisation: gives and
+  disturbs nothing).
+- COUNT: things worn or in the hands, things in «Разгрузка», base buffs («Нематериальный»). NOT counted: the bag, plain
+  things at the base, destroyed things, a quantity of 0, a used up thing with 0 charges. A thing at 0 HP still worn
+  counts.
+- Exactly one organisation among the counted things (one thing is enough) -> it is ACTIVE: its base effects and the
+  ticked lines are effects of an ordinary source («Источники»: «Организация: ...»); no base slots, not a status. Two or
+  more: no bonus of any. The first bonus always works, the others the player ticks himself. No message when it comes or
+  goes: only the strip of stamps (one colour = works; all grey = two brands). Other rule sets: nothing shown or counted,
+  the data stay.
+- The five: Корпус Гача (Выживание +2, Знание (природа) +2; «Монстры 1+» БП +1); Железный Кулак (every thing
+  hardness +1; «Материализм 3+» chance 70 %); Архивариусы Мордо (Знание (история) +2, (религия) +2; «Хранитель клятв
+  1+» after a fight a button: +2 HP, or 1 BP when HP are full); Лавка Николы (Дипломатия +4, Харизма +1; buttons
+  «+1 мана», «+50 опыта»); Врачебный дом Кашит (ХП +4). The words of every line: the catalog file.
+- Tests: boots and cloak of Гача worn, a ring without brand: active, Выживание +2; tick «Монстры 1+»: БП max +1; a
+  potion of Кашит in «Разгрузка»: off; to the bag: on; used up in «Разгрузка»: on; a base buff of Кашит: off; a plain
+  chest of Кашит at the base: on.
+
+#### Конец миссии: шанс не терять ХП [OWNER 2026-12-23, package 84 B]
+- A ticked line of the ACTIVE organisation, or an effect of an item / status «Шанс не терять ХП в конце миссии, %».
+  Several sources: the LARGEST chance, never added. The program rolls d100 for EACH thing that would lose HP: a result
+  at most the chance = loses none. Things that lose charges / quantity instead: no roll. The brand is looked at BEFORE
+  the wear. (The second exception of "the program does not roll"; the first: status damage by rounds.)
+- After the wear one window (it can be copied), the same in the journal with the rolls: the brand's bonus worked, lost no
+  HP, lost 1 HP (left of most), lost 1 charge (left), broken or used up (only what came to 0 by this wear; «сломан» at
+  half HP is not listed). A thing with «Удалять, когда закончится» is named before it goes. One undo brings all back.
+- Test: chance 70, rolls 43, 88, 70, 71 for four things of 2 HP -> 2, 1, 2, 1.
+
 ## File: creation.md
 
 ### Creation of a character [OWNER 2026-12-23, package 82]
@@ -4022,6 +4099,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | natural_regen_percent | the HP a rest gives changed by this percent (100 = double; package 36, rule switch) |
 | no_dodge | no dodge bonus counts (package 83); the value is not used, write 1 |
 | no_iterative | attacks without the penalty of the round (package 83); the value is not used, write 1 |
+| no_wear_chance_pct | percent chance that a thing loses no item HP at the end of a mission (package 84 B); the largest one counts |
 | pain_cap | pain count at which the character dies (default 8) |
 | pain_penalty_per_pain | roll penalty per pain point (default 1; -1 makes 0, never below 0) |
 | pain_reduction | the effective pain lowered by N, never below 0 (package 36, rule switch) |

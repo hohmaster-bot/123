@@ -9,7 +9,7 @@ turn(now, back, done, same_round) -> a Character: `done` is the state the line m
 - actions, reactions and the series of attacks belong to a round: only with same_round.
 """
 import dataclasses
-from collections.abc import Mapping
+from typing import Mapping        # not collections.abc: a new module would refuse the update installer
 from dataclasses import replace
 
 from wp.commands import action_cmds, reaction_cmds

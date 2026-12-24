@@ -102,8 +102,8 @@ def _modules():
 
 # owner P4: the module list Classic, Godbound, Ranniag (data); the race entries filled from their files (27, 109);
 # All + Ranniag 119; the 6 classes have no module: All modules 6, Godbound 0 (an entry without a module is not found)
-S.case("modules", "module list; race abilities Godbound 27, Ranniag 109; All + Ranniag 119; classes 6, + Godbound 0",
-       (("classic", "psionics", "godbound", "ranniag"), 27, 109, 119, 6, 0, 0))(_modules)
+S.case("modules", "module list; race abilities Godbound 27, Ranniag 109; All + Ranniag 124; classes 6, + Godbound 0",
+       (("classic", "psionics", "godbound", "ranniag"), 27, 109, 124, 6, 0, 0))(_modules)
 
 
 def _packs():

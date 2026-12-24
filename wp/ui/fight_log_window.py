@@ -90,6 +90,15 @@ class Row(QFrame):
         return menu
 
 
+def _forget(win, session, heard, box):
+    """The window it stood over is gone and the log with it: nothing may still call it, the next press makes a new one."""
+    def gone(*_):
+        session.unsubscribe(heard)
+        if id(getattr(win, "fight_log", None)) == box:
+            win.fight_log = None
+    return gone
+
+
 class FightLogWindow(SizedDialog, QDialog):
     LEAST = (460, 420)
 
@@ -108,6 +117,7 @@ class FightLogWindow(SizedDialog, QDialog):
         self.message.hide()
         lay.addWidget(self.message)
         self.session.subscribe(self._heard)
+        self.destroyed.connect(_forget(win, self.session, self._heard, id(self)))
         self.rebuild()
         self.setup_size(win, KEY)
         place = dict(self.session.setting(PLACE) or {}).get(KEY)

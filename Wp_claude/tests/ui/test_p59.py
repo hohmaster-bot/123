@@ -111,7 +111,8 @@ def _parameters():
     will = tips["will"]
     opened = par.open_sources("cmd")
     shot = hover_shot(w, tips["speed"] + "\n\n" + tips["will"], "parameters_hover_dark.png")
-    strip_tips = [c.toolTip().replace(w.tr("tip.click_ot"), CLICK) for c in w.blocks["identity"].state.cells.values()]
+    strip_tips = [c.toolTip().replace(w.tr("tip.click_ot"), CLICK) for nid, c in w.blocks["identity"].state.cells.items()
+                  if nid != "round"]      # package 84: the round shows only in a fight
     w.close()
     return (len(ok), len(tips), (SOURCE + VOLSH + " (" + CLASS + ")") in will, opened is not None and
             opened.table.rowCount() > 0, all(good_tip(t) for t in strip_tips), shot)

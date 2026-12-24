@@ -146,7 +146,13 @@ def singles(m):
         p.click(w.page.buttons["add"], force=True)
         w.page.table.selectRow(at)
         pump()
-        p.click(w.page.buttons["new_file"], force=True) if w.page.buttons["new_file"].isEnabled() else print("new_file is grey")
+        more = w.page.buttons["new_file"]
+        if not more.isEnabled():
+            print("new_file is grey")
+        elif hasattr(more, "trigger") and not hasattr(more, "window"):      # package 79b: a line of the menu "More"
+            pr.opened(p, more.trigger)
+        else:
+            p.click(more, force=True)
     # the magic of a class typed by the player
     p = fresh("the class magic")
     pg = tab("class")(p)

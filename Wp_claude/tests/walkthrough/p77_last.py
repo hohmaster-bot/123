@@ -76,7 +76,10 @@ def forms(m):
             m.fresh()
             edit(m.p)
             m.p.step = "table " + form
-            dlg = pr.Walk.seen(pr.form(form, ids.get(form.split("_")[0], lambda: "")() if form != "items_unarmed" else "")(m.p))
+            if form == "items_unarmed":       # the form of the own copy of the bare fist: made from the doll
+                dlg = pr.Walk.seen(pr.opened(m.p, lambda: pr.Walk.show_tab(m.p, "doll").copy_ready()))
+            else:
+                dlg = pr.Walk.seen(pr.form(form, ids.get(form.split("_")[0], lambda: "")())(m.p))
             fields = [x for x in dlg.widgets.values() if hasattr(x, "add_row")]
             for t in fields[:6]:
                 if t.isEnabled() and t.add_button.isEnabled():

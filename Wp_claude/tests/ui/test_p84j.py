@@ -208,5 +208,25 @@ def _():
     return folded, short < 6, more, found
 
 
+@S.case("gone", "the window the log stood over is closed: nothing calls the dead log, the next press makes a new one",
+        (True, True, True))
+def _():
+    from PySide6.QtCore import QEvent
+    from PySide6.QtWidgets import QWidget
+    from wp.ui import fight_log_window
+    s, w = hero("gone")
+    fight(s, w)
+    over = QWidget()
+    first = fight_log_window.open_log(w, over)
+    over.deleteLater()
+    QAPP.sendPostedEvents(None, QEvent.DeferredDelete)
+    settle()
+    forgot = w.fight_log is None
+    said = s.dispatch("take_damage", amount=1).ok
+    second = log(s, w)
+    w.close()
+    return forgot, said, second is not first and len(second.rows) > 0
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

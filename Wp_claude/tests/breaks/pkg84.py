@@ -50,4 +50,7 @@ ENTRIES = [
     dict(id="p84-brand-after-wear", file=WEAR, old="                if pct and roll <= pct:",
          new="                if pct and roll <= chance(replace(ch, items=tuple(items) + ch.items[len(items):]))[0]:",
          suites=MISSION, rule="B: the brand is looked at before the wear"),
+    dict(id="p84-dead-log", file="wp/ui/fight_log_window.py",
+         old="        self.destroyed.connect(_forget(win, self.session, self._heard, id(self)))\n", new="",
+         suites=("ui/test_p84j.py",), rule="L2: a log that is gone is never called again"),
 ]

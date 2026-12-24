@@ -764,3 +764,17 @@ Where the answer lives: ARCH/decision_log.md. Add new moved entries at the END; 
   Closed (owner, package 83): as built.
 - Q543 | 82 C «Off in the preview: file menu»: the «Персонаж» menu also holds statuses, choices, the sheet. | only its file entries (and Lite) are off; Settings and Catalog work on a copy and nothing is kept | open (package 82)
   Closed (owner, package 83): as built.
+- Q544 | 83 E3 example «Fist +4»: by RULES (Q20) an unarmed fighter not trained to level 4 takes -4; should the fist be free of it for maneuvers? | no: Q20 stays, +4 holds for a trained fist | open (package 83)
+  Closed (owner, package 84): as built.
+- Q545 | 83 C+D test style «no dodge»: a stance that takes every dodge bonus off the AC, as one switch? | a new effect «без уклонения» (no_dodge) | open (package 83)
+  Closed (owner, package 84): as built.
+- Q546 | 83 C «Удар локтем», unarmed: an unarmed special attack needs empty weapon hands (as unarmed attacks did before); may an elbow strike be made with a dagger in hand? | no | open (package 83)
+  Closed (owner, package 84): as built.
+- Q547 | 83 D5 «после N атак»: what counts? | every press of an attack in combat, a free one too; out of combat and a press without a roll nothing | open (package 83)
+  Closed (owner, package 84, part 0.8): a status for N attacks (RULES/buffs.md); a free attack takes nothing.
+- Q548 | 83 D3 in Lite: the strip when the open page has neither «Напоминания» nor «Бой»? | not shown there | open (package 83)
+  Closed (owner, package 84): as built.
+- Q549 | 83 E1 «for every weapon»: aimed / aggressive for the fist and natural attacks too? | yes, for every attack record | open (package 83)
+  Closed (owner, package 84): as built.
+- Q550 | 83 F4: at the largest interface scale on 1024x768 the plate has no room beside the wheel | it lies on the side away from what is lit, over part of the wheel | open (package 83)
+  Closed (owner, package 84): as built.

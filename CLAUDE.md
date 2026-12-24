@@ -6,11 +6,15 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 83: special attacks (`wp/model/special.py`, `wp/commands/special_cmds.py`), style level lines + stance
+Last package: 84: the combat log with the undo of ONE line (`wp/commands/fight_turn.py`, `wp/app/steps.py`,
+`wp/ui/fight_log_window.py`), organisations / brands of Ranniag (`wp/model/organisations.py`, `wp/app/org_data.py`,
+`wp/ui/stamp.py`; RULES/modules.md), the end of a mission with a chance not to lose item HP (`wp/model/mission.py`), a
+status for N attacks, a group that follows its catalog (`wp/app/group_follow.py`). A NEW library module in wp/ makes
+the update installer refuse (ARCH/build.md). Report `Wp_claude/tests/PACKAGE84_REPORT.md`; open Q495, Q551-Q563.
+Before it 83: special attacks (`wp/model/special.py`, `wp/commands/special_cmds.py`), style level lines + stance
 price + the start-of-combat strip, actions spent by the press, the aimed / aggressive attack and ten maneuvers for
 everybody (`wp/model/standard.py`), the outer circle of the wheels (never «кольцо»; `wp/app/radial_ways.py`,
-`wp/ui/radial_ring.py`; ARCH/mechanisms.md "Ways of a wheel item"). The FULL break_check and the real mouse / keys:
-end of package 84. Report `Wp_claude/tests/PACKAGE83_REPORT.md`; open Q495, Q544-Q550.
+`wp/ui/radial_ring.py`; ARCH/mechanisms.md "Ways of a wheel item").
 Before it 82: the window «Создание персонажа» (RULES/creation.md, ARCH/creation.md: a draft = a list of choices
 built by the program's own commands `wp/app/creation.py`; `wp/ui/creation_*.py`; preview on a copy; drafts in
 `characters/drafts/`; «Создать» burns the training left). Before it 81: small rule corrections, the AC hover (`wp/app/ladder_text.py`),

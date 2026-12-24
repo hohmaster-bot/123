@@ -261,6 +261,8 @@ class Walk(object):
 
             def again(p, o=open_, a=area, c=cid, menu=isinstance(x, QMenu)):
                 w = self.find(o, a, c)
+                if w is None or not w.isEnabled():       # grey on the fresh character: this way to the window is shut
+                    return None
                 was = set(p.tops())
                 use(p, w)
                 new = [t[0] for k2, t in p.tops().items() if k2 not in was and isinstance(t[0], QMenu) == menu]

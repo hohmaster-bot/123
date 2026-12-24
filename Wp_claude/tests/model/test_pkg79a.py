@@ -100,7 +100,8 @@ def _():
     return held, view(on(run(c, ("deactivate_item", {"iid": "sw"}))))
 
 
-@S.case("shield", "a shield stays as it was: with a record it gets the Contact picks, held or not", ((12, 12), (12, 12)))
+@S.case("shield", "package 84 0.9(a): a record of a group the shield does not have counts as the automatic way (Contact), "
+        "which has no HP pick here", ((11, 11), (11, 11)))
 def _():
     shield = Item("sh", "shield", kind=SHIELD, hands=1, in_hands=True, shield=1, hp=11)
     c = hero(items=(shield,), attacks=(AttackRecord("r", "sh", "blades"),), weapons=mastery(*PICKS))

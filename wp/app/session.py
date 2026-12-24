@@ -338,6 +338,10 @@ class Session(Steps, Designs):
     def subscribe(self, fn):
         self._subscribers.append(fn)
 
+    def unsubscribe(self, fn):
+        if fn in self._subscribers:
+            self._subscribers.remove(fn)
+
     def dispatch(self, command, **params):
         if self.character is None:
             return DispatchResult(False, reason="no_character", params={})

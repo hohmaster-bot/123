@@ -79,7 +79,7 @@ def _undo_purchase():
 
 
 S.case("u-purchase", "pkg 25 A: learn a spell (1000 -> 970), undo -> 1000 and no spell, journal line undo, the "
-       "command's topics (package 55: + trainings, the catalog prices; package 68: + resources, the training left stands in the group Uchyot); redo -> 970", (970, (1000, 0, "undo", ("resources", "spells", "training", "trainings", "log")),
+       "command's topics (package 55: + trainings, the catalog prices; package 68: + resources, the training left stands in the group Uchyot); redo -> 970", (970, (1000, 0, "undo", ("resources", "maneuvers", "spells", "training", "trainings", "log")),
        (970, "redo")))(
     _undo_purchase)
 

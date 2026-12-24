@@ -5,6 +5,7 @@ from typing import NamedTuple
 
 from wp.app import ui_data
 from wp.model import organisations as og
+from wp.model.org_types import BUTTONS, COLORS, FORMS  # noqa: F401  (the windows read them here, D25)
 
 KIND = "organizations"
 OWN_TEXT = "text"                       # the choice "own text..." of the brand line
@@ -68,6 +69,11 @@ def strip(session, tr):
         rows += [tr("org.strip.two")] if two else working(ch, org, tr)
         tips[oid] = "\n".join(rows)
     return tuple(Sign(it.iid, org.form, "" if two else org.color, org.oid, tips[org.oid]) for it, org in pairs)
+
+
+def works(session, org):
+    """Is this organisation the active one now?"""
+    return og.state(session.character, org) == og.ACTIVE
 
 
 def state_text(session, tr, org):

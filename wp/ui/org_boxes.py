@@ -4,7 +4,7 @@ group_boxes.py: value() -> {"lines": rows}."""
 from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit, QSpinBox,
                                QVBoxLayout)
 
-from wp.model.org_types import BUTTONS
+from wp.app.org_data import BUTTONS
 from wp.ui import components as cp
 from wp.ui import create_boxes as cb
 from wp.ui.dialog_size import SizedDialog

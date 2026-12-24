@@ -728,9 +728,17 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   the INNER item is lit; a grey cell does nothing and says why.
 
 ## Organisations and the end of a mission (package 84 A, B)
-Records `wp/model/org_types.py`; `Character.organisations` (a copy with ticks), `Item.org` (beside the old text
-`Item.brand`). One count function `wp/model/organisations.py` (`active`): its effects join `derived_view.other_sources`,
-its triggers `trigger_view`, its chance `wp/model/mission.py` (one d100 per thing through `wp/core/dice.py`, source
-`SystemRandom`; tests give their own with `dice.using`). Commands `wp/commands/org_cmds.py`. Window: `wp/app/org_data.py`
-(what is shown), `wp/ui/stamp.py` (drawn stamps, tokens stamp_*), `brand_strip.py`, `org_cards.py`, `brand_field.py`,
-`org_boxes.py`, `mission_window.py`.
+- What: a thing has an organisation (brand); exactly one among the counted things makes it active and its effects work.
+  The end of a mission wears the things, with a chance not to lose item HP rolled thing by thing.
+- Data: records wp/model/org_types.py; Character.organisations (a copy with the ticks), Item.org (beside the old text
+  Item.brand). Shipped: wp/catalog/data/organizations.json.
+- Commands: wp/commands/org_cmds.py (take_org, edit_org, tick_org_line, remove_org, set_item_org, org_press);
+  end_mission (mechanics_cmds, the wear in wp/model/mission.py).
+- Views: one count function wp/model/organisations.py (active): its effects join derived_view.other_sources, its
+  triggers trigger_view. Window: wp/app/org_data.py (what is shown), wp/ui/stamp.py (drawn stamps, tokens stamp_*),
+  brand_strip.py, org_cards.py, brand_field.py, org_boxes.py, mission_window.py.
+- Numbers: constants mechanics.wear_hp, mechanics.wear_charges; d100 through wp/core/dice.py (SystemRandom; a test
+  gives its own source with dice.using).
+- Rules: RULES/modules.md "Organisations", RULES/items_tabs.md.
+- Tests: model/test_p84k, test_p84m, ui/test_p84l; breaks/pkg84.py.
+- Limits: other rule sets show and count nothing, the data stay; no message when a bonus comes or goes.

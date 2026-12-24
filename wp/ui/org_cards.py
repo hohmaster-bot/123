@@ -7,9 +7,8 @@ from PySide6.QtWidgets import (QCheckBox, QFrame, QHBoxLayout, QLabel, QMenu, QP
                                QWidget)
 
 from wp.app import org_data
+from wp.app.org_data import COLORS, FORMS
 from wp.app import ui_data
-from wp.model import organisations as og
-from wp.model.org_types import COLORS, FORMS
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui import stamp
@@ -74,7 +73,7 @@ class OrgCards(QScrollArea):
         mark.setMenu(self.stamp_menu(tr, org, toks, side, mark))
         head.addWidget(mark)
         head.addWidget(_label(org.name, "block_title"), 1)
-        state = _label(org_data.state_text(s, tr, org), "" if og.state(s.character, org) == og.ACTIVE else "muted")
+        state = _label(org_data.state_text(s, tr, org), "" if org_data.works(s, org) else "muted")
         head.addWidget(state)
         buttons = self.buttons[org.oid] = {}
         if org.link:
@@ -89,7 +88,7 @@ class OrgCards(QScrollArea):
         self.heads[org.oid] = state
         if org.text:
             lay.addWidget(_label("%s: %s" % (tr("org.always"), org.text)))
-        works = og.state(s.character, org) == og.ACTIVE
+        works = org_data.works(s, org)
         for line in org.lines:
             row = QHBoxLayout()
             tick = self.ticks[(org.oid, line.lid)] = QCheckBox(line.condition)
