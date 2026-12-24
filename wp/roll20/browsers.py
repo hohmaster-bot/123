@@ -12,6 +12,8 @@ KNOWN = (("opera_gx", "Opera GX", ("Opera GX", "opera.exe"), CHROMIUM),
          ("chrome", "Chrome", ("Google", "Chrome", "Application", "chrome.exe"), CHROMIUM),
          ("edge", "Edge", ("Microsoft", "Edge", "Application", "msedge.exe"), CHROMIUM),
          ("firefox", "Firefox", ("Mozilla Firefox", "firefox.exe"), FIREFOX))
+LAUNCHER = "launcher.exe"
+SHOWN = ("opera", "opera_gx", "chrome", "edge", "firefox")     # package 87A: the order of the list, all five always
 APP_PATHS = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\"
 
 
@@ -45,13 +47,30 @@ def _is(bid, path):
     return gx if bid == "opera_gx" else not gx
 
 
-def find(env=None, registry=app_paths, exists=os.path.isfile):
+def named(bid):
+    return next(name for key, name, _tail, _family in KNOWN if key == bid)
+
+
+def of_file(path, exists=os.path.isfile):
+    """(browser id, the program file) of a file the player pointed at; None = none of the five. Opera's shortcut leads to
+    launcher.exe: the browser itself lies beside it."""
+    folder, exe = os.path.split(os.path.normpath(path))
+    if exe.lower() == LAUNCHER:
+        path, exe = os.path.join(folder, "opera.exe"), "opera.exe"
+    if not exists(path):
+        return None
+    bid = next((b for b, _name, tail, _family in KNOWN if tail[-1] == exe.lower() and _is(b, path)), None)
+    return (bid, path) if bid else None
+
+
+def find(env=None, registry=app_paths, exists=os.path.isfile, own=None):
+    """own = {browser id: the file the player pointed at} (package 87A), before the known folders."""
     env = os.environ if env is None else env
     out = []
     for bid, name, tail, family in KNOWN:
-        paths = [os.path.join(r, *tail) for r in roots(env)]
+        paths = [(own or {}).get(bid) or ""] + [os.path.join(r, *tail) for r in roots(env)]
         paths += [p for p in registry(tail[-1]) if _is(bid, p)]
-        path = next((p for p in paths if exists(p)), None)
+        path = next((p for p in paths if p and exists(p)), None)
         if path:
             out.append(Browser(bid, name, path, family))
     return out

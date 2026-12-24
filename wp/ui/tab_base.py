@@ -37,8 +37,8 @@ class BasePage(GearPage):
             b.clicked.connect(lambda _=False, run=do: run())
         for w in (self.tower, self.slots_button, self.buy_slots):      # the counter stands first
             self.extra.insertWidget(0, w)
-        from wp.ui.action_table import ActionPanel
-        self.downtime = ActionPanel(self, "base")          # package 86 T3: attention into base points
+        from wp.ui.action_rows import ActionRows
+        self.downtime = ActionRows(self, "base")          # package 86 T3: attention into base points
         self.layout().addWidget(self.downtime)
 
     def open_buy(self):

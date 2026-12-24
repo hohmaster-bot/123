@@ -78,12 +78,12 @@ def _():
     return str(before - s.character.training) in said, s.character.abilities["str"].base
 
 
-def press(block, aid, **values):
+def press(block, aid, n=1, craft=False):
+    """n presses of the button of one row (package 87A: a press = exactly 1)."""
     p = page(block, "downtime")
-    p.values.setdefault(aid, {}).update(values)
-    p.show_data(p._tr, p.session)
-    p.rows_table.buttons[aid].click()
-    settle()
+    for _ in range(n):
+        p.rows_table.buttons[aid + (":craft" if craft else "")].click()
+        settle()
     return p
 
 
@@ -116,12 +116,11 @@ def _():
 
 @S.case("where", "the same actions where they belong: injuries, base, training", (
     ["attention_str_ot", "attention_str_heal", "remove_ot_comfort"], ["attention_int"],
-    ["exchange_comfort", "attention_dex"]))
+    ["attention_dex", "exchange_comfort"]))
 def _():
     _s, _w, block = hero("t-where")
     hurt, base, train = page(block, "injuries"), page(block, "base"), page(block, "training")
-    return (list(hurt.downtime.table.keys), list(base.downtime.table.keys),
-            [r[0] for r in train.cat_rows if r[0] in {a["id"] for a in actions.ACTIONS}])
+    return (list(hurt.downtime.keys), list(base.downtime.keys), list(train.exchange.keys))
 
 
 if __name__ == "__main__":

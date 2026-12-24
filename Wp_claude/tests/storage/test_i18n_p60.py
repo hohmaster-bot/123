@@ -21,6 +21,8 @@ PH = re.compile(r"\{[^{}]*\}")
 LATIN = re.compile(r"[A-Za-z][A-Za-z0-9_.]*")
 # Latin words a Russian text may hold, with the reason
 ALLOWED_LATIN = {
+    "opera.exe": "a browser file", "chrome.exe": "a browser file", "msedge.exe": "a browser file", "firefox.exe": "a browser file",
+    "GX": "the browser Opera GX (package 87A)",
     "L": "the weight unit of RULES (gear.md)", "N": "a number in a formula text", "X": "a number in a formula text",
     "d": "dice (d{die})", "d4": "dice", "d6": "dice", "d8": "dice", "d12": "dice", "d20": "dice", "d100": "dice",
     "x": "a skill family mark", "x2": "crit multiplier", "x3": "crit multiplier",

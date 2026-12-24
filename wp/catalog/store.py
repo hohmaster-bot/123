@@ -29,6 +29,7 @@ from dataclasses import dataclass, replace
 from typing import Any, Optional, Tuple
 
 from wp.core.frozen import FrozenDict
+from wp.i18n import names
 from wp.model import ids
 from wp import version as app_version
 from wp.storage import file_replace, newer, upgrades
@@ -166,6 +167,14 @@ def load(path):
         return loads(f.read(), path)
 
 
+def _worded(cat):
+    """The marks of a name ({~balance.gen}) in the texts of the shipped entries -> the word of the entry's rule set."""
+    if not any(MARKED in repr(e) for e in cat.entries):
+        return cat
+    return replace(cat, entries=tuple(freeze(names.fill_entry(e, e.get("module") or "classic")) if MARKED in repr(e)
+                                      else e for e in cat.entries))
+
+
 def shipped_path(kind):
     return os.path.join(SHIPPED_DIR, kind + ".json")
 
@@ -181,7 +190,7 @@ def load_shipped(kind):
     p = shipped_path(kind)
     if not os.path.exists(p):
         return None
-    base, more = load(p), extra_paths(SHIPPED_DIR, kind)
+    base, more = _worded(load(p)), extra_paths(SHIPPED_DIR, kind)
     if not more:
         return base
     both = _merged_files(kind, more, p)        # the file keeps its meta, title and source; the others add entries
@@ -193,7 +202,7 @@ def _merged_files(kind, paths, path):
     data = {"kind": kind, "format": FORMAT, "title": kind, "counter": 0, "retired": [], "meta": {}, "entries": []}
     sources, labels, moved = {}, [], {}
     for name in paths:
-        part = load(name)
+        part = _worded(load(name))
         data["retired"] += list(part.retired)          # package 80: removed / renamed ids of the module files
         moved.update(part.meta.get("moved", {}))
         data["meta"] = {"moved": moved} if moved else {}
@@ -207,6 +216,7 @@ def user_path(folder, kind):
     return os.path.join(folder, kind + ".json")
 
 
+MARKED = "{~"
 EXTRA = "__"                           # catalogs/<kind>__<name>.json: one more user file of the kind (package 22 B9)
 
 

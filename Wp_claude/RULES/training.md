@@ -137,6 +137,14 @@ Mechanical options:
 Narrative options (entered by hand when relevant):
 1. Get Wis (min 1) quests from courts until the next long rest.
 2. Story power options: IGNORE for now (owner).
+- THE COURSE IS SEPARATE FOR EVERY EXCHANGE [OWNER 2026-12-24, package 87A: "the exchange (course) improves each stat
+  separately (the option)"; closes Q102 and Q578]. Six exchanges: OT off (Str), healing rating (Str), training (Dex),
+  time points (Con), base points (Int), court quests (Wis). Buying asks which one: +1 to that one only, 200 training
+  each time, again as often as wanted. 1 attention = max(least, ability) + the course of THIS exchange (training and base
+  points: the course is added to the ability before the factor and the least). Character.attention_courses.
+  Courses bought before 87A (Character.attention_course) were common: they go on counting for every exchange until the
+  player shares them out ("Raspredelit'": free, one undo each); no number of an old character changes by itself.
+  Tests: a course on OT, Str +3: OT -4, healing rating +3, time points (Con 0) still 2.
 - Resources implied: time points (OV, narrative, burn at end of cycle), base points as fractions. Professionalism level: see above.
 
 ## Package 16 additions [OWNER, package 16 G2, G4, G5, A10]
@@ -163,8 +171,8 @@ and never refunds. Prices are the constants of wp/core/training.py (data, not sc
   current HP are not raised (Q111).
 - exchange_comfort(n): n comfort -> n * (level + 1) * 5 training. Refused above the comfort the character has. The rate
   bonus: "Package 16 additions" (comfort_rate_bonus; the package 15 note is archived).
-- buy_attention_course: +1 for 200; it adds to the stat bonus of EVERY attention conversion (OV, OT removal, RL raise:
-  assumption Q102).
+- buy_attention_course(exchange): +1 for 200 to ONE exchange; share_attention_course(exchange, n): courses bought before
+  package 87A, free ("Attention course").
 - buy_reaction: 200 * the new number of reactions (1 -> 2 costs 400, 2 -> 3 costs 600). Character.reactions starts at 1.
 - buy_seed(name): 200, a new seed (id from the name); sprout_seed(seed_id): 200, refused twice (the quirk itself is
   narrative).
@@ -228,9 +236,12 @@ Mechanism: ARCH/mechanisms.md#training-purchases.
 - "Training" holds only what is bought for training, ONE table: what, choice, price NOW, have, limit, "Buy"; a row
   that cannot be bought is grey with the reason. Catalog trainings of a command are that row. Of the exchanges only those
   that give training stand here (comfort, attention by Dex).
-- "Downtime": every way of spending attention (one row per modifier with "how many"), comfort and time points, the
-  attention course, the end of a cycle and of a mission. The same actions also stand in "Injuries" (OT, healing rating)
+- "Downtime" [OWNER 2026-12-24, package 87A: "there is no clear button, only some counter instead of it"]: every exchange
+  is one row with one clear button, a press = exactly 1 attention or 1 comfort, one undo each; the button says what it
+  gives ("1 attention -> OT -4"), the words under it where the number comes from ("3 Str + 1 course", "2 least (Str
+  +1)"); each attention row has its small "Improve the course (200)". What cannot be done is grey, the reason in the
+  row. Then the end of a cycle and of a mission. The same actions also stand in "Injuries" (OT, healing rating)
   and "Base" (base points). One list: wp/app/data/downtime.json; no rule of its own.
 - Con, "twice as many, only for craft, drives and lenses": a counter of its own ("craft OV"), burns with the cycle
-  (Q577). Wis: max(1, Wis) + attention course quests from courts per attention; only the attention is spent and a line
-  is written into the log (Q578).
+  (Q577). Wis: max(1, Wis) + the course of quests from courts per attention; only the attention is spent and a line
+  is written into the log (package 87A: the course of the quests).

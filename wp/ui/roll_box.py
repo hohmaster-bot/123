@@ -1,13 +1,15 @@
 """Settings > "Quick access" > "Rolls" (package 79b part E): the format of the copied text, what the attack button does,
 which rolls of an attack are written; package 86 R: where a roll goes (the clipboard, or also into the chat of Roll20),
 the browser, "Open Roll20", three steps in words and "Check"."""
-from PySide6.QtWidgets import QCheckBox, QComboBox, QFormLayout, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QCheckBox, QComboBox, QFormLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import roll_text as rt
 from wp.ui import roll20_ui as r20
+from wp.ui.flow_layout import FlowLayout
 
 TICKS = tuple("roll_" + p for p in rt.PARTS)
 CHECKS = ("roll_button_copies",) + TICKS
+LEAST_LETTERS = 24                          # of the closed list of the browsers (UI)
 
 
 class RollBox(QWidget):
@@ -51,15 +53,18 @@ class RollBox(QWidget):
         form.setRowWrapPolicy(QFormLayout.WrapLongRows)
         box.addLayout(form)
         self.browser_name, self.browser = QLabel(), QComboBox()
+        self.browser.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        self.browser.setMinimumContentsLength(LEAST_LETTERS)          # the long words show whole in the open list
         self.browser.activated.connect(lambda i: self.set(r20.BROWSER, self.browser.itemData(i)))
         form.addRow(self.browser_name, self.browser)
-        row = QHBoxLayout()
-        self.open, self.check = QPushButton(), QPushButton()
+        row = FlowLayout()
+        self.open, self.check, self.again, self.point = (QPushButton() for _i in range(4))
+        self.again.clicked.connect(lambda _=False: (self.win.roll20.look_again(), self.refresh(self.win.session)))
+        self.point.clicked.connect(lambda _=False: self.point_at())
         self.open.clicked.connect(lambda _=False: self.win.roll20.open())
         self.check.clicked.connect(lambda _=False: self.win.roll20.check())
-        for b in (self.open, self.check):
+        for b in (self.open, self.check, self.again, self.point):
             row.addWidget(b)
-        row.addStretch(1)
         box.addLayout(row)
         self.steps, self.facts = QLabel(), QLabel()
         for label in (self.steps, self.facts):
@@ -70,6 +75,11 @@ class RollBox(QWidget):
         self.roll20.hide()
         if getattr(self.win, "roll20", None) is not None:
             self.win.roll20.listeners.append(self.show_facts)
+
+    def point_at(self):
+        path = self.win.ask_path(self.win.tr("roll20.point_title"), kinds="*.exe")
+        if path and self.win.roll20.point_at(path):
+            self.refresh(self.win.session)
 
     def show_facts(self):
         self.facts.setText(self.win.roll20.facts)
@@ -87,8 +97,9 @@ class RollBox(QWidget):
         self.browser_name.setText(tr("roll20.browser"))
         self.open.setText(tr("roll20.open"))
         self.check.setText(tr("roll20.check"))
+        self.again.setText(tr("roll20.again"))
+        self.point.setText(tr("roll20.point"))
         self.check.setToolTip(tr("roll20.check_tip"))
-        self.steps.setText(tr("roll20.steps"))
         self.format_name.setText(tr("roll.format"))
         for i in range(self.format.count()):
             self.format.setItemText(i, tr("roll.format." + self.format.itemData(i)))
@@ -102,14 +113,15 @@ class RollBox(QWidget):
         if not on:
             return
         self.browser.clear()
-        for b in thrower.browsers():
-            self.browser.addItem(b.name, b.bid)
+        for bid, words, here in thrower.listed():
+            self.browser.addItem(words, bid)
+            self.browser.model().item(self.browser.count() - 1).setEnabled(here)
         now = thrower.browser()
-        self.browser.setCurrentIndex(max(0, self.browser.findData(now.bid if now else "")))
+        self.browser.setCurrentIndex(self.browser.findData(now.bid if now else ""))
+        self.browser.setToolTip(self.browser.currentText())
         for button in (self.open, self.check):
             button.setEnabled(now is not None)
-        if now is None:
-            self.steps.setText(self.win.tr("roll20.no_browser"))
+        self.steps.setText(self.win.tr("roll20.steps" if now else "roll20.no_browser"))
         self.show_facts()
 
     def refresh(self, session):

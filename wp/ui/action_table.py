@@ -1,18 +1,18 @@
-"""The one table of things to do (package 86 T): what, the choice in the row, what it gives or costs NOW, have, limit,
-the button. The tab "Training" (purchases, catalog trainings, the exchanges that give training) and the tabs
-"Downtime", "Injuries" and "Base" (the actions of wp/app/actions.py) are this table; a row that cannot be done now is
-grey with its reason in the hover. Every press is a Session command (D25)."""
-from PySide6.QtCore import Qt
+"""The one table of what is bought (package 86 T): what, the choice in the row, the price NOW, have, limit, the button.
+A row that cannot be done now is grey with its reason in the hover. Package 87A: a table that does not fit its tab takes
+the narrow form: "have" and "limit" go, the choice stands under the name; the name, the price and the button are always
+seen, nothing scrolls sideways. The exchanges of attention and comfort are not here: wp/ui/action_rows.py. Every press is
+a Session command (D25)."""
+from PySide6.QtCore import QRect, Qt
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QHBoxLayout, QPushButton, QSpinBox, QTableWidget, QTableWidgetItem,
-                               QWidget)
+from PySide6.QtWidgets import QComboBox, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget
 
-from wp.app import actions
 from wp.ui import components as cp
 from wp.ui.flow_layout import fill_width, fit_columns
 
-SPIN_SIGNS = 10                         # width of the "how many" field, in signs (UI)
-MOST = 1000                             # the upper end of a "how many" field (UI; the command checks the rest)
+NAME, CHOICE, PRICE = 0, 1, 2
+AIR = 8                                 # px round what stands in a cell of the narrow form (UI)
+LEAST_NAME = 90                         # px at 100 %: the name column is never narrower
 
 
 class Row:
@@ -30,14 +30,95 @@ class ActionTable(QTableWidget):
         self.verticalHeader().setVisible(False)
         self.setSelectionBehavior(QTableWidget.SelectRows)
         self.setSelectionMode(QTableWidget.SingleSelection)
-        self.keys, self.buttons = [], {}
+        self.setWordWrap(True)
+        self.keys, self.buttons, self.data = [], {}, None
+        self.narrow, self.wide_need, self.on_height = False, 0, None
 
     def fill(self, rows, headers, muted, warn):
+        """rows() -> the Row list, made anew for every form of the table (a widget lives in one cell only)."""
+        self.data = (rows, headers, muted, warn)
+        self._hold(False)
+        self._again(False)
+        self._form()
+
+    def _again(self, narrow):
+        rows, headers, muted, warn = self.data
+        self._hold(False)
+        self.narrow = narrow
+        self._fill(rows(), headers, muted, warn)
+        self._hold(narrow)
+        if not narrow:                            # measured anew every time: the style may have come since
+            self.wide_need = sum(self.filler.base.values()) - self.filler.base[NAME] + self.filler.least_first()
+
+    def _form(self):
+        """The wide form while it fits, else the narrow one."""
+        room = self.viewport().width()
+        if self.narrow and self.wide_need <= room:
+            self._again(False)
+        if not self.narrow and self.wide_need > room:
+            self._again(True)
+        narrow = self.narrow
+        if narrow:
+            self._narrow_sizes()
+        if self.on_height is not None:
+            self.on_height()
+
+    def _hold(self, narrow):
+        """The narrow form sizes its three columns itself: the common filler of the tables rests."""
+        self.narrow = narrow
+        if hasattr(self, "filler"):
+            self.filler.busy = narrow
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if self.data is not None and event.oldSize().width() != event.size().width():
+            self._form()
+
+    def _narrow_sizes(self):
+        head, side = self.horizontalHeader(), self.verticalHeader()
+        last, room = self.columnCount() - 1, self.viewport().width()
+        button = max([b.sizeHint().width() for b in self.buttons.values()], default=0) + AIR
+        price = max([self.fontMetrics().horizontalAdvance(w) for i in range(self.rowCount())
+                     if self.item(i, PRICE) is not None for w in self.item(i, PRICE).text().split()]
+                    + [head.sectionSizeHint(PRICE)]) + AIR + AIR
+        name = max(LEAST_NAME, room - button - price)
+        for c, width in ((last, button), (PRICE, price), (NAME, name)):
+            head.resizeSection(c, width)
+        fm = self.fontMetrics()
+        high = lambda it, width: fm.boundingRect(QRect(0, 0, width - AIR - AIR, room), Qt.TextWordWrap,   # noqa: E731
+                                                 it.text()).height() + AIR
+        for i in range(self.rowCount()):
+            if self.columnSpan(i, NAME) > 1 or self.item(i, NAME) is None:
+                continue
+            need, cell = high(self.item(i, NAME), name), self.cellWidget(i, NAME)
+            if cell is not None:                             # the choice under the words of the name
+                cell.layout().setContentsMargins(AIR // 2, need, AIR // 2, 2)
+                need += cell.layout().itemAt(0).widget().sizeHint().height() + 2
+            if self.item(i, PRICE) is not None:
+                need = max(need, high(self.item(i, PRICE), price))
+            b = self.cellWidget(i, last)
+            side.resizeSection(i, max(need, b.sizeHint().height() if b is not None else 0, side.minimumSectionSize()))
+
+    def _under(self, i, row):
+        """The narrow form: the choice under the name in one cell (the words are the item's, above the widget)."""
+        cell = QWidget()
+        cell.setObjectName("under_name")
+        cell.setStyleSheet("QWidget#under_name {background: transparent}")      # the words of the item stay seen
+        lay = QVBoxLayout(cell)
+        if isinstance(row.choice, QComboBox):
+            row.choice.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+            row.choice.setMinimumContentsLength(1)
+        lay.addWidget(row.choice)
+        cell.setToolTip(self.item(i, NAME).toolTip())
+        self.item(i, NAME).setTextAlignment(Qt.AlignTop | Qt.AlignLeft)
+        self.setCellWidget(i, NAME, cell)
+
+    def _fill(self, rows, headers, muted, warn):
         keep = self.keys[self.currentRow()] if 0 <= self.currentRow() < len(self.keys) else None
         self.clearSpans()
         self.setRowCount(0)
         self.setRowCount(len(rows))
-        self.setHorizontalHeaderLabels(headers)
+        self.setHorizontalHeaderLabels(headers[:-1] + [" "] if self.narrow else headers)
         self.keys, self.buttons = [r.key for r in rows], {}
         last = self.columnCount() - 1
         for i, row in enumerate(rows):
@@ -58,8 +139,10 @@ class ActionTable(QTableWidget):
                 self.item(i, 0).setFont(font)
                 self.setSpan(i, 0, 1, self.columnCount())
                 continue
-            if row.choice is not None:
-                self.setCellWidget(i, 1, row.choice)
+            if row.choice is not None and self.narrow:
+                self._under(i, row)
+            elif row.choice is not None:
+                self.setCellWidget(i, CHOICE, row.choice)
             if row.press is not None:
                 b = cp.by_key(QPushButton(row.label), "buy")
                 b.setText(row.label)
@@ -71,111 +154,16 @@ class ActionTable(QTableWidget):
                 self.buttons[row.key] = b
         if keep in self.keys:
             self.selectRow(self.keys.index(keep))
+        for c in range(self.columnCount()):             # the narrow form: name, price, button
+            self.setColumnHidden(c, self.narrow and c not in (NAME, PRICE, last))
         fit_columns(self)
         fill_width(self)
-
-
-class ActionChoice(QWidget):
-    """The fields of one action of the downtime: how many, which injury, the tick "craft only"."""
-
-    def __init__(self, act, values, tr, session, on_change):
-        super().__init__()
-        self.act, self.values = act, values
-        lay = QHBoxLayout(self)
-        lay.setContentsMargins(0, 0, 0, 0)
-        for name in act["fields"]:
-            if name == "injury":
-                box = QComboBox()
-                for j in session.character.injuries:
-                    box.addItem(j.name or j.jid, j.jid)
-                box.setCurrentIndex(max(0, box.findData(values.get("injury"))))
-                values["injury"] = box.currentData()
-                box.activated.connect(lambda _=0, b=box: self.put("injury", b.currentData(), on_change))
-                lay.addWidget(box)
-            elif name == "n":
-                spin = QSpinBox()
-                spin.setRange(1, MOST)
-                spin.setValue(int(values.get("n") or 1))
-                spin.setMaximumWidth(spin.fontMetrics().averageCharWidth() * SPIN_SIGNS)
-                spin.setToolTip(tr("downtime.n"))
-                spin.setKeyboardTracking(False)
-                spin.valueChanged.connect(lambda v: self.put("n", v, on_change))
-                lay.addWidget(spin)
-            elif name == "craft":
-                tick = QCheckBox(tr("downtime.craft"))
-                tick.setChecked(bool(values.get("craft")))
-                tick.toggled.connect(lambda v: self.put("craft", v, on_change))
-                lay.addWidget(tick)
-        lay.addStretch(1)
-
-    def put(self, key, value, on_change):
-        if self.values.get(key) != value:
-            self.values[key] = value
-            on_change()
-
-
-ACTION_COLS = ("what", "choice", "gives", "do")
-
-
-def headers(tr):
-    return [tr("downtime.col." + c) for c in ACTION_COLS]
-
-
-def gives_text(tr, got, info, refusal, win):
-    """What a press would give now, in words; the reason when it cannot be done."""
-    if refusal is not None:
-        return ""
-    from wp.ui.purchase_dialog import deltas_text
-    parts = [deltas_text(tr, got)]
-    if "quests" in info:
-        parts.append(tr("downtime.quests", n=info["quests"]))
-    if "rl" in info:
-        parts.append(tr("downtime.rl", n=info["rl"]))
-    return ", ".join(p for p in parts if p)
 
 
 def reason(tr, win, refusal):
     from wp.i18n import i18n
     from wp.ui.purchase_dialog import refusal_text
     return refusal_text(win, tr, win.lang() if win is not None else i18n.BASE, refusal) if refusal is not None else ""
-
-
-def action_rows(tr, s, win, where, values, run, redraw):
-    """The rows of the actions a tab shows. values: {action id: {field: value}} kept by the tab; run(command, params,
-    action id) presses; redraw() after a choice."""
-    out = []
-    for act in actions.of(where):
-        mine = values.setdefault(act["id"], {})
-        choice = ActionChoice(act, mine, tr, s, redraw) if act["fields"] else None
-        got, info, refusal = actions.preview(s, act, mine)
-        out.append(Row(act["id"], [tr("downtime.act." + act["id"]), "", gives_text(tr, got, info, refusal, win), ""],
-                       choice, lambda a=act, v=mine: run(a["cmd"], actions.params(a, v), a["id"]), tr("downtime.do"),
-                       reason(tr, win, refusal)))
-    return out
-
-
-class ActionPanel(QWidget):
-    """The actions of one "where" as a small table for another tab (injuries, base)."""
-
-    def __init__(self, page, where):
-        super().__init__()
-        self.page, self.where, self.values = page, where, {}
-        lay = QHBoxLayout(self)
-        lay.setContentsMargins(0, 0, 0, 0)
-        self.table = ActionTable(len(ACTION_COLS))
-        lay.addWidget(self.table)
-
-    def show_data(self, tr, s):
-        win = self.page.block.win
-        muted = muted_color(s, win)
-        rows = action_rows(tr, s, win, self.where, self.values, self.run, lambda: self.show_data(tr, s))
-        self.table.fill(rows, headers(tr), muted,
-                        cp.warning_color(s, win))
-        from wp.ui.tab_pages import fit_height
-        fit_height(self.table, len(rows))
-
-    def run(self, command, params, _aid):
-        return run_command(self.page, command, params)
 
 
 def muted_color(session, win):

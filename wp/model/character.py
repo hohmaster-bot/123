@@ -366,7 +366,9 @@ class Character:
     comfort_current: int = 0
     comfort_bonus: int = 0
     attention: int = 0                 # no maximum (narrative.md)
-    attention_course: int = 0          # +1 per 200 training: adds to every attention conversion (package 15)
+    attention_course: int = 0          # +1 per 200 training: adds to every attention conversion (package 15); since 87A only
+                                       # what was bought before and is not shared out yet (model/attention.py)
+    attention_courses: Dict[str, int] = field(default_factory=dict)     # package 87A: the course of each exchange
     drives: Tuple[Drive, ...] = ()     # narrative drives, level 0..5 (package 16 F)
     quests: Tuple[Quest, ...] = ()
     stories: Tuple[Story, ...] = ()

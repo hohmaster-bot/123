@@ -16,6 +16,7 @@ import json
 import os
 import re
 from dataclasses import dataclass, replace
+from functools import lru_cache
 from typing import Any, Tuple
 
 from wp.catalog import store as cs
@@ -49,6 +50,7 @@ class SettingsError(ValueError):
     """A settings file could not be read or written."""
 
 
+@lru_cache(maxsize=1)
 def _shipped_profiles():
     with io.open(DEFAULT_PROFILES, encoding="utf-8") as f:
         d = json.load(f)
@@ -97,7 +99,16 @@ def changed(app, key):
 
 def profile(app, mode, pid=None):
     pid = pid or app.active[mode]
-    return next((p for p in app.profiles[mode] if p["id"] == pid), None)
+    return whole(next((p for p in app.profiles[mode] if p["id"] == pid), None), mode)
+
+
+def whole(prof, mode):
+    """A layout profile with every field of the shipped one (package 87A): a field a file has not (written before the
+    field was made) has its shipped value. The ONE place of it: every reader takes the profile from here."""
+    if prof is None:
+        return None
+    gone = {k: v for k, v in _shipped_profiles()[mode][0].items() if prof.get(k) is None}
+    return FrozenDict(dict(gone, **{k: v for k, v in prof.items() if v is not None})) if gone else prof
 
 
 # ------------------------------------------------------------------ files
@@ -142,7 +153,8 @@ def from_data(data, path=""):
     profiles = data.get("profiles")
     if profiles is not None:
         shipped = _shipped_profiles()
-        profiles = freeze({m: profiles.get(m) or shipped[m] for m in MODES})
+        profiles = freeze({m: [dict(p, id=p.get("id") or shipped[m][0]["id"]) for p in profiles.get(m) or shipped[m]
+                               if hasattr(p, "items")] or shipped[m] for m in MODES})
     active = data.get("active")
     app = AppSettings(values=freeze(data.get("values", {})), profiles=profiles,
                       active=freeze(active) if active else None, quick_buttons=freeze(data.get("quick_buttons", [])),

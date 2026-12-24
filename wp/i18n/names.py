@@ -54,14 +54,27 @@ def word(nid, case, lang, rules=None):
     return None
 
 
-def fill(text, lang):
+def fill(text, lang, rules=None):
+    """rules: the words of this rule set (a text of the catalog); None = of the character that is open."""
     if "{~" not in text:
         return text
 
     def one(found):
         nid, case = found.group(1), found.group(2)
-        got = word(nid.lower(), case, lang)
+        got = word(nid.lower(), case, lang, rules)
         if got is None:
             return found.group(0)
         return got[:1].upper() + got[1:] if nid[:1].isupper() else got
     return MARK.sub(one, text)
+
+
+def fill_entry(value, rules):
+    """A catalog entry of a rule set with its words in place of the marks (package 87A): what is taken from the catalog
+    onto a sheet has the finished words."""
+    if isinstance(value, str):
+        return fill(value, "ru", rules)
+    if hasattr(value, "items"):
+        return {k: fill_entry(v, rules) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [fill_entry(v, rules) for v in value]
+    return value

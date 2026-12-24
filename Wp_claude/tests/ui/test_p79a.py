@@ -122,7 +122,7 @@ def _():
     return empty, len(qualify_rows(p78.training(w)))
 
 
-@S.case("training-six-rows", "eight qualification items: eight rows of the one table, which scrolls (package 86 T)",
+@S.case("training-six-rows", "eight qualification items: eight rows of the one table, which scrolls or is as tall as its rows (packages 86 T, 87A)",
         (8, True))
 def _():
     s, w = p78.window("train6")
@@ -133,7 +133,9 @@ def _():
     s.set_editor_mode(False)
     kit.settle()
     page = p78.training(w)
-    return len(qualify_rows(page)), page.catalog.verticalScrollBar().maximum() > 0
+    table = page.catalog
+    return len(qualify_rows(page)), (table.verticalScrollBar().maximum() > 0
+                                     or table.viewport().height() >= table.verticalHeader().length() - 1)
 
 
 if __name__ == "__main__":

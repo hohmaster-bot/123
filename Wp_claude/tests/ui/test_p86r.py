@@ -142,7 +142,8 @@ def _():
     box.target.setCurrentIndex(box.target.findData("roll20"))
     box.target.activated.emit(box.target.currentIndex())
     kit.settle()
-    names = [box.browser.itemText(i) for i in range(box.browser.count())]
+    names = [box.browser.itemText(i).split(":")[0] for i in range(box.browser.count())
+             if box.browser.model().item(i).isEnabled()]           # package 87A: all five are listed, the others grey
     shown = not box.roll20.isHidden()
     box.browser.setCurrentIndex(box.browser.findData("firefox"))
     box.browser.activated.emit(box.browser.currentIndex())

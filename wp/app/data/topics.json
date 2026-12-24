@@ -167,6 +167,11 @@
    "trainings",
    "log"
   ],
+  "share_attention_course": [
+   "resources",
+   "training",
+   "log"
+  ],
   "buy_base_slot": [
    "resources",
    "maneuvers",

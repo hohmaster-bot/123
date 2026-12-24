@@ -48,6 +48,9 @@ def source_choices(session, src):
     if src == "stats":
         from wp.model.character import ABILITIES
         return tuple((a, a) for a in ABILITIES)
+    if src == "exchanges":                        # package 87A: the course of attention is bought for one of them
+        from wp.model import attention
+        return tuple((x, x) for x in attention.EXCHANGES)
     if src == "skills":
         return tuple((s.name, s.name) for s in ch.skills)
     if src == "weapons":                          # package 78: every node that can be trained, never an id

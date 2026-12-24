@@ -12,6 +12,7 @@ from _p75_kit import SHOTS, click, hp, lite, press_key, ru, settle, shot  # noqa
 
 from PySide6.QtCore import QPoint, Qt  # noqa: E402
 
+from wp.settings import store as st  # noqa: E402
 from wp.ui import key_edit  # noqa: E402
 from wp.ui.page_window import open_page  # noqa: E402
 
@@ -139,10 +140,10 @@ def _():
         (True, 100))
 def _():
     s, w, m = lite("noscale", enter=False)
-    real = s.profile
-    s.profile = lambda mode: {k: v for k, v in real(mode).items() if k != "scale"}
+    old = [{k: v for k, v in p.items() if k != "scale"} for p in s.app.profiles["lite"]]
+    s.app = st.replace(s.app, profiles=st.freeze(dict(s.app.profiles, lite=old)))
     page = open_page(w, "settings").page
-    return "scale" not in s.profile("lite"), page.lite.scale.value()
+    return all("scale" not in p for p in s.app.profiles["lite"]), page.lite.scale.value()
 
 
 @S.case("taken", "a key held by another program: Lite says which one, the others work, the settings say it under the key; a bare letter "

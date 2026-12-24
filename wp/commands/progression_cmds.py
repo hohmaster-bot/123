@@ -6,6 +6,7 @@ import math
 from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit, pay_training
+from wp.model import attention as att
 from wp.model import classes as klass
 from wp.core import injuries as inj
 from wp.core import skills as sk
@@ -22,10 +23,9 @@ def _pay(ch, cost, source):
     return pay_training(ch.training, cost, source)
 
 
-def attention_value(ch, stat):
-    """What 1 attention is worth: max(2, stat mod) + the bought attention course (training.md: the course adds to the
-    stat bonus; applied to every attention conversion: assumption Q102)."""
-    return inj.attention_value(dv.ability_mod(ch, stat)) + ch.attention_course
+def attention_value(ch, stat, exchange):
+    """What 1 attention is worth: max(2, stat mod) + the attention course of this exchange (training.md)."""
+    return inj.attention_value(dv.ability_mod(ch, stat)) + att.course(ch, exchange)
 
 
 HIT_DIE_DEFAULT = rd.ref("progression.hit_die_default")
@@ -107,7 +107,7 @@ def remove_ot_attention(ch, n=1):
         raise CommandError("not enough attention: have %d, spend %d" % (ch.attention, n), "not_enough_attention_have", values=(ch.attention, n))
     if ch.trauma <= 0:
         raise CommandError("no OT to remove", "no_ot_remove")
-    trauma = max(0, ch.trauma - n * attention_value(ch, "str"))
+    trauma = max(0, ch.trauma - n * attention_value(ch, "str", "ot"))
     return commit(replace(ch, attention=ch.attention - n, trauma=trauma), "remove_ot_attention",
                   "attention -%d, OT %d -> %d" % (n, ch.trauma, trauma), {"removed": ch.trauma - trauma})
 
@@ -121,18 +121,44 @@ def raise_heal_rating(ch, injury_id="", n=1):
     if ch.attention < 1:
         raise CommandError("no attention", "no_attention")
     n = _spend_attention(ch, n)                    # package 86: several at once
-    up = n * attention_value(ch, "str")
+    up = n * attention_value(ch, "str", "heal")
     injuries = tuple(replace(x, heal_rating=x.heal_rating + up) if x.jid == injury_id else x for x in ch.injuries)
     return commit(replace(ch, attention=ch.attention - n, injuries=injuries), "raise_heal_rating",
                   "%s RL +%d" % (injury_id, up), {"rl": j.heal_rating + up})
 
 
 @command
-def buy_attention_course(ch, source=tr.TRAINING):
-    """Attention course +1 for 200 (training.md): adds to the stat bonus of attention conversions."""
-    new = replace(ch, attention_course=ch.attention_course + 1, training=_pay(ch, tr.ATTENTION_COURSE_COST, source))
-    return commit(new, "buy_attention_course", "attention course %d" % new.attention_course,
+def buy_attention_course(ch, exchange="", source=tr.TRAINING):
+    """The attention course of one exchange +1 for 200 (training.md, package 87A). "" (a draft or a quick button of an
+    earlier version) = one more that is not shared out yet."""
+    pay = _pay(ch, tr.ATTENTION_COURSE_COST, source)
+    if not exchange:
+        new = replace(ch, attention_course=ch.attention_course + 1, training=pay)
+        have = new.attention_course
+    else:
+        have = att.own(ch, _exchange(exchange)) + 1
+        new = replace(ch, attention_courses=dict(ch.attention_courses, **{exchange: have}), training=pay)
+    return commit(new, "buy_attention_course", "attention course %s %d" % (exchange, have),
                   {"cost": tr.ATTENTION_COURSE_COST})
+
+
+def _exchange(exchange):
+    if exchange not in att.EXCHANGES:
+        raise CommandError("no exchange of attention %r" % (exchange,), "not_allowed", values=(exchange,),
+                           allowed=att.EXCHANGES)
+    return exchange
+
+
+@command
+def share_attention_course(ch, exchange="", n=1):
+    """n courses bought before package 87A (common for every exchange) go to one exchange; free."""
+    n, exchange = int(n), _exchange(exchange)
+    if not 1 <= n <= ch.attention_course:
+        raise CommandError("only %d courses are not shared out" % ch.attention_course, "no_free_course",
+                           values=(ch.attention_course,))
+    new = replace(ch, attention_course=ch.attention_course - n,
+                  attention_courses=dict(ch.attention_courses, **{exchange: att.own(ch, exchange) + n}))
+    return commit(new, "share_attention_course", "attention course: %d to %s" % (n, exchange))
 
 
 @command
@@ -271,10 +297,10 @@ def _spend_attention(ch, n):
 @command
 def attention_to_training(ch, n=1):
     """Attention option 2 (training.md): per attention, training as if spending comfort = Dex mod / 2 (min 1, tenths).
-    The attention course adds to the stat (Q102: (Dex mod + course) / 2). Training = floor(comfort * comfort rate)
+    The attention course adds to the stat ((Dex mod + course) / 2). Training = floor(comfort * comfort rate)
     (assumption Q114)."""
     n = _spend_attention(ch, n)
-    comfort = tr.attention_comfort_equivalent(dv.ability_mod(ch, "dex") + ch.attention_course)
+    comfort = tr.attention_comfort_equivalent(dv.ability_mod(ch, "dex") + att.course(ch, "training"))
     rate = tr.comfort_rate(dv.comfort_exchange_level(ch), dv.comfort_rate_bonus(ch))
     tenths = int(rd.const("training.tenths_per_point", ch))     # review 5 F22: the constant, not a literal 10
     comfort_tenths = int(math.floor(comfort * tenths + HALF))   # "rounded to tenths" (training.md), half up
@@ -287,8 +313,8 @@ def attention_to_training(ch, n=1):
 def attention_to_base_points(ch, n=1):
     """Attention option 4 (training.md): 0.2 * Int mod base points per attention (min 0.4), fractions kept in
     Character.base_points_tenths; whole points add base slots (derived_view.base_slots). The attention course adds to
-    the stat (Q102)."""
+    the stat."""
     n = _spend_attention(ch, n)
-    gain = tr.attention_base_tenths(n, dv.ability_mod(ch, "int") + ch.attention_course)
+    gain = tr.attention_base_tenths(n, dv.ability_mod(ch, "int") + att.course(ch, "base"))
     return commit(replace(ch, attention=ch.attention - n, base_points_tenths=ch.base_points_tenths + gain),
                   "attention_to_base_points", "attention -%d, base points +%d tenths" % (n, gain), {"tenths": gain})

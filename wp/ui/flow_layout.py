@@ -23,7 +23,7 @@ class FlowLayout(QLayout):
     def addItem(self, item):
         self._items.append(item)
 
-    def addWidget(self, widget):
+    def addWidget(self, widget, _stretch=0):
         """Package 75: a new widget counts at once. Qt shows it only on the next event, and a hidden item has no size, so a
         list rebuilt by a command was measured as empty and its block fell to one line."""
         super().addWidget(widget)

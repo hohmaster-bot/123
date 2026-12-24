@@ -29,6 +29,10 @@ class Suite(object):
         failed = 0
         print("| id | source | expected | got | status |")
         print("|---|---|---|---|---|")
+        share = os.environ.get("WP_SHARE")      # "1/4": only every 4th case, from the 1st (a long suite in parts, package 87A)
+        if share:
+            i, n = (int(x) for x in share.split("/"))
+            self.cases = self.cases[i - 1::n]
         for cid, src, expected, fn in self.cases:
             try:
                 got = fn()

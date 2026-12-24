@@ -23,6 +23,7 @@ from wp.app.session import Session  # noqa: E402
 from wp.catalog import convert  # noqa: E402
 from wp.catalog import store as cs  # noqa: E402
 from wp.commands import CommandError, dispatch  # noqa: E402
+from wp.i18n import names  # noqa: E402
 from wp.core import bonuses as bo  # noqa: E402
 from wp.core.damage import Pool  # noqa: E402
 from wp.core.effects import Effect, Status  # noqa: E402
@@ -151,7 +152,7 @@ S.case("flank-mode", "A3: the FLANK mode loses the dodge too: front 17, flank 14
 # ---------------------------------------------------------------- A4 words
 def _words():
     with io.open(os.path.join(ROOT, "wp", "i18n", "ru.json"), encoding="utf-8") as f:
-        texts = json.load(f)
+        texts = {k: names.fill(v, "ru", "classic") for k, v in json.load(f).items()}
     hard = "\u0442\u0432[\u0435\u0451]\u0440\u0434\u043e\u0441\u0442"        # the old word for hardness
     durable = "\u043f\u0440\u043e\u0447\u043d\u043e\u0441\u0442"             # now hardness only
     old = sorted(k for k, v in texts.items() if re.search(hard, v, re.I))

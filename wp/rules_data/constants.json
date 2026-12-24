@@ -196,6 +196,16 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/ui/roll_box.py": {
+      "LEAST_LETTERS": "UI size, not a rule"
+    },
+    "wp/ui/app.py": {
+      "BUTTON_AIR": "UI size, not a rule"
+    },
+    "wp/ui/action_rows.py": {
+      "TENTHS": "UI size, not a rule",
+      "SEEN_LETTERS": "UI size, not a rule"
+    },
    "wp/ui/catalog_list.py": {
     "TIP_SIGNS": "UI, not a rule; package 86"
    },
@@ -502,6 +512,8 @@
       "PCT": "a percent of the rule switches heal_percent / exp_percent / natural_regen_percent (not a rule)"
     },
     "wp/ui/action_table.py": {
+      "AIR": "UI size, not a rule",
+      "LEAST_NAME": "UI size, not a rule",
       "MOST": "the range of a how-many field (UI, not a rule)",
       "SPIN_SIGNS": "the width of a how-many field in signs (UI, not a rule)"
     },
@@ -686,6 +698,12 @@
     }
   },
   "inline": {
+    "wp/ui/roll_box.py": {
+      "4": "UI size, not a rule"
+    },
+    "wp/ui/action_table.py": {
+      "2": "UI size, not a rule"
+    },
    "wp/i18n/names.py": {
     "2": "the second group of a mark, not a rule; package 86"
    },

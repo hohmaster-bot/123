@@ -481,7 +481,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `attention_to_training(n=1)`
   - `burn_ov()`
   - `buy_armor_grade(source='training')`
-  - `buy_attention_course(source='training')`
+  - `buy_attention_course(exchange='', source='training')`
   - `buy_base_slot(source='training')` reasons: base_at_max
   - `buy_combat_basics(wid='', source='training', entry=None, parents=())` reasons: already_has_combat_basics, group_basic_simple_cannot
   - `buy_hp(source='training')` reasons: hit_die_hp_already
@@ -590,6 +590,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
+  - `share_attention_course(exchange='', n=1)` reasons: no_free_course
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
   - `spend_balance(n=0)` reasons: not_enough_balance_need
@@ -640,7 +641,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `attention_to_base_points(n=1)`
   - `attention_to_training(n=1)`
   - `buy_armor_grade(source='training')`
-  - `buy_attention_course(source='training')`
+  - `buy_attention_course(exchange='', source='training')`
   - `buy_base_slot(source='training')` reasons: base_at_max
   - `buy_combat_basics(wid='', source='training', entry=None, parents=())` reasons: already_has_combat_basics, group_basic_simple_cannot
   - `buy_hp(source='training')` reasons: hit_die_hp_already
@@ -842,7 +843,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `attention_to_base_points(n=1)`
   - `attention_to_training(n=1)`
   - `buy_armor_grade(source='training')`
-  - `buy_attention_course(source='training')`
+  - `buy_attention_course(exchange='', source='training')`
   - `buy_base_slot(source='training')` reasons: base_at_max
   - `buy_combat_basics(wid='', source='training', entry=None, parents=())` reasons: already_has_combat_basics, group_basic_simple_cannot
   - `buy_hp(source='training')` reasons: hit_die_hp_already
@@ -907,6 +908,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
+  - `share_attention_course(exchange='', n=1)` reasons: no_free_course
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
   - `spend_balance(n=0)` reasons: not_enough_balance_need
@@ -1264,7 +1266,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `attention_to_base_points(n=1)`
   - `attention_to_training(n=1)`
   - `buy_armor_grade(source='training')`
-  - `buy_attention_course(source='training')`
+  - `buy_attention_course(exchange='', source='training')`
   - `buy_base_slot(source='training')` reasons: base_at_max
   - `buy_combat_basics(wid='', source='training', entry=None, parents=())` reasons: already_has_combat_basics, group_basic_simple_cannot
   - `buy_hp(source='training')` reasons: hit_die_hp_already
@@ -1305,6 +1307,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
+  - `share_attention_course(exchange='', n=1)` reasons: no_free_course
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
 

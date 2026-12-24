@@ -190,21 +190,25 @@ def columns(w):
     return page, left.right() < right.left()
 
 
-@S.case("training-columns", "1366x768 expanded: purchases and mastery left, the catalog right, all three seen without "
-        "scrolling; 1024: one column", (True, True, True, True, True))
+@S.case("training-columns", "1560x900 expanded: the catalog and beside it the mastery, seen without scrolling; 1366 "
+        "(package 87A, owner: too small beside the table) and 1024: one column", (True, True, True, True, True))
 def _():
     s, w = fresh("columns")
+    w.resize(1560, 900)
     press(w, "training")
+    kit.settle()
     page, side = columns(w)
     area = tabs(w).areas["training"]
     view = area.viewport().height()
     seen = all(x.isVisible() and x.mapTo(area.viewport(), x.rect().topLeft()).y() + 60 <= view
                for x in (page.mastery, page.catalog))
     no_scroll = area.verticalScrollBar().maximum() == 0
-    w.resize(1024, 768)
-    kit.settle()
-    _p, narrow_side = columns(w)
-    return side, seen, no_scroll, not narrow_side, whole(w)
+    one = []
+    for size in ((1366, 768), (1024, 768)):
+        w.resize(*size)
+        kit.settle()
+        one.append(not columns(w)[1])
+    return side, seen, no_scroll, all(one), whole(w)
 
 
 @S.case("catalog-window", "below the limit the Catalog opens with the size and the place of the main window (inside the "
@@ -226,7 +230,7 @@ def _():
     hand = tuple(s.setting("dialog_sizes").get("page:catalogs") or ()) == (650, 420)
     w.page_windows.clear()
     w.set_setting("dialog_sizes", {})
-    w.resize(1920, 1080)
+    w.resize(1560, 900)
     kit.settle()
     wide = open_page(w, "catalogs")
     return same, hand and kept.width() < 1000, wide.width() < 1900

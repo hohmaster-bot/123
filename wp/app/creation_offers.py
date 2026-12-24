@@ -126,9 +126,11 @@ def _trainings(tr, s, tile):
 
 
 def _history(tr, s):
+    from wp.model import attention
     from wp.model import items as itm
-    out = [Offer(tr("creation.base_slot"), tr("creation.short_base"), "buy_base_slot", dict),
-           Offer(tr("creation.attention_course"), tr("creation.short_attention"), "buy_attention_course", dict)]
+    out = [Offer(tr("creation.base_slot"), tr("creation.short_base"), "buy_base_slot", dict)] + [
+        Offer("%s: %s" % (tr("creation.attention_course"), tr("exchange." + x)), tr("creation.short_attention"),
+              "buy_attention_course", lambda e=x: {"exchange": e}) for x in attention.EXCHANGES]
     for it in s.character.items:
         top = itm.top_level(it)
         if top > 0:

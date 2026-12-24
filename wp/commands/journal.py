@@ -34,7 +34,7 @@ KIND = {
                "fight_cancel", "fight_return", "fight_rollback"),
     "purchase": ("buy_ability", "buy_skill_rank", "buy_hp", "buy_weapon_grade", "buy_base_slot", "buy_shield_grade",
                  "buy_armor_grade", "buy_language", "buy_combat_basics", "buy_maneuver", "buy_item_qualification",
-                 "buy_attention_course", "buy_reaction", "buy_seed", "sprout_seed", "make_language_native",
+                 "buy_attention_course", "share_attention_course", "buy_reaction", "buy_seed", "sprout_seed", "make_language_native",
                  "promote_skill", "buy_professionalism", "learn_spell", "buy_spell_upgrade", "add_feat",
                  "attention_to_training", "attention_to_base_points", "attention_quests", "tower_add", "tower_pour", "tower_set", "tower_remove", "tower_knowledge", "catalog_buy", "pack_buy"),
     "progression": ("level_up", "exchange_comfort", "set_hp_roll", "gain_fight_comfort", "mark_created"),

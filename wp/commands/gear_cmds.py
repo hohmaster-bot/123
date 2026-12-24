@@ -4,6 +4,7 @@ from dataclasses import replace
 from wp.commands import pool_cmds
 from wp.commands.base import CommandError, Result, command, commit
 from wp.core import effects as ef
+from wp.model import attention
 from wp.model import counted
 from wp.model import derived_view as dv
 from wp.model import restores as rst
@@ -192,7 +193,7 @@ def convert_attention(ch, n=1, craft=False):
     if not 1 <= n <= ch.attention:
         raise CommandError("not enough attention: have %d, spend %d" % (ch.attention, n), "not_enough_attention_have",
                            values=(ch.attention, n))
-    gain = n * (max(OV_MIN, dv.ability_mod(ch, "con")) + ch.attention_course)
+    gain = n * (max(OV_MIN, dv.ability_mod(ch, "con")) + attention.course(ch, "ov"))
     if craft:
         gain += gain                               # "twice that, only on professions, drives or lenses"
         new = replace(ch, attention=ch.attention - n, ov_craft=ch.ov_craft + gain)
@@ -209,7 +210,7 @@ def attention_quests(ch, n=1):
     if not 1 <= n <= ch.attention:
         raise CommandError("not enough attention: have %d, spend %d" % (ch.attention, n), "not_enough_attention_have",
                            values=(ch.attention, n))
-    quests = n * (max(QUESTS_MIN, dv.ability_mod(ch, "wis")) + ch.attention_course)
+    quests = n * (max(QUESTS_MIN, dv.ability_mod(ch, "wis")) + attention.course(ch, "quests"))
     return commit(replace(ch, attention=ch.attention - n), "attention_quests",
                   "attention -%d, court quests %d" % (n, quests), {"quests": quests, "n": n})
 

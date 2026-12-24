@@ -14,6 +14,7 @@ from wp.roll20 import worker as wk
 from wp.ui import components as cp
 
 TARGET, BROWSER, ROLL20 = "roll_target", "roll20_browser", "roll20"
+FILES = "roll20_files"                       # package 87A: {browser id: the file the player pointed at}
 TARGETS = ("copy", ROLL20)
 DOT = "\u25cf"
 TICK_MS = 200
@@ -40,8 +41,38 @@ class Thrower(QObject):
 
     def browsers(self):
         if self.found is None:
-            self.found = br.find()
+            self.found = br.find(own=dict(self.win.session.setting(FILES)))
         return self.found
+
+    def look_again(self):
+        """The browsers of now, without a restart of the program (package 87A)."""
+        self.found = None
+        self.sync()
+        return self.browsers()
+
+    def point_at(self, path):
+        """The file of a browser in an unusual folder: it is kept and chosen; False = none of the five."""
+        got = br.of_file(path)
+        if got is None:
+            self.say(self.win.tr("roll20.wrong_file"))
+            return False
+        self.win.set_setting(FILES, dict(self.win.session.setting(FILES), **{got[0]: got[1]}))
+        self.found = None
+        self.win.set_setting(BROWSER, got[0])
+        return True
+
+    def listed(self):
+        """((id, the words, is it on this computer), ...): always all five, Firefox last."""
+        tr, have = self.win.tr, {b.bid for b in self.browsers()}
+        out = []
+        for bid in br.SHOWN:
+            name = br.named(bid)
+            if bid not in have:
+                name = tr("roll20.not_here", name=name)
+            elif bid == "firefox":
+                name = tr("roll20.firefox", name=name)
+            out.append((bid, name, bid in have))
+        return tuple(out)
 
     def browser(self):
         want = self.win.session.setting(BROWSER)

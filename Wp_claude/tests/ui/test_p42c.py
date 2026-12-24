@@ -50,7 +50,7 @@ def _buttons():
     down = t.tab_page("downtime")                        # package 86: the attention ways stand in "Downtime"
     down.show_data(down._tr, s)
     att = down.rows_table.buttons["attention_con"]
-    out = ("attention_con" in down.rows_table.keys, att.isEnabled(), "attention" in att.toolTip().lower()) + said
+    out = ("attention_con" in down.rows_table.keys, att.isEnabled(), "attention" in down.rows_table.texts["attention_con"].text().lower()) + said
     w.close()
     return out
 

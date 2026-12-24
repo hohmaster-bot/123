@@ -1,6 +1,6 @@
 """The Training tab (package 86 T, [OWNER]): only what is bought for training, ONE table, one row after another, under
-small headings: abilities and HP, skills and languages, weapons and armor, magic and maneuvers, class, other, and the
-two exchanges that GIVE training. A row: what, its choice, the price NOW (a dry run of the command: no second rule),
+small headings: abilities and HP, skills and languages, weapons and armor, magic and maneuvers, class, other; under it
+the two exchanges that GIVE training (the rows of "Downtime"). A row: what, its choice, the price NOW (a dry run of the command: no second rule),
 have, limit, "Buy"; a row that cannot be bought now is grey with the reason in its hover. Catalog trainings whose
 purchase has a row are that row; the others (modules, own ones) are rows of the same table, the closed ones behind
 "show locked". "Mastery of weapons" stays below or beside. Every change is a Session command (D25).
@@ -14,7 +14,8 @@ from wp.app import purchases as pu
 from wp.app import ui_data
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
-from wp.ui.action_table import ActionTable, Row, action_rows, muted_color, reason, run_command
+from wp.ui.action_rows import ActionRows
+from wp.ui.action_table import ActionTable, Row, muted_color, reason
 from wp.ui.tab_pages import REMOVE, Page, fit_height
 from wp.ui.shell_data import SHELL
 
@@ -78,7 +79,7 @@ class TrainingPage(Page):
         root.removeWidget(self.empty)
         self.table.setParent(self)
         self.table.hide()                                       # the qualifications are rows of the one table
-        self.values, self.exchange = {}, {}
+        self.values = {}
         self.columns = QBoxLayout(QBoxLayout.TopToBottom)       # package 79: side by side when the tab is wide
         root.addLayout(self.columns, 1)
         self.left, self.right = QWidget(), QWidget()
@@ -95,11 +96,14 @@ class TrainingPage(Page):
         self.search.textChanged.connect(lambda _=None: self._show())
         lay.addWidget(self.search)
         self.catalog = ActionTable(len(CAT_COLS))
+        self.catalog.on_height = self._height
         lay.addWidget(self.catalog)
         lay.addWidget(self.empty)
         lay.addLayout(actions_bar)
         lay.addStretch(1)
         lay = self.right.layout()
+        self.exchange = ActionRows(self, "training")     # package 87A: the same rows as in "Downtime"
+        lay.addWidget(self.exchange)
         from wp.ui.mastery_panel import MasteryPanel
         self.mastery = MasteryPanel(self)                 # package 78: every weapon group, its level and bonuses
         lay.addWidget(self.mastery)
@@ -154,7 +158,10 @@ class TrainingPage(Page):
         self.mastery.show_data(tr, s)
         self.show_locked.setText(tr("tabs_page.training.show_locked"))
         self.search.setPlaceholderText(tr("tabs_page.training.search"))
-        self._table(tr, s, quals)
+        self.quals = quals
+        self.catalog.fill(lambda: self._table(tr, s, quals), [tr("tabs_page.col." + c) for c in CAT_COLS],
+                          muted_color(s, self.block.win), cp.warning_color(s, self.block.win))
+        self.exchange.show_data(tr, s)
         if REMOVE in self.buttons:      # package 77: a press on a row that is not a taken training says so
             self.buttons[REMOVE].setEnabled(True)
 
@@ -173,7 +180,7 @@ class TrainingPage(Page):
         def add(row, info):
             rows.append(row)
             meta.append(info)
-        for group, ids in GROUPS + (("exchange", ()),):
+        for group, ids in GROUPS:
             here = []
             for pid in ids:
                 if pid == CATALOG:
@@ -182,11 +189,6 @@ class TrainingPage(Page):
                     here += [self._qualify_row(tr, s, q) for q in quals if found(q[1])]
                 elif found(tr("purchase." + pid)):
                     here.append(self._purchase_row(tr, s, pid))
-            if group == "exchange":
-                for row in action_rows(tr, s, self.block.win, "training", self.exchange, self._exchange, self._show):
-                    if found(row.cells[0]):
-                        row.cells = [row.cells[0], "", row.cells[2], "", "", ""]
-                        here.append((row, (row.key, row.cells[0], None, row.cells[2], 0, None, not row.why, ())))
             if here:
                 title = tr("training.group." + group)
                 add(Row(GROUP + group, [title] + [""] * (len(CAT_COLS) - 1), head=True),
@@ -194,9 +196,7 @@ class TrainingPage(Page):
                 for row, info in here:
                     add(row, info)
         self.cat_rows = meta
-        self.catalog.fill(rows, [tr("tabs_page.col." + c) for c in CAT_COLS], muted_color(s, self.block.win),
-                          cp.warning_color(s, self.block.win))
-        self._height()
+        return rows
 
     def _height(self):
         """One column: the table is as tall as its rows (the tab scrolls). Two columns (package 79): it takes the
@@ -216,10 +216,10 @@ class TrainingPage(Page):
             return ch.abilities[value].base
         if pid in ("buy_skill_rank", "promote_skill"):
             return next((x.ranks for x in ch.skills if x.name == value), "")
-        return {"buy_reaction": "reactions", "buy_attention_course": "attention_course",
-                "buy_professionalism": "professionalism"}.get(pid) and getattr(
-            ch, {"buy_reaction": "reactions", "buy_attention_course": "attention_course",
-                 "buy_professionalism": "professionalism"}[pid])
+        if pid == "buy_attention_course":
+            return ch.attention_courses.get(value, 0) + ch.attention_course
+        field = {"buy_reaction": "reactions", "buy_professionalism": "professionalism"}.get(pid)
+        return field and getattr(ch, field)
 
     def _choice(self, tr, s, pid):
         mine = self.values.setdefault(pid, {})
@@ -232,9 +232,9 @@ class TrainingPage(Page):
         if not pu.item(pid).get("choices"):
             return None, ""
         box = QComboBox()
-        stats = pu.item(pid).get("choices") == "stats"
+        stats = pu.item(pid).get("choices") in ("stats", "exchanges")
         for value, text in found:
-            word = tr(("stat." if stats else "skill.") + str(value))
+            word = tr({"stats": "stat.", "exchanges": "exchange."}.get(pu.item(pid)["choices"], "skill.") + str(value))
             box.addItem(word if stats or pid in SKILLS and word != "skill." + str(value) else text, value)
         box.setCurrentIndex(max(0, box.findData(mine.get("value"))))
         mine["value"] = box.currentData() or ""
@@ -318,9 +318,6 @@ class TrainingPage(Page):
             out.append((row, (tid, name, module, price, units, limit, ok, why)))
         return out
 
-    def _exchange(self, command, params, _aid):
-        return run_command(self, command, params)
-
     # ------------------------------------------------------------ catalog trainings
     def select_training(self, tid):
         self.catalog.selectRow([r[0] for r in self.cat_rows].index(tid))
@@ -337,7 +334,7 @@ class TrainingPage(Page):
         if tid.startswith(PURCHASE):
             pid = tid[len(PURCHASE):]
             return self.open_window(pid) if pid in STRUCTURED else self.press_purchase(pid)
-        if tid.startswith((GROUP, QUALIFY)) or any(a["id"] == tid for a in actions.ACTIONS):
+        if tid.startswith((GROUP, QUALIFY)):
             self.say("tabs_page.pick_row")
             return None
         return self.buy_catalog(tid, units)

@@ -21,6 +21,7 @@ SELFTEST_ARG = "--selftest"            # package 80: hidden, for the check of a 
 LOCK = "wipefinder.lock"
 MUTEX = "WipeFinderAppMutex"           # the installer asks to close the program while this exists
 LOG = "log"
+BUTTON_AIR = 40                        # px: round the word of a button of a question (UI)
 LANG = "ru"                            # before the settings are read
 ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "wipefinder.ico")
 EXAMPLE = "E:\\Games\\WipeFinder"       # a place a program can always write to
@@ -115,6 +116,16 @@ def hold_mutex():
     return ctypes.windll.kernel32.CreateMutexW(None, False, MUTEX)
 
 
+def question_box(title, text):
+    """Yes / No before there is a window: the buttons as wide as their words (package 87A: "Yes" was cut off)."""
+    from PySide6.QtWidgets import QMessageBox
+    box = QMessageBox(QMessageBox.Question, title, text, QMessageBox.Yes | QMessageBox.No)
+    for b in box.buttons():
+        words = b.fontMetrics().horizontalAdvance(b.text().replace("&", ""))
+        b.setMinimumWidth(max(b.sizeHint().width(), words + BUTTON_AIR))
+    return box
+
+
 def _say(text, question=False):
     """A message before there is a window."""
     from PySide6.QtWidgets import QMessageBox
@@ -123,7 +134,7 @@ def _say(text, question=False):
     qt_words.install(LANG)                  # the buttons Yes / No in Russian too
     title = i18n.t("shell.question" if question else "shell.error", LANG)
     if question:
-        return QMessageBox.question(None, title, text) == QMessageBox.Yes
+        return question_box(title, text).exec() == QMessageBox.Yes
     QMessageBox.critical(None, title, text)
     return False
 

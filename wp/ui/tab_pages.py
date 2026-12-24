@@ -120,7 +120,7 @@ class Page(QWidget):
         lay.addLayout(top)
         if side is not top:
             lay.addLayout(side)
-        self.extra = QHBoxLayout()
+        self.extra = FlowLayout()                    # package 87A: a narrow tab wraps the row, nothing is cut off
         lay.addLayout(self.extra)
         self.table = QTableWidget(0, len(self.COLS))
         self.table.verticalHeader().setVisible(False)
@@ -292,8 +292,8 @@ class InjuriesPage(Page):
         self.extra.addStretch(1)
         self.table.itemSelectionChanged.connect(self.heal_hint)
         self._drain_section()
-        from wp.ui.action_table import ActionPanel
-        self.downtime = ActionPanel(self, "injuries")       # package 86 T3: the same actions where they belong
+        from wp.ui.action_rows import ActionRows
+        self.downtime = ActionRows(self, "injuries")       # package 86 T3: the same actions where they belong
         self.layout().addWidget(self.downtime)
 
     def edit_ot(self):

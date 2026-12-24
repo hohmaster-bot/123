@@ -2,7 +2,7 @@
 name, level in words, the price of the next grade, the button of the mastery bonuses) and the dialog that chooses the
 bonus of each open slot. Every change is a command of the session (journal, undo).
 """
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QRect, Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QLabel, QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
@@ -13,11 +13,11 @@ from wp.app import mastery_data as md
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui.dialogs import _Base
-from wp.ui.flow_layout import fill_width, fit_columns
+from wp.ui.flow_layout import ROW_AIR, fill_width, fit_columns
 from wp.ui.group_boxes import ManeuverForm
 
 COLS = ("name", "level", "price", "bonuses", "maneuver")
-BONUSES = COLS.index("bonuses")
+BONUSES, LEVEL, PRICE = COLS.index("bonuses"), COLS.index("level"), COLS.index("price")
 
 
 class MasteryPanel(QWidget):
@@ -35,8 +35,32 @@ class MasteryPanel(QWidget):
         self.table.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         lay.addWidget(self.table)
         self.rows, self.buttons = (), {}
+        self.shown, self.narrow, self.need = None, False, 0
 
     def show_data(self, tr, session):
+        self.shown = (tr, session)
+        self._show(False)
+        self._form()
+
+    def _form(self):
+        """Package 87A: a table that does not fit its tab puts the level under the name and the two buttons in one cell."""
+        room = self.width() - self.table.frameWidth() - self.table.frameWidth()
+        if self.narrow and self.need <= room:
+            self._show(False)
+        if not self.narrow and self.need > room:
+            self._show(True)
+        elif self.narrow:
+            self._narrow_sizes()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if self.shown is not None and event.oldSize().width() != event.size().width():
+            self._form()
+            self._height()
+
+    def _show(self, narrow):
+        tr, session = self.shown
+        self.narrow = narrow
         self.title.setText(tr("mastery.title"))
         self.rows = md.rows(session)
         self.setVisible(bool(self.rows))                   # package 79: no weapon group on the sheet = no empty table
@@ -46,7 +70,9 @@ class MasteryPanel(QWidget):
         toks, side = ui_icons.tokens(self.page.block.win, session)
         self.table.setIconSize(ui_icons.size(side))
         for i, (wid, name, _level, level_text, price, free, opened) in enumerate(self.rows):
-            for c, text in enumerate((name, level_text, "" if price is None else price, "", "")):
+            first = name if not narrow else ", ".join(x for x in (
+                "%s (%s)" % (name, level_text), "" if price is None else "%s %s" % (tr("mastery.col.price"), price)) if x)
+            for c, text in enumerate((first, level_text, "" if price is None else price, "", "")):
                 it = QTableWidgetItem(str(text))
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)
                 self.table.setItem(i, c, it)
@@ -54,7 +80,7 @@ class MasteryPanel(QWidget):
             self.table.item(i, 0).setToolTip("\n".join(md.taken_texts(session, wid).values()))
             short = 0 if price is None else price - session.character.training
             if short > 0:                                  # package 79b: not enough training = the warning colour
-                cell = self.table.item(i, COLS.index("price"))
+                cell = self.table.item(i, 0 if narrow else PRICE)
                 cell.setForeground(QColor(cp.warning_color(session, self.page.block.win)))
                 cell.setToolTip(tr("catalog_col.missing", n=short))
             self.table.removeCellWidget(i, BONUSES)
@@ -63,16 +89,54 @@ class MasteryPanel(QWidget):
                 add = cp.by_key(QPushButton(tr("mastery.add_maneuver")), "add")
                 add.setToolTip(tr("mastery.add_maneuver_tip"))
                 add.clicked.connect(lambda _=False, w=wid: self.add_maneuver(w))
-                self.table.setCellWidget(i, len(COLS) - 1, add)
+                if not narrow:
+                    self.table.setCellWidget(i, len(COLS) - 1, add)
                 self.add_buttons[wid] = add
             if opened:
                 b = cp.by_key(QPushButton(tr("mastery.button", n=free)), "choose")
                 b.setToolTip(tr("mastery.button_tip"))
                 b.clicked.connect(lambda _=False, w=wid: self.open_bonuses(w))
-                self.table.setCellWidget(i, BONUSES, b)
+                if not narrow:
+                    self.table.setCellWidget(i, BONUSES, b)
                 self.buttons[wid] = b
+            both = [x for x in (self.buttons.get(wid), self.add_buttons.get(wid)) if x is not None]
+            if narrow and both:
+                cell = QWidget()
+                lay = QVBoxLayout(cell)
+                lay.setContentsMargins(0, 0, 0, 0)
+                for x in both:
+                    lay.addWidget(x)
+                self.table.setCellWidget(i, BONUSES, cell)
+        for c in (LEVEL, PRICE, len(COLS) - 1):
+            self.table.setColumnHidden(c, narrow)
         fit_columns(self.table)
+        if hasattr(self.table, "filler"):
+            self.table.filler.busy = False
         fill_width(self.table)
+        self.table.filler.busy = narrow
+        if narrow:
+            self._narrow_sizes()
+        else:                            # measured anew every time: the style may have come since
+            base = self.table.filler.base
+            self.need = sum(base.values()) - base.get(0, 0) + self.table.filler.least_first()
+        self._height()
+
+    def _narrow_sizes(self):
+        """The buttons whole, the name takes what is left and wraps."""
+        head, side, fm = self.table.horizontalHeader(), self.table.verticalHeader(), self.table.fontMetrics()
+        cells = [self.table.cellWidget(i, BONUSES) for i in range(len(self.rows))]
+        wide = max([c.layout().sizeHint().width() for c in cells if c is not None] + [head.sectionSizeHint(BONUSES)])
+        wide += 1                                 # the line of the grid
+        left = self.width() - self.table.frameWidth() - self.table.frameWidth() - wide
+        head.resizeSection(BONUSES, wide)
+        head.resizeSection(0, left)
+        room = left - self.table.iconSize().width() - ROW_AIR - ROW_AIR
+        for i, cell in enumerate(cells):
+            need = fm.boundingRect(QRect(0, 0, room, side.maximumSectionSize()), Qt.TextWordWrap,
+                                   self.table.item(i, 0).text()).height() + ROW_AIR
+            side.resizeSection(i, max(need, cell.layout().sizeHint().height() if cell is not None else 0))
+
+    def _height(self):
         height = self.table.horizontalHeader().sizeHint().height() + self.table.frameWidth() + self.table.frameWidth()
         self.table.setFixedHeight(height + sum(self.table.rowHeight(i) for i in range(len(self.rows))))
 

@@ -21,6 +21,7 @@
   {"id": "roll_lucky", "domain": "app", "type": "bool", "default": false, "group": "general"},
   {"id": "roll_target", "domain": "app", "type": "enum", "default": "copy", "allowed": ["copy", "roll20"], "group": "general"},
   {"id": "roll20_browser", "domain": "app", "type": "string", "default": "", "group": "general"},
+  {"id": "roll20_files", "domain": "app", "type": "map", "value": "string", "default": {}, "group": "general"},
   {"id": "sources_show_all", "domain": "app", "type": "bool", "default": false, "group": "display"},
   {"id": "dialog_sizes", "domain": "app", "type": "map", "value": "point", "default": {}, "group": "windows"},
   {"id": "window_places", "domain": "app", "type": "map", "value": "point", "default": {}, "group": "windows"},
