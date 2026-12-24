@@ -128,7 +128,7 @@
   "sheet": {
    "target": "sheet",
    "fields": ["name", "ability:base", "ability:damage", "ability:permanent", "level", "size", "base_speed", "training", "trauma", "attention", "comfort_bonus",
-              "base_slots", "hit_die", "hp_bonus", "balance_bonus", "bp_bonus", "reactions", "ov", "melee_source", "ranged_source", "xp_add", "languages"],
+              "base_slots", "hit_die", "hp_bonus", "balance_bonus", "bp_bonus", "reactions", "ov", "ov_craft", "melee_source", "ranged_source", "xp_add", "languages"],
    "special": {
     "name": {"command": "set_character_name", "param": "name", "kind": "text"},
     "size": {"command": "set_size", "param": "size"},

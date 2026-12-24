@@ -208,18 +208,20 @@ S.case("base-tower", "a base item by hand into the tower slots; X of Y on Base a
 
 def _training_search():
     s, w = started("train")
-    t = page(w, "training")
-    t.search.setText(QUALI)
+    s.dispatch("add_entry", collection="items", record=Item(iid="", name="Kvali ring", slot="fingers",
+                                                            qualification_n=2))
+    w.character_changed()
     QAPP.processEvents()
-    return [r[0] for r in t.cat_rows], QUALI_PRICE in t.catalog.item(0, 2).text()
+    t = page(w, "training")
+    t.search.setText("Kvali")
+    QAPP.processEvents()
+    rows = [r for r in t.cat_rows if not r[0].startswith("group:")]
+    return [r[0].split(":")[0] for r in rows], [r[3] for r in rows]
 
 
-# package 55: the sample entry is gone; the search "Kvali" finds the catalog training of the purchase "Kvalifikaciya s
-# predmetom" (RULES/training.md: 50 x N); its price is the rule text (the item and the level are chosen in its window)
-QUALI = "\u041a\u0432\u0430\u043b\u0438"
-QUALI_PRICE = "50 \u00d7 N"
-S.case("training-search", "the Training tab search finds the item qualification training; the price is the rule 50 x N",
-       (["tr_item_qualification"], True))(_training_search)
+# package 86: the qualification of a thing is a row of the one training table with its price now (50 x 1)
+S.case("training-search", "the Training tab search finds the item qualification; the price is the rule 50 x N",
+       (["qualify"], ["50"]))(_training_search)
 
 
 def _class_tab():

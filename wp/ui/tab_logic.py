@@ -5,7 +5,7 @@ Game-module neutrality (package 35): no class, race, weapon group or country nam
 listed by their data.
 """
 # UI_WISHES 9: an "expand to full screen" button; package 79: also every tab that takes the whole window by itself
-HEAVY = ("skills", "inventory", "pouch", "doll", "base", "training", "catalogs",
+HEAVY = ("skills", "inventory", "pouch", "doll", "base", "training", "downtime", "catalogs",
          "class", "race", "feats", "abilities", "narrative", "drives", "journal")
 
 

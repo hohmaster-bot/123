@@ -37,6 +37,9 @@ class BasePage(GearPage):
             b.clicked.connect(lambda _=False, run=do: run())
         for w in (self.tower, self.slots_button, self.buy_slots):      # the counter stands first
             self.extra.insertWidget(0, w)
+        from wp.ui.action_table import ActionPanel
+        self.downtime = ActionPanel(self, "base")          # package 86 T3: attention into base points
+        self.layout().addWidget(self.downtime)
 
     def open_buy(self):
         from wp.ui.purchase_dialog import open_purchase
@@ -59,6 +62,7 @@ class BasePage(GearPage):
         self.put_rows(tr, s, gl.base_rows(s.character.items, gear), lambda it: {
             "base_buff": tr(gl.base_word(it, gear))})
         self._uses(s)
+        self.downtime.show_data(tr, s)
         self.tower.setText(tr("gear.tower_box"))
         self.tower.setVisible(bool(gear["tower"][1]))
 

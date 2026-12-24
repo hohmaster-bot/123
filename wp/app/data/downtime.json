@@ -1,0 +1,17 @@
+{
+ "format": 1,
+ "note": "Package 86 T (owner 2026-12-24): every action of the downtime once; where = the tabs that show it (one list, one code path for the button). cmd = the command; fields: n (how many at once), injury, craft (twice as many time points, only for craft, drives and lenses); stat = the ability of an attention way.",
+ "actions": [
+  {"id": "exchange_comfort", "cmd": "exchange_comfort", "fields": ["n"], "where": ["training", "downtime"]},
+  {"id": "attention_dex", "cmd": "attention_to_training", "fields": ["n"], "stat": "dex", "where": ["training", "downtime"]},
+  {"id": "attention_str_ot", "cmd": "remove_ot_attention", "fields": ["n"], "stat": "str", "where": ["downtime", "injuries"]},
+  {"id": "attention_str_heal", "cmd": "raise_heal_rating", "fields": ["injury", "n"], "stat": "str", "where": ["downtime", "injuries"]},
+  {"id": "attention_con", "cmd": "convert_attention", "fields": ["n", "craft"], "stat": "con", "where": ["downtime"]},
+  {"id": "attention_int", "cmd": "attention_to_base_points", "fields": ["n"], "stat": "int", "where": ["downtime", "base"]},
+  {"id": "attention_wis", "cmd": "attention_quests", "fields": ["n"], "stat": "wis", "where": ["downtime"]},
+  {"id": "remove_ot_comfort", "cmd": "remove_ot_comfort", "fields": ["n"], "where": ["downtime", "injuries"]},
+  {"id": "attention_course", "cmd": "buy_attention_course", "fields": [], "where": ["downtime"]},
+  {"id": "end_cycle", "cmd": "end_cycle", "fields": [], "where": ["downtime"]},
+  {"id": "end_mission", "cmd": "end_mission", "fields": [], "where": ["downtime"]}
+ ]
+}

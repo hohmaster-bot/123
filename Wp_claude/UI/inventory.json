@@ -687,7 +687,7 @@
   {
    "id": "block:resources/BarTools.group",
    "area": "block:resources",
-   "label": "ХП / Баланс / Дух",
+   "label": "ХП / Энергия / Дух",
    "kind": "list",
    "owner": "BarTools",
    "file": "wp/ui/bar_tools.py",
@@ -747,7 +747,7 @@
   {
    "id": "block:resources/balance/Row.button_widgets.damage_to_balance",
    "area": "block:resources",
-   "label": "Урон по балансу",
+   "label": "Урон по энергии",
    "kind": "button",
    "owner": "Row",
    "file": "wp/ui/resource_row.py",
@@ -1192,6 +1192,18 @@
    "id": "block:tabs/TabFlow.tab[База]",
    "area": "block:tabs",
    "label": "База",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "10.10: остальное в «Ещё»"
+  },
+  {
+   "id": "block:tabs/TabFlow.tab[Даунтайм]",
+   "area": "block:tabs",
+   "label": "Даунтайм",
    "kind": "button",
    "owner": "TabFlow",
    "file": "wp/ui/work_tabs.py",
@@ -3147,7 +3159,7 @@
   {
    "id": "lite:window/balance/Row.button_widgets.damage_to_balance",
    "area": "lite:window",
-   "label": "Урон по балансу",
+   "label": "Урон по энергии",
    "kind": "button",
    "owner": "Row",
    "file": "wp/ui/resource_row.py",
@@ -4741,6 +4753,18 @@
    "note": "Меню статуса (пакет 72)"
   },
   {
+   "id": "popup:tabs/Даунтайм",
+   "area": "popup:tabs",
+   "label": "Даунтайм",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Вкладки, которым не хватило места"
+  },
+  {
    "id": "popup:tabs/Драйвы",
    "area": "popup:tabs",
    "label": "Драйвы",
@@ -5569,6 +5593,42 @@
    "note": ""
   },
   {
+   "id": "tab:base/ActionChoice.number[сколько]",
+   "area": "tab:base",
+   "label": "сколько",
+   "kind": "number",
+   "owner": "ActionChoice",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:base/ActionPanel.table",
+   "area": "tab:base",
+   "label": "Что, Выбор, Что даст сейчас,",
+   "kind": "table",
+   "owner": "ActionPanel",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:base/ActionTable.buttons.attention_int",
+   "area": "tab:base",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:base/BasePage.buttons.activate",
    "area": "tab:base",
    "label": "Активировать",
@@ -6253,6 +6313,186 @@
    "note": ""
   },
   {
+   "id": "tab:downtime/ActionChoice.check[×N, только ремесло, драйвы и линзы]",
+   "area": "tab:downtime",
+   "label": "×N, только ремесло, драйвы и линзы",
+   "kind": "check",
+   "owner": "ActionChoice",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionChoice.list[]",
+   "area": "tab:downtime",
+   "label": "",
+   "kind": "list",
+   "owner": "ActionChoice",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionChoice.number[сколько]",
+   "area": "tab:downtime",
+   "label": "сколько",
+   "kind": "number",
+   "owner": "ActionChoice",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionTable.buttons.attention_con",
+   "area": "tab:downtime",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionTable.buttons.attention_course",
+   "area": "tab:downtime",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionTable.buttons.attention_dex",
+   "area": "tab:downtime",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionTable.buttons.attention_int",
+   "area": "tab:downtime",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionTable.buttons.attention_str_heal",
+   "area": "tab:downtime",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionTable.buttons.attention_str_ot",
+   "area": "tab:downtime",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionTable.buttons.attention_wis",
+   "area": "tab:downtime",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionTable.buttons.end_cycle",
+   "area": "tab:downtime",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionTable.buttons.end_mission",
+   "area": "tab:downtime",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionTable.buttons.exchange_comfort",
+   "area": "tab:downtime",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/ActionTable.buttons.remove_ot_comfort",
+   "area": "tab:downtime",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/DowntimePage.rows_table",
+   "area": "tab:downtime",
+   "label": "Что, Выбор, Что даст сейчас,",
+   "kind": "table",
+   "owner": "DowntimePage",
+   "file": "wp/ui/tab_downtime.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
+  },
+  {
    "id": "tab:drives/DrivesPage.buttons.add_drive",
    "area": "tab:drives",
    "label": "Новый драйв",
@@ -6477,6 +6717,78 @@
    "file": "wp/ui/tab_pages2.py",
    "frequency": "rare",
    "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:injuries/ActionChoice.list[]",
+   "area": "tab:injuries",
+   "label": "",
+   "kind": "list",
+   "owner": "ActionChoice",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:injuries/ActionChoice.number[сколько]",
+   "area": "tab:injuries",
+   "label": "сколько",
+   "kind": "number",
+   "owner": "ActionChoice",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:injuries/ActionPanel.table",
+   "area": "tab:injuries",
+   "label": "Что, Выбор, Что даст сейчас,",
+   "kind": "table",
+   "owner": "ActionPanel",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:injuries/ActionTable.buttons.attention_str_heal",
+   "area": "tab:injuries",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:injuries/ActionTable.buttons.attention_str_ot",
+   "area": "tab:injuries",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:injuries/ActionTable.buttons.remove_ot_comfort",
+   "area": "tab:injuries",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
    "duplicate": "",
    "note": ""
   },
@@ -6903,7 +7215,7 @@
   {
    "id": "tab:inventory/MoneyFood.money",
    "area": "tab:inventory",
-   "label": "Деньги одним числом, без монет разных видов. Впишите любое ч",
+   "label": "МЗ одним числом, без монет разных видов. Впишите любое число",
    "kind": "text",
    "owner": "MoneyFood",
    "file": "wp/ui/item_dialogs.py",
@@ -7945,6 +8257,330 @@
    "note": ""
   },
   {
+   "id": "tab:training/ActionChoice.number[сколько]",
+   "area": "tab:training",
+   "label": "сколько",
+   "kind": "number",
+   "owner": "ActionChoice",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.attention_dex",
+   "area": "tab:training",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.exchange_comfort",
+   "area": "tab:training",
+   "label": "Сделать",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_ability",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_armor_grade",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_attention_course",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_base_slot",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_combat_basics",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_hp",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_language",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_maneuver",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_professionalism",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_reaction",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_seed",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_shield_grade",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_skill_rank",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_spell_upgrade",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "spell_upgrade",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:buy_weapon_grade",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:learn_spell",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "spell_buy",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:make_language_native",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:promote_skill",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.purchase:sprout_seed",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.buttons.ragmal_mana",
+   "area": "tab:training",
+   "label": "Купить",
+   "kind": "button",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.list[*]",
+   "area": "tab:training",
+   "label": "Сила / Ловкость / Выносливость",
+   "kind": "list",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.list[]",
+   "area": "tab:training",
+   "label": "",
+   "kind": "list",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.number[]",
+   "area": "tab:training",
+   "label": "",
+   "kind": "number",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:training/ActionTable.text[Название]",
+   "area": "tab:training",
+   "label": "Название",
+   "kind": "text",
+   "owner": "ActionTable",
+   "file": "wp/ui/action_table.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:training/MasteryPanel.add_buttons.contact",
    "area": "tab:training",
    "label": "+ Особая атака",
@@ -7963,174 +8599,6 @@
    "kind": "table",
    "owner": "MasteryPanel",
    "file": "wp/ui/mastery_panel.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:training/PurchaseBar.button",
-   "area": "tab:training",
-   "label": "Купить",
-   "kind": "button",
-   "owner": "PurchaseBar",
-   "file": "wp/ui/purchase_bar.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:training/PurchaseBar.choice",
-   "area": "tab:training",
-   "label": "Сила / Ловкость / Выносливость",
-   "kind": "list",
-   "owner": "PurchaseBar",
-   "file": "wp/ui/purchase_bar.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:training/PurchaseBar.what",
-   "area": "tab:training",
-   "label": "Характеристика N / Ранг навыка N / Повысить навык (продвинут",
-   "kind": "list",
-   "owner": "PurchaseBar",
-   "file": "wp/ui/purchase_bar.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:training/StructuredBar.buttons.attention_to_base_points",
-   "area": "tab:training",
-   "label": "Внимание в очки базы",
-   "kind": "button",
-   "owner": "StructuredBar",
-   "file": "wp/ui/purchase_dialog.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:training/StructuredBar.buttons.attention_to_training",
-   "area": "tab:training",
-   "label": "Внимание в обучение",
-   "kind": "button",
-   "owner": "StructuredBar",
-   "file": "wp/ui/purchase_dialog.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:training/StructuredBar.buttons.buy_maneuver",
-   "area": "tab:training",
-   "label": "Новый приём",
-   "kind": "button",
-   "owner": "StructuredBar",
-   "file": "wp/ui/purchase_dialog.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:training/StructuredBar.buttons.buy_professionalism",
-   "area": "tab:training",
-   "label": "Профессионализм",
-   "kind": "button",
-   "owner": "StructuredBar",
-   "file": "wp/ui/purchase_dialog.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:training/StructuredBar.buttons.buy_spell_upgrade",
-   "area": "tab:training",
-   "label": "Улучшение заклинания",
-   "kind": "button",
-   "owner": "StructuredBar",
-   "file": "wp/ui/purchase_dialog.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "spell_upgrade",
-   "note": ""
-  },
-  {
-   "id": "tab:training/StructuredBar.buttons.convert_attention",
-   "area": "tab:training",
-   "label": "Внимание в очки времени (ОВ)",
-   "kind": "button",
-   "owner": "StructuredBar",
-   "file": "wp/ui/purchase_dialog.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:training/StructuredBar.buttons.exchange_comfort",
-   "area": "tab:training",
-   "label": "Комфорт в обучение",
-   "kind": "button",
-   "owner": "StructuredBar",
-   "file": "wp/ui/purchase_dialog.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:training/StructuredBar.buttons.learn_spell",
-   "area": "tab:training",
-   "label": "Выучить заклинание",
-   "kind": "button",
-   "owner": "StructuredBar",
-   "file": "wp/ui/purchase_dialog.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "spell_buy",
-   "note": ""
-  },
-  {
-   "id": "tab:training/StructuredBar.buttons.raise_heal_rating",
-   "area": "tab:training",
-   "label": "Внимание: рейтинг лечения",
-   "kind": "button",
-   "owner": "StructuredBar",
-   "file": "wp/ui/purchase_dialog.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:training/StructuredBar.buttons.remove_ot_attention",
-   "area": "tab:training",
-   "label": "Внимание: снять ОТ",
-   "kind": "button",
-   "owner": "StructuredBar",
-   "file": "wp/ui/purchase_dialog.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:training/StructuredBar.buttons.remove_ot_comfort",
-   "area": "tab:training",
-   "label": "Комфорт: снять ОТ",
-   "kind": "button",
-   "owner": "StructuredBar",
-   "file": "wp/ui/purchase_dialog.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
@@ -8161,21 +8629,9 @@
    "note": "На своей вкладке"
   },
   {
-   "id": "tab:training/TrainingPage.buy_button",
-   "area": "tab:training",
-   "label": "Купить единицы",
-   "kind": "button",
-   "owner": "TrainingPage",
-   "file": "wp/ui/tab_training.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
    "id": "tab:training/TrainingPage.catalog",
    "area": "tab:training",
-   "label": "Имя, Модуль, Цена, Единиц, Предел, Состояние",
+   "label": "Имя, Выбор, Цена, Единиц, Предел, Состояние",
    "kind": "table",
    "owner": "TrainingPage",
    "file": "wp/ui/tab_training.py",
@@ -8230,18 +8686,6 @@
    "frequency": "rare",
    "target": "more",
    "duplicate": "base_slots",
-   "note": ""
-  },
-  {
-   "id": "tab:training/TrainingPage.units",
-   "area": "tab:training",
-   "label": "",
-   "kind": "number",
-   "owner": "TrainingPage",
-   "file": "wp/ui/tab_training.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
    "note": ""
   },
   {
@@ -9217,7 +9661,7 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
-   "id": "window:CreationWindow/BasicsPage.number[*]",
+   "id": "window:CreationWindow/BasicsPage.number[]",
    "area": "window:CreationWindow",
    "label": "",
    "kind": "number",
@@ -9229,7 +9673,7 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
-   "id": "window:CreationWindow/BasicsPage.text[*]",
+   "id": "window:CreationWindow/BasicsPage.text[]",
    "area": "window:CreationWindow",
    "label": "",
    "kind": "text",
@@ -9913,6 +10357,18 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
+   "id": "window:CreationWindow/TabFlow.tab[Даунтайм]",
+   "area": "window:CreationWindow",
+   "label": "Даунтайм",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:CreationWindow/TabFlow.tab[Драйвы]",
    "area": "window:CreationWindow",
    "label": "Драйвы",
@@ -10095,7 +10551,7 @@
   {
    "id": "window:CreationWindow/balance/Row.button_widgets.damage_to_balance",
    "area": "window:CreationWindow",
-   "label": "Урон по балансу",
+   "label": "Урон по энергии",
    "kind": "button",
    "owner": "Row",
    "file": "wp/ui/resource_row.py",
@@ -12361,7 +12817,7 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
-   "id": "window:ManeuverForm/ManeuverForm.number[*]",
+   "id": "window:ManeuverForm/ManeuverForm.number[]",
    "area": "window:ManeuverForm",
    "label": "",
    "kind": "number",
@@ -15469,7 +15925,7 @@
    "note": "Окно особой атаки (пакет 83)"
   },
   {
-   "id": "window:SpecialDialog/SpecialDialog.number[*]",
+   "id": "window:SpecialDialog/SpecialDialog.number[]",
    "area": "window:SpecialDialog",
    "label": "",
    "kind": "number",
@@ -16780,6 +17236,13 @@
    "note": ""
   },
   {
+   "id": "attention_quests",
+   "files": [],
+   "frequency": "rare",
+   "target": "more",
+   "note": "Тренировка и внимание"
+  },
+  {
    "id": "attention_to_base_points",
    "files": [
     "wp/app/data/purchases.json"
@@ -16817,6 +17280,7 @@
    "id": "buy_ability",
    "files": [
     "wp/ui/selftest.py",
+    "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -16828,6 +17292,7 @@
   {
    "id": "buy_armor_grade",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -16838,6 +17303,7 @@
   {
    "id": "buy_attention_course",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/data/purchases.json"
    ],
@@ -16848,6 +17314,7 @@
   {
    "id": "buy_base_slot",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -16859,6 +17326,7 @@
   {
    "id": "buy_combat_basics",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -16870,6 +17338,7 @@
   {
    "id": "buy_hp",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -16895,6 +17364,7 @@
    "id": "buy_language",
    "files": [
     "wp/ui/creation_add.py",
+    "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -16906,6 +17376,7 @@
   {
    "id": "buy_maneuver",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/data/purchases.json"
    ],
@@ -16916,6 +17387,7 @@
   {
    "id": "buy_professionalism",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -16926,6 +17398,7 @@
   {
    "id": "buy_reaction",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -16937,6 +17410,7 @@
   {
    "id": "buy_seed",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -16948,6 +17422,7 @@
   {
    "id": "buy_shield_grade",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -16959,6 +17434,7 @@
    "id": "buy_skill_rank",
    "files": [
     "wp/ui/tab_pages2.py",
+    "wp/ui/tab_training.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -16970,6 +17446,7 @@
    "id": "buy_spell_upgrade",
    "files": [
     "wp/ui/tab_spells.py",
+    "wp/ui/tab_training.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -16989,6 +17466,7 @@
   {
    "id": "buy_weapon_grade",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/mastery_data.py",
@@ -17343,6 +17821,7 @@
   {
    "id": "end_mission",
    "files": [
+    "wp/ui/action_table.py",
     "wp/ui/combat_tab.py"
    ],
    "frequency": "rare",
@@ -17452,6 +17931,7 @@
    "id": "learn_spell",
    "files": [
     "wp/ui/creation_add.py",
+    "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/data/purchases.json"
    ],
@@ -17493,6 +17973,7 @@
   {
    "id": "make_language_native",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -17600,6 +18081,7 @@
   {
    "id": "promote_skill",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -18595,6 +19077,7 @@
   {
    "id": "sprout_seed",
    "files": [
+    "wp/ui/tab_training.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],

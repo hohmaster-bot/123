@@ -62,14 +62,12 @@ def _training():
     s, w, p = klementin("training", "training")
     p.search.setText("\u0440\u0435\u0430\u043a\u0446")
     QAPP.processEvents()
-    names = [r[1] for r in p.cat_rows]
-    i = names.index(REACTION)
-    price = p.cat_rows[i][3]
+    i = [r[0] for r in p.cat_rows].index("purchase:buy_reaction")     # package 86: the purchase is the row itself
+    price = int(p.cat_rows[i][3])
     tip = p.catalog.item(i, 0).toolTip()
     p.catalog.selectRow(i)
-    dlg = p.buy()
-    title = dlg.windowTitle()
-    dlg.save()
+    title = p.cat_rows[i][1]
+    p.buy()
     QAPP.processEvents()
     after = (s.character.reactions, s.character.training)
     p.search.setText("")
@@ -84,9 +82,9 @@ def _training():
     return price, "200 \u00d7 \u043d\u043e\u0432\u043e\u0435 \u0447\u0438\u0441\u043b\u043e \u0440\u0435\u0430\u043a\u0446\u0438\u0439" in tip, title, after, total >= 23, ok
 
 
-S.case("training-catalog", "search finds '+1 \u0440\u0435\u0430\u043a\u0446\u0438\u044f' (price 400, the rule on hover); Buy opens its purchase window; "
+S.case("training-catalog", "search finds the reaction row (price 400, the rule on hover); Buy buys it; "
        "reactions 2, training 600; every purchase listed; the dark screenshot",
-       (400, True, REACTION, (2, 600), True, True))(_training)
+       (400, True, "\u0420\u0435\u0430\u043a\u0446\u0438\u044f +1", (2, 600), True, True))(_training)
 
 
 def _qualify():

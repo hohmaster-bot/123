@@ -8,7 +8,7 @@
 
 ## Итоги
 
-Всего элементов: **1382**. Окон и диалогов открыто при съёмке: 76. Всего команд: 234.
+Всего элементов: **1420**. Окон и диалогов открыто при съёмке: 76. Всего команд: 235.
 
 ### По местам
 
@@ -22,14 +22,14 @@
 | Избранное (центр) | 1 |
 | Напоминания (центр) | 1 |
 | Область вкладок (закреплённые) | 369 |
-| Вкладки в «Ещё» | 158 |
+| Вкладки в «Ещё» | 195 |
 | Панель быстрого доступа | 35 |
 | Панель действий боя | 50 |
 | Строка первой подсказки | 1 |
 | Нижняя полоса | 3 |
 | Лист персонажа | 2 |
 | Лайт | 148 |
-| Меню сверху (как сейчас) | 200 |
+| Меню сверху (как сейчас) | 201 |
 | Настройки: Внешний вид | 22 |
 | Настройки: Режимы | 52 |
 | Настройки: Язык | 2 |
@@ -43,23 +43,23 @@
 | Частота | Элементов |
 |---|---|
 | в бою | 235 |
-| редко | 505 |
-| настройка | 468 |
+| редко | 542 |
+| настройка | 469 |
 | редактор | 174 |
 
 ### По видам
 
 | Вид | Элементов |
 |---|---|
-| кнопка | 765 |
+| кнопка | 791 |
 | щелчок по числу | 103 |
-| таблица или список | 49 |
-| галочка | 56 |
-| выбор из списка | 88 |
-| поле текста | 75 |
-| поле числа | 46 |
+| таблица или список | 52 |
+| галочка | 57 |
+| выбор из списка | 90 |
+| поле текста | 76 |
+| поле числа | 50 |
 | ползунок | 2 |
-| пункт меню | 113 |
+| пункт меню | 114 |
 | форма | 28 |
 | вопрос | 14 |
 | вопрос с числом | 9 |
@@ -235,12 +235,12 @@
 | Ещё | `AccountBox.counters.days.more` (account_block.py) | редко | Колонка ресурсов | Свой счётчик, группа «Учёт» (ответ Q464) |
 | +1 | `AccountBox.counters.days.plus` (account_block.py) | редко | Колонка ресурсов | Свой счётчик, группа «Учёт» (ответ Q464) |
 | days (N / N) | `AccountBox.counters.days.text` (account_block.py) | редко | Колонка ресурсов | Свой счётчик, группа «Учёт» (ответ Q464) |
-| ХП / Баланс / Дух | `BarTools.group` (bar_tools.py) | редактор | Колонка ресурсов | Толщина шкал по группам, только режим редактора (пакет 75) |
+| ХП / Энергия / Дух | `BarTools.group` (bar_tools.py) | редактор | Колонка ресурсов | Толщина шкал по группам, только режим редактора (пакет 75) |
 | Меняется только в режиме редактора; хранится в профиле дизай | `BarTools.size` (bar_tools.py) | редактор | Колонка ресурсов | Толщина шкал по группам, только режим редактора (пакет 75) |
 | ! | `MainWindow.note_marks.*` (window.py) | редко | Колонка ресурсов | Исправление числа; повтор |
 | Вернуть | `RerollRows.widgets.*.restore` (account_block.py) | в бою | Колонка ресурсов | Переброс: строка колонки (ответ Q461) |
 | Использовать | `RerollRows.widgets.*.use` (account_block.py) | в бою | Колонка ресурсов | Переброс: строка колонки (ответ Q461) |
-| Урон по балансу | `balance/Row.button_widgets.damage_to_balance` (resource_row.py) | в бою | Колонка ресурсов |  |
+| Урон по энергии | `balance/Row.button_widgets.damage_to_balance` (resource_row.py) | в бою | Колонка ресурсов |  |
 | Энергия до максимума (БП) | `balance/Row.button_widgets.restore_energy` (resource_row.py) | в бою | Колонка ресурсов |  |
 | колба | `balance/Row.tube` (resource_row.py) | редко | Колонка ресурсов | Исправление числа; повтор |
 | N / N | `balance/Row.value` (resource_row.py) | редко | Колонка ресурсов | Щелчок по «сейчас / максимум» открывает источники числа |
@@ -288,6 +288,7 @@
 | Надпись | Где сейчас | Частота | Куда идёт (разделы 6 и 11) | Пометка |
 |---|---|---|---|---|
 | База | `TabFlow.tab[База]` (work_tabs.py) | редко | Вкладки в «Ещё» | 10.10: остальное в «Ещё» |
+| Даунтайм | `TabFlow.tab[Даунтайм]` (work_tabs.py) | редко | Вкладки в «Ещё» | 10.10: остальное в «Ещё» |
 | Драйвы | `TabFlow.tab[Драйвы]` (work_tabs.py) | редко | Вкладки в «Ещё» | 10.10: остальное в «Ещё» |
 | Ещё ▾ | `TabFlow.tab[Ещё ▾]` (work_tabs.py) | редко | Вкладки в «Ещё» | 10.10: остальное в «Ещё» |
 | Журнал | `TabFlow.tab[Журнал]` (work_tabs.py) | редко | Область вкладок (закреплённые) | повтор |
@@ -322,6 +323,9 @@
 
 | Надпись | Где сейчас | Частота | Куда идёт (разделы 6 и 11) | Пометка |
 |---|---|---|---|---|
+| сколько | `ActionChoice.number[сколько]` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Что, Выбор, Что даст сейчас, | `ActionPanel.table` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Сделать | `ActionTable.buttons.attention_int` (action_table.py) | редко | Вкладки в «Ещё» |  |
 | Активировать | `BasePage.buttons.activate` (tab_base.py) | редко | Вкладки в «Ещё» |  |
 | Карточка | `BasePage.buttons.card` (tab_base.py) | редко | Вкладки в «Ещё» |  |
 | Копировать код | `BasePage.buttons.copy_code` (tab_base.py) | редко | Вкладки в «Ещё» |  |
@@ -390,6 +394,26 @@
 | Щелчок — что надеть сюда из вещмешка | `DollPage.tiles.shoulders` (tab_doll.py) | редко | Вкладки в «Ещё» |  |
 | Щелчок — что надеть сюда из вещмешка | `DollPage.tiles.worship_item` (tab_doll.py) | редко | Вкладки в «Ещё» |  |
 
+## Вкладка «Даунтайм»
+
+| Надпись | Где сейчас | Частота | Куда идёт (разделы 6 и 11) | Пометка |
+|---|---|---|---|---|
+| ×N, только ремесло, драйвы и линзы | `ActionChoice.check[×N, только ремесло, драйвы и линзы]` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| выбор из списка | `ActionChoice.list[]` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| сколько | `ActionChoice.number[сколько]` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| Сделать | `ActionTable.buttons.attention_con` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| Сделать | `ActionTable.buttons.attention_course` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| Сделать | `ActionTable.buttons.attention_dex` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| Сделать | `ActionTable.buttons.attention_int` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| Сделать | `ActionTable.buttons.attention_str_heal` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| Сделать | `ActionTable.buttons.attention_str_ot` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| Сделать | `ActionTable.buttons.attention_wis` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| Сделать | `ActionTable.buttons.end_cycle` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| Сделать | `ActionTable.buttons.end_mission` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| Сделать | `ActionTable.buttons.exchange_comfort` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| Сделать | `ActionTable.buttons.remove_ot_comfort` (action_table.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+| Что, Выбор, Что даст сейчас, | `DowntimePage.rows_table` (tab_downtime.py) | редко | Вкладки в «Ещё» | Пакет 86: всё между миссиями |
+
 ## Вкладка «Драйвы»
 
 | Надпись | Где сейчас | Частота | Куда идёт (разделы 6 и 11) | Пометка |
@@ -423,6 +447,12 @@
 
 | Надпись | Где сейчас | Частота | Куда идёт (разделы 6 и 11) | Пометка |
 |---|---|---|---|---|
+| выбор из списка | `ActionChoice.list[]` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| сколько | `ActionChoice.number[сколько]` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Что, Выбор, Что даст сейчас, | `ActionPanel.table` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Сделать | `ActionTable.buttons.attention_str_heal` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Сделать | `ActionTable.buttons.attention_str_ot` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Сделать | `ActionTable.buttons.remove_ot_comfort` (action_table.py) | редко | Вкладки в «Ещё» |  |
 | Изменить | `InjuriesPage.buttons.edit_record` (tab_pages.py) | редактор | Только режим редактора | На своей вкладке; повтор |
 | Эффекты | `InjuriesPage.buttons.effects` (tab_pages.py) | настройка | Вкладки в «Ещё» | повтор |
 | Травма вылечена | `InjuriesPage.buttons.heal` (tab_pages.py) | редко | Вкладки в «Ещё» |  |
@@ -463,7 +493,7 @@
 | Правила предметов | `InventoryPage.rule_buttons.*` (tab_gear.py) | редко | Меню «Правила» | Кнопка документа правил; повтор |
 | Имя, Эффекты, Вес, б, Кол-во / заряды, ХП, Состояние | `InventoryPage.table` (tab_gear.py) | редко | Область вкладок (закреплённые) |  |
 | Сколько штук и вес ОДНОЙ штуки в балках; всё вместе прибавля | `MoneyFood.count` (item_dialogs.py) | редко | Область вкладок (закреплённые) | Строки «Деньги» и «Еда» (пакет 69) |
-| Деньги одним числом, без монет разных видов. Впишите любое ч | `MoneyFood.money` (item_dialogs.py) | редко | Область вкладок (закреплённые) | Строки «Деньги» и «Еда» (пакет 69) |
+| МЗ одним числом, без монет разных видов. Впишите любое число | `MoneyFood.money` (item_dialogs.py) | редко | Область вкладок (закреплённые) | Строки «Деньги» и «Еда» (пакет 69) |
 | Сколько штук и вес ОДНОЙ штуки в балках; всё вместе прибавля | `MoneyFood.weight` (item_dialogs.py) | редко | Область вкладок (закреплённые) | Строки «Деньги» и «Еда» (пакет 69) |
 
 ## Вкладка «Журнал»
@@ -585,31 +615,42 @@
 
 | Надпись | Где сейчас | Частота | Куда идёт (разделы 6 и 11) | Пометка |
 |---|---|---|---|---|
+| сколько | `ActionChoice.number[сколько]` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Сделать | `ActionTable.buttons.attention_dex` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Сделать | `ActionTable.buttons.exchange_comfort` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_ability` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_armor_grade` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_attention_course` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_base_slot` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_combat_basics` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_hp` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_language` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_maneuver` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_professionalism` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_reaction` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_seed` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_shield_grade` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_skill_rank` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:buy_spell_upgrade` (action_table.py) | редко | Вкладки в «Ещё» | повтор |
+| Купить | `ActionTable.buttons.purchase:buy_weapon_grade` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:learn_spell` (action_table.py) | редко | Вкладки в «Ещё» | повтор |
+| Купить | `ActionTable.buttons.purchase:make_language_native` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:promote_skill` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.purchase:sprout_seed` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Купить | `ActionTable.buttons.ragmal_mana` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Сила / Ловкость / Выносливость | `ActionTable.list[*]` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| выбор из списка | `ActionTable.list[]` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| поле числа | `ActionTable.number[]` (action_table.py) | редко | Вкладки в «Ещё» |  |
+| Название | `ActionTable.text[Название]` (action_table.py) | редко | Вкладки в «Ещё» |  |
 | + Особая атака | `MasteryPanel.add_buttons.contact` (mastery_panel.py) | редко | Вкладки в «Ещё» |  |
 | Группа или оружие, Уровень, Следующая ступень, Бонусы, Приём | `MasteryPanel.table` (mastery_panel.py) | редко | Вкладки в «Ещё» |  |
-| Купить | `PurchaseBar.button` (purchase_bar.py) | редко | Вкладки в «Ещё» |  |
-| Сила / Ловкость / Выносливость | `PurchaseBar.choice` (purchase_bar.py) | редко | Вкладки в «Ещё» |  |
-| Характеристика N / Ранг навыка N / Повысить навык (продвинут | `PurchaseBar.what` (purchase_bar.py) | редко | Вкладки в «Ещё» |  |
-| Внимание в очки базы | `StructuredBar.buttons.attention_to_base_points` (purchase_dialog.py) | редко | Вкладки в «Ещё» |  |
-| Внимание в обучение | `StructuredBar.buttons.attention_to_training` (purchase_dialog.py) | редко | Вкладки в «Ещё» |  |
-| Новый приём | `StructuredBar.buttons.buy_maneuver` (purchase_dialog.py) | редко | Вкладки в «Ещё» |  |
-| Профессионализм | `StructuredBar.buttons.buy_professionalism` (purchase_dialog.py) | редко | Вкладки в «Ещё» |  |
-| Улучшение заклинания | `StructuredBar.buttons.buy_spell_upgrade` (purchase_dialog.py) | редко | Вкладки в «Ещё» | повтор |
-| Внимание в очки времени (ОВ) | `StructuredBar.buttons.convert_attention` (purchase_dialog.py) | редко | Вкладки в «Ещё» |  |
-| Комфорт в обучение | `StructuredBar.buttons.exchange_comfort` (purchase_dialog.py) | редко | Вкладки в «Ещё» |  |
-| Выучить заклинание | `StructuredBar.buttons.learn_spell` (purchase_dialog.py) | редко | Вкладки в «Ещё» | повтор |
-| Внимание: рейтинг лечения | `StructuredBar.buttons.raise_heal_rating` (purchase_dialog.py) | редко | Вкладки в «Ещё» |  |
-| Внимание: снять ОТ | `StructuredBar.buttons.remove_ot_attention` (purchase_dialog.py) | редко | Вкладки в «Ещё» |  |
-| Комфорт: снять ОТ | `StructuredBar.buttons.remove_ot_comfort` (purchase_dialog.py) | редко | Вкладки в «Ещё» |  |
 | Купить квалификацию предмета | `TrainingPage.buttons.qualify` (tab_training.py) | редко | Вкладки в «Ещё» | повтор |
 | Удалить | `TrainingPage.buttons.remove_taken` (tab_training.py) | редактор | Только режим редактора | На своей вкладке; повтор |
-| Купить единицы | `TrainingPage.buy_button` (tab_training.py) | редко | Вкладки в «Ещё» |  |
-| Имя, Модуль, Цена, Единиц, Предел, Состояние | `TrainingPage.catalog` (tab_training.py) | редко | Вкладки в «Ещё» |  |
+| Имя, Выбор, Цена, Единиц, Предел, Состояние | `TrainingPage.catalog` (tab_training.py) | редко | Вкладки в «Ещё» |  |
 | Развернуть | `TrainingPage.expand_button` (tab_training.py) | редко | Вкладки в «Ещё» | Вкладка во всё окно (пакет 79) |
 | Поиск по названию | `TrainingPage.search` (tab_training.py) | редко | Вкладки в «Ещё» |  |
 | Показать закрытые | `TrainingPage.show_locked` (tab_training.py) | редко | Вкладки в «Ещё» |  |
 | Источники слотов базы | `TrainingPage.slots_button` (tab_training.py) | редко | Вкладки в «Ещё» | повтор |
-| поле числа | `TrainingPage.units` (tab_training.py) | редко | Вкладки в «Ещё» |  |
 
 ## Форма записи «»
 
@@ -749,6 +790,7 @@
 
 | Надпись | Где сейчас | Частота | Куда идёт (разделы 6 и 11) | Пометка |
 |---|---|---|---|---|
+| Даунтайм | `Даунтайм` () | редко | Вкладки в «Ещё» | Вкладки, которым не хватило места |
 | Драйвы | `Драйвы` () | редко | Вкладки в «Ещё» | Вкладки, которым не хватило места |
 | Каталог | `Каталог` () | редко | Вкладки в «Ещё» | Окна; ещё путь: верхнее меню |
 | Нарратив | `Нарратив` () | редко | Вкладки в «Ещё» | Вкладки, которым не хватило места |
@@ -959,7 +1001,7 @@
 | Все ▾ | `StatusBlock.pick` (lite_blocks.py) | в бою | Лайт | Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75) |
 | Досп… | `StatusBox.name` (status_list.py) | в бою | Лайт | Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75) |
 | ✕ | `StatusBox.on` (status_list.py) | в бою | Лайт | Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75) |
-| Урон по балансу | `balance/Row.button_widgets.damage_to_balance` (resource_row.py) | в бою | Лайт | Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75) |
+| Урон по энергии | `balance/Row.button_widgets.damage_to_balance` (resource_row.py) | в бою | Лайт | Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75) |
 | Энергия до максимума (БП) | `balance/Row.button_widgets.restore_energy` (resource_row.py) | в бою | Лайт | Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75) |
 | колба | `balance/Row.tube` (resource_row.py) | в бою | Лайт | Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75) |
 | N / N | `balance/Row.value` (resource_row.py) | в бою | Лайт | Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75) |
@@ -1126,8 +1168,8 @@
 | Пустой персонаж | `BasicsPage.button[Пустой персонаж]` (creation_basics.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Классик / Годбаунд / Ранниаг | `BasicsPage.list[*]` (creation_basics.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Имя нового персонажа: | `BasicsPage.name_field` (creation_basics.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
-| поле числа | `BasicsPage.number[*]` (creation_basics.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
-| поле текста | `BasicsPage.text[*]` (creation_basics.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
+| поле числа | `BasicsPage.number[]` (creation_basics.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
+| поле текста | `BasicsPage.text[]` (creation_basics.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Шесть чисел, например N N N N N N | `BasicsPage.text[Шесть чисел, например N N N N N N]` (creation_basics.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | +0 | `CombatBlock.button[*]` (combat_tab.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Атаки (N) ▾ | `CombatBlock.buttons.attacks` (combat_tab.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
@@ -1184,6 +1226,7 @@
 | Базовые | `StatusesBlock.filters.basic` (status_list.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Свои | `StatusesBlock.filters.own` (status_list.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | База | `TabFlow.tab[База]` (work_tabs.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
+| Даунтайм | `TabFlow.tab[Даунтайм]` (work_tabs.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Драйвы | `TabFlow.tab[Драйвы]` (work_tabs.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Ещё ▾ | `TabFlow.tab[Ещё ▾]` (work_tabs.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Журнал | `TabFlow.tab[Журнал]` (work_tabs.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
@@ -1199,7 +1242,7 @@
 | Тренировка | `TabFlow.tab[Тренировка]` (work_tabs.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Характеристики | `TabFlow.tab[Характеристики]` (work_tabs.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Черты | `TabFlow.tab[Черты]` (work_tabs.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
-| Урон по балансу | `balance/Row.button_widgets.damage_to_balance` (resource_row.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
+| Урон по энергии | `balance/Row.button_widgets.damage_to_balance` (resource_row.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | Энергия до максимума (БП) | `balance/Row.button_widgets.restore_energy` (resource_row.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | колба | `balance/Row.tube` (resource_row.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
 | N / N | `balance/Row.value` (resource_row.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
@@ -1493,7 +1536,7 @@
 | оружием стиля / любым оружием / без оружия | `ManeuverForm.list[*]` (group_boxes.py) | настройка | Область вкладок (закреплённые) | Создание своей вещи (пакет 79b) |
 | нет | `ManeuverForm.list[нет]` (group_boxes.py) | настройка | Область вкладок (закреплённые) | Создание своей вещи (пакет 79b) |
 | Название | `ManeuverForm.name` (group_boxes.py) | настройка | Область вкладок (закреплённые) | Создание своей вещи (пакет 79b) |
-| поле числа | `ManeuverForm.number[*]` (group_boxes.py) | настройка | Область вкладок (закреплённые) | Создание своей вещи (пакет 79b) |
+| поле числа | `ManeuverForm.number[]` (group_boxes.py) | настройка | Область вкладок (закреплённые) | Создание своей вещи (пакет 79b) |
 | Действий за нажатие | `ManeuverForm.number[Действий за нажатие]` (group_boxes.py) | настройка | Область вкладок (закреплённые) | Создание своей вещи (пакет 79b) |
 | Текст | `ManeuverForm.text[Текст]` (group_boxes.py) | настройка | Область вкладок (закреплённые) | Создание своей вещи (пакет 79b) |
 | кости: NdN, NdN или «потрачено» | `ManeuverForm.text[кости: NdN, NdN или «потрачено»]` (group_boxes.py) | настройка | Область вкладок (закреплённые) | Создание своей вещи (пакет 79b) |
@@ -1927,7 +1970,7 @@
 | Работает с уровня | `SpecialDialog.level` (special_dialog.py) | настройка | Область вкладок (закреплённые) | Окно особой атаки (пакет 83) |
 | любым оружием / без оружия / природной атакой | `SpecialDialog.list[*]` (special_dialog.py) | настройка | Область вкладок (закреплённые) | Окно особой атаки (пакет 83) |
 | Название | `SpecialDialog.name` (special_dialog.py) | настройка | Область вкладок (закреплённые) | Окно особой атаки (пакет 83) |
-| поле числа | `SpecialDialog.number[*]` (special_dialog.py) | настройка | Область вкладок (закреплённые) | Окно особой атаки (пакет 83) |
+| поле числа | `SpecialDialog.number[]` (special_dialog.py) | настройка | Область вкладок (закреплённые) | Окно особой атаки (пакет 83) |
 | Действий за нажатие | `SpecialDialog.number[Действий за нажатие]` (special_dialog.py) | настройка | Область вкладок (закреплённые) | Окно особой атаки (пакет 83) |
 | Текст | `SpecialDialog.text[Текст]` (special_dialog.py) | настройка | Область вкладок (закреплённые) | Окно особой атаки (пакет 83) |
 | кости: NdN, NdN или «потрачено» | `SpecialDialog.text[кости: NdN, NdN или «потрачено»]` (special_dialog.py) | настройка | Область вкладок (закреплённые) | Окно особой атаки (пакет 83) |
@@ -2158,7 +2201,7 @@
 
 ## Команды (всё, что меняет персонажа)
 
-Всего команд: 234, из них без прямого вызова из окна: 51. «Имя не встречается в коде окна»: команду вызывает общий код (каталог, редактор записей) или кнопки для неё нет вовсе.
+Всего команд: 235, из них без прямого вызова из окна: 52. «Имя не встречается в коде окна»: команду вызывает общий код (каталог, редактор записей) или кнопки для неё нет вовсе.
 
 | Команда | Что пишет в журнал | Частота | Куда идёт | Откуда вызывается |
 |---|---|---|---|---|
@@ -2182,27 +2225,28 @@
 | `add_template` | Добавлен шаблон | редактор | Только режим редактора. Записи листа | имя не встречается в коде окна |
 | `adjust_value` | Изменено | в бою | Колонка ресурсов. Ресурсы | pool_rows.py, resources_block.py, tube_logic.py, demo.json |
 | `apply_status` | Наложен статус | в бою | Статусы (центр) | run_action.py, status_add.py, status_window.py, status_add.py |
+| `attention_quests` | Внимание на квесты дворов: (квестов до долгого отдыха:) | редко | Вкладки в «Ещё». Тренировка и внимание | имя не встречается в коде окна |
 | `attention_to_base_points` | Внимание в очки базы | редко | Вкладки в «Ещё». Тренировка и внимание | purchases.json |
 | `attention_to_training` | Внимание в тренировку | редко | Вкладки в «Ещё». Тренировка и внимание | purchases.json |
 | `burn_ov` | Сгорели неистраченные ОВ | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `burn_quirk` | Причуда | редко | Вкладки в «Ещё». Нарратив | tab_narrative.py |
-| `buy_ability` | Покупка характеристики | редко | Вкладки в «Ещё». Тренировка и внимание | selftest.py, creation_offers.py, creation_rows.py, purchases.json |
-| `buy_armor_grade` | Покупка владения доспехами | редко | Вкладки в «Ещё». Тренировка и внимание | creation_rows.py, purchases.json |
-| `buy_attention_course` | Покупка курса внимания | редко | Вкладки в «Ещё». Тренировка и внимание | creation_offers.py, purchases.json |
-| `buy_base_slot` | Покупка ячейки базы | редко | Вкладки в «Ещё». Тренировка и внимание | creation_offers.py, creation_rows.py, purchases.json |
-| `buy_combat_basics` | Покупка основ боя | редко | Вкладки в «Ещё». Тренировка и внимание | creation_offers.py, creation_rows.py, purchases.json |
-| `buy_hp` | Покупка ХП +1 | редко | Вкладки в «Ещё». Тренировка и внимание | creation_offers.py, creation_rows.py, purchases.json |
+| `buy_ability` | Покупка характеристики | редко | Вкладки в «Ещё». Тренировка и внимание | selftest.py, tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
+| `buy_armor_grade` | Покупка владения доспехами | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, purchases.json |
+| `buy_attention_course` | Покупка курса внимания | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, purchases.json |
+| `buy_base_slot` | Покупка ячейки базы | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
+| `buy_combat_basics` | Покупка основ боя | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
+| `buy_hp` | Покупка ХП +1 | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
 | `buy_item_qualification` | Покупка квалификации предмета | редко | Вкладки в «Ещё». Тренировка и внимание | tab_gear.py, tab_training.py, creation_offers.py, creation_rows.py, gear_data.py |
-| `buy_language` | Покупка языка | редко | Вкладки в «Ещё». Тренировка и внимание | creation_add.py, creation_offers.py, creation_rows.py, purchases.json |
-| `buy_maneuver` | Покупка приёма | редко | Вкладки в «Ещё». Тренировка и внимание | creation_offers.py, purchases.json |
-| `buy_professionalism` | Покупка профессионализма | редко | Вкладки в «Ещё». Тренировка и внимание | creation_rows.py, purchases.json |
-| `buy_reaction` | Покупка реакции | редко | Вкладки в «Ещё». Тренировка и внимание | creation_offers.py, creation_rows.py, purchases.json |
-| `buy_seed` | Покупка зерна | редко | Вкладки в «Ещё». Тренировка и внимание | creation_offers.py, creation_rows.py, purchases.json |
-| `buy_shield_grade` | Покупка владения щитами | редко | Вкладки в «Ещё». Тренировка и внимание | creation_rows.py, purchases.json |
-| `buy_skill_rank` | Покупка ранга навыка | редко | Вкладки в «Ещё». Тренировка и внимание | tab_pages2.py, creation_rows.py, purchases.json |
-| `buy_spell_upgrade` | Покупка улучшения заклинания | редко | Вкладки в «Ещё». Тренировка и внимание | tab_spells.py, creation_rows.py, purchases.json |
+| `buy_language` | Покупка языка | редко | Вкладки в «Ещё». Тренировка и внимание | creation_add.py, tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
+| `buy_maneuver` | Покупка приёма | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, purchases.json |
+| `buy_professionalism` | Покупка профессионализма | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, purchases.json |
+| `buy_reaction` | Покупка реакции | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
+| `buy_seed` | Покупка зерна | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
+| `buy_shield_grade` | Покупка владения щитами | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, purchases.json |
+| `buy_skill_rank` | Покупка ранга навыка | редко | Вкладки в «Ещё». Тренировка и внимание | tab_pages2.py, tab_training.py, creation_rows.py, purchases.json |
+| `buy_spell_upgrade` | Покупка улучшения заклинания | редко | Вкладки в «Ещё». Тренировка и внимание | tab_spells.py, tab_training.py, creation_rows.py, purchases.json |
 | `buy_training` | Покупка | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py |
-| `buy_weapon_grade` | Покупка владения оружием | редко | Вкладки в «Ещё». Тренировка и внимание | creation_offers.py, creation_rows.py, mastery_data.py, purchases.json |
+| `buy_weapon_grade` | Покупка владения оружием | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, creation_rows.py, mastery_data.py, purchases.json |
 | `cast_spell` | Произнесено заклинание | в бою | Область вкладок (закреплённые). Можно положить в ячейку | run_action.py, radial_data.py, spell_self.py, ui_data.py |
 | `catalog_add` | Добавлено из каталога | редко | Вкладки в «Ещё». Каталог | creation_pick.py, creation_things.py, share_ui.py, creation.py, creation_offers.py, creation_rows.py, creation_session.py, creation_things.py, creation_view.py |
 | `catalog_buy` | Покупка | редко | Вкладки в «Ещё». Каталог | creation_pick.py, creation_things.py, creation.py, creation_offers.py, creation_rows.py, creation_session.py |
@@ -2217,7 +2261,7 @@
 | `creature_heal` | Лечение существа | редко | НЕТ МЕСТА (вопрос). Окна призыва в программе нет (пакет призыва отложен) | имя не встречается в коде окна |
 | `creature_toggle_active` | Существо | редко | НЕТ МЕСТА (вопрос). Окна призыва в программе нет (пакет призыва отложен) | имя не встречается в коде окна |
 | `damage_item` | Урон предмету | редко | Область вкладок (закреплённые). Инвентарь и кукла | item_dialogs.py |
-| `damage_to_balance` | Урон в баланс (парирование) | в бою | Панель действий боя. Урон | resources_block.py |
+| `damage_to_balance` | Урон в энергию (парирование) | в бою | Панель действий боя. Урон | resources_block.py |
 | `deactivate_item` | Предмет выключен | редко | Область вкладок (закреплённые). Инвентарь и кукла | run_action.py |
 | `delete_status` | Статус удалён | редко | Статусы (центр) | status_list.py, status_window.py |
 | `delete_trigger_note` | Напоминание удалено | редко | Напоминания (центр) | status_blocks.py |
@@ -2240,7 +2284,7 @@
 | `effect_remove` | Удалён эффект | настройка | Область вкладок (закреплённые). Редактор эффектов | effect_editor.py |
 | `end_combat` | Конец боя | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, quick_run.py, strip_logic.py |
 | `end_cycle` | Конец цикла | редко | Панель действий боя | combat_tab.py |
-| `end_mission` | Конец миссии | редко | Панель действий боя | combat_tab.py |
+| `end_mission` | Конец миссии | редко | Панель действий боя | action_table.py, combat_tab.py |
 | `equip_hands` | Взято в руки | в бою | Область вкладок (закреплённые). Можно положить в ячейку | run_action.py, creation_session.py, creation_things.py |
 | `equip_item` | Надет предмет | редко | Область вкладок (закреплённые). Инвентарь и кукла | run_action.py, creation_session.py, creation_things.py |
 | `equip_to_slot` | Надет предмет | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_doll.py |
@@ -2252,11 +2296,11 @@
 | `gain_pool` | Пул пополнен | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `hit_item` | Удар по предмету | редко | Область вкладок (закреплённые). Инвентарь и кукла | item_dialogs.py |
 | `journal_note` | Заметка | редко | Область вкладок (закреплённые). Журнал | tab_journal.py |
-| `learn_spell` | Выучено заклинание | редко | Вкладки в «Ещё». Тренировка и внимание | creation_add.py, creation_offers.py, purchases.json |
+| `learn_spell` | Выучено заклинание | редко | Вкладки в «Ещё». Тренировка и внимание | creation_add.py, tab_training.py, creation_offers.py, purchases.json |
 | `level_up` | Новый уровень | редко | Шапка | dialogs.py, header_block.py, demo.json |
 | `long_rest` | Долгий отдых | в бою | Панель действий боя. Восстановление, лечение, отдых | own_ability_dialog.py, rest_dialog.py, creation.py |
 | `long_rest_end_combat` | Конец боя и долгий отдых | в бою | Панель действий боя. Восстановление, лечение, отдых | strip_logic.py |
-| `make_language_native` | Язык стал родным | редко | Вкладки в «Ещё». Тренировка и внимание | creation_rows.py, purchases.json |
+| `make_language_native` | Язык стал родным | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, purchases.json |
 | `mark_created` | Создан:,, уровень | настройка | Меню сверху (как сейчас). Кнопка «Создать» окна создания персонажа | creation.py |
 | `mark_start` | Начало боя: отмечено | в бою | Панель действий боя. Раунд и атаки | start_strip.py |
 | `move_counter` | Счётчик перемещён | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py |
@@ -2267,7 +2311,7 @@
 | `pack_buy` | Покупка готового набора | редко | Вкладки в «Ещё». Каталог | creation.py, creation_offers.py, creation_rows.py |
 | `pay_hp_cost` | Оплата ХП способности | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `pool_action` | Действие ресурса | в бою | Колонка ресурсов. Действие ресурса от его источника | account_block.py, form_tables.py, forms.json |
-| `promote_skill` | Повышение навыка | редко | Вкладки в «Ещё». Тренировка и внимание | creation_rows.py, purchases.json |
+| `promote_skill` | Повышение навыка | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, purchases.json |
 | `raise_heal_rating` | Рейтинг лечения травмы повышен | редко | Вкладки в «Ещё». Тренировка и внимание | purchases.json |
 | `remove_attack` | Атака удалена | редактор | Только режим редактора. Пулы, атаки, приёмы | records_dialog.py |
 | `remove_counter` | Счётчик удалён | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py |
@@ -2295,9 +2339,9 @@
 | `resolve_spell_failure` | Шанс провала заклинания | в бою | Область вкладок (закреплённые). Можно положить в ячейку | run_action.py |
 | `restore` | Восстановлено | в бою | Панель действий боя. Восстановление, лечение, отдых | account_block.py, characters_dialog.py, create_boxes.py, resources_block.py, tab_abilities.py, ability_hits.py, pool_texts.py, forms.json |
 | `restore_actions` | Действия восстановлены | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
-| `restore_all_balance` | Весь баланс восстановлен | в бою | Панель действий боя. Восстановление, лечение, отдых | имя не встречается в коде окна |
+| `restore_all_balance` | Энергия: восстановлено всё | в бою | Панель действий боя. Восстановление, лечение, отдых | имя не встречается в коде окна |
 | `restore_charges` | Заряды восстановлены | в бою | Панель действий боя. Восстановление, лечение, отдых | имя не встречается в коде окна |
-| `restore_energy` | Энергия восстановлена | в бою | Панель действий боя. Восстановление, лечение, отдых | resource_row.py, resources_block.py |
+| `restore_energy` | Энергия: восстановление | в бою | Панель действий боя. Восстановление, лечение, отдых | resource_row.py, resources_block.py |
 | `restore_mana` | Мана восстановлена | в бою | Панель действий боя. Восстановление, лечение, отдых | имя не встречается в коде окна |
 | `restore_pool` | Пул восстановлен | в бою | Панель действий боя. Восстановление, лечение, отдых | имя не встречается в коде окна |
 | `restore_reactions` | Реакции восстановлены | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
@@ -2339,7 +2383,7 @@
 | `set_manual_condition` | Условие «» | в бою | Статусы (центр) | status_list.py, tab_pages2.py |
 | `set_mastery` | Владение оружием задано | редактор | Только режим редактора | records_dialog.py |
 | `set_mastery_pick` | Бонус мастерства,, уровень | редко | Вкладки в «Ещё» | mastery_panel.py, creation_session.py |
-| `set_money` | Деньги | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | item_dialogs.py, creation.py, creation_session.py |
+| `set_money` | МЗ | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | item_dialogs.py, creation.py, creation_session.py |
 | `set_morale` | Шкала морали | в бою | Панель действий боя. Раунд и атаки | combat_pressure.py, state_line.py |
 | `set_negative_state` | Состояние ниже 0 ХП | в бою | Панель действий боя. Урон | combat_defense.py, negative_ask.py |
 | `set_own_class` | Свой класс | настройка | Область вкладок (закреплённые). Класс, раса, черты | tab_class.py, creation.py |
@@ -2371,14 +2415,14 @@
 | `source_toggle` | Источник | редактор | Только режим редактора. Окно источников | sources_dialog.py |
 | `spell_status` | Статус заклинания | в бою | Статусы (центр) | spell_status_ui.py, status_window.py, form_tables.py, status_add.py, forms.json |
 | `spend_actions` | Потрачено действий | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
-| `spend_balance` | Потрачен баланс | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
+| `spend_balance` | Расход, энергия | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `spend_bp` | Потрачено БП | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `spend_charge` | Потрачен заряд | в бою | Область вкладок (закреплённые). Можно положить в ячейку | quick_run.py, run_action.py |
 | `spend_ov` | Потрачено ОВ | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `spend_pool` | Потрачено из пула | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `spend_reaction` | Потрачено реакций | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
 | `spend_reroll` | Потрачен переброс | в бою | Колонка ресурсов. Перебросы: ресурс колонки (ответ Q461) | account_block.py |
-| `sprout_seed` | Зерно проросло | редко | Вкладки в «Ещё». Тренировка и внимание | creation_rows.py, purchases.json |
+| `sprout_seed` | Зерно проросло | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, purchases.json |
 | `start_combat` | Начало боя | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, quick_run.py, strip_logic.py |
 | `summon_from_template` | Призыв по шаблону | редко | НЕТ МЕСТА (вопрос). Окна призыва в программе нет (пакет призыва отложен) | имя не встречается в коде окна |
 | `swap_slots` | Слоты обменяны: ↔ | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_doll.py |

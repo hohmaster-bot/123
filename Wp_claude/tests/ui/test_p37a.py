@@ -52,7 +52,7 @@ def _training():
     s, w = started("training", "ragmal")
     w.blocks["tabs"].select("training")
     p = w.blocks["tabs"].pages["training"]
-    core = PURCHASE                        # package 55: the 23 core purchase trainings (tr_*) are open to everyone
+    core = (PURCHASE, "group:", "purchase:", "qualify:", "exchange_comfort", "attention_dex")   # package 86: one table
     rows = [p.catalog.item(r, 0).text() for r in range(p.catalog.rowCount()) if not p.cat_rows[r][0].startswith(core)]
     p.select_training("ragmal_mana")
     p.buy(3)

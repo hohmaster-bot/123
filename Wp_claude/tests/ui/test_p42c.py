@@ -44,11 +44,13 @@ def started(tag):
 
 def _buttons():
     s, w = started("buttons")
-    bar = w.blocks["tabs"].pages["training"].structured
-    att = bar.buttons["convert_attention"]
-    spell = bar.buttons["learn_spell"]
-    out = (att.isVisible(), att.isEnabled(), "attention" in att.toolTip().lower(), spell.isEnabled(),
-           spell.toolTip() == w.tr("purchase.choose_in_dialog"))
+    t = w.blocks["tabs"]
+    spell = t.pages["training"].catalog.buttons["purchase:learn_spell"]      # package 86: a row of the one table
+    said = spell.isEnabled(), spell.toolTip() == w.tr("purchase.choose_in_dialog")
+    down = t.tab_page("downtime")                        # package 86: the attention ways stand in "Downtime"
+    down.show_data(down._tr, s)
+    att = down.rows_table.buttons["attention_con"]
+    out = ("attention_con" in down.rows_table.keys, att.isEnabled(), "attention" in att.toolTip().lower()) + said
     w.close()
     return out
 
@@ -59,8 +61,7 @@ S.case("buttons", "normal play: the buttons are shown; no attention -> greyed, t
 
 def _dialog():
     s, w = started("dialog")
-    bar = w.blocks["tabs"].pages["training"].structured
-    d = bar.press("learn_spell")
+    d = w.blocks["tabs"].pages["training"].open_window("learn_spell")
     empty = d.save_button.isEnabled()
     d.set_text("name", "Bolt")
     d.set_text("circle", "2")

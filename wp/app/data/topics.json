@@ -276,6 +276,12 @@
    "notebook",
    "log"
   ],
+  "attention_quests": [
+   "resources",
+   "notebook",
+   "training",
+   "log"
+  ],
   "convert_attention": [
    "resources",
    "maneuvers",

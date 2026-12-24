@@ -37,28 +37,37 @@ def started(tag, training):
     w.character_changed()
     w.blocks["tabs"].select("training")
     QAPP.processEvents()
-    return s, w, w.blocks["tabs"].pages["training"].purchases
+    return s, w, w.blocks["tabs"].pages["training"]
+
+
+def price_of(page, pid):
+    return next(r[3] for r in page.cat_rows if r[0] == "purchase:" + pid)     # package 86: the rows of one table
+
+
+def button_of(page, pid):
+    return page.catalog.buttons["purchase:" + pid]
 
 
 def _buy():
-    s, w, b = started("buy", 2000)
-    b.choose("buy_ability", "dex")
-    shown = b.price.text(), b.button.isEnabled(), s.editor_mode
-    b.buy()
-    b.choose("buy_reaction")
-    price = b.price.text()
-    b.buy()
+    s, w, p = started("buy", 2000)
+    p.purchases.choose("buy_ability", "dex")
+    shown = price_of(p, "buy_ability"), button_of(p, "buy_ability").isEnabled(), s.editor_mode
+    p.purchases.buy()
+    p.purchases.choose("buy_reaction")
+    price = price_of(p, "buy_reaction")
+    p.purchases.buy()
     return shown, s.character.abilities["dex"].base, price, s.character.training
 
 
 S.case("buy", "decision 1: outside the editor mode: Dex +1 'price 150' -> Dex 11; a reaction 'price 400'; training "
-       "2000 - 150 - 400 = 1450", (("price 150", True, False), 11, "price 400", 1450))(_buy)
+       "2000 - 150 - 400 = 1450", (("150", True, False), 11, "400", 1450))(_buy)
 
 
 def _poor():
-    s, w, b = started("poor", 100)
-    b.choose("buy_ability", "str")
-    return b.button.isEnabled(), b.button.toolTip() != "", s.character.training
+    s, w, p = started("poor", 100)
+    p.purchases.choose("buy_ability", "str")
+    b = button_of(p, "buy_ability")
+    return b.isEnabled(), b.toolTip() != "", s.character.training
 
 
 S.case("poor", "decision 1: not enough points -> Buy greyed with the reason on hover", (False, True, 100))(_poor)

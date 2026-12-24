@@ -108,6 +108,6 @@ ENTRIES += [
          old='    out = {p: value} if p else {}\n',
          new='    out = {}\n', suites=M5 + UI5,
          rule="decision 1: the chosen stat / skill / name goes to the purchase"),
-    dict(id="p41-ui-buy-grey", file="wp/ui/purchase_bar.py", old="        self.button.setEnabled(refusal is None)",
-         new="        self.button.setEnabled(True)", suites=UI5, rule="decision 1: Buy greyed when refused"),
+    dict(id="p41-ui-buy-grey", file="wp/ui/action_table.py", old="                b.setEnabled(not row.why)",
+         new="                b.setEnabled(True)", suites=UI5, rule="decision 1: Buy greyed when refused"),
 ]

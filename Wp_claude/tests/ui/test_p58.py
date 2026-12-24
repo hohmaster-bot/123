@@ -364,7 +364,7 @@ def _training_tab():
     i = ids.index("ragmal_mana")
     cells = [page.catalog.item(i, c).text() for c in range(page.catalog.columnCount())]
     tip = page.catalog.item(i, 0).toolTip()
-    names = (MAGIC_BODY in cells[-1], cells[1], "magic_body" not in tip + "".join(cells))
+    names = (MAGIC_BODY in cells[-1], "Ranniag" if "Ranniag" in tip else "", "magic_body" not in tip + "".join(cells))
     page.show_locked.setChecked(False)
     QAPP.processEvents()
     before = len(page.cat_rows)

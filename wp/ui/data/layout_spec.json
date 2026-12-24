@@ -45,7 +45,7 @@
  "pool_row": 48,
  "ac_cells": ["ac_cell.1", "ac_cell.2", "ac_cell.3", "ac_cell.4", "ac_cell.5", "ac_cell.6", "ac_cell.7", "ac_cell.8", "ac_cell.9"],
  "param_cells": ["number.attack_melee", "number.attack_ranged", "number.initiative", "number.cmb", "number.cmd", "number.speed", "number.fort", "number.ref", "number.will"],
- "tab_order": ["skills", "spells", "inventory", "pouch", "doll", "base", "feats", "class", "race", "journal", "abilities", "injuries", "drives", "narrative", "training"],
+ "tab_order": ["skills", "spells", "inventory", "pouch", "doll", "base", "feats", "class", "race", "journal", "abilities", "injuries", "drives", "narrative", "training", "downtime"],
  "tab_show": {"spells": "spells"},
  "more_extra": ["tab.catalogs", "tab.settings"],
  "status_filters": ["statuses.filter.all", "status_kind.class", "status_kind.race", "status_kind.own", "status_kind.basic", "layout.status.add"],

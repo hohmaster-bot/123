@@ -113,16 +113,17 @@ def remove_ot_attention(ch, n=1):
 
 
 @command
-def raise_heal_rating(ch, injury_id=""):
-    """1 attention -> the injury's RL + (max(2, Str mod) + attention course) (injuries.md "Healing rating")."""
+def raise_heal_rating(ch, injury_id="", n=1):
+    """n attention, each -> the injury's RL + (max(2, Str mod) + attention course) (injuries.md "Healing rating")."""
     j = next((x for x in ch.injuries if x.jid == injury_id), None)
     if j is None:
         raise CommandError("no injury with id %r" % (injury_id,), "no_injury_id", values=(injury_id,))
     if ch.attention < 1:
         raise CommandError("no attention", "no_attention")
-    up = attention_value(ch, "str")
+    n = _spend_attention(ch, n)                    # package 86: several at once
+    up = n * attention_value(ch, "str")
     injuries = tuple(replace(x, heal_rating=x.heal_rating + up) if x.jid == injury_id else x for x in ch.injuries)
-    return commit(replace(ch, attention=ch.attention - 1, injuries=injuries), "raise_heal_rating",
+    return commit(replace(ch, attention=ch.attention - n, injuries=injuries), "raise_heal_rating",
                   "%s RL +%d" % (injury_id, up), {"rl": j.heal_rating + up})
 
 

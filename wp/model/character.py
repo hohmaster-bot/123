@@ -403,6 +403,7 @@ class Character:
     char_settings: Dict[str, Any] = field(default_factory=dict)   # character-bound settings (package 19, D13)
     balance_cap_hits: int = 0          # hits this combat that lowered the balance cap (homerule)
     balance_cap_start: Optional[int] = None   # balance cap taken at start_combat (snapshot); None = live
+    ov_craft: int = 0                  # package 86: time points only for craft, drives and lenses (burn with OV)
     ov: int = 0                        # time points (OV), no cap
     languages: Tuple[Language, ...] = ()
     reactions: int = rd.default("new.reactions")   # +1 reaction for 200 * the new number (package 15)

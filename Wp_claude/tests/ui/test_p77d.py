@@ -76,7 +76,7 @@ def _():
     pg.catalog.setCurrentCell(-1, -1)
     out = []
     for press, key in ((lambda: pg.buttons["remove_taken"].click(), "tabs_page.training.not_taken"),
-                       (lambda: pg.buy_button.click(), "tabs_page.pick_row")):
+                       (lambda: pg.buy(), "tabs_page.pick_row")):
         pg.block.message.setText("")
         press()
         out.append(pg.block.message.text() == pg._tr(key))

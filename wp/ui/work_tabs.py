@@ -25,7 +25,8 @@ PAGE_TOPICS = ("log", "items", "training", "injuries", "notebook", "rest", "skil
                "catalogs")     # pages; package 58 (GP12b): a catalog (file) change refreshes the Training tab list
 PAGES = {"journal": ("wp.ui.tab_journal", "JournalPage"), "injuries": ("wp.ui.tab_pages", "InjuriesPage"),
          "drives": ("wp.ui.tab_pages", "DrivesPage"), "inventory": ("wp.ui.tab_gear", "InventoryPage"),
-         "training": ("wp.ui.tab_training", "TrainingPage"), "skills": ("wp.ui.tab_pages2", "SkillsPage"),
+         "training": ("wp.ui.tab_training", "TrainingPage"),
+         "downtime": ("wp.ui.tab_downtime", "DowntimePage"), "skills": ("wp.ui.tab_pages2", "SkillsPage"),
          "feats": ("wp.ui.tab_pages2", "FeatsPage"), "narrative": ("wp.ui.tab_narrative", "NarrativePage"),
          "race": ("wp.ui.tab_race", "RacePage"), "spells": ("wp.ui.tab_spells", "SpellsPage"),
          "doll": ("wp.ui.tab_doll", "DollPage"), "base": ("wp.ui.tab_base", "BasePage"),

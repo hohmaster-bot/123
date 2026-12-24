@@ -132,14 +132,18 @@ def _():
     return before, after, kt.key_of(s, "page:spells"), without, with_
 
 
-@S.case("module-column", "the column of the module is hidden while every row is of one module", (True, False))
+@S.case("module-column", "package 86: no module column; a row of another module names it on hover", (False, True))
 def _():
     s, w = hero("module")
     page = w.blocks["tabs"].tab_page("training")
-    one = page.catalog.isColumnHidden(1)
+
+    def tips():
+        return "".join(page.catalog.item(i, 0).toolTip() for i, r in enumerate(page.cat_rows) if r[1] == "Psi drill")
+    one = "psionics" in tips().lower()
     make(w, "training", {"name": "Psi drill", "price": "5", "module": "psionics"}, take=False)
+    page.show_locked.setChecked(True)
     page.refresh(s)
-    return one, page.catalog.isColumnHidden(1)
+    return one, tips() != ""
 
 
 def armed(tag):

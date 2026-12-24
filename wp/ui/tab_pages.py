@@ -292,6 +292,9 @@ class InjuriesPage(Page):
         self.extra.addStretch(1)
         self.table.itemSelectionChanged.connect(self.heal_hint)
         self._drain_section()
+        from wp.ui.action_table import ActionPanel
+        self.downtime = ActionPanel(self, "injuries")       # package 86 T3: the same actions where they belong
+        self.layout().addWidget(self.downtime)
 
     def edit_ot(self):
         """The current number selected: the typed one replaces it."""
@@ -377,6 +380,7 @@ class InjuriesPage(Page):
                         name=name, rl=rl))
 
     def show_data(self, tr, s):
+        self.downtime.show_data(tr, s)
         v = s.view("injuries")
         rows = tl.injury_rows(v)
         self.summary.setText(tr("tabs_page.injuries.summary", ot=v["trauma"], n=len(rows)))

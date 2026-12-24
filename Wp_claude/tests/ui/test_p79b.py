@@ -90,7 +90,7 @@ def _():
     for tab in BETWEEN:
         page = tabs(w).tab_page(tab)
         buttons.append(page.expand_button is not None)
-    return (tuple(BETWEEN) == ("training", "class", "race", "feats", "abilities", "narrative", "drives", "journal", "base"),
+    return (tuple(BETWEEN) == ("training", "downtime", "class", "race", "feats", "abilities", "narrative", "drives", "journal", "base"),
             all(quiet), all(buttons))
 
 
@@ -199,7 +199,7 @@ def _():
     area = tabs(w).areas["training"]
     view = area.viewport().height()
     seen = all(x.isVisible() and x.mapTo(area.viewport(), x.rect().topLeft()).y() + 60 <= view
-               for x in (page.purchases, page.mastery, page.catalog))
+               for x in (page.mastery, page.catalog))
     no_scroll = area.verticalScrollBar().maximum() == 0
     w.resize(1024, 768)
     kit.settle()

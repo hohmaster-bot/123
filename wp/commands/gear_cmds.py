@@ -165,7 +165,7 @@ def end_cycle(ch):
     not run a long rest (separate button)."""
     gain = dv.attention_per_cycle(ch)
     bp = min(ch.bp_current, dv.bp_max(ch))          # BP above max is dropped (package 8 C)
-    new = replace(ch, attention=ch.attention + gain, ov=0, bp_current=bp)
+    new = replace(ch, attention=ch.attention + gain, ov=0, ov_craft=0, bp_current=bp)
     new = us.status_recharge(new, us.recharge(new, us.CYCLE_END), (us.CYCLE_END,))
     return commit(new, "end_cycle",
                   "attention +%d, OV %d burned" % (gain, ch.ov), {"gain": gain, "burned": ch.ov,
@@ -179,16 +179,39 @@ def _open_quests(ch):
 
 
 OV_MIN = rd.ref("attention.ov_min")
+QUESTS_MIN = rd.ref("attention.quests_min")
 
 
 @command
-def convert_attention(ch):
-    """Spend 1 Attention -> max(2, Con mod) + attention course OV (training.md attention course, option 3)."""
+def convert_attention(ch, n=1, craft=False):
+    """n Attention, each -> max(2, Con mod) + attention course OV (training.md attention course, option 3). craft:
+    twice as many, kept apart - only for craft, drives and lenses; they burn with the OV (package 86 T)."""
     if ch.attention < 1:
         raise CommandError("no attention", "no_attention")
-    gain = max(OV_MIN, dv.ability_mod(ch, "con")) + ch.attention_course
-    return commit(replace(ch, attention=ch.attention - 1, ov=ch.ov + gain), "convert_attention",
-                  "attention -1, OV +%d" % gain, {"gain": gain})
+    n = int(n)
+    if not 1 <= n <= ch.attention:
+        raise CommandError("not enough attention: have %d, spend %d" % (ch.attention, n), "not_enough_attention_have",
+                           values=(ch.attention, n))
+    gain = n * (max(OV_MIN, dv.ability_mod(ch, "con")) + ch.attention_course)
+    if craft:
+        gain += gain                               # "twice that, only on professions, drives or lenses"
+        new = replace(ch, attention=ch.attention - n, ov_craft=ch.ov_craft + gain)
+    else:
+        new = replace(ch, attention=ch.attention - n, ov=ch.ov + gain)
+    return commit(new, "convert_attention", "attention -%d, OV +%d" % (n, gain), {"gain": gain})
+
+
+@command
+def attention_quests(ch, n=1):
+    """Attention, narrative option 1 (training.md): per attention max(1, Wis mod) + attention course quests from courts
+    until the next long rest. Only the attention is spent; the journal keeps the line."""
+    n = int(n)
+    if not 1 <= n <= ch.attention:
+        raise CommandError("not enough attention: have %d, spend %d" % (ch.attention, n), "not_enough_attention_have",
+                           values=(ch.attention, n))
+    quests = n * (max(QUESTS_MIN, dv.ability_mod(ch, "wis")) + ch.attention_course)
+    return commit(replace(ch, attention=ch.attention - n), "attention_quests",
+                  "attention -%d, court quests %d" % (n, quests), {"quests": quests, "n": n})
 
 
 @command

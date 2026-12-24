@@ -36,7 +36,7 @@ KIND = {
                  "buy_armor_grade", "buy_language", "buy_combat_basics", "buy_maneuver", "buy_item_qualification",
                  "buy_attention_course", "buy_reaction", "buy_seed", "sprout_seed", "make_language_native",
                  "promote_skill", "buy_professionalism", "learn_spell", "buy_spell_upgrade", "add_feat",
-                 "attention_to_training", "attention_to_base_points", "catalog_buy", "pack_buy"),
+                 "attention_to_training", "attention_to_base_points", "attention_quests", "catalog_buy", "pack_buy"),
     "progression": ("level_up", "exchange_comfort", "set_hp_roll", "gain_fight_comfort", "mark_created"),
     "ot": ("remove_ot_comfort", "remove_ot_attention", "raise_heal_rating"),
     "edit": ("edit_sheet", "edit_ability", "edit_rules", "add_entry", "edit_entry", "remove_entry", "effect_add",
