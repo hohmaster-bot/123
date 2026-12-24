@@ -35,6 +35,8 @@ ENTRIES = [
          new="", suites=H, rule="E1: a field that cannot be read = its default"),
     dict(id="p87a2-fist-no-die", file="wp/model/attack_view.py", old="    return _fist() if record.item == UNARMED else",
          new="    return _fist() if not record.item else", suites=A, rule="owner: the fist has 1d3 without its card too"),
+    dict(id="p87a2-demo-bare", file="wp/ui/demo.py", old="    session.new_player(name)", new="    session.new(name)",
+         suites=("core/test_p82_creation.py",), rule="owner: a new hero is right however it is made"),
     dict(id="p87a2-strip-lost", file="wp/settings/heal.py", old="    if name == STRIPS:\n", new="    if name is STRIPS and not rows:\n",
          suites=H, rule="E1: the second strip of the player is kept"),
     dict(id="p87a2-crash-silent", file="wp/app/crash_trace.py", old="            faulthandler.enable(file=self.file, all_threads=True)\n",

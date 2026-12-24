@@ -12,7 +12,7 @@ Walkthrough: `Wp_claude/tests/walkthrough/p77_*.py`, `p81_lite.py`; live steps: 
 
 ## Tests (last run in package 87A2)
 - run_all once: 337 suites, 332 passed; the 5 fallen repaired and passed alone, then the changed suites again (no second
-  full run). break_check: the 17 entries of pkg87a2, all caught. random_press: 3 x 3 minutes, no error. The update .8 is
+  full run). break_check: the 18 entries of pkg87a2, all caught. random_press: 3 x 3 minutes, no error. The update .9 is
   installed over the owner's program (his data equal to the copy); the live check with the real mouse is done.
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Open: OPEN_QUESTIONS.md; the older ones in one Russian line each with a recommendation:

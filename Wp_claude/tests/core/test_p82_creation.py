@@ -243,5 +243,33 @@ def filled():
                 ch.balance_current == dv.balance_max(ch), ch.mana.current > 0)
 
 
+FIST = "unarmed_combat"
+
+
+def fist(ch):
+    """(untrained penalty, medium die, the card is on the sheet) of the bare hand."""
+    from wp.model import attack_view as av
+    from wp.model import records as rec
+    a = av.attack(ch, rec.default_unarmed())
+    return (sum(int(x.value) for x in a.to_hit_lines if x.label == "qualification"), a.dice[1],
+            any(it.iid == rec.UNARMED for it in ch.items))
+
+
+@S.case("fist", "every way to make a new hero (the empty sheet, the window of creation, the demo) gives the fist its card: 1d3, -4 "
+        "until it is trained to Skilled (weapons.md); trained = no -4; the same after saving", ([(-4, "1d3", True)] * 3, (0, "1d3", True)))
+def _():
+    from wp.model import mastery as mst
+    from wp.ui import demo
+    s = by_hand([])
+    out = [fist(s.character), fist(DraftSession(REAL, cr.new_draft("classic", "F")).character)]
+    s.open(demo.build(s))
+    out.append(fist(s.character))
+    nodes = tuple(dataclasses.replace(e, weapon=dataclasses.replace(e.weapon, grades=4)) if e.gid == FIST else e
+                  for e in s.character.weapons)
+    trained = dataclasses.replace(s.character, weapons=nodes)
+    assert mst.level(trained, FIST) >= 4, mst.level(trained, FIST)
+    return out, fist(trained)
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

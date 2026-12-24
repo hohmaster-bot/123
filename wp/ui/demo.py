@@ -30,7 +30,7 @@ def free_name(session, base=None):
 def build(session, name=None):
     data = load()
     name = name or free_name(session, data["name"])
-    session.new(name)
+    session.new_player(name)           # a new player's sheet: the card of the fist too (owner, package 87A2)
     editor = session.editor_mode
     session.editor_mode = True         # the demo source rows are editor commands (package 34)
     try:
