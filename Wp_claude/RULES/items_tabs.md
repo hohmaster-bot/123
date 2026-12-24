@@ -91,3 +91,10 @@ Weights are in balks, «б» (gear.md "Weight", package 72); "L" in the lines be
 "Нам плевать на старые сохранения и работу над их открытием. Мы приведём всё к общему знаменателю через каталог и связанные с
 ним источники и возможность по образцу создавать свои." No code reads an old file in a special way: unknown fields are dropped,
 the rest of the file is taken as it is.
+
+## Brand of a thing [OWNER 2026-12-23, package 84]
+The line «Бренд» of a thing is a list: «Без бренда», the organisations of the character, those of the catalog (choosing
+one also gives the character its card), «Свой текст...» (the old plain word). An organisation removed while things have
+it: the things keep its name as plain text. «Копировать код» carries an own-made organisation. The stamp stands in the
+lower right corner of the thing's picture (lower left in a cell of the quick panel), beside the name in lists with small
+icons; the strip of stamps at the top of «Инвентарь», «Кукла», «Разгрузка», «База». Count and bonuses: modules.md.

@@ -22,7 +22,7 @@ PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "share_l
 with io.open(PATH, encoding="utf-8") as _f:
     LINKS = json.load(_f)["kinds"]
 
-GROUPS, STATUSES = "weapon_groups", "statuses"
+GROUPS, STATUSES, ORGS = "weapon_groups", "statuses", "organizations"
 ITEM_KINDS = convert.ITEM_KINDS      # the kinds that become an item
 IGNORED = ("id", "sample", "source")    # not the content of an entry
 # the formula texts of an entry, by the list they sit in
@@ -101,6 +101,28 @@ def _sheet_status(session, ref):
     return dict(entry, id=ref), ref
 
 
+def _org_name(ch, item):
+    """The id an item code names for the brand of a thing: the catalog entry of its card, else the card's own id."""
+    org = next((o for o in ch.organisations if o.oid == item.org), None)
+    return "" if org is None else org.source.partition(":")[-1] or org.oid
+
+
+def _sheet_org(session, ref):
+    """(entry to travel or None, the id the code names): a shipped card stays by its id, an own one travels; a card
+    whose catalog entry is gone is written from the character (package 84 A1)."""
+    found, layer = _found(session, ORGS, ref)
+    if found is not None:
+        return (plain(found) if layer != cs.SHIPPED else None), ref
+    ch = session.character
+    org = next((o for o in ch.organisations if (o.source.partition(":")[-1] or o.oid) == ref), None) if ch else None
+    if org is None:
+        return None, ref
+    import dataclasses
+    card = plain(dataclasses.asdict(org))
+    return {"id": ref, "name": org.name, "link": org.link, "text": org.text, "effects": card["effects"],
+            "lines": card["lines"], "module": "ranniag", "stamp_form": org.form, "stamp_color": org.color}, ref
+
+
 def linked_of(session, kind, entry, sheet=False):
     """(the entry with its links, [{"kind", "entry"}, ...] the own entries it names, the deepest first). sheet: the
     entry was made from an item of the open character, so a status name is first looked for on the sheet."""
@@ -112,6 +134,8 @@ def linked_of(session, kind, entry, sheet=False):
             return seen[key]
         seen[key] = ref                            # a loop ends here
         named = _sheet_status(session, ref) if sheet and target == STATUSES else None
+        if sheet and target == ORGS:
+            named = _sheet_org(session, ref)
         if named is None:
             found, layer = _found(session, target, ref)
             named = (plain(found) if found is not None and layer != cs.SHIPPED else None), ref
@@ -143,6 +167,9 @@ def item_code(session, iid):
     if item is None:
         return ""
     kind, entry = convert.entry_from_item(item, _levels(session))
+    brand = _org_name(ch, item)
+    if brand:
+        entry = dict(entry, organisation=brand)
     main, linked = linked_of(session, kind, entry, sheet=True)
     return cs.export_entry(kind, main, linked)
 

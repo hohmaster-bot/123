@@ -9,6 +9,7 @@ from wp.app import quick_cells as qc
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui import slot_icons as si
+from wp.ui import stamp
 
 CORNER, NAME = 12, 14                  # px at 100 %: the corners, the short name (UI sizes, not rules)
 PAD = 3
@@ -101,6 +102,9 @@ class QuickCell(QPushButton):
             p.setOpacity(DIM if st.dim else 1.0)
             self._middle(p, st, side)
             p.setOpacity(1.0)
+            if st.stamp:                   # package 84: the brand of the thing, lower left
+                box = QRectF(self.rect()).adjusted(PAD, PAD, -PAD, -PAD)
+                stamp.draw(p, stamp.corner_box(box, left=True), st.stamp, self.colors)
         p.setFont(self.corner_font())
         self._corner(p, self.key, Qt.AlignLeft | Qt.AlignTop, "muted")
         if st is not None:

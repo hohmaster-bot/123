@@ -168,6 +168,10 @@ def take_params(session, kind, eid):
     wanted = entry.get("grants_feats", ()) if kind == "race_abilities" else ()
     grants = [catalog_entry(session, "feats", f) for f in wanted]
     out = {"kind": kind, "entry": entry, "grants": [g for g in grants if g]}
+    if entry.get("organisation"):          # package 84: the thing brings the card of its brand
+        card = catalog_entry(session, "organizations", entry["organisation"])
+        if card:
+            out["organisation"] = card
     if kind == "weapons":                  # package 42 P4: the qualification levels of the weapons catalog (meta)
         from wp.catalog import weapons_catalog as wcat
         out["levels"] = wcat.qualification_levels(session.catalog("weapons"))

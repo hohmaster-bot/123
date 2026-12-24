@@ -19,7 +19,7 @@ from wp.commands.base import CommandError, command, commit
 from wp.core import magic as mg
 from wp.core.damage import Pool
 from wp.model import derived_view as dv
-from wp.model import items as itm
+from wp.model import mission
 from wp.model import rule_set as rs
 from wp.rules_data import rules as rd
 
@@ -66,26 +66,15 @@ def set_slots(ch, circle=0, value=0):
     return commit(replace(ch, slots=slots), "set_slots", "circle %d: %d slots" % (c, n), {"circle": c, "max": n})
 
 
-def _worn(ch, it, hp, n):
-    """One thing after a mission (package 81 A1): a thing with charges / a quantity loses them INSTEAD of item HP (at 0
-    nothing changes); every other thing loses item HP."""
-    c = itm.counter_of(it)
-    if c is not None:
-        return itm.with_counter(it, max(0, c[0] - n))
-    if itm.tracked(it):
-        return itm.with_hp(it, max(0, itm.hp_current(it, dv.picks(ch, it)) - hp))
-    return it
-
-
 @command
 def end_mission(ch):
     if not rs.wear(ch):
         raise CommandError("the rule set %s has no gear wear" % ch.mechanics.mid, "no_gear_wear",
                            values=(ch.mechanics.name or ch.mechanics.mid,))
     hp, n = int(rd.const("mechanics.wear_hp", ch)), int(rd.const("mechanics.wear_charges", ch))
-    worn = [it.iid for it in ch.items if not itm.at_base(it) and not it.destroyed]
-    items = tuple(_worn(ch, it, hp, n) if it.iid in worn else it for it in ch.items)
-    return commit(replace(ch, items=items), "end_mission", "gear wear: %d items" % len(worn), {"items": tuple(worn)})
+    new, report = mission.wear(ch, hp, n)        # package 84 B: a chance not to lose HP, rolled thing by thing
+    worn = report.pop("worn")
+    return commit(new, "end_mission", "gear wear: %d items" % len(worn), dict(report, items=worn))
 
 
 @command

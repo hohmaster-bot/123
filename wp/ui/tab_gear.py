@@ -12,11 +12,14 @@ quantity (set_delete_when_empty; the Unload tab has it in a column).
 InventoryPage: what is not worn (RULES/items_tabs.md "Bag"), the lines "Den'gi" and "Eda", Drop the bag / Pick it up
 (set_ignore_bag_weight), New item (the short form). Unload: tab_pouch.py, doll: tab_doll.py, base: tab_base.py.
 """
+from PySide6.QtCore import QSize
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QCheckBox
 
 from wp.app import icons as ic
+from wp.app import org_data
 from wp.app import gear_data as gd
+from wp.ui import brand_strip
 from wp.ui import components as cp
 from wp.ui import gear_logic as gl
 from wp.ui import icons as ui_icons
@@ -50,6 +53,22 @@ class GearPage(Page):
         self.extra.addWidget(self.empty_box)
         self.extra.addStretch(1)
         self.table.itemSelectionChanged.connect(self._selected)
+        self.strip = brand_strip.BrandStrip(block.win, self.pick)   # package 84: the stamps of the brands, on top
+        self.layout().insertWidget(0, self.strip)
+
+    # ------------------------------------------------------------ the strip of brands (package 84)
+    def _show(self):
+        super()._show()
+        if self._tr is not None and self.session is not None and self.session.character is not None:
+            self.strip.show_signs(self.session, self._tr)
+
+    def pick(self, iid):
+        """A press on a stamp: the thing is picked (a row of the table)."""
+        for r, row in enumerate(self.rows):
+            if row[0] == iid:
+                self.select(r)
+                return True
+        return False
 
     # ------------------------------------------------------------ rows
     def colors(self, s):
@@ -70,12 +89,13 @@ class GearPage(Page):
         self.fill([(it.iid,) for it in items], shown)
         colors = self.colors(s)
         toks, side = ui_icons.tokens(self.block.win, s)
-        self.table.setIconSize(ui_icons.size(side))
+        wide = org_data.any_stamp(s)      # package 84: room for the stamp of a brand beside the name
+        self.table.setIconSize(QSize(side * 2, side) if wide else ui_icons.size(side))
         for r, it in enumerate(items):
             spent = it.iid in gear["spent"]
             cell = self.table.item(r, 0)
             cell.setIcon(ui_icons.item_icon(s, it, gear, toks, side, colors["muted" if spent else "text"],
-                                            colors.get("accent_text", colors["text"])))
+                                            colors.get("accent_text", colors["text"]), wide))
             cell.setToolTip(self.hover(s, it, gear))
             if spent:                      # a thing that ran out: grey, it stays until it is deleted by hand
                 for c in range(len(self.COLS)):

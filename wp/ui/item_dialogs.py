@@ -11,7 +11,9 @@ Non-blocking like wp/ui/dialogs.py: in tests (window.quiet) a dialog is built, n
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QHBoxLayout, QLabel, QLineEdit, QPushButton, QSpinBox, QVBoxLayout, QWidget
 
+from wp.app import org_data
 from wp.app import gear_data as gd
+from wp.ui.brand_field import BrandField
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui.dialog_size import SizedDialog
@@ -128,6 +130,15 @@ class ItemCard(SizedDialog, QDialog):
         self.text.setMinimumWidth(TEXT_PX)
         top.addWidget(self.text, 1)
         lay.addLayout(top)
+        self.brand = None
+        if org_data.shown(page.session) and it.iid != gd.UNARMED:   # package 84 A1: the brand, also in play
+            row = QHBoxLayout()
+            row.addWidget(QLabel(tr("org.brand.line")))
+            self.brand = BrandField(page.session, tr, org_data.brand_key(page.session, it.iid)
+                                    if it.org else it.brand)
+            self.brand.changed.connect(self._brand)
+            row.addWidget(self.brand, 1)
+            lay.addLayout(row)
         bar = QWidget()
         flow = FlowLayout(bar)
         self.buttons = {}
@@ -155,6 +166,19 @@ class ItemCard(SizedDialog, QDialog):
         self.picture.setPixmap(ui_icons.thing_pixmap(s, it, s.view("items")["gear"], toks, PICTURE_PX,
                                                      self.page.colors(s)["text"]))
         self.buttons["no_picture"].setVisible(own)
+
+    def _brand(self):
+        s = self.page.session
+        it = self.page.item_of(self.iid)
+        if it is None:
+            return None
+        value = self.brand.value()
+        key = value if value.startswith((org_data.TAKEN, org_data.CATALOG)) else org_data.OWN_TEXT if value else ""
+        if key == (org_data.brand_key(s, self.iid)) and (key != org_data.OWN_TEXT or value == it.brand):
+            return None
+        r = self.page.run("set_item_org", **org_data.brand_params(s, self.iid, key, value))
+        self.show_picture()
+        return r
 
     def press(self, key):
         win, s = self.page.block.win, self.page.session

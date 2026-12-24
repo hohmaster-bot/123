@@ -415,6 +415,32 @@ class Sweep(object):
         self.reload()
         self.read_window(special_dialog.open_special(self.win), DEPTH)
 
+    def brands(self):
+        """Package 84: the card of an organisation on 'Narrative', the strip of stamps, the window after a mission."""
+        from wp.app import ui_data
+        from wp.ui import mission_window
+        self.reload()
+        entry = ui_data.catalog_entry(self.session, "organizations", "nikola")
+        self.session.dispatch("take_org", entry=entry)
+        org = self.session.character.organisations[-1]
+        worn = next((i for i in self.session.character.items if i.equipped or i.in_hands or i.pouch), None)
+        if worn is not None:
+            self.session.dispatch("set_item_org", iid=worn.iid, oid=org.oid)
+        pages = self.win.blocks["tabs"]
+        pages.select("narrative")
+        pump()
+        page = pages.pages["narrative"]
+        page.kind.setCurrentIndex(page.kind.findData("org"))
+        pump()
+        self.scan(page, "tab:narrative")
+        pages.select("inventory")
+        pump()
+        self.scan(pages.pages["inventory"], "tab:inventory")
+        before = set(tops())
+        mission_window.show_result(self.win, {"chance": 0}).show()
+        pump(1)
+        self.opened(before, "window:MissionWindow", DEPTH)
+
     def creation(self):
         """Package 82: the creation window step by step (a race, a class, a purchase, a thing), the list of a tile, the
         button of the preview (the window inside it is the main window, read above) and the question about drafts."""
@@ -472,6 +498,7 @@ class Sweep(object):
         self.extra()
         self.boxes()
         self.special()
+        self.brands()
         return self.found
 
 

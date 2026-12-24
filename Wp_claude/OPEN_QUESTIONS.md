@@ -110,3 +110,8 @@ Confirmed in bulk by the owner 2026-12-06 (package 44, 176 entries): ARCH/questi
 - Q556 | 84 0.10: the calm numbers of the narrow lower strip out of a fight (pain 0, OT 0): large too? | no: large only in a fight; above 0 coloured | open (package 84)
 - Q557 | 84 L example «damage 12 (balance -8, HP -4)»: resources.md says HP always lose the full damage (3 temp, 7 damage -> HP -4, balance -4). Which is right? | built by resources.md: HP -12, balance -8 | open (package 84)
 - Q558 | 84 L: is «Начать бой» itself a line of the combat log? | no: it begins the log; «Закончить бой» is a line | open (package 84)
+- Q559 | 84 A2: a thing at 0 HP that is still worn: does its brand count? | yes (only destroyed things and quantity / charges 0 do not count) | open (package 84)
+- Q560 | 84 A1: the brand line in the item CARD too (the text names the form)? | yes, the same list in both | open (package 84)
+- Q561 | 84 A4: a stamp 11 px on the doll picture: rhombus and square looked alike | 12 px at least, as the text allows | open (package 84)
+- Q562 | 84 A: in the creation window a press on a stamp of the strip does what? | nothing: there is no list of things to select in | open (package 84)
+- Q563 | 84 A: an effect «Шанс не терять ХП» of an item of another rule set (no wear there)? | not used: no wear, no roll | open (package 84)

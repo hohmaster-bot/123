@@ -374,6 +374,16 @@ of the status. Where RULES differ from PF1e, RULES win:
 - Tests: two stacks, a hit of 1 -> 5 HP and 5 balance; DR 3: 1 + 4 = 5 -> 2; +1 x3 = +3; morale +1 x3 and +2 x1 -> 3;
   "1d4" x3, all fours -> 12; stacks 10 refused.
 
+## A status for N attacks [OWNER 2026-12-24, package 84]
+- A status without an end in time, shown «×N» (the mark of stacks): N attacks left, the numbers are NOT multiplied.
+  Every counted attack takes 1; at 0 it goes; it stays over rounds; the end of the combat removes it. One press = one
+  attack. «только в этом раунде» (off by default).
+- Which attacks: «этого стиля / группы» (default for a technique that belongs to one) or «любые». An attack not counted
+  takes nothing and gets nothing. A free attack takes nothing.
+- While it takes away the iterative penalty, counted attacks do not move the iteration either.
+- The player sets the number by hand in the status menu, any whole number; 0 removes.
+- Test: attack (0), dragon (x3), attack 0 (x2), new round (x2), attack 0 (x1), attack 0 (gone), attack 0, attack -5.
+
 ## One-time changes [OWNER, package 73; L2]
 Owner words: "любой источник может влиять на любой. Снижать хп, давать дебаф (статус) по окончанию с другим статусом".
 Mechanism: ARCH/mechanisms.md#hits-and-one-time-changes.

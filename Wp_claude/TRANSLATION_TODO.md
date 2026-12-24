@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3928)
+## Лишние ключи (нигде не нужны) (3963)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1171,6 +1171,7 @@
 - `effect_target.natural_regen_percent`
 - `effect_target.no_dodge`
 - `effect_target.no_iterative`
+- `effect_target.no_wear_chance_pct`
 - `effect_target.pain_cap`
 - `effect_target.pain_penalty_per_pain`
 - `effect_target.pain_reduction`
@@ -2540,6 +2541,19 @@
 - `menus.source.spells`
 - `menus.source.stances`
 - `menus.title`
+- `mission.brand`
+- `mission.broke`
+- `mission.close`
+- `mission.copy`
+- `mission.lost`
+- `mission.no_charges`
+- `mission.no_hp`
+- `mission.nothing`
+- `mission.of`
+- `mission.rolls`
+- `mission.saved`
+- `mission.spent`
+- `mission.title`
 - `move.burrow`
 - `move.climb`
 - `move.fly`
@@ -2585,6 +2599,27 @@
 - `number.spirit_max`
 - `number.temp_hp`
 - `number.will`
+- `org.add`
+- `org.always`
+- `org.block`
+- `org.brand.line`
+- `org.brand.none`
+- `org.brand.text`
+- `org.empty`
+- `org.have`
+- `org.press.mana`
+- `org.press.oath`
+- `org.press.xp`
+- `org.remove`
+- `org.shop`
+- `org.stamp`
+- `org.state.active`
+- `org.state.foreign`
+- `org.state.none`
+- `org.stories_word`
+- `org.strip.things`
+- `org.strip.ticked`
+- `org.strip.two`
 - `param.attack_melee`
 - `param.attack_ranged`
 - `param.cmb`

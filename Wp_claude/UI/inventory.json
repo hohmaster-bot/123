@@ -4237,6 +4237,186 @@
    "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
   },
   {
+   "id": "popup:narrative/*",
+   "area": "popup:narrative",
+   "label": "Архивариусы Мордо",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/белый",
+   "area": "popup:narrative",
+   "label": "белый",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/бирюзовый",
+   "area": "popup:narrative",
+   "label": "бирюзовый",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/жёлтый",
+   "area": "popup:narrative",
+   "label": "жёлтый",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/звезда",
+   "area": "popup:narrative",
+   "label": "звезда",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/зелёный",
+   "area": "popup:narrative",
+   "label": "зелёный",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/квадрат",
+   "area": "popup:narrative",
+   "label": "квадрат",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/красный",
+   "area": "popup:narrative",
+   "label": "красный",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/круг",
+   "area": "popup:narrative",
+   "label": "круг",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/оранжевый",
+   "area": "popup:narrative",
+   "label": "оранжевый",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/розовый",
+   "area": "popup:narrative",
+   "label": "розовый",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/ромб",
+   "area": "popup:narrative",
+   "label": "ромб",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/синий",
+   "area": "popup:narrative",
+   "label": "синий",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/треугольник",
+   "area": "popup:narrative",
+   "label": "треугольник",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
+   "id": "popup:narrative/фиолетовый",
+   "area": "popup:narrative",
+   "label": "фиолетовый",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Карточка организации: форма и цвет значка (пакет 84)"
+  },
+  {
    "id": "popup:quick/Изменить...",
    "area": "popup:quick",
    "label": "Изменить...",
@@ -6409,6 +6589,18 @@
    "note": ""
   },
   {
+   "id": "tab:inventory/BrandStrip.shown.*",
+   "area": "tab:inventory",
+   "label": "Лавка Николы: вещей: N",
+   "kind": "button",
+   "owner": "BrandStrip",
+   "file": "wp/ui/brand_strip.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:inventory/InventoryPage.buttons.activate",
    "area": "tab:inventory",
    "label": "Активировать",
@@ -6963,7 +7155,7 @@
   {
    "id": "tab:narrative/NarrativePage.kind",
    "area": "tab:narrative",
-   "label": "Квесты / Дворы / Истории",
+   "label": "Квесты / Дворы / Организации",
    "kind": "list",
    "owner": "NarrativePage",
    "file": "wp/ui/tab_narrative.py",
@@ -7003,6 +7195,90 @@
    "kind": "text",
    "owner": "NarrativePage",
    "file": "wp/ui/tab_narrative.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:narrative/OrgCards.add_button",
+   "area": "tab:narrative",
+   "label": "Добавить организацию",
+   "kind": "button",
+   "owner": "OrgCards",
+   "file": "wp/ui/org_cards.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:narrative/OrgCards.button[*]",
+   "area": "tab:narrative",
+   "label": "Печать: звезда, синий",
+   "kind": "button",
+   "owner": "OrgCards",
+   "file": "wp/ui/org_cards.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:narrative/OrgCards.buttons.org.dark_path",
+   "area": "tab:narrative",
+   "label": "N мана",
+   "kind": "button",
+   "owner": "OrgCards",
+   "file": "wp/ui/org_cards.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:narrative/OrgCards.buttons.org.remove",
+   "area": "tab:narrative",
+   "label": "Убрать",
+   "kind": "button",
+   "owner": "OrgCards",
+   "file": "wp/ui/org_cards.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:narrative/OrgCards.buttons.org.shop",
+   "area": "tab:narrative",
+   "label": "Магазин",
+   "kind": "button",
+   "owner": "OrgCards",
+   "file": "wp/ui/org_cards.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:narrative/OrgCards.buttons.org.stories",
+   "area": "tab:narrative",
+   "label": "N опыта",
+   "kind": "button",
+   "owner": "OrgCards",
+   "file": "wp/ui/org_cards.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:narrative/OrgCards.ticks.*",
+   "area": "tab:narrative",
+   "label": "Мрачный Путь N+",
+   "kind": "check",
+   "owner": "OrgCards",
+   "file": "wp/ui/org_cards.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
@@ -8392,6 +8668,18 @@
    "id": "window:ChooserDialog/ChooserDialog.buttons.group",
    "area": "window:ChooserDialog",
    "label": "Оружейная группа",
+   "kind": "button",
+   "owner": "ChooserDialog",
+   "file": "wp/ui/create_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ChooserDialog/ChooserDialog.buttons.organization",
+   "area": "window:ChooserDialog",
+   "label": "Организация",
    "kind": "button",
    "owner": "ChooserDialog",
    "file": "wp/ui/create_dialog.py",
@@ -10801,6 +11089,18 @@
    "note": "Форма записи"
   },
   {
+   "id": "window:FormDialog:items/BrandField.combo",
+   "area": "window:FormDialog:items",
+   "label": "Без бренда / Архивариусы Мордо / Врачебный дом Кашит",
+   "kind": "list",
+   "owner": "BrandField",
+   "file": "wp/ui/brand_field.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Форма записи"
+  },
+  {
    "id": "window:FormDialog:items/FormDialog.cancel_button",
    "area": "window:FormDialog:items",
    "label": "Отмена",
@@ -11435,6 +11735,18 @@
    "target": "header",
    "duplicate": "",
    "note": "Открывается от полоски опыта"
+  },
+  {
+   "id": "window:ItemCard/BrandField.combo",
+   "area": "window:ItemCard",
+   "label": "Без бренда / Архивариусы Мордо / Врачебный дом Кашит",
+   "kind": "list",
+   "owner": "BrandField",
+   "file": "wp/ui/brand_field.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
    "id": "window:ItemCard/ItemCard.buttons.copy_code",
@@ -12133,6 +12445,30 @@
    "note": ""
   },
   {
+   "id": "window:MissionWindow/MissionWindow.close_button",
+   "area": "window:MissionWindow",
+   "label": "Закрыть",
+   "kind": "button",
+   "owner": "MissionWindow",
+   "file": "wp/ui/mission_window.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно после конца миссии (пакет 84)"
+  },
+  {
+   "id": "window:MissionWindow/MissionWindow.copy_button",
+   "area": "window:MissionWindow",
+   "label": "Копировать",
+   "kind": "button",
+   "owner": "MissionWindow",
+   "file": "wp/ui/mission_window.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно после конца миссии (пакет 84)"
+  },
+  {
    "id": "window:NewCharacter/NewCharacter.button[ОК]",
    "area": "window:NewCharacter",
    "label": "ОК",
@@ -12299,6 +12635,114 @@
    "target": "tabs",
    "duplicate": "",
    "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
+  },
+  {
+   "id": "window:OrgLineForm/EffectsBox.button",
+   "area": "window:OrgLineForm",
+   "label": "Настроить эффекты...",
+   "kind": "button",
+   "owner": "EffectsBox",
+   "file": "wp/ui/create_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка организации (пакет 84)"
+  },
+  {
+   "id": "window:OrgLineForm/OrgLineForm.amount",
+   "area": "window:OrgLineForm",
+   "label": "Число для кнопки",
+   "kind": "number",
+   "owner": "OrgLineForm",
+   "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка организации (пакет 84)"
+  },
+  {
+   "id": "window:OrgLineForm/OrgLineForm.button",
+   "area": "window:OrgLineForm",
+   "label": "Кнопка",
+   "kind": "list",
+   "owner": "OrgLineForm",
+   "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка организации (пакет 84)"
+  },
+  {
+   "id": "window:OrgLineForm/OrgLineForm.button[ОК]",
+   "area": "window:OrgLineForm",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "OrgLineForm",
+   "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка организации (пакет 84)"
+  },
+  {
+   "id": "window:OrgLineForm/OrgLineForm.button[Отмена]",
+   "area": "window:OrgLineForm",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "OrgLineForm",
+   "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка организации (пакет 84)"
+  },
+  {
+   "id": "window:OrgLineForm/OrgLineForm.chance",
+   "area": "window:OrgLineForm",
+   "label": "Шанс не терять ХП в конце миссии",
+   "kind": "number",
+   "owner": "OrgLineForm",
+   "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка организации (пакет 84)"
+  },
+  {
+   "id": "window:OrgLineForm/OrgLineForm.condition",
+   "area": "window:OrgLineForm",
+   "label": "Условие",
+   "kind": "text",
+   "owner": "OrgLineForm",
+   "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка организации (пакет 84)"
+  },
+  {
+   "id": "window:OrgLineForm/OrgLineForm.remind",
+   "area": "window:OrgLineForm",
+   "label": "Напоминание в конце боя",
+   "kind": "text",
+   "owner": "OrgLineForm",
+   "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка организации (пакет 84)"
+  },
+  {
+   "id": "window:OrgLineForm/OrgLineForm.text",
+   "area": "window:OrgLineForm",
+   "label": "Описание",
+   "kind": "text",
+   "owner": "OrgLineForm",
+   "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Строка организации (пакет 84)"
   },
   {
    "id": "window:OwnAbilityDialog/OwnAbilityDialog.button[*]",
@@ -15637,6 +16081,54 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:ViewDialog:catalog:*/OrgLinesBox.add_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Добавить строку условия",
+   "kind": "button",
+   "owner": "OrgLinesBox",
+   "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/OrgLinesBox.change_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "OrgLinesBox",
+   "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/OrgLinesBox.list",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "",
+   "kind": "table",
+   "owner": "OrgLinesBox",
+   "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/OrgLinesBox.remove_button",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Убрать",
+   "kind": "button",
+   "owner": "OrgLinesBox",
+   "file": "wp/ui/org_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ViewDialog:catalog:*/Section.button",
    "area": "window:ViewDialog:catalog:*",
    "label": "Главное",
@@ -16720,6 +17212,15 @@
    "note": "Пулы, атаки, приёмы"
   },
   {
+   "id": "edit_org",
+   "files": [
+    "wp/ui/org_cards.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
+  },
+  {
    "id": "edit_pool",
    "files": [],
    "frequency": "editor",
@@ -16999,6 +17500,16 @@
    "note": "Инвентарь и кукла"
   },
   {
+   "id": "org_press",
+   "files": [
+    "wp/ui/org_boxes.py",
+    "wp/ui/org_cards.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
+  },
+  {
    "id": "pack_add",
    "files": [
     "wp/app/creation.py",
@@ -17156,6 +17667,15 @@
    ],
    "frequency": "editor",
    "target": "editor",
+   "note": ""
+  },
+  {
+   "id": "remove_org",
+   "files": [
+    "wp/ui/org_cards.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
    "note": ""
   },
   {
@@ -17616,6 +18136,18 @@
    "note": "Инвентарь и кукла"
   },
   {
+   "id": "set_item_org",
+   "files": [
+    "wp/ui/creation_things.py",
+    "wp/ui/item_dialogs.py",
+    "wp/app/creation_session.py",
+    "wp/app/org_data.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
+  },
+  {
    "id": "set_iterative_count",
    "files": [
     "wp/ui/attack_list.py"
@@ -18061,6 +18593,16 @@
    "note": "Урон"
   },
   {
+   "id": "take_org",
+   "files": [
+    "wp/ui/org_cards.py",
+    "wp/app/creation.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
+  },
+  {
    "id": "tick",
    "files": [
     "wp/ui/combat_tab.py",
@@ -18069,6 +18611,16 @@
    "frequency": "combat",
    "target": "actions",
    "note": "Раунд и атаки"
+  },
+  {
+   "id": "tick_org_line",
+   "files": [
+    "wp/ui/org_cards.py",
+    "wp/app/creation.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": ""
   },
   {
    "id": "transfer_pool_mana",
@@ -18191,9 +18743,11 @@
   "window:LongCodeDialog",
   "window:ManeuverForm",
   "window:MasteryEdit",
+  "window:MissionWindow",
   "window:NewCharacter",
   "window:NotesDialog",
   "window:NumberDialog",
+  "window:OrgLineForm",
   "window:OwnAbilityDialog",
   "window:PageWindow:catalogs",
   "window:PageWindow:rest",

@@ -4,11 +4,14 @@ from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QComboBox, QLineEdit, QSpinBox, QVBoxLayout, QWidget
 
 from wp.app import creation_things as ct
+from wp.app import org_data
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
+from wp.ui.brand_field import BrandField
+from wp.ui.brand_strip import BrandStrip
 from wp.ui.creation_bar import PurseBar
 
 SHOWN = 40                             # catalog rows shown at once (UI)
@@ -26,6 +29,12 @@ class ThingsPage(cw.Page):
             self.win.message(i18n.text_for(r, self.win.lang()))
         return r
 
+    def brand(self, iid, field):
+        value = field.value()
+        known = value.startswith((org_data.TAKEN, org_data.CATALOG))
+        key = value if known else org_data.OWN_TEXT if value else ""
+        self.run("set_item_org", **org_data.brand_params(self.session, iid, key, value))
+
     def money(self, value):
         unit = self.win.money_name()
         text = num.pretty("%g" % value)
@@ -35,6 +44,9 @@ class ThingsPage(cw.Page):
         lay.addWidget(self.purse())
 
     def build(self, lay):
+        strip = BrandStrip(self.win, lambda _iid: None)     # package 84: the stamps of the draft's things
+        lay.addWidget(strip)
+        strip.show_signs(self.session, self.tr)
         lay.addWidget(self.receipt())
         lay.addWidget(self.have())
         lay.addWidget(self.shop())
@@ -85,6 +97,11 @@ class ThingsPage(cw.Page):
             if thing.step is not None:
                 parts.append(cw.button("\u2715", lambda k=thing.step: self.session.remove(k), focus="gone%d" % n,
                                        tip=tr("creation.remove")))
+            if org_data.shown(self.session):    # package 84: the brand of a thing is kept in the draft
+                it = self.session.character.item(thing.iid)
+                brand = BrandField(self.session, tr, org_data.brand_key(self.session, thing.iid) if it.org else it.brand)
+                brand.changed.connect(lambda f=brand, i=thing.iid: QTimer.singleShot(0, self, lambda: self.brand(i, f)))
+                parts.append(brand)
             lay.addWidget(cw.flow(*parts))
             if thing.warning:
                 lay.addWidget(cw.label("%s %s" % (cp.KINDS["signs"]["warning"], thing.warning), "warning"))

@@ -193,6 +193,37 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/ui/stamp.py": {
+      "LEAST": "UI, not a rule; package 84",
+      "THIRD": "UI, not a rule; package 84",
+      "EDGE": "UI, not a rule; package 84"
+    },
+    "wp/ui/spell_picture.py": {
+      "BIG": "UI, not a rule; package 84"
+    },
+    "wp/ui/score_cell.py": {
+      "GAP": "UI, not a rule; package 84"
+    },
+    "wp/ui/org_boxes.py": {
+      "AMOUNT_MAX": "UI, not a rule; package 84",
+      "PERCENT": "UI, not a rule; package 84"
+    },
+    "wp/ui/mission_window.py": {
+      "LEAST": "UI, not a rule; package 84"
+    },
+    "wp/ui/fight_log_window.py": {
+      "LEAST_ROW": "UI, not a rule; package 84"
+    },
+    "wp/ui/brand_strip.py": {
+      "LEAST": "UI, not a rule; package 84",
+      "GAP": "UI, not a rule; package 84"
+    },
+    "wp/core/dice.py": {
+      "PERCENT": "not a rule; package 84"
+    },
+    "wp/app/fight_text.py": {
+      "SHOWN": "not a rule; package 84"
+    },
     "wp/app/creation_drafts.py": {"VERSION": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
     "wp/app/creation_view.py": {"HINTS": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
     "wp/ui/creation_add.py": {"CIRCLE_MAX": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
@@ -322,6 +353,7 @@
      "ICON": "px, the picture of the tray icon (UI, not a rule; package 75)"
     },
     "wp/ui/attack_list.py": {
+      "CUT": "UI, not a rule; package 84",
      "INDENT": "px before a special attack under its weapon (UI, not a rule; package 83)"
     },
     "wp/ui/status_add.py": {
@@ -632,6 +664,32 @@
     }
   },
   "inline": {
+    "wp/ui/tab_gear.py": {
+      "2": "a picture and its stamp side by side (UI, not a rule; package 84)"
+    },
+    "wp/ui/stamp.py": {
+      "2": "the drawing of a stamp (UI, not a rule; package 84)",
+      "10": "the drawing of a stamp (UI, not a rule; package 84)",
+      "0.45": "the drawing of a stamp (UI, not a rule; package 84)",
+      "90": "the drawing of a stamp (UI, not a rule; package 84)",
+      "36": "the drawing of a stamp (UI, not a rule; package 84)",
+      "0.07": "the drawing of a stamp (UI, not a rule; package 84)",
+      "0.04": "the drawing of a stamp (UI, not a rule; package 84)",
+      "0.08": "the drawing of a stamp (UI, not a rule; package 84)"
+    },
+    "wp/ui/org_boxes.py": {
+      "2": "the next free line id (arithmetic; package 84)"
+    },
+    "wp/ui/brand_strip.py": {
+      "2": "halves and two gaps (UI, not a rule; package 84)",
+      "16": "fallback text size, px (UI, not a rule; package 84)"
+    },
+    "wp/commands/fight_turn.py": {
+      "2": "index of a tuple (arithmetic; package 84)"
+    },
+    "wp/app/fight_text.py": {
+      "2": "indices of the pools (arithmetic; package 84)"
+    },
     "wp/app/creation.py": {"2": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules", "3": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
     "wp/app/creation_drafts.py": {"32": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
     "wp/app/creation_offers.py": {"2": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules", "60": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
@@ -735,6 +793,7 @@
       "100": "percent arithmetic (metamagic damage percent, 100 = no change)"
     },
     "wp/ui/tab_spells.py": {
+      "2": "column of the row (arithmetic; package 84)",
       "100": "percent arithmetic (metamagic damage percent, 100 = no change)"
     },
     "wp/core/damage.py": {

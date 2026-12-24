@@ -65,7 +65,7 @@ def new_draft(rules="", name=""):
             "scores": {a: data()["start_score"] for a in ABILITIES}, "rolled": "", "hp_rolls": [],
             "training": per["training"], "money": per["money"], "notes": "",
             "race": {"id": "", "own": ""}, "class": {"id": "", "own": {}}, "steps": [], "counter": 0,
-            "drives": [], "quirks": [], "food": {"count": 0, "weight_l": 0.0}}
+            "drives": [], "quirks": [], "orgs": [], "food": {"count": 0, "weight_l": 0.0}}
 
 
 def set_rules(draft, rules):
@@ -319,7 +319,12 @@ def _apply(run, draft, step, session, made):
                       info=dict(done.info), made=new)
 
 
-def _story(run, draft):
+def _story(run, draft, session):
+    for o in draft.get("orgs", ()):            # package 84: the brands taken in the step "History", with their ticks
+        entry = ui_data.catalog_entry(session, "organizations", o.get("id", ""))
+        taken = run.do("take_org", entry=entry) if entry is not None else None
+        for lid in o.get("ticked", ()) if taken is not None else ():
+            run.do("tick_org_line", oid=taken.info["oid"], lid=lid, on=True)
     for d in draft.get("drives", ()):
         run.do("add_drive", **d)
     for q in draft.get("quirks", ()):
@@ -352,7 +357,7 @@ def build(draft, session, notes_title="", at=""):
         for step in sorted(draft["steps"], key=lambda s: _order(draft, s)):
             res = results[step["key"]] = _apply(run, draft, step, session, made)
             made[step["key"]] = res.made
-        _story(run, draft)
+        _story(run, draft, session)
         if draft.get("notes", "").strip() and notes_title:
             run.do("add_note", kind=NOTES_KIND, name=notes_title, text=draft["notes"].strip())
         food = draft.get("food", {})

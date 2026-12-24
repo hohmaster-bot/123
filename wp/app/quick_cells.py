@@ -270,6 +270,7 @@ class State(NamedTuple):
     gone: bool = False                 # the open character has no such thing
     unknown: bool = False              # a kind or an id of a newer version (A7)
     mark: str = ""                     # package 79b: a small picture code (wp/app/icons.py), before `slot`
+    stamp: tuple = ()                  # package 84: (form, colour) of the brand of the thing
 
 
 def short(name):
@@ -409,7 +410,9 @@ def _item(session, tr, lang, cell):
         if it.quantity <= 0:
             dim, why = True, tr("quick.none_left")
     on = bool(it.activated or it.equipped or it.in_hands)
-    return State(it.name, count, dim, on, why, it.text, gd.picture(session, it.iid), mark=ic.thing(session, it, gear))
+    from wp.app import org_data
+    return State(it.name, count, dim, on, why, it.text, gd.picture(session, it.iid), mark=ic.thing(session, it, gear),
+                 stamp=org_data.stamp(session, it.iid))
 
 
 def _number(session, tr, lang, cell):

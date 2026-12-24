@@ -365,29 +365,39 @@ def run_purchase(ch, e, params=None):
 
 @command
 def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, params=None, parents=(),
-                statuses=()):
+                statuses=(), organisation=None):
     e = _with_circle(kind, _entry(kind, entry), circle)
     if purchase_of(kind, e):
         return run_purchase(ch, e, params)
     if schema.TAKE[kind].get("money"):
-        return _buy_for_money(ch, kind, e, levels, statuses)
+        return _buy_for_money(ch, kind, e, levels, statuses, organisation)
     cost = price(kind, e, ch)
     if cost is None:
         raise CommandError("%s has no price in training" % e["id"], "no_price",
                            values=(e.get("name") or e["id"],))      # package 50 (GP67): the name the player reads
     if kind == "trainings":
         cost = trn.price(ch, e)
-    new = taken(ch, kind, e, grants, sub, int(cost), check=True, levels=levels)
+    new = branded(ch, taken(ch, kind, e, grants, sub, int(cost), check=True, levels=levels), organisation)
     left = pay_training(ch.training, int(cost), tr.TRAINING)
     return commit(replace(new, training=left), "catalog_buy", "%s %s for %d" % (kind, e["id"], int(cost)),
                   dict({"kind": kind, "id": e["id"], "cost": int(cost)}, **_warned(new, kind, ch)))
 
 
-def _buy_for_money(ch, kind, e, levels, statuses=()):
+def branded(before, after, organisation):
+    """The things the take added get the card of the brand the entry names (package 84 A1: an item code)."""
+    if not organisation:
+        return after
+    from wp.commands import org_cmds
+    old = {i.iid for i in before.items}
+    after, org = org_cmds.taken(after, dict(organisation))
+    return replace(after, items=tuple(i if i.iid in old else replace(i, org=org.oid, brand="") for i in after.items))
+
+
+def _buy_for_money(ch, kind, e, levels, statuses=(), organisation=None):
     cost = money_price(kind, e)
     if cost is None:
         raise CommandError("%s has no price in money" % e["id"], "no_money_price", values=(e.get("name") or e["id"],))
-    new = taken(ch, kind, e, check=True, levels=levels, statuses=statuses)
+    new = branded(ch, taken(ch, kind, e, check=True, levels=levels, statuses=statuses), organisation)
     new = replace(new, coins=dc.tidy(ch.coins - cost))
     warn = list(_warned(new, kind, ch).get("warnings", ())) + (["money_negative"] if new.coins < 0 else [])
     return commit(new, "catalog_buy", "%s %s for %d money" % (kind, e["id"], cost),
@@ -395,11 +405,13 @@ def _buy_for_money(ch, kind, e, levels, statuses=()):
 
 
 @command
-def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, parents=(), statuses=()):
+def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, parents=(), statuses=(),
+                organisation=None):
     e = _with_circle(kind, _entry(kind, entry), circle)
     if purchase_of(kind, e):            # package 55: a purchase is bought (Buy); a free change is the sheet editor
         raise CommandError("%s is a purchase: Buy runs it" % e["id"], "purchase_entry", values=(e.get("name", e["id"]),))
     new = taken(ch, kind, e, grants, sub, levels=levels, parents=parents, statuses=statuses)
+    new = branded(ch, new, organisation)
     return commit(new, "catalog_add", "%s %s added free" % (kind, e["id"]),
                   dict({"kind": kind, "id": e["id"], "added": FREE}, **_warned(new, kind, ch)))
 

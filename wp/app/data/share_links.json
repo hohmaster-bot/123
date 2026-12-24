@@ -3,12 +3,14 @@
  "note": "Package 78 (sharing by code): which fields of a catalog entry name another entry. kind -> rows: field = the path inside the entry (lists are passed through), to = the kind of the named entry ('*' = written as <kind>:<id>), when = the row only counts with these values, prefix = the text before the id. Only entries that are not shipped travel inside a code.",
  "kinds": {
   "items": [
+   {"field": "organisation", "to": "organizations"},
    {"field": "groups", "to": "weapon_groups"},
    {"field": "on_use_status", "to": "statuses"},
    {"field": "aftermath", "to": "statuses"},
    {"field": "triggers.target", "to": "statuses", "when": {"action": "add_status"}}
   ],
   "weapons": [
+   {"field": "organisation", "to": "organizations"},
    {"field": "groups", "to": "weapon_groups"},
    {"field": "node.parents", "to": "weapon_groups"},
    {"field": "on_use_status", "to": "statuses"},
@@ -16,6 +18,7 @@
    {"field": "triggers.target", "to": "statuses", "when": {"action": "add_status"}}
   ],
   "armor_shields": [
+   {"field": "organisation", "to": "organizations"},
    {"field": "groups", "to": "weapon_groups"},
    {"field": "on_use_status", "to": "statuses"},
    {"field": "aftermath", "to": "statuses"},

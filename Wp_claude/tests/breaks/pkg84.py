@@ -4,6 +4,8 @@ MV, CN, RC, AC = "wp/model/maneuver_view.py", "wp/model/counted.py", "wp/model/r
 LEVEL = ("model/test_p84b.py",)
 ATTACKS = ("model/test_p84d.py",)
 CHAIN = ("model/test_p84f.py",)
+ORG, BRANDS = "wp/model/organisations.py", ("model/test_p84k.py",)
+WEAR, MISSION = "wp/model/mission.py", ("model/test_p84m.py",)
 FT, ST, LOG = "wp/commands/fight_turn.py", "wp/app/steps.py", ("model/test_p84h.py",)
 
 ENTRIES = [
@@ -35,4 +37,17 @@ ENTRIES = [
          new="            return now, back", suites=LOG, rule="L1: nothing after the cancelled line is recomputed"),
     dict(id="p84-log-not-reset", file=ST, old="                self._fight = ()\n", new="                pass\n",
          suites=LOG, rule="L1: a new fight starts the log empty"),
+    dict(id="p84-foreign-brand", file=ORG, old="    return next(iter(found.values())) if len(found) == 1 else None",
+         new="    return next(iter(found.values())) if found else None", suites=BRANDS,
+         rule="A2: two brands: no bonus of any"),
+    dict(id="p84-quantity-zero", file=ORG, old="    if it.destroyed or it.quantity <= 0:", new="    if it.destroyed:",
+         suites=BRANDS, rule="A2: a used up thing does not speak for its brand"),
+    dict(id="p84-bag-counted", file=ORG, old="    return bool(it.base_buff or it.equipped or it.in_hands or it.pouch)",
+         new="    return True", suites=BRANDS, rule="A2: the bag and plain things at base do not count"),
+    dict(id="p84-one-roll-for-all", file=WEAR, old="                roll = dice.d100() if pct else 0",
+         new="                roll = out['roll_values'][0] if out['roll_values'] else (dice.d100() if pct else 0)",
+         suites=MISSION, rule="B: one roll for each thing"),
+    dict(id="p84-brand-after-wear", file=WEAR, old="                if pct and roll <= pct:",
+         new="                if pct and roll <= chance(replace(ch, items=tuple(items) + ch.items[len(items):]))[0]:",
+         suites=MISSION, rule="B: the brand is looked at before the wear"),
 ]

@@ -85,6 +85,7 @@ def entry_from_item(item, levels=None):
     base = entry_to_item(kind, dict(entry, id="x"), "x", levels)
     for k in itf.same(base, item):
         entry[k] = itf.encode(k, getattr(item, k))
+    entry.pop("org", None)             # package 84: the id of this character; a code names the catalog entry instead
     return kind, entry
 
 

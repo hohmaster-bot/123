@@ -13,6 +13,7 @@ from wp.ui import attack_list
 from wp.ui import icons as ui_icons
 from wp.ui import radial_ring as ring_ui
 from wp.ui import slot_icons as si
+from wp.ui import stamp
 
 NL = "\n"
 PIC = 32                               # px at 100 %: the picture of a sector
@@ -122,6 +123,11 @@ class Shown:
         return f
 
     def _picture(self, p, box, st, ink):
+        self._face(p, box, st, ink)
+        if getattr(st, "stamp", ()):     # package 84: the brand of the thing, lower right
+            stamp.draw(p, stamp.corner_box(box), st.stamp, self.colors)
+
+    def _face(self, p, box, st, ink):
         side = int(box.width())
         if st.picture:
             pm = QPixmap(st.picture)

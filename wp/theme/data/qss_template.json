@@ -61,7 +61,7 @@
    {"selector": "QLabel#big_danger, QLabel#big_good, QLabel#big_bad, QLabel#big_warn", "declarations": [["font-size", "{font_number}px"], ["font-weight", "600"], ["min-height", "{line_number}px"]]},
    {"selector": "QLabel#value_danger, QLabel#value_good, QLabel#value_bad, QLabel#value_warn", "declarations": [["font-size", "{font_label}px"], ["font-weight", "600"]]},
    {"selector": "QLabel#big_danger, QLabel#big_good, QLabel#big_bad, QLabel#big_warn, QLabel#value_danger, QLabel#value_good, QLabel#value_bad, QLabel#value_warn", "declarations": [["font-family", "\"{font_numbers}\""]]},
-   {"selector": "QLabel#big_danger, QLabel#value_danger", "declarations": [["color", "{button_danger_text}"], ["font-weight", "800"]]},
+   {"selector": "QLabel#big_danger, QLabel#value_danger", "declarations": [["color", "{button_danger_text}"], ["font-weight", "700"]]},
    {"selector": "QLabel#big_good, QLabel#value_good", "declarations": [["color", "{stat_good}"]]},
    {"selector": "QLabel#big_bad, QLabel#value_bad", "declarations": [["color", "{stat_bad}"]]},
    {"selector": "QLabel#big_warn, QLabel#value_warn", "declarations": [["color", "{warning}"]]},

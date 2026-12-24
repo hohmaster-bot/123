@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (QAbstractSpinBox, QCheckBox, QComboBox, QDialog, 
 from wp.app import change_text, form_enums, form_picks, form_words, forms
 from wp.app import status_end as se
 from wp.i18n import i18n
+from wp.ui.brand_field import BrandField
 from wp.ui import icons as ui_icons
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
@@ -140,6 +141,8 @@ class FormDialog(SizedDialog, QDialog):
                 table.say(self.win.tr("form.no_group"))
             return table
         text = forms.text(f)
+        if self.form == forms.ITEMS and f.key == forms.BRAND:          # package 84: a list, not a line
+            return BrandField(self.session, self.win.tr, text)
         if f.key == form_picks.TYPES_KEY:
             return TypeTicks(self.win.tr, f.value)
         rows = form_picks.picks(f.key)
@@ -197,7 +200,7 @@ class FormDialog(SizedDialog, QDialog):
                     raise forms.FormError("status_end.bad_field", (key, e.raw))
             elif isinstance(w, TableField):
                 out[key] = w.rows()
-            elif isinstance(w, TypeTicks):
+            elif isinstance(w, (TypeTicks, BrandField)):
                 out[key] = w.value()
             elif isinstance(w, QCheckBox):
                 out[key] = w.isChecked()
@@ -220,7 +223,7 @@ class FormDialog(SizedDialog, QDialog):
             w.setCurrentIndex(w.findData(value))
         elif isinstance(w, QPlainTextEdit):
             w.setPlainText(value)
-        elif isinstance(w, TypeTicks):
+        elif isinstance(w, (TypeTicks, BrandField)):
             w.set_value(value)
         else:
             w.setText(value)

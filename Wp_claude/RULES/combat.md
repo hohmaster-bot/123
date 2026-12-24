@@ -11,6 +11,11 @@
   at 0 and it is said ("needed 2, had 1"); never refused. Out of combat nothing is spent. "Spend / give back an action"
   stay.
 
+## Free attack [OWNER 2026-12-24, package 84]
+A free attack is ALWAYS the ordinary attack with the weapon of the player's choice: no aimed, aggressive or special
+attack through «Свободная атака», by no way (list, wheel, reactions, Lite). A feat that allows more is a special attack
+with the price "0 actions, 1 reaction". A free attack takes nothing from a status for N attacks.
+
 ## Attack tag and iteration [OWNER]
 - Options spent in own turn may carry tag "attack" (player sets tags himself, spells needing attack roll too).
 - [OWNER 2026-12-22, package 79b: "-20 is the last"] The attacks of one round take +0, -5, -10, -20 (not -15); the
@@ -338,3 +343,18 @@ same tick. A free attack by a maneuver is not built.
   has the flag morale_active = in combat).
 - Tests: Str 14 (+2), BAB +2 -> melee +4; Dex 20 (+5), BAB +2 -> ranged +7; with pain 1 (penalty -1) -> +3 / +6;
   morale scale 4 out of combat -> no change, in combat +2.
+
+## Combat log and undo [OWNER 2026-12-24, package 84 L]
+- While combat runs, every step is kept with the character before and after it, from «Начало боя» until the next combat
+  starts or the character is closed; not saved in the file.
+- One line can be cancelled by itself: ITS changes are turned round and put on the state of NOW; nothing after it is
+  recomputed. A number: now + (before - after), not under the least and not over the maximum of now; what was taken
+  from a layer goes back to that layer; a record the line put is taken away, a record it took away comes back; other
+  fields of a changed record go back only when nobody changed them since.
+- Actions, reactions and iteration belong to a round: they come back only when the line is of the present round.
+  «Нулевая инициатива» is cancelled like any line (what happened by itself is turned round; actions spent in the new
+  round stay spent). «Закончить бой» too. A cancelled line can be put back («Вернуть»). Both are ordinary undo steps.
+- «Откатить всё до этого места»: the state before that line, one undo step.
+- Example: Dragon (action -1, balance -10, x3), attack (action -1, x2), damage 12: cancel ONLY the attack -> actions +1,
+  x3, iteration back, the damage stays. Damage 6 with 4 temporary HP, heal 1, cancel the damage: 4 temporary back, HP +2
+  not over the maximum.

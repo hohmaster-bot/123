@@ -1,6 +1,7 @@
 """Status damage dice (RULES/combat.md "Dice: who rolls", D41; package 44 P3, owner decision 4).
 
-The program never rolls dice except the per-tick damage of a status (Status.per_tick_dice, e.g. "1d4", "2d6+1").
+The program never rolls dice except the per-tick damage of a status (Status.per_tick_dice, e.g. "1d4", "2d6+1") and
+the chance in per cent at the end of a mission (package 84 B).
 Every roll goes through ONE injectable random source (`using`), so tests are exact (a fake roller or a fixed seed).
 Text forms: "NdM", "dM" (= 1dM), "NdM+K", "NdM-K"; spaces allowed; N >= 1, M >= 1. A total below 0 counts as 0.
 """
@@ -11,7 +12,8 @@ from dataclasses import dataclass
 from typing import Tuple
 
 _TEXT = re.compile(r"^\s*(?P<n>\d*)\s*[dD]\s*(?P<m>\d+)\s*(?:(?P<sign>[+-])\s*(?P<k>\d+))?\s*$")
-_SOURCE = [random.Random()]
+_SOURCE = [random.SystemRandom()]     # package 84 B: the system's randomness, offline
+PERCENT = 100
 
 
 class DiceError(ValueError):
@@ -67,6 +69,11 @@ def roll(text):
     d = parse(text)
     dice = tuple(int(_SOURCE[0].randint(1, d.size)) for _ in range(d.count))
     return Roll(str(text).strip(), dice, max(0, sum(dice) + d.bonus))
+
+
+def d100():
+    """1..100 through the one random source (the chance at the end of a mission)."""
+    return int(_SOURCE[0].randint(1, PERCENT))
 
 
 @contextlib.contextmanager

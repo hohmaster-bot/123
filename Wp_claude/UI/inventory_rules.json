@@ -257,6 +257,9 @@
   ["^window:RecordsDialog", "editor", "editor", "", "Пулы, атаки, приёмы"],
   ["^window:(ChooserDialog|PatternDialog|ViewDialog|ManeuverForm|StanceForm)", "setup", "tabs", "", "Создание своей вещи (пакет 79b)"],
   ["^popup:(ManeuverForm|ViewDialog|training|SpecialDialog)\\b", "setup", "tabs", "", "Виды оружия особой атаки (пакет 83)"],
+  ["^popup:narrative/", "setup", "tabs", "", "Карточка организации: форма и цвет значка (пакет 84)"],
+  ["^window:MissionWindow", "rare", "tabs", "", "Окно после конца миссии (пакет 84)"],
+  ["^(window|popup):OrgLineForm", "setup", "tabs", "", "Строка организации (пакет 84)"],
   ["^(window|popup):LineForm", "setup", "tabs", "", "Строка уровня стиля (пакет 83)"],
   ["^window:SpecialDialog", "setup", "tabs", "", "Окно особой атаки (пакет 83)"],
   ["^window:FormDialog", "editor", "editor", "", "Форма записи"],
@@ -274,6 +277,7 @@
   ["^question/", "rare", "tabs", "", "Вопрос программы"]
  ],
  "commands": [
+  ["^(take_org|edit_org|tick_org_line|remove_org|set_item_org|org_press)$", "rare", "more", ""],
   ["^(set_mastery_pick|set_weapon_use|set_group_grants|follow_groups)$", "rare", "more", ""],
   ["^(set_mastery|remove_mastery)$", "editor", "editor", ""],
   ["^(take_damage|take_hit|damage_to_balance|set_negative_state)$", "combat", "actions", "Урон"],

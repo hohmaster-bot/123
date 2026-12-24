@@ -47,6 +47,7 @@
     "pain_penalty_per_pain": "roll penalty per pain point (default 1; -1 makes 0, never below 0)",
     "damage_per_pain": "damage bonus per pain point (race rule)",
     "item_hp": "max HP of items (Effect.weapon = one item id; none = every item); not from item tabs",
+    "no_wear_chance_pct": "percent chance that a thing loses no item HP at the end of a mission (package 84 B); the largest one counts",
     "item_hardness": "hardness of items (Effect.weapon = one item id; none = every item); never below 0",
     "morale_scale": "count the morale scale X higher (defense.md; the scale stays -10..10)",
     "short_rest_heal": "added to the free heal of the short rest (after the 'larger of' rule)",

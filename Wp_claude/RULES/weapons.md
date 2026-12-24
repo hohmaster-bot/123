@@ -69,6 +69,13 @@ Tests: after 3 specialist picks all different, expert picks open; at level 9, pi
   weight 1, B, 1H, HD 5, HP 2); Quarterstaff (2 sp, 1d4/1d4 and 1d6/1d6, 20+, weight 1, B, 2H, HD 5, HP 2);
   Light crossbow (1 gp, 1d6/1d8, 19-20, 80 ft, weight 1, P, 2H, HD 3, HP 2); Bolts x10 (1 sp, weight L, HD 0, HP 1, ammo).
 
+## A group and what follows it [OWNER 2026-12-24, package 84]
+Changing a group never makes the player set attacks up again or take a weapon off and on: groups, techniques, stances,
+resources, doll, attacks and wheels follow. A record whose group is not among the thing's groups counts as the automatic
+way (nothing in the file is lost). A group changed in the catalog reaches the character through ONE place; a character
+that was closed is refreshed on opening from the player's OWN catalog (one journal line). A technique removed from the
+group goes without an error and comes back when it is back; a changed name is seen everywhere.
+
 ## Weapon card details [OWNER]
 - Shield as a weapon [OWNER, package 5]: a shield can be used as a weapon, improvised (group "Contact") or as a
   separate weapon with its own rules (then the card lists its groups). A shield in a hand has BOTH its shield bonus to

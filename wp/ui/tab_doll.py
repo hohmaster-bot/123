@@ -198,6 +198,15 @@ class DollPage(GearPage):
             self.ready_row.addWidget(t, i // READY_COLS, i % READY_COLS)
             self.ready_tiles[it.iid] = t
 
+    def pick(self, iid):
+        """A press on a stamp: the tile of the thing gets the focus (the doll has no table)."""
+        tile = self.ready_tiles.get(iid) or next((self.tiles[e] for e, i in self.rows if i == iid and e in self.tiles), None)
+        if tile is None:
+            return False
+        tile.setFocus(Qt.TabFocusReason)
+        self.scroll.ensureWidgetVisible(tile)
+        return True
+
     def _selected(self):
         return None                        # no table here: every tile has its own menu
 

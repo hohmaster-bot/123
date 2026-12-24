@@ -24,6 +24,7 @@ from wp.ui.combat_defense import DefenseRow
 from wp.ui.combat_pressure import PressureRow
 from wp.ui.flow_layout import FlowLayout
 from wp.ui import fight_log_window
+from wp.ui import mission_window
 from wp.ui.status_blocks import _clear
 
 COMBAT = "combat"
@@ -272,7 +273,10 @@ class CombatBlock(Block):
             return self.run("end_combat" if self.combat["in_combat"] else "start_combat")
         if key == "log":
             return None if self.win is None else fight_log_window.open_log(self.win, self.window())
-        return self.run(COMMANDS[key])
+        r = self.run(COMMANDS[key])
+        if key == "mission" and r.ok and self.win is not None:      # package 84 B: what happened to the things
+            mission_window.show_result(self.win, r.info, self.window())
+        return r
 
     # ------------------------------------------------------------ the menus
     def _popup(self, menu, button):

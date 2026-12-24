@@ -726,3 +726,11 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Tests: model/test_p83i (geometry), ui/test_p83j; breaks/pkg83.py.
 - Limits: the sector is held while the mouse is in the band; further out than the margin only the direction counts and
   the INNER item is lit; a grey cell does nothing and says why.
+
+## Organisations and the end of a mission (package 84 A, B)
+Records `wp/model/org_types.py`; `Character.organisations` (a copy with ticks), `Item.org` (beside the old text
+`Item.brand`). One count function `wp/model/organisations.py` (`active`): its effects join `derived_view.other_sources`,
+its triggers `trigger_view`, its chance `wp/model/mission.py` (one d100 per thing through `wp/core/dice.py`, source
+`SystemRandom`; tests give their own with `dice.using`). Commands `wp/commands/org_cmds.py`. Window: `wp/app/org_data.py`
+(what is shown), `wp/ui/stamp.py` (drawn stamps, tokens stamp_*), `brand_strip.py`, `org_cards.py`, `brand_field.py`,
+`org_boxes.py`, `mission_window.py`.

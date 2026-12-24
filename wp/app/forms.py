@@ -271,10 +271,9 @@ def fields(session, form, oid="", seed=None):
     if form.startswith(CATALOG):
         return _catalog_fields(session, form[len(CATALOG):], oid, seed)
     out = _entry_fields(session, form, oid)
-    if form == ITEMS and session.character is not None:   # package 47: the brand line only where the rule set has it
-        from wp.model import rule_set
-        if not rule_set.brand_line(session.character):
-            out = [f for f in out if f.key != BRAND]
+    if form == ITEMS and session.character is not None:   # package 47 / 84: the brand line, only where there are brands
+        from wp.app import org_data
+        out = org_data.form_fields(session, out, oid)
     return out
 
 
@@ -463,6 +462,8 @@ def plan(session, form, raws, oid="", path=""):
     if not changed:
         return []
     changed.pop(USE_WAY, None)             # not a field of Item: its own command
+    from wp.app import org_data
+    brand = org_data.brand_commands(session, form, oid, changed)     # package 84: the organisation of a thing
     rec = record(session, collection_of(form), oid)
     top = {}
     for key, v in changed.items():
@@ -475,7 +476,7 @@ def plan(session, form, raws, oid="", path=""):
         out = sharing.status_commands(session, changed) + out
     if USE_WAY in values and values[USE_WAY] != before.get(USE_WAY):
         out.append(("set_weapon_use", {"iid": oid, "way": values[USE_WAY] or ""}))
-    return out
+    return out + brand
 
 
 def apply(session, form, raws, oid="", path=""):

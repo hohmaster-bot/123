@@ -6,13 +6,16 @@ done), Burn / restore a quirk (burn_quirk), Remove (remove_entry). Read-only oth
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QComboBox, QLineEdit, QSpinBox
 
+from wp.app import org_data
 from wp.ui import components as cp
+from wp.ui.org_cards import OrgCards
 from wp.ui import tab_logic as tl
 from wp.ui.shell_data import SHELL
 from wp.ui.shell_data import SHELL
 from wp.ui.tab_pages import EDIT, REMOVE, Page
 
 KINDS = ("quest", "court", "story", "lens", "quirk")
+ORGS = "org"                              # package 84: the cards of the brands, only with the brand line
 COLLECTION = {"quest": "quests", "court": "courts", "story": "stories", "lens": "lenses", "quirk": "quirks"}
 TEXT_FIELD = {"quest": "text", "court": "note", "story": "text", "lens": "text", "quirk": "text"}
 LENS = ("minus", "plus")
@@ -52,19 +55,45 @@ class NarrativePage(Page):
         self.max.setRange(1, SHELL["lens"]["most"])
         self.max.setValue(SHELL["lens"]["offer"])
         self.extra.addWidget(self.max)
+        self.cards = OrgCards(self)            # package 84 A3: beside the courts, in place of the table
+        self.cards.hide()
+        self.layout().insertWidget(self.layout().indexOf(self.table), self.cards, 1)
 
     def current_kind(self):
         return self.kind.currentData() or KINDS[0]
 
+    def show_orgs(self, shown):
+        """The kind 'organisations' is in the switch only where the rule set has brands."""
+        i = self.kind.findData(ORGS)
+        if shown and i < 0:
+            self.kind.insertItem(KINDS.index("court") + 1, ORGS, ORGS)
+        elif not shown and i >= 0:
+            self.kind.removeItem(i)
+
     def show_data(self, tr, s):
-        for i, k in enumerate(KINDS):
-            self.kind.setItemText(i, tr("tabs_page.narrative.kind." + k))
+        self.show_orgs(org_data.shown(s))
+        for i in range(self.kind.count()):
+            k = self.kind.itemData(i)
+            self.kind.setItemText(i, tr("org.block") if k == ORGS else tr("tabs_page.narrative.kind." + k))
         self.name_edit.setPlaceholderText(tr("tabs_page.narrative.name"))
         self.text_edit.setPlaceholderText(tr("tabs_page.narrative.text"))
         kind = self.current_kind()
+        cards = kind == ORGS
+        self.cards.setVisible(cards)
+        for w in (self.table, self.name_edit, self.text_edit, self.summary):
+            w.setVisible(not cards)
         self.max.setPrefix(tr("tabs_page.narrative.lens_of"))
         self.max.setToolTip(tr("tabs_page.narrative.lens_max"))
         self.max.setVisible(kind == "lens")
+        if cards:
+            self.max.hide()
+            self.fill([], [])
+            self.empty.hide()
+            for b in self.buttons.values():
+                b.setVisible(False)
+            return self.cards.show_data(tr, s)
+        for key in ("add", "card", "edit", "remove"):
+            self.buttons[key].setVisible(True)
         rows = tl.narrative_rows(s.character, kind)
         self.summary.setText(tr("tabs_page.narrative.summary", n=len(rows)))
         texts = [(name, tr("tabs_page.narrative.state." + state) if state else "", text)

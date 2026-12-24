@@ -207,6 +207,9 @@ def _tails(entry, lang, ch=None):
         got.append(i18n.t("special.gives.status", lang, name=res["gave_status"]))
     if got:
         out += i18n.t("journal.tail.gave", lang, list=", ".join(got))
+    if entry.command == "end_mission" and "chance" in res:  # package 84 B: what happened to the things, with the rolls
+        from wp.app import mission_text
+        out += ". " + "; ".join(mission_text.full(lambda key, **p: i18n.t(key, lang, **p), res))
     if res.get("deleted"):             # package 69: "delete when it runs out"
         out += i18n.t("journal.tail.deleted", lang, names=", ".join(str(x) for x in res["deleted"]))
     return out

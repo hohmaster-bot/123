@@ -48,3 +48,36 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   Example: max 4 (BP 1 + bonus 3), two hits -> 2 after combat (Классик: 4 again); short rest -> 3; 1 BP -> lost 0,
   max 0 + 0 + 3 = 3 (the spent BP is part of the max, rest.md).
 - Not built: the pursuit counter. Narrative only: level-up ritual, loot identification, merchants, clan help.
+
+## Организации (бренды), только Ранниаг [OWNER 2026-12-23, package 84 A]
+- An organisation: name, link to its shop, text, a base bonus (effects and text), lines ("condition as text" with
+  effects and / or text, optionally one trigger or one button, optionally a chance for the end of a mission), a stamp
+  (5 forms, 9 colours). The catalog ships five (wp/catalog/data/organizations.json); the player makes his own under
+  «Создать...» -> «другое». On the character: a copy with the ticks of its lines. Taking costs nothing.
+- A thing has its organisation beside the old text «Бренд» (a plain word of the player, no organisation: gives and
+  disturbs nothing).
+- COUNT: things worn or in the hands, things in «Разгрузка», base buffs («Нематериальный»). NOT counted: the bag, plain
+  things at the base, destroyed things, a quantity of 0, a used up thing with 0 charges. A thing at 0 HP still worn
+  counts.
+- Exactly one organisation among the counted things (one thing is enough) -> it is ACTIVE: its base effects and the
+  ticked lines are effects of an ordinary source («Источники»: «Организация: ...»); no base slots, not a status. Two or
+  more: no bonus of any. The first bonus always works, the others the player ticks himself. No message when it comes or
+  goes: only the strip of stamps (one colour = works; all grey = two brands). Other rule sets: nothing shown or counted,
+  the data stay.
+- The five: Корпус Гача (Выживание +2, Знание (природа) +2; «Монстры 1+» БП +1); Железный Кулак (every thing
+  hardness +1; «Материализм 3+» chance 70 %); Архивариусы Мордо (Знание (история) +2, (религия) +2; «Хранитель клятв
+  1+» after a fight a button: +2 HP, or 1 BP when HP are full); Лавка Николы (Дипломатия +4, Харизма +1; buttons
+  «+1 мана», «+50 опыта»); Врачебный дом Кашит (ХП +4). The words of every line: the catalog file.
+- Tests: boots and cloak of Гача worn, a ring without brand: active, Выживание +2; tick «Монстры 1+»: БП max +1; a
+  potion of Кашит in «Разгрузка»: off; to the bag: on; used up in «Разгрузка»: on; a base buff of Кашит: off; a plain
+  chest of Кашит at the base: on.
+
+## Конец миссии: шанс не терять ХП [OWNER 2026-12-23, package 84 B]
+- A ticked line of the ACTIVE organisation, or an effect of an item / status «Шанс не терять ХП в конце миссии, %».
+  Several sources: the LARGEST chance, never added. The program rolls d100 for EACH thing that would lose HP: a result
+  at most the chance = loses none. Things that lose charges / quantity instead: no roll. The brand is looked at BEFORE
+  the wear. (The second exception of "the program does not roll"; the first: status damage by rounds.)
+- After the wear one window (it can be copied), the same in the journal with the rolls: the brand's bonus worked, lost no
+  HP, lost 1 HP (left of most), lost 1 charge (left), broken or used up (only what came to 0 by this wear; «сломан» at
+  half HP is not listed). A thing with «Удалять, когда закончится» is named before it goes. One undo brings all back.
+- Test: chance 70, rolls 43, 88, 70, 71 for four things of 2 HP -> 2, 1, 2, 1.

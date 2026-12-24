@@ -7,9 +7,11 @@ from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 
 from wp.app import icons as ic
+from wp.app import org_data
 from wp.theme import qss
 from wp.ui import look
 from wp.ui import slot_icons as si
+from wp.ui import stamp
 
 SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d"><path d="%s" fill="%s"/></svg>'
 SQUARE_AIR, CORNER = 0.15, 3.0                    # the air round the square, as a part of its place; its corners
@@ -85,14 +87,20 @@ def item_pixmap(session, it, gear, toks, side, ink=None):
 
 
 def thing_pixmap(session, it, gear, toks, side, ink=None):
-    """THE picture of a thing (package 84): the doll, the item card."""
-    return pixmap(ic.thing(session, it, gear), toks, side, ink)
+    """THE picture of a thing (package 84): the doll, the item card; with the stamp of its brand."""
+    return stamp.on_picture(pixmap(ic.thing(session, it, gear), toks, side, ink), org_data.stamp(session, it.iid), toks)
 
 
-def item_icon(session, it, gear, toks, side, ink=None, selected=None):
-    out = QIcon(item_pixmap(session, it, gear, toks, side, ink))
+def item_icon(session, it, gear, toks, side, ink=None, selected=None, wide=False):
+    """wide: the stamp of the brand stands beside the picture (a list of things; the view keeps 2 x side)."""
+    sign = org_data.stamp(session, it.iid)
+
+    def one(color):
+        pm = item_pixmap(session, it, gear, toks, side, color)
+        return stamp.beside(pm, sign, toks, side) if wide else stamp.on_picture(pm, sign, toks)
+    out = QIcon(one(ink))
     if selected:
-        out.addPixmap(item_pixmap(session, it, gear, toks, side, selected), QIcon.Selected)
+        out.addPixmap(one(selected), QIcon.Selected)
     return out
 
 
