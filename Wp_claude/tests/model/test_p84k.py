@@ -81,29 +81,39 @@ def _a1():
 
 
 S.case("a1", "A6: boots and cloak of Gacha worn, a ring without brand: active, Survival +2; tick 'Monsters 1+': BP max +1; "
-       "a potion of Kashit in the load bearing: off, three stamps, Survival back, the tick stays; potion to the bag: on; "
-       "used up in the load bearing: on",
-       ((GACHA, 2), 1, (None, 0, 0, 3, ("monsters",)), GACHA, GACHA))(_a1)
+       "a potion of Kashit in the load bearing: off, three stamps, Survival back, the tick stays; potion to the bag: still "
+       "off (package 86: everything owned counts); used up: on",
+       ((GACHA, 2), 1, (None, 0, 0, 3, ("monsters",)), None, GACHA))(_a1)
 
 
 def _a2():
+    """Package 86 (owner 2026-12-24): the place says nothing. A ring of Gacha worn; the foreign thing of Kashit."""
     s = hero("a2")
-    brand(s, "boots", GACHA)
-    brand(s, "buff", KASHIT)                       # a base buff counts at the base
-    one = active(s)
-    change(s, "buff", base_buff=False)             # a plain thing lying at base
-    two = active(s)
-    brand(s, "chest", KASHIT)
-    three = active(s)
-    change(s, "boots", equipped=False)
-    brand(s, "potion", GACHA)                      # the only Gacha thing: one potion in the load bearing
-    four = active(s)
-    change(s, "potion", quantity=0)
-    return one, two, three, four, active(s)
+    brand(s, "ring", GACHA)
+    brand(s, "chest", KASHIT)                      # the chest lies in the bag / at the base
+    change(s, "chest", carried=True)
+    bag = active(s)
+    change(s, "chest", carried=False)
+    base = active(s)
+    s.dispatch("remove_item", iid="chest")          # sold / given away
+    sold = active(s)
+    s.undo()
+    undone = active(s)
+    change(s, "chest", destroyed=True)
+    broken = active(s)
+    change(s, "chest", destroyed=False)
+    s.dispatch("remove_item", iid="chest")
+    change(s, "ring", equipped=False, carried=True)  # the only thing of Gacha, in the bag
+    alone = active(s)
+    s.dispatch("set_item_org", iid="ring")
+    off = active(s)
+    s.undo()
+    return bag, base, sold, undone, broken, alone, off, active(s)
 
 
-S.case("a2", "A6: a base buff of Kashit switches Gacha off; a plain chest of Kashit at base does not; one potion of Gacha "
-       "alone in the load bearing: on; used up: off", (None, GACHA, GACHA, GACHA, None))(_a2)
+S.case("a2", "package 86: a ring of Gacha worn and a foreign thing in the bag or at the base: off; sold: on; undone: off; "
+       "destroyed: on; only one thing of Gacha, in the bag: on; its brand taken off: nothing; undone: on",
+       (None, None, GACHA, None, GACHA, GACHA, None, GACHA))(_a2)
 
 
 def _a3():
@@ -121,7 +131,7 @@ def _a3():
     return on, off, bag, broken
 
 
-S.case("a3", "A6: Kashit on: HP max +4; off, in the bag or destroyed: nothing", (4, 0, 0, 0))(_a3)
+S.case("a3", "A6: Kashit on: HP max +4; brand off: nothing; in the bag: still on (package 86); destroyed: nothing", (4, 0, 4, 0))(_a3)
 
 
 def _a4():

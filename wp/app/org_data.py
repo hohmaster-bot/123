@@ -63,7 +63,9 @@ def strip(session, tr):
     two = len(orgs) > 1
     tips = {}
     for oid, org in orgs.items():
-        names = [it.name or it.iid for it, o in pairs if o.oid == oid]
+        places = session.view("items")["gear"]["places"]      # package 86: where each lies, to find what disturbs
+        names = [tr("org.strip.where", name=it.name or it.iid, place=tr("gear.place." + places[it.iid]))
+                 for it, o in pairs if o.oid == oid]
         rows = ["%s: %s" % (org.name, tr("org.strip.things", n=len(names))), ", ".join(names),
                 tr("org.strip.ticked", n=len(og.lines(org)))]
         rows += [tr("org.strip.two")] if two else working(ch, org, tr)

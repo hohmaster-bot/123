@@ -56,9 +56,11 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   «Создать...» -> «другое». On the character: a copy with the ticks of its lines. Taking costs nothing.
 - A thing has its organisation beside the old text «Бренд» (a plain word of the player, no organisation: gives and
   disturbs nothing).
-- COUNT: things worn or in the hands, things in «Разгрузка», base buffs («Нематериальный»). NOT counted: the bag, plain
-  things at the base, destroyed things, a quantity of 0, a used up thing with 0 charges. A thing at 0 HP still worn
-  counts.
+- COUNT [OWNER 2026-12-24, replaces «the bag and plain things at the base do not count»]: EVERY thing the character owns,
+  wherever it lies: the doll, the hands, «Разгрузка», the BAG, the BASE, base buffs («Нематериальный»). NOT counted:
+  destroyed things, a quantity of 0, a used up thing with 0 charges. A thing at 0 HP counts. One thing of X anywhere is
+  enough to make X active; one thing of another organisation anywhere = no bonus of any. The strip of stamps names every
+  counted thing with its place. The end of the mission is not changed: wear touches only what is ON the character.
 - Exactly one organisation among the counted things (one thing is enough) -> it is ACTIVE: its base effects and the
   ticked lines are effects of an ordinary source («Источники»: «Организация: ...»); no base slots, not a status. Two or
   more: no bonus of any. The first bonus always works, the others the player ticks himself. No message when it comes or
@@ -69,8 +71,8 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   1+» after a fight a button: +2 HP, or 1 BP when HP are full); Лавка Николы (Дипломатия +4, Харизма +1; buttons
   «+1 мана», «+50 опыта»); Врачебный дом Кашит (ХП +4). The words of every line: the catalog file.
 - Tests: boots and cloak of Гача worn, a ring without brand: active, Выживание +2; tick «Монстры 1+»: БП max +1; a
-  potion of Кашит in «Разгрузка»: off; to the bag: on; used up in «Разгрузка»: on; a base buff of Кашит: off; a plain
-  chest of Кашит at the base: on.
+  potion of Кашит in «Разгрузка»: off; to the bag: still off; used up: on. A ring of X worn + a foreign thing in the bag
+  or at the base: off; the foreign thing sold or destroyed: on; only one thing of X, in the bag: on; every step undone.
 
 ## Конец миссии: шанс не терять ХП [OWNER 2026-12-23, package 84 B]
 - A ticked line of the ACTIVE organisation, or an effect of an item / status «Шанс не терять ХП в конце миссии, %».

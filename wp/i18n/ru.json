@@ -4884,6 +4884,7 @@
  "catalog.field.stamp_color": "Цвет печати",
  "reason.org_taken": "Эта организация уже на листе: {values[0]}",
 "org.strip.things": "вещей: {n}",
+ "org.strip.where": "{name} ({place})",
 "org.strip.ticked": "Отмечено условий: {n}",
 "org.strip.two": "Два бренда: бонуса нет",
 "org.state.active": "действует",

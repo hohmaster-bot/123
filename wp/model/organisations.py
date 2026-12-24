@@ -1,6 +1,7 @@
-"""Which organisation is active (package 84 A2): everything worn or in hands, everything of the load bearing and the base
-buffs is either without a brand or of ONE organisation -> its base bonus and the ticked lines work, as effects of an
-ordinary source. Not counted: the bag, plain things at base, destroyed things, things of which nothing is left. Only
+"""Which organisation is active (package 84 A2; the count: owner 2026-12-24, package 86): EVERY thing the character owns,
+wherever it lies (doll, hands, load bearing, bag, base, base buffs), is either without a brand or of ONE organisation ->
+its base bonus and the ticked lines work, as effects of an ordinary source. Not counted: destroyed things, things of
+which nothing is left. Only
 where the rule set has the brand line (Ranniag); elsewhere nothing is counted and the data stay. Qt-free."""
 from wp.model import rule_set
 
@@ -18,7 +19,7 @@ def counted(it):
     use = it.usage
     if it.consumable and use is not None and use.charges_max > 0 and use.charges_current <= 0:
         return False
-    return bool(it.base_buff or it.equipped or it.in_hands or it.pouch)
+    return True                        # package 86: the place says nothing, everything owned counts
 
 
 def of(ch, it):
@@ -36,13 +37,24 @@ def marked(ch):
     return sorted((p for p in pairs if p[1] is not None), key=lambda p: order.index(p[1].oid))
 
 
+def _found(ch):
+    """The ids of the organisations among the counted things. Asked many times per redraw, so one pass and no sorting
+    (package 86: a full bag counts too)."""
+    if not ch.organisations or not enabled(ch):
+        return frozenset()
+    ids = {o.oid for o in ch.organisations}
+    return {it.org for it in ch.items if it.org in ids and counted(it)}
+
+
 def active(ch):
-    found = {o.oid: o for _it, o in marked(ch)}
-    return next(iter(found.values())) if len(found) == 1 else None
+    found = _found(ch)
+    if len(found) != 1:
+        return None
+    return next(o for o in ch.organisations if o.oid in found)
 
 
 def state(ch, org):
-    found = {o.oid for _it, o in marked(ch)}
+    found = _found(ch)
     if not found:
         return NO_THINGS
     if found == {org.oid}:

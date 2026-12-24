@@ -133,7 +133,7 @@ def worn_armor():
 def maleficus_base_replaces():
     s = hero("sr")
     take(s, "items", "maleficus_sign")
-    off = (dfv.spell_resistance(s.character), og.active(s.character))
+    off = (dfv.spell_resistance(s.character), og.active(s.character).source)     # package 86: in the bag it counts
     s.dispatch("equip_item", iid=s.character.items[-1].iid)
     return off, og.active(s.character).source, dfv.spell_resistance(s.character)
 
@@ -184,7 +184,7 @@ S.case("b4", "B: a price is paid (1 - 0.4); short money warns", ((0.6, False), T
 S.case("b5", "B: another rule set keeps only the words", ((), "", True))(other_rules_only_words)
 S.case("b6", "appendix 4-6: the armor table by hand", ARMOR)(armor_table)
 S.case("b7", "appendix 4: a worn breastplate carries its numbers", (6, -4, 5, 30))(worn_armor)
-S.case("b8", "B0: SR 8 only while the thing is on", ((0, None), "catalog:maleficus", 8))(maleficus_base_replaces)
+S.case("b8", "B0 (package 86: every owned thing counts): SR 8 from the bag and worn", ((8, "catalog:maleficus"), "catalog:maleficus", 8))(maleficus_base_replaces)
 S.case("b12", "B0: SR 8 beside an own 5 is 8, beside an own 12 is 12", [8, 12])(maleficus_never_adds)
 S.case("b9", "B: the Seal of Truth gives initiative +3", [("initiative", 3)])(seal_initiative)
 S.case("b10", "B: the filter by brand",

@@ -4884,6 +4884,7 @@
  "catalog.field.stamp_color": "Colour of the stamp",
  "reason.org_taken": "This organisation is already on the sheet: {values[0]}",
 "org.strip.things": "things: {n}",
+ "org.strip.where": "{name} ({place})",
 "org.strip.ticked": "Conditions ticked: {n}",
 "org.strip.two": "Two brands: no bonus",
 "org.state.active": "works",
