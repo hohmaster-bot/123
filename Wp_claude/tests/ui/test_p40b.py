@@ -21,6 +21,7 @@ except ImportError:
     print("test_p40b: SKIPPED (PySide6 is not installed: pip install PySide6); TOTAL 0")
     sys.exit(0)
 
+from wp.app import module_view  # noqa: E402
 from wp.app.session import Session  # noqa: E402
 from wp.model.character import Character  # noqa: E402
 from wp.ui.page_window import open_page  # noqa: E402
@@ -40,6 +41,7 @@ def page(tag, lang="en"):
     s.new("Hero", Character(training=2000))
     w.character_changed()
     QAPP.processEvents()
+    module_view.put("classic", module_view.ALL)     # package 86 F4: the packs of every module
     p = open_page(w, "catalogs").page
     p.show_packs()
     QAPP.processEvents()

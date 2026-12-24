@@ -155,9 +155,9 @@ def _tabs():
         [x for x in ("combat", "rest") if x in t.tabs]
 
 
-S.case("c-tabs", "package 70 E: 15 tabs, Skills, Spells, Inventory, Unload, Doll, Base first; every one has its page; the "
+S.case("c-tabs", "package 70 E (16 since Downtime, package 86): 16 tabs, Skills, Spells, Inventory, Unload, Doll, Base first; every one has its page; the "
        "combat is always on the screen and the rest has its window, they are not tabs any more",
-       (15, ["Skills", "Spells", "Inventory", "Unload", "Doll", "Base"], True, True, []))(_tabs)
+       (16, ["Skills", "Spells", "Inventory", "Unload", "Doll", "Base"], True, True, []))(_tabs)
 
 
 def _shots():

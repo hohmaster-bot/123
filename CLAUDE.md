@@ -6,7 +6,11 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 85: a weapon with its own name continues its style (`wp/model/mastery.py`), the three styles of Ranniag,
+Last package: 86: throws into Roll20 by a click (`wp/roll20/`, own browser window), words of a rule set
+(`wp/i18n/names.py`, marks `{~balance.gen}`), the module filter (`wp/app/module_view.py`), «Тренировка» = one table and
+the tab «Даунтайм» (`wp/app/actions.py`, `wp/ui/action_table.py`), the card «Профессионализм» with the tower
+(`wp/ui/prof_card.py`, `wp/app/data/prof_card.json`, `wp/model/tower.py`), themes Light / Grey-blue. Report
+`Wp_claude/tests/PACKAGE86_REPORT.md`; open Q576-Q581 (+ Q564-Q575). Before it 85: a weapon with its own name continues its style (`wp/model/mastery.py`), the three styles of Ranniag,
 the organisation «Малефикус», goods of six shops (files `wp/catalog/data/<kind>__ranniag.json` beside the main file of
 the kind, `wp/catalog/store.py`; entry field `organisation` = the brand comes with the thing). Report
 `Wp_claude/tests/PACKAGE85_REPORT.md`; open Q495, Q564-Q575. Before it 84: the combat log with the undo of ONE line

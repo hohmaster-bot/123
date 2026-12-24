@@ -172,10 +172,10 @@ def _wrap():
         before == json.dumps(s.profile("classic"), sort_keys=True)
 
 
-S.case("s-wrap", "package 70 E (instead of the wrapping of package 35): all 15 tabs in one row and no 'More' when they fit; "
+S.case("s-wrap", "package 70 E (instead of the wrapping of package 35): all 16 tabs (Downtime since package 86) in one row and no 'More' when they fit; "
        "a narrow area: one row and the rest under 'More', nothing is cut; the editor pin gives 2 rows with every tab, pin "
        "again = automatic (0); resizing never rewrites the profile",
-       ((15, 0, True), (1, 15, True, True), (2, 2, 15, 0), 0, True))(_wrap)
+       ((16, 0, True), (1, 16, True, True), (2, 2, 16, 0), 0, True))(_wrap)
 
 
 # ---------------------------------------------------------------- 6 the AC consistency audit

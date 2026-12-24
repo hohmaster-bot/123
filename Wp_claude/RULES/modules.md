@@ -99,3 +99,9 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   арбалет и кинжалы — «Базовое/простое»; что просит лавка, сказано в тексте.
 - Расходники: «при использовании» (хиты броском, ОТ, мана, БП, комфорт), статусы «на час / сутки / цикл» снимаются
   руками, заряды; действие на другого — текст.
+
+## Names and lists of a rule set [OWNER 2026-12-24, package 86]
+- A rule set may name things its own way (Ranniag: the balance is "energy", money is MZ): the words stand in
+  wp/i18n/names.json and the field "names" of the rule set; a text marks the place {~balance.gen}.
+- A list (catalog, chooser) starts with the things of the present rule set and the common ones; the others by the
+  filter "Game module" ("Classic" counts as common, Q576).

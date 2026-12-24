@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import ROOT, Suite  # noqa: E402
 
 from wp.commands import CommandError  # noqa: E402
-from wp.i18n import i18n, keys  # noqa: E402
+from wp.i18n import i18n, keys, names  # noqa: E402
 
 S = Suite("test_i18n_p60")
 PH = re.compile(r"\{[^{}]*\}")
@@ -41,6 +41,9 @@ ALLOWED_LATIN = {
     "actions_max": "an effect target", "cost_actions": "a field name", "pouch_capacity": "an effect target",
     "ac_zones.md": "a RULES file", "combat.md": "a RULES file", "defense.md": "a RULES file", "gear.md": "a RULES file",
     "spells.md": "a RULES file",
+    "Roll20": "the name of the service (package 86)", "r": "the chat command /r of Roll20 (package 86)",
+    "Chrome": "a browser name", "Edge": "a browser name", "Firefox": "a browser name", "Opera": "a browser name",
+    "stance": "a condition word (stance:<feat>)", "feat": "a condition word (stance:<feat>)",
     "IT": "the skill name Znanie (IT): a skill is found by its name on saved characters, kept as in the catalog",
 }
 Q_ID = re.compile(r"^Q\d+$")
@@ -71,7 +74,9 @@ def _warnings_without_ru():
 
 
 def _placeholder_mismatch():
-    return sorted(k for k in set(RU) & set(EN) if sorted(set(PH.findall(RU[k]))) != sorted(set(PH.findall(EN[k]))))
+    def numbers(text):                              # a mark of a word ({~balance.gen}) is no number (package 86 N)
+        return sorted({x for x in PH.findall(text) if not x.startswith("{~")})
+    return sorted(k for k in set(RU) & set(EN) if numbers(RU[k]) != numbers(EN[k]))
 
 
 def _reason_latin():
@@ -256,7 +261,7 @@ S.case("p4-spells-english", "owner 2026-12-10: the spell catalog stays English (
 # P1 glossary (package 60 text): one term = one word everywhere; the old words are gone from ru.json
 GLOSSARY = {"param.cmb": "\u0411\u0411\u041c", "param.cmd": "\u0411\u0417\u041c", "number.cmb": "\u0411\u0411\u041c", "resource.hp": "\u0425\u041f", "resource.bp": "\u0411\u041f", "resource.ot": "\u041e\u0422", "resource.pain": "\u0411\u043e\u043b\u044c", "resource.balance": "\u0411\u0430\u043b\u0430\u043d\u0441", "resource.comfort": "\u041a\u043e\u043c\u0444\u043e\u0440\u0442", "param.fort": "\u0421\u0442\u043e\u0439\u043a\u043e\u0441\u0442\u044c", "param.ref": "\u0420\u0435\u0444\u043b\u0435\u043a\u0441", "param.will": "\u0412\u043e\u043b\u044f", "gear.place.bag": "\u0412\u0435\u0449\u043c\u0435\u0448\u043e\u043a"}
 OLD_WORDS = ("\u0411\u041c\u041d", "\u041a\u041c\u0411", "\u0417\u041c\u041d", "\u0417\u0411\u041c", "\u0411\u041c\u0410", "\u0421\u0443\u043c\u043a\u0430", "\u041a\u043b\u0430\u0441\u0441 \u0431\u0440\u043e\u043d\u0438", "\u043a\u043e\u0441\u0442\u044c \u0445\u0438\u0442\u043e\u0432")
-S.case("g-glossary", "P1: the glossary words of the package text (BBM, BZM, KhP, BP, OT, Bol, Balans, Komfort, saves, Veshmeshok)", GLOSSARY)(lambda: {k: RU.get(k) for k in GLOSSARY})
+S.case("g-glossary", "P1: the glossary words of the package text (BBM, BZM, KhP, BP, OT, Bol, Balans, Komfort, saves, Veshmeshok)", GLOSSARY)(lambda: {k: names.fill(RU.get(k), "ru") for k in GLOSSARY})
 S.case("g-old-words", "P1: no ru text keeps an old word (BMN, KMB, ZMN, ZBM, BMA, Sumka, Klass broni, kost hitov)", [])(
     lambda: sorted(k for k, v in RU.items() for w in OLD_WORDS if w in v))
 

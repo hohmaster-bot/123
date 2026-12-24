@@ -11,6 +11,7 @@ import os
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "downtime.json")
 with io.open(DATA, encoding="utf-8") as _f:
     ACTIONS = tuple(json.load(_f)["actions"])
+DRY_TRAINING = 10 ** 9                 # a dry run that cannot fail on the money (to read a price)
 FIELDS = ("training", "attention", "comfort_current", "ov", "ov_craft", "trauma", "base_points_tenths")
 
 
@@ -46,3 +47,17 @@ def preview(session, act, values):
     got = tuple((f, getattr(r.state, f) - getattr(ch, f)) for f in FIELDS
                 if getattr(r.state, f) != getattr(ch, f))
     return got, dict(r.info or {}), None
+
+
+def qualify_price(session, iid, level):
+    """(the price of the next level of an item qualification, the training missing): a dry run of the command."""
+    from dataclasses import replace
+
+    from wp.commands import CommandError, dispatch
+    ch = replace(session.character, training=DRY_TRAINING)
+    try:
+        r = dispatch(ch, "buy_item_qualification", iid=iid, to_level=level + 1)
+    except CommandError:
+        return "", 0
+    price = DRY_TRAINING - r.state.training
+    return str(price), max(0, price - session.character.training)

@@ -146,3 +146,5 @@ Owner (package 83, 2026-12-23, the text of the package; RULES/defense.md, defens
 Owner (package 84, 2026-12-24, the text of the package; RULES/buffs.md, combat.md): Q544, Q545, Q546, Q548, Q549, Q550 closed: as built. Q547 closed: a status for N attacks counts its own attacks; a free attack takes nothing, one press = one attack.
 
 Owner (package 85, 2026-12-24, the text of the package; RULES/weapons.md): Q551, Q552, Q554-Q556, Q558, Q560-Q563 closed: as built. Q553 closed: replaced: a weapon trained by name belongs to the style it continues. Q557 closed: the rules stand, HP and balance both lose the full damage. Q559 closed: confirmed, a worn thing at 0 HP counts for its brand.
+
+Owner (package 86, 2026-12-24, the text of the package; RULES/buffs.md, weapons.md): Q566 closed: replaced: «Цельность» gives 2 of the lost maximum balance back. Q568 closed: replaced: «Концентрация» works on bows only. Q569 closed: as built (both «Пик Дракона» stay).

@@ -30,6 +30,7 @@ except ImportError:
 
 import make_clementine as mk  # noqa: E402
 
+from wp.app import module_view  # noqa: E402
 from wp.app.session import Session  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
 
@@ -85,7 +86,7 @@ def _list():
 
 # Klementin: 21 spells, 7 of circle 0; the cost of Sleep: mana 1, balance 1, overload 2
 S.case("list", "the known list: 21 spells, circle filter 0 -> 7, search 'sle' -> Sleep; the live cost on the row",
-       (21, True, "\u043c\u0430\u043d\u0430 1, \u0431\u0430\u043b\u0430\u043d\u0441 1, \u043f\u0435\u0440\u0435\u0433\u0440"
+       (21, True, "\u043c\u0430\u043d\u0430 1, \u044d\u043d\u0435\u0440\u0433\u0438\u044f 1, \u043f\u0435\u0440\u0435\u0433\u0440"
         "\u0443\u0437\u043a\u0430 2", 7, ["sleep"]))(_list)
 
 
@@ -160,6 +161,7 @@ S.case("upgrades", "Upgrades on the row: the spell chosen, price 50 and slots 0 
 
 
 def _catalog():
+    module_view.put("ranniag", module_view.ALL)     # package 86 F4: psionic powers are of another module
     s, w, p = klementin("cat")
     s.dispatch("edit_sheet", training=200)
     p.mode.setCurrentIndex(p.mode.findData("all"))

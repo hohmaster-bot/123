@@ -505,9 +505,11 @@
       "MOST": "the range of a how-many field (UI, not a rule)",
       "SPIN_SIGNS": "the width of a how-many field in signs (UI, not a rule)"
     },
+    "wp/app/actions.py": {
+      "DRY_TRAINING": "money of a dry run that reads a price (not a rule)"
+    },
     "wp/ui/tab_training.py": {
       "UNITS_MAX": "the units spin box range of the Training tab (UI, not a rule)",
-      "DRY_TRAINING": "money of a dry run that reads a price (not a rule)",
       "TABLE_LEAST": "the least height of the table (UI, not a rule)",
       "TABLE_UNDER": "what stands under the table (UI, not a rule)"
     },

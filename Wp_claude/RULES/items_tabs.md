@@ -98,3 +98,7 @@ one also gives the character its card), «Свой текст...» (the old plai
 it: the things keep its name as plain text. «Копировать код» carries an own-made organisation. The stamp stands in the
 lower right corner of the thing's picture (lower left in a cell of the quick panel), beside the name in lists with small
 icons; the strip of stamps at the top of «Инвентарь», «Кукла», «Разгрузка», «База». Count and bonuses: modules.md.
+
+## Tower bonuses are not things [OWNER 2026-12-24, package 86]
+- The list of items and the tab "Base" do not show them; they live in the tower section of the card (RULES/classes.md).
+  Their ids stay; a character who has them keeps them, finished.

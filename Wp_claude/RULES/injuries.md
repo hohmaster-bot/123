@@ -52,3 +52,7 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
 - The app never removes comfort or edits injuries without a player action; no such button for now.
 
 - Active injury gives its persistent penalties while it exists (e.g. broken arm: -1 to attacks).
+
+## Where the attention is spent [OWNER 2026-12-24, package 86]
+- The tab "Injuries" has the actions themselves: remove OT by attention (several at once) and by comfort, raise the
+  healing rating of the chosen injury (several attention at once). The same commands as in "Downtime".

@@ -223,3 +223,14 @@ Mechanism: ARCH/mechanisms.md#training-purchases.
   "Квалификация (нужный уровень)"); the levels are bought for THIS item, 50 per level (level 1 = 50, level 3 = 150);
   the Inventory row button "Квалификация +1" and the item hover show the bought level, the need and the next price.
   The package 52 named qualification and its sample entry "Квалификация (образец)" are gone.
+
+## The tab "Training" and the tab "Downtime" [OWNER 2026-12-24, package 86]
+- "Training" holds only what is bought for training, ONE table: what, choice, price NOW, have, limit, "Buy"; a row
+  that cannot be bought is grey with the reason. Catalog trainings of a command are that row. Of the exchanges only those
+  that give training stand here (comfort, attention by Dex).
+- "Downtime": every way of spending attention (one row per modifier with "how many"), comfort and time points, the
+  attention course, the end of a cycle and of a mission. The same actions also stand in "Injuries" (OT, healing rating)
+  and "Base" (base points). One list: wp/app/data/downtime.json; no rule of its own.
+- Con, "twice as many, only for craft, drives and lenses": a counter of its own ("craft OV"), burns with the cycle
+  (Q577). Wis: max(1, Wis) + attention course quests from courts per attention; only the attention is spent and a line
+  is written into the log (Q578).

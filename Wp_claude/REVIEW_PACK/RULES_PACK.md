@@ -1297,6 +1297,10 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
 
 - Active injury gives its persistent penalties while it exists (e.g. broken arm: -1 to attacks).
 
+#### Where the attention is spent [OWNER 2026-12-24, package 86]
+- The tab "Injuries" has the actions themselves: remove OT by attention (several at once) and by comfort, raise the
+  healing rating of the chosen injury (several attention at once). The same commands as in "Downtime".
+
 ## File: classes_magic.md
 
 ### Classes and magic
@@ -1610,6 +1614,19 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
 - tests/model/test_pkg45b.py (structure, warnings, packs), test_pkg45c.py (Колдун), test_pkg45d.py (Волшебник),
   test_pkg45e.py (Отступник): numbers by hand from the quoted owner lines; test_pkg46a.py (the cut options, the option
   packs, the owner answers Q337 / Q339).
+
+#### The card "Professionalism" and the wizard's tower [OWNER 2026-12-24, package 86]
+- The card stands on the tab "Class" from the first professionalism of a class that has its own; no professionalism =
+  no card. Its parts are data (wp/app/data/prof_card.json), each from a level; the next level is shown in grey. A part
+  "one of N modes chosen at the start of a session" (a later class) must fit the same list; not built.
+- Wizard 1: "Scientific sorcery", "Field control" with its button, "a spell of the maximum circle: N of M" (free).
+  Wizard 2+: one more spell each time and the TOWER section; slots 4, 6, ... (2 per professionalism from the second).
+  Koldun: skills (words), a spell of the highest circle, the DC bonus, from 2 the circles above. Otstupnik has no own
+  professionalism (Q580).
+- Tower: the ten bonuses are a category of the class, not things. Only into the tower slots (the editor mode may go
+  over). Making or changing one costs 25 mana, in portions; removing is free. A bonus acts when it is finished AND the
+  player is in the tower ("I am in the tower" = a status; a character without that status is in, Q581). Library: the
+  player chooses the four knowledge skills. Battle, bronze, source, field, secret, maze: text only (Q579).
 
 ## File: resources.md
 
@@ -2055,6 +2072,10 @@ one also gives the character its card), «Свой текст...» (the old plai
 it: the things keep its name as plain text. «Копировать код» carries an own-made organisation. The stamp stands in the
 lower right corner of the thing's picture (lower left in a cell of the quick panel), beside the name in lists with small
 icons; the strip of stamps at the top of «Инвентарь», «Кукла», «Разгрузка», «База». Count and bonuses: modules.md.
+
+#### Tower bonuses are not things [OWNER 2026-12-24, package 86]
+- The list of items and the tab "Base" do not show them; they live in the tower section of the card (RULES/classes.md).
+  Their ids stay; a character who has them keeps them, finished.
 
 ## File: gear.md
 
@@ -3366,6 +3387,17 @@ Mechanism: ARCH/mechanisms.md#training-purchases.
   the Inventory row button "Квалификация +1" and the item hover show the bought level, the need and the next price.
   The package 52 named qualification and its sample entry "Квалификация (образец)" are gone.
 
+#### The tab "Training" and the tab "Downtime" [OWNER 2026-12-24, package 86]
+- "Training" holds only what is bought for training, ONE table: what, choice, price NOW, have, limit, "Buy"; a row
+  that cannot be bought is grey with the reason. Catalog trainings of a command are that row. Of the exchanges only those
+  that give training stand here (comfort, attention by Dex).
+- "Downtime": every way of spending attention (one row per modifier with "how many"), comfort and time points, the
+  attention course, the end of a cycle and of a mission. The same actions also stand in "Injuries" (OT, healing rating)
+  and "Base" (base points). One list: wp/app/data/downtime.json; no rule of its own.
+- Con, "twice as many, only for craft, drives and lenses": a counter of its own ("craft OV"), burns with the cycle
+  (Q577). Wis: max(1, Wis) + attention course quests from courts per attention; only the attention is spent and a line
+  is written into the log (Q578).
+
 ## File: crafting.md
 
 ### Recipes and crafting [OWNER]
@@ -3588,9 +3620,11 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   «Создать...» -> «другое». On the character: a copy with the ticks of its lines. Taking costs nothing.
 - A thing has its organisation beside the old text «Бренд» (a plain word of the player, no organisation: gives and
   disturbs nothing).
-- COUNT: things worn or in the hands, things in «Разгрузка», base buffs («Нематериальный»). NOT counted: the bag, plain
-  things at the base, destroyed things, a quantity of 0, a used up thing with 0 charges. A thing at 0 HP still worn
-  counts.
+- COUNT [OWNER 2026-12-24, replaces «the bag and plain things at the base do not count»]: EVERY thing the character owns,
+  wherever it lies: the doll, the hands, «Разгрузка», the BAG, the BASE, base buffs («Нематериальный»). NOT counted:
+  destroyed things, a quantity of 0, a used up thing with 0 charges. A thing at 0 HP counts. One thing of X anywhere is
+  enough to make X active; one thing of another organisation anywhere = no bonus of any. The strip of stamps names every
+  counted thing with its place. The end of the mission is not changed: wear touches only what is ON the character.
 - Exactly one organisation among the counted things (one thing is enough) -> it is ACTIVE: its base effects and the
   ticked lines are effects of an ordinary source («Источники»: «Организация: ...»); no base slots, not a status. Two or
   more: no bonus of any. The first bonus always works, the others the player ticks himself. No message when it comes or
@@ -3601,8 +3635,8 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   1+» after a fight a button: +2 HP, or 1 BP when HP are full); Лавка Николы (Дипломатия +4, Харизма +1; buttons
   «+1 мана», «+50 опыта»); Врачебный дом Кашит (ХП +4). The words of every line: the catalog file.
 - Tests: boots and cloak of Гача worn, a ring without brand: active, Выживание +2; tick «Монстры 1+»: БП max +1; a
-  potion of Кашит in «Разгрузка»: off; to the bag: on; used up in «Разгрузка»: on; a base buff of Кашит: off; a plain
-  chest of Кашит at the base: on.
+  potion of Кашит in «Разгрузка»: off; to the bag: still off; used up: on. A ring of X worn + a foreign thing in the bag
+  or at the base: off; the foreign thing sold or destroyed: on; only one thing of X, in the bag: on; every step undone.
 
 #### Конец миссии: шанс не терять ХП [OWNER 2026-12-23, package 84 B]
 - A ticked line of the ACTIVE organisation, or an effect of an item / status «Шанс не терять ХП в конце миссии, %».
@@ -3629,6 +3663,12 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   арбалет и кинжалы — «Базовое/простое»; что просит лавка, сказано в тексте.
 - Расходники: «при использовании» (хиты броском, ОТ, мана, БП, комфорт), статусы «на час / сутки / цикл» снимаются
   руками, заряды; действие на другого — текст.
+
+#### Names and lists of a rule set [OWNER 2026-12-24, package 86]
+- A rule set may name things its own way (Ranniag: the balance is "energy", money is MZ): the words stand in
+  wp/i18n/names.json and the field "names" of the rule set; a text marks the place {~balance.gen}.
+- A list (catalog, chooser) starts with the things of the present rule set and the common ones; the others by the
+  filter "Game module" ("Classic" counts as common, Q576).
 
 ## File: creation.md
 
@@ -3996,6 +4036,9 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | narrative.lens_start | 1 |  | a new lens starts at this value |
 | hands.max | 2 | hands | hands of all held items add up to at most this |
 | hands.two_handed | 2 | hands | an item needing this many hands is two-handed |
+| attention.quests_min | 1 | quests | 1 attention gives max(this, Wis mod) quests from courts |
+| tower.bonus_mana | 25 | mana | making or changing one tower bonus |
+| tower.library_skills | 4 | skills | the library of the tower: knowledge skills chosen |
 | attention.ov_min | 2 | OV | 1 attention gives max(this, Con mod) OV |
 | progression.hit_die_min | 1 | HP | a level_up roll below this counts this (package 33) |
 | progression.hit_die_default | 1 | HP | level_up without a roll takes this die value (Q111) |

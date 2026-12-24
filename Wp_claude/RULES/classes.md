@@ -242,3 +242,16 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
 - tests/model/test_pkg45b.py (structure, warnings, packs), test_pkg45c.py (Колдун), test_pkg45d.py (Волшебник),
   test_pkg45e.py (Отступник): numbers by hand from the quoted owner lines; test_pkg46a.py (the cut options, the option
   packs, the owner answers Q337 / Q339).
+
+## The card "Professionalism" and the wizard's tower [OWNER 2026-12-24, package 86]
+- The card stands on the tab "Class" from the first professionalism of a class that has its own; no professionalism =
+  no card. Its parts are data (wp/app/data/prof_card.json), each from a level; the next level is shown in grey. A part
+  "one of N modes chosen at the start of a session" (a later class) must fit the same list; not built.
+- Wizard 1: "Scientific sorcery", "Field control" with its button, "a spell of the maximum circle: N of M" (free).
+  Wizard 2+: one more spell each time and the TOWER section; slots 4, 6, ... (2 per professionalism from the second).
+  Koldun: skills (words), a spell of the highest circle, the DC bonus, from 2 the circles above. Otstupnik has no own
+  professionalism (Q580).
+- Tower: the ten bonuses are a category of the class, not things. Only into the tower slots (the editor mode may go
+  over). Making or changing one costs 25 mana, in portions; removing is free. A bonus acts when it is finished AND the
+  player is in the tower ("I am in the tower" = a status; a character without that status is in, Q581). Library: the
+  player chooses the four knowledge skills. Battle, bronze, source, field, secret, maze: text only (Q579).

@@ -1,8 +1,10 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: release. The owner named it «1.0 Демо» (package 81); the inner version stays the date.
-Last finished package: 85 (a named weapon continues its style, three styles of Ranniag, «Малефикус», goods of six
-shops; report `Wp_claude/tests/PACKAGE85_REPORT.md`). Before it: 84 (the combat log with the undo of one line, organisations / brands of Ranniag, the end of a
+Last finished package: 86 (throws into Roll20, names of a rule set, module filter, one training table and «Даунтайм»,
+the professionalism card with the wizard's tower, boxes of the top strip, two themes; report
+`Wp_claude/tests/PACKAGE86_REPORT.md`). Before it: 85 (a named weapon continues its style, three styles of Ranniag, «Малефикус», goods of six
+shops). Before it: 84 (the combat log with the undo of one line, organisations / brands of Ranniag, the end of a
 mission with a chance not to lose item HP, a status for N attacks, groups that follow the catalog). Before it: 83
 (special attacks, styles), 82 (the window «Создание персонажа»), 81, 80.
 How it is built: `Wp_claude/ARCH/build.md`. For the player: `README.md`.

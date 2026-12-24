@@ -104,24 +104,26 @@ def _():
     return name == s.name, enabled, d.name() == s.name
 
 
-@S.case("training-empty", "nothing to qualify: no qualification table, line or button; with one item all three", (True, True))
+def qualify_rows(page):
+    return [k for k in page.catalog.keys if k.startswith("qualify:")]
+
+
+@S.case("training-empty", "nothing to qualify: no qualification row; with one item one row in the one table (package 86 T)",
+        (0, 1))
 def _():
     s, w = p78.window("train")
-    page = p78.training(w)
-    empty = not page.table.isVisibleTo(page) and not page.buttons["qualify"].isVisibleTo(page) and not page.empty.isVisibleTo(page)
+    empty = len(qualify_rows(p78.training(w)))
     assert s.dispatch("add_own_item", name="Charm", slot="hands").ok
     iid = s.character.items[-1].iid
     s.set_editor_mode(True)
     s.dispatch("edit_entry", collection="items", oid=iid, qualification_n=2)
     s.set_editor_mode(False)
     kit.settle()
-    page = p78.training(w)
-    full = (page.table.isVisibleTo(page) and page.buttons["qualify"].isVisibleTo(page) and
-            page.table.rowCount() == 1 and page.table.height() < 100)
-    return empty, full
+    return empty, len(qualify_rows(p78.training(w)))
 
 
-@S.case("training-six-rows", "eight qualification items: the table is six rows tall and scrolls", (True, True))
+@S.case("training-six-rows", "eight qualification items: eight rows of the one table, which scrolls (package 86 T)",
+        (8, True))
 def _():
     s, w = p78.window("train6")
     s.set_editor_mode(True)
@@ -131,10 +133,7 @@ def _():
     s.set_editor_mode(False)
     kit.settle()
     page = p78.training(w)
-    t = page.table
-    rows = sum(t.rowHeight(i) for i in range(6))
-    return (rows < t.height() < rows + t.rowHeight(0) + t.horizontalHeader().height(),
-            t.verticalScrollBar().maximum() > 0)
+    return len(qualify_rows(page)), page.catalog.verticalScrollBar().maximum() > 0
 
 
 if __name__ == "__main__":

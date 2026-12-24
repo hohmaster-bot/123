@@ -12,7 +12,6 @@ from wp.app import module_view
 from wp.app import purchase_forms as pf
 from wp.app import purchases as pu
 from wp.app import ui_data
-from wp.commands import CommandError, dispatch
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.action_table import ActionTable, Row, action_rows, muted_color, reason, run_command
@@ -29,7 +28,6 @@ GROUPS = (("stats", ("buy_ability", "buy_hp", "buy_reaction")),
           ("other", ("buy_base_slot", "buy_attention_course", "buy_seed", "sprout_seed", CATALOG)))
 STRUCTURED = ("learn_spell", "buy_spell_upgrade", "buy_maneuver", "buy_professionalism")   # their inputs: a window
 SKILLS = ("buy_skill_rank", "promote_skill")
-DRY_TRAINING = 10 ** 9                 # a dry run that cannot fail on the money (to read a price)
 PURCHASE, GROUP = "purchase:", "group:"
 NL = "\n"
 TABLE_LEAST, TABLE_UNDER = 200, 60   # px: the least height of the table and what stands under it (two columns)
@@ -285,7 +283,7 @@ class TrainingPage(Page):
     def _qualify_row(self, tr, s, q):
         iid, name, top, level = q
         title = tr("training.qualify_row", name=name)
-        price, short = self._qualify_price(s, iid, level) if level < top else ("", False)
+        price, short = actions.qualify_price(s, iid, level) if level < top else ("", False)
         have = tr("qualification.level", level=level, top=top)
         why = "" if level < top else have
         if short:
@@ -293,17 +291,6 @@ class TrainingPage(Page):
         row = Row(QUALIFY + ":" + iid, [title, "", price, level, top, ""], None,
                   lambda: self.run("buy_item_qualification", iid=iid, to_level=level + 1), tr("purchase.buy"), why, have)
         return row, (QUALIFY + ":" + iid, title, None, price, level, top, not why, ())
-
-    def _qualify_price(self, s, iid, level):
-        """(the price of the next level, the training missing): a dry run of the command."""
-        from dataclasses import replace
-        ch = replace(s.character, training=DRY_TRAINING)
-        try:
-            r = dispatch(ch, "buy_item_qualification", iid=iid, to_level=level + 1)
-        except CommandError:
-            return "", 0
-        price = DRY_TRAINING - r.state.training
-        return str(price), max(0, price - s.character.training)
 
     def _catalog_rows(self, tr, s, found):
         out, ch = [], s.character

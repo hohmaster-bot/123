@@ -342,7 +342,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `adjust_value(resource='', delta=0)`
   - `damage_to_balance(amount=0)`
   - `pay_hp_cost(amount=0)`
-  - `raise_heal_rating(injury_id='')` reasons: no_attention, no_injury_id
+  - `raise_heal_rating(injury_id='', n=1)` reasons: no_attention, no_injury_id
   - `remove_ot_attention(n=1)` reasons: no_ot_remove, not_enough_attention_have, spend_least_1_attention
   - `remove_ot_comfort(n=1)` reasons: no_ot_remove, not_enough_comfort_have, spend_least_1_comfort
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
@@ -355,7 +355,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic; described in the docs: yes
 - refreshes on its topic `items` and on the commands that refresh every panel
 - returns: map
-- window: app/icons.py, app/quick_cells.py, ui/item_dialogs.py, ui/layout_facts.py, ui/run_action.py, ui/screen_blocks.py, ui/sheet_page.py, ui/state_line.py, ui/tab_base.py, ui/tab_class.py, ui/tab_doll.py, ui/tab_gear.py, ui/tab_pouch.py, ui/tab_training.py
+- window: app/icons.py, app/org_data.py, app/quick_cells.py, ui/item_dialogs.py, ui/layout_facts.py, ui/run_action.py, ui/screen_blocks.py, ui/sheet_page.py, ui/state_line.py, ui/tab_base.py, ui/tab_class.py, ui/tab_doll.py, ui/tab_gear.py, ui/tab_pouch.py, ui/tab_training.py
 - `base`: tuple[bool|int]
 - `doll`: map
   - `armor`: str
@@ -396,6 +396,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `slots`: map
   - `spent`: frozenset
   - `tower`: tuple[bool|int]
+  - `tower_bonus`: frozenset
   - `use`: frozenset
   - `weights`: map
 - `hands`: map
@@ -441,6 +442,12 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
+  - `tower_add(record=None, force=False)` reasons: no_record, tower_no_slots
+  - `tower_knowledge(iid='', skills=())` reasons: tower_knowledge_count
+  - `tower_pour(iid='', mana=0)` reasons: no_mana_pour
+  - `tower_remove(iid='')`
+  - `tower_set(iid='', missing=0)`
+  - `tower_switch(on=True, name='tower')`
 
 ## log
 
@@ -469,6 +476,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `add_skill(catalog=None, tid='', sub='')` reasons: no_skill_catalog_given, skill_already_sheet
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
+  - `attention_quests(n=1)` reasons: not_enough_attention_have
   - `attention_to_base_points(n=1)`
   - `attention_to_training(n=1)`
   - `burn_ov()`
@@ -488,7 +496,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_weapon_grade(wid='', source='training', entry=None, parents=())` reasons: group_basic_simple_cannot, weapon_already_level_12
   - `change_counter(cid='', delta=0)`
   - `change_lens(lid='', delta=0)`
-  - `convert_attention()` reasons: no_attention
+  - `convert_attention(n=1, craft=False)` reasons: no_attention, not_enough_attention_have
   - `create_creature(fields=None)`
   - `creature_damage(cid='', amount=0)`
   - `creature_heal(cid='', amount=0)`
@@ -520,7 +528,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `move_counter(cid='', by=0)`
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
-  - `raise_heal_rating(injury_id='')` reasons: no_attention, no_injury_id
+  - `raise_heal_rating(injury_id='', n=1)` reasons: no_attention, no_injury_id
   - `remove_attack(rid='')` reasons: no_attack_record
   - `remove_counter(cid='')`
   - `remove_creature(cid='')`
@@ -594,6 +602,12 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `summon_from_template(entry=None)` reasons: no_entry_given
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
+  - `tower_add(record=None, force=False)` reasons: no_record, tower_no_slots
+  - `tower_knowledge(iid='', skills=())` reasons: tower_knowledge_count
+  - `tower_pour(iid='', mana=0)` reasons: no_mana_pour
+  - `tower_remove(iid='')`
+  - `tower_set(iid='', missing=0)`
+  - `tower_switch(on=True, name='tower')`
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
   - `use_maneuver(mid='', record='')`
@@ -640,7 +654,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_spell_upgrade(spid='', name='', metamagic=0, source='training')` reasons: metamagic_circles_cannot_negative, no_spell, not_enough_slots_uses, upgrade_needs_name
   - `buy_weapon_grade(wid='', source='training', entry=None, parents=())` reasons: group_basic_simple_cannot, weapon_already_level_12
   - `change_counter(cid='', delta=0)`
-  - `convert_attention()` reasons: no_attention
+  - `convert_attention(n=1, craft=False)` reasons: no_attention, not_enough_attention_have
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
@@ -660,7 +674,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `move_counter(cid='', by=0)`
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
-  - `raise_heal_rating(injury_id='')` reasons: no_attention, no_injury_id
+  - `raise_heal_rating(injury_id='', n=1)` reasons: no_attention, no_injury_id
   - `remove_attack(rid='')` reasons: no_attack_record
   - `remove_counter(cid='')`
   - `remove_maneuver(mid='')`
@@ -735,12 +749,13 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - commands:
   - `add_drive(name='', level=0, principle='', level_notes=None, text='', dtype='')` reasons: note_needs_name
   - `add_note(kind='', name='', **fields)` reasons: note_needs_name
+  - `attention_quests(n=1)` reasons: not_enough_attention_have
   - `attention_to_base_points(n=1)`
   - `attention_to_training(n=1)`
   - `burn_ov()`
   - `buy_seed(name='', source='training')` reasons: seed_needs_name
   - `change_lens(lid='', delta=0)`
-  - `convert_attention()` reasons: no_attention
+  - `convert_attention(n=1, craft=False)` reasons: no_attention, not_enough_attention_have
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
   - `edit_drive(did='', **fields)` reasons: unknown_field
@@ -823,6 +838,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `add_pool(name='', max=0, current=None, restore='manual', where='resources')`
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
+  - `attention_quests(n=1)` reasons: not_enough_attention_have
   - `attention_to_base_points(n=1)`
   - `attention_to_training(n=1)`
   - `buy_armor_grade(source='training')`
@@ -840,7 +856,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_spell_upgrade(spid='', name='', metamagic=0, source='training')` reasons: metamagic_circles_cannot_negative, no_spell, not_enough_slots_uses, upgrade_needs_name
   - `buy_weapon_grade(wid='', source='training', entry=None, parents=())` reasons: group_basic_simple_cannot, weapon_already_level_12
   - `change_counter(cid='', delta=0)`
-  - `convert_attention()` reasons: no_attention
+  - `convert_attention(n=1, craft=False)` reasons: no_attention, not_enough_attention_have
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
   - `delete_status(sid='')`
@@ -859,7 +875,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `move_counter(cid='', by=0)`
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
-  - `raise_heal_rating(injury_id='')` reasons: no_attention, no_injury_id
+  - `raise_heal_rating(injury_id='', n=1)` reasons: no_attention, no_injury_id
   - `remove_counter(cid='')`
   - `remove_mastery(wid='')`
   - `remove_ot_attention(n=1)` reasons: no_ot_remove, not_enough_attention_have, spend_least_1_attention
@@ -900,6 +916,12 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_reroll(ref='')` reasons: no_reroll_left
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
+  - `tower_add(record=None, force=False)` reasons: no_record, tower_no_slots
+  - `tower_knowledge(iid='', skills=())` reasons: tower_knowledge_count
+  - `tower_pour(iid='', mana=0)` reasons: no_mana_pour
+  - `tower_remove(iid='')`
+  - `tower_set(iid='', missing=0)`
+  - `tower_switch(on=True, name='tower')`
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
   - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
   - `use_maneuver(mid='', record='')`
@@ -1196,6 +1218,12 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `summon_from_template(entry=None)` reasons: no_entry_given
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
+  - `tower_add(record=None, force=False)` reasons: no_record, tower_no_slots
+  - `tower_knowledge(iid='', skills=())` reasons: tower_knowledge_count
+  - `tower_pour(iid='', mana=0)` reasons: no_mana_pour
+  - `tower_remove(iid='')`
+  - `tower_set(iid='', missing=0)`
+  - `tower_switch(on=True, name='tower')`
   - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
   - `use_maneuver(mid='', record='')`
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
@@ -1206,7 +1234,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic; described in the docs: yes
 - refreshes on its topic `training` and on the commands that refresh every panel
 - returns: map
-- window: ui/dialogs.py, ui/header_block.py, ui/layout_facts.py, ui/sheet_page.py, ui/tab_pages.py, ui/tab_pages2.py, ui/tab_training.py
+- window: ui/dialogs.py, ui/header_block.py, ui/layout_facts.py, ui/sheet_page.py, ui/tab_downtime.py, ui/tab_pages.py, ui/tab_pages2.py, ui/tab_training.py
 - `attention`: int
 - `base_slots`: int
 - `comfort`: map
@@ -1232,6 +1260,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - commands:
   - `add_experience(amount=0, note='', at='')`
   - `adjust_value(resource='', delta=0)`
+  - `attention_quests(n=1)` reasons: not_enough_attention_have
   - `attention_to_base_points(n=1)`
   - `attention_to_training(n=1)`
   - `buy_armor_grade(source='training')`
@@ -1248,7 +1277,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_skill_rank(name='', target=None, source='training')` reasons: already_has_rank, no_skill
   - `buy_spell_upgrade(spid='', name='', metamagic=0, source='training')` reasons: metamagic_circles_cannot_negative, no_spell, not_enough_slots_uses, upgrade_needs_name
   - `buy_weapon_grade(wid='', source='training', entry=None, parents=())` reasons: group_basic_simple_cannot, weapon_already_level_12
-  - `convert_attention()` reasons: no_attention
+  - `convert_attention(n=1, craft=False)` reasons: no_attention, not_enough_attention_have
   - `damage_to_balance(amount=0)`
   - `drive_buy_down(did='')`
   - `drive_buy_up(did='')`
@@ -1261,7 +1290,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `make_language_native(lid='', source='training')` reasons: already_native, no_language
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
-  - `raise_heal_rating(injury_id='')` reasons: no_attention, no_injury_id
+  - `raise_heal_rating(injury_id='', n=1)` reasons: no_attention, no_injury_id
   - `remove_experience_entry(xid='')`
   - `remove_level_history(lid='')`
   - `remove_mastery(wid='')`
