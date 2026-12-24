@@ -38,9 +38,10 @@ def text(p, eid, col):
     return p.table.item(row(p, eid), p.cols.index(col)).text()
 
 
-@S.case("columns", "columns by kind, no id and no layer; a source column only when the sources differ",
-        (("name", "damage", "crit", "hands", "level", "weight", "price"),
-         ("name", "category", "ac", "max_dex", "skill", "penalty", "weight", "price"), False, False, True))
+@S.case("columns", "columns by kind, no id and no layer; a source column only when the sources differ (package 85: the "
+        "things of Ranniag stand beside the basic ones)",
+        (("name", "damage", "crit", "hands", "level", "weight", "price", "source"),
+         ("name", "category", "ac", "max_dex", "skill", "penalty", "weight", "price", "source"), False, False, True))
 def _():
     s, w = hero("c-columns")
     p = catalog(w, "weapons")
@@ -55,6 +56,7 @@ def _():
 def _():
     s, w = hero("c-empty")
     p = catalog(w, "armor_shields")
+    p.source.setCurrentIndex(p.source.findData("core"))       # package 85: the basic buckler, not a shop's
     p.search.setText(p.rows[row(p, "buckler")].name)
     kit.settle()
     return "name" in p.cols, "max_dex" in p.cols

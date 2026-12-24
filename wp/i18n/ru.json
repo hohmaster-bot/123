@@ -50,6 +50,7 @@
  "catalog.field.languages": "Языки",
  "catalog.field.limit": "Предел",
  "catalog.field.module": "Игровой модуль",
+"catalog.field.organisation": "Бренд",
  "catalog.field.pack_kind": "Вид набора",
  "catalog.field.pools": "Ресурсы, которые это даёт",
  "catalog.field.price": "Цена за единицу",

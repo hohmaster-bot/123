@@ -37,6 +37,7 @@ from wp.core import decimals as dc
 from wp.core import training as tr
 from wp.model import ids
 from wp.model import races
+from wp.model import rule_set as rs
 from wp.model import trainings as trn
 from wp.model.character import Feat
 from wp.model.class_types import ClassActive
@@ -389,6 +390,9 @@ def branded(before, after, organisation):
         return after
     from wp.commands import org_cmds
     old = {i.iid for i in before.items}
+    if not rs.brand_line(after):          # package 85: in another rule set only the words stay
+        name = str(organisation.get("name", ""))
+        return replace(after, items=tuple(i if i.iid in old else replace(i, brand=name) for i in after.items))
     after, org = org_cmds.taken(after, dict(organisation))
     return replace(after, items=tuple(i if i.iid in old else replace(i, org=org.oid, brand="") for i in after.items))
 

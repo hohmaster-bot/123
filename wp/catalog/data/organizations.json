@@ -256,6 +256,57 @@
      "text": "Еженедельный доход по членской карте (новичок: 10 МЗ)"
     }
    ]
+  },
+  {
+   "id": "maleficus",
+   "name": "Отдел «Малефикус»",
+   "name_en": "Maleficus Office",
+   "module": "ranniag",
+   "link": "https://docs.google.com/document/d/1N8aMq9f_iQM3jXA2mKrsPXy-d0WD9srjkqYcP5eP-qY/edit",
+   "stamp_form": "triangle",
+   "stamp_color": "orange",
+   "text": "Сопротивление заклинаниям 8. При подозрении 5 и выше магазин может закрыться.",
+   "effects": [
+    {
+     "target": "spell_resistance",
+     "value": 8,
+     "note": "replace"
+    }
+   ],
+   "lines": [
+    {
+     "lid": "society",
+     "condition": "Общество 3+",
+     "text": "Стойкость +2",
+     "effects": [
+      {
+       "target": "save:fort",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "lid": "dark_path",
+     "condition": "Мрачный Путь 1+",
+     "text": "Все квирки стоят на 1 духа дешевле"
+    },
+    {
+     "lid": "vigna",
+     "condition": "Вигна Иллюмина 1+",
+     "text": "Сопротивление огню 3",
+     "effects": [
+      {
+       "target": "resist:fire",
+       "value": 3
+      }
+     ]
+    },
+    {
+     "lid": "serpent",
+     "condition": "Стальной Змей 1+",
+     "text": "+2 к атакам всех подчинённых, призванных существ, конструктов и пр."
+    }
+   ]
   }
  ]
 }

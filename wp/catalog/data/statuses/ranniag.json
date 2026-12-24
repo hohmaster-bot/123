@@ -1,0 +1,116 @@
+{
+ "kind": "statuses",
+ "format": 1,
+ "title": "Statuses of the goods of Ranniag (package 85)",
+ "counter": 0,
+ "retired": [],
+ "meta": {},
+ "source": {
+  "id": "ranniag",
+  "name": "Ранниаг",
+  "name_i18n": {
+   "en": "Ranniag"
+  }
+ },
+ "entries": [
+  {
+   "id": "painkiller",
+   "name": "Обезболивающее",
+   "module": "ranniag",
+   "sample": false,
+   "source_kind": "item",
+   "duration": "infinite",
+   "description": "На час: штраф от боли меньше на 1; +2 к стойкости от болезней. Снимите вручную.",
+   "effects": [
+    {
+     "target": "pain_reduction",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "black_euphoria",
+   "name": "Чёрная эйфория",
+   "module": "ranniag",
+   "sample": false,
+   "source_kind": "item",
+   "duration": "infinite",
+   "description": "На сутки: штраф от боли меньше на 4. Может вызвать ломку (стойкость КС 15). Снимите вручную.",
+   "effects": [
+    {
+     "target": "pain_reduction",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "perfume",
+   "name": "Духи",
+   "module": "ranniag",
+   "sample": false,
+   "source_kind": "item",
+   "duration": "infinite",
+   "description": "На день: +4 обстоятельств к дипломатии и блефу. Снимите вручную.",
+   "effects": [
+    {
+     "target": "skill:diplomacy",
+     "value": 4,
+     "btype": "circumstance"
+    },
+    {
+     "target": "skill:bluff",
+     "value": 4,
+     "btype": "circumstance"
+    }
+   ]
+  },
+  {
+   "id": "glamour",
+   "name": "Магический гламур",
+   "module": "ranniag",
+   "sample": false,
+   "source_kind": "item",
+   "duration": "infinite",
+   "description": "На цикл: +4 к скрытности, маскировке и дипломатии. Снимите вручную.",
+   "effects": [
+    {
+     "target": "skill:stealth",
+     "value": 4
+    },
+    {
+     "target": "skill:disguise",
+     "value": 4
+    },
+    {
+     "target": "skill:diplomacy",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "will_potion",
+   "name": "Снадобье Воли",
+   "module": "ranniag",
+   "sample": false,
+   "source_kind": "item",
+   "duration": "infinite",
+   "description": "+2 нечистый бонус к Воле во время выполнения задания драйва. После него снимите вручную.",
+   "effects": [
+    {
+     "target": "save:will",
+     "value": 2,
+     "btype": "profane"
+    }
+   ]
+  },
+  {
+   "id": "verdante_blessing",
+   "name": "Благословение Верданте",
+   "module": "ranniag",
+   "sample": false,
+   "source_kind": "item",
+   "duration": "infinite",
+   "description": "После получения следующего урона восстановите 6 хитов лечением на следующий ход (впишите сами и снимите статус)."
+  }
+ ]
+}

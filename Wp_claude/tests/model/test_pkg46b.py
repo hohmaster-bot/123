@@ -78,7 +78,8 @@ def _decl():
 S.case("tab-filters", "the filters of each tab from the data file",
        {"race_abilities": [("race", "choice"), ("module", "choice")],
         "class_abilities": [("class", "choice"), ("level", "range")], "classes": [("module", "choice")],
-        "feats": [("module", "choice")], "weapons": [("module", "choice")], "weapon_groups": [("module", "choice")],
+        "feats": [("module", "choice")], "weapons": [("organisation", "choice"), ("module", "choice")],
+        "weapon_groups": [("module", "choice")],
         "spells": [("circle", "choice"), ("classes", "choice")]})(_decl)
 
 
@@ -102,8 +103,8 @@ def _modules():
 
 # owner P4: the module list Classic, Godbound, Ranniag (data); the race entries filled from their files (27, 109);
 # All + Ranniag 119; the 6 classes have no module: All modules 6, Godbound 0 (an entry without a module is not found)
-S.case("modules", "module list; race abilities Godbound 27, Ranniag 109; All + Ranniag 124; classes 6, + Godbound 0",
-       (("classic", "psionics", "godbound", "ranniag"), 27, 109, 124, 6, 0, 0))(_modules)
+S.case("modules", "module list; race abilities Godbound 27, Ranniag 109; All + Ranniag 227 (package 85: + 103); classes 6, + Godbound 0",
+       (("classic", "psionics", "godbound", "ranniag"), 27, 109, 227, 6, 0, 0))(_modules)
 
 
 def _packs():

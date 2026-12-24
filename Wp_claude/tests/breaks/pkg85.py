@@ -3,6 +3,7 @@ styles of Ranniag, the sixth organisation, the goods of the shops)."""
 CH, MS, RC = "wp/model/character.py", "wp/model/mastery.py", "wp/model/records.py"
 NAMED = ("model/test_p85a.py",)
 STY = ("model/test_p85b.py",)
+GOODS = ("model/test_p85c.py",)
 GS = "wp/model/group_sources.py"
 
 ENTRIES = [
@@ -32,4 +33,13 @@ ENTRIES = [
          rule="A5: the bare hand works in Me liquescit"),
     dict(id="p85-die-set", file="wp/model/special.py", old="    if sp.die_set and sp.damage_mode in (WEAPON, PLUS):",
          new="    if False:", suites=STY, rule="A4: the siege weapon rolls 1d12"),
+    dict(id="p85-brand-not-coming", file="wp/commands/catalog_take_cmds.py",
+         old="    after, org = org_cmds.taken(after, dict(organisation))", new="    return after", suites=GOODS,
+         rule="B: the brand comes with the thing of a shop"),
+    dict(id="p85-brand-words", file="wp/commands/catalog_take_cmds.py",
+         old="    if not rs.brand_line(after):          # package 85: in another rule set only the words stay",
+         new="    if False:", suites=GOODS, rule="B: in another rule set only the words of the brand stay"),
+    dict(id="p85-sr-adds", file="wp/model/defense_view.py",
+         old="    return max([0, stg.value(ch, SR) - sum(alone)] + alone)", new="    return max(0, stg.value(ch, SR))",
+         suites=GOODS, rule="B0: SR of a brand replaces a smaller one, never adds"),
 ]

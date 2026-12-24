@@ -1,8 +1,8 @@
 """The table of the catalog page (package 79b part C; a part of wp/ui/tab_catalogs.CatalogsPage): the columns of the
 shown tab, the warning colour of a price that cannot be paid, sorting by a header, the folding groups of the weapons, the
 menu "More" of the rare buttons. What a cell says: wp/app/catalog_columns.py."""
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction, QColor
+from PySide6.QtCore import QSize, Qt
+from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QMenu, QPushButton
 
 from wp.app import catalog_columns as cc
@@ -10,10 +10,25 @@ from wp.app import icons as ic
 from wp.app import ui_data
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
+from wp.ui import stamp
 
 NEWLINE = "\n"
 RARE = ("new_file", "export_file", "import_file", "reset")       # under "More"
 FOLDED, SHUT = "\u25be", "\u25b8"         # the marks of an open and a folded group
+
+
+def _beside(code, sign, toks, side):
+    """The picture of the thing and, to the right of it, the stamp of its shop (empty places where there is none)."""
+    out = QPixmap(side * 2, side)
+    out.fill(Qt.transparent)
+    p = QPainter(out)
+    picture = ui_icons.pixmap(code, toks, side) if code else None
+    if picture is not None:
+        p.drawPixmap(0, 0, picture)
+    if sign is not None:
+        p.drawPixmap(side, 0, stamp.pixmap(sign, toks, side))
+    p.end()
+    return QIcon(out)
 
 
 class CatalogList:
@@ -103,18 +118,35 @@ class CatalogList:
     def _pictures(self, tr, s, lines):
         """Package 79b D: the small picture before a name; a name without one keeps the same place."""
         codes = {i: ic.entry(s, self.rows[i].kind, self.rows[i].entry) for i, line in enumerate(lines) if line is not None}
-        if not any(codes.values()):
+        brands = self._brands(s, codes)          # package 85: the stamp of the shop beside the name
+        if not any(codes.values()) and not brands:
             return
         toks, side = ui_icons.tokens(self.block.win, s)
-        self.table.setIconSize(ui_icons.size(side))
+        self.table.setIconSize(QSize(side * 2, side) if brands else ui_icons.size(side))
         made = {}
         for i, code in codes.items():
-            if code not in made:
-                made[code] = ui_icons.icon(code, toks, side) if code else ui_icons.blank(side)
+            name, sign = brands.get(i, ("", None))
+            if (code, sign) not in made:
+                made[code, sign] = _beside(code, sign, toks, side) if brands else (
+                    ui_icons.icon(code, toks, side) if code else ui_icons.blank(side))
             cell, word = self.table.item(i, 0), ic.word(tr, code)
-            cell.setIcon(made[code])
-            if word:
-                cell.setToolTip(NEWLINE.join(x for x in (cell.toolTip(), word) if x))
+            cell.setIcon(made[code, sign])
+            if word or name:
+                cell.setToolTip(NEWLINE.join(x for x in (cell.toolTip(), word, name) if x))
+
+    def _brands(self, s, rows):
+        """{row: (the name of the organisation, (stamp form, color))} of the rows whose entry names one."""
+        out, seen = {}, {}
+        for i in rows:
+            oid = self.rows[i].entry.get("organisation")
+            if not oid:
+                continue
+            if oid not in seen:
+                seen[oid] = ui_data.catalog_entry(s, "organizations", oid)
+            if seen[oid]:
+                e = seen[oid]
+                out[i] = (str(e.get("name") or oid), (str(e.get("stamp_form", "")), str(e.get("stamp_color", ""))))
+        return out
 
     def _sort_mark(self, kind):
         head, sort = self.table.horizontalHeader(), self.sort.get(kind)

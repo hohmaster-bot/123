@@ -40,7 +40,8 @@ def refused(ch, name, **kw):
 
 # ---------------------------------------------------------------- Q330: Strong is not a catalog item
 def _strong_catalog():
-    return "strong" in {e["id"] for e in cs.load_shipped("items").entries}, len(cs.load_shipped("items").entries)
+    mine = [e["id"] for e in cs.load_shipped("items").entries if e.get("module") != "ranniag"]   # 85: the shops apart
+    return "strong" in mine, len(mine)
 
 
 # owner: "It is just an example and is not needed in the catalog": the shipped items 4 -> 3

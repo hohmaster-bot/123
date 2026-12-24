@@ -50,6 +50,7 @@
  "catalog.field.languages": "Languages",
  "catalog.field.limit": "Limit",
  "catalog.field.module": "Game module",
+"catalog.field.organisation": "Brand",
  "catalog.field.pack_kind": "Pack kind",
  "catalog.field.pools": "Resources it gives",
  "catalog.field.price": "Price per unit",

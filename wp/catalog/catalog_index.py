@@ -49,7 +49,10 @@ def labels(all_layers):
     """Every label of the loaded files, each id once: the shipped files (kind order, file order), then the user
     files."""
     seen, out = set(), []
-    shipped = [lb for ly in all_layers.values() if ly.shipped is not None for lb in ly.shipped.all_labels()]
+    files = [ly.shipped for ly in all_layers.values() if ly.shipped is not None]
+    # package 85: the labels of the module files beside one file come after those of the main files
+    shipped = [lb for c in files for lb in ((c.source,) if c.source else c.all_labels())]
+    shipped += [lb for c in files for lb in c.all_labels()]
     user = [lb for ly in all_layers.values() if ly.user.labels or _user_file(ly.user) for lb in ly.user.all_labels()]
     for lb in shipped + user:
         lid = str(lb.get("id", ""))

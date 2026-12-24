@@ -47,7 +47,8 @@ S.case("contact-rows", "weapons.md [OWNER]: group Contact rows",
     lambda: wc.group_weapons(CAT, "contact"))
 S.case("basic-rows", "weapons.md [OWNER]: group Basic/simple rows",
        ("dagger", "club", "quarterstaff", "light_crossbow", "bolts"))(
-    lambda: wc.group_weapons(CAT, "basic_simple"))
+    lambda: tuple(w for w in wc.group_weapons(CAT, "basic_simple")
+                  if not w.startswith(("gacha_", "nikola_"))))   # package 85: the shops' things stand beside them
 
 # Dagger: 1 gp = 10 sp, 1d3/1d4, 19+ (x2), 10 ft, weight L (-> 1 L, Q21), P/S, finesse, 1H, HD 10, HP 1.
 # package 72 E (owner): the prices of the table / 10 (silver -> the scale of the armor): 10 -> 1, 5 -> 0.5, 1 -> 0.1

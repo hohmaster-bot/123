@@ -17,6 +17,7 @@ from typing import Dict, Tuple
 
 from wp.core import bonuses as bo
 from wp.core import damage as dm
+from wp.core.effects import REPLACE
 from wp.model import blocks as blk
 from wp.model import derived_view as dv
 from wp.model import sheet_targets as stg
@@ -130,7 +131,9 @@ def modifier(ch, dtype):
 
 
 def spell_resistance(ch):
-    return max(0, stg.value(ch, SR))
+    """Package 85: an SR marked "replace" (a brand) replaces a smaller one and never adds."""
+    alone = [int(v) for _src, v, note in stg.entries(ch, SR) if note == REPLACE]
+    return max([0, stg.value(ch, SR) - sum(alone)] + alone)
 
 
 def defense_view(ch):

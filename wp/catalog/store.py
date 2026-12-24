@@ -172,23 +172,35 @@ def shipped_path(kind):
 
 def load_shipped(kind):
     """The shipped catalog of a kind; package 36: a folder data/<kind>/ of one file per game module (races) is
-    merged into one catalog (the entries of every module file, in file name order)."""
+    merged into one catalog (the entries of every module file, in file name order). Package 85: the same for one file
+    with files data/<kind>__<module>.json beside it."""
     folder = os.path.join(SHIPPED_DIR, kind)
     if os.path.isdir(folder):
-        data = {"kind": kind, "format": FORMAT, "title": kind, "counter": 0, "retired": [], "meta": {}, "entries": []}
-        sources, labels, moved = {}, [], {}
-        for name in sorted(os.listdir(folder)):
-            if name.endswith(".json"):
-                part = load(os.path.join(folder, name))
-                data["retired"] += list(part.retired)          # package 80: removed / renamed ids of the module files
-                moved.update(part.meta.get("moved", {}))
-                data["meta"] = {"moved": moved} if moved else {}
-                data["entries"] += [_plain(e) for e in part.entries]
-                labels.append(part.source)
-                sources.update((e["id"], part.label_id()) for e in part.entries)
-        return replace(from_data(data, folder), entry_sources=FrozenDict(sources), labels=tuple(labels))
+        return _merged_files(kind, [os.path.join(folder, n) for n in sorted(os.listdir(folder)) if n.endswith(".json")],
+                             folder)
     p = shipped_path(kind)
-    return load(p) if os.path.exists(p) else None
+    if not os.path.exists(p):
+        return None
+    base, more = load(p), extra_paths(SHIPPED_DIR, kind)
+    if not more:
+        return base
+    both = _merged_files(kind, more, p)        # the file keeps its meta, title and source; the others add entries
+    return replace(base, entries=base.entries + both.entries, retired=base.retired + both.retired,
+                   entry_sources=both.entry_sources, labels=(base.source,) + both.labels)
+
+
+def _merged_files(kind, paths, path):
+    data = {"kind": kind, "format": FORMAT, "title": kind, "counter": 0, "retired": [], "meta": {}, "entries": []}
+    sources, labels, moved = {}, [], {}
+    for name in paths:
+        part = load(name)
+        data["retired"] += list(part.retired)          # package 80: removed / renamed ids of the module files
+        moved.update(part.meta.get("moved", {}))
+        data["meta"] = {"moved": moved} if moved else {}
+        data["entries"] += [_plain(e) for e in part.entries]
+        labels.append(part.source)
+        sources.update((e["id"], part.label_id()) for e in part.entries)
+    return replace(from_data(data, path), entry_sources=FrozenDict(sources), labels=tuple(labels))
 
 
 def user_path(folder, kind):

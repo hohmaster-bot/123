@@ -125,7 +125,7 @@ def build(form, old=None):
     mode = f.get("mode") or "add"
     if mode not in MODES:
         raise EffectFormError("unknown_effect_mode", (mode,))
-    if mode == REPLACE and not target.startswith((CONST, STAT)):     # package 74: a stat score may be set too
+    if mode == REPLACE and not target.startswith((CONST, STAT)) and target != "spell_resistance":  # pkg 74, 85
         raise EffectFormError("replace_const_only", (target,))
     cond = str(f.get("condition", "") or "").strip()
     if not condition_ok(cond):

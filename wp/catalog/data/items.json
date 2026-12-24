@@ -164,19 +164,6 @@
    "base_buff": true,
    "tags": ["tower"],
    "base_slot_cost": 2
-  },
-  {
-   "id": "slow_grenade",
-   "name": "Замедляющая граната",
-   "module": "ranniag",
-   "sample": false,
-   "kind": "misc",
-   "consumable": true,
-   "price_sp": 3,
-   "quantity": 1,
-   "weight_l": 1,
-   "slot": "belt_pouch",
-   "text": "Метательное оружие: 1d6 ледяного урона, радиус взрыва 5 футов (рефлекс 12 — пополам). Провалившие рефлекс теряют 5 футов скорости на d4 раунда. Если скорость цели уже была снижена, она получает уязвимость."
   }
  ]
 }

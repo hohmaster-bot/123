@@ -266,7 +266,7 @@ def pools(s):
 
 
 @S.case("spark", "Iskra 0..5: a fight starts with 0 below 12 (whatever stood), with 3 at 12; Ritm starts with 0",
-        ((0, 5), (3, 5), (0, 5)))
+        ((0, "5"), (3, "5"), (0, "5")))
 def _():
     a, b, c = hero(ME, 10), hero(ME, 12), hero(NINIA, 8)
     out = []

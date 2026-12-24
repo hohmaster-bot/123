@@ -1,0 +1,966 @@
+{
+ "kind": "items",
+ "format": 1,
+ "title": "Items of Ranniag (package 85)",
+ "counter": 0,
+ "retired": [],
+ "meta": {},
+ "source": {
+  "id": "ranniag",
+  "name": "Ранниаг",
+  "name_i18n": {
+   "en": "Ranniag"
+  }
+ },
+ "entries": [
+  {
+   "id": "slow_grenade",
+   "name": "Замедляющая граната",
+   "module": "ranniag",
+   "sample": false,
+   "kind": "misc",
+   "consumable": true,
+   "price_sp": 3,
+   "quantity": 1,
+   "weight_l": 1,
+   "slot": "belt_pouch",
+   "text": "Метательное оружие: 1d6 ледяного урона, радиус взрыва 5 футов (рефлекс 12 — пополам). Провалившие рефлекс теряют 5 футов скорости на d4 раунда. Если скорость цели уже была снижена, она получает уязвимость."
+  },
+  {
+   "id": "gacha_slow_grenade",
+   "name": "Замедляющая граната",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 4,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "slot": "belt_pouch",
+   "text": "Метательное оружие: 1d6 ледяного урона, радиус взрыва 5 футов (рефлекс 12 — пополам). Провалившие рефлекс теряют 5 футов скорости на d4 раунда. Если скорость цели уже была снижена, она получает уязвимость."
+  },
+  {
+   "id": "gacha_cloak",
+   "name": "Маскировочный халат (сезон)",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 4,
+   "quantity": 1,
+   "weight_l": 10,
+   "slot": "shoulders",
+   "text": "+2 к скрытности в тот сезон, под который халат был создан (включается галочкой). Редкость: 89% — ИЛВЛ 0, 7% — ИЛВЛ 1, 4% — ИЛВЛ 2.",
+   "effects_off": [
+    {
+     "target": "skill:stealth",
+     "value": 2,
+     "condition": "manual:сезон халата"
+    }
+   ]
+  },
+  {
+   "id": "gacha_boots",
+   "name": "Походные сапоги",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 7,
+   "quantity": 1,
+   "weight_l": 1,
+   "requirements": "Атлетика 1 р.",
+   "slot": "feet",
+   "text": "Если носили весь день, за ночь восстанавливается +1 энергия. Редкость: 95% — ИЛВЛ 0, 5% — ИЛВЛ 1."
+  },
+  {
+   "id": "gacha_rations",
+   "name": "Пайки",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 0.25,
+   "quantity": 1,
+   "weight_l": 3,
+   "consumable": true,
+   "text": "Редкость: 100% — ИЛВЛ 0."
+  },
+  {
+   "id": "gacha_rations_survival",
+   "name": "Пайки (Выживание 1 р.)",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 0.25,
+   "quantity": 1,
+   "weight_l": 3,
+   "consumable": true,
+   "requirements": "Выживание 1 р.",
+   "text": "Редкость: 95% — ИЛВЛ 0, 5% — ИЛВЛ 1."
+  },
+  {
+   "id": "gacha_visaria",
+   "name": "Порошок визарии",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 5,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "on_use": [
+    {
+     "resource": "hp",
+     "amount": 0,
+     "dice": "1d8+2"
+    },
+    {
+     "resource": "ot",
+     "amount": 1
+    }
+   ],
+   "text": "Восстанавливает 1d8+2 хп, наносит 1 ОТ. Редкость: 100%."
+  },
+  {
+   "id": "gacha_blood_root",
+   "name": "Кровавый корень",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 8,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "on_use": [
+    {
+     "resource": "mana",
+     "amount": 1
+    },
+    {
+     "resource": "ot",
+     "amount": 1
+    }
+   ],
+   "text": "Останавливает кровотечение и статус «умирает», восстанавливает 1 ману, наносит 1 ОТ."
+  },
+  {
+   "id": "gacha_rospelgi",
+   "name": "Шприц «Роспельги»",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 20,
+   "quantity": 1,
+   "weight_l": 3,
+   "consumable": true,
+   "requirements": "Медицина +6 / Алхимия +4 / Монстрология 2 р.",
+   "text": "При использовании после боя уничтожает 1 позицию лута, но собирает мутаген с монстра, который может изменять расовый шаблон. Редкость: 90% — ИЛВЛ 0, 10% — ИЛВЛ 1."
+  },
+  {
+   "id": "gacha_meat",
+   "name": "Мясо",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 3,
+   "quantity": 1,
+   "text": "Материал. Требования ремесла: +5. Редкость: ИЛВЛ 1."
+  },
+  {
+   "id": "gacha_herbs",
+   "name": "Травы (лечебные и съедобные)",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 2,
+   "quantity": 1,
+   "text": "Материал. Требования ремесла: +6. Редкость: ИЛВЛ 1."
+  },
+  {
+   "id": "gacha_leather_hide",
+   "name": "Кожа",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 2,
+   "quantity": 1,
+   "text": "Материал. Требования ремесла: +5. Редкость: ИЛВЛ 1."
+  },
+  {
+   "id": "gacha_bones",
+   "name": "Кости",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 3,
+   "quantity": 1,
+   "text": "Материал. Требования ремесла: +4. Редкость: ИЛВЛ 1."
+  },
+  {
+   "id": "gacha_blood",
+   "name": "Кровь",
+   "module": "ranniag",
+   "organisation": "gacha",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 8,
+   "quantity": 1,
+   "text": "Материал. Требования ремесла: +7. Редкость: 90% — ИЛВЛ 1, 10% — ИЛВЛ 2."
+  },
+  {
+   "id": "fist_plates",
+   "name": "Укреплённые пластины",
+   "module": "ranniag",
+   "organisation": "iron_fist",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 3,
+   "quantity": 1,
+   "weight_l": 10,
+   "requirements": "Атлетика 2 р.",
+   "slot": "body",
+   "triggers": [
+    {
+     "tid": "plates",
+     "event": "combat_start",
+     "text": "Укреплённые пластины: 4 временных хита (впишите). Спадут — пластины уничтожаются."
+    }
+   ],
+   "text": "В начале боя дают 4 временных хита. Если временные хиты спадают, пластины уничтожаются. Редкость: ИЛВЛ 0."
+  },
+  {
+   "id": "fist_holy_water",
+   "name": "Святая вода",
+   "module": "ranniag",
+   "organisation": "iron_fist",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 3,
+   "quantity": 1,
+   "weight_l": 2,
+   "consumable": true,
+   "text": "Наносит d6 урона нежити или восстанавливает 1 хит союзнику. Редкость: 100%."
+  },
+  {
+   "id": "fist_first_aid",
+   "name": "Набор первой помощи",
+   "module": "ranniag",
+   "organisation": "iron_fist",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 10,
+   "quantity": 1,
+   "weight_l": 5,
+   "consumable": true,
+   "requirements": "Первая помощь +4",
+   "text": "Стабилизирует умирающего союзника и восстанавливает ему 4 хита (макс. −1). Редкость: 100%."
+  },
+  {
+   "id": "fist_corpses",
+   "name": "Трупы монстров",
+   "module": "ranniag",
+   "organisation": "iron_fist",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 20,
+   "quantity": 1,
+   "text": "Материал. Требования ремесла: +8. Редкость: ИЛВЛ 2."
+  },
+  {
+   "id": "mordo_holy_water",
+   "name": "Святая вода",
+   "module": "ranniag",
+   "organisation": "mordo",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 1,
+   "quantity": 1,
+   "weight_l": 2,
+   "consumable": true,
+   "text": "Наносит d6 урона нежити или восстанавливает 1 хит союзнику. Редкость: 80% — ИЛВЛ 0, 20% — ИЛВЛ 1."
+  },
+  {
+   "id": "mordo_holy_symbol",
+   "name": "Святой символ Верданте",
+   "module": "ranniag",
+   "organisation": "mordo",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 25,
+   "quantity": 1,
+   "weight_l": 2,
+   "requirements": "Знание (религия) 2 р.",
+   "slot": "worship_item",
+   "usage": {
+    "charges": 1,
+    "recharge": "manual"
+   },
+   "on_use": [
+    {
+     "resource": "hp",
+     "amount": 0,
+     "dice": "1d6"
+    }
+   ],
+   "text": "Восстанавливает d6 хитов 1 раз за цикл; после использования требует проверки UMD 12 или ломается. Редкость: 80% / 20%."
+  },
+  {
+   "id": "mordo_library",
+   "name": "Допуск в библиотеку",
+   "module": "ranniag",
+   "organisation": "mordo",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 5,
+   "quantity": 1,
+   "consumable": true,
+   "requirements": "Дипломатия +6 и Религия +5",
+   "base_buff": true,
+   "base_slot_cost": 1,
+   "text": "Даёт бонус к проверкам при закрытии линзы; сгорает при её окончании. Редкость: 80% / 20%."
+  },
+  {
+   "id": "mordo_knowledge",
+   "name": "Магические знания",
+   "module": "ranniag",
+   "organisation": "mordo",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 4,
+   "quantity": 1,
+   "consumable": true,
+   "requirements": "Искусство магии 1 р.",
+   "base_buff": true,
+   "base_slot_cost": 1,
+   "text": "Изучение случайного заклинания 0–1 круга (в зависимости от редкости) вашего списка заклинаний. Редкость: 60% — 0, 40% — 1."
+  },
+  {
+   "id": "mordo_ritual_paint",
+   "name": "Краски для ритуала повышения уровня",
+   "module": "ranniag",
+   "organisation": "mordo",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 25,
+   "quantity": 1,
+   "consumable": true,
+   "text": "Краски, которые дают +6 на проверки повышения уровня (см. механики модуля). Редкость: 100%."
+  },
+  {
+   "id": "mordo_paper",
+   "name": "Бумага",
+   "module": "ranniag",
+   "organisation": "mordo",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 2,
+   "quantity": 1,
+   "text": "Материал. Требования ремесла: +4. Редкость: ИЛВЛ 1."
+  },
+  {
+   "id": "mordo_paint",
+   "name": "Краски",
+   "module": "ranniag",
+   "organisation": "mordo",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 5,
+   "quantity": 1,
+   "text": "Материал. Требования ремесла: +5. Редкость: ИЛВЛ 1."
+  },
+  {
+   "id": "mordo_pilgrim",
+   "name": "Одежда паломника",
+   "module": "ranniag",
+   "organisation": "mordo",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 6,
+   "quantity": 1,
+   "requirements": "Идеализм 4",
+   "usage": {
+    "charges": 1,
+    "recharge": "manual"
+   },
+   "on_use": [
+    {
+     "resource": "comfort",
+     "amount": 1
+    }
+   ],
+   "text": "1 комфорт, не чаще раза в месяц. Предметы роскоши могут давать комфорт, только если вы не использовали предметы другого цеха в последний месяц."
+  },
+  {
+   "id": "mordo_art_books",
+   "name": "Художественные книги",
+   "module": "ranniag",
+   "organisation": "mordo",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 12,
+   "quantity": 1,
+   "requirements": "Знания 3",
+   "usage": {
+    "charges": 3,
+    "recharge": "manual"
+   },
+   "on_use": [
+    {
+     "resource": "comfort",
+     "amount": 0,
+     "dice": "1d3-1"
+    }
+   ],
+   "text": "D3−1 комфорта, не более 3 раз в месяц. Предметы роскоши могут давать комфорт, только если вы не использовали предметы другого цеха в последний месяц."
+  },
+  {
+   "id": "mordo_priest_food",
+   "name": "Еда священников",
+   "module": "ranniag",
+   "organisation": "mordo",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 4,
+   "quantity": 1,
+   "consumable": true,
+   "requirements": "Материализм 3 / Апельсин 1",
+   "on_use": [
+    {
+     "resource": "comfort",
+     "amount": 2
+    }
+   ],
+   "text": "2 комфорта, не чаще раза в 3 месяца. Предметы роскоши могут давать комфорт, только если вы не использовали предметы другого цеха в последний месяц."
+  },
+  {
+   "id": "nikola_witch_hat",
+   "name": "Шляпа ведьмы",
+   "module": "ranniag",
+   "organisation": "nikola",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 6,
+   "quantity": 1,
+   "requirements": "Мана",
+   "slot": "head",
+   "text": "Дистанция заклинаний +10 футов. Редкость: 88% — ИЛВЛ 0, 12% — ИЛВЛ 2."
+  },
+  {
+   "id": "nikola_rations",
+   "name": "Пайки",
+   "module": "ranniag",
+   "organisation": "nikola",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 0.4,
+   "quantity": 1,
+   "weight_l": 3,
+   "consumable": true,
+   "text": "Редкость: 100%."
+  },
+  {
+   "id": "nikola_visaria",
+   "name": "Порошок визарии",
+   "module": "ranniag",
+   "organisation": "nikola",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 4,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "on_use": [
+    {
+     "resource": "hp",
+     "amount": 0,
+     "dice": "1d8+2"
+    },
+    {
+     "resource": "ot",
+     "amount": 1
+    }
+   ],
+   "text": "Восстанавливает 1d8+2 хп, наносит 1 ОТ."
+  },
+  {
+   "id": "nikola_blood_root",
+   "name": "Кровавый корень",
+   "module": "ranniag",
+   "organisation": "nikola",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 6,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "on_use": [
+    {
+     "resource": "mana",
+     "amount": 1
+    },
+    {
+     "resource": "ot",
+     "amount": 1
+    }
+   ],
+   "text": "Останавливает кровотечение и статус «умирает», восстанавливает 1 ману, наносит 1 ОТ."
+  },
+  {
+   "id": "nikola_sleep_root",
+   "name": "Сонный корень",
+   "module": "ranniag",
+   "organisation": "nikola",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 9,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "on_use": [
+    {
+     "resource": "hp",
+     "amount": 8
+    },
+    {
+     "resource": "bp",
+     "amount": -1
+    }
+   ],
+   "text": "Восстанавливает 8 хитов в небоевой ситуации, забирает 1 БП."
+  },
+  {
+   "id": "nikola_will_potion",
+   "name": "Снадобье Воли",
+   "module": "ranniag",
+   "organisation": "nikola",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 14,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "requirements": "Драйв 3+",
+   "on_use_status": "will_potion",
+   "text": "+2 нечистый к воле во время выполнения задания драйва. Эффект проходит после его окончания. Редкость: 90% / 10%."
+  },
+  {
+   "id": "nikola_perfume",
+   "name": "Духи",
+   "module": "ranniag",
+   "organisation": "nikola",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 5,
+   "quantity": 1,
+   "weight_l": 1,
+   "requirements": "Харизма 12+",
+   "usage": {
+    "charges": 3,
+    "recharge": "manual"
+   },
+   "on_use_status": "perfume",
+   "text": "+4 обстоятельств к дипломатии и блефу на день. Содержит 3 заряда. Редкость: 80% / 20%."
+  },
+  {
+   "id": "nikola_contract",
+   "name": "Контрактное заклинание",
+   "module": "ranniag",
+   "organisation": "nikola",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 40,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "requirements": "Расшифровка +8",
+   "text": "Заставляет подписавшихся выполнять записанный контракт под угрозой травм или смерти. Редкость: 90% / 10%."
+  },
+  {
+   "id": "nikola_glamour",
+   "name": "Магический гламур",
+   "module": "ranniag",
+   "organisation": "nikola",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 20,
+   "quantity": 1,
+   "consumable": true,
+   "requirements": "Маскировка 1 р.",
+   "base_buff": true,
+   "base_slot_cost": 1,
+   "text": "Добавляет на цикл +4 скрытности, +4 маскировки и +4 дипломатии. Редкость: 100%.",
+   "on_use_status": "glamour"
+  },
+  {
+   "id": "nikola_deep_sleep",
+   "name": "Глубокий сон",
+   "module": "ranniag",
+   "organisation": "nikola",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 10,
+   "quantity": 1,
+   "consumable": true,
+   "base_buff": true,
+   "base_slot_cost": 1,
+   "text": "Следующий сон восстанавливает +1 БП и даёт +3 к спасброскам от болезней и яда. Редкость: 100%."
+  },
+  {
+   "id": "nikola_deep_sleep_dark",
+   "name": "Глубокий сон (особый)",
+   "module": "ranniag",
+   "organisation": "nikola",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 20,
+   "quantity": 1,
+   "consumable": true,
+   "requirements": "Мрачный Путь 1",
+   "base_buff": true,
+   "base_slot_cost": 1,
+   "text": "Как «Глубокий сон», но дополнительно даёт возможность влиять на сон или связываться внутри него с другими людьми. Редкость: 60% / 40%."
+  },
+  {
+   "id": "nikola_sage_test",
+   "name": "Испытание Мудреца",
+   "module": "ranniag",
+   "organisation": "nikola",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 15,
+   "quantity": 1,
+   "consumable": true,
+   "base_buff": true,
+   "base_slot_cost": 3,
+   "text": "Даёт задание на посещение пяти поселений, награда — опыт. Редкость: 100%."
+  },
+  {
+   "id": "kashit_medkit",
+   "name": "Комплект медика",
+   "module": "ranniag",
+   "organisation": "kashit",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 6,
+   "quantity": 1,
+   "weight_l": 10,
+   "requirements": "Первая помощь 1 р.",
+   "slot": "belt",
+   "triggers": [
+    {
+     "tid": "medkit",
+     "event": "combat_end",
+     "text": "Комплект медика: все союзники восстанавливают 1 хит."
+    }
+   ],
+   "text": "В конце каждого боя все союзники восстанавливают 1 хит. Редкость: ИЛВЛ 0."
+  },
+  {
+   "id": "kashit_first_aid",
+   "name": "Набор первой помощи",
+   "module": "ranniag",
+   "organisation": "kashit",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 12,
+   "quantity": 1,
+   "weight_l": 5,
+   "consumable": true,
+   "requirements": "Первая помощь +4",
+   "text": "Стабилизирует умирающего союзника и восстанавливает ему 4 хита (макс. −1)."
+  },
+  {
+   "id": "kashit_visaria",
+   "name": "Порошок визарии",
+   "module": "ranniag",
+   "organisation": "kashit",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 4,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "on_use": [
+    {
+     "resource": "hp",
+     "amount": 0,
+     "dice": "1d8+2"
+    },
+    {
+     "resource": "ot",
+     "amount": 1
+    }
+   ],
+   "text": "Восстанавливает 1d8+2 хп, наносит 1 ОТ."
+  },
+  {
+   "id": "kashit_blood_root",
+   "name": "Кровавый корень",
+   "module": "ranniag",
+   "organisation": "kashit",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 6,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "on_use": [
+    {
+     "resource": "mana",
+     "amount": 1
+    },
+    {
+     "resource": "ot",
+     "amount": 1
+    }
+   ],
+   "text": "Останавливает кровотечение и статус «умирает», восстанавливает 1 ману, наносит 1 ОТ."
+  },
+  {
+   "id": "kashit_painkiller",
+   "name": "Обезболивающее",
+   "module": "ranniag",
+   "organisation": "kashit",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 9,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "requirements": "Стойкость +2",
+   "on_use_status": "painkiller",
+   "text": "Снижает штраф от боли на 1 на час, добавляет +2 к стойкости от болезней."
+  },
+  {
+   "id": "kashit_euphoria",
+   "name": "Чёрная эйфория",
+   "module": "ranniag",
+   "organisation": "kashit",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 25,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "requirements": "Декаданс 3",
+   "on_use_status": "black_euphoria",
+   "on_use": [
+    {
+     "resource": "comfort",
+     "amount": 1
+    }
+   ],
+   "text": "Снижает штраф от боли на 4 на сутки, добавляет 1 комфорт. Может вызвать ломку (стойкость КС 15). Редкость: 80% / 20%."
+  },
+  {
+   "id": "kashit_panacea",
+   "name": "«Панацея»",
+   "module": "ranniag",
+   "organisation": "kashit",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 14,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "requirements": "Декаданс 2",
+   "on_use": [
+    {
+     "resource": "comfort",
+     "amount": 1
+    }
+   ],
+   "text": "Добавляет +4 на проверку стойкости от болезни, добавляет 1 комфорт. Более сильные версии подавляют ломку или вызывают её. Редкость: 70% / 20% / 10%."
+  },
+  {
+   "id": "kashit_white_mold",
+   "name": "Белая плесень",
+   "module": "ranniag",
+   "organisation": "kashit",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 5,
+   "quantity": 1,
+   "consumable": true,
+   "requirements": "Медицина +4",
+   "base_slot_cost": 1,
+   "text": "После атаки позволяет добавить цели 1 боль (стойкость 14 отменяет). Работает как яд. Редкость: 100%."
+  },
+  {
+   "id": "kashit_light_dope",
+   "name": "Лёгкий дурман",
+   "module": "ranniag",
+   "organisation": "kashit",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 20,
+   "quantity": 1,
+   "consumable": true,
+   "requirements": "Декаданс 1",
+   "on_use": [
+    {
+     "resource": "comfort",
+     "amount": 1
+    }
+   ],
+   "text": "1 комфорт, использование чаще раза в цикл вызывает привыкание."
+  },
+  {
+   "id": "kashit_elixid",
+   "name": "Эликцид",
+   "module": "ranniag",
+   "organisation": "kashit",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 30,
+   "quantity": 1,
+   "consumable": true,
+   "requirements": "Декаданс 2",
+   "on_use": [
+    {
+     "resource": "comfort",
+     "amount": 0,
+     "dice": "1d4"
+    }
+   ],
+   "text": "D4 комфорта. Может вызвать привыкание."
+  },
+  {
+   "id": "kashit_tear",
+   "name": "Слеза Верданте",
+   "module": "ranniag",
+   "organisation": "kashit",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 80,
+   "quantity": 1,
+   "consumable": true,
+   "requirements": "Декаданс 4",
+   "on_use": [
+    {
+     "resource": "comfort",
+     "amount": 0,
+     "dice": "1d12"
+    }
+   ],
+   "text": "D12 комфорта. Бросок 11+ лечит не постоянную травму или болезнь. Вызывает привыкание."
+  },
+  {
+   "id": "maleficus_sign",
+   "name": "Символ Малефикус",
+   "module": "ranniag",
+   "organisation": "maleficus",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 20,
+   "quantity": 1,
+   "requirements": "ЮМД 1 р.",
+   "slot": "worship_item",
+   "text": "Огненный урон +1 (на атаках, которые наносят огненный урон). Редкость: 80% — ИЛВЛ 0, 20% — ИЛВЛ 1."
+  },
+  {
+   "id": "maleficus_seal",
+   "name": "Печать Истины",
+   "module": "ranniag",
+   "organisation": "maleficus",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 15,
+   "quantity": 1,
+   "requirements": "Поиск / Восприятие +6",
+   "slot": "worship_item",
+   "effects_off": [
+    {
+     "target": "initiative",
+     "value": 3
+    }
+   ],
+   "text": "Инициатива +3. Редкость: 100%."
+  },
+  {
+   "id": "maleficus_thread",
+   "name": "Белая нить",
+   "module": "ranniag",
+   "organisation": "maleficus",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 30,
+   "quantity": 1,
+   "requirements": "Сноровка +5",
+   "slot": "worship_item",
+   "rerolls": [
+    {
+     "id": "thread",
+     "name": "Белая нить: переброс спасброска",
+     "charges": 1,
+     "recharge": "manual"
+    }
+   ],
+   "text": "Переброс спасброска 1 раз за цикл (цикл отмечается вручную). Редкость: 100%."
+  },
+  {
+   "id": "maleficus_blessing",
+   "name": "Благословение Верданте",
+   "module": "ranniag",
+   "organisation": "maleficus",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 3,
+   "quantity": 1,
+   "consumable": true,
+   "base_buff": true,
+   "base_slot_cost": 1,
+   "text": "После получения следующего урона восстанавливает 6 хитов лечением на следующий ход. Редкость: 100%.",
+   "on_use_status": "verdante_blessing"
+  },
+  {
+   "id": "maleficus_holy_water",
+   "name": "Святая вода",
+   "module": "ranniag",
+   "organisation": "maleficus",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 1.5,
+   "quantity": 1,
+   "weight_l": 2,
+   "consumable": true,
+   "text": "Наносит d6 урона нежити или восстанавливает 1 хит союзнику. Редкость: 50% / 50%."
+  },
+  {
+   "id": "maleficus_talisman",
+   "name": "Запечатывающий талисман",
+   "module": "ranniag",
+   "organisation": "maleficus",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 6,
+   "quantity": 1,
+   "weight_l": 1,
+   "consumable": true,
+   "text": "Наносит 2d6 чистого урона призванному существу при атаке касанием. Редкость: 100%."
+  },
+  {
+   "id": "maleficus_capsule",
+   "name": "Инкапсулированное благословение",
+   "module": "ranniag",
+   "organisation": "maleficus",
+   "sample": false,
+   "kind": "misc",
+   "price_sp": 30,
+   "quantity": 1,
+   "base_slot_cost": 2,
+   "consumable": true,
+   "text": "Делает всплеск, который лечит 2d6 всем существам в радиусе 30 футов. Редкость: 70% — ИЛВЛ 0, 30% — ИЛВЛ 2."
+  }
+ ]
+}

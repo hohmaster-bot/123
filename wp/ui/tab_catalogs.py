@@ -148,6 +148,8 @@ class CatalogsPage(CatalogList, Page):
             return tr(key) if tr(key) != key else ui_data.module_name(v)
         if field == "race":
             return ui_data.race_labels(s).get(v, v)
+        if field == "organisation":
+            return str((ui_data.catalog_entry(s, "organizations", v) or {}).get("name") or v)
         if field == "class":
             e = ui_data.catalog_entry(s, "classes", v)
             return str(e.get("name") or v) if e else v

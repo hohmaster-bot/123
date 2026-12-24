@@ -49,18 +49,18 @@ def user_file(tag, kind, label, entries):
 
 EMPTY = os.path.join(TMP, "empty")
 
-S.case("sources", "decision 3: the source list is built from the files: core, classic (package 53), godbound, ranniag (no user file yet)",
-       ["core", "classic", "psionics", "godbound", "ranniag"])(lambda: [lb.id for lb in cix.index(layers(EMPTY))["sources"]])
+S.case("sources", "decision 3 (package 85: the statuses of the shops name Ranniag before godbound appears): the source list is built from the files: core, classic (package 53), godbound, ranniag (no user file yet)",
+       ["core", "classic", "psionics", "ranniag", "godbound"])(lambda: [lb.id for lb in cix.index(layers(EMPTY))["sources"]])
 S.case("labels-names", "decision 2: the shipped labels carry their names (ru) and the English name",
        [("core", "\u0411\u0430\u0437\u043e\u0432\u044b\u0435", "Core"), ("classic", "Pathfinder 1e (OGL)", "Pathfinder 1e (OGL)"),
-        ("psionics", "Psionics (SRD 3.5, OGL)", "Psionics (SRD 3.5, OGL)"), ("godbound", "Godbound", "Godbound"),
-        ("ranniag", "\u0420\u0430\u043d\u043d\u0438\u0430\u0433", "Ranniag")])(
+        ("psionics", "Psionics (SRD 3.5, OGL)", "Psionics (SRD 3.5, OGL)"), ("ranniag", "\u0420\u0430\u043d\u043d\u0438\u0430\u0433", "Ranniag"),
+        ("godbound", "Godbound", "Godbound")])(
     lambda: [(lb.id, lb.name, lb.name_i18n["en"]) for lb in cix.index(layers(EMPTY))["sources"]])
-S.case("all", "decision 3: All + All = every entry (290 + 3 classes + 134 class abilities + 42 class packs + 3 mechanics + 3 summon templates + 10 tower base buffs = 485 by hand, packages 45-49; package 52: + 1 qualification sample = 486; package 53: + 2905 classic spells = 3391; package 54: + 9 classic metamagic feats = 3400; package 55: - 1 qualification sample + 23 core purchase trainings + 1 feat Gramotnost' = 3423; package 56: + 1 core rage example + 9 classic statuses = 3433; package 57: + 287 psionic powers (module psionics) + 5 OGL conditions + 2 hand-made spell statuses + 33 tool statuses = 3760; package 74: + 18 PF1e conditions = 3779; package 84: + 5 organisations = 3784); All + packs (12 races + "
-       "4 class levels + 26 class options + 12 professionalism packs, package 49) = 54", (3784, 3784, 54))(
+S.case("all", "decision 3: All + All = every entry (290 + 3 classes + 134 class abilities + 42 class packs + 3 mechanics + 3 summon templates + 10 tower base buffs = 485 by hand, packages 45-49; package 52: + 1 qualification sample = 486; package 53: + 2905 classic spells = 3391; package 54: + 9 classic metamagic feats = 3400; package 55: - 1 qualification sample + 23 core purchase trainings + 1 feat Gramotnost' = 3423; package 56: + 1 core rage example + 9 classic statuses = 3433; package 57: + 287 psionic powers (module psionics) + 5 OGL conditions + 2 hand-made spell statuses + 33 tool statuses = 3760; package 74: + 18 PF1e conditions = 3779; package 84: + 5 organisations = 3784; package 85: + 22 weapons + 13 armors + 58 things + 3 weapon groups + 6 statuses + 1 organisation = 3887); All + packs (12 races + "
+       "4 class levels + 26 class options + 12 professionalism packs, package 49) = 54", (3887, 3887, 54))(
     lambda: (count(EMPTY), cix.index(layers(EMPTY))["total"], count(EMPTY, kind="packs")))
 S.case("ranniag-races", "decision 3: Ranniag + packs (races) = 9, Godbound + packs = 3, Ranniag + trainings = 1, Ranniag + All "
-       "= 9 + 1 + 109 = 124, core + feats = 5 + Gramotnost' (package 55) = 6, core + packs = 4 + 26 + 12 = 42 (the class levels, options, professionalism, packages 45, 46, 49)", (9, 3, 1, 124, 6, 42))(
+       "= 9 + 1 + 109 = 124, + the 103 of package 85 = 227, core + feats = 5 + Gramotnost' (package 55) = 6, core + packs = 4 + 26 + 12 = 42 (the class levels, options, professionalism, packages 45, 46, 49)", (9, 3, 1, 227, 6, 42))(
     lambda: (count(EMPTY, "ranniag", "packs"), count(EMPTY, "godbound", "packs"), count(EMPTY, "ranniag", "trainings"),
              count(EMPTY, "ranniag"), count(EMPTY, "core", "feats"), count(EMPTY, "core", "packs")))
 S.case("inherit", "decision 2: entries inherit the label of their file (Mordon -> ranniag, Toughness -> core)",
@@ -79,8 +79,8 @@ def _new_label():
 
 # a temp user file with a new label: the label appears last; homebrew + items = 1; All + items = 13 + 1 = 14 (package 49: + the 10 tower base buffs); 485 + 1 = 486 (package 52: + the qualification sample = 487; package 53: + 2905 classic spells = 3392)
 # (package 45, Q330: the sample Strong left the items catalog)
-S.case("user-label", "decision 2: a user file with a new label -> it appears; its entry has it (1); All + items 14; 3401 (package 54: + 9 metamagic feats); package 55: 3423 + 1 = 3424; package 56: + 10 statuses = 3434; package 57: + 287 psionic powers (module psionics) + 5 OGL conditions + 2 hand-made spell statuses + 33 tool statuses = 3761; package 74: + 18 PF1e conditions = 3779",
-       (["core", "classic", "psionics", "godbound", "ranniag", "homebrew"], 1, 14, 3785))(_new_label)
+S.case("user-label", "decision 2: a user file with a new label -> it appears; its entry has it (1); All + items 14; 3401 (package 54: + 9 metamagic feats); package 55: 3423 + 1 = 3424; package 56: + 10 statuses = 3434; package 57: + 287 psionic powers (module psionics) + 5 OGL conditions + 2 hand-made spell statuses + 33 tool statuses = 3761; package 74: + 18 PF1e conditions = 3779; package 85: items 13 + 58 + 1 = 72, all 3887 + 1",
+       (["core", "classic", "psionics", "ranniag", "godbound", "homebrew"], 1, 72, 3888))(_new_label)
 S.case("race-abilities", "decisions 3, 4: Ranniag + race abilities = 65 + 44 = 109, Godbound + race abilities = 12 + 15 = 27 "
        "(by hand, package 40)", (109, 27))(lambda: (count(EMPTY, "ranniag", "race_abilities"), count(EMPTY, "godbound", "race_abilities")))
 
@@ -107,7 +107,7 @@ def _override():
 
 # the override lives in the user file (label "user") but keeps the label of its shipped file
 S.case("override", "an edited shipped entry (override in the user file) keeps the label of its shipped file; the "
-       "user file adds its label user", ("core", "override", ["core", "classic", "psionics", "godbound", "ranniag", "user"]))(_override)
+       "user file adds its label user", ("core", "override", ["core", "classic", "psionics", "ranniag", "godbound", "user"]))(_override)
 
 
 def _create():
@@ -135,7 +135,7 @@ def _view():
     return len(v["rows"]), len(s.view("catalogs")["rows"]), v["kinds"] == schema.KINDS
 
 
-S.case("view", "the view catalogs takes the two filters (Ranniag + packs 9; All 3400, packages 45-49 + the package 52 qualification sample + the package 53 classic spells + the package 54 metamagic feats; package 55: 3423; package 56: + 10 statuses = 3433; package 57: + 327 = 3760; package 74: + 18 PF1e conditions = 3779; package 84: + 5 = 3784)", (9, 3784, True))(_view)
+S.case("view", "the view catalogs takes the two filters (Ranniag + packs 9; All 3400, packages 45-49 + the package 52 qualification sample + the package 53 classic spells + the package 54 metamagic feats; package 55: 3423; package 56: + 10 statuses = 3433; package 57: + 327 = 3760; package 74: + 18 PF1e conditions = 3779; package 84: + 5 = 3784; package 85: + 103 = 3887)", (9, 3887, True))(_view)
 S.case("save-label", "a user file keeps its label on save (to_data writes the source field)", "homebrew")(
     lambda: cs.loads(cs.dumps(cs.load(os.path.join(user_file("keep", "items", {"id": "homebrew"}, []),
                                                    "items.json")))).source["id"])
