@@ -70,9 +70,9 @@ def shot(widget, name):
     return path
 
 
-@S.case("full", "quiet before the fight; in it round 3, pain 4 (danger), morale -2 (bad), OT 5 (warning), all large",
+@S.case("full", "quiet before the fight; in it round 3, pain 4 (danger), morale bonus -1 (bad), OT 5 (warning), all large",
         ((False, ("4", "value_danger"), ("5", "value_warn")),
-         (("3", "big"), ("4", "big_danger"), ("-2", "big_bad"), ("5", "big_warn")), False))
+         (("3", "big"), ("4", "big_danger"), ("-1", "big_bad"), ("5", "big_warn")), False))
 def _():
     s, w = hero("full", 1920, 1080)
     cells = w.blocks["identity"].state.cells
@@ -108,7 +108,7 @@ def _():
 
 
 @S.case("lite", "Lite: round, pain, morale, OT on the combat page, large; the series buttons stand once",
-        (("3", "4", "-2", "5"), True, True, 4))
+        (("3", "4", "-1", "5"), True, True, 4))
 def _():
     s, w = hero("lite", 1366, 768)
     fight(s, w)

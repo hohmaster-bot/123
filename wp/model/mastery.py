@@ -6,9 +6,8 @@ A node = WeaponEntry. A way of a weapon = one of its groups, or its named node w
 from wp.core import weapons as wpn
 from wp.model import group_sources as gs
 from wp.model import items as itm
-from wp.model.character import WeaponEntry
+from wp.model.character import NAMED, WeaponEntry
 
-NAMED = "named:"
 UNARMED_NODE = "unarmed_combat"        # the branch of the fist (wp/catalog/weapons_catalog.py)
 
 
@@ -28,9 +27,69 @@ def node(ch, wid):
     return next((e for e in ch.weapons if e.weapon.name == wid), None)
 
 
-def level(ch, wid):
-    """The effective level of a node, 0 when it is not on the sheet."""
+def own_level(ch, wid):
+    """The level a node has by itself (with the basics of its parents), 0 when it is not on the sheet."""
     return wpn.level(ch.weapon_catalog(), wid) if node(ch, wid) is not None else 0
+
+
+def level(ch, wid):
+    """The effective level of a node. Package 85: a weapon trained by name has the larger of its own level and the level
+    of the group it continues (the prices of training are counted on its own: wp/core/weapons.py)."""
+    got = own_level(ch, wid)
+    base = continued_of(ch, wid) if node(ch, wid) is not None else ""
+    return max(got, own_level(ch, base)) if base else got
+
+
+def continued(ch, it):
+    """The group a weapon with its own name continues (RULES/weapons.md): the one chosen at the thing, else a style
+    before a plain group, then the highest level; a tie = the first one. "" = none."""
+    if it is None or not it.groups:
+        return ""
+    if it.continues in it.groups:
+        return it.continues
+
+    def rank(gid):
+        n = node(ch, gid)
+        return (n is not None and not n.weapon.basic, n is not None and n.style, own_level(ch, gid))
+    return max(it.groups, key=rank)
+
+
+def continued_of(ch, wid):
+    """continued() of a named node, "" for every other node and when the group is not on the sheet."""
+    base = continued(ch, item_of(ch, wid)) if is_named(wid) else ""
+    return base if base and node(ch, base) is not None else ""
+
+
+def taken_picks(ch, wid, own=None):
+    """The picks a named weapon takes from the group it continues: one per slot its own picks leave empty, up to its
+    level, never one that breaks the rules of repeating beside them. own = the own picks to count beside."""
+    base, n = continued_of(ch, wid), node(ch, wid)
+    if not base or n is None:
+        return ()
+    have = list(n.picks if own is None else own)
+    top, out = level(ch, wid), []
+    for p in sorted(node(ch, base).picks, key=lambda q: q.slot):
+        used = {q.slot for q in have}
+        if p.slot in used or p.slot > top or not wpn.repeats_ok(have + [p]):
+            continue
+        if wpn.slot_tier(p.slot) != wpn.SPEC and not all(s in used for s in wpn.SPEC_SLOTS):
+            continue
+        have.append(p)
+        out.append(p)
+    return tuple(out)
+
+
+def picks_of(ch, wid):
+    """THE picks of a node as they count now: ((pick, from), ...); from = "" its own, else the group it came from."""
+    n = node(ch, wid)
+    if n is None:
+        return ()
+    if not is_named(wid):
+        return tuple((p, "") for p in n.picks)
+    base, top = continued_of(ch, wid), level(ch, wid)
+    out = [(p, "") for p in n.picks if p.slot <= top]     # a slot the level lost (the style taken off) does not count
+    out += [(p, base) for p in taken_picks(ch, wid)]
+    return tuple(sorted(out, key=lambda x: x[0].slot))
 
 
 def level_with(ch, it, gid):
@@ -43,7 +102,7 @@ def level_with(ch, it, gid):
     if it is not None:
         wids += [g for g in it.groups if g != gid and g in catalog and gid in wpn.ancestors(catalog, g)]
         wids.append(named_id(it.iid))
-    return max(level(ch, w) for w in wids)
+    return max(own_level(ch, w) for w in wids)           # own: a named weapon lends no level to another group
 
 
 def level_in_use(ch, gid, kinds=()):
@@ -77,9 +136,16 @@ def ways(ch, it):
 
 
 def auto_way(ch, it):
-    """The way with the highest level, a tie = the first one (assumption of the architect, combat.md)."""
+    """The way with the highest level, a tie = the first one (assumption of the architect, combat.md). Package 85: the
+    weapon by its name wins over the group it continues (it has everything that group has, and its own)."""
     out = ways(ch, it)
-    return max(out, key=lambda w: level(ch, w)) if out else ""
+    if not out:
+        return ""
+    best = max(out, key=lambda w: level(ch, w))
+    named = named_id(it.iid)
+    if named in out and best == continued(ch, it) and level(ch, named) >= level(ch, best):
+        return named
+    return best
 
 
 def stored_title(ch, wid):
@@ -113,17 +179,23 @@ def free_slots(ch, wid):
     n = node(ch, wid)
     if n is None:
         return ()
-    used = {p.slot for p in n.picks}
+    used = {p.slot for p, _from in picks_of(ch, wid)}
     return tuple(s for s in slots(level(ch, wid)) if s not in used)
 
 
-def allowed_bonuses(weapon_level, picks, slot):
+def with_taken(ch, wid, own):
+    """The own picks together with what would be taken beside them (what validate_picks looks at)."""
+    return list(own) + list(taken_picks(ch, wid, own))
+
+
+def allowed_bonuses(ch, wid, slot):
     """The bonus ids that may stand in the slot beside the other picks."""
-    others = [p for p in picks if p.slot != slot]
+    n, top = node(ch, wid), level(ch, wid)
+    others = [p for p in n.picks if p.slot != slot and (not is_named(wid) or p.slot <= top)]
     out = []
     for bonus in wpn.BONUS_TIER:
         try:
-            wpn.validate_picks(weapon_level, others + [wpn.Pick(slot, bonus)])
+            wpn.validate_picks(top, with_taken(ch, wid, others + [wpn.Pick(slot, bonus)]))
         except wpn.PickError:
             continue
         out.append(bonus)

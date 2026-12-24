@@ -79,12 +79,13 @@ def _set_node(ch, node):
     return replace(ch, weapons=tuple(node if e.weapon.name == node.weapon.name else e for e in ch.weapons))
 
 
-def _kept(picks, level):
-    """The picks that still stand at this level (the lowest slots first, each checked by the rule)."""
-    out = []
-    for p in sorted(picks, key=lambda q: q.slot):
+def _kept(ch, wid):
+    """The picks of a node that still stand at its level (the lowest slots first, each checked by the rule; a named
+    weapon beside what it takes from its group)."""
+    level, out = mst.level(ch, wid), []
+    for p in sorted(mst.node(ch, wid).picks, key=lambda q: q.slot):
         try:
-            wpn.validate_picks(level, out + [p])
+            wpn.validate_picks(level, mst.with_taken(ch, wid, out + [p]))
         except wpn.PickError:
             continue
         out.append(p)
@@ -103,7 +104,7 @@ def set_mastery(ch, wid="", grades=None, basics=None, entry=None, parents=()):
     new = _set_node(ch2, replace(n, weapon=replace(n.weapon, grades=g, basics=b)))
     level = mst.level(new, wid)
     for e in new.weapons:                    # basics of a parent move the level of its children too
-        new = _set_node(new, replace(mst.node(new, e.weapon.name), picks=_kept(e.picks, mst.level(new, e.weapon.name))))
+        new = _set_node(new, replace(mst.node(new, e.weapon.name), picks=_kept(new, e.weapon.name)))
     return commit(new, "set_mastery", "%s set to level %d" % (wid, level), {"name": mst.stored_title(new, wid)})
 
 
@@ -176,12 +177,22 @@ def set_mastery_pick(ch, wid="", slot=0, bonus=""):
     elif old is None:
         raise CommandError("slot %d is empty" % slot, "pick_empty", values=(slot,))
     try:
-        wpn.validate_picks(mst.level(ch, wid), others)
+        wpn.validate_picks(mst.level(ch, wid), mst.with_taken(ch, wid, others) if bonus else others)
     except wpn.PickError as e:
         raise CommandError(str(e), e.reason, values=e.values)
     new = _set_node(ch, replace(n, picks=tuple(sorted(others, key=lambda p: p.slot))))
     return commit(new, "set_mastery_pick", "%s slot %d: %s" % (wid, slot, bonus or "-"),
                   {"name": mst.stored_title(ch, wid), "bonus": bonus})
+
+
+@command
+def set_weapon_continues(ch, iid="", group=AUTO):
+    """Package 85: which group a weapon trained by name continues; "" = automatic."""
+    it = ch.item(iid)
+    if group and group not in it.groups:
+        raise CommandError("%s is not of that group" % it.name, "not_way", values=(it.name,))
+    new = replace(ch, items=tuple(replace(x, continues=group) if x.iid == iid else x for x in ch.items))
+    return commit(new, "set_weapon_continues", "%s continues %s" % (iid, group or "automatic"), {"name": it.name})
 
 
 def _plain_record(r, it):

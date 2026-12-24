@@ -246,6 +246,7 @@ ITEMS, BRAND = "items", "brand"
 REQUIRED_LEVEL = "required_level"
 USE_FORMS = ("items", "items_own", "items_use")
 USE_WAY = "use_way"
+CONTINUES = "continues"
 TYPED_ONLY = ("bab", "fort", "ref", "will")    # the class card: BAB / saves only for a class with typed numbers
 
 
@@ -461,7 +462,7 @@ def plan(session, form, raws, oid="", path=""):
         return [("catalog:" + kind, ("catalog_edit_entry", dict(changed, eid=oid)))] if changed else []
     if not changed:
         return []
-    changed.pop(USE_WAY, None)             # not a field of Item: its own command
+    changed.pop(USE_WAY, None), changed.pop(CONTINUES, None)     # not written by edit_entry: their own commands
     from wp.app import org_data
     brand = org_data.brand_commands(session, form, oid, changed)     # package 84: the organisation of a thing
     rec = record(session, collection_of(form), oid)
@@ -474,6 +475,8 @@ def plan(session, form, raws, oid="", path=""):
     if collection_of(form) == ITEMS:       # package 78: a status chosen from the catalog comes to the sheet
         from wp.app import sharing
         out = sharing.status_commands(session, changed) + out
+    if CONTINUES in values and values[CONTINUES] != before.get(CONTINUES):
+        out.append(("set_weapon_continues", {"iid": oid, "group": values[CONTINUES] or ""}))
     if USE_WAY in values and values[USE_WAY] != before.get(USE_WAY):
         out.append(("set_weapon_use", {"iid": oid, "way": values[USE_WAY] or ""}))
     return out + brand

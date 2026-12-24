@@ -187,6 +187,17 @@ def validate_picks(weapon_level, picks):
     return True
 
 
+def repeats_ok(picks):
+    """True: no bonus is picked more often than its slots allow (the repeat rule of validate_picks alone)."""
+    counts = {}
+    for p in sorted(picks, key=lambda q: q.slot):
+        counts[p.bonus] = counts.get(p.bonus, 0) + 1
+        tier = BONUS_TIER.get(p.bonus)              # an unknown bonus is refused by validate_picks, not here
+        if tier is not None and not _repeat_ok(tier, counts[p.bonus], p.slot):
+            return False
+    return True
+
+
 def count(picks, bonus):
     return sum(1 for p in picks if p.bonus == bonus)
 

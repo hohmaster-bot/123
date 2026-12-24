@@ -14,7 +14,7 @@ from wp.rules_data import rules as rd
 CHANGED_TOPICS = (ALL,)                 # a rebuild: every block reads again
 # a command that replaces an earlier choice about the same thing: {command: the params that name the thing}
 REPLACES = {"set_mastery_pick": ("wid", "slot"), "set_ability_choice": ("fid",), "set_held_by": ("oid",),
-            "set_weapon_use": ("wid",), "set_item_org": ("iid",)}
+            "set_weapon_use": ("wid",), "set_weapon_continues": ("iid",), "set_item_org": ("iid",)}
 PLACING = ("equip_item", "unequip_item", "equip_hands", "unequip_hands", "move_item", "move_hand_item")
 THING_COMMANDS = ("catalog_buy", "catalog_add", "add_own_item")
 ITEM_KINDS = ("weapons", "armor_shields", "items")

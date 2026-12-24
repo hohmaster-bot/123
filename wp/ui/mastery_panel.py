@@ -51,6 +51,7 @@ class MasteryPanel(QWidget):
                 it.setFlags(it.flags() & ~Qt.ItemIsEditable)
                 self.table.setItem(i, c, it)
             self.table.item(i, 0).setIcon(ui_icons.icon(ic.weapon(session, "", (wid,)), toks, side))   # package 79b D
+            self.table.item(i, 0).setToolTip("\n".join(md.taken_texts(session, wid).values()))
             short = 0 if price is None else price - session.character.training
             if short > 0:                                  # package 79b: not enough training = the warning colour
                 cell = self.table.item(i, COLS.index("price"))
@@ -127,9 +128,10 @@ class BonusDialog(_Base):
         self.combos = {}
         tr, lang = self.tr_, self.win.lang()
         editor = bool(self.session.editor_mode)
+        taken = md.taken_texts(self.session, self.wid)
         for slot, chosen, allowed in md.pick_rows(self.session, self.wid):
             box = QComboBox()
-            box.addItem(tr("mastery.none"), "")
+            box.addItem(taken.get(slot, tr("mastery.none")), "")      # package 85: an empty slot shows what it takes
             for bonus in allowed:
                 box.addItem(md.bonus_text(bonus, lang), bonus)
                 note = md.bonus_note(bonus, lang)

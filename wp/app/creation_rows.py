@@ -156,6 +156,7 @@ def _weapons(tr, s):
         params = mastery_data.node_params(s, wid)
         node = next((e for e in ch.weapons if e.weapon.name == wid), None)
         picks = [mastery_pick_text(tr, p) for p in (node.picks if node else ())]
+        picks += list(mastery_data.taken_texts(s, wid).values())     # package 85: "... from the style X"
         out.append(Row(name, state=tr("creation.weapon_level", level=level, name=text), detail=", ".join(picks),
                        price=_price(s, "buy_weapon_grade", params), plus=("buy_weapon_grade", params),
                        minus=_last_key(s, "buy_weapon_grade", wid=wid) or _last_key(s, "buy_combat_basics", wid=wid),

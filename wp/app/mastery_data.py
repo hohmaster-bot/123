@@ -151,8 +151,20 @@ def pick_rows(session, wid):
     if n is None:
         return ()
     level = mst.level(ch, wid)
-    chosen = {p.slot: p.bonus for p in n.picks}
-    return tuple((s, chosen.get(s, ""), mst.allowed_bonuses(level, n.picks, s)) for s in mst.slots(level))
+    chosen = {p.slot: p.bonus for p, base in mst.picks_of(ch, wid) if not base}
+    return tuple((s, chosen.get(s, ""), mst.allowed_bonuses(ch, wid, s)) for s in mst.slots(level))
+
+
+def taken_texts(session, wid):
+    """{slot: "attack +1 - from the style X"} of the picks a named weapon takes from the group it continues."""
+    ch, lang = session.character, lang_of(session)
+    out = {}
+    for p, base in mst.picks_of(ch, wid):
+        if base:
+            n = mst.node(ch, base)
+            key = "mastery.from_style" if n is not None and n.style else "mastery.from_group"
+            out[p.slot] = i18n.t(key, lang, bonus=bonus_text(p.bonus, lang), name=group_name(session, base, lang))
+    return out
 
 
 def node_state(session, wid):
@@ -176,6 +188,29 @@ def use_state(session, iid):
         return None
     record = rec.main_record(ch, iid)
     return (record.group if record is not None and record.group in ways else ""), ways
+
+
+CONTINUES_FIELD = "continues"          # the form field "continues" (command set_weapon_continues)
+
+
+def continues_state(session, iid):
+    """(the group kept at the thing or "", the groups) of a weapon trained by name with two or more groups, else None."""
+    ch = session.character
+    it = next((x for x in ch.items if x.iid == iid), None) if ch is not None else None
+    if it is None or len(it.groups) <= 1 or mst.node(ch, mst.named_id(iid)) is None:
+        return None
+    return (it.continues if it.continues in it.groups else ""), tuple(it.groups)
+
+
+def continues_texts(session, iid):
+    state = continues_state(session, iid)
+    if state is None:
+        return {}
+    lang = lang_of(session)
+    out = {"": i18n.t("mastery.continues_auto", lang,
+                      name=group_name(session, mst.continued(session.character, session.character.item(iid)), lang))}
+    out.update({g: group_name(session, g, lang) for g in state[1]})
+    return out
 
 
 def use_texts(session, iid):

@@ -139,8 +139,8 @@ def _():
             len([t for t in texts("header", got) if t in line]))
 
 
-@S.case("final-morale", "package 66 A2: the morale element shows the FINAL scale (typed 1 + the effect \"count morale 2 "
-        "higher\" = 3); pain stands right before it", ["%s 0" % tr("number.pain"), "%s +3" % tr("number.morale")])
+@S.case("final-morale", "package 85: the morale element shows the bonus of the FINAL scale (typed 1 + the effect \"count morale 2 "
+        "higher\" = 3, bonus 3 / 2 = +1); pain stands right before it", ["%s 0" % tr("number.pain"), "%s +1" % tr("number.morale")])
 def _():
     ch = dispatch(CHARS["warrior"], "start_combat").state
     ch = dispatch(ch, "set_morale", value=1).state

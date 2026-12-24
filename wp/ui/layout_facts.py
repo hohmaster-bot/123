@@ -78,13 +78,13 @@ def _ac(defense):
 
 
 def _numbers(session, res, sheet, items):
-    """The texts of the Parameters block and of the state line by their number id (morale = the final scale: the typed
-    one and the effects on it)."""
+    """The texts of the Parameters block and of the state line by their number id (morale = the bonus the scale
+    gives to the rolls, package 85)."""
     out = {"number." + n: pl.number_of(sheet, items, n)[0] for n in PARAMS}
     load = items["load"]
     out["number.load"] = "%s / %s" % (load["carried_l"], load["heavy_max_l"])
     combat = session.view("combat")
-    for nid, v in (("ot", res["ot"]), ("pain", res["pain"]), ("morale", combat["morale"]["scale"]),
+    for nid, v in (("ot", res["ot"]), ("pain", res["pain"]), ("morale", combat["morale"]["bonus"]),
                    ("speed", sheet["speed"])):
         out["number." + nid] = ("%+d" if nid == "morale" and v else "%d") % int(v)
     return out

@@ -76,6 +76,21 @@ way (nothing in the file is lost). A group changed in the catalog reaches the ch
 that was closed is refreshed on opening from the player's OWN catalog (one journal line). A technique removed from the
 group goes without an error and comes back when it is back; a changed name is seen everywhere.
 
+## A weapon with its own name continues its style [OWNER 2026-12-24, package 85]
+Owner words: a personal weapon is of the same style or its direct continuation, and gets all its bonuses.
+- The parents of a named node are ALWAYS the groups the thing has now (computed on read, Character.weapon_catalog); the
+  stored ones count only when the thing is gone.
+- The group it continues: the field of the thing «Продолжает» ("" = automatic: a style before a plain group, then the
+  highest level). Shown in the item form beside «Использовать как», for a weapon trained by name with two or more groups.
+- Its level = the larger of its own and the level of the continued group. Training prices are counted as before.
+- Picks: slot by slot, its own first; an empty slot takes the pick of the continued group. Never both in one slot; a
+  taken pick that breaks the rules of repeating is left out (mastery.picks_of, the one place). The sheet says «от стиля X».
+- The continued level opens nothing of ANOTHER group of the thing (techniques count the named weapon's own level there).
+  Automatic way: at an equal level the weapon by its name wins over the group it continues.
+- Tests: style 6 with picks in 5 and 6, knife by name 0 -> level 6 and both picks; knife 7 with its own pick in 5 -> own
+  in 5, the style's in 6, 7 free; the style written later; the style taken off; two groups; a status «×3» of the style
+  goes down by an ordinary attack. A character without a named weapon: nothing changes.
+
 ## Weapon card details [OWNER]
 - Shield as a weapon [OWNER, package 5]: a shield can be used as a weapon, improvised (group "Contact") or as a
   separate weapon with its own rules (then the card lists its groups). A shield in a hand has BOTH its shield bonus to

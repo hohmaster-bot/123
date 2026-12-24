@@ -161,9 +161,9 @@ def _morale():
 
 
 S.case("morale", "owner: morale = the FINAL number, a click changes it: in combat the scale 7 and a "
-       "banner +1 = +8, the hover names the bonus to the rolls (8 / 2 = 4, defense.md), the right button the "
+       "banner +1 = 8, the line shows the bonus to the rolls 8 / 2 = +4 (package 85), the right button the "
        "sources; out of combat the scale is not used: the click shows the sources",
-       (("morale", 0), 7, "\u041c\u043e\u0440\u0430\u043b\u044c +8", (False, True, 4), "morale"))(_morale)
+       (("morale", 0), 7, "\u041c\u043e\u0440\u0430\u043b\u044c +4", (False, True, 4), "morale"))(_morale)
 
 
 def _speed():

@@ -56,6 +56,8 @@
 - bonus = trunc(scale / 2): -10 -> -5, +10 -> +5, +/-1 per 2 steps.
 - Only while combat is active. One button start/end combat (text switches). Inactive -> morale ignored.
 - End of combat resets the morale scale to 0 [OWNER].
+- [OWNER 2026-12-24, package 85] One word, one number: the state line (full and Lite) shows the BONUS / penalty that works on
+  the rolls (as the pressure line does), coloured by its sign; the hover names both the bonus and the scale.
 - At <= -5 show "We are losing!", at >= +5 "We are winning!". Nice-to-have: record max/min morale of the fight.
 - Examples: scale 3 -> +1; scale -4 -> -2; scale 1 -> 0.
 

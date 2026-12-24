@@ -4,7 +4,7 @@ computed on read in derived_view.py. Every entity has a stable id (D7).
 
 Changes go only through wp.commands (D5): they return a NEW Character.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Dict, Optional, Tuple
 
 from wp.core.damage import Pool
@@ -30,6 +30,8 @@ from wp.model.rule_set import Mechanics
 from wp.model.template import Template
 from wp.model.org_types import Organisation
 from wp.rules_data import rules as rd
+
+NAMED = "named:"                       # + item id: the node of a weapon trained by its own name (mastery.py)
 
 ABILITIES = ("str", "dex", "con", "int", "wis", "cha")
 DICT_FIELDS = ("abilities", "slots", "resources", "save_base", "save_stats", "char_settings", "save_override",
@@ -158,6 +160,7 @@ class Item:
     attack_stat: str = ""              # package 79b: the stat to hit of the weapon; "" = the rule of its kind
     damage_stat: Optional[str] = None  # package 79b: of its damage ("none" or a stat id) and the multiplier;
     damage_mult: Optional[float] = None   # None = the rule of the kind / by the grip
+    continues: str = ""                # package 85: the group a weapon trained by name continues; "" = automatic
 
 
 @dataclass(frozen=True)
@@ -466,5 +469,11 @@ class Character:
         raise KeyError("no item with id %r" % (iid,))
 
     def weapon_catalog(self):
-        """{stable id: core Weapon} for wp.core.weapons functions."""
-        return {e.weapon.name: e.weapon for e in self.weapons}
+        """{stable id: core Weapon} for wp.core.weapons functions. Package 85: the parents of a named weapon are the
+        groups the thing has NOW (computed here and nowhere else); the stored ones count when the thing is gone."""
+        out = {e.weapon.name: e.weapon for e in self.weapons}
+        for it in self.items:
+            wid = NAMED + it.iid
+            if wid in out and out[wid].parents != tuple(it.groups):
+                out[wid] = replace(out[wid], parents=tuple(it.groups))
+        return out

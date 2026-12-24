@@ -66,8 +66,8 @@ def _strip():
 
 
 S.case("b-state", "package 70 E: the header line: OT 1, pain 1 (with its sign), morale 0 also out of combat, weight 0 of 129 "
-       "(gear.md: Str 14: the maximum 129); the strip is not there; in combat with a manual morale row +3 -> +3",
-       (({"ot": "1", "pain": "Pain 1", "morale": "0", "load": "0 / 129"}, True), "+3"))(_strip)
+       "(gear.md: Str 14: the maximum 129); the strip is not there; in combat with a manual morale row +3 -> bonus +1",
+       (({"ot": "1", "pain": "Pain 1", "morale": "0", "load": "0 / 129"}, True), "+1"))(_strip)
 
 
 def _clicks():

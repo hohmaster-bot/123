@@ -63,7 +63,8 @@ def texts(tr, session):
     over = cat == pl.OVER
     weight = tr("state.load_of", have=have, max=most) + (": " + tr("state.overload") if over else "")
     return {"ot": (str(int(res["ot"])), ""), PAIN: (str(int(res["pain"])), ""),
-            MORALE: (pl.signed(session.view("sources", number=MORALE)["total"]), ""), LOAD: (weight, "overload" if over else "")}
+            MORALE: (pl.signed(session.view("combat")["morale"]["bonus"]), ""),     # package 85: what the rolls get
+            LOAD: (weight, "overload" if over else "")}
 
 
 def tip(tr, session, nid, text):
@@ -79,7 +80,8 @@ def tip(tr, session, nid, text):
             extra = (tr("pressure.tip.bonus", bonus="%+d" % m["bonus"], scale="%+d" % m["scale"], d=m["divisor"]),)
             click = tr("state.morale_click")
         else:
-            extra = (tr("state.morale_out"),)
+            extra = (tr("pressure.tip.bonus", bonus="%+d" % m["bonus"], scale="%+d" % m["scale"], d=m["divisor"]),
+                     tr("state.morale_out"))
     return nt.tip(tr, session, nid, text, extra, click=click)
 
 

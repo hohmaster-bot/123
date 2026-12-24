@@ -95,16 +95,5 @@ Confirmed in bulk by the owner 2026-12-06 (package 44, 176 entries): ARCH/questi
 ## Package 82 (the window of a new character: RULES/creation.md)
 
 ## Package 83 (special attacks, styles, spent actions, the standard maneuvers, the outer circle)
-- Q551 | 84 0.5: is the bare fist's level of a technique of a group also the level of «Безоружный бой» in the tree? | yes: the fist takes the larger of the two | open (package 84)
-- Q552 | 84 0.5: the lines of a style's levels look at the style's level only, or also at the level the weapon needs? | the style's level only | open (package 84)
-- Q553 | 84 0.8: a named weapon (learned by its name, not by the group) counts as «этой группы» for a status of N attacks? | no, only attacks with a weapon used in that group | open (package 84)
-- Q554 | 84 0.9: a copy the player deleted from his catalog while the character was closed: go back to the shipped group on opening? | no: the sheet keeps what it has; shipped groups are not refreshed by opening | open (package 84)
-- Q555 | 84 0.9: may Ctrl+Z bring back the old definition of a group after it was changed in the catalog? | no: the change from the catalog stands in every undo step (one journal line) | open (package 84)
-- Q556 | 84 0.10: the calm numbers of the narrow lower strip out of a fight (pain 0, OT 0): large too? | no: large only in a fight; above 0 coloured | open (package 84)
-- Q557 | 84 L example «damage 12 (balance -8, HP -4)»: resources.md says HP always lose the full damage (3 temp, 7 damage -> HP -4, balance -4). Which is right? | built by resources.md: HP -12, balance -8 | open (package 84)
-- Q558 | 84 L: is «Начать бой» itself a line of the combat log? | no: it begins the log; «Закончить бой» is a line | open (package 84)
-- Q559 | 84 A2: a thing at 0 HP that is still worn: does its brand count? | yes (only destroyed things and quantity / charges 0 do not count) | open (package 84)
-- Q560 | 84 A1: the brand line in the item CARD too (the text names the form)? | yes, the same list in both | open (package 84)
-- Q561 | 84 A4: a stamp 11 px on the doll picture: rhombus and square looked alike | 12 px at least, as the text allows | open (package 84)
-- Q562 | 84 A: in the creation window a press on a stamp of the strip does what? | nothing: there is no list of things to select in | open (package 84)
-- Q563 | 84 A: an effect «Шанс не терять ХП» of an item of another rule set (no wear there)? | not used: no wear, no roll | open (package 84)
+
+## Package 85 (small corrections, three styles of Ranniag, the sixth organisation, goods of the shops)

@@ -168,8 +168,9 @@ def _no_parry(ch, record):
 
 
 def group_picks(ch, gid):
-    n = node(ch, gid)
-    return n.picks if n is not None else ()
+    """The picks that count for a group: attack, damage, crit, parry, HP and hardness all read them here (package 85:
+    a weapon by its name also has what it takes from the group it continues, mastery.picks_of)."""
+    return tuple(p for p, _from in mst.picks_of(ch, gid))
 
 
 def main_record(ch, iid):
@@ -218,12 +219,17 @@ def passive_groups(ch):
 
 def passive_bonuses(ch, key):
     """Passive group bonuses as FLAT bonuses (stacked by bonuses.py: flat adds)."""
-    out = []
+    out, seen = [], set()
     no_parry = {r.group for r in primary(ch) if _no_parry(ch, r)}
     for gid in passive_groups(ch):
         if key == "parry" and gid in no_parry and gid != UNARMED_COMBAT:
             continue            # a weapon that cannot parry gives no parry from its group (empty hand instead)
-        v = wpn.mastery_flat(group_picks(ch, gid)).get(key, 0)
+        picks = []
+        for p, base in mst.picks_of(ch, gid):    # a pick taken from a group that counts here too is one pick
+            if (base or gid, p.slot) not in seen:
+                seen.add((base or gid, p.slot))
+                picks.append(p)
+        v = wpn.mastery_flat(picks).get(key, 0)
         if v:
             out.append(bo.Bonus(v, bo.FLAT, bo.AC if key == "parry" else "passive", source=gid))
     return out

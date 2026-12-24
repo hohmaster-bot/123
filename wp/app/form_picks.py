@@ -36,6 +36,10 @@ def added(session, form, collection, rec, oid, fields):
         if state is not None:
             fields.append(forms.Field(mastery_data.USE_FIELD, forms.ENUM, state[0], ("",) + tuple(state[1]), None, None,
                                       True))
+        state = mastery_data.continues_state(session, oid)     # package 85: a weapon trained by name
+        if state is not None:
+            fields.append(forms.Field(mastery_data.CONTINUES_FIELD, forms.ENUM, state[0], ("",) + state[1], None, None,
+                                      True))
     return fields
 
 
