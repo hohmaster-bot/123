@@ -56,6 +56,7 @@ class StartStrip(QFrame):
         return b
 
     def _clear(self):
+        cp.drop_focus(self)
         for lay in (self.flow, self.notes):
             while lay.count():
                 item = lay.takeAt(0)

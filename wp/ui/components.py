@@ -81,6 +81,14 @@ def say(label, text, name=""):
     return state(label, name)
 
 
+def drop_focus(root):
+    """Before the buttons of `root` are built anew (package 85): a focused one that goes away hands the focus on, and
+    a scroll area scrolls to whoever takes it - the list of attacks jumped to its end after a press."""
+    f = QApplication.focusWidget()
+    if f is not None and root.isAncestorOf(f):
+        f.clearFocus()
+
+
 def danger_color(session, win):
     """The danger TEXT colour of the active theme (a rich-text tooltip has no style sheet)."""
     theme = win.theme() if win is not None else session.theme()

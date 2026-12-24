@@ -75,6 +75,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_twf(rid='', off='', on=True)` reasons: no_attack_record, off_hand_record_must, two_weapon_combination_needs, without_off_hand_record
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
@@ -176,6 +177,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
@@ -289,6 +291,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_pool(pid='', n=1)` reasons: cannot_spend_negative_amount, not_enough_need_have
@@ -435,6 +438,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_item_masterwork(iid='', value=True)`
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
+  - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
 
@@ -576,6 +580,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_trigger_handled(nid='', handled=True)`
   - `set_twf(rid='', off='', on=True)` reasons: no_attack_record, off_hand_record_must, two_weapon_combination_needs, without_off_hand_record
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
@@ -691,6 +696,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_temp_hp(value=0)` reasons: temp_hp_cannot_negative
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
@@ -883,6 +889,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_temp_hp(value=0)` reasons: temp_hp_cannot_negative
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
@@ -1036,6 +1043,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_status_duration(sid='', remaining=0)` reasons: status_has_no_tick
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
@@ -1266,6 +1274,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_value(resource='hp', value=0)` reasons: out_of_range
+  - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`

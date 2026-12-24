@@ -191,6 +191,7 @@ class CombatBlock(Block):
         """The squares in groups of CHUNK: the caption stays with the first ones, "Restore" with the last ones."""
         label.setParent(None)
         for g in self.groups[kind]:
+            cp.drop_focus(g)
             self.top.removeWidget(g)
             _clear(g.row)
             g.hide()

@@ -21,7 +21,7 @@ ENTRIES = [
          new="            if bid == \"strip\" or self.there(bid):",
          suites=A, rule="package 66 A2: the strip appears only when the header has no room (no empty strip)"),
     dict(id="p66-final-morale", file="wp/ui/layout_facts.py", old='("morale", combat["morale"]["bonus"])',
-         new='("morale", combat["morale_scale"])', suites=A, rule="package 66 A2: the FINAL morale (with the effects)"),
+         new='("morale", combat["morale"]["scale"])', suites=A, rule="package 66 A2 + 85 0.2: the bonus of the FINAL morale scale (with the effects)"),
     dict(id="p66-speed-cell", file=SPEC, old='"number.cmd", "number.speed", "number.fort"',
          new='"number.cmd", "number.load", "number.fort"', suites=A, rule="package 66 A3: the speed in place of the load"),
     dict(id="p66-comfort-group", file=SPEC, old='"rows": ["comfort", "training", "attention"]',

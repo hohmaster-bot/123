@@ -42,4 +42,6 @@ ENTRIES = [
     dict(id="p85-sr-adds", file="wp/model/defense_view.py",
          old="    return max([0, stg.value(ch, SR) - sum(alone)] + alone)", new="    return max(0, stg.value(ch, SR))",
          suites=GOODS, rule="B0: SR of a brand replaces a smaller one, never adds"),
+    dict(id="p85-press-scrolls", file="wp/ui/components.py", old="        f.clearFocus()", new="        pass",
+         suites=("ui/test_p85d.py",), rule="a press never scrolls the list of attacks away"),
 ]

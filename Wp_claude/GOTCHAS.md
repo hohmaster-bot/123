@@ -12,3 +12,5 @@ One line each. Remove a line when the cause is fixed and covered by a test.
   package 51). The class record caster wins over Character.caster (classes.caster).
 - A new Character menu action gets its enabling in menus.update_enabled (run after every command), not only in
   retranslate, or it stays grey until the language / editor mode changes.
+- Buttons that are built anew: call components.drop_focus(holder) before removing them, else the focus jumps to a
+  button further down and its scroll area follows (package 85: the list of attacks ran to its end after a press).

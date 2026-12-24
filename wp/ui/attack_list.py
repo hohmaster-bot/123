@@ -156,6 +156,7 @@ class AttackList(QWidget):
         self.rows, self.widgets = (), {}
 
     def _clear(self):
+        cp.drop_focus(self)
         while self.box.count():
             item = self.box.takeAt(0)
             lay = item.layout()
