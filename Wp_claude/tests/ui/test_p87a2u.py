@@ -140,5 +140,24 @@ def _():
             w.tr("does.throws") + ": " in lines, w.tr("does.text") + ": " in lines)
 
 
+@S.case("fold", "1920x1017 in combat: the reminders without room are one line with the arrow of a folded list, never a list of 0 px;"
+        " a press opens it and the secret can be pressed", (True, False, True, True))
+def _():
+    _s, w = hero("fold", "otst_simplify", "otst_sonic", "otst_contact", fight=False)
+    w.resize(1920, 1017)
+    w.character_changed()
+    kit.settle()
+    assert w.session.dispatch("start_combat").ok
+    w.character_changed()
+    kit.settle()
+    b = w.blocks["reminders"]
+    squeezed = b.height() < b.want_height(b.width())
+    before = b.area.isVisible() and b.area.height() < 24
+    b.head.click()
+    kit.settle()
+    row = next(iter(b.active_buttons.values()))
+    return squeezed, before, b.area.isVisible(), row.visibleRegion().boundingRect().height() >= 24
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

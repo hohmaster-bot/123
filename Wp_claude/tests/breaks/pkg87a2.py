@@ -29,6 +29,8 @@ ENTRIES = [
     dict(id="p87a2-price-moves", file="wp/commands/move_cmds.py", old="    new = mvt.moved(new) if w.moves else new\n",
          new="    new = mvt.moved(new, info.get(\"actions\", 1)) if w.moves else new\n", suites=M,
          rule="D1: one press = one movement, whatever its price"),
+    dict(id="p87a2-list-of-nothing", file="wp/ui/status_blocks.py", old="        if not need and self.count():",
+         new="        if False:", suites=U, rule="the reminders without room are folded, never a list of 0 px"),
     dict(id="p87a2-settings-raw", file="wp/settings/heal.py", old="        if v is None or like is not None and not _fits(v, like):\n            continue\n",
          new="", suites=H, rule="E1: a field that cannot be read = its default"),
     dict(id="p87a2-crash-silent", file="wp/app/crash_trace.py", old="            faulthandler.enable(file=self.file, all_threads=True)\n",

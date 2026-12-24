@@ -222,7 +222,10 @@ class RemindersBlock(_Scroll):
     def _fold(self):
         """The list is there when it was opened, or when the block got the room for at least its first line."""
         free = self.height() - self._head_height(self.width()) - self.box.spacing()
-        shown = self.opened if self.opened is not None else free >= self.least_content(self.room(self.width()))
+        need = self.least_content(self.room(self.width()))
+        if not need and self.count():          # rows just made have no height yet, and 0 px would "fit" everywhere
+            need = int(self.area_least * self.scale)
+        shown = self.opened if self.opened is not None else free >= need
         self.area.setMinimumHeight(1)
         self.area.setVisible(bool(shown or self.striking()))
         if self._tr is not None:
