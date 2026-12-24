@@ -1,6 +1,6 @@
 """Which small picture stands beside a name (package 79b part D), without Qt. The answer is a short code that the
 window paints (wp/ui/icons.py): "w:<weapon picture>" (data/weapon_icons.json), "s:<slot picture>" (slot_icons.json),
-"m:<armor|shield>:<class of weight>" (a coloured square), "" = none. The word of the class is in the hover and in the
+"f:<file>" (the own picture), "m:<armor|shield>:<class of weight>" (a coloured square), "" = none. The word of the class is in the hover and in the
 column "Category", so the colour is never the only sign."""
 import io
 import json
@@ -8,11 +8,13 @@ import os
 
 from wp.app import gear_data as gd
 from wp.app import mastery_data
+from wp.catalog import store as cs
 from wp.model.character import SHIELD, WEAPON
 from wp.model.items import BASE_KIND
 
-WEAPON_MARK, SLOT_MARK, SQUARE = "w:", "s:", "m:"
-COMMON, FIST = "weapon", "fist"
+WEAPON_MARK, SLOT_MARK, SQUARE, OWN_MARK = "w:", "s:", "m:", "f:"     # f: = the player's own picture, a file
+COMMON, FIST, SHIELD_PICTURE = "weapon", "fist", "shield"
+CARD = "catalog:"
 BUFF, BUFF_USE = "base_buff", "base_buff_use"
 ARMOR, SHIELDS = "armor", "shield"
 # the class of weight -> the colour (owner: armor light / medium / heavy; shields not heavy, heavy, tower)
@@ -53,15 +55,27 @@ def word(tr, code):
     return tr("choice.category." + code.rsplit(":", 1)[1]) if code.startswith(SQUARE) else ""
 
 
-def weapon(session, own="", groups=()):
-    """The own picture of the weapon, else the one of its first group that has one, else the common weapon."""
-    if own:
-        return WEAPON_MARK + str(own)
+def weapon(session, own="", groups=(), card=""):
+    """The own picture of the weapon, else the one of its catalog card, else of its first group that has one (never
+    the fist: that is for unarmed combat and natural attacks, package 84), else the common weapon."""
+    if own or card:
+        return WEAPON_MARK + str(own or card)
     for gid in groups or ():
         found = mastery_data.entry(session, gid)
-        if found and found.get("icon"):
+        if found and found.get("icon") and found["icon"] != FIST:
             return WEAPON_MARK + str(found["icon"])
     return WEAPON_MARK + COMMON
+
+
+def card_icon(session, it):
+    """The picture the catalog card of a taken thing names now ("" = none)."""
+    ids = {it.wkind, it.source[len(CARD):] if it.source.startswith(CARD) else ""} - {""}
+    if ids:
+        for kind in ("weapons", "items"):
+            for e, _layer in cs.merged(session.catalog(kind)):
+                if e["id"] in ids and e.get("icon"):
+                    return str(e["icon"])
+    return ""
 
 
 def usable(it):
@@ -75,18 +89,30 @@ def uses(it):
     return "%d/%d" % (u.charges_current, u.charges_max) if u and u.charges_max else ""
 
 
-def item(session, it, gear):
-    """The picture of a thing of the sheet; gear = session.view("items")["gear"]."""
+def thing(session, it, gear):
+    """THE picture of a thing (package 84, one source: the doll, the item card, the attacks, the wheels, the quick
+    panel and Lite ask it): the player's own picture; else a shield for a shield; else the weapon picture (of the thing,
+    of its card, of its group); else the picture of the slot. gear = session.view("items")["gear"]."""
+    path = gd.picture(session, it.iid)
+    if path:
+        return OWN_MARK + path
     if it.iid == gd.UNARMED or gear["places"].get(it.iid) == gd.READY:
-        return SLOT_MARK + "unarmed"
-    mark = square(SHIELDS, it.shield_type) if it.kind == SHIELD or it.shield_type else square(ARMOR, it.armor_type)
-    if mark:
-        return mark
+        return WEAPON_MARK + FIST
+    if it.kind == SHIELD or it.shield_type:
+        return WEAPON_MARK + SHIELD_PICTURE
     if it.kind == WEAPON or it.groups:
-        return weapon(session, it.icon, it.groups)
+        return weapon(session, it.icon, it.groups, "" if it.icon else card_icon(session, it))
     if it.base_buff:
         return SLOT_MARK + (BUFF_USE if usable(it) else BUFF)
     return SLOT_MARK + gd.icon_kind(it, gear)
+
+
+def item(session, it, gear):
+    """A thing in the LISTS of things: like thing(), but armor and shields show the square of their class of weight."""
+    mark = square(SHIELDS, it.shield_type) if it.kind == SHIELD or it.shield_type else square(ARMOR, it.armor_type)
+    if mark and it.iid != gd.UNARMED and not gd.picture(session, it.iid):
+        return mark
+    return thing(session, it, gear)
 
 
 def entry(session, kind, e):
@@ -114,6 +140,4 @@ def attack(session, row):
     if it is None:                                  # a natural attack
         nid = str(row["weapon"]).rsplit(":", 1)[-1]
         return WEAPON_MARK + NATURAL.get(nid, FIST)
-    if it.iid == gd.UNARMED:
-        return WEAPON_MARK + FIST
-    return weapon(session, it.icon, it.groups)
+    return thing(session, it, session.view("items")["gear"])

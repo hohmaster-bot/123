@@ -327,6 +327,11 @@ def _picture(session, kind, oid):
     return None if path == images.PLACEHOLDER else path
 
 
+def spell_picture(session, spid):
+    """Package 84: the picture of a spell is set at the spell; one chosen in a cell before still shows."""
+    return _picture(session, SPELL, spid) or _picture(session, CELL, "%s:%s" % (SPELL, spid))
+
+
 def _command(session, tr, lang, cell):
     c = COMMANDS.get(cell["id"])
     if c is None:
@@ -404,8 +409,7 @@ def _item(session, tr, lang, cell):
         if it.quantity <= 0:
             dim, why = True, tr("quick.none_left")
     on = bool(it.activated or it.equipped or it.in_hands)
-    return State(it.name, count, dim, on, why, it.text, gd.picture(session, it.iid), slot=gd.icon_kind(it, gear),
-                 mark=ic.item(session, it, gear))
+    return State(it.name, count, dim, on, why, it.text, gd.picture(session, it.iid), mark=ic.thing(session, it, gear))
 
 
 def _number(session, tr, lang, cell):
@@ -436,7 +440,7 @@ def state(session, tr, lang, cell):
         got = _SHOW[cell["kind"]](session, tr, lang, cell)
     if got is None:
         return State(cell["name"] or cell["id"], dim=True, why=tr("quick.gone"), gone=True)
-    own = _picture(session, CELL, picture_id(cell))
+    own = spell_picture(session, cell["id"]) if cell["kind"] == SPELL else _picture(session, CELL, picture_id(cell))
     return got._replace(picture=own) if own else got
 
 

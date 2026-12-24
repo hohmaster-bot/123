@@ -18,7 +18,8 @@ from wp.app.session import Session  # noqa: E402
 from wp.commands.action_cmds import actions_current  # noqa: E402
 from wp.commands.reaction_cmds import reactions_current  # noqa: E402
 from wp.model import records as rec  # noqa: E402
-from wp.model.character import Spell  # noqa: E402
+from wp.model.character import Spell, Usage  # noqa: E402
+from wp.model.maneuver_records import Maneuver, Special  # noqa: E402
 
 S = Suite("test_p83c")
 TMP = tempfile.mkdtemp(prefix="wp_p83c_")
@@ -138,6 +139,18 @@ def _():
     page.select([r[0] for r in page.rows].index("spark"))
     page.act("cast_as")
     return one, 2 if have(s) == 0 else have(s)
+
+
+@S.case("cooldown", "package 84: a special attack with a cooldown of 2 and NO charges waits; the second press is refused",
+        (True, 2, "special_cooldown", 2))
+def _():
+    s = hero("cool")
+    m = Maneuver("blow", "Blow", usage=Usage(cooldown_rounds=2), special=Special(roll="none"))
+    s.character = replace(s.character, maneuvers=s.character.maneuvers + (m,))
+    first = s.dispatch("use_maneuver", mid="blow")
+    again = s.dispatch("use_maneuver", mid="blow")
+    u = s.character.maneuvers[-1].usage
+    return first.ok, u.cooldown_current, again.reason if not again.ok else "", u.cooldown_rounds
 
 
 if __name__ == "__main__":

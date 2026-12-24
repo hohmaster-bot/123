@@ -13,6 +13,7 @@ a warning, never a block (package 53). Edit opens the short form spells_own (pla
 Upgrades opens the spell upgrade purchase (buy_spell_upgrade) with the price and the slots before buying.
 No spell rule is computed here (D25).
 """
+from PySide6.QtCore import QPoint, Qt
 from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QLineEdit, QMenu,
                                QPushButton, QVBoxLayout, QWidget)
 
@@ -20,7 +21,9 @@ from wp.app import spell_data as sd
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import icons as ui_icons
 from wp.ui import run_action as act
+from wp.ui import spell_picture
 from wp.ui import tab_logic as tl
 from wp.ui.tab_pages import Page
 from wp.ui.flow_layout import fill_width, fit_columns
@@ -59,6 +62,9 @@ class SpellsPage(Page):
         self.details.setObjectName("muted")
         self.layout().addWidget(self.details)
         self.table.itemSelectionChanged.connect(self.show_details)
+        self.table.setContextMenuPolicy(Qt.CustomContextMenu)          # package 84: the picture of a spell
+        self.table.customContextMenuRequested.connect(self.row_menu)
+        self.picture_menu = None
         self.last = None                   # the last cast offer (tests)
         self._filling = False
         self.offers = {}
@@ -138,9 +144,38 @@ class SpellsPage(Page):
         self.offers = offers
         self._tips(tr, s, out)
         if known:
+            self._pictures(s, out)
             self._row_buttons(tr, s, out)
         self._buttons(tr, s, known)
         self.show_details()
+
+    def _pictures(self, s, out):
+        """The player's own picture stands before the name."""
+        side = ui_icons.tokens(self.block.win, s)[1]
+        for r, row in enumerate(out):
+            found = spell_picture.icon(s, row[0], side) if row[0] else None
+            if found is not None:
+                self.table.item(r, 0).setIcon(found)
+
+    def row_menu(self, at=None):
+        """The right button of a known spell (at = the point, None = the selected row): its picture. {key: action}."""
+        win = self.block.win
+        r = -1 if at is None else self.table.rowAt(at.y())
+        if r >= 0:
+            self.select(r)
+        row = self.selected()
+        if win is None or row is None or not row[0] or not self.known():
+            return {}
+        spid, name = row[0], row[2]
+        menu = self.picture_menu = QMenu(self)
+        acts = {"picture": menu.addAction(self._tr("spell_picture.choose"))}
+        acts["picture"].triggered.connect(lambda _=False: spell_picture.choose(win, spid, name))
+        if spell_picture.icon(self.session, spid, 1) is not None:
+            acts["no_picture"] = menu.addAction(self._tr("spell_picture.drop"))
+            acts["no_picture"].triggered.connect(lambda _=False: spell_picture.drop(win, spid))
+        if not win.quiet:
+            menu.popup(self.table.viewport().mapToGlobal(at or QPoint()))
+        return acts
 
     def cost_text(self, tr, o):
         if o.get("refusal") is not None:

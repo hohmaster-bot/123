@@ -28,6 +28,7 @@ from wp.ui.special_dialog import from_attack
 NL = "\n"
 AT = "@"                                  # the key of a second place of a special attack: id@record
 INDENT = 20                               # px before a special attack under its weapon (UI, not a rule)
+CUT = 44                                  # letters of a price or a reason in a row (UI)
 ARROWS = ("\u25be", "\u25b8")             # open, folded
 
 
@@ -115,6 +116,12 @@ def damage_tip(tr, r):
 
 def crit_text(tr, r):
     return tr("attack.crit", range=r["crit_range"], mult=r["crit_mult"])
+
+
+def cut(text, most=CUT):
+    """A long text of a row: its beginning; the whole of it is in the hover (package 84)."""
+    text = str(text)
+    return text if len(text) <= most else text[:most - 1].rstrip() + "\u2026"
 
 
 def attack_name(tr, r):
@@ -268,22 +275,22 @@ class AttackList(QWidget):
         name.clicked.connect(lambda _=False: press())
         name.setEnabled(r["available"])
         nums = QLabel(special_numbers(tr, r, i))
-        cost = QLabel(sr.price_text(tr, r))
+        cost = QLabel(cut(sr.price_text(tr, r)))     # package 84: short here, in full in the hover
         cost.setObjectName("muted")
-        out = {"name": name, "numbers": nums, "cost": cost}
+        out = {"name": name, "copy": rc.button(win, press), "numbers": nums, "cost": cost}
+        out["copy"].setEnabled(r["available"])          # beside the name: never alone on the next line
         if not r["available"]:             # grey with the reason in words, not by colour alone
-            out["reason"] = QLabel(sr.reason_text(tr, r).replace(NL, ", "))
+            out["reason"] = QLabel(cut(sr.reason_text(tr, r).replace(NL, ", ")))
             out["reason"].setObjectName("muted")
         entry = r["rows"][i]
-        tip = NL.join(x for x in (hit_tip(tr, entry), damage_tip(tr, entry), sr.save_text(tr, r), r["text"],
-                                  r["text_hit"], sr.reason_text(tr, r)) if x)
-        for w in out.values():
-            w.setToolTip(tip)
+        tip = NL.join(x for x in (sr.price_text(tr, r), hit_tip(tr, entry), damage_tip(tr, entry), sr.save_text(tr, r),
+                                  r["text"], r["text_hit"], sr.reason_text(tr, r)) if x)
+        for key, w in out.items():
+            if key != "copy":
+                w.setToolTip(tip)
         rc.context(win, name, (("roll.copy", press),
                                ("roll.copy_cmb", lambda: rc.copy_maneuver(win, mid, cmb=True, record=rid))))
         out["star"] = self._star(tr, mid)
-        out["copy"] = rc.button(win, press)
-        out["copy"].setEnabled(r["available"])
         for w in out.values():
             line.addWidget(w)
         line.addStretch(1)
@@ -380,24 +387,25 @@ class AttackList(QWidget):
             else:
                 parts.append(tr("attack.maneuver_weapon", name=what, hit=signed(h), dmg=signed(d), cmb=signed(c)))
         nums = QLabel("; ".join(parts) or ("" if r["rows"] else tr("attack.maneuver_none")))
-        cost = QLabel(sr.price_text(tr, r))
+        cost = QLabel(cut(sr.price_text(tr, r)))
         cost.setObjectName("muted")
-        tip = NL.join(x for x in (tr("attack.maneuver_tip"), sr.save_text(tr, r), r["text"], r["text_hit"],
-                                  sr.reason_text(tr, r)) if x)
-        for w in (name, nums, cost):
-            w.setToolTip(tip)
-            w.setEnabled(r["available"])
-            line.addWidget(w)
-        if not r["available"]:
-            why = QLabel(sr.reason_text(tr, r).replace(NL, ", "))
-            why.setObjectName("muted")
-            line.addWidget(why)
-        star = self._star(tr, r["id"])
-        line.addWidget(star)
+        tip = NL.join(x for x in (sr.price_text(tr, r), tr("attack.maneuver_tip"), sr.save_text(tr, r), r["text"],
+                                  r["text_hit"], sr.reason_text(tr, r)) if x)
         win, mid = self.block.win, r["id"]
         copy = rc.button(win, lambda: rc.copy_maneuver(win, mid))
         copy.setEnabled(bool(r["rows"]))
-        line.addWidget(copy)
+        for w in (name, copy, nums, cost):
+            if w is not copy:
+                w.setToolTip(tip)
+                w.setEnabled(r["available"])
+            line.addWidget(w)
+        if not r["available"]:
+            why = QLabel(cut(sr.reason_text(tr, r).replace(NL, ", ")))
+            why.setObjectName("muted")
+            why.setToolTip(tip)
+            line.addWidget(why)
+        star = self._star(tr, r["id"])
+        line.addWidget(star)
         for w in (name, nums):
             rc.context(win, w, (("roll.copy", lambda: rc.copy_maneuver(win, mid)),
                                 ("roll.copy_cmb", lambda: rc.copy_maneuver(win, mid, cmb=True))))

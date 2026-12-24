@@ -73,11 +73,19 @@ def pay(ch, m):
             ch = rst.put(ch, rst.POOL + p.ref, p.have - p.need)
             info["paid_name"] = p.name
         else:
-            usage = m.usage
-            done = replace(m, usage=replace(usage, charges_current=usage.charges_current - p.need,
-                                            cooldown_current=usage.cooldown_rounds or usage.cooldown_current))
+            done = replace(m, usage=replace(m.usage, charges_current=m.usage.charges_current - p.need))
             ch = replace(ch, maneuvers=tuple(done if x.mid == m.mid else x for x in ch.maneuvers))
-    return ch, info
+    return _wait(ch, m.mid), info
+
+
+def _wait(ch, mid):
+    """The cooldown starts, with or without charges (package 84)."""
+    out = []
+    for x in ch.maneuvers:
+        if x.mid == mid and x.usage is not None and x.usage.cooldown_rounds:
+            x = replace(x, usage=replace(x.usage, cooldown_current=x.usage.cooldown_rounds))
+        out.append(x)
+    return replace(ch, maneuvers=tuple(out))
 
 
 def _give_pool(ch, m, info):

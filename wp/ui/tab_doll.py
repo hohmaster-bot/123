@@ -160,11 +160,12 @@ class DollPage(GearPage):
         self.rows = gl.doll_rows(v)
         self.held = dict(self.rows)
         colors = self.colors(s)
+        toks = ui_icons.tokens(self.block.win, s)[0]
         self.summary.setText(tr("gear.doll_summary", n=len({iid for _e, iid in self.rows if iid})))
         for entry, iid in self.rows:
             tile, it = self.tiles[entry], items.get(iid)
-            own = si.own_pixmap(s, iid, PIC_PX) if it is not None else None
-            pic = own or si.pixmap(entry, colors["text" if it is not None else "muted"], PIC_PX)
+            pic = (ui_icons.thing_pixmap(s, it, gear, toks, PIC_PX, colors["text"]) if it is not None
+                   else si.pixmap(entry, colors["muted"], PIC_PX))       # an empty slot: its own picture, a hand
             text = it.name if it is not None else tr("gear.empty_slot")
             if entry == gd.POUCH_SLOT and it is None:       # the unload tile: the litres, a click opens its tab
                 used, most, _over = gear["pouch"]
@@ -190,7 +191,8 @@ class DollPage(GearPage):
         for i, it in enumerate(items):
             t = Tile(lambda iid=it.iid: self.click_ready(iid))
             base = it.iid == gd.UNARMED
-            t.put(si.item_pixmap(s, it, gear, colors["text"], PIC_PX), tr("gear.ready_always" if base else
+            toks = ui_icons.tokens(self.block.win, s)[0]
+            t.put(ui_icons.thing_pixmap(s, it, gear, toks, PIC_PX, colors["text"]), tr("gear.ready_always" if base else
                                                                           "gear.ready_copy"), it.name, False)
             t.setToolTip(self.hover(s, it, gear))
             self.ready_row.addWidget(t, i // READY_COLS, i % READY_COLS)

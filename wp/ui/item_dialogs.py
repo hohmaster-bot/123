@@ -13,7 +13,7 @@ from PySide6.QtWidgets import QDialog, QHBoxLayout, QLabel, QLineEdit, QPushButt
 
 from wp.app import gear_data as gd
 from wp.ui import components as cp
-from wp.ui import slot_icons as si
+from wp.ui import icons as ui_icons
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.dialogs import _Base
 from wp.ui.flow_layout import FlowLayout, flow_policy
@@ -151,7 +151,9 @@ class ItemCard(SizedDialog, QDialog):
         s = self.page.session
         it = self.page.item_of(self.iid)
         own = gd.picture(s, self.iid) is not None
-        self.picture.setPixmap(si.item_pixmap(s, it, s.view("items")["gear"], self.page.colors(s)["text"], PICTURE_PX))
+        toks = ui_icons.tokens(self.page.block.win, s)[0]
+        self.picture.setPixmap(ui_icons.thing_pixmap(s, it, s.view("items")["gear"], toks, PICTURE_PX,
+                                                     self.page.colors(s)["text"]))
         self.buttons["no_picture"].setVisible(own)
 
     def press(self, key):

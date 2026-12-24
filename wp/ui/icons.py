@@ -49,11 +49,27 @@ def square_pixmap(color, side):
     return _painted(("m", color, side), side, draw)
 
 
+def own_file(path, side):
+    """The player's own picture in the box of `side`, or None (the file cannot be read)."""
+    key = ("f", path, side)
+    if key not in _CACHE:
+        pm = QPixmap(path)
+        if pm.isNull():
+            return None
+        _CACHE[key] = pm.scaled(side, side, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+    return _CACHE[key]
+
+
 def pixmap(code, toks, side, ink=None):
     """The picture of a code in the colours `toks`, ink = the colour of the lines and shapes; None = no picture."""
     cut = len(ic.WEAPON_MARK)
     mark, name = code[:cut], code[cut:]
     ink = ink or toks["text"]
+    if mark == ic.OWN_MARK:
+        found = own_file(name, side)
+        if found is not None:
+            return found
+        mark, name = ic.WEAPON_MARK, ic.COMMON
     if mark == ic.WEAPON_MARK:
         return weapon_pixmap(name, ink, side)
     if mark == ic.SLOT_MARK:
@@ -64,8 +80,13 @@ def pixmap(code, toks, side, ink=None):
 
 
 def item_pixmap(session, it, gear, toks, side, ink=None):
-    """A thing of the sheet: its own picture wins."""
-    return si.own_pixmap(session, it.iid, side) or pixmap(ic.item(session, it, gear), toks, side, ink)
+    """A thing in a list of things (the square of the class for armor and shields)."""
+    return pixmap(ic.item(session, it, gear), toks, side, ink)
+
+
+def thing_pixmap(session, it, gear, toks, side, ink=None):
+    """THE picture of a thing (package 84): the doll, the item card."""
+    return pixmap(ic.thing(session, it, gear), toks, side, ink)
 
 
 def item_icon(session, it, gear, toks, side, ink=None, selected=None):

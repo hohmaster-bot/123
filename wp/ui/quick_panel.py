@@ -227,6 +227,9 @@ class QuickPanel(QWidget):
         path = win.ask_path(self.tr("quick.menu.picture"), kinds=IMAGES)
         if not path:
             return None
+        if cell["kind"] == qc.SPELL:            # package 84: it goes to the spell
+            from wp.ui import spell_picture
+            return spell_picture.store(win, cell["id"], cell["name"], path)
         r = win.session_settings("image_add", source=path, name=cell["name"] or cell["id"], kind="icon",
                                  user_folder=self.session.user_dir)
         if r is None or not r.ok:

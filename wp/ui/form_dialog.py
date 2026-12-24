@@ -37,6 +37,7 @@ def label_of(tr, key, form=""):
 
 END, ROUNDS = "duration", "full_ticks"   # the two stored fields of the one field "when it ends"
 GROUPS = "groups"                       # the weapon groups of a weapon: the table says what an empty one means
+SPELL_FORMS = ("spells", "spells_own")   # the forms of a taken spell
 
 
 class FormDialog(SizedDialog, QDialog):
@@ -62,6 +63,9 @@ class FormDialog(SizedDialog, QDialog):
         lay = QVBoxLayout(self)
         self.head = QVBoxLayout()
         lay.addLayout(self.head)
+        if form in SPELL_FORMS and oid:                    # package 84: the picture is set at the spell
+            from wp.ui.spell_picture import form_bar
+            form_bar(self)
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.scroll.setWidget(self.make_body())

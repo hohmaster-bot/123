@@ -39,7 +39,7 @@ def cell_row(w, name):
 
 
 @S.case("weapon-kind", "a weapon shows its own picture, else the one of its group, else the common weapon; kept on the item",
-        ("w:axe", "w:fist", "w:weapon", "w:dagger", "axe"))
+        ("w:axe", "w:weapon", "w:weapon", "w:dagger", "axe"))       # package 84: never the fist from a group
 def _():
     s, w = hero("d-kind")
     make(w, "weapon", {"name": "Chopper", "damage_medium": "1d8", "hands": "1", "icon": "axe"}, rows=(("groups",
@@ -141,7 +141,7 @@ def _():
     return cell.icon().isNull(), w.tr("choice.category.light") in cell.toolTip()
 
 
-@S.case("chooser", "the form of a weapon and of a group chooses the picture by its look", (True, True, 28))
+@S.case("chooser", "the form of a weapon and of a group chooses the picture by its look", (True, True, 29))
 def _():
     s, w = hero("d-form")
     from wp.ui.create_dialog import open_view

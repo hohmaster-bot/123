@@ -1,13 +1,12 @@
-"""The pictures of the items and of the doll slots (package 69 C): line art kept as data (data/slot_icons.json, drawn for
-this program), painted in a colour of the theme. An item with its own picture (the image registry, image_for
-"item:<iid>") shows it instead; an item without one shows the picture of its slot TYPE, a consumable a scroll, a base
-item a house, unarmed combat a fist."""
+"""The line pictures of the doll slots and of the kinds of items (package 69 C): line art kept as data
+(data/slot_icons.json, drawn for this program), painted in a colour of the theme. WHICH picture stands for a thing is
+chosen in one place: wp/app/icons.py thing() (package 84)."""
 import io
 import json
 import os
 
 from PySide6.QtCore import QByteArray, QRectF, Qt
-from PySide6.QtGui import QIcon, QPainter, QPixmap
+from PySide6.QtGui import QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 
 from wp.app import gear_data as gd
@@ -55,13 +54,3 @@ def own_pixmap(session, iid, size):
     return pm.scaled(size, size, Qt.KeepAspectRatio, Qt.SmoothTransformation)
 
 
-def item_pixmap(session, it, gear, color, size):
-    return own_pixmap(session, it.iid, size) or pixmap(gd.icon_kind(it, gear), color, size)
-
-
-def item_icon(session, it, gear, color, size, chosen=None):
-    """chosen: the colour on a selected row."""
-    icon = QIcon(item_pixmap(session, it, gear, color, size))
-    if chosen:
-        icon.addPixmap(item_pixmap(session, it, gear, chosen, size), QIcon.Selected)
-    return icon
