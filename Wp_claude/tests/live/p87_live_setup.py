@@ -35,7 +35,7 @@ def main(folder):
             for part, at in sw.circles(disc, span, weapon).items():
                 places["kind%d.%s.%s" % (i, weapon.name, part)] = at
     side = disc.circle + sw.GAP / 2
-    places.update({"mid." + sw.HIT: (-side, 0), "mid." + sw.HURT: (side, 0), "mid": (0, disc.mid - 4)})
+    places.update({"mid." + sw.HIT: (-side, 0), "mid." + sw.HURT: (side, 0), "mid.boost": (0, disc.circle), "mid": (0, disc.mid - 4)})
     with open(os.path.join(folder, "wheel.json"), "w", encoding="utf-8") as f:
         json.dump({k: [round(a) for a in v] for k, v in places.items()}, f, indent=1)
     print([(k.name, [w.name for w in k.weapons]) for k in found], sorted(places))

@@ -9,7 +9,9 @@ How it is built: `Wp_claude/ARCH/build.md`. For the player: `README.md`.
 Walkthrough: `Wp_claude/tests/walkthrough/p77_*.py`, `p81_lite.py`; live steps: `tests/live/installed_story.ps1`.
 
 ## Tests (last run in package 87A)
-- @RUN@
+- run_all once: 327 suites, 322 passed; the 5 fallen repaired and passed alone; after the later change of the combat block
+  26 suites of the main window passed (no second full run). break_check: the 12 entries of pkg87, all caught. The live
+  check with the real mouse is done (tests/live/p87_live.ps1). NOT done: Setup over an installed program, the real Roll20.
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Open: OPEN_QUESTIONS.md; the older ones in one Russian line each with a recommendation:
   Wp_claude/tests/QUESTIONS_RC.md. Q532-Q543 closed; open from 85-87A: Q564-Q591 (Q551-Q563 archived).
