@@ -63,8 +63,7 @@ class BasePage(GearPage):
             "base_buff": tr(gl.base_word(it, gear))})
         self._uses(s)
         self.downtime.show_data(tr, s)
-        self.tower.setText(tr("gear.tower_box"))
-        self.tower.setVisible(bool(gear["tower"][1]))
+        self.tower.setVisible(False)          # package 86: the tower slots take only bonuses (the class card)
 
     def _uses(self, s):
         """Package 79b: a base buff that is used says its uses beside the name ("1/2")."""

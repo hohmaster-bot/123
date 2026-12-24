@@ -2677,6 +2677,30 @@
    "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
+   "id": "lite:window/RerollRows.widgets.*.restore",
+   "area": "lite:window",
+   "label": "Вернуть",
+   "kind": "button",
+   "owner": "RerollRows",
+   "file": "wp/ui/account_block.py",
+   "frequency": "rare",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Есть в блоке полного окна, в «Лайте» спрятано (пакет 75)"
+  },
+  {
+   "id": "lite:window/RerollRows.widgets.*.use",
+   "area": "lite:window",
+   "label": "Использовать",
+   "kind": "button",
+   "owner": "RerollRows",
+   "file": "wp/ui/account_block.py",
+   "frequency": "rare",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Есть в блоке полного окна, в «Лайте» спрятано (пакет 75)"
+  },
+  {
    "id": "lite:window/ScoreLine.cells.morale",
    "area": "lite:window",
    "label": "Мораль N",
@@ -5821,6 +5845,18 @@
    "note": ""
   },
   {
+   "id": "tab:base/BasePage.empty_box",
+   "area": "tab:base",
+   "label": "Удалять, когда закончится",
+   "kind": "check",
+   "owner": "BasePage",
+   "file": "wp/ui/tab_base.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:base/BasePage.expand_button",
    "area": "tab:base",
    "label": "Развернуть",
@@ -6011,6 +6047,30 @@
    "target": "tabs",
    "duplicate": "",
    "note": "Ресурс, место которого вкладка «Класс»"
+  },
+  {
+   "id": "tab:class/ProfCard.buttons.active:field_control",
+   "area": "tab:class",
+   "label": "Применить",
+   "kind": "button",
+   "owner": "ProfCard",
+   "file": "wp/ui/prof_card.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "tab:class/ProfCard.buttons.spell",
+   "area": "tab:class",
+   "label": "Выбрать...",
+   "kind": "button",
+   "owner": "ProfCard",
+   "file": "wp/ui/prof_card.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": ""
   },
   {
    "id": "tab:doll/DollPage.expand_button",
@@ -6479,6 +6539,18 @@
    "target": "more",
    "duplicate": "",
    "note": "Пакет 86: всё между миссиями"
+  },
+  {
+   "id": "tab:downtime/DowntimePage.expand_button",
+   "area": "tab:downtime",
+   "label": "Свернуть",
+   "kind": "button",
+   "owner": "DowntimePage",
+   "file": "wp/ui/tab_downtime.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Вкладка во всё окно (пакет 79)"
   },
   {
    "id": "tab:downtime/DowntimePage.rows_table",
@@ -12277,6 +12349,18 @@
    "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
+   "id": "window:ItemCard/ItemCard.buttons.minus",
+   "area": "window:ItemCard",
+   "label": "−1",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
+  },
+  {
    "id": "window:ItemCard/ItemCard.buttons.no_picture",
    "area": "window:ItemCard",
    "label": "Убрать картинку",
@@ -12313,9 +12397,45 @@
    "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
+   "id": "window:ItemCard/ItemCard.buttons.plus",
+   "area": "window:ItemCard",
+   "label": "+1",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
+  },
+  {
+   "id": "window:ItemCard/ItemCard.buttons.set_charges",
+   "area": "window:ItemCard",
+   "label": "Задать",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
+  },
+  {
    "id": "window:ItemCard/ItemCard.buttons.to_base",
    "area": "window:ItemCard",
    "label": "На базу",
+   "kind": "button",
+   "owner": "ItemCard",
+   "file": "wp/ui/item_dialogs.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
+  },
+  {
+   "id": "window:ItemCard/ItemCard.buttons.use",
+   "area": "window:ItemCard",
+   "label": "Использовать",
    "kind": "button",
    "owner": "ItemCard",
    "file": "wp/ui/item_dialogs.py",
@@ -17931,6 +18051,7 @@
    "id": "learn_spell",
    "files": [
     "wp/ui/creation_add.py",
+    "wp/ui/prof_card.py",
     "wp/ui/tab_training.py",
     "wp/app/creation_offers.py",
     "wp/app/data/purchases.json"
@@ -19164,6 +19285,60 @@
    "note": ""
   },
   {
+   "id": "tower_add",
+   "files": [
+    "wp/ui/prof_card.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": "Башня волшебника"
+  },
+  {
+   "id": "tower_knowledge",
+   "files": [
+    "wp/ui/prof_card.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": "Башня волшебника"
+  },
+  {
+   "id": "tower_pour",
+   "files": [
+    "wp/ui/prof_card.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": "Башня волшебника"
+  },
+  {
+   "id": "tower_remove",
+   "files": [
+    "wp/ui/prof_card.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": "Башня волшебника"
+  },
+  {
+   "id": "tower_set",
+   "files": [
+    "wp/ui/prof_card.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": "Башня волшебника"
+  },
+  {
+   "id": "tower_switch",
+   "files": [
+    "wp/ui/prof_card.py"
+   ],
+   "frequency": "rare",
+   "target": "more",
+   "note": "Башня волшебника"
+  },
+  {
    "id": "transfer_pool_mana",
    "files": [],
    "frequency": "combat",
@@ -19204,6 +19379,7 @@
   {
    "id": "use_active",
    "files": [
+    "wp/ui/prof_card.py",
     "wp/ui/run_action.py",
     "wp/app/quick_cells.py"
    ],

@@ -282,6 +282,48 @@
    "training",
    "log"
   ],
+  "tower_add": [
+   "resources",
+   "items",
+   "statuses",
+   "derived",
+   "log"
+  ],
+  "tower_pour": [
+   "resources",
+   "items",
+   "statuses",
+   "derived",
+   "log"
+  ],
+  "tower_set": [
+   "resources",
+   "items",
+   "statuses",
+   "derived",
+   "log"
+  ],
+  "tower_remove": [
+   "resources",
+   "items",
+   "statuses",
+   "derived",
+   "log"
+  ],
+  "tower_switch": [
+   "resources",
+   "items",
+   "statuses",
+   "derived",
+   "log"
+  ],
+  "tower_knowledge": [
+   "resources",
+   "items",
+   "statuses",
+   "derived",
+   "log"
+  ],
   "convert_attention": [
    "resources",
    "maneuvers",

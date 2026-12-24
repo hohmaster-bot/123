@@ -82,6 +82,7 @@ def view(ch):
     "base": (used, max, over), "tower": (used, max, over)}."""
     return {"places": {it.iid: place(it) for it in ch.items},
             "immaterial": frozenset(it.iid for it in ch.items if itm.immaterial(it)),
+            "tower_bonus": frozenset(it.iid for it in ch.items if TOWER_TAG in it.tags and itm.immaterial(it)),
             "charges": {it.iid: itm.counter_of(it) for it in ch.items},
             "auto_delete": frozenset(it.iid for it in ch.items if it.delete_when_empty),
             "weights": {it.iid: dc.tidy(itm.weight_l(it)) for it in ch.items},

@@ -286,6 +286,7 @@
   ["^(adjust_value|set_value|set_temp_hp|spend_balance|spend_bp|spend_ov|spend_pool|gain_pool|transfer_pool_mana|burn_ov|pay_hp_cost)$", "combat", "resources", "Ресурсы"],
   ["^(start_combat|end_combat|tick|spend_actions|return_action|restore_actions|spend_reaction|return_reaction|restore_reactions|use_attack|use_maneuver|free_attack|set_morale|set_active_stance|close_start_strip|mark_start|use_standard)$", "combat", "actions", "Раунд и атаки"],
   ["^(end_cycle|end_mission|gain_fight_comfort)$", "rare", "actions", ""],
+  ["^tower_", "rare", "more", "Башня волшебника"],
   ["^(cast_spell|resolve_spell_failure|fire_trigger|use_consumable|spend_charge|equip_hands|unequip_hands|move_hand_item)$", "combat", "tabs", "Можно положить в ячейку"],
   ["^(use_active|run_trigger_action)$", "combat", "reminders", "Можно положить в ячейку"],
   ["^pool_action$", "combat", "resources", "Действие ресурса от его источника"],

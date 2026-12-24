@@ -66,7 +66,8 @@ def at_base(ch):
 def base_buffs(ch):
     """Items at the base that give their bonuses there (package 44, Q117; package 70 A): only the immaterial ones
     (items.immaterial), while their quantity lasts; every other item is only stored at the base and gives nothing."""
-    return [it for it in at_base(ch) if itm.immaterial(it)]
+    from wp.model import tower                 # package 86: an unfinished bonus, or away from the tower: nothing
+    return [it for it in at_base(ch) if itm.immaterial(it) and not tower.off(ch, it)]
 
 
 def base_used(ch):

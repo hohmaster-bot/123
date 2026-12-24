@@ -51,6 +51,8 @@ def catalog_index(session, source="", kind="", text="", fields=None):
     if here:
         mid = mv.mid_of(session)
         out["rows"] = tuple(r for r in out["rows"] if mv.shows(r.entry, mid, mv.HERE))
+    out["rows"] = tuple(r for r in out["rows"]           # package 86: tower bonuses are of the class, not things
+                        if not (r.kind == "items" and "tower" in (r.entry.get("tags") or ())))
     ch = session.character
     if ch is not None:                     # package 83 A11
         out["rows"] = tuple(r for r in out["rows"] if cr.offered(ch, r.kind, r.id))

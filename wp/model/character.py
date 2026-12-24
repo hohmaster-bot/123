@@ -142,6 +142,7 @@ class Item:
     slot: str = ""                     # doll slot id (wp/catalog/data/doll_slots.json); "" = no slot (package 16 E)
     ilvl: Optional[int] = None         # item level ILVL (doll.md); None = not given (package 21, Q133)
     base_slot_cost: int = 1            # base slots taken while left at the base (gear.md "Base"; grey items 0)
+    mana_missing: int = 0              # package 86: a tower bonus still being made (0 = finished)
     base_buff: bool = False            # the checkbox "Nematerial'nyj" (package 70 A; package 44): a buff of the base
     source: str = ""                   # where it came from (loot, shop, template:<id>...), a label
     tags: Tuple[str, ...] = ()         # free tags ("trophy"; package 36, decision 13): tagged_base_slots:<tag>

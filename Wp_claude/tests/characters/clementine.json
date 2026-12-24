@@ -1,6 +1,7 @@
 {
  "format": "wipefinder.character",
  "version": 1,
+ "app": "2026.12.24.1",
  "character": {
   "_t": "Character",
   "level": 1,
@@ -125,6 +126,7 @@
   "quirks": [],
   "lenses": [],
   "templates": [],
+  "organisations": [],
   "base_points_tenths": 0,
   "pain": [],
   "pain_profile": {
@@ -160,6 +162,10 @@
     "charges": null,
     "temp_hp_stacks": false,
     "ignores_iterative": false,
+    "attacks": 0,
+    "attacks_used": 0,
+    "attack_group": "",
+    "this_round": false,
     "lowers_balance_cap": false,
     "temp_hp_left": 0,
     "active": false,
@@ -237,6 +243,10 @@
     "charges": null,
     "temp_hp_stacks": false,
     "ignores_iterative": false,
+    "attacks": 0,
+    "attacks_used": 0,
+    "attack_group": "",
+    "this_round": false,
     "lowers_balance_cap": false,
     "temp_hp_left": 0,
     "active": false,
@@ -290,6 +300,10 @@
     "charges": null,
     "temp_hp_stacks": false,
     "ignores_iterative": false,
+    "attacks": 0,
+    "attacks_used": 0,
+    "attack_group": "",
+    "this_round": false,
     "lowers_balance_cap": false,
     "temp_hp_left": 0,
     "active": false,
@@ -392,6 +406,10 @@
     "charges": null,
     "temp_hp_stacks": false,
     "ignores_iterative": false,
+    "attacks": 0,
+    "attacks_used": 0,
+    "attack_group": "",
+    "this_round": false,
     "lowers_balance_cap": false,
     "temp_hp_left": 0,
     "active": false,
@@ -632,6 +650,10 @@
     "charges": null,
     "temp_hp_stacks": false,
     "ignores_iterative": false,
+    "attacks": 0,
+    "attacks_used": 0,
+    "attack_group": "",
+    "this_round": false,
     "lowers_balance_cap": false,
     "temp_hp_left": 0,
     "active": false,
@@ -761,6 +783,7 @@
     "slot": "",
     "ilvl": null,
     "base_slot_cost": 1,
+    "mana_missing": 0,
     "base_buff": false,
     "source": "",
     "tags": [],
@@ -769,6 +792,7 @@
     "pools": [],
     "natural_attacks": [],
     "brand": "",
+    "org": "",
     "pouch": false,
     "text": "",
     "requirements": "",
@@ -777,7 +801,8 @@
     "delete_when_empty": false,
     "attack_stat": "",
     "damage_stat": null,
-    "damage_mult": null
+    "damage_mult": null,
+    "continues": ""
    },
    {
     "_t": "Item",
@@ -855,6 +880,7 @@
     "slot": "hands",
     "ilvl": null,
     "base_slot_cost": 1,
+    "mana_missing": 0,
     "base_buff": false,
     "source": "",
     "tags": [],
@@ -863,6 +889,7 @@
     "pools": [],
     "natural_attacks": [],
     "brand": "",
+    "org": "",
     "pouch": false,
     "text": "",
     "requirements": "",
@@ -871,7 +898,8 @@
     "delete_when_empty": false,
     "attack_stat": "",
     "damage_stat": null,
-    "damage_mult": null
+    "damage_mult": null,
+    "continues": ""
    },
    {
     "_t": "Item",
@@ -947,6 +975,7 @@
     "slot": "",
     "ilvl": null,
     "base_slot_cost": 1,
+    "mana_missing": 0,
     "base_buff": false,
     "source": "",
     "tags": [],
@@ -955,6 +984,7 @@
     "pools": [],
     "natural_attacks": [],
     "brand": "",
+    "org": "",
     "pouch": false,
     "text": "",
     "requirements": "",
@@ -963,7 +993,8 @@
     "delete_when_empty": false,
     "attack_stat": "",
     "damage_stat": null,
-    "damage_mult": null
+    "damage_mult": null,
+    "continues": ""
    },
    {
     "_t": "Item",
@@ -1039,6 +1070,7 @@
     "slot": "",
     "ilvl": null,
     "base_slot_cost": 1,
+    "mana_missing": 0,
     "base_buff": false,
     "source": "",
     "tags": [],
@@ -1047,6 +1079,7 @@
     "pools": [],
     "natural_attacks": [],
     "brand": "",
+    "org": "",
     "pouch": false,
     "text": "",
     "requirements": "",
@@ -1055,7 +1088,8 @@
     "delete_when_empty": false,
     "attack_stat": "",
     "damage_stat": null,
-    "damage_mult": null
+    "damage_mult": null,
+    "continues": ""
    }
   ],
   "weapons": [
@@ -1077,7 +1111,11 @@
     "style": false,
     "maneuvers": [],
     "stances": [],
-    "pools": []
+    "pools": [],
+    "lines": [],
+    "stance_only": false,
+    "module": "",
+    "unarmed": false
    },
    {
     "_t": "WeaponEntry",
@@ -1099,7 +1137,11 @@
     "style": false,
     "maneuvers": [],
     "stances": [],
-    "pools": []
+    "pools": [],
+    "lines": [],
+    "stance_only": false,
+    "module": "",
+    "unarmed": false
    }
   ],
   "skills": [
@@ -1256,7 +1298,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1316,7 +1360,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1354,7 +1400,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1390,7 +1438,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1429,7 +1479,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1465,7 +1517,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1548,7 +1602,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1584,7 +1640,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1713,7 +1771,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1764,7 +1824,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1827,7 +1889,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1863,7 +1927,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1914,7 +1980,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -1973,7 +2041,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2024,7 +2094,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2089,7 +2161,9 @@
       "ask_formula": ""
      }
     ],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2125,7 +2199,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2185,7 +2261,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2253,7 +2331,9 @@
     "choice": "craft_3:\u043a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f",
     "choice_tier": "specialized",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2291,7 +2371,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2335,7 +2417,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2373,7 +2457,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2440,7 +2526,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2484,7 +2572,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2520,7 +2610,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2564,7 +2656,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2600,7 +2694,9 @@
     "choice": "",
     "choice_tier": "",
     "actives": [],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    },
    {
     "_t": "Feat",
@@ -2652,7 +2748,9 @@
       "ask_formula": ""
      }
     ],
-    "metamagic": null
+    "metamagic": null,
+    "at_start": false,
+    "stance_price": []
    }
   ],
   "attacks": [],
@@ -2670,7 +2768,8 @@
     "order": 0,
     "icon": "",
     "remind": false,
-    "actions": []
+    "actions": [],
+    "combat_start": ""
    },
    {
     "_t": "ResourcePool",
@@ -2698,7 +2797,8 @@
       "both_ways": true,
       "cost_actions": 1
      }
-    ]
+    ],
+    "combat_start": ""
    }
   ],
   "counters": [],
@@ -2733,6 +2833,7 @@
   },
   "balance_cap_hits": 0,
   "balance_cap_start": null,
+  "ov_craft": 0,
   "ov": 0,
   "languages": [
    {
@@ -2763,6 +2864,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -2777,7 +2879,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -2789,6 +2894,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -2803,7 +2909,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -2815,6 +2924,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -2829,7 +2939,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -2841,6 +2954,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -2855,7 +2969,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -2867,6 +2984,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -2881,7 +2999,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -2893,6 +3014,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -2907,7 +3029,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -2919,6 +3044,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -2933,7 +3059,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -2945,6 +3074,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -2959,7 +3089,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -2971,6 +3104,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -2985,7 +3119,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -2997,6 +3134,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -3011,7 +3149,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -3023,6 +3164,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -3037,7 +3179,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -3049,6 +3194,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -3063,7 +3209,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -3075,6 +3224,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -3089,7 +3239,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -3101,6 +3254,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -3115,7 +3269,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -3127,6 +3284,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -3141,7 +3299,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -3153,6 +3314,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -3167,7 +3329,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -3179,6 +3344,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -3193,7 +3359,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -3205,6 +3374,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -3219,7 +3389,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -3231,6 +3404,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -3245,7 +3419,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -3257,6 +3434,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -3271,7 +3449,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    },
    {
     "_t": "Spell",
@@ -3283,6 +3464,7 @@
     "upgrades": [],
     "damage": [],
     "cost_actions": 0,
+    "actions": null,
     "classes": [],
     "text": "",
     "school": "",
@@ -3297,7 +3479,10 @@
     "book": "",
     "levels": "",
     "mana_cost": null,
-    "status_block": []
+    "status_block": [],
+    "use_cost": "",
+    "usage": null,
+    "pools": []
    }
   ],
   "professionalism": 1,
@@ -3411,6 +3596,21 @@
            3,
            3
           ]
+         ],
+         [
+          "names",
+          {
+           "_dict": [
+            [
+             "balance",
+             2
+            ],
+            [
+             "money",
+             2
+            ]
+           ]
+          }
          ]
         ]
        }
@@ -6099,6 +6299,8 @@
   "log_seq": 58,
   "combat_round": 0,
   "iterative_count": 0,
+  "start_strip": false,
+  "start_used": [],
   "class_id": "volshebnik",
   "class_info": {
    "_t": "ClassInfo",

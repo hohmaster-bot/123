@@ -160,7 +160,8 @@ def doll_rows(items_view):
 
 def base_rows(items, gear):
     """The items of the base: the immaterial ones (they give their bonuses) first, then the stored ones."""
-    rows = in_place(items, gear, gd.BASE)
+    skip = gear.get("tower_bonus", ())          # package 86: a bonus of the class (the card), not a thing of the base
+    rows = [it for it in in_place(items, gear, gd.BASE) if it.iid not in skip]
     return [it for it in rows if it.iid in gear["immaterial"]] + [it for it in rows if it.iid not in gear["immaterial"]]
 
 

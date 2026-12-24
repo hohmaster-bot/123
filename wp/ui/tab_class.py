@@ -15,6 +15,7 @@ from wp.app import gear_data as cc
 from wp.ui import gear_logic as gl
 from wp.ui.own_ability_dialog import OwnAbilityDialog
 from wp.ui.pool_rows import PoolRows
+from wp.ui.prof_card import ProfCard
 from wp.ui.tab_pages import Page
 
 MANA_MAX = 100000                      # the spin box range of the typed class mana (an input limit, not a rule)
@@ -139,6 +140,7 @@ class ClassPage(Page):
     COLS = ("name", "level", "source", "mode", "charges")
     ACTIONS = ("add_own", "own_edit", "effects", "class_magic", "own_class", "toggle", "status_edit")
     pools, dialog = None, None             # package 68: the PoolRows and its last dialog
+    card = None
 
     def show_data(self, tr, s):
         self.summary.setText("\n".join(class_lines(tr, s)))
@@ -161,6 +163,10 @@ class ClassPage(Page):
             self.pools = PoolRows(self)
             self.layout().insertWidget(1, self.pools)
         self.pools.show_rows(tr, s)
+        if self.card is None:                     # package 86 W: the card "Professionalism"
+            self.card = ProfCard(self)
+            self.layout().insertWidget(1, self.card)
+        self.card.show_data(tr, s)
         self.buttons["add_own"].setEnabled(True)
         self.buttons["class_magic"].setEnabled(cc.class_magic(s) is not None)      # package 54
         self.buttons["own_class"].setEnabled(True)

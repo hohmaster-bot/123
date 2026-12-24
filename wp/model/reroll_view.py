@@ -11,6 +11,7 @@ from dataclasses import replace
 from wp.core import rerolls as rr
 from wp.core.effects import is_effective
 from wp.model import items as itm
+from wp.model import tower
 
 CARRIERS = (("feat", "feats", "fid"), ("item", "items", "iid"), ("status", "statuses", "sid"),
             ("quirk", "quirks", "kid"), ("injury", "injuries", "jid"), ("training", "trainings", "tid"))
@@ -20,20 +21,20 @@ def _name(x):
     return getattr(x, "title", "") or getattr(x, "name", "") or ""
 
 
-def _shown(kind, x):
+def _shown(ch, kind, x):
     if kind == "status":
         return is_effective(x)
     if kind == "quirk":
         return not x.burned
     if kind == "item":
-        return not itm.at_base(x) or (itm.immaterial(x) and not itm.spent(x))
+        return not itm.at_base(x) or (itm.immaterial(x) and not itm.spent(x) and not tower.off(ch, x))
     return True
 
 
 def _each(ch, shown_only=True):
     for kind, coll, key in CARRIERS:
         for x in getattr(ch, coll, ()):
-            if getattr(x, "rerolls", ()) and (not shown_only or _shown(kind, x)):
+            if getattr(x, "rerolls", ()) and (not shown_only or _shown(ch, kind, x)):
                 yield kind, coll, key, x
 
 
