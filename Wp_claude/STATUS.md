@@ -10,11 +10,10 @@ mission with a chance not to lose item HP, a status for N attacks, groups that f
 How it is built: `Wp_claude/ARCH/build.md`. For the player: `README.md`.
 Walkthrough: `Wp_claude/tests/walkthrough/p77_*.py`, `p81_lite.py`; live steps: `tests/live/installed_story.ps1`.
 
-## Tests (last run in package 85)
-- run_all: 314 suites, 313 passed, the view contract regenerated and passed alone. break_check: only the new and
-  changed entries, all caught; the FULL run is not done. Real mouse / keys: brand filter, buying, style, stance,
-  a special attack on the outer circle (tests/live/p85_live.ps1 gives the hands).
-  Not in run_all: the player of package 77 and the Lite walk of 81 (tests/walkthrough), live keys (tests/live).
+## Tests (last run in package 86)
+- run_all once: 320 suites, 308 passed; the 12 fallen repaired and passed alone (no second full run). break_check: only
+  the new and changed entries, 10 of 10; the FULL run is not done. NOT done: the 10 minutes with the real mouse (the
+  computer was in use), Setup over an installed program, the real Roll20.
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Open: OPEN_QUESTIONS.md; the older ones in one Russian line each with a recommendation:
   Wp_claude/tests/QUESTIONS_RC.md. Q532-Q543 closed; open from 85: Q564-Q575 (Q551-Q563 archived).
