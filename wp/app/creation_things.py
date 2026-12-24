@@ -83,7 +83,7 @@ def catalog(tr, session, kind):
     """The things of a catalog kind, what the character can use first."""
     from wp.commands import catalog_take_cmds as take
     ch, out = session.character, []
-    for e in cv.entries(session, kind):
+    for e in cv.listed(session, kind):
         got = ui_data.take_params(session, kind, e["id"])
         try:
             made = dispatch(ch, "catalog_add", **got).state

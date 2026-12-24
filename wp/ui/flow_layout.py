@@ -149,6 +149,9 @@ def _words(text):
     return [text[:len(text) - len(text.lstrip())] + words[0]] + words[1:] if words else []
 
 
+FREE_SIGNS = 24                        # the least width of a free column, in signs (UI, not a rule)
+
+
 class _Filler(QObject):
     """Keeps the columns of one table as wide as its page (package 70: no empty gap on the right of a wide window)."""
 
@@ -193,13 +196,25 @@ class _Filler(QObject):
                 side.resizeSection(r, need)
 
     def apply(self):
-        if self.busy or not self.base or set(self.base) != {i for i in range(self.table.columnCount())
-                                                            if not self.table.horizontalHeader().isSectionHidden(i)}:
+        free = getattr(self.table, "free_column", None)      # package 86 F3: (column, may hide) takes what is left
+        free, may_hide = free if free and free[0] in self.base else (None, False)
+        shown = {i for i in range(self.table.columnCount()) if not self.table.horizontalHeader().isSectionHidden(i)}
+        if self.busy or not self.base or set(self.base) - {free} != shown - {free}:
             return
         self.busy = True
         head, room, total = self.table.horizontalHeader(), self.table.viewport().width(), sum(self.base.values())
         sizes = dict(self.base)
-        if total < room:                           # every column gets its part of the free width
+        if free is not None:
+            least = max(head.sectionSizeHint(free), self.table.fontMetrics().averageCharWidth() * FREE_SIGNS)
+            total -= sizes[free]
+            left = room - total
+            hide = may_hide and left < least
+            head.setSectionHidden(free, hide)
+            sizes[free] = max(least, left)
+            total += 0 if hide else sizes[free]
+            if hide:
+                del sizes[free]
+        if free is None and total < room:                           # every column gets its part of the free width
             sizes = {i: w + (room - total) * w // total for i, w in self.base.items()}
         elif 0 in sizes:                           # a little too narrow: the names wrap
             sizes[0] = max(self.least_first(), sizes[0] - (total - room))

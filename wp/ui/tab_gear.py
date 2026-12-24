@@ -16,6 +16,7 @@ from PySide6.QtCore import QSize
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QCheckBox
 
+from wp.app import does
 from wp.app import icons as ic
 from wp.app import org_data
 from wp.app import gear_data as gd
@@ -115,7 +116,7 @@ class GearPage(Page):
         q = tl.qualification_lines(view.qualification, view.qualification_level, self._tr)
         word = ic.word(self._tr, ic.item(s, it, gear))          # package 79b: the square of armor in words
         return gl.html(gl.hover_lines(it, gear, self._tr, theme["warning"], gd.qualification_offer(s, it.iid),
-                                      s.character, view.brand) + [(t, "" if on else theme["muted"]) for t, on in q]
+                                      s.character, view.brand, does.statuses(s)) + [(t, "" if on else theme["muted"]) for t, on in q]
                        + ([(word, "")] if word else []))
 
     def hover(self, s, it, gear):

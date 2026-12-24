@@ -80,7 +80,7 @@ S.case("tab-filters", "the filters of each tab from the data file",
         "class_abilities": [("class", "choice"), ("level", "range")], "classes": [("module", "choice")],
         "feats": [("module", "choice")], "weapons": [("organisation", "choice"), ("module", "choice")],
         "weapon_groups": [("module", "choice")],
-        "spells": [("circle", "choice"), ("classes", "choice")]})(_decl)
+        "spells": [("circle", "choice"), ("classes", "choice"), ("module", "choice")]})(_decl)
 
 
 def _range():

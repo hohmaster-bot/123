@@ -165,7 +165,7 @@
      "id": "integrity",
      "name": "Цельность атаки и защиты",
      "level": 6,
-     "description": "Восстановите 5 баланса и 2 максимального баланса (их добавьте сами). Следующая атака получает бонус удачи +2 к попаданию и урону.",
+     "description": "Восстановите 5 баланса и 2 максимального баланса (из потерянного). Следующая атака получает бонус удачи +2 к попаданию и урону.",
      "actions": 2,
      "special": {
       "roll": "none",
@@ -187,7 +187,8 @@
        ],
        "attacks": 1,
        "attack_scope": "any"
-      }
+      },
+      "give_balance_max": 2
      }
     },
     {
@@ -268,8 +269,8 @@
      "id": "tail",
      "name": "Хвост дракона",
      "level": 8,
-     "description": "До конца боя +d6 дополнительного урона на атаки. Бонус не кумулятивен.",
-     "actions": 1,
+     "description": "Действие не нужно. До конца боя, пока стойка включена, +d6 дополнительного урона на атаки кастетами в стиле Mē liquescit. Бонус не кумулятивен.",
+     "actions": 0,
      "cost_balance": 10,
      "special": {
       "roll": "none",
@@ -278,12 +279,14 @@
       ],
       "give_status": {
        "name": "Хвост дракона",
-       "text": "+d6 урона на атаки до конца боя; не складывается сам с собой.",
+       "text": "+d6 урона на атаки кастетами в стиле, пока включена стойка, до конца боя; не складывается сам с собой.",
        "effects": [
         {
          "target": "damage",
          "value": 0,
-         "dice": "1d6"
+         "dice": "1d6",
+         "weapon": "me_liquescit/me_knuckles",
+         "condition": "stance:me_liquescit.stance"
         }
        ],
        "duration": "end_of_combat"
@@ -808,7 +811,32 @@
         {
          "target": "damage",
          "value": 1,
-         "weapon": "semper_eligit"
+         "weapon": "semper_eligit/longbow"
+        },
+        {
+         "target": "damage",
+         "value": 1,
+         "weapon": "semper_eligit/composite_longbow"
+        },
+        {
+         "target": "damage",
+         "value": 1,
+         "weapon": "semper_eligit/siege_bow"
+        },
+        {
+         "target": "damage",
+         "value": 1,
+         "weapon": "semper_eligit/gacha_longbow"
+        },
+        {
+         "target": "damage",
+         "value": 1,
+         "weapon": "semper_eligit/gacha_composite_longbow"
+        },
+        {
+         "target": "damage",
+         "value": 1,
+         "weapon": "semper_eligit/gacha_siege_bow"
         }
        ],
        "add_stack": true,

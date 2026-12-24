@@ -210,7 +210,7 @@ class RacePage(PickPage):
             if found:
                 continue
             combo = QComboBox()
-            for entry in sorted(cv.entries(self.session, kind), key=lambda e: str(e.get("name", ""))):
+            for entry in sorted(cv.listed(self.session, kind), key=lambda e: str(e.get("name", ""))):
                 if kind == "race_abilities" and (entry.get("race") == of.split(":")[1] or entry.get("choice")):
                     continue
                 combo.addItem(str(entry.get("name") or entry["id"]), entry["id"])

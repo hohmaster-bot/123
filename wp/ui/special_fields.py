@@ -132,6 +132,7 @@ class SpecialFields:
         self.give_pool = _combo([("", tr("special.form.none"))] + list(self.choices["pools"]), sp.get("give_pool", ""))
         self.give_amount = _spin(sp.get("give_amount", 0))
         self.give_balance = _spin(sp.get("give_balance", 0))
+        self.give_balance_max = _spin(sp.get("give_balance_max", 0))       # package 86 F2
         status = dict(sp.get("give_status") or {})
         self.statuses = dict(self.choices["statuses"])
         kind = ""
@@ -176,6 +177,7 @@ class SpecialFields:
         add("", self.stance_free)
         add(tr("special.form.give_pool"), _row(self.give_pool, self.give_amount))
         add(tr("special.form.give_balance"), self.give_balance)
+        add(tr("special.form.give_balance_max"), self.give_balance_max)
         add(tr("special.form.status"), _row(self.status, self.status_name, self.status_rounds, self.status_attacks))
         add(tr("special.form.scope"), self.status_scope)
         add("", self.status_round)
@@ -195,7 +197,8 @@ class SpecialFields:
         out += [w.valueChanged for w in (self.balance, self.pool_amount, self.actions, self.to_hit, self.damage,
                                          self.die_steps, self.crit_n, self.strikes, self.penalized, self.extra_strikes,
                                          self.extra_to_hit, self.spirit, self.mana, self.reactions, self.give_amount,
-                                         self.give_balance, self.status_rounds, self.status_attacks)]
+                                         self.give_balance, self.give_balance_max, self.status_rounds,
+                                         self.status_attacks)]
         out += [w.toggled for w in (self.balance_all, self.pool_all, self.add_str, self.per_natural, self.no_iterative,
                                     self.no_advance, self.stance_free, self.at_start, self.status_round)]
         out += [w.textChanged for w in (self.dice, self.dc, self.text, self.text_hit, self.status_name)]
@@ -262,6 +265,7 @@ class SpecialFields:
             "cost_mana": self.mana.value(), "stance": self.stance.currentData(),
             "stance_free": self.stance_free.isChecked(), "give_pool": self.give_pool.currentData(),
             "give_amount": self.give_amount.value(), "give_balance": self.give_balance.value(),
+            "give_balance_max": self.give_balance_max.value(),
             "give_status": self._status(), "save_kind": self.save.currentData(),
             "save_dc": sf.codes(self.tr, self.dc.text()), "text_hit": self.text_hit.toPlainText().strip(),
             "at_start": self.at_start.isChecked()}

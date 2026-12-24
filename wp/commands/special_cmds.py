@@ -15,6 +15,7 @@ from wp.model import pool_view as pv
 from wp.model import press
 from wp.model import records as rec
 from wp.model import restores as rst
+from wp.model import rule_set
 from wp.model import special as spc
 from wp.model import usage as us
 
@@ -138,6 +139,12 @@ def _give_status(ch, m, info):
 def give(ch, m, info):
     sp = spc.of(m)
     ch = _give_pool(ch, m, info)
+    if sp.give_balance_max > 0:            # first the maximum, so that the balance can reach it
+        lost = rule_set.energy_lost(ch)
+        back = min(lost, sp.give_balance_max)
+        if back > 0:
+            ch = replace(ch, energy_lost=ch.energy_lost - back)
+            info["gave_balance_max"] = back
     if sp.give_balance > 0:
         before = ch.balance_current
         ch = rst.add(ch, "balance", sp.give_balance)

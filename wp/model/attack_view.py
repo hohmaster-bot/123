@@ -117,9 +117,13 @@ def _item(ch, record):
     return ch.item(record.item)
 
 
-def scope_ids(record):
-    """Ids a scoped bonus may name: the item and the ONE chosen group (no parents)."""
-    return frozenset((record.item, record.group))
+def scope_ids(record, item=None):
+    """Ids a scoped bonus may name: the item and the ONE chosen group (no parents); package 86 F1: also the kind of the
+    weapon, and "<group>/<kind>" for an effect of one kind of weapon used in one group or style."""
+    ids = (record.item, record.group)
+    if item is not None and item.wkind:
+        ids += (item.wkind, "%s/%s" % (record.group, item.wkind))
+    return frozenset(ids)
 
 
 def attack_stat(ch, item, record):
@@ -278,7 +282,7 @@ def attack(ch, record, extra=()):
     record = rec.read(ch, record)                # package 84: a way the weapon has no more = the automatic one
     ch = counted.view(ch, record.group)          # package 84: a status for N attacks of another group gives nothing
     item = _item(ch, record)
-    ids = scope_ids(record)
+    ids = scope_ids(record, item)
     st = attack_stat(ch, item, record)
     bonuses = drum(ch, record, item) + list(extra)
     pain = pn.penalty(dv.pain_total(ch), dv.pain_profile(ch))

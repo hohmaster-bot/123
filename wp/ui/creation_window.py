@@ -4,10 +4,12 @@ line at its bottom. The window works on a DraftSession: the parts of the program
 of a window (messages, questions, texts), the program window behind keeps its own character."""
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QKeySequence, QShortcut
-from PySide6.QtWidgets import (QDialog, QFrame, QHBoxLayout, QPushButton, QStackedWidget, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QComboBox, QDialog, QFrame, QHBoxLayout, QPushButton, QStackedWidget, QVBoxLayout,
+                               QWidget)
 
 from wp.app import creation as cr
 from wp.app import creation_view as cv
+from wp.app import module_view as mv
 from wp.app.creation_session import DraftSession, numbers
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
@@ -83,6 +85,12 @@ class CreationWindow(SizedDialog, QDialog):
             left.addWidget(b)
             self.buttons.append(b)
         left.addStretch(1)
+        self.module_label = cw.label("", "muted")         # package 86 F4: whose things are offered
+        self.module_box = QComboBox()
+        self.module_box.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        self.module_box.activated.connect(lambda _=0: self.choose_module(self.module_box.currentData()))
+        left.addWidget(self.module_label)
+        left.addWidget(self.module_box)
         self.preview_button = cw.button("", self.open_preview, small=False)
         self.create_button = cw.button("", self.create, kind=cp.PRIMARY, small=False)
         left.addWidget(self.preview_button)
@@ -115,6 +123,18 @@ class CreationWindow(SizedDialog, QDialog):
         self.update_column()
         self.update_numbers()
 
+    def choose_module(self, value):
+        mv.put(mv.mid_of(self.session), value)
+        self._changed(None)
+
+    def fill_modules(self):
+        mid = mv.mid_of(self.session)
+        self.module_label.setText(self.tr("catalog.field.module"))
+        self.module_box.clear()
+        for v, text in mv.options(self.tr, mid):
+            self.module_box.addItem(text, v)
+        self.module_box.setCurrentIndex(max(0, self.module_box.findData(mv.choice(mid))))
+
     def retitle(self):
         sid = cv.STEPS[self.step]
         self.head.setText(self.tr("creation.step_title", n=self.step + 1, name=self.tr("creation.steps." + sid)))
@@ -135,6 +155,7 @@ class CreationWindow(SizedDialog, QDialog):
         return self.tr(key) if key else ""
 
     def update_column(self):
+        self.fill_modules()
         signs = {cv.DONE: cp.KINDS["signs"]["success"], cv.QUESTION: cp.KINDS["signs"]["warning"], cv.EMPTY: ""}
         for i, (sid, mark, words) in enumerate(cv.marks(self.tr, self.session)):
             b = self.buttons[i]

@@ -15,6 +15,8 @@ from wp.app import purchases as pu  # noqa: E402
 from wp.ui.page_window import open_page  # noqa: E402
 
 from test_p79ba import hero, make  # noqa: E402
+from wp.app import module_view
+module_view.put("classic", module_view.ALL)    # package 86 F4: this suite counts every module
 
 S = Suite("test_p79bc")
 
@@ -40,8 +42,8 @@ def text(p, eid, col):
 
 @S.case("columns", "columns by kind, no id and no layer; a source column only when the sources differ (package 85: the "
         "things of Ranniag stand beside the basic ones)",
-        (("name", "damage", "crit", "hands", "level", "weight", "price", "source"),
-         ("name", "category", "ac", "max_dex", "skill", "penalty", "weight", "price", "source"), False, False, True))
+        (("name", "damage", "crit", "hands", "level", "does", "weight", "price", "source"),
+         ("name", "category", "ac", "max_dex", "skill", "penalty", "does", "weight", "price", "source"), False, False, True))
 def _():
     s, w = hero("c-columns")
     p = catalog(w, "weapons")

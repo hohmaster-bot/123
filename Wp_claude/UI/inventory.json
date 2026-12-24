@@ -9409,6 +9409,18 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
+   "id": "window:CreationWindow/CreationWindow.module_box",
+   "area": "window:CreationWindow",
+   "label": "Ранниаг и общие / Все / Классик",
+   "kind": "list",
+   "owner": "CreationWindow",
+   "file": "wp/ui/creation_window.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:CreationWindow/CreationWindow.preview_button",
    "area": "window:CreationWindow",
    "label": "Предпросмотр",
@@ -12975,7 +12987,7 @@
   {
    "id": "window:PageWindow:catalogs/CatalogsPage.field_boxes.module",
    "area": "window:PageWindow:catalogs",
-   "label": "Игровой модуль: все / Классик / Псионика (SRD N.N, OGL)",
+   "label": "Ранниаг и общие / Все / Классик",
    "kind": "list",
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",

@@ -22,6 +22,8 @@ def facts(ch, m, view):
         gives.append(("pool", sp.give_amount, pool.name if pool is not None else sp.give_pool))
     if sp.give_balance:
         gives.append(("balance", sp.give_balance, ""))
+    if sp.give_balance_max:
+        gives.append(("balance_max", sp.give_balance_max, ""))
     if sp.give_status.get("name"):
         gives.append(("status", 0, str(sp.give_status["name"])))
     titles = {f.fid: f.title or f.fid for f in ch.feats}
@@ -61,6 +63,8 @@ def price_text(tr, row):
             out.append(tr("special.gives.status", name=name))
         elif kind == "balance":
             out.append(tr("special.gives.balance", n=n))
+        elif kind == "balance_max":
+            out.append(tr("special.gives.balance_max", n=n))
         else:
             out.append(tr("special.gives.pool", n=n, name=name))
     return ", ".join(out)

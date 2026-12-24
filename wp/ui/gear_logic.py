@@ -12,6 +12,7 @@ hover lines from the views (no game number is computed here; D25: the pages chan
 """
 from wp.app import attack_rows as ar
 from wp.app import change_text
+from wp.app import does
 from wp.app import effect_text as et
 from wp.app import gear_data as gd
 from wp.ui import attack_list as al
@@ -99,7 +100,7 @@ def source_text(tr, source):
     return tr("gear.source.catalog", id=tail) if head == "catalog" and tail else source
 
 
-def hover_lines(it, gear, tr, warn_color, qual=None, ch=None, brand=""):
+def hover_lines(it, gear, tr, warn_color, qual=None, ch=None, brand="", known=None):
     """(text, colour or "") lines of the item hover; qual = gear_data.qualification_offer (package 55: the levels of
     THIS item and the price of the next one, the button "Kvalifikaciya +1"); brand = its own line (Ranniag, modules.md)."""
     out = []
@@ -129,15 +130,13 @@ def hover_lines(it, gear, tr, warn_color, qual=None, ch=None, brand=""):
         out.append((tr("gear.hover.base_buff"), ""))
     elif gear["places"][it.iid] == gd.BASE:
         out.append((tr("gear.hover.stored"), ""))
-    eff = et.acting(tr, ch, it)
-    if eff:
-        out.append((tr("gear.hover.effects", list=", ".join(eff)), ""))
+    said = does.parts(tr, ch, it, known or {}, it.effects_on if it.activated else it.effects_off)
+    if said:                           # package 86 F3: what the thing does, one line everywhere
+        out.append((tr("gear.hover.does", list="; ".join(said)), ""))
     if it.damage_parts:                # package 73 C: what the weapon does besides its own dice
         own = ar.card_parts(ch, it)
         if own:
             out.append((tr("gear.hover.damage_parts", list=" + ".join(al.part_text(tr, p) for p in own)), ""))
-    if it.on_use:                      # package 73: the one-time part of a use
-        out.append((tr("gear.hover.on_use", list=", ".join(change_text.lines(tr, ch, it.on_use))), ""))
     if it.iid in gear["expendable"]:
         out.append((tr("gear.hover.quantity", n=it.quantity), ""))
     elif it.usage is not None and it.usage.charges_max:

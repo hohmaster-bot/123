@@ -8,7 +8,7 @@ arranged(ctx, kind, rows, sort) -> [(row or None, group id, group name)]: None =
 """
 from collections import namedtuple
 
-from wp.app import effect_text as et
+from wp.app import does
 from wp.app import ui_data
 from wp.catalog import store as cs
 from wp.commands import catalog_take_cmds as ct
@@ -18,18 +18,19 @@ from wp.rules_data import rules as rd
 
 Cell = namedtuple("Cell", "text key missing full")
 COLUMNS = {
-    "weapons": ("name", "damage", "crit", "hands", "level", "weight", "price"),
-    "armor_shields": ("name", "category", "ac", "max_dex", "skill", "penalty", "weight", "price"),
-    "items": ("name", "slot", "effects", "weight", "price"),
+    "weapons": ("name", "damage", "crit", "hands", "level", "does", "weight", "price"),
+    "armor_shields": ("name", "category", "ac", "max_dex", "skill", "penalty", "does", "weight", "price"),
+    "items": ("name", "slot", "does", "weight", "price"),
     "spells": ("name", "circle", "classes", "mana", "time", "price"),
     "feats": ("name", "price", "text"), "race_abilities": ("name", "price", "text"),
     "class_abilities": ("name", "price", "text"), "trainings": ("name", "price", "text"),
-    "weapon_groups": ("name", "scale", "difficulty"),
+    "weapon_groups": ("name", "scale", "difficulty", "does"),
     "": ("name", "type", "price"),
 }
 DEFAULT = ("name", "text")
 ARMOR_ORDER = ("armor", "shield")
 CATEGORY_ORDER = ("light", "medium", "heavy", "tower")
+CELL = 400                              # signs of the free column: the table cuts it to its width
 SHORT = 70                              # signs of a short text in a cell; the hover has all (UI, not a rule)
 NO_GROUP = ""                           # the folding group of a weapon without a group
 
@@ -45,6 +46,11 @@ class Context:
         if kind not in self.cache:
             self.cache[kind] = {e["id"]: str(e.get("name") or e["id"]) for e, _l in cs.merged(self.s.catalog(kind))}
         return self.cache[kind]
+
+    def statuses(self):
+        if "*statuses" not in self.cache:
+            self.cache["*statuses"] = does.statuses(self.s)
+        return self.cache["*statuses"]
 
 
 def word(tr, prefix, value):
@@ -118,22 +124,6 @@ def _damage(e):
     return cell_of(main + (" / " + other if other else ""))
 
 
-def _effects(ctx, e):
-    out = []
-    for field in ("effects_off", "effects_on", "effects"):
-        for d in e.get(field, ()) or ():
-            try:
-                out.append(et.effect(ctx.tr, ctx.ch, _record(d)))
-            except (KeyError, ValueError, TypeError, AttributeError):
-                continue
-    return short("; ".join(out))
-
-
-def _record(d):
-    from wp.app import effect_editor as ee
-    return ee.draft_effects((d,))[0]
-
-
 def cell(ctx, row, col):
     e, tr = row.entry, ctx.tr
     if col == "name":
@@ -175,8 +165,9 @@ def cell(ctx, row, col):
         return cell_of("%s / %s" % (speed or 0, mana or 0), int(speed or 0))
     if col == "slot":
         return cell_of(word(tr, "slot.", e.get("slot", "")))
-    if col == "effects":
-        return _effects(ctx, e)
+    if col == "does":                  # items: made from the data; the others: their text
+        said = does.of_entry(tr, ctx.ch, e, ctx.statuses()) if row.kind == "items" else does.plain(e)
+        return cell_of(said[:CELL], full=said)
     if col == "circle":
         return number(e.get("circle"))
     if col == "classes":

@@ -410,8 +410,11 @@ def _item(session, tr, lang, cell):
         if it.quantity <= 0:
             dim, why = True, tr("quick.none_left")
     on = bool(it.activated or it.equipped or it.in_hands)
-    from wp.app import org_data
-    return State(it.name, count, dim, on, why, it.text, gd.picture(session, it.iid), mark=ic.thing(session, it, gear),
+    from wp.app import does, org_data
+    said = "; ".join(does.parts(tr, session.character, it, does.statuses(session),       # package 86 F3
+                                it.effects_on if it.activated else it.effects_off))
+    text = NL.join(x for x in (tr("gear.hover.does", list=said) if said else "", it.text) if x)
+    return State(it.name, count, dim, on, why, text, gd.picture(session, it.iid), mark=ic.thing(session, it, gear),
                  stamp=org_data.stamp(session, it.iid))
 
 

@@ -103,6 +103,8 @@ def condition(ch, cid):
         return n is not None and guarded(ch, "pain", _sheet("pain")) >= n
     if cid.startswith(CHARGES_LEFT):       # package 37: "charges_left:feat:<id>" (the Mordon -4 counter)
         return _charges_left(ch, cid[len(CHARGES_LEFT):])
+    if cid.startswith(STANCE):             # package 86 F1: "stance:<feat id>" = that stance is the active one
+        return ch.active_stance == cid[len(STANCE):]
     if cid.startswith(STATUS_TAG):         # package 38: an active status with this tag (bleeding -> the x2 reminder)
         tag = cid[len(STATUS_TAG):]
         return any(tag in tuple(s.tags) for s in ch.statuses if ef.is_effective(s))
@@ -112,6 +114,7 @@ def condition(ch, cid):
 CHARGES_LEFT = "charges_left:"
 CAN_BE_FLANKED = "can_be_flanked"
 STATUS_TAG = "status_tag:"
+STANCE = "stance:"
 
 
 def _charges_left(ch, ref):

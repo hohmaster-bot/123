@@ -83,7 +83,9 @@ def node_params(session, wid):
 def targets(session):
     ch = session.character
     on_sheet = [e.weapon.name for e in ch.weapons]
-    catalog = [e["id"] for e, _l in cs.merged(session.catalog(GROUPS)) if not e.get("basic")]
+    from wp.app import module_view as mv                  # package 86 F4: the groups of this module
+    catalog = [e["id"] for e in mv.listed(session, [e for e, _l in cs.merged(session.catalog(GROUPS))])
+               if not e.get("basic")]
     named = [mst.named_id(it.iid) for it in ch.items if mst.can_be_named(it)]
     out = list(on_sheet)
     for wid in catalog + named:

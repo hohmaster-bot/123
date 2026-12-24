@@ -72,7 +72,7 @@ def armed(ch):
 
 def _typed(ch, mid, record):
     """The typed bonuses of this maneuver: the general ones and, with a weapon, the ones limited to it; stacked once."""
-    ids = av.scope_ids(record) if record is not None else frozenset()
+    ids = av.scope_ids(record, next((i for i in ch.items if i.iid == record.item), None)) if record is not None else frozenset()
     targets = (bo.CMB, bo.MANEUVER, PREFIX + mid, bo.ROLLS)
     found = [b for b in dv.all_bonuses(ch) if b.target in targets and (b.weapon is None or b.weapon in ids)]
     return bo.stack(blk.unblocked(ch, [replace(b, weapon=None, target=bo.CMB) for b in found], bo.CMB))

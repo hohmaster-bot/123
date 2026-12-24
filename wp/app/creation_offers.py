@@ -68,7 +68,7 @@ def _skills(tr, s):
 
 def _feats(tr, s):
     have, out = {f.fid for f in s.character.feats}, []
-    for e in cv.entries(s, "feats"):
+    for e in cv.listed(s, "feats"):
         if e["id"] not in have and e["id"] != cr.data()["literacy_feat"]:
             out.append(Offer(str(e.get("name") or e["id"]), rows.short(e.get("text") or e.get("description")),
                              "catalog_buy", _take(s, "feats", e["id"])))
@@ -80,11 +80,11 @@ def _abilities(tr, s):
     out, have = [], {f.fid for f in s.character.feats}
     race, cid = s.draft["race"].get("id", ""), s.draft["class"].get("id", "")
     for kind, head, owner in (("race_abilities", "race", race), ("class_abilities", "class", cid)):
-        for e in cv.entries(s, kind):
+        for e in cv.listed(s, kind):
             if owner and e.get(head) == owner and e.get("price") and e["id"] not in have:
                 out.append(Offer(str(e.get("name") or e["id"]), rows.short(e.get("text")), "catalog_buy",
                                  _take(s, kind, e["id"]), useful=True))
-    for e in cv.entries(s, "packs"):
+    for e in cv.listed(s, "packs"):
         if e.get("pack_kind") == "class_prof" and e.get("class") == cid:
             out.append(Offer(str(e.get("name") or e["id"]), tr("creation.short_prof"), "pack_buy",
                              _take(s, "packs", e["id"]), useful=True))
@@ -96,7 +96,7 @@ def _magic(tr, s):
     cid = s.draft["class"].get("id", "")
     entry = ui_data.catalog_entry(s, "classes", cid) if cid else None
     words = {str(entry.get("name", "")).casefold(), str(entry.get("name_en", "")).casefold()} - {""} if entry else set()
-    for e in cv.entries(s, "spells"):
+    for e in cv.listed(s, "spells"):
         if "catalog:" + e["id"] in have:
             continue
         mine = any(w in str(c).casefold() for c in e.get("classes", ()) for w in words)
@@ -118,7 +118,7 @@ def _body(tr, s):
 def _trainings(tr, s, tile):
     """The catalog trainings of a tile that have no purchase command of their own."""
     out = []
-    for e in cv.entries(s, "trainings"):
+    for e in cv.listed(s, "trainings"):
         if not e.get("purchase") and rows.tile_of_training(s, e["id"]) == tile:
             out.append(Offer(str(e.get("name") or e["id"]), rows.short(e.get("text")), "catalog_buy",
                              _take(s, "trainings", e["id"])))

@@ -26,6 +26,8 @@ from wp.app.session import Session  # noqa: E402
 from wp.model.character import Character, Spell, SpellUpgrade  # noqa: E402
 from wp.ui.page_window import open_page  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
+from wp.app import module_view
+module_view.put("classic", module_view.ALL)    # package 86 F4: this suite counts every module
 NL = chr(10)                # package 51: the spell hover has the cast lines after the text
 
 S = Suite("test_p42e")
@@ -104,7 +106,7 @@ def _catalog():
 # package 53: the shipped spell catalog = 2 samples + 2905 classic spells (circles 0-9)
 S.case("catalog", "the type spells has the filters circle and class; circles All, 0-9; circle 2 shows fire_dart; "
        "another type (feats) has only the default module filter (package 46 P3)",
-       (["circle", "classes"], 3194, [""] + [str(c) for c in range(10)], True, ["module"]))(_catalog)
+       (["circle", "classes", "module"], 3194, [""] + [str(c) for c in range(10)], True, ["module"]))(_catalog)
 
 
 def _shot():

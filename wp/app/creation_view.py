@@ -2,6 +2,7 @@
 marks of the steps, what is still open, and what the last change did to the numbers."""
 from wp.app import creation as cr
 from wp.app import creation_rows as rows
+from wp.app import module_view as mv
 from wp.app import ui_data
 from wp.catalog import store as cs
 from wp.model import class_view
@@ -27,11 +28,17 @@ def principle_level():
 
 # ------------------------------------------------------------------ races and classes
 
+def listed(session, kind):
+    """The entries a chooser of the creation offers (package 86 F4: those of the chosen modules)."""
+    return mv.listed(session, entries(session, kind))
+
+
 def races(session):
     """((id, name, own: a race of the chosen rule set), ...): the races of the rule set first."""
     mine = session.draft["rules"]
     found = [(e["id"], str(e.get("name") or e["id"]), e.get("module", "") == mine)
-             for e in entries(session, "packs") if e.get("pack_kind") == "race"]
+             for e in listed(session, "packs") if e.get("pack_kind") == "race"
+             or e.get("pack_kind") == "race" and e["id"] == session.draft["race"].get("id")]
     return tuple(sorted(found, key=lambda x: (not x[2], x[1])))
 
 

@@ -1,20 +1,37 @@
 """The table of the catalog page (package 79b part C; a part of wp/ui/tab_catalogs.CatalogsPage): the columns of the
 shown tab, the warning colour of a price that cannot be paid, sorting by a header, the folding groups of the weapons, the
 menu "More" of the rare buttons. What a cell says: wp/app/catalog_columns.py."""
+import textwrap
+
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QAction, QColor, QIcon, QPainter, QPixmap
-from PySide6.QtWidgets import QMenu, QPushButton
+from PySide6.QtWidgets import QMenu, QPushButton, QStyledItemDelegate, QStyleOptionViewItem
 
 from wp.app import catalog_columns as cc
 from wp.app import icons as ic
+from wp.app import module_view as mv
 from wp.app import ui_data
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui import stamp
 
 NEWLINE = "\n"
+TIP_SIGNS = 90                      # signs of one line of a long hover (UI, not a rule)
 RARE = ("new_file", "export_file", "import_file", "reset")       # under "More"
 FOLDED, SHUT = "\u25be", "\u25b8"         # the marks of an open and a folded group
+
+
+class OneLine(QStyledItemDelegate):
+    """A long text that stays in one line and is cut with "..." (package 86 F3)."""
+
+    def initStyleOption(self, option, index):
+        super().initStyleOption(option, index)
+        option.features &= ~QStyleOptionViewItem.WrapText
+        option.textElideMode = Qt.ElideRight
+
+
+def _wrapped(text):
+    return NEWLINE.join(textwrap.wrap(text, TIP_SIGNS)) if len(text) > TIP_SIGNS else text
 
 
 def _beside(code, sign, toks, side):
@@ -78,7 +95,18 @@ class CatalogList:
         self._columns(tr, cols)
         self.marks = [None if r is None else cells[id(r)] for r, _g in shown]
         self.fill([r for r, _g in shown], lines)
+        self._others(tr, s, kind, rows)
         self._sort_mark(kind)
+
+    def _others(self, tr, s, kind, rows):
+        """Package 86 F4: nothing here, but something in other modules: a button that shows it."""
+        choice, n = self.field_choice().get("module"), 0
+        if not rows and choice:
+            fields = dict(self.field_choice(), module=mv.ALL)
+            n = len(ui_data.catalog_index(s, self.source.currentData() or ui_data.ALL, kind or ui_data.ALL,
+                                          text=self.search.text(), fields=fields)["rows"])
+        self.others.setText(tr("module_view.more", n=n))
+        self.others.setVisible(bool(n))
 
     def lang(self):
         return self.block.win.lang() if self.block.win is not None else "ru"
@@ -88,6 +116,14 @@ class CatalogList:
         self.table.clearSpans()
         self.table.setColumnCount(len(cols))
         self.table.setHorizontalHeaderLabels([tr("catalog_col." + c) for c in cols])
+        kind = self.kind.currentData() or ""
+        self.table.free_column = (cols.index("does"), kind != "items") if "does" in cols else None
+        if "does" in cols:
+            self.table.setItemDelegateForColumn(cols.index("does"), self.one_line)
+        for i in range(len(cols)):
+            if cols[i] != "does":
+                self.table.setItemDelegateForColumn(i, None)
+            self.table.horizontalHeader().setSectionHidden(i, False)
 
     def decorate(self):
         """Hovers (the full text; the id in the editor mode), the warning colour of a price that cannot be paid, the
@@ -105,7 +141,7 @@ class CatalogList:
                     self.table.setSpan(i, 0, 1, len(self.cols))
                 continue
             for c, cell in enumerate(line):
-                tip = cell.full
+                tip = _wrapped(cell.full)
                 if cell.missing:
                     self.table.item(i, c).setForeground(warn)
                     tip = tr("catalog_col.missing", n=cell.missing)
@@ -198,6 +234,7 @@ class CatalogList:
         self.groups = []
         self._columns(tr, cols)
         self.fill(rows, texts)
+        self.others.hide()
         if s.editor_mode:
             for i, r in enumerate(rows):
                 if r is not None:

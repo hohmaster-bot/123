@@ -26,6 +26,8 @@ from wp.app.session import Session  # noqa: E402
 from wp.model.character import Character  # noqa: E402
 from wp.ui.page_window import open_page  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
+from wp.app import module_view
+module_view.put("classic", module_view.ALL)    # package 86 F4: this suite counts every module
 
 S = Suite("test_p39b")
 QAPP = QApplication.instance() or QApplication([])

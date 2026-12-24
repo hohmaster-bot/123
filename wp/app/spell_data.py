@@ -46,7 +46,11 @@ def catalog_rows(session):
     ch = session.character
     taken = {s.source[len("catalog:"):] for s in ch.spells if s.source.startswith("catalog:")}
     out = []
+    from wp.app import module_view as mv                  # package 86 F4
+    mid = mv.mid_of(session)
     for e, _layer in cs.merged(session.catalog("spells")):
+        if e["id"] not in taken and not mv.shows(e, mid):
+            continue
         try:
             circle = int(e.get("circle", 0))
         except (TypeError, ValueError):

@@ -13,11 +13,14 @@ Package 46: a search box (P2: by the Russian / English name, live, with every fi
 TABS (P3: All + one per kind; the type chooser stays hidden as the state), each tab with ITS filters (data:
 wp/catalog/data/catalog_filters.json; a choice or a from / to range); the module filter (P4: the module list).
 """
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QTabBar
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QPushButton, QTabBar
 
 from wp.app import gear_data, ui_data
+from wp.app import module_view as mv
 from wp.i18n import i18n
-from wp.ui.catalog_list import CatalogList
+from wp.ui import components as cp
+from wp.ui.catalog_list import CatalogList, OneLine
 from wp.ui.tab_pages import Page
 
 SPELLS = "spells"
@@ -74,6 +77,7 @@ class CatalogsPage(CatalogList, Page):
         self.field_kind = None
         self.filter_row.addStretch(1)
         self.labels = {}
+        self.one_line = OneLine(self.table)
         self.sort, self.folded, self.cols = {}, set(), ()     # both kept while the window is open
         head = self.table.horizontalHeader()
         head.setSectionsClickable(True)
@@ -81,6 +85,10 @@ class CatalogsPage(CatalogList, Page):
         self.table.cellClicked.connect(self.row_clicked)
         self.table.itemSelectionChanged.connect(self.update_take)
         self._more_menu()
+        self.others = cp.by_key(QPushButton(), "other_modules")     # package 86 F4
+        self.others.clicked.connect(lambda _=False: self.choose_module(mv.ALL))
+        self.others.hide()
+        lay.addWidget(self.others, 0, Qt.AlignLeft)
 
     def _type_changed(self, i):
         if self.kind.currentIndex() != i:
@@ -197,6 +205,9 @@ class CatalogsPage(CatalogList, Page):
         values = ix["field_values"]
         for f, box in self.field_boxes.items():
             name = tr("catalog.field." + f)
+            if f == "module":                  # package 86 F4: one choice for every list of the program
+                self._module_box(tr, s, box)
+                continue
             self._fill_box(box, tr("tabs_page.catalogs.all_values", field=name),
                            [(self.value_text(tr, s, f, v), v) for v in values.get(f, ())])
         for f, (lo, hi) in self.range_boxes.items():
@@ -206,6 +217,23 @@ class CatalogsPage(CatalogList, Page):
                            [(tr("tabs_page.catalogs.range_from_value", field=name, value=v), v) for v in nums])
             self._fill_box(hi, tr("tabs_page.catalogs.range_to", field=name),
                            [(tr("tabs_page.catalogs.range_to_value", field=name, value=v), v) for v in nums])
+
+    def _module_box(self, tr, s, box):
+        mid = mv.mid_of(s)
+        box.blockSignals(True)
+        box.clear()
+        for v, text in mv.options(tr, mid):
+            box.addItem(text, v)
+        box.setCurrentIndex(max(0, box.findData(mv.choice(mid))))
+        box.blockSignals(False)
+        if not box.property("module"):
+            box.setProperty("module", True)
+            box.currentIndexChanged.disconnect()
+            box.currentIndexChanged.connect(lambda _=0, b=box: self.choose_module(b.currentData()))
+
+    def choose_module(self, value):
+        mv.put(mv.mid_of(self.session), value)
+        self._show()
 
     def field_choice(self):
         out = {f: b.currentData() for f, b in self.field_boxes.items() if b.currentData()}

@@ -55,6 +55,7 @@ class Special:
     save_dc: str = ""                  # a number or a formula ("13 + style")
     text_hit: str = ""                 # said "if it hit"
     at_start: bool = False             # offered in the strip when a combat starts
+    give_balance_max: int = 0          # package 86 F2: that much of the lost maximum of the balance comes back
     die_set: str = ""                  # package 85: the weapon die becomes this one ("urona 1d12")
 
     def __post_init__(self):
