@@ -190,7 +190,14 @@ def s36(p):
         p.choose(d.kind, value=kind)
         n = len(d.ids)
         p.click(d.buttons["add"], force=True)
-        p.click(p.win.form_dialog.save_button, force=True)
+        if kind == "maneuvers":       # package 83 C4: the window of a special attack, and it asks for a name
+            from PySide6.QtWidgets import QDialogButtonBox
+            sp = p.win.special_dialog
+            p.type(sp.name, "Own 77")
+            box = sp.findChild(QDialogButtonBox)
+            p.click(box.button(QDialogButtonBox.Ok) or box.button(QDialogButtonBox.Save), force=True)
+        else:
+            p.click(p.win.form_dialog.save_button, force=True)
         d.reload()
         p.check("%s: a new one" % kind, n + 1, len(d.ids))
         p.row(d.list, len(d.ids) - 1)

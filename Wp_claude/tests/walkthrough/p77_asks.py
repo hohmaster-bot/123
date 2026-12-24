@@ -149,6 +149,21 @@ def pick(p, pg, name):
     return at
 
 
+def press(p, b):
+    """A button of the catalog window; the file actions stand under "More" as menu actions."""
+    if hasattr(b, "window"):
+        p.click(b, force=True)
+    else:
+        b.trigger()
+        pump()
+
+
+def told(pg, how):
+    """What the report names: the button, or the id of a menu action (it has no window of its own)."""
+    b = pg.buttons[how]
+    return b if hasattr(b, "window") else "window:PageWindow:catalogs/CatalogsPage.more." + how
+
+
 @part
 def share(m):
     from PySide6.QtGui import QGuiApplication
@@ -163,6 +178,9 @@ def share(m):
     pg.source.setCurrentIndex(pg.source.count() - 1)
     pump()
     d = pr.opened(p, lambda: pg.press("new_entry"))
+    if hasattr(d, "pick"):                                     # package 79b: a chooser stands before the form
+        p.click(d.buttons["spell"], force=True)
+        d = p.win.form_dialog
     d.set_text("name", "Spark 77")
     d.set_text("description", "a small spark")
     d.set_text("duration", "3 rounds")
@@ -175,7 +193,7 @@ def share(m):
     pump()
     out = os.path.join(p.tmp, "shared77.json")
     p.win.answer_path = out
-    p.click(pg.buttons["export_file"], force=True)
+    press(p, pg.buttons["export_file"])
     with open(out, encoding="utf-8") as f:
         data = f.read()
     print("code", len(code), "file", len(data))
@@ -189,11 +207,11 @@ def share(m):
             f.write(data)
         p.win.answer_text, p.win.answer_path = code, path
         pg = catalog(p, "spells")
-        proved(p, pg.buttons[how], pick(p, pg, "Spark 77") is None, "the second player does not have it yet")
-        p.click(pg.buttons[how], force=True)
+        proved(p, told(pg, how), pick(p, pg, "Spark 77") is None, "the second player does not have it yet")
+        press(p, pg.buttons[how])
         pg = catalog(p, "spells")
         at = pick(p, pg, "Spark 77")
-        proved(p, pg.buttons[how], at is not None and pg.selected().entry.get("duration") == "3 rounds", "the spell is in the catalog with its texts")
+        proved(p, told(pg, how), at is not None and pg.selected().entry.get("duration") == "3 rounds", "the spell is in the catalog with its texts")
         if at is not None:
             p.click(pg.buttons["add"], force=True)
             print("on the sheet", [x.name for x in p.session.character.spells if x.name == "Spark 77"],
