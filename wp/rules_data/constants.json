@@ -193,6 +193,10 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+   "wp/ui/roll20_ui.py": {
+    "TICK_MS": "UI, not a rule; package 86",
+    "LEAVE_S": "UI, not a rule; package 86"
+   },
     "wp/ui/stamp.py": {
       "LEAST": "UI, not a rule; package 84",
       "THIRD": "UI, not a rule; package 84",
@@ -664,6 +668,24 @@
     }
   },
   "inline": {
+   "wp/roll20/client.py": {
+    "4": "the length of a path prefix, not a rule; package 86"
+   },
+   "wp/roll20/links.py": {
+    "3": "the parts of a websocket address, not a rule; package 86"
+   },
+   "wp/roll20/worker.py": {
+    "2": "a time to end the thread, not a rule; package 86"
+   },
+   "wp/roll20/ws.py": {
+    "2": "websocket protocol (RFC 6455); package 86",
+    "4": "websocket protocol; package 86",
+    "8": "websocket protocol; package 86",
+    "15": "websocket protocol; package 86",
+    "16": "websocket protocol; package 86",
+    "127": "websocket protocol; package 86",
+    "65536": "websocket protocol; package 86"
+   },
     "wp/ui/tab_gear.py": {
       "2": "a picture and its stamp side by side (UI, not a rule; package 84)"
     },

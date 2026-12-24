@@ -254,12 +254,15 @@ class BarBlock(OnPlate, Block):
         self.message.setWordWrap(True)
         self.message.hide()
         self.box.addWidget(self.message)
+        self.roll = None                   # package 86 R: the mark "Roll20"
 
     def retranslate(self, tr):
         self.stale = True
 
     def tail(self):
-        return [self.undo, self.fold, self.more, self.add, self.edit]
+        if self.roll is None and getattr(self.lite.win, "roll20", None) is not None:
+            self.roll = self.lite.win.roll20.new_mark()
+        return [b for b in (self.roll,) if b is not None] + [self.undo, self.fold, self.more, self.add, self.edit]
 
     def show_pages(self, tr, pages, now):
         want = tuple(p["id"] for p in pages)
@@ -277,6 +280,8 @@ class BarBlock(OnPlate, Block):
             for b in list(self.pages.values()) + self.tail():
                 self.row.addWidget(b)
                 b.show()
+        if self.roll is not None:
+            self.lite.win.roll20.show_marks()
         for p in pages:
             b = self.pages[p["id"]]
             b.setText(" ".join(x for x in (kt.key_of(self.lite.session, kt.PAGE + p["id"]), ld.page_name(tr, p)) if x))

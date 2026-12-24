@@ -20,7 +20,7 @@ from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
 from wp.i18n import i18n
 from wp.i18n import numbers as num
 from wp.app import change_text, ui_data
-from wp.ui import big_tabs, hold_keys, look, menus, note_marks, qt_words
+from wp.ui import big_tabs, hold_keys, look, menus, note_marks, qt_words, roll20_ui
 from wp.ui import components as cp
 from wp.ui import theme_logic as thl
 from wp.ui.board import GAP, Board
@@ -79,6 +79,7 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(self.scroll)
         self._build()
         menus.build(self)
+        self.roll20 = None if preview else roll20_ui.Thrower(self)   # package 86 R: throws into Roll20
         self.statusBar().messageChanged.connect(lambda text: self.statusBar().setVisible(bool(text)))
         self.statusBar().hide()
         session.subscribe(self.on_topics)
@@ -229,6 +230,8 @@ class MainWindow(QMainWindow):
         tr = self.tr
         self.update_title()
         menus.retranslate(self, tr)
+        if getattr(self, "roll20", None) is not None:
+            self.roll20.show_marks()
         self.hint.retranslate(tr)
         self.hint.setVisible(self.session.hint_visible(self.hint.hint_id))
         for b in self.blocks.values():

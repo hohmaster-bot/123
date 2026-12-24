@@ -320,6 +320,7 @@ begin
   if not DirExists(Data) then
     exit;
   DelTree(Data + '\log', True, True, True);
+  DelTree(Data + '\roll20', True, True, True);
   DelTree(Data + '\selftest-tmp', True, True, True);
   Left := False;
   if FindFirst(Data + '\backup-before-*', Found) then

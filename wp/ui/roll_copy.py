@@ -13,6 +13,7 @@ from wp.app import roll_text as rt
 from wp.app import special_rows as sr
 from wp.app import standard_rows as sdr
 from wp.ui import components as cp
+from wp.ui import roll20_ui
 
 SAVES = ("fort", "ref", "will")          # the numbers that are a roll of the player
 MARK = "\u29c9"                            # the small "copy" sign of a row
@@ -34,8 +35,10 @@ def say(win, text):
 
 
 def put(win, text, what):
+    """THE place of every copied roll; package 86 R: when the player chose it, the same text goes into Roll20."""
     clipboard(win).setText(text)
     say(win, win.tr("roll.copied", what=what))
+    roll20_ui.throw(win, text, what)
 
 
 def fmt(session):

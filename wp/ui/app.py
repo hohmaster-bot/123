@@ -14,7 +14,7 @@ import traceback
 from wp.app import paths, report_log, upkeep
 from wp.app.session import Session
 from wp.i18n import i18n
-from wp.ui import demo
+from wp.ui import demo, roll20_ui
 from wp.ui.shell_data import SHELL
 
 SELFTEST_ARG = "--selftest"            # package 80: hidden, for the check of a built program (wp/ui/selftest.py)
@@ -186,6 +186,7 @@ def main(argv=None):
     if not lite_mode.of(win).start():      # package 75: the tray icon, the global keys; the mode of the start
         win.show()
     code = app.exec()
+    win.roll20.stop(roll20_ui.LEAVE_S)      # package 86 R: the connection is ended, the window of Roll20 stays
     try:
         report.note_journal(session.character)
         write_log(app, win, report, base)

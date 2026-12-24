@@ -1,0 +1,18 @@
+{
+ "note": "Package 86 R: the signs of the chat of Roll20 and the times. A wrong selector is repaired here and nowhere else.",
+ "selectors": {
+  "field": "#textchat-input textarea, textarea[title=\"Text Chat Input\"]",
+  "button": "#chatSendBtn, #textchat-input button, #textchat-input .btn",
+  "message": "#textchat .message"
+ },
+ "times": {
+  "connect_s": 2,
+  "answer_s": 15,
+  "poll_s": 2,
+  "stale_s": 20,
+  "grace_s": 5,
+  "start_s": 90,
+  "pause_ms": 120,
+  "look_ms": 1500
+ }
+}
