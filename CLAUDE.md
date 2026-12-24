@@ -6,11 +6,13 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 84: the combat log with the undo of ONE line (`wp/commands/fight_turn.py`, `wp/app/steps.py`,
-`wp/ui/fight_log_window.py`), organisations / brands of Ranniag (`wp/model/organisations.py`, `wp/app/org_data.py`,
-`wp/ui/stamp.py`; RULES/modules.md), the end of a mission with a chance not to lose item HP (`wp/model/mission.py`), a
-status for N attacks, a group that follows its catalog (`wp/app/group_follow.py`). A NEW library module in wp/ makes
-the update installer refuse (ARCH/build.md). Report `Wp_claude/tests/PACKAGE84_REPORT.md`; open Q495, Q551-Q563.
+Last package: 85: a weapon with its own name continues its style (`wp/model/mastery.py`), the three styles of Ranniag,
+the organisation «Малефикус», goods of six shops (files `wp/catalog/data/<kind>__ranniag.json` beside the main file of
+the kind, `wp/catalog/store.py`; entry field `organisation` = the brand comes with the thing). Report
+`Wp_claude/tests/PACKAGE85_REPORT.md`; open Q495, Q564-Q575. Before it 84: the combat log with the undo of ONE line
+(`wp/commands/fight_turn.py`, `wp/app/steps.py`, `wp/ui/fight_log_window.py`), organisations of Ranniag
+(`wp/model/organisations.py`, `wp/ui/stamp.py`; RULES/modules.md), a status for N attacks, a group that follows its
+catalog (`wp/app/group_follow.py`). A NEW library module in wp/ makes the update installer refuse (ARCH/build.md).
 Before it 83: special attacks (`wp/model/special.py`, `wp/commands/special_cmds.py`), style level lines + stance
 price + the start-of-combat strip, actions spent by the press, the aimed / aggressive attack and ten maneuvers for
 everybody (`wp/model/standard.py`), the outer circle of the wheels (never «кольцо»; `wp/app/radial_ways.py`,

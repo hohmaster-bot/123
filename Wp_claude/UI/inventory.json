@@ -12985,6 +12985,18 @@
    "note": "Каталог"
   },
   {
+   "id": "window:PageWindow:catalogs/CatalogsPage.field_boxes.organisation",
+   "area": "window:PageWindow:catalogs",
+   "label": "Бренд: все / Корпус Гача / Железный Кулак",
+   "kind": "list",
+   "owner": "CatalogsPage",
+   "file": "wp/ui/tab_catalogs.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Каталог"
+  },
+  {
    "id": "window:PageWindow:catalogs/CatalogsPage.more",
    "area": "window:PageWindow:catalogs",
    "label": "Ещё ▾",

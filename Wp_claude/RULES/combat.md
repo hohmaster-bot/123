@@ -262,6 +262,11 @@ same tick. A free attack by a maneuver is not built.
   ones can be excluded).
 - The resource of a style is an ordinary resource; it changes only by hand and where a special attack says.
 
+- Three styles of Ranniag ship in the catalog [OWNER 2026-12-24, package 85] (the documents of the owner; active only
+  in the rules «Ранниаг»): Mē liquescit (hand to hand, the counter Искра), Nīnia Agit (wand and instruments, the
+  counter Ритм), Semper Elīgit (bows and CQB). Data: wp/catalog/data/weapon_groups__ranniag.json. A technique or a
+  line may have «до уровня»: an improved one replaces it. A counter may have its number for the start of a fight.
+
 ## Start of combat [OWNER 2026-12-23, package 83 D]
 - At the start of a combat a quiet strip (not a window) stands at the top of "Reminders" (opened by itself even when
   folded; in Lite the panel "Reminders", or the panel "Fight" on a page without it): "A fight begins: use, if you can".
