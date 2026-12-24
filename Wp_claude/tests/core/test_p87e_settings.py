@@ -20,12 +20,16 @@ from wp.settings import store as st  # noqa: E402
 
 S = Suite("test_p87e_settings")
 SAMPLES = os.path.join(HERE, "..", "samples_settings")
+STRIP = ("temp_hp", "attention", "initiative")
 WRONG = (None, 7, -5, 10 ** 9, "nonsense", True, [], [3], {}, {"x": 1}, 0.5)
 
 
 def sample(name="2026.12.24.4"):
     with io.open(os.path.join(SAMPLES, name + ".json"), encoding="utf-8") as f:
-        return json.load(f)
+        data = json.load(f)
+    for prof in data["profiles"]["classic"]:       # the second strip of the player (every shipped sample has it empty)
+        prof["strips"] = [list(STRIP)]
+    return data
 
 
 def paths(v, way=()):
@@ -71,6 +75,7 @@ def faults(app):
         lite.name_key(p)
     for form in cl["doll"].values():
         out += ["doll"] if isinstance(form, tuple) and not all({"id", "x", "y", "width", "height"} <= set(r) for r in form) else []
+    out += [] if all(isinstance(c, str) for s in cl["strips"] for c in s) else ["strips"]
     radial_menus.kept(cl)
     dict(radial_menus.outer_off(cl))
     radial_menus.outer_scroll(cl)
@@ -130,6 +135,18 @@ def _():
 def _():
     data = sample()
     return st.to_data(st.from_data(data))["profiles"] == data["profiles"] and qc.LAYOUT is not None
+
+
+@S.case("strips", "the second strip under the window stays, in the profile and in a design; only its broken part goes",
+        ([list(STRIP)], [list(STRIP)], [["attention"]]))
+def _():
+    data = sample()
+    data["designs"] = [{"id": "d1", "name": "D", "content": {"classic": {"strips": [list(STRIP)]}}}]
+    app = st.from_data(data)
+    broken = st.from_data(put(sample(), ("profiles", "classic", 0, "strips"), [["attention", 7], "x", None]))
+    return ([list(s) for s in st.profile(app, "classic")["strips"]],
+            [list(s) for s in app.designs[0]["content"]["classic"]["strips"]],
+            [list(s) for s in st.profile(broken, "classic")["strips"]])
 
 
 @S.case("unknown", "what a newer version added stays", ("kept", 5))

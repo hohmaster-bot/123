@@ -6,6 +6,7 @@ from wp.settings import schema as sch
 
 LISTS = {"panels": "panel", "cells": "cell", "elements": "element", "radial_menus": "", "notes": "", "pages": "", "strips": None,
          "quick_layout": None}          # the records of a list: the table of their fields; "" = needs an id; None = as it is
+STRIPS = "strips"                      # not records: every strip is a list of the ids of its cells
 NEEDS = {"pages": {"panels": list}, "radial_menus": {"source": str, "items": list}, "notes": {"target": str, "text": str}}
 TOP = {"values": dict, "profiles": dict, "active": dict, "quick_buttons": list, "images": list, "image_for": dict,
        "designs": list, "design": str, "owners": dict, "owner": str, "counter": int, "retired": list}
@@ -34,6 +35,8 @@ def _fields(rec, table):
 def _records(name, rows, shipped):
     """The records of one list; what a record lost comes from the shipped one with its id."""
     table = LISTS.get(name)
+    if name == STRIPS:
+        return [[c for c in r if isinstance(c, str)] for r in rows if isinstance(r, (list, tuple))]
     if table is None:
         return [r for r in rows if isinstance(r, dict)]
     own = {r["id"]: dict(r) for r in shipped or () if hasattr(r, "items") and "id" in r}

@@ -33,6 +33,8 @@ ENTRIES = [
          new="        if False:", suites=U, rule="the reminders without room are folded, never a list of 0 px"),
     dict(id="p87a2-settings-raw", file="wp/settings/heal.py", old="        if v is None or like is not None and not _fits(v, like):\n            continue\n",
          new="", suites=H, rule="E1: a field that cannot be read = its default"),
+    dict(id="p87a2-strip-lost", file="wp/settings/heal.py", old="    if name == STRIPS:\n", new="    if name is STRIPS and not rows:\n",
+         suites=H, rule="E1: the second strip of the player is kept"),
     dict(id="p87a2-crash-silent", file="wp/app/crash_trace.py", old="            faulthandler.enable(file=self.file, all_threads=True)\n",
          new="", suites=T, rule="E2: a crash leaves its lines"),
     dict(id="p87a2-shutdown-crash", file="wp/app/crash_trace.py", old="    if lines and lines[-1] == CLOSING:\n        return ()\n",
