@@ -11,7 +11,7 @@ Last package: 87A2: an ability works by ONE press and gives data, never code by 
 `wp/storage/entry_fill.py`); gifts of the GM in the creation (`wp/app/creation_gm.py`); `Spell.hit` = two throws and two cells
 of the wheel; the ways of moving = `wp/rules_data/moves.json`; settings are repaired in ONE place (`wp/settings/heal.py`, a
 sample per release in `tests/samples_settings/`); the trace of a crash `wp/app/crash_trace.py`; random presses
-`tests/live/random_press.py`. Report `Wp_claude/tests/PACKAGE87A2_REPORT.md`; open Q584-Q588, Q590, Q592-Q601.
+`tests/live/random_press.py`. Report `Wp_claude/tests/PACKAGE87A2_REPORT.md`; open Q584-Q588, Q590, Q592-Q600, Q602.
 Before it 87A: the damage is a throw of its own (`wp/app/strikes.py`, `wp/model/strike.py`), movements of the round
 (`wp/model/movement.py`), the wheel of the attacks (`wp/app/strike_wheel.py`). Before it 86: throws into Roll20 by a click (`wp/roll20/`, own browser window), words of a rule set
 (`wp/i18n/names.py`, marks `{~balance.gen}`), the module filter (`wp/app/module_view.py`), «Тренировка» = one table and

@@ -261,5 +261,18 @@ S.case("41", "41 secrets, each with its mark; the levels are 1-6", (41, {"counts
 S.case("numbers", "familiar competence 3 at level 1, 4 at 3", [3, 4])(
     lambda: [cv.formula_value(hero(n, "otst_familiar"), "3 + level / 3") for n in (1, 3)])
 
+@S.case("bare-fist", "a sheet without the card of the fist: 1d2 / 1d3 all the same, the attack and the sheet are not touched; another "
+        "lost weapon has no dice", (("1d2", "1d3"), 2, ("1d2", "1d3"), (), ("", "")))
+def _():
+    from wp.model import factory, records as rec
+    from wp.model.character import AttackRecord, Character
+    old, new = Character(), factory.new_character()
+    a = av.attack(old, rec.default_unarmed())
+    b = av.attack(new, rec.default_unarmed())
+    strong = replace(old, abilities=dict(old.abilities, str=replace(old.abilities["str"], base=14)))
+    return (a.dice, av.attack(strong, rec.default_unarmed()).damage, b.dice, old.items,
+            av.bare_dice(AttackRecord(rid="x", item="gone", group="contact")))
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

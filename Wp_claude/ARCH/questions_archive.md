@@ -818,3 +818,4 @@ Where the answer lives: ARCH/decision_log.md. Add new moved entries at the END; 
   Closed (owner, package 87A2): done: the field «нужен бросок на попадание» (classes_magic.md "Spells with a roll to hit").
 - Q591 | Пакет 87A: каталожные заклинания, которые переносят самого заклинателя (телепорт, дверь измерений, Bladed Dash и т.п., 14 штук), помечены как движение. Верно? | да | да |
   Closed (owner, package 87A2): no: a teleport is no movement, the mark is taken off the 14 spells; the tick in the form stays.
+- Q601 | Пакет 87А2, вопрос владельца «урон без кубика?»: у старых героев Demo, Demo 2 и Demo 3 нет карточки «Рукопашный бой», поэтому урон кулака у них без кубика (у Demo 3: Сила +2, Боль −6 = −4). У новых героев карточка есть (1d3). Давать её старым героям при открытии? | ничего не меняем, герои не тронуты | давать при открытии |

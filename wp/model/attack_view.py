@@ -15,8 +15,10 @@ rounded DOWN, negative applied once. Morale and pain never touch the lucky die o
 the crit die. Crit hint (text only): x2 -> +0, x3 -> +4, x4 -> +8.
 """
 from dataclasses import dataclass, replace
+from functools import lru_cache
 from typing import Any, Tuple
 
+from wp.catalog import store as cs
 from wp.catalog.feats_catalog import FINESSE, has_flag
 from wp.core import bonuses as bo
 from wp.core import effects as ef
@@ -327,7 +329,7 @@ def attack(ch, record, extra=()):
                       crit_hint=crit_hint(item.crit_mult if item is not None else DEFAULT_CRIT_MULT),
                       crit_mult=(item.crit_mult if item is not None else int(DEFAULT_CRIT_MULT))
                       + _scoped(blk.unblocked(ch, bonuses, CRIT_MULT), CRIT_MULT, ids),
-                      dice=dice_row(item, 1) if item is None or dv.works(ch, item) else ("", ""),
+                      dice=bare_dice(record) if item is None else dice_row(item, 1) if dv.works(ch, item) else ("", ""),
                       item_state=itm.state(item, dv.picks(ch, item)) if item is not None else itm.OK,
                       lucky=wpn.lucky_threshold(rec.group_picks(ch, record.group), weapon_enchant(ch, item),
                                                 lucky_extra(blk.unblocked(ch, bonuses, bo.LUCKY), ids)),
@@ -345,6 +347,18 @@ def hand_fields(ch, record):
     main = record.main_hand or rd.const("hands.main_default", ch)
     side = "" if rec.is_unarmed(ch, record.item) else hd.side_of(ch, record.item)
     return {"hand": side, "main_hand": main, "off_hand": side in hd.SIDES and side != main}
+
+
+@lru_cache(maxsize=1)
+def _fist():
+    card = next((e for e in cs.load_shipped("weapons").entries if e["id"] == itm.UNARMED_KIND), {})
+    return (str(card.get("damage_small", "")), str(card.get("damage_medium", "")))
+
+
+def bare_dice(record):
+    """A sheet without the start card (made before it): the fist has the dice of its catalog card, never none (owner,
+    package 87A2). Only the dice: the card itself is not put on the sheet."""
+    return _fist() if record.item == UNARMED else ("", "")
 
 
 def dice_row(item, row):

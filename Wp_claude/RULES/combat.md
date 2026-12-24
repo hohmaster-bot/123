@@ -162,6 +162,7 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
 
 ## Unarmed [OWNER]
 - Unarmed combat is always available: the attack list always has the unarmed attack next to the weapons in hand.
+- [OWNER, package 87A2] Its damage always has a die: a sheet without the card takes the dice of the catalog card (1d2 small, 1d3 medium).
 
 ## Natural attacks [OWNER, package 76 D]
 - Claws, a bite, a tail, horns ... are NOT a doll slot. They are attack rows like the unarmed attack, given by a source: an ability
