@@ -921,6 +921,19 @@
    "doll",
    "log"
   ],
+  "set_weapon_continues": [
+   "resources",
+   "maneuvers",
+   "sheet",
+   "attacks",
+   "defense",
+   "combat",
+   "training",
+   "trainings",
+   "items",
+   "doll",
+   "log"
+  ],
   "set_weapon_use": [
    "resources",
    "maneuvers",

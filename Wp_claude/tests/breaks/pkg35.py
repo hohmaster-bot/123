@@ -68,9 +68,8 @@ L2 = ("storage/test_ui_logic35b.py",)
 UI2 = ("ui/test_p35b.py",)
 ENTRIES += [
     dict(id="p35-strip-morale-total", file="wp/ui/state_line.py",
-         old="pl.signed(session.view(\"sources\", number=MORALE)[\"total\"])",
-         new="pl.signed(session.view(\"combat\")[\"morale\"][\"stored\"])",
-         suites=UI2 + ("ui/test_p70e.py",), rule="pkg 35: the morale of the header equals its Sources total (manual rows / effects included)"),
+         old='MORALE: (pl.signed(session.view("combat")["morale"]["bonus"]), ""),',
+         new='MORALE: (pl.signed(session.view("combat")["morale"]["stored"]), ""),', suites=UI2 + ("ui/test_p70e.py",), rule="pkg 35: the morale of the header equals its Sources total (manual rows / effects included)"),
     dict(id="p35-strip-load-category", file="wp/ui/strip_logic.py",
          old='        cat = pl.load_category(ld["carried_l"], ld["light_max_l"], ld["heavy_max_l"])',
          new="        cat = pl.LIGHT", suites=L2, rule="gear.md: the strip names the load category"),

@@ -278,6 +278,8 @@ The program only shows: it never takes a roll and never puts the status on by it
 - bonus = trunc(scale / 2): -10 -> -5, +10 -> +5, +/-1 per 2 steps.
 - Only while combat is active. One button start/end combat (text switches). Inactive -> morale ignored.
 - End of combat resets the morale scale to 0 [OWNER].
+- [OWNER 2026-12-24, package 85] One word, one number: the state line (full and Lite) shows the BONUS / penalty that works on
+  the rolls (as the pressure line does), coloured by its sign; the hover names both the bonus and the scale.
 - At <= -5 show "We are losing!", at >= +5 "We are winning!". Nice-to-have: record max/min morale of the fight.
 - Examples: scale 3 -> +1; scale -4 -> -2; scale 1 -> 0.
 
@@ -589,6 +591,11 @@ same tick. A free attack by a maneuver is not built.
 - A style may say "works only in the stance": without the active stance its special attacks and lines are off (single
   ones can be excluded).
 - The resource of a style is an ordinary resource; it changes only by hand and where a special attack says.
+
+- Three styles of Ranniag ship in the catalog [OWNER 2026-12-24, package 85] (the documents of the owner; active only
+  in the rules «Ранниаг»): Mē liquescit (hand to hand, the counter Искра), Nīnia Agit (wand and instruments, the
+  counter Ритм), Semper Elīgit (bows and CQB). Data: wp/catalog/data/weapon_groups__ranniag.json. A technique or a
+  line may have «до уровня»: an improved one replaces it. A counter may have its number for the start of a fight.
 
 #### Start of combat [OWNER 2026-12-23, package 83 D]
 - At the start of a combat a quiet strip (not a window) stands at the top of "Reminders" (opened by itself even when
@@ -2570,6 +2577,21 @@ way (nothing in the file is lost). A group changed in the catalog reaches the ch
 that was closed is refreshed on opening from the player's OWN catalog (one journal line). A technique removed from the
 group goes without an error and comes back when it is back; a changed name is seen everywhere.
 
+#### A weapon with its own name continues its style [OWNER 2026-12-24, package 85]
+Owner words: a personal weapon is of the same style or its direct continuation, and gets all its bonuses.
+- The parents of a named node are ALWAYS the groups the thing has now (computed on read, Character.weapon_catalog); the
+  stored ones count only when the thing is gone.
+- The group it continues: the field of the thing «Продолжает» ("" = automatic: a style before a plain group, then the
+  highest level). Shown in the item form beside «Использовать как», for a weapon trained by name with two or more groups.
+- Its level = the larger of its own and the level of the continued group. Training prices are counted as before.
+- Picks: slot by slot, its own first; an empty slot takes the pick of the continued group. Never both in one slot; a
+  taken pick that breaks the rules of repeating is left out (mastery.picks_of, the one place). The sheet says «от стиля X».
+- The continued level opens nothing of ANOTHER group of the thing (techniques count the named weapon's own level there).
+  Automatic way: at an equal level the weapon by its name wins over the group it continues.
+- Tests: style 6 with picks in 5 and 6, knife by name 0 -> level 6 and both picks; knife 7 with its own pick in 5 -> own
+  in 5, the style's in 6, 7 free; the style written later; the style taken off; two groups; a status «×3» of the style
+  goes down by an ordinary attack. A character without a named weapon: nothing changes.
+
 #### Weapon card details [OWNER]
 - Shield as a weapon [OWNER, package 5]: a shield can be used as a weapon, improvised (group "Contact") or as a
   separate weapon with its own rules (then the card lists its groups). A shield in a hand has BOTH its shield bonus to
@@ -3591,6 +3613,22 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   HP, lost 1 HP (left of most), lost 1 charge (left), broken or used up (only what came to 0 by this wear; «сломан» at
   half HP is not listed). A thing with «Удалять, когда закончится» is named before it goes. One undo brings all back.
 - Test: chance 70, rolls 43, 88, 70, 71 for four things of 2 HP -> 2, 1, 2, 1.
+
+#### Товары лавок и «Малефикус» [OWNER 2026-12-24, package 85]
+- Шестой отдел: «Малефикус» (`maleficus`): сопротивление заклинаниям 8 (не складывается, действует большее: эффект с
+  пометкой replace, Q571); строки «Общество 3+» (Стойкость +2), «Мрачный Путь 1+» (квирки дешевле на 1 духа, текст),
+  «Вигна Иллюмина 1+» (сопротивление огню 3), «Стальной Змей 1+» (+2 к атакам своих существ, текст).
+- Всё, что ложится на лист, из шести лавок: отдельная карточка на лавку, файлы `catalog/data/*__ranniag.json`.
+  НЕ взяты «Информация», «Торговые товары», «Покупают», услуги, «Посещение мессы», «любое оружие +25 %».
+- Поле записи каталога `organisation` (id организации): бренд приходит вместе с вещью. Куплена или добавлена —
+  персонаж без этой организации получает её (без галочек), одна отмена. В других правилах остаётся только слово
+  «Бренд». В каталоге печать рядом с названием и фильтр «Бренд».
+- Цена — числом в МЗ («Купить» берёт деньги, при нехватке предупреждает). «N сл. Базы», «N б.» — места базы; вес
+  «L» = 1 л, «N» = N*10 л. «Редкость» — строка в тексте, ИЛВЛ 0. Требования — в `requirements`, не блокируют.
+- Обычные группы оружия — позже [OWNER 2026-12-24]: луки получают Semper Elīgit, палочка и инструменты Nīnia Agit,
+  арбалет и кинжалы — «Базовое/простое»; что просит лавка, сказано в тексте.
+- Расходники: «при использовании» (хиты броском, ОТ, мана, БП, комфорт), статусы «на час / сутки / цикл» снимаются
+  руками, заряды; действие на другого — текст.
 
 ## File: creation.md
 

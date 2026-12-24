@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (3963)
+## Лишние ключи (нигде не нужны) (3971)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -682,6 +682,8 @@
 - `create.row.name`
 - `create.row.remove`
 - `create.row.text`
+- `create.row.until`
+- `create.row.until_never`
 - `create.save`
 - `create.section.all`
 - `create.section.effects`
@@ -992,6 +994,7 @@
 - `creation.step.set_held_by`
 - `creation.step.set_mastery_pick`
 - `creation.step.set_money`
+- `creation.step.set_weapon_continues`
 - `creation.step.set_weapon_use`
 - `creation.step.sprout_seed`
 - `creation.step.unequip_hands`
@@ -1364,6 +1367,7 @@
 - `form.field.components`
 - `form.field.condition_tag`
 - `form.field.consumable`
+- `form.field.continues`
 - `form.field.cost`
 - `form.field.cost_actions`
 - `form.field.cost_balance`
@@ -1937,6 +1941,7 @@
 - `journal.cmd.set_trigger_handled`
 - `journal.cmd.set_twf`
 - `journal.cmd.set_value`
+- `journal.cmd.set_weapon_continues`
 - `journal.cmd.set_weapon_use`
 - `journal.cmd.shed_status`
 - `journal.cmd.short_rest`
@@ -2422,10 +2427,13 @@
 - `mastery.col.maneuver`
 - `mastery.col.name`
 - `mastery.col.price`
+- `mastery.continues_auto`
 - `mastery.dialog`
 - `mastery.edit`
 - `mastery.edit_basics`
 - `mastery.edit_grades`
+- `mastery.from_group`
+- `mastery.from_style`
 - `mastery.level.0`
 - `mastery.level.1`
 - `mastery.level.10`

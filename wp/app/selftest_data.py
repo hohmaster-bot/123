@@ -12,8 +12,11 @@ def catalog_counts():
     counts = {}
     for name in sorted(os.listdir(cs.SHIPPED_DIR)):
         path = os.path.join(cs.SHIPPED_DIR, name)
-        parts = [path] if os.path.isfile(path) else [os.path.join(path, x) for x in sorted(os.listdir(path))]
         raw, kind = 0, name[:-5] if name.endswith(".json") else name
+        if cs.EXTRA in kind:                      # package 85: counted with the main file of its kind
+            continue
+        parts = ([path] + list(cs.extra_paths(cs.SHIPPED_DIR, kind)) if os.path.isfile(path)
+                 else [os.path.join(path, x) for x in sorted(os.listdir(path))])
         for part in parts:
             if not part.endswith(".json"):
                 continue

@@ -77,8 +77,8 @@ def _folder():
     return sorted(set(dict(shipped.entry_sources).values())), "rage" in STATUSES, "bleeding" in STATUSES
 
 
-S.case("folder", "the status catalog is a folder (core + classic) like feats; the old samples stay",
-       (["classic", "core"], True, True))(_folder)
+S.case("folder", "the status catalog is a folder (core + classic; package 85: + ranniag) like feats; the old samples stay",
+       (["classic", "core", "ranniag"], True, True))(_folder)
 
 
 # ------------------------------------------------------------------ P1 / P6: the rage

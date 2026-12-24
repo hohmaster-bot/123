@@ -19,7 +19,7 @@ FOLDED, SHUT = "\u25be", "\u25b8"         # the marks of an open and a folded gr
 
 def _beside(code, sign, toks, side):
     """The picture of the thing and, to the right of it, the stamp of its shop (empty places where there is none)."""
-    out = QPixmap(side * 2, side)
+    out = QPixmap(side + side, side)
     out.fill(Qt.transparent)
     p = QPainter(out)
     picture = ui_icons.pixmap(code, toks, side) if code else None
@@ -122,7 +122,7 @@ class CatalogList:
         if not any(codes.values()) and not brands:
             return
         toks, side = ui_icons.tokens(self.block.win, s)
-        self.table.setIconSize(QSize(side * 2, side) if brands else ui_icons.size(side))
+        self.table.setIconSize(QSize(side + side, side) if brands else ui_icons.size(side))
         made = {}
         for i, code in codes.items():
             name, sign = brands.get(i, ("", None))

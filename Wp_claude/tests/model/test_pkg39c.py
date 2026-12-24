@@ -144,7 +144,7 @@ S.case("feat-add", "decision 5: Add the feat Toughness -> HP + max(3, level): le
 S.case("feat-buy", "decision 5: Buy Toughness pays its price 200: 2000 -> 1800", 1800)(
     lambda: buy(hero(), "feats", "toughness").training)
 S.case("item-add", "decision 5: Add an item -> in the inventory (source catalog:rope); items have no price: Buy is "
-       "refused", (["rope"], "catalog:rope", "no_price"))(
+       "refused", (["rope"], "catalog:rope", "no_money_price"))(   # package 85: things take money
     lambda: (lambda a: ([i.iid for i in a.items], a.items[0].source, ref(lambda: buy(hero(), "items", "rope"))))(
         add(hero(), "items", "rope")))
 S.case("status-add", "Add a status: inactive, source catalog:bleeding", (False, "catalog:bleeding"))(
