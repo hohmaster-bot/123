@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4721)
+## Лишние ключи (нигде не нужны) (4723)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -2084,10 +2084,12 @@
 - `hit.close`
 - `hit.complex_hint`
 - `hit.done`
+- `hit.done.absorbed`
 - `hit.done.balance`
 - `hit.done.hp`
 - `hit.done.ot`
 - `hit.done.pain`
+- `hit.done.temp`
 - `hit.dr.bypassed`
 - `hit.dr.no_type`
 - `hit.dr.off`
