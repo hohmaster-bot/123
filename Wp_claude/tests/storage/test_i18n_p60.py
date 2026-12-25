@@ -37,7 +37,7 @@ ALLOWED_LATIN = {
     "json": "the file type", "WipeFinder": "the program name", "English": "the name of the language in itself",
     "Pathfinder": "the source game name", "SRD": "the psionics source", "OGL": "the psionics licence",
     "Me": "the feat name Me Liquescit (a Latin name)", "Liquescit": "the feat name Me Liquescit",
-    "Base": "a quote of gear.md", "level": "a formula word the player types", "lvl": "a formula word",
+    "Base": "a quote of gear.md", "level": "a formula word the player types", "int_mod": "a formula word (package 89A)", "bab": "a formula word (package 89A)", "professionalism": "a formula word (package 89A)", "own": "a formula word (package 89A)", "str_mod": "a formula word (package 89A)", "lvl": "a formula word",
     "max": "a formula function", "auto": "a stored value the player types", "hand": "a stored value the player types",
     "extra": "a stored field name", "pool": "the effect target pool:<id>", "id": "the effect target pool:<id>",
     "actions_max": "an effect target", "cost_actions": "a field name", "pouch_capacity": "an effect target",

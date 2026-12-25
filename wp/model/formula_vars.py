@@ -20,6 +20,7 @@ MANUAL = "manual:"
 AND = "&"
 TAGGED = fm.TAGGED + ":"
 POOL = fm.POOL + ":"
+TAKEN = fm.TAKEN + ":"
 PROFESSIONALISM = "professionalism"
 _BUSY = []                             # (id(ch), key) being computed: a second read inside is a cycle -> 0
 
@@ -164,6 +165,8 @@ class Context(dict):
             return tagged_base_slots(ch, key[len(TAGGED):])
         if key.startswith(POOL):               # package 45: pool:<id> = the current of the pool (0 if none)
             return pool_current(ch, key[len(POOL):])
+        if key.startswith(TAKEN):              # package 89A: a talent that changes a card or a number
+            return sum(1 for f in ch.feats if f.fid == key[len(TAKEN):])
         if key == PROFESSIONALISM:
             return int(getattr(ch, "professionalism", 0))
         fn = _sheet(key)

@@ -66,6 +66,7 @@ class ThingsPage(cw.Page):
             cp.state(big, cp.ERROR)
         big.setWordWrap(False)
         lay.addWidget(cw.flow(big, gb.points_button(tr, self.win, self.session, gifts.MONEY, self.send)))
+        lay.addWidget(cw.flow(gb.creature_button(tr, self.win, self.session, self.send)))
         shares = [(k, n, int(a)) for k, n, a in ct.shares(tr, self.session)]
         bar = PurseBar(self.win, shares, int(total), tr("creation.not_spent_money", n=self.money(max(0, left))),
                        tr("creation.purse_over", n=self.money(-left)) if left < 0 else "")

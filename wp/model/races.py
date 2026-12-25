@@ -87,8 +87,18 @@ def _actives(a):
                              str(x.get("drop_status", "")), int(x.get("set_overload", -1)),
                              str(x.get("add_status", "")), tuple(x.get("hover", ())),
                              str(x.get("min_overload", "")), str(x.get("ask", "")), str(x.get("ask_adds", "")),
-                             ask_formula=str(x.get("ask_formula", "")), moves=bool(x.get("moves", False)), **_press(x))
+                             ask_formula=str(x.get("ask_formula", "")), moves=bool(x.get("moves", False)),
+                             summons=str(x.get("summons", "")), **_press(x))
                  for x in a.get("actives", ()))
+
+
+def _creatures(a):
+    """The cards an ability calls (package 89A): the fields of a template, "id" = the key of the card."""
+    if not a.get("creatures"):
+        return ()
+    from wp.model import summons
+    return tuple(summons.from_entry(dict({"origin_kind": "class", "origin": a.get("name", "")}, **c), str(c["id"]))
+                 for c in a["creatures"])
 
 
 def ability_feat(rid, a, source=None):
@@ -103,6 +113,7 @@ def ability_feat(rid, a, source=None):
                 option=str(a.get("option", "")), choice_kind=str(a.get("choice", "")),
                 choice_tier=str(a.get("choice_tier", "")), actives=_actives(a),
                 natural_attacks=na.from_data(a.get("natural_attacks")),
+                creatures=_creatures(a),
                 grants=tuple(sorted((str(k), str(v)) for k, v in a.get("grants", {}).items())),
                 rest_note=str(a.get("rest_note", "")), does=str(a.get("does", "")), choice_options=tuple(str(x) for x in a.get("choice_options", ())))
 

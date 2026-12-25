@@ -174,7 +174,7 @@ def _():
 def _():
     folder, out = os.path.join(HERE, "..", "..", "..", "wp", "commands"), []
     tried = set(CASES) | {"catalog_buy", "buy_training", "pack_buy", "buy_item_qualification", "add_own_ability",
-                         "add_feat", "throw_damage"}      # no button of the creation; the price of a throw is no training
+                         "add_feat", "throw_damage", "creature_attack"}      # no button of the creation; the price of a throw is no training
     for name in sorted(os.listdir(folder)):
         if not name.endswith(".py") or name == "base.py":
             continue

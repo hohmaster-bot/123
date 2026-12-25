@@ -108,9 +108,9 @@ class EffectRow(QWidget):
 
 
 class StatusAddDialog(SizedDialog, QDialog):
-    def __init__(self, win, page="", entry=""):
+    def __init__(self, win, page="", entry="", cid=""):
         super().__init__(win)
-        self.win, self.session, self.tr = win, win.session, win.tr
+        self.win, self.session, self.tr, self.cid = win, win.session, win.tr, cid     # cid (package 89A): on this creature
         tr = self.tr
         self.setWindowTitle(tr("status_add.title"))
         lay = QVBoxLayout(self)
@@ -196,7 +196,7 @@ class StatusAddDialog(SizedDialog, QDialog):
     def _two_buttons(self, row):
         """A status of a spell: "Cast" with the cost of now in its hover, and "Effect only"."""
         tr = self.tr
-        self.spell = sa.spell_of(self.session, row[0]) if row else None
+        self.spell = sa.spell_of(self.session, row[0]) if row and not self.cid else None
         self.cast.setVisible(self.spell is not None)
         for w in (self.actions_label, self.actions):
             w.setVisible(self.spell is not None)
@@ -367,21 +367,21 @@ class StatusAddDialog(SizedDialog, QDialog):
         if got is None:
             return False
         key = "" if self.page == sa.NEW else self.rows[self.list.currentRow()][0]
-        how = self._how(key.startswith(sa.KNOWN))
+        how = self._how(key.startswith(sa.KNOWN) and not self.cid)
         if how is None:
             return False
-        command, p = sa.start(self.session, key, got[0], got[1], how)
+        command, p = sa.start(self.session, key, got[0], got[1], how, self.cid)
         r = self._run(command, **p)
         if not r.ok:
             return False
-        if self.page == sa.NEW and self.picture_path:
+        if self.page == sa.NEW and self.picture_path and not self.cid:
             store_picture(self.win, r.info["sid"], got[0]["name"], self.picture_path)     # a refusal shows its reason
         self.accept()
         return True
 
 
-def open_status_add(win, page="", entry=""):
-    dlg = win.status_add = StatusAddDialog(win, page, entry)
+def open_status_add(win, page="", entry="", cid=""):
+    dlg = win.status_add = StatusAddDialog(win, page, entry, cid)
     if not win.quiet:
         dlg.open()
     return dlg

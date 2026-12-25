@@ -176,6 +176,22 @@ def _set(panel, _i, cell):
     return panel.host.run("take_hands", hid=cell["id"]) if panel.session.character.hand_sets else gone(panel)
 
 
-PRESS = {qc.SET: _set, qc.COMMAND: _command, qc.MACRO: _macro, qc.STATUS: _status, qc.SPELL: _spell, qc.ABILITY: _ability,
+def _creature(panel, _i, cell):
+    """Package 89A A6: open its card, its attack, its damage, damage to it, call it."""
+    from wp.app import creature_cells as cc
+    from wp.ui import creature_play as play
+    host, (what, oid, i) = panel.host, cc.parts(cell["id"])
+    if cc.state(panel.session, panel.tr, cell) is None:
+        return gone(panel)
+    if what == cc.CALL:
+        return play.call_row(host.win, host.run, cc.entry_of(panel.session, oid))
+    if what == cc.OPEN:
+        return host.win.creatures.apart(oid)
+    if what == cc.HURT:
+        return play.hurt_it(host.win, host.run, oid)
+    return (play.attack if what == cc.ATTACK else play.damage)(host.win, host.run, oid, i)
+
+
+PRESS = {qc.CREATURE: _creature, qc.SET: _set, qc.COMMAND: _command, qc.MACRO: _macro, qc.STATUS: _status, qc.SPELL: _spell, qc.ABILITY: _ability,
          qc.ITEM: _item, qc.SKILL: _number, qc.BONUS: _number, qc.PAGE: _page, qc.ATTACK: _attack,
          qc.MANEUVER: _maneuver, qc.STANCE: _stance, qc.STANDARD: _standard}

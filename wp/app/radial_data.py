@@ -113,6 +113,8 @@ def live(session, tr, cell, st):
     if kind == qc.MANEUVER:
         r = next((r for r in qm.maneuvers(session) if r["id"] == cell["id"]), None)
         return "" if r is None or not r["weapons"] else "%+d / %+d" % r["weapons"][0][1:3]
+    if kind == qc.CREATURE:
+        return st.count or ""
     if kind == qc.STANCE:
         return tr("radial.stance_on") if st.active else ""
     if kind == qc.SPELL:

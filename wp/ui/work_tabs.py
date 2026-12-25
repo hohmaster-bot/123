@@ -21,12 +21,12 @@ from wp.ui.blocks import Block
 from wp.ui.layout_spec import SPEC
 
 PAGE_TOPICS = ("log", "items", "training", "injuries", "notebook", "rest", "skills", "combat", "defense", "statuses",
-               "sheet", "resources", "attacks", "maneuvers",
+               "sheet", "resources", "attacks", "maneuvers", "summons",
                "catalogs")     # pages; package 58 (GP12b): a catalog (file) change refreshes the Training tab list
 PAGES = {"journal": ("wp.ui.tab_journal", "JournalPage"), "injuries": ("wp.ui.tab_pages", "InjuriesPage"),
          "drives": ("wp.ui.tab_pages", "DrivesPage"), "inventory": ("wp.ui.tab_gear", "InventoryPage"),
          "training": ("wp.ui.tab_training", "TrainingPage"),
-         "downtime": ("wp.ui.tab_downtime", "DowntimePage"), "skills": ("wp.ui.tab_pages2", "SkillsPage"),
+         "downtime": ("wp.ui.tab_downtime", "DowntimePage"), "summons": ("wp.ui.tab_summons", "SummonsPage"), "skills": ("wp.ui.tab_pages2", "SkillsPage"),
          "feats": ("wp.ui.tab_pages2", "FeatsPage"), "narrative": ("wp.ui.tab_narrative", "NarrativePage"),
          "race": ("wp.ui.tab_race", "RacePage"), "spells": ("wp.ui.tab_spells", "SpellsPage"),
          "doll": ("wp.ui.tab_doll", "DollPage"), "base": ("wp.ui.tab_base", "BasePage"),

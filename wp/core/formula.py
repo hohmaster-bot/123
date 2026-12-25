@@ -25,7 +25,9 @@ VARIABLES = ("level", "lvl", "str_mod", "dex_mod", "con_mod", "int_mod", "wis_mo
                                                                        "style", "spent")   # package 83 C
 TAGGED = "tagged_base_slots"           # "tagged_base_slots:trophy" (package 36, decision 13)
 POOL = "pool"                          # "pool:unstable": the current of a character pool (package 45)
-PREFIXED = (TAGGED, POOL)
+TAKEN = "taken"                        # "taken:<ability id>": how many times the owner has it (package 89A)
+OWN = "own"                            # "own:str_mod": a score of the creature the card belongs to (package 89A)
+PREFIXED = (TAGGED, POOL, TAKEN, OWN)
 FUNCTIONS = ("min", "max", "floor")
 MAX_LENGTH = 200
 

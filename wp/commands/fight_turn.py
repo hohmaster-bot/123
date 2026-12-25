@@ -15,7 +15,7 @@ from dataclasses import replace
 from wp.commands import action_cmds, reaction_cmds
 from wp.core import damage as dm
 from wp.model import derived_view as dv
-from wp.model import pool_view
+from wp.model import pool_view, summons
 from wp.rules_data import rules as rd
 
 KEEP = ("log", "log_seq", "journal_notes", "injury_counter", "trigger_counter", "creature_counter",
@@ -138,6 +138,23 @@ def _values(now, back, done):
     return tuple(out)
 
 
+CREATURE_ROUND = ("actions_used", "attacks_made", "throws_made")
+
+
+def _creatures(out, now, same_round):
+    """Package 89A: what a creature spent belongs to its round too, and no count of it goes below 0."""
+    have, rows = {c.cid: c for c in now.creatures}, []
+    for c in out.creatures:
+        if not same_round and c.cid in have:
+            c = replace(c, **{n: getattr(have[c.cid], n) for n in CREATURE_ROUND})
+        old = have.get(c.cid)
+        if old is not None and c.hp_current > old.hp_current:         # never over the maximum of now, as the character
+            c = replace(c, hp_current=min(c.hp_current, max(old.hp_current, summons.hp_max(out, c))))
+        low = {n: 0 for n in CREATURE_ROUND + ("balance_current",) if getattr(c, n) < 0}
+        rows.append(replace(c, **low) if low else c)
+    return replace(out, creatures=tuple(rows)) if tuple(rows) != out.creatures else out
+
+
 def _left(ch, field):
     with rd.using(ch):
         cur, mx = ((action_cmds.actions_current, action_cmds.actions_max) if field == "actions_current" else
@@ -218,6 +235,7 @@ def turn(now, back, done, same_round=True):
     if same_round:
         for name in ("actions_current", "reactions_current"):
             out = _spent(out, now, back, done, name)
+    out = _creatures(out, now, same_round) if out.creatures else out
     return _bounds(out, now, done)
 
 

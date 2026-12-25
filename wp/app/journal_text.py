@@ -121,7 +121,7 @@ def signed(v):
 
 def _result(entry):
     """The result values; an old line's type name ("Ref" for a price, "DamageReport") counts as no value."""
-    return {k: (None if isinstance(v, str) and _TYPE_NAME.match(v) else v) for k, v in dict(entry.result).items()}
+    return {k: (None if isinstance(v, str) and k != "name" and _TYPE_NAME.match(v) else v) for k, v in dict(entry.result).items()}
 
 
 def _names(entry, ch):

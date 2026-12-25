@@ -263,7 +263,7 @@ class BarBlock(OnPlate, Block):
         self.message.setWordWrap(True)
         self.message.hide()
         self.box.addWidget(self.message)
-        self.roll = None                   # package 86 R: the mark "Roll20"
+        self.roll = self.strip = None      # package 86 R: the mark "Roll20"
 
     def retranslate(self, tr):
         self.stale = True
@@ -273,7 +273,15 @@ class BarBlock(OnPlate, Block):
             self.roll = self.lite.win.roll20.new_mark()
         return [b for b in (self.roll,) if b is not None] + [self.undo, self.fold, self.more, self.add, self.edit]
 
+    def creatures(self):
+        """Package 89A A0: the portraits of the companions in their own row of the bar."""
+        keeper = getattr(self.lite.win, "creatures", None)
+        if keeper is not None and self.strip is None:
+            self.strip = keeper.strip_for_lite(self.lite, self)
+            self.box.insertWidget(1, self.strip)
+
     def show_pages(self, tr, pages, now):
+        self.creatures()
         want = tuple(p["id"] for p in pages)
         if tuple(self.pages) != want:
             for b in list(self.pages.values()) + self.tail():

@@ -31,10 +31,10 @@ from wp.i18n import i18n
 from wp.i18n import numbers as num
 
 CLASSIC, LAYOUT = "classic", "quick_layout"
-COMMAND, MACRO, STATUS, SPELL, ABILITY, ITEM, SKILL, BONUS, PAGE, ATTACK, MANEUVER, STANCE, STANDARD, SET = KINDS = (
+COMMAND, MACRO, STATUS, SPELL, ABILITY, ITEM, SKILL, BONUS, PAGE, ATTACK, MANEUVER, STANCE, STANDARD, SET, CREATURE = KINDS = (
     "command", "macro", "status", "spell", "ability", "item", "skill", "bonus", "page", "attack", "maneuver", "stance",
-    "standard", "set")
-MORE = (PAGE, ATTACK, MANEUVER, STANCE, STANDARD, SET)        # package 79: wp/app/quick_more.py
+    "standard", "set", "creature")
+MORE = (PAGE, ATTACK, MANEUVER, STANCE, STANDARD, SET, CREATURE)        # package 79: wp/app/quick_more.py
 RESOURCE_GROUP = "resource:"           # a quick button under a resource (package 33) stays there
 KEYS = "1234567890"                    # the keys of a row, in the order of the keyboard
 SECOND = "Ctrl+"                       # the modifier of the second row

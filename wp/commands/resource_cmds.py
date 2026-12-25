@@ -167,6 +167,8 @@ def _long_rest(ch, name="long_rest", before=None):
     # status charges follow their SOURCE; a status without a source is not refilled (Q108, package 16 G3)
     new = us.status_recharge(ch, new, (us.LONG_REST, us.SHORT_REST), revert=True)
     new, info = end_round_statuses(ch if before is None else before, new)
+    from wp.commands import creature_cmds
+    new = creature_cmds.rested(new)                     # package 89A
     ended = info.get("ended", ())
     return commit(new, name, "long rest" + ("; ended: %s" % ", ".join(ended) if ended else ""), info)
 

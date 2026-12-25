@@ -9,10 +9,11 @@ from wp.app import lite_data as ld
 from wp.app import quick_cells as qc
 from wp.app import radial_data as rm
 from wp.settings import keys as ky
-from wp.settings.keys import CELL, EXIT, FOLD, MENU, PAGE, SHEET, THROUGH, TOGGLE, norm  # noqa: F401
+from wp.settings.keys import CELL, EXIT, FOLD, MENU, NEXT, PAGE, SHEET, THROUGH, TOGGLE, norm  # noqa: F401
 
 MODES, PAGES, CELLS, MENUS, FULL = GROUPS = ("modes", "pages", "cells", "menus", "full")
 ALWAYS = (TOGGLE, EXIT)
+FULL_KEYS = (SHEET, NEXT)               # the full window only
 MODE_KEYS = (TOGGLE, FOLD, THROUGH, EXIT)
 
 
@@ -24,7 +25,7 @@ def is_menu(action):
 def group_of(action):
     if is_menu(action):
         return MENUS
-    return PAGES if action.startswith(PAGE) else CELLS if action.startswith(CELL) else FULL if action == SHEET else MODES
+    return PAGES if action.startswith(PAGE) else CELLS if action.startswith(CELL) else FULL if action in FULL_KEYS else MODES
 
 
 def cells(session):
@@ -35,7 +36,7 @@ def cells(session):
 
 def actions(session):
     return (MODE_KEYS + tuple(PAGE + p["id"] for p in ld.pages(session)) + tuple(a for a, _i in cells(session))
-            + tuple(MENU + m["id"] for m in rm.menus(session)) + (SHEET,))
+            + tuple(MENU + m["id"] for m in rm.menus(session)) + FULL_KEYS)
 
 
 def taken_by(session, action):
@@ -96,7 +97,7 @@ def name(session, tr, action):
 
 def _together(a, b):
     """Can the two work at the same time? A key of the full window and one of Lite cannot."""
-    return a in ALWAYS or b in ALWAYS or (a == SHEET) == (b == SHEET)
+    return a in ALWAYS or b in ALWAYS or (a in FULL_KEYS) == (b in FULL_KEYS)
 
 
 def _first(session, among):
@@ -114,7 +115,7 @@ def wanted(session, on, folded):
     """The keys of the computer: the modes and the exit always, the rest while Lite is on, its pages and cells only while it
     is unfolded, so folded Lite gives F2 back to the browser."""
     return _first(session, [a for a in actions(session) if a in ALWAYS or (
-        on and a != SHEET and (a in MODE_KEYS or not folded) and not empty_menu(session, a))])
+        on and a not in FULL_KEYS and (a in MODE_KEYS or not folded) and not empty_menu(session, a))])
 
 
 def double(session, action):

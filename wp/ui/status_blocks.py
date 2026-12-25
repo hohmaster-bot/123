@@ -15,6 +15,7 @@ from wp.app import favorite_names as fn
 from wp.app import press_data as pd
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import creature_ref
 from wp.ui import run_action as act
 from wp.ui.blocks import Block
 from wp.ui.flow_layout import FlowLayout
@@ -178,7 +179,7 @@ class RemindersBlock(_Scroll):
         self.head.clicked.connect(self.toggle)
         self.box.insertWidget(0, self.head)
         self.opened = None                     # None = by the room; True / False = the player's click
-        self.reads = tuple(self.reads) + ("reminders", "statuses")
+        self.reads = tuple(self.reads) + ("reminders", "statuses", "summons")
         self.data = {"standing": (), "notes": (), "triggers": (), "actives": ()}
         self.strip = None                      # package 83 D3: the strip of the start of a combat, above the list
         self.reads = tuple(self.reads) + ("combat",)
@@ -346,7 +347,7 @@ class RemindersBlock(_Scroll):
 
     def _actives(self, tr):
         """Package 49 (D-C3): one button per class ability active; the hover shows its live numbers."""
-        self.active_buttons = {}
+        self.active_buttons, self.reference_cards, shown = {}, [], set()
         for fid, aid, name, text, hover in self.data.get("actives", ()):
             b = QPushButton(tr("actives.with_dc", name=name, dc=hover["save"][1]) if hover.get("save") else name)
             b.setObjectName("small")
@@ -356,3 +357,8 @@ class RemindersBlock(_Scroll):
             b.clicked.connect(lambda _=False, f=fid, a=aid, h=hover, n=name: self.press_active(f, a, h, n))
             self.active_buttons[(fid, aid)] = b
             self.list.addWidget(b)
+            if fid not in shown:               # package 89A A5: what this ability has out there, under its button
+                shown.add(fid)
+                for card in creature_ref.refs(self, self.session, fid):
+                    self.reference_cards.append(card)
+                    self.list.addWidget(card)

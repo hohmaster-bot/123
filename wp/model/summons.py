@@ -15,17 +15,23 @@ tick(ch): the zero-initiative phase: an active creature with rounds loses 1; at 
 """
 import json
 import os
-from dataclasses import replace
+from dataclasses import fields, replace
 
+from wp.core import ac as ac_core
 from wp.core import bonuses as bo
 from wp.core import effects as ef
 from wp.core import formula as fm
 from wp.core.triggers import TriggerNote
+from wp.model import creature_live as cl
+from wp.model import iterative as itv
 from wp.model import summon_types as stt
-from wp.model.character import Item
+from wp.model.character import ABILITIES, Item
 from wp.model.summon_types import Creature, CreatureAttack, CreatureLine, CreatureSkill
+from wp.rules_data import rules as rd
 
 KIND = "summon_templates"
+ATTACK_MORE = {f.name: f.default for f in fields(CreatureAttack) if f.name in (
+    "dtype", "actions", "touch", "save", "dc", "crit_range", "crit_mult", "note")}     # package 89A
 ENDED = "summon_ended"
 SOURCE = "creature:"
 _ZONES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "ac_zones.json")
@@ -33,28 +39,19 @@ with open(_ZONES, encoding="utf-8") as _f:
     CELLS = tuple(c for c in json.load(_f)["cells"] if c != "5")
 
 
-def variables(ch):
-    return {"level": ch.level, "lvl": ch.level}
-
-
-def value(ch, text):
+def value(ctx, text):
     """A card number now ("" = None: not set)."""
     t = str(text if text is not None else "").strip()
-    if not t:
-        return None
-    try:
-        return fm.evaluate(t, variables(ch))
-    except (fm.FormulaError, TypeError, ValueError, ZeroDivisionError):
-        return 0
+    return cl.evaluate(ctx, t) if t else None
 
 
 def valid(text):
-    """A formula check for the commands: "" or a number / formula of level / lvl."""
+    """A formula check for the commands: "" or a number / a formula (core/formula.py)."""
     t = str(text if text is not None else "").strip()
     if not t:
         return True
     try:
-        fm.evaluate(t, {"level": 1, "lvl": 1})
+        fm.validate(t)
         return True
     except (fm.FormulaError, TypeError, ValueError, ZeroDivisionError):
         return False
@@ -71,8 +68,8 @@ def _item_bonuses(it, ctx):
     return out + [e.as_bonus(it.iid, ctx) for e in tab]
 
 
-def bonuses(ch, cr):
-    ctx = variables(ch)
+def bonuses(ch, cr, ctx=None):
+    ctx = cl.Context(ch, cr) if ctx is None else ctx
     out = [e.as_bonus(f.title or f.fid, ctx) for f in cr.feats for e in f.effects]
     out += list(ef.bonuses_from(cr.statuses, ctx))
     if cr.tier == stt.COMPANION:
@@ -82,64 +79,123 @@ def bonuses(ch, cr):
     return tuple(out)
 
 
-def _plus(ch, text, bs, *targets):
-    v = value(ch, text)
+def _plus(ctx, text, bs, *targets):
+    v = value(ctx, text)
     if v is None:
         return None
     return v + sum(bo.total(bs, t) for t in targets)
 
 
+def _max(ch, cr, text, target):
+    """A maximum of the card as it is now (the effects aim at it as sheet targets, not as typed bonuses)."""
+    ctx = cl.Context(ch, cr)
+    more = [e.resolve(ctx) for f in cr.feats for e in f.effects if e.target == target]
+    more += [e.resolve(ctx) for s in cr.statuses if ef.is_effective(s) for e in s.effects if e.target == target]
+    return max(0, (value(ctx, text) or 0) + sum(more))
+
+
 def hp_max(ch, cr):
-    return _plus(ch, cr.hp_max, bonuses(ch, cr), "hp_max") or 0
+    cr = cl.live(ch, cr)
+    return _max(ch, cr, cr.hp_max, "hp_max")
+
+
+def balance_max(ch, cr):
+    """0 = the creature has no balance."""
+    cr = cl.live(ch, cr)
+    return _max(ch, cr, cr.balance, "balance_max") if str(cr.balance).strip() else 0
 
 
 def down(ch, cr):
-    """HP 0 or below: the card is highlighted red (never removed)."""
-    return cr.hp_current <= 0
+    """HP 0 or below: the card is highlighted red (never removed); a card without a number of HP is not down."""
+    return cr.hp_current <= 0 and hp_max(ch, cr) > 0
+
+
+def actions_max(ch, cr):
+    """Its own actions a round (package 89A A4); 0 = the owner spends his own."""
+    cr = cl.live(ch, cr)
+    if cr.actions is not None:
+        return max(0, int(cr.actions))
+    return int(rd.const("actions.base", ch)) if cr.tier == stt.COMPANION else 0
+
+
+def actions_left(ch, cr):
+    return max(0, actions_max(ch, cr) - cr.actions_used)
+
+
+def penalty(ch, cr, group=None):
+    """The place of the next attack in the creature's OWN row of attacks (the step and the factors are the rule)."""
+    if ef.ignores_iterative(cr.statuses):
+        return 0
+    return itv.factor(cr.attacks_made, ch) * min(0, int(ch.rules_settings.iterative_step))
+
+
+def _ac(bs, cell=None, drop=()):
+    """The AC bonuses of one cell: a bonus with its own cells counts only there."""
+    counted = [b for b in bs if b.btype not in drop and (not b.cells or cell is not None and str(cell) in b.cells)]
+    return bo.total(counted, bo.AC)
+
+
+def attack_rows(ch, cr, bs, ctx, bab):
+    out = []
+    for a in cr.attacks:
+        n = value(ctx, a.bonus)
+        if a.from_bab and bab is not None:
+            n = (n or 0) + bab
+        base, more = n, bo.total(bs, bo.ATTACK)
+        out.append({"name": a.name, "text": a.text, "kind": a.kind, "bonus": None if n is None else n + more,
+                    "damage": cl.dice(ctx, a.damage), "base": base, "more": more if n is not None else 0,
+                    "damage_more": bo.total(bs, bo.DAMAGE), "dtype": a.dtype, "actions": int(a.actions), "touch": a.touch,
+                    "save": a.save, "dc": value(ctx, a.dc), "note": a.note,
+                    "crit_range": a.crit_range or rd.const("dice.d20_faces", ch),
+                    "crit_mult": a.crit_mult or rd.const("attack.default_crit_mult", ch)})
+    return tuple(out)
 
 
 def numbers(ch, cr):
-    bs = bonuses(ch, cr)
-    ac_b = bo.total(bs, bo.AC)
-    base = value(ch, cr.ac)
-    cells = {c: (value(ch, cr.ac_cells[c]) if c in cr.ac_cells else base) for c in CELLS}
-    cells = {c: (None if v is None else v + ac_b) for c, v in cells.items()}
-    bab = value(ch, cr.bab) if cr.tier == stt.COMPANION else None
-    attacks = []
-    for a in cr.attacks:
-        n = value(ch, a.bonus)
-        if a.from_bab and bab is not None:
-            n = (n or 0) + bab
-        if n is not None:
-            n += bo.total(bs, bo.ATTACK)
-        attacks.append({"name": a.name, "text": a.text, "kind": a.kind, "bonus": n, "damage": a.damage})
-    return {"ac_cells": cells, "touch": value(ch, cr.touch), "flat_footed": value(ch, cr.flat_footed),
-            "saves": {k: _plus(ch, cr.saves.get(k, ""), bs, bo.SAVE, bo.SAVE_PREFIX + k) for k in stt.SAVES},
-            "cmd": _plus(ch, cr.cmd, bs, bo.CMD), "cmb": _plus(ch, cr.cmb, bs, bo.CMB),
-            "speeds": {k: _plus(ch, v, bs, bo.SPEED) for k, v in cr.speeds.items()},
-            "hp_max": hp_max(ch, cr), "bab": bab, "attacks": tuple(attacks),
-            "skills": tuple((s.name, (value(ch, s.bonus) or 0) + bo.total(bs, bo.SKILL, skill=s.name))
+    cr = cl.live(ch, cr)
+    ctx = cl.Context(ch, cr)
+    bs = bonuses(ch, cr, ctx)
+    base = value(ctx, cr.ac)
+    cells = {c: (value(ctx, cr.ac_cells[c]) if c in cr.ac_cells else base) for c in CELLS}
+    cells = {c: (None if v is None else v + _ac(bs, c)) for c, v in cells.items()}
+    touch, flat = value(ctx, cr.touch), value(ctx, cr.flat_footed)
+    bab = value(ctx, cr.bab) if cr.tier == stt.COMPANION else None
+    return {"ac_cells": cells, "touch": None if touch is None else touch + _ac(bs, drop=ac_core.TOUCH_DROP),
+            "flat_footed": None if flat is None else flat + _ac(bs, drop=(bo.DODGE,)),
+            "saves": {k: _plus(ctx, cr.saves.get(k, ""), bs, bo.SAVE, bo.SAVE_PREFIX + k) for k in stt.SAVES},
+            "cmd": _plus(ctx, cr.cmd, bs, bo.CMD), "cmb": _plus(ctx, cr.cmb, bs, bo.CMB),
+            "speeds": {k: _plus(ctx, v, bs, bo.SPEED) for k, v in cr.speeds.items()},
+            "hp_max": hp_max(ch, cr), "bab": bab, "attacks": attack_rows(ch, cr, bs, ctx, bab),
+            "skills": tuple((s.name, (value(ctx, s.bonus) or 0) + bo.total(bs, bo.SKILL, skill=s.name))
                             for s in cr.skills)}
 
 
 # ------------------------------------------------------------------ view
 def block(ch, cr):
     n = numbers(ch, cr)
+    cr, ctx = cl.live(ch, cr), cl.Context(ch, cr)
     hp_top = n["hp_max"]
     head = {"id": cr.cid, "name": cr.name, "picture": cr.picture, "hp": cr.hp_current, "hp_max": hp_top,
             "hp_fraction": (max(0, min(cr.hp_current, hp_top)) / hp_top) if hp_top > 0 else 0.0,
             "down": down(ch, cr), "active": cr.active, "rounds": cr.rounds, "rounds_left": cr.rounds_left,
             "tier": cr.tier, "origin_kind": cr.origin_kind, "origin": cr.origin, "template": cr.template,
-            "module": cr.module}
+            "module": cr.module, "actions": actions_left(ch, cr), "actions_max": actions_max(ch, cr),
+            "attacks_made": cr.attacks_made, "penalty": penalty(ch, cr), "card": cr.card, "count": cr.count,
+            "balance": cr.balance_current, "balance_max": balance_max(ch, cr), "link": cr.link,
+            "changed": cl.differs(ch, cr), "temp_hp": sum(s.temp_hp_left for s in cr.statuses if s.active),
+            "stats": {k: v for k, v in ((a, value(ctx, cr.stats.get(a, ""))) for a in ABILITIES) if v is not None}}
     defence = {"ac_cells": n["ac_cells"], "touch": n["touch"], "flat_footed": n["flat_footed"], "saves": n["saves"],
-               "cmd": n["cmd"], "other": tuple((d.name, d.value) for d in cr.defences)}
-    attack = {"cmb": n["cmb"], "bab": n["bab"], "melee": tuple(a for a in n["attacks"] if a["kind"] == stt.MELEE),
+               "cmd": n["cmd"], "other": tuple((d.name, cl.dice(ctx, d.value)) for d in cr.defences)}
+    attack = {"cmb": n["cmb"], "bab": n["bab"], "attacks": n["attacks"],
+              "melee": tuple(a for a in n["attacks"] if a["kind"] == stt.MELEE),
               "ranged": tuple(a for a in n["attacks"] if a["kind"] == stt.RANGED),
-              "other": tuple((o.name, o.value) for o in cr.offences), "speeds": n["speeds"]}
-    abilities = tuple({"id": f.fid, "name": f.title, "text": f.text,
+              "other": tuple((o.name, cl.dice(ctx, o.value)) for o in cr.offences), "speeds": n["speeds"]}
+    abilities = tuple({"id": f.fid, "name": f.title, "text": cl.dice(ctx, f.text),
                        "charges": None if f.usage is None else (f.usage.charges_current, f.usage.charges_max)}
                       for f in cr.feats)
-    statuses = tuple({"id": s.sid, "name": s.name, "active": ef.is_effective(s)} for s in cr.statuses)
+    statuses = tuple({"id": s.sid, "name": s.name, "active": ef.is_effective(s), "mark": ef.mark_of(s),
+                      "rounds": s.remaining if s.active and s.duration == ef.TICKS else None, "note": s.note}
+                     for s in cr.statuses)
     companion = None
     if cr.tier == stt.COMPANION:
         companion = {"inventory": tuple((it.iid, it.name, bool(it.equipped or it.in_hands)) for it in cr.inventory),
@@ -152,7 +208,7 @@ def status_rows(ch):
     """The statuses block rows: (id, name, rounds left or None, active, down); a creature with rounds shows
     "Prizyv X (N raundov)", one without rounds shows while it is active."""
     return tuple((c.cid, c.name, c.rounds_left if c.rounds else None, c.active, down(ch, c)) for c in ch.creatures
-                 if c.active or c.rounds)
+                 if (c.active or c.rounds) and c.card != stt.REFERENCE)
 
 
 def view(ch):
@@ -195,7 +251,8 @@ def from_entry(entry, cid=""):
         saves={k: str(v) for k, v in dict(e.get("saves", {})).items()}, cmd=str(e.get("cmd", "")),
         cmb=str(e.get("cmb", "")), speeds={str(k): str(v) for k, v in dict(e.get("speeds", {})).items()},
         attacks=tuple(CreatureAttack(str(a.get("name", "")), str(a.get("text", "")), str(a.get("kind", stt.MELEE)),
-                                     str(a.get("bonus", "")), str(a.get("damage", "")), bool(a.get("from_bab", False)))
+                                     str(a.get("bonus", "")), str(a.get("damage", "")), bool(a.get("from_bab", False)),
+                                     **{k: type(d)(a[k]) for k, d in ATTACK_MORE.items() if k in a})
                       for a in e.get("attacks", ())),
         skills=tuple(CreatureSkill(str(s.get("name", "")), str(s.get("bonus", "0"))) for s in e.get("skills", ())),
         defences=_lines(e.get("defences")), offences=_lines(e.get("offences")),
@@ -203,7 +260,10 @@ def from_entry(entry, cid=""):
         statuses=tuple(_status(s) for s in e.get("statuses", ())),
         rounds=rounds, rounds_left=int(e.get("rounds_left", rounds) or 0), active=bool(e.get("active", True)),
         bab=str(e.get("bab", "")), inventory=tuple(_item(i, d) for i, d in enumerate(e.get("inventory", ()))),
-        gear=bool(e.get("gear", False)), proficiency=str(e.get("proficiency", "")), notes=str(e.get("notes", "")))
+        gear=bool(e.get("gear", False)), proficiency=str(e.get("proficiency", "")), notes=str(e.get("notes", "")),
+        actions=None if e.get("actions") in (None, "") else int(e["actions"]), balance=str(e.get("balance", "")),
+        stats={str(k): str(v) for k, v in dict(e.get("stats", {})).items() if str(v).strip()},
+        card=str(e.get("card", "")), link=str(e.get("link", "")))
 
 
 def _usage(u):
@@ -218,15 +278,18 @@ def entry_of(cr, name=""):
            "flat_footed": cr.flat_footed, "saves": dict(cr.saves), "cmd": cr.cmd, "cmb": cr.cmb,
            "speeds": dict(cr.speeds), "rounds": cr.rounds, "notes": cr.notes,
            "attacks": [{"name": a.name, "text": a.text, "kind": a.kind, "bonus": a.bonus, "damage": a.damage,
-                        "from_bab": a.from_bab} for a in cr.attacks],
+                        "from_bab": a.from_bab, **{k: getattr(a, k) for k, d in ATTACK_MORE.items() if getattr(a, k) != d}}
+                       for a in cr.attacks],
            "skills": [{"name": s.name, "bonus": s.bonus} for s in cr.skills],
            "defences": [{"name": d.name, "value": d.value} for d in cr.defences],
            "offences": [{"name": d.name, "value": d.value} for d in cr.offences],
            "abilities": [dict({"id": f.fid, "name": f.title, "text": f.text,
                                "effects": [effect_form.to_data(x) for x in f.effects]},
                               **({"usage": _usage(f.usage)} if f.usage else {})) for f in cr.feats]}
-    if cr.module:
-        out["module"] = cr.module
+    out.update({k: v for k, v in (("module", cr.module), ("balance", cr.balance), ("stats", dict(cr.stats)),
+                                  ("card", cr.card)) if v})
+    if cr.actions is not None:
+        out["actions"] = cr.actions
     if cr.tier == stt.COMPANION:
         out.update(bab=cr.bab, gear=cr.gear, proficiency=cr.proficiency,
                    inventory=[{"id": it.iid, "name": it.name, "armor": it.armor, "equipped": it.equipped}

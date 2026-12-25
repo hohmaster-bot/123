@@ -150,10 +150,11 @@ def _shape():
 
 S.case("view-shape", "head + the 3 Lite tabs (defence / attack / skills) + abilities, statuses, companion, notes",
        (["abilities", "attack", "companion", "defence", "head", "notes", "skills", "statuses"],
-        ["active", "down", "hp", "hp_fraction", "hp_max", "id", "module", "name", "origin", "origin_kind", "picture",
-         "rounds", "rounds_left", "template", "tier"],
+        ["actions", "actions_max", "active", "attacks_made", "balance", "balance_max", "card", "changed", "count", "down", "hp",
+         "hp_fraction", "hp_max", "id", "link", "module", "name", "origin", "origin_kind", "penalty", "picture",
+         "rounds", "rounds_left", "stats", "temp_hp", "template", "tier"],
         ["ac_cells", "cmd", "flat_footed", "other", "saves", "touch"],
-        ["bab", "cmb", "melee", "other", "ranged", "speeds"],
+        ["attacks", "bab", "cmb", "melee", "other", "ranged", "speeds"],
         ["1", "2", "3", "4", "6", "7", "8", "9"]))(_shape)
 
 

@@ -1187,14 +1187,14 @@
    "statuses",
    "log"
   ],
-  "use_maneuver": [
-   "attacks",
-   "combat",
-   "resources",
-   "maneuvers",
-   "statuses",
-   "log"
-  ],
+  "use_maneuver": [
+   "attacks",
+   "combat",
+   "resources",
+   "maneuvers",
+   "statuses",
+   "log"
+  ],
   "free_attack": [
    "attacks",
    "combat",
@@ -1289,35 +1289,130 @@
    "log"
   ],
   "summon_from_template": [
+   "summons",
    "statuses",
    "log"
   ],
   "create_creature": [
+   "summons",
    "statuses",
    "log"
   ],
   "edit_creature": [
+   "summons",
    "statuses",
    "log"
   ],
   "remove_creature": [
+   "summons",
    "statuses",
    "log"
   ],
   "creature_damage": [
+   "summons",
    "statuses",
    "log"
   ],
   "creature_heal": [
+   "summons",
    "statuses",
    "log"
   ],
   "set_creature_hp": [
+   "summons",
    "statuses",
    "log"
   ],
   "creature_toggle_active": [
+   "summons",
    "statuses",
+   "log"
+  ],
+  "creature_attack": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "creature_throw": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "set_creature_actions": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "set_creature_row": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "creature_apply_status": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "creature_charge": [
+   "summons",
+   "log"
+  ],
+  "summon_of_ability": [
+   "summons",
+   "statuses",
+   "log"
+  ],
+  "creature_add_status": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "creature_start_status": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "creature_end_status": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "creature_drop_status": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "creature_status_rounds": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "creature_count": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "creature_dismiss": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "creature_follow": [
+   "summons",
+   "statuses",
+   "combat",
    "log"
   ]
  }

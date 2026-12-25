@@ -24,7 +24,7 @@ TAKES = ENTRY + ("buy_training",)
 PACKS = ("pack_buy", "pack_add", "buy_professionalism")
 # the records a take can make -> the name of their id; the first new one is what was given
 MADE = (("feats", "fid"), ("spells", "spid"), ("items", "iid"), ("maneuvers", "mid"), ("languages", "lid"), ("seeds", "sid"),
-        ("statuses", "sid"), ("skills", "name"), ("organisations", "oid"), ("trainings", "tid"))
+        ("statuses", "sid"), ("skills", "name"), ("organisations", "oid"), ("trainings", "tid"), ("creatures", "cid"))
 Gift = namedtuple("Gift", "key what ref name was now note")
 
 

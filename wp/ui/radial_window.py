@@ -220,6 +220,7 @@ class RadialMenu(Shown, QWidget):
         self.mode.hotkeys.watch_escape(False)
         if getattr(self.win, "radial", None) is self:
             self.win.radial = None
+        self.holder.done(self)             # whoever closed it (another menu too): the key still held lets it go (89A)
         self.hide()
         self.deleteLater()
         return True

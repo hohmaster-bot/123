@@ -19,12 +19,14 @@ The zero-initiative tick lowers the lifetime of the active creatures (combat_cmd
 from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
+from wp.model import creature_live as cl
 from wp.model import summon_types as stt
 from wp.model import summons as sm
 
 EDITOR_ONLY = ("remove_creature",)
-NUMBER_FIELDS = ("hp_max", "ac", "touch", "flat_footed", "cmd", "cmb", "bab")
-STATE_FIELDS = ("cid", "id", "hp_current", "active", "rounds_left", "template")
+NUMBER_FIELDS = ("hp_max", "ac", "touch", "flat_footed", "cmd", "cmb", "bab", "balance")
+STATE_FIELDS = ("cid", "id", "hp_current", "active", "rounds_left", "template", "link")
+ENTRY_FIELD = {"abilities": "feats"}       # the word of a template -> the field of the card
 
 
 def _formulas(fields):
@@ -32,10 +34,14 @@ def _formulas(fields):
     texts = [fields.get(k, "") for k in NUMBER_FIELDS]
     texts += list(dict(fields.get("ac_cells", {})).values()) + list(dict(fields.get("saves", {})).values())
     texts += list(dict(fields.get("speeds", {})).values())
+    texts += list(dict(fields.get("stats", {})).values()) + [a.get("dc", "") for a in fields.get("attacks", ())]
     texts += [a.get("bonus", "") for a in fields.get("attacks", ())] + [s.get("bonus", "") for s in fields.get("skills", ())]
     for t in texts:
         if not sm.valid(t):
             raise CommandError("not a number or a formula of the level: %r" % (t,), "bad_formula", values=(t,))
+    for a in fields.get("attacks", ()):        # package 89A: "{level / 2}d6"
+        if not cl.valid_dice(a.get("damage", "")):
+            raise CommandError("not a dice text: %r" % (a["damage"],), "bad_formula", values=(a["damage"],))
     if str(fields.get("tier", stt.SIMPLE)) not in stt.TIERS:
         raise CommandError("tier is simple or companion", "bad_tier", values=(fields.get("tier"),))
     if str(fields.get("origin_kind", "own")) not in stt.ORIGINS:
@@ -52,7 +58,28 @@ def _new(ch, fields, template=""):
     n = ch.creature_counter + 1
     data = {k: v for k, v in dict(fields).items() if k not in STATE_FIELDS}
     cr = sm.from_entry(dict(data, template=template), "cr%d" % n)
-    cr = replace(cr, hp_current=sm.hp_max(ch, cr), rounds_left=cr.rounds, active=True)
+    cr = _full(ch, cr)
+    return replace(ch, creatures=ch.creatures + (cr,), creature_counter=n), cr
+
+
+def _full(ch, cr):
+    return replace(cr, hp_current=sm.hp_max(ch, cr), balance_current=sm.balance_max(ch, cr), rounds_left=cr.rounds, active=True)
+
+
+def of_ability(ch, feat, key):
+    """The card an ability describes comes (package 89A A7): it keeps the link and follows the ability. A reference card
+    that is there already gets one more piece (A5)."""
+    src = next((c for c in feat.creatures if c.cid == key), None)
+    if src is None:
+        raise CommandError("no creature %r" % (key,), "not_found", values=("creatures", key))
+    link = "%s/%s" % (feat.fid, key)
+    same = next((c for c in ch.creatures if c.link == link), None)
+    if same is not None and same.card == stt.REFERENCE:
+        return _put(ch, replace(same, count=same.count + 1)), same
+    if same is not None and src.tier == stt.COMPANION:             # a companion is one: it is back, not a second one
+        return _put(ch, _full(ch, same)), same
+    n = ch.creature_counter + 1
+    cr = _full(ch, replace(src, cid="cr%d" % n, link=link))
     return replace(ch, creatures=ch.creatures + (cr,), creature_counter=n), cr
 
 
@@ -92,12 +119,21 @@ def edit_creature(ch, cid="", fields=None):
     fields = {k: v for k, v in dict(fields or {}).items() if k not in STATE_FIELDS}
     if "name" in fields and not str(fields["name"]).strip():
         raise CommandError("a creature needs a name", "creature_needs_name")
-    old = sm.entry_of(cr)
+    live = cl.live(ch, cr)                     # package 89A A7: what is changed by hand lies over the ability
+    old = sm.entry_of(live)
     merged = dict(old, **fields)
     _formulas(merged)
     new = sm.from_entry(merged, cid)
-    new = replace(new, hp_current=cr.hp_current, active=cr.active, template=cr.template,
-                  rounds_left=cr.rounds_left if new.rounds == cr.rounds else new.rounds)
+    new = replace(new, **{n: getattr(cr, n) for n in cl.STATE if n not in ("rounds_left", "cid")},
+                  rounds_left=cr.rounds_left if new.rounds == live.rounds else new.rounds)
+    old_max, now_max = sm.hp_max(ch, cr), sm.hp_max(ch, new)
+    if now_max != old_max and cr.hp_current >= min(old_max, now_max):      # a whole one stays whole, never over the maximum
+        new = replace(new, hp_current=now_max)
+    if "abilities" not in fields:
+        new = replace(new, feats=live.feats)   # their charges stay
+    if cr.link:
+        names = [ENTRY_FIELD.get(k, k) for k in fields if fields[k] != old.get(k)]
+        new = replace(new, changed=cr.changed + tuple(n for n in names if n not in cr.changed and n in cl.field_names()))
     return commit(_put(ch, new), "edit_creature", "%s %s" % (cid, ",".join(sorted(fields)) or "-"))
 
 
@@ -119,9 +155,11 @@ def _amount(amount):
 
 @command
 def creature_damage(ch, cid="", amount=0):
+    """Package 89A: as the character's damage: the temporary HP and the resistances of its statuses first."""
+    from wp.commands.creature_cmds import through
     cr = _find(ch, cid)
     n = _amount(amount)
-    new = replace(cr, hp_current=cr.hp_current - n)
+    new = through(ch, cr, "take_damage", amount=n)[0] if n else cr
     return commit(_put(ch, new), "creature_damage", "%s -%d -> %d" % (cid, n, new.hp_current),
                   {"hp": new.hp_current, "down": new.hp_current <= 0})
 

@@ -169,6 +169,7 @@ class ClassActive:
     ask_pool: str = ""                 # "give:<pool>:<formula of asked>" / "take:<pool>:<formula>": the resource the typed
                                        # number gives back (up to its max) or takes; nothing left = needs_status is over
     tells: bool = False                # the press shows the text of the ability
+    summons: str = ""                  # package 89A: the key of the card (Feat.creatures) the press calls
     at_cast: Dict[str, Any] = field(default_factory=dict)   # a tick of the next cast: {"pool", "amount" ("circle" is
                                        # known), "dc", "from", "hit", "note"}
 

@@ -224,6 +224,7 @@ class LiteMode(QObject):
                 more = [self.win.tr("keys.more", n=len(taken) - LOOK)] if len(taken) > LOOK else []
                 self.warn(", ".join(names + more))
         self.tray.show_state()
+        self.win.creatures.sync_lite()         # package 89A A3
 
     def warn(self, keys):
         text = self.win.tr("lite.taken", keys=keys)

@@ -4,7 +4,7 @@ an action that is not in it has the key of the schema default, "" = no key.
 
 Actions: toggle_mode, exit (work while the program runs), fold, through (while Lite is on), page:<page id>, cell:<row>:<column>
 (while Lite is unfolded; both from 1; the quick access panel), menu:<menu id> (a radial menu, package 79: held = the menu),
-sheet (a key of the full window only). wp/app/key_table.py makes
+sheet and next_creature (package 89A: the next companion; keys of the full window only). wp/app/key_table.py makes
 the list for the window.
 A key used twice is NOT refused (owner: a warning, never a block): the table names the other action, the first one works.
 Commands: key_set, key_reset (back to the default), keys_reset."""
@@ -18,7 +18,7 @@ from wp.settings import settings_cmds as sc
 from wp.settings import store as st
 
 SETTING = "hotkeys"
-TOGGLE, EXIT, FOLD, THROUGH, SHEET = PLAIN = ("toggle_mode", "exit", "fold", "through", "sheet")
+TOGGLE, EXIT, FOLD, THROUGH, SHEET, NEXT = PLAIN = ("toggle_mode", "exit", "fold", "through", "sheet", "next_creature")
 PAGE, CELL, MENU = "page:", "cell:", "menu:"
 _ACTION = re.compile(r"^(page:[A-Za-z0-9_]+|menu:[A-Za-z0-9_]+|cell:\d+:\d+)$")
 

@@ -99,7 +99,9 @@ def _unknown(e, entry, source):
             "on_self": ({"entry": entry, "source": source},)}
 
 
-def start(session, key, entry, source, how):
+def start(session, key, entry, source, how, cid=""):
+    if cid:                                # package 89A: on a creature
+        return "creature_apply_status", dict(how, cid=cid, entry=entry, source=source)
     if key.startswith(KNOWN):
         got = spell_of(session, key)
         return "spell_status", dict(how, spid=got["spid"], index=got["on_self"][0])

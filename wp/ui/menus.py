@@ -55,6 +55,7 @@ def build(win):
     m.addSeparator()
     _act(win, m, "exit", win.close)
     v = win.menus["view"] = bar.addMenu("")
+    _act(win, v, "next_creature", lambda: win.creatures.next())      # package 89A A0
     a = _act(win, v, "character_sheet", lambda: __import__("wp.ui.sheet_window", fromlist=["x"]).open_sheet(win))
     _act(win, v, "lite", lambda: __import__("wp.ui.lite_mode", fromlist=["x"]).of(win).enter())      # package 75 (D20)
     v.addSeparator()
@@ -145,6 +146,7 @@ def _theme_menu(win, tr):
 
 def retranslate(win, tr):
     win.actions["character_sheet"].setShortcut(to_qt(key_table.key_of(win.session, key_table.SHEET)))      # package 76
+    win.actions["next_creature"].setShortcut(to_qt(key_table.key_of(win.session, key_table.NEXT)))
     for key in ("character", "view", "theme", "language", "scale", "rules", "help"):
         win.menus[key].setTitle(tr("menu." + key))
     rlu.retranslate([a for key, a in win.actions.items() if key.startswith(RULE)], tr)
@@ -155,7 +157,7 @@ def retranslate(win, tr):
     win.actions["top.catalog"].setText(tr("menu.catalog"))
     for key in ("new_character", "new_demo", "open", "characters", "save", "save_as", "exit", "hints_reset", "editor", "theme_editor",
                 "layout_editor", "notes", "sheet_editor", "records_editor", "class_card", "hp_rolls", "choices",
-                "statuses", "character_sheet", "second_strip", "designs", "design_load", "lite", "about", "program_folder"):
+                "statuses", "character_sheet", "next_creature", "second_strip", "designs", "design_load", "lite", "about", "program_folder"):
         win.actions[key].setText(tr("menu." + key))
     lang = win.session.setting("language")
     for lg in LANGS:

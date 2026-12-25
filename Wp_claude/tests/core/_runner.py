@@ -14,6 +14,14 @@ if hasattr(sys.stdout, "reconfigure"):     # package 67: the minus sign U+2212 i
     sys.stdout.reconfigure(errors="backslashreplace")
 
 
+def _really_close():
+    """Between two cases the closed windows are deleted, as the loop of the program does it; processEvents alone never
+    does, and the windows of a long suite filled the memory until the process fell (package 89A)."""
+    qt = sys.modules.get("PySide6.QtCore")
+    if qt is not None and qt.QCoreApplication.instance() is not None:
+        qt.QCoreApplication.sendPostedEvents(None, qt.QEvent.DeferredDelete)
+
+
 class Suite(object):
     def __init__(self, name):
         self.name = name
@@ -41,6 +49,7 @@ class Suite(object):
             except Exception as e:  # a crash is a failure too
                 ok = False
                 got_s = "%s: %s" % (type(e).__name__, e)
+            _really_close()
             if not ok:
                 failed += 1
             print("| %s | %s | %r | %s | %s |" % (

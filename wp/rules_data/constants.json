@@ -197,6 +197,13 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+    "wp/app/creature_view.py": {"NEW": "package 89A, the windows of a creature: the starting texts of a new card in the form, the player types his own"},
+    "wp/ui/creature_card.py": {"SIDE": "package 89A, the windows of a creature: columns of the AC grid (UI)"},
+    "wp/ui/creature_form.py": {"NOTE_LINES": "package 89A, the windows of a creature: height of a text field (UI)", "START": "package 89A, the windows of a creature: the first values of a new line, the player changes them"},
+    "wp/ui/creature_play.py": {"HP_MAX": "package 89A, the windows of a creature: input limit (UI)"},
+    "wp/ui/creature_strip.py": {"NAME_MOST": "package 89A, the windows of a creature: letters (UI)"},
+    "wp/ui/creature_windows.py": {"LITE_W": "package 89A, the windows of a creature: px", "STEP": "package 89A, the windows of a creature: px"},
+    "wp/ui/tab_summons.py": {"ROW_PICTURE": "package 89A, the windows of a creature: px", "BAR_W": "package 89A, the windows of a creature: px"},
     "wp/ui/strike_paint.py": {
       "FEWEST": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
       "NAME": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
@@ -274,7 +281,7 @@
     },
     "wp/app/creation_drafts.py": {"VERSION": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
     "wp/app/creation_view.py": {"HINTS": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
-    "wp/ui/creation_gift.py": {"LONG": "package 87B, the gifts in the creation window: px, field limits; not rules", "POINTS_MAX": "package 87B, the gifts in the creation window: px, field limits; not rules", "LEAST": "package 87B, the gifts in the creation window: px, field limits; not rules", "FIRST": "package 87B, the gifts in the creation window: px, field limits; not rules", "AIR": "package 87B, the gifts in the creation window: px, field limits; not rules"},
+    "wp/ui/creation_gift.py": {"MOST": "package 89A, the windows of a creature: no limit of a width (Qt)", "LONG": "package 87B, the gifts in the creation window: px, field limits; not rules", "POINTS_MAX": "package 87B, the gifts in the creation window: px, field limits; not rules", "LEAST": "package 87B, the gifts in the creation window: px, field limits; not rules", "FIRST": "package 87B, the gifts in the creation window: px, field limits; not rules", "AIR": "package 87B, the gifts in the creation window: px, field limits; not rules"},
     "wp/ui/creation_add.py": {"CIRCLE_MAX": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/ui/creation_bar.py": {"PAD": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/ui/creation_basics.py": {"NOTES_ROWS": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
@@ -741,6 +748,12 @@
     }
   },
   "inline": {
+    "wp/app/creature_cells.py": {"2": "package 89A, the windows of a creature: places in a row of a view", "3": "package 89A, the windows of a creature: places in a row of a view", "4": "package 89A, the windows of a creature: places in a row of a view"},
+    "wp/app/creature_view.py": {"2": "package 89A, the windows of a creature: two letters in place of a picture"},
+    "wp/ui/creature_card.py": {"2": "package 89A, the windows of a creature: half a width (UI)"},
+    "wp/ui/creature_form.py": {"3": "package 89A, the windows of a creature: columns of the form (UI)"},
+    "wp/ui/creature_strip.py": {"12": "package 89A, the windows of a creature: px of a letter (UI)", "2": "package 89A, the windows of a creature: px of a letter (UI)"},
+    "wp/ui/creature_windows.py": {"2": "package 89A, the windows of a creature: the middle of a window (UI)"},
     "wp/ui/combat_tab.py": {
       "2": "package 87A: the place of the squares in the row: after the main button and the movement (UI)"
     },

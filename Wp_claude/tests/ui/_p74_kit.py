@@ -13,7 +13,7 @@ FONTS = os.path.join(os.environ.get("WINDIR", "C:\\Windows"), "Fonts")
 if os.path.isdir(FONTS):
     os.environ.setdefault("QT_QPA_FONTDIR", FONTS)
 try:
-    from PySide6.QtCore import QPoint, Qt
+    from PySide6.QtCore import QEvent, QPoint, Qt
     from PySide6.QtGui import QFontMetrics, QPixmap
     from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QApplication, QLineEdit, QSizeGrip, QSplitter
@@ -37,8 +37,11 @@ CTRL = Qt.ControlModifier
 
 
 def settle(n=4):
+    """Like the loop of the program: what was closed is really deleted too (processEvents alone never does it, so the
+    windows of a long suite stayed in the memory until the process fell; package 89A)."""
     for _ in range(n):
         QAPP.processEvents()
+    QAPP.sendPostedEvents(None, QEvent.DeferredDelete)
 
 
 def hero(tag, size=(1366, 768), theme="dark", source=mk.PATH, before=None):

@@ -58,6 +58,28 @@ def _things(tr, out, a, b):
         _delta(tr, out, "pool", old.current, new.current, name=new.name)
 
 
+def _creatures(tr, out, a, b):
+    """Package 89A: what happened to a creature, under its name."""
+    gone, came, changed = _named(a.creatures, b.creatures, lambda c: c.cid)
+    out += [tr("fight.change.creature_off", name=c.name) for c in gone]
+    out += [tr("fight.change.creature_on", name=c.name) for c in came]
+    for old, new in changed:
+        rows = []
+        _delta(tr, rows, "hp", old.hp_current, new.hp_current)
+        _delta(tr, rows, "balance", old.balance_current, new.balance_current)
+        _delta(tr, rows, "actions", -old.actions_used, -new.actions_used)
+        _statuses(tr, rows, old, new)
+        _delta(tr, rows, "rounds_left", old.rounds_left, new.rounds_left)
+        if old.active != new.active:
+            rows.append(tr("fight.change.creature_live" if new.active else "fight.change.creature_ended"))
+        if old.attacks_made != new.attacks_made:
+            rows.append(tr("fight.change.series", old=old.attacks_made, new=new.attacks_made))
+        _delta(tr, rows, "pieces", old.count, new.count)
+        if not rows and old.throws_made == new.throws_made:
+            rows.append(tr("fight.change.creature_card"))
+        out += [tr("fight.change.creature", name=new.name, what=x) for x in rows]
+
+
 def changes(tr, a, b):
     """The differences from the character a to the character b as short texts."""
     out = []
@@ -87,6 +109,7 @@ def changes(tr, a, b):
             if name in a.resources:
                 _delta(tr, out, "pool", a.resources[name].current, pool.current, name=name)
         _things(tr, out, a, b)
+        _creatures(tr, out, a, b)
         for field, key in NUMBERS:
             _delta(tr, out, key, getattr(a, field), getattr(b, field))
         _delta(tr, out, "moves", a.moves_round, b.moves_round)
@@ -94,7 +117,7 @@ def changes(tr, a, b):
             out.append(tr("fight.change.series", old=a.iterative_count, new=b.iterative_count))
         if not out and a.round_uses.get(DAMAGE, 0) != b.round_uses.get(DAMAGE, 0):
             out.append(tr("fight.change.damage"))         # package 87A: a throw of a damage changes nothing else
-        if not out and any(getattr(a, f) != getattr(b, f) for f in a.__dataclass_fields__ if f not in SILENT):
+        if not out and any(getattr(a, f) != getattr(b, f) for f in a.__dataclass_fields__ if f not in SILENT + ("creatures",)):
             out.append(tr("fight.change.sheet"))
     return tuple(out)
 

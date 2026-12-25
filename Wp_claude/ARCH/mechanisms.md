@@ -629,6 +629,12 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   `creature_toggle_active` (on again with no rounds left: the full lifetime, Q362); `catalog_add` kind
   summon_templates; `Session.save_as_template(cid, name)` (a catalog command into the user layer, Q363); the
   `tick` lowers the lifetime of the active cards (at 0: inactive + a trigger note summon_ended, Q361).
+- Playing (package 89A): `wp/model/creature_live.py` (the card as its ability describes it NOW; `stand` / `back`: the
+  creature as a character, so that damage, statuses and ticks are the character's own code), `wp/commands/creature_cmds.py`
+  (attack, throw, actions, row, statuses, pieces, dismiss, follow), `wp/app/creature_view.py` (what the windows show),
+  `creature_rolls.py` (texts for the chat), `creature_cells.py` (cells of the quick panel and the wheels). Windows:
+  `wp/ui/creature_*.py`, `wp/ui/tab_summons.py`; `win.creatures` keeps the strip, the page in place of the sheet, the own
+  windows and the small ones of Lite. An ability brings cards by the field `creatures` and calls one by an active with `summons`.
 - Views: `summons` (creatures: head + defence / attack / skills + abilities, statuses, companion, notes;
   status_rows; reminders), `statuses` ("summons": the rows of the statuses block).
 - Numbers: the card data only (no rule constant).

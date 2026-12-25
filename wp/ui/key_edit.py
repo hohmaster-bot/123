@@ -124,7 +124,7 @@ class KeyRow(QObject):
         if double is not None:
             other, wins = double
             out.append(tr("keys.double" if wins else "keys.double_first", name=kt.name(s, tr, other)))
-        if key and self.action != kt.SHEET:
+        if key and self.action not in kt.FULL_KEYS:
             if not self.mode.hotkeys.probe(key):
                 out.append(tr("keys.taken"))
             if ow.plain(key):

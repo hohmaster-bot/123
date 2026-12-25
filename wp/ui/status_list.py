@@ -21,6 +21,7 @@ from wp.ui import run_action as act
 from wp.ui import tab_logic as tlg
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.layout_spec import SPEC
+from wp.ui.resource_row import ClickLabel
 from wp.ui.sources_dialog import open_sources
 from wp.ui.status_blocks import FOLDED, OPEN, _clear, _Scroll, manual_conditions
 
@@ -358,8 +359,11 @@ class StatusesBlock(_Scroll):
             if not active:
                 continue
             key = "statuses.summon_rounds" if left is not None else "statuses.summon"
-            lab = QLabel(tr(key, name=name, n=left))
+            lab = ClickLabel(tr(key, name=name, n=left))
             lab.setObjectName("danger" if down else "muted")
+            lab.setToolTip(tr("creature.open_tip"))
+            lab.setCursor(Qt.PointingHandCursor)
+            lab.clicked.connect(lambda c=cid: self.win is None or self.win.creatures.apart(c))
             self.summon_rows[cid] = lab
             self.list.addWidget(lab)
 

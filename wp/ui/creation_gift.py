@@ -2,8 +2,9 @@
 every button with a price, the mark at a row that was given, the line "Gifts: N" with its list, the small window of
 training and money. One press = the same purchase for nothing; no question. Only here: a ready character has no gifts
 (the editor mode changes it for nothing)."""
-from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import (QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
+from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QCursor
+from PySide6.QtWidgets import (QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit, QMenu,
                                QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
 from wp.app import creation_gifts as gifts
@@ -18,6 +19,7 @@ POINTS_MAX = 10 ** 6                   # input limit of the points of a gift (UI
 LONG = 60                              # letters of a line of the list before it wraps (UI)
 AIR = 8                                # px round the picture (UI)
 LEAST = 24                             # px at 100 %: the least click area (UI)
+MOST = 16777215                        # no limit (Qt)
 FIRST = 100                            # the number the small window starts with (UI)
 
 
@@ -196,4 +198,31 @@ def ask_points(win, tr, what, run):
 def points_button(tr, win, session, what, run, focus=""):
     b = button(tr, win, session, lambda: ask_points(win, tr, what, run), focus=focus or "gift_" + what)
     b.setToolTip(tr("gift.points_tip", name=tr("gift.what." + what)))
+    return b
+
+
+def give_creature(win, tr, session, run):
+    """Package 89A A9: a creature from the GM, only here: a template or a new one. The menu {template id or "new": action}."""
+    from wp.app import creature_view as cv
+    from wp.ui.creature_form import open_creature_form
+    menu, acts = QMenu(win), {}
+    menu.setAttribute(Qt.WA_DeleteOnClose)
+    acts["new"] = menu.addAction(tr("creature.new") + "...")
+    acts["new"].triggered.connect(lambda _=False: open_creature_form(
+        win, lambda _command, fields: run("gift", do="create_creature", params={"fields": fields}), session=session))
+    for e, _src in cv.templates(session):
+        if "fid" not in e:
+            acts[e["id"]] = menu.addAction(e["name"])
+            acts[e["id"]].triggered.connect(lambda _=False, x=e: run("gift", do="summon_from_template", params={"entry": x}))
+    win.gift_menu, win.gift_acts = menu, acts
+    if not win.quiet:
+        menu.popup(QCursor.pos())
+    return acts
+
+
+def creature_button(tr, win, session, run):
+    b = button(tr, win, session, lambda: give_creature(win, tr, session, run), focus="gift_creature")
+    b.setText(tr("creature.gift"))
+    b.setMaximumWidth(MOST)
+    b.setToolTip(tr("creature.gift_tip"))
     return b

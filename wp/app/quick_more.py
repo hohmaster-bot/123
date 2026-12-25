@@ -85,6 +85,9 @@ def rows(session, tr, kind):
         return []
     if kind == qc.SET:                 # package 87B B-1.12
         return [(hid, name, words) for hid, name, words, _gone in hr.sets(session)]
+    if kind == qc.CREATURE:            # package 89A A6
+        from wp.app import creature_cells
+        return creature_cells.rows(session, tr)
     if kind == qc.ATTACK:
         return [(r["id"], attack_name(tr, r), "") for r in attacks(session)]
     if kind == qc.MANEUVER:
@@ -160,7 +163,12 @@ def _set(session, tr, cell):
                     slot="hands")
 
 
-_SHOW = {qc.SET: _set, qc.PAGE: _page, qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANCE: _stance, qc.STANDARD: _standard}
+def _creature(session, tr, cell):
+    from wp.app import creature_cells
+    return creature_cells.state(session, tr, cell)
+
+
+_SHOW = {qc.CREATURE: _creature, qc.SET: _set, qc.PAGE: _page, qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANCE: _stance, qc.STANDARD: _standard}
 
 
 def state(session, tr, cell):

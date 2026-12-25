@@ -23,7 +23,7 @@ LIFE, FIGHT, STATUSES, QUICK, ATTACKS, DEFENSE, RESOURCES = "life", "fight", "st
 SKILLS, DOLL = "skills", "doll"
 BLOCKS = (LIFE, FIGHT, STATUSES, QUICK, ATTACKS, DEFENSE, "parameters", RESOURCES, "favorites", "reminders")
 TABS = (SKILLS, DOLL, "inventory", "pouch", "spells", "rest", "narrative", "abilities", "feats", "class", "race", "base",
-        "training", "injuries", "drives", "journal")
+        "training", "injuries", "drives", "journal", "summons")
 KINDS = BLOCKS + TABS
 BAR, PILL = "bar", "pill"
 SHARED = (QUICK, BAR, PILL)

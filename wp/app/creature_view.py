@@ -1,0 +1,154 @@
+"""What the window shows of the creatures (package 89A), Qt-free: the cards of the view "summons", their order in the strip,
+the picture and the words of a line. No number is counted here."""
+from wp.app import creature_rolls as cr
+from wp.i18n import numbers as num
+from wp.settings import images
+
+COMPANION, REFERENCE = "companion", "reference"
+SEP = " \u00b7 "
+PLACE = "creature:"                    # app setting window_places: "creature:<name>", "creature_lite:<name>"
+PLACE_LITE = "creature_lite:"
+
+
+def cards(session):
+    """Every card, in the order they came; () without a character."""
+    return tuple(session.view("summons")["creatures"]) if session.character is not None else ()
+
+
+def card(session, cid):
+    return next((b for b in cards(session) if b["head"]["id"] == cid), None)
+
+
+def companions(session):
+    """The strip on top: the companions, never a short-lived thing."""
+    return tuple(b for b in cards(session) if b["head"]["tier"] == COMPANION and b["head"]["card"] != REFERENCE)
+
+
+def listed(session):
+    """The list of the tab: everything but the reference cards."""
+    return tuple(b for b in cards(session) if b["head"]["card"] != REFERENCE)
+
+
+def references(session, fid=None):
+    """The reference cards; fid = only those of one ability."""
+    return tuple(b for b in cards(session) if b["head"]["card"] == REFERENCE
+                 and (fid is None or b["head"]["link"].partition("/")[0] == fid))
+
+
+def picture(session, block):
+    """The file of the picture ("" = none, or it is gone)."""
+    image = block["head"]["picture"]
+    if not image:
+        return ""
+    path, _warn = images.resolve(session.app, image, session.user_dir)
+    return path or ""
+
+
+def letters(name):
+    """The stand-in of a picture: the first letters of the first two words."""
+    return "".join(w[0] for w in str(name).split()[:2]).upper() or "?"
+
+
+def hp_words(tr, h):
+    if not h["hp_max"]:                    # nobody said its number yet (a familiar)
+        return "%s \u2014" % tr("resource.hp")
+    more = " (+%d)" % h["temp_hp"] if h["temp_hp"] else ""
+    return "%s %d / %d%s" % (tr("resource.hp"), h["hp"], h["hp_max"], more)
+
+
+def ac_words(tr, block):
+    """"AC 16" of the front, with what else is known: touch, flat-footed."""
+    d = block["defence"]
+    out = [tr("creature.ac", n=d["ac_cells"]["2"])] if d["ac_cells"]["2"] is not None else []
+    if d["touch"] is not None:
+        out.append(tr("creature.touch_ac", n=d["touch"]))
+    if d["flat_footed"] is not None:
+        out.append(tr("creature.flat", n=d["flat_footed"]))
+    return out
+
+
+def life_words(tr, h):
+    """The rounds left, or that it is off."""
+    if not h["active"]:
+        return tr("creature.off")
+    return tr("creature.rounds", n=h["rounds_left"], most=h["rounds"]) if h["rounds"] else ""
+
+
+def line(tr, block):
+    """The line under the name: "HP 13 / 21 - AC 16 - actions: 3"."""
+    h = block["head"]
+    out = [hp_words(tr, h)] + ac_words(tr, block)[:1]
+    if h["actions_max"]:
+        out.append(tr("creature.actions", n=h["actions"]))
+    if h["count"] > 1:
+        out.append(tr("creature.pieces", n=h["count"]))
+    if life_words(tr, h):
+        out.append(life_words(tr, h))
+    return SEP.join(out)
+
+
+def speed_words(tr, block):
+    """"land 50 ft": the ways of moving by their names; an own word of the player stays."""
+    out = []
+    for key, n in block["attack"]["speeds"].items():
+        out.append(tr("creature.speed", name=speed_name(tr, key), n=n))
+    return ", ".join(out)
+
+
+def attack_buttons(tr, block):
+    """[(index, name, "+5" or "", "1d8+2" or "", the hover)] of the attack lines."""
+    out = []
+    pen = block["head"]["penalty"]
+    for i, a in enumerate(block["attack"]["attacks"]):
+        tip = [x for x in (a["text"], tr("creature.actions_of", n=a["actions"]) if a["actions"] else "", a["note"]) if x]
+        if pen and a["bonus"] is not None:
+            tip.append(tr("creature.row", n=block["head"]["attacks_made"], penalty=pen))
+        out.append((i, cr.attack_words(a), "" if a["bonus"] is None else num.signed(a["bonus"] + pen),
+                    cr.damage_label(block, i), "\n".join(tip)))
+    return out
+
+
+def save_buttons(tr, block):
+    return [(k, tr("number." + k), num.signed(n)) for k, n in block["defence"]["saves"].items() if n is not None]
+
+
+def templates(session):
+    """((entry, where it comes from), ...) of "Call...": the cards of the abilities, then the templates of the catalogs."""
+    ch = session.character
+    out = [({"fid": f.fid, "key": c.cid, "name": c.name}, f.title) for f in ch.feats for c in f.creatures] if ch else []
+    from wp.catalog import store as cs
+    rows = [(e, e.get("origin", "")) for e, _layer in cs.merged(session.catalog("summon_templates"))]
+    return tuple(out) + tuple(sorted(rows, key=lambda r: (bool(r[0].get("sample")), str(r[0].get("name", "")).lower())))
+
+
+# ------------------------------------------------------------------ the form
+SPEEDS = ("land", "fly", "swim", "climb", "burrow")
+SAVES = ("fort", "ref", "will")
+SCORES = ("str", "dex", "con", "int", "wis", "cha")
+CELLS = ("1", "2", "3", "4", "", "6", "7", "8", "9")         # the grid of the AC: the middle is the creature
+NEW = {"name": "", "tier": COMPANION, "hp_max": "10", "ac": "10", "rounds": 0}
+
+
+def entry(session, cid):
+    """The fields of a card as the form shows them: the texts with their formulas, over them what was changed by hand."""
+    from wp.model import creature_live as cl
+    from wp.model import summons as sm
+    if not cid:
+        return dict(NEW)
+    ch = session.character
+    return sm.entry_of(cl.live(ch, sm.find(ch, cid)))
+
+
+def speed_name(tr, key):
+    return tr("creature.speed." + key) if key in SPEEDS else key
+
+
+def speed_key(tr, name):
+    """The stored key of a way of moving typed in words; an unknown word stays the player's own."""
+    low = str(name).strip().lower()
+    return next((k for k in SPEEDS if low in (k, tr("creature.speed." + k).lower())), str(name).strip())
+
+
+def damage_types():
+    from wp.app import strikes
+    return strikes.damage_types()

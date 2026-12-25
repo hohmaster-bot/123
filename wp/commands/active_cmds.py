@@ -98,6 +98,10 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
         new = prc.put_on(new, a, choice, label or name, amount)
     if a.ask_pool:
         new = prc.asked_pool(new, a, int(asked or 0), info)
+    if a.summons:                              # package 89A A7: the card of the ability comes
+        from wp.commands import summon_cmds
+        new, called = summon_cmds.of_ability(new, f, a.summons)
+        info["called"] = called.cid
     if choice:
         info["for"] = label or name
     if a.moves or f.moves:                     # package 87A M3; once, also when its status was switched on above

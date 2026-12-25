@@ -21,7 +21,7 @@ from wp.i18n import i18n
 from wp.i18n import names
 from wp.i18n import numbers as num
 from wp.app import change_text, ui_data
-from wp.ui import big_tabs, hold_keys, look, menus, note_marks, qt_words, roll20_ui
+from wp.ui import big_tabs, creature_strip, hold_keys, look, menus, note_marks, qt_words, roll20_ui
 from wp.ui import components as cp
 from wp.ui import theme_logic as thl
 from wp.ui.board import GAP, Board
@@ -77,15 +77,16 @@ class MainWindow(QMainWindow):
         self.hint = HintBar(self, SHELL["hint"])
         self.scroll = QScrollArea()
         self.scroll.setFrameShape(QFrame.NoFrame)
-        self.setCentralWidget(self.scroll)
+        self.creatures = creature_strip.Creatures(self)              # package 89A: the sheet, or the card of a companion
         self._build()
         menus.build(self)
         self.roll20 = None if preview else roll20_ui.Thrower(self)   # package 86 R: throws into Roll20
-        self.statusBar().messageChanged.connect(lambda text: self.statusBar().setVisible(bool(text)))
+        self.statusBar().messageChanged.connect(lambda text: (self.statusBar().setVisible(bool(text)), self.adapt_soon()))
         self.statusBar().hide()
         session.subscribe(self.on_topics)
         names.follow(session)                      # package 86 N: the words of its rule set
         self.named = names.mid()
+        self.creatures.join()
         session.ask_typed = self.ask_typed       # package 73: a one-time part with dice: the player types the number
         session.ask_on_self = self.ask_on_self   # package 75: a cast of a quick button
         session.ask_negative_state = self.ask_negative_state     # package 64 (Q453): HP below 0 -> the question

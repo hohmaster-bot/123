@@ -10,11 +10,13 @@ card is flagged, never removed).
   ability set by hand (a name and a value text).
 - Special abilities reuse the existing records: Feat (text, usage charges, effects) and Status (buffs with their
   duration); the companion inventory reuses Item (barding = an equipped item with an armor bonus).
+Package 89A: a formula reads every number of the OWNER ("int_mod", "bab", "taken:<ability>") and the creature's own scores
+("own:str_mod"); a formula stands in braces inside a dice text ("{level / 2}d6+{own:str_mod}").
 A template is a catalog entry of the kind summon_templates (plain JSON, the same field names; wp/model/summons.py
 converts both ways).
 """
 from dataclasses import dataclass, field
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 from wp.core.effects import Status
 from wp.core.frozen import freeze_fields
@@ -22,6 +24,7 @@ from wp.model.character import Feat, Item
 
 SIMPLE, COMPANION = "simple", "companion"
 TIERS = (SIMPLE, COMPANION)
+REFERENCE = "reference"                # package 89A A5: the small card of a thing that lives shortly (Creature.card)
 ORIGINS = ("spell", "item", "race", "class", "own")
 MELEE, RANGED = "melee", "ranged"
 SAVES = ("fort", "ref", "will")
@@ -35,6 +38,15 @@ class CreatureAttack:
     bonus: str = ""                    # optional attack number: a number or a formula ("" = text only)
     damage: str = ""                   # damage dice text (never rolled, D41)
     from_bab: bool = False             # companion add-on: the attack number = the creature BAB + bonus
+    # package 89A A4: what a press needs to be a throw
+    dtype: str = ""                    # the damage type ("" = not said)
+    actions: int = 1                   # the actions of one press in combat
+    touch: bool = False                # against the touch AC (said in the text of the throw)
+    save: str = ""                     # fort / ref / will: the save of the enemy ("" = none)
+    dc: str = ""                       # its DC: a number or a formula
+    crit_range: int = 0                # 19 = 19-20; 0 = the default of the rules
+    crit_mult: int = 0                 # 0 = the default of the rules
+    note: str = ""                     # words after the damage
 
 
 @dataclass(frozen=True)
@@ -84,6 +96,18 @@ class Creature:
     gear: bool = False                 # uses weapons / armor
     proficiency: str = ""              # text
     notes: str = ""
+    # package 89A (RULES/summons.md "Playing a creature"): what was spent is stored, never what is left
+    actions: Optional[int] = None      # its own actions a round; None = by the tier, 0 = the owner spends his own
+    actions_used: int = 0
+    attacks_made: int = 0              # its own row of attacks in this round
+    throws_made: int = 0               # its other throws in this round (they stand in the combat log)
+    stats: Dict[str, str] = field(default_factory=dict)      # optional scores ("str": "14"); formulas: own:str_mod
+    balance: str = ""                  # its balance maximum ("" = it has none)
+    balance_current: int = 0
+    card: str = ""                     # "" = a creature, "reference" = a reference card (A5)
+    count: int = 1                     # pieces of a reference card
+    link: str = ""                     # "<ability id>/<key>": the card follows this ability (A7)
+    changed: Tuple[str, ...] = ()      # the fields the player changed by hand over the ability
 
     def __post_init__(self):
-        freeze_fields(self, ("ac_cells", "saves", "speeds"))
+        freeze_fields(self, ("ac_cells", "saves", "speeds", "stats"))
