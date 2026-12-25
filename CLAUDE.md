@@ -6,7 +6,7 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 90: the crash test and four heroes played from zero with the mouse, repairs only (data files are read once; closed windows
+Last package: 90: the crash test and four heroes played from zero with the mouse, repairs only (data files are read once; the whole catalog of the spells tab is drawn only when it changed; closed windows
 are deleted; `tests/live/p90_*`, `fast_series.py`, `creation_sweep.py`; an entry that pays = `actives.spend`, never a free trigger beside it;
 two of one name in a list to choose from = `quick_more.numbered`). Report `Wp_claude/tests/PACKAGE90_REPORT.md`; open Q626-Q628.
 Before it 89B: the class Mekhanik (Godbound): options by points (`wp/app/options_view.py`, `wp/ui/options_dialog.py`,

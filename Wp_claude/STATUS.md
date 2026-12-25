@@ -13,9 +13,9 @@ weapons, three styles of Ranniag, goods of six shops), 84 (combat log, organisat
 How it is built: `Wp_claude/ARCH/build.md`. For the player: `README.md`.
 Walkthrough: `Wp_claude/tests/walkthrough/p77_*.py`, `p81_lite.py`; live steps: `tests/live/installed_story.ps1`.
 
-## Tests (last run in package 89B)
-- run_all once: 350 suites, 335 passed; the 15 fallen repaired and passed alone (no second full run). break_check: the
-  entries of pkg87b. The live walk with the real mouse is done on a build in a folder of its own.
+## Tests (last run in package 90)
+- run_all on the last code: 357 suites, all passed. break_check: the entries of pkg90 (38). Live: random runs and four heroes with the
+  real mouse on a build in a folder of its own.
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Open: OPEN_QUESTIONS.md; the older ones in one Russian line each with a recommendation:
   Wp_claude/tests/QUESTIONS_RC.md. Q532-Q543 closed; open from 85-90: Q564-Q628 (Q582, Q583, Q589, Q591-Q593 archived).
