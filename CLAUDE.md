@@ -6,7 +6,10 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 87B: gifts of the GM ONLY in the creation (`wp/app/creation_gifts*.py`, the mark gm of the draft; a ready hero is changed
+Last package: 89A: creatures are played (portraits `wp/ui/creature_strip.py`, card `creature_card.py`, presses `creature_play.py`,
+short things `creature_ref.py`, cells `wp/app/creature_cells.py`; a card that follows its ability `wp/model/creature_live.py`; commands
+`wp/commands/creature_cmds.py`; RULES/summons.md "Playing a creature"). Report `Wp_claude/tests/PACKAGE89A_REPORT.md`; open Q611-Q615.
+Before it 87B: gifts of the GM ONLY in the creation (`wp/app/creation_gifts*.py`, the mark gm of the draft; a ready hero is changed
 in the editor mode); the wheel of the attacks in three parts (`wp/app/strike_wheel.py`); the double attack from either weapon
 (`wp/model/twf.py`); a style = a list of weapons (`wp/model/mastery.py`); the quick panel holds anything (`wp/app/quick_more.py`),
 hands and sets (`wp/commands/arm_cmds.py`); `Status.standing`; the tag "attack" of a spell / ability (`counts_attack`,

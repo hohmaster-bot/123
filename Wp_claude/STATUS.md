@@ -1,7 +1,8 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: release. The owner named it «1.0 Демо» (package 81); the inner version stays the date.
-Last finished package: 87B (gifts of the GM only in the creation, the new wheel of the attacks, the double attack from either
+Last finished package: 89A (creatures are played: portraits, card, small window of Lite, reference cards, cells; report
+`Wp_claude/tests/PACKAGE89A_REPORT.md`). Before it: 87B (gifts of the GM only in the creation, the new wheel of the attacks, the double attack from either
 weapon, one dagger for all styles, the quick panel holds anything, sets of the hands, + experience; report
 `Wp_claude/tests/PACKAGE87B_REPORT.md`). Before it 87A2 (the renegade's secrets in one press, spells with a roll to hit).
 Before it: 87A (the damage as a throw of its own, switches of the damage, movements of the round, the wheel
