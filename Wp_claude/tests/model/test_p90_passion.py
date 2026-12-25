@@ -63,5 +63,25 @@ def _():
     return "pyro_passion" in said, "(" in said, cast.statuses[-1].name in on
 
 
+@S.case("hunt", "Hunt for incarnations: the button of the statuses was free; one press = 4 mana and +1 (again: +2), too little mana is refused; "
+        "a file of 2026.12.25.4 learns it and its two old buttons go", ("hunt", [4, 8], [1, 2], 1, 0))
+def _():
+    import json
+    from types import SimpleNamespace
+    from wp.app import status_list
+    from wp.model import derived_view as dv
+    from wp.storage import entry_fill
+    old = json.load(open(entry_fill.PATH, encoding="utf-8"))["changes"]["2026.12.25.5"]["hunt_for_incarnations"]
+    ch = dispatch(row.hero("volshebnik"), "catalog_add", kind="race_abilities", entry=old, grants=()).state
+    ch = entry_fill.fill(ch, "2026.12.25.4")
+    f, a, _h = status_list.press(SimpleNamespace(character=ch), "hunt_for_incarnations")
+    spent, stacks, now = [], [], ch
+    for _n in range(2):
+        now = dispatch(now, "use_active", fid=f.fid, aid=a.aid).state
+        spent.append(dv.mana_pool(ch).current - dv.mana_pool(now).current)
+        stacks.append(next(max(1, x.stacks) for x in now.statuses if x.sid == "hunt_for_incarnations" and x.active))
+    return a.aid, spent, stacks, len(f.actives), len(f.triggers)
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

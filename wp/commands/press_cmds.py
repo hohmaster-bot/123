@@ -60,6 +60,9 @@ def put_on(ch, a, choice, name, amount):
             st = replace(st, duration=ef.TICKS, full_ticks=n, remaining=n)
         ch = replace(ch, statuses=tuple(st if s.sid == st.sid else s for s in ch.statuses))
     if st is None or not (a.choose or a.status_amount):
+        if st is not None and st.active and ef.uses_stacks(st):       # package 90: like the trigger: once more = +1
+            return replace(ch, statuses=tuple(replace(s, stacks=max(1, s.stacks) + 1) if s.sid == st.sid else s
+                                              for s in ch.statuses))
         return REGISTRY["activate_status"](ch, sid=a.add_status).state
     if a.choose and not choice:
         return ch

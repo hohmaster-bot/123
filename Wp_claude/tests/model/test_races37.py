@@ -121,16 +121,16 @@ S.case("rahim-tail", "P2.2 / package 44: Rahim tail: AC bonuses 0 -> -2; one tic
 def _hunt():
     c = run(took("ragmal"), ("buy_training", {"training": TRAIN["ragmal_mana"], "units": 3}),
             ("set_value", {"resource": "mana", "value": 9}), ("start_combat", {}))
-    paid = pressed(c, "hunt_for_incarnations", "hunt_pay")
-    one = pressed(paid, "hunt_for_incarnations", "hunt")
-    two = pressed(pressed(one, "hunt_for_incarnations", "hunt_pay"), "hunt_for_incarnations", "hunt")
+    use = ("use_active", {"fid": "hunt_for_incarnations", "aid": "hunt"})
+    one = run(c, use)                      # package 90: one press pays and adds (it was two buttons, one of them free)
+    two = run(one, use)
     done = run(two, ("end_combat", {}))
     try:
-        pressed(two, "hunt_for_incarnations", "hunt_pay")
+        run(two, use)
         third = "paid"
     except Exception as e:                 # noqa: BLE001 - the refusal is the expected result
         third = type(e).__name__
-    return (dv.mana_pool(c).current, dv.mana_pool(paid).current, dv.mana_pool(two).current, third), \
+    return (dv.mana_pool(c).current, dv.mana_pool(one).current, dv.mana_pool(two).current, third), \
         (total(c, bo.DAMAGE), total(one, bo.DAMAGE), total(two, bo.DAMAGE), total(done, bo.DAMAGE))
 
 

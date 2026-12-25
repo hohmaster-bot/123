@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-for p in (HERE, HERE.parent / "core", HERE.parents[2]):
+for p in (HERE, HERE.parent / "core", HERE.parent / "model", HERE.parents[2]):
     sys.path.insert(0, str(p))
 
 import _p74_kit as kit  # noqa: E402
@@ -308,6 +308,21 @@ def _():
     on_sheet = "Zed" in w.blocks["combat"].message.text()
     w.close()
     return on_card, on_sheet
+
+
+@S.case("whom it guards", "the steam drone asks whom it guards: the name stands on its small card", True)
+def _():
+    import test_p89b_mekhanik as mk
+    from PySide6.QtWidgets import QLabel
+    from wp.ui.creature_ref import refs
+    s, w = strong("p90who")
+    s.new("Mekh", mk.mech(2, "personal_steam"))
+    w.character_changed()
+    s.dispatch("use_active", fid="mekh_personal_steam", aid="steam", label="Lira")
+    kit.settle()
+    said = [x.text() for x in refs(w.creatures.host, s)[0].findChildren(QLabel)]
+    w.close()
+    return any("Lira" in x for x in said)
 
 
 if __name__ == "__main__":

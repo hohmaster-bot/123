@@ -24,6 +24,8 @@ class ReferenceCard(QFrame):
         row.addWidget(self._button("less", tr("creature.less"), lambda: self.run("creature_count", delta=-1), tr("creature.less_tip")))
         row.addWidget(self._button("away", tr("creature.away"), lambda: self.run("creature_dismiss"), tr("creature.away_tip")))
         lay.addWidget(box)
+        if block["notes"]:                         # package 90: whom a drone guards stands here (it was asked and not shown)
+            self._words("%s: %s" % (tr("creature.f.notes"), block["notes"]), lay)
         if h["most"] is not None and h["count"] > h["most"]:      # package 89B: warned, never blocked
             self.over = QLabel()
             self.over.setWordWrap(True)

@@ -136,21 +136,21 @@ S.case("hidden", "a qualification ability row (package 43 P4; was a hidden prope
 
 def _catalog():
     s = session("cat")
-    fs = {f.key: f for f in forms.fields(s, "catalog:race_abilities", "hunt_for_incarnations")}
+    fs = {f.key: f for f in forms.fields(s, "catalog:race_abilities", "heavy_swing")}
     rows = forms.text(fs["triggers"])
     rows[0]["amount"] = "-5"
     rows.append(trig("combat_end", "Hunt ends"))
     r = forms.apply(s, "catalog:race_abilities", {"triggers": rows, "usage": [{"_id": "", "charges": "3",
                                                                                "recharge": "long_rest"}]},
-                    "hunt_for_incarnations")
-    e = next(x for x, _l in cs.merged(s.catalog("race_abilities")) if x["id"] == "hunt_for_incarnations")
+                    "heavy_swing")
+    e = next(x for x, _l in cs.merged(s.catalog("race_abilities")) if x["id"] == "heavy_swing")
     return r[0].ok, [(t["tid"], t.get("amount", 0)) for t in e["triggers"]], dict(e["usage"]), \
-        e["triggers"][1]["action"]
+        e["triggers"][0]["action"]
 
 
-S.case("catalog", "a race ability: trigger 1 amount -4 -> -5, a new row (id from its text), usage 3 long_rest; the "
-       "untouched row keeps its action",
-       (True, [("hunt_pay", -5), ("hunt", 0), ("hunt_ends", 0)], {"charges": 3, "recharge": "long_rest"},
+S.case("catalog", "a race ability: trigger 1 amount 0 -> -5, a new row (id from its text), usage 3 long_rest; the "
+       "changed row keeps its action",
+       (True, [("swing", -5), ("hunt_ends", 0)], {"charges": 3, "recharge": "long_rest"},
         "add_status"))(_catalog)
 
 

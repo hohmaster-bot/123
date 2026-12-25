@@ -67,4 +67,10 @@ ENTRIES = [
          suites=PM, rule="the passion adds to the roll to hit of a spell"),
     dict(id="p90-log-pool", file="wp/commands/journal.py", old='_POOL = "resource"', new='_POOL = "no"',
          suites=PM, rule="the log names a pool"),
+    dict(id="p90-guards", file="wp/ui/creature_ref.py", old='        if block["notes"]: ', new="        if False: ",
+         suites=P, rule="whom a drone guards is shown on its small card"),
+    dict(id="p90-hunt-pays", file="wp/catalog/data/race_abilities/ranniag.json", old='"spend": "res:mana:4"', new='"spend": ""',
+         suites=PM, rule="the hunt for incarnations costs 4 mana"),
+    dict(id="p90-hunt-again", file="wp/commands/press_cmds.py", old="st.active and ef.uses_stacks(st):", new="False:",
+         suites=PM, rule="used again it adds one more"),
 ]

@@ -1551,6 +1551,49 @@
     ],
     "does": "counts"
    }
+  },
+  "2026.12.25.5": {
+   "hunt_for_incarnations": {
+    "id": "hunt_for_incarnations",
+    "race": "ragmal",
+    "name": "Охота на воплощения",
+    "name_en": "Hunt for incarnations",
+    "text": "At the start of combat, an instant action: spend 4 mana for +1 fire or acid damage on all attacks and spells until the end of combat; cumulative (every use adds one stack). Press 'spend 4 mana', then '+1 stack'.",
+    "triggers": [
+     {
+      "tid": "hunt_pay",
+      "event": "manual",
+      "text": "Hunt for incarnations: spend 4 mana",
+      "action": "change_resource",
+      "target": "mana",
+      "amount": -4
+     },
+     {
+      "tid": "hunt",
+      "event": "manual",
+      "text": "Hunt for incarnations: +1 fire / acid damage until the end of combat",
+      "action": "add_status",
+      "target": "hunt_for_incarnations",
+      "amount": 0
+     }
+    ],
+    "statuses": [
+     {
+      "id": "hunt_for_incarnations",
+      "name": "Охота на воплощения",
+      "duration": "end_of_combat",
+      "effects": [
+       {
+        "target": "damage",
+        "value": "stacks",
+        "note": "огонь или кислота"
+       }
+      ],
+      "text": "+1 урона огнём или кислотой за каждый стак ко всем атакам и заклинаниям до конца боя."
+     }
+    ],
+    "module": "ranniag"
+   }
   }
  },
  "spells": {
