@@ -175,7 +175,7 @@ def take_params(session, kind, eid):
     if kind == PACKS:
         from wp.catalog import packs
         return packs.params(entry, lambda k, i: catalog_entry(session, k, i))
-    wanted = entry.get("grants_feats", ()) if kind == "race_abilities" else ()
+    wanted = entry.get("grants_feats", ()) if kind in ("race_abilities", "class_abilities") else ()
     grants = [catalog_entry(session, "feats", f) for f in wanted]
     out = {"kind": kind, "entry": entry, "grants": [g for g in grants if g]}
     if entry.get("organisation"):          # package 84: the thing brings the card of its brand

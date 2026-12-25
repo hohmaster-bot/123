@@ -27,6 +27,22 @@ DEFAULT_COST = rd.ref("training.feat_default_cost")
 FINESSE = "finesse"
 
 
+def granted(have, wanted, entries, holder, source):
+    """The free feats an ability brings (package 38; package 87B: also of a class): catalog copies, cost 0, held by the
+    ability `holder`; one the character has already is not brought again. An entry that is not given: KeyError."""
+    from wp.model.character import Feat
+    by = {x["id"]: x for x in entries or () if hasattr(x, "get") and x.get("id")}
+    out = []
+    for fid in wanted:
+        if fid in have:
+            continue
+        t = from_entries([by[fid]]).templates[0]
+        out.append(Feat(fid=fid, title=t.name, flags=t.flags, source=source, cost=0, effects=t.effects,
+                        granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls, pools=t.pools,
+                        natural_attacks=t.natural_attacks, metamagic=t.metamagic, text=t.desc, held_by="feat:" + holder))
+    return tuple(out)
+
+
 @dataclass(frozen=True)
 class FeatTemplate:
     fid: str

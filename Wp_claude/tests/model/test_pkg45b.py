@@ -165,7 +165,7 @@ def _view():
 
 
 S.case("view", "view class: the class head, the abilities in the order taken, the group 1 of 1 (one option of two "
-       "abilities), no warnings", ("koldun", 4, ["koldun_spellcasting", "koldun_discard_materials", "koldun_mana_regen",
+       "abilities), no warnings", ("koldun", 4, ["koldun_spellcasting", "koldun_discard_materials", "eschew_materials", "koldun_mana_regen",
                                                  "koldun_tauma_shield", "koldun_tauma_barrier"],
         {"koldun_approach": (1, 1)}, ()))(_view)
 
@@ -181,7 +181,7 @@ def _all():
 
 
 # every ability of the data fits the character (effects, statuses, pools, triggers): all taken onto one sheet each
-S.case("all-take", "every class ability is taken without a refusal: 27, 64, 43 on the three sheets", [27, 64, 43])(
+S.case("all-take", "every class ability is taken without a refusal: 27 + 1 feat it brings (package 87B), 64, 43 on the three sheets", [28, 64, 43])(
     _all)
 
 if __name__ == "__main__":

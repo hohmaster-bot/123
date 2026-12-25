@@ -32,7 +32,7 @@ from wp.catalog import race_catalog as rcat
 from wp.catalog import schema
 from wp.catalog import skills_catalog as sc
 from wp.commands.base import CommandError, command, commit, condition, is_gift, pay_money, pay_training
-from wp.commands.race_cmds import _granted
+from wp.commands.race_cmds import _granted, with_granted
 from wp.core import training as tr
 from wp.model import ids
 from wp.model import races
@@ -121,12 +121,10 @@ def _race_ability(ch, entry, grants, cost, check):
         condition("%s needs %s first" % (a["id"], need), "needs_ability", values=(a["id"], need))
     granted = _granted(ch, a, grants, rid)
     new = races.take_ability(ch, rid, a, cost)     # package 40: with its statuses, pools, quirks, languages, speed
-    feat = new.feats[-1]
-    feat = replace(feat, brought=feat.brought + tuple("feats:" + g.fid for g in granted))
-    return replace(new, feats=new.feats[:-1] + (feat,) + granted)
+    return with_granted(new, granted)
 
 
-def _class_ability(ch, entry, cost):
+def _class_ability(ch, entry, cost, grants=()):
     a, cid = ccat.ability(entry), entry.get("class", "")
     have = {f.fid for f in ch.feats}
     if a["id"] in have and a.get("repeatable"):     # package 45: Izuchenie magii, Zona pomeh may be taken again
@@ -136,7 +134,9 @@ def _class_ability(ch, entry, cost):
         a["id"] = "%s_%d" % (a["id"], n)
     if a["id"] in have:
         raise CommandError("already taken: %s" % a["id"], "feat_already_sheet", values=(a["id"],))
-    return races.take_ability(ch, cid, a, cost, source=ccat.source_of(cid))
+    source = ccat.source_of(cid)
+    granted = _granted(ch, a, grants, source=source)       # package 87B: a class brings its feats by itself too
+    return with_granted(races.take_ability(ch, cid, a, cost, source=source), granted)
 
 
 def _class(ch, entry):
@@ -311,7 +311,7 @@ def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None, 
     if kind == "race_abilities":
         return _race_ability(ch, entry, grants, cost, check)
     if kind == "class_abilities":
-        return _class_ability(ch, entry, cost)
+        return _class_ability(ch, entry, cost, grants)
     if kind == "classes":
         return _class(ch, entry)
     if kind == "mechanics":                  # package 47: the rule set (mechanics_cmds)

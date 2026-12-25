@@ -11,28 +11,25 @@ from dataclasses import replace
 
 from wp.commands.base import CommandError, command, commit
 from wp.model import races
-from wp.model.character import Feat
 
 
-def _granted(ch, a, entries, rid=None):
+def _granted(ch, a, entries, rid=None, source=""):
     """The free feats an ability grants (package 38): catalog copies, cost 0, held by the ability. Package 39: rid =
     the race of the ability when it is taken from the catalog (else the character's race)."""
     from wp.catalog import feats_catalog as fcat
-    have, out = {f.fid for f in ch.feats}, []
-    for fid in a.get("grants_feats", ()):
-        if fid in have:
-            continue
-        e = next((x for x in entries or () if isinstance(x, dict) and x.get("id") == fid), None)
-        if e is None:
-            raise CommandError("the feat %s of %s is not given" % (fid, a["id"]), "grant_entry_needed",
-                               values=(fid, a["id"]))
-        t = fcat.from_entries([e]).templates[0]
-        out.append(Feat(fid=fid, title=t.name, flags=t.flags, source=races.source_of(rid or ch.race_id), cost=0,
-                        effects=t.effects, granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance,
-                        rerolls=t.rerolls, pools=t.pools,
-                        natural_attacks=t.natural_attacks,
-                        held_by="feat:" + a["id"]))
-    return tuple(out)
+    try:
+        return fcat.granted({f.fid for f in ch.feats}, a.get("grants_feats", ()), entries, a["id"],
+                            source or races.source_of(rid or ch.race_id))
+    except KeyError as e:
+        raise CommandError("the feat %s of %s is not given" % (e.args[0], a["id"]), "grant_entry_needed",
+                           values=(e.args[0], a["id"]))
+
+
+def with_granted(new, granted):
+    """The state after an ability was taken (its feat is the last one) with the feats it brings."""
+    feat = new.feats[-1]
+    feat = replace(feat, brought=feat.brought + tuple("feats:" + g.fid for g in granted))
+    return replace(new, feats=new.feats[:-1] + (feat,) + granted)
 
 
 @command

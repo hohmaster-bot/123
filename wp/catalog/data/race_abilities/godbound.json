@@ -353,8 +353,12 @@
    "race": "ulstanger_fugitive",
    "name": "Северянин",
    "name_en": "Northerner",
-   "text": "Gets the feats Endurance and Toughness: take them from the feat catalog without paying (source race) and link the taken feats here (held by).",
-   "module": "godbound"
+   "text": "Даёт черты «Выносливость» и «Живучесть» (Toughness, «Стойкость»): они приходят сами, бесплатно.",
+   "module": "godbound",
+   "grants_feats": [
+    "endurance",
+    "toughness"
+   ]
   },
   {
    "id": "rage",

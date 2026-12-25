@@ -207,7 +207,8 @@ def skills(ch, session=None):
 def rest(ch, session=None):
     session_state = rs.start_short_rest(bridge.to_rest(ch))
     from wp.model import restores
-    return {"free_heal": restores.short_rest_heal(ch)[1], "options": rs.options(session_state)}
+    return {"free_heal": restores.short_rest_heal(ch)[1], "options": rs.options(session_state),
+            "notes": tuple((f.title or f.fid, f.rest_note) for f in ch.feats if f.rest_note)}      # package 87B
 
 
 def log(ch, session=None, tail=LOG_TAIL):

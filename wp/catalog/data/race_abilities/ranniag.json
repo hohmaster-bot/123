@@ -400,7 +400,8 @@
    "name": "Медитация",
    "name_en": "Meditation",
    "text": "Cannot be put to sleep. Short rest 4 hours, no perception penalty; may spend 3 BP for the long-rest benefits (BP back only in a safe place).",
-   "module": "ranniag"
+   "module": "ranniag",
+   "rest_note": "короткий отдых длится 4 часа; за 3 {~bp.acc} можно получить пользу долгого отдыха: {~balance.nom} и {~bp.nom} по тексту способности ({~bp.nom} возвращаются только в безопасном месте)"
   },
   {
    "id": "dance_with_blades_moon",
@@ -509,7 +510,7 @@
    "race": "mordon",
    "name": "+2 к любой",
    "name_en": "Any +2",
-   "text": "+2 to any characteristic: pick it in the ability choice window (Mordon: stats).",
+   "text": "+2 к одной характеристике на выбор. Выбирается и считается в способности «Мордон: характеристики»: второй раз здесь не прибавляется.",
    "module": "ranniag"
   },
   {

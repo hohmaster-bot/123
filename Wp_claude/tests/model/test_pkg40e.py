@@ -58,7 +58,7 @@ def _labels():
 
 # a: 2 entries, b: 1, the file without a label: 1 (label user); All feats: 5 shipped + 4 = 9
 S.case("two-files", "decision 6: files A and B (and one without a label) are all loaded: labels in the filter; "
-       "A 2 entries, B 1, user 1; All feats 14 + 4 = 18 (package 54: 5 core + 9 classic metamagic feats; package 83 A11: Gramotnost' is offered in Ranniag only, not to this classic hero)", ((True, True, True), 2, 1, 1, 18))(_labels)
+       "A 2 entries, B 1, user 1; All feats 15 + 4 = 19 (package 87B: + Eschew Materials; package 54: 5 core + 9 classic metamagic feats; package 83 A11: Gramotnost' is offered in Ranniag only, not to this classic hero)", ((True, True, True), 2, 1, 1, 19))(_labels)
 S.case("no-label", "decision 6: a file without a label is 'user' = Svoi (ru)", "\u0421\u0432\u043e\u0438")(
     lambda: i18n.t("catalog_source.user", "ru"))
 

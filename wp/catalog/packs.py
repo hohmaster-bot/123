@@ -33,7 +33,7 @@ def params(pack, get):
         e = get(kind, eid)
         if e is not None:
             entries.append({"kind": kind, "entry": e})
-    wanted = [f for x in entries if x["kind"] == "race_abilities" for f in x["entry"].get("grants_feats", ())]
+    wanted = [f for x in entries if x["kind"] in ("race_abilities", "class_abilities") for f in x["entry"].get("grants_feats", ())]
     grants = [g for g in (get("feats", f) for f in dict.fromkeys(wanted)) if g is not None]
     return {"pack": plain(pack), "entries": entries, "grants": grants}
 

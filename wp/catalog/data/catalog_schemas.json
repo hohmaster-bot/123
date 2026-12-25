@@ -283,7 +283,7 @@
    {"name": "race", "type": "str", "required": true}, {"name": "ability_id", "type": "str"}, {"name": "name_en", "type": "str"},
    {"name": "text", "type": "str"}, {"name": "price", "type": "int"}, {"name": "needs", "type": "str"}, {"name": "auto", "type": "bool"},
    {"name": "effects", "type": "list"}, {"name": "triggers", "type": "list"}, {"name": "usage", "type": "dict"},
-   {"name": "rerolls", "type": "list"}, {"name": "grants_feats", "type": "list"}, {"name": "held_by", "type": "str"}, {"name": "statuses", "type": "list"}, {"name": "pools", "type": "list"}, {"name": "natural_attacks", "type": "list"},
+   {"name": "rerolls", "type": "list"}, {"name": "grants_feats", "type": "list"}, {"name": "rest_note", "type": "str"}, {"name": "held_by", "type": "str"}, {"name": "statuses", "type": "list"}, {"name": "pools", "type": "list"}, {"name": "natural_attacks", "type": "list"},
    {"name": "quirks", "type": "list"}, {"name": "languages", "type": "list"}, {"name": "speed", "type": "int"},
    {"name": "type_tags", "type": "list"},
    {"name": "choice", "type": "str", "allowed": ["", "skill", "stat"]}
@@ -292,7 +292,7 @@
    {"name": "class", "type": "str", "required": true}, {"name": "name_en", "type": "str"}, {"name": "text", "type": "str"},
    {"name": "price", "type": "int"}, {"name": "needs", "type": "str"}, {"name": "effects", "type": "list"},
    {"name": "triggers", "type": "list"}, {"name": "usage", "type": "dict"}, {"name": "rerolls", "type": "list"},
-   {"name": "grants_feats", "type": "list"}, {"name": "held_by", "type": "str"},
+   {"name": "grants_feats", "type": "list"}, {"name": "rest_note", "type": "str"}, {"name": "held_by", "type": "str"},
    {"name": "statuses", "type": "list"}, {"name": "pools", "type": "list"}, {"name": "natural_attacks", "type": "list"}, {"name": "quirks", "type": "list"},
    {"name": "level", "type": "int"}, {"name": "group", "type": "str"}, {"name": "pick", "type": "str"},
    {"name": "min_level", "type": "int"}, {"name": "numbers", "type": "list"},

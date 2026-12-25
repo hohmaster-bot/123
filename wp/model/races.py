@@ -103,7 +103,7 @@ def ability_feat(rid, a, source=None):
                 choice_tier=str(a.get("choice_tier", "")), actives=_actives(a),
                 natural_attacks=na.from_data(a.get("natural_attacks")),
                 grants=tuple(sorted((str(k), str(v)) for k, v in a.get("grants", {}).items())),
-                does=str(a.get("does", "")), choice_options=tuple(str(x) for x in a.get("choice_options", ())))
+                rest_note=str(a.get("rest_note", "")), does=str(a.get("does", "")), choice_options=tuple(str(x) for x in a.get("choice_options", ())))
 
 
 def _maneuver(rid, d, source=None):

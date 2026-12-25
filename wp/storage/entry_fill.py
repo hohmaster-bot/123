@@ -14,6 +14,7 @@ from wp import version
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "entry_changes.json")
 CATALOG = "catalog:"                   # Spell.source of a spell of the catalog
+KINDS = {"class": "class_abilities", "race": "race_abilities"}       # by the head of the source of a taken ability
 OWN = ("fid", "source", "cost", "brought", "choice")       # of the character, never of the entry
 
 
@@ -60,8 +61,19 @@ def _filled(ch, feat, old, new):
         fresh = tuple(r for i, r in rows.items() if i not in have and i not in had[coll][1])
         ch = dataclasses.replace(ch, **{coll: getattr(ch, coll) + fresh}) if fresh else ch
         brought += ["%s:%s" % (coll, getattr(r, key)) for r in fresh]
+    given = _feats(ch, feat, old, new)
+    brought += ["feats:" + g.fid for g in given]
     feat = dataclasses.replace(_merged(feat, before, after, OWN), brought=tuple(brought))
-    return dataclasses.replace(ch, feats=tuple(feat if f.fid == feat.fid else f for f in ch.feats))
+    return dataclasses.replace(ch, feats=tuple(feat if f.fid == feat.fid else f for f in ch.feats) + given)
+
+
+def _feats(ch, feat, old, new):
+    """Package 87B: the free feats the entry learned to bring."""
+    fresh = [x for x in new.get("grants_feats", ()) if x not in old.get("grants_feats", ())]
+    if not fresh:
+        return ()
+    from wp.catalog import feats_catalog, store
+    return feats_catalog.granted({f.fid for f in ch.feats}, fresh, store.load_shipped("feats").entries, feat.fid, feat.source)
 
 
 def _spells(ch, app):
@@ -109,13 +121,14 @@ def fill(ch, app):
     if not changed:
         return ch
     from wp.catalog import store
-    from wp.catalog.class_catalog import SOURCE
     from wp.model.class_view import base_id
-    shipped = None
+    shipped = {}
     for feat in ch.feats:
         eid = base_id(feat)
-        if eid in changed and feat.source.startswith(SOURCE):
-            shipped = shipped or {e["id"]: e for e in store.load_shipped("class_abilities").entries}
-            if eid in shipped:
-                ch = _filled(ch, feat, changed[eid], shipped[eid])
+        kind = KINDS.get(feat.source.partition(":")[0]) if eid in changed else None
+        if kind:
+            if kind not in shipped:
+                shipped[kind] = {e["id"]: e for e in store.load_shipped(kind).entries}
+            if eid in shipped[kind]:
+                ch = _filled(ch, feat, changed[eid], shipped[kind][eid])
     return ch

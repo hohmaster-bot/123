@@ -317,6 +317,7 @@ class Feat:
     stance_price: Tuple[Tuple[str, int], ...] = ()   # package 83 D2: what taking the stance costs, one of them
     grants: Tuple[Tuple[str, str], ...] = ()   # package 87A2: a given proficiency grade, ("armor", "light") (model/grades.py)
     choice_options: Tuple[str, ...] = ()   # package 87A2: what the player chooses from (choice_kind "list")
+    rest_note: str = ""                # package 87B: a rule of the player at his rests, said in the windows of both rests
     does: str = ""                     # package 87A2: counts / throws / casts / pays / text: what the program does with it
 
 

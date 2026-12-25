@@ -26,6 +26,11 @@ class ShortRestDialog(_Base):
         note = QLabel(tr("rest_dialog.free", heal=view["free_heal"]))
         note.setWordWrap(True)
         self.form.addRow(note)
+        for line in notes(tr, view):
+            own = QLabel(line)
+            own.setObjectName("rest_note")
+            own.setWordWrap(True)
+            self.form.addRow(own)
         self.counts, self.stats, self.mana, self.circle = {}, {}, None, None
         for opt, cost in view["options"]:
             label = tr("rest_dialog.option", name=tr("tabs_page.rest.option." + opt), cost=cost)
@@ -86,6 +91,11 @@ class ShortRestDialog(_Base):
         return tuple(out)
 
 
+def notes(tr, view):
+    """The rules of the player's own abilities at a rest (package 87B): a sentence each, nothing is counted."""
+    return tuple(tr("rest_dialog.note", name=name, text=text) for name, text in view.get("notes", ()))
+
+
 def long_rest_text(tr, info):
     """Package 63 (owner 2026-12-14, Q444 changed): the long rest message names the round statuses it ended."""
     ended = tuple((info or {}).get("ended", ()))
@@ -97,7 +107,7 @@ def run_long_rest(page):
     r = page.run("long_rest")
     win = page.block.win
     if win is not None and r is not None and r.ok:
-        text = long_rest_text(page._tr, getattr(r, "info", None))
+        text = " ".join((long_rest_text(page._tr, getattr(r, "info", None)),) + notes(page._tr, page.session.view("rest")))
         win.status(text)
         win.messages.append(text)
     return r

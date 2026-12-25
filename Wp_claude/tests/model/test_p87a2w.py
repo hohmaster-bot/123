@@ -29,7 +29,7 @@ CARRY = ("effects", "triggers", "usage", "rerolls", "statuses", "pools", "natura
 PROMISE = re.compile("|".join((
     r"\+\d+ (?:to|\u043a) ", "\u0432\u043b\u0430\u0434\u0435\u0435\u0442", "proficien", "Darkvision", "Cannot be", "\\[?Gets the feats",
     "\u0431\u043e\u043d\u0443\u0441\u043d\u043e\u0439")), re.I)
-KNOWN = {"any_stat", "koldun_discard_materials", "northerner", "red_sun_sight_azana", "red_sun_sight_mordon",
+KNOWN = {"any_stat", "red_sun_sight_azana", "red_sun_sight_mordon",
          "red_sun_sight_reflected", "dragon_sight", "meditation"}
 
 

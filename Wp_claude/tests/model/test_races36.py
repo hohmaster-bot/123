@@ -98,8 +98,8 @@ def _ulstanger():
 
 
 # heal 10 at -50 % = 5: 5 + 5 = 10; death at 8 + 4 = 12 pain; +1 damage per pain
-S.case("ulstanger", "Ulstanger: Str 12, Con 14, HP 8 + 2 + 10 = 20; Heal 10 -> 5 (half: 5 + 5 = 10); dies at 12 pain; "
-       "rage +1 damage per pain", (((12, 10, 14, 10, 10, 10), 20, 20), 10, 12, 1))(_ulstanger)
+S.case("ulstanger", "Ulstanger: Str 12, Con 14, HP 8 + 2 + 10 = 20, + 3 of Toughness the northerner brings (package 87B); Heal 10 -> 5 (half: 5 + 5 = 10); dies at 12 pain; "
+       "rage +1 damage per pain", (((12, 10, 14, 10, 10, 10), 23, 20), 10, 12, 1))(_ulstanger)
 
 
 # ---------------------------------------------------------------- module ranniag

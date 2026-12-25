@@ -864,6 +864,39 @@
     "needs": "otst_simplify",
     "min_level": 6
    }
+  },
+  "2026.12.25.1": {
+   "northerner": {
+    "id": "northerner",
+    "race": "ulstanger_fugitive",
+    "name": "Северянин",
+    "name_en": "Northerner",
+    "text": "Gets the feats Endurance and Toughness: take them from the feat catalog without paying (source race) and link the taken feats here (held by).",
+    "module": "godbound"
+   },
+   "meditation": {
+    "id": "meditation",
+    "race": "moon_elf",
+    "name": "Медитация",
+    "name_en": "Meditation",
+    "text": "Cannot be put to sleep. Short rest 4 hours, no perception penalty; may spend 3 BP for the long-rest benefits (BP back only in a safe place).",
+    "module": "ranniag"
+   },
+   "any_stat": {
+    "id": "any_stat",
+    "race": "mordon",
+    "name": "+2 к любой",
+    "name_en": "Any +2",
+    "text": "+2 to any characteristic: pick it in the ability choice window (Mordon: stats).",
+    "module": "ranniag"
+   },
+   "koldun_discard_materials": {
+    "id": "koldun_discard_materials",
+    "class": "koldun",
+    "name": "Отбросить материалы",
+    "level": 1,
+    "text": "Отбросить материалы: колдуны первого уровня получает черту «отбросить материалы» в качестве бонусной."
+   }
   }
  },
  "spells": {

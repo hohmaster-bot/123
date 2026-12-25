@@ -5848,5 +5848,8 @@
  "weight.shield.heavy": "тяжёлый щит",
  "weight.shield.tower": "ростовой щит",
  "statuses.menu.standing": "Всегда на виду",
- "journal.cmd.set_status_standing": "Статус всегда на виду: {sid} — {value}"
+ "journal.cmd.set_status_standing": "Статус всегда на виду: {sid} — {value}",
+ "rest_dialog.note": "{name}: {text}.",
+ "form.field.rest_note": "Правило при отдыхе",
+ "catalog.field.rest_note": "Правило при отдыхе"
 }

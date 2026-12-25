@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4414)
+## Лишние ключи (нигде не нужны) (4416)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1600,6 +1600,7 @@
 - `form.field.requirements_met`
 - `form.field.rerolls`
 - `form.field.resource`
+- `form.field.rest_note`
 - `form.field.restore`
 - `form.field.rounds`
 - `form.field.save`
@@ -3177,6 +3178,7 @@
 - `rest_dialog.long_done`
 - `rest_dialog.long_ended`
 - `rest_dialog.mana`
+- `rest_dialog.note`
 - `rest_dialog.nothing`
 - `rest_dialog.option`
 - `rest_dialog.stat`

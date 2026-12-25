@@ -485,8 +485,9 @@ class RestPage(Page):
         v = s.view("rest")
         rows = tl.rest_rows(v)
         res = s.view("resources")
-        self.summary.setText(tr("tabs_page.rest.summary", heal=v["free_heal"], bp=res["bp"]["current"],
-                                bp_max=res["bp"]["max"]))
+        from wp.ui.rest_dialog import notes
+        said = (tr("tabs_page.rest.summary", heal=v["free_heal"], bp=res["bp"]["current"], bp_max=res["bp"]["max"]),)
+        self.summary.setText("\n".join(said + notes(tr, v)))
         self.fill(rows, [(tr("tabs_page.rest.option." + o), c) for o, c in rows])
 
     def act(self, key):
