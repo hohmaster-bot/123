@@ -24,6 +24,7 @@ Package 67 (UI/DESIGN_SYSTEM.md 12, UI/DESIGN_ADDENDUM_1.md 5-8), all computed b
 Qt reads px of a style sheet as LOGICAL pixels: the Windows scale (125 %, 150 %) is applied once by Qt itself on top of
 ui_scale, never by this module.
 """
+import functools
 import io
 import json
 import os
@@ -53,6 +54,12 @@ class ThemeError(ValueError):
 
 
 def _json(path):
+    """A data file of the look, read once while it is the same (package 90: it was read for every painted number). Read only."""
+    return _read(path, os.stat(path).st_mtime_ns)
+
+
+@functools.lru_cache(maxsize=None)
+def _read(path, _changed):
     with io.open(path, encoding="utf-8") as f:
         return json.load(f)
 

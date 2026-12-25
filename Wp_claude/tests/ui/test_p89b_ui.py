@@ -17,6 +17,8 @@ from test_p82_ui import creation  # noqa: E402
 from wp.app import creation_view as cv_  # noqa: E402
 from wp.app import creature_view as cv  # noqa: E402
 from wp.app import options_view as ov  # noqa: E402
+from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget  # noqa: E402
+from wp.ui import blocks  # noqa: E402
 from wp.ui import components as cp  # noqa: E402
 from wp.ui import creature_play as play  # noqa: E402
 from wp.ui import lite_mode  # noqa: E402
@@ -157,11 +159,19 @@ def _():
 
 
 @S.case("new rows", "the reminders are open and the window changes: rows just made are measured at once, not as 0 px; a card without "
-        "numbers has no empty line; the summary of the rest names the fuel", (True, True, True))
+        "numbers has no empty line; the summary of the rest names the fuel", (True, True, True, True))
 def _():
     s, w = world("rows", mk.use(mk.mech(3, "art_strong"), "art"))
     w.show()
     kit.settle()
+    box = QWidget()
+    lay = QVBoxLayout(box)
+    box.show()
+    kit.settle()
+    lay.addWidget(QLabel("a new row"))
+    blocks.fresh(box)
+    at_once = lay.sizeHint().height() >= QLabel("a new row").sizeHint().height() + 2 * lay.contentsMargins().top()
+    box.close()
     b = w.blocks["reminders"]
     b.opened = True
     b.refresh(s)
@@ -170,7 +180,7 @@ def _():
     page = open_page(w, "rest").page
     said = w.tr("tabs_page.rest.pool", name=next(p.name for p in s.character.pools if p.pid == mk.FUEL), n=mk.left(s.character), max=7)
     w.hide()
-    return high, line.isHidden() == (not line.text()), said in page.summary.text()
+    return at_once, high, line.isHidden() == (not line.text()), said in page.summary.text()
 
 
 @S.case("open words", "the question of Create says which choice is open: Alpha asks her damage, the points left", (True, True))

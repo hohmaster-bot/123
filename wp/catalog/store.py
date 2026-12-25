@@ -179,7 +179,27 @@ def shipped_path(kind):
     return os.path.join(SHIPPED_DIR, kind + ".json")
 
 
+_SHIPPED = {}                           # {(folder, kind): (its files with their time and size, the catalog)}
+
+
+def _shipped_files(kind):
+    folder = os.path.join(SHIPPED_DIR, kind)
+    if os.path.isdir(folder):
+        return [os.path.join(folder, n) for n in sorted(os.listdir(folder)) if n.endswith(".json")]
+    return [p for p in (shipped_path(kind),) + extra_paths(SHIPPED_DIR, kind) if os.path.exists(p)]
+
+
 def load_shipped(kind):
+    """The shipped catalog of a kind, read once while its files are the same (package 89B: the list of a quick cell read the
+    statuses 237 times). The entries are read-only (freeze), so one catalog serves everybody."""
+    sign = tuple((p, s.st_mtime_ns, s.st_size) for p, s in ((p, os.stat(p)) for p in _shipped_files(kind)))
+    hit = _SHIPPED.get((SHIPPED_DIR, kind))
+    if hit is None or hit[0] != sign:
+        hit = _SHIPPED[(SHIPPED_DIR, kind)] = (sign, _read_shipped(kind))
+    return hit[1]
+
+
+def _read_shipped(kind):
     """The shipped catalog of a kind; package 36: a folder data/<kind>/ of one file per game module (races) is
     merged into one catalog (the entries of every module file, in file name order). Package 85: the same for one file
     with files data/<kind>__<module>.json beside it."""

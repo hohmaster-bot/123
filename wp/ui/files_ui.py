@@ -64,7 +64,11 @@ class Files(object):
         try:
             if not self._keep_changes():
                 return False
-            name = demo.build(self.session)
+            slept, self.win.asleep = self.win.asleep, True     # package 90: drawn once at the end, not after each of 19 steps
+            try:
+                name = demo.build(self.session)
+            finally:
+                self.win.asleep = slept
         except CommandError as e:
             return self._refused(e)
         self._done(name)
