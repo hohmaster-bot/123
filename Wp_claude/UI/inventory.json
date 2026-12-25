@@ -1393,6 +1393,18 @@
    "note": "10.10: остальное в «Ещё»"
   },
   {
+   "id": "block:tabs/TabFlow.tab[Призывы]",
+   "area": "block:tabs",
+   "label": "Призывы",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "10.10: остальное в «Ещё»"
+  },
+  {
    "id": "block:tabs/TabFlow.tab[Разгрузка]",
    "area": "block:tabs",
    "label": "Разгрузка",
@@ -3349,6 +3361,18 @@
    "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
+   "id": "lite:window/StatusBlock.summon_rows.cr1",
+   "area": "lite:window",
+   "label": "Призыв Фамильяр",
+   "kind": "click",
+   "owner": "StatusBlock",
+   "file": "wp/ui/lite_blocks.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
    "id": "lite:window/StatusBox.name",
    "area": "lite:window",
    "label": "Тяжёлый замах",
@@ -3367,6 +3391,30 @@
    "kind": "button",
    "owner": "StatusBox",
    "file": "wp/ui/status_list.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/Strip.portraits.",
+   "area": "lite:window",
+   "label": "Максимилиан-А…",
+   "kind": "button",
+   "owner": "Strip",
+   "file": "wp/ui/creature_strip.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/Strip.portraits.cr1",
+   "area": "lite:window",
+   "label": "Фамильяр",
+   "kind": "button",
+   "owner": "Strip",
+   "file": "wp/ui/creature_strip.py",
    "frequency": "combat",
    "target": "lite",
    "duplicate": "",
@@ -4103,6 +4151,18 @@
    "target": "menu",
    "duplicate": "lite",
    "note": "Переход в «Лайт»: полное окно прячется (пакет 75, D20)"
+  },
+  {
+   "id": "menu:view/next_creature",
+   "area": "menu:view",
+   "label": "Следующий спутник",
+   "kind": "menu",
+   "owner": "menus",
+   "file": "wp/ui/menus.py",
+   "frequency": "combat",
+   "target": "menu",
+   "duplicate": "",
+   "note": "следующее существо (пакет 89А)"
   },
   {
    "id": "menu:view/notes",
@@ -5065,6 +5125,18 @@
    "note": "Окна; ещё путь: верхнее меню"
   },
   {
+   "id": "popup:tabs/Призывы",
+   "area": "popup:tabs",
+   "label": "Призывы",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Вкладки, которым не хватило места"
+  },
+  {
    "id": "question/wp/app/creation_rows.py:is_caster:info",
    "area": "question",
    "label": "",
@@ -5243,6 +5315,78 @@
    "target": "tabs",
    "duplicate": "",
    "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/creature_card.py:_rounds:ask_int",
+   "area": "question",
+   "label": "Осталось раундов",
+   "kind": "ask_int",
+   "owner": "_rounds",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "вопросы карточки существа (пакет 89А)"
+  },
+  {
+   "id": "question/wp/ui/creature_card.py:remove:ask",
+   "area": "question",
+   "label": "Удалить существо «{name}»?",
+   "kind": "ask",
+   "owner": "remove",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "вопросы карточки существа (пакет 89А)"
+  },
+  {
+   "id": "question/wp/ui/creature_play.py:call:info",
+   "area": "question",
+   "label": "Призвать...",
+   "kind": "info",
+   "owner": "call",
+   "file": "wp/ui/creature_play.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "вопросы карточки существа (пакет 89А)"
+  },
+  {
+   "id": "question/wp/ui/creature_play.py:hurt_it:ask_int",
+   "area": "question",
+   "label": "Урон: {name}",
+   "kind": "ask_int",
+   "owner": "hurt_it",
+   "file": "wp/ui/creature_play.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "вопросы карточки существа (пакет 89А)"
+  },
+  {
+   "id": "question/wp/ui/creature_play.py:pick_picture:ask_path",
+   "area": "question",
+   "label": "Картинка существа",
+   "kind": "ask_path",
+   "owner": "pick_picture",
+   "file": "wp/ui/creature_play.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "вопросы карточки существа (пакет 89А)"
+  },
+  {
+   "id": "question/wp/ui/creature_play.py:set_hp:ask_int",
+   "area": "question",
+   "label": "Сколько ХП сейчас (всего {most})",
+   "kind": "ask_int",
+   "owner": "set_hp",
+   "file": "wp/ui/creature_play.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "вопросы карточки существа (пакет 89А)"
   },
   {
    "id": "question/wp/ui/design_dialog.py:load:info",
@@ -8641,6 +8785,30 @@
    "note": ""
   },
   {
+   "id": "tab:summons/SummonsPage.call",
+   "area": "tab:summons",
+   "label": "Призвать...",
+   "kind": "button",
+   "owner": "SummonsPage",
+   "file": "wp/ui/tab_summons.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "вкладка «Призывы» (пакет 89А)"
+  },
+  {
+   "id": "tab:summons/SummonsPage.new",
+   "area": "tab:summons",
+   "label": "Новое существо",
+   "kind": "button",
+   "owner": "SummonsPage",
+   "file": "wp/ui/tab_summons.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "вкладка «Призывы» (пакет 89А)"
+  },
+  {
    "id": "tab:training/ActionRows.buttons.attention_dex",
    "area": "tab:training",
    "label": "N внимание → тренировка N",
@@ -10969,6 +11137,18 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
+   "id": "window:CreationWindow/TabFlow.tab[Призывы]",
+   "area": "window:CreationWindow",
+   "label": "Призывы",
+   "kind": "button",
+   "owner": "TabFlow",
+   "file": "wp/ui/work_tabs.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:CreationWindow/TabFlow.tab[Разгрузка]",
    "area": "window:CreationWindow",
    "label": "Разгрузка",
@@ -11327,6 +11507,810 @@
    "target": "menu",
    "duplicate": "",
    "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.ac",
+   "area": "window:CreatureForm",
+   "label": "КД со всех сторон, где не вписано своё",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.cancel",
+   "area": "window:CreatureForm",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.cells.1",
+   "area": "window:CreatureForm",
+   "label": "спереди-слева",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.cells.2",
+   "area": "window:CreatureForm",
+   "label": "спереди",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.cells.3",
+   "area": "window:CreatureForm",
+   "label": "спереди-справа",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.cells.4",
+   "area": "window:CreatureForm",
+   "label": "сбоку слева",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.cells.6",
+   "area": "window:CreatureForm",
+   "label": "сбоку справа",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.cells.7",
+   "area": "window:CreatureForm",
+   "label": "сзади-слева",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.cells.8",
+   "area": "window:CreatureForm",
+   "label": "сзади",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.cells.9",
+   "area": "window:CreatureForm",
+   "label": "сзади-справа",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.companion",
+   "area": "window:CreatureForm",
+   "label": "Стоит в полосе портретов сверху, у него свои действия",
+   "kind": "check",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.name",
+   "area": "window:CreatureForm",
+   "label": "Имя",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.notes",
+   "area": "window:CreatureForm",
+   "label": "Заметки",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.ok",
+   "area": "window:CreatureForm",
+   "label": "Сохранить",
+   "kind": "button",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.plain.actions",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.plain.bab",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.plain.balance",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.plain.cmb",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.plain.cmd",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.plain.flat_footed",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.plain.hp_max",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.plain.rounds",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.plain.touch",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.saves.fort",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.saves.ref",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.saves.will",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.scores.cha",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.scores.con",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.scores.dex",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.scores.int",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.scores.str",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.scores.wis",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/Rows.plus",
+   "area": "window:CreatureForm",
+   "label": "+ Атака",
+   "kind": "button",
+   "owner": "Rows",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.apart",
+   "area": "window:CreaturePage",
+   "label": "В отдельном окне",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.dot:0",
+   "area": "window:CreaturePage",
+   "label": "●",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.dot:1",
+   "area": "window:CreaturePage",
+   "label": "●",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.dot:2",
+   "area": "window:CreaturePage",
+   "label": "●",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.edit",
+   "area": "window:CreaturePage",
+   "label": "Править",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.hp_damage",
+   "area": "window:CreaturePage",
+   "label": "Урон",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.hp_heal",
+   "area": "window:CreaturePage",
+   "label": "Лечить",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.remove",
+   "area": "window:CreaturePage",
+   "label": "Удалить",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.status_add",
+   "area": "window:CreaturePage",
+   "label": "+ Статус",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.switch",
+   "area": "window:CreaturePage",
+   "label": "Выключить",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.tab:abilities",
+   "area": "window:CreaturePage",
+   "label": "Способности",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.tab:attack",
+   "area": "window:CreaturePage",
+   "label": "Атака",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.tab:defence",
+   "area": "window:CreaturePage",
+   "label": "Защита",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.tab:skills",
+   "area": "window:CreaturePage",
+   "label": "Навыки",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreatureCard.buttons.template",
+   "area": "window:CreaturePage",
+   "label": "Сохранить как шаблон",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreaturePage.back",
+   "area": "window:CreaturePage",
+   "label": "← Максимилиан-А…",
+   "kind": "button",
+   "owner": "CreaturePage",
+   "file": "wp/ui/creature_strip.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreaturePage.log",
+   "area": "window:CreaturePage",
+   "label": "Лог боя",
+   "kind": "button",
+   "owner": "CreaturePage",
+   "file": "wp/ui/creature_strip.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreaturePage/CreaturePage.start",
+   "area": "window:CreaturePage",
+   "label": "Начать бой",
+   "kind": "button",
+   "owner": "CreaturePage",
+   "file": "wp/ui/creature_strip.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.amount",
+   "area": "window:CreatureWindow",
+   "label": "Число для кнопок «Урон» и «Лечить»",
+   "kind": "number",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.bar",
+   "area": "window:CreatureWindow",
+   "label": "колба",
+   "kind": "click",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.dot:0",
+   "area": "window:CreatureWindow",
+   "label": "●",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.dot:1",
+   "area": "window:CreatureWindow",
+   "label": "●",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.dot:2",
+   "area": "window:CreatureWindow",
+   "label": "●",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.edit",
+   "area": "window:CreatureWindow",
+   "label": "Править",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.hp_damage",
+   "area": "window:CreatureWindow",
+   "label": "Урон",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.hp_heal",
+   "area": "window:CreatureWindow",
+   "label": "Лечить",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.remove",
+   "area": "window:CreatureWindow",
+   "label": "Удалить",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.status_add",
+   "area": "window:CreatureWindow",
+   "label": "+ Статус",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.switch",
+   "area": "window:CreatureWindow",
+   "label": "Выключить",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.tab:abilities",
+   "area": "window:CreatureWindow",
+   "label": "Способности",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.tab:attack",
+   "area": "window:CreatureWindow",
+   "label": "Атака",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.tab:defence",
+   "area": "window:CreatureWindow",
+   "label": "Защита",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.tab:skills",
+   "area": "window:CreatureWindow",
+   "label": "Навыки",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.template",
+   "area": "window:CreatureWindow",
+   "label": "Сохранить как шаблон",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
   },
   {
    "id": "window:DamageWindow/DamageWindow.amount",
@@ -15841,6 +16825,18 @@
    "note": "Что будет в ячейке (пакет 74)"
   },
   {
+   "id": "window:QuickChooser/QuickChooser.kinds.creature",
+   "area": "window:QuickChooser",
+   "label": "Существа",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
    "id": "window:QuickChooser/QuickChooser.kinds.item",
    "area": "window:QuickChooser",
    "label": "Предметы",
@@ -18462,31 +19458,148 @@
   },
   {
    "id": "create_creature",
-   "files": [],
+   "files": [
+    "wp/ui/creation_gift.py",
+    "wp/ui/creature_form.py"
+   ],
    "frequency": "rare",
    "target": "",
    "note": "Окна призыва в программе нет (пакет призыва отложен)"
+  },
+  {
+   "id": "creature_add_status",
+   "files": [],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_apply_status",
+   "files": [
+    "wp/app/status_add.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_attack",
+   "files": [
+    "wp/app/creature_rolls.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_charge",
+   "files": [
+    "wp/ui/creature_card.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_count",
+   "files": [
+    "wp/ui/creature_ref.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
   },
   {
    "id": "creature_damage",
-   "files": [],
-   "frequency": "rare",
-   "target": "",
-   "note": "Окна призыва в программе нет (пакет призыва отложен)"
+   "files": [
+    "wp/ui/creature_card.py",
+    "wp/ui/creature_play.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_dismiss",
+   "files": [
+    "wp/ui/creature_ref.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_drop_status",
+   "files": [
+    "wp/ui/creature_card.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_end_status",
+   "files": [
+    "wp/ui/creature_card.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_follow",
+   "files": [
+    "wp/ui/creature_card.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
   },
   {
    "id": "creature_heal",
-   "files": [],
-   "frequency": "rare",
-   "target": "",
-   "note": "Окна призыва в программе нет (пакет призыва отложен)"
+   "files": [
+    "wp/ui/creature_card.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_start_status",
+   "files": [
+    "wp/ui/creature_card.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_status_rounds",
+   "files": [
+    "wp/ui/creature_card.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_throw",
+   "files": [
+    "wp/app/creature_rolls.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
   },
   {
    "id": "creature_toggle_active",
-   "files": [],
-   "frequency": "rare",
-   "target": "",
-   "note": "Окна призыва в программе нет (пакет призыва отложен)"
+   "files": [
+    "wp/ui/creature_card.py",
+    "wp/ui/tab_summons.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
   },
   {
    "id": "damage_item",
@@ -18584,7 +19697,10 @@
   },
   {
    "id": "edit_creature",
-   "files": [],
+   "files": [
+    "wp/ui/creature_form.py",
+    "wp/ui/creature_play.py"
+   ],
    "frequency": "rare",
    "target": "",
    "note": "Окна призыва в программе нет (пакет призыва отложен)"
@@ -18702,6 +19818,7 @@
    "id": "end_combat",
    "files": [
     "wp/ui/combat_tab.py",
+    "wp/ui/creature_strip.py",
     "wp/ui/quick_run.py",
     "wp/ui/strip_logic.py"
    ],
@@ -18864,6 +19981,7 @@
   {
    "id": "long_rest",
    "files": [
+    "wp/ui/creature_form.py",
     "wp/ui/own_ability_dialog.py",
     "wp/ui/rest_dialog.py",
     "wp/app/creation.py"
@@ -19048,7 +20166,9 @@
   },
   {
    "id": "remove_creature",
-   "files": [],
+   "files": [
+    "wp/ui/creature_card.py"
+   ],
    "frequency": "rare",
    "target": "",
    "note": "Окна призыва в программе нет (пакет призыва отложен)"
@@ -19462,11 +20582,32 @@
    "note": ""
   },
   {
+   "id": "set_creature_actions",
+   "files": [
+    "wp/ui/creature_card.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
    "id": "set_creature_hp",
-   "files": [],
-   "frequency": "rare",
-   "target": "",
-   "note": "Окна призыва в программе нет (пакет призыва отложен)"
+   "files": [
+    "wp/ui/creature_play.py",
+    "wp/ui/creature_ref.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "set_creature_row",
+   "files": [
+    "wp/ui/creature_card.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
   },
   {
    "id": "set_delete_when_empty",
@@ -20057,6 +21198,7 @@
    "id": "start_combat",
    "files": [
     "wp/ui/combat_tab.py",
+    "wp/ui/creature_strip.py",
     "wp/ui/quick_run.py",
     "wp/ui/strip_logic.py"
    ],
@@ -20066,10 +21208,22 @@
   },
   {
    "id": "summon_from_template",
-   "files": [],
+   "files": [
+    "wp/ui/creation_gift.py",
+    "wp/ui/creature_play.py"
+   ],
    "frequency": "rare",
    "target": "",
    "note": "Окна призыва в программе нет (пакет призыва отложен)"
+  },
+  {
+   "id": "summon_of_ability",
+   "files": [
+    "wp/ui/creature_play.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
   },
   {
    "id": "swap_slots",
@@ -20135,6 +21289,7 @@
    "id": "tick",
    "files": [
     "wp/ui/combat_tab.py",
+    "wp/ui/creature_strip.py",
     "wp/app/fight_text.py"
    ],
    "frequency": "combat",
@@ -20309,6 +21464,8 @@
   "window:ClassMagicDialog",
   "window:CounterDialog",
   "window:CreationWindow",
+  "window:CreatureForm",
+  "window:CreatureWindow",
   "window:DamageWindow",
   "window:DesignDialog",
   "window:DurabilityDialog",

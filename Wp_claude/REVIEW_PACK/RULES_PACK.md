@@ -3908,6 +3908,24 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
   current HP / rounds; Q363). The shipped templates are SAMPLE entries (shapes, not game data).
 - Remove: editor mode only, like the other removals.
 
+#### Playing a creature (package 89A; readings marked with their question id)
+- Its own actions a round: the field `actions`; empty = 3 for a companion, 0 for a simple creature. 0 = the owner spends
+  his own actions for its attacks (Q611).
+- Its own row of attacks: the first at 0, then the step and the factors of the character's rule (0 / -5 / -10 / -20). Out
+  of combat nothing is spent.
+- The zero initiative of the owner is the creature's too: its statuses tick, the damage of a status burns it, its
+  actions and its row are back. The end of the combat and the long rest end what they end for the character.
+- A status stands on the creature, never on the owner by it. A change of a score by a status counts only when the card
+  names its scores (Q613).
+- Damage to a creature goes through its damage reduction; its HP may go below 0; the owner does not become unstable.
+- A long rest does not heal a creature by itself: "heal" on the card (Q612).
+- A card of an ability follows the ability (a formula with the owner's level); a field changed by hand stays by hand, and
+  the card shows which. A companion of an ability is ONE: called again, the same card is back.
+- A reference card (a short-lived thing: many equal pieces) has a number of pieces and no place in the strip.
+- A card whose number of HP nobody named (the familiar) shows a dash and is no wounded one (Q614).
+- A creature as a gift of the GM: only in the creation of a character (owner, correction of 2026-12-25).
+- Tests: Wp_claude/tests/model/test_p89a_play.py, Wp_claude/tests/ui/test_p89a_ui.py.
+
 #### Examples (tests: Wp_claude/tests/model/test_pkg48b.py)
 - A card with HP 13: damage 20 -> -7 (red, kept); heal 5 -> -2; heal 100 -> 13.
 - Lifetime 3: tick -> 2, tick -> 1, tick -> inactive + reminder; the card stays.

@@ -48,6 +48,11 @@
   "adjust": "Изменить ресурс: кнопки −1 / +1 под колбой и окно по щелчку на колбу."
  },
  "rules": [
+  ["^menu:view/next_creature$", "combat", "menu", "", "следующее существо (пакет 89А)"],
+  ["^tab:summons/", "rare", "tabs", "", "вкладка «Призывы» (пакет 89А)"],
+  ["^window:Creature", "combat", "tabs", "", "карточка существа, её окно и форма (пакет 89А)"],
+  ["^window:(ReferenceCard|Strip|Portrait)", "combat", "strip", "", "портреты и карточки-справки (пакет 89А)"],
+  ["^question/wp/ui/creature_", "combat", "tabs", "", "вопросы карточки существа (пакет 89А)"],
   ["^popup:view/(\\*|Лайт|Настройки «Лайта»|Режим редактора)$", "rare", "lite", "lite", "Меню значка у часов и кнопки «Меню» (пакет 75)"],
   ["^menu:tray/", "rare", "lite", "lite", "Меню значка у часов (пакет 75)"],
   ["^menu:view/lite$", "rare", "menu", "lite", "Переход в «Лайт»: полное окно прячется (пакет 75, D20)"],
@@ -280,6 +285,7 @@
   ["^question/", "rare", "tabs", "", "Вопрос программы"]
  ],
  "commands": [
+  ["^(creature_\\w+|set_creature_\\w+|summon_of_ability)$", "combat", "tabs", ""],
   ["^(take_org|edit_org|tick_org_line|remove_org|set_item_org|org_press)$", "rare", "more", ""],
   ["^(set_mastery_pick|set_weapon_use|set_weapon_continues|set_group_grants|follow_groups)$", "rare", "more", ""],
   ["^(set_mastery|remove_mastery)$", "editor", "editor", ""],

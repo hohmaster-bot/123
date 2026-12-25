@@ -103,7 +103,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `combat` and on the commands that refresh every panel
 - returns: map
-- window: ui/combat_tab.py, ui/layout_facts.py, ui/lite_blocks.py, ui/lite_panels.py, ui/quick_run.py, ui/roll_copy.py, ui/state_line.py, ui/throw_ui.py
+- window: ui/combat_tab.py, ui/creature_play.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/lite_panels.py, ui/quick_run.py, ui/roll_copy.py, ui/state_line.py, ui/throw_ui.py
 - fields no window reads: `morale_active`
 - `action_squares`: tuple[tuple[bool|int]]
 - `actions`: map
@@ -164,6 +164,17 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - commands:
   - `adjust_value(resource='', delta=0)`
   - `buy_reaction(source='training')`
+  - `creature_add_status(cid='', status=None, ticks=None, active=True)` reasons: no_status_given
+  - `creature_apply_status(cid='', entry=None, ticks=None, timer=False, source='', end='')`
+  - `creature_attack(cid='', attack=0)` reasons: not_found
+  - `creature_count(cid='', delta=-1)` reasons: out_of_range
+  - `creature_dismiss(cid='')` reasons: creature_dismiss_card
+  - `creature_drop_status(cid='', sid='')`
+  - `creature_end_status(cid='', sid='')`
+  - `creature_follow(cid='', name='')` reasons: creature_no_link
+  - `creature_start_status(cid='', sid='')`
+  - `creature_status_rounds(cid='', sid='', rounds=0)`
+  - `creature_throw(cid='', what='', name='')`
   - `damage_to_balance(amount=0)`
   - `follow_groups(entries=())`
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
@@ -176,6 +187,8 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `restore_reactions()`
   - `return_action(n=1)`
   - `return_reaction(n=1)` reasons: nothing_spent
+  - `set_creature_actions(cid='', left=0)` reasons: out_of_range
+  - `set_creature_row(cid='', count=0)`
   - `set_group_grants(wid='', entry=None)` reasons: bad_entry
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
@@ -510,8 +523,20 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `change_lens(lid='', delta=0)`
   - `convert_attention(n=1, craft=False)` reasons: no_attention, not_enough_attention_have
   - `create_creature(fields=None)`
+  - `creature_add_status(cid='', status=None, ticks=None, active=True)` reasons: no_status_given
+  - `creature_apply_status(cid='', entry=None, ticks=None, timer=False, source='', end='')`
+  - `creature_attack(cid='', attack=0)` reasons: not_found
+  - `creature_charge(cid='', fid='', value=0)`
+  - `creature_count(cid='', delta=-1)` reasons: out_of_range
   - `creature_damage(cid='', amount=0)`
+  - `creature_dismiss(cid='')` reasons: creature_dismiss_card
+  - `creature_drop_status(cid='', sid='')`
+  - `creature_end_status(cid='', sid='')`
+  - `creature_follow(cid='', name='')` reasons: creature_no_link
   - `creature_heal(cid='', amount=0)`
+  - `creature_start_status(cid='', sid='')`
+  - `creature_status_rounds(cid='', sid='', rounds=0)`
+  - `creature_throw(cid='', what='', name='')`
   - `creature_toggle_active(cid='', active=None)`
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
@@ -574,7 +599,9 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_char_setting(key='', value=None)`
   - `set_charges(owner_kind='item', owner_id='', value=0)` reasons: charges_must_0
   - `set_condition_tag(target='item', oid='', tag='none')` reasons: not_found, tag_must_one, target_must_item_status
+  - `set_creature_actions(cid='', left=0)` reasons: out_of_range
   - `set_creature_hp(cid='', value=0)` reasons: bad_amount
+  - `set_creature_row(cid='', count=0)`
   - `set_drive_level(did='', level=0)`
   - `set_drive_level_note(did='', level=0, text='')`
   - `set_drive_principle(did='', text='')`
@@ -619,6 +646,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_reroll(ref='')` reasons: no_reroll_left
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `summon_from_template(entry=None)` reasons: no_entry_given
+  - `summon_of_ability(fid='', key='')` reasons: not_found
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `throw_damage(name='', sids=(), ends='')`
   - `tower_add(record=None, force=False)` reasons: no_record, tower_no_slots
@@ -797,7 +825,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `resources` and on the commands that refresh every panel
 - returns: map
-- window: app/creation_rows.py, app/creation_session.py, app/status_list.py, ui/creation_pick.py, ui/layout_facts.py, ui/lite_blocks.py, ui/pool_rows.py, ui/resources_block.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
+- window: app/creation_rows.py, app/creation_session.py, app/status_list.py, ui/creation_pick.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/pool_rows.py, ui/resources_block.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
 - `account`: map
   - `attention`: int
   - `training`: int
@@ -1202,8 +1230,19 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
   - `create_creature(fields=None)`
+  - `creature_add_status(cid='', status=None, ticks=None, active=True)` reasons: no_status_given
+  - `creature_apply_status(cid='', entry=None, ticks=None, timer=False, source='', end='')`
+  - `creature_attack(cid='', attack=0)` reasons: not_found
+  - `creature_count(cid='', delta=-1)` reasons: out_of_range
   - `creature_damage(cid='', amount=0)`
+  - `creature_dismiss(cid='')` reasons: creature_dismiss_card
+  - `creature_drop_status(cid='', sid='')`
+  - `creature_end_status(cid='', sid='')`
+  - `creature_follow(cid='', name='')` reasons: creature_no_link
   - `creature_heal(cid='', amount=0)`
+  - `creature_start_status(cid='', sid='')`
+  - `creature_status_rounds(cid='', sid='', rounds=0)`
+  - `creature_throw(cid='', what='', name='')`
   - `creature_toggle_active(cid='', active=None)`
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
@@ -1228,7 +1267,9 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `restore_charges(owner_kind='item', owner_id='')`
   - `set_charges(owner_kind='item', owner_id='', value=0)` reasons: charges_must_0
   - `set_condition_tag(target='item', oid='', tag='none')` reasons: not_found, tag_must_one, target_must_item_status
+  - `set_creature_actions(cid='', left=0)` reasons: out_of_range
   - `set_creature_hp(cid='', value=0)` reasons: bad_amount
+  - `set_creature_row(cid='', count=0)`
   - `set_drive_level(did='', level=0)`
   - `set_drive_level_note(did='', level=0, text='')`
   - `set_drive_principle(did='', text='')`
@@ -1251,6 +1292,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `summon_from_template(entry=None)` reasons: no_entry_given
+  - `summon_of_ability(fid='', key='')` reasons: not_found
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `throw_damage(name='', sids=(), ends='')`
   - `tower_add(record=None, force=False)` reasons: no_record, tower_no_slots

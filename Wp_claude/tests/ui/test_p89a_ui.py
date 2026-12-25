@@ -281,6 +281,58 @@ def _():
     return out
 
 
+@S.case("gift", "a creature from the GM comes only in the creation: a template or a new one, its line in the list of the gifts; "
+        "the character has it and no button of a gift", (True, 2, 2, 0, 0))
+def _():
+    from PySide6.QtWidgets import QPushButton
+    from wp.app import creation_gifts as gifts
+    from wp.ui import creation_gift as gb
+    from wp.ui.creation_window import open_creation
+    s, w = strong("gift")
+    c = open_creation(w)
+    marked = lambda x: [b for b in x.findChildren(QPushButton) if b.property("gift")]  # noqa: E731
+    there = False
+    for step in range(len(c.pages)):
+        c.go(step)
+        kit.settle()
+        there = there or bool([b for b in marked(c) if b.text() == w.tr("creature.gift")])
+    acts = gb.give_creature(c, c.tr, c.session, c.session.dispatch)
+    acts[next(k for k in acts if k != "new")].trigger()
+    acts["new"].trigger()
+    f = c.creature_form
+    f.name.setText("Owl")
+    assert f.save().ok
+    kit.settle()
+    n, lines = len(c.session.character.creatures), len(gifts.of_draft(c.session))
+    c.open_preview()
+    seen = len(marked(c.preview))
+    c.close_preview()
+    s.dispatch("create_creature", fields=WOLF)
+    w.blocks["tabs"].select("summons")
+    return there, n, lines, seen, len([b for b in marked(w) if b.window() is not c])
+
+
+@S.case("sizes", "1024 and 1366, dark and light: the page of the creature fits the window, every tab; no button is cut", [])
+def _():
+    from PySide6.QtWidgets import QPushButton
+    bad = []
+    for wide, high in ((1024, 768), (1366, 768)):
+        for theme in ("dark", "light"):
+            s, w = kit.hero("size%d%s" % (wide, theme), (wide, high), theme)[:2]
+            cid = s.dispatch("create_creature", fields=WOLF).info["id"]
+            w.creatures.show_creature(cid)
+            kit.settle()
+            if w.width() > wide:
+                bad.append((wide, theme, "window", w.width()))
+            for tab in ("defence", "attack", "skills", "abilities"):
+                w.creatures.page.card.show_tab(tab)
+                kit.settle()
+                for b in w.creatures.page.findChildren(QPushButton):
+                    if b.isVisible() and b.text() and b.width() < b.sizeHint().width():
+                        bad.append((wide, theme, tab, b.text(), b.width(), b.sizeHint().width()))
+    return bad
+
+
 @S.case("two wheels", "a wheel closed by another one is let go by the key that held it: its release is no crash", (True, True, None))
 def _():
     from wp.ui import radial_window as rw

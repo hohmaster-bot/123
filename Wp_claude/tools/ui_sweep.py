@@ -291,6 +291,7 @@ class Sweep(object):
         self.quick()
         self.lite()
         self.creation()
+        self.creatures()
 
     def lite(self):
         """Package 75 / 76: the Lite mode: its plates on every page, the menu of the icon at the clock, the sections of the
@@ -440,6 +441,19 @@ class Sweep(object):
         mission_window.show_result(self.win, {"chance": 0}).show()
         pump(1)
         self.opened(before, "window:MissionWindow", DEPTH)
+
+    def creatures(self):
+        """Package 89A: the page of a creature, its own window, the small one of Lite, a reference card."""
+        s, keeper = self.win.session, self.win.creatures
+        if not s.character.creatures:
+            s.dispatch("create_creature", fields={"name": "Sweep", "tier": "companion", "hp_max": "9",
+                       "attacks": [{"name": "Bite", "bonus": "2", "damage": "1d6", "kind": "melee"}],
+                       "skills": [{"name": "Perception", "bonus": "4"}]})
+        for cr in [c for c in s.character.creatures if c.card != "reference"][:1]:
+            self.read_window(keeper.apart(cr.cid), DEPTH)
+            keeper.show_creature(cr.cid)
+            self.scan(keeper.page, "window:CreaturePage")
+            keeper.show_creature("")
 
     def creation(self):
         """Package 82: the creation window step by step (a race, a class, a purchase, a thing), the list of a tile, the
