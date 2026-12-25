@@ -41,7 +41,7 @@ REMIND_DRIVES = "drive.remind.distribute"
 def class_left(ch):
     """How many points or choices of the class groups are not taken."""
     from wp.model import class_view
-    return sum(w[3] - w[2] for w in class_view.warnings(ch) if w[0] == "group_left")
+    return sum(cap - taken for g, (taken, cap) in class_view.groups(ch).items() if cap is not None and taken < cap)
 
 
 @command

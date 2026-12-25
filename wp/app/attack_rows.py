@@ -31,6 +31,7 @@ from wp.model import records as rec
 from wp.model import sources as src
 from wp.model import strike as stk
 from wp.model import twf
+from wp.model.cache import cached
 
 UNARMED = rec.UNARMED
 SMALL = "small"
@@ -174,8 +175,15 @@ def rows(session, ch=None):
     from wp.rules_data import rules as rd
     from wp.app import mastery_data
     with rd.using(ch):
-        attacks = tuple(dict(r, way=mastery_data.way_name(session, r)) if r["way"] else r for r in attack_rows(ch))
-        return attacks + tuple(maneuver_row(ch, m) for m in mv.maneuver_view(ch))
+        attacks, maneuvers = _raw(ch)
+        return tuple(dict(r, way=mastery_data.way_name(session, r)) if r["way"] else dict(r) for r in attacks) + tuple(
+            dict(r) for r in maneuvers)
+
+
+@cached
+def _raw(ch):
+    """The rows of one moment, counted once (package 89B: the wheel asked for them ten times while it opened)."""
+    return attack_rows(ch), tuple(maneuver_row(ch, m) for m in mv.maneuver_view(ch))
 
 
 # ------------------------------------------------------------ own attack records (the window "Pools, attacks, maneuvers")

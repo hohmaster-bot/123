@@ -1,7 +1,9 @@
 """Random presses (package 87A2 E3): visible buttons, tabs, lists, menus, wheels and undo of a window with a rich temporary
 character, by a fixed seed, for a time. Prints every error once: how many times, its place in the code, the presses before it.
 Nothing real is touched: the folders are temporary, windows are offscreen, no browser, no file window, no web page.
-Run: python Wp_claude/tests/live/random_press.py [--mode full|lite|creation] [--seconds 180] [--seed 1]; exit 1 = errors."""
+Run: python Wp_claude/tests/live/random_press.py [--mode full|lite|creation] [--seconds 180] [--seed 1]; exit 1 = errors.
+Package 90: --hero renegade|wizard|witch|mechanic|empty (p90_heroes.py) instead of the rich character: both windows, in and out
+of combat, the editor mode on and off, all rule sets, creatures called and put away change by themselves."""
 import argparse
 import collections
 import os
@@ -26,6 +28,7 @@ import shiboken6  # noqa: E402
 
 KEEP = 6                               # the presses shown before an error
 REOPEN = 400                           # after so many presses the character is opened again
+WORLD, SLOW = 25, 3.0                  # package 90: another side of the hero after so many presses; longer = "it hangs"
 WINDOWS = 3                            # more open windows than this: the last one is closed
 CHANCE = ((0.60, "button"), (0.72, "list"), (0.80, "tab"), (0.86, "wheel"), (0.92, "undo"), (0.96, "choice"),
           (1.0, "close"))
@@ -62,13 +65,22 @@ def name_of(w):
 
 
 class Presser:
-    def __init__(self, mode, seed):
+    def __init__(self, mode, seed, hero=""):
         import ui_sweep
+        self.hero, self.slow = hero, []
         self.mode, self.dice, self.errors, self.n = mode, random.Random(seed), Errors(), 0
         quiet_world()
         self.sweep = ui_sweep.Sweep()
         self.win, self.session = self.sweep.win, self.sweep.session
         sys.excepthook = self.errors
+        self.name = "scan"
+        if hero:
+            import p90_heroes
+            from wp.storage import character_io as cio
+            self.name = hero
+            for h in p90_heroes.HEROES:
+                cio.save(p90_heroes.build(h), os.path.join(self.session.characters_dir, h + ".json"))
+            self.win.files.open_name(hero)
         self.session.set_editor_mode(self.dice.random() < 0.5)
         if mode == "lite":
             from wp.ui import lite_mode
@@ -81,6 +93,37 @@ class Presser:
         from wp.ui.creation_start import new_character
         dlg = new_character(self.win)
         dlg.show()
+
+    def world(self):
+        """Package 90: every so often another side of the same hero: combat, the editor mode, a rule set, Lite, another hero."""
+        s, what = self.session, self.dice.choice(("combat", "editor", "module", "lite", "hero", "undo50", "creature"))
+        self.errors.trail.append("world " + what)
+        if s.character is None:
+            return
+        if what == "combat":
+            s.dispatch("end_combat" if s.character.in_combat else "start_combat")
+        elif what == "editor":
+            s.set_editor_mode(not s.editor_mode)
+        elif what == "module":
+            from wp.catalog import store
+            sets = store.load_shipped("mechanics").entries
+            s.dispatch("catalog_add", kind="mechanics", entry=self.dice.choice(sets))
+        elif what == "lite" and self.mode != "creation":
+            from wp.ui import lite_mode
+            m = lite_mode.of(self.win)
+            m.leave() if m.on else m.enter()
+        elif what == "hero":
+            import p90_heroes
+            self.win.files.open_name(self.dice.choice(p90_heroes.HEROES))
+            QApplication.processEvents()
+            self.win.files.open_name(self.name)
+        elif what == "undo50":
+            for go in (s.undo, s.redo):
+                for _i in range(50):
+                    go()
+        elif s.character.creatures:
+            s.dispatch("creature_dismiss", cid=self.dice.choice(s.character.creatures).cid)
+        self.win.character_changed()
 
     # ------------------------------------------------------------ what can be pressed
     def tops(self):
@@ -196,7 +239,7 @@ class Presser:
             if len(self.tops()) >= before:
                 break
         if self.session.character is None or self.n % REOPEN == 0:
-            self.win.files.open_name("scan")
+            self.win.files.open_name(self.name)
         if self.mode == "creation" and not [t for t in self.tops() if t is not self.win]:
             self.creation()
         if self.mode == "lite" and not self.lite.on:
@@ -211,11 +254,15 @@ class Presser:
         end = time.time() + seconds
         while time.time() < end:
             self.n += 1
-            for part in (self.step, QApplication.processEvents, self.menus, self.care):
+            at, more = time.time(), (self.world,) if self.hero and self.n % WORLD == 0 else ()
+            for part in (self.step, QApplication.processEvents, self.menus, self.care) + more:
                 try:
                     part()
                 except Exception:      # noqa: BLE001 - the finding; the next press goes on
                     self.errors(*sys.exc_info())
+            many = 100 if more and "world undo50" in list(self.errors.trail)[-1:] else 1      # a hundred steps are not one press
+            if time.time() - at > SLOW * many:
+                self.slow.append((round(time.time() - at, 1), list(self.errors.trail)[-1:]))
         return self.n
 
 
@@ -224,10 +271,12 @@ def main():
     a.add_argument("--mode", default="full", choices=("full", "lite", "creation"))
     a.add_argument("--seconds", type=float, default=180)
     a.add_argument("--seed", type=int, default=1)
+    a.add_argument("--hero", default="")
     a = a.parse_args()
-    p = Presser(a.mode, a.seed)
+    p = Presser(a.mode, a.seed, a.hero)
     n = p.run(a.seconds)
-    print("random_press %s seed %d: %d presses, %d kinds of errors" % (a.mode, a.seed, n, len(p.errors.count)))
+    print("random_press %s %s seed %d: %d presses, %d kinds of errors, slower than %.0f s: %s"
+          % (a.mode, a.hero, a.seed, n, len(p.errors.count), SLOW, ascii(p.slow[:5])))
     for (kind, at), times in p.errors.count.most_common():
         text, trail, frames = p.errors.first[(kind, at)]
         print("%dx %s at %s: %s\n   before: %s\n   way: %s"
