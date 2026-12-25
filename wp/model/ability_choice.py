@@ -16,9 +16,9 @@ ranks up to the level, the prices, the skills view).
 from dataclasses import replace
 
 PLACEHOLDER = "@choice"
-SKILL, STAT, LIST, WEAPON = "skill", "stat", "list", "weapon"      # list (package 87A2): the words of the entry (Feat.choice_options)
+SKILL, STAT, LIST, WEAPON, HELD = "skill", "stat", "list", "weapon", "held"      # list (package 87A2): the words of the entry (Feat.choice_options)
 NOT_CHOSEN = "?"
-KINDS = (SKILL, STAT, LIST, WEAPON)                  # package 51 (G3): a stat choice too ("+2 to a stat of the player's choice":
+KINDS = (SKILL, STAT, LIST, WEAPON, HELD)                  # package 51 (G3): a stat choice too ("+2 to a stat of the player's choice":
                                        # effect target "stat:@choice"), race abilities may ask a choice as well
 
 
@@ -47,6 +47,9 @@ def options(ch, kind, feat=None):
     if kind == WEAPON:                                   # package 87A2: one weapon of his ("the focus")
         from wp.model import mastery as mst
         return tuple((it.iid, it.name) for it in ch.items if it.kind == "weapon" and mst.can_be_named(it))
+    if kind == HELD:                                     # package 89B: any weapon he owns, for a device that holds it
+        from wp.model import records as rec
+        return tuple((it.iid, it.name) for it in ch.items if it.groups and not rec.is_shield(it))
     return ()
 
 

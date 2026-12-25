@@ -66,7 +66,9 @@ def _lines(ch, lines):
 def _dice(ch, a):
     """The damage dice of the character's size (small -> the small column, otherwise the medium one: Q421)."""
     small, medium, *_rest = tuple(a.dice) + ("", "")
-    return (small if ch.size == SMALL else medium) or ""
+    from wp.model import body_view, special
+    die = (small if ch.size == SMALL else medium) or ""      # package 89B: made larger = a die step for every category
+    return special.step_die(die, body_view.size_steps(ch), ch) if die else die
 
 
 def _part(ch, p):

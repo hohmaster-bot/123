@@ -304,6 +304,8 @@ class Feat:
     group: str = ""                    # a choice group (approach, school, bond item, bond creature, secret)
     pick: str = ""                     # how many of the group: a formula over the level ("1", "3 + level / 2")
     min_level: int = 0                 # the lowest class level the option is for (warned below it)
+    points: int = 1                    # package 89B: what the option takes of the pick of its group
+    limit: str = ""                    # how many times a repeatable option may be taken (a formula; "" = no limit)
     class_level: int = 0               # the class level that gives the ability (0 = not tied to a level)
     numbers: Tuple[ClassNumber, ...] = ()   # formula numbers the ability shows (approach DC ...)
     excludes: Tuple[str, ...] = ()     # abilities this one takes away (Vostochny koldun -> Pryamoy kontakt): warned

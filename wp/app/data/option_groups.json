@@ -1,0 +1,8 @@
+{
+ "format": 1,
+ "note": "Package 89B: the choice groups of a class that are taken by points (RULES/classes.md \"Options by points\"). sections: price = by the points of an option, branch = by the base ability of its branch; for_good = taken once and for all (only the editor mode takes it back); used = the status that marks the set as used: after its first start a change that drops something costs the constant ov.",
+ "groups": {
+  "mekh_exo": {"sections": "price", "used": "mekh_exo", "ov": "class.rebuild_ov"},
+  "mekh_inv": {"sections": "branch", "for_good": true}
+ }
+}

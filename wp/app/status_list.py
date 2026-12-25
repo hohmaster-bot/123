@@ -186,6 +186,21 @@ def effect_lines(tr, ch, effects, source):
     return out
 
 
+def mode_lines(tr, session, st):
+    """A mode paid in rounds (package 89B): when it is paid next, the options that make it."""
+    from wp.app import options_view as ov
+    out = []
+    if st.active and st.pay_every and st.charge_per_round:
+        out.append(tr("status.next_pay", n=st.pay_every - st.rounds_lasted % st.pay_every))
+    for gid in ov.ids(session):
+        if ov.GROUPS[gid].get("used") == st.sid:
+            have = ov.counts(session.character, gid)
+            rows = [r["name"] + (" x%d" % have[r["id"]] if have[r["id"]] > 1 else "") for s in ov.group(session, gid)["sections"]
+                    for r in s["rows"] if have.get(r["id"])]
+            out += [tr("status.taken_options", names=", ".join(rows))] if rows else []
+    return out
+
+
 def tip(tr, session, it):
     ch = session.character
     kind = tr("status_kind." + it.kind)
@@ -210,6 +225,7 @@ def tip(tr, session, it):
     if e.effects:
         lines += [tr("statuses.tip.effects")] + effect_lines(tr, ch, e.effects, it.name)
     rec = next((s for s in ch.statuses if s.sid == it.key), None) if it.what == STATUS else None
+    lines += mode_lines(tr, session, rec) if rec is not None else []
     if rec is not None and rec.one_shot:             # package 73: what it changed when it started
         lines.append(tr("statuses.tip.one_shot", list=", ".join(change_text.lines(tr, ch, rec.one_shot))))
     if it.what == ITEM:

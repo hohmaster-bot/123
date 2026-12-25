@@ -30,8 +30,8 @@ def listed(session):
 
 
 def references(session, fid=None):
-    """The reference cards; fid = only those of one ability."""
-    return tuple(b for b in cards(session) if b["head"]["card"] == REFERENCE
+    """The reference cards; fid = only those of one ability. One that keeps itself and is off comes back by its button."""
+    return tuple(b for b in cards(session) if b["head"]["card"] == REFERENCE and (b["head"]["active"] or not b["head"]["keeps"])
                  and (fid is None or b["head"]["link"].partition("/")[0] == fid))
 
 
@@ -93,6 +93,36 @@ def speed_words(tr, block):
     for key, n in block["attack"]["speeds"].items():
         out.append(tr("creature.speed", name=speed_name(tr, key), n=n))
     return ", ".join(out)
+
+
+HELD = ("resist", "move")
+
+
+def held_words(tr, block):
+    """What the creature has from the mode of its owner and has no cell of its own (package 89B)."""
+    out = []
+    for target, n in block["defence"].get("held", ()):
+        head, _x, tail = target.partition(":")
+        name = tr("damage_type." + tail) if head == HELD[0] else speed_name(tr, tail) if tail else ""
+        out.append(tr("creature.held." + head, name=name, n=n))
+    return ", ".join(out)
+
+
+def press_words(row):
+    """"+5 1d8+2" of a button of the mode."""
+    return " ".join(x for x in (row["name"], "" if row["bonus"] is None else num.signed(row["bonus"]), row["damage"]) if x)
+
+
+def givable(session):
+    """((iid, name), ...) of the owner's weapons and armor a creature can take."""
+    return tuple((it.iid, it.name) for it in session.character.items if it.kind == "armor" or it.groups)
+
+
+def call_of(session, fid, key):
+    """(ability id, press id) of the press that calls this card and takes its price; None = the ability has none."""
+    f = next((x for x in session.character.feats if x.fid == fid), None)
+    a = next((a for a in f.actives if a.summons == key), None) if f is not None else None
+    return None if a is None else (f, a)
 
 
 def attack_buttons(tr, block):

@@ -135,6 +135,10 @@ def _class_ability(ch, entry, cost, grants=()):
     if a["id"] in have:
         raise CommandError("already taken: %s" % a["id"], "feat_already_sheet", values=(a["id"],))
     source = ccat.source_of(cid)
+    for b in a.get("brings", ()):                  # package 89B: the first talent of a branch opens its base ability
+        base = next((g for g in grants or () if g.get("id") == b), None)
+        if b not in have and base is not None:
+            ch = races.take_ability(ch, cid, ccat.ability(base), 0, source=source)
     granted = _granted(ch, a, grants, source=source)       # package 87B: a class brings its feats by itself too
     return with_granted(races.take_ability(ch, cid, a, cost, source=source), granted)
 

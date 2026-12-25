@@ -37,7 +37,10 @@ def hero(cid="otstupnik", *aids, level=5):
     ch = ck.pack(ck.hero(die=6, stats={"int": 14, "cha": 14}, mana=Pool(99, 99)), cid + "_1").state
     ch = ck.at(ck.taken(ch, *aids), level=level)
     ch = ck.at(ch, pools=tuple(replace(p, current=9) if p.pid == "unstable" else p for p in ch.pools))
-    return dispatch(ch, "start_combat").state
+    ch = dispatch(ch, "start_combat").state
+    if cid == "mekhanik":                 # package 89B: his presses are made in the suit
+        ch = dispatch(ch, "use_active", fid="mekh_exo", aid="exo").state
+    return ch
 
 
 def again(ch):
@@ -89,7 +92,7 @@ def shipped():
             for a in e.get("actives", ()) if a.get("throw", {}).get("hit")]
 
 
-@S.case("secrets", "every shipped ability with a roll to hit takes the row and moves it once a press", (4, []))
+@S.case("secrets", "every shipped ability with a roll to hit takes the row and moves it once a press (package 89B: + 4 of the Mekhanik)", (8, []))
 def _():
     bad = []
     for cid, fid, aid in shipped():

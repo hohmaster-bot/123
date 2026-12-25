@@ -9,10 +9,14 @@ from wp.model import actives as ac
 from wp.model import pool_view as pv
 
 WEAPON, LIST = "weapon", "list"
+THING = "thing"                        # a thing of the bag or the base ("thing:weapon", "thing:hard"), package 89B
+NAME = "name"                          # a word the player types ("whom this drone guards"), package 89B
 AT_WEAPON = "@weapon"
 CHOICE_TAG = "choice:"
 CIRCLE = "circle"
+USED = "used"
 NO_WEAPON = "no_weapon_in_hands"
+REACTIONS_SHORT = "reactions_short"
 
 
 def picked(ch, a, choice, info=None):
@@ -25,6 +29,11 @@ def picked(ch, a, choice, info=None):
                 info["warnings"] = tuple(info.get("warnings", ())) + (NO_WEAPON,)
             return "", ""
         found = held[0] if not choice else next((x for x in held if x[0] == choice), None)
+    elif a.choose.startswith(THING):
+        rows = ac.things(ch, a.choose)
+        if not rows:
+            raise CommandError("no thing for %s" % a.name, "press_no_thing", values=(a.name,))
+        found = rows[0] if not choice else next((x for x in rows if x[0] == choice), None)
     elif a.choose == LIST:
         found = a.options[0] if not choice and a.options else next((x for x in a.options if x[0] == choice), None)
     else:
@@ -44,6 +53,12 @@ def _one_of(st, choice, name):
 def put_on(ch, a, choice, name, amount):
     """The status of the press goes on; for a chosen thing its own copy (again = the time starts anew, never twice)."""
     st = next((s for s in ch.statuses if s.sid == a.add_status), None)
+    if st is not None and (a.status_pay_every or a.status_rounds):         # package 89B: the rounds by the abilities of now
+        st = replace(st, pay_every=max(0, ac.formula_of(ch, a.status_pay_every or "0", 0)))
+        if a.status_rounds:
+            n = max(1, ac.formula_of(ch, a.status_rounds, 0))
+            st = replace(st, duration=ef.TICKS, full_ticks=n, remaining=n)
+        ch = replace(ch, statuses=tuple(st if s.sid == st.sid else s for s in ch.statuses))
     if st is None or not (a.choose or a.status_amount):
         return REGISTRY["activate_status"](ch, sid=a.add_status).state
     if a.choose and not choice:
@@ -61,10 +76,86 @@ def put_on(ch, a, choice, name, amount):
     return REGISTRY["activate_status"](ch, sid=st.sid).state
 
 
+def mend(ch, a, iid):
+    """The thing of the press repaired (package 89B "Field repair"): its hardness and its HP change by the data."""
+    it = next((x for x in ch.items if x.iid == iid), None)
+    if it is None:
+        return ch
+    ch = replace(ch, items=tuple(replace(x, durability=x.durability + int(a.mend.get("hardness", 0)))
+                                 if x.iid == iid else x for x in ch.items))
+    from wp.model import derived_view as dv
+    from wp.model import items as itm
+    p, n = dv.picks(ch, it), int(a.mend.get("hp", 0))
+    have, most = itm.hp_current(it, p), itm.hp_max(it, p)
+    return REGISTRY["set_item_hp"](ch, iid=iid, value=min(most, have + n)).state if n and have < most else ch
+
+
+def mark_used(ch, sid):
+    """A mode that was started once is marked: the free set-up of its options is over (package 89B)."""
+    return replace(ch, statuses=tuple(replace(s, tags=s.tags + (USED,)) if s.sid == sid and USED not in s.tags else s
+                                      for s in ch.statuses))
+
+
+def holds(ch, cond):
+    from wp.model import formula_vars as fv
+    return fv.condition(ch, cond)
+
+
+def why_not(cond):
+    """The refusal of a condition: its own words when there are some ("wears_le:none" = take the armor off)."""
+    return "press_needs_no_armor" if cond.startswith("wears_le:") else "press_not_now"
+
+
 def off(ch, sid):
     """Every running status of that id (also of a chosen thing) is over."""
     on = {s.sid for s in ac.running(ch, sid)}
     return replace(ch, statuses=tuple(ef.deactivate(s) if s.sid in on else s for s in ch.statuses)) if on else ch
+
+
+def price(ch, a, fid, info):
+    """The price of a press: a charge, a pool, mana, spirit or slots; short of it = refused."""
+    from wp.commands import changes
+    ref = ac.spend_ref(a)
+    if ref:
+        r = REGISTRY["spend_charge"](ch, owner_kind="feat", owner_id=ref)
+        ch, info["left"] = r.state, r.info.get("left")
+    pid, n = ac.spend_pool(a, ch, fid)
+    if pid:
+        ch = REGISTRY["spend_pool"](ch, pid=pid, n=n).state
+    target, n = ac.spend_res(a)
+    if target:                                 # package 79b: mana, spirit, slots; refused when short, like a pool
+        have = changes.value(ch, target)
+        if have is None or have < n:
+            raise CommandError("not enough %s: %s of %d" % (target, have, n), "not_enough_resource", values=(n, have or 0))
+        ch = changes.apply(ch, target, -n, a.name)
+    return ch
+
+
+def actions_of(ch, a, asked=None):
+    """The actions of a press; package 89B: they may grow with the typed number (a mine put far away)."""
+    return max(0, ac.formula_of(ch, a.actions_by, int(asked or 0))) if a.actions_by else a.actions
+
+
+def react(ch, a, info):
+    """The reactions of a press in combat: too few = said, never refused."""
+    if not a.reactions or not ch.in_combat:
+        return ch, info
+    from wp.commands import reaction_cmds
+    have = reaction_cmds.reactions_current(ch)
+    if have < a.reactions:
+        info = dict(info, warnings=tuple(info.get("warnings", ())) + ((REACTIONS_SHORT, a.reactions, have),))
+    return (reaction_cmds.spend(ch, min(have, a.reactions)) if have > 0 else ch), info
+
+
+def on_cards(ch, a):
+    """The status of the press on every card of an ability (package 89B: "all your dolls")."""
+    st = next((s for s in ch.statuses if s.sid == a.add_status), None)
+    if st is None:
+        return ch
+    for c in ch.creatures:
+        if c.active and c.link.partition("/")[0] == a.to_cards:
+            ch = REGISTRY["creature_add_status"](ch, cid=c.cid, status=st, ticks=st.full_ticks or None).state
+    return ch
 
 
 def asked_pool(ch, a, n, info):
@@ -72,10 +163,19 @@ def asked_pool(ch, a, n, info):
     way, _sep, rest = a.ask_pool.partition(":")
     pid, _sep, formula = rest.partition(":")
     p = next((x for x in ch.pools if x.pid == pid), None)
+    if p is None and way == "more":            # package 89B: the status of the press brings it, with its first number
+        return ch
     if p is None:
         raise CommandError("no pool %r" % (pid,), "not_found", values=("pools", pid))
     amount, have = max(0, ac.formula_of(ch, formula, n)), pv.current(ch, p)
-    if way == "give":
+    if way == "pay":                           # package 89B: exactly so much, at least 1, or the press is refused
+        amount = max(1, amount)
+        if amount > have:
+            raise CommandError("not enough %s: need %d, have %d" % (p.name, amount, have), "not_enough_need_have",
+                               values=(p.name, amount, have))
+        info["took"] = (p.name, amount, have - amount)
+        return REGISTRY["spend_pool"](ch, pid=pid, n=amount).state
+    if way in ("give", "more"):
         after = REGISTRY["gain_pool"](ch, pid=pid, amount=str(amount))
         info["back"] = (p.name, after.info["gained"])
         return after.state

@@ -48,5 +48,5 @@ def view(ch, name):
     load = dv.load_skill_penalty(ch, s)
     if load:                           # package 61: the heavy load part is named (package 63: Str / Dex skills only)
         rows.append(src.rule_row("heavy_load", load, "gear.md"))
-    rows += src.effect_rows(ch, bonuses(ch, name))
+    rows += src.effect_rows(ch, list(bonuses(ch, name)) + list(dv.craft_bonuses(ch, s)))
     return dv.skill_bonus(ch, name), rows

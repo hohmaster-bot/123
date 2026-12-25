@@ -25,6 +25,12 @@ class NaturalAttack:
     iterative_step: Optional[int] = None   # its own penalty of a series; None = the rule of the character
     cost_reactions: int = 0            # spent by use_attack
     cost_actions: int = 0              # shown only
+    # package 89B: an attack a device makes with a thing of the character (the extra arms of the Mechanic)
+    condition: str = ""                # it is there only while this condition holds (formula_vars.condition)
+    with_item: bool = False            # made with the weapon chosen for the ability (Feat.choice): its card, its mastery
+    to_hit: int = 0                    # its own number to hit
+    cost_balance: int = 0              # spent by use_attack
+    per_round: int = 0                 # so many times a round, outside the row of attacks; 0 = an attack like any other
 
 
 def from_data(rows):

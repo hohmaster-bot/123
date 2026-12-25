@@ -183,6 +183,7 @@
     "full_ticks": 2,
     "charge_source": "own",
     "charge_per_round": 0,
+    "pay_every": 0,
     "per_tick_restore": {
      "_dict": []
     },
@@ -270,6 +271,7 @@
     "full_ticks": 0,
     "charge_source": "own",
     "charge_per_round": 0,
+    "pay_every": 0,
     "per_tick_restore": {
      "_dict": []
     },
@@ -333,6 +335,7 @@
     "full_ticks": 0,
     "charge_source": "own",
     "charge_per_round": 0,
+    "pay_every": 0,
     "per_tick_restore": {
      "_dict": []
     },
@@ -445,6 +448,7 @@
     "full_ticks": 0,
     "charge_source": "own",
     "charge_per_round": 0,
+    "pay_every": 0,
     "per_tick_restore": {
      "_dict": []
     },
@@ -695,6 +699,7 @@
     "full_ticks": 5,
     "charge_source": "own",
     "charge_per_round": 0,
+    "pay_every": 0,
     "per_tick_restore": {
      "_dict": []
     },
@@ -1326,6 +1331,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -1394,6 +1401,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -1440,6 +1449,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -1484,6 +1495,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -1531,6 +1544,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -1575,6 +1590,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -1666,6 +1683,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -1710,6 +1729,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -1847,6 +1868,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -1906,6 +1929,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -1977,6 +2002,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -2021,6 +2048,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [],
     "excludes": [],
@@ -2072,6 +2101,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [
      {
@@ -2139,6 +2170,8 @@
     "group": "volshebnik_school",
     "pick": "1",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [
      {
@@ -2206,6 +2239,8 @@
     "group": "volshebnik_school",
     "pick": "1",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [],
     "excludes": [],
@@ -2252,6 +2287,8 @@
     "group": "volshebnik_school",
     "pick": "1",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [
      {
@@ -2299,6 +2336,17 @@
       "ends_status": "",
       "ask_pool": "",
       "tells": false,
+      "toggle": false,
+      "needs_cond": "",
+      "status_pay_every": "",
+      "status_rounds": "",
+      "ask_max": "",
+      "actions_by": "",
+      "reactions": 0,
+      "mend": {
+       "_dict": []
+      },
+      "to_cards": "",
       "summons": "",
       "at_cast": {
        "_dict": []
@@ -2341,6 +2389,8 @@
     "group": "volshebnik_bond_creature",
     "pick": "1",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [],
     "excludes": [],
@@ -2377,6 +2427,17 @@
       "ends_status": "",
       "ask_pool": "",
       "tells": false,
+      "toggle": false,
+      "needs_cond": "",
+      "status_pay_every": "",
+      "status_rounds": "",
+      "ask_max": "",
+      "actions_by": "",
+      "reactions": 0,
+      "mend": {
+       "_dict": []
+      },
+      "to_cards": "",
       "summons": "familiar",
       "at_cast": {
        "_dict": []
@@ -2442,6 +2503,19 @@
       "card": "",
       "count": 1,
       "link": "",
+      "keeps": false,
+      "single": false,
+      "shares": "",
+      "weight_off": "",
+      "size": "",
+      "bigger": "",
+      "gear_if": "",
+      "apart": false,
+      "pay": {
+       "_dict": []
+      },
+      "lasted": 0,
+      "every_turn": false,
       "changed": []
      }
     ],
@@ -2498,6 +2572,8 @@
     "group": "volshebnik_bond_creature",
     "pick": "1",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [],
     "excludes": [],
@@ -2566,6 +2642,8 @@
     "group": "volshebnik_bond_creature",
     "pick": "1",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [
      {
@@ -2620,6 +2698,8 @@
     "group": "volshebnik_bond_creature",
     "pick": "1",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [],
     "excludes": [],
@@ -2664,6 +2744,8 @@
     "group": "volshebnik_bond_item",
     "pick": "1",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [
      {
@@ -2718,6 +2800,8 @@
     "group": "volshebnik_bond_item",
     "pick": "1",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [],
     "excludes": [],
@@ -2793,6 +2877,8 @@
     "group": "volshebnik_bond_item",
     "pick": "1",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [],
     "excludes": [],
@@ -2837,6 +2923,8 @@
     "group": "volshebnik_bond_item",
     "pick": "1",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 1,
     "numbers": [
      {
@@ -2889,6 +2977,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -2933,6 +3023,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [
      {
@@ -2985,6 +3077,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -3029,6 +3123,8 @@
     "group": "",
     "pick": "",
     "min_level": 0,
+    "points": 1,
+    "limit": "",
     "class_level": 0,
     "numbers": [],
     "excludes": [],
@@ -3065,6 +3161,17 @@
       "ends_status": "",
       "ask_pool": "",
       "tells": false,
+      "toggle": false,
+      "needs_cond": "",
+      "status_pay_every": "",
+      "status_rounds": "",
+      "ask_max": "",
+      "actions_by": "",
+      "reactions": 0,
+      "mend": {
+       "_dict": []
+      },
+      "to_cards": "",
       "summons": "",
       "at_cast": {
        "_dict": []
@@ -3123,7 +3230,10 @@
       "target": "self",
       "ratio": 1,
       "both_ways": true,
-      "cost_actions": 1
+      "cost_actions": 1,
+      "gives": "",
+      "rest": false,
+      "empties": ""
      }
     ],
     "combat_start": ""

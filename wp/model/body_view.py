@@ -59,14 +59,29 @@ def morale_bonus(ch):
     return dv.morale_bonus(scale, ch.in_combat)
 
 
+SIZE_CATEGORY = "size_category"        # effect target (package 89B): so many categories larger; the largest one counts
+
+
+def size_steps(ch):
+    """The categories an effect makes the character larger by: they do not add up, the larger one counts."""
+    from wp.model import sheet_targets as stg
+    return max([0] + [int(v) for _src, v, _note in stg.entries(ch, SIZE_CATEGORY)])
+
+
+def size(ch):
+    """The size that counts now: the stored one and what makes it larger, never beyond the last one."""
+    n = size_steps(ch)
+    return ch.size if not n else dv.SIZES[min(len(dv.SIZES) - 1, dv.SIZES.index(ch.size) + n)]
+
+
 def size_mod(ch):
-    """Size to attack and AC: small +1, medium 0, large -1 (combat.md)."""
-    return dv.size_mod(ch.size)
+    """Size to attack and AC: small +1, medium 0, large -1, huge -2 (combat.md)."""
+    return dv.size_mod(size(ch))
 
 
 def size_cmb(ch):
-    """Size to CMB and CMD: small -1, medium 0, large +1 (opposite sign, combat.md)."""
-    return dv.size_cmb(ch.size)
+    """Size to CMB and CMD: small -1, medium 0, large +1, huge +2 (opposite sign, combat.md)."""
+    return dv.size_cmb(size(ch))
 
 
 def armor_slowdown(ch):

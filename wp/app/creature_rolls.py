@@ -88,12 +88,32 @@ def hurt(tr, block, index, fmt=rt.ROLLS, mods=rt.PLAIN, pieces=1):
     row = attack_row(tr, block, index)
     text = rt.NL.join([rt.damage(tr, row, mods, row["said"], fmt)] * max(1, int(pieces)))
     name = "%s: %s" % (attack_words(block["attack"]["attacks"][index]), damage_label(block, index))
-    return _other(block, HURT, name, text)
+    return _other(block, HURT, name, text, attack=index)
 
 
-def _other(block, what, name, text):
+def press(tr, session, block, fid, aid, asked=None, fmt=rt.ROLLS):
+    """A button of the owner's mode pressed by the creature (package 89B): the hit and the damage in one text."""
+    from wp.model import actives as ac
+    from wp.model import creature_gear as cg
+    from wp.model import summons as sm
+    ch = session.character
+    cr_ = sm.find(ch, block["head"]["id"])
+    f, a = ac.find(ch, fid, aid)
+    row = cg.press_row(ch, cr_, f, a, sm.numbers(ch, cr_), asked)
+    one = dict(block, attack=dict(block["attack"], attacks=(row,)))
+    made = attack_row(tr, one, 0)
+    out = []
+    if row["bonus"] is not None:
+        out.append(rt.attack(tr, [made], fmt, (rt.ATTACK,)) + _say(made))
+    if row["damage"]:
+        out.append(rt.damage(tr, made, rt.PLAIN, made["said"], fmt))
+    return Throw(rt.NL.join(out), made["name"], "creature_press",
+                 {"cid": block["head"]["id"], "fid": fid, "aid": aid, "asked": asked})
+
+
+def _other(block, what, name, text, **more):
     return Throw(text, "%s: %s" % (block["head"]["name"], name), "creature_throw",
-                 {"cid": block["head"]["id"], "what": what, "name": name})
+                 dict({"cid": block["head"]["id"], "what": what, "name": name}, **more))
 
 
 def _check(block, what, name, total):

@@ -94,6 +94,39 @@ class ProfCard(QWidget):
         self.row(self.label(name, tip=text), self.button(
             "active:" + aid, self.tr("prof.use"), lambda: self.page.run("use_active", fid=fid, aid=aid), tip=tip))
 
+    def _factory(self, p, ch, n):
+        """The thing or the bonus made without a cost (package 89B)."""
+        name, text = pv.entry_name(self.session, p["feat"])
+        made = pv.factory_made(ch) or self.tr("prof.factory.none")
+        self.row(self.label(self.tr("prof.factory", what=made), tip=text),
+                 self.button("factory", self.tr("prof.factory.pick"), lambda: self.pick_blueprint(n)))
+        left = pv.ruined(ch, p["ruin"])
+        if left:
+            self.box.addWidget(self.label(self.tr("prof.ruined", n=left)))
+
+    def pick_blueprint(self, n):
+        dlg = QInputDialog(self.page.block.win)
+        dlg.setWindowTitle(self.tr("prof.factory.pick"))
+        dlg.setLabelText(self.tr("prof.factory.which", n=n))
+        names = {self.tr("prof.factory.unknown", name=name) if lvl is None else self.tr("prof.factory.level", name=name, n=lvl): (kind, e)
+                 for kind, e, name, lvl in pv.blueprints(self.session, n)}
+        own = self.tr("prof.factory.own")
+        dlg.setComboBoxItems([own] + list(names))
+        dlg.accepted.connect(lambda: self.own_bonus() if dlg.textValue() == own else self.page.run(
+            "factory_choice", kind=names[dlg.textValue()][0], entry=names[dlg.textValue()][1]))
+        return self._open(dlg)
+
+    def own_bonus(self):
+        """Its name, then its effects in the usual editor."""
+        win = self.page.block.win
+        name = win.ask_text(self.tr("prof.factory.own"), self.tr("prof.factory.name"), "")
+        if not name:
+            return None
+        r = self.page.run("factory_choice", name=name)
+        if r is not None and r.ok:
+            self.page.open_effects("feats", pv.FACTORY)
+        return r
+
     def _spell(self, p, ch, n):
         taken = pv.taken_spells(ch)
         self.row(self.label(self.tr(p["text"], n=n) + " " + self.tr("prof.chosen", taken=taken, most=n)),

@@ -268,3 +268,25 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
 - A class brings the feats its text gives by itself, free (grants_feats), like a race; taken off with it.
 - The number of actions of a button and its tag «Атака» are changed in the form of the ability [OWNER].
 - Tests: model/test_p87a2a, ui/test_p87a2u, model/test_p87b_row, model/test_p87b_brings.
+
+## Механик (mekhanik.txt) [OWNER 2026-12-25, package 89B]
+- The text word for word: RULES/classes_src/mekhanik.txt; the entries wp/catalog/data/class_abilities/mekhanik.json (111).
+- FUEL: a pool, 3, 5, 7, 10, 13, 16 ... by level (all 20 levels); everything he makes pays from it. 1 BP = a third of the
+  maximum rounded up, out of combat. The long rest does not fill it (Q616). At 0 a press is refused with the reason.
+- EXOSKELETON: a mode = a status with the effects of the upgrades; off = nothing counts. Start: 1 fuel, 3 actions, no worn
+  armor. After every 5 rounds (10 with the economical suit) 1 fuel more by itself, or it goes off; a reminder one round before.
+- Difficulty of everything he makes: 10 + level / 2 + Int.
+- PROFESSIONALISM: + number of professionalisms on every advanced and specialised craft; the factory (one thing of the catalog
+  or one bonus of his own, without a cost, until the next choice); the storage 3 x professionalisms, full after a long rest;
+  "destroyed" = both are gone for two long rests, the fuel in the storage too.
+- MACHINES: Alpha is a companion with the shared mode; the others are reference cards (RULES/summons.md).
+
+## Options by points (package 89B)
+- A choice group whose options have a price (points) and a limit (a formula, also "one more at 4, 7 ..."): the exoskeleton
+  4 + level points, the inventions 1 + level. Data: the entry (group, pick, points, limit, repeatable) and
+  wp/app/data/option_groups.json (how the window groups them, which status marks the set as used, for good or not).
+- Too many points or copies are said, never refused. A change is one command (change_options) and one step of the undo.
+- The exoskeleton: free in the creation and until its first start; after it a change that DROPS something costs 2 time points,
+  adding is free. An invention is for good: only the editor mode takes it back.
+- The first talent of a branch brings its base ability; the last one taken away takes it along.
+- Tests: model/test_p89b_mekhanik, ui/test_p89b_ui.

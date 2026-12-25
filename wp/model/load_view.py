@@ -14,7 +14,15 @@ def in_bag(it):
 
 
 def bag_weight_l(ch):
-    return dc.tidy(sum(itm.weight_l(it) for it in ch.items if in_bag(it)) + food_weight_l(ch))
+    return dc.tidy(sum(itm.weight_l(it) for it in ch.items if in_bag(it)) + food_weight_l(ch) + folded_l(ch))
+
+
+def folded_l(ch):
+    """Package 89B: the companions that are switched off lie in the bag (Creature.weight_off)."""
+    if not ch.creatures:
+        return 0
+    from wp.model import creature_gear
+    return creature_gear.bulk_off(ch)
 
 
 def food_weight_l(ch):
@@ -26,7 +34,7 @@ def carried_weight_l(ch):
     """Carried weight; the bag counts unless ignore_bag_weight is on (package 8 E)."""
     return dc.tidy(sum(itm.weight_l(it) for it in ch.items
                        if not itm.at_base(it) and not (ch.ignore_bag_weight and in_bag(it)))
-                   + (0 if ch.ignore_bag_weight else food_weight_l(ch)))
+                   + (0 if ch.ignore_bag_weight else food_weight_l(ch) + folded_l(ch)))
 
 
 @dataclass(frozen=True)

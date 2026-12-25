@@ -186,6 +186,8 @@ def enchant_bonuses(ch, item):
     if n > 0:
         out += [bo.Bonus(n, bo.ENHANCEMENT, t, item.iid, "enchant +%d" % n) for t in (bo.ATTACK, bo.DAMAGE)]
     mw = itm.masterwork_attack(item, dv.picks(ch, item))
+    if not mw and not rec.is_shield(item) and held_masterwork(ch):         # package 89B: "at least masterwork"
+        mw = itm.MASTERWORK_ATTACK
     if mw:
         out.append(bo.Bonus(mw, bo.ENHANCEMENT, bo.ATTACK, item.iid, "masterwork"))
     return out
@@ -217,6 +219,9 @@ def drum(ch, record, item):
     out += broken_bonuses(ch, item)
     out += _group_bonuses(ch, record)
     out += proficiency_penalty(ch)
+    device = natural.find(ch, record.rid) if natural.is_ref(record.rid) else None
+    if device is not None and device.attack.to_hit:
+        out.append(bo.Bonus(device.attack.to_hit, bo.FLAT, bo.ATTACK, source=natural.carrier_name(device.carrier)))
     out.append(replace(bo.morale(dv.morale_bonus(ch)), source="morale scale"))
     return out
 
@@ -230,9 +235,29 @@ def _typed_lines(bonuses, target, ids):
     return lines
 
 
+PROFICIENT = "proficient"              # effect target (package 89B): qualified with whatever is held
+
+
+def qualified_by(ch, item=None):
+    """An effect that makes the character qualified with the weapon he holds: only qualified, no techniques, no mastery;
+    an effect with a weapon counts for that one ("unarmed")."""
+    from wp.model import blocks as blk
+    mine = {None, ""} | ({item.iid} if item is not None else set()) | ({UNARMED} if item is not None and item.wkind == UNARMED else set())
+    ctx = dv.context(ch)
+    return any(e.target == PROFICIENT and e.weapon in mine and e.applies(ctx) for _src, e in blk.active_effects(ch))
+
+
+MASTERWORK = "masterwork_held"         # effect target (package 89B): every weapon in the hands counts as masterwork
+
+
+def held_masterwork(ch):
+    from wp.model import sheet_targets as stg
+    return stg.value(ch, MASTERWORK) > 0
+
+
 def qualification(ch, record, item):
     """-4 below the required mastery level (weapons.md). Basic/simple: none (a named basic weapon too). No card: none."""
-    if item is None:
+    if item is None or qualified_by(ch, item):
         return 0
     return wpn.qualification_penalty(mst.level(ch, record.group), mst.needed(ch, record.group, item))
 

@@ -134,12 +134,12 @@ def _of_free(tr, session, lid, ch, rid):
     return Moment(lid, "attack", rid, rid, named["name"], (_hit(named),), ch)
 
 
-def ability(tr, ch, fid, aid, choice="", lid=None):
+def ability(tr, ch, fid, aid, choice="", lid=None, asked=None):
     """A press of an ability as an attack, with or without a roll to hit; None = it throws nothing."""
     f, a = tw.active(_Of(ch), fid, aid)
     if a is None:
         return None
-    row = tw.of_active(tr, ch, f, a, choice or ac_chosen(ch, a.ends_status))
+    row = tw.of_active(tr, ch, f, a, choice or ac_chosen(ch, a.ends_status), asked)
     return None if row is None else Moment(lid, "ability", fid + "/" + aid, "", row["name"], (_hit(row),), ch,
                                            ends=a.ends_status)
 
@@ -166,7 +166,8 @@ class _Of:
 
 def _of_throw(tr, lid, command, p, ch):
     """The throw of a press; None = no roll to hit: its damage, if any, was thrown by the press itself."""
-    got = ability(tr, ch, p.get("fid", ""), p.get("aid", ""), p.get("choice", ""), lid) if command == ABILITY else spell(
+    got = ability(tr, ch, p.get("fid", ""), p.get("aid", ""), p.get("choice", ""), lid,
+                  p.get("asked")) if command == ABILITY else spell(
         tr, ch, p.get("spid", ""), p.get("ticks", ()), p.get("metamagic", ""), lid)
     row = got.hits[0].row if got is not None else None
     return got if row and row["hit"] and (row["dice"] or row["damage"] or row["parts"]) else None

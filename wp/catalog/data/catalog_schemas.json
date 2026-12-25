@@ -297,7 +297,7 @@
    {"name": "level", "type": "int"}, {"name": "group", "type": "str"}, {"name": "pick", "type": "str"},
    {"name": "min_level", "type": "int"}, {"name": "numbers", "type": "list"},
    {"name": "excludes", "type": "list"}, {"name": "option", "type": "str"}, {"name": "repeatable", "type": "bool"},
-   {"name": "choice", "type": "str", "allowed": ["", "skill", "stat", "list", "weapon"]},
+   {"name": "choice", "type": "str", "allowed": ["", "skill", "stat", "list", "weapon", "held"]},
    {"name": "choice_tier", "type": "str", "allowed": ["", "advanced", "specialized"]},
    {"name": "actives", "type": "list"}, {"name": "grants", "type": "dict"}, {"name": "maneuvers", "type": "list"},
    {"name": "choice_options", "type": "list"}, {"name": "does", "type": "str", "allowed": ["", "counts", "throws", "casts", "pays", "text"]}

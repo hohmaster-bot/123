@@ -73,7 +73,7 @@ def catalog_entry(session, kind, eid):
     return None
 
 
-FEAT_WARNINGS = ("below_level", "needs", "excludes", "choice_needed")   # the first value is an ability id
+FEAT_WARNINGS = ("option_over", "below_level", "needs", "excludes", "choice_needed")   # the first value is an ability id
 NAMED_SECOND = ("needs", "excludes")                                      # the second value too
 
 
@@ -103,8 +103,11 @@ def lock_text(session, tr, why):
     return tr(key, values=tuple(vals))
 
 
-def _group_name(session, group):
-    """A choice group has no name of its own: the names of the character's abilities in it ("A, B")."""
+def _group_name(session, group, tr):
+    """The words of a choice group (creation.group.<id>), else the names of the character's abilities in it ("A, B")."""
+    named = tr("creation.group." + group)
+    if not named.startswith("creation.group."):          # package 89B: a set of options has its words
+        return named
     ch = session.character
     names = [f.title or f.fid for f in (ch.feats if ch is not None else ()) if getattr(f, "group", "") == group]
     return ", ".join(dict.fromkeys(names)) or group
@@ -121,7 +124,7 @@ def warning_texts(session, tr, warnings):
             continue
         wid, vals = str(w[0]), list(w[1:])
         if wid in ("group_over", "group_left") and vals:
-            vals[0] = _group_name(session, vals[0])
+            vals[0] = _group_name(session, vals[0], tr)
         if wid in FEAT_WARNINGS and vals:
             vals[0] = _feat_name(session, vals[0])
         if wid in NAMED_SECOND and len(vals) > 1:
@@ -177,6 +180,8 @@ def take_params(session, kind, eid):
         return packs.params(entry, lambda k, i: catalog_entry(session, k, i))
     wanted = entry.get("grants_feats", ()) if kind in ("race_abilities", "class_abilities") else ()
     grants = [catalog_entry(session, "feats", f) for f in wanted]
+    if kind == "class_abilities":          # package 89B: the ability of the branch comes with its first talent
+        grants += [catalog_entry(session, kind, b) for b in entry.get("brings", ())]
     out = {"kind": kind, "entry": entry, "grants": [g for g in grants if g]}
     if entry.get("organisation"):          # package 84: the thing brings the card of its brand
         card = catalog_entry(session, "organizations", entry["organisation"])

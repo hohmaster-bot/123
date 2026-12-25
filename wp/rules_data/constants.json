@@ -72,8 +72,8 @@
   {"id": "morale.scale_min", "value": -10, "type": "int", "group": "derived", "unit": "scale", "description": "morale scale lowest", "label": "rules.morale.scale_min", "min": -1000000, "max": 1000000},
   {"id": "morale.scale_max", "value": 10, "type": "int", "group": "derived", "unit": "scale", "description": "morale scale highest", "label": "rules.morale.scale_max", "min": 0, "max": 1000000},
   {"id": "pain.hp_step", "value": 3, "type": "int", "group": "derived", "unit": "HP", "description": "1 pain per this many HP below 0", "label": "rules.pain.hp_step", "min": 0, "max": 1000000},
-  {"id": "size.attack_ac", "value": {"small": 1, "medium": 0, "large": -1}, "type": "map", "group": "derived", "unit": "map", "description": "size to attack and AC", "label": "rules.size.attack_ac", "min": -1000000, "max": 1000000, "keys": ["large", "medium", "small"], "value_type": "int"},
-  {"id": "size.cmb_cmd", "value": {"small": -1, "medium": 0, "large": 1}, "type": "map", "group": "derived", "unit": "map", "description": "size to CMB and CMD", "label": "rules.size.cmb_cmd", "min": -1000000, "max": 1000000, "keys": ["large", "medium", "small"], "value_type": "int"},
+  {"id": "size.attack_ac", "value": {"small": 1, "medium": 0, "large": -1, "huge": -2}, "type": "map", "group": "derived", "unit": "map", "description": "size to attack and AC", "label": "rules.size.attack_ac", "min": -1000000, "max": 1000000, "keys": ["huge", "large", "medium", "small"], "value_type": "int"},
+  {"id": "size.cmb_cmd", "value": {"small": -1, "medium": 0, "large": 1, "huge": 2}, "type": "map", "group": "derived", "unit": "map", "description": "size to CMB and CMD", "label": "rules.size.cmb_cmd", "min": -1000000, "max": 1000000, "keys": ["huge", "large", "medium", "small"], "value_type": "int"},
   {"id": "speed.base_ft", "value": 20, "type": "int", "group": "derived", "unit": "ft", "description": "default race speed", "label": "rules.speed.base_ft", "min": 0, "max": 1000000},
   {"id": "speed.encumbrance_ft", "value": -10, "type": "int", "group": "derived", "unit": "ft", "description": "speed change under the heavy load or above (weight; package 61: above the light threshold)", "label": "rules.speed.encumbrance_ft", "min": -1000000, "max": 1000000},
   {"id": "ability.mod_base", "value": 10, "type": "int", "group": "derived", "unit": "score", "description": "modifier = (score - base) // divisor", "label": "rules.ability.mod_base", "min": 0, "max": 1000000},
@@ -182,6 +182,7 @@
   {"id": "class.save_good_base", "value": 2, "type": "int", "group": "class", "unit": "points", "description": "ASSUMPTION (ROADMAP): good save = base + level / divisor, rounded down", "label": "rules.class.save_good_base", "min": 0, "max": 1000000},
   {"id": "class.save_good_divisor", "value": 2, "type": "int", "group": "class", "unit": "levels", "description": "ASSUMPTION (ROADMAP): good save divisor", "label": "rules.class.save_good_divisor", "min": 0, "max": 1000000},
   {"id": "class.save_poor_divisor", "value": 3, "type": "int", "group": "class", "unit": "levels", "description": "ASSUMPTION (ROADMAP): poor save = level / divisor, rounded down", "label": "rules.class.save_poor_divisor", "min": 0, "max": 1000000},
+  {"id": "class.rebuild_ov", "value": 2, "type": "int", "group": "class", "unit": "points", "description": "OWNER (package 89B, Mekhanik): time points of a rebuild of the exoskeleton", "label": "rules.class.rebuild_ov", "min": 0, "max": 1000000},
   {"id": "class.over_limit_spell_factor", "value": 2, "type": "int", "group": "class", "unit": "factor", "description": "OWNER (package 45, Koldun): over the limit of known spells a new spell costs this many times the training", "label": "rules.class.over_limit_spell_factor", "min": 1, "max": 1000000},
   {"id": "narrative.principle_min_level", "value": 2, "type": "int", "group": "narrative", "unit": "level", "description": "a drive at this level or higher expects a principle (reminder only)", "label": "rules.narrative.principle_min_level", "min": 0, "max": 1000000},
   {"id": "spells.areas", "value": ["single", "cone", "line", "burst", "other"], "type": "list", "group": "magic", "unit": "ids", "description": "area ids of spell damage components (package 25 F)", "label": "rules.spells.areas", "item_type": "string"},
@@ -748,6 +749,9 @@
     }
   },
   "inline": {
+    "wp/core/formula.py": {"2": "package 89B: the fewest arguments of at(level, value, ...)"},
+    "wp/model/pool_actions.py": {"3": "package 89B: a place in a row of a view"},
+    "wp/ui/options_dialog.py": {"3": "package 89B: a place in a row of a view"},
     "wp/app/creature_cells.py": {"2": "package 89A, the windows of a creature: places in a row of a view", "3": "package 89A, the windows of a creature: places in a row of a view", "4": "package 89A, the windows of a creature: places in a row of a view"},
     "wp/app/creature_view.py": {"2": "package 89A, the windows of a creature: two letters in place of a picture"},
     "wp/ui/creature_card.py": {"2": "package 89A, the windows of a creature: half a width (UI)"},

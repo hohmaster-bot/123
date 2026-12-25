@@ -1735,6 +1735,28 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
 - The number of actions of a button and its tag «Атака» are changed in the form of the ability [OWNER].
 - Tests: model/test_p87a2a, ui/test_p87a2u, model/test_p87b_row, model/test_p87b_brings.
 
+#### Механик (mekhanik.txt) [OWNER 2026-12-25, package 89B]
+- The text word for word: RULES/classes_src/mekhanik.txt; the entries wp/catalog/data/class_abilities/mekhanik.json (111).
+- FUEL: a pool, 3, 5, 7, 10, 13, 16 ... by level (all 20 levels); everything he makes pays from it. 1 BP = a third of the
+  maximum rounded up, out of combat. The long rest does not fill it (Q616). At 0 a press is refused with the reason.
+- EXOSKELETON: a mode = a status with the effects of the upgrades; off = nothing counts. Start: 1 fuel, 3 actions, no worn
+  armor. After every 5 rounds (10 with the economical suit) 1 fuel more by itself, or it goes off; a reminder one round before.
+- Difficulty of everything he makes: 10 + level / 2 + Int.
+- PROFESSIONALISM: + number of professionalisms on every advanced and specialised craft; the factory (one thing of the catalog
+  or one bonus of his own, without a cost, until the next choice); the storage 3 x professionalisms, full after a long rest;
+  "destroyed" = both are gone for two long rests, the fuel in the storage too.
+- MACHINES: Alpha is a companion with the shared mode; the others are reference cards (RULES/summons.md).
+
+#### Options by points (package 89B)
+- A choice group whose options have a price (points) and a limit (a formula, also "one more at 4, 7 ..."): the exoskeleton
+  4 + level points, the inventions 1 + level. Data: the entry (group, pick, points, limit, repeatable) and
+  wp/app/data/option_groups.json (how the window groups them, which status marks the set as used, for good or not).
+- Too many points or copies are said, never refused. A change is one command (change_options) and one step of the undo.
+- The exoskeleton: free in the creation and until its first start; after it a change that DROPS something costs 2 time points,
+  adding is free. An invention is for good: only the editor mode takes it back.
+- The first talent of a branch brings its base ability; the last one taken away takes it along.
+- Tests: model/test_p89b_mekhanik, ui/test_p89b_ui.
+
 ## File: resources.md
 
 ### Resources
@@ -3926,6 +3948,19 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 - A creature as a gift of the GM: only in the creation of a character (owner, correction of 2026-12-25).
 - Tests: Wp_claude/tests/model/test_p89a_play.py, Wp_claude/tests/ui/test_p89a_ui.py.
 
+#### A creature with things and a shared mode (package 89B)
+- SHARED MODE: a creature of an ability may name a mode of its owner (shares = the tag of the mode's status). While the
+  creature is on, the effects of that mode act on it, whether the owner has the mode on or not, without a price. A button
+  of the mode pressed by the creature takes the owner's price and the creature's actions.
+- THINGS: a card with gear takes weapons and armor of the owner; they leave his list and come back with "take back" or when
+  the card goes. A weapon hits with its BAB, Str or Dex and the enchantment, with the dice of its size.
+- KEEPS: a card that is not deleted when it is destroyed: 0 HP, off, whole again after the long rest. While it is off it may
+  weigh something in the owner's bag (weight_off).
+- PAYS: a card may cost a pool after every N rounds; what cannot be paid switches it off.
+- USED UP: a line that spends a piece: with a roll to hit the piece goes with the damage (a miss: "-1"), without one with the
+  throw itself, without dice by "It worked".
+- One and the same person has one drone of a kind; the name is asked.
+
 #### Examples (tests: Wp_claude/tests/model/test_pkg48b.py)
 - A card with HP 13: damage 20 -> -7 (red, kept); heal 5 -> -2; heal 100 -> 13.
 - Lifetime 3: tick -> 2, tick -> 1, tick -> inactive + reminder; the card stays.
@@ -4123,8 +4158,8 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | morale.scale_min | -10 | scale | morale scale lowest |
 | morale.scale_max | 10 | scale | morale scale highest |
 | pain.hp_step | 3 | HP | 1 pain per this many HP below 0 |
-| size.attack_ac | {"small": 1, "medium": 0, "large": -1} | map | size to attack and AC |
-| size.cmb_cmd | {"small": -1, "medium": 0, "large": 1} | map | size to CMB and CMD |
+| size.attack_ac | {"small": 1, "medium": 0, "large": -1, "huge": -2} | map | size to attack and AC |
+| size.cmb_cmd | {"small": -1, "medium": 0, "large": 1, "huge": 2} | map | size to CMB and CMD |
 | speed.base_ft | 20 | ft | default race speed |
 | speed.encumbrance_ft | -10 | ft | speed change under the heavy load or above (weight; package 61: above the light threshold) |
 | ability.mod_base | 10 | score | modifier = (score - base) // divisor |
@@ -4233,6 +4268,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | class.save_good_base | 2 | points | ASSUMPTION (ROADMAP): good save = base + level / divisor, rounded down |
 | class.save_good_divisor | 2 | levels | ASSUMPTION (ROADMAP): good save divisor |
 | class.save_poor_divisor | 3 | levels | ASSUMPTION (ROADMAP): poor save = level / divisor, rounded down |
+| class.rebuild_ov | 2 | points | OWNER (package 89B, Mekhanik): time points of a rebuild of the exoskeleton |
 | class.over_limit_spell_factor | 2 | factor | OWNER (package 45, Koldun): over the limit of known spells a new spell costs this many times the training |
 | narrative.principle_min_level | 2 | level | a drive at this level or higher expects a principle (reminder only) |
 | spells.areas | ["single", "cone", "line", "burst", "other"] | ids | area ids of spell damage components (package 25 F) |
@@ -4325,6 +4361,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | comfort_max | max comfort |
 | comfort_rate_bonus | training per comfort point in exchange_comfort |
 | const: | any numeric rule constant (const:<id> of wp/rules_data/constants.json): the value is added, or replaces it with the note 'replace' (package 37, owner decision 1) |
+| craft_trained | added to every advanced or specialised craft (package 89B) |
 | crit_mult | crit multiplier (weapon id = that weapon only) |
 | damage_part: | one more part of the damage of every weapon attack (package 73): Effect.dice + the value, of this damage type; shown only |
 | damage_per_pain | damage bonus per pain point (race rule) |
@@ -4344,6 +4381,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | mana_level | the most one spell may cost in mana (level + this) |
 | mana_max | max mana |
 | maneuver: | one of the maneuvers everybody has (package 83 E): maneuver:trip ...; typed like cmb; a weapon limit of the effect counts only with that weapon |
+| masterwork_held | a held weapon hits at least as a masterwork one (package 89B); write 1 |
 | max_dex | Dex cap of the worn armor (only when a cap exists) |
 | morale_scale | count the morale scale X higher (defense.md; the scale stays -10..10) |
 | move: | a movement mode (move:fly, move:swim, move:climb): value in feet, note = the quality text (package 36) |
@@ -4359,6 +4397,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | percent: | signed percent damage modifier of one type (percent:fire 50 = 50% more, -100 = immune) |
 | pool_max: | max of one resource pool (pool_max:<pool id>) |
 | pouch_capacity | the unload (belt pouch) capacity in L (package 52, RULES/gear.md Belt (unload)) |
+| proficient | the weapon counts as qualified: no penalty, no techniques (package 89B); a weapon limit counts; write 1 |
 | reactions | reactions per round |
 | regeneration | regeneration: HP healed at every zero-initiative tick (package 55; the sheet treats it like fast healing, Q398) |
 | reminder: | a standing reminder (reminder:<key>, text reminder.<key>): shown while the sum of its effects is above 0 (package 38: the Mordon bleeding x2, removed by the buy-out -1) |
@@ -4366,6 +4405,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | shield_cells | AC cells a held shield covers: cells added (value >= 0) or removed (value < 0) (package 24 B2) |
 | short_rest_bp | extra BP gained by the short rest |
 | short_rest_heal | added to the free heal of the short rest (after the 'larger of' rule) |
+| size_category | the character counts as this many size categories larger (package 89B); the largest value counts |
 | slots: | max spell slots of one circle (slots:1 ... slots:9, slots:0 = cantrips) |
 | spell_armor_penalty_free | above 0: the armor adds no extra spell cost; the normal circle cost is paid (package 53, Magiya v dospekhah, owner Q383) |
 | spell_cost | mana cost of every circle 1+ spell (never below 0) |

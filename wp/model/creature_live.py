@@ -22,8 +22,10 @@ BRACES = re.compile(r"\{([^{}]*)\}")
 SIGNS = (("+-", "-"), ("--", "+"), ("-+", "-"))
 DICE = re.compile(r"^\s*(\d*)\s*[dD]\s*(\d+)")
 STATE = ("cid", "hp_current", "rounds_left", "active", "statuses", "actions_used", "attacks_made", "throws_made", "count",
-         "balance_current", "link", "changed", "template")      # what a card holds itself, whatever its ability says
+         "balance_current", "link", "changed", "template", "lasted", "inventory", "notes")      # what a card holds itself, whatever its ability says
 STAND = "stand"
+SPEED, LAND = "speed", "land"
+CHOICE = "@choice"
 
 
 class Context(dict):
@@ -40,12 +42,22 @@ class Context(dict):
     def get(self, key, default=None):
         if key == "lvl":
             key = "level"
-        if not key.startswith(OWN):
+        if key == SPEED and key not in self and str(self.cr.speeds.get(LAND, "")).strip():
+            self[key] = 0                          # package 89B: "swims as fast as it walks" means its own feet
+            self[key] = _land(self)
+        if key != SPEED and not key.startswith(OWN) or key not in self and not key.startswith(OWN):
             return self.owner.get(key, default)
         if key not in self:
             self[key] = 0                          # a score that reads itself is 0, never a loop
             self[key] = own_mod(self, key[len(OWN):])
         return self[key]
+
+
+def _land(ctx):
+    from wp.core import bonuses as bo
+    from wp.model import creature_gear as cg
+    more = [e.as_bonus(n, ctx) for n, e in cg.shared(ctx.ch, ctx.cr) if e.target == bo.SPEED]
+    return evaluate(ctx, ctx.cr.speeds[LAND]) + bo.total(more, bo.SPEED)
 
 
 def own_mod(ctx, name):
@@ -56,6 +68,9 @@ def own_mod(ctx, name):
         return 0
     more = sum(int(e.resolve(ctx)) for s in ctx.cr.statuses if ef.is_effective(s) for e in s.effects
                if e.target == "stat:" + stat) if ctx.cr.statuses else 0
+    if ctx.cr.shares:                          # package 89B: the mode of the owner makes it stronger too
+        from wp.model import creature_gear as cg
+        more += sum(int(e.resolve(ctx)) for _n, e in cg.shared(ctx.ch, ctx.cr) if e.target == "stat:" + stat)
     return cdv.ability_mod(evaluate(ctx, text) + more)
 
 
@@ -108,6 +123,10 @@ def live(ch, cr):
         return cr
     keep = STATE + tuple(cr.changed)
     out = replace(src, **{n: getattr(cr, n) for n in keep})
+    if any(a.dtype == CHOICE for a in out.attacks):            # package 89B: the type the player chose for the ability
+        fid = cr.link.partition("/")[0]
+        word = next((f.choice for f in ch.feats if f.fid == fid), "")
+        out = replace(out, attacks=tuple(replace(a, dtype=word) if a.dtype == CHOICE else a for a in out.attacks))
     return out if "feats" in keep else replace(out, feats=_charges(out.feats, cr.feats))
 
 
@@ -135,6 +154,8 @@ def stand(ch, cr, hp_max, balance_max):
                   rules_settings=ch.rules_settings)
     lift = tuple(ef.Effect(target, want - have) for target, want, have in (
         ("hp_max", hp_max, dv.hp_max(out)), ("balance_max", balance_max, dv.balance_max(out))) if want != have)
+    from wp.model import creature_gear as cg
+    lift += cg.guards(ch, cr, ctx) if cr.shares else ()
     out = replace(out, templates=(Template(tid=STAND, name=STAND, effects=lift),) if lift else ())
     return replace(out, hp_current=cr.hp_current, balance_current=max(0, cr.balance_current),
                    negative_state=nst.STABILIZED if cr.hp_current < 0 else None)

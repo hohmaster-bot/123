@@ -15,9 +15,10 @@ from dataclasses import replace
 
 from wp.commands import action_cmds
 from wp.commands.base import CommandError, command, commit, dispatch
-from wp.commands.summon_cmds import _amount, _find, _put
+from wp.commands.summon_cmds import GIVEN, _amount, _find, _put, given_back, own_again
 from wp.core import effects as ef
 from wp.model import counted
+from wp.model import creature_gear as cg
 from wp.model import creature_live as cl
 from wp.model import summon_types as stt
 from wp.model import summons as sm
@@ -58,6 +59,7 @@ def creature_attack(ch, cid="", attack=0):
     row = rows[int(attack)]
     info = {"name": row["name"], "penalty": sm.penalty(ch, cr)}
     ch, cr, info = _pay(ch, cr, row["actions"], info)
+    left = cr.count - 1 if row.get("spends") else cr.count
     if ch.in_combat and row["bonus"] is not None:
         st = stand_of(ch, cr)
         step = 0 if counted.holds_series(st, None) else 1
@@ -65,14 +67,64 @@ def creature_attack(ch, cid="", attack=0):
         info["row"] = cr.attacks_made
     elif ch.in_combat:
         cr = replace(cr, throws_made=cr.throws_made + 1)
-    return commit(_put(ch, cr), "creature_attack", "%s: %s" % (cid, row["name"]), info)
+    if left < cr.count:                        # package 89B: the throw takes one piece along
+        info["left"] = left
+    ch = _put(ch, cr) if left == cr.count else _fewer(ch, cr, left)
+    return commit(ch, "creature_attack", "%s: %s" % (cid, row["name"]), info)
 
 
 @command
-def creature_throw(ch, cid="", what="", name=""):
-    """what = "damage" / "save" / "skill" / "cmb"; name = the words of the throw (the journal line)."""
+def creature_press(ch, cid="", fid="", aid="", asked=None):
+    """A button of the shared mode used by the creature (package 89B: the upgrades of the exoskeleton on Alpha): the price is
+    the owner's, the actions, the status and the throw are the creature's."""
+    from wp.commands import press_cmds as prc
+    from wp.model import actives as ac
+    from wp.model import throws as th
     cr = _find(ch, cid)
-    return commit(_put(ch, replace(cr, throws_made=cr.throws_made + 1)), "creature_throw", "%s %s" % (cid, what))
+    f, a = ac.find(ch, fid, aid)
+    if a is None or (fid, aid) not in [(x.fid, y.aid) for x, y in cg.mode_buttons(ch, cl.live(ch, cr))]:
+        raise CommandError("no such button of %s" % cr.name, "not_found", values=("actives", "%s/%s" % (fid, aid)))
+    info = {"name": a.name}
+    ch = prc.price(ch, a, fid, info)
+    if a.ask_pool:
+        ch = prc.asked_pool(ch, a, int(asked or 0), info)
+    ch, cr, info = _pay(ch, cr, prc.actions_of(ch, a, asked), info)
+    st = next((s for s in ch.statuses if s.sid == a.add_status), None)
+    if st is not None:
+        cr = replace(cr, statuses=tuple(s for s in cr.statuses if s.sid != st.sid))
+        cr = through(ch, cr, "add_status", status=cg.own_status(ch, st), ticks=st.full_ticks or None, active=True)[0]
+    if ch.in_combat and th.is_attack(a.throw.get("hit", ""), a.counts_attack):
+        cr = replace(cr, attacks_made=cr.attacks_made + 1)
+        info["row"] = cr.attacks_made
+    elif ch.in_combat and a.throw:
+        cr = replace(cr, throws_made=cr.throws_made + 1)
+    return commit(_put(ch, cr), "creature_press", "%s: %s" % (cid, a.name), info)
+
+
+def _fewer(ch, cr, n):
+    """The card with n pieces; none = the card goes, one that keeps itself is destroyed until the long rest."""
+    if n > 0:
+        return _put(ch, replace(cr, count=n, hp_current=sm.hp_max(ch, cr)))
+    if cl.live(ch, cr).keeps:
+        return _put(ch, replace(cr, hp_current=0, active=False))
+    return _without(given_back(ch, cr), cr.cid)
+
+
+@command
+def creature_throw(ch, cid="", what="", name="", attack=None):
+    """what = "damage" / "save" / "skill" / "cmb"; name = the words of the throw (the journal line);
+    attack = the line whose damage it is (package 89B: a drone that hits is gone)."""
+    cr = _find(ch, cid)
+    rows = sm.numbers(ch, cr)["attacks"] if what == "damage" and attack is not None else ()
+    info = {}
+    if rows and int(attack) < len(rows) and rows[int(attack)]["bursts"]:
+        row = rows[int(attack)]
+        if row["bonus"] is None:                   # no attack before it: the actions are paid here
+            ch, cr, info = _pay(ch, cr, row["actions"], info)
+        ch, info = _fewer(ch, cr, cr.count - 1), dict(info, left=cr.count - 1)
+    else:
+        ch = _put(ch, replace(cr, throws_made=cr.throws_made + 1))
+    return commit(ch, "creature_throw", "%s %s" % (cid, what), info)
 
 
 @command
@@ -166,7 +218,7 @@ def creature_count(ch, cid="", delta=-1):
     n = cr.count + int(delta)
     if cr.card != stt.REFERENCE or n < 0:
         raise CommandError("no such number of pieces", "out_of_range", values=(n, 0, cr.count))
-    new = _put(ch, replace(cr, count=n, hp_current=sm.hp_max(ch, cr))) if n else _without(ch, cid)
+    new = _put(ch, replace(cr, count=n, hp_current=sm.hp_max(ch, cr))) if n else _without(given_back(ch, cr), cid)
     return commit(new, "creature_count", "%s x%d" % (cid, n), {"left": n})
 
 
@@ -175,6 +227,9 @@ def creature_dismiss(ch, cid=""):
     cr = _find(ch, cid)
     if cr.card != stt.REFERENCE:
         raise CommandError("only a reference card is put away", "creature_dismiss_card", values=(cr.name,))
+    if cl.live(ch, cr).keeps:                  # it is switched off: its HP stay its own
+        return commit(_put(ch, replace(cr, active=False)), "creature_dismiss", cid)
+    ch = given_back(ch, cr)
     return commit(_without(ch, cid), "creature_dismiss", cid)
 
 
@@ -189,16 +244,63 @@ def creature_follow(ch, cid="", name=""):
     return commit(_put(ch, new), "creature_follow", "%s %s" % (cid, ",".join(gone) or "-"))
 
 
+# ------------------------------------------------------------------ the things of the owner (package 89B)
+@command
+def creature_give(ch, cid="", iid=""):
+    """A thing of the owner goes to the creature: armor is worn, a weapon is in its hands; its numbers count at once."""
+    it = next((x for x in ch.items if x.iid == iid), None)
+    new = given(ch, cid, iid)
+    return commit(new, "creature_give", "%s %s" % (cid, it.name), {"name": it.name, "to": sm.find(new, cid).name})
+
+
+def given(ch, cid, iid):
+    cr = _find(ch, cid)
+    it = next((x for x in ch.items if x.iid == iid), None)
+    if it is None:
+        raise CommandError("no item %r" % (iid,), "not_found", values=("items", iid))
+    from wp.commands.item_cmds import without_item
+    one = replace(it, iid=GIVEN + it.iid, equipped=True, in_hands=False, hand="", carried=True)
+    return _put(without_item(ch, iid), replace(cr, inventory=cr.inventory + (one,)))
+
+
+@command
+def creature_take(ch, cid="", iid=""):
+    """The thing is back with the owner, in his bag; a thing the creature came with is only taken off."""
+    cr = _find(ch, cid)
+    it = next((x for x in cr.inventory if x.iid == iid), None)
+    if it is None:
+        raise CommandError("no item %r" % (iid,), "not_found", values=("items", iid))
+    ch = _put(ch, replace(cr, inventory=tuple(x for x in cr.inventory if x.iid != iid)))
+    if iid.startswith(GIVEN):
+        ch = replace(ch, items=ch.items + (own_again(it),))
+    return commit(ch, "creature_take", "%s %s" % (cid, it.name), {"name": it.name, "to": cr.name})
+
+
 # ------------------------------------------------------------------ the round, the end of the combat, the rest
 def _fresh(cr):
     return replace(cr, actions_used=0, attacks_made=0, throws_made=0)
+
+
+def _upkeep(ch, cr):
+    """Package 89B: what a creature costs by itself after so many rounds; it cannot be paid = the creature is off."""
+    now = cl.live(ch, cr)
+    cr = replace(cr, lasted=cr.lasted + 1)
+    every = sm.value(cl.Context(ch, cr), now.pay.get("every", "")) or 0
+    if not every or cr.lasted % every:
+        return ch, cr
+    n = sm.value(cl.Context(ch, cr), now.pay.get("amount", "1")) or 0
+    p = next((x for x in ch.pools if x.pid == now.pay.get("pool")), None)
+    if p is None or p.current < n:
+        return ch, replace(cr, active=False)
+    return replace(ch, pools=tuple(replace(x, current=x.current - n) if x.pid == p.pid else x for x in ch.pools)), cr
 
 
 def round_over(ch):
     """The zero initiative of every creature that is on: its statuses, the damage of the round, its actions and row again."""
     out = []
     for cr in ch.creatures:
-        if cr.active and cr.card != stt.REFERENCE and (cr.statuses or cr.balance or cr.feats):
+        ch, cr = _upkeep(ch, cr) if cr.active else (ch, cr)
+        if cr.active and (cr.card != stt.REFERENCE or cr.statuses) and (cr.statuses or cr.balance or cr.feats):
             cr = through(ch, cr, "tick")[0]
         out.append(_fresh(cr))
     return replace(ch, creatures=tuple(out)) if ch.creatures else ch
@@ -212,7 +314,10 @@ def combat_over(ch):
 
 
 def rested(ch):
-    """The long rest ends the statuses counted in rounds, as the character's (RULES/rest.md)."""
+    """The long rest ends the statuses counted in rounds, as the character's (RULES/rest.md); a destroyed creature that
+    keeps itself is whole again, switched off (package 89B)."""
+    ch = replace(ch, creatures=tuple(replace(c, hp_current=sm.hp_max(ch, c), active=False)
+                                     if cl.live(ch, c).keeps and sm.down(ch, c) else c for c in ch.creatures))
     if not any(c.statuses for c in ch.creatures):
         return ch
     from wp.commands.resource_cmds import end_round_statuses

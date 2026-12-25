@@ -64,7 +64,7 @@ def _sheet(key):
     table = {"max_circle": _max_circle, "armor_ac": _armor_ac,      # package 54 (Q366, Q367)
              "hp_max": _pool_max("hp"), "mana_max": _pool_max("mana"), "balance_max": _pool_max("balance"),
              "spirit_max": _pool_max("spirit"), "bp_max": _pool_max("bp"), "comfort_max": _pool_max("comfort"),
-             "base_slots": sn.base_slots, "pain": bv.pain_total, "morale": _morale}
+             "speed": bv.speed, "in_combat": lambda c: int(c.in_combat), "base_slots": sn.base_slots, "pain": bv.pain_total, "morale": _morale}
     return table.get(key)
 
 
@@ -166,7 +166,8 @@ class Context(dict):
         if key.startswith(POOL):               # package 45: pool:<id> = the current of the pool (0 if none)
             return pool_current(ch, key[len(POOL):])
         if key.startswith(TAKEN):              # package 89A: a talent that changes a card or a number
-            return sum(1 for f in ch.feats if f.fid == key[len(TAKEN):])
+            from wp.model import class_view as cv          # package 89B: a repeated copy counts too
+            return sum(1 for f in ch.feats if key[len(TAKEN):] in (f.fid, cv.base_id(f)))
         if key == PROFESSIONALISM:
             return int(getattr(ch, "professionalism", 0))
         fn = _sheet(key)
@@ -183,10 +184,11 @@ class Context(dict):
     def get(self, key, default=None):
         if dict.__contains__(self, key):
             return dict.__getitem__(self, key)
+        busy = (id(self.ch), key) in _BUSY     # package 89B: the 0 that stops a circle is no value: it is never kept
         v = self._compute(key)
         if v is None:
             return default
-        if not key.startswith(COND):           # conditions are read fresh (they are cheap)
+        if not busy and not key.startswith(COND):           # conditions are read fresh (they are cheap)
             dict.__setitem__(self, key, v)
         return v
 
@@ -203,7 +205,7 @@ class Context(dict):
 # ------------------------------------------------------------------ the cycle check (Sources dialog warning)
 VAR_TARGETS = {"hp_max": ("hp_max", "extra_hit_dice", "stat:con"), "mana_max": ("mana_max",),
                "base_slots": ("base_slots",), "morale": ("morale_scale",), "balance_max": ("balance_max", "bp_max"),
-               "spirit_max": ("spirit_max",), "bp_max": ("bp_max",), "comfort_max": ("comfort_max",)}
+               "spirit_max": ("spirit_max",), "speed": ("speed",), "bp_max": ("bp_max",), "comfort_max": ("comfort_max",)}
 
 
 def _targets_of(var):

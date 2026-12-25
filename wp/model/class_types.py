@@ -169,6 +169,15 @@ class ClassActive:
     ask_pool: str = ""                 # "give:<pool>:<formula of asked>" / "take:<pool>:<formula>": the resource the typed
                                        # number gives back (up to its max) or takes; nothing left = needs_status is over
     tells: bool = False                # the press shows the text of the ability
+    toggle: bool = False               # package 89B: the button of a mode: pressed while add_status is on it goes off, free
+    needs_cond: str = ""               # a condition (formula_vars.condition) the press needs ("wears_le:none"); refused else
+    status_pay_every: str = ""         # a formula: the status of the press is paid after so many rounds
+    status_rounds: str = ""            # a formula: its rounds
+    ask_max: str = ""                  # a formula: the largest number that may be typed
+    actions_by: str = ""               # a formula of the typed number: the actions of the press ("(asked + 19) / 20")
+    reactions: int = 0                 # the reactions of the press in combat
+    mend: Dict[str, int] = field(default_factory=dict)      # {"hardness": -1, "hp": 1}: what the press does to a chosen thing
+    to_cards: str = ""                 # the status goes to the cards of this ability, not to the character
     summons: str = ""                  # package 89A: the key of the card (Feat.creatures) the press calls
     at_cast: Dict[str, Any] = field(default_factory=dict)   # a tick of the next cast: {"pool", "amount" ("circle" is
                                        # known), "dc", "from", "hit", "note"}

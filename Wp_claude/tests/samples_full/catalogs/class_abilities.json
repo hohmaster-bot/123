@@ -72,7 +72,7 @@
    ],
    "option": "word_option",
    "repeatable": true,
-   "choice": "weapon",
+   "choice": "held",
    "choice_tier": "specialized",
    "actives": [
     "word"

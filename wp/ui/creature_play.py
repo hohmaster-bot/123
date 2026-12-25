@@ -10,10 +10,11 @@ from wp.ui import roll_copy
 HP_MAX = 100000                        # the number field (UI, not a rule)
 
 
-def throw(win, run, made):
-    """made = creature_rolls.Throw, written with the numbers BEFORE the count goes on."""
+def throw(win, run, made, always=False):
+    """made = creature_rolls.Throw, written with the numbers BEFORE the count goes on; always = the command also out of
+    combat (package 89B: the throw uses the thing up)."""
     r = None
-    if win.session.view("combat")["in_combat"]:
+    if always or win.session.view("combat")["in_combat"]:
         r = (run or roll_copy._run(win))(made.command, **made.params)
         if not r.ok:
             return r
@@ -27,12 +28,12 @@ def _block(win, cid):
 
 def attack(win, run, cid, index, pieces=1):
     b = _block(win, cid)
-    return throw(win, run, cr.strike(win.tr, b, index, roll_copy.fmt(win.session), pieces))
+    return throw(win, run, cr.strike(win.tr, b, index, roll_copy.fmt(win.session), pieces), b["attack"]["attacks"][index]["spends"])
 
 
 def damage(win, run, cid, index, pieces=1, mods=rt.PLAIN):
     b = _block(win, cid)
-    return throw(win, run, cr.hurt(win.tr, b, index, roll_copy.fmt(win.session), mods, pieces))
+    return throw(win, run, cr.hurt(win.tr, b, index, roll_copy.fmt(win.session), mods, pieces), b["attack"]["attacks"][index]["bursts"])
 
 
 def save(win, run, cid, key):
@@ -76,7 +77,56 @@ def call(win, run):
     return None if at is None else call_row(win, run, rows[at][0])
 
 
+def press(win, run, cid, row):
+    """A button of the owner's mode (package 89B): the price is his, so the command always runs, in combat or not."""
+    from wp.app import quick_cells as qc
+    from wp.app import throw_rows
+    from wp.ui.status_blocks import ask_label
+    s, asked = win.session, None
+    f, a = throw_rows.active(s, row["fid"], row["aid"])
+    hover = qc.active_hover(s, f, a)
+    if hover.get("ask"):
+        top = hover.get("ask_max")
+        asked = win.ask_int(a.name, ask_label(win.tr, hover), 1, lo=0 if top is None else 1, hi=None if top is None else max(1, top))
+        if asked is None:
+            return None
+    made = cr.press(win.tr, s, _block(win, cid), row["fid"], row["aid"], asked, roll_copy.fmt(s))
+    r = (run or roll_copy._run(win))(made.command, **made.params)
+    if r.ok and made.text:
+        roll_copy.put(win, made.text, made.what)
+    return r
+
+
+def worked(win, run, cid, index):
+    """A thing that is used up without a throw: "It worked"."""
+    return run("creature_attack", cid=cid, attack=index)
+
+
+def give(win, run, cid):
+    """A weapon or an armor of the owner goes to the creature."""
+    rows = cv.givable(win.session)
+    if not rows:
+        win.info(win.tr("creature.give"), win.tr("creature.give_none"))
+        return None
+    names = ["%s" % n for _i, n in rows]
+    if win.quiet:
+        at = getattr(win, "answer_give", 0)
+    else:
+        text, ok = QInputDialog.getItem(win, win.tr("creature.give"), win.tr("creature.give_what"), names, 0, False)
+        at = names.index(text) if ok and text in names else None
+    return None if at is None else run("creature_give", cid=cid, iid=rows[at][0])
+
+
 def call_row(win, run, entry):
+    pressed = cv.call_of(win.session, entry["fid"], entry["key"]) if "fid" in entry else None
+    if pressed is not None:                # package 89B: the card is called by its press, with its price
+        from wp.app import quick_cells as qc
+        from wp.ui import run_action
+        f, a = pressed
+        r, text = run_action.use_active(win, run, f.fid, a.aid, qc.active_hover(win.session, f, a), a.name)
+        if text:
+            win.status(text)
+        return r
     if "fid" in entry:
         return run("summon_of_ability", fid=entry["fid"], key=entry["key"])
     return run("summon_from_template", entry=entry)

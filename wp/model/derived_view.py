@@ -311,12 +311,22 @@ def armor_skill_penalty(ch):
     return item_skill_penalty(ch) + load_skill_penalty(ch)
 
 
+CRAFT, CRAFT_TRAINED = "craft_", "craft_trained"      # package 89B: a bonus to every advanced or specialised craft
+
+
+def craft_bonuses(ch, s):
+    """What an effect gives every craft the character has advanced or specialised."""
+    if not s.name.startswith(CRAFT) or s.tier not in (sk.ADVANCED, sk.SPECIALIZED):
+        return ()
+    return tuple(b for b in all_bonuses(ch) if b.target == CRAFT_TRAINED)
+
+
 def skill_bonus(ch, name):
     """Package 63: the items part of the armor penalty goes to the skills that take it (armor_penalty_applies); the
     heavy load part to the Str / Dex skills (load_skill_penalty)."""
     s = skill(ch, name)
     return sk.roll_bonus(s, ch.level, ability_mod(ch, s.stat), total(ch, bo.SKILL, skill=s.name),
-                         item_skill_penalty(ch)) + load_skill_penalty(ch, s)
+                         item_skill_penalty(ch)) + load_skill_penalty(ch, s) + sum(b.value for b in craft_bonuses(ch, s))
 
 
 # ------------------------------------------------------------------- weapons

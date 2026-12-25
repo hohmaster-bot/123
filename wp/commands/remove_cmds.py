@@ -34,12 +34,24 @@ def _without(ch, collection, oid):
     return new
 
 
+def _empty_branch(ch, rec, removed):
+    """Package 89B: the base ability of a branch goes with the last talent of it (a class ability of no level that its
+    talents need)."""
+    base = rec.needs if rec.group else ""
+    held = _find(ch, "feats", base) if base else None
+    if held is None or held.class_level or held.group or any(f.needs == base for f in ch.feats):
+        return ch
+    return _remove(ch, "feats", base, removed)
+
+
 def _remove(ch, collection, oid, removed):
     rec = _find(ch, collection, oid)
     if rec is None:
         return ch
     ch = _without(ch, collection, oid)
     removed.append("%s:%s" % (collection, oid))
+    if collection == "feats":
+        ch = _empty_branch(ch, rec, removed)
     for b in getattr(rec, "brought", ()):
         coll, _, x = b.partition(":")
         if coll == BASE_SPEED:

@@ -33,13 +33,15 @@ def _side(ch, pool, rid):
 
 def transfer(ch, pool, act, n, back=False):
     """(new character, info) of n units moved."""
-    gives, gets, per, plus = pa.sides(act, back)
+    gives, gets, per, plus = pa.sides(act, back, ch)
     have, _top, gives_name = _side(ch, pool, gives)
     old, top, gets_name = _side(ch, pool, gets)
     need, more = n * per, n * plus
     if have < need:
         raise CommandError("not enough: need %d, have %d" % (need, have), "not_enough_need_have",
                            values=(gives_name, need, have))
+    if top is not None and not back and str(act.gives).strip() and old < top:
+        more = min(more, top - old)            # package 89B: the last point gives what fits
     if top is not None and old + more > top:
         raise CommandError("above the max: %d + %d > %d" % (old, more, top), "transfer_over_max",
                            values=(old, more, top))
@@ -54,6 +56,8 @@ def pool_action(ch, pid="", action="", n=0, back=False):
     act = pa.find(pool, action)
     if act is None:
         raise CommandError("no action %r of %s" % (action, pool.name), "no_pool_action", values=(pool.name, action))
+    if act.rest and ch.in_combat:
+        raise CommandError("%s is for a rest" % (act.name or pool.name), "only_out_of_combat", values=(act.name or pool.name,))
     n = int(n) or pa.amount(ch, act)
     if n < 1:
         raise CommandError("nothing to move", "out_of_range", values=(n, 1, None), min=1, max=None, parameter="n")
@@ -79,5 +83,7 @@ def pool_action(ch, pid="", action="", n=0, back=False):
             value = have + n if pv.counter(pool) else max(have, min(top, have + n))
             info.update(gets=pool.name, gained=value - have)
         new = _change(ch, pa.POOL + pid, value)
+        if act.empties and any(p.pid == act.empties for p in new.pools):
+            new = _change(new, pa.POOL + act.empties, 0)
     info["cost_actions"] = act.cost_actions
     return commit(new, "pool_action", "%s: %s" % (pool.name, info), info)

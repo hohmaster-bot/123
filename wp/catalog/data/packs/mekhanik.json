@@ -1,0 +1,26 @@
+{
+ "kind": "packs",
+ "format": 1,
+ "title": "mekhanik",
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "note": "Package 89B: the class Механик, module godbound (owner: the class carries the module)."
+ },
+ "source": {
+  "id": "godbound",
+  "name": "Godbound",
+  "name_i18n": {
+   "en": "Godbound"
+  }
+ },
+ "entries": [
+  {"id": "mekhanik_1", "name": "Механик, уровень 1 (база)", "name_en": "Mekhanik level 1 (base)", "pack_kind": "class_level", "entries": ["classes:mekhanik", "class_abilities:mekh_fuel", "class_abilities:mekh_exo"], "module": "godbound"},
+  {"id": "mekhanik_prof_1", "name": "Профессионализм Механик 1", "name_en": "Professionalism Mekhanik 1", "pack_kind": "class_prof", "class": "mekhanik", "number": 1, "entries": ["class_abilities:mekh_factory", "class_abilities:mekh_storage"], "reminder": "Профессионализм 1: «Вы получаете 4 очка навыков, которые можете перераспределить между любыми навыками» Бонус ко всем продвинутым и специализированным ремёслам, «Фабрика» и «Хранилище топлива» растут сами.", "module": "godbound"},
+  {"id": "mekhanik_prof_2", "name": "Профессионализм Механик 2", "name_en": "Professionalism Mekhanik 2", "pack_kind": "class_prof", "class": "mekhanik", "number": 2, "entries": [], "reminder": "Профессионализм 2: «Вы получаете 4 очка навыков, которые можете перераспределить между любыми навыками» Бонус ко всем продвинутым и специализированным ремёслам, «Фабрика» и «Хранилище топлива» растут сами.", "module": "godbound"},
+  {"id": "mekhanik_prof_3", "name": "Профессионализм Механик 3", "name_en": "Professionalism Mekhanik 3", "pack_kind": "class_prof", "class": "mekhanik", "number": 3, "entries": [], "reminder": "Профессионализм 3: «Вы получаете 4 очка навыков, которые можете перераспределить между любыми навыками» Бонус ко всем продвинутым и специализированным ремёслам, «Фабрика» и «Хранилище топлива» растут сами.", "module": "godbound"},
+  {"id": "mekhanik_prof_4", "name": "Профессионализм Механик 4", "name_en": "Professionalism Mekhanik 4", "pack_kind": "class_prof", "class": "mekhanik", "number": 4, "entries": [], "reminder": "Профессионализм 4: «Вы получаете 4 очка навыков, которые можете перераспределить между любыми навыками» Бонус ко всем продвинутым и специализированным ремёслам, «Фабрика» и «Хранилище топлива» растут сами.", "module": "godbound"},
+  {"id": "mekhanik_prof_5", "name": "Профессионализм Механик 5", "name_en": "Professionalism Mekhanik 5", "pack_kind": "class_prof", "class": "mekhanik", "number": 5, "entries": [], "reminder": "Профессионализм 5: «Вы получаете 4 очка навыков, которые можете перераспределить между любыми навыками» Бонус ко всем продвинутым и специализированным ремёслам, «Фабрика» и «Хранилище топлива» растут сами.", "module": "godbound"},
+  {"id": "mekhanik_prof_6", "name": "Профессионализм Механик 6", "name_en": "Professionalism Mekhanik 6", "pack_kind": "class_prof", "class": "mekhanik", "number": 6, "entries": [], "reminder": "Профессионализм 6: «Вы получаете 4 очка навыков, которые можете перераспределить между любыми навыками» Бонус ко всем продвинутым и специализированным ремёслам, «Фабрика» и «Хранилище топлива» растут сами.", "module": "godbound"}
+ ]
+}

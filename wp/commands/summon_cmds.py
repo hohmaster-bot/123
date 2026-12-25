@@ -26,6 +26,8 @@ from wp.model import summons as sm
 EDITOR_ONLY = ("remove_creature",)
 NUMBER_FIELDS = ("hp_max", "ac", "touch", "flat_footed", "cmd", "cmb", "bab", "balance")
 STATE_FIELDS = ("cid", "id", "hp_current", "active", "rounds_left", "template", "link")
+ASKED = "@asked"
+GIVEN = "own:"                         # package 89B: a thing of the owner in the hands of a creature keeps its id after this
 ENTRY_FIELD = {"abilities": "feats"}       # the word of a template -> the field of the card
 
 
@@ -66,21 +68,49 @@ def _full(ch, cr):
     return replace(cr, hp_current=sm.hp_max(ch, cr), balance_current=sm.balance_max(ch, cr), rounds_left=cr.rounds, active=True)
 
 
-def of_ability(ch, feat, key):
+def of_ability(ch, feat, key, label="", asked=None, thing=""):
     """The card an ability describes comes (package 89A A7): it keeps the link and follows the ability. A reference card
     that is there already gets one more piece (A5)."""
     src = next((c for c in feat.creatures if c.cid == key), None)
     if src is None:
         raise CommandError("no creature %r" % (key,), "not_found", values=("creatures", key))
     link = "%s/%s" % (feat.fid, key)
-    same = next((c for c in ch.creatures if c.link == link), None)
+    same = next((c for c in ch.creatures if c.link == link and (not label or c.notes == label)), None)
+    if same is not None and label and not src.apart:           # package 89B: two of one kind never guard the same one
+        raise CommandError("%s is there already" % label, "creature_same_target", values=(src.name, label))
+    if src.apart:
+        same = None
+    if same is not None and src.keeps:         # package 89B: it stays itself: its HP, its things; destroyed = after a long rest
+        if sm.down(ch, same):
+            raise CommandError("%s is destroyed" % same.name, "creature_destroyed", values=(same.name,))
+        same = replace(same, active=True, lasted=0, rounds_left=same.rounds)
+        return _put(ch, same), same
+    if same is not None and src.single:
+        return _put(ch, _full(ch, same)), same
     if same is not None and same.card == stt.REFERENCE:
         return _put(ch, replace(same, count=same.count + 1)), same
     if same is not None and src.tier == stt.COMPANION:             # a companion is one: it is back, not a second one
         return _put(ch, _full(ch, same)), same
     n = ch.creature_counter + 1
-    cr = _full(ch, replace(src, cid="cr%d" % n, link=link))
-    return replace(ch, creatures=ch.creatures + (cr,), creature_counter=n), cr
+    cr = replace(src, cid="cr%d" % n, link=link, notes=label or src.notes)
+    if asked is not None:                      # package 89B: the number of the press stands in the card ("2d8" of a healer)
+        cr = replace(cr, changed=cr.changed + ("attacks",), attacks=tuple(
+            replace(a, damage=a.damage.replace(ASKED, str(int(asked)))) for a in cr.attacks))
+    ch = replace(ch, creatures=ch.creatures + (_full(ch, cr),), creature_counter=n)
+    if thing:
+        from wp.commands import creature_cmds
+        ch = creature_cmds.given(ch, cr.cid, thing)
+    return ch, sm.find(ch, cr.cid)
+
+
+def given_back(ch, cr):
+    """The things the owner gave to the creature lie with him again (package 89B)."""
+    mine = tuple(it for it in cr.inventory if it.iid.startswith(GIVEN))
+    return replace(ch, items=ch.items + tuple(own_again(it) for it in mine)) if mine else ch
+
+
+def own_again(it):
+    return replace(it, iid=it.iid[len(GIVEN):], equipped=False, in_hands=False, carried=True)
 
 
 def _find(ch, cid):
@@ -139,7 +169,7 @@ def edit_creature(ch, cid="", fields=None):
 
 @command
 def remove_creature(ch, cid=""):
-    _find(ch, cid)
+    ch = given_back(ch, _find(ch, cid))
     return commit(replace(ch, creatures=tuple(c for c in ch.creatures if c.cid != cid)), "remove_creature", cid)
 
 

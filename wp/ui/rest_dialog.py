@@ -8,9 +8,12 @@ circle. OK runs ONE command short_rest(spends=...) (journal, undo); the core pri
 the window shows the refusal. Nothing to restore and nothing changed: the status bar says so (not silent).
 Non-blocking like wp/ui/dialogs.py: in tests (window.quiet) it is built, not shown.
 """
-from PySide6.QtWidgets import QLabel, QSpinBox
+from PySide6.QtWidgets import QLabel, QPushButton, QSpinBox
 
 from wp.app.ability_hits import ABILITIES
+from wp.app import pool_texts as pt
+from wp.i18n import numbers as num
+from wp.ui import account_block as ab
 from wp.ui.dialogs import _Base
 
 COUNT_MAX = 20                         # the spin box upper end of one option (UI, not a rule)
@@ -58,11 +61,36 @@ class ShortRestDialog(_Base):
             box.setRange(0, COUNT_MAX if opt in REPEATABLE else 1)
             self.counts[opt] = box
             self.form.addRow(label, box)
+        self.pools = {}
+        for pid, name, row, act, back in rest_actions(win.session):      # package 89B: "1 BP = a third of the fuel"
+            lab = QLabel()
+            b = QPushButton(pt.label(tr, act, back))
+            b.setObjectName("small")
+            b.setToolTip(pt.action_line(tr, act, back))
+            self.pools["%s/%s" % (pid, act["id"])] = (b, lab)
+            b.clicked.connect(lambda _=False, p=pid, x=act, k=back: self.press(p, x, k))
+            self.form.addRow(lab, b)
+        self.tell_pools()
         hint = QLabel(tr("rest_dialog.hint"))
         hint.setObjectName("muted")
         hint.setWordWrap(True)
         self.form.addRow(hint)
         self.setup_size(win, "amount")
+
+    def press(self, pid, act, back):
+        """At once, a command of its own: the free points of balance are spent before the options are counted."""
+        dlg = ab.press_action(self, pid, act, back)
+        if hasattr(dlg, "finished"):           # it asks how many first
+            dlg.finished.connect(lambda _=0: self.tell_pools())
+        self.tell_pools()
+
+    def run(self, command, **params):
+        from wp.ui.roll_copy import _run
+        return _run(self.win)(command, **params)
+
+    def tell_pools(self):
+        for pid, name, row, act, _back in rest_actions(self.win.session):
+            self.pools["%s/%s" % (pid, act["id"])][1].setText(self.tr_("rest_dialog.pool", name=name, value=num.of(row["current"], row["max"])))
 
     def _lock_stats(self, *_):
         """Package 63 (rest.md, Q446 changed): the ability damage option is once per rest: when one ability is
@@ -91,6 +119,13 @@ class ShortRestDialog(_Base):
         return tuple(out)
 
 
+def rest_actions(session):
+    """((pool id, name, row, action, back), ...) of the resources that are filled at a rest."""
+    view = session.view("resources")
+    return tuple((pid, name, row, act, back) for pid, name, row in view["pools"]
+                 for act, back in ab.directions(view["pool_info"][pid]["actions"]) if act.get("rest"))
+
+
 def notes(tr, view):
     """The rules of the player's own abilities at a rest (package 87B): a sentence each, nothing is counted."""
     return tuple(tr("rest_dialog.note", name=name, text=text) for name, text in view.get("notes", ()))
@@ -117,7 +152,7 @@ def open_short_rest(page):
     """The Rest tab button: the dialog when there is an option to buy, else the free gains at once."""
     s, win = page.session, page.block.win
     view = s.view("rest")
-    if not view["options"] or win is None:
+    if not view["options"] and not rest_actions(s) or win is None:
         n = len(s.character.log)
         r = page.run("short_rest")
         if win is not None and r is not None and r.ok and len(s.character.log) == n:

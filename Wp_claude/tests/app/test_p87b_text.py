@@ -17,7 +17,7 @@ S = Suite("test_p87b_text")
 KINDS = ("class_abilities", "race_abilities", "feats")
 SAYS = {"id", "class", "race", "name", "name_en", "module", "text", "desc", "level", "option", "group", "pick", "cost",
         "sample", "min_level", "excludes", "repeatable", "ability_id", "price", "needs", "text_only", "does", "is_stance",
-        "rest_note", "grants", "auto"}
+        "rest_note", "grants", "auto", "points", "limit", "brings"}
 
 
 def works(e):

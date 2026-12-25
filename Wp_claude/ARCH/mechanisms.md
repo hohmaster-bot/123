@@ -810,3 +810,20 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Rules: none (not a rule of the game).
 - Tests: core/test_p87e_crash; breaks/pkg87a2.py.
 - Limits: the file belongs to the first copy of the program; a shutdown of Windows is no crash.
+
+## Modes, options by points, devices (package 89B)
+- What: a mode of an ability paid in rounds; options taken by points; a weapon held by a device; a creature with things.
+- Data: class_abilities entries points / limit / repeatable / brings, actives toggle / add_status / status_pay_every, creatures
+  shares / gear / keeps / pay; wp/app/data/option_groups.json. A mode: an ability press with toggle + add_status; its effects stand on the options with the condition status_tag:<tag>; the
+  status pays charge_per_round every pay_every rounds (effects.pay_round; the start pays the first time, so the press has
+  no price of its own). summons.tick leaves the reminder "status_payment" one round before.
+- Views: wp/app/options_view.py (Qt-free), wp/ui/options_dialog.py (window and creation); the card: wp/app/creature_view.py.
+- Commands: change_options, factory_choice, creature_press, creature_give, creature_take, use_active, pool_action.
+- Numbers: constants.json class.rebuild_ov; everything else in the entries.
+- Rules: RULES/classes.md "Options by points", RULES/summons.md "A creature with things and a shared mode".
+- Tests: model/test_p89b_mekhanik.py, ui/test_p89b_ui.py; breaks/pkg89b.py.
+- Limits: too many points or copies are said, never refused; a price that cannot be paid refuses the press.
+- A device = a natural attack with with_item (a weapon of the character held by something else): to_hit, cost_balance, per_round.
+- A creature with things / a shared mode: wp/model/creature_gear.py.
+- A pool action: gives (one point gives a formula), rest (out of combat, stands in the short rest window), empties (another pool).
+- Sizes: core/derived.SIZES has huge; the target size_category; a dice step = special.step_die.

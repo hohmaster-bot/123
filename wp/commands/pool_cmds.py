@@ -19,7 +19,8 @@ SHORT_REST = "short_rest"
 LONG_REST = "long_rest"
 COMBAT_START = "combat_start"
 MANUAL = "manual"
-RESTORES = (SHORT_REST, LONG_REST, COMBAT_START, MANUAL)
+LONG_REST_DOWN = "long_rest_down"      # package 89B: a long rest takes one off ("gone for two long rests")
+RESTORES = (SHORT_REST, LONG_REST, COMBAT_START, MANUAL, LONG_REST_DOWN)
 _FIELDS = tuple(f.name for f in dataclasses.fields(ResourcePool) if f.name != "pid")
 
 
@@ -52,7 +53,10 @@ def _put(ch, p):
 
 
 def restore_by(ch, rule):
-    """Pools with this restore rule go back to max (called by short_rest, long_rest, start_combat)."""
+    """Pools with this restore rule go back to max (called by short_rest, long_rest, start_combat); a counter of long rests
+    loses one instead."""
+    if rule == LONG_REST_DOWN:
+        return replace(ch, pools=tuple(replace(p, current=max(0, p.current - 1)) if p.restore == rule else p for p in ch.pools))
     return replace(ch, pools=tuple(replace(p, current=max(p.current, pv.max_of(ch, p))) if p.restore == rule else p
                                    for p in ch.pools))   # an over-max value is not lowered ("Over max")
 

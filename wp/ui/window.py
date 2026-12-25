@@ -397,14 +397,14 @@ class MainWindow(QMainWindow):
         text, ok = QInputDialog.getText(self, title, label, text=default or "")
         return text if ok else "" if default is None else None
 
-    def ask_int(self, title, label, default=0, lo=0):
+    def ask_int(self, title, label, default=0, lo=0, hi=None):
         """Package 55: a number prompt (an enemy-side number: the vulnerabilities of the target); None when closed;
         tests set answer_int."""
         self.messages.append(label)
         if self.quiet:
             return getattr(self, "answer_int", default)
         from PySide6.QtWidgets import QInputDialog
-        n, ok = QInputDialog.getInt(self, title, label, int(default), int(lo), ASK_INT_MAX)   # pkg 58: lo < 0
+        n, ok = QInputDialog.getInt(self, title, label, int(default), int(lo), ASK_INT_MAX if hi is None else int(hi))   # pkg 58: lo < 0
         return n if ok else None
 
     def ask_typed(self, note):

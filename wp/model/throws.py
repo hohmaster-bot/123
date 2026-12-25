@@ -85,13 +85,14 @@ def damage(ch, flat, count):
     return sum(x[1] for x in lines), lines
 
 
-def of_active(ch, a, choice=""):
+def of_active(ch, a, choice="", asked=None):
     """((dice, flat, type), ...) of the damage of an ability now; () = it throws none."""
     from wp.model import class_view as cv
     t = a.throw
     if not t.get("count"):
         return ()
-    n = max(0, cv.formula_value(ch, t["count"]))
+    from wp.model import actives as ac
+    n = max(0, ac.formula_of(ch, t["count"], asked or 0))             # package 89B: "asked" = the number of the press
     dtype = str(t.get("type", ""))
     return (("%dd%d" % (n, int(t["die"])) if n else "", cv.formula_value(ch, t.get("flat", "0")),
              choice if dtype == CHOICE else dtype),)

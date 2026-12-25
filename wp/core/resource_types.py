@@ -31,6 +31,10 @@ class PoolAction:
     ratio: int = 1                     # transfer: points of the source for one point of the target
     both_ways: bool = False
     cost_actions: int = 0              # shown only
+    gives: Any = ""                    # transfer (package 89B): one point of the source gives this many (a formula), the
+                                       # last point as much as fits ("1 BP = a third of the maximum"); "" = by the ratio
+    rest: bool = False                 # only out of combat; it stands in the window of the short rest too
+    empties: str = ""                  # package 89B: the id of a pool this action empties
 
 
 @dataclass(frozen=True)
@@ -103,7 +107,7 @@ def actions_from_data(rows):
         out.append(PoolAction(str(d.get("id") or "action_%d" % (i + 1)), str(d.get("name", "")),
                               str(d.get("back_name", "")), kind, d.get("amount", 1), str(d.get("from", "")),
                               str(d.get("to", "")), ratio, bool(d.get("both_ways", False)),
-                              int(d.get("cost_actions", 0))))
+                              int(d.get("cost_actions", 0)), d.get("gives", ""), bool(d.get("rest", False)), str(d.get("empties", ""))))
     return tuple(out)
 
 

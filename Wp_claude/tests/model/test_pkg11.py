@@ -213,8 +213,8 @@ S.case("c-speed-overload", "gear.md: overload -10 ft (20 -> 10)", (True, 10))(
     lambda: (lambda c: (dv.overloaded(c), dv.speed(c)))(hero(items=(Item("rock", "rock", slot="back", weight_l=300),))))
 S.case("c-speed-no-morale", "combat.md: speed is not a roll: morale and pain do not change it", 20)(
     lambda: dv.speed(hero(in_combat=True, morale_scale=6)))
-S.case("c-set-size-refused", "combat.md: size is small / medium / large only", "refused: size must be one of small, medium, large")(
-    lambda: refused(hero(), "set_size", size="huge"))
+S.case("c-set-size-refused", "combat.md: size is small / medium / large / huge (package 89B) only", "refused: size must be one of small, medium, large, huge")(
+    lambda: refused(hero(), "set_size", size="colossal"))
 S.case("c-set-size", "set_size / set_base_speed commands", ("large", 30))(
     lambda: (lambda c: (c.size, c.base_speed))(run(hero(), ("set_size", {"size": "large"}), ("set_base_speed", {"feet": 30}))))
 

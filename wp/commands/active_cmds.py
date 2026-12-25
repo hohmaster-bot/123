@@ -51,6 +51,11 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
     new, info = ch, {}
     if a.at_cast:                              # package 87A2: ticked by the window, paid by the cast itself
         raise CommandError("%s goes with a cast" % a.name, "active_at_cast", values=(a.name,))
+    if a.toggle and ac.running(ch, a.add_status):       # package 89B: the button of a mode switches it off, free
+        name = ", ".join(s.name for s in ac.running(ch, a.add_status))
+        return commit(prc.off(ch, a.add_status), "use_active", "%s %s off" % (fid, aid), {"off": name})
+    if a.needs_cond and not prc.holds(ch, a.needs_cond):
+        raise CommandError("%s: %s is not so" % (a.name, a.needs_cond), prc.why_not(a.needs_cond), values=(a.name,))
     if a.needs_status and not ac.running(ch, a.needs_status):
         name = next((s.name for s in ch.statuses if s.sid == a.needs_status), a.needs_status)
         raise CommandError("%s is not on" % name, "status_not_active", values=(name,))
@@ -74,19 +79,7 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
         if int(ch.overload) < need:
             info["warnings"] = tuple(info.get("warnings", ())) + (OVERLOAD_LOW,)
             info["overload_needed"] = need
-    ref = ac.spend_ref(a)
-    if ref:
-        r = REGISTRY["spend_charge"](new, owner_kind="feat", owner_id=ref)
-        new, info["left"] = r.state, r.info.get("left")
-    pid, n = ac.spend_pool(a, new, fid)
-    if pid:
-        new = REGISTRY["spend_pool"](new, pid=pid, n=n).state
-    target, n = ac.spend_res(a)
-    if target:                                 # package 79b: mana, spirit, slots; refused when short, like a pool
-        have = changes.value(new, target)
-        if have is None or have < n:
-            raise CommandError("not enough %s: %s of %d" % (target, have, n), "not_enough_resource", values=(n, have or 0))
-        new = changes.apply(new, target, -n, a.name)
+    new = prc.price(new, a, fid, info)
     if a.drop_status:
         new = replace(new, statuses=tuple(ef.deactivate(s) if s.active and _dropped(s, a.drop_status) else s
                                           for s in new.statuses))
@@ -94,13 +87,19 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
         new = replace(new, overload=int(a.set_overload))
         info["overload"] = new.overload
     new = ac.drop_marks(new)
-    if a.add_status:
+    if a.to_cards:
+        new = prc.on_cards(new, a)
+    elif a.add_status:
         new = prc.put_on(new, a, choice, label or name, amount)
+        new = prc.mark_used(new, a.add_status) if a.toggle else new
     if a.ask_pool:
         new = prc.asked_pool(new, a, int(asked or 0), info)
     if a.summons:                              # package 89A A7: the card of the ability comes
         from wp.commands import summon_cmds
-        new, called = summon_cmds.of_ability(new, f, a.summons)
+        new, called = summon_cmds.of_ability(new, f, a.summons, label or name if a.choose == prc.NAME or a.choose.startswith(prc.THING) else "",
+                                            asked if a.ask else None, choice if a.choose.startswith(prc.THING) else "")
+    if a.mend:
+        new = prc.mend(new, a, choice)
         info["called"] = called.cid
     if choice:
         info["for"] = label or name
@@ -111,6 +110,7 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
     save = th.save_of(ch, a)
     if save is not None:
         info["dc"] = save[1]                   # package 87B: the save stands in the line of the log
-    new, info = pay_press(new, a.actions, info)
+    new, info = pay_press(new, prc.actions_of(ch, a, asked), info)
+    new, info = prc.react(new, a, info)
     new, info = th.after(new, a.throw.get("hit", ""), a.counts_attack, info)
     return commit(new, "use_active", "%s %s" % (fid, aid), info)

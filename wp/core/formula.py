@@ -1,13 +1,13 @@
 """Small SAFE expression evaluator (RULES/buffs.md "Formulas", package 14 C). No eval / exec.
 
 Grammar: numbers (whole or decimal), variables, + - * / with the usual precedence, unary minus,
-parentheses, functions min(a, b, ...), max(a, b, ...), floor(x).
+parentheses, functions min(a, b, ...), max(a, b, ...), floor(x), at(level, first, second, ...) = a table of the text.
   - + - * are exact (fractions);
   - / is INTEGER division rounding DOWN (towards minus infinity): 7 / 2 = 3, -7 / 2 = -4;
   - the final result is rounded DOWN to a whole number (floor): 2.5 -> 2, -2.5 -> -3.
 Variables (VARIABLES): level (also lvl), str_mod, dex_mod, con_mod, int_mod, wis_mod, cha_mod, bab; package 36
 (owner decision 12): the sheet numbers SHEET_VARIABLES (hp_max, mana_max, base_slots, pain, morale, balance_max,
-spirit_max, bp_max, comfort_max) and tagged_base_slots:<tag> (the base slots taken by the items with that tag lying at
+spirit_max, bp_max, comfort_max; package 89B: speed, in_combat 0 / 1) and tagged_base_slots:<tag> (the base slots taken by the items with that tag lying at
 the base). Package 45 (class abilities): overload (the current overload), professionalism (the purchases count) and
 pool:<id> (the CURRENT value of a character pool, e.g. pool:unstable). Package 54: max_circle (the max spell circle of
 the class progression, 0 without one; Q366) and armor_ac (the worn armor AC bonus; Q367). Package 83 C: style (the level
@@ -19,7 +19,7 @@ import math
 from fractions import Fraction
 
 SHEET_VARIABLES = ("hp_max", "mana_max", "base_slots", "pain", "morale", "balance_max", "spirit_max", "bp_max",
-                   "comfort_max")
+                   "comfort_max", "speed", "in_combat")
 VARIABLES = ("level", "lvl", "str_mod", "dex_mod", "con_mod", "int_mod", "wis_mod", "cha_mod", "bab", "stacks",
              "overload", "professionalism") + SHEET_VARIABLES + ("max_circle", "armor_ac",   # package 54 (Q366, Q367)
                                                                        "style", "spent")   # package 83 C
@@ -28,7 +28,8 @@ POOL = "pool"                          # "pool:unstable": the current of a chara
 TAKEN = "taken"                        # "taken:<ability id>": how many times the owner has it (package 89A)
 OWN = "own"                            # "own:str_mod": a score of the creature the card belongs to (package 89A)
 PREFIXED = (TAGGED, POOL, TAKEN, OWN)
-FUNCTIONS = ("min", "max", "floor")
+AT = "at"                              # at(level, 3, 5, 7): the value of a table of levels (package 89B); past the end = the last
+FUNCTIONS = ("min", "max", "floor", AT)
 MAX_LENGTH = 200
 
 
@@ -148,6 +149,10 @@ class _Parser:
                     if len(args) != 1:
                         raise FormulaError("floor takes one value")
                     return Fraction(math.floor(args[0]))
+                if val == AT:
+                    if len(args) < 2:
+                        raise FormulaError("at takes a level and the values of the levels")
+                    return args[min(max(1, math.floor(args[0])), len(args) - 1)]
                 return min(args) if val == "min" else max(args)
             if val not in VARIABLES and not any(val.startswith(p + ":") for p in PREFIXED):
                 raise FormulaError("unknown variable %r (allowed: %s)" % (val, ", ".join(

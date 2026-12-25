@@ -8,6 +8,7 @@ warnings(ch): the app WARNS and never blocks (the GM polices it). Tuples of ids 
 Package 46 (owner Q342 "rezh'"): an option is cut into single abilities (field option): a group counts OPTIONS, an option
 counts as taken when any of its abilities is taken.
 - ("group_over", group, taken, allowed): more options of a choice group than its pick hint allows at this level;
+- ("option_over", ability id, taken, allowed): package 89B: a repeatable option taken more often than its limit;
 - ("group_left", group, taken, allowed): fewer taken than allowed (a hint: N more may be picked);
 - ("below_level", ability id, min level, level): an option whose minimum level is above the character level;
 - ("needs", ability id, needed ability id): a prerequisite ability is not taken;
@@ -47,14 +48,24 @@ def allowed(ch, pick):
 
 def groups(ch):
     """{group: (taken, allowed)} of the class choice groups the character has options of (an option counts once;
-    a repeated copy <id>_<n> of an ability without an option counts as one more option)."""
+    a repeated copy <id>_<n> of an ability without an option counts as one more option; package 89B: an option takes its
+    points of the group, 1 unless the text gives it a price)."""
     out = {}
     for f in class_feats(ch):
         if f.group:
-            taken, pick = out.get(f.group, (set(), f.pick))
-            taken.add(f.option or f.fid)
+            taken, pick = out.get(f.group, ({}, f.pick))
+            taken[f.option or f.fid] = int(f.points)
             out[f.group] = (taken, pick or f.pick)
-    return {g: (len(n), allowed(ch, p)) for g, (n, p) in out.items()}
+    return {g: (sum(n.values()), allowed(ch, p)) for g, (n, p) in out.items()}
+
+
+def times(ch):
+    """{ability id: (how many copies are taken, how many the level allows)} of the abilities with a limit (package 89B)."""
+    out = {}
+    for f in class_feats(ch):
+        if f.limit:
+            out[base_id(f)] = (out.get(base_id(f), (0, 0))[0] + 1, _value(ch, f.limit))
+    return out
 
 
 def warnings(ch):
@@ -66,6 +77,7 @@ def warnings(ch):
             out.append(("group_over", g, taken, cap))
         elif taken < cap:
             out.append(("group_left", g, taken, cap))
+    out += [("option_over", fid, n, top) for fid, (n, top) in sorted(times(ch).items()) if n > top]
     have = {f.fid for f in ch.feats} | {base_id(f) for f in ch.feats}
     for f in class_feats(ch):
         if f.min_level and f.min_level > ch.level:

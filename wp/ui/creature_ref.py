@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QSpinBox, QVBoxLayout
 from wp.app import creature_view as cv
 from wp.ui import components as cp
 from wp.ui import creature_play as play
-from wp.ui.creature_card import flow
+from wp.ui.creature_card import EMPTY, FULL, flow
 
 
 class ReferenceCard(QFrame):
@@ -35,7 +35,15 @@ class ReferenceCard(QFrame):
             row.addWidget(self.hp)
             row.addWidget(QLabel("/ %d" % h["hp_max"]))
             lay.addWidget(box)
-        self.line = QLabel(cv.SEP.join(x for x in cv.ac_words(tr, block) + [cv.speed_words(tr, block)] if x))
+        if h["actions_max"]:                       # package 89B: a doll with two actions of its own
+            box, row = flow()
+            row.addWidget(QLabel(tr("creature.actions_word")))
+            for i in range(h["actions_max"]):
+                left = i if i < h["actions"] and i == h["actions"] - 1 else i + 1
+                row.addWidget(self._button("dot:%d" % i, FULL if i < h["actions"] else EMPTY,
+                                           lambda n=left: self.run("set_creature_actions", left=n), tr("creature.dot_tip")))
+            lay.addWidget(box)
+        self.line = QLabel(cv.SEP.join(x for x in cv.ac_words(tr, block) + [cv.speed_words(tr, block), cv.life_words(tr, h)] if x))
         self.line.setObjectName("muted")
         self.line.setWordWrap(True)
         lay.addWidget(self.line)
@@ -62,7 +70,12 @@ class ReferenceCard(QFrame):
                 if h["count"] > 1:
                     row.addWidget(self._button("damage_all:%d" % i, tr("creature.damage_all", n=h["count"]), lambda n=i: play.damage(
                         self.win, host.run, self.cid, n, h["count"]), tr("creature.damage_all_tip", n=h["count"])))
+            if not hit and block["attack"]["attacks"][i]["spends"]:
+                row.addWidget(self._button("worked:%d" % i, tr("creature.worked"), lambda n=i: play.worked(self.win, host.run, self.cid, n),
+                                           tr("creature.worked_tip")))
             lay.addWidget(box)
+        for iid, thing in h["things"]:             # package 89B: the weapon in its hands is the owner's
+            self._words(tr("creature.things") + ": " + thing, lay)
         for a in block["abilities"]:
             self._words("%s. %s" % (a["name"], a["text"]) if a["text"] else a["name"], lay)
 

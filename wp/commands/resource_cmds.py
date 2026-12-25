@@ -161,7 +161,7 @@ def _long_rest(ch, name="long_rest", before=None):
     new = mechanics_cmds.after_long_rest(new)           # Ranniag: the energy back to full (package 48, Q351)
     new = replace(new, balance_current=max(new.balance_current, dv.balance_max(new)))
     # a long rest includes a short one: "long_rest" and "short_rest" pools (package 14, Q88)
-    new = pools.restore_by(pools.restore_by(new, pools.LONG_REST), pools.SHORT_REST)
+    new = pools.restore_by(pools.restore_by(pools.restore_by(new, pools.LONG_REST_DOWN), pools.LONG_REST), pools.SHORT_REST)
     new = rst.guard(ch, rst.rest_hp(ch, new))           # rest HP switch, then restore blocks (package 14 F, G)
     new = us.recharge(new, us.LONG_REST, us.SHORT_REST)  # usage charges (package 14 B, Q96)
     # status charges follow their SOURCE; a status without a source is not refilled (Q108, package 16 G3)

@@ -85,9 +85,9 @@ def class_groups(session, cid):
     return tuple(out)
 
 
-def option_step(session, oid):
-    """The key of the choice that took this class option, or None."""
-    for s in session.draft["steps"]:
+def option_step(session, oid, last=False):
+    """The key of the choice that took this class option (last = the last one of several), or None."""
+    for s in reversed(session.draft["steps"]) if last else session.draft["steps"]:
         take = s["params"].get("take")
         if take and take[1] == oid and take[0] in ("packs", "class_abilities"):
             return s["key"]
@@ -101,6 +101,12 @@ def option_command(session, oid):
     return "catalog_add", ui_data.take_params(session, "class_abilities", oid)
 
 
+def list_word(x):
+    """The text key of a word of a list when it is an id the program knows (package 89B), else the word itself."""
+    from wp.app import strikes
+    return "stat." + x if x in ABILITIES else "damage_type." + x if x in strikes.damage_types() else x
+
+
 def ability_choices(session, head):
     """((feat id, title, kind, chosen value, ((value, text key or text), ...)), ...) of the race or class abilities
     that ask a choice ("race" / "class")."""
@@ -109,8 +115,8 @@ def ability_choices(session, head):
     for f in ch.feats:
         if f.choice_kind and f.source.startswith(head + ":"):
             values = ([(a, "stat." + a) for a in ABILITIES] if f.choice_kind == "stat"
-                      else [(x, x) for x in f.choice_options] if f.choice_kind == "list"
-                      else list(ach.options(session.character, f.choice_kind)) if f.choice_kind == "weapon"
+                      else [(x, list_word(x)) for x in f.choice_options] if f.choice_kind == "list"
+                      else list(ach.options(session.character, f.choice_kind)) if f.choice_kind in ("weapon", "held")
                       else [(s.name, s.name) for s in ch.skills])
             out.append((f.fid, f.title or f.fid, f.choice_kind, f.choice, tuple(values)))
     return tuple(out)
@@ -160,8 +166,14 @@ def class_open(session):
     if any(not value for _f, _t, _k, value, _v in ability_choices(session, "class")):
         return True
     cid = session.draft["class"].get("id", "")
-    return any(allowed is not None and sum(1 for o in options if o[4]) < allowed
-               for _g, allowed, options in class_groups(session, cid)) if cid else False
+    return any(allowed is not None and _taken(session, g, options) < allowed
+               for g, allowed, options in class_groups(session, cid)) if cid else False
+
+
+def _taken(session, group, options):
+    """How much of a choice group is taken: its options, or their points (package 89B)."""
+    from wp.app import options_view as ov
+    return ov.group(session, group)["taken"] if group in ov.GROUPS else sum(1 for o in options if o[4])
 
 
 # ------------------------------------------------------------------ hints and open things

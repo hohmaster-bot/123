@@ -291,6 +291,7 @@ class CreatureCard(QFrame):
             row.addWidget(self._button("save:" + key, "%s %s" % (name, n), lambda k=key: play.save(self.win, self.run, self.cid, k),
                                        tr("creature.throw_tip")))
         lay.addWidget(box)
+        self._note(lay, cv.held_words(tr, b), "row_label")
         for name, value in d["other"]:
             self._note(lay, "%s: %s" % (name, value) if name else value)
 
@@ -308,9 +309,19 @@ class CreatureCard(QFrame):
             if dmg:
                 row.addWidget(self._button("damage:%d" % i, tr("strike.damage", text=dmg),
                                            lambda n=i: play.damage(self.win, self.run, self.cid, n), tr("creature.throw_tip")))
+            if b["attack"]["attacks"][i]["spends"] and not hit:
+                row.addWidget(self._button("worked:%d" % i, tr("creature.worked"), lambda n=i: play.worked(self.win, self.run, self.cid, n),
+                                           tr("creature.worked_tip")))
             lay.addWidget(box)
             if not hit and not dmg:
                 self._note(lay, tip)
+        if b["head"]["presses"]:               # package 89B: the buttons of the owner's mode
+            self._note(lay, tr("creature.presses"))
+            box, row = flow()
+            for p in b["head"]["presses"]:
+                row.addWidget(self._button("press:%s/%s" % (p["fid"], p["aid"]), cv.press_words(p),
+                                           lambda x=p: play.press(self.win, self.run, self.cid, x), p["text"]))
+            lay.addWidget(box)
         if not b["attack"]["attacks"]:
             self._note(lay, tr("creature.no_attacks"))
         if b["attack"]["cmb"] is not None:
@@ -345,13 +356,28 @@ class CreatureCard(QFrame):
                 row.addWidget(self._button("give:" + a["id"], self.tr_("creature.charges_back"), lambda x=a: self.run(
                     "creature_charge", cid=self.cid, fid=x["id"], value=x["charges"][1])))
                 lay.addWidget(box)
+        if b["head"]["gear"] or b["head"]["things"]:
+            self._things(b, lay)
         if b["companion"] is not None:
-            things = ", ".join(name for _i, name, on in b["companion"]["inventory"] if on)
+            things = "" if b["head"]["gear"] else ", ".join(name for _i, name, on in b["companion"]["inventory"] if on)
             self._note(lay, self.tr_("creature.wears", things=things) if things else "")
             self._note(lay, b["companion"]["proficiency"])
         if not b["abilities"] and not self.small:
             self._note(lay, self.tr_("creature.no_abilities"))
         self._note(lay, b["notes"])
+
+    def _things(self, b, lay):
+        """What the owner gave it (package 89B): a press takes a thing back."""
+        box, row = flow()
+        lab = QLabel(self.tr_("creature.things"))
+        lab.setObjectName("row_label")
+        row.addWidget(lab)
+        for iid, name in b["head"]["things"]:
+            row.addWidget(self._button("take:" + iid, self.tr_("creature.take", name=name), lambda i=iid: self.run(
+                "creature_take", cid=self.cid, iid=i), self.tr_("creature.take_tip")))
+        if b["head"]["gear"]:
+            row.addWidget(self._button("give_thing", self.tr_("creature.give"), lambda: play.give(self.win, self.run, self.cid)))
+        lay.addWidget(box)
 
     # ------------------------------------------------------------ the buttons under it
     def _foot(self, b):

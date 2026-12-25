@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4631)
+## Лишние ключи (нигде не нужны) (4713)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -77,11 +77,19 @@
 - `account.up`
 - `actives.ask.damage_taken`
 - `actives.ask.fail_margin`
+- `actives.ask.mekh_distance`
+- `actives.ask.mekh_medic`
+- `actives.ask.mekh_overheat`
+- `actives.ask.mekh_rockets`
 - `actives.ask.spell_circle`
 - `actives.ask.vuln_bonus`
 - `actives.ask.vulnerabilities`
 - `actives.asked.damage_taken`
 - `actives.asked.fail_margin`
+- `actives.asked.mekh_distance`
+- `actives.asked.mekh_medic`
+- `actives.asked.mekh_overheat`
+- `actives.asked.mekh_rockets`
 - `actives.asked.spell_circle`
 - `actives.asked.vuln_bonus`
 - `actives.asked.vulnerabilities`
@@ -89,9 +97,14 @@
 - `actives.charges`
 - `actives.launch.damage_taken`
 - `actives.launch.fail_margin`
+- `actives.launch.mekh_distance`
+- `actives.launch.mekh_medic`
+- `actives.launch.mekh_overheat`
+- `actives.launch.mekh_rockets`
 - `actives.launch.spell_circle`
 - `actives.launch.vuln_bonus`
 - `actives.launch.vulnerabilities`
+- `actives.name_ask`
 - `actives.over`
 - `actives.took`
 - `actives.with_dc`
@@ -215,7 +228,9 @@
 - `cast_tick.on`
 - `cast_tick.title`
 - `cast_tick.with`
+- `catalog.field.brings`
 - `catalog.field.creatures`
+- `catalog.field.points`
 - `catalog_col.ac`
 - `catalog_col.category`
 - `catalog_col.circle`
@@ -434,6 +449,7 @@
 - `choice.kind.base`
 - `choice.kind.buff`
 - `choice.kind.debuff`
+- `choice.kind.held`
 - `choice.kind.melee`
 - `choice.kind.misc`
 - `choice.kind.ranged`
@@ -461,9 +477,11 @@
 - `choice.required_level.0`
 - `choice.restore.combat_start`
 - `choice.restore.long_rest`
+- `choice.restore.long_rest_down`
 - `choice.restore.manual`
 - `choice.restore.short_rest`
 - `choice.save.none`
+- `choice.size.huge`
 - `choice.size.large`
 - `choice.size.medium`
 - `choice.size.small`
@@ -525,6 +543,7 @@
 - `choice.where.class_tab`
 - `choice.where.reminder`
 - `choice.where.resources`
+- `choices.kind.held`
 - `choices.kind.list`
 - `choices.kind.skill`
 - `choices.kind.stat`
@@ -616,6 +635,7 @@
 - `combat.mission`
 - `combat.mission_hint`
 - `combat.out`
+- `combat.pay_soon`
 - `combat.quick`
 - `combat.rare_hint`
 - `combat.react.free`
@@ -839,6 +859,8 @@
 - `creation.free_from_race`
 - `creation.from_level`
 - `creation.group.koldun_approach`
+- `creation.group.mekh_exo`
+- `creation.group.mekh_inv`
 - `creation.group.otstupnik_secret`
 - `creation.group.volshebnik_bond_creature`
 - `creation.group.volshebnik_bond_item`
@@ -1179,6 +1201,9 @@
 - `creature.formula_tip`
 - `creature.gift`
 - `creature.gift_tip`
+- `creature.give`
+- `creature.give_none`
+- `creature.give_what`
 - `creature.gone`
 - `creature.group.abilities`
 - `creature.group.ac`
@@ -1192,6 +1217,10 @@
 - `creature.group.speeds`
 - `creature.group.stats`
 - `creature.heal`
+- `creature.held.dr`
+- `creature.held.move`
+- `creature.held.resist`
+- `creature.held.spell_resistance`
 - `creature.kind.melee`
 - `creature.kind.ranged`
 - `creature.less`
@@ -1210,6 +1239,7 @@
 - `creature.picture`
 - `creature.picture_tip`
 - `creature.pieces`
+- `creature.presses`
 - `creature.ref_hp_tip`
 - `creature.ref_name`
 - `creature.remove`
@@ -1237,15 +1267,20 @@
 - `creature.tab.attack`
 - `creature.tab.defence`
 - `creature.tab.skills`
+- `creature.take`
+- `creature.take_tip`
 - `creature.template`
 - `creature.template_saved`
 - `creature.template_tip`
+- `creature.things`
 - `creature.throw_tip`
 - `creature.touch`
 - `creature.touch_ac`
 - `creature.use`
 - `creature.wears`
 - `creature.whole_needed`
+- `creature.worked`
+- `creature.worked_tip`
 - `damage_type.acid`
 - `damage_type.bludgeoning`
 - `damage_type.cold`
@@ -1413,6 +1448,7 @@
 - `effect_target.cmd`
 - `effect_target.comfort_max`
 - `effect_target.comfort_rate_bonus`
+- `effect_target.craft_trained`
 - `effect_target.crit_mult`
 - `effect_target.crit_range`
 - `effect_target.damage`
@@ -1437,6 +1473,7 @@
 - `effect_target.mana_max`
 - `effect_target.maneuver`
 - `effect_target.maneuver_one`
+- `effect_target.masterwork_held`
 - `effect_target.max_dex`
 - `effect_target.morale_scale`
 - `effect_target.move`
@@ -1452,6 +1489,7 @@
 - `effect_target.percent`
 - `effect_target.pool_max`
 - `effect_target.pouch_capacity`
+- `effect_target.proficient`
 - `effect_target.reactions`
 - `effect_target.regeneration`
 - `effect_target.reminder`
@@ -1461,6 +1499,7 @@
 - `effect_target.shield_cells`
 - `effect_target.short_rest_bp`
 - `effect_target.short_rest_heal`
+- `effect_target.size_category`
 - `effect_target.skill`
 - `effect_target.slots`
 - `effect_target.speed`
@@ -2139,6 +2178,7 @@
 - `journal.cmd.change_counter`
 - `journal.cmd.change_item_charges`
 - `journal.cmd.change_lens`
+- `journal.cmd.change_options`
 - `journal.cmd.close_start_strip`
 - `journal.cmd.convert_attention`
 - `journal.cmd.copy_unarmed`
@@ -2153,9 +2193,12 @@
 - `journal.cmd.creature_drop_status`
 - `journal.cmd.creature_end_status`
 - `journal.cmd.creature_follow`
+- `journal.cmd.creature_give`
 - `journal.cmd.creature_heal`
+- `journal.cmd.creature_press`
 - `journal.cmd.creature_start_status`
 - `journal.cmd.creature_status_rounds`
+- `journal.cmd.creature_take`
 - `journal.cmd.creature_throw`
 - `journal.cmd.creature_toggle_active`
 - `journal.cmd.damage_item`
@@ -2188,6 +2231,7 @@
 - `journal.cmd.equip_item`
 - `journal.cmd.equip_to_slot`
 - `journal.cmd.exchange_comfort`
+- `journal.cmd.factory_choice`
 - `journal.cmd.fight_cancel`
 - `journal.cmd.fight_return`
 - `journal.cmd.fight_rollback`
@@ -3048,6 +3092,22 @@
 - `number.spirit_max`
 - `number.temp_hp`
 - `number.will`
+- `options.hint.mekh_exo`
+- `options.hint.mekh_inv`
+- `options.left`
+- `options.less`
+- `options.more`
+- `options.needs`
+- `options.open.mekh_exo`
+- `options.open.mekh_inv`
+- `options.over`
+- `options.points`
+- `options.price`
+- `options.rebuild`
+- `options.taken`
+- `options.taken_of`
+- `options.title.mekh_exo`
+- `options.title.mekh_inv`
 - `org.add`
 - `org.always`
 - `org.block`
@@ -3082,6 +3142,7 @@
 - `pool.from`
 - `pool.restore.combat_start`
 - `pool.restore.long_rest`
+- `pool.restore.long_rest_down`
 - `pool.restore.manual`
 - `pool.restore.short_rest`
 - `pool_action.both`
@@ -3105,12 +3166,23 @@
 - `pressure.title`
 - `prof.choose`
 - `prof.chosen`
+- `prof.factory`
+- `prof.factory.level`
+- `prof.factory.name`
+- `prof.factory.none`
+- `prof.factory.own`
+- `prof.factory.pick`
+- `prof.factory.unknown`
+- `prof.factory.which`
 - `prof.koldun.circle`
 - `prof.koldun.dc`
 - `prof.koldun.skills`
+- `prof.mekhanik.craft`
+- `prof.mekhanik.skills`
 - `prof.next`
 - `prof.next.spell`
 - `prof.next.tower`
+- `prof.ruined`
 - `prof.spell.high`
 - `prof.spell.max`
 - `prof.title`
@@ -3315,6 +3387,8 @@
 - `reason.pick_specialist_first`
 - `reason.pick_unknown`
 - `reason.pick_wrong_tier`
+- `reason.press_needs_no_armor`
+- `reason.press_not_now`
 - `reason.professionalism_limit`
 - `reason.replace_const_only`
 - `reason.scope_not_allowed`
@@ -3393,6 +3467,7 @@
 - `rest_dialog.note`
 - `rest_dialog.nothing`
 - `rest_dialog.option`
+- `rest_dialog.pool`
 - `rest_dialog.stat`
 - `rest_dialog.taken`
 - `roll.attack`
@@ -3863,6 +3938,8 @@
 - `state.pain_tip`
 - `state.round`
 - `status.aftermath_note`
+- `status.next_pay`
+- `status.taken_options`
 - `status_add.actions`
 - `status_add.after`
 - `status_add.after_ask`
@@ -4582,6 +4659,7 @@
 - `trigger.action.reduce_injury_points`
 - `trigger.action.run_command`
 - `trigger.command.gain_fight_comfort`
+- `trigger.creature_turn`
 - `trigger.delete`
 - `trigger.fight_comfort`
 - `trigger.handled`
@@ -4592,6 +4670,8 @@
 - `warning.block_outside_window`
 - `warning.block_under_minimum`
 - `warning.choice_needed`
+- `warning.device_again`
+- `warning.device_balance`
 - `warning.excludes`
 - `warning.group_left`
 - `warning.group_over`
@@ -4601,9 +4681,11 @@
 - `warning.morale_clamped`
 - `warning.needs`
 - `warning.negative_state_default`
+- `warning.option_over`
 - `warning.prof_number`
 - `warning.prof_over_level`
 - `warning.prof_spell_none_left`
+- `warning.reactions_short`
 - `warning.rules_change`
 - `warning.set_missing`
 - `warning.special_feat`

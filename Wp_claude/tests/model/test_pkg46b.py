@@ -92,8 +92,8 @@ def _range():
 
 # owner P3: "level range from-to (e.g. 1-3, from class_level / min_level)": the values found 0 1 2 4 6; 1-3 -> 125,
 # 4-6 -> 5, from 6 -> 4, Koldun 1-1 -> 25; no range -> all 134
-S.case("level-range", "class abilities level range: values 0 1 2 4 6; 1-3 125; 4-6 5; from 6 4; Koldun 1-1 25; all 134",
-       (("0", "1", "2", "4", "6"), 125, 5, 4, 25, 134))(_range)
+S.case("level-range", "class abilities level range: values 0 1 2 4 6; 1-3 125; 4-6 5; from 6 4; Koldun 1-1 25; all 134; package 89B: the Mekhanik + 111 (99 of level 1-3)",
+       (("0", "1", "2", "4", "6"), 224, 5, 4, 25, 245))(_range)
 
 
 def _modules():
@@ -103,8 +103,8 @@ def _modules():
 
 # owner P4: the module list Classic, Godbound, Ranniag (data); the race entries filled from their files (27, 109);
 # All + Ranniag 119; the 6 classes have no module: All modules 6, Godbound 0 (an entry without a module is not found)
-S.case("modules", "module list; race abilities Godbound 27, Ranniag 109; All + Ranniag 227 (package 85: + 103); classes 6, + Godbound 0",
-       (("classic", "psionics", "godbound", "ranniag"), 27, 109, 227, 6, 0, 0))(_modules)
+S.case("modules", "module list; race abilities Godbound 27, Ranniag 109; All + Ranniag 227 (package 85: + 103); classes 6 + the Mekhanik of Godbound (package 89B) = 7, 1",
+       (("classic", "psionics", "godbound", "ranniag"), 27, 109, 227, 7, 1, 0))(_modules)
 
 
 def _packs():
@@ -114,8 +114,8 @@ def _packs():
 
 # owner P4: packs have the module field: the 12 race packs carry theirs (9 Ranniag, 3 Godbound); the 42 class packs
 # have none (hidden by a module choice); all 54 (package 49: 12 professionalism packs, the old option pack gone)
-S.case("packs-module", "the Ready packs tab: module filter; 54 packs; Ranniag 9, Godbound 3, Classic 0",
-       ({"module": ("classic", "psionics", "godbound", "ranniag")}, 54, 9, 3, 0))(_packs)
+S.case("packs-module", "the Ready packs tab: module filter; 54 packs + 7 of the Mekhanik (package 89B); Ranniag 9, Godbound 3 + 7, Classic 0",
+       ({"module": ("classic", "psionics", "godbound", "ranniag")}, 61, 9, 10, 0))(_packs)
 
 
 def _user():

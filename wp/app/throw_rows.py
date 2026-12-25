@@ -34,7 +34,7 @@ def save_words(tr, save, dc=None):
     return words if dc is None else tr("throw.dc", save=words, dc=dc)
 
 
-def of_active(tr, ch, f, a, choice=""):
+def of_active(tr, ch, f, a, choice="", asked=None):
     """The row of a press of an ability; None = it throws nothing."""
     t = a.throw
     save = th.save_of(ch, a)
@@ -44,7 +44,7 @@ def of_active(tr, ch, f, a, choice=""):
     said = [str(t.get("note", "")).replace(OPTION, words), save_words(tr, t.get("save", ""), save[1] if save else None)]
     if t.get("range"):
         said.insert(0, tr("throw.range", n=t["range"]))
-    return _row(ch, f.title or f.fid, str(t.get("hit", "")), th.of_active(ch, a, choice), said,
+    return _row(ch, f.title or f.fid, str(t.get("hit", "")), th.of_active(ch, a, choice, asked), said,
                 counts=a.counts_attack)
 
 

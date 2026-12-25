@@ -48,7 +48,7 @@ def _effects(d):
     return tuple(convert.effect(e) for e in d.get("effects", ()))
 
 
-STATUS_FIELDS = ("per_tick_hp", "charge_source", "charge_per_round", "full_ticks", "source_ref", "temp_hp_stacks",
+STATUS_FIELDS = ("per_tick_hp", "charge_source", "charge_per_round", "pay_every", "standing", "full_ticks", "source_ref", "temp_hp_stacks",
                  "refresh_on_reuse", "per_tick_dice", "kind", "escape_dc", "aftermath", "aftermath_ask",   # pkg 56
                  "aftermath_rule", "aftermath_n",   # package 57
                  "keep_on_long_rest")               # package 63 (Q444 changed)
@@ -69,14 +69,15 @@ def _numbers(a):
                  for n in a.get("numbers", ()))
 
 
-PRESS_TEXT = ("choose", "status_amount", "needs_status", "free_while", "ends_status", "ask_pool")
+PRESS_TEXT = ("choose", "status_amount", "needs_status", "free_while", "ends_status", "ask_pool", "needs_cond",
+              "status_pay_every", "status_rounds", "ask_max", "actions_by", "to_cards")
 
 
 def _press(x):
     """Package 87A2: what one press does beyond the old active (class_types.ClassActive)."""
     out = {k: str(x[k]) for k in PRESS_TEXT if k in x}
     out.update({"counts_attack": bool(x["counts_attack"])} if x.get("counts_attack") is not None else {})
-    return dict(out, actions=int(x.get("actions", 0)), tells=bool(x.get("tells", False)), throw=dict(x.get("throw", {})),
+    return dict(out, actions=int(x.get("actions", 0)), reactions=int(x.get("reactions", 0)), toggle=bool(x.get("toggle", False)), tells=bool(x.get("tells", False)), throw=dict(x.get("throw", {})), mend=dict(x.get("mend", {})),
                 at_cast=dict(x.get("at_cast", {})), options=tuple((str(k), str(v)) for k, v in x.get("options", ())))
 
 
@@ -110,7 +111,8 @@ def ability_feat(rid, a, source=None):
                 rerolls=rr.from_data(a.get("rerolls")), type_tags=tuple(a.get("type_tags", ())),
                 group=str(a.get("group", "")), pick=str(a.get("pick", "")), min_level=int(a.get("min_level", 0)),
                 class_level=int(a.get("level", 0)), numbers=_numbers(a), excludes=tuple(a.get("excludes", ())),
-                option=str(a.get("option", "")), choice_kind=str(a.get("choice", "")),
+                option=str(a.get("option", "")), points=int(a.get("points", 1)), limit=str(a.get("limit", "")),
+                choice_kind=str(a.get("choice", "")),
                 choice_tier=str(a.get("choice_tier", "")), actives=_actives(a),
                 natural_attacks=na.from_data(a.get("natural_attacks")),
                 creatures=_creatures(a),

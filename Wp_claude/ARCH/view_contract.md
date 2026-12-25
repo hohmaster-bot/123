@@ -2,7 +2,7 @@
 
 The UI talks only to `wp.app.session.Session` (D25): `session.view(panel id, **params)` gives the data of a panel, `session.dispatch(command, **params)` changes the character and returns the topics (panel ids) to refresh. Fields below are read from a sample character (tests/perf/heavy.py).
 
-Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `apply_status`, `arm`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `cast_spell`, `catalog_add`, `catalog_buy`, `change_item_charges`, `close_start_strip`, `copy_unarmed`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_org`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `level_up`, `long_rest`, `long_rest_end_combat`, `mark_created`, `mark_start`, `move_hand_item`, `move_item`, `org_press`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_org`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_item_charges`, `set_item_org`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_combat`, `swap_slots`, `take_hands`, `take_hit`, `take_org`, `tick`, `tick_org_line`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
+Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `apply_status`, `arm`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `cast_spell`, `catalog_add`, `catalog_buy`, `change_item_charges`, `change_options`, `close_start_strip`, `copy_unarmed`, `creature_give`, `creature_press`, `creature_take`, `deactivate_item`, `edit_ability`, `edit_entry`, `edit_org`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `factory_choice`, `level_up`, `long_rest`, `long_rest_end_combat`, `mark_created`, `mark_start`, `move_hand_item`, `move_item`, `org_press`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_org`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_item_charges`, `set_item_org`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_combat`, `swap_slots`, `take_hands`, `take_hit`, `take_org`, `tick`, `tick_org_line`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
 
 ## attacks
 
@@ -174,7 +174,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `creature_follow(cid='', name='')` reasons: creature_no_link
   - `creature_start_status(cid='', sid='')`
   - `creature_status_rounds(cid='', sid='', rounds=0)`
-  - `creature_throw(cid='', what='', name='')`
+  - `creature_throw(cid='', what='', name='', attack=None)`
   - `damage_to_balance(amount=0)`
   - `follow_groups(entries=())`
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
@@ -536,7 +536,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `creature_heal(cid='', amount=0)`
   - `creature_start_status(cid='', sid='')`
   - `creature_status_rounds(cid='', sid='', rounds=0)`
-  - `creature_throw(cid='', what='', name='')`
+  - `creature_throw(cid='', what='', name='', attack=None)`
   - `creature_toggle_active(cid='', active=None)`
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`
@@ -825,7 +825,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - modes: classic, lite; described in the docs: yes
 - refreshes on its topic `resources` and on the commands that refresh every panel
 - returns: map
-- window: app/creation_rows.py, app/creation_session.py, app/status_list.py, ui/creation_pick.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/pool_rows.py, ui/resources_block.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
+- window: app/creation_rows.py, app/creation_session.py, app/status_list.py, ui/creation_pick.py, ui/creature_strip.py, ui/layout_facts.py, ui/lite_blocks.py, ui/pool_rows.py, ui/resources_block.py, ui/rest_dialog.py, ui/sheet_page.py, ui/state_line.py, ui/tab_pages.py, ui/work_tabs.py
 - `account`: map
   - `attention`: int
   - `training`: int
@@ -1242,7 +1242,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `creature_heal(cid='', amount=0)`
   - `creature_start_status(cid='', sid='')`
   - `creature_status_rounds(cid='', sid='', rounds=0)`
-  - `creature_throw(cid='', what='', name='')`
+  - `creature_throw(cid='', what='', name='', attack=None)`
   - `creature_toggle_active(cid='', active=None)`
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `damage_to_balance(amount=0)`

@@ -47,6 +47,9 @@ class CreatureAttack:
     crit_range: int = 0                # 19 = 19-20; 0 = the default of the rules
     crit_mult: int = 0                 # 0 = the default of the rules
     note: str = ""                     # words after the damage
+    spends: bool = False               # package 89B: one piece of the card is gone after this throw (a mine, an overload)
+    bursts: bool = False               # package 89B: a piece is gone with the DAMAGE of it (a drone that hits once)
+    when: str = ""                     # package 89B: a formula; the line is there only while it is above 0
 
 
 @dataclass(frozen=True)
@@ -59,6 +62,7 @@ class CreatureSkill:
 class CreatureLine:
     name: str = ""                     # "DR", "SR", "fire resistance", "poison" ...
     value: str = ""                    # text or a number, shown as written
+    when: str = ""                     # package 89B: a formula; the line is there only while it is above 0
 
 
 @dataclass(frozen=True)
@@ -107,7 +111,19 @@ class Creature:
     card: str = ""                     # "" = a creature, "reference" = a reference card (A5)
     count: int = 1                     # pieces of a reference card
     link: str = ""                     # "<ability id>/<key>": the card follows this ability (A7)
+    # package 89B (RULES/summons.md "A creature with things and a shared mode")
+    keeps: bool = False                # one creature: called again it is as it was; destroyed it is back after a long rest
+    single: bool = False               # one at a time: called again the old one is replaced
+    shares: str = ""                   # the tag of a mode of the owner: its effects always act on the creature
+    weight_off: str = ""               # what it weighs in the bag while it is off (a formula)
+    size: str = ""                     # "" = medium: the dice of the weapon it holds
+    bigger: str = ""                   # a formula: so many categories larger than that
+    gear_if: str = ""                  # a formula: above 0 = it may use the things of the owner
+    apart: bool = False                # called again a new card comes, never one more piece (each has its own weapon)
+    pay: Dict[str, str] = field(default_factory=dict)   # {"pool", "amount", "every"}: paid by itself after so many rounds
+    lasted: int = 0                    # the rounds since it was called
+    every_turn: bool = False           # a reminder at the start of every round of a combat
     changed: Tuple[str, ...] = ()      # the fields the player changed by hand over the ability
 
     def __post_init__(self):
-        freeze_fields(self, ("ac_cells", "saves", "speeds", "stats"))
+        freeze_fields(self, ("ac_cells", "saves", "speeds", "stats", "pay"))

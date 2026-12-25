@@ -1414,6 +1414,21 @@
    "statuses",
    "combat",
    "log"
+  ],
+  "change_options": [
+   "all"
+  ],
+  "factory_choice": [
+   "all"
+  ],
+  "creature_press": [
+   "all"
+  ],
+  "creature_give": [
+   "all"
+  ],
+  "creature_take": [
+   "all"
   ]
  }
 }

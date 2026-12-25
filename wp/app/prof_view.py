@@ -52,6 +52,34 @@ def active(ch, part):
     return None if a is None else (f.fid, a.aid, a.text)
 
 
+FACTORY = "factory"                    # the tag of the thing and the id of the bonus the factory made
+BLUEPRINTS = ("weapons", "armor_shields", "items")
+
+
+def factory_made(ch):
+    return next((x.name for x in ch.items if FACTORY in x.tags), next((f.title for f in ch.feats if f.fid == FACTORY), ""))
+
+
+def blueprints(session, most):
+    """((kind, entry, name, item level or None), ...) of the catalog things up to this item level."""
+    from wp.catalog import store as cs
+    out = []
+    for kind in BLUEPRINTS:
+        for e, _layer in cs.merged(session.catalog(kind)):
+            if BONUS_TAG not in (e.get("tags") or ()) and (e.get("ilvl") is None or int(e["ilvl"]) <= most):
+                out.append((kind, dict(e), str(e.get("name") or e["id"]), e.get("ilvl")))
+
+    def order(row):
+        _kind, _entry, title, ilvl = row
+        return ilvl is None, title.lower()
+    return tuple(sorted(out, key=order))
+
+
+def ruined(ch, pid):
+    """The long rests until the buildings are back."""
+    return next((int(p.current) for p in ch.pools if p.pid == pid), 0)
+
+
 def taken_spells(ch):
     return sum(1 for sp in ch.spells if sp.source == FROM_PROFESSIONALISM)
 

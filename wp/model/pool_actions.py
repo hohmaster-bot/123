@@ -39,8 +39,10 @@ def amount(ch, act):
     return max(0, fx.safe_value(act.amount, ch))
 
 
-def sides(act, back=False):
-    """One unit of a transfer = `ratio` points of the source for one point of the target."""
+def sides(act, back=False, ch=None):
+    """One unit of a transfer = `ratio` points of the source for one point of the target (or for `gives` points)."""
+    if not back and ch is not None and str(act.gives).strip():
+        return act.source, act.target, 1, max(1, fx.safe_value(act.gives, ch))
     if back:
         return act.target, act.source, 1, act.ratio
     return act.source, act.target, act.ratio, 1
@@ -51,12 +53,15 @@ def possible(ch, pool, act, back=False):
     if act.kind != rt.TRANSFER:
         cur, top, _name = read(ch, pool, rt.SELF)
         return cur if act.kind == rt.SPEND else None if top is None else max(0, top - cur)
-    gives, gets, per, plus = sides(act, back)
+    gives, gets, per, plus = sides(act, back, ch)
     a, b = read(ch, pool, gives), read(ch, pool, gets)
     if a is None or b is None:
         return 0
     n = max(0, a[0]) // per
-    return n if b[1] is None else min(n, max(0, b[1] - b[0]) // plus)
+    if b[1] is None:
+        return n
+    room = max(0, b[1] - b[0])
+    return min(n, -(-room // plus) if plus > 1 and not back and str(act.gives).strip() else room // plus)
 
 
 def rows(ch, pool):
@@ -66,7 +71,8 @@ def rows(ch, pool):
         _n, _m, gives = (sides_known and read(ch, pool, a.source)) or (0, 0, "")
         _n, _m, gets = (sides_known and read(ch, pool, a.target)) or (0, 0, "")
         out.append({"id": a.aid, "kind": a.kind, "name": a.name, "back_name": a.back_name, "amount": amount(ch, a),
-                    "both_ways": sides_known and a.both_ways, "ratio": a.ratio, "cost_actions": a.cost_actions,
+                    "both_ways": sides_known and a.both_ways, "ratio": a.ratio, "cost_actions": a.cost_actions, "rest": a.rest,
+                    "gives": sides(a, False, ch)[3] if sides_known and str(a.gives).strip() else 0,
                     "source": gives, "target": gets, "possible": possible(ch, pool, a),
                     "possible_back": possible(ch, pool, a, True) if a.both_ways else 0})
     return tuple(out)

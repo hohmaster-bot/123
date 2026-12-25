@@ -22,6 +22,7 @@ from wp.core import bonuses as bo
 from wp.core import effects as ef
 from wp.core import formula as fm
 from wp.core.triggers import TriggerNote
+from wp.model import creature_gear as cg
 from wp.model import creature_live as cl
 from wp.model import iterative as itv
 from wp.model import summon_types as stt
@@ -31,8 +32,12 @@ from wp.rules_data import rules as rd
 
 KIND = "summon_templates"
 ATTACK_MORE = {f.name: f.default for f in fields(CreatureAttack) if f.name in (
-    "dtype", "actions", "touch", "save", "dc", "crit_range", "crit_mult", "note")}     # package 89A
+    "dtype", "actions", "touch", "save", "dc", "crit_range", "crit_mult", "note", "spends", "bursts", "when")}     # package 89A
+OWNED = {f.name: f.default for f in fields(Creature) if f.name in (
+    "keeps", "single", "shares", "weight_off", "size", "bigger", "gear_if", "apart", "every_turn")}          # package 89B
 ENDED = "summon_ended"
+TURN = "creature_turn"
+PAY = "status_payment"
 SOURCE = "creature:"
 _ZONES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "ac_zones.json")
 with open(_ZONES, encoding="utf-8") as _f:
@@ -72,6 +77,7 @@ def bonuses(ch, cr, ctx=None):
     ctx = cl.Context(ch, cr) if ctx is None else ctx
     out = [e.as_bonus(f.title or f.fid, ctx) for f in cr.feats for e in f.effects]
     out += list(ef.bonuses_from(cr.statuses, ctx))
+    out += cg.bonuses(ch, cr, ctx) if cr.shares else []
     if cr.tier == stt.COMPANION:
         for it in cr.inventory:
             if it.equipped or it.in_hands:
@@ -91,6 +97,7 @@ def _max(ch, cr, text, target):
     ctx = cl.Context(ch, cr)
     more = [e.resolve(ctx) for f in cr.feats for e in f.effects if e.target == target]
     more += [e.resolve(ctx) for s in cr.statuses if ef.is_effective(s) for e in s.effects if e.target == target]
+    more += [e.resolve(ctx) for _n, e in cg.shared(ch, cr) if e.target == target]
     return max(0, (value(ctx, text) or 0) + sum(more))
 
 
@@ -113,9 +120,11 @@ def down(ch, cr):
 def actions_max(ch, cr):
     """Its own actions a round (package 89A A4); 0 = the owner spends his own."""
     cr = cl.live(ch, cr)
+    base = int(rd.const("actions.base", ch)) if cr.tier == stt.COMPANION else 0
     if cr.actions is not None:
-        return max(0, int(cr.actions))
-    return int(rd.const("actions.base", ch)) if cr.tier == stt.COMPANION else 0
+        base = max(0, int(cr.actions))
+    return base + sum(int(e.resolve()) for s in cr.statuses if ef.is_effective(s) for e in s.effects
+                      if e.target == "actions_max") if base else 0
 
 
 def actions_left(ch, cr):
@@ -137,15 +146,17 @@ def _ac(bs, cell=None, drop=()):
 
 def attack_rows(ch, cr, bs, ctx, bab):
     out = []
-    for a in cr.attacks:
-        n = value(ctx, a.bonus)
+    lines = [(a, None) for a in cr.attacks if there(ctx, a)] + [(a, n) for a, n in cg.weapon_rows(ch, cr, ctx, bab)]
+    for a, ready in lines:
+        n = value(ctx, a.bonus) if ready is None else ready
         if a.from_bab and bab is not None:
             n = (n or 0) + bab
         base, more = n, bo.total(bs, bo.ATTACK)
+        burst = a.bursts or a.spends and n is None and bool(a.damage)      # no roll to hit: the damage itself uses it up
         out.append({"name": a.name, "text": a.text, "kind": a.kind, "bonus": None if n is None else n + more,
                     "damage": cl.dice(ctx, a.damage), "base": base, "more": more if n is not None else 0,
                     "damage_more": bo.total(bs, bo.DAMAGE), "dtype": a.dtype, "actions": int(a.actions), "touch": a.touch,
-                    "save": a.save, "dc": value(ctx, a.dc), "note": a.note,
+                    "save": a.save, "dc": value(ctx, a.dc), "note": cl.dice(ctx, a.note), "spends": a.spends and not burst, "bursts": burst,
                     "crit_range": a.crit_range or rd.const("dice.d20_faces", ch),
                     "crit_mult": a.crit_mult or rd.const("attack.default_crit_mult", ch)})
     return tuple(out)
@@ -159,12 +170,12 @@ def numbers(ch, cr):
     cells = {c: (value(ctx, cr.ac_cells[c]) if c in cr.ac_cells else base) for c in CELLS}
     cells = {c: (None if v is None else v + _ac(bs, c)) for c, v in cells.items()}
     touch, flat = value(ctx, cr.touch), value(ctx, cr.flat_footed)
-    bab = value(ctx, cr.bab) if cr.tier == stt.COMPANION else None
+    bab = value(ctx, cr.bab)
     return {"ac_cells": cells, "touch": None if touch is None else touch + _ac(bs, drop=ac_core.TOUCH_DROP),
             "flat_footed": None if flat is None else flat + _ac(bs, drop=(bo.DODGE,)),
             "saves": {k: _plus(ctx, cr.saves.get(k, ""), bs, bo.SAVE, bo.SAVE_PREFIX + k) for k in stt.SAVES},
             "cmd": _plus(ctx, cr.cmd, bs, bo.CMD), "cmb": _plus(ctx, cr.cmb, bs, bo.CMB),
-            "speeds": {k: _plus(ctx, v, bs, bo.SPEED) for k, v in cr.speeds.items()},
+            "speeds": {k: _plus(ctx, v, bs, bo.SPEED) for k, v in cr.speeds.items() if value(ctx, v) or not str(v).strip()},
             "hp_max": hp_max(ch, cr), "bab": bab, "attacks": attack_rows(ch, cr, bs, ctx, bab),
             "skills": tuple((s.name, (value(ctx, s.bonus) or 0) + bo.total(bs, bo.SKILL, skill=s.name))
                             for s in cr.skills)}
@@ -180,16 +191,17 @@ def block(ch, cr):
             "down": down(ch, cr), "active": cr.active, "rounds": cr.rounds, "rounds_left": cr.rounds_left,
             "tier": cr.tier, "origin_kind": cr.origin_kind, "origin": cr.origin, "template": cr.template,
             "module": cr.module, "actions": actions_left(ch, cr), "actions_max": actions_max(ch, cr),
-            "attacks_made": cr.attacks_made, "penalty": penalty(ch, cr), "card": cr.card, "count": cr.count,
+            "attacks_made": cr.attacks_made, "penalty": penalty(ch, cr), "card": cr.card, "keeps": bool(cr.keeps), "count": cr.count,
             "balance": cr.balance_current, "balance_max": balance_max(ch, cr), "link": cr.link,
             "changed": cl.differs(ch, cr), "temp_hp": sum(s.temp_hp_left for s in cr.statuses if s.active),
             "stats": {k: v for k, v in ((a, value(ctx, cr.stats.get(a, ""))) for a in ABILITIES) if v is not None}}
     defence = {"ac_cells": n["ac_cells"], "touch": n["touch"], "flat_footed": n["flat_footed"], "saves": n["saves"],
-               "cmd": n["cmd"], "other": tuple((d.name, cl.dice(ctx, d.value)) for d in cr.defences)}
+               "cmd": n["cmd"], "other": tuple((d.name, cl.dice(ctx, d.value)) for d in cr.defences if there(ctx, d)),
+               "held": tuple(sorted(cg.held(ch, cr, ctx).items())) if cr.shares else ()}
     attack = {"cmb": n["cmb"], "bab": n["bab"], "attacks": n["attacks"],
               "melee": tuple(a for a in n["attacks"] if a["kind"] == stt.MELEE),
               "ranged": tuple(a for a in n["attacks"] if a["kind"] == stt.RANGED),
-              "other": tuple((o.name, cl.dice(ctx, o.value)) for o in cr.offences), "speeds": n["speeds"]}
+              "other": tuple((o.name, cl.dice(ctx, o.value)) for o in cr.offences if there(ctx, o)), "speeds": n["speeds"]}
     abilities = tuple({"id": f.fid, "name": f.title, "text": cl.dice(ctx, f.text),
                        "charges": None if f.usage is None else (f.usage.charges_current, f.usage.charges_max)}
                       for f in cr.feats)
@@ -200,6 +212,9 @@ def block(ch, cr):
     if cr.tier == stt.COMPANION:
         companion = {"inventory": tuple((it.iid, it.name, bool(it.equipped or it.in_hands)) for it in cr.inventory),
                      "gear": cr.gear, "proficiency": cr.proficiency}
+    head["things"] = tuple((it.iid, it.name) for it in cr.inventory)
+    head["gear"] = geared(ch, cr)
+    head["presses"] = tuple(cg.press_row(ch, cr, f, a, n) for f, a in cg.mode_buttons(ch, cr))
     return {"head": head, "defence": defence, "attack": attack, "skills": n["skills"], "abilities": abilities,
             "statuses": statuses, "companion": companion, "notes": cr.notes}
 
@@ -218,7 +233,22 @@ def view(ch):
 
 # ------------------------------------------------------------------ template <-> creature
 def _lines(rows):
-    return tuple(CreatureLine(str(r.get("name", "")), str(r.get("value", ""))) for r in rows or ())
+    return tuple(CreatureLine(str(r.get("name", "")), str(r.get("value", "")), str(r.get("when", ""))) for r in rows or ())
+
+
+def _line_data(rows):
+    return [dict({"name": r.name, "value": r.value}, **({"when": r.when} if r.when else {})) for r in rows]
+
+
+def there(ctx, x):
+    """Is this line of the card there now (package 89B: a talent brings it)?"""
+    return not x.when or (value(ctx, x.when) or 0) > 0
+
+
+def geared(ch, cr):
+    """May it use the things of the owner?"""
+    cr = cl.live(ch, cr)
+    return bool(cr.gear or cr.gear_if and (value(cl.Context(ch, cr), cr.gear_if) or 0) > 0)
 
 
 def _ability(i, a):
@@ -263,7 +293,9 @@ def from_entry(entry, cid=""):
         gear=bool(e.get("gear", False)), proficiency=str(e.get("proficiency", "")), notes=str(e.get("notes", "")),
         actions=None if e.get("actions") in (None, "") else int(e["actions"]), balance=str(e.get("balance", "")),
         stats={str(k): str(v) for k, v in dict(e.get("stats", {})).items() if str(v).strip()},
-        card=str(e.get("card", "")), link=str(e.get("link", "")))
+        card=str(e.get("card", "")), link=str(e.get("link", "")),
+        pay={str(k): str(v) for k, v in dict(e.get("pay", {})).items()},
+        **{k: type(d)(e[k]) for k, d in OWNED.items() if k in e})
 
 
 def _usage(u):
@@ -281,13 +313,14 @@ def entry_of(cr, name=""):
                         "from_bab": a.from_bab, **{k: getattr(a, k) for k, d in ATTACK_MORE.items() if getattr(a, k) != d}}
                        for a in cr.attacks],
            "skills": [{"name": s.name, "bonus": s.bonus} for s in cr.skills],
-           "defences": [{"name": d.name, "value": d.value} for d in cr.defences],
-           "offences": [{"name": d.name, "value": d.value} for d in cr.offences],
+           "defences": _line_data(cr.defences),
+           "offences": _line_data(cr.offences),
            "abilities": [dict({"id": f.fid, "name": f.title, "text": f.text,
                                "effects": [effect_form.to_data(x) for x in f.effects]},
                               **({"usage": _usage(f.usage)} if f.usage else {})) for f in cr.feats]}
     out.update({k: v for k, v in (("module", cr.module), ("balance", cr.balance), ("stats", dict(cr.stats)),
-                                  ("card", cr.card)) if v})
+                                  ("card", cr.card), ("pay", dict(cr.pay))) if v})
+    out.update({k: getattr(cr, k) for k, d in OWNED.items() if getattr(cr, k) != d})
     if cr.actions is not None:
         out["actions"] = cr.actions
     if cr.tier == stt.COMPANION:
@@ -303,6 +336,11 @@ def tick(ch):
     out, notes, counter, ended = [], list(ch.trigger_notes), ch.trigger_counter, []
     from wp.model import trigger_view as tv
     for c in ch.creatures:
+        if c.active and ch.in_combat and cl.live(ch, c).every_turn:        # package 89B: "at the start of his turn"
+            counter += 1
+            notes = [n for n in notes if (n.tid, n.source) != (TURN, SOURCE + c.cid) or n.handled]
+            notes.append(TriggerNote("%s%d" % (tv.NOTE_PREFIX, counter), SOURCE + c.cid, TURN, "zero_initiative",
+                                     "trigger.creature_turn", target="%s x%d" % (c.name, c.count)))
         if c.active and c.rounds and c.rounds_left > 0:
             left = c.rounds_left - 1
             if left <= 0:
@@ -314,7 +352,15 @@ def tick(ch):
             else:
                 c = replace(c, rounds_left=left)
         out.append(c)
-    if not ch.creatures:
+    for s in ch.statuses:                      # package 89B: a status paid in rounds says it one round before
+        if ch.in_combat and ef.is_effective(s) and s.pay_every and s.charge_per_round:
+            notes = [n for n in notes if (n.tid, n.source) != (PAY, "status:" + s.sid) or n.handled]
+            pool = next((p.name for p in ch.pools if p.pid == s.charge_source), "")
+            if ef.rounds_to_pay(s) == 1:
+                counter += 1
+                notes.append(TriggerNote("%s%d" % (tv.NOTE_PREFIX, counter), "status:" + s.sid, PAY, "zero_initiative",
+                                         "combat.pay_soon", target="%s: %s %d" % (s.name, pool, s.charge_per_round)))
+    if not ch.creatures and len(notes) == len(ch.trigger_notes) and counter == ch.trigger_counter:
         return ch, ()
     return replace(ch, creatures=tuple(out), trigger_notes=tuple(notes), trigger_counter=counter), tuple(ended)
 

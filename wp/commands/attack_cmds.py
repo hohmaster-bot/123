@@ -23,6 +23,8 @@ from wp.model import ids
 from wp.model import items as itm
 from wp.model import iterative as itv
 from wp.model import mastery as mst
+from wp.model import movement
+from wp.model import natural
 from wp.model import records as rec
 from wp.model.character import AttackRecord
 from wp.rules_data import rules as rd
@@ -213,6 +215,24 @@ def _one_or_two(ch, record, way):
     return twf.toggled(ch, record.rid, way == std.DOUBLE) if way in std.HANDS else ch
 
 
+def _device(ch, rid, times, balance):
+    """The attack of a device (package 89B, the extra arms): outside the row of attacks, so many times a round, its price in
+    balance; more often or short of balance = a warning, never a refusal."""
+    info = {"iterative": 0, "device": 1}
+    if ch.in_combat:
+        n = movement.uses(ch, rid)
+        if n >= times:
+            info["warnings"] = (("device_again", natural.name(ch, rid), times),)
+        ch = movement.used(ch, rid)
+        if balance:
+            have = ch.balance_current
+            info["balance"] = balance
+            if have < balance:
+                info["warnings"] = tuple(info.get("warnings", ())) + (("device_balance", balance, have),)
+            ch = replace(ch, balance_current=max(0, have - balance))
+    return commit(ch, "use_attack", "attack %s by a device" % rid, info)
+
+
 @command
 def use_attack(ch, rid="", way="", label="", sids=()):
     """way (package 83 E): "" / "aimed" / "aggressive"; the aggressive one puts its AC status, named label;
@@ -231,6 +251,9 @@ def use_attack(ch, rid="", way="", label="", sids=()):
     if not ok:
         raise CommandError("attack %s is not available: take %s in hand" % (rid, ", ".join(why["missing"]) or "?"),
                            "attack_not_available", values=(rid,), missing=tuple(why["missing"]))
+    times, balance = natural.limit_of(ch, rid) if natural.is_ref(rid) else (0, 0)
+    if times:
+        return _device(ch, rid, times, balance)
     pen = itv.penalty(ch, record)
     holds = ch.in_combat and counted.holds_series(ch, record.group)   # package 84: the series stands still
     step = 0 if holds else 1

@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QRadioButton, Q
 from wp.app import creation as cr
 from wp.app import creation_rows as rows
 from wp.app import creation_view as cv
+from wp.app import options_view as ov
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
@@ -14,6 +15,7 @@ from wp.ui import creation_abilities
 from wp.ui import creation_widgets as cw
 from wp.ui import creation_gift as gb
 from wp.ui.flow_layout import FlowLayout
+from wp.ui.options_dialog import OptionRows
 
 LIST_WIDTH = 210                       # px of the list at scale 1 (UI)
 CARD_WIDTH = 440                       # px: the card beside the list is not narrower at scale 1 (UI)
@@ -78,7 +80,7 @@ class PickPage(cw.Page):
             combo = QComboBox()
             combo.addItem(tr("creation.choose"), "")
             for v, key in values:
-                combo.addItem(tr(key) if kind == "stat" else key if kind in ("list", "weapon") else rows.skill_name(tr, v), v)
+                combo.addItem(tr(key) if kind in ("stat", "list") else key if kind in ("weapon", "held") else rows.skill_name(tr, v), v)
             combo.setCurrentIndex(max(0, combo.findData(value)))
             combo.setProperty(cw.FOCUS, "choice_" + fid)
             combo.activated.connect(lambda _=0, c=combo, f=fid: QTimer.singleShot(
@@ -324,8 +326,26 @@ class ClassPage(PickPage):
         lay.addWidget(cw.label(tr("creation.own_class_hint"), "muted"))
         self.numbers(lay, choice, ("bab", "fort", "ref", "will"))
 
+    def points(self, lay, cid, group):
+        """Options taken by points (package 89B): plus = a choice of the draft, minus takes the last one back."""
+        g = ov.group(self.session, group)
+        plan = ov.counts(self.session.character, group)
+        lay.addWidget(cw.label(self.tr("creation.group." + group), "title"))
+        self.option_rows = OptionRows(self.tr, g, plan, self.option_less, lambda x: self.option_more(cid, x))
+        lay.addWidget(self.option_rows)
+
+    def option_more(self, cid, oid):
+        command, params = cv.option_command(self.session, oid)
+        return self.run(command, of="class:" + cid, **params)
+
+    def option_less(self, oid):
+        key = cv.option_step(self.session, oid, last=True)
+        return None if key is None else self.session.remove(key)
+
     def group(self, lay, cid, group, allowed, options):
         tr = self.tr
+        if group in ov.GROUPS:
+            return self.points(lay, cid, group)
         taken = sum(1 for o in options if o[4])
         box, inner = cw.frame(tr("creation.group." + group) if tr("creation.group." + group) != "creation.group." + group
                               else group)

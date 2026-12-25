@@ -165,6 +165,7 @@ class Status:
     full_ticks: int = 0                # full duration in ticks (per charge); used when activated
     charge_source: str = "own"         # per-round payment from: "own" (its charges) or a pool id (package 13 C)
     charge_per_round: int = 0          # paid every tick while active; cannot pay -> the status ends
+    pay_every: int = 0                 # package 89B: paid only after every so many rounds (0 = every round)
     per_tick_restore: Dict[str, int] = field(default_factory=dict)   # {mana|spirit|balance|pool:<id>: n} per tick (pkg 14 F)
     cooldown_rounds: int = 0           # spend_charge starts this cooldown (package 14 B)
     cooldown_current: int = 0          # rounds left; the tick lowers it by 1
@@ -409,6 +410,11 @@ def expired_now(before, after):
 OWN = "own"
 
 
+def rounds_to_pay(status):
+    """The rounds before the next payment of a status paid in rounds (package 89B): 1 = at this zero initiative."""
+    return status.pay_every - status.rounds_lasted % status.pay_every
+
+
 def pay_round(status, pools):
     """Per-round payment of an ACTIVE status (buffs.md "Per-round cost", package 13 C), before its
     duration drops. Returns (status, pools). Cannot pay -> the status ends (inactive, entry stays)."""
@@ -417,6 +423,8 @@ def pay_round(status, pools):
         return status, pools
     if status.duration == TICKS and status.remaining <= 1:
         return status, pools       # it ends at this tick: no next round, nothing to pay (package 15, Q95)
+    if status.pay_every and rounds_to_pay(status) > 1:
+        return status, pools
     if status.charge_source == OWN:
         if status.charges is None or status.charges.current < n:
             return deactivate(status), pools

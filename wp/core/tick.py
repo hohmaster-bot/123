@@ -59,6 +59,7 @@ class TickReport:
     cap_hits: int = 0                  # flagged DoT hits that reached HP (balance cap homerule)
     acted: Tuple[int, ...] = ()        # indexes of the statuses that acted in this tick (package 14 F)
     rolls: Tuple[str, ...] = ()        # the damage dice rolled in this tick, one line each (package 44 P3)
+    paid: Tuple[Tuple[str, str, int], ...] = ()   # package 89B: (status, pool id, how much) of the payments in rounds
     heal_first: bool = False           # package 55: the heals went BEFORE the balance items (order B was better)
 
 
@@ -97,7 +98,13 @@ def zero_initiative(state, reductions=None):
     return new, TickReport(steps=tuple(steps), expired=expired, balance_gained=gained,
                            regen_blocked=blocked, dot_damage=dot, healed=healed, cap_hits=cap_hits, acted=acted,
                            rolls=tuple(dc.line(acting[i].sid or acting[i].name, r) for i, r in sorted(rolled.items())),
-                           heal_first=use_first)
+                           heal_first=use_first, paid=_paid(state.statuses, paid))
+
+
+def _paid(before, after):
+    """What was paid for a stretch of rounds: a status with pay_every that goes on after its payment."""
+    return tuple((s.name, s.charge_source, s.charge_per_round) for s, now in zip(before, after)
+                 if s.active and now.active and s.pay_every and s.charge_per_round and ef.rounds_to_pay(s) == 1)
 
 
 def heal_total(acting, state):

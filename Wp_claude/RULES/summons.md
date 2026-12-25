@@ -67,6 +67,19 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 - A creature as a gift of the GM: only in the creation of a character (owner, correction of 2026-12-25).
 - Tests: Wp_claude/tests/model/test_p89a_play.py, Wp_claude/tests/ui/test_p89a_ui.py.
 
+## A creature with things and a shared mode (package 89B)
+- SHARED MODE: a creature of an ability may name a mode of its owner (shares = the tag of the mode's status). While the
+  creature is on, the effects of that mode act on it, whether the owner has the mode on or not, without a price. A button
+  of the mode pressed by the creature takes the owner's price and the creature's actions.
+- THINGS: a card with gear takes weapons and armor of the owner; they leave his list and come back with "take back" or when
+  the card goes. A weapon hits with its BAB, Str or Dex and the enchantment, with the dice of its size.
+- KEEPS: a card that is not deleted when it is destroyed: 0 HP, off, whole again after the long rest. While it is off it may
+  weigh something in the owner's bag (weight_off).
+- PAYS: a card may cost a pool after every N rounds; what cannot be paid switches it off.
+- USED UP: a line that spends a piece: with a roll to hit the piece goes with the damage (a miss: "-1"), without one with the
+  throw itself, without dice by "It worked".
+- One and the same person has one drone of a kind; the name is asked.
+
 ## Examples (tests: Wp_claude/tests/model/test_pkg48b.py)
 - A card with HP 13: damage 20 -> -7 (red, kept); heal 5 -> -2; heal 100 -> 13.
 - Lifetime 3: tick -> 2, tick -> 1, tick -> inactive + reminder; the card stays.

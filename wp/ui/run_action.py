@@ -13,6 +13,7 @@ from wp.ui import roll_copy as rc
 from wp.ui import throw_ui
 
 NEWLINE = "\n"
+NAME = "name"                          # ClassActive.choose: a word the player types
 
 
 # ------------------------------------------------------------------ spells
@@ -82,6 +83,11 @@ def use_active(win, run, fid, aid, hover, name):
         on = tw.toggle(session, fid, aid)
         win.character_changed()
         return None, win.tr("cast_tick.on" if on else "cast_tick.off", name=a.name)
+    if a is not None and a.choose == NAME:     # package 89B: whom the drone guards
+        who = win.ask_text(a.name, win.tr("actives.name_ask"), "") if win is not None else ""
+        if not who:
+            return None, ""
+        params.update(label=who.strip())
     if a is not None and hover.get("choices"):
         choice = pick(win, a, hover["choices"])
         if choice is None:
@@ -89,11 +95,14 @@ def use_active(win, run, fid, aid, hover, name):
         params.update(choice=choice[0], label=choice[1])
     ask = hover.get("ask")
     if ask:
-        n = None if win is None else win.ask_int(name, ask_label(win.tr, hover), 0)
+        top = hover.get("ask_max")             # package 89B: a number that is paid starts with 1
+        n = None if win is None else win.ask_int(name, ask_label(win.tr, hover), 0 if top is None else 1, lo=0 if top is None else 1,
+                                                 hi=None if top is None else max(1, top))
         if n is None:
             return None, ""
         params["asked"] = n
-    moment = st.ability(win.tr, session.character, fid, aid, params.get("choice", "")) if a is not None else None
+    moment = st.ability(win.tr, session.character, fid, aid, params.get("choice", ""),
+                        asked=params.get("asked")) if a is not None and not hover.get("on") else None
     r = throw_ui.press(win, run, "use_active", params, moment)
     info = getattr(r, "info", None) or {}
     if r is not None and r.ok and a is not None and (a.ask_pool or a.tells):
@@ -107,14 +116,14 @@ def use_active(win, run, fid, aid, hover, name):
 def pick(win, a, choices):
     """(id, its word) of what the press is for: a weapon in the hands, an element ...; None = closed."""
     tr = win.tr
-    named = [(key, words if a.choose == "weapon" else tr("damage_type." + key) + (": " + words if words else ""))
+    named = [(key, words if a.choose != "list" else tr("damage_type." + key) + (": " + words if words else ""))
              for key, words in choices]
     if len(named) == 1:
         got = named[0][0]
     else:
         got = win.ask_choice("\n\n".join(x for x in (a.name, a.text) if x), tuple(named))
     word = next((w for k, w in named if k == got), None)
-    return None if word is None else (got, word if a.choose == "weapon" else tr("damage_type." + got))
+    return None if word is None else (got, word if a.choose != "list" else tr("damage_type." + got))
 
 
 def told(tr, f, a, info):

@@ -3,6 +3,10 @@
   "note": "Effect targets of sheet numbers added in packages 16 and 17. Older targets (ac, attack, damage, save, save:<id>, skill, skill:<id>, initiative, cmb, cmd, speed, crit_range, lucky, touch_armor, armor_slowdown_reduction, spell_penalty_mana, spell_failure_pct, twf_reduction, block_*) are in RULES/buffs.md. A target with ':' takes an id after it.",
   "targets": {
     "maneuver:": "one of the maneuvers everybody has (package 83 E): maneuver:trip ...; typed like cmb; a weapon limit of the effect counts only with that weapon",
+    "size_category": "the character counts as this many size categories larger (package 89B); the largest value counts",
+    "proficient": "the weapon counts as qualified: no penalty, no techniques (package 89B); a weapon limit counts; write 1",
+    "masterwork_held": "a held weapon hits at least as a masterwork one (package 89B); write 1",
+    "craft_trained": "added to every advanced or specialised craft (package 89B)",
     "no_dodge": "no dodge bonus counts (package 83); the value is not used, write 1",
     "cannot_be_flanked": "you cannot be flanked; the value is not used, write 1",
     "no_iterative": "attacks without the penalty of the round (package 83); the value is not used, write 1",

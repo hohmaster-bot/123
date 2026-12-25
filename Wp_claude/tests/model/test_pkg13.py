@@ -231,8 +231,8 @@ S.case("c-pool-commands", "resources.md: add_pool (current = max), spend 2, rest
         run(hero(), ("add_pool", {"name": "Ki", "max": 3, "restore": "short_rest"}))))
 S.case("c-spend-below-zero", "resources.md: spending below 0 is refused", "refused: not enough Ki: need 4, have 3")(
     lambda: refused(ki_char(), "spend_pool", pid="ki", n=4))
-S.case("c-bad-restore", "resources.md: restore must be one of the four rules",
-       "refused: restore must be one of short_rest, long_rest, combat_start, manual")(
+S.case("c-bad-restore", "resources.md: restore must be one of the five rules (package 89B: long_rest_down)",
+       "refused: restore must be one of short_rest, long_rest, combat_start, manual, long_rest_down")(
     lambda: refused(hero(), "add_pool", name="X", max=1, restore="dawn"))
 S.case("c-edit-remove", "resources.md: edit_pool sets max 5; remove_pool removes it", (5, ()))(
     lambda: (lambda c: (c.pools[0].max, run(c, ("remove_pool", {"pid": "ki"})).pools))(

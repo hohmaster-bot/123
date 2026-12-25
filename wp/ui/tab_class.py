@@ -9,10 +9,14 @@ use_active, with the charges and the live number on hover). Every change is a co
 form feats_own, the effect editor): journal, undo, saved with the character.
 """
 from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGridLayout, QLabel, QLineEdit,
-                               QSpinBox, QVBoxLayout)
+                               QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
 from wp.app import gear_data as cc
+from wp.app import options_view as ov
+from wp.ui import account_block as ab
 from wp.ui import gear_logic as gl
+from wp.ui.flow_layout import FlowLayout
+from wp.ui.options_dialog import open_options
 from wp.ui.own_ability_dialog import OwnAbilityDialog
 from wp.ui.pool_rows import PoolRows
 from wp.ui.prof_card import ProfCard
@@ -146,12 +150,35 @@ class ClassMagicDialog(QDialog):
         return p
 
 
+class OptionsCard(QWidget):
+    """A button per group of options taken by points: "Build the exoskeleton (5 of 5)" (package 89B)."""
+
+    def __init__(self, page):
+        super().__init__()
+        self.page, self.buttons = page, {}
+        self.box = FlowLayout(self)
+
+    def show_data(self, tr, s):
+        ab.clear(self.box)
+        self.buttons = {}
+        found = ov.ids(s) if s.character is not None else ()
+        self.setVisible(bool(found))
+        for gid in found:
+            g = ov.group(s, gid)
+            b = QPushButton(tr("options.open." + gid, taken=g["taken"], n=g["points"]))
+            b.setObjectName("small")
+            b.setToolTip(tr("options.hint." + gid))
+            b.clicked.connect(lambda _=False, x=gid: open_options(self.page.block.win, self.page.run, x))
+            self.buttons[gid] = b
+            self.box.addWidget(b)
+
+
 class ClassPage(Page):
     TAB = "class"
     COLS = ("name", "level", "source", "mode", "charges")
     ACTIONS = ("add_own", "own_edit", "effects", "class_magic", "own_class", "toggle", "status_edit")
     pools, dialog = None, None             # package 68: the PoolRows and its last dialog
-    card = None
+    card, options = None, None
 
     def show_data(self, tr, s):
         self.summary.setText("\n".join(class_lines(tr, s)))
@@ -178,6 +205,10 @@ class ClassPage(Page):
             self.card = ProfCard(self)
             self.layout().insertWidget(1, self.card)
         self.card.show_data(tr, s)
+        if self.options is None:                  # package 89B: the options taken by points
+            self.options = OptionsCard(self)
+            self.layout().insertWidget(1, self.options)
+        self.options.show_data(tr, s)
         self.buttons["add_own"].setEnabled(True)
         self.buttons["class_magic"].setEnabled(cc.class_magic(s) is not None)      # package 54
         self.buttons["own_class"].setEnabled(True)

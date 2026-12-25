@@ -46,6 +46,17 @@ def weapons(ch):
     return tuple((it.iid, it.name) for it in ch.items if itm.in_hand(it) and it.groups and not rec.is_shield(it))
 
 
+def things(ch, choose):
+    """The things a press may be for: "thing:weapon" = a weapon of the bag or the base, "thing:hard" = one whose hardness
+    is above 1 (package 89B)."""
+    from wp.model import items as itm
+    from wp.model import records as rec
+    if choose.endswith(":weapon"):
+        return tuple((it.iid, it.name) for it in ch.items if it.groups and not rec.is_shield(it) and not itm.worn(it)
+                     and (it.damage_medium or it.damage_small) and not itm.spent(it))
+    return tuple((it.iid, it.name) for it in ch.items if it.durability > 1)
+
+
 def chosen(ch, sid):
     """What the running status of an ability was put on for ("fire"), "" = nothing."""
     return next((t.split(":", 1)[1] for s in running(ch, sid) for t in s.tags if t.startswith("choice:")), "")
@@ -72,6 +83,8 @@ def spend_pool(a, ch=None, fid=""):
     if kind == "grant" and ch is not None:
         ref = "feat:%s:%s" % (fid, pid)
         pid = next((p.pid for p in ch.pools if p.source == ref), pid)
+    if n and not n.isdigit():                  # package 89B: a price that grows is a formula ("1 + taken:big_doll")
+        return pid, max(0, formula_of(ch, n, 0)) if ch is not None else 1
     return pid, int(n or 1)
 
 
@@ -119,8 +132,10 @@ def hover(ch, f, a):
     except CommandError as err:
         refused, values = err.reason, tuple(err.params.get("values", ()))
     return {"numbers": _numbers(ch, f, a), "charges": _charges(ch, f, a), "refused": refused, "values": values,
-            "save": th.save_of(ch, a), "ask": getattr(a, "ask", ""), "ask_number": asked_base(ch, a), "again": again(ch, a),
-            "choices": () if again(ch, a) else weapons(ch) if a.choose == "weapon" else a.options}
+            "save": th.save_of(ch, a), "ask": getattr(a, "ask", ""),
+            "ask_max": formula_of(ch, a.ask_max, 0) if a.ask_max else None, "on": bool(a.toggle and running(ch, a.add_status)), "ask_number": asked_base(ch, a), "again": again(ch, a),
+            "choices": () if again(ch, a) else weapons(ch) if a.choose == "weapon"
+            else things(ch, a.choose) if a.choose.startswith("thing") else a.options}
 
 
 ASKED = "asked"
@@ -153,4 +168,8 @@ def asked_base(ch, a):
 
 
 def rows(ch):
-    return tuple((f.fid, a.aid, a.name, a.text, hover(ch, f, a)) for f in ch.feats for a in getattr(f, "actives", ()))
+    """A repeated copy of an ability brings its button no second time (package 89B)."""
+    from wp.model import class_view as cv
+    have = {f.fid: f.actives for f in ch.feats}
+    return tuple((f.fid, a.aid, a.name, a.text, hover(ch, f, a)) for f in ch.feats
+                 if cv.base_id(f) == f.fid or have.get(cv.base_id(f)) != f.actives for a in getattr(f, "actives", ()))

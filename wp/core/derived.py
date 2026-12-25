@@ -66,8 +66,8 @@ def pain_from_hp(hp):
     return (-hp) // PAIN_HP_STEP
 
 
-# Size (combat.md "Size and speed", package 11 C): small / medium / large only.
-SIZES = ("small", "medium", "large")
+# Size (combat.md "Size and speed", package 11 C): small / medium / large, huge by an effect.
+SIZES = ("small", "medium", "large", "huge")   # huge: package 89B, the numbers of Pathfinder
 SIZE_MOD = rd.ref("size.attack_ac")  # attack and AC
 SIZE_CMB = rd.ref("size.cmb_cmd")  # CMB and CMD (opposite sign)
 BASE_SPEED_FT = rd.ref("speed.base_ft")
