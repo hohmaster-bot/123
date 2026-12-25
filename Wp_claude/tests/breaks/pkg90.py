@@ -35,7 +35,7 @@ ENTRIES = [
          suites=P, rule="a search with nothing found says so"),
     dict(id="p90-way-out", file="wp/ui/window.py", old='        box.setEscapeButton(out or box.addButton(self.tr("dialog.cancel"), QMessageBox.RejectRole))', new="        pass",
          suites=P, rule="a question can be closed"),
-    dict(id="p90-same-name", file="wp/ui/run_action.py", old=".count(words) > 1 else words)", new=".count(words) > 9 else words)",
+    dict(id="p90-same-name", file="wp/app/quick_more.py", old="names.count(name) > 1", new="names.count(name) > 9",
          suites=P, rule="two weapons of one name are told apart"),
     dict(id="p90-menu-grew", file="wp/ui/board.py", old='        if self.contentsRect().size() != getattr(self.win, "room", None):', new="        if False:",
          suites=P, rule="the board is measured again when the menu grows or a line stands at the bottom"),
