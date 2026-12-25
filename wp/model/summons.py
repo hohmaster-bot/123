@@ -17,11 +17,11 @@ import json
 import os
 from dataclasses import fields, replace
 
-from wp.core import ac as ac_core
 from wp.core import bonuses as bo
 from wp.core import effects as ef
 from wp.core import formula as fm
 from wp.core.triggers import TriggerNote
+from wp.model import creature_ac as cac
 from wp.model import creature_gear as cg
 from wp.model import creature_live as cl
 from wp.model import iterative as itv
@@ -34,10 +34,12 @@ KIND = "summon_templates"
 ATTACK_MORE = {f.name: f.default for f in fields(CreatureAttack) if f.name in (
     "dtype", "actions", "touch", "save", "dc", "crit_range", "crit_mult", "note", "spends", "bursts", "when")}     # package 89A
 OWNED = {f.name: f.default for f in fields(Creature) if f.name in (
-    "keeps", "single", "shares", "weight_off", "size", "bigger", "gear_if", "apart", "every_turn", "most")}          # package 89B
+    "keeps", "single", "shares", "weight_off", "size", "bigger", "gear_if", "apart", "every_turn", "most",
+    "loses_dex")}          # package 89B
 ENDED = "summon_ended"
 TURN = "creature_turn"
 PAY = "status_payment"
+HELD = "creature_rounds"
 SOURCE = "creature:"
 _ZONES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "ac_zones.json")
 with open(_ZONES, encoding="utf-8") as _f:
@@ -143,12 +145,6 @@ def penalty(ch, cr, group=None):
     return itv.factor(cr.attacks_made, ch) * min(0, int(ch.rules_settings.iterative_step))
 
 
-def _ac(bs, cell=None, drop=()):
-    """The AC bonuses of one cell: a bonus with its own cells counts only there."""
-    counted = [b for b in bs if b.btype not in drop and (not b.cells or cell is not None and str(cell) in b.cells)]
-    return bo.total(counted, bo.AC)
-
-
 def attack_rows(ch, cr, bs, ctx, bab):
     out = []
     lines = [(a, None) for a in cr.attacks if there(ctx, a)] + [(a, n) for a, n in cg.weapon_rows(ch, cr, ctx, bab)]
@@ -171,13 +167,8 @@ def numbers(ch, cr):
     cr = cl.live(ch, cr)
     ctx = cl.Context(ch, cr)
     bs = bonuses(ch, cr, ctx)
-    base = value(ctx, cr.ac)
-    cells = {c: (value(ctx, cr.ac_cells[c]) if c in cr.ac_cells else base) for c in CELLS}
-    cells = {c: (None if v is None else v + _ac(bs, c)) for c, v in cells.items()}
-    touch, flat = value(ctx, cr.touch), value(ctx, cr.flat_footed)
     bab = value(ctx, cr.bab)
-    return {"ac_cells": cells, "touch": None if touch is None else touch + _ac(bs, drop=ac_core.TOUCH_DROP),
-            "flat_footed": None if flat is None else flat + _ac(bs, drop=(bo.DODGE,)),
+    return {**cac.numbers(ch, cr, ctx, bs, value, CELLS),
             "saves": {k: _plus(ctx, cr.saves.get(k, ""), bs, bo.SAVE, bo.SAVE_PREFIX + k) for k in stt.SAVES},
             "cmd": _plus(ctx, cr.cmd, bs, bo.CMD), "cmb": _plus(ctx, cr.cmb, bs, bo.CMB),
             "speeds": {k: _plus(ctx, v, bs, bo.SPEED) for k, v in cr.speeds.items() if value(ctx, v) or not str(v).strip()},
@@ -200,8 +191,7 @@ def block(ch, cr):
             "balance": cr.balance_current, "balance_max": balance_max(ch, cr), "link": cr.link,
             "changed": cl.differs(ch, cr), "temp_hp": sum(s.temp_hp_left for s in cr.statuses if s.active),
             "stats": {k: v for k, v in ((a, value(ctx, cr.stats.get(a, ""))) for a in ABILITIES) if v is not None}}
-    defence = {"ac_cells": n["ac_cells"], "touch": n["touch"], "flat_footed": n["flat_footed"], "saves": n["saves"],
-               "cmd": n["cmd"], "other": tuple((d.name, cl.dice(ctx, d.value)) for d in cr.defences if there(ctx, d)),
+    defence = {**{k: n[k] for k in cac.KEYS}, "saves": n["saves"], "cmd": n["cmd"], "other": tuple((d.name, cl.dice(ctx, d.value)) for d in cr.defences if there(ctx, d)),
                "held": tuple(sorted(cg.held(ch, cr, ctx).items())) if cr.shares else ()}
     attack = {"cmb": n["cmb"], "bab": n["bab"], "attacks": n["attacks"],
               "melee": tuple(a for a in n["attacks"] if a["kind"] == stt.MELEE),
@@ -336,10 +326,19 @@ def entry_of(cr, name=""):
 
 
 # ------------------------------------------------------------------ zero initiative
+def _rounds_held(ch):
+    """Package 91: something the owner has keeps the rounds of his creatures from running out (effect target creature_rounds)."""
+    from wp.model import blocks as blk
+    from wp.model import derived_view as dv
+    rows = [e for _x, e in blk.active_effects(ch) if e.target == HELD] if ch.creatures else ()
+    return bool(rows) and any(e.applies(dv.context(ch)) for e in rows)
+
+
 def tick(ch):
     """Active creatures with rounds lose 1; at 0: inactive + a reminder (nothing deleted)."""
     out, notes, counter, ended = [], list(ch.trigger_notes), ch.trigger_counter, []
     from wp.model import trigger_view as tv
+    held = _rounds_held(ch)
     for c in ch.creatures:
         if c.active and ch.in_combat and cl.live(ch, c).every_turn:        # package 89B: "at the start of his turn"
             counter += 1
@@ -347,7 +346,7 @@ def tick(ch):
             notes.append(TriggerNote("%s%d" % (tv.NOTE_PREFIX, counter), SOURCE + c.cid, TURN, "zero_initiative",
                                      "trigger.creature_turn", target="%s x%d" % (c.name, c.count)))
         if c.active and c.rounds and c.rounds_left > 0:
-            left = c.rounds_left - 1
+            left = c.rounds_left - (0 if held else 1)
             if left <= 0:
                 counter += 1
                 notes.append(TriggerNote("%s%d" % (tv.NOTE_PREFIX, counter), SOURCE + c.cid, ENDED, "zero_initiative",

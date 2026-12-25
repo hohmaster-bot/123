@@ -19,6 +19,7 @@ import shutil
 from wp import version as app_version
 from wp.model.hand_sets import HandSet
 from wp.model.training_taken import TrainingTaken
+from wp.catalog import maker_words
 from wp.storage import entry_fill, file_replace, upgrades
 from wp.core.triggers import Trigger, TriggerNote
 from wp.core.damage import Pool
@@ -151,6 +152,8 @@ def loads(text):
     if not later and got != VERSION:
         raise StorageError("unsupported character file version %r; this app reads version %d" % (got, VERSION))
     newer = later or app_version.newer(app)
+    if app_version.key(app) < app_version.key(maker_words.SINCE):
+        data = maker_words.clean_tree(data)        # package 91: copies of the entries lose the words of their makers
     lost = [] if app or later else None            # a file made before the release loses silently what was dropped
     try:
         ch = _checked(data, lost)

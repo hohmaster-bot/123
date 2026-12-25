@@ -30,7 +30,7 @@ def one_shots(rows):
 
 def damage_parts(rows):
     """Package 73: the extra parts of the weapon damage ([{"dice_count": "1", "die_size": 6, "damage_type": "fire"}])."""
-    return tuple(SpellDamage(**{k: str(v) if k in ("dice_count", "flat") else v for k, v in dict(d).items()})
+    return tuple(SpellDamage(**{k: str(v) if k in ("dice_count", "flat", "times") else v for k, v in dict(d).items()})
                  for d in (rows or ()))
 
 
@@ -67,7 +67,7 @@ def _text_list(rows):
 
 DECODE = {"effects_off": lambda v: tuple(effect(d) for d in (v or ())),
           "effects_on": lambda v: tuple(effect(d) for d in (v or ())),
-          "on_use": one_shots, "damage_parts": damage_parts, "pools": rt.grants_from_data,
+          "on_use": one_shots, "damage_parts": damage_parts, "throws": damage_parts, "pools": rt.grants_from_data,
           "natural_attacks": na.from_data, "rerolls": rr.from_data, "triggers": _triggers,
           "qualification_abilities": _abilities, "usage": _usage}
 
@@ -102,7 +102,8 @@ def _row(rec, keep=()):
 
 
 ENCODE = {"effects_off": lambda v: [_row(e) for e in v], "effects_on": lambda v: [_row(e) for e in v],
-          "on_use": one_shot_rows, "damage_parts": lambda v: [_row(p) for p in v], "pools": rt.grants_to_data,
+          "on_use": one_shot_rows, "damage_parts": lambda v: [_row(p) for p in v],
+          "throws": lambda v: [_row(p) for p in v], "pools": rt.grants_to_data,
           "natural_attacks": na.to_data,
           "rerolls": lambda v: [{"id": r.rrid, "name": r.name, "charges": r.charges_max, "recharge": r.recharge}
                                 for r in v],

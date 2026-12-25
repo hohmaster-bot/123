@@ -94,6 +94,7 @@ class Item:
     consumable: bool = False           # its QUANTITY is used up; at 0 "spent" (grey, weight 0; items.expendable)
     on_use_status: str = ""            # status id activated when the consumable is used
     on_use: Tuple[OneShot, ...] = ()   # package 73: the one-time part of a use: any counter, up or down
+    throws: Tuple[SpellDamage, ...] = ()   # package 91: the dice its use throws at somebody ("1d6 cold"), copied by the press
     aftermath: str = ""                # package 56: a status id applied after the use (when on_use_status ends, or at once)
     aftermath_ask: bool = False        # package 56: False = applied automatically, True = a reminder with a button
     aftermath_rule: str = ""           # package 57: the duration rule of the aftermath (effects.AFTER_RULES)
@@ -127,8 +128,7 @@ class Item:
     damage_parts: Tuple[SpellDamage, ...] = ()   # package 73: more damage of this weapon ("+ 1d6 fire"), shown only
     durability: int = 0                # hardness (HD) typed by the author (base)
     hp: int = 0                        # item HP typed by the author (base)
-    masterwork: bool = False           # masterwork (any item, activated or not): weapon +1 attack
-                                       # (enhancement), armor/shield skill penalty -1 smaller (items.py)
+    masterwork: bool = False           # (activated or not): weapon +1 to hit (enhancement), armor / shield skill penalty -1
     enchant: int = 0                   # enchantment level N (gear.md): weapon +N attack/damage/lucky,
                                        # armor/shield +N bonus; all: hardness +2N, item HP +N
     hp_current: Optional[int] = None   # CURRENT item HP (None = at max); see wp/model/items.py

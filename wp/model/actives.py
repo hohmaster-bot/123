@@ -51,10 +51,30 @@ def things(ch, choose):
     is above 1 (package 89B)."""
     from wp.model import items as itm
     from wp.model import records as rec
+    if choose.endswith(":shield"):             # package 91: a shield that is not in his own hands
+        return tuple((it.iid, it.name) for it in ch.items if rec.is_shield(it) and not itm.in_hand(it) and not itm.spent(it))
     if choose.endswith(":weapon"):
         return tuple((it.iid, it.name) for it in ch.items if it.groups and not rec.is_shield(it) and not itm.worn(it)
                      and (it.damage_medium or it.damage_small) and not itm.spent(it))
     return tuple((it.iid, it.name) for it in ch.items if it.durability > 1)
+
+
+def _kept(ch, sid):
+    if not sid:
+        return ""
+    from wp.commands import cast_more
+    return cast_more.kept(ch, sid)[1]
+
+
+def seeds(ch):
+    """((id, name), ...) of the seeds that have not sprouted (package 91)."""
+    return tuple((s.sid, s.name) for s in ch.seeds if not s.sprouted)
+
+
+def debuffs(ch):
+    """((sid, name with its rounds), ...) of the negative statuses that count rounds (package 91)."""
+    return tuple((s.sid, "%s (%d)" % (s.name, s.remaining)) for s in ch.statuses if s.active and s.kind == ef.DEBUFF
+                 and s.duration == ef.TICKS and s.remaining > 0)
 
 
 def chosen(ch, sid):
@@ -134,8 +154,8 @@ def hover(ch, f, a):
     return {"numbers": _numbers(ch, f, a), "charges": _charges(ch, f, a), "refused": refused, "values": values,
             "save": th.save_of(ch, a), "ask": getattr(a, "ask", ""),
             "ask_max": formula_of(ch, a.ask_max, 0) if a.ask_max else None, "on": bool(a.toggle and running(ch, a.add_status)), "ask_number": asked_base(ch, a), "again": again(ch, a),
-            "choices": () if again(ch, a) else weapons(ch) if a.choose == "weapon"
-            else things(ch, a.choose) if a.choose.startswith("thing") else a.options}
+            "spid": _kept(ch, a.lets_out), "choices": () if again(ch, a) else weapons(ch) if a.choose == "weapon"
+            else things(ch, a.choose) if a.choose.startswith("thing") else debuffs(ch) if a.choose == "debuff" else seeds(ch) if a.choose == "seed" else a.options}
 
 
 ASKED = "asked"
@@ -172,4 +192,5 @@ def rows(ch):
     from wp.model import class_view as cv
     have = {f.fid: f.actives for f in ch.feats}
     return tuple((f.fid, a.aid, a.name, a.text, hover(ch, f, a)) for f in ch.feats
-                 if cv.base_id(f) == f.fid or have.get(cv.base_id(f)) != f.actives for a in getattr(f, "actives", ()))
+                 if cv.base_id(f) == f.fid or have.get(cv.base_id(f)) != f.actives for a in getattr(f, "actives", ())
+                 if not a.at_cast.get("always"))     # package 91: it goes with every cast by itself: no button

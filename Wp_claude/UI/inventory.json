@@ -11401,6 +11401,18 @@
    "note": "карточка существа, её окно и форма (пакет 89А)"
   },
   {
+   "id": "window:CreatureForm/CreatureForm.loses",
+   "area": "window:CreatureForm",
+   "label": "со спины, во фланге и врасплох КД ниже: без Ловкости и уклон",
+   "kind": "check",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
    "id": "window:CreatureForm/CreatureForm.name",
    "area": "window:CreatureForm",
    "label": "Имя",
@@ -11499,7 +11511,7 @@
   {
    "id": "window:CreatureForm/CreatureForm.plain.flat_footed",
    "area": "window:CreatureForm",
-   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "label": "Пусто = КД без Ловкости, если она вписана в характеристики",
    "kind": "text",
    "owner": "CreatureForm",
    "file": "wp/ui/creature_form.py",
@@ -15711,7 +15723,7 @@
   {
    "id": "window:PageWindow:catalogs/CatalogsPage.source",
    "area": "window:PageWindow:catalogs",
-   "label": "Все источники / Базовые / Pathfinder Ne (OGL)",
+   "label": "Все источники / Базовые / Pathfinder Ne",
    "kind": "list",
    "owner": "CatalogsPage",
    "file": "wp/ui/tab_catalogs.py",

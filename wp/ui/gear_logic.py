@@ -15,6 +15,7 @@ from wp.app import change_text
 from wp.app import does
 from wp.app import effect_text as et
 from wp.app import gear_data as gd
+from wp.app import spell_throws as spt
 from wp.ui import attack_list as al
 
 WARN_MARK = "\u26a0"                   # the yellow mark of an item with unmet requirements (shown by the font)
@@ -137,6 +138,8 @@ def hover_lines(it, gear, tr, warn_color, qual=None, ch=None, brand="", known=No
         own = ar.card_parts(ch, it)
         if own:
             out.append((tr("gear.hover.damage_parts", list=" + ".join(al.part_text(tr, p) for p in own)), ""))
+    if it.throws:                      # package 91: what its use throws
+        out.append((tr("gear.hover.throws", list="; ".join(spt.full(tr, g) for g in spt.groups(ch, it.throws))), ""))
     if it.iid in gear["expendable"]:
         out.append((tr("gear.hover.quantity", n=it.quantity), ""))
     elif it.usage is not None and it.usage.charges_max:

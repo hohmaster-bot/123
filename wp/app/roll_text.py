@@ -132,17 +132,23 @@ def confirm_bonus(row):
     return int(row["crit_hint"] or 0)
 
 
+def damage_word(tr, row):
+    """What is thrown: "damage"; a throw of a spell may say "healing" ... (package 91)."""
+    word = clean(row.get("word") or "")
+    return word[:1].lower() + word[1:] if word else tr("roll.word.damage")
+
+
 def damage(tr, row, mods=PLAIN, texts=(), fmt=ROLLS, instead=False):
     """The damage of one hit as a throw of its own; texts = the words of the switches; instead = "in place of the last"."""
     name, words = clean(row["name"]), mods_words(tr, mods)
     said = "".join(" (%s)" % clean(x) for x in texts if x) + ((" - " + tr("strike.instead")) if instead else "")
     if fmt == LABELS:
         formula = damage_formula(tr, row, lines_of(tr, row["damage_lines"]), mods)
-        return "%s: %s%s [[%s]]%s" % (name, tr("roll.word.damage"), words, formula, said)
+        return "%s: %s%s [[%s]]%s" % (name, damage_word(tr, row), words, formula, said)
     types = " + ".join(clean(type_word(tr, t)) for t in _types(dict(row, parts=tuple(row["parts"]) + tuple(
         (d, f, t, n, "") for d, f, t, n in mods.adds))))
     return _roll(damage_formula(tr, row, mods=mods), name,
-                 tr("roll.word.damage") + words + (", " + types if types else "") + said)
+                 damage_word(tr, row) + words + (", " + types if types else "") + said)
 
 
 def _roll(formula, name, what):

@@ -1,0 +1,102 @@
+"""What goes with a cast beside its own price (moved out of combat_cmds in package 91): another cost, the statuses on the
+caster, and what the ticks of the abilities do to the price and to the spell (ClassActive.at_cast, all of it data):
+  "cheaper": {"mana": 1, "balance": 1} taken off the price, "least" = never below this by it; "hp" = a formula ("2 * circle"): HP are paid
+  instead of the mana; "balance" = a formula, lost on top of the price; "store" = the id of the status that keeps the spell:
+  it is cast into a thing now and let out later for one action, free."""
+from dataclasses import replace
+
+from wp.commands import changes, press_cmds
+from wp.commands.base import REGISTRY, CommandError
+from wp.core import effects as ef
+from wp.core import magic as mg
+from wp.model import actives as ac
+
+ONE = 1                                # letting the kept spell out takes one action (the text of the ability)
+CHEAPER = ("mana", "balance", "overload")
+KEPT = "spell:"                        # Status.source_ref of the status that keeps a spell: "spell:<spid>"
+
+
+def _ticks(ch, ticks):
+    return tuple(a.at_cast for fid, aid in ticks or () for _f, a in (ac.find(ch, fid, aid),) if a is not None)
+
+
+def number(ch, text, circle):
+    return max(0, ac.formula_of(ch, str(text or "0").replace(press_cmds.CIRCLE, "asked"), int(circle)))
+
+
+def cost_of(ch, ticks, circle, cost):
+    """The price of the cast with its ticks."""
+    for t in _ticks(ch, ticks):
+        least = int(t.get("least", 0))
+        cost = replace(cost, **{k: max(min(getattr(cost, k), least), getattr(cost, k) - int(n))
+                                for k, n in dict(t.get("cheaper", {})).items() if k in CHEAPER})
+        if t.get("hp"):
+            cost = replace(cost, mana=0, slot_circle=None)
+        if t.get("balance"):
+            cost = replace(cost, balance=cost.balance + number(ch, t["balance"], circle))
+    return cost
+
+
+def kept(ch, sid):
+    """(the status that keeps a spell, the id of the spell); (None, "") = nothing is kept."""
+    st = next((s for s in ch.statuses if s.sid == sid and s.active and s.source_ref.startswith(KEPT)), None)
+    return (st, st.source_ref[len(KEPT):]) if st is not None else (None, "")
+
+
+def free(ch, sid, spid):
+    if kept(ch, sid)[1] != spid:
+        raise CommandError("nothing is kept in %s" % sid, "status_not_active", values=(sid,))
+    return mg.CastCost(0, 0, None, 0)
+
+
+def after(ch, ticks, circle, sp, info, stored=""):
+    """The HP that were paid; the spell kept in a thing, or the thing empty again."""
+    if stored:
+        return press_cmds.off(ch, stored)
+    for t in _ticks(ch, ticks):
+        if t.get("hp"):
+            n = number(ch, t["hp"], circle)
+            ch = changes.apply(ch, "hp", -n)
+            info["hp_paid"] = n
+        if t.get("store") and sp is not None:
+            st = next((s for s in ch.statuses if s.sid == t["store"]), None)
+            if st is not None:
+                name = "%s: %s" % (st.name.partition(":")[0], sp.name)
+                ch = replace(ch, statuses=tuple(replace(ef.deactivate(s), name=name, source_ref=KEPT + sp.spid) if s.sid == st.sid else s
+                                                for s in ch.statuses))
+                ch = REGISTRY["activate_status"](ch, sid=st.sid).state
+                info["kept"] = sp.name
+    return ch
+
+
+def pay_other(ch, spid, spend):
+    """Package 80: (the character, what was spent) of a spell with its own cost: its charges or a resource; short = the
+    whole cast is refused."""
+    if spend == "charges":
+        return REGISTRY["spend_charge"](ch, owner_kind="spell", owner_id=spid).state, ("charges", "", 1)
+    kind, pid, n = spend.split(":")
+    if kind == "grant":
+        pid = next((p.pid for p in ch.pools if p.source == "spell:%s:%s" % (spid, pid)), pid)
+    name = next((p.name for p in ch.pools if p.pid == pid), pid)
+    return REGISTRY["spend_pool"](ch, pid=pid, n=int(n)).state, ("pool", name, int(n))
+
+
+def on_self(ch, spid, rows, ticks, end):
+    """(the character, the names of the statuses on it now, the warnings) of the statuses a cast starts."""
+    names, warnings = [], ()
+    for row in rows:
+        try:
+            if isinstance(row, dict):
+                r = REGISTRY["apply_status"](ch, entry=row.get("entry"), source=str(row.get("source") or ""),
+                                             ticks=ticks, end=end)
+            else:
+                r = REGISTRY["spell_status"](ch, spid=spid, index=row, ticks=ticks, end=end)
+        except CommandError as e:
+            if e.reason != "status_already_active":      # it runs until ended: nothing to change
+                warnings = ("spell_status_not_started",)
+                continue
+            names.append(str(e.params["values"][0]))
+            continue
+        ch = r.state
+        names.append(next(s.name for s in ch.statuses if s.sid == r.info["sid"]))
+    return ch, names, warnings

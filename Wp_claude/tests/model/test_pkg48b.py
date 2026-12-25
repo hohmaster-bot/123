@@ -153,7 +153,8 @@ S.case("view-shape", "head + the 3 Lite tabs (defence / attack / skills) + abili
         ["actions", "actions_max", "active", "attacks_made", "balance", "balance_max", "card", "changed", "count", "down", "gear", "hp",
          "hp_fraction", "hp_max", "id", "keeps", "link", "module", "most", "name", "origin", "origin_kind", "penalty", "picture", "presses",
          "rounds", "rounds_left", "stats", "temp_hp", "template", "things", "tier"],
-        ["ac_cells", "cmd", "flat_footed", "held", "other", "saves", "touch"],
+        ["ac_cells", "cmd", "flat_footed", "flat_known", "flat_parts", "held", "ladders", "loses_dex", "other", "saves", "touch",
+         "touch_parts"],
         ["attacks", "bab", "cmb", "melee", "other", "ranged", "speeds"],
         ["1", "2", "3", "4", "6", "7", "8", "9"]))(_shape)
 

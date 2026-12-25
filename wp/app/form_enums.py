@@ -55,6 +55,12 @@ def of(session, name):
     from wp.core import weapons as wpn
     from wp.model.character import ABILITIES
     from wp.model import pool_actions, screen_view, usage
+    if name == "spell_whats":               # package 91: what the dice of a spell are, for whom or when
+        from wp.model.class_types import WHATS
+        return WHATS
+    if name == "spell_cases":
+        from wp.app import spell_throws
+        return spell_throws.CASES
     if name == "one_shot_resources":
         return _change_targets(session)
     if name == "mastery_levels":            # package 79 (Q523): 0 = not needed, then the names of the levels

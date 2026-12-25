@@ -109,6 +109,13 @@ class SpellStatus:
     keep_on_long_rest: bool = False    # package 63 (Q444 changed): the status stays through the long rest
 
 
+SCORES = ("str", "dex", "con", "int", "wis", "cha")
+# what the dice of a spell are, "" = damage (package 91)
+WHATS = ("", "heal", "temp_hp", "nonlethal", "bleed", "levels", "ability", "mental", "str_dex", "str_dex_con", "wis_cha",
+         "heal_ability", "armor_ac") + SCORES
+WITH = "too"
+
+
 @dataclass(frozen=True)
 class SpellDamage:
     dice_count: str = "0"              # formula (wp/core/formula.py), may use level, e.g. "level / 2"
@@ -124,6 +131,11 @@ class SpellDamage:
     dice_per: int = 0
     per_levels: int = 1
     dice_cap: int = 0
+    # package 91: what the dice are (one of WHATS), for whom or when (an id of a word: "undead", "round"; WITH = thrown
+    # together with the part before) and how many throws of it one cast makes (a formula: the rays)
+    what: str = ""
+    case: str = ""
+    times: str = "1"
 
 
 @dataclass(frozen=True)
@@ -179,8 +191,14 @@ class ClassActive:
     mend: Dict[str, int] = field(default_factory=dict)      # {"hardness": -1, "hp": 1}: what the press does to a chosen thing
     to_cards: str = ""                 # the status goes to the cards of this ability, not to the character
     summons: str = ""                  # package 89A: the key of the card (Feat.creatures) the press calls
+    gives: Dict[str, str] = field(default_factory=dict)     # package 91: {target of commands/changes: a formula}: what the
+                                       # press changes at once ({"overload": "asked / 20"}); "asked" = the typed number
+    shortens: int = 0                  # package 91: so many rounds off the chosen status (choose = "debuff")
+    lets_out: str = ""                 # package 91: the status that keeps a spell (at_cast "store"): the press casts it free
+    back_actions: str = ""             # package 91: a formula: the actions that come back in this round
     at_cast: Dict[str, Any] = field(default_factory=dict)   # a tick of the next cast: {"pool", "amount" ("circle" is
-                                       # known), "dc", "from", "hit", "note"}
+                                       # known), "dc", "from", "hit", "note", "always"; package 91:
+                                       # commands/cast_more.py}
 
     def __post_init__(self):
-        freeze_fields(self, ("throw", "at_cast"))
+        freeze_fields(self, ("throw", "at_cast", "gives"))

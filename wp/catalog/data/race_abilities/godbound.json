@@ -161,8 +161,28 @@
    "name": "Жизнь среди ужасов",
    "name_en": "Life among horrors",
    "text": "Does not lower combat morale from critical hits and pain; once per combat may spend 2 actions not to flee because of low morale.",
-   "module": "godbound",
-   "text_only": "ещё не построено"
+   "usage": {
+    "charges": 1,
+    "recharge": "combat_start"
+   },
+   "actives": [
+    {
+     "id": "stay",
+     "name": "Не бежать",
+     "text": "Два действия, раз за бой: вы не бежите из-за низкой морали.",
+     "spend": "feat:life_among_horrors",
+     "actions": 2,
+     "tells": true
+    }
+   ],
+   "effects": [
+    {
+     "target": "reminder:horrors",
+     "value": 1,
+     "condition": "in_combat"
+    }
+   ],
+   "module": "godbound"
   },
   {
    "id": "lomit_renegade_stats",

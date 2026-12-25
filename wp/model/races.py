@@ -70,7 +70,7 @@ def _numbers(a):
 
 
 PRESS_TEXT = ("choose", "status_amount", "needs_status", "free_while", "ends_status", "ask_pool", "needs_cond",
-              "status_pay_every", "status_rounds", "ask_max", "actions_by", "to_cards")
+              "status_pay_every", "status_rounds", "ask_max", "actions_by", "to_cards", "lets_out", "back_actions")
 
 
 def _press(x):
@@ -78,6 +78,7 @@ def _press(x):
     out = {k: str(x[k]) for k in PRESS_TEXT if k in x}
     out.update({"counts_attack": bool(x["counts_attack"])} if x.get("counts_attack") is not None else {})
     return dict(out, actions=int(x.get("actions", 0)), reactions=int(x.get("reactions", 0)), toggle=bool(x.get("toggle", False)), tells=bool(x.get("tells", False)), throw=dict(x.get("throw", {})), mend=dict(x.get("mend", {})),
+                gives={str(k): str(v) for k, v in dict(x.get("gives", {})).items()}, shortens=int(x.get("shortens", 0)),
                 at_cast=dict(x.get("at_cast", {})), options=tuple((str(k), str(v)) for k, v in x.get("options", ())))
 
 

@@ -85,11 +85,11 @@ def _bulls():
     ch = _spell(5, "Bull's Strength")
     r = _self(ch)
     row = BY_NAME["Bull's Strength"]["status_block"][0]
-    return (row["made"], row["text"].startswith(WORDS["mark"]), row["name"], r.info["rounds"],
+    return (row["made"], not row["text"].startswith("["), row["name"], r.info["rounds"],
             dv.ability_current(ch, "str"), dv.ability_current(r.state, "str"))
 
 
-S.case("bulls-strength", "tool: Bull's Strength auto, marked, Russian name; level 5 -> 50 rounds, Str 10 -> 14",
+S.case("bulls-strength", "tool: Bull's Strength auto, marked, Russian name; level 5 -> 50 rounds, Str 10 -> 14 (package 91: the mark is no part of the text)",
        ("auto", True, "\u0421\u0438\u043b\u0430 \u0431\u044b\u043a\u0430", 50, 10, 14))(_bulls)
 
 
@@ -108,7 +108,7 @@ def _counts():
     shipped = bss.load(bss.STATUSES)["entries"]
     return (kinds == {"buff": counts["buff"], "debuff": counts["debuff"]}, counts["kept"],
             len(shipped) == counts["effects"], ("buff %(buff)d, debuff %(debuff)d" % counts) in review,
-            all(e["circle"] <= 3 for e in auto), all(r["text"].startswith(WORDS["mark"]) for e in auto
+            all(e["circle"] <= 3 for e in auto), all(r["text"] and r["text"][0] != "[" for e in auto
                                                       for r in e["status_block"]),
             all(any(ord(c) > 127 for c in e["status_block"][0]["name"]) for e in auto))
 

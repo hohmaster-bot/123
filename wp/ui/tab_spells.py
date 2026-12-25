@@ -18,12 +18,15 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QHBoxLayout
                                QPushButton, QVBoxLayout, QWidget)
 
 from wp.app import spell_data as sd
+from wp.app import spell_throws as spt
+from wp.app import strikes as st
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import quick_drag
 from wp.ui import icons as ui_icons
 from wp.ui import run_action as act
+from wp.ui import spell_damage_ui as spd
 from wp.ui import spell_picture
 from wp.ui import tab_logic as tl
 from wp.ui.cast_ticks import CastTicks
@@ -135,7 +138,7 @@ class SpellsPage(Page):
                     o = ui_data.cast_offer(s, spid=spid)
                     out.append((spid, circle, name, sp))
                     texts.append(("    " + name, "", circle, school, self.cost_text(tr, o),
-                                  damage_text(tr, sd.damage(s, sp)),
+                                  spt.full_all(tr, s.character, sp),
                                   ", ".join("%s (%d)" % (u.name, u.slots) for u in sp.upgrades)))
         else:
             self.summary.setText(tr("tabs_page.spells.summary_all", n=len(rows), total=len(source)))
@@ -145,7 +148,7 @@ class SpellsPage(Page):
                     prices[circle] = sd.new_price(s, circle)
                 out.append((eid, circle, name, e))
                 texts.append((name + (TAKEN_MARK if taken else ""), tr("tabs_page.spells.price", n=prices[circle]),
-                              circle, school, self.cost_text(tr, offer(circle)), damage_text(tr, sd.damage(s, e)), ""))
+                              circle, school, self.cost_text(tr, offer(circle)), spt.full_all(tr, s.character, e), ""))
         self.offers = offers
         look = None if known else ([x[0] for x in out], texts, self.table.width(), self.table.font().key(), tr("tabs_page.spells.search"))
         if look is not None and look == self._drawn:
@@ -222,6 +225,7 @@ class SpellsPage(Page):
                     item.setToolTip(tip)
 
     def _row_buttons(self, tr, s, out):
+        moment = st.shown(tr, s)               # package 91: the row of the last cast is lit
         meta = bool(sd.metamagic_feats(s))     # owner: "Esli net metamagii (chert), etoj knopki dazhe ne budet"
         self.row_keys = {}
         for r, (rid, _c, _n, rec) in enumerate(out):
@@ -238,6 +242,9 @@ class SpellsPage(Page):
                                           else tr("tabs_page.spells." + key)), key)
                 b.clicked.connect(lambda _=False, k=key, i=r: self.row_press(i, k))
                 lay.addWidget(b)
+                if key == "cast":          # package 91: its damage or healing right beside it
+                    for w in spd.row_buttons(self.block.win, self.run, rid, moment):
+                        lay.addWidget(w)
             self.table.setCellWidget(r, ACTIONS_COL, box)
         fit_columns(self.table)
         fill_width(self.table)
@@ -274,7 +281,7 @@ class SpellsPage(Page):
         text = sd.description(rec) if rec is not None else ""
         lines = ([text] if text else []) + [tr("spell_card." + k, v=v) for k, v in sd.card(rec or {})]
         lines += tl.cast_lines(tr, o)
-        dmg = damage_text(tr, sd.damage(s, rec)) if rec is not None else ""
+        dmg = spt.full_all(tr, s.character, rec) if rec is not None else ""
         if dmg:
             lines.append(tr("tabs_page.spells.damage_line", text=dmg))
         from wp.ui import spell_status_ui as ssu        # package 56: the statuses of the spell card

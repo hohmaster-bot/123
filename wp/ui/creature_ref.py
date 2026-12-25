@@ -54,6 +54,7 @@ class ReferenceCard(QFrame):
         self.line.setObjectName("muted")
         self.line.setWordWrap(True)
         self.line.setVisible(bool(self.line.text()))
+        self.line.setToolTip(cv.ac_tip(tr, block))
         lay.addWidget(self.line)
         for d in block["defence"]["other"] + block["attack"]["other"]:
             self._words("%s: %s" % (d[0], d[1]) if d[0] else d[1], lay)

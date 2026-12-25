@@ -1,7 +1,7 @@
 {
  "kind": "summon_templates",
  "format": 1,
- "app": "2026.12.25.2",
+ "app": "2026.12.25.5",
  "title": "Mine",
  "counter": 7,
  "retired": [
@@ -38,6 +38,7 @@
    },
    "touch": "word",
    "flat_footed": "word",
+   "loses_dex": true,
    "saves": {
     "ru": "word"
    },

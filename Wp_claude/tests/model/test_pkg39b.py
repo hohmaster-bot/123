@@ -52,8 +52,8 @@ EMPTY = os.path.join(TMP, "empty")
 S.case("sources", "decision 3 (package 85: the statuses of the shops name Ranniag before godbound appears): the source list is built from the files: core, classic (package 53), godbound, ranniag (no user file yet)",
        ["core", "classic", "psionics", "ranniag", "godbound"])(lambda: [lb.id for lb in cix.index(layers(EMPTY))["sources"]])
 S.case("labels-names", "decision 2: the shipped labels carry their names (ru) and the English name",
-       [("core", "\u0411\u0430\u0437\u043e\u0432\u044b\u0435", "Core"), ("classic", "Pathfinder 1e (OGL)", "Pathfinder 1e (OGL)"),
-        ("psionics", "Psionics (SRD 3.5, OGL)", "Psionics (SRD 3.5, OGL)"), ("ranniag", "\u0420\u0430\u043d\u043d\u0438\u0430\u0433", "Ranniag"),
+       [("core", "\u0411\u0430\u0437\u043e\u0432\u044b\u0435", "Core"), ("classic", "Pathfinder 1e", "Pathfinder 1e"),
+        ("psionics", "Psionics (SRD 3.5)", "Psionics (SRD 3.5)"), ("ranniag", "\u0420\u0430\u043d\u043d\u0438\u0430\u0433", "Ranniag"),
         ("godbound", "Godbound", "Godbound")])(
     lambda: [(lb.id, lb.name, lb.name_i18n["en"]) for lb in cix.index(layers(EMPTY))["sources"]])
 S.case("all", "package 89B: + the class, 111 abilities and 7 packs of the Mekhanik = 4007; decision 3: All + All = every entry (290 + 3 classes + 134 class abilities + 42 class packs + 3 mechanics + 3 summon templates + 10 tower base buffs = 485 by hand, packages 45-49; package 52: + 1 qualification sample = 486; package 53: + 2905 classic spells = 3391; package 54: + 9 classic metamagic feats = 3400; package 55: - 1 qualification sample + 23 core purchase trainings + 1 feat Gramotnost' = 3423; package 56: + 1 core rage example + 9 classic statuses = 3433; package 57: + 287 psionic powers (module psionics) + 5 OGL conditions + 2 hand-made spell statuses + 33 tool statuses = 3760; package 74: + 18 PF1e conditions = 3779; package 84: + 5 organisations = 3784; package 85: + 22 weapons + 13 armors + 58 things + 3 weapon groups + 6 statuses + 1 organisation = 3887; package 87B: + the feat of the Koldun's materials = 3888); All + packs (12 races + "

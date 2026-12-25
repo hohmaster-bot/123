@@ -52,6 +52,8 @@ class Moment:
     then: Any
     way: str = ""
     ends: str = ""                     # the status whose charge this damage uses up (package 87A2)
+    case: int = 0                      # which throw of a spell (package 91, app/spell_throws.py)
+    made: Tuple = ((), "")             # the ticks and the metamagic of the cast
 
 
 def damage_types():
@@ -144,19 +146,35 @@ def ability(tr, ch, fid, aid, choice="", lid=None, asked=None):
                                            ends=a.ends_status)
 
 
-def spell_now(tr, session, spid):
-    """The throw of a spell: of its last cast while that is the last attack, else as it would be now (package 87A2 C3)."""
+def spell_now(tr, session, spid, case=0):
+    """The throw of a spell: of its last cast while that is the last attack, else as it would be now (package 87A2 C3);
+    case = which of its throws."""
     moment = last(tr, session)
     if is_row(moment, "spell", spid):
-        return moment
+        if case == moment.case:
+            return moment
+        with rd.using(moment.then):
+            return spell(tr, moment.then, spid, *moment.made, lid=moment.lid, case=case)
     with rd.using(session.character):
-        return spell(tr, session.character, spid, tw.ticks_of(session))
+        return spell(tr, session.character, spid, tw.ticks_of(session), case=case)
 
 
-def spell(tr, ch, spid, ticks=(), metamagic="", lid=None):
+def spell(tr, ch, spid, ticks=(), metamagic="", lid=None, case=0):
     sp = next((x for x in ch.spells if x.spid == spid), None)
-    row = tw.of_spell(tr, ch, sp, ticks, metamagic) if sp is not None else None
-    return None if row is None else Moment(lid, "spell", spid, "", row["name"], (_hit(row),), ch)
+    row = tw.of_spell(tr, ch, sp, ticks, metamagic, case) if sp is not None else None
+    return None if row is None else Moment(lid, "spell", spid, "", row["name"], (_hit(row),) * row["times"], ch, case=case,
+                                           made=(tuple(ticks or ()), metamagic))
+
+
+def hurts(row):
+    return bool(row["dice"] or row["damage"] or row["parts"])
+
+
+def named(tr, moment, text):
+    """The words of the damage button: "Damage 5d6", "Healing 1d8+5"."""
+    row = moment.hits[0].row
+    text = "%s %s" % (row["word"], text) if row.get("word") else tr("strike.damage", text=text)
+    return text + tr("spell_damage.each", n=row["times"]) if row.get("times", 1) > 1 else text
 
 
 class _Of:
@@ -165,12 +183,13 @@ class _Of:
 
 
 def _of_throw(tr, lid, command, p, ch):
-    """The throw of a press; None = no roll to hit: its damage, if any, was thrown by the press itself."""
+    """The throw of a press; None = it is no attack: the damage of an ability without a roll to hit was thrown by the
+    press itself, a spell throws later ("every round") or nothing."""
     got = ability(tr, ch, p.get("fid", ""), p.get("aid", ""), p.get("choice", ""), lid,
                   p.get("asked")) if command == ABILITY else spell(
         tr, ch, p.get("spid", ""), p.get("ticks", ()), p.get("metamagic", ""), lid)
     row = got.hits[0].row if got is not None else None
-    return got if row and row["hit"] and (row["dice"] or row["damage"] or row["parts"]) else None
+    return got if row and (row["hit"] or row.get("at_once")) and hurts(row) else None
 
 
 def _moment(tr, session, lid, command, params, ch):
@@ -231,7 +250,7 @@ def of_row(tr, session, kind, oid, record="", way="", whole=False, targets=1):
 def state(session, moment):
     """{"missed": the numbers of the strikes that did not hit} of this attack; another attack = afresh."""
     kept = session.strike_ticks
-    if moment is None or kept.get("lid") != moment.lid or moment.lid is None:
+    if moment is None or moment.case or kept.get("lid") != moment.lid or moment.lid is None:
         return {"lid": None if moment is None else moment.lid, "missed": ()}
     return kept
 
@@ -325,7 +344,7 @@ def row_formula(tr, session, row, maneuver=""):
 def ticks(tr, session, moment):
     """({"sid", "name", "on", "why" ("" = it works), "tip", "adds"}, ...): what fits the first strike of this attack."""
     ch = session.character
-    if moment is None or not moment.hits:
+    if moment is None or not moment.hits or moment.hits[0].row.get("apart"):
         return ()
     out = []
     with rd.using(ch):
@@ -346,6 +365,8 @@ def mods_of(chosen):
 
 
 def _chosen(session, moment, hit, extra=(), free_only=False):
+    if hit.row.get("apart"):               # package 91: a spell without a roll to hit, a healing
+        return ()
     ch = session.character
     with rd.using(ch):
         got = stk.chosen(ch, moment.then, hit.target, extra)

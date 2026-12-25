@@ -12,6 +12,9 @@ WEAPON, LIST = "weapon", "list"
 THING = "thing"                        # a thing of the bag or the base ("thing:weapon", "thing:hard"), package 89B
 NAME = "name"                          # a word the player types ("whom this drone guards"), package 89B
 AT_WEAPON = "@weapon"
+AT_SHIELD = "@shield"                  # the value of an effect: the shield bonus of the chosen thing, package 91
+DEBUFF = "debuff"
+SEED = "seed"
 CHOICE_TAG = "choice:"
 CIRCLE = "circle"
 USED = "used"
@@ -33,6 +36,16 @@ def picked(ch, a, choice, info=None):
         rows = ac.things(ch, a.choose)
         if not rows:
             raise CommandError("no thing for %s" % a.name, "press_no_thing", values=(a.name,))
+        found = rows[0] if not choice else next((x for x in rows if x[0] == choice), None)
+    elif a.choose == DEBUFF:                   # package 91: a negative status that counts rounds
+        rows = ac.debuffs(ch)
+        if not rows:
+            raise CommandError("no negative status with rounds", "press_no_debuff", values=(a.name,))
+        found = rows[0] if not choice else next((x for x in rows if x[0] == choice), None)
+    elif a.choose == SEED:                     # package 91: a seed that has not sprouted; none = what the press gives instead
+        rows = ac.seeds(ch)
+        if not rows:
+            return "", ""
         found = rows[0] if not choice else next((x for x in rows if x[0] == choice), None)
     elif a.choose == LIST:
         found = a.options[0] if not choice and a.options else next((x for x in a.options if x[0] == choice), None)
@@ -60,6 +73,8 @@ def put_on(ch, a, choice, name, amount):
             st = replace(st, duration=ef.TICKS, full_ticks=n, remaining=n)
         ch = replace(ch, statuses=tuple(st if s.sid == st.sid else s for s in ch.statuses))
     if st is None or not (a.choose or a.status_amount):
+        if st is not None and st.active and a.ask_pool.startswith("more:"):        # package 91: its number grows, it stays on
+            return ch
         if st is not None and st.active and ef.uses_stacks(st):       # package 90: like the trigger: once more = +1
             return replace(ch, statuses=tuple(replace(s, stacks=max(1, s.stacks) + 1) if s.sid == st.sid else s
                                               for s in ch.statuses))
@@ -67,7 +82,7 @@ def put_on(ch, a, choice, name, amount):
     if a.choose and not choice:
         return ch
     if a.choose:
-        st = _one_of(st, choice, name)
+        st = _one_of(shielded(ch, st, choice), choice, name)
         mine = [s for s in ch.statuses if s.sid.startswith(a.add_status + ":")]
         gone = {s.sid for s in mine if a.choose == LIST or not s.active or s.sid == st.sid}
         ch = replace(ch, statuses=tuple(s for s in ch.statuses if s.sid not in gone) + (st,))
@@ -77,6 +92,41 @@ def put_on(ch, a, choice, name, amount):
             ch = REGISTRY["remove_status"](ch, sid=st.sid).state
         ch = replace(ch, statuses=tuple(replace(s, one_shot=shots) if s.sid == st.sid else s for s in ch.statuses))
     return REGISTRY["activate_status"](ch, sid=st.sid).state
+
+
+def shielded(ch, st, iid):
+    """The status with the shield bonus of the thing it is put on for."""
+    if not any(e.value == AT_SHIELD for e in st.effects):
+        return st
+    from wp.model import derived_view as dv
+    it = next((x for x in ch.items if x.iid == iid), None)
+    n = dv.shield_value(it, dv.picks(ch, it)) if it is not None else 0
+    return replace(st, effects=tuple(replace(e, value=n) if e.value == AT_SHIELD else e for e in st.effects))
+
+
+def given(ch, a, n, choice, info):
+    """Package 91: what the press changes at once: counters by their formulas, rounds of a chosen status, actions back."""
+    from wp.commands import action_cmds, changes
+    if a.choose == SEED and choice:
+        return replace(ch, seeds=tuple(replace(s, sprouted=True) if s.sid == choice else s for s in ch.seeds))
+    got = {}
+    more = {t: ac.formula_of(ch, f, n) for t, f in a.gives.items()}        # all of it read before anything changes
+    for target, amount in more.items():
+        before = changes.value(ch, target)
+        ch = changes.apply(ch, target, amount, a.name)
+        if changes.value(ch, target) != before:
+            got[target] = changes.value(ch, target) - before
+    if got:
+        info["changes"] = got
+    if a.shortens and choice:
+        st = next(s for s in ch.statuses if s.sid == choice)
+        left = st.remaining - a.shortens
+        ch = replace(ch, statuses=tuple((replace(s, remaining=left) if left > 0 else ef.deactivate(s)) if s.sid == choice else s
+                                        for s in ch.statuses))
+    if a.back_actions and ch.in_combat:
+        ch = replace(ch, actions_current=min(action_cmds.actions_max(ch), action_cmds.actions_current(ch)
+                                             + max(0, ac.formula_of(ch, a.back_actions, n))))
+    return ch
 
 
 def mend(ch, a, iid):
@@ -167,7 +217,11 @@ def asked_pool(ch, a, n, info):
     pid, _sep, formula = rest.partition(":")
     p = next((x for x in ch.pools if x.pid == pid), None)
     if p is None and way == "more":            # package 89B: the status of the press brings it, with its first number
-        return ch
+        from wp.model import pool_sources as ps
+        ch = ps.sync(ch, ch)
+        p = next((x for x in ch.pools if x.pid == pid), None)
+        if p is None or p.current:
+            return ch                          # its first number is there; package 91: it starts from 0 = the typed one is the first
     if p is None:
         raise CommandError("no pool %r" % (pid,), "not_found", values=("pools", pid))
     amount, have = max(0, ac.formula_of(ch, formula, n)), pv.current(ch, p)

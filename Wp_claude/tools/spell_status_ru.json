@@ -1,6 +1,6 @@
 {
  "note": "Package 57: the Russian words of build_spell_statuses.py (the tool code is ASCII only). names: the Russian status name of a generated block by the spell English name (or id) (the OGL spell text stays English until the Russian package); a spell without a name here gets the prefix + the English name.",
- "mark": "[авто, проверить]",
+ "mark": "",
  "prefix_buff": "Бафф",
  "prefix_debuff": "Дебафф",
  "spell_dc": "КС заклинания",
@@ -9,7 +9,7 @@
   "reflex": "Реакция",
   "will": "Воля"
  },
- "entry_text": "Статус заклинания «{spell}» (авто, проверить): эффекты взяты из чисел текста OGL.",
+ "entry_text": "Статус заклинания «{spell}».",
  "names": {
   "Align Weapon": "Выравнивание оружия",
   "Animal Trance": "Транс животных",

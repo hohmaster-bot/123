@@ -11,6 +11,7 @@ import json
 import os
 
 from wp import version
+from wp.catalog import maker_words
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "entry_changes.json")
 CATALOG = "catalog:"                   # Spell.source of a spell of the catalog
@@ -22,7 +23,7 @@ def _changes(app, kind="changes"):
     """{entry id: the entry as it was} for a file of the version app; the oldest one wins. kind "spells": only the changed
     fields of a spell."""
     with io.open(PATH, encoding="utf-8") as f:
-        data = json.load(f)[kind]
+        data = maker_words.clean_tree(json.load(f)[kind])         # package 91: the file that is read was cleaned too
     out = {}
     for since in sorted(data, key=version.key):
         if version.key(app) < version.key(since):
@@ -89,7 +90,10 @@ def _spells(ch, app):
         if eid in changed:
             shipped = shipped or {e["id"]: e for e in store.load_shipped("spells").entries}
             now = shipped.get(eid, {})
-            sp = dataclasses.replace(sp, **{k: type(old)(now.get(k, type(old)())) for k, old in changed[eid].items()
+            if "damage" in changed[eid] and not sp.damage:            # package 91: the dice of the description
+                from wp.commands.catalog_take_cmds import _damage
+                sp = dataclasses.replace(sp, damage=_damage(now))
+            sp = dataclasses.replace(sp, **{k: type(old)(now.get(k, type(old)())) for k, old in changed[eid].items() if k != "damage"
                                             if getattr(sp, k) == old})
         out.append(sp)
     return dataclasses.replace(ch, spells=tuple(out)) if tuple(out) != tuple(ch.spells) else ch
@@ -105,6 +109,23 @@ def _weapons(ch, app):
     return dataclasses.replace(ch, items=tuple(
         dataclasses.replace(it, **{k: now[it.wkind][k] for k, old in changed[it.wkind].items() if getattr(it, k) == old})
         if it.wkind in changed and it.wkind in now else it for it in ch.items))
+
+
+def _things(ch, app):
+    """Package 91: a thing of the catalog whose entry learned something (the same way as a weapon)."""
+    changed = _changes(app, "things")
+    mine = [it.source[len(CATALOG):] for it in ch.items if it.source.startswith(CATALOG)]
+    if not any(eid in changed for eid in mine):
+        return ch
+    from wp.catalog import store
+    from wp.catalog.item_fields import decode
+    now, out = {e["id"]: e for e in store.load_shipped("items").entries}, []
+    for it in ch.items:
+        eid = it.source[len(CATALOG):] if it.source.startswith(CATALOG) else ""
+        new = {k: decode(k, now[eid][k]) for k, old in changed[eid].items()
+               if getattr(it, k) == decode(k, old)} if eid in changed and eid in now else {}
+        out.append(dataclasses.replace(it, **new) if new else it)
+    return dataclasses.replace(ch, items=tuple(out))
 
 
 def _groups(ch, app):
@@ -130,7 +151,7 @@ def _groups(ch, app):
 
 def fill(ch, app):
     """The character of a file written by the version app with what its abilities learned since."""
-    ch = _weapons(_groups(ch, app), app) if app else ch
+    ch = _things(_weapons(_groups(ch, app), app), app) if app else ch
     ch = _spells(ch, app) if app and ch.spells else ch
     changed = _changes(app) if app else {}
     if not changed:

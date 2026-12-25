@@ -74,7 +74,7 @@
    "hp_max": "11",
    "ac": "16",
    "touch": "13",
-   "flat_footed": "14",
+   "loses_dex": false,
    "saves": {
     "fort": "3",
     "ref": "5",

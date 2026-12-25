@@ -93,7 +93,7 @@ def entry(name, block, taken):
         return None
     paras = re.findall(r"<p[^>]*>(.*?)</p>", body, re.S)
     e.update(circle=circle, mana_cost=None, classes=classes_of(levels),
-             description="\n".join(text_of(p) for p in paras), book="SRD 3.5 Psionics (OGL)", components="")
+             description="\n".join(text_of(p) for p in paras), book="SRD 3.5 Psionics", components="")
     if e.get("effect") and not e.get("area"):
         e["area"] = e.pop("effect")
     e.pop("effect", None)
@@ -119,7 +119,7 @@ def write(entries):
     data = {"kind": "spells", "format": 1, "title": "Psionic powers (SRD 3.5, OGL)", "counter": 0, "retired": [],
             "meta": {"source_url": BASE, "pages": list(PAGES),
                      "licence": "Open Game License 1.0a (System Reference Document v3.5, Open Game Content)"},
-            "source": {"id": "psionics", "name": "Psionics (SRD 3.5, OGL)", "name_i18n": {"en": "Psionics (SRD 3.5, OGL)"}},
+            "source": {"id": "psionics", "name": "Psionics (SRD 3.5)", "name_i18n": {"en": "Psionics (SRD 3.5)"}},
             "entries": entries}
     with io.open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)

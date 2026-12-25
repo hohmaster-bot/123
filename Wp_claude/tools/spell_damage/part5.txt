@@ -1,0 +1,16 @@
+# a number without dice (5 and more, or by the level)
+boiling_blood=+1 fire @round
+burst_of_glory=+L20 temp_hp
+divine_power=+L temp_hp @self
+force_hook_charge=+L force
+harm=+min(10*level,150) negative @living
+heal=+min(10*level,150) heal @living
+icy_prison=+L cold @round
+implosion=+10*level
+named_bullet=+L20 @hit
+named_bullet_greater=+min(2*level,40) @hit
+rally_point=+2*level temp_hp
+sheet_lightning=+1 lightning
+wail_of_the_banshee=+10*level
+psi_ectoplasmic_shambler=+level/2 @round
+psi_vigor=+5 temp_hp @self

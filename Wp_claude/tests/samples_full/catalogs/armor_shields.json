@@ -1,7 +1,7 @@
 {
  "kind": "armor_shields",
  "format": 1,
- "app": "2026.12.25.2",
+ "app": "2026.12.25.5",
  "title": "Mine",
  "counter": 7,
  "retired": [
@@ -92,6 +92,9 @@
    "range_ft": 3,
    "dmg_type": "word_dmg_type",
    "damage_parts": [
+    "word"
+   ],
+   "throws": [
     "word"
    ],
    "durability": 3,

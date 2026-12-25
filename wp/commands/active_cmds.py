@@ -16,7 +16,7 @@ stay the player's (the GM polices it; the hover shows the numbers).
 """
 from dataclasses import replace
 
-from wp.commands import changes
+from wp.commands import cast_more, changes
 from wp.commands import press_cmds as prc
 from wp.commands.action_cmds import pay_press
 from wp.commands.base import REGISTRY, CommandError, command, commit
@@ -51,6 +51,12 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
     new, info = ch, {}
     if a.at_cast:                              # package 87A2: ticked by the window, paid by the cast itself
         raise CommandError("%s goes with a cast" % a.name, "active_at_cast", values=(a.name,))
+    if a.lets_out:                             # package 91: the window casts the kept spell (cast_spell, stored)
+        st, spid = cast_more.kept(ch, a.lets_out)
+        if st is None:
+            raise CommandError("nothing is kept", "press_nothing_kept", values=(a.name,))
+        r = REGISTRY["cast_spell"](ch, spid=spid, stored=a.lets_out)
+        return commit(r.state, "use_active", "%s %s" % (fid, aid), dict(r.info, **{"for": st.name}))
     if a.toggle and ac.running(ch, a.add_status):       # package 89B: the button of a mode switches it off, free
         name = ", ".join(s.name for s in ac.running(ch, a.add_status))
         return commit(prc.off(ch, a.add_status), "use_active", "%s %s off" % (fid, aid), {"off": name})
@@ -98,9 +104,10 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
         from wp.commands import summon_cmds
         new, called = summon_cmds.of_ability(new, f, a.summons, label or name if a.choose == prc.NAME or a.choose.startswith(prc.THING) else "",
                                             asked if a.ask else None, choice if a.choose.startswith(prc.THING) else "")
+        info["called"] = called.cid
     if a.mend:
         new = prc.mend(new, a, choice)
-        info["called"] = called.cid
+    new = prc.given(new, a, int(asked or 0), choice, info)
     if choice:
         info["for"] = label or name
     if a.moves or f.moves:                     # package 87A M3; once, also when its status was switched on above

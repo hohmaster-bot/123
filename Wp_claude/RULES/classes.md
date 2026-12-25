@@ -272,7 +272,8 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
 ## Механик (mekhanik.txt) [OWNER 2026-12-25, package 89B]
 - The text word for word: RULES/classes_src/mekhanik.txt; the entries wp/catalog/data/class_abilities/mekhanik.json (111).
 - FUEL: a pool, 3, 5, 7, 10, 13, 16 ... by level (all 20 levels); everything he makes pays from it. 1 BP = a third of the
-  maximum rounded up, out of combat. The long rest does not fill it (Q616). At 0 a press is refused with the reason.
+  maximum rounded up, out of combat. The long rest fills it [OWNER 2026-12-25 20:18,
+  package 91, Q616 closed]. At 0 a press is refused with the reason.
 - EXOSKELETON: a mode = a status with the effects of the upgrades; off = nothing counts. Start: 1 fuel, 3 actions, no worn
   armor. After every 5 rounds (10 with the economical suit) 1 fuel more by itself, or it goes off; a reminder one round before.
 - Difficulty of everything he makes: 10 + level / 2 + Int.
@@ -290,3 +291,21 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
   adding is free. An invention is for good: only the editor mode takes it back.
 - The first talent of a branch brings its base ability; the last one taken away takes it along.
 - Tests: model/test_p89b_mekhanik, ui/test_p89b_ui.
+
+## What was only words [OWNER 2026-12-25, package 91]
+"Read each text word by word and build what a program can count." Tests: tests/model/test_p91_words.py.
+- Ticks of a cast (`at_cast`, `wp/commands/cast_more.py`): "Цепочка заклинаний" = 1 mana and 1 balance off every spell of
+  the chain, never below 1 (Q631); "Слезы сакромансии" = HP 2 x circle instead of the mana and balance 2 x circle on top of the
+  price; "Резервное заклинание" = paid now, kept in a status, let out by its button: 1 action, no price, once.
+- Said at every cast with its circle, no button (`always`): "Фронт цераномансии", "Броня геомансии" for an ally.
+- "Броня геомансии" on himself: the typed circle is added to a natural armor (a resource of the status); it goes with the status.
+- "Слезы": the reaction gives half of the present HP away (rounded down).
+- "Связь музы": 3 mana = 1 spirit for the muse; another muse = 1 OV. "Амбиции аватара": a seed sprouts free, no seed = 1 comfort; the
+  end of a mission reminds of it. "Длань призывающего": the rounds of his creatures stand while the field mark is there.
+  "Поле аналитики": a reminder with the mark. "Научное колдовство": mute / 20 = rounds of overload, rounded down (Q632).
+- "Модуль обороны" (Q625): a shield of the bag in the more arms covers the side he chooses (left 4 7, right 6 9, behind 7 8 9),
+  it does not stack with another shield; free arms parry with his usual parry (no other number).
+- Races: "Бездонное брюхо" 10 x / 30 x item level; "Очищение крови" 4 HP = 1 round off a chosen negative status; "Гибкость морского
+  хищника" the typed actions come back; "Жизнь среди ужасов" 2 actions once per combat; "Сохранение состояния" a warning when a
+  characteristic is lowered above 0 HP and BP; "Авангард" a word at the speed.
+- "Восточный колдун: магия крови" stays words: its rules are in another document (Q633).

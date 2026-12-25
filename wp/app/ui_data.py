@@ -320,7 +320,7 @@ def pack_info(session, pid):
     return len(p["entries"]), total
 
 
-def cast_offer(session, spid="", circle=0, metamagic="", metamagic_up=None):
+def cast_offer(session, spid="", circle=0, metamagic="", metamagic_up=None, ticks=None, stored=""):
     """Package 51 (G4): the live numbers of a cast for the window (hover, the cast result): a dry run of the core
     cast_spell on the open character (nothing is stored; the rules live only in the command) and the existing views:
     {spid, name, text, circle, spell_dc, cantrips (current, max) or None, failure_applies, failure_pct, failure_mode,
@@ -342,6 +342,9 @@ def cast_offer(session, spid="", circle=0, metamagic="", metamagic_up=None):
             params = {"spid": spid} if spid else {"circle": c}
             if metamagic:                  # package 54: the cast with a metamagic feat (the raised circle and cost)
                 params.update(metamagic=metamagic, metamagic_up=metamagic_up)
+            from wp.app import throw_rows as tw
+            ticks = tw.ticks_of(session) if ticks is None else ticks
+            params.update({"stored": stored} if stored else {"ticks": ticks} if ticks else {})     # package 91: they change the price
             r = dispatch(ch, "cast_spell", **params)
         except CommandError as e:
             out["refusal"] = e

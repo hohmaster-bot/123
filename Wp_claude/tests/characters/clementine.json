@@ -1,7 +1,7 @@
 {
  "format": "wipefinder.character",
  "version": 1,
- "app": "2026.12.25.2",
+ "app": "2026.12.25.5",
  "character": {
   "_t": "Character",
   "level": 1,
@@ -656,7 +656,7 @@
       "weapon": null,
       "value_source": null,
       "dice": "",
-      "note": "\u041d\u0435\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u043c\u043e\u0435 \u0447\u0443\u0434\u043e\u0432\u0438\u0449\u0435: \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u043b\u0435\u0447\u0435\u043d\u0438\u0435, \u0443\u0434\u0432\u043e\u0435\u043d\u043d\u044b\u0439 \u043a\u0440\u0443\u0433 (\u043f\u0430\u043a\u0435\u0442 55: \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u043d\u0430 \u043d\u0443\u043b\u0435\u0432\u043e\u0439 \u0438\u043d\u0438\u0446\u0438\u0430\u0442\u0438\u0432\u0435)",
+      "note": "\u041d\u0435\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u043c\u043e\u0435 \u0447\u0443\u0434\u043e\u0432\u0438\u0449\u0435: \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u043b\u0435\u0447\u0435\u043d\u0438\u0435, \u0443\u0434\u0432\u043e\u0435\u043d\u043d\u044b\u0439 \u043a\u0440\u0443\u0433 (\u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u043d\u0430 \u043d\u0443\u043b\u0435\u0432\u043e\u0439 \u0438\u043d\u0438\u0446\u0438\u0430\u0442\u0438\u0432\u0435)",
       "stat_mod": null,
       "multiplier": 1,
       "block_type": "",
@@ -773,6 +773,7 @@
     "consumable": false,
     "on_use_status": "",
     "on_use": [],
+    "throws": [],
     "aftermath": "",
     "aftermath_ask": false,
     "aftermath_rule": "",
@@ -870,6 +871,7 @@
     "consumable": false,
     "on_use_status": "",
     "on_use": [],
+    "throws": [],
     "aftermath": "",
     "aftermath_ask": false,
     "aftermath_rule": "",
@@ -967,6 +969,7 @@
     "consumable": false,
     "on_use_status": "",
     "on_use": [],
+    "throws": [],
     "aftermath": "",
     "aftermath_ask": false,
     "aftermath_rule": "",
@@ -1062,6 +1065,7 @@
     "consumable": false,
     "on_use_status": "",
     "on_use": [],
+    "throws": [],
     "aftermath": "",
     "aftermath_ask": false,
     "aftermath_rule": "",
@@ -1738,7 +1742,118 @@
     "choice_kind": "",
     "choice": "",
     "choice_tier": "",
-    "actives": [],
+    "actives": [
+     {
+      "_t": "ClassActive",
+      "aid": "eat",
+      "name": "\u0411\u0435\u0437\u0434\u043e\u043d\u043d\u043e\u0435 \u0431\u0440\u044e\u0445\u043e: \u043d\u0435\u043e\u0431\u044b\u0447\u043d\u0430\u044f \u0435\u0434\u0430",
+      "text": "\u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430: 10 \u00d7 \u0443\u0440\u043e\u0432\u0435\u043d\u044c \u043f\u0440\u0435\u0434\u043c\u0435\u0442\u0430 (\u0435\u0434\u044b).",
+      "spend": "",
+      "drop_status": "",
+      "set_overload": -1,
+      "add_status": "",
+      "hover": [],
+      "min_overload": "",
+      "ask": "food_ilvl",
+      "ask_adds": "",
+      "moves": false,
+      "ask_formula": "10 * asked",
+      "counts_attack": null,
+      "actions": 0,
+      "throw": {
+       "_dict": []
+      },
+      "choose": "",
+      "options": [],
+      "status_amount": "",
+      "needs_status": "",
+      "free_while": "",
+      "ends_status": "",
+      "ask_pool": "",
+      "tells": false,
+      "toggle": false,
+      "needs_cond": "",
+      "status_pay_every": "",
+      "status_rounds": "",
+      "ask_max": "",
+      "actions_by": "",
+      "reactions": 0,
+      "mend": {
+       "_dict": []
+      },
+      "to_cards": "",
+      "summons": "",
+      "gives": {
+       "_dict": [
+        [
+         "training",
+         "10 * asked"
+        ]
+       ]
+      },
+      "shortens": 0,
+      "lets_out": "",
+      "back_actions": "",
+      "at_cast": {
+       "_dict": []
+      }
+     },
+     {
+      "_t": "ClassActive",
+      "aid": "eat_mana",
+      "name": "\u0411\u0435\u0437\u0434\u043e\u043d\u043d\u043e\u0435 \u0431\u0440\u044e\u0445\u043e: \u0435\u0434\u0430 \u0434\u043b\u044f \u0440\u043e\u0441\u0442\u0430 \u043c\u0430\u043d\u044b",
+      "text": "\u0412\u0442\u0440\u043e\u0435 \u0431\u043e\u043b\u044c\u0448\u0435, \u0435\u0441\u043b\u0438 \u0442\u0440\u0435\u043d\u0438\u0440\u043e\u0432\u043a\u0430 \u043f\u043e\u0439\u0434\u0451\u0442 \u043d\u0430 \u0443\u0432\u0435\u043b\u0438\u0447\u0435\u043d\u0438\u0435 \u043c\u0430\u043d\u044b: 30 \u00d7 \u0443\u0440\u043e\u0432\u0435\u043d\u044c \u043f\u0440\u0435\u0434\u043c\u0435\u0442\u0430.",
+      "spend": "",
+      "drop_status": "",
+      "set_overload": -1,
+      "add_status": "",
+      "hover": [],
+      "min_overload": "",
+      "ask": "food_ilvl",
+      "ask_adds": "",
+      "moves": false,
+      "ask_formula": "30 * asked",
+      "counts_attack": null,
+      "actions": 0,
+      "throw": {
+       "_dict": []
+      },
+      "choose": "",
+      "options": [],
+      "status_amount": "",
+      "needs_status": "",
+      "free_while": "",
+      "ends_status": "",
+      "ask_pool": "",
+      "tells": false,
+      "toggle": false,
+      "needs_cond": "",
+      "status_pay_every": "",
+      "status_rounds": "",
+      "ask_max": "",
+      "actions_by": "",
+      "reactions": 0,
+      "mend": {
+       "_dict": []
+      },
+      "to_cards": "",
+      "summons": "",
+      "gives": {
+       "_dict": [
+        [
+         "training",
+         "30 * asked"
+        ]
+       ]
+      },
+      "shortens": 0,
+      "lets_out": "",
+      "back_actions": "",
+      "at_cast": {
+       "_dict": []
+      }
+     }
+    ],
     "metamagic": null,
     "at_start": false,
     "stance_price": [],
@@ -1957,38 +2072,13 @@
     "cost": 0,
     "condition_tag": "none",
     "effects": [],
-    "triggers": [
-     {
-      "_t": "Trigger",
-      "tid": "hunt_pay",
-      "event": "manual",
-      "text": "Hunt for incarnations: spend 4 mana",
-      "action": "change_resource",
-      "target": "mana",
-      "amount": -4,
-      "params": {
-       "_dict": []
-      }
-     },
-     {
-      "_t": "Trigger",
-      "tid": "hunt",
-      "event": "manual",
-      "text": "Hunt for incarnations: +1 fire / acid damage until the end of combat",
-      "action": "add_status",
-      "target": "hunt_for_incarnations",
-      "amount": 0,
-      "params": {
-       "_dict": []
-      }
-     }
-    ],
+    "triggers": [],
     "rerolls": [],
     "pools": [],
     "natural_attacks": [],
     "held_by": "",
     "held_kept": true,
-    "text": "At the start of combat, an instant action: spend 4 mana for +1 fire or acid damage on all attacks and spells until the end of combat; cumulative (every use adds one stack). Press 'spend 4 mana', then '+1 stack'.",
+    "text": "At the start of combat, an instant action: spend 4 mana for +1 fire or acid damage on all attacks and spells until the end of combat; cumulative (every use adds one stack). One press = one use.",
     "needs": "",
     "usage": null,
     "granted_maneuvers": [],
@@ -2011,7 +2101,58 @@
     "choice_kind": "",
     "choice": "",
     "choice_tier": "",
-    "actives": [],
+    "actives": [
+     {
+      "_t": "ClassActive",
+      "aid": "hunt",
+      "name": "\u041e\u0445\u043e\u0442\u0430 \u043d\u0430 \u0432\u043e\u043f\u043b\u043e\u0449\u0435\u043d\u0438\u044f",
+      "text": "4 \u043c\u0430\u043d\u044b: +1 \u0443\u0440\u043e\u043d\u0430 \u043e\u0433\u043d\u0451\u043c \u0438\u043b\u0438 \u043a\u0438\u0441\u043b\u043e\u0442\u043e\u0439 \u043a\u043e \u0432\u0441\u0435\u043c \u0430\u0442\u0430\u043a\u0430\u043c \u0438 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u044f\u043c \u0434\u043e \u043a\u043e\u043d\u0446\u0430 \u0431\u043e\u044f. \u041a\u0430\u0436\u0434\u043e\u0435 \u043d\u043e\u0432\u043e\u0435 \u043d\u0430\u0436\u0430\u0442\u0438\u0435 \u0441\u0442\u043e\u0438\u0442 \u0435\u0449\u0451 4 \u043c\u0430\u043d\u044b \u0438 \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u0442 \u0435\u0449\u0451 +1.",
+      "spend": "res:mana:4",
+      "drop_status": "",
+      "set_overload": -1,
+      "add_status": "hunt_for_incarnations",
+      "hover": [],
+      "min_overload": "",
+      "ask": "",
+      "ask_adds": "",
+      "moves": false,
+      "ask_formula": "",
+      "counts_attack": null,
+      "actions": 0,
+      "throw": {
+       "_dict": []
+      },
+      "choose": "",
+      "options": [],
+      "status_amount": "",
+      "needs_status": "",
+      "free_while": "",
+      "ends_status": "",
+      "ask_pool": "",
+      "tells": false,
+      "toggle": false,
+      "needs_cond": "",
+      "status_pay_every": "",
+      "status_rounds": "",
+      "ask_max": "",
+      "actions_by": "",
+      "reactions": 0,
+      "mend": {
+       "_dict": []
+      },
+      "to_cards": "",
+      "summons": "",
+      "gives": {
+       "_dict": []
+      },
+      "shortens": 0,
+      "lets_out": "",
+      "back_actions": "",
+      "at_cast": {
+       "_dict": []
+      }
+     }
+    ],
     "metamagic": null,
     "at_start": false,
     "stance_price": [],
@@ -2348,6 +2489,12 @@
       },
       "to_cards": "",
       "summons": "",
+      "gives": {
+       "_dict": []
+      },
+      "shortens": 0,
+      "lets_out": "",
+      "back_actions": "",
       "at_cast": {
        "_dict": []
       }
@@ -2439,6 +2586,12 @@
       },
       "to_cards": "",
       "summons": "familiar",
+      "gives": {
+       "_dict": []
+      },
+      "shortens": 0,
+      "lets_out": "",
+      "back_actions": "",
       "at_cast": {
        "_dict": []
       }
@@ -2517,6 +2670,7 @@
       "lasted": 0,
       "every_turn": false,
       "most": "",
+      "loses_dex": true,
       "changed": []
      }
     ],
@@ -2966,7 +3120,7 @@
     "natural_attacks": [],
     "held_by": "",
     "held_kept": true,
-    "text": "\u041e\u0441\u043e\u0431\u0430\u044f \u0447\u0435\u0440\u0442\u0430 (\u043f\u0430\u043a\u0435\u0442 55): \u0434\u0430\u0451\u0442 \u0433\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c (\u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436 \u0443\u043c\u0435\u0435\u0442 \u0447\u0438\u0442\u0430\u0442\u044c \u0438 \u043f\u0438\u0441\u0430\u0442\u044c). \u0426\u0435\u043d\u0430 100 (\u043b\u0438\u0441\u0442 \u041a\u043b\u0435\u043c\u0435\u043d\u0442\u0438\u043d\u0430, \u00ab\u041e\u0441\u043e\u0431\u043e\u0435: \u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c 100\u00bb). \u0427\u0438\u0441\u0435\u043b \u043b\u0438\u0441\u0442\u0430 \u043d\u0435 \u043c\u0435\u043d\u044f\u0435\u0442.",
+    "text": "\u041e\u0441\u043e\u0431\u0430\u044f \u0447\u0435\u0440\u0442\u0430: \u0434\u0430\u0451\u0442 \u0433\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c (\u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436 \u0443\u043c\u0435\u0435\u0442 \u0447\u0438\u0442\u0430\u0442\u044c \u0438 \u043f\u0438\u0441\u0430\u0442\u044c). \u0426\u0435\u043d\u0430 100 (\u043b\u0438\u0441\u0442 \u041a\u043b\u0435\u043c\u0435\u043d\u0442\u0438\u043d\u0430, \u00ab\u041e\u0441\u043e\u0431\u043e\u0435: \u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c 100\u00bb). \u0427\u0438\u0441\u0435\u043b \u043b\u0438\u0441\u0442\u0430 \u043d\u0435 \u043c\u0435\u043d\u044f\u0435\u0442.",
     "needs": "",
     "usage": null,
     "granted_maneuvers": [],
@@ -3087,7 +3241,63 @@
     "choice_kind": "",
     "choice": "",
     "choice_tier": "",
-    "actives": [],
+    "actives": [
+     {
+      "_t": "ClassActive",
+      "aid": "turn",
+      "name": "\u041d\u0430\u0443\u0447\u043d\u043e\u0435 \u043a\u043e\u043b\u0434\u043e\u0432\u0441\u0442\u0432\u043e: \u0433\u043b\u0443\u0448\u0435\u043d\u0438\u0435 \u0432 \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0443",
+      "text": "\u041a\u0430\u0436\u0434\u044b\u0435 20% \u043f\u0440\u043e\u0432\u0430\u043b\u0430 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0439 \u0434\u043e \u043a\u043e\u043d\u0446\u0430 \u0431\u043e\u044f \u0441\u0442\u0430\u043d\u043e\u0432\u044f\u0442\u0441\u044f 1 \u0440\u0430\u0443\u043d\u0434\u043e\u043c \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0438. \u041f\u043e \u0436\u0435\u043b\u0430\u043d\u0438\u044e.",
+      "spend": "",
+      "drop_status": "",
+      "set_overload": -1,
+      "add_status": "",
+      "hover": [],
+      "min_overload": "",
+      "ask": "mute_pct",
+      "ask_adds": "",
+      "moves": false,
+      "ask_formula": "asked / 20",
+      "counts_attack": null,
+      "actions": 0,
+      "throw": {
+       "_dict": []
+      },
+      "choose": "",
+      "options": [],
+      "status_amount": "",
+      "needs_status": "",
+      "free_while": "",
+      "ends_status": "",
+      "ask_pool": "",
+      "tells": false,
+      "toggle": false,
+      "needs_cond": "",
+      "status_pay_every": "",
+      "status_rounds": "",
+      "ask_max": "",
+      "actions_by": "",
+      "reactions": 0,
+      "mend": {
+       "_dict": []
+      },
+      "to_cards": "",
+      "summons": "",
+      "gives": {
+       "_dict": [
+        [
+         "overload",
+         "asked / 20"
+        ]
+       ]
+      },
+      "shortens": 0,
+      "lets_out": "",
+      "back_actions": "",
+      "at_cast": {
+       "_dict": []
+      }
+     }
+    ],
     "metamagic": null,
     "at_start": false,
     "stance_price": [],
@@ -3174,6 +3384,12 @@
       },
       "to_cards": "",
       "summons": "",
+      "gives": {
+       "_dict": []
+      },
+      "shortens": 0,
+      "lets_out": "",
+      "back_actions": "",
       "at_cast": {
        "_dict": []
       }
@@ -5151,7 +5367,7 @@
          ],
          [
           "desc",
-          "\u041e\u0441\u043e\u0431\u0430\u044f \u0447\u0435\u0440\u0442\u0430 (\u043f\u0430\u043a\u0435\u0442 55): \u0434\u0430\u0451\u0442 \u0433\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c (\u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436 \u0443\u043c\u0435\u0435\u0442 \u0447\u0438\u0442\u0430\u0442\u044c \u0438 \u043f\u0438\u0441\u0430\u0442\u044c). \u0426\u0435\u043d\u0430 100 (\u043b\u0438\u0441\u0442 \u041a\u043b\u0435\u043c\u0435\u043d\u0442\u0438\u043d\u0430, \u00ab\u041e\u0441\u043e\u0431\u043e\u0435: \u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c 100\u00bb). \u0427\u0438\u0441\u0435\u043b \u043b\u0438\u0441\u0442\u0430 \u043d\u0435 \u043c\u0435\u043d\u044f\u0435\u0442."
+          "\u041e\u0441\u043e\u0431\u0430\u044f \u0447\u0435\u0440\u0442\u0430: \u0434\u0430\u0451\u0442 \u0433\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c (\u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436 \u0443\u043c\u0435\u0435\u0442 \u0447\u0438\u0442\u0430\u0442\u044c \u0438 \u043f\u0438\u0441\u0430\u0442\u044c). \u0426\u0435\u043d\u0430 100 (\u043b\u0438\u0441\u0442 \u041a\u043b\u0435\u043c\u0435\u043d\u0442\u0438\u043d\u0430, \u00ab\u041e\u0441\u043e\u0431\u043e\u0435: \u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c 100\u00bb). \u0427\u0438\u0441\u0435\u043b \u043b\u0438\u0441\u0442\u0430 \u043d\u0435 \u043c\u0435\u043d\u044f\u0435\u0442."
          ],
          [
           "text_only",
@@ -6843,7 +7059,7 @@
    "divine": false,
    "spell_failure_mode": "",
    "own_professionalism": true,
-   "notes": "Package 45: the owner text gives no class skills, skill points or proficiency (Q337). Spellbook: 50% on learning spells.",
+   "notes": "The class text gives no class skills, skill points or proficiency. Spellbook: 50% on learning spells.",
    "typed_numbers": true,
    "professionalism_text": "\u041f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c:\n\u041a\u0430\u0436\u0434\u044b\u0439 \u0440\u0430\u0437, \u043a\u043e\u0433\u0434\u0430 \u0412\u044b \u0431\u0435\u0440\u0435\u0442\u0435 \u043f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c, \u0412\u044b \u0438\u0437\u0443\u0447\u0430\u0435\u0442\u0435 \u043e\u0434\u043d\u043e \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0435 \u0412\u0430\u0448\u0435\u0433\u043e \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043a\u0440\u0443\u0433\u0430.\n\n\u041a\u043e\u0433\u0434\u0430 \u0412\u044b \u0431\u0435\u0440\u0435\u0442\u0435 \u043f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u0438\u0437\u043c \u043f\u0435\u0440\u0432\u044b\u0439 \u0440\u0430\u0437, \u0412\u044b \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u0442\u0435 \u0434\u0432\u0435 \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u0438, \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0435 \u043d\u0438\u0436\u0435:\n\u041d\u0430\u0443\u0447\u043d\u043e\u0435 \u043a\u043e\u043b\u0434\u043e\u0432\u0441\u0442\u0432\u043e: \u041f\u043e\u043b\u0443\u0447\u0430\u044e\u0449\u0438\u0439 \u0448\u0430\u043d\u0441 \u043f\u0440\u043e\u0432\u0430\u043b\u0430 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u0439 \u043e\u0442 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u044f \u0441\u043e\u044e\u0437\u043d\u0438\u043a\u0430\u043c\u0438 \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e \u0432\u043e\u043e\u0440\u0443\u0436\u0435\u043d\u0438\u044f \u0432\u043e\u043b\u0448\u0435\u0431\u043d\u0438\u043a \u043c\u043e\u0436\u0435\u0442 \u0432\u043c\u0435\u0441\u0442\u043e \u044d\u0442\u043e\u0433\u043e \u043f\u0440\u0435\u043e\u0431\u0440\u0430\u0437\u043e\u0432\u0430\u0442\u044c \u201c\u0448\u0430\u043d\u0441 \u043f\u0440\u043e\u0432\u0430\u043b\u0430 \u0434\u043e \u043a\u043e\u043d\u0446\u0430 \u0431\u043e\u044f\u201d \u0432 \u0440\u0430\u0443\u043d\u0434\u044b \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0438, \u043f\u043e \u043a\u0443\u0440\u0441\u0443 20% \u0433\u043b\u0443\u0448\u0435\u043d\u0438\u044f - 1 \u0440\u0430\u0443\u043d\u0434.\n\u041e\u043d \u043c\u043e\u0436\u0435\u0442 \u043d\u0435 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c \u044d\u0442\u0443 \u043e\u0441\u043e\u0431\u0435\u043d\u043d\u043e\u0441\u0442\u044c, \u0435\u0441\u043b\u0438 \u043d\u0435 \u0445\u043e\u0447\u0435\u0442.\n\u041a\u043e\u043d\u0442\u0440\u043e\u043b\u044c \u043f\u043e\u043b\u044f:\n\u041f\u043e \u0441\u0432\u043e\u0435\u043c\u0443 \u0436\u0435\u043b\u0430\u043d\u0438\u044e \u0432\u043e\u043b\u0448\u0435\u0431\u043d\u0438\u043a \u043c\u043e\u0436\u0435\u0442 \u043c\u0433\u043d\u043e\u0432\u0435\u043d\u043d\u044b\u043c \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043c \u043d\u0430\u0447\u0430\u0442\u044c \u0441\u0432\u043e\u0439 \u043f\u0435\u0440\u0432\u044b\u0439 \u0440\u0430\u0443\u043d\u0434 \u0441 \u0447\u0435\u0442\u044b\u0440\u044c\u043c\u044f \u0440\u0430\u0443\u043d\u0434\u0430\u043c\u0438 \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0438, \u043a\u0430\u043a \u0435\u0441\u043b\u0438 \u0431\u044b \u043f\u0440\u043e\u0438\u0437\u043d\u0435\u0441 \u043a\u0430\u043d\u0442\u0440\u0438\u043f 0 \u043a\u0440\u0443\u0433\u0430. \u042d\u0442\u043e \u0442\u0440\u0430\u0442\u0438\u0442 \u0447\u0438\u0441\u043b\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b\u0445 \u0435\u043c\u0443 \u043a\u0430\u043d\u0442\u0440\u0438\u043f\u043e\u0432 \u0432 \u0434\u0435\u043d\u044c.",
    "module": "",

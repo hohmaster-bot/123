@@ -10,7 +10,7 @@
  "title": "Statuses of spells, circles 0-3 (made by the tool, auto: check)",
  "source": {
   "id": "classic",
-  "name": "Pathfinder 1e (OGL)",
+  "name": "Pathfinder 1e",
   "name_i18n": {
    "en": "Pathfinder 1e (OGL)"
   }
@@ -32,7 +32,7 @@
      "btype": "enhancement"
     }
    ],
-   "text": "Статус заклинания «Bear's Endurance» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Bear's Endurance»."
   },
   {
    "id": "spellauto_bull_s_strength",
@@ -50,7 +50,7 @@
      "btype": "enhancement"
     }
    ],
-   "text": "Статус заклинания «Bull's Strength» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Bull's Strength»."
   },
   {
    "id": "spellauto_cat_s_grace",
@@ -68,7 +68,7 @@
      "btype": "enhancement"
     }
    ],
-   "text": "Статус заклинания «Cat's Grace» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Cat's Grace»."
   },
   {
    "id": "spellauto_desecrate",
@@ -91,7 +91,7 @@
      "btype": "profane"
     }
    ],
-   "text": "Статус заклинания «Desecrate» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Desecrate»."
   },
   {
    "id": "spellauto_eagle_s_splendor",
@@ -109,7 +109,7 @@
      "btype": "enhancement"
     }
    ],
-   "text": "Статус заклинания «Eagle's Splendor» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Eagle's Splendor»."
   },
   {
    "id": "spellauto_enlarge_person",
@@ -131,7 +131,7 @@
      "value": -1
     }
    ],
-   "text": "Статус заклинания «Enlarge Person» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Enlarge Person»."
   },
   {
    "id": "spellauto_fox_s_cunning",
@@ -149,7 +149,7 @@
      "btype": "enhancement"
     }
    ],
-   "text": "Статус заклинания «Fox's Cunning» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Fox's Cunning»."
   },
   {
    "id": "spellauto_heroism",
@@ -177,7 +177,7 @@
      "btype": "morale"
     }
    ],
-   "text": "Статус заклинания «Heroism» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Heroism»."
   },
   {
    "id": "spellauto_owl_s_wisdom",
@@ -195,7 +195,7 @@
      "btype": "enhancement"
     }
    ],
-   "text": "Статус заклинания «Owl's Wisdom» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Owl's Wisdom»."
   },
   {
    "id": "spellauto_rage",
@@ -222,7 +222,7 @@
      "value": -2
     }
    ],
-   "text": "Статус заклинания «Rage» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Rage»."
   },
   {
    "id": "spellauto_reduce_person",
@@ -244,7 +244,7 @@
      "value": 1
     }
    ],
-   "text": "Статус заклинания «Reduce Person» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Reduce Person»."
   },
   {
    "id": "spellauto_resistance",
@@ -262,7 +262,7 @@
      "btype": "resistance"
     }
    ],
-   "text": "Статус заклинания «Resistance» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Resistance»."
   },
   {
    "id": "spellauto_shield_other",
@@ -285,7 +285,7 @@
      "btype": "resistance"
     }
    ],
-   "text": "Статус заклинания «Shield Other» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Shield Other»."
   },
   {
    "id": "spellauto_retribution",
@@ -302,7 +302,7 @@
      "value": -4
     }
    ],
-   "text": "Статус заклинания «Retribution» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Retribution»."
   },
   {
    "id": "spellauto_delusional_pride",
@@ -323,7 +323,7 @@
      "value": -2
     }
    ],
-   "text": "Статус заклинания «Delusional Pride» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Delusional Pride»."
   },
   {
    "id": "spellauto_haunting_choir",
@@ -344,7 +344,7 @@
      "value": -2
     }
    ],
-   "text": "Статус заклинания «Haunting Choir» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Haunting Choir»."
   },
   {
    "id": "spellauto_unprepared_combatant",
@@ -361,7 +361,7 @@
      "value": -4
     }
    ],
-   "text": "Статус заклинания «Unprepared Combatant» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Unprepared Combatant»."
   },
   {
    "id": "spellauto_orchid_s_drop",
@@ -379,7 +379,7 @@
      "btype": "alchemical"
     }
    ],
-   "text": "Статус заклинания «Orchid's Drop» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Orchid's Drop»."
   },
   {
    "id": "spellauto_ablative_barrier",
@@ -397,7 +397,7 @@
      "btype": "armor"
     }
    ],
-   "text": "Статус заклинания «Ablative Barrier» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Ablative Barrier»."
   },
   {
    "id": "spellauto_pup_shape",
@@ -415,7 +415,7 @@
      "btype": "size"
     }
    ],
-   "text": "Статус заклинания «Pup Shape» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Pup Shape»."
   },
   {
    "id": "spellauto_ironbeard",
@@ -433,7 +433,7 @@
      "btype": "armor"
     }
    ],
-   "text": "Статус заклинания «Ironbeard» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Ironbeard»."
   },
   {
    "id": "spellauto_blood_armor",
@@ -451,7 +451,7 @@
      "btype": "enhancement"
     }
    ],
-   "text": "Статус заклинания «Blood Armor» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Blood Armor»."
   },
   {
    "id": "spellauto_shield_companion",
@@ -474,7 +474,7 @@
      "btype": "resistance"
     }
    ],
-   "text": "Статус заклинания «Shield Companion» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Shield Companion»."
   },
   {
    "id": "spellauto_stunning_barrier",
@@ -497,7 +497,7 @@
      "btype": "resistance"
     }
    ],
-   "text": "Статус заклинания «Stunning Barrier» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Stunning Barrier»."
   },
   {
    "id": "spellauto_unliving_rage",
@@ -524,7 +524,7 @@
      "value": -2
     }
    ],
-   "text": "Статус заклинания «Unliving Rage» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Unliving Rage»."
   },
   {
    "id": "spellauto_inflict_pain",
@@ -545,7 +545,7 @@
      "value": -4
     }
    ],
-   "text": "Статус заклинания «Inflict Pain» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Inflict Pain»."
   },
   {
    "id": "spellauto_mental_barrier_i",
@@ -563,7 +563,7 @@
      "btype": "shield"
     }
    ],
-   "text": "Статус заклинания «Mental Barrier I» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Mental Barrier I»."
   },
   {
    "id": "spellauto_pesh_vigor",
@@ -581,7 +581,7 @@
      "btype": "enhancement"
     }
    ],
-   "text": "Статус заклинания «Pesh Vigor» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Pesh Vigor»."
   },
   {
    "id": "spellauto_perfect_placement",
@@ -604,7 +604,7 @@
      "btype": "insight"
     }
    ],
-   "text": "Статус заклинания «Perfect Placement» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Perfect Placement»."
   },
   {
    "id": "spellauto_heckle",
@@ -629,7 +629,7 @@
      "value": -2
     }
    ],
-   "text": "Статус заклинания «Heckle» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Heckle»."
   },
   {
    "id": "spellauto_ferment",
@@ -650,7 +650,7 @@
      "value": -2
     }
    ],
-   "text": "Статус заклинания «Ferment» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Ferment»."
   },
   {
    "id": "spellauto_allied_cloak",
@@ -668,7 +668,7 @@
      "btype": "shield"
     }
    ],
-   "text": "Статус заклинания «Allied Cloak» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Allied Cloak»."
   },
   {
    "id": "spellauto_celestial_companion",
@@ -686,7 +686,7 @@
      "btype": "sacred"
     }
    ],
-   "text": "Статус заклинания «Celestial Companion» (авто, проверить): эффекты взяты из чисел текста OGL."
+   "text": "Статус заклинания «Celestial Companion»."
   }
  ]
 }

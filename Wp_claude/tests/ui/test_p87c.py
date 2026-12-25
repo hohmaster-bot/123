@@ -86,11 +86,11 @@ def _():
     return rolls(w)
 
 
-@S.case("no roll", "Fireball stays as it was: nothing to hit is thrown and the wheel has no cells behind it", ([], ()))
+@S.case("no roll", "Fireball: nothing to hit is thrown; package 91: the wheel has its damage behind it", ([], ("hurt",)))
 def _():
     s, w = hero("ball", "fireball")
     act.cast(w, s, w.tr, rc._run(w), spid(s))
-    return [x for x in rolls(w) if "1d20" in x], rw.of(s, w.tr, cell(s))
+    return [x for x in rolls(w) if "1d20" in x], tuple(x.do[0] for x in rw.of(s, w.tr, cell(s)))
 
 
 @S.case("wheel", "two cells: the roll and the damage; the first casts, the second throws the damage of that cast",
@@ -107,6 +107,7 @@ def _():
 @S.case("no damage", "a spell whose damage the program does not know has only the circle of the roll", ("cast",))
 def _():
     s, w = hero("frost", "ray_of_frost")
+    s.character = replace(s.character, spells=tuple(replace(x, damage=()) for x in s.character.spells))
     return tuple(x.do[0] for x in rw.of(s, w.tr, cell(s)))
 
 

@@ -67,6 +67,24 @@ def ac_words(tr, block):
     return out
 
 
+def ac_tip(tr, block):
+    """The hover of the AC line: what the card does not know, then the rolls of the enemy against flat-footed and touch."""
+    from wp.app import ladder_text as lt
+    d = block["defence"]
+    out = [] if d["loses_dex"] else [tr("creature.keeps_dex")]
+    if not d["flat_known"] and d["flat_footed"] is not None:
+        out.append(tr("creature.flat_unknown"))
+    parts = tuple((tr("ladder.name." + k), d[p]) for k, p in (("flat_footed", "flat_parts"), ("touch", "touch_parts")) if d[p])
+    return "\n".join(out + ([lt.titled(tr, parts)] if parts else []))
+
+
+def side_tip(tr, block, cell):
+    """The hover of one side: its name and the rolls of the enemy against it."""
+    from wp.app import ladder_text as lt
+    parts = block["defence"]["ladders"].get(cell)
+    return tr("ac_cell." + cell) + ("\n" + lt.side(tr, parts) if parts else "")
+
+
 def life_words(tr, h):
     """The rounds left, or that it is off."""
     if not h["active"]:

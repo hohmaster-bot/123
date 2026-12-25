@@ -74,5 +74,18 @@ metamagic surcharge stays in mana (assumption, open question). Not enough = refu
   no rolls; Empower shows "x150%", Maximize "максимум N".
 - Examples: Fireball 1d6 per level, max 10d6 (level 5 = 5d6, level 12 = 10d6); "+1d6 каждые 2 уровня" = 1 die per 2
   levels; Magic Missile "1d4+1 за ракету, +1 ракета за 2 уровня после 1-го, макс 5" fits the formulas: dice and flat
-  min(1 + (level - 1) / 2, 5) (level 9 = 5d4+5). Shipped with damage data: Fireball, Lightning Bolt, Cone of Cold,
-  Burning Hands, Shocking Grasp, Magic Missile; the other classic spells keep the damage in the text (Edit).
+  min(1 + (level - 1) / 2, 5) (level 9 = 5d4+5).
+- [OWNER 2026-12-25 20:18, package 91] "If there is no button of the damage, it should be added." Every shipped spell and
+  power whose text names dice has them as data (655 entries) or a written reason why not (240: a duration, a number of
+  targets, a check, an example, a weapon ...). The numbers come only from the description. Three more fields of a part:
+  what it is (damage, healing, temporary HP, nonlethal damage, bleeding, damage of a characteristic, negative levels ...),
+  the case (the living, the undead, every round, after a successful save ...; "with the one before" = one throw with the
+  part above it), how many throws one cast makes (rays: each has its own roll to hit and its own tick).
+- The throws of a spell: the parts of one thing for one case are one throw. The first throw is the ordinary one: its button
+  "Damage 5d6" / "Healing 1d8+5" stands in the row of the list, the others under "v" beside it. The wheel: up to three parts
+  behind the sector. The small menu of a quick cell: all of them. After the cast it is "the last spell" (its button, the
+  other cases, the ticks of the rays) when the throw follows the cast itself; "every round" and the like are thrown by
+  their own button and do not push out the last attack. A throw never costs mana or actions.
+- Pain and morale act only on a damage roll (damage, nonlethal damage), not on healing or the rest. [ARCHITECT, Q629]
+- "1d6 per two levels" at level 1 is 0 dice, as the text says. [Q630] A power counts the dice of its base price; what more
+  points give stays in the text.

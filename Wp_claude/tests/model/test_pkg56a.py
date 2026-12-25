@@ -62,12 +62,12 @@ SEED = ("flanked", "haste", "entangled", "fatigued", "frightened", "dazed", "inv
 
 def _seed():
     es = [STATUSES[i] for i in SEED]
-    return (len(es), all(e.get("module") == "classic" for e in es), all(e["text"].startswith("\u0421\u0435\u043c\u044f, \u0430\u0432\u0442\u043e\u0440 \u0437\u0430\u043f\u043e\u043b\u043d\u0438\u0442")
+    return (len(es), all(e.get("module") == "classic" for e in es), all(e["text"] and "OGL" not in e["text"]
                                                                        for e in es if e["id"] != "flanked"),
             [e["name"] for e in es], STATUSES["rage_example"]["name"])
 
 
-S.case("seed", "9 OGL conditions of module classic, marked 'semya, avtor zapolnit', Russian names; the owner's rage",
+S.case("seed", "9 OGL conditions of module classic, without the words of the makers (package 91), Russian names; the owner's rage",
        (9, True, True, ["\u0424\u043b\u0430\u043d\u043a\u0438\u0440\u043e\u0432\u0430\u043d", "\u0423\u0441\u043a\u043e\u0440\u0435\u043d\u0438\u0435", "\u0417\u0430\u043f\u0443\u0442\u0430\u043d", "\u0423\u0442\u043e\u043c\u043b\u0451\u043d", "\u0418\u0441\u043f\u0443\u0433\u0430\u043d", "\u041e\u0448\u0435\u043b\u043e\u043c\u043b\u0451\u043d", "\u041d\u0435\u0432\u0438\u0434\u0438\u043c\u043e\u0441\u0442\u044c",
                         "\u0417\u0430\u043c\u0435\u0434\u043b\u0435\u043d\u0438\u0435", "\u0422\u043e\u0448\u043d\u043e\u0442\u0430"], "\u042f\u0440\u043e\u0441\u0442\u044c (\u043f\u0440\u0438\u043c\u0435\u0440)"))(_seed)
 

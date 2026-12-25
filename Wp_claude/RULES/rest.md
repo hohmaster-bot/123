@@ -32,6 +32,11 @@ Terms: BP (БП) = pain threshold, a resource shown "cur of max" (e.g. 4/4). Bal
   all spirit, all stats (stat damage; NOT permanent stat damage).
   HP is restored to max, so temp pain from negative HP is gone too.
 - Long rest also resets overload to 0 and sets balance to its max [OWNER confirmed].
+- [OWNER 2026-12-25 20:18, package 91] ALL resources come back: the pools of classes and races too (the fuel of the Mekhanik,
+  the static of the Azana), and the creatures of the hero (summons.md "Playing a creature"). What stays: a COUNTER that is
+  collected from 0 (passion, echo, rhythm, spark, tokens, waves, harvest, charges of a barrier) and what a text ties to a
+  combat, a month, a session, a cycle or fills by a press of its own. The whole list with reasons:
+  tests/model/test_p91_rest.py STAYS; a new entry that is not in it fails the test.
 - Does NOT restore only injuries and curses. Temp HP is not touched (a possible checkbox "clear temp HP" later).
 - Items with charges get checkbox "restore charges on long rest"; consumables are not restored.
 - Long rest NEVER clears trauma points (OT), comfort, or injury charges: those are reset by hand only [OWNER confirmed].

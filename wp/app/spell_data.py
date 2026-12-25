@@ -140,7 +140,7 @@ def damage(session, rec, metamagic=None):
     out = []
     for d in raw or ():
         try:
-            c = sdm.component(damage_component(d), ch.level)
+            c = sdm.component(damage_component(d), ch.level, sdm.scores(ch))
         except Exception:                  # noqa: BLE001 - a broken catalog damage is not shown (views never raise)
             continue
         top = c["dice_count"] * int(c["die_size"]) + c["flat"]

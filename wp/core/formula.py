@@ -18,7 +18,7 @@ validate(expr) raises FormulaError with a clear reason; evaluate(expr, values) r
 import math
 from fractions import Fraction
 
-SHEET_VARIABLES = ("hp_max", "mana_max", "base_slots", "pain", "morale", "balance_max", "spirit_max", "bp_max",
+SHEET_VARIABLES = ("hp", "hp_max", "mana_max", "base_slots", "pain", "morale", "balance_max", "spirit_max", "bp_max",
                    "comfort_max", "speed", "in_combat")
 VARIABLES = ("level", "lvl", "str_mod", "dex_mod", "con_mod", "int_mod", "wis_mod", "cha_mod", "bab", "stacks",
              "overload", "professionalism") + SHEET_VARIABLES + ("max_circle", "armor_ac",   # package 54 (Q366, Q367)

@@ -157,7 +157,7 @@ def build(text):
 def write(entries):
     data = {"kind": "spells", "format": 1, "title": "Spells (Pathfinder 1e, OGL)", "counter": 0, "retired": [],
             "meta": {"source_url": URL, "licence": "Open Game License 1.0a (Open Game Content)"},
-            "source": {"id": MODULE, "name": "Pathfinder 1e (OGL)", "name_i18n": {"en": "Pathfinder 1e (OGL)"}},
+            "source": {"id": MODULE, "name": "Pathfinder 1e", "name_i18n": {"en": "Pathfinder 1e"}},
             "entries": entries}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with io.open(OUT, "w", encoding="utf-8", newline="\n") as f:

@@ -22,7 +22,7 @@
    "flags": [
     "finesse"
    ],
-   "desc": "Attacks with finesse weapons may use Dex instead of Str (the better of Str/Dex, combat.md Maneuvers)."
+   "desc": "Attacks with finesse weapons may use Dex instead of Str (the better of Str/Dex)."
   },
   {
    "id": "two_weapon_fighting",
@@ -33,7 +33,7 @@
    "flags": [
     "twf"
    ],
-   "desc": "Primary hand penalty -2 less, off-hand penalty -6 less (combat.md two-weapon fighting)."
+   "desc": "Primary hand penalty -2 less, off-hand penalty -6 less."
   },
   {
    "id": "me_liquescit",
@@ -41,7 +41,7 @@
    "sample": true,
    "cost": 200,
    "is_stance": true,
-   "desc": "Stance (combat.md): no dodge bonus to AC, cannot be flanked.",
+   "desc": "Stance: no dodge bonus to AC, cannot be flanked.",
    "effects": [
     {
      "target": "block_bonus",
@@ -122,7 +122,7 @@
    "sample": false,
    "name_en": "Literacy",
    "cost": 100,
-   "desc": "Особая черта (пакет 55): даёт грамотность (персонаж умеет читать и писать). Цена 100 (лист Клементина, «Особое: Грамотность 100»). Чисел листа не меняет.",
+   "desc": "Особая черта: даёт грамотность (персонаж умеет читать и писать). Цена 100 (лист Клементина, «Особое: Грамотность 100»). Чисел листа не меняет.",
    "text_only": "описание"
   },
   {

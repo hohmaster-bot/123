@@ -253,7 +253,7 @@ class GearPage(Page):
                                                      [k for k in self.CARD_ORDER if k in fit]))
 
     def use(self, it):
-        return act.use_item(self.run, it)
+        return act.use_item(self.run, it, self.block.win)
 
     def activate(self, it):
         r, line = act.activate_item(self.block.win, self._tr, self.run, it)

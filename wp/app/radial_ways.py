@@ -7,6 +7,7 @@ from wp.app import icons as ic
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import special_rows as sr
+from wp.app import spell_throws as spt
 from wp.app import standard_rows as sdr
 from wp.app import strikes as st
 from wp.i18n import numbers as num
@@ -16,7 +17,7 @@ from wp.rules_data import rules as rd
 from wp.settings.radial_menus import outer_off, outer_scroll
 
 SPECIAL, AIMED, AGGRESSIVE, MANEUVER, STANDARD = "special", std.AIMED, std.AGGRESSIVE, "maneuver", "standard"
-CAST, HURT = "cast", "hurt"             # package 87A2 C3: the two throws of a spell that must hit
+CAST, HURT = "cast", "hurt"             # package 87A2 C3: the throws of a spell
 NL = "\n"
 
 
@@ -134,19 +135,25 @@ def _standard(session, tr, cell):
 
 
 def _spell(session, tr, cell):
-    """A spell with a roll to hit: the cast with its roll, the damage as a throw of its own. The others have no ways."""
+    """A spell that throws: with a roll to hit the cast with its roll, then its damage or healing as a throw of its own
+    (package 91: every spell with dice, at most MOST parts; the others are in the list). The rest have no ways."""
     sp = next((x for x in session.character.spells if x.spid == cell["id"]), None)
-    if sp is None or not sp.hit:
+    groups = spt.groups(session.character, sp) if sp is not None else ()
+    if sp is None or not sp.hit and not groups:
         return ()
-    moment = st.spell_now(tr, session, sp.spid)
-    row = moment.hits[0].row
     why = qc.state(session, tr, session.setting("language"), cell).why
-    bonus = num.signed(row["to_hit"])
-    out = [Way(tr("radial.spell_hit"), bonus, bonus, (CAST, sp.spid),
-               "%s, %s" % (tr("radial.spell_hit_text", n=bonus), tr("throw.hit." + row["hit"])), why)]
-    if row["dice"] or row["damage"] or row["parts"]:
-        text = st.button_text(tr, session, moment)
-        out.append(Way(tr("strike.wheel.hurt"), text, tr("strike.wheel.hurt"), (HURT, sp.spid), tr("strike.damage", text=text)))
+    out = []
+    if sp.hit:
+        row = st.spell_now(tr, session, sp.spid).hits[0].row
+        bonus = num.signed(row["to_hit"])
+        out.append(Way(tr("radial.spell_hit"), bonus, bonus, (CAST, sp.spid),
+                       "%s, %s" % (tr("radial.spell_hit_text", n=bonus), tr("throw.hit." + row["hit"])), why))
+    for i, group in enumerate(groups[:spt.MOST - len(out)]):
+        moment, word = st.spell_now(tr, session, sp.spid, i), spt.word(tr, group)
+        text, case = st.button_text(tr, session, moment), spt.case_words(tr, group)
+        plate = st.named(tr, moment, text) + (" (%s)" % case if case else "")
+        out.append(Way(word, text, spt.capital(case) if i and case else word,
+                       (HURT, sp.spid) + ((i,) if i else ()), plate))
     return tuple(out)
 
 
@@ -165,7 +172,7 @@ def key_of(way):
     if kind == SPECIAL:
         return "%s:%s" % (kind, ids[0])
     if kind in (CAST, HURT):
-        return "%s:%s" % (kind, ids[0])
+        return ":".join([kind] + [str(x) for x in ids])
     if kind in (MANEUVER, STANDARD):
         return "%s:%s:%s" % (kind, ids[0], ids[1])
     return kind

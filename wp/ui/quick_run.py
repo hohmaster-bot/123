@@ -100,7 +100,7 @@ def _item(panel, i, cell):
         return gone(panel)
     fit = act.item_keys(panel.session, it)
     if "use" in fit:
-        r = act.use_item(host.run, it)
+        r = act.use_item(host.run, it, host.win)
         if r is not None and r.ok and it.text:          # package 87B B-1.11: what it does is told at the table
             panel.show_hint(i)
         return r

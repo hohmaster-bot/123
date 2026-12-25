@@ -27,7 +27,8 @@ ITEM_KINDS = convert.ITEM_KINDS      # the kinds that become an item
 IGNORED = ("id", "sample", "source")    # not the content of an entry
 # the formula texts of an entry, by the list they sit in
 FORMULA_ROWS = {"effects": ("value",), "effects_off": ("value",), "effects_on": ("value",), "pools": ("max", "start"),
-                "actions": ("amount",), "damage_parts": ("dice_count", "flat"), "damage": ("dice_count", "flat"),
+                "actions": ("amount",), "damage_parts": ("dice_count", "flat"), "damage": ("dice_count", "flat", "times"),
+                "throws": ("dice_count", "flat", "times"),
                 "numbers": ("formula",), "status_block": ("rounds",)}
 FORMULA_TOP = {"trainings": ("price", "limit")}
 

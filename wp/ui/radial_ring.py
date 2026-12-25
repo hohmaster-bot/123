@@ -49,7 +49,7 @@ def press(win, run, way):
         from wp.ui import run_action
         return run_action.cast(win, win.session, win.tr, run, ids[0])[0]
     if kind == rw.HURT:
-        return rc.throw_damage(win, run, st.spell_now(win.tr, win.session, ids[0]))
+        return rc.throw_damage(win, run, st.spell_now(win.tr, win.session, *ids))
     if kind == rw.STANDARD:
         return rc.copy_standard(win, ids[0], ids[1], run)
     if kind in (rw.SPECIAL, rw.MANEUVER):

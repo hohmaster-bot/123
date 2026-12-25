@@ -1,7 +1,7 @@
 """Combat commands: damage_to_balance, cast_spell, add_status, tick (a hit: hit_cmds.py)."""
 from dataclasses import replace
 
-from wp.commands import changes, press_cmds
+from wp.commands import cast_more, changes, press_cmds
 from wp.commands.action_cmds import pay_press
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import damage as dm
@@ -112,7 +112,7 @@ def _metamagic(ch, fid, up):
 @command
 def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, from_item=False,
                overload=None, penalty_balance=0, spid="", metamagic="", metamagic_up=None, on_self=(),
-               self_ticks=None, self_end="", actions=None, ticks=()):
+               self_ticks=None, self_end="", actions=None, ticks=(), stored=""):
     """Cast: mana/slot, balance, overload (formula or typed value), concentration DC.
     mana_cost None = the circle table (magic.CIRCLE_MANA). Mage, circle 1+: the armor spell penalty
     (spell_view) is added; penalty_balance = the part of it paid with balance (the rest with mana).
@@ -130,7 +130,9 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     character has not learned); self_ticks / self_end = the end the player picked. The cost is paid whatever the
     status does: a status that cannot start is a warning.
     Package 83 B: in combat the cast spends its actions: actions = typed for this cast only, else the number of the
-    spell, else its casting time (cast_actions)."""
+    spell, else its casting time (cast_actions).
+    Package 91: ticks may change the price and keep the spell in a thing; stored = the status that holds this spell: it is
+    let out for one action, without mana, balance and overload (cast_more.py)."""
     if actions is not None and int(actions) < 0:
         raise CommandError("actions below 0", "out_of_range", values=(actions, 0, None), min=0)
     other, sp = "", None                       # package 80: what a cast spends instead of mana                                 # package 80: what a cast spends instead of mana
@@ -180,8 +182,9 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
                         circle0_slots=c0.max if c0 else 0, from_item=from_item, overload=overload,
                         extra_mana=extra - pb, extra_balance=pb)
     cost = replace(cost, overload=max(0, cost.overload + stg.value(ch, "spell_overload")))   # package 17
+    cost = cast_more.cost_of(ch, ticks, circle, cost) if not stored else cast_more.free(ch, stored, spid)       # package 91
     _refuse_short(bridge.to_caster(ch), cost)           # package 54 (owner decision 2): refused, nothing spent
-    paid, left = (ch, None) if other else _cantrip_charge(ch, circle, from_item)
+    paid, left = (ch, None) if other or stored else _cantrip_charge(ch, circle, from_item)
     state, res = mg.cast(bridge.to_caster(paid), cost)
     new = bridge.from_caster(paid, state)
     if not ch.rules_settings.overload_enabled:     # rule switch: the overload counter is not applied (pkg 14 G)
@@ -191,8 +194,8 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     if res.concentration_dc:
         summary += ", concentration DC %d" % res.concentration_dc
     info = {"cost": cost, "paid": cost, "result": res, "penalty": extra, "circle": circle}
-    if other:
-        new, spent = _pay_other(new, spid, other)
+    if other and not stored:
+        new, spent = cast_more.pay_other(new, spid, other)
         info["other"] = spent            # ("charges" / "pool", the name of the resource, how many)
         summary += ", %s -%d" % (spent[1] or spent[0], spent[2])
     if metamagic:
@@ -200,53 +203,20 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
         summary += ", metamagic %s +%d" % (metamagic, up)
     if left is not None:
         info["cantrips_left"] = left
-    new, names, warnings = _on_self(new, spid, on_self, self_ticks, self_end)
+    new, names, warnings = cast_more.on_self(new, spid, on_self, self_ticks, self_end)
     if names:
         info["on_self"] = ", ".join(names)
         summary += ", on self: %s" % info["on_self"]
     if warnings:
         info["warnings"] = warnings
-    new, info = pay_press(new, press.of(sp, cast_actions) if actions is None else int(actions), info)   # package 83 B
+    new, info = pay_press(new, cast_more.ONE if stored else press.of(sp, cast_actions) if actions is None else int(actions), info)   # package 83 B
     new = press_cmds.cast_ticks(new, ticks, circle, info)      # package 87A2: "for this spell" of the abilities
+    new = cast_more.after(new, ticks, circle, sp, info, stored)
     if sp is not None:                         # package 87B: a spell with a roll to hit is an attack of the row
         from wp.model import throws
         new, info = throws.after(new, sp.hit, sp.counts_attack, info)
     new = movement.pressed(new, sp, info)      # package 87A M3
     return commit(new, "cast_spell", summary, info)
-
-
-def _pay_other(ch, spid, spend):
-    """Package 80: (the character, what was spent) of a spell with its own cost: its charges or a resource; short = the
-    whole cast is refused."""
-    from wp.commands import REGISTRY
-    if spend == "charges":
-        return REGISTRY["spend_charge"](ch, owner_kind="spell", owner_id=spid).state, ("charges", "", 1)
-    kind, pid, n = spend.split(":")
-    if kind == "grant":
-        pid = next((p.pid for p in ch.pools if p.source == "spell:%s:%s" % (spid, pid)), pid)
-    name = next((p.name for p in ch.pools if p.pid == pid), pid)
-    return REGISTRY["spend_pool"](ch, pid=pid, n=int(n)).state, ("pool", name, int(n))
-
-
-def _on_self(ch, spid, rows, ticks, end):
-    """(the character, the names of the statuses on it now, the warnings) of the statuses a cast starts."""
-    names, warnings = [], ()
-    for row in rows:
-        try:
-            if isinstance(row, dict):
-                r = REGISTRY["apply_status"](ch, entry=row.get("entry"), source=str(row.get("source") or ""),
-                                             ticks=ticks, end=end)
-            else:
-                r = REGISTRY["spell_status"](ch, spid=spid, index=row, ticks=ticks, end=end)
-        except CommandError as e:
-            if e.reason != "status_already_active":      # it runs until ended: nothing to change
-                warnings = ("spell_status_not_started",)
-                continue
-            names.append(str(e.params["values"][0]))
-            continue
-        ch = r.state
-        names.append(next(s.name for s in ch.statuses if s.sid == r.info["sid"]))
-    return ch, names, warnings
 
 
 @command

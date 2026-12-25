@@ -22,6 +22,9 @@ from wp.model import creature_gear as cg
 from wp.model import creature_live as cl
 from wp.model import summon_types as stt
 from wp.model import summons as sm
+from wp.model import usage as us
+
+RESTED = (us.LONG_REST, us.SHORT_REST, us.COMBAT_START, us.COMBAT_END)    # what a creature has back after a long rest
 
 
 def through(ch, cr, name, **params):
@@ -315,17 +318,24 @@ def combat_over(ch):
 
 
 def rested(ch):
-    """The long rest ends the statuses counted in rounds, as the character's (RULES/rest.md); a destroyed creature that
-    keeps itself is whole again, switched off (package 89B)."""
-    ch = replace(ch, creatures=tuple(replace(c, hp_current=sm.hp_max(ch, c), active=False)
-                                     if cl.live(ch, c).keeps and sm.down(ch, c) else c for c in ch.creatures))
-    if not any(c.statuses for c in ch.creatures):
-        return ch
+    """The long rest is the creature's too (package 91, Q612, RULES/rest.md): the statuses counted in rounds and "until a
+    rest" end, HP, balance and charges are full, its actions are back. A destroyed one that keeps itself is whole again,
+    switched off (package 89B); a simple one that is destroyed stays destroyed."""
+    return replace(ch, creatures=tuple(_rested(ch, c) for c in ch.creatures)) if ch.creatures else ch
+
+
+def _rested(ch, c):
     from wp.commands.resource_cmds import end_round_statuses
-    out = []
-    for c in ch.creatures:
-        if c.statuses:
-            st = stand_of(ch, c)
-            c = cl.back(c, end_round_statuses(st, st)[0])
-        out.append(c)
-    return replace(ch, creatures=tuple(out))
+    fallen, keeps = sm.down(ch, c), cl.live(ch, c).keeps
+    if c.statuses:
+        st = stand_of(ch, c)
+        c = cl.back(c, end_round_statuses(st, st)[0])
+    if fallen and not keeps and c.tier != stt.COMPANION:
+        return c
+    st = stand_of(ch, c)
+    c = cl.back(c, us.status_recharge(st, us.recharge(st, *RESTED), RESTED))
+    items = tuple(replace(i, usage=replace(i.usage, charges_current=max(i.usage.charges_current, i.usage.charges_max)))
+                  if i.usage is not None and i.usage.recharge in RESTED else i for i in c.inventory)
+    c = _fresh(replace(c, inventory=items, hp_current=max(c.hp_current, sm.hp_max(ch, c)),
+                       balance_current=max(c.balance_current, sm.balance_max(ch, c))))
+    return replace(c, active=False) if fallen and keeps else c

@@ -203,6 +203,8 @@ def parse_table(field, raw_rows):
             for k, v in cells.items():
                 if v is None:
                     rec.pop(k, None)
+                elif v == "" and base is not None and k not in rec:
+                    continue                  # package 91: the entry never had it and nobody typed it
                 elif k in rec or (v != known[k] if k in known else v not in ("", 0, False)):
                     rec[k] = v                # a default value is not written into a key the entry never had
             if idf and not rec.get(idf):

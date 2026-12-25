@@ -135,6 +135,7 @@ class CreatureCard(QFrame):
         words.addWidget(self.name)
         self.line = QLabel(cv.SEP.join(x for x in [cv.hp_words(self.tr_, h)] + cv.ac_words(self.tr_, b) + [cv.life_words(self.tr_, h)] if x))
         self.line.setObjectName("danger" if h["down"] else "muted")
+        self.line.setToolTip(cv.ac_tip(self.tr_, b))
         self.line.setWordWrap(True)
         words.addWidget(self.line)
         self.bar = bar(self.win, h, BAR_W if not self.small else BAR_W // 2)
@@ -281,11 +282,13 @@ class CreatureCard(QFrame):
                 x.setAlignment(Qt.AlignCenter)
                 col.addWidget(x)
             lab.setVisible(own)
-            box.setToolTip(tr("ac_cell." + cell) if own else "")
+            box.setToolTip(cv.side_tip(tr, b, cell) if own else "")
             grid.addWidget(box, n // SIDE, n % SIDE)
         lay.addWidget(sides)
         more = cv.ac_words(tr, b)[1:] + ([tr("creature.cmd", n=d["cmd"])] if d["cmd"] is not None else [])
-        self._note(lay, cv.SEP.join(more), "row_label")
+        said = self.ac_line = self._note(lay, cv.SEP.join(more), "row_label")
+        if said is not None:
+            said.setToolTip(cv.ac_tip(tr, b))
         box, row = flow()
         for key, name, n in cv.save_buttons(tr, b):
             row.addWidget(self._button("save:" + key, "%s %s" % (name, n), lambda k=key: play.save(self.win, self.run, self.cid, k),

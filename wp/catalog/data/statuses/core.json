@@ -75,7 +75,7 @@
    "tags": [
     "bleeding"
    ],
-   "description": "Bleeding: the player sets the HP lost per tick himself (per_tick_hp below 0). The tag bleeding turns on the reminders of the carriers that react to bleeding (package 38)."
+   "description": "Bleeding: the player sets the HP lost per tick himself. The tag bleeding turns on the reminders of the carriers that react to bleeding."
   },
   {
    "id": "rage_example",

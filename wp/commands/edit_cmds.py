@@ -115,9 +115,21 @@ def edit_ability(ch, name="", note="", **fields):
     new = replace(ch, abilities=abilities)
     info = hit_info(name, old, ab, new)
     lost = balance_loss(ch, old, ab)
+    if info.get("hit") in (DAMAGE_HIT, DRAIN_HIT) and guarded(ch):
+        info["warnings"] = tuple(info.get("warnings", ())) + (STAT_GUARD,)
     if lost:                           # package 63 (Q440 changed): like a hit, the overflow -> OT and +1 pain
         new = ability_hit_balance(new, lost, info)
     return commit(new, "edit_ability", "edit %s" % name, info)
+
+
+STAT_GUARD = "stat_guard"
+
+
+def guarded(ch):
+    """Package 91 (an effect with the target stat_guard): while HP and BP are above 0 only injuries lower a characteristic:
+    said, never blocked (the player knows where the damage comes from)."""
+    from wp.model import sheet_targets as stg
+    return ch.hp_current > 0 and ch.bp_current > 0 and stg.value(ch, STAT_GUARD) > 0
 
 
 def ability_hit_balance(ch, lost, info):

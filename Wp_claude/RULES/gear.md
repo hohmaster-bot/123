@@ -268,6 +268,8 @@ Mechanism: ARCH/mechanisms.md#item-activation-tabs.
 - Command use_consumable(item_id, n=1): quantity -n, refused below 0 (and for a non-consumable). At quantity 0 the item
   stays in the list, greyed (derived flag spent) and weighs 0; only remove_item deletes it. Items are never removed
   automatically, except with the checkbox «Удалять, когда закончится» [OWNER, packages 69, 70] (items_tabs.md "«Количество»").
+- Optional field throws (package 91): the dice the use throws at somebody ("1d6 cold", "healing 2d6", for the undead), the
+  same rows as the damage of a spell. "Use" copies that throw with the press; HP given by dice (on_use, "1d8+2") too.
 - Optional field on_use_status (a status id in the container): using the consumable activates that status; if the
   status cannot be activated (already active, no charge...) the whole use is refused (assumption Q87).
   Package 87B: a status that is not on the sheet does not refuse the use, the program only warns.

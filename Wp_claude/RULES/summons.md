@@ -59,13 +59,25 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 - A status stands on the creature, never on the owner by it. A change of a score by a status counts only when the card
   names its scores (Q613).
 - Damage to a creature goes through its damage reduction; its HP may go below 0; the owner does not become unstable.
-- A long rest does not heal a creature by itself: "heal" on the card (Q612).
+- A long rest is the creature's too [OWNER 2026-12-25 20:18, package 91, Q612 closed]: HP, balance and charges full, statuses
+  of rounds and "until a rest" end, its actions are back; a companion below 0 HP is healed like the hero. A destroyed
+  creature: one that keeps itself is whole again and off, a simple one stays destroyed. "By hand" charges stay.
 - A card of an ability follows the ability (a formula with the owner's level); a field changed by hand stays by hand, and
   the card shows which. A companion of an ability is ONE: called again, the same card is back.
 - A reference card (a short-lived thing: many equal pieces) has a number of pieces and no place in the strip.
 - A card whose number of HP nobody named (the familiar) shows a dash and is no wounded one (Q614).
 - A creature as a gift of the GM: only in the creation of a character (owner, correction of 2026-12-25).
 - Tests: Wp_claude/tests/model/test_p89a_play.py, Wp_claude/tests/ui/test_p89a_ui.py.
+
+## The AC of a creature [OWNER 2026-12-25 20:18, 20:21, package 91, Q626 closed]
+- The card: AC, touch, flat-footed and the tick "Loses Dexterity" (on by default; an old card has it on).
+- On: from behind (the cells ac_zones.dex_loss_cells, as with a hero), flanked, frightened and the like = the flat-footed
+  number. Not written = AC - the Dex modifier of the card (if positive) - every dodge; the Dex not known = the plain AC
+  and the hint "write its flat-footed AC". A low Dexterity is not given back.
+- Off ("elementals do not lose Dexterity at all"): the full AC on every side and in every state.
+- A side written by hand wins. Parry only when somebody writes it (a side by hand or a row of "other defences").
+- The hover of a side = the ladder of the enemy's rolls (defense_layers.md); the AC line has the ladders of flat-footed and touch.
+- Examples: AC 15, Dex 16: behind 12; written 13: 13; tick off: 15. Alpha of level 1: 16, behind 14. Tests: model/test_p91_ac.py.
 
 ## A creature with things and a shared mode (package 89B)
 - SHARED MODE: a creature of an ability may name a mode of its owner (shares = the tag of the mode's status). While the

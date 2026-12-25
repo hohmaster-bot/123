@@ -3,6 +3,7 @@ panel (package 74). win = the main window; run(command, **params) = the caller's
 refusal and the warnings (Page.run, Block.run)."""
 from wp.app import gear_data as gd
 from wp.app import quick_more as qm
+from wp.app import roll_text as rt
 from wp.app import spell_self
 from wp.app import status_end as se
 from wp.app import strikes as st
@@ -19,12 +20,14 @@ NAME = "name"                          # ClassActive.choose: a word the player t
 
 # ------------------------------------------------------------------ spells
 def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=None, how=None, name="",
-         actions=None, both=False):
+         actions=None, both=False, stored=""):
     """(the offer, the result) of a cast through the core (one command: journal, undo); the result shows the core numbers
     and the warnings. Package 54: metamagic = a metamagic feat (the raised circle and cost); not enough mana = refused.
     Package 75 (owner): the buffs of the spell start in the same command; a spell that can go to somebody else asks
     "On myself?" (no = only the cost). rows / how: the statuses and their end chosen already ("+ Status": no question); both = the roll to hit and the damage in one text."""
-    o = ui_data.cast_offer(session, spid=spid, circle=circle, metamagic=metamagic, metamagic_up=up)
+    ticks = () if stored else tw.ticks_of(session)         # package 87A2: "for this spell", then they are off again
+    keeps = tw.keeps(session.character, ticks)             # package 91: the spell goes into a thing: nothing starts, nothing is thrown
+    o = ui_data.cast_offer(session, spid=spid, circle=circle, metamagic=metamagic, metamagic_up=up, ticks=ticks, stored=stored)
     params = {"spid": spid} if spid else {"circle": int(circle)}
     if metamagic:
         params.update(metamagic=metamagic, metamagic_up=up)
@@ -36,13 +39,16 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
         if win is not None and o.get("failure_applies") and o.get("failure_pct"):
             failed = win.ask(tr("cast.failure_ask", pct=o["failure_pct"]))     # the player's roll, before the record
         if not failed or o["failure_mode"] == spell_self.ZERO_BALANCE:                    # there the spell works all the same
-            on = buffs(win, session, spid) if rows is None else rows
+            on = () if keeps else buffs(win, session, spid) if rows is None else rows
             params.update(dict(on_self=on, **(how or {})) if on else {})
-    ticks = tw.ticks_of(session)               # package 87A2: "for this spell", then they are off again
     if ticks:
         params["ticks"] = ticks
-    moment = st.spell(tr, session.character, spid, ticks, metamagic) if spid else None
-    throws = moment is not None and bool(moment.hits[0].row["hit"])
+    if stored:
+        params["stored"] = stored
+    moment = st.spell(tr, session.character, spid, ticks, metamagic) if spid and not keeps else None
+    row = moment.hits[0].row if moment is not None else {}
+    throws = bool(row) and (bool(row["hit"]) or row["at_once"])         # package 91: "every round" is thrown by its button
+    both = both or throws and not row["hit"] and not st.apart(session)
     r = throw_ui.press(win, run, "cast_spell", params, moment if throws else None, both)
     if r is not None and r.ok and ticks:
         session.cast_ticks = ()
@@ -62,7 +68,7 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
 def tick_lines(tr, session, r, ticks):
     more = dict(r.info).get("dc_more", 0)
     said = [tr("cast_tick.dc", n="%+d" % more)] if more else []
-    return ([tr("cast_tick.with", list=r.info["with"])] if ticks else []) + said + list(tw.notes(session.character, ticks))
+    return ([tr("cast_tick.with", list=r.info["with"])] if ticks else []) + said + list(tw.notes(session.character, ticks, 0 if r.info.get("kept") else r.info.get("circle", 0)))
 
 
 def buffs(win, session, spid):
@@ -85,6 +91,8 @@ def use_active(win, run, fid, aid, hover, name):
         on = tw.toggle(session, fid, aid)
         win.character_changed()
         return None, win.tr("cast_tick.on" if on else "cast_tick.off", name=a.name)
+    if a is not None and a.lets_out and hover.get("spid"):      # package 91: the spell kept in a thing, free
+        return cast(win, session, win.tr, run, spid=hover["spid"], stored=a.lets_out)[1], ""
     if a is not None and a.choose == NAME:     # package 89B: whom the drone guards
         who = win.ask_text(a.name, win.tr("actives.name_ask"), "") if win is not None else ""
         if not who:
@@ -141,8 +149,18 @@ def told(tr, f, a, info):
 
 
 # ------------------------------------------------------------------ items
-def use_item(run, it):
+def use_item(run, it, win=None):
+    """win (package 91) = who gets the text of what the thing throws ("1d6 cold", "healing 1d8+2")."""
     how = gl.usable(it)
+    rows = tw.of_thing(win.tr, win.session.character, it) if how and win is not None else ()
+    r = _used(run, it, how)
+    if rows and r is not None and r.ok:
+        rc.put(win, "\n".join(rt.damage(win.tr, row, texts=row["said"], fmt=rc.fmt(win.session)) for row in rows),
+               "%s: %s" % (it.name, rt.damage_formula(win.tr, rows[0])))
+    return r
+
+
+def _used(run, it, how):
     if how == "consumable":
         return run("use_consumable", iid=it.iid)
     if how == "charge":

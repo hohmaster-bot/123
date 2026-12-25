@@ -9,11 +9,12 @@ so the view returns them (pain, morale, roll_modifier) next to the dice. The cas
 from wp.core import formula as cf
 from wp.core import pain as pn
 from wp.model import derived_view as dv
+from wp.model.class_types import SCORES, WITH
 
 
-def _value(text, level):
+def _value(text, level, scores=None):
     try:
-        return cf.evaluate(str(text), {"level": level})
+        return cf.evaluate(str(text), dict(scores or {}, level=level))
     except (cf.FormulaError, TypeError, ValueError):
         return 0
 
@@ -31,10 +32,22 @@ def dice(d, level):
     return max(0, n)
 
 
-def component(d, level):
-    return {"dice_count": dice(d, level), "die_size": d.die_size, "flat": _value(d.flat, level),
+def component(d, level, scores=None):
+    return {"dice_count": dice(d, level), "die_size": d.die_size, "flat": _value(d.flat, level, scores),
             "damage_type": d.damage_type, "area": d.area, "range": d.range, "save": d.save,
-            "save_effect": d.save_effect}
+            "save_effect": d.save_effect, "what": d.what, "case": d.case, "times": max(1, _value(d.times, level))}
+
+
+def throws(parts):
+    """The parts (dicts of component) of the throws of a spell: ((part, ...), ...). One throw = one kind of thing for one
+    case: "3d6 bludgeoning and 2d6 cold" is one, "to the living" and "to the undead" are two (package 91)."""
+    out = []
+    for p in parts:
+        if out and p["case"] == WITH and p["what"] == out[-1][0]["what"]:
+            out[-1].append(p)
+        else:
+            out.append([p])
+    return tuple(tuple(x) for x in out)
 
 
 def roll_modifiers(ch):
@@ -43,9 +56,14 @@ def roll_modifiers(ch):
     return {"pain": pain, "morale": morale, "roll_modifier": pain + morale}
 
 
+def scores(ch):
+    """The modifiers a flat part may name ("+ your Strength modifier")."""
+    return {k + "_mod": dv.ability_mod(ch, k) for k in SCORES}
+
+
 def spell_damage(ch, spell, level=None):
     level = ch.level if level is None else int(level)
-    return {"spid": spell.spid, "level": level, "components": tuple(component(d, level) for d in spell.damage),
+    return {"spid": spell.spid, "level": level, "components": tuple(component(d, level, scores(ch)) for d in spell.damage),
             **roll_modifiers(ch)}
 
 

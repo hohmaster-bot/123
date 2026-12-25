@@ -125,14 +125,14 @@ def _damage_types():
 
 def _component(d):
     from wp.core import formula as fm
-    from wp.model.class_types import SpellDamage
+    from wp.model.class_types import WHATS, SpellDamage
     from wp.rules_data import rules as rd
-    d = d if isinstance(d, SpellDamage) else SpellDamage(**{k: (str(v) if k in ("dice_count", "flat", "range") else v)
+    d = d if isinstance(d, SpellDamage) else SpellDamage(**{k: (str(v) if k in ("dice_count", "flat", "range", "times") else v)
                                                              for k, v in dict(d).items()})
     if int(d.dice_per) < 0 or int(d.per_levels) < 1 or int(d.dice_cap) < 0:
         raise CommandError("dice per levels: per >= 0, levels >= 1, cap >= 0", "invalid_value",
                            values=("dice_per",))
-    if d.damage_type not in _damage_types():
+    if d.damage_type and d.damage_type not in _damage_types():     # package 91: a text may name no type
         raise CommandError("unknown damage type %r" % (d.damage_type,), "unknown_damage_type", values=(d.damage_type,))
     if d.area not in rd.const("spells.areas"):
         raise CommandError("unknown area %r" % (d.area,), "unknown_area", values=(d.area,))
@@ -140,9 +140,11 @@ def _component(d):
         raise CommandError("save must be fort, ref, will or none", "unknown_save", values=(d.save,))
     if int(d.die_size) < 1:
         raise CommandError("a die has at least 1 side", "bad_die_size", values=(d.die_size,))
-    for text in (d.dice_count, d.flat):
+    if d.what not in WHATS:
+        raise CommandError("unknown kind of damage %r" % (d.what,), "invalid_value", values=("what",))
+    for text in (d.dice_count, d.flat, d.times):
         try:
-            fm.evaluate(text, {"level": 1})
+            fm.validate(text)
         except fm.FormulaError as e:
             raise CommandError("bad formula %r: %s" % (text, e), "bad_effect_formula", values=(str(e),))
     return d

@@ -359,6 +359,9 @@ def cell_extras(win, run, cell):
     elif kind == qc.MANEUVER:
         out.append(("copy", tr("roll.copy"), lambda: copy_maneuver(win, oid), True))
         out.append(("cmb", tr("roll.copy_cmb"), lambda: copy_maneuver(win, oid, cmb=True), True))
+    elif kind == qc.SPELL:
+        from wp.ui import spell_damage_ui
+        out += spell_damage_ui.extras(win, run, oid)
     elif kind == qc.SKILL or kind == qc.BONUS and oid in SAVES:
         name = qc.state(session, tr, session.setting("language"), cell).name
         out.append(("copy", tr("roll.copy"), lambda: copy_check(win, qc.number(cell), name), True))

@@ -18,7 +18,7 @@ Rules (RULES/catalog.md "Spell statuses by the tool"):
 - effects ONLY for "+N <type> bonus on|to <targets>" (or "-N penalty") whose every target is AC / a save / attack
   rolls / an ability score and whose sentence has no condition ("against", "per", "for every", "caster level" ...);
   a fixed "N temporary hit points" -> the one-time part. Anything else: the text only, NO effects.
-- every generated row: made "auto", the text starts with the mark "[avto, proverit']"; a block with any row not
+- every generated row: made "auto", (package 91: no mark in the text, the player reads it); a block with any row not
   made "auto" (the package 56 seeds, the hand-made Mage Armor / Shield / Color Spray) is never touched.
 Re-running gives the same files (idempotent).
 """
@@ -226,7 +226,7 @@ def generated(e, words, conds_map=None):
         if one_shot:
             entry["one_shot"] = one_shot
     row = {"name": name, "kind": kind, "rounds": rounds, "escape_dc": escape_of(e.get("save"), words),
-           "status": entry["id"] if entry else _condition(kind, conds, conds_map or {}), "made": AUTO, "text": "%s %s" % (words["mark"], text)}
+           "status": entry["id"] if entry else _condition(kind, conds, conds_map or {}), "made": AUTO, "text": ("%s %s" % (words["mark"], text)).strip()}
     if not row["status"]:
         del row["status"]                # an empty reference is not stored (the form drops it)
     doubts = list(unsure)
@@ -286,7 +286,7 @@ def build(spells, words, conds_map=None):
 def review_text(lines, counts):
     out = ["# Spell statuses made by the tool: review list (package 57)", "",
            "Made by `python Wp_claude/tools/build_spell_statuses.py` from the OGL English text (circles 0-%d). Every "
-           "row is marked \"\u0430\u0432\u0442\u043e, \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c\" in the catalog. Check the kind, the rounds and the effects; a row you "
+           "row has made \"auto\" in the catalog. Check the kind, the rounds and the effects; a row you "
            "fix by hand: set its field made to \"hand\" (the tool then never overwrites it)." % MAX_CIRCLE, "",
            "Counts: buff %(buff)d, debuff %(debuff)d, with effects %(effects)d, hand-made kept %(kept)d, "
            "no status %(none)d." % counts, "",
@@ -311,7 +311,7 @@ def main(argv=None):
     dump(STATUSES, {"kind": "statuses", "format": 1, "counter": 0, "retired": [], "meta": {
         "made_by": "Wp_claude/tools/build_spell_statuses.py", "licence": "Open Game License 1.0a (Open Game Content)"},
         "title": "Statuses of spells, circles 0-%d (made by the tool, auto: check)" % MAX_CIRCLE,
-        "source": {"id": "classic", "name": "Pathfinder 1e (OGL)", "name_i18n": {"en": "Pathfinder 1e (OGL)"}},
+        "source": {"id": "classic", "name": "Pathfinder 1e", "name_i18n": {"en": "Pathfinder 1e"}},
         "entries": statuses})
     with io.open(REVIEW, "w", encoding="utf-8", newline="\n") as f:
         f.write(review_text(lines, counts))

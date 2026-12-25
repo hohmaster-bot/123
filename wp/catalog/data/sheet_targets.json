@@ -8,6 +8,8 @@
     "masterwork_held": "a held weapon hits at least as a masterwork one (package 89B); write 1",
     "craft_trained": "added to every advanced or specialised craft (package 89B)",
     "no_dodge": "no dodge bonus counts (package 83); the value is not used, write 1",
+    "creature_rounds": "above 0: the rounds of the creatures you called do not run out (package 91); write 1",
+    "stat_guard": "above 0: while HP and BP are above 0 only injuries lower a characteristic: a warning at the damage (package 91); write 1",
     "cannot_be_flanked": "you cannot be flanked; the value is not used, write 1",
     "no_iterative": "attacks without the penalty of the round (package 83); the value is not used, write 1",
     "stat:": "ability score (stat:str ... stat:cha): typed bonuses stack by the normal rules; the modifier and everything built on it follow",

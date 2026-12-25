@@ -161,6 +161,10 @@ class CreatureForm(SizedDialog, QDialog):
             grid.addWidget(w, i // 3, i % 3)
         form.addRow(tr("creature.group.ac"), cells)
         self._line(form, "creature.group.defence", DEFENCE)
+        self.plain["flat_footed"].setToolTip(tr("creature.flat_tip") + "\n" + tr("creature.formula_tip"))
+        self.loses = QCheckBox(tr("creature.loses_dex_tip"))
+        self.loses.setChecked(bool(e.get("loses_dex", True)))
+        form.addRow(tr("creature.f.loses_dex"), self.loses)
         self.saves = self._map(form, "creature.group.saves", "saves", cv.SAVES, "number.")
         self.scores = self._map(form, "creature.group.stats", "stats", cv.SCORES, "stat.")
         self.lists = {}
@@ -224,7 +228,7 @@ class CreatureForm(SizedDialog, QDialog):
             return {k: w.text().strip() for k, w in d.items() if w.text().strip()}
         out = {"name": self.name.text().strip(), "tier": cv.COMPANION if self.companion.isChecked() else "simple",
                "ac": self.ac.text().strip() or "10", "ac_cells": filled(self.cells), "saves": filled(self.saves),
-               "stats": filled(self.scores), "notes": self.notes.toPlainText()}
+               "loses_dex": self.loses.isChecked(), "stats": filled(self.scores), "notes": self.notes.toPlainText()}
         for k, w in self.plain.items():
             out[k] = w.text().strip()
         out["hp_max"] = out["hp_max"] or "0"
@@ -247,7 +251,8 @@ class CreatureForm(SizedDialog, QDialog):
 
     def changed(self):
         """Only what differs from what stood there ("" and nothing are the same)."""
-        return {k: v for k, v in self.values().items() if v != self.old.get(k) and (v or self.old.get(k))}
+        was = dict({"loses_dex": True}, **self.old)      # package 91: a card says it only when it is off
+        return {k: v for k, v in self.values().items() if v != was.get(k) and (v or was.get(k))}
 
     def save(self):
         try:

@@ -61,7 +61,7 @@ def _armor_ac(ch):
 def _sheet(key):
     from wp.model import body_view as bv
     from wp.model import sheet_numbers as sn
-    table = {"max_circle": _max_circle, "armor_ac": _armor_ac,      # package 54 (Q366, Q367)
+    table = {"hp": lambda c: max(0, int(c.hp_current)), "max_circle": _max_circle, "armor_ac": _armor_ac,      # package 54 (Q366, Q367)
              "hp_max": _pool_max("hp"), "mana_max": _pool_max("mana"), "balance_max": _pool_max("balance"),
              "spirit_max": _pool_max("spirit"), "bp_max": _pool_max("bp"), "comfort_max": _pool_max("comfort"),
              "speed": bv.speed, "in_combat": lambda c: int(c.in_combat), "base_slots": sn.base_slots, "pain": bv.pain_total, "morale": _morale}

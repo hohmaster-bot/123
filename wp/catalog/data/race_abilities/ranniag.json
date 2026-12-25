@@ -115,7 +115,8 @@
     {
      "id": "static",
      "name": "Статика",
-     "max": "10 * level"
+     "max": "10 * level",
+     "restore": "long_rest"
     }
    ],
    "module": "ranniag"
@@ -374,8 +375,14 @@
    "name": "Авангард",
    "name_en": "Vanguard",
    "text": "The first ten feet over heavy terrain per round ignore the speed penalty.",
-   "module": "ranniag",
-   "text_only": "ещё не построено"
+   "effects": [
+    {
+     "target": "speed",
+     "value": 0,
+     "situational": "первые 10 футов за раунд по трудной местности — без штрафа к скорости"
+    }
+   ],
+   "module": "ranniag"
   },
   {
    "id": "primal_sight",
@@ -398,8 +405,14 @@
    "name": "Сохранение состояния",
    "name_en": "State keeping",
    "text": "While HP and BP are positive they lose characteristics only from injuries (not from poisons, diseases, spells).",
-   "module": "ranniag",
-   "text_only": "ещё не построено"
+   "effects": [
+    {
+     "target": "stat_guard",
+     "value": 1,
+     "note": "Пока ХП и БП выше нуля, характеристики снижают только травмы"
+    }
+   ],
+   "module": "ranniag"
   },
   {
    "id": "meditation",
@@ -468,7 +481,7 @@
     {
      "target": "stat:@choice",
      "value": 2,
-     "note": "+2 to the characteristic the player picks (package 53, Q382)"
+     "note": "+2 to the characteristic the player picks"
     }
    ]
   },
@@ -528,8 +541,19 @@
    "name": "Очищение крови",
    "name_en": "Blood cleansing",
    "text": "If a negative status affects them they may lose 4 HP to shorten it by 1 round (by hand).",
-   "module": "ranniag",
-   "text_only": "ещё не построено"
+   "actives": [
+    {
+     "id": "cleanse",
+     "name": "Очищение крови",
+     "text": "Отдайте 4 хита: выбранный негативный статус станет короче на 1 раунд.",
+     "choose": "debuff",
+     "gives": {
+      "hp": "-4"
+     },
+     "shortens": 1
+    }
+   ],
+   "module": "ranniag"
   },
   {
    "id": "midnight_instinct",
@@ -1272,8 +1296,14 @@
    "name": "Авангард",
    "name_en": "Vanguard",
    "text": "The first ten feet over heavy terrain per round ignore the speed penalty.",
-   "module": "ranniag",
-   "text_only": "ещё не построено"
+   "effects": [
+    {
+     "target": "speed",
+     "value": 0,
+     "situational": "первые 10 футов за раунд по трудной местности — без штрафа к скорости"
+    }
+   ],
+   "module": "ranniag"
   },
   {
    "id": "primal_sight_silver",
@@ -1516,8 +1546,24 @@
    "name": "Гибкость морского хищника",
    "name_en": "Flexibility of a sea predator",
    "text": "Maximum damage in a grapple; breaking free restores the actions spent on it (by hand).",
-   "module": "ranniag",
-   "text_only": "ещё не построено"
+   "effects": [
+    {
+     "target": "maneuver:grapple",
+     "value": 0,
+     "situational": "урон в захвате максимальный"
+    }
+   ],
+   "actives": [
+    {
+     "id": "free",
+     "name": "Вырвался из захвата",
+     "text": "Вернутся действия, потраченные на то, чтобы вырваться.",
+     "ask": "spent_actions",
+     "ask_formula": "asked",
+     "back_actions": "asked"
+    }
+   ],
+   "module": "ranniag"
   },
   {
    "id": "ragmal_stats",
@@ -1610,8 +1656,29 @@
    "name": "Бездонное брюхо",
    "name_en": "Bottomless belly",
    "text": "Unusual food gives extra training 10 x its ilvl, tripled for raising mana (by hand).",
-   "module": "ranniag",
-   "text_only": "ещё не построено"
+   "actives": [
+    {
+     "id": "eat",
+     "name": "Бездонное брюхо: необычная еда",
+     "text": "Дополнительная тренировка: 10 × уровень предмета (еды).",
+     "ask": "food_ilvl",
+     "ask_formula": "10 * asked",
+     "gives": {
+      "training": "10 * asked"
+     }
+    },
+    {
+     "id": "eat_mana",
+     "name": "Бездонное брюхо: еда для роста маны",
+     "text": "Втрое больше, если тренировка пойдёт на увеличение маны: 30 × уровень предмета.",
+     "ask": "food_ilvl",
+     "ask_formula": "30 * asked",
+     "gives": {
+      "training": "30 * asked"
+     }
+    }
+   ],
+   "module": "ranniag"
   },
   {
    "id": "blessing_of_people",

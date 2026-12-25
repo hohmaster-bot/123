@@ -124,6 +124,7 @@ class Creature:
     lasted: int = 0                    # the rounds since it was called
     every_turn: bool = False           # a reminder at the start of every round of a combat
     most: str = ""                     # a formula: more pieces than that at once are marked on the card
+    loses_dex: bool = True             # package 91: from behind, flanked, flat-footed it loses Dex and dodge; off = never
     changed: Tuple[str, ...] = ()      # the fields the player changed by hand over the ability
 
     def __post_init__(self):
