@@ -162,6 +162,7 @@ def items(ch, session=None, doll_view="body"):
     return {"doll": doll.doll_view(ch), "hands": hd.view(ch), "layout": dl.view(ch, profile, doll_view, background),
             "items": tuple(dv.item_view(ch, it.iid) for it in ch.items),
             "weight": lv.weight_view(ch), "load": _load(ch), "base": dv.base_view(ch),
+            "hand_sets": tuple((x.hid, x.name, x.items) for x in ch.hand_sets),       # package 87B
             "gear": gear_view.view(ch)}        # package 52: places, the unload, the tower, the requirement marks
 
 

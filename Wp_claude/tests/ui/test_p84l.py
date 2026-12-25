@@ -181,7 +181,7 @@ def _():
     org = s.character.organisations[0].source.split(":")[1]
     toks = ui_icons.tokens(w, s)[0]
     gear = s.view("items")["gear"]
-    plain = ui_icons.item_pixmap(s, s.character.item("rope"), gear, toks, 32).toImage()
+    plain = ui_icons.pixmap(ui_icons.ic.thing(s, s.character.item("rope"), gear), toks, 32).toImage()
     marked = ui_icons.thing_pixmap(s, s.character.item("rope"), gear, toks, 32).toImage()
     return wide, org, plain != marked
 

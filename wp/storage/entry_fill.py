@@ -59,7 +59,10 @@ def _filled(ch, feat, old, new):
     for coll, (key, rows) in _made(races, feat, new).items():
         have = {getattr(r, key) for r in getattr(ch, coll)}
         fresh = tuple(r for i, r in rows.items() if i not in have and i not in had[coll][1])
-        ch = dataclasses.replace(ch, **{coll: getattr(ch, coll) + fresh}) if fresh else ch
+        same = tuple(_merged(r, had[coll][1][getattr(r, key)], rows[getattr(r, key)])
+                     if r.source == feat.source and getattr(r, key) in had[coll][1] and getattr(r, key) in rows else r
+                     for r in getattr(ch, coll))         # package 87B: a status it already has learns too
+        ch = dataclasses.replace(ch, **{coll: same + fresh}) if fresh or same != getattr(ch, coll) else ch
         brought += ["%s:%s" % (coll, getattr(r, key)) for r in fresh]
     given = _feats(ch, feat, old, new)
     brought += ["feats:" + g.fid for g in given]

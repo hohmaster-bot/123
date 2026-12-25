@@ -1,7 +1,7 @@
 {
  "format": "wipefinder.character",
  "version": 1,
- "app": "2026.12.24.1",
+ "app": "2026.12.24.9",
  "character": {
   "_t": "Character",
   "level": 1,
@@ -119,6 +119,9 @@
   "comfort_bonus": 0,
   "attention": 0,
   "attention_course": 0,
+  "attention_courses": {
+   "_dict": []
+  },
   "drives": [],
   "quests": [],
   "stories": [],
@@ -166,6 +169,11 @@
     "attacks_used": 0,
     "attack_group": "",
     "this_round": false,
+    "ends_on_move": false,
+    "iterative_limit": 0,
+    "strike": {
+     "_dict": []
+    },
     "lowers_balance_cap": false,
     "temp_hp_left": 0,
     "active": false,
@@ -182,7 +190,8 @@
     "cooldown_current": 0,
     "hidden": false,
     "favorite": false,
-    "note": "2 temporary HP until the start of the next turn (remove by hand; else ends after the second zero-initiative tick).",
+    "standing": "",
+    "note": "2 \u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0445 \u0425\u041f \u0434\u043e \u043d\u0430\u0447\u0430\u043b\u0430 \u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u0433\u043e \u0445\u043e\u0434\u0430 (\u0441\u043d\u0438\u043c\u0438\u0442\u0435 \u0441\u0430\u043c\u0438; \u0438\u043d\u0430\u0447\u0435 \u043f\u0440\u043e\u0439\u0434\u0451\u0442 \u043f\u043e\u0441\u043b\u0435 \u0432\u0442\u043e\u0440\u043e\u0433\u043e \u0442\u0438\u043a\u0430 \u043d\u0443\u043b\u0435\u0432\u043e\u0439 \u0438\u043d\u0438\u0446\u0438\u0430\u0442\u0438\u0432\u044b).",
     "stacks": 0,
     "triggers": [],
     "rerolls": [],
@@ -218,7 +227,7 @@
       "weapon": null,
       "value_source": null,
       "dice": "",
-      "note": "fire or acid",
+      "note": "\u043e\u0433\u043e\u043d\u044c \u0438\u043b\u0438 \u043a\u0438\u0441\u043b\u043e\u0442\u0430",
       "stat_mod": null,
       "multiplier": 1,
       "block_type": "",
@@ -247,6 +256,11 @@
     "attacks_used": 0,
     "attack_group": "",
     "this_round": false,
+    "ends_on_move": false,
+    "iterative_limit": 0,
+    "strike": {
+     "_dict": []
+    },
     "lowers_balance_cap": false,
     "temp_hp_left": 0,
     "active": false,
@@ -263,7 +277,8 @@
     "cooldown_current": 0,
     "hidden": false,
     "favorite": false,
-    "note": "+1 fire or acid damage per stack on all attacks and spells until the end of combat.",
+    "standing": "",
+    "note": "+1 \u0443\u0440\u043e\u043d\u0430 \u043e\u0433\u043d\u0451\u043c \u0438\u043b\u0438 \u043a\u0438\u0441\u043b\u043e\u0442\u043e\u0439 \u0437\u0430 \u043a\u0430\u0436\u0434\u044b\u0439 \u0441\u0442\u0430\u043a \u043a\u043e \u0432\u0441\u0435\u043c \u0430\u0442\u0430\u043a\u0430\u043c \u0438 \u0437\u0430\u043a\u043b\u0438\u043d\u0430\u043d\u0438\u044f\u043c \u0434\u043e \u043a\u043e\u043d\u0446\u0430 \u0431\u043e\u044f.",
     "stacks": 0,
     "triggers": [],
     "rerolls": [],
@@ -304,6 +319,11 @@
     "attacks_used": 0,
     "attack_group": "",
     "this_round": false,
+    "ends_on_move": false,
+    "iterative_limit": 0,
+    "strike": {
+     "_dict": []
+    },
     "lowers_balance_cap": false,
     "temp_hp_left": 0,
     "active": false,
@@ -320,6 +340,7 @@
     "cooldown_current": 0,
     "hidden": false,
     "favorite": false,
+    "standing": "",
     "note": "\u0421\u043f\u0430\u0434\u0430\u0435\u0442, \u043a\u043e\u0433\u0434\u0430 \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0430 \u0434\u043e\u0441\u0442\u0438\u0433\u043d\u0435\u0442 \u043d\u0443\u043b\u044f, \u0438\u043b\u0438 \u0441\u043d\u0438\u043c\u0430\u0435\u0442\u0441\u044f \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043c \u0432\u043e\u043b\u0448\u0435\u0431\u043d\u0438\u043a\u0430.",
     "stacks": 0,
     "triggers": [],
@@ -410,6 +431,11 @@
     "attacks_used": 0,
     "attack_group": "",
     "this_round": false,
+    "ends_on_move": false,
+    "iterative_limit": 0,
+    "strike": {
+     "_dict": []
+    },
     "lowers_balance_cap": false,
     "temp_hp_left": 0,
     "active": false,
@@ -426,6 +452,7 @@
     "cooldown_current": 0,
     "hidden": false,
     "favorite": false,
+    "standing": "",
     "note": "\u0421\u043f\u0430\u0434\u0430\u0435\u0442, \u043a\u043e\u0433\u0434\u0430 \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0437\u043a\u0430 \u0434\u043e\u0441\u0442\u0438\u0433\u043d\u0435\u0442 \u043d\u0443\u043b\u044f, \u0438\u043b\u0438 \u0441\u043d\u0438\u043c\u0430\u0435\u0442\u0441\u044f \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043c \u0432\u043e\u043b\u0448\u0435\u0431\u043d\u0438\u043a\u0430.",
     "stacks": 0,
     "triggers": [],
@@ -654,6 +681,11 @@
     "attacks_used": 0,
     "attack_group": "",
     "this_round": false,
+    "ends_on_move": false,
+    "iterative_limit": 0,
+    "strike": {
+     "_dict": []
+    },
     "lowers_balance_cap": false,
     "temp_hp_left": 0,
     "active": false,
@@ -670,6 +702,7 @@
     "cooldown_current": 0,
     "hidden": false,
     "favorite": false,
+    "standing": "",
     "note": "\u00ab\u042d\u0444\u0444\u0435\u043a\u0442 \u0434\u043b\u0438\u0442\u0441\u044f \u0447\u0438\u0441\u043b\u043e 5 \u0440\u0430\u0443\u043d\u0434\u043e\u0432, \u043d\u043e \u043f\u0440\u043e\u0434\u043b\u0435\u0432\u0430\u0435\u0442\u0441\u044f \u043d\u0430 1 \u0440\u0430\u0443\u043d\u0434 \u043a\u0430\u0436\u0434\u044b\u0439 \u0440\u0430\u0437, \u043a\u043e\u0433\u0434\u0430 \u0432\u0440\u0430\u0436\u0435\u0441\u043a\u0430\u044f \u0430\u0442\u0430\u043a\u0430 \u043f\u043e \u0412\u0430\u043c \u043e\u043a\u0430\u0437\u0430\u043b\u0430\u0441\u044c \u043d\u0435\u0443\u0441\u043f\u0435\u0448\u043d\u043e\u0439, \u0438 \u0441\u043e\u043a\u0440\u0430\u0449\u0430\u0435\u0442\u0441\u044f \u043d\u0430 1 \u0440\u0430\u0443\u043d\u0434, \u0435\u0441\u043b\u0438 \u0412\u044b \u043d\u0435 \u0430\u0442\u0430\u043a\u043e\u0432\u0430\u043b\u0438 \u043f\u0440\u043e\u0442\u0438\u0432\u043d\u0438\u043a\u0430 \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0430\u0442\u0430\u043a\u043e\u0439 \u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 \u0441\u0432\u043e\u0435\u0433\u043e \u0440\u0430\u0443\u043d\u0434\u0430\u00bb. \u0411\u043e\u043d\u0443\u0441 \u043a\u043e \u0432\u0441\u0435\u043c \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0430\u043c \u0438 DR /\u0441\u0435\u0440\u0435\u0431\u0440\u043e = \u0443\u0434\u0432\u043e\u0435\u043d\u043d\u044b\u0439 \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u044b\u0439 \u043a\u0440\u0443\u0433 (\u044d\u0444\u0444\u0435\u043a\u0442\u044b \u0441\u0442\u0430\u0442\u0443\u0441\u0430); \u0431\u044b\u0441\u0442\u0440\u043e\u0435 \u043b\u0435\u0447\u0435\u043d\u0438\u0435 = \u0443\u0434\u0432\u043e\u0435\u043d\u043d\u044b\u0439 \u043a\u0440\u0443\u0433 (\u043d\u0430 \u043b\u0438\u0441\u0442\u0435 \u043d\u0435\u0442 \u0431\u044b\u0441\u0442\u0440\u043e\u0433\u043e \u043b\u0435\u0447\u0435\u043d\u0438\u044f: \u0447\u0438\u0441\u043b\u043e \u0432 \u043f\u043e\u0434\u0441\u043a\u0430\u0437\u043a\u0435).",
     "stacks": 0,
     "triggers": [],
@@ -1115,7 +1148,8 @@
     "lines": [],
     "stance_only": false,
     "module": "",
-    "unarmed": false
+    "unarmed": false,
+    "arms": []
    },
    {
     "_t": "WeaponEntry",
@@ -1141,7 +1175,8 @@
     "lines": [],
     "stance_only": false,
     "module": "",
-    "unarmed": false
+    "unarmed": false,
+    "arms": []
    }
   ],
   "skills": [
@@ -1284,6 +1319,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -1300,7 +1336,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -1346,6 +1386,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -1362,7 +1403,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -1384,6 +1429,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [
      "base_speed:20"
@@ -1402,7 +1448,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -1424,6 +1474,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -1440,7 +1491,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -1462,6 +1517,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [
@@ -1481,7 +1537,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -1503,6 +1563,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -1519,7 +1580,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -1588,6 +1653,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -1604,7 +1670,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -1626,6 +1696,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -1642,7 +1713,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -1757,6 +1832,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -1773,7 +1849,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -1808,6 +1888,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [
      "statuses:heavy_swing"
@@ -1826,7 +1907,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -1873,6 +1958,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [
      "statuses:hunt_for_incarnations"
@@ -1891,7 +1977,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -1913,6 +2003,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -1929,7 +2020,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -1958,6 +2053,7 @@
     },
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -1982,7 +2078,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2017,6 +2117,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [
      "statuses:volsh_field_mark"
@@ -2043,7 +2144,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2078,6 +2183,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [
      "statuses:volsh_field_mark_transmutation"
@@ -2096,7 +2202,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2118,6 +2228,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [
      "statuses:volsh_unstoppable"
@@ -2158,12 +2269,33 @@
       "min_overload": "2 * max_circle",
       "ask": "",
       "ask_adds": "",
-      "ask_formula": ""
+      "moves": false,
+      "ask_formula": "",
+      "counts_attack": null,
+      "actions": 0,
+      "throw": {
+       "_dict": []
+      },
+      "choose": "",
+      "options": [],
+      "status_amount": "",
+      "needs_status": "",
+      "free_while": "",
+      "ends_status": "",
+      "ask_pool": "",
+      "tells": false,
+      "at_cast": {
+       "_dict": []
+      }
      }
     ],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2185,6 +2317,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -2201,7 +2334,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2247,6 +2384,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -2263,7 +2401,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2309,6 +2451,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -2333,7 +2476,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2355,6 +2502,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [
      "pools:volsh_mana_grab"
@@ -2373,7 +2521,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2395,6 +2547,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -2419,7 +2572,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2441,6 +2598,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [
      "pools:volsh_reservoir"
@@ -2459,7 +2617,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2512,6 +2674,7 @@
     },
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -2528,7 +2691,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2550,6 +2717,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -2574,7 +2742,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2596,6 +2768,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -2612,7 +2785,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2634,6 +2811,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -2658,7 +2836,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2680,6 +2862,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -2696,7 +2879,11 @@
     "actives": [],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    },
    {
     "_t": "Feat",
@@ -2718,6 +2905,7 @@
     "usage": null,
     "granted_maneuvers": [],
     "is_stance": false,
+    "moves": false,
     "cost_reactions": 0,
     "brought": [],
     "type_tags": [],
@@ -2745,12 +2933,33 @@
       "min_overload": "",
       "ask": "",
       "ask_adds": "",
-      "ask_formula": ""
+      "moves": false,
+      "ask_formula": "",
+      "counts_attack": null,
+      "actions": 0,
+      "throw": {
+       "_dict": []
+      },
+      "choose": "",
+      "options": [],
+      "status_amount": "",
+      "needs_status": "",
+      "free_while": "",
+      "ends_status": "",
+      "ask_pool": "",
+      "tells": false,
+      "at_cast": {
+       "_dict": []
+      }
      }
     ],
     "metamagic": null,
     "at_start": false,
-    "stance_price": []
+    "stance_price": [],
+    "grants": [],
+    "choice_options": [],
+    "rest_note": "",
+    "does": ""
    }
   ],
   "attacks": [],
@@ -2863,6 +3072,7 @@
     "cost": 0,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -2882,7 +3092,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -2893,6 +3105,7 @@
     "cost": 8,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -2912,7 +3125,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -2923,6 +3138,7 @@
     "cost": 8,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -2942,7 +3158,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -2953,6 +3171,7 @@
     "cost": 8,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -2972,7 +3191,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -2983,6 +3204,7 @@
     "cost": 8,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3002,7 +3224,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3013,6 +3237,7 @@
     "cost": 8,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3032,7 +3257,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3043,6 +3270,7 @@
     "cost": 8,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3062,7 +3290,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3073,6 +3303,7 @@
     "cost": 8,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3092,7 +3323,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3103,6 +3336,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3122,7 +3356,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3133,6 +3369,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3152,7 +3389,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3163,6 +3402,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3182,7 +3422,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3193,6 +3435,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3212,7 +3455,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3223,6 +3468,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3242,7 +3488,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3253,6 +3501,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3272,7 +3521,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3283,6 +3534,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3302,7 +3554,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3313,6 +3567,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3332,7 +3587,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3343,6 +3600,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3362,7 +3620,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3373,6 +3633,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3392,7 +3653,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3403,6 +3666,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3422,7 +3686,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3433,6 +3699,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3452,7 +3719,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    },
    {
     "_t": "Spell",
@@ -3463,6 +3732,7 @@
     "cost": 13,
     "upgrades": [],
     "damage": [],
+    "moves": false,
     "cost_actions": 0,
     "actions": null,
     "classes": [],
@@ -3482,7 +3752,9 @@
     "status_block": [],
     "use_cost": "",
     "usage": null,
-    "pools": []
+    "pools": [],
+    "counts_attack": null,
+    "hit": ""
    }
   ],
   "professionalism": 1,
@@ -3890,7 +4162,7 @@
           ],
           [
            "entry",
-           6
+           7
           ]
          ]
         },
@@ -3914,7 +4186,7 @@
           ],
           [
            "entry",
-           6
+           7
           ]
          ]
         },
@@ -4131,7 +4403,7 @@
           ],
           [
            "entry",
-           5
+           6
           ]
          ]
         },
@@ -4350,7 +4622,7 @@
           ],
           [
            "entry",
-           8
+           9
           ]
          ]
         },
@@ -4650,6 +4922,10 @@
          [
           "desc",
           "\u041e\u0441\u043e\u0431\u0430\u044f \u0447\u0435\u0440\u0442\u0430 (\u043f\u0430\u043a\u0435\u0442 55): \u0434\u0430\u0451\u0442 \u0433\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c (\u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436 \u0443\u043c\u0435\u0435\u0442 \u0447\u0438\u0442\u0430\u0442\u044c \u0438 \u043f\u0438\u0441\u0430\u0442\u044c). \u0426\u0435\u043d\u0430 100 (\u043b\u0438\u0441\u0442 \u041a\u043b\u0435\u043c\u0435\u043d\u0442\u0438\u043d\u0430, \u00ab\u041e\u0441\u043e\u0431\u043e\u0435: \u0413\u0440\u0430\u043c\u043e\u0442\u043d\u043e\u0441\u0442\u044c 100\u00bb). \u0427\u0438\u0441\u0435\u043b \u043b\u0438\u0441\u0442\u0430 \u043d\u0435 \u043c\u0435\u043d\u044f\u0435\u0442."
+         ],
+         [
+          "text_only",
+          "\u043e\u043f\u0438\u0441\u0430\u043d\u0438\u0435"
          ]
         ]
        }
@@ -6299,6 +6575,15 @@
   "log_seq": 58,
   "combat_round": 0,
   "iterative_count": 0,
+  "moves_round": 0,
+  "moves_last_round": 0,
+  "round_uses": {
+   "_dict": []
+  },
+  "target_counts": {
+   "_dict": []
+  },
+  "hand_sets": [],
   "start_strip": false,
   "start_used": [],
   "class_id": "volshebnik",

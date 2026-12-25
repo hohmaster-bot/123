@@ -22,6 +22,7 @@ from wp.catalog import store  # noqa: E402
 from wp.model.character import Feat, Spell  # noqa: E402
 from wp.model.class_types import ClassActive  # noqa: E402
 from wp.model.maneuver_records import Usage  # noqa: E402
+from wp.ui import roll_copy as rc  # noqa: E402
 from wp.ui import tab_logic as tl  # noqa: E402
 from wp.ui.form_dialog import open_form  # noqa: E402
 from wp.ui.quick_panel import QuickPanel  # noqa: E402
@@ -53,6 +54,43 @@ def _():
     both = r.top() >= 10 and c.height() - 1 - r.bottom() >= 10
     c.state = qc.State("Name")
     return both, c.name_rect().bottom() == c.rect().bottom(), line > 0
+
+
+@S.case("focus", "the ring of the focus takes no letter: a small button leaves its text as much room with it as without (seen with "
+        "the real mouse: the last letter of the button was cut)", [])
+def _():
+    from PySide6.QtWidgets import QPushButton, QStyle, QStyleOptionButton
+    s, w, _a, _b = fighter("focus")
+    bad = []
+    for name in ("small", ""):
+        for kind in (None, "danger", "primary"):
+            b = QPushButton("Change", w)
+            b.setObjectName(name)
+            b.setProperty("kind", kind)
+            b.resize(120, 28)
+            b.show()
+            rooms = []
+            for on in (False, True):
+                o = QStyleOptionButton()
+                b.initStyleOption(o)
+                o.state = o.state | QStyle.State_HasFocus if on else o.state & ~QStyle.State_HasFocus
+                rooms.append(b.style().subElementRect(QStyle.SE_PushButtonContents, o, b).width())
+            if rooms[1] < rooms[0]:
+                bad.append((name, kind, rooms))
+    return bad
+
+
+@S.case("message", "what was copied has no sign of a warning; another hero does not see the words of the one before",
+        ("", True, True, False))
+def _():
+    s, w, _a, _b = fighter("message")
+    rc.put(w, "/r 1d20", "Saw 1d20")
+    line = w.blocks["combat"].message
+    first = line.property("state") or "", bool(line.text()), not line.isHidden()
+    s.new_player("Another")
+    w.character_changed()
+    kit.settle()
+    return first + (not line.isHidden() or bool(line.text()),)
 
 
 @S.case("recharge", "no recharge: an empty cell; five rounds, two left: 2 / 5", ["", "2 / 5"])

@@ -6,7 +6,13 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 87A2: an ability works by ONE press and gives data, never code by its name (`wp/model/grades.py`, `throws.py`,
+Last package: 87B: gifts of the GM ONLY in the creation (`wp/app/creation_gifts*.py`, the mark gm of the draft; a ready hero is changed
+in the editor mode); the wheel of the attacks in three parts (`wp/app/strike_wheel.py`); the double attack from either weapon
+(`wp/model/twf.py`); a style = a list of weapons (`wp/model/mastery.py`); the quick panel holds anything (`wp/app/quick_more.py`),
+hands and sets (`wp/commands/arm_cmds.py`); `Status.standing`; the tag "attack" of a spell / ability (`counts_attack`,
+`wp/model/throws.py`); a NEW STORED FIELD = `python Wp_claude/tools/make_full_samples.py`; names a module uses:
+`tests/test_known_names.py`. Report `Wp_claude/tests/PACKAGE87B_REPORT.md`; open Q604-Q610.
+Before it 87A2: an ability works by ONE press and gives data, never code by its name (`wp/model/grades.py`, `throws.py`,
 `wp/commands/press_cmds.py`; a changed shipped entry needs its old form in `wp/rules_data/entry_changes.json`, read by
 `wp/storage/entry_fill.py`); gifts of the GM in the creation (`wp/app/creation_gm.py`); `Spell.hit` = two throws and two cells
 of the wheel; the ways of moving = `wp/rules_data/moves.json`; settings are repaired in ONE place (`wp/settings/heal.py`, a

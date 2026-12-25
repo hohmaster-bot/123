@@ -28,7 +28,7 @@ from wp.ui import item_dialogs as idl
 from wp.ui import params_logic as pl
 from wp.ui import run_action as act
 from wp.ui import tab_logic as tl
-from wp.ui.flow_layout import fill_width, fit_columns
+from wp.ui.flow_layout import FlowLayout, fill_width, fit_columns
 from wp.ui.tab_pages import EDIT, REMOVE, Page
 
 ALWAYS = ("new_item", "new_base_item", "drop_bag", "paste_code")  # buttons that work with no row selected
@@ -47,12 +47,14 @@ class GearPage(Page):
         self.meets = QCheckBox()           # package 52 (owner): "I meet the conditions", ticked by hand
         self.meets.toggled.connect(self._meets)
         self.meets.setVisible(False)
-        self.extra.addWidget(self.meets)
+        self.picked = FlowLayout()         # package 87B: under the table: a picked row never moves away from the mouse
+        self.picked.addWidget(self.meets)
         self.empty_box = QCheckBox()       # package 70 B: "delete when it runs out"
         self.empty_box.toggled.connect(self._delete_empty)
         self.empty_box.setVisible(False)
-        self.extra.addWidget(self.empty_box)
-        self.extra.addStretch(1)
+        self.picked.addWidget(self.empty_box)
+        self.picked.addStretch(1)
+        self.layout().insertLayout(self.layout().indexOf(self.table) + 1, self.picked)
         self.table.itemSelectionChanged.connect(self._selected)
         self.strip = brand_strip.BrandStrip(block.win, self.pick)   # package 84: the stamps of the brands, on top
         self.layout().insertWidget(0, self.strip)

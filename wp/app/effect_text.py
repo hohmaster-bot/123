@@ -34,6 +34,11 @@ def target(tr, ch, name):
     return "%s: %s" % (_first(tr, ["effect_target." + head]) or head, shown)
 
 
+def _formula(tr, v):
+    """A formula of the entry in words (package 87B): "stacks" is no word of the screen."""
+    return str(v).replace("stacks", tr("effect.stacks"))
+
+
 def value(v):
     v = str(v)
     return v.replace("-", "\u2212", 1) if v.startswith("-") else v if v.startswith("+") else "+" + v
@@ -44,7 +49,7 @@ def effect(tr, ch, e):
         return "%s = %s" % (target(tr, ch, e.target), e.value)
     kind = _first(tr, ["btype." + e.btype]) if e.btype not in ("", "flat") else None
     num = (" ".join([value(e.dice)] + [value(e.value)] * bool(e.value)) if e.dice else   # package 73: "+1d6 +2"
-           value(e.value)) if not e.stat_mod else "+" + tr("effect_target.stat_mod", stat=tr("stat." + e.stat_mod))
+           value(_formula(tr, e.value))) if not e.stat_mod else "+" + tr("effect_target.stat_mod", stat=tr("stat." + e.stat_mod))
     tail = [x for x in (kind, e.dice, e.note) if x and (x != e.dice or e.stat_mod)]
     return "%s %s%s" % (target(tr, ch, e.target), num, " (%s)" % ", ".join(tail) if tail else "")
 

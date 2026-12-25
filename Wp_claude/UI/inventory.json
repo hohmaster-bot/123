@@ -415,10 +415,10 @@
    "kind": "button",
    "owner": "ExperienceStrip",
    "file": "wp/ui/header_block.py",
-   "frequency": "rare",
-   "target": "",
+   "frequency": "combat",
+   "target": "header",
    "duplicate": "",
-   "note": ""
+   "note": "Кнопка «+ опыт» (пакет 87B)"
   },
   {
    "id": "block:experience_strip/ExperienceStrip.level_button",
@@ -10345,6 +10345,18 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
+   "id": "window:CreationWindow/CreationWindow.undo_button",
+   "area": "window:CreationWindow",
+   "label": "Отменить",
+   "kind": "button",
+   "owner": "CreationWindow",
+   "file": "wp/ui/creation_window.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:CreationWindow/DefenseRow.negative",
    "area": "window:CreationWindow",
    "label": "не выбрано (ХП не теряются) / при смерти / без сознания",
@@ -17756,9 +17768,9 @@
    "owner": "XpWindow",
    "file": "wp/ui/xp_window.py",
    "frequency": "rare",
-   "target": "",
+   "target": "header",
    "duplicate": "",
-   "note": ""
+   "note": "Окно «Опыт»: сколько, за что, что получено (пакет 87B)"
   },
   {
    "id": "window:XpWindow/XpWindow.note",
@@ -17768,9 +17780,9 @@
    "owner": "XpWindow",
    "file": "wp/ui/xp_window.py",
    "frequency": "rare",
-   "target": "",
+   "target": "header",
    "duplicate": "",
-   "note": ""
+   "note": "Окно «Опыт»: сколько, за что, что получено (пакет 87B)"
   },
   {
    "id": "window:XpWindow/XpWindow.ok",
@@ -17780,9 +17792,9 @@
    "owner": "XpWindow",
    "file": "wp/ui/xp_window.py",
    "frequency": "rare",
-   "target": "",
+   "target": "header",
    "duplicate": "",
-   "note": ""
+   "note": "Окно «Опыт»: сколько, за что, что получено (пакет 87B)"
   },
   {
    "id": "window:XpWindow/XpWindow.rows.*.*",
@@ -17792,9 +17804,9 @@
    "owner": "XpWindow",
    "file": "wp/ui/xp_window.py",
    "frequency": "rare",
-   "target": "",
+   "target": "header",
    "duplicate": "",
-   "note": ""
+   "note": "Окно «Опыт»: сколько, за что, что получено (пакет 87B)"
   },
   {
    "id": "window:choice_box:creation_create/back",
@@ -18083,9 +18095,9 @@
    "files": [
     "wp/ui/run_action.py"
    ],
-   "frequency": "rare",
-   "target": "",
-   "note": ""
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Кнопка «Сменить оружие» и наборы рук (пакет 87B)"
   },
   {
    "id": "attention_quests",
@@ -18545,9 +18557,9 @@
    "files": [
     "wp/ui/arms_menu.py"
    ],
-   "frequency": "rare",
-   "target": "",
-   "note": ""
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Кнопка «Сменить оружие» и наборы рук (пакет 87B)"
   },
   {
    "id": "edit_ability",
@@ -18821,9 +18833,9 @@
    "files": [
     "wp/ui/arms_menu.py"
    ],
-   "frequency": "rare",
-   "target": "",
-   "note": ""
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Кнопка «Сменить оружие» и наборы рук (пакет 87B)"
   },
   {
    "id": "learn_spell",
@@ -20086,9 +20098,9 @@
     "wp/ui/arms_menu.py",
     "wp/ui/quick_run.py"
    ],
-   "frequency": "rare",
-   "target": "",
-   "note": ""
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Кнопка «Сменить оружие» и наборы рук (пакет 87B)"
   },
   {
    "id": "take_hit",

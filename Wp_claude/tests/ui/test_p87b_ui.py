@@ -15,8 +15,10 @@ import _p74_kit as kit  # noqa: E402
 from PySide6.QtWidgets import QComboBox, QLabel, QPushButton  # noqa: E402
 
 from wp.app import creation_gifts as gifts  # noqa: E402
+from wp.app import creation_rows  # noqa: E402
 from wp.app import creation_view as cv  # noqa: E402
 from wp.model import mastery as mst  # noqa: E402
+from wp.ui import creation_gift as gb  # noqa: E402
 from wp.ui import creation_widgets as cw  # noqa: E402
 from wp.ui.creation_window import open_creation  # noqa: E402
 from wp.ui.form_dialog import open_form  # noqa: E402
@@ -185,6 +187,45 @@ def _():
     combo.activated.emit(combo.currentIndex())
     kit.settle()
     return before, mst.level(s.character, FIST), s.character.training == left
+
+
+@S.case("top", "a skill at its limit: the button with the gift stays, grey, and says why (it was gone, and the next press hit the menu "
+        "of the row)", (False, True))
+def _():
+    _w, c = window("top")
+    step(c, "training")
+    name = c.session.character.skills[0].name
+    assert c.session.dispatch("gift", do="buy_skill_rank", params={"name": name}).ok
+    kit.settle()
+    row = next(r for r in creation_rows._skills(c.tr, c.session) if r.gift[1]["name"] == name)
+    b = gb.of_purchase(c.tr, c, c.session, *row.given(), run=lambda *a, **k: None)
+    return b.isEnabled(), bool(b.toolTip()) and row.plus is None
+
+
+@S.case("undo", "Ctrl+Z and the button in the creation: the gift that was removed is back, then it was never given",
+        ([1, 0, 1, 0], [True, False]))
+def _():
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+    _w, c = window("undo")
+    step(c, "training")
+    out = []
+    r = c.session.dispatch("gift", do="buy_ability", params={"name": "str"})
+    assert r.ok
+    kit.settle()
+    out.append(len(c.session.steps()))
+    can = [c.undo_button.isEnabled()]
+    c.session.remove(c.session.steps()[0]["key"])
+    out.append(len(c.session.steps()))
+    c.activateWindow()
+    kit.settle()
+    QTest.keyClick(c, Qt.Key_Z, Qt.ControlModifier)
+    kit.settle()
+    out.append(len(c.session.steps()))
+    c.undo_button.click()
+    kit.settle()
+    out.append(len(c.session.steps()))
+    return out, can + [c.undo_button.isEnabled()]
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4423)
+## Лишние ключи (нигде не нужны) (4425)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -1073,6 +1073,7 @@
 - `creation.training`
 - `creation.trial`
 - `creation.typed_numbers`
+- `creation.undo_tip`
 - `creation.weapon_level`
 - `creation.who`
 - `damage_type.acid`
@@ -1223,6 +1224,7 @@
 - `drive_type.society`
 - `drive_type.success`
 - `drive_type.triumph`
+- `effect.stacks`
 - `effect_target.absorber`
 - `effect_target.ac`
 - `effect_target.actions_max`

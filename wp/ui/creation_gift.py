@@ -15,6 +15,7 @@ from wp.ui.flow_layout import FlowLayout, flow_policy
 
 PICTURE, LINE = "gift", "1.6"
 POINTS_MAX = 10 ** 6                   # input limit of the points of a gift (UI)
+LONG = 60                              # letters of a line of the list before it wraps (UI)
 AIR = 8                                # px round the picture (UI)
 LEAST = 24                             # px at 100 %: the least click area (UI)
 FIRST = 100                            # the number the small window starts with (UI)
@@ -135,7 +136,7 @@ class GiftList(QWidget):
         lay = FlowLayout(line)
         flow_policy(line)
         lab = QLabel(text)
-        lab.setWordWrap(True)
+        lab.setWordWrap(len(text) > LONG)      # a short line stays one line
         b = cp.by_key(QPushButton(tr("gift.remove")), "remove")
         b.setObjectName("small")
         b.setAutoDefault(False)

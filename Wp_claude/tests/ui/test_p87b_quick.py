@@ -126,6 +126,67 @@ def _():
     return kinds, less, len(filled())
 
 
+def right_click(widget, at):
+    """What Windows sends: the event, not the signal and not the function of the menu."""
+    from PySide6.QtCore import QEvent
+    from PySide6.QtGui import QContextMenuEvent
+    from PySide6.QtWidgets import QApplication
+    widget.menu_shown = None
+    QApplication.sendEvent(widget, QContextMenuEvent(QContextMenuEvent.Mouse, at, widget.mapToGlobal(at)))
+    assert QEvent
+    kit.settle()
+    return widget.menu_shown
+
+
+@S.case("event", "the real right button (the event of Windows) opens every menu there is: the rows of the tabs and all other "
+                 "places", ([], True, ["ability", "item", "skill"]))
+def _():
+    s, w, a, _b = fighter("event", fight=False)
+    assert s.dispatch("add_own_ability", title="Trick", text="t").ok
+    s.dispatch("unequip_hands", iid=a.iid)
+    kit.settle()
+    tabs, silent, seen, kinds = w.blocks["tabs"], [], 0, []
+    from PySide6.QtWidgets import QWidget
+    for tab in ("feats", "inventory", "skills"):
+        assert tabs.select(tab) is not False
+        kit.settle()
+        page = tabs.pages[tab]
+        view, at = page.table.viewport(), page.table.visualItemRect(page.table.item(0, 0)).center()
+        got = right_click(view, at) is not None and any(k.startswith("quick:") for k in view.roll_actions)
+        kinds.append(quick_drag.page_cells(page, at)[0]["kind"] if got else "silent")
+    for x in w.findChildren(QWidget):
+        if getattr(x, "roll_menu", None) is not None and x.isVisibleTo(w):
+            seen += 1
+            silent += [] if right_click(x, x.rect().center()) is not None else [(type(x).__name__, x.objectName())]
+    return silent, seen > 5, kinds
+
+
+@S.case("still", "a pressed row stays under the mouse: nothing above the table comes or goes with the picked row (seen with the real "
+                 "mouse: the menu of the potion belonged to the dagger, a tick had pushed the rows down)", ([], True))
+def _():
+    s, w, a, _b = fighter("still", fight=False)
+    from wp.app import ui_data
+    assert s.dispatch("add_own_ability", title="Trick", text="t").ok
+    assert s.dispatch("catalog_add", kind="items", entry=ui_data.catalog_entry(s, "items", "healing_potion")).ok
+    s.dispatch("unequip_hands", iid=a.iid)
+    kit.settle()
+    tabs, moved, rows = w.blocks["tabs"], [], 0
+    for tab in tabs.tabs:
+        if tabs.select(tab) is False or not hasattr(tabs.pages[tab], "table"):
+            continue
+        table = tabs.pages[tab].table
+        table.clearSelection()
+        kit.settle()
+        top = table.mapTo(w, QPoint(0, 0)).y()
+        for r in range(table.rowCount()):
+            table.selectRow(r)
+            kit.settle()
+            rows += 1
+            if table.mapTo(w, QPoint(0, 0)).y() != top:
+                moved.append((tab, r))
+    return moved, rows > 5
+
+
 @S.case("full", "no empty cell: one more cell", (1, True))
 def _():
     s, w, _a, _b = fighter("full", fight=False)

@@ -183,6 +183,7 @@ def _sizes(toks, shell, scale, density):
     target = max(float(shell["min_target"]), shell["min_target"] * scale)
     out["target"], out["target_in"], out["target_next"] = _px(target), _px(target - SIDES * border), _px(target + border)
     out["pad_small"] = _px(max(float(shell["spaces"]["space_1"]), float(out["space_1"])))    # "-1" stays a hit area wide
+    out["pad_small_focus"] = _px(max(0.0, float(out["pad_small"]) + border - ring))     # package 87B: the ring takes no letter
     out["target_pair"] = _px(SIDES * (target + border))       # the two arrows of a number field side by side
     out["control_tab"] = _px(float(out["control"]) - border - shell["tab_line_px"])
     out["focus_px"], out["tab_line"] = _px(ring), _px(shell["tab_line_px"])

@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QAbstractButton, QApplication
 
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
+from wp.ui import components as cp
 from wp.ui import roll_copy as rc
 
 MIME = "application/x-wipefinder-cell"
@@ -59,7 +60,7 @@ def put(win, cell, i=None):
     if i is None:
         i = next((k for k, c in enumerate(v["layout"]) if not c), n)
     if i >= n and n >= qc.limits()[1]:
-        rc.say(win, win.tr("quick.full"))
+        rc.say(win, win.tr("quick.full"), cp.WARNING)
         return None
     fields = {qc.LAYOUT: qc.with_cell(session, i, cell)}
     if i >= n:

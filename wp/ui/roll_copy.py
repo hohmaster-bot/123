@@ -3,7 +3,7 @@ copying an attack IS the attack (one press: the text with the numbers of now, th
 of combat it only copies. A refused attack copies nothing. The program rolls no dice."""
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QGuiApplication
-from PySide6.QtWidgets import QMenu, QPushButton
+from PySide6.QtWidgets import QAbstractScrollArea, QMenu, QPushButton
 
 from wp.app import attack_rows as ar
 from wp.app import press_data as pd
@@ -26,14 +26,15 @@ def clipboard(win):
     return getattr(win, "clipboard", None) or QGuiApplication.clipboard()
 
 
-def say(win, text):
+def say(win, text, state=""):
+    """What was done: no sign (package 87B: "copied" had the sign of a warning)."""
     from wp.ui import lite_mode
     from wp.ui.radial_window import WinHost
     mode = lite_mode.of(win)
     if mode is not None and mode.on:
-        mode.lite.say(text)
+        mode.lite.say(text, state)
     else:
-        WinHost(win).say(text)
+        WinHost(win).say(text, state)
 
 
 def put(win, text, what):
@@ -390,8 +391,10 @@ def context(win, widget, entries):
         if not win.quiet and widget.roll_actions:
             menu.popup(widget.mapToGlobal(pos))
     widget.roll_menu = make
-    widget.setContextMenuPolicy(Qt.CustomContextMenu)
-    widget.customContextMenuRequested.connect(show)
+    owner = widget.parentWidget()          # the right click on the inside of a table comes to the table (package 87B)
+    asks = owner if isinstance(owner, QAbstractScrollArea) and owner.viewport() is widget else widget
+    asks.setContextMenuPolicy(Qt.CustomContextMenu)
+    asks.customContextMenuRequested.connect(show)
 
 
 def button(win, do, parent=None):

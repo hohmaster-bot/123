@@ -33,7 +33,7 @@ ALLOWED_LATIN = {
     "Alt": "a key name", "Esc": "a key name", "AltGr": "a key name", "bp_full": "a condition word", "hp_full": "a condition word", "in_combat": "a condition word", "moved_ge": "a condition word (package 87A)", "wears_le": "a condition word (package 87A2)", "light": "a condition word (package 87A2)", "medium": "a condition word (package 87A2)", "heavy": "a condition word (package 87A2)", "still": "a condition word (package 87A)", "can_be_flanked": "a condition word",
     "manual": "a condition word", "pain_ge": "a condition word", "pressure_eq": "a condition word", "pressure_ge": "a condition word",
     "pressure_le": "a condition word", "rage": "a condition word", "status_tag": "a condition word",
-    "Ctrl": "a key name", "Enter": "a key name", "Shift": "a key name", "W": "a key name", "Z": "a key name", "RRGGBB": "the colour format",
+    "Ctrl": "a key name", "Enter": "a key name", "Shift": "a key name", "W": "a key name", "Z": "a key name", "Y": "a key name", "RRGGBB": "the colour format",
     "json": "the file type", "WipeFinder": "the program name", "English": "the name of the language in itself",
     "Pathfinder": "the source game name", "SRD": "the psionics source", "OGL": "the psionics licence",
     "Me": "the feat name Me Liquescit (a Latin name)", "Liquescit": "the feat name Me Liquescit",

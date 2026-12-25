@@ -64,6 +64,8 @@ class CreationWindow(SizedDialog, QDialog):
         self.named = names.mid()
         for keys, way in (("Ctrl+Up", -1), ("Ctrl+Down", 1)):
             QShortcut(QKeySequence(keys), self, activated=lambda w=way: self.go(self.step + w))
+        self.steps_back = [QShortcut(QKeySequence(keys), self, activated=way)           # package 87B
+                           for keys, way in (("Ctrl+Z", self.undo), ("Ctrl+Y", self.redo))]
         self.setup_size(main, "creation")
         self.go(0)
 
@@ -94,6 +96,8 @@ class CreationWindow(SizedDialog, QDialog):
         self.module_box.activated.connect(lambda _=0: self.choose_module(self.module_box.currentData()))
         left.addWidget(self.module_label)
         left.addWidget(self.module_box)
+        self.undo_button = cw.button("", self.undo, small=False)
+        left.addWidget(self.undo_button)
         self.preview_button = cw.button("", self.open_preview, small=False)
         self.create_button = cw.button("", self.create, kind=cp.PRIMARY, small=False)
         left.addWidget(self.preview_button)
@@ -142,6 +146,8 @@ class CreationWindow(SizedDialog, QDialog):
         sid = cv.STEPS[self.step]
         self.head.setText(self.tr("creation.step_title", n=self.step + 1, name=self.tr("creation.steps." + sid)))
         self.about.setText(self.tr("creation.about." + sid))
+        self.undo_button.setText(self.tr("journal.undo"))
+        self.undo_button.setToolTip(self.tr("creation.undo_tip"))
         self.preview_button.setText(self.tr("creation.preview"))
         self.create_button.setText(self.tr("creation.create"))
 
@@ -158,6 +164,7 @@ class CreationWindow(SizedDialog, QDialog):
         return self.tr(key) if key else ""
 
     def update_column(self):
+        self.undo_button.setEnabled(bool(self.session.past))
         self.fill_modules()
         signs = {cv.DONE: cp.KINDS["signs"]["success"], cv.QUESTION: cp.KINDS["signs"]["warning"], cv.EMPTY: ""}
         for i, (sid, mark, words) in enumerate(cv.marks(self.tr, self.session)):
@@ -179,6 +186,12 @@ class CreationWindow(SizedDialog, QDialog):
             self.change.setText(cv.change_text(self.tr, self.seen, now))
         self.seen = now
 
+    def undo(self):
+        self.session.undo()
+
+    def redo(self):
+        self.session.redo()
+
     def _changed(self, _topics):
         """The draft was built again (or a catalog changed): the shown step, the marks and the numbers."""
         if names.mid() != self.named:
@@ -192,6 +205,8 @@ class CreationWindow(SizedDialog, QDialog):
     def open_preview(self):
         from wp.ui.creation_preview import Preview
         if self.preview is None:
+            for key in self.steps_back:            # the hero of the preview has its own
+                key.setEnabled(False)
             self.preview = Preview(self)
             self.stack.addWidget(self.preview)
             self.stack.setCurrentWidget(self.preview)
@@ -200,6 +215,8 @@ class CreationWindow(SizedDialog, QDialog):
         if self.preview is None:
             return
         view, self.preview = self.preview, None
+        for key in self.steps_back:
+            key.setEnabled(True)
         self.stack.setCurrentIndex(0)
         self.stack.removeWidget(view)
         view.shut()

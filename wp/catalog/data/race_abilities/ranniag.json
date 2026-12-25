@@ -147,7 +147,7 @@
     {
      "id": "confused",
      "name": "Растерянность",
-     "text": "Confused: roll twice and choose."
+     "text": "Растерянность: бросайте дважды и выбирайте."
     },
     {
      "id": "static_regeneration",
@@ -155,7 +155,7 @@
      "per_tick_hp": 5,
      "charge_source": "static",
      "charge_per_round": 2,
-     "text": "Regeneration 5 (acid, fire) while static > 0 and HP < 1; -2 static each turn."
+     "text": "Регенерация 5 (кроме кислоты и огня), пока статика больше 0, а ХП меньше 1; −2 статики каждый ход."
     }
    ],
    "module": "ranniag"
@@ -427,7 +427,7 @@
      "duration": "end_of_combat",
      "charges": 1,
      "source_ref": "feat:dance_with_blades_moon",
-     "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat."
+     "text": "Первую атаку по эльфу в бою можно до броска объявить промахом. +3 духа: атака делает врага уязвимым; +5 духа: заряд не тратится (дух потратьте сами). Заряд возвращается в начале каждого боя."
     }
    ],
    "module": "ranniag"
@@ -448,7 +448,7 @@
      "charges": 2,
      "duration": "ticks",
      "source_ref": "feat:shadow_of_santerra",
-     "text": "Invisible d4 rounds (type the rounds)."
+     "text": "Невидимость на d4 раундов (впишите число раундов)."
     }
    ],
    "module": "ranniag"
@@ -1142,7 +1142,7 @@
        "value": -2
       }
      ],
-     "text": "-2 AC until the start of the next turn (remove by hand; else ends after the second zero-initiative tick)."
+     "text": "−2 КД до начала следующего хода (снимите сами; иначе пройдёт после второго тика нулевой инициативы)."
     }
    ],
    "module": "ranniag"
@@ -1350,7 +1350,7 @@
      "duration": "end_of_combat",
      "charges": 1,
      "source_ref": "feat:dance_with_blades_silver",
-     "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat."
+     "text": "Первую атаку по эльфу в бою можно до броска объявить промахом. +3 духа: атака делает врага уязвимым; +5 духа: заряд не тратится (дух потратьте сами). Заряд возвращается в начале каждого боя."
     }
    ],
    "module": "ranniag"
@@ -1370,7 +1370,7 @@
      "name": "Искоренение скверны",
      "charges": 2,
      "source_ref": "feat:eradication_of_filth",
-     "text": "Heretic: Will DC 14 + level / 2 (the GM rolls)."
+     "text": "Еретик: Воля КС 14 + уровень / 2 (бросает ГМ)."
     }
    ],
    "module": "ranniag"
@@ -1669,7 +1669,7 @@
        "amount": 2
       }
      ],
-     "text": "2 temporary HP until the start of the next turn (remove by hand; else ends after the second zero-initiative tick)."
+     "text": "2 временных ХП до начала следующего хода (снимите сами; иначе пройдёт после второго тика нулевой инициативы)."
     }
    ],
    "module": "ranniag"
@@ -1707,10 +1707,10 @@
       {
        "target": "damage",
        "value": "stacks",
-       "note": "fire or acid"
+       "note": "огонь или кислота"
       }
      ],
-     "text": "+1 fire or acid damage per stack on all attacks and spells until the end of combat."
+     "text": "+1 урона огнём или кислотой за каждый стак ко всем атакам и заклинаниям до конца боя."
     }
    ],
    "module": "ranniag"

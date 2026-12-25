@@ -5860,5 +5860,7 @@
  "form.col.actions": "Действий",
  "form.tip.counts_attack": "Берёт штраф ряда атак и двигает ряд. Пусто: да, если есть бросок на попадание.",
  "catalog.field.counts_attack": "Считается атакой",
- "catalog.field.text_only": "Почему только текст"
+ "catalog.field.text_only": "Почему только текст",
+ "creation.undo_tip": "Отменить последнее изменение (Ctrl+Z), вернуть его: Ctrl+Y",
+ "effect.stacks": "число стаков"
 }

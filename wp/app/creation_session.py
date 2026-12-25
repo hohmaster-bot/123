@@ -1,6 +1,7 @@
 """The Session of a draft (package 82, ARCH/creation.md): the existing parts of the program (catalog lists, cards,
 hover, the forms of own entries) work on it, and every command they send becomes a CHOICE of the draft; the character
 is built again. It never writes a character. Settings and catalogs are the ones of the program's Session."""
+import copy
 from dataclasses import replace
 
 from wp.app import creation as cr
@@ -35,7 +36,9 @@ class DraftSession(Session):
         self.ask_typed = self.ask_on_self = self.ask_negative_state = None
         self.section = ""                  # "things" while the step of the things is open
         self.built = None
+        self.past, self.future, self.kept = [], [], None         # package 87B: the draft before every change
         self.rebuild(tell=False)
+        self.kept = copy.deepcopy(self.draft)
 
     # the settings, the themes and the catalogs are the program's own
     app = property(lambda self: self.real.app)
@@ -84,9 +87,16 @@ class DraftSession(Session):
         self.character = self.built.character
         self.name = self.draft["name"]
         if tell:
-            for fn in list(self._subscribers):
-                fn(CHANGED_TOPICS)
+            self._told()
         return self.built
+
+    def _told(self):
+        """A change that stays: undo can take it back; everybody reads the draft again."""
+        if self.draft != self.kept:
+            self.past.append(self.kept)
+            self.future, self.kept = [], copy.deepcopy(self.draft)
+        for fn in list(self._subscribers):
+            fn(CHANGED_TOPICS)
 
     def change(self, **values):
         """Fields of the draft (name, rules, level, scores, training, money, notes, drives, quirks, food ...)."""
@@ -155,8 +165,7 @@ class DraftSession(Session):
             self.draft["steps"] = before
             self.rebuild(tell=False)
             return DispatchResult(False, reason=done.reason, params=done.params)
-        for fn in list(self._subscribers):
-            fn(CHANGED_TOPICS)
+        self._told()
         return DispatchResult(True, topics=CHANGED_TOPICS, info=dict(done.info, step=key))
 
     def _drop_replaced(self, command, params):
@@ -174,9 +183,21 @@ class DraftSession(Session):
         pass                               # no combat log for a draft
 
     def undo(self):
-        return DispatchResult(False, reason="nothing_to_undo")
+        return self._go(self.past, self.future)
 
-    redo = undo
+    def redo(self):
+        return self._go(self.future, self.past)
+
+    def _go(self, source, other):
+        """The draft from before the last change (package 87B). It stays the same dict: the window holds it."""
+        if not source:
+            return DispatchResult(False, reason="nothing_to_undo")
+        other.append(self.kept)
+        self.kept = source.pop()
+        self.draft.clear()
+        self.draft.update(copy.deepcopy(self.kept))
+        self.rebuild()
+        return DispatchResult(True, topics=CHANGED_TOPICS)
 
     def run_quick(self, button):
         return DispatchResult(False, reason="no_character")

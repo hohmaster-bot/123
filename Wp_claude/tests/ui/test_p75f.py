@@ -17,7 +17,7 @@ S = Suite("test_p75f")
 
 
 @S.case("fight-page", "F2: the name, six abilities, HP, balance, mana with the overload, the pools; the round and the squares; the "
-        "statuses; the attacks and the AC (package 76); the quick panel; every number is at least 16 px, HP 20, a caption 12, a button 28",
+        "statuses; the attacks and the AC (package 76); the quick panel; every number is at least 16 px, HP 20, a caption 12, a button 28 (package 87B: the rows of the statuses are the rows of the full window, 24: the switchable ones stand there now)",
         (("bar", "quick", "life", "fight", "statuses", "attacks", "defense"), 6, True, [16, 20, 12], 28, []))
 def _():
     s, w, m = lite("fight")
@@ -25,7 +25,8 @@ def _():
     life = lt.life
     rows = {r for r, x in life.rows.items() if x.isVisibleTo(lt)}
     fonts = [life.rows[r].value.font().pixelSize() for r in ("balance", "hp")] + [life.rows["hp"].label.font().pixelSize()]
-    buttons = [b for p in lt.shown() for b in lt.plates[p].findChildren(QPushButton) if b.isVisible()]
+    buttons = [b for p in lt.shown() for b in lt.plates[p].findChildren(QPushButton)
+               if b.isVisible() and not b.objectName().startswith("status_")]
     cut = [x.text() for p in lt.shown() for x in lt.plates[p].findChildren(QLabel)
            if x.isVisible() and x.text() and not x.wordWrap() and x.width() < x.sizeHint().width() - 1]
     return (lt.shown(), len(life.stats.cells), {"hp", "balance", "spirit", "mana"} < rows and not life.account.isVisible(),
@@ -114,6 +115,9 @@ def _():
     return type(panel).__name__, full, m.lite.life.dialog is not None
 
 
+ROW = 24
+
+
 @S.case("list-height", "a command rebuilds the list of the statuses: its block keeps the height of the text (it fell to one line "
         "after \"Start combat\"), in the full window and in Lite", (True, True))
 def _():
@@ -121,7 +125,7 @@ def _():
     b = w.blocks["statuses"]
     before = b.height()
     s.dispatch("start_combat")
-    full = b.height() == before
+    full = b.height() > before - ROW                    # package 87B: a full column gives a few px to the fight, never a row
     m.enter()
     settle()
     b = m.lite.plates["statuses"].block

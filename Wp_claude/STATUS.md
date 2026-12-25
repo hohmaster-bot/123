@@ -1,8 +1,9 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: release. The owner named it «1.0 Демо» (package 81); the inner version stays the date.
-Last finished package: 87A2 (the renegade's secrets in one press, gifts of the GM, spells with a roll to hit, the ways of
-moving, broken settings, the trace of a crash; report `Wp_claude/tests/PACKAGE87A2_REPORT.md`).
+Last finished package: 87B (gifts of the GM only in the creation, the new wheel of the attacks, the double attack from either
+weapon, one dagger for all styles, the quick panel holds anything, sets of the hands, + experience; report
+`Wp_claude/tests/PACKAGE87B_REPORT.md`). Before it 87A2 (the renegade's secrets in one press, spells with a roll to hit).
 Before it: 87A (the damage as a throw of its own, switches of the damage, movements of the round, the wheel
 of the attacks with the repeat, new fields of a technique; repairs of 86; report `Wp_claude/tests/PACKAGE87A_REPORT.md`).
 Before it: 86 (throws into Roll20, names of a rule set, module filter, «Даунтайм», the professionalism card), 85 (named
@@ -10,13 +11,12 @@ weapons, three styles of Ranniag, goods of six shops), 84 (combat log, organisat
 How it is built: `Wp_claude/ARCH/build.md`. For the player: `README.md`.
 Walkthrough: `Wp_claude/tests/walkthrough/p77_*.py`, `p81_lite.py`; live steps: `tests/live/installed_story.ps1`.
 
-## Tests (last run in package 87A2)
-- run_all once: 337 suites, 332 passed; the 5 fallen repaired and passed alone, then the changed suites again (no second
-  full run). break_check: the 18 entries of pkg87a2, all caught. random_press: 3 x 3 minutes, no error. The update .9 is
-  installed over the owner's program (his data equal to the copy); the live check with the real mouse is done.
+## Tests (last run in package 87B)
+- run_all once: 350 suites, 335 passed; the 15 fallen repaired and passed alone (no second full run). break_check: the
+  entries of pkg87b. The live walk with the real mouse is done on a build in a folder of its own.
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Open: OPEN_QUESTIONS.md; the older ones in one Russian line each with a recommendation:
-  Wp_claude/tests/QUESTIONS_RC.md. Q532-Q543 closed; open from 85-87A: Q564-Q600 (Q582, Q583, Q589, Q591 archived).
+  Wp_claude/tests/QUESTIONS_RC.md. Q532-Q543 closed; open from 85-87A: Q564-Q610 (Q582, Q583, Q589, Q591-Q593 archived).
   Russian texts: TRANSLATION_TODO.md (spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)

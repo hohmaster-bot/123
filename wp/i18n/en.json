@@ -5860,5 +5860,7 @@
  "form.col.actions": "Actions",
  "form.tip.counts_attack": "Takes the penalty of the row of attacks and moves the row. Empty: yes when there is a roll to hit.",
  "catalog.field.counts_attack": "Counts as an attack",
- "catalog.field.text_only": "Why it is text only"
+ "catalog.field.text_only": "Why it is text only",
+ "creation.undo_tip": "Take back the last change (Ctrl+Z), do it again: Ctrl+Y",
+ "effect.stacks": "stacks"
 }

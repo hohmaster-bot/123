@@ -113,12 +113,12 @@ class QuickBlock(Block):
             self.win.message(i18n.text_for(r, self.win.lang()))
         return r
 
-    def say(self, text):
+    def say(self, text, state=cp.WARNING):
         combat = self.win.blocks.get("combat")
         self.win.messages.append(text)
         if combat is None:
             self.win.status(text)
             return
-        cp.say(combat.message, text, cp.WARNING)
+        cp.say(combat.message, text, state)
         combat.message.show()
         combat.changed()

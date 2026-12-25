@@ -29,7 +29,7 @@ function Press-Mouse {
 
 function Said { $t = Get-Clipboard -Raw; if ($t) { ($t.Trim() -replace "`r?`n", " | ") } else { "(empty)" } }
 
-# F2 down, then the steps: "kind0.Saw.hit" = go there and click; "~kind0.Saw" = only go there; "!name" = a picture; F2 up
+# F2 down, then the steps: "cell0.hit" = go there and click; "~cell0.both" = only go there; "!name" = a picture; F2 up
 function Hold([string[]]$steps, [string]$picture = "") {
   if (-not (In-Front)) { Front }
   if (-not (In-Front)) { throw "the program is not in front" }
@@ -41,7 +41,7 @@ function Hold([string[]]$steps, [string]$picture = "") {
     foreach ($s in $steps) {
       if ($s.StartsWith("!")) { Shot (Join-Path $Data ($s.Substring(1) + ".png")); continue }
       $go = $s.TrimStart("~")
-      if ($go.StartsWith("kind") -and $go.Contains(".")) { Move-To $go.Split(".")[0] }
+      if ($go.StartsWith("ring")) { Move-To ("cell" + $go.Split(".")[0].Substring(4) + ".both") }
       Move-To $go
       if (-not $s.StartsWith("~")) { Set-Clipboard -Value "-"; Press-Mouse; "  click $s -> $(Said)" }
     }

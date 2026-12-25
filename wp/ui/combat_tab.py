@@ -157,7 +157,10 @@ class CombatBlock(Block):
 
     def refresh(self, session):
         super().refresh(session)
-        self.session = session
+        if getattr(self, "shown_name", session.name) != session.name:       # package 87B: the words of the hero before
+            cp.say(self.message, "")
+            self.message.hide()
+        self.session, self.shown_name = session, session.name
         if session.character is not None:
             self.combat = session.view("combat")
         self._show()

@@ -281,5 +281,31 @@ def _():
     return gifts.of(tr, g).split(" ")[0], "\u2192" in gifts.hover(tr, g), gifts.summary(tr, twice)[0].split(" ")[-1]
 
 
+@S.case("undo", "one press = one undo in the creation too: every change goes back one by one and comes again; a refused press is no "
+        "step; the window's draft stays the same object", (True, True, "nothing_to_undo", True, [4, 3, 2, 1, 0]))
+def _():
+    s = draft()
+    held, seen = s.draft, [cr.plain(s.draft)]
+    grade(s, given=True)
+    seen.append(cr.plain(s.draft))
+    grade(s)
+    seen.append(cr.plain(s.draft))
+    s.remove(gifts.of_draft(s)[0].key)
+    seen.append(cr.plain(s.draft))
+    s.dispatch("catalog_buy", kind="weapons", entry_id="no_such_thing")
+    s.change(level=2)
+    seen.append(cr.plain(s.draft))
+    last, left, back = s.character, [], []
+    for n in range(4, 0, -1):
+        left.append(len(s.past))
+        s.undo()
+        back.append(cr.plain(s.draft) == seen[n - 1])
+    left.append(len(s.past))
+    end = s.undo().reason
+    for _n in range(4):
+        s.redo()
+    return all(back), s.character == last, end, s.draft is held, left
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

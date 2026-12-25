@@ -115,9 +115,9 @@ class Thrower(QObject):
         return self.worker.state if self.worker is not None else cl.CLOSED
 
     # ------------------------------------------------------------ the presses
-    def say(self, text):
+    def say(self, text, state=cp.WARNING):
         from wp.ui import roll_copy
-        roll_copy.say(self.win, text)
+        roll_copy.say(self.win, text, state)
 
     def send(self, job, lines=(), tag=None):
         if not self.on():
@@ -158,7 +158,7 @@ class Thrower(QObject):
         tr = self.win.tr
         if job == wk.THROW:
             if result.kind == cl.OK:
-                self.say(tr("roll20.thrown", what=tag))
+                self.say(tr("roll20.thrown", what=tag), "")
             else:
                 self.say(tr("roll20.unsure" if result.kind == cl.UNSURE else "roll20.not_thrown"))
         elif job == wk.OPEN and result.kind in (wk.FAILED, cl.BUSY):

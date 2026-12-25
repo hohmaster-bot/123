@@ -408,6 +408,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `tower_bonus`: frozenset
   - `use`: frozenset
   - `weights`: map
+- `hand_sets`: tuple[]
 - `hands`: map
   - `both`: bool
   - `left`: str

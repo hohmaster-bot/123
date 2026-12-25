@@ -1223,6 +1223,280 @@
      }
     ],
     "does": "pays"
+   },
+   "unkillable_monster": {
+    "id": "unkillable_monster",
+    "race": "azana",
+    "name": "Неубиваемый монстр",
+    "name_en": "Unkillable monster",
+    "text": "Below 0 HP she keeps her actions and is not dying: she gets 'confused' (rolls twice and chooses). With a non-zero static pool and HP below 1: regeneration 5 (acid, fire) and -2 static each turn; physical damage to herself turns the regeneration off for a round.",
+    "effects": [
+     {
+      "target": "switch:at_negative_hp",
+      "value": 0,
+      "note": "status:confused"
+     }
+    ],
+    "triggers": [
+     {
+      "tid": "regen",
+      "event": "hp_below_one",
+      "text": "Unkillable monster: static > 0 and HP < 1 -> regeneration 5 (turn it on)",
+      "action": "add_status",
+      "target": "static_regeneration",
+      "amount": 0
+     }
+    ],
+    "statuses": [
+     {
+      "id": "confused",
+      "name": "Растерянность",
+      "text": "Confused: roll twice and choose."
+     },
+     {
+      "id": "static_regeneration",
+      "name": "Статическая регенерация",
+      "per_tick_hp": 5,
+      "charge_source": "static",
+      "charge_per_round": 2,
+      "text": "Regeneration 5 (acid, fire) while static > 0 and HP < 1; -2 static each turn."
+     }
+    ],
+    "module": "ranniag"
+   },
+   "dance_with_blades_moon": {
+    "id": "dance_with_blades_moon",
+    "race": "moon_elf",
+    "name": "Танец с клинками",
+    "name_en": "Dance with blades",
+    "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat.",
+    "usage": {
+     "recharge": "combat_start"
+    },
+    "statuses": [
+     {
+      "id": "dance_with_blades",
+      "name": "Танец с клинками",
+      "duration": "end_of_combat",
+      "charges": 1,
+      "source_ref": "feat:dance_with_blades_moon",
+      "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat."
+     }
+    ],
+    "module": "ranniag"
+   },
+   "shadow_of_santerra": {
+    "id": "shadow_of_santerra",
+    "race": "moon_elf",
+    "name": "Тень Сантерры",
+    "name_en": "Shadow of Santerra",
+    "text": "Twice per full rest, 3 actions: walk up to four times the speed, invisible d4 rounds; notices incorporeal enemies within 60 ft and may hit them for double damage without breaking invisibility.",
+    "usage": {
+     "recharge": "long_rest"
+    },
+    "statuses": [
+     {
+      "id": "shadow_of_santerra",
+      "name": "Тень Сантерры",
+      "charges": 2,
+      "duration": "ticks",
+      "source_ref": "feat:shadow_of_santerra",
+      "text": "Invisible d4 rounds (type the rounds)."
+     }
+    ],
+    "module": "ranniag"
+   },
+   "dragon_tail": {
+    "id": "dragon_tail",
+    "race": "rahim",
+    "name": "Драконий хвост",
+    "name_en": "Dragon tail",
+    "text": "With a melee attack: -2 AC until the start of the next turn (the button turns the status on; remove it by hand at the start of the next turn, else it ends after the second zero-initiative tick; used again while active: the duration starts again) and a tail hit: a natural attack 1d8, no extra attack penalty, the iterative penalty applies, no multi-attack penalty (its row stands in the attack list).",
+    "natural_attacks": [
+     {
+      "id": "tail",
+      "name": "Хвост",
+      "dice": "1d8"
+     }
+    ],
+    "triggers": [
+     {
+      "tid": "tail",
+      "event": "manual",
+      "text": "Dragon tail: -2 AC until the start of the next turn; tail 1d8",
+      "action": "add_status",
+      "target": "dragon_tail",
+      "amount": 0
+     }
+    ],
+    "statuses": [
+     {
+      "id": "dragon_tail",
+      "name": "Драконий хвост",
+      "duration": "ticks",
+      "full_ticks": 2,
+      "refresh_on_reuse": true,
+      "effects": [
+       {
+        "target": "ac",
+        "value": -2
+       }
+      ],
+      "text": "-2 AC until the start of the next turn (remove by hand; else ends after the second zero-initiative tick)."
+     }
+    ],
+    "module": "ranniag"
+   },
+   "dance_with_blades_silver": {
+    "id": "dance_with_blades_silver",
+    "race": "silver_elf",
+    "name": "Танец с клинками",
+    "name_en": "Dance with blades",
+    "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat.",
+    "usage": {
+     "recharge": "combat_start"
+    },
+    "statuses": [
+     {
+      "id": "dance_with_blades",
+      "name": "Танец с клинками",
+      "duration": "end_of_combat",
+      "charges": 1,
+      "source_ref": "feat:dance_with_blades_silver",
+      "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat."
+     }
+    ],
+    "module": "ranniag"
+   },
+   "eradication_of_filth": {
+    "id": "eradication_of_filth",
+    "race": "silver_elf",
+    "name": "Искоренение скверны",
+    "name_en": "Eradication of filth",
+    "text": "Twice per full rest, 1 action: a humanoid within 30 ft is a heretic: Will DC 14 + level / 2 or for three minutes his characteristics cannot exceed 10 and racial features do not work (a magical effect).",
+    "usage": {
+     "recharge": "long_rest"
+    },
+    "statuses": [
+     {
+      "id": "eradication",
+      "name": "Искоренение скверны",
+      "charges": 2,
+      "source_ref": "feat:eradication_of_filth",
+      "text": "Heretic: Will DC 14 + level / 2 (the GM rolls)."
+     }
+    ],
+    "module": "ranniag"
+   },
+   "heavy_swing": {
+    "id": "heavy_swing",
+    "race": "ragmal",
+    "name": "Тяжёлый замах",
+    "name_en": "Heavy swing",
+    "text": "Hitting with a two-handed weapon or a natural attack: 2 temporary HP until the start of the next turn (the button turns the status on; remove it by hand at the start of the next turn, else it ends after the second zero-initiative tick; used again while active: the duration starts again, no stack).",
+    "triggers": [
+     {
+      "tid": "swing",
+      "event": "manual",
+      "text": "Heavy swing: 2 temporary HP until the start of the next turn",
+      "action": "add_status",
+      "target": "heavy_swing",
+      "amount": 0
+     }
+    ],
+    "statuses": [
+     {
+      "id": "heavy_swing",
+      "name": "Тяжёлый замах",
+      "duration": "ticks",
+      "full_ticks": 2,
+      "refresh_on_reuse": true,
+      "one_shot": [
+       {
+        "resource": "temp_hp",
+        "amount": 2
+       }
+      ],
+      "text": "2 temporary HP until the start of the next turn (remove by hand; else ends after the second zero-initiative tick)."
+     }
+    ],
+    "module": "ranniag"
+   },
+   "hunt_for_incarnations": {
+    "id": "hunt_for_incarnations",
+    "race": "ragmal",
+    "name": "Охота на воплощения",
+    "name_en": "Hunt for incarnations",
+    "text": "At the start of combat, an instant action: spend 4 mana for +1 fire or acid damage on all attacks and spells until the end of combat; cumulative (every use adds one stack). Press 'spend 4 mana', then '+1 stack'.",
+    "triggers": [
+     {
+      "tid": "hunt_pay",
+      "event": "manual",
+      "text": "Hunt for incarnations: spend 4 mana",
+      "action": "change_resource",
+      "target": "mana",
+      "amount": -4
+     },
+     {
+      "tid": "hunt",
+      "event": "manual",
+      "text": "Hunt for incarnations: +1 fire / acid damage until the end of combat",
+      "action": "add_status",
+      "target": "hunt_for_incarnations",
+      "amount": 0
+     }
+    ],
+    "statuses": [
+     {
+      "id": "hunt_for_incarnations",
+      "name": "Охота на воплощения",
+      "duration": "end_of_combat",
+      "effects": [
+       {
+        "target": "damage",
+        "value": "stacks",
+        "note": "fire or acid"
+       }
+      ],
+      "text": "+1 fire or acid damage per stack on all attacks and spells until the end of combat."
+     }
+    ],
+    "module": "ranniag"
+   },
+   "adrenaline": {
+    "id": "adrenaline",
+    "race": "ankalian_survivor",
+    "name": "Адреналин",
+    "name_en": "Adrenaline",
+    "text": "Spend 2 BP: +2 to all rolls for an hour (turn the status on), then fatigue until rested. These BP come back only by the long rest (the short rest does not bring them back).",
+    "triggers": [
+     {
+      "tid": "adrenaline",
+      "event": "manual",
+      "text": "Adrenaline: spend 2 BP and turn the status on",
+      "action": "run_command",
+      "target": "spend_bp",
+      "amount": 0,
+      "params": {
+       "n": 2,
+       "restore_only": "long_rest"
+      }
+     }
+    ],
+    "statuses": [
+     {
+      "id": "adrenaline",
+      "name": "Адреналин",
+      "effects": [
+       {
+        "target": "rolls",
+        "value": 2
+       }
+      ],
+      "text": "+2 to all rolls for an hour; then fatigue until rested."
+     }
+    ],
+    "module": "godbound"
    }
   }
  },

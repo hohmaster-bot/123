@@ -59,6 +59,22 @@ def _():
     return [g[0] for g in gifts(new)], entry_fill.fill(new, OLD) == new, entry_fill.fill(bare, "2026.12.25.1") == bare
 
 
+def latin(ch):
+    words = [s.note for s in ch.statuses] + [e.note for s in ch.statuses for e in s.effects]
+    return [w for w in words if any("a" <= c.lower() <= "z" for c in w)]
+
+
+@S.case("status-words", "the statuses of the races spoke English on the screen: Russian now; a file of the version before learns the "
+        "words of a status it already has; a note the player wrote stays", (True, [], "mine"))
+def _():
+    import json
+    old = json.load(open(entry_fill.PATH, encoding="utf-8"))["changes"]["2026.12.25.1"]["hunt_for_incarnations"]
+    ch = dispatch(ck.hero(level=4), "catalog_add", kind="race_abilities", entry=old, grants=FEATS).state
+    new = entry_fill.fill(ch, OLD)
+    own = replace(ch, statuses=tuple(replace(s, note="mine") for s in ch.statuses))
+    return bool(latin(ch)), latin(new), entry_fill.fill(own, OLD).statuses[0].note
+
+
 @S.case("meditation", "both rests say it: 4 hours, 3 BP; nothing is counted", (1, True, True))
 def _():
     base = ck.hero(level=4)

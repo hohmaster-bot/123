@@ -98,6 +98,7 @@
    {"selector": "QDialogButtonBox QPushButton:default, QMessageBox QPushButton:default", "declarations": [["background-color", "{accent}"], ["color", "{accent_text}"], ["border", "{border_width}px solid {accent}"]]},
    {"selector": "QPushButton:disabled, QPushButton[kind=\"primary\"]:disabled, QPushButton[kind=\"danger\"]:disabled", "declarations": [["background-color", "transparent"], ["color", "{disabled_text}"], ["border", "{border_width}px dashed {border}"]]},
    {"selector": "QPushButton:focus", "declarations": [["border", "{focus_px}px solid {focus_ring}"], ["padding", "0px {pad_focus}px"], ["min-height", "{control_focus}px"]]},
+   {"selector": "QPushButton#small:focus", "declarations": [["padding", "0px {pad_small_focus}px"]]},
    {"selector": "QPushButton[kind=\"primary\"]:focus, QDialogButtonBox QPushButton:default:focus, QMessageBox QPushButton:default:focus", "declarations": [["border", "{focus_px}px solid {focus_ring}"], ["padding", "{focus_px}px"], ["background-clip", "content"], ["background-origin", "content"]]},
    {"selector": "QToolButton", "declarations": [["background-color", "{button_secondary}"], ["color", "{button_secondary_text}"], ["border", "{border_width}px solid {control_outline}"], ["border-radius", "{radius}px"], ["min-height", "{control_in}px"], ["min-width", "{control_in}px"]]},
    {"selector": "QToolButton:focus", "declarations": [["border", "{focus_px}px solid {focus_ring}"]]},

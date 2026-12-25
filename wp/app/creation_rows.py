@@ -228,6 +228,7 @@ def _skills(tr, s):
         out.append(Row(skill_name(tr, name), mark=tr("tier." + tier).lower(), value="%+d" % bonus,
                        detail=skill_detail(tr, s, skill), price=price,
                        plus=("buy_skill_rank", {"name": name}) if price is not None else None,
+                       gift=("buy_skill_rank", {"name": name}),       # package 87B: at the end it is grey and says why
                        minus=_last_key(s, "buy_skill_rank", name=name), menu=_tier_menu(tr, s, skill), cross=taken,
                        ref=_ref("skills", name)))
     return out
@@ -374,6 +375,7 @@ def _history(tr, s):
         price = _price(s, "sprout_seed", {"seed_id": seed.sid}) if not seed.sprouted else None
         out.append(Row(seed.name, state=tr("creation.seed_sprouted" if seed.sprouted else "creation.seed"),
                        price=price, plus=("sprout_seed", {"seed_id": seed.sid}) if price is not None else None,
+                       gift=None if seed.sprouted else ("sprout_seed", {"seed_id": seed.sid}),
                        buy=True, cross=step["key"] if step else None, ref=_ref("seeds", seed.sid)))
     if ch.base_slots:
         out.append(Row(tr("creation.base_slots"), value=str(ch.base_slots), minus=_last_key(s, "buy_base_slot"),
