@@ -166,5 +166,38 @@ def _():
     return w.tr("creation.nothing") in words, len(takes)
 
 
+@S.case("spells", "the whole catalog of the spells on its tab: a change that says nothing about it draws no row again and makes no hover; the "
+        "hover comes when the mouse asks; another price draws it again", (True, 0, 0, True, True, True))
+def _():
+    from PySide6.QtCore import QEvent, QPoint
+    from PySide6.QtGui import QHelpEvent
+    from PySide6.QtWidgets import QApplication
+    s, w = world("spells", "witch")
+    w.resize(1600, 900)
+    w.show()
+    w.blocks["tabs"].open_tab("spells") if hasattr(w.blocks["tabs"], "open_tab") else None
+    page = w.blocks["tabs"].tab_page("spells")
+    page.show_data(page._tr, s)
+    page.mode.setCurrentIndex(page.mode.count() - 1)
+    kit.settle()
+    page.show_data(page._tr, s)
+    drawn, tips, fill, tip = [], [], page.fill, page.spell_tip
+    page.fill = lambda *a: drawn.append(1) or fill(*a)
+    page.spell_tip = lambda *a, **k: tips.append(1) or tip(*a, **k)
+    s.dispatch("adjust_value", resource="hp", delta=-1)
+    page.show_data(page._tr, s)
+    quiet = len(drawn), len(tips)
+    view, item = page.table.viewport(), page.table.item(0, 0)
+    before = item.toolTip()
+    at = page.table.visualItemRect(item).center()
+    QApplication.sendEvent(view, QHelpEvent(QEvent.ToolTip, QPoint(at), view.mapToGlobal(at)))
+    after = item.toolTip()
+    page.search.setText("ray of")
+    kit.settle()
+    out = len(page.rows) > 0, *quiet, before == "" and len(after) > 20, len(tips) == 1, len(drawn) >= 1
+    w.close()
+    return out
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

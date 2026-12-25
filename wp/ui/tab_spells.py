@@ -13,7 +13,7 @@ a warning, never a block (package 53). Edit opens the short form spells_own (pla
 Upgrades opens the spell upgrade purchase (buy_spell_upgrade) with the price and the slots before buying.
 No spell rule is computed here (D25).
 """
-from PySide6.QtCore import QPoint, Qt
+from PySide6.QtCore import QEvent, QPoint, Qt
 from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QHBoxLayout, QLabel, QLineEdit, QMenu,
                                QPushButton, QVBoxLayout, QWidget)
 
@@ -72,6 +72,8 @@ class SpellsPage(Page):
         self.last = None                   # the last cast offer (tests)
         self._filling = False
         self.offers = {}
+        self._drawn = None                 # package 90: what the table of the whole catalog shows now
+        self.table.viewport().installEventFilter(self)
 
     # ------------------------------------------------------------ filters
     def known(self):
@@ -144,11 +146,16 @@ class SpellsPage(Page):
                 out.append((eid, circle, name, e))
                 texts.append((name + (TAKEN_MARK if taken else ""), tr("tabs_page.spells.price", n=prices[circle]),
                               circle, school, self.cost_text(tr, offer(circle)), damage_text(tr, sd.damage(s, e)), ""))
-        self.table.clearContents()         # the old row buttons go with the old rows
-        self.fill(out, texts)
         self.offers = offers
-        self._tips(tr, s, out)
+        look = None if known else ([x[0] for x in out], texts, self.table.width(), self.table.font().key(), tr("tabs_page.spells.search"))
+        if look is not None and look == self._drawn:
+            self.rows = out                # package 90: 2900 rows that say the same are not drawn again at every press and undo
+        else:
+            self.table.clearContents()     # the old row buttons go with the old rows
+            self.fill(out, texts)
+        self._drawn = look
         if known:
+            self._tips(tr, s, out)
             self._pictures(s, out)
             self._row_buttons(tr, s, out)
         self._buttons(tr, s, known)
@@ -194,6 +201,15 @@ class SpellsPage(Page):
         if o.get("slot") is not None:
             return tr("tabs_page.spells.cost_slot", n=o["slot"], overload=o["overload"])
         return tr("tabs_page.spells.cost_mana", mana=o["mana"], balance=o["balance"], overload=o["overload"])
+
+    def eventFilter(self, obj, event):
+        """The hover of the whole catalog is made when it is asked for, not for 2900 rows at every change (package 90)."""
+        if event.type() == QEvent.ToolTip and obj is self.table.viewport() and not self.known():
+            item = self.table.itemAt(event.pos())
+            row = self.rows[item.row()] if item is not None and item.row() < len(self.rows) else None
+            if row is not None and row[0]:
+                item.setToolTip(self.spell_tip(self._tr, self.session, row[0], row[REC], row[ROW_CIRCLE]))
+        return super().eventFilter(obj, event)
 
     def _tips(self, tr, s, out):
         for r, (rid, circle, _name, rec) in enumerate(out):

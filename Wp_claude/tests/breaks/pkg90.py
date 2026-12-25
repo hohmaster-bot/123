@@ -75,4 +75,8 @@ ENTRIES = [
          suites=PM, rule="used again it adds one more"),
     dict(id="p90-log-taken", file="wp/app/hit_data.py", old='("taken", "absorbed"), ', new="",
          suites=PM, rule="the log says what the mana took of a hit"),
+    dict(id="p90-spells-once", file="wp/ui/tab_spells.py", old="if look is not None and look == self._drawn:", new="if False:",
+         suites=O, rule="the whole catalog of the spells is not drawn again when it says the same"),
+    dict(id="p90-spells-hover", file="wp/ui/tab_spells.py", old="            if row is not None and row[0]:", new="            if False:",
+         suites=O, rule="the hover of a catalog spell comes when the mouse asks"),
 ]
