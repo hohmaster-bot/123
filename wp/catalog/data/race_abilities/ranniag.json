@@ -95,7 +95,8 @@
    "name": "Зрение красного солнца",
    "name_en": "Red sun sight",
    "text": "Darkvision 60 ft; sees colours at half that distance. Cannot be blinded or dazzled.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "описание"
   },
   {
    "id": "dynamo",
@@ -183,7 +184,8 @@
    "name": "Голодный монстр",
    "name_en": "Hungry monster",
    "text": "Cannot get sick or poisoned from food / water; eats half as much. Any unusual potion except holy water gives 1 extra comfort (add it by hand).",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "решает ГМ"
   },
   {
    "id": "white_maiden_stats",
@@ -240,7 +242,8 @@
    "name": "Зрение мёртвых",
    "name_en": "Sight of the dead",
    "text": "Ignores darkness; senses the living within 60 ft.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "описание"
   },
   {
    "id": "copying",
@@ -248,7 +251,8 @@
    "name": "Копирование",
    "name_en": "Copying",
    "text": "Gets one feat and one racial ability of the body she parasitizes. No effects of its own: take them from the catalog and link the taken feat / ability here (held by).",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "считается в другом месте"
   },
   {
    "id": "puppet",
@@ -284,7 +288,8 @@
    "name": "Одержимость",
    "name_en": "Possession",
    "text": "As a haze: drain the living for 2d6 days, then pour the force into a recently dead body; shadow attack (the enemy loses an action, d4 acid); spying in a shadow. Text only (the GM rolls).",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "решает ГМ"
   },
   {
    "id": "principledness",
@@ -369,7 +374,8 @@
    "name": "Авангард",
    "name_en": "Vanguard",
    "text": "The first ten feet over heavy terrain per round ignore the speed penalty.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "ещё не построено"
   },
   {
    "id": "primal_sight",
@@ -392,7 +398,8 @@
    "name": "Сохранение состояния",
    "name_en": "State keeping",
    "text": "While HP and BP are positive they lose characteristics only from injuries (not from poisons, diseases, spells).",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "ещё не построено"
   },
   {
    "id": "meditation",
@@ -401,7 +408,8 @@
    "name_en": "Meditation",
    "text": "Cannot be put to sleep. Short rest 4 hours, no perception penalty; may spend 3 BP for the long-rest benefits (BP back only in a safe place).",
    "module": "ranniag",
-   "rest_note": "короткий отдых длится 4 часа; за 3 {~bp.acc} можно получить пользу долгого отдыха: {~balance.nom} и {~bp.nom} по тексту способности ({~bp.nom} возвращаются только в безопасном месте)"
+   "rest_note": "короткий отдых длится 4 часа; за 3 {~bp.acc} можно получить пользу долгого отдыха: {~balance.nom} и {~bp.nom} по тексту способности ({~bp.nom} возвращаются только в безопасном месте)",
+   "text_only": "описание"
   },
   {
    "id": "dance_with_blades_moon",
@@ -511,7 +519,8 @@
    "name": "+2 к любой",
    "name_en": "Any +2",
    "text": "+2 к одной характеристике на выбор. Выбирается и считается в способности «Мордон: характеристики»: второй раз здесь не прибавляется.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "считается в другом месте"
   },
   {
    "id": "blood_cleansing",
@@ -519,7 +528,8 @@
    "name": "Очищение крови",
    "name_en": "Blood cleansing",
    "text": "If a negative status affects them they may lose 4 HP to shorten it by 1 round (by hand).",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "ещё не построено"
   },
   {
    "id": "midnight_instinct",
@@ -546,7 +556,8 @@
    "name": "Зрение красного солнца",
    "name_en": "Red sun sight",
    "text": "Darkvision 60 ft, colours at half that distance. Cannot be blinded or dazzled.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "описание"
   },
   {
    "id": "survival_history",
@@ -554,7 +565,8 @@
    "name": "История выживания",
    "name_en": "Survival history",
    "text": "Roll 1d20 when taking the race (outside the program): 1-5 type 1, 6-10 type 2, 11-14 type 3, 15-16 type 4, 17-18 type 5, 19-20 type 6; then take that history.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "считается в другом месте"
   },
   {
    "id": "feast_of_ravens",
@@ -590,7 +602,8 @@
    "text": "The drawback is bought out.",
    "price": 300,
    "needs": "feast_of_ravens",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "считается в другом месте"
   },
   {
    "id": "wall_of_bones",
@@ -825,7 +838,8 @@
    "name": "Золотое величие",
    "name_en": "Golden grandeur",
    "text": "Up to 5000 MZ on jewellery worn constantly: per 1000 MZ an extra history roll (duplicates ignored). Take the extra history and set its 'held by' to the jewellery item: if the jewellery is lost the history is 'not backed'; paid-off drawbacks are remembered.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "считается в другом месте"
   },
   {
    "id": "reflected_stats",
@@ -907,7 +921,8 @@
    "name": "Зрение красного солнца",
    "name_en": "Red sun sight",
    "text": "Darkvision 60 ft, colours at half that distance. Cannot be blinded or dazzled.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "описание"
   },
   {
    "id": "prophecy",
@@ -915,7 +930,8 @@
    "name": "Самосбывающееся пророчество",
    "name_en": "Self-fulfilling prophecy",
    "text": "Between sessions spend 1-20 spirit and announce a desired future; the GM gives hints. One at a time.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "решает ГМ"
   },
   {
    "id": "chameleon",
@@ -1137,7 +1153,8 @@
    "name": "Драконье зрение",
    "name_en": "Dragon sight",
    "text": "Darkvision 60 ft, colours over the whole distance.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "описание"
   },
   {
    "id": "dragon_scales",
@@ -1255,7 +1272,8 @@
    "name": "Авангард",
    "name_en": "Vanguard",
    "text": "The first ten feet over heavy terrain per round ignore the speed penalty.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "ещё не построено"
   },
   {
    "id": "primal_sight_silver",
@@ -1438,7 +1456,8 @@
    "text": "Holds breath for twenty minutes.",
    "price": 100,
    "needs": "sea_dweller",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "описание"
   },
   {
    "id": "trophy_collection",
@@ -1479,7 +1498,8 @@
    "name": "Тщательная экспедиция",
    "name_en": "Thorough expedition",
    "text": "HP equal to the number of base slots, at most 4 x level (in the race effects).",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "считается в другом месте"
   },
   {
    "id": "sense_of_the_swell",
@@ -1487,7 +1507,8 @@
    "name": "Чувство зыби",
    "name_en": "Sense of the swell",
    "text": "Low-light vision and blindsense 20 ft.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "описание"
   },
   {
    "id": "sea_predator",
@@ -1495,7 +1516,8 @@
    "name": "Гибкость морского хищника",
    "name_en": "Flexibility of a sea predator",
    "text": "Maximum damage in a grapple; breaking free restores the actions spent on it (by hand).",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "ещё не построено"
   },
   {
    "id": "ragmal_stats",
@@ -1561,7 +1583,8 @@
    "name": "Пылающий взгляд",
    "name_en": "Burning gaze",
    "text": "Eyes give bright light 20 ft; may be suppressed.",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "описание"
   },
   {
    "id": "magic_body",
@@ -1587,7 +1610,8 @@
    "name": "Бездонное брюхо",
    "name_en": "Bottomless belly",
    "text": "Unusual food gives extra training 10 x its ilvl, tripled for raising mana (by hand).",
-   "module": "ranniag"
+   "module": "ranniag",
+   "text_only": "ещё не построено"
   },
   {
    "id": "blessing_of_people",

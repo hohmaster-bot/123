@@ -25,6 +25,7 @@ PACKAGE <N> - <short name>
 - Report Wp_claude/tests/PACKAGE<N>_REPORT.md written; everything pushed.
 
 ## Output format
-- Report: Done / Tests and breaks / Changes to old rules / Assumptions / Open questions (ids).
+- Report: Done / Tests and breaks / Changes to old rules / Assumptions / «Шире, чем ошибка» (by `Wp_claude/PROBLEM_LEVELS.md`) /
+  Open questions (ids).
 - Never ask the owner questions in the chat: open questions go only to OPEN_QUESTIONS.md and the report.
 - Chat: exactly ONE line, "Готово: Wp_claude/tests/PACKAGE<N>_REPORT.md" ("Остановлено: ..." if a part failed).

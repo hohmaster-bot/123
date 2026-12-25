@@ -39,3 +39,9 @@ default (`creation_drafts.read`), a draft of a newer version is never written ov
   as it was; `storage/entry_fill.py` gives an older file the new value only where the old one is untouched.
 - A settings file: `wp/settings/heal.py` is the ONE place where a field that is missing, of a wrong type or out of range becomes
   its default. Samples of every released version: `tests/samples_settings/` (add one with every release).
+
+## The full samples (package 87B)
+`Wp_claude/tests/samples_full/` = a character, the settings and an own catalog of every kind with EVERY stored field filled
+with a value that is not its default (an empty strip in every sample once hid that a version wiped it). A new stored field:
+run `python Wp_claude/tools/make_full_samples.py` and commit; tests/storage/test_p87b_full.py falls until then. The old samples
+stay as they are.

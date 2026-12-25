@@ -270,6 +270,7 @@ class Spell:
     use_cost: str = ""
     usage: Optional[Usage] = None
     pools: Tuple[PoolGrant, ...] = ()
+    counts_attack: Optional[bool] = None   # package 87B: the tag "attack" (the row of attacks); None = by its roll to hit
     hit: str = ""                      # package 87A2 C: the roll to hit: "" none / ranged_touch / melee_touch / ranged / melee
 
 

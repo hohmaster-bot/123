@@ -4,12 +4,14 @@ The way of hitting is data: "ranged_touch", "melee_touch", "ranged", "melee" or 
 There is no weapon in it: the number to hit = BAB + the ability of the general attack number + size + pain + morale + what
 acts on every attack; no enchantment, no mastery. The damage is a die roll too: pain and morale (model/spell_damage.py).
 An ability says its damage in ClassActive.throw: {"hit", "count" (a formula of the dice), "die", "flat" (a formula),
-"type" or "@choice", "range", "save", "note"}."""
+"type" or "@choice", "range", "save", "dc" (a formula), "note"}."""
 from wp.core import bonuses as bo
 from wp.core import weapons as wpn
 from wp.model import attack_view as av
 from wp.model import blocks as blk
+from wp.model import counted
 from wp.model import derived_view as dv
+from wp.model import iterative as itv
 from wp.model import screen_view as scv
 from wp.model import spell_damage as sd
 
@@ -23,13 +25,42 @@ def kind(hit):
     return scv.MELEE if hit in (MELEE_TOUCH, MELEE) else scv.RANGED
 
 
+def is_attack(hit, counts=None):
+    """The tag "attack" of an ability or a spell (package 87B, RULES/combat.md "Attack tag and iteration"): the player's
+    word, else a roll to hit."""
+    return bool(hit) if counts is None else bool(counts)
+
+
+def penalty(ch, hit, counts=None):
+    """The present place in the row of attacks, for what has the tag."""
+    return itv.penalty(ch) if is_attack(hit, counts) else 0
+
+
+def after(ch, hit, counts, info):
+    """The character after a press with the tag: in combat the row goes on by one, however many rays there are."""
+    if not ch.in_combat or not is_attack(hit, counts):
+        return ch, info
+    from dataclasses import replace
+    step = 0 if counted.holds_series(ch, None) else 1
+    count = ch.iterative_count + step
+    return replace(counted.after_attack(ch, None), iterative_count=count), dict(info, count=count, iterative=itv.penalty(ch))
+
+
+def save_of(ch, a):
+    """(the save, its DC) an ability asks for (ClassActive.throw: "save", "dc" = a formula); None = none."""
+    from wp.model import class_view as cv
+    t = a.throw
+    return (str(t.get("save", "")), cv.formula_value(ch, t["dc"])) if t.get("dc") else None
+
+
 def _bonuses(ch):
     """What acts on every attack, not on one weapon."""
     return tuple(dv.effect_bonuses(ch)) + tuple(av._item_bonuses(ch, None)) + tuple(av.proficiency_penalty(ch))
 
 
-def to_hit(ch, hit):
+def to_hit(ch, hit, counts=None):
     """(the total, ((label, value, sources), ...))."""
+    ch = counted.view(ch, None)
     which = kind(hit)
     source = scv.attack_source(ch, which)
     if source.startswith(scv.RECORD):          # a weapon stands behind the number of the sheet: not in this throw
@@ -37,7 +68,7 @@ def to_hit(ch, hit):
     mods = sd.roll_modifiers(ch)
     lines = [("bab", scv.klass.bab(ch), ()), ("stat:" + source, dv.ability_mod(ch, source), ()),
              ("size", dv.size_mod(ch), ()), ("pain", mods["pain"], ()), ("morale", mods["morale"], ()),
-             ("flat", scv._general(ch, which), ())]
+             ("flat", scv._general(ch, which), ()), ("iterative", penalty(ch, hit, counts), ())]
     typed = av._typed_lines(blk.unblocked(ch, _bonuses(ch), bo.ATTACK), bo.ATTACK, frozenset())
     lines = [x for x in lines if x[1]] + [(x.label, x.value, x.sources) for x in typed if x.value]
     return sum(x[1] for x in lines), tuple(lines)

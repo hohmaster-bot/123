@@ -485,6 +485,7 @@
         "ask_adds": "ask_adds_172",
         "moves": true,
         "ask_formula": "ask_formula_173",
+        "counts_attack": true,
         "actions": 1,
         "throw": {
          "_dict": [
@@ -2056,6 +2057,7 @@
       "ask_adds": "ask_adds_788",
       "moves": true,
       "ask_formula": "ask_formula_789",
+      "counts_attack": true,
       "actions": 1,
       "throw": {
        "_dict": [
@@ -2494,6 +2496,7 @@
       "combat_start": "combat_start_948"
      }
     ],
+    "counts_attack": true,
     "hit": "hit_949"
    }
   ],
@@ -3100,6 +3103,7 @@
         "ask_adds": "ask_adds_1176",
         "moves": true,
         "ask_formula": "ask_formula_1177",
+        "counts_attack": true,
         "actions": 1,
         "throw": {
          "_dict": [

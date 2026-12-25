@@ -182,7 +182,7 @@
    {"name": "book", "type": "str"},
    {"name": "levels", "type": "str"},
    {"name": "status_block", "type": "list"},
-   {"name": "hit", "type": "str", "allowed": ["", "ranged_touch", "melee_touch", "ranged", "melee"]}, {"name": "moves", "type": "bool"},
+   {"name": "hit", "type": "str", "allowed": ["", "ranged_touch", "melee_touch", "ranged", "melee"]}, {"name": "counts_attack", "type": "bool_or_null"}, {"name": "moves", "type": "bool"},
    {"name": "use_cost", "type": "dict"}, {"name": "usage", "type": "dict"}, {"name": "pools", "type": "list"}
   ],
   "statuses": [
@@ -239,7 +239,7 @@
    {"name": "basic", "type": "bool"}
   ],
   "feats": [
-   {"name": "usage", "type": "dict"},
+   {"name": "text_only", "type": "str"}, {"name": "usage", "type": "dict"},
    {"name": "use_cost", "type": "dict"},
    {"name": "name_en", "type": "str"},
    {"name": "cost", "type": "int"},
@@ -280,7 +280,7 @@
    {"name": "class", "type": "str"}, {"name": "number", "type": "int"}, {"name": "reminder", "type": "str"}
   ],
   "race_abilities": [
-   {"name": "race", "type": "str", "required": true}, {"name": "ability_id", "type": "str"}, {"name": "name_en", "type": "str"},
+   {"name": "text_only", "type": "str"}, {"name": "race", "type": "str", "required": true}, {"name": "ability_id", "type": "str"}, {"name": "name_en", "type": "str"},
    {"name": "text", "type": "str"}, {"name": "price", "type": "int"}, {"name": "needs", "type": "str"}, {"name": "auto", "type": "bool"},
    {"name": "effects", "type": "list"}, {"name": "triggers", "type": "list"}, {"name": "usage", "type": "dict"},
    {"name": "rerolls", "type": "list"}, {"name": "grants_feats", "type": "list"}, {"name": "rest_note", "type": "str"}, {"name": "held_by", "type": "str"}, {"name": "statuses", "type": "list"}, {"name": "pools", "type": "list"}, {"name": "natural_attacks", "type": "list"},
@@ -289,7 +289,7 @@
    {"name": "choice", "type": "str", "allowed": ["", "skill", "stat"]}
   ],
   "class_abilities": [
-   {"name": "class", "type": "str", "required": true}, {"name": "name_en", "type": "str"}, {"name": "text", "type": "str"},
+   {"name": "text_only", "type": "str"}, {"name": "class", "type": "str", "required": true}, {"name": "name_en", "type": "str"}, {"name": "text", "type": "str"},
    {"name": "price", "type": "int"}, {"name": "needs", "type": "str"}, {"name": "effects", "type": "list"},
    {"name": "triggers", "type": "list"}, {"name": "usage", "type": "dict"}, {"name": "rerolls", "type": "list"},
    {"name": "grants_feats", "type": "list"}, {"name": "rest_note", "type": "str"}, {"name": "held_by", "type": "str"},

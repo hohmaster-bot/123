@@ -79,7 +79,7 @@ class QuickChooser(SizedDialog, QDialog):
     def _describe(self, i):
         """What a press on such a cell will do."""
         if self.rows:
-            text = self.tr_("quick.pick_note." + self.rows[max(0, i)][KIND])
+            text = self.tr_("quick.pick_note." + self.rows[i if 0 <= i < len(self.rows) else 0][KIND])     # clear() tells of old rows
         else:
             text = self.tr_("quick.no_macros" if self.kind == qc.MACRO and not self.search.text() else "quick.none")
         self.note.setText(text)

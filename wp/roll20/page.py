@@ -19,6 +19,7 @@ SCRIPT = """(async (a) => {
   const facts = {field: has(s.field), button: has(s.button), messages: has(s.message), frames: has('iframe'),
                  hidden: document.hidden};
   if (!f || !b) return JSON.stringify({result: 'no chat', facts});
+  const seen = [...document.querySelectorAll(s.message)].pop();
   let sent = 0;
   for (const line of a.lines) {
     const typed = f.value;
@@ -31,7 +32,9 @@ SCRIPT = """(async (a) => {
   }
   if (a.look) {
     await new Promise(r => setTimeout(r, a.look));
-    facts.after = has(s.message);
+    const all = [...document.querySelectorAll(s.message)];
+    const at = all.indexOf(seen);
+    facts.after = facts.messages + (seen ? all.length - 1 - at : all.length);
   }
   return JSON.stringify({result: 'ok', sent, facts});
 })(%s)"""

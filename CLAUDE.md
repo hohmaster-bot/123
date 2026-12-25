@@ -74,6 +74,8 @@ tools/make_ui_inventory.py (test_p65a). Next: the owner installs it, makes a sty
   lives in its source (race, class, item, quirk ...); temporary changes are statuses; on / off = a conditional buff.
 - Every new function must be reachable from the WINDOW. Warn, never block. The program does not roll dice (only the
   status damage ticks, D41).
+- At every fault: is it wider than one place? The seven questions and the search by analogy: `Wp_claude/PROBLEM_LEVELS.md`.
+- An entry of a class / race ability or a feat has a mechanic or the field `text_only` with the reason (test_p87b_text).
 - UI wishes only to `Wp_claude/UI_WISHES.md`. Data contract = the storage dataclasses (`wp/storage/character_io.py`,
   `wp/model/character.py`, `wp/core/*`); do not copy field lists into docs.
 - Never claim tests ran unless run in this session. Never run commands that could discard uncommitted work.

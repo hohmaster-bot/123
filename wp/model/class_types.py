@@ -10,7 +10,7 @@ ClassNumber: a named number a class ability shows (package 45, RULES/classes.md 
 the sheet (level, stat modifiers, overload, professionalism, pool:<id> ...), computed on read, never stored.
 """
 from dataclasses import dataclass, field
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 from wp.core.effects import Effect
 from wp.core.frozen import freeze_fields
@@ -157,6 +157,7 @@ class ClassActive:
     ask_formula: str = ""              # package 57 (Q400): the result as a formula of the typed number "asked"
                                        # ("1 + asked / 5": Khaos bitvy); "" = ask_adds + asked
     # package 87A2 (RULES/classes.md "One press"): everything below is data of the ability, the defaults change nothing
+    counts_attack: Optional[bool] = None   # package 87B: the tag "attack" (the row of attacks); None = by its roll to hit
     actions: int = 0                   # the actions of the press in combat (pay_press: short = said, never refused)
     throw: Dict[str, Any] = field(default_factory=dict)     # a roll to hit and / or a damage (model/throws.py)
     choose: str = ""                   # asked before the press: "weapon" (held in the hands) / "list" (options)

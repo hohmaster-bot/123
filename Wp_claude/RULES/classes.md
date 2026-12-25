@@ -263,4 +263,8 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
   with the press. «При заклинании» = a tick for the next cast, paid by the cast, off after it.
 - A talent may give a grade of armor, shield or weapon: the higher of the given and the bought one counts; the talent gone =
   the grade gone.
-- Tests: model/test_p87a2a, ui/test_p87a2u.
+- The save an ability asks for is a formula of its entry (throw.dc); the secrets of the Otstupnik: 10 + Int modifier + half the
+  level [OWNER 2026-12-25]. It stands on the button, in the hover, in the text of the roll and in the log.
+- A class brings the feats its text gives by itself, free (grants_feats), like a race; taken off with it.
+- The number of actions of a button and its tag «Атака» are changed in the form of the ability [OWNER].
+- Tests: model/test_p87a2a, ui/test_p87a2u, model/test_p87b_row, model/test_p87b_brings.

@@ -21,6 +21,11 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
 - [OWNER 2026-12-22, package 79b: "-20 is the last"] The attacks of one round take +0, -5, -10, -20 (not -15); the
   fifth and every later one -20 too. As data: the step times the factor 0, 1, 2, 4 of the attack's number, the last
   factor stays (constant attack.iterative_factors). Paired (two-weapon) attacks: the penalty applies to both.
+- [OWNER 2026-12-25, package 87B: "all attacks and spells move the iteration, except maneuvers that have none"] The tag stands
+  from the start on every attack with a weapon, every spell and every ability with a roll to hit, of every class; a maneuver by
+  its tick «Считается атакой». It takes the present penalty and moves the row by one (in combat); several rays of one press =
+  one place in the row. No roll to hit (a line, a cone, only a save, a buff): no tag. The player changes the tag in the form.
+  Test: five casts of any of the 92 spells with a roll: 0 / -5 / -10 / -20 / -20.
 - Abilities without the tag take no iterative penalty.
 - [OWNER, package 22 A5] A paired (two-weapon) combination is ONE action and ONE use: the iterative counter +1 per
   combination (not +2); the TWF table penalties stay. Test: a combination, then a normal attack -> -5, not -10.

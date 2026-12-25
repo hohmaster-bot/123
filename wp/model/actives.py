@@ -15,6 +15,7 @@ rows(ch) -> ((feat id, active id, name, text, hover), ...) with hover = {"number
 from dataclasses import replace
 
 from wp.core import effects as ef
+from wp.model import throws as th
 
 MARK_TAG = "field_mark"
 
@@ -118,7 +119,7 @@ def hover(ch, f, a):
     except CommandError as err:
         refused, values = err.reason, tuple(err.params.get("values", ()))
     return {"numbers": _numbers(ch, f, a), "charges": _charges(ch, f, a), "refused": refused, "values": values,
-            "ask": getattr(a, "ask", ""), "ask_number": asked_base(ch, a), "again": again(ch, a),
+            "save": th.save_of(ch, a), "ask": getattr(a, "ask", ""), "ask_number": asked_base(ch, a), "again": again(ch, a),
             "choices": () if again(ch, a) else weapons(ch) if a.choose == "weapon" else a.options}
 
 

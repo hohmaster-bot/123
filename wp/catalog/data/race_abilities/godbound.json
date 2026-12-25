@@ -89,7 +89,8 @@
    "name": "Универсальность",
    "name_en": "Universality",
    "text": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by).",
-   "module": "godbound"
+   "module": "godbound",
+   "text_only": "считается в другом месте"
   },
   {
    "id": "shadow_of_the_crown",
@@ -160,7 +161,8 @@
    "name": "Жизнь среди ужасов",
    "name_en": "Life among horrors",
    "text": "Does not lower combat morale from critical hits and pain; once per combat may spend 2 actions not to flee because of low morale.",
-   "module": "godbound"
+   "module": "godbound",
+   "text_only": "ещё не построено"
   },
   {
    "id": "lomit_renegade_stats",
@@ -229,7 +231,8 @@
    "name": "Универсальность",
    "name_en": "Universality",
    "text": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by).",
-   "module": "godbound"
+   "module": "godbound",
+   "text_only": "считается в другом месте"
   },
   {
    "id": "adaptation",
@@ -346,7 +349,8 @@
    "name": "Универсальность",
    "name_en": "Universality",
    "text": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by).",
-   "module": "godbound"
+   "module": "godbound",
+   "text_only": "считается в другом месте"
   },
   {
    "id": "northerner",

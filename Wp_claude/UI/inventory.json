@@ -1141,6 +1141,18 @@
    "note": ""
   },
   {
+   "id": "block:statuses/StatusBox.on",
+   "area": "block:statuses",
+   "label": "Вкл",
+   "kind": "button",
+   "owner": "StatusBox",
+   "file": "wp/ui/status_list.py",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "block:statuses/StatusesBlock.add",
    "area": "block:statuses",
    "label": "+ Статус",
@@ -3339,7 +3351,7 @@
   {
    "id": "lite:window/StatusBox.name",
    "area": "lite:window",
-   "label": "Досп…",
+   "label": "Тяжёлый замах",
    "kind": "button",
    "owner": "StatusBox",
    "file": "wp/ui/status_list.py",
@@ -3351,7 +3363,7 @@
   {
    "id": "lite:window/StatusBox.on",
    "area": "lite:window",
-   "label": "✕",
+   "label": "Вкл",
    "kind": "button",
    "owner": "StatusBox",
    "file": "wp/ui/status_list.py",
@@ -4816,6 +4828,18 @@
    "id": "popup:statuses/Все",
    "area": "popup:statuses",
    "label": "Все",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
+   "id": "popup:statuses/Всегда на виду",
+   "area": "popup:statuses",
+   "label": "Всегда на виду",
    "kind": "menu",
    "owner": "QMenu",
    "file": "",
@@ -19792,6 +19816,15 @@
     "wp/ui/status_list.py"
    ],
    "frequency": "combat",
+   "target": "statuses",
+   "note": ""
+  },
+  {
+   "id": "set_status_standing",
+   "files": [
+    "wp/ui/status_list.py"
+   ],
+   "frequency": "rare",
    "target": "statuses",
    "note": ""
   },

@@ -45,10 +45,10 @@ def row_class(tdef, key="row"):
     from wp.core.triggers import Trigger
     from wp.core.effects import OneShot
     from wp.model.character import SpellUpgrade
-    from wp.model.class_types import QualificationAbility, SpellDamage, SpellStatus
+    from wp.model.class_types import ClassActive, QualificationAbility, SpellDamage, SpellStatus
     return {"trigger": Trigger, "reroll": Reroll, "qualification_ability": QualificationAbility,
             "pool_grant": PoolGrant, "pool_action": PoolAction, "spell_damage": SpellDamage, "spell_status": SpellStatus, "one_shot": OneShot,
-            "natural_attack": NaturalAttack, "spell_upgrade": SpellUpgrade}[name]
+            "natural_attack": NaturalAttack, "spell_upgrade": SpellUpgrade, "active": ClassActive}[name]
 
 
 def _scalar(tdef):

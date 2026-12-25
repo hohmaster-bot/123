@@ -15,33 +15,37 @@ def active(session, fid, aid):
     return ac.find(session.character, fid, aid)
 
 
-def _row(ch, name, hit, parts, said, maxed=False):
+def _row(ch, name, hit, parts, said, maxed=False, counts=None):
     """parts: ((dice, flat, type), ...): the first one is the damage of the throw, the others stand beside it."""
-    total, hit_lines = th.to_hit(ch, hit) if hit else (0, ())
+    total, hit_lines = th.to_hit(ch, hit, counts) if hit else (0, ())
     dice, flat, dtype = parts[0] if parts else ("", 0, "")
     flat, lines = th.damage(ch, flat, dice)
     return {"kind": "throw", "name": name, "type": th.kind(hit), "group": "", "wkind": "", "to_hit": total, "damage": flat,
             "dice": dice, "types": (dtype,) if dtype else (), "parts": tuple((d, f, t, "", "") for d, f, t in parts[1:]),
             "crit_range": int(av.wpn.D20), "crit_mult": int(av.DEFAULT_CRIT_MULT), "lucky": th.lucky(ch),
-            "crit_hint": av.crit_hint(av.DEFAULT_CRIT_MULT), "hit_lines": hit_lines, "damage_lines": lines, "iterative": 0,
+            "crit_hint": av.crit_hint(av.DEFAULT_CRIT_MULT), "hit_lines": hit_lines, "damage_lines": lines,
+            "iterative": th.penalty(ch, hit, counts) if hit else 0,
             "maxed": maxed, "hit": hit, "said": tuple(x for x in said if x), "available": True}
 
 
-def save_words(tr, save):
+def save_words(tr, save, dc=None):
     """Half of the damage at a save by the reflexes; the other saves are only named: the text says what they do."""
-    return tr("throw.save." + save) if save in SAVES else ""
+    words = tr("throw.save." + save) if save in SAVES else ""
+    return words if dc is None else tr("throw.dc", save=words, dc=dc)
 
 
 def of_active(tr, ch, f, a, choice=""):
     """The row of a press of an ability; None = it throws nothing."""
     t = a.throw
-    if not t.get("count") and not t.get("hit"):
+    save = th.save_of(ch, a)
+    if not t.get("count") and not t.get("hit") and save is None:
         return None
     words = dict(a.options).get(choice, "")
-    said = [str(t.get("note", "")).replace(OPTION, words), save_words(tr, t.get("save", ""))]
+    said = [str(t.get("note", "")).replace(OPTION, words), save_words(tr, t.get("save", ""), save[1] if save else None)]
     if t.get("range"):
         said.insert(0, tr("throw.range", n=t["range"]))
-    return _row(ch, f.title or f.fid, str(t.get("hit", "")), th.of_active(ch, a, choice), said)
+    return _row(ch, f.title or f.fid, str(t.get("hit", "")), th.of_active(ch, a, choice), said,
+                counts=a.counts_attack)
 
 
 def active_ticks(ch):
@@ -98,5 +102,6 @@ def of_spell(tr, ch, spell, ticks=(), metamagic=""):
     changed = meta is not None and meta.damage_percent != type(meta)().damage_percent
     said = [tr("throw.percent", n=meta.damage_percent)] if changed and found else []
     said += [tr("spell_card.save", v=spell.save)] if spell.save and found else []
-    return _row(ch, spell.name, hit, parts, said + list(notes(ch, ticks)), bool(meta is not None and meta.damage_max))
+    return _row(ch, spell.name, hit, parts, said + list(notes(ch, ticks)), bool(meta is not None and meta.damage_max),
+                spell.counts_attack)
 

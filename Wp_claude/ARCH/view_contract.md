@@ -599,6 +599,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_status_group(sid='', group='', entry=None)` reasons: name_required, no_status_id
   - `set_status_hidden(sid='', value=True)`
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
+  - `set_status_standing(sid='', value='')` reasons: not_found
   - `set_temp_hp(value=0)` reasons: temp_hp_cannot_negative
   - `set_trigger_handled(nid='', handled=True)`
   - `set_twf(rid='', off='', on=True)` reasons: no_attack_record, off_hand_record_must, two_weapon_combination_needs, without_off_hand_record
@@ -959,6 +960,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
 - returns: map
 - window: ui/rest_dialog.py, ui/tab_pages.py
 - `free_heal`: int
+- `notes`: tuple[]
 - `options`: tuple[tuple[int|str]]
 - commands:
   - `adjust_value(resource='', delta=0)`
@@ -1242,6 +1244,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_status_group(sid='', group='', entry=None)` reasons: name_required, no_status_id
   - `set_status_hidden(sid='', value=True)`
   - `set_status_stacks(sid='', stacks=1)` reasons: status_stacks_range
+  - `set_status_standing(sid='', value='')` reasons: not_found
   - `set_trigger_handled(nid='', handled=True)`
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed

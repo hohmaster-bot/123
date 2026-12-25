@@ -49,6 +49,9 @@ class TableField(QWidget):
         lay.addLayout(bar)
         if field.table.get("one"):
             self.add_button.setEnabled(not field.value)
+        if field.table.get("fixed"):       # package 87B: rows the record has, only their columns change
+            self.add_button.hide()
+            self.remove_button.hide()
         for c, col in enumerate(field.columns):      # package 73: what to write in a column, where it is not plain
             tip = tr("form.tip." + col.key)
             self.table.horizontalHeaderItem(c).setToolTip(label(tr, col.key) if tip == "form.tip." + col.key else tip)

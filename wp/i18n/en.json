@@ -3469,7 +3469,7 @@
  "journal.cmd.buy_spell_upgrade": "Spell upgrade bought: {spid}[ «{name}»] ([, −{cost} {~training.nom}])",
  "journal.cmd.buy_training": "Bought: {training} ([, −{cost} {~training.nom}])",
  "journal.cmd.buy_weapon_grade": "Weapon proficiency bought: {name} ([, −{cost} {~training.nom}])",
- "journal.cmd.cast_spell": "Spell cast[: {spid}] ([circle {circle}][, {~mana.nom} −{paid.mana}][, {~balance.nom} −{paid.balance}][, slot of circle {paid.slot_circle}][, overload +{paid.overload}][, {~ot.nom} +{result.ot_gained}][, {~pain.nom} +{result.pain_gained}][, on self: {on_self}])",
+ "journal.cmd.cast_spell": "Spell cast[: {spid}] ([circle {circle}][, {~mana.nom} −{paid.mana}][, {~balance.nom} −{paid.balance}][, slot of circle {paid.slot_circle}][, overload +{paid.overload}][, {~ot.nom} +{result.ot_gained}][, {~pain.nom} +{result.pain_gained}][, on self: {on_self}])[ (in the series: {count})]",
  "journal.cmd.catalog_add": "Added from the catalog: {entry} ([{kind}])",
  "journal.cmd.catalog_buy": "Bought: {entry} ([{kind}][, −{cost} {~training.nom}][, −{money} {~money.nom}])",
  "journal.cmd.change_lens": "Lens {lid}: {+delta}",
@@ -3630,7 +3630,7 @@
  "journal.cmd.unequip_hands": "Put away from the hands: {iid}",
  "journal.cmd.unequip_item": "Item taken off: {iid}",
  "journal.cmd.unequip_slot": "Slot cleared: {slot}",
- "journal.cmd.use_active": "Ability used: {fid}[ ({left} left)]",
+ "journal.cmd.use_active": "Ability used: {fid}[ ({left} left)][, DC {dc}][ (in the series: {count})]",
  "journal.cmd.use_attack": "Attack: {rid}[ (in the series: {count})]",
  "journal.cmd.use_consumable": "Used: {iid}[ ×{n}]",
  "journal.cmd.fight_cancel": "Cancelled in the combat log: {name}",
@@ -5851,5 +5851,14 @@
  "journal.cmd.set_status_standing": "Status always in sight: {sid} — {value}",
  "rest_dialog.note": "{name}: {text}.",
  "form.field.rest_note": "Rule at a rest",
- "catalog.field.rest_note": "Rule at a rest"
+ "catalog.field.rest_note": "Rule at a rest",
+ "throw.dc": "{save}, DC {dc}",
+ "actives.with_dc": "{name} (DC {dc})",
+ "form.field.actives": "Buttons of the ability",
+ "form.field.actives.actions": "Actions of a press",
+ "form.col.counts_attack": "Attack",
+ "form.col.actions": "Actions",
+ "form.tip.counts_attack": "Takes the penalty of the row of attacks and moves the row. Empty: yes when there is a roll to hit.",
+ "catalog.field.counts_attack": "Counts as an attack",
+ "catalog.field.text_only": "Why it is text only"
 }

@@ -154,3 +154,5 @@ Owner (package 87A, 2026-12-24, the text of the package; RULES/training.md): Q10
 Owner (package 87A2, 2026-12-24, the text of the package; RULES/combat.md, classes_magic.md): Q582 closed by the list of the ways of moving. Q583 closed: as built. Q589 closed: done. Q591 closed: no, a teleport is no movement.
 Owner (package 87A2, 2026-12-25, chat: "должен был д3 кубик, его не хватает"): Q601 closed: a sheet without the unarmed card has the dice of the catalog card (1d2 / 1d3); computed on read, the sheet is not changed (combat.md "Unarmed").
 Owner (package 87A2, 2026-12-25, chat: "просто обнови, чтобы у новых героев было правильно"): Q602 closed: a new hero has the card of the fist however it is made (the demo too: wp/ui/demo.py); the old sheets stay without the -4.
+- Q592 closed (package 87B): the save of the secrets of the Otstupnik = 10 + Int modifier + half the level (down), a formula of the entry.
+- Q593 closed (package 87B): their actions: 1 = a touch from afar, 2 = magic without an attack, 0 = a buff, none of their own = what changes a cast or an attack.

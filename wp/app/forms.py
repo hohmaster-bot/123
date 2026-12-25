@@ -207,6 +207,8 @@ def _entry_fields(session, form, oid):
     out = []
     for key in DEF["forms"][form]["fields"]:
         value, t, nested_opt = _resolve(rec, key)
+        if not value and key in DEF["forms"][form].get("if_any", ()):       # package 87B: the buttons of what has none
+            continue
         out.append(_field(session, collection, key, value, t, nested_opt=nested_opt))
     return form_picks.added(session, form, collection, rec, oid, out)
 

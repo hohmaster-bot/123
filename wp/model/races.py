@@ -75,6 +75,7 @@ PRESS_TEXT = ("choose", "status_amount", "needs_status", "free_while", "ends_sta
 def _press(x):
     """Package 87A2: what one press does beyond the old active (class_types.ClassActive)."""
     out = {k: str(x[k]) for k in PRESS_TEXT if k in x}
+    out.update({"counts_attack": bool(x["counts_attack"])} if x.get("counts_attack") is not None else {})
     return dict(out, actions=int(x.get("actions", 0)), tells=bool(x.get("tells", False)), throw=dict(x.get("throw", {})),
                 at_cast=dict(x.get("at_cast", {})), options=tuple((str(k), str(v)) for k, v in x.get("options", ())))
 

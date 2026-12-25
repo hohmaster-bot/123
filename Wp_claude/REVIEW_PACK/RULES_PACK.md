@@ -351,6 +351,11 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
 - [OWNER 2026-12-22, package 79b: "-20 is the last"] The attacks of one round take +0, -5, -10, -20 (not -15); the
   fifth and every later one -20 too. As data: the step times the factor 0, 1, 2, 4 of the attack's number, the last
   factor stays (constant attack.iterative_factors). Paired (two-weapon) attacks: the penalty applies to both.
+- [OWNER 2026-12-25, package 87B: "all attacks and spells move the iteration, except maneuvers that have none"] The tag stands
+  from the start on every attack with a weapon, every spell and every ability with a roll to hit, of every class; a maneuver by
+  its tick «Считается атакой». It takes the present penalty and moves the row by one (in combat); several rays of one press =
+  one place in the row. No roll to hit (a line, a cone, only a save, a buff): no tag. The player changes the tag in the form.
+  Test: five casts of any of the 92 spells with a roll: 0 / -5 / -10 / -20 / -20.
 - Abilities without the tag take no iterative penalty.
 - [OWNER, package 22 A5] A paired (two-weapon) combination is ONE action and ONE use: the iterative counter +1 per
   combination (not +2); the TWF table penalties stay. Test: a combination, then a normal attack -> -5, not -10.
@@ -1068,6 +1073,10 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
   any source is the player's own.
 - The colour of the box depends on the kind. With room: picture, name, what is left; without room: the name alone.
 - Hover: the source, the end, the effects with their sources. Click: the status window. Pain stands among the statuses.
+- [OWNER, package 87B] Always in sight: a status that an ability of the class, the race or a talent switches on (its source is
+  a record of the sheet and it does something) stays in the list when it is off: grey, one click = on, with the price of its
+  ability; it never goes into «Выключенные». Not: a plain mark, the aftermath of another status, conditions, spells, things
+  put on by «+ Статус». The right button «Всегда на виду» changes it for one status (Status.standing "yes" / "no").
 - Tests: Flanked + Haste + a class status + an own one: each filter shows exactly its one; the kinds shown = class, race
   (off on the sheet), spells, own, basic.
 
@@ -1720,7 +1729,11 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
   with the press. «При заклинании» = a tick for the next cast, paid by the cast, off after it.
 - A talent may give a grade of armor, shield or weapon: the higher of the given and the bought one counts; the talent gone =
   the grade gone.
-- Tests: model/test_p87a2a, ui/test_p87a2u.
+- The save an ability asks for is a formula of its entry (throw.dc); the secrets of the Otstupnik: 10 + Int modifier + half the
+  level [OWNER 2026-12-25]. It stands on the button, in the hover, in the text of the roll and in the log.
+- A class brings the feats its text gives by itself, free (grants_feats), like a race; taken off with it.
+- The number of actions of a button and its tag «Атака» are changed in the form of the ability [OWNER].
+- Tests: model/test_p87a2a, ui/test_p87a2u, model/test_p87b_row, model/test_p87b_brings.
 
 ## File: resources.md
 

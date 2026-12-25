@@ -25,6 +25,7 @@ from wp.model import actives as ac
 from wp.model import movement
 from wp.model import press
 from wp.model import stance_view as stv
+from wp.model import throws as th
 
 TAG = "tag:"
 
@@ -56,6 +57,7 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
     if ac.again(ch, a):                        # the charge is held: one more attack with it, nothing is paid for it
         info["again"] = 1
         new, info = pay_press(new, press.attack(ch), info)
+        new, info = th.after(new, a.throw.get("hit", ""), a.counts_attack, info)
         return commit(new, "use_active", "%s %s again" % (fid, aid), info)
     choice, name = prc.picked(ch, a, choice, info)
     amount = ac.formula_of(ch, a.status_amount, 0) if a.status_amount else 0      # before the price
@@ -102,5 +104,9 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
         new = replace(new, moves_round=ch.moves_round)
         new = movement.moved(new)
         info["moved"] = 1
+    save = th.save_of(ch, a)
+    if save is not None:
+        info["dc"] = save[1]                   # package 87B: the save stands in the line of the log
     new, info = pay_press(new, a.actions, info)
+    new, info = th.after(new, a.throw.get("hit", ""), a.counts_attack, info)
     return commit(new, "use_active", "%s %s" % (fid, aid), info)

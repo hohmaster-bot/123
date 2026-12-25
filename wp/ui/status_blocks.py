@@ -141,12 +141,19 @@ def action_label(tr, action, target, amount):
     return tr("trigger.action." + action, target=target, amount=amount)
 
 
+def save_text(tr, save):
+    from wp.app import throw_rows
+    return throw_rows.save_words(tr, *save)
+
+
 def active_tip(tr, hover):
     """Package 49 (owner D-C3: "navesti myshkoj i uvidet' KS, uron tekushchij"): the live numbers of an active."""
     lines = ["%s: %s" % (name, value) for name, value in hover.get("numbers", ())]
     if hover.get("charges") is not None:
         left, mx = hover["charges"]
         lines.append(tr("actives.charges", left=left, max=mx))
+    if hover.get("save"):                      # package 87B: the save of the enemy and its DC
+        lines.append(save_text(tr, hover["save"]))
     if hover.get("ask"):                       # package 55: what the button launches ("krug N + uyazvimosti")
         base = hover.get("ask_number") or ("", 0)
         lines.append(tr("actives.launch." + hover["ask"], base=base[1]))
@@ -341,7 +348,7 @@ class RemindersBlock(_Scroll):
         """Package 49 (D-C3): one button per class ability active; the hover shows its live numbers."""
         self.active_buttons = {}
         for fid, aid, name, text, hover in self.data.get("actives", ()):
-            b = QPushButton(name)
+            b = QPushButton(tr("actives.with_dc", name=name, dc=hover["save"][1]) if hover.get("save") else name)
             b.setObjectName("small")
             tip = active_tip(tr, hover)
             b.setToolTip((text + "\n" + tip).strip() if text else tip)

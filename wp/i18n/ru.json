@@ -3469,7 +3469,7 @@
  "journal.cmd.buy_spell_upgrade": "Покупка улучшения заклинания: {spid}[ «{name}»] ([, −{cost} {~training.gen}])",
  "journal.cmd.buy_training": "Покупка: {training} ([, −{cost} {~training.gen}])",
  "journal.cmd.buy_weapon_grade": "Покупка владения оружием: {name} ([, −{cost} {~training.gen}])",
- "journal.cmd.cast_spell": "Произнесено заклинание[: {spid}] ([круг {circle}][, {~mana.nom} −{paid.mana}][, {~balance.nom} −{paid.balance}][, ячейка круга {paid.slot_circle}][, перегрузка +{paid.overload}][, {~ot.nom} +{result.ot_gained}][, {~pain.nom} +{result.pain_gained}][, на себе: {on_self}])",
+ "journal.cmd.cast_spell": "Произнесено заклинание[: {spid}] ([круг {circle}][, {~mana.nom} −{paid.mana}][, {~balance.nom} −{paid.balance}][, ячейка круга {paid.slot_circle}][, перегрузка +{paid.overload}][, {~ot.nom} +{result.ot_gained}][, {~pain.nom} +{result.pain_gained}][, на себе: {on_self}])[ (в серии: {count})]",
  "journal.cmd.catalog_add": "Добавлено из каталога: {entry} ([{kind}])",
  "journal.cmd.catalog_buy": "Покупка: {entry} ([{kind}][, −{cost} {~training.gen}][, −{money} {~money.gen}])",
  "journal.cmd.change_lens": "Линза {lid}: {+delta}",
@@ -3630,7 +3630,7 @@
  "journal.cmd.unequip_hands": "Убрано из рук: {iid}",
  "journal.cmd.unequip_item": "Снят предмет: {iid}",
  "journal.cmd.unequip_slot": "Слот освобождён: {slot}",
- "journal.cmd.use_active": "Использована способность: {fid}[ (осталось {left})]",
+ "journal.cmd.use_active": "Использована способность: {fid}[ (осталось {left})][, КС {dc}][ (в серии: {count})]",
  "journal.cmd.use_attack": "Атака: {rid}[ (в серии: {count})]",
  "journal.cmd.use_consumable": "Использовано: {iid}[ ×{n}]",
  "journal.cmd.fight_cancel": "Отменено в «Логе боя»: {name}",
@@ -5851,5 +5851,14 @@
  "journal.cmd.set_status_standing": "Статус всегда на виду: {sid} — {value}",
  "rest_dialog.note": "{name}: {text}.",
  "form.field.rest_note": "Правило при отдыхе",
- "catalog.field.rest_note": "Правило при отдыхе"
+ "catalog.field.rest_note": "Правило при отдыхе",
+ "throw.dc": "{save}, КС {dc}",
+ "actives.with_dc": "{name} (КС {dc})",
+ "form.field.actives": "Кнопки способности",
+ "form.field.actives.actions": "Действий за нажатие",
+ "form.col.counts_attack": "Атака",
+ "form.col.actions": "Действий",
+ "form.tip.counts_attack": "Берёт штраф ряда атак и двигает ряд. Пусто: да, если есть бросок на попадание.",
+ "catalog.field.counts_attack": "Считается атакой",
+ "catalog.field.text_only": "Почему только текст"
 }

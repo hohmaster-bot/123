@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4416)
+## Лишние ключи (нигде не нужны) (4423)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -94,6 +94,7 @@
 - `actives.launch.vulnerabilities`
 - `actives.over`
 - `actives.took`
+- `actives.with_dc`
 - `arms.button`
 - `arms.drop`
 - `arms.keep`
@@ -1410,9 +1411,11 @@
 - `form.bad_number`
 - `form.bad_row`
 - `form.cancel`
+- `form.col.actions`
 - `form.col.attack_kind`
 - `form.col.cost_actions`
 - `form.col.cost_reactions`
+- `form.col.counts_attack`
 - `form.col.damage_mult`
 - `form.col.damage_stat`
 - `form.col.damage_type`
@@ -1433,6 +1436,8 @@
 - `form.field.ability_permanent`
 - `form.field.action`
 - `form.field.actions`
+- `form.field.actives`
+- `form.field.actives.actions`
 - `form.field.aftermath`
 - `form.field.aftermath_ask`
 - `form.field.aftermath_n`
@@ -1662,6 +1667,7 @@
 - `form.tip.attack_kind`
 - `form.tip.cost_actions`
 - `form.tip.cost_reactions`
+- `form.tip.counts_attack`
 - `form.tip.damage_mult`
 - `form.tip.damage_stat`
 - `form.tip.dice`
@@ -4288,6 +4294,7 @@
 - `theme_editor.shipped`
 - `theme_editor.title`
 - `theme_editor.token`
+- `throw.dc`
 - `throw.hit.melee`
 - `throw.hit.melee_touch`
 - `throw.hit.ranged`

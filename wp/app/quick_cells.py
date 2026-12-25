@@ -21,6 +21,7 @@ from wp.app import lite_data as ld
 from wp.app import number_tips as nt
 from wp.app import spell_data as sd
 from wp.app import spell_self
+from wp.app import throw_rows as tw
 from wp.app import status_add as sa
 from wp.app import status_end as se
 from wp.app import status_list as sl
@@ -402,7 +403,9 @@ def _ability(session, tr, lang, cell):
     if a is not None:
         left = active_hover(session, f, a).get("charges")
         why = refusal(session, lang, [("use_active", {"fid": f.fid, "aid": a.aid})])
-        return State(a.name or f.title, "" if not left else str(left[0]), bool(why), why=why, text=a.text or f.text,
+        save = active_hover(session, f, a).get("save")
+        said = tuple(x for x in (tw.save_words(tr, *save) if save else "", a.text or f.text) if x)     # package 87B
+        return State(a.name or f.title, "" if not left else str(left[0]), bool(why), why=why, text="\n".join(said),
                      picture=pic)
     if st is not None:
         count, dim, why = _used(session, tr, STATUS, st)

@@ -210,6 +210,9 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
         info["warnings"] = warnings
     new, info = pay_press(new, press.of(sp, cast_actions) if actions is None else int(actions), info)   # package 83 B
     new = press_cmds.cast_ticks(new, ticks, circle, info)      # package 87A2: "for this spell" of the abilities
+    if sp is not None:                         # package 87B: a spell with a roll to hit is an attack of the row
+        from wp.model import throws
+        new, info = throws.after(new, sp.hit, sp.counts_attack, info)
     new = movement.pressed(new, sp, info)      # package 87A M3
     return commit(new, "cast_spell", summary, info)
 

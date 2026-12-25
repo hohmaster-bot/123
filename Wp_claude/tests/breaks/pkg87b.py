@@ -4,6 +4,10 @@ W = ("ui/test_p87w.py",)
 G = ("app/test_p87w.py",)
 Y = ("model/test_p87b_styles.py",)
 Q = ("ui/test_p87b_quick.py",)
+E = ("ui/test_p87b_ease.py",)
+L = ("model/test_p87b_log.py",)
+R = ("model/test_p87b_row.py",)
+B = ("model/test_p87b_brings.py",)
 
 ENTRIES = [
     dict(id="p87b-light-second-only", file="wp/model/twf.py", old="for x in (main_item, _item(ch, off_rec.item)) if is_light(x)]",
@@ -32,4 +36,14 @@ ENTRIES = [
          rule="12: what is in the way goes into the bag"),
     dict(id="p87b-cmb-elsewhere", file="wp/app/special_rows.py", old='sp.roll == "" or m.required_group', new='sp.roll == "" and m.required_group',
          suites=W, rule="4: a technique of a style that rolls the combat maneuver is an attack of its weapon"),
+    dict(id="p87b-stand-off", file="wp/app/status_list.py", old="if (r.active or r.standing) and not r.hidden)", new="if r.active and not r.hidden)",
+         suites=E, rule="10: a switchable status of the class stays in sight when it is off"),
+    dict(id="p87b-log-id", file="wp/commands/journal.py", old="        if tail in index:\n            return index[tail]\n", new="", suites=L,
+         rule="B-0: the log shows names, never ids"),
+    dict(id="p87b-row-spell", file="wp/commands/combat_cmds.py", old="        new, info = throws.after(new, sp.hit, sp.counts_attack, info)", new="        pass",
+         suites=R, rule="B-0: a spell with a roll to hit moves the row of attacks"),
+    dict(id="p87b-row-penalty", file="wp/model/throws.py", old="    return itv.penalty(ch) if is_attack(hit, counts) else 0", new="    return 0",
+         suites=R, rule="B-0: it takes the present penalty"),
+    dict(id="p87b-class-feat", file="wp/commands/catalog_take_cmds.py", old="    granted = _granted(ch, a, grants, source=source) ", new="    granted = () ",
+         suites=B, rule="B-0: a class brings the feat its text gives"),
 ]

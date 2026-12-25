@@ -213,7 +213,8 @@ def _spell(ch, entry, cost):
                CATALOG + entry["id"], int(cost), classes=tuple(str(c) for c in entry.get("classes", ())),
                text=str(entry.get("description", "")), mana_cost=_mana(entry), damage=_damage(entry),
                status_block=status_block(entry), use_cost=spend, usage=usage, moves=bool(entry.get("moves", False)),
-               hit=str(entry.get("hit") or ""), pools=itf.decode("pools", entry.get("pools") or ()),
+               hit=str(entry.get("hit") or ""), counts_attack=entry.get("counts_attack"),
+               pools=itf.decode("pools", entry.get("pools") or ()),
                **{k: str(entry.get(k, "") or "") for k in SPELL_CARD})
     return replace(ch, spells=ch.spells + (sp,))
 
