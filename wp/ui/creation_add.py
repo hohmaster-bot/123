@@ -57,7 +57,12 @@ class AddView(QWidget):
 
     def shown(self):
         text = self.search.text().strip().casefold()
-        return [o for o in self.offers if text in (o.name + " " + o.short).casefold()]
+        found = [o for o in self.offers if text in (o.name + " " + o.short).casefold()]
+        if not text:
+            return found
+        names = [o.name.casefold() for o in found]      # package 90: "Sleep" stood under the texts with the word sleep
+        order = sorted(range(len(found)), key=lambda i: (names[i] != text, not names[i].startswith(text), text not in names[i]))
+        return [found[i] for i in order]
 
     def fill(self):
         tr = self.win.tr

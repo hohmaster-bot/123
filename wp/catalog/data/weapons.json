@@ -225,6 +225,7 @@
    "crit_range": 19,
    "crit_mult": 2,
    "range_ft": 80,
+   "attack_kind": "ranged",
    "weight_l": 10,
    "dmg_type": "P",
    "hands": 2,

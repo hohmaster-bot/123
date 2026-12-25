@@ -124,6 +124,16 @@ def _fire_events(before, result, cmd):
     return result if state is result.state else replace(result, state=state)
 
 
+def _marks(before, result):
+    """Package 90: the mark of the magic field goes when the overload comes to 0, whatever brought it there: the end of
+    a combat, a rest, the button in Resources, not only the tick (the school text; model/actives.py)."""
+    if getattr(before, "overload", 0) <= 0 or getattr(result.state, "overload", 1) > 0:
+        return result
+    from wp.model import actives
+    state = actives.drop_marks(result.state)
+    return result if state is result.state else replace(result, state=state)
+
+
 def _aftermath(before, result):
     """Package 56 (owner 2026-12-08): a status that ended in this command applies or asks its aftermath."""
     from wp.model import aftermath
@@ -232,6 +242,7 @@ def dispatch(ch, cmd, listeners=(), /, **params):
         raise CommandError("the result of %s does not fit the character: %s" % (cmd, bad), WRONG_TYPE, command=cmd,
                            values=(bad,))
     result = _fire_events(ch, result, cmd)   # package 36 (decision 6): event triggers become reminder notes
+    result = _marks(ch, result)              # package 90: overload 0 = no mark of the magic field
     result = _start_strip(result, cmd)       # package 83 D3: the strip of the start of a combat
     result = _aftermath(ch, result)          # package 56: the aftermath of every status this command ended
     result = _negative_default(result)       # package 64 (Q453): HP below 0 -> dying, the player is asked

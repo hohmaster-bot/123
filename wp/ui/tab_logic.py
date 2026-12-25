@@ -219,6 +219,20 @@ def name_found(name, text):
     return str(text or "").strip().casefold() in str(name or "").casefold()
 
 
+SHORT_EDIT = ("own_edit", "edit_spell")     # the short form of play; the editor mode has the full one under the same word
+
+
+def editor_buttons(page, keys, edit):
+    """The buttons of the editor mode come and go with it. Package 90: one row, one button "Edit"."""
+    on = bool(getattr(page.session, "editor_mode", False))
+    for k in keys:
+        if k in page.buttons:
+            page.buttons[k].setVisible(on)
+    for k in SHORT_EDIT:
+        if on and edit in page.buttons and k in page.buttons:
+            page.buttons[k].setVisible(False)
+
+
 def empty_key(page):
     """The words under an empty table: a search with nothing found is not an empty list (package 90)."""
     search = getattr(page, "search", None)

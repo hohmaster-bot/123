@@ -13,7 +13,7 @@ import json
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QPainter, QPixmap
-from PySide6.QtWidgets import QStyle, QStyleOption, QWidget
+from PySide6.QtWidgets import QScrollArea, QStyle, QStyleOption, QWidget
 
 from wp.app import ui_data
 from wp.panels import registry
@@ -30,6 +30,20 @@ GAP = "space_2"                                    # between the blocks and insi
 # from 1920 (breakpoint "air") the blocks stand twice as far apart while everything fits (addendum 1 items 6, 10: 16 px)
 AIR = {"id": "air", "scale": 2, "fold": []}
 EXTRA = {"min_w": 160, "pref_w": 320, "stretch": 1, "grow": 0}        # a panel of the player that the spec does not know
+
+
+class Area(QScrollArea):
+    """What scrolls the board. Package 90: its room changes without the window (a higher menu with the portraits, the line
+    of words at the bottom): the board is measured again, or the scroll bars stay until the next press."""
+
+    def __init__(self, win):
+        super().__init__()
+        self.win = win
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if self.contentsRect().size() != getattr(self.win, "room", None):
+            self.win.adapt_soon()
 
 
 class LivePlan(ls.Plan):

@@ -332,6 +332,7 @@ class BarBlock(OnPlate, Block):
 
     def open_menu(self):
         menu = self.lite.mode.tray.menu
+        menu.setStyleSheet(self.lite.styleSheet())        # package 90: the menu of the tray has no window whose look it takes
         if self.win is not None and not self.win.quiet:
             menu.popup(self.more.mapToGlobal(self.more.rect().bottomLeft()))
         return menu

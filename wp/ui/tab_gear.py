@@ -145,6 +145,8 @@ class GearPage(Page):
             return
         it = self.selected_item()
         fit = gl.applicable(it, self.session.view("items")["gear"], gl_view(self.session, it.iid)) if it else set()
+        if getattr(self.session, "editor_mode", False):
+            fit = fit - {"own_edit"}             # package 90: the editor mode has its own Edit (tl.editor_buttons)
         offer = self.offer(it) if it is not None else None
         for key, b in self.buttons.items():
             if key in (EDIT, REMOVE):

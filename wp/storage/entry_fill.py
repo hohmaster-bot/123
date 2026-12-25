@@ -95,6 +95,18 @@ def _spells(ch, app):
     return dataclasses.replace(ch, spells=tuple(out)) if tuple(out) != tuple(ch.spells) else ch
 
 
+def _weapons(ch, app):
+    """Package 90: a weapon whose entry learned something: a field that is still what the old entry gave."""
+    changed = _changes(app, "weapons")
+    if not any(it.wkind in changed for it in ch.items):
+        return ch
+    from wp.catalog import store
+    now = {e["id"]: e for e in store.load_shipped("weapons").entries}
+    return dataclasses.replace(ch, items=tuple(
+        dataclasses.replace(it, **{k: now[it.wkind][k] for k, old in changed[it.wkind].items() if getattr(it, k) == old})
+        if it.wkind in changed and it.wkind in now else it for it in ch.items))
+
+
 def _groups(ch, app):
     """Package 87B: a style of the catalog learned something (its own list of weapons); a thing whose entry was replaced by
     another one (`replaced_by`) is of the kind and the groups of that one: name, price and numbers stay."""
@@ -118,7 +130,7 @@ def _groups(ch, app):
 
 def fill(ch, app):
     """The character of a file written by the version app with what its abilities learned since."""
-    ch = _groups(ch, app) if app else ch
+    ch = _weapons(_groups(ch, app), app) if app else ch
     ch = _spells(ch, app) if app and ch.spells else ch
     changed = _changes(app) if app else {}
     if not changed:

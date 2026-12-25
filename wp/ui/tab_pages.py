@@ -213,9 +213,7 @@ class Page(QWidget):
             return
         self.show_data(self._tr, self.session)
         self.block.win is None or quick_drag.page_source(self)
-        for k in (REMOVE, EDIT) + self.EDITOR_ACTIONS:
-            if k in self.buttons:
-                self.buttons[k].setVisible(bool(getattr(self.session, "editor_mode", False)))
+        tl.editor_buttons(self, (REMOVE, EDIT) + self.EDITOR_ACTIONS, EDIT)
 
     def press(self, key):
         """A button: Remove (package 40 P4) runs remove_taken on what removable() names, the others act(key)."""

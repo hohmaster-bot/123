@@ -32,15 +32,25 @@ def data_dirs(argv, home=None):
     return os.path.join(base, SHELL["characters_folder"]), os.path.join(base, SHELL["settings_folder"])
 
 
+def _opened(win, name):
+    """Package 90: a hero that cannot be opened for a reason nobody foresaw does not stop the start of the program: the
+    error is told and logged like every other one, the next hero is tried; the file stays as it is."""
+    try:
+        return win.files.open_name(name)
+    except Exception:
+        sys.excepthook(*sys.exc_info())
+        return False
+
+
 def start_character(win):
     """Open the last character, else the demo (built when it does not exist yet). Returns the opened name."""
     s = win.session
     names = s.list_characters()
     last = s.setting("last_character")
-    if last and last in names and win.files.open_name(last):
+    if last and last in names and _opened(win, last):
         return s.name
     base = demo.load()["name"]
-    if base != last and base in names and win.files.open_name(base):      # package 80: never the same question twice
+    if base != last and base in names and _opened(win, base):      # package 80: never the same question twice
         return s.name
     win.files.new_demo()
     return s.name

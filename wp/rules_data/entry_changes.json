@@ -2857,5 +2857,6 @@
     ]
    }
   }
- }
+ },
+ "weapons": {"2026.12.25.5": {"light_crossbow": {"attack_kind": "melee"}}}
 }

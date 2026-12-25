@@ -72,9 +72,14 @@ def ability_cells(session, fid):
     return own + (((qc.ABILITY, fid),) if not own or any(b.startswith("statuses:") for b in f.brought) else ())
 
 
+SOUGHT = (qc.ATTACK, qc.SPELL, qc.MANEUVER, qc.STANDARD, qc.STANCE, qc.ABILITY, qc.SET, qc.CREATURE, qc.ITEM)
+
+
 def everywhere(session, tr, text, skill_name=None):
-    """Package 87B B-1.11: one search over all kinds: ((id, name, hover, kind), ...)."""
-    return tuple(row + (kind,) for kind in qc.KINDS for row in qc.choices(session, tr, kind, text, skill_name))[:qc.LIMIT]
+    """Package 87B B-1.11: one search over all kinds: ((id, name, hover, kind), ...). Package 90: a typed
+    name gives first what is done with it (the attack, the spell), then the thing and the status of the same name."""
+    kinds = SOUGHT + tuple(k for k in qc.KINDS if k not in SOUGHT) if text.strip() else qc.KINDS
+    return tuple(row + (kind,) for kind in kinds for row in qc.choices(session, tr, kind, text, skill_name))[:qc.LIMIT]
 
 
 def rows(session, tr, kind):

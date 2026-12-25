@@ -1387,7 +1387,7 @@
  "tabs_page.condition": "Condition: {text}",
  "tabs_page.drives.add_drive": "New drive",
  "tabs_page.drives.down": "-1 level ({~comfort.nom})",
- "tabs_page.drives.empty": "No drives yet",
+ "tabs_page.drives.empty": "No drives yet. To add one: menu \"View\", \"Editor mode\", the button \"New drive\" appears here",
  "tabs_page.drives.new_name": "New drive",
  "tabs_page.drives.quest": "Quest...",
  "choice.quest_state.none": "none",

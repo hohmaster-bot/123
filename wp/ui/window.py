@@ -13,7 +13,7 @@ window_classic (saved on close, restored on open). The first-run hint shows unti
 import os
 
 from PySide6.QtCore import QEvent, Qt, QTimer
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton, QScrollArea
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPushButton
 
 from wp.app.about import app_name
 from wp.app.session import EDITOR_TOPICS, SETTINGS_TOPICS
@@ -24,7 +24,7 @@ from wp.app import change_text, ui_data
 from wp.ui import big_tabs, creature_strip, hold_keys, look, menus, note_marks, qt_words, roll20_ui
 from wp.ui import components as cp
 from wp.ui import theme_logic as thl
-from wp.ui.board import GAP, Board
+from wp.ui.board import GAP, Area, Board
 from wp.ui.files_ui import Files
 from wp.ui.shell_data import SHELL
 from wp.ui import undo_keys
@@ -75,7 +75,7 @@ class MainWindow(QMainWindow):
         self.adapting = False              # an adapt() is waiting for the next event
         self.page_windows = {}             # the own windows of the top menus Settings / Catalog (package 36 P1.3)
         self.hint = HintBar(self, SHELL["hint"])
-        self.scroll = QScrollArea()
+        self.scroll = Area(self)
         self.scroll.setFrameShape(QFrame.NoFrame)
         self.creatures = creature_strip.Creatures(self)              # package 89A: the sheet, or the card of a companion
         self._build()

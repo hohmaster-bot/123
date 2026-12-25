@@ -136,7 +136,8 @@ def _():
     return asked[0], got
 
 
-@S.case("the menu grew", "the portraits of a companion make the menu higher: the board takes the new height, no scroll bars", (True, False, False))
+@S.case("the menu grew", "the portraits of a companion make the menu higher: the board takes the new height, no scroll bars; the same with the line of words at the bottom",
+        (True, False, False, True, False, False))
 def _():
     from wp.catalog import store
     s, w = strong("grew")
@@ -148,8 +149,150 @@ def _():
     s.dispatch("summon_from_template", entry=dog)
     kit.settle(8)
     out = (w.scroll.contentsRect().height() < before, w.scroll.verticalScrollBar().isVisible(), w.scroll.horizontalScrollBar().isVisible())
+    after = w.scroll.contentsRect().height()
+    w.status("Words")
+    kit.settle(8)
+    out += (w.scroll.contentsRect().height() < after, w.scroll.verticalScrollBar().isVisible(), w.scroll.horizontalScrollBar().isVisible())
     w.close()
     return out
+
+
+@S.case("the crossbow shoots", "Dex 14 + 2 = 16, BAB 0, a simple weapon the wizard knows by its group: to hit from Dex; the copy of an older file learns it, a kind the player set stays",
+        ("ranged", "ranged", "thrown", "melee"))
+def _():
+    from dataclasses import replace
+    from wp.catalog import store
+    from wp.storage import entry_fill
+    now = next(e for e in store.load_shipped("weapons").entries if e["id"] == "light_crossbow")
+    s, w = strong("bow")
+    from wp.model.character import Item
+    ch = s.character
+    w.close()
+    got = []
+    for kind, app in (("melee", "2026.12.25.4"), ("thrown", "2026.12.25.4"), ("melee", "2026.12.25.5")):
+        old = replace(ch, items=(Item("x", "X", kind="weapon", wkind="light_crossbow", attack_kind=kind),))
+        got.append(entry_fill.fill(old, app).items[0].attack_kind)
+    return (now["attack_kind"],) + tuple(got)
+
+
+@S.case("ranks that count", "RULES/skills.md: a specialized skill has at least as many ranks as the level: the column says 3 at level 3, not 0; an ordinary one says what was bought", (3, 0))
+def _():
+    from dataclasses import replace
+    from wp.app import views
+    from wp.core.skills import SPECIALIZED
+    s, w = strong("rank")
+    ch = s.character
+    w.close()
+    one, two = ch.skills[0], ch.skills[1]
+    ch = replace(ch, level=3, skills=(replace(one, tier=SPECIALIZED, ranks=0), replace(two, tier="normal", ranks=0)))
+    return tuple(row[2] for row in views.skills(ch))
+
+
+@S.case("the name first", "the list of spells of the creation, search sleep: the spell of that name is the first row, texts with the word stand after the names", ("Sleep", True))
+def _():
+    from wp.ui import creation_add
+    s, w = strong("find")
+    c = creation(w, "Zedfind")
+    c.session.set_class("volshebnik")
+    kit.settle()
+    c.searches["magic"] = "sleep"
+    view = creation_add.AddView(c, "magic", lambda: None)
+    names = [o.name for o in view.shown()]
+    w.close()
+    named = ["sleep" in n.casefold() for n in names]
+    return names[0], named == sorted(named, reverse=True)
+
+
+@S.case("the start goes on", "stage 4 point 4: the last hero cannot be read for a reason nobody foresaw: the error is told once, the program opens with the demo hero, the file stays",
+        (1, True, True))
+def _():
+    from wp.ui import app
+    s, w = strong("start")
+    s.save()
+    w.set_setting("last_character", s.name)
+    bad, real, told, hook = s.name, s.open, [], sys.excepthook
+
+    def opened(name):
+        if name == bad:
+            raise KeyError("weapons")
+        return real(name)
+    s.open, sys.excepthook = opened, lambda *a: told.append(a[0])
+    try:
+        got = app.start_character(w)
+    finally:
+        sys.excepthook = hook
+    out = (len(told), got != bad, bad in s.list_characters())
+    w.close()
+    return out
+
+
+@S.case("the mark goes", "the school text: the mark falls when the overload comes to 0: end of combat, long rest, the button minus; at overload 1 it stays; one undo brings both back",
+        ((False, 0), (False, 0), (False, 0), (True, 1), (True, 2)))
+def _():
+    out = []
+    for steps in ((("end_combat", {}),), (("long_rest_end_combat", {}),), (("adjust_value", dict(resource="overload", delta=-2)),),
+                  (("adjust_value", dict(resource="overload", delta=-1)),), (("end_combat", {}), "undo")):
+        s, w = strong("mark%d" % len(out))
+        from dataclasses import replace
+        from wp.core import effects as ef
+        s.dispatch("start_combat")
+        s.dispatch("adjust_value", resource="overload", delta=2)
+        s.character = replace(s.character, statuses=s.character.statuses + (ef.activate(ef.Status("Mark", "m", tags=("field_mark",))),))
+        for step in steps:
+            s.undo() if step == "undo" else s.dispatch(step[0], **step[1])
+        out.append((any(x.active for x in s.character.statuses if x.sid == "m"), s.character.overload))
+        w.close()
+    return tuple(out)
+
+
+@S.case("one Edit", "a selected spell and an own thing: in play one button Edit (the short form), in the editor mode one too (the full form), never two of one word",
+        ((1, 1), (1, 1)))
+def _():
+    from dataclasses import replace
+    from wp.app.gear_data import OWN
+    from wp.model.character import Item, Spell
+    s, w = strong("edit")
+    s.character = replace(s.character, spells=(Spell("sp", "Sp", circle=1),), items=(Item("own", "Own", source=OWN),))
+    w.show()
+    out = []
+    for on in (False, True):
+        s.set_editor_mode(on)
+        for tab in ("spells", "inventory"):
+            w.blocks["tabs"].show_tab(tab)
+            page = w.blocks["tabs"].pages[tab]
+            page.refresh(s)
+            page.table.setCurrentCell(-1, -1)
+            page.select(next(i for i, r in enumerate(page.rows) if r is not None))
+            kit.settle()
+            word = w.tr("tabs_page.edit_record")
+            out.append(sum(1 for b in page.buttons.values() if not b.isHidden() and b.text() == word))
+    w.close()
+    return tuple(out[:2]), tuple(out[2:])
+
+
+@S.case("what is done first", "the cell chooser, a typed name: the attack stands before the thing of the same name; nothing typed: the commands first", ("attack", "item", "command"))
+def _():
+    from wp.app import quick_cells as qc
+    from wp.app import quick_more as qm
+    from test_p79be import weapon
+    s, w = strong("seek")
+    weapon(s, w, "Zubr")
+    kit.settle()
+    found = [r[3] for r in qm.everywhere(s, w.tr, "zubr")]
+    first = qm.everywhere(s, w.tr, "")[0][3]
+    w.close()
+    return found[0], found[-1] if qc.ITEM in found else "", first
+
+
+@S.case("the menu of Lite", "it wears the look of Lite (it was white over the dark theme); the empty page of the drives says where one is added", (True, True))
+def _():
+    from _p75_kit import lite
+    _s, w, m = lite("p90menu")
+    menu = m.lite.bar.open_menu()
+    same = bool(menu.styleSheet()) and menu.styleSheet() == m.lite.styleSheet()
+    told = w.tr("menu.editor") in w.tr("tabs_page.drives.empty") and w.tr("tabs_page.drives.add_drive") in w.tr("tabs_page.drives.empty")
+    w.close()
+    return same, told
 
 
 if __name__ == "__main__":

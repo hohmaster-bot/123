@@ -201,8 +201,10 @@ def summons(ch, session=None):
 
 
 def skills(ch, session=None):
+    """The ranks that count (package 90): a specialized skill has at least the level, the bonus always counted them."""
+    from wp.core.skills import effective_ranks
     from wp.model import ability_choice as ach
-    return tuple((s.name, s.tier, s.ranks, dv.skill_bonus(ch, s.name)) for s in ach.skills(ch))
+    return tuple((s.name, s.tier, effective_ranks(s, ch.level), dv.skill_bonus(ch, s.name)) for s in ach.skills(ch))
 
 
 def rest(ch, session=None):
