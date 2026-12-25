@@ -31,7 +31,11 @@ files directly in the folder are). A draft of a newer version is not written ove
 `core/test_p82_creation.py`, `ui/test_p82_ui.py`, breaks `pkg82.py`; the player: `walkthrough/p82_creation.py`
 (1024 / 1366 / 1920, dark and light, every scale). The built program: `--selftest` makes a character in the window.
 
-## Gifts of the GM (package 87A2)
-A step may have `"gm": true` (`wp/app/creation_gm.py`): applied before the paid ones of its part with a full purse that is given
-back (`given`), so prices of the paid steps do not change. The switch is one for the four steps (`DraftSession.giving`). A draft
-of an older version has no mark = everything paid. Window: `wp/ui/creation_gm.py`.
+## Gifts of the GM (package 87B, instead of the switch of 87A2)
+Only the creation window has them (owner, correction of 2026-12-25). A gift = a step of the draft with `"gm": true`
+(`wp/app/creation_gifts.py`): the command runs inside `giving()` (`wp/commands/base.py`), where `pay_training` / `pay_money` take
+nothing and `condition()` notes what is not met instead of refusing. Steps with gm are applied before the paid ones of their part, so
+what is bought stands on the gift and costs by the level from which it goes. `gift_points` = training / money. Drafts of 87A2 (gm
+steps, also `set_mastery`) open. Window: `wp/ui/creation_gift.py` (button, mark, list, small window). Create writes the note.
+A ready character is changed for nothing by the editor mode: `wp/app/sheet_form.py`, forms.json "sheet", tests core/test_p87b_editor.py.
+

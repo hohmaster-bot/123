@@ -145,6 +145,12 @@ def row(ring, i, n, arc):
     return tuple((start + k * deg, start + (k + 1) * deg) for k in range(n))
 
 
+def halves(ring, i, n):
+    """The n outer parts of a sector that always stand there (package 87B: a spell with a roll to hit)."""
+    return tuple((i * ring.step - ring.step / 2 + k * ring.step / n, i * ring.step - ring.step / 2 + (k + 1) * ring.step / n)
+                 for k in range(n))
+
+
 def cell_at(cells, a):
     """The cell of this direction; None beside the row."""
     return next((k for k, (s, e) in enumerate(cells) if (a - s) % FULL < e - s), None)

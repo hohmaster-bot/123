@@ -214,8 +214,9 @@ def _one_or_two(ch, record, way):
 
 
 @command
-def use_attack(ch, rid="", way="", label=""):
+def use_attack(ch, rid="", way="", label="", sids=()):
     """way (package 83 E): "" / "aimed" / "aggressive"; the aggressive one puts its AC status, named label;
+    sids = the switches of the damage thrown at once;
     "double" / "one" (package 87B) = both weapons / this one alone, whatever the toggle of the record says.
     The "attack" button (package 16 C): one use of an attack record. The iterative counter +1; the view shows the
     penalty of the NEXT attack. Refused for an unknown or unavailable record. Package 39 P4 (audit): the default
@@ -242,6 +243,9 @@ def use_attack(ch, rid="", way="", label=""):
         ch = counted.after_attack(ch, record.group)
         if way == std.AGGRESSIVE:      # its own status is put after the count: not itself
             ch = _aggressive(ch, label or way)
+    if sids:                           # package 87B: the damage is thrown by the same press, its switches are paid by it
+        from wp.commands import strike_cmds
+        ch = strike_cmds.take(ch, sids, info)
     return commit(replace(ch, iterative_count=ch.iterative_count + step), "use_attack",
                   "attack %s, iterative %d" % (rid, pen), info)
 

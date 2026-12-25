@@ -1,13 +1,17 @@
-"""Package 87A M6b, the wheel of the attacks through the window: the key is held by the real Holder, the mouse events are
+"""Package 87B B-1.8 (87A M6b), the wheel of the attacks through the window: the key is held by the real Holder, the mouse events are
 those of Qt. Str 16 (+3): "Saw" 2d6+3, "Knife" 1d4+3. Run: python Wp_claude/tests/ui/test_p87w.py"""
 import sys
 import time
+
+from dataclasses import replace
 
 from _p87_kit import CENTRE, Key, fighter, kit, sw  # noqa: E402  (it puts the paths)
 from _runner import Suite  # noqa: E402
 
 from PySide6.QtCore import QPoint, Qt  # noqa: E402
 
+from wp.core.effects import Status  # noqa: E402
+from wp.model.character import Maneuver, Special  # noqa: E402
 from wp.ui import radial_window  # noqa: E402
 
 S = Suite("test_p87w")
@@ -23,7 +27,10 @@ def thrown(s):
     return [x.command for x in s.character.log]
 
 
-@S.case("hold", "held: the circle +3 (the attack), the circle of the damage; the key up: exactly two throws, the wheel is gone",
+BOTH_SAW = ["1d20+3", "1d20", "2d6+3"]
+
+
+@S.case("hold", "held: +3 (the attack), the damage; the key up: exactly two throws, the wheel is gone",
         (["1d20+3", "1d20"], True, ["2d6+3"], ["use_attack", "throw_damage"], 2, True))
 def _():
     s, w, _a, _b = fighter("hold")
@@ -36,28 +43,43 @@ def _():
     return first, still, rolls(w), thrown(s)[n:], w.clipboard.count, w.radial is None
 
 
-@S.case("release", "no click: the key let go over a weapon = its attack; over the middle or its circle = nothing",
-        (["1d20+3", "1d20"], 0, 0))
+@S.case("both", "the big part of a cell: the attack and the damage in one copied text, one command, one undo gives it back",
+        (BOTH_SAW, ["use_attack"], True))
+def _():
+    s, w, _a, _b = fighter("both")
+    n, was = len(s.character.log), s.character
+    k = Key(w)
+    k.click(*k.place(ORD, "Saw"))
+    k.up()
+    did = thrown(s)[n:]
+    s.undo()
+    return rolls(w), did, replace(s.character, log=was.log) == was
+
+
+@S.case("release", "no click: the key let go over a cell = its attack and damage, over a half = that half; over the middle nothing",
+        (BOTH_SAW, ["2d6+3"], 0, 0))
 def _():
     s, w, _a, _b = fighter("release")
     out = []
-    k = Key(w)
-    time.sleep(0.3)
-    k.go(*k.place(ORD, "Saw"))
-    k.up()
-    out.append(rolls(w))
-    for part in ("", sw.HURT):
+    for part in (sw.BOTH, sw.HURT):
+        k = Key(w)
+        time.sleep(0.3)
+        k.go(*k.place(ORD, "Saw", part))
+        k.up()
+        out.append(rolls(w))
+    for part in (sw.BOTH, sw.HURT):
         n = len(s.character.log)
         k = Key(w)
         time.sleep(0.3)
-        k.go(*(k.middle(part) if part else (0, 20)))
+        k.go(*k.middle(part))
         k.up()
         out.append(len(s.character.log) - n)
     return tuple(out)
 
 
-@S.case("middle", "at the start of a combat the ordinary attack with the main weapon; then the last one; an undo brings the one "
-                  "before", (("Saw", ORD), ("Knife", AIM), ("Saw", ORD)))
+@S.case("middle", "at the start the ordinary attack with the first thing; then the last one; an undo brings the one before; the "
+                  "last attack is repeated with ITS weapon although the wheel is turned to another",
+        (("Saw", ORD), ("Knife", AIM), "Tail", ["1d20-2", "1d20"], ("Saw", ORD)))
 def _():
     s, w, _a, _b = fighter("middle")
     k = Key(w)
@@ -66,13 +88,40 @@ def _():
     k.click(*k.middle(sw.HIT))
     k.click(*k.place(AIM, "Knife", sw.HIT))
     out.append(said())
+    k.arm("Tail")
+    out.append(k.m.arm.name)
+    k.click(*k.middle(sw.HIT))
+    out.append(rolls(w))
     k.m.cancel()
-    s.undo()
+    s.undo(), s.undo()
     w.character_changed()
     k = Key(w)
     out.append(said())
     k.m.cancel()
     return tuple(out)
+
+
+@S.case("arms", "the mouse wheel and the right button go through what is in use: right hand, left hand, tail, fist; free",
+        (["Saw", "Knife", "Tail"], 4, "Knife", 0))
+def _():
+    s, w, _a, _b = fighter("arms")
+    k, n = Key(w), len(s.character.log)
+    names = [x.name for x in k.m.arms]
+    k.click(*k.place(ORD, "Saw"), button=Qt.RightButton)
+    out = names[:3], len(names), k.m.arm.name, len(s.character.log) - n
+    k.m.cancel()
+    return out
+
+
+@S.case("double", "the cell of two weapons: both attacks at -6 / -10, both damages (the other hand half of Str), one action",
+        (["1d20-3", "1d20", "1d20-7", "1d20", "2d6+3", "1d4+1"], ["use_attack"], 1))
+def _():
+    s, w, _a, _b = fighter("double")
+    n, left = len(s.character.log), s.view("combat")["actions"]["current"]
+    k = Key(w)
+    k.click(*k.place(("double",), "Saw"))
+    k.up()
+    return rolls(w), thrown(s)[n:], left - s.view("combat")["actions"]["current"]
 
 
 @S.case("changed", "the weapon of the last attack is put away: the middle has the first possible one; a new combat too",
@@ -101,49 +150,74 @@ def _():
 def _():
     s, w, _a, _b = fighter("boost", boost=True)
     k = Key(w)
-    before = any(x.boosts for g in k.m.kinds for x in g.weapons)
+    before = any(c.boosts for c in k.m.cells)
     k.m.cancel()
     s.dispatch("move"), s.dispatch("move")
     k = Key(w)
     k.click(*k.place(ORD, "Saw", sw.HIT))
-    k.click(*k.middle(sw.BOOST + "scout"))
+    k.click(*k.place(ORD, "Saw", sw.HURT, 0))
     k.up()
     return before, rolls(w), next(x for x in s.character.statuses if x.sid == "scout").active
 
 
-@S.case("together", "damage with the attack: the circle +3 is still the attack only, beside it = attack and damage",
-        (["1d20+3", "1d20"], ["1d20-2", "2d6+3"]))
+@S.case("boost-both", "a boost of the attack and of the damage: +5 = the attack with it, the middle part = both, the damage",
+        (["1d20+5", "1d20"], ["1d20+5", "1d20", "2d6+5"], ["2d6+5"], (("hit", "both", "hurt"), "+5")))
 def _():
-    s, w, _a, _b = fighter("together")
-    w.set_setting("roll_damage_way", "together")
-    k = Key(w)
-    k.click(*k.place(ORD, "Saw", sw.HIT))
-    first = rolls(w)
-    k.click(*k.place(ORD, "Saw"))
-    k.up()
-    return first, rolls(w)
+    s, w, _a, _b = fighter("boostboth")
+    enemy = Status("Enemy", sid="enemy", active=False, strike={"hit": 2, "flat": 2})
+    s.character = replace(s.character, statuses=s.character.statuses + (enemy,))
+    w.character_changed()
+    k, out = Key(w), []
+    cell = k.m.cells[k.cell(ORD)]
+    shape = tuple(p for _n, p in sw.ring_parts(cell)), cell.boosts[0].hit
+    for part in (sw.HIT, sw.BOTH, sw.HURT):
+        k.click(*k.place(ORD, "Saw", part, 0))
+        out.append(rolls(w))
+    k.m.cancel()
+    return tuple(out) + (shape,)
 
 
-@S.case("no-weapon", "a technique of a weapon that is not in the hands: grey, with a reason, a click changes nothing",
-        (True, True, 0, True))
+@S.case("paid", "a boost with one use thrown with the attack: spent by the same press; the damage thrown again has it no more",
+        (["1d20+3", "1d20", "2d6+3+1d6"], 0, ["use_attack"], False))
 def _():
-    from dataclasses import replace
-    from wp.model.character import Maneuver, Special
-    s, w, _a, _b = fighter("noweapon")
-    s.character = replace(s.character, maneuvers=(Maneuver("bow", "Volley", special=Special(only_kinds=("longbow",))),))
+    from wp.core.effects import Pool
+    s, w, _a, _b = fighter("paid")
+    once = Status("Once", sid="once", active=False, charges=Pool(1, 1), strike={"dice": "1d6"})
+    s.character = replace(s.character, statuses=s.character.statuses + (once,))
     w.character_changed()
     k, n = Key(w), len(s.character.log)
-    i = k.kind(("special", "bow"))
-    kind = k.m.kinds[i]
-    k.click(*sw.polar(75, i * k.m.disc.step))
-    out = kind.dim, bool(kind.why), len(s.character.log) - n, w.radial is k.m
+    k.click(*k.place(ORD, "Saw", sw.HURT, 0)) if False else k.click(*k.place(ORD, "Saw"))
+    s.undo()
+    w.character_changed()
+    host = k.m._host()
+    cell = k.m.cells[k.cell(ORD)]
+    k.m._throw(host, cell, k.m.arm, sw.BOTH, cell.boosts[0])
+    k.m.load()
+    left = next(x for x in s.character.statuses if x.sid == "once").charges.current
+    more = bool(k.m.cells[k.cell(ORD)].boosts)
+    k.m.cancel()
+    return rolls(w), left, thrown(s)[n:], more
+
+
+@S.case("needs-pair", "a paired technique without its second weapon: grey, with a reason, a click changes nothing",
+        (True, 0, True))
+def _():
+    s, w, a, _b = fighter("needspair")
+    kind = next(x for x in s.character.items if x.iid == a).wkind if isinstance(a, str) else a.wkind
+    s.character = replace(s.character, maneuvers=(Maneuver("two", "Two saws", special=Special(with_what="any",
+                                                                                             pair_kinds=(kind or "any",))),))
+    assert s.dispatch("unequip_hands", iid=_b if isinstance(_b, str) else _b.iid).ok
+    w.character_changed()
+    k, n = Key(w), len(s.character.log)
+    cell = k.m.cells[k.cell(("special", "two"))]
+    k.click(*k.place(("special", "two")))
+    out = bool(cell.why), len(s.character.log) - n, w.radial is k.m
     k.m.cancel()
     return out
 
 
 @S.case("targets", "a technique that asks for the targets: the wheel is gone before the question", (True, 3))
 def _():
-    from dataclasses import replace
     s, w, _a, _b = fighter("targets", techniques=1)
     m = s.character.maneuvers[0]
     s.character = replace(s.character, maneuvers=(replace(m, special=replace(m.special, targets=True)),))
@@ -165,20 +239,25 @@ def _():
     return out
 
 
-@S.case("stars", "a marked technique stands first; the right button takes it out of the wheel; the first page has 12",
-        ("t5", 12, True))
+@S.case("stars", "a marked technique stands first; the middle button takes it out of the wheel; 8 on a page, the last cell turns it, "
+                 "after the last page the first",
+        ("t5", 8, True, [8, 8, 2], 0))
 def _():
     s, w, _a, _b = fighter("stars", techniques=12)
     s.dispatch("set_favorite", kind="maneuver", oid="t5", on=True)
     w.character_changed()
     k = Key(w)
-    first, n = k.m.kinds[3].key[1], len(k.m.kinds)
-    k.click(*k.place(("special", "t5"), "Saw"), button=Qt.RightButton)
+    first, n = next(c for c in k.m.cells if c.key[0] == "special").key[1], len(k.m.cells)
+    k.click(*k.place(("special", "t5"), "Saw"), button=Qt.MiddleButton)
     w.radial_ways["out"].trigger()
     k = Key(w)
-    gone = all(x.key != ("special", "t5") for x in k.m.kinds)
+    gone = all(x.key != ("special", "t5") for page in k.m.pages for x in page)
+    sizes = [len(p) for p in k.m.pages]
+    for _n in sizes:
+        k.click(*sw.polar(100, (len(k.m.cells) - 1) * k.m.disc.step))
+    out = first, n, gone, sizes, k.m.page
     k.m.cancel()
-    return first, n, gone
+    return out
 
 
 @S.case("repeat-off", "the tick \"repeat in the middle\" off: the middle only cancels", (True, None))
@@ -215,7 +294,7 @@ def _():
     return none, cell, left - s.view("combat")["actions"]["current"]
 
 
-@S.case("size", "the size of the wheel in the settings: 70 and 150 % of 215 px", (150, 322))
+@S.case("size", "the size of the wheel in the settings: 70 and 150 % of 212 px", (148, 318))
 def _():
     _s, w, _a, _b = fighter("size")
     out = []
@@ -227,7 +306,7 @@ def _():
     return tuple(out)
 
 
-@S.case("speed", "12 kinds and 4 weapons: open within 100 ms", (12, 4, True))
+@S.case("speed", "a full page and 4 things: open within 100 ms", (8, 4, True))
 def _():
     s, w, _a, _b = fighter("speed", techniques=9, boost=True)
     s.dispatch("move"), s.dispatch("move")
@@ -239,7 +318,7 @@ def _():
         k = Key(w)
         k.m.repaint()
         took.append((time.perf_counter() - a) * 1000)
-        shape = len(k.m.kinds), len(k.m.kinds[0].weapons)
+        shape = len(k.m.cells), len(k.m.arms)
         k.m.cancel()
     print("wheel opens in %.0f ms (best of 8)" % min(took), file=sys.stderr)
     return shape + (min(took) < SPEED,)

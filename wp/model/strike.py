@@ -3,6 +3,7 @@
 A switch is a status of the sheet with `strike` (a mapping, all parts may be left out):
   max, double        every damage die at its maximum / the whole damage x2 (first the maximum with all bonuses, then x2)
   dice, flat, type   an add-on: more dice, a number, its damage type
+  hit                a number to the attack as well (package 87B: a favoured enemy)
   action_back, morale, give_status, give_pool + give_amount      what the owner gets by the throw
   cost_balance, cost_spirit, cost_mana, cost_pool + cost_pool_amount      its price; its uses = the charges of the status
   kinds (melee / ranged / thrown), groups, weapon_kinds, maneuvers       the attacks it fits; left out = every one
@@ -55,8 +56,8 @@ def words(st, key) -> Tuple[str, ...]:
 
 
 def adds(st):
-    """An add-on: it brings more dice or a number (the third circle of the wheel)."""
-    return bool(st.strike.get("dice") or st.strike.get("flat"))
+    """An add-on: it brings more dice or a number (the outer ring of the wheel)."""
+    return bool(st.strike.get("dice") or st.strike.get("flat") or st.strike.get("hit"))
 
 
 def changes_damage(st):
@@ -85,6 +86,11 @@ def prices(ch, chosen):
         out.append(Price("pool", need, int(pv.current(ch, p)) if p is not None else 0, p.name if p is not None else ref,
                          p.pid if p is not None else ""))
     return tuple(out)
+
+
+def to_hit(ch, target):
+    """((name, number), ...) the switches that are on add to an attack of now (package 87B)."""
+    return tuple((s.name, number(s, "hit")) for s in on(ch) if number(s, "hit") and s in chosen(ch, ch, target))
 
 
 def pays(st):

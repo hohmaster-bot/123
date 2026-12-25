@@ -238,10 +238,10 @@ def _():
     before = s.character
     for mid in ("pages", "attacks", "actions"):
         menu = radial_window.open_menu(w, mid)
-        for i in range(len(menu.kinds) if mid == "attacks" else len(menu.circles[0])):
+        for i in range(len(menu.cells) if mid == "attacks" else len(menu.circles[0])):
             if mid == "attacks":           # package 87A: its own circles
                 menu.moved = True
-                menu.point(menu.centre + QPointF(*sw.polar(menu.disc.kinds - 2, i * menu.disc.step)))
+                menu.point(menu.centre + QPointF(*sw.polar(menu.disc.big - 2, i * menu.disc.step)))
             else:
                 aim(menu, i)
             menu.detail()
@@ -256,13 +256,11 @@ def _():
     s, w, m, keys, clock = rig("centre")
     menu = radial_window.open_menu(w, "attacks")
     menu.moved = True
-    span = sw.row(menu.disc, 0, len(menu.kinds[0].weapons))[0]                 # package 87A: the wheel of the attacks
-    x, y, wide, _high = sw.box(menu.disc, span)
-    menu.point(menu.centre + QPointF(x + wide / 2, y + 2))
+    menu.point(menu.centre + QPointF(0, -menu.disc.big + 2))                   # package 87B: the first cell of the wheel
     title, text = menu.detail()
     beside = menu.side()
     w.blocks["combat"].refresh(s)
-    row = next(r for r in w.blocks["combat"].attack_list.rows if r["id"] == menu.kinds[0].weapons[0].rid)
+    row = next(r for r in w.blocks["combat"].attack_list.rows if r["id"] == menu.arm.rid)
     widgets = w.blocks["combat"].attack_list.widgets[("attack", row["id"])]
     menu.cancel()
     wheel = menu._circle(menu.far())

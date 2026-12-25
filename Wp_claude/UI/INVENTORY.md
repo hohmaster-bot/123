@@ -8,7 +8,7 @@
 
 ## Итоги
 
-Всего элементов: **1458**. Окон и диалогов открыто при съёмке: 76. Всего команд: 245.
+Всего элементов: **1464**. Окон и диалогов открыто при съёмке: 77. Всего команд: 245.
 
 ### По местам
 
@@ -29,13 +29,13 @@
 | Нижняя полоса | 3 |
 | Лист персонажа | 2 |
 | Лайт | 155 |
-| Меню сверху (как сейчас) | 204 |
+| Меню сверху (как сейчас) | 208 |
 | Настройки: Внешний вид | 22 |
 | Настройки: Режимы | 52 |
 | Настройки: Язык | 2 |
 | Настройки: Дополнительно | 45 |
 | Меню «Правила» | 3 |
-| Только режим редактора | 126 |
+| Только режим редактора | 128 |
 | Исчезает по новой схеме | 1 |
 
 ### По частоте
@@ -44,23 +44,23 @@
 |---|---|
 | в бою | 243 |
 | редко | 554 |
-| настройка | 487 |
-| редактор | 174 |
+| настройка | 491 |
+| редактор | 176 |
 
 ### По видам
 
 | Вид | Элементов |
 |---|---|
-| кнопка | 822 |
+| кнопка | 825 |
 | щелчок по числу | 103 |
 | таблица или список | 49 |
 | галочка | 59 |
 | выбор из списка | 91 |
-| поле текста | 79 |
-| поле числа | 52 |
+| поле текста | 80 |
+| поле числа | 53 |
 | ползунок | 2 |
 | пункт меню | 112 |
-| форма | 28 |
+| форма | 29 |
 | вопрос | 14 |
 | вопрос с числом | 11 |
 | вопрос с текстом | 10 |
@@ -102,7 +102,7 @@
 - Источники слотов базы: вкладка «База» и вкладка «Тренировка». Окно одно (элементов: 2)
 - Включить, закончить, изменить, удалить статус: блок «Статусы», «Окно статусов» и вкладка «Класс». Окна и кнопки разные, команды общие (элементов: 10)
 - Эффекты записи: вкладки «Черты», «Класс», «Травмы», «Инвентарь», «База» и каталог. Окно одно (элементов: 5)
-- Изменить запись: почти каждая вкладка. Форма одна, но в режиме редактора на вкладках «Инвентарь» и «Заклинания» видны две кнопки «Изменить» рядом (своя форма и полная) (элементов: 18)
+- Изменить запись: почти каждая вкладка. Форма одна, но в режиме редактора на вкладках «Инвентарь» и «Заклинания» видны две кнопки «Изменить» рядом (своя форма и полная) (элементов: 19)
 - Удалить запись: почти каждая вкладка. Команда одна (элементов: 10)
 - Избранное: звезда статуса, кнопка вкладки «Черты» и звезда в блоке «Избранное» (элементов: 2)
 - Действие ресурса (перелить ману в резервуар посоха и обратно): кнопка под ресурсом и кнопка «Ресурс...» вкладки «Черты». Команда одна (элементов: 1)
@@ -652,6 +652,7 @@
 | Не изучено / Новичок / Ученик | `MasteryPanel.levels.contact` (mastery_panel.py) | редко | Вкладки в «Ещё» |  |
 | Не изучено / Новичок / Ученик | `MasteryPanel.levels.unarmed_combat` (mastery_panel.py) | редко | Вкладки в «Ещё» |  |
 | Группа или оружие, Уровень, Следующая ступень, Бонусы, Приём | `MasteryPanel.table` (mastery_panel.py) | редко | Вкладки в «Ещё» |  |
+| Изменить | `TrainingPage.buttons.edit_record` (tab_training.py) | редактор | Только режим редактора | На своей вкладке; повтор |
 | Купить квалификацию предмета | `TrainingPage.buttons.qualify` (tab_training.py) | редко | Вкладки в «Ещё» | повтор |
 | Удалить | `TrainingPage.buttons.remove_taken` (tab_training.py) | редактор | Только режим редактора | На своей вкладке; повтор |
 | Имя, Выбор, Цена, Единиц, Предел, Состояние | `TrainingPage.catalog` (tab_training.py) | редко | Вкладки в «Ещё» |  |
@@ -1782,6 +1783,15 @@
 | Взять за образец | `PatternDialog.ok` (create_dialog.py) | настройка | Область вкладок (закреплённые) | Создание своей вещи (пакет 79b) |
 | Поиск по названию | `PatternDialog.search` (create_dialog.py) | настройка | Область вкладок (закреплённые) | Создание своей вещи (пакет 79b) |
 
+## Окно «Подарок: тренировка или деньги»
+
+| Надпись | Где сейчас | Частота | Куда идёт (разделы 6 и 11) | Пометка |
+|---|---|---|---|---|
+| OK | `PointsDialog.button[*]` (creation_gift.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
+| Отмена | `PointsDialog.button[Отмена]` (creation_gift.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
+| За что (можно не писать) | `PointsDialog.note` (creation_gift.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
+| Сколько | `PointsDialog.number` (creation_gift.py) | настройка | Меню сверху (как сейчас) | Окно «Создание персонажа» (пакет 82) |
+
 ## Окно покупки «Внимание в очки базы»
 
 | Надпись | Где сейчас | Частота | Куда идёт (разделы 6 и 11) | Пометка |
@@ -2231,6 +2241,7 @@
 | statuses_natural | `statuses_natural` (forms.json) | редактор | Панель действий боя | Природные атаки одного источника (пакет 76); повтор |
 | свой статус (коротко) | `statuses_own` (forms.json) | настройка | Область вкладок (закреплённые) | Короткая форма своей записи |
 | история | `stories` (forms.json) | редактор | Только режим редактора | Полная форма записи |
+| trainings | `trainings` (forms.json) | редактор | Только режим редактора | Полная форма записи |
 
 ## Команды (всё, что меняет персонажа)
 
@@ -2243,12 +2254,12 @@
 | `add_attack` | Добавлена атака | редактор | Только режим редактора. Пулы, атаки, приёмы | records_dialog.py |
 | `add_counter` | Добавлен счётчик | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py |
 | `add_drive` | Добавлен драйв | редко | Вкладки в «Ещё». Драйвы | creation_history.py, tab_pages.py, creation.py |
-| `add_entry` | Добавлена запись | редактор | Только режим редактора. Записи листа | selftest.py, forms.py |
+| `add_entry` | Добавлена запись | редактор | Только режим редактора. Записи листа | selftest.py, sheet_form.py |
 | `add_experience` | Опыт | редко | Шапка | forms.json, demo.json |
 | `add_feat` | Взята черта | редактор | Только режим редактора. Записи листа | имя не встречается в коде окна |
 | `add_injury` | Травма | редко | Вкладки в «Ещё». Травмы | tab_pages.py |
 | `add_maneuver` | Добавлен приём | редактор | Только режим редактора. Пулы, атаки, приёмы | creation_specials.py, special_dialog.py, special_preview.py |
-| `add_note` | Добавлена запись блокнота | редко | Вкладки в «Ещё». Нарратив | creation_finish.py, tab_narrative.py, creation.py |
+| `add_note` | Добавлена запись блокнота | редко | Вкладки в «Ещё». Нарратив | tab_narrative.py, creation.py, creation_gifts.py |
 | `add_own_ability` | Добавлена своя способность | настройка | Область вкладок (закреплённые). Класс, раса, черты | creation_abilities.py, tab_class.py, creation_rows.py |
 | `add_own_item` | Добавлен свой предмет | редко | Область вкладок (закреплённые). Инвентарь и кукла | quick_item.py, tab_base.py, creation_session.py |
 | `add_pool` | Добавлен пул | редактор | Только режим редактора. Пулы, атаки, приёмы | records_dialog.py, demo.json |
@@ -2263,26 +2274,26 @@
 | `attention_to_training` | Внимание в тренировку | редко | Вкладки в «Ещё». Тренировка и внимание | purchases.json |
 | `burn_ov` | Сгорели неистраченные ОВ | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `burn_quirk` | Причуда | редко | Вкладки в «Ещё». Нарратив | tab_narrative.py |
-| `buy_ability` | Покупка характеристики | редко | Вкладки в «Ещё». Тренировка и внимание | selftest.py, tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
-| `buy_armor_grade` | Покупка владения доспехами | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, grade_words.py, purchases.json |
-| `buy_attention_course` | Покупка курса внимания | редко | Вкладки в «Ещё». Тренировка и внимание | action_rows.py, tab_training.py, creation_offers.py, purchases.json |
-| `buy_base_slot` | Покупка ячейки базы | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
-| `buy_combat_basics` | Покупка основ боя | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
-| `buy_hp` | Покупка ХП +1 | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
-| `buy_item_qualification` | Покупка квалификации предмета | редко | Вкладки в «Ещё». Тренировка и внимание | tab_gear.py, tab_training.py, actions.py, creation_offers.py, creation_rows.py, gear_data.py |
+| `buy_ability` | Покупка характеристики | редко | Вкладки в «Ещё». Тренировка и внимание | selftest.py, tab_training.py, creation_gifts.py, creation_offers.py, creation_rows.py, purchases.json |
+| `buy_armor_grade` | Покупка владения доспехами | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_rows.py, grade_words.py, purchases.json |
+| `buy_attention_course` | Покупка курса внимания | редко | Вкладки в «Ещё». Тренировка и внимание | action_rows.py, tab_training.py, creation_gifts.py, creation_offers.py, creation_rows.py, purchases.json |
+| `buy_base_slot` | Покупка ячейки базы | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_offers.py, creation_rows.py, purchases.json |
+| `buy_combat_basics` | Покупка основ боя | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_offers.py, creation_rows.py, purchases.json |
+| `buy_hp` | Покупка ХП +1 | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_offers.py, creation_rows.py, purchases.json |
+| `buy_item_qualification` | Покупка квалификации предмета | редко | Вкладки в «Ещё». Тренировка и внимание | tab_gear.py, tab_training.py, actions.py, creation_gifts.py, creation_offers.py, creation_rows.py, gear_data.py |
 | `buy_language` | Покупка языка | редко | Вкладки в «Ещё». Тренировка и внимание | creation_add.py, tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
 | `buy_maneuver` | Покупка приёма | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, purchases.json |
-| `buy_professionalism` | Покупка профессионализма | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, purchases.json |
-| `buy_reaction` | Покупка реакции | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
+| `buy_professionalism` | Покупка профессионализма | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_rows.py, purchases.json |
+| `buy_reaction` | Покупка реакции | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_offers.py, creation_rows.py, purchases.json |
 | `buy_seed` | Покупка зерна | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_offers.py, creation_rows.py, purchases.json |
-| `buy_shield_grade` | Покупка владения щитами | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, grade_words.py, purchases.json |
-| `buy_skill_rank` | Покупка ранга навыка | редко | Вкладки в «Ещё». Тренировка и внимание | tab_pages2.py, tab_training.py, creation_rows.py, purchases.json |
-| `buy_spell_upgrade` | Покупка улучшения заклинания | редко | Вкладки в «Ещё». Тренировка и внимание | tab_spells.py, tab_training.py, creation_rows.py, purchases.json |
-| `buy_training` | Покупка | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py |
-| `buy_weapon_grade` | Покупка владения оружием | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gm.py, creation_offers.py, creation_rows.py, mastery_data.py, purchases.json |
+| `buy_shield_grade` | Покупка владения щитами | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_rows.py, grade_words.py, purchases.json |
+| `buy_skill_rank` | Покупка ранга навыка | редко | Вкладки в «Ещё». Тренировка и внимание | tab_pages2.py, tab_training.py, creation_gifts.py, creation_rows.py, purchases.json |
+| `buy_spell_upgrade` | Покупка улучшения заклинания | редко | Вкладки в «Ещё». Тренировка и внимание | tab_spells.py, tab_training.py, creation_gifts.py, creation_rows.py, purchases.json |
+| `buy_training` | Покупка | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py |
+| `buy_weapon_grade` | Покупка владения оружием | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_offers.py, creation_rows.py, mastery_data.py, purchases.json |
 | `cast_spell` | Произнесено заклинание | в бою | Область вкладок (закреплённые). Можно положить в ячейку | run_action.py, radial_data.py, spell_self.py, strikes.py, ui_data.py |
-| `catalog_add` | Добавлено из каталога | редко | Вкладки в «Ещё». Каталог | creation_pick.py, creation_things.py, share_ui.py, creation.py, creation_gm.py, creation_offers.py, creation_rows.py, creation_session.py, creation_things.py, creation_view.py |
-| `catalog_buy` | Покупка | редко | Вкладки в «Ещё». Каталог | creation_pick.py, creation_things.py, creation.py, creation_gm.py, creation_offers.py, creation_rows.py, creation_session.py |
+| `catalog_add` | Добавлено из каталога | редко | Вкладки в «Ещё». Каталог | creation_pick.py, share_ui.py, creation.py, creation_gifts.py, creation_offers.py, creation_rows.py, creation_session.py, creation_things.py, creation_view.py |
+| `catalog_buy` | Покупка | редко | Вкладки в «Ещё». Каталог | creation_pick.py, creation_things.py, creation.py, creation_gifts.py, creation_offers.py, creation_rows.py, creation_session.py |
 | `change_counter` | Счётчик | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py |
 | `change_item_charges` | Количество или заряды:, осталось | в бою | Область вкладок (закреплённые). Заряды расходника (пакет 69) | tab_gear.py |
 | `change_lens` | Линза | редко | Вкладки в «Ещё». Тренировка и внимание | tab_narrative.py |
@@ -2300,26 +2311,26 @@
 | `delete_trigger_note` | Напоминание удалено | редко | Напоминания (центр) | status_blocks.py |
 | `drive_buy_down` | Драйв понижен выкупом | редко | Вкладки в «Ещё». Драйвы | tab_pages.py |
 | `drive_buy_up` | Драйв повышен выкупом | редко | Вкладки в «Ещё». Драйвы | tab_pages.py |
-| `edit_ability` | Изменена характеристика | редактор | Только режим редактора. Числа листа | tab_abilities.py, creation.py, forms.py, demo.json |
+| `edit_ability` | Изменена характеристика | редактор | Только режим редактора. Числа листа | tab_abilities.py, creation.py, sheet_form.py, demo.json |
 | `edit_counter` | Изменён счётчик | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py |
 | `edit_creature` | Изменено существо | редко | НЕТ МЕСТА (вопрос). Окна призыва в программе нет (пакет призыва отложен) | имя не встречается в коде окна |
 | `edit_drive` | Изменён драйв | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
-| `edit_entry` | Изменена запись | редактор | Только режим редактора. Записи листа | run_action.py, status_window.py, tab_catalogs.py, tab_narrative.py, forms.py |
+| `edit_entry` | Изменена запись | редактор | Только режим редактора. Записи листа | run_action.py, status_window.py, tab_catalogs.py, tab_narrative.py, forms.py, sheet_form.py |
 | `edit_experience_entry` | Изменена запись опыта | редактор | Только режим редактора. Числа листа | имя не встречается в коде окна |
 | `edit_level_history` | Изменена история уровней | редактор | Только режим редактора. Числа листа | имя не встречается в коде окна |
 | `edit_maneuver` | Изменён приём | редактор | Только режим редактора. Пулы, атаки, приёмы | special_dialog.py, special_preview.py |
 | `edit_org` | Организация изменена | редко | Вкладки в «Ещё» | org_cards.py |
 | `edit_pool` | Изменён пул | редактор | Только режим редактора. Пулы, атаки, приёмы | имя не встречается в коде окна |
 | `edit_rules` | Изменены правила персонажа | редактор | Только режим редактора. Числа листа | имя не встречается в коде окна |
-| `edit_sheet` | Изменён лист | редактор | Только режим редактора. Числа листа | tab_pages.py, creation.py, forms.py |
+| `edit_sheet` | Изменён лист | редактор | Только режим редактора. Числа листа | tab_pages.py, creation.py, creation_gifts.py, sheet_form.py |
 | `effect_add` | Добавлен эффект | настройка | Область вкладок (закреплённые). Редактор эффектов | effect_editor.py |
 | `effect_change` | Изменён эффект | настройка | Область вкладок (закреплённые). Редактор эффектов | effect_editor.py |
 | `effect_remove` | Удалён эффект | настройка | Область вкладок (закреплённые). Редактор эффектов | effect_editor.py |
 | `end_combat` | Конец боя | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, quick_run.py, strip_logic.py |
 | `end_cycle` | Конец цикла | редко | Панель действий боя | combat_tab.py, actions.py |
 | `end_mission` | Конец миссии | редко | Панель действий боя | action_table.py, combat_tab.py |
-| `equip_hands` | Взято в руки | в бою | Область вкладок (закреплённые). Можно положить в ячейку | run_action.py, creation_gm.py, creation_session.py, creation_things.py |
-| `equip_item` | Надет предмет | редко | Область вкладок (закреплённые). Инвентарь и кукла | run_action.py, creation_gm.py, creation_session.py, creation_things.py |
+| `equip_hands` | Взято в руки | в бою | Область вкладок (закреплённые). Можно положить в ячейку | run_action.py, creation_session.py, creation_things.py |
+| `equip_item` | Надет предмет | редко | Область вкладок (закреплённые). Инвентарь и кукла | run_action.py, creation_session.py, creation_things.py |
 | `equip_to_slot` | Надет предмет | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_doll.py |
 | `exchange_comfort` | Комфорт в тренировку | редко | Вкладки в «Ещё». Тренировка и внимание | purchases.json |
 | `fire_trigger` | Сработал триггер | в бою | Область вкладок (закреплённые). Можно положить в ячейку | tab_pages2.py |
@@ -2333,25 +2344,25 @@
 | `level_up` | Новый уровень | редко | Шапка | dialogs.py, header_block.py, demo.json |
 | `long_rest` | Долгий отдых | в бою | Панель действий боя. Восстановление, лечение, отдых | own_ability_dialog.py, rest_dialog.py, creation.py |
 | `long_rest_end_combat` | Конец боя и долгий отдых | в бою | Панель действий боя. Восстановление, лечение, отдых | strip_logic.py |
-| `make_language_native` | Язык стал родным | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, purchases.json |
+| `make_language_native` | Язык стал родным | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_rows.py, purchases.json |
 | `mark_created` | Создан:,, уровень | настройка | Меню сверху (как сейчас). Кнопка «Создать» окна создания персонажа | creation.py |
 | `mark_start` | Начало боя: отмечено | в бою | Панель действий боя. Раунд и атаки | start_strip.py |
 | `move` | Движение | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, lite_blocks.py, moving_menu.py, notes_panel.py, effect_text.py, moving_rows.py |
 | `move_counter` | Счётчик перемещён | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py |
-| `move_hand_item` | Предмет в другую руку | в бою | Область вкладок (закреплённые). Можно положить в ячейку | creation_gm.py, creation_session.py |
-| `move_item` | Предмет перемещён | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_gear.py, creation_gm.py, creation_session.py, creation_things.py |
+| `move_hand_item` | Предмет в другую руку | в бою | Область вкладок (закреплённые). Можно положить в ячейку | creation_session.py |
+| `move_item` | Предмет перемещён | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_gear.py, creation_session.py, creation_things.py |
 | `org_press` | Бонус организации | редко | Вкладки в «Ещё» | org_boxes.py, org_cards.py |
-| `pack_add` | Добавлен готовый набор | редко | Вкладки в «Ещё». Каталог | creation.py, creation_gm.py, creation_rows.py, creation_view.py |
-| `pack_buy` | Покупка готового набора | редко | Вкладки в «Ещё». Каталог | creation.py, creation_gm.py, creation_offers.py, creation_rows.py |
+| `pack_add` | Добавлен готовый набор | редко | Вкладки в «Ещё». Каталог | creation.py, creation_gifts.py, creation_rows.py, creation_view.py |
+| `pack_buy` | Покупка готового набора | редко | Вкладки в «Ещё». Каталог | creation.py, creation_gifts.py, creation_offers.py, creation_rows.py |
 | `pay_hp_cost` | Оплата ХП способности | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `pool_action` | Действие ресурса | в бою | Колонка ресурсов. Действие ресурса от его источника | account_block.py, form_tables.py, forms.json |
-| `promote_skill` | Повышение навыка | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, purchases.json |
+| `promote_skill` | Повышение навыка | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_rows.py, purchases.json |
 | `raise_heal_rating` | Рейтинг лечения травмы повышен | редко | Вкладки в «Ещё». Тренировка и внимание | actions.py, purchases.json |
 | `remove_attack` | Атака удалена | редактор | Только режим редактора. Пулы, атаки, приёмы | records_dialog.py |
 | `remove_counter` | Счётчик удалён | редко | Колонка ресурсов. Свои счётчики игрока, группа «Учёт» (Q464) | account_block.py |
 | `remove_creature` | Существо удалено | редко | НЕТ МЕСТА (вопрос). Окна призыва в программе нет (пакет призыва отложен) | имя не встречается в коде окна |
 | `remove_drive` | Драйв удалён | редко | Вкладки в «Ещё». Драйвы | tab_pages.py |
-| `remove_entry` | Запись удалена | редактор | Только режим редактора. Записи листа | tab_narrative.py, forms.py |
+| `remove_entry` | Запись удалена | редактор | Только режим редактора. Записи листа | tab_narrative.py, sheet_form.py |
 | `remove_experience_entry` | Запись опыта удалена | редактор | Только режим редактора. Числа листа | имя не встречается в коде окна |
 | `remove_feat` | Черта удалена | редактор | Только режим редактора. Записи листа | имя не встречается в коде окна |
 | `remove_injury` | Травма снята | редко | Вкладки в «Ещё». Травмы | tab_pages.py |
@@ -2383,7 +2394,7 @@
 | `return_action` | Возвращено действий | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
 | `return_reaction` | Возвращено реакций | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
 | `run_trigger_action` | Выполнено действие напоминания | в бою | Напоминания (центр). Можно положить в ячейку | start_strip.py, status_blocks.py, typed_ask.py |
-| `set_ability_choice` | Выбор способности | настройка | Область вкладок (закреплённые). Класс, раса, черты | creation_pick.py, dialogs.py, creation.py, creation_gm.py, creation_session.py |
+| `set_ability_choice` | Выбор способности | настройка | Область вкладок (закреплённые). Класс, раса, черты | creation_pick.py, dialogs.py, creation.py, creation_session.py |
 | `set_active_stance` | Стойка | в бою | Панель действий боя. Раунд и атаки | combat_defense.py, stance_pick.py |
 | `set_attack_source` | Источник атаки | редактор | Только режим редактора. Пулы, атаки, приёмы | forms.json |
 | `set_bab_override` | ББА вручную | редактор | Только режим редактора. Числа листа | имя не встречается в коде окна |
@@ -2402,22 +2413,22 @@
 | `set_drive_principle` | Принцип драйва | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
 | `set_drive_quest` | Квест драйва | редко | Вкладки в «Ещё». Драйвы | имя не встречается в коде окна |
 | `set_favorite` | Избранное | редко | Избранное (центр) | attack_list.py, radial_window.py, status_blocks.py, strike_wheel.py, tab_pages2.py |
-| `set_food` | Еда: шт. по б | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | item_dialogs.py, creation.py, creation_gm.py, creation_session.py |
+| `set_food` | Еда: шт. по б | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | item_dialogs.py, creation.py, creation_session.py |
 | `set_group_grants` | Группа «»: обновлено, что она даёт | редко | Вкладки в «Ещё» | create.py |
-| `set_held_by` | Привязка | настройка | Область вкладок (закреплённые). Класс, раса, черты | creation_pick.py, tab_pages2.py, creation_gm.py, creation_session.py |
+| `set_held_by` | Привязка | настройка | Область вкладок (закреплённые). Класс, раса, черты | creation_pick.py, tab_pages2.py, creation_session.py |
 | `set_held_kept` | Привязка | настройка | Область вкладок (закреплённые). Класс, раса, черты | имя не встречается в коде окна |
 | `set_hp_roll` | Бросок ХП уровня | редко | Шапка | dialogs.py |
 | `set_ignore_bag_weight` | Вес сумки | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_gear.py |
 | `set_item_charges` | Количество или заряды: = | в бою | Область вкладок (закреплённые). Заряды расходника (пакет 69) | item_dialogs.py |
 | `set_item_hp` | ХП предмета: = | редко | Область вкладок (закреплённые). Инвентарь и кукла | item_dialogs.py |
 | `set_item_masterwork` | Мастерская работа | редко | Область вкладок (закреплённые). Инвентарь и кукла | имя не встречается в коде окна |
-| `set_item_org` | Бренд вещи | редко | Вкладки в «Ещё» | creation_things.py, item_dialogs.py, creation_gm.py, creation_session.py, org_data.py |
+| `set_item_org` | Бренд вещи | редко | Вкладки в «Ещё» | creation_things.py, item_dialogs.py, creation_session.py, org_data.py |
 | `set_iterative_count` | Серия атак | редактор | Только режим редактора. Числа листа | attack_list.py |
 | `set_main_hand` | Основная рука атаки | редактор | Только режим редактора. Пулы, атаки, приёмы | имя не встречается в коде окна |
 | `set_manual_condition` | Условие «» | в бою | Статусы (центр) | status_list.py, tab_pages2.py |
-| `set_mastery` | Владение оружием задано | редактор | Только режим редактора | mastery_panel.py, records_dialog.py, creation_gm.py |
-| `set_mastery_pick` | Бонус мастерства,, уровень | редко | Вкладки в «Ещё» | mastery_panel.py, creation_gm.py, creation_session.py |
-| `set_money` | МЗ | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | item_dialogs.py, creation.py, creation_gm.py, creation_session.py |
+| `set_mastery` | Владение оружием задано | редактор | Только режим редактора | mastery_panel.py, records_dialog.py, creation_gifts.py, creation_rows.py |
+| `set_mastery_pick` | Бонус мастерства,, уровень | редко | Вкладки в «Ещё» | mastery_panel.py, creation_session.py |
+| `set_money` | МЗ | редко | Область вкладок (закреплённые). Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69) | item_dialogs.py, creation.py, creation_gifts.py, creation_session.py |
 | `set_morale` | Шкала морали | в бою | Панель действий боя. Раунд и атаки | combat_pressure.py, state_line.py |
 | `set_moves` | Движений в раунде | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
 | `set_negative_state` | Состояние ниже 0 ХП | в бою | Панель действий боя. Урон | combat_defense.py, negative_ask.py |
@@ -2440,8 +2451,8 @@
 | `set_trigger_handled` | Напоминание | редко | Напоминания (центр) | start_strip.py, status_blocks.py |
 | `set_twf` | Бой двумя оружиями | редактор | Только режим редактора. Пулы, атаки, приёмы | attack_list.py |
 | `set_value` | Задано вручную: = | в бою | Колонка ресурсов. Ресурсы | tube_logic.py, demo.json |
-| `set_weapon_continues` | Оружие: изменено «Продолжает» | редко | Вкладки в «Ещё» | creation_gm.py, creation_session.py, forms.py |
-| `set_weapon_use` | Оружие: изменено «Использовать как» | редко | Вкладки в «Ещё» | creation_gm.py, creation_session.py, forms.py |
+| `set_weapon_continues` | Оружие: изменено «Продолжает» | редко | Вкладки в «Ещё» | creation_session.py, forms.py |
+| `set_weapon_use` | Оружие: изменено «Использовать как» | редко | Вкладки в «Ещё» | creation_session.py, forms.py |
 | `share_attention_course` | Курс внимания распределён | редко | Вкладки в «Ещё». Тренировка и внимание | action_rows.py |
 | `shed_status` | Статус: снята одна за действие | в бою | Статусы (центр) | status_list.py |
 | `short_rest` | Короткий отдых | в бою | Панель действий боя. Восстановление, лечение, отдых | rest_dialog.py |
@@ -2458,7 +2469,7 @@
 | `spend_pool` | Потрачено из пула | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
 | `spend_reaction` | Потрачено реакций | в бою | Панель действий боя. Раунд и атаки | combat_tab.py |
 | `spend_reroll` | Потрачен переброс | в бою | Колонка ресурсов. Перебросы: ресурс колонки (ответ Q461) | account_block.py |
-| `sprout_seed` | Зерно проросло | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_rows.py, purchases.json |
+| `sprout_seed` | Зерно проросло | редко | Вкладки в «Ещё». Тренировка и внимание | tab_training.py, creation_gifts.py, creation_rows.py, purchases.json |
 | `start_combat` | Начало боя | в бою | Панель действий боя. Раунд и атаки | combat_tab.py, quick_run.py, strip_logic.py |
 | `summon_from_template` | Призыв по шаблону | редко | НЕТ МЕСТА (вопрос). Окна призыва в программе нет (пакет призыва отложен) | имя не встречается в коде окна |
 | `swap_slots` | Слоты обменяны: ↔ | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_doll.py |
@@ -2475,8 +2486,8 @@
 | `tower_set` | Башня: мана бонуса изменена | редко | Вкладки в «Ещё». Башня волшебника | prof_card.py |
 | `tower_switch` | Башня: переключатель «Я в башне» | редко | Вкладки в «Ещё». Башня волшебника | prof_card.py |
 | `transfer_pool_mana` | Мана и пул | в бою | Колонка ресурсов. Ресурсы | имя не встречается в коде окна |
-| `unequip_hands` | Убрано из рук | в бою | Область вкладок (закреплённые). Можно положить в ячейку | run_action.py, creation_gm.py, creation_session.py, creation_things.py |
-| `unequip_item` | Снят предмет | редко | Область вкладок (закреплённые). Инвентарь и кукла | run_action.py, creation_gm.py, creation_session.py, creation_things.py |
+| `unequip_hands` | Убрано из рук | в бою | Область вкладок (закреплённые). Можно положить в ячейку | run_action.py, creation_session.py, creation_things.py |
+| `unequip_item` | Снят предмет | редко | Область вкладок (закреплённые). Инвентарь и кукла | run_action.py, creation_session.py, creation_things.py |
 | `unequip_slot` | Слот освобождён | редко | Область вкладок (закреплённые). Инвентарь и кукла | tab_doll.py |
 | `use_active` | Использована способность | в бою | Напоминания (центр). Можно положить в ячейку | prof_card.py, run_action.py, quick_cells.py, strikes.py |
 | `use_attack` | Атака | в бою | Панель действий боя. Раунд и атаки | roll_copy.py, strikes.py |

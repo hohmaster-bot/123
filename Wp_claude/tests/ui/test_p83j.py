@@ -75,13 +75,12 @@ def special(s):
     return "special", peak(s).mid
 
 
-@S.case("armed", "F2: the kinds: ordinary, aimed, aggressive, then the special attack; the armed things behind them", (
+@S.case("armed", "F2: the attacks: ordinary, aimed, aggressive, then the special attack; the armed things", (
         True, ["Saw", 2]))
 def _():
     s, w, rid = fighter("p83j_a")
     k = Key(w)
-    names = [x.name for x in k.m.kinds]
-    weapons = k.m.kinds[0].weapons
+    names, weapons = [x.name for x in k.m.cells], k.m.arms
     k.m.cancel()
     return names == [i18n.t("attack.ordinary"), i18n.t("way.aimed"), i18n.t("way.aggressive"), "Peak"], [weapons[0].name, len(weapons)]
 
@@ -104,7 +103,7 @@ def _():
     log = len(s.character.log)
     k = Key(w)
     k.go(*k.place(special(s), "Saw"))
-    weapon = k.m.chosen()[1]
+    weapon = k.m.chosen()[0]
     k.m.release()
     kit.settle()
     return bool(weapon.why), w.clipboard.text, len(s.character.log) == log

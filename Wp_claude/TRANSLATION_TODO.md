@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4284)
+## Лишние ключи (нигде не нужны) (4358)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -131,6 +131,10 @@
 - `attack.missing`
 - `attack.off_hand`
 - `attack.ordinary`
+- `attack.pair.full`
+- `attack.pair.half`
+- `attack.pair.light`
+- `attack.pair.plain`
 - `attack.part.bludgeoning`
 - `attack.part.force`
 - `attack.part.piercing`
@@ -380,6 +384,8 @@
 - `choice.event.short_rest`
 - `choice.event.zero_initiative`
 - `choice.hit.`
+- `choice.icon.aggressive`
+- `choice.icon.aimed`
 - `choice.icon.arrows`
 - `choice.icon.axe`
 - `choice.icon.battleaxe`
@@ -389,6 +395,7 @@
 - `choice.icon.club`
 - `choice.icon.crossbow`
 - `choice.icon.dagger`
+- `choice.icon.double`
 - `choice.icon.fangs`
 - `choice.icon.fist`
 - `choice.icon.flail`
@@ -766,8 +773,6 @@
 - `creation.add.weapons`
 - `creation.add_drive`
 - `creation.add_free`
-- `creation.add_gift`
-- `creation.add_gift_tip`
 - `creation.add_own_drive`
 - `creation.add_quirk`
 - `creation.armor_grade`
@@ -821,15 +826,6 @@
 - `creation.free_from_class`
 - `creation.free_from_race`
 - `creation.from_level`
-- `creation.gm.give`
-- `creation.gm.level`
-- `creation.gm.list`
-- `creation.gm.mark`
-- `creation.gm.note`
-- `creation.gm.on`
-- `creation.gm.switch`
-- `creation.gm.times`
-- `creation.gm.tip`
 - `creation.group.koldun_approach`
 - `creation.group.otstupnik_secret`
 - `creation.group.volshebnik_bond_creature`
@@ -884,6 +880,7 @@
 - `creation.name`
 - `creation.name_taken`
 - `creation.native`
+- `creation.native_gift`
 - `creation.need_name`
 - `creation.new`
 - `creation.new_language`
@@ -1049,6 +1046,7 @@
 - `creation.take`
 - `creation.take_back`
 - `creation.tier_back`
+- `creation.tier_gift`
 - `creation.tier_up`
 - `creation.tile.abilities`
 - `creation.tile.body`
@@ -1455,6 +1453,7 @@
 - `form.field.class_level`
 - `form.field.class_skill_points`
 - `form.field.classes`
+- `form.field.coins`
 - `form.field.comfort_bonus`
 - `form.field.comfort_received`
 - `form.field.components`
@@ -1467,6 +1466,7 @@
 - `form.field.cost_reactions`
 - `form.field.cost_spirit`
 - `form.field.counts_attack`
+- `form.field.course`
 - `form.field.court`
 - `form.field.courts.level`
 - `form.field.courts.tier`
@@ -1542,6 +1542,7 @@
 - `form.field.moves`
 - `form.field.n`
 - `form.field.name`
+- `form.field.native_languages`
 - `form.field.natural_attacks`
 - `form.field.needs`
 - `form.field.note`
@@ -1561,8 +1562,10 @@
 - `form.field.pools`
 - `form.field.primary`
 - `form.field.principle`
+- `form.field.professionalism`
 - `form.field.projects`
 - `form.field.qualification_abilities`
+- `form.field.qualification_bought`
 - `form.field.qualification_n`
 - `form.field.quantity`
 - `form.field.quest`
@@ -1587,6 +1590,7 @@
 - `form.field.save`
 - `form.field.school`
 - `form.field.seedling`
+- `form.field.seeds`
 - `form.field.severity`
 - `form.field.shield`
 - `form.field.shield_grade`
@@ -1596,8 +1600,10 @@
 - `form.field.skill_penalty`
 - `form.field.skills`
 - `form.field.slot`
+- `form.field.slots`
 - `form.field.source`
 - `form.field.spid`
+- `form.field.sprouted_seeds`
 - `form.field.sr`
 - `form.field.start`
 - `form.field.stat`
@@ -1616,6 +1622,8 @@
 - `form.field.training`
 - `form.field.trauma`
 - `form.field.triggers`
+- `form.field.units`
+- `form.field.upgrades`
 - `form.field.usage`
 - `form.field.usage.charges_current`
 - `form.field.usage.charges_max`
@@ -1772,6 +1780,45 @@
 - `gear.state.ok`
 - `gear.tower_box`
 - `gear.tower_counter`
+- `gift.count`
+- `gift.from`
+- `gift.list`
+- `gift.note`
+- `gift.points_n`
+- `gift.points_note`
+- `gift.points_tip`
+- `gift.points_title`
+- `gift.remove`
+- `gift.tip`
+- `gift.unmet`
+- `gift.what.armor_grade`
+- `gift.what.base_slots`
+- `gift.what.course`
+- `gift.what.feats`
+- `gift.what.hp`
+- `gift.what.items`
+- `gift.what.languages`
+- `gift.what.maneuvers`
+- `gift.what.mastery`
+- `gift.what.money`
+- `gift.what.native`
+- `gift.what.organisations`
+- `gift.what.other`
+- `gift.what.professionalism`
+- `gift.what.qualification`
+- `gift.what.reactions`
+- `gift.what.score`
+- `gift.what.seeds`
+- `gift.what.shield_grade`
+- `gift.what.skill`
+- `gift.what.skills`
+- `gift.what.spells`
+- `gift.what.sprout`
+- `gift.what.statuses`
+- `gift.what.tier`
+- `gift.what.training`
+- `gift.what.trainings`
+- `gift.what.upgrade`
 - `grade.from`
 - `header.sheet_hint`
 - `hint.ac_block`
@@ -2515,6 +2562,7 @@
 - `maneuver.reason.group_level_7`
 - `maneuver.reason.group_level_8`
 - `maneuver.reason.group_level_9`
+- `maneuver.reason.needs_pair`
 - `maneuver.reason.no_attack_record`
 - `maneuver.reason.no_matching_weapon`
 - `maneuver.reason.not_enough_reactions`
@@ -3014,6 +3062,7 @@
 - `reason.damage_taken_positive`
 - `reason.effect_value_needed`
 - `reason.hit_two_stats`
+- `reason.needs_ability`
 - `reason.no_weapon_in_hands`
 - `reason.not_enough_mana_slots`
 - `reason.note_text_needed`
@@ -3023,6 +3072,7 @@
 - `reason.pick_specialist_first`
 - `reason.pick_unknown`
 - `reason.pick_wrong_tier`
+- `reason.professionalism_limit`
 - `reason.replace_const_only`
 - `reason.scope_not_allowed`
 - `reason.short_balance`
@@ -3032,6 +3082,8 @@
 - `reason.short_reactions`
 - `reason.short_spirit`
 - `reason.stance_short`
+- `reason.training_limit`
+- `reason.training_locked`
 - `reason.unknown_action`
 - `reason.unknown_bonus_type`
 - `reason.unknown_condition`
@@ -3418,6 +3470,9 @@
 - `special.form.give_balance_max`
 - `special.form.give_pool`
 - `special.form.group`
+- `special.form.icon`
+- `special.form.icon_none`
+- `special.form.icon_own`
 - `special.form.if`
 - `special.form.if_hint`
 - `special.form.kinds`
@@ -3434,6 +3489,11 @@
 - `special.form.none`
 - `special.form.own_status`
 - `special.form.own_step`
+- `special.form.pair`
+- `special.form.pair_free`
+- `special.form.pair_full`
+- `special.form.pair_less`
+- `special.form.pair_tip`
 - `special.form.penalized`
 - `special.form.per_natural`
 - `special.form.per_use`
@@ -3745,6 +3805,7 @@
 - `strike.form.cost_mana`
 - `strike.form.cost_spirit`
 - `strike.form.double`
+- `strike.form.hit`
 - `strike.form.kind.any`
 - `strike.form.kind.melee`
 - `strike.form.kind.ranged`
@@ -3762,19 +3823,31 @@
 - `strike.instead`
 - `strike.no_hits`
 - `strike.none`
+- `strike.only`
 - `strike.price`
 - `strike.targets`
 - `strike.title`
 - `strike.wheel.again`
 - `strike.wheel.again_none`
+- `strike.wheel.aggressive`
+- `strike.wheel.aimed`
+- `strike.wheel.boost_both_tip`
+- `strike.wheel.boost_hit_tip`
 - `strike.wheel.boost_tip`
+- `strike.wheel.both_tip`
+- `strike.wheel.double`
+- `strike.wheel.first`
 - `strike.wheel.hit_tip`
 - `strike.wheel.hurt`
+- `strike.wheel.hurt_tip`
+- `strike.wheel.more`
+- `strike.wheel.next_arm`
 - `strike.wheel.no_weapon`
 - `strike.why.charges`
 - `strike.why.condition`
 - `strike.why.short`
 - `strike.word.double`
+- `strike.word.hit`
 - `strike.word.max`
 - `tab.abilities`
 - `tab.base`
@@ -4290,6 +4363,7 @@
 - `way.aggressive`
 - `way.aggressive.text`
 - `way.aimed`
+- `way.double`
 - `xp.goal`
 - `xp.no_goal`
 - `xp.total`

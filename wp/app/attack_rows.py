@@ -29,6 +29,7 @@ from wp.model import mastery as mst
 from wp.model import natural
 from wp.model import records as rec
 from wp.model import sources as src
+from wp.model import strike as stk
 from wp.model import twf
 
 UNARMED = rec.UNARMED
@@ -84,7 +85,18 @@ def _way(ch, item, group):
     return group
 
 
-def attack_row(ch, a):
+def _switched(ch, row, maneuver=""):
+    """The row with what the switches of the damage that are on add to the attack (package 87B)."""
+    more = stk.to_hit(ch, stk.Target(row["type"], row["group"], row["wkind"], maneuver))
+    return dict(row, to_hit=row["to_hit"] + sum(n for _name, n in more),
+                hit_lines=row["hit_lines"] + tuple(("bonuses", n, (name,)) for name, n in more)) if more else row
+
+
+def attack_row(ch, a, maneuver=""):
+    return _switched(ch, _attack_row(ch, a), maneuver)
+
+
+def _attack_row(ch, a):
     item = next((x for x in ch.items if x.iid == a.weapon), None)
     record = next((r for r in rec.records(ch) + rec.visible(ch) if r.rid == a.record), None)
     kind = akd.kind(record, item) if record is not None else akd.MELEE
@@ -126,9 +138,9 @@ def maneuver_row(ch, m):
             "counts": record is not None and mv.counts_attack(record),     # package 80: copying it is an attack
             "reasons": tuple(m.reasons), "cost": tuple(m.cost),
             "weapons": tuple((_name(ch, w.item), int(w.to_hit), int(w.damage), int(w.cmb)) for w in m.weapons),
-            "rows": tuple(dict(attack_row(ch, w.view), maxed=spc.of(record).max_damage) for w in m.weapons
+            "rows": tuple(dict(attack_row(ch, w.view, m.mid), maxed=spc.of(record).max_damage) for w in m.weapons
                           if w.view is not None),    # the copied roll
-            "seconds": tuple(dict(attack_row(ch, w.second), maxed=spc.of(record).max_damage) if w.second is not None else None
+            "seconds": tuple(dict(attack_row(ch, w.second, m.mid), maxed=spc.of(record).max_damage) if w.second is not None else None
                              for w in m.weapons if w.view is not None)}      # package 87B: of a paired technique
 
 

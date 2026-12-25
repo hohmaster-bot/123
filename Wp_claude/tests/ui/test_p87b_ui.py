@@ -1,5 +1,6 @@
-"""Package 87A2 B through the window: the switch on its four steps, the mark, the list "level from the GM", the words before
-"Create" and the note of the character; the sheet editor and the row of a group in the editor mode.
+"""Package 87B B-1.14 through the window: the button with the gift beside every price of the creation, the mark, the list
+"Gifts", training and money, the words before "Create" and the note; no gift anywhere at a ready character. The sheet
+editor and the row of a group in the editor mode.
 Run: python Wp_claude/tests/ui/test_p87b_ui.py"""
 import os
 import sys
@@ -11,8 +12,9 @@ from _runner import Suite  # noqa: E402
 
 import _p74_kit as kit  # noqa: E402
 
-from PySide6.QtWidgets import QCheckBox, QComboBox, QLabel, QPushButton  # noqa: E402
+from PySide6.QtWidgets import QComboBox, QLabel, QPushButton  # noqa: E402
 
+from wp.app import creation_gifts as gifts  # noqa: E402
 from wp.app import creation_view as cv  # noqa: E402
 from wp.model import mastery as mst  # noqa: E402
 from wp.ui import creation_widgets as cw  # noqa: E402
@@ -24,7 +26,6 @@ from test_p79be import strong  # noqa: E402
 S = Suite("test_p87b_ui")
 FIST = "unarmed_combat"
 STORY = "stories"
-TRAINING = cv.STEPS.index("training")
 
 
 def window(tag):
@@ -41,11 +42,6 @@ def by(c, focus, kind=object):
     return found[0] if found else None
 
 
-def switch(c, on=True):
-    by(c, "gm_switch", QCheckBox).setChecked(on)
-    kit.settle()
-
-
 def click(c, focus):
     b = by(c, focus, QPushButton)
     assert b is not None and b.isEnabled(), focus
@@ -57,58 +53,111 @@ def words(c):
     return [x.text() for x in c.pages[c.step].findChildren(QLabel) if x.isVisibleTo(c)]
 
 
-@S.case("where", "the switch: race, class, training and things have it, off at the start", (["race", "class", "training", "things"], []))
+def step(c, sid):
+    c.go(cv.STEPS.index(sid))
+    kit.settle()
+
+
+def gift_buttons(widget):
+    return [b for b in widget.findChildren(QPushButton) if b.property("gift")]
+
+
+def points(c, what, n, note=""):
+    """The small window of training / money: the number, the words, OK."""
+    c.quiet = True
+    click(c, "gift_" + what)
+    dlg = c.gift_dialog
+    dlg.number.setValue(n)
+    dlg.note.setText(note)
+    dlg.accept()
+    kit.settle()
+
+
+@S.case("where", "the four steps with prices have the button with the gift, the other two have none",
+        (["race", "class", "training", "things"], True))
 def _():
     _w, c = window("where")
-    have, on = [], []
-    for i, sid in enumerate(cv.STEPS):
-        c.go(i)
-        kit.settle()
-        box = by(c, "gm_switch", QCheckBox)
-        if box is not None:
+    c.session.set_race("mordon")
+    c.session.set_class("otstupnik")
+    have, small = [], []
+    for sid in cv.STEPS:
+        step(c, sid)
+        found = gift_buttons(c.pages[c.step])
+        if found:
             have.append(sid)
-            if box.isChecked():
-                on.append(sid)
-    return have, on
+        small += [b for b in found if b.minimumWidth() < 24 or b.minimumHeight() < 24 or not b.toolTip()]
+    return have, not small
 
 
-@S.case("group", "a group for nothing, its level by the list, the mark; the switch off: a price again", (4, 1000, True, True, True))
+@S.case("beside", "every button with a price has a gift in the same line", [])
 def _():
-    w, c = window("group")
-    c.go(TRAINING)
-    kit.settle()
-    switch(c)
-    c.pages[TRAINING].open_add("weapons")
-    kit.settle()
-    click(c, "offer0")
-    c.pages[TRAINING].close_add()
-    kit.settle()
-    wid = next(e.weapon.name for e in c.session.character.weapons if mst.level(c.session.character, e.weapon.name))
-    combo = next(x for x in c.pages[TRAINING].findChildren(QComboBox) if str(x.property(cw.FOCUS)).startswith("weapons"))
-    combo.setCurrentIndex(combo.findData(4))
-    combo.activated.emit(combo.currentIndex())
-    kit.settle()
-    marked = w.tr("creation.gm.mark") in words(c)
-    free = by(c, "weapons0+", QPushButton).text() == "+"
-    switch(c, False)
-    return (mst.level(c.session.character, wid), c.session.character.training, marked, free,
-            by(c, "weapons0+", QPushButton).text() != "+")
+    _w, c = window("beside")
+    bad = []
+    for sid in ("training", "things"):
+        step(c, sid)
+        for b in c.pages[c.step].findChildren(QPushButton):
+            focus = str(b.property(cw.FOCUS) or "")
+            priced = b.isVisibleTo(c) and not b.property("gift") and any(ch.isdigit() for ch in b.text())
+            if priced and (focus.endswith("+") or focus.startswith(("offer", "buy"))) and not gift_buttons(b.parentWidget()):
+                bad.append((sid, focus, b.text()))
+    return bad
 
 
-@S.case("create", "the question before Create names the gifts, the note keeps them", (True, True))
+@S.case("press", "one press = given: nothing is paid, the mark, the list; \"Remove\" takes it back",
+        ((11, 1000, True, 1), (10, 1000, False, 0)))
+def _():
+    _w, c = window("press")
+    step(c, "training")
+
+    def seen():
+        page, ch = c.pages[c.step], c.session.character
+        return (ch.ability("str").base, ch.training, any(x.property("gift_mark") for x in page.findChildren(QLabel)),
+                len(gifts.of_draft(c.session)))
+    click(c, next(b.property(cw.FOCUS) for b in gift_buttons(c.pages[c.step]) if b.parentWidget().findChildren(QLabel)[0].text()
+                  .startswith(_w.tr("stat.str"))))
+    first = seen()
+    click(c, "gifts")
+    b = next(x for x in c.pages[c.step].findChildren(QPushButton) if str(x.property(cw.FOCUS)).startswith("gift_remove_"))
+    b.click()
+    kit.settle()
+    return first, seen()
+
+
+@S.case("points", "training and money from the GM by the small window", (1300, 70, ["for the song"]))
+def _():
+    _w, c = window("points")
+    step(c, "training")
+    points(c, "training", 300, "for the song")
+    step(c, "things")
+    points(c, "money", 50)
+    ch = c.session.character
+    return ch.training, ch.coins, [g.note for g in gifts.of_draft(c.session) if g.note]
+
+
+@S.case("create", "the question names the gifts, the note keeps them; the hero has them and no button of a gift, nor has the "
+                  "preview, in the full window and in Lite", (True, True, 11, 0, 0, False))
 def _():
     w, c = window("create")
-    c.go(TRAINING)
-    kit.settle()
-    switch(c)
-    c.session.dispatch("buy_ability", name="str")
+    step(c, "training")
+    c.session.dispatch("gift", do="buy_ability", params={"name": "str"})
     c.session.change(name="Gifted")
     asked = []
     c.ask_choice = lambda text, choices, back="": asked.append(text) or "create"
     assert c.create()
-    head = w.tr("creation.gm.list", list="").strip()
-    notes = [n for n in getattr(w.session.character, STORY) if n.name == w.tr("creation.gm.note")]
-    return head in asked[0], len(notes) == 1 and w.tr("stat.str") in notes[0].text
+    kit.settle()
+    ch = w.session.character
+    notes = [n for n in getattr(ch, STORY) if n.name == w.tr("gift.note")]
+    full = 0
+    tabs = w.blocks["tabs"]
+    for tab in list(tabs.tabs):
+        tabs.select(tab)
+        kit.settle(1)
+        full += len(gift_buttons(w))
+    w.session.set_editor_mode(True)
+    w.character_changed()
+    kit.settle()
+    return (w.tr("stat.str") in asked[0], len(notes) == 1 and w.tr("stat.str") in notes[0].text, ch.ability("str").base,
+            full, len(gift_buttons(w)), hasattr(ch, "gifts"))
 
 
 @S.case("editor", "the sheet editor has both grades by their words", ("medium", "tower", True))

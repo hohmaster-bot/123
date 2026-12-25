@@ -27,7 +27,8 @@ def facts(ch, m, view):
     if sp.give_status.get("name"):
         gives.append(("status", 0, str(sp.give_status["name"])))
     titles = {f.fid: f.title or f.fid for f in ch.feats}
-    return {"targets": max(1, ch.target_counts.get(m.mid, 1)) if sp.targets else 0,     # package 87A: the last answer
+    return {"pair": bool(sp.pair_kinds), "of_group": m.required_group, "icon": m.icon,       # package 87B
+            "targets": max(1, ch.target_counts.get(m.mid, 1)) if sp.targets else 0,     # package 87A: the last answer
             "moves": m.moves, "maxed": sp.max_damage, "if": (sp.if_text, sp.if_to_hit, sp.if_damage),
             "roll": sp.roll, "damage_mode": sp.damage_mode, "records": tuple(w.record for w in view.weapons),
             "needs": tuple(w.need for w in view.weapons),          # package 84: the level each weapon still needs

@@ -22,6 +22,7 @@ from wp.app import radial_data as rm
 from wp.app import quick_more as qm
 from wp.app import radial_ways as rw
 from wp.ui import radial_ring as ring_ui
+from wp.ui import run_action
 from wp.ui.radial_paint import PAD, SIDE_MIN, Shown
 from wp.ui import lite_mode, look, quick_run
 from wp.ui import overlay_win as ow
@@ -252,6 +253,8 @@ class RadialMenu(Shown, QWidget):
         found = ring_ui.pages(self, i)
         if not found:
             return ()
+        if ring_ui.halved(self, i):
+            return geo.halves(self.ring, i, len(found[0]))
         return geo.row(self.ring, i, len(found[self.ring_page.get(i, 0) % len(found)]), ring_ui.arc(self, i))
 
     def way(self, i, k):
@@ -287,6 +290,8 @@ class RadialMenu(Shown, QWidget):
         near = NearCursor(at)
         QApplication.instance().installEventFilter(near)
         try:
+            if cell["kind"] == qc.SPELL and rw.of(win.session, win.tr, cell):      # package 87B: the roll and the damage
+                return run_action.cast(win, win.session, win.tr, Press(self, cell).host.run, cell["id"], both=True)[1]
             return quick_run.press(Press(self, cell), 0, cell)
         finally:
             QApplication.instance().removeEventFilter(near)

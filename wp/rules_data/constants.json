@@ -198,6 +198,11 @@
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
     "wp/ui/strike_paint.py": {
+      "FEWEST": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
+      "NAME": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
+      "PIC": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
+      "PLACES": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
+      "EDGE": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
       "WIDEST": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
     },
     "wp/ui/strike_box.py": {
@@ -207,12 +212,13 @@
       "PLAIN_LID": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
     },
     "wp/app/strike_wheel.py": {
-      "CIRCLE": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
-      "GAP": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
-      "NAME_H": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
-      "SPAN": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
-      "BEYOND": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro",
-      "MOST_BOOSTS": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"
+      "MID": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
+      "BAR": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
+      "LEFT_OUT": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
+      "SIDE": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
+      "BEYOND": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
+      "MOST": "package 87B: px, degrees and counts of the wheel of the attacks (UI)",
+      "MOST_BOOSTS": "package 87B: px, degrees and counts of the wheel of the attacks (UI)"
     },
     "wp/app/roll_text.py": {
       "TWICE": "package 87A: px, degrees and counts of the wheel of the attacks and of its lines (UI); TWICE = the x2 of the owner's macro"

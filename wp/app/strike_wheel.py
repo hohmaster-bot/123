@@ -1,10 +1,11 @@
-"""The wheel of the attacks (package 87A M6b; UI/DESIGN_SYSTEM.md 10.5), Qt-free. From the inside out: the middle (the repeat
-of the last attack), the KINDS of attack (ordinary, aimed, aggressive, the techniques: the marked ones first), behind the
-lit kind the armed WEAPONS it can be made with; a weapon has two small circles, HIT (the attack and the lucky one) and HURT
-(the damage), and behind them a small circle for every add-on of its damage (BOOST + the status id).
+"""The wheel of the attacks (package 87B B-1.8; UI/DESIGN_SYSTEM.md 10.5), Qt-free. From the inside out: the MIDDLE = the last
+attack again; the ring of CELLS = every attack of ONE thing one can strike with now (ordinary, double, aimed, aggressive, the
+techniques); behind the cell under the mouse the ring of the BOOSTS, only what a boost changes. A cell and the middle have
+three parts: BOTH (attack and damage at once), HIT (the attack), HURT (the damage).
 
-kinds(session, tr) -> (Kind, ...); repeat(session, tr, kinds) -> (Kind, Weapon) of the middle; shown(kinds, scroll) = the
-pages of 12. Disc(scale): the radii and the places, px from the centre; at(...) = what is under the mouse."""
+arms(session) = what one can strike with, in the order of the hands; cells(session, tr, rid) = the attacks of one of them;
+pages(cells) = 8 a page, the last cell turns it; repeat(...) = (cell, arm) of the middle. Disc(scale, count): the radii and the
+places, px from the centre; at(...) = what is under the mouse."""
 import math
 from typing import NamedTuple, Tuple
 
@@ -19,122 +20,183 @@ from wp.app import strikes as st
 from wp.i18n import numbers as num
 from wp.model import press
 from wp.model import standard as std
+from wp.model import twf
 from wp.rules_data import rules as rd
 
-ORDINARY, AIMED, AGGRESSIVE, SPECIAL = "ordinary", rw.AIMED, rw.AGGRESSIVE, rw.SPECIAL
-HIT, HURT, BOOST = "hit", "hurt", "boost:"
-MIDDLE, KIND, WEAPON = "middle", "kind", "weapon"
+ORDINARY, AIMED, AGGRESSIVE, SPECIAL, DOUBLE = "ordinary", rw.AIMED, rw.AGGRESSIVE, rw.SPECIAL, std.DOUBLE
+BOTH, HIT, HURT = "both", "hit", "hurt"
+MIDDLE, CELL, RING, MORE = "middle", "cell", "ring", "more"
 NL = "\n"
 
-# px at 100 %: the whole wheel is 430 across
-MID, KINDS, CELLS, REACH = 49, 101, 183, 215          # the outer radius of the middle, the kinds, the weapons, the add-ons
-CIRCLE = 32                            # the width of a small circle
-GAP = 2                                # between two circles
-BOX_W, BOX_H = 66, 45                  # the content of a weapon: picture and name, under them the two circles
-NAME_H = 13                            # its first line
-SPAN = 36.0                            # degrees of a weapon
+# px at 100 %: the whole wheel is 424 across
+MID, INNER, BIG, HALVES, RING_IN, REACH = 58, 62, 128, 168, 172, 212
+BAR = -12                              # the bar of the T in the middle, below its centre line is the big part
+LEFT_OUT = 45.0                        # degrees of a boost that stands alone
+SIDE, WIDE = 20.0, 34.0                # degrees of a part beside others; of one with a picture and a name
 BEYOND = 24                            # beyond the wheel by this much a click cancels
-MOST_BOOSTS = 3                        # add-ons that have a circle; more are ticks under the attack
+MOST = 8                               # attacks on a page; more: the last cell turns the page
+MOST_BOOSTS = 3                        # boosts that have a place; more are ticks under the attack
 
 
-class Weapon(NamedTuple):
+class Arm(NamedTuple):
+    """One thing one can strike with now."""
     rid: str
     name: str
-    hit: str                           # "+5"
-    row: dict                          # its attack row (attack_rows.py)
-    hurts: bool                        # is there a damage to throw?
-    boosts: Tuple = ()                 # ((status id, "+1d8", hover), ...)
-    why: str = ""                      # why it cannot be pressed
+    row: dict                          # its attack row, one weapon, whatever its toggle says
     mark: str = ""
     picture: str = ""
-    text: str = ""                     # for the plate beside the wheel
 
 
-class Kind(NamedTuple):
-    key: Tuple                         # (ORDINARY,) / (AIMED,) / (AGGRESSIVE,) / (SPECIAL, id)
+class Boost(NamedTuple):
+    sid: str
     name: str
-    weapons: Tuple[Weapon, ...]
+    text: str                          # "+1d8"
+    hit: str = ""                      # "+9": it changes the attack too, then it has three parts
+    tip: str = ""
+    picture: str = ""
+
+
+class Cell(NamedTuple):
+    key: Tuple                         # (ORDINARY,) / (DOUBLE,) / (AIMED,) / (AGGRESSIVE,) / (SPECIAL, id)
+    name: str
+    hit: str = ""                      # "+5", "+5 / -1"; "" = no roll to hit
+    hurts: bool = True
+    row: dict = {}
+    boosts: Tuple[Boost, ...] = ()
+    mark: str = ""                     # the picture of the technique; the weapon has its own
     price: str = ""
-    why: str = ""                      # no weapon it can be made with
+    why: str = ""                      # why it cannot be pressed
     text: str = ""
+    way: str = ""                      # the way of use_attack
+    short: str = ""                    # its name in the narrow place; "" = the name
 
     @property
-    def dim(self):
-        return not any(not w.why for w in self.weapons)
-
-    @property
-    def way(self):
-        """The same key the list "taken out of the circle" and the settings use."""
+    def out(self):
+        """The key the list "taken out of the circle" and the settings use."""
         return ":".join(self.key)
 
-    def first(self):
-        """The weapon of a press on the kind itself: the first one that can."""
-        return next((i for i, w in enumerate(self.weapons) if not w.why), None)
+    @property
+    def halves(self):
+        """The outer parts: both, or the one that is left."""
+        return tuple(p for p, there in ((HIT, self.hit), (HURT, self.hurts)) if there)
 
 
 # ------------------------------------------------------------------ what it holds
-def kinds(session, tr):
+def arms(session, tr):
+    """The hands (right, left), a shield, the natural attacks, the fist."""
     ch = session.character
     if ch is None:
         return ()
-    rows = ar.rows(session)
-    armed = [r.item for r in rw.armed(session)]
-    attacks = sorted((r for r in rows if r["kind"] == "attack" and r["weapon"] in armed), key=lambda r: armed.index(r["weapon"]))
-    gone = {key for key, _name in rw.taken_out(session)}
-    last, lang = st.last(tr, session), session.setting("language")
-    looks = {}
-    for r in attacks:
-        state = qc.state(session, tr, lang, {"kind": qc.ATTACK, "id": r["id"], "name": ""})
-        looks[r["id"]] = (qm.attack_name(tr, r), ic.attack(session, r), state.picture)
+    alone = ch
+    with rd.using(ch):
+        for r in ch.attacks:
+            alone = twf.toggled(alone, r.rid, False) if r.twf else alone
+    rows = {r["weapon"]: r for r in reversed(ar.rows(session, alone)) if r["kind"] == "attack" and r["available"]}
+    out = []
+    for r in rw.armed(session):
+        row = rows.get(r.item)
+        if row is not None:
+            state = qc.state(session, tr, session.setting("language"), {"kind": qc.ATTACK, "id": row["id"], "name": ""})
+            out.append(Arm(row["id"], qm.attack_name(tr, row), row, ic.attack(session, row), state.picture))
+    return tuple(out)
 
-    def weapon(rid, row, to_hit, hurts, kind, oid, why="", text=""):
-        name, mark, picture = looks[rid]
-        got = st.boosts(tr, session, last) if st.is_row(last, kind, oid, rid) else st.boosts_now(tr, session, row, oid if kind == "maneuver" else "")
-        return Weapon(rid, name, num.signed(to_hit) if to_hit else "+0", row, hurts, got[:MOST_BOOSTS] if hurts else (), why, mark,
-                      picture, text)
+
+def _boosts(tr, session, last, kind, oid, rid, row):
+    """The boosts of a cell: of the last attack when it is that one (its condition is of that moment), else as of now."""
+    of_last = st.is_row(last, kind, oid, rid)
+    found = st.boosts(tr, session, last) if of_last else st.boosts_now(tr, session, row, oid if kind == "maneuver" else "")
+    out = []
+    on = {s.sid for s in session.character.statuses if s.active}      # switched on: every throw has it already
+    for sid, text, tip in [x for x in found if x[0] not in on][:MOST_BOOSTS]:
+        name, _nl, more = tip.partition(NL)
+        n = st.hit_of(session, sid)
+        picture = qc.own_picture_of(session, qc.STATUS, sid) or ""
+        out.append(Boost(sid, name, text, (num.signed(row["to_hit"] + n) or "+0") if n else "", more, picture))
+    return tuple(out)
+
+
+def _pair_misses(ch, m, arm):
+    """A paired technique of this weapon's group that has no second weapon now: it stands there grey."""
+    return m["pair"] and not m["records"] and (m["of_group"] == arm.row["group"] or not m["of_group"])
+
+
+def cells(session, tr, arm):
+    """The attacks that can be made with this thing."""
+    ch = session.character
+    if ch is None or arm is None:
+        return ()
+    rid, r, last = arm.rid, arm.row, st.last(tr, session)
+    gone = {key for key, _name in rw.taken_out(session)}
     with rd.using(ch):
         n, actions = std.aimed(ch), press.attack(ch)
+        record = next((x for x in std.armed(ch) if x.rid == rid), None)
+        double = record is not None and twf.offered(ch, record)
+        toggled = record is not None and record.twf
     price = tr("radial.price.actions", n=actions)
-    out = []
-    for key, label, less, text in ((ORDINARY, "attack.ordinary", 0, ""), (AIMED, "way.aimed", n, "radial.aimed_text"),
-                                   (AGGRESSIVE, "way.aggressive", 0, "radial.aggressive_text")):
-        if key in gone:
-            continue
-        ws = []
-        for r in attacks:
-            words = tr(text, n=n, hit=num.signed(r["to_hit"] - n)) if key == AIMED else tr(
-                text, text=tr("way.aggressive.text")) if text else ""
-            ws.append(weapon(r["id"], r, r["to_hit"] - less, True, "attack", r["id"], text=words))
-        out.append(Kind((key,), tr(label), tuple(ws), price, "" if ws else tr("strike.wheel.no_weapon")))
-    have = {r["id"] for r in attacks}
-    specials = []
-    for m in rw.marked_first(session, [r for r in rows if r["kind"] == "maneuver" and r["roll"] == ""]):
+    mine = _boosts(tr, session, last, "attack", rid, rid, r)
+    out = [Cell((ORDINARY,), tr("attack.ordinary"), num.signed(r["to_hit"]) if r["to_hit"] else "+0", True, r, mine, "",
+                price, "", "", std.ONE if toggled else "")]
+    techniques = _techniques(session, tr, arm, last, gone)
+    if double and not any(c.row.get("pair_of") and not c.why for c in techniques):
+        rows = st.rows_of(tr, session, rid, way=DOUBLE)
+        if len(rows) > 1:
+            out.append(Cell((DOUBLE,), tr("way.double"), " / ".join(num.signed(x["to_hit"]) if x["to_hit"] else "+0" for x in rows),
+                            True, rows[0], (), ic.SLOT_MARK + DOUBLE, price, "", _double_text(tr, rows), DOUBLE,
+                            tr("strike.wheel.double")))
+    out.append(Cell((AIMED,), tr("way.aimed"), num.signed(r["to_hit"] - n) if r["to_hit"] - n else "+0", True, r, mine,
+                    ic.SLOT_MARK + AIMED, price, "", tr("radial.aimed_text", n=n, hit=num.signed(r["to_hit"] - n)), AIMED,
+                    tr("strike.wheel.aimed")))
+    out.append(Cell((AGGRESSIVE,), tr("way.aggressive"), num.signed(r["to_hit"]) if r["to_hit"] else "+0", True, r, mine,
+                    ic.SLOT_MARK + AGGRESSIVE, price, "", tr("radial.aggressive_text", text=tr("way.aggressive.text")), AGGRESSIVE,
+                    tr("strike.wheel.aggressive")))
+    return tuple(c for c in out if c.key == (ORDINARY,) or c.out not in gone) + techniques
+
+
+def _double_text(tr, rows):
+    return ", ".join("%s: %s" % (x["name"], qm.damage_short(x)) for x in rows)
+
+
+def _techniques(session, tr, arm, last, gone):
+    ch, out = session.character, []
+    for m in rw.marked_first(session, [r for r in ar.rows(session) if r["kind"] == "maneuver" and r["roll"] == ""]):
         if "%s:%s" % (SPECIAL, m["id"]) in gone:
             continue
-        ws = []
-        for r in attacks:                      # in the order of the hands
-            rid = r["id"]
-            if rid not in have or rid not in m["records"] or sr.need_of(m, rid):
+        lines = NL.join(qm.maneuver_lines(tr, m))
+        mark, price = ic.technique(session, m) or arm.mark, rw.short_price(tr, m)
+        if arm.rid not in m["records"]:
+            if _pair_misses(ch, m, arm):
+                out.append(Cell((SPECIAL, m["id"]), m["name"], "", False, arm.row, (), mark, price,
+                                sr.reason_text(tr, m).replace(NL, "; "), lines))
+            continue
+        if sr.need_of(m, arm.rid):             # below its level: the list has it
+            if not m["pair"]:
                 continue
-            entry = m["rows"][m["records"].index(rid)]
-            ws.append(weapon(rid, entry, entry["to_hit"], m["damage_mode"] != "none", "maneuver", m["id"],
-                             sr.why_with(tr, m, rid).replace(NL, "; ")))
-        why = "" if ws else sr.reason_text(tr, m).replace(NL, "; ") or tr("strike.wheel.no_weapon")
-        specials.append(Kind((SPECIAL, m["id"]), m["name"], tuple(ws), rw.short_price(tr, m), why,
-                             NL.join(qm.maneuver_lines(tr, m))))
-    marked = [k for k in specials if qm.is_favorite(session, k.key[1])]
-    others = [k for k in specials if k not in marked]
-    return tuple(out + marked + [k for k in others if k.weapons] + [k for k in others if not k.weapons])
+        i = m["records"].index(arm.rid)
+        row, second = dict(m["rows"][i], pair_of=m["pair"]), m["seconds"][i]
+        hits = [x["to_hit"] for x in (row, second) if x]
+        hurts = m["damage_mode"] != "none"
+        out.append(Cell((SPECIAL, m["id"]), m["name"], " / ".join(num.signed(x) if x else "+0" for x in hits), hurts, row,
+                        _boosts(tr, session, last, "maneuver", m["id"], arm.rid, row) if hurts else (), mark, price,
+                        sr.why_with(tr, m, arm.rid).replace(NL, "; "), lines))
+    return tuple([c for c in out if not c.why] + [c for c in out if c.why])
 
 
-def shown(found, scroll):
-    """The pages of the kinds; they turn only when the player switched that on (package 84), else one page."""
-    pages = geo.pages(found, geo.MOST)
-    return pages if scroll else pages[:1]
+def pages(found):
+    """The cells by pages; more than a page: the last cell of each says how many are left and turns to the next one, the last
+    page leads back to the first."""
+    if len(found) <= MOST:
+        return (tuple(found),)
+    step = MOST - 1
+    parts = [tuple(found[i:i + step]) for i in range(0, len(found), step)]
+    out = []
+    for n, part in enumerate(parts):
+        left = len(found) - (n + 1) * step
+        out.append(part + (Cell((MORE, str(max(0, left))), "", "", False),))
+    return tuple(out)
 
 
 def _last_press(session):
-    """(kind key, record id or "") of the newest attack that is not cancelled, in this fight or copied out of combat."""
+    """(cell key, record id or "") of the newest attack that is not cancelled, in this fight or copied out of combat."""
     ch = session.character
     if ch.in_combat:
         line = next((x for x in reversed(session.fight_lines()) if x.command in st.WEAPONS and not x.cancelled), None)
@@ -146,25 +208,28 @@ def _last_press(session):
     command, params = got[0], dict(got[1] or {})
     if command == st.MANEUVER:
         return (SPECIAL, params.get("mid", "")), params.get("record", "")
-    return (params.get("way") or ORDINARY,), params.get("rid", "")
+    way = params.get("way") or ORDINARY
+    return (ORDINARY if way == std.ONE else way,), params.get("rid", "")
 
 
 def repeat(session, tr, found):
-    """(kind, weapon) of the middle: the last attack while it is possible, else the first attack with the first weapon;
-    None = there is nothing to attack with."""
-    kept = _last_press(session) if session.character is not None else None
-    if kept is not None:
-        for k in found:
-            w = next((w for w in k.weapons if w.rid == kept[1] and not w.why), None)
-            if k.key == kept[0] and w is not None:
-                return k, w
-    return next(((k, k.weapons[k.first()]) for k in found if k.first() is not None), None)
+    """(cell, arm) of the middle: the last attack while it is possible, else the ordinary one with the first thing; None =
+    there is nothing to attack with. found = arms()."""
+    if not found:
+        return None
+    kept = _last_press(session)
+    arm = next((a for a in found if kept is not None and a.rid == kept[1]), None)
+    if arm is not None:
+        cell = next((c for c in cells(session, tr, arm) if c.key == kept[0] and not c.why), None)
+        if cell is not None:
+            return cell, arm
+    return cells(session, tr, found[0])[0], found[0]
 
 
 # ------------------------------------------------------------------ the geometry
 class Disc(NamedTuple):
     scale: float
-    count: int                         # the kinds of this page
+    count: int                         # the cells of this page
 
     @property
     def step(self):
@@ -175,21 +240,24 @@ class Disc(NamedTuple):
         return MID * self.scale
 
     @property
-    def kinds(self):
-        return KINDS * self.scale
+    def inner(self):
+        return INNER * self.scale
 
     @property
-    def cells(self):
-        return CELLS * self.scale
+    def big(self):
+        return BIG * self.scale
+
+    @property
+    def halves(self):
+        return HALVES * self.scale
+
+    @property
+    def ring(self):
+        return RING_IN * self.scale
 
     @property
     def reach(self):
         return REACH * self.scale
-
-    @property
-    def circle(self):
-        """The radius of a small circle."""
-        return CIRCLE * self.scale / 2
 
 
 def polar(far, degrees):
@@ -197,80 +265,74 @@ def polar(far, degrees):
     return far * math.sin(a), -far * math.cos(a)
 
 
-def row(disc, i, n):
-    """((from, to), ...) in degrees of the n weapons behind the kind i, centred on it; never more than fit a circle."""
-    n = min(n, int(geo.FULL // SPAN))
-    start = i * disc.step - n * SPAN / 2
-    return tuple((start + k * SPAN, start + (k + 1) * SPAN) for k in range(n))
+def span(disc, i):
+    """(from, to) in degrees of the cell i."""
+    return i * disc.step - disc.step / 2, i * disc.step + disc.step / 2
 
 
-def box(disc, span):
-    """(x, y, width, height) of the content of a weapon."""
-    x, y = polar((KINDS + CELLS) / 2 * disc.scale, sum(span) / 2)
-    w, h = BOX_W * disc.scale, BOX_H * disc.scale
-    return x - w / 2, y - h / 2, w, h
+def half_spans(disc, i, cell):
+    """{part: (from, to)} of the outer parts of a cell."""
+    a, b = span(disc, i)
+    parts = cell.halves
+    wide = (b - a) / max(1, len(parts))
+    return {p: (a + k * wide, a + (k + 1) * wide) for k, p in enumerate(parts)}
 
 
-def circles(disc, span, weapon):
-    """{part: (x, y)} of the small circles of a weapon."""
-    x, y, w, h = box(disc, span)
-    r, down = disc.circle, y + h - disc.circle
-    out = {HIT: (x + r, down), HURT: (x + w - r, down)}
-    if not weapon.hurts:
-        return {HIT: (x + w / 2, down)}
-    far = disc.cells + (disc.reach - disc.cells) / 2
-    step = math.degrees(2 * math.asin((r + GAP * disc.scale) / far))
-    for k, b in enumerate(weapon.boosts):
-        out[BOOST + b[0]] = polar(far, sum(span) / 2 + (k - (len(weapon.boosts) - 1) / 2) * step)
-    return out
+def ring_parts(cell):
+    """((boost number, part), ...) of the ring behind a cell: the damage alone; attack, both, damage when the attack
+    changes too."""
+    return tuple((k, p) for k, b in enumerate(cell.boosts) for p in ((HIT, BOTH) + ((HURT,) if b.text else ()) if b.hit else (HURT,)))
 
 
-def middle(disc, weapon):
-    """{part: (x, y)} of the circles of the repeat; one add-on at most."""
-    side = disc.circle + GAP * disc.scale / 2
-    if weapon is None:
-        return {}
-    if not weapon.hurts:
-        return {HIT: (0.0, 0.0)}
-    out = {HIT: (-side, 0.0), HURT: (side, 0.0)}
-    if weapon.boosts:
-        out[BOOST + weapon.boosts[0][0]] = (0.0, disc.mid - disc.circle)
-    return out
+def ring_spans(disc, i, cell):
+    """The places of ring_parts, centred on the cell; the part with the picture and the name is wider."""
+    parts = ring_parts(cell)
+    widths = [LEFT_OUT if len(parts) == 1 else WIDE if p == BOTH or not cell.boosts[k].hit else SIDE for k, p in parts]
+    less = min(1.0, geo.FULL / sum(widths)) if widths else 1.0
+    at_, out = i * disc.step - sum(widths) * less / 2, []
+    for w in widths:
+        out.append((at_, at_ + w * less))
+        at_ += w * less
+    return tuple(out)
 
 
-def part_at(places, dx, dy, disc):
-    near = min(places.items(), key=lambda kv: math.hypot(dx - kv[1][0], dy - kv[1][1]), default=None)
-    return near[0] if near and math.hypot(dx - near[1][0], dy - near[1][1]) <= disc.circle else ""
+class Spot(NamedTuple):
+    zone: str = ""                     # MIDDLE / CELL / RING
+    cell: int = -1
+    part: str = ""
+    boost: int = -1
+
+
+def middle_part(dx, dy, disc, cell):
+    """The T of the middle: below the big part, above the attack and the damage (or the one that is left)."""
+    parts = cell.halves
+    if dy >= BAR * disc.scale or not parts:
+        return BOTH
+    return parts[0] if dx < 0 or len(parts) == 1 else parts[1]
+
+
+def at(dx, dy, disc, found, held, again):
+    """The Spot under the mouse; held = the cell lit before (its ring stays while the mouse is on it), again = the cell of
+    the middle or None."""
+    far = math.hypot(dx, dy)
+    if far < disc.mid:
+        return Spot(MIDDLE, part=middle_part(dx, dy, disc, again) if again is not None else "")
+    if not found or far > disc.reach:
+        return Spot()
+    a, i = geo.angle(dx, dy), geo.sector(dx, dy, disc.count)
+    if far <= disc.big:
+        return Spot(CELL, i, BOTH)
+    if far <= disc.ring:
+        spans = half_spans(disc, i, found[i])
+        k = geo.cell_at(tuple(spans.values()), a)
+        return Spot(CELL, i, tuple(spans)[k] if k is not None else BOTH)
+    for n in dict.fromkeys(x for x in (held, i) if x is not None and 0 <= x < len(found)):
+        k = geo.cell_at(ring_spans(disc, n, found[n]), a)
+        if k is not None:
+            boost, part = ring_parts(found[n])[k]
+            return Spot(RING, n, part, boost)
+    return Spot("", i)
 
 
 def outside(dx, dy, disc):
     return math.hypot(dx, dy) > disc.reach + BEYOND * disc.scale
-
-
-class Spot(NamedTuple):
-    zone: str = ""                     # MIDDLE / KIND / WEAPON
-    kind: int = -1
-    weapon: int = -1
-    part: str = ""                     # "" = beside the circles
-
-
-def at(dx, dy, disc, found, held, again):
-    """The Spot under the mouse; held = the kind lit before (its weapons stay while the mouse is behind the kinds), again =
-    the weapon of the middle."""
-    far = math.hypot(dx, dy)
-    if far < disc.mid:
-        return Spot(MIDDLE, part=part_at(middle(disc, again), dx, dy, disc))
-    if not found:
-        return Spot()
-    a = geo.angle(dx, dy)
-    if far <= disc.kinds or held is None or held >= len(found):
-        i = geo.sector(dx, dy, disc.count)
-        if far <= disc.kinds:
-            return Spot(KIND, i)
-    else:
-        i = held
-    spans = row(disc, i, len(found[i].weapons))
-    k = geo.cell_at(spans, a)
-    if k is None:
-        return Spot("", i)
-    return Spot(WEAPON, i, k, part_at(circles(disc, spans[k], found[i].weapons[k]), dx, dy, disc))

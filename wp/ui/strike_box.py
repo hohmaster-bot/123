@@ -5,7 +5,7 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QFormLayout, QHBoxLayout, QL
 from wp.app import strikes as st
 
 MANY = 1000                            # the range of a number field (UI, not a rule)
-NUMBERS = ("flat", "action_back", "morale", "cost_balance", "cost_spirit", "cost_mana")
+NUMBERS = ("flat", "hit", "action_back", "morale", "cost_balance", "cost_spirit", "cost_mana")
 
 
 class StrikeBox(QWidget):
@@ -24,7 +24,7 @@ class StrikeBox(QWidget):
         self.numbers = {}
         for k in NUMBERS:
             box = self.numbers[k] = QSpinBox()
-            box.setRange(-MANY if k in ("flat", "morale") else 0, MANY)
+            box.setRange(-MANY if k in ("flat", "hit", "morale") else 0, MANY)
             box.setValue(int(self.old.get(k) or 0))
         self.dice = QLineEdit(str(self.old.get("dice") or ""))
         self.dice.setPlaceholderText("1d8")

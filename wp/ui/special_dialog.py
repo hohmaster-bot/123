@@ -1,11 +1,12 @@
 """The window "Special attack" of a record of the character (package 83 C4): from the menu of an attack, from the list
 of maneuvers and from the creation window. A live line at the bottom shows how it will be copied."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit, QScrollArea,
+from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit, QPushButton, QScrollArea,
                                QVBoxLayout, QWidget)
 
 from wp.app import create as cr
 from wp.app import press_data as pd
+from wp.app import quick_cells as qc
 from wp.app import special_form as sf
 from wp.app import special_preview as sp_view
 from wp.i18n import i18n
@@ -99,6 +100,12 @@ class SpecialDialog(SizedDialog, QDialog):
         if start is not None:
             self.fields.start = start
         lay.addWidget(self.fields.more)
+        if self.mid and self.win is not None:              # package 87B: a file of the player instead of the list
+            own = QPushButton(self.tr_("special.form.icon_own"))
+            own.setObjectName("small")
+            own.clicked.connect(lambda _=False: self.own_picture())
+            form.insertRow(form.getWidgetPosition(self.fields.icon)[0] + 1, "", own)
+            self.own_button = own
         self.fields_box.addWidget(holder)
         for signal in self.fields.signals():
             signal.connect(lambda *_a: self.live())
@@ -107,6 +114,18 @@ class SpecialDialog(SizedDialog, QDialog):
         self.area.setMinimumWidth(max(self.page.sizeHint().width(), self.fields.more.body.sizeHint().width() + gap)
                                   + self.area.verticalScrollBar().sizeHint().width())
         self.live()
+
+    def own_picture(self):
+        from wp.ui.quick_panel import IMAGES, store_picture
+        path = self.win.ask_path(self.tr_("special.form.icon_own"), kinds=IMAGES)
+        if not path:
+            return None
+        cell = {"kind": qc.MANEUVER, "id": self.mid, "name": self.name.text().strip()}
+        r = store_picture(self.win, cell, path)
+        if r is not None and not r.ok:
+            cp.say(self.message, i18n.text_for(r, self.win.lang()), cp.ERROR)
+        self.win.character_changed()
+        return r
 
     def params(self):
         values = self.fields.value()

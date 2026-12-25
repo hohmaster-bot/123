@@ -16,6 +16,7 @@ from wp.app import press_data as pd
 from wp.app import quick_more as qm
 from wp.app import roll_text as rt
 from wp.app import throw_rows as tw
+from wp.core import effects as ef
 from wp.model import attack_kind as akd
 from wp.model import defense_view as dfv
 from wp.model import standard as std
@@ -211,14 +212,19 @@ def last(tr, session):
     return None
 
 
-def of_row(tr, session, kind, oid, record=""):
-    """A row of the list as an attack of this moment: its damage thrown without an attack."""
+def of_row(tr, session, kind, oid, record="", way="", whole=False, targets=1):
+    """A row of the list as an attack of this moment: its damage thrown without an attack. whole (package 87B) = every strike
+    of the press, for the attack and the damage at once; else one strike (of a pair: both weapons)."""
     ch = session.character
     with rd.using(ch):
         if kind == "attack":
-            return _of_attack(tr, session, None, ch, oid)
-        found = _of_maneuver(tr, session, None, ch, oid, record, 1)
-        return found if found is None else replace(found, hits=found.hits[:1])
+            return _of_attack(tr, session, None, ch, oid, way)
+        found = _of_maneuver(tr, session, None, ch, oid, record, targets)
+        if found is None or whole:
+            return found
+        row = next(r for r in ar.rows(session, ch) if r["kind"] == "maneuver" and r["id"] == oid)
+        one = found.hits[:1]
+        return replace(found, hits=one + (found.hits[1:][:1] if row["seconds"][index_of(row, record)] is not None else ()))
 
 
 # ------------------------------------------------------------------ the ticks
@@ -228,6 +234,11 @@ def state(session, moment):
     if moment is None or kept.get("lid") != moment.lid or moment.lid is None:
         return {"lid": None if moment is None else moment.lid, "crit": False, "missed": ()}
     return kept
+
+
+def thrown(tr, session):
+    """The damage of the attack just made was thrown with it (package 87B)."""
+    tick(session, last(tr, session), thrown=True)
 
 
 def tick(session, moment, **what):
@@ -244,7 +255,9 @@ def _effect_words(tr, s):
         out.append(tr("strike.word.max"))
     if d.get("double"):
         out.append(tr("strike.word.double"))
-    if stk.adds(s):
+    if stk.number(s, "hit"):
+        out.append(tr("strike.word.hit", n="%+d" % stk.number(s, "hit")))
+    if stk.adds(s) and add_text(s) != "0":
         out.append("+" + add_text(s))
     for key in ("action_back", "morale"):
         if stk.number(s, key):
@@ -258,6 +271,17 @@ def _effect_words(tr, s):
 
 def _pool_name(tr, ref):
     return tr("special.pool." + ref) if ref in stk.COSTS + ("hp",) else ref
+
+
+def hit_of(session, sid):
+    """What a switch adds to the attack beside the damage (package 87B)."""
+    s = next((x for x in session.character.statuses if x.sid == sid), None)
+    return stk.number(s, "hit") if s is not None and not ef.is_effective(s) else 0
+
+
+def lit(ch, sids):
+    """The character with these switches on: the attack thrown with a boost that changes it too."""
+    return replace(ch, statuses=tuple(replace(s, active=True) if s.sid in sids else s for s in ch.statuses)) if sids else ch
 
 
 def add_text(s):
@@ -340,6 +364,7 @@ def button_text(tr, session, moment, extra=()):
 def damage(tr, session, moment, extra=(), crit=None, instead=False, only=None):
     """(the text, the ids of the switches in it) of the damage of this attack, "" = every strike is unticked."""
     now, fmt = state(session, moment), session.setting("roll_format")
+    instead = instead or bool(now.get("thrown"))       # package 87B: thrown with the attack already
     crit = now["crit"] if crit is None else crit
     out, sids = [], []
     for n, hit in enumerate(moment.hits):
@@ -365,8 +390,8 @@ def together_mods(session, moment):
 
 def boosts(tr, session, moment):
     """The add-ons that work with this attack: ((sid, "+1d8", hover), ...), the third circle of the wheel."""
-    ch = session.character
-    return tuple((x["sid"], "+" + add_text(next(s for s in ch.statuses if s.sid == x["sid"])), x["name"] + "\n" + x["tip"])
+    texts = {s.sid: add_text(s) for s in session.character.statuses if s.strike}
+    return tuple((x["sid"], "+" + texts[x["sid"]] if texts[x["sid"]] != "0" else "", x["name"] + "\n" + x["tip"])
                  for x in ticks(tr, session, moment) if x["adds"] and not x["why"])
 
 
@@ -383,6 +408,11 @@ def shown(tr, session):
     together only for a character that has such switches."""
     moment = last(tr, session)
     return moment if moment is not None and (apart(session) or ticks(tr, session, moment)) else None
+
+
+def double(moment):
+    """Was this attack one with two weapons (package 87B)?"""
+    return moment.kind == "attack" and len(moment.hits) > 1
 
 
 def is_row(moment, kind, oid, record=""):

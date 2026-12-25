@@ -427,6 +427,21 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
   weapon). A weapon takes 1 or 2 hand slots. When on, both attacks get the table penalties (feat? light/finesse off
   hand?). The second attack of a double weapon uses the lower damage row. The view marks which attack is the main
   hand and which the off hand.
+- WHO IS FIRST [OWNER 2026-12-24, package 87B, stands above the table]: "with which weapon you begin, that one is thrown first";
+  "the full Strength gets the weapon you attacked with first, less damage the second one"; "if one is light and the other not,
+  it is counted as is best for the player". So: the weapon the attack is begun with = the FIRST (penalty of the primary hand,
+  the whole Str), the other = the SECOND (penalty of the off hand, half of Str rounded down: +3 -> +1). The relief for a light
+  weapon is given when AT LEAST ONE of the two is light, in whichever hand it is. Either weapon can begin. One press = both
+  attacks, one action, one step of the iteration; the damages first weapon first, each also alone.
+- A DOUBLE WEAPON [OWNER, owner_docs/combat_inventory.txt: "attacks of the left hand deal the full Strength modifier, not the
+  half"]: in the double attack both ends do the full Str (x1, not x1.5); the second end is light and uses the lower row. A
+  normal attack with it in two hands stays x1.5. A shield or two separate weapons are no double weapon.
+- PAIRED WEAPONS AS A TECHNIQUE [OWNER 2026-12-24, 87B]: fields of Special: `pair_kinds` (both weapons of one of these kinds;
+  "unarmed" = both bare hands; "any" = two of one kind), `pair_less` (the penalties of the table N less), `pair_free` (0 / 0),
+  `pair_full_str` (the second one the whole Str). Both weapons must reach the level; no feat is needed, with the feat the better
+  table is the base; never above 0. Where it works the cell "Double" of the wheel steps aside for it.
+- Tests: Str 18: sword + axe begun with either -6 / -10 (feat -4 / -4); sword + dagger, dagger + sword begun with either
+  -4 / -8 (feat -2 / -2), damage +4 and +2; staff -4 / -8, +4 and +4; two short swords, less 2: -2 / -6, with the feat 0 / 0.
 - Attack records [OWNER, package 12 B; replaces the package 9 record kinds]: every attack record of an item is a
   main attack record (its own group, grip and stat). The item-bound "maneuver" records of packages 9-11 are removed;
   old files drop them on load (D1). With several records of one item, the record whose group changes the item's HP
@@ -492,6 +507,7 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
 
 #### Unarmed [OWNER]
 - Unarmed combat is always available: the attack list always has the unarmed attack next to the weapons in hand.
+- [OWNER, package 87A2] Its damage always has a die: a sheet without the card takes the dice of the catalog card (1d2 small, 1d3 medium).
 
 #### Natural attacks [OWNER, package 76 D]
 - Claws, a bite, a tail, horns ... are NOT a doll slot. They are attack rows like the unarmed attack, given by a source: an ability
@@ -702,12 +718,21 @@ same tick. A free attack by a maneuver is not built.
   button «+1 движение» (no actions). A teleport is no movement; the tick in the form of a spell stays for the player.
 - Tests: ui/test_p87m2.
 
-#### The wheel of the attacks [OWNER 2026-12-24, package 87A M6b]
-- From the inside: the middle (the last attack again), the kinds (ordinary, aimed, aggressive, the techniques, marked ones
-  first), the armed weapons of the lit kind with two circles «+5» and «Урон», behind them the add-ons («+1d8»). No crit, no x2,
-  no maximum there. A circle throws only its one thing; beside the circles, or the key let go there = the attack.
-- While the key is held a click does not close the wheel, and after a click letting the key go does nothing more. The middle:
-  only a click on its circles; letting go there does nothing.
+#### The wheel of the attacks [OWNER 2026-12-24, package 87B; replaces the shape of 87A]
+- From the inside: the MIDDLE = the last attack again (before the first: the ordinary one); the ring = every attack of ONE thing
+  (ordinary, double, aimed, aggressive, the techniques: marked ones first, what cannot be paid last and grey with the reason).
+  The middle and every cell have three parts: the big one = attack and damage at once, "+5" = only the attack, "Damage" = only
+  the damage. What does not exist (no roll, no damage) leaves its place to the other part.
+- Behind the cell under the mouse ONE ring, only for a boost and only what it changes: of the damage alone one part ("+1d8"), of
+  both three ("+9" / both / "Damage"). A boost that is switched on already is in every throw and has no part. What a boost costs
+  is paid by the press that throws the damage. Status.strike `hit` = a number to the attack.
+- The mouse wheel or the right button = the next thing in use NOW: right hand, left hand, natural attacks, the fist. Free. What
+  is not in the hands is not here. The middle button = the star, out of the wheel, the copy, the free attack.
+- One look everywhere: the picture of the weapon left (accent colour), beside it the picture of the technique (`Maneuver.icon`,
+  or the player's own file, else its weapon), under them the name. 8 attacks a page, more by the last cell.
+- While the key is held a click does not close the wheel, and after a click letting the key go does nothing more. Letting go
+  over a part = its throw, over the middle or over nothing = nothing.
+- A spell with a roll to hit in the wheels of spells: the same three parts.
 
 #### Dice: who rolls [OWNER, package 42, decision 1]
 - The program never rolls dice, with ONE exception: damage from statuses (e.g. bleeding d4) may be rolled by the
@@ -3784,14 +3809,17 @@ The window «Создание персонажа»: trying races, classes and pu
 - The preview is the real program with a copy of the character: what is done there is not kept.
 - A closed window keeps the draft; drafts can be continued, copied, deleted and compared. A draft is not a character.
 
-#### From the GM [OWNER 2026-12-24, package 87A2 B]
-- The switch «Бесплатно, решение ГМ» stands on the steps race, class, training and things; off at the start. What is taken
-  while it is on costs nothing, has the mark «от ГМ» and can be taken back alone.
-- A gift is the base: it is applied before what is bought in the same part, and the price of what is bought stays as if the
-  gift were not a purchase. The level of a weapon group may be given at once; the level again replaces the given one.
-- While it is on, the limits of a choice (how many talents, "choose one") are not counted. Gifts of the training stay when the
-  race or the class changes. After the creation the GM gives with the editor of the program.
-- Tests: core/test_p87b_gm, ui/test_p87b_ui.
+#### Gifts of the GM [OWNER 2026-12-25, package 87B point 14 and its correction]
+- Only the window «Создание персонажа» has gifts. Beside every button with a price stands a button with a gift box: one
+  press = the same thing for nothing, also without training left. A condition that is not met is only said.
+- The next step costs what it costs from the new state; a gift gives no discount. What is bought stands on the gift.
+- Training and money may be given by a number («за что» may be empty); given training burns with the rest if not spent.
+- «Подарки: N» lists them, «Убрать» takes back exactly this gift; the draft is built again, bought things stay bought.
+  A gift survives a change of the race or the class when the thing itself can stay.
+- A ready character has no gifts at all: a note «От ГМ» names them. It is changed for nothing, up and down, by «Режим
+  редактора»: scores, HP, grades, skills, languages, seeds, courses, professionalism, spells with their upgrades, trainings,
+  levels of the weapon groups (the list «Уровень»), things, training, money and experience (minus takes away).
+- Tests: core/test_p87b_gm, core/test_p87b_editor, ui/test_p87b_ui.
 
 ## File: summons.md
 

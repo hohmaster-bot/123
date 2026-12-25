@@ -71,22 +71,29 @@ def _give(ch, s, info):
     return ch
 
 
-@command
-def throw_damage(ch, name="", sids=(), ends=""):
-    """name = the attack in words (the journal line); sids = the switches in this damage; ends = the status whose charge
-    this damage uses up (package 87A2)."""
+def take(ch, sids, info):
+    """The switches of a thrown damage: paid, counted, what they give; also inside the attack itself when both are thrown at
+    once (package 87B)."""
     chosen = []
     for sid in sids:
         s = next((x for x in stk.switches(ch) if x.sid == sid), None)
         if s is None:
             raise CommandError("no switch of the damage %r" % (sid,), "no_status_id", values=(sid,))
         chosen.append(s)
-    info = {}
     if chosen:
         info["with"] = ", ".join(s.name for s in chosen)
     new = _after(_pay(ch, chosen, info), chosen)
     for s in chosen:
         new = _give(new, s, info)
+    return new
+
+
+@command
+def throw_damage(ch, name="", sids=(), ends=""):
+    """name = the attack in words (the journal line); sids = the switches in this damage; ends = the status whose charge
+    this damage uses up (package 87A2)."""
+    info = {}
+    new = take(ch, sids, info)
     if ends:
         info["ended"] = ", ".join(s.name for s in actives.running(new, ends))
         new = press_cmds.off(new, ends)

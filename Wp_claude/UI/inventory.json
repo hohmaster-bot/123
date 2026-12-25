@@ -1801,6 +1801,18 @@
    "note": "Полная форма записи"
   },
   {
+   "id": "form/trainings",
+   "area": "form",
+   "label": "trainings",
+   "kind": "form",
+   "owner": "FormDialog",
+   "file": "wp/app/data/forms.json",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "",
+   "note": "Полная форма записи"
+  },
+  {
    "id": "lite:window/AttackList.widgets.*.button",
    "area": "lite:window",
    "label": "Палка N",
@@ -8809,6 +8821,18 @@
    "note": ""
   },
   {
+   "id": "tab:training/TrainingPage.buttons.edit_record",
+   "area": "tab:training",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "TrainingPage",
+   "file": "wp/ui/tab_training.py",
+   "frequency": "editor",
+   "target": "editor",
+   "duplicate": "edit_record",
+   "note": "На своей вкладке"
+  },
+  {
    "id": "tab:training/TrainingPage.buttons.qualify",
    "area": "tab:training",
    "label": "Купить квалификацию предмета",
@@ -15025,6 +15049,54 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:PointsDialog/PointsDialog.button[*]",
+   "area": "window:PointsDialog",
+   "label": "OK",
+   "kind": "button",
+   "owner": "PointsDialog",
+   "file": "wp/ui/creation_gift.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:PointsDialog/PointsDialog.button[Отмена]",
+   "area": "window:PointsDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "PointsDialog",
+   "file": "wp/ui/creation_gift.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:PointsDialog/PointsDialog.note",
+   "area": "window:PointsDialog",
+   "label": "За что (можно не писать)",
+   "kind": "text",
+   "owner": "PointsDialog",
+   "file": "wp/ui/creation_gift.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:PointsDialog/PointsDialog.number",
+   "area": "window:PointsDialog",
+   "label": "Сколько",
+   "kind": "number",
+   "owner": "PointsDialog",
+   "file": "wp/ui/creation_gift.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:PurchaseDialog:purchase:attention_to_base_points/PurchaseDialog.cancel_button",
    "area": "window:PurchaseDialog:purchase:attention_to_base_points",
    "label": "Отмена",
@@ -17552,7 +17624,7 @@
    "id": "add_entry",
    "files": [
     "wp/ui/selftest.py",
-    "wp/app/forms.py"
+    "wp/app/sheet_form.py"
    ],
    "frequency": "editor",
    "target": "editor",
@@ -17598,9 +17670,9 @@
   {
    "id": "add_note",
    "files": [
-    "wp/ui/creation_finish.py",
     "wp/ui/tab_narrative.py",
-    "wp/app/creation.py"
+    "wp/app/creation.py",
+    "wp/app/creation_gifts.py"
    ],
    "frequency": "rare",
    "target": "more",
@@ -17741,6 +17813,7 @@
    "files": [
     "wp/ui/selftest.py",
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -17753,6 +17826,7 @@
    "id": "buy_armor_grade",
    "files": [
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
     "wp/app/grade_words.py",
     "wp/app/data/purchases.json"
@@ -17766,7 +17840,9 @@
    "files": [
     "wp/ui/action_rows.py",
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
+    "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
    "frequency": "rare",
@@ -17777,6 +17853,7 @@
    "id": "buy_base_slot",
    "files": [
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -17789,6 +17866,7 @@
    "id": "buy_combat_basics",
    "files": [
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -17801,6 +17879,7 @@
    "id": "buy_hp",
    "files": [
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -17815,6 +17894,7 @@
     "wp/ui/tab_gear.py",
     "wp/ui/tab_training.py",
     "wp/app/actions.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/gear_data.py"
@@ -17851,6 +17931,7 @@
    "id": "buy_professionalism",
    "files": [
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -17862,6 +17943,7 @@
    "id": "buy_reaction",
    "files": [
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
@@ -17886,6 +17968,7 @@
    "id": "buy_shield_grade",
    "files": [
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
     "wp/app/grade_words.py",
     "wp/app/data/purchases.json"
@@ -17899,6 +17982,7 @@
    "files": [
     "wp/ui/tab_pages2.py",
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -17911,6 +17995,7 @@
    "files": [
     "wp/ui/tab_spells.py",
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -17921,7 +18006,8 @@
   {
    "id": "buy_training",
    "files": [
-    "wp/ui/tab_training.py"
+    "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py"
    ],
    "frequency": "rare",
    "target": "more",
@@ -17931,7 +18017,7 @@
    "id": "buy_weapon_grade",
    "files": [
     "wp/ui/tab_training.py",
-    "wp/app/creation_gm.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/mastery_data.py",
@@ -17958,10 +18044,9 @@
    "id": "catalog_add",
    "files": [
     "wp/ui/creation_pick.py",
-    "wp/ui/creation_things.py",
     "wp/ui/share_ui.py",
     "wp/app/creation.py",
-    "wp/app/creation_gm.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/creation_session.py",
@@ -17978,7 +18063,7 @@
     "wp/ui/creation_pick.py",
     "wp/ui/creation_things.py",
     "wp/app/creation.py",
-    "wp/app/creation_gm.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py",
     "wp/app/creation_session.py"
@@ -18138,7 +18223,7 @@
    "files": [
     "wp/ui/tab_abilities.py",
     "wp/app/creation.py",
-    "wp/app/forms.py",
+    "wp/app/sheet_form.py",
     "wp/ui/data/demo.json"
    ],
    "frequency": "editor",
@@ -18175,7 +18260,8 @@
     "wp/ui/status_window.py",
     "wp/ui/tab_catalogs.py",
     "wp/ui/tab_narrative.py",
-    "wp/app/forms.py"
+    "wp/app/forms.py",
+    "wp/app/sheet_form.py"
    ],
    "frequency": "editor",
    "target": "editor",
@@ -18233,7 +18319,8 @@
    "files": [
     "wp/ui/tab_pages.py",
     "wp/app/creation.py",
-    "wp/app/forms.py"
+    "wp/app/creation_gifts.py",
+    "wp/app/sheet_form.py"
    ],
    "frequency": "editor",
    "target": "editor",
@@ -18301,7 +18388,6 @@
    "id": "equip_hands",
    "files": [
     "wp/ui/run_action.py",
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/creation_things.py"
    ],
@@ -18313,7 +18399,6 @@
    "id": "equip_item",
    "files": [
     "wp/ui/run_action.py",
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/creation_things.py"
    ],
@@ -18447,6 +18532,7 @@
    "id": "make_language_native",
    "files": [
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -18498,7 +18584,6 @@
   {
    "id": "move_hand_item",
    "files": [
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py"
    ],
    "frequency": "combat",
@@ -18509,7 +18594,6 @@
    "id": "move_item",
    "files": [
     "wp/ui/tab_gear.py",
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/creation_things.py"
    ],
@@ -18531,7 +18615,7 @@
    "id": "pack_add",
    "files": [
     "wp/app/creation.py",
-    "wp/app/creation_gm.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
     "wp/app/creation_view.py"
    ],
@@ -18543,7 +18627,7 @@
    "id": "pack_buy",
    "files": [
     "wp/app/creation.py",
-    "wp/app/creation_gm.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_offers.py",
     "wp/app/creation_rows.py"
    ],
@@ -18573,6 +18657,7 @@
    "id": "promote_skill",
    "files": [
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -18628,7 +18713,7 @@
    "id": "remove_entry",
    "files": [
     "wp/ui/tab_narrative.py",
-    "wp/app/forms.py"
+    "wp/app/sheet_form.py"
    ],
    "frequency": "editor",
    "target": "editor",
@@ -18911,7 +18996,6 @@
     "wp/ui/creation_pick.py",
     "wp/ui/dialogs.py",
     "wp/app/creation.py",
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py"
    ],
    "frequency": "setup",
@@ -19085,7 +19169,6 @@
    "files": [
     "wp/ui/item_dialogs.py",
     "wp/app/creation.py",
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py"
    ],
    "frequency": "rare",
@@ -19106,7 +19189,6 @@
    "files": [
     "wp/ui/creation_pick.py",
     "wp/ui/tab_pages2.py",
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py"
    ],
    "frequency": "setup",
@@ -19168,7 +19250,6 @@
    "files": [
     "wp/ui/creation_things.py",
     "wp/ui/item_dialogs.py",
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/org_data.py"
    ],
@@ -19207,7 +19288,8 @@
    "files": [
     "wp/ui/mastery_panel.py",
     "wp/ui/records_dialog.py",
-    "wp/app/creation_gm.py"
+    "wp/app/creation_gifts.py",
+    "wp/app/creation_rows.py"
    ],
    "frequency": "editor",
    "target": "editor",
@@ -19217,7 +19299,6 @@
    "id": "set_mastery_pick",
    "files": [
     "wp/ui/mastery_panel.py",
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py"
    ],
    "frequency": "rare",
@@ -19229,7 +19310,7 @@
    "files": [
     "wp/ui/item_dialogs.py",
     "wp/app/creation.py",
-    "wp/app/creation_gm.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_session.py"
    ],
    "frequency": "rare",
@@ -19437,7 +19518,6 @@
   {
    "id": "set_weapon_continues",
    "files": [
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/forms.py"
    ],
@@ -19448,7 +19528,6 @@
   {
    "id": "set_weapon_use",
    "files": [
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/forms.py"
    ],
@@ -19601,6 +19680,7 @@
    "id": "sprout_seed",
    "files": [
     "wp/ui/tab_training.py",
+    "wp/app/creation_gifts.py",
     "wp/app/creation_rows.py",
     "wp/app/data/purchases.json"
    ],
@@ -19760,7 +19840,6 @@
    "id": "unequip_hands",
    "files": [
     "wp/ui/run_action.py",
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/creation_things.py"
    ],
@@ -19772,7 +19851,6 @@
    "id": "unequip_item",
    "files": [
     "wp/ui/run_action.py",
-    "wp/app/creation_gm.py",
     "wp/app/creation_session.py",
     "wp/app/creation_things.py"
    ],
@@ -19889,6 +19967,7 @@
   "window:PagesDialog",
   "window:PasteDialog",
   "window:PatternDialog",
+  "window:PointsDialog",
   "window:PurchaseDialog:purchase:attention_to_base_points",
   "window:PurchaseDialog:purchase:attention_to_training",
   "window:PurchaseDialog:purchase:buy_maneuver",

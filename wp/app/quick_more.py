@@ -112,7 +112,8 @@ def _maneuver(session, tr, cell):
     if r is None:
         return None
     why = "" if r["available"] else sr.reason_text(tr, r).replace(NL, "; ")
-    return qc.State(r["name"], "", bool(why), why=why, text=NL.join(maneuver_lines(tr, r)))
+    return qc.State(r["name"], "", bool(why), why=why, text=NL.join(maneuver_lines(tr, r)),
+                    mark=ic.of_maneuver(session, r))
 
 
 def _stance(session, tr, cell):

@@ -16,11 +16,11 @@ NEWLINE = "\n"
 
 # ------------------------------------------------------------------ spells
 def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=None, how=None, name="",
-         actions=None):
+         actions=None, both=False):
     """(the offer, the result) of a cast through the core (one command: journal, undo); the result shows the core numbers
     and the warnings. Package 54: metamagic = a metamagic feat (the raised circle and cost); not enough mana = refused.
     Package 75 (owner): the buffs of the spell start in the same command; a spell that can go to somebody else asks
-    "On myself?" (no = only the cost). rows / how: the statuses and their end chosen already ("+ Status": no question)."""
+    "On myself?" (no = only the cost). rows / how: the statuses and their end chosen already ("+ Status": no question); both = the roll to hit and the damage in one text."""
     o = ui_data.cast_offer(session, spid=spid, circle=circle, metamagic=metamagic, metamagic_up=up)
     params = {"spid": spid} if spid else {"circle": int(circle)}
     if metamagic:
@@ -40,7 +40,7 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
         params["ticks"] = ticks
     moment = st.spell(tr, session.character, spid, ticks, metamagic) if spid else None
     throws = moment is not None and bool(moment.hits[0].row["hit"])
-    r = throw_ui.press(win, run, "cast_spell", params, moment if throws else None)
+    r = throw_ui.press(win, run, "cast_spell", params, moment if throws else None, both)
     if r is not None and r.ok and ticks:
         session.cast_ticks = ()
         win is None or win.character_changed()

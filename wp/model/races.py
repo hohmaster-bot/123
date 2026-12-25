@@ -111,7 +111,7 @@ def _maneuver(rid, d, source=None):
     from wp.model.group_sources import _special
     return Maneuver(mid=str(d["id"]), name=str(d.get("name", d["id"])), description=str(d.get("text", "")),
                     to_hit=int(d.get("to_hit", 0)), actions=None if d.get("actions") is None else int(d["actions"]),
-                    special=_special(d.get("special")), source=source or source_of(rid))
+                    special=_special(d.get("special")), source=source or source_of(rid), icon=str(d.get("icon", "")))
 
 
 def _status(rid, d, source=None):

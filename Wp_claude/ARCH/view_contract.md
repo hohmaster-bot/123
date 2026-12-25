@@ -82,9 +82,9 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
-  - `throw_damage(name='', sids=(), ends='')` reasons: no_status_id
-  - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
-  - `use_maneuver(mid='', record='', targets=None)` reasons: out_of_range
+  - `throw_damage(name='', sids=(), ends='')`
+  - `use_attack(rid='', way='', label='', sids=())` reasons: attack_not_available, no_attack_record
+  - `use_maneuver(mid='', record='', targets=None, sids=())` reasons: out_of_range
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
 
 ## catalogs
@@ -188,9 +188,9 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_actions(n=1)` reasons: cannot_spend_negative_amount
   - `spend_reaction(n=1)`
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
-  - `throw_damage(name='', sids=(), ends='')` reasons: no_status_id
-  - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
-  - `use_maneuver(mid='', record='', targets=None)` reasons: out_of_range
+  - `throw_damage(name='', sids=(), ends='')`
+  - `use_attack(rid='', way='', label='', sids=())` reasons: attack_not_available, no_attack_record
+  - `use_maneuver(mid='', record='', targets=None, sids=())` reasons: out_of_range
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
 
 ## defense
@@ -333,6 +333,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `statuses`: str
   - `stories`: str
   - `templates`: str
+  - `trainings`: str
   - `weapons`: str
 - commands:
 
@@ -613,7 +614,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `summon_from_template(entry=None)` reasons: no_entry_given
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
-  - `throw_damage(name='', sids=(), ends='')` reasons: no_status_id
+  - `throw_damage(name='', sids=(), ends='')`
   - `tower_add(record=None, force=False)` reasons: no_record, tower_no_slots
   - `tower_knowledge(iid='', skills=())` reasons: tower_knowledge_count
   - `tower_pour(iid='', mana=0)` reasons: no_mana_pour
@@ -621,8 +622,8 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `tower_set(iid='', missing=0)`
   - `tower_switch(on=True, name='tower')`
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
-  - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
-  - `use_maneuver(mid='', record='', targets=None)` reasons: out_of_range
+  - `use_attack(rid='', way='', label='', sids=())` reasons: attack_not_available, no_attack_record
+  - `use_maneuver(mid='', record='', targets=None, sids=())` reasons: out_of_range
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
 
 ## maneuvers
@@ -736,10 +737,10 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_reroll(ref='')` reasons: no_reroll_left
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
-  - `throw_damage(name='', sids=(), ends='')` reasons: no_status_id
+  - `throw_damage(name='', sids=(), ends='')`
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
-  - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
-  - `use_maneuver(mid='', record='', targets=None)` reasons: out_of_range
+  - `use_attack(rid='', way='', label='', sids=())` reasons: attack_not_available, no_attack_record
+  - `use_maneuver(mid='', record='', targets=None, sids=())` reasons: out_of_range
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
 
 ## notebook
@@ -934,7 +935,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_reroll(ref='')` reasons: no_reroll_left
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
-  - `throw_damage(name='', sids=(), ends='')` reasons: no_status_id
+  - `throw_damage(name='', sids=(), ends='')`
   - `tower_add(record=None, force=False)` reasons: no_record, tower_no_slots
   - `tower_knowledge(iid='', skills=())` reasons: tower_knowledge_count
   - `tower_pour(iid='', mana=0)` reasons: no_mana_pour
@@ -942,8 +943,8 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `tower_set(iid='', missing=0)`
   - `tower_switch(on=True, name='tower')`
   - `transfer_pool_mana(pid='', amount=0)` reasons: not_enough_need_have, out_of_range, transfer_over_max
-  - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
-  - `use_maneuver(mid='', record='', targets=None)` reasons: out_of_range
+  - `use_attack(rid='', way='', label='', sids=())` reasons: attack_not_available, no_attack_record
+  - `use_maneuver(mid='', record='', targets=None, sids=())` reasons: out_of_range
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
 
 ## rest
@@ -1243,15 +1244,15 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
   - `summon_from_template(entry=None)` reasons: no_entry_given
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
-  - `throw_damage(name='', sids=(), ends='')` reasons: no_status_id
+  - `throw_damage(name='', sids=(), ends='')`
   - `tower_add(record=None, force=False)` reasons: no_record, tower_no_slots
   - `tower_knowledge(iid='', skills=())` reasons: tower_knowledge_count
   - `tower_pour(iid='', mana=0)` reasons: no_mana_pour
   - `tower_remove(iid='')`
   - `tower_set(iid='', missing=0)`
   - `tower_switch(on=True, name='tower')`
-  - `use_attack(rid='', way='', label='')` reasons: attack_not_available, no_attack_record
-  - `use_maneuver(mid='', record='', targets=None)` reasons: out_of_range
+  - `use_attack(rid='', way='', label='', sids=())` reasons: attack_not_available, no_attack_record
+  - `use_maneuver(mid='', record='', targets=None, sids=())` reasons: out_of_range
   - `use_standard(mid='', record='')` reasons: no_attack_record, no_maneuver
 
 ## training

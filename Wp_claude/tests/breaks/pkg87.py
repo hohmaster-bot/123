@@ -21,7 +21,7 @@ ENTRIES = [
     dict(id="p87-crit-doubles", file="wp/app/strikes.py", old="out.append(rt.damage(tr, row, mods_of(chosen),",
          new="out.append(rt.damage(tr, row, mods_of(chosen)._replace(double=crit or mods_of(chosen).double),", suites=A,
          rule="M6a: a crit multiplies no damage"),
-    dict(id="p87-miss-paid", file="wp/app/strikes.py", old='        if n in now["missed"]:\n            continue\n', new="", suites=A,
+    dict(id="p87-miss-paid", file="wp/app/strikes.py", old='        if n in now["missed"] if only is None else n != only:\n            continue\n', new="", suites=A,
          rule="M6a: the damage of a strike that missed is neither thrown nor paid"),
     dict(id="p87-damage-now", file="wp/app/strikes.py", old="line.command, line.params, line.before)",
          new="line.command, line.params, session.character)", suites=A,

@@ -133,6 +133,32 @@ def entry(session, kind, e):
     return SLOT_MARK + str(e.get("slot") or ("consumable" if e.get("consumable") else gd.THING))
 
 
+TECHNIQUES = ("aimed", "aggressive", "double")             # package 87B: drawn for the program (slot_icons.json)
+
+
+def technique(session, row):
+    """The picture of a technique (package 87B), "" = none of its own: the player's own one, else the chosen one."""
+    from wp.app import quick_cells as qc
+    path = qc.own_picture(session, {"kind": qc.MANEUVER, "id": row["id"]})
+    if path:
+        return OWN_MARK + path
+    return code_of(str(row.get("icon") or ""))
+
+
+def code_of(name):
+    """The code of a picture of the list of a technique; "" = no such picture."""
+    return (SLOT_MARK if name in TECHNIQUES else WEAPON_MARK) + name if name in TECHNIQUES + names() else ""
+
+
+def technique_names():
+    return TECHNIQUES + names()
+
+
+def of_maneuver(session, row):
+    """The picture beside a technique in the lists: its own, else of its first weapon."""
+    return technique(session, row) or (attack(session, row["rows"][0]) if row.get("rows") else WEAPON_MARK + COMMON)
+
+
 def attack(session, row):
     """The picture of an attack row (wp/app/attack_rows.py)."""
     ch = session.character

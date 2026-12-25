@@ -6,7 +6,9 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QFormLayout, QLineEdit, QMenu, QPlainTextEdit, QSpinBox,
                                QToolButton, QWidget)
 
+from wp.app import icons as ic
 from wp.app import special_form as sf
+from wp.ui import icons as ui_icons
 from wp.ui.create_boxes import EffectsBox, Section
 from wp.ui.flow_layout import FlowLayout
 
@@ -90,6 +92,12 @@ class SpecialFields:
         self.actions = _spin(actions if actions is not None else old if old > 0 else USUAL, USUAL,
                              special=tr("special.form.usual"))
         form.addRow(tr("special.form.actions"), self.actions)
+        self.icon = _combo(sf.icons(tr), data.get("icon", ""))             # package 87B: the picture beside its name
+        toks, side = ui_icons.tokens(None, win.session)
+        for n in range(1, self.icon.count()):
+            self.icon.setItemIcon(n, ui_icons.icon(ic.code_of(self.icon.itemData(n)), toks, side))
+        self.icon.setIconSize(ui_icons.size(side))
+        form.addRow(tr("special.form.icon"), self.icon)
         self.text = _text(data.get("description", ""))
         form.addRow(tr("special.form.text"), self.text)
         self.more = Section(tr("special.form.more"), False)
@@ -227,7 +235,7 @@ class SpecialFields:
         """Every signal of a change, for the live line."""
         out = [w.currentIndexChanged for w in (self.with_what, self.damage_mode, self.dtype, self.pool, self.roll,
                                                 self.crit, self.stance, self.give_pool, self.status, self.save,
-                                                self.status_scope)]
+                                                self.status_scope, self.icon)]
         out += [w.valueChanged for w in (self.balance, self.pool_amount, self.actions, self.to_hit, self.damage,
                                          self.die_steps, self.crit_n, self.strikes, self.penalized, self.extra_strikes,
                                          self.extra_to_hit, self.spirit, self.mana, self.reactions, self.give_amount,
@@ -326,7 +334,8 @@ class SpecialFields:
             "pair_kinds": self._pair_kinds(), "pair_less": self.pair_less.value(),
             "pair_free": self.pair_free.isChecked(), "pair_full_str": self.pair_full.isChecked()}
         actions = self.actions.value()
-        return {"with": self.with_what.currentData(), "special": special, "moves": self.moves.isChecked(), "to_hit": self.to_hit.value(),
+        return {"with": self.with_what.currentData(), "special": special, "moves": self.moves.isChecked(),
+                "icon": self.icon.currentData(), "to_hit": self.to_hit.value(),
                 "damage": self.damage.value(), "cost_balance": self.balance.value(),
                 "cost_spirit": self.spirit.value(), "cost_reactions": self.reactions.value(),
                 "actions": None if actions == USUAL else actions, "description": self.text.toPlainText().strip()}

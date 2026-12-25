@@ -138,7 +138,7 @@ def _spell(session, tr, cell):
                "%s, %s" % (tr("radial.spell_hit_text", n=bonus), tr("throw.hit." + row["hit"])), why)]
     if row["dice"] or row["damage"] or row["parts"]:
         text = st.button_text(tr, session, moment)
-        out.append(Way(tr("strike.wheel.hurt"), text, text, (HURT, sp.spid), tr("strike.damage", text=text)))
+        out.append(Way(tr("strike.wheel.hurt"), text, tr("strike.wheel.hurt"), (HURT, sp.spid), tr("strike.damage", text=text)))
     return tuple(out)
 
 

@@ -43,7 +43,7 @@ def _special(data):
         return None
     names = {f.name for f in fields(Special)}
     out = {k: v for k, v in dict(data).items() if k in names}
-    for k in ("only_kinds", "first_free_kinds"):
+    for k in ("only_kinds", "first_free_kinds", "pair_kinds"):
         if k in out:
             out[k] = tuple(out[k])
     return Special(**out)
@@ -93,6 +93,7 @@ def from_entry(entry):
                  required_tags=(UNARMED,) if d.get("unarmed") else (), counts_attack=d.get("counts_attack"),
                  actions=None if d.get("actions") is None else int(d["actions"]), special=_special(d.get("special")),
                  until_level=int(d.get("until_level", 0)), usage=_usage(d), moves=bool(d.get("moves", False)),
+                 icon=str(d.get("icon", "")),
                  **{n: int(d.get(n, 0)) for n in NUMBERS})
         for key, d in _ids(entry.get("granted_maneuvers"), "maneuver"))
     stances = tuple(

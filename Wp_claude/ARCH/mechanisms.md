@@ -736,7 +736,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
   first_free, targets, per_use_*, max_damage, if_*`. Settings roll_damage_way, roll_lucky_apart, radial_size; menu "repeat".
 - Commands: move, set_moves (move_cmds), throw_damage (strike_cmds: pays the ticked prices; one line of the log).
 - Code: model/movement.py, model/strike.py, app/strikes.py (Moment = the attack with the character of THAT moment, from the
-  combat log), app/roll_text.py (Mods, damage_formula, confirm), app/strike_wheel.py (kinds, repeat, geometry, Qt-free),
+  combat log), app/roll_text.py (Mods, damage_formula, confirm), app/strike_wheel.py (87B: arms, cells, pages, repeat, geometry, Qt-free),
   ui/strike_strip.py (the ticks), ui/strike_wheel.py + strike_paint.py. Other wheels: radial_window.py (repeat, size).
 - Rules: RULES/combat.md "Damage as a throw of its own", "Movement", "The wheel of the attacks".
 - Tests: model/test_p87m, app/test_p87d, test_p87w, ui/test_p87a, test_p87w; breaks/pkg87.py.

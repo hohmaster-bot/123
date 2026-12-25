@@ -328,6 +328,16 @@ def _picture(session, kind, oid):
     return None if path == images.PLACEHOLDER else path
 
 
+def own_picture_of(session, kind, oid):
+    """The own picture of a status, an ability, an item."""
+    return _picture(session, kind, oid)
+
+
+def own_picture(session, cell):
+    """The own picture of what a cell holds (package 87B: a technique shows it everywhere)."""
+    return _picture(session, CELL, picture_id(cell))
+
+
 def spell_picture(session, spid):
     """Package 84: the picture of a spell is set at the spell; one chosen in a cell before still shows."""
     return _picture(session, SPELL, spid) or _picture(session, CELL, "%s:%s" % (SPELL, spid))

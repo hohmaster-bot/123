@@ -446,7 +446,7 @@ class Sweep(object):
         button of the preview (the window inside it is the main window, read above) and the question about drafts."""
         from wp.app import creation_drafts as dr
         from wp.app import creation_view as cv
-        from wp.ui import creation_start
+        from wp.ui import creation_gift, creation_start
         self.reload()
         win = creation_start.open_draft(self.win, None)
         win.session.change(name="scan new", level=2)
@@ -472,6 +472,7 @@ class Sweep(object):
                   "label": clean(win.preview.back.text()), "owner": "Preview", "file": "wp/ui/creation_preview.py"})
         win.close_preview()
         win.keep()
+        self.read_window(creation_gift.ask_points(win, win.tr, "training", win.session.dispatch), DEPTH)
         self.read_window(creation_start.ask_dialog(self.win), DEPTH)
         win.close()
         for name, _draft, _when in dr.drafts(self.session):

@@ -47,7 +47,7 @@ def data_of(m):
     """A record of the character as the plain data of the form."""
     out = {k: getattr(m, k) for k in ("mid", "name", "description", "to_hit", "damage", "cost_actions", "actions",
                                       "cost_balance", "cost_spirit", "cost_reactions", "required_group",
-                                      "required_level", "moves")}
+                                      "required_level", "moves", "icon")}
     out["required_tags"] = tuple(m.required_tags)
     out["special"] = {f.name: getattr(m.special, f.name) for f in dataclasses.fields(m.special)} if m.special else {}
     out["with"] = spc.of(m).with_what
@@ -156,6 +156,12 @@ def row_choices(session, tr, gid, row):
     return got
 
 
+def icons(tr):
+    """((name, words), ...) of the pictures of a technique (package 87B); "" = as its weapon."""
+    from wp.app import icons as ic
+    return (("", tr("special.form.icon_none")),) + tuple((n, tr("choice.icon." + n)) for n in ic.technique_names())
+
+
 HIDDEN = ("die_set", "first_free_kinds")                   # package 85: parts of a special attack that the form has no field for
 
 
@@ -178,6 +184,8 @@ def row_of(row, name, level, values):
     out["special"] = lean(special)
     if not out["special"]:
         del out["special"]
+    if not out.get("icon"):
+        out.pop("icon", None)
     if not out.get("moves"):
         out.pop("moves", None)
     if out.get("actions") is None:

@@ -31,6 +31,11 @@ def pages(menu, i):
     return geo.pages(ways if menu.scroll else rw.fitted(ways, per), per)
 
 
+def halved(menu, i):
+    """A spell with a roll to hit (package 87B): its parts always stand behind it."""
+    return menu.circles[menu.page][i]["kind"] == qc.SPELL
+
+
 def page_line(menu, i):
     """["Page 1 of 2 ..."] while the sector has more than one page."""
     n = len(pages(menu, i))
@@ -99,12 +104,21 @@ def box_of(menu, i, span):
 
 
 def _cell(menu, p, i, k, span, way):
-    lit = k == menu.lit_way
+    lit = i == menu.lit_index and k == menu.lit_way
     p.setBrush(menu._color("accent" if lit else "surface", menu.alpha))
     p.setPen(QPen(menu._color("control_outline"), LINE, Qt.DashLine if way.dim else Qt.SolidLine))
     p.drawPath(_path(menu, span))
     ink = menu._color("accent_text" if lit else "muted" if way.dim else "text")
     quiet = menu._color("accent_text" if lit else "warning" if way.dim else "muted")
+    if halved(menu, i):
+        x, y = geo.cell_centre(menu.ring, span)
+        far = (menu.ring.outer + geo.reach(menu.ring)) / 2
+        wide = 2 * far * geo.math.sin(geo.math.radians(min(QUARTER, (span[1] - span[0]) / 2))) - 2 * LINE
+        font = _font(menu, "caption", True)
+        high = QFontMetrics(font).height()
+        text = QFontMetrics(font).elidedText(way.number, Qt.ElideRight, int(wide))
+        _lines(p, QRectF(menu.centre.x() + x - wide / 2, menu.centre.y() + y - high / 2, wide, high), [text], font, ink)
+        return
     box = box_of(menu, i, span)
     if arc(menu, i) == geo.ARC_NAME:
         font, small = _font(menu, "caption", True), _font(menu, "caption")
@@ -131,8 +145,12 @@ def paint(menu, p):
     p.setBrush(Qt.NoBrush)
     p.setPen(QPen(menu._color("control_outline"), 1))
     p.drawEllipse(menu._circle(geo.reach(menu.ring)))
+    for i in range(len(menu.ways_of)):
+        if halved(menu, i):
+            for k, (span, way) in enumerate(zip(menu.cells_of(i), menu.ways_of[i])):
+                _cell(menu, p, i, k, span, way)
     i = menu.lit_index
-    if i is None or not pages(menu, i):
+    if i is None or halved(menu, i) or not pages(menu, i):
         return
     found = pages(menu, i)
     for k, (span, way) in enumerate(zip(menu.cells_of(i), found[menu.ring_page.get(i, 0) % len(found)])):

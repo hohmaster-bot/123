@@ -30,11 +30,15 @@ The window «Создание персонажа»: trying races, classes and pu
 - The preview is the real program with a copy of the character: what is done there is not kept.
 - A closed window keeps the draft; drafts can be continued, copied, deleted and compared. A draft is not a character.
 
-## From the GM [OWNER 2026-12-24, package 87A2 B]
-- The switch «Бесплатно, решение ГМ» stands on the steps race, class, training and things; off at the start. What is taken
-  while it is on costs nothing, has the mark «от ГМ» and can be taken back alone.
-- A gift is the base: it is applied before what is bought in the same part, and the price of what is bought stays as if the
-  gift were not a purchase. The level of a weapon group may be given at once; the level again replaces the given one.
-- While it is on, the limits of a choice (how many talents, "choose one") are not counted. Gifts of the training stay when the
-  race or the class changes. After the creation the GM gives with the editor of the program.
-- Tests: core/test_p87b_gm, ui/test_p87b_ui.
+## Gifts of the GM [OWNER 2026-12-25, package 87B point 14 and its correction]
+- Only the window «Создание персонажа» has gifts. Beside every button with a price stands a button with a gift box: one
+  press = the same thing for nothing, also without training left. A condition that is not met is only said.
+- The next step costs what it costs from the new state; a gift gives no discount. What is bought stands on the gift.
+- Training and money may be given by a number («за что» may be empty); given training burns with the rest if not spent.
+- «Подарки: N» lists them, «Убрать» takes back exactly this gift; the draft is built again, bought things stay bought.
+  A gift survives a change of the race or the class when the thing itself can stay.
+- A ready character has no gifts at all: a note «От ГМ» names them. It is changed for nothing, up and down, by «Режим
+  редактора»: scores, HP, grades, skills, languages, seeds, courses, professionalism, spells with their upgrades, trainings,
+  levels of the weapon groups (the list «Уровень»), things, training, money and experience (minus takes away).
+- Tests: core/test_p87b_gm, core/test_p87b_editor, ui/test_p87b_ui.
+

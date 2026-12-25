@@ -320,6 +320,7 @@ class AttackList(QWidget):
         name = QPushButton(r["name"])
         name.setObjectName("small")
         name.clicked.connect(lambda _=False: press())
+        self._icon(name, ic.technique(self.block.session, r) or ic.attack(self.block.session, entry))
         name.setEnabled(not why)
         nums = QLabel(special_numbers(tr, r, i))
         cost = QLabel(cut(sr.price_text(tr, r)))     # package 84: short here, in full in the hover
@@ -346,6 +347,11 @@ class AttackList(QWidget):
             line.addWidget(w)
         line.addStretch(1)
         return out
+
+    def _icon(self, button, code):
+        toks, side = ui_icons.tokens(self.block.win, self.block.session)
+        button.setIcon(ui_icons.icon(code, toks, side))
+        button.setIconSize(ui_icons.size(side))
 
     def _star(self, tr, mid):
         on = qm.is_favorite(self.block.session, mid)      # package 79: the menu "Maneuvers" shows the marked ones
@@ -385,10 +391,7 @@ class AttackList(QWidget):
         b.clicked.connect(lambda _=False, rid=r["id"]: rc.press_attack(self.block.win, self.block.run, rid))
         b.setEnabled(r["available"])
         b.setToolTip(hit_tip(tr, r))
-        session = self.block.session                      # package 79b D: the picture of the weapon
-        toks, side = ui_icons.tokens(self.block.win, session)
-        b.setIcon(ui_icons.icon(ic.attack(session, r), toks, side))
-        b.setIconSize(ui_icons.size(side))
+        self._icon(b, ic.attack(self.block.session, r))   # package 79b D: the picture of the weapon
         dmg = self._second(tr, r) if r["kind"] == "off" else self._damage(tr, r, "attack", r["id"])
         if r.get("pair") and r["kind"] == "attack":        # package 87B: one press = both damages, each alone too
             first = r["id"]
@@ -430,7 +433,9 @@ class AttackList(QWidget):
         return out
 
     def _maneuver(self, tr, r, line):
-        name = QLabel(tr("attack.maneuver", name=r["name"]))
+        name, face = QLabel(tr("attack.maneuver", name=r["name"])), QLabel()       # package 87B: its picture
+        toks, side = ui_icons.tokens(self.block.win, self.block.session)
+        face.setPixmap(ui_icons.pixmap(ic.of_maneuver(self.block.session, r), toks, side))
         parts = []
         for (n, h, d, c), entry, need in zip(r["weapons"], r["rows"], r["needs"]):
             what = n or tr("attack.unarmed")
@@ -452,7 +457,7 @@ class AttackList(QWidget):
         win, mid = self.block.win, r["id"]
         copy = rc.button(win, lambda: rc.copy_maneuver(win, mid))
         copy.setEnabled(bool(r["rows"]))
-        for w in (name, copy, nums, cost):
+        for w in (face, name, copy, nums, cost):
             if w is not copy:
                 w.setToolTip(tip)
                 w.setEnabled(r["available"])

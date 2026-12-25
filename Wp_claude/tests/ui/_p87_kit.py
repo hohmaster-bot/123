@@ -75,23 +75,37 @@ class Key:
         self.holder.tick()
         kit.settle()
 
-    def kind(self, key):
-        """The mouse on this kind."""
+    def arm(self, name):
+        """The wheel turned to this thing, by the turns of the mouse wheel."""
+        for _n in range(len(self.m.arms)):
+            if self.m.arm.name.startswith(name):
+                return self.m.arm
+            self.m.next_arm()
+        raise KeyError(name)
+
+    def cell(self, key):
+        """The number of this attack on its page, the wheel turned to the page."""
+        for _n in range(len(self.m.pages)):
+            got = next((i for i, c in enumerate(self.m.cells) if c.key == key), None)
+            if got is not None:
+                return got
+            self.m.turn()
+        raise KeyError(key)
+
+    def place(self, key, name="", part=sw.BOTH, boost=None):
+        """(x, y) of a part of this attack with this thing; boost = the number of a boost: its ring, the cell lit first."""
         m = self.m
-        i = next(i for i, k in enumerate(m.kinds) if k.key == key)
-        self.go(*sw.polar((m.disc.mid + m.disc.kinds) / 2, i * m.disc.step))
-        return i
+        if name:
+            self.arm(name)
+        i, d = self.cell(key), self.m.disc
+        if boost is not None:
+            self.go(*sw.polar((d.inner + d.big) / 2, i * d.step))
+            k = sw.ring_parts(m.cells[i]).index((boost, part))
+            return sw.polar((d.ring + d.reach) / 2, sum(sw.ring_spans(d, i, m.cells[i])[k]) / 2)
+        if part == sw.BOTH:
+            return sw.polar((d.inner + d.big) / 2, i * d.step)
+        return sw.polar((d.big + d.halves) / 2, sum(sw.half_spans(d, i, m.cells[i])[part]) / 2)
 
-    def place(self, key, name, part=""):
-        """(x, y) of a weapon (its name line) or of one of its circles, the kind lit first."""
-        m, i = self.m, self.kind(key)
-        ws = m.kinds[i].weapons
-        k = next(k for k, w in enumerate(ws) if w.name.startswith(name))
-        span = sw.row(m.disc, i, len(ws))[k]
-        if part:
-            return sw.circles(m.disc, span, ws[k])[part]
-        x, y, wide, _high = sw.box(m.disc, span)
-        return x + wide / 2, y + sw.NAME_H * m.disc.scale / 2
-
-    def middle(self, part):
-        return sw.middle(self.m.disc, self.m.again[1])[part]
+    def middle(self, part=sw.BOTH):
+        r = self.m.disc.mid
+        return {sw.BOTH: (0, r * 0.4), sw.HIT: (-r * 0.35, -r * 0.6), sw.HURT: (r * 0.35, -r * 0.6)}[part]

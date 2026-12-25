@@ -79,22 +79,43 @@ def shown_again(win):
     win.character_changed()
 
 
-def copy_attack(win, run, rid, way="", alone=False):
-    """run(command, **params) = the run of the page the press came from; way (package 83 E): aimed / aggressive."""
+def _whole(win, moment, extra, both):
+    """Package 87B: the damage thrown by the press of the attack: (its text, the switches in it); without both nothing."""
+    if not both or moment is None:
+        return "", ()
+    return st.damage(win.tr, win.session, moment, extra)
+
+
+def _paid_apart(win, run, name, sids):
+    """Out of combat an attack is no command: what its damage costs is paid by the damage alone."""
+    if not sids or not st.pay(win.session, sids):
+        return True
+    return (run or _run(win))("throw_damage", name=name, sids=sids).ok
+
+
+def copy_attack(win, run, rid, way="", alone=False, both=False, extra=()):
+    """run(command, **params) = the run of the page the press came from; way (package 83 E): aimed / aggressive; both (87B)
+    = the damage at once; extra = the switches this press takes besides the ones that are on."""
     tr, session = win.tr, win.session
-    rows = st.rows_of(tr, session, rid, way=way)
+    alone = alone or both
+    rows = st.rows_of(tr, session, rid, st.lit(session.character, extra), way)
     if not rows:
         return None
     chosen, before = attack_parts(session, alone), session.character
+    hurt, sids = _whole(win, st.of_row(tr, session, "attack", rid, way=way), extra, both)
     if way == pd.AIMED:
         chosen = chosen if not chosen or "lucky" in chosen else chosen + ("lucky",)
     mods = st.together_mods(session, st.of_row(tr, session, "attack", rid))
     text = rt.attack(tr, rows, fmt(session), chosen, mods)       # the text BEFORE the count goes on
     if way == pd.AGGRESSIVE and text:
         text += rt.NL + "%s: %s" % (rt.clean(tr("way.aggressive")), rt.clean(tr("way.aggressive.text")))
+    text = rt.NL.join(x for x in (text, hurt) if x)
     what = ", ".join(short(r["name"], r["to_hit"]) for r in rows)
     result, combat = None, session.view("combat")["in_combat"]
-    params = dict({"rid": rid}, **({"way": way, "label": tr("way.aggressive")} if way else {}))
+    params = dict({"rid": rid}, **({"way": way, "label": tr("way.aggressive")} if way else {}),
+                  **({"sids": sids} if sids and combat else {}))
+    if not combat and not _paid_apart(win, run, rows[0]["name"], sids):
+        return None
     if not combat:
         made(session, st.ATTACK, params, before, False)
     if combat or not rows[0]["available"]:
@@ -102,6 +123,8 @@ def copy_attack(win, run, rid, way="", alone=False):
         if not result.ok:
             session.plain_attack = None if not combat else session.plain_attack
             return result
+    if both:
+        st.thrown(tr, session)
     if text:
         put(win, text, what)
     else:
@@ -144,12 +167,12 @@ def throw_damage(win, run, moment, extra=(), crit=None, only=None):
     return text
 
 
-def row_damage(win, run, kind, oid, record="", extra=(), only=None):
+def row_damage(win, run, kind, oid, record="", extra=(), only=None, way=None):
     """The damage button of a row: of the last attack when it is that row, else the damage of the row as it is now."""
     session = win.session
     moment = st.last(win.tr, session)
-    if not st.is_row(moment, kind, oid, record):
-        moment = st.of_row(win.tr, session, kind, oid, record)
+    if not st.is_row(moment, kind, oid, record) or way is not None and st.double(moment) != (way == pd.DOUBLE):
+        moment = st.of_row(win.tr, session, kind, oid, record, way or "")
     return throw_damage(win, run, moment, extra, only=only)
 
 
@@ -212,16 +235,17 @@ def copy_standard(win, mid, record="", run=None):
     return text
 
 
-def maneuver_of(session, mid):
-    return next((r for r in ar.rows(session) if r["kind"] == "maneuver" and r["id"] == mid), None)
+def maneuver_of(session, mid, ch=None):
+    return next((r for r in ar.rows(session, ch) if r["kind"] == "maneuver" and r["id"] == mid), None)
 
 
-def copy_maneuver(win, mid, cmb=False, run=None, record="", alone=False):
+def copy_maneuver(win, mid, cmb=False, run=None, record="", alone=False, both=False, extra=()):
     """A press of a special attack or a maneuver (packages 80, 83 C): the text of now, then the command pays the price
     and, in combat, spends the actions and moves the iteration. record = the attack of the weapon pressed. A press that
     is refused copies nothing; out of combat a free one only copies."""
     tr, session = win.tr, win.session
-    row = maneuver_of(session, mid)
+    alone = alone or both
+    row = maneuver_of(session, mid, st.lit(session.character, extra))
     if row is None:
         return None
     if not row["rows"]:
@@ -234,6 +258,7 @@ def copy_maneuver(win, mid, cmb=False, run=None, record="", alone=False):
             return None
         row = dict(row, targets=n)
     _name, to_hit, _damage, check = row["weapons"][i]     # the message names that weapon
+    to_hit, sids = row["rows"][i]["to_hit"], ()
     if cmb:
         text = rt.combat_maneuver(tr, row["name"], [(n or tr("attack.unarmed"), c) for n, _h, _d, c in row["weapons"]])
         total = check
@@ -241,15 +266,24 @@ def copy_maneuver(win, mid, cmb=False, run=None, record="", alone=False):
         named = st.maneuver_named(tr, dict(row, rows=[dict(r, with_lucky=alone or st.apart(session)) for r in row["rows"]]))
         mods = st.together_mods(session, st.of_row(tr, session, "maneuver", mid, row["records"][i]))
         text = rt.special(tr, named, i, fmt(session), attack_parts(session, alone), mods)
+        whole = st.of_row(tr, session, "maneuver", mid, row["records"][i], whole=True, targets=row["targets"])
+        hurt, sids = _whole(win, whole, extra, both)
+        text = rt.NL.join(x for x in (text, hurt) if x)
         total = check if row["roll"] == "cmb" else to_hit
     combat, before = session.view("combat")["in_combat"], session.character
     params = dict({"mid": mid, "record": row["records"][i]}, **({"targets": row["targets"]} if row["targets"] else {}))
+    if not combat and not _paid_apart(win, run, row["name"], sids):
+        return None
+    if combat and sids:
+        params["sids"] = sids
     if sr.pays(row) or row["targets"] or not row["available"] or combat and (row["counts"] or row["actions"] or row["moves"]):
         result = (run or _run(win))("use_maneuver", **params)
         if not result.ok:
             return None
     if not cmb:
-        made(session, st.MANEUVER, params, before, combat)
+        made(session, st.MANEUVER, {k: v for k, v in params.items() if k != "sids"}, before, combat)
+        if both and hurt:
+            st.thrown(tr, session)
     if text:
         put(win, text, short(row["name"], total) if row["roll"] != "none" else row["name"])
     else:

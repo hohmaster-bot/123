@@ -155,7 +155,7 @@ def give(ch, m, info):
 
 
 @command
-def use_maneuver(ch, mid="", record="", targets=None):
+def use_maneuver(ch, mid="", record="", targets=None, sids=()):
     """Press a special attack (or a maneuver of the list). record = the attack of the weapon it is made with; "" = the
     first that fits. targets (package 87A M7): the number asked for, remembered; one press, one price, one attack."""
     m = _find(ch, mid)
@@ -183,6 +183,9 @@ def use_maneuver(ch, mid="", record="", targets=None):
         new = counted.after_attack(new, gid)
     new = movement.pressed(movement.used(new, mid), m, info)       # package 87A: after its numbers, before what it gives
     new = give(new, m, info)
+    if sids:                           # package 87B: the damage thrown by the same press
+        from wp.commands import strike_cmds
+        new = strike_cmds.take(new, sids, info)
     if mv.FEAT_MISSING in view.reasons:
         info["warnings"] = tuple(info.get("warnings", ())) + (("special_feat", m.name),)
     return commit(new, "use_maneuver", "maneuver %s, iterative %d" % (m.name, pen), info)

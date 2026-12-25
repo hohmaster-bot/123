@@ -33,6 +33,15 @@ def typing():
     return isinstance(w, TYPING) or isinstance(w, QComboBox) and w.isEditable()
 
 
+def store_picture(win, cell, path):
+    """The own picture of what a cell holds: the image registry; a technique shows it in every list and wheel."""
+    r = win.session_settings("image_add", source=path, name=cell["name"] or cell["id"], kind="icon",
+                             user_folder=win.session.user_dir)
+    if r is None or not r.ok:
+        return r
+    return win.session_settings("image_set_for", target_kind=qc.CELL, target_id=qc.picture_id(cell), image_id=r.info["id"])
+
+
 class Edge(QWidget):
     """The edge of the panel in the editor mode: drag it to change the number of columns (right) or rows (bottom)."""
     moved, dropped = Signal(int), Signal()
@@ -230,12 +239,7 @@ class QuickPanel(QWidget):
         if cell["kind"] == qc.SPELL:            # package 84: it goes to the spell
             from wp.ui import spell_picture
             return spell_picture.store(win, cell["id"], cell["name"], path)
-        r = win.session_settings("image_add", source=path, name=cell["name"] or cell["id"], kind="icon",
-                                 user_folder=self.session.user_dir)
-        if r is None or not r.ok:
-            return r
-        return win.session_settings("image_set_for", target_kind=qc.CELL, target_id=qc.picture_id(cell),
-                                    image_id=r.info["id"])
+        return store_picture(win, cell, path)
 
     def open_menu(self, i, at=QPoint()):
         """The right button: {key: action}; an empty cell has only "choose"."""

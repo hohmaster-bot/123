@@ -1,93 +1,104 @@
-"""Package 87A M6b: the geometry of the wheel of the attacks without a window: 430 px across, every circle at least 30 px and
-inside its weapon, the middle holds its circles, nothing overlaps, for 1-4 weapons, 3-12 kinds and 70-150 %; what is under the
-mouse. Run: python Wp_claude/tests/app/test_p87w.py"""
-import math
+"""Package 87B B-1.8: the geometry of the wheel of the attacks without a window: 424 px across, every part inside its ring and
+apart from the others, 1-8 cells, 70-150 %; the pages; what is under the mouse in each part.
+Run: python Wp_claude/tests/app/test_p87w.py"""
 import os
 import sys
-from types import SimpleNamespace as NS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import Suite  # noqa: E402
 
-from wp.app import radial as geo  # noqa: E402
 from wp.app import strike_wheel as sw  # noqa: E402
 
 S = Suite("test_p87w")
 SCALES = (0.7, 1.0, 1.25, 1.5)
-AIR = 0.5
 
 
-def arm(boosts=1, hurts=True):
-    return NS(hurts=hurts, boosts=tuple(("b%d" % i, "+1d8", "") for i in range(boosts)))
+def cell(hit="+5", hurts=True, boosts=()):
+    return sw.Cell(("special", "x"), "Peak", hit, hurts, {}, tuple(boosts))
+
+
+ONLY = sw.Boost("scout", "Scout", "+1d8")
+MORE = sw.Boost("enemy", "Enemy", "+2", "+9")
 
 
 def every():
     for scale in SCALES:
-        for n in range(3, 13):
+        for n in range(1, 9):
             d = sw.Disc(scale, n)
             for i in range(n):
-                for count in range(1, 5):
-                    yield d, i, sw.row(d, i, count)
+                yield d, i
 
 
-@S.case("size", "at 100 % 430 px across, circles 32 px wide", (430, 32))
+def middle_of(span, far):
+    return sw.polar(far, sum(span) / 2)
+
+
+@S.case("size", "at 100 % 424 px across: 58, 62-128, 128-168, 172-212", (424, 58, 62, 128, 168, 172))
 def _():
-    d = sw.Disc(1.0, 12)
-    return 2 * d.reach, 2 * d.circle
+    d = sw.Disc(1.0, 8)
+    return 2 * d.reach, d.mid, d.inner, d.big, d.halves, d.ring
 
 
-@S.case("content", "the content of every weapon is inside its slice (all corners)", [])
+@S.case("parts", "the middle of every part of every cell is that part", [])
 def _():
     bad = []
-    for d, i, spans in every():
-        for span in spans:
-            x, y, w, h = sw.box(d, span)
-            for px, py in ((x, y), (x + w, y), (x, y + h), (x + w, y + h), (x + w / 2, y), (x + w / 2, y + h)):
-                off = (geo.angle(px, py) - span[0]) % 360
-                if not (d.kinds + AIR <= math.hypot(px, py) <= d.cells - AIR and AIR < off < sw.SPAN - AIR):
-                    bad.append((d.scale, d.count, i, round(px), round(py)))
+    for d, i in every():
+        found = tuple(cell(boosts=(ONLY, MORE)) for _n in range(d.count))
+        big = sw.at(*sw.polar((d.inner + d.big) / 2, i * d.step), d, found, None, None)
+        if tuple(big) != (sw.CELL, i, sw.BOTH, -1):
+            bad.append(("big", d.count, i))
+        for part, span in sw.half_spans(d, i, found[i]).items():
+            got = sw.at(*middle_of(span, (d.big + d.halves) / 2), d, found, None, None)
+            if tuple(got) != (sw.CELL, i, part, -1):
+                bad.append((part, d.count, i, tuple(got)))
+        for (k, part), span in zip(sw.ring_parts(found[i]), sw.ring_spans(d, i, found[i])):
+            got = sw.at(*middle_of(span, (d.ring + d.reach) / 2), d, found, i, None)
+            if tuple(got) != (sw.RING, i, part, k):
+                bad.append(("ring", part, d.count, i, tuple(got)))
     return bad[:3]
 
 
-@S.case("circles", "hit and hurt are inside the slice and apart; the add-on is behind it, inside the wheel", [])
+@S.case("ring", "only what a boost changes: the damage alone = one part; both = three; none = no ring; never more than a circle",
+        (((0, "hurt"),), ((0, "hit"), (0, "both"), (0, "hurt")), (), True))
 def _():
-    bad = []
-    for d, i, spans in every():
-        for span in spans:
-            got, r = sw.circles(d, span, arm()), d.circle
-            hit, hurt, boost = got[sw.HIT], got[sw.HURT], got[sw.BOOST + "b0"]
-            if math.dist(hit, hurt) < 2 * r or any(not d.kinds < math.hypot(*c) - r or math.hypot(*c) + r > d.cells + AIR for c in (hit, hurt)):
-                bad.append(("pair", d.scale, d.count, i))
-            if math.hypot(*boost) + r > d.reach + AIR or math.hypot(*boost) - r < d.cells - AIR:
-                bad.append(("boost", d.scale, d.count, i))
-    return bad[:3]
+    d = sw.Disc(1.0, 8)
+    many = cell(boosts=(MORE,) * 5)
+    whole = sum(b - a for a, b in sw.ring_spans(d, 0, many))
+    return sw.ring_parts(cell(boosts=(ONLY,))), sw.ring_parts(cell(boosts=(MORE,))), sw.ring_parts(cell()), whole <= 360.001
 
 
-@S.case("middle", "two or three circles inside the middle, apart", (True, True, [sw.HIT]))
+@S.case("one part", "without a damage or without a roll the part that is left is as wide as the cell",
+        ({"hit": (-22.5, 22.5)}, {"hurt": (-22.5, 22.5)}))
 def _():
-    out = []
-    for boosts in (0, 1):
-        d = sw.Disc(1.0, 6)
-        got = list(sw.middle(d, arm(boosts)).values())
-        out.append(all(math.hypot(*c) + d.circle <= d.mid + AIR for c in got)
-                   and all(math.dist(a, b) >= 2 * d.circle for k, a in enumerate(got) for b in got[k + 1:]))
-    return tuple(out) + (list(sw.middle(sw.Disc(1.0, 6), arm(0, False))),)
+    d = sw.Disc(1.0, 8)
+    return sw.half_spans(d, 0, cell(hurts=False)), sw.half_spans(d, 0, cell(hit=""))
 
 
-@S.case("under", "the mouse: middle, kind, weapon, circle; behind the kinds the kind stays held although its row is wider",
-        (("middle", "hit"), ("kind", 2, -1, ""), ("weapon", 2, 0, "hurt"), ("weapon", 2, 0, ""), ("", 2)))
+@S.case("middle", "the T: below both, above left the attack, above right the damage; one of them alone takes the whole top",
+        ("both", "hit", "hurt", "hurt", "both"))
 def _():
-    found = tuple(NS(weapons=(arm(),) * 3) for _n in range(12))
-    d = sw.Disc(1.0, 12)
-    spot = sw.at(*sw.middle(d, arm())[sw.HIT], d, found, None, arm())
-    kind = sw.at(*sw.polar(75, 60), d, found, None, None)
-    spans = sw.row(d, 2, 3)
-    c = sw.at(*sw.circles(d, spans[0], arm())[sw.HURT], d, found, 2, None)
-    x, y, w, _h = sw.box(d, spans[0])
-    beside = sw.at(x + w / 2, y + 6, d, found, 2, None)
-    away = sw.at(*sw.polar(140, 240), d, found, 2, None)
-    return (spot.zone, spot.part), tuple(kind), tuple(c), tuple(beside), (away.zone, away.kind)
+    d = sw.Disc(1.0, 8)
+    out = [sw.at(x, y, d, (cell(),), None, cell()).part for x, y in ((0, 25), (-20, -35), (20, -35))]
+    out.append(sw.at(-20, -35, d, (cell(),), None, cell(hit="")).part)
+    return tuple(out) + (sw.at(0, 0, d, (cell(),), None, cell()).part,)
+
+
+@S.case("held", "over the ring the cell stays held although its boosts are wider than it; beside them nothing is lit", (0, ""))
+def _():
+    d, found = sw.Disc(1.0, 8), tuple(cell(boosts=(MORE,)) for _n in range(8))
+    a, b = sw.ring_spans(d, 0, found[0])[-1]
+    return (sw.at(*sw.polar(190, b - 1), d, found, 0, None).cell, sw.at(*sw.polar(230, 0), d, found, 0, None).zone)
+
+
+@S.case("pages", "8 on a page without a turn; 9 = 7 + 'more 2', 2 + 'to the first'; every attack once",
+        ([8], [8, 3], ["2", "0"], True))
+def _():
+    many = tuple(sw.Cell(("special", str(n)), str(n)) for n in range(20))
+    nine = sw.pages(many[:9])
+    names = [c.name for p in sw.pages(many) for c in p if c.key[0] != sw.MORE]
+    return ([len(p) for p in sw.pages(many[:8])], [len(p) for p in nine], [p[-1].key[1] for p in nine],
+            names == [str(n) for n in range(20)])
 
 
 if __name__ == "__main__":
