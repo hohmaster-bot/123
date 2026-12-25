@@ -57,6 +57,13 @@ def attack_name(tr, r):
     return tr("attack.way", name=name, way=r["way"]) if r.get("way") else name
 
 
+def numbered(tr, rows):
+    """Package 90: ((id, name, ...), ...) of a list to choose from: two of one name get a number, "Dagger (1)", "Dagger (2)"."""
+    names = [r[1] for r in rows]
+    return tuple((r[0], tr("actives.same_name", name=r[1], n=names[:i + 1].count(r[1])) if names.count(r[1]) > 1 else r[1])
+                 + tuple(r[2:]) for i, r in enumerate(rows))
+
+
 def stances(session):
     return stance_view(session.character).stances if session.character is not None else ()
 
@@ -94,7 +101,7 @@ def rows(session, tr, kind):
         from wp.app import creature_cells
         return creature_cells.rows(session, tr)
     if kind == qc.ATTACK:
-        return [(r["id"], attack_name(tr, r), "") for r in attacks(session)]
+        return list(numbered(tr, [(r["id"], attack_name(tr, r), "") for r in attacks(session)]))
     if kind == qc.MANEUVER:
         return [(r["id"], r["name"], "") for r in maneuvers(session)]
     if kind == qc.STANDARD:            # package 83 E4: the maneuvers everybody has

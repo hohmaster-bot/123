@@ -142,9 +142,8 @@ def _totals(tr, before, after, rep, results):
                                   now=after.balance_current)))
     if rep.temp_hp_loss:
         out.append(("temp", tr("hit.total.temp", n=rep.temp_hp_loss)))
-    taken = sum(n for _name, n in rep.absorbed)
-    if taken:
-        out.append(("absorbed", tr("hit.total.absorbed", n=taken)))
+    if rep.taken:
+        out.append(("absorbed", tr("hit.total.absorbed", n=rep.taken)))
     if rep.overflow:
         out.append(("ot", tr("hit.total.ot", n=rep.overflow)))
     if rep.pain_added:
@@ -201,7 +200,8 @@ def hit_text(tr, rows, report):
     """One line for the message and the journal; report: the fields of a DamageReport as a dict."""
     rep = dict(report or {})
     out = tr("hit.done", rows=" + ".join(_row_words(tr, r) for r in rows if int(r[0])))
-    for key, name in (("hp_loss", "hp"), ("balance_loss", "balance"), ("overflow", "ot"), ("pain_added", "pain")):
+    for key, name in (("temp_hp_loss", "temp"), ("taken", "absorbed"), ("hp_loss", "hp"), ("balance_loss", "balance"),
+                      ("overflow", "ot"), ("pain_added", "pain")):
         n = int(rep.get(key, 0) or 0)
         if n:
             out += tr("hit.done." + name, n=n)

@@ -12853,18 +12853,6 @@
    "note": "Форма записи"
   },
   {
-   "id": "window:FormDialog:items/TableField.list[*]",
-   "area": "window:FormDialog:items",
-   "label": "- / колющий / рубящий",
-   "kind": "list",
-   "owner": "TableField",
-   "file": "wp/ui/form_table.py",
-   "frequency": "editor",
-   "target": "editor",
-   "duplicate": "",
-   "note": "Форма записи"
-  },
-  {
    "id": "window:FormDialog:items/TableField.remove_button",
    "area": "window:FormDialog:items",
    "label": "- строка",
@@ -15771,7 +15759,7 @@
   {
    "id": "window:PageWindow:rest/RestPage.table",
    "area": "window:PageWindow:rest",
-   "label": "Вариант, Цена ОБ",
+   "label": "Вариант, Цена, БП",
    "kind": "table",
    "owner": "RestPage",
    "file": "wp/ui/tab_pages.py",

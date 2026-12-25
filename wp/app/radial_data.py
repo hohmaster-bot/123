@@ -38,7 +38,7 @@ def items(session, tr, m, lite=True, tabs=()):
     if m["source"] == "pages":
         return tuple(_cell(qc.PAGE, p["id"], ld.page_name(tr, p)) for p in ld.pages(session))
     if m["source"] == "attacks":          # package 83 F1: what one is armed with; its ways are on the outer ring
-        return tuple(_cell(qc.ATTACK, r["id"], qm.attack_name(tr, r)) for r in rw.armed_attacks(session))
+        return tuple(_cell(qc.ATTACK, *r) for r in qm.numbered(tr, [(r["id"], qm.attack_name(tr, r)) for r in rw.armed_attacks(session)]))
     if m["source"] == "spells":
         return tuple(_cell(qc.SPELL, s.spid, s.name) for s in known_spells(session))
     if m["source"] == "stances":

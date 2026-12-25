@@ -4477,6 +4477,8 @@
  "hit.close": "Готово",
  "hit.done": "Получен урон: {rows}",
  "hit.done.hp": "; {~hp.nom} −{n}",
+ "hit.done.temp": "; временные {~hp.nom} −{n}",
+ "hit.done.absorbed": "; поглотил запас ({~mana.nom} и подобное) {n}",
  "hit.done.balance": "; {~balance.nom} −{n}",
  "hit.done.ot": "; {~ot.nom} +{n}",
  "hit.done.pain": "; {~pain.nom} +{n}",

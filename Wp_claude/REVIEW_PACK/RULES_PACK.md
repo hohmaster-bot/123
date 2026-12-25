@@ -3673,7 +3673,8 @@ weapon group or module is written in code: a race is catalog data (since package
     (data: full_ticks 2 + the status flag refresh_on_reuse). Tests: on -> 2 temp HP; one tick -> still on; two -> gone;
     a second use while active -> still 2 temp HP (not 4).
   - Hunt for incarnations (Ragmal): every use costs 4 mana and adds +1 fire or acid damage (cumulative) until the end
-    of combat. Test: mana 9 -> 5 -> 1, damage +1 then +2, 0 after the combat.
+    of combat. Test: mana 9 -> 5 -> 1, damage +1 then +2, 0 after the combat. One press pays and adds (package 90; it was
+    two buttons, and the button of the statuses was free).
   - Mordon type 5: -4 on the first five attacks of each combat = 5 charges of the history, one spent per attack,
     refilled at the combat start; the buy-out removes the -4. Type 2: no wound penalty = no pain penalty.
   - Lomit Adaptation: one level higher for the comfort exchange and Attention (level 2: 20 instead of 15, Attention 2).

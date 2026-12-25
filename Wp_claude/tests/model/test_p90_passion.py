@@ -16,6 +16,7 @@ from wp.app import throw_rows as tw  # noqa: E402
 from wp.catalog import store  # noqa: E402
 from wp.commands import dispatch  # noqa: E402
 from wp.model import class_view as cv  # noqa: E402
+from wp.model import derived_view as dv  # noqa: E402
 
 S = Suite("test_p90_passion")
 
@@ -69,7 +70,6 @@ def _():
     import json
     from types import SimpleNamespace
     from wp.app import status_list
-    from wp.model import derived_view as dv
     from wp.storage import entry_fill
     old = json.load(open(entry_fill.PATH, encoding="utf-8"))["changes"]["2026.12.25.5"]["hunt_for_incarnations"]
     ch = dispatch(row.hero("volshebnik"), "catalog_add", kind="race_abilities", entry=old, grants=()).state
@@ -81,6 +81,15 @@ def _():
         spent.append(dv.mana_pool(ch).current - dv.mana_pool(now).current)
         stacks.append(next(max(1, x.stacks) for x in now.statuses if x.sid == "hunt_for_incarnations" and x.active))
     return a.aid, spent, stacks, len(f.actives), len(f.triggers)
+
+
+@S.case("absorbed", "a hit of 9 with 6 mana that takes damage: the log says mana 6 and HP 3; nothing taken = no word", (True, True, False))
+def _():
+    ch = replace(base(), hp_current=20, balance_current=20, in_combat=False)
+    ch = dispatch(ch, "adjust_value", resource="mana", delta=6 - dv.mana_pool(ch).current).state
+    said = [jt.text(x.log[-1], "en", x) for x in (dispatch(c, "take_hit", rows=((9, "fire"),)).state
+                                                  for c in (replace(ch, absorbers=("mana",)), ch))]
+    return " 6;" in said[0], said[0].count("3") > 0, "absorbed" in said[1]
 
 
 if __name__ == "__main__":

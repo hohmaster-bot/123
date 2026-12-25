@@ -101,6 +101,7 @@ class DamageReport:
     balance_loss: int
     overflow: int          # -> trauma points
     pain_added: int
+    taken: int = 0         # the sum of `absorbed`: a number, so the journal keeps it (package 90)
 
 
 def ceil_div(a, b):
@@ -205,7 +206,7 @@ def land(vitals, typed, balance_extra=0):
         trauma=vitals.trauma + overflow,
     )
     report = DamageReport(after_reduction=total, temp_hp_loss=temp_loss,
-                          absorbed=absorbed, hp_loss=to_hp,
+                          absorbed=absorbed, taken=sum(n for _name, n in absorbed), hp_loss=to_hp,
                           balance_loss=balance_loss, overflow=overflow,
                           pain_added=pain_added)
     return vitals, report

@@ -6,7 +6,10 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 89B: the class Mekhanik (Godbound): options by points (`wp/app/options_view.py`, `wp/ui/options_dialog.py`,
+Last package: 90: the crash test and four heroes played from zero with the mouse, repairs only (data files are read once; closed windows
+are deleted; `tests/live/p90_*`, `fast_series.py`, `creation_sweep.py`; an entry that pays = `actives.spend`, never a free trigger beside it;
+two of one name in a list to choose from = `quick_more.numbered`). Report `Wp_claude/tests/PACKAGE90_REPORT.md`; open Q626-Q628.
+Before it 89B: the class Mekhanik (Godbound): options by points (`wp/app/options_view.py`, `wp/ui/options_dialog.py`,
 `wp/app/data/option_groups.json`), a mode shared with a creature, things in its hands (`wp/model/creature_gear.py`), cards that keep themselves /
 pay / name their most; the factory of the professionalism; entries `wp/catalog/data/class_abilities/mekhanik.json`. A message
 line goes with the next change of the hero (`cp.outdated`). RULES/classes.md "Mekhanik", RULES/summons.md. Report

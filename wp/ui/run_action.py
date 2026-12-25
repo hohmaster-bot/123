@@ -2,6 +2,7 @@
 panel (package 74). win = the main window; run(command, **params) = the caller's way to the Session, which also shows a
 refusal and the warnings (Page.run, Block.run)."""
 from wp.app import gear_data as gd
+from wp.app import quick_more as qm
 from wp.app import spell_self
 from wp.app import status_end as se
 from wp.app import strikes as st
@@ -119,8 +120,7 @@ def pick(win, a, choices):
     tr = win.tr
     named = [(key, words if a.choose != "list" else tr("damage_type." + key) + (": " + words if words else ""))
              for key, words in choices]
-    shown = tuple((key, tr("actives.same_name", name=words, n=[w for _k, w in named[:i + 1]].count(words))
-                   if [w for _k, w in named].count(words) > 1 else words) for i, (key, words) in enumerate(named))      # package 90
+    shown = qm.numbered(tr, named)
     if len(named) == 1:
         got = named[0][0]
     else:

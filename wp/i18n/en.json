@@ -4477,6 +4477,8 @@
  "hit.close": "Done",
  "hit.done": "Damage taken: {rows}",
  "hit.done.hp": "; {~hp.nom} −{n}",
+ "hit.done.temp": "; temporary {~hp.nom} −{n}",
+ "hit.done.absorbed": "; absorbed by a pool ({~mana.nom} and the like) {n}",
  "hit.done.balance": "; {~balance.nom} −{n}",
  "hit.done.ot": "; {~ot.nom} +{n}",
  "hit.done.pain": "; {~pain.nom} +{n}",

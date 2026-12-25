@@ -73,4 +73,6 @@ ENTRIES = [
          suites=PM, rule="the hunt for incarnations costs 4 mana"),
     dict(id="p90-hunt-again", file="wp/commands/press_cmds.py", old="st.active and ef.uses_stacks(st):", new="False:",
          suites=PM, rule="used again it adds one more"),
+    dict(id="p90-log-taken", file="wp/app/hit_data.py", old='("taken", "absorbed"), ', new="",
+         suites=PM, rule="the log says what the mana took of a hit"),
 ]

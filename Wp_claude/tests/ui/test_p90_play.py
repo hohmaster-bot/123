@@ -136,6 +136,13 @@ def _():
     return asked[0], got
 
 
+@S.case("lists of two of one name", "every list of attacks to choose from takes the numbers: the helper; the rest of a row stays",
+        (("a", "D (1)", 1), ("b", "D (2)", 2), ("c", "E", 3)))
+def _():
+    from wp.app import quick_more as qm
+    return qm.numbered(lambda k, **kw: "%s (%d)" % (kw["name"], kw["n"]), (("a", "D", 1), ("b", "D", 2), ("c", "E", 3)))
+
+
 @S.case("the menu grew", "the portraits of a companion make the menu higher: the board takes the new height, no scroll bars; the same with the line of words at the bottom",
         (True, False, False, True, False, False))
 def _():

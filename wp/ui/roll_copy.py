@@ -190,7 +190,7 @@ def free_choices(tr, session):
         if r["kind"] == "attack" and r["available"]:
             why = tr("attack.free_unqualified") if r["unqualified"] else ""
             out.append((r["id"], qm.attack_name(tr, r), not why, why))
-    return tuple(out)
+    return qm.numbered(tr, out)
 
 
 def free_attack(win, run, rid):
