@@ -143,7 +143,7 @@ class MasteryPanel(QWidget):
         head, side, fm = self.table.horizontalHeader(), self.table.verticalHeader(), self.table.fontMetrics()
         cells = [self.table.cellWidget(i, BONUSES) for i in range(len(self.rows))]
         wide = max([c.layout().sizeHint().width() for c in cells if c is not None] + [head.sectionSizeHint(BONUSES)])
-        wide += 1                                 # the line of the grid
+        wide += ROW_AIR + ROW_AIR                   # the air the style keeps in a cell (package 91) and the line of the grid
         left = self.width() - self.table.frameWidth() - self.table.frameWidth() - wide
         head.resizeSection(BONUSES, wide)
         head.resizeSection(0, left)

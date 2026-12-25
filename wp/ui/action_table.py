@@ -77,7 +77,7 @@ class ActionTable(QTableWidget):
     def _narrow_sizes(self):
         head, side = self.horizontalHeader(), self.verticalHeader()
         last, room = self.columnCount() - 1, self.viewport().width()
-        button = max([b.sizeHint().width() for b in self.buttons.values()], default=0) + AIR
+        button = max([b.sizeHint().width() for b in self.buttons.values()], default=0) + AIR + 1      # and the line of the grid (package 91)
         price = max([self.fontMetrics().horizontalAdvance(w) for i in range(self.rowCount())
                      if self.item(i, PRICE) is not None for w in self.item(i, PRICE).text().split()]
                     + [head.sectionSizeHint(PRICE)]) + AIR + AIR

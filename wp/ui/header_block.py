@@ -6,9 +6,9 @@ character sheet.
 Header = the frame; its two blocks of the layout profile are IdentityBlock (name, state, abilities) and ExperienceStrip.
 Header.plan(width, modes) picks the form of the abilities (six in a row -> 3 + 3 -> plain numbers, never 5 + 1) and the
 place of the state line: under the name, or the bottom strip when there is no room for it (never both). The name wraps,
-it is never cut. Reads only views; changes the character only through the Session (D25)."""
+it is never cut. Package 91: a window too narrow for one row gets two (the experience with its buttons under the name). Reads only views; changes the character only through the Session (D25)."""
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QProgressBar, QPushButton, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QBoxLayout, QFrame, QGridLayout, QHBoxLayout, QLabel, QProgressBar, QPushButton, QVBoxLayout, QWidget
 
 from wp.i18n import numbers as num
 from wp.ui import components as cp
@@ -320,6 +320,7 @@ class IdentityBlock(Block):
 
     # ------------------------------------------------------------ the widths
     def name_least(self, state, scale):
+        fresh(self.state)                      # package 91: the numbers of a combat are larger than the ones measured before
         line = self.state.sizeHint().width() if state == HEADER else 0
         return max(int(NAME_MIN * scale), line)
 
@@ -336,7 +337,7 @@ class Header(QFrame):
         self.setObjectName("strip")
         self.row = QHBoxLayout(self)
         self.identity = self.xp = None
-        self.state, self.mode, self.scale = HEADER, SIX, 1.0
+        self.state, self.mode, self.scale, self.stacked = HEADER, SIX, 1.0, False
 
     def add(self, block):
         if isinstance(block, IdentityBlock):
@@ -356,27 +357,48 @@ class Header(QFrame):
         if self.identity is not None:
             self.identity.ability.gap = gap
 
-    def _fixed(self):
-        """Everything but the name block and the abilities: margins, gaps, the portrait, the experience."""
-        m, gap = self.row.contentsMargins(), self.row.spacing()
-        out = m.left() + m.right()
-        if self.xp is not None:
-            fresh(self.xp)
-            shown = [b for b in (self.xp.add_button, self.xp.level_button, self.xp.sheet_button) if not b.isHidden()]
-            out += gap + int(XP_MIN * self.scale) + sum(b.sizeHint().width() + gap for b in shown)
+    def _margins(self):
+        m = self.row.contentsMargins()
+        return m.left() + m.right()
+
+    def _xp(self):
+        """The experience and its buttons at their least."""
+        if self.xp is None:
+            return 0
+        fresh(self.xp)
+        shown = [b for b in (self.xp.add_button, self.xp.level_button, self.xp.sheet_button) if not b.isHidden()]
+        return int(XP_MIN * self.scale) + sum(b.sizeHint().width() + self.row.spacing() for b in shown)
+
+    def _fixed(self, stacked=False):
+        """Everything but the name block and the abilities: margins, gaps, the portrait, the experience (not in the
+        same row when stacked)."""
+        gap = self.row.spacing()
+        out = self._margins() + (gap + self._xp() if self.xp is not None and not stacked else 0)
         return out + (self.identity.portrait.width() + 2 * gap if self.identity is not None else 0)
 
+    def _row_least(self, stacked):
+        return self._fixed(stacked) + self.identity.name_least(STRIP, self.scale) + self.identity.ability.width_of(NUMBERS)
+
     def least_width(self):
+        """Package 91: the least of the two rows, the name with the abilities and the experience with its buttons."""
         if self.identity is None:
             return self._fixed()
-        return self._fixed() + self.identity.name_least(STRIP, self.scale) + self.identity.ability.width_of(NUMBERS)
+        return max(self._row_least(True), self._margins() + self._xp()) if self.xp is not None else self._row_least(False)
+
+    def stack(self, on):
+        self.stacked = on
+        way = QBoxLayout.TopToBottom if on else QBoxLayout.LeftToRight
+        if self.row.direction() != way:
+            self.row.setDirection(way)
 
     def plan(self, width, modes):
         """Pick the form for this width; the height of the header."""
         if self.identity is None:
             self.state = STRIP
             return self._height(width)
-        who, fixed = self.identity, self._fixed()
+        who = self.identity
+        self.stack(self.xp is not None and self._row_least(False) > width)     # package 91: a small screen, a large scale
+        fixed = self._fixed(self.stacked)
         modes = tuple(modes) + ((NUMBERS,) if NUMBERS not in modes else ())
         wide = {m: who.ability.width_of(m) for m in modes}
         state, mode = next(((s, m) for s in (HEADER, STRIP) for m in modes
