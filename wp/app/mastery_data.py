@@ -50,6 +50,13 @@ def group_name(session, wid, lang=""):
     return name or i18n.t("mastery.unknown_group", lang)
 
 
+def way_name(session, row):
+    """The style in brackets after the name of an attack; "" = none, or the thing is called as its style (package 87B: the
+    line said "Dagger (Dagger)")."""
+    name = group_name(session, row["way"]) if row.get("way") else ""
+    return "" if name.casefold() == str(row.get("name") or "").casefold() else name
+
+
 def item_group_entries(session, gids):
     """The catalog entries of the groups and of all their ancestors (the missing ones are skipped)."""
     seen, todo, out = set(), list(gids), []

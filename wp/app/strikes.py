@@ -130,8 +130,7 @@ def _of_free(tr, session, lid, ch, rid):
     if row is None:
         return None
     from wp.app import mastery_data
-    way = mastery_data.group_name(session, row["way"]) if row.get("way") else ""
-    named = dict(row, name=qm.attack_name(tr, dict(row, way=way)))
+    named = dict(row, name=qm.attack_name(tr, dict(row, way=mastery_data.way_name(session, row))))
     return Moment(lid, "attack", rid, rid, named["name"], (_hit(named),), ch)
 
 

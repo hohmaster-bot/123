@@ -1,7 +1,7 @@
 """Copying a roll (package 79b part E): the text of wp/app/roll_text.py to the clipboard and a short message. In combat
 copying an attack IS the attack (one press: the text with the numbers of now, then use_attack, never counted twice); out
 of combat it only copies. A refused attack copies nothing. The program rolls no dice."""
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QMenu, QPushButton
 
@@ -210,7 +210,7 @@ def free_attack(win, run, rid):
 
 def way_of(session, row):
     from wp.app import mastery_data
-    return mastery_data.group_name(session, row["way"]) if row.get("way") else ""
+    return mastery_data.way_name(session, row)
 
 
 def attack_ways(win, run, rid):

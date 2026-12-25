@@ -2,7 +2,7 @@
 the middle, the key in the upper corner, charges / a quantity / rounds / a bonus in the lower one; dimmed when a press
 would be refused now; a status that is on has the accent border. Painted, so a cell keeps its size whatever it holds."""
 from PySide6.QtCore import QRect, QRectF, Qt, QTimer
-from PySide6.QtGui import QColor, QFont, QPainter, QPixmap
+from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter, QPixmap
 from PySide6.QtWidgets import QPushButton
 
 from wp.app import quick_cells as qc
@@ -90,8 +90,14 @@ class QuickCell(QPushButton):
             f.setBold(True)
             p.setFont(f)
             p.setPen(QColor(ink))
-            up = PAD + 1 if st.count else 0    # off the corner text below
-            p.drawText(self.rect().translated(0, -up), Qt.AlignCenter, qc.short(st.name))
+            p.drawText(self.name_rect(), Qt.AlignCenter, qc.short(st.name))
+
+    def name_rect(self):
+        """Where the short name stands: between the key above and the number below (package 87B: a name of four letters
+        covered the key of its cell)."""
+        line = QFontMetrics(self.corner_font()).height() - PAD
+        st = self.state
+        return self.rect().adjusted(0, line if self.key else 0, 0, -line if st is not None and st.count else 0)
 
     def _corner(self, p, text, align, token):
         if not text:

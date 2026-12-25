@@ -119,8 +119,10 @@ def cast_lines(tr, o):
 
 
 def feat_rows(sheet):
-    """(id, title, charges, cooldown) of the character's feats."""
-    return [(fid, title, ch, cd) for fid, title, ch, cd in sheet["feats"]]
+    """(id, title, charges, cooldown) of the character's feats; the cooldown in words "left / rounds", "" = it has none
+    (package 87B: every row said "(0, 0)")."""
+    return [(fid, title, ch, "%d / %d" % tuple(cd) if cd is not None and any(cd) else "")
+            for fid, title, ch, cd in sheet["feats"]]
 
 
 def narrative_rows(ch, kind):

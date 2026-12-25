@@ -169,6 +169,18 @@
    "note": "Вторая полоса игрока (меню «Вид»); ОТ, боль, мораль и вес стоят здесь, только если в шапке нет места"
   },
   {
+   "id": "block:combat/CombatBlock.buttons.arms",
+   "area": "block:combat",
+   "label": "Сменить оружие",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "combat",
+   "target": "actions",
+   "duplicate": "",
+   "note": "Каждый раунд"
+  },
+  {
    "id": "block:combat/CombatBlock.buttons.attacks",
    "area": "block:combat",
    "label": "Атаки (N) ▾",
@@ -395,6 +407,18 @@
    "target": "actions",
    "duplicate": "morale",
    "note": "Шкала боя; то же число меняет щелчок по морали в шапке"
+  },
+  {
+   "id": "block:experience_strip/ExperienceStrip.add_button",
+   "area": "block:experience_strip",
+   "label": "+ опыт",
+   "kind": "button",
+   "owner": "ExperienceStrip",
+   "file": "wp/ui/header_block.py",
+   "frequency": "rare",
+   "target": "",
+   "duplicate": "",
+   "note": ""
   },
   {
    "id": "block:experience_strip/ExperienceStrip.level_button",
@@ -1873,6 +1897,18 @@
    "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
+   "id": "lite:window/AttacksLite.buttons.arms",
+   "area": "lite:window",
+   "label": "Сменить оружие",
+   "kind": "button",
+   "owner": "AttacksLite",
+   "file": "wp/ui/lite_panels.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
    "id": "lite:window/AttacksLite.buttons.attacks",
    "area": "lite:window",
    "label": "Атаки (N) ▾",
@@ -2233,6 +2269,18 @@
    "note": "Есть в блоке полного окна, в «Лайте» спрятано (пакет 75)"
   },
   {
+   "id": "lite:window/DollPage.keep",
+   "area": "lite:window",
+   "label": "Запомнить набор",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
    "id": "lite:window/DollPage.ready_tiles.unarmed",
    "area": "lite:window",
    "label": "Источник: не указанГде: Всегда наготове",
@@ -2533,6 +2581,18 @@
    "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
   },
   {
+   "id": "lite:window/FightBlock.buttons.arms",
+   "area": "lite:window",
+   "label": "Сменить оружие",
+   "kind": "button",
+   "owner": "FightBlock",
+   "file": "wp/ui/lite_blocks.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
    "id": "lite:window/FightBlock.buttons.attacks",
    "area": "lite:window",
    "label": "Атаки (N) ▾",
@@ -2683,6 +2743,18 @@
    "kind": "button",
    "owner": "Group",
    "file": "wp/ui/combat_tab.py",
+   "frequency": "combat",
+   "target": "lite",
+   "duplicate": "",
+   "note": "Панель «Лайта»: тот же блок и те же команды, что в полном окне (пакет 75)"
+  },
+  {
+   "id": "lite:window/LifeBlock.xp_button",
+   "area": "lite:window",
+   "label": "+ опыт",
+   "kind": "button",
+   "owner": "LifeBlock",
+   "file": "wp/ui/lite_blocks.py",
    "frequency": "combat",
    "target": "lite",
    "duplicate": "",
@@ -4213,6 +4285,18 @@
    "note": "Меню «Прочее ▾» (пакет 70)"
   },
   {
+   "id": "popup:combat/Запомнить набор",
+   "area": "popup:combat",
+   "label": "Запомнить набор",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "actions",
+   "duplicate": "",
+   "note": "Меню «Прочее ▾» (пакет 70)"
+  },
+  {
    "id": "popup:combat/Конец миссии",
    "area": "popup:combat",
    "label": "Конец миссии",
@@ -4693,6 +4777,18 @@
    "note": "Меню статуса и меню фильтра (пакет 72)"
   },
   {
+   "id": "popup:statuses/В быстрый доступ",
+   "area": "popup:statuses",
+   "label": "В быстрый доступ",
+   "kind": "menu",
+   "owner": "QMenu",
+   "file": "",
+   "frequency": "rare",
+   "target": "statuses",
+   "duplicate": "",
+   "note": "Меню статуса и меню фильтра (пакет 72)"
+  },
+  {
    "id": "popup:statuses/В избранное",
    "area": "popup:statuses",
    "label": "В избранное",
@@ -5017,6 +5113,18 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/arms_menu.py:ask_keep:ask_text",
+   "area": "question",
+   "label": "Запомнить набор",
+   "kind": "ask_text",
+   "owner": "ask_keep",
+   "file": "wp/ui/arms_menu.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/characters_dialog.py:_copy:ask_text",
    "area": "question",
    "label": "Копировать",
@@ -5293,6 +5401,18 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/roll_copy.py:ask_style:ask_choice",
+   "area": "question",
+   "label": "Каким стилем?",
+   "kind": "ask_choice",
+   "owner": "ask_style",
+   "file": "wp/ui/roll_copy.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/roll_copy.py:ask_targets:ask_int",
    "area": "question",
    "label": "Сколько целей (N-{most})",
@@ -5419,6 +5539,18 @@
    "kind": "ask_path",
    "owner": "save",
    "file": "wp/ui/share_ui.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/special_dialog.py:own_picture:ask_path",
+   "area": "question",
+   "label": "Своя картинка...",
+   "kind": "ask_path",
+   "owner": "own_picture",
+   "file": "wp/ui/special_dialog.py",
    "frequency": "rare",
    "target": "tabs",
    "duplicate": "",
@@ -6205,6 +6337,18 @@
    "note": "Вкладка во всё окно (пакет 79)"
   },
   {
+   "id": "tab:doll/DollPage.keep",
+   "area": "tab:doll",
+   "label": "Запомнить набор",
+   "kind": "button",
+   "owner": "DollPage",
+   "file": "wp/ui/tab_doll.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "tab:doll/DollPage.ready_tiles.unarmed",
    "area": "tab:doll",
    "label": "Источник: не указанГде: Всегда наготове",
@@ -6707,6 +6851,18 @@
    "target": "more",
    "duplicate": "",
    "note": "Вкладка во всё окно (пакет 79)"
+  },
+  {
+   "id": "tab:downtime/Tile.tube",
+   "area": "tab:downtime",
+   "label": "колба",
+   "kind": "click",
+   "owner": "Tile",
+   "file": "wp/ui/downtime_top.py",
+   "frequency": "rare",
+   "target": "more",
+   "duplicate": "",
+   "note": "Пакет 86: всё между миссиями"
   },
   {
    "id": "tab:drives/DrivesPage.buttons.add_drive",
@@ -9961,6 +10117,18 @@
    "note": "Окно «Создание персонажа» (пакет 82)"
   },
   {
+   "id": "window:CreationWindow/CombatBlock.buttons.arms",
+   "area": "window:CreationWindow",
+   "label": "Сменить оружие",
+   "kind": "button",
+   "owner": "CombatBlock",
+   "file": "wp/ui/combat_tab.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
    "id": "window:CreationWindow/CombatBlock.buttons.attacks",
    "area": "window:CreationWindow",
    "label": "Атаки (N) ▾",
@@ -10171,6 +10339,18 @@
    "kind": "list",
    "owner": "DefenseRow",
    "file": "wp/ui/combat_defense.py",
+   "frequency": "setup",
+   "target": "menu",
+   "duplicate": "",
+   "note": "Окно «Создание персонажа» (пакет 82)"
+  },
+  {
+   "id": "window:CreationWindow/ExperienceStrip.add_button",
+   "area": "window:CreationWindow",
+   "label": "+ опыт",
+   "kind": "button",
+   "owner": "ExperienceStrip",
+   "file": "wp/ui/header_block.py",
    "frequency": "setup",
    "target": "menu",
    "duplicate": "",
@@ -13117,6 +13297,18 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:ManeuverForm/ManeuverForm.list[Картинка]",
+   "area": "window:ManeuverForm",
+   "label": "Картинка",
+   "kind": "list",
+   "owner": "ManeuverForm",
+   "file": "wp/ui/group_boxes.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ManeuverForm/ManeuverForm.list[нет]",
    "area": "window:ManeuverForm",
    "label": "нет",
@@ -15565,6 +15757,18 @@
    "note": "Что будет в ячейке (пакет 74)"
   },
   {
+   "id": "window:QuickChooser/QuickChooser.kinds.all",
+   "area": "window:QuickChooser",
+   "label": "Всё",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
    "id": "window:QuickChooser/QuickChooser.kinds.attack",
    "area": "window:QuickChooser",
    "label": "Атаки",
@@ -15640,6 +15844,18 @@
    "id": "window:QuickChooser/QuickChooser.kinds.page",
    "area": "window:QuickChooser",
    "label": "Страницы",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
+   "id": "window:QuickChooser/QuickChooser.kinds.set",
+   "area": "window:QuickChooser",
+   "label": "Наборы",
    "kind": "button",
    "owner": "QuickChooser",
    "file": "wp/ui/quick_chooser.py",
@@ -16276,6 +16492,18 @@
    "id": "window:SpecialDialog/SpecialDialog.list[*]",
    "area": "window:SpecialDialog",
    "label": "любым оружием / без оружия / природной атакой",
+   "kind": "list",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.list[Картинка]",
+   "area": "window:SpecialDialog",
+   "label": "Картинка",
    "kind": "list",
    "owner": "SpecialDialog",
    "file": "wp/ui/special_dialog.py",
@@ -17161,6 +17389,18 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.numbers.hit",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "К атаке",
+   "kind": "number",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ViewDialog:catalog:*/StrikeBox.numbers.morale",
    "area": "window:ViewDialog:catalog:*",
    "label": "Мораль",
@@ -17485,6 +17725,54 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:XpWindow/XpWindow.amount",
+   "area": "window:XpWindow",
+   "label": "",
+   "kind": "number",
+   "owner": "XpWindow",
+   "file": "wp/ui/xp_window.py",
+   "frequency": "rare",
+   "target": "",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:XpWindow/XpWindow.note",
+   "area": "window:XpWindow",
+   "label": "за что (можно не писать), например: энкаунтер",
+   "kind": "text",
+   "owner": "XpWindow",
+   "file": "wp/ui/xp_window.py",
+   "frequency": "rare",
+   "target": "",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:XpWindow/XpWindow.ok",
+   "area": "window:XpWindow",
+   "label": "Получить",
+   "kind": "button",
+   "owner": "XpWindow",
+   "file": "wp/ui/xp_window.py",
+   "frequency": "rare",
+   "target": "",
+   "duplicate": "",
+   "note": ""
+  },
+  {
+   "id": "window:XpWindow/XpWindow.rows.*.*",
+   "area": "window:XpWindow",
+   "label": "Изменить",
+   "kind": "button",
+   "owner": "XpWindow",
+   "file": "wp/ui/xp_window.py",
+   "frequency": "rare",
+   "target": "",
+   "duplicate": "",
+   "note": ""
+  },
+  {
    "id": "window:choice_box:creation_create/back",
    "area": "window:choice_box:creation_create",
    "label": "Вернуться",
@@ -17633,6 +17921,7 @@
   {
    "id": "add_experience",
    "files": [
+    "wp/ui/xp_window.py",
     "wp/app/data/forms.json",
     "wp/ui/data/demo.json"
    ],
@@ -17763,6 +18052,15 @@
    ],
    "frequency": "combat",
    "target": "statuses",
+   "note": ""
+  },
+  {
+   "id": "arm",
+   "files": [
+    "wp/ui/run_action.py"
+   ],
+   "frequency": "rare",
+   "target": "",
    "note": ""
   },
   {
@@ -18219,6 +18517,15 @@
    "note": "Драйвы"
   },
   {
+   "id": "drop_hands",
+   "files": [
+    "wp/ui/arms_menu.py"
+   ],
+   "frequency": "rare",
+   "target": "",
+   "note": ""
+  },
+  {
    "id": "edit_ability",
    "files": [
     "wp/ui/tab_abilities.py",
@@ -18269,7 +18576,9 @@
   },
   {
    "id": "edit_experience_entry",
-   "files": [],
+   "files": [
+    "wp/ui/xp_window.py"
+   ],
    "frequency": "editor",
    "target": "editor",
    "note": "Числа листа"
@@ -18387,7 +18696,6 @@
   {
    "id": "equip_hands",
    "files": [
-    "wp/ui/run_action.py",
     "wp/app/creation_session.py",
     "wp/app/creation_things.py"
    ],
@@ -18409,7 +18717,7 @@
   {
    "id": "equip_to_slot",
    "files": [
-    "wp/ui/tab_doll.py"
+    "wp/ui/run_action.py"
    ],
    "frequency": "rare",
    "target": "tabs",
@@ -18483,6 +18791,15 @@
    "frequency": "rare",
    "target": "tabs",
    "note": "Журнал"
+  },
+  {
+   "id": "keep_hands",
+   "files": [
+    "wp/ui/arms_menu.py"
+   ],
+   "frequency": "rare",
+   "target": "",
+   "note": ""
   },
   {
    "id": "learn_spell",
@@ -18721,7 +19038,9 @@
   },
   {
    "id": "remove_experience_entry",
-   "files": [],
+   "files": [
+    "wp/ui/xp_window.py"
+   ],
    "frequency": "editor",
    "target": "editor",
    "note": "Числа листа"
@@ -19518,6 +19837,7 @@
   {
    "id": "set_weapon_continues",
    "files": [
+    "wp/ui/roll_copy.py",
     "wp/app/creation_session.py",
     "wp/app/forms.py"
    ],
@@ -19728,6 +20048,16 @@
    "note": "Урон"
   },
   {
+   "id": "take_hands",
+   "files": [
+    "wp/ui/arms_menu.py",
+    "wp/ui/quick_run.py"
+   ],
+   "frequency": "rare",
+   "target": "",
+   "note": ""
+  },
+  {
    "id": "take_hit",
    "files": [
     "wp/app/hit_data.py"
@@ -19749,7 +20079,8 @@
   {
    "id": "throw_damage",
    "files": [
-    "wp/ui/roll_copy.py"
+    "wp/ui/roll_copy.py",
+    "wp/ui/throw_ui.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -19839,6 +20170,7 @@
   {
    "id": "unequip_hands",
    "files": [
+    "wp/ui/arms_menu.py",
     "wp/ui/run_action.py",
     "wp/app/creation_session.py",
     "wp/app/creation_things.py"
@@ -19883,6 +20215,7 @@
    "id": "use_attack",
    "files": [
     "wp/ui/roll_copy.py",
+    "wp/ui/strike_wheel.py",
     "wp/app/strikes.py"
    ],
    "frequency": "combat",
@@ -19995,6 +20328,7 @@
   "window:StartDialog",
   "window:StatusAddDialog",
   "window:ThemeEditor",
-  "window:ViewDialog:catalog:*"
+  "window:ViewDialog:catalog:*",
+  "window:XpWindow"
  ]
 }

@@ -191,7 +191,7 @@
    {"selector": "QFrame#status_box[src=\"own\"]", "declarations": [["background-color", "{status_own}"]]},
    {"selector": "QFrame#status_box[off=\"true\"]", "declarations": [["background-color", "transparent"], ["border", "{border_width}px dashed {control_outline}"]]},
    {"selector": "QFrame#status_box QLabel, QFrame#status_box QPushButton, QFrame#status_box QCheckBox", "declarations": [["background-color", "transparent"], ["color", "{chip_text}"]]},
-   {"selector": "QFrame#status_box[off=\"true\"] QLabel, QFrame#status_box[off=\"true\"] QPushButton, QFrame#status_box[off=\"true\"] QCheckBox", "declarations": [["color", "{text}"]]},
+   {"selector": "QFrame#status_box[off=\"true\"] QLabel, QFrame#status_box[off=\"true\"] QPushButton, QFrame#status_box[off=\"true\"] QCheckBox", "declarations": [["color", "{muted}"]]},
    {"selector": "QFrame#status_box QLabel#status_info", "declarations": [["font-size", "{font_caption}px"]]},
    {"selector": "QFrame#status_box QPushButton", "declarations": [["border", "none"], ["padding", "0px {space_1}px"], ["min-height", "{target}px"], ["min-width", "{target}px"]]},
    {"selector": "QFrame#status_box QPushButton:hover", "declarations": [["text-decoration", "underline"]]},

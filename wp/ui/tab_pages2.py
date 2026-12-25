@@ -125,7 +125,7 @@ class FeatsPage(Page):
         rows = [r for r, _d in rows_depth]
         n = len(ui_data.catalog_rows(s, "feats"))
         self.summary.setText(tr("tabs_page.feats.summary", n=len(rows), catalog=n))
-        self.fill(rows, [(self.INDENT * d + (title or fid), "" if charges is None else charges,
+        self.fill(rows, [(self.INDENT * d + (title or fid), "" if charges is None else "%d / %d" % tuple(charges),
                           "" if cooldown is None else cooldown) for (fid, title, charges, cooldown), d in rows_depth])
         texts = {f.fid: f.text for f in s.character.feats}
         danger = cp.danger_color(s, self.block.win)

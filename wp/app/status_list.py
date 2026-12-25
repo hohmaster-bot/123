@@ -5,7 +5,11 @@ items(session) -> the boxes of the list in their order: the pain and the state b
     (wp/model/status_kinds.py), which is its colour and its filter.
 basics(session) -> the basic conditions of the catalog that are not on the sheet yet (the tab "Bazovye" offers them).
 filters(items) -> "all", the source kinds that have statuses right now, then the two tabs "own" and "basic".
-split(items, flt) -> (shown, off): the running ones of the filter, then the switched off (or hidden) ones.
+split(items, flt) -> (shown, off): the running ones of the filter and the ones that always stay in sight, in the order of the
+    sheet; then the other switched off (or hidden) ones.
+standing(ch, st, kind): package 87B B-1.10 [OWNER: "they are always seen, like the favoured enemy of a ranger, switched
+    off: I wanted it, I switched it on"]: a status that an ability of the class, the race or a talent switches on.
+press(session, sid) -> (feat, active, hover) of the ability whose press starts the status (its price), or None.
 tip(tr, session, item) -> the hover: the kind and the record the status came from, how it ends, the effects in words
     with their source, the escape DC, the aftermath, the note.
 """
@@ -40,6 +44,36 @@ class Item(NamedTuple):
     favorite: bool = False
     hidden: bool = False
     data: Any = None                   # the container entry / the catalog entry
+    standing: bool = False             # stays in sight when it is off (grey)
+
+
+SWITCHED = (sk.CLASS, sk.RACE, sk.FEAT, sk.ABILITY)
+OF_SHEET = ("feat:", "class:", "race:")
+YES, NO = "yes", "no"
+
+
+def _does(ch, st):
+    """Does switching it on do something: an effect, a charge, a hit point ...; a plain mark or an aftermath does not."""
+    if any(x.aftermath == st.sid for x in ch.statuses):
+        return False
+    return bool(st.effects or st.one_shot or st.strike or st.charges or st.per_tick_hp or st.per_tick_dice or st.triggers
+                or st.rerolls or st.pools or st.natural_attacks or st.per_tick_restore)
+
+
+def standing(ch, st, kind):
+    if st.standing:
+        return st.standing == YES
+    return kind in SWITCHED and str(st.source or "").startswith(OF_SHEET) and _does(ch, st)
+
+
+def press(session, sid):
+    from wp.model import actives
+    ch = session.character
+    for f in ch.feats:
+        for a in getattr(f, "actives", ()):
+            if a.add_status == sid and not a.at_cast:
+                return f, a, actives.hover(ch, f, a)
+    return None
 
 
 def _item(e):
@@ -60,7 +94,10 @@ def items(session):
     state = sw.state_row(ch)
     if state is not None:
         out.append(Item(STATE, state.name, sk.INJURY, STATE, data=state))
-    return tuple(out) + tuple(_item(e) for e in session.view("statuses")["container"].entries)
+    have = {s.sid: s for s in ch.statuses}
+    rows = (_item(e) for e in session.view("statuses")["container"].entries)
+    return tuple(out) + tuple(i._replace(standing=i.what == STATUS and i.key in have and standing(ch, have[i.key], i.kind))
+                              for i in rows)
 
 
 def basics(session):
@@ -80,8 +117,8 @@ def filters(rows):
 
 def split(rows, flt):
     mine = [r for r in rows if flt == ALL or r.kind == flt]
-    on = tuple(r for r in mine if r.active and not r.hidden)
-    return on, tuple(r for r in mine if not r.active or r.hidden)
+    on = tuple(r for r in mine if (r.active or r.standing) and not r.hidden)
+    return on, tuple(r for r in mine if r not in on)
 
 
 def stack_numbers():

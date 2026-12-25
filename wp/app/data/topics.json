@@ -936,6 +936,10 @@
    "statuses",
    "log"
   ],
+  "set_status_standing": [
+   "statuses",
+   "log"
+  ],
   "set_temp_hp": [
    "resources",
    "maneuvers",

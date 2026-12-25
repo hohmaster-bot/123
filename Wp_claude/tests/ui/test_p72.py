@@ -6,6 +6,7 @@ import os
 import shutil
 import sys
 import tempfile
+from dataclasses import replace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
@@ -50,6 +51,8 @@ def hero(tag, size=(1440, 900)):
     os.makedirs(s.characters_dir, exist_ok=True)
     shutil.copy(mk.PATH, os.path.join(s.characters_dir, "clementine.json"))
     w.files.open_name("clementine")
+    s.character = replace(s.character, statuses=tuple(replace(x, standing="no") for x in s.character.statuses))
+    w.character_changed()                      # package 87B: her four own statuses would stand in the list, off
     w.resize(*size)
     w.show()
     settle()

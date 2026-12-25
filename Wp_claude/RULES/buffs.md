@@ -293,6 +293,10 @@ Mechanism: ARCH/mechanisms.md#statuses-and-ticks (package 72). Colours: UI/DESIG
   any source is the player's own.
 - The colour of the box depends on the kind. With room: picture, name, what is left; without room: the name alone.
 - Hover: the source, the end, the effects with their sources. Click: the status window. Pain stands among the statuses.
+- [OWNER, package 87B] Always in sight: a status that an ability of the class, the race or a talent switches on (its source is
+  a record of the sheet and it does something) stays in the list when it is off: grey, one click = on, with the price of its
+  ability; it never goes into «Выключенные». Not: a plain mark, the aftermath of another status, conditions, spells, things
+  put on by «+ Статус». The right button «Всегда на виду» changes it for one status (Status.standing "yes" / "no").
 - Tests: Flanked + Haste + a class status + an own one: each filter shows exactly its one; the kinds shown = class, race
   (off on the sheet), spells, own, basic.
 

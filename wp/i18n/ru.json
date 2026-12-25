@@ -5846,5 +5846,7 @@
  "weight.armor.heavy": "тяжёлый доспех",
  "weight.shield.light": "лёгкий щит",
  "weight.shield.heavy": "тяжёлый щит",
- "weight.shield.tower": "ростовой щит"
+ "weight.shield.tower": "ростовой щит",
+ "statuses.menu.standing": "Всегда на виду",
+ "journal.cmd.set_status_standing": "Статус всегда на виду: {sid} — {value}"
 }

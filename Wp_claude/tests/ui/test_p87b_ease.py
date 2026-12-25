@@ -1,4 +1,4 @@
-"""Package 87B B-1.1, 2, 3: the exchanges of the downtime are one row each, what he has stands large on top; experience for an
+"""Package 87B B-1.1, 2, 3, 10: the exchanges of the downtime are one row each, what he has stands large on top; experience for an
 encounter without the editor mode, in the window, in Lite and from a cell. Run: python Wp_claude/tests/ui/test_p87b_ease.py"""
 import sys
 from dataclasses import replace
@@ -12,6 +12,11 @@ from PySide6.QtWidgets import QAbstractScrollArea  # noqa: E402
 
 from test_p86t import hero, page  # noqa: E402
 
+from wp.core.effects import Effect, Status  # noqa: E402
+from wp.model.character import Feat  # noqa: E402
+from wp.model.class_types import ClassActive  # noqa: E402
+from wp.model.maneuver_records import Usage  # noqa: E402
+from wp.storage import character_io as cio  # noqa: E402
 from wp.ui import xp_window  # noqa: E402
 
 S = Suite("test_p87b_ease")
@@ -125,6 +130,56 @@ def _():
     b.refresh(s)
     b.xp_button.click()
     return cell, w.xp_window is not None and bool(b.xp_button.text())
+
+
+def with_talents(tag):
+    """Two statuses of abilities (one paid by the press of its ability), a mark, a spell, a condition: all off."""
+    s, w, _a, _b = fighter(tag, fight=False)
+    e = (Effect("ac", 2),)
+    rage = Status("Rage", "rage", effects=e, active=False, source="feat:rager")
+    rows = (rage, Status("Tail", "tail", effects=e, active=False, source="race:monster"),
+            Status("Mark", "mark", active=False, source="feat:rager"),
+            Status("Haste", "haste", effects=e, active=False, source="spell:x"),
+            Status("Flanked", "flanked", effects=e, active=False, source="catalog:flanked", source_kind="basic"))
+    feat = Feat("rager", "Rager", source="class:x", usage=Usage(charges_max=2, charges_current=2),
+                actives=(ClassActive("go", "Rage", spend="feat:rager", add_status="rage"),))
+    s.character = replace(s.character, feats=s.character.feats + (feat,), statuses=rows)
+    w.character_changed()
+    kit.settle()
+    return s, w, w.blocks["statuses"]
+
+
+@S.case("standing", "10: off, but seen: the ones of the class and the race; a mark, a spell and a condition are under 'off'; one "
+        "click = on with its price; the next end leaves it in its place", (["rage", "tail"], True, 1, ["rage", "tail"],
+                                                                         ["rage", "tail"]))
+def _():
+    s, w, b = with_talents("standing")
+    seen, off = b.shown(), b.off()
+    apart = {"mark", "haste", "flanked"} <= set(off)
+    b.rows["rage"]["name"].click()
+    kit.settle()
+    on = next(x for x in s.character.statuses if x.sid == "rage").active
+    left = next(f for f in s.character.feats if f.fid == "rager").usage.charges_current
+    again = b.shown()
+    b.rows["rage"]["on"].click()
+    kit.settle()
+    return seen, apart and on, left, again, b.shown()
+
+
+@S.case("standing-own", "the player changes it: a spell stays in sight, a talent does not; kept in the file; one undo",
+        (["rage", "tail", "haste"], ["rage", "haste"], True, ["rage", "tail", "haste"]))
+def _():
+    s, w, b = with_talents("standown")
+    b.rows["haste"]["box"].menu().acts["standing"].trigger()
+    kit.settle()
+    one = b.shown()
+    b.rows["tail"]["box"].menu().acts["standing"].trigger()
+    kit.settle()
+    two = b.shown()
+    kept = [x.standing for x in cio.loads(cio.dumps(s.character)).statuses] == ["", "no", "", "yes", ""]
+    s.undo()
+    kit.settle()
+    return one, two, kept, b.shown()
 
 
 if __name__ == "__main__":

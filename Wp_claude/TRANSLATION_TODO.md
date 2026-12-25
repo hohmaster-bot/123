@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4412)
+## Лишние ключи (нигде не нужны) (4414)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -2108,6 +2108,7 @@
 - `journal.cmd.set_status_group`
 - `journal.cmd.set_status_hidden`
 - `journal.cmd.set_status_stacks`
+- `journal.cmd.set_status_standing`
 - `journal.cmd.set_temp_hp`
 - `journal.cmd.set_trigger_handled`
 - `journal.cmd.set_twf`
@@ -3775,6 +3776,7 @@
 - `statuses.menu.shed`
 - `statuses.menu.show`
 - `statuses.menu.stacks_tip`
+- `statuses.menu.standing`
 - `statuses.menu.star`
 - `statuses.menu.unstar`
 - `statuses.nominal`

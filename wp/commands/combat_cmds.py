@@ -464,6 +464,16 @@ def set_status_favorite(ch, sid="", value=True):
 
 
 @command
+def set_status_standing(ch, sid="", value=""):
+    """Display only (package 87B): does the status stay in sight when it is off: "yes" / "no", "" = the default by its source."""
+    st = _find(ch, sid)
+    if value not in ("", "yes", "no"):
+        raise CommandError("standing: yes / no / empty", "not_found", values=("standing", value))
+    return commit(_put_status(ch, replace(st, standing=value)), "set_status_standing",
+                  "status %s standing %s" % (st.name, value or "default"))
+
+
+@command
 def tick(ch, reductions=None):
     """Zero-initiative phase: durations, balance, DoT, overload -1."""
     t, rep = tk.zero_initiative(bridge.to_tick(ch), reductions)

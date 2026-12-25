@@ -5846,5 +5846,7 @@
  "weight.armor.heavy": "heavy armor",
  "weight.shield.light": "light shield",
  "weight.shield.heavy": "heavy shield",
- "weight.shield.tower": "tower shield"
+ "weight.shield.tower": "tower shield",
+ "statuses.menu.standing": "Always in sight",
+ "journal.cmd.set_status_standing": "Status always in sight: {sid} — {value}"
 }

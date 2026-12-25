@@ -170,6 +170,7 @@ class Status:
     cooldown_current: int = 0          # rounds left; the tick lowers it by 1
     hidden: bool = False               # DISPLAY ONLY: hidden on the panel, still active / ticking
     favorite: bool = False             # pinned for the panel / screen
+    standing: str = ""                 # package 87B: seen in the list also when off: "yes" / "no" / "" = by its source
     note: str = ""                     # the player's note shown on the chip (package 30)
     stacks: int = 0                    # package 37: a cumulative status turned on again adds a stack (formula "stacks")
     triggers: Tuple[Trigger, ...] = ()   # package 36 (decision 6)

@@ -172,7 +172,7 @@ def rows(session, ch=None):
     from wp.rules_data import rules as rd
     from wp.app import mastery_data
     with rd.using(ch):
-        attacks = tuple(dict(r, way=mastery_data.group_name(session, r["way"])) if r["way"] else r for r in attack_rows(ch))
+        attacks = tuple(dict(r, way=mastery_data.way_name(session, r)) if r["way"] else r for r in attack_rows(ch))
         return attacks + tuple(maneuver_row(ch, m) for m in mv.maneuver_view(ch))
 
 

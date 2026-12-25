@@ -51,7 +51,7 @@ class StatusBox(QFrame):
         self.words = sl.title(tr, it)
         self.name = QPushButton(self.words)
         self.name.setObjectName("status_name")
-        self.name.clicked.connect(self.open)
+        self.name.clicked.connect(self.switch if it.standing and not it.active else self.open)    # 87B: one click = on
         self.info = QLabel(sl.info(tr, it))
         self.info.setObjectName("status_info")
         for w in (self.icon, self.name, self.info):
@@ -178,6 +178,10 @@ class StatusBox(QFrame):
             add("form", tr("statuses.menu.form"), lambda: b.edit(it.key))
             add("hide", tr("statuses.menu.show" if it.hidden else "statuses.menu.hide"),
                 lambda: b.run("set_status_hidden", sid=it.key, value=not it.hidden))      # package 77
+            add("standing", tr("statuses.menu.standing"), lambda: b.run(
+                "set_status_standing", sid=it.key, value=sl.NO if it.standing else sl.YES))
+            acts["standing"].setCheckable(True)
+            acts["standing"].setChecked(it.standing)
             add("picture", tr("statuses.menu.picture"), lambda: b.picture(it))
             add("delete", tr("statuses.menu.delete"), lambda: b.run("delete_status", sid=it.key))
             if getattr(b.session, "editor_mode", False):     # package 40 P4 (decision 5): editor mode only
@@ -431,6 +435,13 @@ class StatusesBlock(_Scroll):
             return None
         if it.what == sl.ENTRY:
             return self.open_add(entry=it.key)
+        got = sl.press(self.session, it.key) if not it.active and self.win is not None else None
+        if got is not None:                    # the press of its ability: the price, the choice, the throw (87A2)
+            f, a, hover = got
+            r, text = act.use_active(self.win, self.run, f.fid, a.aid, hover, a.name)
+            if text:
+                self.win.status(text)
+            return r
         return act.switch_status(self.win, self.run, it.key, it.name, it.active, getattr(it.data, "duration", ""),
                                  getattr(it.data, "full_ticks", 0))
 

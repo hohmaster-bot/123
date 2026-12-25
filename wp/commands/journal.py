@@ -22,7 +22,7 @@ KIND = {
     "heal": ("restore", "set_value", "set_temp_hp", "restore_mana"),
     "status": ("add_status", "activate_status", "remove_status", "delete_status", "set_status_duration",
                "set_status_stacks", "set_status_attacks", "shed_status",
-               "set_status_hidden", "set_status_favorite", "set_negative_state"),
+               "set_status_hidden", "set_status_favorite", "set_status_standing", "set_negative_state"),
     "charges": ("spend_charge", "set_charges", "restore_charges", "spend_pool", "restore_pool", "add_pool",
                 "pool_action", "add_counter", "edit_counter", "change_counter", "move_counter", "remove_counter",
                 "edit_pool", "remove_pool", "spend_bp", "restore_all_balance", "spend_reaction", "restore_reactions",
@@ -163,7 +163,7 @@ def names_of(states, params):
     if not wanted:
         return {}
     index = _index(states[0])
-    if any(v not in index for v in wanted.values()):          # a record this command made
+    if any(find(index, v) is None for v in wanted.values()):          # a record this command made
         index = dict(index)
         for ch in states[1:]:
             _names(ch, index)
@@ -177,9 +177,22 @@ def index_of(ch):
     return out
 
 
+def find(index, v):
+    """The name of an id. Package 87B: an id the program counts by itself is a word before the id of a record
+    ("weapon:<iid>", "feat:<fid>", "<sid>:<choice>"): the record it names; None = no such record."""
+    if v in index:
+        return index[v]
+    head, _sep, tail = v.partition(":")
+    while tail:
+        if tail in index:
+            return index[tail]
+        tail = tail.partition(":")[2] or (tail.rpartition(":")[0] if ":" in tail else "")
+    return index.get(head) if head != v else None
+
+
 def names_in(index, params):
-    return {k: index[v] for k, v in params.items() if (k.endswith("id") or k in _REF_KEYS) and isinstance(v, str)
-            and v in index and index[v] != v}
+    found = {k: find(index, v) for k, v in params.items() if (k.endswith("id") or k in _REF_KEYS) and isinstance(v, str)}
+    return {k: name for k, name in found.items() if name is not None and name != params[k]}
 
 
 def record(before, result, command, params):
