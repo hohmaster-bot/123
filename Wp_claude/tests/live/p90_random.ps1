@@ -10,6 +10,8 @@ using System; using System.Runtime.InteropServices; using System.Text;
 public class Win90 {
   [DllImport("user32.dll")] public static extern IntPtr SendMessageTimeout(IntPtr h, uint m, IntPtr w, IntPtr l, uint f, uint ms, out IntPtr r);
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out R r);
+  [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n);
+  [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int t, bool r);
   [DllImport("user32.dll")] public static extern int GetClassName(IntPtr h, StringBuilder s, int n);
   [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(P p);
   [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint p);
@@ -28,6 +30,10 @@ function Start-Copy {
   $script:Pid_ = $p.Id
   for ($i = 0; $i -lt 60 -and @(Windows-Of).Count -eq 0; $i++) { Start-Sleep -Milliseconds 500 }
   Start-Sleep 2
+  if ($Size) {                                                    # "1024x768": the pixels of the window; QT_SCALE_FACTOR comes from the caller
+    $p.Refresh(); $wh = $Size.Split("x"); [void][Win90]::ShowWindow($p.MainWindowHandle, 9); [void][Win90]::MoveWindow($p.MainWindowHandle, 0, 0, [int]$wh[0], [int]$wh[1], $true); Start-Sleep 1
+    $q = New-Object Win90+R; [void][Win90]::GetWindowRect($p.MainWindowHandle, [ref]$q); Write-Host "asked $Size, scale $env:QT_SCALE_FACTOR, got $($q.Rr - $q.L)x$($q.B - $q.T)"
+  }
   $p
 }
 function Alive { -not $script:P.HasExited }

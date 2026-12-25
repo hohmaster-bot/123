@@ -6164,5 +6164,5 @@
  "class.remind.left": "The class still offers choices: {values[0]}. The tab Class",
  "choice.kind.list": "one of the list",
  "creature.over_most": "More than allowed: {n} of {most}",
- "shell.broken_settings": "The file cannot be read: {name}. The program opened without it, with the usual settings; the characters are in their place. A copy of the broken file is kept beside it, with \".newer-\" in its name"
+ "shell.broken_settings": "The file cannot be read: {name}. The program opened without it, with the usual settings; the characters are in their place. A copy of the broken file stays in the same folder"
 }
