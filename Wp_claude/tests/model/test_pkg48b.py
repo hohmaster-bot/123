@@ -100,7 +100,7 @@ def _lifetime():
     c = ch.creatures[0]
     ended = [n for n in ch.trigger_notes if n.tid == sm.ENDED]
     again = dispatch(ch, "creature_toggle_active", cid="cr1").state
-    return (rows[0], rows[1], (c.active, c.rounds_left, len(ch.creatures)), [(n.source, n.text) for n in ended],
+    return (rows[0], rows[1], (c.active, c.rounds_left, len(ch.creatures)), [(n.source, n.target) for n in ended],
             (again.creatures[0].active, again.creatures[0].rounds_left), rows[2])
 
 

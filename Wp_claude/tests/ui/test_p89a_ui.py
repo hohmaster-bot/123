@@ -64,6 +64,23 @@ def _():
     return none, shown, names, one, cid, back, ring, w.creatures.page.round.isHidden() and False
 
 
+@S.case("strip on the screen", "the portraits have their width in the corner of the menu while the window is on the screen: the first "
+        "creature, one more, one fewer", (True, True, True))
+def _():
+    s, w = strong("strip2")
+    w.show()
+    kit.settle()
+    strip, out = w.creatures.strip, []
+    fits = lambda: (strip.isVisible() and w.creatures.corner.width() >= strip.sizeHint().width()  # noqa: E731
+                    >= sum(p.sizeHint().width() for p in strip.portraits.values()) > 0)
+    for name in ("Wolf", "Owl"):
+        s.dispatch("create_creature", fields=dict(WOLF, name=name))
+        out.append(fits())
+    s.dispatch("creature_toggle_active", cid="cr2")
+    kit.settle()
+    return tuple(out) + (fits(),)
+
+
 @S.case("throws", "every number throws with the name of the creature; in combat the attack takes its action and its row",
         (True, True, True, True, "creature_attack", (2, 1, -5), "creature_throw"))
 def _():
@@ -220,6 +237,17 @@ def _():
     s.editor_mode = True
     s.dispatch("remove_creature", cid=cid)
     return all_, said, hp, done, cells.state(s, w.tr, {"kind": qc.CREATURE, "id": "open:cr1", "name": ""})
+
+
+@S.case("cell words", "every kind of a cell has its three words in both languages", [])
+def _():
+    from wp.i18n import i18n
+    out = []
+    for lang in ("ru", "en"):
+        have = i18n.load(lang)
+        out += [(lang, key % kind) for kind in qc.KINDS
+                for key in ("quick.kind.%s", "quick.kinds.%s", "quick.pick_note.%s") if key % kind not in have]
+    return out
 
 
 @S.case("many", "six creatures open, three rounds with two of them and the character, the file saved and loaded: the same", (6, 3, True, True))

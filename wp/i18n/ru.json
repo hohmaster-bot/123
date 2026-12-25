@@ -6039,7 +6039,7 @@
  "creature.f.attacks.actions": "Действий",
  "creature.f.attacks.touch": "Касание",
  "creature.f.attacks.save": "Спасбросок",
- "creature.f.attacks.dc": "Сл",
+ "creature.f.attacks.dc": "СЛ",
  "creature.f.attacks.crit_range": "Крит от",
  "creature.f.attacks.crit_mult": "Крит ×",
  "creature.f.attacks.note": "Примечание",
@@ -6067,5 +6067,8 @@
  "gift.what.creatures": "Существо: {name}",
  "quick.kind.creature": "существо",
  "quick.kinds.creature": "Существа",
- "catalog.field.creatures": "Карточки существ"
+ "catalog.field.creatures": "Карточки существ",
+ "quick.pick_note.creature": "Щелчок по ячейке: открыть карточку, бросить атаку или урон существа, нанести урон ему, призвать",
+ "quick.pick_note.standard": "Щелчок по ячейке выполнит обычный приём: то же, что в списке «Обычные приёмы»",
+ "trigger.summon_ended": "Призыв закончился: {target}"
 }

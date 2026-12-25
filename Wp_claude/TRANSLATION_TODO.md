@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4628)
+## Лишние ключи (нигде не нужны) (4631)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -3244,6 +3244,7 @@
 - `quick.pick_note.attack`
 - `quick.pick_note.bonus`
 - `quick.pick_note.command`
+- `quick.pick_note.creature`
 - `quick.pick_note.item`
 - `quick.pick_note.macro`
 - `quick.pick_note.maneuver`
@@ -3252,6 +3253,7 @@
 - `quick.pick_note.skill`
 - `quick.pick_note.spell`
 - `quick.pick_note.stance`
+- `quick.pick_note.standard`
 - `quick.pick_note.status`
 - `quick.put`
 - `quick.retired.last_crit`
@@ -4584,6 +4586,7 @@
 - `trigger.fight_comfort`
 - `trigger.handled`
 - `trigger.source`
+- `trigger.summon_ended`
 - `warning.actions_short`
 - `warning.below_level`
 - `warning.block_outside_window`

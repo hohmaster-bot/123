@@ -6067,5 +6067,8 @@
  "gift.what.creatures": "Creature: {name}",
  "quick.kind.creature": "creature",
  "quick.kinds.creature": "Creatures",
- "catalog.field.creatures": "Cards of creatures"
+ "catalog.field.creatures": "Cards of creatures",
+ "quick.pick_note.creature": "A click on the cell: open the card, throw an attack or the damage of a creature, damage it, call it",
+ "quick.pick_note.standard": "A click on the cell does the standard maneuver: the same as in the list",
+ "trigger.summon_ended": "The summons is over: {target}"
 }

@@ -2,7 +2,7 @@
 companion exists) and the page of the open one in place of the sheet. Creatures(win) is the one keeper of a main window: the
 page, the windows of their own, the small windows of Lite; it listens to the Session and draws only what is on the screen.
 The combat, the log and Roll20 stay common: on the page stand the round, "Zero initiative" and the log."""
-from PySide6.QtCore import QObject, QSize, Qt
+from PySide6.QtCore import QObject, QSize, Qt, QTimer
 from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QScrollArea, QStackedWidget, QVBoxLayout, QWidget
 
@@ -110,6 +110,7 @@ class Strip(QWidget):
             p.customContextMenuRequested.connect(lambda _pos, c=p.cid: self.keeper.apart(c))
         self.portraits[p.cid] = p
         self.lay.addWidget(p)
+        p.show()                               # Qt shows it only later, and a hidden portrait has no width
 
 
 class CreaturePage(QWidget):
@@ -210,12 +211,20 @@ class Creatures(QObject):
                 self._mark_lite()
             return
         self.strip.refresh(self.now)
-        self.corner.adjustSize()
-        self.win.menuBar().setCornerWidget(self.corner)       # it is measured anew
-        self.corner.setVisible(True)
+        self.measure()
+        QTimer.singleShot(0, self.measure)     # once more when the window is laid out
         if self.now:
             self.page.show_card(self.now)
         self.stack.setCurrentIndex(1 if self.now else 0)
+
+    def measure(self):
+        """The corner of the menu takes the width of the portraits of now."""
+        if self.win.gone:
+            return
+        self.corner.layout().activate()
+        self.corner.adjustSize()
+        self.win.menuBar().setCornerWidget(self.corner)
+        self.corner.setVisible(True)
 
     def show_creature(self, cid):
         """The card of a companion in place of the sheet; "" = the character again."""

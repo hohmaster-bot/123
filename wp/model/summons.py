@@ -308,7 +308,7 @@ def tick(ch):
             if left <= 0:
                 counter += 1
                 notes.append(TriggerNote("%s%d" % (tv.NOTE_PREFIX, counter), SOURCE + c.cid, ENDED, "zero_initiative",
-                                         c.name))
+                                         "trigger.summon_ended", target=c.name))
                 ended.append(c.cid)
                 c = replace(c, rounds_left=0, active=False)
             else:
