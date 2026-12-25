@@ -59,9 +59,9 @@ def attack_name(tr, r):
 
 def numbered(tr, rows):
     """Package 90: ((id, name, ...), ...) of a list to choose from: two of one name get a number, "Dagger (1)", "Dagger (2)"."""
-    names = [r[1] for r in rows]
-    return tuple((r[0], tr("actives.same_name", name=r[1], n=names[:i + 1].count(r[1])) if names.count(r[1]) > 1 else r[1])
-                 + tuple(r[2:]) for i, r in enumerate(rows))
+    names = [name for _key, name, *_rest in rows]
+    return tuple((key, tr("actives.same_name", name=name, n=names[:i + 1].count(name)) if names.count(name) > 1 else name, *rest)
+                 for i, (key, name, *rest) in enumerate(rows))
 
 
 def stances(session):
