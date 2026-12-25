@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QLineEdit, QPushB
                                QVBoxLayout, QWidget)
 
 from wp.ui import components as cp
+from wp.ui import quick_drag
 from wp.ui import rule_links_ui as rlu
 from wp.ui import tab_logic as tl
 from wp.ui import tube_logic
@@ -211,6 +212,7 @@ class Page(QWidget):
         if self._tr is None or self.session is None or self.session.character is None:
             return
         self.show_data(self._tr, self.session)
+        self.block.win is None or quick_drag.page_source(self)
         for k in (REMOVE, EDIT) + self.EDITOR_ACTIONS:
             if k in self.buttons:
                 self.buttons[k].setVisible(bool(getattr(self.session, "editor_mode", False)))

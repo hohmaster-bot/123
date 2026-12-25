@@ -387,14 +387,14 @@ class MainWindow(QMainWindow):
         pick = QFileDialog.getSaveFileName if save else QFileDialog.getOpenFileName
         return pick(self, title, os.path.dirname(self.session.user_dir), kinds)[0]     # package 80: the data folder
 
-    def ask_text(self, title, label):
-        """A one-line text prompt (package 40 P5: the label of a new catalog file); tests set answer_text."""
+    def ask_text(self, title, label, default=None):
+        """default (package 87B) stands there already; then None = closed. A one-line text prompt (package 40 P5: the label of a new catalog file); tests set answer_text."""
         self.messages.append(label)
         if self.quiet:
-            return getattr(self, "answer_text", "")
+            return getattr(self, "answer_text", default or "")
         from PySide6.QtWidgets import QInputDialog
-        text, ok = QInputDialog.getText(self, title, label)
-        return text if ok else ""
+        text, ok = QInputDialog.getText(self, title, label, text=default or "")
+        return text if ok else "" if default is None else None
 
     def ask_int(self, title, label, default=0, lo=0):
         """Package 55: a number prompt (an enemy-side number: the vulnerabilities of the target); None when closed;

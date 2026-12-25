@@ -1,6 +1,6 @@
 """The exchanges of the downtime (package 87A R, [OWNER 2026-12-24]: "one clear button"): every exchange is one row with a
-big button that says what it takes and gives ("1 attention -> OT -4"); a press = exactly 1. Beside or under it, in small
-words, where the number comes from, and the number of now. What cannot be done is grey with the reason in the row. An
+big button that says what it takes and gives ("1 attention -> OT -4"); a press = exactly 1. Behind it in the SAME row, in small
+words (under it only where the width is not enough, package 87B), where the number comes from, and the number of now. What cannot be done is grey with the reason in the row. An
 attention row has its own small "Improve the course". The rows wrap, so nothing is cut off at any width. One class for
 the tabs "Downtime", "Injuries", "Base" and "Training"; the list is wp/app/data/downtime.json, the numbers a dry run of
 the commands (wp/app/actions.py)."""
@@ -165,9 +165,12 @@ class ActionRows(QWidget):
             line.addWidget(QLabel(now))
         if act.get("exchange"):
             line.addWidget(self._course(tr, s, act["exchange"]))
+        note = QLabel(". ".join(x[:1].upper() + x[1:] for x in (why, why_text(tr, act, actions.parts(s, act))) if x))
+        note.setObjectName("muted")
+        note.setWordWrap(True)
+        line.addWidget(note)                       # package 87B B-1.1 [OWNER]: behind the button, not under it
+        line.tail = self.texts[aid] = note
         self.box.addWidget(holder)
-        self.texts[aid] = self._note(". ".join(x[:1].upper() + x[1:] for x in (
-            why, why_text(tr, act, actions.parts(s, act))) if x))
         self.keys.append(aid)
 
     def _now(self, tr, ch, act):

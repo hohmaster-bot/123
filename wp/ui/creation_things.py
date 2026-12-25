@@ -1,10 +1,11 @@
 """Step 6 of the creation window (package 82 B4): the money as the second purse (bar, receipt), the things the
 character has and where they are, the catalog with what it can use first."""
 from PySide6.QtCore import QTimer
-from PySide6.QtWidgets import QComboBox, QLineEdit, QSpinBox, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QComboBox, QLabel, QLineEdit, QSpinBox, QVBoxLayout, QWidget
 
 from wp.app import creation_things as ct
 from wp.app import creation_gifts as gifts
+from wp.app import icons
 from wp.app import org_data
 from wp.app import ui_data
 from wp.i18n import i18n
@@ -12,6 +13,7 @@ from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui import creation_gift as gb
+from wp.ui import icons as ui_icons
 from wp.ui.brand_field import BrandField
 from wp.ui.brand_strip import BrandStrip
 from wp.ui.creation_bar import PurseBar
@@ -95,6 +97,7 @@ class ThingsPage(cw.Page):
             parts = [cw.label(thing.name, "row_label", False), cw.label(thing.place, "muted", False)]
             if thing.numbers:
                 parts.append(cw.label(thing.numbers, "muted", False))
+            parts += self.weight(thing)
             sign = gb.mark_of(tr, self.win, self.session, "items:" + thing.iid)
             if sign is not None:
                 parts.append(sign)
@@ -163,6 +166,16 @@ class ThingsPage(cw.Page):
         if len(found) > SHOWN:
             self.list.addWidget(cw.label(tr("creation.more_found", n=len(found) - SHOWN), "muted"))
 
+    def weight(self, thing):
+        """The square of light / medium / heavy behind the numbers (package 87B B-1.5)."""
+        if not thing.mark:
+            return []
+        toks, side = ui_icons.tokens(self.win)
+        out = QLabel()
+        out.setPixmap(ui_icons.pixmap(thing.mark, toks, side))
+        out.setToolTip(icons.word(self.tr, thing.mark))
+        return [out]
+
     def row(self, n, thing):
         tr = self.tr
         out = QWidget()
@@ -172,6 +185,7 @@ class ThingsPage(cw.Page):
         parts = [cw.label(thing.name, "row_label", False)]
         if thing.numbers:
             parts.append(cw.label(thing.numbers, "muted", False))
+        parts += self.weight(thing)
         if thing.price is not None:
             parts.append(cw.button(tr("creation.buy_for", n=self.money(thing.price)),
                                    lambda: self.take("catalog_buy", thing), focus="buy%d" % n))

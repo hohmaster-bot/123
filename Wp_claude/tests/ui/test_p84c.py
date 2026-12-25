@@ -86,17 +86,16 @@ def circle(w):
     return out
 
 
-@S.case("circle", "14 techniques: one page without the switch, aimed and aggressive keep their places; the marked one "
-        "comes first; switched on there are more pages", (True, True, "M13", True))
+@S.case("circle", "14 techniques (package 87B 8: eight a page, the last cell turns it): aimed and aggressive on the first page; the "
+        "marked one comes first; every page is there without a switch", (True, True, "M13", True))
 def _():
     s, w = with_techniques("c-circle", 14)
     cells, pages = circle(w)
     aimed, aggressive = w.tr("way.aimed"), w.tr("way.aggressive")
-    one = pages == 1 and cells[:2] == (aimed, aggressive)
+    one = pages == 3 and cells[:2] == (aimed, aggressive)
     s.dispatch("set_favorite", kind="maneuver", oid=next(m.mid for m in s.character.maneuvers if m.name == "M13"), on=True)
     first = circle(w)[0][2]
-    assert w.session_settings("menu_outer_scroll", on=True).ok
-    return one, len(cells) < geo_most(), first, circle(w)[1] > 1
+    return one, len(cells) < geo_most(), first, circle(w)[1] == 3
 
 
 def geo_most():

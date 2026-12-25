@@ -155,9 +155,13 @@ class CatalogList:
         """Package 79b D: the small picture before a name; a name without one keeps the same place."""
         codes = {i: ic.entry(s, self.rows[i].kind, self.rows[i].entry) for i, line in enumerate(lines) if line is not None}
         brands = self._brands(s, codes)          # package 85: the stamp of the shop beside the name
+        weights = {i: ic.entry_weight(self.rows[i].kind, self.rows[i].entry) for i in codes}
         if not any(codes.values()) and not brands:
             return
         toks, side = ui_icons.tokens(self.block.win, s)
+        at = self.cols.index("category") if "category" in self.cols else len(self.cols) - 1    # package 87B B-1.5
+        for i, mark in weights.items():
+            ui_icons.put_weight(self.table.item(i, at), mark, toks, side, ic.word(tr, mark))
         self.table.setIconSize(QSize(side + side, side) if brands else ui_icons.size(side))
         made = {}
         for i, code in codes.items():
@@ -165,10 +169,10 @@ class CatalogList:
             if (code, sign) not in made:
                 made[code, sign] = _beside(code, sign, toks, side) if brands else (
                     ui_icons.icon(code, toks, side) if code else ui_icons.blank(side))
-            cell, word = self.table.item(i, 0), ic.word(tr, code)
+            cell = self.table.item(i, 0)
             cell.setIcon(made[code, sign])
-            if word or name:
-                cell.setToolTip(NEWLINE.join(x for x in (cell.toolTip(), word, name) if x))
+            if name:
+                cell.setToolTip(NEWLINE.join(x for x in (cell.toolTip(), name) if x))
 
     def _brands(self, s, rows):
         """{row: (the name of the organisation, (stamp form, color))} of the rows whose entry names one."""

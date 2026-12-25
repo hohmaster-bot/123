@@ -270,6 +270,12 @@ Mechanism: ARCH/mechanisms.md#item-activation-tabs.
   automatically, except with the checkbox «Удалять, когда закончится» [OWNER, packages 69, 70] (items_tabs.md "«Количество»").
 - Optional field on_use_status (a status id in the container): using the consumable activates that status; if the
   status cannot be activated (already active, no charge...) the whole use is refused (assumption Q87).
+  Package 87B: a status that is not on the sheet does not refuse the use, the program only warns.
+- Package 87B: a pile of plain things (quantity above 1, no charges) goes by the piece like a consumable when it is used;
+  one plain thing only shows its text.
+- [OWNER, package 87B] Changing the weapon never costs actions (commands arm, take_hands): the free hand first, else the
+  hand it was last in; what is in the way goes into the bag. A remembered set of the hands (Character.hand_sets) is taken by
+  one press; what is gone is left out with a warning.
 - [OWNER, Q86] The older field count is removed; only quantity remains (old files: count is dropped on load; the
   weapon catalog uses quantity, e.g. bolts x10).
 - Tests: 3 potions of 5 L -> 15 L, after one use 10; at 0: spent, weight 0, still in the list; refusals; the status

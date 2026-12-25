@@ -81,11 +81,6 @@ def pixmap(code, toks, side, ink=None):
     return None
 
 
-def item_pixmap(session, it, gear, toks, side, ink=None):
-    """A thing in a list of things (the square of the class for armor and shields)."""
-    return pixmap(ic.item(session, it, gear), toks, side, ink)
-
-
 def thing_pixmap(session, it, gear, toks, side, ink=None):
     """THE picture of a thing (package 84): the doll, the item card; with the stamp of its brand."""
     return stamp.on_picture(pixmap(ic.thing(session, it, gear), toks, side, ink), org_data.stamp(session, it.iid), toks)
@@ -96,7 +91,7 @@ def item_icon(session, it, gear, toks, side, ink=None, selected=None, wide=False
     sign = org_data.stamp(session, it.iid)
 
     def one(color):
-        pm = item_pixmap(session, it, gear, toks, side, color)
+        pm = pixmap(ic.thing(session, it, gear), toks, side, color)
         return stamp.beside(pm, sign, toks, side) if wide else stamp.on_picture(pm, sign, toks)
     out = QIcon(one(ink))
     if selected:
@@ -113,6 +108,19 @@ def icon(code, toks, side, selected=None):
     if selected:
         out.addPixmap(pixmap(code, toks, side, selected), QIcon.Selected)
     return out
+
+
+def weight_words(tr, it):
+    """" (heavy armor)" behind a name in a menu, where a second picture has no place."""
+    word = ic.word(tr, ic.weight(it))
+    return " (%s)" % word if word else ""
+
+
+def put_weight(cell, code, toks, side, words):
+    """The square of the class of weight into a cell of a table (the type, or the last one with numbers), with its hover."""
+    if code and cell is not None:
+        cell.setIcon(QIcon(pixmap(code, toks, side)))
+        cell.setToolTip("\n".join(x for x in (words, cell.toolTip()) if x))
 
 
 def blank(side):

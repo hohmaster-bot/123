@@ -8,6 +8,7 @@ from wp.app import catalog_columns as columns
 from wp.app import creation as cr
 from wp.app import creation_rows as rows
 from wp.app import creation_view as cv
+from wp.app import icons
 from wp.app import ui_data
 from wp.commands import CommandError, dispatch
 from wp.model import attack_view
@@ -37,6 +38,7 @@ class Thing:
     price: object                      # in money, None: it can only be added for nothing
     warning: str = ""                  # "not trained: -4 to attack" / the armor penalty
     numbers: str = ""                  # package 83 A9: damage, type, crit, hands / AC, max Dex, penalty; weight
+    mark: str = ""                     # package 87B B-1.5: the square of the class of weight
 
 
 _Entry = namedtuple("_Entry", "entry kind name")
@@ -94,7 +96,8 @@ def catalog(tr, session, kind):
         if item is None:
             continue
         out.append(Thing(kind, e["id"], str(e.get("name") or e["id"]), rows.short(e.get("description") or e.get("text")),
-                         take.money_price(kind, e), warning(tr, made, item), numbers(tr, session, kind, e)))
+                         take.money_price(kind, e), warning(tr, made, item), numbers(tr, session, kind, e),
+                         icons.entry_weight(kind, e)))
     return sorted(out, key=lambda t: bool(t.warning))
 
 
@@ -112,6 +115,7 @@ class Owned:
     moves: tuple                       # ((button key, command, params), ...)
     step: object = None                # the key of the choice that brought it (the cross)
     numbers: str = ""                  # of the catalog entry it came from
+    mark: str = ""
 
 
 def owned(tr, session):
@@ -139,7 +143,7 @@ def owned(tr, session):
         take = step["params"].get("take") if step else None
         entry = ui_data.catalog_entry(session, *take) if take and take[0] in KINDS else None
         out.append(Owned(it.iid, it.name, place, warning(tr, ch, it), tuple(moves), step["key"] if step else None,
-                         numbers(tr, session, take[0], entry) if entry else ""))
+                         numbers(tr, session, take[0], entry) if entry else "", icons.weight(it)))
     return out
 
 

@@ -73,6 +73,11 @@ def _triggers(rows):
     return tuple(tg.Trigger(**{k: (dict(v) if k == "params" else v) for k, v in dict(t).items()}) for t in rows or ())
 
 
+def arms_from(entry):
+    """The weapons of a style (package 87B B-1.7): ((kind, needed level), ...)."""
+    return tuple((str(d["kind"]), int(d.get("level", 0))) for d in entry.get("arms") or () if d.get("kind"))
+
+
 def lines_from(entry):
     """The lines of the levels of a style (package 83 D1). ValueError / TypeError on broken data."""
     out = []

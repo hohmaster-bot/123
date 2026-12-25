@@ -22,6 +22,7 @@ from wp.ui.state_line import ScoreLine
 from wp.ui import header_block as hb
 from wp.ui import page_window
 from wp.ui import work_tabs
+from wp.ui import xp_window
 from wp.ui.blocks import Block
 from wp.ui.combat_tab import CombatBlock
 from wp.ui.flow_layout import FlowLayout
@@ -67,10 +68,15 @@ class LifeBlock(OnPlate, ResourcesBlock):
         self.name.setObjectName("title")
         self.name.setWordWrap(True)
         self.stats = hb.Stats(self.open_ability)
-        self.box.insertWidget(0, self.name)
+        self.xp_button = cp.by_key(QPushButton(), "xp_add")            # package 87B B-1.3
+        self.xp_button.clicked.connect(lambda _=False: xp_window.open_window(self.win))
+        head = QHBoxLayout()
+        head.addWidget(self.name, 1)
+        head.addWidget(self.xp_button)
+        self.box.insertLayout(0, head)
         self.box.insertWidget(1, self.stats)
         self.title.hide()
-        self.reads = tuple(self.reads) + ("sheet",)
+        self.reads = tuple(self.reads) + ("sheet", "training")
 
     def open_ability(self, a):
         from wp.ui import tab_abilities as tab
@@ -83,6 +89,9 @@ class LifeBlock(OnPlate, ResourcesBlock):
         sheet = self.session.view("sheet")
         self.name.setText(sheet.get("name", ""))
         hb.fill_stats(self.stats, self._tr, self.session, sheet.get("ability_table") or {})
+        xp = self.session.view("training")["experience"]
+        self.xp_button.setText(self._tr("xp.add"))
+        self.xp_button.setToolTip(self._tr("xp.add_tip", total=xp["total"], goal=xp["next_level_at"]))
         self.bars.hide()                   # the thickness of the bars is chosen in the main window
         self.account.hide()                # the counts of the day are not for a fight
         for b, text in HP_BUTTONS.items():

@@ -101,12 +101,12 @@ def hits(w):
 
 @S.case("twf", "combat.md Two-weapon fighting: two one-handed weapons -6 / -10; the light one in the off hand -4 / -8 (against the same attacks one "
         "by one); the button puts it off again; the off-hand attack is not pressed by itself and gets "
-        "half of the Str bonus (the grip off)", ((-6, -10), (-4, -8), (0, 0), False, "off"))
+        "half of the Str bonus; its record keeps its grip (87B, owner: either weapon may begin)", ((-6, -10), (-4, -8), (0, 0), False, "one"))
 def _():
     s, w, _p = kit.hero("twf")
     for it in s.character.items:
         if it.in_hands:
-            s.dispatch("unequip_item", iid=it.iid)
+            s.dispatch("unequip_hands", iid=it.iid)
     out = []
     for light in (False, True):
         s.dispatch("add_entry", collection="items", record=weapon("main%d" % light, "right"))

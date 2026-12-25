@@ -474,6 +474,20 @@
   "equip_hands": [
    "all"
   ],
+  "arm": [
+   "all"
+  ],
+  "take_hands": [
+   "all"
+  ],
+  "keep_hands": [
+   "items",
+   "log"
+  ],
+  "drop_hands": [
+   "items",
+   "log"
+  ],
   "equip_item": [
    "all"
   ],

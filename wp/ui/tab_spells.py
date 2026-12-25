@@ -21,6 +21,7 @@ from wp.app import spell_data as sd
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import quick_drag
 from wp.ui import icons as ui_icons
 from wp.ui import run_action as act
 from wp.ui import spell_picture
@@ -177,6 +178,9 @@ class SpellsPage(Page):
         if spell_picture.icon(self.session, spid, 1) is not None:
             acts["no_picture"] = menu.addAction(self._tr("spell_picture.drop"))
             acts["no_picture"].triggered.connect(lambda _=False: spell_picture.drop(win, spid))
+        for text, do in quick_drag.entries(win, quick_drag.cells(win, "spell", spid)):
+            acts["quick"] = menu.addAction(text)
+            acts["quick"].triggered.connect(lambda _=False, run=do: run())
         if not win.quiet:
             menu.popup(self.table.viewport().mapToGlobal(at or QPoint()))
         return acts

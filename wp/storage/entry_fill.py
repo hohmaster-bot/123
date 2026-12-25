@@ -80,8 +80,30 @@ def _spells(ch, app):
     return dataclasses.replace(ch, spells=tuple(out)) if tuple(out) != tuple(ch.spells) else ch
 
 
+def _groups(ch, app):
+    """Package 87B: a style of the catalog learned something (its own list of weapons); a thing whose entry was replaced by
+    another one (`replaced_by`) is of the kind and the groups of that one: name, price and numbers stay."""
+    from wp.catalog import store
+    from wp.model.mastery import node_from_entry
+    changed = _changes(app, "groups")
+    if any(n.gid in changed for n in ch.weapons):
+        now = {e["id"]: e for e in store.load_shipped("weapon_groups").entries}
+        ch = dataclasses.replace(ch, weapons=tuple(
+            _merged(n, node_from_entry(changed[n.gid]), node_from_entry(now[n.gid]), ("weapon", "title", "picks"))
+            if n.gid in changed and n.gid in now else n for n in ch.weapons))
+    if not changed or not any(it.kind == "weapon" for it in ch.items):
+        return ch
+    gone = {e["id"]: e for e in store.load_shipped("weapons").entries if e.get("replaced_by")}
+    if not any(it.wkind in gone for it in ch.items):
+        return ch
+    return dataclasses.replace(ch, items=tuple(
+        dataclasses.replace(it, wkind=gone[it.wkind]["wkind"], groups=tuple(gone[it.wkind]["groups"]), required_level=0,
+                            qualification="") if it.wkind in gone else it for it in ch.items))
+
+
 def fill(ch, app):
     """The character of a file written by the version app with what its abilities learned since."""
+    ch = _groups(ch, app) if app else ch
     ch = _spells(ch, app) if app and ch.spells else ch
     changed = _changes(app) if app else {}
     if not changed:

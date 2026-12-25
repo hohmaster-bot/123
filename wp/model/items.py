@@ -54,6 +54,7 @@ MW_NOT_WORKING = "not_working"
 MW_ENCHANT_ACTIVE = "enchant_active"
 
 
+MISC = "misc"
 HANDS_SLOT, ARMOR_SLOT, POUCH_SLOT = "hands", "armor", "belt_pouch"   # ids of wp/catalog/data/doll_slots.json
 BASE_KIND = "base"                     # read only: a catalog entry / an old file of this kind = immaterial
 UNARMED, UNARMED_KIND = "unarmed", "unarmed_combat"   # the start card and its catalog card (copies share the card)
@@ -79,6 +80,11 @@ def charged(it):
 def expendable(it):
     """A thing with a quantity that is used up (package 70 B: arrows, potions, scrolls): see the module text."""
     return it.consumable or it.kind == AMMO
+
+
+def stack(it):
+    """A plain thing of the bag that lies there by the piece (three rations): using one makes it a consumable (87B B-1.11)."""
+    return not expendable(it) and not charged(it) and it.kind in ("", MISC) and it.quantity > 1 and not _typed_slot(it) and not it.base_buff
 
 
 def slot_of(it):

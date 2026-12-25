@@ -1,13 +1,14 @@
 """One cell of the quick panel (package 74, UI/DESIGN_SYSTEM.md 10.4): the own picture, a line picture or the short name in
 the middle, the key in the upper corner, charges / a quantity / rounds / a bonus in the lower one; dimmed when a press
 would be refused now; a status that is on has the accent border. Painted, so a cell keeps its size whatever it holds."""
-from PySide6.QtCore import QRect, QRectF, Qt
+from PySide6.QtCore import QRect, QRectF, Qt, QTimer
 from PySide6.QtGui import QColor, QFont, QPainter, QPixmap
 from PySide6.QtWidgets import QPushButton
 
 from wp.app import quick_cells as qc
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
+from wp.ui import quick_drag
 from wp.ui import slot_icons as si
 from wp.ui import stamp
 
@@ -25,6 +26,8 @@ class QuickCell(QPushButton):
         self.setContextMenuPolicy(Qt.CustomContextMenu)
         self.setFocusPolicy(Qt.TabFocus)       # a click leaves no focus ring: it would look like "on"
         self.state, self.cell, self.key = None, {}, ""
+        self.dropped = None                    # package 87B: what is done with a thing dragged here
+        self.setAcceptDrops(True)
         self.colors, self.scale = {}, 1.0
 
     def show_cell(self, tr, cell, state, key):
@@ -39,6 +42,16 @@ class QuickCell(QPushButton):
     def set_look(self, colors, scale):
         self.colors, self.scale = colors, scale
         self.update()
+
+    def dragEnterEvent(self, event):
+        if self.dropped is not None and quick_drag.read(event.mimeData()) is not None:
+            event.acceptProposedAction()
+
+    def dropEvent(self, event):
+        cell = quick_drag.read(event.mimeData())
+        if cell is not None and self.dropped is not None:
+            event.acceptProposedAction()
+            QTimer.singleShot(0, self, lambda: self.dropped(cell))
 
     # ------------------------------------------------------------ what it shows (tests read it too)
     def corner_font(self):

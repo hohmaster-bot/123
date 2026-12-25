@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (QAbstractSpinBox, QApplication, QComboBox, QDialo
 
 from wp.app import quick_cells as qc
 from wp.ui import roll_copy as rc
+from wp.ui import quick_drag
 from wp.ui import quick_run
 from wp.ui import slot_icons as si
 from wp.ui.dialog_size import SizedDialog
@@ -152,6 +153,7 @@ class QuickPanel(QWidget):
             i, c = len(self.cells), QuickCell(self)
             c.clicked.connect(lambda _=False, i=i: self.press(i))
             c.customContextMenuRequested.connect(lambda at, i=i: self.open_menu(i, at))
+            c.dropped = lambda cell, i=i: quick_drag.put(self.host.win, cell, i)
             c.set_look(self.colors, self.scale)
             c.show_cell(self.tr, {}, None, "")
             self.cells.append(c)
@@ -171,8 +173,7 @@ class QuickPanel(QWidget):
 
     # ------------------------------------------------------------ the size by hand (the editor mode)
     def save(self, **fields):
-        return self.host.win.session_settings("profile_set", mode=qc.CLASSIC,
-                                              pid=self.session.profile(qc.CLASSIC).get("id"), **fields)
+        return quick_drag.keep(self.host.win, fields)      # package 87B: one step of the undo
 
     def drag(self, side, moved):
         """The edge moved by so many px: the new number of columns / rows, shown at once and saved when it is dropped."""

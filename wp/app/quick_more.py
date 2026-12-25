@@ -4,6 +4,7 @@ share them: one kind, one press). Qt-free; what a press does: wp/ui/quick_run.py
 page = a page of Lite (in the full window: its tab); attack = a row of the attack list (id = the attack record); maneuver =
 a maneuver of the sheet (the program has no "use" for one: a press shows its numbers, nothing is spent); stance = a feat that
 is a stance (a press chooses it, one more press drops it)."""
+from wp.app import hand_rows as hr
 from wp.app import special_rows as sr
 from wp.app import org_data
 from wp.app import icons as ic
@@ -60,12 +61,30 @@ def stances(session):
     return stance_view(session.character).stances if session.character is not None else ()
 
 
+def ability_cells(session, fid):
+    """((kind, id), ...) of an ability: its presses, its switch or the ability itself; a stance is a stance."""
+    if any(s.fid == fid for s in stances(session)):
+        return ((qc.STANCE, fid),)
+    f = next((f for f in session.character.feats if f.fid == fid), None)
+    if f is None:
+        return ()
+    own = tuple((qc.ABILITY, fid + qc.ACTIVE + a.aid) for a in f.actives)
+    return own + (((qc.ABILITY, fid),) if not own or any(b.startswith("statuses:") for b in f.brought) else ())
+
+
+def everywhere(session, tr, text, skill_name=None):
+    """Package 87B B-1.11: one search over all kinds: ((id, name, hover, kind), ...)."""
+    return tuple(row + (kind,) for kind in qc.KINDS for row in qc.choices(session, tr, kind, text, skill_name))[:qc.LIMIT]
+
+
 def rows(session, tr, kind):
     """((id, name, hover), ...) of the chooser."""
     if kind == qc.PAGE:
         return [(p["id"], ld.page_name(tr, p), "") for p in ld.pages(session)]
     if session.character is None:
         return []
+    if kind == qc.SET:                 # package 87B B-1.12
+        return [(hid, name, words) for hid, name, words, _gone in hr.sets(session)]
     if kind == qc.ATTACK:
         return [(r["id"], attack_name(tr, r), "") for r in attacks(session)]
     if kind == qc.MANEUVER:
@@ -132,7 +151,16 @@ def _standard(session, tr, cell):
     return qc.State(r["name"], "%+d" % r["number"], text=r["text"])
 
 
-_SHOW = {qc.PAGE: _page, qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANCE: _stance, qc.STANDARD: _standard}
+def _set(session, tr, cell):
+    r = next((r for r in hr.sets(session) if r[0] == cell["id"]), None)
+    if r is None:
+        return None
+    _hid, name, words, gone = r
+    return qc.State(name, active=hr.held(session, cell["id"]), why=tr("arms.set_gone") if gone else "", text=words,
+                    slot="hands")
+
+
+_SHOW = {qc.SET: _set, qc.PAGE: _page, qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANCE: _stance, qc.STANDARD: _standard}
 
 
 def state(session, tr, cell):

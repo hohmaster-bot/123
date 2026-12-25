@@ -30,7 +30,7 @@ def gear(s):
 
 
 def code(s, name):
-    return ic.item(s, item(s, name), gear(s))
+    return ic.thing(s, item(s, name), gear(s))
 
 
 def cell_row(w, name):
@@ -57,8 +57,9 @@ def _shipped():
     return cs.load_shipped("weapons").entries
 
 
-@S.case("squares", "armor green / yellow / red, shields green / yellow / red; the word is in the hover", (
-        ("light", "medium", "heavy", "light", "medium", "heavy"), True, "m:armor:heavy"))
+@S.case("squares", "armor green / yellow / red, shields green / yellow / red; the word is in the hover; package 87B: at the end of "
+        "the line, beside the name the ordinary picture", (
+        ("light", "medium", "heavy", "light", "medium", "heavy"), True, ("s:armor", "m:armor:heavy", True)))
 def _():
     s, w = hero("d-squares")
     colours = tuple(ic.colour_of(ic.square(side, cat)) for side, cat in (
@@ -66,8 +67,9 @@ def _():
         (ic.SHIELDS, "light"), (ic.SHIELDS, "heavy"), (ic.SHIELDS, "tower")))
     s.dispatch("add_entry", collection="items", record=Item("plate", "Plate", armor=9, armor_type="heavy"))
     p, r = cell_row(w, "Plate")
-    word = w.tr("choice.category.heavy")
-    return colours, word in p.table.item(r, 0).toolTip(), code(s, "Plate")
+    word, last = w.tr("weight.armor.heavy"), p.table.item(r, p.table.columnCount() - 1)
+    return (colours, word in p.table.item(r, 0).toolTip() and word in last.toolTip(),
+            (code(s, "Plate"), ic.weight(item(s, "Plate")), not last.icon().isNull()))
 
 
 @S.case("size", "16 px beside a text of 13 px (100 %), at 150 % the text is 20 px and the picture 25; a row is not higher for it", (16, 25, True, False))
@@ -135,12 +137,14 @@ def _():
     return attacks.widgets[(got["kind"], got["id"])]["button"].icon().isNull(), ic.attack(s, got)
 
 
-@S.case("catalog", "names of the catalog have the pictures; a shield says its class on hover", (False, True))
+@S.case("catalog", "names of the catalog have the pictures; a shield says its class on hover (87B: at the column of the "
+        "category)", (False, True))
 def _():
     s, w = hero("d-catalog")
     p = catalog(w, "armor_shields")
     cell = p.table.item(row(p, "buckler"), 0)
-    return cell.icon().isNull(), w.tr("choice.category.light") in cell.toolTip()
+    kind = p.table.item(row(p, "buckler"), p.cols.index("category"))
+    return cell.icon().isNull() or kind.icon().isNull(), w.tr("weight.shield.light") in kind.toolTip()
 
 
 @S.case("chooser", "the form of a weapon and of a group chooses the picture by its look", (True, True, 29))

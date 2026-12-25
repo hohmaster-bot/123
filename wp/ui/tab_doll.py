@@ -13,6 +13,9 @@ from PySide6.QtWidgets import (QGridLayout, QHBoxLayout, QLabel, QMenu, QPushBut
 
 from wp.app import gear_data as gd
 from wp.ui import components as cp
+from wp.ui import arms_menu
+from wp.ui import quick_drag
+from wp.ui import run_action as act
 from wp.ui import gear_logic as gl
 from wp.ui import icons as ui_icons
 from wp.ui import slot_icons as si
@@ -107,6 +110,9 @@ class DollPage(GearPage):
         self.ready_title = QLabel()
         self.ready_title.setObjectName("block_title")
         self.placed, self.menu, self.held = None, None, {}
+        self.keep = cp.by_key(QPushButton(), "keep")         # package 87B B-1.12: a set of both hands
+        self.keep.clicked.connect(lambda _=False: arms_menu.ask_keep(self.block.win, self.run))
+        self.extra.insertWidget(0, self.keep)
 
     # ------------------------------------------------------------ layout
     def eventFilter(self, obj, event):
@@ -176,6 +182,11 @@ class DollPage(GearPage):
             cp.state(tile, cp.WARNING if it is not None and any(gear["marks"][iid]) else "")
         self.figure.setPixmap(si.pixmap("figure", colors["muted"], FIGURE_PX, FIGURE_LINE))
         self.ready_title.setText(tr("gear.ready"))
+        self.keep.setText(tr("arms.keep"))
+        self.keep.setToolTip(tr("arms.keep_tip"))
+        self.keep.setEnabled(any(self.held.get(e) for e in gd.HAND_ENTRIES))
+        for entry, tile in self.tiles.items() if self.block.win is not None else ():
+            quick_drag.source(self.block.win, tile, lambda _pos, e=entry: self.quick_cells(self.held.get(e, "")))
         self._ready(tr, s, gear, gl.in_place(s.character.items, gear, gd.READY), colors)
         self.table.hide()
         self.empty.setVisible(False)
@@ -197,6 +208,11 @@ class DollPage(GearPage):
             t.setToolTip(self.hover(s, it, gear))
             self.ready_row.addWidget(t, i // READY_COLS, i % READY_COLS)
             self.ready_tiles[it.iid] = t
+            if self.block.win is not None:
+                quick_drag.source(self.block.win, t, lambda _pos, i=it.iid: self.quick_cells(i))
+
+    def quick_cells(self, iid):
+        return quick_drag.cells(self.block.win, "item", iid) if iid else []
 
     def pick(self, iid):
         """A press on a stamp: the tile of the thing gets the focus (the doll has no table)."""
@@ -240,7 +256,7 @@ class DollPage(GearPage):
         s = self.session
         gear, colors = s.view("items")["gear"], self.colors(s)
         toks, side = ui_icons.tokens(self.block.win, s)
-        return [(gl.name_text(it), lambda iid=it.iid: self.run("equip_to_slot", iid=iid, slot=entry, swap=True),
+        return [(gl.name_text(it) + ui_icons.weight_words(self._tr, it), lambda iid=it.iid: act.take_arm(self.block.win if entry in gd.HAND_ENTRIES else None, self.run, iid, slot=entry),
                  ui_icons.item_icon(s, it, gear, toks, side, colors["text"])) for it in items]
 
     def click(self, entry):

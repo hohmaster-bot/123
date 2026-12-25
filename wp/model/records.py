@@ -42,11 +42,12 @@ def is_shield(item):
     return item.kind == SHIELD or bool(item.shield_type)
 
 
-def attack_groups(item):
-    """Groups an item can attack with: its weapon groups; a shield without groups attacks as an
+def attack_groups(item, ch=None):
+    """Groups an item can attack with: its weapon groups (with ch: and every style of the sheet that names it, 87B); a shield without groups attacks as an
     improvised weapon of group Contact (owner, package 5). Other items: none."""
-    if item.groups:
-        return tuple(item.groups)
+    own = tuple(item.groups) if ch is None else mst.groups(ch, item)
+    if own:
+        return own
     return (CONTACT,) if is_shield(item) else ()
 
 
@@ -65,7 +66,7 @@ def read(ch, r):
     it = next((x for x in ch.items if x.iid == r.item), None)
     if it is None or r.item == UNARMED or itm.unarmed(it) or natural.is_ref(r.item):
         return r
-    allowed = tuple(mst.ways(ch, it)) + attack_groups(it)
+    allowed = tuple(mst.ways(ch, it)) + attack_groups(it, ch)
     if not allowed or r.group in allowed:
         return r
     return replace(r, group=mst.auto_way(ch, it) or allowed[0])

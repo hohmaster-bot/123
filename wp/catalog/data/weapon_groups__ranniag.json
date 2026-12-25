@@ -23,6 +23,7 @@
    "style": true,
    "scale": 3,
    "difficulty": 1,
+   "arms": [{"kind": "me_knuckles", "level": 3}, {"kind": "dagger", "level": 3}, {"kind": "liquid_flame", "level": 6}],
    "parents": [],
    "basic": false,
    "stance_only": true,
@@ -124,7 +125,6 @@
      "level": 10,
      "text": "Поджигание врагов с помощью Искры накапливается бесконечно; за каждый d6 огня КС растёт на 2. От горения всё ещё можно избавиться тремя комплексными действиями.",
      "kinds": [
-      "me_dagger",
       "dagger"
      ]
     },
@@ -245,7 +245,6 @@
      "special": {
       "strikes": 3,
       "only_kinds": [
-       "me_dagger",
        "dagger"
       ]
      }
@@ -304,7 +303,6 @@
      "special": {
       "roll": "none",
       "only_kinds": [
-       "me_dagger",
        "dagger"
       ]
      }
@@ -411,6 +409,7 @@
    "style": true,
    "scale": 3,
    "difficulty": 1,
+   "arms": [{"kind": "verdante_wand", "level": 3}, {"kind": "string_instrument", "level": 4}, {"kind": "wind_instrument", "level": 4}],
    "parents": [],
    "basic": false,
    "stance_only": true,
@@ -677,6 +676,7 @@
    "style": true,
    "scale": 3,
    "difficulty": 1,
+   "arms": [{"kind": "longbow", "level": 3}, {"kind": "composite_longbow", "level": 4}, {"kind": "siege_bow", "level": 4}, {"kind": "cqb", "level": 6}],
    "parents": [],
    "basic": false,
    "stance_only": false,

@@ -51,7 +51,7 @@ def shows(entry, mid, value=None):
 def listed(session, entries):
     mid = mid_of(session)
     value = choice(mid)
-    return [e for e in entries if shows(e, mid, value)]
+    return [e for e in entries if shows(e, mid, value) and not e.get("replaced_by")]     # package 87B: one thing, one entry
 
 
 def name(tr, module):

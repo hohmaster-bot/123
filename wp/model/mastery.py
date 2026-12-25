@@ -8,6 +8,7 @@ from wp.model import group_sources as gs
 from wp.model import items as itm
 from wp.model.character import NAMED, WeaponEntry
 
+BASIC_GROUP = "basic_simple"           # wp/catalog/weapons_catalog.py BASIC
 UNARMED_NODE = "unarmed_combat"        # the branch of the fist (wp/catalog/weapons_catalog.py)
 
 
@@ -49,18 +50,56 @@ def level(ch, wid):
     return max(got, own_level(ch, base)) if base else got
 
 
+def groups(ch, it):
+    """The groups a thing can be used with (package 87B B-1.7): the ones written at it, then every style of the sheet whose
+    own list names its kind, whoever sold it."""
+    own = tuple(it.groups)
+    return own + tuple(e.gid for e in ch.weapons if e.gid not in own and e.arms and e.works_in(ch)
+                       and e.arm_level(it.wkind) is not None)
+
+
+def needed(ch, gid, it):
+    """The level this thing needs in this group (below it: -4): from the list of the style, else from the card; a basic group
+    needs none, a named weapon what the group it continues needs."""
+    if is_named(gid):
+        got = groups(ch, it)
+        if any(_basic(ch, g) for g in got):
+            return 0
+        gid = continued(ch, it)
+    if _basic(ch, gid):
+        return 0
+    n = node(ch, gid)
+    level = n.arm_level(it.wkind) if n is not None else None
+    return it.required_level if level is None else level
+
+
+def _basic(ch, gid):
+    n = node(ch, gid)
+    return gid == BASIC_GROUP or n is not None and n.weapon.basic
+
+
+def unskilled(ch, gid, it):
+    """Is the level below what the thing needs in this group (the -4)?"""
+    return level(ch, gid) < needed(ch, gid, it)
+
+
+def trained(ch, it):
+    """The fitting groups the character has a level in: two or more = the player chooses with which one."""
+    return tuple(g for g in groups(ch, it) if own_level(ch, g) > 0)
+
+
 def continued(ch, it):
     """The group a weapon with its own name continues (RULES/weapons.md): the one chosen at the thing, else a style
     before a plain group, then the highest level; a tie = the first one. "" = none."""
-    if it is None or not it.groups:
+    if it is None or not groups(ch, it):
         return ""
-    if it.continues in it.groups:
+    if it.continues in groups(ch, it):
         return it.continues
 
     def rank(gid):
         n = node(ch, gid)
         return (n is not None and not n.weapon.basic, n is not None and n.style, own_level(ch, gid))
-    return max(it.groups, key=rank)
+    return max(groups(ch, it), key=rank)
 
 
 def continued_of(ch, wid):
@@ -109,7 +148,7 @@ def level_with(ch, it, gid):
     if it is None or itm.unarmed(it):
         wids.append(UNARMED_NODE)
     if it is not None:
-        wids += [g for g in it.groups if g != gid and g in catalog and gid in wpn.ancestors(catalog, g)]
+        wids += [g for g in groups(ch, it) if g != gid and g in catalog and gid in wpn.ancestors(catalog, g)]
         wids.append(named_id(it.iid))
     return max(own_level(ch, w) for w in wids)           # own: a named weapon lends no level to another group
 
@@ -117,7 +156,7 @@ def level_with(ch, it, gid):
 def level_in_use(ch, gid, kinds=()):
     """THE LEVEL with the weapons of the group (of one of the kinds) in the hands now; none = the level of the group."""
     from wp.model import records as rec                  # it imports this module
-    held = [it for it in ch.items if itm.in_hand(it) and gid in rec.attack_groups(it) and (not kinds or it.wkind in kinds)]
+    held = [it for it in ch.items if itm.in_hand(it) and gid in rec.attack_groups(it, ch) and (not kinds or it.wkind in kinds)]
     if held:
         return max(level_with(ch, it, gid) for it in held)
     if any(it.groups or it.kind == "weapon" for it in ch.items if itm.in_hand(it)):
@@ -138,19 +177,20 @@ def can_be_named(it):
 
 
 def ways(ch, it):
-    out = tuple(it.groups)
+    out = groups(ch, it)
     if can_be_named(it) and node(ch, named_id(it.iid)) is not None:
         out += (named_id(it.iid),)
     return out
 
 
 def auto_way(ch, it):
-    """The way with the highest level, a tie = the first one (assumption of the architect, combat.md). Package 85: the
-    weapon by its name wins over the group it continues (it has everything that group has, and its own)."""
+    """The way chosen at the thing (package 87B), else one without the -4 with the highest level, a tie = the first one
+    (combat.md). Package 85: the weapon by its name wins over the group it continues (it has everything that group has, and
+    its own)."""
     out = ways(ch, it)
     if not out:
         return ""
-    best = max(out, key=lambda w: level(ch, w))
+    best = it.continues if it.continues in out else max(out, key=lambda w: (not unskilled(ch, w, it), level(ch, w)))
     named = named_id(it.iid)
     if named in out and best == continued(ch, it) and level(ch, named) >= level(ch, best):
         return named
@@ -176,7 +216,7 @@ def node_from_entry(entry):
                        title=str(entry.get("name", "")), style=bool(entry.get("style", False)),
                        maneuvers=maneuvers, stances=stances, pools=pools, lines=gs.lines_from(entry),
                        stance_only=bool(entry.get("stance_only", False)),
-                       module=str(entry.get("module", "")), unarmed=bool(entry.get("unarmed", False)))
+                       module=str(entry.get("module", "")), unarmed=bool(entry.get("unarmed", False)), arms=gs.arms_from(entry))
 
 
 def slots(weapon_level):

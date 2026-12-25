@@ -12,10 +12,13 @@ Session command (D25)."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMenu, QPushButton, QVBoxLayout, QWidget
 
+from wp.app import quick_cells as qc
 from wp.app import rule_links as rl
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import roll_copy as rc
+from wp.ui import arms_menu
+from wp.ui import quick_drag
 from wp.ui import rule_links_ui as rlu
 from wp.app import standard_rows as sdr
 from wp.app import strikes as st
@@ -77,7 +80,7 @@ class CombatBlock(Block):
         self.top.addWidget(self.round)
         for key in HITS:
             self._button(key, self.low)
-        for key in ("rest", "rare", FOLD):
+        for key in ("arms", "rest", "rare", FOLD):
             self._button(key, self.low)
         self.buttons[FOLD].hide()
         self.pressure = PressureRow(self)      # package 58 (GP20): the pressure, only in combat
@@ -170,6 +173,11 @@ class CombatBlock(Block):
             self.buttons[key].setText(text)
         self.buttons["zero"].setToolTip(tr("combat.zero_hint"))
         self.buttons["log"].setText(tr("fight.button"))
+        self.buttons["arms"].setText(tr("arms.button"))
+        self.buttons["arms"].setToolTip(tr("arms.tip"))
+        for key in qc.COMMANDS if self.win is not None else ():
+            if key in self.buttons:            # package 87B: a button of the block goes into the quick panel too
+                quick_drag.source(self.win, self.buttons[key], lambda _pos, k=key: quick_drag.cells(self.win, qc.COMMAND, k))
         kept = bool(self.session.fight_lines())
         self.buttons["log"].setEnabled(kept or c["in_combat"])
         self.buttons["log"].setToolTip(tr("fight.button_tip" if kept else "fight.button_off"))
@@ -299,6 +307,9 @@ class CombatBlock(Block):
             return None if self.win is None else open_page(self.win, "rest")
         if key == "rare":
             return self.open_rare()
+        if key == "arms":                      # package 87B B-1.12
+            at = self.buttons[key]
+            return arms_menu.open_menu(self.win, self.run, at.mapToGlobal(at.rect().bottomLeft()))
         if key == "ways":
             return self.open_moves()
         if key == FOLD:

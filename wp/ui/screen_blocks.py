@@ -19,10 +19,12 @@ from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QPushBut
 from wp.app import ladder_text as lt
 from wp.app import number_tips as nt
 from wp.ui import params_logic as pl
+from wp.app import quick_cells as qc
 from wp.ui import components as cp
 from wp.ui.blocks import Block
 from wp.ui.flow_layout import FlowLayout
 from wp.ui import roll_copy as rc
+from wp.ui import quick_drag
 from wp.ui.roll_copy import SAVES
 from wp.ui.score_cell import ScoreCell
 from wp.ui.sources_dialog import open_sources
@@ -155,6 +157,8 @@ class ParametersBlock(GridBlock):
         for nid, cell in self.cells.items():
             if nid in SAVES:               # package 79b E: the right mouse button copies the roll of a save
                 rc.context(win, cell, (("roll.copy", lambda n=nid: rc.copy_check(win, n, win.tr("number." + n))),))
+            if nid in qc.NUMBERS:              # package 87B: into the quick panel
+                quick_drag.source(win, cell, lambda _pos, n=nid: quick_drag.cells(win, qc.BONUS, n))
 
     def retranslate(self, tr):
         super().retranslate(tr)

@@ -5,12 +5,14 @@ from PySide6.QtWidgets import (QButtonGroup, QDialog, QHBoxLayout, QLabel, QLine
                                QPushButton, QVBoxLayout)
 
 from wp.app import quick_cells as qc
+from wp.app import quick_more as qm
 from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.flow_layout import FlowLayout
 
-ID, NAME, TIP = 0, 1, 2                # a row of choices
+ID, NAME, TIP, KIND = 0, 1, 2, 3                # a row of choices
+ALL = "all"                            # every kind at once
 LIST = (380, 300)                      # px at 100 %: the least list
 
 
@@ -18,11 +20,11 @@ class QuickChooser(SizedDialog, QDialog):
     def __init__(self, win, session, tr, cell=None):
         super().__init__(win)
         self.win, self.session, self.tr_, self.cell, self.rows = win, session, tr, None, ()
-        self.kind = (cell or {}).get("kind") or qc.COMMAND
+        self.kind = (cell or {}).get("kind") or ALL
         self.setWindowTitle(tr("quick.choose_title"))
         lay, flow = QVBoxLayout(self), FlowLayout()
         self.kinds, group = {}, QButtonGroup(self)
-        for k in qc.KINDS:
+        for k in (ALL,) + qc.KINDS:
             b = self.kinds[k] = cp.kind(QPushButton(tr("quick.kinds." + k)), cp.SEGMENT)
             b.setCheckable(True)
             b.setChecked(k == self.kind)
@@ -61,10 +63,13 @@ class QuickChooser(SizedDialog, QDialog):
         self.fill()
 
     def fill(self, chosen=None):
-        self.rows = qc.choices(self.session, self.tr_, self.kind, self.search.text(), tl.skill_name)
+        text = self.search.text()
+        every = self.kind == ALL or bool(text.strip())       # package 87B B-1.11: one search over all kinds
+        self.rows = (qm.everywhere(self.session, self.tr_, text, tl.skill_name) if every else
+                     [r + (self.kind,) for r in qc.choices(self.session, self.tr_, self.kind, text, tl.skill_name)])
         self.list.clear()
         for row in self.rows:
-            it = QListWidgetItem(row[NAME])
+            it = QListWidgetItem("%s (%s)" % (row[NAME], self.tr_("quick.kind." + row[KIND])) if every else row[NAME])
             it.setToolTip(row[TIP])
             it.setData(Qt.UserRole, row[ID])
             self.list.addItem(it)
@@ -74,7 +79,7 @@ class QuickChooser(SizedDialog, QDialog):
     def _describe(self, i):
         """What a press on such a cell will do."""
         if self.rows:
-            text = self.tr_("quick.pick_note." + self.kind)
+            text = self.tr_("quick.pick_note." + self.rows[max(0, i)][KIND])
         else:
             text = self.tr_("quick.no_macros" if self.kind == qc.MACRO and not self.search.text() else "quick.none")
         self.note.setText(text)
@@ -89,6 +94,6 @@ class QuickChooser(SizedDialog, QDialog):
         i = self.list.currentRow()
         if not 0 <= i < len(self.rows):
             return False
-        self.cell = {"kind": self.kind, "id": self.rows[i][ID], "name": self.rows[i][NAME]}
+        self.cell = {"kind": self.rows[i][KIND], "id": self.rows[i][ID], "name": self.rows[i][NAME]}
         self.accept()
         return True

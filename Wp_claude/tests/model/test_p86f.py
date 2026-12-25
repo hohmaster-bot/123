@@ -65,7 +65,7 @@ def _():
     run(s, "set_active_stance", fid=STANCE[ME])
     s.character = replace(s.character, balance_current=30)
     run(s, "use_maneuver", mid=TAIL)
-    dagger, knuckles = dice(s, "me_dagger"), dice(s, "me_knuckles")
+    dagger, knuckles = dice(s, "dagger"), dice(s, "me_knuckles")
     on = s.character.active_stance
     s.character = replace(s.character, active_stance=None)
     off = dice(s, "me_knuckles")

@@ -9,6 +9,7 @@ from wp.app import throw_rows as tw
 from wp.app import ui_data
 from wp.ui import gear_logic as gl
 from wp.ui import tab_logic as tl
+from wp.ui import roll_copy as rc
 from wp.ui import throw_ui
 
 NEWLINE = "\n"
@@ -156,12 +157,20 @@ def item_keys(session, it):
     return gl.applicable(it, gear, view) | ({"unequip"} if gear["places"][it.iid] in (gd.DOLL, gd.HANDS) else set())
 
 
-def wear_item(session, run, it, key):
-    """key: "equip" (the doll), "hands" or "unequip" (from the one or the other)."""
+def wear_item(session, run, it, key, win=None):
+    """key: "equip" (the doll), "hands" or "unequip" (from the one or the other); win = who asks for the style of a weapon."""
     if key == "unequip":
         held = session.view("items")["gear"]["places"][it.iid] == gd.HANDS
         return run("unequip_hands" if held else "unequip_item", iid=it.iid)
-    return run("equip_item", iid=it.iid, swap=True) if key == "equip" else run("equip_hands", iid=it.iid)
+    return run("equip_item", iid=it.iid, swap=True) if key == "equip" else take_arm(win, run, it.iid)
+
+
+def take_arm(win, run, iid, **where):
+    """Package 87B: a thing into the hand, then its style when there is a choice; where: slot = that hand of the doll."""
+    r = run("equip_to_slot", iid=iid, swap=True, **where) if where else run("arm", iid=iid)
+    if win is not None and r is not None and r.ok:
+        rc.ask_style(win, run, iid)
+    return r
 
 
 # ------------------------------------------------------------------ statuses

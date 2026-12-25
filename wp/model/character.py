@@ -23,6 +23,7 @@ from wp.core.weapons import Pick, Weapon
 from wp.model.class_types import ClassInfo, ClassNumber, Metamagic, QualificationAbility, SpellDamage, SpellStatus
 from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
+from wp.model.hand_sets import HandSet
 from wp.model.training_taken import TrainingTaken
 from wp.model.maneuver_records import GroupStance, Maneuver, Special, StyleLine, Usage, WeaponEntry
 from wp.model.notebook import Court, Drive, Lens, Quest, Quirk, Story
@@ -442,6 +443,7 @@ class Character:
     moves_last_round: int = 0          # and of the round before
     round_uses: Dict[str, int] = field(default_factory=dict)      # technique id -> its presses in this round
     target_counts: Dict[str, int] = field(default_factory=dict)   # technique id -> the last number of targets asked for
+    hand_sets: Tuple[HandSet, ...] = ()   # package 87B B-1.12: remembered hands (commands/arm_cmds.py)
     start_strip: bool = False          # package 83 D3: the strip "a battle starts" is open (model/start_strip.py)
     start_used: Tuple[str, ...] = ()   # the pressed buttons of that strip
     class_id: str = ""                 # one class (package 25 B); "" = no class: BAB / saves typed by hand as before

@@ -125,9 +125,15 @@ def without_item(ch, iid):
 def use_consumable(ch, iid="", n=1):
     """Use n of a consumable (gear.md "Consumables", package 13 D): quantity -n, refused below 0 and while its cooldown
     runs; package 70: a thing with charges (a wand) spends a charge the same way (spend_charge). At quantity 0 the
-    thing stays (spent, grey, weight 0) unless it is marked to be deleted. on_use_status: that status is activated; if it cannot be activated, the whole use is refused (assumption Q87)."""
+    thing stays (spent, grey, weight 0) unless it is marked to be deleted. on_use_status: that status is activated; if it cannot be activated, the whole use is refused (assumption Q87); a
+    status that is not on the sheet only warns (package 87B)."""
+    from wp.commands import container_cmds as cc  # package 52: requirements warn, never block
     it = ch.item(iid)
     n = int(n)
+    if itm.stack(it):                  # package 87B B-1.11: a pile of plain things is used up by the piece
+        it = replace(it, consumable=True)
+        ch = _put(ch, it)
+    warnings = cc.use_warnings(ch, it)
     if itm.counter_of(it) is None:
         raise CommandError("%s is not a consumable" % it.name, "not_consumable", values=(it.name,))
     if n < 1:
@@ -146,16 +152,16 @@ def use_consumable(ch, iid="", n=1):
                                values=("item", iid, cool))
         left = itm.with_counter(it, have - n)
         new = _put(ch, us.with_values("item", left, cool=rounds) if rounds > 0 else left)
-    if it.on_use_status:
-        from wp.commands import combat_cmds as cc
-        st = next((s for s in new.statuses if s.sid == it.on_use_status), None)
-        if st is None:
-            raise CommandError("%s activates status %r, which is not on the sheet" % (it.name, it.on_use_status), "activates_status_which_not", values=(it.name, it.on_use_status))
-        new, started = cc._start(new, st)
+    st = next((s for s in new.statuses if s.sid == it.on_use_status), None) if it.on_use_status else None
+    if it.on_use_status and st is None:    # package 87B B-1.11: the player used it; the effect is told at the table
+        warnings = list(warnings) + ["use_status_missing"]
+    if st is not None:
+        from wp.commands import combat_cmds
+        new, started = combat_cmds._start(new, st)
         if it.aftermath:               # package 56: the aftermath of this use comes when the status ends
             started = replace(started, aftermath=it.aftermath, aftermath_ask=it.aftermath_ask,
                               aftermath_rule=it.aftermath_rule, aftermath_n=it.aftermath_n)
-        new = cc._put_status(new, started)
+        new = combat_cmds._put_status(new, started)
     source, changed = "item:" + it.iid, {}
     for _ in range(n if it.on_use else 0):      # package 73: the one-time part of the use (wp/commands/changes.py)
         new, got = changes.run(new, it.on_use, source)
@@ -166,9 +172,8 @@ def use_consumable(ch, iid="", n=1):
         new, done = aftermath.apply(new, "item:" + it.iid, it.aftermath, it.aftermath_ask, it.aftermath_rule,
                                     it.aftermath_n)
         after = ((it.name,) + done,)
-    from wp.commands import container_cmds as cc  # package 52: requirements warn, never block
     return commit(new, "use_consumable", "%s -%d (%d left)" % (it.name, n, have - n),
-                  dict({"warnings": cc.use_warnings(ch, it)}, **dict({"aftermath": after} if after else {},
+                  dict({"warnings": warnings}, **dict({"aftermath": after} if after else {},
                                                                      **({"changes": changed} if changed else {}))))
 
 

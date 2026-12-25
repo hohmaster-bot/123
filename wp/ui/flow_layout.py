@@ -18,6 +18,7 @@ class FlowLayout(QLayout):
         super().__init__(parent)
         self._items = []
         self._gap = spacing
+        self.tail = None               # package 87B B-1.1: a text that stands behind the others in the row while it fits
         self.setContentsMargins(0, 0, 0, 0)
 
     def addItem(self, item):
@@ -69,7 +70,8 @@ class FlowLayout(QLayout):
     def minimumSize(self):
         size = QSize()
         for it in self._items:
-            size = size.expandedTo(it.minimumSize())
+            if self.tail is None or it.widget() is not self.tail:      # it wraps: it never asks for a width
+                size = size.expandedTo(it.minimumSize())
         m = self.contentsMargins()
         return size + QSize(m.left() + m.right(), m.top() + m.bottom())
 
@@ -82,6 +84,8 @@ class FlowLayout(QLayout):
             if w is not None and w.isHidden():
                 continue
             hint = it.sizeHint()
+            if w is not None and w is self.tail:
+                hint = self._tail(w, r.right() + 1 - x if line > 0 else r.width(), r.width())
             nx = x + hint.width() + self._gap
             if nx - self._gap > r.right() + 1 and line > 0:
                 self._row(row, y, line, test)
@@ -91,6 +95,15 @@ class FlowLayout(QLayout):
             x, line = nx, max(line, hint.height())
         self._row(row, y, line, test)
         return y + line - rect.y() + m.bottom()
+
+    @staticmethod
+    def _tail(label, left, whole):
+        """The explanation of a row: one line behind the buttons while it fits there, else under them over the whole width."""
+        label.ensurePolished()
+        one = label.fontMetrics().horizontalAdvance(label.text()) + label.fontMetrics().averageCharWidth()
+        if one <= left:
+            return QSize(one, label.fontMetrics().height())
+        return QSize(whole, label.heightForWidth(whole))
 
     @staticmethod
     def _row(row, y, line, test):

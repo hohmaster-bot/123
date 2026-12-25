@@ -51,8 +51,8 @@ def colour_of(code):
 
 
 def word(tr, code):
-    """The class of weight of a square in words, "" for another picture."""
-    return tr("choice.category." + code.rsplit(":", 1)[1]) if code.startswith(SQUARE) else ""
+    """The class of weight of a square in words ("heavy armor", "light shield"), "" for another picture."""
+    return tr("weight." + code[len(SQUARE):].replace(":", ".")) if code.startswith(SQUARE) else ""
 
 
 def weapon(session, own="", groups=(), card=""):
@@ -104,15 +104,23 @@ def thing(session, it, gear):
         return weapon(session, it.icon, it.groups, "" if it.icon else card_icon(session, it))
     if it.base_buff:
         return SLOT_MARK + (BUFF_USE if usable(it) else BUFF)
-    return SLOT_MARK + gd.icon_kind(it, gear)
+    kind = gd.icon_kind(it, gear)
+    return SLOT_MARK + (ARMOR if kind == gd.THING and it.armor_type else kind)
 
 
-def item(session, it, gear):
-    """A thing in the LISTS of things: like thing(), but armor and shields show the square of their class of weight."""
-    mark = square(SHIELDS, it.shield_type) if it.kind == SHIELD or it.shield_type else square(ARMOR, it.armor_type)
-    if mark and it.iid != gd.UNARMED and not gd.picture(session, it.iid):
-        return mark
-    return thing(session, it, gear)
+def weight(it):
+    """The square of the class of weight of armor and shields, "" for any other thing (package 87B B-1.5 [OWNER]: it stands
+    at the type or at the end of the line with the numbers, never beside the name: there it looked like a brand)."""
+    if it is None or it.iid == gd.UNARMED:
+        return ""
+    return square(SHIELDS, it.shield_type) if it.kind == SHIELD or it.shield_type else square(ARMOR, it.armor_type)
+
+
+def entry_weight(kind, e):
+    """The same of a catalog entry."""
+    if kind != "armor_shields":
+        return ""
+    return square(SHIELDS if e.get("kind") == SHIELDS else ARMOR, e.get("category"))
 
 
 def entry(session, kind, e):
@@ -122,7 +130,7 @@ def entry(session, kind, e):
     if kind == "weapon_groups":
         return weapon(session, e.get("icon"))
     if kind == "armor_shields":
-        return square(SHIELDS if e.get("kind") == SHIELDS else ARMOR, e.get("category"))
+        return WEAPON_MARK + SHIELD_PICTURE if e.get("kind") == SHIELDS else SLOT_MARK + ARMOR
     if kind != "items":
         return ""
     if e.get("base_buff") or e.get("kind") == BASE_KIND:

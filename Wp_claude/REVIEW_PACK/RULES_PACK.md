@@ -689,9 +689,9 @@ same tick. A free attack by a maneuver is not built.
   thrown from. A switch with a price is paid by the throw and goes off; a free one stays on. First the maximum with all
   bonuses, then x2; the x2 takes the add-ons too. Tests (3d6+9): `3d6+9`, `(3d6+9)*2`, `18+9`, `(18+9)*2` = 54,
   `(3d6+9+1d8)*2`.
-- The tick «крит» [OWNER, replaces every multiplying by a crit]: a crit multiplies NO damage. It throws the confirmation (the
-  attack roll once more, +0 for a weapon x2, +4 for x3, +8 for x4) and the damage unchanged. Test: longbow x3, +7, 1d8+3:
-  `1d20+7+4` and `1d8+3`. No sum with the first roll, no degree of an injury, no question about sizes.
+- NO CRIT IN THE PROGRAM [OWNER 2026-12-24, 87B, replaces the tick «крит» of 87A: "I would forget the crit and remove it, too
+  much trouble. Write into the description of the attack that the confirmation is such and such, and that is all"]. The line of
+  an attack says «крит 19-20 ×2, подтверждение +0» (×3: +4, ×4: +8); the player throws it himself; no damage is multiplied.
 - Several strikes or targets: «Попало: 1 2 3», the damage that many times. A new round takes the last attack away (the
   combat log still throws its damage again).
 - Together (the old way): the free switches that are on are in the first damage; the ticks throw a new one «вместо прошлого».
@@ -2445,6 +2445,12 @@ Mechanism: ARCH/mechanisms.md#item-activation-tabs.
   automatically, except with the checkbox «Удалять, когда закончится» [OWNER, packages 69, 70] (items_tabs.md "«Количество»").
 - Optional field on_use_status (a status id in the container): using the consumable activates that status; if the
   status cannot be activated (already active, no charge...) the whole use is refused (assumption Q87).
+  Package 87B: a status that is not on the sheet does not refuse the use, the program only warns.
+- Package 87B: a pile of plain things (quantity above 1, no charges) goes by the piece like a consumable when it is used;
+  one plain thing only shows its text.
+- [OWNER, package 87B] Changing the weapon never costs actions (commands arm, take_hands): the free hand first, else the
+  hand it was last in; what is in the way goes into the bag. A remembered set of the hands (Character.hand_sets) is taken by
+  one press; what is gone is left out with a warning.
 - [OWNER, Q86] The older field count is removed; only quantity remains (old files: count is dropped on load; the
   weapon catalog uses quantity, e.g. bolts x10).
 - Tests: 3 potions of 5 L -> 15 L, after one use 10; at 0: spent, weight 0, still in the list; refusals; the status
@@ -2706,6 +2712,21 @@ Owner words: a personal weapon is of the same style or its direct continuation, 
 - Tests: style 6 with picks in 5 and 6, knife by name 0 -> level 6 and both picks; knife 7 with its own pick in 5 -> own
   in 5, the style's in 6, 7 free; the style written later; the style taken off; two groups; a status «×3» of the style
   goes down by an ordinary attack. A character without a named weapon: nothing changes.
+
+#### A style has its own list of weapons [OWNER 2026-12-24, package 87B]
+Owner words: "the dagger is the same for everybody; when you put it on you choose with which style you use it, one or the
+other. There is no sense in separate items for a style".
+- The style (field `arms` of the group: kind of weapon + the level it needs HERE) names its weapons; a thing fits its own
+  groups and every style of the sheet whose list names its kind, whoever sold it (mastery.groups / needed, the one place).
+- The needed level belongs to the pair style + weapon: the plain dagger needs nothing in the basic group and 3 (Любитель)
+  in Me liquescit. Without a line in the list: the level of the thing. Below it -4. Nothing changed in the numbers:
+  dagger, knuckles, wand, long bow 3; instruments, composite and siege bow 4; liquid flame, CQB 6.
+- Which one is used: the choice of the player («Продолжает» = the same field), else the best one without the -4.
+- Two or more TRAINED fitting groups and nothing chosen: the question «Каким стилем?» when the thing is taken in the hand;
+  the right button on the attack changes it at once, free, one undo. The basic group is not trained: no question.
+- The row and the hover say why the -4 stands: the needed level, his level, the price of the next one.
+- An entry with `replaced_by` is offered nowhere; who has it keeps the name and the price, it is of the kind of the other.
+- Tests: test_p87b_styles.py.
 
 #### Weapon card details [OWNER]
 - Shield as a weapon [OWNER, package 5]: a shield can be used as a weapon, improvised (group "Contact") or as a

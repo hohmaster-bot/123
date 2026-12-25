@@ -18,11 +18,13 @@ from wp.app import icons as ic
 from wp.app import quick_more as qm
 from wp.app import special_rows as sr
 from wp.app import standard_rows as sdr
+from wp.app import style_pick
 from wp.app import strikes as st
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
 from wp.ui import roll_copy as rc
+from wp.ui import quick_drag
 from wp.ui import strike_strip as strip
 from wp.ui import tab_logic as tl
 from wp.ui.flow_layout import FlowLayout
@@ -105,7 +107,7 @@ def hit_tip(tr, r):
     """To hit with every bonus and penalty by name (the hover of the button; the radial menu shows it too)."""
     tip = lines_tip(tr, tr("attack.what.hit"), r["to_hit"], r["hit_lines"])
     if r.get("unqualified"):           # package 78
-        tip = tr("attack.tip.unqualified") + NL + tip
+        tip = NL.join(x for x in (tr("attack.tip.unqualified"), r.get("lack", ""), tip) if x)
     if r.get("pair"):
         light, a, b, full = r["pair"]
         tip = NL.join((tr("attack.pair.light" if light else "attack.pair.plain", name=light, a=signed(a) if a else "0", b=signed(b) if b else "0"),
@@ -290,6 +292,7 @@ class AttackList(QWidget):
             entries += [("with:" + rid, lambda x=mid, y=rid: rc.copy_standard(win, x, y),
                          tr("std.with_weapon", name=n, number="%+d" % v)) for rid, n, v in r["with"]]
             rc.context(win, name, tuple(entries))
+            quick_drag.source(win, name, lambda _pos, x=mid: quick_drag.cells(win, "standard", x))
             out = {"name": name, "numbers": number, "copy": copy}
             for w in out.values():
                 w.setToolTip(tip)
@@ -348,6 +351,7 @@ class AttackList(QWidget):
                 w.setToolTip(tip)
         rc.context(win, name, (("roll.copy", press),
                                ("roll.copy_cmb", lambda: rc.copy_maneuver(win, mid, cmb=True, record=rid))))
+        quick_drag.source(win, name, lambda _pos: quick_drag.cells(win, "maneuver", mid))
         out["star"] = self._star(tr, mid)
         for w in out.values():
             line.addWidget(w)
@@ -410,6 +414,12 @@ class AttackList(QWidget):
         kind = QLabel(tl.label(tr, "attack.type." + r["type"], r["type"]))
         kind.setObjectName("muted")
         out = {"button": b, "damage": dmg, "crit": crit, "type": kind}
+        why = style_pick.lack(self.block.session, r["group"], r["weapon"], tr) if r["unqualified"] else ""
+        if why:                            # package 87B B-1.7: what is missing for the -4 to go
+            b.setToolTip(hit_tip(tr, dict(r, lack=why)))
+            out["lack"] = QLabel(cut(why))
+            out["lack"].setObjectName("muted")
+            out["lack"].setToolTip(why)
         if r["from"]:                      # a natural attack (package 76): who gives it; the editor mode: its numbers there
             out["from"] = QLabel(tr("attack.from", name=r["from"]))
             out["from"].setObjectName("muted")
@@ -432,7 +442,8 @@ class AttackList(QWidget):
             copy = rc.button(win, lambda: rc.copy_attack(win, self.block.run, rid))
             copy.setEnabled(r["available"])
             rc.context(win, b, (("roll.copy", lambda: rc.copy_attack(win, self.block.run, rid)),)
-                       + rc.attack_ways(win, self.block.run, rid) + (("special.form.new", lambda: from_attack(win, rid)),))
+                       + rc.attack_ways(win, self.block.run, rid) + rc.style_ways(win, self.block.run, r["weapon"]) + (("special.form.new", lambda: from_attack(win, rid)),))
+            quick_drag.source(win, b, lambda _pos: quick_drag.cells(win, "attack", rid))
             out = dict([("button", b), ("copy", copy)] + [(k, w) for k, w in out.items() if k != "button"])
         for w in out.values():
             line.addWidget(w)
@@ -478,4 +489,5 @@ class AttackList(QWidget):
         for w in (name, nums):
             rc.context(win, w, (("roll.copy", lambda: rc.copy_maneuver(win, mid)),
                                 ("roll.copy_cmb", lambda: rc.copy_maneuver(win, mid, cmb=True))))
+            quick_drag.source(win, w, lambda _pos: quick_drag.cells(win, "maneuver", mid))
         return {"name": name, "numbers": nums, "cost": cost, "star": star, "copy": copy}

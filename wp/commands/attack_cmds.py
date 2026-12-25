@@ -129,7 +129,7 @@ def add_attack(ch, iid="", group="", grip="one", stat="", rid=""):
             raise CommandError("a finesse weapon is held in one hand or the off-hand only (owner)", "finesse_weapon_held_one")
     else:
         it = ch.item(iid)
-        groups = mst.ways(ch, it) if it.groups else rec.attack_groups(it)     # a shield without groups: Contact
+        groups = mst.ways(ch, it) if it.groups else rec.attack_groups(it, ch)     # a shield without groups: Contact
         if not groups:
             raise CommandError("%s is not a weapon" % it.name, "not_weapon", values=(it.name,))
         group = group or groups[0]

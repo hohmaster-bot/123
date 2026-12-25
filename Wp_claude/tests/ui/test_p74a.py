@@ -16,7 +16,7 @@ S = Suite("test_p74a")
 
 # ------------------------------------------------------------------ what a cell runs
 @S.case("empty", "10.4: 8 cells in one row at the bottom of the centre column; a click on an empty one opens the chooser with "
-        "the eight kinds; nothing is run", (8, 1, "quick", True, list(qc.KINDS), 0))
+        "the eight kinds; nothing is run", (8, 1, "quick", True, ["all"] + list(qc.KINDS), 0))
 def _():
     s, w, p = hero("empty")
     n = len(s.character.log)

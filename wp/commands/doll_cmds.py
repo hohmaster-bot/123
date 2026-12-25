@@ -32,7 +32,8 @@ def _fits(it, slot):
 def equip_to_slot(ch, iid="", slot="", swap=False):
     _check_entry(slot)
     if slot in dl.HAND_ENTRIES:
-        r = attack_cmds.equip_hands(ch, iid=iid, side=dl.HAND_ENTRIES[slot])
+        from wp.commands import arm_cmds       # package 87B B-1.12: what is in the way goes into the bag
+        r = (arm_cmds.arm if swap else attack_cmds.equip_hands)(ch, iid=iid, side=dl.HAND_ENTRIES[slot])
         return commit(r.state, "equip_to_slot", "%s in %s" % (iid, slot))
     it = ch.item(iid)
     item_cmds.check_wearable(ch, it)

@@ -13,6 +13,7 @@ from wp.app import roll_text as rt
 from wp.app import special_rows as sr
 from wp.app import standard_rows as sdr
 from wp.app import strikes as st
+from wp.app import style_pick
 from wp.ui import components as cp
 from wp.ui import roll20_ui
 
@@ -220,6 +221,22 @@ def attack_ways(win, run, rid):
             ("way.aggressive", lambda: copy_attack(win, run, rid, pd.AGGRESSIVE))) + both
 
 
+def style_ways(win, run, iid):
+    """Package 87B B-1.7: another trained style for the same weapon: at once, free, also in a fight."""
+    return tuple(("style:" + gid, lambda g=gid: run("set_weapon_continues", iid=iid, group=g),
+                  win.tr("style.now" if now else "style.use", name=name))
+                 for gid, name, now in style_pick.options(win.session, iid))
+
+
+def ask_style(win, run, iid):
+    """The thing was just taken in the hand: with which style (two or more trained ones fit, none chosen yet)."""
+    found = style_pick.to_ask(win.session, iid)
+    if not found:
+        return None
+    got = win.ask_choice(win.tr("style.ask"), tuple((g, name) for g, name, _now in found), next(g for g, _n, now in found if now))
+    return run("set_weapon_continues", iid=iid, group=got) if got else None
+
+
 def copy_standard(win, mid, record="", run=None):
     """A press of a maneuver everybody has (package 83 E): the number without a weapon or with the armed thing."""
     tr, session = win.tr, win.session
@@ -331,6 +348,8 @@ def cell_extras(win, run, cell):
         out.append(("copy", tr("roll.copy"), lambda: copy_attack(win, run, oid), oid in free))
         out.append(("free", tr("attack.free"), lambda: free_attack(win, run, oid), may))
         out += [(key.split(".")[-1], tr(key), do, oid in free) for key, do in attack_ways(win, run, oid)]
+        weapon = next((r["weapon"] for r in ar.rows(session) if r["kind"] == "attack" and r["id"] == oid), "")
+        out += [(key, text, do, True) for key, do, text in style_ways(win, run, weapon)]
     elif kind == qc.STANDARD:
         row = sdr.row(session, tr, oid)
         for rid, name, number in row["with"] if row else ():
@@ -348,18 +367,27 @@ def cell_extras(win, run, cell):
 def context(win, widget, entries):
     """The right mouse button: entries = ((text key, action[, the words]), ...); widget.roll_menu() makes the menu (the
     tests too)."""
-    def make():
+    fresh = getattr(widget, "roll_entries", None) is None
+    widget.roll_entries = tuple(entries)
+    if not fresh:                          # the rows were drawn again: the menu is there already
+        return
+
+    def make(pos=None):
+        from wp.ui import quick_drag
         menu = QMenu(widget)
         widget.roll_actions = {}
-        for key, do, *words in entries:
+        source = getattr(widget, "quick_source", None)       # package 87B: "To the quick access"
+        found = source.find(pos if pos is not None else QPoint()) if source is not None else []
+        more = tuple(("quick:%d" % n, do, text) for n, (text, do) in enumerate(quick_drag.entries(win, found)))
+        for key, do, *words in widget.roll_entries + more:
             widget.roll_actions[key] = menu.addAction(words[0] if words else win.tr(key))
             widget.roll_actions[key].triggered.connect(lambda _=False, run=do: run())
         widget.menu_shown = menu
         return menu
 
     def show(pos):
-        menu = make()
-        if not win.quiet:
+        menu = make(pos)
+        if not win.quiet and widget.roll_actions:
             menu.popup(widget.mapToGlobal(pos))
     widget.roll_menu = make
     widget.setContextMenuPolicy(Qt.CustomContextMenu)

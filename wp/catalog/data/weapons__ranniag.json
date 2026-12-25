@@ -40,9 +40,11 @@
    "name": "Кинжал (Mē liquescit)",
    "sample": false,
    "module": "ranniag",
+   "wkind": "dagger",
+   "replaced_by": "dagger",
    "kind": "weapon",
    "groups": [
-    "me_liquescit"
+    "basic_simple"
    ],
    "price_sp": 2,
    "damage_small": "1d4",
@@ -52,7 +54,6 @@
    "range_ft": 10,
    "weight_l": 1,
    "dmg_type": "S",
-   "qualification": "Любитель",
    "finesse": true,
    "hands": 1,
    "durability": 10,

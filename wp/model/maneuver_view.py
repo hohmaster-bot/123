@@ -73,8 +73,8 @@ def counts_attack(m):
     return bool(m.required_tags or m.to_hit)
 
 
-def weapon_tags(item):
-    return set(rec.attack_groups(item)) | ({item.wkind} if item.wkind else set())
+def weapon_tags(item, ch=None):
+    return set(rec.attack_groups(item, ch)) | ({item.wkind} if item.wkind else set())
 
 
 def matches(m, tags):
@@ -108,9 +108,9 @@ def needed(ch, m, it):
     """The level a technique of a group needs with the weapon it: the larger of the level written at it and the one
     the weapon itself needs (its qualification, what takes away the -4); a group without qualification: the written
     one alone."""
-    if it is None or rec.is_basic(ch, m.required_group):
+    if it is None:
         return m.required_level
-    return max(m.required_level, it.required_level)
+    return max(m.required_level, mst.needed(ch, m.required_group, it))
 
 
 def _numbers(ch, m, item_id, record, it=None):
@@ -165,7 +165,7 @@ def view_one(ch, m):
     if natural_only:
         entries += [_numbers(ch, m, r.item, r) for r in spc.natural_records(ch)]
     for it in () if pair or natural_only or what == spc.UNARMED else _held_weapons(ch):
-        if what != spc.ANY and not matches(m, weapon_tags(it)) or not spc.kind_fits(m, it.wkind):
+        if what != spc.ANY and not matches(m, weapon_tags(it, ch)) or not spc.kind_fits(m, it.wkind):
             continue
         r = rec.main_record(ch, it.iid) or rec.default_record(ch, it)      # package 77: the attack the list shows
         if r is None:

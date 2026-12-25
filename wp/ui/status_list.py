@@ -16,6 +16,7 @@ from PySide6.QtWidgets import QCheckBox, QFrame, QHBoxLayout, QLabel, QMenu, QPu
 
 from wp.app import status_list as sl
 from wp.ui import components as cp
+from wp.ui import quick_drag
 from wp.ui import run_action as act
 from wp.ui import tab_logic as tlg
 from wp.ui.flow_layout import FlowLayout
@@ -74,7 +75,13 @@ class StatusBox(QFrame):
         self.name.setToolTip(tip)
         self.setContextMenuPolicy(Qt.CustomContextMenu)
         self.customContextMenuRequested.connect(lambda at: self.menu().popup(self.mapToGlobal(at)))
+        for w in (self, self.name) if block.win is not None else ():
+            quick_drag.source(block.win, w, lambda _pos: self.quick_cells(), menu=False)
         self.set_full(True)
+
+    def quick_cells(self):
+        """Package 87B: what this row becomes in the quick panel."""
+        return quick_drag.cells(self.block.win, "status", "sid:" + self.it.key) if self.it.what == sl.STATUS else []
 
     def _picture(self):
         path = sl.picture(self.block.session, self.it)
@@ -181,6 +188,8 @@ class StatusBox(QFrame):
                 a.setChecked(box.isChecked())
                 a.triggered.connect(lambda on, t=text: b.condition(t, on))
                 acts["condition:" + text] = a
+        for text, do in quick_drag.entries(b.win, self.quick_cells()) if b.win is not None else ():
+            add("quick", text, do)
         m.acts = acts
         self.last_menu = m
         return m

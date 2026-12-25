@@ -122,7 +122,8 @@ def _read_again(n, entry):
     """The node with what the entry says now; grades, picks and prices stay."""
     fresh = mst.node_from_entry(entry)
     return replace(n, title=fresh.title or n.title, style=fresh.style, maneuvers=fresh.maneuvers,
-                   stances=fresh.stances, pools=fresh.pools, lines=fresh.lines, stance_only=fresh.stance_only)
+                   stances=fresh.stances, pools=fresh.pools, lines=fresh.lines, stance_only=fresh.stance_only,
+                   arms=fresh.arms)
 
 
 @command
@@ -187,12 +188,21 @@ def set_mastery_pick(ch, wid="", slot=0, bonus=""):
 
 @command
 def set_weapon_continues(ch, iid="", group=AUTO):
-    """Package 85: which group a weapon trained by name continues; "" = automatic."""
+    """Package 85, 87B B-1.7: with which group / style the weapon is used (one trained by name continues it); "" =
+    automatic. The attack record of the thing follows."""
     it = ch.item(iid)
-    if group and group not in it.groups:
+    if group and group not in mst.groups(ch, it):
         raise CommandError("%s is not of that group" % it.name, "not_way", values=(it.name,))
-    new = replace(ch, items=tuple(replace(x, continues=group) if x.iid == iid else x for x in ch.items))
+    new = _chosen(ch, iid, group)
+    record = rec.main_record(new, iid)
+    if record is not None and not mst.is_named(record.group):
+        way = mst.auto_way(new, new.item(iid))
+        new = replace(new, attacks=tuple(replace(r, group=way) if r.rid == record.rid else r for r in new.attacks))
     return commit(new, "set_weapon_continues", "%s continues %s" % (iid, group or "automatic"), {"name": it.name})
+
+
+def _chosen(ch, iid, group):
+    return replace(ch, items=tuple(replace(x, continues=group) if x.iid == iid else x for x in ch.items))
 
 
 def _plain_record(r, it):
@@ -209,6 +219,8 @@ def set_weapon_use(ch, iid="", way=AUTO):
         raise CommandError("%s is not a weapon" % it.name, "not_weapon", values=(it.name,))
     if way and way not in mst.ways(ch, it):
         raise CommandError("%s cannot be used so" % it.name, "not_way", values=(it.name,))
+    if way and not mst.is_named(way) or not way and mst.node(ch, mst.named_id(iid)) is None:
+        ch = _chosen(ch, iid, way)     # package 87B: the use and "continues" are one choice
     record = rec.main_record(ch, iid)
     if record is None:
         if not way:

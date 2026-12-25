@@ -370,7 +370,7 @@ def _():
         kit.settle()
     theirs = item(s2, "Hatchet")
     from wp.app import icons as ic
-    return (not s.editor_mode, all(got), theirs.icon, ic.item(s2, theirs, s2.view("items")["gear"])[2:],
+    return (not s.editor_mode, all(got), theirs.icon, ic.thing(s2, theirs, s2.view("items")["gear"])[2:],
             "copy_code" in card.buttons)
 
 

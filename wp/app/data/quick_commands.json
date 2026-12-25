@@ -10,6 +10,8 @@
   {"id": "zero", "title": "combat.zero", "how": "run", "command": "tick", "icon": "M6 3h12M6 21h12M8 3c0 6 8 6 8 9s-8 3-8 9M16 3c0 6-8 6-8 9s8 3 8 9"},
   {"id": "spend_action", "title": "quick.command.spend_action", "how": "run", "command": "spend_actions", "params": {"n": 1}, "icon": "M8 5v14l11-7z"},
   {"id": "spend_reaction", "title": "quick.command.spend_reaction", "how": "run", "command": "spend_reaction", "params": {"n": 1}, "icon": "M13 2L5 14h6l-1 8 8-12h-6z"},
+  {"id": "arms", "title": "arms.button", "how": "arms", "icon": "M4 4l10 10M4 4h4M4 4v4M12 16l4-4M14 14l5 5M20 8a4 4 0 0 0-6-3M14 5h-1M14 5V2"},
+  {"id": "xp_add", "title": "xp.add", "how": "xp", "icon": "M12 5v14M5 12h14"},
   {"id": "move", "title": "move.button", "how": "run", "command": "move", "icon": "M4 12h13M12 6l6 6-6 6M4 7h5M4 17h5"},
   {"id": "move_step", "title": "moving.step", "how": "moving", "way": "step", "icon": "M4 12h13M12 6l6 6-6 6M4 7h5M4 17h5"},
   {"id": "move_step_out", "title": "moving.step_out", "how": "moving", "way": "step_out", "icon": "M4 12h13M12 6l6 6-6 6M4 7h5M4 17h5"},

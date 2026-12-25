@@ -70,11 +70,16 @@ def sheet_button(p):
     return p.measure(SHEET, p.s["body"]) + 2 * p.s["pad"]
 
 
+def xp_button(p):
+    """The small button "+ experience" beside the bar (package 87B)."""
+    return p.measure(words(p)("xp.add"), p.s["body"]) + 2 * p.s["pad"] + p.s["gap"]
+
+
 def header_fixed(p, state="header"):
     """The header without the ability cells: portrait, the name block (at least), experience, the sheet button, gaps,
     edges."""
     s = p.s
-    return 2 * s["head"] + name_least(state, p) + s["xp_w"] + sheet_button(p) + (len(PARTS) + 1) * s["gap"] + 2 * s["pad"]
+    return 2 * s["head"] + name_least(state, p) + s["xp_w"] + sheet_button(p) + xp_button(p) + (len(PARTS) + 1) * s["gap"] + 2 * s["pad"]
 
 
 def header_plan(width, p):

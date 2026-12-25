@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4355)
+## Лишние ключи (нигде не нужны) (4412)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -94,6 +94,16 @@
 - `actives.launch.vulnerabilities`
 - `actives.over`
 - `actives.took`
+- `arms.button`
+- `arms.drop`
+- `arms.keep`
+- `arms.keep_ask`
+- `arms.keep_tip`
+- `arms.none`
+- `arms.off`
+- `arms.set_gone`
+- `arms.sets`
+- `arms.tip`
 - `attack.button`
 - `attack.cost_actions`
 - `attack.cost_reactions`
@@ -1168,6 +1178,11 @@
 - `downtime.share`
 - `downtime.share_tip`
 - `downtime.top`
+- `downtime.top.attention`
+- `downtime.top.comfort`
+- `downtime.top.ov`
+- `downtime.top.ov_craft`
+- `downtime.top.training`
 - `downtime.why.base`
 - `downtime.why.base_least`
 - `downtime.why.course`
@@ -1907,6 +1922,7 @@
 - `journal.cmd.add_template`
 - `journal.cmd.adjust_value`
 - `journal.cmd.apply_status`
+- `journal.cmd.arm`
 - `journal.cmd.attention_quests`
 - `journal.cmd.attention_to_base_points`
 - `journal.cmd.attention_to_training`
@@ -1949,6 +1965,7 @@
 - `journal.cmd.delete_trigger_note`
 - `journal.cmd.drive_buy_down`
 - `journal.cmd.drive_buy_up`
+- `journal.cmd.drop_hands`
 - `journal.cmd.edit_ability`
 - `journal.cmd.edit_counter`
 - `journal.cmd.edit_creature`
@@ -1981,6 +1998,7 @@
 - `journal.cmd.gain_pool`
 - `journal.cmd.hit_item`
 - `journal.cmd.journal_note`
+- `journal.cmd.keep_hands`
 - `journal.cmd.learn_spell`
 - `journal.cmd.level_up`
 - `journal.cmd.long_rest`
@@ -1998,6 +2016,7 @@
 - `journal.cmd.pay_hp_cost`
 - `journal.cmd.pool_action`
 - `journal.cmd.promote_skill`
+- `journal.cmd.quick_layout`
 - `journal.cmd.raise_heal_rating`
 - `journal.cmd.redo`
 - `journal.cmd.remove_attack`
@@ -2116,6 +2135,7 @@
 - `journal.cmd.summon_from_template`
 - `journal.cmd.swap_slots`
 - `journal.cmd.take_damage`
+- `journal.cmd.take_hands`
 - `journal.cmd.take_hit`
 - `journal.cmd.take_org`
 - `journal.cmd.throw_damage`
@@ -2962,6 +2982,7 @@
 - `quick.edge_bottom`
 - `quick.edge_right`
 - `quick.empty`
+- `quick.full`
 - `quick.gear`
 - `quick.gear_tip`
 - `quick.gone`
@@ -2973,12 +2994,14 @@
 - `quick.kind.macro`
 - `quick.kind.maneuver`
 - `quick.kind.page`
+- `quick.kind.set`
 - `quick.kind.skill`
 - `quick.kind.spell`
 - `quick.kind.stance`
 - `quick.kind.standard`
 - `quick.kind.status`
 - `quick.kinds.ability`
+- `quick.kinds.all`
 - `quick.kinds.attack`
 - `quick.kinds.bonus`
 - `quick.kinds.command`
@@ -2986,6 +3009,7 @@
 - `quick.kinds.macro`
 - `quick.kinds.maneuver`
 - `quick.kinds.page`
+- `quick.kinds.set`
 - `quick.kinds.skill`
 - `quick.kinds.spell`
 - `quick.kinds.stance`
@@ -3012,6 +3036,7 @@
 - `quick.pick_note.macro`
 - `quick.pick_note.maneuver`
 - `quick.pick_note.page`
+- `quick.pick_note.set`
 - `quick.pick_note.skill`
 - `quick.pick_note.spell`
 - `quick.pick_note.stance`
@@ -3027,7 +3052,10 @@
 - `quick.tip`
 - `quick.tip_key`
 - `quick.tip_number`
+- `quick.to_panel`
+- `quick.to_panel_one`
 - `quick.unknown`
+- `quick.was_put`
 - `radial.aggressive_text`
 - `radial.aimed_text`
 - `radial.blocked`
@@ -3054,6 +3082,7 @@
 - `radial.star`
 - `radial.take_out`
 - `radial.unstar`
+- `reason.activates_status_which_not`
 - `reason.creation_needs_step`
 - `reason.creation_not_in_catalog`
 - `reason.creation_other_class`
@@ -3846,6 +3875,11 @@
 - `strike.word.double`
 - `strike.word.hit`
 - `strike.word.max`
+- `style.ask`
+- `style.lack`
+- `style.lack_price`
+- `style.now`
+- `style.use`
 - `tab.abilities`
 - `tab.base`
 - `tab.catalogs`
@@ -4352,15 +4386,38 @@
 - `warning.prof_over_level`
 - `warning.prof_spell_none_left`
 - `warning.rules_change`
+- `warning.set_missing`
 - `warning.special_feat`
 - `warning.special_restore_blocked`
 - `warning.spell_status_not_started`
 - `warning.stabilize_roll`
 - `warning.stance_short`
+- `warning.use_status_missing`
 - `way.aggressive`
 - `way.aggressive.text`
 - `way.aimed`
 - `way.double`
+- `weight.armor.heavy`
+- `weight.armor.light`
+- `weight.armor.medium`
+- `weight.shield.heavy`
+- `weight.shield.light`
+- `weight.shield.tower`
+- `xp.add`
+- `xp.add_tip`
+- `xp.change`
+- `xp.edit`
+- `xp.get`
 - `xp.goal`
+- `xp.level_cost`
+- `xp.line`
+- `xp.line_cut`
 - `xp.no_goal`
+- `xp.no_note`
+- `xp.note_hint`
+- `xp.nothing`
+- `xp.now`
+- `xp.received`
+- `xp.remove`
 - `xp.total`
+- `xp.window`

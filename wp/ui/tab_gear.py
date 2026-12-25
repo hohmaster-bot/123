@@ -98,6 +98,8 @@ class GearPage(Page):
             cell.setIcon(ui_icons.item_icon(s, it, gear, toks, side, colors["muted" if spent else "text"],
                                             colors.get("accent_text", colors["text"]), wide))
             cell.setToolTip(self.hover(s, it, gear))
+            mark = ic.weight(it)           # package 87B B-1.5: at the end of the line, not beside the name
+            ui_icons.put_weight(self.table.item(r, len(self.COLS) - 1), mark, toks, side, ic.word(tr, mark))
             if spent:                      # a thing that ran out: grey, it stays until it is deleted by hand
                 for c in range(len(self.COLS)):
                     self.table.item(r, c).setForeground(QColor(colors["muted"]))
@@ -114,7 +116,7 @@ class GearPage(Page):
         theme = self.colors(s)
         view = gl_view(s, it.iid)
         q = tl.qualification_lines(view.qualification, view.qualification_level, self._tr)
-        word = ic.word(self._tr, ic.item(s, it, gear))          # package 79b: the square of armor in words
+        word = ic.word(self._tr, ic.weight(it))                  # package 79b: the square of armor in words
         return gl.html(gl.hover_lines(it, gear, self._tr, theme["warning"], gd.qualification_offer(s, it.iid),
                                       s.character, view.brand, does.statuses(s)) + [(t, "" if on else theme["muted"]) for t, on in q]
                        + ([(word, "")] if word else []))
@@ -208,7 +210,7 @@ class GearPage(Page):
         if key in ("minus", "plus"):
             return self.run("change_item_charges", iid=iid, delta=1 if key == "plus" else -1)
         if key in ("equip", "hands", "unequip"):
-            return act.wear_item(self.session, self.run, it, key)
+            return act.wear_item(self.session, self.run, it, key, self.block.win)
         if key == "use":
             return self.use(it)
         if key == "set_charges":

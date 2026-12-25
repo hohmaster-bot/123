@@ -56,16 +56,14 @@ def _():
             code(s, "Knuckle"), code(s, "Stick"))
 
 
-@S.case("lists", "a list of things keeps the square of the class for a shield and armor; a weapon is the same there",
-        ("m:shield:light", "m:armor:light", True))
+@S.case("lists", "package 87B: the square of the class is of its own (the type, the end of the line); the picture is the same in "
+        "every place; a weapon has no square", ("m:shield:light", "m:armor:light", ""))
 def _():
     s, w = hero("i-lists")
     put(s, "sh", "Shield", kind="shield", shield_type="light")
     put(s, "ar", "Coat", armor_type="light", slot="armor")
     put(s, "st", "Stiletto", kind="weapon", groups=("contact",), source="catalog:stiletto")
-    gear = s.view("items")["gear"]
-    return (ic.item(s, item(s, "Shield"), gear), ic.item(s, item(s, "Coat"), gear),
-            ic.item(s, item(s, "Stiletto"), gear) == code(s, "Stiletto"))
+    return ic.weight(item(s, "Shield")), ic.weight(item(s, "Coat")), ic.weight(item(s, "Stiletto"))
 
 
 @S.case("own", "the player's own picture wins everywhere: the doll, the list, the attack, the cell; natural claws",
@@ -80,7 +78,7 @@ def _():
     gear = s.view("items")["gear"]
     row = {"weapon": "st"}
     cell = qc.state(s, w.tr, "ru", {"kind": qc.ITEM, "id": "st", "name": "Stiletto"})
-    return (got.startswith(ic.OWN_MARK), ic.item(s, item(s, "Stiletto"), gear) == got, ic.attack(s, row) == got,
+    return (got.startswith(ic.OWN_MARK), ic.thing(s, item(s, "Stiletto"), gear) == got, ic.attack(s, row) == got,
             cell.mark == got and bool(cell.picture), ic.attack(s, {"weapon": "beast:claws"}))
 
 
@@ -104,7 +102,7 @@ def _():
                  for i in range(p.table.rowCount()))
     p.select(next(i for i in range(p.table.rowCount()) if p.table.item(i, 0).text().strip() == "Spark"))
     menu = p.row_menu()
-    return old, gone, bool(first), listed, sorted(menu) == ["no_picture", "picture"]
+    return old, gone, bool(first), listed, sorted(menu) == ["no_picture", "picture", "quick"]
 
 
 if __name__ == "__main__":

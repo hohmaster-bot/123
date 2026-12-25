@@ -12,6 +12,7 @@ from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QProgres
 
 from wp.i18n import numbers as num
 from wp.ui import components as cp
+from wp.ui import xp_window
 from wp.ui.blocks import Block, fresh
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.state_line import StateLine
@@ -156,6 +157,8 @@ class ExperienceStrip(Block):
         self.level_button = cp.by_key(QPushButton(), "level_up", small=False)
         self.level_button.clicked.connect(self.level_up)
         self.level_button.hide()
+        self.add_button = cp.by_key(QPushButton(), "xp_add")          # package 87B B-1.3
+        self.add_button.clicked.connect(lambda _=False: xp_window.open_window(self.win))
         self.sheet_button = QPushButton()
         self.sheet_button.clicked.connect(self.open_sheet)
         col, line = QVBoxLayout(), FlowLayout(spacing=WORDS)
@@ -170,6 +173,7 @@ class ExperienceStrip(Block):
         col.setContentsMargins(BOX, 0, BOX, BOX // 2)
         self.tile.setLayout(col)
         self.box.addWidget(self.tile, 1)
+        self.box.addWidget(self.add_button)
         self.box.addWidget(self.level_button)
         self.box.addWidget(self.sheet_button)
         self.dialog = self.session = self._tr = self._xp = None
@@ -178,6 +182,7 @@ class ExperienceStrip(Block):
         super().retranslate(tr)
         self._tr = tr
         self.level_button.setText(tr("levelup.button"))
+        self.add_button.setText(tr("xp.add"))
         self.sheet_button.setText(tr("layout.sheet_button"))
         self.sheet_button.setToolTip(tr("header.sheet_hint"))
         self._show()
@@ -196,6 +201,7 @@ class ExperienceStrip(Block):
         self.bar.setValue(int(pct) if pct is not None else 0)
         self.percent.setText("%d%%" % int(pct) if pct is not None else "")
         self.total.setText(tr("xp.total", total=xp["total"]))
+        self.add_button.setToolTip(tr("xp.add_tip", total=xp["total"], goal=xp.get("next_level_at")))
         goal = xp.get("next_level_at")
         self.goal.setText(tr("xp.goal", goal=goal) if goal else tr("xp.no_goal"))
         self.level_button.setEnabled(bool(xp.get("can_level_up")))
@@ -356,7 +362,7 @@ class Header(QFrame):
         out = m.left() + m.right()
         if self.xp is not None:
             fresh(self.xp)
-            shown = [b for b in (self.xp.level_button, self.xp.sheet_button) if not b.isHidden()]
+            shown = [b for b in (self.xp.add_button, self.xp.level_button, self.xp.sheet_button) if not b.isHidden()]
             out += gap + int(XP_MIN * self.scale) + sum(b.sizeHint().width() + gap for b in shown)
         return out + (self.identity.portrait.width() + 2 * gap if self.identity is not None else 0)
 

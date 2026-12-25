@@ -91,6 +91,21 @@ Owner words: a personal weapon is of the same style or its direct continuation, 
   in 5, the style's in 6, 7 free; the style written later; the style taken off; two groups; a status «×3» of the style
   goes down by an ordinary attack. A character without a named weapon: nothing changes.
 
+## A style has its own list of weapons [OWNER 2026-12-24, package 87B]
+Owner words: "the dagger is the same for everybody; when you put it on you choose with which style you use it, one or the
+other. There is no sense in separate items for a style".
+- The style (field `arms` of the group: kind of weapon + the level it needs HERE) names its weapons; a thing fits its own
+  groups and every style of the sheet whose list names its kind, whoever sold it (mastery.groups / needed, the one place).
+- The needed level belongs to the pair style + weapon: the plain dagger needs nothing in the basic group and 3 (Любитель)
+  in Me liquescit. Without a line in the list: the level of the thing. Below it -4. Nothing changed in the numbers:
+  dagger, knuckles, wand, long bow 3; instruments, composite and siege bow 4; liquid flame, CQB 6.
+- Which one is used: the choice of the player («Продолжает» = the same field), else the best one without the -4.
+- Two or more TRAINED fitting groups and nothing chosen: the question «Каким стилем?» when the thing is taken in the hand;
+  the right button on the attack changes it at once, free, one undo. The basic group is not trained: no question.
+- The row and the hover say why the -4 stands: the needed level, his level, the price of the next one.
+- An entry with `replaced_by` is offered nowhere; who has it keeps the name and the price, it is of the kind of the other.
+- Tests: test_p87b_styles.py.
+
 ## Weapon card details [OWNER]
 - Shield as a weapon [OWNER, package 5]: a shield can be used as a weapon, improvised (group "Contact") or as a
   separate weapon with its own rules (then the card lists its groups). A shield in a hand has BOTH its shield bonus to

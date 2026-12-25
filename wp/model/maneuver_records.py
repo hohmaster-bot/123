@@ -155,10 +155,15 @@ class WeaponEntry:
     stance_only: bool = False                   # package 83 D2: the style works only in one of its stances
     module: str = ""                            # package 85: works only in this rule set; "" = in every one
     unarmed: bool = False                       # package 85: the bare hand works in it
+    arms: Tuple[Tuple[str, int], ...] = ()      # package 87B B-1.7: (kind of weapon, the level it needs HERE): its own list
 
     @property
     def gid(self):
         return self.weapon.name
+
+    def arm_level(self, kind):
+        """The level this group needs with a weapon of the kind; None = the kind is not in its list."""
+        return dict(self.arms).get(kind) if kind else None
 
     def works_in(self, ch):
         """False: the group is of another rule set than the character's (RULES/modules.md)."""

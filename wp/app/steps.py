@@ -16,7 +16,20 @@ from wp.model.character import LogEntry
 from wp.rules_data import rules as rd
 
 CANCEL, RETURN, ROLLBACK = "fight_cancel", "fight_return", "fight_rollback"
+PANEL = "quick_layout"
 OWN_FIELDS = ("log", "log_seq")        # a roll back keeps the journal of now
+
+
+class PanelStep(str):
+    """Package 87B B-1.11: the name of a step that changed the quick panel, not the character; .mode / .fields = what the undo
+    puts back."""
+    mode, fields = "", {}
+
+    @classmethod
+    def of(cls, mode, fields):
+        step = cls(PANEL)
+        step.mode, step.fields = mode, fields
+        return step
 
 
 @dataclass(frozen=True)
@@ -53,6 +66,22 @@ class Steps:
         if depth > 0:
             self._undo = (self._undo + [(before, command, self._fight)])[-depth:]
             self._redo = []
+
+    def keep_layout(self, mode, was, fields):
+        """The quick panel changed by the player: the settings at once, and one step of the undo (was = the same fields before)."""
+        r = self.settings("profile_set", mode=mode, pid=self.profile(mode).get("id"), **fields)
+        if r.ok and r.topics and self.character is not None:
+            self._push(self.character, PanelStep.of(mode, was))
+        return r
+
+    def _turned(self, command):
+        """The step that goes to the other stack; the panel is put back."""
+        if not isinstance(command, PanelStep):
+            return command
+        prof = self.profile(command.mode)
+        now = PanelStep.of(command.mode, {k: prof.get(k) for k in command.fields})
+        self.settings("profile_set", mode=command.mode, pid=prof.get("id"), **command.fields)
+        return now
 
     def _record(self, before, command, params=None):
         """The line of the step just made (self.character is the state after it)."""
@@ -103,9 +132,9 @@ class Steps:
         if not source:
             return self._refused("nothing_to_" + line)
         state, command, fight = source.pop()
-        target.append((self.character, command, self._fight))
+        target.append((self.character, self._turned(command), self._fight))
         state = replace(state, **{f: getattr(self.character, f) for f in self._keep_current})
-        self.character, self._fight = self._journal_step(state, line, {"command": command}), fight
+        self.character, self._fight = self._journal_step(state, line, {"command": str(command)}), fight
         return self._changed(self._topics(command), {"command": command})
 
     def undo(self):

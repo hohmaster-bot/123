@@ -2,10 +2,12 @@
 mechanics here: every kind goes the way its page or block goes (run_action.py, the resources block, Session.run_quick)."""
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
+from wp.ui import arms_menu
 from wp.ui import moving_menu
 from wp.ui import roll_copy as rc
 from wp.ui import run_action as act
 from wp.ui import stance_pick
+from wp.ui import xp_window
 
 RESOURCES, HP, BALANCE = "resources", "hp", "balance"
 WEAR = ("unequip", "equip", "hands")
@@ -35,6 +37,10 @@ def _command(panel, _i, cell):
         return host.run(c["command"], **c.get("params", {}))
     if s.character is None:
         return None
+    if how == "xp":                            # package 87B B-1.3
+        return xp_window.open_window(host.win)
+    if how == "arms":                          # package 87B B-1.12
+        return arms_menu.open_menu(host.win, host.run)
     if how == "damage":                        # package 87A M6
         return rc.last_damage(host.win, host.run)
     if how == "moving":                        # package 87A2 D1: a way of moving
@@ -82,6 +88,8 @@ def _ability(panel, _i, cell):
         return r
     if st is not None:
         return act.switch_status(host.win, host.run, st.sid, st.name, st.active, st.duration, st.full_ticks)
+    if f.usage is None or not f.usage.charges_max:      # package 87B B-1.11: only a text: the press shows it
+        return panel.show_hint(_i)
     return host.run("spend_charge", owner_kind=qc.FEAT, owner_id=f.fid)
 
 
@@ -92,14 +100,17 @@ def _item(panel, i, cell):
         return gone(panel)
     fit = act.item_keys(panel.session, it)
     if "use" in fit:
-        return act.use_item(host.run, it)
+        r = act.use_item(host.run, it)
+        if r is not None and r.ok and it.text:          # package 87B B-1.11: what it does is told at the table
+            panel.show_hint(i)
+        return r
     if "activate" in fit:
         r, line = act.activate_item(host.win, panel.tr, host.run, it)
         if line:
             host.say(line)
         return r
     key = next((k for k in WEAR if k in fit), None)
-    return panel.show_hint(i) if key is None else act.wear_item(panel.session, host.run, it, key)
+    return panel.show_hint(i) if key is None else act.wear_item(panel.session, host.run, it, key, host.win)
 
 
 def _number(panel, i, cell):
@@ -160,6 +171,11 @@ def _stance(panel, _i, cell):
     return stance_pick.take(panel.host.win, panel.host.run, None if s.active else s.fid)
 
 
-PRESS = {qc.COMMAND: _command, qc.MACRO: _macro, qc.STATUS: _status, qc.SPELL: _spell, qc.ABILITY: _ability,
+def _set(panel, _i, cell):
+    """Package 87B B-1.12: the hands become the set."""
+    return panel.host.run("take_hands", hid=cell["id"]) if panel.session.character.hand_sets else gone(panel)
+
+
+PRESS = {qc.SET: _set, qc.COMMAND: _command, qc.MACRO: _macro, qc.STATUS: _status, qc.SPELL: _spell, qc.ABILITY: _ability,
          qc.ITEM: _item, qc.SKILL: _number, qc.BONUS: _number, qc.PAGE: _page, qc.ATTACK: _attack,
          qc.MANEUVER: _maneuver, qc.STANCE: _stance, qc.STANDARD: _standard}

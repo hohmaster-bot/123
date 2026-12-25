@@ -14,9 +14,9 @@ def _held(ch):
 
 def in_use(ch, e, kinds=()):
     """A weapon of the group (of one of the kinds) is in the hands; without one in the hands, the unarmed attack of it."""
-    held = [it for it in _held(ch) if not (itm.beside(it) and e.gid not in rec.attack_groups(it))]
+    held = [it for it in _held(ch) if not (itm.beside(it) and e.gid not in rec.attack_groups(it, ch))]
     for it in held:
-        if e.gid in rec.attack_groups(it) and (not kinds or it.wkind in kinds):
+        if e.gid in rec.attack_groups(it, ch) and (not kinds or it.wkind in kinds):
             return True
     if any(itm.takes_the_fist(it) for it in ch.items if itm.in_hand(it)):
         return False

@@ -705,6 +705,16 @@
       "LIMIT": "rows of the chooser (UI, not a rule; package 74)",
       "TIP": "letters of the text in a hover (UI, not a rule; package 74)"
     },
+    "wp/ui/xp_window.py": {
+      "RANGE": "the largest number that can be typed (UI, not a rule; the rule is exp.max_banked)",
+      "GAP": "px between the lines (UI, not a rule; package 87B)"
+    },
+    "wp/ui/downtime_top.py": {
+      "BAR_W": "px, the bar of the comfort (UI, not a rule; package 87B)",
+      "BAR_H": "px (UI, not a rule; package 87B)",
+      "GAP": "px (UI, not a rule; package 87B)",
+      "LEAST": "px, the least width of a number (UI, not a rule; package 87B)"
+    },
     "wp/ui/quick_cell.py": {
       "PAD": "px, the corner texts (UI, not a rule; package 74)",
       "ICON": "the part of the cell a line picture takes (UI, not a rule; package 74)",

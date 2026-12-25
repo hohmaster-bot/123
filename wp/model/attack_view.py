@@ -232,11 +232,9 @@ def _typed_lines(bonuses, target, ids):
 
 def qualification(ch, record, item):
     """-4 below the required mastery level (weapons.md). Basic/simple: none (a named basic weapon too). No card: none."""
-    if item is None or rec.is_basic(ch, record.group):
+    if item is None:
         return 0
-    if mst.is_named(record.group) and any(rec.is_basic(ch, g) for g in item.groups):
-        return 0
-    return wpn.qualification_penalty(mst.level(ch, record.group), item.required_level)
+    return wpn.qualification_penalty(mst.level(ch, record.group), mst.needed(ch, record.group, item))
 
 
 # --------------------------------------------------------------------- view

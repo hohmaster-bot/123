@@ -17,6 +17,7 @@ import os
 import shutil
 
 from wp import version as app_version
+from wp.model.hand_sets import HandSet
 from wp.model.training_taken import TrainingTaken
 from wp.storage import entry_fill, file_replace, upgrades
 from wp.core.triggers import Trigger, TriggerNote
@@ -53,7 +54,7 @@ _TYPES = {cls.__name__: cls for cls in (
     Pool, Effect, OneShot, Status, Injury, PainEntry, PainProfile, Charge, Skill,
     NegativeTraits, Pick, Weapon, Ability, AttackRecord, Character, Feat, Item, Language, LogEntry, Maneuver,
     ResourcePool, PoolAction, PoolGrant, NaturalAttack, OwnCounter, RulesSettings, Seed, Spell, SpellUpgrade, Usage, WeaponEntry,
-    GroupStance, Special, StyleLine,
+    GroupStance, Special, StyleLine, HandSet,
     Court, Drive, Lens, Quest, Quirk, Story, Template, ClassInfo, QualificationAbility, SpellDamage, XpEntry, LevelRecord, SourceRow,
     SpellStatus, Organisation, OrgLine,
     Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber, ClassActive, Metamagic, Mechanics,

@@ -379,8 +379,8 @@ def _():
     return pressed, left, tuple(penalties), numbers(s)[4] == 0, undone
 
 
-@S.case("outer-circle", "the outer circle of the knuckles at 12: the four attacks of the style (those without a roll stay in the "
-        "list), aimed and aggressive; never more than 12", (6, True, True))
+@S.case("outer-circle", "the outer circle of the knuckles at 12: the seven techniques of the style that are open with "
+        "them (package 87B 4: also those without a roll), aimed and aggressive; never more than 12", (9, True, True))
 def _():
     from wp.app import quick_cells as qc
     from wp.app import radial as geo
