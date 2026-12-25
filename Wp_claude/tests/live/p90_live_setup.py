@@ -14,6 +14,14 @@ WATCH = """    import faulthandler as _f
     import time as _t
     from PySide6.QtCore import QTimer as _T
     _out = open(os.path.join(os.path.expanduser("~"), "standing.txt"), "a", encoding="utf-8")     # the folder of the test
+    import traceback as _tb
+    _hook_was = sys.excepthook
+
+    def _told(kind, value, tb):
+        _out.write("ERROR " + "".join(_tb.format_exception(kind, value, tb)) + "\\n")
+        _out.flush()
+        _hook_was(kind, value, tb)
+    sys.excepthook = _told
     _beat, _at = _T(win), [_t.time()]
 
     def _alive():
