@@ -19,7 +19,7 @@ ROOT = os.path.join(HERE, "..", "..", "..")
 for p in (os.path.join(HERE, "..", "..", "tools"), os.path.join(HERE, "..", "core"), ROOT):
     sys.path.insert(0, os.path.abspath(p))
 
-from PySide6.QtCore import QPoint, Qt  # noqa: E402
+from PySide6.QtCore import QEvent, QPoint, Qt  # noqa: E402
 from PySide6.QtGui import QDesktopServices  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import (QAbstractButton, QAbstractItemView, QAbstractSpinBox, QApplication, QComboBox,  # noqa: E402
@@ -57,6 +57,12 @@ def quiet_world():
     QFileDialog.getExistingDirectory = staticmethod(lambda *_a, **_k: "")
     from wp.roll20 import browsers
     browsers.find = lambda own=None: []
+
+
+def breathe():
+    """Like the loop of the program: what was closed is really deleted (processEvents alone never does it)."""
+    QApplication.processEvents()
+    QApplication.sendPostedEvents(None, QEvent.DeferredDelete)
 
 
 def name_of(w):
@@ -235,7 +241,7 @@ class Presser:
         while len(self.tops()) > WINDOWS and any(isinstance(t, QDialog) for t in self.tops()):
             before = len(self.tops())
             self.close_one()
-            QApplication.processEvents()
+            breathe()
             if len(self.tops()) >= before:
                 break
         if self.session.character is None or self.n % REOPEN == 0:
@@ -255,7 +261,7 @@ class Presser:
         while time.time() < end:
             self.n += 1
             at, more = time.time(), (self.world,) if self.hero and self.n % WORLD == 0 else ()
-            for part in (self.step, QApplication.processEvents, self.menus, self.care) + more:
+            for part in (self.step, breathe, self.menus, self.care) + more:
                 try:
                     part()
                 except Exception:      # noqa: BLE001 - the finding; the next press goes on

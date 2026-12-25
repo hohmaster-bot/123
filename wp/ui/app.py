@@ -190,6 +190,7 @@ def main(argv=None):
     trace = report.trace = None if other else crash_trace.Trace(log)      # the file belongs to the first copy
     if trace is not None:
         app.commitDataRequest.connect(lambda _m: trace.closing())
+    broken = upkeep.broken_files(user)     # package 90: the first write replaces them (a copy is kept), so asked now
     session = Session(chars, user)
     report.watch(session)
     win = MainWindow(session)
@@ -205,6 +206,8 @@ def main(argv=None):
     later = upkeep.newer_files(user)       # package 80: settings / catalogs of a newer version
     if later:
         win.status(win.tr("shell.newer_settings", name=", ".join(later)))
+    if broken:
+        win.message(win.tr("shell.broken_settings", name=", ".join(broken)))
     if crashed:
         win.status(win.tr("shell.crashed", path=crashed))
     from wp.ui import lite_mode

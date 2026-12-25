@@ -10,6 +10,7 @@ layout_warnings(session, mode) -> the layout warnings of the active profile (nev
 background_path(session) -> the file of the own background picture, or "" (none, unknown or missing).
 """
 import json
+from dataclasses import replace
 
 from wp.catalog import schema as csch
 from wp.catalog import store as cs
@@ -351,3 +352,13 @@ def cast_offer(session, spid="", circle=0, metamagic="", metamagic_up=None):
                ot=res.ot_gained, pain=res.pain_gained, concentration_dc=res.concentration_dc,
                mana_penalty=r.info.get("penalty", 0), other=r.info.get("other"))
     return out
+
+
+REMEMBERED = ("last_character", "dialog_sizes", "window_places", "window_classic", "window_lite")
+
+
+def seen_settings(session):
+    """What of the app settings can be seen on the screen (package 90): without the remembered places, sizes and the last hero (the
+    window reads the whole hero again by itself when another one opens)."""
+    app = session.app
+    return replace(app, owner="", values={k: v for k, v in app.values.items() if k not in REMEMBERED}), session.themes

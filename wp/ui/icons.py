@@ -20,6 +20,7 @@ _CACHE = {}
 
 def tokens(win, session=None):
     """(the colours of the theme, the side of a small picture in px); without a window: the theme of the session."""
+    win = getattr(win, "main", win)        # package 90: the creation window looks as the program it belongs to
     toks = look.tokens(win) if win is not None else qss.scaled(session.theme())
     return toks, int(toks["icon"])
 

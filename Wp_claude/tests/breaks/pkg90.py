@@ -13,4 +13,10 @@ ENTRIES = [
          suites=O, rule="the demo hero is drawn once"),
     dict(id="p90-look-once", file="wp/theme/qss.py", old="@functools.lru_cache(maxsize=None)\ndef _read", new="def _read",
          suites=O, rule="the look file is read once"),
+    dict(id="p90-closed-goes", file="wp/ui/dialog_size.py", old="                d.deleteLater()", new="                pass",
+         suites=O, rule="a closed window is deleted when the next one of its kind opens"),
+    dict(id="p90-creation-colours", file="wp/ui/icons.py", old='    win = getattr(win, "main", win) ', new="    win = win ",
+         suites=O, rule="the list of armor in the creation window"),
+    dict(id="p90-nothing-to-copy", file="wp/ui/creation_pick.py", old="            if not combo.count():", new="            if False:",
+         suites=O, rule="an empty list has no button to take"),
 ]

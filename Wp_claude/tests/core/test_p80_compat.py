@@ -290,13 +290,14 @@ def _():
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)
         notes = upkeep.newer_files(os.path.join(folder, "settings"))
+        broken = upkeep.broken_files(os.path.join(folder, "settings"))      # package 90: told at the start
         s = Session(os.path.join(folder, "characters"), os.path.join(folder, "settings"))
         size = s.setting("font_size")
         assert s.settings("settings_set", key="font_size", value=14).ok
         assert s.settings("settings_set", key="font_size", value=15).ok
         kept = glob.glob(path + ".newer-*")
         out += [size, len(kept), raw(kept[0]).decode("utf-8") == text]
-    return tuple(out) + (notes or ("app_settings.json",),)
+    return tuple(out) + (notes or broken,)
 
 
 @S.case("newer-catalog", "package 80 0b.3: a newer own catalog is read, copied aside before a write; a broken one gives "

@@ -77,10 +77,18 @@ def before_start(base, parts, version=app_version.VERSION):
     return made
 
 
-def newer_files(user_dir):
-    """The names of the settings / own catalog files of a newer version."""
+def _checks(user_dir):
     folder = glob.escape(user_dir)
     catalogs = glob.glob(os.path.join(folder, "catalogs", "*.json")) + glob.glob(os.path.join(folder, "themes.json"))
-    checks = [(os.path.join(user_dir, st.FILE), st.FORMAT, st.TOP)] + [(p, cs.FORMAT, cs.TOP) for p in sorted(catalogs)]
-    return tuple(os.path.basename(p) for p, current, top in checks
+    return [(os.path.join(user_dir, st.FILE), st.FORMAT, st.TOP)] + [(p, cs.FORMAT, cs.TOP) for p in sorted(catalogs)]
+
+
+def broken_files(user_dir):
+    """The names of the settings / own catalog files that cannot be read (package 90: asked BEFORE they are written anew, and told)."""
+    return tuple(os.path.basename(p) for p, _format, _top in _checks(user_dir) if os.path.isfile(p) and newer.plain(p) is None)
+
+
+def newer_files(user_dir):
+    """The names of the settings / own catalog files of a newer version."""
+    return tuple(os.path.basename(p) for p, current, top in _checks(user_dir)
                  if os.path.isfile(p) and newer.to_keep(p, current, top) and newer.plain(p) is not None)

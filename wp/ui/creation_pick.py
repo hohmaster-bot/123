@@ -225,6 +225,9 @@ class RacePage(PickPage):
                 combo.addItem(str(entry.get("name") or entry["id"]), entry["id"])
             combo.setProperty(cw.FOCUS, "copy_" + kind)
             lay.addWidget(cw.label(tr("creation.copy_" + kind), "muted"))
+            if not combo.count():      # package 90: a rule set without such entries: nothing to press
+                lay.addWidget(cw.label(tr("creation.nothing"), "muted"))
+                continue
             lay.addWidget(cw.flow(combo, cw.button(tr("creation.take"), lambda c=combo, k=kind: self.take_copy(
                 k, c.currentData(), choice["holder"], of), focus="copy_take_" + kind)))
 

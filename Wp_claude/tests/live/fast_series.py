@@ -31,7 +31,7 @@ class Series(rp.Presser):
         at = time.time()
         try:
             act()
-            QApplication.processEvents()
+            rp.breathe()
         except Exception:      # noqa: BLE001 - the finding; the next one goes on
             self.errors(*sys.exc_info())
         key = what.split(":")[0]

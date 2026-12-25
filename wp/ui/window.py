@@ -62,7 +62,7 @@ class MainWindow(QMainWindow):
         self.answer = False
         self.gone = False
         self.messages = []
-        self.qss = ""
+        self.qss, self.seen = "", None
         self._system_dark = system_dark    # tests set it; None = ask Qt
         self._system_contrast = None       # the same: {} = off, the five system colours = a Windows contrast theme
         self.files = Files(self)
@@ -158,8 +158,10 @@ class MainWindow(QMainWindow):
 
     def _style(self):
         theme, self.contrast_shown = self.theme(), look.system_contrast(self)
-        self.qss = look.style(self, theme) + self.background(theme)
-        self.setStyleSheet(self.qss)
+        qss = look.style(self, theme) + self.background(theme)
+        if qss != self.qss:            # package 90: the same style again = 0.7 s of standing still for nothing
+            self.qss = qss
+            self.setStyleSheet(qss)
         self.tokens = look.tokens(self, theme)
         return self.tokens
 
@@ -271,6 +273,10 @@ class MainWindow(QMainWindow):
     def on_topics(self, topics):
         if self.gone:                      # closed: a dialog that closes after it still saves its size
             return
+        if tuple(topics) == SETTINGS_TOPICS:
+            was, self.seen = self.seen, ui_data.seen_settings(self.session)
+            if was == self.seen:       # package 90: a remembered place, the last hero: nothing on the screen changes
+                return
         if self.asleep:
             self._own_windows(tuple(topics) == SETTINGS_TOPICS)
             return

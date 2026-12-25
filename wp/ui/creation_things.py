@@ -171,7 +171,7 @@ class ThingsPage(cw.Page):
         """The square of light / medium / heavy behind the numbers (package 87B B-1.5)."""
         if not thing.mark:
             return []
-        toks, side = ui_icons.tokens(self.win)
+        toks, side = ui_icons.tokens(self.win, self.session)
         out = QLabel()
         out.setPixmap(ui_icons.pixmap(thing.mark, toks, side))
         out.setToolTip(icons.word(self.tr, thing.mark))

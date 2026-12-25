@@ -75,6 +75,21 @@ def _():
     return few, awake, len(done) > n and "Zed" in w.windowTitle()
 
 
+@S.case("closed", "a closed window does not stay in the memory: opened ten times = one window of its kind is left; its answer can be read "
+        "until the next one opens", (1, True))
+def _():
+    from PySide6.QtWidgets import QApplication
+    from wp.ui.effect_dialog import EffectDialog, open_effects
+    s, w = world("closed", "witch")
+    for _i in range(10):
+        d = open_effects(w, None, "items", s.character.items[0].iid)
+        d.show()
+        d.close()
+        kit.settle()
+    left = [x for x in QApplication.allWidgets() if isinstance(x, EffectDialog)]
+    return len(left), left == [d] and bool(d.windowTitle() is not None)
+
+
 @S.case("look", "the look file is read once for many numbers", True)
 def _():
     from wp.theme import qss
@@ -96,6 +111,59 @@ def _():
             return put("a"), put("a", "b")
         finally:
             cs.SHIPPED_DIR = was
+
+
+def shop(w, kind):
+    """The creation window at the catalog of a kind of things."""
+    from PySide6.QtWidgets import QComboBox, QLabel
+    from wp.app import creation_view as cv
+    from test_p82_ui import creation
+    win = creation(w, "Zed")
+    at = cv.STEPS.index("things")
+    win.go(at)
+    kit.settle()
+    box = next(b for b in win.pages[at].findChildren(QComboBox) if b.findData(kind) >= 0)
+    box.setCurrentIndex(box.findData(kind))
+    box.activated.emit(box.currentIndex())
+    kit.settle()
+    page = win.pages[at]
+    return win, page.list.count(), sum(1 for x in page.findChildren(QLabel) if x.pixmap() is not None and not x.pixmap().isNull())
+
+
+@S.case("shop", "the catalog of the creation window: weapons, armor and shields, items are all listed; armor has the square of its "
+        "weight (the list of the armor was an error and empty)", (True, True, True, True))
+def _():
+    _s, w = world("shop", "empty")
+    out, marks = [], 0
+    for kind in ("weapons", "armor_shields", "items"):
+        win, rows, pictures = shop(w, kind)
+        out.append(rows > 5)
+        marks = pictures if kind == "armor_shields" else marks
+        win.close()
+        kit.settle()
+    return tuple(out) + (marks > 5,)
+
+
+@S.case("nothing to copy", "the race that copies an ability, in a rule set where the list is empty: the words, no button that fails", (True, 0))
+def _():
+    from PySide6.QtWidgets import QLabel, QPushButton
+    from wp.app import creation_view as cv
+    from test_p82_ui import creation
+    _s, w = world("copy", "empty")
+    win, real = creation(w, "Zed"), cv.listed
+    win.session.set_race("ankalian_survivor")
+    cv.listed = lambda s, kind: ()
+    try:
+        at = cv.STEPS.index("race")
+        win.go(at)
+        kit.settle()
+        page = win.pages[at]
+        words = [x.text() for x in page.findChildren(QLabel)]
+        takes = [b for b in page.findChildren(QPushButton) if str(b.property("focus_key") or "").startswith("copy_take")]
+    finally:
+        cv.listed = real
+    win.close()
+    return w.tr("creation.nothing") in words, len(takes)
 
 
 if __name__ == "__main__":

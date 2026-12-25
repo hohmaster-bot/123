@@ -2,6 +2,7 @@
 (adjustSize / sizeHint, no fixed frames), or the size the owner dragged it to (the app setting dialog_sizes, one entry
 per dialog id), never larger than the screen. The size is remembered when the dialog closes and its size differs
 from the fitted one (window.set_setting: a settings command, D22). Pure numbers: dialog_logic.fit_size."""
+import shiboken6
 from PySide6.QtGui import QGuiApplication
 
 from wp.ui import dialog_logic as dl
@@ -24,6 +25,7 @@ class SizedDialog:
 
     def setup_size(self, parent, dialog_id):
         self._size_win, self.dialog_id, self.fitted = window_of(parent), dialog_id, None
+        self._drop_closed()
         self.fit()
 
     def saved_size(self):
@@ -61,3 +63,19 @@ class SizedDialog:
     def done(self, result):
         self.remember()
         super().done(result)
+        if self._size_win is not None:
+            self._size_win.closed_dialogs = getattr(self._size_win, "closed_dialogs", ()) + (self,)
+
+    def _drop_closed(self):
+        """Package 90: a closed window stayed in the memory until the end of the program (its parent is the main window). It goes
+        when the next one of its kind opens: until then whoever opened it may still read its answer."""
+        kept = []
+        for d in getattr(self._size_win, "closed_dialogs", ()):
+            if not shiboken6.isValid(d) or d is self:
+                continue
+            if d.dialog_id == self.dialog_id and not d.isVisible():
+                d.deleteLater()
+            elif d not in kept:
+                kept.append(d)
+        if self._size_win is not None:
+            self._size_win.closed_dialogs = tuple(kept)
