@@ -335,3 +335,12 @@ Mechanism: ARCH/mechanisms.md#containers-and-requirements.
   field "Требования" (free text), the checkbox "Я подхожу под условия" (the player ticks it), the field
   "Квалификация" (a name; the qualification is BOUGHT like a feat: a catalog training, price not set yet, Q385).
   Unticked requirements or a qualification not owned: a yellow mark and a warning, never a block (Q388).
+
+## Armor and shields of Годбаунд [OWNER 2026-12-25, package 87C W]
+- 10 armors and 5 shields of the document stand in the place of the common ones under this rule set. The only number that differs:
+  Ламеллярка, max Dex 2.
+- An attack with a shield in a combat: its bonus to AC does not count until the next round (a status by itself).
+  Light shield 1d4, finesse; heavy 1d6; the tower shield: -2 to every attack while it is held, no blow with it.
+- An effect may put other numbers in the place of the two base numbers of the load: Тилахун полнокровный 20 + Str and 30 + Str
+  (in the old unit of 10 balks: 200 and 300 balks, +10 for every point of the modifier).
+- An activation may cost less spirit («Артефактор» -3, never below 1), a consumable nothing.

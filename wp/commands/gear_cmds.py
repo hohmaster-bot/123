@@ -4,9 +4,11 @@ from dataclasses import replace
 from wp.commands import pool_cmds
 from wp.commands.base import CommandError, Result, command, commit
 from wp.core import effects as ef
+from wp.model import asleep
 from wp.model import attention
 from wp.model import counted
 from wp.model import derived_view as dv
+from wp.model import grades
 from wp.model import movement
 from wp.model import restores as rst
 from wp.model import usage as us
@@ -73,9 +75,21 @@ def set_item_hp(ch, iid="", value=0):
     return commit(_put(ch, new), "set_item_hp", "%s HP = %d (%s)" % (
         it.name, new.hp_current, itm.state(new, dv.picks(ch, it))))
 
+ACTIVATION_LEAST = rd.ref("gear.activation_spirit_least")
+
 
 def _prices(item):
     return {k: v for k, v in ((DAY, item.activation_day), (DECADE, item.activation_decade)) if v > 0}
+
+
+def activation_spirit(ch, item, kind):
+    """The spirit an activation costs this character (package 87C): nothing for the loved thing and for a consumable of who
+    may, else the price of the card with what lowers it, never below 1."""
+    from wp.model import sheet_targets as stg
+    price = _prices(item)[kind]
+    if grades.free_item(ch, item.iid) or item.consumable and stg.value(ch, "activation_consumable_free") > 0:
+        return 0
+    return max(min(price, ACTIVATION_LEAST), price + stg.value(ch, "activation_spirit"))
 
 
 @command
@@ -98,7 +112,7 @@ def activate_item(ch, iid="", kind=None):
                       info={"refused": NOT_SET})
     if kind is None:
         raise CommandError("%s: choose day or decade" % it.name, "choose_day_decade", values=(it.name,))
-    spirit = prices[kind]
+    spirit = activation_spirit(ch, it, kind)
     if ch.spirit_current < spirit:
         raise CommandError("not enough spirit: need %d, have %d" % (spirit, ch.spirit_current), "not_enough_spirit_need", values=(spirit, ch.spirit_current))
     on = replace(itm.switch(it, True, dv.picks(ch, it)), active_until=UNTIL[kind])        # enchanted: current HP +N
@@ -157,7 +171,7 @@ def end_combat_state(ch):
                   statuses=counted.end_combat(ef.end_combat(ch.statuses)), iterative_count=0, reactions_current=None,
                   actions_current=None)
     from wp.commands import creature_cmds, mechanics_cmds
-    new = creature_cmds.combat_over(new)            # package 89A
+    new = asleep.combat_over(creature_cmds.combat_over(new))        # package 89A; package 87C: the counters of a combat
     new = mechanics_cmds.after_combat(ch, new)      # Ranniag exhaustion: the lost max stays lost (package 47)
     return us.status_recharge(new, us.recharge(new, us.COMBAT_END), (us.COMBAT_END,))   # "combat_end" (package 17)
 
@@ -171,9 +185,28 @@ def end_cycle(ch):
     bp = min(ch.bp_current, dv.bp_max(ch))          # BP above max is dropped (package 8 C)
     new = replace(ch, attention=ch.attention + gain, ov=0, ov_craft=0, bp_current=bp)
     new = us.status_recharge(new, us.recharge(new, us.CYCLE_END), (us.CYCLE_END,))
+    new, said = _each_cycle(new)
+    new = replace(new, injuries=tuple(replace(j, ignored=False) if j.ignored else j for j in new.injuries))
     return commit(new, "end_cycle",
                   "attention +%d, OV %d burned" % (gain, ch.ov), {"gain": gain, "burned": ch.ov,
-                                                                  "reminders": _open_quests(ch)})
+                                                                  "reminders": tuple(_open_quests(ch)) + said})
+
+
+def _each_cycle(ch):
+    """Package 87C: what an ability wants once a cycle (Feat.each_cycle): done = only its mark goes, not done = its status
+    comes by itself and is said. -> (character, reminders)."""
+    said = []
+    for f in ch.feats:
+        if not f.each_cycle:
+            continue
+        mark, sid = f.each_cycle
+        if any(s.sid == mark and s.active for s in ch.statuses):
+            ch = replace(ch, statuses=tuple(ef.deactivate(s) if s.sid == mark else s for s in ch.statuses))
+        elif any(s.sid == sid and not s.active for s in ch.statuses):
+            from wp.commands.base import REGISTRY
+            ch = REGISTRY["activate_status"](ch, sid=sid).state
+            said.append(("reminder.cycle_missed", tuple(next((s.name for s in ch.statuses if s.sid == x), f.title) for x in (sid, mark))))
+    return ch, tuple(said)
 
 
 def _open_quests(ch):

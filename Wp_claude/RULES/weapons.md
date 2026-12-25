@@ -179,3 +179,9 @@ how he uses it by editing the item («Не думаю что нужна стре
   vulnerability in a fight" and "ignore 20% cover" are shown as available abilities in the attack and defense
   views. "Ignore the first vulnerability in a fight" is once per fight: a usage charge (max 1, recharge at the end
   of combat). No numbers change.
+
+## A group as a gift [OWNER 2026-12-25, package 87C G5]
+- "You get a group at Опытный": below 4 it becomes 4; 4 or more: +2 grades (4 -> 6, 6 -> 8). "Up to X" is the limit of the
+  result: 8 with the limit 9 -> 9; a level above the limit is never lowered. "You raise it to Специалист 2": up to 6, never down.
+- The level = trained + given. Training goes on from the total and costs what the total costs; the gift taken away leaves what was
+  trained. The professionalism of the classes uses the same rule (`wp/model/group_gift.py`): Опытный + Опытный = Специалист 2.

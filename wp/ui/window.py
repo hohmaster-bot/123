@@ -21,7 +21,7 @@ from wp.i18n import i18n
 from wp.i18n import names
 from wp.i18n import numbers as num
 from wp.app import change_text, ui_data
-from wp.ui import big_tabs, creature_strip, hold_keys, look, menus, note_marks, qt_words, roll20_ui
+from wp.ui import big_tabs, creature_strip, hold_keys, look, menus, note_marks, press_ask, qt_words, roll20_ui
 from wp.ui import components as cp
 from wp.ui import theme_logic as thl
 from wp.ui.board import GAP, Area, Board
@@ -87,6 +87,7 @@ class MainWindow(QMainWindow):
         names.follow(session)                      # package 86 N: the words of its rule set
         self.named = names.mid()
         self.creatures.join()
+        session.ask_focus = lambda name, dc: press_ask.focus(self, name, dc)
         session.ask_typed = self.ask_typed       # package 73: a one-time part with dice: the player types the number
         session.ask_on_self = self.ask_on_self   # package 75: a cast of a quick button
         session.ask_negative_state = self.ask_negative_state     # package 64 (Q453): HP below 0 -> the question

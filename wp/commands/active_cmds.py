@@ -45,6 +45,8 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
     f, a = ac.find(ch, fid, aid)
     if a is None:
         raise CommandError("no active %r of %r" % (aid, fid), "not_found", values=("actives", "%s/%s" % (fid, aid)))
+    if stv.sleeps(ch, f):                      # package 87C: "Thirst" of the Alazar
+        raise CommandError("%s sleeps" % f.title, "ability_asleep", values=(stv.sleeper(ch, f), f.title))
     if not stv.reached(ch, f):                 # package 83 A8: an own ability of a higher level
         raise CommandError("%s works from level %d" % (f.title, f.class_level), "ability_level",
                            values=(f.title, f.class_level))
@@ -70,6 +72,8 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
         new, info = pay_press(new, press.attack(ch), info)
         new, info = th.after(new, a.throw.get("hit", ""), a.counts_attack, info)
         return commit(new, "use_active", "%s %s again" % (fid, aid), info)
+    if a.choose == prc.HIT and not choice:     # package 87C: the window asks which one; it is taken back by the Session
+        raise CommandError("%s needs a damage of this round" % a.name, "press_no_hit", values=(a.name,))
     choice, name = prc.picked(ch, a, choice, info)
     amount = ac.formula_of(ch, a.status_amount, 0) if a.status_amount else 0      # before the price
     if getattr(a, "ask", ""):
@@ -85,7 +89,7 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
         if int(ch.overload) < need:
             info["warnings"] = tuple(info.get("warnings", ())) + (OVERLOAD_LOW,)
             info["overload_needed"] = need
-    new = prc.price(new, a, fid, info)
+    new = prc.prices(new, a, fid, info)
     if a.drop_status:
         new = replace(new, statuses=tuple(ef.deactivate(s) if s.active and _dropped(s, a.drop_status) else s
                                           for s in new.statuses))
@@ -95,7 +99,7 @@ def use_active(ch, fid="", aid="", asked=None, choice="", label=""):
     new = ac.drop_marks(new)
     if a.to_cards:
         new = prc.on_cards(new, a)
-    elif a.add_status:
+    elif a.add_status and not (a.unless_status and ac.running(ch, a.unless_status)):
         new = prc.put_on(new, a, choice, label or name, amount)
         new = prc.mark_used(new, a.add_status) if a.toggle else new
     if a.ask_pool:

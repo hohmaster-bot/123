@@ -1,7 +1,7 @@
 """Combat commands: damage_to_balance, cast_spell, add_status, tick (a hit: hit_cmds.py)."""
 from dataclasses import replace
 
-from wp.commands import cast_more, changes, press_cmds
+from wp.commands import action_cmds, cast_more, changes, press_cmds
 from wp.commands.action_cmds import pay_press
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import damage as dm
@@ -454,6 +454,7 @@ def tick(ch, reductions=None):
     new = replace(new, reactions_current=None)                 # a new round: reactions back to max (pkg 22 A2)
     new = replace(new, actions_current=None)                   # and the actions (package 26 A)
     new = movement.new_round(new)                              # and the movements (package 87A)
+    new = action_cmds.round_start(new)                         # what hangs takes its actions (package 87C)
     new, gone = counted.new_round(new)                         # 'only in this round' (package 84)
     if ch.in_combat:
         new = replace(new, combat_round=ch.combat_round + 1)   # the next round starts (journal, package 14 H)

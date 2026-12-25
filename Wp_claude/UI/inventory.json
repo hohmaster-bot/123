@@ -5317,6 +5317,18 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/press_ask.py:focus:ask_choice",
+   "area": "question",
+   "label": "",
+   "kind": "ask_choice",
+   "owner": "focus",
+   "file": "wp/ui/press_ask.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/prof_card.py:own_bonus:ask_text",
    "area": "question",
    "label": "Свой бонус...",
@@ -5478,6 +5490,18 @@
    "label": "",
    "kind": "ask_choice",
    "owner": "pick",
+   "file": "wp/ui/run_action.py",
+   "frequency": "rare",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
+  },
+  {
+   "id": "question/wp/ui/run_action.py:use_active:ask_choice",
+   "area": "question",
+   "label": "Какой урон этого раунда вернуть?",
+   "kind": "ask_choice",
+   "owner": "use_active",
    "file": "wp/ui/run_action.py",
    "frequency": "rare",
    "target": "quick",
@@ -20135,6 +20159,17 @@
    "note": ""
   },
   {
+   "id": "choose_template",
+   "files": [
+    "wp/ui/template_block.py",
+    "wp/app/creation.py",
+    "wp/app/creation_session.py"
+   ],
+   "frequency": "rare",
+   "target": "tabs",
+   "note": ""
+  },
+  {
    "id": "close_start_strip",
    "files": [
     "wp/ui/start_strip.py"
@@ -20406,6 +20441,15 @@
    "frequency": "combat",
    "target": "actions",
    "note": "Кнопка «Сменить оружие» и наборы рук (пакет 87B)"
+  },
+  {
+   "id": "drop_template",
+   "files": [
+    "wp/ui/template_block.py"
+   ],
+   "frequency": "rare",
+   "target": "tabs",
+   "note": ""
   },
   {
    "id": "edit_ability",
@@ -21043,7 +21087,8 @@
     "wp/ui/run_action.py",
     "wp/ui/status_window.py",
     "wp/ui/strike_strip.py",
-    "wp/ui/tab_class.py"
+    "wp/ui/tab_class.py",
+    "wp/app/focus_ask.py"
    ],
    "frequency": "combat",
    "target": "statuses",
@@ -21984,6 +22029,7 @@
     "wp/ui/combat_tab.py",
     "wp/ui/lite_blocks.py",
     "wp/ui/resources_block.py",
+    "wp/app/steps.py",
     "wp/ui/data/demo.json"
    ],
    "frequency": "combat",
@@ -22003,7 +22049,8 @@
   {
    "id": "take_hit",
    "files": [
-    "wp/app/hit_data.py"
+    "wp/app/hit_data.py",
+    "wp/app/steps.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -22017,6 +22064,16 @@
    ],
    "frequency": "rare",
    "target": "more",
+   "note": ""
+  },
+  {
+   "id": "take_template",
+   "files": [
+    "wp/ui/template_block.py",
+    "wp/app/creation.py"
+   ],
+   "frequency": "rare",
+   "target": "tabs",
    "note": ""
   },
   {
@@ -22149,6 +22206,7 @@
     "wp/ui/prof_card.py",
     "wp/ui/run_action.py",
     "wp/app/quick_cells.py",
+    "wp/app/steps.py",
     "wp/app/strikes.py"
    ],
    "frequency": "combat",

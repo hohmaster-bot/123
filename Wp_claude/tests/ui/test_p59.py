@@ -238,9 +238,9 @@ S.case("defense", "no DR: the line hidden; a status DR 5 + fire 10: 'SU 5' and t
 def _dice():
     s, w = klementin("dice")
     from wp.ui import attack_list as al
-    large, small = al.dice_note(w.tr, {"size": "large"}), al.dice_note(w.tr, {"size": "small"})
+    large, small = al.dice_note(w.tr, {"size": "large", "size_from": "1d8", "dice": "2d6"}), al.dice_note(w.tr, {"size": "small"})
     w.close()
-    return large == w.tr("attack.dice_large"), SMALL_WORD in small
+    return "1d8" in large and "2d6" in large, SMALL_WORD in small
 
 
 SMALL_WORD = "\u043c\u0430\u043b\u0435\u043d\u044c\u043a\u0438\u0439"     # "malen'kij"

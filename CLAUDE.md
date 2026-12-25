@@ -6,7 +6,12 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 91: the damage and the healing of the spells (`wp/app/spell_throws.py` = the one place that knows the throws of a spell;
+Last package: 87C: the base of Godbound: templates (a family and an order, tiers paid by EXPERIENCE: `wp/catalog/data/templates__godbound.json`,
+`wp/model/template.py`, `template_build.py`, `wp/app/template_data.py`, `wp/ui/template_block.py`; RULES/creation.md "Templates"); a group as a gift = ONE rule
+`wp/model/group_gift.py`; what the catalog shows + `instead_of` (`wp/app/module_view.py`); styles sleep over a switch of the rule set (`wp/model/asleep.py`);
+the size in the dice (`body_view.die_steps`); questions of a press `wp/ui/press_ask.py`. A reminder is given by its FULL i18n key. Report
+`Wp_claude/tests/PACKAGE87C_REPORT.md`; open Q635-Q641.
+Before it 91: the damage and the healing of the spells (`wp/app/spell_throws.py` = the one place that knows the throws of a spell;
 data made by `tools/make_spell_damage.py`, every sentence in `tests/data/spell_damage.json`); the long rest fills every RESOURCE; the AC of a
 creature (`wp/model/creature_ac.py`, `loses_dex`); no words of the makers in a shown text (`wp/catalog/maker_words.py`); ticks of a cast
 (`at_cast`, `wp/commands/cast_more.py`); the head in two rows; a technique with "no roll" throws only its own dice. A shipped class / race

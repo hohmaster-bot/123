@@ -101,10 +101,11 @@ class CatalogList:
     def _others(self, tr, s, kind, rows):
         """Package 86 F4: nothing here, but something in other modules: a button that shows it."""
         choice, n = self.field_choice().get("module"), 0
-        if not rows and choice:
+        own = choice == mv.HERE and mv.own_only(mv.mid_of(s), kind)             # package 87C: this rule set shows only its own
+        if choice and (not rows or own or self.search.text().strip()):
             fields = dict(self.field_choice(), module=mv.ALL)
             n = len(ui_data.catalog_index(s, self.source.currentData() or ui_data.ALL, kind or ui_data.ALL,
-                                          text=self.search.text(), fields=fields)["rows"])
+                                          text=self.search.text(), fields=fields)["rows"]) - len(rows)
         self.others.setText(tr("module_view.more", n=n))
         self.others.setVisible(bool(n))
 

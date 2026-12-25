@@ -24,7 +24,7 @@
   {"name": "max_dex", "type": "int_or_null"},
   {"name": "skill_penalty", "type": "int"},
   {"name": "armor_type", "type": "str"},
-  {"name": "touch_bonus", "type": "int"},
+  {"name": "instead_of", "type": "str"}, {"name": "touch_bonus", "type": "int"},
   {"name": "spell_penalty_mana", "type": "int"},
   {"name": "spell_failure_pct", "type": "int"},
   {"name": "speed_penalty_ft", "type": "int"},
@@ -320,7 +320,11 @@
   ],
   "mechanics": [
    {"name": "name_en", "type": "str"}, {"name": "text", "type": "str"}, {"name": "effects", "type": "list"},
-   {"name": "default", "type": "bool"}
+   {"name": "default", "type": "bool"}, {"name": "seen", "type": "dict"}
+  ],
+  "templates": [
+   {"name": "name_en", "type": "str"}, {"name": "group", "type": "str", "allowed": ["", "family", "order"]},
+   {"name": "text", "type": "str"}, {"name": "tiers", "type": "list"}
   ],
   "summon_templates": [
    {"name": "name_en", "type": "str"}, {"name": "text", "type": "str"}, {"name": "picture", "type": "str"},

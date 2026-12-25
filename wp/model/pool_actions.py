@@ -82,5 +82,5 @@ def info(ch):
     """{pool id: where, the source (name, record kind), counter, the ability that gives it, the action rows}."""
     givers = {p.pid: pv.giver(ch, p) for p in ch.pools}
     return {p.pid: {"where": p.where, "origin": pv.origin(ch, p), "counter": pv.counter(p), "icon": p.icon,
-                    "feat": givers[p.pid].fid if givers[p.pid] is not None else "", "restore": p.restore,
+                    "feat": givers[p.pid].fid if givers[p.pid] is not None else "", "restore": p.restore, "idle": pv.idle(ch, p),
                     "actions": rows(ch, p)} for p in ch.pools}

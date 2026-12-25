@@ -1,0 +1,14 @@
+{
+ "kind": "templates",
+ "format": 1,
+ "title": "Шаблоны",
+ "counter": 0,
+ "retired": [],
+ "meta": {},
+ "source": {
+  "id": "core",
+  "name": "WIPEFINDER",
+  "name_i18n": {}
+ },
+ "entries": []
+}

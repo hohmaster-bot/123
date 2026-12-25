@@ -104,15 +104,17 @@ def morale_bonus(scale, combat_active=True):
     return int(scale / MORALE_DIVISOR)
 
 
-def load_thresholds_l(str_mod):
+def load_thresholds_l(str_mod, light_b=None, heavy_b=None):
     """(light max, heavy max) in L. Both shift by Str MODIFIER, 1 B per point."""
     shift = int(str_mod) * L_PER_B
-    return LIGHT_MAX_BASE_L + shift, HEAVY_MAX_BASE_L + shift
+    light = LIGHT_MAX_BASE_L if light_b is None else int(light_b) * L_PER_B       # package 87C G6: other base numbers (balks)
+    heavy = HEAVY_MAX_BASE_L if heavy_b is None else int(heavy_b) * L_PER_B
+    return light + shift, heavy + shift
 
 
-def load_status(weight_l, str_mod):
+def load_status(weight_l, str_mod, light_b=None, heavy_b=None):
     """'light' up to light max, 'heavy' up to heavy max, else 'overload'."""
-    light, heavy = load_thresholds_l(str_mod)
+    light, heavy = load_thresholds_l(str_mod, light_b, heavy_b)
     if weight_l <= light:
         return LOAD_LIGHT
     if weight_l <= heavy:

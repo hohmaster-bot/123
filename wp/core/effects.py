@@ -151,6 +151,7 @@ class Status:
     attacks: int = 0                   # package 83 D5: ends after so many attacks (0 = no such end)
     attacks_used: int = 0              # the attacks counted since it was switched on
     attack_group: str = ""             # package 84: only attacks of this weapon group count ("" = any)
+    concentration: int = 0             # package 87C: HP lost while it is on = a hint: concentration DC this + the damage
     this_round: bool = False           # package 84: goes at the next round
     ends_on_move: bool = False         # package 87A M4: goes at a movement (model/movement.py)
     iterative_limit: int = 0           # package 87A M7: the iterative penalty is at most this many (2 = -2); 0 = no limit

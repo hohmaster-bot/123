@@ -24,6 +24,11 @@ def max_of(ch, pool):
     return max(0, fx.safe_value(pool.max, ch) + stg.value(ch, stg.POOL_MAX + pool.pid))
 
 
+def idle(ch, pool):
+    """Package 87C: a counter of a combat (it has a number for the start of one) rests outside of a combat: shown grey."""
+    return pool.combat_start != "" and not ch.in_combat
+
+
 def current(ch, pool):
     return max(0, pool.current)
 

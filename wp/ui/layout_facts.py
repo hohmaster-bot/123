@@ -7,7 +7,7 @@ from wp.app import attack_rows, favorite_names
 from wp.ui import params_logic as pl
 
 ABILITIES = ("str", "dex", "con", "int", "wis", "cha")       # the fixed order of the header (section 10.7)
-RACE, CLASS = "race:", "class:"
+RACE, CLASS, TEMPLATE = "race:", "class:", "template:"
 YOU = "5"
 GRID = (("1", "2", "3"), ("4", YOU, "6"), ("7", "8", "9"))
 HINT = "first_run"                                           # the first-run line of the window
@@ -23,7 +23,7 @@ def _feats(ch):
     out = {RACE: [], CLASS: [], "": []}
     for f in ch.feats:
         src = f.source or ""
-        out[RACE if src.startswith(RACE) else CLASS if src.startswith(CLASS) else ""].append(f.title or f.fid)
+        out[RACE if src.startswith(RACE) else CLASS if src.startswith((CLASS, TEMPLATE)) else ""].append(f.title or f.fid)
     return tuple(tuple(out[k]) for k in (RACE, CLASS, ""))
 
 

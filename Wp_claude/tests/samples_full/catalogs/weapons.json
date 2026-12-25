@@ -74,6 +74,7 @@
    "max_dex": 3,
    "skill_penalty": 3,
    "armor_type": "word_armor_type",
+   "instead_of": "word_instead_of",
    "touch_bonus": 3,
    "spell_penalty_mana": 3,
    "spell_failure_pct": 3,

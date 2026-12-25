@@ -309,3 +309,9 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
   хищника" the typed actions come back; "Жизнь среди ужасов" 2 actions once per combat; "Сохранение состояния" a warning when a
   characteristic is lowered above 0 HP and BP; "Авангард" a word at the speed.
 - "Восточный колдун: магия крови" stays words: its rules are in another document (Q633).
+
+## The families and the orders of Годбаунд [OWNER 2026-12-25, package 87C T]
+- «Жажда» of the Алазар: the button «Выпил кровь» marks the cycle. «Конец цикла» without the mark puts «Жажда» on by itself and
+  says so; with the mark it only takes the mark away. Drunk while thirsty: it goes at once. While thirsty the fencing, the given
+  steps of the group and the buttons with spirit do not work; the bite and Dexterity 18 stay. A new character is not thirsty.
+- «1 БП вместо короткого отдыха» (Хенок): what a short rest gives, for 1 BP. Tests: model/test_p87c_templates.

@@ -8,6 +8,8 @@ set_active_stance; end_combat does not change it. Stances are NOT statuses in th
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
+from wp.model import template
+
 
 @dataclass(frozen=True)
 class StanceEntry:
@@ -25,9 +27,19 @@ class StanceView:
 OWN_SOURCE = "own"                     # an ability the player wrote
 
 
+def sleeps(ch, feat):
+    """Package 87C: a status puts an ability of a template to sleep ("Thirst": the fencing of the Alazar)."""
+    return feat.source.startswith(template.PREFIX) and feat.fid in template.asleep(ch)
+
+
+def sleeper(ch, feat):
+    """The name of the status an ability sleeps by."""
+    return next((s.name for s in ch.statuses if s.active and any(e.target == template.SLEEP + feat.fid for e in s.effects)), "")
+
+
 def reached(ch, feat):
     """Package 83 A8: an own class ability of a higher level is kept on the sheet and does not count yet."""
-    return feat.source != OWN_SOURCE or feat.class_level <= ch.level
+    return (feat.source != OWN_SOURCE or feat.class_level <= ch.level) and not sleeps(ch, feat)
 
 
 def feat_applies(ch, feat):

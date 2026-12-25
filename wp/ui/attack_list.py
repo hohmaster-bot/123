@@ -66,7 +66,7 @@ def lines_tip(tr, title, total, lines):
 
 def damage_text(tr, r):
     base = (r["dice"] + (signed(r["damage"]) if r["damage"] else "")) if r["dice"] else signed(r["damage"])
-    return tr("attack.damage", text=base + types_text(tr, r["types"]) + parts_text(tr, r["parts"]))
+    return tr("attack.damage", text=base + types_text(tr, r["types"]) + parts_text(tr, r["parts"]) + "".join(", " + x for x in r.get("marks") or ()))
 
 
 def type_name(tr, t):
@@ -96,10 +96,10 @@ def parts_tip(tr, r):
 
 def dice_note(tr, r):
     """Package 59 (P8, Q421): which dice column the damage shows (RULES/weapons.md: the card has small and medium
-    only; a large character sees the medium column)."""
+    only; above medium every size is one step of the dice)."""
     size = r.get("size") or "medium"
-    if size == "large":
-        return tr("attack.dice_large")
+    if r.get("size_from"):             # package 87C G1: the size makes the dice larger
+        return tr("attack.dice_grown", size=tl.label(tr, "choice.size." + size, size), a=r["size_from"], b=r["dice"])
     return tr("attack.dice_note", size=tl.label(tr, "choice.size." + size, size))
 
 

@@ -129,6 +129,19 @@ def rule_line(tr, number):
     return "" if text == key else text
 
 
+def _limits(tr, session, view):
+    """A characteristic above the limit of a source (package 87C G4): the sum and what it counts as."""
+    return [tr("tip.limit", sum=r["limit"][0], most=r["limit"][1], name=row_name(tr, session, r)) for r in view["rows"] if r.get("limit")]
+
+
+def _templates(tr, session, number):
+    """The base score a template made (package 87C G3): what it was before."""
+    head, _sep, stat = number.partition(":")
+    if head != "ability" or session.character is None:
+        return []
+    return [tr("tip.template", was=was, now=now, name=t.name) for t in session.character.templates for s, was, now in t.scores if s == stat]
+
+
 def tip(tr, session, number, value_text=None, extra=(), name="", click=None):
     try:
         view = session.view("sources", number=number)
@@ -140,7 +153,7 @@ def tip(tr, session, number, value_text=None, extra=(), name="", click=None):
     rule = rule_line(tr, number)
     if rule:
         lines.append(rule)
-    lines += breakdown(tr, session, view)
+    lines += breakdown(tr, session, view) + _limits(tr, session, view) + _templates(tr, session, number)
     if view.get("load"):
         lines += load_lines(tr, view["load"])
     if view.get("base"):

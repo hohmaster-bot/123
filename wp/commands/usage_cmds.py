@@ -19,10 +19,26 @@ def _owner(ch, kind, oid):
     return owner, c
 
 
+def _free_charge(ch, iid):
+    """(is this use free, the character without the status that paid it)."""
+    from wp.core import effects as ef
+    from wp.model import grades
+    if grades.free_item(ch, iid):
+        return True, ch
+    st = next((s for s in ch.statuses if s.active and any(e.target == "free_charge" for e in s.effects)), None)
+    if st is None:
+        return False, ch
+    return True, replace(ch, statuses=tuple(ef.deactivate(s) if s.sid == st.sid else s for s in ch.statuses))
+
+
 @command
 def spend_charge(ch, owner_kind="item", owner_id="", n=1):
     owner, (cur, _) = _owner(ch, owner_kind, owner_id)
     n = int(n)
+    if n >= 1 and owner_kind == "item":        # package 87C: the loved thing, or a charge an ability pays
+        free, ch = _free_charge(ch, owner_id)
+        if free:
+            return commit(ch, "spend_charge", "%s %s free" % (owner_kind, owner_id), {"left": cur, "cooldown": 0, "free": 1})
     if n < 1:
         raise CommandError("spend at least 1", "spend_least_1")
     cool, rounds = us.cooldown(owner_kind, owner)

@@ -6,11 +6,13 @@ from wp.app import quick_more as qm
 from wp.app import roll_text as rt
 from wp.app import spell_self
 from wp.app import status_end as se
+from wp.app import steps
 from wp.app import strikes as st
 from wp.app import throw_rows as tw
 from wp.app import ui_data
 from wp.ui import gear_logic as gl
 from wp.ui import tab_logic as tl
+from wp.ui import press_ask
 from wp.ui import roll_copy as rc
 from wp.ui import throw_ui
 
@@ -98,7 +100,21 @@ def use_active(win, run, fid, aid, hover, name):
         if not who:
             return None, ""
         params.update(label=who.strip())
-    if a is not None and hover.get("choices"):
+    if a is not None and a.choose == steps.HIT:         # package 87C: which damage of this round goes back
+        rows = press_ask.hits(win)
+        lid = rows[0][0] if len(rows) == 1 else win.ask_choice(win.tr("press_ask.hit"), rows) if rows else ""
+        if not rows:
+            return run("use_active", **params), ""          # the refusal says why
+        if not lid:
+            return None, ""
+        r = session.take_back(lid, **params)
+        return r, win.tr("press_ask.hit_back", text=dict(rows)[lid]) if r.ok else ""
+    if a is not None and a.choose == steps.DEBUFFS and hover.get("choices"):
+        picked = press_ask.ticks(win, win.tr("press_ask.debuffs"), hover["choices"])
+        if not picked:
+            return None, ""
+        params["choice"] = ",".join(picked)
+    elif a is not None and hover.get("choices"):
         choice = pick(win, a, hover["choices"])
         if choice is None:
             return None, ""

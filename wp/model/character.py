@@ -28,7 +28,9 @@ from wp.model.training_taken import TrainingTaken
 from wp.model.maneuver_records import GroupStance, Maneuver, Special, StyleLine, Usage, WeaponEntry
 from wp.model.notebook import Court, Drive, Lens, Quest, Quirk, Story
 from wp.model.rule_set import Mechanics
-from wp.model.template import Template
+from wp.model.small_records import Language, Seed, SpellUpgrade  # noqa: F401
+from wp.model.template import Template, group_steps
+from wp.model.asleep import Asleep
 from wp.model.org_types import Organisation
 from wp.rules_data import rules as rd
 
@@ -214,29 +216,6 @@ class RulesSettings:
 
 
 @dataclass(frozen=True)
-class Language:
-    lid: str                           # stable id
-    name: str
-    native: bool = False
-
-
-@dataclass(frozen=True)
-class Seed:
-    """A seed in the Quirks tab (training.md "Seeds"): bought for 200, sprouted for 200 (package 15)."""
-    sid: str
-    name: str
-    sprouted: bool = False
-
-
-@dataclass(frozen=True)
-class SpellUpgrade:
-    """One spell mastery upgrade (progression.md "Spell mastery"): slots it takes, metamagic circles (0 = none)."""
-    name: str
-    slots: int = 1
-    metamagic: int = 0
-
-
-@dataclass(frozen=True)
 class Spell:
     """A learned spell (package 15; a minimal record: the spell list itself is a later package)."""
     spid: str
@@ -322,6 +301,8 @@ class Feat:
     choice_options: Tuple[str, ...] = ()   # package 87A2: what the player chooses from (choice_kind "list")
     rest_note: str = ""                # package 87B: a rule of the player at his rests, said in the windows of both rests
     creatures: Tuple[Any, ...] = ()    # package 89A A7: the cards it calls (summon_types.Creature, cid = the key)
+    choice_was: int = -1               # package 87C G5: the level the chosen weapon had then (model/group_gift.py); -1 = not kept
+    each_cycle: Tuple[str, ...] = ()   # package 87C: (the status that says "done in this cycle", the one that comes when it was not)
     does: str = ""                     # package 87A2: counts / throws / casts / pays / text: what the program does with it
 
 
@@ -475,6 +456,7 @@ class Character:
     energy_lost: int = 0               # package 47 (Ranniag exhaustion): balance max lost to combat hits, kept
     creatures: Tuple[Any, ...] = ()    # package 48: the summons (model/summon_types.Creature; RULES/summons.md)
     creature_counter: int = 0          # last creature id number (never reused)
+    asleep: Asleep = Asleep()          # package 87C: what a style of another rule set keeps (model/asleep.py)
 
     def __post_init__(self):
         # dict fields are read-only mappings (package 16 A7): no in-place change without a command
@@ -497,4 +479,8 @@ class Character:
             wid = NAMED + it.iid
             if wid in out and out[wid].parents != tuple(it.groups):
                 out[wid] = replace(out[wid], parents=tuple(it.groups))
+        for wid in out if self.templates else ():            # package 87C G5: the steps a template gives count like trained ones
+            more = group_steps(self, wid)
+            if more:
+                out[wid] = replace(out[wid], grades=out[wid].grades + more)
         return out

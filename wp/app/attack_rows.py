@@ -18,6 +18,7 @@ from dataclasses import replace
 
 from wp.app import form_words
 from wp.app import special_rows as sr
+from wp.model import body_view
 from wp.model import special as spc
 from wp.model import attack_kind as akd
 from wp.model import attack_view as av
@@ -65,15 +66,20 @@ def _lines(ch, lines):
 
 
 def _dice(ch, a):
-    """The damage dice of the character's size (small -> the small column, otherwise the medium one: Q421)."""
+    """(the damage dice for the size of the character, the dice before the size made them larger or "")."""
     small, medium, *_rest = tuple(a.dice) + ("", "")
-    from wp.model import body_view, special
-    die = (small if ch.size == SMALL else medium) or ""      # package 89B: made larger = a die step for every category
-    return special.step_die(die, body_view.size_steps(ch), ch) if die else die
+    die, steps = body_view.die_steps(ch, small or "", medium or "")
+    return (spc.step_die(die, steps, ch), die if steps > 0 else "") if die else ("", "")
 
 
 def _part(ch, p):
     return p.dice, p.flat, p.dtype, p.note, _source(ch, p.source)
+
+
+def damage_marks(ch):
+    """Package 87C: the words every attack of the character carries ("magic", "silver"): effects "damage_mark"."""
+    from wp.model import sheet_targets as stg
+    return tuple(dict.fromkeys(note for _src, _v, note in stg.entries(ch, "damage_mark") if note))
 
 
 def card_parts(ch, item):
@@ -107,11 +113,11 @@ def _attack_row(ch, a):
     return {"kind": "attack", "id": a.record, "weapon": a.weapon, "name": _name(ch, a.weapon), "type": kind,
             "group": a.group, "wkind": item.wkind if item is not None else a.weapon, "unqualified": bool(av.qualification(ch, record, item)) if record is not None else False,
             "way": _way(ch, item, a.group), "available": bool(a.available), "missing": tuple(_name(ch, m) or m for m in a.missing),
-            "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a),
-            "types": tuple(a.types),           # package 73: the types of the own dice and the parts of every source
+            "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a)[0],
+            "marks": damage_marks(ch), "types": tuple(a.types),           # package 73: the types of the own dice and the parts of every source
             "parts": tuple(_part(ch, p) for p in a.parts), "crit_range": int(a.crit_range), "crit_mult": int(a.crit_mult),
             "lucky": int(a.lucky), "iterative": int(a.iterative), "hit_lines": _lines(ch, a.to_hit_lines),
-            "size": ch.size,                   # package 59 (P8, Q421): the damage hover names the dice column
+            "size": body_view.size(ch), "size_from": _dice(ch, a)[1],      # package 59 (P8, Q421), 87C G1: the hover names them
             "damage_lines": _lines(ch, a.damage_lines), "crit_hint": a.crit_hint,
             "from": natural.carrier_name(giver.carrier) if giver else "",
             "form": (giver.coll + "_natural", giver.cid) if giver else (),

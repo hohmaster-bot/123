@@ -12,7 +12,7 @@ from wp.core import triggers as tg
 from wp.core.effects import Effect
 from wp.model import formulas as fx
 from wp.model import ids
-from wp.model.maneuver_records import GroupStance, Maneuver, Special, StyleLine, Usage
+from wp.model.maneuver_records import GroupStance, Maneuver, Special, StyleLine, Usage, of_rules
 
 SOURCE = "group:"
 UNARMED = "unarmed"                    # the maneuver tag of an unarmed attack (model/maneuver_view.py)
@@ -86,7 +86,7 @@ def lines_from(entry):
                              kinds=tuple(str(k) for k in d.get("kinds") or ()),
                              stance_only=bool(d.get("stance_only")), stance_free=bool(d.get("stance_free")),
                              effects=_effects(d.get("effects")), text=str(d.get("text", "")),
-                             triggers=_triggers(d.get("triggers")), until_level=int(d.get("until_level", 0))))
+                             triggers=_triggers(d.get("triggers")), until_level=int(d.get("until_level", 0)), module=str(d.get("module", ""))))
     return tuple(out)
 
 
@@ -98,7 +98,7 @@ def from_entry(entry):
                  required_tags=(UNARMED,) if d.get("unarmed") else (), counts_attack=d.get("counts_attack"),
                  actions=None if d.get("actions") is None else int(d["actions"]), special=_special(d.get("special")),
                  until_level=int(d.get("until_level", 0)), usage=_usage(d), moves=bool(d.get("moves", False)),
-                 icon=str(d.get("icon", "")),
+                 icon=str(d.get("icon", "")), module=str(d.get("module", "")),
                  **{n: int(d.get(n, 0)) for n in NUMBERS})
         for key, d in _ids(entry.get("granted_maneuvers"), "maneuver"))
     stances = tuple(
@@ -116,7 +116,7 @@ def _wanted(ch):
         if not e.works_in(ch):
             continue
         for m in e.maneuvers:
-            if _over(ch, gid, m):
+            if _over(ch, gid, m) or not of_rules(ch, m.module):
                 continue
             key = "%s.%s" % (gid, m.mid)
             special = m.special

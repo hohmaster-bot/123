@@ -76,6 +76,9 @@ class DamageWindow(SizedDialog, QDialog):
         self.total.setWordWrap(True)
         self.total.setAlignment(Qt.AlignTop | Qt.AlignLeft)
         self.total.setMinimumHeight(self.total.fontMetrics().lineSpacing() * RESULT_LINES)
+        self.half = [self._half_box(name) for name in hd.halves(self.session)]     # package 87C: in both forms
+        for box in self.half:
+            lay.addWidget(box)
         lay.addWidget(self.total, 1)
         self.gear = QPushButton(tr("hit.gear"))
         self.gear.setToolTip(tr("hit.gear.tip"))
@@ -112,6 +115,15 @@ class DamageWindow(SizedDialog, QDialog):
         self._show_form()
         self.setup_size(win, SIMPLE)
         self.amount.setFocus()
+
+    def _half_box(self, name):
+        box = QCheckBox(self.tr("hit.half", name=name))
+        box.setToolTip(self.tr("hit.half.tip"))
+        box.toggled.connect(lambda _on: self.preview())
+        return box
+
+    def halved(self):
+        return any(box.isChecked() for box in self.half)
 
     # ------------------------------------------------------------ the two forms
     def _simple_page(self, tr):
@@ -248,7 +260,7 @@ class DamageWindow(SizedDialog, QDialog):
             self.apply_button.setEnabled(False)
             return None
         cp.state(self.total, "")
-        o = hd.offer(self.session, self.tr, rows, self.skipped(), self.note.text().strip())
+        o = hd.offer(self.session, self.tr, rows, self.skipped(), self.note.text().strip(), self.halved())
         for i, text in zip(hd.filled(self.raws()) if self.complex else (), o.rows):
             self.lines[i].setText(text)
             self.lines[i].setVisible(bool(text))
@@ -313,7 +325,7 @@ class DamageWindow(SizedDialog, QDialog):
             return None
         if not rows:
             return None
-        params = dict(rows=rows, skip=self.skipped())
+        params = dict(rows=rows, skip=self.skipped(), **({"half": True} if self.halved() else {}))
         if self.complex and self.note.text().strip():
             params["note"] = self.note.text().strip()
         r = self.result_ = self.session.dispatch(hd.COMMAND, **params)
@@ -332,6 +344,8 @@ class DamageWindow(SizedDialog, QDialog):
             box.blockSignals(True)
             box.setChecked(True)
             box.blockSignals(False)
+        for box in self.half:                  # one hit, like the skipped reductions
+            box.setChecked(False)
         self.amount.clear()
         self.note.clear()
         for n, tags, _how in self.rows:

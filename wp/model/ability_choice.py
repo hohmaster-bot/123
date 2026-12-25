@@ -15,7 +15,10 @@ ranks up to the level, the prices, the skills view).
 """
 from dataclasses import replace
 
+from wp.model import template
+
 PLACEHOLDER = "@choice"
+ITEM = "item"                          # any thing of the character (package 87C)
 SKILL, STAT, LIST, WEAPON, HELD = "skill", "stat", "list", "weapon", "held"      # list (package 87A2): the words of the entry (Feat.choice_options)
 NOT_CHOSEN = "?"
 KINDS = (SKILL, STAT, LIST, WEAPON, HELD)                  # package 51 (G3): a stat choice too ("+2 to a stat of the player's choice":
@@ -47,6 +50,8 @@ def options(ch, kind, feat=None):
     if kind == WEAPON:                                   # package 87A2: one weapon of his ("the focus")
         from wp.model import mastery as mst
         return tuple((it.iid, it.name) for it in ch.items if it.kind == "weapon" and mst.can_be_named(it))
+    if kind == ITEM:
+        return tuple((it.iid, it.name) for it in ch.items)
     if kind == HELD:                                     # package 89B: any weapon he owns, for a device that holds it
         from wp.model import records as rec
         return tuple((it.iid, it.name) for it in ch.items if it.groups and not rec.is_shield(it))
@@ -72,6 +77,9 @@ def counted_tiers(ch):
         if f.choice_kind == "skill" and f.choice and tier in sk.TIERS:
             if sk.TIERS.index(tier) > sk.TIERS.index(out.get(f.choice, sk.NORMAL)):
                 out[f.choice] = tier
+    for name, tier in template.skill_tiers(ch):              # package 87C: what a family or an order makes advanced
+        if sk.TIERS.index(tier) > sk.TIERS.index(out.get(name, sk.NORMAL)):
+            out[name] = tier
     return out
 
 

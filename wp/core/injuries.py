@@ -16,6 +16,7 @@ from wp.rules_data import rules as rd
 LIGHT = "light"
 MEDIUM = "medium"
 HEAVY = "heavy"
+HALF = rd.ref("effect.half_divisor")
 
 # severity -> (OT removed, base healing rating RL)
 SEVERITY = rd.ref("injuries.severity")
@@ -35,6 +36,17 @@ class Injury:
     effects: Tuple[Effect, ...] = ()   # apply while the injury exists (package 14 D, Q89)
     triggers: Tuple[Trigger, ...] = ()   # package 36 (decision 6)
     rerolls: Tuple[Reroll, ...] = ()   # package 38 (decision 7): reroll charges this carrier grants
+    halved: bool = False               # package 87C: a healer took half of its might, only once
+    ignored: bool = False              # package 87C: its owner does not feel it until the end of the cycle
+
+
+def acting(injury):
+    """The effects of an injury that count now (package 87C): none while it is ignored, the numbers of a halved one are half,
+    towards 0."""
+    if injury.ignored or not injury.halved:
+        return () if injury.ignored else injury.effects
+    return tuple(replace(e, value=int(e.value / HALF)) if isinstance(e.value, (int, float)) and abs(e.value) > 1 else e
+                 for e in injury.effects)
 
 
 def attention_value(str_mod):

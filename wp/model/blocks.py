@@ -15,6 +15,7 @@ Injuries carry effects while they exist (package 14 D), so an injury can be a bl
 """
 from wp.core import bonuses as bo
 from wp.core import effects as ef
+from wp.core import injuries as inj
 from wp.model import ability_choice as ach
 from wp.model import derived_view as dv
 from wp.model import items as itm
@@ -42,7 +43,7 @@ def active_effects(ch):
     for it in dv.base_buffs(ch):           # base buffs give their effects at the base (gear.md "Base", package 44 Q117)
         out += [(it.iid, e) for e in dv.item_tab(it, dv.picks(ch, it))]
     for j in ch.injuries:                  # injuries carry effects while they exist (package 14 D)
-        out += [(j.jid or j.name, e) for e in j.effects]
+        out += [(j.jid or j.name, e) for e in inj.acting(j)]
     for src, effects in dv.other_sources(ch):   # quirks not burned, templates (package 16)
         out += [(src, e) for e in effects]
     return tuple(out)                      # cached: a tuple, never a shared list (review 5 F23)

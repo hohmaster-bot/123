@@ -7,7 +7,7 @@ chosen group + grip + stat; up to 2 primary records.
 from dataclasses import replace
 
 from wp.catalog.weapons_catalog import CONTACT, UNARMED_COMBAT
-from wp.commands import status_cmds
+from wp.commands import shield_drop, status_cmds
 from wp.commands.action_cmds import pay_press
 from wp.commands.base import CommandError, command, commit
 from wp.commands.item_cmds import check_wearable
@@ -266,6 +266,7 @@ def use_attack(ch, rid="", way="", label="", sids=()):
         ch = counted.after_attack(ch, record.group)
         if way == std.AGGRESSIVE:      # its own status is put after the count: not itself
             ch = _aggressive(ch, label or way)
+        ch = shield_drop.after(ch, record)
     if sids:                           # package 87B: the damage is thrown by the same press, its switches are paid by it
         from wp.commands import strike_cmds
         ch = strike_cmds.take(ch, sids, info)
@@ -290,7 +291,7 @@ def free_attack(ch, rid=""):
         raise CommandError("not qualified with the weapon of %s: no free attacks" % rid, "free_attack_unqualified",
                            values=(rid,))
     from wp.commands import reaction_cmds
-    new = reaction_cmds.spend(ch, 1)
+    new = shield_drop.after(reaction_cmds.spend(ch, 1), record)
     return commit(new, "free_attack", "free attack %s" % rid, {"left": reaction_cmds.reactions_current(new)})
 
 

@@ -47,7 +47,7 @@ def _pool_row(ch, p):
     """A class pool: current, max and over_max (owner, package 27 F28: a pool above its max is not clamped, it is
     flagged like HP and balance)."""
     cur, mx = pv.current(ch, p), pv.max_of(ch, p)
-    return {"current": cur, "max": mx, "over_max": cur > mx}
+    return {"current": cur, "max": mx, "over_max": cur > mx, "idle": pv.idle(ch, p)}
 
 
 def resources(ch, session=None):

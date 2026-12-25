@@ -1,6 +1,6 @@
 """Package 20 part 2: the rules pack for an independent reviewer (Wp_claude/REVIEW_PACK/RULES_PACK.md).
 It builds, is ONE file, is up to date with RULES and the data, names every RULES file, has no Python code block and
-stays under 400 KB. Prints its size and word count.
+stays under 600 KB (400 before package 87C: the rules grew). Prints its size and word count.
 Run: python Wp_claude/tests/test_review_pack.py"""
 import io
 import os
@@ -15,7 +15,7 @@ import make_review_pack as mrp  # noqa: E402
 
 S = Suite("test_review_pack")
 TEXT = mrp.build_text()
-LIMIT = 400 * 1024
+LIMIT = 600 * 1024
 
 
 def _committed():
@@ -32,7 +32,7 @@ S.case("r-one-file", "pkg 20: the pack folder holds exactly one file", ["RULES_P
 S.case("r-every-rules-file", "pkg 20: every RULES file name is in the pack", [])(
     lambda: [f for f in os.listdir(mrp.RULES) if f.endswith(".md") and f not in mrp.SKIP and f not in TEXT])
 S.case("r-no-python", "pkg 20: no Python code block", False)(lambda: "```python" in TEXT or "```py\n" in TEXT)
-S.case("r-size", "pkg 20: under 400 KB", True)(lambda: len(TEXT.encode("utf-8")) < LIMIT)
+S.case("r-size", "pkg 20 (87C): under 600 KB", True)(lambda: len(TEXT.encode("utf-8")) < LIMIT)
 S.case("r-task", "pkg 20: the cover holds the review task and the answer table", True)(
     lambda: "Your review task" in TEXT and "| id | file / section | type" in TEXT)
 

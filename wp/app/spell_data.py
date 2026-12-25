@@ -49,7 +49,7 @@ def catalog_rows(session):
     from wp.app import module_view as mv                  # package 86 F4
     mid = mv.mid_of(session)
     for e, _layer in cs.merged(session.catalog("spells")):
-        if e["id"] not in taken and not mv.shows(e, mid):
+        if e["id"] not in taken and not mv.shows(e, mid, kind="spells"):
             continue
         try:
             circle = int(e.get("circle", 0))

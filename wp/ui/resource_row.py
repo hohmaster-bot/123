@@ -198,6 +198,7 @@ class Row(QWidget):
     def show_data(self, data, tr, overload=0, temp=0, step=0, temp_step=0):
         self.data = dict(data)
         cur, mx = int(data["current"]), int(data["max"])
+        self.setEnabled(not data.get("idle"))              # package 87C: a counter of a combat is grey outside of one
         self.label.setText(self.name or tr("resource." + self.rid))
         self.value.setText(num.of(cur, mx))
         names = LOUD_NAMES if self.loud and self.rid != HP else VALUE_NAMES[self.rid == HP]

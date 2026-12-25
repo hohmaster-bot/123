@@ -1,0 +1,57 @@
+"""The questions of a press (package 87C): which damage of this round, which bad statuses, does the concentration hold."""
+from PySide6.QtWidgets import QCheckBox, QDialog, QDialogButtonBox, QLabel, QVBoxLayout
+
+from wp.app import journal_text
+from wp.app import roll_text as rt
+from wp.ui import roll_copy as rc
+
+COPY, BROKEN, HELD = "copy", "broken", "held"
+NUMBER = "skill:concentration"
+
+
+def ticks(win, title, rows):
+    """The ids left ticked of ((id, name), ...), all ticked at first; None = closed. Tests set win.answer_ticks."""
+    win.messages.append(title)
+    if win.quiet:
+        return getattr(win, "answer_ticks", tuple(key for key, _n in rows))
+    box = QDialog(win)
+    box.setWindowTitle(title)
+    lay = QVBoxLayout(box)
+    label = QLabel(title)
+    label.setWordWrap(True)
+    lay.addWidget(label)
+    made = []
+    for key, name in rows:
+        t = QCheckBox(name)
+        t.setChecked(True)
+        lay.addWidget(t)
+        made.append((key, t))
+    buttons = QDialogButtonBox()
+    buttons.addButton(win.tr("dialog.ok"), QDialogButtonBox.AcceptRole)
+    buttons.addButton(win.tr("dialog.cancel"), QDialogButtonBox.RejectRole)
+    buttons.accepted.connect(box.accept)
+    buttons.rejected.connect(box.reject)
+    lay.addWidget(buttons)
+    ok = box.exec() == QDialog.Accepted
+    out = tuple(key for key, t in made if t.isChecked())
+    box.deleteLater()
+    return out if ok else None
+
+
+def hits(win):
+    """((line, words), ...) of the damage received this round, newest first."""
+    return tuple((x.lid, "; ".join(journal_text.text(e, win.lang(), win.session.character) for e in x.entries) or str(x.lid))
+                 for x in win.session.round_hits())
+
+
+def focus(win, name, dc):
+    """True = the player says that the concentration broke. "Copy" gives the roll and asks again."""
+    tr = win.tr
+    text = tr("focus_ask.text", name=name, dc=dc)
+    rows = ((COPY, tr("focus_ask.copy")), (BROKEN, tr("focus_ask.broken")), (HELD, tr("focus_ask.held")))
+    got = win.ask_choice(text, rows, COPY)
+    if got == COPY:
+        rc.put(win, rt.check(tr, win.session, NUMBER, tr("focus_ask.roll", dc=dc), rc.fmt(win.session)), text)
+        got = win.ask_choice(text, rows[1:], HELD)
+    return got == BROKEN
+

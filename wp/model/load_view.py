@@ -57,9 +57,19 @@ def weight_view(ch):
                       ignore_bag_weight=ch.ignore_bag_weight, load=load_status(ch))
 
 
-def load_status(ch):
+def bases(ch):
+    """(light, maximum) in balks an effect puts in the place of the two base numbers (package 87C G6), None = the usual."""
     from wp.model import sheet_targets as stg
-    return cdv.load_status(carried_weight_l(ch), dv.ability_mod(ch, "str") + stg.value(ch, "load_mod"))
+    return tuple(max((int(v) for _s, v, _n in stg.entries(ch, t)), default=None) if stg._has(ch, t) else None for t in ("load_light", "load_most"))
+
+
+def shift(ch):
+    from wp.model import sheet_targets as stg
+    return dv.ability_mod(ch, "str") + stg.value(ch, "load_mod")
+
+
+def load_status(ch):
+    return cdv.load_status(carried_weight_l(ch), shift(ch), *bases(ch))
 
 
 def overloaded(ch):

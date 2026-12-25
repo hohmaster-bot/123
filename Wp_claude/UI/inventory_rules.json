@@ -286,6 +286,7 @@
   ["^question/", "rare", "tabs", "", "Вопрос программы"]
  ],
  "commands": [
+  ["^(choose|drop|take)_template$", "rare", "tabs", ""],
   ["^(change_options|factory_choice)$", "rare", "tabs", ""],
   ["^(creature_\\w+|set_creature_\\w+|summon_of_ability)$", "combat", "tabs", ""],
   ["^(take_org|edit_org|tick_org_line|remove_org|set_item_org|org_press)$", "rare", "more", ""],

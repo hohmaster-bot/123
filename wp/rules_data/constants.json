@@ -41,6 +41,10 @@
   {"id": "comfort.fight_max", "value": 4, "type": "int", "group": "training", "unit": "comfort", "description": "comfort per fight at most this (package 38)", "label": "rules.comfort.fight_max", "min": 0, "max": 1000000},
   {"id": "training.attention_comfort_divisor", "value": 2.0, "type": "float", "group": "training", "unit": "", "description": "attention option 2: Dex mod divided by", "label": "rules.training.attention_comfort_divisor", "min": 1, "max": 1000000},
   {"id": "training.tenths_per_point", "value": 10, "type": "int", "group": "training", "unit": "tenths", "description": "tenths in one base point", "label": "rules.training.tenths_per_point", "min": 1, "max": 1000000},
+  {"id": "effect.half_divisor", "value": 2, "type": "int", "group": "sheet", "unit": "", "description": "package 87C: half of a damage, half of the might of an injury", "label": "rules.effect.half_divisor", "min": 1, "max": 1000000},
+  {"id": "gear.activation_spirit_least", "value": 1, "type": "int", "group": "items", "unit": "spirit", "description": "package 87C: what lowers the spirit price of an activation never makes it smaller than this", "label": "rules.gear.activation_spirit_least", "min": 0, "max": 1000000},
+  {"id": "weapons.gift_at", "value": 4, "type": "int", "group": "weapons", "unit": "grade", "description": "package 87C G5: the level a group gets as a gift", "label": "rules.weapons.gift_at", "min": 0, "max": 12},
+  {"id": "weapons.gift_more", "value": 2, "type": "int", "group": "weapons", "unit": "grade", "description": "package 87C G5: the steps more when the group has that level already", "label": "rules.weapons.gift_more", "min": 0, "max": 12},
   {"id": "weapons.max_level", "value": 12, "type": "int", "group": "weapons", "unit": "grade", "description": "highest weapon proficiency grade", "label": "rules.weapons.max_level", "min": 0, "max": 1000000},
   {"id": "weapons.expert_level", "value": 8, "type": "int", "group": "weapons", "unit": "grade", "description": "first expert grade (grade cost X counts groups at this or above)", "label": "rules.weapons.expert_level", "min": 0, "max": 1000000},
   {"id": "weapons.specialist_slots", "value": [5, 6, 7], "type": "list", "group": "weapons", "unit": "grades", "description": "grades that open a specialist pick", "label": "rules.weapons.specialist_slots", "min": 0, "max": 1000000, "item_type": "int"},
@@ -199,6 +203,7 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+   "wp/ui/template_block.py": {"SHORT": "package 87C: so many letters of a long text stand in the block, the rest is in the hover (UI)"},
    "wp/app/spell_throws.py": {
       "MOST": "so many parts of a sector of a wheel can be read (UI, not a rule; package 91)"
     },

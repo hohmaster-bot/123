@@ -96,7 +96,7 @@ def cut_off(root, where):
                     out.append("%s: column %r needs %d px, has %d" % (where, text[:60], need, wd.sectionSize(i)))
         elif isinstance(wd, QTabBar):
             for i in range(wd.count()):
-                if wd.tabText(i) and wd.tabRect(i).width() + SLACK < wd.tabSizeHint(i).width():
+                if wd.tabText(i) and wd.isTabVisible(i) and wd.tabRect(i).width() + SLACK < wd.tabSizeHint(i).width():
                     out.append("%s: tab %r cut" % (where, wd.tabText(i)))
     return out
 

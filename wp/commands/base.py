@@ -195,6 +195,7 @@ def _sync_pools(before, result):
     """Package 68: the resources items, feats and statuses bring come and go with them (model/pool_sources.py)."""
     if not hasattr(result.state, "pools"):
         return result
+    from wp.model import asleep
     from wp.model import group_sources as gs
     from wp.model import pool_sources as ps
     from wp.rules_data import rules as rd
@@ -203,6 +204,8 @@ def _sync_pools(before, result):
         if hasattr(state, "weapons"):
             state = gs.sync(before, state)               # package 79b: what a weapon group / style brings
         state = ps.sync(before, state)
+        if hasattr(state, "weapons"):
+            state = asleep.follow(before, state)         # package 87C: what a style of another rule set keeps
     return result if state is result.state else replace(result, state=state)
 
 

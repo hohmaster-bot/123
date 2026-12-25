@@ -30,7 +30,7 @@ class Preview(QWidget):
         """Nothing stays: no window, no subscriber, no file."""
         self.main.gone = True
         self.session._subscribers.clear()
-        self.session.ask_typed = self.session.ask_on_self = self.session.ask_negative_state = None
+        self.session.ask_focus = self.session.ask_typed = self.session.ask_on_self = self.session.ask_negative_state = None
         self.hide()
         self.main.hide()
         self.deleteLater()

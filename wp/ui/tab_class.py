@@ -21,6 +21,7 @@ from wp.ui.own_ability_dialog import OwnAbilityDialog
 from wp.ui.pool_rows import PoolRows
 from wp.ui.prof_card import ProfCard
 from wp.ui.tab_pages import Page
+from wp.ui.template_block import TemplateCard
 
 MANA_MAX = 100000                      # the spin box range of the typed class mana (an input limit, not a rule)
 LEVELS = 20                            # the rows of the own circle table (levels 1..20, the class tables' length)
@@ -179,7 +180,7 @@ class ClassPage(Page):
     COLS = ("name", "level", "source", "mode", "charges")
     ACTIONS = ("add_own", "own_edit", "effects", "class_magic", "own_class", "toggle", "status_edit")
     pools, dialog = None, None             # package 68: the PoolRows and its last dialog
-    card, options = None, None
+    card, options, templates = None, None, None
 
     def show_data(self, tr, s):
         self.summary.setText("\n".join(class_lines(tr, s)))
@@ -210,6 +211,10 @@ class ClassPage(Page):
             self.options = OptionsCard(self)
             self.layout().insertWidget(1, self.options)
         self.options.show_data(tr, s)
+        if self.templates is None:                # package 87C: the family and the order
+            self.templates = TemplateCard(self)
+            self.layout().insertWidget(1, self.templates)
+        self.templates.show_data(tr, s)
         self.buttons["add_own"].setEnabled(True)
         self.buttons["class_magic"].setEnabled(cc.class_magic(s) is not None)      # package 54
         self.buttons["own_class"].setEnabled(True)

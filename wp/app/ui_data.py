@@ -29,6 +29,14 @@ def catalog_kinds():
     return tuple(csch.KINDS)
 
 
+WHERE_SOME = ("templates",)            # package 87C S1: a kind that is shown only where the rule set has some of it
+
+
+def kind_shown(session, kind):
+    from wp.app import module_view as mv
+    return kind not in WHERE_SOME or bool(mv.listed(session, [e for e, _l in cs.merged(session.catalog(kind))], kind))
+
+
 def catalog_rows(session, kind):
     return tuple(sorted((e["id"], str(e.get("name") or e.get("title") or ""), layer)
                         for e, layer in cs.merged(session.catalog(kind))))
@@ -51,7 +59,7 @@ def catalog_index(session, source="", kind="", text="", fields=None):
     out = cix.index({k: session.catalog(k) for k in csch.KINDS}, source, kind, text, fields)
     if here:
         mid = mv.mid_of(session)
-        out["rows"] = tuple(r for r in out["rows"] if mv.shows(r.entry, mid, mv.HERE))
+        out["rows"] = tuple(r for r in out["rows"] if mv.shows(r.entry, mid, mv.HERE, r.kind))
     out["rows"] = tuple(r for r in out["rows"]           # package 86: tower bonuses are of the class, not things
                         if not (r.kind == "items" and "tower" in (r.entry.get("tags") or ())))
     ch = session.character

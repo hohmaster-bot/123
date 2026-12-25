@@ -9,6 +9,7 @@ from wp.app import mastery_data
 from wp.app import purchases as pu
 from wp.app import ui_data
 from wp.model import grades
+from wp.model import template as tpl
 from wp.model.character import ABILITIES
 from wp.rules_data import rules as rd
 
@@ -159,8 +160,15 @@ def _price(session, command, params):
     return pu.price_of(session.character, command, params)
 
 
+TEMPLATE = "template"
+BROUGHT = ("race:", "class:", TEMPLATE + ":")
+GROUPS = {"race": "creation.group_race", "class": "creation.group_class", TEMPLATE: "template.title"}
+
+
 def source_mark(tr, source):
     head = source.split(":", 1)[0]
+    if head == TEMPLATE:
+        return tr("template.mark")
     if head in (FREE_RACE, FREE_CLASS):
         return tr("creation.free_from_" + head)
     return ""
@@ -177,7 +185,8 @@ def _weapons(tr, s):
         node = next((e for e in ch.weapons if e.weapon.name == wid), None)
         picks = [mastery_pick_text(tr, p) for p in (node.picks if node else ())]
         picks += list(mastery_data.taken_texts(s, wid).values())     # package 85: "... from the style X"
-        out.append(Row(name, state=tr("creation.weapon_level", level=level, name=text), detail=", ".join(picks),
+        given = any(a.kind == tpl.GROUP and a.value == wid for t in ch.templates for a in t.asks)
+        out.append(Row(name, mark=tr("template.mark") if given else "", state=tr("creation.weapon_level", level=level, name=text), detail=", ".join(picks),
                        price=_price(s, "buy_weapon_grade", params), plus=("buy_weapon_grade", params),
                        minus=_last_key(s, "buy_weapon_grade", wid=wid) or _last_key(s, "buy_combat_basics", wid=wid)
                        or _last_key(s, SET_LEVEL, wid=wid), ref=_ref("weapons", wid), gift=("buy_weapon_grade", params),
@@ -220,12 +229,12 @@ def _tier_menu(tr, s, skill):
 
 
 def _skills(tr, s):
-    out = []
+    out, given = [], {name for name, _tier in tpl.skill_tiers(s.character)}
     from wp.model import ability_choice as ach
     for skill, (name, tier, ranks, bonus) in zip(ach.skills(s.character), s.view("skills")):
         price = _price(s, "buy_skill_rank", {"name": name})
         taken = made_by_skill(s, name)
-        out.append(Row(skill_name(tr, name), mark=tr("tier." + tier).lower(), value="%+d" % bonus,
+        out.append(Row(skill_name(tr, name), mark=tr("tier." + tier).lower() + (", " + tr("template.mark") if name in given else ""), value="%+d" % bonus,
                        detail=skill_detail(tr, s, skill), price=price,
                        plus=("buy_skill_rank", {"name": name}) if price is not None else None,
                        gift=("buy_skill_rank", {"name": name}),       # package 87B: at the end it is grey and says why
@@ -276,10 +285,15 @@ def _languages(tr, s):
     return out
 
 
+def _picked_feat(ch, f):
+    """A feat the player chose for a template stands among the feats."""
+    return any(a.kind == tpl.FEAT and a.value == f.fid for t in ch.templates for a in t.asks)
+
+
 def _feats(tr, s):
     out, ch = [], s.character
     for f in ch.feats:
-        if f.source.startswith(("race:", "class:")) or f.fid == cr.data()["literacy_feat"]:
+        if f.source.startswith(BROUGHT) and not _picked_feat(ch, f) or f.fid == cr.data()["literacy_feat"]:
             continue
         step = made_by(s, "feats", f.fid)
         out.append(Row(f.title or f.fid, state=tr("creation.stance") if f.is_stance else "", detail=short(f.text),
@@ -302,7 +316,7 @@ def _abilities(tr, s):
     for f in ch.feats:
         step = made_by(s, "feats", f.fid)
         written = f.source == "own" and step is not None and step["cmd"] == "add_own_ability"
-        if not written and not f.source.startswith(("race:", "class:")):
+        if not written and (not f.source.startswith(BROUGHT) or _picked_feat(ch, f)):
             continue
         cost = s.result(step["key"]).cost if step else 0
         given = bool(step and step.get("gm"))
@@ -311,7 +325,7 @@ def _abilities(tr, s):
         state = tr("creation.from_level", level=f.class_level) if written and f.class_level > ch.level else ""
         out.append(Row(f.title or f.fid, detail=short(f.text), cross=cross, state=state,
                        mark="" if cost or written or given else source_mark(tr, f.source), ref=_ref("feats", f.fid),
-                       group=tr("creation.group_race" if f.source.startswith("race:") else "creation.group_class")))
+                       group=tr(GROUPS.get(f.source.split(":", 1)[0], "creation.group_class"))))
     out.sort(key=lambda r: r.group != tr("creation.group_race"))
     prof = _last_key(s, "buy_professionalism")
     if ch.professionalism:

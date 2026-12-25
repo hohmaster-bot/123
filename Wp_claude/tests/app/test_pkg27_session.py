@@ -92,7 +92,7 @@ def _fields():
 
 S.case("f16-f28-fields", "F16: sheet shows bab_override 7 and save_override will 3; the attack view shows primary; F28: "
        "pool fp max con_mod + level = 0 + 1 = 1, current 6 kept and flagged over_max",
-       (7, {"will": 3}, True, {"current": 6, "max": 1, "over_max": True}))(_fields)
+       (7, {"will": 3}, True, {"current": 6, "max": 1, "over_max": True, "idle": False}))(_fields)
 S.case("f23-tuple", "F23: active_effects is a tuple (a cached list could be changed by a caller)", True)(
     lambda: isinstance(blocks.active_effects(Character()), tuple))
 

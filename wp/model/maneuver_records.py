@@ -63,6 +63,7 @@ class Special:
     targets: bool = False              # the press asks for the number of targets: so many attacks and damages
     per_use_hit: int = 0               # +N to hit for every use of it in this round, this one too (+2, +4, +6)
     per_use_damage: int = 0
+    auto_hit: bool = False             # package 87C: it hits without a roll and moves nothing in the row of attacks
     max_damage: bool = False           # every damage die at its maximum
     if_text: str = ""                  # a condition the program cannot know ("po lezhachemu")
     if_to_hit: int = 0                 # its numbers: written beside the roll, never added
@@ -78,6 +79,11 @@ class Special:
 
     def __post_init__(self):
         freeze_fields(self, ("give_status",))
+
+
+def of_rules(ch, module):
+    """A group, a technique or a line with the mark of a rule set works only under it."""
+    return not module or ch.mechanics.mid == module
 
 
 @dataclass(frozen=True)
@@ -111,6 +117,7 @@ class Maneuver:
     until_level: int = 0               # package 85: from this level of the group it is offered no more; 0 = never
     moves: bool = False                # package 87A M3: a press is a movement too
     icon: str = ""                     # package 87B: its picture ("" = of its weapon)
+    module: str = ""                   # package 87C C4: only under this rule set (a technique of a common group); "" = always
 
     def __post_init__(self):
         freeze_fields(self, ("extra",))
@@ -140,6 +147,7 @@ class StyleLine:
     text: str = ""
     triggers: Tuple[Trigger, ...] = ()  # reminders on events or by hand, while it works
     until_level: int = 0               # package 85: from this level it works no more; 0 = never
+    module: str = ""                   # package 87C C4: only under this rule set (a line of a common group); "" = always
 
 
 @dataclass(frozen=True)
@@ -168,4 +176,4 @@ class WeaponEntry:
 
     def works_in(self, ch):
         """False: the group is of another rule set than the character's (RULES/modules.md)."""
-        return not self.module or ch.mechanics.mid == self.module
+        return of_rules(ch, self.module)

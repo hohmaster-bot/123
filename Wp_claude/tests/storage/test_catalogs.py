@@ -237,13 +237,13 @@ S.case("w-list", "pkg 18: list filtered by text 'ring' -> ring_of_guard; sorted 
     lambda: (tuple(v.id for v in cvw.list_entries(items(), "ring")),
              tuple(v.id for v in cvw.list_entries(items()) if v.id not in SHOP_ITEMS)))   # package 85: the shops apart
 S.case("w-kinds", "pkg 18: one shipped file per kind (package 25 B: + classes; 28 B: + drive_types; 47: + mechanics; 48: + summon_templates; 53: spells is a folder of module files; 54: feats too; 56: statuses too)", ("armor_shields", "classes", "damage_types", "doll_slots", "drive_types", "items", "mechanics", "organizations", "skills",
-                                                        "summon_templates", "weapon_groups", "weapons"))(
+                                                        "summon_templates", "templates", "weapon_groups", "weapons"))(
     lambda: tuple(sorted(k for k in schema.KINDS if os.path.exists(cs.shipped_path(k)))))
 S.case("w-samples", "pkg 18 [OWNER]: shipped weapon (except unarmed), armor, item, spell, status rows are samples", [])(
     lambda: [(k, e["id"]) for k in ("weapons", "armor_shields", "items", "spells", "statuses")
              for e in cs.load_shipped(k).entries if not e.get("sample") and e["id"] != "unarmed_combat"
              and not e["id"].startswith("volsh_tower_")      # package 49: the tower base buffs are class data
-             and e.get("module") not in ("classic", "psionics", "ranniag")])   # package 53: the classic spell database (owner); 57: psionics; 85: the owner's styles and shops
+             and e.get("module") not in ("classic", "psionics", "ranniag", "godbound")])   # 87C: armor of the document of the owner; package 53: the classic spell database (owner); 57: psionics; 85: the owner's styles and shops
 S.case("w-armor-sets", "catalog.md: the two armor sets keep their rows: set_1 8, set_2 15; moss garment AC 1 hardness 3",
        (8, 15, 1, 3))(lambda: (lambda s: (len(s["set_1"].rows), len(s["set_2"].rows), s["set_1"].row("moss_garment").ac_bonus,
                                           s["set_1"].row("moss_garment").hardness))(arm.load_sets()))

@@ -447,3 +447,14 @@ same tick. A free attack by a maneuver is not built.
 - Example: Dragon (action -1, balance -10, x3), attack (action -1, x2), damage 12: cancel ONLY the attack -> actions +1,
   x3, iteration back, the damage stays. Damage 6 with 4 temporary HP, heal 1, cancel the damage: 4 temporary back, HP +2
   not over the maximum.
+
+## The size and the dice [OWNER 2026-12-25, package 87C G1]
+- Every size above medium turns the damage dice of a weapon, of the unarmed blow and of a natural attack one step up:
+  1d4 -> 1d6, 1d6 -> 1d8, 1d8 -> 2d6, 1d10 -> 2d8, 1d12 -> 3d6, 2d4 -> 2d6, 2d6 -> 3d6, 2d8 -> 3d8. The own dice of a technique do not grow.
+- The size counts from the race or from an effect, the larger one. A natural attack is written for the size of the race and grows
+  only by what comes on top, so nothing counts twice. Small characters: the small die, as before.
+## The hymn, a hit taken back, half of a damage [OWNER 2026-12-25, package 87C T]
+- «Боевой гимн»: one action to begin; while it hangs every new round begins with one action less (3 -> 2); it can be taken off at
+  any moment, the end of the combat takes it off. HP lost under it: concentration, DC 10 + the damage; failed = the hymn goes.
+- «Я переживу это»: a reaction and 6 spirit take back ONE hit of this round with everything it brought.
+- «от нежити: половина»: a tick of the window of the damage; half of the damage, rounded down, before the resistances (Q635).

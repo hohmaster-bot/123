@@ -134,6 +134,7 @@ class CatalogsPage(CatalogList, Page):
         for i, k in enumerate(ui_data.catalog_kinds()):
             self.kind.setItemText(i + 1, tr("tabs_page.catalog_kind." + k))
             self.types.setTabText(i + 1, tr("tabs_page.catalog_kind." + k))
+            self.types.setTabVisible(i + 1, ui_data.kind_shown(s, k))
         labels = ui_data.catalog_index(s)["sources"]
         self.labels = {lb.id: self.label_text(tr, lb) for lb in labels}
         self._sources(tr, labels)

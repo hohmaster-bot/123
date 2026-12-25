@@ -232,9 +232,13 @@ def set_ability_choice(ch, fid="", value=""):
         raise CommandError("no stat %r" % (value,), "not_found", values=("stats", value))
     if value and feat.choice_kind == "list" and value not in feat.choice_options:      # package 87A2
         raise CommandError("no choice %r" % (value,), "not_found", values=("choice", value))
+    was = -1
     if value and feat.choice_kind == "weapon":                         # the weapon gets a row of its own at level 0
         from wp.commands.mastery_cmds import ensure_node
         from wp.model.mastery import named_id
+        from wp.model import mastery as mst
         ch = ensure_node(ch, named_id(value))
-    feats = tuple(replace(f, choice=value) if f.fid == fid else f for f in ch.feats)
+        free = replace(ch, feats=tuple(replace(f, choice="") if f.fid == fid else f for f in ch.feats))
+        was = mst.own_level(free, named_id(value))               # package 87C G5: the gift stands on this level
+    feats = tuple(replace(f, choice=value, choice_was=was) if f.fid == fid else f for f in ch.feats)
     return commit(replace(ch, feats=feats), "set_ability_choice", "%s -> %s" % (fid, value or "-"))

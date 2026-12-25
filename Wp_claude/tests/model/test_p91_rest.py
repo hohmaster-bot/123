@@ -39,7 +39,8 @@ STAYS = {
     "otst_unstable": "day", "mekh_exo_barrier": "counter", "mekh_storage": "stock", "volsh_tower_gold": "session",
     "mordo_holy_symbol": "cycle", "mordo_pilgrim": "month", "mordo_art_books": "month", "nikola_perfume": "supply",
     "maleficus_thread": "cycle", "dance_with_blades_moon": "combat", "dance_with_blades_silver": "combat",
-    "goddess_of_humanity": "combat", "return_to_zero": "session", "me_liquescit": "counter", "ninia_agit": "counter"}
+    "goddess_of_humanity": "combat", "return_to_zero": "session", "me_liquescit": "counter", "ninia_agit": "counter",
+    "gb_alazar": "combat", "gb_glorificants": "combat", "gb_invidiants": "combat", "gb_pavians": "combat", "gb_surcessants": "cycle"}
 
 
 def rules_of(x):

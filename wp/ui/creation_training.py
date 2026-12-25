@@ -11,6 +11,7 @@ from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui import creation_gift as gb
+from wp.ui import template_block
 from wp.ui.creation_add import AddView
 from wp.ui.creation_bar import PurseBar
 
@@ -45,6 +46,10 @@ class TrainingPage(cw.Page):
         columns, wide = self.shape = self.layout_now()
         for _hid, text in cv.hints(self.tr, self.session):
             lay.addWidget(cw.label(text, "muted"))
+        free = template_block.choices(self.tr, self.session, self.choose_free,
+                                      own=lambda: template_block.own_group(self.win, self.refresh))     # package 87C S3
+        if free is not None:
+            lay.addWidget(free)
         receipt = rows.receipt(self.tr, self.session)
         total = sum(t for _tile, _lines, t in receipt)
         if not wide:
@@ -73,6 +78,12 @@ class TrainingPage(cw.Page):
             row.addLayout(column)
         lay.addLayout(row)
         lay.addStretch(1)
+
+    def choose_free(self, tid, key, value, label=""):
+        r = self.session.choose_template(tid, key, value, label)
+        if not r.ok:
+            self.win.message(i18n.text_for(r, self.win.lang()))
+        return r
 
     def build_top(self, lay):
         lay.addWidget(self.purse())

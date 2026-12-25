@@ -4,7 +4,7 @@ the actions and the iteration; 4) what it gives. The rolls are written by the wi
 as it was before the press."""
 from dataclasses import replace
 
-from wp.commands import reaction_cmds, status_cmds
+from wp.commands import reaction_cmds, shield_drop, status_cmds
 from wp.commands.action_cmds import pay_press
 from wp.commands.base import CommandError, command, commit
 from wp.core import effects as ef
@@ -36,7 +36,7 @@ def _find(ch, mid):
 
 def moves_iteration(m):
     sp = spc.of(m)
-    if sp.no_advance or sp.roll == spc.NO_ROLL:
+    if sp.no_advance or sp.auto_hit or sp.roll == spc.NO_ROLL:
         return False
     return sp.roll == spc.CMB or mv.counts_attack(m)
 
@@ -180,7 +180,7 @@ def use_maneuver(ch, mid="", record="", targets=None, sids=()):
         new = replace(new, iterative_count=count)
     info.update(iterative=pen, count=count, spent=spent)
     if ch.in_combat and spc.of(m).roll != spc.NO_ROLL:     # counted before what it gives: not itself
-        new = counted.after_attack(new, gid)
+        new = shield_drop.after(counted.after_attack(new, gid), used)
     new = movement.pressed(movement.used(new, mid), m, info)       # package 87A: after its numbers, before what it gives
     new = give(new, m, info)
     if sids:                           # package 87B: the damage thrown by the same press

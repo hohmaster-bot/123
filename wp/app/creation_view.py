@@ -31,7 +31,7 @@ def principle_level():
 
 def listed(session, kind):
     """The entries a chooser of the creation offers (package 86 F4: those of the chosen modules)."""
-    return mv.listed(session, entries(session, kind))
+    return mv.listed(session, entries(session, kind), kind)
 
 
 def races(session):
@@ -248,7 +248,7 @@ def marks(tr, session):
     cls = d["class"].get("id")
     add("class", not cls, [cls and class_open(session) and open_words(tr, session)])
     refused = training_refused(session)
-    add("training", ch.training == d["training"], [refused and tr("creation.open.refused", n=len(refused))])
+    add("training", ch.training == d["training"], [free_open(tr, session), refused and tr("creation.open.refused", n=len(refused))])
     story = d["drives"] or d["quirks"]
     add("history", not story, [
         story and drives_left(d) > 0 and tr("creation.open.drives", n=drives_left(d)),
@@ -257,6 +257,13 @@ def marks(tr, session):
     refused = things_refused(session)
     add("things", not things, [refused and tr("creation.open.refused", n=len(refused))])
     return tuple(out)
+
+
+def free_open(tr, session):
+    """Package 87C S3: the free choices of the templates still without an answer, by name; "" = none."""
+    from wp.app import template_data as td
+    left = td.missing(session)
+    return tr("template.open", list=", ".join(left)) if left else ""
 
 
 def open_items(tr, session):
@@ -281,6 +288,7 @@ def open_items(tr, session):
         out.append(tr("creation.open.rolls", n=missing_rolls(d)))
     if ch.coins:
         out.append(tr("creation.open.money", n=ch.coins))
+    out += [x for x in (free_open(tr, session),) if x]
     for s in training_refused(session) + things_refused(session):
         from wp.i18n import i18n
         r = session.result(s["key"])

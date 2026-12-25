@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4915)
+## Лишние ключи (нигде не нужны) (4987)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -136,7 +136,7 @@
 - `attack.cost_reactions`
 - `attack.crit`
 - `attack.damage`
-- `attack.dice_large`
+- `attack.dice_grown`
 - `attack.dice_note`
 - `attack.edit`
 - `attack.edit_tip`
@@ -1454,10 +1454,22 @@
 - `drive_type.society`
 - `drive_type.success`
 - `drive_type.triumph`
+- `effect.said.activation_consumable_free`
+- `effect.said.damage_mark`
+- `effect.said.free_charge`
+- `effect.said.half_damage`
+- `effect.said.load_light`
+- `effect.said.load_most`
+- `effect.said.shield_off`
+- `effect.said.size`
+- `effect.said.sleep`
+- `effect.said.stat_max`
 - `effect.stacks`
 - `effect_target.absorber`
 - `effect_target.ac`
 - `effect_target.actions_max`
+- `effect_target.activation_consumable_free`
+- `effect_target.activation_spirit`
 - `effect_target.armor_skill_penalty`
 - `effect_target.attack`
 - `effect_target.attack_melee`
@@ -1478,6 +1490,7 @@
 - `effect_target.crit_mult`
 - `effect_target.crit_range`
 - `effect_target.damage`
+- `effect_target.damage_mark`
 - `effect_target.damage_part`
 - `effect_target.damage_per_pain`
 - `effect_target.damage_taken`
@@ -1487,13 +1500,17 @@
 - `effect_target.exp_percent`
 - `effect_target.extra_hit_dice`
 - `effect_target.fast_healing`
+- `effect_target.free_charge`
+- `effect_target.half_damage`
 - `effect_target.heal_percent`
 - `effect_target.hp_max`
 - `effect_target.initiative`
 - `effect_target.item_hardness`
 - `effect_target.item_hp`
 - `effect_target.iterative_penalty`
+- `effect_target.load_light`
 - `effect_target.load_mod`
+- `effect_target.load_most`
 - `effect_target.lucky`
 - `effect_target.mana_level`
 - `effect_target.mana_max`
@@ -1501,6 +1518,7 @@
 - `effect_target.maneuver_one`
 - `effect_target.masterwork_held`
 - `effect_target.max_dex`
+- `effect_target.morale_penalty_less`
 - `effect_target.morale_scale`
 - `effect_target.move`
 - `effect_target.natural_regen_percent`
@@ -1521,12 +1539,16 @@
 - `effect_target.reminder`
 - `effect_target.resist`
 - `effect_target.rolls`
+- `effect_target.round_actions`
 - `effect_target.save`
 - `effect_target.shield_cells`
+- `effect_target.shield_off`
 - `effect_target.short_rest_bp`
 - `effect_target.short_rest_heal`
+- `effect_target.size`
 - `effect_target.size_category`
 - `effect_target.skill`
+- `effect_target.sleep`
 - `effect_target.slots`
 - `effect_target.speed`
 - `effect_target.spell_armor_penalty_free`
@@ -1650,6 +1672,11 @@
 - `fight.rollback`
 - `fight.round`
 - `fight.title`
+- `focus_ask.broken`
+- `focus_ask.copy`
+- `focus_ask.held`
+- `focus_ask.roll`
+- `focus_ask.text`
 - `form.bad_bool`
 - `form.bad_data`
 - `form.bad_formula`
@@ -2136,6 +2163,8 @@
 - `hit.gear`
 - `hit.gear.none`
 - `hit.gear.tip`
+- `hit.half`
+- `hit.half.tip`
 - `hit.kind.damage`
 - `hit.kind.drain`
 - `hit.kind.other`
@@ -2220,6 +2249,7 @@
 - `journal.cmd.change_item_charges`
 - `journal.cmd.change_lens`
 - `journal.cmd.change_options`
+- `journal.cmd.choose_template`
 - `journal.cmd.close_start_strip`
 - `journal.cmd.convert_attention`
 - `journal.cmd.copy_unarmed`
@@ -2250,6 +2280,7 @@
 - `journal.cmd.drive_buy_down`
 - `journal.cmd.drive_buy_up`
 - `journal.cmd.drop_hands`
+- `journal.cmd.drop_template`
 - `journal.cmd.edit_ability`
 - `journal.cmd.edit_counter`
 - `journal.cmd.edit_creature`
@@ -2427,6 +2458,7 @@
 - `journal.cmd.take_hands`
 - `journal.cmd.take_hit`
 - `journal.cmd.take_org`
+- `journal.cmd.take_template`
 - `journal.cmd.throw_damage`
 - `journal.cmd.tick`
 - `journal.cmd.tick_org_line`
@@ -3181,6 +3213,7 @@
 - `param.will`
 - `pool.by_hand`
 - `pool.from`
+- `pool.restore.combat`
 - `pool.restore.combat_start`
 - `pool.restore.long_rest`
 - `pool.restore.long_rest_down`
@@ -3192,6 +3225,9 @@
 - `pool_action.restore`
 - `pool_action.spend`
 - `pool_action.transfer`
+- `press_ask.debuffs`
+- `press_ask.hit`
+- `press_ask.hit_back`
 - `pressure.ask`
 - `pressure.line`
 - `pressure.minus`
@@ -3411,6 +3447,7 @@
 - `radial.unstar`
 - `reason.activates_status_which_not`
 - `reason.creation_needs_step`
+- `reason.creation_no_templates`
 - `reason.creation_not_in_catalog`
 - `reason.creation_other_class`
 - `reason.creation_other_race`
@@ -3464,6 +3501,8 @@
 - `records_dialog.weapon`
 - `reminder.analytics`
 - `reminder.bleeding_x2`
+- `reminder.concentration`
+- `reminder.cycle_missed`
 - `reminder.horrors`
 - `reminder.not_backed`
 - `reminder.pool`
@@ -3909,6 +3948,7 @@
 - `special.reason.short_reactions`
 - `special.reason.short_spirit`
 - `special.reason.stance`
+- `special.roll.auto_hit`
 - `special.roll.extra`
 - `special.roll.if_hit`
 - `special.roll_kind.attack`
@@ -4764,6 +4804,35 @@
 - `tabs_page.training.show_locked`
 - `tabs_page.training.summary`
 - `tabs_page.yes`
+- `template.asks`
+- `template.buttons`
+- `template.card`
+- `template.counts`
+- `template.drop`
+- `template.experience`
+- `template.feat_needs`
+- `template.free`
+- `template.free_done`
+- `template.group.family`
+- `template.group.order`
+- `template.group_line`
+- `template.hint`
+- `template.mark`
+- `template.no_finesse`
+- `template.none`
+- `template.none_of`
+- `template.not_here`
+- `template.open`
+- `template.own_feat`
+- `template.own_group`
+- `template.own_group_tip`
+- `template.price`
+- `template.scores`
+- `template.skill_name`
+- `template.skills`
+- `template.texts`
+- `template.tier`
+- `template.title`
 - `theme_editor.add_image`
 - `theme_editor.background`
 - `theme_editor.color`
@@ -4796,6 +4865,7 @@
 - `tip.current`
 - `tip.head`
 - `tip.hp_click`
+- `tip.limit`
 - `tip.load_item`
 - `tip.load_items`
 - `tip.load_limits`
@@ -4838,6 +4908,7 @@
 - `tip.single`
 - `tip.situational`
 - `tip.size_editor`
+- `tip.template`
 - `training.group.class`
 - `training.group.exchange`
 - `training.group.gear`
@@ -4895,6 +4966,7 @@
 - `warning.stabilize_roll`
 - `warning.stance_short`
 - `warning.stat_guard`
+- `warning.template_second`
 - `warning.use_status_missing`
 - `way.aggressive`
 - `way.aggressive.text`

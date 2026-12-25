@@ -2,6 +2,9 @@
  "format": 1,
  "note": "Command id -> topics (panel ids of the registry) to refresh after the command (package 23 A1). 'all' = every panel. A command missing here refreshes every panel (and a test fails).",
  "commands": {
+  "take_template": ["all"],
+  "drop_template": ["all"],
+  "choose_template": ["all"],
   "take_org": ["all"],
   "edit_org": ["all"],
   "tick_org_line": ["all"],

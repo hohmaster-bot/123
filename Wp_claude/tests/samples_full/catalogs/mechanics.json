@@ -30,7 +30,10 @@
    "effects": [
     "word"
    ],
-   "default": true
+   "default": true,
+   "seen": {
+    "ru": "word"
+   }
   }
  ]
 }

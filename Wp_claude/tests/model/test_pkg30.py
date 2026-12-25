@@ -118,7 +118,7 @@ def _over_max():
 
 
 S.case("v-over-max", "owner: no clamp above max: the pool shows 17 / 12 over_max", {"current": 17, "max": 12,
-                                                                                    "over_max": True})(_over_max)
+                                                                                    "over_max": True, "idle": False})(_over_max)
 
 
 # ---------------------------------------------------------------- run_quick through the Session

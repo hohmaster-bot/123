@@ -124,6 +124,7 @@
    {"selector": "QAbstractSpinBox::down-arrow", "declarations": [["image", "url(\"{icon_down}\")"], ["width", "16px"], ["height", "16px"]]},
    {"selector": "QCheckBox, QRadioButton", "declarations": [["min-height", "{target}px"], ["spacing", "{space_2}px"], ["background-color", "transparent"], ["border", "{focus_px}px solid transparent"], ["border-radius", "{radius}px"]]},
    {"selector": "QCheckBox:focus, QRadioButton:focus", "declarations": [["border", "{focus_px}px solid {focus_ring}"]]},
+   {"selector": "QLabel:disabled", "declarations": [["color", "{disabled_text}"]]},
    {"selector": "QCheckBox:disabled, QRadioButton:disabled", "declarations": [["color", "{disabled_text}"]]},
    {"selector": "QCheckBox::indicator, QTableWidget::indicator", "declarations": [["width", "16px"], ["height", "16px"], ["background-color", "{background}"], ["border", "{border_width}px solid {control_outline}"], ["border-radius", "3px"]]},
    {"selector": "QCheckBox::indicator:hover", "declarations": [["border-color", "{text}"]]},

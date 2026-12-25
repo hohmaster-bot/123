@@ -33,7 +33,7 @@ class DraftSession(Session):
         self._forget_steps()
         self.editor_mode = False
         self.notes = ()
-        self.ask_typed = self.ask_on_self = self.ask_negative_state = None
+        self.ask_focus = self.ask_typed = self.ask_on_self = self.ask_negative_state = None
         self.section = ""                  # "things" while the step of the things is open
         self.built = None
         self.past, self.future, self.kept = [], [], None         # package 87B: the draft before every change
@@ -113,6 +113,23 @@ class DraftSession(Session):
     def set_class(self, class_id="", own=None):
         self.draft["class"] = {"id": class_id, "own": dict(own or {})}
         return self.rebuild()
+
+    def set_template(self, group, tid="", tier=""):
+        """Package 87C: the family / the order; what was chosen for another one stays for the way back."""
+        self.draft["templates"] = dict(self.draft["templates"], **{group: {"id": tid, "tier": tier}})
+        return self.rebuild()
+
+    def choose_template(self, tid, key, value="", label=""):
+        """One free choice of a template: DispatchResult; a refused one is not kept."""
+        old = self.draft["template_choices"]
+        mine = dict(old.get(tid, {}), **{key: {"value": value, "label": label}})
+        self.draft["template_choices"] = dict(old, **{tid: mine})
+        self.rebuild(tell=False)
+        bad = next(((reason, params) for command, reason, params in self.built.failed if command == "choose_template"), None)
+        if bad is not None:
+            self.draft["template_choices"] = old
+        self.rebuild()
+        return DispatchResult(bad is None, topics=CHANGED_TOPICS, reason=bad[0] if bad else "", params=dict(bad[1]) if bad else {})
 
     def remove(self, key):
         """A choice leaves the list: its training is free again."""

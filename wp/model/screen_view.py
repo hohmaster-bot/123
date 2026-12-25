@@ -61,8 +61,7 @@ def attack_number(ch, kind):
 
 def load(ch):
     from wp.core import derived as cdv
-    from wp.model import sheet_targets as stg
-    light, heavy = cdv.load_thresholds_l(dv.ability_mod(ch, "str") + stg.value(ch, "load_mod"))
+    light, heavy = cdv.load_thresholds_l(lv.shift(ch), *lv.bases(ch))
     carried = lv.carried_weight_l(ch)
     cat = lv.load_status(ch)
     return {"carried_l": carried, "light_max_l": light, "heavy_max_l": heavy, "category": cat,

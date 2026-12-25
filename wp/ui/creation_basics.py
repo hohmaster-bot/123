@@ -9,6 +9,7 @@ from wp.app import creation as cr
 from wp.app import creation_view as cv
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
+from wp.ui import template_block
 from wp.ui.new_character import looks
 
 MIME = "application/x-wipefinder-roll"
@@ -131,6 +132,9 @@ class BasicsPage(cw.Page):
         per = cr.rule_data(draft["rules"])
         lay.addWidget(self._head(draft, per))
         lay.addWidget(self._scores(draft, per))
+        block = template_block.basics(self)     # package 87C S2
+        if block is not None:
+            lay.addWidget(block)
         lay.addWidget(self._level(draft))
         lay.addWidget(self._notes(draft))
         self._drafts(lay)

@@ -34,6 +34,14 @@ def target(tr, ch, name):
     return "%s: %s" % (_first(tr, ["effect_target." + head]) or head, shown)
 
 
+SAID = ("size", "stat_max", "load_light", "load_most", "sleep", "damage_mark", "activation_consumable_free", "free_charge",
+        "half_damage", "shield_off")
+
+
+def _named(ch, fid):
+    return next((f.title or f.fid for f in (ch.feats if ch is not None else ()) if f.fid == fid), fid)
+
+
 def _formula(tr, v):
     """A formula of the entry in words (package 87B): "stacks" is no word of the screen."""
     return str(v).replace("stacks", tr("effect.stacks"))
@@ -47,6 +55,10 @@ def value(v):
 def effect(tr, ch, e):
     if e.note == "replace":            # package 74: the effect says what the number is
         return "%s = %s" % (target(tr, ch, e.target), e.value)
+    head, _sep, tail = str(e.target).partition(":")
+    if head in SAID:                   # package 87C: what these say is no bonus
+        return tr("effect.said." + head, stat=_first(tr, ["stat." + tail]) or tail, n=e.value,
+                  size=_first(tr, ["choice.size." + e.note]) or e.note, name=_named(ch, e.note or tail))
     kind = _first(tr, ["btype." + e.btype]) if e.btype not in ("", "flat") else None
     num = (" ".join([value(e.dice)] + [value(e.value)] * bool(e.value)) if e.dice else   # package 73: "+1d6 +2"
            value(_formula(tr, e.value))) if not e.stat_mod else "+" + tr("effect_target.stat_mod", stat=tr("stat." + e.stat_mod))

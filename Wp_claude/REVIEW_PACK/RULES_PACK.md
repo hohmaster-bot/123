@@ -778,6 +778,17 @@ same tick. A free attack by a maneuver is not built.
   x3, iteration back, the damage stays. Damage 6 with 4 temporary HP, heal 1, cancel the damage: 4 temporary back, HP +2
   not over the maximum.
 
+#### The size and the dice [OWNER 2026-12-25, package 87C G1]
+- Every size above medium turns the damage dice of a weapon, of the unarmed blow and of a natural attack one step up:
+  1d4 -> 1d6, 1d6 -> 1d8, 1d8 -> 2d6, 1d10 -> 2d8, 1d12 -> 3d6, 2d4 -> 2d6, 2d6 -> 3d6, 2d8 -> 3d8. The own dice of a technique do not grow.
+- The size counts from the race or from an effect, the larger one. A natural attack is written for the size of the race and grows
+  only by what comes on top, so nothing counts twice. Small characters: the small die, as before.
+#### The hymn, a hit taken back, half of a damage [OWNER 2026-12-25, package 87C T]
+- «Боевой гимн»: one action to begin; while it hangs every new round begins with one action less (3 -> 2); it can be taken off at
+  any moment, the end of the combat takes it off. HP lost under it: concentration, DC 10 + the damage; failed = the hymn goes.
+- «Я переживу это»: a reaction and 6 spirit take back ONE hit of this round with everything it brought.
+- «от нежити: половина»: a tick of the window of the damage; half of the damage, rounded down, before the resistances (Q635).
+
 ## File: buffs.md
 
 ### Buffs / effects [OWNER]
@@ -1394,6 +1405,10 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
 - The tab "Injuries" has the actions themselves: remove OT by attention (several at once) and by comfort, raise the
   healing rating of the chosen injury (several attention at once). The same commands as in "Downtime".
 
+#### An injury halved, an injury not felt [package 87C, «Сурцессанты»]
+- «Лучшая медицина»: the severity of an injury is halved, one injury only once: the numbers of its effects are halved towards 0 (Q636).
+- «Крепкое здоровье»: one own injury of choice does nothing until the end of the cycle.
+
 ## File: classes_magic.md
 
 ### Classes and magic
@@ -1782,6 +1797,12 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
   хищника" the typed actions come back; "Жизнь среди ужасов" 2 actions once per combat; "Сохранение состояния" a warning when a
   characteristic is lowered above 0 HP and BP; "Авангард" a word at the speed.
 - "Восточный колдун: магия крови" stays words: its rules are in another document (Q633).
+
+#### The families and the orders of Годбаунд [OWNER 2026-12-25, package 87C T]
+- «Жажда» of the Алазар: the button «Выпил кровь» marks the cycle. «Конец цикла» without the mark puts «Жажда» on by itself and
+  says so; with the mark it only takes the mark away. Drunk while thirsty: it goes at once. While thirsty the fencing, the given
+  steps of the group and the buttons with spirit do not work; the bite and Dexterity 18 stay. A new character is not thirsty.
+- «1 БП вместо короткого отдыха» (Хенок): what a short rest gives, for 1 BP. Tests: model/test_p87c_templates.
 
 ## File: resources.md
 
@@ -2572,6 +2593,15 @@ Mechanism: ARCH/mechanisms.md#containers-and-requirements.
   "Квалификация" (a name; the qualification is BOUGHT like a feat: a catalog training, price not set yet, Q385).
   Unticked requirements or a qualification not owned: a yellow mark and a warning, never a block (Q388).
 
+#### Armor and shields of Годбаунд [OWNER 2026-12-25, package 87C W]
+- 10 armors and 5 shields of the document stand in the place of the common ones under this rule set. The only number that differs:
+  Ламеллярка, max Dex 2.
+- An attack with a shield in a combat: its bonus to AC does not count until the next round (a status by itself).
+  Light shield 1d4, finesse; heavy 1d6; the tower shield: -2 to every attack while it is held, no blow with it.
+- An effect may put other numbers in the place of the two base numbers of the load: Тилахун полнокровный 20 + Str and 30 + Str
+  (in the old unit of 10 balks: 200 and 300 balks, +10 for every point of the modifier).
+- An activation may cost less spirit («Артефактор» -3, never below 1), a consumable nothing.
+
 ## File: progression.md
 
 ### Progression
@@ -2864,6 +2894,12 @@ how he uses it by editing the item («Не думаю что нужна стре
   vulnerability in a fight" and "ignore 20% cover" are shown as available abilities in the attack and defense
   views. "Ignore the first vulnerability in a fight" is once per fight: a usage charge (max 1, recharge at the end
   of combat). No numbers change.
+
+#### A group as a gift [OWNER 2026-12-25, package 87C G5]
+- "You get a group at Опытный": below 4 it becomes 4; 4 or more: +2 grades (4 -> 6, 6 -> 8). "Up to X" is the limit of the
+  result: 8 with the limit 9 -> 9; a level above the limit is never lowered. "You raise it to Специалист 2": up to 6, never down.
+- The level = trained + given. Training goes on from the total and costs what the total costs; the gift taken away leaves what was
+  trained. The professionalism of the classes uses the same rule (`wp/model/group_gift.py`): Опытный + Опытный = Специалист 2.
 
 ## File: narrative.md
 
@@ -3873,6 +3909,16 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
 - A list (catalog, chooser) starts with the things of the present rule set and the common ones; the others by the
   filter "Game module" ("Classic" counts as common, Q576).
 
+#### What the catalog shows, and switching [OWNER 2026-12-24 / 25, package 87C C]
+- A rule set says for a kind of the catalog what stands there by itself: the common things and its own (the default) or only its
+  own (`mechanics.json`, `seen`). Годбаунд: armor and shields only its own. The filter shows the rest («Ещё N в других модулях»).
+- `instead_of`: an entry of a module stands in the place of a common one; where the module is seen, the common one is not.
+- A technique or a level line of a common group may carry the mark of a module: it is offered only under that rule set.
+- Switching converts and deletes nothing: there and back = the same character. What a style of another rule set brings sleeps
+  (not seen, not counted, not offered) and wakes with its counters, stars, order and uses; only an active stance goes off.
+- A counter with a number for the start of a combat («Ритм», «Искра») goes back to its start at the END of a combat and is grey
+  outside of one. Tests: model/test_p87c_rules.
+
 ## File: creation.md
 
 ### Creation of a character [OWNER 2026-12-23, package 82]
@@ -3918,6 +3964,20 @@ The window «Создание персонажа»: trying races, classes and pu
   редактора»: scores, HP, grades, skills, languages, seeds, courses, professionalism, spells with their upgrades, trainings,
   levels of the weapon groups (the list «Уровень»), things, training, money and experience (minus takes away).
 - Tests: core/test_p87b_gm, core/test_p87b_editor, ui/test_p87b_ui.
+
+#### Templates: a family and an order [OWNER 2026-12-25, package 87C S; only Годбаунд has some]
+- The step «Основа» has under the scores the block «Шаблон»: «Род» and «Орден», one of each at most, both together allowed. A
+  tier contains the lower ones; its price is a price in EXPERIENCE and is the one of the tier taken, never the sum:
+  family 0 / -700 / -1400, order -400 / -800 / -1300. The experience of the start may be below zero («-2200 / 1000», no alarm).
+- "Characteristic becomes 18 / 20": it writes the BASE score, before race and things, for good; a higher base stays.
+  Test: base 14, Тилахун 20, race +2 -> 22; base 21 stays 21.
+- A limit (Хенок: Харизма 12): the sum may be 15, everything that reads the score or its modifier works with 12.
+- What a template lets you choose (weapon group, named craft or art, feat) is free and stands on the step «Тренировка» on top,
+  «Бесплатно от шаблона»; it is no gift of the GM. An open choice is a warning, never a stop; it can be made later in the class tab.
+- In the running game a template is added, changed or removed only in the editor mode. Another rule set: the choice stays in the
+  draft and gives and costs nothing; after the way back it works again.
+- A higher price than the experience is allowed; the conditions of a feat of choice are shown as a warning.
+- Data: `templates__godbound.json`, the document word for word `classes_src/ankaliya.txt`. Tests: model/test_p87c_templates.
 
 ## File: summons.md
 
@@ -4183,6 +4243,10 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | comfort.fight_max | 4 | comfort | comfort per fight at most this (package 38) |
 | training.attention_comfort_divisor | 2.0 |  | attention option 2: Dex mod divided by |
 | training.tenths_per_point | 10 | tenths | tenths in one base point |
+| effect.half_divisor | 2 |  | package 87C: half of a damage, half of the might of an injury |
+| gear.activation_spirit_least | 1 | spirit | package 87C: what lowers the spirit price of an activation never makes it smaller than this |
+| weapons.gift_at | 4 | grade | package 87C G5: the level a group gets as a gift |
+| weapons.gift_more | 2 | grade | package 87C G5: the steps more when the group has that level already |
 | weapons.max_level | 12 | grade | highest weapon proficiency grade |
 | weapons.expert_level | 8 | grade | first expert grade (grade cost X counts groups at this or above) |
 | weapons.specialist_slots | [5, 6, 7] | grades | grades that open a specialist pick |
@@ -4405,6 +4469,8 @@ Every number can be changed per character (rules_settings). Values as shipped.
 |---|---|
 | absorber: | a damage absorber (absorber:mana, absorber:pool:<id>): note = the damage types it takes, comma list ('' = all); after temp HP, before HP (package 36) |
 | actions_max | actions per turn (package 26 A): added to the base 3 |
+| activation_consumable_free | above 0: activating a consumable costs no spirit (package 87C) |
+| activation_spirit | added to the spirit price of activating a thing, never below 1 (package 87C) |
 | armor_skill_penalty | added to the armor skill penalty (positive = smaller penalty, never above 0) |
 | attack_melee | the general melee attack number of the sheet (package 34: its manual source rows) |
 | attack_ranged | the general ranged attack number of the sheet (package 34: its manual source rows) |
@@ -4421,6 +4487,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | craft_trained | added to every advanced or specialised craft (package 89B) |
 | creature_rounds | above 0: the rounds of the creatures you called do not run out (package 91); write 1 |
 | crit_mult | crit multiplier (weapon id = that weapon only) |
+| damage_mark | the damage of every attack carries this word (the note: magic, silver ...); no number, write 1 (package 87C) |
 | damage_part: | one more part of the damage of every weapon attack (package 73): Effect.dice + the value, of this damage type; shown only |
 | damage_per_pain | damage bonus per pain point (race rule) |
 | damage_taken | added once to every HIT on the character (the first HP row with damage) and once to every status that deals damage by rounds, before resistances and damage reduction (packages 81, 83); never below 0 |
@@ -4430,17 +4497,22 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | exp_percent | experience received changed by this percent (-25 = a quarter less; package 36, rule switch) |
 | extra_hit_dice | one extra hit die per effect; the value is the HP of that die; it counts max(1, value + current Con mod) like every die |
 | fast_healing | fast healing: HP healed at every zero-initiative tick (package 55, RULES/resources.md Zero initiative phase) |
+| free_charge | above 0: the next charge of a thing is not spent, then the status that says it goes (package 87C) |
+| half_damage | the window of received damage offers a tick: half of this damage (the note says of what); write 1 (package 87C) |
 | heal_percent | healing by the Heal button changed by this percent (-50 = half; package 36, rule switch) |
 | hp_max | max HP |
 | item_hardness | hardness of items (Effect.weapon = one item id; none = every item); never below 0 |
 | item_hp | max HP of items (Effect.weapon = one item id; none = every item); not from item tabs |
 | iterative_penalty | makes every step of the iterative penalty smaller (a step never goes above 0) |
+| load_light | the base of the light load in balks instead of the usual one (package 87C); + the Str modifier |
 | load_mod | added to the Str modifier used for the load thresholds |
+| load_most | the base of the maximum load in balks instead of the usual one (package 87C); + the Str modifier |
 | mana_level | the most one spell may cost in mana (level + this) |
 | mana_max | max mana |
 | maneuver: | one of the maneuvers everybody has (package 83 E): maneuver:trip ...; typed like cmb; a weapon limit of the effect counts only with that weapon |
 | masterwork_held | a held weapon hits at least as a masterwork one (package 89B); write 1 |
 | max_dex | Dex cap of the worn armor (only when a cap exists) |
+| morale_penalty_less | a morale below 0 counts as so many grades higher, 0 at most (package 87C) |
 | morale_scale | count the morale scale X higher (defense.md; the scale stays -10..10) |
 | move: | a movement mode (move:fly, move:swim, move:climb): value in feet, note = the quality text (package 36) |
 | natural_regen_percent | the HP a rest gives changed by this percent (100 = double; package 36, rule switch) |
@@ -4460,10 +4532,14 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | regeneration | regeneration: HP healed at every zero-initiative tick (package 55; the sheet treats it like fast healing, Q398) |
 | reminder: | a standing reminder (reminder:<key>, text reminder.<key>): shown while the sum of its effects is above 0 (package 38: the Mordon bleeding x2, removed by the buy-out -1) |
 | resist: | flat resistance to one damage type (resist:fire ...); never stacks, the larger wins |
+| round_actions | added to the actions every new round of a combat begins with (package 87C, a hymn: -1) |
 | shield_cells | AC cells a held shield covers: cells added (value >= 0) or removed (value < 0) (package 24 B2) |
+| shield_off | above 0: the shield bonus does not count (after an attack with the shield, until the next round; package 87C) |
 | short_rest_bp | extra BP gained by the short rest |
 | short_rest_heal | added to the free heal of the short rest (after the 'larger of' rule) |
+| size | the size itself (package 87C, a template): the word small / medium / large / huge in the note; the larger one of this and the race counts; write 1 |
 | size_category | the character counts as this many size categories larger (package 89B); the largest value counts |
+| sleep: | the ability with this id does not work while this acts (package 87C, Thirst of the Alazar); write 1 |
 | slots: | max spell slots of one circle (slots:1 ... slots:9, slots:0 = cantrips) |
 | spell_armor_penalty_free | above 0: the armor adds no extra spell cost; the normal circle cost is paid (package 53, Magiya v dospekhah, owner Q383) |
 | spell_cost | mana cost of every circle 1+ spell (never below 0) |
@@ -4473,6 +4549,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | spirit_max | max spirit |
 | stat: | ability score (stat:str ... stat:cha): typed bonuses stack by the normal rules; the modifier and everything built on it follow |
 | stat_guard | above 0: while HP and BP are above 0 only injuries lower a characteristic: a warning at the damage (package 91); write 1 |
+| stat_max: | the most a characteristic counts as (stat_max:cha, a plain number, package 87C); the sum may be more |
 | switch: | a choice rule switch (switch:at_negative_hp): the effect note is the value (package 36, switches.json) |
 | temp_hp | own temp HP of the character (manual source rows, own feats / items; package 35, owner Q229): added on read, spent by damage after the 'by button' pool and before buff temp HP (counted in temp_hp_spent), cleared by the short rest; temp HP from an external effect is a status (temp_hp_left) |
 | touch_shield | 1 = the shield bonus counts for the touch AC too (package 87A2) |

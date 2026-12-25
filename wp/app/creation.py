@@ -66,6 +66,7 @@ def new_draft(rules="", name=""):
             "scores": {a: data()["start_score"] for a in ABILITIES}, "rolled": "", "hp_rolls": [],
             "training": per["training"], "money": per["money"], "notes": "",
             "race": {"id": "", "own": ""}, "class": {"id": "", "own": {}}, "steps": [], "counter": 0,
+            "templates": {}, "template_choices": {},          # package 87C: {group: {"id", "tier"}}, {id: {ask: {"value", "label"}}}
             "drives": [], "quirks": [], "orgs": [], "food": {"count": 0, "weight_l": 0.0}}
 
 
@@ -236,6 +237,25 @@ def _ids(ch):
     return {coll: [getattr(r, key) for r in getattr(ch, coll)] for coll, key in MADE}
 
 
+def _templates(run, draft, session):
+    """Package 87C S2: the family and the order, with the choices made for them; a rule set without templates gives nothing
+    and takes nothing, the choice stays in the draft."""
+    from wp.app import template_data as td
+    for group in td.GROUPS:
+        pick = draft.get("templates", {}).get(group) or {}
+        if not pick.get("id"):
+            continue
+        params = td.take_params(session, pick["id"], pick.get("tier", ""), draft["rules"])
+        if params is None:
+            run.failed.append(("take_template", td.NO_TEMPLATES, {"values": (pick["id"],)}))
+            continue
+        if run.do("take_template", **params) is None:
+            continue
+        for key, got in draft.get("template_choices", {}).get(pick["id"], {}).items():
+            if any(a.key == key for t in run.ch.templates if t.tid == pick["id"] for a in t.asks):
+                run.do("choose_template", **td.choice_params(session, run.ch, pick["id"], key, got.get("value", ""), got.get("label", "")))
+
+
 def _race(run, draft, session):
     race = draft["race"]
     if race.get("id"):
@@ -358,6 +378,7 @@ def build(draft, session, notes_title="", at=""):
             run.do("set_character_name", name=draft["name"].strip())
         for a in ABILITIES:
             run.do("edit_ability", name=a, base=int(draft["scores"].get(a, data()["start_score"])))
+        _templates(run, draft, session)
         _race(run, draft, session)
         _class(run, draft, session)
         _level(run, draft)

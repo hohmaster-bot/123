@@ -54,5 +54,5 @@ def source_line(tr, info):
 
 def hover_lines(tr, info):
     """The lines the hover of a resource adds: the source, when it comes back, the actions."""
-    out = [source_line(tr, info), tr("pool.restore." + info["restore"])]
+    out = [source_line(tr, info), tr("pool.restore.combat" if info["idle"] else "pool.restore." + info["restore"])]
     return tuple(out + [both_line(tr, a) if a["both_ways"] else action_line(tr, a) for a in info["actions"]])

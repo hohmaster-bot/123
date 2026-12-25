@@ -9,6 +9,11 @@ from wp.model import actives as ac
 from wp.model import pool_view as pv
 
 WEAPON, LIST = "weapon", "list"
+OPTION = "option"                      # like a list, its words are said as they are written (package 87C)
+INJURY = "injury"
+DEBUFFS = "debuffs"                    # every negative status, the player unticks some (package 87C)
+HIT = "hit"                            # a damage of this round, from the combat log (package 87C, app/take_back.py)
+SAID = "@choice"
 THING = "thing"                        # a thing of the bag or the base ("thing:weapon", "thing:hard"), package 89B
 NAME = "name"                          # a word the player types ("whom this drone guards"), package 89B
 AT_WEAPON = "@weapon"
@@ -47,7 +52,20 @@ def picked(ch, a, choice, info=None):
         if not rows:
             return "", ""
         found = rows[0] if not choice else next((x for x in rows if x[0] == choice), None)
-    elif a.choose == LIST:
+    elif a.choose == HIT:                      # the damage itself is turned round by the Session (app/steps.take_back)
+        return choice, ""
+    elif a.choose == INJURY:
+        rows = ac.injuries(ch, a.injury)
+        if not rows:
+            raise CommandError("no injury for %s" % a.name, "press_no_injury", values=(a.name,))
+        found = rows[0] if not choice else next((x for x in rows if x[0] == choice), None)
+    elif a.choose == DEBUFFS:
+        rows = ac.negative(ch)
+        if not rows:
+            raise CommandError("no negative status", "press_no_negative", values=(a.name,))
+        names = [n for sid, n in rows if not choice or sid in choice.split(",")]
+        return choice or ",".join(sid for sid, _n in rows), ", ".join(names)
+    elif a.choose in (LIST, OPTION):
         found = a.options[0] if not choice and a.options else next((x for x in a.options if x[0] == choice), None)
     else:
         return "", ""
@@ -58,7 +76,7 @@ def picked(ch, a, choice, info=None):
 
 def _one_of(st, choice, name):
     """The status of the ability for one weapon / one word: its own record, so two weapons may have it at once."""
-    effects = tuple(replace(e, weapon=choice) if e.weapon == AT_WEAPON else e for e in st.effects)
+    effects = tuple(replace(e, weapon=choice) if e.weapon == AT_WEAPON else replace(e, note=name) if e.note == SAID else e for e in st.effects)
     return replace(st, sid="%s:%s" % (st.sid, choice), name="%s: %s" % (st.name, name), effects=effects, active=False,
                    remaining=0, tags=st.tags + (CHOICE_TAG + choice,))
 
@@ -84,7 +102,7 @@ def put_on(ch, a, choice, name, amount):
     if a.choose:
         st = _one_of(shielded(ch, st, choice), choice, name)
         mine = [s for s in ch.statuses if s.sid.startswith(a.add_status + ":")]
-        gone = {s.sid for s in mine if a.choose == LIST or not s.active or s.sid == st.sid}
+        gone = {s.sid for s in mine if a.choose in (LIST, OPTION) or not s.active or s.sid == st.sid}
         ch = replace(ch, statuses=tuple(s for s in ch.statuses if s.sid not in gone) + (st,))
     if a.status_amount:
         shots = tuple(replace(o, amount=max(0, amount)) for o in st.one_shot)
@@ -118,6 +136,14 @@ def given(ch, a, n, choice, info):
             got[target] = changes.value(ch, target) - before
     if got:
         info["changes"] = got
+    if a.injury and choice:
+        ch = replace(ch, injuries=tuple(j if j.jid != choice else replace(j, halved=True, heal_rating=j.heal_rating) if a.injury == "halve"
+                                        else replace(j, ignored=True) for j in ch.injuries))
+    if a.choose == DEBUFFS:
+        for sid in choice.split(","):
+            ch = REGISTRY["remove_status"](ch, sid=sid).state
+    if a.rest:
+        ch = REGISTRY[a.rest + "_rest"](ch).state
     if a.shortens and choice:
         st = next(s for s in ch.statuses if s.sid == choice)
         left = st.remaining - a.shortens
@@ -163,6 +189,12 @@ def off(ch, sid):
     """Every running status of that id (also of a chosen thing) is over."""
     on = {s.sid for s in ac.running(ch, sid)}
     return replace(ch, statuses=tuple(ef.deactivate(s) if s.sid in on else s for s in ch.statuses)) if on else ch
+
+
+def prices(ch, a, fid, info):
+    """Both prices of a press, all or nothing (package 87C: a use of the combat and the spirit)."""
+    ch = price(ch, a, fid, info)
+    return price(ch, replace(a, spend=a.spend_too), fid, info) if a.spend_too else ch
 
 
 def price(ch, a, fid, info):

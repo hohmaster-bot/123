@@ -50,6 +50,7 @@
    "damage_mult": "word",
    "hands": 2,
    "natural": 3,
+   "instead_of": "word_instead_of",
    "condition_tag": "out_of_combat_only",
    "quantity": 3,
    "consumable": true,

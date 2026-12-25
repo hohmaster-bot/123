@@ -70,5 +70,6 @@ class PoolRows(QWidget):
             b.setToolTip(pt.action_line(tr, act, back))
             parts["action:%d" % i] = b
             lay.addWidget(b)
+        w.setEnabled(not info["idle"])                     # package 87C: a counter of a combat
         self.rows[pid] = parts
         return w

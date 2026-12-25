@@ -51,7 +51,7 @@ def _effects(d):
 STATUS_FIELDS = ("per_tick_hp", "charge_source", "charge_per_round", "pay_every", "standing", "full_ticks", "source_ref", "temp_hp_stacks",
                  "refresh_on_reuse", "per_tick_dice", "kind", "escape_dc", "aftermath", "aftermath_ask",   # pkg 56
                  "aftermath_rule", "aftermath_n",   # package 57
-                 "keep_on_long_rest")               # package 63 (Q444 changed)
+                 "keep_on_long_rest", "strike", "this_round", "concentration")               # package 63 (Q444 changed), 87C
 
 
 def _usage(a):
@@ -70,7 +70,7 @@ def _numbers(a):
 
 
 PRESS_TEXT = ("choose", "status_amount", "needs_status", "free_while", "ends_status", "ask_pool", "needs_cond",
-              "status_pay_every", "status_rounds", "ask_max", "actions_by", "to_cards", "lets_out", "back_actions")
+              "status_pay_every", "status_rounds", "spend_too", "rest", "injury", "unless_status", "ask_max", "actions_by", "to_cards", "lets_out", "back_actions")
 
 
 def _press(x):
@@ -118,7 +118,7 @@ def ability_feat(rid, a, source=None):
                 natural_attacks=na.from_data(a.get("natural_attacks")),
                 creatures=_creatures(a),
                 grants=tuple(sorted((str(k), str(v)) for k, v in a.get("grants", {}).items())),
-                rest_note=str(a.get("rest_note", "")), does=str(a.get("does", "")), choice_options=tuple(str(x) for x in a.get("choice_options", ())))
+                each_cycle=tuple(str(x) for x in a.get("each_cycle", ())), rest_note=str(a.get("rest_note", "")), does=str(a.get("does", "")), choice_options=tuple(str(x) for x in a.get("choice_options", ())))
 
 
 def _maneuver(rid, d, source=None):
@@ -126,6 +126,7 @@ def _maneuver(rid, d, source=None):
     from wp.model.group_sources import _special
     return Maneuver(mid=str(d["id"]), name=str(d.get("name", d["id"])), description=str(d.get("text", "")),
                     to_hit=int(d.get("to_hit", 0)), actions=None if d.get("actions") is None else int(d["actions"]),
+                    usage=Usage(int(d["charges"]), int(d["charges"]), str(d.get("recharge", "manual"))) if d.get("charges") else None,
                     special=_special(d.get("special")), source=source or source_of(rid), icon=str(d.get("icon", "")))
 
 

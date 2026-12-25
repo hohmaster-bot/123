@@ -42,3 +42,16 @@ The window «Создание персонажа»: trying races, classes and pu
   levels of the weapon groups (the list «Уровень»), things, training, money and experience (minus takes away).
 - Tests: core/test_p87b_gm, core/test_p87b_editor, ui/test_p87b_ui.
 
+## Templates: a family and an order [OWNER 2026-12-25, package 87C S; only Годбаунд has some]
+- The step «Основа» has under the scores the block «Шаблон»: «Род» and «Орден», one of each at most, both together allowed. A
+  tier contains the lower ones; its price is a price in EXPERIENCE and is the one of the tier taken, never the sum:
+  family 0 / -700 / -1400, order -400 / -800 / -1300. The experience of the start may be below zero («-2200 / 1000», no alarm).
+- "Characteristic becomes 18 / 20": it writes the BASE score, before race and things, for good; a higher base stays.
+  Test: base 14, Тилахун 20, race +2 -> 22; base 21 stays 21.
+- A limit (Хенок: Харизма 12): the sum may be 15, everything that reads the score or its modifier works with 12.
+- What a template lets you choose (weapon group, named craft or art, feat) is free and stands on the step «Тренировка» on top,
+  «Бесплатно от шаблона»; it is no gift of the GM. An open choice is a warning, never a stop; it can be made later in the class tab.
+- In the running game a template is added, changed or removed only in the editor mode. Another rule set: the choice stays in the
+  draft and gives and costs nothing; after the way back it works again.
+- A higher price than the experience is allowed; the conditions of a feat of choice are shown as a warning.
+- Data: `templates__godbound.json`, the document word for word `classes_src/ankaliya.txt`. Tests: model/test_p87c_templates.

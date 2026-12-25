@@ -76,6 +76,11 @@ def _types(row):
     return out
 
 
+def _marks(row):
+    """", magical, silver": what an ability says about the damage of every attack (package 87C)."""
+    return "".join(", " + clean(x) for x in row.get("marks") or ())
+
+
 def hit_formula(row, lines=None):
     """lines: [(label, value)] for the format with names; None = the total only."""
     head = "%scs>%d" % (die(), row["crit_range"])
@@ -148,7 +153,7 @@ def damage(tr, row, mods=PLAIN, texts=(), fmt=ROLLS, instead=False):
     types = " + ".join(clean(type_word(tr, t)) for t in _types(dict(row, parts=tuple(row["parts"]) + tuple(
         (d, f, t, n, "") for d, f, t, n in mods.adds))))
     return _roll(damage_formula(tr, row, mods=mods), name,
-                 damage_word(tr, row) + words + (", " + types if types else "") + said)
+                 damage_word(tr, row) + words + (", " + types if types else "") + _marks(row) + said)
 
 
 def _roll(formula, name, what):
@@ -248,6 +253,11 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
             if row["roll"] == "cmb":
                 _name, _hit, _damage, check = row["weapons"][i]
                 out.append(_roll(die() + _term(check), label, tr("roll.cmb")))
+            elif row.get("auto_hit"):                                  # package 87C: no roll, only its damage
+                if ATTACK in parts:
+                    out.append("%s: %s" % (label, tr("special.roll.auto_hit")))
+                if DAMAGE in parts:
+                    out.append(_strike(tr, entry, label, fmt, (DAMAGE,), damage, mods=mods))
             else:
                 out.append(_strike(tr, entry, label, fmt, parts, damage, mods=mods))
         for k in range(row["extra"] * max(1, row.get("targets", 0))):

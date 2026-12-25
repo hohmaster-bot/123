@@ -32,7 +32,7 @@ def facts(ch, m, view):
             "weapon": bool(sp.roll == "" or m.required_group or m.required_tags or sp.only_kinds),
             "targets": max(1, ch.target_counts.get(m.mid, 1)) if sp.targets else 0,     # package 87A: the last answer
             "moves": m.moves, "maxed": sp.max_damage, "if": (sp.if_text, sp.if_to_hit, sp.if_damage),
-            "roll": sp.roll, "damage_mode": sp.damage_mode, "heals": sp.heals, "records": tuple(w.record for w in view.weapons),
+            "auto_hit": sp.auto_hit, "roll": sp.roll, "damage_mode": sp.damage_mode, "heals": sp.heals, "records": tuple(w.record for w in view.weapons),
             "needs": tuple(w.need for w in view.weapons),          # package 84: the level each weapon still needs
             "prices": prices, "balance_all": sp.balance_all, "pool_all": sp.pool_all,
             "actions": press.of(m, press.attack(ch)), "gives": tuple(gives),

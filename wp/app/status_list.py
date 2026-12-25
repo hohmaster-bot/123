@@ -47,8 +47,8 @@ class Item(NamedTuple):
     standing: bool = False             # stays in sight when it is off (grey)
 
 
-SWITCHED = (sk.CLASS, sk.RACE, sk.FEAT, sk.ABILITY)
-OF_SHEET = ("feat:", "class:", "race:")
+SWITCHED = (sk.CLASS, sk.RACE, sk.FEAT, sk.ABILITY, sk.TEMPLATE)
+OF_SHEET = ("feat:", "class:", "race:", "template:")
 YES, NO = "yes", "no"
 
 

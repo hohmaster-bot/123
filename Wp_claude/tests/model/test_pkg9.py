@@ -382,8 +382,8 @@ def _resolve():
 SETS = ac_cat.load_sets()
 
 
-S.case("k-sets", "catalog.md [OWNER pkg 9 K]: two data sets with 8 and 15 rows (package 85: + the 13 of the shops of Ranniag)",
-       {"set_1": 8, "set_2": 15, "ranniag_shops": 13})(
+S.case("k-sets", "catalog.md [OWNER pkg 9 K]: two data sets with 8 and 15 rows (package 85: + the 13 of the shops of Ranniag; 87C: + the 15 of Godbound)",
+       {"set_1": 8, "set_2": 15, "ranniag_shops": 13, "godbound": 15})(
     lambda: {k: len(v.rows) for k, v in SETS.items()})
 S.case("k-set1-spot", "pkg 9 K: set 1: griffin scale touch 1 / magic 4 / 20%; lamellar slow 5 HD 10; moss weight 10",
        ((1, 4, 20), (5, 10, "heavy"), (10, "15 pr.", 2)))(

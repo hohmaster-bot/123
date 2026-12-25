@@ -196,6 +196,11 @@ class ClassActive:
     shortens: int = 0                  # package 91: so many rounds off the chosen status (choose = "debuff")
     lets_out: str = ""                 # package 91: the status that keeps a spell (at_cast "store"): the press casts it free
     back_actions: str = ""             # package 91: a formula: the actions that come back in this round
+    # package 87C (RULES/classes.md "One press"): the presses of a family or an order
+    spend_too: str = ""                # a second price, written like spend (a use of the combat beside the spirit)
+    rest: str = ""                     # "short": the press gives what the short rest gives, without the rest
+    injury: str = ""                   # choose = "injury": "halve" / "ignore" (until the end of the cycle)
+    unless_status: str = ""            # add_status is not put on when this status was on before the press
     at_cast: Dict[str, Any] = field(default_factory=dict)   # a tick of the next cast: {"pool", "amount" ("circle" is
                                        # known), "dc", "from", "hit", "note", "always"; package 91:
                                        # commands/cast_more.py}

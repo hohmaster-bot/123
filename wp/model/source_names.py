@@ -6,14 +6,14 @@ feat fid or title, an item iid or name, an injury jid or name, a quirk kid or na
 show it in words: sources.record.<kind>):
 - status, item, injury, quirk, template, training, mechanics (the rule set), manual (a hand-made row);
 - a feat by where it came from (Feat.source): "race:<id>" -> race (a race ability), "class:<id>" -> class (a class
-  ability), anything else -> feat.
+  ability), "template:<id>" -> template (an ability of a family or an order), anything else -> feat.
 finesse_feats(ch) -> the names of the feats carrying the Finesse flag (GP42: CMB with Dex names the feat).
 No Qt here; nothing is computed, only named.
 """
 from wp.core import effects as ef
 
-RACE, CLASS, FEAT = "race", "class", "feat"
-KINDS = ("status", RACE, CLASS, FEAT, "item", "injury", "quirk", "template", "training", "mechanics", "manual", "group",
+RACE, CLASS, FEAT, TEMPLATE = "race", "class", "feat", "template"
+KINDS = ("status", RACE, CLASS, FEAT, "item", "injury", "quirk", TEMPLATE, "training", "mechanics", "manual", "group",
          "organisation")
 GROUP = "group"                            # package 79b: a stance or a resource of a weapon group / style
 TRAINING, MECHANICS, MANUAL = "training:", "mechanics:", "source:"
@@ -27,6 +27,8 @@ def feat_kind(f):
         return CLASS
     if src.startswith(GROUP + ":"):
         return GROUP
+    if src.startswith(TEMPLATE + ":"):
+        return TEMPLATE
     return FEAT
 
 
@@ -81,4 +83,5 @@ def name_of(ch, src):
 
 def finesse_feats(ch):
     from wp.catalog.feats_catalog import FINESSE
-    return tuple(f.title or f.fid for f in ch.feats if FINESSE in f.flags)
+    from wp.model import stance_view as stv
+    return tuple(f.title or f.fid for f in ch.feats if FINESSE in f.flags and stv.reached(ch, f))

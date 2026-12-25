@@ -47,7 +47,7 @@ KIND = {
                "follow_groups", "change_options", "factory_choice"),
     "notebook": ("add_note", "change_lens", "set_drive_level", "burn_quirk"),
     "note": ("journal_note",),
-    "template": ("add_template", "remove_template"),
+    "template": ("add_template", "remove_template", "take_template", "drop_template", "choose_template"),
     "settings": ("set_rule_setting", "reset_rule_setting", "set_char_setting", "reset_char_setting",
                  "reset_settings_group"),
 }

@@ -108,7 +108,7 @@ def catalog(session):
     from wp.catalog import store as cs
     from wp.app import module_view as mv                  # package 86 F4: the organisations of this module
     out = [(e["id"], str(e.get("name") or e["id"]))
-           for e in mv.listed(session, [e for e, _layer in cs.merged(session.catalog(KIND))])]
+           for e in mv.listed(session, [e for e, _layer in cs.merged(session.catalog(KIND))], KIND)]
     return tuple(sorted(out, key=lambda x: (x[1].casefold(), x[0])))
 
 

@@ -13,6 +13,7 @@ from wp.commands.combat_cmds import _negative_hp
 from wp.core import damage as dm
 from wp.model import bridge
 from wp.model import hit_parts as hp
+from wp.rules_data import rules as rd
 
 
 def _stats(ch, results, note=""):
@@ -33,7 +34,21 @@ def _stats(ch, results, note=""):
     return replace(ch, abilities=abilities)
 
 
-def hit(ch, name, rows, skip=(), given=None, note=""):
+HALF = rd.ref("effect.half_divisor")
+
+
+def halved(rows):
+    """Package 87C: a hit the sheet lets the character take by half (effect target "half_damage"): every number, rounded down."""
+    return tuple((max(1, int(r[0]) // HALF),) + tuple(r[1:]) if int(r[0]) > 1 else tuple(r) for r in rows)
+
+
+def concentration(ch, lost):
+    """((name, DC), ...) of the statuses that need concentration now that HP were lost (package 87C)."""
+    return tuple((s.name, s.concentration + lost) for s in ch.statuses if s.active and s.concentration > 0) if lost > 0 else ()
+
+
+def hit(ch, name, rows, skip=(), given=None, note="", half=False):
+    rows = halved(rows) if half else rows
     try:
         parsed = hp.parse(rows)
     except hp.HitError as e:
@@ -47,15 +62,18 @@ def hit(ch, name, rows, skip=(), given=None, note=""):
         # owner homerule: a hit that reached HP/balance lowers the balance cap by 1 this combat (stat damage does not, Q450)
         new = replace(new, balance_cap_hits=new.balance_cap_hits + 1)
     new = _negative_hp(ch, new)
+    hard = concentration(new, rep.hp_loss)
     return commit(new, name, "hit %d -> hp -%d, balance -%d, OT +%d, pain +%d" % (
-        rep.after_reduction, rep.hp_loss, rep.balance_loss, rep.overflow, rep.pain_added), {"report": rep})
+        rep.after_reduction, rep.hp_loss, rep.balance_loss, rep.overflow, rep.pain_added), dict(
+        {"report": rep}, **({"concentration": hard} if hard else {})))
 
 
 @command
-def take_hit(ch, rows=(), skip=(), note=""):
+def take_hit(ch, rows=(), skip=(), note="", half=False):
     """One hit from parts: rows = ((number, tag, ...), ...) (model/hit_parts.py); skip = the reductions the player
-    switched off for this hit ("dr", "resist:fire", "percent:cold"); note = what did it (kept with a drain)."""
-    return hit(ch, "take_hit", rows, skip, note=note)
+    switched off for this hit ("dr", "resist:fire", "percent:cold"); note = what did it (kept with a drain); half (package
+    87C) = the tick "half of this damage" of an ability."""
+    return hit(ch, "take_hit", rows, skip, note=note, half=half)
 
 
 @command

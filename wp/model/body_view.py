@@ -56,9 +56,12 @@ def morale_bonus(ch):
     scale = ch.morale_scale + stg.value(ch, "morale_scale")    # "count morale X higher" (defense.md, package 17)
     if ch.rules_settings.ignore_negative_morale:
         scale = max(0, scale)
+    if scale < 0:                       # package 87C: the penalty alone is so many grades smaller
+        scale = min(0, scale + max(0, stg.value(ch, "morale_penalty_less")))
     return dv.morale_bonus(scale, ch.in_combat)
 
 
+SIZE, MEDIUM = "size", "medium"       # effect target (package 87C): the size itself, its word in the note
 SIZE_CATEGORY = "size_category"        # effect target (package 89B): so many categories larger; the largest one counts
 
 
@@ -69,9 +72,22 @@ def size_steps(ch):
 
 
 def size(ch):
-    """The size that counts now: the stored one and what makes it larger, never beyond the last one."""
-    n = size_steps(ch)
-    return ch.size if not n else dv.SIZES[min(len(dv.SIZES) - 1, dv.SIZES.index(ch.size) + n)]
+    """The size that counts now: the stored one (of the race) or the larger one an effect says ("size", the word in its note:
+    a template), and what makes it larger, never beyond the last one."""
+    from wp.model import sheet_targets as stg
+    said = [dv.SIZES.index(note) for _src, _v, note in stg.entries(ch, SIZE) if note in dv.SIZES] if stg._has(ch, SIZE) else []
+    return dv.SIZES[min(len(dv.SIZES) - 1, max([dv.SIZES.index(ch.size)] + said) + size_steps(ch))]
+
+
+def die_steps(ch, small, medium):
+    """(the die, the steps up) of a weapon with these two dice in the hands of this character (package 87C G1): small takes
+    the small one; every size above medium is one step. An attack of the body has one die, written for the size of the race up
+    to medium."""
+    here, own = dv.SIZES.index(size(ch)), dv.SIZES.index(ch.size)
+    middle = dv.SIZES.index(MEDIUM)
+    if small == medium or not medium:
+        return small, here - min(own, middle)
+    return (small, 0) if here < middle and small else (medium, max(0, here - middle))
 
 
 def size_mod(ch):

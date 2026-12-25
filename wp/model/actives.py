@@ -66,6 +66,16 @@ def _kept(ch, sid):
     return cast_more.kept(ch, sid)[1]
 
 
+def injuries(ch, what):
+    """((id, name), ...) of the injuries a press may halve (only once) or make unfelt (package 87C)."""
+    return tuple((j.jid, j.name) for j in ch.injuries if not (j.halved if what == "halve" else j.ignored))
+
+
+def negative(ch):
+    """((sid, name), ...) of every negative status that is on (package 87C)."""
+    return tuple((s.sid, s.name) for s in ch.statuses if s.active and s.kind == ef.DEBUFF)
+
+
 def seeds(ch):
     """((id, name), ...) of the seeds that have not sprouted (package 91)."""
     return tuple((s.sid, s.name) for s in ch.seeds if not s.sprouted)
@@ -155,7 +165,7 @@ def hover(ch, f, a):
             "save": th.save_of(ch, a), "ask": getattr(a, "ask", ""),
             "ask_max": formula_of(ch, a.ask_max, 0) if a.ask_max else None, "on": bool(a.toggle and running(ch, a.add_status)), "ask_number": asked_base(ch, a), "again": again(ch, a),
             "spid": _kept(ch, a.lets_out), "choices": () if again(ch, a) else weapons(ch) if a.choose == "weapon"
-            else things(ch, a.choose) if a.choose.startswith("thing") else debuffs(ch) if a.choose == "debuff" else seeds(ch) if a.choose == "seed" else a.options}
+            else things(ch, a.choose) if a.choose.startswith("thing") else debuffs(ch) if a.choose == "debuff" else injuries(ch, a.injury) if a.choose == "injury" else negative(ch) if a.choose == "debuffs" else seeds(ch) if a.choose == "seed" else a.options}
 
 
 ASKED = "asked"

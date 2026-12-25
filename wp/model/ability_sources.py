@@ -55,6 +55,11 @@ def view(ch, name):
         rows = [r for r in rows if r["value"] or r["id"] not in _setters(ch, name)]
         rows.append(src._row(fixed[0], src.source_name(ch, fixed[0]), src.EFFECT, _set_change(ch, name),
                              record=src._record_kind(ch, fixed[0])))
+    most = stg.limit(ch, name)
+    over = sum(r["value"] for r in rows if r["counted"]) - dv.ability_current(ch, name)
+    if most is not None and over > 0:      # package 87C G4: "the sum 15, the limit 12"
+        rows.append(dict(src._row(most[0], src.source_name(ch, most[0]), src.EFFECT, -over, record=src._record_kind(ch, most[0])),
+                         limit=(over + most[1], most[1])))
     return dv.ability_current(ch, name), rows
 
 

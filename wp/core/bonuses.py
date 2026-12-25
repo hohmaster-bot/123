@@ -84,8 +84,13 @@ def morale(value):
     return Bonus(int(value), MORALE, ROLLS, source="morale")
 
 
+EVERY = "*"                      # a scope that is every attack: what a held thing does to all of them, not to itself alone (87C)
+
+
 def _weapon_match(scope, weapon):
     """weapon: one id, or a set of ids (the weapon, its item id, its groups)."""
+    if scope == EVERY:
+        return True
     if weapon is None:
         return False
     if isinstance(weapon, str):

@@ -105,3 +105,13 @@ Mechanism: ARCH/mechanisms.md#rule-sets.
   wp/i18n/names.json and the field "names" of the rule set; a text marks the place {~balance.gen}.
 - A list (catalog, chooser) starts with the things of the present rule set and the common ones; the others by the
   filter "Game module" ("Classic" counts as common, Q576).
+
+## What the catalog shows, and switching [OWNER 2026-12-24 / 25, package 87C C]
+- A rule set says for a kind of the catalog what stands there by itself: the common things and its own (the default) or only its
+  own (`mechanics.json`, `seen`). Годбаунд: armor and shields only its own. The filter shows the rest («Ещё N в других модулях»).
+- `instead_of`: an entry of a module stands in the place of a common one; where the module is seen, the common one is not.
+- A technique or a level line of a common group may carry the mark of a module: it is offered only under that rule set.
+- Switching converts and deletes nothing: there and back = the same character. What a style of another rule set brings sleeps
+  (not seen, not counted, not offered) and wakes with its counters, stars, order and uses; only an active stance goes off.
+- A counter with a number for the start of a combat («Ритм», «Искра») goes back to its start at the END of a combat and is grey
+  outside of one. Tests: model/test_p87c_rules.

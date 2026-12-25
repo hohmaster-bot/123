@@ -24,7 +24,7 @@ COLUMN = {"title": FULL, "drives": FULL, "abilities": LEFT, "parameters": LEFT, 
           "feats": NAMES, "racials": NAMES, "class_abilities": NAMES, "quirks": NAMES}
 ABILITIES = ("str", "dex", "con", "int", "wis", "cha")
 SHEET = "sheet:"                       # the prefix of the numbers of wp/model/sheet_sources.py
-RACE = "race:"
+RACE, CLASS, TEMPLATE = "race:", "class:", "template:"
 PERCEPTION, SEARCH = "perception", "search"
 STARS = {"advanced": "\u2605", "specialized": "\u272a"}
 WEAPON, ARMOR, SHIELD, OTHER = "weapon", "armor", "shield", "other"
@@ -80,6 +80,8 @@ def _title(r):
            Row(r.t("experience"), "%d / %d" % (xp["total"], xp["next_level_at"])), Row(r.t("level"), str(r.sheet["level"]))]
     if c:
         out.append(Row(r.t("class"), c["name"]))
+    out += [Row(r.tr("template.group." + t.group), "%s (%s)" % (t.name, t.tier_name) if t.tier_name else t.name, tip=r.text(t.text))
+            for t in r.ch.templates if t.group]           # package 87C S4
     if r.race["name"]:
         out.append(Row(r.t("race"), r.race["name"]))
     if r.race["type_tags"]:
@@ -206,7 +208,7 @@ def _feats(prefix):
     def rows(r):
         out = []
         for f in r.ch.feats:
-            kind = next((p for p in (RACE, "class:") if f.source.startswith(p)), "")
+            kind = next((p for p in (RACE, CLASS) if f.source.startswith(p)), CLASS if f.source.startswith(TEMPLATE) else "")
             if kind == prefix and not (kind == RACE and only_numbers(f)):
                 out.append(Row(f.title or f.fid, tip=r.text(f.text)))
         return out
@@ -221,7 +223,7 @@ def _quirks(r):
 ROWS = {"title": _title, "drives": _drives, "abilities": _abilities, "parameters": _parameters, "saves": _saves,
         "skills": _skills, "fight": _fight, "fight_numbers": _fight_numbers, "attack_abilities": _attack_abilities,
         "defence_abilities": _defence_abilities, "gear": _gear, "feats": _feats(""), "racials": _feats("race:"),
-        "class_abilities": _feats("class:"), "quirks": _quirks}
+        "class_abilities": _feats(CLASS), "quirks": _quirks}
 
 
 def page(session, tr):

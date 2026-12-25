@@ -11,6 +11,7 @@ from wp.core import ac as acm
 from wp.core import bonuses as bo
 from wp.core import derived as dv
 from wp.core import effects as ef
+from wp.core import injuries as inj
 from wp.core import pain as pn
 from wp.core import skills as sk
 from wp.core import training as tr
@@ -44,7 +45,7 @@ ATTENTION_LEVEL_STEP = rd.ref("attention.level_step")   # attention per cycle +1
 
 def ability_current(ch, name):
     """Stored current score + effects with target "stat:<name>" (package 16 A2; typed bonuses, normal stacking)."""
-    return ch.ability(name).current + stg.stat_bonus(ch, name)
+    return stg.limited(ch, name, ch.ability(name).current + stg.stat_bonus(ch, name))      # package 87C G4: a limit
 
 
 @cached
@@ -217,7 +218,7 @@ def feat_bonuses(ch, ctx=None):
 def effect_bonuses(ch, ctx=None):
     """Typed bonuses of active statuses, owned feats and injuries (not items: their tab rules differ)."""
     ctx = context(ch) if ctx is None else ctx
-    injuries = tuple(e.as_bonus(j.name or j.jid, ctx) for j in ch.injuries for e in j.effects)   # package 14 D
+    injuries = tuple(e.as_bonus(j.name or j.jid, ctx) for j in ch.injuries for e in inj.acting(j))   # package 14 D
     extra = tuple(e.as_bonus(src, ctx) for src, effects in other_sources(ch) for e in effects)   # quirks, templates
     return tuple(ef.bonuses_from(ch.statuses, ctx)) + feat_bonuses(ch, ctx) + injuries + extra
 
@@ -257,7 +258,7 @@ def ac_input(ch, flank_drops_shield=True, shield_enabled=True):
     parry = acm.base_parry(grades.armor(ch), ch.level, grades.shield(ch)) + rec.passive(ch, "parry") + stg.value(ch, "parry")
     return acm.AcInput(dex_mod=ability_mod(ch, "dex"), armor=armor_bonus(ch), parry=parry,
                        natural=max([it.natural for it in eq] or [0]),
-                       shield=shield_bonus(ch),
+                       shield=0 if stg.value(ch, "shield_off") > 0 else shield_bonus(ch),
                        size_mod=size_mod(ch), max_dex=min(caps) + stg.value(ch, "max_dex") if caps else None,
                        overloaded=heavy_load(ch), shield_enabled=shield_enabled, touch_armor=touch_armor(ch),
                        flank_drops_shield=flank_drops_shield, touch_shield=stg.value(ch, "touch_shield") > 0,

@@ -155,17 +155,27 @@ def _totals(tr, before, after, rep, results):
     return tuple(out) or (("none", tr("hit.total.none")),)
 
 
-def offer(session, tr, rows, skip=(), note=""):
-    from wp.commands import CommandError, dispatch
+def halves(session):
+    """The words of the abilities that let the character take half of a damage (package 87C); () = none."""
+    from wp.model import sheet_targets as stg
+    ch = session.character
+    if ch is None:
+        return ()
+    with rd.using(ch):
+        return tuple(dict.fromkeys(note for _src, v, note in stg.entries(ch, "half_damage") if v > 0))
+
+
+def offer(session, tr, rows, skip=(), note="", half=False):
+    from wp.commands import CommandError, dispatch, hit_cmds
     ch = session.character
     if ch is None or not rows:
         return Offer()
     try:
-        r = dispatch(ch, COMMAND, rows=tuple(rows), skip=tuple(skip), note=note)
+        r = dispatch(ch, COMMAND, rows=tuple(rows), skip=tuple(skip), note=note, **({"half": True} if half else {}))
     except CommandError as e:
         return Offer(refusal=e)
     with rd.using(ch):
-        parsed = hp.parse(rows)
+        parsed = hp.parse(hit_cmds.halved(rows) if half else rows)
         results = hp.reduced(ch, parsed, skip)
         usable = hp.relevant(ch, parsed)
     with rd.using(r.state):

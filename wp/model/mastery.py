@@ -33,13 +33,14 @@ def own_level(ch, wid):
     if node(ch, wid) is None:
         return 0
     got = wpn.level(ch.weapon_catalog(), wid)
-    return max(got, given(ch, wid)) if is_named(wid) else got
+    return given(ch, wid, got) if is_named(wid) else got
 
 
-def given(ch, wid):
-    """Package 87A2: the level an ability gives with this very weapon (Feat.grants "weapon"); never paid, never stored."""
+def given(ch, wid, own=0):
+    """Package 87A2: the level with what an ability gives with this very weapon (Feat.grants "weapon"); never paid, never
+    stored."""
     from wp.model import grades                          # it reads the levels of the stances of the groups
-    return grades.weapon_level(ch, named_iid(wid))
+    return grades.weapon_level(ch, named_iid(wid), own)
 
 
 def level(ch, wid):

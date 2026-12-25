@@ -4,6 +4,7 @@ one of the stances of the style. Its effects and triggers act as a source "style
 from wp.model import items as itm
 from wp.model import mastery as mst
 from wp.model import records as rec
+from wp.model.maneuver_records import of_rules
 
 SOURCE = "style:"
 
@@ -36,7 +37,7 @@ def needs_stance(e, line):
 
 def why_off(ch, e, line):
     """"" while the line works, else "rules" / "level" / "weapon" / "stance"."""
-    if not e.works_in(ch):
+    if not e.works_in(ch) or not of_rules(ch, line.module):
         return "rules"
     have = mst.level_in_use(ch, e.gid, line.kinds) if line.level or line.until_level else 0
     if line.level and have < line.level or line.until_level and have >= line.until_level:   # package 84: THE LEVEL

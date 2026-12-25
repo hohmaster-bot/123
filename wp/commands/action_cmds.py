@@ -47,6 +47,15 @@ def refill(ch):
     return replace(ch, actions_current=None)
 
 
+ROUND = "round_actions"                # effect target: added to the actions a new round begins with (package 87C)
+
+
+def round_start(ch):
+    """A new round: a status that hangs takes its actions (the hymn of an order: 3 -> 2). Nothing at the moment it is put on."""
+    n = stg.value(ch, ROUND) if ch.in_combat else 0
+    return replace(ch, actions_current=max(0, min(actions_max(ch), actions_max(ch) + n))) if n else ch
+
+
 def actions_view(ch):
     """current / max and the sources for a tooltip: (source, value, note) of the base and every actions_max effect."""
     p = actions_pool(ch)

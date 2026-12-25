@@ -144,4 +144,5 @@ def add_template(catalog, template):
 
 def has_flag(ch, flag):
     """Does any feat on the sheet carry this flag?"""
-    return any(flag in f.flags for f in ch.feats)
+    from wp.model import stance_view as stv
+    return any(flag in f.flags and stv.reached(ch, f) for f in ch.feats)

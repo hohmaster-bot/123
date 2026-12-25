@@ -97,6 +97,7 @@ class Session(Steps, Designs):
         self._forget_steps()           # undo / redo and the combat log (wp/app/steps.py)
         self.editor_mode = False       # package 34: the editor mode (UI state, not saved); gates EDITOR_ONLY
         self.notes = ()                # package 34: one-shot reminders of command results, until dismissed
+        self.ask_focus = None          # package 87C: a hit while a status needs concentration
         self.ask_typed = None          # package 73: the window's question "how many on 1d8"
         self.ask_on_self = None        # package 75: the window's question "On myself?" of a cast
         self.ask_negative_state = None   # package 64 (Q453): the window's question "pri smerti / bez soznaniya"
@@ -347,10 +348,12 @@ class Session(Steps, Designs):
             return DispatchResult(False, reason="no_character", params={})
         from wp.commands import remove_cmds, source_cmds, summon_cmds
         from wp.commands import mechanics_cmds    # package 47: switching a chosen rule set is editor-only
+        from wp.commands import template_cmds     # package 87C: a template in the running game
         from wp.commands import mastery_cmds      # package 78: a filled bonus slot changes in the editor mode only
         if not self.editor_mode and (command in source_cmds.EDITOR_ONLY + remove_cmds.EDITOR_ONLY
-                                     + summon_cmds.EDITOR_ONLY + mastery_cmds.EDITOR_ONLY
+                                     + summon_cmds.EDITOR_ONLY + mastery_cmds.EDITOR_ONLY + template_cmds.EDITOR_ONLY
                                      or mastery_cmds.needs_editor(self.character, command, params)
+                                     or template_cmds.needs_editor(self.character, command, params)
                                      or mechanics_cmds.needs_editor(self.character, command, params)):
             return DispatchResult(False, reason=EDITOR_NEEDED, params={"values": (command,)})
         at = files.stamp(self.clock())
@@ -375,8 +378,8 @@ class Session(Steps, Designs):
         return self._changed(topics, info)
 
     def _ask(self, before, info):              # the questions of a command, in its undo step
-        from wp.app import negative_ask, typed_ask     # packages 73 (a typed number), 64 (Q453: HP below 0)
-        return negative_ask.ask(self, typed_ask.ask(self, before, info))
+        from wp.app import focus_ask, negative_ask, typed_ask     # packages 87C, 73 (a typed number), 64 (Q453: HP below 0)
+        return focus_ask.ask(self, negative_ask.ask(self, typed_ask.ask(self, before, info)))
 
     def _changed(self, topics, info):
         new = tuple((k, tuple(v)) for k, v in info.get("reminders", ()))

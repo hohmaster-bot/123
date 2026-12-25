@@ -12,11 +12,13 @@ from wp.app import files
 from wp.commands import fight_turn
 from wp.commands import journal
 from wp.commands.base import Result
+from wp.commands.press_cmds import DEBUFFS, HIT  # noqa: F401 - what a press asks for, read by the window
 from wp.model.character import LogEntry
 from wp.rules_data import rules as rd
 
 CANCEL, RETURN, ROLLBACK = "fight_cancel", "fight_return", "fight_rollback"
 PANEL = "quick_layout"
+HITS = ("take_hit", "take_damage")
 OWN_FIELDS = ("log", "log_seq")        # a roll back keeps the journal of now
 
 
@@ -176,6 +178,29 @@ class Steps:
         _now, state = self.fight_preview(lid)
         rows = tuple(replace(x, cancelled=cancel) if x.lid == lid else x for x in self._fight)
         return self._fight_step(CANCEL if cancel else RETURN, state, rows, line.command)
+
+    def round_hits(self):
+        """The lines of damage received in this round, newest first (package 87C)."""
+        now = self.character
+        if now is None or not now.in_combat:
+            return ()
+        return tuple(x for x in reversed(self._fight) if x.command in HITS and not x.cancelled
+                     and x.after.combat_round == now.combat_round)
+
+    def take_back(self, lid, **press):
+        """Package 87C ("I will survive this"): the press is paid and that damage line is turned round with all it brought, as
+        ONE step: one undo, one line of the log."""
+        line = self.fight_line(lid)
+        if line is None or line not in self.round_hits():
+            return self._refused("not_found", values=("fight", lid))
+        r = self.dispatch("use_active", choice=str(lid), **press)
+        if not r.ok:
+            return r
+        _now, state = self.fight_preview(lid)
+        self.character = state
+        self._fight = tuple(replace(x, cancelled=True) if x.lid == lid else x for x in self._fight)
+        self._fight = self._fight[:-1] + (replace(self._fight[-1], after=state),)
+        return self._changed(("all",), dict(r.info))
 
     def fight_rollback(self, lid):
         """The state before that line; it and everything after it is marked cancelled."""

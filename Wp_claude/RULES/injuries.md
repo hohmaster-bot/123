@@ -56,3 +56,7 @@ Mechanism: ARCH/mechanisms.md#injuries-and-pain.
 ## Where the attention is spent [OWNER 2026-12-24, package 86]
 - The tab "Injuries" has the actions themselves: remove OT by attention (several at once) and by comfort, raise the
   healing rating of the chosen injury (several attention at once). The same commands as in "Downtime".
+
+## An injury halved, an injury not felt [package 87C, «Сурцессанты»]
+- «Лучшая медицина»: the severity of an injury is halved, one injury only once: the numbers of its effects are halved towards 0 (Q636).
+- «Крепкое здоровье»: one own injury of choice does nothing until the end of the cycle.

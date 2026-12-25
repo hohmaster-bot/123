@@ -14,6 +14,7 @@ import os
 from wp.core import bonuses as bo
 from wp.core import derived as cdv
 from wp.core import effects as ef
+from wp.core import injuries as inj
 from wp.model import blocks as blk
 from wp.model import classes as klass
 from wp.model import derived_view as dv
@@ -21,6 +22,7 @@ from wp.model.cache import cached
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "data", "sheet_targets.json")
 STAT = "stat:"
+STAT_MAX = "stat_max:"                 # package 87C G4: the score may be more, it counts as this at most
 SLOTS = "slots:"
 POOL_MAX = "pool_max:"
 RESIST = "resist:"
@@ -41,9 +43,20 @@ def known(target):
     return target in TARGETS or any(t.endswith(":") and target.startswith(t) for t in TARGETS)
 
 
+def limit(ch, name):
+    """(source, the most this score counts as) of an effect "stat_max:<name>" with a plain number (package 87C G4), or None."""
+    found = [(int(e.value), src) for src, e in blk.active_effects(ch) if e.target == STAT_MAX + name]
+    return min(found)[::-1] if found else None
+
+
+def limited(ch, name, score):
+    most = limit(ch, name)
+    return score if most is None else min(score, most[1])
+
+
 def raw_mod(ch, name):
     """Modifier of the STORED current score (no effects), with block_stat_bonus."""
-    m = cdv.ability_mod(ch.ability(name).current)
+    m = cdv.ability_mod(limited(ch, name, ch.ability(name).current))
     return min(0, m) if m > 0 and blk.stat_blocked(ch, name) else m
 
 
@@ -118,7 +131,7 @@ def item_bonuses(ch, iid):
     effects = [e for s in ch.statuses if ef.is_effective(s) for e in ef.effects_of(s)]
     from wp.model import ability_choice as ach
     effects += [e for f in ch.feats if stv.feat_applies(ch, f) for e in ach.effects(f)]
-    effects += [e for j in ch.injuries for e in j.effects]
+    effects += [e for j in ch.injuries for e in inj.acting(j)]
     effects += [e for _, es in dv.other_sources(ch) for e in es]
     effects = [e for e in effects if e.target in (wpn.ITEM_HP, wpn.ITEM_HARDNESS)]
     if not effects:                    # almost always (package 75 C: no BAB is computed for nothing)

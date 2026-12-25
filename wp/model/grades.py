@@ -6,6 +6,7 @@ from wp.model import stance_view as stv
 from wp.rules_data import rules as rd
 
 ARMOR, SHIELD = "armor", "shield"
+FREE_ITEM = "free_item"
 WEAPON = "weapon"                      # a level of one weapon the player chooses (Feat.choice = its iid): a formula
 FIELD = {ARMOR: "armor_grade", SHIELD: "shield_grade"}
 GRADES = {ARMOR: tr.ARMOR_GRADES, SHIELD: tr.SHIELD_GRADES}
@@ -28,16 +29,23 @@ def given(ch, what):
     return ladder[best], name
 
 
-def weapon_level(ch, iid):
-    """The level of mastery a record gives with this very weapon ("the wizard masters his focus"); 0 = none."""
+def weapon_level(ch, iid, own=0):
+    """The level of mastery with this very weapon: what is trained (own) and what a record gives ("the wizard masters his
+    focus"), by the one rule of gifts (model/group_gift.py)."""
     from wp.core import weapons as wpn
     from wp.model import class_view as cv
-    best = 0
+    from wp.model import group_gift as gg
+    best = own
     for f in ch.feats:
         for key, formula in f.grants:
             if key == WEAPON and iid and f.choice == iid and stv.reached(ch, f):
-                best = max(best, cv.formula_value(ch, formula))
+                best = max(best, gg.growing(own, f.choice_was, cv.formula_value(ch, formula)))
     return min(best, wpn.MAX_LEVEL)
+
+
+def free_item(ch, iid):
+    """The one thing an ability lets the character use for nothing (package 87C: Feat.grants "free_item", the chosen thing)."""
+    return bool(iid) and any(key == FREE_ITEM and f.choice == iid and stv.reached(ch, f) for f in ch.feats for key, _v in f.grants)
 
 
 def grade(ch, what):

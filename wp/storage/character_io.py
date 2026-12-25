@@ -40,7 +40,8 @@ from wp.model.source_row import SourceRow
 from wp.model.notebook import Court, Drive, Lens, Quest, Quirk, Story
 from wp.model.rule_set import Mechanics
 from wp.model.summon_types import Creature, CreatureAttack, CreatureLine, CreatureSkill
-from wp.model.template import Template
+from wp.model.template import Template, TemplateAsk
+from wp.model.asleep import Asleep
 from wp.model.org_types import Organisation, OrgLine
 from wp.model.character import (Ability, AttackRecord, Character, Feat, Item, Language, LogEntry, Maneuver,
                                 ResourcePool, RulesSettings, Seed, Spell, SpellUpgrade, Special, StyleLine, Usage, WeaponEntry)
@@ -59,7 +60,7 @@ _TYPES = {cls.__name__: cls for cls in (
     Court, Drive, Lens, Quest, Quirk, Story, Template, ClassInfo, QualificationAbility, SpellDamage, XpEntry, LevelRecord, SourceRow,
     SpellStatus, Organisation, OrgLine,
     Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber, ClassActive, Metamagic, Mechanics,
-    Creature, CreatureAttack, CreatureLine, CreatureSkill)}
+    Creature, CreatureAttack, CreatureLine, CreatureSkill, Asleep, TemplateAsk)}
 
 
 class StorageError(Exception):
