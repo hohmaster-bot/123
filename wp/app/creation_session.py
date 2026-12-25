@@ -208,6 +208,8 @@ def numbers(session):
     training, money}."""
     res, sheet, defense = session.view("resources"), session.view("sheet"), session.view("defense")
     out = {k: res[k]["max"] for k in ("hp", "bp", "balance", "spirit", "mana")}
+    # package 90: the balance maximum counts the BP of now; a draft has none yet, the finished hero has them all
+    out["balance"] += max(0, res["bp"]["max"] - res["bp"]["current"])
     out["ac"] = defense["modes"]["front"]
     out["melee"], out["ranged"] = sheet["attack_melee"]["total"], sheet["attack_ranged"]["total"]
     out.update({k: sheet["stats"][k].total for k in ("fort", "ref", "will")})

@@ -225,6 +225,8 @@ class Creatures(QObject):
         self.corner.adjustSize()
         self.win.menuBar().setCornerWidget(self.corner)
         self.corner.setVisible(True)
+        if self.win.scroll.contentsRect().size() != getattr(self.win, "room", None):      # package 90: a higher menu
+            self.win.adapt_soon()
 
     def show_creature(self, cid):
         """The card of a companion in place of the sheet; "" = the character again."""

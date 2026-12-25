@@ -78,6 +78,7 @@ class _Scroll(Block):
     def refresh(self, session):
         super().refresh(session)
         self.session = session
+        cp.outdated(self.message, session.character)
         self._read()
         self._show()
 
@@ -97,6 +98,7 @@ class _Scroll(Block):
         else:
             cp.say(self.message, "")
         self.message.setVisible(bool(self.message.text()))
+        cp.outdated(self.message, self.session.character)      # package 90: a line goes with the next change
         self.changed()
         return r
 
@@ -341,6 +343,7 @@ class RemindersBlock(_Scroll):
         if text:
             cp.say(self.message, text, cp.SUCCESS)               # package 77: a counted number had the sign of an error
             self.message.setVisible(True)
+            cp.outdated(self.message, self.session.character)
             self.win.messages.append(text)
             self.changed()
         return r

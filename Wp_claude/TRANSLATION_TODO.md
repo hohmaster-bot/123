@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4719)
+## Лишние ключи (нигде не нужны) (4721)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -106,6 +106,7 @@
 - `actives.launch.vulnerabilities`
 - `actives.name_ask`
 - `actives.over`
+- `actives.same_name`
 - `actives.took`
 - `actives.with_dc`
 - `arms.button`
@@ -4465,6 +4466,7 @@
 - `tabs_page.narrative.text`
 - `tabs_page.narrative.tip.lens_green`
 - `tabs_page.narrative.tip.lens_red`
+- `tabs_page.nothing_found`
 - `tabs_page.pick_row`
 - `tabs_page.pouch.card`
 - `tabs_page.pouch.copy_code`

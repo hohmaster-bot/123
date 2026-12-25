@@ -217,3 +217,11 @@ def nested(rows, links, ref_of):
 def name_found(name, text):
     """Package 52: a case-insensitive part of the name ("" finds everything)."""
     return str(text or "").strip().casefold() in str(name or "").casefold()
+
+
+def empty_key(page):
+    """The words under an empty table: a search with nothing found is not an empty list (package 90)."""
+    search = getattr(page, "search", None)
+    if search is not None and search.text().strip():
+        return "tabs_page.nothing_found"
+    return "tabs_page.%s.empty" % page.TAB

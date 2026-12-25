@@ -1,5 +1,6 @@
 """Break entries of package 90 (see break_check.py)."""
 O = ["ui/test_p90_once.py"]
+P = ["ui/test_p90_play.py"]
 ENTRIES = [
     dict(id="p90-catalog-once", file="wp/catalog/store.py", old="    if hit is None or hit[0] != sign:", new="    if True:",
          suites=O, rule="a shipped catalog is read once while its files are the same"),
@@ -19,4 +20,22 @@ ENTRIES = [
          suites=O, rule="the list of armor in the creation window"),
     dict(id="p90-nothing-to-copy", file="wp/ui/creation_pick.py", old="            if not combo.count():", new="            if False:",
          suites=O, rule="an empty list has no button to take"),
+    dict(id="p90-draft-energy", file="wp/app/creation_session.py", old='    out["balance"] += max(', new='    out["balance"] += 0 * max(',
+         suites=P, rule="the energy on the line of the draft"),
+    dict(id="p90-pool-pays", file="wp/commands/pool_action_cmds.py", old="pay_press(new, act.cost_actions, info)", new="pay_press(new, 0, info)",
+         suites=P, rule="a pool button spends its action in combat"),
+    dict(id="p90-cantrips-left", file="wp/ui/run_action.py", old="dict(o, cantrips=left)", new="o",
+         suites=P, rule="the words after a cantrip name what is left"),
+    dict(id="p90-line-resources", file="wp/ui/resources_block.py", old='        cp.outdated(self.message, session.character)      # package 90: "Damage', new='        # "Damage',
+         suites=P, rule="the damage line goes with the next change"),
+    dict(id="p90-line-statuses", file="wp/ui/status_blocks.py", old="        cp.outdated(self.message, session.character)\n        self._read()", new="        self._read()",
+         suites=P, rule="the refusal of a status goes with the next change"),
+    dict(id="p90-empty-search", file="wp/ui/tab_logic.py", old="    if search is not None and search.text().strip():", new="    if False:",
+         suites=P, rule="a search with nothing found says so"),
+    dict(id="p90-way-out", file="wp/ui/window.py", old='        box.setEscapeButton(out or box.addButton(self.tr("dialog.cancel"), QMessageBox.RejectRole))', new="        pass",
+         suites=P, rule="a question can be closed"),
+    dict(id="p90-same-name", file="wp/ui/run_action.py", old=".count(words) > 1 else words)", new=".count(words) > 9 else words)",
+         suites=P, rule="two weapons of one name are told apart"),
+    dict(id="p90-menu-grew", file="wp/ui/creature_strip.py", old='        if self.win.scroll.contentsRect().size() != getattr(self.win, "room", None):', new="        if False:",
+         suites=P, rule="the board is measured again when the menu grows"),
 ]

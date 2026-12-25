@@ -192,7 +192,7 @@ class MainWindow(QMainWindow):
         self.adapting = False
         if self.preview and not self.isVisible():    # package 82: measured once, when it is shown (under 1 s)
             return None
-        have = self.scroll.contentsRect().size()
+        have = self.room = self.scroll.contentsRect().size()
         got = self.board.arrange(have.width(), have.height(), keep)
         if self.board.height() > have.height():
             got = self.board.arrange(have.width() - self.scroll.verticalScrollBar().sizeHint().width(), have.height(), keep)
@@ -206,7 +206,7 @@ class MainWindow(QMainWindow):
 
     def _adapt_now(self):
         if self.adapting:
-            self.adapt(keep=True)
+            self.adapt(keep=self.scroll.contentsRect().size() == getattr(self, "room", None))      # package 90: the menu grew
 
     def resizeEvent(self, event):
         super().resizeEvent(event)
@@ -423,12 +423,12 @@ class MainWindow(QMainWindow):
 
     def choice_box(self, text, choices, default=""):
         """The box of ask_choice: one button per (key, label), `default` the default button (package 64)."""
-        box = QMessageBox(self)
-        box.setWindowTitle(self.tr("shell.question"))
-        box.setText(text)
+        box = QMessageBox(QMessageBox.NoIcon, self.tr("shell.question"), text, QMessageBox.NoButton, self)
         box.keys = {box.addButton(label, QMessageBox.ActionRole): key for key, label in choices}
         for b in [b for b, k in box.keys.items() if k == default]:
             box.setDefaultButton(b)
+        out = next((b for b, k in box.keys.items() if k in ("cancel", "back")), None)      # package 90: Esc and the cross
+        box.setEscapeButton(out or box.addButton(self.tr("dialog.cancel"), QMessageBox.RejectRole))
         return box
 
     def ask_choice(self, text, choices, default=""):

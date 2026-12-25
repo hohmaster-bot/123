@@ -195,6 +195,7 @@ class PageBlock(OnPlate, Block):
     def refresh(self, session):
         super().refresh(session)
         self.session = session
+        cp.outdated(self.message, session.character)
         self.page.refresh(session)
 
     def apply_look(self, colors, scale, session):
@@ -208,6 +209,7 @@ class PageBlock(OnPlate, Block):
     def say(self, text, state=""):
         cp.say(self.message, text, state)
         self.message.setVisible(bool(text))
+        cp.outdated(self.message, self.session.character if self.session is not None else None)      # package 90
         self.changed()
 
     def _result(self, r):

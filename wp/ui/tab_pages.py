@@ -198,7 +198,7 @@ class Page(QWidget):
         self.decorate()                  # before the widths: one measuring of a long list (package 79b)
         fit_columns(self.table)
         fill_width(self.table)
-        self.empty.setText(self._tr("tabs_page.%s.empty" % self.TAB) if not rows else "")
+        self.empty.setText(self._tr(tl.empty_key(self)) if not rows else "")
         self.empty.setVisible(not rows)
         for key, b in self.buttons.items():    # an editor Add works on an empty table too (package 50, GP11)
             b.setEnabled(bool(rows) or not self.NEEDS_ROW or key in self.EDITOR_ACTIONS)

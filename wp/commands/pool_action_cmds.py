@@ -3,13 +3,14 @@
 pool_action(pid, action, n, back): runs one action of the pool as ONE step (journal, undo): spend / restore change the
 pool by the amount of the data; a transfer moves n units (0 = the amount of the data), back = the other way of a
 both-ways transfer. Refused like the commands it stands for: the giving side has less (not_enough_need_have), the
-getting side would go above its maximum (transfer_over_max, Q335), a blocked restore. The cost in actions is a record
-(info "cost_actions"): nothing is spent by itself (RULES/combat.md "Actions").
+getting side would go above its maximum (transfer_over_max, Q335), a blocked restore. In combat the press spends its
+actions like every other press (package 83 B, repaired in package 90; RULES/combat.md "Actions").
 """
 from dataclasses import replace
 
 from wp.commands import pool_cmds as pc
 from wp.commands import resource_cmds as rc
+from wp.commands.action_cmds import pay_press
 from wp.commands.base import CommandError, command, commit
 from wp.core import damage as dm
 from wp.core import resource_types as rt
@@ -86,4 +87,5 @@ def pool_action(ch, pid="", action="", n=0, back=False):
         if act.empties and any(p.pid == act.empties for p in new.pools):
             new = _change(new, pa.POOL + act.empties, 0)
     info["cost_actions"] = act.cost_actions
+    new, info = pay_press(new, act.cost_actions, info)
     return commit(new, "pool_action", "%s: %s" % (pool.name, info), info)

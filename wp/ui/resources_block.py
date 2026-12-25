@@ -97,6 +97,7 @@ class ResourcesBlock(Block):
     def refresh(self, session):
         super().refresh(session)
         self.session = session
+        cp.outdated(self.message, session.character)      # package 90: "Damage taken" stood through two rests
         self.view = session.view("resources") if session.character is not None else None
         self.reroll_data = session.view("rerolls") if session.character is not None else ()
         self._show()
@@ -223,6 +224,7 @@ class ResourcesBlock(Block):
     def say(self, text, state=""):
         cp.say(self.message, text, state)
         self.message.setVisible(bool(text))
+        cp.outdated(self.message, self.session.character if self.session is not None else None)      # package 90
         self.changed()
         if self.win is not None:
             self.win.messages.append(text)

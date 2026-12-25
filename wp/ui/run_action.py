@@ -48,7 +48,8 @@ def cast(win, session, tr, run, spid="", circle=0, metamagic="", up=None, rows=N
         win is None or win.character_changed()
     if r is None or not r.ok or win is None:
         return o, r
-    lines = tl.cast_lines(tr, o) + tick_lines(tr, session, r, ticks) + [tr("warning." + w) for w in dict(r.info).get("warnings", ()) if isinstance(w, str)]
+    left = ui_data.cast_offer(session, circle=o["circle"]).get("cantrips")    # package 90: what is left AFTER this cast
+    lines = tl.cast_lines(tr, dict(o, cantrips=left)) + tick_lines(tr, session, r, ticks) + [tr("warning." + w) for w in dict(r.info).get("warnings", ()) if isinstance(w, str)]
     win.info(tr("cast.title", name=name), NEWLINE.join(lines))
     if failed:
         r2 = run("resolve_spell_failure", failed=True)
@@ -118,10 +119,12 @@ def pick(win, a, choices):
     tr = win.tr
     named = [(key, words if a.choose != "list" else tr("damage_type." + key) + (": " + words if words else ""))
              for key, words in choices]
+    shown = tuple((key, tr("actives.same_name", name=words, n=[w for _k, w in named[:i + 1]].count(words))
+                   if [w for _k, w in named].count(words) > 1 else words) for i, (key, words) in enumerate(named))      # package 90
     if len(named) == 1:
         got = named[0][0]
     else:
-        got = win.ask_choice("\n\n".join(x for x in (a.name, a.text) if x), tuple(named))
+        got = win.ask_choice("\n\n".join(x for x in (a.name, a.text) if x), shown)
     word = next((w for k, w in named if k == got), None)
     return None if word is None else (got, word if a.choose != "list" else tr("damage_type." + got))
 
