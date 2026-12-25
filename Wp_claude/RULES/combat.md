@@ -261,6 +261,8 @@ same tick. A free attack by a maneuver is not built.
   block"); it is grey with the reason in words.
 - Seen under its weapon in the attack list (folding "Special: N"), in the outer circle of the wheels, on the quick panel;
   a record with the roll "CMB" or "no roll" stands with the maneuvers.
+- "No roll" [package 91]: it throws its own dice or nothing, never the damage of the weapon (shipped: 20, own dice 4). The tick "heals"
+  (`Special.heals`): the text says healing and no bonus or penalty of the damage goes with it.
 
 ## Standard attacks and maneuvers [OWNER 2026-12-23, package 83 E]
 - Shipped as data, not copied onto the sheet, nothing to buy or delete; every rule set.

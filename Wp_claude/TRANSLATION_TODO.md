@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4914)
+## Лишние ключи (нигде не нужны) (4915)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -3833,6 +3833,7 @@
 - `special.form.give_balance_max`
 - `special.form.give_pool`
 - `special.form.group`
+- `special.form.heals`
 - `special.form.icon`
 - `special.form.icon_none`
 - `special.form.icon_own`

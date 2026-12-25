@@ -210,6 +210,9 @@ def view(ch, m, record, extra):
     if sp.damage_mode == WEAPON:
         return a
     number = formula(ch, m, sp.extra_dice)
+    if sp.heals:                               # package 91: "heal 1d4": no bonus of the damage goes with it
+        dice, flat = (sp.extra_dice.strip(), 0) if number is None else ("", number)
+        return replace(a, damage=flat, damage_lines=(av.Line("special", flat),) if flat else (), dice=(dice, dice), extra_dice=(), parts=(), types=())
     dice, flat = (sp.extra_dice.strip(), 0) if number is None else ("", number)
     if sp.damage_mode == PLUS:
         if dice or flat:

@@ -5,6 +5,7 @@ PA = ["model/test_p91_ac.py"]
 PR = ["model/test_p91_rest.py"]
 PW = ["model/test_p91_words.py"]
 PT = ["model/test_p91_texts.py"]
+PQ = ["model/test_p91_tech.py"]
 PH = ["ui/test_p91_small.py"]
 
 ENTRIES = [
@@ -64,4 +65,10 @@ ENTRIES = [
          suites=PT, rule="the words of the makers leave an old file"),
     dict(id="p91-head-rows", file="wp/ui/header_block.py", old='self.stack(self.xp is not None and self._row_least(False) > width)', new='self.stack(False)',
          suites=PH, rule="the head gets two rows in a small window"),
+    dict(id="p91-tech-heal", file="wp/model/special.py", old='    if sp.heals:  ', new='    if False:  ',
+         suites=PQ, rule="a technique that heals has no bonus of the damage"),
+    dict(id="p91-tech-word", file="wp/app/roll_text.py", old='if row.get("heals") else tr("roll.damage")', new='if False else tr("roll.damage")',
+         suites=PQ, rule="its text says healing"),
+    dict(id="p91-form-tick", file="wp/ui/creature_form.py", old='was = dict({"loses_dex": True}, **self.old)', new='was = dict(self.old)',
+         suites=PB, rule="the tick taken off in the form of a creature is saved"),
 ]

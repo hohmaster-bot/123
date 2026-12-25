@@ -6,14 +6,19 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 90: the crash test and four heroes played from zero with the mouse, repairs only (data files are read once; the whole catalog of the spells tab is drawn only when it changed; closed windows
+Last package: 91: the damage and the healing of the spells (`wp/app/spell_throws.py` = the one place that knows the throws of a spell;
+data made by `tools/make_spell_damage.py`, every sentence in `tests/data/spell_damage.json`); the long rest fills every RESOURCE; the AC of a
+creature (`wp/model/creature_ac.py`, `loses_dex`); no words of the makers in a shown text (`wp/catalog/maker_words.py`); ticks of a cast
+(`at_cast`, `wp/commands/cast_more.py`); the head in two rows; a technique with "no roll" throws only its own dice. A shipped class / race
+ability changed = `tools/make_entry_changes.py`. Report `Wp_claude/tests/PACKAGE91_REPORT.md`; open Q629-Q634.
+Before it 90: the crash test and four heroes played from zero with the mouse, repairs only (data files are read once; the whole catalog of the spells tab is drawn only when it changed; closed windows
 are deleted; `tests/live/p90_*`, `fast_series.py`, `creation_sweep.py`; an entry that pays = `actives.spend`, never a free trigger beside it;
-two of one name in a list to choose from = `quick_more.numbered`). Report `Wp_claude/tests/PACKAGE90_REPORT.md`; open Q626-Q628.
+two of one name in a list to choose from = `quick_more.numbered`). Report `Wp_claude/tests/PACKAGE90_REPORT.md`; closed.
 Before it 89B: the class Mekhanik (Godbound): options by points (`wp/app/options_view.py`, `wp/ui/options_dialog.py`,
 `wp/app/data/option_groups.json`), a mode shared with a creature, things in its hands (`wp/model/creature_gear.py`), cards that keep themselves /
 pay / name their most; the factory of the professionalism; entries `wp/catalog/data/class_abilities/mekhanik.json`. A message
 line goes with the next change of the hero (`cp.outdated`). RULES/classes.md "Mekhanik", RULES/summons.md. Report
-`Wp_claude/tests/PACKAGE89B_REPORT.md`; open Q616-Q620, Q622-Q625.
+`Wp_claude/tests/PACKAGE89B_REPORT.md`; open Q617-Q620, Q622-Q624.
 Before it 89A: creatures are played (portraits `wp/ui/creature_strip.py`, card `creature_card.py`, presses `creature_play.py`,
 short things `creature_ref.py`, cells `wp/app/creature_cells.py`; a card that follows its ability `wp/model/creature_live.py`; commands
 `wp/commands/creature_cmds.py`; RULES/summons.md "Playing a creature"). Report `Wp_claude/tests/PACKAGE89A_REPORT.md`; open Q611-Q615.

@@ -175,6 +175,8 @@ class SpecialFields:
         self.per_hit, self.per_damage = _spin(sp.get("per_use_hit", 0)), _spin(sp.get("per_use_damage", 0))
         self.max_damage = QCheckBox(tr("special.form.max_damage"))
         self.max_damage.setChecked(bool(sp.get("max_damage")))
+        self.heals = QCheckBox(tr("special.form.heals"))
+        self.heals.setChecked(bool(sp.get("heals")))
         self.if_text = QLineEdit(str(sp.get("if_text", "")))
         self.if_text.setPlaceholderText(tr("special.form.if_hint"))
         self.if_hit, self.if_damage = _spin(sp.get("if_to_hit", 0), -MANY), _spin(sp.get("if_damage", 0), -MANY)
@@ -206,6 +208,7 @@ class SpecialFields:
         add("", self.targets)
         add(tr("special.form.per_use"), _row(self.per_hit, self.per_damage))
         add("", self.max_damage)
+        add("", self.heals)
         add(tr("special.form.if"), _row(self.if_text, self.if_hit, self.if_damage))
         add("", self.moves)
         add(tr("special.form.extra"), _row(self.extra_strikes, self.extra_to_hit))
@@ -244,7 +247,7 @@ class SpecialFields:
                                          self.if_hit, self.if_damage, self.pair_less)]
         out += [w.toggled for w in (self.balance_all, self.pool_all, self.add_str, self.per_natural, self.no_iterative,
                                     self.no_advance, self.stance_free, self.at_start, self.status_round, self.moves,
-                                    self.first_free, self.targets, self.max_damage, self.status_moves, self.pair,
+                                    self.first_free, self.targets, self.max_damage, self.heals, self.status_moves, self.pair,
                                     self.pair_free, self.pair_full)]
         out += [w.textChanged for w in (self.dice, self.dc, self.text, self.text_hit, self.status_name, self.if_text)]
         return out + list(a.toggled for a in self.kind_actions.values())
@@ -328,7 +331,7 @@ class SpecialFields:
             "save_dc": sf.codes(self.tr, self.dc.text()), "text_hit": self.text_hit.toPlainText().strip(),
             "iterative_step": self.own_step.value(), "first_free": self.first_free.isChecked(),
             "targets": self.targets.isChecked(), "per_use_hit": self.per_hit.value(),
-            "per_use_damage": self.per_damage.value(), "max_damage": self.max_damage.isChecked(),
+            "per_use_damage": self.per_damage.value(), "max_damage": self.max_damage.isChecked(), "heals": self.heals.isChecked(),
             "if_text": self.if_text.text().strip(), "if_to_hit": self.if_hit.value(),
             "if_damage": self.if_damage.value(), "at_start": self.at_start.isChecked(),
             "pair_kinds": self._pair_kinds(), "pair_less": self.pair_less.value(),

@@ -1,7 +1,7 @@
 {
  "kind": "statuses",
  "format": 1,
- "title": "Statuses: conditions (Pathfinder 1e, OGL; package 56 seed)",
+ "title": "Statuses: conditions (Pathfinder 1e)",
  "counter": 0,
  "retired": [],
  "meta": {
@@ -12,7 +12,7 @@
   "id": "classic",
   "name": "Pathfinder 1e",
   "name_i18n": {
-   "en": "Pathfinder 1e (OGL)"
+   "en": "Pathfinder 1e"
   }
  },
  "entries": [

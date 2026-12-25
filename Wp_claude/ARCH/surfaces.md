@@ -178,6 +178,8 @@ Package 75: the look (theme, sizes, `classic` and `lite`) is a design profile an
 - Order of giving way: the blocks stand 16 px apart from 1920 while it fits (step "air"), 8 px below; then smaller gaps; then
   the secondary things fold (attacks, filters; favourites, reminders, «Учёт»); then the next narrower scheme when the WIDTH
   does not fit; only then the window scrolls. Texts, buttons and flasks never shrink.
+- Package 91: below 920 (1024 at 125 % and 150 %, 1366 at 150 %) two columns: resources, КД / Параметры, statuses, favourites,
+  reminders | tabs, actions, quick panel. The header stands in two rows when one has no room (`header_block.Header.stack`).
 - Schemes: 1024: resources | КД or Параметры (switch), statuses, favourites, reminders, actions | tabs, quick access;
   1366: resources | КД + Параметры, statuses, quick access, favourites + reminders | tabs, actions; from 1920 the actions
   stand in the middle column and the tabs take the whole right column. Package 74: the quick panel is the LAST block of the

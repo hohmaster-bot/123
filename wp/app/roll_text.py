@@ -239,7 +239,8 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
         damage = row["damage_mode"] != "none"
         if row["roll"] == "none":
             if damage:
-                out.append(_roll(damage_formula(tr, entry, mods=mods), weapon, tr("roll.damage")))
+                word = tr("spell_what.heal").lower() if row.get("heals") else tr("roll.damage")       # package 91
+                out.append(_roll(damage_formula(tr, entry, mods=PLAIN if row.get("heals") else mods), weapon, word))
             continue
         n = row["strikes"][i] * max(1, row.get("targets", 0))         # package 87A: so many targets, one press
         for k in range(n):

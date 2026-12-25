@@ -173,7 +173,7 @@ def _small():
 
 S.case("u-small", "UI_WISHES 12, package 70: a large window: the wide scheme with the wide gaps; 640 x 480: the narrow scheme with "
        "everything folded, and the window scrolls; the saved layout is never rewritten",
-       (("wide", "air", True), ("narrow", "last", False), True, True))(_small)
+       (("wide", "air", True), ("small", "last", False), True, True))(_small)      # package 91: below 920 two columns
 
 
 if __name__ == "__main__":

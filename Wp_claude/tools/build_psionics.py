@@ -116,7 +116,7 @@ def build(pages):
 
 
 def write(entries):
-    data = {"kind": "spells", "format": 1, "title": "Psionic powers (SRD 3.5, OGL)", "counter": 0, "retired": [],
+    data = {"kind": "spells", "format": 1, "title": "Psionic powers (SRD 3.5)", "counter": 0, "retired": [],
             "meta": {"source_url": BASE, "pages": list(PAGES),
                      "licence": "Open Game License 1.0a (System Reference Document v3.5, Open Game Content)"},
             "source": {"id": "psionics", "name": "Psionics (SRD 3.5)", "name_i18n": {"en": "Psionics (SRD 3.5)"}},

@@ -10,10 +10,14 @@ from wp.commands.base import REGISTRY, CommandError
 from wp.core import effects as ef
 from wp.core import magic as mg
 from wp.model import actives as ac
+from wp.rules_data import rules as rd
 
-ONE = 1                                # letting the kept spell out takes one action (the text of the ability)
 CHEAPER = ("mana", "balance", "overload")
 KEPT = "spell:"                        # Status.source_ref of the status that keeps a spell: "spell:<spid>"
+
+
+def let_out_actions(ch):
+    return rd.const("magic.let_out_actions", ch)
 
 
 def _ticks(ch, ticks):

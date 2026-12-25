@@ -591,6 +591,8 @@ same tick. A free attack by a maneuver is not built.
   block"); it is grey with the reason in words.
 - Seen under its weapon in the attack list (folding "Special: N"), in the outer circle of the wheels, on the quick panel;
   a record with the roll "CMB" or "no roll" stands with the maneuvers.
+- "No roll" [package 91]: it throws its own dice or nothing, never the damage of the weapon (shipped: 20, own dice 4). The tick "heals"
+  (`Special.heals`): the text says healing and no bonus or penalty of the damage goes with it.
 
 #### Standard attacks and maneuvers [OWNER 2026-12-23, package 83 E]
 - Shipped as data, not copied onto the sheet, nothing to buy or delete; every rule set.
@@ -1264,6 +1266,11 @@ Terms: BP (БП) = pain threshold, a resource shown "cur of max" (e.g. 4/4). Bal
   all spirit, all stats (stat damage; NOT permanent stat damage).
   HP is restored to max, so temp pain from negative HP is gone too.
 - Long rest also resets overload to 0 and sets balance to its max [OWNER confirmed].
+- [OWNER 2026-12-25 20:18, package 91] ALL resources come back: the pools of classes and races too (the fuel of the Mekhanik,
+  the static of the Azana), and the creatures of the hero (summons.md "Playing a creature"). What stays: a COUNTER that is
+  collected from 0 (passion, echo, rhythm, spark, tokens, waves, harvest, charges of a barrier) and what a text ties to a
+  combat, a month, a session, a cycle or fills by a press of its own. The whole list with reasons:
+  tests/model/test_p91_rest.py STAYS; a new entry that is not in it fails the test.
 - Does NOT restore only injuries and curses. Temp HP is not touched (a possible checkbox "clear temp HP" later).
 - Items with charges get checkbox "restore charges on long rest"; consumables are not restored.
 - Long rest NEVER clears trauma points (OT), comfort, or injury charges: those are reset by hand only [OWNER confirmed].
@@ -1738,7 +1745,8 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
 #### Механик (mekhanik.txt) [OWNER 2026-12-25, package 89B]
 - The text word for word: RULES/classes_src/mekhanik.txt; the entries wp/catalog/data/class_abilities/mekhanik.json (111).
 - FUEL: a pool, 3, 5, 7, 10, 13, 16 ... by level (all 20 levels); everything he makes pays from it. 1 BP = a third of the
-  maximum rounded up, out of combat. The long rest does not fill it (Q616). At 0 a press is refused with the reason.
+  maximum rounded up, out of combat. The long rest fills it [OWNER 2026-12-25 20:18,
+  package 91, Q616 closed]. At 0 a press is refused with the reason.
 - EXOSKELETON: a mode = a status with the effects of the upgrades; off = nothing counts. Start: 1 fuel, 3 actions, no worn
   armor. After every 5 rounds (10 with the economical suit) 1 fuel more by itself, or it goes off; a reminder one round before.
 - Difficulty of everything he makes: 10 + level / 2 + Int.
@@ -1756,6 +1764,24 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
   adding is free. An invention is for good: only the editor mode takes it back.
 - The first talent of a branch brings its base ability; the last one taken away takes it along.
 - Tests: model/test_p89b_mekhanik, ui/test_p89b_ui.
+
+#### What was only words [OWNER 2026-12-25, package 91]
+"Read each text word by word and build what a program can count." Tests: tests/model/test_p91_words.py.
+- Ticks of a cast (`at_cast`, `wp/commands/cast_more.py`): "Цепочка заклинаний" = 1 mana and 1 balance off every spell of
+  the chain, never below 1 (Q631); "Слезы сакромансии" = HP 2 x circle instead of the mana and balance 2 x circle on top of the
+  price; "Резервное заклинание" = paid now, kept in a status, let out by its button: 1 action, no price, once.
+- Said at every cast with its circle, no button (`always`): "Фронт цераномансии", "Броня геомансии" for an ally.
+- "Броня геомансии" on himself: the typed circle is added to a natural armor (a resource of the status); it goes with the status.
+- "Слезы": the reaction gives half of the present HP away (rounded down).
+- "Связь музы": 3 mana = 1 spirit for the muse; another muse = 1 OV. "Амбиции аватара": a seed sprouts free, no seed = 1 comfort; the
+  end of a mission reminds of it. "Длань призывающего": the rounds of his creatures stand while the field mark is there.
+  "Поле аналитики": a reminder with the mark. "Научное колдовство": mute / 20 = rounds of overload, rounded down (Q632).
+- "Модуль обороны" (Q625): a shield of the bag in the more arms covers the side he chooses (left 4 7, right 6 9, behind 7 8 9),
+  it does not stack with another shield; free arms parry with his usual parry (no other number).
+- Races: "Бездонное брюхо" 10 x / 30 x item level; "Очищение крови" 4 HP = 1 round off a chosen negative status; "Гибкость морского
+  хищника" the typed actions come back; "Жизнь среди ужасов" 2 actions once per combat; "Сохранение состояния" a warning when a
+  characteristic is lowered above 0 HP and BP; "Авангард" a word at the speed.
+- "Восточный колдун: магия крови" stays words: its rules are in another document (Q633).
 
 ## File: resources.md
 
@@ -2478,6 +2504,8 @@ Mechanism: ARCH/mechanisms.md#item-activation-tabs.
 - Command use_consumable(item_id, n=1): quantity -n, refused below 0 (and for a non-consumable). At quantity 0 the item
   stays in the list, greyed (derived flag spent) and weighs 0; only remove_item deletes it. Items are never removed
   automatically, except with the checkbox «Удалять, когда закончится» [OWNER, packages 69, 70] (items_tabs.md "«Количество»").
+- Optional field throws (package 91): the dice the use throws at somebody ("1d6 cold", "healing 2d6", for the undead), the
+  same rows as the damage of a spell. "Use" copies that throw with the press; HP given by dice (on_use, "1d8+2") too.
 - Optional field on_use_status (a status id in the container): using the consumable activates that status; if the
   status cannot be activated (already active, no charge...) the whole use is refused (assumption Q87).
   Package 87B: a status that is not on the sheet does not refuse the use, the program only warns.
@@ -3196,8 +3224,21 @@ metamagic surcharge stays in mana (assumption, open question). Not enough = refu
   no rolls; Empower shows "x150%", Maximize "максимум N".
 - Examples: Fireball 1d6 per level, max 10d6 (level 5 = 5d6, level 12 = 10d6); "+1d6 каждые 2 уровня" = 1 die per 2
   levels; Magic Missile "1d4+1 за ракету, +1 ракета за 2 уровня после 1-го, макс 5" fits the formulas: dice and flat
-  min(1 + (level - 1) / 2, 5) (level 9 = 5d4+5). Shipped with damage data: Fireball, Lightning Bolt, Cone of Cold,
-  Burning Hands, Shocking Grasp, Magic Missile; the other classic spells keep the damage in the text (Edit).
+  min(1 + (level - 1) / 2, 5) (level 9 = 5d4+5).
+- [OWNER 2026-12-25 20:18, package 91] "If there is no button of the damage, it should be added." Every shipped spell and
+  power whose text names dice has them as data (655 entries) or a written reason why not (240: a duration, a number of
+  targets, a check, an example, a weapon ...). The numbers come only from the description. Three more fields of a part:
+  what it is (damage, healing, temporary HP, nonlethal damage, bleeding, damage of a characteristic, negative levels ...),
+  the case (the living, the undead, every round, after a successful save ...; "with the one before" = one throw with the
+  part above it), how many throws one cast makes (rays: each has its own roll to hit and its own tick).
+- The throws of a spell: the parts of one thing for one case are one throw. The first throw is the ordinary one: its button
+  "Damage 5d6" / "Healing 1d8+5" stands in the row of the list, the others under "v" beside it. The wheel: up to three parts
+  behind the sector. The small menu of a quick cell: all of them. After the cast it is "the last spell" (its button, the
+  other cases, the ticks of the rays) when the throw follows the cast itself; "every round" and the like are thrown by
+  their own button and do not push out the last attack. A throw never costs mana or actions.
+- Pain and morale act only on a damage roll (damage, nonlethal damage), not on healing or the rest. [ARCHITECT, Q629]
+- "1d6 per two levels" at level 1 is 0 dice, as the text says. [Q630] A power counts the dice of its base price; what more
+  points give stays in the text.
 
 ## File: skills_list.md
 
@@ -3941,13 +3982,25 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 - A status stands on the creature, never on the owner by it. A change of a score by a status counts only when the card
   names its scores (Q613).
 - Damage to a creature goes through its damage reduction; its HP may go below 0; the owner does not become unstable.
-- A long rest does not heal a creature by itself: "heal" on the card (Q612).
+- A long rest is the creature's too [OWNER 2026-12-25 20:18, package 91, Q612 closed]: HP, balance and charges full, statuses
+  of rounds and "until a rest" end, its actions are back; a companion below 0 HP is healed like the hero. A destroyed
+  creature: one that keeps itself is whole again and off, a simple one stays destroyed. "By hand" charges stay.
 - A card of an ability follows the ability (a formula with the owner's level); a field changed by hand stays by hand, and
   the card shows which. A companion of an ability is ONE: called again, the same card is back.
 - A reference card (a short-lived thing: many equal pieces) has a number of pieces and no place in the strip.
 - A card whose number of HP nobody named (the familiar) shows a dash and is no wounded one (Q614).
 - A creature as a gift of the GM: only in the creation of a character (owner, correction of 2026-12-25).
 - Tests: Wp_claude/tests/model/test_p89a_play.py, Wp_claude/tests/ui/test_p89a_ui.py.
+
+#### The AC of a creature [OWNER 2026-12-25 20:18, 20:21, package 91, Q626 closed]
+- The card: AC, touch, flat-footed and the tick "Loses Dexterity" (on by default; an old card has it on).
+- On: from behind (the cells ac_zones.dex_loss_cells, as with a hero), flanked, frightened and the like = the flat-footed
+  number. Not written = AC - the Dex modifier of the card (if positive) - every dodge; the Dex not known = the plain AC
+  and the hint "write its flat-footed AC". A low Dexterity is not given back.
+- Off ("elementals do not lose Dexterity at all"): the full AC on every side and in every state.
+- A side written by hand wins. Parry only when somebody writes it (a side by hand or a row of "other defences").
+- The hover of a side = the ladder of the enemy's rolls (defense_layers.md); the AC line has the ladders of flat-footed and touch.
+- Examples: AC 15, Dex 16: behind 12; written 13: 13; tick off: 15. Alpha of level 1: 16, behind 14. Tests: model/test_p91_ac.py.
 
 #### A creature with things and a shared mode (package 89B)
 - SHARED MODE: a creature of an ability may name a mode of its owner (shares = the tag of the mode's status). While the
@@ -4193,6 +4246,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | actions.attack | 1 | actions | an attack of the round: the actions a press spends (package 83 B) |
 | actions.standard | 2 | actions | a standard action (shift 1, move 1, full-round 3) |
 | magic.metamagic_mana_per_circle | 2 | mana | metamagic: each +1 circle raises the spell mana cost by this (RULES/spells.md Metamagic, package 54) |
+| magic.let_out_actions | 1 | actions | letting a spell out that was paid and kept before (the text of the ability of the Volshebnik, package 91) |
 | magic.slot_overload_mult | 2 |  | slot casters and cantrips: overload = this * actions |
 | pain.death_cap | 8 | pain | pain count that kills |
 | rest.short_rest_costs | {"heal": 1, "charges": 2, "spirit": 2, "stat": 1, "pain": 1, "mana": 1, "divine": 1} | BP | short rest option prices |
@@ -4365,6 +4419,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | comfort_rate_bonus | training per comfort point in exchange_comfort |
 | const: | any numeric rule constant (const:<id> of wp/rules_data/constants.json): the value is added, or replaces it with the note 'replace' (package 37, owner decision 1) |
 | craft_trained | added to every advanced or specialised craft (package 89B) |
+| creature_rounds | above 0: the rounds of the creatures you called do not run out (package 91); write 1 |
 | crit_mult | crit multiplier (weapon id = that weapon only) |
 | damage_part: | one more part of the damage of every weapon attack (package 73): Effect.dice + the value, of this damage type; shown only |
 | damage_per_pain | damage bonus per pain point (race rule) |
@@ -4417,6 +4472,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | spell_resistance | spell resistance (shown only, not a damage step) |
 | spirit_max | max spirit |
 | stat: | ability score (stat:str ... stat:cha): typed bonuses stack by the normal rules; the modifier and everything built on it follow |
+| stat_guard | above 0: while HP and BP are above 0 only injuries lower a characteristic: a warning at the damage (package 91); write 1 |
 | switch: | a choice rule switch (switch:at_negative_hp): the effect note is the value (package 36, switches.json) |
 | temp_hp | own temp HP of the character (manual source rows, own feats / items; package 35, owner Q229): added on read, spent by damage after the 'by button' pool and before buff temp HP (counted in temp_hp_spent), cleared by the short rest; temp HP from an external effect is a status (temp_hp_left) |
 | touch_shield | 1 = the shield bonus counts for the touch AC too (package 87A2) |

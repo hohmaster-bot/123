@@ -107,7 +107,7 @@ def notes(ch, ticks, circle=0):
     from wp.model import stance_view as stv
     found = [ac.find(ch, fid, aid)[1] for fid, aid in ticks or ()]
     found += [a for f in ch.feats for a in f.actives if a.at_cast.get("always") and stv.reached(ch, f)] if circle else []
-    return tuple(str(a.at_cast["note"]).replace("{circle}", str(circle)).replace("{circle2}", str(2 * int(circle)))
+    return tuple(str(a.at_cast["note"]).replace("{circle}", str(circle)).replace("{circle2}", str(int(circle) + int(circle)))
                  for a in found if a is not None and a.at_cast.get("note"))
 
 

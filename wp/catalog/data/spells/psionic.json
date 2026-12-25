@@ -1,7 +1,7 @@
 {
  "kind": "spells",
  "format": 1,
- "title": "Psionic powers (SRD 3.5, OGL)",
+ "title": "Psionic powers (SRD 3.5)",
  "counter": 0,
  "retired": [],
  "meta": {
@@ -18,7 +18,7 @@
   "id": "psionics",
   "name": "Psionics (SRD 3.5)",
   "name_i18n": {
-   "en": "Psionics (SRD 3.5, OGL)"
+   "en": "Psionics (SRD 3.5)"
   }
  },
  "entries": [

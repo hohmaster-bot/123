@@ -209,7 +209,7 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
         summary += ", on self: %s" % info["on_self"]
     if warnings:
         info["warnings"] = warnings
-    new, info = pay_press(new, cast_more.ONE if stored else press.of(sp, cast_actions) if actions is None else int(actions), info)   # package 83 B
+    new, info = pay_press(new, cast_more.let_out_actions(new) if stored else press.of(sp, cast_actions) if actions is None else int(actions), info)   # package 83 B
     new = press_cmds.cast_ticks(new, ticks, circle, info)      # package 87A2: "for this spell" of the abilities
     new = cast_more.after(new, ticks, circle, sp, info, stored)
     if sp is not None:                         # package 87B: a spell with a roll to hit is an attack of the row

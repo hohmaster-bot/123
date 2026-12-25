@@ -74,6 +74,7 @@ class Special:
     pair_less: int = 0                 # the penalties of two weapons are N less, never above 0
     pair_free: bool = False            # no penalty at all
     pair_full_str: bool = False        # the second weapon with the whole Str
+    heals: bool = False                # package 91: its own dice are a healing: nothing of the damage is added to them
 
     def __post_init__(self):
         freeze_fields(self, ("give_status",))

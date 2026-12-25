@@ -1782,7 +1782,8 @@
        ],
        "pair_less": 1,
        "pair_free": true,
-       "pair_full_str": true
+       "pair_full_str": true,
+       "heals": true
       },
       "until_level": 1,
       "moves": true,
@@ -2423,7 +2424,8 @@
      ],
      "pair_less": 1,
      "pair_free": true,
-     "pair_full_str": true
+     "pair_full_str": true,
+     "heals": true
     },
     "until_level": 1,
     "moves": true,

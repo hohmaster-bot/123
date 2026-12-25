@@ -104,6 +104,7 @@
   {"id": "actions.attack", "value": 1, "type": "int", "group": "magic", "unit": "actions", "description": "an attack of the round: the actions a press spends (package 83 B)", "label": "rules.actions.attack", "min": 0, "max": 1000000},
   {"id": "actions.standard", "value": 2, "type": "int", "group": "magic", "unit": "actions", "description": "a standard action (shift 1, move 1, full-round 3)", "label": "rules.actions.standard", "min": 0, "max": 1000000},
   {"id": "magic.metamagic_mana_per_circle", "value": 2, "type": "int", "group": "magic", "unit": "mana", "description": "metamagic: each +1 circle raises the spell mana cost by this (RULES/spells.md Metamagic, package 54)", "label": "rules.magic.metamagic_mana_per_circle", "min": 0, "max": 1000000},
+  {"id": "magic.let_out_actions", "value": 1, "type": "int", "group": "magic", "unit": "actions", "description": "letting a spell out that was paid and kept before (the text of the ability of the Volshebnik, package 91)", "label": "rules.magic.let_out_actions", "min": 0, "max": 1000000},
   {"id": "magic.slot_overload_mult", "value": 2, "type": "int", "group": "magic", "unit": "", "description": "slot casters and cantrips: overload = this * actions", "label": "rules.magic.slot_overload_mult", "min": 0, "max": 1000000},
   {"id": "pain.death_cap", "value": 8, "type": "int", "group": "pain", "unit": "pain", "description": "pain count that kills", "label": "rules.pain.death_cap", "min": 0, "max": 1000000},
   {"id": "rest.short_rest_costs", "value": {"heal": 1, "charges": 2, "spirit": 2, "stat": 1, "pain": 1, "mana": 1, "divine": 1}, "type": "map", "group": "rest", "unit": "BP", "description": "short rest option prices", "label": "rules.rest.short_rest_costs", "min": 0, "max": 1000000, "keys": ["charges", "divine", "heal", "mana", "pain", "spirit", "stat"], "value_type": "int"},
@@ -198,6 +199,9 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+   "wp/app/spell_throws.py": {
+      "MOST": "so many parts of a sector of a wheel can be read (UI, not a rule; package 91)"
+    },
     "wp/app/creature_view.py": {"NEW": "package 89A, the windows of a creature: the starting texts of a new card in the form, the player types his own"},
     "wp/ui/creature_card.py": {"SIDE": "package 89A, the windows of a creature: columns of the AC grid (UI)"},
     "wp/ui/creature_form.py": {"NOTE_LINES": "package 89A, the windows of a creature: height of a text field (UI)", "START": "package 89A, the windows of a creature: the first values of a new line, the player changes them"},

@@ -156,3 +156,7 @@ Owner (package 87A2, 2026-12-25, chat: "должен был д3 кубик, ег
 Owner (package 87A2, 2026-12-25, chat: "просто обнови, чтобы у новых героев было правильно"): Q602 closed: a new hero has the card of the fist however it is made (the demo too: wp/ui/demo.py); the old sheets stay without the -4.
 - Q592 closed (package 87B): the save of the secrets of the Otstupnik = 10 + Int modifier + half the level (down), a formula of the entry.
 - Q593 closed (package 87B): their actions: 1 = a touch from afar, 2 = magic without an attack, 0 = a buff, none of their own = what changes a cast or an attack.
+- Q612, Q616 closed (package 91, owner 25 Dec 20:18): a long rest gives back every resource, the fuel of the Mekhanik and the HP, balance and charges of his creatures too (rest.md, summons.md).
+- Q626 closed (package 91, owner 25 Dec 20:18, 20:21): a creature has a flat-footed AC from behind; the tick "loses Dexterity" on its card (summons.md "The AC of a creature").
+- Q627 closed (package 91): the dice of 655 spells stand in the catalog, 240 have a reason why not (spells.md, tests/data/spell_damage.json).
+- Q628 closed (package 91): no word of the makers in a text the player reads (wp/catalog/maker_words.py). Q625 closed (architect): classes.md "What was only words".

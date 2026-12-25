@@ -169,6 +169,7 @@
      "actions": 2,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "give_balance": 5,
       "give_status": {
        "name": "Цельность атаки и защиты",
@@ -200,6 +201,7 @@
      "cost_balance": 5,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "give_pool": "iskra",
       "give_amount": 1
      }
@@ -273,6 +275,7 @@
      "cost_balance": 10,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "only_kinds": [
        "me_knuckles"
       ],
@@ -302,6 +305,7 @@
      "cost_balance": 3,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "only_kinds": [
        "dagger"
       ]
@@ -316,6 +320,7 @@
      "cost_balance": 10,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "only_kinds": [
        "liquid_flame"
       ],
@@ -353,6 +358,9 @@
      "cost_spirit": 4,
      "special": {
       "roll": "none",
+      "damage_mode": "own",
+      "extra_dice": "1d6",
+      "damage_type": "fire",
       "only_kinds": [
        "liquid_flame"
       ]
@@ -510,6 +518,9 @@
      "until_level": 6,
      "special": {
       "roll": "none",
+      "damage_mode": "own",
+      "extra_dice": "1d4",
+      "heals": true,
       "only_kinds": [
        "verdante_wand"
       ]
@@ -524,6 +535,7 @@
      "cost_balance": 4,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "only_kinds": [
        "string_instrument"
       ],
@@ -540,6 +552,7 @@
      "cost_balance": 4,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "only_kinds": [
        "wind_instrument"
       ],
@@ -555,6 +568,9 @@
      "actions": 2,
      "special": {
       "roll": "none",
+      "damage_mode": "own",
+      "extra_dice": "1d4",
+      "heals": true,
       "only_kinds": [
        "verdante_wand"
       ],
@@ -570,6 +586,7 @@
      "actions": 2,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "only_kinds": [
        "string_instrument"
       ],
@@ -586,6 +603,7 @@
      "cost_balance": 6,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "only_kinds": [
        "wind_instrument"
       ]
@@ -598,7 +616,8 @@
      "description": "Существо с наибольшей инициативой теряет 10 инициативы и 2 действия. Если это враг, он получает d4 чистого урона; если союзник, вы получаете 2 ритма.",
      "actions": 2,
      "special": {
-      "roll": "none"
+      "roll": "none",
+      "damage_mode": "none"
      }
     },
     {
@@ -623,6 +642,7 @@
      "cost_balance": 8,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "only_kinds": [
        "string_instrument"
       ]
@@ -635,7 +655,8 @@
      "description": "Случайное существо в 30 футах теряет 2 действия и 4 инициативы. Случайное существо в 30 футах получает 2 действия и 4 инициативы. Целью можете быть вы.",
      "actions": 2,
      "special": {
-      "roll": "none"
+      "roll": "none",
+      "damage_mode": "none"
      }
     },
     {
@@ -647,6 +668,9 @@
      "cost_spirit": 8,
      "special": {
       "roll": "none",
+      "damage_mode": "own",
+      "extra_dice": "2d6",
+      "damage_type": "pure",
       "give_pool": "rhythm",
       "give_amount": 5
      }
@@ -660,6 +684,7 @@
      "cost_reactions": 1,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "cost_pool": "rhythm",
       "pool_all": true
      }
@@ -755,6 +780,7 @@
      "cost_spirit": 4,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "at_start": true,
       "give_status": {
        "name": "Красная метка",
@@ -802,6 +828,7 @@
      "cost_balance": 5,
      "special": {
       "roll": "none",
+      "damage_mode": "none",
       "only_kinds": [
        "longbow",
        "composite_longbow"
@@ -922,7 +949,8 @@
      "actions": 3,
      "special": {
       "balance_all": true,
-      "roll": "none"
+      "roll": "none",
+      "damage_mode": "none"
      }
     },
     {
