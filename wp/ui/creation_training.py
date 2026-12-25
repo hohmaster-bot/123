@@ -6,10 +6,11 @@ from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QMenu, QVBoxLayout, QWid
 
 from wp.app import creation_rows as rows
 from wp.app import creation_view as cv
+from wp.app import creation_gifts as gifts
 from wp.i18n import i18n
 from wp.ui import components as cp
-from wp.ui import creation_gm as gm
 from wp.ui import creation_widgets as cw
+from wp.ui import creation_gift as gb
 from wp.ui.creation_add import AddView
 from wp.ui.creation_bar import PurseBar
 
@@ -60,6 +61,7 @@ class TrainingPage(cw.Page):
             inner.addWidget(AddView(self.win, self.adding, self.close_add))
         else:
             inner.addLayout(self.tiles(columns))
+        inner.addWidget(gb.listing(self))
         inner.addStretch(1)
         row.addWidget(middle, 1)
         if wide:
@@ -73,13 +75,12 @@ class TrainingPage(cw.Page):
         lay.addStretch(1)
 
     def build_top(self, lay):
-        gm.switch(self, lay)
         lay.addWidget(self.purse())
 
     def purse(self):
         tr, ch = self.tr, self.session.character
         box, lay = cw.frame()
-        total = self.win.draft["training"]
+        total = self.win.draft["training"] + gifts.points(self.session, gifts.TRAINING)
         left = ch.training
         line = tr("creation.purse_left", left=left, total=total)
         big = cw.label(line, "big")
@@ -87,7 +88,8 @@ class TrainingPage(cw.Page):
             line = tr("creation.purse_over", n=-left)
             big = cw.label(line, "big")
             cp.state(big, cp.ERROR)
-        lay.addWidget(big)
+        big.setWordWrap(False)
+        lay.addWidget(cw.flow(big, gb.points_button(tr, self.win, self.session, gifts.TRAINING, self.send)))
         shares = [(tile, tr("creation.tile." + tile), amount) for tile, amount in rows.spent(tr, self.session).items()]
         bar = PurseBar(self.win, shares, total, tr("creation.not_spent", n=max(0, left)),
                        tr("creation.purse_over", n=-left) if left < 0 else "")
@@ -164,19 +166,23 @@ class TrainingPage(cw.Page):
         for text in ("" if row.menu else row.mark, row.state):
             if text:
                 parts.append(cw.label(text, "muted", False))
-        if row.gm:
-            parts.append(gm.mark(tr))
+        sign = gb.mark(tr, self.win, self.session, rows.gifts_of(self.session, row))
+        if sign is not None:
+            parts.append(sign)
         if row.minus is not None:
             b = cw.button("\u2212", lambda: self.session.remove(row.minus), focus=key + "-", tip=tr("creation.minus"))
             parts.append(b)
         if row.plus is not None and not row.buy:
-            text = "+" if row.price is None or self.session.giving else "+ %d" % row.price
+            text = "+" if row.price is None else "+ %d" % row.price
             parts.append(cw.button(text, lambda: self.run(row.plus), focus=key + "+", tip=tr("creation.plus"),
                                    enabled=self.affordable(row.price)))
         elif row.plus is not None:
-            text = tr("creation.gm.give") if self.session.giving else tr("creation.buy") if row.price is None else tr("creation.buy_for", n=row.price)
+            text = tr("creation.buy") if row.price is None else tr("creation.buy_for", n=row.price)
             parts.append(cw.button(text, lambda: self.run(row.plus), focus=key + "+",
                                    enabled=self.affordable(row.price)))
+        if row.given() is not None:
+            command, params = row.given()
+            parts.append(gb.of_purchase(tr, self.win, self.session, command, params, self.send, key + "g"))
         if row.menu:
             parts.append(self.menu(row, key))
         if row.pick is not None:
@@ -186,14 +192,12 @@ class TrainingPage(cw.Page):
             parts.append(cw.button("\u2715", lambda: self.session.remove(row.cross), focus=key + "x",
                                    tip=tr("creation.remove")))
         lay.addWidget(cw.flow(*parts))
-        if row.wid and self.session.giving:
-            lay.addWidget(gm.level_list(self, row.wid, key + "g"))
         if row.detail:
             lay.addWidget(cw.label(row.detail, "muted"))
         return out
 
     def affordable(self, price):
-        return price is None or self.session.giving or price <= self.session.character.training
+        return price is None or price <= self.session.character.training
 
     def menu(self, row, key):
         """The mark of the row is the button of its small menu (a tier: one up or back)."""
@@ -210,10 +214,7 @@ class TrainingPage(cw.Page):
 
     def run(self, what):
         command, params = what
-        r = self.session.dispatch(command, **params)
-        if not r.ok:
-            self.win.message(i18n.text_for(r, self.win.lang()))
-        return r
+        return self.send(command, **params)
 
     def bonus(self, wid):
         from wp.ui.mastery_panel import BonusDialog

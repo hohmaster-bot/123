@@ -5,7 +5,7 @@ refusal are dry runs of the command."""
 from dataclasses import dataclass
 
 from wp.app import creation as cr
-from wp.app import creation_gm as gifts
+from wp.app import creation_gifts
 from wp.app import creation_rows as rows
 from wp.app import creation_view as cv
 from wp.app import mastery_data
@@ -25,19 +25,23 @@ class Offer:
     free: bool = False                 # it is added for nothing, its price is paid later (a skill: by ranks)
     useful: bool = False               # shown first
     ask: str = ""                      # the parameter the player names (a skill family: "sub")
+    given: bool = False                # only the GM gives it: not of this race or class, or without a price
 
 
 def check(session, command, params):
     """(price or None, the refusal or None) of a command on the draft now."""
     ch = session.character
-    if session.giving:
-        return None, gifts.refusal(ch, command, params)
     try:
         dispatch(ch, command, **params)
         refusal = None
     except CommandError as e:
         refusal = e
     return pu.price_of(ch, command, params), refusal
+
+
+def gift_refusal(session, command, params):
+    """Why it cannot be a gift of the GM, or None (package 87B)."""
+    return creation_gifts.refusal(session.character, command, params)
 
 
 def _take(session, kind, eid, key="buy"):
@@ -85,10 +89,10 @@ def _abilities(tr, s):
     for kind, head, owner in (("race_abilities", "race", race), ("class_abilities", "class", cid)):
         for e in cv.listed(s, kind):
             mine = bool(owner) and e.get(head) == owner
-            if e["id"] in have or not (s.giving or mine and e.get("price")):   # the GM gives any of them
+            if e["id"] in have:
                 continue
-            out.append(Offer(str(e.get("name") or e["id"]), rows.short(e.get("text")),
-                             "catalog_buy" if e.get("price") else "catalog_add", _take(s, kind, e["id"]), useful=mine))
+            out.append(Offer(str(e.get("name") or e["id"]), rows.short(e.get("text")), "catalog_buy", _take(s, kind, e["id"]),
+                             useful=mine and bool(e.get("price")), given=not (mine and e.get("price"))))
     for e in cv.listed(s, "packs"):
         if e.get("pack_kind") == "class_prof" and e.get("class") == cid:
             out.append(Offer(str(e.get("name") or e["id"]), tr("creation.short_prof"), "pack_buy",

@@ -111,7 +111,8 @@ def attack_rows(ch):
         row = attack_row(ch, a)
         if row["twf"] and a.available:
             pair = twf.combination(ch, a.record)
-            out += [attack_row(ch, pair.main), dict(attack_row(ch, pair.off), kind="off", twf=None)]
+            said = {"pair": (pair.light_name, pair.main_penalty, pair.off_penalty, pair.full)}      # package 87B: why
+            out += [dict(attack_row(ch, pair.main), **said), dict(attack_row(ch, pair.off), kind="off", twf=None, **said)]
         else:
             out.append(row)
     return tuple(out)
@@ -126,7 +127,9 @@ def maneuver_row(ch, m):
             "reasons": tuple(m.reasons), "cost": tuple(m.cost),
             "weapons": tuple((_name(ch, w.item), int(w.to_hit), int(w.damage), int(w.cmb)) for w in m.weapons),
             "rows": tuple(dict(attack_row(ch, w.view), maxed=spc.of(record).max_damage) for w in m.weapons
-                          if w.view is not None)}    # the copied roll
+                          if w.view is not None),    # the copied roll
+            "seconds": tuple(dict(attack_row(ch, w.second), maxed=spc.of(record).max_damage) if w.second is not None else None
+                             for w in m.weapons if w.view is not None)}      # package 87B: of a paired technique
 
 
 def series(session):

@@ -44,10 +44,11 @@ def row_class(tdef, key="row"):
     from wp.core.resource_types import PoolAction, PoolGrant
     from wp.core.triggers import Trigger
     from wp.core.effects import OneShot
+    from wp.model.character import SpellUpgrade
     from wp.model.class_types import QualificationAbility, SpellDamage, SpellStatus
     return {"trigger": Trigger, "reroll": Reroll, "qualification_ability": QualificationAbility,
             "pool_grant": PoolGrant, "pool_action": PoolAction, "spell_damage": SpellDamage, "spell_status": SpellStatus, "one_shot": OneShot,
-            "natural_attack": NaturalAttack}[name]
+            "natural_attack": NaturalAttack, "spell_upgrade": SpellUpgrade}[name]
 
 
 def _scalar(tdef):
@@ -193,7 +194,9 @@ def parse_table(field, raw_rows):
         name = cells.get("name") or cells.get("text")
         if cls is not None:
             if base is None:                  # package 54: a row record without an id (SpellDamage)
-                base = cls(**({idf: _new_id(name, tdef, taken)} if idf else {}))
+                base = cls(**({idf: _new_id(name, tdef, taken)} if idf else {
+                    f.name: "" for f in dataclasses.fields(cls) if f.default is dataclasses.MISSING
+                    and f.default_factory is dataclasses.MISSING}))
             rec = dataclasses.replace(base, **{k: v for k, v in cells.items() if v is not None})
         else:
             rec, known = dict(base or {}), _defaults(tdef)

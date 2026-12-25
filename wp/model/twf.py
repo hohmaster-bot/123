@@ -1,14 +1,14 @@
 """Two-weapon fighting (RULES/combat.md "Two-weapon fighting", Pathfinder TWF).
 
-Penalties (primary hand / off hand):
+Penalties (the weapon one begins with / the other one; the hands play no part: owner, package 87B):
   normal              -6 / -10
-  off hand light      -4 / -8
+  one of them light   -4 / -8
   TWF feat            -4 / -4
   light + TWF feat    -2 / -2
 An unarmed strike is always light; the other end of a double weapon counts as light.
 Both attacks are ONE combination (one action, one attack tag). Class/race effects
 "twf_reduction" lower the penalty, never below 0 (never a bonus).
-A double weapon: the main end uses one-hand Str, the other end off-hand Str and the
+A double weapon: both ends do the full Str (his combat document, line 142), the other end the
 second damage row.
 """
 from dataclasses import dataclass, replace
@@ -40,8 +40,10 @@ class TwfView:
     off: av.AttackView                 # marked "off"
     main_penalty: int
     off_penalty: int
-    light_off: bool
+    light_off: bool                    # one of the two is light
     feat: bool
+    light_name: str = ""               # which one
+    full: bool = False                 # the second one with all of the Str too (a double weapon)
 
 
 def penalties(light_off, feat, reduction=0):
@@ -80,46 +82,78 @@ def _item(ch, iid):
     return ch.item(iid)
 
 
+def _penalised(first, second, light, feat, less=0, free=False):
+    a, b = (0, 0) if free else penalties(light, feat, less)
+    return _with_penalty(first, a), _with_penalty(second, b), a, b
+
+
 def combination(ch, rid):
-    """The two attacks of a record with the two-weapon toggle on."""
+    """The two attacks of a record with the two-weapon toggle on. The record begins: it is the FIRST one (all of the Str,
+    the smaller penalty), the other weapon the second (half of the Str), whatever hands they lie in; one light weapon
+    of the two is enough for the relief (package 87B, owner). Both ends of a double weapon do the full Str."""
     main_rec = _record(ch, rid)
     if not main_rec.twf:
         raise ValueError("record %s has no two-weapon combination" % rid)
     main_item = _item(ch, main_rec.item)
+    first = av.attack(ch, replace(main_rec, grip=av.ONE))
     if main_rec.twf_off:
-        off_rec = _record(ch, main_rec.twf_off)
-        off_view = av.attack(ch, off_rec)
-        light = is_light(_item(ch, off_rec.item))
-        main_view = av.attack(ch, main_rec)
+        off_rec = replace(_record(ch, main_rec.twf_off), grip=av.OFF)
+        second, lights = av.attack(ch, off_rec), [x for x in (main_item, _item(ch, off_rec.item)) if is_light(x)]
+        light, name = bool(lights), next((x.name for x in lights if x is not None), "")
     else:                              # double weapon: the other end
-        light = True
-        main_view = av.attack(ch, replace(main_rec, grip=av.ONE))
+        light, name = True, ""
         off_rec = AttackRecord(rid=main_rec.rid + ":off", item=main_rec.item, group=main_rec.group,
-                               grip=av.OFF, stat=main_rec.stat)
-        off_view = replace(av.attack(ch, off_rec), dice=av.dice_row(main_item, 2))
+                               grip=av.ONE, stat=main_rec.stat)
+        second = replace(av.attack(ch, off_rec), dice=av.dice_row(main_item, 2))
     feat = has_flag(ch, TWF_FLAG)
-    p_main, p_off = penalties(light, feat, reduction(ch))
-    return TwfView(main=_with_penalty(main_view, p_main), off=_with_penalty(off_view, p_off),
-                   main_penalty=p_main, off_penalty=p_off, light_off=light, feat=feat)
+    first, second, a, b = _penalised(first, second, light, feat, reduction(ch))
+    return TwfView(main=first, off=second, main_penalty=a, off_penalty=b, light_off=light, feat=feat, light_name=name,
+                   full=not main_rec.twf_off)
+
+
+def paired(ch, sp, first, second, items):
+    """The two attacks of a technique made with two weapons of one kind (Special.pair_*): (view, view)."""
+    light = any(is_light(x) for x in items)
+    got = _penalised(first, second, light, has_flag(ch, TWF_FLAG), reduction(ch) + max(0, int(sp.pair_less)), sp.pair_free)
+    return got[:2]
 
 
 def other_hand(ch, main_rec):
-    """The record of the weapon in the hand other than the main hand of main_rec ("" = none, or more than one weapon); package 77:
-    the attack the program itself gives a weapon without a record counts too."""
-    main = av.hand_fields(ch, main_rec)["main_hand"]
+    """The record of the weapon in the other hand than the weapon of main_rec ("" = none, or more than one weapon); the
+    attack the program itself gives a weapon without a record counts too (package 77)."""
+    side = hd.side_of(ch, main_rec.item)
+    if side not in hd.SIDES:
+        return ""
     found = [r for r in rec.visible(ch) + ch.attacks if r.rid != main_rec.rid and r.item != main_rec.item
-             and not rec.is_unarmed(ch, r.item) and hd.side_of(ch, r.item) == hd.other(main)]
+             and not rec.is_unarmed(ch, r.item) and hd.side_of(ch, r.item) == hd.other(side)]
     return found[0].rid if len({r.item for r in found}) == 1 else ""
 
 
 def offered(ch, record):
-    """Package 77: the toggle "two weapons" of an attack in the window: it is on, or can be put on: a double weapon, or the weapon of
-    the main hand with another one in the other hand."""
+    """Can this attack begin a double one (or does it): a double weapon, or a weapon with another one in the other hand."""
     if rec.is_unarmed(ch, record.item):
         return False
-    if record.twf or _item(ch, record.item).double:
-        return True
-    return not av.hand_fields(ch, record)["off_hand"] and bool(other_hand(ch, record))
+    return bool(record.twf or _item(ch, record.item).double or other_hand(ch, record))
+
+
+def _stored(ch, rid):
+    """The attack the program gives a weapon without a record, as a record (package 77)."""
+    made = next((r for r in rec.visible(ch) if r.rid == rid and not rec.is_unarmed(ch, r.item)), None)
+    return ch if made is None or any(r.rid == rid for r in ch.attacks) else replace(ch, attacks=ch.attacks + (made,))
+
+
+def toggled(ch, rid, on=True, off=None):
+    """The character whose record rid is a double attack / a single one; off None = the weapon in the other hand."""
+    ch = _stored(ch, rid) if on else ch
+    record = next((r for r in ch.attacks if r.rid == rid), None)
+    if record is None:
+        return ch
+    if on and off is None:
+        it = _item(ch, record.item)
+        off = "" if it is not None and it.double else other_hand(ch, record)
+    ch = _stored(ch, off) if on and off else ch
+    return replace(ch, attacks=tuple(replace(r, twf=bool(on), twf_off=(off or "") if on else "") if r.rid == rid else r
+                                     for r in ch.attacks))
 
 
 def available(ch, record, off_rid=""):

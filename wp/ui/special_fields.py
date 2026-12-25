@@ -174,6 +174,15 @@ class SpecialFields:
         self.status_moves.setChecked(bool(own.get("ends_on_move")))
         self.at_start = QCheckBox(tr("special.form.at_start"))
         self.at_start.setChecked(bool(sp.get("at_start")))
+        self.pair = QCheckBox(tr("special.form.pair"))                     # package 87B: two weapons of one kind
+        self.pair.setChecked(bool(sp.get("pair_kinds")))
+        self.pair.setToolTip(tr("special.form.pair_tip"))
+        self.pair_less = _spin(sp.get("pair_less", 0))
+        self.pair_free, self.pair_full = QCheckBox(tr("special.form.pair_free")), QCheckBox(tr("special.form.pair_full"))
+        self.pair_free.setChecked(bool(sp.get("pair_free")))
+        self.pair_full.setChecked(bool(sp.get("pair_full_str")))
+        add("", self.pair)
+        add(tr("special.form.pair_less"), _row(self.pair_less, self.pair_free, self.pair_full))
         add(tr("special.form.roll"), self.roll)
         add(tr("special.form.to_hit"), self.to_hit)
         add(tr("special.form.damage_number"), self.damage)
@@ -208,6 +217,8 @@ class SpecialFields:
         add(tr("special.form.save"), _row(self.save, self.dc))
         add(tr("special.form.text_hit"), self.text_hit)
         add("", self.at_start)
+        for w in (self.pair, self.pair_free):
+            w.toggled.connect(lambda _=False: self.sync())
         for w in (self.crit, self.status, self.save):
             w.currentIndexChanged.connect(lambda _=0: self.sync())
         self.status_attacks.valueChanged.connect(lambda _=0: self.sync())
@@ -222,10 +233,11 @@ class SpecialFields:
                                          self.extra_to_hit, self.spirit, self.mana, self.reactions, self.give_amount,
                                          self.give_balance, self.give_balance_max, self.status_rounds,
                                          self.status_attacks, self.own_step, self.per_hit, self.per_damage,
-                                         self.if_hit, self.if_damage)]
+                                         self.if_hit, self.if_damage, self.pair_less)]
         out += [w.toggled for w in (self.balance_all, self.pool_all, self.add_str, self.per_natural, self.no_iterative,
                                     self.no_advance, self.stance_free, self.at_start, self.status_round, self.moves,
-                                    self.first_free, self.targets, self.max_damage, self.status_moves)]
+                                    self.first_free, self.targets, self.max_damage, self.status_moves, self.pair,
+                                    self.pair_free, self.pair_full)]
         out += [w.textChanged for w in (self.dice, self.dc, self.text, self.text_hit, self.status_name, self.if_text)]
         return out + list(a.toggled for a in self.kind_actions.values())
 
@@ -240,6 +252,8 @@ class SpecialFields:
         self.pool_amount.setEnabled(bool(self.pool.currentData()) and not self.pool_all.isChecked())
         self.pool_all.setEnabled(bool(self.pool.currentData()))
         if hasattr(self, "crit"):
+            for w in (self.pair_less, self.pair_free, self.pair_full):
+                w.setEnabled(self.pair.isChecked() and (w is not self.pair_less or not self.pair_free.isChecked()))
             self.crit_n.setEnabled(bool(self.crit.currentData()))
             own = self.status.currentData() == sf.OWN_STATUS
             for w in (self.status_name, self.status_rounds, self.status_attacks, self.status_effects):
@@ -276,6 +290,14 @@ class SpecialFields:
             out["ends_on_move"] = True
         return out
 
+    def _pair_kinds(self):
+        """The kinds of a paired technique: the ticked ones, bare hands, or any one kind."""
+        if not self.pair.isChecked():
+            return ()
+        old = tuple(self.sp.get("pair_kinds") or ())
+        ticked = tuple(k for k, a in self.kind_actions.items() if a.isChecked())
+        return (sf.UNARMED,) if self.with_what.currentData() == sf.UNARMED else ticked or old or (sf.ANY,)
+
     def read(self):
         """Everything the fields say now: {record key: value, "special": {...}, "with": the choice of "what with"}."""
         crit = self.crit.currentData()
@@ -300,7 +322,9 @@ class SpecialFields:
             "targets": self.targets.isChecked(), "per_use_hit": self.per_hit.value(),
             "per_use_damage": self.per_damage.value(), "max_damage": self.max_damage.isChecked(),
             "if_text": self.if_text.text().strip(), "if_to_hit": self.if_hit.value(),
-            "if_damage": self.if_damage.value(), "at_start": self.at_start.isChecked()}
+            "if_damage": self.if_damage.value(), "at_start": self.at_start.isChecked(),
+            "pair_kinds": self._pair_kinds(), "pair_less": self.pair_less.value(),
+            "pair_free": self.pair_free.isChecked(), "pair_full_str": self.pair_full.isChecked()}
         actions = self.actions.value()
         return {"with": self.with_what.currentData(), "special": special, "moves": self.moves.isChecked(), "to_hit": self.to_hit.value(),
                 "damage": self.damage.value(), "cost_balance": self.balance.value(),

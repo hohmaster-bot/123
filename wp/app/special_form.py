@@ -13,6 +13,7 @@ DAMAGE_MODES = ("", "plus", "own", "none")
 ROLLS = ("", "cmb", "none")
 SAVES = ("", "fort", "ref", "will")
 OWN_STATUS = "own_status"
+UNARMED, ANY = spc.UNARMED, spc.ANY
 WORDS = (("special.word.style", "style"), ("special.word.spent", "spent"))   # a formula typed in the player's words
 
 
@@ -39,7 +40,7 @@ def codes(tr, text):
 def lean(special):
     """Without the parts that say nothing (a file keeps only what differs from the defaults)."""
     plain = spc.PLAIN
-    return {k: v for k, v in special.items() if v != getattr(plain, k) and not (k in ("only_kinds", "first_free_kinds") and not v)}
+    return {k: v for k, v in special.items() if v != getattr(plain, k) and not (k in ("only_kinds", "first_free_kinds", "pair_kinds") and not v)}
 
 
 def data_of(m):

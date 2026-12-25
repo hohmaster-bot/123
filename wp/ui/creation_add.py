@@ -9,6 +9,7 @@ from wp.ui import components as cp
 from wp.ui import creation_abilities
 from wp.ui import creation_specials
 from wp.ui import creation_widgets as cw
+from wp.ui import creation_gift as gb
 
 SEARCH_FROM, SHOWN = 15, 60            # a search from so many rows; the rows shown at once (UI)
 CIRCLE_MAX = 9                         # input limit of the circle of a typed spell (UI)
@@ -80,15 +81,18 @@ class AddView(QWidget):
         lay = QVBoxLayout(out)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
-        if session.giving:
-            text = tr("creation.gm.give")
-        elif offer.free:
+        if offer.free:
             text = tr("creation.add_free")
         else:
             text = tr("creation.buy") if price is None else tr("creation.buy_for", n=price)
         b = cw.button(text, lambda: self.take(offer), focus="offer%d" % n, enabled=refusal is None)
-        lay.addWidget(cw.flow(cw.label(offer.name, "row_label", False), b))
-        if refusal is not None:        # its own wrapped line: a long reason never widens the page
+        parts = [cw.label(offer.name, "row_label", False)] + ([] if offer.given else [b])
+        if not offer.free:             # package 87B: a skill costs nothing here, its ranks are given on its row
+            no = co.gift_refusal(session, offer.command, probe)
+            parts.append(gb.button(tr, self.win, session, lambda: self.give(offer),
+                                   "" if no is None else i18n.text_for(no, self.win.lang()), "give%d" % n))
+        lay.addWidget(cw.flow(*parts))
+        if refusal is not None and not offer.given:      # its own wrapped line: a long reason never widens the page
             lay.addWidget(cw.label(i18n.text_for(refusal, self.win.lang()), "muted"))
         if offer.short:
             lay.addWidget(cw.label(offer.short, "muted"))
@@ -103,11 +107,11 @@ class AddView(QWidget):
             params = dict(params, **{offer.ask: name.strip()})
         return self.run(offer.command, params)
 
+    def give(self, offer):
+        return self.run("gift", {"do": offer.command, "params": offer.params()})
+
     def run(self, command, params):
-        r = self.win.session.dispatch(command, **params)
-        if not r.ok:
-            self.win.message(i18n.text_for(r, self.win.lang()))
-        return r
+        return self.win.pages[self.win.step].send(command, **params)
 
     def named(self, title, button, command, key):
         tr = self.win.tr
@@ -126,7 +130,7 @@ class AddView(QWidget):
             native = QCheckBox(tr("creation.native"))
             extra = [native]
 
-        def go():
+        def go(give=False):
             if not field.text().strip():
                 return
             params = {key: field.text().strip()}
@@ -134,10 +138,11 @@ class AddView(QWidget):
                 params["circle"] = circle.value()
             if native is not None:
                 params["native"] = native.isChecked()
-            self.run(command, params)
+            self.run(*(("gift", {"do": command, "params": params}) if give else (command, params)))
 
         field.returnPressed.connect(lambda: QTimer.singleShot(0, self, go))
-        return cw.flow(field, *extra, cw.button(tr(button), go, focus="named_go_" + command))
+        return cw.flow(field, *extra, cw.button(tr(button), go, focus="named_go_" + command),
+                       gb.button(tr, self.win, self.win.session, lambda: go(True), focus="named_give_" + command))
 
     def own(self, kind):
         """The forms of the program for an own entry: it goes to the own catalog and is taken at once."""

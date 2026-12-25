@@ -236,9 +236,9 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
     out = []
     entries = row["rows"]
     every = range(len(entries)) if row["per_natural"] else (index,)
-    for i in every:
-        entry = entries[i]
-        weapon = "%s (%s)" % (name, clean(row["weapon_names"][i]))
+    pairs = row.get("seconds") or (None,) * len(entries)          # package 87B: the second weapon of a paired technique
+    for i, entry in [(i, x) for i in every for x in (entries[i], pairs[i]) if x is not None]:
+        weapon = "%s (%s)" % (name, clean(row["weapon_names"][i] if entry is entries[i] else entry["name"]))
         damage = row["damage_mode"] != "none"
         if row["roll"] == "none":
             if damage:

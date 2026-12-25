@@ -105,6 +105,10 @@ def hit_tip(tr, r):
     tip = lines_tip(tr, tr("attack.what.hit"), r["to_hit"], r["hit_lines"])
     if r.get("unqualified"):           # package 78
         tip = tr("attack.tip.unqualified") + NL + tip
+    if r.get("pair"):
+        light, a, b, full = r["pair"]
+        tip = NL.join((tr("attack.pair.light" if light else "attack.pair.plain", name=light, a=signed(a) if a else "0", b=signed(b) if b else "0"),
+                       tr("attack.pair.full" if full else "attack.pair.half"), tip))
     if not r["available"]:
         tip = tr("attack.missing", items=", ".join(r["missing"]) or "?") + NL + tip
     for key, n in zip(("attack.cost_actions", "attack.cost_reactions"), r["cost"]):      # package 77
@@ -195,6 +199,7 @@ class AttackList(QWidget):
             if r["kind"] == "maneuver" and r["id"] in placed:
                 continue
             line = self._line()
+            self.first = r["id"] if r["kind"] == "attack" else getattr(self, "first", "")
             if r["kind"] in ("attack", "off"):
                 ws = self._attack(tr, r, line)
             else:
@@ -244,6 +249,13 @@ class AttackList(QWidget):
         text = tr("strike.damage", text=said) if said else damage_text(tr, r)
         win, run = self.block.win, self.block.run
         return strip.damage_button(win, run, text, lambda: rc.row_damage(win, run, kind, oid, record), lit)
+
+    def _second(self, tr, r):
+        """The damage of the second weapon alone (package 87B)."""
+        win, run, rid = self.block.win, self.block.run, self.first
+        b = strip.damage_button(win, run, damage_text(tr, r), lambda: rc.row_damage(win, run, "attack", rid, only=1))
+        b.setToolTip(tr("strike.only", name=attack_name(tr, r)))
+        return b
 
     def _standard(self, tr, session):
         """Package 83 E4: the ten maneuvers everybody has, under a folded heading after the player's own."""
@@ -377,7 +389,11 @@ class AttackList(QWidget):
         toks, side = ui_icons.tokens(self.block.win, session)
         b.setIcon(ui_icons.icon(ic.attack(session, r), toks, side))
         b.setIconSize(ui_icons.size(side))
-        dmg = QLabel(damage_text(tr, r)) if r["kind"] == "off" else self._damage(tr, r, "attack", r["id"])
+        dmg = self._second(tr, r) if r["kind"] == "off" else self._damage(tr, r, "attack", r["id"])
+        if r.get("pair") and r["kind"] == "attack":        # package 87B: one press = both damages, each alone too
+            first = r["id"]
+            rc.context(self.block.win, dmg, (("strike.only", lambda: rc.row_damage(
+                self.block.win, self.block.run, "attack", first, only=0), tr("strike.only", name=attack_name(tr, r))),))
         dmg.setToolTip((dmg.toolTip() + NL if dmg.toolTip() else "") + damage_tip(tr, r))
         crit = QLabel(crit_text(tr, r))
         crit.setToolTip(tr("attack.tip.crit", range=r["crit_range"], mult=r["crit_mult"], lucky=r["lucky"],

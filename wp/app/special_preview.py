@@ -26,6 +26,7 @@ def preview(session, tr, mid, params):
     if not row["rows"]:
         return tr("attack.maneuver_none")
     names = tuple(r["name"] or tr("attack.unarmed") for r in row["rows"])
-    shown = dict(row, rows=[dict(r, name=n) for r, n in zip(row["rows"], names)], weapon_names=names)
+    shown = dict(row, rows=[dict(r, name=n) for r, n in zip(row["rows"], names)], weapon_names=names,
+                 seconds=tuple(r and dict(r, name=r["name"] or tr("attack.unarmed")) for r in row["seconds"]))
     text = rt.special(tr, shown, 0, session.setting("roll_format"))
     return "\n".join(text.split("\n")[:SHOWN])

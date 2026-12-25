@@ -9,7 +9,6 @@ from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QLabel, QPushButton
 
 from wp.app import icons as ic
 from wp.app import create as cr
-from wp.app import creation_gm as gifts
 from wp.app import mastery_data as md
 from wp.ui import components as cp
 from wp.ui import icons as ui_icons
@@ -128,12 +127,12 @@ class MasteryPanel(QWidget):
         self._height()
 
     def level_list(self, tr, session, wid):
-        """"Level from the GM" (editor mode): the bought grades become what gives this level."""
+        """"Level" (only in the editor mode): the bought grades become what gives this level."""
         combo = self.levels[wid] = QComboBox()
-        combo.setToolTip(tr("creation.gm.level"))
-        for n, name in gifts.levels(tr):
+        combo.setToolTip(tr("mastery.col.level"))
+        for n, name in md.levels(tr):
             combo.addItem(name, n)
-        by_itself, below = gifts.own_level(session, wid)
+        by_itself, below = md.own_level(session, wid)
         combo.setCurrentIndex(max(0, combo.findData(by_itself)))
         combo.activated.connect(lambda _=0: QTimer.singleShot(0, self, lambda: self.page.run(
             "set_mastery", grades=max(0, combo.currentData() - below), **md.node_params(session, wid))))

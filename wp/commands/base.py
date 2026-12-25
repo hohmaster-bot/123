@@ -4,6 +4,8 @@ A command is a plain function `cmd(ch, **params) -> Result`. It never mutates
 the character: it returns a new one. `dispatch` looks a command up by name,
 runs it and calls listeners (the future UI) with the result.
 """
+import contextlib
+import contextvars
 from dataclasses import dataclass, field, replace
 from typing import Any, Dict, Tuple
 
@@ -57,17 +59,50 @@ def commit(ch, command, summary, info=None):
 
 
 REGISTRY = {}
+_GIVING = contextvars.ContextVar("wp_giving", default=None)     # package 87B: the unmet conditions of a gift
 
+
+@contextlib.contextmanager
+def giving():
+    """Package 87B (B-1.14): purchases inside are a gift of the GM: the SAME command, only the payment is left out
+    (pay_training, money_left) and an unmet condition is noted in the list this gives instead of refusing."""
+    unmet = []
+    token = _GIVING.set(unmet)
+    try:
+        yield unmet
+    finally:
+        _GIVING.reset(token)
+
+
+def is_gift():
+    return _GIVING.get() is not None
+
+
+def condition(text, reason, **params):
+    """A condition of a purchase is not met: a refusal; for a gift only a line of the answer (warn, never block)."""
+    err = CommandError(text, reason, **params)
+    if not is_gift():
+        raise err
+    _GIVING.get().append(err)
+
+
+def pay_money(available, cost):
+    """The money after a payment (it may go below 0: package 69); a gift takes nothing."""
+    from wp.core import decimals as dc
+    return available if is_gift() else dc.tidy(available - cost)
 
 
 def pay_training(available, cost, source):
     """Package 58 (GP60): the training balance after a payment (wp/core/training.pay); too little training is the
     refusal not_enough_training with (cost, available) for the window text, not the general rule_refused."""
     from wp.core import training as tr
+    if is_gift():
+        return available
     try:
         return tr.pay(available, cost, source)
     except ValueError as err:
         raise CommandError(str(err), "not_enough_training", values=(int(cost), int(available)))
+
 
 def command(fn):
     """Register a command under its function name."""

@@ -30,6 +30,8 @@ def label_of(tr, key, form=""):
         _, a, f = key.split(":")
         own = "form.field.ability_" + f        # package 61: the damage / drain words of a stat
         return "%s (%s)" % (tr("stat." + a), tr(own) if tr(own) != own else tr("form.field." + f))
+    if key.startswith(forms.COURSE):           # package 87B: a course of attention
+        return tr("form.field.course", name=tr("exchange." + key[len(forms.COURSE):]))
     for k in ("form.field.%s.%s" % (form, key), "form.field." + key, "catalog.field." + key):
         if tr(k) != k:
             return tr(k)

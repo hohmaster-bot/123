@@ -29,7 +29,7 @@ COLLECTIONS = {
     "items": "iid", "feats": "fid", "statuses": "sid", "pools": "pid", "injuries": "jid", "attacks": "rid",
     "maneuvers": "mid", "skills": "name", "weapons": "weapon.name", "languages": "lid", "seeds": "sid",
     "spells": "spid", "quests": "qid", "stories": "stid", "courts": "cid", "quirks": "kid", "lenses": "lid",
-    "drives": "did", "templates": "tid", "charges": "name",
+    "drives": "did", "templates": "tid", "charges": "name", "trainings": "tid",
 }
 NOT_EDITABLE = ("log", "log_seq")
 NAME_FIELDS = ("name", "title")

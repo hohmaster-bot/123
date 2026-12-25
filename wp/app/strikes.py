@@ -18,7 +18,9 @@ from wp.app import roll_text as rt
 from wp.app import throw_rows as tw
 from wp.model import attack_kind as akd
 from wp.model import defense_view as dfv
+from wp.model import standard as std
 from wp.model import strike as stk
+from wp.model import twf
 from wp.model.actives import chosen as ac_chosen
 from wp.rules_data import rules as rd
 
@@ -73,6 +75,8 @@ def aimed(tr, session, rows):
 
 def rows_of(tr, session, rid, ch=None, way=""):
     """The rows of one press of an attack: the attack, and the off hand of two weapons; their names in words."""
+    if way in std.HANDS:                       # package 87B: both weapons / this one alone
+        ch = twf.toggled(session.character if ch is None else ch, rid, way == std.DOUBLE)
     rows = ar.rows(session, ch)
     for i, r in enumerate(rows):
         if r["kind"] == "attack" and r["id"] == rid:
@@ -84,7 +88,8 @@ def rows_of(tr, session, rid, ch=None, way=""):
 
 def maneuver_named(tr, row):
     entries = [dict(r, name=qm.attack_name(tr, r)) for r in row["rows"]]
-    return dict(row, rows=entries, weapon_names=tuple(r["name"] for r in entries))
+    seconds = tuple(r and dict(r, name=qm.attack_name(tr, r)) for r in row.get("seconds", ()))
+    return dict(row, rows=entries, seconds=seconds, weapon_names=tuple(r["name"] for r in entries))
 
 
 def index_of(row, record):
@@ -95,8 +100,9 @@ def index_of(row, record):
 
 def _maneuver_hits(tr, row, i):
     out, times = [], max(1, row["targets"])
-    for k in range(len(row["rows"])) if row["per_natural"] else (i,):
-        entry = row["rows"][k]
+    pairs = row.get("seconds") or (None,) * len(row["rows"])
+    for k, entry in [(k, x) for k in (range(len(row["rows"])) if row["per_natural"] else (i,))
+                     for x in (row["rows"][k], pairs[k]) if x is not None]:
         name = "%s (%s)" % (row["name"], entry["name"])
         out += [_hit(dict(entry, name=name), row["id"]) for _n in range(row["strikes"][k] * times)]
         extra = dict(entry, name=tr("special.roll.extra", name=name), to_hit=entry["to_hit"] + row["extra_hit"])
@@ -331,18 +337,18 @@ def button_text(tr, session, moment, extra=()):
         return rt.damage_formula(tr, hit.row, mods=mods_of(_chosen(session, moment, hit, extra)))
 
 
-def damage(tr, session, moment, extra=(), crit=None, instead=False):
+def damage(tr, session, moment, extra=(), crit=None, instead=False, only=None):
     """(the text, the ids of the switches in it) of the damage of this attack, "" = every strike is unticked."""
     now, fmt = state(session, moment), session.setting("roll_format")
     crit = now["crit"] if crit is None else crit
     out, sids = [], []
     for n, hit in enumerate(moment.hits):
-        if n in now["missed"]:
+        if n in now["missed"] if only is None else n != only:
             continue
         chosen = _chosen(session, moment, hit, extra)
         sids += [s.sid for s in chosen if s.sid not in sids]
         row = hit.row
-        if len(moment.hits) > 1:
+        if len(moment.hits) > 1 and only is None:
             row = dict(row, name="%s %d/%d" % (row["name"], n + 1, len(moment.hits)))
         with rd.using(moment.then):
             if crit:

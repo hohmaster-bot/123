@@ -4,7 +4,7 @@ is built again. It never writes a character. Settings and catalogs are the ones 
 from dataclasses import replace
 
 from wp.app import creation as cr
-from wp.app import creation_gm as gifts
+from wp.app import creation_gifts as gifts
 from wp.app.session import TOPICS, ALL, DispatchResult, Session, topics_of
 from wp.commands import CommandError
 from wp.commands import dispatch as character_dispatch
@@ -35,8 +35,6 @@ class DraftSession(Session):
         self.ask_typed = self.ask_on_self = self.ask_negative_state = None
         self.section = ""                  # "things" while the step of the things is open
         self.built = None
-        self.gm = False                    # package 87A2: "free, decided by the GM" is on
-        self.gm_here = False               # the open step of the window has the switch
         self.rebuild(tell=False)
 
     # the settings, the themes and the catalogs are the program's own
@@ -119,22 +117,28 @@ class DraftSession(Session):
                 and (of is None or s["of"] == of)]
 
     # ---------------------------------------------------------- a command of a reused part
-    @property
-    def giving(self):
-        return self.gm and self.gm_here
-
     def dispatch(self, command, **params):
-        gm = self.giving and command not in gifts.NEVER
+        gm = command == "gift"             # package 87B: the purchase inside is the choice, marked "gm"
+        if gm:
+            command, params = params["do"], dict(params.get("params") or {})
+        elif command == gifts.GIVE_POINTS:
+            gm = True
+        elif command == "remove_gift":     # the prices after it follow: the draft is built again
+            self.remove(params["key"])
+            return DispatchResult(True, topics=CHANGED_TOPICS)
         of = params.pop("of", None)
         section = params.pop("section", None)
         try:
             with journal.stamped(""):
-                probe = (gifts.given(self.character, command, params) if gm
-                         else character_dispatch(self.character, command, **params))
+                if gm:
+                    state, info = gifts.run(self.character, command, params)
+                else:
+                    done = character_dispatch(self.character, command, **params)
+                    state, info = done.state, dict(done.info)
         except CommandError as e:
             return DispatchResult(False, reason=e.reason, params=dict(e.params), info={"text": str(e)})
-        if probe.state == self.character and not gm:
-            return DispatchResult(True, topics=(), info=dict(probe.info))
+        if state == self.character and not gm:
+            return DispatchResult(True, topics=(), info=info)
         if of is None:
             # a gift of the training stays with another race or class: it hangs on none
             of = "" if gm else cr.owner_of(params)

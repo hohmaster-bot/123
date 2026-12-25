@@ -39,6 +39,9 @@ SHEET = "sheet"
 CLASS = "class"                        # package 51 (owner Q380): the class card (set_class_numbers)
 PURCHASE = "purchase:"                 # package 42 P3: the form of a structured training purchase (purchase_forms.py)
 NAME_FIELDS = ("name", "title")
+COURSE = "course:"                     # package 87B: a field of the sheet form per exchange of attention
+NAMED_LISTS = {"languages": ("languages", ""), "native_languages": ("languages", "native"), "seeds": ("seeds", ""),
+               "sprouted_seeds": ("seeds", "sprouted")}      # a field of the sheet form: (the collection, its flag)
 CHAR_NAME = "name"                     # package 42 (decision 3): the character name (set_character_name; the file keeps
                                        # its name, Save as renames it); an old file shows its file name
 _INT = re.compile(r"^\s*[-+]?\d+\s*$")
@@ -161,8 +164,14 @@ def _sheet_fields(session):
                 out.append(_field(session, SHEET, "%s%s:%s" % (ABILITY, a, f), getattr(ch.abilities[a], f),
                                   typecheck.hints(Ability)[f])._replace(low=_limits(SHEET, key)[0],
                                                                          high=_limits(SHEET, key)[1]))
-        elif key == "languages":
-            out.append(_field(session, SHEET, key, tuple(lg.name for lg in ch.languages), None, sp))
+        elif key == COURSE:                    # package 87B: the courses of attention, one number per exchange
+            from wp.model import attention
+            out += [_field(session, SHEET, COURSE + x, attention.own(ch, x), int)._replace(
+                low=_limits(SHEET, COURSE)[0], high=_limits(SHEET, COURSE)[1]) for x in attention.EXCHANGES]
+        elif key in NAMED_LISTS:
+            coll, flag = NAMED_LISTS[key]
+            out.append(_field(session, SHEET, key, tuple(x.name for x in getattr(ch, coll) if not flag or getattr(x, flag)),
+                              None, sp))
         elif key == CHAR_NAME:
             out.append(_field(session, SHEET, key, character_name(session), None, sp))
         elif sp and sp.get("of"):              # package 77: what the general attack number is counted from (combat.md)
@@ -405,38 +414,6 @@ def _schema_types(kind, values):
     return {k: int(v) if k in ints and isinstance(v, str) and _INT.match(v) else v for k, v in values.items()}
 
 
-def _sheet_plan(session, fs, values):
-    from wp.model import ids
-    from wp.model.character import Language
-    ch, spec = session.character, DEF["forms"][SHEET]
-    before = {f.key: f.value for f in fs}
-    out, sheet = [], {}
-    for key, v in values.items():
-        if v == before.get(key) or (v is None and key != "xp_add"):
-            continue
-        sp = spec.get("special", {}).get(key)
-        if key.startswith(ABILITY):
-            _, a, f = key.split(":")
-            out.append(("edit_ability", {"name": a, f: v}))
-        elif key == "languages":
-            have = {lg.name: lg.lid for lg in ch.languages}
-            out += [("remove_entry", {"collection": "languages", "oid": have[n]}) for n in have if n not in v]
-            taken = [lg.lid for lg in ch.languages]
-            for n in v:
-                if n not in have:
-                    lid = ids.make_id(n, taken)
-                    taken.append(lid)
-                    out.append(("add_entry", {"collection": "languages", "record": Language(lid, n)}))
-        elif sp:
-            if v is not None and v != 0:
-                out.append((sp["command"], dict(sp.get("with", {}), **{sp["param"]: v})))
-        else:
-            sheet[key] = v
-    if sheet:
-        out.insert(0, ("edit_sheet", sheet))
-    return out
-
-
 def plan(session, form, raws, oid="", path=""):
     if form.startswith(PURCHASE):
         from wp.app import purchase_forms
@@ -444,7 +421,8 @@ def plan(session, form, raws, oid="", path=""):
     fs = fields(session, form, oid)
     values = parse_all(fs, raws)
     if form == SHEET:
-        return _sheet_plan(session, fs, values)
+        from wp.app import sheet_form
+        return sheet_form.plan(session, fs, values)
     if form == CLASS:
         before = {f.key: f.value for f in fs}
         changed = {k: v for k, v in values.items() if v is not None and v != before.get(k)}

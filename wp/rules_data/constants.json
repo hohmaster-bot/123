@@ -268,6 +268,7 @@
     },
     "wp/app/creation_drafts.py": {"VERSION": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
     "wp/app/creation_view.py": {"HINTS": "package 82, the creation window: order of the build, indices, sort keys, text length; not rules"},
+    "wp/ui/creation_gift.py": {"POINTS_MAX": "package 87B, the gifts in the creation window: px, field limits; not rules", "LEAST": "package 87B, the gifts in the creation window: px, field limits; not rules", "FIRST": "package 87B, the gifts in the creation window: px, field limits; not rules", "AIR": "package 87B, the gifts in the creation window: px, field limits; not rules"},
     "wp/ui/creation_add.py": {"CIRCLE_MAX": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/ui/creation_bar.py": {"PAD": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},
     "wp/ui/creation_basics.py": {"NOTES_ROWS": "package 82, the creation window: layout in px, grid cells, field limits; not rules"},

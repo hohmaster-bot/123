@@ -5,12 +5,20 @@ from wp.model import records as rec
 from wp.model import stance_price as stp
 from wp.model import standard as std
 from wp.model import start_strip as sst
+from wp.model import twf
 
-AIMED, AGGRESSIVE = std.AIMED, std.AGGRESSIVE
+AIMED, AGGRESSIVE, DOUBLE, ONE = std.AIMED, std.AGGRESSIVE, std.DOUBLE, std.ONE
 aimed_number = std.aimed
 stance_options = stp.options
 offered, stances, abilities = sst.offered, sst.stances, sst.abilities
 specials, notes = sst.specials, sst.notes
+
+
+def double(session, rid):
+    """Can the attack rid begin a double attack now (package 87B)?"""
+    ch = session.character
+    record = next((r for r in rec.records(ch) + tuple(rec.visible(ch)) if r.rid == rid), None)
+    return record is not None and rec.attack_available(ch, record)[0] and twf.offered(ch, record)
 
 
 def trigger_events():

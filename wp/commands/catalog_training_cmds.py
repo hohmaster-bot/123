@@ -6,7 +6,7 @@ snapshot of the unit effects). Journal, undo; no refund.
 from dataclasses import replace
 
 from wp.catalog import convert
-from wp.commands.base import CommandError, command, commit, pay_training
+from wp.commands.base import CommandError, command, commit, condition, is_gift, pay_training
 from wp.core import training as tr
 from wp.model import trainings as trn
 from wp.model.training_taken import TrainingTaken
@@ -24,16 +24,17 @@ def buy_training(ch, training=None, units=1, params=None):
     units = int(units)
     if units < 1:
         raise CommandError("buy at least one unit", "out_of_range", values=(units, 1, None), min=1)
-    if str(e.get("price", "")).strip() == "":     # package 52: a qualification without a price yet (Q385)
+    priced = str(e.get("price", "")).strip() != ""
+    if not priced and not is_gift():              # package 52: a qualification without a price yet (Q385)
         raise CommandError("%s has no price" % e["id"], "no_price", values=(e.get("name", e["id"]),))
     ok, why = trn.unlocked(ch, e)
     if not ok:
-        raise CommandError("the training %s is locked" % e["id"], "training_locked",       # by name (GP69)
-                           values=(e.get("name") or e["id"],))
+        condition("the training %s is locked" % e["id"], "training_locked",       # by name (GP69)
+                  values=(e.get("name") or e["id"],))
     have, cap = trn.units(ch, e["id"]), trn.limit(ch, e)
     if cap is not None and have + units > cap:
-        raise CommandError("the limit of %s is %d units" % (e["id"], cap), "training_limit", values=(e["id"], cap, have))
-    cost = trn.price(ch, e) * units
+        condition("the limit of %s is %d units" % (e["id"], cap), "training_limit", values=(e["id"], cap, have))
+    cost = trn.price(ch, e) * units if priced else 0
     left = pay_training(ch.training, cost, tr.TRAINING)
     old = trn.taken(ch, e["id"])
     rec = TrainingTaken(e["id"], e.get("name", e["id"]), have + units,

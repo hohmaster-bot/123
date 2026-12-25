@@ -95,10 +95,11 @@
   "spells.actions": [0, 100],
   "pools.actions.cost_actions": [0, 100],
   "qualification_abilities.level": [1, 100],
-  "skills.ranks": [0, 100]
+  "skills.ranks": [0, 100], "trainings.units": [1, 1000], "professionalism": [0, 100], "course:": [0, 1000], "qualification_bought": [0, 100], "spells.slots": [0, 100], "spells.metamagic": [0, 100]
  },
  "tables_note": "Package 42 P1 (wp/app/form_tables.py): list / table fields by '<form>.<field>', 'catalog.<field>' (a catalog entry) or the field name. row: the record of a row on a character (trigger, reroll, qualification_abilitperty; column kinds from its type); columns: the row fields shown ([name, type] in a catalog table: str, int, bool); id: the id field of a row (made by the program for a new row); enums: the prefix of the column enums and limits ('<enums>.<column>'); check: trigger = the trigger vocabulary check of the core; defaults: the record whose defaults a catalog row starts with (a value equal to its default is not written; package 77); one: a single optional record (a dict); empty: the columns that may stay empty and are stored as an empty text (package 68); no id and no row = a list of values (one column).",
  "tables": {
+"spells.upgrades": {"row": "spell_upgrade", "columns": ["name", "slots", "metamagic"]},
   "triggers": {"row": "trigger", "id": "tid", "open": ["target"], "columns": ["event", "text", "action", "target", "amount"], "check": "trigger"},
   "rerolls": {"row": "reroll", "id": "rrid", "columns": ["name", "charges_max", "charges_current", "recharge"]},
   "pools": {"row": "pool_grant", "id": "pid", "empty": ["max", "start"], "columns": ["name", "max", "start", "restore", "where"]},
@@ -132,7 +133,7 @@
   "sheet": {
    "target": "sheet",
    "fields": ["name", "ability:base", "ability:damage", "ability:permanent", "level", "size", "base_speed", "training", "trauma", "attention", "comfort_bonus",
-              "base_slots", "hit_die", "hp_bonus", "balance_bonus", "bp_bonus", "reactions", "armor_grade", "shield_grade", "ov", "ov_craft", "melee_source", "ranged_source", "xp_add", "languages"],
+              "base_slots", "hit_die", "hp_bonus", "balance_bonus", "bp_bonus", "reactions", "armor_grade", "shield_grade", "ov", "ov_craft", "melee_source", "ranged_source", "professionalism", "coins", "xp_add", "course:", "languages", "native_languages", "seeds", "sprouted_seeds"],
    "special": {
     "name": {"command": "set_character_name", "param": "name", "kind": "text"},
     "size": {"command": "set_size", "param": "size"},
@@ -140,7 +141,7 @@
     "melee_source": {"command": "set_attack_source", "param": "source", "with": {"kind": "melee"}, "of": "attack_sources", "kind": "enum"},
     "ranged_source": {"command": "set_attack_source", "param": "source", "with": {"kind": "ranged"}, "of": "attack_sources", "kind": "enum"},
     "xp_add": {"command": "add_experience", "param": "amount", "kind": "int", "empty": true},
-    "languages": {"command": "languages", "kind": "list"}
+    "languages": {"command": "languages", "kind": "list"}, "native_languages": {"command": "native_languages", "kind": "list"}, "seeds": {"command": "seeds", "kind": "list"}, "sprouted_seeds": {"command": "sprouted_seeds", "kind": "list"}
    }
   },
   "feats": {"target": "entry", "fields": ["title", "text", "cost", "flags", "condition_tag", "needs", "is_stance",
@@ -154,7 +155,7 @@
                                            "attack_kind", "dmg_type", "crit_range", "crit_mult", "keen", "range_ft", "finesse", "double",
                                            "no_parry", "enchant", "masterwork", "touch_bonus", "speed_penalty_ft", "spell_penalty_mana",
                                            "spell_failure_pct", "qualification_abilities", "triggers", "rerolls", "pools", "natural_attacks", "text", "requirements",
-                                           "requirements_met", "qualification_n", "on_use", "on_use_status", "aftermath",
+                                           "requirements_met", "qualification_n", "qualification_bought", "on_use", "on_use_status", "aftermath",
                                            "aftermath_ask", "aftermath_rule", "aftermath_n"]},
   "items_own": {"target": "entry", "collection": "items", "when": {"field": "kind", "is": "weapon", "fields": ["groups", "damage_medium", "damage_small", "dmg_type", "crit_range", "crit_mult"]}, "fields": ["name", "text", "kind", "groups", "damage_medium", "damage_small", "dmg_type", "crit_range", "crit_mult", "required_level", "weight_l", "quantity",
                                            "consumable", "delete_when_empty", "usage.charges_max", "usage.recharge",
@@ -180,13 +181,14 @@
   "statuses_natural": {"target": "entry", "collection": "statuses", "fields": ["natural_attacks"]},
   "quirks": {"target": "entry", "fields": ["name", "text", "seedling", "court", "focus", "story", "triggers", "rerolls"]},
   "injuries": {"target": "entry", "fields": ["name", "severity", "heal_rating", "permanent", "triggers", "rerolls"]},
-  "spells": {"target": "entry", "fields": ["name", "circle", "cost", "cost_actions", "actions", "classes", "text", "school",
+  "spells": {"target": "entry", "fields": ["name", "circle", "upgrades", "cost", "cost_actions", "actions", "classes", "text", "school",
                                          "casting_time", "components", "range", "target", "area", "duration", "save",
                                          "sr", "book", "mana_cost", "hit", "moves", "damage", "status_block"]},
   "spells_own": {"target": "entry", "collection": "spells", "fields": ["name", "circle", "school", "text",
                                          "casting_time", "components", "range", "target", "area", "duration", "save",
                                          "sr", "mana_cost", "actions", "hit", "moves", "damage", "status_block"]},
-  "skills": {"target": "entry", "fields": ["tier", "ranks", "stat", "armor_penalty_applies"]},
+  "trainings": {"target": "entry", "fields": ["units"]},
+"skills": {"target": "entry", "fields": ["tier", "ranks", "stat", "armor_penalty_applies"]},
   "drives": {"target": "entry", "fields": ["name", "dtype", "level", "principle", "text", "quest", "quest_state", "comfort_received"]},
   "quests": {"target": "entry", "note": "package 77: the notes of the Narrative tab, also in play", "fields": ["name", "text", "giver", "done"]},
   "courts": {"target": "entry", "fields": ["name", "level", "tier", "note"]},

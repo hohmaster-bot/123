@@ -5,7 +5,7 @@ Only source "training" spends training points; no refunds anywhere."""
 import math
 from dataclasses import replace
 
-from wp.commands.base import CommandError, command, commit, pay_training
+from wp.commands.base import CommandError, command, commit, condition, pay_training
 from wp.model import attention as att
 from wp.model import classes as klass
 from wp.core import injuries as inj
@@ -260,8 +260,8 @@ def buy_professionalism(ch, skills=(), class_skill_points=0, source=tr.TRAINING,
         return commit(new, "buy_professionalism", "professionalism %d (class %s)" % (new.professionalism, ch.class_id),
                       info)
     if ch.professionalism + 1 > ch.level:
-        raise CommandError("professionalism %d of %d (the character level)" % (ch.professionalism, ch.level),
-                           "professionalism_limit", values=(ch.professionalism, ch.level))
+        condition("professionalism %d of %d (the character level)" % (ch.professionalism, ch.level),
+                  "professionalism_limit", values=(ch.professionalism, ch.level))
     if klass.own_professionalism(ch):      # with skills (without them: prof_take above)
         raise CommandError("the class has its own professionalism", "class_own_professionalism",
                            values=(ch.class_id,))

@@ -17,7 +17,7 @@ from wp.ui import components as cp
 from wp.ui import tab_logic as tl
 from wp.ui.action_rows import ActionRows
 from wp.ui.action_table import ActionTable, Row, muted_color, reason
-from wp.ui.tab_pages import REMOVE, Page, fit_height
+from wp.ui.tab_pages import EDIT, REMOVE, Page, fit_height
 from wp.ui.shell_data import SHELL
 
 CAT_COLS = ("name", "choice", "price", "units", "limit", "state")
@@ -56,6 +56,7 @@ class TrainingPage(Page):
     COLS = ("name", "qualification", "bought")
     ACTIONS = ("qualify",)
     REMOVABLE = True
+    EDITABLE = True                    # package 87B: the units of a taken training by hand (editor mode)
 
     def removable(self):
         """Package 40 P4: the selected catalog training the character has (units > 0)."""
@@ -66,7 +67,7 @@ class TrainingPage(Page):
         return ("trainings", tid) if any(t.tid == tid for t in self.session.character.trainings) else None
 
     def press(self, key):
-        if key == REMOVE and self.removable() is None:
+        if key in (REMOVE, EDIT) and self.removable() is None:
             self.say("tabs_page.training.not_taken")             # package 77: a silent button
             return None
         return super().press(key)
@@ -163,8 +164,8 @@ class TrainingPage(Page):
         self.catalog.fill(lambda: self._table(tr, s, quals), [tr("tabs_page.col." + c) for c in CAT_COLS],
                           muted_color(s, self.block.win), cp.warning_color(s, self.block.win))
         self.exchange.show_data(tr, s)
-        if REMOVE in self.buttons:      # package 77: a press on a row that is not a taken training says so
-            self.buttons[REMOVE].setEnabled(True)
+        for key in (REMOVE, EDIT):      # package 77: a press on a row that is not a taken training says so
+            self.buttons[key].setEnabled(True)
 
     # ------------------------------------------------------------ the rows
     def _table(self, tr, s, quals):

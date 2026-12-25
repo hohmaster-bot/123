@@ -72,9 +72,10 @@ def _unarmed():
 
 
 # Double weapon: the other end counts as light -> -4/-8 without the feat. Main end Str one-hand 3,
-# other end off-hand Str 3 * 0.5 = 1, second damage row.
-@S.case("double-light", "combat.md: double weapon, off end as light; second row; off-hand Str",
-        (-4, -8, 3, 1, ("1d3", "1d4")))
+# the other end the full Str 3 too, second damage row. Owner, package 87B: "with a double weapon the attacks of the left hand
+# do the full modifier of the Strength, not the half" (RULES/owner_docs/combat_inventory.txt line 142).
+@S.case("double-light", "combat.md: double weapon, off end as light; second row; both ends the full Str",
+        (-4, -8, 3, 3, ("1d3", "1d4")))
 def _double():
     ch = Character(level=5, bab=5, abilities=abil(), items=(STAFF,),
                    attacks=(AttackRecord("q", "qs", "basic_simple", "two"),))

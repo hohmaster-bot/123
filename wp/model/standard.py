@@ -19,6 +19,7 @@ from wp.rules_data import rules as rd
 
 PREFIX = "maneuver:"                    # the effect target of one maneuver
 AIMED, AGGRESSIVE = WAYS = ("aimed", "aggressive")
+DOUBLE, ONE = HANDS = ("double", "one")    # package 87B: with both weapons / with one, whatever the toggle says
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "maneuvers.json")
 
 

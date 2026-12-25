@@ -26,6 +26,7 @@ from wp.model import mastery as mst
 from wp.model import movement
 from wp.model import records as rec
 from wp.model import special as spc
+from wp.model import twf
 
 UNARMED_TAG = "unarmed"
 NO_MATCH = "no_matching_weapon"
@@ -34,6 +35,7 @@ NO_REACTIONS = "not_enough_reactions"     # package 22 A2
 UNARMED_NOT_POSSIBLE = "unarmed_not_possible"
 GROUP_LEVEL = "group_level_"              # + the level needed (package 79b): a maneuver of a group / style
 NO_RECORD = "no_attack_record"
+NEEDS_PAIR = "needs_pair"                 # package 87B: two weapons of one kind in the hands
 
 
 @dataclass(frozen=True)
@@ -45,6 +47,7 @@ class ManeuverWeapon:
     cmb: int = 0
     view: Any = field(default=None, compare=False)   # the attack these numbers are of (the copied roll, package 79b)
     need: int = 0                      # package 84: > 0 = not with this weapon, this level of the group is needed
+    second: Any = field(default=None, compare=False)   # package 87B: the attack of the second weapon of a paired technique
 
 
 @dataclass(frozen=True)
@@ -133,14 +136,35 @@ def _of_fist_style(ch, m):
     return n is not None and n.unarmed
 
 
+def _pairs(ch, m):
+    """Package 87B: the entries of a paired technique, one for each weapon it can begin with."""
+    kinds = spc.of(m).pair_kinds
+    found = [(it, it.iid, rec.main_record(ch, it.iid) or rec.default_record(ch, it)) for it in _held_weapons(ch)
+             if it.wkind and (it.wkind in kinds or spc.ANY in kinds)]
+    if spc.UNARMED in kinds and not dv.hands_used(ch):
+        fist = (next((x for x in ch.items if x.iid == rec.UNARMED), None), rec.UNARMED, _unarmed_record(ch))
+        found, pairs = [], [(fist, fist)]
+    else:
+        pairs = [(a, b) for a in found for b in found if a is not b and a[0].wkind == b[0].wkind]
+    out, grip = [], av.ONE if spc.of(m).pair_full_str else av.OFF
+    for (a, aid, ra), (b, bid, rb) in pairs:
+        if ra is None or rb is None:
+            continue
+        first, second = _numbers(ch, m, aid, replace(ra, grip=av.ONE), a), _numbers(ch, m, bid, replace(rb, grip=grip), b)
+        va, vb = twf.paired(ch, spc.of(m), first.view, second.view, (a, b))
+        out.append(replace(first, to_hit=va.to_hit, view=va, second=vb, need=max(first.need, second.need)))
+    return out
+
+
 def view_one(ch, m):
     reasons = []
-    entries = []
+    entries = _pairs(ch, m)
+    pair = bool(spc.of(m).pair_kinds)
     what = spc.of(m).with_what
-    natural_only = spc.with_natural(m)
+    natural_only = spc.with_natural(m) and not pair
     if natural_only:
         entries += [_numbers(ch, m, r.item, r) for r in spc.natural_records(ch)]
-    for it in () if natural_only or what == spc.UNARMED else _held_weapons(ch):
+    for it in () if pair or natural_only or what == spc.UNARMED else _held_weapons(ch):
         if what != spc.ANY and not matches(m, weapon_tags(it)) or not spc.kind_fits(m, it.wkind):
             continue
         r = rec.main_record(ch, it.iid) or rec.default_record(ch, it)      # package 77: the attack the list shows
@@ -152,14 +176,14 @@ def view_one(ch, m):
         entries.append(_numbers(ch, m, it.iid, r, it))
     named = what == spc.UNARMED or what == spc.BY_TAGS and UNARMED_TAG in m.required_tags
     bare = not spc.of(m).only_way and what == spc.ANY or not spc.of(m).only_way and what == spc.BY_TAGS and (not m.required_tags or _of_fist_style(ch, m))
-    if not natural_only and (named or bare and spc.kind_fits(m, rec.UNARMED)):
+    if not pair and not natural_only and (named or bare and spc.kind_fits(m, rec.UNARMED)):
         if unarmed_possible(ch):
             fist = next((x for x in ch.items if x.iid == rec.UNARMED), None)
             entries.append(_numbers(ch, m, rec.UNARMED, _unarmed_record(ch), fist))
         elif named and not entries:
             reasons.append(UNARMED_NOT_POSSIBLE)
     if not entries and NO_RECORD not in reasons and UNARMED_NOT_POSSIBLE not in reasons:
-        reasons.append(NO_MATCH)
+        reasons.append(NEEDS_PAIR if pair else NO_MATCH)
     if m.required_feat and not any(f.fid == m.required_feat for f in ch.feats):
         reasons.append(FEAT_MISSING)
     if m.cost_reactions:

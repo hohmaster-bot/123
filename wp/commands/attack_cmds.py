@@ -157,37 +157,25 @@ def remove_attack(ch, rid=""):
     return commit(replace(ch, attacks=left), "remove_attack", "attack %s removed" % rid)
 
 
-def _stored(ch, rid, grip=""):
-    """Package 77: the attack the program gives a weapon without a record becomes a record when the combination needs it."""
-    made = next((r for r in rec.visible(ch) if r.rid == rid and not rec.is_unarmed(ch, r.item)), None)
-    if made is None or any(r.rid == rid for r in ch.attacks):
-        return ch
-    return replace(ch, attacks=ch.attacks + (replace(made, grip=grip or made.grip),))
-
-
 @command
 def set_twf(ch, rid="", off="", on=True):
-    """Two-weapon combination on a record (main hand). off = off-hand record id, or "" for the other
-    end of a double weapon. Allowed only with two weapons in the hands or a double weapon."""
+    """Two-weapon combination on a record (it begins). off = the record of the other weapon, "" = the one in the other
+    hand or the other end of a double weapon. Allowed only with two weapons in the hands or a double weapon."""
     from wp.model import twf
-    ch = _stored(ch, rid) if on else ch
-    rec_ = next((r for r in ch.attacks if r.rid == rid), None)
+    new = twf.toggled(ch, rid, on, off or None)
+    rec_ = next((r for r in new.attacks if r.rid == rid), None)
     if rec_ is None:
         raise CommandError("no attack record %r" % (rid,), "no_attack_record", values=(rid,))
-    if on and not off and not (rec_.item != rec.UNARMED and ch.item(rec_.item).double):
-        off = twf.other_hand(ch, rec_)     # package 24 A3: the record of the weapon in the other hand
     if on:
-        ch = _stored(ch, off, "off")           # the off hand: half of the Str bonus (combat.md "Attack records")
-        if not twf.available(ch, rec_, off):
+        if not twf.available(new, rec_, rec_.twf_off):
             raise CommandError("two-weapon combination needs two weapons in the hands or a double weapon", "two_weapon_combination_needs")
-        if off:
-            other = next((r for r in ch.attacks if r.rid == off), None)
+        if rec_.twf_off:
+            other = next((r for r in new.attacks if r.rid == rec_.twf_off), None)
             if other is None or other.item == rec_.item:
                 raise CommandError("the off-hand record must be another weapon", "off_hand_record_must")
-        elif not (rec_.item != rec.UNARMED and ch.item(rec_.item).double):
+        elif not (rec_.item != rec.UNARMED and new.item(rec_.item).double):
             raise CommandError("without an off-hand record the weapon must be a double weapon", "without_off_hand_record")
-    attacks = tuple(replace(r, twf=bool(on), twf_off=off if on else "") if r.rid == rid else r for r in ch.attacks)
-    return commit(replace(ch, attacks=attacks), "set_twf", "%s two-weapon %s" % (rid, "on" if on else "off"))
+    return commit(new, "set_twf", "%s two-weapon %s" % (rid, "on" if on else "off"))
 
 
 @command
@@ -217,24 +205,34 @@ def _aggressive(ch, name):
     return replace(ch, statuses=tuple(again if s.sid == have.sid else s for s in ch.statuses))
 
 
+def _one_or_two(ch, record, way):
+    """The character as this press sees the record: "double" = with both weapons, "one" = with this one alone (package 87B)."""
+    from wp.model import twf
+    if way == std.DOUBLE and not twf.offered(ch, record):
+        raise CommandError("two-weapon combination needs two weapons in the hands or a double weapon", "two_weapon_combination_needs")
+    return twf.toggled(ch, record.rid, way == std.DOUBLE) if way in std.HANDS else ch
+
+
 @command
 def use_attack(ch, rid="", way="", label=""):
-    """way (package 83 E): "" / "aimed" / "aggressive"; the aggressive one puts its AC status, named label.
+    """way (package 83 E): "" / "aimed" / "aggressive"; the aggressive one puts its AC status, named label;
+    "double" / "one" (package 87B) = both weapons / this one alone, whatever the toggle of the record says.
     The "attack" button (package 16 C): one use of an attack record. The iterative counter +1; the view shows the
     penalty of the NEXT attack. Refused for an unknown or unavailable record. Package 39 P4 (audit): the default
     unarmed record (always shown, not stored) counts too."""
     record = next((r for r in rec.records(ch) + rec.visible(ch) if r.rid == rid), None)
     if record is None:
         raise CommandError("no attack record %r" % (rid,), "no_attack_record", values=(rid,))
-    ok, why = rec.attack_available(ch, record)
+    if way not in ("",) + std.WAYS + std.HANDS:
+        raise CommandError("unknown way of an attack %r" % (way,), "no_attack_record", values=(way,))
+    held = _one_or_two(ch, record, way)
+    ok, why = rec.attack_available(held, next((r for r in held.attacks if r.rid == rid), record))
     if not ok:
         raise CommandError("attack %s is not available: take %s in hand" % (rid, ", ".join(why["missing"]) or "?"),
                            "attack_not_available", values=(rid,), missing=tuple(why["missing"]))
     pen = itv.penalty(ch, record)
     holds = ch.in_combat and counted.holds_series(ch, record.group)   # package 84: the series stands still
     step = 0 if holds else 1
-    if way not in ("",) + std.WAYS:
-        raise CommandError("unknown way of an attack %r" % (way,), "no_attack_record", values=(way,))
     if record.cost_reactions:          # an attack of opportunity / readied attack record (package 22 A2)
         from wp.commands import reaction_cmds
         ch = reaction_cmds.spend(ch, record.cost_reactions)

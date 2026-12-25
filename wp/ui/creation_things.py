@@ -4,13 +4,14 @@ from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QComboBox, QLineEdit, QSpinBox, QVBoxLayout, QWidget
 
 from wp.app import creation_things as ct
+from wp.app import creation_gifts as gifts
 from wp.app import org_data
 from wp.app import ui_data
 from wp.i18n import i18n
 from wp.i18n import numbers as num
 from wp.ui import components as cp
-from wp.ui import creation_gm as gm
 from wp.ui import creation_widgets as cw
+from wp.ui import creation_gift as gb
 from wp.ui.brand_field import BrandField
 from wp.ui.brand_strip import BrandStrip
 from wp.ui.creation_bar import PurseBar
@@ -42,7 +43,6 @@ class ThingsPage(cw.Page):
         return "%s %s" % (text, unit) if unit else text
 
     def build_top(self, lay):
-        gm.switch(self, lay)
         lay.addWidget(self.purse())
 
     def build(self, lay):
@@ -51,17 +51,19 @@ class ThingsPage(cw.Page):
         strip.show_signs(self.session, self.tr)
         lay.addWidget(self.receipt())
         lay.addWidget(self.have())
+        lay.addWidget(gb.listing(self))
         lay.addWidget(self.shop())
         lay.addStretch(1)
 
     def purse(self):
         tr, ch = self.tr, self.session.character
-        total, left = self.win.draft["money"], ch.coins
+        total, left = self.win.draft["money"] + gifts.points(self.session, gifts.MONEY), ch.coins
         box, lay = cw.frame()
         big = cw.label(tr("creation.money_left", left=self.money(left), total=self.money(total)), "big")
         if left < 0:
             cp.state(big, cp.ERROR)
-        lay.addWidget(big)
+        big.setWordWrap(False)
+        lay.addWidget(cw.flow(big, gb.points_button(tr, self.win, self.session, gifts.MONEY, self.send)))
         shares = [(k, n, int(a)) for k, n, a in ct.shares(tr, self.session)]
         bar = PurseBar(self.win, shares, int(total), tr("creation.not_spent_money", n=self.money(max(0, left))),
                        tr("creation.purse_over", n=self.money(-left)) if left < 0 else "")
@@ -93,8 +95,9 @@ class ThingsPage(cw.Page):
             parts = [cw.label(thing.name, "row_label", False), cw.label(thing.place, "muted", False)]
             if thing.numbers:
                 parts.append(cw.label(thing.numbers, "muted", False))
-            if thing.gm:
-                parts.append(gm.mark(tr))
+            sign = gb.mark_of(tr, self.win, self.session, "items:" + thing.iid)
+            if sign is not None:
+                parts.append(sign)
             for key, command, params in thing.moves:
                 parts.append(cw.button(tr("creation.move." + key), lambda c=command, p=params: self.run(c, **p),
                                        focus="%s%d" % (key, n)))
@@ -170,12 +173,9 @@ class ThingsPage(cw.Page):
         if thing.numbers:
             parts.append(cw.label(thing.numbers, "muted", False))
         if thing.price is not None:
-            parts.append(cw.button(tr("creation.gm.give") if self.session.giving
-                                   else tr("creation.buy_for", n=self.money(thing.price)),
+            parts.append(cw.button(tr("creation.buy_for", n=self.money(thing.price)),
                                    lambda: self.take("catalog_buy", thing), focus="buy%d" % n))
-        if thing.price is None or not self.session.giving:
-            parts.append(cw.button(tr("creation.add_gift"), lambda: self.take("catalog_add", thing), focus="add%d" % n,
-                                   tip=tr("creation.add_gift_tip")))
+        parts.append(gb.button(tr, self.win, self.session, lambda: self.give(thing), focus="add%d" % n))
         lay.addWidget(cw.flow(*parts))
         if thing.warning:
             lay.addWidget(cw.flow(cw.label("%s %s" % (cp.KINDS["signs"]["warning"], thing.warning), "warning", False),
@@ -187,6 +187,10 @@ class ThingsPage(cw.Page):
     def take(self, command, thing):
         got = ui_data.take_params(self.session, thing.kind, thing.eid)
         return self.run(command, **got) if got else None
+
+    def give(self, thing):
+        got = ui_data.take_params(self.session, thing.kind, thing.eid)
+        return self.send("gift", do="catalog_buy", params=got) if got else None
 
     def to_training(self):
         self.win.go(3)

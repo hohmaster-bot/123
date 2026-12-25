@@ -31,9 +31,8 @@ from wp.catalog import item_fields as itf
 from wp.catalog import race_catalog as rcat
 from wp.catalog import schema
 from wp.catalog import skills_catalog as sc
-from wp.commands.base import CommandError, command, commit, pay_training
+from wp.commands.base import CommandError, command, commit, condition, is_gift, pay_money, pay_training
 from wp.commands.race_cmds import _granted
-from wp.core import decimals as dc
 from wp.core import training as tr
 from wp.model import ids
 from wp.model import races
@@ -119,7 +118,7 @@ def _race_ability(ch, entry, grants, cost, check):
         raise CommandError("already taken: %s" % a["id"], "feat_already_sheet", values=(a["id"],))
     need = a.get("needs", "")
     if check and need and not any(f.fid == need for f in ch.feats):
-        raise CommandError("%s needs %s first" % (a["id"], need), "needs_ability", values=(a["id"], need))
+        condition("%s needs %s first" % (a["id"], need), "needs_ability", values=(a["id"], need))
     granted = _granted(ch, a, grants, rid)
     new = races.take_ability(ch, rid, a, cost)     # package 40: with its statuses, pools, quirks, languages, speed
     feat = new.feats[-1]
@@ -155,12 +154,12 @@ def _training(ch, entry, check):
     if check:
         ok, why = trn.unlocked(ch, entry)
         if not ok:
-            raise CommandError("the training %s is locked" % entry["id"], "training_locked",
-                               values=(entry["id"],) + tuple(why[1]))
+            condition("the training %s is locked" % entry["id"], "training_locked",
+                      values=(entry["id"],) + tuple(why[1]))
         cap = trn.limit(ch, entry)
         if cap is not None and have + 1 > cap:
-            raise CommandError("the limit of %s is %d units" % (entry["id"], cap), "training_limit",
-                               values=(entry["id"], cap, have))
+            condition("the limit of %s is %d units" % (entry["id"], cap), "training_limit",
+                      values=(entry["id"], cap, have))
     old = trn.taken(ch, entry["id"])
     if old is not None:
         return replace(ch, trainings=tuple(replace(t, units=have + 1) if t.tid == entry["id"] else t
@@ -375,9 +374,11 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=
         return _buy_for_money(ch, kind, e, levels, statuses, organisation)
     cost = price(kind, e, ch)
     if cost is None:
-        raise CommandError("%s has no price in training" % e["id"], "no_price",
-                           values=(e.get("name") or e["id"],))      # package 50 (GP67): the name the player reads
-    if kind == "trainings":
+        if not is_gift():
+            raise CommandError("%s has no price in training" % e["id"], "no_price",
+                               values=(e.get("name") or e["id"],))  # package 50 (GP67): the name the player reads
+        cost = 0
+    elif kind == "trainings":
         cost = trn.price(ch, e)
     new = branded(ch, taken(ch, kind, e, grants, sub, int(cost), check=True, levels=levels), organisation)
     left = pay_training(ch.training, int(cost), tr.TRAINING)
@@ -401,10 +402,13 @@ def branded(before, after, organisation):
 def _buy_for_money(ch, kind, e, levels, statuses=(), organisation=None):
     cost = money_price(kind, e)
     if cost is None:
-        raise CommandError("%s has no price in money" % e["id"], "no_money_price", values=(e.get("name") or e["id"],))
+        if not is_gift():
+            raise CommandError("%s has no price in money" % e["id"], "no_money_price",
+                               values=(e.get("name") or e["id"],))
+        cost = 0
     new = branded(ch, taken(ch, kind, e, check=True, levels=levels, statuses=statuses), organisation)
-    new = replace(new, coins=dc.tidy(ch.coins - cost))
-    warn = list(_warned(new, kind, ch).get("warnings", ())) + (["money_negative"] if new.coins < 0 else [])
+    new = replace(new, coins=pay_money(ch.coins, cost))
+    warn = list(_warned(new, kind, ch).get("warnings", ())) + (["money_negative"] if new.coins < 0 and not is_gift() else [])
     return commit(new, "catalog_buy", "%s %s for %d money" % (kind, e["id"], cost),
                   dict({"kind": kind, "id": e["id"], "money": cost}, **({"warnings": warn} if warn else {})))
 

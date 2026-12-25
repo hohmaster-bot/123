@@ -10,6 +10,7 @@ rows(session) - the lines of the Training tab.
 from wp.catalog import catalog_view as cv
 from wp.catalog import store as cs
 from wp.i18n import i18n
+from wp.core import weapons as wpn
 from wp.model import mastery as mst
 from wp.model import records as rec
 
@@ -226,3 +227,14 @@ def use_texts(session, iid):
         name = group_name(session, w, lang)
         out[w] = i18n.t("mastery.named", lang, name=name) if mst.is_named(w) else name
     return out
+
+
+def levels(tr):
+    """((level, its name), ...) of the list "Level" of the editor mode."""
+    return tuple((n, tr("mastery.level.%d" % n)) for n in range(wpn.MAX_LEVEL + 1))
+
+
+def own_level(session, wid):
+    """(the level of a group without the gifts of talents, the part of it that comes from the basics of its parents)."""
+    n, level = mst.node(session.character, wid), mst.own_level(session.character, wid)
+    return level, 0 if n is None else max(0, level - n.weapon.grades)

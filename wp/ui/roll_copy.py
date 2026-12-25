@@ -119,14 +119,15 @@ def press_attack(win, run, rid):
 
 
 # ------------------------------------------------------------------ the damage (package 87A M6a)
-def throw_damage(win, run, moment, extra=(), crit=None):
+def throw_damage(win, run, moment, extra=(), crit=None, only=None):
     """The damage of an attack: one text with everything ticked, one command that pays it. Out of combat a damage without
-    a price only copies."""
+    a price only copies. only = the number of the one strike whose damage is thrown (package 87B: one of two weapons)."""
     tr, session = win.tr, win.session
     if moment is None:
         say(win, tr("strike.none"))
         return None
-    text, sids = st.damage(tr, session, moment, extra, crit, instead=not st.apart(session) and moment.lid is not None)
+    text, sids = st.damage(tr, session, moment, extra, crit, instead=not st.apart(session) and moment.lid is not None,
+                           only=only)
     if not text:
         say(win, tr("strike.no_hits"))
         return None
@@ -143,13 +144,13 @@ def throw_damage(win, run, moment, extra=(), crit=None):
     return text
 
 
-def row_damage(win, run, kind, oid, record="", extra=()):
+def row_damage(win, run, kind, oid, record="", extra=(), only=None):
     """The damage button of a row: of the last attack when it is that row, else the damage of the row as it is now."""
     session = win.session
     moment = st.last(win.tr, session)
     if not st.is_row(moment, kind, oid, record):
         moment = st.of_row(win.tr, session, kind, oid, record)
-    return throw_damage(win, run, moment, extra)
+    return throw_damage(win, run, moment, extra, only=only)
 
 
 def last_damage(win, run, crit=None):
@@ -189,9 +190,11 @@ def way_of(session, row):
 
 
 def attack_ways(win, run, rid):
-    """The two ways of pressing an attack of a weapon (package 83 E1) as menu entries: (text key, action)."""
+    """The other ways of pressing an attack of a weapon (package 83 E1; 87B: with both weapons) as menu entries: (text key,
+    action)."""
+    both = ((("way.double", lambda: copy_attack(win, run, rid, pd.DOUBLE)),) if pd.double(win.session, rid) else ())
     return (("way.aimed", lambda: copy_attack(win, run, rid, pd.AIMED)),
-            ("way.aggressive", lambda: copy_attack(win, run, rid, pd.AGGRESSIVE)))
+            ("way.aggressive", lambda: copy_attack(win, run, rid, pd.AGGRESSIVE))) + both
 
 
 def copy_standard(win, mid, record="", run=None):

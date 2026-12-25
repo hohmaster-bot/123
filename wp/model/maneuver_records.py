@@ -69,6 +69,11 @@ class Special:
     if_damage: int = 0
     only_way: str = ""                 # package 87A2: only with weapons used this way ("melee")
     die_set: str = ""                  # package 85: the weapon die becomes this one ("urona 1d12")
+    # package 87B B-1.13: a technique with two weapons of one kind = a double attack
+    pair_kinds: Tuple[str, ...] = ()   # both weapons are of one of these kinds; "unarmed" = both bare hands; "any" = any one kind
+    pair_less: int = 0                 # the penalties of two weapons are N less, never above 0
+    pair_free: bool = False            # no penalty at all
+    pair_full_str: bool = False        # the second weapon with the whole Str
 
     def __post_init__(self):
         freeze_fields(self, ("give_status",))
@@ -104,6 +109,7 @@ class Maneuver:
     special: Optional[Special] = None  # package 83 C
     until_level: int = 0               # package 85: from this level of the group it is offered no more; 0 = never
     moves: bool = False                # package 87A M3: a press is a movement too
+    icon: str = ""                     # package 87B: its picture ("" = of its weapon)
 
     def __post_init__(self):
         freeze_fields(self, ("extra",))

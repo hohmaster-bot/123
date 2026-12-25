@@ -4,7 +4,7 @@ A draft is plain data: a LIST OF CHOICES, never a changed character. build(draft
 nothing by running the SAME commands the program uses, so no price and no number is counted a second time.
 
 A step = {"key": int, "cmd": command id, "params": {...}, "of": "" | "race:<id>" | "class:<id>",
-"section": "" | "things", "gm": true when the GM gives it (wp/app/creation_gm.py)}. A catalog entry is kept by its id ({"take": [kind, id]}) and read from the catalog at
+"section": "" | "things", "gm": true when the GM gives it (wp/app/creation_gifts.py)}. A catalog entry is kept by its id ({"take": [kind, id]}) and read from the catalog at
 every build; a value that names a record an earlier step made (an item, a spell ...) is {"$ref": [key, collection, n]}.
 A refused step stays in the draft, gives nothing and costs nothing (Built.results says why).
 """
@@ -15,8 +15,8 @@ import os
 from dataclasses import dataclass, field, replace
 
 from wp import version
+from wp.app import creation_gifts as gifts
 from wp.app import ui_data
-from wp.app.creation_gm import given
 from wp.commands import CommandError
 from wp.commands import dispatch as character_dispatch
 from wp.commands import journal
@@ -292,6 +292,8 @@ def _level(run, draft):
 def _order(draft, step):
     """0: a choice of the race or the class; 1: training; 2: things; 3: training spent on a thing of this draft. In each
     part the gifts of the GM come first (package 87A2 B2), unless a gift stands on something bought."""
+    if step["cmd"] == gifts.GIVE_POINTS:         # the purse is full before anything is paid (package 87B)
+        return -1, 0
     things = {s["key"] for s in draft["steps"] if s["section"] == THINGS}
     refs = set(_refs(step["params"]))
     named = str(step["params"].get("wid", "")).startswith(NAMED)
@@ -320,13 +322,16 @@ def _apply(run, draft, step, session, made):
     before = run.ch
     ids_before = _ids(before)
     try:
-        done = given(run.ch, step["cmd"], params) if step.get("gm") else character_dispatch(run.ch, step["cmd"], **params)
+        if step.get("gm"):
+            run.ch, info = gifts.run(run.ch, step["cmd"], params)
+        else:
+            done = character_dispatch(run.ch, step["cmd"], **params)
+            run.ch, info = done.state, dict(done.info)
     except CommandError as e:
         return StepResult(False, e.reason, dict(e.params))
-    run.ch = done.state
     new = {coll: [i for i in found if i not in ids_before[coll]] for coll, found in _ids(run.ch).items()}
-    return StepResult(cost=before.training - run.ch.training, money=before.coins - run.ch.coins,
-                      info=dict(done.info), made=new)
+    return StepResult(cost=max(0, before.training - run.ch.training), money=max(0, before.coins - run.ch.coins),
+                      info=info, made=new)
 
 
 def _story(run, draft, session):

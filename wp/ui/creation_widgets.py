@@ -3,6 +3,8 @@ rebuilds itself without losing the focus and the scroll position."""
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
+from wp.app import creation_gifts as gifts
+from wp.i18n import i18n
 from wp.theme import qss
 from wp.ui import components as cp
 from wp.ui.flow_layout import FlowLayout
@@ -124,6 +126,15 @@ class Page(QWidget):
 
     def build_top(self, lay):
         """The fixed head of the page, above its scroll area (nothing for most pages)."""
+
+    def send(self, command, **params):
+        """A command of this page: a refusal and the warnings of a gift stand in the message line."""
+        r = self.session.dispatch(command, **params)
+        if not r.ok:
+            self.win.message(i18n.text_for(r, self.win.lang()))
+        elif r.info.get("unmet"):
+            self.win.message(gifts.unmet_text(self.tr, self.session, r.info, self.win.lang()))
+        return r
 
     def resized(self):
         """The width of the page changed (a page with columns arranges them again)."""
