@@ -42,7 +42,7 @@ SIZES = ((1024, 700), (1280, 720), (1366, 768), (1920, 1080), (2560, 1440))
 WIDTHS = tuple(range(1024, 2701, 7)) + (1365, 1366, 1919, 1920, 2559, 2560)
 OLD_BLOCK, OLD_WORK = (434, 442), (426, 410)     # the old tab block and its working area at 1366 x 768 (package 66 A6)
 SCROLL = i18n.t("layout.scroll", "ru", n="#", all="").split("#")[0]   # "shown ..." of a list that scrolls
-FULL = 16                                        # the tabs of the program (Downtime: package 86)
+FULL = 17                                        # the tabs of the program (Downtime: package 86)
 
 
 def tr(key, **params):
@@ -96,7 +96,7 @@ def _():
     return out
 
 
-@S.case("every-tab-at-2560", "package 66 A1, package 70 and 86 (16 tabs since Downtime; at 1920 the tabs that fit: the case above): at "
+@S.case("every-tab-at-2560", "package 66 A1, package 70 and 86 (17 tabs since the creatures; at 1920 the tabs that fit: the case above): at "
         "2560 every tab shows", FULL)
 def _():
     got = next(g for cid, w, h, g in SOME if (cid, w) == ("clementine", 2560))

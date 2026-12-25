@@ -5,16 +5,14 @@ from wp.commands import changes, press_cmds
 from wp.commands.action_cmds import pay_press
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import damage as dm
-from wp.core import effects as ef
+from wp.core import effects as ef, formula as fm
 from wp.core import magic as mg
 from wp.core import tick as tk
-from wp.model import bridge
-from wp.model import counted
+from wp.model import bridge, counted
 from wp.model import sheet_targets as stg
 from wp.model import derived_view as dv
 from wp.model import ids
 from wp.model import movement
-from wp.core import formula as fm
 from wp.model import formulas as fx
 from wp.model import blocks as blk
 from wp.model import pool_view as pv

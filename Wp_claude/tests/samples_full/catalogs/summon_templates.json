@@ -1,0 +1,77 @@
+{
+ "kind": "summon_templates",
+ "format": 1,
+ "app": "2026.12.25.2",
+ "title": "Mine",
+ "counter": 7,
+ "retired": [
+  "old_id"
+ ],
+ "meta": {
+  "note": "word"
+ },
+ "source": {
+  "id": "own_pack",
+  "name": "Own pack"
+ },
+ "entries": [
+  {
+   "id": "own_full",
+   "name": "word_name",
+   "sample": true,
+   "short_name": "word_short_name",
+   "source": "word_source",
+   "name_i18n": {
+    "ru": "word"
+   },
+   "module": "word_module",
+   "name_en": "word_name_en",
+   "text": "word_text",
+   "picture": "word_picture",
+   "tier": "companion",
+   "origin_kind": "own",
+   "origin": "word_origin",
+   "hp_max": "word",
+   "ac": "word",
+   "ac_cells": {
+    "ru": "word"
+   },
+   "touch": "word",
+   "flat_footed": "word",
+   "saves": {
+    "ru": "word"
+   },
+   "cmd": "word",
+   "cmb": "word",
+   "speeds": {
+    "ru": "word"
+   },
+   "attacks": [
+    "word"
+   ],
+   "skills": [
+    "word"
+   ],
+   "defences": [
+    "word"
+   ],
+   "offences": [
+    "word"
+   ],
+   "abilities": [
+    "word"
+   ],
+   "statuses": [
+    "word"
+   ],
+   "rounds": 3,
+   "bab": "word",
+   "inventory": [
+    "word"
+   ],
+   "gear": true,
+   "proficiency": "word_proficiency",
+   "notes": "word_notes"
+  }
+ ]
+}

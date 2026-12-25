@@ -1,0 +1,65 @@
+{
+ "kind": "spells",
+ "format": 1,
+ "app": "2026.12.25.2",
+ "title": "Mine",
+ "counter": 7,
+ "retired": [
+  "old_id"
+ ],
+ "meta": {
+  "note": "word"
+ },
+ "source": {
+  "id": "own_pack",
+  "name": "Own pack"
+ },
+ "entries": [
+  {
+   "id": "own_full",
+   "name": "word_name",
+   "sample": true,
+   "short_name": "word_short_name",
+   "source": "word_source",
+   "name_i18n": {
+    "ru": "word"
+   },
+   "module": "word_module",
+   "circle": 9,
+   "school": "word_school",
+   "mana_cost": 3,
+   "damage": [
+    "word"
+   ],
+   "description": "word_description",
+   "classes": [
+    "word"
+   ],
+   "casting_time": "word_casting_time",
+   "components": "word_components",
+   "range": "word_range",
+   "target": "word_target",
+   "area": "word_area",
+   "duration": "word_duration",
+   "save": "word_save",
+   "sr": "word_sr",
+   "book": "word_book",
+   "levels": "word_levels",
+   "status_block": [
+    "word"
+   ],
+   "hit": "melee",
+   "counts_attack": true,
+   "moves": true,
+   "use_cost": {
+    "ru": "word"
+   },
+   "usage": {
+    "ru": "word"
+   },
+   "pools": [
+    "word"
+   ]
+  }
+ ]
+}

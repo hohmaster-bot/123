@@ -9,3 +9,4 @@ build/
 dist/
 *.exe
 !Wp_claude/tests/compat/**
+!Wp_claude/tests/samples_full/catalogs/

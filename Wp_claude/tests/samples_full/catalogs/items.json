@@ -1,0 +1,131 @@
+{
+ "kind": "items",
+ "format": 1,
+ "app": "2026.12.25.2",
+ "title": "Mine",
+ "counter": 7,
+ "retired": [
+  "old_id"
+ ],
+ "meta": {
+  "note": "word"
+ },
+ "source": {
+  "id": "own_pack",
+  "name": "Own pack"
+ },
+ "entries": [
+  {
+   "id": "own_full",
+   "name": "word_name",
+   "sample": true,
+   "short_name": "word_short_name",
+   "source": "word_source",
+   "name_i18n": {
+    "ru": "word"
+   },
+   "module": "word_module",
+   "organisation": "word_organisation",
+   "kind": "shield",
+   "hands": 2,
+   "slot": "word_slot",
+   "weight_l": 2.5,
+   "quantity": 3,
+   "consumable": true,
+   "activation_day": 3,
+   "activation_decade": 3,
+   "effects_off": [
+    "word"
+   ],
+   "effects_on": [
+    "word"
+   ],
+   "on_use_status": "word_on_use_status",
+   "on_use": [
+    "word"
+   ],
+   "damage_parts": [
+    "word"
+   ],
+   "ignore_bag_weight": true,
+   "ilvl": 3,
+   "qualification_n": 3,
+   "base_slot_cost": 3,
+   "base_buff": true,
+   "text": "word_text",
+   "requirements": "word_requirements",
+   "hp": 3,
+   "durability": 3,
+   "rerolls": [
+    "word"
+   ],
+   "pools": [
+    "word"
+   ],
+   "natural_attacks": [
+    "word"
+   ],
+   "attack_stat": "word_attack_stat",
+   "icon": "word_icon",
+   "damage_stat": "word_damage_stat",
+   "damage_mult": "word",
+   "armor": 3,
+   "shield": 3,
+   "shield_type": "word_shield_type",
+   "natural": 3,
+   "max_dex": 3,
+   "skill_penalty": 3,
+   "armor_type": "word_armor_type",
+   "touch_bonus": 3,
+   "spell_penalty_mana": 3,
+   "spell_failure_pct": 3,
+   "speed_penalty_ft": 3,
+   "durable": true,
+   "condition_tag": "out_of_combat_only",
+   "aftermath": "word_aftermath",
+   "aftermath_ask": true,
+   "aftermath_rule": "lasted",
+   "aftermath_n": 3,
+   "usage": {
+    "ru": "word"
+   },
+   "groups": [
+    "word"
+   ],
+   "wkind": "word_wkind",
+   "required_level": 3,
+   "qualification": "word_qualification",
+   "qualification_abilities": [
+    "word"
+   ],
+   "finesse": true,
+   "price_sp": 2.5,
+   "damage_small": "word_damage_small",
+   "damage_medium": "word_damage_medium",
+   "crit_range": 3,
+   "crit_mult": 3,
+   "keen": true,
+   "range_ft": 3,
+   "dmg_type": "word_dmg_type",
+   "masterwork": true,
+   "enchant": 3,
+   "damage_small2": "word_damage_small2",
+   "damage_medium2": "word_damage_medium2",
+   "double": true,
+   "no_parry": true,
+   "damage_text": "word_damage_text",
+   "variable": [
+    "word"
+   ],
+   "attack_kind": "thrown",
+   "tags": [
+    "word"
+   ],
+   "triggers": [
+    "word"
+   ],
+   "brand": "word_brand",
+   "delete_when_empty": true
+  }
+ ]
+}

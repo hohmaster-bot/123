@@ -1,0 +1,76 @@
+{
+ "kind": "statuses",
+ "format": 1,
+ "app": "2026.12.25.2",
+ "title": "Mine",
+ "counter": 7,
+ "retired": [
+  "old_id"
+ ],
+ "meta": {
+  "note": "word"
+ },
+ "source": {
+  "id": "own_pack",
+  "name": "Own pack"
+ },
+ "entries": [
+  {
+   "id": "own_full",
+   "name": "word_name",
+   "sample": true,
+   "short_name": "word_short_name",
+   "source": "word_source",
+   "name_i18n": {
+    "ru": "word"
+   },
+   "module": "word_module",
+   "duration": "long_rest",
+   "source_kind": "other",
+   "full_ticks": 3,
+   "effects": [
+    "word"
+   ],
+   "per_tick_hp": 3,
+   "per_tick_dice": "1d6",
+   "charges_max": 3,
+   "charge_source": "word_charge_source",
+   "charge_per_round": 3,
+   "cooldown_rounds": 3,
+   "temp_hp_stacks": true,
+   "ignores_iterative": true,
+   "attacks": 3,
+   "ends_on_move": true,
+   "iterative_limit": 3,
+   "strike": {
+    "ru": "word"
+   },
+   "refresh_on_reuse": true,
+   "tags": [
+    "word"
+   ],
+   "rerolls": [
+    "word"
+   ],
+   "pools": [
+    "word"
+   ],
+   "natural_attacks": [
+    "word"
+   ],
+   "description": "word_description",
+   "kind": "timer",
+   "escape_dc": "word_escape_dc",
+   "aftermath": "word_aftermath",
+   "aftermath_ask": true,
+   "aftermath_rule": "lasted",
+   "aftermath_n": 3,
+   "own_source": "word_own_source",
+   "keep_on_long_rest": true,
+   "one_shot": [
+    "word"
+   ],
+   "text": "word_text"
+  }
+ ]
+}

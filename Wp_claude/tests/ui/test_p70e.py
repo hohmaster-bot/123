@@ -255,9 +255,9 @@ def _more():
     return out, last, shown, "settings" in w.page_windows
 
 
-S.case("more", "owner: 'Esche' only when the tabs do not fit (at 2560 all 16 stand in the row, no 'Esche'); nothing is cut; a tab "
+S.case("more", "owner: 'Esche' only when the tabs do not fit (at 2560 all 17 stand in the row, no 'Esche'); nothing is cut; a tab "
        "chosen there comes into the row; the catalog and the settings are there too",
-       ([(16, True, ["skills", "spells"], True)] * 4, True, ("training", True, True), True))(_more)
+       ([(17, True, ["skills", "spells"], True)] * 4, True, ("training", True, True), True))(_more)
 
 
 # ------------------------------------------------------------------ E: the sizes

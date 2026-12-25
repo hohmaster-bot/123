@@ -1,0 +1,61 @@
+{
+ "kind": "classes",
+ "format": 1,
+ "app": "2026.12.25.2",
+ "title": "Mine",
+ "counter": 7,
+ "retired": [
+  "old_id"
+ ],
+ "meta": {
+  "note": "word"
+ },
+ "source": {
+  "id": "own_pack",
+  "name": "Own pack"
+ },
+ "entries": [
+  {
+   "id": "own_full",
+   "name": "word_name",
+   "sample": true,
+   "short_name": "word_short_name",
+   "source": "word_source",
+   "name_i18n": {
+    "ru": "word"
+   },
+   "module": "word_module",
+   "hit_die": 3,
+   "bab_growth": "poor",
+   "saves": {
+    "ru": "word"
+   },
+   "spellbook": true,
+   "divine": true,
+   "spell_failure_mode": "zero_balance",
+   "own_professionalism": true,
+   "notes": "word_notes",
+   "typed_numbers": true,
+   "professionalism_text": "word_professionalism_text",
+   "name_en": "word_name_en",
+   "text": "word_text",
+   "spells_known": {
+    "ru": "word"
+   },
+   "bab": 3,
+   "fort": 3,
+   "ref": 3,
+   "will": 3,
+   "caster": "slots",
+   "mana": 3,
+   "cantrip_charge": "word_cantrip_charge",
+   "circle_table": [
+    "word"
+   ],
+   "mana_table": [
+    "word"
+   ],
+   "tables_note": "word_tables_note"
+  }
+ ]
+}

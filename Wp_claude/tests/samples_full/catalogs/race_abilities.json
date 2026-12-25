@@ -1,0 +1,75 @@
+{
+ "kind": "race_abilities",
+ "format": 1,
+ "app": "2026.12.25.2",
+ "title": "Mine",
+ "counter": 7,
+ "retired": [
+  "old_id"
+ ],
+ "meta": {
+  "note": "word"
+ },
+ "source": {
+  "id": "own_pack",
+  "name": "Own pack"
+ },
+ "entries": [
+  {
+   "id": "own_full",
+   "name": "word_name",
+   "sample": true,
+   "short_name": "word_short_name",
+   "source": "word_source",
+   "name_i18n": {
+    "ru": "word"
+   },
+   "module": "word_module",
+   "text_only": "word_text_only",
+   "race": "word_race",
+   "ability_id": "word_ability_id",
+   "name_en": "word_name_en",
+   "text": "word_text",
+   "price": 3,
+   "needs": "word_needs",
+   "auto": true,
+   "effects": [
+    "word"
+   ],
+   "triggers": [
+    "word"
+   ],
+   "usage": {
+    "ru": "word"
+   },
+   "rerolls": [
+    "word"
+   ],
+   "grants_feats": [
+    "word"
+   ],
+   "rest_note": "word_rest_note",
+   "held_by": "word_held_by",
+   "statuses": [
+    "word"
+   ],
+   "pools": [
+    "word"
+   ],
+   "natural_attacks": [
+    "word"
+   ],
+   "quirks": [
+    "word"
+   ],
+   "languages": [
+    "word"
+   ],
+   "speed": 3,
+   "type_tags": [
+    "word"
+   ],
+   "choice": "stat"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "kind": "organizations",
+ "format": 1,
+ "app": "2026.12.25.2",
+ "title": "Mine",
+ "counter": 7,
+ "retired": [
+  "old_id"
+ ],
+ "meta": {
+  "note": "word"
+ },
+ "source": {
+  "id": "own_pack",
+  "name": "Own pack"
+ },
+ "entries": [
+  {
+   "id": "own_full",
+   "name": "word_name",
+   "sample": true,
+   "short_name": "word_short_name",
+   "source": "word_source",
+   "name_i18n": {
+    "ru": "word"
+   },
+   "module": "word_module",
+   "name_en": "word_name_en",
+   "link": "word_link",
+   "text": "word_text",
+   "effects": [
+    "word"
+   ],
+   "lines": [
+    "word"
+   ],
+   "stamp_form": "star",
+   "stamp_color": "white"
+  }
+ ]
+}

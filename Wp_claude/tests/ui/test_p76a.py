@@ -36,7 +36,7 @@ def cells(s, *held):
 
 
 @S.case("table", "one table: four actions of the modes, the four pages, the eight cells of the panel, the six shipped menus (package 81), the "
-        "full window; each has a key or \"none\" and the three buttons", (4 + 4 + 8 + 6 + 1, "Ctrl+Alt+H", 3, True))
+        "full window; the creatures (package 89A); each has a key or \"none\" and the three buttons", (4 + 4 + 8 + 6 + 1 + 1, "Ctrl+Alt+H", 3, True))
 def _():
     s, w, m = lite("table")
     box = table(m)
