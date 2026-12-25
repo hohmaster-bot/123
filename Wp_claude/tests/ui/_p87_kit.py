@@ -10,7 +10,7 @@ from dataclasses import replace  # noqa: E402
 
 import _p74_kit as kit  # noqa: E402
 
-from PySide6.QtCore import QEvent, QPoint, QPointF, Qt  # noqa: E402
+from PySide6.QtCore import QCoreApplication, QEvent, QPoint, QPointF, Qt  # noqa: E402
 from PySide6.QtGui import QMouseEvent  # noqa: E402
 
 from wp.app import strike_wheel as sw  # noqa: E402
@@ -27,8 +27,17 @@ CENTRE = QPoint(683, 384)
 KEY = 7
 
 
+LAST = []                              # the window of the case before: it goes, or each case is slower than the last
+
+
 def fighter(tag, techniques=0, second=True, tail=True, boost=False, fight=True):
+    while LAST:
+        old = LAST.pop()
+        old.close()
+        old.deleteLater()
+        QCoreApplication.sendPostedEvents(old, QEvent.DeferredDelete)
     s, w = strong(tag)
+    LAST.append(w)
     one = weapon(s, w, "Saw", damage_medium="2d6")
     two = weapon(s, w, "Knife", damage_medium="1d4") if second else None
     w.set_setting("roll_damage_way", "apart")

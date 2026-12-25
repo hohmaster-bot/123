@@ -70,26 +70,14 @@ def _():
     return first, lit, rolls(w), w.clipboard.count
 
 
-@S.case("no-strip", "before an attack there is no line of ticks; after it \"crit\" and nothing else for a plain character",
-        (0, ["crit"]))
+@S.case("no-strip", "before an attack there is no line of ticks; after it none either for a plain "
+                    "character (package 87B: the player throws the crit himself)", (0, []))
 def _():
     s, w, it = fighter("nostrip")
     before = len(strip(w))
     widgets(w, it)["button"].click()
     kit.settle()
     return before, list(strip(w))
-
-
-@S.case("crit", "the tick crit: the confirmation and the damage as usual; the tick goes off after it", (["1d20+3", "2d6+3"], False))
-def _():
-    s, w, it = fighter("crit")
-    widgets(w, it)["button"].click()
-    kit.settle()
-    strip(w)["crit"].click()
-    kit.settle()
-    widgets(w, it)["damage"].click()
-    kit.settle()
-    return rolls(w), strip(w)["crit"].isChecked()
 
 
 @S.case("switch", "a tick is the status itself: on in both places, the button shows the macro at once, the price goes with the "
@@ -149,7 +137,7 @@ def _():
 
 @S.case("new-round", "the line of the ticks goes with the round", (True, False))
 def _():
-    s, w, it = fighter("round")
+    s, w, it = fighter("round", strike("x", double=True))
     widgets(w, it)["button"].click()
     kit.settle()
     first = bool(strip(w))
@@ -179,7 +167,7 @@ def _():
 
 
 @S.case("together", "the old way: the attack throws the damage too; no line without switches; with one a new damage \"in place of "
-                    "the last one\"", (["1d20cs>20+3", "2d6+3"], {}, ["crit", "sid:x"], True))
+                    "the last one\"", (["1d20cs>20+3", "2d6+3"], {}, ["sid:x"], True))
 def _():
     s, w, it = fighter("together")
     w.set_setting("roll_damage_way", "together")
@@ -215,7 +203,8 @@ def _():
     return rolls(w)
 
 
-@S.case("cells", "the quick panel: movement, the damage of the last attack, the crit", (1, ["2d6+3"], ["1d20+3", "2d6+3"]))
+@S.case("cells", "the quick panel: movement, the damage of the last attack; a cell with the crit of an older "
+                 "version looks empty, says why and throws nothing", (1, ["2d6+3"], ["2d6+3"], ("", True)))
 def _():
     from wp.ui import quick_run
     s, w, it = fighter("cells")
@@ -227,23 +216,33 @@ def _():
         quick_run.press(panel, 0, {"kind": "command", "id": cid})
         kit.settle()
         out.append(s.character.moves_round if cid == "move" else rolls(w))
-    return tuple(out)
+    from wp.app import quick_cells as qc
+    st_ = qc.state(s, w.tr, "ru", {"kind": "command", "id": "last_crit", "name": "x"})
+    return tuple(out) + ((st_.name, st_.why == w.tr("quick.retired.last_crit")),)
 
 
-@S.case("folded", "a small window: the menu of the folded attacks holds the damage of the last attack and the crit",
-        (False, ["2d6+3"], ["1d20+3", "2d6+3"]))
+@S.case("folded", "a small window: the menu of the folded attacks holds the damage of the last attack", (False, ["2d6+3"], False))
 def _():
     s, w, it = fighter("folded")
     b = w.blocks["combat"]
     b._popup = lambda menu, at: None
     before = "damage" in b.open_attacks()
     widgets(w, it)["button"].click()
-    out = []
-    for key in ("damage", "crit"):
-        w.clipboard.text = ""
-        b.open_attacks()[key].trigger()
-        out.append(rolls(w))
-    return before, out[0], out[1]
+    w.clipboard.text = ""
+    acts = b.open_attacks()
+    acts["damage"].trigger()
+    return before, rolls(w), "crit" in acts
+
+
+@S.case("crit-words", "the crit is only words: the range, the multiplier and what the confirmation gets (x2 +0, x3 +4)",
+        (True, True))
+def _():
+    s, w, it = fighter("critwords")
+    first = widgets(w, it)["crit"].text()
+    s.character = replace(s.character, items=tuple(replace(x, crit_mult=3, crit_range=19) if x.iid == it.iid else x
+                                                   for x in s.character.items))
+    show(w)
+    return "20 \u00d72" in first and first.endswith("+0"), "19-20 \u00d73" in widgets(w, it)["crit"].text() and widgets(w, it)["crit"].text().endswith("+4")
 
 
 @S.case("smallest", "the smallest window: the damage and the healing stand once, under the HP; the new round and the movement stay",
@@ -275,7 +274,7 @@ def _():
     return tuple(out)
 
 
-@S.case("lite", "Lite: the same two buttons, the ticks and the movement", (["2d6+3"], ["crit"], 1))
+@S.case("lite", "Lite: the same two buttons, no ticks of a plain character and the movement", (["2d6+3"], [], 1))
 def _():
     s, w, it = fighter("lite")
     m = lite_mode.of(w)

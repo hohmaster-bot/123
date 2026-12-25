@@ -1,6 +1,6 @@
-"""The line under the last attack (package 87A M6; wp/app/strikes.py): the ticks "crit", the switches of the damage and "which
+"""The line under the last attack (package 87A M6; wp/app/strikes.py): the switches of the damage and "which
 strikes hit"; with a title and a damage button of its own where its row is not in the list. One line, never a question.
-fill(...) -> its widgets by a key: title, damage, crit, sid:<status id>, hit:<n>."""
+fill(...) -> its widgets by a key: title, damage, sid:<status id>, hit:<n>."""
 from PySide6.QtWidgets import QLabel, QPushButton
 
 from wp.app import strikes as st
@@ -45,8 +45,6 @@ def fill(line, tr, win, session, run, moment, titled):
         text = tr("strike.damage", text=st.button_text(tr, session, moment))
         out["damage"] = damage_button(win, run, text, lambda: rc.throw_damage(win, run, moment), True)
     now = st.state(session, moment)
-    out["crit"] = _tick(tr("strike.crit"), now["crit"], tr("strike.crit_tip"),
-                        lambda on: _mark(win, session, moment, crit=on))
     for t in st.ticks(tr, session, moment):
         tip = "\n".join(x for x in (t["name"], t["why"], t["tip"]) if x)
         out["sid:" + t["sid"]] = _tick(t["name"], t["on"], tip, lambda on, s=t["sid"]: switch(run, s, on),

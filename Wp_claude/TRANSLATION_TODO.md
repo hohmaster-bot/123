@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4358)
+## Лишние ключи (нигде не нужны) (4355)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -2949,7 +2949,6 @@
 - `quick.choose_title`
 - `quick.command.combat`
 - `quick.command.injuries`
-- `quick.command.last_crit`
 - `quick.command.last_damage`
 - `quick.command.redo`
 - `quick.command.restore_actions`
@@ -3018,6 +3017,7 @@
 - `quick.pick_note.stance`
 - `quick.pick_note.status`
 - `quick.put`
+- `quick.retired.last_crit`
 - `quick.roll`
 - `quick.search`
 - `quick.size_cells`
@@ -3792,9 +3792,6 @@
 - `std.tip`
 - `std.with_weapon`
 - `strike.charges`
-- `strike.confirm`
-- `strike.crit`
-- `strike.crit_tip`
 - `strike.damage`
 - `strike.damage_row_tip`
 - `strike.damage_tip`

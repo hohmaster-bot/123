@@ -359,9 +359,9 @@ same tick. A free attack by a maneuver is not built.
   thrown from. A switch with a price is paid by the throw and goes off; a free one stays on. First the maximum with all
   bonuses, then x2; the x2 takes the add-ons too. Tests (3d6+9): `3d6+9`, `(3d6+9)*2`, `18+9`, `(18+9)*2` = 54,
   `(3d6+9+1d8)*2`.
-- The tick «крит» [OWNER, replaces every multiplying by a crit]: a crit multiplies NO damage. It throws the confirmation (the
-  attack roll once more, +0 for a weapon x2, +4 for x3, +8 for x4) and the damage unchanged. Test: longbow x3, +7, 1d8+3:
-  `1d20+7+4` and `1d8+3`. No sum with the first roll, no degree of an injury, no question about sizes.
+- NO CRIT IN THE PROGRAM [OWNER 2026-12-24, 87B, replaces the tick «крит» of 87A: "I would forget the crit and remove it, too
+  much trouble. Write into the description of the attack that the confirmation is such and such, and that is all"]. The line of
+  an attack says «крит 19-20 ×2, подтверждение +0» (×3: +4, ×4: +8); the player throws it himself; no damage is multiplied.
 - Several strikes or targets: «Попало: 1 2 3», the damage that many times. A new round takes the last attack away (the
   combat log still throws its damage again).
 - Together (the old way): the free switches that are on are in the first damage; the ticks throw a new one «вместо прошлого».

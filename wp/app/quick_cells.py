@@ -54,6 +54,7 @@ def load(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "
 
 DATA = load()
 COMMANDS = {c["id"]: c for c in DATA["commands"]}
+RETIRED = {"last_crit": "quick.retired.last_crit"}         # a command that is gone: its cell looks empty and says why
 
 
 # ------------------------------------------------------------------ the layout
@@ -451,8 +452,8 @@ def state(session, tr, lang, cell):
     if not cell:
         return None
     if not known(cell):
-        text = tr("quick.unknown")
-        return State(text, dim=True, why=text, gone=True, unknown=True)
+        text = tr(RETIRED.get(cell["id"], "quick.unknown"))
+        return State("" if cell["id"] in RETIRED else text, dim=True, why=text, gone=True, unknown=True)
     got = None
     if cell["kind"] in MORE:
         from wp.app import quick_more

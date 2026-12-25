@@ -64,15 +64,23 @@ def short_price(tr, row):
     return ", ".join(out)
 
 
+def hit_words(m, i):
+    """"+5" of a technique with its weapon number i: the attack or the combat maneuver; "" = it rolls nothing."""
+    if m["roll"] == "none":
+        return ""
+    _name, _hit, _damage, check = m["weapons"][i]
+    return num.signed(check if m["roll"] == "cmb" else m["rows"][i]["to_hit"]) or "+0"
+
+
 def _attack(session, tr, cell):
     r = next((r for r in qm.attacks(session) if r["id"] == cell["id"]), None)
     if r is None:
         return ()
     ch, rid, out = session.character, r["id"], []
     for m in marked_first(session, qm.maneuvers(session)):
-        if m["roll"] != "" or rid not in m["records"] or sr.need_of(m, rid):     # below its level: the list has it
+        if not m["weapon"] or rid not in m["records"] or sr.need_of(m, rid):     # below its level: the list has it
             continue
-        hit = num.signed(m["rows"][m["records"].index(rid)]["to_hit"])
+        hit = hit_words(m, m["records"].index(rid))
         why = sr.why_with(tr, m, rid).replace(NL, "; ")
         out.append(Way(m["name"], short_price(tr, m), hit, (SPECIAL, m["id"], rid),
                        NL.join(qm.maneuver_lines(tr, m)), why))

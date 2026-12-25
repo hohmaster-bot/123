@@ -406,6 +406,7 @@
      "ICON": "px, the picture of the tray icon (UI, not a rule; package 75)"
     },
     "wp/ui/attack_list.py": {
+      "D20": "the most a d20 shows, for the words 19-20 (package 87B)",
       "CUT": "UI, not a rule; package 84",
      "INDENT": "px before a special attack under its weapon (UI, not a rule; package 83)"
     },

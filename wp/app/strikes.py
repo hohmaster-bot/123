@@ -229,10 +229,10 @@ def of_row(tr, session, kind, oid, record="", way="", whole=False, targets=1):
 
 # ------------------------------------------------------------------ the ticks
 def state(session, moment):
-    """{"crit": bool, "missed": the numbers of the strikes that did not hit} of this attack; another attack = afresh."""
+    """{"missed": the numbers of the strikes that did not hit} of this attack; another attack = afresh."""
     kept = session.strike_ticks
     if moment is None or kept.get("lid") != moment.lid or moment.lid is None:
-        return {"lid": None if moment is None else moment.lid, "crit": False, "missed": ()}
+        return {"lid": None if moment is None else moment.lid, "missed": ()}
     return kept
 
 
@@ -361,11 +361,10 @@ def button_text(tr, session, moment, extra=()):
         return rt.damage_formula(tr, hit.row, mods=mods_of(_chosen(session, moment, hit, extra)))
 
 
-def damage(tr, session, moment, extra=(), crit=None, instead=False, only=None):
+def damage(tr, session, moment, extra=(), instead=False, only=None):
     """(the text, the ids of the switches in it) of the damage of this attack, "" = every strike is unticked."""
     now, fmt = state(session, moment), session.setting("roll_format")
     instead = instead or bool(now.get("thrown"))       # package 87B: thrown with the attack already
-    crit = now["crit"] if crit is None else crit
     out, sids = [], []
     for n, hit in enumerate(moment.hits):
         if n in now["missed"] if only is None else n != only:
@@ -376,8 +375,6 @@ def damage(tr, session, moment, extra=(), crit=None, instead=False, only=None):
         if len(moment.hits) > 1 and only is None:
             row = dict(row, name="%s %d/%d" % (row["name"], n + 1, len(moment.hits)))
         with rd.using(moment.then):
-            if crit:
-                out.append(rt.confirm(tr, row, fmt))
             texts = [str(s.strike.get("text") or "") for s in chosen] + list(row.get("said", ()))
             out.append(rt.damage(tr, row, mods_of(chosen), texts, fmt, instead))
     return rt.NL.join(out), tuple(sids)

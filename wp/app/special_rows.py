@@ -28,6 +28,8 @@ def facts(ch, m, view):
         gives.append(("status", 0, str(sp.give_status["name"])))
     titles = {f.fid: f.title or f.fid for f in ch.feats}
     return {"pair": bool(sp.pair_kinds), "of_group": m.required_group, "icon": m.icon,       # package 87B
+            # an attack with a weapon (wheel F2, under the weapon in the list), else one of the usual maneuvers (F4)
+            "weapon": bool(sp.roll == "" or m.required_group or m.required_tags or sp.only_kinds),
             "targets": max(1, ch.target_counts.get(m.mid, 1)) if sp.targets else 0,     # package 87A: the last answer
             "moves": m.moves, "maxed": sp.max_damage, "if": (sp.if_text, sp.if_to_hit, sp.if_damage),
             "roll": sp.roll, "damage_mode": sp.damage_mode, "records": tuple(w.record for w in view.weapons),

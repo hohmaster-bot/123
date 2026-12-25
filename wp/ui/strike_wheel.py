@@ -115,6 +115,8 @@ class StrikeWheel(RadialMenu):
         win, run, key, rid = self.win, host.run, cell.key, arm.rid
         what, oid = ("maneuver", key[1]) if key[0] == sw.SPECIAL else ("attack", rid)
         extra = (boost.sid,) if boost is not None else ()
+        if what == "maneuver" and not cell.hit:            # it rolls nothing: its text, its price and its damage are one press
+            return rc.copy_maneuver(win, oid, run=run, record=rid)
         if part == sw.BOTH and len(cell.halves) == 1:      # only one of the two is there
             part = cell.halves[0]
         if part == sw.HURT:

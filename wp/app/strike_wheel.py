@@ -158,7 +158,7 @@ def _double_text(tr, rows):
 
 def _techniques(session, tr, arm, last, gone):
     ch, out = session.character, []
-    for m in rw.marked_first(session, [r for r in ar.rows(session) if r["kind"] == "maneuver" and r["roll"] == ""]):
+    for m in rw.marked_first(session, [r for r in ar.rows(session) if r["kind"] == "maneuver" and r["weapon"]]):
         if "%s:%s" % (SPECIAL, m["id"]) in gone:
             continue
         lines = NL.join(qm.maneuver_lines(tr, m))
@@ -173,9 +173,9 @@ def _techniques(session, tr, arm, last, gone):
                 continue
         i = m["records"].index(arm.rid)
         row, second = dict(m["rows"][i], pair_of=m["pair"]), m["seconds"][i]
-        hits = [x["to_hit"] for x in (row, second) if x]
+        hits = [rw.hit_words(m, i)] + ([num.signed(second["to_hit"]) or "+0"] if second else [])
         hurts = m["damage_mode"] != "none"
-        out.append(Cell((SPECIAL, m["id"]), m["name"], " / ".join(num.signed(x) if x else "+0" for x in hits), hurts, row,
+        out.append(Cell((SPECIAL, m["id"]), m["name"], " / ".join(x for x in hits if x), hurts, row,
                         _boosts(tr, session, last, "maneuver", m["id"], arm.rid, row) if hurts else (), mark, price,
                         sr.why_with(tr, m, arm.rid).replace(NL, "; "), lines))
     return tuple([c for c in out if not c.why] + [c for c in out if c.why])

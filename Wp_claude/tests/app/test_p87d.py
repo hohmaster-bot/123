@@ -1,5 +1,5 @@
 """Package 87A M6: the damage as a throw of its own, letter by letter (RULES/combat.md "Damage as a throw of its own"): x2,
-the maximum, both, an add-on, the confirmation of a crit (x2 +0, x3 +4, x4 +8, the damage never multiplied); the numbers are
+the maximum, both, an add-on; the numbers are
 those of the attack, not of the press; prices, uses, undo, the lines of the combat log.
 By hand: Str 16 (+3); the blade 3d6 with +6 = 3d6+9, maximum 18. Run: python Wp_claude/tests/app/test_p87d.py"""
 import os
@@ -80,19 +80,6 @@ def _():
     one = formula(s)
     s.dispatch("activate_status", sid="b")
     return one, formula(s)
-
-
-@S.case("crit", "the confirmation: the attack once more, +0 / +4 / +8 for x2 / x3 / x4; the damage is as usual",
-        (("1d20+3", "3d6+9"), ("1d20+3+4", "3d6+9"), ("1d20+3+8", "3d6+9")))
-def _():
-    out = []
-    for mult in (2, 3, 4):
-        s = session(item=blade(mult))
-        s.settings("settings_set", key="roll_format", value="rolls")
-        text, _sids = st.damage(tr, s, attack(s), crit=True)
-        lines = text.split(rt.NL)
-        out.append(tuple(x.split(" ")[1].replace("cs>20", "") for x in lines))
-    return tuple(out)
 
 
 @S.case("then", "a status that ends between the attack and the damage still counts: +5 then, 3d6+14", ("3d6+14", "3d6+9"))

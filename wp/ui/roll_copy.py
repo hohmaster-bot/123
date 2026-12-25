@@ -142,14 +142,14 @@ def press_attack(win, run, rid):
 
 
 # ------------------------------------------------------------------ the damage (package 87A M6a)
-def throw_damage(win, run, moment, extra=(), crit=None, only=None):
+def throw_damage(win, run, moment, extra=(), only=None):
     """The damage of an attack: one text with everything ticked, one command that pays it. Out of combat a damage without
     a price only copies. only = the number of the one strike whose damage is thrown (package 87B: one of two weapons)."""
     tr, session = win.tr, win.session
     if moment is None:
         say(win, tr("strike.none"))
         return None
-    text, sids = st.damage(tr, session, moment, extra, crit, instead=not st.apart(session) and moment.lid is not None,
+    text, sids = st.damage(tr, session, moment, extra, instead=not st.apart(session) and moment.lid is not None,
                            only=only)
     if not text:
         say(win, tr("strike.no_hits"))
@@ -176,9 +176,9 @@ def row_damage(win, run, kind, oid, record="", extra=(), only=None, way=None):
     return throw_damage(win, run, moment, extra, only=only)
 
 
-def last_damage(win, run, crit=None):
-    """A key, a cell and an item of a wheel: "damage of the last attack", also with the crit."""
-    return throw_damage(win, run, st.last(win.tr, win.session), crit=crit)
+def last_damage(win, run):
+    """A key, a cell and an item of a wheel: "damage of the last attack"."""
+    return throw_damage(win, run, st.last(win.tr, win.session))
 
 
 def free_choices(tr, session):

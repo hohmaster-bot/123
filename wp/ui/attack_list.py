@@ -13,6 +13,7 @@ from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import attack_rows as ar
 from wp.app.attack_words import FIXED, line_label
+from wp.app.roll_text import confirm_bonus
 from wp.app import icons as ic
 from wp.app import quick_more as qm
 from wp.app import special_rows as sr
@@ -121,8 +122,13 @@ def damage_tip(tr, r):
             + "".join(NL + x for x in parts_tip(tr, r)))
 
 
+D20 = 20                               # the most a d20 shows
+
+
 def crit_text(tr, r):
-    return tr("attack.crit", range=r["crit_range"], mult=r["crit_mult"])
+    """"crit 19-20 x2, confirmation +0" (package 87B: the player throws it himself)."""
+    low = r["crit_range"]
+    return tr("attack.crit", range="%d-%d" % (low, D20) if low < D20 else D20, mult=r["crit_mult"], bonus="%+d" % confirm_bonus(r))
 
 
 def cut(text, most=CUT):
@@ -191,7 +197,7 @@ class AttackList(QWidget):
         self.widgets = {}
         self.moment = st.shown(tr, session) if session is not None else None      # package 87A: the last attack
         self.strip_at = None
-        specials = [r for r in self.rows if r["kind"] == "maneuver" and r["roll"] == "" and r["rows"]]
+        specials = [r for r in self.rows if r["kind"] == "maneuver" and r["weapon"] and r["rows"]]
         folded = tuple(session.setting("special_folded")) if session is not None else ()
         placed = set()                     # package 83 C3: shown under its weapon, not again below
         main = ""                          # the attack an off hand belongs to

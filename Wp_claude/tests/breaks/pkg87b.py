@@ -17,4 +17,6 @@ ENTRIES = [
          rule="8: what a boost costs is paid by the press that throws it"),
     dict(id="p87b-both-one-throw", file="wp/ui/roll_copy.py", old="    text = rt.NL.join(x for x in (text, hurt) if x)\n    ",
          new="    ", suites=W, rule="8: the big part = the attack and the damage at once"),
+    dict(id="p87b-cmb-elsewhere", file="wp/app/special_rows.py", old='sp.roll == "" or m.required_group', new='sp.roll == "" and m.required_group',
+         suites=W, rule="4: a technique of a style that rolls the combat maneuver is an attack of its weapon"),
 ]

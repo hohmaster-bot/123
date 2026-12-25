@@ -132,15 +132,6 @@ def confirm_bonus(row):
     return int(row["crit_hint"] or 0)
 
 
-def confirm(tr, row, fmt=ROLLS):
-    """The confirmation of a crit: the numbers of the attack once more and the bonus of the weapon. Nothing is multiplied."""
-    formula = die() + _term(row["to_hit"]) + _term(confirm_bonus(row))
-    what = tr("strike.confirm", mult=row["crit_mult"], bonus="%+d" % confirm_bonus(row))
-    if fmt == LABELS:
-        return "%s: %s [[%s]]" % (clean(row["name"]), clean(what), formula)
-    return _roll(formula, clean(row["name"]), what)
-
-
 def damage(tr, row, mods=PLAIN, texts=(), fmt=ROLLS, instead=False):
     """The damage of one hit as a throw of its own; texts = the words of the switches; instead = "in place of the last"."""
     name, words = clean(row["name"]), mods_words(tr, mods)

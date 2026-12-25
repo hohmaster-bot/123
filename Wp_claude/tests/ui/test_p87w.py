@@ -53,7 +53,7 @@ def _():
     k.up()
     did = thrown(s)[n:]
     s.undo()
-    return rolls(w), did, replace(s.character, log=was.log) == was
+    return rolls(w), did, replace(s.character, log=was.log, log_seq=was.log_seq) == was
 
 
 @S.case("release", "no click: the key let go over a cell = its attack and damage, over a half = that half; over the middle nothing",
@@ -79,7 +79,7 @@ def _():
 
 @S.case("middle", "at the start the ordinary attack with the first thing; then the last one; an undo brings the one before; the "
                   "last attack is repeated with ITS weapon although the wheel is turned to another",
-        (("Saw", ORD), ("Knife", AIM), "Tail", ["1d20-2", "1d20"], ("Saw", ORD)))
+        (("Saw", ORD), ("Knife", AIM), "Tail", ["1d20-8", "1d20cs>19"], ("Saw", ORD)))   # the third attack: 3 - 1 (aimed) - 10; lucky from 19
 def _():
     s, w, _a, _b = fighter("middle")
     k = Key(w)
@@ -160,8 +160,9 @@ def _():
     return before, rolls(w), next(x for x in s.character.statuses if x.sid == "scout").active
 
 
-@S.case("boost-both", "a boost of the attack and of the damage: +5 = the attack with it, the middle part = both, the damage",
-        (["1d20+5", "1d20"], ["1d20+5", "1d20", "2d6+5"], ["2d6+5"], (("hit", "both", "hurt"), "+5")))
+@S.case("boost-both", "a boost of the attack and of the damage: +5 = the attack with it, the middle part = both (the second attack: "
+                      "3 + 2 - 5), the damage",
+        (["1d20+5", "1d20"], ["1d20", "1d20", "2d6+3+2"], ["2d6+3+2"], (("hit", "both", "hurt"), "+5")))
 def _():
     s, w, _a, _b = fighter("boostboth")
     enemy = Status("Enemy", sid="enemy", active=False, strike={"hit": 2, "flat": 2})
@@ -186,9 +187,6 @@ def _():
     s.character = replace(s.character, statuses=s.character.statuses + (once,))
     w.character_changed()
     k, n = Key(w), len(s.character.log)
-    k.click(*k.place(ORD, "Saw", sw.HURT, 0)) if False else k.click(*k.place(ORD, "Saw"))
-    s.undo()
-    w.character_changed()
     host = k.m._host()
     cell = k.m.cells[k.cell(ORD)]
     k.m._throw(host, cell, k.m.arm, sw.BOTH, cell.boosts[0])
@@ -227,6 +225,25 @@ def _():
     k = Key(w)
     k.click(*k.place(("special", "t0"), "Saw", sw.HIT))
     return seen[0], rolls(w).count("1d20+3")
+
+
+@S.case("groups", "a technique of a style that rolls the combat maneuver or nothing is in this wheel; the player's own one of no "
+                  "group is among the usual maneuvers", (["trip", "words"], ["own"], ["use_maneuver"] * 2))
+def _():
+    from wp.app import radial_data as rd
+    s, w, _a, _b = fighter("groups")
+    ms = (Maneuver("trip", "Style trip", special=Special(with_what="any", roll="cmb", only_kinds=("saw", ""))),
+          Maneuver("words", "Style words", special=Special(with_what="any", roll="none", damage_mode="none", only_kinds=("saw", ""))),
+          Maneuver("own", "My trip", special=Special(with_what="any", roll="cmb")))
+    s.character = replace(s.character, maneuvers=ms)
+    w.character_changed()
+    k, n = Key(w), len(s.character.log)
+    here = [c.key[1] for page in k.m.pages for c in page if c.key[0] == "special"]
+    there = [c["id"] for c in rd.maneuver_items(s, w.tr) if c["kind"] == "maneuver"]
+    for mid in ("trip", "words"):
+        k.click(*k.place(("special", mid)))
+    k.m.cancel()
+    return here, there, thrown(s)[n:]
 
 
 @S.case("edge", "opened in the corner of the screen all of it is on the screen, nothing is lit before the mouse moves", (True, False))

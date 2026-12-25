@@ -14,7 +14,7 @@ TABS = "tabs"
 
 def press(panel, i, cell):
     if not qc.known(cell):                     # package 83 A7: of a newer version, never pressed
-        return panel.host.say(panel.tr("quick.unknown"))
+        return panel.host.say(panel.tr(qc.RETIRED.get(cell.get("id"), "quick.unknown")))
     if panel.session.character is None and cell["kind"] not in (qc.COMMAND, qc.PAGE):
         return None
     return PRESS[cell["kind"]](panel, i, cell)
@@ -36,7 +36,7 @@ def _command(panel, _i, cell):
     if s.character is None:
         return None
     if how == "damage":                        # package 87A M6
-        return rc.last_damage(host.win, host.run, True if c.get("crit") else None)
+        return rc.last_damage(host.win, host.run)
     if how == "moving":                        # package 87A2 D1: a way of moving
         return moving_menu.press(host.run, panel.tr, c["way"])
     if how == "combat":

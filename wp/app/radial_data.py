@@ -49,11 +49,11 @@ def items(session, tr, m, lite=True, tabs=()):
 
 
 def maneuver_items(session, tr):
-    """Package 83 F2: the own maneuvers that roll the CMB or nothing (the marked ones first), then the ten everybody has;
-    a maneuver that rolls an attack is a way of its weapon."""
+    """The own maneuvers of no weapon group that roll the CMB or nothing (the marked ones first), then the ten everybody has;
+    what belongs to a weapon or a style is in the wheel of the attacks (package 87B)."""
     if session.character is None:
         return ()
-    own = sorted((r for r in qm.maneuvers(session) if r["roll"] != ""), key=lambda r: not qm.is_favorite(session, r["id"]))
+    own = sorted((r for r in qm.maneuvers(session) if not r["weapon"]), key=lambda r: not qm.is_favorite(session, r["id"]))
     return (tuple(_cell(qc.MANEUVER, r["id"], r["name"]) for r in own)
             + tuple(_cell(qc.STANDARD, r["id"], r["name"]) for r in sdr.rows(session, tr)))
 

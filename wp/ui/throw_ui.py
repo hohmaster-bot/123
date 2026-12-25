@@ -15,9 +15,9 @@ def press(win, run, command, params, moment, both=False):
     if row["hit"]:
         text, what = rt.attack(tr, [row], rc.fmt(session), rc.attack_parts(session, both)), rc.short(row["name"], row["to_hit"])
     else:
-        text = st.damage(tr, session, moment, crit=False)[0]
+        text = st.damage(tr, session, moment)[0]
         what = "%s: %s" % (row["name"], st.button_text(tr, session, moment))
-    hurt, sids = st.damage(tr, session, moment, crit=False) if both and row["hit"] else ("", ())
+    hurt, sids = st.damage(tr, session, moment) if both and row["hit"] else ("", ())
     r = run(command, **params)
     if r is None or not r.ok:
         return r

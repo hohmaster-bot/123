@@ -364,9 +364,8 @@ class CombatBlock(Block):
         moment = self.attack_list.moment           # package 87A: the damage of the last attack is here too
         if moment is not None:
             said = "%s: %s" % (moment.name, self._tr("strike.damage", text=st.button_text(self._tr, self.session, moment)))
-            for key, text, crit in (("damage", said, None), ("crit", self._tr("quick.command.last_crit"), True)):
-                acts[key] = menu.addAction(text)
-                acts[key].triggered.connect(lambda _=False, c=crit: rc.last_damage(self.win, self.run, c))
+            acts["damage"] = menu.addAction(said)
+            acts["damage"].triggered.connect(lambda _=False: rc.last_damage(self.win, self.run))
             menu.addSeparator()
         for (kind, rid), w in self.attack_list.widgets.items():
             if kind in ("standard", "strip"):      # package 83 E4: a submenu of its own, below; 87A: the ticks
