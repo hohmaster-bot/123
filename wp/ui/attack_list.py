@@ -27,6 +27,7 @@ from wp.ui import roll_copy as rc
 from wp.ui import quick_drag
 from wp.ui import strike_strip as strip
 from wp.ui import tab_logic as tl
+from wp.ui import weapon_ask
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.form_dialog import open_form
 from wp.ui.special_dialog import from_attack
@@ -420,6 +421,8 @@ class AttackList(QWidget):
             out["lack"] = QLabel(cut(why))
             out["lack"].setObjectName("muted")
             out["lack"].setToolTip(why)
+        if r["reload"] and self.block.session.character.in_combat:     # package 87D N5
+            out["reload"] = weapon_ask.reload_button(tr, self.block.run, r)
         if r["from"]:                      # a natural attack (package 76): who gives it; the editor mode: its numbers there
             out["from"] = QLabel(tr("attack.from", name=r["from"]))
             out["from"].setObjectName("muted")

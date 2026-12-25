@@ -2,6 +2,7 @@
 
 A switch is a status of the sheet with `strike` (a mapping, all parts may be left out):
   max, double        every damage die at its maximum / the whole damage x2 (first the maximum with all bonuses, then x2)
+  as_type            the own damage of the attack is of this type (package 87D N6)
   dice, flat, type   an add-on: more dice, a number, its damage type
   hit                a number to the attack as well (package 87B: a favoured enemy)
   action_back, morale, give_status, give_pool + give_amount      what the owner gets by the throw
@@ -61,7 +62,8 @@ def adds(st):
 
 
 def changes_damage(st):
-    return bool(adds(st) or st.strike.get("max") or st.strike.get("double"))
+    return bool(adds(st) or st.strike.get("max") or st.strike.get("double") or st.strike.get("as_type")
+                or st.strike.get("text"))
 
 
 def _pool(ch, ref):

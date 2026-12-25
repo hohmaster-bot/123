@@ -5,6 +5,7 @@ page = a page of Lite (in the full window: its tab); attack = a row of the attac
 a maneuver of the sheet (the program has no "use" for one: a press shows its numbers, nothing is spent); stance = a feat that
 is a stance (a press chooses it, one more press drops it)."""
 from wp.app import hand_rows as hr
+from wp.app import special_form as sf
 from wp.app import special_rows as sr
 from wp.app import org_data
 from wp.app import icons as ic
@@ -57,6 +58,19 @@ def attack_name(tr, r):
     return tr("attack.way", name=name, way=r["way"]) if r.get("way") else name
 
 
+def maneuver_names(session, tr):
+    """{id: name} where no attack stands beside the name: two techniques of one name say their weapons, "Arc (Longbow)"."""
+    rows = maneuvers(session)
+    names, out = [r["name"] for r in rows], {}
+    records = {m.mid: m for m in session.character.maneuvers} if len(set(names)) < len(names) else {}
+    for r in rows:
+        m = records.get(r["id"]) if names.count(r["name"]) > 1 else None
+        kinds = m.special.only_kinds if m is not None and m.special is not None else ()
+        known = dict(sf.kind_choices(session, m.required_group)) if kinds else {}
+        out[r["id"]] = tr("attack.way", name=r["name"], way=", ".join(known.get(k, k) for k in kinds)) if kinds else r["name"]
+    return out
+
+
 def numbered(tr, rows):
     """Package 90: ((id, name, ...), ...) of a list to choose from: two of one name get a number, "Dagger (1)", "Dagger (2)"."""
     names = [name for _key, name, *_rest in rows]
@@ -103,7 +117,8 @@ def rows(session, tr, kind):
     if kind == qc.ATTACK:
         return list(numbered(tr, [(r["id"], attack_name(tr, r), "") for r in attacks(session)]))
     if kind == qc.MANEUVER:
-        return [(r["id"], r["name"], "") for r in maneuvers(session)]
+        names = maneuver_names(session, tr)
+        return [(r["id"], names[r["id"]], "") for r in maneuvers(session)]
     if kind == qc.STANDARD:            # package 83 E4: the maneuvers everybody has
         from wp.app import standard_rows as sdr
         return [(r["id"], r["name"], r["text"]) for r in sdr.rows(session, tr)]
@@ -146,7 +161,7 @@ def _maneuver(session, tr, cell):
     if r is None:
         return None
     why = "" if r["available"] else sr.reason_text(tr, r).replace(NL, "; ")
-    return qc.State(r["name"], "", bool(why), why=why, text=NL.join(maneuver_lines(tr, r)),
+    return qc.State(maneuver_names(session, tr)[r["id"]], "", bool(why), why=why, text=NL.join(maneuver_lines(tr, r)),
                     mark=ic.of_maneuver(session, r))
 
 

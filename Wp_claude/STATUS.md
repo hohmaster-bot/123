@@ -1,7 +1,8 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: release. The owner named it «1.0 Демо» (package 81); the inner version stays the date.
-Last finished package: 87C (Godbound: families and orders, own armor, switching of the rule sets; report `Wp_claude/tests/PACKAGE87C_REPORT.md`).
+Last finished package: 87D (all weapon groups of Godbound: 10 groups, 34 weapons, 101 techniques and lines, loading, buttons after an attack; report `Wp_claude/tests/PACKAGE87D_REPORT.md`).
+Before it: 87C (Godbound: families and orders, own armor, switching of the rule sets; report `Wp_claude/tests/PACKAGE87C_REPORT.md`).
 Before it: 91 (damage of the spells, long rest, AC of a creature, texts, small screens; report `Wp_claude/tests/PACKAGE91_REPORT.md`).
 Before it: 90 (crash test and four heroes played from zero), 89B (the class Mekhanik and his machines; report `Wp_claude/tests/PACKAGE89B_REPORT.md`), 89A (creatures are played: portraits, card, small window of Lite, reference cards, cells; report
 `Wp_claude/tests/PACKAGE89A_REPORT.md`). Before it: 87B (gifts of the GM only in the creation, the new wheel of the attacks, the double attack from either
@@ -14,11 +15,11 @@ weapons, three styles of Ranniag, goods of six shops), 84 (combat log, organisat
 How it is built: `Wp_claude/ARCH/build.md`. For the player: `README.md`.
 Walkthrough: `Wp_claude/tests/walkthrough/p77_*.py`, `p81_lite.py`; live steps: `tests/live/installed_story.ps1`.
 
-## Tests (last run in package 87C)
-- run_all, break_check of pkg91, the walk with the real mouse on the code: numbers in the report of 91.
+## Tests (last run in package 87D)
+- run_all, break_check of pkg91, the walk with the real mouse on the code: numbers in the report of 87D.
 ## Open questions (OPEN_QUESTIONS.md; closed ones word for word: ARCH/questions_archive.md)
 - Open: OPEN_QUESTIONS.md; the older ones in one Russian line each with a recommendation:
-  Wp_claude/tests/QUESTIONS_RC.md. Q532-Q543 closed; open from 85-91: Q564-Q634 (Q582, Q583, Q589, Q591-Q593 archived).
+  Wp_claude/tests/QUESTIONS_RC.md. Q532-Q543 closed; open from 85-91: Q564-Q649 (Q582, Q583, Q589, Q591-Q593 archived).
   Russian texts: TRANSLATION_TODO.md (spells, psionic powers and OGL statuses stay English).
 
 ## Next (ROADMAP.md)

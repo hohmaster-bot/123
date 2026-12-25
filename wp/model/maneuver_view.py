@@ -101,6 +101,9 @@ def _extra(ch, m):
         n = movement.uses(ch, m.mid) + 1
         out += [bo.Bonus(n * sp.per_use_hit, bo.FLAT, bo.ATTACK, source=m.name),
                 bo.Bonus(n * sp.per_use_damage, bo.FLAT, bo.DAMAGE, source=m.name)]
+    more = spc.by_count(ch, m, None)                   # package 87D N1, N11
+    late = sp.later_to_hit if movement.in_combat(ch, m.mid) else 0
+    out += [bo.Bonus(more, bo.FLAT, bo.DAMAGE, source=m.name)] * bool(more) + [bo.Bonus(late, bo.FLAT, bo.ATTACK, source=m.name)] * bool(late)
     return out + [e.as_bonus(m.name, ctx) for e in m.effects]
 
 

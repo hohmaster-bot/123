@@ -25,7 +25,11 @@ def held(ch):
     return [it for it in ch.items if itm.in_hand(it)]
 
 
-def two_handed(item):
+def two_handed(item, ch=None):
+    """ch: as the character holds it now (package 87D: a spear beside a shield takes one hand)."""
+    if ch is not None:
+        from wp.model import weapon_props
+        return weapon_props.hands(ch, item) >= TWO_HANDED
     return item.hands >= TWO_HANDED
 
 
@@ -43,7 +47,7 @@ def sides(ch):
     out = {}
     items = [it for it in held(ch) if it.hands > 0]
     for it in items:                                   # stored sides first
-        if two_handed(it):
+        if two_handed(it, ch):
             continue
         if it.hand in free:
             out[it.iid] = it.hand
@@ -51,7 +55,7 @@ def sides(ch):
     for it in items:                                   # two-handed items and items without a valid side
         if it.iid in out:
             continue
-        if two_handed(it):
+        if two_handed(it, ch):
             if free == set(SIDES):
                 out[it.iid] = BOTH
                 free = set()

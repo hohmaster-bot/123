@@ -747,6 +747,8 @@
   "close_start_strip": [
    "all"
   ],
+  "reload_weapon": ["attacks", "combat", "resources", "items", "maneuvers", "statuses", "log"],
+  "after_attack": ["all"],
   "use_standard": ["attacks", "combat", "resources", "maneuvers", "statuses", "log"],
   "mark_start": [
    "all"

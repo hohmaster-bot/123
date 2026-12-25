@@ -401,6 +401,10 @@ class CatalogsPage(CatalogList, Page):
                 sub = win.ask_text(self._tr("tabs_page.catalogs.sub_title"),
                                    self._tr("tabs_page.catalogs.sub_label")) if win is not None else ""
                 p = dict(p, sub=sub.strip())       # no name -> the command refuses (skill_needs_sub)
+            from wp.ui import weapon_ask
+            p = weapon_ask.strength(self.block.win, p)               # package 87D: a composite bow is made for a Str
+            if p is None:
+                return None
             cmd = ui_data.take_command(row.kind, key)
             if ui_data.rules_change(self.session, cmd, p):     # package 47: switching the rule set warns first
                 win = self.block.win

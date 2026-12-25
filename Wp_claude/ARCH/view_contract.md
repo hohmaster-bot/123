@@ -2,7 +2,7 @@
 
 The UI talks only to `wp.app.session.Session` (D25): `session.view(panel id, **params)` gives the data of a panel, `session.dispatch(command, **params)` changes the character and returns the topics (panel ids) to refresh. Fields below are read from a sample character (tests/perf/heavy.py).
 
-Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `apply_status`, `arm`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `cast_spell`, `catalog_add`, `catalog_buy`, `change_item_charges`, `change_options`, `choose_template`, `close_start_strip`, `copy_unarmed`, `creature_give`, `creature_press`, `creature_take`, `deactivate_item`, `drop_template`, `edit_ability`, `edit_entry`, `edit_org`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `factory_choice`, `level_up`, `long_rest`, `long_rest_end_combat`, `mark_created`, `mark_start`, `move_hand_item`, `move_item`, `org_press`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_org`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_item_charges`, `set_item_org`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_combat`, `swap_slots`, `take_hands`, `take_hit`, `take_org`, `take_template`, `tick`, `tick_org_line`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
+Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `after_attack`, `apply_status`, `arm`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `cast_spell`, `catalog_add`, `catalog_buy`, `change_item_charges`, `change_options`, `choose_template`, `close_start_strip`, `copy_unarmed`, `creature_give`, `creature_press`, `creature_take`, `deactivate_item`, `drop_template`, `edit_ability`, `edit_entry`, `edit_org`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `factory_choice`, `level_up`, `long_rest`, `long_rest_end_combat`, `mark_created`, `mark_start`, `move_hand_item`, `move_item`, `org_press`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_org`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_item_charges`, `set_item_org`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_combat`, `swap_slots`, `take_hands`, `take_hit`, `take_org`, `take_template`, `tick`, `tick_org_line`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
 
 ## attacks
 
@@ -57,6 +57,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `move(way='move', name='', note='')` reasons: no_way_of_moving
   - `pay_hp_cost(amount=0)`
+  - `reload_weapon(iid='')` reasons: already_loaded, no_reload
   - `remove_attack(rid='')` reasons: no_attack_record
   - `remove_mastery(wid='')`
   - `remove_status(sid='')` reasons: status_not_active
@@ -180,6 +181,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `move(way='move', name='', note='')` reasons: no_way_of_moving
   - `pay_hp_cost(amount=0)`
+  - `reload_weapon(iid='')` reasons: already_loaded, no_reload
   - `remove_mastery(wid='')`
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `restore_actions()`
@@ -453,6 +455,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `follow_groups(entries=())`
   - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
   - `keep_hands(name='')` reasons: hands_empty
+  - `reload_weapon(iid='')` reasons: already_loaded, no_reload
   - `remove_attack(rid='')` reasons: no_attack_record
   - `remove_mastery(wid='')`
   - `restore_charges(owner_kind='item', owner_id='')`
@@ -569,6 +572,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
   - `raise_heal_rating(injury_id='', n=1)` reasons: no_attention, no_injury_id
+  - `reload_weapon(iid='')` reasons: already_loaded, no_reload
   - `remove_attack(rid='')` reasons: no_attack_record
   - `remove_counter(cid='')`
   - `remove_creature(cid='')`
@@ -723,6 +727,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
   - `raise_heal_rating(injury_id='', n=1)` reasons: no_attention, no_injury_id
+  - `reload_weapon(iid='')` reasons: already_loaded, no_reload
   - `remove_attack(rid='')` reasons: no_attack_record
   - `remove_counter(cid='')`
   - `remove_maneuver(mid='')`
@@ -927,6 +932,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `pay_hp_cost(amount=0)`
   - `promote_skill(name='', to_tier='advanced', source='training')` reasons: already_promoted, no_skill, rule_refused, tier_must_advanced_specialized
   - `raise_heal_rating(injury_id='', n=1)` reasons: no_attention, no_injury_id
+  - `reload_weapon(iid='')` reasons: already_loaded, no_reload
   - `remove_counter(cid='')`
   - `remove_mastery(wid='')`
   - `remove_ot_attention(n=1)` reasons: no_ot_remove, not_enough_attention_have, spend_least_1_attention
@@ -1258,6 +1264,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
   - `move(way='move', name='', note='')` reasons: no_way_of_moving
   - `pay_hp_cost(amount=0)`
+  - `reload_weapon(iid='')` reasons: already_loaded, no_reload
   - `remove_attack(rid='')` reasons: no_attack_record
   - `remove_creature(cid='')`
   - `remove_drive(did='')`

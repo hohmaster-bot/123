@@ -51,6 +51,12 @@ def fill(line, tr, win, session, run, moment, titled):
         tip = "\n".join(x for x in (t["name"], t["why"], t["tip"]) if x)
         out["sid:" + t["sid"]] = _tick(t["name"], t["on"], tip, lambda on, s=t["sid"]: switch(run, s, on),
                                        t["on"] or not t["why"])
+    for a in st.after_buttons(session, moment):          # package 87D N9
+        b = cp.kind(QPushButton(a["name"]), "segment")
+        b.setEnabled(not a["done"])
+        b.setToolTip(tr("after.done") if a["done"] else tr("after.tip"))
+        b.clicked.connect(lambda _=False, x=a: rc.after_press(win, run, moment, x))
+        out["after:" + a["aid"]] = b
     if len(moment.hits) > 1:
         out["hits"] = QLabel(tr("strike.hits"))
         out["hits"].setToolTip(tr("strike.hits_tip"))

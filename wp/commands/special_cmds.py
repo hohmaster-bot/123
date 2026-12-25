@@ -19,6 +19,7 @@ from wp.model import restores as rst
 from wp.model import rule_set
 from wp.model import special as spc
 from wp.model import usage as us
+from wp.model import weapon_props
 from wp.rules_data import rules as rd
 
 SOURCE = "special:"
@@ -181,6 +182,7 @@ def use_maneuver(ch, mid="", record="", targets=None, sids=()):
     info.update(iterative=pen, count=count, spent=spent)
     if ch.in_combat and spc.of(m).roll != spc.NO_ROLL:     # counted before what it gives: not itself
         new = shield_drop.after(counted.after_attack(new, gid), used)
+        new = weapon_props.shot(new, {entry.item} | ({entry.second.weapon} if entry.second is not None else set()))
     new = movement.pressed(movement.used(new, mid), m, info)       # package 87A: after its numbers, before what it gives
     new = give(new, m, info)
     if sids:                           # package 87B: the damage thrown by the same press

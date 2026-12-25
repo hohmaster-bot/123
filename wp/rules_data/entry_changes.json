@@ -1921,6 +1921,7 @@
   }
  },
  "groups": {
+  "2026.12.26.1": {"contact": {"id": "contact", "icon": "fist", "name": "Контактное", "name_en": "Contact", "sample": false, "scale": 3, "difficulty": 1, "parents": [], "basic": false}},
   "2026.12.25.1": {
    "me_liquescit": {
     "id": "me_liquescit",

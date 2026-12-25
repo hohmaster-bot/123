@@ -40,7 +40,8 @@ def _in_hands(ch):
 
 
 def hands_used(ch):
-    return sum(it.hands for it in _in_hands(ch))
+    from wp.model import weapon_props
+    return sum(weapon_props.hands(ch, it) for it in _in_hands(ch))
 
 
 item_active = itm.item_active
@@ -84,7 +85,8 @@ class ItemView:
 
 
 def item_view(ch, iid):
-    it = ch.item(iid)
+    from wp.model import weapon_props
+    it = weapon_props.held(ch, ch.item(iid)) if itm.in_hand(ch.item(iid)) else ch.item(iid)
     p = picks(ch, it)
     mw = itm.masterwork_state(it, p)
     return ItemView(iid=iid, state=itm.state(it, p), hp_current=itm.hp_current(it, p),

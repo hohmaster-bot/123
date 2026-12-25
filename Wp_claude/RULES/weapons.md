@@ -185,3 +185,21 @@ how he uses it by editing the item («Не думаю что нужна стре
   result: 8 with the limit 9 -> 9; a level above the limit is never lowered. "You raise it to Специалист 2": up to 6, never down.
 - The level = trained + given. Training goes on from the total and costs what the total costs; the gift taken away leaves what was
   trained. The professionalism of the classes uses the same rule (`wp/model/group_gift.py`): Опытный + Опытный = Специалист 2.
+
+## The groups of Godbound [OWNER 2026-12-25, package 87D; the documents word for word: classes_src/weapons_godbound.txt]
+- Ten groups (light blades, crossbows, polearms, spears and pikes, clubs and maces, thrown, picks and hammers, heavy blades, axes, bows)
+  and the techniques of the common group «Контактное»: scale 3, difficulty 1, the mark Godbound. Other rule sets see none of them.
+- A technique or a line of a group opens with its level and only with its weapon; one without a level works with every weapon of the
+  group one is qualified with. The group from the catalog brings everything by itself.
+- The dagger, the club, the staff and the light crossbow are ONE thing each: free in «Базовое/простое», with a level in their group.
+
+### A weapon that changes with the level
+A line may change the card of its weapon, for the attack with that group: finesse (light mace from Любитель, scimitar from Опытный),
+double (staff from Опытный; below it one end only with that group), thrown 10 ft (light mace, Специалист 1), hardness 10 (heavy pick,
+Эксперт 1), the dice 2d8 (greatsword, Мастер), one hand beside a shield (spear, Опытный), the whole Str in the second hand (spiked
+gauntlets). The thing says which line gave it. The mastery percent of the hardness counts from the changed number.
+
+### Bows for a Str
+A composite bow is made for a Str modifier X, asked when it is taken: price 4 x (X + 1) or 6 x (X + 1) gold. The own Str modifier goes
+to damage, at most X; own Str below X: -2 to hit. Example: Str +3 with X = 2: +2; X = 5: +3 and -2 to hit.
+«Стрелковая позиция»: +2 / +2 while one has not moved in this and the last round.

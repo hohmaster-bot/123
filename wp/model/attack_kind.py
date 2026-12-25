@@ -46,6 +46,8 @@ def damage_part(ch, record, item, ability_mod, grip_damage):
     if k == MELEE and own_stat is None and own_mult is None:
         return "str:" + record.grip, grip_damage(ability_mod(ch, "str"), record.grip)
     stat = own_stat
+    if stat is None and own_mult is None and item is not None and item.str_rating is not None:      # package 87D: made for a Str
+        return "str:bow", min(ability_mod(ch, "str"), item.str_rating)
     if stat is None:
         stat = {RANGED: rs.ranged_damage_stat, THROWN: rs.thrown_damage_stat}.get(k, "str")
     if stat == NONE:

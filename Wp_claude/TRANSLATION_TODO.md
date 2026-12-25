@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4987)
+## Лишние ключи (нигде не нужны) (5020)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -121,6 +121,8 @@
 - `actives.same_name`
 - `actives.took`
 - `actives.with_dc`
+- `after.done`
+- `after.tip`
 - `arms.button`
 - `arms.drop`
 - `arms.keep`
@@ -146,10 +148,12 @@
 - `attack.free_unqualified`
 - `attack.from`
 - `attack.from_tip`
+- `attack.grip.bow`
 - `attack.grip.off`
 - `attack.grip.one`
 - `attack.grip.two`
 - `attack.line.bab`
+- `attack.line.bow_strength`
 - `attack.line.iterative`
 - `attack.line.no_stat`
 - `attack.line.pain`
@@ -198,6 +202,7 @@
 - `bars.px`
 - `bars.thickness`
 - `bars.tip`
+- `bow.ask`
 - `btype.alchemical`
 - `btype.armor`
 - `btype.circumstance`
@@ -1875,6 +1880,7 @@
 - `form.field.recharge`
 - `form.field.ref`
 - `form.field.refresh_on_reuse`
+- `form.field.reload`
 - `form.field.remind`
 - `form.field.required_feat`
 - `form.field.required_tags`
@@ -1908,6 +1914,7 @@
 - `form.field.status`
 - `form.field.status_block`
 - `form.field.story`
+- `form.field.str_rating`
 - `form.field.tab`
 - `form.field.tag_mode`
 - `form.field.tags`
@@ -1960,9 +1967,11 @@
 - `form.tip.made`
 - `form.tip.max`
 - `form.tip.moves`
+- `form.tip.reload`
 - `form.tip.rounds`
 - `form.tip.start`
 - `form.tip.status`
+- `form.tip.str_rating`
 - `form.tip.throws`
 - `form.tip.times`
 - `form.tip.what`
@@ -2218,6 +2227,7 @@
 - `journal.cmd.add_status`
 - `journal.cmd.add_template`
 - `journal.cmd.adjust_value`
+- `journal.cmd.after_attack`
 - `journal.cmd.apply_status`
 - `journal.cmd.arm`
 - `journal.cmd.attention_quests`
@@ -2335,6 +2345,7 @@
 - `journal.cmd.quick_layout`
 - `journal.cmd.raise_heal_rating`
 - `journal.cmd.redo`
+- `journal.cmd.reload_weapon`
 - `journal.cmd.remove_attack`
 - `journal.cmd.remove_counter`
 - `journal.cmd.remove_creature`
@@ -3477,6 +3488,7 @@
 - `reason.short_reactions`
 - `reason.short_spirit`
 - `reason.stance_short`
+- `reason.stance_weapon`
 - `reason.training_limit`
 - `reason.training_locked`
 - `reason.unknown_action`
@@ -3499,6 +3511,11 @@
 - `records_dialog.remove`
 - `records_dialog.title`
 - `records_dialog.weapon`
+- `reload.anyway`
+- `reload.ask`
+- `reload.button`
+- `reload.loaded`
+- `reload.tip`
 - `reminder.analytics`
 - `reminder.bleeding_x2`
 - `reminder.concentration`
@@ -4972,6 +4989,22 @@
 - `way.aggressive.text`
 - `way.aimed`
 - `way.double`
+- `weapon.bow`
+- `weapon.bow_lack`
+- `weapon.empty`
+- `weapon.prop.damage_medium`
+- `weapon.prop.damage_mult`
+- `weapon.prop.double.no`
+- `weapon.prop.double.yes`
+- `weapon.prop.durability`
+- `weapon.prop.finesse.no`
+- `weapon.prop.finesse.yes`
+- `weapon.prop.hands`
+- `weapon.prop.line`
+- `weapon.prop.range_ft`
+- `weapon.prop.reload`
+- `weapon.prop.reload_both.no`
+- `weapon.prop.reload_both.yes`
 - `weight.armor.heavy`
 - `weight.armor.light`
 - `weight.armor.medium`

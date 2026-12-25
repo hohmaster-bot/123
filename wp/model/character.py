@@ -38,7 +38,7 @@ NAMED = "named:"                       # + item id: the node of a weapon trained
 
 ABILITIES = ("str", "dex", "con", "int", "wis", "cha")
 DICT_FIELDS = ("abilities", "slots", "resources", "save_base", "save_stats", "char_settings", "save_override",
-               "attack_sources", "round_uses", "target_counts")
+               "attack_sources", "round_uses", "combat_uses", "target_counts")
 
 
 @dataclass(frozen=True)
@@ -165,6 +165,9 @@ class Item:
     damage_stat: Optional[str] = None  # package 79b: of its damage ("none" or a stat id) and the multiplier;
     damage_mult: Optional[float] = None   # None = the rule of the kind / by the grip
     continues: str = ""                # package 85: the group a weapon trained by name continues; "" = automatic
+    reload: Optional[int] = None       # package 87D: the actions of loading it; None = by its group, 0 = never empty
+    unloaded: bool = False             # shot and not loaded again (combat state)
+    str_rating: Optional[int] = None   # a bow made for this Str modifier: less = -2, damage + Str up to it; None = none
 
 
 @dataclass(frozen=True)
@@ -428,6 +431,7 @@ class Character:
     moves_round: int = 0               # package 87A M1: the movements of this round (model/movement.py); 0 out of combat
     moves_last_round: int = 0          # and of the round before
     round_uses: Dict[str, int] = field(default_factory=dict)      # technique id -> its presses in this round
+    combat_uses: Dict[str, int] = field(default_factory=dict)     # package 87D N11: ... in this combat
     target_counts: Dict[str, int] = field(default_factory=dict)   # technique id -> the last number of targets asked for
     hand_sets: Tuple[HandSet, ...] = ()   # package 87B B-1.12: remembered hands (commands/arm_cmds.py)
     start_strip: bool = False          # package 83 D3: the strip "a battle starts" is open (model/start_strip.py)

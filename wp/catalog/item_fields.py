@@ -13,7 +13,7 @@ from wp.core.triggers import Trigger
 from wp.model.character import Item, Usage
 from wp.model.class_types import QualificationAbility, SpellDamage
 
-STATE = ("iid", "equipped", "in_hands", "hand", "carried", "activated", "active_until", "qualified",
+STATE = ("iid", "equipped", "in_hands", "hand", "carried", "activated", "unloaded", "active_until", "qualified",
          "qualification_bought", "hp_current", "destroyed", "requirements_met", "worn_slot", "pouch", "source")
 CARRIED = tuple(f.name for f in dataclasses.fields(Item) if f.name not in STATE and f.name != "name")
 TEXT_LISTS = ("groups", "tags", "variable")

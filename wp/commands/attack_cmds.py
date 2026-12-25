@@ -26,6 +26,7 @@ from wp.model import mastery as mst
 from wp.model import movement
 from wp.model import natural
 from wp.model import records as rec
+from wp.model import weapon_props
 from wp.model.character import AttackRecord
 from wp.rules_data import rules as rd
 
@@ -58,10 +59,10 @@ def equip_hands(ch, iid="", side=""):
     check_wearable(ch, it)             # a shield at HP 0 cannot be taken up; a weapon at HP 0 can
     if it.hands <= 0 and not itm.beside(it):
         raise CommandError("%s needs no hands" % it.name, "needs_no_hands", values=(it.name,))
-    if dv.hands_used(ch) + it.hands > MAX_HANDS:
+    if dv.hands_used(_set_item(ch, iid, in_hands=True)) > MAX_HANDS:       # package 87D: a shield makes a spear one-handed
         raise CommandError("not enough free hands for %s (%d of %d used)" % (it.name, dv.hands_used(ch), int(MAX_HANDS)), "not_enough_free_hands", values=(it.name, dv.hands_used(ch), int(MAX_HANDS)))
     free = hd.free_sides(ch)
-    if hd.two_handed(it):
+    if hd.two_handed(it, _set_item(ch, iid, in_hands=True)):
         side = ""
     elif side and side not in free:
         raise CommandError("the %s hand is taken" % side, "hand_occupied", values=(side,))
@@ -90,13 +91,13 @@ def move_hand_item(ch, iid="", side="", swap=False):
     it = ch.item(iid)
     if not itm.in_hand(it):
         raise CommandError("%s is not in the hands" % it.name, "not_hands", values=(it.name,))
-    if hd.two_handed(it):
+    if hd.two_handed(it, ch):
         raise CommandError("%s holds both hands" % it.name, "two_handed_both_hands", values=(it.name,))
     now = hd.side_of(ch, iid)
     if now == side:
         raise CommandError("%s is already in the %s hand" % (it.name, side), "already_in_hand", values=(it.name, side))
     other = hd.occupant(ch, side)
-    if other is not None and hd.two_handed(other):
+    if other is not None and hd.two_handed(other, ch):
         raise CommandError("the %s hand is taken" % side, "hand_occupied", values=(side,))
     if other is not None and not swap:
         raise CommandError("the %s hand is taken" % side, "hand_occupied", values=(side,))
@@ -175,7 +176,7 @@ def set_twf(ch, rid="", off="", on=True):
             other = next((r for r in new.attacks if r.rid == rec_.twf_off), None)
             if other is None or other.item == rec_.item:
                 raise CommandError("the off-hand record must be another weapon", "off_hand_record_must")
-        elif not (rec_.item != rec.UNARMED and new.item(rec_.item).double):
+        elif rec_.item == rec.UNARMED or not weapon_props.card(new, new.item(rec_.item), rec_.group).double:
             raise CommandError("without an off-hand record the weapon must be a double weapon", "without_off_hand_record")
     return commit(new, "set_twf", "%s two-weapon %s" % (rid, "on" if on else "off"))
 
@@ -233,6 +234,13 @@ def _device(ch, rid, times, balance):
     return commit(ch, "use_attack", "attack %s by a device" % rid, info)
 
 
+def _shooting(ch, rid):
+    """The things this press attacks with: the weapon, and the second one of a double attack."""
+    r = next((x for x in rec.records(ch) + rec.visible(ch) if x.rid == rid), None)
+    off = next((x for x in ch.attacks if r is not None and r.twf and x.rid == r.twf_off), None)
+    return {x.item for x in (r, off) if x is not None}
+
+
 @command
 def use_attack(ch, rid="", way="", label="", sids=()):
     """way (package 83 E): "" / "aimed" / "aggressive"; the aggressive one puts its AC status, named label;
@@ -267,6 +275,7 @@ def use_attack(ch, rid="", way="", label="", sids=()):
         if way == std.AGGRESSIVE:      # its own status is put after the count: not itself
             ch = _aggressive(ch, label or way)
         ch = shield_drop.after(ch, record)
+        ch = weapon_props.shot(ch, _shooting(held, rid))
     if sids:                           # package 87B: the damage is thrown by the same press, its switches are paid by it
         from wp.commands import strike_cmds
         ch = strike_cmds.take(ch, sids, info)
@@ -292,6 +301,7 @@ def free_attack(ch, rid=""):
                            values=(rid,))
     from wp.commands import reaction_cmds
     new = shield_drop.after(reaction_cmds.spend(ch, 1), record)
+    new = weapon_props.shot(new, {record.item}) if ch.in_combat else new
     return commit(new, "free_attack", "free attack %s" % rid, {"left": reaction_cmds.reactions_current(new)})
 
 

@@ -60,9 +60,13 @@ def _():
     box = d.boxes["@maneuvers"]
     heads = [head for head, _rows in box.parts()]
     shown = [box.list.item(i).text() for i in range(box.list.count())]
-    facts = (len(heads) == 2, heads[0] == w.tr("create.maneuver.general"), "Cut" in shown[3] and "Sweep" in shown[1])
+    at = [i for i, x in enumerate(shown) if x[:1] != " "]        # package 87D: the group has techniques of Godbound too
+    row = next(i for i, x in enumerate(shown) if "Cut" in x)
+    sweep = next(i for i, x in enumerate(shown) if "Sweep" in x)
+    head = {i: shown[max(a for a in at if a <= i)] for i in (row, sweep)}
+    facts = (len(set(heads)) == len(heads), heads[0] == head[sweep] == w.tr("create.maneuver.general"), head[row] not in ("", heads[0]))
     before = names(s)
-    box.list.setCurrentRow(3)
+    box.list.setCurrentRow(row)
     box.remove()
     assert d.save(), d.message.text()
     return facts, before, names(s)

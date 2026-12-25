@@ -5,6 +5,7 @@ from wp.catalog import skills_catalog as sc
 from wp.commands.base import CommandError, command, commit, pay_training
 from wp.core import derived as dvc
 from wp.model import stance_price as stp
+from wp.model import stance_view as stv
 from wp.model.character import Feat
 from wp.rules_data import rules as rd
 
@@ -98,6 +99,11 @@ def set_active_stance(ch, fid=None, pay=""):
         raise CommandError("feat %r is not on the sheet" % (fid,), "feat_not_sheet", values=(fid,))
     if not feat.is_stance:
         raise CommandError("feat %s is not a stance" % (feat.title or fid), "feat_not_stance", values=(feat.title or fid,))
+    need = stv.stance_need(ch, feat)             # package 87D N7: a stance of one weapon and one level
+    if need:
+        name = feat.title or fid
+        raise CommandError("%s needs %s" % (name, need), "stance_weapon" if need == "weapon" else "special_level",
+                           values=(name,) if need == "weapon" else (name, need))
     new, info = replace(ch, active_stance=fid), {}
     if fid != ch.active_stance:                  # package 83 D2: a stance can cost, paid when it is taken
         new, info = stp.pay(new, feat, pay)

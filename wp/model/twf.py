@@ -21,6 +21,7 @@ from wp.model import hands as hd
 from wp.model import records as rec
 from wp.model import items as itm
 from wp.model import derived_view as dv
+from wp.model import weapon_props as wpr
 from wp.model.character import AttackRecord
 from wp.rules_data import rules as rd
 
@@ -76,10 +77,11 @@ def _record(ch, rid):
     raise KeyError("no attack record %r" % (rid,))
 
 
-def _item(ch, iid):
+def _item(ch, iid, gid=None):
+    """The card of the weapon; gid = as the group it is used with makes it (package 87D N8)."""
     if iid == av.UNARMED:
         return next((it for it in ch.items if it.iid == av.UNARMED), None)
-    return ch.item(iid)
+    return ch.item(iid) if gid is None else wpr.card(ch, ch.item(iid), rec.read(ch, AttackRecord(rid="", item=iid, group=gid)).group)
 
 
 def _penalised(first, second, light, feat, less=0, free=False):
@@ -94,11 +96,11 @@ def combination(ch, rid):
     main_rec = _record(ch, rid)
     if not main_rec.twf:
         raise ValueError("record %s has no two-weapon combination" % rid)
-    main_item = _item(ch, main_rec.item)
+    main_item = _item(ch, main_rec.item, main_rec.group)
     first = av.attack(ch, replace(main_rec, grip=av.ONE))
     if main_rec.twf_off:
         off_rec = replace(_record(ch, main_rec.twf_off), grip=av.OFF)
-        second, lights = av.attack(ch, off_rec), [x for x in (main_item, _item(ch, off_rec.item)) if is_light(x)]
+        second, lights = av.attack(ch, off_rec), [x for x in (main_item, _item(ch, off_rec.item, off_rec.group)) if is_light(x)]
         light, name = bool(lights), next((x.name for x in lights if x is not None), "")
     else:                              # double weapon: the other end
         light, name = True, ""
@@ -133,7 +135,7 @@ def offered(ch, record):
     """Can this attack begin a double one (or does it): a double weapon, or a weapon with another one in the other hand."""
     if rec.is_unarmed(ch, record.item):
         return False
-    return bool(record.twf or _item(ch, record.item).double or other_hand(ch, record))
+    return bool(record.twf or _item(ch, record.item, record.group).double or other_hand(ch, record))
 
 
 def _stored(ch, rid):
@@ -149,7 +151,7 @@ def toggled(ch, rid, on=True, off=None):
     if record is None:
         return ch
     if on and off is None:
-        it = _item(ch, record.item)
+        it = _item(ch, record.item, record.group)
         off = "" if it is not None and it.double else other_hand(ch, record)
     ch = _stored(ch, off) if on and off else ch
     return replace(ch, attacks=tuple(replace(r, twf=bool(on), twf_off=(off or "") if on else "") if r.rid == rid else r
@@ -159,7 +161,7 @@ def toggled(ch, rid, on=True, off=None):
 def available(ch, record, off_rid=""):
     """Toggle allowed: a double weapon; two weapons in the hands; or an unarmed off-hand strike
     while at most one hand is used (an unarmed strike is always light)."""
-    item = _item(ch, record.item)
+    item = _item(ch, record.item, record.group)
     if item is not None and item.double and not off_rid:
         return True
     if off_rid:

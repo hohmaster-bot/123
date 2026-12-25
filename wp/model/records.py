@@ -108,7 +108,8 @@ def attack_available(ch, record):
     held = held_ids(ch)
     need = required_items(ch, record)
     missing = tuple(i for i in need if i not in held)
-    used = sum(it.hands for it in ch.items if itm.in_hand(it))
+    from wp.model import weapon_props
+    used = sum(weapon_props.hands(ch, it) for it in ch.items if itm.in_hand(it))
     free = used <= 1 if _unarmed_off(ch, record) else True
     ok = not missing and free
     return ok, {"required": need, "in_hands": held, "missing": missing, "free_hand": free}

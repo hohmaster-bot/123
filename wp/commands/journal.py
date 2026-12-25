@@ -30,7 +30,7 @@ KIND = {
     "rest": ("short_rest", "long_rest", "long_rest_end_combat"),
     "injury": ("add_injury", "remove_injury"),
     "stance": ("set_active_stance",),
-    "combat": ("creature_attack", "creature_throw", "creature_press", "creature_give", "creature_take", "start_combat", "end_combat", "tick", "use_attack", "use_maneuver", "free_attack", "set_iterative_count", "throw_damage",
+    "combat": ("creature_attack", "creature_throw", "creature_press", "creature_give", "creature_take", "start_combat", "end_combat", "tick", "use_attack", "use_maneuver", "reload_weapon", "after_attack", "free_attack", "set_iterative_count", "throw_damage",
                "move", "set_moves",
                "fight_cancel", "fight_return", "fight_rollback"),
     "purchase": ("buy_ability", "buy_skill_rank", "buy_hp", "buy_weapon_grade", "buy_base_slot", "buy_shield_grade",

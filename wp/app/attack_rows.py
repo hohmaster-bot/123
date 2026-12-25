@@ -32,6 +32,7 @@ from wp.model import records as rec
 from wp.model import sources as src
 from wp.model import strike as stk
 from wp.model import twf
+from wp.model import weapon_props as wpr
 from wp.model.cache import cached
 
 UNARMED = rec.UNARMED
@@ -122,6 +123,7 @@ def _attack_row(ch, a):
             "from": natural.carrier_name(giver.carrier) if giver else "",
             "form": (giver.coll + "_natural", giver.cid) if giver else (),
             "twf": bool(record.twf) if record is not None and twf.offered(ch, record) else None,   # package 77: None = not offered
+            "reload": wpr.reload_cost(ch, item), "empty": wpr.empty(ch, item),       # package 87D N5
             "cost": (record.cost_actions, record.cost_reactions) if record is not None else (0, 0)}
 
 
@@ -139,6 +141,12 @@ def attack_rows(ch):
     return tuple(out)
 
 
+def _whole(m):
+    """What a technique does to its whole damage: the maximum, x2, half (package 87D N3)."""
+    sp = spc.of(m)
+    return {"maxed": sp.max_damage, "doubled": sp.damage_double, "halved": sp.damage_half}
+
+
 def maneuver_row(ch, m):
     record = next((x for x in ch.maneuvers if x.mid == m.mid), None)
     return {"kind": "maneuver", "id": m.mid, "name": m.name, "available": bool(m.available),
@@ -147,9 +155,9 @@ def maneuver_row(ch, m):
             "counts": record is not None and mv.counts_attack(record),     # package 80: copying it is an attack
             "reasons": tuple(m.reasons), "cost": tuple(m.cost),
             "weapons": tuple((_name(ch, w.item), int(w.to_hit), int(w.damage), int(w.cmb)) for w in m.weapons),
-            "rows": tuple(dict(attack_row(ch, w.view, m.mid), maxed=spc.of(record).max_damage) for w in m.weapons
+            "rows": tuple(dict(attack_row(ch, w.view, m.mid), **_whole(record)) for w in m.weapons
                           if w.view is not None),    # the copied roll
-            "seconds": tuple(dict(attack_row(ch, w.second, m.mid), maxed=spc.of(record).max_damage) if w.second is not None else None
+            "seconds": tuple(dict(attack_row(ch, w.second, m.mid), **_whole(record)) if w.second is not None else None
                              for w in m.weapons if w.view is not None)}      # package 87B: of a paired technique
 
 
@@ -182,8 +190,9 @@ def rows(session, ch=None):
     from wp.app import mastery_data
     with rd.using(ch):
         attacks, maneuvers = _raw(ch)
-        return tuple(dict(r, way=mastery_data.way_name(session, r)) if r["way"] else dict(r) for r in attacks) + tuple(
-            dict(r) for r in maneuvers)
+        said = lambda r: dict(r, way=mastery_data.way_name(session, r)) if r is not None and r.get("way") else r
+        return tuple(dict(said(r)) for r in attacks) + tuple(
+            dict(r, rows=[said(x) for x in r["rows"]], seconds=tuple(said(x) for x in r["seconds"])) for r in maneuvers)
 
 
 @cached

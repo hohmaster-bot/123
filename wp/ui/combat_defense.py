@@ -111,6 +111,9 @@ class DefenseRow(QWidget):
         self.stance.addItem(tr("defense_row.stance_none"), "")
         for e in st.stances:
             self.stance.addItem(e.title, e.fid)
+            if e.need:                     # package 87D: a stance of one weapon and one level says why not
+                why = tr("maneuver.reason.no_matching_weapon") if e.need == "weapon" else tr("maneuver.reason.group_level_%d" % e.need)
+                self.stance.setItemText(self.stance.count() - 1, "%s (%s)" % (e.title, why))
         self.stance.setCurrentIndex(max(0, self.stance.findData(st.active or "")))
         self.stance.blockSignals(False)
         self.stance.setToolTip(tr("defense_row.tip_stance"))

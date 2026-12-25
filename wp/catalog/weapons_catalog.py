@@ -125,8 +125,10 @@ def group_weapons(catalog, gid):
 
 
 def start_nodes(catalog):
-    """New character: Contact (level 0) and the Unarmed combat node (scale 1, level 0)."""
-    return (group_entry(catalog, CONTACT), group_entry(catalog, UNARMED_COMBAT))
+    """New character: Contact (level 0, with what it brings: package 87D) and the Unarmed combat node (scale 1, level 0)."""
+    from wp.model.mastery import node_from_entry
+    entry = next(e for e in cs.load_shipped(GROUPS).entries if e["id"] == CONTACT)
+    return (node_from_entry(entry), group_entry(catalog, UNARMED_COMBAT))
 
 
 def start_items(catalog):

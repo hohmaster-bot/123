@@ -148,7 +148,7 @@ def _():
 
 
 @S.case("training-row", "Training tab: \"Maneuver to the group...\" on a shipped group: the catalog entry and the sheet",
-        (True, "Trip strike", "group:contact", 1))
+        (True, "Trip strike", "group:contact", 5))       # 4 of Godbound (package 87D) and the new one
 def _():
     s, w = hero("g-row")                                      # a new character has the group "Contact"
     panel = page(w, "training").mastery

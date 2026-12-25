@@ -47,7 +47,7 @@ def new_round(ch):
 
 def clear(ch):
     """The start and the end of a combat."""
-    return replace(ch, moves_last_round=0, moves_round=0, round_uses={})
+    return replace(ch, moves_last_round=0, moves_round=0, round_uses={}, combat_uses={})
 
 
 def still(ch):
@@ -61,4 +61,10 @@ def uses(ch, mid):
 
 def used(ch, mid):
     """ch after one more press of the technique mid; counted only in combat."""
-    return replace(ch, round_uses=dict(ch.round_uses, **{mid: uses(ch, mid) + 1})) if ch.in_combat else ch
+    return replace(ch, round_uses=dict(ch.round_uses, **{mid: uses(ch, mid) + 1}),
+                   combat_uses=dict(ch.combat_uses, **{mid: in_combat(ch, mid) + 1})) if ch.in_combat else ch
+
+
+def in_combat(ch, mid):
+    """Package 87D N11: its presses in this combat."""
+    return int(ch.combat_uses.get(mid, 0))

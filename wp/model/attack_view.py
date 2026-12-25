@@ -37,6 +37,7 @@ from wp.model import natural
 from wp.model import pick_flags
 from wp.model import records as rec
 from wp.model import stats_view as stv
+from wp.model import weapon_props as wpr
 from wp.rules_data import rules as rd
 
 # rule numbers that were inline literals (package 20: data, wp/rules_data/constants.json)
@@ -306,7 +307,9 @@ def attack(ch, record, extra=()):
     own modifiers and effects, maneuver_view)."""
     record = rec.read(ch, record)                # package 84: a way the weapon has no more = the automatic one
     ch = counted.view(ch, record.group)          # package 84: a status for N attacks of another group gives nothing
-    item = _item(ch, record)
+    item = wpr.card(ch, _item(ch, record), record.group)      # package 87D N8: what it becomes by its level
+    if record.grip == TWO and item is not None and item.hands == 1 and ch.item(record.item).hands > 1:
+        record = replace(record, grip=ONE)
     ids = scope_ids(record, item)
     st = attack_stat(ch, item, record)
     bonuses = drum(ch, record, item) + list(extra)
@@ -318,6 +321,8 @@ def attack(ch, record, extra=()):
     q = qualification(ch, record, item)
     if q:
         hit.append(Line("qualification", q))
+    if wpr.bow_lack(ch, item):
+        hit.append(Line("bow_strength", int(rd.const("weapons.bow_lack_attack", ch))))
     if pain:
         hit.append(Line("pain", pain))
     it_pen = itv.penalty(ch, record)

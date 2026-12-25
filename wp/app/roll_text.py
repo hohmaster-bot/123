@@ -93,6 +93,8 @@ class Mods(NamedTuple):
     maxed: bool = False
     double: bool = False
     adds: tuple = ()
+    as_type: str = ""                  # package 87D N6: the own damage is of this type
+    said: tuple = ()                   # the words of the switches ("nonlethal"), the damage together with the attack
 
 
 PLAIN = Mods()
@@ -122,14 +124,17 @@ def damage_formula(tr, row, lines=None, mods=PLAIN):
         else:
             terms.append(_term(flat, label))
     text = _join(terms)
-    return "(%s)*%d" % (text, TWICE) if mods.double else text
+    if row.get("halved"):                                # package 87D N3: the whole of this press, x2 or half of it
+        return text if mods.double or row.get("doubled") else "floor((%s)/%d)" % (text, TWICE)
+    n = (TWICE if mods.double else 1) * (TWICE if row.get("doubled") else 1)
+    return "(%s)*%d" % (text, n) if n > 1 else text
 
 
 def mods_words(tr, mods):
     """" x2, maksimum": what is in the damage besides the attack itself ("" = nothing)."""
     out = (" " + tr("strike.word.double")) if mods.double else ""
     more = ([tr("strike.word.max")] if mods.maxed else []) + ["+" + clean(name) for _d, _f, _t, name in mods.adds if name]
-    return out + "".join(", " + x for x in more)
+    return out + "".join(", " + x for x in more + [clean(x) for x in mods.said])
 
 
 def confirm_bonus(row):
@@ -150,6 +155,7 @@ def damage(tr, row, mods=PLAIN, texts=(), fmt=ROLLS, instead=False):
     if fmt == LABELS:
         formula = damage_formula(tr, row, lines_of(tr, row["damage_lines"]), mods)
         return "%s: %s%s [[%s]]%s" % (name, damage_word(tr, row), words, formula, said)
+    row = dict(row, types=(mods.as_type,)) if mods.as_type else row
     types = " + ".join(clean(type_word(tr, t)) for t in _types(dict(row, parts=tuple(row["parts"]) + tuple(
         (d, f, t, n, "") for d, f, t, n in mods.adds))))
     return _roll(damage_formula(tr, row, mods=mods), name,
@@ -167,6 +173,7 @@ def lines_of(tr, rows):
 
 def _rolls(tr, row, parts, mods=PLAIN):
     name = clean(row["name"])
+    row = dict(row, types=(mods.as_type,)) if mods.as_type else row
     out = []
     if ATTACK in parts:
         out.append(_roll(hit_formula(row), name, tr("roll.attack", crit=threat(row["crit_range"]), mult=row["crit_mult"])))
@@ -194,8 +201,15 @@ def _labels(tr, row, parts, mods=PLAIN):
 def attack(tr, rows, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
     """rows: the attack rows of one press (two weapons = both hands in one text), each with "name" already in words."""
     if fmt == LABELS:
-        return "; ".join(x for row in rows for x in _labels(tr, row, parts, mods))
-    return NL.join(x for row in rows for x in _rolls(tr, row, parts, mods))
+        return "; ".join(x for row in rows for x in _labels(tr, row, _hurting(row, parts, mods), mods))
+    return NL.join(x for row in rows for x in _rolls(tr, row, _hurting(row, parts, mods), mods))
+
+
+def _hurting(row, parts, mods):
+    """Package 87D: a net does no damage, so nothing is said of it."""
+    if row["dice"] or row["damage"] or row["parts"] or mods.adds or row.get("extra_dice"):
+        return parts
+    return tuple(p for p in parts if p != DAMAGE)
 
 
 def maneuver(tr, name, rows, fmt=ROLLS, parts=(ATTACK, DAMAGE)):
@@ -242,6 +256,10 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
     for i, entry in [(i, x) for i in every for x in (entries[i], pairs[i]) if x is not None]:
         weapon = "%s (%s)" % (name, clean(row["weapon_names"][i] if entry is entries[i] else entry["name"]))
         damage = row["damage_mode"] != "none"
+        if row.get("maneuver") and row["roll"] != "cmb":               # package 87D N10: the maneuver AND the attack
+            _name, _hit, _damage, check = row["weapons"][i]
+            out.append(_roll(die() + _term(check), "%s: %s" % (weapon, clean(tr("std.maneuver." + row["maneuver"]))),
+                             tr("std.check")))
         if row["roll"] == "none":
             if damage:
                 word = tr("spell_what.heal").lower() if row.get("heals") else tr("roll.damage")       # package 91
@@ -250,6 +268,8 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
         n = row["strikes"][i] * max(1, row.get("targets", 0))         # package 87A: so many targets, one press
         for k in range(n):
             label = "%s %d/%d" % (weapon, k + 1, n) if n > 1 else weapon
+            if row["roll"] == "cmb" and row.get("maneuver"):
+                label = "%s: %s" % (label, clean(tr("std.maneuver." + row["maneuver"])))
             if row["roll"] == "cmb":
                 _name, _hit, _damage, check = row["weapons"][i]
                 out.append(_roll(die() + _term(check), label, tr("roll.cmb")))
@@ -265,10 +285,11 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
             if row["extra"] * max(1, row.get("targets", 0)) > 1:
                 label = "%s %d/%d" % (label, k + 1, row["extra"] * max(1, row.get("targets", 0)))
             out.append(_strike(tr, entry, label, fmt, parts, damage, row["extra_hit"], mods))
-    word, hit, more = row.get("if") or ("", 0, 0)
+    word, hit, more = row.get("if") or ("", 0, "")
+    more = row["if_more"][index] if row.get("if_more") else more
     if word and (hit or more) and ATTACK in parts:       # package 87A: a condition the program cannot know, said only
         out.append("%s: %s" % (name, " ".join([clean(word)] + ([tr("strike.if_hit", n="%+d" % hit)] if hit else [])
-                                              + ([tr("strike.if_damage", n="%+d" % more)] if more else []))))
+                                              + ([tr("strike.if_damage", n=more if isinstance(more, str) else "%+d" % more)] if more else []))))
     if row["save"]:
         out.append("%s: %s" % (name, clean(sr.save_text(tr, row))))
     if row["text"]:

@@ -16,9 +16,13 @@ from wp.app import press_data as pd
 from wp.app import quick_more as qm
 from wp.app import roll_text as rt
 from wp.app import throw_rows as tw
+from wp.commands import weapon_cmds as wcm
+from wp.core import dice as dc
 from wp.core import effects as ef
+from wp.core import formula as cf
 from wp.model import attack_kind as akd
 from wp.model import defense_view as dfv
+from wp.model import formulas as fx
 from wp.model import standard as std
 from wp.model import strike as stk
 from wp.model import twf
@@ -274,6 +278,8 @@ def _effect_words(tr, s):
         out.append(tr("strike.word.max"))
     if d.get("double"):
         out.append(tr("strike.word.double"))
+    if d.get("as_type"):
+        out.append(rt.type_word(tr, d["as_type"]))
     if stk.number(s, "hit"):
         out.append(tr("strike.word.hit", n="%+d" % stk.number(s, "hit")))
     if stk.adds(s) and add_text(s) != "0":
@@ -301,6 +307,27 @@ def hit_of(session, sid):
 def lit(ch, sids):
     """The character with these switches on: the attack thrown with a boost that changes it too."""
     return replace(ch, statuses=tuple(replace(s, active=True) if s.sid in sids else s for s in ch.statuses)) if sids else ch
+
+
+def after_buttons(session, moment):
+    """The buttons of what happened by this attack (package 87D N9): ({"where", "aid", "name", "formula", "done"}, ...)."""
+    if moment is None or not moment.hits:
+        return ()
+    then, target, out = moment.then, moment.hits[0].target, []
+    done = {(x.params.get("where"), x.params.get("aid")) for x in session.fight_lines() if x.command == "after_attack"
+            and not x.cancelled and x.params.get("lid") == moment.lid} if moment.lid else set()
+    with rd.using(then):
+        for where, a in wcm.rows(then, moment.kind, moment.oid, target.group, target.wkind):
+            formula = _number(then, a.damage) if a.damage else ""
+            out.append({"where": where, "aid": a.aid, "name": a.name, "formula": formula, "done": (where, a.aid) in done})
+    return tuple(out)
+
+
+def _number(ch, text):
+    """Dice as they are, a formula as its number."""
+    if dc.valid(text):
+        return text
+    return str(int(cf.evaluate(text, fx.variables(ch))))
 
 
 def add_text(s):
@@ -361,7 +388,7 @@ def ticks(tr, session, moment):
 def mods_of(chosen):
     return rt.Mods(any(s.strike.get("max") for s in chosen), any(s.strike.get("double") for s in chosen),
                    tuple((str(s.strike.get("dice") or ""), stk.number(s, "flat"), str(s.strike.get("type") or ""), s.name)
-                         for s in chosen if stk.adds(s)))
+                         for s in chosen if stk.adds(s)), next((str(s.strike["as_type"]) for s in chosen if s.strike.get("as_type")), ""))
 
 
 def _chosen(session, moment, hit, extra=(), free_only=False):
@@ -403,7 +430,10 @@ def damage(tr, session, moment, extra=(), instead=False, only=None):
 
 def together_mods(session, moment):
     """The old way (the damage with the attack): the free switches that are on are in the first damage too."""
-    return mods_of(_chosen(session, moment, moment.hits[0], free_only=True)) if moment is not None else rt.PLAIN
+    if moment is None:
+        return rt.PLAIN
+    chosen = _chosen(session, moment, moment.hits[0], free_only=True)
+    return mods_of(chosen)._replace(said=tuple(str(s.strike["text"]) for s in chosen if s.strike.get("text")))
 
 
 def boosts(tr, session, moment):
@@ -425,7 +455,7 @@ def shown(tr, session):
     """The last attack when there is something to say under it, else None: with the damage apart always, with the damage
     together only for a character that has such switches."""
     moment = last(tr, session)
-    return moment if moment is not None and (apart(session) or ticks(tr, session, moment)) else None
+    return moment if moment is not None and (apart(session) or ticks(tr, session, moment) or after_buttons(session, moment)) else None
 
 
 def double(moment):

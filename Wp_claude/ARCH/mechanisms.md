@@ -827,3 +827,16 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - A creature with things / a shared mode: wp/model/creature_gear.py.
 - A pool action: gives (one point gives a formula), rest (out of combat, stands in the short rest window), empties (another pool).
 - Sizes: core/derived.SIZES has huge; the target size_category; a dice step = special.step_die.
+
+## Weapon groups with mechanics of their own (package 87D)
+- What: a line changes its weapon, brings a switch or a button; loading; the strength of a bow; numbers of a technique.
+- Data: catalog weapon_groups lines `props`, `switches`, `after`, `qualified`, `until_level`; special `count_damage`, `dice_times`,
+  `if_dice_times`, `if_formula`, `damage_double`, `damage_half`, `maneuver`, `later_to_hit`, `after`; stances `level`, `kinds`; weapons
+  `reload`, `str_rating`, `price_per_str`. Files weapon_groups__godbound.json, weapons__godbound.json, `contact` in weapon_groups.json.
+- Code: wp/model/weapon_props.py (card, shown, loading, bow_lack), wp/commands/weapon_cmds.py, wp/app/weapon_words.py, wp/ui/weapon_ask.py,
+  strikes.after_buttons, group_sources._sync_switches, stance_view.stance_need.
+- Commands: reload_weapon, after_attack. State: Item.unloaded, Character.combat_uses (cleared with the combat).
+- Numbers: weapons.bow_lack_attack; the rest in the entries.
+- Rules: RULES/weapons.md "The groups of Godbound", RULES/combat.md "Loading", "After an attack".
+- Tests: model/test_p87d_weapons (the tables and the list of the owner), ui/test_p87d_rules, ui/test_p87d_press; breaks/pkg87d.py.
+- Limits: who was hit, killed or lies is said by the player; `props` are read by the attack with the group of the line.

@@ -8,7 +8,7 @@ Row: label, value (texts), number (the Sources number of the click and the hover
 tip (a ready hover of a row without a number), mark ("" / "advanced" / "specialized" of a skill)."""
 from collections import namedtuple
 
-from wp.app import attack_rows, gear_data as gd, number_tips as nt
+from wp.app import gear_data as gd, number_tips as nt, quick_more
 from wp.i18n import numbers as num
 from wp.ui import gear_logic as gl
 from wp.ui import params_logic as pl
@@ -149,7 +149,7 @@ def _fight_numbers(r):
 
 
 def _attack_abilities(r):
-    out = [Row(m["name"]) for m in attack_rows.rows(r.s) if m["kind"] == "maneuver"]
+    out = [Row(name) for name in quick_more.maneuver_names(r.s, r.tr).values()]
     return out + [Row(a.title, tip=r.text(a.text))
                   for a in (Active(*x[:len(Active._fields)]) for x in r.s.reminders_view()["actives"])]
 

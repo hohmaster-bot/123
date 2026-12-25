@@ -6,7 +6,12 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 87C: the base of Godbound: templates (a family and an order, tiers paid by EXPERIENCE: `wp/catalog/data/templates__godbound.json`,
+Last package: 87D: the weapon groups of Godbound (`wp/catalog/data/weapon_groups__godbound.json`, `weapons__godbound.json`; documents word for word
+`RULES/classes_src/weapons_godbound.txt`): a line changes its weapon (`wp/model/weapon_props.py`), loading and the buttons after an attack
+(`wp/commands/weapon_cmds.py`, `strikes.after_buttons`, `wp/ui/weapon_ask.py`), new fields of a technique (`wp/model/maneuver_records.py`; ARCH/mechanisms.md
+"Weapon groups with mechanics of their own"). The list of the owner is a test (`tests/model/test_p87d_weapons.py`, `tests/data/p87d_list.txt`). Report
+`Wp_claude/tests/PACKAGE87D_REPORT.md`; open Q642-Q649.
+Before it 87C: the base of Godbound: templates (a family and an order, tiers paid by EXPERIENCE: `wp/catalog/data/templates__godbound.json`,
 `wp/model/template.py`, `template_build.py`, `wp/app/template_data.py`, `wp/ui/template_block.py`; RULES/creation.md "Templates"); a group as a gift = ONE rule
 `wp/model/group_gift.py`; what the catalog shows + `instead_of` (`wp/app/module_view.py`); styles sleep over a switch of the rule set (`wp/model/asleep.py`);
 the size in the dice (`body_view.die_steps`); questions of a press `wp/ui/press_ask.py`. A reminder is given by its FULL i18n key. Report

@@ -16,6 +16,7 @@ from wp.app import strikes as st
 from wp.app import style_pick
 from wp.ui import components as cp
 from wp.ui import roll20_ui
+from wp.ui import weapon_ask
 
 SAVES = ("fort", "ref", "will")          # the numbers that are a roll of the player
 MARK = "\u29c9"                            # the small "copy" sign of a row
@@ -101,7 +102,7 @@ def copy_attack(win, run, rid, way="", alone=False, both=False, extra=()):
     tr, session = win.tr, win.session
     alone = alone or both
     rows = st.rows_of(tr, session, rid, st.lit(session.character, extra), way)
-    if not rows:
+    if not rows or not weapon_ask.loaded(win, run or _run(win), [r["weapon"] for r in rows if r["empty"]]):
         return None
     chosen, before = attack_parts(session, alone), session.character
     hurt, sids = _whole(win, st.of_row(tr, session, "attack", rid, way=way), extra, both)
@@ -139,6 +140,9 @@ def copy_attack(win, run, rid, way="", alone=False, both=False, extra=()):
 def press_attack(win, run, rid):
     """The attack button (the setting "the attack button copies the roll")."""
     if not win.session.setting("roll_button_copies"):
+        rows = st.rows_of(win.tr, win.session, rid)
+        if not weapon_ask.loaded(win, run, [r["weapon"] for r in rows if r["empty"]]):
+            return None
         return run("use_attack", rid=rid)
     return copy_attack(win, run, rid)
 
@@ -178,6 +182,13 @@ def row_damage(win, run, kind, oid, record="", extra=(), only=None, way=None):
     return throw_damage(win, run, moment, extra, only=only)
 
 
+def after_press(win, run, moment, button):
+    """A button under the last attack (package 87D N9): what it gives by a command, its own damage as a throw."""
+    if button["formula"]:
+        put(win, rt._roll(button["formula"], rt.clean(moment.name), button["name"]), button["name"])
+    return (run or _run(win))("after_attack", where=button["where"], aid=button["aid"], lid=moment.lid or 0)
+
+
 def last_damage(win, run):
     """A key, a cell and an item of a wheel: "damage of the last attack"."""
     return throw_damage(win, run, st.last(win.tr, win.session))
@@ -197,7 +208,7 @@ def free_attack(win, run, rid):
     """A free attack: one reaction, the roll without the iterative penalty, the series does not count it."""
     tr, session = win.tr, win.session
     row = ar.free_row(session, rid)
-    if row is None:
+    if row is None or not weapon_ask.loaded(win, run, [row["weapon"]] if row["empty"] else []):
         return None
     named = dict(row, name=qm.attack_name(tr, dict(row, way=way_of(session, row))))
     text, before = rt.attack(tr, [named], fmt(session), attack_parts(session)), session.character
@@ -270,6 +281,9 @@ def copy_maneuver(win, mid, cmb=False, run=None, record="", alone=False, both=Fa
         (run or _run(win))("use_maneuver", mid=mid)       # it says why
         return None
     i = st.index_of(row, record)
+    pair = [x for x in (row["rows"][i], row["seconds"][i]) if x is not None and row["roll"] != "none"]
+    if not weapon_ask.loaded(win, run or _run(win), [x["weapon"] for x in pair if x["empty"]]):
+        return None
     if row["targets"] and not cmb:
         n = ask_targets(win, row)
         if n is None:

@@ -203,6 +203,11 @@ def view(ch, m, record, extra):
         a = replace(a, crit_range=max(1, a.crit_range - sp.crit_wider))
     if sp.die_set and sp.damage_mode in (WEAPON, PLUS):
         a = replace(a, dice=tuple(sp.die_set for _d in a.dice))
+    if sp.dice_times > 1 and sp.damage_mode in (WEAPON, PLUS):
+        a = replace(a, dice=tuple(times(d, sp.dice_times) for d in a.dice))
+    if sp.maneuver:
+        from wp.model import standard as std
+        a = replace(a, cmb=std.number(base, sp.maneuver, record))
     if sp.die_steps and sp.damage_mode in (WEAPON, PLUS):
         a = replace(a, dice=tuple(step_die(d, sp.die_steps, ch) for d in a.dice))
     if sp.damage_mode == NONE:
@@ -226,6 +231,34 @@ def view(ch, m, record, extra):
         lines.append(av.Line("stat:str", av.str_damage(dv.ability_mod(ch, "str"), record.grip)))
     return replace(a, damage=sum(x.value for x in lines), damage_lines=tuple(lines), dice=(dice, dice), extra_dice=(),
                    parts=tuple(dp.of_effects(ch, None, ())), types=(sp.damage_type,) if sp.damage_type else ())
+
+
+def times(dice, n):
+    """The dice n times: "1d6" x2 = "2d6" (package 87D N2); what is no dice stays."""
+    from wp.core import dice as dc
+    if n <= 1 or not dc.valid(dice):
+        return dice
+    d = dc.parse(dice)
+    return "%dd%d%s" % (d.count * n, d.size, "%+d" % (d.bonus * n) if d.bonus else "")
+
+
+def if_damage(ch, m, view_):
+    """The damage under the condition of if_text beside the usual one, as text: "+6", "+1d6" (never added)."""
+    sp, out = of(m), []
+    if sp.if_dice_times > 1 and view_ is not None:
+        from wp.model import body_view
+        die, steps = body_view.die_steps(ch, *view_.dice)
+        out.append(times(step_die(die, steps, ch), sp.if_dice_times - 1) if die else "")
+    flat = sp.if_damage + (formula(ch, m, sp.if_formula) or 0 if sp.if_formula else 0)
+    return "".join("+" + x for x in out if x) + ("%+d" % flat if flat else "")
+
+
+def by_count(ch, m, record):
+    """Package 87D N1: the damage by the number of this attack in the round."""
+    row = of(m).count_damage
+    if not row or not ch.in_combat:
+        return 0
+    return int(row[min(max(0, ch.iterative_count), len(row) - 1)])
 
 
 def save_dc(ch, m):

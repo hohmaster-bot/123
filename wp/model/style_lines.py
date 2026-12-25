@@ -27,6 +27,12 @@ def in_use(ch, e, kinds=()):
     return bare.group == e.gid or rec.UNARMED in kinds or e.unarmed
 
 
+def _qualified(ch, e, line):
+    """Package 87D: a weapon of the group is held that its owner is qualified with (without the -4)."""
+    held = [it for it in _held(ch) if e.gid in rec.attack_groups(it, ch) and (not line.kinds or it.wkind in line.kinds)]
+    return not held or any(mst.level_with(ch, it, e.gid) >= mst.needed(ch, e.gid, it) for it in held)
+
+
 def stance_ids(e):
     return tuple("%s.%s" % (e.gid, s.fid) for s in e.stances)
 
@@ -44,6 +50,8 @@ def why_off(ch, e, line):
         return "level"
     if not in_use(ch, e, line.kinds):
         return "weapon"
+    if line.qualified and not _qualified(ch, e, line):
+        return "level"
     if needs_stance(e, line) and ch.active_stance not in stance_ids(e):
         return "stance"
     return ""

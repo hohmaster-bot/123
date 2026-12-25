@@ -11,6 +11,7 @@ hover lines from the views (no game number is computed here; D25: the pages chan
 - usable(it): what "Use" runs ("consumable" / "charge" / "").
 """
 from wp.app import attack_rows as ar
+from wp.app import weapon_words
 from wp.app import change_text
 from wp.app import does
 from wp.app import effect_text as et
@@ -56,7 +57,7 @@ def name_text(it, name=""):
 
 def cells(tr, ch, it, view, gear):
     return {"name": (view.title or it.name) if it.iid in gear["expendable"] else name_text(it, view.title), 
-            "effects": "; ".join(et.acting(tr, ch, it) + change_text.lines(tr, ch, it.on_use)),
+            "effects": "; ".join(list(et.acting(tr, ch, it)) + change_text.lines(tr, ch, it.on_use) + weapon_words.lines(tr, ch, it)),
             "weight": gear["weights"][it.iid], "charges": charges_text(gear, it.iid), "durability": durability_text(view),
             "state": state_text(tr, it, view, any(gear["marks"].get(it.iid, (False, False)))),
             "base_slots": it.base_slot_cost}

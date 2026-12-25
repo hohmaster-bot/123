@@ -20,6 +20,32 @@ class Usage:
 
 
 @dataclass(frozen=True)
+class After:
+    """Package 87D N9: a button under the last attack ("Killed: +1 action"): the player says what happened, the press gives it."""
+    aid: str
+    name: str = ""
+    damage: str = ""                   # dice or a formula: thrown by the press ("2d4", "max(0, str_mod)")
+    action_back: int = 0
+    morale: int = 0                    # the combat pressure = the morale scale
+    status: Dict[str, Any] = field(default_factory=dict)   # a status entry put on oneself
+
+    def __post_init__(self):
+        freeze_fields(self, ("status",))
+
+
+@dataclass(frozen=True)
+class LineSwitch:
+    """Package 87D N6: a switch of the damage a line of a group brings (model/strike.py): a status of the sheet that stays
+    where the player put it."""
+    key: str
+    name: str = ""
+    strike: Dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self):
+        freeze_fields(self, ("strike",))
+
+
+@dataclass(frozen=True)
 class Special:
     """Package 83 C (RULES/combat.md "Special attacks"): what a special attack is beyond the old maneuver. Every default
     changes nothing: a record without it is an attack with the weapon, as before."""
@@ -76,6 +102,16 @@ class Special:
     pair_free: bool = False            # no penalty at all
     pair_full_str: bool = False        # the second weapon with the whole Str
     heals: bool = False                # package 91: its own dice are a healing: nothing of the damage is added to them
+    # package 87D
+    count_damage: Tuple[int, ...] = ()     # damage by the number of the attack in the round (0, 2, 4), the last one stays
+    dice_times: int = 1                # the dice of the weapon so many times
+    if_dice_times: int = 0             # the same under the condition of if_text: written beside, never added
+    if_formula: str = ""               # the damage under that condition as a formula ("2*str_mod")
+    damage_double: bool = False        # the whole damage of this press x2
+    damage_half: bool = False          # the whole damage of this press / 2, down
+    maneuver: str = ""                 # a maneuver everybody has ("trip"): its number is rolled, before the attack or alone
+    later_to_hit: int = 0              # to hit after its first use in this combat
+    after: Tuple[After, ...] = ()      # the buttons under the last attack
 
     def __post_init__(self):
         freeze_fields(self, ("give_status",))
@@ -131,6 +167,8 @@ class GroupStance:
     text: str = ""
     effects: Tuple[Effect, ...] = ()
     price: Tuple[Tuple[str, int], ...] = ()     # package 83 D2: what taking it costs, one of: (resource, amount)
+    level: int = 0                     # package 87D N7: the level of the group it needs; 0 = at once
+    kinds: Tuple[str, ...] = ()        # only with these weapon kinds in the hands; () = whatever is held
 
 
 @dataclass(frozen=True)
@@ -148,6 +186,14 @@ class StyleLine:
     triggers: Tuple[Trigger, ...] = ()  # reminders on events or by hand, while it works
     until_level: int = 0               # package 85: from this level it works no more; 0 = never
     module: str = ""                   # package 87C C4: only under this rule set (a line of a common group); "" = always
+    # package 87D
+    qualified: bool = False            # only with a weapon one is qualified with in this group (no -4)
+    props: Dict[str, Any] = field(default_factory=dict)     # what the weapon becomes (model/weapon_props.py)
+    switches: Tuple[LineSwitch, ...] = ()
+    after: Tuple[After, ...] = ()      # buttons under the last attack made with its weapons
+
+    def __post_init__(self):
+        freeze_fields(self, ("props",))
 
 
 @dataclass(frozen=True)

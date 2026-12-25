@@ -10,4 +10,4 @@ from wp.commands import (pack_cmds, remove_cmds, attack_cmds, combat_cmds, gear_
                          effect_cmds, catalog_take_cmds, mechanics_cmds, summon_cmds, active_cmds,
                          container_cmds, item_tab_cmds, status_cmds, morale_cmds, pool_action_cmds, counter_cmds,
                          hit_cmds, mastery_cmds, creation_cmds, special_cmds,
-                         start_cmds, standard_cmds, org_cmds, move_cmds, strike_cmds, arm_cmds, option_cmds, creature_cmds, template_cmds)  # (register)
+                         start_cmds, standard_cmds, org_cmds, move_cmds, strike_cmds, arm_cmds, option_cmds, creature_cmds, template_cmds, weapon_cmds)  # (register)

@@ -1,6 +1,7 @@
 """The words of the lines of an attack number (package 58; here since package 79b: the hover and the copied roll say
 the same words), without Qt."""
 FIXED = {"bab": "attack.line.bab", "size": "attack.line.size", "qualification": "attack.line.qualification",
+         "bow_strength": "attack.line.bow_strength",
          "pain": "attack.line.pain", "iterative": "attack.line.iterative",
          "two-weapon": "attack.line.twf",
          "special": "attack.line.special", "special_extra": "attack.line.special_extra",

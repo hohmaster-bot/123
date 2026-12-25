@@ -458,3 +458,21 @@ same tick. A free attack by a maneuver is not built.
   any moment, the end of the combat takes it off. HP lost under it: concentration, DC 10 + the damage; failed = the hymn goes.
 - «Я переживу это»: a reaction and 6 spirit take back ONE hit of this round with everything it brought.
 - «от нежити: половина»: a tick of the window of the damage; half of the damage, rounded down, before the resistances (Q635).
+
+## Loading [OWNER 2026-12-25, package 87D N5]
+- A crossbow is loaded or empty: an attack empties it, loading costs 1 action (hand, light) or 3 (heavy). Outside a combat it is free;
+  a combat begins and ends with everything loaded. «Патронташ» (two hand crossbows, Специалист 2): one press loads both.
+- An attack with an empty one is asked about (load / anyway), never blocked. 0 in the settings of the weapon switches it off.
+- The light crossbow is loaded only by who has the group «Арбалеты» on the sheet (it is also a basic weapon, as before).
+
+## After an attack [OWNER 2026-12-25, package 87D N9]
+- Buttons under the last attack say what the program cannot know: «Убит: +1 действие», «Обе попали: +1 мораль», «Промах: урон = Сила»,
+  «4 попадания: +2d4». Each once for an attack; undo takes it back.
+
+## Techniques: numbers of their own [OWNER 2026-12-25, package 87D N1-N4, N6, N10, N11]
+- Damage by the number of the attack in the round (Моментум: +0, +2, +4 and on). The dice of the weapon x2 (Крушение), the Str is not
+  doubled; under a condition only said (Жатва: +1d6). The whole damage of the press x2 or x1/2, down (Встретить, Прицельное метание).
+- A pair of one kind of weapon has its own penalty: two short swords -2 / -6, two hand crossbows and two fists 0 / 0.
+- A switch of the damage kind stays where the player put it (Нокаут: nonlethal, Крушение of the halberds: blunt, Тяжёлые удары: lethal).
+- A maneuver against so many targets, a maneuver AND an attack by one press (Хвост дракона, Сноп).
+- A penalty after the first use in this combat (the net: -4), gone with the next combat.

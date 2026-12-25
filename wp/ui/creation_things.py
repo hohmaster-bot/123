@@ -14,6 +14,7 @@ from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
 from wp.ui import creation_gift as gb
 from wp.ui import icons as ui_icons
+from wp.ui import weapon_ask
 from wp.ui.brand_field import BrandField
 from wp.ui.brand_strip import BrandStrip
 from wp.ui.creation_bar import PurseBar
@@ -200,11 +201,11 @@ class ThingsPage(cw.Page):
         return out
 
     def take(self, command, thing):
-        got = ui_data.take_params(self.session, thing.kind, thing.eid)
+        got = weapon_ask.strength(self.win, ui_data.take_params(self.session, thing.kind, thing.eid))
         return self.run(command, **got) if got else None
 
     def give(self, thing):
-        got = ui_data.take_params(self.session, thing.kind, thing.eid)
+        got = weapon_ask.strength(self.win, ui_data.take_params(self.session, thing.kind, thing.eid))
         return self.send("gift", do="catalog_buy", params=got) if got else None
 
     def to_training(self):

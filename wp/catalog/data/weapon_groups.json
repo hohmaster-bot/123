@@ -13,17 +13,7 @@
   }
  },
  "entries": [
-  {
-   "id": "contact",
-   "icon": "fist",
-   "name": "Контактное",
-   "name_en": "Contact",
-   "sample": false,
-   "scale": 3,
-   "difficulty": 1,
-   "parents": [],
-   "basic": false
-  },
+  {"id": "contact", "icon": "fist", "name": "Контактное", "name_en": "Contact", "sample": false, "scale": 3, "difficulty": 1, "parents": [], "basic": false, "lines": [{"id": "heavy_fists", "name": "Тяжёлые удары", "level": 5, "text": "Рукопашный бой может наносить летальный урон.", "kinds": ["unarmed"], "switches": [{"id": "lethal", "name": "Тяжёлые удары: летальный урон", "strike": {"text": "летальный урон", "weapon_kinds": ["unarmed", "unarmed_combat"]}}], "module": "godbound"}, {"id": "stiletto_hidden", "name": "Стилет: сокрытие", "level": 0, "text": "Стилет дает +2 на проверки его сокрытия с помощью сноровки.", "kinds": ["stiletto"], "effects": [{"target": "skill:sleight", "value": 2, "situational": "спрятать стилет"}], "module": "godbound"}, {"id": "quick_hands", "name": "Ловкие ручонки", "level": 5, "text": "Достать/убрать стилет - свободное действие.", "kinds": ["stiletto"], "module": "godbound"}, {"id": "gauntlet_str", "name": "Перчатки: полная Сила второй рукой", "level": 0, "text": "Шипастые перчатки наносят летальный урон и всегда дают полный модификатор Силы на урон, даже в случае использования второстепенной атакой.", "kinds": ["spiked_gauntlet"], "props": {"damage_mult": 1}, "module": "godbound"}, {"id": "hooks", "name": "Зацепки", "level": 5, "text": "Вы получаете бонус снаряжения +2 на проверки маневров захвата.", "kinds": ["spiked_gauntlet"], "effects": [{"target": "maneuver:grapple", "value": 2, "btype": "equipment"}], "module": "godbound"}, {"id": "hidden", "name": "Скрытое вооружение", "level": 0, "text": "Скрытое воровское вооружение бывает следующих типов – лезвие в сапоге, клинок в доспехе, скрытый штык для арбалета. Все атаки скрытым воровским вооружением применяются с -2, но первая атака таким оружием всегда является скрытой.", "kinds": ["hidden_thief"], "effects": [{"target": "attack", "value": -2, "weapon": "hidden_thief"}], "module": "godbound"}], "granted_maneuvers": [{"id": "footwork", "name": "Работа ног", "level": 0, "description": "Если по Вам промахнулись ближней атакой, Вы можете сделать 5-футовый шаг, не провоцирующий свободную атаку, от направления атаки врага.", "actions": 0, "cost_reactions": 1, "icon": "fist", "unarmed": true, "special": {"roll": "none", "damage_mode": "none"}, "module": "godbound"}, {"id": "both_fists", "name": "Амбидекстрия", "level": 6, "description": "Вы не получаете штрафов за безоружный бой двумя руками.", "actions": 1, "icon": "fist", "special": {"pair_kinds": ["unarmed"], "pair_free": true}, "module": "godbound"}, {"id": "misericorde", "name": "Мизерикорд", "level": 8, "description": "Сделайте атаку по касательному АС.", "actions": 3, "cost_balance": 6, "icon": "dagger", "special": {"only_kinds": ["stiletto"]}, "module": "godbound"}, {"id": "uppercut", "name": "Апперкот", "level": 8, "description": "Сделайте атаку по противнику с различимой анатомией. Если вы наносите урон этой атакой, то противник теряет одно действие в следующем раунде.", "actions": 2, "cost_balance": 3, "icon": "fist", "special": {"only_kinds": ["spiked_gauntlet"], "text_hit": "противник теряет одно действие в следующем раунде"}, "module": "godbound"}]},
   {
    "id": "basic_simple",
    "icon": "club",

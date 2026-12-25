@@ -30,7 +30,8 @@ def _room(ch, it, side):
     if it.hands <= 0 or itm.beside(it):
         return ch, ()
     gone = []
-    if hd.two_handed(it):
+    now = replace(ch, items=tuple(replace(x, in_hands=True) if x.iid == it.iid else x for x in ch.items))
+    if hd.two_handed(it, now):
         gone = [x.iid for x in _held(ch)]
     else:
         free = hd.free_sides(ch)
@@ -40,7 +41,7 @@ def _room(ch, it, side):
     for iid in gone:
         ch = _away(ch, iid)
     for x in _held(ch):                        # an old file may hold more than two hands can
-        if dv.hands_used(ch) + it.hands <= attack_cmds.MAX_HANDS:
+        if dv.hands_used(replace(ch, items=tuple(replace(y, in_hands=True) if y.iid == it.iid else y for y in ch.items))) <= attack_cmds.MAX_HANDS:
             break
         ch, gone = _away(ch, x.iid), gone + [x.iid]
     return ch, tuple(gone)
@@ -53,7 +54,7 @@ def arm(ch, iid="", side=""):
     if itm.in_hand(it):
         raise CommandError("%s is already in the hands" % it.name, "already_hands", values=(it.name,))
     ch, gone = _room(ch, it, side)
-    r = attack_cmds.equip_hands(ch, iid=iid, side="" if hd.two_handed(it) else side)
+    r = attack_cmds.equip_hands(ch, iid=iid, side="" if hd.two_handed(it) and not hd.free_sides(ch) else side)
     info = {"warnings": tuple((r.info or {}).get("warnings", ()))}
     if gone:
         info["away"] = SEP.join(ch.item(x).name for x in gone)
