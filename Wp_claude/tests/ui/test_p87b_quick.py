@@ -168,6 +168,8 @@ def _():
     from wp.app import ui_data
     assert s.dispatch("add_own_ability", title="Trick", text="t").ok
     assert s.dispatch("catalog_add", kind="items", entry=ui_data.catalog_entry(s, "items", "healing_potion")).ok
+    s.new("Still", replace(s.character, items=tuple(replace(i, requirements="Str 13") if i.iid == a.iid else i for i in s.character.items)))
+    w.character_changed()
     s.dispatch("unequip_hands", iid=a.iid)
     kit.settle()
     tabs, moved, rows = w.blocks["tabs"], [], 0

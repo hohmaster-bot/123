@@ -220,6 +220,19 @@ S.case("follow", "a card of an ability reads the owner now, follows the ability,
         50, "creature_dismiss_card"])(_follow)
 
 
+def _charges():
+    howl = dict(DOLL, creatures=[DOLL["creatures"][0], dict(DOLL["creatures"][1], abilities=[
+        {"id": "howl", "name": "Howl", "usage": {"charges": 3, "recharge": "long_rest"}}])])
+    ch = replace(maker(), feats=(races.ability_feat("", howl, source="class:x"),))
+    ch = dispatch(ch, "use_active", fid="maker", aid="on").state
+    ch = dispatch(ch, "creature_charge", cid="cr1", fid="howl", value=1).state
+    up = replace(ch, level=5)
+    return sm.view(up)["creatures"][0]["abilities"][0]["charges"], head(up)["hp_max"]
+
+
+S.case("charges", "a card that follows its ability keeps the charges it has left: 1 of 3, and the HP of level 5", ((1, 3), 35))(_charges)
+
+
 def _ends():
     rage = Status("Rage", "rage", duration=END_OF_COMBAT)
     ch = dispatch(fighting(WOLF), "creature_add_status", cid="cr1", status=rage).state
