@@ -1,6 +1,7 @@
 """Break entries of package 90 (see break_check.py)."""
 O = ["ui/test_p90_once.py"]
 P = ["ui/test_p90_play.py"]
+PM = ["model/test_p90_passion.py"]
 ENTRIES = [
     dict(id="p90-catalog-once", file="wp/catalog/store.py", old="    if hit is None or hit[0] != sign:", new="    if True:",
          suites=O, rule="a shipped catalog is read once while its files are the same"),
@@ -58,4 +59,12 @@ ENTRIES = [
          suites=P, rule="the column of the ranks shows the ranks that count"),
     dict(id="p90-name-first", file="wp/ui/creation_add.py", old="        return [found[i] for i in order]", new="        return found",
          suites=P, rule="a name that matches stands before the texts"),
+    dict(id="p90-creature-says", file="wp/ui/quick_block.py", old=' or getattr(getattr(self.win, "creatures", None), "now", "")', new="",
+         suites=P, rule="on the page of a creature the copied throw is told where it is seen"),
+    dict(id="p90-dc-more", file="wp/model/class_view.py", old='SPELL_DC_MORE = ("passion", "echo_dc")', new="SPELL_DC_MORE = ()",
+         suites=PM, rule="the passion and the echo raise the DC of a spell"),
+    dict(id="p90-hit-more", file="wp/model/class_view.py", old='SPELL_HIT_MORE = ("passion",)', new="SPELL_HIT_MORE = ()",
+         suites=PM, rule="the passion adds to the roll to hit of a spell"),
+    dict(id="p90-log-pool", file="wp/commands/journal.py", old='_POOL = "resource"', new='_POOL = "no"',
+         suites=PM, rule="the log names a pool"),
 ]

@@ -295,5 +295,20 @@ def _():
     return same, told
 
 
+@S.case("a creature says", "the card of a companion stands in place of the sheet: its copied throw is told on the line of the window; on the sheet by the actions", (True, True))
+def _():
+    from wp.ui import roll_copy
+    s, w = strong("p90cre")
+    cid = s.dispatch("create_creature", fields=dict(name="Spark", tier="companion", hp_max="10")).info["id"]
+    w.creatures.show_creature(cid)
+    roll_copy.put(w, "/r 1d20+5", "Spark 1d20+5")
+    on_card = "Spark" in w.statusBar().currentMessage()
+    w.creatures.show_creature("")
+    roll_copy.put(w, "/r 1d20+6", "Zed 1d20+6")
+    on_sheet = "Zed" in w.blocks["combat"].message.text()
+    w.close()
+    return on_card, on_sheet
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

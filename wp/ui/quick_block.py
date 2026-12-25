@@ -116,7 +116,7 @@ class QuickBlock(Block):
     def say(self, text, state=cp.WARNING):
         combat = self.win.blocks.get("combat")
         self.win.messages.append(text)
-        if combat is None:
+        if combat is None or getattr(getattr(self.win, "creatures", None), "now", ""):     # the sheet is covered
             self.win.status(text)
             return
         cp.say(combat.message, text, state)

@@ -108,13 +108,26 @@ def numbers(ch):
 
 
 SPELL_DC_BASE = "spell_dc_base"         # the class number "KS zaklinanij bez kruga (+ krug zaklinaniya)"
+SPELL_DC_MORE = ("passion", "echo_dc")  # package 90: numbers an ability adds to it while its pool is not empty
 
 
 def spell_dc(ch, circle):
     """Package 51: the spell save DC of a circle = the class number spell_dc_base + the circle (the class texts:
-    "10 + krug zaklinaniya + modifikator"); None when the class has no such number."""
-    base = next((v for _f, nid, _n, v, _fo, _no in numbers(ch) if nid == SPELL_DC_BASE), None)
-    return None if base is None else int(base) + int(circle)
+    "10 + krug zaklinaniya + modifikator"); None when the class has no such number. Package 90: with the numbers
+    that raise it (the passion of the pyromancy, the echo of the exomancy)."""
+    have = [(nid, v) for _f, nid, _n, v, _fo, _no in numbers(ch)]
+    base = next((v for nid, v in have if nid == SPELL_DC_BASE), None)
+    more = sum(int(v or 0) for nid, v in have if nid in SPELL_DC_MORE)
+    return None if base is None else int(base) + int(circle) + more
+
+
+SPELL_HIT_MORE = ("passion",)           # package 90: numbers an ability adds to the attacks with a spell
+
+
+def spell_hit(ch):
+    """((the name of the ability, value), ...): what the class adds to the roll to hit of a spell."""
+    names = {f.fid: f.title or f.fid for f in class_feats(ch)}
+    return tuple((names[fid], int(v)) for fid, nid, _n, v, _fo, _no in numbers(ch) if nid in SPELL_HIT_MORE and v)
 
 
 def cantrips(ch):

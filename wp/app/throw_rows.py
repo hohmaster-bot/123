@@ -4,6 +4,7 @@ with it without a word of their own. More keys: "hit" (the way of hitting, "" = 
 from wp.app import spell_data as sd
 from wp.model import actives as ac
 from wp.model import attack_view as av
+from wp.model import class_view
 from wp.model import throws as th
 
 SAVES = ("fort", "ref", "will")
@@ -102,6 +103,9 @@ def of_spell(tr, ch, spell, ticks=(), metamagic=""):
     changed = meta is not None and meta.damage_percent != type(meta)().damage_percent
     said = [tr("throw.percent", n=meta.damage_percent)] if changed and found else []
     said += [tr("spell_card.save", v=spell.save)] if spell.save and found else []
-    return _row(ch, spell.name, hit, parts, said + list(notes(ch, ticks)), bool(meta is not None and meta.damage_max),
-                spell.counts_attack)
+    row = _row(ch, spell.name, hit, parts, said + list(notes(ch, ticks)), bool(meta is not None and meta.damage_max),
+               spell.counts_attack)
+    more = class_view.spell_hit(ch) if hit else ()           # package 90: the passion of the pyromancy
+    return dict(row, to_hit=row["to_hit"] + sum(n for _x, n in more),
+                hit_lines=tuple(row["hit_lines"]) + tuple(("bonuses", n, (name,)) for name, n in more)) if more else row
 

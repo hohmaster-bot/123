@@ -106,6 +106,7 @@ def stamped(at):
 
 _NAME_FIELDS = ("name", "title", "label")
 _REF_KEYS = ("ref", "status", "entry", "record", "pack", "training", "template", "holder", "a", "b", "off")
+_POOL = "resource"                     # package 90: "pool:<pid>" names a pool of an ability; "hp" is a word of the program
 _SKIP = ("log",)                       # the journal itself is never searched for names
 _DEPTH = 2
 
@@ -116,6 +117,11 @@ def _record_name(r):
         if isinstance(v, str) and v:
             return v
     return ""
+
+
+def _named(key, v):
+    """Is this param the id of a record."""
+    return key.endswith("id") or key in _REF_KEYS or (key == _POOL and isinstance(v, str) and ":" in v)
 
 
 def _walk(v, out, depth=0):
@@ -158,7 +164,7 @@ def _index(ch):
 def names_of(states, params):
     """Package 64 (Q448): {param: the record's name} for the id params (looked up in the states before / after)."""
     wanted = {k: (v if isinstance(v, str) else short(v)) for k, v in params.items()
-              if k.endswith("id") or k in _REF_KEYS}
+              if _named(k, v)}
     wanted = {k: v for k, v in wanted.items() if isinstance(v, str) and v}
     if not wanted:
         return {}
@@ -191,7 +197,7 @@ def find(index, v):
 
 
 def names_in(index, params):
-    found = {k: find(index, v) for k, v in params.items() if (k.endswith("id") or k in _REF_KEYS) and isinstance(v, str)}
+    found = {k: find(index, v) for k, v in params.items() if _named(k, v) and isinstance(v, str)}
     return {k: name for k, name in found.items() if name is not None and name != params[k]}
 
 

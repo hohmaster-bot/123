@@ -143,7 +143,10 @@ _INDEX = {}
 def fill(template, entry, lang, ch=None):
     """The template with its optional parts kept / dropped and the placeholders shown by name (see the module)."""
     params, names = dict(entry.params), _names(entry, ch)
-    raw = dict(_result(entry), **params)
+    said = _result(entry)
+    raw = dict(said, **params)
+    raw.update({k: said[k] for k, v in params.items()              # package 90: the numbers of the chosen statuses say
+                if isinstance(v, (tuple, list)) and isinstance(said.get(k), str)})    # nothing, the result has the names
     used = set(k for _m, k, _n in _PH.findall(template))
     rest = _rest(params, used, names, lang)
 
