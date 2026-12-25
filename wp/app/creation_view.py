@@ -163,11 +163,18 @@ def race_open(session):
 
 
 def class_open(session):
-    if any(not value for _f, _t, _k, value, _v in ability_choices(session, "class")):
-        return True
+    """The names of what still asks a choice (package 89B: said by name)."""
+    asks = [title for _f, title, _k, value, _v in ability_choices(session, "class") if not value]
     cid = session.draft["class"].get("id", "")
-    return any(allowed is not None and _taken(session, g, options) < allowed
-               for g, allowed, options in class_groups(session, cid)) if cid else False
+    left = [g for g, allowed, options in class_groups(session, cid)
+            if allowed is not None and _taken(session, g, options) < allowed] if cid else []
+    return tuple(asks) + tuple("*" + g for g in left)
+
+
+def open_words(tr, session):
+    """"The class still asks a choice: Alpha, Inventions"."""
+    names = [tr("creation.group." + x[1:]) if x.startswith("*") else x for x in class_open(session)]
+    return "%s: %s" % (tr("creation.open.class_choice"), ", ".join(names))
 
 
 def _taken(session, group, options):
@@ -239,7 +246,7 @@ def marks(tr, session):
     race = d["race"].get("id") or d["race"].get("own")
     add("race", not race, [race and race_open(session) and tr("creation.open.race_choice")])
     cls = d["class"].get("id")
-    add("class", not cls, [cls and class_open(session) and tr("creation.open.class_choice")])
+    add("class", not cls, [cls and class_open(session) and open_words(tr, session)])
     refused = training_refused(session)
     add("training", ch.training == d["training"], [refused and tr("creation.open.refused", n=len(refused))])
     story = d["drives"] or d["quirks"]
@@ -265,7 +272,7 @@ def open_items(tr, session):
     if not d["class"].get("id"):
         out.append(tr("creation.open.no_class"))
     elif class_open(session):
-        out.append(tr("creation.open.class_choice"))
+        out.append(open_words(tr, session))
     if drives_left(d) > 0:
         out.append(tr("creation.open.drives", n=drives_left(d)))
     if missing_principles(d):

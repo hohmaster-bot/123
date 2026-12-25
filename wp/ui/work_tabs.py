@@ -318,6 +318,7 @@ class TabsBlock(Block):
     def refresh(self, session):
         super().refresh(session)
         self.session = session
+        cp.outdated(self.message, session.character)
         self.pin_row.setVisible(bool(session.editor_mode))
         self.bar.set_pinned(session.profile("classic").get("tab_rows", 0))
         self.bar.set_hidden(self._hidden())
@@ -337,6 +338,7 @@ class TabsBlock(Block):
     def say(self, text, state=""):
         cp.say(self.message, text, state)
         self.message.setVisible(bool(self.message.text()))
+        cp.outdated(self.message, self.session.character if self.session is not None else None)
 
     def _result(self, r):
         if not r.ok:

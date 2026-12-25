@@ -1233,7 +1233,7 @@
  "tabs_page.race.set_name": "Записать имя",
  "tabs_page.race.summary": "{name}; {tags}; скорость {speed} фт; языки: {langs}",
  "tabs_page.remove_taken": "Удалить",
- "tabs_page.rest.empty": "Восстанавливать нечего",
+ "tabs_page.rest.empty": "За ОБ здесь восстанавливать нечего",
  "tabs_page.rest.long": "Долгий отдых",
  "tabs_page.rest.option.charges": "заряды",
  "tabs_page.rest.option.divine": "божественные слоты",
@@ -2013,7 +2013,7 @@
  "warning.below_level": "«{values[0]}» — с уровня {values[1]}, у персонажа уровень {values[2]}",
  "warning.needs": "«{values[0]}» требует «{values[1]}», а её нет",
  "warning.excludes": "«{values[0]}» несовместима с «{values[1]}»",
- "warning.choice_needed": "«{values[0]}»: нужно выбрать {values[1]} (кнопка «Выбор» на вкладке «Способности»)",
+ "warning.choice_needed": "«{values[0]}»: нужно выбрать {values[1]} (меню «Персонаж» → «Выбор способностей...»)",
  "warning.prof_over_level": "Профессионализм {values[0]} больше уровня {values[1]}",
  "warning.prof_number": "Взят профессионализм номер {values[0]}, а следующий по счёту — {values[1]}",
  "choice.kind.skill": "навык",
@@ -6158,5 +6158,10 @@
  "rest_dialog.pool": "{name}: {value}",
  "status.next_pay": "Следующая оплата через раундов: {n}",
  "status.taken_options": "Взято: {names}",
- "combat.pay_soon": "Скоро оплата. {target} в конце этого раунда, иначе выключится"
+ "combat.pay_soon": "Скоро оплата. {target} в конце этого раунда, иначе выключится",
+ "choice.choice.held": "предмет в руках",
+ "tabs_page.rest.pool": "{name}: {n} / {max}. Кнопка — в окне «Короткий отдых»",
+ "class.remind.left": "По классу осталось выбрать: {values[0]}. Вкладка «Класс»",
+ "choice.kind.list": "вариант из списка",
+ "creature.over_most": "Больше предела: {n} из {most}"
 }

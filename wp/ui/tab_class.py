@@ -54,7 +54,8 @@ def class_lines(tr, s):
     out.append(tr("class_tab.professionalism", n=v["professionalism"]))
     out += marked_lines(tr, ch)
     gear = s.view("items")["gear"]
-    out.append(gl.counter(tr, "gear.tower_counter", *gear["tower"]))
+    if gear["tower"][0] or gear["tower"][1]:       # package 89B: a class without a tower has no line about it (as the tab Base)
+        out.append(gl.counter(tr, "gear.tower_counter", *gear["tower"]))
     return out
 
 

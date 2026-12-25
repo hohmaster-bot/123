@@ -9,7 +9,6 @@ from wp.ui import creation_widgets as cw
 from wp.ui.dialog_size import SizedDialog
 
 MINUS, PLUS = "\u2212", "+"
-WIDTH, HEIGHT = 620, 640
 
 
 class OptionRows(QWidget):
@@ -60,6 +59,8 @@ def points_label(tr, group, spent):
 
 
 class OptionsDialog(SizedDialog, QDialog):
+    LEAST = (620, 640)                     # a scrolling list asks for too little (the plus stood outside)
+
     def __init__(self, win, gid):
         super().__init__(win)
         self.win, self.gid, self.tr_ = win, gid, win.tr
@@ -80,7 +81,6 @@ class OptionsDialog(SizedDialog, QDialog):
         self.box.accepted.connect(self.accept)
         self.box.rejected.connect(self.reject)
         lay.addWidget(self.box)
-        self.resize(WIDTH, HEIGHT)
         self.setup_size(win, "options")
         self.show_plan()
 

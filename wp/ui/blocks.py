@@ -18,6 +18,10 @@ def fresh(widget):
     """Package 67: forget every size measured inside `widget` (a layout keeps the sizes of its inner layouts, so after a
     new text, font or gap the rows were measured with the old ones and cut)."""
     for w in widget.findChildren(QWidget):
+        # package 89B: Qt shows a row just made one event later; till then it measures 0 px
+        if (w.isHidden() and not w.testAttribute(Qt.WA_WState_ExplicitShowHide) and not w.isWindow()
+                and w.parentWidget().layout() is not None):
+            w.show()
         w.ensurePolished()
         w.updateGeometry()                 # an inner layout also keeps the sizes of its widgets
     for lay in [widget.layout()] + widget.findChildren(QLayout):

@@ -72,9 +72,9 @@ def _packs():
 # 12 race packs under one section title "Races"; package 45: the 4 class level packs come first under "Class levels"
 # (the sections sort by the pack kind: class_level < class_option < race), 12 + 4 + 26 + 12 = 54 packs (package 46; package 49: the professionalism packs); Mordon 11 entries, price 0; Add -> 11 abilities, training 2000;
 # the Race tab: the title row Mordon + 11 abilities = 12 rows
-S.case("packs-tab", "decision 3: the tab Ready packs: sections Class levels (first), Class options and Races, 54 packs; Mordon '11 entries; price 0'; Add and "
+S.case("packs-tab", "package 89B: + 7 of the Mekhanik = 61; decision 3: the tab Ready packs: sections Class levels (first), Class options and Races, 54 packs; Mordon '11 entries; price 0'; Add and "
        "Buy on, no Effects; Add -> race name Mordon, 11 abilities, training 2000; the Race tab groups them",
-       (["Class levels", ""], 54, "11 entries; price 0", (True, True, False), True, True, 11, 2000, True, 12))(_packs)
+       (["Class levels", ""], 61, "11 entries; price 0", (True, True, False), True, True, 11, 2000, True, 12))(_packs)
 
 
 def _new_file():

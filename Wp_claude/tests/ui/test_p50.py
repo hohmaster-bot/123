@@ -138,7 +138,7 @@ class _Fake(object):
 # ru.json: choice.size.*, skill.acrobatics, skill.craft_3, tier.normal; the trainings catalog: ragmal_mana's name
 S.case("ru-texts", "GP61 / GP63 / GP64: size, skill, family skill, tier, a Sources effect row, a training row",
        ([u"\u043c\u0430\u043b\u0435\u043d\u044c\u043a\u0438\u0439", u"\u0441\u0440\u0435\u0434\u043d\u0438\u0439",
-         u"\u0431\u043e\u043b\u044c\u0448\u043e\u0439"],
+         u"\u0431\u043e\u043b\u044c\u0448\u043e\u0439", u"\u043e\u0433\u0440\u043e\u043c\u043d\u044b\u0439"],
         u"\u0410\u043a\u0440\u043e\u0431\u0430\u0442\u0438\u043a\u0430",
         u"\u0420\u0435\u043c\u0435\u0441\u043b\u043e (\u0445) III: \u043a\u0443\u043b\u0438\u043d\u0430\u0440\u0438\u044f",
         u"\u041e\u0431\u044b\u0447\u043d\u044b\u0439", "Abc",

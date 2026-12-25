@@ -136,6 +136,25 @@ def _():
         (on(ticks(slow, 9)), left(ticks(slow, 9))), (on(ticks(slow, 10)), left(ticks(slow, 10)))
 
 
+@S.case("a level", "level 1 -> 2: one more point of the suit and one of the inventions are said with the level", (("class.remind.left", (2,)),))
+def _():
+    ch = mech(1, "exo_armor", "exo_armor", "exo_armor", "exo_shield", "exo_shield", "alpha_fast", "alpha_combat")
+    ch = dispatch(ch, "add_experience", amount=1000).state
+    return dispatch(ch, "level_up", hp_roll=3).info["reminders"][2:]
+
+
+@S.case("old notes", "the reminder of the payment is gone with its round, that of the drones and of the payment with the combat", (1, 0, (1, 0)))
+def _():
+    ch = use(dispatch(mech(1, *SUIT), "start_combat").state, "exo")
+
+    def notes(ch, *kinds):
+        return sum(1 for n in ch.trigger_notes if n.tid in kinds and not n.handled)
+    soon = ticks(ch, 4)
+    off = ticks(fuel(soon, 0), 1)
+    ch = ticks(use(dispatch(mech(1, "art_strong"), "start_combat").state, "art"), 1)
+    return notes(soon, sm.PAY), notes(off, sm.PAY), (notes(ch, sm.TURN), notes(dispatch(ch, "end_combat").state, sm.PAY, sm.TURN))
+
+
 @S.case("why not", "no fuel; worn armor", ("not_enough_need_per", "press_needs_no_armor"))
 def _():
     ch = mech(1, *SUIT)
@@ -283,7 +302,7 @@ def _():
     return tuple(out)
 
 
-@S.case("drones", "three drones are one card of three; level 6: Int 3 + 6 / 2 = 6 to hit; reloading spends one", (1, 3, 6, 2))
+@S.case("drones", "three drones are one card of three; level 6: Int 3 + 6 / 2 = 6 to hit; reloading spends one; not more than the level at once", (1, 3, 6, 2, 6))
 def _():
     ch = mech(6, "art_fire")
     for _i in range(3):
@@ -293,7 +312,7 @@ def _():
     after = dispatch(ch, "creature_attack", cid=b["head"]["id"], attack=i).state
     if b["attack"]["attacks"][i]["bursts"]:
         after = dispatch(after, "creature_throw", cid=b["head"]["id"], what="damage", name="x", attack=i).state
-    return len(ch.creatures), b["head"]["count"], b["attack"]["attacks"][0]["bonus"], card(after, ART)["head"]["count"]
+    return len(ch.creatures), b["head"]["count"], b["attack"]["attacks"][0]["bonus"], card(after, ART)["head"]["count"], b["head"]["most"]
 
 
 @S.case("doll", "level 6: HP 5 x 6, AC 11 + 6 / 2, two actions, BAB 3; its weapon is the owner's and comes back with it", (30, 14, 2, 3, 0, 1))

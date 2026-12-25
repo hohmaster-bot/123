@@ -50,6 +50,7 @@
  "rules": [
   ["^menu:view/next_creature$", "combat", "menu", "", "следующее существо (пакет 89А)"],
   ["^tab:summons/", "rare", "tabs", "", "вкладка «Призывы» (пакет 89А)"],
+  ["^window:OptionsDialog", "rare", "tabs", "", "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"],
   ["^window:Creature", "combat", "tabs", "", "карточка существа, её окно и форма (пакет 89А)"],
   ["^window:(ReferenceCard|Strip|Portrait)", "combat", "strip", "", "портреты и карточки-справки (пакет 89А)"],
   ["^question/wp/ui/creature_", "combat", "tabs", "", "вопросы карточки существа (пакет 89А)"],
@@ -324,7 +325,7 @@
   ["^(add_injury|remove_injury)$", "rare", "more", "Травмы"],
   ["^(add_note|burn_quirk)$", "rare", "more", "Нарратив"],
   ["^mark_created$", "setup", "menu", "Кнопка «Создать» окна создания персонажа"],
-  ["(creature|summon_from_template)", "rare", "", "Окна призыва в программе нет (пакет призыва отложен)"]
+  ["(creature|summon_from_template)", "rare", "tabs", "Кнопка «Призвать...» вкладки существ (пакет 89А)"]
  ],
  "areas": {
   "menu:bar": "Верхняя строка меню", "menu:character": "Меню «Персонаж»", "menu:view": "Меню «Вид»", "menu:help": "Меню «Справка»", "menu:rules": "Меню «Правила»", "window:CharacterSheet": "Окно «Лист персонажа» (только чтение)",
@@ -340,7 +341,7 @@
   "window:XpWindow": "Окно «Опыт»", "window:CreationWindow": "Окно «Создание персонажа»", "window:PointsDialog": "Окно «Подарок: тренировка или деньги»", "window:StartDialog": "Окно «Черновики»", "window:choice_box:creation_create": "Вопрос перед созданием героя",
   "window:DamageWindow": "Окно урона", "window:AmountDialog": "Окно числа (лечение, урон по балансу, урон характеристике)", "window:EditPopup": "Окно исправления ресурса",
   "window:HpRollsDialog": "Окно «Хиты по уровням»", "window:RollDialog": "Окно повышения уровня", "window:SourcesDialog": "Окно источников числа",
-  "window:ChoicesDialog": "Окно «Выбор способностей»", "window:EffectDialog": "Окно эффектов записи", "window:OwnAbilityDialog": "Окно своей способности класса",
+  "window:OptionsDialog": "Окно улучшений по очкам", "window:ChoicesDialog": "Окно «Выбор способностей»", "window:EffectDialog": "Окно эффектов записи", "window:OwnAbilityDialog": "Окно своей способности класса",
   "window:ClassMagicDialog": "Окно «Магия класса»", "window:QuickItemDialog": "Окно «Добавить предмет»", "window:ShortRestDialog": "Окно короткого отдыха",
   "window:LayoutEditor": "Окно «Редактор раскладки»", "window:NotesDialog": "Окно «Заметки «!»»", "window:RecordsDialog": "Окно «Пулы, атаки, приёмы»",
   "window:ThemeEditor": "Окно «Редактор тем»", "window:RulesDialog": "Окно «Константы правил»", "window:CircleDialog": "Окно выбора круга",

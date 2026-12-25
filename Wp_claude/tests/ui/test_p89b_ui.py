@@ -17,9 +17,12 @@ from test_p82_ui import creation  # noqa: E402
 from wp.app import creation_view as cv_  # noqa: E402
 from wp.app import creature_view as cv  # noqa: E402
 from wp.app import options_view as ov  # noqa: E402
+from wp.ui import components as cp  # noqa: E402
 from wp.ui import creature_play as play  # noqa: E402
+from wp.ui import lite_mode  # noqa: E402
 from wp.ui.creature_card import CreatureCard  # noqa: E402
 from wp.ui.creature_ref import refs  # noqa: E402
+from wp.ui.page_window import open_page  # noqa: E402
 from wp.ui.rest_dialog import ShortRestDialog  # noqa: E402
 
 S = Suite("test_p89b_ui")
@@ -68,13 +71,13 @@ def _():
     page.option_more("mekhanik", "mekh_alpha_fast")
     fids = [f.fid for f in win.session.character.feats]
     out = (two, one, (g["taken"], g["points"]), "mekh_alpha" in fids, [f for f in fids if f.startswith("mekh_exo_")],
-           cv_.class_open(win.session))
+           bool(cv_.class_open(win.session)))
     win.close()
     return out
 
 
 @S.case("build", "the class tab: the button shows 1 of 5; the window: plus twice, OK = one step of the undo; the inventions are for good: "
-        "minus is off, in the editor mode it is on", (True, 3, 1, False, True))
+        "minus is off, in the editor mode it is on; the window is wide enough for the plus", (True, 3, 1, False, True, True))
 def _():
     s, w = world("build", mk.mech(1, "exo_armor", "alpha_fast"))
     page = tab(w)
@@ -82,7 +85,7 @@ def _():
     text = "1" in b.text() and "5" in b.text()
     b.click()
     dlg = w.options_dialog
-    n = len(s.character.log)
+    wide = dlg.width() >= dlg.LEAST[0] and dlg.rows.sizeHint().width() <= dlg.LEAST[0]      # the plus stands in the window
     dlg.rows.buttons["more:mekh_exo_armor"].click()
     kit.settle()
     dlg.rows.buttons["more:mekh_exo_engine"].click()
@@ -100,7 +103,7 @@ def _():
     tab(w).options.buttons["mekh_inv"].click()
     on = w.options_dialog.rows.buttons["less:mekh_alpha_fast"].isEnabled()
     w.options_dialog.reject()
-    return text, taken, back, off, on
+    return text, taken, back, off, on, wide
 
 
 @S.case("alpha", "her card: the resistance of the suit in words, the button of the energy bolt takes her own "
@@ -151,6 +154,75 @@ def _():
     next(b for k, b in medic.buttons.items() if k.startswith(("worked:", "damage:"))).click()
     kit.settle()
     return len(cards), n, spent, both, len(s.character.creatures)
+
+
+@S.case("new rows", "the reminders are open and the window changes: rows just made are measured at once, not as 0 px; a card without "
+        "numbers has no empty line; the summary of the rest names the fuel", (True, True, True))
+def _():
+    s, w = world("rows", mk.use(mk.mech(3, "art_strong"), "art"))
+    w.show()
+    kit.settle()
+    b = w.blocks["reminders"]
+    b.opened = True
+    b.refresh(s)
+    high = b.least_content(b.room(b.width())) > 0          # no event has passed since the rows were made
+    line = refs(host(w), s)[0].line
+    page = open_page(w, "rest").page
+    said = w.tr("tabs_page.rest.pool", name=next(p.name for p in s.character.pools if p.pid == mk.FUEL), n=mk.left(s.character), max=7)
+    w.hide()
+    return high, line.isHidden() == (not line.text()), said in page.summary.text()
+
+
+@S.case("open words", "the question of Create says which choice is open: Alpha asks her damage, the points left", (True, True))
+def _():
+    s, w = strong("words")
+    win = creation(w, "Mekh")
+    win.session.set_class("mekhanik", {})
+    win.pages[2].option_more("mekhanik", "mekh_alpha_combat")
+    text = cv_.open_words(w.tr, win.session)
+    out = (win.session.character.feats[-2].title in text, w.tr("creation.group.mekh_exo") in text)
+    win.close()
+    return out
+
+
+@S.case("limit", "level 3: three drones are fine, the fourth is made and the card says so", (False, True, 4))
+def _():
+    ch = mk.mech(3, "art_strong")
+    for _i in range(3):
+        ch = mk.use(ch, "art")
+    s, w = world("three", ch)
+    fine = refs(host(w), s)[0]
+    s, w = world("four", mk.use(ch, "art"))
+    more = refs(host(w), s)[0]
+    return hasattr(fine, "over"), hasattr(more, "over"), more.block["head"]["count"]
+
+
+@S.case("old line", "a line under a tab, in an own window and in Lite stands while the hero is as he was and goes with his next change",
+        ((True, False),) * 3)
+def _():
+    s, w = world("line", mk.mech(3, "alpha_combat"))
+    pw = open_page(w, "rest")
+    mode = lite_mode.of(w)
+    mode.enter()
+    kit.settle()
+    tabs, lite = w.blocks["tabs"], mode.lite
+    for line in (tabs.say, lite.say):
+        line("words")
+    pw.message.setText("words")
+    cp.outdated(pw.message, s.character)
+    lines = (tabs.message, pw.message, lite.bar.message)
+
+    def shown():
+        for x in (tabs, pw):
+            x.refresh(s)
+        lite.refresh_all()
+        return [bool(x.text()) for x in lines]
+    first = shown()
+    s.dispatch("add_experience", amount=1)
+    kit.settle()
+    out = tuple(zip(first, shown()))
+    mode.leave()
+    return out
 
 
 @S.case("rest", "the window of the short rest: 1 BP = 6 fuel at level 6; the line follows", (0, 6, True))

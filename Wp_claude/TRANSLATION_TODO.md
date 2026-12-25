@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (4713)
+## Лишние ключи (нигде не нужны) (4718)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -373,6 +373,7 @@
 - `choice.category.medium`
 - `choice.category.tower`
 - `choice.choice.`
+- `choice.choice.held`
 - `choice.choice.list`
 - `choice.choice.skill`
 - `choice.choice.stat`
@@ -450,6 +451,7 @@
 - `choice.kind.buff`
 - `choice.kind.debuff`
 - `choice.kind.held`
+- `choice.kind.list`
 - `choice.kind.melee`
 - `choice.kind.misc`
 - `choice.kind.ranged`
@@ -551,6 +553,7 @@
 - `choices.none`
 - `choices.not_chosen`
 - `choices.title`
+- `class.remind.left`
 - `class_tab.caster.mana`
 - `class_tab.caster.none`
 - `class_tab.caster.slots`
@@ -1235,6 +1238,7 @@
 - `creature.off`
 - `creature.open`
 - `creature.open_tip`
+- `creature.over_most`
 - `creature.owner_actions`
 - `creature.picture`
 - `creature.picture_tip`
@@ -4489,6 +4493,7 @@
 - `tabs_page.rest.option.pain`
 - `tabs_page.rest.option.spirit`
 - `tabs_page.rest.option.stat`
+- `tabs_page.rest.pool`
 - `tabs_page.rest.short`
 - `tabs_page.rest.summary`
 - `tabs_page.severity.heavy`

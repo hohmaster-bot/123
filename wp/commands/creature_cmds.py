@@ -307,6 +307,7 @@ def round_over(ch):
 
 
 def combat_over(ch):
+    ch = replace(ch, trigger_notes=tuple(sm.without(ch.trigger_notes, sm.PAY, sm.TURN)))     # package 89B
     if not ch.creatures:
         return ch
     return replace(ch, creatures=tuple(_fresh(replace(c, statuses=counted.end_combat(ef.end_combat(c.statuses))))

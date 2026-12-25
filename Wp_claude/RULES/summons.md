@@ -75,6 +75,8 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
   the card goes. A weapon hits with its BAB, Str or Dex and the enchantment, with the dice of its size.
 - KEEPS: a card that is not deleted when it is destroyed: 0 HP, off, whole again after the long rest. While it is off it may
   weigh something in the owner's bag (weight_off).
+- NOT MORE THAN: a card may name how many pieces may live at once (a formula: the drones of a level); more are made and
+  the card says "more than allowed: 4 of 3" (warned, never blocked).
 - PAYS: a card may cost a pool after every N rounds; what cannot be paid switches it off.
 - USED UP: a line that spends a piece: with a roll to hit the piece goes with the damage (a miss: "-1"), without one with the
   throw itself, without dice by "It worked".

@@ -34,7 +34,7 @@ KIND = "summon_templates"
 ATTACK_MORE = {f.name: f.default for f in fields(CreatureAttack) if f.name in (
     "dtype", "actions", "touch", "save", "dc", "crit_range", "crit_mult", "note", "spends", "bursts", "when")}     # package 89A
 OWNED = {f.name: f.default for f in fields(Creature) if f.name in (
-    "keeps", "single", "shares", "weight_off", "size", "bigger", "gear_if", "apart", "every_turn")}          # package 89B
+    "keeps", "single", "shares", "weight_off", "size", "bigger", "gear_if", "apart", "every_turn", "most")}          # package 89B
 ENDED = "summon_ended"
 TURN = "creature_turn"
 PAY = "status_payment"
@@ -42,6 +42,11 @@ SOURCE = "creature:"
 _ZONES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "ac_zones.json")
 with open(_ZONES, encoding="utf-8") as _f:
     CELLS = tuple(c for c in json.load(_f)["cells"] if c != "5")
+
+
+def without(notes, *kinds):
+    """The reminders without the open ones of these kinds: they spoke of a round that is over."""
+    return [n for n in notes if n.tid not in kinds or n.handled]
 
 
 def value(ctx, text):
@@ -191,7 +196,7 @@ def block(ch, cr):
             "down": down(ch, cr), "active": cr.active, "rounds": cr.rounds, "rounds_left": cr.rounds_left,
             "tier": cr.tier, "origin_kind": cr.origin_kind, "origin": cr.origin, "template": cr.template,
             "module": cr.module, "actions": actions_left(ch, cr), "actions_max": actions_max(ch, cr),
-            "attacks_made": cr.attacks_made, "penalty": penalty(ch, cr), "card": cr.card, "keeps": bool(cr.keeps), "count": cr.count,
+            "attacks_made": cr.attacks_made, "penalty": penalty(ch, cr), "card": cr.card, "keeps": bool(cr.keeps), "count": cr.count, "most": value(ctx, cr.most),
             "balance": cr.balance_current, "balance_max": balance_max(ch, cr), "link": cr.link,
             "changed": cl.differs(ch, cr), "temp_hp": sum(s.temp_hp_left for s in cr.statuses if s.active),
             "stats": {k: v for k, v in ((a, value(ctx, cr.stats.get(a, ""))) for a in ABILITIES) if v is not None}}
@@ -352,9 +357,9 @@ def tick(ch):
             else:
                 c = replace(c, rounds_left=left)
         out.append(c)
+    notes = without(notes, PAY)
     for s in ch.statuses:                      # package 89B: a status paid in rounds says it one round before
         if ch.in_combat and ef.is_effective(s) and s.pay_every and s.charge_per_round:
-            notes = [n for n in notes if (n.tid, n.source) != (PAY, "status:" + s.sid) or n.handled]
             pool = next((p.name for p in ch.pools if p.pid == s.charge_source), "")
             if ef.rounds_to_pay(s) == 1:
                 counter += 1

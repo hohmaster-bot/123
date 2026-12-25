@@ -24,6 +24,11 @@ class ReferenceCard(QFrame):
         row.addWidget(self._button("less", tr("creature.less"), lambda: self.run("creature_count", delta=-1), tr("creature.less_tip")))
         row.addWidget(self._button("away", tr("creature.away"), lambda: self.run("creature_dismiss"), tr("creature.away_tip")))
         lay.addWidget(box)
+        if h["most"] is not None and h["count"] > h["most"]:      # package 89B: warned, never blocked
+            self.over = QLabel()
+            self.over.setWordWrap(True)
+            cp.say(self.over, tr("creature.over_most", n=h["count"], most=h["most"]), cp.WARNING)
+            lay.addWidget(self.over)
         if h["hp_max"]:
             box, row = flow()
             row.addWidget(QLabel(tr("resource.hp")))
@@ -46,6 +51,7 @@ class ReferenceCard(QFrame):
         self.line = QLabel(cv.SEP.join(x for x in cv.ac_words(tr, block) + [cv.speed_words(tr, block), cv.life_words(tr, h)] if x))
         self.line.setObjectName("muted")
         self.line.setWordWrap(True)
+        self.line.setVisible(bool(self.line.text()))
         lay.addWidget(self.line)
         for d in block["defence"]["other"] + block["attack"]["other"]:
             self._words("%s: %s" % (d[0], d[1]) if d[0] else d[1], lay)

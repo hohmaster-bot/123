@@ -236,7 +236,7 @@ def _class_tab():
     lines = (ru("class_tab.number", label=ru("class_tab.n.mana"), value=2,   # package 54: the class table source
                 source=ru("class_tab.src.table", name=name)) in text,
              ru("class_tab.number", label=ru("class_tab.n.will"), value=2, source=name) in text,
-             ru("class_tab.professionalism", n=1) in text, ru("gear.tower_counter", used=0, max=0) in text,
+             ru("class_tab.professionalism", n=1) in text, ru("gear.tower_counter", used=0, max=0) not in text,
              ru("tab.placeholder", name=ru("tab.class")) in text)
     dlg = c.press("add_own")
     dlg.title.setText("Udar")

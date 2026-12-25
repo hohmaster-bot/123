@@ -34,7 +34,14 @@ HIT_DIE_DEFAULT_USED = "hit_die_default_used"
 HIT_DIE_MIN_USED = "hit_die_min_used"
 NOT_ENOUGH_EXPERIENCE = "not_enough_experience"
 REMIND_TRAINING = "exp.remind.training"
+REMIND_CLASS = "class.remind.left"
 REMIND_DRIVES = "drive.remind.distribute"
+
+
+def class_left(ch):
+    """How many points or choices of the class groups are not taken."""
+    from wp.model import class_view
+    return sum(w[3] - w[2] for w in class_view.warnings(ch) if w[0] == "group_left")
 
 
 @command
@@ -64,9 +71,11 @@ def level_up(ch, hp_roll=None, note="", at=""):
     new = replace(ch, level=level, hp_rolls=ch.hp_rolls + (roll,), training=ch.training + gain)
     new = xp_cmds.add_history(new, level, roll, note, at)      # the XP at that moment, before the cost
     new = xp_cmds.spend_for_level(new, note, at)
+    more = class_left(new)                    # package 89B: the new points / choices of the class are said too
+    told = ((REMIND_CLASS, (more,)),) if more > class_left(ch) else ()
     return commit(new, "level_up", "level %d, training +%d" % (level, gain),
                   {"level": level, "training": gain, "roll": roll, "warnings": warnings,
-                   "reminders": ((REMIND_DRIVES, ()), (REMIND_TRAINING, (gain,)))})
+                   "reminders": ((REMIND_DRIVES, ()), (REMIND_TRAINING, (gain,))) + told})
 
 
 @command

@@ -161,6 +161,7 @@ class CombatBlock(Block):
             cp.say(self.message, "")
             self.message.hide()
         self.session, self.shown_name = session, session.name
+        cp.outdated(self.message, session.character)
         if session.character is not None:
             self.combat = session.view("combat")
         self._show()
@@ -296,6 +297,7 @@ class CombatBlock(Block):
             cp.say(self.message, "; ".join(ui_data.warning_texts(self.session, self.win.tr, warns))
                    if warns and self.win is not None else "", cp.WARNING)
         self.message.setVisible(bool(self.message.text()))
+        cp.outdated(self.message, self.session.character)
         self.changed()
         return r
 

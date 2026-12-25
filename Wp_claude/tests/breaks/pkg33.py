@@ -27,7 +27,7 @@ ENTRIES = [
          old="        roll, warnings = int(HIT_DIE_MIN), warnings + (HIT_DIE_MIN_USED,)",
          new="        roll, warnings = roll, warnings", suites=M, rule="owner: a roll of 0 counts 1 (the minimum)"),
     dict(id="p33-remind-training", file="wp/commands/progression_cmds.py",
-         old="(REMIND_TRAINING, (gain,)))})", new=")})", suites=M,
+         old="(REMIND_TRAINING, (gain,))) + told})", new=") + told})", suites=M,
          rule="owner: the level-up reminds 'you got X training'"),
     dict(id="p33-history-before-cost", file="wp/commands/progression_cmds.py",
          old="    new = xp_cmds.add_history(new, level, roll, note, at)      # the XP at that moment, before the cost\n"

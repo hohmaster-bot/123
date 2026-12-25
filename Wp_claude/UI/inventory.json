@@ -4273,18 +4273,6 @@
    "note": "Меню «Ещё ▾» каталога (пакет 79b)"
   },
   {
-   "id": "popup:SpecialDialog/*",
-   "area": "popup:SpecialDialog",
-   "label": "Рукопашный бой",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Виды оружия особой атаки (пакет 83)"
-  },
-  {
    "id": "popup:ViewDialog:catalog:*/*",
    "area": "popup:ViewDialog:catalog:*",
    "label": "Рукопашный бой",
@@ -4535,186 +4523,6 @@
    "target": "tabs",
    "duplicate": "",
    "note": "Меню слота куклы: надеть, снять, карточка (пакет 69)"
-  },
-  {
-   "id": "popup:narrative/*",
-   "area": "popup:narrative",
-   "label": "Архивариусы Мордо",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/белый",
-   "area": "popup:narrative",
-   "label": "белый",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/бирюзовый",
-   "area": "popup:narrative",
-   "label": "бирюзовый",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/жёлтый",
-   "area": "popup:narrative",
-   "label": "жёлтый",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/звезда",
-   "area": "popup:narrative",
-   "label": "звезда",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/зелёный",
-   "area": "popup:narrative",
-   "label": "зелёный",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/квадрат",
-   "area": "popup:narrative",
-   "label": "квадрат",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/красный",
-   "area": "popup:narrative",
-   "label": "красный",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/круг",
-   "area": "popup:narrative",
-   "label": "круг",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/оранжевый",
-   "area": "popup:narrative",
-   "label": "оранжевый",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/розовый",
-   "area": "popup:narrative",
-   "label": "розовый",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/ромб",
-   "area": "popup:narrative",
-   "label": "ромб",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/синий",
-   "area": "popup:narrative",
-   "label": "синий",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/треугольник",
-   "area": "popup:narrative",
-   "label": "треугольник",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
-  },
-  {
-   "id": "popup:narrative/фиолетовый",
-   "area": "popup:narrative",
-   "label": "фиолетовый",
-   "kind": "menu",
-   "owner": "QMenu",
-   "file": "",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Карточка организации: форма и цвет значка (пакет 84)"
   },
   {
    "id": "popup:quick/Изменить...",
@@ -5353,6 +5161,18 @@
    "note": "вопросы карточки существа (пакет 89А)"
   },
   {
+   "id": "question/wp/ui/creature_play.py:give:info",
+   "area": "question",
+   "label": "Дать вещь...",
+   "kind": "info",
+   "owner": "give",
+   "file": "wp/ui/creature_play.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "вопросы карточки существа (пакет 89А)"
+  },
+  {
    "id": "question/wp/ui/creature_play.py:hurt_it:ask_int",
    "area": "question",
    "label": "Урон: {name}",
@@ -5370,6 +5190,18 @@
    "label": "Картинка существа",
    "kind": "ask_path",
    "owner": "pick_picture",
+   "file": "wp/ui/creature_play.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "вопросы карточки существа (пакет 89А)"
+  },
+  {
+   "id": "question/wp/ui/creature_play.py:press:ask_int",
+   "area": "question",
+   "label": "",
+   "kind": "ask_int",
+   "owner": "press",
    "file": "wp/ui/creature_play.py",
    "frequency": "combat",
    "target": "tabs",
@@ -5481,6 +5313,18 @@
    "file": "wp/ui/note_marks.py",
    "frequency": "rare",
    "target": "header",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/prof_card.py:own_bonus:ask_text",
+   "area": "question",
+   "label": "Свой бонус...",
+   "kind": "ask_text",
+   "owner": "own_bonus",
+   "file": "wp/ui/prof_card.py",
+   "frequency": "rare",
+   "target": "tabs",
    "duplicate": "",
    "note": "Вопрос программы"
   },
@@ -5645,6 +5489,18 @@
    "area": "question",
    "label": "",
    "kind": "ask_int",
+   "owner": "use_active",
+   "file": "wp/ui/run_action.py",
+   "frequency": "rare",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Вопрос программы: ячейка или кнопка вкладки делает одно и то же (пакет 74)"
+  },
+  {
+   "id": "question/wp/ui/run_action.py:use_active:ask_text",
+   "area": "question",
+   "label": "Кого охраняет? Имя союзника (или «я»)",
+   "kind": "ask_text",
    "owner": "use_active",
    "file": "wp/ui/run_action.py",
    "frequency": "rare",
@@ -7429,18 +7285,6 @@
    "note": ""
   },
   {
-   "id": "tab:inventory/BrandStrip.shown.*",
-   "area": "tab:inventory",
-   "label": "Лавка Николы: вещей: N",
-   "kind": "button",
-   "owner": "BrandStrip",
-   "file": "wp/ui/brand_strip.py",
-   "frequency": "rare",
-   "target": "tabs",
-   "duplicate": "",
-   "note": ""
-  },
-  {
    "id": "tab:inventory/InventoryPage.buttons.activate",
    "area": "tab:inventory",
    "label": "Активировать",
@@ -8035,90 +7879,6 @@
    "kind": "text",
    "owner": "NarrativePage",
    "file": "wp/ui/tab_narrative.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:narrative/OrgCards.add_button",
-   "area": "tab:narrative",
-   "label": "Добавить организацию",
-   "kind": "button",
-   "owner": "OrgCards",
-   "file": "wp/ui/org_cards.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:narrative/OrgCards.button[*]",
-   "area": "tab:narrative",
-   "label": "Печать: звезда, синий",
-   "kind": "button",
-   "owner": "OrgCards",
-   "file": "wp/ui/org_cards.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:narrative/OrgCards.buttons.org.dark_path",
-   "area": "tab:narrative",
-   "label": "N мана",
-   "kind": "button",
-   "owner": "OrgCards",
-   "file": "wp/ui/org_cards.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:narrative/OrgCards.buttons.org.remove",
-   "area": "tab:narrative",
-   "label": "Убрать",
-   "kind": "button",
-   "owner": "OrgCards",
-   "file": "wp/ui/org_cards.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:narrative/OrgCards.buttons.org.shop",
-   "area": "tab:narrative",
-   "label": "Магазин",
-   "kind": "button",
-   "owner": "OrgCards",
-   "file": "wp/ui/org_cards.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:narrative/OrgCards.buttons.org.stories",
-   "area": "tab:narrative",
-   "label": "N опыта",
-   "kind": "button",
-   "owner": "OrgCards",
-   "file": "wp/ui/org_cards.py",
-   "frequency": "rare",
-   "target": "more",
-   "duplicate": "",
-   "note": ""
-  },
-  {
-   "id": "tab:narrative/OrgCards.ticks.*",
-   "area": "tab:narrative",
-   "label": "Мрачный Путь N+",
-   "kind": "check",
-   "owner": "OrgCards",
-   "file": "wp/ui/org_cards.py",
    "frequency": "rare",
    "target": "more",
    "duplicate": "",
@@ -14665,6 +14425,942 @@
    "note": "Окна предмета: карточка, ХП, заряды (пакет 69)"
   },
   {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_antigrav",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_aqualung",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_armor",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_balance",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_barrier",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_bolt",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_chameleon",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_charge",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_climb",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_dark",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_drill",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_economy",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_element",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_engine",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_evasion",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_evasion2",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_fort",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_huge",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_hyper",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_immune",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_melee",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_overheat",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_physical",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_platform",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_precise",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_pull",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_push",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_radar",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_reach",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_rockets",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_science",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_shield",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_solid",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_spikes",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_stalwart",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_tough",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_water",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.less:mekh_exo_weapon",
+   "area": "window:OptionsDialog",
+   "label": "−",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_antigrav",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_aqualung",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_armor",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_balance",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_barrier",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_bolt",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_chameleon",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_charge",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_climb",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_dark",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_drill",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_economy",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_element",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_engine",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_evasion",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_evasion2",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_fort",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_huge",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_hyper",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_immune",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_melee",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_overheat",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_physical",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_platform",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_precise",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_pull",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_push",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_radar",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_reach",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_rockets",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_science",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_shield",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_solid",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_spikes",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_stalwart",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_tough",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_water",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionRows.buttons.more:mekh_exo_weapon",
+   "area": "window:OptionsDialog",
+   "label": "+",
+   "kind": "button",
+   "owner": "OptionRows",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionsDialog.button[ОК]",
+   "area": "window:OptionsDialog",
+   "label": "ОК",
+   "kind": "button",
+   "owner": "OptionsDialog",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
+   "id": "window:OptionsDialog/OptionsDialog.button[Отмена]",
+   "area": "window:OptionsDialog",
+   "label": "Отмена",
+   "kind": "button",
+   "owner": "OptionsDialog",
+   "file": "wp/ui/options_dialog.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "окно «Собрать экзоскелет» / «Изобретения» (пакет 89Б)"
+  },
+  {
    "id": "window:OrgLineForm/EffectsBox.button",
    "area": "window:OrgLineForm",
    "label": "Настроить эффекты...",
@@ -17449,18 +18145,6 @@
    "note": "Окно особой атаки (пакет 83)"
   },
   {
-   "id": "window:SpecialDialog/SpecialDialog.button[*]",
-   "area": "window:SpecialDialog",
-   "label": "Виды: все",
-   "kind": "button",
-   "owner": "SpecialDialog",
-   "file": "wp/ui/special_dialog.py",
-   "frequency": "setup",
-   "target": "tabs",
-   "duplicate": "",
-   "note": "Окно особой атаки (пакет 83)"
-  },
-  {
    "id": "window:SpecialDialog/SpecialDialog.button[ОК]",
    "area": "window:SpecialDialog",
    "label": "ОК",
@@ -17536,6 +18220,18 @@
    "id": "window:SpecialDialog/SpecialDialog.list[Картинка]",
    "area": "window:SpecialDialog",
    "label": "Картинка",
+   "kind": "list",
+   "owner": "SpecialDialog",
+   "file": "wp/ui/special_dialog.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Окно особой атаки (пакет 83)"
+  },
+  {
+   "id": "window:SpecialDialog/SpecialDialog.list[нет]",
+   "area": "window:SpecialDialog",
+   "label": "нет",
    "kind": "list",
    "owner": "SpecialDialog",
    "file": "wp/ui/special_dialog.py",
@@ -19430,6 +20126,15 @@
    "note": "Тренировка и внимание"
   },
   {
+   "id": "change_options",
+   "files": [
+    "wp/ui/options_dialog.py"
+   ],
+   "frequency": "rare",
+   "target": "tabs",
+   "note": ""
+  },
+  {
    "id": "close_start_strip",
    "files": [
     "wp/ui/start_strip.py"
@@ -19463,8 +20168,8 @@
     "wp/ui/creature_form.py"
    ],
    "frequency": "rare",
-   "target": "",
-   "note": "Окна призыва в программе нет (пакет призыва отложен)"
+   "target": "tabs",
+   "note": "Кнопка «Призвать...» вкладки существ (пакет 89А)"
   },
   {
    "id": "creature_add_status",
@@ -19485,6 +20190,7 @@
   {
    "id": "creature_attack",
    "files": [
+    "wp/ui/creature_play.py",
     "wp/app/creature_rolls.py"
    ],
    "frequency": "combat",
@@ -19556,9 +20262,27 @@
    "note": ""
   },
   {
+   "id": "creature_give",
+   "files": [
+    "wp/ui/creature_play.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
    "id": "creature_heal",
    "files": [
     "wp/ui/creature_card.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_press",
+   "files": [
+    "wp/app/creature_rolls.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -19575,6 +20299,15 @@
   },
   {
    "id": "creature_status_rounds",
+   "files": [
+    "wp/ui/creature_card.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "creature_take",
    "files": [
     "wp/ui/creature_card.py"
    ],
@@ -19702,8 +20435,8 @@
     "wp/ui/creature_play.py"
    ],
    "frequency": "rare",
-   "target": "",
-   "note": "Окна призыва в программе нет (пакет призыва отложен)"
+   "target": "tabs",
+   "note": "Кнопка «Призвать...» вкладки существ (пакет 89А)"
   },
   {
    "id": "edit_drive",
@@ -19886,6 +20619,15 @@
    "note": "Тренировка и внимание"
   },
   {
+   "id": "factory_choice",
+   "files": [
+    "wp/ui/prof_card.py"
+   ],
+   "frequency": "rare",
+   "target": "tabs",
+   "note": ""
+  },
+  {
    "id": "fire_trigger",
    "files": [
     "wp/ui/tab_pages2.py"
@@ -20036,6 +20778,7 @@
     "wp/ui/lite_blocks.py",
     "wp/ui/moving_menu.py",
     "wp/ui/notes_panel.py",
+    "wp/app/creature_view.py",
     "wp/app/effect_text.py",
     "wp/app/moving_rows.py"
    ],
@@ -20170,8 +20913,8 @@
     "wp/ui/creature_card.py"
    ],
    "frequency": "rare",
-   "target": "",
-   "note": "Окна призыва в программе нет (пакет призыва отложен)"
+   "target": "tabs",
+   "note": "Кнопка «Призвать...» вкладки существ (пакет 89А)"
   },
   {
    "id": "remove_drive",
@@ -20584,7 +21327,8 @@
   {
    "id": "set_creature_actions",
    "files": [
-    "wp/ui/creature_card.py"
+    "wp/ui/creature_card.py",
+    "wp/ui/creature_ref.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -21213,8 +21957,8 @@
     "wp/ui/creature_play.py"
    ],
    "frequency": "rare",
-   "target": "",
-   "note": "Окна призыва в программе нет (пакет призыва отложен)"
+   "target": "tabs",
+   "note": "Кнопка «Призвать...» вкладки существ (пакет 89А)"
   },
   {
    "id": "summon_of_ability",
@@ -21493,6 +22237,7 @@
   "window:NewCharacter",
   "window:NotesDialog",
   "window:NumberDialog",
+  "window:OptionsDialog",
   "window:OrgLineForm",
   "window:OwnAbilityDialog",
   "window:PageWindow:catalogs",

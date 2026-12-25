@@ -81,6 +81,16 @@ def say(label, text, name=""):
     return state(label, name)
 
 
+def outdated(label, character):
+    """Package 89B: a message line speaks of the hero as he was when it was said: after his next change it goes away
+    ("choose the damage of Alpha" stood under the tab after the choice was made). Called by the refresh of its block."""
+    text = label.text()
+    if text and getattr(label, "said_text", None) == text and label.said_of is not character:
+        say(label, "")
+        label.hide()
+    label.said_text, label.said_of = label.text(), character
+
+
 def drop_focus(root):
     """Before the buttons of `root` are built anew (package 85): a focused one that goes away hands the focus on, and
     a scroll area scrolls to whoever takes it - the list of attacks jumped to its end after a press."""

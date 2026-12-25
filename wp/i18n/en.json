@@ -1460,7 +1460,7 @@
  "tabs_page.race.set_name": "Set the name",
  "tabs_page.race.summary": "{name}; {tags}; speed {speed} ft; languages: {langs}",
  "tabs_page.remove_taken": "Remove",
- "tabs_page.rest.empty": "Nothing to restore",
+ "tabs_page.rest.empty": "Nothing here to restore for points",
  "tabs_page.rest.long": "Long rest",
  "tabs_page.rest.option.charges": "charges",
  "tabs_page.rest.option.divine": "divine slots",
@@ -2233,7 +2233,7 @@
  "warning.below_level": "'{values[0]}' is from level {values[1]}, the character is level {values[2]}",
  "warning.needs": "'{values[0]}' needs '{values[1]}', which is not taken",
  "warning.excludes": "'{values[0]}' excludes '{values[1]}'",
- "warning.choice_needed": "'{values[0]}': choose the {values[1]} (the 'Choice' button of the Feats tab)",
+ "warning.choice_needed": "'{values[0]}': choose the {values[1]} (menu Character -> Ability choices...)",
  "warning.prof_over_level": "Professionalism {values[0]} is above the level {values[1]}",
  "warning.prof_number": "Professionalism number {values[0]} taken, the next one is {values[1]}",
  "choice.kind.skill": "skill",
@@ -6158,5 +6158,10 @@
  "rest_dialog.pool": "{name}: {value}",
  "status.next_pay": "Rounds to the next payment: {n}",
  "status.taken_options": "Taken: {names}",
- "combat.pay_soon": "A payment soon. {target} at the end of this round, or it goes off"
+ "combat.pay_soon": "A payment soon. {target} at the end of this round, or it goes off",
+ "choice.choice.held": "a thing in the hands",
+ "tabs_page.rest.pool": "{name}: {n} / {max}. Its button is in the window \"Short rest\"",
+ "class.remind.left": "The class still offers choices: {values[0]}. The tab Class",
+ "choice.kind.list": "one of the list",
+ "creature.over_most": "More than allowed: {n} of {most}"
 }

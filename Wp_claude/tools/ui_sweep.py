@@ -292,6 +292,20 @@ class Sweep(object):
         self.lite()
         self.creation()
         self.creatures()
+        self.options()
+
+    def options(self):
+        """Package 89B: the window of the options taken by points."""
+        from wp.app import options_view as ov
+        from wp.ui.options_dialog import open_options
+        s = self.session
+        self.reload()
+        was = s.character
+        s.new("scan options", was.__class__(name="Sweep"))
+        s.dispatch("set_class", class_id="mekhanik")
+        self.win.character_changed()
+        self.read_window(open_options(self.win, s.dispatch, ov.ids(s)[0]), DEPTH)
+        self.reload()
 
     def lite(self):
         """Package 75 / 76: the Lite mode: its plates on every page, the menu of the icon at the clock, the sections of the

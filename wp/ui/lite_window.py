@@ -247,6 +247,7 @@ class LiteWindow(QWidget):
 
     def refresh_all(self):
         on = self.editing()
+        cp.outdated(self.bar.message, self.win.session.character)
         for pid in self.shown():
             b = self.plate(pid).block
             if b.property("editing") != on:
@@ -381,6 +382,7 @@ class LiteWindow(QWidget):
     def say(self, text, state=""):
         cp.say(self.bar.message, text, state)
         self.bar.message.setVisible(bool(text))
+        cp.outdated(self.bar.message, self.win.session.character)
         self.bar.changed()
 
     def show_result(self, r):

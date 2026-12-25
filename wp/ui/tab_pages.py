@@ -485,9 +485,11 @@ class RestPage(Page):
         v = s.view("rest")
         rows = tl.rest_rows(v)
         res = s.view("resources")
-        from wp.ui.rest_dialog import notes
+        from wp.ui.rest_dialog import notes, rest_actions
         said = (tr("tabs_page.rest.summary", heal=v["free_heal"], bp=res["bp"]["current"], bp_max=res["bp"]["max"]),)
-        self.summary.setText("\n".join(said + notes(tr, v)))
+        fill = tuple(tr("tabs_page.rest.pool", name=name, n=row["current"], max=row["max"])
+                     for _pid, name, row, _act, _back in rest_actions(s))     # package 89B: the fuel is no option of the list
+        self.summary.setText("\n".join(said + fill + notes(tr, v)))
         self.fill(rows, [(tr("tabs_page.rest.option." + o), c) for o, c in rows])
 
     def act(self, key):

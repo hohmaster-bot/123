@@ -2516,6 +2516,7 @@
       },
       "lasted": 0,
       "every_turn": false,
+      "most": "",
       "changed": []
      }
     ],

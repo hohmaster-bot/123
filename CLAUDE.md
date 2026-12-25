@@ -6,7 +6,12 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 89A: creatures are played (portraits `wp/ui/creature_strip.py`, card `creature_card.py`, presses `creature_play.py`,
+Last package: 89B: the class Mekhanik (Godbound): options by points (`wp/app/options_view.py`, `wp/ui/options_dialog.py`,
+`wp/app/data/option_groups.json`), a mode shared with a creature, things in its hands (`wp/model/creature_gear.py`), cards that keep themselves /
+pay / name their most; the factory of the professionalism; entries `wp/catalog/data/class_abilities/mekhanik.json`. A message
+line goes with the next change of the hero (`cp.outdated`). RULES/classes.md "Mekhanik", RULES/summons.md. Report
+`Wp_claude/tests/PACKAGE89B_REPORT.md`; open Q616-Q620, Q622-Q625.
+Before it 89A: creatures are played (portraits `wp/ui/creature_strip.py`, card `creature_card.py`, presses `creature_play.py`,
 short things `creature_ref.py`, cells `wp/app/creature_cells.py`; a card that follows its ability `wp/model/creature_live.py`; commands
 `wp/commands/creature_cmds.py`; RULES/summons.md "Playing a creature"). Report `Wp_claude/tests/PACKAGE89A_REPORT.md`; open Q611-Q615.
 Before it 87B: gifts of the GM ONLY in the creation (`wp/app/creation_gifts*.py`, the mark gm of the draft; a ready hero is changed

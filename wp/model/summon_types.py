@@ -123,6 +123,7 @@ class Creature:
     pay: Dict[str, str] = field(default_factory=dict)   # {"pool", "amount", "every"}: paid by itself after so many rounds
     lasted: int = 0                    # the rounds since it was called
     every_turn: bool = False           # a reminder at the start of every round of a combat
+    most: str = ""                     # a formula: more pieces than that at once are marked on the card
     changed: Tuple[str, ...] = ()      # the fields the player changed by hand over the ability
 
     def __post_init__(self):
