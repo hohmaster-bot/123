@@ -10,7 +10,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 CUTS = (("QDesktopServices.openUrl(", "bool("), ("def find(", "def find(*_a, **_k):\n    return []\n\n\ndef find_real("))
-WATCH = """    import faulthandler as _f
+# The watch is a Python thread: faulthandler.dump_traceback_later reads the frames of a running thread without the lock and once
+# brought the copy down by itself (2026-12-25 14:56, access violation in python312.dll, not in a thread of Python).
+WATCH = """    import threading as _th
     import time as _t
     from PySide6.QtCore import QTimer as _T
     _out = open(os.path.join(os.path.expanduser("~"), "standing.txt"), "a", encoding="utf-8")     # the folder of the test
@@ -28,10 +30,17 @@ WATCH = """    import faulthandler as _f
         if _t.time() - _at[0] > 2.0:
             _out.write("STOOD %.1f s until %s\\n\\n" % (_t.time() - _at[0], _t.strftime("%H:%M:%S")))
         _at[0] = _t.time()
-        _f.cancel_dump_traceback_later()
-        _f.dump_traceback_later(2.0, repeat=True, file=_out)
     _beat.timeout.connect(_alive)
     _beat.start(250)
+    _main = _th.get_ident()
+
+    def _look():
+        while True:
+            _t.sleep(1.0)
+            if _t.time() - _at[0] > 2.0:
+                _out.write("STANDS\\n" + "".join(_tb.format_stack(sys._current_frames()[_main])) + "\\n")
+                _out.flush()
+    _th.Thread(target=_look, daemon=True).start()
 """
 FILES = (("creation_basics.py", 0), ("menus.py", 0), ("org_cards.py", 0), ("rule_links_ui.py", 0))
 
