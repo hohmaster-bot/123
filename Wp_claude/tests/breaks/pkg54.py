@@ -5,7 +5,7 @@ U = ("ui/test_p54.py",)
 
 ENTRIES = [
     dict(id="p54-mana-table", file="wp/model/classes.py",
-         old="        v = _row(_mana_table(ci, mode), ch.level)", new="        v = None", suites=M,
+         old="        v = _row(_mana_table(ci, mode) if mode == PROGRESSION else own_mana_table(ch), ch.level)", new="        v = None", suites=M,
          rule="owner decision 1: the class mana comes from the class's own level table"),
     dict(id="p54-circle-row", file="wp/model/classes.py",
          old="    return int(table[min(max(1, int(level)), len(table)) - 1])", new="    return int(table[0])", suites=M,

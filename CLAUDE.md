@@ -6,7 +6,11 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 92: the full test as a player, repairs only (version 2026.12.26.2): a held Ctrl+Z / Ctrl+Y makes every step and draws once
+Last package: 93, PARTLY (owner's limit): all classes common, a class ability carries slot / mana tables (`Feat.magic`, `wp/model/classes.py`,
+`Character.slots_spent`), size in the general numbers, one word per bonus kind, Russian descriptions, `tests/test_break_fresh.py`. Build 2026.12.26.3
+= stage 1 only; branch 2026.12.26.4. NOT done: stage 2, 3.2, 3.3, 3.5, stages 4, 5, 6.2-6.4 (`package93_rules_ranniag_shop.md`, not in git). Report
+`Wp_claude/tests/PACKAGE93_REPORT.md`; open Q664-Q666.
+Before it 92: the full test as a player, repairs only (version 2026.12.26.2): a held Ctrl+Z / Ctrl+Y makes every step and draws once
 (`wp/ui/undo_keys.py`, `undo(times)`); the creation offers the classes of the rule set; a set of abilities to choose from needs its words
 `creation.group.<id>`; `cw.pair` = a word with its field. Tools `tests/walkthrough/p92_five.py`, `tests/live/p92_mouse.py`, `tests/live/p92_heroes.py`. Report
 `Wp_claude/tests/PACKAGE92_REPORT.md`; open Q663. The day: `Wp_claude/tests/DAY_2026-12-26.md`.

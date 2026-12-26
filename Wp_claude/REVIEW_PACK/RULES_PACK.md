@@ -4209,6 +4209,9 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 | making a known language native: no command | the command exists (make_language_native) |
 | [package 16] the iterative penalty is count x step: the fourth attack -15 | +0, -5, -10, -20 and -20 for every later one (owner 2026-12-22; combat.md "Attack tag and iteration") |
 | [package 77] a weapon without a record uses its first weapon group | the way with the highest level; the player chooses it in the item (combat.md "Attack records") |
+| the classes Mekhanik, Skaut, Rejndzher belong to Godbound | every class is offered in all three rule sets (package 93; classes.md) |
+| the Rejndzher casts with mana in every rule set | by its level 4 ability: mana in Godbound, slots in Klassik and Ranniag (package 93; classes.md) |
+| the general melee / ranged numbers have no size | the size counts there too (package 93, Q663; combat.md) |
 
 ## Appendix: ac_zones.md (DRAFT, not built; review optional)
 

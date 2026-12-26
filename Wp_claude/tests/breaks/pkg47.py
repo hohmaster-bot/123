@@ -31,10 +31,11 @@ ENTRIES = [
          new="    if False:\n        return mg.MAGE\n", suites=M1,
          rule="owner Godbound: slot casters use mana and cast by the mage rules"),
     dict(id="p47-gb-hidden", file="wp/model/sheet_numbers.py",
-         old="    return {} if rule_set.slots_forbidden(ch) else {c: slot_pool(ch, c) for c in ch.slots}\n",
+         old="    if rule_set.slots_forbidden(ch):\n        return {}\n    return {c: slot_pool(ch, c) for c in sorted(set(ch.slots) | set(klass.table_slots(ch)))}\n",
          new="    return {c: ch.slots[c] for c in ch.slots}\n", suites=M1,
          rule="Godbound: the slots are not shown (the rule set decides what is shown)"),
-    dict(id="p47-slots-keep", file="wp/model/bridge.py", old="    out = dict(ch.slots)\n", new="    out = {}\n",
+    dict(id="p47-slots-keep", file="wp/model/bridge.py", old="    out, spent, had = dict(ch.slots), dict(ch.slots_spent), dv.slot_pools(ch)\n",
+         new="    out, spent, had = {}, dict(ch.slots_spent), dv.slot_pools(ch)\n",
          suites=M1, rule="owner: the stored slots are kept while hidden (back to Klassik exactly as they were)"),
     # ------------------------------------------------------------ Ranniag
     dict(id="p47-rn-brand-name", file=RS, old="    if brand and not brand_line(ch):\n", new="    if False:\n",
