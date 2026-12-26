@@ -199,18 +199,25 @@ class DraftSession(Session):
     def _record(self, before, command):
         pass                               # no combat log for a draft
 
-    def undo(self):
-        return self._go(self.past, self.future)
+    def can_undo(self):
+        return bool(self.past)
 
-    def redo(self):
-        return self._go(self.future, self.past)
+    def can_redo(self):
+        return bool(self.future)
 
-    def _go(self, source, other):
+    def undo(self, times=1):
+        return self._go(self.past, self.future, times)
+
+    def redo(self, times=1):
+        return self._go(self.future, self.past, times)
+
+    def _go(self, source, other, times=1):
         """The draft from before the last change (package 87B). It stays the same dict: the window holds it."""
         if not source:
             return DispatchResult(False, reason="nothing_to_undo")
-        other.append(self.kept)
-        self.kept = source.pop()
+        for _i in range(min(times, len(source))):          # package 92: a held key, built once
+            other.append(self.kept)
+            self.kept = source.pop()
         self.draft.clear()
         self.draft.update(copy.deepcopy(self.kept))
         self.rebuild()

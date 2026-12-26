@@ -133,23 +133,31 @@ class Steps:
         with journal.stamped(files.stamp(self.clock())):
             return journal.record(self.character, entry, line, params).state
 
-    def _step(self, source, target, line):
+    def _step(self, source, target, line, times=1):
+        """times (package 92): the key was held; every step is made, the windows are told once."""
         if self.character is None:
             return self._refused("no_character")
         if not source:
             return self._refused("nothing_to_" + line)
+        topics = []
+        for _i in range(min(times, len(source))):
+            command = self._one(source, target, line)
+            topics += [t for t in self._topics(command) if t not in topics]
+        return self._changed(tuple(topics), {"command": command})
+
+    def _one(self, source, target, line):
         state, command, fight = source.pop()
         target.append((self.character, self._turned(command), self._fight))
         state = replace(state, **{f: getattr(self.character, f) for f in self._keep_current})
         self.character, self._fight = self._journal_step(state, line, {"command": str(command)}), fight
-        return self._changed(self._topics(command), {"command": command})
+        return command
 
-    def undo(self):
+    def undo(self, times=1):
         """The Character before the last undoable command (nothing is deep-copied); the journal gets a line "undo"."""
-        return self._step(self._undo, self._redo, "undo")
+        return self._step(self._undo, self._redo, "undo", times)
 
-    def redo(self):
-        return self._step(self._redo, self._undo, "redo")
+    def redo(self, times=1):
+        return self._step(self._redo, self._undo, "redo", times)
 
     # -------------------------------------------------------------- the combat log
     def fight_lines(self):

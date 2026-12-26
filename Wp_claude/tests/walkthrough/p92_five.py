@@ -31,6 +31,10 @@ SCORES = {"str": 16, "dex": 14, "con": 14, "int": 12, "wis": 10, "cha": 12}
 FOUND = []
 
 
+def armor_of(h):
+    return ("gb_" if h["rules"] == "godbound" else "") + "leather"
+
+
 def find(p, focus):
     page = p.win.pages[p.win.step]
     return next((w for w in page.findChildren(object) if getattr(w, "property", None) and w.property(cw.FOCUS) == focus), None)
@@ -74,8 +78,8 @@ def create(p, h):
     p.press("offer0")
     p.press("ready")
     p.step(5)
-    for eid in (h["weapon"], "leather"):
-        kind = "weapons" if eid != "leather" else "armor_shields"
+    for eid in (h["weapon"], armor_of(h)):
+        kind = "weapons" if eid == h["weapon"] else "armor_shields"
         r = p.win.session.dispatch("gift", do="catalog_add", params=dict(kind=kind, entry=ui_data.catalog_entry(p.win.session, kind, eid)))
         if not r.ok:
             r = p.win.session.dispatch("catalog_add", kind=kind, entry=ui_data.catalog_entry(p.win.session, kind, eid))
@@ -122,7 +126,7 @@ def play(p, h):
     s, w = p.session, p.main
     name = ui_data.catalog_entry(s, "weapons", h["weapon"])["name"]
     it = next(i for i in s.character.items if i.name == name)
-    armor = next(i for i in s.character.items if i.name == ui_data.catalog_entry(s, "armor_shields", "leather")["name"])
+    armor = next(i for i in s.character.items if i.name == ui_data.catalog_entry(s, "armor_shields", armor_of(h))["name"])
     ok(p, h, "hands", s.dispatch("equip_hands", iid=it.iid))
     ok(p, h, "armor on", s.dispatch("equip_item", iid=armor.iid))
     ok(p, h, "long rest", s.dispatch("long_rest"))
@@ -192,7 +196,7 @@ def shop(p, h):
     ok(p, h, "money", s.dispatch("set_money", value=500))
     page = open_page(w, "catalogs").page
     settle()
-    for kind, eid in (("weapons", h["weapon"]), ("armor_shields", "light_wooden_shield")):
+    for kind, eid in (("weapons", h["weapon"]), ("armor_shields", ("gb_" if h["rules"] == "godbound" else "") + "light_wooden_shield")):
         page.kind.setCurrentIndex(page.kind.findData(kind))
         settle()
         price = gear_data.money_price(kind, ui_data.catalog_entry(s, kind, eid))

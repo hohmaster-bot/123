@@ -14,6 +14,7 @@ from wp.i18n import names
 from wp.app.creation_session import DraftSession, numbers
 from wp.ui import components as cp
 from wp.ui import creation_widgets as cw
+from wp.ui import undo_keys
 from wp.ui.dialog_size import SizedDialog
 from wp.ui.window import MainWindow
 
@@ -64,8 +65,7 @@ class CreationWindow(SizedDialog, QDialog):
         self.named = names.mid()
         for keys, way in (("Ctrl+Up", -1), ("Ctrl+Down", 1)):
             QShortcut(QKeySequence(keys), self, activated=lambda w=way: self.go(self.step + w))
-        self.steps_back = [QShortcut(QKeySequence(keys), self, activated=way)           # package 87B
-                           for keys, way in (("Ctrl+Z", self.undo), ("Ctrl+Y", self.redo))]
+        self.steps_back = list(undo_keys.bind(self, self.session).values())          # packages 87B, 92
         self.setup_size(main, "creation")
         self.go(0)
 
@@ -188,9 +188,6 @@ class CreationWindow(SizedDialog, QDialog):
 
     def undo(self):
         self.session.undo()
-
-    def redo(self):
-        self.session.redo()
 
     def _changed(self, _topics):
         """The draft was built again (or a catalog changed): the shown step, the marks and the numbers."""
