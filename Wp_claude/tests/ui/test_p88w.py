@@ -130,6 +130,17 @@ def _():
     return was > 50, abs(bar.value() - was) < 5
 
 
+@S.case("once", "what the pace pays stands in the reminders out of a combat; in a combat only in the combat block", (5, 0, 5))
+def _():
+    s, w, _it = world("once", skaut(), fight=False)
+    paid = {("skaut_pace", x) for x in ("dash", "impulse", "reaction", "adapt")} | {("skaut_haste", "haste")}
+    here = lambda: len(paid & set(w.blocks["reminders"].active_buttons))
+    before = here()
+    s.dispatch("start_combat")
+    show(w)
+    return before, here(), len(w.blocks["combat"].spenders)
+
+
 @S.case("cell", "a cell of the pace: +1, then the number 1 in the corner, minus, the second minus is grey", (1, "1", 0, True))
 def _():
     s, w, _it = world("cell", skaut())

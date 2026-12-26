@@ -13,6 +13,7 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWi
 from wp.app import change_text
 from wp.app import favorite_names as fn
 from wp.app import press_data as pd
+from wp.app import quick_more as qm
 from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import creature_ref
@@ -191,6 +192,9 @@ class RemindersBlock(_Scroll):
     def _read(self):
         if self.session.character is not None:
             self.data = self.session.reminders_view()
+            if self.session.character.in_combat:       # package 92: they stand in the combat block, twice was too much
+                there = {(x[0], x[1]) for g in qm.gauges(self.session) for x in qm.spenders(self.session, g[0])}
+                self.data = dict(self.data, actives=tuple(a for a in self.data.get("actives", ()) if (a[0], a[1]) not in there))
 
     # ------------------------------------------------------------ the folded line
     def count(self):

@@ -13,7 +13,7 @@ from PySide6.QtCore import QPoint, Qt  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import QAbstractButton  # noqa: E402
 
-from wp.app import ui_data  # noqa: E402
+from wp.app import gear_data, ui_data  # noqa: E402
 from wp.model import derived_view as dv  # noqa: E402
 from wp.model import experience as xp  # noqa: E402
 from wp.model import pool_view as pv  # noqa: E402
@@ -157,6 +157,8 @@ def play(p, h):
         ok(p, h, "level", s.dispatch("level_up", hp_roll=4))
         ok(p, h, "long rest", s.dispatch("long_rest"))
         line(p, h)
+    shop(p, h)
+    cells(p, h)
     for m in ("attacks", "main"):
         try:
             radial_window.open_menu(w, m, at=QPoint(683, 384))
@@ -181,6 +183,60 @@ def play(p, h):
     settle()
     if s.character != kept:
         FOUND.append((h["name"], "opened differs"))
+
+
+def shop(p, h):
+    """A thing for money and a feat for training from the catalog with its own button Buy; one undo gives the hero back."""
+    from wp.ui.page_window import open_page
+    s, w = p.session, p.main
+    ok(p, h, "money", s.dispatch("set_money", value=500))
+    page = open_page(w, "catalogs").page
+    settle()
+    for kind, eid in (("weapons", h["weapon"]), ("armor_shields", "light_wooden_shield")):
+        page.kind.setCurrentIndex(page.kind.findData(kind))
+        settle()
+        price = gear_data.money_price(kind, ui_data.catalog_entry(s, kind, eid))
+        have, count = s.character.coins, sum(i.quantity for i in s.character.items)
+        page.search.setText(ui_data.catalog_entry(s, kind, eid)["name"])
+        settle()
+        ids = [getattr(r, "id", None) for r in page.rows]
+        if eid not in ids:
+            FOUND.append((h["name"], "not in the catalog", eid))
+            continue
+        page.select(ids.index(eid))
+        settle()
+        QTest.mouseClick(page.buttons["buy"], Qt.LeftButton)
+        settle()
+        got = have - s.character.coins, sum(i.quantity for i in s.character.items) - count
+        if got[1] != 1 or abs(got[0] - price) > 0.001:
+            FOUND.append((h["name"], "bought wrong", eid, got, price))
+        print("   bought", eid, "price", price, "paid", got[0])
+    for x in list(getattr(w, "page_windows", {}).values()):
+        x.close()
+    settle()
+
+
+def cells(p, h):
+    """Four quick cells filled the way of the player and pressed."""
+    s, w = p.session, p.main
+    panel = w.blocks["quick_access"].panel
+    for i, c in enumerate(("combat", "spend_action", "combat")):
+        QTest.mouseClick(panel.cells[i], Qt.LeftButton)
+        dlg = panel.dialog
+        dlg.kinds["command"].click()
+        dlg.list.setCurrentRow([r[0] for r in dlg.rows].index(c))
+        dlg.ok.click()
+        settle()
+    QTest.mouseClick(panel.cells[0], Qt.LeftButton)
+    settle()
+    fight = s.character.in_combat
+    QTest.mouseClick(panel.cells[1], Qt.LeftButton)
+    settle()
+    spent = sum(1 for _n, x in s.view("combat")["action_squares"] if x)
+    QTest.mouseClick(panel.cells[2], Qt.LeftButton)
+    settle()
+    if (fight, spent, s.character.in_combat) != (True, 1, False):
+        FOUND.append((h["name"], "quick cells", fight, spent, s.character.in_combat))
 
 
 def main():
