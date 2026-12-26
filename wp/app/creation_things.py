@@ -77,7 +77,8 @@ def warning(tr, ch, item):
             if way and attack_view.qualification(ch, Way(way), item):
                 return tr("creation.not_trained", n=cv.mastery_penalty())
         elif not item_view.proficient(ch, item):
-            return tr("creation.not_proficient", n=-itm.skill_penalty(item))
+            worse = -itm.skill_penalty(item)
+            return tr("creation.not_proficient", n=worse) if worse else tr("creation.not_proficient_free")
     return ""
 
 

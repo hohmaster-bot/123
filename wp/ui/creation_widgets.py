@@ -1,7 +1,7 @@
 """Small parts of the creation window (package 82): texts, buttons, framed blocks of the design system, a page that
 rebuilds itself without losing the focus and the scroll position."""
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QScrollArea, QVBoxLayout, QWidget
 
 from wp.app import creation_gifts as gifts
 from wp.i18n import i18n
@@ -61,6 +61,16 @@ def flow(*widgets):
     lay = FlowLayout(w)
     for x in widgets:
         lay.addWidget(x)
+    return w
+
+
+def pair(text, field):
+    """A word and its field that stay together when a row wraps (package 92)."""
+    w = QWidget()
+    lay = QHBoxLayout(w)
+    lay.setContentsMargins(0, 0, 0, 0)
+    lay.addWidget(label(text, "", False))
+    lay.addWidget(field)
     return w
 
 

@@ -212,7 +212,7 @@ class Creatures(QObject):
             return
         self.strip.refresh(self.now)
         self.measure()
-        QTimer.singleShot(0, self.measure)     # once more when the window is laid out
+        QTimer.singleShot(0, self.win, self.measure)     # once more when the window is laid out
         if self.now:
             self.page.show_card(self.now)
         self.stack.setCurrentIndex(1 if self.now else 0)

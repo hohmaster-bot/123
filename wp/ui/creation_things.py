@@ -129,7 +129,7 @@ class ThingsPage(cw.Page):
         spin.setProperty(cw.FOCUS, "food")
         spin.valueChanged.connect(lambda v: QTimer.singleShot(0, self, lambda: self.session.change(
             food={"count": v, "weight_l": draft["food"].get("weight_l", 0.0)})))
-        return cw.flow(cw.label(tr("creation.food"), "", False), spin)
+        return cw.flow(cw.pair(tr("creation.food"), spin))
 
     def shop(self):
         tr = self.tr

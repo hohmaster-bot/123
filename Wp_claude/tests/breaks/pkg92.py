@@ -13,4 +13,8 @@ ENTRIES = [
          rule="every press of a held key is a step"),
     dict(id="p92-once", file="wp/ui/status_blocks.py", old="            if self.session.character.in_combat:       # package 92", new="            if False:       # package 92",
          suites=["ui/test_p88w.py"], rule="in a combat the reminders do not repeat the buttons of the pace"),
+    dict(id="p92-words", file="wp/i18n/ru.json", old='"creation.group.reind_style": ', new='"creation.group.reind_style_x": ', suites=PC,
+         rule="a set of abilities has its words, never its code"),
+    dict(id="p92-free", file="wp/app/creation_things.py", old=' if worse else tr("creation.not_proficient_free")', new="", suites=PC,
+         rule="no penalty of zero is told"),
 ]

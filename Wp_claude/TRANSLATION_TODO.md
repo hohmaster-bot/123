@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5076)
+## Лишние ключи (нигде не нужны) (5079)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -897,6 +897,8 @@
 - `creation.group.mekh_exo`
 - `creation.group.mekh_inv`
 - `creation.group.otstupnik_secret`
+- `creation.group.reind_style`
+- `creation.group.skaut_instincts`
 - `creation.group.volshebnik_bond_creature`
 - `creation.group.volshebnik_bond_item`
 - `creation.group.volshebnik_school`
@@ -961,6 +963,7 @@
 - `creation.no_race`
 - `creation.no_stat_change`
 - `creation.not_proficient`
+- `creation.not_proficient_free`
 - `creation.not_spent`
 - `creation.not_spent_money`
 - `creation.not_trained`

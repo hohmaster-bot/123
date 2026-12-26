@@ -130,7 +130,7 @@ class AddView(QWidget):
             circle = QSpinBox()
             circle.setRange(0, CIRCLE_MAX)
             circle.setValue(1)
-            extra = [cw.label(tr("creation.circle_word"), "", False), circle]
+            extra = [cw.pair(tr("creation.circle_word"), circle)]
         if command == "buy_language":
             native = QCheckBox(tr("creation.native"))
             extra = [native]

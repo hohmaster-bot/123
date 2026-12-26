@@ -31,5 +31,30 @@ def _():
     return seen("ranniag", "skaut")
 
 
+@S.case("groups", "a set of abilities to choose from has its words in both languages, never its code (the scout's instincts read skaut_instincts)", [])
+def _():
+    from wp.catalog import store
+    from wp.i18n import i18n
+    keys = {"creation.group." + e["group"] for e in store.load_shipped("class_abilities").entries if e.get("group")}
+    return sorted(k for k in keys for lang in ("ru", "en") if i18n.t(k, lang) == k)
+
+
+@S.case("free", "leather without its proficiency has no armor penalty: the shop does not say 'penalty -0'; a studded one says 1", (False, True))
+def _():
+    from wp.app import creation_things as ct
+    from wp.app import ui_data
+    from wp.commands import catalog_take_cmds as take
+    from wp.i18n import i18n
+    s = c.draft("skaut", 1, rules="godbound")
+    tr = lambda key, **kw: i18n.t(key, "ru", **kw)
+    out = []
+    for eid in ("gb_leather", "gb_studded_leather"):
+        new = take.catalog_add(s.character, kind="armor_shields", entry=ui_data.catalog_entry(s, "armor_shields", eid)).state
+        item = next(i for i in new.items if i.iid not in {x.iid for x in s.character.items})
+        text = ct.warning(tr, new, item)
+        out.append(any(ch.isdigit() for ch in text) and bool(text))
+    return tuple(out)
+
+
 if __name__ == "__main__":
     sys.exit(S.run())
