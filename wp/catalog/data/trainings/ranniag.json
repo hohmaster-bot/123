@@ -29,7 +29,8 @@
     }
    ],
    "unlock": "feat:magic_body",
-   "text": "Ragmal: +1 maximum mana per unit, 200 training per unit."
+   "text": "Рагмал: +1 к максимальной мане за единицу, 200 тренировок за единицу.",
+   "text_en": "Ragmal: +1 maximum mana per unit, 200 training per unit."
   }
  ]
 }

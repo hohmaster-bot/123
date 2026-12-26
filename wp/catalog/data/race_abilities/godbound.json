@@ -70,7 +70,8 @@
    "languages": [
     "Kerez"
    ],
-   "text": "Extra languages: Ancient Akeh, Stagnir."
+   "text": "Дополнительные языки: древний акех, стагнир.",
+   "text_en": "Extra languages: Ancient Akeh, Stagnir."
   },
   {
    "id": "ankalian_survivor_type",
@@ -88,7 +89,8 @@
    "race": "ankalian_survivor",
    "name": "Универсальность",
    "name_en": "Universality",
-   "text": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by).",
+   "text": "Общее для людей: получите черту, требования которой Вы выполняете (требования не проверяются). Своих эффектов нет: возьмите черту из каталога и свяжите взятую черту здесь (держится на).",
+   "text_en": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by).",
    "module": "godbound",
    "text_only": "считается в другом месте"
   },
@@ -97,7 +99,8 @@
    "race": "ankalian_survivor",
    "name": "Тень короны",
    "name_en": "Shadow of the crown",
-   "text": "+2 to diplomacy and empathy. Each cycle 2 comfort with a reliable rear (a place where you are waited for and loved, loyal friends, relatives).",
+   "text": "+2 к дипломатии и эмпатии. Каждый цикл 2 комфорта при надёжном тыле (место, где Вас ждут и любят, верные друзья, родные).",
+   "text_en": "+2 to diplomacy and empathy. Each cycle 2 comfort with a reliable rear (a place where you are waited for and loved, loyal friends, relatives).",
    "effects": [
     {
      "target": "skill:diplomacy",
@@ -125,7 +128,8 @@
    "race": "ankalian_survivor",
    "name": "Адреналин",
    "name_en": "Adrenaline",
-   "text": "Spend 2 BP: +2 to all rolls for an hour (turn the status on), then fatigue until rested. These BP come back only by the long rest (the short rest does not bring them back).",
+   "text": "Потратьте 2 БП: +2 ко всем броскам на час (включите статус), затем усталость до отдыха. Эти БП возвращает только длинный отдых (короткий их не возвращает).",
+   "text_en": "Spend 2 BP: +2 to all rolls for an hour (turn the status on), then fatigue until rested. These BP come back only by the long rest (the short rest does not bring them back).",
    "triggers": [
     {
      "tid": "adrenaline",
@@ -160,7 +164,8 @@
    "race": "ankalian_survivor",
    "name": "Жизнь среди ужасов",
    "name_en": "Life among horrors",
-   "text": "Does not lower combat morale from critical hits and pain; once per combat may spend 2 actions not to flee because of low morale.",
+   "text": "Боевая мораль не снижается от критических попаданий и боли; один раз за бой можно потратить 2 действия, чтобы не бежать из-за низкой морали.",
+   "text_en": "Does not lower combat morale from critical hits and pain; once per combat may spend 2 actions not to flee because of low morale.",
    "usage": {
     "charges": 1,
     "recharge": "combat_start"
@@ -231,7 +236,8 @@
    "languages": [
     "Stagnir"
    ],
-   "text": "Extra languages: Kerez."
+   "text": "Дополнительные языки: керез.",
+   "text_en": "Extra languages: Kerez."
   },
   {
    "id": "lomit_renegade_type",
@@ -250,7 +256,8 @@
    "race": "lomit_renegade",
    "name": "Универсальность",
    "name_en": "Universality",
-   "text": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by).",
+   "text": "Общее для людей: получите черту, требования которой Вы выполняете (требования не проверяются). Своих эффектов нет: возьмите черту из каталога и свяжите взятую черту здесь (держится на).",
+   "text_en": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by).",
    "module": "godbound",
    "text_only": "считается в другом месте"
   },
@@ -259,7 +266,8 @@
    "race": "lomit_renegade",
    "name": "Адаптация",
    "name_en": "Adaptation",
-   "text": "Counts as one level higher for exchanging comfort for training and for getting Attention.",
+   "text": "Считается на уровень выше для обмена комфорта на тренировки и для получения внимания.",
+   "text_en": "Counts as one level higher for exchanging comfort for training and for getting Attention.",
    "effects": [
     {
      "target": "const:training.comfort_exchange_level_offset",
@@ -277,7 +285,8 @@
    "race": "lomit_renegade",
    "name": "Гибкий ум",
    "name_en": "Flexible mind",
-   "text": "Once per cycle may redistribute 2 drive points for free. Completing all drive quests of the cycle gives one extra Attention point.",
+   "text": "Раз за цикл можно бесплатно перераспределить 2 очка драйвов. Выполнение всех заданий драйвов за цикл даёт ещё одно очко внимания.",
+   "text_en": "Once per cycle may redistribute 2 drive points for free. Completing all drive quests of the cycle gives one extra Attention point.",
    "triggers": [
     {
      "tid": "drives",
@@ -292,7 +301,8 @@
    "race": "lomit_renegade",
    "name": "Сила рациональности",
    "name_en": "Power of rationality",
-   "text": "+2 to saves against any magical effects.",
+   "text": "+2 к спасброскам против любых магических эффектов.",
+   "text_en": "+2 to saves against any magical effects.",
    "effects": [
     {
      "target": "save",
@@ -349,7 +359,8 @@
    "languages": [
     "Stagnir"
    ],
-   "text": "Extra languages: none."
+   "text": "Дополнительные языки: нет.",
+   "text_en": "Extra languages: none."
   },
   {
    "id": "ulstanger_fugitive_type",
@@ -368,7 +379,8 @@
    "race": "ulstanger_fugitive",
    "name": "Универсальность",
    "name_en": "Universality",
-   "text": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by).",
+   "text": "Общее для людей: получите черту, требования которой Вы выполняете (требования не проверяются). Своих эффектов нет: возьмите черту из каталога и свяжите взятую черту здесь (держится на).",
+   "text_en": "Common to humanity: get a feat whose prerequisites you meet (prerequisites are not checked). No effects of its own: take the feat from the catalog and link the taken feat here (held by).",
    "module": "godbound",
    "text_only": "считается в другом месте"
   },
@@ -389,7 +401,8 @@
    "race": "ulstanger_fugitive",
    "name": "Ярость",
    "name_en": "Rage",
-   "text": "For each level of pain the melee weapon damage grows by 1.",
+   "text": "За каждый уровень боли урон оружия ближнего боя растёт на 1.",
+   "text_en": "For each level of pain the melee weapon damage grows by 1.",
    "effects": [
     {
      "target": "damage_per_pain",
@@ -404,7 +417,8 @@
    "race": "ulstanger_fugitive",
    "name": "Отравление некромантией",
    "name_en": "Necromancy poisoning",
-   "text": "Restores half as many HP from positive energy (every heal by the Heal button); +6 against death effects and necromancy spells; dies at 12 pain, not 8.",
+   "text": "Восстанавливает вдвое меньше ХП от положительной энергии (каждое лечение кнопкой «Лечить»); +6 против эффектов смерти и заклинаний некромантии; умирает при 12 боли, а не при 8.",
+   "text_en": "Restores half as many HP from positive energy (every heal by the Heal button); +6 against death effects and necromancy spells; dies at 12 pain, not 8.",
    "effects": [
     {
      "target": "heal_percent",

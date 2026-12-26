@@ -60,7 +60,8 @@
    "name_en": "Azana: languages",
    "module": "ranniag",
    "languages": [],
-   "text": "Languages: choose two languages of the region (add them by hand)."
+   "text": "Языки: выберите два языка региона (добавьте вручную).",
+   "text_en": "Languages: choose two languages of the region (add them by hand)."
   },
   {
    "id": "azana_type",
@@ -79,7 +80,8 @@
    "race": "azana",
    "name": "Бег на четырёх",
    "name_en": "Four-legged run",
-   "text": "With nothing in the hands she may run on all fours: speed 30 ft per action (tick the box).",
+   "text": "Когда в руках ничего нет, она может бежать на четырёх: скорость 30 фт за действие (поставьте галочку).",
+   "text_en": "With nothing in the hands she may run on all fours: speed 30 ft per action (tick the box).",
    "effects": [
     {
      "target": "speed",
@@ -94,7 +96,8 @@
    "race": "azana",
    "name": "Зрение красного солнца",
    "name_en": "Red sun sight",
-   "text": "Darkvision 60 ft; sees colours at half that distance. Cannot be blinded or dazzled.",
+   "text": "Тёмное зрение 60 фт; видит цвета на половине этого расстояния. Нельзя ослепить или ошеломить вспышкой.",
+   "text_en": "Darkvision 60 ft; sees colours at half that distance. Cannot be blinded or dazzled.",
    "module": "ranniag",
    "text_only": "описание"
   },
@@ -103,7 +106,8 @@
    "race": "azana",
    "name": "Динамо",
    "name_en": "Dynamo",
-   "text": "Static pool = 10 x level. Electric damage is taken from the pool first. A melee attack may spend from the pool the squares moved this round and add the same electric damage (spend by hand).",
+   "text": "Запас статики = 10 x уровень. Урон электричеством сначала снимается с запаса. Атака ближнего боя может потратить из запаса пройденные за раунд клетки и добавить столько же урона электричеством (тратьте вручную).",
+   "text_en": "Static pool = 10 x level. Electric damage is taken from the pool first. A melee attack may spend from the pool the squares moved this round and add the same electric damage (spend by hand).",
    "effects": [
     {
      "target": "absorber:pool:static",
@@ -126,7 +130,8 @@
    "race": "azana",
    "name": "Неубиваемый монстр",
    "name_en": "Unkillable monster",
-   "text": "Below 0 HP she keeps her actions and is not dying: she gets 'confused' (rolls twice and chooses). With a non-zero static pool and HP below 1: regeneration 5 (acid, fire) and -2 static each turn; physical damage to herself turns the regeneration off for a round.",
+   "text": "Ниже 0 ХП сохраняет действия и не умирает: получает «замешательство» (бросает дважды и выбирает). При ненулевом запасе статики и ХП ниже 1: регенерация 5 (кислота, огонь) и −2 статики каждый ход; физический урон по ней выключает регенерацию на раунд.",
+   "text_en": "Below 0 HP she keeps her actions and is not dying: she gets 'confused' (rolls twice and chooses). With a non-zero static pool and HP below 1: regeneration 5 (acid, fire) and -2 static each turn; physical damage to herself turns the regeneration off for a round.",
    "effects": [
     {
      "target": "switch:at_negative_hp",
@@ -166,7 +171,8 @@
    "race": "azana",
    "name": "Конец сессии",
    "name_en": "End of session",
-   "text": "At the end of every session injury points (OT) received are lowered by 4 (press the button).",
+   "text": "В конце каждой сессии полученные очки травм (ОТ) уменьшаются на 4 (нажмите кнопку).",
+   "text_en": "At the end of every session injury points (OT) received are lowered by 4 (press the button).",
    "triggers": [
     {
      "tid": "session",
@@ -184,7 +190,8 @@
    "race": "azana",
    "name": "Голодный монстр",
    "name_en": "Hungry monster",
-   "text": "Cannot get sick or poisoned from food / water; eats half as much. Any unusual potion except holy water gives 1 extra comfort (add it by hand).",
+   "text": "Не может заболеть или отравиться едой и водой; ест вдвое меньше. Любое необычное зелье, кроме святой воды, даёт 1 дополнительный комфорт (добавьте вручную).",
+   "text_en": "Cannot get sick or poisoned from food / water; eats half as much. Any unusual potion except holy water gives 1 extra comfort (add it by hand).",
    "module": "ranniag",
    "text_only": "решает ГМ"
   },
@@ -224,7 +231,8 @@
    "name_en": "White maiden: languages",
    "module": "ranniag",
    "languages": [],
-   "text": "Languages: choose two languages of the region (add them by hand)."
+   "text": "Языки: выберите два языка региона (добавьте вручную).",
+   "text_en": "Languages: choose two languages of the region (add them by hand)."
   },
   {
    "id": "white_maiden_type",
@@ -242,7 +250,8 @@
    "race": "white_maiden",
    "name": "Зрение мёртвых",
    "name_en": "Sight of the dead",
-   "text": "Ignores darkness; senses the living within 60 ft.",
+   "text": "Темнота не мешает; чувствует живых в пределах 60 фт.",
+   "text_en": "Ignores darkness; senses the living within 60 ft.",
    "module": "ranniag",
    "text_only": "описание"
   },
@@ -251,7 +260,8 @@
    "race": "white_maiden",
    "name": "Копирование",
    "name_en": "Copying",
-   "text": "Gets one feat and one racial ability of the body she parasitizes. No effects of its own: take them from the catalog and link the taken feat / ability here (held by).",
+   "text": "Получает одну черту и одну расовую способность тела, в котором паразитирует. Своих эффектов нет: возьмите их из каталога и свяжите взятую черту или способность здесь (держится на).",
+   "text_en": "Gets one feat and one racial ability of the body she parasitizes. No effects of its own: take them from the catalog and link the taken feat / ability here (held by).",
    "module": "ranniag",
    "text_only": "считается в другом месте"
   },
@@ -260,7 +270,8 @@
    "race": "white_maiden",
    "name": "Марионетка",
    "name_en": "Puppet",
-   "text": "In negative HP acts as usual; effective pain lowered by 2; at the start of each combat temporary HP = 2 x level; natural regeneration minimal; healing from spells halved. The smoke form when the body is destroyed is PARKED (needs the creature card).",
+   "text": "В отрицательных ХП действует как обычно; эффективная боль меньше на 2; в начале каждого боя временные ХП = 2 x уровень; естественная регенерация минимальная; лечение заклинаниями вдвое меньше. Дымная форма при разрушении тела отложена (нужна карточка существа).",
+   "text_en": "In negative HP acts as usual; effective pain lowered by 2; at the start of each combat temporary HP = 2 x level; natural regeneration minimal; healing from spells halved. The smoke form when the body is destroyed is PARKED (needs the creature card).",
    "effects": [
     {
      "target": "pain_reduction",
@@ -288,7 +299,8 @@
    "race": "white_maiden",
    "name": "Одержимость",
    "name_en": "Possession",
-   "text": "As a haze: drain the living for 2d6 days, then pour the force into a recently dead body; shadow attack (the enemy loses an action, d4 acid); spying in a shadow. Text only (the GM rolls).",
+   "text": "В виде дымки: 2d6 дней высасывает живого, затем вливает силу в недавно умершее тело; теневая атака (враг теряет действие, d4 кислоты); слежка в тени. Только текст (бросает ГМ).",
+   "text_en": "As a haze: drain the living for 2d6 days, then pour the force into a recently dead body; shadow attack (the enemy loses an action, d4 acid); spying in a shadow. Text only (the GM rolls).",
    "module": "ranniag",
    "text_only": "решает ГМ"
   },
@@ -297,7 +309,8 @@
    "race": "white_maiden",
    "name": "Принципиальность",
    "name_en": "Principledness",
-   "text": "Every white maiden has a principle (a character trait) because of which she has not killed people; a quirk that helps to keep it at the GM's discretion.",
+   "text": "У каждой белой девы есть принцип (черта характера), из-за которого она не убивала людей; причуда, помогающая его держать, на усмотрение ГМ.",
+   "text_en": "Every white maiden has a principle (a character trait) because of which she has not killed people; a quirk that helps to keep it at the GM's discretion.",
    "quirks": [
     {
      "id": "maiden_principle",
@@ -356,7 +369,8 @@
    "name_en": "Moon elf: languages",
    "module": "ranniag",
    "languages": [],
-   "text": "Languages: choose two languages of the region (add them by hand)."
+   "text": "Языки: выберите два языка региона (добавьте вручную).",
+   "text_en": "Languages: choose two languages of the region (add them by hand)."
   },
   {
    "id": "moon_elf_type",
@@ -374,7 +388,8 @@
    "race": "moon_elf",
    "name": "Авангард",
    "name_en": "Vanguard",
-   "text": "The first ten feet over heavy terrain per round ignore the speed penalty.",
+   "text": "Первые десять футов по труднопроходимой местности за раунд не снижают скорость.",
+   "text_en": "The first ten feet over heavy terrain per round ignore the speed penalty.",
    "effects": [
     {
      "target": "speed",
@@ -389,7 +404,8 @@
    "race": "moon_elf",
    "name": "Первобытное зрение",
    "name_en": "Primal sight",
-   "text": "Darkvision 120 ft, colours at the whole distance; triple vision in low light. Dazzled in bright light.",
+   "text": "Тёмное зрение 120 фт, цвета на всём расстоянии; тройное зрение при тусклом свете. Ослеплён на ярком свете.",
+   "text_en": "Darkvision 120 ft, colours at the whole distance; triple vision in low light. Dazzled in bright light.",
    "effects": [
     {
      "target": "rolls",
@@ -404,7 +420,8 @@
    "race": "moon_elf",
    "name": "Сохранение состояния",
    "name_en": "State keeping",
-   "text": "While HP and BP are positive they lose characteristics only from injuries (not from poisons, diseases, spells).",
+   "text": "Пока ХП и БП положительны, характеристики теряются только от травм (не от ядов, болезней и заклинаний).",
+   "text_en": "While HP and BP are positive they lose characteristics only from injuries (not from poisons, diseases, spells).",
    "effects": [
     {
      "target": "stat_guard",
@@ -419,7 +436,8 @@
    "race": "moon_elf",
    "name": "Медитация",
    "name_en": "Meditation",
-   "text": "Cannot be put to sleep. Short rest 4 hours, no perception penalty; may spend 3 BP for the long-rest benefits (BP back only in a safe place).",
+   "text": "Нельзя усыпить. Короткий отдых 4 часа без штрафа к восприятию; можно потратить 3 БП и получить выгоды длинного отдыха (БП возвращаются только в безопасном месте).",
+   "text_en": "Cannot be put to sleep. Short rest 4 hours, no perception penalty; may spend 3 BP for the long-rest benefits (BP back only in a safe place).",
    "module": "ranniag",
    "rest_note": "короткий отдых длится 4 часа; за 3 {~bp.acc} можно получить пользу долгого отдыха: {~balance.nom} и {~bp.nom} по тексту способности ({~bp.nom} возвращаются только в безопасном месте)",
    "text_only": "описание"
@@ -429,7 +447,8 @@
    "race": "moon_elf",
    "name": "Танец с клинками",
    "name_en": "Dance with blades",
-   "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat.",
+   "text": "Первую атаку по эльфу в бою можно объявить промахом до броска. +3 духа: атака накладывает на врага уязвимость; +5 духа: заряд не тратится (дух тратьте вручную). Заряд возвращается в начале каждого боя.",
+   "text_en": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat.",
    "usage": {
     "recharge": "combat_start"
    },
@@ -450,7 +469,8 @@
    "race": "moon_elf",
    "name": "Тень Сантерры",
    "name_en": "Shadow of Santerra",
-   "text": "Twice per full rest, 3 actions: walk up to four times the speed, invisible d4 rounds; notices incorporeal enemies within 60 ft and may hit them for double damage without breaking invisibility.",
+   "text": "Дважды за полный отдых, 3 действия: пройти до четырёх своих скоростей, невидимость на d4 раундов; замечает бестелесных врагов в пределах 60 фт и может бить их с двойным уроном, не выходя из невидимости.",
+   "text_en": "Twice per full rest, 3 actions: walk up to four times the speed, invisible d4 rounds; notices incorporeal enemies within 60 ft and may hit them for double damage without breaking invisibility.",
    "usage": {
     "recharge": "long_rest"
    },
@@ -513,7 +533,8 @@
    "name_en": "Mordon: languages",
    "module": "ranniag",
    "languages": [],
-   "text": "Languages: choose two languages of the region (add them by hand)."
+   "text": "Языки: выберите два языка региона (добавьте вручную).",
+   "text_en": "Languages: choose two languages of the region (add them by hand)."
   },
   {
    "id": "mordon_type",
@@ -540,7 +561,8 @@
    "race": "mordon",
    "name": "Очищение крови",
    "name_en": "Blood cleansing",
-   "text": "If a negative status affects them they may lose 4 HP to shorten it by 1 round (by hand).",
+   "text": "Если на них действует плохой статус, они могут потерять 4 ХП, чтобы сократить его на 1 раунд (вручную).",
+   "text_en": "If a negative status affects them they may lose 4 HP to shorten it by 1 round (by hand).",
    "actives": [
     {
      "id": "cleanse",
@@ -560,7 +582,8 @@
    "race": "mordon",
    "name": "Полуночный инстинкт",
    "name_en": "Midnight instinct",
-   "text": "Keep the dodge bonus against melee attacks from behind (the back cells do not lose Dex); sense an aggressive creature within 120 ft.",
+   "text": "Сохраняет бонус уклонения против атак ближнего боя сзади (задние клетки не теряют Ловкость); чувствует враждебное существо в пределах 120 фт.",
+   "text_en": "Keep the dodge bonus against melee attacks from behind (the back cells do not lose Dex); sense an aggressive creature within 120 ft.",
    "effects": [
     {
      "target": "dex_loss_cells",
@@ -579,7 +602,8 @@
    "race": "mordon",
    "name": "Зрение красного солнца",
    "name_en": "Red sun sight",
-   "text": "Darkvision 60 ft, colours at half that distance. Cannot be blinded or dazzled.",
+   "text": "Тёмное зрение 60 фт, цвета на половине этого расстояния. Нельзя ослепить или ошеломить вспышкой.",
+   "text_en": "Darkvision 60 ft, colours at half that distance. Cannot be blinded or dazzled.",
    "module": "ranniag",
    "text_only": "описание"
   },
@@ -588,7 +612,8 @@
    "race": "mordon",
    "name": "История выживания",
    "name_en": "Survival history",
-   "text": "Roll 1d20 when taking the race (outside the program): 1-5 type 1, 6-10 type 2, 11-14 type 3, 15-16 type 4, 17-18 type 5, 19-20 type 6; then take that history.",
+   "text": "Беря расу, бросьте 1d20 (вне программы): 1–5 тип 1, 6–10 тип 2, 11–14 тип 3, 15–16 тип 4, 17–18 тип 5, 19–20 тип 6; затем возьмите эту историю.",
+   "text_en": "Roll 1d20 when taking the race (outside the program): 1-5 type 1, 6-10 type 2, 11-14 type 3, 15-16 type 4, 17-18 type 5, 19-20 type 6; then take that history.",
    "module": "ranniag",
    "text_only": "считается в другом месте"
   },
@@ -597,7 +622,8 @@
    "race": "mordon",
    "name": "Пир воронов",
    "name_en": "Type 1 Feast of Ravens",
-   "text": "+2 Dex, speed 30 ft, immune to fear; drawback: must leave combat without rolls at pressure -5.",
+   "text": "+2 к Ловкости, скорость 30 фт, иммунитет к страху; недостаток: при давлении −5 должен выйти из боя без бросков.",
+   "text_en": "+2 Dex, speed 30 ft, immune to fear; drawback: must leave combat without rolls at pressure -5.",
    "effects": [
     {
      "target": "stat:dex",
@@ -623,7 +649,8 @@
    "race": "mordon",
    "name": "Выкуп: Пир воронов",
    "name_en": "Buy-out: Feast of Ravens",
-   "text": "The drawback is bought out.",
+   "text": "Недостаток выкуплен.",
+   "text_en": "The drawback is bought out.",
    "price": 300,
    "needs": "feast_of_ravens",
    "module": "ranniag",
@@ -634,7 +661,8 @@
    "race": "mordon",
    "name": "Стена костей",
    "name_en": "Type 2 Wall of Bones",
-   "text": "+2 Con, the feat Toughness for free (added and linked here), no wound penalty (no pain penalty; pain and OT still accrue); drawbacks: -4 CMD, bleeding hits x2 (a reminder while a bleeding status is on: the player sets the bleeding himself).",
+   "text": "+2 к Телосложению, черта «Живучесть» бесплатно (добавлена и привязана здесь), нет штрафа от ран (штрафа боли нет; боль и ОТ всё равно копятся); недостатки: −4 к БЗМ, кровотечения вдвое сильнее (напоминание, пока есть статус кровотечения: само кровотечение игрок задаёт сам).",
+   "text_en": "+2 Con, the feat Toughness for free (added and linked here), no wound penalty (no pain penalty; pain and OT still accrue); drawbacks: -4 CMD, bleeding hits x2 (a reminder while a bleeding status is on: the player sets the bleeding himself).",
    "effects": [
     {
      "target": "stat:con",
@@ -665,7 +693,8 @@
    "race": "mordon",
    "name": "Выкуп: Стена костей",
    "name_en": "Buy-out: Wall of Bones",
-   "text": "The drawbacks are bought out: CMD back, no bleeding x2 reminder.",
+   "text": "Недостатки выкуплены: БЗМ возвращён, напоминания о двойном кровотечении нет.",
+   "text_en": "The drawbacks are bought out: CMD back, no bleeding x2 reminder.",
    "effects": [
     {
      "target": "cmd",
@@ -685,7 +714,8 @@
    "race": "mordon",
    "name": "Знамя крови",
    "name_en": "Type 3 Banner of Blood",
-   "text": "+2 Str; animal handling specialised and a free mount up to CR3; mounted DR 2/-; drawback: 1 comfort less for fights.",
+   "text": "+2 к Силе; обращение с животными специализированное и бесплатный скакун до УО 3; верхом СУ 2/−; недостаток: на 1 комфорт меньше за бои.",
+   "text_en": "+2 Str; animal handling specialised and a free mount up to CR3; mounted DR 2/-; drawback: 1 comfort less for fights.",
    "effects": [
     {
      "target": "stat:str",
@@ -714,7 +744,8 @@
    "race": "mordon",
    "name": "Выкуп: Знамя крови",
    "name_en": "Buy-out: Banner of Blood",
-   "text": "The drawback is bought out.",
+   "text": "Недостаток выкуплен.",
+   "text_en": "The drawback is bought out.",
    "effects": [
     {
      "target": "const:comfort.fight_minus",
@@ -734,7 +765,8 @@
    "race": "mordon",
    "name": "Падший Данталиана",
    "name_en": "Type 4 Fallen of Dantalian",
-   "text": "+2 Int; extra weapon group and focus (Flails and Chains), +1 divine slot of the 1st circle, mana +3; Cause Fear, Protection from Good, Ray of Enfeeblement (caster level at least 1, Charisma); counts as evil; drawback: 25 % less experience.",
+   "text": "+2 к Интеллекту; дополнительная оружейная группа и фокус (цепы и цепи), +1 божественная ячейка 1 круга, мана +3; «Вызвать страх», «Защита от добра», «Луч слабости» (уровень заклинателя не меньше 1, по Харизме); считается злым; недостаток: на 25 % меньше опыта.",
+   "text_en": "+2 Int; extra weapon group and focus (Flails and Chains), +1 divine slot of the 1st circle, mana +3; Cause Fear, Protection from Good, Ray of Enfeeblement (caster level at least 1, Charisma); counts as evil; drawback: 25 % less experience.",
    "effects": [
     {
      "target": "stat:int",
@@ -757,7 +789,8 @@
    "race": "mordon",
    "name": "Выкуп: Падший Данталиана",
    "name_en": "Buy-out: Fallen of Dantalian",
-   "text": "The drawback is bought out (full experience again).",
+   "text": "Недостаток выкуплен (снова полный опыт).",
+   "text_en": "The drawback is bought out (full experience again).",
    "effects": [
     {
      "target": "exp_percent",
@@ -773,7 +806,8 @@
    "race": "mordon",
    "name": "Богиня человечности",
    "name_en": "Type 5 Goddess of Humanity",
-   "text": "+2 Wis; allies may reroll one d20 once (its own charge: 1, back after the long rest; the Rerolls block); out of combat once per short rest 10 HP to each ally; +2 caster level for divine magic; drawback: -4 on the first five attacks of each combat: 5 charges, spend one per attack; the -4 counts in combat while a charge is left; the charges come back at the start of every combat.",
+   "text": "+2 к Мудрости; союзники могут один раз перебросить один d20 (свой заряд: 1, возвращается после длинного отдыха; блок перебросов); вне боя раз за короткий отдых 10 ХП каждому союзнику; +2 к уровню заклинателя для божественной магии; недостаток: −4 на первые пять атак каждого боя: 5 зарядов, тратьте по одному за атаку; −4 считается в бою, пока остаётся заряд; заряды возвращаются в начале каждого боя.",
+   "text_en": "+2 Wis; allies may reroll one d20 once (its own charge: 1, back after the long rest; the Rerolls block); out of combat once per short rest 10 HP to each ally; +2 caster level for divine magic; drawback: -4 on the first five attacks of each combat: 5 charges, spend one per attack; the -4 counts in combat while a charge is left; the charges come back at the start of every combat.",
    "usage": {
     "charges": 5,
     "recharge": "combat_start"
@@ -805,7 +839,8 @@
    "race": "mordon",
    "name": "Выкуп: Богиня человечности",
    "name_en": "Buy-out: Goddess of Humanity",
-   "text": "The drawback is bought out.",
+   "text": "Недостаток выкуплен.",
+   "text_en": "The drawback is bought out.",
    "effects": [
     {
      "target": "attack",
@@ -822,7 +857,8 @@
    "race": "mordon",
    "name": "Возврат к нулю",
    "name_en": "Type 6 Return to zero",
-   "text": "+2 Cha; once per adventure restore all spirit; once per six sessions at the first death 6d6 HP and half spirit; no effects of the evil gods' pressure in Santerra; drawback: -5 base points. The charge (once per adventure) is restored by hand.",
+   "text": "+2 к Харизме; раз за приключение восстановить весь дух; раз в шесть сессий при первой смерти 6d6 ХП и половина духа; давление злых богов в Сантерре не действует; недостаток: −5 очков базы. Заряд (раз за приключение) восстанавливается вручную.",
+   "text_en": "+2 Cha; once per adventure restore all spirit; once per six sessions at the first death 6d6 HP and half spirit; no effects of the evil gods' pressure in Santerra; drawback: -5 base points. The charge (once per adventure) is restored by hand.",
    "usage": {
     "charges": 1,
     "recharge": "manual"
@@ -845,7 +881,8 @@
    "race": "mordon",
    "name": "Выкуп: Возврат к нулю",
    "name_en": "Buy-out: Return to zero",
-   "text": "The drawback is bought out.",
+   "text": "Недостаток выкуплен.",
+   "text_en": "The drawback is bought out.",
    "effects": [
     {
      "target": "base_slots",
@@ -861,7 +898,8 @@
    "race": "mordon",
    "name": "Золотое величие",
    "name_en": "Golden grandeur",
-   "text": "Up to 5000 MZ on jewellery worn constantly: per 1000 MZ an extra history roll (duplicates ignored). Take the extra history and set its 'held by' to the jewellery item: if the jewellery is lost the history is 'not backed'; paid-off drawbacks are remembered.",
+   "text": "До 5000 МЗ в украшениях, которые носят постоянно: за каждые 1000 МЗ ещё один бросок истории (повторы не считаются). Возьмите дополнительную историю и укажите в «держится на» предмет-украшение: если украшение потеряно, история «не обеспечена»; выкупленные недостатки запоминаются.",
+   "text_en": "Up to 5000 MZ on jewellery worn constantly: per 1000 MZ an extra history roll (duplicates ignored). Take the extra history and set its 'held by' to the jewellery item: if the jewellery is lost the history is 'not backed'; paid-off drawbacks are remembered.",
    "module": "ranniag",
    "text_only": "считается в другом месте"
   },
@@ -910,7 +948,8 @@
    "name_en": "Reflected: languages",
    "module": "ranniag",
    "languages": [],
-   "text": "Languages: choose two languages of the region (add them by hand)."
+   "text": "Языки: выберите два языка региона (добавьте вручную).",
+   "text_en": "Languages: choose two languages of the region (add them by hand)."
   },
   {
    "id": "reflected_type",
@@ -929,7 +968,8 @@
    "race": "reflected",
    "name": "Перерождение",
    "name_en": "Rebirth",
-   "text": "Once per half-year, instead of deadly direct damage: back to full HP and a new appearance; after the session rearrange characteristics and drives at random; may reset the level and get 10 comfort.",
+   "text": "Раз в полгода вместо смертельного прямого урона: снова полные ХП и новый облик; после сессии характеристики и драйвы переставляются случайно; можно сбросить уровень и получить 10 комфорта.",
+   "text_en": "Once per half-year, instead of deadly direct damage: back to full HP and a new appearance; after the session rearrange characteristics and drives at random; may reset the level and get 10 comfort.",
    "triggers": [
     {
      "tid": "rebirth",
@@ -944,7 +984,8 @@
    "race": "reflected",
    "name": "Зрение красного солнца",
    "name_en": "Red sun sight",
-   "text": "Darkvision 60 ft, colours at half that distance. Cannot be blinded or dazzled.",
+   "text": "Тёмное зрение 60 фт, цвета на половине этого расстояния. Нельзя ослепить или ошеломить вспышкой.",
+   "text_en": "Darkvision 60 ft, colours at half that distance. Cannot be blinded or dazzled.",
    "module": "ranniag",
    "text_only": "описание"
   },
@@ -953,7 +994,8 @@
    "race": "reflected",
    "name": "Самосбывающееся пророчество",
    "name_en": "Self-fulfilling prophecy",
-   "text": "Between sessions spend 1-20 spirit and announce a desired future; the GM gives hints. One at a time.",
+   "text": "Между сессиями потратьте 1–20 духа и назовите желаемое будущее; ГМ даёт подсказки. Одновременно только одно.",
+   "text_en": "Between sessions spend 1-20 spirit and announce a desired future; the GM gives hints. One at a time.",
    "module": "ranniag",
    "text_only": "решает ГМ"
   },
@@ -962,7 +1004,8 @@
    "race": "reflected",
    "name": "Хамелеон",
    "name_en": "Chameleon",
-   "text": "Disguise and stealth are advanced skills with racial +4; diplomacy, empathy and bluff racial +2.",
+   "text": "Маскировка и скрытность становятся продвинутыми навыками с расовым +4; дипломатия, эмпатия и блеф расовые +2.",
+   "text_en": "Disguise and stealth are advanced skills with racial +4; diplomacy, empathy and bluff racial +2.",
    "effects": [
     {
      "target": "skill:disguise",
@@ -997,7 +1040,8 @@
    "race": "reflected",
    "name": "Благословение богини Ноль",
    "name_en": "Blessing of goddess Zero",
-   "text": "+4 to all rolls during combat while the combat pressure equals zero.",
+   "text": "+4 ко всем броскам в бою, пока давление боя равно нулю.",
+   "text_en": "+4 to all rolls during combat while the combat pressure equals zero.",
    "effects": [
     {
      "target": "rolls",
@@ -1058,7 +1102,8 @@
    "languages": [
     "Draconic"
    ],
-   "text": "Languages: choose two languages of the region (add them by hand)."
+   "text": "Языки: выберите два языка региона (добавьте вручную).",
+   "text_en": "Languages: choose two languages of the region (add them by hand)."
   },
   {
    "id": "rahim_type",
@@ -1077,7 +1122,8 @@
    "race": "rahim",
    "name": "Драконьи крылья",
    "name_en": "Dragon wings",
-   "text": "Racial +4 to sleight, athletics and acrobatics.",
+   "text": "Расовые +4 к сноровке, атлетике и акробатике.",
+   "text_en": "Racial +4 to sleight, athletics and acrobatics.",
    "effects": [
     {
      "target": "skill:sleight",
@@ -1102,7 +1148,8 @@
    "race": "rahim",
    "name": "Полёт",
    "name_en": "Flight",
-   "text": "Fly 20 ft (average).",
+   "text": "Полёт 20 фт (средняя манёвренность).",
+   "text_en": "Fly 20 ft (average).",
    "effects": [
     {
      "target": "move:fly",
@@ -1118,7 +1165,8 @@
    "race": "rahim",
    "name": "Хороший полёт",
    "name_en": "Good flight",
-   "text": "Flight becomes good.",
+   "text": "Манёвренность полёта становится хорошей.",
+   "text_en": "Flight becomes good.",
    "effects": [
     {
      "target": "move:fly",
@@ -1135,7 +1183,8 @@
    "race": "rahim",
    "name": "Драконий хвост",
    "name_en": "Dragon tail",
-   "text": "With a melee attack: -2 AC until the start of the next turn (the button turns the status on; remove it by hand at the start of the next turn, else it ends after the second zero-initiative tick; used again while active: the duration starts again) and a tail hit: a natural attack 1d8, no extra attack penalty, the iterative penalty applies, no multi-attack penalty (its row stands in the attack list).",
+   "text": "При атаке ближнего боя: −2 к КД до начала следующего хода (кнопка включает статус; в начале следующего хода снимите его вручную, иначе он закончится после второго такта нулевой инициативы; применённый снова, пока действует, начинает срок заново) и удар хвостом: природная атака 1d8, без штрафа за дополнительную атаку, штраф повторных атак действует, штрафа за несколько атак нет (её строка стоит в списке атак).",
+   "text_en": "With a melee attack: -2 AC until the start of the next turn (the button turns the status on; remove it by hand at the start of the next turn, else it ends after the second zero-initiative tick; used again while active: the duration starts again) and a tail hit: a natural attack 1d8, no extra attack penalty, the iterative penalty applies, no multi-attack penalty (its row stands in the attack list).",
    "natural_attacks": [
     {
      "id": "tail",
@@ -1176,7 +1225,8 @@
    "race": "rahim",
    "name": "Драконье зрение",
    "name_en": "Dragon sight",
-   "text": "Darkvision 60 ft, colours over the whole distance.",
+   "text": "Тёмное зрение 60 фт, цвета на всём расстоянии.",
+   "text_en": "Darkvision 60 ft, colours over the whole distance.",
    "module": "ranniag",
    "text_only": "описание"
   },
@@ -1185,7 +1235,8 @@
    "race": "rahim",
    "name": "Драконья чешуя",
    "name_en": "Dragon scales",
-   "text": "SR 12 + level; resistance to fire and electricity 5.",
+   "text": "СЗ 12 + уровень; сопротивление огню и электричеству 5.",
+   "text_en": "SR 12 + level; resistance to fire and electricity 5.",
    "effects": [
     {
      "target": "spell_resistance",
@@ -1207,7 +1258,8 @@
    "race": "rahim",
    "name": "Намерение в слове",
    "name_en": "Intent clothed in word",
-   "text": "+4 diplomacy and intimidation, -6 bluff. Breaking his highlighted word costs 100 training (by hand; without training he sells characteristics).",
+   "text": "+4 к дипломатии и запугиванию, −6 к блефу. Нарушение выделенного слова стоит 100 тренировок (вручную; без тренировок он продаёт характеристики).",
+   "text_en": "+4 diplomacy and intimidation, -6 bluff. Breaking his highlighted word costs 100 training (by hand; without training he sells characteristics).",
    "effects": [
     {
      "target": "skill:diplomacy",
@@ -1276,7 +1328,8 @@
    "name_en": "Silver elf: languages",
    "module": "ranniag",
    "languages": [],
-   "text": "Languages: choose two languages of the region (add them by hand)."
+   "text": "Языки: выберите два языка региона (добавьте вручную).",
+   "text_en": "Languages: choose two languages of the region (add them by hand)."
   },
   {
    "id": "silver_elf_type",
@@ -1295,7 +1348,8 @@
    "race": "silver_elf",
    "name": "Авангард",
    "name_en": "Vanguard",
-   "text": "The first ten feet over heavy terrain per round ignore the speed penalty.",
+   "text": "Первые десять футов по труднопроходимой местности за раунд не снижают скорость.",
+   "text_en": "The first ten feet over heavy terrain per round ignore the speed penalty.",
    "effects": [
     {
      "target": "speed",
@@ -1310,7 +1364,8 @@
    "race": "silver_elf",
    "name": "Первобытное зрение",
    "name_en": "Primal sight",
-   "text": "Darkvision 120 ft, colours at the whole distance; triple vision in low light. Dazzled in bright light.",
+   "text": "Тёмное зрение 120 фт, цвета на всём расстоянии; тройное зрение при тусклом свете. Ослеплён на ярком свете.",
+   "text_en": "Darkvision 120 ft, colours at the whole distance; triple vision in low light. Dazzled in bright light.",
    "effects": [
     {
      "target": "rolls",
@@ -1325,7 +1380,8 @@
    "race": "silver_elf",
    "name": "Целостность",
    "name_en": "Integrity",
-   "text": "While HP are maximal: +2 dodge to AC and racial +4 to CMB and CMD. Bleeding closes by itself in 1d4 rounds.",
+   "text": "Пока ХП полные: +2 уклонения к КД и расовые +4 к БМ и БЗМ. Кровотечение закрывается само за 1d4 раундов.",
+   "text_en": "While HP are maximal: +2 dodge to AC and racial +4 to CMB and CMD. Bleeding closes by itself in 1d4 rounds.",
    "effects": [
     {
      "target": "ac",
@@ -1353,7 +1409,8 @@
    "race": "silver_elf",
    "name": "Чистый разум",
    "name_en": "Pure mind",
-   "text": "Cannot be charmed, immune to confusion. Short rest 4 hours, no perception penalty. With maximal BP racial +2 to Will.",
+   "text": "Нельзя очаровать, иммунитет к замешательству. Короткий отдых 4 часа без штрафа к восприятию. При полных БП расовые +2 к Воле.",
+   "text_en": "Cannot be charmed, immune to confusion. Short rest 4 hours, no perception penalty. With maximal BP racial +2 to Will.",
    "effects": [
     {
      "target": "save:will",
@@ -1369,7 +1426,8 @@
    "race": "silver_elf",
    "name": "Танец с клинками",
    "name_en": "Dance with blades",
-   "text": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat.",
+   "text": "Первую атаку по эльфу в бою можно объявить промахом до броска. +3 духа: атака накладывает на врага уязвимость; +5 духа: заряд не тратится (дух тратьте вручную). Заряд возвращается в начале каждого боя.",
+   "text_en": "The first attack against the elf in a combat may be declared a miss before the roll. +3 spirit: the attack makes the enemy vulnerable; +5 spirit: the charge is not spent (spend the spirit by hand). The charge comes back at the start of every combat.",
    "usage": {
     "recharge": "combat_start"
    },
@@ -1390,7 +1448,8 @@
    "race": "silver_elf",
    "name": "Искоренение скверны",
    "name_en": "Eradication of filth",
-   "text": "Twice per full rest, 1 action: a humanoid within 30 ft is a heretic: Will DC 14 + level / 2 or for three minutes his characteristics cannot exceed 10 and racial features do not work (a magical effect).",
+   "text": "Дважды за полный отдых, 1 действие: гуманоид в пределах 30 фт является еретиком: спасбросок Воли КС 14 + уровень / 2, иначе на три минуты его характеристики не могут быть выше 10 и расовые особенности не работают (магический эффект).",
+   "text_en": "Twice per full rest, 1 action: a humanoid within 30 ft is a heretic: Will DC 14 + level / 2 or for three minutes his characteristics cannot exceed 10 and racial features do not work (a magical effect).",
    "usage": {
     "recharge": "long_rest"
    },
@@ -1450,7 +1509,8 @@
    "name_en": "Skerde: languages",
    "module": "ranniag",
    "languages": [],
-   "text": "Languages: choose two languages of the region (add them by hand)."
+   "text": "Языки: выберите два языка региона (добавьте вручную).",
+   "text_en": "Languages: choose two languages of the region (add them by hand)."
   },
   {
    "id": "skerde_type",
@@ -1468,7 +1528,8 @@
    "race": "skerde",
    "name": "Житель моря",
    "name_en": "Sea dweller",
-   "text": "Swim 15 ft per action.",
+   "text": "Плавание 15 фт за действие.",
+   "text_en": "Swim 15 ft per action.",
    "effects": [
     {
      "target": "move:swim",
@@ -1483,7 +1544,8 @@
    "race": "skerde",
    "name": "Задержка дыхания",
    "name_en": "Hold breath",
-   "text": "Holds breath for twenty minutes.",
+   "text": "Задерживает дыхание на двадцать минут.",
+   "text_en": "Holds breath for twenty minutes.",
    "price": 100,
    "needs": "sea_dweller",
    "module": "ranniag",
@@ -1494,7 +1556,8 @@
    "race": "skerde",
    "name": "Коллекция трофеев",
    "name_en": "Trophy collection",
-   "text": "Destroying 2 items from one monster gives a trophy with ilvl + 1 (by hand). Per base slot of trophies racial +1 to athletics, perception and stealth; per two slots +1 to saves; per four slots +1 Cha. Tag the trophy items 'trophy' and keep them at the base.",
+   "text": "Уничтожив 2 предмета одного чудовища, получаете трофей с илвл + 1 (вручную). За каждый слот базы, занятый трофеями, расовый +1 к атлетике, восприятию и скрытности; за каждые два слота +1 к спасброскам; за каждые четыре слота +1 к Харизме. Отметьте предметы-трофеи меткой trophy и держите их на базе.",
+   "text_en": "Destroying 2 items from one monster gives a trophy with ilvl + 1 (by hand). Per base slot of trophies racial +1 to athletics, perception and stealth; per two slots +1 to saves; per four slots +1 Cha. Tag the trophy items 'trophy' and keep them at the base.",
    "effects": [
     {
      "target": "skill:athletics",
@@ -1527,7 +1590,8 @@
    "race": "skerde",
    "name": "Тщательная экспедиция",
    "name_en": "Thorough expedition",
-   "text": "HP equal to the number of base slots, at most 4 x level (in the race effects).",
+   "text": "ХП, равные числу очков базы, не больше 4 x уровень (в эффектах расы).",
+   "text_en": "HP equal to the number of base slots, at most 4 x level (in the race effects).",
    "module": "ranniag",
    "text_only": "считается в другом месте"
   },
@@ -1536,7 +1600,8 @@
    "race": "skerde",
    "name": "Чувство зыби",
    "name_en": "Sense of the swell",
-   "text": "Low-light vision and blindsense 20 ft.",
+   "text": "Зрение при слабом свете и слепое чутьё 20 фт.",
+   "text_en": "Low-light vision and blindsense 20 ft.",
    "module": "ranniag",
    "text_only": "описание"
   },
@@ -1545,7 +1610,8 @@
    "race": "skerde",
    "name": "Гибкость морского хищника",
    "name_en": "Flexibility of a sea predator",
-   "text": "Maximum damage in a grapple; breaking free restores the actions spent on it (by hand).",
+   "text": "Максимальный урон в захвате; освобождение из захвата возвращает потраченные на него действия (вручную).",
+   "text_en": "Maximum damage in a grapple; breaking free restores the actions spent on it (by hand).",
    "effects": [
     {
      "target": "maneuver:grapple",
@@ -1610,7 +1676,8 @@
    "name_en": "Ragmal: languages",
    "module": "ranniag",
    "languages": [],
-   "text": "Languages: choose two languages of the region (add them by hand)."
+   "text": "Языки: выберите два языка региона (добавьте вручную).",
+   "text_en": "Languages: choose two languages of the region (add them by hand)."
   },
   {
    "id": "ragmal_type",
@@ -1628,7 +1695,8 @@
    "race": "ragmal",
    "name": "Пылающий взгляд",
    "name_en": "Burning gaze",
-   "text": "Eyes give bright light 20 ft; may be suppressed.",
+   "text": "Глаза дают яркий свет на 20 фт; свет можно приглушить.",
+   "text_en": "Eyes give bright light 20 ft; may be suppressed.",
    "module": "ranniag",
    "text_only": "описание"
   },
@@ -1637,7 +1705,8 @@
    "race": "ragmal",
    "name": "Магическое тело",
    "name_en": "Magic body",
-   "text": "+6 mana at level 1 (in the race effects) even without a class. Mana is used before HP when taking damage. Trains mana at 200 training per unit: the catalog training 'Mana training' (Training tab). +1 Str per 10 maximum mana.",
+   "text": "+6 маны на 1 уровне (в эффектах расы) даже без класса. При уроне мана тратится раньше ХП. Ману тренируют по 200 тренировок за единицу: тренировка из каталога «Тренировка маны» (вкладка тренировок). +1 к Силе за каждые 10 максимальной маны.",
+   "text_en": "+6 mana at level 1 (in the race effects) even without a class. Mana is used before HP when taking damage. Trains mana at 200 training per unit: the catalog training 'Mana training' (Training tab). +1 Str per 10 maximum mana.",
    "effects": [
     {
      "target": "absorber:mana",
@@ -1655,7 +1724,8 @@
    "race": "ragmal",
    "name": "Бездонное брюхо",
    "name_en": "Bottomless belly",
-   "text": "Unusual food gives extra training 10 x its ilvl, tripled for raising mana (by hand).",
+   "text": "Необычная еда даёт дополнительные тренировки: 10 x её илвл, втрое больше на повышение маны (вручную).",
+   "text_en": "Unusual food gives extra training 10 x its ilvl, tripled for raising mana (by hand).",
    "actives": [
     {
      "id": "eat",
@@ -1685,7 +1755,8 @@
    "race": "ragmal",
    "name": "Благословение богини людей",
    "name_en": "Blessing of the goddess of people",
-   "text": "+3 maximum carried weight, racial +2 Fortitude, +3 balance, natural regeneration doubled.",
+   "text": "+3 к максимальному переносимому весу, расовые +2 к Стойкости, +3 к {~balance.dat}, естественная регенерация удвоена.",
+   "text_en": "+3 maximum carried weight, racial +2 Fortitude, +3 balance, natural regeneration doubled.",
    "effects": [
     {
      "target": "load_mod",
@@ -1712,7 +1783,8 @@
    "race": "ragmal",
    "name": "Тяжёлый замах",
    "name_en": "Heavy swing",
-   "text": "Hitting with a two-handed weapon or a natural attack: 2 temporary HP until the start of the next turn (the button turns the status on; remove it by hand at the start of the next turn, else it ends after the second zero-initiative tick; used again while active: the duration starts again, no stack).",
+   "text": "Попадание двуручным оружием или природной атакой: 2 временных ХП до начала следующего хода (кнопка включает статус; в начале следующего хода снимите его вручную, иначе он закончится после второго такта нулевой инициативы; применённый снова, пока действует, начинает срок заново, не складывается).",
+   "text_en": "Hitting with a two-handed weapon or a natural attack: 2 temporary HP until the start of the next turn (the button turns the status on; remove it by hand at the start of the next turn, else it ends after the second zero-initiative tick; used again while active: the duration starts again, no stack).",
    "triggers": [
     {
      "tid": "swing",
@@ -1746,7 +1818,8 @@
    "race": "ragmal",
    "name": "Охота на воплощения",
    "name_en": "Hunt for incarnations",
-   "text": "At the start of combat, an instant action: spend 4 mana for +1 fire or acid damage on all attacks and spells until the end of combat; cumulative (every use adds one stack). One press = one use.",
+   "text": "В начале боя, мгновенным действием: потратьте 4 маны и получите +1 урона огнём или кислотой ко всем атакам и заклинаниям до конца боя; складывается (каждое применение добавляет ещё раз). Одно нажатие = одно применение.",
+   "text_en": "At the start of combat, an instant action: spend 4 mana for +1 fire or acid damage on all attacks and spells until the end of combat; cumulative (every use adds one stack). One press = one use.",
    "actives": [
     {
      "id": "hunt",

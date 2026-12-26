@@ -175,8 +175,8 @@ S.case("mordon-counter", "P2.2: Mordon type 5: -4 on the first five attacks: 0 o
 def _effectless():
     a = {x["id"]: x for x in RACES["white_maiden"]["abilities"]}["copying"]
     u = {x["id"]: x for x in RACES["lomit_renegade"]["abilities"]}["universality"]
-    return (a.get("effects", []), "link the taken feat" in a["text"], u.get("effects", []),
-            "link the taken feat" in u["text"])
+    return (a.get("effects", []), "\u0441\u0432\u044f\u0436\u0438\u0442\u0435 \u0432\u0437\u044f\u0442\u0443\u044e \u0447\u0435\u0440\u0442\u0443" in a["text"], u.get("effects", []),
+            "\u0441\u0432\u044f\u0436\u0438\u0442\u0435 \u0432\u0437\u044f\u0442\u0443\u044e \u0447\u0435\u0440\u0442\u0443" in u["text"])
 
 
 S.case("effectless", "decision 4: Copying and Universality have no effects; the text says to link the taken feat",
@@ -193,9 +193,9 @@ S.case("northerner", "P2 / package 38: Endurance and Toughness are real feats (n
        "text)", [(False, 200, False), (False, 200, False)])(_northerner)
 
 
-S.case("languages", "P2: races with 'two city languages' say 'choose two languages of the region' (9 of 12)",
+S.case("languages", "P2: races with 'two city languages' say '\u0432\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0432\u0430 \u044f\u0437\u044b\u043a\u0430 \u0440\u0435\u0433\u0438\u043e\u043d\u0430' (9 of 12)",
        9)(lambda: sum(1 for r in RACES.values()
-                      if any("choose two languages of the region" in a.get("text", "") for a in r["abilities"])))
+                      if any("\u0432\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0432\u0430 \u044f\u0437\u044b\u043a\u0430 \u0440\u0435\u0433\u0438\u043e\u043d\u0430" in a.get("text", "") for a in r["abilities"])))
 
 
 # ---------------------------------------------------------------- P3 acceptance rows

@@ -75,7 +75,8 @@
    "tags": [
     "bleeding"
    ],
-   "description": "Bleeding: the player sets the HP lost per tick himself. The tag bleeding turns on the reminders of the carriers that react to bleeding."
+   "description": "Кровотечение: сколько ХП теряется за такт, игрок задаёт сам. Метка bleeding включает напоминания тех способностей, которые отзываются на кровотечение.",
+   "description_en": "Bleeding: the player sets the HP lost per tick himself. The tag bleeding turns on the reminders of the carriers that react to bleeding."
   },
   {
    "id": "rage_example",

@@ -28,7 +28,8 @@ CARRY = ("effects", "triggers", "usage", "rerolls", "statuses", "pools", "natura
 # "+N to ...", a proficiency, a constant sense or immunity in the texts of the shipped entries (ru and en)
 PROMISE = re.compile("|".join((
     r"\+\d+ (?:to|\u043a) ", "\u0432\u043b\u0430\u0434\u0435\u0435\u0442", "proficien", "Darkvision", "Cannot be", "\\[?Gets the feats",
-    "\u0431\u043e\u043d\u0443\u0441\u043d\u043e\u0439")), re.I)
+    "\u0431\u043e\u043d\u0443\u0441\u043d\u043e\u0439",
+    "\u0422\u0451\u043c\u043d\u043e\u0435 \u0437\u0440\u0435\u043d\u0438\u0435", "\u041d\u0435\u043b\u044c\u0437\u044f (?:\u0443\u0441\u044b\u043f\u0438\u0442\u044c|\u043e\u0441\u043b\u0435\u043f\u0438\u0442\u044c|\u043e\u0447\u0430\u0440\u043e\u0432\u0430\u0442\u044c)")), re.I)
 KNOWN = {"any_stat", "red_sun_sight_azana", "red_sun_sight_mordon",
          "red_sun_sight_reflected", "dragon_sight", "meditation"}
 

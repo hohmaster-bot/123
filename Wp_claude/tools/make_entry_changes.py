@@ -41,7 +41,7 @@ def classes_changed(commit):
         for i, e in old.items():
             now = new.get(i, {})
             was = {k: e[k] for k in CLASS_KEYS if k in e
-                   and (now.get(k) != e[k] or k == "mana_table" and now.get("tables_by_ability"))}
+                   and (now.get(k) != e[k] or k == "mana_table" and now.get("tables_by_ability") and not e.get("tables_by_ability"))}
             if was:
                 out[i] = was
     return out
