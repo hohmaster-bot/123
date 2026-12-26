@@ -44,8 +44,11 @@ def races(session):
 
 
 def classes(session):
-    """((id, name, sample), ...): the samples at the end."""
-    found = [(e["id"], str(e.get("name") or e["id"]), bool(e.get("sample"))) for e in entries(session, "classes")]
+    """((id, name, sample), ...): the samples at the end. Package 92: those of the rule set, like the races (the classes of Godbound
+    stood in the list of Ranniag); the chosen one stays in the list."""
+    chosen = (session.draft.get("class") or {}).get("id") if getattr(session, "draft", None) else None
+    mine = {e["id"] for e in listed(session, "classes")} | {chosen}
+    found = [(e["id"], str(e.get("name") or e["id"]), bool(e.get("sample"))) for e in entries(session, "classes") if e["id"] in mine]
     return tuple(sorted(found, key=lambda x: (x[2], x[1])))
 
 
