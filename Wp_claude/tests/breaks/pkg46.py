@@ -7,11 +7,11 @@ PK = "wp/catalog/data/packs/core.json"
 
 ENTRIES = [
     # ------------------------------------------------------------ P1 Q342: an option counts once in its group
-    dict(id="p46-option-count", file=CV, old="            taken.add(f.option or f.fid)\n",
-         new="            taken.add(f.fid)\n", suites=M1,
+    dict(id="p46-option-count", file=CV, old='taken[f.option or f.fid]',
+         new='taken[f.fid]', suites=M1,
          rule="Q342: an option counts as taken when any of its abilities is taken (once)"),
-    dict(id="p46-option-feat", file="wp/model/races.py", old='option=str(a.get("option", "")), choice_kind',
-         new='option="", choice_kind', suites=M1, rule="Q342: a cut ability carries its option"),
+    dict(id="p46-option-feat", file="wp/model/races.py", old='option=str(a.get("option", "")), points',
+         new='option="", points', suites=M1, rule="Q342: a cut ability carries its option"),
     dict(id="p46-option-pack-warn", file="wp/commands/pack_cmds.py",
          old='if pack.get("pack_kind") in (CLASS_LEVEL, CLASS_OPTION) else {}',
          new='if pack.get("pack_kind") == CLASS_LEVEL else {}', suites=M1,

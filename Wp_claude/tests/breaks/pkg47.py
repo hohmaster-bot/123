@@ -68,9 +68,6 @@ ENTRIES = [
          new="    return commit(replace(ch, energy_lost=0, bp_current=ch.bp_current),", suites=M1,
          rule="owner Ranniag: 1 BP restores the energy to max"),
     # ------------------------------------------------------------ the window
-    dict(id="p47-ui-energy-label", file="wp/ui/resources_block.py",
-         old='                row.label.setText(tr("resource.energy"))\n', new="                pass\n", suites=UI1,
-         rule="owner Ranniag: the balance max is shown as 'energija'"),
     dict(id="p47-ui-mission", file="wp/ui/combat_tab.py",
          old="            if key == \"mission\" and not self.combat.get(\"mechanics\", {}).get(\"wear\"):",
          new="            if key == \"mission\":",

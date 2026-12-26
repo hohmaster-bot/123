@@ -32,7 +32,7 @@ ENTRIES = [
          rule="W: a bonus acts only when its 25 mana are in"),
     dict(id="p86-tower-slots", file="wp/commands/tower_cmds.py", old="    if not force and used + cost > most:",
          new="    if False:", suites=("ui/test_p86w.py",), rule="W: a bonus goes only into free slots of the tower"),
-    dict(id="p86-module-default", file="wp/app/module_view.py", old="        return module in COMMON or module == mid",
-         new="        return True", suites=("model/test_p86f.py",),
+    dict(id="p86-module-default", file="wp/app/module_view.py", old='return module == mid or module in COMMON and entry',
+         new='return True or module in COMMON and entry', suites=("model/test_p86f.py",),
          rule="F4: a thing of another rule set is not shown by default"),
 ]

@@ -81,7 +81,7 @@ ENTRIES = [
          old="name=nt.record_name(session, src)", new="name=src", suites=U, rule="P6: the hover names the record"),
     # P8 Q421
     dict(id="p59-dice-large", file="wp/ui/attack_list.py",
-         old='    if size == "large":', new="    if False:", suites=U,
+         old='    size = r.get("size") or "medium"\n    if r.get("size_from")', new='    size = "medium"\n    if r.get("size_from")', suites=U,
          rule="Q421: a large character sees the medium column and the hover says so"),
     # P7 GP72
     dict(id="p59-vc-window", file="Wp_claude/tools/make_view_contract.py",

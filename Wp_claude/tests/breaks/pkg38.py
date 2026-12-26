@@ -14,8 +14,8 @@ CONST = "wp/rules_data/constants.json"
 
 ENTRIES = [
     # ------------------------------------------------------------ P2 code
-    dict(id="p38-grant-link", file="wp/commands/race_cmds.py", old='                        held_by="feat:" + a["id"]))',
-         new='                        held_by=""))', suites=M, rule="decision 1: the free Toughness is held by the ability"),
+    dict(id="p38-grant-link", file="wp/catalog/feats_catalog.py", old='held_by="feat:" + holder', new='held_by=""',
+         suites=M, rule="decision 1: the free Toughness is held by the ability"),
     dict(id="p38-status-tag", file="wp/model/formula_vars.py",
          old="        return any(tag in tuple(s.tags) for s in ch.statuses if ef.is_effective(s))",
          new="        return any(tag in tuple(s.tags) for s in ch.statuses)", suites=M,

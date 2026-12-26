@@ -22,7 +22,7 @@ ENTRIES = [
     # p79b-default-group: package 80 gives the group at "take" and at saving too (p80-simple-group guards it)
     dict(id="p79b-use-button", file=TC, old="    return usage, (ClassActive(\"use\", name, \"\", spend),)",
          new="    return usage, ()", suites=PA, rule="A1: an own ability spends what its form says"),
-    dict(id="p79b-short", file=AC, old="        if have is None or have < n:", new="        if have is None:",
+    dict(id="p79b-short", file='wp/commands/press_cmds.py', old='        if have is None or have < n:', new='        if have is None:',
          suites=PA, rule="A1: not enough of the resource = refused"),
     # ------------------------------------------------------------ B: own styles and weapon groups
     dict(id="p79b-group-sync", file=BA, old="            state = gs.sync(before, state)", new="            pass", suites=PB,
@@ -62,8 +62,8 @@ ENTRIES = [
          suites=PE, rule="E1: the present crit range of the weapon"),
     dict(id="p79b-roll-zero", file=RT, old="    if not value:\n        return \"\"", new="    if value is None:\n        return \"\"",
          suites=PE, rule="E1: parts of 0 are left out"),
-    dict(id="p79b-roll-combat", file=RC, old="    if session.view(\"combat\")[\"in_combat\"] or not rows[0][\"available\"]:",
-         new="    if True:", suites=PE, rule="E4: out of combat copying counts nothing"),
+    dict(id="p79b-roll-combat", file=RC, old='    if combat or not rows[0]["available"]:',
+         new='    if True:', suites=PE, rule="E4: out of combat copying counts nothing"),
     dict(id="p79b-roll-button", file=RC, old="    if not win.session.setting(\"roll_button_copies\"):", new="    if False:",
          suites=PE, rule="E4: the setting switches the copy of the button off"),
     # ------------------------------------------------------------ F: the iteration of attacks

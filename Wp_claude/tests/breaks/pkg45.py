@@ -67,7 +67,7 @@ ENTRIES = [
          old="            return pool_current(ch, key[len(POOL):])\n", new="            return 0\n", suites=MB + ME,
          rule="classes.md: formulas read pool:<id> (the current of a pool)"),
     dict(id="p45-cls-prof-var", file="wp/model/formulas.py",
-         old='           "professionalism": int(getattr(ch, "professionalism", 0))}', new='           "professionalism": 0}',
+         old='"professionalism": int(getattr(ch, "professionalism", 0)),', new='"professionalism": 0,',
          suites=MB + MC, rule="classes.md: formulas read professionalism (the purchases count)"),
     dict(id="p45-cls-counter", file="wp/model/pool_view.py", old="    if counter(pool):\n        return current(ch, pool)\n",
          new="    if counter(pool):\n        return 0\n", suites=MB, rule="classes.md: a counter (max \"\") reads its current as max"),

@@ -22,8 +22,8 @@ ENTRIES = [
          rule="part A2: spending more than there is is refused"),
     dict(id="p68-restore-max", file=CMD, old="max(have, min(top, have + n))", new="have + n", suites=M,
          rule="part A2: a restore stops at the maximum"),
-    dict(id="p68-possible", file=ACT, old="    return n if b[1] is None else min(n, max(0, b[1] - b[0]) // plus)",
-         new="    return n", suites=M + U, rule="part A2: the window offers only what fits"),
+    dict(id="p68-possible", file=ACT, old='    return min(n, -(-room // plus) if plus',
+         new='    return n if True else min(n, -(-room // plus) if plus', suites=M + U, rule="part A2: the window offers only what fits"),
     dict(id="p68-both-ways", file=ACT, old='"both_ways": sides_known and a.both_ways,', new='"both_ways": False,', suites=U,
          rule="part D: the window shows both ways of the exchange"),
     # ------------------------------------------------------------ A2: carriers

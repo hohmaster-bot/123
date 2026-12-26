@@ -63,7 +63,7 @@ ENTRIES = [
          new="    formula = \"\"\n    if not formula:", suites=M,
          rule="Khaos bitvy: 1 + 1 per 5 of the failure (Q400)"),
     dict(id="p57-ask-formula-load", file="wp/model/races.py",
-         old='                             str(x.get("ask_formula", "")))', new="                             )",
+         old='ask_formula=str(x.get("ask_formula", "")), moves', new='moves',
          suites=M, rule="the class data ask_formula reaches the active"),
     dict(id="p57-cloud-data", file="wp/catalog/data/class_abilities/core.json",
          old='"ask": "vuln_bonus",', new='"ask": "",', suites=M,

@@ -29,7 +29,7 @@ ENTRIES = [
          new="    missing = int(it.qualification_n) > 0 and False", suites=M + U,
          rule="owner Part 2 / package 55 (Q385): a qualification level of this item not bought warns"),
     dict(id="p52-qual-no-price", file="wp/commands/catalog_training_cmds.py",
-         old='    if str(e.get("price", "")).strip() == "":', new="    if False:",
+         old='    if not priced and not is_gift():', new='    if False:',
          suites=("model/test_pkg55a.py",), rule="a catalog training without a price (not a purchase) is not bought for 0"),
     dict(id="p52-tower-tag", file="wp/model/gear_view.py", old='TOWER_TAG = "tower"', new='TOWER_TAG = "towers"',
          suites=M + U, rule="Q339: the tower slots used = the base slots of the tower items"),

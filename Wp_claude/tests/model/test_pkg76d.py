@@ -115,6 +115,12 @@ def _():
     return dispatch(ch, "use_attack", rid=r["id"]).state.log[-1].names.get("rid") == r["name"] == TAIL["natural_attacks"][0]["name"]
 
 
+@S.case("journal-source", "an attack without a name of its own: the journal says the name of its source", "Wolf")
+def _():
+    ch = replace(ck.hero(), statuses=(Status("Wolf", sid="w", natural_attacks=(NaturalAttack("a", dice="1d6"),)),))
+    return dispatch(ch, "use_attack", rid=natural(ch)[0]["id"]).state.log[-1].names.get("rid")
+
+
 @S.case("removed", "the ability gone, the attack gone", 0)
 def _():
     return len(natural(dispatch(rahim(), "remove_feat", fid="dragon_tail").state))

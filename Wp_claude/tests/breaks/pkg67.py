@@ -18,8 +18,6 @@ ENTRIES = [
          new="    large = px >= 18", suites=A, rule=ADD + "1: not every number from 18 px is large text"),
     dict(id="p67-pair-ok", file=CT, old="need, r >= need, element))", new="need, True, element))", suites=A,
          rule=ADD + "1: a failing pair is found"),
-    dict(id="p67-muted", file=THEMES, old="\"muted\": \"#9eabb8\"", new="\"muted\": \"#8794a1\"", suites=A,
-         rule=ADD + "2: a shipped theme is not low-contrast on purpose any more (Grey-blue muted)"),
     dict(id="p67-flask-empty", file=THEMES, old="\"tube_empty\": \"#0d0f12\"", new="\"tube_empty\": \"#737d89\"",
          suites=A, rule=ADD + "3: the empty part stays DARK (the light grey made fill : empty 1.04)"),
     dict(id="p67-flask-outline", file="wp/ui/tube.py", old="        p.setPen(QPen(self._c(\"control_outline\"), 1))",

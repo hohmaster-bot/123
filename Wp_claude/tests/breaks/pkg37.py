@@ -52,7 +52,7 @@ ENTRIES = [
     dict(id="p37-nested", file="wp/ui/tab_logic.py", old="            children.setdefault(holder, []).append(r)",
          new="            top.append(r)", suites=UI, rule="decision 5: a dependent is listed under its holder"),
     dict(id="p37-show-locked", file="wp/ui/tab_training.py",
-         old="               if (ok or show or units)", new="               if (True)", suites=UI,
+         old='not (ok or show or units) or', new='False or', suites=UI,
          rule="decision 2: locked trainings are hidden until 'show locked'"),
     # ---------------------------------------------------------------- P2: the 12 races done properly
     dict(id="p37-race-usage", file="wp/model/races.py", old='held_by=a.get("held_by", ""), usage=_usage(a),\n',
@@ -64,7 +64,7 @@ ENTRIES = [
          new='                                  for o in ())', suites=R, rule="P2.2: Heavy swing gives 2 temporary HP"),
     dict(id="p37-stacks", file="wp/core/effects.py", old="            ctx = _Stacks(context, max(1, s.stacks))",
          new="            ctx = _Stacks(context, 1)", suites=R, rule="P2.2: Hunt is cumulative (stacks)"),
-    dict(id="p37-add-stack", file="wp/commands/trigger_cmds.py", old="replace(s, stacks=max(1, s.stacks) + 1)",
+    dict(id="p37-add-stack", file="wp/commands/press_cmds.py", old="replace(s, stacks=max(1, s.stacks) + 1)",
          new="replace(s, stacks=max(1, s.stacks))", suites=R, rule="P2.2: every Hunt use adds a stack"),
     dict(id="p37-uses-stacks", file="wp/commands/trigger_cmds.py", old="        if st is not None and st.active and ef.uses_stacks(st):",
          new="        if st is not None and st.active:", suites=R, rule="P2.2: only a cumulative status stacks"),

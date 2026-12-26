@@ -10,8 +10,8 @@ R = ("model/test_p87b_row.py",)
 B = ("model/test_p87b_brings.py",)
 
 ENTRIES = [
-    dict(id="p87b-light-second-only", file="wp/model/twf.py", old="for x in (main_item, _item(ch, off_rec.item)) if is_light(x)]",
-         new="for x in (_item(ch, off_rec.item),) if is_light(x)]", suites=T, rule="13: one light weapon of the two is enough"),
+    dict(id="p87b-light-second-only", file="wp/model/twf.py", old='for x in (main_item, _item(ch, off_rec.item, off_rec.group)) if',
+         new='for x in (_item(ch, off_rec.item, off_rec.group),) if', suites=T, rule="13: one light weapon of the two is enough"),
     dict(id="p87b-staff-half", file="wp/model/twf.py", old="                               grip=av.ONE, stat=main_rec.stat)",
          new="                               grip=av.OFF, stat=main_rec.stat)", suites=T,
          rule="13: both ends of a double weapon do the full Str"),

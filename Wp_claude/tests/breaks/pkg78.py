@@ -11,8 +11,8 @@ ENTRIES = [
     # ------------------------------------------------------------ B: mastery
     dict(id="p78-penalty", file=CO, old="return QUALIFIED if int(weapon_level) >= int(required_level) else NOT_QUALIFIED_PENALTY",
          new="return QUALIFIED", suites=B, rule="B: below the required level = -4"),
-    dict(id="p78-auto-way", file=MD, old='    best = max(out, key=lambda w: level(ch, w))\n',
-         new='    best = out[0]\n', suites=B, rule="B: the way with the highest level is used"),
+    dict(id="p78-auto-way", file=MD, old='max(out, key=lambda w: (not unskilled(ch, w, it), level(ch, w)))',
+         new='out[0]', suites=B, rule="B: the way with the highest level is used"),
     dict(id="p78-named-way", file=MD, old="        out += (named_id(it.iid),)\n", new="        pass\n", suites=B,
          rule="B: a named weapon is one more way"),
     dict(id="p78-picks-editor", file=MC, old="return n is not None and any(str(p.slot) == str(params.get(\"slot\", 0)) for p in n.picks)",

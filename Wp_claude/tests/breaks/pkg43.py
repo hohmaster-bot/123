@@ -34,9 +34,9 @@ ENTRIES = [
     dict(id="p43-qual-top", file="wp/commands/training_cmds.py", old="    if goal > top:\n", new="    if False:\n",
          suites=M4, rule="no qualification above the item's top level"),
     dict(id="p43-qual-hover", file="wp/ui/tab_gear.py",
-         old='s.character, view.brand) + [(t, "" if on else theme["muted"]) for t, on in q]',
-         new='s.character, view.brand)',
+         old='does.statuses(s)) + [(t, "" if on else theme["muted"]) for t, on in q]',
+         new='does.statuses(s))',
          suites=UI4, rule="decision 3: the qualification abilities are shown on the item"),
-    dict(id="p43-qual-next", file="wp/ui/tab_training.py", old="iid=iid, to_level=level + 1)",
-         new="iid=iid, to_level=0)", suites=UI4, rule="decision 3: the Training tab buys the next level (50)"),
+    dict(id="p43-qual-next", file="wp/ui/tab_training.py", old='        iid, _name, _top, level = row\n        return self.run("buy_item_qualification", iid=iid, to_level=level + 1)',
+         new='        iid, _name, _top, level = row\n        return self.run("buy_item_qualification", iid=iid, to_level=0)', suites=UI4, rule="decision 3: the Training tab buys the next level (50)"),
 ]

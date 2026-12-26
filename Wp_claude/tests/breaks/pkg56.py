@@ -45,8 +45,8 @@ ENTRIES = [
          old="    base = dict(_shipped(row.status) or {})", new="    base = {}", suites=M,
          rule="the buff of a spell gives the effects of its catalog status (Haste AC +1)"),
     dict(id="p56-spell-block-copied", file="wp/commands/catalog_take_cmds.py",
-         old="               status_block=status_block(entry), use_cost=spend, usage=usage,\n",
-         new="               use_cost=spend, usage=usage,\n", suites=M + U,
+         old='status_block=status_block(entry), use_cost',
+         new='use_cost', suites=M + U,
          rule="owner: the status block lives in the spell's OWN card (copied from the catalog)"),
     dict(id="p56-consumable-aftermath", file="wp/commands/item_cmds.py",
          old="            started = replace(started, aftermath=it.aftermath, aftermath_ask=it.aftermath_ask,\n"

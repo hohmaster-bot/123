@@ -27,7 +27,7 @@ ENTRIES = [
          old="    cost = replace(cost, overload=max(0, cost.overload + stg.value(ch, \"spell_overload\")))   # package 17\n",
          new="", suites=T, rule="pkg 17: effect spell_overload"),
     dict(id="p17-mana-level", file="wp/model/spell_view.py",
-         old="    return int(ch.level) + stg.value(ch, \"mana_level\")", new="    return int(ch.level)",
+         old='klass.caster_level(ch) + stg.value(ch, "mana_level")', new='klass.caster_level(ch)',
          suites=T, rule="pkg 17: effect mana_level"),
     dict(id="p17-level-up-default", file="wp/commands/progression_cmds.py",
          old="        hp_roll, warnings = HIT_DIE_DEFAULT, (HIT_DIE_DEFAULT_USED,)", new="        hp_roll, warnings = HIT_DIE_DEFAULT, ()",

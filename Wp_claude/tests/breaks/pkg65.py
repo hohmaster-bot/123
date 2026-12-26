@@ -37,7 +37,7 @@ ENTRIES = [
          rule=DS + "7: from 1920 the right column stretches twice as much as the centre"),
     dict(id="p65-left-width", file=SPEC, old='"columns": 3, "left": 260', new='"columns": 3, "left": 240', suites=L,
          rule=DS + "7: the resource column is 240 / 260 / 280 px"),
-    dict(id="p65-stats-narrow", file=SPEC, old='"left": 240, "stats": ["numbers"]', new='"left": 240, "stats": ["six"]',
+    dict(id="p65-stats-narrow", file=SPEC, old='"to": 1365, "columns": 3, "left": 240, "stats": ["numbers"]', new='"to": 1365, "columns": 3, "left": 240, "stats": ["six"]',
          suites=L, rule=DS + "7: at 1024-1365 the abilities of the header are numbers only"),
     dict(id="p65-stats-five-one", file="Wp_claude/tools/ds_inner.py",
          old="        row, col = (0, i) if six else divmod(i, 3)",

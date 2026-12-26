@@ -201,6 +201,17 @@ def _():
     return free, one, two, left < 1000, level(s)
 
 
+@S.case("draft: the order", "a gift given after a purchase lies under it all the same: the score and the price are those of the other order", True)
+def _():
+    out = []
+    for ways in ((True,) * 4 + (False,), (False,) + (True,) * 4):
+        s = draft()
+        for given in ways:
+            (gift if given else buy)(s, "buy_ability", name="str")
+        out.append((s.character.ability("str").current, s.character.training))
+    return out[0] == out[1] == (15, 1000 - 2 * 150)
+
+
 @S.case("draft: other race and class", "the gifts of the training stay, what is of no use to the new class too", (True, True, 2))
 def _():
     s = draft("ragmal", "otstupnik")

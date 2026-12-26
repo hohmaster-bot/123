@@ -33,7 +33,7 @@ ENTRIES = [
          rule="package 66 A5, RULES/combat.md: as many squares as the maximum"),
     dict(id="p66-squares-wrap", file=NEED, old="                x, y = 0, y + s[\"main\"] + s[\"inner\"]",
          new="                pass", suites=A, rule="package 66 A5: the squares wrap into the next row, they are not cut"),
-    dict(id="p66-switch", file=SPEC, old='{"switch": ["ac", "params"]}', new='{"col": ["ac", "params"]}', suites=A,
+    dict(id="p66-switch", file=SPEC, old='"stretch": 0, "col": [{"switch": ["ac", "params"]}', new='"stretch": 0, "col": [{"col": ["ac", "params"]}', suites=A,
          rule="package 66 A6 (Q466): at 1024-1365 AC or the Parameters, never both"),
     dict(id="p66-status-height", file=SPEC, old='"order": 5, "min_w": 280, "pref_w": 640, "stretch": 1, "grow": 0}',
          new='"order": 5, "min_w": 280, "pref_w": 640, "stretch": 1, "grow": 2}', suites=A,

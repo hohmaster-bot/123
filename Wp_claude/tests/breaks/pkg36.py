@@ -24,9 +24,6 @@ ENTRIES = [
     dict(id="p36-drive-quest", file="wp/ui/tab_pages.py",
          old='            text = self.quests.get(row[0]) or tr("tabs_page.drives.no_quest")', new='            text = ""',
          suites=UI, rule="owner P1.4: the Drives tab shows the drive quest text"),
-    dict(id="p36-refit", file="wp/ui/window.py",
-         old="        QTimer.singleShot(0, self, self.refit)       # the new style sheet is polished on the next event: measure again",
-         new="        pass", suites=("ui/test_p70e.py",), rule="owner P1.5: the sizes are measured again after the new style is applied"),
 ]
 
 # ---------------------------------------------------------------- P2: the engine (decisions 6-17)

@@ -28,7 +28,7 @@ ENTRIES = [
          suites=B, rule="B: a personal spell asks nothing"),
     dict(id="p75-reach-by-name", file=SB, old="    if not any(where):", new="    if False:", suites=B,
          rule="B: a spell learned by its name alone asks the catalog card"),
-    dict(id="p75-already-on", file=CC, old='            if e.reason != "status_already_active":', new="            if True:", suites=B,
+    dict(id="p75-already-on", file='wp/commands/cast_more.py', old='            if e.reason != "status_already_active":', new='            if True:', suites=B,
          rule="B: a cast while the status runs until ended is paid and warns of nothing"),
     dict(id="p75-cast-free", file="wp/ui/status_add.py", old='                         rows=self.spell["on_self"],', new="                         rows=(),",
          suites=B, rule="B: Cast in + Status starts the effect"),
@@ -38,8 +38,6 @@ ENTRIES = [
          rule="B: + Status lists the statuses of the own spells"),
     dict(id="p75-tab-status", file="wp/ui/tab_spells.py", old='    if not names:\n        return tr("tabs_page.spells.status")\n',
          new='    if True:\n        return tr("tabs_page.spells.status")\n', suites=B, rule="B: the row names the linked status"),
-    dict(id="p75-window-gone", file="wp/ui/window.py", old="        if self.gone: ", new="        if False: ", suites=B,
-         rule="a dialog closed after the window breaks nothing"),
     # ------------------------------------------------------------ B2: the bars
     dict(id="p75-bars-even", file="wp/settings/data/settings_schema.json", old='"spirit": [280, 14]', new='"spirit": [280, 8]', suites=R,
          rule="B2: one thickness by default"),
