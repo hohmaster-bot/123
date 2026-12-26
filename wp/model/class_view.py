@@ -79,6 +79,8 @@ def warnings(ch):
             out.append(("group_left", g, taken, cap))
     out += [("option_over", fid, n, top) for fid, (n, top) in sorted(times(ch).items()) if n > top]
     have = {f.fid for f in ch.feats} | {base_id(f) for f in ch.feats}
+    from wp.model import classes as klass
+    out += klass.low_stat(ch)                          # package 93: the stat the spells of the table need
     for f in class_feats(ch):
         if f.min_level and f.min_level > ch.level:
             out.append(("below_level", f.fid, f.min_level, ch.level))

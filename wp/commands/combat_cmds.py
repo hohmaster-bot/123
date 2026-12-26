@@ -207,6 +207,8 @@ def cast_spell(ch, circle=1, cast_actions=mg.STANDARD_ACTION, mana_cost=None, fr
     if names:
         info["on_self"] = ", ".join(names)
         summary += ", on self: %s" % info["on_self"]
+    from wp.model import classes as klass
+    warnings = tuple(warnings) + klass.low_stat(ch, circle)        # package 93
     if warnings:
         info["warnings"] = warnings
     new, info = pay_press(new, cast_more.let_out_actions(new) if stored else press.of(sp, cast_actions) if actions is None else int(actions), info)   # package 83 B

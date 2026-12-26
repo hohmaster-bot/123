@@ -20,16 +20,26 @@ def mana_pool(ch):
 
 
 def slot_pool(ch, circle):
-    from wp.model import rule_set              # Godbound: no slots shown or paid (stored ones kept, pkg 47)
-    p = None if rule_set.slots_forbidden(ch) else ch.slots.get(circle)
-    if p is None:
+    """The typed pool of the circle wins; else the table of a class ability (package 93: the max is derived, only
+    what is spent is stored). Godbound: no slots shown or paid (stored ones kept, pkg 47)."""
+    from wp.model import classes as klass, rule_set
+    if rule_set.slots_forbidden(ch):
         return None
-    return Pool(p.current, max(0, p.max + stg.value(ch, stg.SLOTS + str(circle))))
+    p, more = ch.slots.get(circle), stg.value(ch, stg.SLOTS + str(circle))
+    if p is not None:
+        return Pool(p.current, max(0, p.max + more))
+    top = klass.table_slots(ch).get(circle)
+    if top is None:
+        return None
+    top = max(0, top + more)
+    return Pool(max(0, top - ch.slots_spent.get(circle, 0)), top)
 
 
 def slot_pools(ch):
-    from wp.model import rule_set
-    return {} if rule_set.slots_forbidden(ch) else {c: slot_pool(ch, c) for c in ch.slots}
+    from wp.model import classes as klass, rule_set
+    if rule_set.slots_forbidden(ch):
+        return {}
+    return {c: slot_pool(ch, c) for c in sorted(set(ch.slots) | set(klass.table_slots(ch)))}
 
 
 def reactions(ch):

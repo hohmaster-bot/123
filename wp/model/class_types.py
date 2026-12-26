@@ -65,6 +65,23 @@ class ClassInfo:
 
 
 @dataclass(frozen=True)
+class AbilityMagic:
+    """Package 93: the level tables a class ability carries (RULES/classes.md "The class that casts by an ability").
+    slots: a row per level (index 0 = level 1), a number per circle from 1; -1 = no slot of that circle, 0 = only
+    the bonus slots of a high `stat`. mana: the class mana per level. With both, the rule set picks which counts."""
+    slots: Tuple[Tuple[int, ...], ...] = ()
+    mana: Tuple[int, ...] = ()
+    stat: str = "wis"
+
+
+def magic_from(entry):
+    """The tables of a catalog ability ("slot_table", "mana_table", "slot_stat"), None without any."""
+    slots = tuple(tuple(int(x) for x in row) for row in entry.get("slot_table", ()))
+    mana = tuple(int(x) for x in entry.get("mana_table", ()))
+    return AbilityMagic(slots, mana, str(entry.get("slot_stat", "wis"))) if slots or mana else None
+
+
+@dataclass(frozen=True)
 class ClassNumber:
     nid: str
     name: str = ""

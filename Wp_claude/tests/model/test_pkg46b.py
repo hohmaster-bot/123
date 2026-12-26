@@ -103,8 +103,8 @@ def _modules():
 
 # owner P4: the module list Classic, Godbound, Ranniag (data); the race entries filled from their files (27, 109);
 # All + Ranniag 119; the 6 classes have no module: All modules 6, Godbound 0 (an entry without a module is not found)
-S.case("modules", "module list; race abilities Godbound 27, Ranniag 109; All + Ranniag 227 (package 85: + 103); classes 6 + the Mekhanik of Godbound (package 89B) = 7, 1",
-       (("classic", "psionics", "godbound", "ranniag"), 27, 109, 227, 9, 3, 0))(_modules)
+S.case("modules", "module list; race abilities Godbound 27, Ranniag 109; All + Ranniag 227 (package 85: + 103); no class carries a module (package 93)",
+       (("classic", "psionics", "godbound", "ranniag"), 27, 109, 227, 9, 0, 0))(_modules)
 
 
 def _packs():
@@ -114,8 +114,8 @@ def _packs():
 
 # owner P4: packs have the module field: the 12 race packs carry theirs (9 Ranniag, 3 Godbound); the 42 class packs
 # have none (hidden by a module choice); all 54 (package 49: 12 professionalism packs, the old option pack gone)
-S.case("packs-module", "the Ready packs tab: module filter; 54 packs + 7 of the Mekhanik (package 89B); Ranniag 9, Godbound 3 + 7, Classic 0",
-       ({"module": ("classic", "psionics", "godbound", "ranniag")}, 74, 9, 23, 0))(_packs)
+S.case("packs-module", "the Ready packs tab: module filter; 54 packs + 7 of the Mekhanik (package 89B); Ranniag 9, Godbound 3 (package 93: the 20 packs of the three classes carry no module), Classic 0",
+       ({"module": ("classic", "psionics", "godbound", "ranniag")}, 74, 9, 3, 0))(_packs)
 
 
 def _user():

@@ -110,7 +110,7 @@ def from_rest(ch, s):
     statuses = tuple(replace(st, charges=back[st.sid]) if st.charges is not None and st.sid in back else st
                      for st in ch.statuses)
     return replace(ch, hp_current=s.hp.current, bp_current=s.bp.current,
-                   pain=s.pain, spirit_current=s.spirit.current, mana=_cur(ch.mana, s.mana), slots=_slots_back(ch, s.slots),
+                   pain=s.pain, spirit_current=s.spirit.current, mana=_cur(ch.mana, s.mana), **_slots_back(ch, s.slots),
                    resources=dict(s.resources), charges=own, abilities=abilities, statuses=statuses)
 
 
@@ -121,10 +121,19 @@ def _cur(stored, pool):
 
 
 def _slots_back(ch, slots):
-    """Package 47: a stored circle the state does not hold (slots hidden by the rule set, Godbound) is kept as it is."""
-    out = dict(ch.slots)
-    out.update({c: _cur(ch.slots[c], p) if c in ch.slots else p for c, p in slots.items()})
-    return out
+    """-> the two stored slot fields. A typed circle keeps its pool; a circle of a class table (package 93) keeps
+    only what is spent. Package 47: a circle the state does not hold (hidden by the rule set) is kept as it is."""
+    out, spent, had = dict(ch.slots), dict(ch.slots_spent), dv.slot_pools(ch)
+    for c, p in slots.items():
+        if c in ch.slots:
+            out[c] = _cur(ch.slots[c], p)
+        elif c in had and p.current == had[c].current:
+            continue                               # untouched: what is spent stays as stored
+        elif p.max != p.current:
+            spent[c] = p.max - p.current
+        else:
+            spent.pop(c, None)
+    return {"slots": out, "slots_spent": spent}
 
 
 def to_caster(ch):
@@ -134,7 +143,7 @@ def to_caster(ch):
 
 def from_caster(ch, c):
     pain = pn.add(ch.pain, c.pain, "spell: balance short") if c.pain else ch.pain
-    return replace(ch, mana=_cur(ch.mana, c.mana), balance_current=c.balance.current, slots=_slots_back(ch, c.slots),
+    return replace(ch, mana=_cur(ch.mana, c.mana), balance_current=c.balance.current, **_slots_back(ch, c.slots),
                    overload=c.overload, trauma=c.trauma, pain=pain)
 
 

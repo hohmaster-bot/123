@@ -18,6 +18,35 @@ def _entries(text):
     return {e["id"]: e for e in json.loads(text)["entries"]}
 
 
+def _rules(entry):
+    """An entry without its module mark: the mark is not copied to a sheet (package 93)."""
+    return {k: v for k, v in entry.items() if k != "module"}
+
+
+CLASS_KEYS = ("caster", "mana_table")          # what a class record on a sheet may learn (entry_fill._classes)
+
+
+def classes_changed(commit):
+    """{class id: {key: the value it had}} of the shipped classes."""
+    out, base = {}, "wp/catalog/data"
+    for name in sorted(os.listdir(os.path.join(ROOT, base))):
+        if not name.startswith("classes"):
+            continue
+        got = subprocess.run(["git", "show", "%s:%s/%s" % (commit, base, name)], cwd=ROOT, capture_output=True)
+        if got.returncode:
+            continue
+        old = _entries(got.stdout.decode("utf-8"))
+        with io.open(os.path.join(ROOT, base, name), encoding="utf-8") as f:
+            new = _entries(f.read())
+        for i, e in old.items():
+            now = new.get(i, {})
+            was = {k: e[k] for k in CLASS_KEYS if k in e
+                   and (now.get(k) != e[k] or k == "mana_table" and now.get("tables_by_ability"))}
+            if was:
+                out[i] = was
+    return out
+
+
 def changed(commit):
     out = {}
     for folder in FOLDERS:
@@ -29,7 +58,7 @@ def changed(commit):
             old = _entries(got.stdout.decode("utf-8"))
             with io.open(os.path.join(ROOT, base, name), encoding="utf-8") as f:
                 new = _entries(f.read())
-            out.update({i: e for i, e in old.items() if i in new and new[i] != e})
+            out.update({i: e for i, e in old.items() if i in new and _rules(new[i]) != _rules(e)})
     return out
 
 
@@ -37,6 +66,16 @@ def main(commit, version, check=False):
     with io.open(PATH, encoding="utf-8", newline="") as f:
         text = f.read()
     nl = "\r\n" if "\r\n" in text else "\n"
+    classes = classes_changed(commit)
+    block = '  "%s": %s' % (version, json.dumps(classes, ensure_ascii=False))
+    if classes and not check and '"classes": {' not in text:
+        end = text.rindex("}")
+        text = text[:end].rstrip() + "," + nl + ' "classes": {' + nl + block + nl + " }" + nl + text[end:]
+    elif classes and block not in text:
+        if check:
+            print("classes NOT written")
+            return 1
+        sys.exit("the block of classes has another content: edit the tool")
     rows = changed(commit)
     line = '  "%s": %s,' % (version, json.dumps(rows, ensure_ascii=False))
     head = ' "changes": {' + nl

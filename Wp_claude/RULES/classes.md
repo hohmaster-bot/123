@@ -337,5 +337,14 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
 - The favoured enemy: +2, at level 5 a second one and +2 for the first: damage, attack, saves, CMD, AC and the skills of the text while it
   is on; of several only the largest; off with the combat. The same as extra damage of one attack.
 - The style (levels 2 and 5): a feat without its conditions / four steps of weapons as he likes [OWNER] / words.
-- Spells from level 4: caster level = level - 3; mana 1, 2, 3, 5, 7 ... from level 4 (the table of the Проклятый [OWNER 14:56]).
+- Spells from level 4: caster level = level - 3 (an exception; other casters with mana = level [OWNER, package 93 Q656]).
+- The class that casts by an ability [OWNER, package 93]: `reind_spells` (level 4) is the source. With it: in Годбаунд the mana of the class
+  table (1, 2, 3, 5, 7 ... = the table of the Проклятый [OWNER 14:56]), in Классик and Ранниаг the slots of the table "1 круг ... 4 круг" of
+  the class text ("-" none, "0" only the bonus). Without it neither. Bonus slots: circle c gets (mod - c) div 4 + 1 if the Wisdom
+  modifier >= c (Pathfinder). A spell of circle c needs Wisdom 10 + c: a warning. A number typed by hand wins. Data: the ability carries
+  `slot_table`, `slot_stat`, `mana_table`; the class entry has `tables_by_ability`. Tests model/test_p93_slots.
 - The bound animal: summons.md "A bound animal". Tests: model/test_p88r, test_p88c, test_p88n, ui/test_p88w.
+
+## All classes are common [OWNER, package 93]
+No class, class ability or pack of a class carries a rule set: every class is offered in all three. Only things and templates belong to
+Годбаунд; weapon groups, shops, armor and races keep their module.

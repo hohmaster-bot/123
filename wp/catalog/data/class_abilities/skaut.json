@@ -200,8 +200,7 @@
      "needs_cond": "in_combat",
      "hover": []
     }
-   ],
-   "module": "godbound"
+   ]
   },
   {
    "id": "skaut_pressing",
@@ -224,8 +223,7 @@
      },
      "text": "Куб растёт от движений этого раунда до атаки: 1d4, 1d6, 1d8, 1d12. Число кубов = половина темпа."
     }
-   ],
-   "module": "godbound"
+   ]
   },
   {
    "id": "skaut_blood",
@@ -259,8 +257,7 @@
       }
      ]
     }
-   ],
-   "module": "godbound"
+   ]
   },
   {
    "id": "skaut_inst_traps",
@@ -271,8 +268,7 @@
    "pick": "(level + 2) / 4",
    "min_level": 2,
    "text": "Поиск ловушек: Скаут получает способность “поиск ловушек”, аналогичную способности фактотума.",
-   "text_only": "описание",
-   "module": "godbound"
+   "text_only": "описание"
   },
   {
    "id": "skaut_inst_reflexes",
@@ -297,8 +293,7 @@
       "9"
      ]
     }
-   ],
-   "module": "godbound"
+   ]
   },
   {
    "id": "skaut_inst_evasion",
@@ -309,8 +304,7 @@
    "pick": "(level + 2) / 4",
    "min_level": 2,
    "text": "Избегание: Скаут способна избегать магических и необычных атак с нечеловеческой ловкостью и реакцией. Если он успешно пробрасывает спасбросок Рефлекса против атаки, которая имеет сниженный урон при успехе такого броска, вместо этого она не получает урона вообще. Избегание может быть использовано только тогда, когда на скауте легкая броня или нет брони вообще. Беспомощный скаут не способен воспользоваться этой способностью.",
-   "text_only": "описание",
-   "module": "godbound"
+   "text_only": "описание"
   },
   {
    "id": "skaut_inst_sprint",
@@ -341,8 +335,7 @@
      "add_status": "skaut_sprint",
      "hover": []
     }
-   ],
-   "module": "godbound"
+   ]
   },
   {
    "id": "skaut_inst_raid",
@@ -358,8 +351,7 @@
      "target": "initiative",
      "value": 4
     }
-   ],
-   "module": "godbound"
+   ]
   },
   {
    "id": "skaut_inst_hunt",
@@ -380,8 +372,7 @@
      "needs_cond": "in_combat",
      "hover": []
     }
-   ],
-   "module": "godbound"
+   ]
   },
   {
    "id": "skaut_inst_tireless",
@@ -401,8 +392,7 @@
      "value": "all",
      "condition": "wears_le:medium"
     }
-   ],
-   "module": "godbound"
+   ]
   },
   {
    "id": "skaut_haste",
@@ -438,8 +428,7 @@
      "needs_cond": "in_combat",
      "hover": []
     }
-   ],
-   "module": "godbound"
+   ]
   }
  ]
 }

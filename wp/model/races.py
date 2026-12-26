@@ -23,7 +23,7 @@ from wp.core.effects import OneShot, Status
 from wp.core.triggers import Trigger
 from wp.model import race_languages as rl
 from wp.model.character import Feat, ResourcePool, Usage
-from wp.model.class_types import ClassNumber
+from wp.model.class_types import ClassNumber, magic_from
 from wp.model.maneuver_records import Maneuver
 from wp.model.notebook import Quirk
 
@@ -117,7 +117,7 @@ def ability_feat(rid, a, source=None):
                 choice_kind=str(a.get("choice", "")), choice_own=bool(a.get("choice_own", False)), names_choice=str(a.get("names_choice", "")),
                 choice_tier=str(a.get("choice_tier", "")), actives=_actives(a),
                 natural_attacks=na.from_data(a.get("natural_attacks")),
-                after=_after(a.get("after")), at_start=bool(a.get("at_start", False)), creatures=_creatures(a), on_still=tuple(sorted((str(k), str(v)) for k, v in a.get("on_still", {}).items())),
+                after=_after(a.get("after")), magic=magic_from(a), at_start=bool(a.get("at_start", False)), creatures=_creatures(a), on_still=tuple(sorted((str(k), str(v)) for k, v in a.get("on_still", {}).items())),
                 bond=tuple(sorted((str(k), str(v)) for k, v in a.get("bond", {}).items())),
                 grants=tuple(sorted((str(k), str(v)) for k, v in a.get("grants", {}).items())),
                 each_cycle=tuple(str(x) for x in a.get("each_cycle", ())), rest_note=str(a.get("rest_note", "")), does=str(a.get("does", "")), choice_options=tuple(str(x) for x in a.get("choice_options", ())))

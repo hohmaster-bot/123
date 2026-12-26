@@ -89,6 +89,48 @@ def _row(table, level):
     return int(table[min(max(1, int(level)), len(table)) - 1])
 
 
+def _magic(ch, name):
+    """Package 93: the tables of the first ability on the sheet that carries the table `name` ("slots" / "mana")."""
+    return next((f.magic for f in ch.feats if f.magic is not None and getattr(f.magic, name)), None)
+
+
+def own_mana_table(ch):
+    """The mana table of the class itself, else the one an ability on the sheet carries; an ability that carries
+    slots too gives its mana only where the rule set casts slots with mana (Godbound)."""
+    ci = info(ch)
+    if ci is None or ci.mana_table:
+        return () if ci is None else tuple(ci.mana_table)
+    from wp.model import rule_set
+    m = _magic(ch, "mana")
+    if m is None or (m.slots and rule_set.value(ch, "slot_casting") != "mana"):
+        return ()
+    return tuple(m.mana)
+
+
+def table_slots(ch):
+    """{circle: slots a day} of the ability table at the level, with the bonus for a high stat; {} without one."""
+    m = _magic(ch, "slots")
+    if m is None:
+        return {}
+    from wp.model import derived_view as dv
+    row = m.slots[min(max(1, int(ch.level)), len(m.slots)) - 1]
+    mod, step = dv.ability_mod(ch, m.stat), int(rd.const("class.bonus_slot_step", ch))
+    return {c: n + ((mod - c) // step + 1 if mod >= c else 0) for c, n in enumerate(row, 1) if n >= 0}
+
+
+def low_stat(ch, circle=None):
+    """(("spell_stat_low.<stat>", needed),) when the stat is below what a spell of the circle needs (circle None:
+    the first circle of the table the stat is too low for), else (). A warning, never a block."""
+    m = _magic(ch, "slots")
+    if m is None:
+        return ()
+    from wp.model import derived_view as dv
+    circles = sorted(table_slots(ch)) if circle is None else [int(circle)] if int(circle) > 0 else []
+    have, base = dv.ability_current(ch, m.stat), int(rd.const("class.spell_stat_base", ch))
+    need = next((base + c for c in circles if have < base + c), None)
+    return () if need is None else (("spell_stat_low." + m.stat, need),)
+
+
 def _mana_table(ci, mode):
     """Package 55 (owner, Q393 changed): the mana table of the class itself, or of the MANA progression the player
     chose; never the table of the circle progression (the circle progression stays separate from the mana)."""
@@ -104,13 +146,13 @@ def mana_mode(ch):
         return MANUAL
     if ci.mana_mode in MANA_MODES:
         return ci.mana_mode
-    if ci.mana_table:
+    if own_mana_table(ch):
         return TABLE
     return MANUAL if int(ci.mana) > 0 else NONE
 
 
 def mana(ch):
-    """The class mana (package 51, Q380; package 54: by the class level table or typed "vruchnuyu"; package 55: by
+    """The class mana (package 93: a class may wait for an ability that carries its table; package 51, Q380; package 54: by the class level table or typed "vruchnuyu"; package 55: by
     a chosen mana progression, or none), 0 without a class. A table mode without a table gives 0."""
     ci = info(ch)
     if ci is None:
@@ -119,7 +161,7 @@ def mana(ch):
     if mode == NONE:
         return 0
     if mode in (TABLE, PROGRESSION):
-        v = _row(_mana_table(ci, mode), ch.level)
+        v = _row(_mana_table(ci, mode) if mode == PROGRESSION else own_mana_table(ch), ch.level)
         return 0 if v is None else v
     return int(ci.mana)
 

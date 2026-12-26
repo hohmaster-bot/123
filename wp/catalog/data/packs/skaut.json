@@ -24,8 +24,7 @@
     "classes:skaut",
     "class_abilities:skaut_pace",
     "class_abilities:skaut_pressing"
-   ],
-   "module": "godbound"
+   ]
   },
   {
    "id": "skaut_2",
@@ -34,8 +33,7 @@
    "pack_kind": "class_level",
    "entries": [
     "class_abilities:skaut_blood"
-   ],
-   "module": "godbound"
+   ]
   },
   {
    "id": "skaut_3",
@@ -44,8 +42,7 @@
    "pack_kind": "class_level",
    "entries": [
     "class_abilities:skaut_haste"
-   ],
-   "module": "godbound"
+   ]
   }
  ]
 }

@@ -243,12 +243,12 @@ def _():
     return got, second, s.character.feats[-1].usage.charges_current == 1
 
 
-@S.case("mana", "levels 3..6: mana 0 1 2 3 whatever the Wisdom, circle 0 1 1 1, caster level 1 1 2 3", (
+@S.case("mana", "levels 3..6 with the spells ability (package 93): mana 0 1 2 3 whatever the Wisdom, circle 0 1 1 1, caster level 1 1 2 3", (
     [0, 1, 2, 3], [0, 1, 1, 1], [1, 1, 2, 3]))
 def _():
     out = [], [], []
     for level in (3, 4, 5, 6):
-        s = hero(level)
+        s = hero(level, 0, "reind_spells")
         do(s, "set_class", class_id="reindzher", catalog={"reindzher": ui_data.catalog_entry(s, "classes", "reindzher")})
         ch = s.character
         s.character = ch = replace(ch, level=level, abilities=dict(ch.abilities, wis=replace(ch.abilities["wis"], base=18)))

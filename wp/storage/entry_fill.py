@@ -149,8 +149,25 @@ def _groups(ch, app):
                             qualification="") if it.wkind in gone else it for it in ch.items))
 
 
+def _classes(ch, app):
+    """Package 93: the record of a class whose entry learned something: a value that is still the old one changes."""
+    old = _changes(app, "classes").get(ch.class_id)
+    if not old or ch.class_info is None:
+        return ch
+    from wp.catalog import store
+    from wp.commands.class_cmds import class_info
+    entry = next((e for e in store.load_shipped("classes").entries if e["id"] == ch.class_id), None)
+    if entry is None:
+        return ch
+    now = class_info(entry)
+    new = {k: getattr(now, k) for k, v in old.items()
+           if getattr(ch.class_info, k) == (tuple(v) if isinstance(v, (list, tuple)) else v)}
+    return dataclasses.replace(ch, class_info=dataclasses.replace(ch.class_info, **new)) if new else ch
+
+
 def fill(ch, app):
     """The character of a file written by the version app with what its abilities learned since."""
+    ch = _classes(ch, app) if app and ch.class_info is not None else ch
     ch = _things(_weapons(_groups(ch, app), app), app) if app else ch
     ch = _spells(ch, app) if app and ch.spells else ch
     changed = _changes(app) if app else {}

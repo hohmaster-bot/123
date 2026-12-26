@@ -20,7 +20,7 @@ from wp.core.rest import Charge
 from wp.core.skills import Skill
 from wp.core.statuses import NegativeTraits
 from wp.core.weapons import Pick, Weapon
-from wp.model.class_types import ClassInfo, ClassNumber, Metamagic, QualificationAbility, SpellDamage, SpellStatus
+from wp.model.class_types import AbilityMagic, ClassInfo, ClassNumber, Metamagic, QualificationAbility, SpellDamage, SpellStatus
 from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
 from wp.model.hand_sets import HandSet
@@ -298,6 +298,7 @@ class Feat:
     choice_tier: str = ""              # package 49 (Q365): the tier the chosen skill counts as ("specialized")
     actives: Tuple[Any, ...] = ()      # package 49 (D-C3): ClassActive panel buttons (wp/model/class_types.py)
     metamagic: Optional[Metamagic] = None   # package 54 (owner decision 3): a metamagic feat (cast with it)
+    magic: Optional[AbilityMagic] = None    # package 93: the slot / mana tables of a class ability
     at_start: bool = False             # package 83 (D3): offered in the strip when a combat starts
     stance_price: Tuple[Tuple[str, int], ...] = ()   # package 83 D2: what taking the stance costs, one of them
     grants: Tuple[Tuple[str, str], ...] = ()   # package 87A2: a given proficiency grade, ("armor", "light") (model/grades.py)
@@ -426,6 +427,7 @@ class Character:
     save_base: Dict[str, int] = field(default_factory=lambda: {"fort": 0, "ref": 0, "will": 0})  # class table, by hand
     save_stats: Dict[str, str] = field(default_factory=lambda: {"fort": "con", "ref": "dex", "will": "wis"})
     active_stance: Optional[str] = None   # feat id of the active stance (combat.md "Stances", Q74)
+    slots_spent: Dict[int, int] = field(default_factory=dict)   # package 93: spent slots of an ability table
     ignore_bag_weight: bool = False    # bag weight not counted (gear.md "drop bag" button, package 8 E)
     coins: float = 0                   # the line "Den'gi", one plain number (package 70, model/money.py; may be below 0)
     food_count: int = 0                # package 69: pieces of food in the bag

@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5079)
+## Лишние ключи (нигде не нужны) (5082)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -5038,6 +5038,9 @@
 - `warning.set_missing`
 - `warning.special_feat`
 - `warning.special_restore_blocked`
+- `warning.spell_stat_low.cha`
+- `warning.spell_stat_low.int`
+- `warning.spell_stat_low.wis`
 - `warning.spell_status_not_started`
 - `warning.stabilize_roll`
 - `warning.stance_short`

@@ -160,3 +160,5 @@ Owner (package 87A2, 2026-12-25, chat: "просто обнови, чтобы у
 - Q626 closed (package 91, owner 25 Dec 20:18, 20:21): a creature has a flat-footed AC from behind; the tick "loses Dexterity" on its card (summons.md "The AC of a creature").
 - Q627 closed (package 91): the dice of 655 spells stand in the catalog, 240 have a reason why not (spells.md, tests/data/spell_damage.json).
 - Q628 closed (package 91): no word of the makers in a text the player reads (wp/catalog/maker_words.py). Q625 closed (architect): classes.md "What was only words".
+- Q655 | Закрыт (пакет 93): вне Годбаунда Рейнджер колдует ячейками из таблицы его текста. |
+- Q656 | Закрыт (пакет 93): так, как сделано: уровень − 3 только у Рейнджера. |

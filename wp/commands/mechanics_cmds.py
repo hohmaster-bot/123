@@ -60,10 +60,11 @@ def set_slots(ch, circle=0, value=0):
         raise CommandError("circle must be 0..9", "circle_must_0_9")
     if n < 0:
         raise CommandError("slots cannot be negative", "slots_negative")
-    old = ch.slots.get(c)
+    old = ch.slots.get(c) or dv.slot_pools(ch).get(c)      # package 93: the typed number wins over a table
     slots = dict(ch.slots)
     slots[c] = Pool(n if old is None else min(old.current, n), n)
-    return commit(replace(ch, slots=slots), "set_slots", "circle %d: %d slots" % (c, n), {"circle": c, "max": n})
+    spent = {k: v for k, v in ch.slots_spent.items() if k != c}
+    return commit(replace(ch, slots=slots, slots_spent=spent), "set_slots", "circle %d: %d slots" % (c, n), {"circle": c, "max": n})
 
 
 @command

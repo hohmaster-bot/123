@@ -19,14 +19,14 @@ def seen(rules, chosen="koldun"):
     return sorted(GODBOUND & {row[0] for row in cv.classes(s)})
 
 
-@S.case("classes", "the creation offers the classes of the rule set, like the races: those of Godbound only in Godbound; the common ones everywhere",
-        (["mekhanik", "reindzher", "skaut"], [], [], True))
+@S.case("classes", "package 93: all classes are common: the three of package 88 / 89B are offered in every rule set",
+        (["mekhanik", "reindzher", "skaut"],) * 3 + (True,))
 def _():
     common = all({"koldun", "volshebnik", "otstupnik"} <= {r[0] for r in cv.classes(c.draft("koldun", 1, rules=x))} for x in ("ranniag", "classic"))
     return seen("godbound"), seen("ranniag"), seen("classic"), common
 
 
-@S.case("chosen", "a class chosen before the rule set was changed stays in the list, the others of it do not come", ["skaut"])
+@S.case("chosen", "a class chosen before the rule set was changed stays in the list", ["mekhanik", "reindzher", "skaut"])
 def _():
     return seen("ranniag", "skaut")
 

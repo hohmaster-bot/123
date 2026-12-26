@@ -49,7 +49,7 @@ def _stat(target):
 
 def targets(ch):
     """Every target of this character, in the order of the lists."""
-    return (NAMES + tuple(POOL + p.pid for p in ch.pools) + tuple(SLOTS + str(c) for c in sorted(ch.slots))
+    return (NAMES + tuple(POOL + p.pid for p in ch.pools) + tuple(SLOTS + str(c) for c in sorted(set(ch.slots) | set(dv.slot_pools(ch))))
             + tuple(pre + a for pre in STAT_FIELD for a in ABILITIES))
 
 
@@ -63,7 +63,7 @@ def value(ch, target):
     if target in CAPPED:
         return getattr(ch, CAPPED[target][0])
     if _slot(target) is not None:
-        p = ch.slots.get(_slot(target))
+        p = ch.slots.get(_slot(target)) or dv.slot_pools(ch).get(_slot(target))
         return p.current if p is not None else None
     if _stat(target):
         pre, a = _stat(target)
@@ -122,8 +122,9 @@ def apply(ch, target, n, source=""):
         return replace(ch, **{field: _capped(value(ch, target), pool(ch).max, n)})
     if _slot(target) is not None:
         c = _slot(target)
-        top = dv.slot_pools(ch)[c].max if c in dv.slot_pools(ch) else ch.slots[c].max
-        return _put_slot(ch, c, _capped(ch.slots[c].current, top, n))
+        now, stored = dv.slot_pools(ch).get(c), ch.slots.get(c)
+        top = now.max if now else stored.max
+        return _put_slot(ch, c, _capped((stored or now).current, top, n), top)
     if _stat(target):
         pre, a = _stat(target)
         now = value(ch, target)
@@ -139,7 +140,9 @@ def apply(ch, target, n, source=""):
     return _temp(ch, n)
 
 
-def _put_slot(ch, c, current):
+def _put_slot(ch, c, current, top):
+    if c not in ch.slots:                              # a circle of a class table (package 93)
+        return replace(ch, slots_spent={**ch.slots_spent, c: top - current})
     slots = dict(ch.slots)
     slots[c] = replace(slots[c], current=current)
     return replace(ch, slots=slots)

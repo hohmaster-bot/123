@@ -33,7 +33,7 @@ from wp.core.resource_types import OwnCounter, PoolAction, PoolGrant
 from wp.core.skills import Skill
 from wp.core.statuses import NegativeTraits
 from wp.core.weapons import Pick, Weapon
-from wp.model.class_types import (ClassActive, ClassInfo, ClassNumber, Metamagic, QualificationAbility, SpellDamage,
+from wp.model.class_types import (AbilityMagic, ClassActive, ClassInfo, ClassNumber, Metamagic, QualificationAbility, SpellDamage,
                                   SpellStatus)
 from wp.model.experience import LevelRecord, XpEntry
 from wp.model.source_row import SourceRow
@@ -59,7 +59,7 @@ _TYPES = {cls.__name__: cls for cls in (
     After, LineSwitch, GroupStance, Special, StyleLine, HandSet,
     Court, Drive, Lens, Quest, Quirk, Story, Template, ClassInfo, QualificationAbility, SpellDamage, XpEntry, LevelRecord, SourceRow,
     SpellStatus, Organisation, OrgLine,
-    Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber, ClassActive, Metamagic, Mechanics,
+    Trigger, TriggerNote, TrainingTaken, Reroll, ClassNumber, ClassActive, Metamagic, AbilityMagic, Mechanics,
     Creature, CreatureAttack, CreatureLine, CreatureSkill, Asleep, TemplateAsk)}
 
 

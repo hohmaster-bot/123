@@ -109,7 +109,7 @@ def _mana_modes(ch, ci):
     from wp.model import classes as klass
     if ch.class_id == class_cmds.OWN_CLASS:
         return (klass.MANUAL, klass.NONE)
-    return ((klass.TABLE,) if ci.mana_table else ()) + (klass.PROGRESSION, klass.MANUAL, klass.NONE)
+    return ((klass.TABLE,) if klass.own_mana_table(ch) else ()) + (klass.PROGRESSION, klass.MANUAL, klass.NONE)
 
 
 def qualification_offer(session, iid):

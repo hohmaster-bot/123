@@ -48,7 +48,7 @@ def class_info(entry):
                      spells_known={str(k): tuple(int(x) for x in v)
                                    for k, v in dict(entry.get("spells_known", {})).items()},
                      circle_table=tuple(int(x) for x in entry.get("circle_table", ())),    # package 54
-                     mana_table=tuple(int(x) for x in entry.get("mana_table", ())),
+                     mana_table=() if entry.get("tables_by_ability") else tuple(int(x) for x in entry.get("mana_table", ())),
                      **{k: (str(entry[k]) if k in TEXT_NUMBERS else int(entry[k])) for k in CLASS_NUMBERS if k in entry})
 
 
