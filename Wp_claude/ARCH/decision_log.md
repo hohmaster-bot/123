@@ -162,3 +162,4 @@ Owner (package 87A2, 2026-12-25, chat: "просто обнови, чтобы у
 - Q628 closed (package 91): no word of the makers in a text the player reads (wp/catalog/maker_words.py). Q625 closed (architect): classes.md "What was only words".
 - Q655 | Закрыт (пакет 93): вне Годбаунда Рейнджер колдует ячейками из таблицы его текста. |
 - Q656 | Закрыт (пакет 93): так, как сделано: уровень − 3 только у Рейнджера. |
+- Q663 | Закрыт (пакет 93): размер считается и в общих числах атаки. |

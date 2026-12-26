@@ -54,8 +54,10 @@ def attack_number(ch, kind):
                     "weapon": item.name if item is not None else rec.item}
         src = DEFAULT_STAT[kind]                        # the record was removed: back to the default stat
     pain = pn.penalty_bonus(dv.pain_total(ch), dv.pain_profile(ch)).value
+    from wp.model import body_view as bv
+    size = bv.size_mod(ch)                              # package 93 (Q663): the size counts here as in the attacks
     lines = (("bab", klass.bab(ch)), ("stat:" + src, dv.ability_mod(ch, src)), ("pain", pain),
-             ("morale", dv.morale_bonus(ch)), ("bonuses", _general(ch, kind)))
+             ("morale", dv.morale_bonus(ch)), ("bonuses", _general(ch, kind))) + ((("size", size),) if size else ())
     return {"total": sum(v for _, v in lines), "lines": lines, "source": src, "weapon": ""}
 
 

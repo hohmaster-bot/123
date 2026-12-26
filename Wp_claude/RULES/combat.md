@@ -216,6 +216,8 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
   then the better of Str/Dex is used.
 - Size (small/medium/large) affects attack, CMB, CMD.
   [package 10, R9] The attack roll gets the size modifier (the same number as the AC size layer).
+  [OWNER, package 93, Q663] The general numbers of melee and ranged attack (Параметры, creation, Sources, Lite) count it too.
+  Tests: model/test_p93_size.
 
 ## A maneuver that is an attack [OWNER, package 80, Q529]
 A maneuver with an attack roll counts as an attack of the round: copying it in combat uses the present penalty (in the
