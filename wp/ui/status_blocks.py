@@ -18,7 +18,7 @@ from wp.ui import components as cp
 from wp.ui import creature_ref
 from wp.ui import run_action as act
 from wp.ui.blocks import Block
-from wp.ui.flow_layout import FlowLayout
+from wp.ui.flow_layout import FlowLayout, flow_policy
 from wp.ui.sources_dialog import open_sources
 from wp.ui.start_strip import StartStrip
 
@@ -349,8 +349,9 @@ class RemindersBlock(_Scroll):
         return r
 
     def _actives(self, tr):
-        """Package 49 (D-C3): one button per class ability active; the hover shows its live numbers."""
-        self.active_buttons, self.reference_cards, shown = {}, [], set()
+        """Package 49 (D-C3): one button per class ability active; the hover shows its live numbers. Side by side (package 88:
+        seven rows of one button drove the attacks out of the window)."""
+        self.active_buttons, self.reference_cards, shown, line = {}, [], set(), None
         for fid, aid, name, text, hover in self.data.get("actives", ()):
             b = QPushButton(tr("actives.with_dc", name=name, dc=hover["save"][1]) if hover.get("save") else name)
             b.setObjectName("small")
@@ -359,9 +360,15 @@ class RemindersBlock(_Scroll):
             b.setEnabled(not hover.get("refused"))
             b.clicked.connect(lambda _=False, f=fid, a=aid, h=hover, n=name: self.press_active(f, a, h, n))
             self.active_buttons[(fid, aid)] = b
-            self.list.addWidget(b)
+            if line is None:
+                holder = QWidget()
+                line = FlowLayout(holder)
+                flow_policy(holder)
+                self.list.addWidget(holder)
+            line.addWidget(b)
             if fid not in shown:               # package 89A A5: what this ability has out there, under its button
                 shown.add(fid)
                 for card in creature_ref.refs(self, self.session, fid):
                     self.reference_cards.append(card)
                     self.list.addWidget(card)
+                    line = None

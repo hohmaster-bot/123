@@ -9,7 +9,7 @@ A page is built at its first opening and scrolls inside the area; the window its
 The pages read views and run commands through this block (run, step, win, item: the host of a page, D25)."""
 import importlib
 
-from PySide6.QtCore import Qt, Signal
+from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMenu, QPushButton, QScrollArea, QStackedWidget, QWidget
 
 from wp.i18n import i18n
@@ -23,6 +23,7 @@ from wp.ui.layout_spec import SPEC
 PAGE_TOPICS = ("log", "items", "training", "injuries", "notebook", "rest", "skills", "combat", "defense", "statuses",
                "sheet", "resources", "attacks", "maneuvers", "summons",
                "catalogs")     # pages; package 58 (GP12b): a catalog (file) change refreshes the Training tab list
+SETTLE_MS = 60                         # package 88: a page made again is laid out by then
 PAGES = {"journal": ("wp.ui.tab_journal", "JournalPage"), "injuries": ("wp.ui.tab_pages", "InjuriesPage"),
          "drives": ("wp.ui.tab_pages", "DrivesPage"), "inventory": ("wp.ui.tab_gear", "InventoryPage"),
          "training": ("wp.ui.tab_training", "TrainingPage"),
@@ -324,9 +325,21 @@ class TabsBlock(Block):
         self.bar.set_hidden(self._hidden())
         for tab, page in self.pages.items():     # only the page in front: the others catch up when they are opened (package 77:
             if tab == self.tab or self.win is None or self.win.quiet:      # after a walk over all tabs a click took 0.7 s)
-                page.refresh(session)
+                self.in_place(tab, lambda p=page: p.refresh(session))
             else:
                 self.missed.add(tab)
+
+    def in_place(self, tab, change):
+        """Package 88: a page that makes its cards again stays where it was scrolled to (a "+1" low on the class tab threw the
+        page to its top, so the second one had to be looked for)."""
+        area = self.areas.get(tab)
+        at = area.verticalScrollBar().value() if area is not None else 0
+        change()
+        if at:
+            back = lambda: area.verticalScrollBar().setValue(at)
+            back()
+            for ms in (0, SETTLE_MS):          # the new cards get their height, the old ones and their focus go after this
+                QTimer.singleShot(ms, area, back)
 
     def apply_look(self, colors, scale, session):
         self.session, self.scale = session, float(scale)

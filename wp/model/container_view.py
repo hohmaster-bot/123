@@ -49,6 +49,7 @@ class Entry:
     aftermath_n: int = 0
     rounds_lasted: int = 0
     duration_text: str = ""            # package 58: the original duration text of a spell status
+    this_round: bool = False           # package 88: it goes at the next round
     nominal_rounds: int = 0            # package 58: >0 = until ended by the owner rule (the rounds it would have had)
     source_kind: str = ""              # package 72: class / race / item / spells / own / basic ... (status_kinds.py)
     stacks: int = 0                    # package 81: how many times it hangs (0 = 1)
@@ -70,7 +71,7 @@ def _status_entry(ch, s):
                  effects=ef.effects_of(s), note=s.note, per_tick_dice=ef.tick_dice(s), stacks=s.stacks, attacks=s.attacks, attacks_used=s.attacks_used, status_kind=s.kind, escape_dc=s.escape_dc,
                  aftermath=s.aftermath, aftermath_ask=s.aftermath_ask, own_source=s.own_source,
                  aftermath_rule=s.aftermath_rule, aftermath_n=s.aftermath_n, rounds_lasted=s.rounds_lasted,
-                 duration_text=s.duration_text, nominal_rounds=s.nominal_rounds, source_kind=sk.kind_of(ch, s))
+                 duration_text=s.duration_text, nominal_rounds=s.nominal_rounds, this_round=s.this_round, source_kind=sk.kind_of(ch, s))
 
 
 def _injury_entries(ch):

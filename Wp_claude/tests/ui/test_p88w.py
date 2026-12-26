@@ -106,6 +106,30 @@ def _():
     return a, bool(st_.strike.get("not_free")), acts()["free"].isChecked()
 
 
+@S.case("until", "a status of this round says so, not \"until the end of the combat\"", ("statuses.this_round", ()))
+def _():
+    from wp.app import status_end as se
+    s, w, _it = world("until", skaut())
+    s.dispatch("move")
+    s.dispatch("use_active", fid="skaut_pace", aid="impulse")
+    return se.entry_text(next(e for e in s.view("statuses")["container"].entries if e.eid == "skaut_impulse"))
+
+
+@S.case("place", "a +1 low on the class tab: the page stays where it was scrolled to", (True, True))
+def _():
+    from PySide6.QtTest import QTest
+    s, w, _it = world("place", ranger())
+    w.blocks["tabs"].select("class")
+    kit.settle()
+    bar = w.blocks["tabs"].areas["class"].verticalScrollBar()
+    bar.setValue(bar.maximum())
+    was = bar.value()
+    for _i in range(2):
+        assert s.dispatch("adjust_value", resource="pool:reind_foe_narrow", delta=1).ok
+        QTest.qWait(120)
+    return was > 50, abs(bar.value() - was) < 5
+
+
 @S.case("cell", "a cell of the pace: +1, then the number 1 in the corner, minus, the second minus is grey", (1, "1", 0, True))
 def _():
     s, w, _it = world("cell", skaut())
@@ -119,14 +143,16 @@ def _():
     return one, count, pool(s, "skaut_pace"), qc.state(s, w.tr, "ru", minus).dim
 
 
-@S.case("lite", "the pace stands in Lite too", True)
+@S.case("lite", "the pace and the row of what it pays stand in Lite too, once", (1, 1))
 def _():
     s, w, _it = world("lite", skaut())
     mode = lite_mode.of(w)
     mode.enter()
     kit.settle()
     from PySide6.QtWidgets import QPushButton
-    got = any(b.text().endswith("0 / 6") and not b.isHidden() for b in mode.lite.findChildren(QPushButton))
+    word = w.blocks["combat"].spenders["dash"].text()
+    seen = [b.text() for b in mode.lite.findChildren(QPushButton) if b.isVisible()]
+    got = sum(x.endswith("0 / 6") for x in seen), seen.count(word)
     mode.leave()
     return got
 

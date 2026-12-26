@@ -35,8 +35,9 @@ def _counts():
 
 
 # owner: Koldun "d4", Volshebnik "d4", Otstupnik "d6"; packs: base of each class + Koldun level 2 (Prjamoj kontakt)
-S.case("data", "D-C1: 3 classes (d4, d4, d6); 134 abilities = 27 + 64 + 43 (package 46 cut), + 111 of the Mekhanik (package 89B) = 245; 5 class level packs",
-       ([4, 4, 6], 245, [27, 64, 43], ["koldun_1", "koldun_2", "mekhanik_1", "otstupnik_1", "volshebnik_1"]))(_counts)
+S.case("data", "package 88: + 11 of the Skaut, 19 of the Rejndzher = 275; D-C1: 3 classes (d4, d4, d6); 134 abilities = 27 + 64 + 43 (package 46 cut), + 111 of the Mekhanik (package 89B) = 245; 5 class level packs",
+       ([4, 4, 6], 275, [27, 64, 43], ["koldun_1", "koldun_2", "mekhanik_1", "otstupnik_1",
+        "reindzher_1", "reindzher_3", "reindzher_4", "reindzher_5", "skaut_1", "skaut_2", "skaut_3", "volshebnik_1"]))(_counts)
 
 
 def _base_pack():

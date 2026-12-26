@@ -6,7 +6,11 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 87D: the weapon groups of Godbound (`wp/catalog/data/weapon_groups__godbound.json`, `weapons__godbound.json`; documents word for word
+Last package: 88: the classes Skaut and Rejndzher (levels 1-6): extra damage of an attack (`wp/model/strike.py` `addon`, `strikes.label`), a pool the
+fight changes (`wp/model/gauge.py`, `wp/ui/combat_gauge.py`, `wp/commands/gauge_cmds.py`), the bound animal (`wp/model/creature_bond.py`,
+`wp/ui/bond_block.py`); ARCH/mechanisms.md (section of package 88), RULES/classes.md. A page of the tabs keeps its scroll (`work_tabs.in_place`). Report
+`Wp_claude/tests/PACKAGE88_REPORT.md`; open Q650-Q662.
+Before it 87D: the weapon groups of Godbound (`wp/catalog/data/weapon_groups__godbound.json`, `weapons__godbound.json`; documents word for word
 `RULES/classes_src/weapons_godbound.txt`): a line changes its weapon (`wp/model/weapon_props.py`), loading and the buttons after an attack
 (`wp/commands/weapon_cmds.py`, `strikes.after_buttons`, `wp/ui/weapon_ask.py`), new fields of a technique (`wp/model/maneuver_records.py`; ARCH/mechanisms.md
 "Weapon groups with mechanics of their own"). The list of the owner is a test (`tests/model/test_p87d_weapons.py`, `tests/data/p87d_list.txt`). Report

@@ -114,7 +114,7 @@ def _boosts(tr, session, last, kind, oid, rid, row):
         there = x["on"] or x["has"]
         n = 0 if there else x["hit"]
         picture = qc.own_picture_of(session, qc.STATUS, x["sid"]) or ""
-        text = "+" + x["text"] if x["text"] != "0" else x["label"] if x["addon"] and not x["hit"] else ""
+        text = "+" + x["text"] if x["text"] != "0" else tr("strike.addon") if x["addon"] and not x["hit"] else ""
         out.append(Boost(x["sid"], x["name"], text, (num.signed(row["to_hit"] + n) or "+0") if x["hit"] else "", x["tip"], picture,
                          x["why"], there, () if there else (x["sid"],)))
     return tuple(out) + _all_together(tr, row, found[:MOST_BOOSTS])

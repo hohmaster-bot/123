@@ -2,7 +2,7 @@
 character, by a fixed seed, for a time. Prints every error once: how many times, its place in the code, the presses before it.
 Nothing real is touched: the folders are temporary, windows are offscreen, no browser, no file window, no web page.
 Run: python Wp_claude/tests/live/random_press.py [--mode full|lite|creation] [--seconds 180] [--seed 1]; exit 1 = errors.
-Package 90: --hero renegade|wizard|witch|mechanic|empty (p90_heroes.py) instead of the rich character: both windows, in and out
+Package 90: --hero renegade|wizard|witch|mechanic|empty|scout|ranger|order (p90_heroes.py) instead of the rich character: both windows, in and out
 of combat, the editor mode on and off, all rule sets, creatures called and put away change by themselves."""
 import argparse
 import collections

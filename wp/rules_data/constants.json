@@ -204,6 +204,7 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
+   "wp/ui/work_tabs.py": {"SETTLE_MS": "package 88: a page made again is laid out by then (UI)"},
    "wp/ui/template_block.py": {"SHORT": "package 87C: so many letters of a long text stand in the block, the rest is in the hover (UI)"},
    "wp/app/spell_throws.py": {
       "MOST": "so many parts of a sector of a wheel can be read (UI, not a rule; package 91)"

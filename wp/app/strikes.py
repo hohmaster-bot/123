@@ -346,11 +346,12 @@ def why_words(tr, then, s, why):
 
 
 def label(tr, s):
-    """The word on the button of a switch: its name; extra damage says itself in dice, its owner stands in the hover."""
+    """The word on the button of a switch: its name; extra damage says itself in dice, its owner stands in the hover (without
+    dice in the button: two of them were the same word)."""
     if not stk.addon(s) or stk.number(s, "hit"):
         return s.name
     text = add_text(s)
-    return "+" + text if text != "0" else tr("strike.addon")
+    return "+" + text if text != "0" else "%s: %s" % (tr("strike.addon"), s.name)
 
 
 def spoken(tr, s):

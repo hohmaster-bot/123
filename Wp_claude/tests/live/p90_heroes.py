@@ -16,7 +16,9 @@ from wp.commands import dispatch  # noqa: E402
 from wp.model.character import Character  # noqa: E402
 from wp.storage import character_io as cio  # noqa: E402
 
-HEROES = ("renegade", "wizard", "witch", "mechanic", "empty")
+import p92_heroes  # noqa: E402
+
+HEROES = ("renegade", "wizard", "witch", "mechanic", "empty") + p92_heroes.HEROES
 RACES = {"renegade": "skerde", "wizard": "moon_elf", "witch": "azana", "mechanic": "ragmal"}
 PACKS = {"renegade": ("otstupnik_1",), "wizard": ("volshebnik_1", "volsh_bond_weapon", "volsh_school_evocation", "volsh_prof_1"),
          "witch": ("koldun_1", "koldun_pyro", "koldun_prof_1"), "mechanic": ("mekhanik_1", "mekhanik_prof_1")}
@@ -36,6 +38,8 @@ def add(ch, kind, *ids):
 
 
 def build(hid):
+    if hid in p92_heroes.HEROES:
+        return p92_heroes.build(hid)
     ch = Character()
     if hid == "empty":
         return ch

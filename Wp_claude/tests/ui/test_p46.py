@@ -75,7 +75,7 @@ def _search():
 
 # owner P2: the search in the Entries tab (2 abilities) and, kept, in the Ready packs tab (the pack); cleared: 54 packs (package 49)
 S.case("search", "Entries + 'taumaturg' -> shield and barrier; Ready packs keep the text -> the pack; cleared -> 43",
-       (["koldun_tauma_barrier", "koldun_tauma_shield"], True, ["koldun_tauma"], 61))(_search)
+       (["koldun_tauma_barrier", "koldun_tauma_shield"], True, ["koldun_tauma"], 74))(_search)
 
 
 def _tabs():
@@ -102,8 +102,8 @@ def _tabs():
 
 # owner P3: All tab first, one tab per type; class abilities: class + the level range (4-6 -> 5); races: race + module
 # (Ranniag 109); feats: module only
-S.case("type-tabs", "All first + one tab per type; class abilities class + level range (4-6: 5); race abilities race "
-       "+ module (Ranniag 109); feats module", (("All types", True), (["class"], ["level"], "class_abilities"), 5,
+S.case("type-tabs", "All first + one tab per type; class abilities class + level range (4-6: 5, package 88: + 3 = 8); race abilities race "
+       "+ module (Ranniag 109); feats module", (("All types", True), (["class"], ["level"], "class_abilities"), 8,
                                                 (["module", "race"], []), 109, ["module"]))(_tabs)
 
 

@@ -19,7 +19,7 @@ def show(tab, tr, fight):
     tab.gauge.setVisible(bool(rows))
     tab.gauge.setText("; ".join("%s: %d%s" % (name, have, " / %d" % most if most else "") for _pid, name, have, most, _auto in rows))
     tab.gauge.setToolTip(tr("gauge.tip"))
-    wanted = tuple(x for r in rows for x in qm.spenders(tab.session, r[0]))
+    wanted = tuple(x for r in rows if fight for x in qm.spenders(tab.session, r[0]))
     if _keys(wanted) != _keys(tab.spender_rows):
         for b in tab.spenders.values():
             cp.drop_focus(b)

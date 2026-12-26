@@ -60,8 +60,8 @@ def _():
         (2, 0), (3, 1), (2, 2), (2, 3), (3, 5), (4, 0), (5, 1), (6, 2)))]
 
 
-@S.case("grey", "pace 1: the button says the word, the reason has both numbers; the wheel shows it grey", (
-    "\u0414\u043e\u043f. \u0443\u0440\u043e\u043d", "Pace 1, \u043d\u0443\u0436\u043d\u043e 2", "Pace 1, \u043d\u0443\u0436\u043d\u043e 2", ("scout",)))
+@S.case("grey", "pace 1: the button says the word and whose it is, the reason has both numbers; the wheel shows it grey", (
+    "\u0414\u043e\u043f. \u0443\u0440\u043e\u043d: Scout", "Pace 1, \u043d\u0443\u0436\u043d\u043e 2", "Pace 1, \u043d\u0443\u0436\u043d\u043e 2", ("scout",)))
 def _():
     s = hero(1)
     row, b = st.ticks(tr, s, attack(s))[0], ring(s)[0]
