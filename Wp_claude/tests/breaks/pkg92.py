@@ -1,0 +1,16 @@
+"""Breaks of package 92: what the full test as a player repaired."""
+PC = ["app/test_p92.py"]
+PU = ["ui/test_p92_ui.py"]
+
+ENTRIES = [
+    dict(id="p92-classes", file="wp/app/creation_view.py", old=' if e["id"] in mine]\n    return tuple(sorted(found', new=']\n    return tuple(sorted(found',
+         suites=PC, rule="the creation offers the classes of the rule set only"),
+    dict(id="p92-chosen", file="wp/app/creation_view.py", old='listed(session, "classes")} | {chosen}', new='listed(session, "classes")}', suites=PC,
+         rule="the chosen class stays in the list"),
+    dict(id="p92-held", file="wp/ui/undo_keys.py", old="        if other or self.count == 1 and (time.monotonic() - self.done_at) * 1000 > WAITED_MS:",
+         new="        if True:", suites=PU, rule="a held key draws the window once"),
+    dict(id="p92-times", file="wp/app/steps.py", old="for _i in range(min(times, len(source))):", new="for _i in range(1):", suites=PU,
+         rule="every press of a held key is a step"),
+    dict(id="p92-once", file="wp/ui/status_blocks.py", old="            if self.session.character.in_combat:       # package 92", new="            if False:       # package 92",
+         suites=["ui/test_p88w.py"], rule="in a combat the reminders do not repeat the buttons of the pace"),
+]
