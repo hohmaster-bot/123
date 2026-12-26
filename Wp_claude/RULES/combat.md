@@ -487,3 +487,8 @@ same tick. A free attack by a maneuver is not built.
 - Grey with its reason while its condition does not hold; a grey one adds nothing. "Within 30 feet, with an anatomy" is only said.
 - Free attacks have it too; a tick (the right button on it) switches that off [OWNER: "probably yes"].
 - Example: weapon 1d8+4, pace 3, one movement: 1d8+4+1d6. Tests: app/test_p88a.
+
+## One name for one kind of bonus [OWNER, package 93]
+On the screen (ladder, sources, kinds of bonus, effect form, hints) the names of the owner's combat document: размер, уклонение, предвидение,
+мораль, компетентность, удача, обстоятельства, отклонение, щит, доспех, натуральный доспех. His documents' own texts keep their words.
+Tests: storage/test_p93_words.
