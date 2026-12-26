@@ -8,13 +8,16 @@ from wp.app import mastery_data as md
 from wp.app import ui_data
 from wp.catalog import skills_catalog as sc
 from wp.catalog import store as cs
+from wp.core import weapons as wpn
 from wp.i18n import i18n
+from wp.model import grades
 from wp.model import group_gift as gg
 from wp.model import mastery as mst
 from wp.model import template as tpl
 from wp.model import template_build as tb
 
 KIND = "templates"
+LISTS = (tpl.GROUP, tpl.GRADE, tpl.LISTED)
 GROUP, FEAT = tpl.GROUP, tpl.FEAT         # for the window, which reads no model
 tiers, texts = tb.tiers, tb.texts
 GROUPS = ("family", "order")
@@ -74,8 +77,9 @@ def group_row(session, ask, gid):
     if mst.node(ch, gid) is not None:
         own = mst.own_level(ch, gid)
         if ask.value == gid:
-            own -= gg.steps(ask.was, ask.at, raised=ask.raised)
-    return md.group_name(session, gid), own, own + gg.steps(own, ask.at, raised=ask.raised)
+            own -= ask.step or gg.steps(ask.was, ask.at, ask.upto, ask.raised)
+    more = min(wpn.MAX_LEVEL, own + ask.step) - own if ask.step else gg.steps(own, ask.at, ask.upto, ask.raised)
+    return md.group_name(session, gid), own, own + more
 
 
 def _groups(session, ask):
@@ -83,6 +87,8 @@ def _groups(session, ask):
     fine = _finesse(session) if ask.finesse else ()
     for gid in md.targets(session):
         if mst.is_named(gid) or gid.startswith("own:"):
+            continue
+        if ask.hard and int((md.entry(session, gid) or {}).get("difficulty") or 1) > ask.hard:
             continue
         name, was, now = group_row(session, ask, gid)
         text = i18n.t("template.group_line", lang, name=name, a=md.level_text(was, lang) if was else i18n.t("template.none", lang),
@@ -104,6 +110,13 @@ def _feats(session, ask):
     have = {f.fid for f in session.character.feats} - {ask.value}
     rows = mv.listed(session, [e for e, _l in cs.merged(session.catalog(FEATS))], FEATS)
     return tuple(sorted(((e["id"], str(e.get("name") or e["id"])) for e in rows if e["id"] not in have), key=lambda x: x[1]))
+
+
+def _listed(session, ask):
+    """The skills of the list, each made advanced, and the points instead (package 88)."""
+    lang, names = md.lang_of(session), dict(families(session, ask))
+    points = ((tpl.POINTS, i18n.t("template.points", lang, n=ask.points)),) if ask.points else ()
+    return points + tuple((f, i18n.t("template.listed", lang, name=names[f], tier=i18n.t("tier." + ask.tier, lang).lower())) for f in ask.families)
 
 
 def families(session, ask):
@@ -129,6 +142,12 @@ def asks(session):
                 row["options"] = _feats(session, a)
                 row["text"] = a.label or dict(row["options"]).get(a.value, a.value)
                 row["needs"] = str((ui_data.catalog_entry(session, FEATS, a.value) or {}).get("requirements") or "") if a.value else ""
+            elif a.kind == tpl.GRADE:
+                row["options"] = tuple((g, i18n.t("template.grade." + g, md.lang_of(session))) for g in (grades.ARMOR, grades.SHIELD))
+                row["text"] = dict(row["options"]).get(a.value, "")
+            elif a.kind == tpl.LISTED:
+                row["options"] = _listed(session, a)
+                row["text"] = dict(row["options"]).get(a.value, "")
             else:
                 row["families"] = families(session, a)
                 row["family"], _sep, row["sub"] = a.value.partition(":")

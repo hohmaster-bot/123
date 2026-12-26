@@ -318,7 +318,7 @@ def race(ch, session=None):
 def choices(ch, session=None):
     """Package 51 (G3): the abilities that ask a choice (a skill, a stat): (fid, title, kind, choice, options)."""
     from wp.model import ability_choice
-    return {"choices": ability_choice.view(ch)}
+    return {"choices": ability_choice.view(ch), "own": ability_choice.own_words(ch)}
 
 
 def class_(ch, session=None):

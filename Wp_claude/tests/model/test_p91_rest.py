@@ -36,6 +36,7 @@ STAYS = {
     "koldun_pyro_passion": "counter", "koldun_hydro_waves": "counter", "koldun_thanato_harvest": "counter",
     "koldun_eldri_hate": "counter", "volsh_bond_book_1": "month", "volsh_bond_book_2": "combat",
     "volsh_bond_staff_1": "stock", "volsh_bond_staff_2": "session", "volsh_muse_2": "month", "volsh_muse_3": "month",
+    "reind_focus": "session", "reind_foe": "counter", "reind_second_foe": "counter", "skaut_pace": "counter",      # package 88
     "otst_unstable": "day", "mekh_exo_barrier": "counter", "mekh_storage": "stock", "volsh_tower_gold": "session",
     "mordo_holy_symbol": "cycle", "mordo_pilgrim": "month", "mordo_art_books": "month", "nikola_perfume": "supply",
     "maleficus_thread": "cycle", "dance_with_blades_moon": "combat", "dance_with_blades_silver": "combat",

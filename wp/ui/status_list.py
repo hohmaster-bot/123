@@ -183,6 +183,11 @@ class StatusBox(QFrame):
                 "set_status_standing", sid=it.key, value=sl.NO if it.standing else sl.YES))
             acts["standing"].setCheckable(True)
             acts["standing"].setChecked(it.standing)
+            if it.addon:                                     # package 88 A3
+                free = sl.on_free(b.session, it.key)
+                add("free", tr("strike.form.free"), lambda: b.run("set_addon_free", sid=it.key, on=not free))
+                acts["free"].setCheckable(True)
+                acts["free"].setChecked(free)
             add("picture", tr("statuses.menu.picture"), lambda: b.picture(it))
             add("delete", tr("statuses.menu.delete"), lambda: b.run("delete_status", sid=it.key))
             if getattr(b.session, "editor_mode", False):     # package 40 P4 (decision 5): editor mode only

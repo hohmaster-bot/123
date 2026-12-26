@@ -16,13 +16,11 @@ from wp.app import press_data as pd
 from wp.app import quick_more as qm
 from wp.app import roll_text as rt
 from wp.app import throw_rows as tw
-from wp.commands import weapon_cmds as wcm
-from wp.core import dice as dc
+from wp.app.strike_after import after_buttons
 from wp.core import effects as ef
-from wp.core import formula as cf
 from wp.model import attack_kind as akd
 from wp.model import defense_view as dfv
-from wp.model import formulas as fx
+from wp.model import formula_vars as fv
 from wp.model import standard as std
 from wp.model import strike as stk
 from wp.model import twf
@@ -69,8 +67,8 @@ def apart(session):
 
 
 # ------------------------------------------------------------------ the rows of one attack
-def _hit(row, maneuver=""):
-    return Hit(row, stk.Target(row["type"], row["group"], row.get("wkind", ""), maneuver))
+def _hit(row, maneuver="", free=False):
+    return Hit(row, stk.Target(row["type"], row["group"], row.get("wkind", ""), maneuver, free))
 
 
 def aimed(tr, session, rows):
@@ -137,7 +135,7 @@ def _of_free(tr, session, lid, ch, rid):
         return None
     from wp.app import mastery_data
     named = dict(row, name=qm.attack_name(tr, dict(row, way=mastery_data.way_name(session, row))))
-    return Moment(lid, "attack", rid, rid, named["name"], (_hit(named),), ch)
+    return Moment(lid, "attack", rid, rid, named["name"], (_hit(named, free=True),), ch)
 
 
 def ability(tr, ch, fid, aid, choice="", lid=None, asked=None):
@@ -300,34 +298,13 @@ def _pool_name(tr, ref):
 
 def hit_of(session, sid):
     """What a switch adds to the attack beside the damage (package 87B)."""
-    s = next((x for x in session.character.statuses if x.sid == sid), None)
+    s = next((x for x in stk.switches(session.character) if x.sid == sid), None)
     return stk.number(s, "hit") if s is not None and not ef.is_effective(s) else 0
 
 
 def lit(ch, sids):
     """The character with these switches on: the attack thrown with a boost that changes it too."""
     return replace(ch, statuses=tuple(replace(s, active=True) if s.sid in sids else s for s in ch.statuses)) if sids else ch
-
-
-def after_buttons(session, moment):
-    """The buttons of what happened by this attack (package 87D N9): ({"where", "aid", "name", "formula", "done"}, ...)."""
-    if moment is None or not moment.hits:
-        return ()
-    then, target, out = moment.then, moment.hits[0].target, []
-    done = {(x.params.get("where"), x.params.get("aid")) for x in session.fight_lines() if x.command == "after_attack"
-            and not x.cancelled and x.params.get("lid") == moment.lid} if moment.lid else set()
-    with rd.using(then):
-        for where, a in wcm.rows(then, moment.kind, moment.oid, target.group, target.wkind):
-            formula = _number(then, a.damage) if a.damage else ""
-            out.append({"where": where, "aid": a.aid, "name": a.name, "formula": formula, "done": (where, a.aid) in done})
-    return tuple(out)
-
-
-def _number(ch, text):
-    """Dice as they are, a formula as its number."""
-    if dc.valid(text):
-        return text
-    return str(int(cf.evaluate(text, fx.variables(ch))))
 
 
 def add_text(s):
@@ -356,7 +333,29 @@ def idle(tr, session, s):
     ch = session.character
     with rd.using(ch):
         why = stk.grey(ch, ch, s)
-    return tr("strike.why." + why) if why else ""
+    return why_words(tr, ch, s, why)
+
+
+def why_words(tr, then, s, why):
+    """The reason of a grey switch in words; a condition about a resource says both numbers (package 88)."""
+    pid, need = fv.pool_need(str(s.strike.get("condition") or "")) if why == stk.CONDITION else ("", None)
+    if need is None:
+        return tr("strike.why." + why) if why else ""
+    name = next((p.name for p in then.pools if p.pid == pid), pid)
+    return tr("strike.why.pool", name=name, have=fv.pool_current(then, pid), need=need)
+
+
+def label(tr, s):
+    """The word on the button of a switch: its name; extra damage says itself in dice, its owner stands in the hover."""
+    if not stk.addon(s) or stk.number(s, "hit"):
+        return s.name
+    text = add_text(s)
+    return "+" + text if text != "0" else tr("strike.addon")
+
+
+def spoken(tr, s):
+    """How the text of a throw calls it."""
+    return "%s %s" % (tr("strike.addon").lower(), add_text(s)) if stk.addon(s) and not stk.number(s, "hit") else s.name
 
 
 def row_formula(tr, session, row, maneuver=""):
@@ -375,19 +374,22 @@ def ticks(tr, session, moment):
         return ()
     out = []
     with rd.using(ch):
-        for s in stk.switches(ch):
+        for s in stk.switches(ch, moment.then):
             if stk.unfit(moment.then, s, moment.hits[0].target):
                 continue
-            why = stk.grey(ch, moment.then, s)
-            out.append({"sid": s.sid, "name": s.name, "on": s.active, "why": tr("strike.why." + why) if why else "",
-                        "tip": describe(tr, ch, s), "adds": stk.adds(s)})
+            why, name = why_words(tr, moment.then, s, stk.grey(ch, moment.then, s)), s.name
+            if stk.addon(s) and not stk.number(s, "hit"):
+                name = "%s: %s" % (tr("strike.addon"), s.name)
+            out.append({"sid": s.sid, "name": name, "label": label(tr, s), "on": s.active, "why": why, "tip": describe(tr, ch, s),
+                        "adds": stk.adds(s), "addon": stk.addon(s), "has": stk.covered(ch, s), "one_of": s.strike.get("one_of", ""),
+                        "text": add_text(s), "hit": stk.number(s, "hit")})
     return tuple(out)
 
 
 # ------------------------------------------------------------------ the throw
-def mods_of(chosen):
+def mods_of(tr, chosen):
     return rt.Mods(any(s.strike.get("max") for s in chosen), any(s.strike.get("double") for s in chosen),
-                   tuple((str(s.strike.get("dice") or ""), stk.number(s, "flat"), str(s.strike.get("type") or ""), s.name)
+                   tuple((str(s.strike.get("dice") or ""), stk.number(s, "flat"), str(s.strike.get("type") or ""), spoken(tr, s))
                          for s in chosen if stk.adds(s)), next((str(s.strike["as_type"]) for s in chosen if s.strike.get("as_type")), ""))
 
 
@@ -406,7 +408,7 @@ def button_text(tr, session, moment, extra=()):
         return ""
     hit = moment.hits[0]
     with rd.using(moment.then):
-        return rt.damage_formula(tr, hit.row, mods=mods_of(_chosen(session, moment, hit, extra)))
+        return rt.damage_formula(tr, hit.row, mods=mods_of(tr, _chosen(session, moment, hit, extra)))
 
 
 def damage(tr, session, moment, extra=(), instead=False, only=None):
@@ -424,23 +426,22 @@ def damage(tr, session, moment, extra=(), instead=False, only=None):
             row = dict(row, name="%s %d/%d" % (row["name"], n + 1, len(moment.hits)))
         with rd.using(moment.then):
             texts = [str(s.strike.get("text") or "") for s in chosen] + list(row.get("said", ()))
-            out.append(rt.damage(tr, row, mods_of(chosen), texts, fmt, instead))
+            out.append(rt.damage(tr, row, mods_of(tr, chosen), texts, fmt, instead))
     return rt.NL.join(out), tuple(sids)
 
 
-def together_mods(session, moment):
+def together_mods(tr, session, moment):
     """The old way (the damage with the attack): the free switches that are on are in the first damage too."""
     if moment is None:
         return rt.PLAIN
     chosen = _chosen(session, moment, moment.hits[0], free_only=True)
-    return mods_of(chosen)._replace(said=tuple(str(s.strike["text"]) for s in chosen if s.strike.get("text")))
+    return mods_of(tr, chosen)._replace(said=tuple(str(s.strike["text"]) for s in chosen if s.strike.get("text")))
 
 
 def boosts(tr, session, moment):
-    """The add-ons that work with this attack: ((sid, "+1d8", hover), ...), the third circle of the wheel."""
-    texts = {s.sid: add_text(s) for s in session.character.statuses if s.strike}
-    return tuple((x["sid"], "+" + texts[x["sid"]] if texts[x["sid"]] != "0" else "", x["name"] + "\n" + x["tip"])
-                 for x in ticks(tr, session, moment) if x["adds"] and not x["why"])
+    """The add-ons of this attack for the outer circle of the wheel, the rows of ticks(): the ones that work; extra damage of a
+    class (package 88) also while it does nothing (with "why") or is switched on already."""
+    return tuple(x for x in ticks(tr, session, moment) if x["adds"] and (x["addon"] or not x["why"] and not x["on"]))
 
 
 def boosts_now(tr, session, row, maneuver=""):

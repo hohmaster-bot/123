@@ -13,6 +13,7 @@ from wp.app import attack_rows as ar
 from wp.app import lite_data as ld
 from wp.app import quick_cells as qc
 from wp.i18n import numbers as num
+from wp.model import pool_view as pv
 from wp.model.stance_view import stance_view
 
 NL = "\n"
@@ -93,7 +94,7 @@ def ability_cells(session, fid):
     return own + (((qc.ABILITY, fid),) if not own or any(b.startswith("statuses:") for b in f.brought) else ())
 
 
-SOUGHT = (qc.ATTACK, qc.SPELL, qc.MANEUVER, qc.STANDARD, qc.STANCE, qc.ABILITY, qc.SET, qc.CREATURE, qc.ITEM)
+SOUGHT = (qc.ATTACK, qc.SPELL, qc.MANEUVER, qc.STANDARD, qc.STANCE, qc.ABILITY, qc.SET, qc.CREATURE, qc.POOL, qc.ITEM)
 
 
 def everywhere(session, tr, text, skill_name=None):
@@ -114,6 +115,8 @@ def rows(session, tr, kind):
     if kind == qc.CREATURE:            # package 89A A6
         from wp.app import creature_cells
         return creature_cells.rows(session, tr)
+    if kind == qc.POOL:                # package 88 B1
+        return [("%s:%s" % (p.pid, what), pool_words(tr, p, what), "") for p in session.character.pools for what in presses_of(p)]
     if kind == qc.ATTACK:
         return list(numbered(tr, [(r["id"], attack_name(tr, r), "") for r in attacks(session)]))
     if kind == qc.MANEUVER:
@@ -190,12 +193,64 @@ def _set(session, tr, cell):
                     slot="hands")
 
 
+PLUS, MINUS = "+", "-"
+
+
+def presses_of(p):
+    """What a cell of a resource does: one more, one less, an action of the resource (package 88 B1); a transfer asks how many: it
+    stays at the resource."""
+    return (PLUS, MINUS) + tuple(a.aid for a in p.actions if a.kind != "transfer")
+
+
+def pool_words(tr, p, what):
+    if what in (PLUS, MINUS):
+        return "%s %s1" % (p.name, "+" if what == PLUS else "\u2212")
+    a = next(a for a in p.actions if a.aid == what)
+    return "%s: %s" % (p.name, a.name or tr("pool_action." + a.kind))
+
+
+def pool_of(session, cell):
+    """(the resource, what the press does) of a cell, or None."""
+    pid, _sep, what = cell["id"].rpartition(":")
+    p = next((p for p in session.character.pools if p.pid == pid), None)
+    return (p, what) if p is not None and what in presses_of(p) else None
+
+
+def spenders(session, pid):
+    """((ability, button, name, words, are there points), ...): what is paid from this resource (package 88 B2)."""
+    ch, out, head = session.character, [], "pool:%s:" % pid
+    have = next((int(p.current) for p in ch.pools if p.pid == pid), 0)
+    for f in ch.feats:
+        for a in getattr(f, "actives", ()):
+            if a.spend.startswith(head):
+                price = a.spend[len(head):]
+                out.append((f.fid, a.aid, a.name, a.text, have >= (int(price) if price.isdigit() else 1)))
+    return tuple(out)
+
+
+def gauges(session):
+    """((id, name, points, maximum or 0, ((cause, is it on), ...)), ...) of the resources a combat changes by itself."""
+    ch = session.character
+    return () if ch is None else tuple((p.pid, p.name, max(0, int(p.current)), pv.max_of(ch, p) or 0, tuple((c, c not in p.auto_off) for c in p.auto))
+                                       for p in ch.pools if p.auto)
+
+
+def _pool(session, tr, cell):
+    got = pool_of(session, cell)
+    if got is None:
+        return None
+    p, what = got
+    have, most = max(0, int(p.current)), pv.max_of(session.character, p)
+    stop = have <= 0 if what != PLUS else bool(most) and have >= most
+    return qc.State(pool_words(tr, p, what), str(have), stop, text="%s: %d%s" % (p.name, have, " / %d" % most if most else ""))
+
+
 def _creature(session, tr, cell):
     from wp.app import creature_cells
     return creature_cells.state(session, tr, cell)
 
 
-_SHOW = {qc.CREATURE: _creature, qc.SET: _set, qc.PAGE: _page, qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANCE: _stance, qc.STANDARD: _standard}
+_SHOW = {qc.POOL: _pool, qc.CREATURE: _creature, qc.SET: _set, qc.PAGE: _page, qc.ATTACK: _attack, qc.MANEUVER: _maneuver, qc.STANCE: _stance, qc.STANDARD: _standard}
 
 
 def state(session, tr, cell):

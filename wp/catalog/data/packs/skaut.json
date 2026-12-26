@@ -1,0 +1,51 @@
+{
+ "kind": "packs",
+ "format": 1,
+ "title": "skaut",
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "note": "Package 88: the class Скаут, module godbound."
+ },
+ "source": {
+  "id": "godbound",
+  "name": "Godbound",
+  "name_i18n": {
+   "en": "Godbound"
+  }
+ },
+ "entries": [
+  {
+   "id": "skaut_1",
+   "name": "Скаут, уровень 1 (база)",
+   "name_en": "Skaut level 1 (base)",
+   "pack_kind": "class_level",
+   "entries": [
+    "classes:skaut",
+    "class_abilities:skaut_pace",
+    "class_abilities:skaut_pressing"
+   ],
+   "module": "godbound"
+  },
+  {
+   "id": "skaut_2",
+   "name": "Скаут, уровень 2",
+   "name_en": "Skaut level 2",
+   "pack_kind": "class_level",
+   "entries": [
+    "class_abilities:skaut_blood"
+   ],
+   "module": "godbound"
+  },
+  {
+   "id": "skaut_3",
+   "name": "Скаут, уровень 3",
+   "name_en": "Skaut level 3",
+   "pack_kind": "class_level",
+   "entries": [
+    "class_abilities:skaut_haste"
+   ],
+   "module": "godbound"
+  }
+ ]
+}

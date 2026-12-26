@@ -28,6 +28,10 @@ class After:
     action_back: int = 0
     morale: int = 0                    # the combat pressure = the morale scale
     status: Dict[str, Any] = field(default_factory=dict)   # a status entry put on oneself
+    pays: str = ""                     # package 88: "<resource id>:<n>": the button is there while the resource is, any number of times
+    again: bool = False                # the same roll to hit once more
+    says: str = ""                     # the words the press shows
+    pool: str = ""                     # package 88: "<resource id>:<formula>" gained, never above its maximum
 
     def __post_init__(self):
         freeze_fields(self, ("status",))

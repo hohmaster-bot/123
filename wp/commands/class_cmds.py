@@ -52,7 +52,7 @@ def class_info(entry):
                      **{k: (str(entry[k]) if k in TEXT_NUMBERS else int(entry[k])) for k in CLASS_NUMBERS if k in entry})
 
 
-CLASS_NUMBERS = ("bab", "fort", "ref", "will", "caster", "mana", "cantrip_charge")   # package 51 (Q380)
+CLASS_NUMBERS = ("bab", "fort", "ref", "will", "caster", "mana", "cantrip_charge", "caster_less")   # package 51 (Q380)
 TEXT_NUMBERS = ("caster", "cantrip_charge")
 TYPED = ("bab", "fort", "ref", "will", "caster", "mana")       # typed by the player (set_class_numbers)
 MAGIC = ("progression", "progression_name", "progression_table", "progression_mana", "mana_mode",   # package 54
@@ -217,6 +217,20 @@ def set_save_override(ch, save="", value=None):
     return commit(replace(ch, save_override=FrozenDict(over)), "set_save_override", "save %s override %s" % (save, value))
 
 
+def _word(feat, name, value):
+    """Package 88: "Enemy" / "Enemy: Undead" with the choice of now."""
+    head = feat.names_choice
+    if name != head and not name.startswith(head + ": "):
+        return name
+    return "%s: %s" % (head, value) if value else head
+
+
+def _named(feat):
+    if not feat.names_choice:
+        return feat
+    return replace(feat, actives=tuple(replace(a, name=_word(feat, a.name, feat.choice)) for a in feat.actives))
+
+
 @command
 def set_ability_choice(ch, fid="", value=""):
     feat = next((f for f in ch.feats if f.fid == fid), None)
@@ -230,7 +244,7 @@ def set_ability_choice(ch, fid="", value=""):
     from wp.model.character import ABILITIES
     if value and feat.choice_kind == "stat" and value not in ABILITIES:      # package 51 (G3)
         raise CommandError("no stat %r" % (value,), "not_found", values=("stats", value))
-    if value and feat.choice_kind == "list" and value not in feat.choice_options:      # package 87A2
+    if value and feat.choice_kind == "list" and not feat.choice_own and value not in feat.choice_options:      # package 87A2
         raise CommandError("no choice %r" % (value,), "not_found", values=("choice", value))
     was = -1
     if value and feat.choice_kind == "weapon":                         # the weapon gets a row of its own at level 0
@@ -240,5 +254,7 @@ def set_ability_choice(ch, fid="", value=""):
         ch = ensure_node(ch, named_id(value))
         free = replace(ch, feats=tuple(replace(f, choice="") if f.fid == fid else f for f in ch.feats))
         was = mst.own_level(free, named_id(value))               # package 87C G5: the gift stands on this level
-    feats = tuple(replace(f, choice=value, choice_was=was) if f.fid == fid else f for f in ch.feats)
+    feats = tuple(_named(replace(f, choice=value, choice_was=was)) if f.fid == fid else f for f in ch.feats)
+    mine = {b.split(":", 1)[-1] for b in feat.brought if b.startswith("statuses:")} if feat.names_choice else ()
+    ch = replace(ch, statuses=tuple(replace(s, name=_word(feat, s.name, value)) if s.sid in mine else s for s in ch.statuses))
     return commit(replace(ch, feats=feats), "set_ability_choice", "%s -> %s" % (fid, value or "-"))

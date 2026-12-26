@@ -52,6 +52,8 @@ class ResourcePool:
     remind: bool = False               # package 68: also a line in the reminders
     actions: Tuple[PoolAction, ...] = ()               # package 68
     combat_start: Any = ""             # package 85: the value a combat starts with (number / formula); "" = kept
+    auto: Tuple[str, ...] = ()         # package 88: what changes it by itself in a combat (model/gauge.py)
+    auto_off: Tuple[str, ...] = ()     # of those, the ones the player switched off
 
 
 @dataclass(frozen=True)
@@ -68,6 +70,8 @@ class PoolGrant:
     remind: bool = False
     actions: Tuple[PoolAction, ...] = ()
     combat_start: Any = ""
+    auto: Tuple[str, ...] = ()         # package 88
+    auto_off: Tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -119,7 +123,8 @@ def grants_from_data(rows):
         out.append(PoolGrant(str(d.get("id") or "pool_%d" % (i + 1)), str(d.get("name", "")), d.get("max", 0),
                              d.get("start", ""), str(d.get("restore", "manual")), where_of(d.get("where")),
                              int(d.get("order", 0)), str(d.get("icon", "")), bool(d.get("remind", False)),
-                             actions_from_data(d.get("actions")), d.get("combat_start", "")))
+                             actions_from_data(d.get("actions")), d.get("combat_start", ""),
+                             tuple(str(x) for x in d.get("auto", ())), tuple(str(x) for x in d.get("auto_off", ()))))
     return tuple(out)
 
 

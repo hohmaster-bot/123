@@ -12,7 +12,8 @@ def variables(ch):
     from wp.model import derived_view as dv
     from wp.model import formula_vars as fv
     out = {"level": ch.level, "bab": klass.bab(ch), "overload": ch.overload,
-           "professionalism": int(getattr(ch, "professionalism", 0))}     # package 45
+           "professionalism": int(getattr(ch, "professionalism", 0)),      # package 45
+           "moves": int(ch.moves_round), "base_speed": int(ch.base_speed)}                                   # package 88
     for a in STATS:
         out["%s_mod" % a] = dv.ability_mod(ch, a)
     for p in ch.pools:

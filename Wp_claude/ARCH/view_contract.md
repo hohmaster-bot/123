@@ -189,6 +189,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `restore_reactions()`
   - `return_action(n=1)`
   - `return_reaction(n=1)` reasons: nothing_spent
+  - `set_addon_free(sid='', on=True)` reasons: not_found
   - `set_creature_actions(cid='', left=0)` reasons: out_of_range
   - `set_creature_row(cid='', count=0)`
   - `set_group_grants(wid='', entry=None)` reasons: bad_entry
@@ -196,6 +197,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_moves(n=0)` reasons: no_combat_active, out_of_range
+  - `set_pool_rule(pid='', rule='', on=True)` reasons: not_found
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `set_weapon_continues(iid='', group='')` reasons: not_way
   - `set_weapon_use(iid='', way='')` reasons: not_way, not_weapon
@@ -507,6 +509,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `attention_quests(n=1)` reasons: not_enough_attention_have
   - `attention_to_base_points(n=1)`
   - `attention_to_training(n=1)`
+  - `bond_creature(cid='', fid='')`
   - `burn_ov()`
   - `buy_armor_grade(source='training')`
   - `buy_attention_course(exchange='', source='training')`
@@ -525,7 +528,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `change_counter(cid='', delta=0)`
   - `change_lens(lid='', delta=0)`
   - `convert_attention(n=1, craft=False)` reasons: no_attention, not_enough_attention_have
-  - `create_creature(fields=None)`
+  - `create_creature(fields=None, bond='')`
   - `creature_add_status(cid='', status=None, ticks=None, active=True)` reasons: no_status_given
   - `creature_apply_status(cid='', entry=None, ticks=None, timer=False, source='', end='')`
   - `creature_attack(cid='', attack=0)` reasons: not_found
@@ -598,6 +601,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `restore_reroll(ref='')`
   - `return_action(n=1)`
   - `return_reaction(n=1)` reasons: nothing_spent
+  - `set_addon_free(sid='', on=True)` reasons: not_found
   - `set_attack_source(kind='', source='')` reasons: no_attack_record, not_allowed
   - `set_base_speed(feet=None)` reasons: speed_cannot_negative
   - `set_char_setting(key='', value=None)`
@@ -622,6 +626,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_moves(n=0)` reasons: no_combat_active, out_of_range
+  - `set_pool_rule(pid='', rule='', on=True)` reasons: not_found
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
   - `set_spell_damage(spid='', damage=())` reasons: not_found
@@ -649,7 +654,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `spend_reaction(n=1)`
   - `spend_reroll(ref='')` reasons: no_reroll_left
   - `sprout_seed(seed_id='', source='training')` reasons: no_seed, seed_has_already_sprouted
-  - `summon_from_template(entry=None)` reasons: no_entry_given
+  - `summon_from_template(entry=None, bond='')` reasons: no_entry_given
   - `summon_of_ability(fid='', key='')` reasons: not_found
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `throw_damage(name='', sids=(), ends='')`
@@ -956,6 +961,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_mastery(wid='', grades=None, basics=None, entry=None, parents=())` reasons: mastery_grades_range
   - `set_mastery_pick(wid='', slot=0, bonus='')` reasons: pick_empty, pick_no_slot
   - `set_moves(n=0)` reasons: no_combat_active, out_of_range
+  - `set_pool_rule(pid='', rule='', on=True)` reasons: not_found
   - `set_primary_attack(rid='', on=True)` reasons: most_primary_attack_records, no_attack_record
   - `set_slots(circle=0, value=0)` reasons: circle_must_0_9, slots_forbidden, slots_negative
   - `set_status_attacks(sid='', left=0)` reasons: status_attacks_range
@@ -1235,7 +1241,8 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `add_drive(name='', level=0, principle='', level_notes=None, text='', dtype='')` reasons: note_needs_name
   - `add_status(status=None, ticks=None, active=False)` reasons: bad_effect_formula, no_status_given, status_id_already_sheet, unknown_per_tick_restore
   - `adjust_value(resource='', delta=0)`
-  - `create_creature(fields=None)`
+  - `bond_creature(cid='', fid='')`
+  - `create_creature(fields=None, bond='')`
   - `creature_add_status(cid='', status=None, ticks=None, active=True)` reasons: no_status_given
   - `creature_apply_status(cid='', entry=None, ticks=None, timer=False, source='', end='')`
   - `creature_attack(cid='', attack=0)` reasons: not_found
@@ -1272,6 +1279,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `remove_status(sid='')` reasons: status_not_active
   - `restore(resource='hp', amount=0)` reasons: amount_must_0, healing_blocked, restoring_blocked
   - `restore_charges(owner_kind='item', owner_id='')`
+  - `set_addon_free(sid='', on=True)` reasons: not_found
   - `set_charges(owner_kind='item', owner_id='', value=0)` reasons: charges_must_0
   - `set_condition_tag(target='item', oid='', tag='none')` reasons: not_found, tag_must_one, target_must_item_status
   - `set_creature_actions(cid='', left=0)` reasons: out_of_range
@@ -1298,7 +1306,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_value(resource='hp', value=0)` reasons: out_of_range
   - `shed_status(sid='')` reasons: no_status_id, status_not_active, status_not_shed
   - `spend_charge(owner_kind='item', owner_id='', n=1)` reasons: cooldown_rounds_left, not_enough_charges_have, spend_least_1
-  - `summon_from_template(entry=None)` reasons: no_entry_given
+  - `summon_from_template(entry=None, bond='')` reasons: no_entry_given
   - `summon_of_ability(fid='', key='')` reasons: not_found
   - `take_damage(amount=0, dtype='physical', parts=None, reductions=None, skip=())`
   - `throw_damage(name='', sids=(), ends='')`

@@ -181,7 +181,7 @@ class ChoicesDialog(_Base):
     alike): one list per ability; OK runs set_ability_choice for each changed pick (journal, undo). focus = the ability
     the dialog was opened for (the Feats / Race tab button, a catalog Add): only that one is shown."""
 
-    def __init__(self, parent, tr, rows):
+    def __init__(self, parent, tr, rows, own=()):
         super().__init__(parent, tr("choices.title"), tr)
         self.rows, self.combos = tuple(rows), {}
         if not self.rows:
@@ -193,13 +193,23 @@ class ChoicesDialog(_Base):
                 c.addItem(tr("stat." + label) if kind == "stat" else tr(list_word(label)) if kind == "list" else label if kind in ("weapon", "held") else _skill_label(tr, label), value)   # p62: no ids
             i = c.findData(choice)
             c.setCurrentIndex(max(0, i))
+            if fid in own:                     # package 88: or a word of the player
+                c.setEditable(True)
+                c.setToolTip(tr("choices.own_tip"))
             self.form.addRow("%s (%s)" % (title, tr("choices.kind." + kind)), c)
             self.combos[fid] = c
         self.setup_size(parent, "choices")
 
     def changed(self):
-        return tuple((fid, self.combos[fid].currentData() or "") for fid, _t, _k, choice, _o in self.rows
-                     if (self.combos[fid].currentData() or "") != (choice or ""))
+        return tuple((fid, chosen_word(self.combos[fid])) for fid, _t, _k, choice, _o in self.rows
+                     if chosen_word(self.combos[fid]) != (choice or ""))
+
+
+def chosen_word(c):
+    """The value of the line, or the words typed into an editable list."""
+    text = c.currentText().strip()
+    i = c.findText(text)
+    return text if c.isEditable() and i < 0 else c.itemData(i if c.isEditable() else c.currentIndex()) or ""
 
 
 def _skill_label(tr, name):
@@ -211,8 +221,9 @@ def open_choices(win, focus=""):
     s = win.session
     if s.character is None:
         return None
-    rows = [r for r in s.view("choices")["choices"] if not focus or r[0] == focus]
-    dlg = ChoicesDialog(win, win.tr, rows)
+    view = s.view("choices")
+    rows = [r for r in view["choices"] if not focus or r[0] == focus]
+    dlg = ChoicesDialog(win, win.tr, rows, view["own"])
     dlg.accepted.connect(lambda: apply_choices(win, dlg))
     win.choices_dialog = dlg
     if not win.quiet:

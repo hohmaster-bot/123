@@ -576,11 +576,13 @@
       "8",
       "9"
      ],
+     "condition": "can_be_surprised",
      "note": "Застигнут врасплох"
     },
     {
      "target": "cmd",
      "value": "0 - max(dex_mod, 0)",
+     "condition": "can_be_surprised",
      "note": "Застигнут врасплох"
     }
    ],

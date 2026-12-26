@@ -65,6 +65,8 @@ def entry_text(entry):
     kind = getattr(entry, "duration", None)
     if getattr(entry, "attacks", 0):                 # package 83 D5: "after N attacks"
         return ATTACKS_TEXT, (entry.attacks - entry.attacks_used,)
+    if getattr(entry, "this_round", False):          # package 88: it goes at the next round, whatever else is written
+        return "statuses.this_round", ()
     if kind == TICKS and isinstance(rem, int):
         return ROUNDS_TEXT, (rem,)
     if kind in END_TEXTS:

@@ -62,7 +62,8 @@ def scores(ch):
 
 
 def spell_damage(ch, spell, level=None):
-    level = ch.level if level is None else int(level)
+    from wp.model import classes as klass
+    level = klass.caster_level(ch) if level is None else int(level)
     return {"spid": spell.spid, "level": level, "components": tuple(component(d, level, scores(ch)) for d in spell.damage),
             **roll_modifiers(ch)}
 

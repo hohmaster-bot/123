@@ -16,6 +16,8 @@ from wp.core.effects import Effect
 
 PREFIX = "template:"
 GROUP, SKILL, FIXED, FEAT = "weapon_group", "skill", "fixed", "feat"      # kinds of an ask; fixed = a skill nobody chooses
+GRADE, LISTED, POINTS = "grade", "listed_skill", "points"      # package 88: one step of armor or shields; a skill of the list `families`
+                                       # made advanced, or the points the player writes in by hand
 SLEEP = "sleep:"                       # effect target "sleep:<ability id>": that ability does not work
 
 
@@ -34,6 +36,10 @@ class TemplateAsk:
     was: int = 0                       # a group: its level when it was chosen
     finesse: bool = False              # a group: one with a finesse weapon in it
     ability: str = ""                  # the ability it belongs to (it sleeps with it)
+    upto: int = 0                      # package 88, a group: the gift does not lift it above this level
+    hard: int = 0                      # a group: the most difficult one that may be chosen; 0 = any
+    step: int = 0                      # a group: just so many steps, the same group may be named by several
+    points: int = 0                    # LISTED: the skill points instead of the skill
 
 
 @dataclass(frozen=True)
@@ -73,12 +79,20 @@ def asks(ch, kind, value=None):
 
 def skill_tiers(ch):
     """((skill id, tier), ...) of the skills the templates make advanced or specialised."""
-    return tuple((a.value, a.tier) for kind in (FIXED, SKILL) for a in asks(ch, kind) if a.tier)
+    return tuple((a.value, a.tier) for kind in (FIXED, SKILL, LISTED) for a in asks(ch, kind)
+                 if a.tier and a.value != POINTS)
 
 
 def group_steps(ch, gid):
     from wp.model import group_gift as gg
-    return sum(gg.steps(a.was, a.at, raised=a.raised) for a in asks(ch, GROUP, gid))
+    return sum(a.step or gg.steps(a.was, a.at, a.upto, a.raised) for a in asks(ch, GROUP, gid))
+
+
+def grade_steps(ch, what):
+    """(the steps of armor / shields the choices give, the name of what gives them)."""
+    off = asleep(ch) if ch.templates else ()
+    got = [t.name for t in ch.templates for a in t.asks if a.kind == GRADE and a.value == what and a.ability not in off]
+    return len(got), got[-1] if got else ""
 
 
 def missing(ch):

@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5020)
+## Лишние ключи (нигде не нужны) (5076)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -202,6 +202,14 @@
 - `bars.px`
 - `bars.thickness`
 - `bars.tip`
+- `bond.card`
+- `bond.end`
+- `bond.make`
+- `bond.nobody`
+- `bond.open`
+- `bond.own`
+- `bond.tip`
+- `bond.too_strong`
 - `bow.ask`
 - `btype.alchemical`
 - `btype.armor`
@@ -210,6 +218,7 @@
 - `btype.deflection`
 - `btype.dodge`
 - `btype.enhancement`
+- `btype.favored`
 - `btype.flat`
 - `btype.inherent`
 - `btype.insight`
@@ -573,6 +582,7 @@
 - `choices.kind.weapon`
 - `choices.none`
 - `choices.not_chosen`
+- `choices.own_tip`
 - `choices.title`
 - `class.remind.left`
 - `class_tab.caster.mana`
@@ -624,6 +634,7 @@
 - `class_tab.own.resource_max`
 - `class_tab.own.resource_name`
 - `class_tab.own.resource_restore`
+- `class_tab.own.strike`
 - `class_tab.own.text`
 - `class_tab.own_class_name`
 - `class_tab.own_class_title`
@@ -1159,6 +1170,7 @@
 - `creature.cmd`
 - `creature.companion`
 - `creature.companion_tip`
+- `creature.cr_tip`
 - `creature.damage`
 - `creature.damage_all`
 - `creature.damage_all_tip`
@@ -1190,6 +1202,7 @@
 - `creature.f.card`
 - `creature.f.cmb`
 - `creature.f.cmd`
+- `creature.f.cr`
 - `creature.f.defences`
 - `creature.f.defences.name`
 - `creature.f.defences.value`
@@ -1485,6 +1498,7 @@
 - `effect_target.base_slots`
 - `effect_target.bp_max`
 - `effect_target.cannot_be_flanked`
+- `effect_target.cannot_be_surprised`
 - `effect_target.check`
 - `effect_target.cmb`
 - `effect_target.cmd`
@@ -1977,6 +1991,7 @@
 - `form.tip.what`
 - `form.title`
 - `form.too_long`
+- `gauge.tip`
 - `gear.activate`
 - `gear.activate_day_ask`
 - `gear.bag_dropped`
@@ -2233,6 +2248,7 @@
 - `journal.cmd.attention_quests`
 - `journal.cmd.attention_to_base_points`
 - `journal.cmd.attention_to_training`
+- `journal.cmd.bond_creature`
 - `journal.cmd.burn_ov`
 - `journal.cmd.burn_quirk`
 - `journal.cmd.buy_ability`
@@ -2322,6 +2338,7 @@
 - `journal.cmd.free_attack`
 - `journal.cmd.gain_fight_comfort`
 - `journal.cmd.gain_pool`
+- `journal.cmd.gauge`
 - `journal.cmd.hit_item`
 - `journal.cmd.journal_note`
 - `journal.cmd.keep_hands`
@@ -2384,6 +2401,7 @@
 - `journal.cmd.run_trigger_action`
 - `journal.cmd.set_ability_choice`
 - `journal.cmd.set_active_stance`
+- `journal.cmd.set_addon_free`
 - `journal.cmd.set_attack_source`
 - `journal.cmd.set_bab_override`
 - `journal.cmd.set_base_speed`
@@ -2423,6 +2441,7 @@
 - `journal.cmd.set_moves`
 - `journal.cmd.set_negative_state`
 - `journal.cmd.set_own_class`
+- `journal.cmd.set_pool_rule`
 - `journal.cmd.set_primary_attack`
 - `journal.cmd.set_race_name`
 - `journal.cmd.set_requirements_met`
@@ -2619,6 +2638,14 @@
 - `journal.undo`
 - `journal.value.activate.day`
 - `journal.value.activate.decade`
+- `journal.value.gauge.empty`
+- `journal.value.gauge.flanked`
+- `journal.value.gauge.gives`
+- `journal.value.gauge.hit`
+- `journal.value.gauge.moved`
+- `journal.value.gauge.still`
+- `journal.value.gauge.vulnerable`
+- `journal.value.gauge.zero`
 - `journal.value.injury.heavy`
 - `journal.value.injury.light`
 - `journal.value.injury.medium`
@@ -3222,6 +3249,13 @@
 - `param.initiative`
 - `param.ref`
 - `param.will`
+- `pool.auto.empty`
+- `pool.auto.flanked`
+- `pool.auto.hit`
+- `pool.auto.moved`
+- `pool.auto.still`
+- `pool.auto.vulnerable`
+- `pool.auto.zero`
 - `pool.by_hand`
 - `pool.from`
 - `pool.restore.combat`
@@ -3230,6 +3264,8 @@
 - `pool.restore.long_rest_down`
 - `pool.restore.manual`
 - `pool.restore.short_rest`
+- `pool.rules`
+- `pool.rules_tip`
 - `pool_action.both`
 - `pool_action.cost`
 - `pool_action.line`
@@ -3267,9 +3303,12 @@
 - `prof.koldun.skills`
 - `prof.mekhanik.craft`
 - `prof.mekhanik.skills`
+- `prof.modes.none`
+- `prof.modes.pick`
 - `prof.next`
 - `prof.next.spell`
 - `prof.next.tower`
+- `prof.reindzher.gifts`
 - `prof.ruined`
 - `prof.spell.high`
 - `prof.spell.max`
@@ -3365,6 +3404,7 @@
 - `quick.kind.macro`
 - `quick.kind.maneuver`
 - `quick.kind.page`
+- `quick.kind.pool`
 - `quick.kind.set`
 - `quick.kind.skill`
 - `quick.kind.spell`
@@ -3381,6 +3421,7 @@
 - `quick.kinds.macro`
 - `quick.kinds.maneuver`
 - `quick.kinds.page`
+- `quick.kinds.pool`
 - `quick.kinds.set`
 - `quick.kinds.skill`
 - `quick.kinds.spell`
@@ -3409,6 +3450,7 @@
 - `quick.pick_note.macro`
 - `quick.pick_note.maneuver`
 - `quick.pick_note.page`
+- `quick.pick_note.pool`
 - `quick.pick_note.set`
 - `quick.pick_note.skill`
 - `quick.pick_note.spell`
@@ -4338,7 +4380,9 @@
 - `statuses.star_on`
 - `statuses.summon`
 - `statuses.summon_rounds`
+- `statuses.this_round`
 - `statuses.tip.cannot_be_flanked`
+- `statuses.tip.cannot_be_surprised`
 - `statuses.tip.effects`
 - `statuses.tip.end`
 - `statuses.tip.one_shot`
@@ -4368,6 +4412,9 @@
 - `std.maneuver.trip.text`
 - `std.tip`
 - `std.with_weapon`
+- `strike.addon`
+- `strike.addon_all`
+- `strike.addon_of`
 - `strike.charges`
 - `strike.damage`
 - `strike.damage_row_tip`
@@ -4378,7 +4425,10 @@
 - `strike.form.cost_balance`
 - `strike.form.cost_mana`
 - `strike.form.cost_spirit`
+- `strike.form.dice_count`
+- `strike.form.dice_size`
 - `strike.form.double`
+- `strike.form.free`
 - `strike.form.hit`
 - `strike.form.kind.any`
 - `strike.form.kind.melee`
@@ -4408,6 +4458,7 @@
 - `strike.wheel.aimed`
 - `strike.wheel.boost_both_tip`
 - `strike.wheel.boost_hit_tip`
+- `strike.wheel.boost_on`
 - `strike.wheel.boost_tip`
 - `strike.wheel.both_tip`
 - `strike.wheel.double`
@@ -4420,6 +4471,7 @@
 - `strike.wheel.no_weapon`
 - `strike.why.charges`
 - `strike.why.condition`
+- `strike.why.pool`
 - `strike.why.short`
 - `strike.word.double`
 - `strike.word.hit`
@@ -4830,10 +4882,13 @@
 - `template.feat_needs`
 - `template.free`
 - `template.free_done`
+- `template.grade.armor`
+- `template.grade.shield`
 - `template.group.family`
 - `template.group.order`
 - `template.group_line`
 - `template.hint`
+- `template.listed`
 - `template.mark`
 - `template.no_finesse`
 - `template.none`
@@ -4843,6 +4898,7 @@
 - `template.own_feat`
 - `template.own_group`
 - `template.own_group_tip`
+- `template.points`
 - `template.price`
 - `template.scores`
 - `template.skill_name`

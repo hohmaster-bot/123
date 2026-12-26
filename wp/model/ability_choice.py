@@ -46,7 +46,8 @@ def options(ch, kind, feat=None):
     if kind == SKILL:
         return tuple((s.name, s.name) for s in ch.skills)
     if kind == LIST and feat is not None:
-        return tuple((x, x) for x in feat.choice_options)
+        own = (feat.choice,) if feat.choice and feat.choice not in feat.choice_options else ()
+        return tuple((x, x) for x in tuple(feat.choice_options) + own)
     if kind == WEAPON:                                   # package 87A2: one weapon of his ("the focus")
         from wp.model import mastery as mst
         return tuple((it.iid, it.name) for it in ch.items if it.kind == "weapon" and mst.can_be_named(it))
@@ -62,6 +63,11 @@ def view(ch):
     """Package 51 (G3): every ability of the character that asks a choice: (fid, title, kind, choice, options)."""
     return tuple((f.fid, f.title or f.fid, f.choice_kind, f.choice, options(ch, f.choice_kind, f))
                  for f in ch.feats if f.choice_kind)
+
+
+def own_words(ch):
+    """The abilities whose choice may be a word of the player (package 88)."""
+    return frozenset(f.fid for f in ch.feats if f.choice_own)
 
 
 def missing(ch):

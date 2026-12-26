@@ -218,7 +218,7 @@ def uses_stacks(status):
 # ------------------------------------------------------------- stacks (package 81, RULES/buffs.md "Stacks")
 # One number per status, Status.stacks (0 = 1). Every AMOUNT of the status counts that many times inside its own
 # source; a status whose formulas read "stacks" already does that and is not multiplied a second time.
-FLAGS = (bo.NO_FLANK, bo.BLOCK_RESTORE, bo.BLOCK_REGEN, bo.BLOCK_ACTION, bo.BLOCK_STAT, bo.BLOCK_BONUS,
+FLAGS = (bo.NO_FLANK, bo.NO_SURPRISE, bo.BLOCK_RESTORE, bo.BLOCK_REGEN, bo.BLOCK_ACTION, bo.BLOCK_STAT, bo.BLOCK_BONUS,
          "parry_cells", "shield_cells", "dex_loss_cells", "spell_armor_penalty_free", "no_iterative", "no_dodge")
 FLAG_PREFIXES = ("switch:", "reminder:", "absorber:")
 

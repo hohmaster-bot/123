@@ -160,6 +160,27 @@ def save_buttons(tr, block):
     return [(k, tr("number." + k), num.signed(n)) for k, n in block["defence"]["saves"].items() if n is not None]
 
 
+def bonds(session):
+    """({"fid", "name", "cid", "animal", "cr", "limit"}, ...): the abilities that bind an animal and who is bound (package 88 C2)."""
+    from wp.model import creature_bond as cb
+    ch, out = session.character, []
+    for f in cb.carriers(ch) if ch else ():
+        c = cb.bound(ch, f.fid)
+        out.append({"fid": f.fid, "name": f.title, "cid": c.cid if c else "", "animal": c.name if c else "",
+                    "cr": c.cr if c else "", "limit": cb.warned(ch, c) if c else None})
+    return tuple(out)
+
+
+def unbound(session):
+    """((id, name), ...) of the creatures that may be bound: not of an ability, no reference card."""
+    return tuple((c.cid, c.name) for c in session.character.creatures if not c.bond and not c.link and not c.card)
+
+
+def animals(session):
+    """The samples of the catalogs to bind."""
+    return tuple(e for e, _origin in templates(session) if "fid" not in e)
+
+
 def templates(session):
     """((entry, where it comes from), ...) of "Call...": the cards of the abilities, then the templates of the catalogs."""
     ch = session.character

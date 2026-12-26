@@ -6,6 +6,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, 
 
 from wp.app import prof_view as pv
 from wp.ui import account_block as ab
+from wp.ui.flow_layout import FlowLayout
 
 parts_of, bonus_entries = pv.parts_of, pv.bonus_entries
 
@@ -65,7 +66,7 @@ class ProfCard(QWidget):
             self.box.addWidget(self.label(tr("prof.next", n=n + 1, what="; ".join(later + grows)), muted=True))
 
     def _name(self, p, ch):
-        if p["kind"] in ("text", "tower"):
+        if p["kind"] in ("text", "tower", "modes"):
             return pv.entry_name(self.session, p["feat"])[0]
         if p["kind"] == "number":
             return self.tr(p["text"], n="+1")
@@ -103,6 +104,24 @@ class ProfCard(QWidget):
         left = pv.ruined(ch, p["ruin"])
         if left:
             self.box.addWidget(self.label(self.tr("prof.ruined", n=left)))
+
+    def _modes(self, p, ch, n):
+        """One of several modes for a session (package 88): it stays until the player takes another one."""
+        rows = pv.modes(ch, p)
+        name, text = pv.entry_name(self.session, p["feat"])
+        on = next((r for r in rows if r["on"]), None)
+        self.box.addWidget(self.label("%s: %s" % (name, on["name"] if on else self.tr("prof.modes.none")), title=True, tip=text))
+        if on is not None:
+            self.box.addWidget(self.label(on["text"], muted=True))
+            for word, value in on["numbers"]:
+                self.box.addWidget(self.label("%s: %d" % (word, value)))
+        self.box.addWidget(self.label(self.tr("prof.modes.pick"), muted=True))
+        holder = QWidget()
+        flow = FlowLayout(holder)
+        for r in rows:
+            flow.addWidget(self.button("mode:" + r["aid"], ("\u2713 " if r["on"] else "") + r["name"], lambda x=r: self.page.run(
+                "use_active", fid=x["fid"], aid=x["aid"]), tip=r["text"]))
+        self.box.addWidget(holder)
 
     def pick_blueprint(self, n):
         dlg = QInputDialog(self.page.block.win)

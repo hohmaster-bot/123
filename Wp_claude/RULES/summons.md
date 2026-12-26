@@ -94,6 +94,14 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
   throw itself, without dice by "It worked".
 - One and the same person has one drone of a kind; the name is asked.
 
+## A bound animal [OWNER, the text of the Рейнджер, package 88 C2]
+- An ability may bind one animal: a sample, one that is there, or an own one. A new bond frees the old animal.
+- Its BAB, saves and maximum HP are not lower than half (down) of the owner's; the better number counts. A higher BAB raises its attacks,
+  CMB and CMD when the card says its own BAB. Natural armor + level / 2 over its own; not at the touch.
+- The bonus of the favoured enemy acts for it while the owner has it on.
+- It is a companion (own actions) and does not run out. Its CR has to be below the level: warned. Once a month: words.
+- Example: hero of level 6, BAB 6, Fort 5, 48 HP; the wolf (13 HP, AC 14): BAB 3, HP 24, AC 17, touch 12. Tests: model/test_p88n.
+
 ## Examples (tests: Wp_claude/tests/model/test_pkg48b.py)
 - A card with HP 13: damage 20 -> -7 (red, kept); heal 5 -> -2; heal 100 -> 13.
 - Lifetime 3: tick -> 2, tick -> 1, tick -> inactive + reminder; the card stays.

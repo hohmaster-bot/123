@@ -2,6 +2,7 @@
 panel (package 74). win = the main window; run(command, **params) = the caller's way to the Session, which also shows a
 refusal and the warnings (Page.run, Block.run)."""
 from wp.app import gear_data as gd
+from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import roll_text as rt
 from wp.app import spell_self
@@ -131,7 +132,10 @@ def use_active(win, run, fid, aid, hover, name):
                         asked=params.get("asked")) if a is not None and not hover.get("on") else None
     r = throw_ui.press(win, run, "use_active", params, moment)
     info = getattr(r, "info", None) or {}
-    if r is not None and r.ok and a is not None and (a.ask_pool or a.tells):
+    if r is not None and r.ok and a is not None and a.rolls and win is not None:       # package 88: a check of the ability
+        rc.put(win, rt.number_check(win.tr, session.character, f, a), a.name)
+        return r, ""
+    if r is not None and r.ok and a is not None and (a.ask_pool or a.tells or a.once_pool and info.get("back")):
         return r, told(win.tr, f, a, info)
     if r.ok and ask and "asked" in info:
         base, typed, total = info["asked"]
@@ -224,6 +228,9 @@ def switch_status(win, run, sid, name, active, duration, full_ticks):
     """A status of the sheet on / off, at once (undo brings it back); its rounds are asked when it has none of its own."""
     if active:
         return run("remove_status", sid=sid)
+    by = qc.button_of(win.session, sid) if win is not None else None
+    if by is not None:                         # package 88: the button of an ability switches it: what comes with the press comes too
+        return run("use_active", fid=by[0], aid=by[1])
     if duration == se.TICKS and not full_ticks:
         from wp.ui.end_field import ask_end
         how = ask_end(win, name)

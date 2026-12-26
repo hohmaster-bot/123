@@ -103,6 +103,11 @@ def cannot_be_flanked(ch):
     return bool(_of(ch, bo.NO_FLANK))
 
 
+def cannot_be_surprised(ch):
+    """Package 88: never flat-footed."""
+    return bool(_of(ch, bo.NO_SURPRISE))
+
+
 def stat_blocked(ch, stat):
     return any(ALL in e.block_stats or stat in e.block_stats for _, e in _of(ch, bo.BLOCK_STAT))
 

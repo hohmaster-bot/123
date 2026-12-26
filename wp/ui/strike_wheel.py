@@ -114,7 +114,7 @@ class StrikeWheel(RadialMenu):
     def _throw(self, host, cell, arm, part, boost):
         win, run, key, rid = self.win, host.run, cell.key, arm.rid
         what, oid = ("maneuver", key[1]) if key[0] == sw.SPECIAL else ("attack", rid)
-        extra = (boost.sid,) if boost is not None else ()
+        extra = boost.sids if boost is not None else ()
         if what == "maneuver" and not cell.hit:            # it rolls nothing: its text, its price and its damage are one press
             return rc.copy_maneuver(win, oid, run=run, record=rid)
         if part == sw.BOTH and len(cell.halves) == 1:      # only one of the two is there
@@ -143,6 +143,10 @@ class StrikeWheel(RadialMenu):
             if not keep:
                 self._leave()
             return host.say("%s: %s" % (cell.name, cell.why))
+        if boost is not None and boost.why:    # package 88: a grey add-on does nothing
+            if not keep:
+                self._leave()
+            return host.say("%s: %s" % (boost.name, boost.why))
         keep = keep and not self._asks(cell, part)
         if keep:
             self.acted = True
@@ -251,6 +255,7 @@ class StrikeWheel(RadialMenu):
         lines = [cell.why, cell.price]
         if boost is not None:
             title += ", " + boost.name
+            lines += [boost.why, tr("strike.wheel.boost_on") if boost.on else ""]
             lines += [tr(BOOST_TIPS[part]) if part in BOOST_TIPS else tr("strike.wheel.boost_tip", text=boost.text), boost.tip]
         else:
             lines.append(tr(TIPS[part]))

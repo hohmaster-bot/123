@@ -11557,6 +11557,18 @@
    "note": "карточка существа, её окно и форма (пакет 89А)"
   },
   {
+   "id": "window:CreatureForm/CreatureForm.plain.cr",
+   "area": "window:CreatureForm",
+   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
    "id": "window:CreatureForm/CreatureForm.plain.flat_footed",
    "area": "window:CreatureForm",
    "label": "Пусто = КД без Ловкости, если она вписана в характеристики",
@@ -17629,6 +17641,18 @@
    "note": "Что будет в ячейке (пакет 74)"
   },
   {
+   "id": "window:QuickChooser/QuickChooser.kinds.pool",
+   "area": "window:QuickChooser",
+   "label": "Ресурсы",
+   "kind": "button",
+   "owner": "QuickChooser",
+   "file": "wp/ui/quick_chooser.py",
+   "frequency": "setup",
+   "target": "quick",
+   "duplicate": "",
+   "note": "Что будет в ячейке (пакет 74)"
+  },
+  {
    "id": "window:QuickChooser/QuickChooser.kinds.set",
    "area": "window:QuickChooser",
    "label": "Наборы",
@@ -19093,6 +19117,42 @@
    "note": "Создание своей вещи (пакет 79b)"
   },
   {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.formulas.dice_count",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Сколько костей (формула)",
+   "kind": "text",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.formulas.dice_size",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Какая кость (формула)",
+   "kind": "text",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
+   "id": "window:ViewDialog:catalog:*/StrikeBox.free",
+   "area": "window:ViewDialog:catalog:*",
+   "label": "Работает на свободных атаках",
+   "kind": "check",
+   "owner": "StrikeBox",
+   "file": "wp/ui/strike_box.py",
+   "frequency": "setup",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Создание своей вещи (пакет 79b)"
+  },
+  {
    "id": "window:ViewDialog:catalog:*/StrikeBox.kind",
    "area": "window:ViewDialog:catalog:*",
    "label": "К каким атакам",
@@ -19809,7 +19869,9 @@
   {
    "id": "adjust_value",
    "files": [
+    "wp/ui/combat_gauge.py",
     "wp/ui/pool_rows.py",
+    "wp/ui/quick_run.py",
     "wp/ui/resources_block.py",
     "wp/ui/tube_logic.py",
     "wp/ui/data/demo.json"
@@ -19822,7 +19884,7 @@
    "id": "after_attack",
    "files": [
     "wp/ui/roll_copy.py",
-    "wp/app/strikes.py"
+    "wp/app/strike_after.py"
    ],
    "frequency": "combat",
    "target": "actions",
@@ -19875,6 +19937,15 @@
    "frequency": "rare",
    "target": "more",
    "note": "Тренировка и внимание"
+  },
+  {
+   "id": "bond_creature",
+   "files": [
+    "wp/ui/bond_block.py"
+   ],
+   "frequency": "rare",
+   "target": "tabs",
+   "note": "Связь с животным, вкладка «Класс» (пакет 88)"
   },
   {
    "id": "burn_ov",
@@ -20938,6 +21009,8 @@
    "id": "pool_action",
    "files": [
     "wp/ui/account_block.py",
+    "wp/ui/combat_gauge.py",
+    "wp/ui/quick_run.py",
     "wp/app/form_tables.py",
     "wp/app/data/forms.json"
    ],
@@ -21319,6 +21392,15 @@
    "note": "Раунд и атаки"
   },
   {
+   "id": "set_addon_free",
+   "files": [
+    "wp/ui/status_list.py"
+   ],
+   "frequency": "rare",
+   "target": "statuses",
+   "note": ""
+  },
+  {
    "id": "set_attack_source",
    "files": [
     "wp/app/data/forms.json"
@@ -21685,6 +21767,15 @@
    "note": "Класс, раса, черты"
   },
   {
+   "id": "set_pool_rule",
+   "files": [
+    "wp/ui/account_block.py"
+   ],
+   "frequency": "rare",
+   "target": "resources",
+   "note": "Что меняет ресурс само (пакет 88)"
+  },
+  {
    "id": "set_primary_attack",
    "files": [],
    "frequency": "editor",
@@ -22041,6 +22132,7 @@
   {
    "id": "summon_from_template",
    "files": [
+    "wp/ui/bond_block.py",
     "wp/ui/creation_gift.py",
     "wp/ui/creature_play.py"
    ],

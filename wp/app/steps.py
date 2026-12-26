@@ -16,6 +16,7 @@ from wp.commands.press_cmds import DEBUFFS, HIT  # noqa: F401 - what a press ask
 from wp.model.character import LogEntry
 from wp.rules_data import rules as rd
 
+GAUGE_LINE = "gauge"
 CANCEL, RETURN, ROLLBACK = "fight_cancel", "fight_return", "fight_rollback"
 PANEL = "quick_layout"
 HITS = ("take_hit", "take_damage")
@@ -85,9 +86,10 @@ class Steps:
         self.settings("profile_set", mode=command.mode, pid=prof.get("id"), **command.fields)
         return now
 
-    def _record(self, before, command, params=None):
-        """The line of the step just made (self.character is the state after it)."""
-        after = self.character
+    def _record(self, before, command, params=None, more=()):
+        """The line of the step just made (self.character is the state after it); more = what followed by itself (package 88): lines of
+        their own, one undo with the command."""
+        after = more[0][1] if more else self.character
         if not before.in_combat:
             if after.in_combat:          # a new fight: the log starts empty
                 self._fight, self.plain_attack = (), None
@@ -96,6 +98,9 @@ class Steps:
         self._fight += (FightLine(self._fight_next, command, entries, before, after,
                                  params=dict(params or {})),)
         self._fight_next += 1
+        for what, was, now in more:
+            self._fight += (FightLine(self._fight_next, GAUGE_LINE, now.log[-1:], was, now, params=dict(what)),)
+            self._fight_next += 1
 
     def map_steps(self, read):
         """Every kept state through `read` (a catalog change that is not undone: wp/app/group_follow.py)."""

@@ -142,6 +142,12 @@ class CreatureCard(QFrame):
         self.bar.setToolTip(self.tr_("creature.bar_tip"))
         self.bar.clicked.connect(lambda _r="": play.set_hp(self.win, self.run, self.cid))
         words.addWidget(self.bar, 0, Qt.AlignLeft)
+        if h["bond"]:                          # package 88 C2
+            lab = QLabel(self.tr_("bond.card", name=h["bond"]))
+            lab.setObjectName("muted")
+            lab.setToolTip(self.tr_("bond.tip"))
+            lab.setWordWrap(True)
+            words.addWidget(lab)
         if h["balance_max"]:
             lab = QLabel("%s %d / %d" % (self.tr_("resource.balance"), h["balance"], h["balance_max"]))
             lab.setObjectName("muted")

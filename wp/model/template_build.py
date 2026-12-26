@@ -50,6 +50,11 @@ def parts(entry, tier_id):
             "defaults": {k: str(a["value"]) for k, a in asks.items() if a.get("value")}}
 
 
+def made_asks(rows):
+    """The asks of a class ability (package 88)."""
+    return tuple(tpl.TemplateAsk(**{k: tuple(v) if isinstance(v, (list, tuple)) else v for k, v in a.items() if k in ASK}) for a in rows)
+
+
 def texts(entry, tier_id):
     """((name of the tier, its words), ...) up to this tier."""
     out = []

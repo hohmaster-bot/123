@@ -3,11 +3,12 @@ from dataclasses import replace
 
 from wp.commands import morale_cmds, status_cmds
 from wp.commands.action_cmds import actions_current, actions_max, pay_press
-from wp.commands.base import CommandError, command, commit
+from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import effects as ef
 from wp.model import weapon_props as wpr
 
 SOURCE = "after:"
+FEAT = "feat:"
 
 
 @command
@@ -35,10 +36,15 @@ def rows(ch, kind, oid, group="", wkind=""):
     for e, line in sln.working(ch):
         if e.gid == group and (not line.kinds or wkind in line.kinds):
             out += [("%s.%s" % (e.gid, line.lid), a) for a in line.after]
+    from wp.model import stance_view as stv
+    out += [(FEAT + f.fid, a) for f in ch.feats for a in f.after if stv.reached(ch, f) and not stv.sleeps(ch, f)
+            and (not a.pays or any(p.pid == a.pays.partition(":")[0] for p in ch.pools))]     # package 88
     return tuple(out)
 
 
 def _find(ch, where, aid):
+    if where.startswith(FEAT):
+        return next((a for f in ch.feats if FEAT + f.fid == where for a in f.after if a.aid == aid), None)
     for m in ch.maneuvers:
         if m.mid == where and m.special is not None:
             return next((a for a in m.special.after if a.aid == aid), None)
@@ -54,6 +60,10 @@ def after_attack(ch, where="", aid="", lid=0):
     if a is None:
         raise CommandError("no button %r" % (aid,), "not_found", values=("after", aid))
     info, new = {}, ch
+    if a.pays:
+        pid, _sep, n = a.pays.partition(":")
+        new = REGISTRY["spend_pool"](ch, pid=pid, n=int(n or 1)).state
+        info["pool"], info["gained"] = next(p.name for p in new.pools if p.pid == pid), -int(n or 1)
     back = min(a.action_back, actions_max(ch) - actions_current(ch)) if ch.in_combat else 0
     if back > 0:
         have = actions_current(ch) + back
@@ -62,6 +72,11 @@ def after_attack(ch, where="", aid="", lid=0):
     if a.morale and ch.in_combat:
         new = morale_cmds.set_morale(new, delta=a.morale).state
         info["morale"] = a.morale
+    pid, _sep, amount = a.pool.partition(":")
+    if pid and any(p.pid == pid for p in new.pools):
+        r = REGISTRY["gain_pool"](new, pid=pid, amount=amount or "1")
+        new = r.state
+        info["pool"], info["gained"] = next(p.name for p in new.pools if p.pid == pid), r.info["gained"]
     entry = dict(a.status)
     if entry.get("name"):
         st = status_cmds._built(entry, None, False, SOURCE + where + "." + aid)

@@ -125,6 +125,8 @@ class Creature:
     every_turn: bool = False           # a reminder at the start of every round of a combat
     most: str = ""                     # a formula: more pieces than that at once are marked on the card
     loses_dex: bool = True             # package 91: from behind, flanked, flat-footed it loses Dex and dodge; off = never
+    cr: str = ""                       # package 88: its challenge rating, words of the player ("1/2"); "" = not said
+    bond: str = ""                     # the ability of the owner it is bound to (model/creature_bond.py); "" = none
     changed: Tuple[str, ...] = ()      # the fields the player changed by hand over the ability
 
     def __post_init__(self):

@@ -160,7 +160,7 @@ def _checked_formula(text):
 def add_own_ability(ch, title="", text="", mode="permanent", charges_max=0, recharge="manual", number_name="",
                     number_formula="", metamagic_circles=0, metamagic_effect="", metamagic_damage_percent=100,
                     level=0, effects=(), resource_name="", resource_max="", resource_restore=us.LONG_REST, price="",
-                    price_amount=1, at_start=False, cost=0, moves=False):
+                    price_amount=1, at_start=False, cost=0, moves=False, strike=None):
     title = str(title).strip()
     if not title:
         raise CommandError("an ability needs a name", "name_required")
@@ -210,6 +210,14 @@ def add_own_ability(ch, title="", text="", mode="permanent", charges_max=0, rech
                                          note=str(text), effects=own_effects),)
         own_effects = ()
         brought = ("statuses:" + sid,)
+    if strike and any(strike.get(k) for k in ("dice", "dice_size", "flat", "hit")):        # package 88: extra damage of an attack
+        for k in ("dice_count", "dice_size", "flat", "hit"):
+            if isinstance(strike.get(k), str) and strike[k]:
+                _checked_formula(strike[k])
+        sid = ids.make_id(title + " strike", [s.sid for s in statuses] + [fid])
+        statuses += (Status(name=title, sid=sid, active=False, source="feat:" + fid, note=str(text), standing="yes",
+                            strike=dict(strike, addon=True)),)
+        brought += ("statuses:" + sid,)
     meta = None
     if int(metamagic_circles or 0) > 0:      # package 54 (owner decision 3): the player's own metamagic feat
         from wp.model.class_types import Metamagic

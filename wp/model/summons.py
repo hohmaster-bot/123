@@ -22,6 +22,7 @@ from wp.core import effects as ef
 from wp.core import formula as fm
 from wp.core.triggers import TriggerNote
 from wp.model import creature_ac as cac
+from wp.model import creature_bond as cb
 from wp.model import creature_gear as cg
 from wp.model import creature_live as cl
 from wp.model import iterative as itv
@@ -35,7 +36,7 @@ ATTACK_MORE = {f.name: f.default for f in fields(CreatureAttack) if f.name in (
     "dtype", "actions", "touch", "save", "dc", "crit_range", "crit_mult", "note", "spends", "bursts", "when")}     # package 89A
 OWNED = {f.name: f.default for f in fields(Creature) if f.name in (
     "keeps", "single", "shares", "weight_off", "size", "bigger", "gear_if", "apart", "every_turn", "most",
-    "loses_dex")}          # package 89B
+    "loses_dex", "cr")}          # package 89B
 ENDED = "summon_ended"
 TURN = "creature_turn"
 PAY = "status_payment"
@@ -85,6 +86,7 @@ def bonuses(ch, cr, ctx=None):
     out = [e.as_bonus(f.title or f.fid, ctx) for f in cr.feats for e in f.effects]
     out += list(ef.bonuses_from(cr.statuses, ctx))
     out += cg.bonuses(ch, cr, ctx) if cr.shares else []
+    out += cb.bonuses(ch, cr) if cr.bond else ()
     if cr.tier == stt.COMPANION:
         for it in cr.inventory:
             if it.equipped or it.in_hands:
@@ -93,10 +95,11 @@ def bonuses(ch, cr, ctx=None):
 
 
 def _plus(ctx, text, bs, *targets):
-    v = value(ctx, text)
-    if v is None:
-        return None
-    return v + sum(bo.total(bs, t) for t in targets)
+    return _with(value(ctx, text), bs, *targets)
+
+
+def _with(v, bs, *targets, more=0):
+    return None if v is None else v + more + sum(bo.total(bs, t) for t in targets)
 
 
 def _max(ch, cr, text, target):
@@ -110,7 +113,7 @@ def _max(ch, cr, text, target):
 
 def hp_max(ch, cr):
     cr = cl.live(ch, cr)
-    return _max(ch, cr, cr.hp_max, "hp_max")
+    return cb.lifted(ch, cr, cb.HP, _max(ch, cr, cr.hp_max, "hp_max"))
 
 
 def balance_max(ch, cr):
@@ -145,13 +148,15 @@ def penalty(ch, cr, group=None):
     return itv.factor(cr.attacks_made, ch) * min(0, int(ch.rules_settings.iterative_step))
 
 
-def attack_rows(ch, cr, bs, ctx, bab):
+def attack_rows(ch, cr, bs, ctx, bab, raised=0):
     out = []
     lines = [(a, None) for a in cr.attacks if there(ctx, a)] + [(a, n) for a, n in cg.weapon_rows(ch, cr, ctx, bab)]
     for a, ready in lines:
         n = value(ctx, a.bonus) if ready is None else ready
         if a.from_bab and bab is not None:
             n = (n or 0) + bab
+        elif n is not None and ready is None:
+            n += raised                        # package 88: the BAB inside its number grows with the bond
         base, more = n, bo.total(bs, bo.ATTACK)
         burst = a.bursts or a.spends and n is None and bool(a.damage)      # no roll to hit: the damage itself uses it up
         out.append({"name": a.name, "text": a.text, "kind": a.kind, "bonus": None if n is None else n + more,
@@ -167,12 +172,14 @@ def numbers(ch, cr):
     cr = cl.live(ch, cr)
     ctx = cl.Context(ch, cr)
     bs = bonuses(ch, cr, ctx)
-    bab = value(ctx, cr.bab)
+    own = value(ctx, cr.bab)
+    bab = cb.lifted(ch, cr, cb.BAB, own)
+    raised = bab - own if own is not None else 0
     return {**cac.numbers(ch, cr, ctx, bs, value, CELLS),
-            "saves": {k: _plus(ctx, cr.saves.get(k, ""), bs, bo.SAVE, bo.SAVE_PREFIX + k) for k in stt.SAVES},
-            "cmd": _plus(ctx, cr.cmd, bs, bo.CMD), "cmb": _plus(ctx, cr.cmb, bs, bo.CMB),
+            "saves": {k: _with(cb.lifted(ch, cr, k, value(ctx, cr.saves.get(k, ""))), bs, bo.SAVE, bo.SAVE_PREFIX + k) for k in stt.SAVES},
+            "cmd": _with(value(ctx, cr.cmd), bs, bo.CMD, more=raised), "cmb": _with(value(ctx, cr.cmb), bs, bo.CMB, more=raised),
             "speeds": {k: _plus(ctx, v, bs, bo.SPEED) for k, v in cr.speeds.items() if value(ctx, v) or not str(v).strip()},
-            "hp_max": hp_max(ch, cr), "bab": bab, "attacks": attack_rows(ch, cr, bs, ctx, bab),
+            "hp_max": hp_max(ch, cr), "bab": bab, "attacks": attack_rows(ch, cr, bs, ctx, bab, raised),
             "skills": tuple((s.name, (value(ctx, s.bonus) or 0) + bo.total(bs, bo.SKILL, skill=s.name))
                             for s in cr.skills)}
 
@@ -188,7 +195,8 @@ def block(ch, cr):
             "tier": cr.tier, "origin_kind": cr.origin_kind, "origin": cr.origin, "template": cr.template,
             "module": cr.module, "actions": actions_left(ch, cr), "actions_max": actions_max(ch, cr),
             "attacks_made": cr.attacks_made, "penalty": penalty(ch, cr), "card": cr.card, "keeps": bool(cr.keeps), "count": cr.count, "most": value(ctx, cr.most),
-            "balance": cr.balance_current, "balance_max": balance_max(ch, cr), "link": cr.link,
+            "balance": cr.balance_current, "balance_max": balance_max(ch, cr), "link": cr.link, "cr": cr.cr,
+            "bond": getattr(cb.carrier(ch, cr), "title", ""),
             "changed": cl.differs(ch, cr), "temp_hp": sum(s.temp_hp_left for s in cr.statuses if s.active),
             "stats": {k: v for k, v in ((a, value(ctx, cr.stats.get(a, ""))) for a in ABILITIES) if v is not None}}
     defence = {**{k: n[k] for k in cac.KEYS}, "saves": n["saves"], "cmd": n["cmd"], "other": tuple((d.name, cl.dice(ctx, d.value)) for d in cr.defences if there(ctx, d)),

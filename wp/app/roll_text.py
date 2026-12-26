@@ -133,7 +133,7 @@ def damage_formula(tr, row, lines=None, mods=PLAIN):
 def mods_words(tr, mods):
     """" x2, maksimum": what is in the damage besides the attack itself ("" = nothing)."""
     out = (" " + tr("strike.word.double")) if mods.double else ""
-    more = ([tr("strike.word.max")] if mods.maxed else []) + ["+" + clean(name) for _d, _f, _t, name in mods.adds if name]
+    more = ([tr("strike.word.max")] if mods.maxed else []) + [clean(name) if name.startswith(tr("strike.addon").lower()) else "+" + clean(name) for _d, _f, _t, name in mods.adds if name]
     return out + "".join(", " + x for x in more + [clean(x) for x in mods.said])
 
 
@@ -231,6 +231,13 @@ def check(tr, session, number, name, fmt=ROLLS):
         return _roll(die() + _term(total), clean(name), "")
     parts = [(nt.row_name(tr, session, r), r["value"]) for r in view["rows"] if r["counted"] and r["value"]]
     return "%s: [[%s%s]]" % (clean(name), die(), _labelled(total, parts))
+
+
+def number_check(tr, ch, feat, a):
+    """1d20 + a number of the ability (package 88)."""
+    from wp.model import class_view as cv
+    n = next((x for x in feat.numbers if x.nid == a.rolls), None)
+    return _roll(die() + _term(cv.formula_value(ch, n.formula) if n is not None else 0), clean(a.name), "")
 
 
 def _strike(tr, row, name, fmt, parts, with_damage, extra_hit=0, mods=PLAIN):

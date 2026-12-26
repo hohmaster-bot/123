@@ -18,6 +18,7 @@ from wp.i18n import i18n
 from wp.ui import components as cp
 from wp.ui import roll_copy as rc
 from wp.ui import arms_menu
+from wp.ui import combat_gauge as cg
 from wp.ui import quick_drag
 from wp.ui import rule_links_ui as rlu
 from wp.app import standard_rows as sdr
@@ -60,8 +61,9 @@ class CombatBlock(Block):
         super().__init__(pid, item, shell)
         self.title.hide()                      # the main button says what the block is
         self.buttons = {}
-        self.top, self.low = FlowLayout(), FlowLayout()
+        self.top, self.low, self.spend_row = FlowLayout(), FlowLayout(), FlowLayout()
         self.box.addLayout(self.top)
+        self.box.addLayout(self.spend_row)     # package 88 B2: what is paid from the resource of the fight
         self.box.addLayout(self.low)
         self.round = QLabel()
         self.round.setObjectName("muted")
@@ -74,6 +76,10 @@ class CombatBlock(Block):
         self.move_count.clicked.connect(lambda _=False: self.correct_moves())
         self._button("ways", self.moves.row)   # package 87A2 D1: the other ways of moving
         self.moves.row.addWidget(self.move_count)
+        self.spenders, self.spender_rows = {}, ()
+        self.gauge = cp.kind(QPushButton(), "segment")      # package 88 B1: a resource the fight itself changes stands with the movement
+        self.gauge.clicked.connect(lambda _=False: self.open_gauge())
+        self.moves.row.addWidget(self.gauge)
         self.top.addWidget(self.moves)
         self._button("zero", self.top)
         self._button("log", self.top)          # package 84 L: the combat log
@@ -218,12 +224,17 @@ class CombatBlock(Block):
         self.buttons["ways"].setToolTip(tr("moving.list_tip"))
         if ch is None:                         # its character was just deleted
             self.move_count.hide()
+            self.gauge.hide()
             return
         self.buttons["move"].setToolTip(tr("move.tip", n=STEP) + ("" if fight else "\n" + tr("move.no_combat")))
+        cg.show(self, tr, fight)
         self.move_count.setVisible(fight)
         self.move_count.setText(tr("move.count", n=ch.moves_round))
         self.move_count.setObjectName("" if ch.moves_round else "muted")
         self.move_count.setToolTip(tr("move.count_tip", n=ch.moves_round, last=ch.moves_last_round))
+
+    def open_gauge(self):
+        return cg.menu(self)
 
     def correct_moves(self):
         ch = self.session.character

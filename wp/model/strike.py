@@ -4,6 +4,12 @@ A switch is a status of the sheet with `strike` (a mapping, all parts may be lef
   max, double        every damage die at its maximum / the whole damage x2 (first the maximum with all bonuses, then x2)
   as_type            the own damage of the attack is of this type (package 87D N6)
   dice, flat, type   an add-on: more dice, a number, its damage type
+  dice_count, dice_size      the dice as two formulas ("pool:x / 2" of "at(moves + 1, 4, 6)"); flat and hit may be formulas too
+  addon              package 88: said as "extra damage", its owner in the hover; shown grey with the reason when it does nothing
+  not_free           an add-on that does not work with free attacks
+  one_of             of the switches with the same word only the largest counts
+  btype              package 88: a typed bonus: only what is above the one of this type that acts already is added
+  covered_by         the id of a status that gives the same already: while it is on, nothing is added
   hit                a number to the attack as well (package 87B: a favoured enemy)
   action_back, morale, give_status, give_pool + give_amount      what the owner gets by the throw
   cost_balance, cost_spirit, cost_mana, cost_pool + cost_pool_amount      its price; its uses = the charges of the status
@@ -12,15 +18,19 @@ A switch is a status of the sheet with `strike` (a mapping, all parts may be lef
   text               said beside the throw
 On = the next damage that it fits has it. One with a price or with uses pays when the damage is thrown and goes off; a free
 one stays on. It is one state: the tick under the attack, the quick panel and the list of statuses show the same."""
+from dataclasses import replace
 from typing import NamedTuple, Tuple
 
 from wp.core import effects as ef
 from wp.core import weapons as wpn
+from wp.model import formulas as fx
 from wp.model import formula_vars as fv
 from wp.model import pool_view as pv
 
 COSTS = ("balance", "spirit", "mana")
 KIND, WEAPON, TECHNIQUE, CONDITION, CHARGES, SHORT = "kind", "weapon", "technique", "condition", "charges", "short"
+FREE = "free"
+FORMULAS = ("flat", "hit")
 
 
 class Target(NamedTuple):
@@ -29,6 +39,7 @@ class Target(NamedTuple):
     group: str = ""
     wkind: str = ""
     maneuver: str = ""
+    free: bool = False                 # an attack out of turn (package 88)
 
 
 class Price(NamedTuple):
@@ -39,8 +50,26 @@ class Price(NamedTuple):
     ref: str = ""
 
 
-def switches(ch):
-    return tuple(s for s in ch.statuses if s.strike)
+def solved(ch, st):
+    """The switch with its formulas as numbers of the character ch (package 88): the moment of the attack."""
+    d, now = st.strike, {}
+    for key in FORMULAS:
+        if isinstance(d.get(key), str):
+            now[key] = fx.safe_value(d[key], ch)
+    if d.get("btype"):
+        from wp.core import bonuses as bo
+        from wp.model import derived_view as dv
+        have = {key: bo.by_type(dv.all_bonuses(ch), target).get(d["btype"], 0) for key, target in (("flat", bo.DAMAGE), ("hit", bo.ATTACK))}
+        now.update({key: max(0, int(now.get(key, d.get(key) or 0)) - have[key]) for key in have if d.get(key)})
+    if d.get("dice_size"):
+        count, size = fx.safe_value(d.get("dice_count", 1), ch), fx.safe_value(d["dice_size"], ch)
+        now["dice"] = "%dd%d" % (count, size) if count > 0 and size > 0 else ""
+    return replace(st, strike=dict(d, **now)) if now else st
+
+
+def switches(ch, then=None):
+    """Every switch of the sheet; its formulas are read at the moment `then` (left out = now)."""
+    return tuple(solved(then or ch, s) for s in ch.statuses if s.strike)
 
 
 def on(ch):
@@ -58,7 +87,12 @@ def words(st, key) -> Tuple[str, ...]:
 
 def adds(st):
     """An add-on: it brings more dice or a number (the outer ring of the wheel)."""
-    return bool(st.strike.get("dice") or st.strike.get("flat") or st.strike.get("hit"))
+    return bool(st.strike.get("dice") or st.strike.get("flat") or st.strike.get("hit") or addon(st))
+
+
+def addon(st):
+    """Package 88: extra damage of a class, a feat, an item: one word for all of them, also seen while it does nothing."""
+    return bool(st.strike.get("addon"))
 
 
 def changes_damage(st):
@@ -92,7 +126,7 @@ def prices(ch, chosen):
 
 def to_hit(ch, target):
     """((name, number), ...) the switches that are on add to an attack of now (package 87B)."""
-    return tuple((s.name, number(s, "hit")) for s in on(ch) if number(s, "hit") and s in chosen(ch, ch, target))
+    return tuple((s.name, number(s, "hit")) for s in chosen(ch, ch, target) if number(s, "hit"))
 
 
 def pays(st):
@@ -107,7 +141,9 @@ def gives(st):
 
 
 def unfit(ch, st, target):
-    """"" = it fits this attack; else kind / weapon / technique (never with this attack)."""
+    """"" = it fits this attack; else kind / weapon / technique / free (never with this attack)."""
+    if target.free and st.strike.get("not_free"):
+        return FREE
     if words(st, "kinds") and target.kind not in words(st, "kinds"):
         return KIND
     if words(st, "maneuvers") and target.maneuver not in words(st, "maneuvers"):
@@ -138,5 +174,21 @@ def grey(now, then, st):
 
 def chosen(now, then, target, extra=()):
     """The switches the damage of this attack takes: the ones that are on (and `extra` ids), fit and work."""
-    return tuple(s for s in switches(now) if (ef.is_effective(s) or s.sid in extra)
-                 and not unfit(then, s, target) and not grey(now, then, s))
+    got = [s for s in switches(now, then) if (ef.is_effective(s) or s.sid in extra)
+           and not unfit(then, s, target) and not grey(now, then, s) and not covered(now, s)]
+    best = {}
+    for s in got:
+        key = s.strike.get("one_of")
+        if key and (key not in best or weight(s) > weight(best[key])):
+            best[key] = s
+    return tuple(s for s in got if not s.strike.get("one_of") or best[s.strike["one_of"]] is s)
+
+
+def weight(st):
+    return number(st, "hit") + number(st, "flat")
+
+
+def covered(ch, st):
+    """Another status gives the same now: the add-on is there already, it is not counted a second time."""
+    sid = st.strike.get("covered_by")
+    return bool(sid) and any(s.sid == sid and ef.is_effective(s) for s in ch.statuses)

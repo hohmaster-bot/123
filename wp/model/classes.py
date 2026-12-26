@@ -57,6 +57,12 @@ def save_base(ch, key):
     return class_save(ci, key, ch.level, ch)
 
 
+def caster_level(ch):
+    """Package 88: the level the spells are cast at: the level of the hero, less what the class says."""
+    ci = info(ch)
+    return max(1, int(ch.level) - ci.caster_less) if ci is not None and ci.caster_less else int(ch.level)
+
+
 def class_part(ch, number):
     """The part of a number the class record gives (Sources: the class row), 0 without a class: "bab", "fort", "ref",
     "will" (a typed_numbers class), "mana" (any class)."""

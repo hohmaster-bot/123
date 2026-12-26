@@ -16,6 +16,7 @@
     "half_damage": "the window of received damage offers a tick: half of this damage (the note says of what); write 1 (package 87C)",
     "shield_off": "above 0: the shield bonus does not count (after an attack with the shield, until the next round; package 87C)",
     "round_actions": "added to the actions every new round of a combat begins with (package 87C, a hymn: -1)",
+    "cannot_be_surprised": "the status \"flat-footed\" does nothing (package 88, Supernatural reflexes); the value is not used, write 1",
     "size_category": "the character counts as this many size categories larger (package 89B); the largest value counts",
     "proficient": "the weapon counts as qualified: no penalty, no techniques (package 89B); a weapon limit counts; write 1",
     "masterwork_held": "a held weapon hits at least as a masterwork one (package 89B); write 1",

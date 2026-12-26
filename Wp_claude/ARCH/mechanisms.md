@@ -841,3 +841,21 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Rules: RULES/weapons.md "The groups of Godbound", RULES/combat.md "Loading", "After an attack".
 - Tests: model/test_p87d_weapons (the tables and the list of the owner), ui/test_p87d_rules, ui/test_p87d_press; breaks/pkg87d.py.
 - Limits: who was hit, killed or lies is said by the player; `props` are read by the attack with the group of the line.
+
+## Extra damage, a gauge, free choices of an ability, modes, a bound animal (package 88)
+- What: an attack add-on; a resource the fight changes by itself; choices a class ability asks; one of N modes for a session; an animal
+  that follows its owner.
+- Data: a status with strike {addon, dice_count, dice_size, flat, hit, btype, one_of, covered_by, condition, not_free}; a pool with
+  `auto`, `auto_off`; an ability entry with `asks` (the asks of a template: weapon_group with upto / hard, grade, listed_skill, feat),
+  `on_still`, `after` (pool, pays, again, says), `choice_own`, `names_choice`, `bond` {part, natural, btype, below}; actives `per_round`,
+  `once_pool`; the class entry `caster_less`; prof_card.json kind "modes".
+- Code: wp/model/strike.py, wp/app/strike_after.py, wp/model/gauge.py, races.take_ability (a Template with group "" keeps the choices),
+  pool_sources.anew, wp/model/creature_bond.py.
+- Commands: set_pool_rule, set_addon_free, bond_creature; summon_from_template / create_creature take `bond`; the line "gauge" is made by
+  commands/gauge_cmds.follow after every command of a combat.
+- Views: wp/ui/combat_gauge.py (the strip and Lite), the cell kind "pool" (app/quick_more.py), strike_wheel (the outer ring), bond_block.py,
+  prof_card, template_block (free choices).
+- Numbers: all in the entries; armor of the bond, floors: Feat.bond.
+- Rules: RULES/classes.md "Скаут", "Рейнджер", RULES/combat.md "Extra damage of an attack", RULES/summons.md "A bound animal".
+- Tests: app/test_p88a, model/test_p88b, test_p88k, test_p88r, test_p88c, test_p88n, ui/test_p88w; breaks/pkg88.py.
+- Limits: distance, anatomy, "in the back" are said by the player; the animal's re-rolls are taken from the owner's charges by hand.

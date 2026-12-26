@@ -34,6 +34,7 @@ from wp.catalog import store as cs
 from wp.commands import CommandError
 from wp.commands import dispatch as character_dispatch
 from wp.commands import journal
+from wp.commands.gauge_cmds import STATES as GAUGE
 from wp.model.character import Character
 from wp.rules_data import rules as rd
 from wp.settings import designs
@@ -369,12 +370,12 @@ class Session(Steps, Designs):
         if command not in NON_UNDOABLE:
             self._push(self.character, command)
         topics = topics_of(command)
-        if [p.source for p in self.character.pools] != [p.source for p in result.state.pools]:
+        if GAUGE in result.info or [p.source for p in self.character.pools] != [p.source for p in result.state.pools]:
             topics = (ALL,)            # package 68: a resource came or went with its carrier: every block reads again
         before, self.character = self.character, result.state
         info = self._ask(before, dict(result.info))
         if command not in NON_UNDOABLE:
-            self._record(before, command, params)
+            self._record(before, command, params, info.pop(GAUGE, ()))
         return self._changed(topics, info)
 
     def _ask(self, before, info):              # the questions of a command, in its undo step

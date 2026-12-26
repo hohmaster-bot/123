@@ -137,6 +137,7 @@ class ResourcesBlock(Block):
             if row is not None:
                 row.name = name
                 row.set_actions(pid, info[pid]["actions"])
+                row.set_auto(pid, info[pid]["auto"])
         return {POOL + ":" + pid: data for pid, _, data in pools + account}
 
     def flask(self, kind):

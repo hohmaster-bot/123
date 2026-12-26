@@ -7,7 +7,7 @@ the stat modifiers given by the caller) it computes on first use:
   trophies of 2 + 3 + 2 slots = 7);
 - the stat modifiers when the caller left them lazy (stat_mod:<s> / <s>_mod);
 - the conditions "cond:<id>" (decision 7): hp_full, bp_full, in_combat, pressure_eq:N, pressure_ge:N, pressure_le:N,
-  pain_ge:N, moved_ge:N, still, wears_le:<armor grade>, charges_left:<kind>:<id>, status_tag:<tag>, can_be_flanked (automatic) and manual:<text> (a checkbox:
+  pain_ge:N, moved_ge:N, pool_ge:<pool id>:N, still, wears_le:<armor grade>, charges_left:<kind>:<id>, status_tag:<tag>, can_be_flanked, can_be_surprised (automatic) and manual:<text> (a checkbox:
   Character.manual_conditions).
 Cycles are NOT blocked (decision 12): a value that is being computed reads 0 while it is computed again (one pass, no
 infinite loop); cycles(ch) finds the effect targets on a cycle so the Sources dialog can warn "cycle in formulas".
@@ -64,7 +64,7 @@ def _sheet(key):
     table = {"hp": lambda c: max(0, int(c.hp_current)), "max_circle": _max_circle, "armor_ac": _armor_ac,      # package 54 (Q366, Q367)
              "hp_max": _pool_max("hp"), "mana_max": _pool_max("mana"), "balance_max": _pool_max("balance"),
              "spirit_max": _pool_max("spirit"), "bp_max": _pool_max("bp"), "comfort_max": _pool_max("comfort"),
-             "speed": bv.speed, "in_combat": lambda c: int(c.in_combat), "base_slots": sn.base_slots, "pain": bv.pain_total, "morale": _morale}
+             "speed": bv.speed, "in_combat": lambda c: int(c.in_combat), "moves": lambda c: int(c.moves_round), "base_speed": lambda c: int(c.base_speed), "base_slots": sn.base_slots, "pain": bv.pain_total, "morale": _morale}
     return table.get(key)
 
 
@@ -94,6 +94,9 @@ def condition(ch, cid):
     if cid == CAN_BE_FLANKED:          # package 81 A3: false with cannot_be_flanked (a class, a race, a stance)
         from wp.model import blocks as blk
         return not blk.cannot_be_flanked(ch)
+    if cid == CAN_BE_SURPRISED:        # package 88: false with cannot_be_surprised
+        from wp.model import blocks as blk
+        return not blk.cannot_be_surprised(ch)
     for prefix, test in (("pressure_eq:", lambda a, b: a == b), ("pressure_ge:", lambda a, b: a >= b),
                          ("pressure_le:", lambda a, b: a <= b)):
         if cid.startswith(prefix):
@@ -104,6 +107,9 @@ def condition(ch, cid):
     if cid.startswith("moved_ge:"):
         n = _number_after(cid, "moved_ge:")
         return n is not None and ch.moves_round >= n
+    if cid.startswith(POOL_GE):            # package 88: "pool_ge:tempo:2"
+        pid, n = pool_need(cid)
+        return n is not None and pool_current(ch, pid) >= n
     if cid.startswith(WEARS):              # package 87A2: "wears_le:light" = light armor or none
         from wp.model import grades
         return grades.wears_le(ch, cid[len(WEARS):])
@@ -121,10 +127,18 @@ def condition(ch, cid):
 
 
 CHARGES_LEFT = "charges_left:"
+POOL_GE = "pool_ge:"
 CAN_BE_FLANKED = "can_be_flanked"
+CAN_BE_SURPRISED = "can_be_surprised"
 STATUS_TAG = "status_tag:"
 STANCE = "stance:"
 WEARS = "wears_le:"
+
+
+def pool_need(cid):
+    """(the pool, the number it needs) of a condition pool_ge; ("", None) = another condition."""
+    pid, _sep, n = cid[len(POOL_GE):].rpartition(":") if cid.startswith(POOL_GE) else ("", "", "")
+    return (pid, int(n)) if pid and n.isdigit() else ("", None)
 
 
 def _charges_left(ch, ref):

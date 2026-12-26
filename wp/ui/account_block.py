@@ -66,6 +66,27 @@ def clear(lay):
             w.deleteLater()
 
 
+def rules_menu(owner, tr, win, pid, rows, at=None):
+    """What changes the resource by itself in a combat (package 88), each with a tick; {cause: action}."""
+    menu = QMenu(at or win)
+    menu.setAttribute(Qt.WA_DeleteOnClose)
+    acts = rule_actions(menu, owner, tr, pid, rows)
+    if not win.quiet and at is not None:
+        menu.popup(at.mapToGlobal(at.rect().bottomLeft()))
+    owner.menu = menu
+    return acts
+
+
+def rule_actions(menu, owner, tr, pid, rows):
+    acts = {}
+    for cause, on in rows:
+        acts[cause] = menu.addAction(tr("pool.auto." + cause))
+        acts[cause].setCheckable(True)
+        acts[cause].setChecked(on)
+        acts[cause].toggled.connect(lambda v, c=cause: owner.run("set_pool_rule", pid=pid, rule=c, on=v))
+    return acts
+
+
 class RerollRows(QWidget):
     def __init__(self, block):
         super().__init__()

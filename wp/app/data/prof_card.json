@@ -1,7 +1,19 @@
 {
  "format": 1,
- "note": "Package 86 W: the card \"Professionalism\" of the class tab. A class with its own professionalism: parts, each from a level. kinds: text (an ability of the class: its name, the hover has the words), words (i18n key), active (a button of an active ability), spell (choose for free: one per level), number (a number of a class ability), tower (the wizard's tower), factory (a thing made without a cost, package 89B; ruin = the pool that counts the rests until it is back). A later kind 'one of N modes at the start of a session' fits the same list.",
+ "note": "Package 86 W: the card \"Professionalism\" of the class tab. A class with its own professionalism: parts, each from a level. kinds: text (an ability of the class: its name, the hover has the words), words (i18n key), active (a button of an active ability), spell (choose for free: one per level), number (a number of a class ability), tower (the wizard's tower), factory (a thing made without a cost, package 89B; ruin = the pool that counts the rests until it is back). modes (package 88: one of N modes for a session = the buttons of the ability).",
  "classes": {
+  "reindzher": [
+   {
+    "kind": "words",
+    "level": 1,
+    "text": "prof.reindzher.gifts"
+   },
+   {
+    "kind": "modes",
+    "level": 1,
+    "feat": "reind_focus"
+   }
+  ],
   "mekhanik": [
    {
     "kind": "words",

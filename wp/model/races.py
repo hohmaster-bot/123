@@ -70,7 +70,7 @@ def _numbers(a):
 
 
 PRESS_TEXT = ("choose", "status_amount", "needs_status", "free_while", "ends_status", "ask_pool", "needs_cond",
-              "status_pay_every", "status_rounds", "spend_too", "rest", "injury", "unless_status", "ask_max", "actions_by", "to_cards", "lets_out", "back_actions")
+              "status_pay_every", "status_rounds", "spend_too", "rest", "injury", "unless_status", "ask_max", "actions_by", "to_cards", "lets_out", "back_actions", "per_round", "once_pool", "rolls")
 
 
 def _press(x):
@@ -106,6 +106,7 @@ def _creatures(a):
 def ability_feat(rid, a, source=None):
     """The feat of a race ability; package 45: a class ability too (source class:<id>, with its choice group, pick
     hint, minimum level, class level and formula numbers)."""
+    from wp.model.group_sources import _after
     return Feat(fid=a["id"], title=a.get("name", a["id"]), source=source or source_of(rid),
                 cost=int(a.get("price", 0)), effects=_effects(a), triggers=_triggers(a), text=a.get("text", ""),
                 needs=a.get("needs", ""), held_by=a.get("held_by", ""), usage=_usage(a),
@@ -113,10 +114,11 @@ def ability_feat(rid, a, source=None):
                 group=str(a.get("group", "")), pick=str(a.get("pick", "")), min_level=int(a.get("min_level", 0)),
                 class_level=int(a.get("level", 0)), numbers=_numbers(a), excludes=tuple(a.get("excludes", ())),
                 option=str(a.get("option", "")), points=int(a.get("points", 1)), limit=str(a.get("limit", "")),
-                choice_kind=str(a.get("choice", "")),
+                choice_kind=str(a.get("choice", "")), choice_own=bool(a.get("choice_own", False)), names_choice=str(a.get("names_choice", "")),
                 choice_tier=str(a.get("choice_tier", "")), actives=_actives(a),
                 natural_attacks=na.from_data(a.get("natural_attacks")),
-                creatures=_creatures(a),
+                after=_after(a.get("after")), at_start=bool(a.get("at_start", False)), creatures=_creatures(a), on_still=tuple(sorted((str(k), str(v)) for k, v in a.get("on_still", {}).items())),
+                bond=tuple(sorted((str(k), str(v)) for k, v in a.get("bond", {}).items())),
                 grants=tuple(sorted((str(k), str(v)) for k, v in a.get("grants", {}).items())),
                 each_cycle=tuple(str(x) for x in a.get("each_cycle", ())), rest_note=str(a.get("rest_note", "")), does=str(a.get("does", "")), choice_options=tuple(str(x) for x in a.get("choice_options", ())))
 
@@ -149,7 +151,8 @@ def _pool(rid, p, source=None):
     return ResourcePool(p["id"], p.get("name", p["id"]), p.get("max", 0), int(p.get("current", 0)),
                         p.get("restore", "manual"), source or source_of(rid), where=rt.where_of(p.get("where")),
                         order=int(p.get("order", 0)), icon=str(p.get("icon", "")), remind=bool(p.get("remind", False)),
-                        actions=rt.actions_from_data(p.get("actions")))   # package 68
+                        actions=rt.actions_from_data(p.get("actions")),   # package 68
+                        auto=tuple(str(x) for x in p.get("auto", ())), auto_off=tuple(str(x) for x in p.get("auto_off", ())))
 
 
 def _quirk(rid, q, source=None):
@@ -176,6 +179,11 @@ def take_ability(ch, rid, a, cost=None, source=None):
     langs = rl.languages(a.get("languages", ()), ch.languages)
     brought += ["languages:" + lg.lid for lg in langs]
     fields["languages"] = ch.languages + langs
+    if a.get("asks") and not any(t.tid == a["id"] for t in ch.templates):      # package 88: its free choices
+        from wp.model import template_build as tb
+        from wp.model.template import Template
+        fields["templates"] = ch.templates + (Template(a["id"], str(a.get("name", a["id"])), asks=tb.made_asks(a["asks"])),)
+        brought.append("templates:" + a["id"])
     if a.get("speed") is not None:
         brought.append("base_speed:%d" % int(ch.base_speed))
         fields["base_speed"] = int(a["speed"])

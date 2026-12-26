@@ -52,6 +52,14 @@ def active(ch, part):
     return None if a is None else (f.fid, a.aid, a.text)
 
 
+def modes(ch, part):
+    """({"fid", "aid", "name", "text", "on", "numbers"}, ...): the modes of an ability = its buttons, each with its status."""
+    from wp.model import actives as ac
+    f = _feat(ch, part["feat"])
+    return () if f is None else tuple({"fid": f.fid, "aid": a.aid, "name": a.name.split(": ", 1)[-1], "text": a.text,
+                                       "on": bool(ac.running(ch, a.add_status)), "numbers": ac._numbers(ch, f, a)} for a in f.actives)
+
+
 FACTORY = "factory"                    # the tag of the thing and the id of the bonus the factory made
 BLUEPRINTS = ("weapons", "armor_shields", "items")
 

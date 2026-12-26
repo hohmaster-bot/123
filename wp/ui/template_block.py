@@ -138,7 +138,7 @@ def choices(tr, session, do, locked=False, own=None):
 def _choice(tr, r, do):
     focus = "ask_%s_%s" % (r["tid"], r["key"])
     send = lambda value, label="": do(r["tid"], r["key"], value, label)
-    if r["kind"] == td.GROUP:
+    if r["kind"] in td.LISTS:
         return combo(r["options"], r["value"], send, focus, tr("creation.choose"))
     if r["kind"] == td.FEAT:
         own = r["value"] == td.own_feat(r["tid"], r["key"])
@@ -201,7 +201,7 @@ class TemplateCard(QWidget):
         cw.clear(self.box)
         mine = [t for t in ch.templates if t.group]
         can = s.editor_mode and td.entries(s)
-        self.setVisible(bool(mine or can))
+        self.setVisible(bool(mine or can or td.asks(s)))           # package 88: a class ability has free choices too
         for t in mine:
             box, lay = cw.frame(tr("template.card", name=t.name, tier=t.tier_name))
             words = cw.label(short(t.text), "muted")

@@ -749,6 +749,8 @@
   ],
   "reload_weapon": ["attacks", "combat", "resources", "items", "maneuvers", "statuses", "log"],
   "after_attack": ["all"],
+  "set_pool_rule": ["resources", "combat", "log"],
+  "set_addon_free": ["statuses", "combat", "log"],
   "use_standard": ["attacks", "combat", "resources", "maneuvers", "statuses", "log"],
   "mark_start": [
    "all"
@@ -1304,6 +1306,11 @@
    "log"
   ],
   "edit_creature": [
+   "summons",
+   "statuses",
+   "log"
+  ],
+  "bond_creature": [
    "summons",
    "statuses",
    "log"

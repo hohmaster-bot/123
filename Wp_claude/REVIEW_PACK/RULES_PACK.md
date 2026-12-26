@@ -807,6 +807,15 @@ same tick. A free attack by a maneuver is not built.
 - A maneuver against so many targets, a maneuver AND an attack by one press (Хвост дракона, Сноп).
 - A penalty after the first use in this combat (the net: -4), gone with the next combat.
 
+#### Extra damage of an attack [OWNER 2026-12-24 / 25, package 88 A]
+- A class ability, a feat, a status may bring it. The word is always «Доп. урон» [OWNER 14:56], the source stands in the hover.
+- It is read before the press: the movement of the technique itself does not count for its own die [OWNER].
+- In the wheel it has a part only for what it changes [OWNER 23:41]: only the damage = one part, attack and damage = three.
+- A press of the part = this one attack; switched on = every attack; both together count once. Of several favoured enemies the largest.
+- Grey with its reason while its condition does not hold; a grey one adds nothing. "Within 30 feet, with an anatomy" is only said.
+- Free attacks have it too; a tick (the right button on it) switches that off [OWNER: "probably yes"].
+- Example: weapon 1d8+4, pace 3, one movement: 1d8+4+1d6. Tests: app/test_p88a.
+
 ## File: buffs.md
 
 ### Buffs / effects [OWNER]
@@ -1821,6 +1830,30 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
   says so; with the mark it only takes the mark away. Drunk while thirsty: it goes at once. While thirsty the fencing, the given
   steps of the group and the buttons with spirit do not work; the bite and Dexterity 18 stay. A new character is not thirsty.
 - «1 БП вместо короткого отдыха» (Хенок): what a short rest gives, for 1 BP. Tests: model/test_p87c_templates.
+
+#### Скаут (skaut.txt) [OWNER 2026-12-24 / 25, package 88 B]
+- The pace: 0 .. level + 1. It does not run out by itself and not at the end of a combat [OWNER 14:15]; "empty at the zero initiative" is a
+  tick, off by default. In a combat only, by itself: +1 a movement, -1 a received damage whatever takes it (HP, temporary HP, balance
+  [OWNER 13:38]), -1 a Vulnerability, -1 flanked when a round begins, everything after a round without a movement, everything when the
+  balance falls to 0 into the trauma; each once a hit. By a press: in the back / close to an ally / killed; through the cell of an
+  enemy once a round. Each cause can be switched off; each is a line of the log of its own.
+- Spending, 1 point each: Рывок (speed +5, not more than his own speed; +2 to the skills of moving), Импульс (dodge +1 against melee,
+  Fort +1), Реакция (dodge +2 against ranged, Ref +1), Адаптация (attack +1, Will +1): they add up and go at the next round.
+- Прессинг = extra damage (combat.md "Extra damage of an attack"): from pace 2; the die by the movements of the round before the press
+  1d4 / 1d6 / 1d8 / 1d12; dice = pace / 2.
+- Кипящая кровь (level 2): a round without a movement ends: level + pace (counted before the loss) temporary HP and damage, only with pace > 0.
+- Example: level 2, maximum 3; two movements: pace 2, 1d8; a hit: pace 1, the add-on is grey. Tests: model/test_p88b, test_p88k, app/test_p88a.
+
+#### Рейнджер (reindzher.txt) [OWNER 2026-12-24 / 25, package 88 C]
+- Every professionalism: a weapon group (weapons.md "A group as a gift", not above Expert 2 [OWNER 13:51], difficulty up to 2), a step of
+  armor or shields, 2 points of one skill or one skill of the list advanced. X of the focus = the number of professionalisms.
+- The focus: one of five modes, it stays until another is chosen [OWNER]; chosen again it starts anew. Clash: X charges; after an attack
+  "the roll again (-1)" and "+10 to the confirmation (-1)"; a favoured enemy switched on gives its bonus as charges once a combat.
+- The favoured enemy: +2, at level 5 a second one and +2 for the first: damage, attack, saves, CMD, AC and the skills of the text while it
+  is on; of several only the largest; off with the combat. The same as extra damage of one attack.
+- The style (levels 2 and 5): a feat without its conditions / four steps of weapons as he likes [OWNER] / words.
+- Spells from level 4: caster level = level - 3; mana 1, 2, 3, 5, 7 ... from level 4 (the table of the Проклятый [OWNER 14:56]).
+- The bound animal: summons.md "A bound animal". Tests: model/test_p88r, test_p88c, test_p88n, ui/test_p88w.
 
 ## File: resources.md
 
@@ -4113,6 +4146,14 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
   throw itself, without dice by "It worked".
 - One and the same person has one drone of a kind; the name is asked.
 
+#### A bound animal [OWNER, the text of the Рейнджер, package 88 C2]
+- An ability may bind one animal: a sample, one that is there, or an own one. A new bond frees the old animal.
+- Its BAB, saves and maximum HP are not lower than half (down) of the owner's; the better number counts. A higher BAB raises its attacks,
+  CMB and CMD when the card says its own BAB. Natural armor + level / 2 over its own; not at the touch.
+- The bonus of the favoured enemy acts for it while the owner has it on.
+- It is a companion (own actions) and does not run out. Its CR has to be below the level: warned. Once a month: words.
+- Example: hero of level 6, BAB 6, Fort 5, 48 HP; the wolf (13 HP, AC 14): BAB 3, HP 24, AC 17, touch 12. Tests: model/test_p88n.
+
 #### Examples (tests: Wp_claude/tests/model/test_pkg48b.py)
 - A card with HP 13: damage 20 -> -7 (red, kept); heal 5 -> -2; heal 100 -> 13.
 - Lifetime 3: tick -> 2, tick -> 1, tick -> inactive + reminder; the card stays.
@@ -4517,6 +4558,7 @@ Every number can be changed per character (rules_settings). Values as shipped.
 | base_slots | base slots |
 | bp_max | max BP |
 | cannot_be_flanked | you cannot be flanked; the value is not used, write 1 |
+| cannot_be_surprised | the status "flat-footed" does nothing (package 88, Supernatural reflexes); the value is not used, write 1 |
 | check: | an ability check (check:con): situational texts only, the sheet has no check number (package 38, Endurance) |
 | comfort_max | max comfort |
 | comfort_rate_bonus | training per comfort point in exchange_comfort |

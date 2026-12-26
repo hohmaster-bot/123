@@ -1,0 +1,144 @@
+{
+ "kind": "packs",
+ "format": 1,
+ "title": "reindzher",
+ "counter": 0,
+ "retired": [],
+ "meta": {
+  "note": "Package 88: the class Рейнджер, module godbound."
+ },
+ "source": {
+  "id": "godbound",
+  "name": "Godbound",
+  "name_i18n": {
+   "en": "Godbound"
+  }
+ },
+ "entries": [
+  {
+   "id": "reindzher_1",
+   "name": "Рейнджер, уровень 1 (база)",
+   "name_en": "Reindzher level 1 (base)",
+   "pack_kind": "class_level",
+   "entries": [
+    "classes:reindzher",
+    "class_abilities:reind_foe",
+    "class_abilities:reind_tracks",
+    "class_abilities:reind_bond",
+    "class_abilities:reind_empathy"
+   ],
+   "module": "godbound"
+  },
+  {
+   "id": "reindzher_3",
+   "name": "Рейнджер, уровень 3",
+   "name_en": "Reindzher level 3",
+   "pack_kind": "class_level",
+   "entries": [
+    "class_abilities:reind_tireless",
+    "class_abilities:reind_land"
+   ],
+   "module": "godbound"
+  },
+  {
+   "id": "reindzher_4",
+   "name": "Рейнджер, уровень 4",
+   "name_en": "Reindzher level 4",
+   "pack_kind": "class_level",
+   "entries": [
+    "class_abilities:reind_spells",
+    "class_abilities:reind_paths"
+   ],
+   "module": "godbound"
+  },
+  {
+   "id": "reindzher_5",
+   "name": "Рейнджер, уровень 5",
+   "name_en": "Reindzher level 5",
+   "pack_kind": "class_level",
+   "entries": [
+    "class_abilities:reind_second_foe"
+   ],
+   "module": "godbound"
+  },
+  {
+   "id": "reindzher_prof_1",
+   "name": "Профессионализм Рейнджер 1",
+   "name_en": "Professionalism Reindzher 1",
+   "pack_kind": "class_prof",
+   "class": "reindzher",
+   "number": 1,
+   "entries": [
+    "class_abilities:reind_prof1",
+    "class_abilities:reind_focus"
+   ],
+   "reminder": "Профессионализм 1: выберите оружейную группу, ступень доспехов или щитов и навык в строках «Бесплатно». X «Концентрации на задании» растёт сам.",
+   "module": "godbound"
+  },
+  {
+   "id": "reindzher_prof_2",
+   "name": "Профессионализм Рейнджер 2",
+   "name_en": "Professionalism Reindzher 2",
+   "pack_kind": "class_prof",
+   "class": "reindzher",
+   "number": 2,
+   "entries": [
+    "class_abilities:reind_prof2"
+   ],
+   "reminder": "Профессионализм 2: выберите оружейную группу, ступень доспехов или щитов и навык в строках «Бесплатно». X «Концентрации на задании» растёт сам.",
+   "module": "godbound"
+  },
+  {
+   "id": "reindzher_prof_3",
+   "name": "Профессионализм Рейнджер 3",
+   "name_en": "Professionalism Reindzher 3",
+   "pack_kind": "class_prof",
+   "class": "reindzher",
+   "number": 3,
+   "entries": [
+    "class_abilities:reind_prof3"
+   ],
+   "reminder": "Профессионализм 3: выберите оружейную группу, ступень доспехов или щитов и навык в строках «Бесплатно». X «Концентрации на задании» растёт сам.",
+   "module": "godbound"
+  },
+  {
+   "id": "reindzher_prof_4",
+   "name": "Профессионализм Рейнджер 4",
+   "name_en": "Professionalism Reindzher 4",
+   "pack_kind": "class_prof",
+   "class": "reindzher",
+   "number": 4,
+   "entries": [
+    "class_abilities:reind_prof4"
+   ],
+   "reminder": "Профессионализм 4: выберите оружейную группу, ступень доспехов или щитов и навык в строках «Бесплатно». X «Концентрации на задании» растёт сам.",
+   "module": "godbound"
+  },
+  {
+   "id": "reindzher_prof_5",
+   "name": "Профессионализм Рейнджер 5",
+   "name_en": "Professionalism Reindzher 5",
+   "pack_kind": "class_prof",
+   "class": "reindzher",
+   "number": 5,
+   "entries": [
+    "class_abilities:reind_prof5"
+   ],
+   "reminder": "Профессионализм 5: выберите оружейную группу, ступень доспехов или щитов и навык в строках «Бесплатно». X «Концентрации на задании» растёт сам.",
+   "module": "godbound"
+  },
+  {
+   "id": "reindzher_prof_6",
+   "name": "Профессионализм Рейнджер 6",
+   "name_en": "Professionalism Reindzher 6",
+   "pack_kind": "class_prof",
+   "class": "reindzher",
+   "number": 6,
+   "entries": [
+    "class_abilities:reind_prof6"
+   ],
+   "reminder": "Профессионализм 6: выберите оружейную группу, ступень доспехов или щитов и навык в строках «Бесплатно». X «Концентрации на задании» растёт сам.",
+   "module": "godbound"
+  }
+ ]
+}

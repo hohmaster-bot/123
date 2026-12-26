@@ -31,10 +31,10 @@ from wp.i18n import i18n
 from wp.i18n import numbers as num
 
 CLASSIC, LAYOUT = "classic", "quick_layout"
-COMMAND, MACRO, STATUS, SPELL, ABILITY, ITEM, SKILL, BONUS, PAGE, ATTACK, MANEUVER, STANCE, STANDARD, SET, CREATURE = KINDS = (
+COMMAND, MACRO, STATUS, SPELL, ABILITY, ITEM, SKILL, BONUS, PAGE, ATTACK, MANEUVER, STANCE, STANDARD, SET, CREATURE, POOL = KINDS = (
     "command", "macro", "status", "spell", "ability", "item", "skill", "bonus", "page", "attack", "maneuver", "stance",
-    "standard", "set", "creature")
-MORE = (PAGE, ATTACK, MANEUVER, STANCE, STANDARD, SET, CREATURE)        # package 79: wp/app/quick_more.py
+    "standard", "set", "creature", "pool")
+MORE = (PAGE, ATTACK, MANEUVER, STANCE, STANDARD, SET, CREATURE, POOL)        # package 79: wp/app/quick_more.py
 RESOURCE_GROUP = "resource:"           # a quick button under a resource (package 33) stays there
 KEYS = "1234567890"                    # the keys of a row, in the order of the keyboard
 SECOND = "Ctrl+"                       # the modifier of the second row
@@ -183,6 +183,11 @@ def ability(session, ref):
         return None
     sid = next((b.split(":", 1)[1] for b in f.brought if b.startswith("statuses:")), "")
     return f, a, _by(session.character.statuses, "sid", sid) if sid else None
+
+
+def button_of(session, sid):
+    """(ability, its button) that switches this status on and off, or None (package 88)."""
+    return next(((f.fid, a.aid) for f in session.character.feats for a in getattr(f, "actives", ()) if a.toggle and a.add_status == sid), None)
 
 
 def active_hover(session, f, a):
@@ -377,7 +382,7 @@ def _status(session, tr, lang, cell):
     text = NL.join(sl.effect_lines(tr, session.character, ef.effects_of(st), st.name))
     if st.strike:                          # package 87A M6c: a switch of the damage says what it does and why it does nothing
         from wp.app import strikes
-        text = strikes.describe(tr, session.character, st)
+        text = strikes.describe(tr, session.character, strikes.stk.solved(session.character, st))
         idle = strikes.idle(tr, session, st)
         return State(ef.shown_name(st), count, bool(idle), st.active, idle, text, _picture(session, STATUS, st.sid))
     return State(ef.shown_name(st), count, dim and not st.active, st.active, why if not st.active else "", text,

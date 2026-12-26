@@ -14,6 +14,7 @@ from wp.ui import components as cp
 from wp.ui import creation_abilities
 from wp.ui import creation_widgets as cw
 from wp.ui import creation_gift as gb
+from wp.ui.dialogs import chosen_word
 from wp.ui.flow_layout import FlowLayout
 from wp.ui.options_dialog import OptionRows
 
@@ -83,8 +84,12 @@ class PickPage(cw.Page):
                 combo.addItem(tr(key) if kind in ("stat", "list") else key if kind in ("weapon", "held") else rows.skill_name(tr, v), v)
             combo.setCurrentIndex(max(0, combo.findData(value)))
             combo.setProperty(cw.FOCUS, "choice_" + fid)
-            combo.activated.connect(lambda _=0, c=combo, f=fid: QTimer.singleShot(
-                0, lambda: self.run("set_ability_choice", fid=f, value=c.currentData(), of=of)))
+            send = lambda c=combo, f=fid: QTimer.singleShot(0, c, lambda: self.run("set_ability_choice", fid=f, value=chosen_word(c), of=of))
+            combo.activated.connect(lambda _=0, go=send: go())
+            if fid in self.session.view("choices")["own"]:                 # package 88: or a word of the player
+                combo.setEditable(True)
+                combo.setToolTip(tr("choices.own_tip"))
+                combo.lineEdit().editingFinished.connect(lambda go=send, c=combo, v=value: chosen_word(c) != v and go())
             lay.addWidget(cw.label(title, "block_title"))
             if not value:
                 lay.addWidget(cw.label("%s %s" % (cp.KINDS["signs"]["warning"], tr("creation.open_choice")), "warning"))

@@ -8,6 +8,7 @@ charges or mana for a summon stays manual (owner).
 - create_creature(fields): an own creature from the card fields (the same field names as a template).
 - edit_creature(cid, fields): the given card fields replaced (the id never changes; the current HP and the active
   flag only through their own commands).
+- bond_creature(cid, fid): bound to an ability (package 88 C2); the two above take `bond` too.
 - remove_creature(cid): removes the card; the Session runs it only in the editor mode (EDITOR_ONLY), like the other
   removals.
 - creature_damage(cid, amount) / creature_heal(cid, amount) / set_creature_hp(cid, value): HP may go to 0 or below
@@ -25,7 +26,7 @@ from wp.model import summons as sm
 
 EDITOR_ONLY = ("remove_creature",)
 NUMBER_FIELDS = ("hp_max", "ac", "touch", "flat_footed", "cmd", "cmb", "bab", "balance")
-STATE_FIELDS = ("cid", "id", "hp_current", "active", "rounds_left", "template", "link")
+STATE_FIELDS = ("cid", "id", "hp_current", "active", "rounds_left", "template", "link", "bond")
 ASKED = "@asked"
 GIVEN = "own:"                         # package 89B: a thing of the owner in the hands of a creature keeps its id after this
 ENTRY_FIELD = {"abilities": "feats"}       # the word of a template -> the field of the card
@@ -53,15 +54,25 @@ def _formulas(fields):
         raise CommandError("an AC cell is 1-4 or 6-9", "bad_cell", values=(tuple(fields.get("ac_cells", {})),))
 
 
-def _new(ch, fields, template=""):
+def _new(ch, fields, template="", bond=""):
     _formulas(fields)
     if not str(fields.get("name", "")).strip():
         raise CommandError("a creature needs a name", "creature_needs_name")
     n = ch.creature_counter + 1
     data = {k: v for k, v in dict(fields).items() if k not in STATE_FIELDS}
     cr = sm.from_entry(dict(data, template=template), "cr%d" % n)
+    if bond:
+        ch, cr = tied(ch, cr, bond)
     cr = _full(ch, cr)
     return replace(ch, creatures=ch.creatures + (cr,), creature_counter=n), cr
+
+
+def tied(ch, cr, fid):
+    """(the character, the card) bound to this ability; the animal bound before is free (package 88 C2: one at a time)."""
+    if not any(f.fid == fid and f.bond for f in ch.feats):
+        raise CommandError("no ability that binds an animal: %r" % (fid,), "not_found", values=("feats", fid))
+    return replace(ch, creatures=tuple(replace(c, bond="") if c.bond == fid else c for c in ch.creatures)), replace(
+        cr, bond=fid, tier=stt.COMPANION, rounds=0, rounds_left=0)       # no summoning: it does not run out and acts by itself
 
 
 def _full(ch, cr):
@@ -130,16 +141,16 @@ def taken(ch, entry):
 
 
 @command
-def summon_from_template(ch, entry=None):
+def summon_from_template(ch, entry=None, bond=""):
     if not entry:
         raise CommandError("no template given", "no_entry_given")
-    new, cr = _new(ch, entry, str(entry.get("id", "")))
+    new, cr = _new(ch, entry, str(entry.get("id", "")), bond)
     return commit(new, "summon_from_template", "%s from %s" % (cr.cid, entry.get("id", "")), {"id": cr.cid})
 
 
 @command
-def create_creature(ch, fields=None):
-    new, cr = _new(ch, dict(fields or {}))
+def create_creature(ch, fields=None, bond=""):
+    new, cr = _new(ch, dict(fields or {}), bond=bond)
     return commit(new, "create_creature", cr.cid, {"id": cr.cid})
 
 
@@ -165,6 +176,17 @@ def edit_creature(ch, cid="", fields=None):
         names = [ENTRY_FIELD.get(k, k) for k in fields if fields[k] != old.get(k)]
         new = replace(new, changed=cr.changed + tuple(n for n in names if n not in cr.changed and n in cl.field_names()))
     return commit(_put(ch, new), "edit_creature", "%s %s" % (cid, ",".join(sorted(fields)) or "-"))
+
+
+@command
+def bond_creature(ch, cid="", fid=""):
+    """An animal is bound to the ability fid ("" = the bond ends). A whole animal stays whole: its maximum may grow."""
+    cr, was = _find(ch, cid), sm.hp_max(ch, _find(ch, cid))
+    ch, new = tied(ch, cr, fid) if fid else (ch, replace(cr, bond=""))
+    top = sm.hp_max(ch, new)
+    if cr.hp_current >= min(was, top):
+        new = replace(new, hp_current=top)
+    return commit(_put(ch, new), "bond_creature", "%s -> %s" % (cid, fid or "-"))
 
 
 @command

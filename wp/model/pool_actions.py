@@ -83,4 +83,5 @@ def info(ch):
     givers = {p.pid: pv.giver(ch, p) for p in ch.pools}
     return {p.pid: {"where": p.where, "origin": pv.origin(ch, p), "counter": pv.counter(p), "icon": p.icon,
                     "feat": givers[p.pid].fid if givers[p.pid] is not None else "", "restore": p.restore, "idle": pv.idle(ch, p),
+                    "auto": tuple((c, c not in p.auto_off) for c in p.auto),       # package 88
                     "actions": rows(ch, p)} for p in ch.pools}

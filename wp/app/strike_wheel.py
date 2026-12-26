@@ -35,6 +35,7 @@ LEFT_OUT = 45.0                        # degrees of a boost that stands alone
 SIDE, WIDE = 20.0, 34.0                # degrees of a part beside others; of one with a picture and a name
 BEYOND = 24                            # beyond the wheel by this much a click cancels
 MOST = 8                               # attacks on a page; more: the last cell turns the page
+TOGETHER = "*"
 MOST_BOOSTS = 3                        # boosts that have a place; more are ticks under the attack
 
 
@@ -54,6 +55,9 @@ class Boost(NamedTuple):
     hit: str = ""                      # "+9": it changes the attack too, then it has three parts
     tip: str = ""
     picture: str = ""
+    why: str = ""                      # package 88: why it does nothing now (grey)
+    on: bool = False                   # every throw has it already
+    sids: Tuple[str, ...] = ()         # the switches this part takes ("all together": several)
 
 
 class Cell(NamedTuple):
@@ -106,13 +110,30 @@ def _boosts(tr, session, last, kind, oid, rid, row):
     of_last = st.is_row(last, kind, oid, rid)
     found = st.boosts(tr, session, last) if of_last else st.boosts_now(tr, session, row, oid if kind == "maneuver" else "")
     out = []
-    on = {s.sid for s in session.character.statuses if s.active}      # switched on: every throw has it already
-    for sid, text, tip in [x for x in found if x[0] not in on][:MOST_BOOSTS]:
-        name, _nl, more = tip.partition(NL)
-        n = st.hit_of(session, sid)
-        picture = qc.own_picture_of(session, qc.STATUS, sid) or ""
-        out.append(Boost(sid, name, text, (num.signed(row["to_hit"] + n) or "+0") if n else "", more, picture))
-    return tuple(out)
+    for x in found[:MOST_BOOSTS]:
+        there = x["on"] or x["has"]
+        n = 0 if there else x["hit"]
+        picture = qc.own_picture_of(session, qc.STATUS, x["sid"]) or ""
+        text = "+" + x["text"] if x["text"] != "0" else x["label"] if x["addon"] and not x["hit"] else ""
+        out.append(Boost(x["sid"], x["name"], text, (num.signed(row["to_hit"] + n) or "+0") if x["hit"] else "", x["tip"], picture,
+                         x["why"], there, () if there else (x["sid"],)))
+    return tuple(out) + _all_together(tr, row, found[:MOST_BOOSTS])
+
+
+def _all_together(tr, row, found):
+    """Package 88: one more part that takes every add-on that works; of the ones where only the largest counts the largest."""
+    got = [x for x in found if x["addon"] and not x["why"] and not x["on"] and not x["has"]]
+    best = {}
+    for x in got:
+        key = x["one_of"] or x["sid"]
+        if key not in best or x["hit"] > best[key]["hit"]:
+            best[key] = x
+    if len(best) < 2:
+        return ()
+    n = sum(x["hit"] for x in best.values())
+    text = "".join("+" + x["text"] for x in best.values() if x["text"] != "0")
+    return (Boost(TOGETHER, tr("strike.addon_all"), text, (num.signed(row["to_hit"] + n) or "+0") if n else "",
+                  NL.join(x["name"] for x in best.values()), "", "", False, tuple(x["sid"] for x in best.values())),)
 
 
 def _pair_misses(ch, m, arm):

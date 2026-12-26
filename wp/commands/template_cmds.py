@@ -14,7 +14,7 @@ from dataclasses import replace
 from wp.catalog import skills_catalog as sc
 from wp.catalog import store
 from wp.commands.base import CommandError, command, commit
-from wp.model import races
+from wp.model import grades, races
 from wp.model import template as tpl
 from wp.model import template_build as tb
 from wp.model.character import Feat
@@ -133,7 +133,7 @@ def _chosen(ch, tid, key, value, label="", entry=None, parents=(), feat=None):
     if ask is None:
         raise CommandError("the template %s asks no %r" % (tid, key), "template_no_ask", values=(key,))
     value, label = str(value or ""), str(label or "").strip()
-    if value and any(a.value == value for a in t.asks if a.kind == ask.kind and a.key != key):
+    if value and not ask.step and any(a.value == value for a in t.asks if a.kind == ask.kind and a.key != key):
         raise CommandError("%s is chosen already" % (value,), "template_choice_twice", values=(label or value,))
     was = ask.was
     if ask.kind == tpl.FEAT and ask.value:                      # the feat of the old choice goes
@@ -148,6 +148,12 @@ def _chosen(ch, tid, key, value, label="", entry=None, parents=(), feat=None):
         if ask.families and value.partition(":")[0] not in ask.families:
             raise CommandError("the skill %s is not of this choice" % value, "template_no_ask", values=(value,))
         ch = _with_skill(ch, value)
+    elif value and ask.kind == tpl.LISTED and value != tpl.POINTS:
+        if value not in ask.families:
+            raise CommandError("the skill %s is not of this choice" % value, "template_no_ask", values=(value,))
+        ch = _with_skill(ch, value)
+    elif value and ask.kind == tpl.GRADE and value not in (grades.ARMOR, grades.SHIELD):
+        raise CommandError("no choice %r" % (value,), "template_no_ask", values=(value,))
     elif value and ask.kind == tpl.FEAT:
         ch = _with_feat(ch, tid, value, label, feat)
     t = _find(ch, tid)

@@ -132,6 +132,7 @@ def damage(session, rec, metamagic=None):
     """((dice, die, flat, damage type, percent, maxed, max value), ...) at the caster level (the character level,
     Q170): a Spell record or a catalog entry; metamagic: the damage_percent / damage_max of a Metamagic."""
     from wp.commands.spell_cmds import damage_component
+    from wp.model import classes as klass
     from wp.model import spell_damage as sdm
     ch = session.character
     raw = rec.get("damage", ()) if isinstance(rec, dict) else rec.damage
@@ -140,7 +141,7 @@ def damage(session, rec, metamagic=None):
     out = []
     for d in raw or ():
         try:
-            c = sdm.component(damage_component(d), ch.level, sdm.scores(ch))
+            c = sdm.component(damage_component(d), klass.caster_level(ch), sdm.scores(ch))
         except Exception:                  # noqa: BLE001 - a broken catalog damage is not shown (views never raise)
             continue
         top = c["dice_count"] * int(c["die_size"]) + c["flat"]

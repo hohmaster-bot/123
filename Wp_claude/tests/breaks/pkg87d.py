@@ -20,6 +20,6 @@ ENTRIES = [
     dict(id="p87d-stance", file="wp/model/stance_view.py", old="def stance_need(ch, ", new="def stance_need(ch, f):\n    return \"\"\n\n\ndef _old_need(ch, ",
          suites=PW + PR, rule="a stance of a group has its level and its weapon"),
     dict(id="p87d-after", file="wp/commands/weapon_cmds.py", old="    if back > 0:", new="    if False:", suites=PR, rule="killed: an action back"),
-    dict(id="p87d-done", file="wp/app/strikes.py", old='"done": (where, a.aid) in done', new='"done": False', suites=PR, rule="a button once an attack"),
+    dict(id="p87d-done", file="wp/app/strike_after.py", old='not a.pays and (where, a.aid) in done', new='False', suites=PR, rule="a button once an attack"),
     dict(id="p87d-words", file="wp/app/strikes.py", old="said=tuple(", new="said=() and tuple(", suites=PR, rule="nonlethal is said beside the damage"),
 ]

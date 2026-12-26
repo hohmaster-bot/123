@@ -258,6 +258,9 @@ def dispatch(ch, cmd, listeners=(), /, **params):
     if CHANGED in result.events:       # read-only / refused-softly / no-op commands are not logged
         from wp.commands import journal
         result = journal.record(ch, result, cmd, params)
+        from wp.commands import gauge_cmds
+        with rd.using(result.state):
+            result = gauge_cmds.follow(ch, result, cmd)      # package 88: a resource that moves by itself in a combat
     for listener in listeners:
         listener(result)
     return result

@@ -34,10 +34,11 @@ def groups(ch, spell):
     raw = spell if isinstance(spell, (tuple, list)) else spell.get("damage", ()) if isinstance(spell, dict) else spell.damage
     if not raw or ch is None:
         return ()
+    from wp.model import classes as klass
     mods, out = sdm.scores(ch), []
     for d in raw:
         try:
-            out.append(sdm.component(damage_component(d), ch.level, mods))
+            out.append(sdm.component(damage_component(d), klass.caster_level(ch), mods))
         except Exception:                  # noqa: BLE001 - a broken damage is not shown (views never raise)
             continue
     return sdm.throws(out)

@@ -315,3 +315,27 @@ Package 46: Q345 how the options were cut, Q346 professionalism skills without c
   says so; with the mark it only takes the mark away. Drunk while thirsty: it goes at once. While thirsty the fencing, the given
   steps of the group and the buttons with spirit do not work; the bite and Dexterity 18 stay. A new character is not thirsty.
 - «1 БП вместо короткого отдыха» (Хенок): what a short rest gives, for 1 BP. Tests: model/test_p87c_templates.
+
+## Скаут (skaut.txt) [OWNER 2026-12-24 / 25, package 88 B]
+- The pace: 0 .. level + 1. It does not run out by itself and not at the end of a combat [OWNER 14:15]; "empty at the zero initiative" is a
+  tick, off by default. In a combat only, by itself: +1 a movement, -1 a received damage whatever takes it (HP, temporary HP, balance
+  [OWNER 13:38]), -1 a Vulnerability, -1 flanked when a round begins, everything after a round without a movement, everything when the
+  balance falls to 0 into the trauma; each once a hit. By a press: in the back / close to an ally / killed; through the cell of an
+  enemy once a round. Each cause can be switched off; each is a line of the log of its own.
+- Spending, 1 point each: Рывок (speed +5, not more than his own speed; +2 to the skills of moving), Импульс (dodge +1 against melee,
+  Fort +1), Реакция (dodge +2 against ranged, Ref +1), Адаптация (attack +1, Will +1): they add up and go at the next round.
+- Прессинг = extra damage (combat.md "Extra damage of an attack"): from pace 2; the die by the movements of the round before the press
+  1d4 / 1d6 / 1d8 / 1d12; dice = pace / 2.
+- Кипящая кровь (level 2): a round without a movement ends: level + pace (counted before the loss) temporary HP and damage, only with pace > 0.
+- Example: level 2, maximum 3; two movements: pace 2, 1d8; a hit: pace 1, the add-on is grey. Tests: model/test_p88b, test_p88k, app/test_p88a.
+
+## Рейнджер (reindzher.txt) [OWNER 2026-12-24 / 25, package 88 C]
+- Every professionalism: a weapon group (weapons.md "A group as a gift", not above Expert 2 [OWNER 13:51], difficulty up to 2), a step of
+  armor or shields, 2 points of one skill or one skill of the list advanced. X of the focus = the number of professionalisms.
+- The focus: one of five modes, it stays until another is chosen [OWNER]; chosen again it starts anew. Clash: X charges; after an attack
+  "the roll again (-1)" and "+10 to the confirmation (-1)"; a favoured enemy switched on gives its bonus as charges once a combat.
+- The favoured enemy: +2, at level 5 a second one and +2 for the first: damage, attack, saves, CMD, AC and the skills of the text while it
+  is on; of several only the largest; off with the combat. The same as extra damage of one attack.
+- The style (levels 2 and 5): a feat without its conditions / four steps of weapons as he likes [OWNER] / words.
+- Spells from level 4: caster level = level - 3; mana 1, 2, 3, 5, 7 ... from level 4 (the table of the Проклятый [OWNER 14:56]).
+- The bound animal: summons.md "A bound animal". Tests: model/test_p88r, test_p88c, test_p88n, ui/test_p88w.

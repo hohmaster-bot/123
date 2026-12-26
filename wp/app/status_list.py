@@ -31,6 +31,8 @@ STATUS, INJURY, ITEM = cv.STATUS, cv.INJURY, cv.ITEM
 PAIN, STATE, ENTRY = "pain", "state", "entry"      # Item.what beside the kinds of the container entries
 NL = "\n"
 CAN_BE_FLANKED = "can_be_flanked"
+CAN_BE_SURPRISED = "can_be_surprised"
+SELF_EXPLAINED = {CAN_BE_FLANKED: "statuses.tip.cannot_be_flanked", CAN_BE_SURPRISED: "statuses.tip.cannot_be_surprised"}
 
 
 class Item(NamedTuple):
@@ -45,6 +47,7 @@ class Item(NamedTuple):
     hidden: bool = False
     data: Any = None                   # the container entry / the catalog entry
     standing: bool = False             # stays in sight when it is off (grey)
+    addon: bool = False                # package 88: extra damage of an attack, not the status of the same name
 
 
 SWITCHED = (sk.CLASS, sk.RACE, sk.FEAT, sk.ABILITY, sk.TEMPLATE)
@@ -76,6 +79,11 @@ def press(session, sid):
     return None
 
 
+def on_free(session, sid):
+    """Extra damage: does it work with free attacks (package 88 A3)?"""
+    return not next(s for s in session.character.statuses if s.sid == sid).strike.get("not_free")
+
+
 def _item(e):
     info = se.entry_text(e) if e.kind == STATUS else ("", ())
     if info[0] == se.HAND_TEXT:          # until ended by hand: the hover says it, the box stays short
@@ -96,7 +104,8 @@ def items(session):
         out.append(Item(STATE, state.name, sk.INJURY, STATE, data=state))
     have = {s.sid: s for s in ch.statuses}
     rows = (_item(e) for e in session.view("statuses")["container"].entries)
-    return tuple(out) + tuple(i._replace(standing=i.what == STATUS and i.key in have and standing(ch, have[i.key], i.kind))
+    return tuple(out) + tuple(i._replace(standing=i.what == STATUS and i.key in have and standing(ch, have[i.key], i.kind),
+                                         addon=i.what == STATUS and i.key in have and bool(have[i.key].strike.get("addon")))
                               for i in rows)
 
 
@@ -140,6 +149,8 @@ def title(tr, it):
         return tr("number.pain")
     if it.what == STATE:
         return tr("defense_row.state." + it.name)
+    if it.addon:
+        return tr("strike.addon_of", name=it.name)
     return it.name + ef.mark_of(it.data) if it.what == STATUS else it.name
 
 
@@ -180,8 +191,8 @@ def effect_lines(tr, ch, effects, source):
     out = []
     for e in effects:
         when = e.situational or (e.condition.partition(":")[2] if e.condition.startswith("manual:") else e.condition)
-        if e.condition == CAN_BE_FLANKED:            # package 81 A3: said in words, and only when it does not hold
-            when = "" if fv.condition(ch, e.condition) else tr("statuses.tip.cannot_be_flanked")
+        if e.condition in SELF_EXPLAINED:            # package 81 A3: said in words, and only when it does not hold
+            when = "" if fv.condition(ch, e.condition) else tr(SELF_EXPLAINED[e.condition])
         out.append("%s%s \u2014 %s" % (et.effect(tr, ch, e), " [%s]" % when if when else "", source))
     return out
 

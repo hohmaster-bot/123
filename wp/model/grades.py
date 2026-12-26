@@ -3,6 +3,7 @@ record of the character gives (Feat.grants, data of the entry: {"armor": "light"
 record gone = its gift gone. THE place everything reads a grade from (parry, penalties, prices, the shown rows)."""
 from wp.core import training as tr
 from wp.model import stance_view as stv
+from wp.model import template as tpl
 from wp.rules_data import rules as rd
 
 ARMOR, SHIELD = "armor", "shield"
@@ -26,6 +27,9 @@ def given(ch, what):
         for key, grade in f.grants:
             if key == what and grade in ladder and ladder.index(grade) > best and stv.reached(ch, f):
                 best, name = ladder.index(grade), f.title or f.fid
+    more, giver_ = tpl.grade_steps(ch, what)               # package 88: one step above what there is
+    if more:
+        best, name = min(len(ladder) - 1, max(best, ladder.index(bought(ch, what))) + more), giver_
     return ladder[best], name
 
 

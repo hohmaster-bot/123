@@ -17,7 +17,7 @@ from wp.model import ids
 from wp.model import pool_view as pv
 from wp.model import stance_view as stv
 
-SHARED = ("name", "max", "restore", "where", "order", "icon", "remind", "actions", "combat_start")
+SHARED = ("name", "max", "restore", "where", "order", "icon", "remind", "actions", "combat_start", "auto")
 
 
 def grants(ch):
@@ -38,9 +38,15 @@ def _shared(ref, g):
 
 
 def _new(ch, ref, g):
-    pool = ResourcePool(ids.unique(g.pid, {p.pid for p in ch.pools}), current=0, **_shared(ref, g))
+    pool = ResourcePool(ids.unique(g.pid, {p.pid for p in ch.pools}), current=0, auto_off=g.auto_off, **_shared(ref, g))
     start = pv.max_of(ch, pool) if g.start == "" and not pv.counter(pool) else fx.safe_value(g.start or 0, ch)
     return replace(pool, current=max(0, start))
+
+
+def anew(ch, kind, oid):
+    """Package 88: the resources a carrier brings start again (the same mode chosen once more)."""
+    want = {ref: g for ref, g in grants(ch).items() if ref.startswith("%s:%s:" % (kind, oid))}
+    return replace(ch, pools=tuple(replace(p, current=_new(ch, p.source, want[p.source]).current) if p.source in want else p for p in ch.pools))
 
 
 def sync(before, after):

@@ -49,7 +49,7 @@ def fill(line, tr, win, session, run, moment, titled):
     now = st.state(session, moment)
     for t in st.ticks(tr, session, moment):
         tip = "\n".join(x for x in (t["name"], t["why"], t["tip"]) if x)
-        out["sid:" + t["sid"]] = _tick(t["name"], t["on"], tip, lambda on, s=t["sid"]: switch(run, s, on),
+        out["sid:" + t["sid"]] = _tick(t["label"], t["on"], tip, lambda on, s=t["sid"]: switch(run, s, on),
                                        t["on"] or not t["why"])
     for a in st.after_buttons(session, moment):          # package 87D N9
         b = cp.kind(QPushButton(a["name"]), "segment")

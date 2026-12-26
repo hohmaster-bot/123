@@ -192,6 +192,17 @@ def _creature(panel, _i, cell):
     return (play.attack if what == cc.ATTACK else play.damage)(host.win, host.run, oid, i)
 
 
-PRESS = {qc.CREATURE: _creature, qc.SET: _set, qc.COMMAND: _command, qc.MACRO: _macro, qc.STATUS: _status, qc.SPELL: _spell, qc.ABILITY: _ability,
+def _pool(panel, _i, cell):
+    """Package 88 B1: one more, one less, an action of the resource."""
+    got, host = qm.pool_of(panel.session, cell), panel.host
+    if got is None:
+        return gone(panel)
+    p, what = got
+    if what in (qm.PLUS, qm.MINUS):
+        return host.run("adjust_value", resource="pool:" + p.pid, delta=1 if what == qm.PLUS else -1)
+    return host.run("pool_action", pid=p.pid, action=what)
+
+
+PRESS = {qc.POOL: _pool, qc.CREATURE: _creature, qc.SET: _set, qc.COMMAND: _command, qc.MACRO: _macro, qc.STATUS: _status, qc.SPELL: _spell, qc.ABILITY: _ability,
          qc.ITEM: _item, qc.SKILL: _number, qc.BONUS: _number, qc.PAGE: _page, qc.ATTACK: _attack,
          qc.MANEUVER: _maneuver, qc.STANCE: _stance, qc.STANDARD: _standard}

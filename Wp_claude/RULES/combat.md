@@ -476,3 +476,12 @@ same tick. A free attack by a maneuver is not built.
 - A switch of the damage kind stays where the player put it (Нокаут: nonlethal, Крушение of the halberds: blunt, Тяжёлые удары: lethal).
 - A maneuver against so many targets, a maneuver AND an attack by one press (Хвост дракона, Сноп).
 - A penalty after the first use in this combat (the net: -4), gone with the next combat.
+
+## Extra damage of an attack [OWNER 2026-12-24 / 25, package 88 A]
+- A class ability, a feat, a status may bring it. The word is always «Доп. урон» [OWNER 14:56], the source stands in the hover.
+- It is read before the press: the movement of the technique itself does not count for its own die [OWNER].
+- In the wheel it has a part only for what it changes [OWNER 23:41]: only the damage = one part, attack and damage = three.
+- A press of the part = this one attack; switched on = every attack; both together count once. Of several favoured enemies the largest.
+- Grey with its reason while its condition does not hold; a grey one adds nothing. "Within 30 feet, with an anatomy" is only said.
+- Free attacks have it too; a tick (the right button on it) switches that off [OWNER: "probably yes"].
+- Example: weapon 1d8+4, pace 3, one movement: 1d8+4+1d6. Tests: app/test_p88a.

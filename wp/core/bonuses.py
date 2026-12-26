@@ -31,7 +31,7 @@ ENHANCEMENT = "enhancement"
 
 TYPES = {
     FLAT, "alchemical", ARMOR, "circumstance", "competence", DEFLECTION, DODGE,
-    ENHANCEMENT, "inherent", "insight", "luck", MORALE, NATURAL, "profane",
+    ENHANCEMENT, "favored", "inherent", "insight", "luck", MORALE, NATURAL, "profane",
     "racial", "resistance", "sacred", SHIELD, "size", "trait", PROFICIENCY,
 }
 AC_ONLY_TYPES = {ARMOR, NATURAL, SHIELD, DODGE, DEFLECTION}
@@ -58,6 +58,7 @@ BLOCK_REGEN = "block_balance_regen"
 BLOCK_BONUS = "block_bonus"
 BLOCK_STAT = "block_stat_bonus"
 NO_FLANK = "cannot_be_flanked"
+NO_SURPRISE = "cannot_be_surprised"     # package 88: the status "flat-footed" does nothing
 BLOCK_ACTION = "block_action"         # package 14 F: Effect.block_actions
 BLOCK_RESTORE = "block_restore"       # package 14 F: Effect.block_resources (block_balance_regen = balance)
 CRIT = "crit"                   # crit confirmation die: no bonuses from ROLLS

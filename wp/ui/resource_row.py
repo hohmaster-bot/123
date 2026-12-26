@@ -120,6 +120,7 @@ class Row(QWidget):
             self.button_widgets[b] = w
             (self.line if b in RES["beside"] else self.buttons).addWidget(w)
         self.custom, self.actions, self.action_widgets = {}, (), []
+        self.auto, self.auto_rows = None, ()
         if compact:
             self.value.hide()
             self.chip.hide()
@@ -174,6 +175,21 @@ class Row(QWidget):
         for b, (a, back) in zip(self.action_widgets, want):
             b.setToolTip(pt.action_line(tr, a, back))
         self.show_under()
+
+    def set_auto(self, pid, rows):
+        """Package 88: the button of the rules by which the resource moves by itself."""
+        if rows and self.auto is None:
+            self.auto = ab.small_button(self, "", lambda: self.open_rules(pid), "pool_rules")
+            self.buttons.addWidget(self.auto)
+        if self.auto is not None:
+            self.auto_rows = rows
+            self.auto.setText(self.block.tr("pool.rules"))
+            self.auto.setToolTip(self.block.tr("pool.rules_tip"))
+            self.auto.setVisible(bool(rows))
+        self.show_under()
+
+    def open_rules(self, pid):
+        return ab.rules_menu(self.block, self.block.tr, self.block.win, pid, self.auto_rows, self.auto)
 
     def show_under(self):
         self.under.setVisible(any(not self.buttons.itemAt(i).widget().isHidden() for i in range(self.buttons.count())))

@@ -115,7 +115,7 @@ def ability_choices(session, head):
     for f in ch.feats:
         if f.choice_kind and f.source.startswith(head + ":"):
             values = ([(a, "stat." + a) for a in ABILITIES] if f.choice_kind == "stat"
-                      else [(x, list_word(x)) for x in f.choice_options] if f.choice_kind == "list"
+                      else [(x, list_word(x)) for x, _w in ach.options(ch, "list", f)] if f.choice_kind == "list"
                       else list(ach.options(session.character, f.choice_kind)) if f.choice_kind in ("weapon", "held")
                       else [(s.name, s.name) for s in ch.skills])
             out.append((f.fid, f.title or f.fid, f.choice_kind, f.choice, tuple(values)))

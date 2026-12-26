@@ -131,10 +131,10 @@ def _places():
 
 S.case("places", "part A4 (L3: narrative and monthly are no combat resources): the four monthly / operation pools of the "
        "book and the muse stand on the Class tab with a reminder; every other class pool in the resources",
-       {"class_tab": [("mekh_ruin", False), ("mekh_storage", False), ("volsh_muse_adoration", True), ("volsh_muse_mana", True), ("volsh_research_spell", True),
+       {"class_tab": [("mekh_ruin", False), ("mekh_storage", False), ("reind_foe_narrow", False), ("reind_second_foe_narrow", False), ("volsh_muse_adoration", True), ("volsh_muse_mana", True), ("volsh_research_spell", True),
                       ("volsh_research_upgrade", True)],
         "resources": [(x, False) for x in ("eldri_hate", "exo_echo", "exo_mana", "hydro_waves", "mekh_fuel", "otst_mana_grab",
-                                           "pyro_passion", "tauma_barrier", "thanato_harvest", "unstable",
+                                           "pyro_passion", "skaut_pace", "tauma_barrier", "thanato_harvest", "unstable",
                                            "volsh_mana_grab", "volsh_reservoir")]})(_places)
 
 

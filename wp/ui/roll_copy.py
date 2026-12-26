@@ -108,7 +108,7 @@ def copy_attack(win, run, rid, way="", alone=False, both=False, extra=()):
     hurt, sids = _whole(win, st.of_row(tr, session, "attack", rid, way=way), extra, both)
     if way == pd.AIMED:
         chosen = chosen if not chosen or "lucky" in chosen else chosen + ("lucky",)
-    mods = st.together_mods(session, st.of_row(tr, session, "attack", rid))
+    mods = st.together_mods(tr, session, st.of_row(tr, session, "attack", rid))
     text = rt.attack(tr, rows, fmt(session), chosen, mods)       # the text BEFORE the count goes on
     if way == pd.AGGRESSIVE and text:
         text += rt.NL + "%s: %s" % (rt.clean(tr("way.aggressive")), rt.clean(tr("way.aggressive.text")))
@@ -186,7 +186,13 @@ def after_press(win, run, moment, button):
     """A button under the last attack (package 87D N9): what it gives by a command, its own damage as a throw."""
     if button["formula"]:
         put(win, rt._roll(button["formula"], rt.clean(moment.name), button["name"]), button["name"])
-    return (run or _run(win))("after_attack", where=button["where"], aid=button["aid"], lid=moment.lid or 0)
+    r = (run or _run(win))("after_attack", where=button["where"], aid=button["aid"], lid=moment.lid or 0)
+    if r is not None and r.ok and button["again"]:         # package 88: the same roll to hit, the row does not go on
+        rows = [h.row for h in moment.hits]
+        put(win, rt.attack(win.tr, rows, fmt(win.session), (rt.ATTACK,)), "%s: %s" % (moment.name, button["name"]))
+    if r is not None and r.ok and button["says"]:
+        say(win, button["says"])
+    return r
 
 
 def last_damage(win, run):
@@ -296,7 +302,7 @@ def copy_maneuver(win, mid, cmb=False, run=None, record="", alone=False, both=Fa
         total = check
     else:
         named = st.maneuver_named(tr, dict(row, rows=[dict(r, with_lucky=alone or st.apart(session)) for r in row["rows"]]))
-        mods = st.together_mods(session, st.of_row(tr, session, "maneuver", mid, row["records"][i]))
+        mods = st.together_mods(tr, session, st.of_row(tr, session, "maneuver", mid, row["records"][i]))
         text = rt.special(tr, named, i, fmt(session), attack_parts(session, alone), mods)
         whole = st.of_row(tr, session, "maneuver", mid, row["records"][i], whole=True, targets=row["targets"])
         hurt, sids = _whole(win, whole, extra, both)

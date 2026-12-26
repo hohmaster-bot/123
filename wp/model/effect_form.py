@@ -28,9 +28,9 @@ SCOPED_TARGETS = ("damage_per_pain",)          # Effect.scope exists only there 
 CORE_TARGETS = (bo.AC, bo.ATTACK, bo.DAMAGE, bo.SAVE, bo.SAVE_PREFIX + "fort", bo.SAVE_PREFIX + "ref",
                 bo.SAVE_PREFIX + "will", bo.SKILL, bo.SKILL_PREFIX, bo.INITIATIVE, bo.CMB, bo.MANEUVER, bo.CMD,
                 bo.ROLLS, bo.SPEED, bo.CRIT_RANGE, bo.LUCKY)
-PLAIN_CONDITIONS = ("hp_full", "bp_full", "in_combat", "can_be_flanked", "still")
+PLAIN_CONDITIONS = ("hp_full", "bp_full", "in_combat", "can_be_flanked", "can_be_surprised", "still")
 NUMBER_CONDITIONS = ("pressure_eq:", "pressure_ge:", "pressure_le:", "pain_ge:", "moved_ge:")
-ID_CONDITIONS = ("charges_left:", "status_tag:", "manual:", "stance:", "wears_le:")
+ID_CONDITIONS = ("pool_ge:", "charges_left:", "status_tag:", "manual:", "stance:", "wears_le:")
 FIELDS = ("target", "value", "mode", "condition", "scope", "situational", "btype", "stacks")
 
 

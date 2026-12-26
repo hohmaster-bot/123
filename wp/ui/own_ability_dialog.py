@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, 
 from wp.app import gear_data as cc
 from wp.ui.create_boxes import EffectsBox, Section, recharge_box
 from wp.ui.dialog_size import SizedDialog
+from wp.ui.strike_box import StrikeBox
 
 CHARGES_MAX = 1000                     # the spin box range (an input limit, not a rule)
 LEVELS = 20                            # the levels of a class (the class tables' length)
@@ -57,6 +58,10 @@ class OwnAbilityDialog(SizedDialog, QDialog):
             ("at_start", False), ("moves", False), ("cost", None), ("number_formula", None), ("metamagic_circles", None)))
         self.more = Section(tr("class_tab.own.more"), used)
         lay.addWidget(self.more)
+        self.extra = Section(tr("class_tab.own.strike"), bool(p.get("strike")))        # package 88
+        self.strike = StrikeBox(win, p.get("strike") or {})
+        self.extra.form.addRow(self.strike)
+        lay.addWidget(self.extra)
         lay.addStretch(1)
         gap = lay.contentsMargins().left() + lay.contentsMargins().right()
         self.mode = _choice(tr, "class_tab.mode.", cc.MODES, p.get("mode", "permanent"))
@@ -115,4 +120,4 @@ class OwnAbilityDialog(SizedDialog, QDialog):
                 "cost": self.cost.value(),
                 "number_name": self.number_name.text().strip(), "number_formula": self.number_formula.text().strip(),
                 "metamagic_circles": self.meta_circles.value(), "metamagic_effect": self.meta_effect.text().strip(),
-                "metamagic_damage_percent": self.meta_pct.value()}
+                "metamagic_damage_percent": self.meta_pct.value(), "strike": self.strike.value()["strike"]}

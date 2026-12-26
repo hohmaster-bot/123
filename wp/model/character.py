@@ -306,6 +306,12 @@ class Feat:
     creatures: Tuple[Any, ...] = ()    # package 89A A7: the cards it calls (summon_types.Creature, cid = the key)
     choice_was: int = -1               # package 87C G5: the level the chosen weapon had then (model/group_gift.py); -1 = not kept
     each_cycle: Tuple[str, ...] = ()   # package 87C: (the status that says "done in this cycle", the one that comes when it was not)
+    on_still: Tuple[Tuple[str, str], ...] = ()   # package 88: ("status", its id), ("amount", a formula), ("condition", ...): what a
+                                       # round without a movement gives at its end (model/gauge.py)
+    choice_own: bool = False           # package 88: the player may write a word of his own instead of one of the list
+    bond: Tuple[Tuple[str, str], ...] = ()   # package 88: what a bound animal has from it (model/creature_bond.py)
+    names_choice: str = ""             # package 88: "Enemy": its statuses and buttons of that name are called "Enemy: <the choice>"
+    after: Tuple[Any, ...] = ()        # package 88: its buttons under the last attack (maneuver_records.After)
     does: str = ""                     # package 87A2: counts / throws / casts / pays / text: what the program does with it
 
 

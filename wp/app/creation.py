@@ -256,6 +256,20 @@ def _templates(run, draft, session):
                 run.do("choose_template", **td.choice_params(session, run.ch, pick["id"], key, got.get("value", ""), got.get("label", "")))
 
 
+def _own_choices(run, draft, session):
+    """Package 88: the free choices of what a class ability just brought (each once, right after it came)."""
+    from wp.app import template_data as td
+    mine = {p.get("id") for p in draft.get("templates", {}).values()}
+    for tid, rows in draft.get("template_choices", {}).items():
+        t = next((x for x in run.ch.templates if x.tid == tid), None)
+        if tid in mine or t is None:
+            continue
+        for a in t.asks:
+            got = rows.get(a.key) or {}
+            if got.get("value") and not a.value:
+                run.do("choose_template", **td.choice_params(session, run.ch, tid, a.key, got["value"], got.get("label", "")))
+
+
 def _race(run, draft, session):
     race = draft["race"]
     if race.get("id"):
@@ -387,12 +401,14 @@ def build(draft, session, notes_title="", at=""):
             for pid in level_packs(session, cid, run.ch.level):
                 got = ui_data.take_params(session, "packs", pid)
                 run.do("pack_add", **got)
+        _own_choices(run, draft, session)
         run.do("edit_sheet", training=int(draft["training"]))
         run.do("set_money", value=draft["money"])
         made = {}
         for step in sorted(draft["steps"], key=lambda s: _order(draft, s)):
             res = results[step["key"]] = _apply(run, draft, step, session, made)
             made[step["key"]] = res.made
+            _own_choices(run, draft, session)
         _story(run, draft, session)
         if draft.get("notes", "").strip() and notes_title:
             run.do("add_note", kind=NOTES_KIND, name=notes_title, text=draft["notes"].strip())

@@ -148,7 +148,7 @@ class CreatureForm(SizedDialog, QDialog):
         self.companion.setChecked(e.get("tier") == cv.COMPANION)
         form.addRow(tr("creature.companion"), self.companion)
         self.plain = {}
-        self._line(form, "creature.group.main", NUMBERS + ("bab", "cmb"))
+        self._line(form, "creature.group.main", NUMBERS + ("bab", "cmb", "cr"))
         cells = QWidget()
         grid = QGridLayout(cells)
         grid.setContentsMargins(0, 0, 0, 0)
@@ -229,6 +229,7 @@ class CreatureForm(SizedDialog, QDialog):
         out = {"name": self.name.text().strip(), "tier": cv.COMPANION if self.companion.isChecked() else "simple",
                "ac": self.ac.text().strip() or "10", "ac_cells": filled(self.cells), "saves": filled(self.saves),
                "loses_dex": self.loses.isChecked(), "stats": filled(self.scores), "notes": self.notes.toPlainText()}
+        self.plain["cr"].setToolTip(self.win.tr("creature.cr_tip"))
         for k, w in self.plain.items():
             out[k] = w.text().strip()
         out["hp_max"] = out["hp_max"] or "0"

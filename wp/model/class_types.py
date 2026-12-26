@@ -58,6 +58,7 @@ class ClassInfo:
     mana_mode: str = ""                # "" = the own table, else typed > 0, else none; table / manual / progression / none
     mana_progression: str = ""         # package 55: the class id whose mana table is used (mana_mode "progression")
     mana_progression_name: str = ""    # its name (the source shown)
+    caster_less: int = 0               # package 88: the caster level = the level less this (at least 1)
 
     def __post_init__(self):
         freeze_fields(self, ("saves", "spells_known"))
@@ -170,6 +171,9 @@ class ClassActive:
                                        # ("1 + asked / 5": Khaos bitvy); "" = ask_adds + asked
     # package 87A2 (RULES/classes.md "One press"): everything below is data of the ability, the defaults change nothing
     counts_attack: Optional[bool] = None   # package 87B: the tag "attack" (the row of attacks); None = by its roll to hit
+    once_pool: str = ""                # package 88: "<resource>:<formula>": gained by the first press of a combat, when the resource is there
+    rolls: str = ""                    # package 88: the id of a number of the ability: the press gives the roll 1d20 + it
+    per_round: str = ""                # package 88: how many presses in one round of a combat (a formula); "" = as many as wanted
     actions: int = 0                   # the actions of the press in combat (pay_press: short = said, never refused)
     throw: Dict[str, Any] = field(default_factory=dict)     # a roll to hit and / or a damage (model/throws.py)
     choose: str = ""                   # asked before the press: "weapon" (held in the hands) / "list" (options)

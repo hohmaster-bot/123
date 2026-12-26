@@ -185,15 +185,16 @@ def _ring(menu, p):
         return
     cell = menu.cells[i]
     for (k, part), span in zip(sw.ring_parts(cell), sw.ring_spans(d, i, cell)):
-        b, lit = cell.boosts[k], s.zone == sw.RING and (s.boost, s.part) == (k, part)
+        b, lit = cell.boosts[k], s.zone == sw.RING and (s.boost, s.part) == (k, part) or cell.boosts[k].on
+        dim = bool(cell.why or b.why)
         if part == sw.HIT or part == sw.HURT and b.hit:
-            _part(menu, p, d.ring, d.reach, span, b.hit if part == sw.HIT else menu.win.tr("strike.wheel.hurt"), lit, bool(cell.why), True)
+            _part(menu, p, d.ring, d.reach, span, b.hit if part == sw.HIT else menu.win.tr("strike.wheel.hurt"), lit, dim, True)
             continue
-        _part(menu, p, d.ring, d.reach, span, "", lit, bool(cell.why), True)
+        _part(menu, p, d.ring, d.reach, span, "", lit, dim, True)
         text, font = b.name if part == sw.BOTH else b.text, _font(menu, bold=lit)
         line, side = QFontMetrics(font).height(), LITTLE * d.scale
         c, wide = room(menu, d.ring, d.reach, span, side + line)
-        ink = menu._color("accent_text" if lit else "muted" if cell.why else "text")
+        ink = menu._color("accent_text" if lit else "muted" if dim else "text")
         top = c.y() - (side + line) / 2
         menu._picture(p, QRectF(c.x() - side / 2, top, side, side), qc.State(b.name, picture=b.picture, mark=BOOST), ink)
         _word(menu, p, QRectF(c.x() - wide / 2, top + side, wide, line), text, font, ink)
