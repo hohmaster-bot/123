@@ -1,7 +1,8 @@
 """Package 92, point 2: five heroes from nothing through the creation window with clicks (QTest), then each plays: a combat of three
 rounds, both rests, levels 2 and 3, a thing from the shop, a quick cell, the wheels, Lite, undo and redo, save, close and open.
 Prints a line per hero and level with the numbers of the sheet (they are counted apart in PACKAGE92_REPORT.md).
-Run: python Wp_claude/tests/walkthrough/p92_five.py; exit 1 = findings. ASCII only."""
+By commands, not by the window: the scores and the gift of the things in the creation, the damage of an enemy, experience, money.
+Run: python Wp_claude/tests/walkthrough/p92_five.py; exit 1 = findings. With the real mouse: tests/live/p92_mouse.py. ASCII only."""
 import os
 import sys
 
@@ -11,7 +12,7 @@ import p82_creation as p82  # noqa: E402
 from p82_creation import Player, settle  # noqa: E402
 from PySide6.QtCore import QPoint, Qt  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
-from PySide6.QtWidgets import QAbstractButton  # noqa: E402
+from PySide6.QtWidgets import QAbstractButton, QApplication, QDialogButtonBox, QScrollArea, QWidget  # noqa: E402
 
 from wp.app import gear_data, ui_data  # noqa: E402
 from wp.model import derived_view as dv  # noqa: E402
@@ -115,11 +116,106 @@ def ok(p, h, what, r):
 
 def press_text(p, h, block, key):
     b = p.main.blocks[block].buttons.get(key)
-    if b is None or not b.isEnabled():
+    if b is None or not b.isEnabled() or not b.isVisible():
         FOUND.append((h["name"], "no button", block, key))
         return
     QTest.mouseClick(b, Qt.LeftButton)
     settle()
+
+
+def rest(p, h, key):
+    """The button of the combat block, the page of the rest, its button (and OK of the short rest)."""
+    from wp.ui import page_window
+    n = len(p.session.character.log)
+    press_text(p, h, "combat", "rest")
+    page = page_window.open_page(p.main, "rest").page
+    settle()
+    page.dialog = None
+    QTest.mouseClick(page.buttons[key], Qt.LeftButton)
+    settle()
+    if page.dialog is not None:
+        accept(page.dialog)
+    if len(p.session.character.log) == n:
+        FOUND.append((h["name"], "no rest", key))
+    page.window().close()
+    settle()
+
+
+def accept(dlg):
+    """OK of a dialog (a quiet window builds it, the player of this script shows it)."""
+    dlg.show()
+    settle()
+    QTest.mouseClick(dlg.findChild(QDialogButtonBox).button(QDialogButtonBox.Ok), Qt.LeftButton)
+    settle()
+
+
+def wear(p, h, it, key):
+    tabs = p.main.blocks["tabs"]
+    tabs.select("inventory")
+    settle()
+    page = tabs.pages["inventory"]
+    page.select(next(i for i, r in enumerate(page.rows) if r[0] == it.iid))
+    settle()
+    b = page.buttons[key]
+    if not b.isVisible() or not b.isEnabled():
+        FOUND.append((h["name"], "no button of the thing", key))
+    QTest.mouseClick(b, Qt.LeftButton)
+    settle()
+    now = next((x for x in p.session.character.items if x.iid == it.iid), None)
+    if now is None or not (now.in_hands or now.equipped):
+        FOUND.append((h["name"], "not put on", key))
+
+
+def level_up(p, h, level):
+    head = next(b for b in p.main.findChildren(QWidget) if hasattr(b, "level_button") and hasattr(b, "apply_level_up"))
+    p.main.answer = True
+    QTest.mouseClick(head.level_button, Qt.LeftButton)
+    settle()
+    if head.dialog is not None:
+        head.dialog.roll.setValue(4)
+        accept(head.dialog)
+    if p.session.character.level != level:
+        FOUND.append((h["name"], "no level", level))
+
+
+def strike(p, h, name):
+    """An attack with the weapon and its damage: from the list, or from the button Attacks while the list is folded (1366 px)."""
+    s, block = p.session, p.main.blocks["combat"]
+    word = p.main.tr("strike.damage", text="").strip()
+    for what in ("attack", "damage"):
+        n, squares = len(s.character.log), [x for _n, x in s.view("combat")["action_squares"]]
+        QTest.qWait(150)                       # the board places its blocks after the last press
+        if block.buttons["attacks"].isVisible():
+            press_text(p, h, "combat", "attacks")
+            menu = block.menu
+            act = next((a for a in menu.actions() if (word in a.text() if what == "damage" else a.text().startswith(name)) and a.isEnabled()), None)
+            if act is None:
+                FOUND.append((h["name"], "not in the menu of the attacks", what))
+                return
+            said, way = act.text(), "menu"     # the menu is gone after the press
+            menu.popup(p.main.mapToGlobal(QPoint(200, 60)))
+            settle()
+            QTest.mouseClick(menu, Qt.LeftButton, Qt.NoModifier, menu.actionGeometry(act).center())
+        else:
+            row = next((r for r in block.attack_list.rows if r["kind"] == "attack" and r["name"].startswith(name)), None)
+            found = list(block.attack_list.widgets[("attack", row["id"])].values()) if row else []
+            b = next((x for x in found if isinstance(x, QAbstractButton) and x.isVisible() and (word in x.text()) == (what == "damage")), None)
+            if b is None:
+                FOUND.append((h["name"], "not in the list of the attacks", what))
+                return
+            said, way = b.text(), "list"
+            area = b.parentWidget()
+            while area is not None and not isinstance(area, QScrollArea):
+                area = area.parentWidget()
+            if area is not None:
+                area.ensureWidgetVisible(b)
+            settle()
+            QTest.mouseClick(b, Qt.LeftButton)
+        settle()
+        spent = [x for _n, x in s.view("combat")["action_squares"]] != squares
+        print("     ", what, way, ascii(said), "| copied", ascii(QApplication.clipboard().text()), "| log", len(s.character.log) - n, "| action", spent)
+        if len(s.character.log) == n or what == "attack" and not spent:
+            FOUND.append((h["name"], "nothing came of", what))
 
 
 def play(p, h):
@@ -127,30 +223,27 @@ def play(p, h):
     name = ui_data.catalog_entry(s, "weapons", h["weapon"])["name"]
     it = next(i for i in s.character.items if i.name == name)
     armor = next(i for i in s.character.items if i.name == ui_data.catalog_entry(s, "armor_shields", armor_of(h))["name"])
-    ok(p, h, "hands", s.dispatch("equip_hands", iid=it.iid))
-    ok(p, h, "armor on", s.dispatch("equip_item", iid=armor.iid))
-    ok(p, h, "long rest", s.dispatch("long_rest"))
+    wear(p, h, it, "hands")
+    wear(p, h, armor, "equip")
+    rest(p, h, "long")
     line(p, h)
     before = s.character
     press_text(p, h, "combat", "combat")
     for _r in range(3):
         press_text(p, h, "combat", "move")
-        rows = [b for b in w.blocks["combat"].findChildren(QAbstractButton) if b.isVisible() and b.isEnabled() and "+" in b.text() and len(b.text()) < 40]
-        if rows:
-            QTest.mouseClick(rows[0], Qt.LeftButton)
-            settle()
+        strike(p, h, name)
         press_text(p, h, "combat", "zero")
     ok(p, h, "damage", s.dispatch("take_damage", amount=3))
     press_text(p, h, "combat", "combat")
-    ok(p, h, "short rest", s.dispatch("short_rest"))
-    ok(p, h, "long rest", s.dispatch("long_rest"))
+    rest(p, h, "short")
+    rest(p, h, "long")
     done = len(s.character.log)
     now = s.character
-    for _i in range(8):
-        s.undo()
-    for _i in range(8):
-        s.redo()
-    w.character_changed()
+    for key in (Qt.Key_Z, Qt.Key_Y):
+        for _i in range(8):
+            QTest.keyClick(w, key, Qt.ControlModifier)
+            settle()
+        QTest.qWait(200)
     other = [k for k in vars(now) if getattr(now, k) != getattr(s.character, k) and k not in ("log", "log_seq")]     # the journal goes on
     if other:
         FOUND.append((h["name"], "undo and redo give another hero", other))
@@ -158,8 +251,8 @@ def play(p, h):
         FOUND.append((h["name"], "nothing happened in the combat"))
     for level in (2, 3):
         ok(p, h, "experience", s.dispatch("add_experience", amount=20000 if s.character.level == 1 else 3000))
-        ok(p, h, "level", s.dispatch("level_up", hp_roll=4))
-        ok(p, h, "long rest", s.dispatch("long_rest"))
+        level_up(p, h, level)
+        rest(p, h, "long")
         line(p, h)
     shop(p, h)
     cells(p, h)

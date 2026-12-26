@@ -220,9 +220,17 @@ class RemindersBlock(_Scroll):
     def least_height(self, width):
         self.measure()
         more = self.least_content(self.room(width)) + self.box.spacing() if self.opened else 0
-        if self.striking():                    # the strip is open whole, even with the reminders folded
-            more = self.content_height(self.room(width)) + self.box.spacing()
+        if self.striking():                    # the strip is open whole, even with the reminders folded; the rows under it
+            more = max(more, self._strip_height(self.room(width)) + self.box.spacing())      # scroll (package 92)
         return self._head_height(width) + more
+
+    def _strip_height(self, room):
+        whole, lay = self.content_height(room), self.strip.layout() if self.strip is not None else None
+        if lay is None:
+            return whole
+        edge = self.inner.layout().contentsMargins()
+        return min(whole, edge.top() + edge.bottom() + max(lay.totalMinimumSize().height(),
+                                                           lay.totalMinimumHeightForWidth(room) if lay.hasHeightForWidth() else 0))
 
     def want_height(self, width):
         if self.opened is False and not self.striking():

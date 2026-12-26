@@ -6,9 +6,9 @@ Owner is not a programmer: plain Russian words. NEVER ask the owner in the chat 
 only to `Wp_claude/OPEN_QUESTIONS.md` (new id) and the package report.
 
 ## Now
-Last package: 92: the full test as a player, repairs only (version 2026.12.26.1): a held Ctrl+Z / Ctrl+Y makes every step and draws once
+Last package: 92: the full test as a player, repairs only (version 2026.12.26.2): a held Ctrl+Z / Ctrl+Y makes every step and draws once
 (`wp/ui/undo_keys.py`, `undo(times)`); the creation offers the classes of the rule set; a set of abilities to choose from needs its words
-`creation.group.<id>`; `cw.pair` = a word with its field. Tools `tests/walkthrough/p92_five.py`, `tests/live/p92_heroes.py`. Report
+`creation.group.<id>`; `cw.pair` = a word with its field. Tools `tests/walkthrough/p92_five.py`, `tests/live/p92_mouse.py`, `tests/live/p92_heroes.py`. Report
 `Wp_claude/tests/PACKAGE92_REPORT.md`; open Q663. The day: `Wp_claude/tests/DAY_2026-12-26.md`.
 Before it 88: the classes Skaut and Rejndzher (levels 1-6): extra damage of an attack (`wp/model/strike.py` `addon`, `strikes.label`), a pool the
 fight changes (`wp/model/gauge.py`, `wp/ui/combat_gauge.py`, `wp/commands/gauge_cmds.py`), the bound animal (`wp/model/creature_bond.py`,

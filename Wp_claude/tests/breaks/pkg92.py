@@ -17,4 +17,7 @@ ENTRIES = [
          rule="a set of abilities has its words, never its code"),
     dict(id="p92-free", file="wp/app/creation_things.py", old=' if worse else tr("creation.not_proficient_free")', new="", suites=PC,
          rule="no penalty of zero is told"),
+    dict(id="p92-strip", file="wp/ui/status_blocks.py", old="            more = max(more, self._strip_height(self.room(width)) + self.box.spacing())",
+         new="            more = self.content_height(self.room(width)) + self.box.spacing()", suites=PU,
+         rule="the reminders under the strip of the start of a combat never push the combat block out of the window"),
 ]

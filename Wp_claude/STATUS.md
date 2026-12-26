@@ -1,7 +1,7 @@
 # Status (update at the end of every package; at most 40 lines; the short form is the "Now" block of CLAUDE.md)
 
 Branch: `Rework`. Phase: release. The owner named it «1.0 Демо» (package 81); the inner version stays the date.
-Last finished package: 92 (the full test as a player, repairs only, version 2026.12.26.1; report `Wp_claude/tests/PACKAGE92_REPORT.md`).
+Last finished package: 92 (the full test as a player, repairs only, version 2026.12.26.2; report `Wp_claude/tests/PACKAGE92_REPORT.md`).
 Before it: 88 (the classes Skaut and Rejndzher, levels 1-6; report `Wp_claude/tests/PACKAGE88_REPORT.md`), 87D (all weapon groups of Godbound: 10 groups, 34 weapons, 101 techniques and lines, loading, buttons after an attack; report `Wp_claude/tests/PACKAGE87D_REPORT.md`).
 Before it: 87C (Godbound: families and orders, own armor, switching of the rule sets; report `Wp_claude/tests/PACKAGE87C_REPORT.md`).
 Before it: 91 (damage of the spells, long rest, AC of a creature, texts, small screens; report `Wp_claude/tests/PACKAGE91_REPORT.md`).

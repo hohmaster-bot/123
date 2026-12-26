@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "core"))
 from _runner import Suite  # noqa: E402
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+os.environ.setdefault("QT_QPA_FONTDIR", os.path.join(os.environ.get("WINDIR", "C:\\Windows"), "Fonts"))
 try:
     from PySide6.QtWidgets import QApplication
 except ImportError:
@@ -103,6 +104,28 @@ def _():
     hp = s.character.hp_current
     w.close()
     return hp
+
+
+@S.case("combat in sight", "1366 x 728: the strip of the start of a combat stands whole and no button of the combat block is below the window: "
+        "(the strip is there, it is whole, the buttons below) of the scout and the ranger with his animal", [(True, True, [])] * 2)
+def _():
+    sys.path.insert(0, os.path.join(HERE, "..", "live"))
+    import p92_heroes
+    from PySide6.QtCore import QPoint
+    out = []
+    for hid in ("scout", "ranger"):
+        s, w = hero("sight_" + hid)
+        s.character = p92_heroes.build(hid)
+        w.character_changed()
+        w.resize(1366, 728)
+        settle()
+        s.dispatch("start_combat")
+        settle()
+        r, c = w.blocks["reminders"], w.blocks["combat"]
+        whole = r.strip is not None and r.area.viewport().height() >= r.strip.height()
+        out.append((r.striking(), whole, [k for k, b in c.buttons.items() if b.isVisible() and b.mapTo(w, QPoint(0, b.height())).y() > w.height()]))
+        w.hide()
+    return out
 
 
 if __name__ == "__main__":
