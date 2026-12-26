@@ -119,8 +119,8 @@ def _():
             any(m["name"] == "Own" for m in radial_menus.kept(cl)), lt["scale"])
 
 
-@S.case("versions", "the files of the seven versions given out and of November: read, the scale 1.2 and the text 15 are there",
-        (8, []))
+@S.case("versions", "the files of the eight versions given out and of November: read, the scale 1.2 and the text 15 are there",
+        (9, []))
 def _():
     names = sorted(os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(SAMPLES, "*.json")))
     bad = []

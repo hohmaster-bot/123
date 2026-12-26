@@ -80,8 +80,8 @@ def part(name):
     return bad, wheels > 0
 
 
-@S.case("files", "eight files of before and two broken ones: everything opens, a change is saved, nothing is said",
-        (10, []))
+@S.case("files", "nine files of before and two broken ones: everything opens, a change is saved, nothing is said",
+        (11, []))
 def _():
     names = tuple(NAMES) + BROKEN
     runs = [(n, subprocess.Popen([sys.executable, os.path.abspath(__file__), PART, n], stdout=subprocess.PIPE,
