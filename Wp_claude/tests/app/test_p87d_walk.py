@@ -99,5 +99,15 @@ for _gid in t.OWN:
     S.case(_gid, "from Novice to Master: the list, the wheel and the cell as the owner's list says", (0, []))(lambda g=_gid: walk(g))
 
 
+@S.case("names", "where no weapon stands beside a technique (the choice of a quick cell, the sheet) no two of a group read the same", [])
+def _():
+    out = []
+    for gid in t.OWN:
+        s = t.hero(gid, 12)
+        rows = [name for mid, name, _tip in qc.choices(s, tr, "maneuver")]
+        out += [(gid, x) for x in sorted(set(rows)) if rows.count(x) > 1]
+    return out
+
+
 if __name__ == "__main__":
     sys.exit(S.run())

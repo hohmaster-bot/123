@@ -5845,6 +5845,30 @@
    "note": "Вопрос программы"
   },
   {
+   "id": "question/wp/ui/weapon_ask.py:loaded:ask_choice",
+   "area": "question",
+   "label": "Не заряжено: {name}. Зарядить сейчас?",
+   "kind": "ask_choice",
+   "owner": "loaded",
+   "file": "wp/ui/weapon_ask.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
+   "id": "question/wp/ui/weapon_ask.py:strength:ask_int",
+   "area": "question",
+   "label": "На какой модификатор Силы сделан лук? Цена {price} и ещё {mo",
+   "kind": "ask_int",
+   "owner": "strength",
+   "file": "wp/ui/weapon_ask.py",
+   "frequency": "rare",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "Вопрос программы"
+  },
+  {
    "id": "question/wp/ui/window.py:ask_typed:ask_int",
    "area": "question",
    "label": "Вопрос",
@@ -19795,6 +19819,16 @@
    "note": "Ресурсы"
   },
   {
+   "id": "after_attack",
+   "files": [
+    "wp/ui/roll_copy.py",
+    "wp/app/strikes.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Раунд и атаки"
+  },
+  {
    "id": "apply_status",
    "files": [
     "wp/ui/run_action.py",
@@ -20932,6 +20966,15 @@
    "frequency": "rare",
    "target": "more",
    "note": "Тренировка и внимание"
+  },
+  {
+   "id": "reload_weapon",
+   "files": [
+    "wp/ui/weapon_ask.py"
+   ],
+   "frequency": "combat",
+   "target": "actions",
+   "note": "Раунд и атаки"
   },
   {
    "id": "remove_attack",

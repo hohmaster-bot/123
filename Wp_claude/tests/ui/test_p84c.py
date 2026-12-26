@@ -64,7 +64,7 @@ def _():
     row = next(i for i, x in enumerate(shown) if "Cut" in x)
     sweep = next(i for i, x in enumerate(shown) if "Sweep" in x)
     head = {i: shown[max(a for a in at if a <= i)] for i in (row, sweep)}
-    facts = (len(set(heads)) == len(heads), heads[0] == head[sweep] == w.tr("create.maneuver.general"), head[row] not in ("", heads[0]))
+    facts = (len(set(heads)) == len(heads), heads[0] == head[sweep] == w.tr("create.maneuver.general"), head[row] in heads[1:])
     before = names(s)
     box.list.setCurrentRow(row)
     box.remove()

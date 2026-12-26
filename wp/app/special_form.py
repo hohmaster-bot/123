@@ -75,6 +75,11 @@ def kind_choices(session, gid):
     return tuple(sorted(names.items(), key=lambda x: x[1]))
 
 
+def kind_name(session, kind):
+    """The words of a weapon kind of the catalog (package 87D)."""
+    return next((str(e.get("name") or kind) for e, _layer in cs.merged(session.catalog("weapons")) if e["id"] == kind), kind)
+
+
 def choices(session, tr, gid="", tags=(), own=True):
     """What the lists offer. gid = the style / group; own = a record of the character (else a row of a style, whose
     stances and resources are the style's own)."""

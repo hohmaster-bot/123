@@ -355,7 +355,7 @@ class ManeuversBox(RowsBox):
             for kind in only_kinds(row):
                 if kind not in known:
                     known.add(kind)
-                    got.append((kind, kind))
+                    got.append((kind, sf.kind_name(self.win.session, kind)))
         return tuple(got)
 
     def parts(self):

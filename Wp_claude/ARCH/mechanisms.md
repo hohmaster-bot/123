@@ -836,6 +836,7 @@ Sections: [AC ladder](#ac-ladder) | [AC cells and variants](#ac-cells-and-varian
 - Code: wp/model/weapon_props.py (card, shown, loading, bow_lack), wp/commands/weapon_cmds.py, wp/app/weapon_words.py, wp/ui/weapon_ask.py,
   strikes.after_buttons, group_sources._sync_switches, stance_view.stance_need.
 - Commands: reload_weapon, after_attack. State: Item.unloaded, Character.combat_uses (cleared with the combat).
+- Views: attacks (rows with `extra_dice`, `after`, the reason a line is off), items (the weapon as its lines made it).
 - Numbers: weapons.bow_lack_attack; the rest in the entries.
 - Rules: RULES/weapons.md "The groups of Godbound", RULES/combat.md "Loading", "After an attack".
 - Tests: model/test_p87d_weapons (the tables and the list of the owner), ui/test_p87d_rules, ui/test_p87d_press; breaks/pkg87d.py.
