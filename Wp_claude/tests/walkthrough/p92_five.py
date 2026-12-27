@@ -71,8 +71,8 @@ def create(p, h):
     print("   %s: race %s" % (h["name"], mine[0][0]))
     p.step(2)
     classes = [c[0] for c in p82.cv.classes(p.win.session)]
-    if h["rules"] == "ranniag" and {"skaut", "reindzher", "mekhanik"} & set(classes):
-        FOUND.append((h["name"], "classes of Godbound in the list of Ranniag", classes))
+    if {"skaut", "reindzher", "mekhanik"} - set(classes):      # package 93: they are of every rule set
+        FOUND.append((h["name"], "a common class is missing", classes))
     p.press("class_" + h["cls"])
     p.step(3)
     p.press("add_body")

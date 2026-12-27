@@ -23,7 +23,7 @@ def _rules(entry):
     return {k: v for k, v in entry.items() if k != "module"}
 
 
-CLASS_KEYS = ("caster", "mana_table")          # what a class record on a sheet may learn (entry_fill._classes)
+CLASS_KEYS = ("caster", "mana_table", "divine")          # what a class record on a sheet may learn (entry_fill._classes)
 
 
 def classes_changed(commit):
@@ -62,7 +62,66 @@ def changed(commit):
     return out
 
 
+WORDS = ("text", "desc", "description", "situational", "note")          # package 93 (A0 e): the shown sentences of an entry
+
+
+def _sentences(node, path=(), out=None):
+    out = {} if out is None else out
+    for k, v in (node.items() if isinstance(node, dict) else enumerate(node) if isinstance(node, list) else ()):
+        if k in WORDS and isinstance(v, str) and v.strip():
+            out[path + (k,)] = v
+        else:
+            _sentences(v, path + (k,), out)
+    return out
+
+
+def texts_changed(commit):
+    """{old sentence: new sentence} of every shipped entry of every kind (a taken feat, status, training is a copy)."""
+    out, base = {}, "wp/catalog/data"
+    for folder, _d, names in sorted(os.walk(os.path.join(ROOT, base))):
+        for name in sorted(n for n in names if n.endswith(".json")):
+            rel = os.path.relpath(os.path.join(folder, name), ROOT).replace(os.sep, "/")
+            got = subprocess.run(["git", "show", "%s:%s" % (commit, rel)], cwd=ROOT, capture_output=True)
+            with io.open(os.path.join(folder, name), encoding="utf-8") as f:
+                now = json.load(f)
+            if got.returncode or not now.get("entries"):
+                continue
+            old, new = json.loads(got.stdout.decode("utf-8")), {e.get("id"): e for e in now["entries"]}
+            for e in old.get("entries", ()):
+                words = _sentences(new.get(e.get("id"), {}))
+                out.update({v: words[at] for at, v in _sentences(e).items() if at in words and words[at] != v and " " in v})
+    return out
+
+
+def write_texts(commit, version, check):
+    """The block "texts" of the file: one line for each version, the way of the other blocks."""
+    with io.open(PATH, encoding="utf-8", newline="") as f:
+        text = f.read()
+    nl = "\r\n" if "\r\n" in text else "\n"
+    rows, head = texts_changed(commit), ' "texts": {' + nl
+    line = '  "%s": %s' % (version, json.dumps(rows, ensure_ascii=False))
+    if check:
+        return line in text or not rows
+    if head not in text:
+        end = text.rindex("}")
+        text = text[:end].rstrip() + "," + nl + head + line + nl + " }" + nl + text[end:]
+    else:
+        at = text.index(head) + len(head)
+        first = text[at:text.index(nl, at)]
+        mine = first.startswith('  "%s": ' % version)
+        text = text[:at] + line + ("," if not mine or first.endswith(",") else "") + (nl if not mine else "") + (
+            text[at + len(first):] if mine else text[at:])
+    json.loads(text)
+    with io.open(PATH, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+    print("%d sentences" % len(rows))
+    return True
+
+
 def main(commit, version, check=False):
+    if not write_texts(commit, version, check):
+        print("texts NOT written")
+        return 1
     with io.open(PATH, encoding="utf-8", newline="") as f:
         text = f.read()
     nl = "\r\n" if "\r\n" in text else "\n"
@@ -75,7 +134,10 @@ def main(commit, version, check=False):
         if check:
             print("classes NOT written")
             return 1
-        sys.exit("the block of classes has another content: edit the tool")
+        head = ' "classes": {' + nl            # package 93: a new version stands before the older ones
+        if '  "%s": ' % version in text[text.index(head):text.index(nl + " }", text.index(head))]:
+            sys.exit("the block of classes has another content: edit the tool")
+        text = text.replace(head, head + block + "," + nl)
     rows = changed(commit)
     line = '  "%s": %s,' % (version, json.dumps(rows, ensure_ascii=False))
     head = ' "changes": {' + nl

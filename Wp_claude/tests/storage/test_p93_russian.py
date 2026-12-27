@@ -32,10 +32,29 @@ def entries():
                 yield e
 
 
-@S.case("cyrillic", "every shown text of an entry holds Russian words", [])
+WORDS = ("text", "desc", "description", "situational", "note", "hint", "reason", "label", "title", "effect", "when_text", "rest_note",
+         "text_only")
+
+
+def shown(node, at=""):
+    """Every sentence of an entry that stands on the screen, at any depth: conditions of bonuses, buttons, statuses."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in WORDS and isinstance(v, str):
+                yield at + "." + k, v
+            else:
+                for got in shown(v, at + "." + k):
+                    yield got
+    elif isinstance(node, list):
+        for v in node:
+            for got in shown(v, at):
+                yield got
+
+
+@S.case("cyrillic", "every shown sentence of an entry, at any depth, holds Russian words", [])
 def _():
-    return [e.get("id") for e in entries() for k in ("text", "desc", "description")
-            if isinstance(e.get(k), str) and e[k].strip() and not CYR.search(e[k])]
+    return [(e.get("id"), at, v[:40]) for e in entries() for at, v in shown(e)
+            if re.search("[A-Za-z]{3}", v) and " " in v.strip() and not CYR.search(v)]
 
 
 @S.case("kept", "the English text of a translated race ability is kept: 87 of them", 87)
@@ -50,6 +69,31 @@ def _():
     old.pop("text_en")
     ch = Character(feats=(races.ability_feat("skerde", old, "race:skerde"),))
     return bool(CYR.search(entry_fill.fill(ch, "2026.12.26.3").feats[0].text))
+
+
+@S.case("old-taken", "a taken feat, a status and a condition of a bonus of 2026.12.26.3 speak Russian; words of the player stay",
+        (True, True, True, "My own words here"))
+def _():
+    from wp.core.effects import Effect
+    from wp.model.character import Feat
+    from wp.core.effects import Status
+    feats = {e["id"]: e for e in store.load_shipped("feats").entries}["two_weapon_fighting"]
+    status = {e["id"]: e for e in store.load_shipped("statuses").entries}["bleeding"]
+    ch = Character(feats=(Feat("two_weapon_fighting", text=feats["desc_en"], effects=(Effect("save:fort", 4, situational="vs suffocation damage"),)),
+                          Feat("mine", text="My own words here")),
+                   statuses=(Status("s1", "x", note=status["description_en"]),))
+    ch = entry_fill.fill(ch, "2026.12.26.3")
+    return (bool(CYR.search(ch.feats[0].text)), bool(CYR.search(ch.feats[0].effects[0].situational)),
+            bool(CYR.search(ch.statuses[0].note)), ch.feats[1].text)
+
+
+@S.case("divine", "the Rejndzher prays: a new one and one of 2026.12.26.3", (True, True))
+def _():
+    from dataclasses import replace
+    from wp.commands.class_cmds import class_info
+    e = {e["id"]: e for e in store.load_shipped("classes").entries}["reindzher"]
+    ch = Character(class_id="reindzher", class_info=replace(class_info(e), divine=False))
+    return class_info(e).divine, entry_fill.fill(ch, "2026.12.26.3").class_info.divine
 
 
 if __name__ == "__main__":

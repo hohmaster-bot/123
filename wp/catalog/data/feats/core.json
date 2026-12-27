@@ -71,39 +71,48 @@
     {
      "target": "skill:athletics",
      "value": 4,
-     "situational": "Swim checks vs nonlethal damage from exhaustion"
+     "situational": "Плавание против несмертельного урона от истощения"
     },
     {
      "target": "check:con",
      "value": 4,
-     "situational": "Con checks to continue running"
+     "situational": "Телосложение, чтобы продолжать бежать"
     },
     {
      "target": "check:con",
      "value": 4,
-     "situational": "Con checks vs nonlethal damage from a forced march"
+     "situational": "Телосложение против урона от форсированного марша"
     },
     {
      "target": "check:con",
      "value": 4,
-     "situational": "Con checks to hold breath"
+     "situational": "Телосложение, чтобы задержать дыхание"
     },
     {
      "target": "check:con",
      "value": 4,
-     "situational": "Con checks vs nonlethal damage from starvation or thirst"
+     "situational": "Телосложение против урона от голода и жажды"
     },
     {
      "target": "save:fort",
      "value": 4,
-     "situational": "vs nonlethal damage from hot or cold environments"
+     "situational": "против несмертельного урона от жары и холода"
     },
     {
      "target": "save:fort",
      "value": 4,
-     "situational": "vs suffocation damage"
+     "situational": "против урона от удушья"
     }
-   ]
+   ],
+   "words_en": {
+    "Плавание против несмертельного урона от истощения": "Swim checks vs nonlethal damage from exhaustion",
+    "Телосложение, чтобы продолжать бежать": "Con checks to continue running",
+    "Телосложение против урона от форсированного марша": "Con checks vs nonlethal damage from a forced march",
+    "Телосложение, чтобы задержать дыхание": "Con checks to hold breath",
+    "Телосложение против урона от голода и жажды": "Con checks vs nonlethal damage from starvation or thirst",
+    "против несмертельного урона от жары и холода": "vs nonlethal damage from hot or cold environments",
+    "против урона от удушья": "vs suffocation damage"
+   }
   },
   {
    "id": "toughness",

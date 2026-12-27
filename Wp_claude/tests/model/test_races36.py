@@ -87,8 +87,8 @@ def _lomit():
 
 S.case("lomit", "Lomit: Con 12, Int 12, HP 8 + 1 + 6 = 15; +2 vs magical effects is situational (Fort stays Con 1); "
        "the "
-       "cycle reminder about drive points", (((10, 10, 12, 12, 10, 10), 15, 20), (1, [(2, "vs magical effects")]),
-                                             ["Flexible min"]))(_lomit)
+       "cycle reminder about drive points", (((10, 10, 12, 12, 10, 10), 15, 20), (1, [(2, "\u043f\u0440\u043e\u0442\u0438\u0432 \u043c\u0430\u0433\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u044d\u0444\u0444\u0435\u043a\u0442\u043e\u0432")]),
+                                             ["\u0413\u0438\u0431\u043a\u0438\u0439 \u0443\u043c: \u043c"]))(_lomit)
 
 
 def _ulstanger():
@@ -149,7 +149,7 @@ def _moon_elf():
 
 S.case("moon_elf", "Moon elf: Dex 12, Wis 12, Con 8, HP 8 - 1 + 6 = 13, speed 25; -4 vs blinding is situational "
        "(on every roll); dance with blades 1 charge, Shadow of Santerra 2", (((10, 12, 8, 10, 12, 10), 13, 25),
-                                                                            (-4, "vs blinding and similar"),
+                                                                            (-4, "\u043f\u0440\u043e\u0442\u0438\u0432 \u043e\u0441\u043b\u0435\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u043e\u0434\u043e\u0431\u043d\u043e\u0433\u043e"),
                                                                             {"dance_with_blades": 1,
                                                                              "shadow_of_santerra": 2}))(_moon_elf)
 

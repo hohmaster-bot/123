@@ -165,8 +165,44 @@ def _classes(ch, app):
     return dataclasses.replace(ch, class_info=dataclasses.replace(ch.class_info, **new)) if new else ch
 
 
+WORDS = ("text", "desc", "description", "situational", "note")
+WORDED = ("feats", "statuses", "quirks", "pools", "maneuvers", "items", "weapons", "creatures", "trainings", "counters")
+
+
+def _worded(node, words):
+    """A record of the sheet with every sentence that is still a shipped old one, word for word, as the catalog says it now."""
+    if isinstance(node, tuple):
+        new = tuple(_worded(x, words) for x in node)
+        return new if any(a is not b for a, b in zip(new, node)) else node
+    if not dataclasses.is_dataclass(node):
+        return node
+    got = {}
+    for f in dataclasses.fields(node):
+        old = getattr(node, f.name)
+        new = words.get(old, old) if f.name in WORDS and isinstance(old, str) else _worded(old, words)
+        if new is not old:
+            got[f.name] = new
+    return dataclasses.replace(node, **got) if got else node
+
+
+def _texts(ch, app):
+    """Package 93 (A0 e): what is taken from the catalog speaks with the words of the catalog; words of the player stay."""
+    with io.open(PATH, encoding="utf-8") as f:
+        data = json.load(f)["texts"]
+    for since in sorted(data, key=version.key):
+        if version.key(app) < version.key(since):
+            words = {maker_words.clean(k): v for k, v in data[since].items()}
+            new = {c: _worded(getattr(ch, c), words) for c in WORDED if hasattr(ch, c)}
+            ch = dataclasses.replace(ch, **{c: v for c, v in new.items() if v is not getattr(ch, c)})
+    return ch
+
+
 def fill(ch, app):
     """The character of a file written by the version app with what its abilities learned since."""
+    return _texts(_filled_all(ch, app), app) if app else ch
+
+
+def _filled_all(ch, app):
     ch = _classes(ch, app) if app and ch.class_info is not None else ch
     ch = _things(_weapons(_groups(ch, app), app), app) if app else ch
     ch = _spells(ch, app) if app and ch.spells else ch

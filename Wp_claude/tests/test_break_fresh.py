@@ -22,7 +22,7 @@ def found(entry):
         FILES[path] = open(path, "rb").read() if os.path.isfile(path) else b""
     raw = FILES[path]
     nl = b"\r\n" if b"\r\n" in raw else b"\n"
-    return raw.count(entry["old"].encode("ascii").replace(b"\n", nl))
+    return raw.count(entry["old"].encode("utf-8").replace(b"\n", nl))
 
 
 @S.case("pattern", "every break entry finds its pattern exactly once", [])

@@ -84,8 +84,8 @@ def _endurance():
 
 
 S.case("endurance", "decision 3: Endurance: two situational +4 rows in the Sources of Fort with their notes, the Fort "
-       "total unchanged", (True, [(4, "vs nonlethal damage from hot or cold environments"),
-                                  (4, "vs suffocation damage")]))(_endurance)
+       "total unchanged", (True, [(4, "\u043f\u0440\u043e\u0442\u0438\u0432 \u043d\u0435\u0441\u043c\u0435\u0440\u0442\u0435\u043b\u044c\u043d\u043e\u0433\u043e \u0443\u0440\u043e\u043d\u0430 \u043e\u0442 \u0436\u0430\u0440\u044b \u0438 \u0445\u043e\u043b\u043e\u0434\u0430"),
+                                  (4, "\u043f\u0440\u043e\u0442\u0438\u0432 \u0443\u0440\u043e\u043d\u0430 \u043e\u0442 \u0443\u0434\u0443\u0448\u044c\u044f")]))(_endurance)
 S.case("endurance-seven", "decision 3: Endurance carries seven situational +4 effects (Swim, four Con checks, two "
        "Fort saves), none counts in a total", (7, {4}, True))(
     lambda: (lambda t: (len(t.effects), {e.value for e in t.effects}, all(e.situational for e in t.effects)))(

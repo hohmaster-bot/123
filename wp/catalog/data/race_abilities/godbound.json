@@ -115,13 +115,16 @@
     {
      "tid": "rear",
      "event": "cycle_end",
-     "text": "Shadow of the crown: +2 comfort if you have a reliable rear",
+     "text": "Тень короны: +2 комфорта, если есть надёжный тыл",
      "action": "change_resource",
      "target": "comfort",
      "amount": 2
     }
    ],
-   "module": "godbound"
+   "module": "godbound",
+   "words_en": {
+    "Тень короны: +2 комфорта, если есть надёжный тыл": "Shadow of the crown: +2 comfort if you have a reliable rear"
+   }
   },
   {
    "id": "adrenaline",
@@ -134,7 +137,7 @@
     {
      "tid": "adrenaline",
      "event": "manual",
-     "text": "Adrenaline: spend 2 BP and turn the status on",
+     "text": "Адреналин: потратьте 2 БП и включите статус",
      "action": "run_command",
      "target": "spend_bp",
      "amount": 0,
@@ -157,7 +160,10 @@
      "text": "+2 ко всем броскам на час; потом утомление до отдыха."
     }
    ],
-   "module": "godbound"
+   "module": "godbound",
+   "words_en": {
+    "Адреналин: потратьте 2 БП и включите статус": "Adrenaline: spend 2 BP and turn the status on"
+   }
   },
   {
    "id": "life_among_horrors",
@@ -291,10 +297,13 @@
     {
      "tid": "drives",
      "event": "cycle_end",
-     "text": "Flexible mind: you may move 2 drive points; all drive quests closed = +1 Attention"
+     "text": "Гибкий ум: можно переставить 2 очка драйвов; все задания драйвов закрыты = +1 внимание"
     }
    ],
-   "module": "godbound"
+   "module": "godbound",
+   "words_en": {
+    "Гибкий ум: можно переставить 2 очка драйвов; все задания драйвов закрыты = +1 внимание": "Flexible mind: you may move 2 drive points; all drive quests closed = +1 Attention"
+   }
   },
   {
    "id": "power_of_rationality",
@@ -307,10 +316,13 @@
     {
      "target": "save",
      "value": 2,
-     "situational": "vs magical effects"
+     "situational": "против магических эффектов"
     }
    ],
-   "module": "godbound"
+   "module": "godbound",
+   "words_en": {
+    "против магических эффектов": "vs magical effects"
+   }
   },
   {
    "id": "ulstanger_fugitive_stats",
@@ -427,14 +439,17 @@
     {
      "target": "rolls",
      "value": 6,
-     "situational": "vs death effects and necromancy"
+     "situational": "против эффектов смерти и некромантии"
     },
     {
      "target": "pain_cap",
      "value": 4
     }
    ],
-   "module": "godbound"
+   "module": "godbound",
+   "words_en": {
+    "против эффектов смерти и некромантии": "vs death effects and necromancy"
+   }
   }
  ]
 }

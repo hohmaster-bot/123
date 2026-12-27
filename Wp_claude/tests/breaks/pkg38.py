@@ -52,7 +52,7 @@ ENTRIES = [
     # ------------------------------------------------------------ P2 data
     dict(id="p38-data-toughness", file=FEATS, old='"value": "max(3, level)"', new='"value": "level"', suites=M,
          rule="decision 2: Toughness = max(3, Hit Dice)"),
-    dict(id="p38-data-endurance", file=FEATS, old='"situational": "vs suffocation damage"', new='"note": "x"',
+    dict(id="p38-data-endurance", file=FEATS, old='"situational": "\u043f\u0440\u043e\u0442\u0438\u0432 \u0443\u0440\u043e\u043d\u0430 \u043e\u0442 \u0443\u0434\u0443\u0448\u044c\u044f"', new='"note": "x"',
          suites=M, rule="decision 3: Endurance is situational on Fort (never in the total)"),
     dict(id="p38-data-wall-grant", file=RAN_AB, old='"grants_feats": [\n    "toughness"\n   ]', new='"grants_feats": []', suites=M,
          rule="decision 1: Wall of Bones grants Toughness"),

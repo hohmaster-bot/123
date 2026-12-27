@@ -143,7 +143,7 @@
     {
      "tid": "regen",
      "event": "hp_below_one",
-     "text": "Unkillable monster: static > 0 and HP < 1 -> regeneration 5 (turn it on)",
+     "text": "Неубиваемый монстр: статика больше 0 и ХП ниже 1: регенерация 5 (включите)",
      "action": "add_status",
      "target": "static_regeneration",
      "amount": 0
@@ -164,7 +164,10 @@
      "text": "Регенерация 5 (кроме кислоты и огня), пока статика больше 0, а ХП меньше 1; −2 статики каждый ход."
     }
    ],
-   "module": "ranniag"
+   "module": "ranniag",
+   "words_en": {
+    "Неубиваемый монстр: статика больше 0 и ХП ниже 1: регенерация 5 (включите)": "Unkillable monster: static > 0 and HP < 1 -> regeneration 5 (turn it on)"
+   }
   },
   {
    "id": "end_of_session",
@@ -177,13 +180,16 @@
     {
      "tid": "session",
      "event": "manual",
-     "text": "End of session: injury points - 4",
+     "text": "Конец сессии: очки травм − 4",
      "action": "reduce_injury_points",
      "target": "",
      "amount": 4
     }
    ],
-   "module": "ranniag"
+   "module": "ranniag",
+   "words_en": {
+    "Конец сессии: очки травм − 4": "End of session: injury points - 4"
+   }
   },
   {
    "id": "hungry_monster",
@@ -315,10 +321,13 @@
     {
      "id": "maiden_principle",
      "name": "Принцип девы",
-     "text": "The principle of the maiden (the GM names the quirk)."
+     "text": "Принцип девы (причуду называет ГМ)."
     }
    ],
-   "module": "ranniag"
+   "module": "ranniag",
+   "words_en": {
+    "Принцип девы (причуду называет ГМ).": "The principle of the maiden (the GM names the quirk)."
+   }
   },
   {
    "id": "moon_elf_stats",
@@ -404,16 +413,19 @@
    "race": "moon_elf",
    "name": "Первобытное зрение",
    "name_en": "Primal sight",
-   "text": "Тёмное зрение 120 фт, цвета на всём расстоянии; тройное зрение при тусклом свете. Ослеплён на ярком свете.",
+   "text": "Тёмное зрение 120 фт, цвета на всём расстоянии; тройное зрение при тусклом свете. Ослеплён на ярком свете. −4 против ослепления и подобного.",
    "text_en": "Darkvision 120 ft, colours at the whole distance; triple vision in low light. Dazzled in bright light.",
    "effects": [
     {
      "target": "rolls",
      "value": -4,
-     "situational": "vs blinding and similar"
+     "situational": "против ослепления и подобного"
     }
    ],
-   "module": "ranniag"
+   "module": "ranniag",
+   "words_en": {
+    "против ослепления и подобного": "vs blinding and similar"
+   }
   },
   {
    "id": "state_keeping",
@@ -501,9 +513,12 @@
     {
      "target": "stat:@choice",
      "value": 2,
-     "note": "+2 to the characteristic the player picks"
+     "note": "+2 к характеристике на выбор игрока"
     }
-   ]
+   ],
+   "words_en": {
+    "+2 к характеристике на выбор игрока": "+2 to the characteristic the player picks"
+   }
   },
   {
    "id": "mordon_hp",
@@ -638,11 +653,14 @@
     {
      "tid": "flee",
      "event": "manual",
-     "text": "Feast of Ravens: pressure -5 -> leave the combat"
+     "text": "Пир воронов: давление −5, выйдите из боя"
     }
    ],
    "auto": false,
-   "module": "ranniag"
+   "module": "ranniag",
+   "words_en": {
+    "Пир воронов: давление −5, выйдите из боя": "Feast of Ravens: pressure -5 -> leave the combat"
+   }
   },
   {
    "id": "feast_of_ravens_buyout",
@@ -974,10 +992,13 @@
     {
      "tid": "rebirth",
      "event": "manual",
-     "text": "Rebirth: full HP, a new appearance; after the session rearrange characteristics and drives"
+     "text": "Перерождение: полные ХП, новый облик; после сессии переставьте характеристики и драйвы"
     }
    ],
-   "module": "ranniag"
+   "module": "ranniag",
+   "words_en": {
+    "Перерождение: полные ХП, новый облик; после сессии переставьте характеристики и драйвы": "Rebirth: full HP, a new appearance; after the session rearrange characteristics and drives"
+   }
   },
   {
    "id": "red_sun_sight_reflected",
@@ -1196,7 +1217,7 @@
     {
      "tid": "tail",
      "event": "manual",
-     "text": "Dragon tail: -2 AC until the start of the next turn; tail 1d8",
+     "text": "Драконий хвост: −2 к КД до начала следующего хода; хвост 1d8",
      "action": "add_status",
      "target": "dragon_tail",
      "amount": 0
@@ -1218,7 +1239,10 @@
      "text": "−2 КД до начала следующего хода (снимите сами; иначе пройдёт после второго тика нулевой инициативы)."
     }
    ],
-   "module": "ranniag"
+   "module": "ranniag",
+   "words_en": {
+    "Драконий хвост: −2 к КД до начала следующего хода; хвост 1d8": "Dragon tail: -2 AC until the start of the next turn; tail 1d8"
+   }
   },
   {
    "id": "dragon_sight",
@@ -1364,16 +1388,19 @@
    "race": "silver_elf",
    "name": "Первобытное зрение",
    "name_en": "Primal sight",
-   "text": "Тёмное зрение 120 фт, цвета на всём расстоянии; тройное зрение при тусклом свете. Ослеплён на ярком свете.",
+   "text": "Тёмное зрение 120 фт, цвета на всём расстоянии; тройное зрение при тусклом свете. Ослеплён на ярком свете. −4 против ослепления и подобного.",
    "text_en": "Darkvision 120 ft, colours at the whole distance; triple vision in low light. Dazzled in bright light.",
    "effects": [
     {
      "target": "rolls",
      "value": -4,
-     "situational": "vs blinding and similar"
+     "situational": "против ослепления и подобного"
     }
    ],
-   "module": "ranniag"
+   "module": "ranniag",
+   "words_en": {
+    "против ослепления и подобного": "vs blinding and similar"
+   }
   },
   {
    "id": "integrity",
@@ -1789,7 +1816,7 @@
     {
      "tid": "swing",
      "event": "manual",
-     "text": "Heavy swing: 2 temporary HP until the start of the next turn",
+     "text": "Тяжёлый замах: 2 временных ХП до начала следующего хода",
      "action": "add_status",
      "target": "heavy_swing",
      "amount": 0
@@ -1811,7 +1838,10 @@
      "text": "2 временных ХП до начала следующего хода (снимите сами; иначе пройдёт после второго тика нулевой инициативы)."
     }
    ],
-   "module": "ranniag"
+   "module": "ranniag",
+   "words_en": {
+    "Тяжёлый замах: 2 временных ХП до начала следующего хода": "Heavy swing: 2 temporary HP until the start of the next turn"
+   }
   },
   {
    "id": "hunt_for_incarnations",

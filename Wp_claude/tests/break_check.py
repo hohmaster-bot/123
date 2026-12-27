@@ -73,8 +73,8 @@ def check(entry, tmp, clean):
     path = os.path.join(tmp, entry["file"])
     raw = open(path, "rb").read()
     nl = b"\r\n" if b"\r\n" in raw else b"\n"
-    old = entry["old"].encode("ascii").replace(b"\n", nl)
-    new = entry["new"].encode("ascii").replace(b"\n", nl)
+    old = entry["old"].encode("utf-8").replace(b"\n", nl)
+    new = entry["new"].encode("utf-8").replace(b"\n", nl)
     if raw.count(old) != 1:
         return "not applied (pattern found %d times)" % raw.count(old)
     stamp = os.stat(path)
