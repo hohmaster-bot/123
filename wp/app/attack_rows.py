@@ -16,6 +16,7 @@ sources are the records that give them (D-SRC): an item, a status, a feat, a wea
 """
 from dataclasses import replace
 
+from wp.app import dice_shown as dsh
 from wp.app import form_words
 from wp.app import special_rows as sr
 from wp.model import body_view
@@ -67,10 +68,16 @@ def _lines(ch, lines):
 
 
 def _dice(ch, a):
-    """(the damage dice for the size of the character, the dice before the size made them larger or "")."""
+    """The damage dice for the size of the character."""
     small, medium, *_rest = tuple(a.dice) + ("", "")
     die, steps = body_view.die_steps(ch, small or "", medium or "")
-    return (spc.step_die(die, steps, ch), die if steps > 0 else "") if die else ("", "")
+    return spc.step_die(die, steps, ch) if die else ""
+
+
+def _usual(ch, a):
+    """The usual dice when the size of the hero changes them, else ""."""
+    small, medium, *_rest = tuple(a.dice) + ("", "")
+    return dsh.shown(ch, small, medium)[1]
 
 
 def _part(ch, p):
@@ -114,11 +121,11 @@ def _attack_row(ch, a):
     return {"kind": "attack", "id": a.record, "weapon": a.weapon, "name": _name(ch, a.weapon), "type": kind,
             "group": a.group, "wkind": item.wkind if item is not None else a.weapon, "unqualified": bool(av.qualification(ch, record, item)) if record is not None else False,
             "way": _way(ch, item, a.group), "available": bool(a.available), "missing": tuple(_name(ch, m) or m for m in a.missing),
-            "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a)[0],
+            "to_hit": int(a.to_hit), "damage": int(a.damage), "dice": _dice(ch, a),
             "marks": damage_marks(ch), "types": tuple(a.types),           # package 73: the types of the own dice and the parts of every source
             "parts": tuple(_part(ch, p) for p in a.parts), "crit_range": int(a.crit_range), "crit_mult": int(a.crit_mult),
             "lucky": int(a.lucky), "iterative": int(a.iterative), "hit_lines": _lines(ch, a.to_hit_lines),
-            "size": body_view.size(ch), "size_from": _dice(ch, a)[1],      # package 59 (P8, Q421), 87C G1: the hover names them
+            "size": body_view.size(ch), "usual": _usual(ch, a),      # package 93: "3d6 (usually 1d12)"
             "damage_lines": _lines(ch, a.damage_lines), "crit_hint": a.crit_hint,
             "from": natural.carrier_name(giver.carrier) if giver else "",
             "form": (giver.coll + "_natural", giver.cid) if giver else (),

@@ -3,7 +3,6 @@ character can use first, the things it has and where they are, the shares of the
 from collections import namedtuple
 from dataclasses import dataclass
 
-from wp.app import attack_rows
 from wp.app import catalog_columns as columns
 from wp.app import creation as cr
 from wp.app import creation_rows as rows
@@ -49,8 +48,6 @@ def numbers(tr, session, kind, entry):
     """Package 83 A9: the numbers beside the name, the cells of the catalog list (catalog_columns); the damage is the
     one of the character's size, with its type."""
     ctx, out = columns.Context(session, tr), []
-    if session.character.size == attack_rows.SMALL and entry.get("damage_small"):
-        entry = dict(entry, damage_medium=entry["damage_small"], damage_medium2=entry.get("damage_small2", ""))
     row = _Entry(entry, kind, str(entry.get("name") or entry.get("id", "")))
     for col in NUMBERS.get(kind, ("weight",)):
         text = columns.cell(ctx, row, col).text

@@ -228,7 +228,7 @@ def _blade():
     saved = d.save()
     settle()
     lab = damage(w)
-    one = lab.text(), w.tr("damage_type.fire") + DASH + "Mech" in lab.toolTip()
+    one = lab.text(), "Mech  +1d6 " + w.tr("damage_type.fire") in lab.toolTip()
     from wp.ui.status_add import StatusAddDialog
     sd = StatusAddDialog(w, "new")
     sd.name.setText("Moroz")
@@ -238,12 +238,11 @@ def _blade():
     sd.take()
     settle()
     lab = damage(w)
-    two = lab.text(), w.tr("damage_type.cold") + DASH + "Moroz" in lab.toolTip()
+    two = lab.text(), "Moroz  +1d4+1 " + w.tr("damage_type.cold") in lab.toolTip()
     w.close()
     return before, saved, one, two
 
 
-DASH = u" \u2014 "
 DMG = u"\u0443\u0440\u043e\u043d 1d6 \u0440\u0443\u0431\u044f\u0449\u0435\u0435"
 FIRE, COLD = u" + 1d6 \u043e\u0433\u043e\u043d\u044c", u" + 1d4+1 \u0445\u043e\u043b\u043e\u0434"
 S.case("blade", "the form of the weapon in play: + 1d6 fire; a status made in the window: + 1d4+1 cold; the hover names both sources",

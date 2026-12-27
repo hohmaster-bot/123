@@ -5,14 +5,14 @@ One row per attack record (wp/app/attack_rows.py): the weapon button "<name> +N"
 weapon button of package 34 stays; the unarmed attack is "Bezoruzhnyj +N"), the damage ("uron 1d8+3"; extra dice of
 the weapon shown, never rolled), the critical range / multiplier ("krit ot 19, x2") and the type (blizhnij /
 dal'nij / metatel'nyj). One row per maneuver: its name, the numbers with each matching weapon (to-hit, damage, CMB)
-and its price. Every hover names the parts of its number and their SOURCES (D-SRC): BAB, the ability, size,
-qualification, pain, the iterative penalty and each typed bonus with the records that give it. The program rolls no
-dice (DESIGN.md 2). An attack that is not available (its weapon not in the hands) is shown greyed with the reason.
+and its price. The hover of a number = its small card (package 93 3.5, wp/app/number_cards.py): the parts that are not 0
+and their SOURCES (D-SRC). The program rolls no dice (DESIGN.md 2). An attack that is not available (its weapon not in the hands) is shown greyed with the reason.
 """
 from PySide6.QtWidgets import QLabel, QPushButton, QVBoxLayout, QWidget
 
 from wp.app import attack_rows as ar
-from wp.app.attack_words import FIXED, line_label
+from wp.app import number_cards as nc
+from wp.app import small_card as sc
 from wp.app.roll_text import confirm_bonus
 from wp.app import icons as ic
 from wp.app import quick_more as qm
@@ -22,6 +22,7 @@ from wp.app import style_pick
 from wp.app import strikes as st
 from wp.i18n import numbers as num
 from wp.ui import components as cp
+from wp.ui import hover_card as hc
 from wp.ui import icons as ui_icons
 from wp.ui import roll_copy as rc
 from wp.ui import quick_drag
@@ -49,22 +50,6 @@ def signed(n):
     return num.signed(int(n))
 
 
-def source_text(tr, s):
-    """A source name: a record name as it is, an i18n key "source.<id>" in words (the id when no text)."""
-    head, _dot, rest = s.partition(".")
-    return tl.label(tr, s, rest) if head == "source" and rest else s
-
-
-def lines_tip(tr, title, total, lines):
-    out = [tr("attack.tip.total", what=title, total=signed(total))]
-    for label, value, sources in lines:
-        if not value and not (label in FIXED or ":" in label):
-            continue                          # a typed bonus of 0 says nothing; BAB / the ability / size always shown
-        who = (" (" + ", ".join(source_text(tr, s) for s in sources) + ")") if sources else ""
-        out.append(tr("attack.tip.line", label=line_label(tr, label), value=signed(value), sources=who))
-    return NL.join(out)
-
-
 def damage_text(tr, r):
     base = (r["dice"] + (signed(r["damage"]) if r["damage"] else "")) if r["dice"] else signed(r["damage"])
     return tr("attack.damage", text=base + types_text(tr, r["types"]) + parts_text(tr, r["parts"]) + "".join(", " + x for x in r.get("marks") or ()))
@@ -90,48 +75,22 @@ def parts_text(tr, parts):
     return "".join(" + " + part_text(tr, p) for p in parts)
 
 
-def parts_tip(tr, r):
-    """Where every part comes from."""
-    return [tr("attack.tip.part", part=part_text(tr, p), source=source_text(tr, p[-1])) for p in r["parts"]]
-
-
-def dice_note(tr, r):
-    """Package 59 (P8, Q421): which dice column the damage shows (RULES/weapons.md: the card has small and medium
-    only; above medium every size is one step of the dice)."""
-    size = r.get("size") or "medium"
-    if r.get("size_from"):             # package 87C G1: the size makes the dice larger
-        return tr("attack.dice_grown", size=tl.label(tr, "choice.size." + size, size), a=r["size_from"], b=r["dice"])
-    return tr("attack.dice_note", size=tl.label(tr, "choice.size." + size, size))
-
-
-def hit_tip(tr, r):
-    """To hit with every bonus and penalty by name (the hover of the button; the radial menu shows it too)."""
-    tip = lines_tip(tr, tr("attack.what.hit"), r["to_hit"], r["hit_lines"])
-    if r.get("unqualified"):           # package 78
-        tip = NL.join(x for x in (tr("attack.tip.unqualified"), r.get("lack", ""), tip) if x)
-    if r.get("pair"):
-        light, a, b, full = r["pair"]
-        tip = NL.join((tr("attack.pair.light" if light else "attack.pair.plain", name=light, a=signed(a) if a else "0", b=signed(b) if b else "0"),
-                       tr("attack.pair.full" if full else "attack.pair.half"), tip))
-    if not r["available"]:
-        tip = tr("attack.missing", items=", ".join(r["missing"]) or "?") + NL + tip
-    for key, n in zip(("attack.cost_actions", "attack.cost_reactions"), r["cost"]):      # package 77
-        tip += NL + tr(key, n=n) if n else ""
-    return tip
-
-
-def damage_tip(tr, r):
-    return (lines_tip(tr, tr("attack.what.damage"), r["damage"], r["damage_lines"]) + NL + dice_note(tr, r)
-            + "".join(NL + x for x in parts_tip(tr, r)))
-
-
-D20 = 20                               # the most a d20 shows
+D20 = nc.D20
 
 
 def crit_text(tr, r):
     """"crit 19-20 x2, confirmation +0" (package 87B: the player throws it himself)."""
     low = r["crit_range"]
     return tr("attack.crit", range="%d-%d" % (low, D20) if low < D20 else D20, mult=r["crit_mult"], bonus="%+d" % confirm_bonus(r))
+
+
+def pair_words(tr, r):
+    """The penalties of two weapons and their Strength in words (they stood in the hover of the hit before package 93)."""
+    if not r.get("pair"):
+        return ""
+    light, a, b, full = r["pair"]
+    return NL.join((tr("attack.pair.light" if light else "attack.pair.plain", name=light, a=signed(a) if a else "0", b=signed(b) if b else "0"),
+                    tr("attack.pair.full" if full else "attack.pair.half")))
 
 
 def cut(text, most=CUT):
@@ -259,11 +218,15 @@ class AttackList(QWidget):
         win, run = self.block.win, self.block.run
         return strip.damage_button(win, run, text, lambda: rc.row_damage(win, run, kind, oid, record), lit)
 
+    def _hurt(self, tr, r, mid=""):
+        """The card of the damage of a row (package 93 3.5)."""
+        return nc.damage(tr, self.block.session, r, mid, name=r["name"] or tr("attack.unarmed"))
+
     def _second(self, tr, r):
         """The damage of the second weapon alone (package 87B)."""
         win, run, rid = self.block.win, self.block.run, self.first
         b = strip.damage_button(win, run, damage_text(tr, r), lambda: rc.row_damage(win, run, "attack", rid, only=1))
-        b.setToolTip(tr("strike.only", name=attack_name(tr, r)))
+        hc.attach(b, self._hurt(tr, r), sides=hc.UNDER)
         return b
 
     def _standard(self, tr, session):
@@ -343,13 +306,15 @@ class AttackList(QWidget):
         if why:                            # grey with the reason in words, not by colour alone
             out["reason"] = QLabel(cut(why.replace(NL, ", ")))
             out["reason"].setObjectName("muted")
-        tip = NL.join(x for x in (sr.price_text(tr, r), hit_tip(tr, entry), damage_tip(tr, entry), sr.save_text(tr, r),
-                                  r["text"], r["text_hit"], why) if x)
-        for key, w in out.items():
-            if key == "damage":
-                w.setToolTip(w.toolTip() + NL + damage_tip(tr, entry))
-            elif key != "copy":
-                w.setToolTip(tip)
+        hit = self._numbers(tr, r, entry, why)
+        hc.attach(name, hit._replace(notes=nc.note(NL.join(x for x in (sr.save_text(tr, r), r["text"], r["text_hit"]) if x))),
+                  sides=hc.UNDER)
+        hc.attach(nums, hit, sides=hc.UNDER)
+        cost.setToolTip(sr.price_text(tr, r))
+        if "damage" in out:
+            hc.attach(out["damage"], self._hurt(tr, entry, mid), sides=hc.UNDER)
+        if "reason" in out:
+            out["reason"].setToolTip(why)
         rc.context(win, name, (("roll.copy", press),
                                ("roll.copy_cmb", lambda: rc.copy_maneuver(win, mid, cmb=True, record=rid))))
         quick_drag.source(win, name, lambda _pos: quick_drag.cells(win, "maneuver", mid))
@@ -358,6 +323,13 @@ class AttackList(QWidget):
             line.addWidget(w)
         line.addStretch(1)
         return out
+
+    def _numbers(self, tr, r, entry, why=""):
+        """The hit (when it rolls one) and under it the damage of a technique with this weapon."""
+        hurt = self._hurt(tr, entry, r["id"]) if r["damage_mode"] != "none" else None
+        if r["roll"] == "none":
+            return hurt or sc.Card()
+        return nc.hit(tr, entry, why)._replace(more=(hurt,) if hurt else ())
 
     def _icon(self, button, code):
         toks, side = ui_icons.tokens(self.block.win, self.block.session)
@@ -401,23 +373,25 @@ class AttackList(QWidget):
         b.setObjectName("small")
         b.clicked.connect(lambda _=False, rid=r["id"]: rc.press_attack(self.block.win, self.block.run, rid))
         b.setEnabled(r["available"])
-        b.setToolTip(hit_tip(tr, r))
+        hc.attach(b, nc.hit(tr, r), sides=hc.UNDER)
         self._icon(b, ic.attack(self.block.session, r))   # package 79b D: the picture of the weapon
         dmg = self._second(tr, r) if r["kind"] == "off" else self._damage(tr, r, "attack", r["id"])
         if r.get("pair") and r["kind"] == "attack":        # package 87B: one press = both damages, each alone too
             first = r["id"]
             rc.context(self.block.win, dmg, (("strike.only", lambda: rc.row_damage(
                 self.block.win, self.block.run, "attack", first, only=0), tr("strike.only", name=attack_name(tr, r))),))
-        dmg.setToolTip((dmg.toolTip() + NL if dmg.toolTip() else "") + damage_tip(tr, r))
+        hc.attach(dmg, self._hurt(tr, r), sides=hc.UNDER)
         crit = QLabel(crit_text(tr, r))
-        crit.setToolTip(tr("attack.tip.crit", range=r["crit_range"], mult=r["crit_mult"], lucky=r["lucky"],
-                           hint=r["crit_hint"]))
+        hc.attach(crit, nc.crit(tr, r), sides=hc.UNDER)
         kind = QLabel(tl.label(tr, "attack.type." + r["type"], r["type"]))
         kind.setObjectName("muted")
         out = {"button": b, "damage": dmg, "crit": crit, "type": kind}
         why = style_pick.lack(self.block.session, r["group"], r["weapon"], tr) if r["unqualified"] else ""
+        price = ", ".join(tr(key, n=n) for key, n in zip(("attack.cost_actions", "attack.cost_reactions"), r["cost"]) if n)
+        if price:                          # package 93: it stood in the hover of the hit
+            out["cost"] = QLabel(price)
+            out["cost"].setObjectName("muted")
         if why:                            # package 87B B-1.7: what is missing for the -4 to go
-            b.setToolTip(hit_tip(tr, dict(r, lack=why)))
             out["lack"] = QLabel(cut(why))
             out["lack"].setObjectName("muted")
             out["lack"].setToolTip(why)
@@ -438,7 +412,7 @@ class AttackList(QWidget):
             out["twf"] = cp.kind(QPushButton(tr("attack.twf")), "segment")
             out["twf"].setCheckable(True)
             out["twf"].setChecked(r["twf"])
-            out["twf"].setToolTip(tr("attack.twf_tip"))
+            out["twf"].setToolTip(NL.join(x for x in (pair_words(tr, r), tr("attack.twf_tip")) if x))
             out["twf"].clicked.connect(lambda on, rid=r["id"]: self.block.run("set_twf", rid=rid, on=bool(on)))
         if r["kind"] == "attack":          # package 79b E: the copy sign and the right mouse button
             win, rid = self.block.win, r["id"]
@@ -472,21 +446,29 @@ class AttackList(QWidget):
         nums = QLabel("; ".join(parts) or ("" if r["rows"] else tr("attack.maneuver_none")))
         cost = QLabel(cut(sr.price_text(tr, r)))
         cost.setObjectName("muted")
-        tip = NL.join(x for x in (sr.price_text(tr, r), tr("attack.maneuver_tip"), sr.save_text(tr, r), r["text"],
-                                  r["text_hit"], sr.reason_text(tr, r)) if x)
+        why = sr.reason_text(tr, r)
+        cards = [self._numbers(tr, r, entry, "" if r["available"] else why)
+                 for entry, need in zip(r["rows"], r["needs"]) if not (need and r["available"])]
+        flat = [c for card in cards for c in (card._replace(more=()),) + card.more]
+        card = flat[0]._replace(more=tuple(flat[1:])) if flat else sc.Card(rows=nc.why_rows(why))
+        words = nc.note(NL.join(x for x in (sr.save_text(tr, r), r["text"], r["text_hit"]) if x))
         win, mid = self.block.win, r["id"]
         copy = rc.button(win, lambda: rc.copy_maneuver(win, mid))
         copy.setEnabled(bool(r["rows"]))
         for w in (face, name, copy, nums, cost):
             if w is not copy:
-                w.setToolTip(tip)
                 w.setEnabled(r["available"])
             line.addWidget(w)
+        for w in (face, name):
+            hc.attach(w, card._replace(more=card.more + ((sc.Card(notes=words),) if words else ())), sides=hc.UNDER)
+        if flat:
+            hc.attach(nums, card, sides=hc.UNDER)
+        cost.setToolTip(sr.price_text(tr, r))
         if not r["available"]:
-            why = QLabel(cut(sr.reason_text(tr, r).replace(NL, ", ")))
-            why.setObjectName("muted")
-            why.setToolTip(tip)
-            line.addWidget(why)
+            reason = QLabel(cut(why.replace(NL, ", ")))
+            reason.setObjectName("muted")
+            reason.setToolTip(why)
+            line.addWidget(reason)
         star = self._star(tr, r["id"])
         line.addWidget(star)
         for w in (name, nums):

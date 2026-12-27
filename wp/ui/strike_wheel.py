@@ -9,21 +9,20 @@ from PySide6.QtCore import QPointF, Qt
 from PySide6.QtGui import QCursor
 from PySide6.QtWidgets import QApplication, QMenu
 
+from wp.app import number_cards as nc
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import radial as geo
 from wp.app import radial_data as rm
+from wp.app import small_card as sc
 from wp.app import strike_wheel as sw
 from wp.app import strikes as st
-from wp.ui import attack_list
 from wp.ui import roll_copy as rc
 from wp.ui import strike_paint
-from wp.ui.radial_paint import PAD, SIDE_MIN, TEXT_MAX
+from wp.ui.radial_paint import PAD, SIDE_MIN
 from wp.ui.radial_window import MOVED, NearCursor, Press, RadialMenu
 
 NL = "\n"
-TIPS = {sw.BOTH: "strike.wheel.both_tip", sw.HIT: "strike.wheel.hit_tip", sw.HURT: "strike.wheel.hurt_tip"}
-BOOST_TIPS = {sw.BOTH: "strike.wheel.boost_both_tip", sw.HIT: "strike.wheel.boost_hit_tip"}
 
 
 class StrikeWheel(RadialMenu):
@@ -252,21 +251,29 @@ class StrikeWheel(RadialMenu):
             title = tr("strike.wheel.again", name=title)
         if part == sw.BOTH and len(cell.halves) == 1:
             part = cell.halves[0]
-        lines = [cell.why, cell.price]
         if boost is not None:
             title += ", " + boost.name
-            lines += [boost.why, tr("strike.wheel.boost_on") if boost.on else ""]
-            lines += [tr(BOOST_TIPS[part]) if part in BOOST_TIPS else tr("strike.wheel.boost_tip", text=boost.text), boost.tip]
-        else:
-            lines.append(tr(TIPS[part]))
-        if cell.hit and part != sw.HURT:
-            lines += [attack_list.hit_tip(tr, cell.row), attack_list.crit_text(tr, cell.row)]
-        if cell.hurts and part != sw.HIT:
-            lines += [attack_list.damage_text(tr, cell.row), attack_list.damage_tip(tr, cell.row)]
-        lines.append(cell.text[:TEXT_MAX])
-        if len(self.arms) > 1:
-            lines.append(tr("strike.wheel.next_arm"))
-        return title, NL.join(x for x in lines if x)
+        return title, sc.plain(self.number_card())
+
+    def number_card(self):
+        """The card of the part under the mouse (package 93 3.5): the hit with the crit, the damage; over the large part both. Under
+        them the text of a technique and of an add-on, at most three rows each."""
+        tr, got = self.win.tr, self.chosen()
+        if got is None or self.is_more(got[0]):
+            return None
+        cell, arm, part, boost = got
+        if part == sw.BOTH and len(cell.halves) == 1:
+            part = cell.halves[0]
+        session, row, special = self.win.session, dict(cell.row), cell.key[0] == sw.SPECIAL
+        if cell.way == sw.AIMED:
+            row = st.aimed(tr, session, [row])[0]
+        why = nc.why_rows(NL.join(x for x in (cell.why, boost.why if boost is not None else "") if x))
+        sids = boost.sids if boost is not None else ()
+        card = nc.whole(tr, session, st.boosted(session, row, sids), cell.key[1] if special else "", bool(cell.hit) and part != sw.HURT,
+                        cell.hurts and part != sw.HIT, why, sids, arm.name)
+        notes = (cell.price if special else "", cell.text, boost.tip if boost is not None else "")
+        notes = tuple(x for text in notes for x in nc.note(text))
+        return card._replace(more=card.more + (sc.Card(notes=notes),)) if notes else card
 
     def more_words(self, cell):
         return self.win.tr("strike.wheel.more", n=cell.key[1]) if cell.key[1] != "0" else self.win.tr("strike.wheel.first")

@@ -11,6 +11,7 @@ from wp.app import creature_view as cv
 from wp.i18n import numbers as num
 from wp.ui import components as cp
 from wp.ui import creature_play as play
+from wp.ui import hover_card as hc
 from wp.ui.flow_layout import FlowLayout, flow_policy
 from wp.ui.tube import FLAT, THIN, Tube
 
@@ -135,7 +136,7 @@ class CreatureCard(QFrame):
         words.addWidget(self.name)
         self.line = QLabel(cv.SEP.join(x for x in [cv.hp_words(self.tr_, h)] + cv.ac_words(self.tr_, b) + [cv.life_words(self.tr_, h)] if x))
         self.line.setObjectName("danger" if h["down"] else "muted")
-        self.line.setToolTip(cv.ac_tip(self.tr_, b))
+        hc.attach(self.line, cv.ac_tip(self.tr_, b), sides=hc.UNDER)
         self.line.setWordWrap(True)
         words.addWidget(self.line)
         self.bar = bar(self.win, h, BAR_W if not self.small else BAR_W // 2)
@@ -288,13 +289,13 @@ class CreatureCard(QFrame):
                 x.setAlignment(Qt.AlignCenter)
                 col.addWidget(x)
             lab.setVisible(own)
-            box.setToolTip(cv.side_tip(tr, b, cell) if own else "")
+            hc.attach(box, cv.side_tip(tr, b, cell) if own else None, sides)
             grid.addWidget(box, n // SIDE, n % SIDE)
         lay.addWidget(sides)
         more = cv.ac_words(tr, b)[1:] + ([tr("creature.cmd", n=d["cmd"])] if d["cmd"] is not None else [])
         said = self.ac_line = self._note(lay, cv.SEP.join(more), "row_label")
         if said is not None:
-            said.setToolTip(cv.ac_tip(tr, b))
+            hc.attach(said, cv.ac_tip(tr, b), sides=hc.UNDER)
         box, row = flow()
         for key, name, n in cv.save_buttons(tr, b):
             row.addWidget(self._button("save:" + key, "%s %s" % (name, n), lambda k=key: play.save(self.win, self.run, self.cid, k),
@@ -312,12 +313,16 @@ class CreatureCard(QFrame):
             lab.setObjectName("row_label")
             lab.setToolTip(tip)
             row.addWidget(lab)
+            card_hit, card_damage = cv.attack_cards(tr, self.session, b, i)
             if hit:
-                row.addWidget(self._button("hit:%d" % i, hit, lambda n=i: play.attack(self.win, self.run, self.cid, n), tip,
-                                           kind=cp.PRIMARY))
+                b_hit = self._button("hit:%d" % i, hit, lambda n=i: play.attack(self.win, self.run, self.cid, n), tip, kind=cp.PRIMARY)
+                hc.attach(b_hit, card_hit, sides=hc.UNDER)
+                row.addWidget(b_hit)
             if dmg:
-                row.addWidget(self._button("damage:%d" % i, tr("strike.damage", text=dmg),
-                                           lambda n=i: play.damage(self.win, self.run, self.cid, n), tr("creature.throw_tip")))
+                b_damage = self._button("damage:%d" % i, tr("strike.damage", text=dmg),
+                                        lambda n=i: play.damage(self.win, self.run, self.cid, n), tr("creature.throw_tip"))
+                hc.attach(b_damage, card_damage, sides=hc.UNDER)
+                row.addWidget(b_damage)
             if b["attack"]["attacks"][i]["spends"] and not hit:
                 row.addWidget(self._button("worked:%d" % i, tr("creature.worked"), lambda n=i: play.worked(self.win, self.run, self.cid, n),
                                            tr("creature.worked_tip")))

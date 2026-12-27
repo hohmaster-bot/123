@@ -37,6 +37,8 @@ except ImportError:
 
 import make_clementine as mk  # noqa: E402
 
+from dataclasses import replace  # noqa: E402
+
 from wp.app.session import Session  # noqa: E402
 from wp.model import sources as so  # noqa: E402
 from wp.ui.window import MainWindow  # noqa: E402
@@ -237,14 +239,15 @@ S.case("defense", "no DR: the line hidden; a status DR 5 + fire 10: 'SU 5' and t
 
 def _dice():
     s, w = klementin("dice")
-    from wp.ui import attack_list as al
-    large, small = al.dice_note(w.tr, {"size": "large", "size_from": "1d8", "dice": "2d6"}), al.dice_note(w.tr, {"size": "small"})
+    from wp.app import dice_shown
+    ch = s.character
+    axe = {"damage_small": "1d10", "damage_medium": "1d12"}
+    large, small = (dice_shown.text(w.tr, replace(ch, size=z), axe) for z in ("large", "small"))
     w.close()
-    return "1d8" in large and "2d6" in large, SMALL_WORD in small
+    return "3d6" in large and "1d12" in large, "1d10" in small and "1d12" in small
 
 
-SMALL_WORD = "\u043c\u0430\u043b\u0435\u043d\u044c\u043a\u0438\u0439"     # "malen'kij"
-S.case("dice", "P8 (Q421): a large character's damage hover says the medium column; a small one names its size",
+S.case("dice", "P8 (Q421): the dice of a large and of a small character stand with the usual ones beside them (package 93 3.2)",
        (True, True))(_dice)
 
 if __name__ == "__main__":

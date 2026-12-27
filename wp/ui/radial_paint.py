@@ -5,11 +5,12 @@ import re
 from PySide6.QtCore import QPointF, QRect, QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter, QPainterPath, QPen, QPixmap
 
+from wp.app import number_cards as nc
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
 from wp.app import radial as geo
-from wp.app import radial_ways as rw
-from wp.ui import attack_list
+from wp.app import small_card as sc
+from wp.ui import card_paint
 from wp.ui import icons as ui_icons
 from wp.ui import radial_ring as ring_ui
 from wp.ui import slot_icons as si
@@ -76,13 +77,18 @@ class Shown:
         if cell["kind"] == qc.ATTACK:
             r = next((r for r in qm.attacks(self.win.session) if r["id"] == cell["id"]), None)
             if r is not None:            # package 84: the inner sector IS the ordinary attack, and says so
-                head = "%s: %s" % (tr("attack.ordinary"), st.name)
-                return head, NL.join((rw.attack_price(self.win.session, tr), attack_list.hit_tip(tr, r),
-                                      attack_list.crit_text(tr, r), "", attack_list.damage_text(tr, r),
-                                      attack_list.damage_tip(tr, r)))
+                return "%s: %s" % (tr("attack.ordinary"), st.name), sc.plain(self.number_card())
         lines = [tr("quick.kind." + cell["kind"]) if not st.unknown else "", self.lives[i], st.why if st.why != self.lives[i] else "",
                  st.text[:TEXT_MAX]]
         return st.name, NL.join(x for x in lines if x)
+
+    def number_card(self):
+        """The card of the numbers in the plate (package 93 3.5) of an ordinary attack; None = the plate has words."""
+        i = self.lit_index
+        if i is None or self.lit_way is not None or self.circles[self.page][i]["kind"] != qc.ATTACK:
+            return None
+        row = next((r for r in qm.attacks(self.win.session) if r["id"] == self.circles[self.page][i]["id"]), None)
+        return None if row is None else nc.whole(self.win.tr, self.win.session, row)
 
     def side(self):
         """Where the plate with the details stands (beside the wheel, on the screen); None while there is none."""
@@ -95,8 +101,9 @@ class Shown:
             room = int(max(self.area.width() - x, x) - self.far() - geo.PLATE_GAP)
             width = max(int(SIDE_MIN * self.scale), min(width, room))
         head = QFontMetrics(self._font("label", True)).height()
-        body = QFontMetrics(self._font("caption")).boundingRect(
-            QRect(0, 0, width - 2 * PAD, ROOM), Qt.TextWordWrap, got[1]).height()
+        card = self.number_card()
+        body = card_paint.height(self, card, width - 2 * PAD) if card is not None else QFontMetrics(
+            self._font("caption")).boundingRect(QRect(0, 0, width - 2 * PAD, ROOM), Qt.TextWordWrap, got[1]).height()
         height = min(self.area.height(), head + body + 3 * PAD)
         x, y = geo.beside((self.centre.x(), self.centre.y()), self.ring, (width, height),
                           (0, 0, self.area.width(), self.area.height()), self.far())
@@ -231,6 +238,9 @@ class Shown:
         p.setPen(self._color("text"))
         p.drawText(QRectF(inner.x(), inner.y(), inner.width(), head.height()), Qt.AlignLeft | Qt.AlignVCenter,
                    head.elidedText(title, Qt.ElideRight, int(inner.width())))
+        card = self.number_card()
+        if card is not None:
+            return card_paint.paint(self, p, inner.adjusted(0, head.height() + PAD, 0, 0), card)
         p.setFont(self._font("caption"))
         p.drawText(inner.adjusted(0, head.height() + PAD, 0, 0), Qt.AlignLeft | Qt.AlignTop | Qt.TextWordWrap, text)
 

@@ -8,7 +8,7 @@ arranged(ctx, kind, rows, sort) -> [(row or None, group id, group name)]: None =
 """
 from collections import namedtuple
 
-from wp.app import does
+from wp.app import dice_shown, does
 from wp.app import ui_data
 from wp.catalog import store as cs
 from wp.commands import catalog_take_cmds as ct
@@ -118,10 +118,8 @@ def _crit(e):
     return cell_of(text, (1, -low, str(mult or "")))
 
 
-def _damage(e):
-    main = str(e.get("damage_medium") or e.get("damage_text") or "")
-    other = str(e.get("damage_medium2") or "")
-    return cell_of(main + (" / " + other if other else ""))
+def _damage(ctx, e):
+    return cell_of(dice_shown.text(ctx.tr, ctx.s.character, e) or str(e.get("damage_text") or ""))
 
 
 def cell(ctx, row, col):
@@ -137,7 +135,7 @@ def cell(ctx, row, col):
     if col == "price":
         return price(ctx, row)
     if col == "damage":
-        return _damage(e)
+        return _damage(ctx, e)
     if col == "crit":
         return _crit(e)
     if col == "hands":

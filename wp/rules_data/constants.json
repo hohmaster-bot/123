@@ -206,7 +206,10 @@
  "allowlist": {
   "note": "Numbers in code that are NOT game rules (package 20). named: module constants; inline: numbers inside functions. 0, 1, -1 are always allowed.",
   "named": {
-   "wp/ui/undo_keys.py": {"WAITED_MS": "package 92: a press this soon after a drawn step waited for it (UI)"},
+   "wp/ui/hover_card.py": {"DELAY": "package 93: px, ms and letters of the small card of a number (UI)", "AIR": "package 93: px, ms and letters of the small card of a number (UI)"},
+    "wp/ui/card_paint.py": {"ROOM": "package 93: px, ms and letters of the small card of a number (UI)", "LEAST": "package 93: px, ms and letters of the small card of a number (UI)"},
+    "wp/app/number_cards.py": {"D20": "the most a d20 shows, for the words 19-20"},
+    "wp/ui/undo_keys.py": {"WAITED_MS": "package 92: a press this soon after a drawn step waited for it (UI)"},
    "wp/ui/work_tabs.py": {"SETTLE_MS": "package 88: a page made again is laid out by then (UI)"},
    "wp/ui/template_block.py": {"SHORT": "package 87C: so many letters of a long text stand in the block, the rest is in the hover (UI)"},
    "wp/app/spell_throws.py": {

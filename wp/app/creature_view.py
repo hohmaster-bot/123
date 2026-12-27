@@ -1,6 +1,8 @@
 """What the window shows of the creatures (package 89A), Qt-free: the cards of the view "summons", their order in the strip,
 the picture and the words of a line. No number is counted here."""
 from wp.app import creature_rolls as cr
+from wp.app import number_cards as nc
+from wp.app import small_card as sc
 from wp.i18n import numbers as num
 from wp.settings import images
 
@@ -68,21 +70,26 @@ def ac_words(tr, block):
 
 
 def ac_tip(tr, block):
-    """The hover of the AC line: what the card does not know, then the rolls of the enemy against flat-footed and touch."""
+    """The card of the AC line: the rolls of the enemy against flat-footed and touch, under them what the card does not know."""
     from wp.app import ladder_text as lt
     d = block["defence"]
     out = [] if d["loses_dex"] else [tr("creature.keeps_dex")]
     if not d["flat_known"] and d["flat_footed"] is not None:
         out.append(tr("creature.flat_unknown"))
     parts = tuple((tr("ladder.name." + k), d[p]) for k, p in (("flat_footed", "flat_parts"), ("touch", "touch_parts")) if d[p])
-    return "\n".join(out + ([lt.titled(tr, parts)] if parts else []))
+    if not parts:
+        return sc.Card(notes=tuple(out)) if out else None
+    card = lt.modes(tr, parts)
+    last = card.more[-1] if card.more else card
+    last = last._replace(notes=last.notes + tuple(out))
+    return card._replace(more=card.more[:-1] + (last,)) if card.more else last
 
 
 def side_tip(tr, block, cell):
-    """The hover of one side: its name and the rolls of the enemy against it."""
+    """The card of one side: its number and the rolls of the enemy against it (None = the number is not known)."""
     from wp.app import ladder_text as lt
     parts = block["defence"]["ladders"].get(cell)
-    return tr("ac_cell." + cell) + ("\n" + lt.side(tr, parts) if parts else "")
+    return lt.side(tr, tr("ac_cell." + cell), parts) if parts else None
 
 
 def life_words(tr, h):
@@ -154,6 +161,14 @@ def attack_buttons(tr, block):
         out.append((i, cr.attack_words(a), "" if a["bonus"] is None else num.signed(a["bonus"] + pen),
                     cr.damage_label(block, i), "\n".join(tip)))
     return out
+
+
+def attack_cards(tr, session, block, index):
+    """(the card of the hit or None, the card of the damage or None) of an attack line (package 93 3.5)."""
+    a = block["attack"]["attacks"][index]
+    row = cr.attack_row(tr, block, index)
+    return (nc.hit(tr, row) if a["bonus"] is not None else None,
+            nc.damage(tr, session, row, name=cr.attack_words(a)) if row["dice"] or row["damage"] else None)
 
 
 def save_buttons(tr, block):

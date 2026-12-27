@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5082)
+## Лишние ключи (нигде не нужны) (5075)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -138,8 +138,6 @@
 - `attack.cost_reactions`
 - `attack.crit`
 - `attack.damage`
-- `attack.dice_grown`
-- `attack.dice_note`
 - `attack.edit`
 - `attack.edit_tip`
 - `attack.extra_strike`
@@ -167,7 +165,6 @@
 - `attack.maneuver`
 - `attack.maneuver_cmb`
 - `attack.maneuver_none`
-- `attack.maneuver_tip`
 - `attack.maneuver_weapon`
 - `attack.missing`
 - `attack.off_hand`
@@ -185,11 +182,6 @@
 - `attack.series_tip`
 - `attack.specials`
 - `attack.strikes`
-- `attack.tip.crit`
-- `attack.tip.line`
-- `attack.tip.part`
-- `attack.tip.total`
-- `attack.tip.unqualified`
 - `attack.twf`
 - `attack.twf_tip`
 - `attack.type.melee`
@@ -233,6 +225,11 @@
 - `btype.shield`
 - `btype.size`
 - `btype.trait`
+- `card.confirm`
+- `card.crit`
+- `card.lucky`
+- `card.missing`
+- `card.not_proficient`
 - `cast.cantrips`
 - `cast.circle`
 - `cast.cost`
@@ -1397,6 +1394,7 @@
 - `designs.used`
 - `dialog.cancel`
 - `dialog.ok`
+- `dice.usual`
 - `does.casts`
 - `does.charges`
 - `does.counts`
@@ -1558,6 +1556,7 @@
 - `effect_target.proficient`
 - `effect_target.reactions`
 - `effect_target.regeneration`
+- `effect_target.reload`
 - `effect_target.reminder`
 - `effect_target.resist`
 - `effect_target.rolls`
@@ -2038,6 +2037,7 @@
 - `gear.hover.brand`
 - `gear.hover.charges`
 - `gear.hover.damage_parts`
+- `gear.hover.dice`
 - `gear.hover.does`
 - `gear.hover.effects`
 - `gear.hover.on_use`
@@ -2709,6 +2709,8 @@
 - `keys.through`
 - `keys.toggle_mode`
 - `keys.unknown_remove`
+- `ladder.column.parry`
+- `ladder.column.usual`
 - `ladder.from`
 - `ladder.layer.armor`
 - `ladder.layer.circumstance`
@@ -2727,12 +2729,10 @@
 - `ladder.layer.shield`
 - `ladder.layer.size`
 - `ladder.layer.vulnerable`
-- `ladder.line`
 - `ladder.name.flat_footed`
 - `ladder.name.touch`
-- `ladder.parry_title`
-- `ladder.title`
 - `ladder.upto`
+- `ladder.upto_negative`
 - `lang.en`
 - `lang.ru`
 - `layer.armor`
@@ -4459,18 +4459,10 @@
 - `strike.wheel.again_none`
 - `strike.wheel.aggressive`
 - `strike.wheel.aimed`
-- `strike.wheel.boost_both_tip`
-- `strike.wheel.boost_hit_tip`
-- `strike.wheel.boost_on`
-- `strike.wheel.boost_tip`
-- `strike.wheel.both_tip`
 - `strike.wheel.double`
 - `strike.wheel.first`
-- `strike.wheel.hit_tip`
 - `strike.wheel.hurt`
-- `strike.wheel.hurt_tip`
 - `strike.wheel.more`
-- `strike.wheel.next_arm`
 - `strike.wheel.no_weapon`
 - `strike.why.charges`
 - `strike.why.condition`
@@ -5021,6 +5013,7 @@
 - `warning.device_again`
 - `warning.device_balance`
 - `warning.excludes`
+- `warning.feat_needs`
 - `warning.group_left`
 - `warning.group_over`
 - `warning.hp_controls_hidden`

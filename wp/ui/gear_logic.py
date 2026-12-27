@@ -13,7 +13,7 @@ hover lines from the views (no game number is computed here; D25: the pages chan
 from wp.app import attack_rows as ar
 from wp.app import weapon_words
 from wp.app import change_text
-from wp.app import does
+from wp.app import dice_shown, does
 from wp.app import effect_text as et
 from wp.app import gear_data as gd
 from wp.app import spell_throws as spt
@@ -135,6 +135,9 @@ def hover_lines(it, gear, tr, warn_color, qual=None, ch=None, brand="", known=No
     said = does.parts(tr, ch, it, known or {}, it.effects_on if it.activated else it.effects_off)
     if said:                           # package 86 F3: what the thing does, one line everywhere
         out.append((tr("gear.hover.does", list="; ".join(said)), ""))
+    dice = dice_shown.text(tr, ch, it) if it.kind == "weapon" else ""
+    if dice:                           # package 93: the dice of this hero
+        out.append((tr("gear.hover.dice", dice=dice), ""))
     if it.damage_parts:                # package 73 C: what the weapon does besides its own dice
         own = ar.card_parts(ch, it)
         if own:

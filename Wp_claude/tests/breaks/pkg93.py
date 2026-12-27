@@ -21,4 +21,17 @@ ENTRIES = [
          suites=("model/test_p93_loading.py",), rule="the loading is of the kind in its rule set"),
     dict(id="p93-pack-buy", file="wp/ui/tab_catalogs.py", old='(p.get("entry") or {}).get("purchase")', new='p["entry"].get("purchase")',
          suites=("ui/test_p93_ui.py",), rule="Buy works for a ready pack too"),
+    # 3.2, 3.3, 3.5: the shown dice, the small card
+    dict(id="p93-dice-usual", file="wp/app/dice_shown.py", old="    if not any(u for _m, u in got):", new="    if True:",
+         suites=("app/test_p93_dice.py",), rule="3.2: the usual dice stand after the dice of the hero when they differ"),
+    dict(id="p93-dice-catalog", file="wp/app/catalog_columns.py", old="dice_shown.text(ctx.tr, ctx.s.character, e)", new="dice_shown.text(ctx.tr, None, e)",
+         suites=("app/test_p93_dice.py",), rule="3.2: the catalog shows the dice of this hero"),
+    dict(id="p93-card-delay", file="wp/ui/hover_card.py", old="DELAY = 300 ", new="DELAY = 900 ", suites=("ui/test_p93_card.py",),
+         rule="3.3: the card comes after 0.3 s"),
+    dict(id="p93-card-width", file="wp/ui/hover_card.py", old="        if self._fit() > self.most:", new="        if self._fit() < 0:",
+         suites=("ui/test_p93_card.py",), rule="3.3: at most 260 px"),
+    dict(id="p93-wheel-crit", file="wp/app/number_cards.py", old="rows=got.rows + (crit_row(tr, row),)", new="rows=got.rows",
+         suites=("ui/test_p93_card.py",), rule="3.5: the wheel shows the crit in the plate"),
+    dict(id="p93-wheel-pair", file="wp/ui/strike_paint.py", old="    for lines in ((text,),) + ((pair,) if pair else ()):", new="    for lines in ((text,),):",
+         suites=("ui/test_p93_card.py",), rule="3.5: the two numbers of a pair stay inside the slice"),
 ]

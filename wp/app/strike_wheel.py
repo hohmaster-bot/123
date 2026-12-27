@@ -182,7 +182,7 @@ def _techniques(session, tr, arm, last, gone):
     for m in rw.marked_first(session, [r for r in ar.rows(session) if r["kind"] == "maneuver" and r["weapon"]]):
         if "%s:%s" % (SPECIAL, m["id"]) in gone:
             continue
-        lines = NL.join(qm.maneuver_lines(tr, m))
+        lines = NL.join(x for x in (sr.save_text(tr, m), m["text"], m["text_hit"]) if x)      # package 93: the numbers stand in the card
         mark, price = ic.technique(session, m) or arm.mark, rw.short_price(tr, m)
         if arm.rid not in m["records"]:
             if _pair_misses(ch, m, arm):

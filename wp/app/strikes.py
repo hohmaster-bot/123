@@ -302,6 +302,13 @@ def hit_of(session, sid):
     return stk.number(s, "hit") if s is not None and not ef.is_effective(s) else 0
 
 
+def boosted(session, row, sids):
+    """The row with what these switches add to its attack (package 93: the numbers of a boost before it is pressed)."""
+    names = {s.sid: s.name for s in stk.switches(session.character)}
+    more = tuple(("bonuses", hit_of(session, sid), (names[sid],)) for sid in sids if hit_of(session, sid))
+    return dict(row, to_hit=row["to_hit"] + sum(n for _l, n, _s in more), hit_lines=tuple(row["hit_lines"]) + more) if more else row
+
+
 def lit(ch, sids):
     """The character with these switches on: the attack thrown with a boost that changes it too."""
     return replace(ch, statuses=tuple(replace(s, active=True) if s.sid in sids else s for s in ch.statuses)) if sids else ch

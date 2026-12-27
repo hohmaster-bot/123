@@ -185,6 +185,8 @@ def _sizes(toks, shell, scale, density):
         h = max(float(shell["min_target"]), v * scale)        # the density never makes a control smaller
         out[name] = _px(h)
         out[name + "_in"], out[name + "_focus"] = _px(h - SIDES * border), _px(h - SIDES * ring)
+    for name, v in shell["cards"].items():        # package 93: the small card of a number
+        out[name] = _px(v * scale)
     pad = float(out["space_2"])
     out["pad"], out["pad_focus"] = _px(pad), _px(max(0.0, pad + border - ring))
     target = max(float(shell["min_target"]), shell["min_target"] * scale)

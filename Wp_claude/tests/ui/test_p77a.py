@@ -53,7 +53,7 @@ def _():
     want = i * 3 // 2 if i > 0 else i
     return (ok, sum(v for k, v, _s in r["hit_lines"] if k == "stat:dex") == mod(s, "dex"),
             sum(v for k, v, _s in r["damage_lines"] if k.startswith("int:")) == want and want != mod(s, "str"),
-            ru("attack.cost_actions", n=2) in tip and ru("attack.cost_reactions", n=1) in tip, latin)
+            [ru("attack.cost_actions", n=2), ru("attack.cost_reactions", n=1)] == lst.widgets[("attack", r["id"])]["cost"].text().split(", "), latin)
 
 
 @S.case("weapon", "\"Pools, attacks, maneuvers\", an attack of a sword: the stat to damage Dex, x0.5: saved into the record", (True, "dex", 0.5))

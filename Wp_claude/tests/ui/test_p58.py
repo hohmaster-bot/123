@@ -318,8 +318,8 @@ def _attacks():
     hit_tip = dag["button"].toolTip()
     first = (dag["button"].text(), dag["damage"].text(), dag["crit"].text().replace(MULT, "x"), dag["type"].text(), una["button"].text(),
              una["damage"].text())
-    tips = ("\u0411\u0411\u0410 +0" in hit_tip, "\u0421\u0438\u043b\u0430 +0" in hit_tip,   # package 60: BBA (was BMA)
-            "\u0448\u043a\u0430\u043b\u0430 \u043c\u043e\u0440\u0430\u043b\u0438" in hit_tip, "morale" not in hit_tip)
+    tips = ("\u0411\u0411\u0410" not in hit_tip, "\u0421\u0438\u043b\u0430" not in hit_tip,   # package 93 3.5: no zero rows
+            "\u043e\u0440\u0430\u043b\u044c  +3" in hit_tip, "morale" not in hit_tip)
     dag["button"].click()
     QAPP.processEvents()
     dag = b.attack_list.widgets[("attack", rid)]

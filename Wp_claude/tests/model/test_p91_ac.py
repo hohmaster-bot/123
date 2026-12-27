@@ -11,6 +11,7 @@ from _runner import Suite  # noqa: E402
 import class_kit as k  # noqa: E402
 
 from wp.app import creature_view as cv  # noqa: E402
+from wp.app import small_card as sc  # noqa: E402
 from wp.catalog import store  # noqa: E402
 from wp.commands import dispatch  # noqa: E402
 from wp.i18n import i18n  # noqa: E402
@@ -73,9 +74,8 @@ def _():
     d = b["defence"]
     from wp.core import ac_layers as acl
     same = all(acl.ac_total(p) == d["ac_cells"][c] for c, p in d["ladders"].items())
-    word = tr("ladder.layer.dodge")
-    return same, word in cv.side_tip(tr, b, "2"), word in cv.side_tip(tr, b, "8"), word in cv.side_tip(
-        tr, sm.view(made(loses_dex=False))["creatures"][0], "8")
+    word, side = tr("ladder.layer.dodge"), lambda x, c: sc.plain(cv.side_tip(tr, x, c))
+    return same, word in side(b, "2"), word in side(b, "8"), word in side(sm.view(made(loses_dex=False))["creatures"][0], "8")
 
 
 @S.case("shipped", "Alpha at level 1 (14 + Dex 2): 16, behind and flat-footed 14, touch 12; the wolf 14 / 12; the fire elemental 16 everywhere",

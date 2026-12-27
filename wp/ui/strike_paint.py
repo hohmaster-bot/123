@@ -8,6 +8,7 @@ from wp.app import quick_cells as qc
 from wp.app import strike_wheel as sw
 from wp.ui.radial_paint import CROSS, HALF_AIR, LINE, QUARTER, SEEN
 
+PAIR = " / "                          # between the two numbers of a pair of weapons
 BOOST = "s:boost"                      # the picture of a boost without its own one
 FEWEST = 2                             # letters of a word on each side of a hyphen
 NAME, LEAST, SMALLEST = 12, 11, 9      # px: a name and its least at 100 %; a wheel the player made smaller has smaller letters
@@ -131,13 +132,28 @@ def _part(menu, p, inner, outer, span, text, lit, dim, strong=False):
     p.setBrush(menu._color("accent" if lit else "background", menu.alpha))
     p.setPen(QPen(menu._color("accent" if strong else "control_outline"), LINE, Qt.DashLine if dim else Qt.SolidLine))
     p.drawPath(slice_of(menu, inner, outer, span))
-    far, a = (inner + outer) / 2, sum(span) / 2
-    c = _at(menu, far, a)
-    wide = 2 * far * sw.math.sin(sw.math.radians(min(QUARTER, (span[1] - span[0]) / 2))) - 2 * AIR
-    wide = min(wide, WIDEST * menu.disc.scale)
-    high = outer - inner
     ink = menu._color("accent_text" if lit else "muted" if dim else "text")
-    _word(menu, p, QRectF(c.x() - wide / 2, c.y() - high / 2, wide, high), text, _font(menu, bold=lit), ink)
+    c, wide, lines = word_place(menu, inner, outer, span, text, lit)
+    high = QFontMetrics(_font(menu, bold=lit)).height()
+    for n, line in enumerate(lines):
+        _word(menu, p, QRectF(c.x() - wide / 2, c.y() + (n - len(lines) / 2) * high, wide, high), line, _font(menu, bold=lit), ink)
+
+
+def word_place(menu, inner, outer, span, text, bold=False):
+    """(centre, width, lines) of the word of an outer part, inside its slice whichever way the slice looks; two numbers
+    ("-3 / -7") that do not fit beside each other stand one under the other (package 93 3.5)."""
+    least = _font(menu, bold=bold)
+    high = QFontMetrics(least).height()
+    least.setPixelSize(_least(menu))
+    fits = QFontMetrics(least)
+    pair = tuple(text.split(PAIR)) if PAIR in text else ()
+    found = []
+    for lines in ((text,),) + ((pair,) if pair else ()):
+        c, wide = room(menu, inner, outer, span, high * len(lines))
+        found.append((c, wide, lines))
+        if max(fits.horizontalAdvance(x) for x in lines) <= wide:
+            return found[-1]
+    return found[0]
 
 
 def _words(menu, cell):

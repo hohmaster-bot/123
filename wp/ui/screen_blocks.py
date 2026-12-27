@@ -21,6 +21,7 @@ from wp.app import number_tips as nt
 from wp.ui import params_logic as pl
 from wp.app import quick_cells as qc
 from wp.ui import components as cp
+from wp.ui import hover_card as hc
 from wp.ui.blocks import Block
 from wp.ui.flow_layout import FlowLayout
 from wp.ui import roll_copy as rc
@@ -85,13 +86,12 @@ class Cell(QFrame):
             self.on_click(self.nid)
         super().mouseReleaseEvent(event)
 
-    def set_situational(self, rows, tr, base_tip="", tail=""):
-        """Package 36 (decision 8): a star on the caption and the situational bonuses on hover (never in the total).
-        tail: more lines under them (package 81 B: the ladder of the enemy's rolls against a side of the AC)."""
+    def set_situational(self, rows, tr, base_tip=""):
+        """Package 36 (decision 8): a star on the caption and the situational bonuses on hover (never in the total)."""
         lines = [tr("situational.line", value=pl.signed(v), text=t) for v, t, _src in rows]
         if rows and not self.caption.text().endswith(STAR):
             self.caption.setText(self.caption.text() + STAR)
-        self.setToolTip("\n".join(([base_tip] if base_tip else []) + lines + ([tail] if tail else [])))
+        self.setToolTip("\n".join(([base_tip] if base_tip else []) + lines))
 
 
 class GridBlock(Block):
@@ -250,12 +250,6 @@ class AcBlock(GridBlock):
             return "sheet:touch"
         return "ac:" + dict((self.defense or {}).get("mode_cells", {})).get(mode, "")
 
-    def parts_of(self, number, value, name):
-        """The number's sources as a hover, without the line about the click."""
-        if self.session is None:
-            return ""
-        return "\n".join(nt.tip(self._tr, self.session, number, str(value), name=name).split("\n")[:-1])
-
     def open_mode(self, mode):
         if self.win is None or self.defense is None:
             return None
@@ -287,12 +281,10 @@ class AcBlock(GridBlock):
         ladders = dict(d.get("ladders", {}))
         flat = ladders.get(dict(d.get("mode_cells", {})).get("flat_footed"))
         if flat is not None:               # package 81 B: the flat-footed and the touch have their own numbers
-            self.modes.setToolTip(lt.titled(tr, ((tr("ladder.name.flat_footed"), flat[0]),
-                                                 (tr("ladder.name.touch"), d["touch_parts"]))))
-            for mode, parts in (("flat_footed", flat[0]), ("touch", d["touch_parts"])):
-                title = tr("ladder.name." + mode)
-                head = self.parts_of(self.mode_number(mode), modes.get(mode, ""), title)
-                self.modes.cells[mode].setToolTip("\n".join(x for x in (head, lt.titled(tr, ((title, parts),))) if x))
+            sections = ((tr("ladder.name.flat_footed"), flat[0]), (tr("ladder.name.touch"), d["touch_parts"]))
+            hc.attach(self.modes, lt.modes(tr, sections), self)
+            for mode, (name, parts) in zip(("flat_footed", "touch"), sections):
+                hc.attach(self.modes.cells[mode], lt.side(tr, name, parts), self)
         for cid, cell in self.cells.items():
             if cid == SB["ac_you"]:
                 cell.caption.setText(tr("ac_cell." + cid))
@@ -306,15 +298,11 @@ class AcBlock(GridBlock):
             cell.caption.setText(tr(label) + (" " + tr("ac.shield_mark") if shield else ""))
             cell.value.setText(str(primary))
             names = pl.variant_labels(d, cid)    # package 35 (AC audit): the small number names its variant
-            variants = pl.variant_list(d, cid)
             sec = names.get(dict(d.get("display", {})).get("secondary"), "")
             cell.set_note(tr("ac.variant_value", label=tr(sec), ac=secondary) if secondary != primary else "")
-            # package 81 B: the variants only when they say more than the number, then the ranges of the enemy's roll
-            said = "" if {ac for _, ac in variants} <= {primary} else ", ".join(
-                tr("ac.variant_value", label=tr(lab), ac=ac) for lab, ac in variants)
-            sides = dict(d.get("ladders", {}))
-            made = self.parts_of("ac:" + cid, primary, tr(label))          # package 84: its parts too
-            said = "\n".join(x for x in (made, said) if x)
-            cell.set_situational(dict(getattr(self, "situational", {}) or {}).get("ac:" + cid, ()), tr, said,
-                                 lt.side(tr, *sides[cid]) if cid in sides else "")
+            # package 93 3.3: only the ladder of the enemy's rolls; the sources stand in the window "Sources" of a click
+            sides, rows = dict(d.get("ladders", {})), dict(getattr(self, "situational", {}) or {}).get("ac:" + cid, ())
+            cell.set_situational(rows, tr)
+            notes = [tr("situational.line", value=pl.signed(v), text=t) for v, t, _src in rows]
+            hc.attach(cell, lt.side(tr, tr(label), *sides[cid], notes=notes) if cid in sides else None, self)
             _repolish(cell, "shield_cell" if shield else "cell")

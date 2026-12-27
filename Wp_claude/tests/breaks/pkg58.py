@@ -101,9 +101,9 @@ ENTRIES = [
     dict(id="p58-atk-use", file="wp/ui/attack_list.py",
          old='rc.press_attack(self.block.win, self.block.run, rid))', new='None)',
          suites=U, rule="the quick weapon button stays: a click = use_attack"),
-    dict(id="p58-atk-zero", file="wp/ui/attack_list.py",
-         old="        if not value and not (label in FIXED or \":\" in label):", new="        if not value:",
-         suites=U, rule="the hover names BAB and the ability even when 0"),
+    dict(id="p58-atk-zero", file="wp/app/number_cards.py",
+         old="for label, n, sources in lines if n)", new="for label, n, sources in lines)",
+         suites=U, rule="package 93 3.5: the card of a hit has no zero rows"),
     # P7: the Training tab (GP12b refresh, GP69 names, GP60 own reason)
     dict(id="p58-train-topic", file="wp/ui/work_tabs.py",
          old="               \"catalogs\")     # pages;",

@@ -20,6 +20,7 @@ except ImportError:
     sys.exit(0)
 
 from wp.app import ladder_text as lt  # noqa: E402
+from wp.app import small_card as sc  # noqa: E402
 from wp.app.session import Session  # noqa: E402
 from wp.core import ac as acm  # noqa: E402
 from wp.core import bonuses as bo  # noqa: E402
@@ -43,21 +44,25 @@ def settle(n=4):
         QAPP.processEvents()
 
 
-VUL = "\u0443\u044f\u0437\u0432\u0438\u043c\u043e\u0441\u0442\u044c \u0443 \u0432\u0440\u0430\u0433\u0430"
+VUL = "\u0443\u044f\u0437\u0432\u0438\u043c\u043e\u0441\u0442\u044c \u0432\u0440\u0430\u0433\u0443"
 MISS = "\u043c\u0438\u043c\u043e"
 DODGE = "\u0443\u043a\u043b\u043e\u043d\u0435\u043d\u0438\u0435"
 SHLD = "\u0449\u0438\u0442"
 ARMOR = "\u0434\u043e\u0441\u043f\u0435\u0445"
 PARRY = "\u043f\u0430\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435"
-EXACT = "\u0440\u043e\u0432\u043d\u043e: \u0440\u0435\u0448\u0430\u0435\u0442 \u0432\u0435\u0434\u0443\u0449\u0438\u0439"
+EXACT = "\u0440\u043e\u0432\u043d\u043e, \u0440\u0435\u0448\u0430\u0435\u0442 \u0413\u041c"
 HIT = "\u043f\u043e\u043f\u0430\u043b"
-UPTO, FROM = "\u0434\u043e %d", "%d \u0438 \u0431\u043e\u043b\u044c\u0448\u0435"
-BAR = "\u2500\u2500\u2500\u2500"
+UPTO, FROM = "%d\u2212", "%d+"
 
 
 def block(*rows):
-    """(range text, name) rows -> the hover lines."""
-    return "\n".join("%s %s" % r for r in rows)
+    """(range text, name) rows -> the rows of the card in words: the name, then the range."""
+    return "\n".join("%s  %s" % (r[1], r[0]) for r in rows)
+
+
+def ladder(*args):
+    """The rows of the card without its head (the side and its number)."""
+    return sc.plain(lt.side(tr, "x", *args)).split("\n", 1)[1]
 
 
 AC15 = block((UPTO % 5, VUL), ("6\u20139", MISS), ("10\u201312", DODGE), ("13\u201314", SHLD), ("15", EXACT),
@@ -74,24 +79,24 @@ def parts(**kw):
 
 S.case("ac-8", "package 83 A1: AC 8, the vulnerability line below 0",
        block(("\u0434\u043e \u22122", VUL), ("\u22121\u20137", MISS), ("8", EXACT), (FROM % 9, HIT)))(
-    lambda: lt.side(tr, parts(dex_mod=-2)))
+    lambda: ladder(parts(dex_mod=-2)))
 S.case("ac-5", "package 83 A1: AC 5",
        block(("\u0434\u043e \u22125", VUL), ("\u22124\u20134", MISS), ("5", EXACT), (FROM % 6, HIT)))(
-    lambda: lt.side(tr, parts(dex_mod=-5)))
+    lambda: ladder(parts(dex_mod=-5)))
 S.case("example", "package 81 B: AC 15 with dodge 3 and shield 2", AC15)(
-    lambda: lt.side(tr, parts(dex_mod=3, shield=2)))
+    lambda: ladder(parts(dex_mod=3, shield=2)))
 S.case("ac-24", "AC 24 (dodge 3, shield 2, armor 9): the vulnerability line overlaps, every other range keeps its length",
        block((UPTO % 14, VUL), (UPTO % 9, MISS), ("10\u201312", DODGE), ("13\u201314", SHLD), ("15\u201323", ARMOR),
-             ("24", EXACT), (FROM % 25, HIT)))(lambda: lt.side(tr, parts(dex_mod=3, shield=2, armor=9)))
+             ("24", EXACT), (FROM % 25, HIT)))(lambda: ladder(parts(dex_mod=3, shield=2, armor=9)))
 S.case("low-dex", "Dex 8 (a penalty lowers the base to 9), armor 4: AC 13",
        block((UPTO % 3, VUL), ("4\u20138", MISS), ("9\u201312", ARMOR), ("13", EXACT), (FROM % 14, HIT)))(
-    lambda: lt.side(tr, parts(dex_mod=-1, armor=4)))
+    lambda: ladder(parts(dex_mod=-1, armor=4)))
 S.case("ac-20", "AC 20: the vulnerability reaches 10, the miss range keeps 1..9",
        block((UPTO % 10, VUL), (UPTO % 9, MISS), ("10\u201319", ARMOR), ("20", EXACT), (FROM % 21, HIT)))(
-    lambda: lt.side(tr, parts(armor=10)))
+    lambda: ladder(parts(armor=10)))
 S.case("ac-19", "AC 19: the vulnerability ends right under the base: no miss range is left",
        block((UPTO % 9, VUL), ("10\u201318", ARMOR), ("19", EXACT), (FROM % 20, HIT)))(
-    lambda: lt.side(tr, parts(armor=9)))
+    lambda: ladder(parts(armor=9)))
 
 
 # ---------------------------------------------------------------- through the window
@@ -131,8 +136,8 @@ def _flat_touch():
     text = b.modes.toolTip()
     w.close()
     touch = block((UPTO % 3, VUL), ("4\u20139", MISS), ("10\u201312", DODGE), ("13", EXACT), (FROM % 14, HIT))
-    flat = "%s \u0432\u0440\u0430\u0441\u043f\u043b\u043e\u0445 %s" % (BAR, BAR)
-    name = "%s \u043a\u0430\u0441\u0430\u043d\u0438\u0435 %s" % (BAR, BAR)
+    flat = "\u0412\u0440\u0430\u0441\u043f\u043b\u043e\u0445  10"
+    name = "\u041a\u0430\u0441\u0430\u043d\u0438\u0435  13"
     return text == "\n".join((flat, AC10, name, touch))
 
 
@@ -145,17 +150,16 @@ def _parry():
     tip = b.cells["2"].toolTip()
     far = b.cells["6"].toolTip()
     w.close()
-    # parry 6 > armor 4: cell 2 has the shield: 10 + 4 + 2 = 16, with parry 18
-    main = block((UPTO % 6, VUL), ("7\u20139", MISS), ("10\u201311", SHLD), ("12\u201315", ARMOR), ("16", EXACT),
-                 (FROM % 17, HIT))
-    parried = block((UPTO % 8, VUL), ("9", MISS), ("10\u201311", SHLD), ("12\u201317", PARRY), ("18", EXACT),
-                    (FROM % 19, HIT))
-    title = "%s %s %s" % (BAR, PARRY, BAR)
-    return tip.endswith("\n".join((main, title, parried))), title in far, tip.startswith(main)
+    # parry 6 > armor 4: cell 2 has the shield: 10 + 4 + 2 = 16, with parry 18 (package 93 3.3: one table, two columns)
+    none = "\u2014"
+    rows = [(VUL, UPTO % 6, UPTO % 8), (MISS, "7\u20139", "9"), (SHLD, "10\u201311", "10\u201311"), (ARMOR, "12\u201315", none),
+            (PARRY, none, "12\u201317"), (EXACT, "16", "18"), (HIT, FROM % 17, FROM % 19)]
+    want = ["\u0421\u043f\u0435\u0440\u0435\u0434\u0438  16  18", "\u043e\u0431\u044b\u0447\u043d\u043e  " + PARRY] + ["  ".join(x) for x in rows]
+    return tip.split("\n") == want, PARRY in far
 
 
-S.case("parry", "a side with a parry number shows its list too, under the line \"parry\"; a side where one cannot "
-       "parry has none", (True, False, False))(_parry)
+S.case("parry", "a side with a parry number: one table, the usual number and the parry side by side, a dash where a step does not "
+       "exist; a side where one cannot parry has one column", (True, False))(_parry)
 
 
 def _lite():

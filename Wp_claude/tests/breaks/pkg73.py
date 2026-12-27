@@ -105,7 +105,7 @@ ENTRIES = [
          suites=C, rule="a changed effect keeps what the form does not show"),
     dict(id="p73c-line", file="wp/ui/attack_list.py", old="types_text(tr, r[\"types\"]) + parts_text(tr, r[\"parts\"])", new="types_text(tr, r[\"types\"])",
          suites=V, rule="the attack shows the whole line of the damage"),
-    dict(id="p73c-hover", file="wp/ui/attack_list.py", old="for x in parts_tip(tr, r)", new="for x in ()", suites=V, rule="the hover names the source of every part"),
+    dict(id="p73c-hover", file="wp/app/number_cards.py", old="big(source_text(tr, source) if source else note", new="big(note", suites=V, rule="the hover names the source of every part"),
     dict(id="p73c-catalog", file='wp/catalog/item_fields.py',
          old='"damage_parts": damage_parts,',
          new='"damage_parts": lambda v: (),', suites=C,

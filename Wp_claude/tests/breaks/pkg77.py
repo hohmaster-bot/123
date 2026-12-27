@@ -26,8 +26,8 @@ ENTRIES = [
          new="            pass\n", suites=N, rule="0: the limits of a number with a fraction"),
     dict(id="p77-weapon-form", file=FJ, old='"stat", "damage_stat", "damage_mult", "primary"', new='"stat", "primary"', suites=N + NU,
          rule="0: the same settings of a weapon attack are in its form"),
-    dict(id="p77-attack-cost", file="wp/ui/attack_list.py", old='        tip += NL + tr(key, n=n) if n else ""\n', new="        pass\n",
-         suites=NU, rule="0: the price of an attack is in its hover"),
+    dict(id="p77-attack-cost", file="wp/ui/attack_list.py", old='        if price:                          # package 93', new='        if False:                          # package 93',
+         suites=NU, rule="0: the price of an attack stands in its row"),
     # ------------------------------------------------------------ B, C: the bugs the check found
     dict(id="p77-first-die", file="wp/commands/class_cmds.py", old="    if old == die or not ch.hp_rolls or ch.hp_rolls[0] != old:\n",
          new="    if True:\n", suites=B, rule="B: level 1 = the maximum of the die of the class"),

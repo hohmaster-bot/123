@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QSpinBox, QVBoxLayout
 from wp.app import creature_view as cv
 from wp.ui import components as cp
 from wp.ui import creature_play as play
+from wp.ui import hover_card as hc
 from wp.ui.creature_card import EMPTY, FULL, flow
 
 
@@ -54,7 +55,7 @@ class ReferenceCard(QFrame):
         self.line.setObjectName("muted")
         self.line.setWordWrap(True)
         self.line.setVisible(bool(self.line.text()))
-        self.line.setToolTip(cv.ac_tip(tr, block))
+        hc.attach(self.line, cv.ac_tip(tr, block), sides=hc.UNDER)
         lay.addWidget(self.line)
         for d in block["defence"]["other"] + block["attack"]["other"]:
             self._words("%s: %s" % (d[0], d[1]) if d[0] else d[1], lay)
@@ -67,15 +68,21 @@ class ReferenceCard(QFrame):
             lay.addWidget(box)
         for i, word, hit, dmg, tip in cv.attack_buttons(tr, block):
             box, row = flow()
+            card_hit, card_damage = cv.attack_cards(tr, self.win.session, block, i)
             row.addWidget(QLabel(word))
+            row.itemAt(row.count() - 1).widget().setToolTip(tip)
             if hit:
-                row.addWidget(self._button("hit:%d" % i, hit, lambda n=i: play.attack(self.win, host.run, self.cid, n), tip))
+                b_hit = self._button("hit:%d" % i, hit, lambda n=i: play.attack(self.win, host.run, self.cid, n), tip)
+                hc.attach(b_hit, card_hit, sides=hc.UNDER)
+                row.addWidget(b_hit)
                 if h["count"] > 1:
                     row.addWidget(self._button("all:%d" % i, tr("creature.attack_all"), lambda n=i: play.attack(
                         self.win, host.run, self.cid, n, h["count"]), tr("creature.attack_all_tip", n=h["count"])))
             if dmg:
-                row.addWidget(self._button("damage:%d" % i, tr("strike.damage", text=dmg),
-                                           lambda n=i: play.damage(self.win, host.run, self.cid, n), tip))
+                b_damage = self._button("damage:%d" % i, tr("strike.damage", text=dmg),
+                                        lambda n=i: play.damage(self.win, host.run, self.cid, n), tip)
+                hc.attach(b_damage, card_damage, sides=hc.UNDER)
+                row.addWidget(b_damage)
                 if h["count"] > 1:
                     row.addWidget(self._button("damage_all:%d" % i, tr("creature.damage_all", n=h["count"]), lambda n=i: play.damage(
                         self.win, host.run, self.cid, n, h["count"]), tr("creature.damage_all_tip", n=h["count"])))
