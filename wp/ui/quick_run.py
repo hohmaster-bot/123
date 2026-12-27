@@ -189,7 +189,7 @@ def _creature(panel, _i, cell):
         return host.win.creatures.apart(oid)
     if what == cc.HURT:
         return play.hurt_it(host.win, host.run, oid)
-    return (play.attack if what == cc.ATTACK else play.damage)(host.win, host.run, oid, i)
+    return {cc.ATTACK: play.attack, cc.FREE: play.free_attack}.get(what, play.damage)(host.win, host.run, oid, i)
 
 
 def _pool(panel, _i, cell):

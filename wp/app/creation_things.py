@@ -38,6 +38,7 @@ class Thing:
     warning: str = ""                  # "not trained: -4 to attack" / the armor penalty
     numbers: str = ""                  # package 83 A9: damage, type, crit, hands / AC, max Dex, penalty; weight
     mark: str = ""                     # package 87B B-1.5: the square of the class of weight
+    seller: str = ""                   # package 93 5.6: the common shop or the organisation ("" = nobody named)
 
 
 _Entry = namedtuple("_Entry", "entry kind name")
@@ -91,12 +92,25 @@ def catalog(tr, session, kind):
             continue
         have = {i.iid for i in ch.items}
         item = next((i for i in made.items if i.iid not in have), None)
-        if item is None:
+        if item is None and not e.get("food"):
             continue
         out.append(Thing(kind, e["id"], str(e.get("name") or e["id"]), rows.short(e.get("description") or e.get("text")),
-                         take.money_price(kind, e), warning(tr, made, item), numbers(tr, session, kind, e),
-                         icons.entry_weight(kind, e)))
+                         take.money_price(kind, e), warning(tr, made, item) if item is not None else "",
+                         numbers(tr, session, kind, e), icons.entry_weight(kind, e),
+                         str(e.get("shop") or e.get("organisation") or "")))
     return sorted(out, key=lambda t: bool(t.warning))
+
+
+def sellers(tr, session, things):
+    """((id, name), ...) of the shops of these things, the common shop first (package 93 5.6)."""
+    out = {}
+    for t in things:
+        if t.seller and t.seller not in out:
+            key = "choice.shop." + t.seller
+            common = tr(key) != key
+            card = ui_data.catalog_entry(session, "organizations", t.seller) or {}
+            out[t.seller] = (not common, tr(key) if common else str(card.get("name") or t.seller))
+    return tuple((k, v[1]) for k, v in sorted(out.items(), key=lambda kv: kv[1]))
 
 
 def step_of_item(session, iid):

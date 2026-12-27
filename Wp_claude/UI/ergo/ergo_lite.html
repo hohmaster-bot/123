@@ -1,0 +1,85 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{width:1366px;height:1470px;background:#fff;font:13px Inter,"DejaVu Sans",sans-serif;color:#fff}
+.t{color:#111;font-weight:700;font-size:15px;height:35px;padding:8px 4px}
+.m{position:relative;width:1366px;height:698px;overflow:hidden}
+.light{background:repeating-linear-gradient(0deg,#8a7a5844 0 1px,transparent 1px 50px),repeating-linear-gradient(90deg,#8a7a5844 0 1px,transparent 1px 50px),#e9e1cf}
+.dark{background:repeating-linear-gradient(0deg,#5d738344 0 1px,transparent 1px 50px),repeating-linear-gradient(90deg,#5d738344 0 1px,transparent 1px 50px),#15181d}
+.room{position:absolute;border:3px solid #8a7a58;background:#d3c6a8}
+.dark .room{border-color:#5d7383;background:#23303a}
+.chat{position:absolute;right:0;top:0;width:240px;height:698px;background:#f4f4f4;color:#555;padding:14px 20px}
+.pl{position:absolute;background:rgba(23,25,29,.62);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:7px 10px}
+.pop{background:rgba(23,25,29,.94);border-color:#6aa9e6}
+.row{display:flex;gap:12px;align-items:center}
+.col{display:grid;gap:7px}
+.r{width:150px}
+.r p{display:flex;align-items:center;gap:3px;font-weight:700;line-height:18px}
+.r p span:last-child{margin-left:auto}
+.r p span:first-child{margin-right:3px}
+.r div{height:8px;margin-top:2px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:4px;overflow:hidden}
+.r u{display:block;height:100%}
+i{font-style:normal;display:inline-block;width:17px;height:17px;line-height:15px;text-align:center;font-size:10px;border:1px solid rgba(255,255,255,.4);border-radius:3px;color:#9fc6ee}
+.hp{background:#d9483b}.ba{background:#c98a45}.sp{background:#2ba89a}.te{background:#8f78c4}
+.a{display:flex;gap:4px}
+.a b{width:24px;height:24px;line-height:22px;text-align:center;border-radius:4px;border:1px solid #6aa9e6;background:#35506e}
+.a b.off{background:rgba(20,22,26,.6)}
+.a b.re{margin-left:4px}
+.kv{font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.kv b{font-size:16px}
+.s{display:flex;justify-content:space-between;align-items:center;width:112px;height:24px;border:1px solid #6aa9e6;border-radius:4px;background:rgba(53,80,110,.75);padding:0 9px;font-size:12px}
+.s b{font-size:14px}
+.st{position:absolute;display:flex;gap:6px}
+.st span{background:rgba(23,25,29,.62);border:1px solid rgba(255,255,255,.18);border-left:3px solid #d9483b;border-radius:6px;padding:1px 8px;font-size:12px;line-height:20px;white-space:nowrap}
+.st span.ok{border-left-color:#2ba89a}
+.st span.add{border:1px dashed #6aa9e6}
+.k{font-size:12px;white-space:nowrap}
+.k b{border:1px solid rgba(255,255,255,.55);border-radius:3px;padding:0 4px;font-size:11px;margin-right:3px}
+.th{color:#ffcd3c;font-size:12px;font-weight:700}
+.h{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;justify-content:space-between}
+.g{display:grid;grid-template-columns:repeat(3,84px);gap:5px}
+.g div{border:1px solid rgba(255,255,255,.3);border-radius:4px;height:36px;line-height:34px;text-align:center;font-weight:700;font-size:16px}
+.g .y{line-height:15px;font-size:12px;padding-top:2px}
+.g .y em{display:block;font-style:normal;color:#ffcd3c;font-size:14px}
+.b{border:1px solid rgba(255,255,255,.4);border-radius:4px;height:25px;line-height:23px;text-align:center;font-weight:600;font-size:12px;padding:0 8px;white-space:nowrap}
+.p{background:#4d8fd0;border-color:#4d8fd0}
+.ln{display:flex;justify-content:space-between;align-items:center;height:25px}
+.n9{display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+.n9 .b{padding:0}
+.no{position:absolute;color:#8a1f12;font-weight:700;font-size:13px;background:#fffb;padding:0 4px}
+</style>
+<div class=t>Обычный вид: сверху ресурсы и действия, справа внизу КД и спасброски, слева внизу колёса (числа для примера)</div>
+<div class="m dark">
+<div class=room style="left:120px;top:150px;width:300px;height:200px"></div><div class=room style="left:500px;top:160px;width:250px;height:340px"></div><div class=room style="left:830px;top:170px;width:260px;height:170px"></div><div class=chat>чат</div>
+<div class="pl row" style="left:8px;top:8px">
+<div class=r><p><span>ХП</span><i>◀</i><i>▶</i><span>31 / 42</span></p><div><u class=hp style="width:74%"></u></div></div>
+<div class=r><p><span>Баланс</span><i>◀</i><i>▶</i><span>14 / 20</span></p><div><u class=ba style="width:70%"></u></div></div>
+<div class=r><p><span>Дух</span><i>◀</i><i>▶</i><span>15 / 25</span></p><div><u class=sp style="width:60%"></u></div></div>
+<div class=r><p><span>Темп</span><i>◀</i><i>▶</i><span>3 / 6</span></p><div><u class=te style="width:50%"></u></div></div>
+</div>
+<div class=st style="left:8px;top:58px"><span class=ok>Благословение 3</span><span>Яд 1d4 · 2</span><span>Уязвимость ×1</span><span class=add>+ Статус</span></div>
+<div class="pl row" style="right:248px;top:8px;height:44px"><div class=a><b>1</b><b>2</b><b class=off>3</b><b class=re>Р</b></div><div class=b style="border-color:#6aa9e6">Раунд 2 ⟳</div><span class=kv>Мораль <i>◀</i><b>−4</b><i>▶</i></span><span class=kv>Боль <i>◀</i><b>1</b><i>▶</i></span></div>
+<div class="pl row" style="right:248px;bottom:8px"><span class=kv>КД <b>18 / 20</b></span><div class=s>Стойкость<b>+5</b></div><div class=s>Рефлекс<b>+7</b></div><div class=s>Воля<b>+3</b></div></div>
+<div class="pl row" style="left:8px;bottom:8px;padding:2px 10px"><span class=k><b>F2</b>Атаки</span><span class=k><b>F3</b>Навыки</span><span class=k><b>F4</b>Моё</span><span class=k><b>F5</b>Волк</span></div>
+</div>
+<div class=t>Что открывается: слева нажатие на ресурс, остальное правой кнопкой. Открыто бывает одно окошко, здесь показаны все сразу</div>
+<div class="m light">
+<div class=chat>чат</div>
+<div class="pl row" style="left:8px;top:8px">
+<div class=r><p><span>ХП</span><i>◀</i><i>▶</i><span>31 / 42</span></p><div><u class=hp style="width:74%"></u></div></div>
+<div class=r><p><span>Баланс</span><i>◀</i><i>▶</i><span>14 / 20</span></p><div><u class=ba style="width:70%"></u></div></div>
+<div class=r><p><span>Дух</span><i>◀</i><i>▶</i><span>15 / 25</span></p><div><u class=sp style="width:60%"></u></div></div>
+<div class=r><p><span>Темп</span><i>◀</i><i>▶</i><span>3 / 6</span></p><div><u class=te style="width:50%"></u></div></div>
+</div>
+<div class=st style="left:8px;top:58px"><span class=ok>Благословение 3</span><span>Яд 1d4 · 2</span><span>Уязвимость ×1</span><span class=add>+ Статус</span></div>
+<div class=no style="left:8px;top:92px">1. Нажал на ХП</div>
+<div class="pl pop" style="left:8px;top:112px;width:250px"><div class=h><span>ХП</span><span>31 / 42</span></div><div class=b style="background:#111;border-color:#6aa9e6;text-align:left;font-size:14px;margin-bottom:6px">12</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px"><div class="b p">Урон</div><div class="b p">Лечить</div><div class=b>Задать</div></div></div>
+<div class=no style="left:290px;top:92px">2. Правой по статусу</div>
+<div class="pl pop" style="left:290px;top:112px;width:270px"><div class=h><span>Уязвимость</span><span>×1</span></div><div style="font-size:12px;margin-bottom:6px">Что делает: одна строка</div><div class=n9><div class="b p">1</div><div class=b>2</div><div class=b>3</div><div class=b>4</div><div class=b>5</div><div class=b>6</div><div class=b>7</div><div class=b>8</div><div class=b>9</div></div><div class=ln style="margin:5px 0"><span>Раунды</span><span class=kv><i>◀</i><b>—</b><i>▶</i></span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px"><div class=b>Изменить</div><div class=b>Снять</div></div></div>
+<div class="pl row" style="right:248px;top:8px;height:44px"><div class=a><b>1</b><b>2</b><b class=off>3</b><b class=re>Р</b></div><div class=b style="border-color:#6aa9e6">Раунд 2 ⟳</div><span class=kv>Мораль <i>◀</i><b>−4</b><i>▶</i></span><span class=kv>Боль <i>◀</i><b>1</b><i>▶</i></span></div>
+<div class=no style="left:560px;top:436px">3. Правой по КД</div>
+<div class="pl pop" style="left:560px;top:456px;width:284px"><div class=h><span>КД</span><span style="font-weight:400;font-size:12px">врасплох <b>15</b> касание <b>13</b></span></div><div class=g><div>18 / 20</div><div>18 / 20</div><div>18 / 20</div><div>16</div><div class=y><em>▲</em>Вы</div><div>16</div><div>15</div><div>15</div><div>15</div></div></div>
+<div class=no style="left:872px;top:436px">4. Правой по спасброску</div>
+<div class="pl pop" style="left:872px;top:456px;width:246px"><div class=h><span>Воля</span><span>+3</span></div><div class=ln><span>Основа</span><b>+2</b></div><div class=ln><span>Мудрость</span><b>+1</b></div><div class="b p" style="display:flex;justify-content:space-between;margin-top:5px"><span>против паралича</span><span>+11</span></div><div class="b p" style="display:flex;justify-content:space-between;margin-top:5px"><span>против страха</span><span>+5</span></div></div>
+<div class="pl row" style="right:248px;bottom:8px"><span class=kv>КД <b>18 / 20</b></span><div class=s>Стойкость<b>+5</b></div><div class=s>Рефлекс<b>+7</b></div><div class=s>Воля<b>+3</b></div></div>
+<div class="pl row" style="left:8px;bottom:8px;padding:2px 10px"><span class=k><b>F2</b>Атаки</span><span class=k><b>F3</b>Навыки</span><span class=k><b>F4</b>Моё</span><span class=k><b>F5</b>Волк</span></div>
+</div>

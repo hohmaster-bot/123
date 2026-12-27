@@ -68,3 +68,16 @@ def used(ch, mid):
 def in_combat(ch, mid):
     """Package 87D N11: its presses in this combat."""
     return int(ch.combat_uses.get(mid, 0))
+
+
+ANY = "*"                              # package 93: every attack of this combat is counted under this name
+
+
+def attacked(ch):
+    """ch after an attack of a combat, whatever it was made with."""
+    return replace(ch, combat_uses=dict(ch.combat_uses, **{ANY: in_combat(ch, ANY) + 1})) if ch.in_combat else ch
+
+
+def first_attack(ch):
+    """Package 93: a combat is on and nobody was attacked yet."""
+    return bool(ch.in_combat) and not in_combat(ch, ANY)

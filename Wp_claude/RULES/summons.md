@@ -50,12 +50,17 @@ ARCH/mechanisms.md#summons. UI sketch: ARCH/summons_ui_memo.md (the windows are 
 - Remove: editor mode only, like the other removals.
 
 ## Playing a creature (package 89A; readings marked with their question id)
-- Its own actions a round: the field `actions`; empty = 3 for a companion, 0 for a simple creature. 0 = the owner spends
-  his own actions for its attacks (Q611).
+- Actions [OWNER 2026-12-26 20:47, package 93, Q611 closed: "all creatures have actions like a player: 3 actions and 1 reaction"]:
+  every creature, a simple summoned one too, has its own 3 actions and 1 reaction a round. A number in its text or typed by the
+  player wins (the fields `actions`, `reactions`: Альфа 3, Боевая кукла 2, Рой 3). 0 actions = the text says the owner pays (the
+  scout drone, the doll of restraint): then its attacks take his. Its attacks never take his actions otherwise.
+- A free attack of the creature takes ITS reaction, has no penalty of its earlier attacks and no place in its row. Too few = said,
+  never refused. A button of the owner's mode that costs a reaction takes the creature's reaction.
+- A reference card shows its actions only when it has a number of its own or an attack that costs an action (the FPV drone).
 - Its own row of attacks: the first at 0, then the step and the factors of the character's rule (0 / -5 / -10 / -20). Out
   of combat nothing is spent.
 - The zero initiative of the owner is the creature's too: its statuses tick, the damage of a status burns it, its
-  actions and its row are back. The end of the combat and the long rest end what they end for the character.
+  actions, its reaction and its row are back. The end of the combat and the long rest end what they end for the character.
 - A status stands on the creature, never on the owner by it. A change of a score by a status counts only when the card
   names its scores (Q613).
 - Damage to a creature goes through its damage reduction; its HP may go below 0; the owner does not become unstable.

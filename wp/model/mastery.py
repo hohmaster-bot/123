@@ -56,7 +56,13 @@ def groups(ch, it):
     own list names its kind, whoever sold it."""
     own = tuple(it.groups)
     return own + tuple(e.gid for e in ch.weapons if e.gid not in own and e.arms and e.works_in(ch)
-                       and e.arm_level(it.wkind) is not None)
+                       and arm_level(e, it) is not None)
+
+
+def arm_level(e, it):
+    """The level the list of the group says for this thing: its very entry of the catalog (package 93), else its kind; None = not there."""
+    own = e.arm_level(it.source.removeprefix("catalog:")) if it.source else None
+    return e.arm_level(it.wkind) if own is None else own
 
 
 def needed(ch, gid, it):
@@ -70,7 +76,7 @@ def needed(ch, gid, it):
     if _basic(ch, gid):
         return 0
     n = node(ch, gid)
-    level = n.arm_level(it.wkind) if n is not None else None
+    level = arm_level(n, it) if n is not None else None
     return it.required_level if level is None else level
 
 

@@ -12,7 +12,7 @@ SHOWN = 4                             # changes on a row; the rest is in its hov
 POOLS = (("temp_hp", "temp_hp"), ("balance_current", "balance"), ("spirit_current", "spirit"), ("bp_current", "bp"))
 NUMBERS = (("ov", "ov"), ("overload", "overload"), ("trauma", "ot"), ("morale_scale", "pressure"),
            ("comfort_current", "comfort"), ("attention", "attention"), ("coins", "money"), ("food_count", "food"))
-SILENT = ("log", "log_seq", "combat_morale_peak", "start_strip", "start_used", "trigger_notes", "trigger_counter",
+SILENT = ("log", "log_seq", "combat_morale_peak", "combat_ot_start", "fight_morale", "fight_ot", "start_strip", "start_used", "trigger_notes", "trigger_counter",
           "round_uses", "target_counts", "moves_last_round", "injury_counter", "creature_counter", "xp_counter", "journal_notes")
 
 
@@ -68,6 +68,7 @@ def _creatures(tr, out, a, b):
         _delta(tr, rows, "hp", old.hp_current, new.hp_current)
         _delta(tr, rows, "balance", old.balance_current, new.balance_current)
         _delta(tr, rows, "actions", -old.actions_used, -new.actions_used)
+        _delta(tr, rows, "reactions", -old.reactions_used, -new.reactions_used)
         _statuses(tr, rows, old, new)
         _delta(tr, rows, "rounds_left", old.rounds_left, new.rounds_left)
         if old.active != new.active:

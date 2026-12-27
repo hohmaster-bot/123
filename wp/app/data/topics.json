@@ -468,6 +468,9 @@
   "copy_unarmed": [
    "all"
   ],
+  "start_card": [
+   "all"
+  ],
   "move_item": [
    "all"
   ],
@@ -1353,6 +1356,12 @@
    "log"
   ],
   "set_creature_actions": [
+   "summons",
+   "statuses",
+   "combat",
+   "log"
+  ],
+  "set_creature_reactions": [
    "summons",
    "statuses",
    "combat",

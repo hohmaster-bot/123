@@ -1,7 +1,7 @@
 {
  "kind": "items",
  "format": 1,
- "app": "2026.12.26.3",
+ "app": "2026.12.27.1",
  "title": "Mine",
  "counter": 7,
  "retired": [
@@ -26,6 +26,8 @@
    },
    "module": "word_module",
    "organisation": "word_organisation",
+   "shop": "word_shop",
+   "food": 3,
    "kind": "shield",
    "hands": 2,
    "slot": "word_slot",

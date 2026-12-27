@@ -107,7 +107,7 @@ def combination(ch, rid):
         off_rec = AttackRecord(rid=main_rec.rid + ":off", item=main_rec.item, group=main_rec.group,
                                grip=av.ONE, stat=main_rec.stat)
         second = replace(av.attack(ch, off_rec), dice=av.dice_row(main_item, 2))
-    feat = has_flag(ch, TWF_FLAG)
+    feat = has_flag(ch, TWF_FLAG) or not main_rec.twf_off and main_item.twf_trained      # package 93: a staff that needs no feat
     first, second, a, b = _penalised(first, second, light, feat, reduction(ch))
     return TwfView(main=first, off=second, main_penalty=a, off_penalty=b, light_off=light, feat=feat, light_name=name,
                    full=not main_rec.twf_off)

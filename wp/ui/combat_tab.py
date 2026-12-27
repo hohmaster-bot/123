@@ -12,10 +12,12 @@ Session command (D25)."""
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QMenu, QPushButton, QVBoxLayout, QWidget
 
+from wp.app import gear_data
 from wp.app import quick_cells as qc
 from wp.app import rule_links as rl
 from wp.i18n import i18n
 from wp.ui import components as cp
+from wp.ui import item_dialogs
 from wp.ui import roll_copy as rc
 from wp.ui import arms_menu
 from wp.ui import combat_gauge as cg
@@ -362,6 +364,10 @@ class CombatBlock(Block):
             acts[key] = menu.addAction(tr(name))
             acts[key].setToolTip(tr(tip) if tip else tr(name))
             acts[key].triggered.connect(lambda _=False, k=key: self.press(k))
+        for it in gear_data.parry_weapons(self.session):      # package 93 4.2: a parry with a weapon is a hit on the weapon
+            a = acts["parried:" + it.iid] = menu.addAction(tr("combat.parried", name=it.name))
+            a.setToolTip(tr("combat.parried_tip"))
+            a.triggered.connect(lambda _=False, i=it: item_dialogs.parried(self.win, self.run, i))
         links = rl.links_for(COMBAT)
         if links:
             menu.addSeparator()

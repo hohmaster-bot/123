@@ -1,13 +1,14 @@
 """A reference card (package 89A A5): the small card of a thing that lives shortly (a drone, a mine), under the button of its
 ability and in the tab "Summons": its numbers of now, each number that is a roll throws; "3 pcs", "-1", the HP of one and
-"Put away". No actions, no statuses, no window. refs(host, session, fid) -> the cards of one ability (None = all)."""
+"Put away". Its actions only when it is played by them (package 93), no statuses, no window. refs(host, session, fid) -> the cards of one ability (None = all)."""
 from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QSpinBox, QVBoxLayout
 
 from wp.app import creature_view as cv
 from wp.ui import components as cp
+from wp.ui import creature_dots as dots
 from wp.ui import creature_play as play
 from wp.ui import hover_card as hc
-from wp.ui.creature_card import EMPTY, FULL, flow
+from wp.ui.creature_card import flow
 
 
 class ReferenceCard(QFrame):
@@ -43,13 +44,9 @@ class ReferenceCard(QFrame):
             row.addWidget(self.hp)
             row.addWidget(QLabel("/ %d" % h["hp_max"]))
             lay.addWidget(box)
-        if h["actions_max"]:                       # package 89B: a doll with two actions of its own
+        if h["acts"]:                              # package 89B: a doll with two actions of its own
             box, row = flow()
-            row.addWidget(QLabel(tr("creature.actions_word")))
-            for i in range(h["actions_max"]):
-                left = i if i < h["actions"] and i == h["actions"] - 1 else i + 1
-                row.addWidget(self._button("dot:%d" % i, FULL if i < h["actions"] else EMPTY,
-                                           lambda n=left: self.run("set_creature_actions", left=n), tr("creature.dot_tip")))
+            dots.fill(self, tr, row, block)
             lay.addWidget(box)
         self.line = QLabel(cv.SEP.join(x for x in cv.ac_words(tr, block) + [cv.speed_words(tr, block), cv.life_words(tr, h)] if x))
         self.line.setObjectName("muted")
@@ -110,7 +107,7 @@ class ReferenceCard(QFrame):
         return cp.kind(b, cp.kind_of(key))
 
     def run(self, command, **params):
-        return self.host.run(command, cid=self.cid, **params)
+        return self.host.run(command, **dict({"cid": self.cid}, **params))
 
     def _hp(self):
         if self.hp.value() != self.block["head"]["hp"]:

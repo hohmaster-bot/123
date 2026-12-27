@@ -149,11 +149,14 @@ def long_rest(ch):
 @command
 def long_rest_end_combat(ch):
     """End the combat (exactly like end_combat), then the long rest (package 16 A5)."""
-    from wp.commands.gear_cmds import end_combat_state
-    return _long_rest(end_combat_state(ch) if ch.in_combat else ch, "long_rest_end_combat", before=ch)
+    from wp.commands.gear_cmds import end_combat_state, fight_said
+    if not ch.in_combat:
+        return _long_rest(ch, "long_rest_end_combat", before=ch)
+    now = end_combat_state(ch)
+    return _long_rest(now, "long_rest_end_combat", before=ch, said=fight_said(now))
 
 
-def _long_rest(ch, name="long_rest", before=None):
+def _long_rest(ch, name="long_rest", before=None, said=None):
     # charges of statuses (rage 2/3) come back through the bridge as ability charges (buffs.md)
     new = switch_off_items(bridge.from_rest(ch, rs.long_rest(bridge.to_rest(ch))), LONG)
     new = replace(new, overload=0, bp_long_rest_only=0)        # package 37: the long rest brings every BP back
@@ -170,7 +173,7 @@ def _long_rest(ch, name="long_rest", before=None):
     from wp.commands import creature_cmds
     new = creature_cmds.rested(new)                     # package 89A
     ended = info.get("ended", ())
-    return commit(new, name, "long rest" + ("; ended: %s" % ", ".join(ended) if ended else ""), info)
+    return commit(new, name, "long rest" + ("; ended: %s" % ", ".join(ended) if ended else ""), dict(info, **(said or {})))
 
 
 def end_round_statuses(before, ch):

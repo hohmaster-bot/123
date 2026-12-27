@@ -1,7 +1,7 @@
 {
  "kind": "feats",
  "format": 1,
- "app": "2026.12.26.3",
+ "app": "2026.12.27.1",
  "title": "Mine",
  "counter": 7,
  "retired": [
@@ -58,7 +58,14 @@
    ],
    "metamagic": {
     "ru": "word"
-   }
+   },
+   "statuses": [
+    "word"
+   ],
+   "needs_groups": [
+    "word"
+   ],
+   "needs_text": "word_needs_text"
   }
  ]
 }

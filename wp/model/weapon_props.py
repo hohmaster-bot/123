@@ -3,7 +3,9 @@ level"): StyleLine.props, read here and nowhere else.
 
 props = fields of the weapon card with their new value (finesse, double, damage_small, damage_medium, durability,
 damage_mult, range_ft, hands) and four words of its own: if_shield (only with a shield in the hands), reload (the actions of
-loading), reload_both (all of the kind are loaded by one press).
+loading), reload_both (all of the kind are loaded by one press). Package 93: range_least (the range is at least so much), unskilled
+(the penalty of who is below the level the thing needs), said / said_hit (the words that stand beside the
+throw of the damage / of the attack).
 card(ch, item, gid) = the card as an attack with the group gid sees it; held(ch, item) = as the thing itself is seen now (by
 the group it is used with). A line works from its level, under its rule set, for its kinds of weapon."""
 import io
@@ -21,7 +23,8 @@ from wp.model.maneuver_records import of_rules
 
 NAMES = frozenset(f.name for f in fields(Item))
 IF_SHIELD, RELOAD, RELOAD_BOTH = "if_shield", "reload", "reload_both"
-OWN = (IF_SHIELD, RELOAD, RELOAD_BOTH)
+RANGE_LEAST, UNSKILLED, SAID, SAID_HIT = "range_least", "unskilled", "said", "said_hit"           # package 93
+OWN = (IF_SHIELD, RELOAD, RELOAD_BOTH, RANGE_LEAST, UNSKILLED, SAID, SAID_HIT)
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "loading.json")
 with io.open(PATH, encoding="utf-8") as _f:
     LOADING = dict(json.load(_f)["kinds"])             # {kind of weapon: {rule set or "": actions}}
@@ -66,8 +69,22 @@ def _changes(got):
 
 
 def card(ch, item, gid):
-    more = _changes(lines(ch, item, gid))
+    got = lines(ch, item, gid)
+    more = _changes(got)
+    far = max([int(line.props[RANGE_LEAST]) for _e, line in got if RANGE_LEAST in line.props] or [0])
+    if far > more.get("range_ft", item.range_ft if item is not None else 0):
+        more["range_ft"] = far
     return replace(item, **more) if more else item
+
+
+def unskilled(ch, item, gid):
+    """[the smaller penalty, ...] a line of the group gives who is below the needed level (package 93: the short bow of a novice)."""
+    return [int(line.props[UNSKILLED]) for _e, line in lines(ch, item, gid) if UNSKILLED in line.props]
+
+
+def said(ch, item, gid, key=SAID):
+    """The words the lines of the group put beside the throw of this thing."""
+    return tuple(str(line.props[key]) for _e, line in lines(ch, item, gid) if line.props.get(key))
 
 
 def way(ch, item):

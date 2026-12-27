@@ -8,8 +8,10 @@ the hardness) or plain damage (damage_item).
 MoneyFood: the two lines of the Inventory tab (set_money: one plain number, set_food: pieces x the weight of one piece).
 Non-blocking like wp/ui/dialogs.py: in tests (window.quiet) a dialog is built, not shown.
 """
+from types import SimpleNamespace
+
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QDialog, QHBoxLayout, QLabel, QLineEdit, QPushButton, QSpinBox, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QCheckBox, QDialog, QHBoxLayout, QLabel, QLineEdit, QPushButton, QSpinBox, QVBoxLayout, QWidget
 
 from wp.app import org_data
 from wp.app import gear_data as gd
@@ -79,6 +81,11 @@ class DurabilityDialog(_Base):
         self.damage = QSpinBox()
         self.damage.setRange(0, SPIN_MAX)
         self.form.addRow(tr("gear.durability.damage"), self.damage)
+        self.parry = QCheckBox(tr("gear.durability.parry", n=it.parry_hardness))      # package 93: a sword that is strong in a parry
+        self.parry.setToolTip(tr("gear.durability.parry_tip", n=it.parry_hardness, hard=hard + it.parry_hardness))
+        self.parry.setVisible(bool(it.parry_hardness))
+        if it.parry_hardness:
+            self.form.addRow(self.parry)
         bar = QWidget()
         lay = FlowLayout(bar)
         self.hit, self.harm = QPushButton(tr("gear.durability.hit")), QPushButton(tr("gear.durability.harm"))
@@ -86,7 +93,7 @@ class DurabilityDialog(_Base):
         self.harm.setToolTip(tr("gear.durability.harm_hint"))
         self.hit.setEnabled(state != "destroyed" and hard > 0)
         self.harm.setEnabled(state != "destroyed")
-        self.hit.clicked.connect(lambda _=False: self._run("hit_item", damage=int(self.damage.value())))
+        self.hit.clicked.connect(lambda _=False: self._hit())
         self.harm.clicked.connect(lambda _=False: self._run("damage_item", amount=int(self.damage.value())))
         for b in (self.hit, self.harm):
             b.setObjectName("small")
@@ -96,6 +103,10 @@ class DurabilityDialog(_Base):
         self.accepted.connect(self._set)
         self.setup_size(win, "item_durability")
 
+    def _hit(self):
+        more = {"parry": True} if self.parry.isChecked() else {}
+        return self._run("hit_item", damage=int(self.damage.value()), **more)
+
     def _run(self, command, **params):
         r = self.page.run(command, iid=self.iid, **params)
         self.reject()
@@ -104,6 +115,15 @@ class DurabilityDialog(_Base):
     def _set(self):
         if self.value.isEnabled() and self.value.value() != self.start:
             self.page.run("set_item_hp", iid=self.iid, value=int(self.value.value()))
+
+
+def parried(win, run, it):
+    """Package 93 4.2: parried with this weapon, from the combat: the same window, the damage goes into the weapon."""
+    dlg = DurabilityDialog(SimpleNamespace(block=SimpleNamespace(win=win), _tr=win.tr, session=win.session, run=run), it)
+    dlg.parry.setChecked(bool(it.parry_hardness))
+    dlg.damage.setFocus()
+    dlg.damage.selectAll()
+    return show(win, dlg)
 
 
 def open_durability(page, it):

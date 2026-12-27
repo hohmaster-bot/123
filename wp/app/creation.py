@@ -17,6 +17,7 @@ from dataclasses import dataclass, field, replace
 from wp import version
 from wp.app import creation_gifts as gifts
 from wp.app import ui_data
+from wp.catalog import store as cs
 from wp.commands import CommandError
 from wp.commands import dispatch as character_dispatch
 from wp.commands import journal
@@ -380,6 +381,16 @@ def _story(run, draft, session):
         run.do("add_note", kind="quirk", name=q.get("name", ""), text=q.get("text", ""))
 
 
+def _start_cards(run, draft, session):
+    """Package 93 5.3: the start things of the rule set (the fist of Ranniag instead of the common one)."""
+    mine = {e["instead_of"]: e["id"] for e, _layer in cs.merged(session.catalog("weapons"))
+            if e.get("instead_of") and e.get("module") == draft["rules"]}
+    for it in run.ch.items:
+        if it.wkind in mine:
+            got = ui_data.take_params(session, "weapons", mine[it.wkind])
+            run.do("start_card", iid=it.iid, entry=got["entry"], levels=got.get("levels"))
+
+
 def build(draft, session, notes_title="", at=""):
     """-> Built: the character of the draft. notes_title: the name of the note the free notes go to."""
     run = _Run()
@@ -388,6 +399,7 @@ def build(draft, session, notes_title="", at=""):
         entry = ui_data.catalog_entry(session, "mechanics", draft["rules"])
         if entry is not None:
             run.do("catalog_add", kind="mechanics", entry=entry, grants=[])
+            _start_cards(run, draft, session)
         if draft["name"].strip():
             run.do("set_character_name", name=draft["name"].strip())
         for a in ABILITIES:
@@ -413,8 +425,8 @@ def build(draft, session, notes_title="", at=""):
         if draft.get("notes", "").strip() and notes_title:
             run.do("add_note", kind=NOTES_KIND, name=notes_title, text=draft["notes"].strip())
         food = draft.get("food", {})
-        if food.get("count"):
-            run.do("set_food", count=food["count"], weight_l=food.get("weight_l", 0.0))
+        if food.get("count"):                  # beside what was bought in a shop (package 93 5.6)
+            run.do("set_food", count=run.ch.food_count + food["count"], weight_l=food.get("weight_l", 0.0))
     return Built(run.ch, results, run.failed)
 
 

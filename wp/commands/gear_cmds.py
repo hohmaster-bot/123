@@ -4,6 +4,7 @@ from dataclasses import replace
 from wp.commands import pool_cmds
 from wp.commands.base import CommandError, Result, command, commit
 from wp.core import effects as ef
+from wp.i18n import numbers as num
 from wp.model import asleep
 from wp.model import attention
 from wp.model import counted
@@ -45,7 +46,7 @@ def damage_item(ch, iid="", amount=0):
 
 
 @command
-def hit_item(ch, iid="", damage=0):
+def hit_item(ch, iid="", damage=0, parry=False):
     """An attack on an item (package 9 G): notches = floor(damage / final hardness), 1 notch = 1 item HP;
     a durable item (armor, shield) loses at most 1. Hardness 0: no automatic notches, nothing changes
     (soft refusal: use damage_item)."""
@@ -55,7 +56,7 @@ def hit_item(ch, iid="", damage=0):
     if damage < 0:
         raise CommandError("damage cannot be negative", "damage_cannot_negative")
     p = dv.picks(ch, it)
-    n = itm.notches(it, damage, p)
+    n = itm.notches(it, damage, p, it.parry_hardness if parry else 0)      # package 93: a sword that is strong in a parry
     if n is None:
         return Result(state=ch, entry=LogEntry(command="hit_item"), events=(),
                       info={"refused": NO_HARDNESS})
@@ -148,7 +149,7 @@ def start_combat(ch):
     ch = us.status_recharge(ch, us.recharge(ch, us.COMBAT_START), (us.COMBAT_START,))   # usage charges, statuses (Q108)
     ch = weapon_props.all_loaded(movement.clear(ch))
     return commit(replace(ch, in_combat=True, balance_cap_hits=0, balance_cap_start=cap, combat_round=1,
-                          combat_morale_peak=0), "start_combat",
+                          combat_morale_peak=0, combat_ot_start=ch.trauma, fight_morale=None, fight_ot=None), "start_combat",
                   "combat started, balance cap %d" % cap)
 
 
@@ -160,14 +161,22 @@ def end_combat(ch):
     (resources.md [OWNER]), morale scale reset to 0 (defense.md [OWNER])."""
     if not ch.in_combat:
         raise CommandError("no combat is active", "no_combat_active")
-    return commit(end_combat_state(ch), "end_combat", "combat ended")
+    new = end_combat_state(ch)
+    return commit(new, "end_combat", "combat ended", fight_said(new))
+
+
+def fight_said(ch):
+    """What the journal line of the end says (package 93 4.3); {} = the start of the combat is not known."""
+    return {} if ch.fight_ot is None else {"morale": num.signed(ch.fight_morale), "ot": ch.fight_ot}
 
 
 def end_combat_state(ch):
     """The state after the end of combat (end_combat, long_rest_end_combat). Iterative series cleared (package 16 C).
     Package 38: the largest |morale| stays stored and its comfort is offered as a reminder with a button."""
     from wp.model import fight_comfort as fc
-    ch = fc.offer(replace(ch, combat_morale_peak=fc.peak(ch)))
+    known = ch.combat_ot_start is not None
+    ch = fc.offer(replace(ch, combat_morale_peak=fc.peak(ch), fight_morale=fc.morale_now(ch) if known else None,
+                          fight_ot=ch.trauma - ch.combat_ot_start if known else None, combat_ot_start=None))
     new = replace(weapon_props.all_loaded(movement.clear(ch)), in_combat=False, combat_round=0, overload=0, morale_scale=0, balance_cap_hits=0, balance_cap_start=None,
                   statuses=counted.end_combat(ef.end_combat(ch.statuses)), iterative_count=0, reactions_current=None,
                   actions_current=None)

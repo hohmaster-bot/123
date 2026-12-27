@@ -13,13 +13,14 @@ def after_buttons(session, moment):
     then, target, out = moment.then, moment.hits[0].target, []
     done = {(x.params.get("where"), x.params.get("aid")) for x in session.fight_lines() if x.command == "after_attack"
             and not x.cancelled and x.params.get("lid") == moment.lid} if moment.lid else set()
+    iid = moment.hits[0].row.get("weapon", "")
     with rd.using(then):
         for where, a in wcm.rows(then, moment.kind, moment.oid, target.group, target.wkind):
             if a.pays and not any(p.pid == a.pays.partition(":")[0] for p in session.character.pools):
                 continue                              # what it pays from is not there any more (another mode was chosen)
             formula = number(then, a.damage) if a.damage else ""
             out.append({"where": where, "aid": a.aid, "name": a.name, "formula": formula, "done": not a.pays and (where, a.aid) in done,
-                        "again": a.again, "says": a.says})
+                        "again": a.again, "says": a.says, "iid": iid})
     return tuple(out)
 
 

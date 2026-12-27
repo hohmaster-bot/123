@@ -31,6 +31,12 @@ def attack(win, run, cid, index, pieces=1):
     return throw(win, run, cr.strike(win.tr, b, index, roll_copy.fmt(win.session), pieces), b["attack"]["attacks"][index]["spends"])
 
 
+def free_attack(win, run, cid, index):
+    """Out of turn (package 93): the reaction of the creature, the roll without the penalty of its earlier attacks."""
+    b = _block(win, cid)
+    return throw(win, run, cr.strike(win.tr, b, index, roll_copy.fmt(win.session), free=True), b["attack"]["attacks"][index]["spends"])
+
+
 def damage(win, run, cid, index, pieces=1, mods=rt.PLAIN):
     b = _block(win, cid)
     return throw(win, run, cr.hurt(win.tr, b, index, roll_copy.fmt(win.session), mods, pieces), b["attack"]["attacks"][index]["bursts"])

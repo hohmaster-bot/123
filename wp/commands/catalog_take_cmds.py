@@ -33,19 +33,23 @@ from wp.catalog import schema
 from wp.catalog import skills_catalog as sc
 from wp.commands.base import CommandError, command, commit, condition, is_gift, pay_money, pay_training
 from wp.commands.race_cmds import _granted, with_granted
+from wp.core import decimals as dc
 from wp.core import training as tr
 from wp.model import ids
 from wp.model import races
 from wp.model import rule_set as rs
+from wp.model import switches as sw
 from wp.model import trainings as trn
 from wp.model.character import Feat
 from wp.model.class_types import ClassActive
 from wp.model.spell_blocks import from_entry as status_block
 from wp.model.training_taken import TrainingTaken
+from wp.rules_data import rules as rd
 
 CATALOG = "catalog:"
 PACKS = "packs"                        # package 40: taken by pack_buy / pack_add (wp/commands/pack_cmds.py)
 FREE = "free"
+NO_CHECK = rd.ref("shop.no_check_percent")
 
 
 def _entry(kind, entry):
@@ -74,6 +78,17 @@ def money_price(kind, entry):
     """The price in money (the line "Den'gi", a plain number), or None: the entry has no price."""
     from wp.model import money
     return money.price_of(entry, schema.TAKE.get(kind, {}).get("money"))
+
+
+def unchecked_price(kind, entry):
+    """Package 93 5.6: what a thing of a common shop costs without the check; None = it is no such thing."""
+    cost = money_price(kind, entry) if entry.get("shop") else None
+    return None if cost is None else dc.tidy(cost * NO_CHECK / sw.PCT)
+
+
+def _food(ch, entry):
+    """Package 93 5.6: a catalog thing that is food goes into the line "Food", not into the bag as a thing."""
+    return replace(ch, food_count=ch.food_count + int(entry["food"]))
 
 
 def _feat(ch, entry, cost):
@@ -308,6 +323,8 @@ def _brought(ch, statuses):
 
 def taken(ch, kind, entry, grants=(), sub="", cost=0, check=False, levels=None, parents=(), statuses=()):
     """The character with the entry added (no payment)."""
+    if entry.get("food"):
+        return _food(ch, entry)
     if kind in convert.ITEM_KINDS:
         new = _weapon(ch, entry, levels) if kind == "weapons" else _built(ch, kind, entry)
         return _brought(new, statuses)
@@ -375,12 +392,12 @@ def run_purchase(ch, e, params=None):
 
 @command
 def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=None, params=None, parents=(),
-                statuses=(), organisation=None):
+                statuses=(), organisation=None, unchecked=False):
     e = _with_circle(kind, _entry(kind, entry), circle)
     if purchase_of(kind, e):
         return run_purchase(ch, e, params)
     if schema.TAKE[kind].get("money"):
-        return _buy_for_money(ch, kind, e, levels, statuses, organisation)
+        return _buy_for_money(ch, kind, e, levels, statuses, organisation, unchecked)
     cost = price(kind, e, ch)
     if cost is None:
         if not is_gift():
@@ -408,8 +425,9 @@ def branded(before, after, organisation):
     return replace(after, items=tuple(i if i.iid in old else replace(i, org=org.oid, brand="") for i in after.items))
 
 
-def _buy_for_money(ch, kind, e, levels, statuses=(), organisation=None):
+def _buy_for_money(ch, kind, e, levels, statuses=(), organisation=None, unchecked=False):
     cost = money_price(kind, e)
+    cost = unchecked_price(kind, e) or cost if unchecked else cost
     if cost is None:
         if not is_gift():
             raise CommandError("%s has no price in money" % e["id"], "no_money_price",

@@ -32,6 +32,8 @@ class After:
     again: bool = False                # the same roll to hit once more
     says: str = ""                     # the words the press shows
     pool: str = ""                     # package 88: "<resource id>:<formula>" gained, never above its maximum
+    wear: int = 0                      # package 93: the weapon of the attack loses so many HP
+    breaks_at: int = 0                 # package 93: at so many stacks of the status above the weapon is at 0 HP
 
     def __post_init__(self):
         freeze_fields(self, ("status",))
@@ -44,6 +46,7 @@ class LineSwitch:
     key: str
     name: str = ""
     strike: Dict[str, Any] = field(default_factory=dict)
+    on: bool = False                   # package 93: it is on from the beginning
 
     def __post_init__(self):
         freeze_fields(self, ("strike",))

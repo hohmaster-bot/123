@@ -21,7 +21,7 @@ OWN = fm.OWN + ":"
 BRACES = re.compile(r"\{([^{}]*)\}")
 SIGNS = (("+-", "-"), ("--", "+"), ("-+", "-"))
 DICE = re.compile(r"^\s*(\d*)\s*[dD]\s*(\d+)")
-STATE = ("cid", "hp_current", "rounds_left", "active", "statuses", "actions_used", "attacks_made", "throws_made", "count",
+STATE = ("cid", "hp_current", "rounds_left", "active", "statuses", "actions_used", "reactions_used", "attacks_made", "throws_made", "count",
          "balance_current", "link", "bond", "changed", "template", "lasted", "inventory", "notes")      # what a card holds itself, whatever its ability says
 STAND = "stand"
 SPEED, LAND = "speed", "land"

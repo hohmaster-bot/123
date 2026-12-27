@@ -344,3 +344,12 @@ Mechanism: ARCH/mechanisms.md#containers-and-requirements.
 - An effect may put other numbers in the place of the two base numbers of the load: Тилахун полнокровный 20 + Str and 30 + Str
   (in the old unit of 10 balks: 200 and 300 balks, +10 for every point of the modifier).
 - An activation may cost less spirit («Артефактор» -3, never below 1), a consumable nothing.
+
+## The common shop [OWNER 2026-12-27, package 93]
+An entry with the field `shop` (`rn_common`) has no organisation: it neither gives nor disturbs the bonus of a brand.
+- Price without a check (Appraise, Diplomacy, Knowledge (geography and economics)): 150 %. In the creation 100 %, no check.
+- Selling 20 % of the price, repair 10 % of the price for 1 HP: words only (the program has no way to sell or repair for money).
+- Class of access 1-5: 1 = may be bought anywhere, 5 = only from the makers, rare even there.
+- Armor and shields of this shop take at most 1 damage at a time (`durable`). The tower shield: -2 to attacks, proficient or not.
+- Food: a ration 0.25, food for a day 0.05; it goes into the line "Food".
+- A new hero of Ranniag has the fist of this shop: 1d3 / 1d4, B/P/S, Contact Amateur. Old sheets keep theirs.

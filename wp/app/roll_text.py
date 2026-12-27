@@ -166,6 +166,11 @@ def _roll(formula, name, what):
     return "/r %s \\ %s" % (formula, "%s: %s" % (name, what) if what else name)
 
 
+def _notes(row, key):
+    """Package 93: the words a line of the weapon group puts beside the throw."""
+    return "".join(" (%s)" % clean(x) for x in row.get(key) or ())
+
+
 def lines_of(tr, rows):
     """[(label, value)] of hit_lines / damage_lines, in the words of the hover."""
     return [(line_label(tr, label), value) for label, value, _sources in rows]
@@ -176,11 +181,11 @@ def _rolls(tr, row, parts, mods=PLAIN):
     row = dict(row, types=(mods.as_type,)) if mods.as_type else row
     out = []
     if ATTACK in parts:
-        out.append(_roll(hit_formula(row), name, tr("roll.attack", crit=threat(row["crit_range"]), mult=row["crit_mult"])))
+        out.append(_roll(hit_formula(row), name, tr("roll.attack", crit=threat(row["crit_range"]), mult=row["crit_mult"]) + _notes(row, "notes_hit")))
     if DAMAGE in parts:
         types = " + ".join(clean(type_word(tr, t)) for t in _types(row))
         out.append(_roll(damage_formula(tr, row, mods=mods), name,
-                         (tr("roll.damage_types", types=types) if types else tr("roll.damage")) + mods_words(tr, mods)))
+                         (tr("roll.damage_types", types=types) if types else tr("roll.damage")) + mods_words(tr, mods) + _notes(row, "notes")))
     if LUCKY in parts:
         out.append(_roll("%scs>%d" % (die(), row["lucky"]), name, tr("roll.lucky", value=row["lucky"])))
     return out
@@ -189,10 +194,10 @@ def _rolls(tr, row, parts, mods=PLAIN):
 def _labels(tr, row, parts, mods=PLAIN):
     out = []
     if ATTACK in parts:
-        out.append("%s [[%s]]" % (tr("roll.word.attack"), hit_formula(row, lines_of(tr, row["hit_lines"]))))
+        out.append("%s [[%s]]%s" % (tr("roll.word.attack"), hit_formula(row, lines_of(tr, row["hit_lines"])), _notes(row, "notes_hit")))
     if DAMAGE in parts:
-        out.append("%s%s [[%s]]" % (tr("roll.word.damage"), mods_words(tr, mods),
-                                    damage_formula(tr, row, lines_of(tr, row["damage_lines"]), mods)))
+        out.append("%s%s [[%s]]%s" % (tr("roll.word.damage"), mods_words(tr, mods),
+                                      damage_formula(tr, row, lines_of(tr, row["damage_lines"]), mods), _notes(row, "notes")))
     if LUCKY in parts:
         out.append("%s [[%scs>%d]]" % (tr("roll.word.lucky"), die(), row["lucky"]))
     return ["%s: %s" % (clean(row["name"]), ", ".join(out))] if out else []

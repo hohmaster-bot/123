@@ -44,7 +44,7 @@ def _after(rows):
 
 
 def _switches(rows):
-    return tuple(LineSwitch(str(d["id"]), str(d.get("name", "")), dict(d.get("strike") or {})) for d in rows or ())
+    return tuple(LineSwitch(str(d["id"]), str(d.get("name", "")), dict(d.get("strike") or {}), bool(d.get("on"))) for d in rows or ())
 
 
 def _special(data):
@@ -181,7 +181,7 @@ def _switch_statuses(ch):
                     strike.setdefault("weapon_kinds", list(line.kinds))
                 sid = "%s.%s.%s" % (e.gid, line.lid, s.key)
                 out[sid] = ef.Status(s.name, sid=sid, source=SOURCE + e.gid, source_kind="ability", kind=ef.BUFF,
-                                     strike=strike, note=line.text, standing="yes", active=False)
+                                     strike=strike, note=line.text, standing="yes", active=s.on)
     return out
 
 

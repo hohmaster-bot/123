@@ -43,7 +43,7 @@ def rejected(fn):
 # ----------------------------------------------------------------- catalog rows
 
 S.case("contact-rows", "weapons.md [OWNER]: group Contact rows",
-       ("unarmed_combat", "stiletto", "spiked_gauntlet", "improvised", "hidden_thief"))(
+       ("unarmed_combat", "stiletto", "spiked_gauntlet", "improvised", "hidden_thief", "rn_unarmed", "rn_knuckles"))(
     lambda: wc.group_weapons(CAT, "contact"))
 S.case("basic-rows", "weapons.md [OWNER]: group Basic/simple rows",
        ("dagger", "club", "quarterstaff", "light_crossbow", "bolts"))(

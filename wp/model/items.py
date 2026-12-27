@@ -290,14 +290,20 @@ def is_durable(it):
     return defensive(it) if it.durable is None else bool(it.durable)
 
 
-def notches(it, damage, picks=()):
+def notches(it, damage, picks=(), more=0):
     """Item HP lost to one attack: floor(damage / final hardness), at most 1 if durable;
-    None when the hardness is 0 or not set (no automatic notches: use damage_item)."""
+    None when the hardness is 0 or not set (no automatic notches: use damage_item). more = hardness beside (a parry)."""
     h = durability(it, picks)
+    h += max(0, int(more)) if h > 0 else 0
     if h <= 0:
         return None
     n = max(0, int(damage)) // h
     return min(1, n) if is_durable(it) else n
+
+
+def crit_from(it):
+    """The lowest d20 that threatens with the thing itself: a masterwork one may begin earlier (package 93)."""
+    return min(it.crit_range, it.masterwork_crit) if it.masterwork and it.masterwork_crit else it.crit_range
 
 
 def scale_off(cur, old_max, new_max):

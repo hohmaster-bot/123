@@ -26,7 +26,7 @@ def shipped():
         return [m for e in json.load(f)["entries"] for m in e.get("granted_maneuvers") or () if (m.get("special") or {}).get("roll") == "none"]
 
 
-@S.case("catalog", "every shipped technique without a roll says what it throws: its own dice or nothing", (20, [], 4))
+@S.case("catalog", "every shipped technique without a roll says what it throws: its own dice or nothing (package 93: + 2 of the common shop)", (22, [], 4))
 def _():
     rows = shipped()
     bad = []

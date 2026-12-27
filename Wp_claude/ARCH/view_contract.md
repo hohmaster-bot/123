@@ -2,7 +2,7 @@
 
 The UI talks only to `wp.app.session.Session` (D25): `session.view(panel id, **params)` gives the data of a panel, `session.dispatch(command, **params)` changes the character and returns the topics (panel ids) to refresh. Fields below are read from a sample character (tests/perf/heavy.py).
 
-Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `after_attack`, `apply_status`, `arm`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `cast_spell`, `catalog_add`, `catalog_buy`, `change_item_charges`, `change_options`, `choose_template`, `close_start_strip`, `copy_unarmed`, `creature_give`, `creature_press`, `creature_take`, `deactivate_item`, `drop_template`, `edit_ability`, `edit_entry`, `edit_org`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `factory_choice`, `level_up`, `long_rest`, `long_rest_end_combat`, `mark_created`, `mark_start`, `move_hand_item`, `move_item`, `org_press`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_org`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_item_charges`, `set_item_org`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_combat`, `swap_slots`, `take_hands`, `take_hit`, `take_org`, `take_template`, `tick`, `tick_org_line`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
+Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entry`, `add_feat`, `add_injury`, `add_own_ability`, `add_own_item`, `add_qualification_ability`, `add_template`, `after_attack`, `apply_status`, `arm`, `burn_quirk`, `buy_ability`, `buy_professionalism`, `buy_training`, `cast_spell`, `catalog_add`, `catalog_buy`, `change_item_charges`, `change_options`, `choose_template`, `close_start_strip`, `copy_unarmed`, `creature_give`, `creature_press`, `creature_take`, `deactivate_item`, `drop_template`, `edit_ability`, `edit_entry`, `edit_org`, `edit_rules`, `edit_sheet`, `effect_add`, `effect_change`, `effect_remove`, `end_combat`, `end_mission`, `equip_hands`, `equip_item`, `equip_to_slot`, `factory_choice`, `level_up`, `long_rest`, `long_rest_end_combat`, `mark_created`, `mark_start`, `move_hand_item`, `move_item`, `org_press`, `pack_add`, `pack_buy`, `pool_action`, `remove_entry`, `remove_feat`, `remove_injury`, `remove_item`, `remove_org`, `remove_qualification_ability`, `remove_taken`, `remove_template`, `reset_rule_setting`, `reset_settings_group`, `run_trigger_action`, `set_ability_choice`, `set_active_stance`, `set_bab_override`, `set_character_name`, `set_class`, `set_class_magic`, `set_class_numbers`, `set_delete_when_empty`, `set_food`, `set_held_by`, `set_item_charges`, `set_item_org`, `set_manual_condition`, `set_money`, `set_morale`, `set_negative_state`, `set_own_class`, `set_race_name`, `set_requirements_met`, `set_rule_setting`, `set_save_override`, `set_size`, `short_rest`, `source_add`, `source_edit`, `source_remove`, `source_toggle`, `spell_status`, `start_card`, `start_combat`, `swap_slots`, `take_hands`, `take_hit`, `take_org`, `take_template`, `tick`, `tick_org_line`, `unequip_hands`, `unequip_item`, `unequip_slot`, `use_active`, `use_consumable`
 
 ## attacks
 
@@ -54,7 +54,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `delete_status(sid='')`
   - `follow_groups(entries=())`
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
-  - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
+  - `hit_item(iid='', damage=0, parry=False)` reasons: damage_cannot_negative, item_destroyed
   - `move(way='move', name='', note='')` reasons: no_way_of_moving
   - `pay_hp_cost(amount=0)`
   - `reload_weapon(iid='')` reasons: already_loaded, no_reload
@@ -167,7 +167,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `buy_reaction(source='training')`
   - `creature_add_status(cid='', status=None, ticks=None, active=True)` reasons: no_status_given
   - `creature_apply_status(cid='', entry=None, ticks=None, timer=False, source='', end='')`
-  - `creature_attack(cid='', attack=0)` reasons: not_found
+  - `creature_attack(cid='', attack=0, free=False)` reasons: not_found
   - `creature_count(cid='', delta=-1)` reasons: out_of_range
   - `creature_dismiss(cid='')` reasons: creature_dismiss_card
   - `creature_drop_status(cid='', sid='')`
@@ -191,6 +191,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `return_reaction(n=1)` reasons: nothing_spent
   - `set_addon_free(sid='', on=True)` reasons: not_found
   - `set_creature_actions(cid='', left=0)` reasons: out_of_range
+  - `set_creature_reactions(cid='', left=0)` reasons: out_of_range
   - `set_creature_row(cid='', count=0)`
   - `set_group_grants(wid='', entry=None)` reasons: bad_entry
   - `set_iterative_count(n=0)` reasons: iterative_count_negative
@@ -296,7 +297,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `edit_pool(pid='', **fields)` reasons: unknown_pool_fields
   - `follow_groups(entries=())`
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
-  - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
+  - `hit_item(iid='', damage=0, parry=False)` reasons: damage_cannot_negative, item_destroyed
   - `move(way='move', name='', note='')` reasons: no_way_of_moving
   - `pay_hp_cost(amount=0)`
   - `remove_mastery(wid='')`
@@ -455,7 +456,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `damage_item(iid='', amount=0)` reasons: damage_cannot_negative, item_destroyed
   - `drop_hands(hid='')`
   - `follow_groups(entries=())`
-  - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
+  - `hit_item(iid='', damage=0, parry=False)` reasons: damage_cannot_negative, item_destroyed
   - `keep_hands(name='')` reasons: hands_empty
   - `reload_weapon(iid='')` reasons: already_loaded, no_reload
   - `remove_attack(rid='')` reasons: no_attack_record
@@ -531,7 +532,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `create_creature(fields=None, bond='')`
   - `creature_add_status(cid='', status=None, ticks=None, active=True)` reasons: no_status_given
   - `creature_apply_status(cid='', entry=None, ticks=None, timer=False, source='', end='')`
-  - `creature_attack(cid='', attack=0)` reasons: not_found
+  - `creature_attack(cid='', attack=0, free=False)` reasons: not_found
   - `creature_charge(cid='', fid='', value=0)`
   - `creature_count(cid='', delta=-1)` reasons: out_of_range
   - `creature_damage(cid='', amount=0)`
@@ -565,7 +566,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `free_attack(rid='')` reasons: attack_not_available, free_attack_unqualified, no_attack_record
   - `gain_fight_comfort()` reasons: combat_still_active, no_fight_comfort
   - `gain_pool(pid='', amount='1')` reasons: bad_pool_max_formula, restoring_blocked
-  - `hit_item(iid='', damage=0)` reasons: damage_cannot_negative, item_destroyed
+  - `hit_item(iid='', damage=0, parry=False)` reasons: damage_cannot_negative, item_destroyed
   - `journal_note(text='')` reasons: note_needs_text
   - `keep_hands(name='')` reasons: hands_empty
   - `learn_spell(name='', circle=1, discount=None, source='training')` reasons: circle_must_0_9, spell_needs_name
@@ -609,6 +610,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_condition_tag(target='item', oid='', tag='none')` reasons: not_found, tag_must_one, target_must_item_status
   - `set_creature_actions(cid='', left=0)` reasons: out_of_range
   - `set_creature_hp(cid='', value=0)` reasons: bad_amount
+  - `set_creature_reactions(cid='', left=0)` reasons: out_of_range
   - `set_creature_row(cid='', count=0)`
   - `set_drive_level(did='', level=0)`
   - `set_drive_level_note(did='', level=0, text='')`
@@ -1245,7 +1247,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `create_creature(fields=None, bond='')`
   - `creature_add_status(cid='', status=None, ticks=None, active=True)` reasons: no_status_given
   - `creature_apply_status(cid='', entry=None, ticks=None, timer=False, source='', end='')`
-  - `creature_attack(cid='', attack=0)` reasons: not_found
+  - `creature_attack(cid='', attack=0, free=False)` reasons: not_found
   - `creature_count(cid='', delta=-1)` reasons: out_of_range
   - `creature_damage(cid='', amount=0)`
   - `creature_dismiss(cid='')` reasons: creature_dismiss_card
@@ -1284,6 +1286,7 @@ Commands that refresh EVERY panel: `activate_item`, `activate_status`, `add_entr
   - `set_condition_tag(target='item', oid='', tag='none')` reasons: not_found, tag_must_one, target_must_item_status
   - `set_creature_actions(cid='', left=0)` reasons: out_of_range
   - `set_creature_hp(cid='', value=0)` reasons: bad_amount
+  - `set_creature_reactions(cid='', left=0)` reasons: out_of_range
   - `set_creature_row(cid='', count=0)`
   - `set_drive_level(did='', level=0)`
   - `set_drive_level_note(did='', level=0, text='')`

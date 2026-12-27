@@ -138,7 +138,7 @@ def _values(now, back, done):
     return tuple(out)
 
 
-CREATURE_ROUND = ("actions_used", "attacks_made", "throws_made")
+CREATURE_ROUND = ("actions_used", "reactions_used", "attacks_made", "throws_made")
 
 
 def _creatures(out, now, same_round):

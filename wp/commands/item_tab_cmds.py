@@ -108,6 +108,17 @@ def _base_unarmed(ch):
 
 
 @command
+def start_card(ch, iid="", entry=None, levels=None):
+    """Package 93 5.3: a new hero has the start card of its rule set (the entry that stands instead of the common one)."""
+    old = ch.item(iid)
+    if old is None or not entry or entry.get("instead_of") != old.wkind:
+        raise CommandError("no start card %s" % iid, "not_found", values=("items", iid))
+    from wp.catalog import convert
+    new = convert.entry_to_item("weapons", entry, iid, levels)
+    return commit(replace(ch, items=tuple(new if x.iid == iid else x for x in ch.items)), "start_card", "%s is %s now" % (iid, entry["id"]))
+
+
+@command
 def copy_unarmed(ch, name=""):
     base = _base_unarmed(ch)
     iid = ids.unique(itm.UNARMED, {it.iid for it in ch.items} | {itm.UNARMED})

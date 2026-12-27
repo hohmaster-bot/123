@@ -116,7 +116,8 @@ def attack_row(ch, a, maneuver=""):
 def _attack_row(ch, a):
     item = next((x for x in ch.items if x.iid == a.weapon), None)
     record = next((r for r in rec.records(ch) + rec.visible(ch) if r.rid == a.record), None)
-    kind = akd.kind(record, item) if record is not None else akd.MELEE
+    seen = wpr.card(ch, item, a.group)                   # package 93: a thing used with "Throwing" is thrown
+    kind = akd.kind(record, seen) if record is not None else akd.MELEE
     giver = natural.find(ch, a.weapon)
     return {"kind": "attack", "id": a.record, "weapon": a.weapon, "name": _name(ch, a.weapon), "type": kind,
             "group": a.group, "wkind": item.wkind if item is not None else a.weapon, "unqualified": bool(av.qualification(ch, record, item)) if record is not None else False,
@@ -131,6 +132,8 @@ def _attack_row(ch, a):
             "form": (giver.coll + "_natural", giver.cid) if giver else (),
             "twf": bool(record.twf) if record is not None and twf.offered(ch, record) else None,   # package 77: None = not offered
             "reload": wpr.reload_cost(ch, item), "empty": wpr.empty(ch, item),       # package 87D N5
+            "range_ft": int(seen.range_ft) if seen is not None and kind != akd.MELEE else 0,
+            "notes": wpr.said(ch, item, a.group), "notes_hit": wpr.said(ch, item, a.group, wpr.SAID_HIT),       # package 93
             "cost": (record.cost_actions, record.cost_reactions) if record is not None else (0, 0)}
 
 

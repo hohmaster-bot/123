@@ -119,6 +119,32 @@ def _():
     return tuple(out)
 
 
+@S.case("reaction", "package 93: the dot of the reaction asks: a free attack is thrown and takes it, the dot gives it back", (["spend", 0], 0, 3, True, 1))
+def _():
+    s, w, (cid,) = world("reaction", WOLF)
+    w.creatures.show_creature(cid)
+    s.dispatch("start_combat")
+    w.creatures.page.card.buttons["react:0"].click()
+    acts = w.creatures.page.card.react_acts
+    acts[0].trigger()
+    h = head(s, cid)
+    w.creatures.page.card.buttons["react:0"].click()
+    return list(acts), h["reactions"], h["actions"], "Wolf" in w.clipboard.text, head(s, cid)["reactions"]
+
+
+@S.case("simple", "package 93: a simple creature has three dots of its own in its window; a dot spends one", (3, 1, 2, 0))
+def _():
+    s, w, (cid,) = world("simple", dict(WOLF, tier="simple"))
+    s.dispatch("start_combat")
+    box = w.creatures.apart(cid)
+    dots = [k for k in box.card.buttons if k.startswith(("dot:", "react:"))]
+    box.card.buttons["dot:2"].click()
+    left = head(s, cid)["actions"]
+    box.card.buttons["react:0"].click()
+    box.card.react_acts["spend"].trigger()
+    return len([k for k in dots if k[0] == "d"]), len([k for k in dots if k[0] == "r"]), left, head(s, cid)["reactions"]
+
+
 @S.case("status", "a status of the window for 2 rounds stands on the creature, not on the character; two zero initiatives end it",
         (1, 0, [2, 1, None], 1))
 def _():

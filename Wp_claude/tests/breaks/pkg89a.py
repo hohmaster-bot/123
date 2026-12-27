@@ -5,7 +5,7 @@ U = ("ui/test_p89a_ui.py",)
 ENTRIES = [
     dict(id="p89a-row-free", file="wp/model/summons.py", old="    return itv.factor(cr.attacks_made, ch) * min(0, int(ch.rules_settings.iterative_step))",
          new="    return 0", suites=P, rule="A4: a creature has its own row of attacks"),
-    dict(id="p89a-actions-stay", file="wp/commands/creature_cmds.py", old="    return replace(cr, actions_used=0, attacks_made=0, throws_made=0)",
+    dict(id="p89a-actions-stay", file="wp/commands/creature_cmds.py", old="    return replace(cr, actions_used=0, reactions_used=0, attacks_made=0, throws_made=0)",
          new="    return cr", suites=P, rule="A4: the zero initiative gives the actions and the row back"),
     dict(id="p89a-status-still", file="wp/commands/creature_cmds.py", old="            cr = through(ch, cr, \"tick\")[0]\n",
          new="            pass\n", suites=P, rule="A4: a status on a creature lives its rounds"),

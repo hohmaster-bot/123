@@ -275,7 +275,7 @@ def use_attack(ch, rid="", way="", label="", sids=()):
         if way == std.AGGRESSIVE:      # its own status is put after the count: not itself
             ch = _aggressive(ch, label or way)
         ch = shield_drop.after(ch, record)
-        ch = weapon_props.shot(ch, _shooting(held, rid))
+        ch = movement.attacked(weapon_props.shot(ch, _shooting(held, rid)))
     if sids:                           # package 87B: the damage is thrown by the same press, its switches are paid by it
         from wp.commands import strike_cmds
         ch = strike_cmds.take(ch, sids, info)
@@ -301,7 +301,7 @@ def free_attack(ch, rid=""):
                            values=(rid,))
     from wp.commands import reaction_cmds
     new = shield_drop.after(reaction_cmds.spend(ch, 1), record)
-    new = weapon_props.shot(new, {record.item}) if ch.in_combat else new
+    new = movement.attacked(weapon_props.shot(new, {record.item})) if ch.in_combat else new
     return commit(new, "free_attack", "free attack %s" % rid, {"left": reaction_cmds.reactions_current(new)})
 
 

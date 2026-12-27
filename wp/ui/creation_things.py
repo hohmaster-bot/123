@@ -5,6 +5,7 @@ from PySide6.QtWidgets import QComboBox, QLabel, QLineEdit, QSpinBox, QVBoxLayou
 
 from wp.app import creation_things as ct
 from wp.app import creation_gifts as gifts
+from wp.app import gear_data
 from wp.app import icons
 from wp.app import org_data
 from wp.app import ui_data
@@ -26,7 +27,7 @@ FOOD_MAX = 1000                        # input limit of the food count (UI)
 class ThingsPage(cw.Page):
     def __init__(self, window):
         super().__init__(window)
-        self.kind, self.text = ct.KINDS[0], ""
+        self.kind, self.text, self.seller = ct.KINDS[0], "", ""
 
     def run(self, command, **params):
         r = self.session.dispatch(command, **params)
@@ -129,7 +130,9 @@ class ThingsPage(cw.Page):
         spin.setProperty(cw.FOCUS, "food")
         spin.valueChanged.connect(lambda v: QTimer.singleShot(0, self, lambda: self.session.change(
             food={"count": v, "weight_l": draft["food"].get("weight_l", 0.0)})))
-        return cw.flow(cw.pair(tr("creation.food"), spin))
+        more = self.session.character.food_count - int(draft["food"].get("count", 0))
+        said = [cw.label(tr("creation.food_bought", n=more), "muted", False)] if more > 0 else []       # package 93 5.6
+        return cw.flow(cw.pair(tr("creation.food"), spin), *said)
 
     def shop(self):
         tr = self.tr
@@ -143,10 +146,23 @@ class ThingsPage(cw.Page):
         search = QLineEdit(self.text)
         search.setPlaceholderText(tr("tabs_page.catalogs.search"))
         search.setProperty(cw.FOCUS, "shop_search")
-        lay.addWidget(cw.flow(kind, search, cw.button(tr("creation.own_entry"), self.own, focus="own_thing")))
+        self.found = ct.catalog(tr, self.session, self.kind)
+        shops = ct.sellers(tr, self.session, self.found)
+        who = QComboBox()
+        who.addItem(tr("creation.seller_all"), "")
+        for sid, name in shops:
+            who.addItem(name, sid)
+        if who.findData(self.seller) < 0:
+            self.seller = ""
+        who.setCurrentIndex(who.findData(self.seller))
+        who.setProperty(cw.FOCUS, "seller")
+        who.activated.connect(lambda _=0: self._seller(who.currentData()))
+        if any(self.common(sid) for sid, _n in shops):
+            who.setToolTip(gear_data.shop_rules(tr))
+        who.setVisible(bool(shops))
+        lay.addWidget(cw.flow(kind, who, search, cw.button(tr("creation.own_entry"), self.own, focus="own_thing")))
         self.list = QVBoxLayout()
         lay.addLayout(self.list)
-        self.found = ct.catalog(tr, self.session, self.kind)
         search.textChanged.connect(self._searched)
         self.fill()
         return box
@@ -155,6 +171,13 @@ class ThingsPage(cw.Page):
         self.kind = kind
         QTimer.singleShot(0, self, self.refresh)
 
+    def _seller(self, seller):
+        self.seller = seller or ""
+        self.fill()
+
+    def common(self, seller):
+        return self.tr("choice.shop." + seller) != "choice.shop." + seller
+
     def _searched(self, text):
         self.text = text
         self.fill()
@@ -162,7 +185,7 @@ class ThingsPage(cw.Page):
     def fill(self):
         tr, text = self.tr, self.text.strip().casefold()
         cw.clear(self.list)
-        found = [t for t in self.found if text in t.name.casefold()]
+        found = [t for t in self.found if text in t.name.casefold() and self.seller in ("", t.seller)]
         for n, thing in enumerate(found[:SHOWN]):
             self.list.addWidget(self.row(n, thing))
         if len(found) > SHOWN:
@@ -185,6 +208,8 @@ class ThingsPage(cw.Page):
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(0)
         parts = [cw.label(thing.name, "row_label", False)]
+        if thing.seller and self.common(thing.seller):
+            parts.append(cw.label(self.tr("choice.shop." + thing.seller), "muted", False))
         if thing.numbers:
             parts.append(cw.label(thing.numbers, "muted", False))
         parts += self.weight(thing)

@@ -260,7 +260,8 @@ def qualification(ch, record, item):
     """-4 below the required mastery level (weapons.md). Basic/simple: none (a named basic weapon too). No card: none."""
     if item is None or qualified_by(ch, item):
         return 0
-    return wpn.qualification_penalty(mst.level(ch, record.group), mst.needed(ch, record.group, item))
+    pen = wpn.qualification_penalty(mst.level(ch, record.group), mst.needed(ch, record.group, item))
+    return max([pen] + wpr.unskilled(ch, item, record.group)) if pen else 0
 
 
 # --------------------------------------------------------------------- view
@@ -283,7 +284,7 @@ CRIT_MULT = "crit_mult"
 def crit_range(ch, record, item, bonuses, ids):
     """Crit range shown on the attack (combat.md "Crit", package 10 R8): the weapon's base range, keen
     doubles it, each mastery pick "crit +1" and each feat effect (target "crit_range") widen it by 1."""
-    base = item.crit_range if item is not None else int(wpn.D20)
+    base = itm.crit_from(item) if item is not None else int(wpn.D20)
     keen = item.keen if item is not None else False
     return wpn.crit_threshold(base, keen, rec.group_picks(ch, record.group), _scoped(bonuses, bo.CRIT_RANGE, ids))
 
@@ -323,6 +324,9 @@ def attack(ch, record, extra=()):
         hit.append(Line("qualification", q))
     if wpr.bow_lack(ch, item):
         hit.append(Line("bow_strength", int(rd.const("weapons.bow_lack_attack", ch))))
+    weak = min(0, dv.ability_mod(ch, "str")) if item is not None and item.weak_str else 0      # package 93
+    if weak:
+        hit.append(Line("weak_str", weak))
     if pain:
         hit.append(Line("pain", pain))
     it_pen = itv.penalty(ch, record)
@@ -331,6 +335,8 @@ def attack(ch, record, extra=()):
     hit += _typed_lines(blk.unblocked(ch, bonuses, bo.ATTACK), bo.ATTACK, ids)
 
     dmg = [Line(*akd.damage_part(ch, record, item, dv.ability_mod, str_damage))]   # kind rules (package 17)
+    if weak and not dmg[0].label.startswith("str"):
+        dmg.append(Line("weak_str", weak))
     if pain:
         dmg.append(Line("pain", pain))
     from dataclasses import replace as _replace

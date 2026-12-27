@@ -24,6 +24,7 @@ from wp.model import derived_view as dv
 from wp.model import items as itm
 from wp.model import mastery as mst
 from wp.model import movement
+from wp.model import weapon_props as wpr
 from wp.model import records as rec
 from wp.model import special as spc
 from wp.model import strike as stk
@@ -175,7 +176,7 @@ def view_one(ch, m):
         if r is None:
             reasons.append(NO_RECORD)
             continue
-        if spc.of(m).only_way and akd.kind(r, it) != spc.of(m).only_way:
+        if spc.of(m).only_way and akd.kind(r, wpr.card(ch, it, r.group)) != spc.of(m).only_way:
             continue
         entries.append(_numbers(ch, m, it.iid, r, it))
     named = what == spc.UNARMED or what == spc.BY_TAGS and UNARMED_TAG in m.required_tags

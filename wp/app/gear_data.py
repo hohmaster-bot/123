@@ -7,6 +7,8 @@ from wp.model import doll_layout as dl
 from wp.model import gear_view as gv
 from wp.model import money
 from wp.model import usage as us
+from wp.i18n import numbers as num
+from wp.rules_data import rules as rd
 
 BAG, POUCH, BASE, DOLL, HANDS = gv.BAG, gv.POUCH, gv.BASE, gv.DOLL, gv.HANDS
 OWN, MODES, RECHARGES, BY_HAND = cc.OWN, cc.MODES, cc.RECHARGES, us.MANUAL
@@ -61,6 +63,30 @@ def money_price(kind, entry):
     """The money price of a catalog entry (a plain number), or None."""
     from wp.commands import catalog_take_cmds as ct
     return ct.money_price(kind, entry)
+
+
+def unchecked_price(kind, entry):
+    """What it costs without the check of a common shop (package 93 5.6), or None = no such shop."""
+    from wp.commands import catalog_take_cmds as ct
+    return ct.unchecked_price(kind, entry)
+
+
+def money_text(tr, session, value):
+    """"6 mz": a sum with the word of the money of the rule set."""
+    from wp.app import creation as cr
+    key = cr.rule_data(session.character.mechanics.mid).get("money_name") if session.character is not None else ""
+    return " ".join(x for x in (num.pretty("%g" % value), tr(key).lower() if key else "") if x)
+
+
+def shop_rules(tr):
+    """The rules of a common shop in words (package 93 5.6)."""
+    return tr("shop.rules", more=rd.const("shop.no_check_percent"), sell=rd.const("shop.sell_percent"), repair=rd.const("shop.repair_percent"))
+
+
+def parry_weapons(session):
+    """The weapons in the hands a blow can be parried with (package 93 4.2)."""
+    from wp.model import hands
+    return tuple(it for it in hands.held(session.character) if it.groups and not it.destroyed)
 
 
 def usable(it):

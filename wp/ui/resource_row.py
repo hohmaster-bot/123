@@ -224,3 +224,5 @@ class Row(QWidget):
         self.tube.set_values(cur, mx, temp, step, temp_step)
         for b, w in self.button_widgets.items():
             w.setText(tr("resources.button." + b))
+            if b == "damage_to_balance":           # package 93 4.2: a parry with a weapon goes into the weapon
+                w.setToolTip(tr("resources.hint.damage_to_balance"))

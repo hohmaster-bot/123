@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (QBoxLayout, QFrame, QGridLayout, QHBoxLayout, QLa
 from wp.app import creature_view as cv
 from wp.i18n import numbers as num
 from wp.ui import components as cp
+from wp.ui import creature_dots as dots
 from wp.ui import creature_play as play
 from wp.ui import hover_card as hc
 from wp.ui.flow_layout import FlowLayout, flow_policy
@@ -20,7 +21,6 @@ SMALL_TABS = ("defence", "attack", "skills")           # the abilities stand und
 PICTURE, PICTURE_SMALL, PICTURE_LARGE = 72, 56, 112    # px at 100 %
 BAR_W, BAR_H = 220, 10
 HEAD_W, GRID_W = 440, 420              # px at 100 %: the grid of the AC;                          # the head of the large card
-FULL, EMPTY = "\u25cf", "\u25cb"
 SIDE = 3                               # the grid of the AC
 LARGE, SMALL, PLAIN = "large", "small", ""
 
@@ -154,7 +154,7 @@ class CreatureCard(QFrame):
             lab.setObjectName("muted")
             words.addWidget(lab)
         words.addWidget(self._hp_row())
-        words.addWidget(self._actions(h))
+        words.addWidget(self._actions(b))
         words.addWidget(self._statuses(b))
         return box
 
@@ -177,20 +177,11 @@ class CreatureCard(QFrame):
         self.amount.setValue(0)
         return self.run(command, cid=self.cid, amount=n)
 
-    def _actions(self, h):
-        """Its own actions as dots (a press on a dot = so many are left), its row of attacks."""
+    def _actions(self, b):
+        """Its own actions and reactions as dots, its row of attacks."""
+        h = b["head"]
         box, row = flow()
-        if not h["actions_max"]:
-            lab = QLabel(self.tr_("creature.owner_actions"))
-            lab.setObjectName("muted")
-            row.addWidget(lab)
-        else:
-            row.addWidget(QLabel(self.tr_("creature.actions_word")))
-            for i in range(h["actions_max"]):
-                left = i if i < h["actions"] and i == h["actions"] - 1 else i + 1
-                row.addWidget(self._button("dot:%d" % i, FULL if i < h["actions"] else EMPTY,
-                                           lambda n=left: self.run("set_creature_actions", cid=self.cid, left=n),
-                                           self.tr_("creature.dot_tip"), kind=cp.SEGMENT))
+        dots.fill(self, self.tr_, row, b)
         if h["attacks_made"]:
             row.addWidget(self._button("row", self.tr_("creature.row", n=h["attacks_made"], penalty=h["penalty"]),
                                        lambda: self.run("set_creature_row", cid=self.cid, count=0), self.tr_("creature.row_tip")))

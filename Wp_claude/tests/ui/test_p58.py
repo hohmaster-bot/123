@@ -302,6 +302,7 @@ def _attacks():
     p = open_page(w, "catalogs").page
     p.kind.setCurrentIndex(p.kind.findData("weapons"))
     QAPP.processEvents()
+    p.choose_module("")       # package 93: Ranniag has a dagger of its own
     pick(p, "dagger")
     p.act("add")
     iid = s.character.items[-1].iid

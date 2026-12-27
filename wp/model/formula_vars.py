@@ -91,6 +91,9 @@ def condition(ch, cid):
         return p.current >= p.max
     if cid == "in_combat":
         return bool(ch.in_combat)
+    if cid == "first_attack":          # package 93: the first attack of the combat
+        from wp.model import movement
+        return movement.first_attack(ch)
     if cid == CAN_BE_FLANKED:          # package 81 A3: false with cannot_be_flanked (a class, a race, a stance)
         from wp.model import blocks as blk
         return not blk.cannot_be_flanked(ch)

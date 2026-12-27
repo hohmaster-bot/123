@@ -1,7 +1,7 @@
 {
  "format": "wipefinder.character",
  "version": 1,
- "app": "2026.12.26.4",
+ "app": "2026.12.27.1",
  "character": {
   "_t": "Character",
   "level": 1,
@@ -748,6 +748,9 @@
   },
   "in_combat": false,
   "morale_scale": 0,
+  "combat_ot_start": null,
+  "fight_morale": null,
+  "fight_ot": null,
   "combat_morale_peak": 0,
   "items": [
    {
@@ -849,7 +852,11 @@
     "continues": "",
     "reload": null,
     "unloaded": false,
-    "str_rating": null
+    "str_rating": null,
+    "weak_str": false,
+    "masterwork_crit": 0,
+    "parry_hardness": 0,
+    "twf_trained": false
    },
    {
     "_t": "Item",
@@ -950,7 +957,11 @@
     "continues": "",
     "reload": null,
     "unloaded": false,
-    "str_rating": null
+    "str_rating": null,
+    "weak_str": false,
+    "masterwork_crit": 0,
+    "parry_hardness": 0,
+    "twf_trained": false
    },
    {
     "_t": "Item",
@@ -1049,7 +1060,11 @@
     "continues": "",
     "reload": null,
     "unloaded": false,
-    "str_rating": null
+    "str_rating": null,
+    "weak_str": false,
+    "masterwork_crit": 0,
+    "parry_hardness": 0,
+    "twf_trained": false
    },
    {
     "_t": "Item",
@@ -1148,7 +1163,11 @@
     "continues": "",
     "reload": null,
     "unloaded": false,
-    "str_rating": null
+    "str_rating": null,
+    "weak_str": false,
+    "masterwork_crit": 0,
+    "parry_hardness": 0,
+    "twf_trained": false
    }
   ],
   "weapons": [
@@ -1607,7 +1626,8 @@
            ]
           ]
          ]
-        }
+        },
+        "on": false
        }
       ],
       "after": []
@@ -1803,7 +1823,20 @@
     "stance_only": false,
     "module": "",
     "unarmed": false,
-    "arms": []
+    "arms": [
+     [
+      "me_knuckles",
+      3
+     ],
+     [
+      "rn_unarmed",
+      3
+     ],
+     [
+      "rn_knuckles",
+      3
+     ]
+    ]
    },
    {
     "_t": "WeaponEntry",
@@ -2747,7 +2780,7 @@
       "_t": "Trigger",
       "tid": "swing",
       "event": "manual",
-      "text": "Heavy swing: 2 temporary HP until the start of the next turn",
+      "text": "\u0422\u044f\u0436\u0451\u043b\u044b\u0439 \u0437\u0430\u043c\u0430\u0445: 2 \u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0445 \u0425\u041f \u0434\u043e \u043d\u0430\u0447\u0430\u043b\u0430 \u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u0433\u043e \u0445\u043e\u0434\u0430",
       "action": "add_status",
       "target": "heavy_swing",
       "amount": 0,
@@ -3455,6 +3488,8 @@
       "notes": "\u0427\u0438\u0441\u043b\u0430 \u0444\u0430\u043c\u0438\u043b\u044c\u044f\u0440\u0430 \u0432 \u0442\u0435\u043a\u0441\u0442\u0435 \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u0438 \u043d\u0435 \u043d\u0430\u0437\u0432\u0430\u043d\u044b: \u0441\u043f\u0440\u043e\u0441\u0438\u0442\u0435 \u0432\u0435\u0434\u0443\u0449\u0435\u0433\u043e \u0438 \u0432\u043f\u0438\u0448\u0438\u0442\u0435 \u0438\u0445 \u043a\u043d\u043e\u043f\u043a\u043e\u0439 \u00ab\u041f\u0440\u0430\u0432\u0438\u0442\u044c\u00bb. \u0424\u0430\u043c\u0438\u043b\u044c\u044f\u0440 \u043f\u0435\u0440\u0435\u0441\u043e\u0437\u0434\u0430\u0451\u0442\u0441\u044f \u0447\u0435\u0440\u0435\u0437 8 \u0447\u0430\u0441\u043e\u0432 \u043f\u043e\u0441\u043b\u0435 \u0441\u043c\u0435\u0440\u0442\u0438.",
       "actions": null,
       "actions_used": 0,
+      "reactions": null,
+      "reactions_used": 0,
       "attacks_made": 0,
       "throws_made": 0,
       "stats": {
@@ -5583,7 +5618,7 @@
           ],
           [
            "entry",
-           9
+           10
           ]
          ]
         },

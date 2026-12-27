@@ -103,7 +103,7 @@ def line(tr, block):
     """The line under the name: "HP 13 / 21 - AC 16 - actions: 3"."""
     h = block["head"]
     out = [hp_words(tr, h)] + ac_words(tr, block)[:1]
-    if h["actions_max"]:
+    if h["actions_max"] and h["acts"]:
         out.append(tr("creature.actions", n=h["actions"]))
     if h["count"] > 1:
         out.append(tr("creature.pieces", n=h["count"]))

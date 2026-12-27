@@ -5,6 +5,8 @@ from wp.commands import morale_cmds, status_cmds
 from wp.commands.action_cmds import actions_current, actions_max, pay_press
 from wp.commands.base import REGISTRY, CommandError, command, commit
 from wp.core import effects as ef
+from wp.model import derived_view as dv
+from wp.model import items as itm
 from wp.model import weapon_props as wpr
 
 SOURCE = "after:"
@@ -52,10 +54,28 @@ def _find(ch, where, aid):
                  for a in line.after if a.aid == aid), None)
 
 
+def _aimed(status, iid):
+    """The entry of the status; the weapon "@weapon" of an effect = the weapon of the attack (package 93)."""
+    out = dict(status)
+    if out.get("effects"):
+        out["effects"] = [dict(e, weapon=iid) if e.get("weapon") == "@weapon" else dict(e) for e in out["effects"]]
+    return out
+
+
+def _worn(ch, iid, n):
+    """The weapon n HP poorer; None = at 0 HP."""
+    it = next((x for x in ch.items if x.iid == iid), None)
+    if it is None or it.destroyed or not itm.tracked(it):
+        return ch
+    p = dv.picks(ch, it)
+    new = itm.with_hp(it, 0) if n is None else itm.damaged(it, n, p)
+    return replace(ch, items=tuple(new if x.iid == iid else x for x in ch.items))
+
+
 @command
-def after_attack(ch, where="", aid="", lid=0):
+def after_attack(ch, where="", aid="", lid=0, iid=""):
     """What happened by the last attack, said by the player: gives what the button says. lid = the line of the combat log of
-    that attack (one press of a button an attack)."""
+    that attack (one press of a button an attack); iid = the weapon of that attack (package 93: what it loses)."""
     a = _find(ch, where, aid)
     if a is None:
         raise CommandError("no button %r" % (aid,), "not_found", values=("after", aid))
@@ -77,15 +97,21 @@ def after_attack(ch, where="", aid="", lid=0):
         r = REGISTRY["gain_pool"](new, pid=pid, amount=amount or "1")
         new = r.state
         info["pool"], info["gained"] = next(p.name for p in new.pools if p.pid == pid), r.info["gained"]
-    entry = dict(a.status)
+    entry, stack = _aimed(a.status, iid), False
     if entry.get("name"):
-        st = status_cmds._built(entry, None, False, SOURCE + where + "." + aid)
+        stack = entry.pop("add_stack", False)                  # package 93: pressed again = one stack more, like a technique
+        st = status_cmds._built(entry, None, False, status_cmds.CATALOG + entry["id"] if entry.get("id") else SOURCE + where + "." + aid)
         have = status_cmds._same(new, st)
         ticks = st.full_ticks if st.duration == ef.TICKS else None
         info["gave_status"] = st.name
         if have is None or not have.active:
             new = status_cmds._put_on(new, st, ticks)[0]
         else:
-            again = replace(st, sid=have.sid, active=True, remaining=ticks or 0, temp_hp_left=have.temp_hp_left)
+            again = replace(st, sid=have.sid, active=True, remaining=ticks or 0, temp_hp_left=have.temp_hp_left,
+                            stacks=max(1, have.stacks) + 1 if stack else have.stacks)
             new = replace(new, statuses=tuple(again if s.sid == have.sid else s for s in new.statuses))
+        if a.breaks_at and next(max(1, s.stacks) for s in new.statuses if s.name == st.name and s.active) >= a.breaks_at:
+            new, info["broke"] = _worn(new, iid, None), True
+    if a.wear:
+        new, info["wear"] = _worn(new, iid, a.wear), a.wear
     return commit(new, "after_attack", "after the attack: %s" % a.name, dict(info, name=a.name))

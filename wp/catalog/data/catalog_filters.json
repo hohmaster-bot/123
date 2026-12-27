@@ -5,9 +5,9 @@
  "default": [{"field": "module", "type": "choice", "values": "modules"}],
  "packs": [{"field": "module", "type": "choice", "values": "modules"}],
  "kinds": {
-  "items": [{"field": "organisation", "type": "choice"}, {"field": "module", "type": "choice", "values": "modules"}],
-  "weapons": [{"field": "organisation", "type": "choice"}, {"field": "module", "type": "choice", "values": "modules"}],
-  "armor_shields": [{"field": "organisation", "type": "choice"}, {"field": "module", "type": "choice", "values": "modules"}],
+  "items": [{"field": "shop", "type": "choice"}, {"field": "organisation", "type": "choice"}, {"field": "module", "type": "choice", "values": "modules"}],
+  "weapons": [{"field": "shop", "type": "choice"}, {"field": "organisation", "type": "choice"}, {"field": "module", "type": "choice", "values": "modules"}],
+  "armor_shields": [{"field": "shop", "type": "choice"}, {"field": "organisation", "type": "choice"}, {"field": "module", "type": "choice", "values": "modules"}],
   "race_abilities": [{"field": "race", "type": "choice"}, {"field": "module", "type": "choice", "values": "modules"}],
   "class_abilities": [{"field": "class", "type": "choice"}, {"field": "level", "type": "range", "fields": ["level", "min_level"]}],
   "spells": [{"field": "circle", "type": "choice"}, {"field": "classes", "type": "choice"}, {"field": "module", "type": "choice", "values": "modules"}],

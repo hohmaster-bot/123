@@ -320,7 +320,7 @@
   ["^(level_up|set_hp_roll|add_experience|set_character_name)$", "rare", "header", ""],
   ["^(set_class|set_own_class|set_class_magic|add_own_ability|set_ability_choice|set_race_name|set_held_by|set_held_kept)$", "setup", "tabs", "Класс, раса, черты"],
   ["^(change_item_charges|set_item_charges)$", "combat", "tabs", "Заряды расходника (пакет 69)"],
-  ["^(set_delete_when_empty|set_money|set_food|copy_unarmed)$", "rare", "tabs", "Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69)"],
+  ["^(set_delete_when_empty|set_money|set_food|copy_unarmed|start_card)$", "rare", "tabs", "Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69)"],
   ["^(.*_item|equip_to_slot|unequip_slot|swap_slots|set_item_.*|set_requirements_met|set_ignore_bag_weight)$", "rare", "tabs", "Инвентарь и кукла"],
   ["^journal_note$", "rare", "tabs", "Журнал"],
   ["^(buy_|learn_spell|promote_skill|sprout_seed|make_language_native|attention_to_|attention_quests|share_attention_course|convert_attention|exchange_comfort|remove_ot_|raise_heal_rating|change_lens)", "rare", "more", "Тренировка и внимание"],

@@ -128,17 +128,32 @@ def down(ch, cr):
 
 
 def actions_max(ch, cr):
-    """Its own actions a round (package 89A A4); 0 = the owner spends his own."""
+    """Its own actions a round (package 89A A4): of a player (package 93, Q611), or its own number; 0 = the owner spends his own."""
     cr = cl.live(ch, cr)
-    base = int(rd.const("actions.base", ch)) if cr.tier == stt.COMPANION else 0
-    if cr.actions is not None:
-        base = max(0, int(cr.actions))
+    base = int(rd.const("actions.base", ch)) if cr.actions is None else max(0, int(cr.actions))
     return base + sum(int(e.resolve()) for s in cr.statuses if ef.is_effective(s) for e in s.effects
                       if e.target == "actions_max") if base else 0
 
 
 def actions_left(ch, cr):
     return max(0, actions_max(ch, cr) - cr.actions_used)
+
+
+def reactions_max(ch, cr):
+    """Its own reactions a round (package 93): 1 like a player, or its own number."""
+    cr = cl.live(ch, cr)
+    base = int(rd.default("new.reactions")) if cr.reactions is None else max(0, int(cr.reactions))
+    return max(0, base + sum(int(e.resolve()) for s in cr.statuses if ef.is_effective(s) for e in s.effects if e.target == "reactions"))
+
+
+def reactions_left(ch, cr):
+    return max(0, reactions_max(ch, cr) - cr.reactions_used)
+
+
+def acts(ch, cr):
+    """Are its actions and reactions shown: always, but of a reference card only when it says a number or has an attack that costs."""
+    live = cl.live(ch, cr)
+    return live.card != stt.REFERENCE or bool(live.actions or live.reactions) or any(a.actions and a.bonus for a in live.attacks if live.actions is None)
 
 
 def penalty(ch, cr, group=None):
@@ -194,6 +209,7 @@ def block(ch, cr):
             "down": down(ch, cr), "active": cr.active, "rounds": cr.rounds, "rounds_left": cr.rounds_left,
             "tier": cr.tier, "origin_kind": cr.origin_kind, "origin": cr.origin, "template": cr.template,
             "module": cr.module, "actions": actions_left(ch, cr), "actions_max": actions_max(ch, cr),
+            "reactions": reactions_left(ch, cr), "reactions_max": reactions_max(ch, cr), "acts": acts(ch, cr),
             "attacks_made": cr.attacks_made, "penalty": penalty(ch, cr), "card": cr.card, "keeps": bool(cr.keeps), "count": cr.count, "most": value(ctx, cr.most),
             "balance": cr.balance_current, "balance_max": balance_max(ch, cr), "link": cr.link, "cr": cr.cr,
             "bond": getattr(cb.carrier(ch, cr), "title", ""),
@@ -295,6 +311,7 @@ def from_entry(entry, cid=""):
         bab=str(e.get("bab", "")), inventory=tuple(_item(i, d) for i, d in enumerate(e.get("inventory", ()))),
         gear=bool(e.get("gear", False)), proficiency=str(e.get("proficiency", "")), notes=str(e.get("notes", "")),
         actions=None if e.get("actions") in (None, "") else int(e["actions"]), balance=str(e.get("balance", "")),
+        reactions=None if e.get("reactions") in (None, "") else int(e["reactions"]),
         stats={str(k): str(v) for k, v in dict(e.get("stats", {})).items() if str(v).strip()},
         card=str(e.get("card", "")), link=str(e.get("link", "")),
         pay={str(k): str(v) for k, v in dict(e.get("pay", {})).items()},
@@ -326,6 +343,8 @@ def entry_of(cr, name=""):
     out.update({k: getattr(cr, k) for k, d in OWNED.items() if getattr(cr, k) != d})
     if cr.actions is not None:
         out["actions"] = cr.actions
+    if cr.reactions is not None:
+        out["reactions"] = cr.reactions
     if cr.tier == stt.COMPANION:
         out.update(bab=cr.bab, gear=cr.gear, proficiency=cr.proficiency,
                    inventory=[{"id": it.iid, "name": it.name, "armor": it.armor, "equipped": it.equipped}

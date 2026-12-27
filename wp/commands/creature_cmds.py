@@ -4,7 +4,8 @@ The statuses, the damage and the round of a creature run through the same comman
 given to them as a stand-in character (wp/model/creature_live.py) and what they made of it is written back.
 - creature_attack(cid, attack): one press of an attack line: its own actions (0 of its own = the owner's), its own row of
   attacks, its statuses for N attacks. creature_throw(cid, what, name): any other throw, a line of the combat log.
-- set_creature_actions(cid, left), set_creature_row(cid, count): by hand.
+- creature_attack(free=True): an attack out of turn (package 93): its reaction, no penalty, no place in the row.
+- set_creature_actions(cid, left), set_creature_reactions(cid, left), set_creature_row(cid, count): by hand.
 - creature_add_status / creature_start_status / creature_end_status / creature_drop_status / creature_status_rounds.
 - creature_count(cid, delta), creature_dismiss(cid): the pieces of a reference card and the card itself put away (nothing
   is lost with it: the ability makes it again); any other card is removed in the editor mode only.
@@ -14,6 +15,7 @@ round_over, combat_over, rested: called by the zero initiative, the end of the c
 from dataclasses import replace
 
 from wp.commands import action_cmds
+from wp.commands import press_cmds as prc
 from wp.commands.base import CommandError, command, commit, dispatch
 from wp.commands.summon_cmds import GIVEN, _amount, _find, _put, given_back, own_again
 from wp.core import effects as ef
@@ -53,17 +55,28 @@ def _pay(ch, cr, n, info):
     return ch, replace(cr, actions_used=cr.actions_used + min(n, have)), info
 
 
+def _react(ch, cr, n, info):
+    """The reactions of the creature in combat (short = said, not refused)."""
+    if not ch.in_combat or n <= 0:
+        return cr, info
+    have = sm.reactions_left(ch, cr)
+    if have < n:
+        info = dict(info, warnings=tuple(info.get("warnings", ())) + ((prc.REACTIONS_SHORT, n, have),))
+    cr = replace(cr, reactions_used=cr.reactions_used + min(n, have))
+    return cr, dict(info, reactions=sm.reactions_left(ch, cr))
+
+
 @command
-def creature_attack(ch, cid="", attack=0):
+def creature_attack(ch, cid="", attack=0, free=False):
     cr = _find(ch, cid)
     rows = sm.numbers(ch, cr)["attacks"]
     if not 0 <= int(attack) < len(rows):
         raise CommandError("no attack %r" % (attack,), "not_found", values=("attack", attack))
     row = rows[int(attack)]
-    info = {"name": row["name"], "penalty": sm.penalty(ch, cr)}
-    ch, cr, info = _pay(ch, cr, row["actions"], info)
+    info = {"name": row["name"], "penalty": 0 if free else sm.penalty(ch, cr)}
+    ch, cr, info = (ch, *_react(ch, cr, 1, info)) if free else _pay(ch, cr, row["actions"], info)
     left = cr.count - 1 if row.get("spends") else cr.count
-    if ch.in_combat and row["bonus"] is not None:
+    if ch.in_combat and row["bonus"] is not None and not free:
         st = stand_of(ch, cr)
         step = 0 if counted.holds_series(st, None) else 1
         cr = replace(cl.back(cr, counted.after_attack(st, None)), attacks_made=cr.attacks_made + step)
@@ -80,7 +93,6 @@ def creature_attack(ch, cid="", attack=0):
 def creature_press(ch, cid="", fid="", aid="", asked=None):
     """A button of the shared mode used by the creature (package 89B: the upgrades of the exoskeleton on Alpha): the price is
     the owner's, the actions, the status and the throw are the creature's."""
-    from wp.commands import press_cmds as prc
     from wp.model import actives as ac
     from wp.model import throws as th
     cr = _find(ch, cid)
@@ -92,6 +104,7 @@ def creature_press(ch, cid="", fid="", aid="", asked=None):
     if a.ask_pool:
         ch = prc.asked_pool(ch, a, int(asked or 0), info)
     ch, cr, info = _pay(ch, cr, prc.actions_of(ch, a, asked), info)
+    cr, info = _react(ch, cr, a.reactions, info)
     st = next((s for s in ch.statuses if s.sid == a.add_status), None)
     if st is not None:
         cr = replace(cr, statuses=tuple(s for s in cr.statuses if s.sid != st.sid))
@@ -138,6 +151,15 @@ def set_creature_actions(ch, cid="", left=0):
     if not 0 <= n <= top:
         raise CommandError("actions 0..%d" % top, "out_of_range", values=(n, 0, top))
     return commit(_put(ch, replace(cr, actions_used=top - n)), "set_creature_actions", "%s %d" % (cid, n))
+
+
+@command
+def set_creature_reactions(ch, cid="", left=0):
+    cr = _find(ch, cid)
+    top, n = sm.reactions_max(ch, cr), int(left)
+    if not 0 <= n <= top:
+        raise CommandError("reactions 0..%d" % top, "out_of_range", values=(n, 0, top))
+    return commit(_put(ch, replace(cr, reactions_used=top - n)), "set_creature_reactions", "%s %d" % (cid, n))
 
 
 @command
@@ -281,7 +303,7 @@ def creature_take(ch, cid="", iid=""):
 
 # ------------------------------------------------------------------ the round, the end of the combat, the rest
 def _fresh(cr):
-    return replace(cr, actions_used=0, attacks_made=0, throws_made=0)
+    return replace(cr, actions_used=0, reactions_used=0, attacks_made=0, throws_made=0)
 
 
 def _upkeep(ch, cr):

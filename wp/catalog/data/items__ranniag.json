@@ -1012,6 +1012,8 @@
     }
    ],
    "text": "Делает всплеск, который лечит 2d6 всем существам в радиусе 30 футов. Редкость: 70% — ИЛВЛ 0, 30% — ИЛВЛ 2."
-  }
+  },
+  {"id": "rn_food_day", "name": "Пища на день", "name_en": "Food for a day", "module": "ranniag", "shop": "rn_common", "sample": false, "kind": "misc", "price_sp": 0.05, "food": 1, "consumable": true, "text": "Пища на день стоит порядка 0,05 мз;"},
+  {"id": "rn_ration", "name": "Паёк", "name_en": "Ration", "module": "ranniag", "shop": "rn_common", "sample": false, "kind": "misc", "price_sp": 0.25, "food": 1, "consumable": true, "text": "Паек стоит порядка 0,25 мз."}
  ]
 }

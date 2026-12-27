@@ -54,7 +54,7 @@ def _():
 def _():
     real = mv.store.load_shipped
     base = real("weapons")
-    one = base.entries[0]["id"]
+    one = "longsword" if any(e["id"] == "longsword" for e in base.entries) else base.entries[-1]["id"]      # nothing of Ranniag stands instead of it
     new = mv.store.freeze({"id": "gb_try", "name": "try", "module": "godbound", "instead_of": one})
     try:
         mv.hidden.cache_clear()

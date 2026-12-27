@@ -186,7 +186,7 @@ def after_press(win, run, moment, button):
     """A button under the last attack (package 87D N9): what it gives by a command, its own damage as a throw."""
     if button["formula"]:
         put(win, rt._roll(button["formula"], rt.clean(moment.name), button["name"]), button["name"])
-    r = (run or _run(win))("after_attack", where=button["where"], aid=button["aid"], lid=moment.lid or 0)
+    r = (run or _run(win))("after_attack", where=button["where"], aid=button["aid"], lid=moment.lid or 0, iid=button["iid"])
     if r is not None and r.ok and button["again"]:         # package 88: the same roll to hit, the row does not go on
         rows = [h.row for h in moment.hits]
         put(win, rt.attack(win.tr, rows, fmt(win.session), (rt.ATTACK,)), "%s: %s" % (moment.name, button["name"]))

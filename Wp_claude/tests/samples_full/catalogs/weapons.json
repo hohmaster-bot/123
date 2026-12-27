@@ -1,7 +1,7 @@
 {
  "kind": "weapons",
  "format": 1,
- "app": "2026.12.26.3",
+ "app": "2026.12.27.1",
  "title": "Mine",
  "counter": 7,
  "retired": [
@@ -26,6 +26,12 @@
    },
    "module": "word_module",
    "organisation": "word_organisation",
+   "shop": "word_shop",
+   "access_class": 3,
+   "weak_str": true,
+   "masterwork_crit": 3,
+   "parry_hardness": 3,
+   "twf_trained": true,
    "name_en": "word_name_en",
    "kind": "misc",
    "attack_kind": "thrown",

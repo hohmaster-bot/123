@@ -90,11 +90,11 @@ S.case("actions", "its own 3 actions and its own row of attacks, back at the zer
 
 
 def _owners():
-    ch = dispatch(fighting(HAWK), "creature_attack", cid="cr1", attack=0).state
+    ch = dispatch(fighting(dict(HAWK, actions=0)), "creature_attack", cid="cr1", attack=0).state
     return head(ch)["actions_max"], ch.actions_current, ch.iterative_count, head(ch)["attacks_made"]
 
 
-# a simple creature has 0 of its own: the press takes 1 of the owner's 3; the row of attacks stays its own
+# package 93: only a creature whose card says 0 has none of its own: the press takes 1 of the owner's 3; the row of attacks stays its own
 S.case("owner-actions", "0 actions of its own = the owner spends his", (0, 2, 0, 1))(_owners)
 
 

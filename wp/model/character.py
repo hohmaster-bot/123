@@ -1,9 +1,5 @@
-"""Character sheet as frozen data. Only BASE values are stored (D6, D18);
-everything derived (HP max, BP max, balance max, AC, load, pain total...) is
-computed on read in derived_view.py. Every entity has a stable id (D7).
-
-Changes go only through wp.commands (D5): they return a NEW Character.
-"""
+"""Character sheet as frozen data. Only BASE values are stored (D6, D18); everything derived (HP max, AC, load ...) is computed on
+read in derived_view.py. Every entity has a stable id (D7). Changes go only through wp.commands (D5): they return a NEW Character."""
 from dataclasses import dataclass, field, replace
 from typing import Any, Dict, Optional, Tuple
 
@@ -168,6 +164,10 @@ class Item:
     reload: Optional[int] = None       # package 87D: the actions of loading it; None = by its group, 0 = never empty
     unloaded: bool = False             # shot and not loaded again (combat state)
     str_rating: Optional[int] = None   # a bow made for this Str modifier: less = -2, damage + Str up to it; None = none
+    weak_str: bool = False             # package 93: a negative Str modifier counts to hit and damage (the bows of Ranniag)
+    masterwork_crit: int = 0           # package 93: the crit of a masterwork one starts here; 0 = as usual
+    parry_hardness: int = 0            # package 93: its hardness is so much higher against the damage of a parry
+    twf_trained: bool = False          # package 93: its two ends need no feat for two weapons
 
 
 @dataclass(frozen=True)
@@ -194,8 +194,7 @@ class AttackRecord:
 
 @dataclass(frozen=True)
 class RulesSettings:
-    """Rule switches as DATA (RULES/resources.md "Rule switches", package 14 G). Every NEW rule constant or
-    switch goes here instead of code (owner goal: full control over bonuses and rules through settings)."""
+    """Rule switches as DATA (RULES/resources.md "Rule switches", package 14 G)."""
     ignore_pain: bool = False          # pain gives no penalties (the pain count itself stays)
     ignore_negative_morale: bool = False   # a negative morale scale counts as 0
     speed_multiplier: Any = 1          # derived speed = floor(speed * multiplier)
@@ -395,6 +394,9 @@ class Character:
     traits: NegativeTraits = NegativeTraits()
     in_combat: bool = False
     morale_scale: int = 0
+    combat_ot_start: Optional[int] = None   # package 93: OT when this combat began; None = not known (a combat of an old file)
+    fight_morale: Optional[int] = None      # the morale the last combat ended with, until the next one begins
+    fight_ot: Optional[int] = None          # the OT that came in the last combat
     combat_morale_peak: int = 0        # package 38: the largest |morale| of this combat (comfort per fight); 0 at start
     # gear, mastery, skills, training
     items: Tuple[Item, ...] = ()

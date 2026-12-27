@@ -307,7 +307,7 @@ class AttackList(QWidget):
             out["reason"] = QLabel(cut(why.replace(NL, ", ")))
             out["reason"].setObjectName("muted")
         hit = self._numbers(tr, r, entry, why)
-        hc.attach(name, hit._replace(notes=nc.note(NL.join(x for x in (sr.save_text(tr, r), r["text"], r["text_hit"]) if x))),
+        hc.attach(name, hit._replace(notes=hit.notes + nc.note(NL.join(x for x in (sr.save_text(tr, r), r["text"], r["text_hit"]) if x))),
                   sides=hc.UNDER)
         hc.attach(nums, hit, sides=hc.UNDER)
         cost.setToolTip(sr.price_text(tr, r))

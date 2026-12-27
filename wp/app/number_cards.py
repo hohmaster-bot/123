@@ -11,7 +11,7 @@ from wp.app.attack_words import FIXED, line_label
 from wp.i18n import numbers as num
 from wp.rules_data import rules as rd
 
-SOURCE = "source."
+SOURCE, NEXT = "source.", "; "
 QUALIFICATION, FLAT = "qualification", ("flat", "bonuses")
 D20 = 20                               # the most a d20 shows
 NOTE_ROWS, NOTE_WIDE = 3, 42           # a text of a technique under the card: rows, letters of a row (UI)
@@ -49,7 +49,13 @@ def why_rows(why):
 
 def hit(tr, row, why=""):
     missing = "" if row.get("available", True) else tr("card.missing", items=", ".join(row.get("missing") or ()) or "?")
-    return sc.Card((tr("attack.what.hit"), sc.signed(row["to_hit"])), why_rows(missing) + why_rows(why) + _lines(tr, row["hit_lines"]))
+    return sc.Card((tr("attack.what.hit"), sc.signed(row["to_hit"])), why_rows(missing) + why_rows(why) + _lines(tr, row["hit_lines"]) + _far(tr, row),
+                   note(NEXT.join(row.get("notes_hit") or ())))
+
+
+def _far(tr, row):
+    """How far it reaches (package 93: a technique may make it farther)."""
+    return (sc.Row((tr("card.range"), tr("card.feet", n=row["range_ft"]))),) if row.get("range_ft") else ()
 
 
 def _switches(session, row, maneuver, extra=()):
@@ -86,7 +92,8 @@ def damage(tr, session, row, maneuver="", name="", extra=()):
              for dice, flat, dtype, note, source in row["parts"] if dice or flat]
     rows += [sc.Row((big(who), _amount(tr, dice, flat, dtype))) for dice, flat, dtype, who in adds if dice or flat]
     word = row.get("word") or tr("attack.what.damage")
-    return sc.Card((big(word), total.lstrip("+").replace("-", sc.MINUS)), tuple(rows) + _lines(tr, row["damage_lines"]))
+    return sc.Card((big(word), total.lstrip("+").replace("-", sc.MINUS)), tuple(rows) + _lines(tr, row["damage_lines"]),
+                   note(NEXT.join(row.get("notes") or ())))
 
 
 def crit_text(row):
@@ -119,6 +126,16 @@ def whole(tr, session, row, maneuver="", hits=True, hurts=True, why=(), extra=()
         return sc.Card(rows=tuple(why))
     first = parts[0]._replace(rows=tuple(why) + parts[0].rows)
     return first._replace(more=tuple(parts[1:]))
+
+
+def of_spell(tr, session, spid, moment):
+    """The hit when the throw of the spell has one, the damage or the healing; None = it throws nothing."""
+    if moment is None:
+        return None
+    row = moment.hits[0].row
+    with rd.using(moment.then):
+        return whole(tr, session, row, hits=bool(row["hit"]), hurts=st.hurts(row), name=next(
+            (x.name for x in moment.then.spells if x.spid == spid), row["name"]))
 
 
 def note(text, most=NOTE_ROWS * NOTE_WIDE):

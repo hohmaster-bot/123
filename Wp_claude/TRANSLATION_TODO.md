@@ -8,7 +8,7 @@
 
 ## Нет в en.json (0)
 
-## Лишние ключи (нигде не нужны) (5075)
+## Лишние ключи (нигде не нужны) (5113)
 - `ability_hit.balance`
 - `ability_hit.done.damage`
 - `ability_hit.done.drain`
@@ -162,6 +162,7 @@
 - `attack.line.special_extra`
 - `attack.line.stat_part`
 - `attack.line.twf`
+- `attack.line.weak_str`
 - `attack.maneuver`
 - `attack.maneuver_cmb`
 - `attack.maneuver_none`
@@ -227,9 +228,12 @@
 - `btype.trait`
 - `card.confirm`
 - `card.crit`
+- `card.feet`
 - `card.lucky`
 - `card.missing`
 - `card.not_proficient`
+- `card.own`
+- `card.range`
 - `cast.cantrips`
 - `cast.circle`
 - `cast.cost`
@@ -509,6 +513,7 @@
 - `choice.restore.manual`
 - `choice.restore.short_rest`
 - `choice.save.none`
+- `choice.shop.rn_common`
 - `choice.size.huge`
 - `choice.size.large`
 - `choice.size.medium`
@@ -667,6 +672,8 @@
 - `combat.mission`
 - `combat.mission_hint`
 - `combat.out`
+- `combat.parried`
+- `combat.parried_tip`
 - `combat.pay_soon`
 - `combat.quick`
 - `combat.rare_hint`
@@ -886,6 +893,7 @@
 - `creation.empty_tip`
 - `creation.failed`
 - `creation.food`
+- `creation.food_bought`
 - `creation.free`
 - `creation.free_from_class`
 - `creation.free_from_race`
@@ -1046,6 +1054,8 @@
 - `creation.scores`
 - `creation.seed`
 - `creation.seed_sprouted`
+- `creation.seller`
+- `creation.seller_all`
 - `creation.shield_grade`
 - `creation.shield_grade.heavy`
 - `creation.shield_grade.light`
@@ -1138,6 +1148,7 @@
 - `creature.ac_tip`
 - `creature.actions`
 - `creature.actions_of`
+- `creature.actions_tip`
 - `creature.actions_word`
 - `creature.add.abilities`
 - `creature.add.attacks`
@@ -1161,6 +1172,7 @@
 - `creature.cell.attack`
 - `creature.cell.call`
 - `creature.cell.damage`
+- `creature.cell.free`
 - `creature.cell.hurt`
 - `creature.cell.open`
 - `creature.cell_tip`
@@ -1222,6 +1234,7 @@
 - `creature.f.origin_kind`
 - `creature.f.picture`
 - `creature.f.proficiency`
+- `creature.f.reactions`
 - `creature.f.rounds`
 - `creature.f.saves`
 - `creature.f.skills`
@@ -1283,6 +1296,9 @@
 - `creature.picture_tip`
 - `creature.pieces`
 - `creature.presses`
+- `creature.react_tip`
+- `creature.reactions_tip`
+- `creature.reactions_word`
 - `creature.ref_hp_tip`
 - `creature.ref_name`
 - `creature.remove`
@@ -2026,6 +2042,8 @@
 - `gear.durability.hit`
 - `gear.durability.hit_hint`
 - `gear.durability.now`
+- `gear.durability.parry`
+- `gear.durability.parry_tip`
 - `gear.durability.title`
 - `gear.empty_slot`
 - `gear.food`
@@ -2064,6 +2082,7 @@
 - `gear.menu.take_off`
 - `gear.money`
 - `gear.money_bad`
+- `gear.money_have`
 - `gear.money_hint`
 - `gear.money_price`
 - `gear.new_base_title`
@@ -2417,6 +2436,7 @@
 - `journal.cmd.set_condition_tag`
 - `journal.cmd.set_creature_actions`
 - `journal.cmd.set_creature_hp`
+- `journal.cmd.set_creature_reactions`
 - `journal.cmd.set_creature_row`
 - `journal.cmd.set_delete_when_empty`
 - `journal.cmd.set_drive_level`
@@ -2483,6 +2503,7 @@
 - `journal.cmd.spend_reaction`
 - `journal.cmd.spend_reroll`
 - `journal.cmd.sprout_seed`
+- `journal.cmd.start_card`
 - `journal.cmd.start_combat`
 - `journal.cmd.summon_from_template`
 - `journal.cmd.summon_of_ability`
@@ -3601,6 +3622,7 @@
 - `resources.edit_plain_tip`
 - `resources.edit_temp`
 - `resources.edit_value`
+- `resources.hint.damage_to_balance`
 - `resources.overload`
 - `rest_dialog.divine`
 - `rest_dialog.free`
@@ -3772,6 +3794,11 @@
 - `shell.unsaved_cancel`
 - `shell.unsaved_discard`
 - `shell.unsaved_save`
+- `shop.buy`
+- `shop.buy_open`
+- `shop.buy_open_tip`
+- `shop.buy_tip`
+- `shop.rules`
 - `situational.line`
 - `slot.left_hand`
 - `slot.right_hand`
@@ -4552,6 +4579,7 @@
 - `tabs_page.catalogs.all_types`
 - `tabs_page.catalogs.all_values`
 - `tabs_page.catalogs.buy`
+- `tabs_page.catalogs.buy_open`
 - `tabs_page.catalogs.class_card`
 - `tabs_page.catalogs.code_copied`
 - `tabs_page.catalogs.code_imported`
@@ -5047,19 +5075,29 @@
 - `weapon.bow`
 - `weapon.bow_lack`
 - `weapon.empty`
+- `weapon.masterwork_crit`
+- `weapon.masterwork_crit_not`
+- `weapon.parry_hardness`
+- `weapon.prop.attack_kind`
 - `weapon.prop.damage_medium`
 - `weapon.prop.damage_mult`
+- `weapon.prop.dmg_type`
 - `weapon.prop.double.no`
 - `weapon.prop.double.yes`
 - `weapon.prop.durability`
 - `weapon.prop.finesse.no`
 - `weapon.prop.finesse.yes`
 - `weapon.prop.hands`
+- `weapon.prop.if_shield`
 - `weapon.prop.line`
 - `weapon.prop.range_ft`
+- `weapon.prop.range_least`
 - `weapon.prop.reload`
 - `weapon.prop.reload_both.no`
 - `weapon.prop.reload_both.yes`
+- `weapon.prop.unskilled`
+- `weapon.twf_trained`
+- `weapon.weak_str`
 - `weight.armor.heavy`
 - `weight.armor.light`
 - `weight.armor.medium`

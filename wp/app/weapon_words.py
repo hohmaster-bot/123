@@ -12,12 +12,23 @@ def _value(tr, key, v):
 
 
 def _line(tr, name, group, props):
-    said = [_value(tr, k, v) for k, v in props.items() if k not in (wpr.IF_SHIELD, "damage_small")]
+    said = [_value(tr, k, v) for k, v in props.items() if k not in (wpr.IF_SHIELD, wpr.SAID, wpr.SAID_HIT, "damage_small")]
+    said += [str(props[k]) for k in (wpr.SAID_HIT, wpr.SAID) if props.get(k)]
+    if props.get(wpr.IF_SHIELD):
+        said.append(tr("weapon.prop.if_shield"))
     return tr("weapon.prop.line", what=", ".join(said), name=name, group=group)
 
 
 def lines(tr, ch, it):
     out = [_line(tr, *x) for x in wpr.shown(ch, it)]
+    if it.weak_str:
+        out.append(tr("weapon.weak_str"))
+    if it.masterwork_crit:
+        out.append(tr("weapon.masterwork_crit" if it.masterwork else "weapon.masterwork_crit_not", n=it.masterwork_crit))
+    if it.parry_hardness:
+        out.append(tr("weapon.parry_hardness", n=it.parry_hardness))
+    if it.twf_trained:
+        out.append(tr("weapon.twf_trained"))
     if it.str_rating is not None:
         out.append(tr("weapon.bow", n="%+d" % it.str_rating) + (tr("weapon.bow_lack") if wpr.bow_lack(ch, it) else ""))
     if wpr.empty(ch, it):

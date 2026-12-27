@@ -42,12 +42,12 @@ def attack_words(row):
     return row["name"] or row["text"]
 
 
-def attack_row(tr, block, index, maxed=False):
-    """An attack of the creature as a throw row."""
+def attack_row(tr, block, index, maxed=False, free=False):
+    """An attack of the creature as a throw row; free = out of turn: no penalty of the earlier ones."""
     a = block["attack"]["attacks"][index]
     dice, flat, words = parts(a["damage"])
     extra = tuple((d, 0, "", "", "") for d in dice[1:])
-    pen = block["head"]["penalty"] if a["bonus"] is not None else 0
+    pen = block["head"]["penalty"] if a["bonus"] is not None and not free else 0
     lines = [("flat", a["base"] or 0, ()), ("iterative", pen, ())]
     said = tuple(x for x in (tr("creature.touch") if a["touch"] else "",
                              tr_rows.save_words(tr, a["save"], a["dc"]) if a["save"] else "", a["note"], words) if x)
@@ -76,12 +76,12 @@ def _say(row):
     return "".join(" (%s)" % rt.clean(x) for x in row["said"])
 
 
-def strike(tr, block, index, fmt=rt.ROLLS, pieces=1):
+def strike(tr, block, index, fmt=rt.ROLLS, pieces=1, free=False):
     """The attack; pieces = an attack of all pieces of a reference card: a roll each."""
-    row = attack_row(tr, block, index)
+    row = attack_row(tr, block, index, free=free)
     text = rt.NL.join([rt.attack(tr, [row], fmt, (rt.ATTACK,)) + _say(row)] * max(1, int(pieces)))
     return Throw(text, "%s %s%+d" % (row["name"], rt.die(), row["to_hit"]) + (" x%d" % pieces if pieces > 1 else ""),
-                 "creature_attack", {"cid": block["head"]["id"], "attack": index})
+                 "creature_attack", dict({"cid": block["head"]["id"], "attack": index}, **({"free": True} if free else {})))
 
 
 def hurt(tr, block, index, fmt=rt.ROLLS, mods=rt.PLAIN, pieces=1):

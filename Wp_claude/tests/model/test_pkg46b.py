@@ -78,7 +78,7 @@ def _decl():
 S.case("tab-filters", "the filters of each tab from the data file",
        {"race_abilities": [("race", "choice"), ("module", "choice")],
         "class_abilities": [("class", "choice"), ("level", "range")], "classes": [("module", "choice")],
-        "feats": [("module", "choice")], "weapons": [("organisation", "choice"), ("module", "choice")],
+        "feats": [("module", "choice")], "weapons": [("shop", "choice"), ("organisation", "choice"), ("module", "choice")],
         "weapon_groups": [("module", "choice")],
         "spells": [("circle", "choice"), ("classes", "choice"), ("module", "choice")]})(_decl)
 
@@ -103,8 +103,8 @@ def _modules():
 
 # owner P4: the module list Classic, Godbound, Ranniag (data); the race entries filled from their files (27, 109);
 # All + Ranniag 119; the 6 classes have no module: All modules 6, Godbound 0 (an entry without a module is not found)
-S.case("modules", "module list; race abilities Godbound 27, Ranniag 109; All + Ranniag 227 (package 85: + 103); no class carries a module (package 93)",
-       (("classic", "psionics", "godbound", "ranniag"), 27, 109, 227, 9, 0, 0))(_modules)
+S.case("modules", "module list; race abilities Godbound 27, Ranniag 109; All + Ranniag 289 (package 85: + 103; package 93: + 62); no class carries a module (package 93)",
+       (("classic", "psionics", "godbound", "ranniag"), 27, 109, 289, 9, 0, 0))(_modules)
 
 
 def _packs():
@@ -131,7 +131,7 @@ def _user():
 # 1 + the 2905 classic spells (package 53) = 2906; package 54: + the 9 classic metamagic feats: Classic feats 10,
 # all feats 6 + 9 = 15, All + Classic 2915
 S.case("user-classic", "a user feat of the module Classic: Classic 1 + 9 metamagic = 10; all feats 15 (package 83 A11: Gramotnost' is offered in Ranniag only); All tab + Classic 2915 (+ spells); package 56: + 9 classic statuses = 2924; package 57: + 5 OGL conditions + 2 hand-made spell statuses + 33 tool statuses = 2964; package 74: + 18 PF1e conditions = 2982; package 81: + Vulnerability = 2983 (the psionic powers are the module psionics)",
-       (True, 10, 16, 2983))(_user)
+       (True, 10, 18, 2983))(_user)
 
 
 def _form():

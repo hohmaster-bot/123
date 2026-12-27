@@ -90,6 +90,12 @@
  "kinds": {
   "weapons": [
    {"name": "organisation", "type": "str"},
+   {"name": "shop", "type": "str"},
+   {"name": "access_class", "type": "int_or_null"},
+   {"name": "weak_str", "type": "bool"},
+   {"name": "masterwork_crit", "type": "int"},
+   {"name": "parry_hardness", "type": "int"},
+   {"name": "twf_trained", "type": "bool"},
    {"name": "name_en", "type": "str"},
    {"name": "kind", "type": "str", "allowed": ["weapon", "ammo", "misc", ""]},
    {"name": "attack_kind", "type": "str", "allowed": ["melee", "ranged", "thrown"]},
@@ -123,6 +129,7 @@
   ],
   "armor_shields": [
    {"name": "organisation", "type": "str"},
+   {"name": "shop", "type": "str"},
    {"name": "set", "type": "str"},
    {"name": "set_title", "type": "str"},
    {"name": "kind", "type": "str", "required": true, "allowed": ["armor", "shield"]},
@@ -144,6 +151,8 @@
   ],
   "items": [
    {"name": "organisation", "type": "str"},
+   {"name": "shop", "type": "str"},
+   {"name": "food", "type": "int"},
    {"name": "kind", "type": "str", "allowed": ["", "misc", "ammo", "base", "shield"]},
    {"name": "hands", "type": "int", "allowed": [0, 1, 2]},
    {"name": "slot", "type": "str"},

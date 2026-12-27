@@ -1,7 +1,7 @@
 {
  "format": "wipefinder.character",
  "version": 1,
- "app": "2026.12.26.3",
+ "app": "2026.12.27.1",
  "character": {
   "_t": "Character",
   "level": 2,
@@ -1368,6 +1368,9 @@
   },
   "in_combat": true,
   "morale_scale": 1,
+  "combat_ot_start": 1,
+  "fight_morale": 1,
+  "fight_ot": 1,
   "combat_morale_peak": 1,
   "items": [
    {
@@ -1724,7 +1727,11 @@
     "continues": "continues_658",
     "reload": 1,
     "unloaded": true,
-    "str_rating": 1
+    "str_rating": 1,
+    "weak_str": true,
+    "masterwork_crit": 1,
+    "parry_hardness": 1,
+    "twf_trained": true
    }
   ],
   "weapons": [
@@ -1924,7 +1931,9 @@
          "pays": "pays_719",
          "again": true,
          "says": "says_720",
-         "pool": "pool_721"
+         "pool": "pool_721",
+         "wear": 1,
+         "breaks_at": 1
         }
        ]
       },
@@ -2115,7 +2124,8 @@
            "strike_799"
           ]
          ]
-        }
+        },
+        "on": true
        }
       ],
       "after": [
@@ -2137,7 +2147,9 @@
         "pays": "pays_805",
         "again": true,
         "says": "says_806",
-        "pool": "pool_807"
+        "pool": "pool_807",
+        "wear": 1,
+        "breaks_at": 1
        }
       ]
      }
@@ -2703,7 +2715,9 @@
        "pays": "pays_1019",
        "again": true,
        "says": "says_1020",
-       "pool": "pool_1021"
+       "pool": "pool_1021",
+       "wear": 1,
+       "breaks_at": 1
       }
      ]
     },
@@ -4296,7 +4310,11 @@
       "continues": "continues_1636",
       "reload": 1,
       "unloaded": true,
-      "str_rating": 1
+      "str_rating": 1,
+      "weak_str": true,
+      "masterwork_crit": 1,
+      "parry_hardness": 1,
+      "twf_trained": true
      }
     ],
     "gear": true,
@@ -4304,6 +4322,8 @@
     "notes": "notes_1638",
     "actions": 1,
     "actions_used": 1,
+    "reactions": 1,
+    "reactions_used": 1,
     "attacks_made": 1,
     "throws_made": 1,
     "stats": {

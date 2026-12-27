@@ -33,6 +33,9 @@ def by_hand(commands):
     s = Session(tempfile.mkdtemp(dir=TMP), os.path.join(TMP, "user"))
     s.new_player("x")
     for name, params in commands:
+        if name == "start_card":               # package 93 5.3: the fist of Ranniag in the place of the common one
+            old = next(i.iid for i in s.character.items if i.wkind == "unarmed_combat")
+            params = dict(params, iid=old)
         done = s.dispatch(name, **params)
         assert done.ok, (name, done.reason, done.params)
     return s
@@ -56,6 +59,9 @@ def set_scores(**values):
 
 # ------------------------------------------------------------------ three drafts
 
+RN_FIST = ("start_card", {k: v for k, v in take("weapons", "rn_unarmed").items() if k in ("entry", "levels")})
+
+
 def ragmal_wizard():
     d = cr.new_draft("ranniag", "Lin")
     scores(d, con=15, int=16)
@@ -70,7 +76,7 @@ def ragmal_wizard():
 
 
 def ragmal_wizard_hand():
-    cmds = [("catalog_add", take("mechanics", "ranniag")), ("set_character_name", {"name": "Lin"})]
+    cmds = [("catalog_add", take("mechanics", "ranniag")), RN_FIST, ("set_character_name", {"name": "Lin"})]
     cmds += set_scores(con=15, int=16)
     cmds += [("pack_add", take("packs", "ragmal")),
              ("set_class", {"class_id": "volshebnik", "catalog": {"volshebnik": take("classes", "volshebnik")["entry"]}}),
@@ -93,7 +99,7 @@ def mordon():
 
 
 def mordon_hand():
-    cmds = [("catalog_add", take("mechanics", "ranniag")), ("set_character_name", {"name": "Mor"})]
+    cmds = [("catalog_add", take("mechanics", "ranniag")), RN_FIST, ("set_character_name", {"name": "Mor"})]
     cmds += set_scores()
     cmds += [("pack_add", take("packs", "mordon")),
              ("set_class", {"class_id": "otstupnik", "catalog": {"otstupnik": take("classes", "otstupnik")["entry"]}}),

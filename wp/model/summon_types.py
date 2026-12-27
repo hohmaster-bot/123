@@ -101,8 +101,10 @@ class Creature:
     proficiency: str = ""              # text
     notes: str = ""
     # package 89A (RULES/summons.md "Playing a creature"): what was spent is stored, never what is left
-    actions: Optional[int] = None      # its own actions a round; None = by the tier, 0 = the owner spends his own
+    actions: Optional[int] = None      # its own actions a round; None = 3 like a player, 0 = the owner spends his own
     actions_used: int = 0
+    reactions: Optional[int] = None    # package 93: its own reactions a round; None = 1 like a player
+    reactions_used: int = 0
     attacks_made: int = 0              # its own row of attacks in this round
     throws_made: int = 0               # its other throws in this round (they stand in the combat log)
     stats: Dict[str, str] = field(default_factory=dict)      # optional scores ("str": "14"); formulas: own:str_mod

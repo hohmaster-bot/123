@@ -6,7 +6,6 @@ from PySide6.QtWidgets import QMenu, QPushButton
 from wp.app import number_cards as nc
 from wp.app import spell_throws as spt
 from wp.app import strikes as st
-from wp.rules_data import rules as rd
 from wp.ui import components as cp
 from wp.ui import hover_card as hc
 from wp.ui import roll_copy as rc
@@ -20,13 +19,7 @@ def throw(win, run, spid, case=0):
 
 def card(win, spid, case=0):
     """The small card of a throw of a spell: the hit when it has one, the damage or the healing."""
-    moment = st.spell_now(win.tr, win.session, spid, case)
-    if moment is None:
-        return None
-    row = moment.hits[0].row
-    with rd.using(moment.then):
-        return nc.whole(win.tr, win.session, row, hits=bool(row["hit"]), hurts=st.hurts(row), name=next(
-            (x.name for x in moment.then.spells if x.spid == spid), row["name"]))
+    return nc.of_spell(win.tr, win.session, spid, st.spell_now(win.tr, win.session, spid, case))
 
 
 def _button(win, run, spid, case, words, tip, lit=False):

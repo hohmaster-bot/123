@@ -22,7 +22,8 @@
 | D1 "no migrations, ever" | files of a released version open in every later one: only add, upgrades in one place (ARCH/compat.md) |
 | one level below the required mastery: -2 | not qualified = -4 and no free attacks; nothing in between (weapons.md) |
 | catalog: weapon groups are not taken (greyed), "no weapon group mechanics" | weapon groups can be added and trained (weapons.md "Training any group"); classes: classes.md |
-| a free hand gives +1 parry (owner_docs/combat_inventory.txt) | no bonus; parrying with a hand or anything = «Урон в баланс» (combat.md "Empty-hand parry") |
+| a free hand gives +1 parry (owner_docs/combat_inventory.txt) | no bonus; parrying with a hand = «Урон в баланс» (combat.md "Empty-hand parry") |
+| parrying with a weapon = «Урон в баланс» (package 78) | the damage goes into the weapon: -1 HP of it for every full hardness (package 93, combat.md "Empty-hand parry") |
 | quick rings are not built (a record of package 76) | a mistake of the record: the radial menu IS wanted, package 79 |
 | "The UI is not built yet" (AC ladder) | built |
 | weight in litres or "L" | балк, «б» (gear.md "Weight", package 72); the numbers are the same |
@@ -32,3 +33,5 @@
 | the classes Mekhanik, Skaut, Rejndzher belong to Godbound | every class is offered in all three rule sets (package 93; classes.md) |
 | the Rejndzher casts with mana in every rule set | by its level 4 ability: mana in Godbound, slots in Klassik and Ranniag (package 93; classes.md) |
 | the general melee / ranged numbers have no size | the size counts there too (package 93, Q663; combat.md) |
+
+| the light crossbow, the dagger, the club, the staff, the fist of the common list in Ranniag | in Ranniag the goods of the common shop stand in their place (package 93, weapons.md "The common shop of Ranniag") |

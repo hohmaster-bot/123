@@ -132,7 +132,7 @@ def weapon_rows(ch, cr, ctx, bab):
         more = max(n, itm.masterwork_attack(it))
         damage = "%s%s" % (_dice(ch, cr, it, ctx), "%+d" % (power + n) if power + n else "")
         out.append((stt.CreatureAttack(it.name, "", kind, "", damage, dtype=str(it.dmg_type or "").split(",")[0].strip(),
-                                       crit_range=int(it.crit_range), crit_mult=int(it.crit_mult)),
+                                       crit_range=int(itm.crit_from(it)), crit_mult=int(it.crit_mult)),
                     (bab or 0) + hit + more))
     return tuple(out)
 

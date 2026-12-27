@@ -433,7 +433,7 @@ def damage(tr, session, moment, extra=(), instead=False, only=None):
         if len(moment.hits) > 1 and only is None:
             row = dict(row, name="%s %d/%d" % (row["name"], n + 1, len(moment.hits)))
         with rd.using(moment.then):
-            texts = [str(s.strike.get("text") or "") for s in chosen] + list(row.get("said", ()))
+            texts = [str(s.strike.get("text") or "") for s in chosen] + list(row.get("said", ())) + list(row.get("notes", ()))
             out.append(rt.damage(tr, row, mods_of(tr, chosen), texts, fmt, instead))
     return rt.NL.join(out), tuple(sids)
 

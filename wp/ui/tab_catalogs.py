@@ -32,7 +32,7 @@ EDITING = ("edit_entry", "new_entry", "duplicate", "delete", "reset", "export_fi
 class CatalogsPage(CatalogList, Page):
     TAB = "catalogs"
     COLS = ("name",)                       # the real columns follow the tab (catalog_columns)
-    ACTIONS = ("buy", "add", "to_self", "effects", "copy_code", "paste_code", "new_file", "class_card") + EDITING   # Buy / Add (39), a new user file (40),
+    ACTIONS = ("buy", "buy_open", "add", "to_self", "effects", "copy_code", "paste_code", "new_file", "class_card") + EDITING   # Buy / Add (39), a new user file (40),
     # editing (41), the class card of the character's class (package 51, Q380: editor mode)
     # package 79b: "Create..." and "Create from this" work in play too
     EDITOR_ACTIONS = ("edit_entry", "delete", "reset", "export_file", "import_file", "class_card")   # the rest: editor mode
@@ -211,6 +211,9 @@ class CatalogsPage(CatalogList, Page):
                 continue
             self._fill_box(box, tr("tabs_page.catalogs.all_values", field=name),
                            [(self.value_text(tr, s, f, v), v) for v in values.get(f, ())])
+            if f == "shop":                    # package 93 5.6: only where there is a common shop
+                box.setVisible(bool(box.currentData()) or any(r.entry.get("shop") for r in ix["rows"]))
+                box.setToolTip(gear_data.shop_rules(tr))
         for f, (lo, hi) in self.range_boxes.items():
             name = tr("catalog.field." + f)
             nums = values.get(f, ())
@@ -274,6 +277,28 @@ class CatalogsPage(CatalogList, Page):
         if cost is not None and offer.get("buy") is None and self.session.character is not None:    # package 69
             self.buttons["buy"].setToolTip(self._tr("gear.money_price", price=cost,
                                                     have=self.session.character.coins))
+        self._two_prices(row, cost, offer.get("buy", True))
+
+    def _two_prices(self, row, cost, refusal):
+        """Package 93 5.6: a thing of a common shop has two prices, with the check and without it, as two buttons."""
+        dear = gear_data.unchecked_price(row.kind, row.entry) if row is not None else None
+        both, one = self.buttons["buy_open"], self.buttons["buy"]
+        both.setVisible(dear is not None)
+        one.setText(self._tr("tabs_page.catalogs.buy"))
+        if dear is None:
+            return
+        money = lambda n: gear_data.money_text(self._tr, self.session, n)
+        ch = self.session.character
+        have = self._tr("gear.money_have", have=money(ch.coins)) if ch is not None else ""
+        one.setText(self._tr("shop.buy", price=money(cost)))
+        both.setText(self._tr("shop.buy_open", price=money(dear)))
+        both.setEnabled(refusal is None)
+        if refusal is None:
+            rules = gear_data.shop_rules(self._tr)
+            one.setToolTip("\n".join((self._tr("shop.buy_tip"), rules, have)))
+            both.setToolTip("\n".join((self._tr("shop.buy_open_tip"), rules, have)))
+        else:
+            both.setToolTip(one.toolTip())
 
     def new_file(self):
         """Package 40 P5 (decision 6): a new user catalog file of the chosen type; its source label is asked."""
@@ -388,7 +413,8 @@ class CatalogsPage(CatalogList, Page):
         if key == "to_self":               # package 72: an enemy's spell on the character too
             from wp.ui.status_add import to_self
             return to_self(self.block.win, row.entry, self.run) if row.kind == SPELLS else None
-        if key in ("buy", "add"):
+        if key in ("buy", "buy_open", "add"):
+            open_, key = key == "buy_open", "buy" if key == "buy_open" else key
             p = ui_data.take_params(self.session, row.kind, row.id)
             if p is None:
                 return None
@@ -405,6 +431,8 @@ class CatalogsPage(CatalogList, Page):
             p = weapon_ask.strength(self.block.win, p)               # package 87D: a composite bow is made for a Str
             if p is None:
                 return None
+            if open_:                              # package 93 5.6
+                p = dict(p, unchecked=True)
             cmd = ui_data.take_command(row.kind, key)
             if ui_data.rules_change(self.session, cmd, p):     # package 47: switching the rule set warns first
                 win = self.block.win

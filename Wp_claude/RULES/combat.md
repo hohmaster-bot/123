@@ -178,7 +178,10 @@ with the price "0 actions, 1 reaction". A free attack takes nothing from a statu
   not applied (the player types the number). If the balance would go below 0, the overflow goes to OT and gives
   +1 pain (like an ordinary overflow). In combat the balance cap drops by 1 if the balance really lost points.
   Examples: balance 6, damage 4 -> 2, HP unchanged; balance 2, damage 5 -> 0, OT +3, pain +1, HP unchanged.
-- [OWNER, package 78] A free hand gives no parry bonus. Parrying with a hand or with anything else = «Урон в баланс».
+- [OWNER, package 78] A free hand gives no parry bonus. Parrying with a hand = «Урон в баланс».
+- [OWNER 2026-12-26 20:40, package 93; changes package 78 "or with anything else"] Parried with a WEAPON: the damage goes into the weapon:
+  -1 HP of the thing for every full hardness (hardness 11: damage 12 = -1, damage 22 = -2; the command hit_item). In a combat: «Прочее» ->
+  «Парировал оружием: ...», or the tab «Инвентарь», the button «ХП» of the weapon. With the bare hand: «Урон в баланс».
 
 ## Unarmed [OWNER]
 - Unarmed combat is always available: the attack list always has the unarmed attack next to the weapons in hand.

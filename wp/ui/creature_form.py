@@ -14,7 +14,7 @@ TEXT, LONG, CHECK, CHOICE, WHOLE = "text", "long", "check", "choice", "whole"
 SHORT, WIDE = 6, 16                    # letters seen in a field (UI)
 NOTE_LINES = 3
 KINDS = ("melee", "ranged")
-NUMBERS = ("hp_max", "actions", "rounds", "balance")
+NUMBERS = ("hp_max", "actions", "reactions", "rounds", "balance")
 DEFENCE = ("touch", "flat_footed", "cmd")
 # a list: its field, its columns (key, sort, wide)
 LISTS = (
@@ -216,6 +216,9 @@ class CreatureForm(SizedDialog, QDialog):
             v = self.old.get(n, "")
             return "" if v is None or (n == "rounds" and not v) else v
         self.plain.update(self._fields(form, title, names, "creature.f.", text))
+        for n in ("cr", "actions", "reactions"):
+            if n in names:
+                self.plain[n].setToolTip(self.win.tr("creature.%s_tip" % n))
 
     def _map(self, form, title, field, names, words):
         have = dict(self.old.get(field, {}))
@@ -229,12 +232,12 @@ class CreatureForm(SizedDialog, QDialog):
         out = {"name": self.name.text().strip(), "tier": cv.COMPANION if self.companion.isChecked() else "simple",
                "ac": self.ac.text().strip() or "10", "ac_cells": filled(self.cells), "saves": filled(self.saves),
                "loses_dex": self.loses.isChecked(), "stats": filled(self.scores), "notes": self.notes.toPlainText()}
-        self.plain["cr"].setToolTip(self.win.tr("creature.cr_tip"))
         for k, w in self.plain.items():
             out[k] = w.text().strip()
         out["hp_max"] = out["hp_max"] or "0"
         out["rounds"] = int(out["rounds"] or 0)
-        out["actions"] = int(out["actions"]) if out["actions"] else None
+        for k in ("actions", "reactions"):
+            out[k] = int(out[k]) if out[k] else None
         for field, rows in self.lists.items():
             got = rows.value()
             if field == "speeds":

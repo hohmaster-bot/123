@@ -203,3 +203,22 @@ gauntlets). The thing says which line gave it. The mastery percent of the hardne
 A composite bow is made for a Str modifier X, asked when it is taken: price 4 x (X + 1) or 6 x (X + 1) gold. The own Str modifier goes
 to damage, at most X; own Str below X: -2 to hit. Example: Str +3 with X = 2: +2; X = 5: +3 and -2 to hit.
 «Стрелковая позиция»: +2 / +2 while one has not moved in this and the last round.
+
+## The common shop of Ranniag [OWNER 2026-12-27, package 93; the document word for word: classes_src/weapons_ranniag_common.txt]
+Rule set Ranniag only. Twelve groups, difficulty 1, scale 3: Light blades, Thrown, Crossbows, Bows, Polearms, Spears, Contact (the common
+one), Axes, Heavy blades, Hammers and picks, Staves, Chains and flails (`weapon_groups__ranniag.json`, ids `rn_...`). Levels are read by the
+NAME: Novice 1, Pupil 2, Amateur 3, Experienced 4, Specialist 1 = 5, Specialist 2 = 6.
+- A thing of two groups needs its own level in each. Goods of other shops of the same kind are used with the new group through its list.
+- Crit of the table: "20+" = 20 x2, "19+" = 19-20 x2, "+4" = 20 x3, "+8" = 20 x4.
+- A thing used with the group Thrown is thrown.
+- Bows: a negative Str modifier counts to hit and to the damage (`weak_str`). The short bow at Novice: -2 instead of -4, range 20.
+- Crossbows: loading 2 (light), 3 (heavy). Measured actions: 1 (light, Pupil), 2 (heavy, Specialist 2). Distant shooting (Amateur): range 60 / 80.
+  Hold at gunpoint: 0 actions, 1 reaction, +2 to the next attack, adds up. Full draw (Experienced): the FIRST attack of the combat does
+  maximal damage; it is a switch, on by itself.
+- Harpoon (Experienced, 3 balance): attack and trip; the maneuver failed = -1 HP of the harpoon, a button.
+- Battle axe (Experienced, 4 balance): +2 damage; missed = 1 vulnerability, a button.
+- Longsword: hardness +3 against the damage of a parry. Pressing (Experienced): the row goes by -4.
+- Greatsword from Specialist 2: S and B. A masterwork spear, short spear, longspear: crit from 19.
+- Scythe: a failed check = -1 to its attacks till the end of the combat, adds up; at -4 it breaks (0 HP).
+- Staff: two ends, no penalty for the missing feat; with Hammers a one-handed club 1d4 / 1d6.
+- What the program cannot know (a check, a hit, a killed target) stands as words beside the throw.

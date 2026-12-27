@@ -2307,7 +2307,7 @@
   {
    "id": "lite:window/DollPage.ready_tiles.unarmed",
    "area": "lite:window",
-   "label": "Источник: не указанГде: Всегда наготове",
+   "label": "Источник: не указанГде: Всегда наготовеУрон: NdN",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -2319,7 +2319,7 @@
   {
    "id": "lite:window/DollPage.ready_tiles.unarmed_2",
    "area": "lite:window",
-   "label": "Источник: свой предметГде: Всегда наготове",
+   "label": "Источник: свой предметГде: Всегда наготовеУрон: NdN",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -2571,7 +2571,7 @@
   {
    "id": "lite:window/DollPage.tiles.right_hand",
    "area": "lite:window",
-   "label": "Источник: не указанГде: В руках",
+   "label": "Источник: не указанГде: В рукахУрон: NdN",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -6423,7 +6423,7 @@
   {
    "id": "tab:doll/DollPage.ready_tiles.unarmed",
    "area": "tab:doll",
-   "label": "Источник: не указанГде: Всегда наготове",
+   "label": "Источник: не указанГде: Всегда наготовеУрон: NdN",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -6675,7 +6675,7 @@
   {
    "id": "tab:doll/DollPage.tiles.right_hand",
    "area": "tab:doll",
-   "label": "Источник: не указанГде: В руках",
+   "label": "Источник: не указанГде: В рукахУрон: NdN",
    "kind": "button",
    "owner": "DollPage",
    "file": "wp/ui/tab_doll.py",
@@ -9999,7 +9999,7 @@
   {
    "id": "window:CreationWindow/AttackList.widgets.*.damage",
    "area": "window:CreationWindow",
-   "label": "урон NdN дробящее",
+   "label": "урон NdN дробящее/колющее/рубящее",
    "kind": "button",
    "owner": "AttackList",
    "file": "wp/ui/attack_list.py",
@@ -11499,7 +11499,7 @@
   {
    "id": "window:CreatureForm/CreatureForm.plain.actions",
    "area": "window:CreatureForm",
-   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "label": "Пусто: N действия, как у игрока. N: тратит ваши действия",
    "kind": "text",
    "owner": "CreatureForm",
    "file": "wp/ui/creature_form.py",
@@ -11559,7 +11559,7 @@
   {
    "id": "window:CreatureForm/CreatureForm.plain.cr",
    "area": "window:CreatureForm",
-   "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "label": "Число или дробь: N/N, N. Пусто = не сказано",
    "kind": "text",
    "owner": "CreatureForm",
    "file": "wp/ui/creature_form.py",
@@ -11584,6 +11584,18 @@
    "id": "window:CreatureForm/CreatureForm.plain.hp_max",
    "area": "window:CreatureForm",
    "label": "Число или формула: level (ваш уровень), int_mod, bab, profes",
+   "kind": "text",
+   "owner": "CreatureForm",
+   "file": "wp/ui/creature_form.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureForm/CreatureForm.plain.reactions",
+   "area": "window:CreatureForm",
+   "label": "Пусто: N реакция, как у игрока",
    "kind": "text",
    "owner": "CreatureForm",
    "file": "wp/ui/creature_form.py",
@@ -11821,6 +11833,18 @@
    "note": "карточка существа, её окно и форма (пакет 89А)"
   },
   {
+   "id": "window:CreaturePage/CreatureCard.buttons.react:0",
+   "area": "window:CreaturePage",
+   "label": "●",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
    "id": "window:CreaturePage/CreatureCard.buttons.remove",
    "area": "window:CreaturePage",
    "label": "Удалить",
@@ -12040,6 +12064,18 @@
    "id": "window:CreatureWindow/CreatureCard.buttons.hp_heal",
    "area": "window:CreatureWindow",
    "label": "Лечить",
+   "kind": "button",
+   "owner": "CreatureCard",
+   "file": "wp/ui/creature_card.py",
+   "frequency": "combat",
+   "target": "tabs",
+   "duplicate": "",
+   "note": "карточка существа, её окно и форма (пакет 89А)"
+  },
+  {
+   "id": "window:CreatureWindow/CreatureCard.buttons.react:0",
+   "area": "window:CreatureWindow",
+   "label": "●",
    "kind": "button",
    "owner": "CreatureCard",
    "file": "wp/ui/creature_card.py",
@@ -15622,6 +15658,18 @@
    "frequency": "rare",
    "target": "menu",
    "duplicate": "spell_buy",
+   "note": "Каталог"
+  },
+  {
+   "id": "window:PageWindow:catalogs/CatalogsPage.buttons.buy_open",
+   "area": "window:PageWindow:catalogs",
+   "label": "Без проверки",
+   "kind": "button",
+   "owner": "CatalogsPage",
+   "file": "wp/ui/tab_catalogs.py",
+   "frequency": "rare",
+   "target": "menu",
+   "duplicate": "",
    "note": "Каталог"
   },
   {
@@ -20486,6 +20534,7 @@
   {
    "id": "damage_to_balance",
    "files": [
+    "wp/ui/resource_row.py",
     "wp/ui/resources_block.py"
    ],
    "frequency": "combat",
@@ -21497,8 +21546,7 @@
   {
    "id": "set_creature_actions",
    "files": [
-    "wp/ui/creature_card.py",
-    "wp/ui/creature_ref.py"
+    "wp/ui/creature_dots.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -21509,6 +21557,15 @@
    "files": [
     "wp/ui/creature_play.py",
     "wp/ui/creature_ref.py"
+   ],
+   "frequency": "combat",
+   "target": "tabs",
+   "note": ""
+  },
+  {
+   "id": "set_creature_reactions",
+   "files": [
+    "wp/ui/creature_dots.py"
    ],
    "frequency": "combat",
    "target": "tabs",
@@ -22116,6 +22173,15 @@
    "frequency": "rare",
    "target": "more",
    "note": "Тренировка и внимание"
+  },
+  {
+   "id": "start_card",
+   "files": [
+    "wp/app/creation.py"
+   ],
+   "frequency": "rare",
+   "target": "tabs",
+   "note": "Деньги, еда, автоудаление, своя версия рукопашного боя (пакет 69)"
   },
   {
    "id": "start_combat",

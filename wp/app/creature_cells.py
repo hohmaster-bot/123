@@ -1,10 +1,11 @@
-"""The creatures in the cells of the quick panel and of the wheels (package 89A A6): "open", "attack", "damage", "damage to it",
-"call". The id of a cell of the kind "creature" = "<what>:<creature id>[:<line>]" or "call:<template id>" /
+"""The creatures in the cells of the quick panel and of the wheels (package 89A A6): "open", "attack", "free attack", "damage",
+"damage to it", "call". The id of a cell of the kind "creature" = "<what>:<creature id>[:<line>]" or "call:<template id>" /
 "call:<ability id>/<key>". Qt-free; the press: wp/ui/quick_run.py."""
 from wp.app import creature_view as cv
 from wp.app import quick_cells as qc
+from wp.i18n import numbers as num
 
-OPEN, ATTACK, DAMAGE, HURT, CALL = WHATS = ("open", "attack", "damage", "hurt", "call")
+OPEN, ATTACK, FREE, DAMAGE, HURT, CALL = WHATS = ("open", "attack", "free", "damage", "hurt", "call")
 
 
 def parts(cid):
@@ -34,6 +35,7 @@ def rows(session, tr):
         for i, word, hit, dmg, tip in cv.attack_buttons(tr, b):
             if hit:
                 out.append(("%s:%s:%d" % (ATTACK, cid, i), tr("creature.cell.attack", name=name, what=word), tip))
+                out.append(("%s:%s:%d" % (FREE, cid, i), tr("creature.cell.free", name=name, what=word), tr("combat.react.free_tip")))
             if dmg:
                 out.append(("%s:%s:%d" % (DAMAGE, cid, i), tr("creature.cell.damage", name=name, what=word), dmg))
         out.append(("%s:%s" % (HURT, cid), tr("creature.cell.hurt", name=name), ""))
@@ -55,4 +57,4 @@ def state(session, tr, cell):
     row = next((r for r in cv.attack_buttons(tr, b) if r[0] == i), None)
     if row is None:
         return None
-    return qc.State(tr("creature.cell." + what, name=h["name"], what=row[1]), row[2] if what == ATTACK else row[3], text=row[4])
+    return qc.State(tr("creature.cell." + what, name=h["name"], what=row[1]), {ATTACK: row[2], FREE: num.signed(b["attack"]["attacks"][i]["bonus"] or 0)}.get(what, row[3]), text=row[4])
