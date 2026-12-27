@@ -257,7 +257,8 @@
    {"name": "granted_maneuvers", "type": "list"},
    {"name": "rerolls", "type": "list"},
    {"name": "pools", "type": "list"}, {"name": "natural_attacks", "type": "list"},
-   {"name": "metamagic", "type": "dict"}
+   {"name": "metamagic", "type": "dict"},
+   {"name": "statuses", "type": "list"}, {"name": "needs_groups", "type": "list"}, {"name": "needs_text", "type": "str"}
   ],
   "drive_types": [
    {"name": "description", "type": "str"}

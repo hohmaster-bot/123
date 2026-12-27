@@ -26,6 +26,7 @@ from wp.model import mastery as mst
 from wp.model import movement
 from wp.model import records as rec
 from wp.model import special as spc
+from wp.model import strike as stk
 from wp.model import twf
 
 UNARMED_TAG = "unarmed"
@@ -200,7 +201,7 @@ def view_one(ch, m):
     stops = tuple(x for x in spc.blocked(ch, m) if x != spc.SHORT + "reactions")
     reasons += stops
     ok = bool(entries) and FEAT_MISSING not in reasons and NO_REACTIONS not in reasons and not low and not stops
-    return ManeuverView(mid=m.mid, name=m.name, available=ok, weapons=tuple(entries), reasons=tuple(reasons),
+    return ManeuverView(mid=m.mid, name=stk.technique_name(ch, m), available=ok, weapons=tuple(entries), reasons=tuple(reasons),
                         cost=(m.cost_actions, m.cost_balance, m.cost_spirit), favorite=m.favorite,
                         condition_tag=m.condition_tag,
                         granted_by=tuple(f.fid for f in ch.feats if m.mid in f.granted_maneuvers))

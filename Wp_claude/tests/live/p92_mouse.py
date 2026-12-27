@@ -6,7 +6,7 @@ import os
 import sys
 import time
 
-os.environ["QT_QPA_PLATFORM"] = "windows"
+os.environ["QT_QPA_PLATFORM"] = "offscreen" if "--quiet" in sys.argv else "windows"
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "walkthrough"))
 import p82_creation as p82  # noqa: E402

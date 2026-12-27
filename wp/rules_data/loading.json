@@ -1,0 +1,10 @@
+{
+ "format": "wipefinder.loading",
+ "note": "Package 93 stage 2: the actions of loading a kind of weapon in its rule set (\"\" = where the rule set is not named). The number of the thing itself (Item.reload) wins; a technique of a group the thing is used with sets another one; the effect target \"reload\" is added. RULES/combat.md \"Loading\".",
+ "kinds": {
+  "light_crossbow": {"": 1, "ranniag": 2},
+  "gb_hand_crossbow": {"": 1},
+  "gb_heavy_crossbow": {"": 3},
+  "rn_heavy_crossbow": {"": 3}
+ }
+}

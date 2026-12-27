@@ -6,8 +6,14 @@ damage_mult, range_ft, hands) and four words of its own: if_shield (only with a 
 loading), reload_both (all of the kind are loaded by one press).
 card(ch, item, gid) = the card as an attack with the group gid sees it; held(ch, item) = as the thing itself is seen now (by
 the group it is used with). A line works from its level, under its rule set, for its kinds of weapon."""
+import io
+import json
+import os
 from dataclasses import fields, replace
 
+from wp.core import bonuses as bo
+from wp.model import blocks as blk
+from wp.model import derived_view as dv
 from wp.model import items as itm
 from wp.model import mastery as mst
 from wp.model.character import SHIELD, Item
@@ -16,6 +22,9 @@ from wp.model.maneuver_records import of_rules
 NAMES = frozenset(f.name for f in fields(Item))
 IF_SHIELD, RELOAD, RELOAD_BOTH = "if_shield", "reload", "reload_both"
 OWN = (IF_SHIELD, RELOAD, RELOAD_BOTH)
+PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules_data", "loading.json")
+with io.open(PATH, encoding="utf-8") as _f:
+    LOADING = dict(json.load(_f)["kinds"])             # {kind of weapon: {rule set or "": actions}}
 
 
 def _shield(ch):
@@ -84,17 +93,35 @@ def hands(ch, item):
 
 
 # ------------------------------------------------------------------ loading (package 87D N5)
-def reload_cost(ch, item):
-    """The actions of loading; 0 = it is never empty. The number of the thing itself wins (0 = switched off at the thing), else
-    the line of a group it is used with."""
-    if item is None or not item.groups:
-        return 0
+def _reload_base(ch, item):
+    """The number of the thing itself, else the shortest one the techniques of its groups give, else the one of its kind in this
+    rule set."""
     if item.reload is not None:
-        return max(0, int(item.reload))
-    if not _any(ch):
+        return int(item.reload)
+    got = [int(line.props[RELOAD]) for gid in mst.groups(ch, item) for _e, line in lines(ch, item, gid) if RELOAD in line.props]
+    kind = LOADING.get(item.wkind) or {}
+    return min(got) if got else int(kind.get(ch.mechanics.mid, kind.get("", 0)))
+
+
+def _reload_effects(ch, item):
+    """Package 93: the effects on "reload" (Rapid Reload: -1); one with a weapon counts for that thing, kind or group, one that
+    lies on a weapon for that weapon."""
+    ids, ctx, out = {None, "", item.iid, item.wkind} | set(item.groups), None, []
+    weapons = {x.iid for x in ch.items if x.kind == "weapon" and x.iid != item.iid}
+    for src, e in blk.active_effects(ch):
+        if e.target == RELOAD and e.weapon in ids and not (e.weapon in (None, "") and src in weapons):
+            ctx = dv.context(ch) if ctx is None else ctx
+            if e.applies(ctx):
+                out.append(e.as_bonus(src, ctx))
+    return bo.stack(out)
+
+
+def reload_cost(ch, item):
+    """The actions of loading; 0 = it is never empty and nobody asks."""
+    if item is None or item.kind != "weapon":
         return 0
-    return max([int(line.props[RELOAD]) for gid in mst.groups(ch, item) for _e, line in lines(ch, item, gid)
-                if RELOAD in line.props] or [0])
+    base = _reload_base(ch, item)
+    return max(0, base + _reload_effects(ch, item)) if base > 0 else 0
 
 
 def empty(ch, item):

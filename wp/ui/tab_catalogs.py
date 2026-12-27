@@ -392,7 +392,7 @@ class CatalogsPage(CatalogList, Page):
             p = ui_data.take_params(self.session, row.kind, row.id)
             if p is None:
                 return None
-            if key == "buy" and p["entry"].get("purchase") and self.block.win is not None:   # package 55 (GP07)
+            if key == "buy" and (p.get("entry") or {}).get("purchase") and self.block.win is not None:   # package 55 (GP07)
                 from wp.app import purchase_forms as pf
                 from wp.ui.purchase_dialog import open_purchase
                 return open_purchase(self.block.win, pf.CATALOG + row.id)

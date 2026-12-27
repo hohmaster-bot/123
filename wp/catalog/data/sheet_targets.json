@@ -18,6 +18,7 @@
     "round_actions": "added to the actions every new round of a combat begins with (package 87C, a hymn: -1)",
     "cannot_be_surprised": "the status \"flat-footed\" does nothing (package 88, Supernatural reflexes); the value is not used, write 1",
     "size_category": "the character counts as this many size categories larger (package 89B); the largest value counts",
+    "reload": "added to the actions of loading a weapon that is loaded by hand (package 93: -1 = one action less), never below 0; 0 = it loads itself; a weapon limit counts (a thing, a kind, a group)",
     "proficient": "the weapon counts as qualified: no penalty, no techniques (package 89B); a weapon limit counts; write 1",
     "masterwork_held": "a held weapon hits at least as a masterwork one (package 89B); write 1",
     "craft_trained": "added to every advanced or specialised craft (package 89B)",

@@ -88,7 +88,11 @@ def _feat(ch, entry, cost):
                 granted_maneuvers=t.granted_maneuvers, is_stance=t.is_stance, rerolls=t.rerolls, pools=t.pools,
                 natural_attacks=t.natural_attacks, metamagic=t.metamagic, usage=usage, actives=actives, text=t.desc,
                 moves=bool(entry.get("moves", False)))
-    return replace(ch, feats=ch.feats + (feat,))
+    from wp.model import races                 # package 93: a feat brings its statuses (a switch at the attacks) like an ability
+    have = {s.sid for s in ch.statuses}
+    new = tuple(races._status("", d, CATALOG + t.fid) for d in entry.get("statuses", ()) if d["id"] not in have)
+    feat = replace(feat, brought=tuple("statuses:" + s.sid for s in new))
+    return replace(ch, feats=ch.feats + (feat,), statuses=ch.statuses + new)
 
 
 def use_of(entry, fid, name):
@@ -388,7 +392,7 @@ def catalog_buy(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=
     new = branded(ch, taken(ch, kind, e, grants, sub, int(cost), check=True, levels=levels), organisation)
     left = pay_training(ch.training, int(cost), tr.TRAINING)
     return commit(replace(new, training=left), "catalog_buy", "%s %s for %d" % (kind, e["id"], int(cost)),
-                  dict({"kind": kind, "id": e["id"], "cost": int(cost)}, **_warned(new, kind, ch)))
+                  dict({"kind": kind, "id": e["id"], "cost": int(cost)}, **_warned(new, kind, ch, e)))
 
 
 def branded(before, after, organisation):
@@ -413,7 +417,7 @@ def _buy_for_money(ch, kind, e, levels, statuses=(), organisation=None):
         cost = 0
     new = branded(ch, taken(ch, kind, e, check=True, levels=levels, statuses=statuses), organisation)
     new = replace(new, coins=pay_money(ch.coins, cost))
-    warn = list(_warned(new, kind, ch).get("warnings", ())) + (["money_negative"] if new.coins < 0 and not is_gift() else [])
+    warn = list(_warned(new, kind, ch, e).get("warnings", ())) + (["money_negative"] if new.coins < 0 and not is_gift() else [])
     return commit(new, "catalog_buy", "%s %s for %d money" % (kind, e["id"], cost),
                   dict({"kind": kind, "id": e["id"], "money": cost}, **({"warnings": warn} if warn else {})))
 
@@ -427,10 +431,10 @@ def catalog_add(ch, kind="", entry=None, grants=(), sub="", levels=None, circle=
     new = taken(ch, kind, e, grants, sub, levels=levels, parents=parents, statuses=statuses)
     new = branded(ch, new, organisation)
     return commit(new, "catalog_add", "%s %s added free" % (kind, e["id"]),
-                  dict({"kind": kind, "id": e["id"], "added": FREE}, **_warned(new, kind, ch)))
+                  dict({"kind": kind, "id": e["id"], "added": FREE}, **_warned(new, kind, ch, e)))
 
 
-def _warned(ch, kind, before=None):
+def _warned(ch, kind, before=None, entry=None):
     """{"warnings": ...} after a class ability is taken (package 45: warn, never block), else {}. Package 47: a rule
     set switched after one was chosen warns rules_change."""
     if kind == "mechanics":
@@ -440,8 +444,20 @@ def _warned(ch, kind, before=None):
         from wp.commands.spell_cmds import circle_warnings
         w = circle_warnings(ch, ch.spells[-1].circle) if ch.spells else ()
         return {"warnings": w} if w else {}
+    if kind == "feats":                        # package 93
+        w = feat_needs(ch, entry or {})
+        return {"warnings": w} if w else {}
     if kind not in ("class_abilities", "classes"):
         return {}
     from wp.model import class_view
     w = class_view.warnings(ch)
     return {"warnings": w} if w else {}
+
+
+def feat_needs(ch, entry):
+    """Package 93: what a feat asks for (a trained weapon group) is said, never refused."""
+    from wp.model import mastery as mst
+    groups = entry.get("needs_groups") or ()
+    if not groups or any(mst.node(ch, g) is not None for g in groups):
+        return ()
+    return (("feat_needs", entry.get("name", entry["id"]), entry.get("needs_text", "")),)

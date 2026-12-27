@@ -69,7 +69,32 @@ def solved(ch, st):
 
 def switches(ch, then=None):
     """Every switch of the sheet; its formulas are read at the moment `then` (left out = now)."""
-    return tuple(solved(then or ch, s) for s in ch.statuses if s.strike)
+    return tuple(_whose(ch, solved(then or ch, s)) for s in ch.statuses if s.strike)
+
+
+def _whose(ch, st):
+    """Package 93: a switch called like a technique of the sheet says whose it is: the word `owner` of its data, else its class."""
+    if not any(m.name == st.name and _awake(ch, m) for m in ch.maneuvers):
+        return st
+    of_class = ch.class_info.name if ch.class_info is not None and st.source == "class:" + ch.class_id else ""
+    owner = str(st.strike.get("owner") or of_class)
+    return replace(st, name="%s (%s)" % (st.name, owner)) if owner else st
+
+
+def _awake(ch, m):
+    from wp.model import mastery as mst
+    from wp.model.maneuver_records import of_rules
+    e = mst.node(ch, m.mid.rpartition(".")[0])
+    return of_rules(ch, m.module) and (e is None or e.works_in(ch))
+
+
+def technique_name(ch, m):
+    """The other side of _whose: the technique says its group."""
+    if not any(s.strike and s.name == m.name for s in ch.statuses):
+        return m.name
+    from wp.model import mastery as mst
+    e = mst.node(ch, m.mid.rpartition(".")[0])
+    return "%s (%s)" % (m.name, e.title) if e is not None and e.title else m.name
 
 
 def on(ch):

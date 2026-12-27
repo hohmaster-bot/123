@@ -14,4 +14,11 @@ ENTRIES = [
     dict(id="p93-size-general", file="wp/model/screen_view.py",
          old='((("size", size),) if size else ())', new="()", suites=("model/test_p93_size.py",),
          rule="the size counts in the general melee and ranged numbers"),
+    dict(id="p93-reload-effect", file="wp/model/weapon_props.py",
+         old="    return max(0, base + _reload_effects(ch, item)) if base > 0 else 0", new="    return max(0, base)",
+         suites=("model/test_p93_loading.py",), rule="Rapid Reload takes one action off the loading"),
+    dict(id="p93-reload-rules", file="wp/model/weapon_props.py", old='kind.get(ch.mechanics.mid, kind.get("", 0))', new='kind.get("", 0)',
+         suites=("model/test_p93_loading.py",), rule="the loading is of the kind in its rule set"),
+    dict(id="p93-pack-buy", file="wp/ui/tab_catalogs.py", old='(p.get("entry") or {}).get("purchase")', new='p["entry"].get("purchase")',
+         suites=("ui/test_p93_ui.py",), rule="Buy works for a ready pack too"),
 ]

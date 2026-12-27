@@ -461,11 +461,14 @@ same tick. A free attack by a maneuver is not built.
 - «Я переживу это»: a reaction and 6 spirit take back ONE hit of this round with everything it brought.
 - «от нежити: половина»: a tick of the window of the damage; half of the damage, rounded down, before the resistances (Q635).
 
-## Loading [OWNER 2026-12-25, package 87D N5]
+## Loading [OWNER 2026-12-25, package 87D N5; 2026-12-26, package 93]
+- EVERY crossbow of EVERY character is loaded by hand (Q643). The actions are data of the kind in its rule set
+  (`wp/rules_data/loading.json`): light 1 (Ranniag 2), hand 1, heavy 3. The number typed at the thing wins; a technique of its group
+  sets its own («Выверенные действия»: 1 or 2); the effect «Перезарядка, действий» (feat «Быстрая перезарядка»: -1) is added,
+  never below 0; 0 = it loads itself, nobody asks.
 - A crossbow is loaded or empty: an attack empties it, loading costs 1 action (hand, light) or 3 (heavy). Outside a combat it is free;
   a combat begins and ends with everything loaded. «Патронташ» (two hand crossbows, Специалист 2): one press loads both.
 - An attack with an empty one is asked about (load / anyway), never blocked. 0 in the settings of the weapon switches it off.
-- The light crossbow is loaded only by who has the group «Арбалеты» on the sheet (it is also a basic weapon, as before).
 
 ## After an attack [OWNER 2026-12-25, package 87D N9]
 - Buttons under the last attack say what the program cannot know: «Убит: +1 действие», «Обе попали: +1 мораль», «Промах: урон = Сила»,
