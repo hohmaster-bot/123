@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "core"), os.path.join(HERE, "..", "model")]
 import _p74_kit as kit  # noqa: E402
 from _runner import Suite  # noqa: E402
+import old_rolls  # noqa: E402,F401  the exact lines of the old look
 import test_p88c as c  # noqa: E402
 from test_p79be import attack_list, strong, weapon, widgets  # noqa: E402
 

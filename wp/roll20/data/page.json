@@ -1,9 +1,13 @@
 {
- "note": "Package 86 R: the signs of the chat of Roll20 and the times. A wrong selector is repaired here and nowhere else.",
+ "note": "Package 86 R: the signs of the chat of Roll20 and the times. A wrong selector is repaired here and nowhere else. Package 95R: own = the class of a message of the player himself; roll = an inline roll of a message, its text is the total; title = the attributes of it that hold its dice as html (the first one that is there); die = a die in that html. What the button Check found stands in roll20_check.txt of the data folder.",
  "selectors": {
   "field": "#textchat-input textarea, textarea[title=\"Text Chat Input\"]",
   "button": "#chatSendBtn, #textchat-input button, #textchat-input .btn",
-  "message": "#textchat .message"
+  "message": "#textchat .message",
+  "own": "you",
+  "roll": ".inlinerollresult",
+  "title": ["original-title", "title", "data-original-title"],
+  "die": ".basicdiceroll, .critsuccess, .critfail"
  },
  "times": {
   "connect_s": 2,
@@ -13,6 +17,9 @@
   "grace_s": 5,
   "start_s": 90,
   "pause_ms": 120,
-  "look_ms": 1500
+  "look_ms": 1500,
+  "read_every_ms": 100,
+  "read_ms": 4000,
+  "owed_s": 30
  }
 }

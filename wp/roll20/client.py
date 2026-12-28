@@ -21,7 +21,7 @@ LOCKS = ("lockfile", "parent.lock")
 # the outcomes of a throw: sent; the window is closed; no tab of the game; a game tab without a chat; the lines may or
 # may not have left
 OK, SHUT, NO_TAB, NO_CHAT, UNSURE = "ok", "closed", "no_game", "no_chat", "unsure"
-Result = namedtuple("Result", "kind facts")
+Result = namedtuple("Result", "kind facts rolls why", defaults=((), ""))      # rolls: ((total, (face, ...)), ...) of the own message
 ERRORS = (OSError, ValueError, KeyError, TypeError, AttributeError)
 CHROMIUM_FLAGS = ("--no-first-run", "--no-default-browser-check", "--disable-background-timer-throttling",
                   "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding")
@@ -52,6 +52,7 @@ class Client:
         self.times = self.page["times"]
         self.launch, self.process, self._link = launch, None, None
         self.started = None                 # when the browser was started and has not answered yet
+        self.owed = {}                      # {rolls in a line: (lines whose message was not seen, own messages known, since when)}
 
     # ------------------------------------------------------------ the note beside the profile
     def note(self):
@@ -197,6 +198,32 @@ class Client:
             return Result(UNSURE, {})
         kind = {"ok": OK, "no chat": NO_CHAT, "foreign": NO_TAB}.get(got.get("result"), UNSURE)
         return Result(kind, got.get("facts") or {})
+
+    def read(self, line, count):
+        """One line sent and its own message read (package 95R). A line whose message did not come in time is owed for a while: it may
+        still come before the message of the next line, so that one is not taken for the new throw."""
+        link, tabs = self.pages()
+        if link is None:
+            return Result(SHUT, {})
+        key = self.game_tab(tabs)
+        if key is None:
+            return Result(NO_TAB, {})
+        now = time.monotonic()
+        owed, known, since = self.owed.pop(count, (0, 0, now))
+        if now - since >= self.times["owed_s"]:
+            owed, since = 0, now
+        try:
+            got = json.loads(link.evaluate(key, page.reader(line, count, self.prefix, self.page, owed, known)))
+        except ERRORS:                         # the script may have run: never a second time
+            link.close()
+            self._link = None
+            self.owed[count] = (owed + 1, known, since)
+            return Result(UNSURE, {}, (), "unsure")
+        kind = {"ok": OK, "no chat": NO_CHAT, "foreign": NO_TAB}.get(got.get("result"), UNSURE)
+        rolls, why = got.get("rolls") or (), str(got.get("why") or "")
+        if kind == OK and got.get("left"):
+            self.owed[count] = (int(got["left"]), int(got.get("known") or 0), since if owed else now)
+        return Result(kind, got.get("facts") or {}, tuple((int(n), tuple(int(d) for d in dice)) for n, dice in rolls), why)
 
     def close(self):
         """The program goes: the connection is ended, the window of the player stays."""

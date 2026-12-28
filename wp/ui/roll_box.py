@@ -2,6 +2,7 @@
 the browser, "Open Roll20", three steps in words and "Check"."""
 from PySide6.QtWidgets import QCheckBox, QComboBox, QFormLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
+from wp.app import roll_read as rr
 from wp.app import roll_text as rt
 from wp.app import strikes as st
 from wp.app import throw_way as tw
@@ -75,6 +76,13 @@ class RollBox(QWidget):
         for b in (self.open, self.check, self.again, self.point):
             row.addWidget(b)
         box.addLayout(row)
+        self.read, self.try_it = QCheckBox(), QPushButton()          # package 95R B3
+        self.read.toggled.connect(lambda on: self.set(rr.SETTING, bool(on)))
+        self.try_it.clicked.connect(lambda _=False: self.win.roll20.try_reading())
+        reading = FlowLayout()
+        reading.addWidget(self.read)
+        reading.addWidget(self.try_it)
+        box.addLayout(reading)
         self.steps, self.facts = QLabel(), QLabel()
         for label in (self.steps, self.facts):
             label.setObjectName("message")
@@ -91,6 +99,9 @@ class RollBox(QWidget):
             self.refresh(self.win.session)
 
     def show_facts(self):
+        was, self._busy = self._busy, True             # the check may have switched the reading on or off
+        self.read.setChecked(bool(self.win.session.setting(rr.SETTING)))
+        self._busy = was
         self.facts.setText(self.win.roll20.facts)
         self.facts.setVisible(bool(self.win.roll20.facts))
 
@@ -115,6 +126,10 @@ class RollBox(QWidget):
         self.again.setText(tr("roll20.again"))
         self.point.setText(tr("roll20.point"))
         self.check.setToolTip(tr("roll20.check_tip"))
+        self.read.setText(tr("roll_read.tick"))
+        self.read.setToolTip(tr("settings.roll_read.desc"))
+        self.try_it.setText(tr("roll_read.try"))
+        self.try_it.setToolTip(tr("roll_read.try_tip"))
         self.format_name.setText(tr("roll.format"))
         for i in range(self.format.count()):
             self.format.setItemText(i, tr("roll.format." + self.format.itemData(i)))
@@ -137,7 +152,7 @@ class RollBox(QWidget):
         now = thrower.browser()
         self.browser.setCurrentIndex(self.browser.findData(now.bid if now else ""))
         self.browser.setToolTip(self.browser.currentText())
-        for button in (self.open, self.check):
+        for button in (self.open, self.check, self.try_it):
             button.setEnabled(now is not None)
         self.steps.setText(self.win.tr("roll20.steps" if now else "roll20.no_browser"))
         self.show_facts()

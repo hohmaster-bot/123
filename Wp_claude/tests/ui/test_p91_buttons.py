@@ -10,6 +10,7 @@ for p in (HERE, HERE.parent / "core", HERE.parent / "model", HERE.parents[2]):
 
 import _p74_kit as kit  # noqa: E402
 from _runner import Suite  # noqa: E402
+import old_rolls  # noqa: E402,F401  the exact lines of the old look
 from PySide6.QtWidgets import QPushButton  # noqa: E402
 from test_p90_play import made  # noqa: E402
 

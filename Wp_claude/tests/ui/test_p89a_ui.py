@@ -11,6 +11,7 @@ from dataclasses import replace  # noqa: E402
 
 import _p74_kit as kit  # noqa: E402
 from _runner import Suite  # noqa: E402
+import old_rolls  # noqa: E402,F401  the exact lines of the old look
 from test_p79be import strong  # noqa: E402
 
 from wp.app import creature_cells as cells  # noqa: E402

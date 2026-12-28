@@ -9,6 +9,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _p87d_kit as kit  # noqa: E402
 from _runner import Suite  # noqa: E402
+import old_rolls  # noqa: E402,F401  the exact lines of the old look
 
 from wp.app import attack_rows as ar  # noqa: E402
 from wp.app import strikes as st  # noqa: E402

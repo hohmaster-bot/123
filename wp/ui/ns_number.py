@@ -10,6 +10,7 @@ from PySide6.QtWidgets import QComboBox
 from wp.app import main_facts as mf
 from wp.app import number_tips as nt
 from wp.app import quick_cells as qc
+from wp.app import roll_read as rr
 from wp.app import roll_text as rt
 from wp.i18n import numbers as num
 from wp.ui import dialog_logic as dl
@@ -36,11 +37,14 @@ def throw(win, number, name, extra=0, when=""):
     tr, session = win.tr, win.session
     if number.startswith(ABILITY):
         total = mf.ability_mod(session.character, number[len(ABILITY):])
-        rc.put(win, rt.plain_check(name, total + extra, when), rc.short(name, total + extra))
+        parts = ((tr("stat_short." + number[len(ABILITY):]), total), (when, extra))
+        rc.put(win, rt.plain_check(name, total + extra, when, rc.fmt(session), parts), rc.short(name, total + extra), rr.Press(key=(number,), name=name))
         return
     if when:
-        total = int(session.view("sources", number=number)["total"]) + extra
-        rc.put(win, rt.plain_check(name, total, when), rc.short(name, total))
+        view = session.view("sources", number=number)
+        total = int(view["total"]) + extra
+        parts = rt.sources_of(tr, session, view) + ((when, extra),)
+        rc.put(win, rt.plain_check(name, total, when, rc.fmt(session), parts), rc.short(name, total), rr.Press(key=(number,), name=name))
         return
     rc.copy_check(win, number, name)
 

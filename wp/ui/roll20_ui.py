@@ -6,12 +6,14 @@ import os
 from PySide6.QtCore import QObject, QTimer
 from PySide6.QtWidgets import QPushButton
 
+from wp.app import roll_read as rr
 from wp.app.session import SETTINGS_TOPICS
 from wp.roll20 import browsers as br
 from wp.roll20 import client as cl
 from wp.roll20 import page
 from wp.roll20 import worker as wk
 from wp.ui import components as cp
+from wp.ui import read_ui
 
 TARGET, BROWSER, ROLL20 = "roll_target", "roll20_browser", "roll20"
 FILES = "roll20_files"                       # package 87A: {browser id: the file the player pointed at}
@@ -20,6 +22,10 @@ DOT = "\u25cf"
 TICK_MS = 200
 TEST_ROLL = "/r 1d20"
 LEAVE_S = 1                                  # s: how long the program waits for the thread when it goes
+
+
+class Unread(str):
+    """The words of a throw that cannot be read: the old look, or several lines."""
 
 
 class Thrower(QObject):
@@ -130,9 +136,14 @@ class Thrower(QObject):
         self.timer.start()
         return True
 
-    def throw(self, text, what):
-        """The text just copied goes into the chat too (roll_copy.put, the one place of it)."""
+    def throw(self, text, what, press=None):
+        """The text just copied goes into the chat too (roll_copy.put, the one place of it). Package 95R: with the reading on its own
+        message is read (press = what was thrown); a line that cannot be read is thrown as before and says so."""
         lines = page.lines_of(text)
+        if press is not None and lines and rr.on(self.win.session):
+            if rr.can_read(text):
+                return self.send(wk.READ, lines, (what, press))
+            return self.send(wk.THROW, lines, Unread(what))
         return bool(lines) and self.send(wk.THROW, lines, what)
 
     def open(self):
@@ -140,6 +151,16 @@ class Thrower(QObject):
 
     def check(self):
         return self.send(wk.CHECK, (TEST_ROLL,))
+
+    def try_reading(self):
+        """The button "Check the reading": one line of its own; it switches the setting on when the number came back."""
+        self.facts = self.win.tr("roll_read.wait")
+        self.tell()
+        return self.send(wk.TRY, (read_ui.check_line(self.win.tr),))
+
+    def tell(self):
+        for listener in self.listeners:
+            listener()
 
     # ------------------------------------------------------------ what came back
     def facts_of(self, result):
@@ -156,8 +177,13 @@ class Thrower(QObject):
 
     def report(self, job, tag, result):
         tr = self.win.tr
-        if job == wk.THROW:
-            if result.kind == cl.OK:
+        if job == wk.READ and result.kind == cl.OK:
+            what, press = tag
+            return read_ui.arrived(self.win, what, press, result) if result.rolls else self.say(tr("roll_read.unread"))
+        if job in (wk.THROW, wk.READ):
+            if result.kind == cl.OK and isinstance(tag, Unread):
+                self.say(tr("roll_read.unread"))
+            elif result.kind == cl.OK:
                 self.say(tr("roll20.thrown", what=tag), "")
             else:
                 self.say(tr("roll20.unsure" if result.kind == cl.UNSURE else "roll20.not_thrown"))
@@ -165,8 +191,10 @@ class Thrower(QObject):
             self.say(tr("roll20.busy" if result.kind == cl.BUSY else "roll20.no_start"))
         elif job == wk.CHECK:
             self.facts = self.facts_of(result)
-            for listener in self.listeners:
-                listener()
+            self.tell()
+        elif job == wk.TRY:
+            self.facts = read_ui.tried(self, result)
+            self.tell()
 
     def tick(self):
         if self.worker is None:
@@ -194,7 +222,7 @@ class Thrower(QObject):
                 cp.repolish(b)
 
 
-def throw(win, text, what):
+def throw(win, text, what, press=None):
     """roll_copy.put: the copied roll into the chat, when that is chosen."""
     thrower = getattr(win, "roll20", None)
-    return thrower is not None and thrower.throw(text, what)
+    return thrower is not None and thrower.throw(text, what, press)

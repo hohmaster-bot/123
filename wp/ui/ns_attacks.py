@@ -81,6 +81,7 @@ class AttacksBlock(AfterStrike, Block):
             b.clicked.connect(lambda _=False, x=t: self.show_tab(x))
             self.head.addWidget(b)
         self.head.addStretch(1)
+        self.head.addWidget(self.ac_field())
         self.series_word = nk.label("", "word")
         self.series = np.Strip(lambda n: self.run("set_iterative_count", n=n), "small")
         self.series.setSizePolicy(QSizePolicy.Fixed, QSizePolicy.Fixed)
@@ -120,7 +121,7 @@ class AttacksBlock(AfterStrike, Block):
         n, gap = len(self.series.parts), self.head.spacing()
         if not n:
             return
-        left = self.width() - 2 * nk.px(self.scaled, "pad_x") - sum(b.width() + gap for b in self.tabs.values() if not b.isHidden()) - 2 * gap
+        left = self.width() - 2 * nk.px(self.scaled, "pad_x") - sum(b.width() + gap for b in self.tabs.values() if not b.isHidden()) - 2 * gap - self.ac_width()
         want = n * nk.px(self.scaled, "series_w") + 2 * 6
         self.series_word.setVisible(left >= want + self.series_word.sizeHint().width() + gap)
         self.series.setFixedWidth(max(1, min(want, left)))
@@ -187,6 +188,7 @@ class AttacksBlock(AfterStrike, Block):
             b.setText(tr("ns.tab." + t))
             b.setChecked(t == self.tab)
         self.tabs[ABILITIES].setVisible(bool(self.ability_groups))
+        self.show_ac()
         self._show_series()
         {ATTACKS: self._attacks, MANEUVERS: lambda: nab.maneuvers(self), ABILITIES: lambda: nab.abilities(self)}[self.tab]()
         self.lay.addStretch(1)
@@ -397,7 +399,9 @@ class AttacksBlock(AfterStrike, Block):
             hit.press = lambda: nt.number_card(self, "hit", shown, None, hit)
             quick_drag.source(self.win, b, lambda _pos: quick_drag.cells(self.win, "attack", rid))
         out["damage"].asked.connect(lambda: nt.number_card(self, "damage", shown, None, out["damage"]))
-        for i, (key, w) in enumerate(self._extras(r, off, rid).items()):
+        extras = {} if off else self.read_mark(rid, crit)
+        extras.update(self._extras(r, off, rid))
+        for i, (key, w) in enumerate(extras.items()):
             if i == MOST_EXTRAS:
                 line = QHBoxLayout()
                 line.setSpacing(nk.px(self.scaled, "between_x"))

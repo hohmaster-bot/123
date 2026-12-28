@@ -4,7 +4,9 @@ refusal and the warnings (Page.run, Block.run)."""
 from wp.app import gear_data as gd
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
+from wp.app import roll_read as rr
 from wp.app import roll_text as rt
+from wp.app import typed_ask
 from wp.app import spell_self
 from wp.app import status_end as se
 from wp.app import steps
@@ -14,6 +16,7 @@ from wp.app import ui_data
 from wp.ui import gear_logic as gl
 from wp.ui import tab_logic as tl
 from wp.ui import press_ask
+from wp.ui import read_ui
 from wp.ui import roll_copy as rc
 from wp.ui import throw_ui
 
@@ -134,7 +137,7 @@ def use_active(win, run, fid, aid, hover, name):
     r = throw_ui.press(win, run, "use_active", params, moment)
     info = getattr(r, "info", None) or {}
     if r is not None and r.ok and a is not None and a.rolls and win is not None:       # package 88: a check of the ability
-        rc.put(win, rt.number_check(win.tr, session.character, f, a), a.name)
+        rc.put(win, rt.number_check(win.tr, session.character, f, a, rc.fmt(session)), a.name)
         return r, ""
     if r is not None and r.ok and a is not None and (a.ask_pool or a.tells or a.once_pool and info.get("back")):
         return r, told(win.tr, f, a, info)
@@ -174,10 +177,29 @@ def use_item(run, it, win=None):
     """win (package 91) = who gets the text of what the thing throws ("1d6 cold", "healing 1d8+2")."""
     how = gl.usable(it)
     rows = tw.of_thing(win.tr, win.session.character, it) if how and win is not None else ()
+    if len(rows) == 1 and sum(1 for o in it.on_use if o.dice) == 1 and rr.on(win.session):
+        return _used_and_read(run, it, how, win, rows[0])
     r = _used(run, it, how)
     if rows and r is not None and r.ok:
         rc.put(win, "\n".join(rt.damage(win.tr, row, texts=row["said"], fmt=rc.fmt(win.session)) for row in rows),
                "%s: %s" % (it.name, rt.damage_formula(win.tr, rows[0])))
+    return r
+
+
+def _used_and_read(run, it, how, win, row):
+    """Package 95R C1: the thing throws "healing 1d8+2" into the chat, so nobody is asked "how many on 1d8": the note of the command waits
+    for the number that is read (not read = it stays among the reminders with its button, package 73)."""
+    session, before, asks = win.session, win.session.character, win.session.ask_typed
+    session.ask_typed = None
+    try:
+        r = _used(run, it, how)
+    finally:
+        session.ask_typed = asks
+    if r is None or not r.ok:
+        return r
+    notes = typed_ask.waiting(before, session.character)
+    press = rr.Press(rr.GIVES, name=it.name, more=(read_ui.NOTE, session.step_mark(), notes[0].nid)) if len(notes) == 1 else rr.Press(name=it.name)
+    rc.put(win, rt.damage(win.tr, row, texts=row["said"], fmt=rc.fmt(session)), "%s: %s" % (it.name, rt.damage_formula(win.tr, row)), press, True)
     return r
 
 

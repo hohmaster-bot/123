@@ -11,6 +11,8 @@ from wp.app import gear_data
 from wp.app import press_data as pd
 from wp.app import quick_cells as qc
 from wp.app import quick_more as qm
+from wp.app import roll_line as rl
+from wp.app import roll_read as rr
 from wp.app import roll_text as rt
 from wp.app import special_rows as sr
 from wp.app import standard_rows as sdr
@@ -19,6 +21,7 @@ from wp.app import style_pick
 from wp.app import throw_way as tw
 from wp.ui import components as cp
 from wp.ui import item_dialogs
+from wp.ui import read_ui
 from wp.ui import roll20_ui
 from wp.ui import weapon_ask
 
@@ -42,12 +45,19 @@ def say(win, text, state=""):
         WinHost(win).say(text, state)
 
 
-def put(win, text, what):
-    """THE place of every copied roll; package 86 R: when the player chose it, the same text goes into Roll20."""
+def put(win, text, what, press=None, line=False):
+    """THE place of every copied roll; package 86 R: when the player chose it, the same text goes into Roll20. Package 95R: in the look
+    with labels one press = one line with the name of the hero (a creature has said its own); press (roll_read.Press) = what was thrown, for the
+    reading of its result; line = the press made the last line of the combat log."""
+    if fmt(win.session) == rt.LABELS and win.session.character is not None:
+        text = rl.whose(win.session.character.name or win.session.name or "", text)
     text = ab.shown(text)
     clipboard(win).setText(text)
     say(win, win.tr("roll.copied", what=what))
-    roll20_ui.throw(win, text, what)
+    if rr.on(win.session) and win.session.character is not None:
+        roll20_ui.throw(win, text, what, read_ui.press_of(win, press or rr.Press(name=what), text, line))
+    else:
+        roll20_ui.throw(win, text, what)
 
 
 def fmt(session):
@@ -110,11 +120,13 @@ def copy_attack(win, run, rid, way="", alone=False, both=False, extra=()):
     if not rows or not weapon_ask.loaded(win, run or _run(win), [r["weapon"] for r in rows if r["empty"]]):
         return None
     chosen, before = attack_parts(session, alone), session.character
-    hurt, sids = _whole(win, st.of_row(tr, session, "attack", rid, way=way), extra, both)
     if way == pd.AIMED:
         chosen = chosen if not chosen or "lucky" in chosen else chosen + ("lucky",)
     mods = st.together_mods(tr, session, st.of_row(tr, session, "attack", rid))
-    text = rt.attack(tr, rows, fmt(session), chosen, mods)       # the text BEFORE the count goes on
+    with rl.noted() as notes:
+        hurt, sids = _whole(win, st.of_row(tr, session, "attack", rid, way=way), extra, both)
+        text = rt.attack(tr, rows, fmt(session), chosen, mods)       # the text BEFORE the count goes on
+    press = rr.Press(rr.ATTACK, (rr.ATTACK, rid), tuple(notes), name=rows[0]["name"])
     if way == pd.AGGRESSIVE and text:
         text += rt.NL + "%s: %s" % (rt.clean(tr("way.aggressive")), rt.clean(tr("way.aggressive.text")))
     text = rt.NL.join(x for x in (text, hurt) if x)
@@ -134,7 +146,7 @@ def copy_attack(win, run, rid, way="", alone=False, both=False, extra=()):
     if both:
         st.thrown(tr, session)
     if text:
-        put(win, text, what)
+        put(win, text, what, press, combat)
     else:
         say(win, tr("roll.nothing"))
     if not combat:
@@ -160,19 +172,24 @@ def throw_damage(win, run, moment, extra=(), only=None):
     if moment is None:
         say(win, tr("strike.none"))
         return None
-    text, sids = st.damage(tr, session, moment, extra, instead=not st.apart(session) and moment.lid is not None,
-                           only=only)
+    with rl.noted() as notes:
+        text, sids = st.damage(tr, session, moment, extra, instead=not st.apart(session) and moment.lid is not None,
+                               only=only)
     if not text:
         say(win, tr("strike.no_hits"))
         return None
-    combat = session.view("combat")["in_combat"]
+    combat, step = session.view("combat")["in_combat"], None
+    gives = read_ui.gives(win, moment)
+    if session.undo_command() == st.SPELL:
+        step = session.step_mark()                 # the cast this throw belongs to
     if combat or st.pay(session, sids) or moment.ends:
         more = {"ends": moment.ends} if moment.ends else {}
         result = (run or _run(win))("throw_damage", name=moment.name, sids=sids, **more)
         if not result.ok:
             return None
+        step = session.step_mark()
     what = "%s: %s" % (moment.name, st.button_text(tr, session, moment, extra) if not sids else tr("roll.word.damage"))
-    put(win, text, what)
+    put(win, text, what, rr.Press(rr.GIVES if gives else rr.PLAIN, (), tuple(notes), name=moment.name, more=(gives, step, "")), combat)
     st.forget(session)
     shown_again(win)
     return text
@@ -190,7 +207,7 @@ def row_damage(win, run, kind, oid, record="", extra=(), only=None, way=None):
 def after_press(win, run, moment, button):
     """A button under the last attack (package 87D N9): what it gives by a command, its own damage as a throw."""
     if button["formula"]:
-        put(win, rt._roll(button["formula"], rt.clean(moment.name), button["name"]), button["name"])
+        put(win, rt._roll(button["formula"], rt.clean(moment.name), rt.clean(button["name"]), fmt(win.session)), button["name"])
     r = (run or _run(win))("after_attack", where=button["where"], aid=button["aid"], lid=moment.lid or 0, iid=button["iid"])
     if r is not None and r.ok and button["again"]:         # package 88: the same roll to hit, the row does not go on
         rows = [h.row for h in moment.hits]
@@ -222,12 +239,13 @@ def free_attack(win, run, rid):
     if row is None or not weapon_ask.loaded(win, run, [row["weapon"]] if row["empty"] else []):
         return None
     named = dict(row, name=qm.attack_name(tr, dict(row, way=way_of(session, row))))
-    text, before = rt.attack(tr, [named], fmt(session), attack_parts(session)), session.character
+    with rl.noted() as notes:
+        text, before = rt.attack(tr, [named], fmt(session), attack_parts(session)), session.character
     result = run("free_attack", rid=rid)
     if result.ok:
         made(session, st.FREE, {"rid": rid}, before, session.view("combat")["in_combat"])
     if result.ok and text:
-        put(win, text, short(named["name"], named["to_hit"]))
+        put(win, text, short(named["name"], named["to_hit"]), rr.Press(rr.ATTACK, (rr.ATTACK, rid), tuple(notes), name=named["name"]), True)
     return result
 
 
@@ -273,12 +291,13 @@ def copy_standard(win, mid, record="", run=None):
     row = sdr.row(session, tr, mid)
     if row is None:
         return None
-    text, total = sdr.text(tr, row, record)
+    look = fmt(session)
+    text, total = sdr.text(tr, dict(row, lines=sdr.with_weapon(session, row, record)["lines"]) if look == rt.LABELS else row, record, look)
     if session.view("combat")["in_combat"]:
         result = (run or _run(win))("use_standard", mid=mid, record=record)
         if not result.ok:
             return None
-    put(win, text, short(row["name"], total))
+    put(win, text, short(row["name"], total), rr.Press(key=(qc.STANDARD, mid), name=row["name"]), session.view("combat")["in_combat"])
     return text
 
 
@@ -308,16 +327,17 @@ def copy_maneuver(win, mid, cmb=False, run=None, record="", alone=False, both=Fa
             return None
         row = dict(row, targets=n)
     _name, to_hit, _damage, check = row["weapons"][i]     # the message names that weapon
-    to_hit, sids = row["rows"][i]["to_hit"], ()
+    to_hit, sids, notes, done = row["rows"][i]["to_hit"], (), [], False
     if cmb:
-        text = rt.combat_maneuver(tr, row["name"], [(n or tr("attack.unarmed"), c) for n, _h, _d, c in row["weapons"]])
+        text = rt.combat_maneuver(tr, row["name"], [(n or tr("attack.unarmed"), c) for n, _h, _d, c in row["weapons"]], fmt(session))
         total = check
     else:
         named = st.maneuver_named(tr, dict(row, rows=[dict(r, with_lucky=alone or st.apart(session)) for r in row["rows"]]))
         mods = st.together_mods(tr, session, st.of_row(tr, session, "maneuver", mid, row["records"][i]))
-        text = rt.special(tr, named, i, fmt(session), attack_parts(session, alone), mods)
         whole = st.of_row(tr, session, "maneuver", mid, row["records"][i], whole=True, targets=row["targets"])
-        hurt, sids = _whole(win, whole, extra, both)
+        with rl.noted() as notes:
+            text = rt.special(tr, named, i, fmt(session), attack_parts(session, alone), mods)
+            hurt, sids = _whole(win, whole, extra, both)
         text = rt.NL.join(x for x in (text, hurt) if x)
         total = check if row["roll"] == "cmb" else to_hit
     combat, before = session.view("combat")["in_combat"], session.character
@@ -330,12 +350,15 @@ def copy_maneuver(win, mid, cmb=False, run=None, record="", alone=False, both=Fa
         result = (run or _run(win))("use_maneuver", **params)
         if not result.ok:
             return None
+        done = True
     if not cmb:
         made(session, st.MANEUVER, {k: v for k, v in params.items() if k != "sids"}, before, combat)
         if both and hurt:
             st.thrown(tr, session)
     if text:
-        put(win, text, short(row["name"], total) if row["roll"] != "none" else row["name"])
+        kind = rr.ATTACK if any(n.kind == rl.HIT for n in notes) else rr.PLAIN
+        put(win, text, short(row["name"], total) if row["roll"] != "none" else row["name"],
+            rr.Press(kind, (rr.ATTACK, row["records"][i]), tuple(notes), name=row["name"]), done and combat)
     else:
         say(win, tr("roll.nothing"))
     if not combat:
@@ -366,7 +389,8 @@ def _run(win):
 def copy_check(win, number, name):
     """A skill or a save."""
     tr, session = win.tr, win.session
-    put(win, rt.check(tr, session, number, name, fmt(session)), short(name, int(session.view("sources", number=number)["total"])))
+    put(win, rt.check(tr, session, number, name, fmt(session)), short(name, int(session.view("sources", number=number)["total"])),
+        rr.Press(key=(number,), name=name))
 
 
 def cell_extras(win, run, cell):

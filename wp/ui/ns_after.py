@@ -1,10 +1,13 @@
 """The buttons beside a weapon that come only when there is something to press (package 94 B.7): reload, both hands, what comes after a hit,
 which of several strikes hit; and the row of a last attack that was no weapon of the list. A part of the block of the attacks."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QHBoxLayout
+from PySide6.QtGui import QIntValidator
+from PySide6.QtWidgets import QHBoxLayout, QLineEdit
 
 from wp.app import number_cards as nc
+from wp.app import roll_read as rr
 from wp.app import strikes as st
+from wp.i18n import abbreviations as ab
 from wp.ui import attack_list as al
 from wp.ui import hover_card as hc
 from wp.ui import ns_kit as nk
@@ -15,10 +18,71 @@ from wp.ui import spell_damage_ui as spd
 from wp.ui import weapon_ask
 
 COL, HIT, EXTRA = "col", "hit", "extra"
+MOST_AC = 999                          # the field (UI, not a rule)
 
 
 class AfterStrike:
     """Needs of the block: _tr, session, moment, run, win, lay, scaled, widgets, _size."""
+
+    # ------------------------------------------------------------ the number of the throw (package 95R B4, C2)
+    def ac_field(self):
+        """"Enemy AC" in the head of the block: only while the own throws are read; empty = the player says it himself."""
+        f = self.enemy = QLineEdit()
+        f.setProperty("ns", "field")
+        f.setValidator(QIntValidator(0, MOST_AC, f))
+        f.setAlignment(Qt.AlignRight)
+        f.textEdited.connect(lambda text: rr.set_ac(self.session, int(text) if text.strip().isdigit() else None))
+        f.editingFinished.connect(self._ac_said)
+        f.hide()
+        return f
+
+    def _ac_said(self):
+        if self.session is not None and self.session.character is not None:
+            self.show_rows(self._tr, self.session)
+            self.changed()
+
+    def show_ac(self):
+        on = rr.on(self.session)
+        self.enemy.setVisible(on)
+        if not on:
+            return
+        ac = rr.of(self.session).ac
+        self.enemy.setPlaceholderText(ab.shown(self._tr("roll_read.ac")))
+        self.enemy.setToolTip(ab.shown(self._tr("roll_read.ac_tip")))
+        text = "" if ac is None else str(ac)
+        if self.enemy.text() != text:
+            self.enemy.setText(text)
+
+    def ac_width(self):
+        """What the field takes of the head (0 = it is not there)."""
+        if self.enemy.isHidden():
+            return 0
+        w = self.enemy.fontMetrics().horizontalAdvance(self.enemy.placeholderText()) + 2 * nk.px(self.scaled, "pad_x")
+        self.enemy.setFixedWidth(w)
+        return w + self.head.spacing()
+
+    def read_mark(self, rid, crit=None):
+        """The number of the last throw of this weapon stands before its crit; {key: button} "Hit" / "Missed" while nobody has said it."""
+        key, tr, out = (rr.ATTACK, rid), self._tr, {}
+        m = rr.mark(self.session, key)
+        if m is None:
+            return out
+        if crit is not None:
+            crit.parts.insert(0, (rr.short(tr, m), True))
+            crit.setToolTip(rr.text_of(tr, m))
+            crit.update()
+        if rr.asks(self.session, m):
+            for hit in (rr.HIT, rr.MISSED):
+                b = out["read:" + hit] = nk.Button(tr("roll_read." + hit), "small")
+                b.setToolTip(tr("roll_read.%s_tip" % hit))
+                b.clicked.connect(lambda _=False, h=hit: self._said_hit(key, h))
+        return out
+
+    def _said_hit(self, key, hit):
+        m = rr.say_hit(self.session, key, hit)
+        if m is not None and m.lid:
+            self.session.note_line(m.lid, rr.text_of(self._tr, m))
+        self.win.character_changed()
 
     def _extras(self, r, off, rid):
         """Small buttons in the row of their weapon, only when there is something to press."""
@@ -63,9 +127,12 @@ class AfterStrike:
         b = self._size(nk.Button(said, "b", "primary"), COL)
         hc.attach(b, nc.of_moment(tr, self.session, moment), sides=hc.UNDER)
         b.clicked.connect(lambda _=False: rc.throw_damage(self.win, self.run, moment))
-        for w in (name, self._size(nk.label(""), HIT), b):
+        m = rr.mark(self.session, (rr.ATTACK, moment.oid))
+        number = nk.label("" if m is None else "/".join(str(s.total) for s in m.strikes))
+        number.setToolTip("" if m is None else rr.text_of(tr, m))
+        for w in (name, self._size(number, HIT), b):
             line.addWidget(w)
-        more = dict(spd.others(self.win, self.run, moment), **self._after())
+        more = dict(self.read_mark(moment.oid), **spd.others(self.win, self.run, moment), **self._after())
         for w in more.values():
             line.addWidget(self._size(nk.paint(w, "ns", "small"), EXTRA))
         line.addStretch(1)

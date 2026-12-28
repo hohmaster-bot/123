@@ -4,6 +4,7 @@ columns of buttons: a press throws, the right button = the card with a rank more
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QLineEdit, QScrollArea, QVBoxLayout, QWidget
 
+from wp.app import roll_read as rr
 from wp.app import roll_text as rt
 from wp.app import skill_rows as sr
 from wp.i18n import numbers as num
@@ -207,6 +208,9 @@ class NewSkills(SkillsPage):
         b = self.buttons_of[key] = nk.Button(name, "b")
         nk.paint(b, "left", True)
         b.tail, b.tail_strong = num.signed(number) if number else "+0", True
+        read = rr.mark(self.session, ("ability:" + key[len("stat:"):] if key.startswith("stat:") else "skill:" + key,))
+        if read is not None:                   # package 95R: the number of the throw of this round
+            b.tail = "%s = %d" % (b.tail, read.strikes[0].total)
         return b
 
     def _stat(self, a, number):
@@ -214,7 +218,7 @@ class NewSkills(SkillsPage):
         name = tr("stat." + a)
         b = self._button("stat:" + a, name, number)
         b.setToolTip(tr("ns.skills.stat_tip", name=name, total=num.signed(number) if number else "+0"))
-        b.clicked.connect(lambda _=False: rc.put(win, rt.plain_check(tr("ns.skills.check", name=name), number), rc.short(tr("ns.skills.check", name=name), number)))
+        b.clicked.connect(lambda _=False: rc.put(win, rt.plain_check(tr("ns.skills.check", name=name), number, "", rc.fmt(self.session), ((tr("stat_short." + a), number),)), rc.short(tr("ns.skills.check", name=name), number), rr.Press(key=("ability:" + a,), name=name)))
         b.asked.connect(lambda: open_sources(win, "ability:" + a, b))
         return b
 
@@ -230,7 +234,7 @@ class NewSkills(SkillsPage):
             b.asked.connect(lambda: self.card(r, b))
             quick_drag.source(win, b, lambda _pos: quick_drag.cells(win, "skill", r.sid))
         else:
-            b.clicked.connect(lambda _=False: rc.put(win, rt.plain_check(r.name, r.number), rc.short(r.name, r.number)))
+            b.clicked.connect(lambda _=False: rc.put(win, rt.plain_check(r.name, r.number, "", rc.fmt(self.session)), rc.short(r.name, r.number), rr.Press(key=("skill:" + r.sid,), name=r.name)))
             b.asked.connect(lambda: self.untrained_card(r, b))
         return b
 

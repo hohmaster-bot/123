@@ -4,13 +4,15 @@ from PySide6.QtWidgets import QInputDialog
 
 from wp.app import creature_rolls as cr
 from wp.app import creature_view as cv
+from wp.app import roll_line as rl
+from wp.app import roll_read as rr
 from wp.app import roll_text as rt
 from wp.ui import roll_copy
 
 HP_MAX = 100000                        # the number field (UI, not a rule)
 
 
-def throw(win, run, made, always=False):
+def throw(win, run, made, always=False, notes=()):
     """made = creature_rolls.Throw, written with the numbers BEFORE the count goes on; always = the command also out of
     combat (package 89B: the throw uses the thing up)."""
     r = None
@@ -18,8 +20,17 @@ def throw(win, run, made, always=False):
         r = (run or roll_copy._run(win))(made.command, **made.params)
         if not r.ok:
             return r
-    roll_copy.put(win, made.text, made.what)
+    press = rr.Press(rr.ATTACK if any(n.kind == rl.HIT for n in notes) else rr.PLAIN, ("creature",) + tuple(str(v) for v in made.params.values()), tuple(notes),
+                     name=made.what.rpartition(" " + rt.die())[0] or made.what)
+    roll_copy.put(win, made.text, made.what, press, r is not None)
     return r
+
+
+def _struck(win, run, cid, index, **more):
+    b = _block(win, cid)
+    with rl.noted() as notes:
+        made = cr.strike(win.tr, b, index, roll_copy.fmt(win.session), **more)
+    return throw(win, run, made, b["attack"]["attacks"][index]["spends"], notes)
 
 
 def _block(win, cid):
@@ -27,14 +38,12 @@ def _block(win, cid):
 
 
 def attack(win, run, cid, index, pieces=1):
-    b = _block(win, cid)
-    return throw(win, run, cr.strike(win.tr, b, index, roll_copy.fmt(win.session), pieces), b["attack"]["attacks"][index]["spends"])
+    return _struck(win, run, cid, index, pieces=pieces)
 
 
 def free_attack(win, run, cid, index):
     """Out of turn (package 93): the reaction of the creature, the roll without the penalty of its earlier attacks."""
-    b = _block(win, cid)
-    return throw(win, run, cr.strike(win.tr, b, index, roll_copy.fmt(win.session), free=True), b["attack"]["attacks"][index]["spends"])
+    return _struck(win, run, cid, index, free=True)
 
 
 def damage(win, run, cid, index, pieces=1, mods=rt.PLAIN):
@@ -43,15 +52,15 @@ def damage(win, run, cid, index, pieces=1, mods=rt.PLAIN):
 
 
 def save(win, run, cid, key):
-    return throw(win, run, cr.save(win.tr, _block(win, cid), key))
+    return throw(win, run, cr.save(win.tr, _block(win, cid), key, roll_copy.fmt(win.session)))
 
 
 def skill(win, run, cid, index):
-    return throw(win, run, cr.skill(win.tr, _block(win, cid), index))
+    return throw(win, run, cr.skill(win.tr, _block(win, cid), index, roll_copy.fmt(win.session)))
 
 
 def cmb(win, run, cid):
-    return throw(win, run, cr.cmb(win.tr, _block(win, cid)))
+    return throw(win, run, cr.cmb(win.tr, _block(win, cid), roll_copy.fmt(win.session)))
 
 
 def set_hp(win, run, cid):

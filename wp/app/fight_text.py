@@ -125,9 +125,8 @@ def changes(tr, a, b):
 
 def title(tr, line, lang, ch):
     """What was done, by the player's names: the journal line of the step."""
-    if line.entries:
-        return journal_text.text(line.entries[0], lang, ch)
-    return journal_text.command_name(line.command, lang)
+    text = journal_text.text(line.entries[0], lang, ch) if line.entries else journal_text.command_name(line.command, lang)
+    return "%s: %s" % (text, line.note) if line.note else text             # package 95R: what the throw gave
 
 
 def view(session, tr):

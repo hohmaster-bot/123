@@ -38,15 +38,16 @@ def row(session, tr, mid):
     return next((r for r in rows(session, tr) if r["id"] == mid), None)
 
 
-def text(tr, r, record=""):
-    """(the text of the copy, the number): without a weapon or with the armed thing of the record."""
+def text(tr, r, record="", fmt=rt.ROLLS):
+    """(the text of the copy, the number): without a weapon or with the armed thing of the record; r["lines"] = its sources (with_weapon)."""
     number, shown = r["number"], rt.clean(r["name"])
     found = next((w for w in r["with"] if w[0] == record), None)
     if found is not None:
         _rid, weapon, number = found
         shown = "%s (%s)" % (shown, rt.clean(weapon))
-    roll = "/r %s%s \\ %s: %s" % (rt.die(), "%+d" % number if number else "", shown, tr("std.check"))
-    return roll + rt.NL + "%s: %s" % (rt.clean(r["name"]), rt.clean(r["text"])), number
+    if fmt == rt.LABELS:
+        return "%s. %s" % (rt.d20(shown, number, rt.lines_of(tr, r["lines"]), tr("std.check"), fmt), rt.clean(r["text"])), number
+    return rt.d20(shown, number, (), tr("std.check")) + rt.NL + "%s: %s" % (rt.clean(r["name"]), rt.clean(r["text"])), number
 
 
 def with_weapon(session, r, record):

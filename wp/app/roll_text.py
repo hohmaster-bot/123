@@ -3,17 +3,18 @@ comes from the existing views (the attack rows, the maneuver rows, the Sources o
 formula.
 
 Roll20: "/r <formula> \\ <free text>"; "[[...]]" is a roll inside a line; "[label]" stands right after a number or a die;
-"1d20cs>19" shows the die as a critical from 19 up. Two formats: "rolls" (a line a roll) and "labels" (one line, every
-part with its name). Negative numbers are "-2", never "+-2"; parts of 0 are left out."""
+"1d20cs>19" shows the die as a critical from 19 up. Two formats: "labels" (package 95R: the default for everybody who never chose; one
+line, every part with its short name, the shape in roll_line.py) and "rolls" (a line a roll, "/r"). Negative numbers are "-2", never
+"+-2"; parts of 0 are left out."""
 import re
 from typing import NamedTuple
 
-from wp.app import number_tips as nt
-from wp.app.attack_words import line_label
+from wp.app import roll_line as rl
 from wp.core import dice as dc
 from wp.rules_data import rules as rd
 
-ROLLS, LABELS = FORMATS = ("rolls", "labels")
+ROLLS, LABELS = ("rolls", "labels")
+FORMATS = (LABELS, ROLLS)             # as the list of the settings shows them
 ATTACK, DAMAGE, LUCKY = PARTS = ("attack", "damage", "lucky")
 TWICE = 2                              # the x2 of an ability: a word of the macro, no number of a rule
 FORBIDDEN = re.compile(r"[\[\]{}|\\@%&#?]")        # Roll20 reads these signs: never inside a label or a name
@@ -35,6 +36,12 @@ def _term(value, label=""):
     if not value:
         return ""
     return "%+d%s" % (int(value), "[%s]" % clean(label) if label and clean(label) else "")
+
+
+def number_box(total, parts=(), kind=rl.OTHER, row=None, crit=0):
+    """"[[1d20+4[BAB] ]]": a throw of the d20 with its named parts; crit = the die is shown as a critical from this number up."""
+    head = die() + ("cs>%d" % crit if crit and crit < rd.const("dice.d20_faces") else "")
+    return rl.box(head + _labelled(total, parts), kind, row)
 
 
 def _labelled(total, parts):
@@ -154,7 +161,7 @@ def damage(tr, row, mods=PLAIN, texts=(), fmt=ROLLS, instead=False):
     said = "".join(" (%s)" % clean(x) for x in texts if x) + ((" - " + tr("strike.instead")) if instead else "")
     if fmt == LABELS:
         formula = damage_formula(tr, row, lines_of(tr, row["damage_lines"]), mods)
-        return "%s: %s%s [[%s]]%s" % (name, damage_word(tr, row), words, formula, said)
+        return "%s, %s%s %s%s%s" % (name, damage_word(tr, row), words, rl.box(formula, rl.HURT, row), _type_words(tr, row, mods), said)
     row = dict(row, types=(mods.as_type,)) if mods.as_type else row
     types = " + ".join(clean(type_word(tr, t)) for t in _types(dict(row, parts=tuple(row["parts"]) + tuple(
         (d, f, t, n, "") for d, f, t, n in mods.adds))))
@@ -162,8 +169,24 @@ def damage(tr, row, mods=PLAIN, texts=(), fmt=ROLLS, instead=False):
                  damage_word(tr, row) + words + (", " + types if types else "") + _marks(row) + said)
 
 
-def _roll(formula, name, what):
+def _type_words(tr, row, mods):
+    """" (fire)": the types nobody named inside the box (the own dice of the attack have no label)."""
+    types = (mods.as_type,) if mods.as_type else tuple(t for t in row["types"] if t)
+    return " (%s)" % " + ".join(clean(type_word(tr, t)) for t in types) if types else ""
+
+
+def _roll(formula, name, what, fmt=ROLLS):
+    """A plain throw; in the labels look what is done stands before it."""
+    if fmt == LABELS:
+        return "%s %s" % (", ".join(x for x in (name, what) if x), rl.box(formula))
     return "/r %s \\ %s" % (formula, "%s: %s" % (name, what) if what else name)
+
+
+def d20(name, total, parts=(), what="", fmt=ROLLS):
+    """THE throw of a d20 with a number that is no attack: a check, a maneuver, a creature; parts = ((short name, value), ...)."""
+    if fmt == LABELS:
+        return "%s %s" % (", ".join(x for x in (name, what) if x), number_box(total, parts))
+    return _roll(die() + _term(total), name, what)
 
 
 def _notes(row, key):
@@ -173,7 +196,7 @@ def _notes(row, key):
 
 def lines_of(tr, rows):
     """[(label, value)] of hit_lines / damage_lines, in the words of the hover."""
-    return [(line_label(tr, label), value) for label, value, _sources in rows]
+    return [(rl.label(tr, label, sources), value) for label, value, sources in rows]
 
 
 def _rolls(tr, row, parts, mods=PLAIN):
@@ -191,22 +214,30 @@ def _rolls(tr, row, parts, mods=PLAIN):
     return out
 
 
+def crit_said(tr, row):
+    """"crit 19-20 x2, confirmation +0", and how far the weapon reaches."""
+    out = tr("attack.crit", range=threat(row["crit_range"]), mult=row["crit_mult"], bonus="%+d" % confirm_bonus(row))
+    return out + (", " + tr("card.feet", n=row["range_ft"]) if row.get("range_ft") else "")
+
+
 def _labels(tr, row, parts, mods=PLAIN):
-    out = []
+    out, name = [], clean(row["name"])
     if ATTACK in parts:
-        out.append("%s [[%s]]%s" % (tr("roll.word.attack"), hit_formula(row, lines_of(tr, row["hit_lines"])), _notes(row, "notes_hit")))
+        hit = number_box(row["to_hit"], lines_of(tr, row["hit_lines"]), rl.HIT, row, row["crit_range"])
+        out.append("%s %s, %s%s" % (name, hit, crit_said(tr, row), _notes(row, "notes_hit")))
     if DAMAGE in parts:
-        out.append("%s%s [[%s]]%s" % (tr("roll.word.damage"), mods_words(tr, mods),
-                                      damage_formula(tr, row, lines_of(tr, row["damage_lines"]), mods), _notes(row, "notes")))
+        formula = damage_formula(tr, row, lines_of(tr, row["damage_lines"]), mods)
+        out.append("%s%s %s%s%s" % (tr("roll.word.damage"), mods_words(tr, mods), rl.box(formula, rl.HURT, row), _type_words(tr, row, mods),
+                                    _notes(row, "notes")))
     if LUCKY in parts:
-        out.append("%s [[%scs>%d]]" % (tr("roll.word.lucky"), die(), row["lucky"]))
-    return ["%s: %s" % (clean(row["name"]), ", ".join(out))] if out else []
+        out.append("%s %d+ %s" % (tr("roll.word.lucky"), row["lucky"], number_box(0, (), rl.LUCKY, row, row["lucky"])))
+    return [", ".join(([] if ATTACK in parts else [name]) + out)] if out else []
 
 
 def attack(tr, rows, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
     """rows: the attack rows of one press (two weapons = both hands in one text), each with "name" already in words."""
     if fmt == LABELS:
-        return "; ".join(x for row in rows for x in _labels(tr, row, _hurting(row, parts, mods), mods))
+        return rl.JOIN.join(x for row in rows for x in _labels(tr, row, _hurting(row, parts, mods), mods))
     return NL.join(x for row in rows for x in _rolls(tr, row, _hurting(row, parts, mods), mods))
 
 
@@ -223,31 +254,39 @@ def maneuver(tr, name, rows, fmt=ROLLS, parts=(ATTACK, DAMAGE)):
     return attack(tr, shown, fmt, tuple(p for p in parts if p != LUCKY))
 
 
-def combat_maneuver(tr, name, rows):
+def combat_maneuver(tr, name, rows, fmt=ROLLS):
     """The check of the combat maneuver (trip and so on): the number of the maneuver row."""
-    return NL.join(_roll(die() + _term(cmb), "%s (%s)" % (clean(name), clean(weapon)), tr("roll.cmb")) for weapon, cmb in rows)
+    return NL.join(d20("%s (%s)" % (clean(name), clean(weapon)), cmb, (), tr("roll.cmb"), fmt) for weapon, cmb in rows)
 
 
 def check(tr, session, number, name, fmt=ROLLS):
     """A skill ("skill:<id>") or a save ("fort" ...): the total of its Sources view."""
     view = session.view("sources", number=number)
     total = int(view["total"])
-    if fmt != LABELS:
-        return _roll(die() + _term(total), clean(name), "")
-    parts = [(nt.row_name(tr, session, r), r["value"]) for r in view["rows"] if r["counted"] and r["value"]]
-    return "%s: [[%s%s]]" % (clean(name), die(), _labelled(total, parts))
+    return d20(clean(name), total, sources_of(tr, session, view), "", fmt)
 
 
-def plain_check(name, total, when=""):
+def sources_of(tr, session, view):
+    """((short name, value), ...) of a view "sources"."""
+    return tuple((rl.source(tr, session, r), r["value"]) for r in view["rows"] if r["counted"] and r["value"])
+
+
+def plain_check(name, total, when="", fmt=ROLLS, parts=()):
     """1d20 + a total counted by the card of the number: an ability, or a save with its condition (package 94 B.10)."""
-    return _roll(die() + _term(total), clean(name + (", " + when if when else "")), "")
+    return d20(clean(name + (", " + when if when else "")), total, parts, "", fmt)
 
 
-def number_check(tr, ch, feat, a):
+def number_check(tr, ch, feat, a, fmt=ROLLS):
     """1d20 + a number of the ability (package 88)."""
     from wp.model import class_view as cv
     n = next((x for x in feat.numbers if x.nid == a.rolls), None)
-    return _roll(die() + _term(cv.formula_value(ch, n.formula) if n is not None else 0), clean(a.name), "")
+    total = cv.formula_value(ch, n.formula) if n is not None else 0
+    return d20(clean(a.name), total, ((n.name or a.name, total),) if n is not None else (), "", fmt)
+
+
+def _cmb_parts(tr, entry):
+    """Where the number of a combat maneuver comes from, when the row of the weapon says it."""
+    return lines_of(tr, entry.get("cmb_lines") or ())
 
 
 def _strike(tr, row, name, fmt, parts, with_damage, extra_hit=0, mods=PLAIN):
@@ -275,12 +314,12 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
         damage = row["damage_mode"] != "none"
         if row.get("maneuver") and row["roll"] != "cmb":               # package 87D N10: the maneuver AND the attack
             _name, _hit, _damage, check = row["weapons"][i]
-            out.append(_roll(die() + _term(check), "%s: %s" % (weapon, clean(tr("std.maneuver." + row["maneuver"]))),
-                             tr("std.check")))
+            out.append(d20("%s: %s" % (weapon, clean(tr("std.maneuver." + row["maneuver"]))), check, _cmb_parts(tr, entry), tr("std.check"), fmt))
         if row["roll"] == "none":
             if damage:
                 word = tr("spell_what.heal").lower() if row.get("heals") else tr("roll.damage")       # package 91
-                out.append(_roll(damage_formula(tr, entry, mods=PLAIN if row.get("heals") else mods), weapon, word))
+                named = lines_of(tr, entry["damage_lines"]) if fmt == LABELS else None
+                out.append(_roll(damage_formula(tr, entry, named, PLAIN if row.get("heals") else mods), weapon, word, fmt))
             continue
         n = row["strikes"][i] * max(1, row.get("targets", 0))         # package 87A: so many targets, one press
         for k in range(n):
@@ -289,7 +328,7 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
                 label = "%s: %s" % (label, clean(tr("std.maneuver." + row["maneuver"])))
             if row["roll"] == "cmb":
                 _name, _hit, _damage, check = row["weapons"][i]
-                out.append(_roll(die() + _term(check), label, tr("roll.cmb")))
+                out.append(d20(label, check, _cmb_parts(tr, entry), tr("roll.cmb"), fmt))
             elif row.get("auto_hit"):                                  # package 87C: no roll, only its damage
                 if ATTACK in parts:
                     out.append("%s: %s" % (label, tr("special.roll.auto_hit")))

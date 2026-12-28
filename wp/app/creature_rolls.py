@@ -4,6 +4,7 @@ label. The numbers come from the view "summons" (wp/model/summons.py), never fro
 import re
 from typing import NamedTuple
 
+from wp.app import roll_line as rl
 from wp.app import roll_text as rt
 from wp.app import throw_rows as tr_rows
 from wp.model import attack_view as av
@@ -40,6 +41,12 @@ def parts(text):
 def attack_words(row):
     """The name of a row: its name, or the text the player wrote."""
     return row["name"] or row["text"]
+
+
+def _made(tr, block, index, fmt, **more):
+    """The row of an attack for the text: with labels the name of the creature stands before everything."""
+    row = attack_row(tr, block, index, **more)
+    return dict(row, name=attack_words(block["attack"]["attacks"][index])) if fmt == rt.LABELS else row
 
 
 def attack_row(tr, block, index, maxed=False, free=False):
@@ -79,14 +86,15 @@ def _say(row):
 def strike(tr, block, index, fmt=rt.ROLLS, pieces=1, free=False):
     """The attack; pieces = an attack of all pieces of a reference card: a roll each."""
     row = attack_row(tr, block, index, free=free)
-    text = rt.NL.join([rt.attack(tr, [row], fmt, (rt.ATTACK,)) + _say(row)] * max(1, int(pieces)))
+    said = _made(tr, block, index, fmt, free=free)
+    text = _its(block, rt.NL.join([rt.attack(tr, [said], fmt, (rt.ATTACK,)) + _say(row)] * max(1, int(pieces))), fmt)
     return Throw(text, "%s %s%+d" % (row["name"], rt.die(), row["to_hit"]) + (" x%d" % pieces if pieces > 1 else ""),
                  "creature_attack", dict({"cid": block["head"]["id"], "attack": index}, **({"free": True} if free else {})))
 
 
 def hurt(tr, block, index, fmt=rt.ROLLS, mods=rt.PLAIN, pieces=1):
-    row = attack_row(tr, block, index)
-    text = rt.NL.join([rt.damage(tr, row, mods, row["said"], fmt)] * max(1, int(pieces)))
+    row = _made(tr, block, index, fmt)
+    text = _its(block, rt.NL.join([rt.damage(tr, row, mods, row["said"], fmt)] * max(1, int(pieces))), fmt)
     name = "%s: %s" % (attack_words(block["attack"]["attacks"][index]), damage_label(block, index))
     return _other(block, HURT, name, text, attack=index)
 
@@ -101,13 +109,13 @@ def press(tr, session, block, fid, aid, asked=None, fmt=rt.ROLLS):
     f, a = ac.find(ch, fid, aid)
     row = cg.press_row(ch, cr_, f, a, sm.numbers(ch, cr_), asked)
     one = dict(block, attack=dict(block["attack"], attacks=(row,)))
-    made = attack_row(tr, one, 0)
+    made, whole = _made(tr, one, 0, fmt), attack_row(tr, one, 0)
     out = []
     if row["bonus"] is not None:
         out.append(rt.attack(tr, [made], fmt, (rt.ATTACK,)) + _say(made))
     if row["damage"]:
         out.append(rt.damage(tr, made, rt.PLAIN, made["said"], fmt))
-    return Throw(rt.NL.join(out), made["name"], "creature_press",
+    return Throw(_its(block, rt.NL.join(out), fmt) if out else "", whole["name"], "creature_press",
                  {"cid": block["head"]["id"], "fid": fid, "aid": aid, "asked": asked})
 
 
@@ -116,20 +124,24 @@ def _other(block, what, name, text, **more):
                  dict({"cid": block["head"]["id"], "what": what, "name": name}, **more))
 
 
-def _check(block, what, name, total):
-    full = "%s: %s" % (rt.clean(block["head"]["name"]), rt.clean(name))
-    return _other(block, what, "%s %s" % (name, "%+d" % total if total else "0"),
-                  "/r %s%s \\ %s" % (rt.die(), "%+d" % total if total else "", full))
+def _check(block, what, name, total, fmt=rt.ROLLS):
+    full = rt.clean(name) if fmt == rt.LABELS else "%s: %s" % (rt.clean(block["head"]["name"]), rt.clean(name))
+    return _other(block, what, "%s %s" % (name, "%+d" % total if total else "0"), _its(block, rt.d20(full, total, fmt=fmt), fmt))
 
 
-def save(tr, block, key):
-    return _check(block, SAVE, tr("number." + key), block["defence"]["saves"][key] or 0)
+def _its(block, text, fmt):
+    """In the look with labels the throw is the creature's: its own name in bold, not the hero's."""
+    return rl.whose(rt.clean(block["head"]["name"]), text) if fmt == rt.LABELS else text
 
 
-def skill(tr, block, index):
+def save(tr, block, key, fmt=rt.ROLLS):
+    return _check(block, SAVE, tr("number." + key), block["defence"]["saves"][key] or 0, fmt)
+
+
+def skill(tr, block, index, fmt=rt.ROLLS):
     name, total = block["skills"][index]
-    return _check(block, SKILL, name, total)
+    return _check(block, SKILL, name, total, fmt)
 
 
-def cmb(tr, block):
-    return _check(block, CMB, tr("creature.cmb"), block["attack"]["cmb"] or 0)
+def cmb(tr, block, fmt=rt.ROLLS):
+    return _check(block, CMB, tr("creature.cmb"), block["attack"]["cmb"] or 0, fmt)

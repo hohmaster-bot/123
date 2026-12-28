@@ -45,6 +45,7 @@ class FightLine:
     after: Any
     cancelled: bool = False
     params: Any = None                 # package 87A: what the command was called with (the damage of an attack)
+    note: str = ""                     # package 95R: what the throw of this line gave ("18 + 5 = 23"), read from Roll20
 
     @property
     def round(self):
@@ -132,6 +133,30 @@ class Steps:
         for what, was, now in more:
             self._fight += (FightLine(self._fight_next, GAUGE_LINE, now.log[-1:], was, now, params=dict(what)),)
             self._fight_next += 1
+
+    # -------------------------------------------------------------- what came after a step (package 95R)
+    def note_line(self, lid, text):
+        """The number of the throw beside the words of its line; no step of its own."""
+        self._fight = tuple(replace(x, note=text) if x.lid == lid else x for x in self._fight)
+
+    def step_mark(self):
+        """The last step of the undo as it is now (into_step)."""
+        return (self._undo[-1][0], self.character) if self._undo else None
+
+    def into_step(self, mark, command, **params):
+        """A command that belongs to the step `mark` (the number of its own throw came a moment later): one undo with it. When something
+        else was done since, or without a mark, it is an ordinary step."""
+        if mark is None or not self._undo or self._undo[-1][0] is not mark[0] or self.character is not mark[1]:
+            return self.dispatch(command, **params)
+        undo, redo, fight = self._undo, self._redo, self._fight
+        r = self.dispatch(command, **params)
+        if not r.ok or self._undo is undo and self._fight is fight:
+            return r
+        self._undo, self._redo = undo, redo
+        if len(self._fight) > len(fight) and fight:
+            last = fight[-1]
+            self._fight = fight[:-1] + (replace(last, after=self.character) if last.after is mark[1] else last,)
+        return r
 
     def map_steps(self, read):
         """Every kept state through `read` (a catalog change that is not undone: wp/app/group_follow.py)."""

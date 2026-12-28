@@ -157,7 +157,22 @@ def _whole(m):
     return {"maxed": sp.max_damage, "doubled": sp.damage_double, "halved": sp.damage_half}
 
 
+def _cmb_lines(ch, a):
+    """Package 95R: where the number of a combat maneuver with this weapon comes from (attack_view.record_cmb)."""
+    from wp.model import stats_view as stv
+    gained = int(a.cmb) - int(stv.cmb(ch).total)
+    return source_lines(ch, tuple(av.Line(label, v) for label, v in stv.cmb(ch).lines if v) + ((av.Line("bonuses", gained, (a.group,)),) if gained else ()))
+
+
 def maneuver_row(ch, m):
+    facts = _maneuver_row(ch, m)
+    if facts["roll"] == "cmb" or facts.get("maneuver"):
+        views = [w.view for w in m.weapons if w.view is not None]
+        facts["rows"] = tuple(dict(r, cmb_lines=_cmb_lines(ch, a)) for r, a in zip(facts["rows"], views))
+    return facts
+
+
+def _maneuver_row(ch, m):
     record = next((x for x in ch.maneuvers if x.mid == m.mid), None)
     return {"kind": "maneuver", "id": m.mid, "name": m.name, "available": bool(m.available),
             **sr.facts(ch, record, m), "per_natural": spc.of(record).per_natural,

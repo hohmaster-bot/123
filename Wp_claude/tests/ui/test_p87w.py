@@ -7,6 +7,7 @@ from dataclasses import replace
 
 from _p87_kit import CENTRE, Key, fighter, kit, sw  # noqa: E402  (it puts the paths)
 from _runner import Suite  # noqa: E402
+import old_rolls  # noqa: E402,F401  the exact lines of the old look
 
 from PySide6.QtCore import QPoint, Qt  # noqa: E402
 

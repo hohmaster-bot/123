@@ -9,6 +9,7 @@ from wp.roll20 import client as cl
 from wp.roll20 import page
 
 THROW, OPEN, CHECK, STOP = "throw", "open", "check", "stop"
+READ, TRY = "read", "try"               # package 95R: a line whose own message is read; the same for the button "Check"
 FAILED = "failed"                       # the browser could not be started
 
 
@@ -46,6 +47,8 @@ class Worker(threading.Thread):
                 return cl.Result(cl.BUSY if self.client.open() == cl.BUSY else cl.OK, {})
             if time.monotonic() - when > self.stale_s:       # a throw of long ago is not a surprise later
                 return cl.Result(cl.NO_TAB, {})
+            if job in (READ, TRY):             # one line, as many rolls as there are boxes in it
+                return self.client.read(lines[0], page.rolls_in(lines[0]))
             return self.client.throw(lines, look=job == CHECK)
         except Exception:                      # noqa: BLE001 - the thread never dies of a browser
             return cl.Result(FAILED if job == OPEN else cl.UNSURE, {})

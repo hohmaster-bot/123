@@ -8,6 +8,7 @@ from wp.model import class_view
 from wp.model import throws as th
 
 SAVES = ("fort", "ref", "will")
+OWN_CASES = ("", "living", "self")     # package 95R: a healing of these cases may be the hero's own (roll_read.py)
 OPTION = "@option"                     # the words of the chosen option stand here
 HITS = th.HITS
 
@@ -131,7 +132,7 @@ def of_spell(tr, ch, spell, ticks=(), metamagic="", case=0):
     said += [tr("spell_card.save", v=spell.save)] if spell.save and found else []
     row = _row(ch, spell.name, hit, parts, said + list(notes(ch, ticks, spell.circle)), bool(meta is not None and meta.damage_max),
                spell.counts_attack, hurts)
-    row.update(word=spt.word(tr, found) if found and spt.what(found) else "", times=spt.times(found) if found else 1,
+    row.update(gives=(spt.what(found), spt.case(found)) if found and spt.case(found) in OWN_CASES else ("", ""), word=spt.word(tr, found) if found and spt.what(found) else "", times=spt.times(found) if found else 1,
                at_once=bool(found) and spt.at_once(found), apart=not hit or not hurts)
     more = class_view.spell_hit(ch) if hit else ()           # package 90: the passion of the pyromancy
     return dict(row, to_hit=row["to_hit"] + sum(n for _x, n in more),
