@@ -1578,8 +1578,9 @@
      "kind": "buff",
      "rounds": "10 * level",
      "escape_dc": "",
-     "made": "auto",
-     "text": "The subject's outline appears blurred, shifting, and wavering. This distortion grants the subject concealment (20% miss chance). A see invisibility spell does not counteract the blur effect, but a true seeing spell does. Opponents that cannot see the subject ignore the spell's effect (though fighting an unseen opponent carries penalties of its own)."
+     "made": "hand",
+     "text": "The subject's outline appears blurred, shifting, and wavering. This distortion grants the subject concealment (20% miss chance). A see invisibility spell does not counteract the blur effect, but a true seeing spell does. Opponents that cannot see the subject ignore the spell's effect (though fighting an unseen opponent carries penalties of its own).",
+     "status": "blur"
     }
    ]
   },
@@ -5112,8 +5113,9 @@
      "kind": "buff",
      "rounds": "level",
      "escape_dc": "",
-     "made": "auto",
-     "text": "The subject of this spell appears to be about 2 feet away from its true location. The creature benefits from a 50% miss chance as if it had total concealment. Unlike actual total concealment, displacement does not prevent enemies from targeting the creature normally. True seeing reveals its true location and negates the miss chance."
+     "made": "hand",
+     "text": "The subject of this spell appears to be about 2 feet away from its true location. The creature benefits from a 50% miss chance as if it had total concealment. Unlike actual total concealment, displacement does not prevent enemies from targeting the creature normally. True seeing reveals its true location and negates the miss chance.",
+     "status": "displacement"
     }
    ]
   },
@@ -5922,7 +5924,18 @@
    "save": "",
    "sr": "",
    "book": "PFRPG Core",
-   "area": ""
+   "area": "",
+   "status_block": [
+    {
+     "name": "Энтропийный щит",
+     "kind": "buff",
+     "rounds": "10 * level",
+     "escape_dc": "",
+     "status": "entropic_shield",
+     "made": "hand",
+     "text": "Только против дальних атак, для которых нужен бросок атаки. Враг попал по Вам: бросьте d100 кнопкой «Промах 20 %» в «Можно сейчас». В КД и урон не считается."
+    }
+   ]
   },
   {
    "id": "erase",
@@ -18104,7 +18117,7 @@
    "circle": 1,
    "school": "divination",
    "mana_cost": null,
-   "description": "You gain temporary, intuitive insight into the immediate future during your next attack. Your next single attack roll (if it is made before the end of the next round) gains a +20 insight bonus. Additionally, you are not affected by the miss chance that applies to attackers trying to strike a concealed target.",
+   "description": "You gain temporary, intuitive insight into the immediate future during your next attack. Your next single attack roll (if it is made before the end of the next round) gains a +20 insight bonus. Additionally, you are not affected by the miss chance that applies to attackers trying to strike a concealed target. In this game (rule of the owner): the bonus is +5 for each full 5 caster levels, at least +5, instead of +20; it is gone after that one roll.",
    "classes": [
     "sorcerer",
     "wizard",
@@ -18124,7 +18137,18 @@
    "save": "",
    "sr": "",
    "book": "PFRPG Core",
-   "area": ""
+   "area": "",
+   "status_block": [
+    {
+     "name": "Верный удар",
+     "kind": "buff",
+     "rounds": "",
+     "escape_dc": "",
+     "status": "true_strike",
+     "made": "hand",
+     "text": "Следующий бросок атаки (оружие, луч, колесо) получает бонус предвидения: +5 за каждые полные 5 уровней заклинателя, не меньше +5. Держится до этого броска: 1 бросок. При ударе двумя оружиями бонус только у первого броска. Скрытность цели (шанс промаха) Вам не мешает."
+    }
+   ]
   },
   {
    "id": "undeath_to_death",
@@ -69896,7 +69920,18 @@
    "save": "none",
    "sr": "no",
    "book": "Blood Of Shadows",
-   "area": ""
+   "area": "",
+   "status_block": [
+    {
+     "name": "Щит тьмы",
+     "kind": "buff",
+     "rounds": "level",
+     "escape_dc": "",
+     "status": "shield_of_darkness",
+     "made": "hand",
+     "text": "Полная маскировка; не действует против тех, кто видит в магической тьме. Враг попал по Вам: бросьте d100 кнопкой «Промах 50 %» в «Можно сейчас». В КД и урон не считается."
+    }
+   ]
   },
   {
    "id": "spotlight",

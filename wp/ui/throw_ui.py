@@ -44,7 +44,7 @@ def _texts(tr, session, moment, spell, both):
     row = moment.hits[0].row
     if row["hit"]:
         n = len(moment.hits)               # package 91: every ray has a roll to hit of its own
-        rows = [row] if n == 1 else [dict(row, name="%s %d/%d" % (row["name"], i + 1, n)) for i in range(n)]
+        rows = [row] if n == 1 else [dict(row, name="%s %d/%d" % (row["name"], i + 1, n), **(st.later_hit(tr, moment) if i else {})) for i in range(n)]
         text, what = rt.attack(tr, rows, rc.fmt(session), rc.attack_parts(session, both)), rc.short(row["name"], row["to_hit"])
     elif spell and not both:
         text, what = "", ""

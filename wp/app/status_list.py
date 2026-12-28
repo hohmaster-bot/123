@@ -157,6 +157,8 @@ def title(tr, it):
 def info(tr, it):
     key, values = it.info
     parts = [tr(key, values=values)] if key else []
+    if it.what == STATUS and it.active and getattr(it.data, "one_roll", False):
+        parts = [tr("status.one_roll")]             # instead of "attacks: 1" and of rounds
     if it.charges:
         parts.append("%d/%d" % tuple(it.charges))
     return ", ".join(parts)

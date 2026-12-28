@@ -181,7 +181,7 @@ def use_maneuver(ch, mid="", record="", targets=None, sids=()):
         new = replace(new, iterative_count=count)
     info.update(iterative=pen, count=count, spent=spent)
     if ch.in_combat and spc.of(m).roll != spc.NO_ROLL:     # counted before what it gives: not itself
-        new = shield_drop.after(counted.after_attack(new, gid), used)
+        new = shield_drop.after(counted.after_attack(new, gid, hits=spc.of(m).roll == "" and not spc.of(m).auto_hit), used)
         new = weapon_props.shot(new, {entry.item} | ({entry.second.weapon} if entry.second is not None else set()))
         new = movement.attacked(new)
     new = movement.pressed(movement.used(new, mid), m, info)       # package 87A: after its numbers, before what it gives

@@ -50,8 +50,19 @@ def view(ch, gid):
 
 
 def free(ch):
-    """The character as a free attack sees it: no counted status at all (it takes nothing and gets nothing)."""
-    return _switched(ch, lambda s: False)
+    """The character as a free attack sees it: no counted status at all (it takes nothing and gets nothing); only what lasts for ONE roll
+    to hit (Status.one_roll, package 95R: "the next attack roll") acts on it."""
+    return _switched(ch, lambda s: s.one_roll)
+
+
+def once(ch):
+    """Is something on that only the next single roll to hit has (package 95R, True Strike)?"""
+    return any(s.one_roll and is_counted(s) and ef.is_effective(s) for s in ch.statuses)
+
+
+def later(ch):
+    """The character as the second and every further roll of one press sees it."""
+    return _switched(ch, lambda s: not s.one_roll)
 
 
 def holds_series(ch, gid):
@@ -60,11 +71,12 @@ def holds_series(ch, gid):
                and (s.ignores_iterative or any(e.target == NO_ITERATIVE for e in s.effects)) for s in ch.statuses)
 
 
-def after_attack(ch, gid):
-    """One press = one attack: every counted status that fits gives 1 away; at 0 it goes."""
+def after_attack(ch, gid, hits=True, free=False):
+    """One press = one attack: every counted status that fits gives 1 away; at 0 it goes. hits = False: a maneuver without a roll to hit
+    leaves what waits for one; free = True: a free attack takes only that."""
     out, changed = [], False
     for s in ch.statuses:
-        if is_counted(s) and ef.is_effective(s) and fits(ch, s, gid):
+        if is_counted(s) and ef.is_effective(s) and fits(ch, s, gid) and (hits if s.one_roll else not free):
             s = ef.deactivate(s) if left(s) <= 1 else replace(s, attacks_used=s.attacks_used + 1)
             changed = True
         out.append(s)

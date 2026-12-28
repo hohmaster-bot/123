@@ -23,6 +23,6 @@ def use_standard(ch, mid="", record=""):
     if ch.in_combat:
         gid = used.group if used is not None else None
         count = ch.iterative_count + (0 if counted.holds_series(ch, gid) else 1)
-        new = counted.after_attack(replace(new, iterative_count=count), gid)
+        new = counted.after_attack(replace(new, iterative_count=count), gid, hits=False)
         info["count"] = count
     return commit(new, "use_standard", "standard maneuver %s" % mid, info)

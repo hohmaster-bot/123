@@ -309,6 +309,12 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
     entries = row["rows"]
     every = range(len(entries)) if row["per_natural"] else (index,)
     pairs = row.get("seconds") or (None,) * len(entries)          # package 87B: the second weapon of a paired technique
+    rolled = []                                                   # package 95R: what lasts for one roll to hit is only in the first
+
+    def struck(entry, *args):
+        got = _strike(tr, dict(entry, **entry["later"]) if rolled and entry.get("later") else entry, *args)
+        rolled.append(1)
+        return got
     for i, entry in [(i, x) for i in every for x in (entries[i], pairs[i]) if x is not None]:
         weapon = "%s (%s)" % (name, clean(row["weapon_names"][i] if entry is entries[i] else entry["name"]))
         damage = row["damage_mode"] != "none"
@@ -335,12 +341,12 @@ def special(tr, row, index, fmt=ROLLS, parts=(ATTACK, DAMAGE), mods=PLAIN):
                 if DAMAGE in parts:
                     out.append(_strike(tr, entry, label, fmt, (DAMAGE,), damage, mods=mods))
             else:
-                out.append(_strike(tr, entry, label, fmt, parts, damage, mods=mods))
+                out.append(struck(entry, label, fmt, parts, damage, 0, mods))
         for k in range(row["extra"] * max(1, row.get("targets", 0))):
             label = tr("special.roll.extra", name=weapon)
             if row["extra"] * max(1, row.get("targets", 0)) > 1:
                 label = "%s %d/%d" % (label, k + 1, row["extra"] * max(1, row.get("targets", 0)))
-            out.append(_strike(tr, entry, label, fmt, parts, damage, row["extra_hit"], mods))
+            out.append(struck(entry, label, fmt, parts, damage, row["extra_hit"], mods))
     word, hit, more = row.get("if") or ("", 0, "")
     more = row["if_more"][index] if row.get("if_more") else more
     if word and (hit or more) and ATTACK in parts:       # package 87A: a condition the program cannot know, said only

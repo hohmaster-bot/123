@@ -170,6 +170,15 @@ def row_entry(sp, row, index):
                 duration=ef.INFINITE, duration_text=str(getattr(sp, "duration", "") or ""), nominal_rounds=0)
 
 
+def _at_cast(ch, entry):
+    """What lasts for one roll has the number of its cast: the formulas are read at the caster level now (package 95R, True Strike)."""
+    if not entry.get("one_roll"):
+        return entry
+    from wp.model import classes, formulas
+    then = replace(ch, level=classes.caster_level(ch))
+    return dict(entry, effects=[dict(e, value=formulas.safe_value(e.get("value", 0), then)) for e in entry["effects"]])
+
+
 @command
 def spell_status(ch, spid="", index=0, timer=False, ticks=None, end=""):
     """A spell's own status: a buff on oneself for the rounds of its formula (or until the picked end, package 72), or
@@ -179,7 +188,7 @@ def spell_status(ch, spid="", index=0, timer=False, ticks=None, end=""):
     if n is not None and n <= 0:
         raise CommandError("status %s: the formula gives %d rounds" % (row.name, n), "status_rounds_positive",
                            values=(n,))
-    st, ticks = long_rule(_built(row_entry(sp, row, int(index)), n, bool(timer), SPELL + sp.spid, str(end or "")), n)
+    st, ticks = long_rule(_built(_at_cast(ch, row_entry(sp, row, int(index))), n, bool(timer), SPELL + sp.spid, str(end or "")), n)
     new, sid = _put_on(ch, st, ticks, bool(end) or ticks is not None)
     return commit(new, "spell_status", "%s %s %s%s" % (sp.spid, row.name, "timer" if timer else "self",
                                                        " until ended" if st.nominal_rounds else ""),

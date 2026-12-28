@@ -65,6 +65,7 @@
   {"id": "weapons.range_pick_ft", "value": 10, "type": "int", "group": "weapons", "unit": "ft", "description": "range per 'range +10 ft' pick", "label": "rules.weapons.range_pick_ft", "min": 0, "max": 1000000},
   {"id": "weapons.durability_specialist_pct", "value": 30, "type": "int", "group": "weapons", "unit": "percent", "description": "hardness per specialist pick", "label": "rules.weapons.durability_specialist_pct", "min": 0, "max": 1000000},
   {"id": "weapons.durability_expert_pct", "value": 70, "type": "int", "group": "weapons", "unit": "percent", "description": "hardness per expert pick", "label": "rules.weapons.durability_expert_pct", "min": 0, "max": 1000000},
+  {"id": "dice.d100_faces", "value": 100, "type": "int", "group": "weapons", "unit": "faces", "description": "the d100 of a miss chance (package 95R)", "label": "rules.dice.d100_faces", "min": 1, "max": 1000000},
   {"id": "dice.d20_faces", "value": 20, "type": "int", "group": "weapons", "unit": "faces", "description": "the d20 (crit base range 20+)", "label": "rules.dice.d20_faces", "min": 0, "max": 1000000},
   {"id": "weapons.bow_lack_attack", "value": -2, "type": "int", "group": "weapons", "unit": "penalty", "description": "to hit with a bow made for more Str than one has (package 87D)", "label": "rules.weapons.bow_lack_attack", "min": -1000000, "max": 0},
   {"id": "weapons.keen_multiplier", "value": 2, "type": "int", "group": "weapons", "unit": "", "description": "keen multiplies the BASE crit range", "label": "rules.weapons.keen_multiplier", "min": 0, "max": 1000000},

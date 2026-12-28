@@ -22,6 +22,7 @@
     "proficient": "the weapon counts as qualified: no penalty, no techniques (package 89B); a weapon limit counts; write 1",
     "masterwork_held": "a held weapon hits at least as a masterwork one (package 89B); write 1",
     "craft_trained": "added to every advanced or specialised craft (package 89B)",
+    "miss_chance": "the chance in percent that an attack on the hero misses all the same (Blur 20, Displacement 50; package 95R): a button that throws the d100; the largest one counts; never in the AC or a damage; the note = against what",
     "no_dodge": "no dodge bonus counts (package 83); the value is not used, write 1",
     "creature_rounds": "above 0: the rounds of the creatures you called do not run out (package 91); write 1",
     "stat_guard": "above 0: while HP and BP are above 0 only injuries lower a characteristic: a warning at the damage (package 91); write 1",

@@ -17,6 +17,7 @@ from wp.catalog.feats_catalog import has_flag
 from wp.catalog.weapons_catalog import is_light
 from wp.core import effects as ef
 from wp.model import attack_view as av
+from wp.model import counted
 from wp.model import hands as hd
 from wp.model import records as rec
 from wp.model import items as itm
@@ -100,13 +101,13 @@ def combination(ch, rid):
     first = av.attack(ch, replace(main_rec, grip=av.ONE))
     if main_rec.twf_off:
         off_rec = replace(_record(ch, main_rec.twf_off), grip=av.OFF)
-        second, lights = av.attack(ch, off_rec), [x for x in (main_item, _item(ch, off_rec.item, off_rec.group)) if is_light(x)]
+        second, lights = av.attack(counted.later(ch), off_rec), [x for x in (main_item, _item(ch, off_rec.item, off_rec.group)) if is_light(x)]
         light, name = bool(lights), next((x.name for x in lights if x is not None), "")
     else:                              # double weapon: the other end
         light, name = True, ""
         off_rec = AttackRecord(rid=main_rec.rid + ":off", item=main_rec.item, group=main_rec.group,
                                grip=av.ONE, stat=main_rec.stat)
-        second = replace(av.attack(ch, off_rec), dice=av.dice_row(main_item, 2))
+        second = replace(av.attack(counted.later(ch), off_rec), dice=av.dice_row(main_item, 2))
     feat = has_flag(ch, TWF_FLAG) or not main_rec.twf_off and main_item.twf_trained      # package 93: a staff that needs no feat
     first, second, a, b = _penalised(first, second, light, feat, reduction(ch))
     return TwfView(main=first, off=second, main_penalty=a, off_penalty=b, light_off=light, feat=feat, light_name=name,

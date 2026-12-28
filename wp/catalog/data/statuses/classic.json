@@ -857,6 +857,142 @@
     }
    ],
    "text": "+4 бонус щита к КД (и против бестелесных касаний); НЕВОСПРИИМЧИВОСТЬ к «Волшебной стреле» (Magic Missile), направленной в вас - текстом."
+  },
+  {
+   "id": "true_strike",
+   "name": "Верный удар",
+   "name_en": "True Strike",
+   "sample": false,
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "infinite",
+   "effects": [
+    {
+     "target": "attack",
+     "value": "5 * max(1, floor(level / 5))",
+     "note": "Верный удар",
+     "btype": "insight"
+    }
+   ],
+   "text": "Следующий бросок атаки (оружие, луч, колесо) получает бонус предвидения: +5 за каждые полные 5 уровней заклинателя, не меньше +5. Держится до этого броска: 1 бросок. При ударе двумя оружиями бонус только у первого броска. Скрытность цели (шанс промаха) Вам не мешает.",
+   "attacks": 1,
+   "one_roll": true
+  },
+  {
+   "id": "blur",
+   "name": "Размытость",
+   "name_en": "Blur",
+   "sample": false,
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "miss_chance",
+     "value": 20,
+     "note": "Размытость"
+    }
+   ],
+   "text": "Враг попал по Вам: бросьте d100 кнопкой «Промах 20 %» в «Можно сейчас». В КД и урон не считается."
+  },
+  {
+   "id": "displacement",
+   "name": "Смещение",
+   "name_en": "Displacement",
+   "sample": false,
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "miss_chance",
+     "value": 50,
+     "note": "Смещение"
+    }
+   ],
+   "text": "Враг попал по Вам: бросьте d100 кнопкой «Промах 50 %» в «Можно сейчас». В КД и урон не считается."
+  },
+  {
+   "id": "entropic_shield",
+   "name": "Энтропийный щит",
+   "name_en": "Entropic Shield",
+   "sample": false,
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "miss_chance",
+     "value": 20,
+     "note": "Энтропийный щит: только дальние атаки"
+    }
+   ],
+   "text": "Только против дальних атак, для которых нужен бросок атаки. Враг попал по Вам: бросьте d100 кнопкой «Промах 20 %» в «Можно сейчас». В КД и урон не считается."
+  },
+  {
+   "id": "shield_of_darkness",
+   "name": "Щит тьмы",
+   "name_en": "Shield Of Darkness",
+   "sample": false,
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "miss_chance",
+     "value": 50,
+     "note": "Щит тьмы: кроме видящих в магической тьме"
+    }
+   ],
+   "text": "Полная маскировка; не действует против тех, кто видит в магической тьме. Враг попал по Вам: бросьте d100 кнопкой «Промах 50 %» в «Можно сейчас». В КД и урон не считается."
+  },
+  {
+   "id": "concealing_amorpha",
+   "name": "Скрывающая аморфа",
+   "name_en": "Concealing Amorpha",
+   "sample": false,
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "miss_chance",
+     "value": 20,
+     "note": "Скрывающая аморфа"
+    }
+   ],
+   "text": "Враг попал по Вам: бросьте d100 кнопкой «Промах 20 %» в «Можно сейчас». В КД и урон не считается."
+  },
+  {
+   "id": "concealing_amorpha_greater",
+   "name": "Скрывающая аморфа, высшая",
+   "name_en": "Concealing Amorpha, Greater",
+   "sample": false,
+   "module": "classic",
+   "made": "hand",
+   "kind": "buff",
+   "source_kind": "spell",
+   "duration": "ticks",
+   "effects": [
+    {
+     "target": "miss_chance",
+     "value": 50,
+     "note": "Скрывающая аморфа, высшая"
+    }
+   ],
+   "text": "Враг попал по Вам: бросьте d100 кнопкой «Промах 50 %» в «Можно сейчас». В КД и урон не считается."
   }
  ]
 }

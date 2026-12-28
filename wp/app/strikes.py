@@ -19,6 +19,7 @@ from wp.app import throw_rows as tw
 from wp.app.strike_after import after_buttons
 from wp.core import effects as ef
 from wp.model import attack_kind as akd
+from wp.model import counted
 from wp.model import defense_view as dfv
 from wp.model import formula_vars as fv
 from wp.model import standard as std
@@ -166,6 +167,16 @@ def spell(tr, ch, spid, ticks=(), metamagic="", lid=None, case=0):
     row = tw.of_spell(tr, ch, sp, ticks, metamagic, case) if sp is not None else None
     return None if row is None else Moment(lid, "spell", spid, "", row["name"], (_hit(row),) * row["times"], ch, case=case,
                                            made=(tuple(ticks or ()), metamagic))
+
+
+def later_hit(tr, moment):
+    """The roll to hit of the second ray and the next ones: without what lasts for one roll only (package 95R)."""
+    if not counted.once(moment.then):
+        return {}
+    then = counted.later(moment.then)
+    with rd.using(then):
+        row = spell(tr, then, moment.oid, *moment.made).hits[0].row
+    return {"to_hit": row["to_hit"], "hit_lines": row["hit_lines"]}
 
 
 def hurts(row):

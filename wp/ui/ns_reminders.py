@@ -5,7 +5,9 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QVBoxLayout, QWidget
 
 from wp.app import main_rows as mr
+from wp.app import miss_chance as mc
 from wp.ui import components as cp
+from wp.ui import miss_throw
 from wp.ui import ns_kit as nk
 from wp.ui.status_blocks import RemindersBlock
 
@@ -102,10 +104,19 @@ class NewReminders(RemindersBlock):
         for fid, aid, name, _text, hover in self.data.get("actives", ()):
             if not hover.get("refused"):
                 out.append((tr("ns.now", what="").strip(), name, lambda f=fid, a=aid, h=hover, n=name: self.press_active(f, a, h, n)))
+        out = self._miss_chance() + out
         for nid, row in self.trigger_rows.items():
             b = row.get("action")
             out.append((row["text"].text(), b.text() if b is not None else "", b.click if b is not None else None))
         return out + [(t, "", None) for t in self.texts()]
+
+    def _miss_chance(self):
+        """An enemy has hit the hero and a miss chance is on him: the button that throws it (package 95R C4)."""
+        tr, found = self._tr, mc.best(self.session)
+        if found is None:
+            return []
+        name = tr("miss_chance.button", n=found[0])
+        return [(tr("miss_chance.tip", n=found[0], name=found[1]), name, lambda: miss_throw.throw(self.win))]
 
     def turn(self, by):
         self.at += by

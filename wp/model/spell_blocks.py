@@ -6,6 +6,7 @@ of(sp) -> the block of a spell of the sheet: its own one; a spell learned withou
     (package 72 C: the cast of such a spell starts its status too).
 own_only(sp) -> the spell never reaches anybody but its caster (range "personal" / target "you"; the card of the spell,
     an empty one = the catalog spell of its name); False when nothing says so (package 75: then the cast asks)."""
+from dataclasses import replace
 from functools import lru_cache
 
 from wp.model.class_types import SpellStatus
@@ -39,7 +40,11 @@ def _reach(get):
 
 
 def of(sp):
-    return tuple(sp.status_block) or _shipped().get(sp.name.strip().lower(), ((), None))[0]
+    shipped = _shipped().get(sp.name.strip().lower(), ((), None))[0]
+    if not sp.status_block:
+        return shipped
+    learned = {(r.name, r.text): r.status for r in shipped if r.status}      # package 95R: the numbers a shipped row of words has got since
+    return tuple(replace(r, status=learned[(r.name, r.text)]) if not r.status and (r.name, r.text) in learned else r for r in sp.status_block)
 
 
 def own_only(sp):

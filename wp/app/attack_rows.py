@@ -169,7 +169,16 @@ def maneuver_row(ch, m):
     if facts["roll"] == "cmb" or facts.get("maneuver"):
         views = [w.view for w in m.weapons if w.view is not None]
         facts["rows"] = tuple(dict(r, cmb_lines=_cmb_lines(ch, a)) for r, a in zip(facts["rows"], views))
+    if counted.once(ch):                       # package 95R: only the first roll of the press has it
+        then = counted.later(ch)
+        other = _maneuver_row(then, mv.view_one(then, next(x for x in ch.maneuvers if x.mid == m.mid)))
+        facts["rows"] = tuple(dict(r, later=_hits(x)) for r, x in zip(facts["rows"], other["rows"]))
+        facts["seconds"] = tuple(r and dict(r, **_hits(x)) for r, x in zip(facts["seconds"], other["seconds"]))
     return facts
+
+
+def _hits(row):
+    return {"to_hit": row["to_hit"], "hit_lines": row["hit_lines"]}
 
 
 def _maneuver_row(ch, m):

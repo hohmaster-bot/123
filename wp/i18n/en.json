@@ -6939,5 +6939,7 @@
  "miss_chance.tip": "{name}: an enemy has hit you? Throw a d100: 1-{n} is a miss. It is not counted in the damage or the AC",
  "form.field.one_roll": "Until the next attack roll",
  "catalog.field.one_roll": "Until the next attack roll",
- "status.one_roll": "1 roll"
+ "status.one_roll": "1 roll",
+ "rules.dice.d100_faces": "Faces of the percent die",
+ "rules.dice.d100_faces.desc": "The die of a miss chance"
 }

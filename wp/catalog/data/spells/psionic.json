@@ -1108,7 +1108,18 @@
    "description": "Using concealing amorpha, you weave a quasi-real membrane around yourself. You remain visible within the translucent, amorphous enclosure. This distortion grants you concealment (opponents have a 20% miss chance), thanks to the rippling membrane encasing your form. You can pick up or drop objects, easily reaching through the film. Anything you hold is enveloped by the amorpha. Likewise, you can engage in melee, make ranged attacks, and manifest powers without hindrance.",
    "book": "SRD 3.5 Psionics",
    "components": "",
-   "area": "Quasi-real amorphous film centered on you"
+   "area": "Quasi-real amorphous film centered on you",
+   "status_block": [
+    {
+     "name": "Скрывающая аморфа",
+     "kind": "buff",
+     "rounds": "10 * level",
+     "escape_dc": "",
+     "status": "concealing_amorpha",
+     "made": "hand",
+     "text": "Враг попал по Вам: бросьте d100 кнопкой «Промах 20 %» в «Можно сейчас». В КД и урон не считается."
+    }
+   ]
   },
   {
    "id": "psi_concealing_amorpha_greater",
@@ -1127,7 +1138,18 @@
    ],
    "description": "As concealing amorpha , except the quasi-real membrane so distorts your image and actual position that you gain total concealment (opponents have a 50% miss chance), but for a shorter period of time.",
    "book": "SRD 3.5 Psionics",
-   "components": ""
+   "components": "",
+   "status_block": [
+    {
+     "name": "Скрывающая аморфа, высшая",
+     "kind": "buff",
+     "rounds": "level",
+     "escape_dc": "",
+     "status": "concealing_amorpha_greater",
+     "made": "hand",
+     "text": "Враг попал по Вам: бросьте d100 кнопкой «Промах 50 %» в «Можно сейчас». В КД и урон не считается."
+    }
+   ]
   },
   {
    "id": "psi_concussion_blast",

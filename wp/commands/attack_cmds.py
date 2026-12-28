@@ -303,6 +303,7 @@ def free_attack(ch, rid=""):
                            values=(rid,))
     from wp.commands import reaction_cmds
     new = shield_drop.after(reaction_cmds.spend(ch, 1), record)
+    new = counted.after_attack(new, record.group, free=True) if ch.in_combat else new      # package 95R: "the next attack roll"
     new = movement.attacked(weapon_props.shot(new, {record.item})) if ch.in_combat else new
     return commit(new, "free_attack", "free attack %s" % rid, {"left": reaction_cmds.reactions_current(new)})
 

@@ -150,6 +150,7 @@ class Status:
     ignores_iterative: bool = False
     attacks: int = 0                   # package 83 D5: ends after so many attacks (0 = no such end)
     attacks_used: int = 0              # the attacks counted since it was switched on
+    one_roll: bool = False             # package 95R: with attacks: only the FIRST roll to hit has it ("1 roll"); a free attack takes it too
     attack_group: str = ""             # package 84: only attacks of this weapon group count ("" = any)
     concentration: int = 0             # package 87C: HP lost while it is on = a hint: concentration DC this + the damage
     this_round: bool = False           # package 84: goes at the next round
@@ -219,7 +220,7 @@ def uses_stacks(status):
 # One number per status, Status.stacks (0 = 1). Every AMOUNT of the status counts that many times inside its own
 # source; a status whose formulas read "stacks" already does that and is not multiplied a second time.
 FLAGS = (bo.NO_FLANK, bo.NO_SURPRISE, bo.BLOCK_RESTORE, bo.BLOCK_REGEN, bo.BLOCK_ACTION, bo.BLOCK_STAT, bo.BLOCK_BONUS,
-         "parry_cells", "shield_cells", "dex_loss_cells", "spell_armor_penalty_free", "no_iterative", "no_dodge")
+         "parry_cells", "shield_cells", "dex_loss_cells", "spell_armor_penalty_free", "no_iterative", "no_dodge", "miss_chance")
 FLAG_PREFIXES = ("switch:", "reminder:", "absorber:")
 
 
@@ -279,6 +280,8 @@ def shown_name(status):
 
 def mark_of(status):
     """The mark beside the name: the attacks left of a status for N attacks (from one on), else its stacks."""
+    if status.one_roll:
+        return ""                          # the lists say "1 roll" in words (app/status_list.info)
     if status.attacks and status.active:
         return " \u00d7%d" % max(0, status.attacks - status.attacks_used)
     return mark(status.stacks)

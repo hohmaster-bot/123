@@ -214,7 +214,7 @@
    {"name": "temp_hp_stacks", "type": "bool"},
    {"name": "ignores_iterative", "type": "bool"},
    {"name": "attacks", "type": "int"},
-   {"name": "ends_on_move", "type": "bool"}, {"name": "iterative_limit", "type": "int"}, {"name": "strike", "type": "dict"},
+   {"name": "ends_on_move", "type": "bool"}, {"name": "one_roll", "type": "bool"}, {"name": "iterative_limit", "type": "int"}, {"name": "strike", "type": "dict"},
    {"name": "refresh_on_reuse", "type": "bool"},
    {"name": "tags", "type": "list"},
    {"name": "rerolls", "type": "list"},
